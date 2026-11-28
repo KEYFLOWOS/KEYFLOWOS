@@ -336,9 +336,19 @@ export class BusinessEventService {
     limit: number = 50,
     readerContext?: MemoryReaderContext,
   ) {
-    if (!businessId || !subjectType || !subjectId) return [];
-    if (typeof limit !== 'number' || !Number.isFinite(limit) || limit <= 0) return [];
+    if (
+      typeof businessId !== 'string' ||
+      !businessId.trim() ||
+      typeof subjectType !== 'string' ||
+      !subjectType.trim() ||
+      typeof subjectId !== 'string' ||
+      !subjectId.trim()
+    ) {
+      return [];
+    }
+    if (typeof limit !== 'number' || !Number.isFinite(limit)) return [];
     const safeLimit = Math.min(Math.floor(limit), 500);
+    if (safeLimit <= 0) return [];
 
     const fetchPage = (skip: number, take: number) =>
       this.prisma.client.businessEvent.findMany({

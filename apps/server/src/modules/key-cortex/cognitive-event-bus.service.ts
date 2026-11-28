@@ -56,10 +56,11 @@ export class CognitiveEventBusService {
       readerContext?: MemoryReaderContext;
     } = {},
   ): Promise<Array<{ id: string; sourceType: string; eventType: string; payload: Record<string, unknown>; createdAt: Date }>> {
-    if (!businessId) return [];
+    if (typeof businessId !== 'string' || !businessId.trim()) return [];
     const rawLimit = options.limit ?? 100;
-    if (typeof rawLimit !== 'number' || !Number.isFinite(rawLimit) || rawLimit <= 0) return [];
+    if (typeof rawLimit !== 'number' || !Number.isFinite(rawLimit)) return [];
     const limit = Math.min(Math.floor(rawLimit), 500);
+    if (limit <= 0) return [];
 
     const fetchPage = (skip: number, take: number) =>
       this.prisma.client.cognitiveEvent.findMany({

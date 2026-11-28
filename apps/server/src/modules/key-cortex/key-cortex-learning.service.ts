@@ -173,15 +173,24 @@ export class KeyCortexLearningService {
   // ═══════════════════════════════════════════════════════════
 
   async recordFeedback(input: RecordFeedbackInput): Promise<void> {
-    if (!input?.businessId || !input?.sessionId) {
+    if (
+      typeof input?.businessId !== 'string' ||
+      !input.businessId.trim() ||
+      typeof input?.sessionId !== 'string' ||
+      !input.sessionId.trim()
+    ) {
       return;
     }
+    const normalizedUserId =
+      typeof input.userId === 'string' && input.userId.trim().length > 0
+        ? input.userId.trim()
+        : undefined;
     try {
       const existing = await (this.prisma.client as any).cognitionMemory.findFirst({
         where: {
           businessId: input.businessId,
           sessionId: input.sessionId,
-          ...(input.userId ? { userId: input.userId } : {}),
+          ...(normalizedUserId ? { userId: normalizedUserId } : {}),
         },
         orderBy: { createdAt: 'desc' },
       });
@@ -203,7 +212,7 @@ export class KeyCortexLearningService {
           where: {
             id: existing.id,
             businessId: input.businessId,
-            ...(input.userId ? { userId: input.userId } : {}),
+            ...(normalizedUserId ? { userId: normalizedUserId } : {}),
           },
           data: {
             userResponse: input.userResponse,
@@ -227,7 +236,7 @@ export class KeyCortexLearningService {
         await (this.prisma.client as any).cognitionMemory.create({
           data: {
             businessId: input.businessId,
-            userId: input.userId ?? null,
+            userId: normalizedUserId ?? null,
             sessionId: input.sessionId,
             query: '',
             recommendation: '',

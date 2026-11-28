@@ -390,7 +390,12 @@ export class KeyCortexMetacognitionService {
     statementId: string,
     readerContext?: MemoryReaderContext,
   ): Promise<string> {
-    if (!businessId || !statementId) {
+    if (
+      typeof businessId !== 'string' ||
+      !businessId.trim() ||
+      typeof statementId !== 'string' ||
+      !statementId.trim()
+    ) {
       return `I don't have a record of statement ${statementId} in my memory.`;
     }
     // Look up the statement — search across decisions for this business only

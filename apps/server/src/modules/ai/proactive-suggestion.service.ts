@@ -56,7 +56,7 @@ export class ProactiveSuggestionService {
     businessId: string,
     readerContext?: MemoryReaderContext,
   ): Promise<ChatSuggestion[]> {
-    if (!businessId) return [];
+    if (typeof businessId !== 'string' || !businessId.trim()) return [];
     const settings = await this.governance.getAutonomySettings(businessId);
     if (settings.mode === 'restricted' || settings.mode === 'advisory') {
       return [];

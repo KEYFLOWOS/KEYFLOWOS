@@ -1261,6 +1261,7 @@ export interface EpisodicLogReadRow {
   actionType?: string | null;
   rationale?: string | null;
   description?: string | null;
+  estimatedImpact?: string | null;
   inputSummary?: unknown;
   outputSummary?: unknown;
   result?: unknown;
@@ -1285,6 +1286,7 @@ export function evaluateEpisodicLogForReader(
     row.module,
     row.rationale,
     row.description,
+    row.estimatedImpact,
     safeJsonText(row.inputSummary),
     safeJsonText(row.outputSummary),
     safeJsonText(row.result),
@@ -1352,7 +1354,9 @@ const COGNITIVE_PERSONAL_EVENT_RE =
  *  - Explicit `payload.module` / `payload.moduleScope` is validated fail-closed (unknown strings
  *    set `invalidModuleScope: true`, never silently dropped).
  *  - Personal KEY turns, tool executions, and rows carrying `payload.userId`/`ownerUserId`
- *    are classified `PERSONAL` with strict owner-column matching (`hasOwnerColumn: true`).
+ *    are classified `PERSONAL` with strict owner-column matching (`hasOwnerColumn: true`),
+ *    while preserving `REVENUE` (`revenue` scope) and `UNCLASSIFIED` (`revenue` + `expenses`
+ *    D-234 fail-closed) constraints so `PERSONAL` never downgrades financial or unclassified rows.
  *  - Pure `expenses` events retain `moduleScope: ['expenses']` without forcing `REVENUE`.
  *  - Opaque events with zero resolved canonical modules default to `UNCLASSIFIED` (D-234).
  */
@@ -1400,26 +1404,48 @@ export function evaluateCognitiveEventForReader(
   }
 
   const inferredScopes = modulesFromIdentifiers(row.sourceType, row.eventType);
-  const scopes = [...new Set<CanonicalModule>([...inferredScopes, ...explicitModules])].sort();
+  const scopeSet = new Set<CanonicalModule>([...inferredScopes, ...explicitModules]);
 
-  const rawOwner = payloadObj?.ownerUserId ?? payloadObj?.userId;
-  const ownerUserId = typeof rawOwner === 'string' && rawOwner.trim().length > 0 ? rawOwner.trim() : null;
+  const ownerFromOwnerId =
+    typeof payloadObj?.ownerUserId === 'string' && payloadObj.ownerUserId.trim().length > 0
+      ? payloadObj.ownerUserId.trim()
+      : null;
+  const ownerFromUserId =
+    typeof payloadObj?.userId === 'string' && payloadObj.userId.trim().length > 0
+      ? payloadObj.userId.trim()
+      : null;
+  const conflictingOwners =
+    ownerFromOwnerId !== null && ownerFromUserId !== null && ownerFromOwnerId !== ownerFromUserId;
+  const ownerUserId = conflictingOwners ? null : (ownerFromOwnerId ?? ownerFromUserId);
   const isPersonalEvent =
     explicitDataClass === 'PERSONAL' ||
-    ownerUserId !== null ||
+    ownerFromOwnerId !== null ||
+    ownerFromUserId !== null ||
     (typeof row.eventType === 'string' && COGNITIVE_PERSONAL_EVENT_RE.test(row.eventType));
 
   const isRevenue =
-    scopes.includes('revenue') ||
+    explicitDataClass === 'REVENUE' ||
+    scopeSet.has('revenue') ||
     isMoneyLabel(row.sourceType) ||
     isMoneyLabel(row.eventType);
+
+  // Preserve REVENUE and UNCLASSIFIED (D-234) constraints even when the row is also PERSONAL
+  if (isRevenue) {
+    scopeSet.add('revenue');
+  }
+  if (explicitDataClass === 'UNCLASSIFIED' && isPersonalEvent) {
+    scopeSet.add('revenue');
+    scopeSet.add('expenses');
+  }
+
+  const scopes = [...scopeSet].sort();
 
   let derivedClass: MemoryRowDataClass;
   if (explicitDataClass === 'SECRET_BEARING') {
     derivedClass = 'SECRET_BEARING';
   } else if (isPersonalEvent) {
     derivedClass = 'PERSONAL';
-  } else if (explicitDataClass === 'REVENUE' || isRevenue) {
+  } else if (isRevenue) {
     derivedClass = 'REVENUE';
   } else if (explicitDataClass) {
     derivedClass = explicitDataClass;

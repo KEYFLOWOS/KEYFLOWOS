@@ -134,7 +134,12 @@ export class GenomeMemoryService {
   }
 
   async getMemoryEvent(businessId: string, memoryEventId: string): Promise<GenomeMemoryEventData> {
-    if (!businessId || !memoryEventId) {
+    if (
+      typeof businessId !== 'string' ||
+      !businessId.trim() ||
+      typeof memoryEventId !== 'string' ||
+      !memoryEventId.trim()
+    ) {
       throw new NotFoundException('Genome memory event not found');
     }
 

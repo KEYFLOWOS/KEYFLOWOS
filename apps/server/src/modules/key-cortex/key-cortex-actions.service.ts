@@ -574,7 +574,9 @@ export class KeyCortexActionsService implements OnModuleInit {
     readerContext?: MemoryReaderContext,
   ): Promise<CortexActionResult[]> {
     try {
-      if (!businessId || !sessionId) return [];
+      if (typeof businessId !== 'string' || !businessId.trim() || typeof sessionId !== 'string' || !sessionId.trim()) {
+        return [];
+      }
       const mode = getMemoryClassReadMode();
       const activeScoped = Boolean(readerContext) && mode === 'ACTIVE';
       if (activeScoped && readerContext?.reader === null) {
@@ -597,7 +599,7 @@ export class KeyCortexActionsService implements OnModuleInit {
           })
         : filterOutSecretRows(rawLogs, (log: any) => ({
             dataClass: null,
-            texts: [log.actionType, log.description, log.result, log.error],
+            texts: [log.actionType, log.description, log.estimatedImpact, log.result, log.error],
           }));
 
       return logs.map((log: any) => ({

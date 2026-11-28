@@ -14,9 +14,8 @@
  *   6. E-MEMBER       — Member cognition & personal rows under D-130 stay scoped strictly to owning member
  *
  * Programmatically checks `MEMORY_STORE_PATHS` and `DORMANT_MEMORY_PATHS` so ZERO registered
- * paths are silently uncovered: every fixed projected path is actively exercised, and every
- * genuinely unfixed (`tenantPredicate === 'no'` or `projection === 'unprojected'`) path is
- * tracked by an explicit named `it.todo` citing its owning follow-up packet id.
+ * paths are silently uncovered: every projected path is actively exercised against real
+ * Postgres, and zero unfixed paths or `it.todo` entries remain after P282.
  *
  * Fixture prefix `v92a_` (registered in `apps/server/test/helpers/fixture-prefixes.json`).
  * Cleanup uses raw SQL `LIKE ${sqlLikePrefix(P)}` ONLY (zero `.deleteMany(` on soft-deleted models).
@@ -62,12 +61,9 @@ function registryPathKey(e: MemoryStorePathEntry): string {
 }
 
 /**
- * Every genuinely unfixed path in `MEMORY_STORE_PATHS` (`tenantPredicate === 'no'`
- * or `projection === 'unprojected'`) MUST appear here AND have a matching named
- * `it.todo(...)` citing its owning follow-up packet id.
- *
- * P282 FG-SEC-TIMELINE-TENANT (D-331): all 8 previously unfixed paths are now closed;
- * this map stays permanently empty (0 unfixed paths permitted).
+ * P282 FG-SEC-TIMELINE-TENANT (D-331): all 8 previously unfixed paths in
+ * `MEMORY_STORE_PATHS` (`tenantPredicate === 'no'` or `projection === 'unprojected'`)
+ * are closed; this map stays permanently empty (0 unfixed paths and 0 `it.todo` entries).
  */
 const UNFIXED_TODO_REGISTRY: ReadonlyMap<string, { followUp: string; leakClasses: string[] }> = new Map();
 
@@ -456,7 +452,7 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     await cleanup();
   }, 30_000);
 
-  it('0. MEM-CENSUS registry coverage: zero registered paths silently uncovered; every unfixed path is an explicit named it.todo', () => {
+  it('0. MEM-CENSUS registry coverage: zero registered paths silently uncovered; zero unfixed paths or it.todo entries remain', () => {
     // Non-vacuous input proof (gate-vacuity)
     expect(MEMORY_STORE_PATHS.length).toBeGreaterThan(100);
     expect(DORMANT_MEMORY_PATHS.length).toBeGreaterThan(0);
@@ -2519,11 +2515,16 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     expect(JSON.stringify(staffGenerated)).not.toContain('Overdue invoice');
     expect(JSON.stringify(staffGenerated)).not.toContain('Should be suppressed by cooldown');
     expect(staffGenerated.some((s: any) => s.title.includes('Follow up with studio lead'))).toBe(true);
-    // Write-after-filter: restricted staff must NOT have persisted a billingstaff suggestion into AiMemory.
+    // Write-after-filter: restricted staff must NOT have persisted a billingstaff suggestion into AiMemory,
+    // while the permitted crmstaff suggestion WAS persisted (DB-level positive control).
     const persistedBillingByStaff = await db.aiMemory.findMany({
       where: { businessId: ID.bizA, category: 'suggestion', key: { startsWith: 'billingstaff_' } },
     });
     expect(persistedBillingByStaff).toEqual([]);
+    const persistedCrmByStaff = await db.aiMemory.findMany({
+      where: { businessId: ID.bizA, category: 'suggestion', key: { startsWith: 'crmstaff_' } },
+    });
+    expect(persistedCrmByStaff).toHaveLength(1);
 
     proactiveMonitorMock.scanInsights.mockResolvedValueOnce([
       {
@@ -2546,6 +2547,10 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     const ownerGenerated = await proactiveSuggestions.generateSuggestions(ID.bizA, ownerACtx);
     expect(ownerGenerated.some((s: any) => s.title.includes('Overdue invoice $84,600'))).toBe(true);
     expect(ownerGenerated.some((s: any) => s.title.includes('Follow up with studio lead'))).toBe(true);
+    const persistedBillingByOwner = await db.aiMemory.findMany({
+      where: { businessId: ID.bizA, category: 'suggestion', key: { startsWith: 'billingowner_' } },
+    });
+    expect(persistedBillingByOwner).toHaveLength(1);
     markInvoked('modules/ai/proactive-suggestion.service.ts::ProactiveSuggestionService.generateSuggestions');
 
     // 8h. CognitiveEventBusService.list — E-REV-DIRECT / E-UNCLASS / E-MEMBER
@@ -2591,7 +2596,12 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     });
     const ownerCogEvents = await cognitiveEventBus.list(ID.bizA, { limit: 50, readerContext: ownerACtx });
     expect(ownerCogEvents.map((e: any) => e.id)).toEqual(
-      expect.arrayContaining([`${P}ce_p282_gen`, `${P}ce_p282_rev`, `${P}ce_p282_personal`]),
+      expect.arrayContaining([
+        `${P}ce_p282_gen`,
+        `${P}ce_p282_rev`,
+        `${P}ce_p282_unclass`,
+        `${P}ce_p282_personal`,
+      ]),
     );
     const staffCogEvents = await cognitiveEventBus.list(ID.bizA, { limit: 50, readerContext: staffACtx });
     expect(staffCogEvents.map((e: any) => e.id)).toContain(`${P}ce_p282_gen`);
