@@ -4,6 +4,9 @@
  * -2464-fhr4-w9xw; patched in 16.4.1), jspdf (GHSA-wfv2-pwc8-crg5, -f8cm-6447-x5h2; 4.2.1), @sentry/nextjs
  * (GHSA-mchm-gjx6-7h55; 10.75.2). Both what is installed and the lowest version each declared range allows must be at
  * or above the patched version (a range a fresh install could resolve below it would reopen the advisory).
+ * next: 16.4.1 closed the critical advisories but carries seven moderate ones open up to 16.4.4 (GHSA-mfr8-8qww-v76h,
+ * -vc7v-qv4w-wrv8, -7qx7-33qx-rqx2, -f3mh-rxg3-f5g2, -pc58-hwjq-p385, -rhh4-g77r-r9qj, -vvgp-ww4w-46vf; its own
+ * `next build` refuses to finish on 16.4.1); 16.4.6 has none open (npm advisories, 2026-11-28).
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -14,7 +17,7 @@ const WEB = join(__dirname, "..", "..", "..");
 const ROOT = join(WEB, "..", "..");
 const PATCHED: Array<[string, string, string]> = [
   // [package, patched version, the package.json that declares it]
-  ["next", "16.4.1", join(WEB, "package.json")],
+  ["next", "16.4.6", join(WEB, "package.json")],
   ["jspdf", "4.2.1", join(WEB, "package.json")],
   ["@sentry/nextjs", "10.75.2", join(ROOT, "package.json")],
 ];
@@ -46,10 +49,11 @@ describe("P302: no critical advisory open in the web runtime's dependencies", ()
       expect(atLeast(version, patched), `${name} ${version} is installed (below ${patched})`).toBe(true);
     });
   }
-  it("the comparison itself: 16.2.4 < 16.4.1 <= 16.4.1 < 16.10.0", () => {
+  it("the comparison itself: 16.2.4 < 16.4.1 <= 16.4.1 < 16.4.6 < 16.10.0", () => {
     expect(atLeast("16.2.4", "16.4.1")).toBe(false);
     expect(atLeast("^16.4.1", "16.4.1")).toBe(true);
     expect(atLeast("16.10.0", "16.4.1")).toBe(true);
+    expect(atLeast("16.4.1", "16.4.6")).toBe(false);
     expect(atLeast("2.5.2", "4.2.1")).toBe(false);
   });
 });
