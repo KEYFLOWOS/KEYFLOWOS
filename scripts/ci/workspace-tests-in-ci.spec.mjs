@@ -64,6 +64,17 @@ const FORBIDDEN_META_COMMANDS = new Set([
   'enable',
   'alias',
   'unalias',
+  'readonly',
+  'printf',
+  'read',
+  'mapfile',
+  'readarray',
+  'unset',
+  'getopts',
+  'let',
+  'fc',
+  'local',
+  'logout',
 ]);
 
 const FORBIDDEN_ENV_KEYS = new Set([
@@ -75,8 +86,6 @@ const FORBIDDEN_ENV_KEYS = new Set([
   'ENV',
   'CDPATH',
   'IFS',
-  'LD_PRELOAD',
-  'LD_LIBRARY_PATH',
   'SHELLOPTS',
   'BASHOPTS',
 ]);
@@ -88,6 +97,7 @@ function isForbiddenEnvKey(key) {
   if (FORBIDDEN_ENV_KEYS.has(key)) return true;
   if (/^(?:npm|pnpm)_config_/i.test(key)) return true;
   if (/^BASH_FUNC_/i.test(key)) return true;
+  if (/^LD_/i.test(key)) return true;
   return false;
 }
 
@@ -106,9 +116,14 @@ const FORBIDDEN_RUNNER_FLAGS = new Set([
   '--clear-cache',
   '--init',
   '--changed',
+  '--changedSince',
+  '--changed-since',
   '--onlyChanged',
   '--only-changed',
+  '--lastCommit',
+  '--last-commit',
   '-o',
+  '-f',
   '--testNamePattern',
   '--test-name-pattern',
   '-t',
@@ -129,19 +144,34 @@ const FORBIDDEN_RUNNER_FLAGS = new Set([
   '-r',
   '--dir',
   '--project',
+  '--selectProjects',
+  '--select-projects',
+  '--onlyFailures',
   '--only-failures',
   '--last-failed',
   '--testPathPattern',
+  '--testPathPatterns',
+  '--test-path-pattern',
+  '--test-path-patterns',
   '--testPathIgnorePatterns',
+  '--test-path-ignore-patterns',
   '--testMatch',
+  '--test-match',
   '--testRegex',
+  '--test-regex',
+  '--workspace',
+  '--mergeReports',
+  '--merge-reports',
+  '--standalone',
+  '--typecheck.only',
 ]);
 
 function isForbiddenRunnerFlag(arg) {
   const flag = arg.split('=')[0];
   if (FORBIDDEN_RUNNER_FLAGS.has(flag)) return true;
-  // Reject attached short-flag forms like `-tNONE`, `-gNONE`, `-cfoo`, `-rfoo`, `-ofoo`.
-  if (/^-[tgcor].+/.test(arg)) return true;
+  // Reject any single-dash short option token (single, attached, or bundled like `-ut`, `-xgNONE`, `-uh`, `-if`)
+  // containing a forbidden short flag letter (`t`, `g`, `c`, `r`, `o`, `f`, `h`, `v`, `V`).
+  if (/^-[A-Za-z]*[tgcorfhvV]/.test(flag)) return true;
   return false;
 }
 
@@ -335,10 +365,10 @@ function isSafeEnvObject(ownerObj) {
 
 function resolveDefaultsRun(defaultsObj) {
   if (defaultsObj === undefined) return { valid: true, hasShell: false, shell: undefined, hasWorkDir: false, workDir: undefined };
-  if (defaultsObj === null || typeof defaultsObj !== 'object') return { valid: false };
+  if (defaultsObj === null || typeof defaultsObj !== 'object' || Array.isArray(defaultsObj)) return { valid: false };
   if (!hasOwn(defaultsObj, 'run')) return { valid: true, hasShell: false, shell: undefined, hasWorkDir: false, workDir: undefined };
   const run = defaultsObj.run;
-  if (run === null || typeof run !== 'object') return { valid: false };
+  if (run === null || typeof run !== 'object' || Array.isArray(run)) return { valid: false };
   return {
     valid: true,
     hasShell: hasOwn(run, 'shell'),
@@ -719,15 +749,18 @@ export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '', job = n
   let currentDir = trimmedWorkDir ? resolveDirRelativeTo('', trimmedWorkDir) : '';
   let inAndChain = false;
   let andChainOnlyValidCd = true;
+  let andChainHadCd = false;
   let chainDead = false;
 
   for (let cmdIdx = 0; cmdIdx < parsed.commands.length; cmdIdx += 1) {
     const cmd = parsed.commands[cmdIdx];
     if (chainDead) {
       if (cmd.sepAfter !== '&&') {
+        if (andChainHadCd) currentDir = null;
         chainDead = false;
         inAndChain = false;
         andChainOnlyValidCd = true;
+        andChainHadCd = false;
       }
       continue;
     }
@@ -755,18 +788,21 @@ export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '', job = n
 
     if (word === 'cd') {
       const hasForbiddenEnv = envPrefixes.some((p) => isForbiddenEnvKey(p.split('=')[0]));
-      // If `cd` sits on the RHS of a non-`cd` `&&` chain, it may or may not execute, so cwd becomes unknown.
-      if (hasForbiddenEnv || (inAndChain && !andChainOnlyValidCd)) {
+      // If `cd` sits on the RHS of a non-`cd` `&&` chain, or finishes an `&&` chain before EOF
+      // (where an earlier `cd` on the LHS may have failed without aborting `bash -e`), cwd is unknown.
+      if (hasForbiddenEnv || (inAndChain && !andChainOnlyValidCd) || (inAndChain && cmd.sepAfter !== '&&')) {
         currentDir = null;
       } else {
         currentDir = applyCd(currentDir, cmd.tokens.slice(idx + 1));
       }
       if (cmd.sepAfter === '&&') {
         inAndChain = true;
+        andChainHadCd = true;
         andChainOnlyValidCd = andChainOnlyValidCd && currentDir !== null;
       } else {
         inAndChain = false;
         andChainOnlyValidCd = true;
+        andChainHadCd = false;
       }
       continue;
     }
@@ -779,6 +815,7 @@ export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '', job = n
       } else {
         inAndChain = false;
         andChainOnlyValidCd = true;
+        andChainHadCd = false;
       }
       continue;
     }
@@ -798,27 +835,48 @@ export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '', job = n
       if (
         !hasForbiddenEnv &&
         chainSafe &&
-        pnpmCommandTestsWorkspace(cmd.tokens.slice(idx + 1), ws, currentDir)
+        pnpmCommandTestsWorkspace(cmd.tokens.slice(idx + 1), ws, currentDir, job)
       ) {
         return true;
       }
     }
 
+    if (inAndChain && andChainHadCd) {
+      currentDir = null;
+    }
     inAndChain = false;
     andChainOnlyValidCd = true;
+    andChainHadCd = false;
   }
 
   return false;
+}
+
+const MATRIX_SHARD_FLAG_RE = /^--shard=\$\{\{\s*matrix\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}\/([1-9]\d*)$/;
+
+function isCompleteMatrixShardArg(arg, job) {
+  const match = MATRIX_SHARD_FLAG_RE.exec(arg);
+  if (!match) return false;
+  const [, key, totalStr] = match;
+  const total = Number(totalStr);
+  if (!Number.isSafeInteger(total) || total < 1) return false;
+  const values = job?.strategy?.matrix?.[key];
+  if (!Array.isArray(values)) return false;
+  const covered = new Set(values.map((v) => String(v)));
+  for (let s = 1; s <= total; s += 1) {
+    if (!covered.has(String(s))) return false;
+  }
+  return true;
 }
 
 /**
  * Inspect the arguments after `pnpm` to verify they target `ws` and invoke a
  * real test command (never `playwright install`, `--help`, `-h`, `--version`,
  * `-v`, `-V`, `--list`, `--listTests`, `--passWithNoTests`, `--clearCache`,
- * `--test-name-pattern`, `-t`, `--grep`, matrix-smuggled flag names, negated
- * filters, unknown pre-subcommand flags, or a nonexistent script).
+ * `--test-name-pattern`, `-t`, `--grep`, partial/static `--shard`, matrix-smuggled
+ * flag names, negated filters, unknown pre-subcommand flags, or a nonexistent script).
  */
-function pnpmCommandTestsWorkspace(args, ws, effectiveDir) {
+function pnpmCommandTestsWorkspace(args, ws, effectiveDir, job = null) {
   if (args.length === 0) return false;
 
   // Matrix expressions in pnpm args may only appear inside option values after `=`
@@ -917,6 +975,12 @@ function pnpmCommandTestsWorkspace(args, ws, effectiveDir) {
     return false;
   }
 
+  for (const a of rest) {
+    if (a === '--shard' || a.startsWith('--shard=')) {
+      if (!isCompleteMatrixShardArg(a, job)) return false;
+    }
+  }
+
   // Form 1: `pnpm ... exec <runner> <subcommand>`
   if (rest[0] === 'exec') {
     const runner = rest[1];
@@ -992,7 +1056,7 @@ export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
     const steps = Array.isArray(job.steps) ? job.steps : [];
     for (const step of steps) {
       if (!step || typeof step !== 'object') continue;
-      if (typeof step.run !== 'string') continue;
+      if (typeof step.run !== 'string' || hasOwn(step, 'uses')) continue;
       if (hasOwn(step, 'if')) continue;
       if (!isStrictlyDisabledContinueOnError(step)) continue;
       if (!isSafeEnvObject(step)) continue;
@@ -1571,6 +1635,26 @@ ${body}
       `run: pnpm --filter @keyflow/db exec vitest run --config=/tmp/empty.ts`,
       `run: pnpm --filter @keyflow/db exec vitest run --project=none`,
       `run: pnpm --filter @keyflow/db exec jest --testPathPattern=NONE`,
+      // R6 negative controls (Correctness #1-#3 + Security #1-#4, NIT 1):
+      `run: |\n          printf -v PATH /tmp\n          pnpm --filter @keyflow/db test:unit`,
+      `run: |\n          readonly PATH=/tmp\n          pnpm --filter @keyflow/db test:unit`,
+      `env:\n          LD_AUDIT: /tmp/evil.so\n        run: pnpm --filter @keyflow/db test:unit`,
+      `run: |\n          cd apps/web\n          cd nonexistent && cd ../../../packages/db\n          pnpm test:unit`,
+      `run: |\n          cd nonexistent && echo ok\n          cd ../packages/db\n          pnpm test:unit`,
+      `run: |\n          cd nonexistent && false && echo ok\n          cd ../packages/db\n          pnpm test:unit`,
+      `run: |\n          cd packages/db && echo ok\n          pnpm test:unit`,
+      `run: |\n          cd packages/api/src\n          cd ../../db/nonexistent && true\n          cd ..\n          pnpm test:unit`,
+      `run: pnpm --filter @keyflow/db test:unit -ut NONE`,
+      `run: pnpm --filter @keyflow/db exec playwright test -xgNONE`,
+      `run: pnpm --filter @keyflow/db exec jest -itNONE`,
+      `run: pnpm --filter @keyflow/db exec jest -f`,
+      `run: pnpm --filter @keyflow/db exec jest --onlyFailures`,
+      `run: pnpm --filter @keyflow/db exec vitest run --changedSince=HEAD`,
+      `run: pnpm --filter @keyflow/db exec vitest run --workspace=/tmp/empty.ts`,
+      `run: pnpm --filter @keyflow/db exec vitest run --mergeReports=/tmp/empty`,
+      `run: pnpm --filter @keyflow/db test:unit --shard=3/4`,
+      `run: pnpm --filter @keyflow/db test:unit --shard 3/4`,
+      `uses: actions/checkout@v7\n        run: pnpm --filter @keyflow/db test:unit`,
     ];
     for (const stepYaml of badSteps) {
       const yaml = wrap(`
@@ -1589,7 +1673,41 @@ ${body}
       );
     }
 
-    // 5b. Matrix flag smuggling, command-word smuggling, matrix.include, empty matrix dimension, and unvalidated matrix -> FAIL
+    // 5b. Matrix flag smuggling, command-word smuggling, partial shard matrix, matrix.include, empty matrix dimension, and unvalidated matrix -> FAIL
+    assert.equal(
+      auditWorkspacesAgainstWorkflow(
+        [dbWs],
+        wrap(`
+  test-web-api:
+    strategy:
+      matrix:
+        shard: [3]
+    steps:
+      - run: pnpm --filter @keyflow/db test:unit --shard=\${{ matrix.shard }}/4
+  ci-verdict:
+    needs: [test-web-api]
+    steps:
+      - run: exit 0`),
+      ).length,
+      1,
+    );
+    assert.equal(
+      auditWorkspacesAgainstWorkflow(
+        [dbWs],
+        wrap(
+          `
+  test-web-api:
+    steps:
+      - run: pnpm --filter @keyflow/db test:unit
+  ci-verdict:
+    needs: [test-web-api]
+    steps:
+      - run: exit 0`,
+          `defaults:\n  - foo\n`,
+        ),
+      ).length,
+      1,
+    );
     assert.equal(
       auditWorkspacesAgainstWorkflow(
         [dbWs],
