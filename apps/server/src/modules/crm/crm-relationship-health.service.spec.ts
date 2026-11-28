@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { ForbiddenException } from '@nestjs/common';
 import { CrmRelationshipHealthService } from './crm-relationship-health.service';
 import { DEFAULT_RELATIONSHIP_HEALTH_THRESHOLDS } from '@keyflow/shared';
 
@@ -9,13 +10,51 @@ function daysAgo(d: number) {
   return new Date(Date.now() - d * MS_PER_DAY);
 }
 
-function makePrisma(overrides: { contacts?: any[]; business?: any } = {}) {
+function makePrisma(
+  overrides: {
+    contacts?: any[];
+    business?: any;
+    users?: Record<string, any>;
+    memberships?: Record<string, any>;
+  } = {},
+) {
   const business = overrides.business ?? { id: businessId, crmHealthThresholds: null };
   const contacts = overrides.contacts ?? [];
+  const users = overrides.users ?? {
+    'owner-1': { id: 'owner-1', role: 'USER' },
+    'super-1': { id: 'super-1', role: 'SUPER_ADMIN' },
+    'staff-all': { id: 'staff-all', role: 'USER' },
+    'staff-owned': { id: 'staff-owned', role: 'USER' },
+    'non-member-1': { id: 'non-member-1', role: 'USER' },
+  };
+  const memberships = overrides.memberships ?? {
+    [`owner-1:${businessId}`]: { userId: 'owner-1', businessId, role: 'OWNER', permissionScopes: null },
+    [`staff-all:${businessId}`]: {
+      userId: 'staff-all',
+      businessId,
+      role: 'STAFF',
+      permissionScopes: { crm: 'read' },
+    },
+    [`staff-owned:${businessId}`]: {
+      userId: 'staff-owned',
+      businessId,
+      role: 'STAFF',
+      permissionScopes: { crm: 'read', crm_view: 'owned' },
+    },
+  };
   const updates: any[] = [];
   return {
     updates,
     client: {
+      user: {
+        findUnique: vi.fn(async ({ where }: any) => users[where.id] ?? null),
+      },
+      membership: {
+        findUnique: vi.fn(async ({ where }: any) => {
+          const key = `${where.userId_businessId.userId}:${where.userId_businessId.businessId}`;
+          return memberships[key] ?? null;
+        }),
+      },
       business: {
         findUnique: vi.fn(async ({ where }: any) => (where.id === business.id ? business : null)),
         findMany: vi.fn(async () => [{ id: business.id }]),
@@ -212,7 +251,7 @@ describe('CrmRelationshipHealthService', () => {
   });
 
   describe('listAtRisk', () => {
-    it('returns AT_RISK + DORMANT contacts with daysSinceLastContact', async () => {
+    it('returns AT_RISK + DORMANT contacts with daysSinceLastContact for OWNER without visibility restriction', async () => {
       const contacts = [
         {
           id: 'c1',
@@ -228,10 +267,99 @@ describe('CrmRelationshipHealthService', () => {
       ];
       const p = makePrisma({ contacts });
       const svc = build(p);
-      const out = await svc.listAtRisk(businessId, { limit: 5 });
+      const out = await svc.listAtRisk(businessId, { limit: 5, actorId: 'owner-1' });
       expect(out).toHaveLength(1);
       expect(out[0].daysSinceLastContact).toBeGreaterThanOrEqual(79);
       expect(out[0].daysSinceLastContact).toBeLessThanOrEqual(81);
+      const query = p.client.contact.findMany.mock.calls[0][0];
+      expect(query.where.AND).toBeUndefined();
+      expect(query.take).toBe(5);
+    });
+
+    it('P281: omits visibility restriction for SUPER_ADMIN', async () => {
+      const p = makePrisma({ contacts: [] });
+      const svc = build(p);
+      await svc.listAtRisk(businessId, { actorId: 'super-1' });
+      const query = p.client.contact.findMany.mock.calls[0][0];
+      expect(query.where.AND).toBeUndefined();
+    });
+
+    it('P281: enforces TEAM/SHARED/owner/share visibility clause composed with base where for STAFF with viewAll', async () => {
+      const p = makePrisma({ contacts: [] });
+      const svc = build(p);
+      await svc.listAtRisk(businessId, { limit: 10, actorId: 'staff-all' });
+      const query = p.client.contact.findMany.mock.calls[0][0];
+      expect(query.where).toEqual({
+        businessId,
+        deletedAt: null,
+        relationshipHealth: { in: ['AT_RISK', 'DORMANT'] },
+        AND: [
+          {
+            OR: [
+              { visibility: { in: ['TEAM', 'SHARED'] } },
+              { ownerId: 'staff-all' },
+              { shares: { some: { userId: 'staff-all' } } },
+            ],
+          },
+        ],
+      });
+    });
+
+    it('P281: restricts to owned/shared contacts composed with base where for STAFF with crm_view=owned', async () => {
+      const p = makePrisma({ contacts: [] });
+      const svc = build(p);
+      await svc.listAtRisk(businessId, { limit: 10, actorId: 'staff-owned' });
+      const query = p.client.contact.findMany.mock.calls[0][0];
+      expect(query.where).toEqual({
+        businessId,
+        deletedAt: null,
+        relationshipHealth: { in: ['AT_RISK', 'DORMANT'] },
+        AND: [
+          {
+            OR: [
+              { ownerId: 'staff-owned' },
+              { shares: { some: { userId: 'staff-owned' } } },
+            ],
+          },
+        ],
+      });
+    });
+
+    it('P281: fails closed with ForbiddenException when actor is missing, unknown, or not a business member', async () => {
+      const p = makePrisma({ contacts: [] });
+      const svc = build(p);
+
+      await expect(svc.listAtRisk(businessId, { actorId: '' })).rejects.toSatisfy(
+        (err: unknown) => err instanceof ForbiddenException && err.message === 'Actor identity required',
+      );
+      await expect(svc.listAtRisk(businessId, { actorId: 'outsider-99' })).rejects.toSatisfy(
+        (err: unknown) => err instanceof ForbiddenException && err.message === 'User not found',
+      );
+      await expect(svc.listAtRisk(businessId, { actorId: 'non-member-1' })).rejects.toSatisfy(
+        (err: unknown) => err instanceof ForbiddenException && err.message === 'Not a member of this business',
+      );
+      expect(p.client.contact.findMany).not.toHaveBeenCalled();
+    });
+
+    it('P281: sanitizes and clamps limit across undefined, NaN, Infinity, <=0, >50, and fractional values', async () => {
+      const cases: Array<[number | undefined, number]> = [
+        [undefined, 10],
+        [Number('abc'), 10],
+        [Infinity, 10],
+        [-Infinity, 10],
+        [0, 1],
+        [-5, 1],
+        [1.9, 1],
+        [25, 25],
+        [999, 50],
+      ];
+      for (const [input, expected] of cases) {
+        const p = makePrisma({ contacts: [] });
+        const svc = build(p);
+        await svc.listAtRisk(businessId, { limit: input, actorId: 'owner-1' });
+        const query = p.client.contact.findMany.mock.calls[0][0];
+        expect(query.take, `limit=${String(input)}`).toBe(expected);
+      }
     });
   });
 });

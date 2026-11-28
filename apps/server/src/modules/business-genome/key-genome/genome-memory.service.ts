@@ -134,8 +134,17 @@ export class GenomeMemoryService {
   }
 
   async getMemoryEvent(businessId: string, memoryEventId: string): Promise<GenomeMemoryEventData> {
-    const row = await this.prisma.client.genomeMemoryEvent.findUnique({
-      where: { id: memoryEventId },
+    if (
+      typeof businessId !== 'string' ||
+      !businessId.trim() ||
+      typeof memoryEventId !== 'string' ||
+      !memoryEventId.trim()
+    ) {
+      throw new NotFoundException('Genome memory event not found');
+    }
+
+    const row = await this.prisma.client.genomeMemoryEvent.findFirst({
+      where: { id: memoryEventId, businessId },
     });
 
     if (!row || row.businessId !== businessId) {

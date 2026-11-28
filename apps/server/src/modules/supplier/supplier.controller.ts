@@ -106,6 +106,8 @@ export class SupplierController {
     });
   }
 
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'read')
   @Get('businesses/:businessId/supplier-products/:supplierProductId')
   getSupplierProduct(
     @Param('businessId') businessId: string,
@@ -181,6 +183,8 @@ export class SupplierController {
 
   // ---- ProductSourceLink ----
 
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'read')
   @Get('businesses/:businessId/products/:productId/source-links')
   getProductSourceLinks(
     @Param('businessId') businessId: string,

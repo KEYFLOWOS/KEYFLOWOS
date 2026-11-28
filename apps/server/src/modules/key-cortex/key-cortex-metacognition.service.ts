@@ -386,12 +386,22 @@ export class KeyCortexMetacognitionService {
    * count, historical accuracy on similar claims, and caveats.
    */
   async explainConfidence(
+    businessId: string,
     statementId: string,
     readerContext?: MemoryReaderContext,
   ): Promise<string> {
-    // Look up the statement — search across decisions
+    if (
+      typeof businessId !== 'string' ||
+      !businessId.trim() ||
+      typeof statementId !== 'string' ||
+      !statementId.trim()
+    ) {
+      return `I don't have a record of statement ${statementId} in my memory.`;
+    }
+    // Look up the statement — search across decisions for this business only
     const rawEvents = await this.prisma.client.businessEvent.findMany({
       where: {
+        businessId,
         metadata: {
           path: ['correlationId'],
           equals: statementId,
@@ -403,11 +413,19 @@ export class KeyCortexMetacognitionService {
     const events = readerContext
       ? projectBusinessEventRowsForReader(rawEvents, readerContext, {
           path: 'KeyCortexMetacognitionService.explainConfidence',
+          businessId,
           logger: this.logger,
         })
       : filterOutSecretRows(rawEvents, (e) => ({
           dataClass: null,
-          texts: [e.eventType, e.subjectType, e.action, JSON.stringify(e.after ?? null), JSON.stringify(e.metadata ?? null)],
+          texts: [
+            e.eventType,
+            e.subjectType,
+            e.action,
+            JSON.stringify(e.before ?? null),
+            JSON.stringify(e.after ?? null),
+            JSON.stringify(e.metadata ?? null),
+          ],
         }));
 
     if (events.length === 0) {
@@ -432,6 +450,7 @@ export class KeyCortexMetacognitionService {
     const similarHistory = await this.findSimilarStatements(
       decisionEvent.businessId,
       decision,
+      readerContext,
     );
     const historicalAccuracy =
       similarHistory.length > 0
@@ -787,11 +806,16 @@ export class KeyCortexMetacognitionService {
   private async findSimilarStatements(
     businessId: string,
     statement: string,
+    readerContext?: MemoryReaderContext,
   ): Promise<Array<{ statement: string; confidence: number; outcome: string }>> {
-    const decisions = await this.eventService.getEvents(businessId, {
-      type: BusinessEventType.DECISION_MADE,
-      limit: 200,
-    });
+    const decisions = await this.eventService.getEvents(
+      businessId,
+      {
+        type: BusinessEventType.DECISION_MADE,
+        limit: 200,
+      },
+      readerContext,
+    );
 
     const keywords = statement
       .toLowerCase()
