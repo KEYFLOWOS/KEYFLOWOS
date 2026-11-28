@@ -1,0 +1,267 @@
+/**
+ * SWP-UI-COPY (BUG-124, journey F): plain words instead of developer text in Calendar's New event sheet and in
+ * Settings > KEY.
+ *
+ * WHY this test exists:
+ *   UC-01  An end at or before the start was sent to the server, and the member was shown the server's own words,
+ *          "endAt must be after startAt". The sheet now says so plainly before anything is sent.
+ *   UC-02  The New event sheet read and wrote times in the browser's zone. A business in Port of Spain whose owner
+ *          is travelling, or whose browser is set to another zone, got events at the wrong hour. The sheet now works
+ *          in the business's time zone (Business.timezone, cached by the workspace), says which zone that is, and
+ *          sends it with the event.
+ *   UC-03  The same for a day picked on the calendar: 09:00 that day, in the business's zone.
+ *   UC-04  Settings > KEY counted "1 team members", and its heading and labels used internal names: "L4 AI Settings",
+ *          "Manager-tier", "tier-4 authority", the raw member kinds "membership" and "staff", and the raw grant
+ *          values "USER" and "tier4_operations" cut down to "operations".
+ *
+ * The client calls are stubbed at @/lib/client (the payload the sheet sends is what is checked) and the toast at
+ * sonner. The workspace cache is the real one (lib/workspace), so the business zone comes from where the app keeps it.
+ */
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+
+const client = vi.hoisted(() => ({
+  createCalendarEvent: vi.fn(),
+  fetchAiSettings: vi.fn(),
+  fetchSkills: vi.fn(),
+  fetchAuthorityGrants: vi.fn(),
+  fetchTeamCapacity: vi.fn(),
+}));
+
+vi.mock("@/lib/client", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/client")>();
+  return { ...actual, ...client };
+});
+
+vi.mock("@/hooks/use-key-enabled", () => ({
+  useKeyEnabled: () => ({ enabled: true, known: true }),
+  useKeySwitchFailed: () => false,
+  retryKeySwitch: () => {},
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
+  usePathname: () => "/app/settings/ai",
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+vi.mock("sonner", () => ({
+  toast: Object.assign(vi.fn(), {
+    success: vi.fn(), error: vi.fn(), message: vi.fn(),
+    warning: vi.fn(), info: vi.fn(), loading: vi.fn(), dismiss: vi.fn(),
+  }),
+  Toaster: () => null,
+}));
+
+import { toast } from "sonner";
+import { setCachedBusiness, setStoredBusinessId } from "@/lib/workspace";
+import { CreateEventDialog } from "../create-event-dialog";
+import AiSettingsPage from "../../settings/ai/page";
+
+const BUSINESS = "biz_ui_copy_1";
+/** A business zone that is not the test process's zone, with no daylight saving: UTC+9 all year. */
+const BUSINESS_ZONE = "Asia/Tokyo";
+
+function useBusinessZone(timezone: string) {
+  setStoredBusinessId(BUSINESS);
+  setCachedBusiness({ id: BUSINESS, name: "UI Copy Ltd", timezone });
+}
+
+function renderSheet(defaultDate: Date | null = null) {
+  return render(
+    <CreateEventDialog open businessId={BUSINESS} defaultDate={defaultDate} onClose={() => {}} onCreated={() => {}} />,
+  );
+}
+
+/** The sheet's datetime-local inputs, in order: Start, End. */
+function timeInputs(): HTMLInputElement[] {
+  return Array.from(document.querySelectorAll<HTMLInputElement>('input[type="datetime-local"]'));
+}
+
+function allToastText(): string {
+  const calls = [
+    ...(toast.error as unknown as ReturnType<typeof vi.fn>).mock.calls,
+    ...(toast.success as unknown as ReturnType<typeof vi.fn>).mock.calls,
+    ...(toast as unknown as ReturnType<typeof vi.fn>).mock.calls,
+  ];
+  return calls.map((c) => String(c[0])).join(" | ");
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  window.localStorage.clear();
+  client.createCalendarEvent.mockResolvedValue({ data: { id: "ev_1" }, error: null, status: 201 });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+describe("SWP-UI-COPY: Calendar's New event sheet", () => {
+  it("UC-00 control: the test process's zone is not the business zone, so the zone cases below can fail", () => {
+    expect(Intl.DateTimeFormat().resolvedOptions().timeZone).not.toBe(BUSINESS_ZONE);
+  });
+
+  it("UC-01 RED-BEFORE: an end at or before the start is refused in plain words, and nothing is sent", async () => {
+    useBusinessZone(BUSINESS_ZONE);
+    // What the server answers today for an end before the start (calendar-query.service.ts createEvent).
+    client.createCalendarEvent.mockResolvedValue({ data: null, error: "endAt must be after startAt", status: 400 });
+    renderSheet();
+    fireEvent.change(screen.getByPlaceholderText(/what is this event/i), { target: { value: "Stock count" } });
+    const [start, end] = timeInputs();
+    fireEvent.change(start, { target: { value: "2026-12-03T10:00" } });
+    fireEvent.change(end, { target: { value: "2026-12-03T09:30" } });
+    fireEvent.click(screen.getByRole("button", { name: /^create$/i }));
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    const said = allToastText();
+    expect(said, "the member is told in plain words").toMatch(/end.{0,20}after.{0,20}start/i);
+    expect(said, "no field names from the API").not.toMatch(/endAt|startAt/);
+    expect(client.createCalendarEvent, "an end before the start is not sent").not.toHaveBeenCalled();
+
+    // The same start and end is refused too (the server needs the end strictly after the start).
+    vi.mocked(toast.error).mockClear();
+    fireEvent.change(end, { target: { value: "2026-12-03T10:00" } });
+    fireEvent.click(screen.getByRole("button", { name: /^create$/i }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    expect(allToastText()).toMatch(/end.{0,20}after.{0,20}start/i);
+    expect(client.createCalendarEvent).not.toHaveBeenCalled();
+  });
+
+  it("UC-01b control: an end after the start is sent", async () => {
+    useBusinessZone(BUSINESS_ZONE);
+    renderSheet();
+    fireEvent.change(screen.getByPlaceholderText(/what is this event/i), { target: { value: "Stock count" } });
+    const [start, end] = timeInputs();
+    fireEvent.change(start, { target: { value: "2026-12-03T10:00" } });
+    fireEvent.change(end, { target: { value: "2026-12-03T10:30" } });
+    fireEvent.click(screen.getByRole("button", { name: /^create$/i }));
+    await waitFor(() => expect(client.createCalendarEvent).toHaveBeenCalledTimes(1));
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it("UC-02 RED-BEFORE: with no day picked, the start is the next whole hour in the business zone, read and sent in that zone", async () => {
+    useBusinessZone(BUSINESS_ZONE);
+    vi.useFakeTimers({ toFake: ["Date"] });
+    // 14:30 UTC is 23:30 in Tokyo, so the next whole hour there is midnight on the 29th.
+    vi.setSystemTime(new Date("2026-11-28T14:30:00.000Z"));
+    renderSheet();
+    const [start] = timeInputs();
+    expect(start.value, "the default start, as a Tokyo wall clock").toBe("2026-11-29T00:00");
+    expect(document.body.textContent ?? "", "the sheet says which zone its times are in").toContain(BUSINESS_ZONE);
+
+    fireEvent.change(screen.getByPlaceholderText(/what is this event/i), { target: { value: "Open late" } });
+    fireEvent.click(screen.getByRole("button", { name: /^create$/i }));
+    await waitFor(() => expect(client.createCalendarEvent).toHaveBeenCalledTimes(1));
+    const [bid, body] = client.createCalendarEvent.mock.calls[0];
+    expect(bid).toBe(BUSINESS);
+    expect(body.startAt, "midnight in Tokyo is 15:00 UTC the day before").toBe("2026-11-28T15:00:00.000Z");
+    expect(body.timezone, "the event carries the business zone").toBe(BUSINESS_ZONE);
+  });
+
+  it("UC-03 RED-BEFORE: a day picked on the calendar starts at 09:00 that day in the business zone; the end is read in it too", async () => {
+    useBusinessZone(BUSINESS_ZONE);
+    renderSheet(new Date(2026, 11, 3));
+    const [start, end] = timeInputs();
+    expect(start.value, "09:00 on the picked day").toBe("2026-12-03T09:00");
+    fireEvent.change(end, { target: { value: "2026-12-03T10:15" } });
+    fireEvent.change(screen.getByPlaceholderText(/what is this event/i), { target: { value: "Supplier visit" } });
+    fireEvent.click(screen.getByRole("button", { name: /^create$/i }));
+    await waitFor(() => expect(client.createCalendarEvent).toHaveBeenCalledTimes(1));
+    const body = client.createCalendarEvent.mock.calls[0][1];
+    expect(body.startAt, "09:00 in Tokyo").toBe("2026-12-03T00:00:00.000Z");
+    expect(body.endAt, "10:15 in Tokyo").toBe("2026-12-03T01:15:00.000Z");
+    expect(body.timezone).toBe(BUSINESS_ZONE);
+  });
+
+  it("UC-03b RED-BEFORE: with no business zone cached, the sheet uses Trinidad's (Business.timezone's default)", async () => {
+    setStoredBusinessId(BUSINESS);
+    setCachedBusiness({ id: BUSINESS, name: "UI Copy Ltd" });
+    renderSheet(new Date(2026, 11, 3));
+    expect(document.body.textContent ?? "").toContain("America/Port_of_Spain");
+    fireEvent.change(screen.getByPlaceholderText(/what is this event/i), { target: { value: "Delivery" } });
+    fireEvent.click(screen.getByRole("button", { name: /^create$/i }));
+    await waitFor(() => expect(client.createCalendarEvent).toHaveBeenCalledTimes(1));
+    const body = client.createCalendarEvent.mock.calls[0][1];
+    expect(body.startAt, "09:00 in Port of Spain (UTC-4)").toBe("2026-12-03T13:00:00.000Z");
+    expect(body.timezone).toBe("America/Port_of_Spain");
+  });
+});
+
+describe("SWP-UI-COPY: Settings > KEY", () => {
+  function serveSettings(members: Array<{ id: string; name: string; type: "membership" | "staff" }>) {
+    client.fetchAiSettings.mockResolvedValue({
+      data: { capacityHours: 8, skills: [], authorityGrants: [] }, error: null, status: 200,
+    });
+    client.fetchSkills.mockResolvedValue({ data: [], error: null, status: 200 });
+    client.fetchAuthorityGrants.mockResolvedValue({
+      data: [{
+        id: "g1", businessId: BUSINESS, grantorId: "u_owner", granteeType: "USER", granteeId: "u_ana",
+        scope: "tier4_operations", maxAmount: null, validFrom: "2026-11-01T00:00:00.000Z", validUntil: null, revokedAt: null,
+      }],
+      error: null, status: 200,
+    });
+    client.fetchTeamCapacity.mockResolvedValue({
+      data: members.map((m) => ({
+        ...m, dailyCapacityHours: m.type === "membership" ? 8 : null, maxHoursPerWeek: m.type === "staff" ? 40 : null,
+        hourlyRate: null, skills: [], utilizationPercent: 0, assignedHours: 0,
+      })),
+      error: null, status: 200,
+    });
+  }
+
+  it("UC-04 RED-BEFORE: one member is '1 team member', and the heading has no internal tier names", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    const text = (document.body.textContent ?? "").replace(/\s+/g, " ");
+    expect(text).toMatch(/(?<!\d)1 team member(?![a-z])/i);
+    expect(text, "internal tier names").not.toMatch(/\bL4\b|Manager-tier|tier-4|tier 4/i);
+    expect(screen.getByRole("heading", { level: 1 }).textContent ?? "").toMatch(/KEY/);
+  });
+
+  it("UC-04b control: two members are '2 team members'", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }, { id: "s1", name: "Ben", type: "staff" }]);
+    render(<AiSettingsPage />);
+    await screen.findByText("Ben");
+    expect((document.body.textContent ?? "").replace(/\s+/g, " ")).toMatch(/(?<!\d)2 team members(?![a-z])/i);
+  });
+
+  it("UC-05 RED-BEFORE: the member kinds are said in plain words, not 'membership' and 'staff'", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }, { id: "s1", name: "Ben", type: "staff" }]);
+    render(<AiSettingsPage />);
+    const ana = (await screen.findByText("Ana")).closest("tr")!;
+    const ben = screen.getByText("Ben").closest("tr")!;
+    expect(ana.textContent ?? "").toMatch(/app login/i);
+    expect(ana.textContent ?? "").not.toMatch(/membership/i);
+    expect(ben.textContent ?? "").toMatch(/booking staff/i);
+  });
+
+  it("UC-06 RED-BEFORE: the Authority Grants tab names the grantee kind and scope in plain words", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    fireEvent.click(screen.getByRole("button", { name: /authority grants/i }));
+    const row = (await screen.findByText("u_ana")).closest("tr")!;
+    expect(row.textContent ?? "", "the grantee kind").toMatch(/team member/i);
+    expect(row.textContent ?? "", "the raw grantee kind").not.toMatch(/\bUSER\b/);
+    expect(row.textContent ?? "", "the scope, as the form names it").toMatch(/\bOperations\b/);
+    expect(row.textContent ?? "", "the scope's raw value").not.toMatch(/tier4|\boperations\b/);
+  });
+
+  it("UC-07 RED-BEFORE: with no grants, the tab does not speak of 'tier-4 authority'", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    client.fetchAuthorityGrants.mockResolvedValue({ data: [], error: null, status: 200 });
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    fireEvent.click(screen.getByRole("button", { name: /authority grants/i }));
+    await screen.findByText(/no authority grants/i);
+    expect(document.body.textContent ?? "").not.toMatch(/tier-?\s?4/i);
+  });
+});
