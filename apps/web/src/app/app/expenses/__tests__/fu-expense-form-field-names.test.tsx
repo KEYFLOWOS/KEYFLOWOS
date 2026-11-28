@@ -99,6 +99,7 @@ vi.mock("@/lib/api/finance", () => finance);
 
 
 import { ExpenseFormSideSheet } from "../components/expense-form-sidesheet";
+import { dayInZone } from "../components/expense-utils";
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS = [{ id: "cat_1", name: "Supplies", color: "#f97316" }];
@@ -721,6 +722,113 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       expect(screen.queryByText(/could not be read/)).toBeNull();
     });
   });
+  // R11 (both reviews of R10)
+  describe("R11: what the sheet says about a date it cannot use", () => {
+    const edit = (dateValue: string) => { sheet({ ...EDITING, date: dateValue } as Expense); return date(); };
+    const add = () => { sheet(); return date(); };
+    const SAVED = /The saved date ".*" could not be read/;
+    const RANGE = "The date could not be read. Choose a date between 0001-01-01 and 9999-12-31.";
+    const save = () => screen.getByRole("button", { name: /^(Add|Update) Expense$/ });
+    it("A1: the date input holds only 0001-01-01 to 9999-12-31 (min and max)", () => {
+      const input = add();
+      expect([input.getAttribute("min"), input.getAttribute("max")]).toEqual(["0001-01-01", "9999-12-31"]);
+    });
+    it("A1 / N2: a typed 10000-01-01 in Add: the range is said, the input is invalid, Save is blocked", () => {
+      const input = add();
+      fireEvent.change(input, { target: { value: "10000-01-01" } });
+      expect(input.value, "jsdom kept the five-digit year (as a browser does)").toBe("10000-01-01");
+      expect(screen.getByText(RANGE)).toBeTruthy();
+      expect(screen.queryByText(SAVED), "a typed date was called a saved one").toBeNull();
+      expect(input.getAttribute("aria-invalid")).toBe("true");
+      expect(isBlocked(save())).toBe(true);
+    });
+    it("A1: a typed 10000-01-01 in Edit (over a readable saved date): the range is said, not the saved-date note", () => {
+      const input = edit("2026-10-15T00:00:00.000Z");
+      fireEvent.change(input, { target: { value: "10000-01-01" } });
+      expect(screen.getByText(RANGE)).toBeTruthy();
+      expect(screen.queryByText(SAVED)).toBeNull();
+      expect(isBlocked(save())).toBe(true);
+    });
+    it("A1 / N2: a stored 10000-01-01 in Edit: the saved-date note, though the input shows it", () => {
+      const input = edit("10000-01-01");
+      expect(input.value, "the input shows the five-digit year").toBe("10000-01-01");
+      expect(screen.getByText(/The saved date "10000-01-01" could not be read as a day from 0001-01-01 to 9999-12-31/)).toBeTruthy();
+      expect(isBlocked(save())).toBe(true);
+    });
+    it("A1: once the stored date is changed for a readable one, the saved-date note goes, and Save can be pressed", () => {
+      const input = edit("2026-10-15Tjunk");
+      expect(screen.getByText(SAVED)).toBeTruthy();
+      fireEvent.change(input, { target: { value: "2026-10-16" } });
+      expect(screen.queryByText(SAVED)).toBeNull();
+      expect(input.getAttribute("aria-invalid")).toBeNull();
+      expect(isBlocked(save())).toBe(false);
+    });
+    it('A2: a stored "+010000-01" is not a date (the PLAIN_DATE check holds): kept, named, Save blocked', () => {
+      edit("+010000-01");
+      expect(screen.getByText(/The saved date "\+010000-01" could not be read/)).toBeTruthy();
+      expect(isBlocked(save())).toBe(true);
+    });
+    it("N1: while the note shows, the date input is aria-invalid and the note is a polite live region tied to it", () => {
+      const input = edit("2026-10-15Tjunk");
+      const note = screen.getByText(SAVED);
+      expect(input.getAttribute("aria-invalid")).toBe("true");
+      expect(note.getAttribute("aria-live")).toBe("polite");
+      expect(input.getAttribute("aria-describedby")).toBe(note.id);
+    });
+    it("M1: an empty date shows no note (Add, cleared; Edit, nothing stored)", () => {
+      const input = add();
+      fireEvent.change(input, { target: { value: "" } });
+      expect(screen.queryByText(/could not be read/)).toBeNull();
+      expect(input.getAttribute("aria-invalid")).toBeNull();
+      cleanup();
+      edit("");
+      expect(screen.queryByText(/could not be read/)).toBeNull();
+    });
+    it("A5: a readable date (Add, and a readable saved one) has no aria-describedby and no aria-invalid", () => {
+      const a = add();
+      expect(a.getAttribute("aria-describedby")).toBeNull();
+      expect(a.getAttribute("aria-invalid")).toBeNull();
+      cleanup();
+      const e = edit("2026-10-15T00:00:00.000Z");
+      expect(e.getAttribute("aria-describedby")).toBeNull();
+      expect(e.getAttribute("aria-invalid")).toBeNull();
+    });
+    it("N3: a 5,000-character saved value is echoed as its first 40 characters and an ellipsis", () => {
+      const long = `2026-10-15T${"x".repeat(5000)}`;
+      edit(long);
+      const note = screen.getByText(SAVED);
+      expect(note.textContent).toContain(`"${long.slice(0, 40)}…"`);
+      expect(note.textContent!.length, "the whole value was echoed").toBeLessThan(200);
+    });
+    it("A7: bidi control characters are stripped from the echoed value", () => {
+      edit("\u202E2026-10-15\u2066junk\u2069\u202A\u202C");
+      const note = screen.getByText(SAVED);
+      expect(note.textContent).toContain('"2026-10-15junk"');
+      expect(note.textContent, "a bidi control was echoed").not.toMatch(/[\u202A-\u202E\u2066-\u2069]/);
+    });
+  });
+  describe("R11: the reading's remaining bounds, and the business zone", () => {
+    it('A3: a fraction after hh:mm ("2026-11-05T10:00.5Z") is refused: today', () => {
+      expect(prefilled("2026-11-05T10:00.5Z")).toBe(TODAY);
+    });
+    it('A4: an empty fraction ("2026-11-05T10:00:00.Z") is refused: today', () => {
+      expect(prefilled("2026-11-05T10:00:00.Z")).toBe(TODAY);
+    });
+    it("M2: a sheet for A, with the stored business pointing elsewhere (B, Kiritimati), reads a zoned prefill in A's zone, not B's", () => {
+      // the workspace caches B (UTC+14); the sheet is A's, whose zone the cache does not hold, so Trinidad's
+      ws.bid = "biz_B";
+      ws.tz = "Pacific/Kiritimati";
+      // 10:00Z on the 5th: 06:00 on the 5th in Port of Spain, 00:00 on the 6th in Kiritimati
+      expect(prefilled("2026-11-05T10:00Z")).toBe("2026-11-05");
+    });
+    it("A6: dayInZone writes a year below 1000 with four digits (the detail page reads stored instants with it)", () => {
+      expect(dayInZone(new Date(Date.UTC(2000, 5, 15, 12)), "UTC")).toBe("2000-06-15");
+      const y99 = new Date(Date.UTC(2000, 5, 15, 12));
+      y99.setUTCFullYear(99);
+      expect(dayInZone(y99, "UTC")).toBe("0099-06-15");
+    });
+  });
+
   describe("R10-5: the zone offset's upper bound is accepted", () => {
     for (const [value, day] of [
       ["2026-11-05T23:59:00+23:59", "2026-11-04"], // 00:00Z on the 5th: 20:00 on the 4th in Port of Spain
