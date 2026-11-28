@@ -52,6 +52,13 @@
  * 9999-12-31, for the written date and for a zoned instant's day in the business's zone (year 0000, a day in year 0,
  * a day in 10000: refused); an unreadable saved date is kept as stored and named on the sheet, with Save waiting for a
  * date; the offset's upper bound (+23:59, -23:59) is accepted.
+ * R11 (both reviews of R10): the date input's min and max; the saved-date note follows the stored value (edit path
+ * only); a typed date outside the range is told the range; the input is aria-invalid while a note shows; the echo is
+ * short and bidi-free.
+ * R12 (the owner's D-338: expense dates from 1900): the range is 1900-01-01 to 9999-12-31 (a year below 100, and the
+ * 1890 local-mean-time case, are now refused; the seconds are pinned in Monrovia in 1960); a typed date before 1900
+ * says "Choose a date from 1900 onward."; a date the browser cannot finish (validity.badInput) says so; the live
+ * region is always rendered; the echo is cut by code point and drops every control and format character.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
@@ -645,15 +652,17 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       });
     }
   });
-  describe("R9-3: a year below 100 is that year (no two-digit mapping to 19xx)", () => {
-    it('"0099-01-01T12:00Z" in Port of Spain (08:00 that day) is 0099-01-01', () => {
-      expect(prefilled("0099-01-01T12:00Z")).toBe("0099-01-01");
+  // R12 (D-338, the owner: expense dates from 1900): a year below 100 was R9-3's case for the two-digit mapping
+  // (Date.UTC maps 0-99 to 1900-1999); such a year is now refused, so the mapping would show as an accepted 19xx day.
+  describe("R9-3 / R12: a year below 100 is refused, never mapped to 19xx", () => {
+    it('"0099-01-01T12:00Z" in Port of Spain is refused: today (mapped to 1999 it would be accepted)', () => {
+      expect(prefilled("0099-01-01T12:00Z")).toBe(TODAY);
     });
-    it('"0001-03-01T12:00:00+01:00" in Port of Spain is 0001-03-01', () => {
-      expect(prefilled("0001-03-01T12:00:00+01:00")).toBe("0001-03-01");
+    it('"0001-03-01T12:00:00+01:00" in Port of Spain is refused: today', () => {
+      expect(prefilled("0001-03-01T12:00:00+01:00")).toBe(TODAY);
     });
-    it('control: a zone-less "0099-01-01" keeps its written date', () => {
-      expect(prefilled("0099-01-01")).toBe("0099-01-01");
+    it('a zone-less "0099-01-01" is refused: today', () => {
+      expect(prefilled("0099-01-01")).toBe(TODAY);
     });
   });
   describe("R9-4: a space-separated value with a zone is an instant (only the zone-less space form is read as written)", () => {
@@ -676,17 +685,24 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       expect(prefilled("2028-02-29T23:30:00-04:00")).toBe("2028-03-01");
     });
   });
-  describe("R10-2: the seconds move the instant (the business zone's offset can be whole seconds)", () => {
-    it('"1890-01-01T04:24:30Z" in Port of Spain (local mean time, -4:24:25: 00:00:05 on 1 January) is 1890-01-01', () => {
-      expect(prefilled("1890-01-01T04:24:30Z"), "the seconds were dropped (04:24:00Z is 23:59:35 on 31 December)").toBe("1890-01-01");
+  describe("R10-2 / R12: the seconds move the instant (a business zone's offset can be whole seconds, also from 1900)", () => {
+    // R12 (D-338): Port of Spain's local mean time (-4:24:25) ended before 1900, so the 1890 case is out of range; Monrovia
+    // kept -0:44:30 until 1972
+    it('"1960-01-01T00:44:40Z" in Africa/Monrovia (-0:44:30: 00:00:10 on 1 January) is 1960-01-01', () => {
+      ws.tz = "Africa/Monrovia";
+      expect(prefilled("1960-01-01T00:44:40Z"), "the seconds were dropped (00:44:00Z is 23:59:30 on 31 December)").toBe("1960-01-01");
     });
   });
-  describe("R10-3: the accepted range is 0001-01-01 to 9999-12-31, for the written date and for a zoned instant's day", () => {
+  describe("R10-3 / R12 (D-338): the accepted range is 1900-01-01 to 9999-12-31, for the written date and for a zoned instant's day", () => {
     for (const [value, zone] of [
       ["0000-06-15", "America/Port_of_Spain"],
       ["0000-06-15T12:00", "America/Port_of_Spain"],
       ["0000-06-15T12:00Z", "America/Port_of_Spain"],
       ["0001-01-01T00:30:00+01:00", "America/Port_of_Spain"], // 0000-12-31T23:30Z: a day in year 0
+      ["1899-12-31", "America/Port_of_Spain"],
+      ["1899-12-31T12:00", "America/Port_of_Spain"],
+      ["1899-12-31T12:00Z", "America/Port_of_Spain"],
+      ["1900-01-01T02:00:00Z", "America/Port_of_Spain"], // 22:00 on 31 December 1899 in Port of Spain
       ["9999-12-31T23:00Z", "Pacific/Kiritimati"], // 13:00 on 10000-01-01
     ] as const) {
       it(`prefill "${value}" in ${zone} is refused: today`, () => {
@@ -694,13 +710,16 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
         expect(prefilled(value)).toBe(zone === "Pacific/Kiritimati" ? "2026-06-15" : TODAY);
       });
     }
-    it('control: "0001-01-01T12:00Z" and "9999-12-31T12:00Z" in Port of Spain stay as their days', () => {
-      expect(prefilled("0001-01-01T12:00Z")).toBe("0001-01-01");
+    it('control: "1900-01-01T12:00Z" and "9999-12-31T12:00Z" in Port of Spain stay as their days', () => {
+      expect(prefilled("1900-01-01T12:00Z")).toBe("1900-01-01");
       cleanup();
       expect(prefilled("9999-12-31T12:00Z")).toBe("9999-12-31");
     });
     it('the receipt "0000-06-15" keeps the form\'s date', async () => {
       expect(await fromReceipt("0000-06-15")).toBe("2026-03-10");
+    });
+    it('R12: the receipt "1899-12-31" keeps the form\'s date', async () => {
+      expect(await fromReceipt("1899-12-31")).toBe("2026-03-10");
     });
   });
   describe("R10-4: the edit sheet keeps an unreadable saved date as it is, and says so; Save waits for a date", () => {
@@ -708,7 +727,7 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       sheet({ ...EDITING, date: dateValue } as Expense);
       return date().value;
     };
-    for (const stored of ["0000-06-15T00:00:00.000Z", "2026-02-30", "2026-10-15Tjunk"]) {
+    for (const stored of ["0000-06-15T00:00:00.000Z", "1899-12-31T00:00:00.000Z", "2026-02-30", "2026-10-15Tjunk"]) {
       it(`saved "${stored}": kept (the sheet names it), the input is empty, Save is blocked with "Still needed: Date"`, () => {
         expect(edit(stored)).toBe("");
         expect(screen.getByText(new RegExp(`The saved date "${stored.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" could not be read`)), "the saved date was not kept as stored").toBeTruthy();
@@ -727,16 +746,59 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
     const edit = (dateValue: string) => { sheet({ ...EDITING, date: dateValue } as Expense); return date(); };
     const add = () => { sheet(); return date(); };
     const SAVED = /The saved date ".*" could not be read/;
-    const RANGE = "The date could not be read. Choose a date between 0001-01-01 and 9999-12-31.";
+    const RANGE = "The date could not be read. Choose a date between 1900-01-01 and 9999-12-31.";
+    const FLOOR = "Choose a date from 1900 onward.";
     const save = () => screen.getByRole("button", { name: /^(Add|Update) Expense$/ });
-    it("A1: the date input holds only 0001-01-01 to 9999-12-31 (min and max)", () => {
+    it("A1 / R12 (D-338): the date input holds only 1900-01-01 to 9999-12-31 (min and max)", () => {
       const input = add();
-      expect([input.getAttribute("min"), input.getAttribute("max")]).toEqual(["0001-01-01", "9999-12-31"]);
+      expect([input.getAttribute("min"), input.getAttribute("max")]).toEqual(["1900-01-01", "9999-12-31"]);
+    });
+    it('R12 (D-338): a typed date before 1900 says "Choose a date from 1900 onward.", the input is invalid, Save is blocked', () => {
+      const input = add();
+      fireEvent.change(input, { target: { value: "1899-12-31" } });
+      expect(screen.getByText(FLOOR)).toBeTruthy();
+      expect(input.getAttribute("aria-invalid")).toBe("true");
+      expect(isBlocked(save())).toBe(true);
+    });
+    it("R12-2c: a date at the floor (where a browser clamps a typed year below it) shows no error and is shown", () => {
+      const input = add();
+      fireEvent.change(input, { target: { value: "1900-01-05" } });
+      expect(input.value).toBe("1900-01-05");
+      expect(screen.queryByText(FLOOR)).toBeNull();
+      expect(screen.queryByText(RANGE)).toBeNull();
+      expect(input.getAttribute("aria-invalid")).toBeNull();
+    });
+    it('R12-2b: while the browser holds a date it cannot finish (validity.badInput), the sheet says "Finish the date (day, month and 4-digit year)."', () => {
+      const input = add();
+      // Chromium, with max set, restarts the year field on a fifth digit: the value is "" and badInput is true
+      Object.defineProperty(input, "validity", { configurable: true, get: () => ({ badInput: true, valid: false }) });
+      fireEvent.change(input, { target: { value: "" } });
+      fireEvent.input(input);
+      expect(screen.getByText("Finish the date (day, month and 4-digit year).")).toBeTruthy();
+      expect(input.getAttribute("aria-invalid")).toBe("true");
+      expect(isBlocked(save())).toBe(true);
+      // and once it can be finished, on blur too, it goes
+      Object.defineProperty(input, "validity", { configurable: true, get: () => ({ badInput: false, valid: true }) });
+      fireEvent.change(input, { target: { value: "2026-10-16" } });
+      fireEvent.blur(input);
+      expect(screen.queryByText(/Finish the date/)).toBeNull();
+    });
+    it("R12-3: the live region is always there (empty with no note), so a note that appears in it is announced", () => {
+      const input = add();
+      const region = input.parentElement!.querySelector('[aria-live="polite"]');
+      expect(region, "no live region while there is no note").not.toBeNull();
+      expect(region!.textContent).toBe("");
+      expect(input.getAttribute("aria-describedby")).toBeNull();
+      fireEvent.change(input, { target: { value: "1899-12-31" } });
+      expect(input.parentElement!.querySelector('[aria-live="polite"]'), "the live region was replaced").toBe(region);
+      expect(region!.textContent).toBe(FLOOR);
     });
     it("A1 / N2: a typed 10000-01-01 in Add: the range is said, the input is invalid, Save is blocked", () => {
       const input = add();
       fireEvent.change(input, { target: { value: "10000-01-01" } });
-      expect(input.value, "jsdom kept the five-digit year (as a browser does)").toBe("10000-01-01");
+      // R12-2a: jsdom keeps the five-digit year; Chromium does not (with max set, its year field restarts on a fifth digit:
+      // that case is R12-2b's badInput), so this pins the sheet's own handling of a value it is given
+      expect(input.value, "jsdom kept the five-digit year").toBe("10000-01-01");
       expect(screen.getByText(RANGE)).toBeTruthy();
       expect(screen.queryByText(SAVED), "a typed date was called a saved one").toBeNull();
       expect(input.getAttribute("aria-invalid")).toBe("true");
@@ -752,7 +814,7 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
     it("A1 / N2: a stored 10000-01-01 in Edit: the saved-date note, though the input shows it", () => {
       const input = edit("10000-01-01");
       expect(input.value, "the input shows the five-digit year").toBe("10000-01-01");
-      expect(screen.getByText(/The saved date "10000-01-01" could not be read as a day from 0001-01-01 to 9999-12-31/)).toBeTruthy();
+      expect(screen.getByText(/The saved date "10000-01-01" could not be read as a day from 1900-01-01 to 9999-12-31/)).toBeTruthy();
       expect(isBlocked(save())).toBe(true);
     });
     it("A1: once the stored date is changed for a readable one, the saved-date note goes, and Save can be pressed", () => {
@@ -799,6 +861,17 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       const note = screen.getByText(SAVED);
       expect(note.textContent).toContain(`"${long.slice(0, 40)}…"`);
       expect(note.textContent!.length, "the whole value was echoed").toBeLessThan(200);
+    });
+    it("R12-4: the 40-character cut is by code point: an emoji at position 40 is kept whole", () => {
+      edit(`${"x".repeat(39)}😀tail`);
+      const note = screen.getByText(SAVED);
+      expect(note.textContent).toContain(`"${"x".repeat(39)}😀…"`);
+      expect(note.textContent, "a surrogate was cut in half").not.toMatch(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/);
+    });
+    it("R12-5: control and format characters and line separators are stripped from the echo (NUL, newline, LRM, RLM, ALM, ZWSP, U+2028, U+2029)", () => {
+      edit("2026-10-15\u0000\n\u200E\u200F\u061C\u200Bjunk\u2028\u2029x");
+      const note = screen.getByText(SAVED);
+      expect(note.textContent).toContain('"2026-10-15junkx"');
     });
     it("A7: bidi control characters are stripped from the echoed value", () => {
       edit("\u202E2026-10-15\u2066junk\u2069\u202A\u202C");
