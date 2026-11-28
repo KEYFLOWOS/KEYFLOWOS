@@ -130,6 +130,7 @@ const FORBIDDEN_LONG_RUNNER_FLAGS = new Set([
   'allowonly',
   'exclude',
   'findrelatedtests',
+  'related',
   'dangerouslyignoreunhandlederrors',
   'config',
   'root',
@@ -2060,4 +2061,60 @@ ${body}
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('P285-10 (R9): bare CR, multi-line quoted # smuggling, and Vitest --related fail closed', () => {
+    const dbWs = [{ dir: 'packages/db', name: '@keyflow/db', scripts: { 'test:unit': 'vitest run' }, testFiles: ['packages/db/src/a.spec.ts'] }];
+    // 1. Bare CR comment hiding if: false
+    const crYaml =
+      'jobs:\n  test-web-api:\n    steps:\n      - name: Bypass\n        # comment\r        if: false\n        run: pnpm --filter @keyflow/db test:unit\n  ci-verdict:\n    needs: [test-web-api]\n    steps:\n      - run: echo ok\n';
+    assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, crYaml), /bare CR/);
+
+    // 2. Multi-line double-quoted # smuggling
+    const dqSmuggleYaml = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: Bypass',
+      '        run: "echo',
+      '          ok # \\nexit 0\\n',
+      '          ; pnpm --filter @keyflow/db test:unit"',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, dqSmuggleYaml), /double-quoted scalar/);
+
+    // 3. Multi-line single-quoted # smuggling
+    const sqSmuggleYaml = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: Bypass',
+      '        run: \'echo "a',
+      '          b # "; exit 0; echo "',
+      '          "; pnpm --filter @keyflow/db test:unit\'',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, sqSmuggleYaml), /single-quoted scalar/);
+
+    // 4. Vitest --related scoping flag rejected
+    const relatedYaml = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: Scoped',
+      '        run: pnpm --filter @keyflow/db test:unit -- --related src/foo.ts',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    const relatedProblems = auditWorkspacesAgainstWorkflow(dbWs, relatedYaml);
+    assert.ok(relatedProblems.length > 0, 'Vitest --related must not satisfy full workspace test coverage');
+  });
 });
+

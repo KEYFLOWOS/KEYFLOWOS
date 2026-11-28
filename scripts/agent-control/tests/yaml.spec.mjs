@@ -299,3 +299,42 @@ after: tail
   );
 });
 
+test('parseYaml rejects bare CR line endings and multi-line/malformed quoted scalars (P285 R9)', () => {
+  assert.throws(
+    () => parseYaml('a: 1\r  if: false\n'),
+    /bare CR/,
+  );
+  assert.throws(
+    () => parseYaml('jobs:\n  t:\n    steps:\n      - name: x # hi\r        if: false\n'),
+    /bare CR/,
+  );
+  assert.throws(
+    () => parseYaml('run: "echo\n  ok # \\nexit 0\\n\n  ; pnpm test"\n'),
+    /invalid or unterminated double-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml("run: 'echo\n  ok # ; exit 0\n  ; pnpm test'\n"),
+    /invalid or unterminated single-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml('a: "foo" bar\n'),
+    /invalid or unterminated double-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml('a: "abc\\"\n'),
+    /invalid or unterminated double-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml("a: 'foo' bar\n"),
+    /invalid or unterminated single-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml('items:\n  - "line1\n    line2"\n'),
+    /invalid or unterminated double-quoted scalar/,
+  );
+  // Valid single-line escaped quotes and trailing comments still parse cleanly.
+  const ok = parseYaml('a: "abc\\\\" # comment\nb: \'it\'\'s ok\' # comment\n');
+  assert.equal(ok.a, 'abc\\');
+  assert.equal(ok.b, "it's ok");
+});
+

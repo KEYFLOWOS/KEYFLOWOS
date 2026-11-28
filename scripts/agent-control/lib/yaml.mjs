@@ -124,10 +124,40 @@ export function parseScalar(raw) {
   // except for a doubled ''. Stripping the quotes without decoding would leave
   // a literal backslash in the value, which silently corrupts anything matched
   // against real file text.
-  if (text.startsWith('"') && text.endsWith('"') && text.length >= 2) {
+  if (text.startsWith('"')) {
+    if (text.length < 2) throw new Error(`yaml: unterminated double-quoted scalar: ${text}`);
+    let closedAt = -1;
+    for (let i = 1; i < text.length; i += 1) {
+      if (text[i] === '\\') {
+        i += 1;
+        continue;
+      }
+      if (text[i] === '"') {
+        closedAt = i;
+        break;
+      }
+    }
+    if (closedAt !== text.length - 1) {
+      throw new Error(`yaml: invalid or unterminated double-quoted scalar: ${text}`);
+    }
     return decodeDoubleQuoted(text.slice(1, -1));
   }
-  if (text.startsWith("'") && text.endsWith("'") && text.length >= 2) {
+  if (text.startsWith("'")) {
+    if (text.length < 2) throw new Error(`yaml: unterminated single-quoted scalar: ${text}`);
+    let closedAt = -1;
+    for (let i = 1; i < text.length; i += 1) {
+      if (text[i] === "'") {
+        if (text[i + 1] === "'") {
+          i += 1;
+          continue;
+        }
+        closedAt = i;
+        break;
+      }
+    }
+    if (closedAt !== text.length - 1) {
+      throw new Error(`yaml: invalid or unterminated single-quoted scalar: ${text}`);
+    }
     return text.slice(1, -1).replace(/''/g, "'");
   }
   if (text.startsWith('[')) {
@@ -328,6 +358,11 @@ function parseSequence(lines, start, indent, hasTrailingNewline = true) {
       continue;
     }
 
+    if (rest.startsWith('"') || rest.startsWith("'")) {
+      out.push(parseScalar(rest));
+      continue;
+    }
+
     const [folded, next] = absorbContinuation(lines, i, indent, rest);
     i = next;
     out.push(parseScalar(folded));
@@ -400,6 +435,11 @@ function parseMapping(lines, start, indent, hasTrailingNewline = true) {
       continue;
     }
 
+    if (valueText.startsWith('"') || valueText.startsWith("'")) {
+      setOwn(out, kv.key, parseScalar(valueText));
+      continue;
+    }
+
     const [folded, next] = absorbContinuation(lines, i, ind, valueText);
     i = next;
     setOwn(out, kv.key, parseScalar(folded));
@@ -409,6 +449,9 @@ function parseMapping(lines, start, indent, hasTrailingNewline = true) {
 
 export function parseYaml(text) {
   if (typeof text !== 'string') throw new TypeError('parseYaml expects a string');
+  if (/\r(?!\n)/.test(text)) {
+    throw new Error('yaml: bare CR line endings are not permitted');
+  }
   const hasTrailingNewline = /\r?\n$/.test(text);
   const lines = hasTrailingNewline ? text.replace(/\r?\n$/, '').split(/\r?\n/) : text.split(/\r?\n/);
   if (lines.some((l) => l.includes('\t'))) throw new Error('yaml: tabs are not permitted for indentation');
