@@ -16,7 +16,7 @@
  */
 import { describe, it, expect, vi, beforeAll, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPost: vi.fn() }));
 vi.mock("@/lib/api", async (importOriginal) => {
@@ -69,6 +69,23 @@ function gateways(list: string[] | null) {
   );
 }
 
+/**
+ * P320 R1 (NIT 2): an absence is read once the bar's own answer is applied, anchored to a positive control through the
+ * same pipeline: a second bar, for a storefront whose list has WiPay ("control-co"), rendered after the bar under test
+ * (so its read starts after that bar's, and its answer is applied after that bar's). Once the control says "Payments
+ * by WiPay", the bar under test has had its answer applied.
+ */
+function gatewaysWithControl(list: string[] | null) {
+  api.apiGet.mockImplementation(async (path: string) => {
+    if (path.startsWith("/site/storefront/public/control-co/gateways")) return { data: [{ id: "wipay" }], error: null };
+    if (path.startsWith("/site/storefront/public/pepper-co/gateways")) return { data: list, error: list ? null : "failed" };
+    return { data: null, error: null };
+  });
+}
+async function controlAnswered() {
+  await waitFor(() => expect(within(screen.getByTestId("control")).getByText(/Payments by WiPay/)).toBeTruthy());
+}
+
 describe("the trust bar", () => {
   it("renders none of the owner-picked rails", () => {
     render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" configuredRails={ALL_RAILS} />);
@@ -104,21 +121,29 @@ describe("the trust bar", () => {
     ["no gateway connected", []],
     ["the gateway read failed", null],
   ])("says no 'Payments by' when %s", async (_what, list) => {
-    gateways(list as string[] | null);
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="pepper-co" currency="TTD" />);
-    await waitFor(() => expect(api.apiGet).toHaveBeenCalled());
-    // P320: the answer is applied inside act before the absence is read, so "no line" is not read before it could be
-    // drawn
-    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
-    expect(text()).not.toMatch(/Payments by/);
-    expectNoneOf(UNVERIFIED, "the trust bar");
+    gatewaysWithControl(list as string[] | null);
+    render(
+      <>
+        <div data-testid="bar"><TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="pepper-co" currency="TTD" /></div>
+        <div data-testid="control"><TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="control-co" currency="TTD" /></div>
+      </>,
+    );
+    await controlAnswered(); // the bar under test has its answer applied (P320 R1)
+    expect(api.apiGet.mock.calls.some((c) => String(c[0]).startsWith("/site/storefront/public/pepper-co/gateways")), "the bar read its gateway list").toBe(true);
+    expect(screen.getByTestId("bar").textContent).not.toMatch(/Payments by/);
+    expectNoneOf(UNVERIFIED, "the trust bar"); // the control bar says none of them either
   });
 
   it("the owner can still hide the payments line", async () => {
-    gateways([{ id: "wipay" } as never]);
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge={false} slug="pepper-co" currency="TTD" />);
-    await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); // P320: as above
-    expect(text()).not.toMatch(/Payments by/);
+    gatewaysWithControl([{ id: "wipay" } as never]);
+    render(
+      <>
+        <div data-testid="bar"><TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge={false} slug="pepper-co" currency="TTD" /></div>
+        <div data-testid="control"><TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="control-co" currency="TTD" /></div>
+      </>,
+    );
+    await controlAnswered(); // P320 R1: as above
+    expect(screen.getByTestId("bar").textContent).not.toMatch(/Payments by/);
   });
 });
 

@@ -19,7 +19,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, renderHook, waitFor, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, renderHook, waitFor, within, act } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
@@ -44,7 +44,7 @@ async function generate(label: string) {
   fireEvent.click(screen.getByText(label));
   await screen.findByText(/Generating/);
   await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-  await new Promise((r) => setTimeout(r, 50));
+  await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
 }
 
 /** Every option of every list the hero panel offers, opened. */
@@ -52,7 +52,7 @@ async function heroAll(props: { productsCount?: number; servicesCount?: number }
   render(<AiHeroCopyPanel storeName="Pepper Co" onApply={() => {}} {...props} />);
   await generate("Generate");
   for (const b of screen.queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
-  await new Promise((r) => setTimeout(r, 300));
+  await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
 }
 
 function hubTool(id: string) {
@@ -264,7 +264,7 @@ describe("R6-5: the [bracketed]-part warning, where the merchant fills in and sa
     fireEvent.click(screen.getByText("Add All to FAQ"));
     expect(text()).toMatch(/Added\. Check the FAQ Manager: fill in the \[bracketed\] parts there before you save\./);
     expect(text()).not.toMatch(/fill them in before your customers see them/);
-    await new Promise((r) => setTimeout(r, 3100));
+    await act(async () => { await new Promise((r) => setTimeout(r, 3100)); });
     expect(text()).toMatch(/Added\. Check the FAQ Manager/);
   }, LONG);
 

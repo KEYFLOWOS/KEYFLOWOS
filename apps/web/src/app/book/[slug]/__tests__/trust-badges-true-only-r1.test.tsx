@@ -12,7 +12,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn() }));
 const scheme = vi.hoisted(() => ({ https: false }));
@@ -151,14 +151,26 @@ describe("MINOR-1: the store's trust row with no trust line", () => {
       if (path === "/identity/businesses/slug/pepper-co") return { data: BUSINESS, error: null };
       if (path === "/site/storefront/public/pepper-co") return { data: { storefront: {} }, error: null };
       if (path.startsWith("/site/storefront/public/pepper-co/gateways")) return { data: [], error: null };
+      if (path.startsWith("/site/storefront/public/control-co/gateways")) return { data: [{ id: "wipay" }], error: null };
       if (path.endsWith("/services") || path.endsWith("/staff") || path.endsWith("/products")) return { data: [], error: null };
       return { data: null, error: null };
     });
     window.localStorage.clear();
-    render(<PublicBookingPage />);
+    // P320 R1 (NIT 2): the absence is read once the page's gateway answer is applied, anchored to a positive control
+    // through the same pipeline: a trust bar for a storefront whose list has WiPay, mounted once the page has asked for
+    // its own list (so its answer is applied after the page's). Once it says "Payments by WiPay", the page's is in.
+    const Harness = ({ control }: { control: boolean }) => (
+      <>
+        <div data-testid="page"><PublicBookingPage /></div>
+        {control && <div data-testid="control"><TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="control-co" currency="TTD" /></div>}
+      </>
+    );
+    const view = render(<Harness control={false} />);
     const wishlist = await screen.findByTitle("Wishlist");
-    await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); // P320: the reads' answers are applied first
-    expect(text()).not.toMatch(/Payments by|Orders Completed|Today:/); // no trust line at all
+    await waitFor(() => expect(api.apiGet.mock.calls.some((c) => String(c[0]).startsWith("/site/storefront/public/pepper-co/gateways")), "the page asked for its gateway list").toBe(true));
+    view.rerender(<Harness control />);
+    await waitFor(() => expect(within(screen.getByTestId("control")).getByText(/Payments by WiPay/)).toBeTruthy());
+    expect(screen.getByTestId("page").textContent).not.toMatch(/Payments by|Orders Completed|Today:/); // no trust line at all
     const group = wishlist.parentElement!;
     const row = group.parentElement!;
     expect(row.className).toMatch(/justify-between/);
