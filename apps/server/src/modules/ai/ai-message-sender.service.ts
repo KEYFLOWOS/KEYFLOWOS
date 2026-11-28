@@ -78,9 +78,19 @@ export class AiMessageSenderService {
     params: SendMessageParams,
     contact: { email: string | null; firstName: string | null; lastName: string | null },
   ): Promise<SendMessageResult> {
-    const to = contact.email;
-    if (!to) {
+    const rawTo = contact.email;
+    if (!rawTo) {
       return { success: false, channel: 'email', error: 'Contact has no email address' };
+    }
+    // Reject CR/LF/control characters (and whitespace-only values) before passing
+    // into raw RFC 5322 MIME headers (To:) in GmailService.
+    // eslint-disable-next-line no-control-regex
+    if (/[\r\n\x00-\x1f\x7f]/.test(rawTo)) {
+      return { success: false, channel: 'email', error: 'Contact has an invalid email address' };
+    }
+    const to = rawTo.trim();
+    if (!to) {
+      return { success: false, channel: 'email', error: 'Contact has an invalid email address' };
     }
 
     const subject = this.sanitizeSubject(params.subject);
