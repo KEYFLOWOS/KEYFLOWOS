@@ -201,7 +201,14 @@ function parseSequence(lines, start, indent) {
     }
 
     // "- >" / "- |" open a block scalar as the sequence item itself.
-    if (rest === '>' || rest === '|' || rest === '>-' || rest === '|-') {
+    if (
+      rest === '>' ||
+      rest === '|' ||
+      rest === '>-' ||
+      rest === '|-' ||
+      rest === '>+' ||
+      rest === '|+'
+    ) {
       const [value, next] = readBlockScalar(lines, i, indent, rest[0]);
       out.push(value);
       i = next;
@@ -262,7 +269,14 @@ function parseMapping(lines, start, indent) {
     const valueText = stripComment(kv.rest).trim();
     i += 1;
 
-    if (valueText === '>' || valueText === '|' || valueText === '>-' || valueText === '|-') {
+    if (
+      valueText === '>' ||
+      valueText === '|' ||
+      valueText === '>-' ||
+      valueText === '|-' ||
+      valueText === '>+' ||
+      valueText === '|+'
+    ) {
       const [value, next] = readBlockScalar(lines, i, ind, valueText[0]);
       setOwn(out, kv.key, value);
       i = next;
