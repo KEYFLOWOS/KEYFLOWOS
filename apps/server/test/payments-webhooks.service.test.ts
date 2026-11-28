@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { createHmac } from 'crypto';
 import { PaymentsService } from '../src/modules/payments/payments.service';
 import { PrismaService } from '../src/core/prisma/prisma.service';
@@ -111,7 +111,7 @@ describe('PaymentsService Stripe webhooks', () => {
   beforeEach(() => {
     prisma = new PrismaMock();
     commerce = { markInvoicePaid: vi.fn(async () => undefined) };
-    process.env.STRIPE_WEBHOOK_SECRET = SECRET;
+    vi.stubEnv('STRIPE_WEBHOOK_SECRET', SECRET);
     const wf = makeWorkflowMock();
     workflowSeen = wf.seen;
     reconcile = wf.reconcile;
@@ -126,6 +126,10 @@ describe('PaymentsService Stripe webhooks', () => {
         onInvoiceVoided: vi.fn(),
       } as any,
     );
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it('rejects bad signature', async () => {
@@ -350,9 +354,9 @@ describe('PaymentsService PayPal webhooks', () => {
   beforeEach(() => {
     prisma = new PrismaMock();
     commerce = { markInvoicePaid: vi.fn(async () => undefined) };
-    process.env.PAYPAL_WEBHOOK_ID = 'WH-TEST';
-    process.env.PAYPAL_CLIENT_ID = 'cid';
-    process.env.PAYPAL_CLIENT_SECRET = 'csec';
+    vi.stubEnv('PAYPAL_WEBHOOK_ID', 'WH-TEST');
+    vi.stubEnv('PAYPAL_CLIENT_ID', 'cid');
+    vi.stubEnv('PAYPAL_CLIENT_SECRET', 'csec');
     svc = new PaymentsService(
       prisma as unknown as PrismaService,
       commerce as unknown as CommerceService,
@@ -364,6 +368,10 @@ describe('PaymentsService PayPal webhooks', () => {
         onInvoiceVoided: vi.fn(),
       } as any,
     );
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it('rejects when signature verification fails', async () => {
