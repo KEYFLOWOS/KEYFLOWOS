@@ -47,6 +47,8 @@ const FORBIDDEN_SHELL_KEYWORDS = new Set([
   'time',
   '{',
   '}',
+  '[[',
+  ']]',
 ]);
 
 const FORBIDDEN_META_COMMANDS = new Set([
@@ -103,72 +105,58 @@ function isForbiddenEnvKey(key) {
 
 const INFORMATIONAL_FLAGS = new Set(['--help', '-h', '--version', '-v', '-V']);
 
-const FORBIDDEN_RUNNER_FLAGS = new Set([
-  '--list',
-  '--listTests',
-  '--list-tests',
-  '--dry-run',
-  '--show-config',
-  '--showConfig',
-  '--passWithNoTests',
-  '--pass-with-no-tests',
-  '--clearCache',
-  '--clear-cache',
-  '--init',
-  '--changed',
-  '--changedSince',
-  '--changed-since',
-  '--onlyChanged',
-  '--only-changed',
-  '--lastCommit',
-  '--last-commit',
-  '-o',
-  '-f',
-  '--testNamePattern',
-  '--test-name-pattern',
-  '-t',
-  '--grep',
-  '-g',
-  '--grep-invert',
-  '--grepInvert',
-  '--allowOnly',
-  '--allow-only',
-  '--exclude',
-  '--findRelatedTests',
-  '--find-related-tests',
-  '--dangerouslyIgnoreUnhandledErrors',
-  '--dangerously-ignore-unhandled-errors',
-  '--config',
-  '-c',
-  '--root',
-  '-r',
-  '--dir',
-  '--project',
-  '--selectProjects',
-  '--select-projects',
-  '--onlyFailures',
-  '--only-failures',
-  '--last-failed',
-  '--testPathPattern',
-  '--testPathPatterns',
-  '--test-path-pattern',
-  '--test-path-patterns',
-  '--testPathIgnorePatterns',
-  '--test-path-ignore-patterns',
-  '--testMatch',
-  '--test-match',
-  '--testRegex',
-  '--test-regex',
-  '--workspace',
-  '--mergeReports',
-  '--merge-reports',
-  '--standalone',
-  '--typecheck.only',
+// Canonical long runner flags (lowercased with all hyphens removed after `--`) so
+// mixed kebab/camelCase forms accepted by Vitest (`cac`) and Jest (`yargs`), e.g.
+// `--test-namePattern` or `--passWith-no-tests`, can never slip past exact lookup.
+const FORBIDDEN_LONG_RUNNER_FLAGS = new Set([
+  'list',
+  'listtests',
+  'dryrun',
+  'showconfig',
+  'passwithnotests',
+  'clearcache',
+  'init',
+  'changed',
+  'changedsince',
+  'onlychanged',
+  'lastcommit',
+  'testnamepattern',
+  'grep',
+  'grepinvert',
+  'allowonly',
+  'exclude',
+  'findrelatedtests',
+  'dangerouslyignoreunhandlederrors',
+  'config',
+  'root',
+  'roots',
+  'dir',
+  'project',
+  'projects',
+  'selectprojects',
+  'ignoreprojects',
+  'onlyfailures',
+  'lastfailed',
+  'testpathpattern',
+  'testpathpatterns',
+  'testpathignorepatterns',
+  'testmatch',
+  'testregex',
+  'testlist',
+  'testlistinvert',
+  'runtestsbypath',
+  'workspace',
+  'mergereports',
+  'standalone',
+  'typecheck.only',
 ]);
 
 function isForbiddenRunnerFlag(arg) {
   const flag = arg.split('=')[0];
-  if (FORBIDDEN_RUNNER_FLAGS.has(flag)) return true;
+  if (flag.startsWith('--')) {
+    const canonical = flag.slice(2).toLowerCase().replace(/-/g, '');
+    return FORBIDDEN_LONG_RUNNER_FLAGS.has(canonical);
+  }
   // Reject any single-dash short option token (single, attached, or bundled like `-ut`, `-xgNONE`, `-uh`, `-if`)
   // containing a forbidden short flag letter (`t`, `g`, `c`, `r`, `o`, `f`, `h`, `v`, `V`).
   if (/^-[A-Za-z]*[tgcorfhvV]/.test(flag)) return true;
@@ -651,6 +639,7 @@ function parseLinearShellScript(script, { allowMatrixExprs = false } = {}) {
     }
     const word = cmd.tokens[idx];
     if (!word) return null; // reject standalone variable assignments (e.g. PATH=/tmp, X=--help)
+    if (word.includes('=')) return null; // reject +=, indexed VAR[0]=..., or any non-plain assignment syntax
     if (word.includes('${{')) return null; // reject matrix-smuggled command words (e.g. `ex${{ matrix.b }} 0`)
     if (FORBIDDEN_SHELL_KEYWORDS.has(word) || FORBIDDEN_META_COMMANDS.has(word)) return null;
     const cmdArgs = cmd.tokens.slice(idx + 1);
@@ -1655,6 +1644,21 @@ ${body}
       `run: pnpm --filter @keyflow/db test:unit --shard=3/4`,
       `run: pnpm --filter @keyflow/db test:unit --shard 3/4`,
       `uses: actions/checkout@v7\n        run: pnpm --filter @keyflow/db test:unit`,
+      // R7 negative controls (Correctness #1-#2 + Security #1-#3):
+      `run: |\n          [[ "PATH=0" -eq 0 ]]\n          pnpm --filter @keyflow/db test:unit`,
+      `run: |\n          PATH[0]=/tmp\n          pnpm --filter @keyflow/db test:unit`,
+      `run: |\n          CDPATH+=/tmp\n          cd packages/db\n          pnpm test:unit`,
+      `run: |\n          NODE_OPTIONS+=" --import=data:text/javascript,process.exit(0)"\n          pnpm --filter @keyflow/db test:unit`,
+      `run: PATH[0]=/tmp pnpm --filter @keyflow/db test:unit`,
+      `run: pnpm --filter @keyflow/db exec vitest run --test-namePattern=NONE`,
+      `run: pnpm --filter @keyflow/db exec vitest run --testName-pattern=NONE`,
+      `run: pnpm --filter @keyflow/db exec vitest run --passWith-no-tests`,
+      `run: pnpm --filter @keyflow/db exec playwright test --test-list=/dev/null`,
+      `run: pnpm --filter @keyflow/db exec playwright test --test-list-invert=all.txt`,
+      `run: pnpm --filter @keyflow/db exec jest --ignoreProjects=all`,
+      `run: pnpm --filter @keyflow/db exec jest --roots=/tmp`,
+      `run: pnpm --filter @keyflow/db exec jest --projects=/tmp`,
+      `run: pnpm --filter @keyflow/db exec jest --runTestsByPath /tmp/none.test.ts`,
     ];
     for (const stepYaml of badSteps) {
       const yaml = wrap(`
