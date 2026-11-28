@@ -1,5 +1,6 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi } from 'vitest';
+import { Module, forwardRef } from '@nestjs/common';
 import { MODULE_METADATA, OPTIONAL_DEPS_METADATA } from '@nestjs/common/constants';
 import { Test } from '@nestjs/testing';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -9,27 +10,37 @@ import { CommerceModule } from '../commerce/commerce.module';
 import { GmailService } from '../commerce/gmail.service';
 import { WhatsAppModule } from '../whatsapp/whatsapp.module';
 import { WhatsAppService } from '../whatsapp/whatsapp.service';
+import { KeyInboxModule } from '../key-inbox/key-inbox.module';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { TimelineService } from '../timeline/timeline.service';
 
-function unwrapForwardRef(entry: unknown): unknown {
-  if (entry && typeof entry === 'object' && 'forwardRef' in entry && typeof (entry as any).forwardRef === 'function') {
-    return (entry as any).forwardRef();
-  }
-  return entry;
+function isForwardRef(entry: unknown): entry is { forwardRef: () => unknown } {
+  return Boolean(
+    entry && typeof entry === 'object' && 'forwardRef' in entry && typeof (entry as { forwardRef?: unknown }).forwardRef === 'function',
+  );
 }
 
 describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService without silent @Optional() degradation', () => {
-  it('P310-01: AiModule imports CommerceModule (exporting GmailService) and WhatsAppModule (exporting WhatsAppService)', () => {
-    const rawImports: unknown[] = Reflect.getMetadata(MODULE_METADATA.IMPORTS, AiModule) ?? [];
-    const resolvedImports = rawImports.map(unwrapForwardRef);
+  it('P310-01: AiModule imports CommerceModule and WhatsAppModule via forwardRef, and WhatsAppModule wraps KeyInboxModule via forwardRef', () => {
+    const aiRawImports: unknown[] = Reflect.getMetadata(MODULE_METADATA.IMPORTS, AiModule) ?? [];
+    const commerceEntry = aiRawImports.find((e) => isForwardRef(e) && e.forwardRef() === CommerceModule);
+    const whatsappEntry = aiRawImports.find((e) => isForwardRef(e) && e.forwardRef() === WhatsAppModule);
 
-    expect(resolvedImports, 'AiModule must import CommerceModule (via forwardRef) so GmailService is injectable').toContain(
-      CommerceModule,
-    );
-    expect(resolvedImports, 'AiModule must import WhatsAppModule (via forwardRef) so WhatsAppService is injectable').toContain(
-      WhatsAppModule,
-    );
+    expect(
+      commerceEntry,
+      'AiModule must import CommerceModule via forwardRef(() => CommerceModule) so GmailService is injectable',
+    ).toBeDefined();
+    expect(
+      whatsappEntry,
+      'AiModule must import WhatsAppModule via forwardRef(() => WhatsAppModule) so WhatsAppService is injectable',
+    ).toBeDefined();
+
+    const whatsappRawImports: unknown[] = Reflect.getMetadata(MODULE_METADATA.IMPORTS, WhatsAppModule) ?? [];
+    const keyInboxEntry = whatsappRawImports.find((e) => isForwardRef(e) && e.forwardRef() === KeyInboxModule);
+    expect(
+      keyInboxEntry,
+      'WhatsAppModule must import KeyInboxModule via forwardRef(() => KeyInboxModule) to avoid circular TDZ',
+    ).toBeDefined();
 
     const commerceExports: unknown[] = Reflect.getMetadata(MODULE_METADATA.EXPORTS, CommerceModule) ?? [];
     const whatsappExports: unknown[] = Reflect.getMetadata(MODULE_METADATA.EXPORTS, WhatsAppModule) ?? [];
@@ -43,7 +54,7 @@ describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService
     expect(optionalParams).not.toContain(3); // WhatsAppService
   });
 
-  it('P310-03: NestJS DI fails fast when GmailService or WhatsAppService is missing instead of silently injecting undefined', async () => {
+  it('P310-03: NestJS DI fails fast on exact parameter indices [2] (GmailService) and [3] (WhatsAppService) when missing', async () => {
     const baseProviders = [
       AiMessageSenderService,
       { provide: PrismaService, useValue: { client: {} } },
@@ -55,16 +66,16 @@ describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService
       Test.createTestingModule({
         providers: [...baseProviders, { provide: WhatsAppService, useValue: { sendMessage: vi.fn() } }],
       }).compile(),
-    ).rejects.toThrow(/GmailService|dependencies/i);
+    ).rejects.toThrow(/AiMessageSenderService.*index \[2\]/s);
 
     await expect(
       Test.createTestingModule({
         providers: [...baseProviders, { provide: GmailService, useValue: { sendEmail: vi.fn() } }],
       }).compile(),
-    ).rejects.toThrow(/WhatsAppService|dependencies/i);
+    ).rejects.toThrow(/AiMessageSenderService.*index \[3\]/s);
   });
 
-  it('P310-04: when both services are wired through DI, AiMessageSenderService delivers both email (GmailService) and whatsapp (WhatsAppService)', async () => {
+  it('P310-04: resolves GmailService and WhatsAppService across cyclic forwardRef module boundaries and enforces tenant businessId scoping', async () => {
     const gmail = { sendEmail: vi.fn(async () => ({ messageId: 'gmail_p310_1' })) };
     const whatsapp = { sendMessage: vi.fn(async () => ({ success: true, messageId: 'wa_p310_1' })) };
     const timeline = { recordContactEvent: vi.fn(async () => undefined) };
@@ -85,15 +96,37 @@ describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService
       },
     };
 
-    const moduleRef = await Test.createTestingModule({
+    // Mirrors real circular module topology:
+    // ConsumerAiModule -> forwardRef(ExportedCommerceModule) -> forwardRef(ConsumerAiModule)
+    // ConsumerAiModule -> forwardRef(ExportedWhatsAppModule) -> forwardRef(ConsumerAiModule)
+    @Module({
+      imports: [forwardRef(() => ConsumerAiModule)],
+      providers: [{ provide: GmailService, useValue: gmail }],
+      exports: [GmailService],
+    })
+    class ExportedCommerceModule {}
+
+    @Module({
+      imports: [forwardRef(() => ConsumerAiModule)],
+      providers: [{ provide: WhatsAppService, useValue: whatsapp }],
+      exports: [WhatsAppService],
+    })
+    class ExportedWhatsAppModule {}
+
+    @Module({
+      imports: [forwardRef(() => ExportedCommerceModule), forwardRef(() => ExportedWhatsAppModule)],
       providers: [
         AiMessageSenderService,
         { provide: PrismaService, useValue: prisma },
         { provide: EventEmitter2, useValue: events },
         { provide: TimelineService, useValue: timeline },
-        { provide: GmailService, useValue: gmail },
-        { provide: WhatsAppService, useValue: whatsapp },
       ],
+      exports: [AiMessageSenderService],
+    })
+    class ConsumerAiModule {}
+
+    const moduleRef = await Test.createTestingModule({
+      imports: [ConsumerAiModule],
     }).compile();
 
     const sender = moduleRef.get(AiMessageSenderService);
@@ -106,7 +139,19 @@ describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService
       body: 'Email body',
     });
     expect(emailRes).toEqual({ success: true, channel: 'email', messageId: 'gmail_p310_1' });
+    expect(prisma.client.contact.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'c_p310', businessId: 'biz_p310', deletedAt: null },
+      }),
+    );
     expect(gmail.sendEmail).toHaveBeenCalledTimes(1);
+    expect(gmail.sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        businessId: 'biz_p310',
+        to: 'ada@example.test',
+        subject: 'Hello',
+      }),
+    );
 
     const waRes = await sender.sendMessage({
       businessId: 'biz_p310',
@@ -116,5 +161,67 @@ describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService
     });
     expect(waRes).toEqual({ success: true, channel: 'whatsapp', messageId: 'wa_p310_1' });
     expect(whatsapp.sendMessage).toHaveBeenCalledTimes(1);
+    expect(whatsapp.sendMessage).toHaveBeenCalledWith('biz_p310', {
+      to: '+18685550100',
+      body: 'WhatsApp body',
+    });
+  });
+
+  it('P310-05: neutralizes CRLF header injection in subject and HTML-escapes body and fromName (SEC-P310-1, SEC-P310-2)', async () => {
+    const gmail = { sendEmail: vi.fn(async () => ({ messageId: 'gmail_p310_sec' })) };
+    const whatsapp = { sendMessage: vi.fn(async () => ({ success: true, messageId: 'wa_p310_sec' })) };
+    const timeline = { recordContactEvent: vi.fn(async () => undefined) };
+    const events = { emit: vi.fn() };
+    const prisma = {
+      client: {
+        contact: {
+          findFirst: vi.fn(async () => ({
+            id: 'c_sec',
+            firstName: 'Ada',
+            lastName: 'Lovelace',
+            email: 'ada@example.test',
+            phone: null,
+            whatsappNumber: null,
+            preferredChannel: 'email',
+          })),
+        },
+      },
+    };
+
+    const sender = new AiMessageSenderService(
+      prisma as never,
+      events as never,
+      gmail as never,
+      whatsapp as never,
+      timeline as never,
+    );
+
+    await sender.sendMessage({
+      businessId: 'biz_sec',
+      contactId: 'c_sec',
+      channel: 'email',
+      subject: 'Invoice Ready\r\nBcc: attacker@evil.test\nX-Injected: 1',
+      body: 'Click <a href="https://evil.test">here</a> & \'confirm\'\nLine 2',
+      fromName: '<img src=x onerror="alert(1)">\r\nTeam & \'Ops\'',
+    });
+
+    expect(gmail.sendEmail).toHaveBeenCalledTimes(1);
+    const sent = gmail.sendEmail.mock.calls[0][0];
+    expect(sent.subject).toBe('Invoice Ready Bcc: attacker@evil.test X-Injected: 1');
+    expect(sent.subject).not.toMatch(/[\r\n]/);
+    expect(sent.htmlBody).toContain('Click &lt;a href=&quot;https://evil.test&quot;&gt;here&lt;/a&gt; &amp; &#39;confirm&#39;<br>Line 2');
+    expect(sent.htmlBody).toContain('— &lt;img src=x onerror=&quot;alert(1)&quot;&gt; Team &amp; &#39;Ops&#39;');
+    expect(sent.htmlBody).not.toContain('<img ');
+    expect(sent.htmlBody).not.toContain('<a href=');
+
+    // Blank / CRLF-only subject falls back cleanly to default subject.
+    await sender.sendMessage({
+      businessId: 'biz_sec',
+      contactId: 'c_sec',
+      channel: 'email',
+      subject: '  \r\n\t  ',
+      body: 'Plain message',
+    });
+    expect(gmail.sendEmail.mock.calls[1][0].subject).toBe('Message from your business');
   });
 });

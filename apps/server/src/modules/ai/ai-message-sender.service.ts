@@ -83,7 +83,7 @@ export class AiMessageSenderService {
       return { success: false, channel: 'email', error: 'Contact has no email address' };
     }
 
-    const subject = params.subject ?? 'Message from your business';
+    const subject = this.sanitizeSubject(params.subject);
 
     // D-82: the business's own Gmail is the only sender. There is no fallback
     // to the platform sender (it used to relay through the notifications
@@ -194,17 +194,29 @@ export class AiMessageSenderService {
     }
   }
 
-  private wrapHtmlBody(body: string, fromName?: string): string {
-    const sanitized = body
+  private sanitizeSubject(raw?: string): string {
+    const cleaned = (raw ?? '').replace(/[\r\n]+/g, ' ').trim();
+    return cleaned || 'Message from your business';
+  }
+
+  private escapeHtml(value: string): string {
+    return value
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/\n/g, '<br>');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  private wrapHtmlBody(body: string, fromName?: string): string {
+    const sanitizedBody = this.escapeHtml(body).replace(/\r\n|\r|\n/g, '<br>');
+    const cleanFromName = fromName ? fromName.replace(/[\r\n]+/g, ' ').trim() : '';
+    const sanitizedFrom = cleanFromName ? this.escapeHtml(cleanFromName) : '';
 
     return `<!DOCTYPE html>
 <html><body style="font-family:sans-serif;line-height:1.6;color:#333;">
-${sanitized}
-${fromName ? `<br><br>— ${fromName}` : ''}
+${sanitizedBody}
+${sanitizedFrom ? `<br><br>— ${sanitizedFrom}` : ''}
 </body></html>`;
   }
 
