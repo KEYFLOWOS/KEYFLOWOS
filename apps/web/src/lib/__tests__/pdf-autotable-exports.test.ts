@@ -298,7 +298,8 @@ describe("P306 R2: exportReportPDF", () => {
     expectHeadingOver("Top Revenue Clients", 2);
   });
   // R3-1 / R4-1: the break before the top clients (export-pdf: `if (y > 240)`), on each side of 240. The next y after
-  // the categories is 203.16 + 9.65 a + 3.65 b (a body rows, b extra lines from wrapped names), so names that wrap land
+  // the categories is 193.51 + 9.65 a + 3.65 b (a body rows, b extra lines from wrapped names; one plain row gives
+  // 203.16), so names that wrap land
   // it on either side of 240 by about 1 (WEDGE's measured pair; each fixture's y is checked first). R3's claim that a
   // wrapping name jumps the next y from 232.1 to 246.7 was wrong: that name wrapped onto four more lines.
   const words = (n: number) => Array.from({ length: n }, (_, i) => `word${i}`).join(" ");
@@ -333,11 +334,14 @@ describe("P306 R2: exportReportPDF", () => {
     expect(heading.y).toBeCloseTo(yAfter, 5);
     expectHeadingOver("Top Revenue Clients", 2);
   });
-  // R3-3 / R4-2: the break before the AI analysis (`if (y > 200)`), on each side of 200. No reachable next y lies
-  // between 166.86 and 203.16: the key metrics table always has its 8 rows, so with no table after it the next y is
-  // 166.86, and any table after it adds at least its heading, its head row, one body row and the gap, giving 203.16 or
-  // more. So thresholds from 167 to 203 are equivalent here (only a metrics value several hundred characters long,
-  // wrapping in the fixed table, could land a y inside the gap), and this pair is exact for what the export can draw.
+  // R3-3 / R4-2 / R5-1: the break before the AI analysis (`if (y > 200)`), on each side of 200, on page 1 and page 2.
+  // Page 1: the key metrics table always has its 8 rows, so with no table after it the next y is 166.86, and one
+  // plain row in the table after it gives 203.16. Page 2 is not bounded that way: the categories are uncapped
+  // (reports.service.ts:163-164) and the top clients are capped at 10, so with ordinary data the next y on page 2
+  // steps by 9.65 (12 categories and 10 clients: 176.23; 14 and 10: 195.53; 15 and 10: 205.18), and a wrapped name
+  // moves it by smaller steps. No threshold is equivalent in general. The fixtures below pin it from both sides: page
+  // 1 at 166.86 / 203.16, page 2 at 195.53 / 205.18 (ordinary data) and at 199.69 / 200.48 (a wrapped category name).
+  // So a threshold below 199.69, or at 200.48 or above, fails a test. Each fixture checks its own page and y first.
   it("R3-3: a next y above 200 (one client): the AI analysis starts page 2, at its top margin", async () => {
     const metrics = { ...reportMetrics(1), expenses: { ...reportMetrics(1).expenses, byCategory: [] } };
     const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
@@ -359,6 +363,35 @@ describe("P306 R2: exportReportPDF", () => {
     const heading = written.find((w) => w.text === "AI-Powered Analysis")!;
     expect(heading.page, "the AI analysis moved to a new page though it starts above y 200").toBe(1);
     expect(heading.y).toBeCloseTo(yAfter, 5);
+  });
+  const pageTwo = async (categories: number, clients: number, wrapWords = 0) => {
+    const m = reportMetrics(clients, categories);
+    if (wrapWords) m.expenses.byCategory[categories - 1] = { category: words(wrapWords), total: 900, count: 6 };
+    const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
+    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "Revenue grew.", metrics: m } as never);
+    onlyPdf();
+    expectInOrder(3);
+    const last = tables[2];
+    return { last, yAfter: last.finalY + 10, heading: written.find((w) => w.text === "AI-Powered Analysis")! };
+  };
+  it.each([
+    ["14 categories and 10 clients", 14, 10, 0, 195.53],
+    ["12 categories (the last a name of 150 words) and 3 clients", 12, 3, 150, 199.69],
+  ])("R5-1: page 2, a next y below 200 (%s): the AI analysis stays on page 2 at that y", async (_what, categories, clients, wrapWords, y) => {
+    const { last, yAfter, heading } = await pageTwo(categories, clients, wrapWords);
+    expect([last.startPage, last.endPage], "the top clients table is not on page 2").toEqual([2, 2]);
+    expect(yAfter, `the fixture's next y is not ${y}`).toBeCloseTo(y, 1);
+    expect(heading.page, "the AI analysis moved to a new page though it starts above y 200").toBe(2);
+    expect(heading.y).toBeCloseTo(yAfter, 5);
+  });
+  it.each([
+    ["15 categories and 10 clients", 15, 10, 0, 205.18],
+    ["10 categories (the last a name of 30 words) and 10 clients", 10, 10, 30, 200.48],
+  ])("R5-1: page 2, a next y above 200 (%s): the AI analysis starts page 3 at its top margin", async (_what, categories, clients, wrapWords, y) => {
+    const { last, yAfter, heading } = await pageTwo(categories, clients, wrapWords);
+    expect([last.startPage, last.endPage], "the top clients table is not on page 2").toEqual([2, 2]);
+    expect(yAfter, `the fixture's next y is not ${y}`).toBeCloseTo(y, 1);
+    expect([heading.page, heading.y], "the AI analysis was not moved to the top of page 3").toEqual([3, 15]);
   });
   it("the AI analysis starts below the last table (its y follows that table's end)", async () => {
     // No expense categories and one client: the top clients table ends on page 1 above y 200, where the analysis would
