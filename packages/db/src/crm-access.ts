@@ -50,6 +50,9 @@ export function defaultCrmAccessForLevel(level: string): Omit<CrmAccess, 'isOwne
   }
 }
 
+const hasOwn = (obj: Record<string, unknown>, key: string): boolean =>
+  Object.prototype.hasOwnProperty.call(obj, key) && obj[key] !== undefined;
+
 export function resolveCrmAccessFromRecords(
   user: { role?: string | null } | null | undefined,
   membership: { role: string; permissionScopes?: unknown } | null | undefined,
@@ -67,34 +70,60 @@ export function resolveCrmAccessFromRecords(
     return { ok: true, access: { ...FULL_ACCESS, isOwner: true, isSuperAdmin: false } };
   }
 
+  // D-71 / SEC-TGSA-1: a JSON array stored in permissionScopes is an explicit empty
+  // scope map (every module is 'none'), never a fallback to role defaults.
+  if (Array.isArray(membership.permissionScopes)) {
+    return {
+      ok: true,
+      access: { isOwner: false, isSuperAdmin: false, ...defaultCrmAccessForLevel('none') },
+    };
+  }
+
   const scopes =
-    membership.permissionScopes &&
-    typeof membership.permissionScopes === 'object' &&
-    !Array.isArray(membership.permissionScopes)
+    membership.permissionScopes && typeof membership.permissionScopes === 'object'
       ? (membership.permissionScopes as Record<string, unknown>)
       : null;
 
-  const rawLevel =
-    typeof scopes?.crm === 'string'
-      ? scopes.crm
-      : membership.role === 'ADMIN'
-        ? 'admin'
-        : 'read';
-  const baseLevel: CrmAccess['level'] =
-    rawLevel === 'admin' || rawLevel === 'write' || rawLevel === 'read' ? rawLevel : 'none';
+  let baseLevel: CrmAccess['level'];
+  if (scopes && hasOwn(scopes, 'crm')) {
+    const rawLevel = scopes.crm;
+    baseLevel =
+      rawLevel === 'admin' || rawLevel === 'write' || rawLevel === 'read' ? rawLevel : 'none';
+  } else {
+    baseLevel = membership.role === 'ADMIN' ? 'admin' : 'read';
+  }
 
   const defaults = defaultCrmAccessForLevel(baseLevel);
 
-  const viewOverride = typeof scopes?.crm_view === 'string' ? scopes.crm_view : undefined;
-  const editOverride =
-    scopes?.crm_edit === 'any' || scopes?.crm_edit === 'owned' || scopes?.crm_edit === 'none'
-      ? scopes.crm_edit
-      : undefined;
-  const reassignOverride = typeof scopes?.crm_reassign === 'string' ? scopes.crm_reassign : undefined;
-  const deleteOverride =
-    scopes?.crm_delete === 'any' || scopes?.crm_delete === 'owned' || scopes?.crm_delete === 'none'
-      ? scopes.crm_delete
-      : undefined;
+  // Preserve K2 parity with JobRolePolicyService.crmWithheld: empty-string crm_view
+  // falls back to defaults.viewAll, while non-string or unrecognized non-empty values fail closed.
+  const viewAll =
+    scopes && hasOwn(scopes, 'crm_view')
+      ? typeof scopes.crm_view === 'string'
+        ? scopes.crm_view
+          ? scopes.crm_view === 'all'
+          : defaults.viewAll
+        : false
+      : defaults.viewAll;
+
+  const editScope: CrmAccess['editScope'] =
+    scopes && hasOwn(scopes, 'crm_edit')
+      ? scopes.crm_edit === 'any' || scopes.crm_edit === 'owned' || scopes.crm_edit === 'none'
+        ? scopes.crm_edit
+        : 'none'
+      : defaults.editScope;
+
+  const reassign =
+    scopes && hasOwn(scopes, 'crm_reassign')
+      ? scopes.crm_reassign === 'true' || scopes.crm_reassign === 'yes'
+      : defaults.reassign;
+
+  const deleteScope: CrmAccess['deleteScope'] =
+    scopes && hasOwn(scopes, 'crm_delete')
+      ? scopes.crm_delete === 'any' || scopes.crm_delete === 'owned' || scopes.crm_delete === 'none'
+        ? scopes.crm_delete
+        : 'none'
+      : defaults.deleteScope;
 
   return {
     ok: true,
@@ -102,15 +131,56 @@ export function resolveCrmAccessFromRecords(
       isOwner: false,
       isSuperAdmin: false,
       level: baseLevel,
-      viewAll: viewOverride !== undefined ? viewOverride === 'all' : defaults.viewAll,
-      editScope: editOverride ?? defaults.editScope,
-      reassign:
-        reassignOverride !== undefined
-          ? reassignOverride === 'true' || reassignOverride === 'yes'
-          : defaults.reassign,
-      deleteScope: deleteOverride ?? defaults.deleteScope,
+      viewAll,
+      editScope,
+      reassign,
+      deleteScope,
     },
   };
+}
+
+/**
+ * Resolve the effective CRM module-scope level for module-level gating
+ * (parity with REST `ModuleScopeGuard` / D-71 / D-114 / D-140).
+ *
+ * Unlike `resolveCrmAccessFromRecords` (which assumes `ModuleScopeGuard` already
+ * ran on REST), this helper enforces:
+ * - JSON arrays or non-object non-null `permissionScopes` -> `'none'` (fail closed).
+ * - Explicit scope maps bind OWNER, ADMIN, and STAFF alike (D-140): if `crm` is
+ *   present, it must be `'admin' | 'write' | 'read'` (else `'none'`); if `crm` is
+ *   omitted on a non-null scope map, it is `'none'` (except non-OWNER maps that
+ *   contain exclusively `crm_*` sub-permission overrides, which inherit the role
+ *   default so `{ crm_view: 'owned' }` continues to narrow view scope without
+ *   silently dropping read access).
+ */
+export function resolveCrmModuleLevel(
+  user: { role?: string | null } | null | undefined,
+  membership: { role: string; permissionScopes?: unknown } | null | undefined,
+): CrmAccess['level'] {
+  if (!user) return 'none';
+  if (user.role === 'SUPER_ADMIN') return 'admin';
+  if (!membership) return 'none';
+
+  const raw = membership.permissionScopes;
+  if (raw === null || raw === undefined) {
+    return membership.role === 'OWNER' || membership.role === 'ADMIN' ? 'admin' : 'read';
+  }
+  if (Array.isArray(raw) || typeof raw !== 'object') {
+    return 'none';
+  }
+
+  const scopes = raw as Record<string, unknown>;
+  if (hasOwn(scopes, 'crm')) {
+    const v = scopes.crm;
+    return v === 'admin' || v === 'write' || v === 'read' ? v : 'none';
+  }
+
+  const keys = Object.keys(scopes);
+  if (membership.role !== 'OWNER' && keys.length > 0 && keys.every((k) => k.startsWith('crm_'))) {
+    return membership.role === 'ADMIN' ? 'admin' : 'read';
+  }
+
+  return 'none';
 }
 
 /**

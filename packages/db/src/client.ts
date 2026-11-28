@@ -729,6 +729,7 @@ export * from "@prisma/client";
 export {
   defaultCrmAccessForLevel,
   resolveCrmAccessFromRecords,
+  resolveCrmModuleLevel,
   visibilityClause,
 } from "./crm-access";
 export type { CrmAccess, CrmAccessResolution, CrmVisibilityClause } from "./crm-access";

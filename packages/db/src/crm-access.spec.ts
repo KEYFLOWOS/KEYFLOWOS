@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   defaultCrmAccessForLevel,
   resolveCrmAccessFromRecords,
+  resolveCrmModuleLevel,
   visibilityClause,
   type CrmAccess,
 } from './crm-access';
@@ -88,19 +89,110 @@ describe('crm-access shared rules (P283)', () => {
       });
     });
 
-    it('fails closed on unknown crm level or array permissionScopes', () => {
-      const unknownLevel = resolveCrmAccessFromRecords(
-        { role: 'USER' },
-        { role: 'STAFF', permissionScopes: { crm: 'superpower' } },
-      );
-      expect(unknownLevel.ok && unknownLevel.access.level).toBe('none');
-      expect(unknownLevel.ok && unknownLevel.access.viewAll).toBe(false);
+    it('fails closed on JSON array permissionScopes (D-71 / SEC-TGSA-1)', () => {
+      for (const scopes of [[], ['crm']]) {
+        for (const role of ['STAFF', 'ADMIN']) {
+          const res = resolveCrmAccessFromRecords({ role: 'USER' }, { role, permissionScopes: scopes });
+          expect(res).toEqual({
+            ok: true,
+            access: { isOwner: false, isSuperAdmin: false, ...defaultCrmAccessForLevel('none') },
+          });
+        }
+      }
+    });
 
-      const arrayScopes = resolveCrmAccessFromRecords(
+    it('fails closed on unrecognized or non-string crm and crm_* overrides', () => {
+      const badLevel = resolveCrmAccessFromRecords(
         { role: 'USER' },
-        { role: 'STAFF', permissionScopes: ['crm'] },
+        { role: 'ADMIN', permissionScopes: { crm: 'superpower' } },
       );
-      expect(arrayScopes.ok && arrayScopes.access.level).toBe('read');
+      expect(badLevel.ok && badLevel.access.level).toBe('none');
+      expect(badLevel.ok && badLevel.access.viewAll).toBe(false);
+
+      for (const badCrm of [false, null, 123, '']) {
+        const res = resolveCrmAccessFromRecords(
+          { role: 'USER' },
+          { role: 'ADMIN', permissionScopes: { crm: badCrm } },
+        );
+        expect(res.ok && res.access.level).toBe('none');
+        expect(res.ok && res.access.viewAll).toBe(false);
+      }
+
+      const invalidStrings = resolveCrmAccessFromRecords(
+        { role: 'USER' },
+        {
+          role: 'ADMIN',
+          permissionScopes: {
+            crm: 'admin',
+            crm_view: 'invalid',
+            crm_edit: 'invalid',
+            crm_reassign: 'invalid',
+            crm_delete: 'invalid',
+          },
+        },
+      );
+      expect(invalidStrings).toEqual({
+        ok: true,
+        access: {
+          isOwner: false,
+          isSuperAdmin: false,
+          level: 'admin',
+          viewAll: false,
+          editScope: 'none',
+          reassign: false,
+          deleteScope: 'none',
+        },
+      });
+
+      const nonStrings = resolveCrmAccessFromRecords(
+        { role: 'USER' },
+        {
+          role: 'ADMIN',
+          permissionScopes: {
+            crm: 'admin',
+            crm_view: false,
+            crm_edit: false,
+            crm_reassign: false,
+            crm_delete: false,
+          },
+        },
+      );
+      expect(nonStrings).toEqual({
+        ok: true,
+        access: {
+          isOwner: false,
+          isSuperAdmin: false,
+          level: 'admin',
+          viewAll: false,
+          editScope: 'none',
+          reassign: false,
+          deleteScope: 'none',
+        },
+      });
+    });
+
+    it('preserves K2 parity for empty-string crm_view falling back to defaults.viewAll', () => {
+      const res = resolveCrmAccessFromRecords(
+        { role: 'USER' },
+        { role: 'STAFF', permissionScopes: { crm: 'write', crm_view: '' } },
+      );
+      expect(res.ok && res.access.viewAll).toBe(true);
+    });
+  });
+
+  describe('resolveCrmModuleLevel (D-71 / D-114 / D-140 parity)', () => {
+    it('enforces explicit scope maps on OWNER, ADMIN, and STAFF alike', () => {
+      expect(resolveCrmModuleLevel({ role: 'SUPER_ADMIN' }, null)).toBe('admin');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'OWNER', permissionScopes: null })).toBe('admin');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'OWNER', permissionScopes: { crm: 'none' } })).toBe('none');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'OWNER', permissionScopes: { revenue: 'admin' } })).toBe('none');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'OWNER', permissionScopes: {} })).toBe('none');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'OWNER', permissionScopes: [] })).toBe('none');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'STAFF', permissionScopes: { revenue: 'read' } })).toBe('none');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'ADMIN', permissionScopes: {} })).toBe('none');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'STAFF', permissionScopes: ['crm'] })).toBe('none');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'STAFF', permissionScopes: { crm_view: 'owned' } })).toBe('read');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'STAFF', permissionScopes: { crm: 'write' } })).toBe('write');
     });
   });
 
