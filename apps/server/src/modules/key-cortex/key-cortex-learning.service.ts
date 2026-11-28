@@ -250,7 +250,7 @@ export class KeyCortexLearningService {
         });
       }
 
-      await this.persistOutcomeLogs(input, lessons, confidenceDelta);
+      await this.persistOutcomeLogs({ ...input, userId: normalizedUserId }, lessons, confidenceDelta);
 
       this.logger.debug(
         `[recordFeedback] Recorded ${input.userResponse} feedback for session ${input.sessionId}`,

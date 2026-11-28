@@ -184,6 +184,39 @@ describe('KeyCortexLearningService', () => {
     expect(mockPrisma.client.keyEvolutionLog.create).not.toHaveBeenCalled();
   });
 
+  it('recordFeedback rejects blank/whitespace businessId or sessionId and normalizes whitespace-only userId consistently across cognitionMemory, genomeRecommendationOutcome, and keyEvolutionLog', async () => {
+    const mockPrisma = createMockPrisma([]);
+    const service = createService(mockPrisma, false);
+
+    await service.recordFeedback({ sessionId: 'sess_ws', businessId: '   ', userResponse: 'accepted' });
+    await service.recordFeedback({ sessionId: '   ', businessId: 'biz_1', userResponse: 'accepted' });
+    expect(mockPrisma.client.cognitionMemory.findFirst).not.toHaveBeenCalled();
+    expect(mockPrisma.client.cognitionMemory.create).not.toHaveBeenCalled();
+
+    await service.recordFeedback({
+      sessionId: 'sess_ws',
+      businessId: 'biz_1',
+      userId: '   ',
+      userResponse: 'accepted',
+    });
+
+    expect(mockPrisma.client.cognitionMemory.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ businessId: 'biz_1', userId: null }),
+      }),
+    );
+    expect(mockPrisma.client.genomeRecommendationOutcome.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ businessId: 'biz_1', decidedBy: null }),
+      }),
+    );
+    expect(mockPrisma.client.keyEvolutionLog.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ businessId: 'biz_1', userId: 'system' }),
+      }),
+    );
+  });
+
   it('retrieveLessons returns formatted lessons relevant to query', async () => {
     const memories = [
       {
