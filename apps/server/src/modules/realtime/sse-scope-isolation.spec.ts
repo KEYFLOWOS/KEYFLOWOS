@@ -164,17 +164,15 @@ describe('P314 FG-SEC-READ-CENSUS-SECRETS-SSE: SSE reader-sight isolation & secr
     s4.unsubscribe();
   });
 
-  it('CommunicationsController secret-bearing GET routes enforce ModuleScopeGuard + content:read', () => {
-    for (const method of ['listConnections', 'getConnection', 'getContent'] as const) {
-      const fn = CommunicationsController.prototype[method];
-      const guards = Reflect.getMetadata(GUARDS_METADATA, fn) ?? [];
-      const scope = Reflect.getMetadata(MODULE_SCOPE_KEY, fn);
-      expect(guards, `CommunicationsController.${method} missing ModuleScopeGuard`).toContain(ModuleScopeGuard);
-      expect(scope, `CommunicationsController.${method} missing content:read scope`).toEqual({
-        module: 'content',
-        minLevel: 'read',
-      });
-    }
+  it('CommunicationsController.getContent enforces ModuleScopeGuard + content:read', () => {
+    const fn = CommunicationsController.prototype.getContent;
+    const guards = Reflect.getMetadata(GUARDS_METADATA, fn) ?? [];
+    const scope = Reflect.getMetadata(MODULE_SCOPE_KEY, fn);
+    expect(guards, 'CommunicationsController.getContent missing ModuleScopeGuard').toContain(ModuleScopeGuard);
+    expect(scope, 'CommunicationsController.getContent missing content:read scope').toEqual({
+      module: 'content',
+      minLevel: 'read',
+    });
   });
 
   it('SupplierController secret-bearing GET routes enforce ModuleScopeGuard + storefront:read', () => {

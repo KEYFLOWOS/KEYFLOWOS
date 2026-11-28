@@ -1,6 +1,13 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Subject, Observable } from 'rxjs';
+import { filter, finalize } from 'rxjs/operators';
+import type { ModuleSight } from '../key-cortex/key-cortex-prompt-context.service';
+import {
+  backstopTextStatesExpense,
+  backstopTextStatesMoney,
+  backstopTextStatesSecret,
+} from '../key-cortex/memory-class-read-projection';
 
 export interface StreamEnvelope {
   data: {
@@ -9,6 +16,34 @@ export interface StreamEnvelope {
     businessId: string;
     payload: Record<string, unknown>;
   };
+}
+
+/**
+ * P314 FG-SEC-READ-CENSUS-SECRETS-SSE: per-event module-scope filter for
+ * EventStreamController SSE subscribers (fail-closed on unknown event prefixes,
+ * unconditional secret defense, and money/expense backstop on anomaly events).
+ */
+export function canReadStreamEvent(envelope: StreamEnvelope, sight: ModuleSight): boolean {
+  const { type, payload } = envelope.data;
+  const serialized = JSON.stringify(payload ?? null);
+  if (backstopTextStatesSecret(type) || backstopTextStatesSecret(serialized)) {
+    return false;
+  }
+
+  if (type.startsWith('content_request.')) {
+    return sight('content');
+  }
+  if (type.startsWith('evidence.') || type.startsWith('task.')) {
+    return sight('operations');
+  }
+  if (type === 'anomaly.detected' || type.startsWith('anomaly.')) {
+    if (!sight('operations')) return false;
+    const text = `${type} ${serialized}`;
+    if (backstopTextStatesMoney(text) && !sight('revenue')) return false;
+    if (backstopTextStatesExpense(text) && !sight('expenses')) return false;
+    return true;
+  }
+  return false;
 }
 
 @Injectable()
@@ -20,13 +55,19 @@ export class EventStreamService implements OnModuleInit {
     this.logger.log('EventStreamService initialized');
   }
 
-  subscribe(businessId: string): { observable: Observable<StreamEnvelope>; cleanup: () => void } {
+  subscribe(
+    businessId: string,
+    predicate?: (envelope: StreamEnvelope) => boolean,
+  ): { observable: Observable<StreamEnvelope>; cleanup: () => void } {
     const subject = new Subject<StreamEnvelope>();
     const set = this.streams.get(businessId) ?? new Set();
     set.add(subject);
     this.streams.set(businessId, set);
 
+    let cleaned = false;
     const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
       const s = this.streams.get(businessId);
       if (s) {
         s.delete(subject);
@@ -35,7 +76,8 @@ export class EventStreamService implements OnModuleInit {
       subject.complete();
     };
 
-    return { observable: subject.asObservable(), cleanup };
+    const base$ = predicate ? subject.pipe(filter(predicate)) : subject.asObservable();
+    return { observable: base$.pipe(finalize(cleanup)), cleanup };
   }
 
   broadcast(businessId: string, type: string, payload: Record<string, unknown>): void {

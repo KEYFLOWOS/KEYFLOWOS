@@ -4,6 +4,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { TimelineService } from '../timeline/timeline.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { RealtimeService } from '../realtime/realtime.service';
+import { isCanonicalModule } from '../../core/authority/module-vocabulary';
 import { contactVisibilityFilter, resolveCrmAccess, type CrmAccess } from '../crm/crm-permissions.helper';
 import { CreateCommandItemDto } from './dto/create-command-item.dto';
 import { UpdateCommandItemDto } from './dto/update-command-item.dto';
@@ -192,6 +193,7 @@ export class CommandService {
       businessId,
       type: 'command.created',
       payload: { id: item.id, title: shown, status: item.status, category: item.category },
+      requiredModule: item.sourceModule && isCanonicalModule(item.sourceModule) ? item.sourceModule : null,
     });
     // Notify for high-priority or approval-required commands
     if (item.requiresApproval || item.priority >= 80 || item.riskTier >= 3) {
@@ -432,6 +434,7 @@ export class CommandService {
       businessId,
       type: 'command.updated',
       payload: { id: updated.id, title: channelTitle(updated), status: updated.status },
+      requiredModule: updated.sourceModule && isCanonicalModule(updated.sourceModule) ? updated.sourceModule : null,
     });
 
     return { ...updated, alreadyDischarged: false };
@@ -613,6 +616,7 @@ export class CommandService {
       businessId,
       type: 'command.completed',
       payload: { id: item.id, title: channelTitle(existing) },
+      requiredModule: existing.sourceModule && isCanonicalModule(existing.sourceModule) ? existing.sourceModule : null,
     });
     return item;
   }
@@ -642,6 +646,7 @@ export class CommandService {
       businessId,
       type: 'command.assigned',
       payload: { id: item.id, title: channelTitle(existing, item), ownerType, ownerId },
+      requiredModule: existing.sourceModule && isCanonicalModule(existing.sourceModule) ? existing.sourceModule : null,
     });
     return item;
   }
