@@ -1,38 +1,18 @@
 # REST Read-Side Scope Census (SWP-READ-SCOPE-CENSUS)
 
-Every membership-only `@Get(...)` route under `apps/server/src` (`modules/`, `core/`, and the app root)
+Every membership-only `@Get(...)` and `@Sse(...)` route under `apps/server/src` (`modules/`, `core/`, and the app root)
 that runs a member guard (`AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`) without an enforced
-`@RequireModuleScope` + `ModuleScopeGuard`, plus pinned V1 plan `applied` and `secret-read` GET rows.
-Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01`–`RCEN-04`).
+`@RequireModuleScope` + `ModuleScopeGuard`, plus pinned V1 plan `applied` and `secret-read` rows.
+Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01`–`RCEN-06`).
 
-## Stop-the-Line Secret-Read Findings (Immediate P0 Follow-Up Required)
+## Resolved Stop-the-Line Secret-Read Findings (Mitigated in P149 + P314)
 
-1. **`PortalController.listAccess` (`GET /portal/businesses/:businessId/access`)** — **UNPROTECTED MEMBERSHIP-ONLY SECRET READ.**
-   Runs only `AuthGuard`, `BusinessGuard`, `RateLimitGuard` (no `@RequireModuleScope`, no `ModuleScopeGuard`).
-   `PortalService.list` returns raw `PortalAccess` rows including live 32-byte hex bearer `token`s without applying `portalAccessView`.
-   As `portal-access-view.ts` notes, whoever holds the token reads that contact's invoices, projects, and bookings without logging in.
-   Any STAFF member with `crm:none` / `revenue:none` / `bookings:none` / `projects:none` can harvest every client portal token.
-   **Recommended P0 fix:** gate on `crm:read` and redact `token` via `portalAccessView` unless the caller holds `crm:write`.
+All four stop-the-line secret-read classes previously flagged here are now resolved and pinned by `RCEN-06` (zero `STOP-THE-LINE` entries allowed):
 
-2. **`IntegrationHubController.getDashboard` (`GET /integration-hub/businesses/:businessId/dashboard`)** — **UNREDACTED SECRET FIELDS ON `connect:read` ROUTE.**
-   Although gated on `@RequireModuleScope('connect', 'read')` (which defaults to `none` for all roles), `IntegrationHubService.getDashboard`
-   returns raw `IntegrationConnection` rows (`connection: c ?? null`) including `authData` and `authDataRef` without stripping
-   (unlike `KeyConnectorController.getConnections`, which applies `connectionView`).
-   **Recommended P0 fix:** project `IntegrationConnection` rows through a strict allowlist that strips `authData` and `authDataRef`.
-
-3. **`SupplierController.getSupplierProduct` (`GET /supplier/businesses/:businessId/supplier-products/:supplierProductId`) & `SupplierController.getProductSourceLinks` (`GET /supplier/businesses/:businessId/products/:productId/source-links`)** — **UNSTRIPPED NESTED `SupplierConnection.credentials` RETURN.**
-   Both routes run only `AuthGuard`, `BusinessGuard`, `CrmRateLimitGuard` (no `@RequireModuleScope`, no `ModuleScopeGuard`).
-   `SupplierService.getSupplierProduct` (`include: { supplierConnection: true }`) and `SupplierService.getProductSourceLinks`
-   (`include: { supplierProduct: { include: { supplierConnection: true } } }`) serialize the raw `SupplierConnection.credentials`
-   column (`enc:v1:...`) to any business member without projection/stripping.
-   **Tracked follow-up:** `FU-SUPPLIER-CREDENTIALS-NESTED-INCLUDE` (replace `supplierConnection: true` with an explicit non-secret `select:` and gate on `storefront:read`).
-
-4. **`CommunicationsController.getContent` (`GET /communications/businesses/:businessId/content/:id`), `CommunicationsController.getConnection` (`GET /communications/businesses/:businessId/connections/:id`), & `CommunicationsController.listConnections` (`GET /communications/businesses/:businessId/connections`)** — **UNSTRIPPED NESTED `ChannelDestination.destinationMeta` PAGE `accessToken`.**
-   All three routes run only `AuthGuard` + `BusinessGuard` (no `@RequireModuleScope`, no `ModuleScopeGuard`).
-   `getContent` includes `deliveries: { include: { destination: true } }`, returning raw `ChannelDestination.destinationMeta`
-   (including Facebook/Instagram page `accessToken`) directly to any business member; `getConnection` and `listConnections` call
-   `stripSecrets` on top-level `ChannelConnection.token`/`refreshToken` ONLY, leaving nested `destinations[].destinationMeta` unstripped.
-   **Tracked P0 follow-up:** `FU-COMMS-DESTINATION-META-SECRETS` (apply `stripSecretsFromDestination` to nested `destination`/`destinations` across all three reads and gate on `content:read`).
+1. **`PortalController.listAccess` (`GET /portal/businesses/:businessId/access`)** — **RESOLVED (P149)**: gated on `crm:read` (`ModuleScopeGuard`) and redacts `token` via `portalAccessView` unless the caller holds `crm:write`.
+2. **`IntegrationHubController.getDashboard` (`GET /integration-hub/businesses/:businessId/dashboard`)** — **RESOLVED (P149)**: gated on `connect:read` and projects `IntegrationConnection` through `stripIntegrationConnectionSecrets` (strips `authData` and `authDataRef`).
+3. **`SupplierController.getSupplierProduct` & `SupplierController.getProductSourceLinks`** — **RESOLVED (P149 + P314)**: `SupplierService` strips `SupplierConnection.credentials` (`select: SUPPLIER_CONNECTION_SAFE_SELECT`, P149) and both routes enforce `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` (P314).
+4. **`CommunicationsController.getContent`, `getConnection`, & `listConnections`** — **RESOLVED (P149 + P314)**: `stripConnectionSecrets` / `stripDestinationSecrets` strip top-level tokens and nested `destinationMeta` secrets across all three routes (P149); `getContent` enforces `@RequireModuleScope('content', 'read')` + `ModuleScopeGuard` (P314); `getConnection` and `listConnections` stay membership-readable per `SWEEP-P0-SCOPES` `[CHN-C02]`/`[CHN-06]`.
 
 ## High-Priority Non-Secret Findings
 
@@ -46,15 +26,15 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 
 ## Summary
 
-- Total `@Get` routes scanned in `apps/server/src`: **1000**
+- Total `@Get` routes scanned in `apps/server/src`: **1000** (plus **5** member `@Sse` routes)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **921**
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **318**
-- Membership-only `@Get` routes (unenforced population): **603**
-- Total rows pinned in this census: **609** (603 membership-only + 6 pinned enforced `applied`/`secret-read`)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **321**
+- Membership-only `@Get` routes (unenforced population): **600** (plus **5** member `@Sse` routes)
+- Total rows pinned in this census: **614** (600 membership-only GET + 5 member SSE + 9 pinned enforced `applied`/`secret-read`)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 3 |
+| applied | 5 |
 | exempt-admin | 27 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -63,7 +43,7 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 | exempt-owner | 1 |
 | exempt-public | 4 |
 | exempt-system | 10 |
-| open | 439 |
+| open | 442 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
