@@ -6,7 +6,7 @@
  *
  *   file                                    salt                        prod guard
  *   core/crypto/token-crypto.ts             keyflow-token-salt-v1       throws
- *   packages/db .../token-encryption.ts     keyflow-token-salt-v1       NONE
+ *   packages/db .../token-encryption.ts     keyflow-token-salt-v1       throws
  *   core/connectors/connector-credentials   connector-credentials-salt  throws
  *   modules/supplier/credentials.util.ts    supplier-credentials-salt   throws
  *   packages/api/src/lib/credentials.ts     supplier-credentials-salt   throws
@@ -163,10 +163,8 @@ describe('the enc:v1: scheme', () => {
       'an implementation lost its production guard. Without one, a deployment ' +
         'missing CONNECTOR_CREDENTIALS_KEY / CREDENTIALS_ENCRYPTION_KEY / ' +
         'JWT_SECRET encrypts with a key derived from a constant in this ' +
-        'repository, which is not encryption. packages/db is the existing ' +
-        'exception and is listed; adding a throw there would turn a silent ' +
-        'weakness into a failed boot, so it needs a deploy that sets the key ' +
-        'first.',
+        'repository, which is not encryption. Every enc:v1: implementation must ' +
+        'refuse to run in production without a real key.',
     ).toEqual(NO_PRODUCTION_GUARD.sort());
   });
 });

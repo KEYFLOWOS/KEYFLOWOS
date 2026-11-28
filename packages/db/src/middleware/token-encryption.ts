@@ -20,14 +20,23 @@ const KEY_ENV_CHAIN = [
 
 export type TokenEncryptionKeyVar = (typeof KEY_ENV_CHAIN)[number];
 
+const DEV_FALLBACK_SECRET = 'dev-only-local-key-not-for-production';
+const CORE_CHAIN_EXTRA_VAR = 'DRIVE_TOKEN_ENCRYPTION_SECRET';
+
 /**
  * Which env var this module's key derivation actually consults right now, or
- * null when none is set (the in-repo dev fallback). Derived from the SAME
- * chain getDerivedKey() uses, so a witness can never name a variable the
- * encryption layer no longer honors.
+ * null when none is set (or only blank / the in-repo dev fallback literal is
+ * set). Derived from the SAME chain getDerivedKey() uses, so a witness can
+ * never name a variable the encryption layer no longer honors.
  */
 export function tokenEncryptionKeySource(): TokenEncryptionKeyVar | null {
-  return KEY_ENV_CHAIN.find((k) => process.env[k]) ?? null;
+  return (
+    KEY_ENV_CHAIN.find((k) => {
+      const value = process.env[k];
+      const trimmed = value?.trim();
+      return Boolean(trimmed && trimmed !== DEV_FALLBACK_SECRET);
+    }) ?? null
+  );
 }
 
 // scryptSync is synchronous and deliberately slow; deriving on every token read
@@ -46,9 +55,6 @@ function deriveOnce(secret: string): Buffer {
   return key;
 }
 
-const DEV_FALLBACK_SECRET = 'dev-only-local-key-not-for-production';
-const CORE_CHAIN_EXTRA_VAR = 'DRIVE_TOKEN_ENCRYPTION_SECRET';
-
 export type TokenEncryptionKeyLabel =
   | 'plaintext'
   | 'current'
@@ -59,7 +65,15 @@ export type TokenEncryptionKeyLabel =
 function getDerivedKey(): Buffer {
   const source = tokenEncryptionKeySource();
   const secret = source ? process.env[source] : undefined;
-  return deriveOnce(secret || DEV_FALLBACK_SECRET);
+  if (!secret) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error(
+        `Token encryption requires a real key in ${KEY_ENV_CHAIN.join(', ')} when NODE_ENV === 'production'`,
+      );
+    }
+    return deriveOnce(DEV_FALLBACK_SECRET);
+  }
+  return deriveOnce(secret);
 }
 
 export function encryptToken(plaintext: string | null | undefined): string | null {
