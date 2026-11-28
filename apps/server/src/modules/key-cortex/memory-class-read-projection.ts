@@ -1331,3 +1331,74 @@ export function projectEpisodicLogRowsForReader<T extends EpisodicLogReadRow>(
 
   return rows.filter((row) => evaluate(row).allowed);
 }
+
+export interface CognitiveEventReadRow {
+  id?: string;
+  sourceType?: string | null;
+  sourceId?: string | null;
+  eventType?: string | null;
+  payload?: unknown;
+}
+
+/**
+ * Classifies and evaluates a raw `CognitiveEvent` row for a reader using its
+ * sourceType, eventType, payload module hints, and text backstops.
+ */
+export function evaluateCognitiveEventForReader(
+  row: CognitiveEventReadRow,
+  ctx: MemoryReaderContext,
+): MemoryAccessDecision {
+  const payloadMod =
+    row.payload && typeof row.payload === 'object' && !Array.isArray(row.payload)
+      ? (row.payload as Record<string, unknown>).module
+      : undefined;
+  const scopes = modulesFromIdentifiers(
+    row.sourceType,
+    row.eventType,
+    typeof payloadMod === 'string' ? payloadMod : null,
+  );
+  const isMoney =
+    scopes.includes('revenue') ||
+    scopes.includes('expenses') ||
+    isMoneyLabel(row.sourceType) ||
+    isMoneyLabel(row.eventType);
+  const texts = [row.sourceType, row.eventType, safeJsonText(row.payload)];
+  return evaluateMemoryClassAccess(
+    {
+      dataClass: isMoney ? 'REVENUE' : 'GENERAL',
+      moduleScope: scopes,
+      hasOwnerColumn: false,
+      backstopTexts: texts,
+    },
+    ctx,
+  );
+}
+
+/** Projects `CognitiveEvent` rows for `ctx` respecting `MEMORY_CLASS_READ=OFF|SHADOW|ACTIVE`. */
+export function projectCognitiveEventRowsForReader<T extends CognitiveEventReadRow>(
+  rows: readonly T[],
+  ctx: MemoryReaderContext,
+  opts: RowProjectionOptions<T> = {},
+): T[] {
+  const mode = getMemoryClassReadMode();
+  const legacyPredicate = opts.legacyFilter ?? (() => true);
+  if (mode === 'OFF') return rows.filter(legacyPredicate);
+
+  const evaluate = (row: T) => evaluateCognitiveEventForReader(row, ctx);
+
+  if (mode === 'SHADOW') {
+    return runCrashIsolatedShadow({
+      rows,
+      store: 'cognitive_event',
+      path: opts.path ?? 'cognitive_event',
+      businessId: opts.businessId ?? 'unknown',
+      readerPresent: ctx.reader !== null,
+      logger: opts.logger,
+      idOf: (row) => row.id,
+      legacyFilter: legacyPredicate,
+      evaluate,
+    });
+  }
+
+  return rows.filter((row) => evaluate(row).allowed);
+}

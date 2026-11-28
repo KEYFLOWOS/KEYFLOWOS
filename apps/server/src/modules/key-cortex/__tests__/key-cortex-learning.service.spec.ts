@@ -9,6 +9,7 @@ function createMockPrisma(memories: any[] = []) {
         findFirst: vi.fn().mockResolvedValue(memories[0] ?? null),
         findMany: vi.fn().mockResolvedValue(memories),
         update: vi.fn().mockResolvedValue({ id: 'cm_1' }),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
         count: vi.fn().mockResolvedValue(0),
       },
       genomeRecommendationOutcome: {
@@ -64,7 +65,7 @@ describe('KeyCortexLearningService', () => {
     );
   });
 
-  it('recordFeedback updates existing cognition memory and extracts lessons', async () => {
+  it('recordFeedback updates existing cognition memory scoped by businessId and extracts lessons', async () => {
     const existing = {
       id: 'cm_1',
       query: 'How do I grow revenue?',
@@ -79,13 +80,20 @@ describe('KeyCortexLearningService', () => {
     await service.recordFeedback({
       sessionId: 'sess_1',
       businessId: 'biz_1',
+      userId: 'user_1',
       userResponse: 'accepted',
       actualOutcome: 'Revenue increased 10%',
     });
 
-    expect(mockPrisma.client.cognitionMemory.update).toHaveBeenCalledWith(
+    expect(mockPrisma.client.cognitionMemory.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { id: 'cm_1' },
+        where: { sessionId: 'sess_1', businessId: 'biz_1', userId: 'user_1' },
+      }),
+    );
+
+    expect(mockPrisma.client.cognitionMemory.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'cm_1', businessId: 'biz_1', userId: 'user_1' },
         data: expect.objectContaining({
           userResponse: 'accepted',
           actualOutcome: 'Revenue increased 10%',
@@ -119,8 +127,15 @@ describe('KeyCortexLearningService', () => {
       userResponse: 'rejected',
     });
 
-    expect(mockPrisma.client.cognitionMemory.update).toHaveBeenCalledWith(
+    expect(mockPrisma.client.cognitionMemory.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
+        where: { sessionId: 'sess_1', businessId: 'biz_1' },
+      }),
+    );
+
+    expect(mockPrisma.client.cognitionMemory.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'cm_1', businessId: 'biz_1' },
         data: expect.objectContaining({
           userResponse: 'rejected',
           lessonsLearned: expect.arrayContaining([

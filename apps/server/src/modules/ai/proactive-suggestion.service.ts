@@ -52,21 +52,34 @@ export class ProactiveSuggestionService {
    * Stores suggestions in AiMemory with 24h expiry.
    * Respects cooldown — same category not suggested twice within 24h.
    */
-  async generateSuggestions(businessId: string): Promise<ChatSuggestion[]> {
+  async generateSuggestions(
+    businessId: string,
+    readerContext?: MemoryReaderContext,
+  ): Promise<ChatSuggestion[]> {
     const settings = await this.governance.getAutonomySettings(businessId);
     if (settings.mode === 'restricted' || settings.mode === 'advisory') {
       return [];
     }
 
-    // Get existing suggestions to check cooldown
-    const recentSuggestions = await this.prisma.client.aiMemory.findMany({
+    // Get existing suggestions to check cooldown, projecting through MEM-CLASS-READ.
+    const rawRecentSuggestions = await this.prisma.client.aiMemory.findMany({
       where: {
         businessId,
         category: 'suggestion',
         createdAt: { gte: new Date(Date.now() - SUGGESTION_COOLDOWN_HOURS * 60 * 60 * 1000) },
       },
-      select: { key: true, value: true },
+      select: { id: true, category: true, key: true, value: true, dataClass: true, moduleScope: true },
     });
+    const recentSuggestions = readerContext
+      ? projectAiMemoryRowsForReader(rawRecentSuggestions, readerContext, {
+          path: 'ProactiveSuggestionService.generateSuggestions',
+          businessId,
+          logger: this.logger,
+        })
+      : filterOutSecretRows(rawRecentSuggestions, (s) => ({
+          dataClass: s.dataClass,
+          texts: [s.key, s.value],
+        }));
     const recentCategories = new Set(recentSuggestions.map(s => s.key.split('_')[0]));
 
     // Scan for insights
@@ -81,7 +94,6 @@ export class ProactiveSuggestionService {
 
       const suggestion = this.insightToSuggestion(insight);
       if (suggestion) {
-        suggestions.push(suggestion);
         // Store in memory so we don't repeat. FU-MEMORY-COPIES-REWRITE: through the write door, so a suggestion
         // rewritten in place (the same key) leaves no copy of the one it replaced.
         const key = `${insight.category}_${Date.now()}`;
@@ -114,6 +126,26 @@ export class ProactiveSuggestionService {
             moduleScope: classified.moduleScope,
           },
         }, this.semantic);
+        const rowView = {
+          category: 'suggestion',
+          key,
+          value: serialized,
+          dataClass: classified.dataClass,
+          moduleScope: classified.moduleScope,
+        };
+        const visibleToReader = readerContext
+          ? projectAiMemoryRowsForReader([rowView], readerContext, {
+              path: 'ProactiveSuggestionService.generateSuggestions',
+              businessId,
+              logger: this.logger,
+            }).length > 0
+          : filterOutSecretRows([rowView], (s) => ({
+              dataClass: s.dataClass,
+              texts: [s.key, s.value],
+            })).length > 0;
+        if (visibleToReader) {
+          suggestions.push(suggestion);
+        }
       }
     }
 

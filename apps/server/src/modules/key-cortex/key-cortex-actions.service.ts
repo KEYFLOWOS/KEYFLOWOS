@@ -569,10 +569,12 @@ export class KeyCortexActionsService implements OnModuleInit {
   }
 
   async getActionHistory(
+    businessId: string,
     sessionId: string,
     readerContext?: MemoryReaderContext,
   ): Promise<CortexActionResult[]> {
     try {
+      if (!businessId) return [];
       const mode = getMemoryClassReadMode();
       const activeScoped = Boolean(readerContext) && mode === 'ACTIVE';
       if (activeScoped && readerContext?.reader === null) {
@@ -580,6 +582,7 @@ export class KeyCortexActionsService implements OnModuleInit {
       }
       const rawLogs = await (this.prisma.client as any).cortexActionLog.findMany({
         where: {
+          businessId,
           sessionId,
           ...(activeScoped && readerContext?.reader ? { userId: readerContext.reader } : {}),
         },
@@ -589,6 +592,7 @@ export class KeyCortexActionsService implements OnModuleInit {
         ? projectEpisodicLogRowsForReader(rawLogs, readerContext, {
             store: 'cortex_action_log',
             path: 'KeyCortexActionsService.getActionHistory',
+            businessId,
             logger: this.logger,
           })
         : filterOutSecretRows(rawLogs, (log: any) => ({

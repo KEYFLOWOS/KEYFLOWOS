@@ -1,5 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import {
+  filterOutSecretRows,
+  projectCognitiveEventRowsForReader,
+  type MemoryReaderContext,
+} from './memory-class-read-projection';
 
 export interface CognitiveEventInput {
   businessId: string;
@@ -43,17 +48,34 @@ export class CognitiveEventBusService {
 
   async list(
     businessId: string,
-    options: { sourceType?: string; eventType?: string; limit?: number } = {},
+    options: {
+      sourceType?: string;
+      eventType?: string;
+      limit?: number;
+      readerContext?: MemoryReaderContext;
+    } = {},
   ): Promise<Array<{ id: string; sourceType: string; eventType: string; payload: Record<string, unknown>; createdAt: Date }>> {
-    const rows = await this.prisma.client.cognitiveEvent.findMany({
+    const limit = options.limit ?? 100;
+    const rawRows = await this.prisma.client.cognitiveEvent.findMany({
       where: {
         businessId,
         ...(options.sourceType ? { sourceType: options.sourceType } : {}),
         ...(options.eventType ? { eventType: options.eventType } : {}),
       },
       orderBy: { createdAt: 'desc' },
-      take: options.limit ?? 100,
+      take: options.readerContext ? Math.min(limit * 3, 500) : limit,
     });
+
+    const rows = options.readerContext
+      ? projectCognitiveEventRowsForReader(rawRows, options.readerContext, {
+          path: 'CognitiveEventBusService.list',
+          businessId,
+          logger: this.logger,
+        }).slice(0, limit)
+      : filterOutSecretRows(rawRows, (r) => ({
+          dataClass: null,
+          texts: [r.sourceType, r.eventType, JSON.stringify(r.payload ?? null)],
+        }));
 
     return rows.map((r) => ({
       id: r.id,

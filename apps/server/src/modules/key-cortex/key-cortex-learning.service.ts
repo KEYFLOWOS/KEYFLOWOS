@@ -175,7 +175,11 @@ export class KeyCortexLearningService {
   async recordFeedback(input: RecordFeedbackInput): Promise<void> {
     try {
       const existing = await (this.prisma.client as any).cognitionMemory.findFirst({
-        where: { sessionId: input.sessionId },
+        where: {
+          businessId: input.businessId,
+          sessionId: input.sessionId,
+          ...(input.userId ? { userId: input.userId } : {}),
+        },
         orderBy: { createdAt: 'desc' },
       });
 
@@ -192,8 +196,12 @@ export class KeyCortexLearningService {
       );
 
       if (existing) {
-        await (this.prisma.client as any).cognitionMemory.update({
-          where: { id: existing.id },
+        await (this.prisma.client as any).cognitionMemory.updateMany({
+          where: {
+            id: existing.id,
+            businessId: input.businessId,
+            ...(input.userId ? { userId: input.userId } : {}),
+          },
           data: {
             userResponse: input.userResponse,
             actualOutcome: input.actualOutcome ?? null,

@@ -329,13 +329,15 @@ export class BusinessEventService {
    * Returns events in chronological order (oldest first).
    */
   async getTimeline(
+    businessId: string,
     subjectType: string,
     subjectId: string,
     limit: number = 50,
     readerContext?: MemoryReaderContext,
   ) {
+    if (!businessId) return [];
     const raw = await this.prisma.client.businessEvent.findMany({
-      where: { subjectType, subjectId },
+      where: { businessId, subjectType, subjectId },
       orderBy: { createdAt: 'asc' },
       take: readerContext ? Math.min(limit * 3, 500) : limit,
     });
@@ -347,6 +349,7 @@ export class BusinessEventService {
     }
     return projectBusinessEventRowsForReader(raw, readerContext, {
       path: 'BusinessEventService.getTimeline',
+      businessId,
       logger: this.logger,
     }).slice(0, limit);
   }

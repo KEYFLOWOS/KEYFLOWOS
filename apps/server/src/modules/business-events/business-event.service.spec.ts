@@ -73,16 +73,19 @@ describe('BusinessEventService', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('gets timeline for a subject', async () => {
+  it('gets timeline scoped to businessId for a subject and isolates other tenants', async () => {
     const prisma = createMockPrisma();
     const svc = new BusinessEventService(prisma as any);
 
     await svc.emit({ businessId: 'biz_1', eventType: 'a.b', subjectType: 'contact', subjectId: 'c1', actorType: 'human', actorId: 'u1', action: 'create', source: 'web' });
     await svc.emit({ businessId: 'biz_1', eventType: 'a.c', subjectType: 'contact', subjectId: 'c1', actorType: 'human', actorId: 'u1', action: 'update', source: 'web' });
+    await svc.emit({ businessId: 'biz_2', eventType: 'a.leak', subjectType: 'contact', subjectId: 'c1', actorType: 'human', actorId: 'u2', action: 'create', source: 'web' });
     await svc.emit({ businessId: 'biz_1', eventType: 'a.d', subjectType: 'deal', subjectId: 'd1', actorType: 'human', actorId: 'u1', action: 'create', source: 'web' });
 
-    const timeline = await svc.getTimeline('contact', 'c1');
+    const timeline = await svc.getTimeline('biz_1', 'contact', 'c1');
     expect(timeline).toHaveLength(2);
+    expect(timeline.every((e: any) => e.businessId === 'biz_1')).toBe(true);
+    expect(await svc.getTimeline('', 'contact', 'c1')).toEqual([]);
   });
 
   it('emits a batch of events', async () => {
