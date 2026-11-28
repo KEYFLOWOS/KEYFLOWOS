@@ -9,7 +9,9 @@
  *          is travelling, or whose browser is set to another zone, got events at the wrong hour. The sheet now works
  *          in the business's time zone (Business.timezone, cached by the workspace), says which zone that is, and
  *          sends it with the event.
- *   UC-03  The same for a day picked on the calendar: 09:00 that day, in the business's zone.
+ *   UC-03  The same for a day picked on the calendar: 09:00 that day, in the business's zone. The calendar keeps the
+ *          sheet mounted and only opens it (master-calendar.tsx), so the start is set when the sheet opens (UC-03c),
+ *          not once at first render.
  *   UC-04  Settings > KEY counted "1 team members", and its heading and labels used internal names: "L4 AI Settings",
  *          "Manager-tier", "tier-4 authority", the raw member kinds "membership" and "staff", and the raw grant
  *          values "USER" and "tier4_operations" cut down to "operations".
@@ -173,6 +175,14 @@ describe("SWP-UI-COPY: Calendar's New event sheet", () => {
     expect(body.startAt, "09:00 in Tokyo").toBe("2026-12-03T00:00:00.000Z");
     expect(body.endAt, "10:15 in Tokyo").toBe("2026-12-03T01:15:00.000Z");
     expect(body.timezone).toBe(BUSINESS_ZONE);
+  });
+
+  it("UC-03c RED-BEFORE: the sheet stays mounted (master-calendar.tsx); opening it on a picked day starts at 09:00 that day", async () => {
+    useBusinessZone(BUSINESS_ZONE);
+    const props = { businessId: BUSINESS, onClose: () => {}, onCreated: () => {} };
+    const view = render(<CreateEventDialog {...props} open={false} defaultDate={null} />);
+    view.rerender(<CreateEventDialog {...props} open defaultDate={new Date(2026, 11, 7)} />);
+    await waitFor(() => expect(timeInputs()[0]?.value, "the start follows the day picked when the sheet opens").toBe("2026-12-07T09:00"));
   });
 
   it("UC-03b RED-BEFORE: with no business zone cached, the sheet uses Trinidad's (Business.timezone's default)", async () => {
