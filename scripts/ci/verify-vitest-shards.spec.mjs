@@ -371,3 +371,139 @@ describe('FU-CI-SHARD-PARALLEL (P24): ci-cd.yml workflow structure (C3 + C4 + C5
     assert.ok(tcText.includes('scripts/ci/script-specs-in-ci.spec.mjs'));
   });
 });
+
+describe('P284 (FG-SHARD-SKIP-TODO): fail closed on any non-passed assertion unless allowlisted in shrink-only ledger', () => {
+  const FOUR_FILES = [
+    'apps/server/src/a.spec.ts',
+    'apps/server/src/b.spec.ts',
+    'apps/server/test/c.integration.test.ts',
+    'apps/server/test/d.e2e.test.ts',
+  ];
+
+  it('P284-01: unallowlisted skipped, todo, disabled, or unknown assertion status exits non-zero even when success=true', () => {
+    for (const badStatus of ['skipped', 'todo', 'disabled', 'unknown', '']) {
+      const { dir, shardsDir } = makeTempRepo(FOUR_FILES);
+      try {
+        fs.writeFileSync(
+          path.join(shardsDir, 'shard-1.json'),
+          JSON.stringify(
+            makeReport(dir, [FOUR_FILES[0]], {
+              numPendingTests: badStatus === 'skipped' ? 1 : 0,
+              numTodoTests: badStatus === 'todo' ? 1 : 0,
+              testResults: [
+                {
+                  name: path.join(dir, FOUR_FILES[0]),
+                  status: 'passed',
+                  assertionResults: [
+                    { fullName: 'passes', status: 'passed' },
+                    { fullName: `unlisted ${badStatus}`, status: badStatus },
+                  ],
+                },
+              ],
+            }),
+          ),
+        );
+        fs.writeFileSync(path.join(shardsDir, 'shard-2.json'), JSON.stringify(makeReport(dir, [FOUR_FILES[1]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-3.json'), JSON.stringify(makeReport(dir, [FOUR_FILES[2]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-4.json'), JSON.stringify(makeReport(dir, [FOUR_FILES[3]])));
+        const res = runVerifier(dir, shardsDir, 4);
+        assert.notEqual(res.status, 0, `unlisted assertion status=${JSON.stringify(badStatus)} must fail closed`);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    }
+  });
+
+  it('P284-02: shard-level numPendingTests or numTodoTests mismatching assertionResults exits non-zero', () => {
+    for (const override of [{ numPendingTests: 1 }, { numTodoTests: 1 }]) {
+      const { dir, shardsDir } = makeTempRepo(FOUR_FILES);
+      try {
+        fs.writeFileSync(path.join(shardsDir, 'shard-1.json'), JSON.stringify(makeReport(dir, [FOUR_FILES[0]], override)));
+        fs.writeFileSync(path.join(shardsDir, 'shard-2.json'), JSON.stringify(makeReport(dir, [FOUR_FILES[1]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-3.json'), JSON.stringify(makeReport(dir, [FOUR_FILES[2]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-4.json'), JSON.stringify(makeReport(dir, [FOUR_FILES[3]])));
+        const res = runVerifier(dir, shardsDir, 4);
+        assert.notEqual(res.status, 0, `counter mismatch ${JSON.stringify(override)} must fail closed`);
+        assert.match(res.stderr, /numPendingTests|numTodoTests/);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    }
+  });
+
+  it('P284-03: ruled allowlist entry passes at exact count+status, and fails on overflow, wrong status, or stale count', () => {
+    const ALLOWLISTED_TODO = 'apps/server/src/main.listen.spec.ts';
+    const FILES = [
+      ALLOWLISTED_TODO,
+      'apps/server/src/b.spec.ts',
+      'apps/server/test/c.integration.test.ts',
+      'apps/server/test/d.e2e.test.ts',
+    ];
+
+    const runCase = (assertions, counters) => {
+      const { dir, shardsDir } = makeTempRepo(FILES);
+      try {
+        fs.writeFileSync(
+          path.join(shardsDir, 'shard-1.json'),
+          JSON.stringify(
+            makeReport(dir, [ALLOWLISTED_TODO], {
+              ...counters,
+              testResults: [
+                {
+                  name: path.join(dir, ALLOWLISTED_TODO),
+                  status: 'passed',
+                  assertionResults: assertions,
+                },
+              ],
+            }),
+          ),
+        );
+        fs.writeFileSync(path.join(shardsDir, 'shard-2.json'), JSON.stringify(makeReport(dir, [FILES[1]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-3.json'), JSON.stringify(makeReport(dir, [FILES[2]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-4.json'), JSON.stringify(makeReport(dir, [FILES[3]])));
+        return runVerifier(dir, shardsDir, 4);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    };
+
+    // Exact match (1 todo) -> PASS
+    const exact = runCase(
+      [{ fullName: 'ok', status: 'passed' }, { fullName: 'known todo', status: 'todo' }],
+      { numPendingTests: 0, numTodoTests: 1 },
+    );
+    assert.equal(exact.status, 0, `exact allowlisted todo must pass, got:\n${exact.stdout}\n${exact.stderr}`);
+
+    // Overflow (2 todos when only 1 allowlisted) -> FAIL
+    const overflow = runCase(
+      [
+        { fullName: 'ok', status: 'passed' },
+        { fullName: 'known todo', status: 'todo' },
+        { fullName: 'extra todo', status: 'todo' },
+      ],
+      { numPendingTests: 0, numTodoTests: 2 },
+    );
+    assert.notEqual(overflow.status, 0, 'exceeding allowlisted count must fail closed');
+
+    // Wrong status (1 skipped when entry only allows todo) -> FAIL
+    const wrongStatus = runCase(
+      [{ fullName: 'ok', status: 'passed' }, { fullName: 'sneaky skip', status: 'skipped' }],
+      { numPendingTests: 1, numTodoTests: 0 },
+    );
+    assert.notEqual(wrongStatus.status, 0, 'wrong non-passed status for allowlisted file must fail closed');
+
+    // Stale entry (0 todos when entry still claims 1) -> FAIL so ledger shrinks
+    const stale = runCase(
+      [{ fullName: 'ok', status: 'passed' }],
+      { numPendingTests: 0, numTodoTests: 0 },
+    );
+    assert.notEqual(stale.status, 0, 'stale allowlist entry must fail so ledger is ratcheted down');
+  });
+
+  it('P284-04: NON_PASSED_ASSERTION_ALLOWLIST is registered as a shrink-only ledger in scripts/os/ledger-sizes.mjs', () => {
+    const ledgerSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'os', 'ledger-sizes.mjs'), 'utf8');
+    assert.match(ledgerSrc, /verify-vitest-shards\.mjs/, 'ledger-sizes.mjs must register verify-vitest-shards.mjs');
+    assert.match(ledgerSrc, /NON_PASSED_ASSERTION_ALLOWLIST/, 'ledger-sizes.mjs must track NON_PASSED_ASSERTION_ALLOWLIST');
+  });
+});
+
