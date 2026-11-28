@@ -620,6 +620,44 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       expect(prefilled("2026-12-31T23:59:59.999-12:00")).toBe("2027-01-02");
     });
   });
+  // R9 (review B of R8): the zone's minutes, the two-digit year mapping, and a space-separated value with a zone.
+  describe("R9-1: a zone's minutes move the instant (expected days checked with Intl)", () => {
+    for (const [value, zone, day, why] of [
+      ["2026-11-05T09:15:00+05:30", "America/Port_of_Spain", "2026-11-04", "03:45Z: 23:45 on the 4th (with +05:00, 04:15Z, the 5th)"],
+      ["2026-11-05T00:45:00-03:30", "America/Port_of_Spain", "2026-11-05", "04:15Z: 00:15 on the 5th (with -03:00, 03:45Z, the 4th)"],
+      ["2026-11-05T00:45:00-03:30", "Pacific/Kiritimati", "2026-11-05", "04:15Z: 18:15 on the 5th"],
+      ["2026-11-05T23:00:00-03:30", "America/Port_of_Spain", "2026-11-05", "02:30Z on the 6th: 22:30 on the 5th"],
+      ["2026-11-05T23:00:00-03:30", "Pacific/Kiritimati", "2026-11-06", "02:30Z on the 6th: 16:30 on the 6th"],
+      ["2026-11-05T09:30:00+05:45", "America/Port_of_Spain", "2026-11-04", "03:45Z: 23:45 on the 4th (with +05:00, 04:30Z, the 5th)"],
+      ["2026-11-05T09:30:00+0545", "America/Port_of_Spain", "2026-11-04", "the same, without the colon"],
+    ] as const) {
+      it(`"${value}" in ${zone}: ${day} (${why})`, () => {
+        ws.tz = zone;
+        expect(prefilled(value)).toBe(day);
+      });
+    }
+  });
+  describe("R9-3: a year below 100 is that year (no two-digit mapping to 19xx)", () => {
+    it('"0099-01-01T12:00Z" in Port of Spain (08:00 that day) is 0099-01-01', () => {
+      expect(prefilled("0099-01-01T12:00Z")).toBe("0099-01-01");
+    });
+    it('"0001-03-01T12:00:00+01:00" in Port of Spain is 0001-03-01', () => {
+      expect(prefilled("0001-03-01T12:00:00+01:00")).toBe("0001-03-01");
+    });
+    it('control: a zone-less "0099-01-01" keeps its written date', () => {
+      expect(prefilled("0099-01-01")).toBe("0099-01-01");
+    });
+  });
+  describe("R9-4: a space-separated value with a zone is an instant (only the zone-less space form is read as written)", () => {
+    it('"2026-11-05 02:30:00+04:00" in Port of Spain (22:30Z on the 4th: 18:30) is 2026-11-04', () => {
+      expect(prefilled("2026-11-05 02:30:00+04:00")).toBe("2026-11-04");
+    });
+    it('"2026-11-05 02:30:00+04:00" in Kiritimati (12:30 on the 5th) is 2026-11-05', () => {
+      ws.tz = "Pacific/Kiritimati";
+      expect(prefilled("2026-11-05 02:30:00+04:00")).toBe("2026-11-05");
+    });
+  });
+
   describe("item 9: the edit sheet reads a saved date the same strict way", () => {
     const edit = (dateValue: string) => {
       sheet({ ...EDITING, date: dateValue } as Expense);
