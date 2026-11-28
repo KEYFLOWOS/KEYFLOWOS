@@ -90,6 +90,20 @@ export function dayInZone(at: Date, timeZone: string = businessTimeZone()): stri
   return `${part("year").padStart(4, "0")}-${part("month")}-${part("day")}`;
 }
 
+/**
+ * P267 R10-3: the business-zone day of an instant, or null when that day lies outside 0001-01-01 to 9999-12-31 (the
+ * days a date input holds). Intl writes a day in year 0 or before as year 1 of the era BC (without the era it reads as
+ * 0001), and a day after 9999 with a five-digit year.
+ */
+const AD = new Intl.DateTimeFormat("en-CA", { era: "short", timeZone: "UTC" }).formatToParts(new Date(0)).find((p) => p.type === "era")?.value;
+export function dayInZoneWithin(at: Date, timeZone: string): string | null {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone, era: "short", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(at);
+  const part = (type: "era" | "year" | "month" | "day") => parts.find((p) => p.type === type)?.value ?? "";
+  const year = Number(part("year"));
+  if (part("era") !== AD || !(year >= 1 && year <= 9999)) return null;
+  return `${String(year).padStart(4, "0")}-${part("month")}-${part("day")}`;
+}
+
 /** EXPENSES-HUB-2 (BUG-028): today in the business's zone (Trinidad), never the UTC date. */
 export function todayInBusinessZone(now: Date = new Date(), businessId?: string | null): string {
   return dayInZone(now, businessTimeZone(businessId));

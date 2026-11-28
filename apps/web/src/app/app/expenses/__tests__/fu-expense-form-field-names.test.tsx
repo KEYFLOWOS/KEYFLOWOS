@@ -45,6 +45,13 @@
  * hold (seconds 60, zone minutes 60, +24:00 / +2400, 10 fraction digits; R8-1); no surrounding whitespace is trimmed
  * away; a UTC+14 business zone; and the edit sheet reads a saved date the same strict way, keeping the stored value
  * if it does not read (never today).
+ * R9 (review B of R8): a zone's minutes move the instant (+05:30, -03:30, +05:45); a year below 100 is that year; a
+ * spaced value with a zone is an instant.
+ * R10 (both reviews of R9): the leap-day base (a zoned 29 February stays 29 February); the seconds move the instant
+ * (a business zone's local mean time is whole seconds: 1890 in Port of Spain); the accepted range is 0001-01-01 to
+ * 9999-12-31, for the written date and for a zoned instant's day in the business's zone (year 0000, a day in year 0,
+ * a day in 10000: refused); an unreadable saved date is kept as stored and named on the sheet, with Save waiting for a
+ * date; the offset's upper bound (+23:59, -23:59) is accepted.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";

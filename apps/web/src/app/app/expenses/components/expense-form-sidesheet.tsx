@@ -28,7 +28,7 @@ import {
 } from "@/lib/client";
 import { createBill, type CreateBillBody } from "@/lib/api/finance";
 import { formatCurrency as formatMoney } from "@/lib/currency";
-import { businessCurrency, businessTimeZone, dayInZone, recurringScheduleBody, todayInBusinessZone, useShownBusiness, canStartFor, refusedStart, startRefusal, BUSINESS_CHANGED_ELSEWHERE, writeFailure } from "./expense-utils";
+import { businessCurrency, businessTimeZone, dayInZone, dayInZoneWithin, recurringScheduleBody, todayInBusinessZone, useShownBusiness, canStartFor, refusedStart, startRefusal, BUSINESS_CHANGED_ELSEWHERE, writeFailure } from "./expense-utils";
 import { useUpload } from "@/hooks/use-upload";
 import { useDriveUpload } from "@/hooks/use-drive-upload";
 import { API_BASE } from "@/lib/api";
@@ -210,10 +210,11 @@ export const RECEIPT_STORED_NOTE = "Receipt stored — viewing isn't available y
 const PLAIN_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /**
  * P267 R4-2: a date the calendar has ("2026-02-30" and "2026-13-01" match PLAIN_DATE but are no day: a date input shows
- * them as empty). Used both for taking a receipt's date and for whether Date is filled in.
+ * them as empty). Used both for taking a receipt's date and for whether Date is filled in. R10-3: from 0001-01-01 to
+ * 9999-12-31, the days a date input holds (year 0000 is no day it shows).
  */
 function isCalendarDate(d: string): boolean {
-  if (!PLAIN_DATE.test(d)) return false;
+  if (!PLAIN_DATE.test(d) || Number(d.slice(0, 4)) < 1) return false;
   const at = new Date(`${d}T00:00:00Z`);
   return !Number.isNaN(at.getTime()) && at.toISOString().slice(0, 10) === d;
 }
@@ -222,18 +223,22 @@ function isCalendarDate(d: string): boolean {
  * P267 R7 / R8: the one strict reading of a date value (a prefill's date, a receipt's issueDate, a saved expense's
  * date). The whole value must be, exactly (nothing before or after it, no surrounding whitespace):
  *   YYYY-MM-DD
- *   optionally followed by a time: "T", "t" or a space, then hh:mm, optionally :ss, optionally . and 1-9 digits;
+ *   optionally followed by a time: "T", "t" or a space, then hh:mm, optionally :ss, and, only after :ss, optionally
+ *   . and 1-9 digits;
  *   optionally followed (after a time) by a zone: "Z", "z", or +hh:mm / -hh:mm / +hhmm / -hhmm.
- * The date part must be a calendar day (isCalendarDate). The time must lie in 00:00-23:59:59.999999999 (hh <= 23,
+ * The date part must be a calendar day from 0001-01-01 to 9999-12-31 (isCalendarDate). The time must lie in 00:00-23:59:59.999999999 (hh <= 23,
  * mm <= 59, ss <= 59: T24:00 and second 60 are refused). A zone's offset must be at most 23:59 (hh <= 23, mm <= 59).
  * Anything else is null.
  * A space for the "T" is read like it: a zone-less "2026-11-05 10:00:00" is its written date, and a spaced value with a
  * zone ("2026-11-05 02:30:00+04:00") is the instant it names, as with a "T" (R9-4).
  * Returns the written date part (`day`); and, when the value names its zone, the instant it names (`instant`), worked
  * out here from the parts (UTC from the date and time, less the offset in hours and minutes), so no engine's own
- * date-string parsing is relied on. The year is set as written (R9-3: Date.UTC alone maps 0-99 to 1900-1999). The
- * fraction is checked (1-9 digits) but left out of the instant (R9-2): it never reaches the next second, and a zone's
- * offset is whole seconds, so it never changes the day.
+ * date-string parsing is relied on. The year is set as written (R9-3: Date.UTC alone maps 0-99 to 1900-1999), on a
+ * leap-year base so a 29 February is built as written (R10-1). The value's own offset is whole minutes; a business
+ * zone's offset is whole seconds (local mean time, before standard time: Port of Spain's -4:24:25 before 1912), so the
+ * seconds are kept, as they can change the day (R10-2: 1890-01-01T04:24:30Z is 1 January there, 04:24:00Z is 31
+ * December). The fraction is checked (1-9 digits) but left out of the instant (R9-2): it never reaches a whole second,
+ * so it never crosses any zone's midnight.
  */
 const DATE_VALUE = /^(\d{4})-(\d{2})-(\d{2})(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(?:([Zz])|([+-])(\d{2}):?(\d{2}))?)?$/;
 export function readDateValue(value: string): { day: string; instant: Date | null } | null {
@@ -288,6 +293,7 @@ export function ExpenseFormSideSheet({
   const descriptionId = useId();
   const amountId = useId();
   const dateId = useId();
+  const dateNoteId = useId();
   const vendorId = useId();
   const categoryFieldId = useId();
   // P267 R1-3: the rest of the sheet's fields, linked to their labels the same way
@@ -335,7 +341,9 @@ export function ExpenseFormSideSheet({
     const prefillDay = (value: string): string => {
       const read = readDateValue(value);
       if (!read) return todayInBusinessZone(new Date(), businessId);
-      return read.instant ? dayInZone(read.instant, businessTimeZone(businessId)) : read.day;
+      // R10-3: a zoned instant's day in the business's zone must lie in 0001-01-01..9999-12-31 too, or today.
+      if (!read.instant) return read.day;
+      return dayInZoneWithin(read.instant, businessTimeZone(businessId)) ?? todayInBusinessZone(new Date(), businessId);
     };
     return {
       description: prefill?.description ?? "",
@@ -649,8 +657,11 @@ export function ExpenseFormSideSheet({
   const selectedCategory = categories.find((c) => c.id === formData.categoryId);
   const hasLinking = projects.length > 0 || contacts.length > 0 || services.length > 0;
   const amountNum = parseFloat(formData.amount || "0");
-  // P267 R2-1/R3-2: the required fields left empty, in the form's order. Date counts as filled only as a plain
-  // YYYY-MM-DD (R3-1: the pattern the receipt's date is checked against).
+  // P267 R2-1/R3-2: the required fields left empty, in the form's order. Date counts as filled only as a calendar day
+  // written YYYY-MM-DD, from 0001-01-01 to 9999-12-31 (isCalendarDate, R4-2 / R10-3).
+  // R10-4: a date held that is not a calendar day can only be a saved one kept as stored (a prefill or a receipt
+  // gives a day or today; the date input gives a day or "").
+  const dateUnreadable = formData.date !== "" && !isCalendarDate(formData.date);
   const missingRequired = [
     !formData.description.trim() && "Description",
     !formData.amount && "Amount",
@@ -776,8 +787,16 @@ export function ExpenseFormSideSheet({
                 type="date"
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                aria-describedby={dateUnreadable ? dateNoteId : undefined}
                 className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-border/40 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-rose-500/40"
               />
+              {dateUnreadable && (
+                // P267 R10-4: a saved date the sheet cannot read is kept as stored (never cut to a plausible day, never
+                // today), and named here: the date input can only show it empty.
+                <p id={dateNoteId} className="mt-1.5 text-xs text-muted-foreground">
+                  The saved date &quot;{formData.date}&quot; could not be read. Choose the expense&apos;s date to save it.
+                </p>
+              )}
             </div>
           </div>
 
