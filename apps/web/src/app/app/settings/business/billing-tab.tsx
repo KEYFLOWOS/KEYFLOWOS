@@ -236,7 +236,7 @@ export function BillingTab() {
     setCheckoutProcessing(true);
     setMessage(null);
 
-    const res = await apiPost<unknown>({
+    const res = await apiPost<{ status?: string; paymentStatus?: string }>({
       path: `/subscriptions/businesses/${businessId}/record-payment`,
       body: {
         plan: checkoutPlan,
@@ -254,8 +254,16 @@ export function BillingTab() {
       // Retrying cannot succeed for this member: close the dialog so the reason shows.
       if (isOwnerOnlyRefusal(res)) setCheckoutPlan(null);
     } else {
-      setMessage({ type: "success", text: `${checkoutPlan} plan activated!` });
-      toast.success(`${checkoutPlan} plan activated with ${methodLabels[checkoutMethod] || checkoutMethod} payment!`);
+      const isPending = res.data?.status === "PENDING" || res.data?.paymentStatus === "PENDING";
+      const okText = isPending
+        ? `${checkoutPlan} payment submitted — pending verification.`
+        : `${checkoutPlan} plan activated!`;
+      setMessage({ type: "success", text: okText });
+      toast.success(
+        isPending
+          ? `${checkoutPlan} ${methodLabels[checkoutMethod] || checkoutMethod} payment submitted and pending verification.`
+          : `${checkoutPlan} plan activated with ${methodLabels[checkoutMethod] || checkoutMethod} payment!`,
+      );
       setCheckoutPlan(null);
       setCheckoutMethod("manual");
       setCheckoutRef("");
