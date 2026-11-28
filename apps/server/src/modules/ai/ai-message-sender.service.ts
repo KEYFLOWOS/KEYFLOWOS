@@ -1,4 +1,4 @@
-import { Injectable, Logger, Inject, Optional, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { GmailService } from '../commerce/gmail.service';
@@ -39,8 +39,8 @@ export class AiMessageSenderService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Optional() @Inject(GmailService) private readonly gmail: GmailService | undefined,
-    @Optional() @Inject(forwardRef(() => WhatsAppService)) private readonly whatsapp: WhatsAppService | undefined,
+    @Inject(forwardRef(() => GmailService)) private readonly gmail: GmailService,
+    @Inject(forwardRef(() => WhatsAppService)) private readonly whatsapp: WhatsAppService,
     @Inject(TimelineService) private readonly timeline: TimelineService,
   ) {}
 
@@ -78,12 +78,22 @@ export class AiMessageSenderService {
     params: SendMessageParams,
     contact: { email: string | null; firstName: string | null; lastName: string | null },
   ): Promise<SendMessageResult> {
-    const to = contact.email;
-    if (!to) {
+    const rawTo = contact.email;
+    if (!rawTo) {
       return { success: false, channel: 'email', error: 'Contact has no email address' };
     }
+    // Reject CR/LF/control characters (and whitespace-only values) before passing
+    // into raw RFC 5322 MIME headers (To:) in GmailService.
+    // eslint-disable-next-line no-control-regex
+    if (/[\r\n\x00-\x1f\x7f]/.test(rawTo)) {
+      return { success: false, channel: 'email', error: 'Contact has an invalid email address' };
+    }
+    const to = rawTo.trim();
+    if (!to) {
+      return { success: false, channel: 'email', error: 'Contact has an invalid email address' };
+    }
 
-    const subject = params.subject ?? 'Message from your business';
+    const subject = this.sanitizeSubject(params.subject);
 
     // D-82: the business's own Gmail is the only sender. There is no fallback
     // to the platform sender (it used to relay through the notifications
@@ -194,17 +204,29 @@ export class AiMessageSenderService {
     }
   }
 
-  private wrapHtmlBody(body: string, fromName?: string): string {
-    const sanitized = body
+  private sanitizeSubject(raw?: string): string {
+    const cleaned = (raw ?? '').replace(/[\r\n]+/g, ' ').trim();
+    return cleaned || 'Message from your business';
+  }
+
+  private escapeHtml(value: string): string {
+    return value
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/\n/g, '<br>');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  private wrapHtmlBody(body: string, fromName?: string): string {
+    const sanitizedBody = this.escapeHtml(body).replace(/\r\n|\r|\n/g, '<br>');
+    const cleanFromName = fromName ? fromName.replace(/[\r\n]+/g, ' ').trim() : '';
+    const sanitizedFrom = cleanFromName ? this.escapeHtml(cleanFromName) : '';
 
     return `<!DOCTYPE html>
 <html><body style="font-family:sans-serif;line-height:1.6;color:#333;">
-${sanitized}
-${fromName ? `<br><br>— ${fromName}` : ''}
+${sanitizedBody}
+${sanitizedFrom ? `<br><br>— ${sanitizedFrom}` : ''}
 </body></html>`;
   }
 
