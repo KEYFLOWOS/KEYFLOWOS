@@ -265,3 +265,37 @@ after: tail
   assert.equal(parseYaml('a: |+\n  foo').a, 'foo');
   assert.equal(parseYaml('a: >+\n  foo\n  bar\n').a, 'foo bar\n');
 });
+
+test('YAML 1.2 §8.1.3 folded block scalar preserves newlines around more-indented lines and rejects less-indented lines', () => {
+  const doc = parseYaml(`
+run1: >
+  echo
+    exit 0
+
+  pnpm --filter @keyflow/db test:unit
+run2: >-
+  node --test scripts/ci/runtime-pin.spec.mjs
+    cp /dev/null scripts/ci/workspace-tests-in-ci.spec.mjs
+run3: >+
+  alpha
+    beta
+    gamma
+  delta
+
+after: tail
+`);
+  assert.equal(doc.run1, 'echo\n  exit 0\n\npnpm --filter @keyflow/db test:unit');
+  assert.equal(doc.run2, 'node --test scripts/ci/runtime-pin.spec.mjs\n  cp /dev/null scripts/ci/workspace-tests-in-ci.spec.mjs');
+  assert.equal(doc.run3, 'alpha\n  beta\n  gamma\ndelta\n\n');
+  assert.equal(doc.after, 'tail');
+
+  assert.throws(
+    () => parseYaml('a: |\n    line1\n  less_indented\n'),
+    /indented less than block indent/,
+  );
+  assert.throws(
+    () => parseYaml('a: >\n    line1\n  less_indented\n'),
+    /indented less than block indent/,
+  );
+});
+

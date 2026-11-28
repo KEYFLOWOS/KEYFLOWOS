@@ -77,6 +77,7 @@ const FORBIDDEN_META_COMMANDS = new Set([
   'fc',
   'local',
   'logout',
+  'wait',
 ]);
 
 const FORBIDDEN_ENV_KEYS = new Set([
@@ -114,12 +115,15 @@ const FORBIDDEN_LONG_RUNNER_FLAGS = new Set([
   'dryrun',
   'showconfig',
   'passwithnotests',
+  'testfailureexitcode',
   'clearcache',
   'init',
   'changed',
   'changedsince',
+  'changedfileswithancestor',
   'onlychanged',
   'lastcommit',
+  'filter',
   'testnamepattern',
   'grep',
   'grepinvert',
@@ -129,6 +133,7 @@ const FORBIDDEN_LONG_RUNNER_FLAGS = new Set([
   'dangerouslyignoreunhandlederrors',
   'config',
   'root',
+  'rootdir',
   'roots',
   'dir',
   'project',
@@ -144,6 +149,9 @@ const FORBIDDEN_LONG_RUNNER_FLAGS = new Set([
   'testregex',
   'testlist',
   'testlistinvert',
+  'testsequencer',
+  'runner',
+  'testrunner',
   'runtestsbypath',
   'workspace',
   'mergereports',
@@ -1376,6 +1384,18 @@ describe('P285 FG-DB-PKG-TESTS: every workspace with test files runs in a gating
         label: 'leading * option-injection glob in node --test',
         yaml: makeSelfPinYaml({ runLine: `node --test * ${SELF_SPEC_REL}` }),
       },
+      {
+        label: 'folded scalar (>) with more-indented cp /dev/null line in pre-step',
+        yaml: makeSelfPinYaml({
+          preSteps: `      - name: Pre-step\n        run: >\n          node --test scripts/ci/runtime-pin.spec.mjs\n            cp /dev/null ${SELF_SPEC_REL}\n`,
+        }),
+      },
+      {
+        label: 'double-quoted \\x0a newline injection in pre-step',
+        yaml: makeSelfPinYaml({
+          preSteps: `      - name: Pre-step\n        run: "node --test scripts/ci/runtime-pin.spec.mjs\\x0acp /dev/null ${SELF_SPEC_REL}"\n`,
+        }),
+      },
     ];
 
     for (const tc of badSelfPins) {
@@ -1659,6 +1679,18 @@ ${body}
       `run: pnpm --filter @keyflow/db exec jest --roots=/tmp`,
       `run: pnpm --filter @keyflow/db exec jest --projects=/tmp`,
       `run: pnpm --filter @keyflow/db exec jest --runTestsByPath /tmp/none.test.ts`,
+      // R8 negative controls (YAML 1.2 folded scalar + \xXX/\UXXXXXXXX escapes + wait -p + Jest flags):
+      `run: >\n          echo\n            exit 0\n\n          pnpm --filter @keyflow/db test:unit`,
+      `run: "pnpm --filter @keyflow/db test:unit \\x7c\\x7c true"`,
+      `run: "pnpm --filter @keyflow/db test:unit \\U0000007c\\U0000007c true"`,
+      `"\\x69f": false\n        run: pnpm --filter @keyflow/db test:unit`,
+      `run: |\n          wait -p CI\n          pnpm --filter @keyflow/db test:unit`,
+      `run: pnpm --filter @keyflow/db exec jest --testFailureExitCode=0`,
+      `run: pnpm --filter @keyflow/db exec jest --changedFilesWithAncestor`,
+      `run: pnpm --filter @keyflow/db exec jest --filter /tmp/empty.js`,
+      `run: pnpm --filter @keyflow/db exec jest --rootDir=/tmp`,
+      `run: pnpm --filter @keyflow/db exec jest --testRunner=/tmp/noop.js`,
+      `run: pnpm --filter @keyflow/db exec jest --testSequencer=/tmp/empty.js`,
     ];
     for (const stepYaml of badSteps) {
       const yaml = wrap(`

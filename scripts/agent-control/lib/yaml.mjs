@@ -46,6 +46,75 @@ export function stripComment(text) {
   return text;
 }
 
+function decodeDoubleQuoted(inner) {
+  let out = '';
+  for (let i = 0; i < inner.length; i += 1) {
+    const ch = inner[i];
+    if (ch !== '\\') {
+      out += ch;
+      continue;
+    }
+    if (i + 1 >= inner.length) {
+      throw new Error('yaml: truncated escape sequence in double-quoted scalar');
+    }
+    const esc = inner[++i];
+    switch (esc) {
+      case '0': out += '\0'; break;
+      case 'a': out += '\x07'; break;
+      case 'b': out += '\b'; break;
+      case 't':
+      case '\t': out += '\t'; break;
+      case 'n': out += '\n'; break;
+      case 'v': out += '\v'; break;
+      case 'f': out += '\f'; break;
+      case 'r': out += '\r'; break;
+      case 'e': out += '\x1b'; break;
+      case ' ': out += ' '; break;
+      case '"': out += '"'; break;
+      case '/': out += '/'; break;
+      case '\\': out += '\\'; break;
+      case 'N': out += '\u0085'; break;
+      case '_': out += '\u00a0'; break;
+      case 'L': out += '\u2028'; break;
+      case 'P': out += '\u2029'; break;
+      case 'x': {
+        const hex = inner.slice(i + 1, i + 3);
+        if (!/^[0-9a-fA-F]{2}$/.test(hex)) {
+          throw new Error('yaml: invalid \\x escape sequence in double-quoted scalar');
+        }
+        out += String.fromCharCode(parseInt(hex, 16));
+        i += 2;
+        break;
+      }
+      case 'u': {
+        const hex = inner.slice(i + 1, i + 5);
+        if (!/^[0-9a-fA-F]{4}$/.test(hex)) {
+          throw new Error('yaml: invalid \\u escape sequence in double-quoted scalar');
+        }
+        out += String.fromCharCode(parseInt(hex, 16));
+        i += 4;
+        break;
+      }
+      case 'U': {
+        const hex = inner.slice(i + 1, i + 9);
+        if (!/^[0-9a-fA-F]{8}$/.test(hex)) {
+          throw new Error('yaml: invalid \\U escape sequence in double-quoted scalar');
+        }
+        const cp = parseInt(hex, 16);
+        if (cp > 0x10ffff) {
+          throw new Error(`yaml: \\U code point out of Unicode range: ${hex}`);
+        }
+        out += String.fromCodePoint(cp);
+        i += 8;
+        break;
+      }
+      default:
+        throw new Error(`yaml: unrecognized escape sequence \\${esc} in double-quoted scalar`);
+    }
+  }
+  return out;
+}
+
 export function parseScalar(raw) {
   const text = stripComment(raw).trim();
   if (text === '' || text === '~' || text === 'null') return null;
@@ -56,18 +125,7 @@ export function parseScalar(raw) {
   // a literal backslash in the value, which silently corrupts anything matched
   // against real file text.
   if (text.startsWith('"') && text.endsWith('"') && text.length >= 2) {
-    return text.slice(1, -1).replace(/\\(["\\/bfnrt0]|u[0-9a-fA-F]{4})/g, (_, esc) => {
-      switch (esc[0]) {
-        case 'b': return '\b';
-        case 'f': return '\f';
-        case 'n': return '\n';
-        case 'r': return '\r';
-        case 't': return '\t';
-        case '0': return '\0';
-        case 'u': return String.fromCharCode(parseInt(esc.slice(1), 16));
-        default: return esc; // " \ /
-      }
-    });
+    return decodeDoubleQuoted(text.slice(1, -1));
   }
   if (text.startsWith("'") && text.endsWith("'") && text.length >= 2) {
     return text.slice(1, -1).replace(/''/g, "'");
@@ -114,6 +172,9 @@ function readBlockScalar(lines, start, parentIndent, style, chomp = '', hasTrail
     const ind = indentOf(line);
     if (ind <= parentIndent) break;
     if (bodyIndent === null) bodyIndent = ind;
+    if (ind < bodyIndent) {
+      throw new Error(`yaml: block scalar line indented less than block indent at line ${i + 1}`);
+    }
     collected.push(line.slice(bodyIndent));
     i += 1;
   }
@@ -138,20 +199,35 @@ function readBlockScalar(lines, start, parentIndent, style, chomp = '', hasTrail
 
   if (style === '|') return [collected.join('\n') + suffix, i];
 
-  // Folded: blank lines become newlines, consecutive non-blank lines join with a space.
-  const parts = [];
-  let buffer = [];
+  // YAML 1.2 §8.1.3 folded scalar:
+  // - More-indented lines (starting with space/tab after stripping bodyIndent)
+  //   keep their leading spaces and never fold: newlines before and after them
+  //   are preserved (`blankCount + 1`).
+  // - Two consecutive normal-indented lines fold into a single space when
+  //   `blankCount === 0`, or `'\n'.repeat(blankCount)` when separated by blank lines.
+  let out = '';
+  let prevWasMoreIndented = null;
+  let blankCount = 0;
   for (const line of collected) {
     if (line === '') {
-      if (buffer.length) parts.push(buffer.join(' '));
-      buffer = [];
-      parts.push('');
-    } else {
-      buffer.push(line.trim());
+      blankCount += 1;
+      continue;
     }
+    const isMoreIndented = line.startsWith(' ') || line.startsWith('\t');
+    if (prevWasMoreIndented === null) {
+      if (blankCount > 0) out += '\n'.repeat(blankCount);
+    } else if (prevWasMoreIndented || isMoreIndented) {
+      out += '\n'.repeat(blankCount + 1);
+    } else if (blankCount === 0) {
+      out += ' ';
+    } else {
+      out += '\n'.repeat(blankCount);
+    }
+    out += line;
+    prevWasMoreIndented = isMoreIndented;
+    blankCount = 0;
   }
-  if (buffer.length) parts.push(buffer.join(' '));
-  return [parts.join('\n').replace(/\n{2,}/g, '\n') + suffix, i];
+  return [out + suffix, i];
 }
 
 /**
