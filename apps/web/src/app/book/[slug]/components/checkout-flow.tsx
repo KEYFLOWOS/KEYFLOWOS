@@ -98,14 +98,19 @@ const paymentMethods: { id: PaymentMethod; name: string; description: string; ic
  * W10-PAYPAL-CURRENCY review (PPC-REV-02; owner ruling D-106): PayPal is not
  * offered once that answer leaves it out (a currency PayPal does not support,
  * such as TTD, or a store with no PayPal configured); it was listed for every
- * cart, as the default of a TTD cart with no WiPay. Until the server answers,
- * or when it cannot, PayPal stays listed: the server refuses a PayPal checkout
- * it cannot take before the order is written (StoreOrderService.createOrder,
- * SEC-W10PPC-1).
+ * cart, as the default of a TTD cart with no WiPay.
+ *
+ * W11-STOREFRONT-PAYPAL-LIST (F-21, sweep BUG-037; D-106, D-138): PayPal, like
+ * WiPay, is offered only from the server's answer. Until it answers, or when it
+ * cannot, PayPal is not listed and is never the default (it was, for a non-TTD
+ * cart, so a store with no PayPal of its own offered a method that cannot pay).
+ * Once the answer carries PayPal it is listed, and becomes the default of a
+ * customer who has not chosen yet; a customer who chose cash stays on cash.
+ * Cash is always offered.
  */
 function paymentMethodsFor(currency: string, gateways: StorefrontGateways | null) {
   const takesWipay = gateways?.wipay === true && (currency ?? "").trim().toUpperCase() === "TTD";
-  const takesPaypal = gateways === null || gateways.paypal;
+  const takesPaypal = gateways?.paypal === true;
   return paymentMethods.filter((pm) => (pm.id !== "wipay" || takesWipay) && (pm.id !== "paypal" || takesPaypal));
 }
 
