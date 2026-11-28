@@ -304,7 +304,8 @@ export class CommunicationsController {
     return this.content.list(businessId, { contentType, status, limit: limit ? parseInt(limit, 10) : undefined });
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
   @Get('businesses/:businessId/content/:id')
   getContent(@Param('businessId') businessId: string, @Param('id') id: string) {
     return this.content.get(businessId, id);

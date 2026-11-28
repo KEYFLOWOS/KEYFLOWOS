@@ -22,6 +22,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { BusinessEventService } from '../business-events/business-event.service';
+import { readersModuleSight } from '../key-cortex/key-cortex-prompt-context.service';
 import { KeyInboxService } from './key-inbox.service';
 import { KeyInboxActionExecutorService } from './key-inbox-action-executor.service';
 import { KeyInboxIntelligenceService } from './key-inbox-intelligence.service';
@@ -399,11 +400,14 @@ export class KeyInboxController {
   async getTimeline(
     @Param('businessId') businessId: string,
     @Param('threadId') threadId: string,
+    @Req() req?: { user?: { id?: string } },
   ) {
     const thread = await this.keyInbox.getThread(businessId, threadId);
     if (!thread) throw new NotFoundException('Thread not found');
 
-    return this.businessEvents.getTimeline('KeyInboxThread', threadId);
+    const reader = req?.user?.id ?? null;
+    const sight = await readersModuleSight(this.prisma, businessId, reader, undefined, 'keyInboxTimeline');
+    return this.businessEvents.getTimeline(businessId, 'KeyInboxThread', threadId, 50, { reader, sight });
   }
 
   @Post('ingest')
