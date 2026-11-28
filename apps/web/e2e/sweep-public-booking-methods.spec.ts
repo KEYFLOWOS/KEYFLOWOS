@@ -4,7 +4,8 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
 
 /**
  * W11-STOREFRONT-PAYPAL-LIST, the browser half (sweep BUG-037; F-21 web half; owner rulings D-106, D-138). The jsdom
- * half is src/app/book/[slug]/components/__tests__/checkout-flow-paypal-currency.test.tsx (CFP-03, CFP-05).
+ * half is src/app/book/[slug]/components/__tests__/checkout-flow-paypal-currency.test.tsx (CFP-03, CFP-05, CFP-06,
+ * CFP-07).
  *
  * The sweep's step: a customer of a TTD business with no PayPal (and no WiPay) of its own checks out on the public
  * page /book/<slug>, and the Payment step lists PayPal. The checkout listed PayPal until the server's gateway list
@@ -155,10 +156,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
       const customer = await anonymousContext(browser, { who: "customer" });
       const shop = await customer.newPage();
       const gatewayRead = (url: string) => url.startsWith(`${API_URL}/site/storefront/public/${slug}/gateways`);
-      // The store page's trust bar reads the same list (with the cart's currency once the cart has an item), and the
-      // web's apiGet shares a read still in flight, so a read held before the checkout opens would be joined by the
-      // checkout instead of the checkout sending its own. Reads before the checkout opens therefore go straight to the
-      // API; only reads sent once the checkout opens are held, then sent to the API unchanged.
+      // The store page's trust bar reads the same list (cartCurrency, which is the business's TTD before the cart has
+      // an item), and the web's apiGet shares a read still in flight, so a read held before the checkout opens would be
+      // joined by the checkout instead of the checkout sending its own. Reads before the checkout opens therefore go
+      // straight to the API, and the trust bar's TTD read is answered before holding starts; only reads sent once the
+      // checkout opens (which mounts CheckoutFlow in place of the store page) are held, then sent to the API unchanged.
+      // A held read the browser gave up on (its 30 s timeout) gets no answer, so the answered-reads check below fails.
       let holding = false;
       let release: () => void = () => undefined;
       const held = new Promise<void>((resolve) => { release = resolve; });
@@ -168,18 +171,22 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         if (!holding) return route.continue();
         asked += 1;
         await held;
-        // A held read the browser gave up on (its timeout) is retried by the web, and that retry is held too.
-        await route.continue().catch(() => undefined);
+        // Counted only once the request is sent; a read the browser has already aborted is not.
+        await route.continue();
         sent += 1;
       });
 
       await test.step("while the gateway answer is pending, the Payment step offers cash only", async () => {
+        // The trust bar's TTD read, sent on page load; registered before the page opens so its answer is not missed
+        // (none when the page shows no trust bar, and then nothing on the page reads the list before the checkout).
+        const trustBarRead = shop.waitForResponse((r) => gatewayRead(r.url()) && r.url().includes("currency=TTD"), { timeout: 15_000 }).catch(() => null);
         await shop.goto(`/book/${slug}`);
         await settle(shop, 1_000);
-        // The trust bar's TTD read, answered before the checkout opens (none when the page shows no trust bar).
-        const trustBarRead = shop.waitForResponse((r) => gatewayRead(r.url()) && r.url().includes("currency=TTD"), { timeout: 10_000 }).catch(() => null);
-        await putInCart(shop, name);
         await trustBarRead;
+        await putInCart(shop, name);
+        // The trust bar's read was answered above, and adding a TTD item leaves its currency (TTD) unchanged, so no read
+        // of the list is in flight when holding starts; were one still in flight, the checkout would join it, nothing
+        // would be held, and the poll below would fail.
         await settle(shop, 500);
         holding = true;
         await toPaymentStep(shop);
