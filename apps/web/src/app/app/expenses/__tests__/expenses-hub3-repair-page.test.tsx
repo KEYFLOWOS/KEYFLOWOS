@@ -131,11 +131,14 @@ afterEach(() => cleanup());
  */
 const gate = { release: () => {} };
 // P265 R2: the whole page mounts in most of these cases; under a loaded parallel run a case can outlast the 5 s
-// default (seen: COR MINOR-2, COR MINOR-6). The test timeout is longer, as in expenses-tabs-mounted; what each case
-// asserts is unchanged. P265 R3-R5: every wait for something to appear has a 10 s ceiling (a ceiling, not a delay:
-// each ends as soon as it holds). What a switch or a tab change removes (the old business's rows and figures, the
-// sheet open for it, the Recurring builder) is asserted immediately, in the render that should remove it: a wait
-// there would pass a removal that came late, which for a business switch is a tenancy check.
+// default (seen: COR MINOR-2, COR MINOR-6), so the file's test timeout is 30 s (here, once: no case sets its own).
+// P265 R3-R5: every wait for something to appear has a 10 s ceiling (a ceiling, not a delay: each ends as soon as it
+// holds).
+// P265 R6: what a switch removes (the old business's rows and figures, a sheet or builder open for it) is checked in
+// every render the page commits after the switch (a React.Profiler records the page's text and whether a dialog is
+// open at each commit), not only in the state once act() has ended: a removal made one render late (in an effect, a
+// microtask, or after an intermediate render) would show the old business in a committed render, and the check fails
+// on it. A tab change's removal (the Recurring builder) is asserted at once after the click.
 vi.setConfig({ testTimeout: 30000 });
 function holdReads(fns: Array<ReturnType<typeof vi.fn>>) {
   let release: () => void = () => {};
@@ -157,6 +160,31 @@ function switchTo(id: string) {
   });
 }
 
+/** P265 R6: every render the page commits, as the page then reads (its text, and whether a dialog is open). */
+const commits: Array<{ text: string; dialog: boolean }> = [];
+const recordCommit = () => { commits.push({ text: text(), dialog: document.querySelector('[role="dialog"]') !== null }); };
+/** The Expenses page, with each of its commits recorded. */
+const renderPage = () => render(<React.Profiler id="expenses-page" onRender={recordCommit}><ExpensesInboxPage /></React.Profiler>);
+/** A switch whose every following commit is recorded (commits from before it are dropped). */
+function switchWatched(id: string) {
+  commits.length = 0;
+  switchTo(id);
+}
+/** No render committed since the switch showed what matches `gone` (and at least one was committed). */
+function expectNoCommitShows(gone: RegExp, what: string) {
+  expect(commits.length, "no render was committed after the switch").toBeGreaterThan(0);
+  const at = commits.findIndex((c) => gone.test(c.text));
+  expect(at, `render ${at + 1} of ${commits.length} after the switch still showed ${what}: "${commits[at]?.text.slice(0, 160)}"`).toBe(-1);
+}
+/** No render committed since the switch had a dialog open. */
+function expectNoCommitHasDialog(what: string) {
+  expect(commits.length, "no render was committed after the switch").toBeGreaterThan(0);
+  const at = commits.findIndex((c) => c.dialog);
+  expect(at, `render ${at + 1} of ${commits.length} after the switch still had ${what} open`).toBe(-1);
+}
+const A_SHOWN = /alpha rent|4,321/i;
+afterEach(() => { commits.length = 0; });
+
 /** A photo as a browser gives it (jsdom's File has no arrayBuffer; the sheet's Drive copy reads the bytes). */
 const photo = () => {
   const bytes = new Uint8Array([1, 2, 3]);
@@ -168,25 +196,39 @@ const photo = () => {
 describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
   it("drops every figure of the old business and re-reads for the new one", async () => {
     booksFor({ biz_A: { expenses: [expense()], total: 4321 }, biz_B: { expenses: [expense({ id: "exp_b1", description: "Beta fuel", amount: 55, vendor: "Beta Gas" })], total: 55 } });
-    render(<ExpensesInboxPage />);
+    renderPage();
     await waitFor(() => expect(text()).toMatch(/alpha rent/i), { timeout: 10000 });
-    switchTo("biz_B");
+    switchWatched("biz_B");
     await waitFor(() => expect(text()).toMatch(/beta fuel/i), { timeout: 10000 });
+    // R6-1: in no render from the switch to B's rows was anything of A's shown
+    expectNoCommitShows(A_SHOWN, "A's rows or total");
     expect(client.fetchExpenses.mock.calls.at(-1)?.[0]).toBe("biz_B");
     expect(text()).not.toMatch(/alpha/i);
     expect(text()).not.toMatch(/4,321/);
+    // R6-4 / R6-6: B's own figures then appear: its total on the Spent card, from B's own summary, budgets and
+    // categories reads. A summary that outlived the switch (the hook keeping A's) is pinned by SEC-EXH3-2's
+    // summary-null check and, here, by B's total being the one shown once B's summary answers.
+    await waitFor(() => expect(screen.getByRole("button", { name: /^spent/i }).textContent).toMatch(/55\.00/), { timeout: 10000 });
+    for (const read of [client.fetchExpenseSummary, client.fetchExpenseBudgets, client.fetchExpenseCategories]) {
+      expect(read.mock.calls.at(-1)?.[0], `${read.getMockName() || "a read"} was not made for B`).toBe("biz_B");
+    }
   });
 
   it("shows nothing of the old business while the new one loads", async () => {
     booksFor({ biz_A: { expenses: [expense()], total: 4321 } });
-    render(<ExpensesInboxPage />);
+    renderPage();
     await waitFor(() => expect(text()).toMatch(/alpha rent/i), { timeout: 10000 });
     client.fetchExpenses.mockImplementation(() => new Promise(() => {}));
-    switchTo("biz_B");
-    // P265 R5-1: already gone in the render that shows B: the switch clears A's rows and figures (clearAll) in its
-    // own handler, before B's read is made, so this is asserted at once (switchTo flushes inside act).
+    switchWatched("biz_B");
+    // P265 R6 (A2): what hides A at page level is the switch handler (adopt): it sets the expenses read and the
+    // summary, budgets and categories reads back to loading and clears A's lists (clearAll), synchronously, before
+    // B's read is made. So no render after the switch shows A, and the page says it is loading B.
+    expectNoCommitShows(A_SHOWN, "A's rows or total");
     expect(text(), "A's rows were still shown after the switch to B").not.toMatch(/alpha rent/i);
     expect(text(), "A's total was still shown after the switch to B").not.toMatch(/4,321/);
+    // R6-3: and what is shown is B loading: the page's loading status, with the read made for B
+    expect(screen.getByRole("status", { name: /loading expenses/i })).toBeTruthy();
+    expect(client.fetchExpenses.mock.calls.at(-1)?.[0], "the read in flight is not B's").toBe("biz_B");
   });
 
   it("a late reply for the old business is dropped", async () => {
@@ -212,6 +254,8 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     await waitFor(() => expect(uploadFile).toHaveBeenCalled(), { timeout: 10000 });
     switchTo("biz_B");
     await act(async () => { finish({ uploadURL: "http://s3.test/put", objectPath: "/objects/uploads/biz_A/obj1", metadata: {} }); });
+    // R6 (A3): no sheet is opened for the late upload; that the sheet does open after an upload kept for the page's
+    // business is COR MINOR-2's positive check below.
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(client.createExpense).not.toHaveBeenCalled();
   });
@@ -222,6 +266,7 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     await waitFor(() => expect(client.fetchExpenses).toHaveBeenCalled(), { timeout: 10000 });
     fireEvent.change(await screen.findByLabelText(/^upload receipt$/i, {}, { timeout: 10000 }), { target: { files: [photo()] } });
     await waitFor(() => expect(toast.error).toHaveBeenCalled(), { timeout: 10000 });
+    // R6 (A3): refused, so no sheet; COR MINOR-2 below is the positive check (a path of the page's business opens it).
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
@@ -235,31 +280,67 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
   });
 
   it("the Add expense sheet open for the old business closes on a switch", async () => {
-    render(<ExpensesInboxPage />);
+    renderPage();
     await waitFor(() => expect(client.fetchExpenses).toHaveBeenCalled(), { timeout: 10000 });
     // P265: the button is offered once the read has answered ok, so it is waited for, not looked up at once.
     fireEvent.click(await screen.findByRole("button", { name: /^add expense$/i }, { timeout: 10000 }));
     expect(await screen.findByRole("dialog", {}, { timeout: 10000 })).toBeTruthy();
-    switchTo("biz_B");
-    // P265 R2-2: the sheet closes in the render that shows B (switchTo flushes inside act), so this is asserted at
-    // once: a long wait here would pass a sheet that closed seconds late.
+    switchWatched("biz_B");
+    // P265 R6-2: the sheet open for A is in no render committed after the switch (a sheet closed by an effect, one
+    // render later, would be).
+    expectNoCommitHasDialog("the sheet open for A");
     expect(screen.queryByRole("dialog"), "the sheet open for A did not close in the render that shows B").toBeNull();
-  }, 30000);
+  });
   it("P265: the same, with the expenses read held until after the lookup (as a network reply can be)", async () => {
     // The Add expense button is offered only once the expenses read has answered ok (page.tsx). A read that has been
     // made but not answered yet must not be taken as the button being there.
     holdReads([client.fetchExpenses]);
-    render(<ExpensesInboxPage />);
+    renderPage();
     await waitFor(() => expect(client.fetchExpenses).toHaveBeenCalled(), { timeout: 10000 });
     afterRequest();
     // P265: the button is offered once the read has answered ok, so it is waited for, not looked up at once.
     fireEvent.click(await screen.findByRole("button", { name: /^add expense$/i }, { timeout: 10000 }));
     expect(await screen.findByRole("dialog", {}, { timeout: 10000 })).toBeTruthy();
-    switchTo("biz_B");
-    // P265 R2-2: the sheet closes in the render that shows B (switchTo flushes inside act), so this is asserted at
-    // once: a long wait here would pass a sheet that closed seconds late.
+    switchWatched("biz_B");
+    // P265 R6-2: as above, in every render committed after the switch.
+    expectNoCommitHasDialog("the sheet open for A");
     expect(screen.queryByRole("dialog"), "the sheet open for A did not close in the render that shows B").toBeNull();
-  }, 30000);
+  });
+
+  // R6-5: a switch while the Categories tab or the Recurring tab (its list, or its builder) is open.
+  it("the Categories tab open: no render after the switch shows A's categories, and B's are then shown", async () => {
+    client.fetchExpenseCategories.mockImplementation(async (b: string) => ok([{ id: `c_${b}`, name: b === "biz_A" ? "Alpha Fuel" : "Beta Oil", color: "#f97316", _count: { expenses: 1 } }]));
+    client.fetchExpenseSummary.mockImplementation(async (b: string) => ok(summary(b === "biz_A" ? 4321 : 55, {
+      byCategory: [{ categoryId: `c_${b}`, name: b === "biz_A" ? "Alpha Fuel" : "Beta Oil", color: "#f97316", total: b === "biz_A" ? 4321 : 55, count: 1, prevTotal: 0, percent: 100 }],
+    })));
+    renderPage();
+    fireEvent.click(await screen.findByRole("tab", { name: "Categories" }, { timeout: 10000 }));
+    await waitFor(() => expect(text()).toMatch(/alpha fuel/i), { timeout: 10000 });
+    switchWatched("biz_B");
+    await waitFor(() => expect(text()).toMatch(/beta oil/i), { timeout: 10000 });
+    expectNoCommitShows(/alpha fuel|4,321/i, "A's categories or their totals");
+  });
+  it("the Recurring tab's list open: no render after the switch shows A's recurring expenses", async () => {
+    client.fetchRecurringExpenses.mockImplementation(async (b: string) => ok(b === "biz_A"
+      ? [{ id: "r_a", name: "Alpha retainer", description: "Alpha retainer", amount: 4321, currency: "TTD", frequency: "MONTHLY", nextRunDate: "2026-12-01T00:00:00.000Z", isActive: true, runCount: 0, failureCount: 0, createsBill: false }]
+      : []));
+    renderPage();
+    fireEvent.click(await screen.findByRole("tab", { name: "Recurring" }, { timeout: 10000 }));
+    await waitFor(() => expect(text()).toMatch(/alpha retainer/i), { timeout: 10000 });
+    switchWatched("biz_B");
+    await waitFor(() => expect(client.fetchRecurringExpenses.mock.calls.at(-1)?.[0]).toBe("biz_B"), { timeout: 10000 });
+    await screen.findByText(/no recurring expenses/i, {}, { timeout: 10000 });
+    expectNoCommitShows(/alpha retainer|4,321/i, "A's recurring expenses");
+  });
+  it("the Recurring builder open for A: in no render after the switch is it open", async () => {
+    renderPage();
+    fireEvent.click(await screen.findByRole("tab", { name: "Recurring" }, { timeout: 10000 }));
+    fireEvent.click(await screen.findByRole("button", { name: /new recurring expense/i }, { timeout: 10000 }));
+    expect(await screen.findByRole("dialog", {}, { timeout: 10000 })).toBeTruthy();
+    switchWatched("biz_B");
+    expectNoCommitHasDialog("the Recurring builder opened for A");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
 });
 
 describe("SEC-EXH3-2: an ok read, then a refusal on refetch, clears the hook's data", () => {
@@ -301,7 +382,7 @@ describe("COR MINOR-2: the toolbar upload keeps the Drive copy", () => {
 });
 
 /** COR MINOR-3's body (P265 R1: shared with the delayed-read twin below). */
-async function categoriesInventNoTrend() {
+async function categoriesInventNoTrend(held: boolean) {
   client.fetchExpenseCategories.mockResolvedValue(ok([{ id: "c1", name: "Fuel", color: "#f97316", _count: { expenses: 2 } }]));
   client.fetchExpenseSummary.mockResolvedValue(ok(summary(200, {
     byCategory: [{ categoryId: "c1", name: "Fuel", color: "#f97316", total: 200, count: 2, prevTotal: 0, percent: 100 }],
@@ -309,7 +390,7 @@ async function categoriesInventNoTrend() {
   })));
   render(<ExpensesInboxPage />);
   await waitFor(() => expect(client.fetchExpenses).toHaveBeenCalled(), { timeout: 10000 });
-  afterRequest();
+  if (held) afterRequest(); // R6 (B6): only the held run has reads to release
   // P265 R1-1: the tabs are rendered once the expenses read has answered ok, so the tab is waited for.
   fireEvent.click(await screen.findByRole("tab", { name: "Categories" }, { timeout: 10000 }));
   await waitFor(() => expect(text()).toMatch(/fuel/i), { timeout: 10000 });
@@ -320,7 +401,7 @@ async function categoriesInventNoTrend() {
   expect(text()).not.toMatch(/vs prev period/i);
 }
 describe("COR MINOR-3: the Categories tab invents no trend", () => {
-  it("a category with no spend last period shows no 'Spike' and no browser-made percentage", categoriesInventNoTrend);
+  it("a category with no spend last period shows no 'Spike' and no browser-made percentage", () => categoriesInventNoTrend(false));
 });
 
 describe("COR MINOR-5: page figures say what they are", () => {
@@ -366,10 +447,10 @@ describe("COR MINOR-7: each block is gated on its own read", () => {
 });
 
 /** COR MINOR-6's body (P265 R1: shared with the delayed-read twin below). */
-async function recurringOpensOnce() {
+async function recurringOpensOnce(held: boolean) {
   render(<ExpensesInboxPage />);
   await waitFor(() => expect(client.fetchExpenses).toHaveBeenCalled(), { timeout: 10000 });
-  afterRequest();
+  if (held) afterRequest(); // R6 (B6): only the held run has reads to release
   // P265 R1-2: the same for the Recurring tab.
   fireEvent.click(await screen.findByRole("tab", { name: "Recurring" }, { timeout: 10000 }));
   // R26-6: the button is offered once the Recurring list's read has answered, so it is awaited.
@@ -384,7 +465,7 @@ async function recurringOpensOnce() {
   expect(screen.queryByRole("dialog")).toBeNull();
 }
 describe("COR MINOR-6: the Recurring builder opens only on a new click", () => {
-  it("New recurring opens it once; leaving and coming back to the tab does not reopen it", recurringOpensOnce);
+  it("New recurring opens it once; leaving and coming back to the tab does not reopen it", () => recurringOpensOnce(false));
 });
 
 describe("COR MINOR-8: no expense writes are offered to a member refused the read", () => {
@@ -401,6 +482,6 @@ describe("P265 R1: the tab tests with every default expenses read held until aft
   beforeEach(() => {
     holdReads([client.fetchExpenses, client.fetchExpenseCategories, client.fetchExpenseSummary, client.fetchExpenseBudgets]);
   });
-  it("COR MINOR-3, delayed: the Categories tab invents no trend", categoriesInventNoTrend, 30000);
-  it("COR MINOR-6, delayed: the Recurring builder opens only on a new click", recurringOpensOnce, 30000);
+  it("COR MINOR-3, delayed: the Categories tab invents no trend", () => categoriesInventNoTrend(true));
+  it("COR MINOR-6, delayed: the Recurring builder opens only on a new click", () => recurringOpensOnce(true));
 });
