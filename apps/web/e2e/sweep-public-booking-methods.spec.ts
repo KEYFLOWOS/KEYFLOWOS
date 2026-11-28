@@ -171,7 +171,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         if (!holding) return route.continue();
         asked += 1;
         await held;
-        // Counted only once the request is sent; a read the browser has already aborted is not.
+        // In Chromium, continuing a read the browser has already aborted (its 30 s timeout) does not throw, so such a
+        // read is counted here too; it gets no answer, and the answered-reads check below is what fails on it.
         await route.continue();
         sent += 1;
       });
