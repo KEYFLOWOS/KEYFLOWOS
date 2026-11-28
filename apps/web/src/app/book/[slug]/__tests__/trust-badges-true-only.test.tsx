@@ -16,7 +16,7 @@
  */
 import { describe, it, expect, vi, beforeAll, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPost: vi.fn() }));
 vi.mock("@/lib/api", async (importOriginal) => {
@@ -107,7 +107,9 @@ describe("the trust bar", () => {
     gateways(list as string[] | null);
     render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="pepper-co" currency="TTD" />);
     await waitFor(() => expect(api.apiGet).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 20));
+    // P320: the answer is applied inside act before the absence is read, so "no line" is not read before it could be
+    // drawn
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
     expect(text()).not.toMatch(/Payments by/);
     expectNoneOf(UNVERIFIED, "the trust bar");
   });
@@ -115,7 +117,7 @@ describe("the trust bar", () => {
   it("the owner can still hide the payments line", async () => {
     gateways([{ id: "wipay" } as never]);
     render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge={false} slug="pepper-co" currency="TTD" />);
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); // P320: as above
     expect(text()).not.toMatch(/Payments by/);
   });
 });

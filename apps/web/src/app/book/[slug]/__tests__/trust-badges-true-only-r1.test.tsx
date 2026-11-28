@@ -12,7 +12,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn() }));
 const scheme = vi.hoisted(() => ({ https: false }));
@@ -157,7 +157,7 @@ describe("MINOR-1: the store's trust row with no trust line", () => {
     window.localStorage.clear();
     render(<PublicBookingPage />);
     const wishlist = await screen.findByTitle("Wishlist");
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); // P320: the reads' answers are applied first
     expect(text()).not.toMatch(/Payments by|Orders Completed|Today:/); // no trust line at all
     const group = wishlist.parentElement!;
     const row = group.parentElement!;

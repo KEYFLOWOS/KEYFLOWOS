@@ -78,7 +78,9 @@ describe("the checkout", () => {
     fireEvent.change(screen.getByPlaceholderText("john@example.com"), { target: { value: "cee@test.local" } });
     fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
     await waitFor(() => expect(screen.getByText(/I agree to the terms of service/)).toBeTruthy());
-    expect(text()).toMatch(/WiPay/); // the payment step, with the connected gateway
+    // P320: the gateway list answers after the payment step renders, so WiPay is waited for (a read at once raced it
+    // and failed under load); the absence checks below then run on the step with its gateway
+    await waitFor(() => expect(text()).toMatch(/WiPay/), { timeout: 10000 }); // the payment step, with the connected gateway
     expect(text()).not.toMatch(/Secure Checkout/i);
     expect(text()).not.toMatch(/Encrypted/i); // no word boundary: textContent runs "…applied.EncryptedBack" together
     expect(text()).toMatch(/Powered by KeyFlowOS/);
