@@ -458,10 +458,14 @@ export class DiagnosticsService {
       checkedAt: new Date().toISOString(),
       message: source
         ? `packages/db token-encryption derives from ${source}`
-        : 'packages/db token-encryption is running on the IN-REPO DEV FALLBACK key',
+        : prod
+          ? 'packages/db token-encryption has no key configured and refuses encrypt/decrypt in production'
+          : 'packages/db token-encryption is running on the IN-REPO DEV FALLBACK key (non-production only)',
       detail: source
-        ? 'This pass confirms the active key-source half only; also run apps/server/scripts/token-encryption-key-census.ts (the stored-row half) and confirm zero fallback or core-chain rows before landing the production key guard.'
-        : 'Do NOT land the boot-time production key guard while this is the state: rows encrypted under the fallback become undecryptable. Run apps/server/scripts/token-encryption-key-census.ts to audit stored rows before landing the guard.',
+        ? 'This pass confirms the active key-source half only; also run apps/server/scripts/token-encryption-key-census.ts (the stored-row half) to confirm zero fallback or core-chain rows.'
+        : prod
+          ? 'Production key guard is active: set CONNECTOR_CREDENTIALS_KEY, CREDENTIALS_ENCRYPTION_KEY, or JWT_SECRET, and run apps/server/scripts/token-encryption-key-census.ts to audit stored rows.'
+          : 'Production enforces a real key (set CONNECTOR_CREDENTIALS_KEY, CREDENTIALS_ENCRYPTION_KEY, or JWT_SECRET). Run apps/server/scripts/token-encryption-key-census.ts to audit stored rows.',
     };
   }
 

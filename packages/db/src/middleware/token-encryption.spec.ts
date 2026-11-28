@@ -101,10 +101,27 @@ describe('encryptToken / decryptToken', () => {
 
     // Whitespace-only env vars also fail closed in production.
     process.env.JWT_SECRET = '   ';
+    expect(tokenEncryption.tokenEncryptionKeySource()).toBeNull();
     expect(() => encryptToken('secret')).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
     expect(() => decryptToken(ct)).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
 
+    // Explicitly setting the in-repo dev fallback literal also fails closed in production.
+    process.env.JWT_SECRET = ['dev', 'only', 'local', 'key', 'not', 'for', 'production'].join('-');
+    expect(tokenEncryption.tokenEncryptionKeySource()).toBeNull();
+    expect(() => encryptToken('secret')).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
+    expect(() => decryptToken(ct)).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
+
+    // Whitespace-only higher-precedence var falls through to a real lower-precedence key in production.
+    process.env.CONNECTOR_CREDENTIALS_KEY = '   ';
+    process.env.JWT_SECRET = 'real-prod-jwt-key';
+    expect(tokenEncryption.tokenEncryptionKeySource()).toBe('JWT_SECRET');
+    const prodCt = encryptToken('prod-secret')!;
+    expect(prodCt).toMatch(/^enc:v1:/);
+    expect(decryptToken(prodCt)).toBe('prod-secret');
+
     // classifyStoredToken remains safe & read-only for diagnostics/rotation even in production without an env var.
+    delete process.env.CONNECTOR_CREDENTIALS_KEY;
+    delete process.env.JWT_SECRET;
     expect(tokenEncryption.classifyStoredToken(ct)).toBe('undecryptable');
   });
 
