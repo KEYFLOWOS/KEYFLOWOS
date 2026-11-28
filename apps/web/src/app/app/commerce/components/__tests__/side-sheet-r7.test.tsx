@@ -6,8 +6,10 @@
  *         closed too. jsdom's dispatch has no checkpoint between listeners; dispatchWithCheckpoints() below calls the
  *         document's keydown listeners one by one with a microtask flush between them, as Chromium does.
  *   R7-2  ContactSelect: Escape anywhere in its open list (the Quick Add fields and buttons too) closes the list only.
- *   R7-3  a ConfirmDialog whose action is in flight (ui: busy; finance: loading) ignores Escape, and its Cancel and
- *         backdrop do nothing.
+ *   R7-3  a ConfirmDialog whose action is in flight (ui: inFlight; finance: loading) ignores Escape, and its Cancel and
+ *         backdrop do nothing. The ui dialog's busy keeps its meaning, "Confirm unavailable" (the refund dialog is busy
+ *         while it reads the amount): Escape, Cancel and the backdrop stay live then (the ruling on R7-3's
+ *         CONTRADICTION; the refund page's pins are in invoices/__tests__/invoice-refund.test.tsx).
  *   R7-5  finance's ConfirmDialog is a dialog: role, aria-modal, labelled and described; focus moves in when it opens
  *         and back to what had it when it closes (ui's ConfirmDialog returns focus too).
  * R7-4 (the app's Escape shortcut) is pinned on the expense page: expenses/__tests__/expense-page-escape-layers.test.tsx.
@@ -141,13 +143,14 @@ describe("R7-2: Escape anywhere in ContactSelect's open list closes the list onl
 });
 
 describe("R7-3: a ConfirmDialog whose action is in flight is not cancelled", () => {
-  it("ui ConfirmDialog busy: Escape, Cancel and the backdrop do nothing; Escape does not reach the sheet", async () => {
+  it("ui ConfirmDialog inFlight: Escape, Cancel and the backdrop do nothing; Confirm is disabled; Escape does not reach the sheet", async () => {
     const cancel = vi.fn(), sheet = vi.fn();
     render(
       <SideSheet open onClose={sheet} title="Edit Recurring">
-        <ConfirmDialog open busy title="Stop schedule?" message="It will not run again." onConfirm={() => {}} onCancel={cancel} />
+        <ConfirmDialog open inFlight title="Stop schedule?" message="It will not run again." onConfirm={() => {}} onCancel={cancel} />
       </SideSheet>,
     );
+    expect(screen.getByRole("button", { name: "Confirm" }).hasAttribute("disabled"), "Confirm is live while the action is in flight").toBe(true);
     await settle();
     fireEvent.keyDown(document.body, { key: "Escape" });
     expect(cancel, "Escape cancelled a dialog whose action is in flight").not.toHaveBeenCalled();
@@ -157,6 +160,19 @@ describe("R7-3: a ConfirmDialog whose action is in flight is not cancelled", () 
     fireEvent.click(cancelButton);
     fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
     expect(cancel).not.toHaveBeenCalled();
+  });
+  it("ui ConfirmDialog busy only (Confirm unavailable, nothing in flight): Escape, Cancel and the backdrop each cancel", async () => {
+    const cancel = vi.fn();
+    const view = render(<ConfirmDialog open busy title="Refund?" message="Reading the amount." onConfirm={() => {}} onCancel={cancel} />);
+    await settle();
+    expect(screen.getByRole("button", { name: "Confirm" }).hasAttribute("disabled")).toBe(true);
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(cancel, "Escape did not cancel while only busy").toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(cancel, "Cancel did not cancel while only busy").toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
+    expect(cancel, "the backdrop did not cancel while only busy").toHaveBeenCalledTimes(3);
+    view.unmount();
   });
   it("finance ConfirmDialog loading: Escape, Cancel and the backdrop do nothing", async () => {
     const cancel = vi.fn(), sheet = vi.fn();
