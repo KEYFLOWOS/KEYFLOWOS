@@ -6,14 +6,12 @@
  * "packages/* has no test script at all, so nothing said so." This file covers
  * the encryption layer that guards every stored OAuth token.
  *
- * One test below PINS a known defect rather than fixing it: packages/db is
- * the only enc:v1: implementation with NO production guard — with no key env
- * set it silently derives from a literal in this repository. Adding the throw
- * turns a silent weakness into a failed boot, so it needs a deploy that sets
- * the key first (a recorded decision, see the snapshot § "One enc:v1: marker,
- * four key schedules"). The pin means the day someone adds the guard, this
- * test fails and the flip is a visible, deliberate diff — not a silent
- * behavior change.
+ * P311 (FG-DB-CRYPTO-FALLBACK): packages/db now enforces the production key
+ * guard alongside every other enc:v1: implementation — when NODE_ENV === 'production'
+ * and none of CONNECTOR_CREDENTIALS_KEY, CREDENTIALS_ENCRYPTION_KEY, or JWT_SECRET
+ * holds a real key (non-blank and not the in-repo dev literal), encryptToken and
+ * decryptToken throw instead of silently deriving from the dev fallback. Non-production
+ * dev/test mode retains the dev fallback, and classifyStoredToken remains read-only.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import * as tokenEncryption from './token-encryption';
@@ -90,43 +88,72 @@ describe('encryptToken / decryptToken', () => {
   });
 
   it('P311: refuses to encrypt or decrypt in production when no key env var is set (no silent dev-literal fallback)', () => {
-    // Prepare a ciphertext under an explicit key first so we can prove decryptToken also refuses in prod without a key.
+    // Prepare ciphertexts under an explicit key and under the dev fallback (in dev mode)
+    // so we can verify decryptToken, encryptToken('enc:v1:...'), decryptNestedRecord, and classifyStoredToken.
+    process.env.NODE_ENV = 'development';
+    const fallbackCt = encryptToken('legacy-fallback-secret')!;
+
     process.env.CONNECTOR_CREDENTIALS_KEY = 'prod-prep-key';
     const ct = encryptToken('secret')!;
     delete process.env.CONNECTOR_CREDENTIALS_KEY;
 
+    const devLiteral = ['dev', 'only', 'local', 'key', 'not', 'for', 'production'].join('-');
+    const guardPattern = /CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/;
+
+    for (const prodEnv of ['production', 'PRODUCTION', ' Production ', ' production\n']) {
+      process.env.NODE_ENV = prodEnv;
+      expect(tokenEncryption.isProductionTokenEncryptionEnv()).toBe(true);
+      expect(() => encryptToken('secret')).toThrow(guardPattern);
+      // SEC-P311-1: already-prefixed ciphertext must also fail closed before storage write.
+      expect(() => encryptToken(ct)).toThrow(guardPattern);
+      expect(() => decryptToken(ct)).toThrow(guardPattern);
+      expect(() =>
+        tokenEncryption.decryptNestedRecord('ChannelConnection', {
+          id: 'cc_prod_guard',
+          token: ct,
+          refreshToken: null,
+        }),
+      ).toThrow(guardPattern);
+    }
+
     process.env.NODE_ENV = 'production';
-    expect(() => encryptToken('secret')).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
-    expect(() => decryptToken(ct)).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
 
     // Whitespace-only env vars also fail closed in production.
     process.env.JWT_SECRET = '   ';
     expect(tokenEncryption.tokenEncryptionKeySource()).toBeNull();
-    expect(() => encryptToken('secret')).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
-    expect(() => decryptToken(ct)).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
+    expect(() => encryptToken('secret')).toThrow(guardPattern);
+    expect(() => encryptToken(ct)).toThrow(guardPattern);
+    expect(() => decryptToken(ct)).toThrow(guardPattern);
 
-    // Explicitly setting the in-repo dev fallback literal also fails closed in production.
-    process.env.JWT_SECRET = ['dev', 'only', 'local', 'key', 'not', 'for', 'production'].join('-');
-    expect(tokenEncryption.tokenEncryptionKeySource()).toBeNull();
-    expect(() => encryptToken('secret')).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
-    expect(() => decryptToken(ct)).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
+    // Explicitly setting the in-repo dev fallback literal (exact or whitespace-padded) fails closed.
+    for (const candidate of [devLiteral, `  ${devLiteral}  `]) {
+      process.env.JWT_SECRET = candidate;
+      expect(tokenEncryption.tokenEncryptionKeySource()).toBeNull();
+      expect(() => encryptToken('secret')).toThrow(guardPattern);
+      expect(() => decryptToken(ct)).toThrow(guardPattern);
+    }
 
-    // Whitespace-only higher-precedence var falls through to a real lower-precedence key in production.
-    process.env.CONNECTOR_CREDENTIALS_KEY = '   ';
-    process.env.JWT_SECRET = 'real-prod-jwt-key';
-    expect(tokenEncryption.tokenEncryptionKeySource()).toBe('JWT_SECRET');
-    const prodCt = encryptToken('prod-secret')!;
-    expect(prodCt).toMatch(/^enc:v1:/);
-    expect(decryptToken(prodCt)).toBe('prod-secret');
+    // Whitespace-only or padded-dev-literal higher-precedence var falls through to a real lower-precedence key.
+    for (const invalidPrimary of ['   ', `  ${devLiteral}  `]) {
+      process.env.CONNECTOR_CREDENTIALS_KEY = invalidPrimary;
+      process.env.JWT_SECRET = 'real-prod-jwt-key';
+      expect(tokenEncryption.tokenEncryptionKeySource()).toBe('JWT_SECRET');
+      const prodCt = encryptToken('prod-secret')!;
+      expect(prodCt).toMatch(/^enc:v1:/);
+      expect(encryptToken(prodCt)).toBe(prodCt);
+      expect(decryptToken(prodCt)).toBe('prod-secret');
+    }
 
     // classifyStoredToken remains safe & read-only for diagnostics/rotation even in production without an env var.
     delete process.env.CONNECTOR_CREDENTIALS_KEY;
     delete process.env.JWT_SECRET;
     expect(tokenEncryption.classifyStoredToken(ct)).toBe('undecryptable');
+    expect(tokenEncryption.classifyStoredToken(fallbackCt)).toBe('fallback');
   });
 
   it('P311: non-production dev/test mode still falls back to DEV_FALLBACK_SECRET when no key env var is set', () => {
     process.env.NODE_ENV = 'development';
+    expect(tokenEncryption.isProductionTokenEncryptionEnv()).toBe(false);
     const ct = encryptToken('dev-secret')!;
     expect(ct).toMatch(/^enc:v1:/);
     expect(decryptToken(ct)).toBe('dev-secret');

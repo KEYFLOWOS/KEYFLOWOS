@@ -1,7 +1,6 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
-import { skipTenantIsolation } from '@keyflow/db';
+import { skipTenantIsolation, tokenEncryptionKeySource, isProductionTokenEncryptionEnv } from '@keyflow/db';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { tokenEncryptionKeySource } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { QueueService } from '../ai/queue.service';
 import { BusinessEventQueueService } from '../business-events/business-event.queue';
@@ -434,23 +433,19 @@ export class DiagnosticsService {
   /**
    * Which key is packages/db token-encryption actually deriving from?
    *
-   * It is the only enc:v1: implementation with no production guard: with none
-   * of CONNECTOR_CREDENTIALS_KEY / CREDENTIALS_ENCRYPTION_KEY / JWT_SECRET
-   * set, it silently scrypts a literal that lives in this repository. The
-   * planned guard (a boot-time throw) is DELIBERATELY gated on this check
-   * reporting 'pass' in production first — if any prod row was ever encrypted
-   * under the fallback, landing the throw makes it undecryptable with no
-   * error naming the cause. Evidence first, then the guard.
+   * P311 (FG-DB-CRYPTO-FALLBACK): packages/db now enforces a production key
+   * guard — in production without a real key in CONNECTOR_CREDENTIALS_KEY /
+   * CREDENTIALS_ENCRYPTION_KEY / JWT_SECRET, encrypt/decrypt throws rather
+   * than deriving from the in-repo dev fallback literal. This diagnostic check
+   * reports the active key source alongside the stored-row census script.
    */
   async checkTokenEncryptionKeySource(): Promise<CheckResult> {
     const start = Date.now();
     // Ask the encryption layer which key it actually derives from — never a
-    // second copy of the precedence chain. A witness that could name a
-    // different variable than getDerivedKey() consults would greenlight the
-    // production guard on false evidence, the exact failure the sequencing
-    // exists to avoid.
+    // second copy of the precedence chain — so this check stays the single
+    // source of truth with getDerivedKey() and its production guard.
     const source = tokenEncryptionKeySource();
-    const prod = process.env.NODE_ENV === 'production';
+    const prod = isProductionTokenEncryptionEnv();
     return {
       name: 'Token Encryption Key Source',
       status: source ? 'pass' : prod ? 'fail' : 'warn',
