@@ -169,10 +169,10 @@ export class EventStreamService implements OnModuleInit {
     predicate: (envelope: StreamEnvelope) => boolean | Promise<boolean> = () => false,
   ): { observable: Observable<StreamEnvelope>; cleanup: () => void } {
     const activeTeardowns = new Set<() => void>();
-    let disposedBeforeSubscribe = false;
+    let disposed = false;
 
     const cleanup = () => {
-      disposedBeforeSubscribe = true;
+      disposed = true;
       for (const teardown of [...activeTeardowns]) {
         teardown();
       }
@@ -180,7 +180,7 @@ export class EventStreamService implements OnModuleInit {
     };
 
     const observable = new Observable<StreamEnvelope>((subscriber) => {
-      if (disposedBeforeSubscribe) {
+      if (disposed) {
         subscriber.complete();
         return;
       }
@@ -223,7 +223,11 @@ export class EventStreamService implements OnModuleInit {
           filter((entry) => entry.allowed),
           map((entry) => entry.envelope),
         )
-        .subscribe(subscriber);
+        .subscribe({
+          next: (value) => subscriber.next(value),
+          error: (err) => subscriber.error(err),
+          complete: () => subscriber.complete(),
+        });
 
       return () => {
         teardown();

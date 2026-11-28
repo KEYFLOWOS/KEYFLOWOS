@@ -644,12 +644,24 @@ describe('P314 FG-SEC-READ-CENSUS-SECRETS-SSE: SSE reader-sight isolation, dynam
       },
     );
     const lateReceived: StreamEnvelope[] = [];
-    multi.observable.subscribe((e) => lateReceived.push(e));
-    multi.observable.subscribe((e) => lateReceived.push(e));
+    let completedCount = 0;
+    multi.observable.subscribe({
+      next: (e) => lateReceived.push(e),
+      complete: () => {
+        completedCount += 1;
+      },
+    });
+    multi.observable.subscribe({
+      next: (e) => lateReceived.push(e),
+      complete: () => {
+        completedCount += 1;
+      },
+    });
     expect(streamService.getConnectionCount('biz_clean')).toBe(2);
     streamService.broadcast('biz_clean', 'task.assigned', { taskId: 't_inflight', taskType: 'ContactTask' });
     multi.cleanup();
     multi.cleanup(); // idempotent second call must not throw
+    expect(completedCount).toBe(2);
     expect(streamService.getConnectionCount('biz_clean')).toBe(0);
     await new Promise((r) => setTimeout(r, 35));
     expect(lateReceived).toEqual([]);
