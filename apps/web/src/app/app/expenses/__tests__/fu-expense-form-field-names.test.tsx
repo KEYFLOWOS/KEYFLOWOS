@@ -658,6 +658,73 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
     });
   });
 
+  // R10 (both reviews of R9)
+  describe("R10-1: the leap-day base", () => {
+    it('"2028-02-29T10:00:00Z" in Port of Spain (06:00 that day) is 2028-02-29, not 1 March', () => {
+      expect(prefilled("2028-02-29T10:00:00Z")).toBe("2028-02-29");
+    });
+    it('"2028-02-29T23:30:00-04:00" in Kiritimati (17:30 on 1 March) is 2028-03-01', () => {
+      ws.tz = "Pacific/Kiritimati";
+      expect(prefilled("2028-02-29T23:30:00-04:00")).toBe("2028-03-01");
+    });
+  });
+  describe("R10-2: the seconds move the instant (the business zone's offset can be whole seconds)", () => {
+    it('"1890-01-01T04:24:30Z" in Port of Spain (local mean time, -4:24:25: 00:00:05 on 1 January) is 1890-01-01', () => {
+      expect(prefilled("1890-01-01T04:24:30Z"), "the seconds were dropped (04:24:00Z is 23:59:35 on 31 December)").toBe("1890-01-01");
+    });
+  });
+  describe("R10-3: the accepted range is 0001-01-01 to 9999-12-31, for the written date and for a zoned instant's day", () => {
+    for (const [value, zone] of [
+      ["0000-06-15", "America/Port_of_Spain"],
+      ["0000-06-15T12:00", "America/Port_of_Spain"],
+      ["0000-06-15T12:00Z", "America/Port_of_Spain"],
+      ["0001-01-01T00:30:00+01:00", "America/Port_of_Spain"], // 0000-12-31T23:30Z: a day in year 0
+      ["9999-12-31T23:00Z", "Pacific/Kiritimati"], // 13:00 on 10000-01-01
+    ] as const) {
+      it(`prefill "${value}" in ${zone} is refused: today`, () => {
+        ws.tz = zone;
+        expect(prefilled(value)).toBe(zone === "Pacific/Kiritimati" ? "2026-06-15" : TODAY);
+      });
+    }
+    it('control: "0001-01-01T12:00Z" and "9999-12-31T12:00Z" in Port of Spain stay as their days', () => {
+      expect(prefilled("0001-01-01T12:00Z")).toBe("0001-01-01");
+      cleanup();
+      expect(prefilled("9999-12-31T12:00Z")).toBe("9999-12-31");
+    });
+    it('the receipt "0000-06-15" keeps the form\'s date', async () => {
+      expect(await fromReceipt("0000-06-15")).toBe("2026-03-10");
+    });
+  });
+  describe("R10-4: the edit sheet keeps an unreadable saved date as it is, and says so; Save waits for a date", () => {
+    const edit = (dateValue: string) => {
+      sheet({ ...EDITING, date: dateValue } as Expense);
+      return date().value;
+    };
+    for (const stored of ["0000-06-15T00:00:00.000Z", "2026-02-30", "2026-10-15Tjunk"]) {
+      it(`saved "${stored}": kept (the sheet names it), the input is empty, Save is blocked with "Still needed: Date"`, () => {
+        expect(edit(stored)).toBe("");
+        expect(screen.getByText(new RegExp(`The saved date "${stored.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" could not be read`)), "the saved date was not kept as stored").toBeTruthy();
+        expect(isBlocked(screen.getByRole("button", { name: "Update Expense" }))).toBe(true);
+        expect(screen.getByRole("status").textContent).toMatch(/Still needed: Date/);
+        expect(date().getAttribute("aria-describedby") ?? "", "the note is not tied to the date input").not.toBe("");
+      });
+    }
+    it("control: a readable saved date says nothing of the kind", () => {
+      edit("2026-10-15T00:00:00.000Z");
+      expect(screen.queryByText(/could not be read/)).toBeNull();
+    });
+  });
+  describe("R10-5: the zone offset's upper bound is accepted", () => {
+    for (const [value, day] of [
+      ["2026-11-05T23:59:00+23:59", "2026-11-04"], // 00:00Z on the 5th: 20:00 on the 4th in Port of Spain
+      ["2026-11-05T00:00:00-23:59", "2026-11-05"], // 23:59Z on the 5th: 19:59 on the 5th
+    ] as const) {
+      it(`"${value}" is accepted: ${day}`, () => {
+        expect(prefilled(value)).toBe(day);
+      });
+    }
+  });
+
   describe("item 9: the edit sheet reads a saved date the same strict way", () => {
     const edit = (dateValue: string) => {
       sheet({ ...EDITING, date: dateValue } as Expense);
