@@ -338,3 +338,29 @@ test('parseYaml rejects bare CR line endings and multi-line/malformed quoted sca
   assert.equal(ok.b, "it's ok");
 });
 
+test('parseYaml strict mode enforces YAML 1.2 plain comments, ASCII whitespace, duplicate keys, and comment-terminated continuations (P285 R10)', () => {
+  // Plain scalar with quotes before ` #` strips comment in strict mode
+  const strictDoc = parseYaml(
+    "run: echo \\' \\ # ' \\' ; pnpm test\ndq: echo \\\" \\ # \" \" ; pnpm test\n",
+    { strict: true },
+  );
+  assert.equal(strictDoc.run, "echo \\' \\");
+  assert.equal(strictDoc.dq, 'echo \\" \\');
+
+  // Quoted scalar still preserves `#` inside quotes in strict mode
+  const quotedDoc = parseYaml('a: "hello # world" # trailing\nb: [\'x # y\', "z # w"] # seq\n', { strict: true });
+  assert.equal(quotedDoc.a, 'hello # world');
+  assert.deepEqual(quotedDoc.b, ['x # y', 'z # w']);
+
+  // Non-YAML whitespace (\u00a0, \f, \v) is never trimmed and never starts a `#` comment
+  const nbspDoc = parseYaml('a: cmd \u00a0# || true\nb: bash\u00a0\n', { strict: true });
+  assert.equal(nbspDoc.a, 'cmd \u00a0# || true');
+  assert.equal(nbspDoc.b, 'bash\u00a0');
+
+  // Duplicate keys throw
+  assert.throws(() => parseYaml('a: 1\na: 2\n', { strict: true }), /duplicate mapping key/);
+
+  // Plain scalar with inline `#` comment does not fold deeper-indented continuation lines
+  assert.throws(() => parseYaml('run: echo ok # comment\n  ; pnpm test\n', { strict: true }), /unexpected indent/);
+});
+

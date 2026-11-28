@@ -22,13 +22,27 @@ const INDENT = '  ';
 
 // ---------------------------------------------------------------- parsing
 
+function isYamlWhite(ch) {
+  return ch === ' ' || ch === '\t';
+}
+
+function yamlTrim(str) {
+  return str.replace(/^[ \t]+|[ \t]+$/g, '');
+}
+
 // Exported so the issue #80 envelope parser (lib/control-envelope.mjs) reads
 // inline comments and quoting exactly as this codec does.
-export function stripComment(text) {
-  // Only strip a '#' that starts a token, so URLs and SHAs survive. Quotes are
-  // escape-aware, as control-envelope.mjs wellQuoted() reads them: \" does not
-  // close a double-quoted scalar and '' does not close a single-quoted one.
+export function stripComment(text, { strictPlainComments = false } = {}) {
+  // Only strip a '#' that starts a token (preceded by YAML 1.2 horizontal
+  // whitespace: space or tab), so URLs and SHAs survive.
+  // In strictPlainComments mode (YAML 1.2 §7.3.3), quotes only start a quoted
+  // token at the start of the scalar or at element start inside a [...] flow
+  // sequence — quotes mid-plain-scalar are literal and never suppress '#'.
   let quote = null;
+  let inFlowSeq = false;
+  let allowQuoteHere = true;
+  let seenNonWhite = false;
+
   for (let i = 0; i < text.length; i += 1) {
     const ch = text[i];
     if (quote) {
@@ -37,13 +51,55 @@ export function stripComment(text) {
       else if (ch === quote) quote = null;
       continue;
     }
+
+    if (strictPlainComments) {
+      if (isYamlWhite(ch)) continue;
+      if (!seenNonWhite) {
+        seenNonWhite = true;
+        if (ch === '[') {
+          inFlowSeq = true;
+          allowQuoteHere = true;
+          continue;
+        }
+        if (ch === '"' || ch === "'") {
+          quote = ch;
+          allowQuoteHere = false;
+          continue;
+        }
+        allowQuoteHere = false;
+      } else if (inFlowSeq) {
+        if (ch === ']') {
+          inFlowSeq = false;
+          allowQuoteHere = false;
+          continue;
+        }
+        if (ch === ',') {
+          allowQuoteHere = true;
+          continue;
+        }
+        if (allowQuoteHere && (ch === '"' || ch === "'")) {
+          quote = ch;
+          allowQuoteHere = false;
+          continue;
+        }
+        allowQuoteHere = false;
+      }
+      if (ch === '#' && (i === 0 || isYamlWhite(text[i - 1]))) return text.slice(0, i);
+      continue;
+    }
+
     if (ch === '"' || ch === "'") {
       quote = ch;
       continue;
     }
-    if (ch === '#' && (i === 0 || /\s/.test(text[i - 1]))) return text.slice(0, i);
+    if (ch === '#' && (i === 0 || isYamlWhite(text[i - 1]))) return text.slice(0, i);
   }
   return text;
+}
+
+function stripCommentWithFlag(text, opts) {
+  const stripped = stripComment(text, opts);
+  return [stripped, stripped.length !== text.length];
 }
 
 function decodeDoubleQuoted(inner) {
@@ -115,8 +171,8 @@ function decodeDoubleQuoted(inner) {
   return out;
 }
 
-export function parseScalar(raw) {
-  const text = stripComment(raw).trim();
+export function parseScalar(raw, opts = {}) {
+  const text = yamlTrim(stripComment(raw, opts));
   if (text === '' || text === '~' || text === 'null') return null;
   if (text === 'true') return true;
   if (text === 'false') return false;
@@ -162,9 +218,9 @@ export function parseScalar(raw) {
   }
   if (text.startsWith('[')) {
     if (!text.endsWith(']')) throw new Error(`yaml: unterminated flow sequence: ${text}`);
-    const inner = text.slice(1, -1).trim();
+    const inner = yamlTrim(text.slice(1, -1));
     if (inner === '') return [];
-    return inner.split(',').map((part) => parseScalar(part));
+    return inner.split(',').map((part) => parseScalar(part, opts));
   }
   // Only the empty flow mapping is supported, because the serializer emits it
   // to distinguish "an empty map" from "null". A populated one still throws.
@@ -183,7 +239,7 @@ function indentOf(line) {
 }
 
 function isBlank(line) {
-  const t = line.trim();
+  const t = yamlTrim(line);
   return t === '' || t.startsWith('#');
 }
 
@@ -194,7 +250,7 @@ function readBlockScalar(lines, start, parentIndent, style, chomp = '', hasTrail
   let bodyIndent = null;
   while (i < lines.length) {
     const line = lines[i];
-    if (line.trim() === '') {
+    if (yamlTrim(line) === '') {
       collected.push('');
       i += 1;
       continue;
@@ -268,26 +324,30 @@ function readBlockScalar(lines, start, parentIndent, style, chomp = '', hasTrail
  *     which today keys on impl/*
  * The real control artifacts use this, so it is part of the supported subset.
  * A continuation is any deeper line that is not a new list item and not a key.
+ * An inline `#` comment terminates the plain scalar immediately.
  */
-function absorbContinuation(lines, start, indent, initial) {
+function absorbContinuation(lines, start, indent, initial, opts = {}) {
   const parts = [initial];
   let i = start;
   while (i < lines.length) {
     const line = lines[i];
-    if (line.trim() === '') break;
-    if (line.trim().startsWith('#')) break;
+    const trimmedLine = yamlTrim(line);
+    if (trimmedLine === '') break;
+    if (trimmedLine.startsWith('#')) break;
     const ind = indentOf(line);
     if (ind <= indent) break;
     const body = line.slice(ind);
     if (body.startsWith('- ')) break;
-    if (matchKey(body)) break;
-    parts.push(stripComment(body).trim());
+    if (matchKey(body, opts)) break;
+    const [stripped, hadComment] = stripCommentWithFlag(body, opts);
+    parts.push(yamlTrim(stripped));
     i += 1;
+    if (hadComment) break;
   }
   return [parts.join(' '), i];
 }
 
-function parseNode(lines, start, indent, hasTrailingNewline = true) {
+function parseNode(lines, start, indent, hasTrailingNewline = true, opts = {}) {
   let i = start;
   while (i < lines.length && isBlank(lines[i])) i += 1;
   if (i >= lines.length) return [null, i];
@@ -295,13 +355,14 @@ function parseNode(lines, start, indent, hasTrailingNewline = true) {
   const ind = indentOf(lines[i]);
   if (ind < indent) return [null, i];
 
-  const isSequence = lines[i].slice(ind).startsWith('- ') || lines[i].slice(ind).trim() === '-';
+  const rest = lines[i].slice(ind);
+  const isSequence = rest.startsWith('- ') || yamlTrim(rest) === '-';
   return isSequence
-    ? parseSequence(lines, i, ind, hasTrailingNewline)
-    : parseMapping(lines, i, ind, hasTrailingNewline);
+    ? parseSequence(lines, i, ind, hasTrailingNewline, opts)
+    : parseMapping(lines, i, ind, hasTrailingNewline, opts);
 }
 
-function parseSequence(lines, start, indent, hasTrailingNewline = true) {
+function parseSequence(lines, start, indent, hasTrailingNewline = true, opts = {}) {
   const out = [];
   let i = start;
   while (i < lines.length) {
@@ -312,21 +373,22 @@ function parseSequence(lines, start, indent, hasTrailingNewline = true) {
     const ind = indentOf(lines[i]);
     if (ind < indent) break;
     const body = lines[i].slice(ind);
-    if (!body.startsWith('- ') && body.trim() !== '-') break;
+    if (!body.startsWith('- ') && yamlTrim(body) !== '-') break;
     if (ind > indent) throw new Error(`yaml: unexpected indent in sequence at line ${i + 1}`);
 
-    const rest = body.trim() === '-' ? '' : body.slice(2).trim();
+    const rest = yamlTrim(body) === '-' ? '' : yamlTrim(body.slice(2));
     i += 1;
 
     if (rest === '') {
-      const [value, next] = parseNode(lines, i, indent + 1, hasTrailingNewline);
+      const [value, next] = parseNode(lines, i, indent + 1, hasTrailingNewline, opts);
       out.push(value);
       i = next;
       continue;
     }
 
     // "- >" / "- |" open a block scalar as the sequence item itself.
-    const seqHeader = stripComment(rest).trim();
+    const [seqRaw, seqHadComment] = stripCommentWithFlag(rest, opts);
+    const seqHeader = yamlTrim(seqRaw);
     if (
       seqHeader === '>' ||
       seqHeader === '|' ||
@@ -349,44 +411,52 @@ function parseSequence(lines, start, indent, hasTrailingNewline = true) {
     }
 
     // "- key: value" opens a mapping whose first key sits at indent + 2.
-    const kv = matchKey(rest);
+    const kv = matchKey(rest, opts);
     if (kv) {
       const itemLines = [' '.repeat(indent + 2) + rest, ...lines.slice(i)];
-      const [value, consumed] = parseMapping(itemLines, 0, indent + 2, hasTrailingNewline);
+      const [value, consumed] = parseMapping(itemLines, 0, indent + 2, hasTrailingNewline, opts);
       out.push(value);
       i += consumed - 1;
       continue;
     }
 
-    if (rest.startsWith('"') || rest.startsWith("'")) {
-      out.push(parseScalar(rest));
+    if (seqHeader.startsWith('"') || seqHeader.startsWith("'")) {
+      out.push(parseScalar(seqHeader, opts));
       continue;
     }
 
-    const [folded, next] = absorbContinuation(lines, i, indent, rest);
+    if (seqHadComment) {
+      out.push(parseScalar(seqHeader, opts));
+      continue;
+    }
+
+    const [folded, next] = absorbContinuation(lines, i, indent, seqHeader, opts);
     i = next;
-    out.push(parseScalar(folded));
+    out.push(parseScalar(folded, opts));
   }
   return [out, i];
 }
 
-function matchKey(text) {
+function matchKey(text, opts = {}) {
   // A quoted key ends at its closing quote, not at an escaped one, so a key
   // holding a quote or a colon reads back whole. A plain key never starts with
   // a quote, so a quoted scalar holding ": " is a value, not a key
   // (CORRECTION-010 C10-F1).
-  const m = text.match(/^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|(?!["'])[^:#]+?):(\s|$)/);
+  const m = text.match(/^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|(?!["'])[^:#]+?):([ \t]|$)/);
   if (!m) return null;
-  const key = parseScalar(m[1]);
-  return { key: String(key), rest: text.slice(m[0].length - (m[2] === '' ? 0 : m[2].length)).trim() };
+  const key = parseScalar(m[1], opts);
+  return { key: String(key), rest: yamlTrim(text.slice(m[0].length - (m[2] === '' ? 0 : m[2].length))) };
 }
 
 /** Define `key` as an own data property, so `__proto__` is a key like any other. */
-function setOwn(out, key, value) {
+function setOwn(out, key, value, { rejectDuplicateKeys = true } = {}) {
+  if (rejectDuplicateKeys && Object.prototype.hasOwnProperty.call(out, key)) {
+    throw new Error(`yaml: duplicate mapping key ${JSON.stringify(key)}`);
+  }
   Object.defineProperty(out, key, { value, enumerable: true, writable: true, configurable: true });
 }
 
-function parseMapping(lines, start, indent, hasTrailingNewline = true) {
+function parseMapping(lines, start, indent, hasTrailingNewline = true, opts = {}) {
   const out = {};
   let i = start;
   while (i < lines.length) {
@@ -401,10 +471,11 @@ function parseMapping(lines, start, indent, hasTrailingNewline = true) {
     const body = lines[i].slice(ind);
     if (body.startsWith('- ')) break;
 
-    const kv = matchKey(body);
+    const kv = matchKey(body, opts);
     if (!kv) throw new Error(`yaml: cannot parse mapping entry at line ${i + 1}: ${lines[i]}`);
 
-    const valueText = stripComment(kv.rest).trim();
+    const [rawValue, hadComment] = stripCommentWithFlag(kv.rest, opts);
+    const valueText = yamlTrim(rawValue);
     i += 1;
 
     if (
@@ -423,39 +494,43 @@ function parseMapping(lines, start, indent, hasTrailingNewline = true) {
         valueText[1] ?? '',
         hasTrailingNewline,
       );
-      setOwn(out, kv.key, value);
+      setOwn(out, kv.key, value, opts);
       i = next;
       continue;
     }
 
     if (valueText === '') {
-      const [value, next] = parseNode(lines, i, ind + 1, hasTrailingNewline);
-      setOwn(out, kv.key, value);
+      const [value, next] = parseNode(lines, i, ind + 1, hasTrailingNewline, opts);
+      setOwn(out, kv.key, value, opts);
       i = next;
       continue;
     }
 
-    if (valueText.startsWith('"') || valueText.startsWith("'")) {
-      setOwn(out, kv.key, parseScalar(valueText));
+    if (valueText.startsWith('"') || valueText.startsWith("'") || hadComment) {
+      setOwn(out, kv.key, parseScalar(valueText, opts), opts);
       continue;
     }
 
-    const [folded, next] = absorbContinuation(lines, i, ind, valueText);
+    const [folded, next] = absorbContinuation(lines, i, ind, valueText, opts);
     i = next;
-    setOwn(out, kv.key, parseScalar(folded));
+    setOwn(out, kv.key, parseScalar(folded, opts), opts);
   }
   return [out, i];
 }
 
-export function parseYaml(text) {
+export function parseYaml(text, options = {}) {
   if (typeof text !== 'string') throw new TypeError('parseYaml expects a string');
   if (/\r(?!\n)/.test(text)) {
     throw new Error('yaml: bare CR line endings are not permitted');
   }
+  const opts = {
+    strictPlainComments: Boolean(options?.strictPlainComments ?? options?.strict ?? false),
+    rejectDuplicateKeys: options?.rejectDuplicateKeys ?? true,
+  };
   const hasTrailingNewline = /\r?\n$/.test(text);
   const lines = hasTrailingNewline ? text.replace(/\r?\n$/, '').split(/\r?\n/) : text.split(/\r?\n/);
   if (lines.some((l) => l.includes('\t'))) throw new Error('yaml: tabs are not permitted for indentation');
-  const [value] = parseNode(lines, 0, 0, hasTrailingNewline);
+  const [value] = parseNode(lines, 0, 0, hasTrailingNewline, opts);
   return value === null ? {} : value;
 }
 
