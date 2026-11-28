@@ -68,6 +68,21 @@ function Skeleton() {
   );
 }
 
+/** SWP-UI-COPY: plain names for the values the server sends. */
+const MEMBER_KIND_LABEL: Record<TeamCapacityMember["type"], string> = {
+  membership: "App login",
+  staff: "Booking staff",
+};
+const GRANT_SCOPE_LABEL: Record<AuthorityGrant["scope"], string> = {
+  tier4_operations: "Operations",
+  tier4_financial: "Financial",
+  tier4_publishing: "Publishing",
+};
+const GRANTEE_KIND_LABEL: Record<AuthorityGrant["granteeType"], string> = {
+  USER: "Team member",
+  KEY: "KEY",
+};
+
 function getUtilizationColor(pct: number) {
   if (pct > 100) return "text-red-400";
   if (pct > 80) return "text-amber-400";
@@ -168,12 +183,12 @@ function AiSettingsContent() {
             <Brain className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-foreground/90">L4 AI Settings</h1>
-            <p className="text-xs text-muted-foreground/60">Manager-tier capacity, skills, and authority grants</p>
+            <h1 className="text-lg font-bold text-foreground/90">KEY AI settings</h1>
+            <p className="text-xs text-muted-foreground/60">Your team&apos;s working hours and skills, and the authority you grant to team members and KEY</p>
           </div>
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{members.length} team members</span>
+          <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{members.length} team {members.length === 1 ? "member" : "members"}</span>
           <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{capacityHours}h capacity</span>
         </div>
       </div>
@@ -312,7 +327,7 @@ function CapacityTab({
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-full border ${
                       m.type === "membership" ? "bg-blue-500/10 text-blue-400 border-blue-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                     }`}>
-                      {m.type}
+                      {MEMBER_KIND_LABEL[m.type] ?? m.type}
                     </span>
                   </td>
                   <td className="px-3 py-2.5">
@@ -692,7 +707,7 @@ function AuthorityTab({
                         {g.scope === "tier4_financial" ? <DollarSign className="w-3 h-3 text-emerald-400" /> :
                          g.scope === "tier4_publishing" ? <Crown className="w-3 h-3 text-amber-400" /> :
                          <Shield className="w-3 h-3 text-blue-400" />}
-                        <span className="text-foreground/80">{g.scope.replace("tier4_", "")}</span>
+                        <span className="text-foreground/80">{GRANT_SCOPE_LABEL[g.scope] ?? g.scope}</span>
                       </div>
                     </td>
                     <td className="px-3 py-2.5">
@@ -700,7 +715,7 @@ function AuthorityTab({
                         <span className={`text-[10px] px-1.5 py-0.5 rounded border ${
                           g.granteeType === "KEY" ? "bg-purple-500/10 text-purple-400 border-purple-500/20" : "bg-blue-500/10 text-blue-400 border-blue-500/20"
                         }`}>
-                          {g.granteeType}
+                          {GRANTEE_KIND_LABEL[g.granteeType] ?? g.granteeType}
                         </span>
                         <span className="text-muted-foreground truncate max-w-[120px]">{g.granteeId}</span>
                       </div>
@@ -745,7 +760,7 @@ function AuthorityTab({
         <div className="kf-card p-8 text-center">
           <Shield className="h-10 w-10 mx-auto text-muted-foreground/50 mb-3" />
           <h3 className="text-sm font-medium mb-1">No Authority Grants</h3>
-          <p className="text-xs text-muted-foreground">Create grants to delegate tier-4 authority.</p>
+          <p className="text-xs text-muted-foreground">Create a grant to give a team member or KEY authority over operations, money or publishing.</p>
         </div>
       )}
 
@@ -758,7 +773,7 @@ function AuthorityTab({
               value={newGrant.granteeType}
               onChange={(e) => setNewGrant((p) => ({ ...p, granteeType: e.target.value as "KEY" | "USER" }))}
             >
-              <option value="USER">User</option>
+              <option value="USER">Team member</option>
               <option value="KEY">KEY</option>
             </select>
           </div>

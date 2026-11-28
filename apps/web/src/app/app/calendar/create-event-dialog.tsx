@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@keyflow/ui";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import {
   createCalendarEvent,
   type CalendarEventType,
 } from "@/lib/client";
+import { businessTimeZone } from "../expenses/components/expense-utils";
 import { ALL_TYPES } from "./calendar-utils";
 
 interface Props {
@@ -23,12 +24,44 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-function defaultStart(date?: Date | null) {
-  const d = date ? new Date(date) : new Date();
-  d.setMinutes(0, 0, 0);
-  if (!date) d.setHours(d.getHours() + 1);
-  else d.setHours(9);
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+/** The wall clock ("YYYY-MM-DDTHH:mm", a datetime-local value) an instant shows in a time zone. */
+export function wallTimeInZone(at: Date, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(at);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "00";
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+}
+
+/**
+ * SWP-UI-COPY: the instant a datetime-local value means in a time zone (not in the browser's zone), or null when it
+ * is not a date and time. Daylight saving is handled by re-reading the zone's offset at the first guess.
+ */
+export function wallTimeToInstant(value: string, timeZone: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(value);
+  if (!m) return null;
+  const naive = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+  if (Number.isNaN(naive)) return null;
+  const offsetAt = (t: number) => {
+    const w = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(wallTimeInZone(new Date(t), timeZone))!;
+    return Date.UTC(Number(w[1]), Number(w[2]) - 1, Number(w[3]), Number(w[4]), Number(w[5])) - t;
+  };
+  const first = naive - offsetAt(naive);
+  const second = naive - offsetAt(first);
+  return new Date(second);
+}
+
+/**
+ * The sheet's first start, in the business's zone: 09:00 on a day picked on the calendar (its grid days are the
+ * browser's dates), else the next whole hour.
+ */
+function defaultStart(date: Date | null | undefined, timeZone: string) {
+  if (date) return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T09:00`;
+  const now = wallTimeInZone(new Date(), timeZone);
+  const [day, time] = now.split("T");
+  const [y, mo, d] = day.split("-").map(Number);
+  const next = new Date(Date.UTC(y, mo - 1, d, Number(time.slice(0, 2)) + 1, 0));
+  return `${next.getUTCFullYear()}-${pad(next.getUTCMonth() + 1)}-${pad(next.getUTCDate())}T${pad(next.getUTCHours())}:00`;
 }
 
 export function CreateEventDialog({
@@ -38,22 +71,38 @@ export function CreateEventDialog({
   onClose,
   onCreated,
 }: Props) {
+  const timeZone = useMemo(() => businessTimeZone(businessId), [businessId]);
   const [title, setTitle] = useState("");
   const [type, setType] = useState<CalendarEventType>("ACTIVITY_LOG");
-  const [start, setStart] = useState(defaultStart(defaultDate));
+  const [start, setStart] = useState(() => defaultStart(defaultDate, timeZone));
   const [end, setEnd] = useState("");
   const [allDay, setAllDay] = useState(false);
   const [description, setDescription] = useState("");
   const [visibility, setVisibility] = useState<"PRIVATE" | "TEAM" | "PUBLIC">("PRIVATE");
   const [saving, setSaving] = useState(false);
 
+  // The calendar keeps this sheet mounted and only opens it, so the start is set each time it opens.
+  useEffect(() => {
+    if (open) setStart(defaultStart(defaultDate, timeZone));
+  }, [open, defaultDate, timeZone]);
+
   const submit = async () => {
     if (!title.trim()) {
       toast.error("Title is required");
       return;
     }
-    if (!start) {
-      toast.error("Start is required");
+    const startAt = start ? wallTimeToInstant(start, timeZone) : null;
+    if (!startAt) {
+      toast.error("Choose a start date and time.");
+      return;
+    }
+    const endAt = end ? wallTimeToInstant(end, timeZone) : null;
+    if (end && !endAt) {
+      toast.error("Choose an end date and time, or leave it empty.");
+      return;
+    }
+    if (endAt && endAt.getTime() <= startAt.getTime()) {
+      toast.error("The end must be after the start.");
       return;
     }
     setSaving(true);
@@ -61,9 +110,10 @@ export function CreateEventDialog({
       title: title.trim(),
       description: description || null,
       type,
-      startAt: new Date(start).toISOString(),
-      endAt: end ? new Date(end).toISOString() : null,
+      startAt: startAt.toISOString(),
+      endAt: endAt ? endAt.toISOString() : null,
       allDay,
+      timezone: timeZone,
       visibility,
     });
     setSaving(false);
@@ -152,6 +202,7 @@ export function CreateEventDialog({
             />
           </div>
         </div>
+        <p className="text-xs text-muted-foreground">Times are in your business&apos;s time zone ({timeZone}).</p>
         <div className="space-y-1">
           <label className="text-xs font-medium text-muted-foreground">Visibility</label>
           <select
