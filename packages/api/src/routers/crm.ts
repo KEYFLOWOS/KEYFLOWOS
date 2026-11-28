@@ -1,20 +1,33 @@
 import { protectedProcedure, router, type AppContext } from '../trpc';
 import { TRPCError, type AnyRouter } from '@trpc/server';
-import { resolveCrmAccessFromRecords, visibilityClause, type CrmVisibilityClause } from '@keyflow/db';
+import {
+  resolveCrmAccessFromRecords,
+  resolveCrmModuleLevel,
+  visibilityClause,
+  type CrmAccess,
+  type CrmVisibilityClause,
+} from '@keyflow/db';
 import { z } from 'zod';
 import { assertBusinessAccess } from '../lib/access';
 
-async function resolveCrmVisibilityForCaller(
+interface ResolvedCrmCaller {
+  actorUserId: string;
+  access: CrmAccess;
+  moduleLevel: CrmAccess['level'];
+  visClause: CrmVisibilityClause | null;
+}
+
+async function resolveCrmContextForCaller(
   ctx: AppContext,
   businessId: string,
-): Promise<CrmVisibilityClause | null> {
+): Promise<ResolvedCrmCaller> {
   const actorUserId = ctx.user?.id;
   if (typeof actorUserId !== 'string' || actorUserId.trim().length === 0) {
     throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Unauthorized' });
   }
   const user = await ctx.db.user.findUnique({ where: { id: actorUserId } });
   const membership =
-    user?.role === 'SUPER_ADMIN'
+    !user || user.role === 'SUPER_ADMIN'
       ? null
       : await ctx.db.membership.findUnique({
           where: { userId_businessId: { userId: actorUserId, businessId } },
@@ -26,13 +39,60 @@ async function resolveCrmVisibilityForCaller(
       message: resolved.reason === 'USER_NOT_FOUND' ? 'User not found' : 'Not a member of this business',
     });
   }
-  if (resolved.access.level === 'none') {
+  const moduleLevel = resolveCrmModuleLevel(user, membership);
+  if (moduleLevel === 'none' || resolved.access.level === 'none') {
     throw new TRPCError({
       code: 'FORBIDDEN',
       message: 'No CRM access',
     });
   }
-  return visibilityClause(resolved.access, actorUserId);
+  return {
+    actorUserId,
+    access: resolved.access,
+    moduleLevel,
+    visClause: visibilityClause(resolved.access, actorUserId),
+  };
+}
+
+function assertCrmWriteAccess(caller: ResolvedCrmCaller): void {
+  if (
+    !caller.access.isSuperAdmin &&
+    ((caller.moduleLevel !== 'write' && caller.moduleLevel !== 'admin') ||
+      caller.access.editScope === 'none')
+  ) {
+    throw new TRPCError({ code: 'FORBIDDEN', message: 'Insufficient CRM write permissions' });
+  }
+}
+
+function assertCrmDeleteAccess(caller: ResolvedCrmCaller): void {
+  if (
+    !caller.access.isSuperAdmin &&
+    ((caller.moduleLevel !== 'write' && caller.moduleLevel !== 'admin') ||
+      caller.access.deleteScope === 'none')
+  ) {
+    throw new TRPCError({ code: 'FORBIDDEN', message: 'Insufficient CRM delete permissions' });
+  }
+}
+
+async function findVisibleContactOrThrow(
+  ctx: AppContext,
+  businessId: string,
+  contactId: string,
+  visClause: CrmVisibilityClause | null,
+) {
+  const where: Record<string, unknown> = {
+    id: contactId,
+    businessId,
+    deletedAt: null,
+  };
+  if (visClause) {
+    where.AND = [visClause];
+  }
+  const contact = await ctx.db.contact.findFirst({ where });
+  if (!contact) {
+    throw new TRPCError({ code: 'NOT_FOUND', message: 'Contact not found' });
+  }
+  return contact;
 }
 
 export const crmRouter: AnyRouter = router({
@@ -53,7 +113,7 @@ export const crmRouter: AnyRouter = router({
     )
     .query(async ({ input, ctx }) => {
       await assertBusinessAccess(ctx, input.businessId);
-      const visClause = await resolveCrmVisibilityForCaller(ctx, input.businessId);
+      const { visClause } = await resolveCrmContextForCaller(ctx, input.businessId);
       const where: any = { businessId: input.businessId, deletedAt: null };
       if (visClause) where.AND = [visClause];
       if (input.status) where.status = input.status;
@@ -105,19 +165,8 @@ export const crmRouter: AnyRouter = router({
       await assertBusinessAccess(ctx, input.businessId);
       // Apply the exact same CRM record-visibility rule as REST (V1-08 / P283)
       // before reading the contact or any child rows (events, notes, tasks).
-      const visClause = await resolveCrmVisibilityForCaller(ctx, input.businessId);
-      const where: Record<string, unknown> = {
-        id: input.contactId,
-        businessId: input.businessId,
-        deletedAt: null,
-      };
-      if (visClause) {
-        where.AND = [visClause];
-      }
-      const contact = await ctx.db.contact.findFirst({ where });
-      if (!contact) {
-        throw new TRPCError({ code: 'NOT_FOUND', message: 'Contact not found' });
-      }
+      const { visClause } = await resolveCrmContextForCaller(ctx, input.businessId);
+      const contact = await findVisibleContactOrThrow(ctx, input.businessId, input.contactId, visClause);
       const [events, notes, tasks] = await Promise.all([
         ctx.db.contactEvent.findMany({
           where: { businessId: input.businessId, contactId: input.contactId },
@@ -154,9 +203,12 @@ export const crmRouter: AnyRouter = router({
     )
     .mutation(async ({ input, ctx }) => {
       await assertBusinessAccess(ctx, input.businessId);
+      const caller = await resolveCrmContextForCaller(ctx, input.businessId);
+      assertCrmWriteAccess(caller);
       return ctx.db.contact.create({
         data: {
           businessId: input.businessId,
+          ownerId: caller.actorUserId,
           firstName: input.firstName ?? null,
           lastName: input.lastName ?? null,
           email: input.email ?? null,
@@ -186,6 +238,17 @@ export const crmRouter: AnyRouter = router({
     )
     .mutation(async ({ input, ctx }) => {
       await assertBusinessAccess(ctx, input.businessId);
+      const caller = await resolveCrmContextForCaller(ctx, input.businessId);
+      assertCrmWriteAccess(caller);
+      const contact = await findVisibleContactOrThrow(ctx, input.businessId, input.contactId, caller.visClause);
+      if (
+        !caller.access.isOwner &&
+        !caller.access.isSuperAdmin &&
+        caller.access.editScope === 'owned' &&
+        contact.ownerId !== caller.actorUserId
+      ) {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'You can only edit contacts you own' });
+      }
       return ctx.db.contact.update({
         where: { id: input.contactId, businessId: input.businessId },
         data: {
@@ -204,6 +267,17 @@ export const crmRouter: AnyRouter = router({
     .input(z.object({ businessId: z.string(), contactId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       await assertBusinessAccess(ctx, input.businessId);
+      const caller = await resolveCrmContextForCaller(ctx, input.businessId);
+      assertCrmDeleteAccess(caller);
+      const contact = await findVisibleContactOrThrow(ctx, input.businessId, input.contactId, caller.visClause);
+      if (
+        !caller.access.isOwner &&
+        !caller.access.isSuperAdmin &&
+        caller.access.deleteScope === 'owned' &&
+        contact.ownerId !== caller.actorUserId
+      ) {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'You can only delete contacts you own' });
+      }
       return ctx.db.contact.update({
         where: { id: input.contactId, businessId: input.businessId },
         data: { deletedAt: new Date() },
@@ -219,6 +293,17 @@ export const crmRouter: AnyRouter = router({
     )
     .mutation(async ({ input, ctx }) => {
       await assertBusinessAccess(ctx, input.businessId);
+      const caller = await resolveCrmContextForCaller(ctx, input.businessId);
+      assertCrmWriteAccess(caller);
+      const contact = await findVisibleContactOrThrow(ctx, input.businessId, input.contactId, caller.visClause);
+      if (
+        !caller.access.isOwner &&
+        !caller.access.isSuperAdmin &&
+        caller.access.editScope === 'owned' &&
+        contact.ownerId !== caller.actorUserId
+      ) {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'You can only edit contacts you own' });
+      }
       return ctx.db.contactNote.create({
         data: {
           businessId: input.businessId,
@@ -238,6 +323,17 @@ export const crmRouter: AnyRouter = router({
     )
     .mutation(async ({ input, ctx }) => {
       await assertBusinessAccess(ctx, input.businessId);
+      const caller = await resolveCrmContextForCaller(ctx, input.businessId);
+      assertCrmWriteAccess(caller);
+      const contact = await findVisibleContactOrThrow(ctx, input.businessId, input.contactId, caller.visClause);
+      if (
+        !caller.access.isOwner &&
+        !caller.access.isSuperAdmin &&
+        caller.access.editScope === 'owned' &&
+        contact.ownerId !== caller.actorUserId
+      ) {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'You can only edit contacts you own' });
+      }
       return ctx.db.contactTask.create({
         data: {
           businessId: input.businessId,
