@@ -488,8 +488,7 @@ export async function exportRevenuePresetPDF(preset: RevenueReportPreset, data: 
   doc.text(`Generated ${new Date().toLocaleString()}`, 15, 25);
 
   // P306: the named autoTable (jspdf-autotable 5 no longer patches jsPDF on import, so doc.autoTable is undefined).
-  const at = (options: Record<string, unknown>) => autoTable(doc, options as Parameters<typeof autoTable>[1]);
-  at({
+  autoTable(doc, {
     startY: 38,
     head: [headers],
     body: rows.map((r) => r.map((c) => (typeof c === "number" ? c.toLocaleString(undefined, { maximumFractionDigits: 2 }) : String(c)))),
