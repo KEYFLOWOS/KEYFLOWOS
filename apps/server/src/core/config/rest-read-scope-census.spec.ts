@@ -117,7 +117,7 @@ interface ParsedFile {
 interface GetRoute {
   key: string;
   file: string;
-  verb: 'GET';
+  verb: 'GET' | 'SSE';
   path: string;
   guards: string[];
   scope?: { module: string; minLevel: string };
@@ -336,14 +336,14 @@ function extractGetRoutes(files: ParsedFile[], rootDir = SRC): GetRoute[] {
       for (const member of stmt.members) {
         if (!ts.isMethodDeclaration(member)) continue;
         const ds = decoratorsOf(member);
-        const getDec = ds.find((d) => decName(d) === 'Get');
-        if (!getDec) continue;
+        const readDec = ds.find((d) => decName(d) === 'Get' || decName(d) === 'Sse');
+        if (!readDec) continue;
 
         const guards = [...classGuards, ...ds.filter((d) => decName(d) === 'UseGuards').flatMap(decArgs)];
         const scopeDec = ds.find((d) => decName(d) === 'RequireModuleScope');
         const scopeArgs = scopeDec ? decArgs(scopeDec).map(unquote) : [];
         const scope = scopeDec ? { module: scopeArgs[0], minLevel: scopeArgs[1] ?? 'read' } : undefined;
-        const path = '/' + [prefix, unquote(decArgs(getDec)[0] ?? '')].filter(Boolean).join('/');
+        const path = '/' + [prefix, unquote(decArgs(readDec)[0] ?? '')].filter(Boolean).join('/');
         const bodyText = member.body?.getText(sf) ?? '';
 
         const directSecrets = collectReturnedSecretSignals(member.body, sf);
@@ -361,7 +361,7 @@ function extractGetRoutes(files: ParsedFile[], rootDir = SRC): GetRoute[] {
         out.push({
           key: `${stmt.name.getText(sf)}.${member.name.getText(sf)}`,
           file: relative(rootDir, file),
-          verb: 'GET',
+          verb: decName(readDec) === 'Sse' ? 'SSE' : 'GET',
           path,
           guards,
           scope,
@@ -469,14 +469,17 @@ function validateReadCensus(
       schemaProblems.push(`line ${row.line}: ${row.key} is listed twice`);
     }
     rowByKey.set(row.key, row);
-    if (row.verb !== 'GET') {
-      schemaProblems.push(`line ${row.line}: ${row.key} has verb ${row.verb}, expected GET`);
+    if (row.verb !== 'GET' && row.verb !== 'SSE') {
+      schemaProblems.push(`line ${row.line}: ${row.key} has verb ${row.verb}, expected GET or SSE`);
     }
     if (!DISPOSITIONS.has(row.disposition)) {
       schemaProblems.push(`line ${row.line}: ${row.key} has unknown disposition ${row.disposition}`);
     }
     if (!row.reason.trim()) {
       schemaProblems.push(`line ${row.line}: ${row.key} gives no reason`);
+    }
+    if (/\bstop-the-line\b/i.test(row.reason)) {
+      secretReadProblems.push(`line ${row.line}: ${row.key} carries an unresolved STOP-THE-LINE finding`);
     }
   }
 
@@ -772,6 +775,11 @@ export class SyntheticReadController {
   getOpenData(@Param('businessId') businessId: string) {
     return { businessId, total: 42 };
   }
+
+  @Sse('businesses/:businessId/live-events')
+  streamLiveEvents(@Param('businessId') businessId: string) {
+    return { businessId };
+  }
 }
 `;
     const parsedSynth: ParsedFile[] = [
@@ -782,7 +790,8 @@ export class SyntheticReadController {
       },
     ];
     const synthRoutes = extractGetRoutes(parsedSynth, SRC);
-    expect(synthRoutes).toHaveLength(9);
+    expect(synthRoutes).toHaveLength(10);
+    expect(synthRoutes.find((r) => r.key === 'SyntheticReadController.streamLiveEvents')?.verb).toBe('SSE');
     expect(synthRoutes.find((r) => r.key === 'SyntheticReadController.getWebhookSecret')?.secretSignals).toEqual([
       'apiKey',
       'signingSecret',
@@ -837,9 +846,10 @@ export class SyntheticReadController {
     expect(badResult.secretReadProblems.some((p) => p.includes('getDeliveryDestinationInclude'))).toBe(true);
     expect(badResult.secretReadProblems.some((p) => p.includes('getSafeNestedSelect'))).toBe(false);
 
-    // Negative control 2: unregistered membership-only GET FAILS
-    expect(badResult.missingRoutes).toHaveLength(1);
-    expect(badResult.missingRoutes[0]).toContain('SyntheticReadController.getUnregisteredData');
+    // Negative control 2: unregistered membership-only GET AND unregistered @Sse route BOTH FAIL
+    expect(badResult.missingRoutes).toHaveLength(2);
+    expect(badResult.missingRoutes.some((m) => m.includes('SyntheticReadController.getUnregisteredData'))).toBe(true);
+    expect(badResult.missingRoutes.some((m) => m.includes('SyntheticReadController.streamLiveEvents'))).toBe(true);
 
     // Negative control 3: stale/phantom row AND `open` row without canonical module:level FAIL
     expect(badResult.realityProblems.some((p) => p.includes('phantomRoute') && p.includes('not a real GET route'))).toBe(
@@ -849,22 +859,24 @@ export class SyntheticReadController {
       true,
     );
 
-    // Negative control 4: fake `applied` and fake `exempt-guard` FAIL
+    // Negative control 4: fake `applied`, fake `exempt-guard`, and unresolved STOP-THE-LINE entries ALL FAIL
     const fakeGateCensus = parseCensus(`
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| \`SyntheticReadController.getWebhookSecret\` | GET | \`/synthetic/businesses/:businessId/webhook-secret\` | secret-read | stop-the-line secret read |
-| \`SyntheticReadController.getRawSecrets\` | GET | \`/synthetic/businesses/:businessId/raw-secrets\` | secret-read | stop-the-line raw portalAccess read |
-| \`SyntheticReadController.getVarAuthData\` | GET | \`/synthetic/businesses/:businessId/var-auth-data\` | secret-read | stop-the-line authData read |
-| \`SyntheticReadController.getNestedInclude\` | GET | \`/synthetic/businesses/:businessId/nested-include\` | secret-read | stop-the-line nested include read |
-| \`SyntheticReadController.getDeepNestedInclude\` | GET | \`/synthetic/businesses/:businessId/deep-nested-include\` | secret-read | stop-the-line deep nested include read |
-| \`SyntheticReadController.getDeliveryDestinationInclude\` | GET | \`/synthetic/businesses/:businessId/delivery-destination-include\` | secret-read | stop-the-line destination include read |
+| \`SyntheticReadController.getWebhookSecret\` | GET | \`/synthetic/businesses/:businessId/webhook-secret\` | secret-read | STOP-THE-LINE secret read |
+| \`SyntheticReadController.getRawSecrets\` | GET | \`/synthetic/businesses/:businessId/raw-secrets\` | secret-read | masked portalAccess read |
+| \`SyntheticReadController.getVarAuthData\` | GET | \`/synthetic/businesses/:businessId/var-auth-data\` | secret-read | stripped authData read |
+| \`SyntheticReadController.getNestedInclude\` | GET | \`/synthetic/businesses/:businessId/nested-include\` | secret-read | stripped nested include read |
+| \`SyntheticReadController.getDeepNestedInclude\` | GET | \`/synthetic/businesses/:businessId/deep-nested-include\` | secret-read | stripped deep nested include read |
+| \`SyntheticReadController.getDeliveryDestinationInclude\` | GET | \`/synthetic/businesses/:businessId/delivery-destination-include\` | secret-read | stripped destination include read |
 | \`SyntheticReadController.getSafeNestedSelect\` | GET | \`/synthetic/businesses/:businessId/safe-nested-select\` | open | storefront:read follow-up |
 | \`SyntheticReadController.getUnregisteredData\` | GET | \`/synthetic/businesses/:businessId/unregistered-data\` | applied | revenue:read (claimed without guard or check) |
 | \`SyntheticReadController.getOpenData\` | GET | \`/synthetic/businesses/:businessId/open-data\` | exempt-guard | guard:AdminGuard (not on route) |
+| \`SyntheticReadController.streamLiveEvents\` | SSE | \`/synthetic/businesses/:businessId/live-events\` | open | operations:read follow-up |
 `);
     const fakeGateResult = validateReadCensus(synthRoutes, fakeGateCensus, synthModuleSource);
-    expect(fakeGateResult.secretReadProblems).toEqual([]);
+    expect(fakeGateResult.secretReadProblems).toHaveLength(1);
+    expect(fakeGateResult.secretReadProblems[0]).toContain('STOP-THE-LINE');
     expect(fakeGateResult.missingRoutes).toEqual([]);
     expect(fakeGateResult.realityProblems.some((p) => p.includes('getUnregisteredData') && p.includes('applied'))).toBe(
       true,
@@ -874,7 +886,7 @@ export class SyntheticReadController {
     );
 
     // Negative control 5 (fail-closed schemaProblems): malformed rows (uppercase/underscore disposition typo,
-    // missing backticks, wrong column count), duplicate key, non-GET verb, unknown disposition, and empty reason ALL FAIL.
+    // missing backticks, wrong column count), duplicate key, non-GET/SSE verb, unknown disposition, and empty reason ALL FAIL.
     const badSchemaCensus = parseCensus(`
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
@@ -888,24 +900,25 @@ export class SyntheticReadController {
     const badSchemaResult = validateReadCensus(synthRoutes, badSchemaCensus, synthModuleSource);
     expect(badSchemaResult.schemaProblems.length).toBeGreaterThanOrEqual(7);
     expect(badSchemaResult.schemaProblems.filter((p) => p.includes('malformed route table row'))).toHaveLength(3);
-    expect(badSchemaResult.schemaProblems.some((p) => p.includes('expected GET'))).toBe(true);
+    expect(badSchemaResult.schemaProblems.some((p) => p.includes('expected GET or SSE'))).toBe(true);
     expect(badSchemaResult.schemaProblems.some((p) => p.includes('listed twice'))).toBe(true);
     expect(badSchemaResult.schemaProblems.some((p) => p.includes('unknown disposition bogus-disp'))).toBe(true);
     expect(badSchemaResult.schemaProblems.some((p) => p.includes('gives no reason'))).toBe(true);
 
-    // Control passes cleanly when every row is honest and valid
+    // Control passes cleanly when every row is honest, mitigated, and valid
     const validCensus = parseCensus(`
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| \`SyntheticReadController.getWebhookSecret\` | GET | \`/synthetic/businesses/:businessId/webhook-secret\` | secret-read | stop-the-line finding: returns signingSecret, apiKey, webhookSecret |
-| \`SyntheticReadController.getRawSecrets\` | GET | \`/synthetic/businesses/:businessId/raw-secrets\` | secret-read | stop-the-line finding: returns raw portalAccess rows |
-| \`SyntheticReadController.getVarAuthData\` | GET | \`/synthetic/businesses/:businessId/var-auth-data\` | secret-read | stop-the-line finding: returns authData and authDataRef |
-| \`SyntheticReadController.getNestedInclude\` | GET | \`/synthetic/businesses/:businessId/nested-include\` | secret-read | stop-the-line finding: nested include of supplierConnection |
-| \`SyntheticReadController.getDeepNestedInclude\` | GET | \`/synthetic/businesses/:businessId/deep-nested-include\` | secret-read | stop-the-line finding: deep nested include of supplierConnection |
-| \`SyntheticReadController.getDeliveryDestinationInclude\` | GET | \`/synthetic/businesses/:businessId/delivery-destination-include\` | secret-read | stop-the-line finding: nested include of destination (channelDestination) |
+| \`SyntheticReadController.getWebhookSecret\` | GET | \`/synthetic/businesses/:businessId/webhook-secret\` | secret-read | masked signingSecret/apiKey/webhookSecret |
+| \`SyntheticReadController.getRawSecrets\` | GET | \`/synthetic/businesses/:businessId/raw-secrets\` | secret-read | stripped portalAccess rows |
+| \`SyntheticReadController.getVarAuthData\` | GET | \`/synthetic/businesses/:businessId/var-auth-data\` | secret-read | stripped authData and authDataRef |
+| \`SyntheticReadController.getNestedInclude\` | GET | \`/synthetic/businesses/:businessId/nested-include\` | secret-read | explicit select strips supplierConnection credentials |
+| \`SyntheticReadController.getDeepNestedInclude\` | GET | \`/synthetic/businesses/:businessId/deep-nested-include\` | secret-read | explicit select strips supplierConnection credentials |
+| \`SyntheticReadController.getDeliveryDestinationInclude\` | GET | \`/synthetic/businesses/:businessId/delivery-destination-include\` | secret-read | destinationMeta stripped |
 | \`SyntheticReadController.getSafeNestedSelect\` | GET | \`/synthetic/businesses/:businessId/safe-nested-select\` | open | storefront:read follow-up |
 | \`SyntheticReadController.getUnregisteredData\` | GET | \`/synthetic/businesses/:businessId/unregistered-data\` | open | crm:read follow-up |
 | \`SyntheticReadController.getOpenData\` | GET | \`/synthetic/businesses/:businessId/open-data\` | open | revenue:read follow-up |
+| \`SyntheticReadController.streamLiveEvents\` | SSE | \`/synthetic/businesses/:businessId/live-events\` | open | operations:read follow-up |
 `);
     const validResult = validateReadCensus(synthRoutes, validCensus, synthModuleSource);
     expect(validResult.schemaProblems).toEqual([]);
