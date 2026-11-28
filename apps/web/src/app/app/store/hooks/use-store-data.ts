@@ -110,10 +110,22 @@ export function useStoreData() {
   // config is emptyStorefront, and what it hides from the store is not known).
   const [storefrontConfigRead, setStorefrontConfigRead] = useState(false);
   const [configSaving, setConfigSaving] = useState(false);
-  // P237 R3: a store status change in flight (the config save and the store-enabled write, one unit). The ref is the
-  // single-flight guard (two presses before a render send one); the state drives the controls' busy display.
+  // P237 R3: a store status change in flight (the config save and the store-enabled write, one unit); the state drives
+  // the controls' busy display.
   const [statusSaving, setStatusSaving] = useState(false);
-  const statusSavingRef = useRef(false);
+  // P237 R4 (F4): a status change failed and what is saved could not be read back: the status controls stay locked
+  // until the page is loaded again.
+  const [statusUncertain, setStatusUncertain] = useState(false);
+  /**
+   * P237 R4 (F1, F12): the storefront write in flight (a status change, a save or a reorder), one at a time: every one
+   * writes the whole storefront. The ref is the guard (two presses before a render send one) and each write's own
+   * token: an answer is applied, said and ended only while its token is still here. A switch clears it, so a write
+   * asked for A and answered after A -> B -> A, when a new write for A may be in flight, does nothing.
+   */
+  const configWrite = useRef<object | null>(null);
+  // P237 R4 (F3): the storefront as last read or saved for this business. A status change writes this with the new
+  // status, and a failed one puts this back, so neither carries an unsaved draft of the page.
+  const lastSaved = useRef<StorefrontConfig | null>(null);
   const [landed, setLanded] = useState<Landed | null>(null);
 
   // Round 7 (SEC-R6-m1): the business whose store links were last backfilled. A business selected runs its own
@@ -171,7 +183,9 @@ export function useStoreData() {
     setHoursSaving(false);
     setConfigSaving(false);
     setStatusSaving(false);
-    statusSavingRef.current = false;
+    setStatusUncertain(false);
+    configWrite.current = null;
+    lastSaved.current = null;
     setSyncing(false);
     setLanded(null);
     setLoading(true);
@@ -296,6 +310,7 @@ export function useStoreData() {
       if (stale()) return;
       setLoadGeneration((g) => g + 1);
       if (configRes.data) {
+        lastSaved.current = configRes.data;
         setStorefrontConfig(configRes.data);
         setStorefrontConfigRead(true);
       }
@@ -426,27 +441,6 @@ export function useStoreData() {
       setBusinessData((prev) => (prev ? { ...prev, slug } : prev));
     }
     setSlugSaving(false);
-  }
-
-  async function toggleStoreEnabled() {
-    if (!businessId) return;
-    if (!isCurrent(businessId) || refuse(canSaveBusiness, "details")) return;
-    const askedFor = businessId;
-    const newValue = !storeEnabled;
-    const res = await updateBusiness({ businessId: askedFor, storeEnabled: newValue } as Parameters<typeof updateBusiness>[0]);
-    if (!isCurrent(askedFor)) return;
-    if (res.error) {
-      toast.error(`Failed to update store status: ${res.error}`);
-    } else {
-      setStoreEnabled(newValue);
-      setBusinessData((prev) => (prev ? { ...prev, storeEnabled: newValue } : prev));
-      emitEvent("store:status_changed", "store", { enabled: newValue });
-      if (newValue) {
-        toast.success("Store is now published!");
-      } else {
-        toast.info("Store is now unpublished.");
-      }
-    }
   }
 
   async function handleSaveHours() {
@@ -646,10 +640,6 @@ export function useStoreData() {
     setStorefrontConfig((prev) => withConfigChange(prev, section, updates));
   }
 
-  /**
-   * P237: a change saved at once (Operations' store status). The save sends the config with the change in it:
-   * handleSaveConfig called in the same tick sends this render's storefrontConfig, from before the change.
-   */
   /** A config write's outcome, never a throw: a rejected request (a dropped connection) is a failure (P237 R3-1). */
   async function writeConfig(forBusiness: string, config: StorefrontConfig): Promise<boolean> {
     try {
@@ -668,78 +658,167 @@ export function useStoreData() {
       return err instanceof Error ? err.message : "the request failed";
     }
   }
+  /** P237 R4 (F5): whether the store is published, as the server holds it now; null when that cannot be read. */
+  async function readStoreEnabled(forBusiness: string): Promise<boolean | null> {
+    try {
+      const res = await getBusinessById(forBusiness);
+      const biz = res.data as { storeEnabled?: boolean } | null;
+      return biz ? (biz.storeEnabled ?? true) : null;
+    } catch {
+      return null;
+    }
+  }
+  /** P237 R4 (F4): the storefront as the server holds it now; null when it cannot be read. */
+  async function readConfig(forBusiness: string): Promise<StorefrontConfig | null> {
+    try {
+      return (await fetchStorefrontConfig(forBusiness)).data ?? null;
+    } catch {
+      return null;
+    }
+  }
+  function showStoreEnabled(enabled: boolean) {
+    setStoreEnabled(enabled);
+    setBusinessData((prev) => (prev ? { ...prev, storeEnabled: enabled } : prev));
+  }
+  /** A storefront write's token: the guard taken, and whether it is still the write in flight for the business. */
+  function takeConfigWrite(askedFor: string): () => boolean {
+    const token = {};
+    configWrite.current = token;
+    return () => configWrite.current === token && isCurrent(askedFor);
+  }
 
   /**
-   * P237 R3: a store status change, one unit (Operations' toggle, its status choices and the Go Live suggestion).
-   * - Refused before anything is written or shown: a business no longer shown, a storefront not read (or one whose read
-   *   failed: what it holds is not known), a store whose details cannot be saved when its enabled state must change,
-   *   or a status change already in flight (the ref, so two presses before a render send one).
-   * - The config is saved with the new status (withConfigChange of this business's config), then, when the store's
-   *   enabled state must follow (Active publishes, any other status unpublishes), the store-enabled write.
-   * - Nothing is shown until both have succeeded. A failure of the config save (an error reply or a rejected request)
-   *   says so and leaves everything as it was; a failure of the store-enabled write puts the saved status back (the
-   *   config as it was) and says so. Either way the screen equals what is saved, and the busy state always ends.
+   * P237 R4 (F4): a status change failed and what it wrote could not be put back (or whether the store is published is
+   * not known). What is saved is read again and shown (its status, and whether the store is published), and the error
+   * says the screen was refreshed; if it cannot be read, the error says the status is not certain and the status
+   * controls stay locked until the page is loaded again.
+   */
+  async function showWhatIsSaved(askedFor: string, live: () => boolean, failure: string) {
+    const [config, enabled] = await Promise.all([readConfig(askedFor), readStoreEnabled(askedFor)]);
+    if (!live()) return;
+    if (config && enabled !== null) {
+      lastSaved.current = config;
+      setStorefrontConfig((prev) => withConfigChange(prev, "storeSettings", { storeStatus: config.storeSettings?.storeStatus }));
+      showStoreEnabled(enabled);
+      toast.error(`${failure}. The screen was refreshed to show what is saved.`);
+      return;
+    }
+    setStatusUncertain(true);
+    toast.error(`${failure}. What is saved could not be read, so the store's status is not certain. Refresh the page before changing it.`);
+  }
+
+  /**
+   * P237 R3: a store status change, one unit (Operations' toggle, its status choices and the Go Live suggestion, and,
+   * R4 F6, the page header's Take Offline / Go Live).
+   * - Refused before anything is written or shown: a storefront write already in flight (R4 F12: a save or a reorder
+   *   too), a status left not certain by an earlier failure, a business no longer shown, a storefront not read (or
+   *   one whose read failed), or a store whose details cannot be saved when its enabled state must change.
+   * - R4 F3: the storefront as last saved is written with the new status (never an unsaved draft on the page), then,
+   *   when the store's enabled state must follow (Active publishes, any other status unpublishes), the store-enabled
+   *   write.
+   * - R4 F5: a store-enabled write that fails is checked against the server: if the store was in fact published or
+   *   unpublished, the change was made. Otherwise the saved status is put back (the last saved storefront) and the
+   *   error said; R4 F4: if that cannot be put back, or the server's state cannot be read, what is saved is read again
+   *   and shown (showWhatIsSaved).
+   * - Nothing is shown before both writes have succeeded, and R4 F1: an answer is applied, said and ended only while
+   *   this unit is still the write in flight (a switch, even A -> B -> A, ends it, and it then writes nothing more).
+   * - R4 F13: the toast says what changed: published, unpublished, or the storefront saved.
    */
   async function handleStoreStatusChange(newStatus: string): Promise<void> {
-    if (statusSavingRef.current) return;
+    if (configWrite.current || statusUncertain) return;
     if (!businessId || !isCurrent(businessId) || refuse(canSaveStorefront, "storefront settings")) return;
+    const base = lastSaved.current;
+    if (!base) return;
     const enable = newStatus === "active";
     const enabledChanges = enable !== storeEnabled;
     if (enabledChanges && refuse(canSaveBusiness, "details")) return;
     const askedFor = businessId;
-    const before = storefrontConfig;
-    const next = withConfigChange(before, "storeSettings", { storeStatus: newStatus });
-    statusSavingRef.current = true;
+    const next = withConfigChange(base, "storeSettings", { storeStatus: newStatus });
+    const live = takeConfigWrite(askedFor);
     setStatusSaving(true);
     setConfigSaving(true);
     try {
-      if (!(await writeConfig(askedFor, next))) {
-        if (isCurrent(askedFor)) toast.error("Failed to save storefront config");
+      const saved = await writeConfig(askedFor, next);
+      if (!live()) return;
+      if (!saved) {
+        toast.error("Failed to save storefront config");
         return;
       }
+      lastSaved.current = next;
       if (enabledChanges) {
         const refused = await writeStoreEnabled(askedFor, enable);
+        if (!live()) return;
         if (refused !== null) {
-          const restored = await writeConfig(askedFor, before);
-          if (isCurrent(askedFor)) {
-            toast.error(
-              restored
-                ? `Failed to update store status: ${refused}`
-                : `Failed to update store status: ${refused}. The saved status could not be put back; refresh the page.`,
-            );
+          const held = await readStoreEnabled(askedFor);
+          if (!live()) return;
+          if (held !== enable) {
+            const failure = `Failed to update store status: ${refused}`;
+            const restored = await writeConfig(askedFor, base);
+            if (!live()) return;
+            if (restored) lastSaved.current = base;
+            if (restored && held !== null) {
+              showStoreEnabled(held);
+              toast.error(failure);
+            } else {
+              await showWhatIsSaved(askedFor, live, failure);
+            }
+            return;
           }
-          return;
         }
       }
-      if (!isCurrent(askedFor)) return;
       setStorefrontConfig((prev) => withConfigChange(prev, "storeSettings", { storeStatus: newStatus }));
       if (enabledChanges) {
-        setStoreEnabled(enable);
-        setBusinessData((prev) => (prev ? { ...prev, storeEnabled: enable } : prev));
+        showStoreEnabled(enable);
         emitEvent("store:status_changed", "store", { enabled: enable });
+        if (enable) toast.success("Store is now published!");
+        else toast.info("Store is now unpublished.");
+      } else {
+        toast.success("Storefront saved!");
       }
-      toast.success("Storefront saved!");
       emitEvent("store:config_updated", "store", {});
     } finally {
-      statusSavingRef.current = false;
-      if (isCurrent(askedFor)) {
+      if (live()) {
+        configWrite.current = null;
         setStatusSaving(false);
         setConfigSaving(false);
       }
     }
   }
 
+  /**
+   * P237 R4: a storefront save or reorder is refused, and says so, while another storefront write is in flight (F12:
+   * one at a time), or while the status saved is not certain (F4: every such write carries the status shown).
+   */
+  function refuseStorefrontWrite(): boolean {
+    if (configWrite.current) {
+      toast.info("A storefront save is in progress. Try again in a moment.");
+      return true;
+    }
+    if (statusUncertain) {
+      toast.error("The store's status is not certain, so nothing was saved. Refresh the page to try again.");
+      return true;
+    }
+    return false;
+  }
+
   function handleReorderProducts(orderedIds: string[]) {
     if (!businessId) return;
     // The order is saved with the storefront it belongs to: only this business's, once it has been read.
     if (!isCurrent(businessId) || refuse(canSaveStorefront, "storefront settings")) return;
+    // P237 R4: it writes the whole storefront too, so it waits for any other storefront write (one at a time).
+    if (refuseStorefrontWrite()) return;
     const askedFor = businessId;
+    const sent = { ...storefrontConfig, catalog: { ...storefrontConfig.catalog, productOrder: orderedIds } };
     handleConfigChange("catalog", { productOrder: orderedIds });
-    updateStorefrontConfig(askedFor, {
-      ...storefrontConfig,
-      catalog: { ...storefrontConfig.catalog, productOrder: orderedIds },
-    }).then((res) => {
-      if (isCurrent(askedFor) && !res.error) toast.success("Display order saved");
+    const live = takeConfigWrite(askedFor);
+    setConfigSaving(true);
+    void writeConfig(askedFor, sent).then((saved) => {
+      if (!live()) return;
+      configWrite.current = null;
+      setConfigSaving(false);
+      if (!saved) return;
+      lastSaved.current = sent;
+      toast.success("Display order saved");
     });
   }
 
@@ -764,20 +843,28 @@ export function useStoreData() {
   async function saveConfig(config: StorefrontConfig) {
     if (!businessId) return;
     if (!isCurrent(businessId) || refuse(canSaveStorefront, "storefront settings")) return;
+    // P237 R4 (F12, F4): one storefront write at a time (a Save and a status press in one act send one write), and
+    // none while the status saved is not certain.
+    if (refuseStorefrontWrite()) return;
     const askedFor = businessId;
+    const live = takeConfigWrite(askedFor);
     setConfigSaving(true);
     // P237 R3-1: a rejected request is a failure too, and the saving state always ends.
     try {
       const saved = await writeConfig(askedFor, config);
-      if (!isCurrent(askedFor)) return;
+      if (!live()) return;
       if (!saved) {
         toast.error("Failed to save storefront config");
       } else {
+        lastSaved.current = config;
         toast.success("Storefront saved!");
         emitEvent("store:config_updated", "store", {});
       }
     } finally {
-      if (isCurrent(askedFor)) setConfigSaving(false);
+      if (live()) {
+        configWrite.current = null;
+        setConfigSaving(false);
+      }
     }
   }
 
@@ -827,7 +914,6 @@ export function useStoreData() {
     loadData,
     getPublicBookingUrl,
     handleSaveSlug,
-    toggleStoreEnabled,
     handleSaveHours,
     syncDriftedItems,
     handleToggleStoreItem,
@@ -837,6 +923,10 @@ export function useStoreData() {
     handleSaveConfig,
     handleStoreStatusChange,
     statusSaving,
+    statusUncertain,
+    // P237 R4: the status controls (Operations' and the page header's) wait for any storefront write, and stay locked
+    // while the status saved is not certain.
+    statusLocked: statusSaving || configSaving || statusUncertain,
     handleDeleteServiceFromStore,
     handleReorderProducts,
     handleItemOverrideChange,

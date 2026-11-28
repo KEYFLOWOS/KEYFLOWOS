@@ -31,6 +31,8 @@ const ops = (faqEntries: unknown[]) =>
       onSaveConfig={vi.fn(async () => undefined)}
       onStoreStatusChange={vi.fn(async () => undefined)}
       statusSaving={false}
+      statusLocked={false}
+      statusUncertain={false}
       configSaving={false}
       onHoursChange={vi.fn()}
       onSaveHours={vi.fn(async () => undefined)}

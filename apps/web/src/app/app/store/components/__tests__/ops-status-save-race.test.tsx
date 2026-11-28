@@ -21,8 +21,21 @@
  * aria-busy while a status save runs, and the toggle says "Saving..." (R3-4, R3-5, R3-10). A press before the
  * storefront read lands writes and shows nothing (R3-8); saveConfig's own tenancy guard is pinned (R3-9). The
  * console is no longer silenced here (R3-11).
+ *
+ * R4 (both reviews of R3, D-331; the WEDGE ruling for F6): F1 a unit's answer is applied, said and ended only while
+ * its own token is the storefront write in flight (A -> B -> A; B's double press with A's unit in flight; the WEDGE:
+ * A's answer on B's page changes nothing of B's). F3 a status change writes the last saved storefront with the new
+ * status, never an unsaved draft, and the snapshot follows every load, save and reorder. F4 a restore that fails
+ * re-reads and shows what is saved, or, if that read fails, says the status is not certain and locks every storefront
+ * write until a reload. F5 a store-enabled write that fails is checked against the server before any rollback. F6 the
+ * page header's Take Offline / Go Live is the same unit (store-header-status.test.tsx pins both header components).
+ * F7 S1, S5-S9. F9-F11 the R2/R3 specs retitled or completed; the Store Status section is open from the start, so its
+ * header is no longer clicked (that closed it, and the choices read were its frozen exit render). F12 a save, a
+ * reorder and a status change share one guard. F13 the toast says published, unpublished or saved. The choices and
+ * the Go Live suggestion say "Saving…".
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { useEffect } from "react";
 import { render, renderHook, screen, waitFor, cleanup, fireEvent, act, within } from "@testing-library/react";
 
 const A = "biz_A";
@@ -75,8 +88,9 @@ import type { StorefrontConfig } from "@/lib/client";
 import { OperationsMode } from "../operations-mode";
 import { StoreHeaderActions } from "../store-header-actions";
 
-/** The hook as last rendered by the harness (to start a save the Operations tab has no button for on screen). */
-let latest!: ReturnType<typeof useStoreData>;
+/** The hook as last committed by the harness (to start a save the Operations tab has no button for on screen). */
+const committed: { current: ReturnType<typeof useStoreData> | null } = { current: null };
+const latest = () => committed.current!;
 
 /**
  * The Operations tab as the Store page renders it (store/page.tsx). R4 (F6): with `header`, the page header's
@@ -84,7 +98,7 @@ let latest!: ReturnType<typeof useStoreData>;
  */
 function Operations({ header = false }: { header?: boolean }) {
   const s = useStoreData();
-  latest = s;
+  useEffect(() => { committed.current = s; });
   if (s.loading || !s.businessId) return <p>loading</p>;
   return (
     <>
@@ -377,7 +391,10 @@ describe("P237 R3-4 / R3-10: every status control waits for the status save", ()
     render(<Operations />);
     const toggle = await statusToggle(); // found outside act: act holds renders until it ends
     await act(async () => { fireEvent.click(toggle); });
-    fireEvent.click(screen.getByRole("button", { name: /^Store Status/ })); // open the section holding the choices
+    // R4: the section holding the choices is open from the start (defaultOpen); a click on its header closes it, and the
+    // choices then read are the closing panel's last render, frozen while it animates out
+    const section = screen.getByRole("button", { name: /^Store Status/ });
+    expect(section.getAttribute("aria-expanded"), "the Store Status section is not open").toBe("true");
     const choices = screen.getAllByRole("button").filter((b) => /^(Active|Paused|Coming Soon)/.test(b.textContent ?? ""));
     expect(choices.length, "the status choices are not on screen").toBe(3);
     for (const c of choices) {
@@ -559,7 +576,7 @@ describe("P237 R4 WEDGE: A's unit answered after the switch to B changes nothing
     expect(screen.getByText("Store is Offline")).toBeTruthy();
     expect(toast.success, "A's success was said on B's page").not.toHaveBeenCalled();
     expect(toast.info).not.toHaveBeenCalled();
-    expect(latest.statusSaving).toBe(false);
+    expect(latest().statusSaving).toBe(false);
   });
 });
 
@@ -637,8 +654,14 @@ describe("P237 R4 F4: a status that could not be put back is read again", () => 
     expect(within(header()).getByRole("button", { name: /Take Offline|Go Live/ })).toBeDisabled();
     expect(screen.getByRole("alert").textContent).toMatch(/not certain/);
     await act(async () => { fireEvent.click(toggle); });
-    await act(async () => { await latest.handleStoreStatusChange("coming_soon"); });
+    await act(async () => { await latest().handleStoreStatusChange("coming_soon"); });
     expect(client.updateStorefrontConfig, "a status was written while what is saved is not known").toHaveBeenCalledTimes(2);
+    // a Save or a reorder writes the whole storefront, the status shown in it: refused too, and said
+    await act(async () => { await latest().handleSaveConfig(); });
+    act(() => { latest().handleReorderProducts(["p2", "p1"]); });
+    await tick();
+    expect(client.updateStorefrontConfig, "a storefront write was sent while the status saved is not known").toHaveBeenCalledTimes(2);
+    expect(toast.error).toHaveBeenCalledWith("The store's status is not certain, so nothing was saved. Refresh the page to try again.");
   });
 });
 
@@ -732,7 +755,7 @@ describe("P237 R4 F6 (WEDGE ruling): the page header's publish control is the sa
     client.updateStorefrontConfig.mockImplementation(() => new Promise(() => {}));
     render(<Operations header />);
     await statusToggle();
-    act(() => { void latest.handleSaveConfig(); });
+    act(() => { void latest().handleSaveConfig(); });
     const control = within(header()).getByRole("button", { name: "Take Offline" });
     expect(control).toBeDisabled();
     await act(async () => { fireEvent.click(control); });
@@ -758,7 +781,7 @@ describe("P237 R4 F7: the unit's remaining edges", () => {
     client.updateStorefrontConfig.mockImplementation(() => new Promise(() => {}));
     render(<Operations />);
     const toggle = await statusToggle();
-    act(() => { void latest.handleSaveConfig(); });
+    act(() => { void latest().handleSaveConfig(); });
     expect(toggle).toBeDisabled();
     await act(async () => { fireEvent.click(toggle); });
     expect(client.updateStorefrontConfig).toHaveBeenCalledTimes(1);
@@ -769,7 +792,7 @@ describe("P237 R4 F7: the unit's remaining edges", () => {
       ok({ hero: {}, appearance: {}, merchandising: {}, promotions: {}, socialProof: {}, seo: {}, storeSettings: { storeStatus: "paused" } }));
     render(<Operations />);
     await statusToggle();
-    fireEvent.click(screen.getByRole("button", { name: /^Store Status/ }));
+    expect(screen.getByRole("button", { name: /^Store Status/ }).getAttribute("aria-expanded")).toBe("true");
     const comingSoon = screen.getAllByRole("button").find((b) => /^Coming Soon/.test(b.textContent ?? ""));
     await act(async () => { fireEvent.click(comingSoon!); });
     await waitFor(() => expect(statusShown()).toBe("Store Status: Coming Soon"));
@@ -817,6 +840,30 @@ describe("P237 R4 F12: a storefront save and a status change share one guard", (
   }
 });
 
+describe("P237 R4 F12: a reorder waits for the storefront write in flight", () => {
+  it("a reorder while a status change is in flight writes nothing, keeps the order shown, and says a save is in progress", async () => {
+    client.updateStorefrontConfig.mockImplementation(() => new Promise(() => {}));
+    const hook = renderHook(() => useStoreData());
+    await loaded(hook, A);
+    act(() => { void hook.result.current.handleStoreStatusChange("paused"); });
+    act(() => { hook.result.current.handleReorderProducts(["p2", "p1"]); });
+    await tick();
+    expect(client.updateStorefrontConfig, "the reorder raced the status write").toHaveBeenCalledTimes(1);
+    expect(hook.result.current.storefrontConfig.catalog?.productOrder).toBeUndefined();
+    expect(toast.info).toHaveBeenCalledWith("A storefront save is in progress. Try again in a moment.");
+  });
+  it("a reorder in flight locks the status controls until it lands", async () => {
+    const write = held<Res<unknown>>();
+    client.updateStorefrontConfig.mockImplementationOnce(() => write.promise);
+    render(<Operations />);
+    const toggle = await statusToggle();
+    act(() => { latest().handleReorderProducts(["p2", "p1"]); });
+    expect(toggle, "a status press could race the reorder's write").toBeDisabled();
+    await act(async () => { write.release(ok({})); });
+    await waitFor(() => expect(toggle).toBeEnabled());
+  });
+});
+
 describe("P237 R4 F13: the toast says what changed", () => {
   it("a Pause that unpublishes the store says 'Store is now unpublished.', not 'Storefront saved!'", async () => {
     render(<Operations />);
@@ -846,7 +893,7 @@ describe("P237 R4: the status choices say Saving mid-save", () => {
     render(<Operations />);
     const pause = await statusToggle();
     await act(async () => { fireEvent.click(pause); });
-    fireEvent.click(screen.getByRole("button", { name: /^Store Status/ }));
+    expect(screen.getByRole("button", { name: /^Store Status/ }).getAttribute("aria-expanded")).toBe("true");
     const group = screen.getByRole("group", { name: "Store status" });
     expect(within(group).getByText("Saving…")).toBeTruthy();
     await act(async () => { cfg.release(ok({})); });

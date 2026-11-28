@@ -260,6 +260,8 @@ describe.each(["event", "storage"] as const)("SEC-CAT-R3-1 / COR-R3-1: after a s
     await waitFor(() => expect(hook.result.current.storefrontConfig.hero).toEqual({ headline: "B's hero" }));
     await act(async () => { await hook.result.current.handleSaveConfig(); });
     act(() => { hook.result.current.handleReorderProducts([`p_${B}_1`]); });
+    // P237 R4 (F12): one storefront write at a time, so the reorder's write lands before the status press
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
     // P237 R4 (F6): unpublishing is the status unit, which saves the status (a third storefront write) and then the
     // store-enabled state
     await act(async () => { await hook.result.current.handleStoreStatusChange("paused"); });
