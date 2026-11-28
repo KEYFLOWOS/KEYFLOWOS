@@ -100,7 +100,7 @@ function isBlank(line) {
 }
 
 /** Consume a `>`/`|` block scalar starting after the marker line at `start`. */
-function readBlockScalar(lines, start, parentIndent, style, chomp = '') {
+function readBlockScalar(lines, start, parentIndent, style, chomp = '', hasTrailingNewline = true) {
   const collected = [];
   let i = start;
   let bodyIndent = null;
@@ -124,11 +124,16 @@ function readBlockScalar(lines, start, parentIndent, style, chomp = '') {
     trailingBlanks += 1;
   }
 
+  const endedWithNewline = i < lines.length || hasTrailingNewline;
   const suffix =
     chomp === '+'
       ? collected.length === 0
-        ? '\n'.repeat(trailingBlanks)
-        : '\n'.repeat(1 + trailingBlanks)
+        ? endedWithNewline
+          ? '\n'.repeat(trailingBlanks)
+          : ''
+        : endedWithNewline
+          ? '\n'.repeat(1 + trailingBlanks)
+          : '\n'.repeat(trailingBlanks)
       : '';
 
   if (style === '|') return [collected.join('\n') + suffix, i];
@@ -176,7 +181,7 @@ function absorbContinuation(lines, start, indent, initial) {
   return [parts.join(' '), i];
 }
 
-function parseNode(lines, start, indent) {
+function parseNode(lines, start, indent, hasTrailingNewline = true) {
   let i = start;
   while (i < lines.length && isBlank(lines[i])) i += 1;
   if (i >= lines.length) return [null, i];
@@ -185,10 +190,12 @@ function parseNode(lines, start, indent) {
   if (ind < indent) return [null, i];
 
   const isSequence = lines[i].slice(ind).startsWith('- ') || lines[i].slice(ind).trim() === '-';
-  return isSequence ? parseSequence(lines, i, ind) : parseMapping(lines, i, ind);
+  return isSequence
+    ? parseSequence(lines, i, ind, hasTrailingNewline)
+    : parseMapping(lines, i, ind, hasTrailingNewline);
 }
 
-function parseSequence(lines, start, indent) {
+function parseSequence(lines, start, indent, hasTrailingNewline = true) {
   const out = [];
   let i = start;
   while (i < lines.length) {
@@ -206,7 +213,7 @@ function parseSequence(lines, start, indent) {
     i += 1;
 
     if (rest === '') {
-      const [value, next] = parseNode(lines, i, indent + 1);
+      const [value, next] = parseNode(lines, i, indent + 1, hasTrailingNewline);
       out.push(value);
       i = next;
       continue;
@@ -222,7 +229,14 @@ function parseSequence(lines, start, indent) {
       seqHeader === '>+' ||
       seqHeader === '|+'
     ) {
-      const [value, next] = readBlockScalar(lines, i, indent, seqHeader[0], seqHeader[1] ?? '');
+      const [value, next] = readBlockScalar(
+        lines,
+        i,
+        indent,
+        seqHeader[0],
+        seqHeader[1] ?? '',
+        hasTrailingNewline,
+      );
       out.push(value);
       i = next;
       continue;
@@ -232,7 +246,7 @@ function parseSequence(lines, start, indent) {
     const kv = matchKey(rest);
     if (kv) {
       const itemLines = [' '.repeat(indent + 2) + rest, ...lines.slice(i)];
-      const [value, consumed] = parseMapping(itemLines, 0, indent + 2);
+      const [value, consumed] = parseMapping(itemLines, 0, indent + 2, hasTrailingNewline);
       out.push(value);
       i += consumed - 1;
       continue;
@@ -261,7 +275,7 @@ function setOwn(out, key, value) {
   Object.defineProperty(out, key, { value, enumerable: true, writable: true, configurable: true });
 }
 
-function parseMapping(lines, start, indent) {
+function parseMapping(lines, start, indent, hasTrailingNewline = true) {
   const out = {};
   let i = start;
   while (i < lines.length) {
@@ -290,14 +304,21 @@ function parseMapping(lines, start, indent) {
       valueText === '>+' ||
       valueText === '|+'
     ) {
-      const [value, next] = readBlockScalar(lines, i, ind, valueText[0], valueText[1] ?? '');
+      const [value, next] = readBlockScalar(
+        lines,
+        i,
+        ind,
+        valueText[0],
+        valueText[1] ?? '',
+        hasTrailingNewline,
+      );
       setOwn(out, kv.key, value);
       i = next;
       continue;
     }
 
     if (valueText === '') {
-      const [value, next] = parseNode(lines, i, ind + 1);
+      const [value, next] = parseNode(lines, i, ind + 1, hasTrailingNewline);
       setOwn(out, kv.key, value);
       i = next;
       continue;
@@ -312,9 +333,10 @@ function parseMapping(lines, start, indent) {
 
 export function parseYaml(text) {
   if (typeof text !== 'string') throw new TypeError('parseYaml expects a string');
-  const lines = text.split(/\r?\n/);
+  const hasTrailingNewline = /\r?\n$/.test(text);
+  const lines = hasTrailingNewline ? text.replace(/\r?\n$/, '').split(/\r?\n/) : text.split(/\r?\n/);
   if (lines.some((l) => l.includes('\t'))) throw new Error('yaml: tabs are not permitted for indentation');
-  const [value] = parseNode(lines, 0, 0);
+  const [value] = parseNode(lines, 0, 0, hasTrailingNewline);
   return value === null ? {} : value;
 }
 
