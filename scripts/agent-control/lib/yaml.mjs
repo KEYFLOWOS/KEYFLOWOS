@@ -130,7 +130,7 @@ function readBlockScalar(lines, start, parentIndent, style, chomp = '', hasTrail
       ? collected.length === 0
         ? endedWithNewline
           ? '\n'.repeat(trailingBlanks)
-          : ''
+          : '\n'.repeat(Math.max(0, trailingBlanks - 1))
         : endedWithNewline
           ? '\n'.repeat(1 + trailingBlanks)
           : '\n'.repeat(trailingBlanks)

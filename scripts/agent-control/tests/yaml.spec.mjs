@@ -259,6 +259,9 @@ after: tail
   assert.equal(parseYaml('a: |+\n  foo\n').a, 'foo\n');
   assert.equal(parseYaml('a: |+\n  foo\n\n').a, 'foo\n\n');
   assert.equal(parseYaml('a: |+\n').a, '');
+  assert.equal(parseYaml('a: |+\n  ').a, '');
+  assert.equal(parseYaml('a: |+\n\n  ').a, '\n');
+  assert.equal(parseYaml('a: |+\n  foo\n  ').a, 'foo\n');
   assert.equal(parseYaml('a: |+\n  foo').a, 'foo');
   assert.equal(parseYaml('a: >+\n  foo\n  bar\n').a, 'foo bar\n');
 });
