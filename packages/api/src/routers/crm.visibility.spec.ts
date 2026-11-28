@@ -9,10 +9,12 @@ const BIZ = 'p283_biz';
 const OTHER_BIZ = 'p283_other_biz';
 const OWNER = 'p283_owner';
 const OWNER_SCOPED_NONE = 'p283_owner_scoped_none';
+const OWNER_SCOPED_READ = 'p283_owner_scoped_read';
 const SUPER_ADMIN = 'p283_super_admin';
 const ADMIN_DEFAULT = 'p283_admin_default';
 const STAFF_READ = 'p283_staff_read';
 const STAFF_WRITE_OWNED = 'p283_staff_write_owned';
+const STAFF_OWNED_VIEW_ANY_DELETE = 'p283_staff_owned_view_any_delete';
 const STAFF_OWNED = 'p283_staff_owned';
 const STAFF_NONE = 'p283_staff_none';
 const STAFF_ARRAY_SCOPES = 'p283_staff_array';
@@ -69,10 +71,12 @@ function makeHarness() {
   const users: Row[] = [
     { id: OWNER, role: 'USER' },
     { id: OWNER_SCOPED_NONE, role: 'USER' },
+    { id: OWNER_SCOPED_READ, role: 'USER' },
     { id: SUPER_ADMIN, role: 'SUPER_ADMIN' },
     { id: ADMIN_DEFAULT, role: 'USER' },
     { id: STAFF_READ, role: 'USER' },
     { id: STAFF_WRITE_OWNED, role: 'USER' },
+    { id: STAFF_OWNED_VIEW_ANY_DELETE, role: 'USER' },
     { id: STAFF_OWNED, role: 'USER' },
     { id: STAFF_NONE, role: 'USER' },
     { id: STAFF_ARRAY_SCOPES, role: 'USER' },
@@ -88,6 +92,7 @@ function makeHarness() {
   const memberships: Row[] = [
     { userId: OWNER, businessId: BIZ, role: 'OWNER', permissionScopes: null },
     { userId: OWNER_SCOPED_NONE, businessId: BIZ, role: 'OWNER', permissionScopes: { crm: 'none', revenue: 'admin' } },
+    { userId: OWNER_SCOPED_READ, businessId: BIZ, role: 'OWNER', permissionScopes: { crm: 'read' } },
     { userId: SUPER_ADMIN, businessId: BIZ, role: 'STAFF', permissionScopes: { crm: 'none' } },
     { userId: ADMIN_DEFAULT, businessId: BIZ, role: 'ADMIN', permissionScopes: null },
     { userId: STAFF_READ, businessId: BIZ, role: 'STAFF', permissionScopes: null },
@@ -96,6 +101,12 @@ function makeHarness() {
       businessId: BIZ,
       role: 'STAFF',
       permissionScopes: { crm: 'write', crm_view: 'all', crm_edit: 'owned', crm_delete: 'owned' },
+    },
+    {
+      userId: STAFF_OWNED_VIEW_ANY_DELETE,
+      businessId: BIZ,
+      role: 'STAFF',
+      permissionScopes: { crm: 'write', crm_view: 'owned', crm_delete: 'any' },
     },
     { userId: STAFF_OWNED, businessId: BIZ, role: 'STAFF', permissionScopes: { crm: 'read', crm_view: 'owned' } },
     { userId: STAFF_NONE, businessId: BIZ, role: 'STAFF', permissionScopes: { crm: 'none' } },
@@ -170,7 +181,10 @@ function makeHarness() {
       lastName: 'Tenant',
     },
   ];
-  const shares: Row[] = [{ businessId: BIZ, contactId: 'c_priv_shared', userId: STAFF_OWNED }];
+  const shares: Row[] = [
+    { businessId: BIZ, contactId: 'c_priv_shared', userId: STAFF_OWNED },
+    { businessId: BIZ, contactId: 'c_priv_shared', userId: STAFF_OWNED_VIEW_ANY_DELETE },
+  ];
 
   const relations = {
     business: { members: (b: Row) => memberships.filter((m) => m.businessId === b.id) },
@@ -315,7 +329,7 @@ describe('tRPC crmRouter visibility, module-scope, and mutation authorization (P
     // Whitespace userId fails closed at assertBusinessAccess / resolveCrmContextForCaller
     await expect(
       callerFor('   ').contactDetail({ businessId: BIZ, contactId: 'c_team_other' }),
-    ).rejects.toThrow();
+    ).rejects.toThrow('Forbidden');
 
     expect(db.contact.findFirst).not.toHaveBeenCalled();
   });
@@ -340,6 +354,14 @@ describe('tRPC crmRouter visibility, module-scope, and mutation authorization (P
       callerFor(STAFF_READ).addTask({ businessId: BIZ, contactId: 'c_priv_other', title: 'todo' }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' });
 
+    // D-140: OWNER with explicit `{ crm: 'read' }` cannot create or softDelete
+    await expect(
+      callerFor(OWNER_SCOPED_READ).createContact({ businessId: BIZ, firstName: 'X' }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(
+      callerFor(OWNER_SCOPED_READ).softDeleteContact({ businessId: BIZ, contactId: 'c_team_other' }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+
     // Writer with crm_edit:'owned' & crm_delete:'owned':
     // - hidden PRIVATE contact -> NOT_FOUND
     await expect(
@@ -356,13 +378,24 @@ describe('tRPC crmRouter visibility, module-scope, and mutation authorization (P
     await expect(
       callerFor(STAFF_WRITE_OWNED).addTask({ businessId: BIZ, contactId: 'c_other_biz', title: 'cross' }),
     ).rejects.toMatchObject({ code: 'NOT_FOUND', message: 'Contact not found' });
-    // - visible TEAM contact owned by someone else -> FORBIDDEN (owned edit/delete scope)
+    // - visible TEAM contact owned by someone else -> FORBIDDEN (owned edit/delete/note/task scope)
     await expect(
       callerFor(STAFF_WRITE_OWNED).updateContact({ businessId: BIZ, contactId: 'c_team_other', firstName: 'Hack' }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' });
     await expect(
       callerFor(STAFF_WRITE_OWNED).softDeleteContact({ businessId: BIZ, contactId: 'c_team_other' }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(
+      callerFor(STAFF_WRITE_OWNED).addNote({ businessId: BIZ, contactId: 'c_team_other', body: 'hack' }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(
+      callerFor(STAFF_WRITE_OWNED).addTask({ businessId: BIZ, contactId: 'c_team_other', title: 'hack' }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+
+    // 'my book' member (`crm_view: 'owned'`, `crm_delete: 'any'`) cannot soft-delete a shared contact owned by another member
+    await expect(
+      callerFor(STAFF_OWNED_VIEW_ANY_DELETE).softDeleteContact({ businessId: BIZ, contactId: 'c_priv_shared' }),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND', message: 'Contact not found' });
 
     expect(db.contact.create).not.toHaveBeenCalled();
     expect(db.contact.update).not.toHaveBeenCalled();

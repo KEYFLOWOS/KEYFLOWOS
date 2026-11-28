@@ -278,6 +278,14 @@ export const crmRouter: AnyRouter = router({
       ) {
         throw new TRPCError({ code: 'FORBIDDEN', message: 'You can only delete contacts you own' });
       }
+      if (
+        !caller.access.isOwner &&
+        !caller.access.isSuperAdmin &&
+        !caller.access.viewAll &&
+        contact.ownerId !== caller.actorUserId
+      ) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'Contact not found' });
+      }
       return ctx.db.contact.update({
         where: { id: input.contactId, businessId: input.businessId },
         data: { deletedAt: new Date() },

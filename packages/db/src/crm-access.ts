@@ -37,6 +37,8 @@ const FULL_ACCESS: Omit<CrmAccess, 'isOwner' | 'isSuperAdmin'> = {
   level: 'admin',
 };
 
+const CRM_SUBPERMISSION_KEYS = new Set(['crm_view', 'crm_edit', 'crm_reassign', 'crm_delete']);
+
 export function defaultCrmAccessForLevel(level: string): Omit<CrmAccess, 'isOwner' | 'isSuperAdmin'> {
   switch (level) {
     case 'admin':
@@ -176,7 +178,7 @@ export function resolveCrmModuleLevel(
   }
 
   const keys = Object.keys(scopes);
-  if (membership.role !== 'OWNER' && keys.length > 0 && keys.every((k) => k.startsWith('crm_'))) {
+  if (membership.role !== 'OWNER' && keys.length > 0 && keys.every((k) => CRM_SUBPERMISSION_KEYS.has(k))) {
     return membership.role === 'ADMIN' ? 'admin' : 'read';
   }
 
