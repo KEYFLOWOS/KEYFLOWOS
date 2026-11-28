@@ -33,7 +33,7 @@ Base: code at **origin/main 2c4e4bf2**; plan at **pkt/V1-RULINGS-3E f6f6e01e** (
    - Each packet is S, XS or M. There are no L packets: big convergences get a first slice, usually a census spec that fails on a new unregistered path.
    - Every definition of done starts with a concrete RED test that fails on main.
    - Every packet cites D-261 and D-262 and every ruling it must respect: D-100/D-128/D-233/D-234/D-238 for money and sales sight, D-226/D-227, D-257, D-208, D-129, D-17, D-22, D-103, D-141 and the human-agency doctrine (`docs/canon/01-CONSTITUTION-AND-EXECUTIVE-DOCTRINE.md:34-42`).
-6. **Validation** (re-run before each push). `RR-PACKETS.json` parses, has 97 ids, none duplicated and none colliding with a plan id. Every `depends_on` names a plan packet or an RR packet. Every packet has the exact 17 keys in plan order, `kind: "new"`, `fixture_prefix: null`, and a definition of done that starts with `RED:`.
+6. **Validation** (re-run before each push). `RR-PACKETS.json` parses, has 97 ids, none duplicated and none colliding with a plan id. Every `depends_on` names a plan packet or an RR packet. Every packet has the exact 17 keys in plan order, `kind: "new"`, either an allocated `v72a_`–`v73a_` `fixture_prefix` matching `fixture-prefix-rows.json` (27 integration-suite packets) or `fixture_prefix: null` (70 packets), and a definition of done that starts with `RED:`.
 
 ## 2. Counts
 

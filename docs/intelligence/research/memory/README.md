@@ -13,8 +13,8 @@ Track 1 (the agents' working memory layer, built) is in `docs/development/agent-
 | `MEMORY-SCIENCE-PARALLELS.md` | Memory science, the wider nervous system, immunology and clinical memory disorders: for each mechanism the science and its source, evidence strength, the engineering analogue and where the analogy breaks |
 | `AI-MEMORY-SYSTEMS-SURVEY.md` | What is known about LLM and agent memory (compaction, caching, RAG, MemGPT/Letta, Mem0, Zep/Graphiti, generative agents, A-MEM, Voyager, state files, sub-agents) and its failure modes; items to verify are marked |
 | `KEYFLOW-MEMORY-SYSTEM-DESIGN-001.md` | The proposed design: tiers, canonical vs derived, write path, consolidation, retrieval and the context compiler, procedural memory, safety (tenancy and revenue scope), metamemory, token economics, the agents' and KEY's instantiations, a mechanism ledger, and a check against every owner invariant |
-| `EVALUATION-PLAN.md` | How to prove it works: clinical failure modes as tests, the leak suite, poisoning, retrieval and staleness, tokens and cost before and after, ablations |
-| `PRODUCT-MEMORY-PACKETS-PROPOSAL.md` | 14 proposed v1 packets for KEY in the plan's JSON shape (proposal only; the plan file is not edited) |
+| `EVALUATION-PLAN.md` | Live `MEM-EVAL-SUITE` evaluation plan and recorded baselines on `main` (superseded the initial Track 2 proposal): real-Postgres leak suite (`E-TEN`, `E-REV-DIRECT`, `E-REV-INDIRECT`, `E-MEMBERLESS`, `E-UNCLASS`, `E-MEMBER`), versioned 50-question task suite (`E-CONF`), acceptance thresholds, and baselines |
+| `PRODUCT-MEMORY-PACKETS-PROPOSAL.md` | 13 proposed v1 packets for KEY in the plan's JSON shape (proposal only; the plan file is not edited) |
 | `OPEN-QUESTIONS-FOR-OWNER.md` | Decisions for the owner, each with options, a recommendation and what it changes |
 
 Read order for the owner: this README, the design's section 0 (ten lines), `OPEN-QUESTIONS-FOR-OWNER.md`, then the packet
