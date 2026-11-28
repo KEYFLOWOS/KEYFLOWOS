@@ -732,3 +732,9 @@ export async function dbHealth(): Promise<{ ok: boolean; latencyMs: number }> {
 
 // Re-export generated Prisma types for convenience
 export * from "@prisma/client";
+export {
+  defaultCrmAccessForLevel,
+  resolveCrmAccessFromRecords,
+  visibilityClause,
+} from "./crm-access";
+export type { CrmAccess, CrmAccessResolution, CrmVisibilityClause } from "./crm-access";
