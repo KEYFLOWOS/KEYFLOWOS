@@ -52,6 +52,7 @@ enum BookingStatus {
 enum SubscriptionStatus {
   ACTIVE
   TRIALING
+  PENDING
   PAST_DUE
   CANCELLED
   EXPIRED
