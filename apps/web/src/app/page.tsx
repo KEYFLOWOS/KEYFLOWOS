@@ -39,7 +39,7 @@ const STATS = [
 const STEPS = [
   { num: "01", title: "Create your account", desc: "Create your workspace with email or Google. No credit card required." },
   { num: "02", title: "Tell us about your business", desc: "Our AI detects your industry and pre-configures everything automatically." },
-  { num: "03", title: "Go live", desc: "Start accepting bookings, sending invoices, and managing clients — all automated." },
+  { num: "03", title: "Go live", desc: "Start accepting bookings, sending invoices, and managing clients." },
 ];
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
