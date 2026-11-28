@@ -69,11 +69,13 @@ const DATA_VIEW_BUFFER_GETTER = Object.getOwnPropertyDescriptor(DataView.prototy
 const DATA_VIEW_BYTE_OFFSET_GETTER = Object.getOwnPropertyDescriptor(DataView.prototype, 'byteOffset')?.get;
 const DATA_VIEW_BYTE_LENGTH_GETTER = Object.getOwnPropertyDescriptor(DataView.prototype, 'byteLength')?.get;
 const ARRAY_BUFFER_BYTE_LENGTH_GETTER = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength')?.get;
+const ARRAY_BUFFER_DETACHED_GETTER = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'detached')?.get;
 const SHARED_ARRAY_BUFFER_BYTE_LENGTH_GETTER =
   typeof SharedArrayBuffer !== 'undefined'
     ? Object.getOwnPropertyDescriptor(SharedArrayBuffer.prototype, 'byteLength')?.get
     : undefined;
 const CANONICAL_INDEX_RE = /^(?:0|[1-9]\d*)$/;
+const MAX_BIGINT_MAGNITUDE = 1n << 16384n; // ~4,932 decimal digits — fails fast before BigInt.toString() allocation
 
 /** Sensitivity levels for different data types. */
 /**
@@ -1243,6 +1245,24 @@ export class KeyCortexEthicsService {
     let bytesRead = 0;
     let exceeded = false;
 
+    const consumeBytes = (n: number): boolean => {
+      if (n > maxBytes - bytesRead) {
+        exceeded = true;
+        return false;
+      }
+      bytesRead += n;
+      return true;
+    };
+
+    const safeObjectKeys = (obj: object): string[] | null => {
+      try {
+        return Object.keys(obj);
+      } catch {
+        exceeded = true;
+        return null;
+      }
+    };
+
     const readRegExpFlags = (re: RegExp): string => {
       let flags = '';
       for (const [flag, getter] of REGEXP_FLAG_GETTERS) {
@@ -1253,18 +1273,32 @@ export class KeyCortexEthicsService {
       return flags;
     };
 
-    const encodeExtraProps = (obj: object, depth: number, skipIndexCount?: number): string => {
-      const extraKeys = Object.keys(obj).filter((k) => {
+    const encodeExtraProps = (
+      obj: object,
+      depth: number,
+      skipIndexCount?: number,
+      skipKeys?: Set<string>,
+    ): string => {
+      if (exceeded) return '';
+      const rawKeys = safeObjectKeys(obj);
+      if (!rawKeys) return '+<limit>';
+      const extraKeys = rawKeys.filter((k) => {
+        if (skipKeys?.has(k)) return false;
         if (skipIndexCount !== undefined && CANONICAL_INDEX_RE.test(k) && Number(k) < skipIndexCount) {
           return false;
         }
         return true;
       });
       if (extraKeys.length === 0) return '';
+      if (extraKeys.length > maxNodes - nodes) {
+        exceeded = true;
+        return '+<limit>';
+      }
       extraKeys.sort();
       const pairs: string[] = [];
       for (const k of extraKeys) {
         if (exceeded) break;
+        if (!consumeBytes(k.length)) return '+<limit>';
         let propVal: unknown;
         try {
           propVal = (obj as Record<string, unknown>)[k];
@@ -1278,6 +1312,7 @@ export class KeyCortexEthicsService {
     };
 
     const encode = (value: unknown, depth: number): string => {
+      if (exceeded) return 'limit';
       nodes += 1;
       if (nodes > maxNodes || depth > maxDepth) {
         exceeded = true;
@@ -1295,10 +1330,27 @@ export class KeyCortexEthicsService {
         if (Object.is(n, -0)) return 'n:-0';
         return `n:${n}`;
       }
-      if (t === 'bigint') return `bi:${(value as bigint).toString()}`;
-      if (t === 'string') return `s:${JSON.stringify(value)}`;
-      if (t === 'symbol') return `sym:${JSON.stringify(String(value))}`;
-      if (t === 'function') return `fn:${JSON.stringify((value as { name?: string }).name || 'anonymous')}`;
+      if (t === 'bigint') {
+        const bi = value as bigint;
+        const abs = bi < 0n ? -bi : bi;
+        if (abs >= MAX_BIGINT_MAGNITUDE) {
+          exceeded = true;
+          return 'limit';
+        }
+        const str = bi.toString();
+        if (!consumeBytes(str.length)) return 'limit';
+        return `bi:${str}`;
+      }
+      if (t === 'string') {
+        const s = value as string;
+        if (!consumeBytes(s.length)) return 'limit';
+        return `s:${JSON.stringify(s)}`;
+      }
+      if (t === 'symbol') {
+        const symStr = String(value);
+        if (!consumeBytes(symStr.length)) return 'limit';
+        return `sym:${JSON.stringify(symStr)}`;
+      }
 
       const obj = value as object;
       const existingRef = refs.get(obj);
@@ -1308,6 +1360,24 @@ export class KeyCortexEthicsService {
       const refId = nextRefId++;
       refs.set(obj, refId);
 
+      if (t === 'function') {
+        let encodedName: string;
+        try {
+          const rawName = (obj as { name?: unknown }).name;
+          if (typeof rawName === 'string') {
+            const label = rawName || 'anonymous';
+            if (!consumeBytes(label.length)) return 'limit';
+            encodedName = JSON.stringify(label);
+          } else {
+            encodedName = encode(rawName, depth + 1);
+          }
+        } catch {
+          exceeded = true;
+          return 'limit';
+        }
+        return `fn@${refId}:${encodedName}${encodeExtraProps(obj, depth)}`;
+      }
+
       if (utilTypes.isDate(obj)) {
         const ms = Date.prototype.getTime.call(obj);
         const iso = Number.isNaN(ms) ? 'Invalid' : Date.prototype.toISOString.call(obj);
@@ -1316,6 +1386,7 @@ export class KeyCortexEthicsService {
       if (utilTypes.isRegExp(obj)) {
         const source = REGEXP_SOURCE_GETTER ? REGEXP_SOURCE_GETTER.call(obj) : '';
         const flags = readRegExpFlags(obj);
+        if (!consumeBytes(source.length + flags.length)) return 'limit';
         return `re@${refId}:${JSON.stringify(source)}:${flags}${encodeExtraProps(obj, depth)}`;
       }
       if (utilTypes.isNumberObject(obj)) {
@@ -1326,10 +1397,23 @@ export class KeyCortexEthicsService {
       }
       if (utilTypes.isStringObject(obj)) {
         const prim = String.prototype.valueOf.call(obj);
-        return `boxS@${refId}:${encode(prim, depth + 1)}${encodeExtraProps(obj, depth, prim.length)}`;
+        // Bound boxed String length BEFORE Object.keys() enumerates prim.length index keys.
+        if (prim.length > maxNodes - nodes || !consumeBytes(prim.length)) {
+          exceeded = true;
+          return 'limit';
+        }
+        if (depth + 1 > maxDepth) {
+          exceeded = true;
+          return 'limit';
+        }
+        return `boxS@${refId}:s:${JSON.stringify(prim)}${encodeExtraProps(obj, depth, prim.length)}`;
       }
       if (utilTypes.isBigIntObject(obj)) {
-        return `boxBI@${refId}:${BigInt.prototype.valueOf.call(obj).toString()}${encodeExtraProps(obj, depth)}`;
+        return `boxBI@${refId}:${encode(BigInt.prototype.valueOf.call(obj), depth + 1)}${encodeExtraProps(obj, depth)}`;
+      }
+      if (utilTypes.isSymbolObject(obj)) {
+        const sym = Symbol.prototype.valueOf.call(obj);
+        return `boxSym@${refId}:${encode(sym, depth + 1)}${encodeExtraProps(obj, depth)}`;
       }
       if (utilTypes.isMap(obj)) {
         // Preserve JS spec-defined insertion order so traversal-assigned refIds stay canonical.
@@ -1349,20 +1433,56 @@ export class KeyCortexEthicsService {
         }
         return `set@${refId}{${items.join(',')}}${encodeExtraProps(obj, depth)}`;
       }
-      if (utilTypes.isNativeError(obj) || obj instanceof Error) {
-        let errName: string;
-        let errMsg: string;
+
+      let isErr: boolean;
+      try {
+        isErr = utilTypes.isNativeError(obj) || obj instanceof Error;
+      } catch {
+        exceeded = true;
+        return 'limit';
+      }
+      if (isErr) {
+        let encodedName: string;
+        let encodedMsg: string;
+        let causeSuffix = '';
+        let errorsSuffix = '';
+        const skipKeys = new Set<string>();
         try {
           const rawName = (obj as { name?: unknown }).name;
+          if (typeof rawName === 'string') {
+            if (!consumeBytes(rawName.length)) return 'limit';
+            encodedName = JSON.stringify(rawName);
+          } else if (rawName === undefined) {
+            encodedName = JSON.stringify('Error');
+          } else {
+            encodedName = encode(rawName, depth + 1);
+          }
+
           const rawMsg = (obj as { message?: unknown }).message;
-          errName = typeof rawName === 'string' ? rawName : 'Error';
-          errMsg = typeof rawMsg === 'string' ? rawMsg : '';
+          if (typeof rawMsg === 'string') {
+            if (!consumeBytes(rawMsg.length)) return 'limit';
+            encodedMsg = JSON.stringify(rawMsg);
+          } else if (rawMsg === undefined) {
+            encodedMsg = JSON.stringify('');
+          } else {
+            encodedMsg = encode(rawMsg, depth + 1);
+          }
+
+          if (Object.prototype.hasOwnProperty.call(obj, 'cause')) {
+            skipKeys.add('cause');
+            causeSuffix = `:cause=${encode((obj as { cause?: unknown }).cause, depth + 1)}`;
+          }
+          if (Object.prototype.hasOwnProperty.call(obj, 'errors')) {
+            skipKeys.add('errors');
+            errorsSuffix = `:errors=${encode((obj as { errors?: unknown }).errors, depth + 1)}`;
+          }
         } catch {
           exceeded = true;
           return 'limit';
         }
-        return `err@${refId}:${JSON.stringify(errName)}:${JSON.stringify(errMsg)}${encodeExtraProps(obj, depth)}`;
+        return `err@${refId}:${encodedName}:${encodedMsg}${causeSuffix}${errorsSuffix}${encodeExtraProps(obj, depth, undefined, skipKeys)}`;
       }
+
       if (ArrayBuffer.isView(obj)) {
         const isDataView = utilTypes.isDataView(obj);
         const tag = isDataView
@@ -1375,8 +1495,7 @@ export class KeyCortexEthicsService {
           : TYPED_ARRAY_BUFFER_GETTER?.call(obj)) as ArrayBufferLike | undefined;
         const isDetached =
           !buf ||
-          (!utilTypes.isSharedArrayBuffer(buf) &&
-            (buf as ArrayBuffer & { detached?: boolean }).detached === true);
+          (!utilTypes.isSharedArrayBuffer(buf) && ARRAY_BUFFER_DETACHED_GETTER?.call(buf) === true);
         if (isDetached) {
           return `bin@${refId}:${JSON.stringify(tag)}:detached${encodeExtraProps(obj, depth)}`;
         }
@@ -1394,11 +1513,7 @@ export class KeyCortexEthicsService {
         } catch {
           return `bin@${refId}:${JSON.stringify(tag)}:detached${encodeExtraProps(obj, depth)}`;
         }
-        if (byteLength > maxBytes - bytesRead) {
-          exceeded = true;
-          return 'limit';
-        }
-        bytesRead += byteLength;
+        if (!consumeBytes(byteLength)) return 'limit';
         try {
           const bytes = Buffer.from(buf, byteOffset, byteLength).toString('hex');
           return `bin@${refId}:${JSON.stringify(tag)}:${bytes}${encodeExtraProps(obj, depth, skipIndexCount)}`;
@@ -1409,7 +1524,7 @@ export class KeyCortexEthicsService {
       if (utilTypes.isAnyArrayBuffer(obj)) {
         const isShared = utilTypes.isSharedArrayBuffer(obj);
         const tag = isShared ? 'sab' : 'ab';
-        if (!isShared && (obj as ArrayBuffer & { detached?: boolean }).detached === true) {
+        if (!isShared && ARRAY_BUFFER_DETACHED_GETTER?.call(obj) === true) {
           return `${tag}@${refId}:detached${encodeExtraProps(obj, depth)}`;
         }
         const byteLength = Number(
@@ -1417,19 +1532,24 @@ export class KeyCortexEthicsService {
             ? SHARED_ARRAY_BUFFER_BYTE_LENGTH_GETTER?.call(obj)
             : ARRAY_BUFFER_BYTE_LENGTH_GETTER?.call(obj),
         );
-        if (byteLength > maxBytes - bytesRead) {
-          exceeded = true;
-          return 'limit';
-        }
-        bytesRead += byteLength;
+        if (!consumeBytes(byteLength)) return 'limit';
         try {
-          const bytes = Buffer.from(new Uint8Array(obj as ArrayBuffer)).toString('hex');
+          // Pin byteLength so a concurrently growable SharedArrayBuffer cannot exceed the checked budget.
+          const bytes = Buffer.from(obj as ArrayBuffer, 0, byteLength).toString('hex');
           return `${tag}@${refId}:${bytes}${encodeExtraProps(obj, depth)}`;
         } catch {
           return `${tag}@${refId}:detached${encodeExtraProps(obj, depth)}`;
         }
       }
-      if (Array.isArray(obj)) {
+
+      let isArr: boolean;
+      try {
+        isArr = Array.isArray(obj);
+      } catch {
+        exceeded = true;
+        return 'limit';
+      }
+      if (isArr) {
         if (obj.length > maxNodes - nodes) {
           exceeded = true;
           return 'limit';
@@ -1437,11 +1557,25 @@ export class KeyCortexEthicsService {
         const parts: string[] = [];
         for (let i = 0; i < obj.length; i += 1) {
           if (exceeded) break;
-          if (Object.prototype.hasOwnProperty.call(obj, i)) {
-            parts.push(encode(obj[i], depth + 1));
+          let hasIndex: boolean;
+          try {
+            hasIndex = Object.prototype.hasOwnProperty.call(obj, i);
+          } catch {
+            exceeded = true;
+            return 'limit';
+          }
+          if (hasIndex) {
+            let elem: unknown;
+            try {
+              elem = obj[i];
+            } catch {
+              exceeded = true;
+              return 'limit';
+            }
+            parts.push(encode(elem, depth + 1));
           } else {
             nodes += 1;
-            if (nodes > maxNodes) {
+            if (nodes > maxNodes || depth + 1 > maxDepth) {
               exceeded = true;
               break;
             }
@@ -1451,10 +1585,17 @@ export class KeyCortexEthicsService {
         return `arr@${refId}[${parts.join(',')}]${encodeExtraProps(obj, depth, obj.length)}`;
       }
 
-      const keys = Object.keys(obj).sort();
+      const keys = safeObjectKeys(obj);
+      if (!keys) return 'limit';
+      if (keys.length > maxNodes - nodes) {
+        exceeded = true;
+        return 'limit';
+      }
+      keys.sort();
       const pairs: string[] = [];
       for (const k of keys) {
         if (exceeded) break;
+        if (!consumeBytes(k.length)) return 'limit';
         let propVal: unknown;
         try {
           propVal = (obj as Record<string, unknown>)[k];
