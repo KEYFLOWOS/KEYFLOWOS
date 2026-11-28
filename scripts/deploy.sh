@@ -409,7 +409,7 @@ else
     parse_github_origin() {
       local LC_ALL=C
       local tmp="$1" owner name
-      if [[ "$tmp" =~ ^(https://([^/@?#[:space:]]+@)?github\.com/|ssh://git@github\.com/|git@github\.com:|git://github\.com/)([A-Za-z0-9._-]+)/([A-Za-z0-9._-]+)$ ]]; then
+      if [[ "$tmp" =~ ^(https://([^/@?#\\[:space:]]+@)?github\.com/|ssh://git@github\.com/|git@github\.com:|git://github\.com/)([A-Za-z0-9._-]+)/([A-Za-z0-9._-]+)$ ]]; then
         owner="${BASH_REMATCH[3]}"
         name="${BASH_REMATCH[4]}"
         if [ "$owner" != "." ] && [ "$owner" != ".." ] && [ "$name" != "." ] && [ "$name" != ".." ]; then
@@ -435,7 +435,7 @@ else
       BEGIN {
         target = ENVIRON["TARGET"];
         in_str = 0; esc = 0;
-        in_runs_arr = 0; runs_arr_closed = 0; top_objs = 0;
+        in_runs_arr = 0; runs_arr_closed = 0; top_objs = 0; obj_runs_closed = 0;
         top_depth = 0; top_arr_depth = 0;
         top_key = ""; top_expect_val = 0;
         depth = 0; arr_depth = 0;
@@ -445,6 +445,15 @@ else
         total = 0;
         saw_total_count = 0; page_total_count = "";
         parse_err = 0;
+      }
+      function norm_uint(s) {
+        sub(/^0+/, "", s);
+        return (s == "" ? "0" : s);
+      }
+      function uint_gt_awk(a, b) {
+        a = norm_uint(a); b = norm_uint(b);
+        if (length(a) != length(b)) return length(a) > length(b);
+        return a > b;
       }
       function commit_field(k, v) {
         if (k == "id") obj_id = v;
@@ -463,8 +472,10 @@ else
           }
         } else if (top_depth == 1 && top_arr_depth == 0 && top_expect_val) {
           if (top_key == "total_count" && bare_val ~ /^[0-9]+$/) {
-            page_total_count = bare_val;
-            saw_total_count = 1;
+            if (!saw_total_count || uint_gt_awk(bare_val, page_total_count)) {
+              page_total_count = norm_uint(bare_val);
+              saw_total_count = 1;
+            }
           }
           top_expect_val = 0;
           top_key = "";
@@ -523,6 +534,19 @@ else
             finish_bare();
           }
 
+          if (!in_runs_arr && top_depth == 0 && top_arr_depth == 0) {
+            if (ch == "{") {
+              top_objs++;
+              obj_runs_closed = 0;
+              top_depth = 1;
+              top_key = "";
+              top_expect_val = 0;
+            } else if (ch !~ /[ \t\r\n]/) {
+              parse_err = 1;
+            }
+            continue;
+          }
+
           if (ch == "\"") {
             in_str = 1;
             str_val = "";
@@ -531,7 +555,6 @@ else
 
           if (!in_runs_arr) {
             if (ch == "{") {
-              if (top_depth == 0 && top_arr_depth == 0) top_objs++;
               if (top_depth == 1 && top_arr_depth == 0 && top_expect_val) {
                 top_expect_val = 0;
                 top_key = "";
@@ -539,6 +562,7 @@ else
               top_depth++;
             } else if (ch == "}") {
               if (top_depth == 1 && top_arr_depth == 0) {
+                if (obj_runs_closed != 1) parse_err = 1;
                 top_expect_val = 0;
                 top_key = "";
               }
@@ -604,6 +628,7 @@ else
             if (depth == 0 && arr_depth == 0) {
               in_runs_arr = 0;
               runs_arr_closed++;
+              obj_runs_closed++;
             } else {
               arr_depth--;
               if (arr_depth < 0) parse_err = 1;
@@ -709,17 +734,17 @@ else
         break
       fi
       TOTAL_PARSED=$((TOTAL_PARSED + LAST_PAGE_COUNT))
-      if [ -n "$PAGE_TOTAL_COUNT" ] && [ "$PAGE_TOTAL_COUNT" -gt "$EXPECTED_TOTAL" ]; then
+      if [ -n "$PAGE_TOTAL_COUNT" ] && uint_gt "$PAGE_TOTAL_COUNT" "$EXPECTED_TOTAL"; then
         EXPECTED_TOTAL="$PAGE_TOTAL_COUNT"
       fi
       if [ "$LAST_PAGE_COUNT" -eq 0 ]; then
-        if [ "$EXPECTED_TOTAL" -gt 0 ] && [ "$TOTAL_PARSED" -lt "$EXPECTED_TOTAL" ]; then
+        if uint_gt "$EXPECTED_TOTAL" "$TOTAL_PARSED"; then
           # Server reported more check-runs in total_count than were delivered.
           reset_ci_state
         fi
         break
       fi
-      if [ "$LAST_PAGE_COUNT" -lt 100 ] && { [ "$EXPECTED_TOTAL" -eq 0 ] || [ "$TOTAL_PARSED" -ge "$EXPECTED_TOTAL" ]; }; then
+      if [ "$LAST_PAGE_COUNT" -lt 100 ] && ! uint_gt "$EXPECTED_TOTAL" "$TOTAL_PARSED"; then
         break
       fi
       if [ "$PAGE" -eq "$MAX_PAGES" ]; then
@@ -735,7 +760,7 @@ else
     if GH_BODY="$(gh api --paginate "repos/${CI_REPO}/commits/${GIT_COMMIT}/check-runs?per_page=100" 2>/dev/null)" && [ -n "$GH_BODY" ]; then
       if PARSED="$(printf '%s' "$GH_BODY" | parse_check_runs "$CI_GATE_NAME")"; then
         accumulate_check_runs "$PARSED"
-        if [ "$PARSED_OK" -eq 1 ]; then
+        if [ "$PARSED_OK" -eq 1 ] && { [ -z "$PAGE_TOTAL_COUNT" ] || ! uint_gt "$PAGE_TOTAL_COUNT" "$LAST_PAGE_COUNT"; }; then
           CI_FETCH_OK=1
         else
           reset_ci_state
