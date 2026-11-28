@@ -31,7 +31,7 @@ const navItems: Array<{ href: string; label: string; icon: React.ElementType; de
   { href: "/app/settings/developers", label: "Developers", icon: Code2, description: "API & extensions" },
   { href: "/app/settings/ai-control", label: "AI Control", icon: Brain, description: "AI governance" },
   { href: "/app/settings/autonomy", label: "Autonomy", icon: Bot, description: "KEY autonomy & kill switch" },
-  { href: "/app/settings/ai", label: "L4 AI", icon: Zap, description: "Capacity & authority", module: "operations" },
+  { href: "/app/settings/ai", label: "KEY AI", icon: Zap, description: "Team hours, skills & authority", module: "operations" },
   { href: "/app/settings/privacy", label: "Privacy", icon: Shield, description: "GDPR & forget" },
   { href: "/app/settings/compliance", label: "Compliance", icon: FileCheck, description: "Consent & records" },
   { href: "/app/settings/security", label: "Security", icon: ShieldCheck, description: "Audit & checks" },
