@@ -3,10 +3,12 @@
  * kf:escape, which goes up one route level) does nothing when a layer took the Escape (it prevented the default) or a
  * layer is open (components/ui/overlay-stack). On /app/expenses/[id], Escape in the delete confirm cancelled it and
  * also went back to the expenses list.
+ * R8 F8: kf:escape with a layer open closes the topmost layer through the stack (a layer in flight holds), and goes
+ * up a level only with nothing open. R8 A7/F3: the delete and void confirms pass inFlight while their action runs.
  * Mounted on the real ExpenseDetailPage and the real shortcut hooks, as the app shell mounts them.
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
-import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, act, within, waitFor } from "@testing-library/react";
 
 const BUSINESS = "biz_r7_esc";
 const EXPENSE_ID = "exp_r7_esc";
@@ -127,17 +129,61 @@ describe("R7-4 in Chromium's order: the document's listeners, a microtask checkp
   });
 });
 
-describe("R7-4: kf:escape (also sent by the mobile back gesture) leaves the page alone while a layer is open", () => {
-  it("with the delete confirm open, kf:escape does not go up a level; with nothing open it does", async () => {
+describe("R7-4, R8 F8: kf:escape (also sent by the mobile back gesture) closes the topmost layer, and only then goes up a level", () => {
+  it("with the delete confirm open, kf:escape closes the confirm only (no navigation); with nothing open it goes up a level", async () => {
     render(<><Shell /><ExpenseDetailPage /></>);
     await screen.findByRole("heading", { name: "Office Depot" });
     fireEvent.click(screen.getByRole("button", { name: /Delete expense/ }));
     await screen.findByRole("dialog");
     act(() => { window.dispatchEvent(new CustomEvent("kf:escape")); });
     expect(nav.push, "the back gesture left the page under an open confirm").not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog"), "the back gesture did not close the confirm (the topmost layer)").toBeNull();
     await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
     act(() => { window.dispatchEvent(new CustomEvent("kf:escape")); });
     expect(nav.push).toHaveBeenCalledWith("/app/expenses");
   });
+});
+
+/** The delete (DELETE on the expense) and the void (POST .../bills/:id/void) are held until released. */
+function holdActions() {
+  const held: Array<() => void> = [];
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const { pathname } = new URL(url, "http://localhost");
+    const method = (init?.method ?? (typeof input === "object" && "method" in input ? input.method : "GET")).toUpperCase();
+    if (method === "DELETE" || pathname.endsWith("/void")) {
+      await new Promise<void>((r) => held.push(r));
+      return jsonResponse(400, { message: "Refused" });
+    }
+    if (pathname.endsWith(`/expenses/businesses/${BUSINESS}/expenses/${EXPENSE_ID}`)) return jsonResponse(200, EXPENSE);
+    if (pathname.endsWith("expense-categories") || pathname.endsWith("expense-budgets")) return jsonResponse(200, []);
+    return jsonResponse(200, {});
+  }));
+  return held;
+}
+
+describe("R8 A7/F3: the expense page's delete and void confirms hold while their action is in flight", () => {
+  for (const [opener, confirmLabel] of [[/Delete expense/, "Delete"], [/Void expense/, "Void expense"]] as const) {
+    it(`${confirmLabel}: in flight, Escape, the back gesture, Cancel and the backdrop leave the confirm open; it closes once the action answers`, async () => {
+      const held = holdActions();
+      render(<><Shell /><ExpenseDetailPage /></>);
+      await screen.findByRole("heading", { name: "Office Depot" });
+      fireEvent.click(screen.getByRole("button", { name: opener }));
+      const dialog = await screen.findByRole("dialog");
+      fireEvent.click(within(dialog).getByRole("button", { name: confirmLabel }));
+      await waitFor(() => expect(held).toHaveLength(1));
+      escapeOn(document.activeElement ?? document.body);
+      expect(screen.queryByRole("dialog"), "Escape closed a confirm whose action is in flight").not.toBeNull();
+      act(() => { window.dispatchEvent(new CustomEvent("kf:escape")); });
+      expect(screen.queryByRole("dialog"), "the back gesture closed a confirm whose action is in flight").not.toBeNull();
+      expect(nav.push, "the back gesture left the page under a confirm in flight").not.toHaveBeenCalled();
+      const cancel = within(dialog).getByRole("button", { name: "Cancel" });
+      expect(cancel.hasAttribute("disabled"), "Cancel is live while the action is in flight").toBe(true);
+      fireEvent.click(cancel);
+      fireEvent.click(within(dialog).getByRole("button", { name: "Close dialog" }));
+      expect(screen.queryByRole("dialog"), "Cancel or the backdrop closed a confirm whose action is in flight").not.toBeNull();
+      await act(async () => { held.forEach((r) => r()); await new Promise((r) => setTimeout(r, 30)); });
+      expect(screen.queryByRole("dialog"), "the confirm stayed after its action answered").toBeNull();
+    });
+  }
 });
