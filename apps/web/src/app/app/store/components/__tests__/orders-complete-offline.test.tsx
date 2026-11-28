@@ -91,8 +91,18 @@ function serveOrders(orders: ApiOrder[]) {
 
 const completeOffline = () => screen.queryByRole("button", { name: /Complete offline/i });
 
+/**
+ * P327 (OCO-06 flake): a ceiling, not a delay; each wait ends as soon as it holds. OCO-06 renders the latest 100 orders
+ * twice (on load and when the search is cleared), plus a 300 ms debounced server search; under full-suite load the
+ * case took past vitest's 5 s default (reproduced: rows made ~5x slower, the case needs ~7 s, and every check in it
+ * holds). Its waits get this ceiling, and the case a timeout above them, so a step that does not happen fails on its
+ * own wait, with its own message.
+ */
+const WAIT = { timeout: 10_000 };
+const CASE_TIMEOUT_MS = 30_000;
+
 async function openOrder(orderNumber: string) {
-  fireEvent.click(await screen.findByText(orderNumber));
+  fireEvent.click(await screen.findByText(orderNumber, undefined, WAIT));
 }
 
 beforeEach(() => {
@@ -173,10 +183,12 @@ describe("store order list: Complete offline reaches orders outside the latest p
       return { data: { data: rows, total: search ? rows.length : 101, page: 1, pageSize: 100, totalPages: search ? 1 : 2 }, error: null };
     });
     render(<OrdersPanel />);
-    await screen.findByText("ORD-OCO-1");
+    await screen.findByText("ORD-OCO-1", undefined, WAIT);
     expect(screen.queryByText("ORD-OCO-OLD-500"), "not among the latest 100").toBeNull();
 
     fireEvent.change(screen.getByLabelText("Search orders"), { target: { value: "OLD-500" } });
+    // the debounced search reaches the server (its own wait, so a search never sent fails here, saying so)
+    await waitFor(() => expect(apiGet.mock.calls.some(([p]) => String(p).includes("search=OLD-500")), "the search went to the server").toBe(true), WAIT);
 
     // At 9f09d6c8: the search filters the 100 loaded orders in the browser, so the older order is never found.
     await openOrder("ORD-OCO-OLD-500");
@@ -186,14 +198,14 @@ describe("store order list: Complete offline reaches orders outside the latest p
 
     apiPost.mockResolvedValue({ data: { ...older, status: "CONFIRMED", paymentStatus: "PAID" }, error: null });
     fireEvent.click(completeOffline()!);
-    await waitFor(() => expect(apiPost).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(apiPost).toHaveBeenCalledTimes(1), WAIT);
     expect((apiPost.mock.calls[0] as [{ path: string }])[0].path).toBe(`/site/businesses/${BIZ}/orders/ord_oco_500/complete-offline`);
-    await waitFor(() => expect(completeOffline()).toBeNull());
+    await waitFor(() => expect(completeOffline()).toBeNull(), WAIT);
 
     fireEvent.keyDown(document, { key: "Escape" });
     fireEvent.change(screen.getByLabelText("Search orders"), { target: { value: "" } });
-    expect(await screen.findByText("ORD-OCO-1"), "the latest orders again").toBeInTheDocument();
-  });
+    expect(await screen.findByText("ORD-OCO-1", undefined, WAIT), "the latest orders again").toBeInTheDocument();
+  }, CASE_TIMEOUT_MS);
 });
 
 /** Renders the store's Operations mode over these marketplace-route orders and loads the snapshot. */
