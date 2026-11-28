@@ -1,7 +1,39 @@
-import { protectedProcedure, router } from '../trpc';
+import { protectedProcedure, router, type AppContext } from '../trpc';
 import { TRPCError, type AnyRouter } from '@trpc/server';
+import { resolveCrmAccessFromRecords, visibilityClause, type CrmVisibilityClause } from '@keyflow/db';
 import { z } from 'zod';
 import { assertBusinessAccess } from '../lib/access';
+
+async function resolveCrmVisibilityForCaller(
+  ctx: AppContext,
+  businessId: string,
+): Promise<CrmVisibilityClause | null> {
+  const actorUserId = ctx.user?.id;
+  if (typeof actorUserId !== 'string' || actorUserId.trim().length === 0) {
+    throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Unauthorized' });
+  }
+  const user = await ctx.db.user.findUnique({ where: { id: actorUserId } });
+  const membership =
+    user?.role === 'SUPER_ADMIN'
+      ? null
+      : await ctx.db.membership.findUnique({
+          where: { userId_businessId: { userId: actorUserId, businessId } },
+        });
+  const resolved = resolveCrmAccessFromRecords(user, membership);
+  if (!resolved.ok) {
+    throw new TRPCError({
+      code: 'FORBIDDEN',
+      message: resolved.reason === 'USER_NOT_FOUND' ? 'User not found' : 'Not a member of this business',
+    });
+  }
+  if (resolved.access.level === 'none') {
+    throw new TRPCError({
+      code: 'FORBIDDEN',
+      message: 'No CRM access',
+    });
+  }
+  return visibilityClause(resolved.access, actorUserId);
+}
 
 export const crmRouter: AnyRouter = router({
   health: protectedProcedure.query(({ ctx }) => ({
@@ -21,7 +53,9 @@ export const crmRouter: AnyRouter = router({
     )
     .query(async ({ input, ctx }) => {
       await assertBusinessAccess(ctx, input.businessId);
+      const visClause = await resolveCrmVisibilityForCaller(ctx, input.businessId);
       const where: any = { businessId: input.businessId, deletedAt: null };
+      if (visClause) where.AND = [visClause];
       if (input.status) where.status = input.status;
       if (input.search) {
         where.OR = [
@@ -69,16 +103,18 @@ export const crmRouter: AnyRouter = router({
     .input(z.object({ businessId: z.string(), contactId: z.string() }))
     .query(async ({ input, ctx }) => {
       await assertBusinessAccess(ctx, input.businessId);
-      // The contact is read first, by the predicate the REST detail route uses
-      // (contactWhereWithId: the id, the tenant, deletedAt null). An id naming
-      // no live contact of this business answers NOT_FOUND, as REST answers
-      // 404 'Contact not found', before any event, note or task is read (V1-26).
-      // Record visibility (V1-08's visibilityClause) is NOT applied here yet:
-      // packages/api cannot reach that rule without a shared helper outside
-      // this packet's write set (see crm.contact-detail.spec.ts).
-      const contact = await ctx.db.contact.findFirst({
-        where: { id: input.contactId, businessId: input.businessId, deletedAt: null },
-      });
+      // Apply the exact same CRM record-visibility rule as REST (V1-08 / P283)
+      // before reading the contact or any child rows (events, notes, tasks).
+      const visClause = await resolveCrmVisibilityForCaller(ctx, input.businessId);
+      const where: Record<string, unknown> = {
+        id: input.contactId,
+        businessId: input.businessId,
+        deletedAt: null,
+      };
+      if (visClause) {
+        where.AND = [visClause];
+      }
+      const contact = await ctx.db.contact.findFirst({ where });
       if (!contact) {
         throw new TRPCError({ code: 'NOT_FOUND', message: 'Contact not found' });
       }
