@@ -16,13 +16,14 @@ function makeService() {
         }),
         findFirst: vi.fn(async ({ where }: { where: any }) => {
           return (
-            stored.find(
-              (r) =>
-                r.businessId === where.businessId &&
-                r.sourceType === where.sourceType &&
-                r.sourceEntityId === where.sourceEntityId &&
-                r.eventType === where.eventType,
-            ) ?? null
+            stored.find((r) => {
+              if (where.businessId !== undefined && r.businessId !== where.businessId) return false;
+              if (where.id !== undefined && r.id !== where.id) return false;
+              if (where.sourceType !== undefined && r.sourceType !== where.sourceType) return false;
+              if (where.sourceEntityId !== undefined && r.sourceEntityId !== where.sourceEntityId) return false;
+              if (where.eventType !== undefined && r.eventType !== where.eventType) return false;
+              return true;
+            }) ?? null
           );
         }),
         findMany: vi.fn(async ({ where, take }: { where: any; take?: number }) => {
@@ -105,14 +106,21 @@ describe('GenomeMemoryService', () => {
     expect(results).toHaveLength(1);
   });
 
-  it('gets memory event only for correct business', async () => {
-    const { service } = makeService();
+  it('gets memory event only for correct business via tenant-scoped findFirst', async () => {
+    const { service, prisma } = makeService();
     const event = await service.createMemoryEvent(makeInput());
 
     const found = await service.getMemoryEvent('biz_1', event.id);
     expect(found.id).toBe(event.id);
+    expect(prisma.client.genomeMemoryEvent.findFirst).toHaveBeenCalledWith({
+      where: { id: event.id, businessId: 'biz_1' },
+    });
 
     await expect(service.getMemoryEvent('biz_other', event.id)).rejects.toThrow('not found');
+    expect(prisma.client.genomeMemoryEvent.findFirst).toHaveBeenCalledWith({
+      where: { id: event.id, businessId: 'biz_other' },
+    });
+    expect(prisma.client.genomeMemoryEvent.findUnique).not.toHaveBeenCalled();
   });
 
   it('summarizes success/failure/mixed/unknown counts', async () => {

@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import {
   CONTACT_RELATIONSHIP_HEALTH_VALUES,
   ContactRelationshipHealth,
@@ -11,6 +11,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { CrmTimelineService } from './crm-timeline.service';
 import { CrmStatsService } from './crm-stats.service';
 import { contactWhereBase, contactWhereWithId } from './crm.helpers';
+import { resolveCrmAccess, visibilityClause } from './crm-permissions.helper';
 
 const HEALTH_VALUES_SET: ReadonlySet<string> = new Set(CONTACT_RELATIONSHIP_HEALTH_VALUES);
 
@@ -250,12 +251,20 @@ export class CrmRelationshipHealthService {
   }
 
   /** Lightweight summary used by the dashboard ("AT_RISK" actionable list). */
-  async listAtRisk(businessId: string, opts: { limit?: number } = {}) {
-    const limit = Math.min(Math.max(opts.limit ?? 10, 1), 50);
+  async listAtRisk(businessId: string, opts: { limit?: number; actorId: string }) {
+    if (!opts?.actorId) {
+      throw new ForbiddenException('Actor identity required');
+    }
+    const access = await resolveCrmAccess(this.prisma, businessId, opts.actorId);
+    const visClause = visibilityClause(access, opts.actorId);
+    const rawLimit =
+      typeof opts.limit === 'number' && Number.isFinite(opts.limit) ? Math.trunc(opts.limit) : 10;
+    const limit = Math.min(Math.max(rawLimit, 1), 50);
     const contacts = await this.db.contact.findMany({
       where: {
         ...contactWhereBase(businessId),
         relationshipHealth: { in: ['AT_RISK', 'DORMANT'] as string[] },
+        ...(visClause ? { AND: [visClause] } : {}),
       },
       orderBy: [{ lastContactedAt: 'asc' }, { createdAt: 'asc' }],
       take: limit,

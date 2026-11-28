@@ -173,9 +173,25 @@ export class KeyCortexLearningService {
   // ═══════════════════════════════════════════════════════════
 
   async recordFeedback(input: RecordFeedbackInput): Promise<void> {
+    if (
+      typeof input?.businessId !== 'string' ||
+      !input.businessId.trim() ||
+      typeof input?.sessionId !== 'string' ||
+      !input.sessionId.trim()
+    ) {
+      return;
+    }
+    const normalizedUserId =
+      typeof input.userId === 'string' && input.userId.trim().length > 0
+        ? input.userId.trim()
+        : undefined;
     try {
       const existing = await (this.prisma.client as any).cognitionMemory.findFirst({
-        where: { sessionId: input.sessionId },
+        where: {
+          businessId: input.businessId,
+          sessionId: input.sessionId,
+          ...(normalizedUserId ? { userId: normalizedUserId } : {}),
+        },
         orderBy: { createdAt: 'desc' },
       });
 
@@ -192,8 +208,12 @@ export class KeyCortexLearningService {
       );
 
       if (existing) {
-        await (this.prisma.client as any).cognitionMemory.update({
-          where: { id: existing.id },
+        const updated = await (this.prisma.client as any).cognitionMemory.updateMany({
+          where: {
+            id: existing.id,
+            businessId: input.businessId,
+            ...(normalizedUserId ? { userId: normalizedUserId } : {}),
+          },
           data: {
             userResponse: input.userResponse,
             actualOutcome: input.actualOutcome ?? null,
@@ -206,11 +226,17 @@ export class KeyCortexLearningService {
             },
           },
         });
+        if (!updated || updated.count === 0) {
+          this.logger.warn(
+            `[recordFeedback] Scoped updateMany matched 0 rows for memory ${existing.id} in business ${input.businessId}; skipping outcome logs`,
+          );
+          return;
+        }
       } else {
         await (this.prisma.client as any).cognitionMemory.create({
           data: {
             businessId: input.businessId,
-            userId: input.userId ?? null,
+            userId: normalizedUserId ?? null,
             sessionId: input.sessionId,
             query: '',
             recommendation: '',
@@ -224,7 +250,7 @@ export class KeyCortexLearningService {
         });
       }
 
-      await this.persistOutcomeLogs(input, lessons, confidenceDelta);
+      await this.persistOutcomeLogs({ ...input, userId: normalizedUserId }, lessons, confidenceDelta);
 
       this.logger.debug(
         `[recordFeedback] Recorded ${input.userResponse} feedback for session ${input.sessionId}`,
