@@ -206,7 +206,6 @@ export const RECEIPT_UNAVAILABLE_NOTE = "This receipt can't be shown here";
 
 export const RECEIPT_STORED_NOTE = "Receipt stored — viewing isn't available yet";
 
-
 /** A plain calendar date, as a date input holds one (P267 R3-1). */
 const PLAIN_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /**
@@ -220,19 +219,33 @@ function isCalendarDate(d: string): boolean {
 }
 
 /**
- * P267 R7: the one strict reading of a date value (a prefill's date, a receipt's issueDate). Accepted, as the whole
- * value: YYYY-MM-DD, optionally followed by Thh:mm, :ss and .sss (1-3 digits), and optionally a zone, Z or +-hh:mm.
- * The date part must be a calendar day (isCalendarDate); the time must lie in 00:00-23:59:59.999 (so T24:00 is not
- * read as the next day); a zone's offset must be at most 23:59. Anything else (another format, an impossible day or
- * time, trailing text) is null. `zoned` says whether the value names its zone (then it is an instant).
+ * P267 R7 / R8: the one strict reading of a date value (a prefill's date, a receipt's issueDate, a saved expense's
+ * date). The whole value must be, exactly (nothing before or after it, no surrounding whitespace):
+ *   YYYY-MM-DD
+ *   optionally followed by a time: "T", "t" or a space, then hh:mm, optionally :ss, optionally . and 1-9 digits;
+ *   optionally followed (after a time) by a zone: "Z", "z", or +hh:mm / -hh:mm / +hhmm / -hhmm.
+ * The date part must be a calendar day (isCalendarDate). The time must lie in 00:00-23:59:59.999999999 (hh <= 23,
+ * mm <= 59, ss <= 59: T24:00 and second 60 are refused). A zone's offset must be at most 23:59 (hh <= 23, mm <= 59).
+ * Anything else is null.
+ * Returns the written date part (`day`); and, when the value names its zone, the instant it names (`instant`), worked
+ * out here from the parts (Date.UTC less the offset; fractions beyond milliseconds are dropped), so no engine's own
+ * date-string parsing is relied on.
  */
-const DATE_VALUE = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(Z|[+-](\d{2}):(\d{2}))?)?$/;
-export function readDateValue(value: string): { day: string; zoned: boolean } | null {
+const DATE_VALUE = /^(\d{4})-(\d{2})-(\d{2})(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(?:([Zz])|([+-])(\d{2}):?(\d{2}))?)?$/;
+export function readDateValue(value: string): { day: string; instant: Date | null } | null {
   const m = DATE_VALUE.exec(value);
-  if (!m || !isCalendarDate(m[1])) return null;
-  const [hh, mm, ss, zh, zm] = [m[2], m[3], m[4], m[6], m[7]].map((x) => (x === undefined ? 0 : Number(x)));
+  if (!m) return null;
+  const day = `${m[1]}-${m[2]}-${m[3]}`;
+  if (!isCalendarDate(day)) return null;
+  const n = (x: string | undefined) => (x === undefined ? 0 : Number(x));
+  const [hh, mm, ss, zh, zm] = [n(m[4]), n(m[5]), n(m[6]), n(m[10]), n(m[11])];
   if (hh > 23 || mm > 59 || ss > 59 || zh > 23 || zm > 59) return null;
-  return { day: m[1], zoned: m[5] !== undefined };
+  const zoned = m[8] !== undefined || m[9] !== undefined;
+  if (!zoned) return { day, instant: null };
+  const ms = m[7] === undefined ? 0 : Number(m[7].padEnd(3, "0").slice(0, 3));
+  const offsetMinutes = m[9] === undefined ? 0 : (m[9] === "-" ? -1 : 1) * (zh * 60 + zm);
+  const utc = Date.UTC(n(m[1]), n(m[2]) - 1, n(m[3]), hh, mm, ss, ms) - offsetMinutes * 60_000;
+  return { day, instant: new Date(utc) };
 }
 
 const ACCENT = "rgb(244,63,94)"; // rose-500
@@ -289,7 +302,10 @@ export function ExpenseFormSideSheet({
       return {
         description: editingExpense.description,
         amount: String(editingExpense.amount),
-        date: editingExpense.date ? editingExpense.date.split("T")[0] : "",
+        // P267 R8 (item 9): a saved date read the same strict way, as a document date (its written date part); one that
+        // does not read is kept as stored (shown as no date, so Save asks for one), never cut to a plausible day and
+        // never replaced by today.
+        date: editingExpense.date ? (readDateValue(editingExpense.date)?.day ?? editingExpense.date) : "",
         vendor: editingExpense.vendor || "",
         categoryId: editingExpense.categoryId || "",
         notes: editingExpense.notes || "",
@@ -315,13 +331,12 @@ export function ExpenseFormSideSheet({
     const prefillDay = (value: string): string => {
       const read = readDateValue(value);
       if (!read) return todayInBusinessZone(new Date(), businessId);
-      return read.zoned ? dayInZone(new Date(value), businessTimeZone(businessId)) : read.day;
+      return read.instant ? dayInZone(read.instant, businessTimeZone(businessId)) : read.day;
     };
     return {
       description: prefill?.description ?? "",
       amount: typeof prefill?.amount === "number" ? String(prefill.amount) : "",
-      date:
-        prefillDay(String(dateValue)),
+      date: prefillDay(String(dateValue)),
       vendor: prefill?.vendor ?? "",
       categoryId: "",
       notes: "",
@@ -609,7 +624,8 @@ export function ExpenseFormSideSheet({
           vendor: inv.contactName || prev.vendor,
           // P267 R3-1: only a plain date is taken; "12/03/2026" would leave the date input looking empty while held.
           // P267 R7-4: a receipt's issueDate is a document date: its written date part when the whole value reads
-          // strictly (readDateValue), otherwise the form's date is kept.
+          // strictly (readDateValue), otherwise the form's date is kept. R8-3: deliberately unlike a prefill, whose zoned
+          // value is an instant (the business's day of it): a receipt's date is the day printed on it.
           date: (typeof inv.issueDate === "string" && readDateValue(inv.issueDate)?.day) || prev.date,
         }));
         toast.success(`Receipt extracted (${Math.round((data.confidence || 0) * 100)}% confidence)`);
