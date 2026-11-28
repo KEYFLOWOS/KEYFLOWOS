@@ -100,7 +100,7 @@ function isBlank(line) {
 }
 
 /** Consume a `>`/`|` block scalar starting after the marker line at `start`. */
-function readBlockScalar(lines, start, parentIndent, style) {
+function readBlockScalar(lines, start, parentIndent, style, chomp = '') {
   const collected = [];
   let i = start;
   let bodyIndent = null;
@@ -117,9 +117,21 @@ function readBlockScalar(lines, start, parentIndent, style) {
     collected.push(line.slice(bodyIndent));
     i += 1;
   }
-  while (collected.length && collected[collected.length - 1] === '') collected.pop();
 
-  if (style === '|') return [collected.join('\n'), i];
+  let trailingBlanks = 0;
+  while (collected.length && collected[collected.length - 1] === '') {
+    collected.pop();
+    trailingBlanks += 1;
+  }
+
+  const suffix =
+    chomp === '+'
+      ? collected.length === 0
+        ? '\n'.repeat(trailingBlanks)
+        : '\n'.repeat(1 + trailingBlanks)
+      : '';
+
+  if (style === '|') return [collected.join('\n') + suffix, i];
 
   // Folded: blank lines become newlines, consecutive non-blank lines join with a space.
   const parts = [];
@@ -134,7 +146,7 @@ function readBlockScalar(lines, start, parentIndent, style) {
     }
   }
   if (buffer.length) parts.push(buffer.join(' '));
-  return [parts.join('\n').replace(/\n{2,}/g, '\n'), i];
+  return [parts.join('\n').replace(/\n{2,}/g, '\n') + suffix, i];
 }
 
 /**
@@ -201,15 +213,16 @@ function parseSequence(lines, start, indent) {
     }
 
     // "- >" / "- |" open a block scalar as the sequence item itself.
+    const seqHeader = stripComment(rest).trim();
     if (
-      rest === '>' ||
-      rest === '|' ||
-      rest === '>-' ||
-      rest === '|-' ||
-      rest === '>+' ||
-      rest === '|+'
+      seqHeader === '>' ||
+      seqHeader === '|' ||
+      seqHeader === '>-' ||
+      seqHeader === '|-' ||
+      seqHeader === '>+' ||
+      seqHeader === '|+'
     ) {
-      const [value, next] = readBlockScalar(lines, i, indent, rest[0]);
+      const [value, next] = readBlockScalar(lines, i, indent, seqHeader[0], seqHeader[1] ?? '');
       out.push(value);
       i = next;
       continue;
@@ -277,7 +290,7 @@ function parseMapping(lines, start, indent) {
       valueText === '>+' ||
       valueText === '|+'
     ) {
-      const [value, next] = readBlockScalar(lines, i, ind, valueText[0]);
+      const [value, next] = readBlockScalar(lines, i, ind, valueText[0], valueText[1] ?? '');
       setOwn(out, kv.key, value);
       i = next;
       continue;

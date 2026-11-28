@@ -23,6 +23,8 @@ const SELF_SPEC_REL = 'scripts/ci/workspace-tests-in-ci.spec.mjs';
 const TEST_FILE_RE = /\.(spec|test)\.[cm]?[jt]sx?$/;
 const EXCLUDED_SEGMENTS_RE = /(?:^|\/)(?:dist|node_modules|\.next|coverage)\//;
 const ENV_ASSIGNMENT_RE = /^[A-Za-z_][A-Za-z0-9_]*=/;
+const SAFE_MATRIX_EXPR_RE = /^\$\{\{\s*matrix\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}$/;
+const SAFE_MATRIX_SCALAR_RE = /^[A-Za-z0-9._-]+$/;
 
 const FORBIDDEN_SHELL_KEYWORDS = new Set([
   'if',
@@ -54,7 +56,12 @@ const FORBIDDEN_META_COMMANDS = new Set([
   '.',
   'trap',
   'shopt',
+  'export',
+  'declare',
+  'typeset',
 ]);
+
+const INFORMATIONAL_FLAGS = new Set(['--help', '-h', '--version', '-v']);
 
 const FORBIDDEN_RUNNER_FLAGS = new Set([
   '--list',
@@ -63,6 +70,18 @@ const FORBIDDEN_RUNNER_FLAGS = new Set([
   '--dry-run',
   '--show-config',
   '--showConfig',
+  '--passWithNoTests',
+  '--pass-with-no-tests',
+  '--clearCache',
+  '--clear-cache',
+  '--init',
+  '--changed',
+  '--onlyChanged',
+  '-o',
+  '--testNamePattern',
+  '-t',
+  '--grep',
+  '-g',
 ]);
 
 function hasOwn(obj, key) {
@@ -89,7 +108,7 @@ function escapeRegex(s) {
  */
 export function workspacePatternToRegex(rawPattern) {
   const pat = normalizeRelDir(rawPattern);
-  if (!pat || pat.startsWith('..') || /[?{}[\]]/.test(pat)) {
+  if (!pat || pat.startsWith('/') || pat.startsWith('..') || /[?{}[\]]/.test(pat)) {
     throw new Error(`Unsupported pnpm-workspace.yaml pattern: ${JSON.stringify(rawPattern)}`);
   }
 
@@ -133,7 +152,8 @@ export function workspacePatternToRegex(rawPattern) {
 /**
  * Parse `pnpm-workspace.yaml` and discover all tracked workspace packages
  * matching its `packages:` list, evaluating includes and `!` negations in
- * declared order.
+ * declared order. Nested workspace files belong only to their deepest
+ * containing workspace.
  */
 export function discoverWorkspaces(rootDir, workspaceYamlText = null) {
   const rawYaml =
@@ -175,13 +195,23 @@ export function discoverWorkspaces(rootDir, workspaceYamlText = null) {
     if (included) pkgDirs.add(dir);
   }
 
+  const sortedDirs = [...pkgDirs].sort();
   const workspaces = [];
-  for (const relDir of [...pkgDirs].sort()) {
+  for (const relDir of sortedDirs) {
     const pkgAbs = path.join(rootDir, relDir, 'package.json');
     const pkg = JSON.parse(fs.readFileSync(pkgAbs, 'utf8'));
     const prefix = `${relDir}/`;
+    const childPrefixes = sortedDirs
+      .filter((other) => other !== relDir && other.startsWith(prefix))
+      .map((other) => `${other}/`);
     const testFiles = trackedFiles
-      .filter((f) => f.startsWith(prefix) && TEST_FILE_RE.test(f) && !EXCLUDED_SEGMENTS_RE.test(f))
+      .filter(
+        (f) =>
+          f.startsWith(prefix) &&
+          !childPrefixes.some((cp) => f.startsWith(cp)) &&
+          TEST_FILE_RE.test(f) &&
+          !EXCLUDED_SEGMENTS_RE.test(f),
+      )
       .sort();
     workspaces.push({
       dir: relDir,
@@ -246,35 +276,64 @@ function resolveDefaultsRun(defaultsObj) {
 }
 
 /**
+ * Validate that every referenced `matrix.<key>` is backed by a non-empty array
+ * of safe scalar values on `job.strategy.matrix`.
+ */
+function hasValidMatrixKeys(job, matrixKeys) {
+  if (matrixKeys.size === 0) return true;
+  const matrix = job?.strategy?.matrix;
+  if (!matrix || typeof matrix !== 'object') return false;
+  for (const key of matrixKeys) {
+    if (!hasOwn(matrix, key)) return false;
+    const values = matrix[key];
+    if (!Array.isArray(values) || values.length === 0) return false;
+    for (const v of values) {
+      if ((typeof v !== 'string' && typeof v !== 'number') || !SAFE_MATRIX_SCALAR_RE.test(String(v))) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+/**
  * Flat, fail-closed, quote-aware linear shell lexer.
  *
- * Returns an array of `{ tokens: string[], sepAfter: 'newline' | ';' | '&&' | 'eof' }`
- * or `null` if the script contains any unclosed/multi-line quote, heredoc (`<<`),
+ * Returns `{ commands, matrixKeys }` where each command is
+ * `{ tokens: string[], sepAfter: 'newline' | ';' | '&&' | 'eof' }`, or `null`
+ * if the script contains any unclosed/multi-line quote, ANSI-C/locale quoting
+ * (`$'...'`, `$"..."`), arbitrary GitHub Actions `${{ ... }}` expression
+ * (outside strictly allowlisted embedded `${{ matrix.<key> }}`), heredoc (`<<`),
  * pipe (`|`), short-circuit OR (`||`), backgrounding (`&`), subshell/command
- * substitution (`(`, `)`, `` ` ``), brace grouping (`{`, `}` outside `${{ ... }}`),
- * case terminator (`;;`), trailing/empty `&&`, or forbidden shell constructs
- * (`if/then/...`, `set +...`, `shopt`, `builtin`, `eval`, `source`, `trap`).
+ * substitution (`(`, `)`, `` ` ``), brace grouping (`{`, `}`), case terminator
+ * (`;;`), trailing/empty `&&`, or forbidden shell constructs (`if/then/...`,
+ * `set +...`, `set -a`, `shopt`, `export`, `declare`, `builtin`, `eval`, etc.).
  */
-function parseLinearShellScript(script) {
+function parseLinearShellScript(script, { allowMatrixExprs = false } = {}) {
   if (typeof script !== 'string' || !script.trim()) return null;
 
   const commands = [];
+  const matrixKeys = new Set();
   let tokens = [];
   let cur = '';
   let inToken = false;
+  let curIsOnlyMatrixExpr = false;
   let quote = null;
   let expectingAfterAnd = false;
 
   const flushToken = () => {
     if (inToken) {
+      if (curIsOnlyMatrixExpr) return false; // reject standalone `${{ matrix.* }}` tokens
       tokens.push(cur);
       cur = '';
       inToken = false;
+      curIsOnlyMatrixExpr = false;
     }
+    return true;
   };
 
   const flushCommand = (sepAfter) => {
-    flushToken();
+    if (!flushToken()) return null;
     if (tokens.length > 0) {
       commands.push({ tokens, sepAfter });
       tokens = [];
@@ -290,10 +349,12 @@ function parseLinearShellScript(script) {
 
     if (quote === "'") {
       if (ch === '\n' || ch === '\r') return null; // reject multi-line quotes
+      if (ch === '$' && script[i + 1] === '{' && script[i + 2] === '{') return null; // reject GHA expr inside quotes
       if (ch === "'") {
         quote = null;
       } else {
         cur += ch;
+        curIsOnlyMatrixExpr = false;
       }
       i += 1;
       continue;
@@ -301,11 +362,13 @@ function parseLinearShellScript(script) {
 
     if (quote === '"') {
       if (ch === '\n' || ch === '\r') return null; // reject multi-line quotes
+      if (ch === '$' && script[i + 1] === '{' && script[i + 2] === '{') return null; // reject GHA expr inside quotes
       if (ch === '\\') {
         if (i + 1 >= script.length) return null;
         const next = script[i + 1];
         if (next === '\n' || next === '\r') return null; // reject multi-line quoted continuation
         cur += next;
+        curIsOnlyMatrixExpr = false;
         i += 2;
         continue;
       }
@@ -316,12 +379,18 @@ function parseLinearShellScript(script) {
         quote = null;
       } else {
         cur += ch;
+        curIsOnlyMatrixExpr = false;
       }
       i += 1;
       continue;
     }
 
     // Outside quotes:
+    // Reject ANSI-C quoting ($'...') and locale quoting ($"...") which alter quote termination rules in bash.
+    if (ch === '$' && (script[i + 1] === "'" || script[i + 1] === '"')) {
+      return null;
+    }
+
     // Line continuation: backslash followed by LF or CRLF.
     if (ch === '\\') {
       if (script[i + 1] === '\n') {
@@ -335,37 +404,46 @@ function parseLinearShellScript(script) {
       if (i + 1 >= script.length) return null;
       cur += script[i + 1];
       inToken = true;
+      curIsOnlyMatrixExpr = false;
       i += 2;
       continue;
     }
 
-    // GitHub Actions expression `${{ ... }}`: treat atomically inside current token.
+    // GitHub Actions expression `${{ ... }}`: fail closed unless strictly an embedded `${{ matrix.<key> }}`.
     if (ch === '$' && script[i + 1] === '{' && script[i + 2] === '{') {
+      if (!allowMatrixExprs) return null;
       const closeIdx = script.indexOf('}}', i + 3);
       if (closeIdx === -1) return null;
       const expr = script.slice(i, closeIdx + 2);
-      if (expr.includes('\n') || expr.includes('\r')) return null;
+      const match = SAFE_MATRIX_EXPR_RE.exec(expr);
+      if (!match) return null;
+      matrixKeys.add(match[1]);
+      curIsOnlyMatrixExpr = !inToken;
       cur += expr;
       inToken = true;
       i = closeIdx + 2;
       continue;
     }
 
-    // Inline `#` comment when at the start of a token.
+    // Inline `#` comment when at the start of a token; reject `${{` even inside comments
+    // because GitHub Actions expands expressions before bash sees comments.
     if (ch === '#' && !inToken) {
-      while (i < script.length && script[i] !== '\n') i += 1;
+      const nl = script.indexOf('\n', i);
+      const commentSlice = nl === -1 ? script.slice(i) : script.slice(i, nl);
+      if (commentSlice.includes('${{')) return null;
+      i = nl === -1 ? script.length : nl;
       continue;
     }
 
     if (ch === '\r' || ch === '\n') {
       if (expectingAfterAnd && tokens.length === 0 && !inToken) return null;
-      flushCommand('newline');
+      if (flushCommand('newline') === null) return null;
       i += 1;
       continue;
     }
 
     if (ch === ' ' || ch === '\t') {
-      flushToken();
+      if (!flushToken()) return null;
       i += 1;
       continue;
     }
@@ -373,6 +451,7 @@ function parseLinearShellScript(script) {
     if (ch === "'" || ch === '"') {
       quote = ch;
       inToken = true;
+      curIsOnlyMatrixExpr = false;
       i += 1;
       continue;
     }
@@ -395,7 +474,8 @@ function parseLinearShellScript(script) {
 
     if (ch === '&') {
       if (script[i + 1] === '&') {
-        if (!flushCommand('&&')) return null; // leading or consecutive `&&`
+        const flushed = flushCommand('&&');
+        if (!flushed) return null; // leading, consecutive, or invalid `&&`
         i += 2;
         continue;
       }
@@ -405,23 +485,24 @@ function parseLinearShellScript(script) {
     if (ch === ';') {
       if (script[i + 1] === ';') return null; // case terminator
       if (expectingAfterAnd && tokens.length === 0 && !inToken) return null;
-      flushCommand(';');
+      if (flushCommand(';') === null) return null;
       i += 1;
       continue;
     }
 
     cur += ch;
     inToken = true;
+    curIsOnlyMatrixExpr = false;
     i += 1;
   }
 
   if (quote !== null) return null; // unclosed quote
-  flushCommand('eof');
+  if (flushCommand('eof') === null) return null;
   if (expectingAfterAnd) return null; // trailing `&&`
   if (commands.length === 0) return null;
 
   // Whole-script safety pre-scan: fail closed on any compound keyword,
-  // shell option weakening (`set +...`, `shopt`), or meta-builtin (`builtin`, `eval`, etc.).
+  // shell option weakening (`set +...`, `set -a`, `shopt`), or env/meta builtins.
   for (const cmd of commands) {
     if (FORBIDDEN_SHELL_KEYWORDS.has(cmd.tokens[0])) return null;
     let idx = 0;
@@ -431,12 +512,12 @@ function parseLinearShellScript(script) {
     if (FORBIDDEN_SHELL_KEYWORDS.has(word) || FORBIDDEN_META_COMMANDS.has(word)) return null;
     if (word === 'set') {
       for (const arg of cmd.tokens.slice(idx + 1)) {
-        if (arg.startsWith('+')) return null;
+        if (arg.startsWith('+') || /^-[a-zA-Z]*a/.test(arg) || arg === 'allexport') return null;
       }
     }
   }
 
-  return commands;
+  return { commands, matrixKeys };
 }
 
 function applyCd(currentDir, cdArgs) {
@@ -459,46 +540,61 @@ function applyCd(currentDir, cdArgs) {
   return normalizeRelDir(currentDir ? `${currentDir}/${target}` : target);
 }
 
+function resolveDirRelativeTo(baseDir, rawTarget) {
+  const target = String(rawTarget ?? '').trim();
+  if (!target || target.startsWith('~') || target.includes('$')) return null;
+  if (target.startsWith('/')) return path.posix.normalize(target);
+  if (baseDir === null) return null;
+  return normalizeRelDir(baseDir ? `${baseDir}/${target}` : target);
+}
+
 /**
  * Determine whether an unconditional flat linear shell script executes a real
  * test command for `ws`, given the step's effective `working-directory`.
  *
  * Fail-closed rules:
- * - Rejects the entire script on unclosed/multi-line quotes, compound control
- *   flow (`if`/`for`/`while`/`until`/`case`/`{}`/`()`), command substitution,
- *   pipes (`|`), failure suppression (`||`), backgrounding (`&`), heredocs
- *   (`<<`), trailing `&&`, `set +...` option disablement, `shopt`, or
- *   meta-builtins (`builtin`, `command`, `eval`, `source`, `.`, `trap`).
+ * - Rejects the entire script on unclosed/multi-line quotes, ANSI-C/locale
+ *   quoting (`$'...'`, `$"..."`), arbitrary `${{ ... }}` expressions (allowing
+ *   only embedded `${{ matrix.<key> }}` validated against `job.strategy.matrix`),
+ *   compound control flow (`if`/`for`/`while`/`until`/`case`/`{}`/`()`), command
+ *   substitution, pipes (`|`), failure suppression (`||`), backgrounding (`&`),
+ *   heredocs (`<<`), trailing `&&`, `set +...`/`set -a`, `shopt`, or env/meta
+ *   builtins (`export`, `declare`, `builtin`, `command`, `eval`, `source`, `trap`).
+ * - Requires the matched `pnpm` command NOT to sit on the LHS of `&&` (which
+ *   suppresses `bash -e` if a later line succeeds) and NOT to carry a
+ *   `NODE_OPTIONS=` inline env override.
  * - Stops scanning when an earlier command executes `exit`, `return`, `exec`,
  *   or standalone `false`; skips the remainder of an `&&` chain after `false &&`.
- * - Tracks `cd` (including after `VAR=val` prefixes) across lines, `;`, and
- *   `&&` chains; marks cwd unknown on bare `cd`, `cd -`, `pushd`, or `popd`.
- * - Requires `pnpm` to be the actual command word targeting `ws` (never falling
- *   back to `effectiveDir` when an explicit `--filter`/`--dir`/`-C` is passed)
- *   and invoking an existing `test`/`test:*` script or `pnpm exec vitest run` /
- *   `pnpm exec playwright test` / `pnpm exec jest` (never `--help`/`-h`/
- *   `--version`/`-v`/`--list`/`--listTests`/`playwright install`).
+ * - Validates initial `stepWorkingDir` and tracks `cd` (including after `VAR=val`
+ *   prefixes) across lines, `;`, and `&&` chains; marks cwd unknown on `~`, `$`,
+ *   bare `cd`, `cd -`, `pushd`, or `popd`.
+ * - Enforces pnpm `--filter` semantics (package name or explicit `./`/`../`/`{...}`
+ *   directory selector resolved relative to `baseDir`; never bare directory paths),
+ *   never falls back to `effectiveDir` when an explicit `--filter`/`--dir`/`-C`
+ *   is passed, and rejects informational/dry-run/filter runner flags (including
+ *   `=value` forms).
  */
-export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '') {
-  const commands = parseLinearShellScript(script);
-  if (!commands) return false;
+export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '', job = null) {
+  const parsed = parseLinearShellScript(script, { allowMatrixExprs: true });
+  if (!parsed) return false;
+  if (job !== null && !hasValidMatrixKeys(job, parsed.matrixKeys)) return false;
 
-  let currentDir =
-    typeof stepWorkingDir === 'string' && stepWorkingDir.trim()
-      ? stepWorkingDir.trim().startsWith('/')
-        ? path.posix.normalize(stepWorkingDir.trim())
-        : normalizeRelDir(stepWorkingDir.trim())
-      : '';
+  const trimmedWorkDir = typeof stepWorkingDir === 'string' ? stepWorkingDir.trim() : '';
+  let currentDir = trimmedWorkDir ? resolveDirRelativeTo('', trimmedWorkDir) : '';
   let chainDead = false;
 
-  for (const cmd of commands) {
+  for (const cmd of parsed.commands) {
     if (chainDead) {
       if (cmd.sepAfter !== '&&') chainDead = false;
       continue;
     }
 
     let idx = 0;
-    while (idx < cmd.tokens.length && ENV_ASSIGNMENT_RE.test(cmd.tokens[idx])) idx += 1;
+    const envPrefixes = [];
+    while (idx < cmd.tokens.length && ENV_ASSIGNMENT_RE.test(cmd.tokens[idx])) {
+      envPrefixes.push(cmd.tokens[idx]);
+      idx += 1;
+    }
     const word = cmd.tokens[idx];
 
     if (!word) {
@@ -532,7 +628,13 @@ export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '') {
     }
 
     if (word === 'pnpm') {
-      if (pnpmCommandTestsWorkspace(cmd.tokens.slice(idx + 1), ws, currentDir)) {
+      // A command on the LHS of `&&` suppresses `bash -e` if it fails and a subsequent line exits 0.
+      const hasNodeOptions = envPrefixes.some((p) => p.startsWith('NODE_OPTIONS='));
+      if (
+        cmd.sepAfter !== '&&' &&
+        !hasNodeOptions &&
+        pnpmCommandTestsWorkspace(cmd.tokens.slice(idx + 1), ws, currentDir)
+      ) {
         return true;
       }
     }
@@ -546,19 +648,18 @@ export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '') {
 /**
  * Inspect the arguments after `pnpm` to verify they target `ws` and invoke a
  * real test command (never `playwright install`, `--help`, `-h`, `--version`,
- * `-v`, `--list`, `--listTests`, negated filters, unknown pre-subcommand flags,
- * or a nonexistent script).
+ * `-v`, `--list`, `--listTests`, `--passWithNoTests`, `--clearCache`, `-t`,
+ * negated filters, unknown pre-subcommand flags, or a nonexistent script).
  */
 function pnpmCommandTestsWorkspace(args, ws, effectiveDir) {
   if (args.length === 0) return false;
 
-  // Reject informational flags anywhere in the invocation (before or after subcommand).
-  if (args.some((a) => a === '--help' || a === '-h' || a === '--version' || a === '-v')) {
+  // Reject informational flags anywhere in the invocation (including `=value` forms).
+  if (args.some((a) => INFORMATIONAL_FLAGS.has(a.split('=')[0]))) {
     return false;
   }
 
-  let hasFilter = false;
-  let filterMatches = false;
+  const filterValues = [];
   let hasNegatedFilter = false;
   let hasDir = false;
   let dirTarget = null;
@@ -568,25 +669,18 @@ function pnpmCommandTestsWorkspace(args, ws, effectiveDir) {
     const arg = args[i];
     if (arg === '--filter' || arg === '-F') {
       if (i + 1 >= args.length) return false;
-      const val = args[i + 1];
-      hasFilter = true;
-      if (val.trim().startsWith('!')) {
-        hasNegatedFilter = true;
-      } else if (matchesWorkspaceTarget(val, ws)) {
-        filterMatches = true;
-      }
+      const val = args[i + 1].trim();
+      if (!val) return false;
+      if (val.startsWith('!')) hasNegatedFilter = true;
+      else filterValues.push(val);
       i += 2;
       continue;
     }
     if (arg.startsWith('--filter=')) {
-      const val = arg.slice('--filter='.length);
+      const val = arg.slice('--filter='.length).trim();
       if (!val) return false;
-      hasFilter = true;
-      if (val.trim().startsWith('!')) {
-        hasNegatedFilter = true;
-      } else if (matchesWorkspaceTarget(val, ws)) {
-        filterMatches = true;
-      }
+      if (val.startsWith('!')) hasNegatedFilter = true;
+      else filterValues.push(val);
       i += 1;
       continue;
     }
@@ -618,6 +712,7 @@ function pnpmCommandTestsWorkspace(args, ws, effectiveDir) {
 
   if (hasNegatedFilter) return false;
 
+  const hasFilter = filterValues.length > 0;
   const hasExplicitTarget = hasFilter || hasDir;
   let targetMatches = false;
   if (hasExplicitTarget) {
@@ -625,7 +720,8 @@ function pnpmCommandTestsWorkspace(args, ws, effectiveDir) {
       const baseDir = hasDir ? dirTarget : effectiveDir;
       const inRepo =
         typeof baseDir === 'string' && !baseDir.startsWith('/') && !baseDir.startsWith('..');
-      targetMatches = filterMatches && inRepo;
+      targetMatches =
+        inRepo && filterValues.some((val) => matchesWorkspaceTarget(val, ws, baseDir));
     } else {
       targetMatches = dirTarget === ws.dir;
     }
@@ -638,7 +734,7 @@ function pnpmCommandTestsWorkspace(args, ws, effectiveDir) {
   const rest = args.slice(i);
   if (rest.length === 0) return false;
 
-  if (rest.some((a) => FORBIDDEN_RUNNER_FLAGS.has(a))) {
+  if (rest.some((a) => FORBIDDEN_RUNNER_FLAGS.has(a.split('=')[0]))) {
     return false;
   }
 
@@ -660,19 +756,26 @@ function pnpmCommandTestsWorkspace(args, ws, effectiveDir) {
   return Object.prototype.hasOwnProperty.call(ws.scripts, scriptName);
 }
 
-function resolveDirRelativeTo(baseDir, rawTarget) {
-  const target = rawTarget.trim();
-  if (!target || target.startsWith('~') || target.includes('$')) return null;
-  if (target.startsWith('/')) return path.posix.normalize(target);
-  if (baseDir === null) return null;
-  return normalizeRelDir(baseDir ? `${baseDir}/${target}` : target);
-}
-
-function matchesWorkspaceTarget(filterValue, ws) {
+/**
+ * Match a pnpm `--filter` selector against `ws`.
+ * pnpm matches bare strings by package name only; directory selectors MUST use
+ * `./...`, `../...`, or `{...}` syntax and resolve relative to `baseDir`.
+ */
+function matchesWorkspaceTarget(filterValue, ws, baseDir) {
   const clean = filterValue.trim();
   if (!clean) return false;
   if (ws.name && clean === ws.name) return true;
-  return normalizeRelDir(clean) === ws.dir;
+
+  let dirSelector = null;
+  if (clean.startsWith('./') || clean.startsWith('../')) {
+    dirSelector = clean;
+  } else if (clean.startsWith('{') && clean.endsWith('}') && clean.length > 2) {
+    dirSelector = clean.slice(1, -1).trim();
+  }
+  if (!dirSelector || /[*?[\]{}]|\.\.\./.test(dirSelector)) return false;
+
+  const resolved = resolveDirRelativeTo(baseDir, dirSelector);
+  return resolved === ws.dir;
 }
 
 /**
@@ -719,6 +822,7 @@ export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
 
       gatingSteps.push({
         jobId,
+        job,
         run: step.run,
         workingDir: rawWorkDir ?? '',
       });
@@ -734,7 +838,7 @@ export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
       );
       continue;
     }
-    const covered = gatingSteps.some((s) => runScriptTestsWorkspace(s.run, ws, s.workingDir));
+    const covered = gatingSteps.some((s) => runScriptTestsWorkspace(s.run, ws, s.workingDir, s.job));
     if (!covered) {
       problems.push(
         `${ws.dir} (${ws.name ?? 'unnamed'}) has ${ws.testFiles.length} tracked test file(s) (${ws.testFiles.slice(0, 3).join(', ')}) that run in NO unconditional gating job of ci-cd.yml (gating jobs: ${gatingIds.join(', ')})`,
@@ -745,77 +849,58 @@ export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
   return problems;
 }
 
+/**
+ * Strict single-command verifier for the self-pin step: must be a single
+ * unconditional `node --test <spec-paths...>` invocation with no env prefixes,
+ * no `${{ ... }}` expressions, and no extra flags (which could filter or skip tests).
+ */
 function runScriptRunsSelfSpec(script) {
-  const commands = parseLinearShellScript(script);
-  if (!commands) return false;
-
-  let currentDir = '';
-  let chainDead = false;
-
-  for (const cmd of commands) {
-    if (chainDead) {
-      if (cmd.sepAfter !== '&&') chainDead = false;
-      continue;
-    }
-
-    let idx = 0;
-    const envPrefixes = [];
-    while (idx < cmd.tokens.length && ENV_ASSIGNMENT_RE.test(cmd.tokens[idx])) {
-      envPrefixes.push(cmd.tokens[idx]);
-      idx += 1;
-    }
-    const word = cmd.tokens[idx];
-    if (!word) {
-      if (cmd.sepAfter !== '&&') chainDead = false;
-      continue;
-    }
-
-    if (word === 'exit' || word === 'return' || word === 'exec') return false;
-    if (word === 'false') {
-      if (cmd.sepAfter === '&&') {
-        chainDead = true;
-        continue;
-      }
-      return false;
-    }
-    if (word === 'cd') {
-      currentDir = applyCd(currentDir, cmd.tokens.slice(idx + 1));
-      if (cmd.sepAfter !== '&&') chainDead = false;
-      continue;
-    }
-    if (word === 'pushd' || word === 'popd') {
-      currentDir = null;
-      if (cmd.sepAfter !== '&&') chainDead = false;
-      continue;
-    }
-
-    if (word === 'node' && currentDir === '') {
-      // NODE_TEST_CONTEXT=child makes `node --test` skip every file and exit 0.
-      if (envPrefixes.some((p) => p.startsWith('NODE_TEST_CONTEXT='))) return false;
-      const args = cmd.tokens.slice(idx + 1);
-      if (
-        args.some((a) => a === '--help' || a === '-h' || a === '--version' || a === '-v')
-      ) {
-        return false;
-      }
-      const hasTestFlag = args.includes('--test');
-      const namesSelf = args.some((a) => normalizeRelDir(a) === SELF_SPEC_REL);
-      if (hasTestFlag && namesSelf) return true;
-    }
-
-    if (cmd.sepAfter !== '&&') chainDead = false;
-  }
-
-  return false;
+  const parsed = parseLinearShellScript(script, { allowMatrixExprs: false });
+  if (!parsed || parsed.commands.length !== 1) return false;
+  const cmd = parsed.commands[0];
+  if (cmd.sepAfter === '&&') return false;
+  const tokens = cmd.tokens;
+  if (tokens.length < 3) return false;
+  if (tokens[0] !== 'node' || tokens[1] !== '--test') return false;
+  const fileArgs = tokens.slice(2);
+  if (fileArgs.some((a) => !a || a.startsWith('-'))) return false;
+  return fileArgs.some((a) => normalizeRelDir(a) === SELF_SPEC_REL);
 }
 
-function runScriptRunsPnpmInstall(script) {
-  const commands = parseLinearShellScript(script);
-  if (!commands) return false;
-  for (const cmd of commands) {
+function stepInstallsPnpmDeps(step) {
+  if (!step || typeof step !== 'object') return false;
+  // Detect pnpm/action-setup with run_install enabled.
+  if (typeof step.uses === 'string' && /^pnpm\/action-setup(?:@|$)/.test(step.uses.trim())) {
+    const withObj = step.with;
+    if (withObj && typeof withObj === 'object') {
+      for (const k of Object.keys(withObj)) {
+        if (k.toLowerCase() === 'run_install' && withObj[k] !== false && withObj[k] !== null) {
+          return true;
+        }
+      }
+    }
+  }
+  if (typeof step.run !== 'string') return false;
+  const parsed = parseLinearShellScript(step.run, { allowMatrixExprs: false });
+  if (!parsed) {
+    // Fallback regex so a complex shell step running `pnpm install` / `pnpm i` before self-pin is still caught.
+    return /\bpnpm\b[^\n]*\b(?:install|i)\b/.test(step.run);
+  }
+  for (const cmd of parsed.commands) {
     let idx = 0;
     while (idx < cmd.tokens.length && ENV_ASSIGNMENT_RE.test(cmd.tokens[idx])) idx += 1;
-    if (cmd.tokens[idx] === 'pnpm' && cmd.tokens[idx + 1] === 'install') return true;
+    if (cmd.tokens[idx] !== 'pnpm') continue;
+    let j = idx + 1;
+    while (j < cmd.tokens.length && cmd.tokens[j].startsWith('-')) {
+      const f = cmd.tokens[j];
+      if ((f === '--dir' || f === '-C' || f === '--filter' || f === '-F') && j + 1 < cmd.tokens.length) {
+        j += 2;
+      } else {
+        j += 1;
+      }
+    }
+    const sub = cmd.tokens[j];
+    if (sub === 'install' || sub === 'i') return true;
   }
   return false;
 }
@@ -823,15 +908,16 @@ function runScriptRunsPnpmInstall(script) {
 /**
  * Verify that this census spec itself runs unconditionally in the gating
  * `lint-and-typecheck` job before `pnpm install`, with default shell, repo-root
- * working-directory, and no `env:` / `NODE_TEST_CONTEXT` override.
+ * working-directory, and no `env:` / `NODE_TEST_CONTEXT` / `NODE_OPTIONS` override.
  */
 export function assertSelfPinned(yamlText) {
   const doc = parseYaml(yamlText);
   const jobs = doc?.jobs;
   assert.ok(jobs && typeof jobs === 'object', 'workflow must define jobs:');
 
-  if (doc.env && typeof doc.env === 'object' && hasOwn(doc.env, 'NODE_TEST_CONTEXT')) {
-    throw new Error('workflow env must not set NODE_TEST_CONTEXT');
+  if (doc.env && typeof doc.env === 'object') {
+    assert.equal(hasOwn(doc.env, 'NODE_TEST_CONTEXT'), false, 'workflow env must not set NODE_TEST_CONTEXT');
+    assert.equal(hasOwn(doc.env, 'NODE_OPTIONS'), false, 'workflow env must not set NODE_OPTIONS');
   }
 
   const gatingIds = extractGatingJobIds(jobs);
@@ -866,18 +952,18 @@ export function assertSelfPinned(yamlText) {
     const effectiveShell = hasOwn(s, 'shell') ? s.shell : jobShell;
     if (!isAllowedShell(effectiveShell)) return false;
     const rawWorkDir = hasOwn(s, 'working-directory') ? s['working-directory'] : jobWorkDir;
-    if (rawWorkDir !== undefined && (typeof rawWorkDir !== 'string' || normalizeRelDir(rawWorkDir) !== '')) {
-      return false;
+    if (rawWorkDir !== undefined) {
+      if (typeof rawWorkDir !== 'string') return false;
+      const trimmed = rawWorkDir.trim();
+      if (trimmed !== '' && trimmed !== '.') return false;
     }
     return runScriptRunsSelfSpec(s.run);
   });
 
-  const installIdx = job.steps.findIndex(
-    (s) => s && typeof s === 'object' && typeof s.run === 'string' && runScriptRunsPnpmInstall(s.run),
-  );
+  const firstInstallIdx = job.steps.findIndex((s) => stepInstallsPnpmDeps(s));
 
   assert.ok(selfIdx >= 0, `lint-and-typecheck must unconditionally run node --test ${SELF_SPEC_REL}`);
-  assert.ok(installIdx > selfIdx, `${SELF_SPEC_REL} must run before pnpm install`);
+  assert.ok(firstInstallIdx > selfIdx, `${SELF_SPEC_REL} must run before any pnpm install step`);
 }
 
 describe('P285 FG-DB-PKG-TESTS: every workspace with test files runs in a gating CI job', () => {
@@ -901,13 +987,14 @@ describe('P285 FG-DB-PKG-TESTS: every workspace with test files runs in a gating
       verdictNeeds = '[lint-and-typecheck]',
       jobExtra = '',
       stepExtra = '',
+      preSteps = '',
       runLine = `node --test ${SELF_SPEC_REL}`,
       selfAfterInstall = false,
       workflowExtra = '',
     } = {}) => {
       const selfStep = `      - name: Self pin\n${stepExtra}        run: ${runLine}`;
       const installStep = `      - name: Install\n        run: pnpm install --frozen-lockfile`;
-      const orderedSteps = selfAfterInstall ? `${installStep}\n${selfStep}` : `${selfStep}\n${installStep}`;
+      const orderedSteps = selfAfterInstall ? `${installStep}\n${selfStep}` : `${preSteps}${selfStep}\n${installStep}`;
       return `${workflowExtra}jobs:\n  lint-and-typecheck:\n${jobExtra}    steps:\n${orderedSteps}\n  ci-verdict:\n    needs: ${verdictNeeds}\n    steps:\n      - run: exit 0\n`;
     };
 
@@ -920,12 +1007,29 @@ describe('P285 FG-DB-PKG-TESTS: every workspace with test files runs in a gating
       { label: 'job-level continue-on-error', yaml: makeSelfPinYaml({ jobExtra: '    continue-on-error: true\n' }) },
       { label: 'step-level env:', yaml: makeSelfPinYaml({ stepExtra: '        env:\n          NODE_TEST_CONTEXT: child\n' }) },
       { label: 'workflow NODE_TEST_CONTEXT', yaml: makeSelfPinYaml({ workflowExtra: 'env:\n  NODE_TEST_CONTEXT: child\n' }) },
+      { label: 'workflow NODE_OPTIONS', yaml: makeSelfPinYaml({ workflowExtra: 'env:\n  NODE_OPTIONS: --import=foo\n' }) },
       { label: 'step working-directory', yaml: makeSelfPinYaml({ stepExtra: '        working-directory: apps/web\n' }) },
+      { label: 'step working-directory $X/..', yaml: makeSelfPinYaml({ stepExtra: "        working-directory: '$X/..'\n" }) },
       { label: 'custom shell', yaml: makeSelfPinYaml({ stepExtra: '        shell: bash {0}\n' }) },
       { label: 'echo instead of node --test', yaml: makeSelfPinYaml({ runLine: `echo ${SELF_SPEC_REL}` }) },
       { label: 'or-true bypass', yaml: makeSelfPinYaml({ runLine: `node --test ${SELF_SPEC_REL} || true` }) },
+      { label: 'and-chain errexit suppression', yaml: makeSelfPinYaml({ runLine: `|\n          node --test ${SELF_SPEC_REL} && echo ok\n          echo done` }) },
       { label: 'inline NODE_TEST_CONTEXT prefix', yaml: makeSelfPinYaml({ runLine: `NODE_TEST_CONTEXT=child node --test ${SELF_SPEC_REL}` }) },
+      { label: 'export NODE_TEST_CONTEXT prior line', yaml: makeSelfPinYaml({ runLine: `|\n          export NODE_TEST_CONTEXT=child\n          node --test ${SELF_SPEC_REL}` }) },
+      { label: 'set -a prior line', yaml: makeSelfPinYaml({ runLine: `|\n          set -a\n          NODE_TEST_CONTEXT=child\n          node --test ${SELF_SPEC_REL}` }) },
+      { label: 'node --test --test-name-pattern filter', yaml: makeSelfPinYaml({ runLine: `node --test --test-name-pattern=NONE ${SELF_SPEC_REL}` }) },
+      { label: 'node --test --test-only filter', yaml: makeSelfPinYaml({ runLine: `node --test --test-only ${SELF_SPEC_REL}` }) },
+      { label: 'node positional ordering bypass', yaml: makeSelfPinYaml({ runLine: `node noop.mjs --test ${SELF_SPEC_REL}` }) },
+      { label: 'GHA expression injection', yaml: makeSelfPinYaml({ runLine: `node --test ${SELF_SPEC_REL} \${{ '|| true' }}` }) },
+      { label: 'ANSI-C quote smuggling', yaml: makeSelfPinYaml({ runLine: `echo $'foo\\' ; node --test ${SELF_SPEC_REL} # '` }) },
       { label: 'runs after pnpm install', yaml: makeSelfPinYaml({ selfAfterInstall: true }) },
+      { label: 'earlier pnpm i before self-pin', yaml: makeSelfPinYaml({ preSteps: '      - run: pnpm i\n' }) },
+      {
+        label: 'pnpm/action-setup run_install before self-pin',
+        yaml: makeSelfPinYaml({
+          preSteps: '      - uses: pnpm/action-setup@v3\n        with:\n          run_install: true\n',
+        }),
+      },
     ];
 
     for (const tc of badSelfPins) {
@@ -1023,7 +1127,7 @@ ${body}
       assert.equal(auditWorkspacesAgainstWorkflow([dbWs], condYaml).length, 1);
     }
 
-    // 4. First-key, expression, quoted ('true'/'false'), empty, and job-level `continue-on-error` -> FAIL
+    // 4. First-key, quoted ('true'/'false'), empty, expression, and job-level `continue-on-error` -> FAIL
     for (const coeYaml of [
       wrap(`
   test-web-api:
@@ -1037,8 +1141,28 @@ ${body}
       wrap(`
   test-web-api:
     steps:
-      - name: Quoted coe
+      - name: Quoted true coe
         continue-on-error: 'true'
+        run: pnpm --filter @keyflow/db test:unit
+  ci-verdict:
+    needs: [test-web-api]
+    steps:
+      - run: exit 0`),
+      wrap(`
+  test-web-api:
+    steps:
+      - name: Quoted false coe
+        continue-on-error: 'false'
+        run: pnpm --filter @keyflow/db test:unit
+  ci-verdict:
+    needs: [test-web-api]
+    steps:
+      - run: exit 0`),
+      wrap(`
+  test-web-api:
+    steps:
+      - name: Empty coe
+        continue-on-error:
         run: pnpm --filter @keyflow/db test:unit
   ci-verdict:
     needs: [test-web-api]
@@ -1067,15 +1191,23 @@ ${body}
       assert.equal(auditWorkspacesAgainstWorkflow([dbWs], coeYaml).length, 1);
     }
 
-    // 5. Shell, filter, and workflow-default bypasses -> FAIL
+    // 5. Shell, GHA-expression, filter, flag, and working-directory bypasses -> FAIL
     const badSteps = [
       `run: pnpm --filter @keyflow/db test:unit || true`,
       `run: true || pnpm --filter @keyflow/db test:unit`,
       `run: false && pnpm --filter @keyflow/db test:unit`,
+      `run: |\n          pnpm --filter @keyflow/db test:unit && echo ok\n          echo done`,
       `run: echo "pnpm --filter @keyflow/db test:unit"`,
+      `run: echo $'foo\\' ; pnpm --filter @keyflow/db test:unit # '`,
       `run: echo ok # pnpm --filter @keyflow/db test:unit`,
       `run: |\n          # pnpm --filter @keyflow/db test:unit\n          echo ok`,
+      `run: pnpm --filter @keyflow/db test:unit \${{ '|| true' }}`,
+      `run: |\n          \${{ 'exit 0' }}\n          pnpm --filter @keyflow/db test:unit`,
+      `run: "pnpm --filter @keyflow/db test:unit '\${{ \\"' || true #\\" }}'"`,
+      `run: NODE_OPTIONS="--import data:text/javascript,process.exit(0)" pnpm --filter @keyflow/db test:unit`,
       `run: pnpm --filter @keyflow/db test:nonexistent`,
+      `run: pnpm --filter packages/db test:unit`,
+      `run: cd apps/web && pnpm --filter ./packages/db test:unit`,
       `run: |\n          set +e\n          pnpm --filter @keyflow/db test:unit\n          exit 0`,
       `run: |\n          set +eu\n          pnpm --filter @keyflow/db test:unit`,
       `run: |\n          set -x +e\n          pnpm --filter @keyflow/db test:unit`,
@@ -1097,12 +1229,19 @@ ${body}
       `run: pnpm -v --filter @keyflow/db test:unit`,
       `run: pnpm --version --filter @keyflow/db test:unit`,
       `run: pnpm --filter @keyflow/db exec vitest run --list`,
+      `run: pnpm --filter @keyflow/db exec vitest run --list=true`,
+      `run: pnpm --filter @keyflow/db exec vitest run --passWithNoTests`,
+      `run: pnpm --filter @keyflow/db exec vitest run -t=nonexistent`,
       `run: pnpm --filter @keyflow/db exec jest --listTests`,
+      `run: pnpm --filter @keyflow/db exec jest --clearCache`,
       `run: pnpm -r --filter @keyflow/db test:unit`,
       `shell: bash {0}\n        run: pnpm --filter @keyflow/db test:unit`,
       `working-directory: /tmp\n        run: cd packages/db && pnpm test:unit`,
       `working-directory: /tmp\n        run: pnpm --dir packages/db test:unit`,
       `working-directory: /tmp\n        run: pnpm --filter @keyflow/db test:unit`,
+      `working-directory: '~'\n        run: pnpm --filter @keyflow/db test:unit`,
+      `working-directory: \${{ runner.temp }}\n        run: pnpm --filter @keyflow/db test:unit`,
+      `working-directory: '$TMPDIR'\n        run: cd ../packages/db && pnpm test:unit`,
     ];
     for (const stepYaml of badSteps) {
       const yaml = wrap(`
@@ -1161,6 +1300,7 @@ ${body}
     for (const pwCmd of [
       'cd apps/web && pnpm exec playwright install --with-deps chromium',
       'cd apps/web && pnpm exec playwright test --list',
+      'cd apps/web && pnpm exec playwright test --grep=nothing',
     ]) {
       assert.equal(
         auditWorkspacesAgainstWorkflow(
@@ -1225,20 +1365,21 @@ ${body}
       /invalid job id|non-empty needs/,
     );
 
-    // 9. Positive controls: working-directory, relative --dir, multiline needs,
-    //    block scalars (|- / |+ / >- / >+) with # comments, playwright test -> PASS
+    // 9. Positive controls: step working-directory, explicit `./` filter, relative --dir,
+    //    multiline needs, block scalars (|- / |+ / >- / >+) with # comments, and playwright test -> PASS
     assert.deepEqual(
       auditWorkspacesAgainstWorkflow(
         [dbWs, webWs],
         wrap(`
   test-web-api:
     steps:
-      - name: Run db via relative --dir and |+
-        run: |+
+      - name: Run db via working-directory and |-
+        working-directory: packages/db
+        run: |-
           # real comment inside block scalar
-          cd packages && pnpm --dir db test:unit
-      - name: Run web via playwright test and >+
-        run: >+
+          pnpm test:unit
+      - name: Run web via >- and playwright test
+        run: >-
           cd apps/web && pnpm exec playwright test
           e2e/smoke.spec.ts
   ci-verdict:
@@ -1249,8 +1390,28 @@ ${body}
       ),
       [],
     );
+    assert.deepEqual(
+      auditWorkspacesAgainstWorkflow(
+        [dbWs, webWs],
+        wrap(`
+  test-web-api:
+    steps:
+      - name: Run db via relative --dir and |+
+        run: |+
+          cd packages && pnpm --dir db test:unit
+      - name: Run web via explicit ./ filter and >+
+        run: >+
+          pnpm --filter ./apps/web test:unit
+  ci-verdict:
+    needs: [test-web-api]
+    steps:
+      - run: exit 0`),
+      ),
+      [],
+    );
 
-    // 10. Workspace glob patterns: libs/*, libs/**, **/pkg, a/**/b, ! negation, and missing pkg.name
+    // 10. Workspace glob patterns: libs/*, libs/**, **/pkg, a/**/b, leading `/` rejection,
+    //     sequential `!` negation/re-inclusion, nested workspace ownership, and missing pkg.name
     const libsStar = workspacePatternToRegex('libs/*');
     assert.equal(libsStar.test('libs/core'), true);
     assert.equal(libsStar.test('libs/core/nested'), false);
@@ -1274,11 +1435,10 @@ ${body}
     assert.equal(midDeep.test('a/x/y/b'), true);
     assert.equal(midDeep.test('a/x/b2'), false);
 
+    assert.throws(() => workspacePatternToRegex('/apps/*'), /Unsupported pnpm-workspace\.yaml pattern/);
     assert.throws(() => workspacePatternToRegex('libs/{a,b}'), /Unsupported pnpm-workspace\.yaml pattern/);
     assert.throws(() => workspacePatternToRegex('libs/**foo'), /Unsupported pnpm-workspace\.yaml pattern/);
 
-    // End-to-end discoverWorkspaces test in a real temp git repo for sequential
-    // `!` negation / re-inclusion, `**` globs, and unnamed packages.
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p285-ws-'));
     try {
       const writeFile = (rel, content) => {
@@ -1290,6 +1450,8 @@ ${body}
         'pnpm-workspace.yaml',
         "packages:\n  - 'libs/**'\n  - '!libs/excluded'\n  - '**/pkg'\n  - '!libs/reinclude'\n  - 'libs/reinclude'\n",
       );
+      // Nested workspaces: libs/a has NO tests of its own, libs/a/b has x.spec.ts.
+      writeFile('libs/a/package.json', JSON.stringify({ name: '@t/a', scripts: {} }));
       writeFile('libs/a/b/package.json', JSON.stringify({ name: '@t/ab', scripts: { test: 'vitest run' } }));
       writeFile('libs/a/b/x.spec.ts', 'export {};\n');
       writeFile('libs/excluded/package.json', JSON.stringify({ name: '@t/ex', scripts: { test: 'vitest run' } }));
@@ -1304,11 +1466,12 @@ ${body}
 
       const discovered = discoverWorkspaces(tmpDir);
       assert.deepEqual(
-        discovered.map((w) => ({ dir: w.dir, name: w.name })),
+        discovered.map((w) => ({ dir: w.dir, name: w.name, testFiles: w.testFiles })),
         [
-          { dir: 'deep/nested/pkg', name: '@t/pkg' },
-          { dir: 'libs/a/b', name: '@t/ab' },
-          { dir: 'libs/reinclude', name: null },
+          { dir: 'deep/nested/pkg', name: '@t/pkg', testFiles: ['deep/nested/pkg/y.test.ts'] },
+          { dir: 'libs/a', name: '@t/a', testFiles: [] },
+          { dir: 'libs/a/b', name: '@t/ab', testFiles: ['libs/a/b/x.spec.ts'] },
+          { dir: 'libs/reinclude', name: null, testFiles: ['libs/reinclude/x.spec.ts'] },
         ],
       );
     } finally {
