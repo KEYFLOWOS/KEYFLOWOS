@@ -1,4 +1,4 @@
-import { Controller, Get, Req, UseGuards } from '@nestjs/common';
+import { Controller, Get, Req, UnauthorizedException, UseGuards } from '@nestjs/common';
 import { Request } from 'express';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { CrossBusinessIntelligenceService } from './cross-business-intelligence.service';
@@ -17,7 +17,7 @@ export class AiIntelligenceController {
   @Get('cross-business')
   async getCrossBusinessIntelligence(@Req() req: AuthenticatedRequest) {
     const userId = req.user?.id;
-    if (!userId) throw new Error('User ID required');
+    if (!userId) throw new UnauthorizedException('Authentication required');
     return this.intelligence.aggregateForUser(userId);
   }
 }

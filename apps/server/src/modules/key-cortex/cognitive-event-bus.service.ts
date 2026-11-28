@@ -1,5 +1,11 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import {
+  fetchProjectedBatch,
+  filterOutSecretRows,
+  projectCognitiveEventRowsForReader,
+  type MemoryReaderContext,
+} from './memory-class-read-projection';
 
 export interface CognitiveEventInput {
   businessId: string;
@@ -43,17 +49,53 @@ export class CognitiveEventBusService {
 
   async list(
     businessId: string,
-    options: { sourceType?: string; eventType?: string; limit?: number } = {},
+    options: {
+      sourceType?: string;
+      eventType?: string;
+      limit?: number;
+      readerContext?: MemoryReaderContext;
+    } = {},
   ): Promise<Array<{ id: string; sourceType: string; eventType: string; payload: Record<string, unknown>; createdAt: Date }>> {
-    const rows = await this.prisma.client.cognitiveEvent.findMany({
-      where: {
-        businessId,
-        ...(options.sourceType ? { sourceType: options.sourceType } : {}),
-        ...(options.eventType ? { eventType: options.eventType } : {}),
-      },
-      orderBy: { createdAt: 'desc' },
-      take: options.limit ?? 100,
-    });
+    if (typeof businessId !== 'string' || !businessId.trim()) return [];
+    const rawLimit = options.limit ?? 100;
+    if (typeof rawLimit !== 'number' || !Number.isFinite(rawLimit)) return [];
+    const limit = Math.min(Math.floor(rawLimit), 500);
+    if (limit <= 0) return [];
+
+    const fetchPage = (skip: number, take: number) =>
+      this.prisma.client.cognitiveEvent.findMany({
+        where: {
+          businessId,
+          ...(options.sourceType ? { sourceType: options.sourceType } : {}),
+          ...(options.eventType ? { eventType: options.eventType } : {}),
+        },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        ...(skip > 0 ? { skip } : {}),
+        take,
+      });
+
+    const rows = options.readerContext
+      ? await fetchProjectedBatch({
+          targetCount: limit,
+          batchSize: Math.min(Math.max(limit * 2, 50), 250),
+          fetchPage,
+          projectPage: (page) =>
+            projectCognitiveEventRowsForReader(page, options.readerContext!, {
+              path: 'CognitiveEventBusService.list',
+              businessId,
+              logger: this.logger,
+            }),
+        })
+      : filterOutSecretRows(await fetchPage(0, limit), (r) => {
+          const payloadObj =
+            r.payload && typeof r.payload === 'object' && !Array.isArray(r.payload)
+              ? (r.payload as Record<string, unknown>)
+              : null;
+          return {
+            dataClass: payloadObj?.dataClass ?? null,
+            texts: [r.sourceType, r.eventType, JSON.stringify(r.payload ?? null)],
+          };
+        });
 
     return rows.map((r) => ({
       id: r.id,
