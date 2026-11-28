@@ -15,13 +15,24 @@ export class EventStreamController {
   ) {}
 
   @Sse('businesses/:businessId/events/stream')
-  async streamEvents(
+  streamEvents(
     @Param('businessId') businessId: string,
-    @Req() req?: { user?: { id?: string } },
-  ): Promise<Observable<StreamEnvelope>> {
-    const reader = req?.user?.id ?? null;
-    const sight = await readersModuleSight(this.prisma, businessId, reader, undefined, 'eventStream');
-    const { observable } = this.stream.subscribe(businessId, (envelope) => canReadStreamEvent(envelope, sight));
+    @Req() req?: { user?: { id?: unknown } },
+  ): Observable<StreamEnvelope> {
+    const reader =
+      typeof req?.user?.id === 'string' && req.user.id.trim().length > 0
+        ? req.user.id.trim()
+        : null;
+    const { observable } = this.stream.subscribe(businessId, async (envelope) => {
+      const sight = await readersModuleSight(
+        this.prisma,
+        businessId,
+        reader,
+        undefined,
+        'eventStream',
+      );
+      return canReadStreamEvent(envelope, sight);
+    });
     return observable;
   }
 }

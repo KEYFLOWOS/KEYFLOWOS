@@ -15,12 +15,23 @@ export class RealtimeController {
   ) {}
 
   @Sse('businesses/:businessId/events')
-  async events(
+  events(
     @Param('businessId') businessId: string,
-    @Req() req?: { user?: { id?: string } },
-  ): Promise<Observable<MessageEvent>> {
-    const reader = req?.user?.id ?? null;
-    const sight = await readersModuleSight(this.prisma, businessId, reader, undefined, 'realtimeStream');
-    return this.realtime.streamForBusiness(businessId, (event) => canReadRealtimeEvent(event, sight));
+    @Req() req?: { user?: { id?: unknown } },
+  ): Observable<MessageEvent> {
+    const reader =
+      typeof req?.user?.id === 'string' && req.user.id.trim().length > 0
+        ? req.user.id.trim()
+        : null;
+    return this.realtime.streamForBusiness(businessId, async (event) => {
+      const sight = await readersModuleSight(
+        this.prisma,
+        businessId,
+        reader,
+        undefined,
+        'realtimeStream',
+      );
+      return canReadRealtimeEvent(event, sight);
+    });
   }
 }

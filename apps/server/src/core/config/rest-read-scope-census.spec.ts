@@ -5,21 +5,22 @@
  * WHY: SWEEP-P0's write-side census (`rest-scope-census.spec.ts`) covers write verbs and
  * credential-binding starts only, yet two sweep bugs were reads: the webhook list answering
  * signing secrets (BUG-001) and the security audit GET run by STAFF (BUG-065). This spec
- * puts every membership-only `@Get(...)` route under the same AST reader and census discipline:
- * a new membership-only GET route must carry an enforced scope (`@RequireModuleScope` +
- * `ModuleScopeGuard`) or be explicitly accounted for in `REST-READ-SCOPE-CENSUS.md`.
+ * puts every membership-only `@Get(...)` and `@Sse(...)` route under the same AST reader and
+ * census discipline: a new membership-only GET/SSE route must carry an enforced scope
+ * (`@RequireModuleScope` + `ModuleScopeGuard`) or be explicitly accounted for in
+ * `REST-READ-SCOPE-CENSUS.md`.
  *
  * WHAT IS READ (TypeScript AST, every non-test `.ts` file under `apps/server/src`: `modules/`,
  * `core/` and the app root): each `@Controller` class, its class-level `@UseGuards`, and per
- * `@Get` handler the method-level `@UseGuards`, `@RequireModuleScope(module, level)` (level
- * defaults to `read`), the handler body, and 1-hop service bodies for secret-bearing reads.
+ * `@Get` / `@Sse` handler the method-level `@UseGuards`, `@RequireModuleScope(module, level)`
+ * (level defaults to `read`), the handler body, and 1-hop service bodies for secret-bearing reads.
  *
- * THE POPULATION: a route is a membership-only GET when its verb is `GET`, it runs a member guard
- * (`AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`), and it does not carry an ENFORCED scope
- * (`@RequireModuleScope` on the handler AND `ModuleScopeGuard` in its guard chain). Public routes
- * (no member guard) are pinned by `core/auth/public-surface.spec.ts` and are not this census.
+ * THE POPULATION: a route is a membership-only read when its verb is `GET` or `SSE`, it runs a
+ * member guard (`AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`), and it does not carry an
+ * ENFORCED scope (`@RequireModuleScope` on the handler AND `ModuleScopeGuard` in its guard chain).
+ * Public routes (no member guard) are pinned by `core/auth/public-surface.spec.ts` and are not this census.
  *
- * THE DOC: every census table row is `| \`Class.handler\` | GET | \`/path\` | disposition | reason |`.
+ * THE DOC: every census table row is `| \`Class.handler\` | GET|SSE | \`/path\` | disposition | reason |`.
  * Table parsing is FAIL-CLOSED: any non-header, non-separator pipe line outside the 2-column
  * Disposition summary table that fails the strict row grammar is recorded in `schemaProblems`
  * (failing RCEN-01 rather than being silently skipped).
@@ -39,22 +40,25 @@
  *   exempt-ruled      owner ruling keeps it open (cites `D-<n>`).
  *   open              membership-only today and recorded for a follow-up packet; reason MUST name
  *                     the canonical `<module>:<level>` scope it should require.
- *   secret-read       read touching credentials, tokens, or secrets (reviewed redaction, enforced
- *                     scope, or stop-the-line unprotected secret-read finding for immediate fix).
+ *   secret-read       read touching credentials, tokens, or secrets (reviewed redaction or enforced
+ *                     scope; unresolved `STOP-THE-LINE` entries are banned by RCEN-06).
  *
  * WHAT IS REQUIRED:
- *   RCEN-01  the doc exists and parses fail-closed; every row is unique, verb is GET, valid disposition,
+ *   RCEN-01  the doc exists and parses fail-closed; every row is unique, verb is GET or SSE, valid disposition,
  *            non-empty reason, zero malformed table rows.
- *   RCEN-02  every membership-only GET route has a row in the census doc.
- *   RCEN-03  every row names a real GET route with its exact path, and its disposition matches reality
+ *   RCEN-02  every membership-only GET/SSE route has a row in the census doc.
+ *   RCEN-03  every row names a real GET/SSE route with its exact path, and its disposition matches reality
  *            (enforced/checked `applied`, verified `exempt-check`/`exempt-guard`, canonical `module:level`
- *            on `open`, ruling on `exempt-ruled`, and every AST-detected secret-bearing GET marked `secret-read`).
+ *            on `open`, ruling on `exempt-ruled`, enforced `secret-read` leading scope accuracy, and
+ *            every AST-detected secret-bearing read marked `secret-read`).
  *   RCEN-03b expected V1 plan rows (TODAY-AGGREGATE, READY-TO-SEND, CLAIM-LOOP, NAV-B-LEGACY-SERVER) are pinned.
  *   RCEN-04  negative controls: synthetic secret-bearing GETs (direct literal, variable-assigned secret
  *            object with `authData`, variable-assigned raw `portalAccess.findMany` even with nested
- *            `include: { ...: { select } }`), malformed/duplicate/non-GET/unknown-disposition/empty-reason
- *            table rows, unregistered GET, stale/phantom row, `open` without scope, fake `applied`, and
- *            fake `exempt-guard` all FAIL the census validator.
+ *            `include: { ...: { select } }`), malformed/duplicate/non-GET/SSE/unknown-disposition/empty-reason
+ *            table rows, unregistered GET/SSE, stale/phantom row, `open` without scope, fake `applied`,
+ *            fake `exempt-guard`, and unresolved `STOP-THE-LINE` entries all FAIL the census validator.
+ *   RCEN-05  all member `@Sse` routes under `apps/server/src` are visible to the AST scanner and accounted for.
+ *   RCEN-06  zero unresolved `STOP-THE-LINE` secret-read findings remain anywhere in the census.
  */
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -511,7 +515,7 @@ function validateReadCensus(
   for (const row of rows) {
     const route = byKey.get(row.key);
     if (!route) {
-      realityProblems.push(`line ${row.line}: ${row.key} is not a real GET route`);
+      realityProblems.push(`line ${row.line}: ${row.key} is not a real GET/SSE route`);
       continue;
     }
     if (route.verb !== row.verb || route.path !== row.path) {
@@ -603,6 +607,10 @@ function validateReadCensus(
             `line ${row.line}: ${row.key} (secret-read) carries ${route.scope ? `${route.scope.module}:${route.scope.minLevel}` : 'no scope'}${isEnforced(route) ? '' : ' (not enforced)'}, not ${leadingScope[1]}:${leadingScope[2]}`,
           );
         }
+      } else if (isEnforced(route) && route.scope) {
+        realityProblems.push(
+          `line ${row.line}: ${row.key} (secret-read) enforces ${route.scope.module}:${route.scope.minLevel} in code and must record it as its leading scope`,
+        );
       }
       if (/(?<![a-z-])check:|service-check:/.test(row.reason)) {
         verifyChecks(row, route);
@@ -610,7 +618,7 @@ function validateReadCensus(
     }
   }
 
-  // Secret-read invariant: any membership-only GET whose AST reads/returns an unmasked secret/token
+  // Secret-read invariant: any membership-only GET/SSE whose AST reads/returns an unmasked secret/token
   // field or raw secret-bearing Prisma delegate MUST be classified as `secret-read`.
   for (const r of population) {
     if (r.secretSignals.length === 0) continue;
@@ -644,7 +652,7 @@ describe('REST read-side scope census (SWP-READ-SCOPE-CENSUS)', () => {
     return moduleSourceCache.get(dir)!;
   };
 
-  it('the AST reader sees the GET controllers (guards the guard)', () => {
+  it('the AST reader sees the GET and SSE controllers (guards the guard)', () => {
     expect(allGets.length).toBeGreaterThan(800);
     expect(population.length).toBeGreaterThan(400);
     // Enforced GETs are recognized and excluded from the membership-only population
@@ -659,6 +667,14 @@ describe('REST read-side scope census (SWP-READ-SCOPE-CENSUS)', () => {
     expect(byKey.get('TodayController.getToday')?.path).toBe('/business-command-center/businesses/:businessId/today');
     expect(byKey.get('ReadyToSendController.listDue')?.path).toBe('/commerce/businesses/:businessId/ready-to-send');
     expect(byKey.get('IdentityController.getLegacyModules')?.path).toBe('/identity/businesses/:businessId/legacy-modules');
+    // Live @Sse routes are visible (1 enforced + 5 membership-only)
+    expect(byKey.get('CrmController.conversationStream')?.verb).toBe('SSE');
+    expect(isEnforced(byKey.get('CrmController.conversationStream')!)).toBe(true);
+    expect(byKey.get('EventStreamController.streamEvents')?.verb).toBe('SSE');
+    expect(byKey.get('RealtimeController.events')?.verb).toBe('SSE');
+    expect(byKey.get('KeyCortexController.streamChat')?.verb).toBe('SSE');
+    expect(byKey.get('KeyCortexController.streamEvents')?.verb).toBe('SSE');
+    expect(byKey.get('KeyCortexController.consciousStream')?.verb).toBe('SSE');
   });
 
   it('[RCEN-01] docs/reconstruction/REST-READ-SCOPE-CENSUS.md exists and parses cleanly with fail-closed schema validation', () => {
@@ -669,14 +685,14 @@ describe('REST read-side scope census (SWP-READ-SCOPE-CENSUS)', () => {
     expect(schemaProblems).toEqual([]);
   });
 
-  it('[RCEN-02] every membership-only GET route has an exact row in REST-READ-SCOPE-CENSUS.md', () => {
+  it('[RCEN-02] every membership-only GET/SSE route has an exact row in REST-READ-SCOPE-CENSUS.md', () => {
     expect(existsSync(CENSUS), `missing census doc: ${CENSUS}`).toBe(true);
     const parsed = parseCensus(readFileSync(CENSUS, 'utf8'));
     const { missingRoutes } = validateReadCensus(allGets, parsed, moduleSourceOf);
     expect(missingRoutes).toEqual([]);
   });
 
-  it('[RCEN-03] every row names a real GET route and its disposition matches codebase reality (including secret-read invariant)', () => {
+  it('[RCEN-03] every row names a real GET/SSE route and its disposition matches codebase reality (including secret-read invariant)', () => {
     expect(existsSync(CENSUS), `missing census doc: ${CENSUS}`).toBe(true);
     const parsed = parseCensus(readFileSync(CENSUS, 'utf8'));
     const { realityProblems, secretReadProblems } = validateReadCensus(allGets, parsed, moduleSourceOf);
@@ -703,6 +719,29 @@ describe('REST read-side scope census (SWP-READ-SCOPE-CENSUS)', () => {
 
     const legacyModules = rows.get('IdentityController.getLegacyModules');
     expect(legacyModules?.disposition).toBe('exempt-own');
+  });
+
+  it('[RCEN-05] every member @Sse route is inventoried and accounted for (enforced or pinned in census)', () => {
+    expect(existsSync(CENSUS), `missing census doc: ${CENSUS}`).toBe(true);
+    const parsed = parseCensus(readFileSync(CENSUS, 'utf8'));
+    const rowByKey = new Map(parsed.rows.map((r) => [r.key, r]));
+    const memberSseRoutes = allGets.filter((r) => r.verb === 'SSE' && isMemberRoute(r));
+    expect(memberSseRoutes.length).toBeGreaterThanOrEqual(6);
+    for (const r of memberSseRoutes) {
+      if (isEnforced(r)) continue;
+      const row = rowByKey.get(r.key);
+      expect(row, `unregistered member @Sse route: ${r.key}`).toBeDefined();
+      expect(row?.verb).toBe('SSE');
+    }
+    expect(rowByKey.get('EventStreamController.streamEvents')?.disposition).toBe('applied');
+    expect(rowByKey.get('RealtimeController.events')?.disposition).toBe('applied');
+  });
+
+  it('[RCEN-06] zero unresolved STOP-THE-LINE secret-read findings remain anywhere in REST-READ-SCOPE-CENSUS.md', () => {
+    expect(existsSync(CENSUS), `missing census doc: ${CENSUS}`).toBe(true);
+    const parsed = parseCensus(readFileSync(CENSUS, 'utf8'));
+    const stopTheLine = parsed.rows.filter((r) => /\bSTOP-THE-LINE\b/i.test(r.reason));
+    expect(stopTheLine).toEqual([]);
   });
 
   it('[RCEN-04] negative controls: synthetic secret-bearing GETs, malformed/invalid schema rows, unregistered GET, stale row, and bogus dispositions all FAIL', () => {
@@ -852,7 +891,7 @@ export class SyntheticReadController {
     expect(badResult.missingRoutes.some((m) => m.includes('SyntheticReadController.streamLiveEvents'))).toBe(true);
 
     // Negative control 3: stale/phantom row AND `open` row without canonical module:level FAIL
-    expect(badResult.realityProblems.some((p) => p.includes('phantomRoute') && p.includes('not a real GET route'))).toBe(
+    expect(badResult.realityProblems.some((p) => p.includes('phantomRoute') && p.includes('not a real GET/SSE route'))).toBe(
       true,
     );
     expect(badResult.realityProblems.some((p) => p.includes('getOpenData') && p.includes('canonical module:level'))).toBe(

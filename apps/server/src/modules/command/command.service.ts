@@ -3,8 +3,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { TimelineService } from '../timeline/timeline.service';
 import { NotificationsService } from '../notifications/notifications.service';
-import { RealtimeService } from '../realtime/realtime.service';
-import { isCanonicalModule } from '../../core/authority/module-vocabulary';
+import { RealtimeService, resolveCommandSourceModules } from '../realtime/realtime.service';
 import { contactVisibilityFilter, resolveCrmAccess, type CrmAccess } from '../crm/crm-permissions.helper';
 import { CreateCommandItemDto } from './dto/create-command-item.dto';
 import { UpdateCommandItemDto } from './dto/update-command-item.dto';
@@ -42,6 +41,20 @@ function contactsNamedBy(item: ContactNamingItem): string[] {
     isContactType(item.owedToType) ? item.owedToId : null,
     isContactType(item.entityType) ? item.entityId : null,
   ].filter((id): id is string => typeof id === 'string' && id.length > 0);
+}
+
+function commandRequiredModules(
+  item: ContactNamingItem & {
+    sourceModule?: string | null;
+    sourceType?: string | null;
+    category?: string | null;
+  },
+) {
+  return resolveCommandSourceModules(item.sourceModule, {
+    sourceType: item.sourceType,
+    category: item.category,
+    namesContact: contactsNamedBy(item).length > 0,
+  });
 }
 
 /** The contacts row `ci` of command_items names, one per column, NULL where a column names none (contactsNamedBy). */
@@ -193,7 +206,7 @@ export class CommandService {
       businessId,
       type: 'command.created',
       payload: { id: item.id, title: shown, status: item.status, category: item.category },
-      requiredModule: item.sourceModule && isCanonicalModule(item.sourceModule) ? item.sourceModule : null,
+      requiredModules: commandRequiredModules(item),
     });
     // Notify for high-priority or approval-required commands
     if (item.requiresApproval || item.priority >= 80 || item.riskTier >= 3) {
@@ -434,7 +447,7 @@ export class CommandService {
       businessId,
       type: 'command.updated',
       payload: { id: updated.id, title: channelTitle(updated), status: updated.status },
-      requiredModule: updated.sourceModule && isCanonicalModule(updated.sourceModule) ? updated.sourceModule : null,
+      requiredModules: commandRequiredModules(updated),
     });
 
     return { ...updated, alreadyDischarged: false };
@@ -616,7 +629,7 @@ export class CommandService {
       businessId,
       type: 'command.completed',
       payload: { id: item.id, title: channelTitle(existing) },
-      requiredModule: existing.sourceModule && isCanonicalModule(existing.sourceModule) ? existing.sourceModule : null,
+      requiredModules: commandRequiredModules(existing),
     });
     return item;
   }
@@ -646,7 +659,7 @@ export class CommandService {
       businessId,
       type: 'command.assigned',
       payload: { id: item.id, title: channelTitle(existing, item), ownerType, ownerId },
-      requiredModule: existing.sourceModule && isCanonicalModule(existing.sourceModule) ? existing.sourceModule : null,
+      requiredModules: commandRequiredModules(existing),
     });
     return item;
   }
@@ -768,6 +781,7 @@ export class CommandService {
       businessId,
       type: 'command.bulk_completed',
       payload: { count, ids },
+      requiredModules: [...new Set(existing.flatMap((it) => commandRequiredModules(it)))],
     });
     return { count };
   }
@@ -805,6 +819,7 @@ export class CommandService {
       businessId,
       type: 'command.bulk_dismissed',
       payload: { count, ids },
+      requiredModules: [...new Set(existing.flatMap((it) => commandRequiredModules(it)))],
     });
     return { count };
   }
