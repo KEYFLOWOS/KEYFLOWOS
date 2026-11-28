@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useServedOverHttps } from "@/lib/use-served-over-https";
+import { HERO_WORDS } from "./hero-words";
+
 
 const MODULES = [
   { icon: Bot, title: "AI Command Center", desc: "Voice-powered AI assistant that manages your daily operations, creates tasks, and provides real-time business intelligence.", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400" },
@@ -74,7 +76,8 @@ const stagger = { visible: { transition: { staggerChildren: 0.08 } } };
 
 export default function Home() {
   const servedOverHttps = useServedOverHttps();
-  const typedWord = useTypingEffect(["autopilot", "confidence", "intelligence", "ease"], 80, 2200);
+  // P238 R4-1: the typed words are the list the homepage spec reads (hero-words.ts).
+  const typedWord = useTypingEffect(HERO_WORDS, 80, 2200);
 
   return (
     <div className="relative min-h-screen bg-[hsl(20_14%_4%)] text-[hsl(30_20%_98%)] overflow-hidden">
