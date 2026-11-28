@@ -184,9 +184,12 @@ describe('WebhooksController', () => {
   });
 
   afterAll(async () => {
-    await app.close();
-    vi.unstubAllEnvs();
-    vi.resetModules();
+    try {
+      await app?.close();
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
   });
 
   beforeEach(() => {

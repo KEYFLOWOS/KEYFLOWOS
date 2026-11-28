@@ -167,10 +167,23 @@ describe('CI runs every test that exists', () => {
           ts.isObjectLiteralExpression(node.initializer)
         ) {
           for (const prop of node.initializer.properties) {
+            if (ts.isSpreadAssignment(prop)) {
+              expect.fail(`${fileName} test config must not use spread assignment (fail-closed coverage gate)`);
+            }
+            if (
+              ts.isShorthandPropertyAssignment(prop) &&
+              (prop.name.text === 'include' || prop.name.text === 'exclude')
+            ) {
+              expect.fail(`${fileName} test.${prop.name.text} must be an inline static array literal`);
+            }
             if (!ts.isPropertyAssignment(prop)) continue;
             const key = propNameOf(prop.name);
-            if ((key === 'include' || key === 'exclude') && ts.isArrayLiteralExpression(prop.initializer)) {
-              const compiled = extractStrings(prop.initializer, key);
+            if (key === 'include' || key === 'exclude') {
+              expect(
+                ts.isArrayLiteralExpression(prop.initializer),
+                `${fileName} test.${key} must be a static array literal`,
+              ).toBe(true);
+              const compiled = extractStrings(prop.initializer as ts.ArrayLiteralExpression, key);
               if (key === 'include') include = compiled;
               else exclude = compiled;
             }
