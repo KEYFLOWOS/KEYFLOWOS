@@ -20,6 +20,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 /** Every PDF an export saves: its file name and its output. */
 const saved = vi.hoisted(() => [] as Array<{ name: string; text: string }>);
+/** R1-2: every text written outside a table (doc.text): what, on which page, at which y. */
+const written = vi.hoisted(() => [] as Array<{ text: string; page: number; y: number }>);
 vi.mock("jspdf", async (importOriginal) => {
   const actual = await importOriginal<typeof import("jspdf")>();
   const Real = actual.default;
@@ -29,6 +31,12 @@ vi.mock("jspdf", async (importOriginal) => {
       (this as unknown as { save: (name?: string) => unknown }).save = (name?: string) => {
         saved.push({ name: name ?? "", text: this.output() });
         return this;
+      };
+      const text = this.text.bind(this);
+      (this as unknown as { text: (...a: unknown[]) => unknown }).text = (...a: unknown[]) => {
+        const [what, , y] = a as [string | string[], number, number];
+        written.push({ text: Array.isArray(what) ? what.join(" ") : what, page: this.getCurrentPageInfo().pageNumber, y });
+        return (text as (...b: unknown[]) => unknown)(...a);
       };
     }
   }
@@ -57,7 +65,7 @@ vi.mock("jspdf-autotable", async (importOriginal) => {
 });
 const NOW = new Date("2026-11-28T12:00:00.000Z");
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(NOW); });
-afterEach(() => { vi.useRealTimers(); saved.length = 0; tables.length = 0; });
+afterEach(() => { vi.useRealTimers(); saved.length = 0; tables.length = 0; written.length = 0; });
 
 /** The one PDF saved, and that it was the only one. */
 const onlyPdf = () => {
@@ -164,6 +172,22 @@ const reportMetrics = (topClients: number) => ({
 });
 
 describe("P306 R1: exportReportPDF", () => {
+  it("the AI analysis starts below the last table (its y follows that table's end)", async () => {
+    // No expense categories and one client: the top clients table ends on page 1 above y 200, where the analysis would
+    // otherwise start a new page (so only the table's end can place it below the table).
+    const metrics = { ...reportMetrics(1), expenses: { ...reportMetrics(1).expenses, byCategory: [] } };
+    const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
+    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "Revenue grew on repeat clients.", metrics } as never);
+    onlyPdf();
+    expectInOrder(2);
+    const last = tables[1];
+    expect(last.endPage === 1 && last.finalY < 200, `the setup no longer ends the clients table on page 1 above y 200 (page ${last.endPage} y ${last.finalY})`).toBe(true);
+    const heading = written.find((w) => w.text === "AI-Powered Analysis");
+    expect(heading, "the AI analysis was not written").toBeTruthy();
+    const below = heading!.page > last.endPage || (heading!.page === last.endPage && heading!.y > last.finalY);
+    expect(below, `the AI analysis (page ${heading!.page} y ${heading!.y}) is written over the top clients table (ends page ${last.endPage} y ${last.finalY})`).toBe(true);
+    expect(written.some((w) => w.text.includes("Revenue grew on repeat clients."))).toBe(true);
+  });
   it("the file is <business>_<title>_<date>.pdf; every metric row and value, the categories and the top clients, in order", async () => {
     const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
     await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "", metrics: reportMetrics(1) } as never);
@@ -189,6 +213,9 @@ describe("P306 R1: exportReportPDF", () => {
     const pages = pageCount(text);
     expect(pages, "60 clients fit on one page").toBeGreaterThan(1);
     for (let i = 1; i <= pages; i++) expect(text, `page ${i} has no footer`).toContain(tj(`Page ${i} of ${pages}`));
+    for (let i = 1; i <= pages; i++) {
+      expect(written.some((w) => w.page === i && w.text === `Page ${i} of ${pages}`), `page ${i}'s footer was written on another page`).toBe(true);
+    }
     expect(text.split(tj("KEYFLOWOS | Shop P306 | Confidential")).length - 1, "a page without the footer's name").toBe(pages);
   });
 });

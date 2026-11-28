@@ -1,5 +1,6 @@
 import { GeneratedReport } from "@/lib/client";
 import { formatCurrency, formatDate } from "./report-types";
+import { lastTableEnd } from "@/lib/pdf-table";
 
 export function exportReportCSV(report: GeneratedReport) {
   const m = report.metrics;
@@ -150,10 +151,8 @@ export async function exportReportPDF(report: GeneratedReport) {
     ["Bookings (Period)", m.bookings.total.toString()],
   ];
 
-  type AutoTableDoc = typeof doc & { lastAutoTable?: { finalY: number } };
   // P306: the named autoTable (jspdf-autotable 5 no longer patches jsPDF on import, so doc.autoTable is undefined).
-  const at = (options: Record<string, unknown>) => autoTable(doc, options as Parameters<typeof autoTable>[1]);
-  at({
+  autoTable(doc, {
     startY: y,
     head: [["Metric", "Value"]],
     body: metrics,
@@ -165,7 +164,7 @@ export async function exportReportPDF(report: GeneratedReport) {
     tableLineColor: [60, 60, 80],
     tableLineWidth: 0.1,
   });
-  y = ((doc as AutoTableDoc).lastAutoTable?.finalY ?? y) + 10;
+  y = (lastTableEnd(doc) ?? y) + 10;
 
   if (m.expenses.byCategory.length > 0) {
     if (y > 240) { doc.addPage(); y = margin; }
@@ -176,7 +175,7 @@ export async function exportReportPDF(report: GeneratedReport) {
     doc.text("Expense Breakdown by Category", margin, y);
     y += 7;
 
-    at({
+    autoTable(doc, {
       startY: y,
       head: [["Category", "Amount", "Count"]],
       body: m.expenses.byCategory.map(c => [c.category, formatCurrency(c.total, m.currency), c.count.toString()]),
@@ -188,7 +187,7 @@ export async function exportReportPDF(report: GeneratedReport) {
       tableLineColor: [60, 60, 80],
       tableLineWidth: 0.1,
     });
-    y = ((doc as AutoTableDoc).lastAutoTable?.finalY ?? y) + 10;
+    y = (lastTableEnd(doc) ?? y) + 10;
   }
 
   if (m.revenue.topClients.length > 0) {
@@ -200,7 +199,7 @@ export async function exportReportPDF(report: GeneratedReport) {
     doc.text("Top Revenue Clients", margin, y);
     y += 7;
 
-    at({
+    autoTable(doc, {
       startY: y,
       head: [["Client", "Revenue"]],
       body: m.revenue.topClients.map(c => [c.name, formatCurrency(c.total, m.currency)]),
@@ -212,7 +211,7 @@ export async function exportReportPDF(report: GeneratedReport) {
       tableLineColor: [60, 60, 80],
       tableLineWidth: 0.1,
     });
-    y = ((doc as AutoTableDoc).lastAutoTable?.finalY ?? y) + 10;
+    y = (lastTableEnd(doc) ?? y) + 10;
   }
 
   if (report.aiNarrative) {

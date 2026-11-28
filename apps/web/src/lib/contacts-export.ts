@@ -1,5 +1,6 @@
 import type { LocalContact } from "./contacts-db";
 import { getContactAgeGroupLabel } from "./crm-constants";
+import { lastTableEnd } from "./pdf-table";
 
 const EXPORT_COLUMNS = [
   { key: "firstName", label: "First Name" },
@@ -300,7 +301,6 @@ export async function exportInsightsReport(metrics: InsightsMetrics, format: Ins
     ["New This Week", metrics.newThisWeek.toString()],
   ];
 
-  type AutoTableDoc = InstanceType<typeof JsPDFCtor> & { lastAutoTable?: { finalY?: number } };
   autoTable(doc, {
     head: [["Metric", "Value"]],
     body: summaryData,
@@ -317,7 +317,7 @@ export async function exportInsightsReport(metrics: InsightsMetrics, format: Ins
     .slice(0, 10);
 
   if (topRevenue.length > 0) {
-    const finalY = (doc as AutoTableDoc).lastAutoTable?.finalY ?? 80;
+    const finalY = lastTableEnd(doc) ?? 80;
     doc.setFontSize(12);
     doc.setTextColor(40);
     doc.text("Top Revenue Clients", 14, finalY + 10);
