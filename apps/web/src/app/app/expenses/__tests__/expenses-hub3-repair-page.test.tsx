@@ -160,9 +160,19 @@ function switchTo(id: string) {
   });
 }
 
-/** P265 R6: every render the page commits, as the page then reads (its text, and whether a dialog is open). */
+/**
+ * P265 R6: every render the page commits, as the page then reads: its text, and whether a dialog is open. R7 (WEDGE N1):
+ * the text also holds every element's aria-label, title, placeholder and alt, and the value of every input, select and
+ * textarea, so A's figures in an attribute or a field count too.
+ */
 const commits: Array<{ text: string; dialog: boolean }> = [];
-const recordCommit = () => { commits.push({ text: text(), dialog: document.querySelector('[role="dialog"]') !== null }); };
+function pageRead(): string {
+  const attrs = [...document.body.querySelectorAll("*")].flatMap((el) =>
+    ["aria-label", "title", "placeholder", "alt"].map((a) => el.getAttribute(a)).filter((v): v is string => !!v));
+  const values = [...document.body.querySelectorAll("input, select, textarea")].map((el) => (el as HTMLInputElement).value).filter(Boolean);
+  return [text(), ...attrs, ...values].join(" | ");
+}
+const recordCommit = () => { commits.push({ text: pageRead(), dialog: document.querySelector('[role="dialog"]') !== null }); };
 /** The Expenses page, with each of its commits recorded. */
 const renderPage = () => render(<React.Profiler id="expenses-page" onRender={recordCommit}><ExpensesInboxPage /></React.Profiler>);
 /** A switch whose every following commit is recorded (commits from before it are dropped). */
@@ -184,6 +194,16 @@ function expectNoCommitHasDialog(what: string) {
 }
 const A_SHOWN = /alpha rent|4,321/i;
 afterEach(() => { commits.length = 0; });
+/**
+ * P265 R7-1 / R7-4: after B's reads have landed (the page no longer says it is loading), the page is left a while
+ * longer, so a render that brings A back late (a figure re-shown, a sheet reopened, after B's answer) is committed, and
+ * recorded, before the check that follows. 500 ms is a window, not a wait for a condition: it is past any re-show a
+ * timer in the page would make on B's answer.
+ */
+async function afterBsReadsLand() {
+  await waitFor(() => expect(screen.queryByRole("status", { name: /loading expenses/i })).toBeNull(), { timeout: 10000 });
+  await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
+}
 
 /** A photo as a browser gives it (jsdom's File has no arrayBuffer; the sheet's Drive copy reads the bytes). */
 const photo = () => {
@@ -206,12 +226,25 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     expect(text()).not.toMatch(/alpha/i);
     expect(text()).not.toMatch(/4,321/);
     // R6-4 / R6-6: B's own figures then appear: its total on the Spent card, from B's own summary, budgets and
-    // categories reads. A summary that outlived the switch (the hook keeping A's) is pinned by SEC-EXH3-2's
-    // summary-null check and, here, by B's total being the one shown once B's summary answers.
+    // categories reads. R7-2: a summary that outlived the switch (the hook keeping A's) is pinned below, by the
+    // hook-level check that the summary is null at once after a switch (and in the hook's own guard pins:
+    // fu-expenses-data-guard-pins, P259 site 1); here, B's total is the one shown once B's summary answers.
     await waitFor(() => expect(screen.getByRole("button", { name: /^spent/i }).textContent).toMatch(/55\.00/), { timeout: 10000 });
-    for (const read of [client.fetchExpenseSummary, client.fetchExpenseBudgets, client.fetchExpenseCategories]) {
-      expect(read.mock.calls.at(-1)?.[0], `${read.getMockName() || "a read"} was not made for B`).toBe("biz_B");
+    for (const [label, read] of [["summary", client.fetchExpenseSummary], ["budgets", client.fetchExpenseBudgets], ["categories", client.fetchExpenseCategories]] as const) {
+      expect(read.mock.calls.at(-1)?.[0], `the ${label} read was not made for B`).toBe("biz_B");
     }
+    // R7-1: and in no render up to B's last read landing, and a while after, was anything of A's shown
+    await afterBsReadsLand();
+    expectNoCommitShows(A_SHOWN, "A's rows or total");
+  });
+  it("R7-2: the hook's summary is null at once after a switch (A's summary is not kept while B's loads)", async () => {
+    booksFor({ biz_A: { expenses: [expense()], total: 4321 } });
+    const { result } = renderHook(() => useExpensesData());
+    await waitFor(() => expect(result.current.summary?.total).toBe(4321), { timeout: 10000 });
+    client.fetchExpenseSummary.mockImplementation(() => new Promise(() => {}));
+    switchTo("biz_B");
+    expect(result.current.summary, "A's summary was kept after the switch").toBeNull();
+    expect(result.current.summaryRead.kind).toBe("loading");
   });
 
   it("shows nothing of the old business while the new one loads", async () => {
@@ -220,9 +253,10 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     await waitFor(() => expect(text()).toMatch(/alpha rent/i), { timeout: 10000 });
     client.fetchExpenses.mockImplementation(() => new Promise(() => {}));
     switchWatched("biz_B");
-    // P265 R6 (A2): what hides A at page level is the switch handler (adopt): it sets the expenses read and the
-    // summary, budgets and categories reads back to loading and clears A's lists (clearAll), synchronously, before
-    // B's read is made. So no render after the switch shows A, and the page says it is loading B.
+    // P265 R7-3: what hides A at page level is the expenses read going back to loading in the switch handler (adopt),
+    // synchronously, before B's read is made: a loading read replaces the page's whole content (page.tsx:488). That
+    // A's lists are also cleared (clearAll) is pinned by the hook's guard pins (P259, M6e). So no render after the
+    // switch shows A, and the page says it is loading B.
     expectNoCommitShows(A_SHOWN, "A's rows or total");
     expect(text(), "A's rows were still shown after the switch to B").not.toMatch(/alpha rent/i);
     expect(text(), "A's total was still shown after the switch to B").not.toMatch(/4,321/);
@@ -290,6 +324,9 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     // render later, would be).
     expectNoCommitHasDialog("the sheet open for A");
     expect(screen.queryByRole("dialog"), "the sheet open for A did not close in the render that shows B").toBeNull();
+    // R7-4: nor once B's read has landed (a sheet reopened on B's answer would be)
+    await afterBsReadsLand();
+    expectNoCommitHasDialog("the sheet open for A");
   });
   it("P265: the same, with the expenses read held until after the lookup (as a network reply can be)", async () => {
     // The Add expense button is offered only once the expenses read has answered ok (page.tsx). A read that has been
@@ -305,6 +342,9 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     // P265 R6-2: as above, in every render committed after the switch.
     expectNoCommitHasDialog("the sheet open for A");
     expect(screen.queryByRole("dialog"), "the sheet open for A did not close in the render that shows B").toBeNull();
+    // R7-4: nor once B's read has landed
+    await afterBsReadsLand();
+    expectNoCommitHasDialog("the sheet open for A");
   });
 
   // R6-5: a switch while the Categories tab or the Recurring tab (its list, or its builder) is open.
@@ -319,7 +359,12 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     switchWatched("biz_B");
     await waitFor(() => expect(text()).toMatch(/beta oil/i), { timeout: 10000 });
     expectNoCommitShows(/alpha fuel|4,321/i, "A's categories or their totals");
+    // R7-1: and up to B's last read landing, and a while after
+    await afterBsReadsLand();
+    expectNoCommitShows(/alpha fuel|4,321/i, "A's categories or their totals");
   });
+  // R7-7: the Recurring cases pass because the Recurring panel unmounts while B loads (a loading read replaces the
+  // tabs, page.tsx:488), not because of the panel's own guards (those are pinned in its own specs).
   it("the Recurring tab's list open: no render after the switch shows A's recurring expenses", async () => {
     client.fetchRecurringExpenses.mockImplementation(async (b: string) => ok(b === "biz_A"
       ? [{ id: "r_a", name: "Alpha retainer", description: "Alpha retainer", amount: 4321, currency: "TTD", frequency: "MONTHLY", nextRunDate: "2026-12-01T00:00:00.000Z", isActive: true, runCount: 0, failureCount: 0, createsBill: false }]
@@ -330,6 +375,7 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     switchWatched("biz_B");
     await waitFor(() => expect(client.fetchRecurringExpenses.mock.calls.at(-1)?.[0]).toBe("biz_B"), { timeout: 10000 });
     await screen.findByText(/no recurring expenses/i, {}, { timeout: 10000 });
+    await afterBsReadsLand();
     expectNoCommitShows(/alpha retainer|4,321/i, "A's recurring expenses");
   });
   it("the Recurring builder open for A: in no render after the switch is it open", async () => {
@@ -340,6 +386,8 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     switchWatched("biz_B");
     expectNoCommitHasDialog("the Recurring builder opened for A");
     expect(screen.queryByRole("dialog")).toBeNull();
+    await afterBsReadsLand();
+    expectNoCommitHasDialog("the Recurring builder opened for A");
   });
 });
 
