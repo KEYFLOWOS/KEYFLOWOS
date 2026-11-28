@@ -288,22 +288,22 @@ describe('crm.contactDetail record visibility (V1-26, PRS-M13, M06)', () => {
    * unknown id gets as well as the code, so a hidden contact and an absent one
    * cannot be told apart once they flip.
    */
-  describe('refused by record visibility (RED, blocked on a shared visibility helper)', () => {
-    it.fails("[RED] a STAFF member limited to their own book (crm_view 'owned') gets NOT_FOUND for another member's PRIVATE contact, and events, notes and tasks are never read", async () => {
+  describe('refused by record visibility (P283 FG-SEC-CONTACTDETAIL-ITFAILS)', () => {
+    it("a STAFF member limited to their own book (crm_view 'owned') gets NOT_FOUND for another member's PRIVATE contact, and events, notes and tasks are never read", async () => {
       await expect(
         callerFor(STAFF_OWNED).contactDetail({ businessId: BIZ, contactId: C_PRIVATE_OTHER }),
       ).rejects.toMatchObject({ code: 'NOT_FOUND', message: 'Contact not found' });
       expectNoChildRead();
     });
 
-    it.fails("[RED] a STAFF member limited to their own book gets NOT_FOUND for another member's TEAM contact", async () => {
+    it("a STAFF member limited to their own book gets NOT_FOUND for another member's TEAM contact", async () => {
       await expect(
         callerFor(STAFF_OWNED).contactDetail({ businessId: BIZ, contactId: C_TEAM_OTHER }),
       ).rejects.toMatchObject({ code: 'NOT_FOUND', message: 'Contact not found' });
       expectNoChildRead();
     });
 
-    it.fails("[RED] a STAFF member who views all (default crm 'read') still gets NOT_FOUND for another member's PRIVATE contact", async () => {
+    it("a STAFF member who views all (default crm 'read') still gets NOT_FOUND for another member's PRIVATE contact", async () => {
       await expect(
         callerFor(STAFF_READ).contactDetail({ businessId: BIZ, contactId: C_PRIVATE_OTHER }),
       ).rejects.toMatchObject({ code: 'NOT_FOUND', message: 'Contact not found' });
