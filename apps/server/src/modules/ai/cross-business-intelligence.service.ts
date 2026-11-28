@@ -1,6 +1,9 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { skipTenantIsolation } from '@keyflow/db';
+import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runWithTenant } from '../../core/tenant/tenant-context';
+import { resolveCrmAccess, visibilityClause } from '../crm/crm-permissions.helper';
 
 export interface BusinessMetricSnapshot {
   businessId: string;
@@ -53,6 +56,18 @@ export interface CrossBusinessIntelligenceResult {
   insights: string[];
 }
 
+interface SnapshotScopeFlags {
+  revenue: boolean;
+  crm: boolean;
+  bookings: boolean;
+  content: boolean;
+}
+
+interface ScopedSnapshot {
+  snapshot: BusinessMetricSnapshot;
+  scopes: SnapshotScopeFlags;
+}
+
 @Injectable()
 export class CrossBusinessIntelligenceService {
   private readonly logger = new Logger(CrossBusinessIntelligenceService.name);
@@ -60,6 +75,10 @@ export class CrossBusinessIntelligenceService {
   constructor(private readonly prisma: PrismaService) {}
 
   async aggregateForUser(userId: string): Promise<CrossBusinessIntelligenceResult> {
+    if (!userId || !userId.trim()) {
+      throw new UnauthorizedException('Authentication required');
+    }
+
     const memberships = await this.prisma.client.membership.findMany(
       skipTenantIsolation({
         where: { userId },
@@ -67,22 +86,58 @@ export class CrossBusinessIntelligenceService {
       }),
     );
 
-    const businessIds = memberships.map((m) => m.businessId);
-    const snapshots: BusinessMetricSnapshot[] = [];
+    const scopedSnapshots: ScopedSnapshot[] = [];
 
-    for (const businessId of businessIds) {
-      const snap = await this.snapshotBusiness(businessId);
-      snapshots.push(snap);
+    for (const membership of memberships) {
+      const scopes: SnapshotScopeFlags = {
+        revenue: rankOf(memberModuleLevel(membership, 'revenue')) >= LEVEL_RANK.read,
+        crm: rankOf(memberModuleLevel(membership, 'crm')) >= LEVEL_RANK.read,
+        bookings: rankOf(memberModuleLevel(membership, 'bookings')) >= LEVEL_RANK.read,
+        content: rankOf(memberModuleLevel(membership, 'content')) >= LEVEL_RANK.read,
+      };
+      const snapshot = await runWithTenant(membership.businessId, userId, () =>
+        this.snapshotBusiness(
+          membership.businessId,
+          userId,
+          scopes,
+          membership.business?.name,
+        ),
+      );
+      scopedSnapshots.push({ snapshot, scopes });
     }
 
-    const benchmarks = this.computeBenchmarks(snapshots);
-    const aggregated = this.computeAggregated(snapshots);
-    const insights = this.generateInsights(snapshots, aggregated);
+    const snapshots = scopedSnapshots.map((s) => s.snapshot);
+    const benchmarks = this.computeBenchmarks(scopedSnapshots);
+    const aggregated = this.computeAggregated(scopedSnapshots);
+    const insights = this.generateInsights(scopedSnapshots, aggregated);
 
     return { businesses: snapshots, benchmarks, aggregated, insights };
   }
 
-  private async snapshotBusiness(businessId: string): Promise<BusinessMetricSnapshot> {
+  private async snapshotBusiness(
+    businessId: string,
+    userId: string,
+    scopes: SnapshotScopeFlags,
+    knownBusinessName?: string,
+  ): Promise<BusinessMetricSnapshot> {
+    // D-133: when CRM is readable for a non-OWNER/non-SUPER_ADMIN member, apply contact visibility
+    // so PRIVATE contacts (and tasks/calls linked to them) are never counted.
+    let contactVisClause: ReturnType<typeof visibilityClause> = null;
+    if (scopes.crm) {
+      const crmAccess = await resolveCrmAccess(this.prisma, businessId, userId);
+      contactVisClause = visibilityClause(crmAccess, userId);
+    }
+
+    const visibleContactIds =
+      scopes.crm && contactVisClause && typeof this.prisma.client.contact.findMany === 'function'
+        ? (
+            await this.prisma.client.contact.findMany({
+              where: { businessId, deletedAt: null, AND: [contactVisClause] },
+              select: { id: true },
+            })
+          ).map((c) => c.id)
+        : null;
+
     const [
       contactCount,
       invoiceAgg,
@@ -94,51 +149,99 @@ export class CrossBusinessIntelligenceService {
       contentCounts,
       taskCounts,
       callCounts,
-      businessName,
+      businessRow,
     ] = await Promise.all([
-      this.prisma.client.contact.count({ where: { businessId, deletedAt: null } }),
-      this.prisma.client.invoice.aggregate({
-        where: { businessId, deletedAt: null },
-        _sum: { total: true },
-        _avg: { total: true },
-      }),
-      this.prisma.client.invoice.groupBy({
-        by: ['status'],
-        where: { businessId, deletedAt: null },
-        _count: { id: true },
-        _sum: { total: true },
-      }),
-      this.prisma.client.booking.count({ where: { businessId, deletedAt: null } }),
-      this.prisma.client.booking.count({
-        where: { businessId, deletedAt: null, startTime: { gte: new Date() }, status: { not: 'CANCELLED' } },
-      }),
-      this.prisma.client.quote.groupBy({
-        by: ['status'],
-        where: { businessId, deletedAt: null },
-        _count: { id: true },
-      }),
-      this.prisma.client.deal.aggregate({
-        where: { businessId, deletedAt: null, status: 'OPEN' },
-        _sum: { value: true },
-        _avg: { value: true },
-        _count: { id: true },
-      }),
-      this.prisma.client.contentRequest.groupBy({
-        by: ['status'],
-        where: { businessId },
-        _count: { id: true },
-      }),
-      this.prisma.client.contactTask.groupBy({
-        by: ['status'],
-        where: { businessId },
-        _count: { id: true },
-      }),
-      this.prisma.client.callLog.groupBy({
-        by: ['completedAt'],
-        where: { businessId },
-        _count: { id: true },
-      }),
-      this.prisma.client.business.findUnique({ where: { id: businessId }, select: { name: true } }),
+      scopes.crm
+        ? this.prisma.client.contact.count({
+            where: {
+              businessId,
+              deletedAt: null,
+              ...(contactVisClause ? { AND: [contactVisClause] } : {}),
+            },
+          })
+        : Promise.resolve(0),
+      scopes.revenue
+        ? this.prisma.client.invoice.aggregate({
+            where: { businessId, deletedAt: null },
+            _sum: { total: true },
+            _avg: { total: true },
+          })
+        : Promise.resolve({ _sum: { total: 0 }, _avg: { total: 0 } }),
+      scopes.revenue
+        ? this.prisma.client.invoice.groupBy({
+            by: ['status'],
+            where: { businessId, deletedAt: null },
+            _count: { id: true },
+            _sum: { total: true },
+          })
+        : Promise.resolve([]),
+      scopes.bookings
+        ? this.prisma.client.booking.count({ where: { businessId, deletedAt: null } })
+        : Promise.resolve(0),
+      scopes.bookings
+        ? this.prisma.client.booking.count({
+            where: { businessId, deletedAt: null, startTime: { gte: new Date() }, status: { not: 'CANCELLED' } },
+          })
+        : Promise.resolve(0),
+      scopes.revenue
+        ? this.prisma.client.quote.groupBy({
+            by: ['status'],
+            where: { businessId, deletedAt: null },
+            _count: { id: true },
+          })
+        : Promise.resolve([]),
+      scopes.revenue
+        ? this.prisma.client.deal.aggregate({
+            where: { businessId, deletedAt: null, status: 'OPEN' },
+            _sum: { value: true },
+            _avg: { value: true },
+            _count: { id: true },
+          })
+        : Promise.resolve({ _sum: { value: 0 }, _avg: { value: 0 }, _count: { id: 0 } }),
+      scopes.content
+        ? this.prisma.client.contentRequest.groupBy({
+            by: ['status'],
+            where: { businessId },
+            _count: { id: true },
+          })
+        : Promise.resolve([]),
+      scopes.crm
+        ? this.prisma.client.contactTask.groupBy({
+            by: ['status'],
+            where: {
+              businessId,
+              deletedAt: null,
+              ...(visibleContactIds !== null
+                ? { contactId: { in: visibleContactIds } }
+                : contactVisClause
+                  ? { contact: { is: { businessId, deletedAt: null, ...contactVisClause } } }
+                  : {}),
+            },
+            _count: { id: true },
+          })
+        : Promise.resolve([]),
+      scopes.crm
+        ? this.prisma.client.callLog.groupBy({
+            by: ['completedAt'],
+            where: {
+              businessId,
+              ...(visibleContactIds !== null
+                ? {
+                    OR: [
+                      { contactId: null, callerId: userId },
+                      { contactId: { in: visibleContactIds } },
+                    ],
+                  }
+                : contactVisClause
+                  ? { contactId: null, callerId: userId }
+                  : {}),
+            },
+            _count: { id: true },
+          })
+        : Promise.resolve([]),
+      knownBusinessName
+        ? Promise.resolve({ name: knownBusinessName })
+        : this.prisma.client.business.findUnique({ where: { id: businessId }, select: { name: true } }),
     ]);
 
     const paidInvoices = invoiceCounts.find((c) => c.status === 'PAID');
@@ -152,7 +255,7 @@ export class CrossBusinessIntelligenceService {
 
     return {
       businessId,
-      businessName: businessName?.name || businessId,
+      businessName: businessRow?.name || businessId,
       contactCount,
       totalRevenue: Number(invoiceAgg._sum.total ?? 0),
       invoiceCount: totalInvoices,
@@ -177,18 +280,21 @@ export class CrossBusinessIntelligenceService {
     };
   }
 
-  private computeBenchmarks(snapshots: BusinessMetricSnapshot[]): CrossBusinessBenchmark[] {
+  private computeBenchmarks(scopedSnapshots: ScopedSnapshot[]): CrossBusinessBenchmark[] {
     const metrics = [
-      { key: 'totalRevenue', label: 'Total Revenue' },
-      { key: 'contactCount', label: 'Contacts' },
-      { key: 'avgInvoiceValue', label: 'Avg Invoice Value' },
-      { key: 'avgDealValue', label: 'Avg Deal Value' },
-      { key: 'collectionRate', label: 'Collection Rate' },
-      { key: 'contentDeliveredCount', label: 'Content Delivered' },
+      { key: 'totalRevenue', label: 'Total Revenue', scope: 'revenue' },
+      { key: 'contactCount', label: 'Contacts', scope: 'crm' },
+      { key: 'avgInvoiceValue', label: 'Avg Invoice Value', scope: 'revenue' },
+      { key: 'avgDealValue', label: 'Avg Deal Value', scope: 'revenue' },
+      { key: 'collectionRate', label: 'Collection Rate', scope: 'revenue' },
+      { key: 'contentDeliveredCount', label: 'Content Delivered', scope: 'content' },
     ] as const;
 
     return metrics.map((m) => {
-      const values = snapshots.map((s) => s[m.key as keyof BusinessMetricSnapshot] as number).filter((v) => !isNaN(v));
+      const values = scopedSnapshots
+        .filter((s) => s.scopes[m.scope])
+        .map((s) => s.snapshot[m.key as keyof BusinessMetricSnapshot] as number)
+        .filter((v) => !isNaN(v));
       values.sort((a, b) => a - b);
       const sum = values.reduce((a, b) => a + b, 0);
       const avg = values.length > 0 ? sum / values.length : 0;
@@ -203,42 +309,54 @@ export class CrossBusinessIntelligenceService {
     });
   }
 
-  private computeAggregated(snapshots: BusinessMetricSnapshot[]) {
-    const totalRevenue = snapshots.reduce((s, b) => s + b.totalRevenue, 0);
-    const totalContacts = snapshots.reduce((s, b) => s + b.contactCount, 0);
-    const totalDeals = snapshots.reduce((s, b) => s + b.openDealCount, 0);
-    const totalBookings = snapshots.reduce((s, b) => s + b.bookingCount, 0);
-    const totalContentDelivered = snapshots.reduce((s, b) => s + b.contentDeliveredCount, 0);
-    const avgCollectionRate = snapshots.length > 0 ? snapshots.reduce((s, b) => s + b.collectionRate, 0) / snapshots.length : 0;
-    const avgDealSize = snapshots.length > 0 ? snapshots.reduce((s, b) => s + b.avgDealValue, 0) / snapshots.length : 0;
+  private computeAggregated(scopedSnapshots: ScopedSnapshot[]) {
+    const revSnapshots = scopedSnapshots.filter((s) => s.scopes.revenue).map((s) => s.snapshot);
+    const crmSnapshots = scopedSnapshots.filter((s) => s.scopes.crm).map((s) => s.snapshot);
+    const bookingSnapshots = scopedSnapshots.filter((s) => s.scopes.bookings).map((s) => s.snapshot);
+    const contentSnapshots = scopedSnapshots.filter((s) => s.scopes.content).map((s) => s.snapshot);
+
+    const totalRevenue = revSnapshots.reduce((s, b) => s + b.totalRevenue, 0);
+    const totalContacts = crmSnapshots.reduce((s, b) => s + b.contactCount, 0);
+    const totalDeals = revSnapshots.reduce((s, b) => s + b.openDealCount, 0);
+    const totalBookings = bookingSnapshots.reduce((s, b) => s + b.bookingCount, 0);
+    const totalContentDelivered = contentSnapshots.reduce((s, b) => s + b.contentDeliveredCount, 0);
+    const avgCollectionRate =
+      revSnapshots.length > 0 ? revSnapshots.reduce((s, b) => s + b.collectionRate, 0) / revSnapshots.length : 0;
+    const avgDealSize =
+      revSnapshots.length > 0 ? revSnapshots.reduce((s, b) => s + b.avgDealValue, 0) / revSnapshots.length : 0;
 
     return { totalRevenue, totalContacts, totalDeals, totalBookings, totalContentDelivered, avgCollectionRate, avgDealSize };
   }
 
-  private generateInsights(snapshots: BusinessMetricSnapshot[], aggregated: any): string[] {
+  private generateInsights(
+    scopedSnapshots: ScopedSnapshot[],
+    aggregated: CrossBusinessIntelligenceResult['aggregated'],
+  ): string[] {
     const insights: string[] = [];
+    const revSnapshots = scopedSnapshots.filter((s) => s.scopes.revenue).map((s) => s.snapshot);
+    const contentSnapshots = scopedSnapshots.filter((s) => s.scopes.content).map((s) => s.snapshot);
 
-    if (snapshots.length > 1) {
-      const bestRevenue = snapshots.reduce((a, b) => (a.totalRevenue > b.totalRevenue ? a : b));
+    if (revSnapshots.length > 1) {
+      const bestRevenue = revSnapshots.reduce((a, b) => (a.totalRevenue > b.totalRevenue ? a : b));
       insights.push(`${bestRevenue.businessName} is your top revenue business at $${bestRevenue.totalRevenue.toLocaleString()}.`);
     }
 
-    const lowCollection = snapshots.filter((s) => s.collectionRate < 0.5 && s.invoiceCount > 0);
+    const lowCollection = revSnapshots.filter((s) => s.collectionRate < 0.5 && s.invoiceCount > 0);
     if (lowCollection.length > 0) {
       insights.push(`${lowCollection.length} business${lowCollection.length > 1 ? 'es' : ''} have a collection rate below 50%. Consider tightening payment terms.`);
     }
 
-    const highOverdue = snapshots.filter((s) => s.totalOverdueAmount > 1000);
+    const highOverdue = revSnapshots.filter((s) => s.totalOverdueAmount > 1000);
     if (highOverdue.length > 0) {
       insights.push(`${highOverdue.length} business${highOverdue.length > 1 ? 'es' : ''} have over $1,000 in overdue invoices.`);
     }
 
-    const noContent = snapshots.filter((s) => s.contentRequestCount === 0);
+    const noContent = contentSnapshots.filter((s) => s.contentRequestCount === 0);
     if (noContent.length > 0) {
       insights.push(`${noContent.length} business${noContent.length > 1 ? 'es' : ''} have no content requests. Content marketing can drive engagement.`);
     }
 
-    if (aggregated.avgCollectionRate > 0.9) {
+    if (revSnapshots.length > 0 && aggregated.avgCollectionRate > 0.9) {
       insights.push('Excellent collection rate across your portfolio — keep it up!');
     }
 

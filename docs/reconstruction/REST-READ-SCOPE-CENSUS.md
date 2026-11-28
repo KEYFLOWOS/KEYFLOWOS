@@ -180,7 +180,7 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `AiIntelligenceController.getCrossBusinessIntelligence` | GET | `/ai/intelligence/cross-business` | open | follow-up: `revenue:read` and `ai:read` (HIGH-PRIORITY: queries `membership.findMany` across ALL businesses where caller holds any membership and returns `totalRevenue`, `totalOverdueAmount`, `dealValue`, invoice/contact/booking counts, and dollar-amount insights with zero per-business module-scope check) |
+| `AiIntelligenceController.getCrossBusinessIntelligence` | GET | `/ai/intelligence/cross-business` | applied | service-check:aggregateForUser — P313 FG-SEC-CROSS-BIZ-REV-ALS: per-membership canonical module scopes (`revenue:read`, `crm:read` + D-133 contact visibility, `bookings:read`, `content:read`) and per-business `runWithTenant` ALS isolation |
 
 ### `modules/ai/ai-usage-admin.controller.ts` (6)
 
