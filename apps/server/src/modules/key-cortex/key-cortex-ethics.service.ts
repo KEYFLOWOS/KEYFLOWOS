@@ -76,6 +76,7 @@ const SHARED_ARRAY_BUFFER_BYTE_LENGTH_GETTER =
     : undefined;
 const CANONICAL_INDEX_RE = /^(?:0|[1-9]\d*)$/;
 const MAX_BIGINT_MAGNITUDE = 1n << 16384n; // ~4,932 decimal digits — fails fast before BigInt.toString() allocation
+const MIN_BIGINT_MAGNITUDE = -MAX_BIGINT_MAGNITUDE;
 
 /** Sensitivity levels for different data types. */
 /**
@@ -1246,7 +1247,7 @@ export class KeyCortexEthicsService {
     let exceeded = false;
 
     const consumeBytes = (n: number): boolean => {
-      if (n > maxBytes - bytesRead) {
+      if (!Number.isFinite(n) || n < 0 || n > maxBytes - bytesRead) {
         exceeded = true;
         return false;
       }
@@ -1332,8 +1333,7 @@ export class KeyCortexEthicsService {
       }
       if (t === 'bigint') {
         const bi = value as bigint;
-        const abs = bi < 0n ? -bi : bi;
-        if (abs >= MAX_BIGINT_MAGNITUDE) {
+        if (bi >= MAX_BIGINT_MAGNITUDE || bi <= MIN_BIGINT_MAGNITUDE) {
           exceeded = true;
           return 'limit';
         }
@@ -1370,12 +1370,13 @@ export class KeyCortexEthicsService {
             encodedName = JSON.stringify(label);
           } else {
             encodedName = encode(rawName, depth + 1);
+            if (exceeded) return 'limit';
           }
         } catch {
           exceeded = true;
           return 'limit';
         }
-        return `fn@${refId}:${encodedName}${encodeExtraProps(obj, depth)}`;
+        return `fn@${refId}(${encodedName})${encodeExtraProps(obj, depth)}`;
       }
 
       if (utilTypes.isDate(obj)) {
@@ -1456,6 +1457,7 @@ export class KeyCortexEthicsService {
             encodedName = JSON.stringify('Error');
           } else {
             encodedName = encode(rawName, depth + 1);
+            if (exceeded) return 'limit';
           }
 
           const rawMsg = (obj as { message?: unknown }).message;
@@ -1466,28 +1468,40 @@ export class KeyCortexEthicsService {
             encodedMsg = JSON.stringify('');
           } else {
             encodedMsg = encode(rawMsg, depth + 1);
+            if (exceeded) return 'limit';
           }
 
           if (Object.prototype.hasOwnProperty.call(obj, 'cause')) {
             skipKeys.add('cause');
-            causeSuffix = `:cause=${encode((obj as { cause?: unknown }).cause, depth + 1)}`;
+            causeSuffix = `,cause=${encode((obj as { cause?: unknown }).cause, depth + 1)}`;
+            if (exceeded) return 'limit';
           }
           if (Object.prototype.hasOwnProperty.call(obj, 'errors')) {
             skipKeys.add('errors');
-            errorsSuffix = `:errors=${encode((obj as { errors?: unknown }).errors, depth + 1)}`;
+            errorsSuffix = `,errors=${encode((obj as { errors?: unknown }).errors, depth + 1)}`;
+            if (exceeded) return 'limit';
           }
         } catch {
           exceeded = true;
           return 'limit';
         }
-        return `err@${refId}:${encodedName}:${encodedMsg}${causeSuffix}${errorsSuffix}${encodeExtraProps(obj, depth, undefined, skipKeys)}`;
+        return `err@${refId}(${encodedName},${encodedMsg}${causeSuffix}${errorsSuffix})${encodeExtraProps(obj, depth, undefined, skipKeys)}`;
       }
 
       if (ArrayBuffer.isView(obj)) {
         const isDataView = utilTypes.isDataView(obj);
+        let isBuf = false;
+        if (!isDataView) {
+          try {
+            isBuf = Buffer.isBuffer(obj);
+          } catch {
+            exceeded = true;
+            return 'limit';
+          }
+        }
         const tag = isDataView
           ? 'DataView'
-          : Buffer.isBuffer(obj)
+          : isBuf
             ? 'Buffer'
             : String(TYPED_ARRAY_TO_STRING_TAG?.call(obj) ?? 'TypedArray');
         const buf = (isDataView
@@ -1550,12 +1564,24 @@ export class KeyCortexEthicsService {
         return 'limit';
       }
       if (isArr) {
-        if (obj.length > maxNodes - nodes) {
+        let len: number;
+        try {
+          const rawLen = (obj as unknown as { length: unknown }).length;
+          if (typeof rawLen !== 'number' || !Number.isInteger(rawLen) || rawLen < 0) {
+            exceeded = true;
+            return 'limit';
+          }
+          len = rawLen;
+        } catch {
+          exceeded = true;
+          return 'limit';
+        }
+        if (len > maxNodes - nodes) {
           exceeded = true;
           return 'limit';
         }
         const parts: string[] = [];
-        for (let i = 0; i < obj.length; i += 1) {
+        for (let i = 0; i < len; i += 1) {
           if (exceeded) break;
           let hasIndex: boolean;
           try {
@@ -1567,7 +1593,7 @@ export class KeyCortexEthicsService {
           if (hasIndex) {
             let elem: unknown;
             try {
-              elem = obj[i];
+              elem = (obj as unknown[])[i];
             } catch {
               exceeded = true;
               return 'limit';
@@ -1582,7 +1608,7 @@ export class KeyCortexEthicsService {
             parts.push('hole');
           }
         }
-        return `arr@${refId}[${parts.join(',')}]${encodeExtraProps(obj, depth, obj.length)}`;
+        return `arr@${refId}[${parts.join(',')}]${encodeExtraProps(obj, depth, len)}`;
       }
 
       const keys = safeObjectKeys(obj);
