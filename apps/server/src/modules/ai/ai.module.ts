@@ -57,6 +57,8 @@ import { McpModule } from '../mcp/mcp.module';
 import { StructureModule } from '../structure/structure.module';
 import { PayrollModule } from '../payroll/payroll.module';
 import { StaffPerformanceModule } from '../staff-performance/staff-performance.module';
+import { CommerceModule } from '../commerce/commerce.module';
+import { WhatsAppModule } from '../whatsapp/whatsapp.module';
 import { KeyCommandService } from './key-command.service';
 import { AutopilotRulesService } from './autopilot-rules.service';
 import { PlanExecutorService } from './plan-executor.service';
@@ -96,7 +98,7 @@ import { AiApprovalsController } from './ai-approvals.controller';
 import { AiApprovalsService } from './ai-approvals.service';
 
 @Module({
-  imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, forwardRef(() => FinanceModule), CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), forwardRef(() => ExpensesModule), forwardRef(() => ContractsModule), HelpdeskModule, forwardRef(() => KeyInboxModule), forwardRef(() => CommunicationsModule), McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
+  imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, forwardRef(() => FinanceModule), CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), forwardRef(() => ExpensesModule), forwardRef(() => ContractsModule), HelpdeskModule, forwardRef(() => KeyInboxModule), forwardRef(() => CommunicationsModule), forwardRef(() => CommerceModule), forwardRef(() => WhatsAppModule), McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
   controllers: [AiController, AiSettingsController, OutputTemplateController, AiFlowController, GraphActionsController, AiUsageAdminController, AiIntelligenceController, BlueprintOnboardingController, AiApprovalsController, AgentController, CodeExecutorController],
   providers: [
     AiListener,
