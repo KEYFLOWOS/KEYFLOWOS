@@ -102,15 +102,34 @@ describe('KeyCortexIntuitionService', () => {
   });
 
   describe('resilience', () => {
-    it('survives a total database failure', async () => {
+    it('survives a total database failure across detectors and signal history without unhandled rejections', async () => {
       const failing = {
         findMany: vi.fn().mockRejectedValue(new Error('db down')),
+        findFirst: vi.fn().mockRejectedValue(new Error('db down')),
         count: vi.fn().mockRejectedValue(new Error('db down')),
+        aggregate: vi.fn().mockRejectedValue(new Error('db down')),
+        groupBy: vi.fn().mockRejectedValue(new Error('db down')),
       };
       const client = Object.fromEntries(
-        ['supportTicket', 'businessEvent', 'contact', 'invoice', 'booking', 'payment', 'business', 'subscription', 'campaign', 'task'].map(
-          (k) => [k, failing],
-        ),
+        [
+          'supportTicket',
+          'businessEvent',
+          'contact',
+          'invoice',
+          'booking',
+          'payment',
+          'business',
+          'subscription',
+          'campaign',
+          'task',
+          'keyCortexMemory',
+          'cognitionMemory',
+          'expense',
+          'product',
+          'quote',
+          'project',
+          'message',
+        ].map((k) => [k, failing]),
       );
       const svc = new (KeyCortexIntuitionService as unknown as new (
         ...a: unknown[]
@@ -122,7 +141,26 @@ describe('KeyCortexIntuitionService', () => {
         { getFullContext: vi.fn().mockRejectedValue(new Error('x')) },
         { createSignal: vi.fn(), createGenomeSignal: vi.fn() },
       );
-      expect(svc).toBeDefined();
+
+      const [weakSignals, churnPrecursors, revenueAnomalies, operationalStress, history] = await Promise.all([
+        svc.detectWeakSignals('biz_down'),
+        svc.detectChurnPrecursors('biz_down'),
+        svc.detectRevenueAnomalies('biz_down'),
+        svc.detectOperationalStress('biz_down'),
+        svc.getSignalHistory('biz_down'),
+      ]);
+
+      expect(weakSignals).toEqual([]);
+      expect(churnPrecursors).toEqual([]);
+      expect(revenueAnomalies).toEqual([]);
+      expect(operationalStress).toEqual([]);
+      expect(history).toEqual([]);
+      // Non-vacuous proof: the failing DB layer was actually queried by the detectors.
+      expect(
+        failing.findMany.mock.calls.length +
+          failing.count.mock.calls.length +
+          failing.aggregate.mock.calls.length,
+      ).toBeGreaterThan(0);
     });
   });
 
