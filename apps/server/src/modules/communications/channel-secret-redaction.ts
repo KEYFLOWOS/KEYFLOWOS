@@ -12,14 +12,14 @@ const DESTINATION_SECRET_KEY_RE =
   /(?:token|secret|password|passwd|api_?key|credential|private_?key|auth_?data)/i;
 
 function isEncryptedCiphertextValue(value: unknown): boolean {
-  return typeof value === 'string' && value.trim().startsWith('enc:v1:');
+  return typeof value === 'string' && /^enc:v\d+:/i.test(value.trim());
 }
 
 /**
- * Recursively removes secret keys and `enc:v1:` ciphertext values from a
- * ChannelDestination.destinationMeta payload without mutating the input.
- * Non-secret metadata (pageId, pageName, igUserId, username, phoneNumberId,
- * wabaId, fromEmail, etc.) is preserved verbatim.
+ * Recursively removes secret keys and `enc:vN:` ciphertext values from a
+ * ChannelDestination.destinationMeta or ChannelConnection.providerMeta payload
+ * without mutating the input. Non-secret metadata (pageId, pageName, igUserId,
+ * username, phoneNumberId, wabaId, fromEmail, etc.) is preserved verbatim.
  */
 export function stripDestinationMetaSecrets(
   meta: unknown,
@@ -56,8 +56,8 @@ export function stripDestinationMetaSecrets(
 
 /**
  * Returns a shallow copy of a ChannelDestination record with `destinationMeta`
- * recursively stripped of secrets and any nested `connection.token` /
- * `connection.refreshToken` omitted.
+ * recursively stripped of secrets and any nested `connection.token`,
+ * `connection.refreshToken`, and `connection.providerMeta` secrets omitted.
  */
 export function stripDestinationSecrets<T>(dest: T): T {
   if (!dest || typeof dest !== 'object' || Array.isArray(dest)) {
@@ -75,6 +75,9 @@ export function stripDestinationSecrets<T>(dest: T): T {
     } = out.connection as Record<string, unknown>;
     void _token;
     void _refreshToken;
+    if ('providerMeta' in safeConn) {
+      safeConn.providerMeta = stripDestinationMetaSecrets(safeConn.providerMeta);
+    }
     out.connection = safeConn;
   }
   return out as T;
@@ -82,8 +85,8 @@ export function stripDestinationSecrets<T>(dest: T): T {
 
 /**
  * Returns a copy of a ChannelConnection record with top-level `token` and
- * `refreshToken` omitted AND every nested `destinations[]` item sanitized via
- * `stripDestinationSecrets`.
+ * `refreshToken` omitted, `providerMeta` recursively sanitized, AND every
+ * nested `destinations[]` item sanitized via `stripDestinationSecrets`.
  */
 export function stripConnectionSecrets<T extends Record<string, unknown>>(
   conn: T,
@@ -91,11 +94,12 @@ export function stripConnectionSecrets<T extends Record<string, unknown>>(
   const { token: _token, refreshToken: _refreshToken, ...safe } = conn;
   void _token;
   void _refreshToken;
-  if (Array.isArray(safe.destinations)) {
-    return {
-      ...safe,
-      destinations: safe.destinations.map((dest) => stripDestinationSecrets(dest)),
-    } as Omit<T, 'token' | 'refreshToken'>;
+  const sanitized: Record<string, unknown> = { ...safe };
+  if ('providerMeta' in sanitized) {
+    sanitized.providerMeta = stripDestinationMetaSecrets(sanitized.providerMeta);
   }
-  return safe as Omit<T, 'token' | 'refreshToken'>;
+  if (Array.isArray(sanitized.destinations)) {
+    sanitized.destinations = sanitized.destinations.map((dest) => stripDestinationSecrets(dest));
+  }
+  return sanitized as Omit<T, 'token' | 'refreshToken'>;
 }
