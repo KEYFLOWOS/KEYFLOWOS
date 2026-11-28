@@ -297,34 +297,47 @@ describe("P306 R2: exportReportPDF", () => {
     expectHeadingOver("Expense Breakdown by Category", 1);
     expectHeadingOver("Top Revenue Clients", 2);
   });
-  // R3-1: the break before the top clients (export-pdf: `if (y > 240)`), on each side of 240. The fixed row height puts
-  // 4 categories at a next y of 232.1 and 5 at 241.8. These are the nearest fixtures the layout allows on each side of
-  // 240: rows are 9.65 apart, and a category name long enough to wrap moves the next y from 232.1 to 246.7 at once
-  // (the table's columns are laid out again). Each fixture's y is checked first.
-  it("R3-1: a next y just above 240 (5 categories): the clients heading starts page 2, at its top margin", async () => {
-    const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
-    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "", metrics: reportMetrics(1, 5) } as never);
-    onlyPdf();
-    const yAfter = tables[1].finalY + 10;
-    expect(tables[1].endPage === 1 && yAfter > 240 && yAfter < 243, `the fixture's next y is not just above 240 (${yAfter})`).toBe(true);
-    const heading = written.find((w) => w.text === "Top Revenue Clients")!;
-    expect([heading.page, heading.y], "the heading was not moved to the top of page 2").toEqual([2, 15]);
-    expectHeadingOver("Top Revenue Clients", 2);
-  });
-  it("R3-1: a next y below 240 (4 categories): the clients heading stays on page 1, below the categories", async () => {
-    const m = reportMetrics(1, 4);
+  // R3-1 / R4-1: the break before the top clients (export-pdf: `if (y > 240)`), on each side of 240. The next y after
+  // the categories is 203.16 + 9.65 a + 3.65 b (a body rows, b extra lines from wrapped names), so names that wrap land
+  // it on either side of 240 by about 1 (WEDGE's measured pair; each fixture's y is checked first). R3's claim that a
+  // wrapping name jumps the next y from 232.1 to 246.7 was wrong: that name wrapped onto four more lines.
+  const words = (n: number) => Array.from({ length: n }, (_, i) => `word${i}`).join(" ");
+  it("R4-1: a next y just above 240 (240.72: two names of 30 words and one short one): the clients heading starts page 2 at its top margin", async () => {
+    const m = reportMetrics(1, 3);
+    m.expenses.byCategory = [
+      { category: words(30), total: 100, count: 1 },
+      { category: words(30), total: 200, count: 2 },
+      { category: "Cat 3", total: 300, count: 3 },
+    ];
     const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
     await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "", metrics: m } as never);
     onlyPdf();
     const yAfter = tables[1].finalY + 10;
-    expect(tables[1].endPage === 1 && yAfter > 230 && yAfter <= 240, `the fixture's next y is not the nearest below 240 (${yAfter})`).toBe(true);
+    expect(tables[1].endPage, "the categories did not end on page 1").toBe(1);
+    expect(yAfter, "the fixture's next y is not 240.72").toBeCloseTo(240.72, 1);
+    const heading = written.find((w) => w.text === "Top Revenue Clients")!;
+    expect([heading.page, heading.y], "the heading was not moved to the top of page 2").toEqual([2, 15]);
+    expectHeadingOver("Top Revenue Clients", 2);
+  });
+  it("R4-1: a next y just below 240 (239.68: one name of 120 words): the clients heading stays on page 1 at that y", async () => {
+    const m = reportMetrics(1, 1);
+    m.expenses.byCategory = [{ category: words(120), total: 100, count: 1 }];
+    const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
+    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "", metrics: m } as never);
+    onlyPdf();
+    const yAfter = tables[1].finalY + 10;
+    expect(tables[1].endPage, "the categories did not end on page 1").toBe(1);
+    expect(yAfter, "the fixture's next y is not 239.68").toBeCloseTo(239.68, 1);
     const heading = written.find((w) => w.text === "Top Revenue Clients")!;
     expect(heading.page, "the heading moved to a new page though it starts above y 240").toBe(1);
     expect(heading.y).toBeCloseTo(yAfter, 5);
     expectHeadingOver("Top Revenue Clients", 2);
   });
-  // R3-3: the break before the AI analysis (`if (y > 200)`), on each side of 200. With the fixed row height, the
-  // nearest pair the layout allows is the metrics table alone (next y 166.9) and one client after it (next y 203.2).
+  // R3-3 / R4-2: the break before the AI analysis (`if (y > 200)`), on each side of 200. No reachable next y lies
+  // between 166.86 and 203.16: the key metrics table always has its 8 rows, so with no table after it the next y is
+  // 166.86, and any table after it adds at least its heading, its head row, one body row and the gap, giving 203.16 or
+  // more. So thresholds from 167 to 203 are equivalent here (only a metrics value several hundred characters long,
+  // wrapping in the fixed table, could land a y inside the gap), and this pair is exact for what the export can draw.
   it("R3-3: a next y above 200 (one client): the AI analysis starts page 2, at its top margin", async () => {
     const metrics = { ...reportMetrics(1), expenses: { ...reportMetrics(1).expenses, byCategory: [] } };
     const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
