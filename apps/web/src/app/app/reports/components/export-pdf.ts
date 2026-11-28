@@ -167,8 +167,7 @@ export async function exportReportPDF(report: GeneratedReport) {
   y = (lastTableEnd(doc) ?? y) + 10;
 
   if (m.expenses.byCategory.length > 0) {
-    if (y > 240) { doc.addPage(); y = margin; }
-
+    // P306 R3-5: no page break here: the key metrics table has a fixed 8 rows and always ends near y 157.
     doc.setTextColor(255, 165, 0);
     doc.setFontSize(12);
     doc.setFont("helvetica", "bold");
