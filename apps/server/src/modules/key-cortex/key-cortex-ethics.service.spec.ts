@@ -73,13 +73,67 @@ describe('KeyCortexEthicsService', () => {
       expect(a.confidence).toBe(b.confidence);
     });
 
-    it('scopes its cache by business — one tenant cannot serve another\'s verdict', async () => {
-      const { service: svc } = makeService();
-      const a = await svc.evaluateAction('delete_records', { n: 5 }, 'biz_a');
-      const b = await svc.evaluateAction('delete_records', { n: 5 }, 'biz_b');
-      // Same action, different tenants: both evaluated, neither reusing the other.
-      expect(a).toBeDefined();
-      expect(b).toBeDefined();
+    it('P286: scopes its cache by business — per-business verdicts never cross-serve, same-business repeats hit cache, and cache keys are tenant-prefixed and circular/BigInt-safe', async () => {
+      const { service: svc, eventService } = makeService();
+      const scoreSpy = vi.spyOn(svc as any, 'scorePrinciples').mockImplementation(
+        async (_action: unknown, _params: unknown, businessId: unknown) => {
+          const score = businessId === 'biz_a' ? 0.9 : -0.9;
+          return [
+            { principle: 'user_autonomy', score, explanation: `verdict for ${String(businessId)}` },
+            { principle: 'data_privacy', score, explanation: `verdict for ${String(businessId)}` },
+            { principle: 'transparency', score, explanation: `verdict for ${String(businessId)}` },
+            { principle: 'fairness', score, explanation: `verdict for ${String(businessId)}` },
+            { principle: 'honesty', score, explanation: `verdict for ${String(businessId)}` },
+            { principle: 'safety', score, explanation: `verdict for ${String(businessId)}` },
+            { principle: 'growth', score, explanation: `verdict for ${String(businessId)}` },
+          ];
+        },
+      );
+
+      // Same action and identical params across two tenants must evaluate independently with no cross-serve.
+      const firstA = await svc.evaluateAction('delete_records', { n: 5, scope: 'leads' }, 'biz_a');
+      const firstB = await svc.evaluateAction('delete_records', { n: 5, scope: 'leads' }, 'biz_b');
+
+      expect(firstA.permitted).toBe(true);
+      expect(firstB.permitted).toBe(false);
+      expect(firstA.explanation).not.toEqual(firstB.explanation);
+      expect(scoreSpy).toHaveBeenCalledTimes(2);
+      expect(scoreSpy).toHaveBeenNthCalledWith(1, 'delete_records', { n: 5, scope: 'leads' }, 'biz_a');
+      expect(scoreSpy).toHaveBeenNthCalledWith(2, 'delete_records', { n: 5, scope: 'leads' }, 'biz_b');
+      expect(eventService.logDecision).toHaveBeenCalledTimes(2);
+      expect(eventService.logDecision).toHaveBeenNthCalledWith(1, 'biz_a', expect.any(Object));
+      expect(eventService.logDecision).toHaveBeenNthCalledWith(2, 'biz_b', expect.any(Object));
+
+      // Repeat call for biz_a (even with different object key ordering) hits biz_a's cache without re-scoring or re-logging.
+      const cachedA = await svc.evaluateAction('delete_records', { scope: 'leads', n: 5 }, 'biz_a');
+      expect(cachedA).toBe(firstA);
+      expect(cachedA.permitted).toBe(true);
+      expect(scoreSpy).toHaveBeenCalledTimes(2);
+      expect(eventService.logDecision).toHaveBeenCalledTimes(2);
+
+      // Repeat call for biz_b still hits biz_b's denied verdict, never biz_a's permitted verdict.
+      const cachedB = await svc.evaluateAction('delete_records', { n: 5, scope: 'leads' }, 'biz_b');
+      expect(cachedB).toBe(firstB);
+      expect(cachedB.permitted).toBe(false);
+      expect(scoreSpy).toHaveBeenCalledTimes(2);
+
+      // Cache keys must be explicitly tenant-prefixed (never a bare 32-bit global hash bucket).
+      const cacheMap = (svc as any).evaluationCache as Map<string, unknown>;
+      const keys = [...cacheMap.keys()];
+      expect(keys).toHaveLength(2);
+      expect(keys.some((k) => k.startsWith('ethics:biz_a:'))).toBe(true);
+      expect(keys.some((k) => k.startsWith('ethics:biz_b:'))).toBe(true);
+      // SHA-256 hex digest (64 hex chars) prevents 32-bit hash collisions across actions/tenants.
+      for (const k of keys) {
+        expect(k).toMatch(/^ethics:biz_[ab]:[0-9a-f]{64}$/);
+      }
+
+      // Circular references and BigInt values in params must not throw in hashAction.
+      const circular: Record<string, unknown> = { count: BigInt(42) };
+      circular.self = circular;
+      const circA = await svc.evaluateAction('delete_records', circular, 'biz_a');
+      expect(circA.permitted).toBe(true);
+      expect(scoreSpy).toHaveBeenCalledTimes(3);
     });
 
     it('distinguishes actions — a destructive action is not scored like a benign one', async () => {
