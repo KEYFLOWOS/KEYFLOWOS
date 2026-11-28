@@ -28,6 +28,7 @@
  * @layer  7
  */
 
+import { createHash } from 'node:crypto';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
@@ -1124,14 +1125,51 @@ export class KeyCortexEthicsService {
     };
   }
 
-  private hashAction(action: string, params: Record<string, unknown>, businessId: string): string {
-    const str = `${action}:${JSON.stringify(params)}:${businessId}`;
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      const char = str.charCodeAt(i);
-      hash = ((hash << 5) - hash + char) | 0;
+  private canonicalizeForCache(value: unknown, seen = new WeakSet<object>()): unknown {
+    if (value === null || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+      return value;
     }
-    return `ethics:${hash}`;
+    if (typeof value === 'bigint') {
+      return { __bigint: value.toString() };
+    }
+    if (value === undefined) {
+      return { __undefined: true };
+    }
+    if (typeof value === 'symbol' || typeof value === 'function') {
+      return { __nonJson: String(value) };
+    }
+    if (value instanceof Date) {
+      return { __date: Number.isNaN(value.getTime()) ? 'Invalid Date' : value.toISOString() };
+    }
+    if (typeof value === 'object') {
+      if (seen.has(value)) {
+        return { __circular: true };
+      }
+      seen.add(value);
+      try {
+        if (Array.isArray(value)) {
+          return value.map((item) => this.canonicalizeForCache(item, seen));
+        }
+        const out: Record<string, unknown> = {};
+        for (const key of Object.keys(value as Record<string, unknown>).sort()) {
+          out[key] = this.canonicalizeForCache((value as Record<string, unknown>)[key], seen);
+        }
+        return out;
+      } finally {
+        seen.delete(value);
+      }
+    }
+    return String(value);
+  }
+
+  private hashAction(action: string, params: Record<string, unknown>, businessId: string): string {
+    const payload = JSON.stringify({
+      businessId,
+      action,
+      params: this.canonicalizeForCache(params),
+    });
+    const digest = createHash('sha256').update(payload).digest('hex');
+    return `ethics:${encodeURIComponent(businessId)}:${digest}`;
   }
 
   private variance(values: number[]): number {
