@@ -192,6 +192,8 @@ describe('crm-access shared rules (P283)', () => {
       expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'ADMIN', permissionScopes: {} })).toBe('none');
       expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'STAFF', permissionScopes: ['crm'] })).toBe('none');
       expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'STAFF', permissionScopes: { crm_view: 'owned' } })).toBe('read');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'ADMIN', permissionScopes: { crm_bogus: 'x' } })).toBe('none');
+      expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'STAFF', permissionScopes: { crm_unknown: 'all' } })).toBe('none');
       expect(resolveCrmModuleLevel({ role: 'USER' }, { role: 'STAFF', permissionScopes: { crm: 'write' } })).toBe('write');
     });
   });
