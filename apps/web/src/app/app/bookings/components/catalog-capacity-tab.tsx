@@ -1011,6 +1011,7 @@ export default function CatalogCapacityTab({
             <button
               key={t.key}
               onClick={() => setSetupTab(t.key)}
+              aria-label={t.count !== undefined ? `${t.label} (${t.count})` : t.label}
               className="flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all min-h-[36px]"
               style={{
                 background: setupTab === t.key ? "hsl(var(--kf-accent1) / 0.1)" : "transparent",
@@ -1185,7 +1186,15 @@ export default function CatalogCapacityTab({
 
           <div className="kf-card p-3 space-y-2.5">
             <p className="text-[10px] text-muted-foreground">
-              Team members who handle bookings. Each can have their own availability schedule.
+              People you schedule for bookings. Each can have their own availability schedule.
+            </p>
+            <p className="text-[10px] text-muted-foreground">
+              Booking staff are not app logins: they do not sign in to KeyFlowOS. To give someone access to the app,
+              invite them in{" "}
+              <NextLink href="/app/settings/team" className="underline underline-offset-2 hover:text-foreground">
+                Settings &gt; Team
+              </NextLink>
+              .
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end">
               <div>
@@ -1223,7 +1232,7 @@ export default function CatalogCapacityTab({
             <EmptyState
               icon={Users}
               title="No staff members"
-              description="Add your first team member above. They'll be available for booking assignments."
+              description="Add the first person you schedule above. They'll be available for booking assignments."
               tip="After adding staff, set their availability in the Availability tab."
             />
           )}
