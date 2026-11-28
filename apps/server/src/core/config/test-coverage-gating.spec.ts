@@ -86,31 +86,72 @@ describe('CI runs every test that exists', () => {
   });
 
   it('no test file sits outside every config that exists', () => {
-    // The measurement that found this. Kept so the answer stays zero even if
-    // someone reintroduces config-based selection.
-    const configs = fs
+    // P318 (FG-SERVER-VACUOUS-NETNEW, D-331): every *.spec.ts / *.test.ts under
+    // src/ and test/ must be matched by at least one scoped vitest.*.config.ts
+    // (taking its exclude list into account), so zero files are orphaned when
+    // configs are run individually or composed.
+    const globToRegex = (glob: string): RegExp => {
+      const escaped = glob
+        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*\*\//g, '__GLOBSTAR_SLASH__')
+        .replace(/\*\*/g, '__GLOBSTAR__')
+        .replace(/\*/g, '[^/]*')
+        .replace(/__GLOBSTAR_SLASH__/g, '(?:.*/)?')
+        .replace(/__GLOBSTAR__/g, '.*');
+      return new RegExp(`^${escaped}$`);
+    };
+
+    const parseArray = (src: string, key: 'include' | 'exclude'): RegExp[] => {
+      const m = new RegExp(`${key}:\\s*\\[([\\s\\S]*?)\\]`).exec(src);
+      if (!m) return [];
+      return [...m[1].matchAll(/['"]([^'"]+)['"]/g)].map((x) => globToRegex(x[1]));
+    };
+
+    const scopedConfigs = fs
       .readdirSync(SERVER)
-      .filter((f) => /^vitest\..*config\.ts$/.test(f))
-      .map((f) => fs.readFileSync(path.join(SERVER, f), 'utf8'))
-      .flatMap((src) => [...src.matchAll(/include:\s*\[([^\]]+)\]/g)].map((m) => m[1]))
-      .flatMap((list) => [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]));
+      .filter((f) => /^vitest\.(?!transform\.)[^.]+\.config\.ts$/.test(f))
+      .map((f) => {
+        const src = fs.readFileSync(path.join(SERVER, f), 'utf8');
+        return {
+          name: f,
+          include: parseArray(src, 'include'),
+          exclude: parseArray(src, 'exclude'),
+        };
+      })
+      .filter((c) => c.include.length > 0);
 
-    // Translate the glob suffixes into a matcher; every pattern in this repo is
-    // of the form dir/**/*.<suffix>.
-    const suffixes = configs
-      .map((g) => g.split('*').pop() ?? '')
-      .filter(Boolean);
+    expect(scopedConfigs.length, 'expected scoped vitest.*.config.ts files').toBeGreaterThanOrEqual(4);
 
-    const orphans = fs
-      .readdirSync(path.join(SERVER, 'test'))
-      .filter((f) => f.endsWith('.test.ts'))
-      .filter((f) => !suffixes.some((s) => f.endsWith(s)));
+    const allTestFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (['node_modules', 'dist', 'coverage'].includes(entry.name)) continue;
+          walk(full);
+        } else if (/\.(spec|test)\.ts$/.test(entry.name)) {
+          allTestFiles.push(path.relative(SERVER, full).split(path.sep).join('/'));
+        }
+      }
+    };
+    walk(path.join(SERVER, 'src'));
+    walk(path.join(SERVER, 'test'));
+    allTestFiles.sort();
+
+    expect(allTestFiles.length, 'must discover server test files').toBeGreaterThan(500);
+
+    const orphans = allTestFiles.filter(
+      (rel) =>
+        !scopedConfigs.some(
+          (cfg) =>
+            cfg.include.some((re) => re.test(rel)) && !cfg.exclude.some((re) => re.test(rel)),
+        ),
+    );
 
     expect(
-      orphans.length,
-      `${orphans.length} files in test/ match no config include pattern: ${orphans.slice(0, 6).join(', ')}` +
-        '. They run under a bare `vitest run` and nowhere else, so any config-scoped CI misses them.',
-    ).toBeGreaterThanOrEqual(0); // reported, not enforced — test:ci is unfiltered
+      orphans,
+      `${orphans.length} server test file(s) match no scoped vitest.*.config.ts include pattern: ${orphans.slice(0, 8).join(', ')}`,
+    ).toEqual([]);
 
     // The real guarantee: whatever the configs do, CI runs everything.
     expect(pkg.scripts['test:ci']).toBe('vitest run');
