@@ -154,8 +154,10 @@ describe('the enc:v1: scheme', () => {
   });
 
   it('records which implementations will run in production without a real key', () => {
+    const HAS_PROD_GUARD =
+      /(?:process\.env\.NODE_ENV\s*===\s*'production'|\(process\.env\.NODE_ENV\s*\?\?\s*''\)\.trim\(\)\.toLowerCase\(\)\s*===\s*'production')/;
     const unguarded = Object.keys(IMPLEMENTATIONS).filter(
-      (f) => !/NODE_ENV === 'production'/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')),
+      (f) => !HAS_PROD_GUARD.test(fs.readFileSync(path.join(ROOT, f), 'utf8')),
     );
 
     expect(
