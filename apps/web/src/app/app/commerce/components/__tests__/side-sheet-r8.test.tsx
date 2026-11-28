@@ -35,6 +35,7 @@ import { ConfirmDialog as FinanceConfirmDialog } from "@/app/app/finance/compone
 import { ContactSelect } from "@/components/contacts/contact-select";
 import { BillPayDialog } from "@/app/app/expenses/components/bill-pay-dialog";
 import { isTopmostLayer, hasOpenLayers, useOverlayLayer } from "@/components/ui/overlay-stack";
+import { useRouteKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import type { Expense } from "@/lib/client";
 
 beforeEach(() => {
@@ -94,6 +95,20 @@ describe("IME (A2, F1): an Escape that ends a composition closes no layer", () =
       expect(closePay, "a composition's Escape closed Pay").not.toHaveBeenCalled();
       fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
       expect(closePay, "control: a plain Escape closes Pay").toHaveBeenCalledTimes(1);
+    });
+    it(`BillPayDialog (${how}): a composition's Escape is not kept from the window (Pay does not swallow it)`, async () => {
+      const atWindow = vi.fn();
+      window.addEventListener("keydown", atWindow);
+      try {
+        render(<BillPayDialog businessId="biz_r8" bill={BILL} onClose={() => {}} onPaid={() => {}} isCurrentBusiness={() => true} />);
+        await settle();
+        fireEvent.keyDown(document.activeElement ?? document.body, init);
+        expect(atWindow, "Pay kept a composition's Escape from the window").toHaveBeenCalledTimes(1);
+        fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+        expect(atWindow, "control: Pay keeps its own Escape from the window").toHaveBeenCalledTimes(1);
+      } finally {
+        window.removeEventListener("keydown", atWindow);
+      }
     });
   }
 });
@@ -280,6 +295,14 @@ describe("F5: focus on a button the action's start disables moves to the dialog"
     view.rerender(<FinanceConfirmDialog open loading title="Task" description="Review it." onConfirm={() => {}} onCancel={() => {}}><input aria-label="Title" /></FinanceConfirmDialog>);
     expect(document.activeElement).toBe(field);
   });
+  it("control: focus on a child button the action's start does not disable stays when loading turns on", async () => {
+    const view = render(<FinanceConfirmDialog open title="Task" description="Review it." onConfirm={() => {}} onCancel={() => {}}><button>Pick a date</button></FinanceConfirmDialog>);
+    await settle();
+    const pick = screen.getByRole("button", { name: "Pick a date" });
+    act(() => { pick.focus(); });
+    view.rerender(<FinanceConfirmDialog open loading title="Task" description="Review it." onConfirm={() => {}} onCancel={() => {}}><button>Pick a date</button></FinanceConfirmDialog>);
+    expect(document.activeElement, "focus left a button that stays live").toBe(pick);
+  });
 });
 
 describe("F7: finance's dialog, closing, does nothing on a click", () => {
@@ -295,5 +318,31 @@ describe("F7: finance's dialog, closing, does nothing on a click", () => {
     fireEvent.click(screen.getByRole("button", { name: "Confirm", hidden: true }));
     expect(cancel, "a click on the closing dialog cancelled it again").not.toHaveBeenCalled();
     expect(confirm, "a click on the closing dialog confirmed it").not.toHaveBeenCalled();
+  });
+});
+
+describe("F8: kf:escape (the back gesture) closes the topmost layer only", () => {
+  it("a dialog opened over a sheet: the first kf:escape cancels the dialog, the next closes the sheet", async () => {
+    const log: string[] = [];
+    function Page() {
+      useRouteKeyboardShortcuts();
+      const [ask, setAsk] = useState(false);
+      const [sheet, setSheet] = useState(true);
+      return (
+        <>
+          <SideSheet open={sheet} onClose={() => { log.push("sheet"); setSheet(false); }} title="Edit"><button onClick={() => setAsk(true)}>Ask</button></SideSheet>
+          <ConfirmDialog open={ask} title="Leave?" message="Unsaved." onConfirm={() => {}} onCancel={() => { log.push("dialog"); setAsk(false); }} />
+        </>
+      );
+    }
+    render(<Page />);
+    await settle();
+    fireEvent.click(screen.getByRole("button", { name: "Ask" }));
+    await settle();
+    act(() => { window.dispatchEvent(new CustomEvent("kf:escape")); });
+    expect(log, "the back gesture closed a layer under the topmost one").toEqual(["dialog"]);
+    await settle();
+    act(() => { window.dispatchEvent(new CustomEvent("kf:escape")); });
+    expect(log).toEqual(["dialog", "sheet"]);
   });
 });
