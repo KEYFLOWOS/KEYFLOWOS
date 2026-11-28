@@ -1,4 +1,4 @@
-import { Injectable, Logger, Inject, Optional, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { GmailService } from '../commerce/gmail.service';
@@ -39,8 +39,8 @@ export class AiMessageSenderService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Optional() @Inject(GmailService) private readonly gmail: GmailService | undefined,
-    @Optional() @Inject(forwardRef(() => WhatsAppService)) private readonly whatsapp: WhatsAppService | undefined,
+    @Inject(forwardRef(() => GmailService)) private readonly gmail: GmailService,
+    @Inject(forwardRef(() => WhatsAppService)) private readonly whatsapp: WhatsAppService,
     @Inject(TimelineService) private readonly timeline: TimelineService,
   ) {}
 
