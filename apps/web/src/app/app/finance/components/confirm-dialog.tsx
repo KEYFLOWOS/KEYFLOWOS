@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useRef } from "react";
+import React, { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertTriangle } from "lucide-react";
 import { useTopmostEscape } from "@/components/ui/overlay-stack";
@@ -41,7 +41,14 @@ export function ConfirmDialog({
   // confirmed action is in flight (loading): Escape, Cancel and the backdrop then do nothing.
   const overlayRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const cancel = () => { if (!loading) onCancel(); };
+  // R8 (F7): while it animates out (closed), the dialog does nothing on a click. AnimatePresence renders the exiting
+  // dialog as it last was (its handlers from while it was open), so whether it is still open is read through a ref.
+  const openRef = useRef(open);
+  useLayoutEffect(() => {
+    openRef.current = open;
+  });
+  const cancel = () => { if (openRef.current && !loading) onCancel(); };
+  const confirm = () => { if (openRef.current && !loading) onConfirm(); };
   useTopmostEscape(open, overlayRef, cancel);
   // R7-5: a dialog (role, aria-modal, labelled by its title, described by its description); focus moves to Cancel
   // when it opens and back to what had it when it closes.
@@ -54,6 +61,13 @@ export function ConfirmDialog({
     (cancelRef.current && !cancelRef.current.disabled ? cancelRef.current : dialogRef.current)?.focus();
     return () => { if (opener instanceof HTMLElement && opener.isConnected) opener.focus(); };
   }, [open]);
+  // R8 (F5): the action's start disables the button that has focus (Confirm, pressed; or Cancel), and the browser
+  // drops focus from a disabled button to <body>: focus moves to the dialog itself first.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    const active = document.activeElement;
+    if (loading && dialog && active instanceof HTMLButtonElement && active.disabled && dialog.contains(active)) dialog.focus();
+  }, [loading]);
 
   return (
     <AnimatePresence>
@@ -102,7 +116,7 @@ export function ConfirmDialog({
                 {cancelLabel}
               </button>
               <button
-                onClick={onConfirm}
+                onClick={confirm}
                 disabled={loading}
                 className={`flex-1 px-4 py-2.5 rounded-xl text-xs font-medium transition-colors border disabled:opacity-50 ${style.btn}`}
               >

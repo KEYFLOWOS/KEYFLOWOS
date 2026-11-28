@@ -13,7 +13,7 @@ import { useContactSearch } from "@/hooks/use-contact-search";
 import { createContact } from "@/lib/client";
 import { apiGet } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
-import { useTopmostEscape } from "@/components/ui/overlay-stack";
+import { isComposingKey, useTopmostEscape } from "@/components/ui/overlay-stack";
 import { moduleEvents } from "@/lib/module-events";
 import { useRefusal, answerFromThrown } from "@/lib/failure-kit";
 import { ContactChip } from "./contact-chip";
@@ -220,6 +220,8 @@ export function ContactSelect({
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
+      // P263 R8 (A2): an Escape that ends an IME composition is the composition's: the list stays open
+      if (e.key === "Escape" && isComposingKey(e.nativeEvent)) return;
       if (e.key === "Escape") {
         // P263 R6-5: an Escape that closes the open list is the list's: a sheet or dialog around it stays open
         if (open) {

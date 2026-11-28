@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { Button } from "@keyflow/ui";
 import { useTopmostEscape } from "@/components/ui/overlay-stack";
 
@@ -51,10 +51,20 @@ export function ConfirmDialog({
     (cancelRef.current && !cancelRef.current.disabled ? cancelRef.current : overlayRef.current)?.focus();
     return () => { if (opener instanceof HTMLElement && opener.isConnected) opener.focus(); };
   }, [open]);
+  // R8 (F5): the action's start disables the button that has focus (Confirm, pressed; or Cancel), and the browser
+  // drops focus from a disabled button to <body>: focus moves to the dialog itself first.
+  useLayoutEffect(() => {
+    const overlay = overlayRef.current;
+    const active = document.activeElement;
+    if (inFlight && overlay && active instanceof HTMLButtonElement && active.disabled && overlay.contains(active)) overlay.focus();
+  }, [inFlight]);
+  // R8 (A8): each dialog is labelled and described by its own title and message (two can be open at once).
+  const titleId = useId();
+  const messageId = useId();
   if (!open) return null;
 
   return (
-    <div ref={overlayRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center outline-none" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-desc">
+    <div ref={overlayRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center outline-none" role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={messageId}>
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={cancel}
@@ -62,8 +72,8 @@ export function ConfirmDialog({
         aria-label="Close dialog"
       />
       <div className="relative z-10 w-full max-w-md mx-4 rounded-xl border border-border/60 bg-slate-900/95 backdrop-blur-xl p-6 shadow-2xl">
-        <h3 className="text-lg font-semibold mb-2" id="confirm-dialog-title">{title}</h3>
-        <p className="text-sm text-muted-foreground mb-6" id="confirm-dialog-desc">{message}</p>
+        <h3 className="text-lg font-semibold mb-2" id={titleId}>{title}</h3>
+        <p className="text-sm text-muted-foreground mb-6" id={messageId}>{message}</p>
         <div className="flex justify-end gap-2">
           <Button ref={cancelRef} variant="subtle" onClick={cancel} disabled={inFlight}>
             {cancelLabel}

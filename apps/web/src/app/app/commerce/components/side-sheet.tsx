@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 // P274-4, R6-11: Escape closes only the topmost layer (sheets and the dialogs opened over them)
-import { useTopmostEscape } from "@/components/ui/overlay-stack";
+import { focusIsInLayerAbove, useTopmostEscape } from "@/components/ui/overlay-stack";
 
 /** No store to subscribe to: useSyncExternalStore here only tells the server render (and hydration) from the client. */
 const subscribeNothing = () => () => {};
@@ -135,7 +135,8 @@ export function SideSheet({
     const overlay = overlayRef.current;
     const frame = requestAnimationFrame(() => {
       const panel = panelRef.current;
-      if (panel && !panel.contains(document.activeElement)) panel.focus();
+      // R8 (A6): nor if focus is in a layer above this sheet (a dialog opened with it in the same commit)
+      if (panel && !panel.contains(document.activeElement) && !focusIsInLayerAbove(overlay)) panel.focus();
     });
     return () => {
       cancelAnimationFrame(frame);

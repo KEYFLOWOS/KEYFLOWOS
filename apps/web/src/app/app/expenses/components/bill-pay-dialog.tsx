@@ -20,7 +20,7 @@ import { payBill } from "@/lib/api/finance";
 import { toast } from "sonner";
 import { readState, refusalMessage } from "@/lib/failure-kit";
 import { canStartFor, formatCurrency, refusedStart, useShownBusiness } from "./expense-utils";
-import { isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
+import { isComposingKey, isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 const FOCUSABLE = "select:not([disabled]), button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])";
 
@@ -105,6 +105,8 @@ export function BillPayDialog({
       const form = formRef.current;
       if (!form) return;
       if (e.key === "Escape") {
+        // P263 R8 (A2): an Escape that ends an IME composition is the composition's, not Pay's
+        if (isComposingKey(e)) return;
         // P263 R7-1: the overlay stack's one listener takes Pay's Escape when Pay is the topmost layer (and closes it,
         // except while a pay is in flight); here it is only kept from the window, where the app's own Escape shortcut
         // (use-keyboard-shortcuts) would also go from this expense to the list.
