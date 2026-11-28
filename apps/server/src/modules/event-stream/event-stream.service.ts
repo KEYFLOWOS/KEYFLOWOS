@@ -124,16 +124,27 @@ export function canReadStreamEvent(envelope: StreamEnvelope, sight: ModuleSight)
     return mods.every((m) => sight(m));
   }
 
-  if (type === 'anomaly.detected' || type.startsWith('anomaly.')) {
+  if (type.startsWith('anomaly.')) {
     if (!sight('operations')) return false;
+    const rawDetails = payloadObj?.details;
     const detailsObj =
-      payloadObj?.details && typeof payloadObj.details === 'object' && !Array.isArray(payloadObj.details)
-        ? (payloadObj.details as Record<string, unknown>)
+      rawDetails && typeof rawDetails === 'object' && !Array.isArray(rawDetails)
+        ? (rawDetails as Record<string, unknown>)
         : null;
+    if (rawDetails !== undefined && rawDetails !== null && !detailsObj) {
+      return false;
+    }
     const entityType = detailsObj?.entityType;
     const anomalyType = typeof payloadObj?.anomalyType === 'string' ? payloadObj.anomalyType : null;
     const mods = new Set<CanonicalModule>();
-    for (const m of resolveLinkedModules(entityType) ?? []) mods.add(m);
+    if (entityType !== undefined && entityType !== null) {
+      const entityMods = resolveLinkedModules(entityType);
+      if (!entityMods) {
+        for (const m of ALL_EVENT_DOMAIN_MODULES) mods.add(m);
+      } else {
+        for (const m of entityMods) mods.add(m);
+      }
+    }
     for (const m of modulesFromIdentifiers(anomalyType)) mods.add(m);
     if (mods.size === 0) {
       return ALL_EVENT_DOMAIN_MODULES.every((m) => sight(m));
@@ -157,12 +168,15 @@ export class EventStreamService implements OnModuleInit {
     businessId: string,
     predicate: (envelope: StreamEnvelope) => boolean | Promise<boolean> = () => false,
   ): { observable: Observable<StreamEnvelope>; cleanup: () => void } {
-    let activeCleanup: (() => void) | null = null;
+    const activeTeardowns = new Set<() => void>();
     let disposedBeforeSubscribe = false;
 
     const cleanup = () => {
       disposedBeforeSubscribe = true;
-      activeCleanup?.();
+      for (const teardown of [...activeTeardowns]) {
+        teardown();
+      }
+      activeTeardowns.clear();
     };
 
     const observable = new Observable<StreamEnvelope>((subscriber) => {
@@ -177,19 +191,26 @@ export class EventStreamService implements OnModuleInit {
       this.streams.set(businessId, set);
 
       let cleaned = false;
+      let innerSub: { unsubscribe: () => void } | null = null;
       const teardown = () => {
         if (cleaned) return;
         cleaned = true;
+        activeTeardowns.delete(teardown);
+        innerSub?.unsubscribe();
+        innerSub = null;
         const s = this.streams.get(businessId);
         if (s) {
           s.delete(subject);
           if (s.size === 0) this.streams.delete(businessId);
         }
         subject.complete();
+        if (!subscriber.closed) {
+          subscriber.complete();
+        }
       };
-      activeCleanup = teardown;
+      activeTeardowns.add(teardown);
 
-      const innerSub = subject
+      innerSub = subject
         .pipe(
           concatMap((envelope) =>
             from(
@@ -205,7 +226,6 @@ export class EventStreamService implements OnModuleInit {
         .subscribe(subscriber);
 
       return () => {
-        innerSub.unsubscribe();
         teardown();
       };
     });

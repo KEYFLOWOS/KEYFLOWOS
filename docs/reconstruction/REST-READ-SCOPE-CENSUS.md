@@ -92,7 +92,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `WebhooksController.list` | GET | `/webhooks/businesses/:businessId/webhooks` | secret-read | `settings:read` — signing secret selected for settings admin only (CR-5) and per-webhook event-read check (SV-5); receiver URL origin-only below `settings:write` (SEC-3) |
 | `WhatsAppController.getConfig` | GET | `/whatsapp/businesses/:businessId/config` | secret-read | tokens masked via `WhatsAppService.getConfigView` with `check:isConfigOwner` (R0-SEC2, `whatsapp-config-authority`) |
 
-## Remaining Membership-Only GET Routes by Controller
+## Remaining Membership-Only GET/SSE Routes by Controller
 
 ### `core/connectors/connector.controller.ts` (7)
 

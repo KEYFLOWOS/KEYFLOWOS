@@ -12,6 +12,7 @@ import {
   stripConnectionSecrets,
   stripDestinationSecrets,
 } from '../communications/channel-secret-redaction';
+import { backstopTextStatesMoney } from '../key-cortex/memory-class-read-projection';
 import { MODULE_SCOPE_KEY, ModuleScopeGuard } from '../../core/auth/module-scope.guard';
 
 function makePrisma(memberships: Record<string, { role: string; permissionScopes: unknown }>) {
@@ -296,14 +297,17 @@ describe('P314 FG-SEC-READ-CENSUS-SECRETS-SSE: SSE reader-sight isolation, dynam
       realtimeService,
     );
 
-    // Non-canonical sourceModule='finance' with innocent non-money title -> MUST map to ['revenue'] and block staff_ops!
+    // Non-canonical sourceModule='finance' with genuinely non-money title -> MUST map to ['revenue'] and block staff_ops!
+    const nonMoneyFinanceTitle = 'Review weekly Monday checklist';
+    expect(backstopTextStatesMoney(nonMoneyFinanceTitle)).toBe(false);
     await cmdSvc.create('biz_1', {
-      title: 'Review weekly ledger signoff',
+      title: nonMoneyFinanceTitle,
       category: 'review',
       sourceModule: 'finance',
     } as any);
-    // bulkComplete of marketing item -> MUST carry requiredModules: ['content'] and block staff_ops!
+    // bulkComplete & bulkDismiss of marketing items -> MUST carry requiredModules: ['content'] and block staff_ops!
     await cmdSvc.bulkComplete('biz_1', ['cmd_mkt_bulk']);
+    await cmdSvc.bulkDismiss('biz_1', ['cmd_mkt_bulk']);
 
     // Direct emits: ops-only command, expense-only command, flow.run_started, flow.run_failed with money error, secret pattern, circular payload
     realtimeService.emit({
@@ -365,6 +369,7 @@ describe('P314 FG-SEC-READ-CENSUS-SECRETS-SSE: SSE reader-sight isolation, dynam
     expect(ownerWire.map((e) => `${e.type}:${(e.payload as any).id ?? (e.payload as any).runId ?? (e.payload as any).count}`)).toEqual([
       'command.created:cmd_fin_real',
       'command.bulk_completed:1',
+      'command.bulk_dismissed:1',
       'command.created:cmd_ops',
       'command.created:cmd_exp',
       'flow.run_started:run_clean',
@@ -389,12 +394,134 @@ describe('P314 FG-SEC-READ-CENSUS-SECRETS-SSE: SSE reader-sight isolation, dynam
     expect(defaultClosed).toEqual([]);
     expect(badUserWire).toEqual([]);
 
-    // Non-canonical sourceModule resolution sanity
+    // Non-canonical sourceModule, category & actionType resolution sanity
     expect(resolveCommandSourceModules('finance')).toEqual(['revenue']);
     expect(resolveCommandSourceModules('marketing')).toEqual(['content']);
     expect(resolveCommandSourceModules('temporal')).toEqual(['bookings']);
     expect(resolveCommandSourceModules('KEY_AI')).toEqual(['ai']);
+    expect(
+      resolveCommandSourceModules('KEY_AI', {
+        sourceType: 'do_it_for_me',
+        category: 'MONEY',
+        actionType: 'invoice_reminder',
+        namesContact: true,
+      }),
+    ).toEqual(['ai', 'crm', 'revenue']);
+    expect(
+      resolveCommandSourceModules('FLOW', {
+        category: 'MONEY',
+        actionType: 'CATEGORIZE_EXPENSE',
+      }),
+    ).toEqual(['automations', 'expenses', 'revenue']);
     expect(resolveCommandSourceModules('unknown_future_mod').length).toBeGreaterThanOrEqual(8);
+
+    // Custom predicate with circular payload in streamForBusiness must drop fail-closed without terminating stream
+    const customWire: string[] = [];
+    const customSub = realtimeService
+      .streamForBusiness('biz_1', () => true)
+      .subscribe((m) => customWire.push(String(m.data)));
+    const circDirect: Record<string, unknown> = { id: 'c_direct' };
+    circDirect.self = circDirect;
+    realtimeService.emit({ businessId: 'biz_1', type: 'command.created', payload: circDirect });
+    realtimeService.emit({ businessId: 'biz_1', type: 'command.created', payload: { id: 'c_ok_after' } });
+    await flushAsync();
+    expect(customWire.some((w) => w.includes('c_ok_after'))).toBe(true);
+    customSub.unsubscribe();
+
+    // CommandService.assign to CONTACT & complete on KEY_AI MONEY/CATEGORIZE_EXPENSE items enforce crm/revenue/expenses
+    const assignWireNoCrm: Array<Record<string, unknown>> = [];
+    const assignWireNoRev: Array<Record<string, unknown>> = [];
+    memberships['staff_ops_no_crm:biz_1'] = {
+      role: 'STAFF',
+      permissionScopes: { operations: 'read', crm: 'none', revenue: 'none', expenses: 'none', ai: 'read' },
+    };
+    memberships['staff_ai_crm_no_rev:biz_1'] = {
+      role: 'STAFF',
+      permissionScopes: { operations: 'read', crm: 'read', ai: 'read', revenue: 'none', expenses: 'none' },
+    };
+    const sNoCrm = ctrl.events('biz_1', { user: { id: 'staff_ops_no_crm' } }).subscribe((m: MessageEvent) =>
+      assignWireNoCrm.push(JSON.parse(String(m.data))),
+    );
+    const sNoRev = ctrl.events('biz_1', { user: { id: 'staff_ai_crm_no_rev' } }).subscribe((m: MessageEvent) =>
+      assignWireNoRev.push(JSON.parse(String(m.data))),
+    );
+    const assignCmdPrisma = {
+      client: {
+        commandItem: {
+          findFirst: vi.fn(async ({ where }: any) => {
+            if (where.id === 'cmd_assign_1') {
+              return {
+                id: 'cmd_assign_1',
+                businessId: 'biz_1',
+                title: 'Ops checklist',
+                status: 'OPEN',
+                sourceModule: 'operations',
+                sourceType: null,
+                category: 'WORK',
+                actionType: null,
+                ownerType: null,
+                ownerId: null,
+                contactId: null,
+                owedToType: null,
+                owedToId: null,
+                entityType: null,
+                entityId: null,
+              };
+            }
+            return {
+              id: 'cmd_money_comp',
+              businessId: 'biz_1',
+              title: 'Follow up with Acme',
+              status: 'OPEN',
+              sourceModule: 'KEY_AI',
+              sourceType: 'do_it_for_me',
+              category: 'MONEY',
+              actionType: 'invoice_reminder',
+              ownerType: 'CONTACT',
+              ownerId: 'contact_1',
+              contactId: null,
+              owedToType: null,
+              owedToId: null,
+              entityType: null,
+              entityId: null,
+            };
+          }),
+          update: vi.fn(async ({ where, data }: any) => ({
+            id: where.id,
+            businessId: 'biz_1',
+            title: where.id === 'cmd_assign_1' ? 'Ops checklist' : 'Follow up with Acme',
+            status: data.status ?? 'OPEN',
+            sourceModule: where.id === 'cmd_assign_1' ? 'operations' : 'KEY_AI',
+            sourceType: where.id === 'cmd_assign_1' ? null : 'do_it_for_me',
+            category: where.id === 'cmd_assign_1' ? 'WORK' : 'MONEY',
+            actionType: where.id === 'cmd_assign_1' ? null : 'invoice_reminder',
+            ownerType: data.ownerType ?? 'CONTACT',
+            ownerId: data.ownerId ?? 'contact_1',
+            contactId: null,
+            owedToType: null,
+            owedToId: null,
+            entityType: null,
+            entityId: null,
+          })),
+        },
+        contact: { findFirst: vi.fn(async () => ({ id: 'contact_1' })) },
+      },
+    } as any;
+    const assignCmdSvc = new CommandService(
+      assignCmdPrisma,
+      { recordEvent: vi.fn(async () => undefined) } as any,
+      { create: vi.fn(async () => undefined) } as any,
+      realtimeService,
+    );
+    await assignCmdSvc.assign('biz_1', 'cmd_assign_1', 'CONTACT', 'contact_1');
+    await assignCmdSvc.complete('biz_1', 'cmd_money_comp');
+    await flushAsync();
+    // staff_ops_no_crm must NOT receive command.assigned for CONTACT owner
+    expect(assignWireNoCrm).toEqual([]);
+    // staff_ai_crm_no_rev receives command.assigned (has ops+crm) but NOT command.completed for MONEY/invoice_reminder (lacks revenue)
+    expect(assignWireNoRev.map((e) => e.type)).toEqual(['command.assigned']);
+    sNoCrm.unsubscribe();
+    sNoRev.unsubscribe();
 
     defaultSub.unsubscribe();
     s1.unsubscribe();
@@ -403,6 +530,40 @@ describe('P314 FG-SEC-READ-CENSUS-SECRETS-SSE: SSE reader-sight isolation, dynam
     s4.unsubscribe();
     s5.unsubscribe();
     s6.unsubscribe();
+  });
+
+  it('EventStreamService fails closed on anomaly.* with unmapped details.entityType or non-object details even when anomalyType matches a module', async () => {
+    const streamService = new EventStreamService();
+    const prisma = makePrisma({
+      'owner_1:biz_1': { role: 'OWNER', permissionScopes: null },
+      'staff_ops_crm:biz_1': {
+        role: 'STAFF',
+        permissionScopes: { operations: 'read', crm: 'read', revenue: 'none', settings: 'none' },
+      },
+    });
+    const ctrl = new (EventStreamController as any)(streamService, prisma);
+    const ownerEv: StreamEnvelope[] = [];
+    const staffEv: StreamEnvelope[] = [];
+    const s1 = ctrl.streamEvents('biz_1', { user: { id: 'owner_1' } }).subscribe((e: StreamEnvelope) => ownerEv.push(e));
+    const s2 = ctrl.streamEvents('biz_1', { user: { id: 'staff_ops_crm' } }).subscribe((e: StreamEnvelope) => staffEv.push(e));
+
+    // Matched anomalyType ('contact_cycle' -> crm) + unmapped entityType ('PortalAccess') -> fails closed to ALL_EVENT_DOMAIN_MODULES (OWNER sees, staff_ops_crm blocked)
+    streamService.broadcast('biz_1', 'anomaly.detected', {
+      anomalyType: 'contact_cycle',
+      details: { entityType: 'PortalAccess', entityId: 'pa_1' },
+    });
+    // Non-object details -> fails closed for EVERYONE including OWNER
+    streamService.broadcast('biz_1', 'anomaly.detected', {
+      anomalyType: 'contact_cycle',
+      details: 'malformed_string_details',
+    });
+    await flushAsync();
+
+    expect(ownerEv).toHaveLength(1);
+    expect((ownerEv[0].data.payload as any).details.entityType).toBe('PortalAccess');
+    expect(staffEv).toEqual([]);
+    s1.unsubscribe();
+    s2.unsubscribe();
   });
 
   it('CommunicationsController.getContent enforces ModuleScopeGuard + content:read and stripConnectionSecrets redacts providerMeta and enc:v2: values', () => {
@@ -460,5 +621,98 @@ describe('P314 FG-SEC-READ-CENSUS-SECRETS-SSE: SSE reader-sight isolation, dynam
         minLevel: 'read',
       });
     }
+  });
+
+  it('SSE streams survive BigInt payloads and rejecting membership lookups fail-closed while preserving concatMap FIFO order and idempotent cleanup()', async () => {
+    const streamService = new EventStreamService();
+    const realtimeService = new RealtimeService();
+
+    // 1. cleanup() before subscribe completes immediately and leaves 0 connections
+    const preDisposed = streamService.subscribe('biz_clean', () => true);
+    preDisposed.cleanup();
+    let preCompleted = false;
+    preDisposed.observable.subscribe({ complete: () => { preCompleted = true; } });
+    expect(preCompleted).toBe(true);
+    expect(streamService.getConnectionCount('biz_clean')).toBe(0);
+
+    // 2. Multi-subscribe + idempotent double cleanup() cleans up ALL subjects and suppresses in-flight emissions
+    const multi = streamService.subscribe(
+      'biz_clean',
+      async () => {
+        await new Promise((r) => setTimeout(r, 20));
+        return true;
+      },
+    );
+    const lateReceived: StreamEnvelope[] = [];
+    multi.observable.subscribe((e) => lateReceived.push(e));
+    multi.observable.subscribe((e) => lateReceived.push(e));
+    expect(streamService.getConnectionCount('biz_clean')).toBe(2);
+    streamService.broadcast('biz_clean', 'task.assigned', { taskId: 't_inflight', taskType: 'ContactTask' });
+    multi.cleanup();
+    multi.cleanup(); // idempotent second call must not throw
+    expect(streamService.getConnectionCount('biz_clean')).toBe(0);
+    await new Promise((r) => setTimeout(r, 35));
+    expect(lateReceived).toEqual([]);
+
+    // 3. Rejecting prisma.client.membership.findUnique on first lookup fails closed without terminating stream,
+    //    and delayed-first / fast-second async lookups preserve FIFO order under concatMap, plus BigInt survival
+    let eventStreamCall = 0;
+    const flakyEsPrisma = {
+      client: {
+        membership: {
+          findUnique: vi.fn(async () => {
+            eventStreamCall += 1;
+            if (eventStreamCall === 1) throw new Error('transient DB timeout');
+            if (eventStreamCall === 2) {
+              await new Promise((r) => setTimeout(r, 20));
+              return { role: 'OWNER', permissionScopes: null };
+            }
+            return { role: 'OWNER', permissionScopes: null };
+          }),
+        },
+      },
+    } as any;
+    const esCtrl = new (EventStreamController as any)(streamService, flakyEsPrisma);
+    const esOut: string[] = [];
+    const esSub = esCtrl.streamEvents('biz_flaky', { user: { id: 'owner_1' } }).subscribe((e: StreamEnvelope) =>
+      esOut.push(String((e.data.payload as any).taskId)),
+    );
+    streamService.broadcast('biz_flaky', 'task.assigned', { taskId: 't_err_dropped', taskType: 'ContactTask' });
+    streamService.broadcast('biz_flaky', 'task.assigned', { taskId: 't_first_slow', taskType: 'ContactTask' });
+    streamService.broadcast('biz_flaky', 'task.assigned', { taskId: 't_bigint', taskType: 'ContactTask', big: BigInt(42) });
+    streamService.broadcast('biz_flaky', 'task.assigned', { taskId: 't_second_fast', taskType: 'ContactTask' });
+
+    let rtCall = 0;
+    const flakyRtPrisma = {
+      client: {
+        membership: {
+          findUnique: vi.fn(async () => {
+            rtCall += 1;
+            if (rtCall === 1) throw new Error('transient DB timeout');
+            if (rtCall === 2) {
+              await new Promise((r) => setTimeout(r, 20));
+              return { role: 'OWNER', permissionScopes: null };
+            }
+            return { role: 'OWNER', permissionScopes: null };
+          }),
+        },
+      },
+    } as any;
+    const rtCtrl = new (RealtimeController as any)(realtimeService, flakyRtPrisma);
+    const rtOut: string[] = [];
+    const rtSub = rtCtrl.events('biz_flaky', { user: { id: 'owner_1' } }).subscribe((m: MessageEvent) =>
+      rtOut.push(String(JSON.parse(String(m.data)).payload.id)),
+    );
+    realtimeService.emit({ businessId: 'biz_flaky', type: 'command.created', payload: { id: 'r_err_dropped' } });
+    realtimeService.emit({ businessId: 'biz_flaky', type: 'command.created', payload: { id: 'r_first_slow' } });
+    realtimeService.emit({ businessId: 'biz_flaky', type: 'command.created', payload: { id: 'r_bigint', big: BigInt(99) } });
+    realtimeService.emit({ businessId: 'biz_flaky', type: 'command.created', payload: { id: 'r_second_fast' } });
+
+    await new Promise((r) => setTimeout(r, 60));
+
+    expect(esOut).toEqual(['t_first_slow', 't_second_fast']);
+    expect(rtOut).toEqual(['r_first_slow', 'r_second_fast']);
+    esSub.unsubscribe();
+    rtSub.unsubscribe();
   });
 });

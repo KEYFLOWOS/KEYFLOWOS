@@ -48,11 +48,13 @@ function commandRequiredModules(
     sourceModule?: string | null;
     sourceType?: string | null;
     category?: string | null;
+    actionType?: string | null;
   },
 ) {
   return resolveCommandSourceModules(item.sourceModule, {
     sourceType: item.sourceType,
     category: item.category,
+    actionType: item.actionType,
     namesContact: contactsNamedBy(item).length > 0,
   });
 }
@@ -659,7 +661,7 @@ export class CommandService {
       businessId,
       type: 'command.assigned',
       payload: { id: item.id, title: channelTitle(existing, item), ownerType, ownerId },
-      requiredModules: commandRequiredModules(existing),
+      requiredModules: [...new Set([...commandRequiredModules(existing), ...commandRequiredModules(item)])],
     });
     return item;
   }

@@ -59,6 +59,15 @@ const SOURCE_MODULE_ALIASES: Readonly<Record<string, readonly CanonicalModule[]>
   orders: ['storefront'],
 };
 
+const COMMAND_CATEGORY_ALIASES: Readonly<Record<string, readonly CanonicalModule[]>> = {
+  money: ['revenue'],
+  sales: ['revenue'],
+  marketing: ['content'],
+  governance: ['settings', 'ai'],
+  time: ['bookings'],
+  people: ['crm'],
+};
+
 function safeStringifyPayload(value: unknown): string | null {
   try {
     const serialized = JSON.stringify(value ?? null);
@@ -70,12 +79,17 @@ function safeStringifyPayload(value: unknown): string | null {
 
 /**
  * Resolves a raw `CommandItem.sourceModule` (plus optional `sourceType`, `category`,
- * and contact-naming flag) into canonical modules. Any non-empty unrecognized
- * `sourceModule` fails closed to `ALL_EVENT_DOMAIN_MODULES`.
+ * `actionType`, and contact-naming flag) into canonical modules. Any non-empty
+ * unrecognized `sourceModule` fails closed to `ALL_EVENT_DOMAIN_MODULES`.
  */
 export function resolveCommandSourceModules(
   rawSourceModule?: string | null,
-  opts?: { sourceType?: string | null; category?: string | null; namesContact?: boolean },
+  opts?: {
+    sourceType?: string | null;
+    category?: string | null;
+    actionType?: string | null;
+    namesContact?: boolean;
+  },
 ): CanonicalModule[] {
   const mods = new Set<CanonicalModule>();
 
@@ -95,8 +109,22 @@ export function resolveCommandSourceModules(
     }
   }
 
-  for (const m of modulesFromIdentifiers(opts?.sourceType, opts?.category)) {
+  if (typeof opts?.category === 'string' && opts.category.trim().length > 0) {
+    const catLower = opts.category.trim().toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(COMMAND_CATEGORY_ALIASES, catLower)) {
+      for (const m of COMMAND_CATEGORY_ALIASES[catLower]) mods.add(m);
+    }
+  }
+
+  for (const m of modulesFromIdentifiers(opts?.sourceType, opts?.category, opts?.actionType)) {
     mods.add(m);
+  }
+  const metaTexts = [opts?.sourceType, opts?.category, opts?.actionType];
+  if (metaTexts.some((t) => backstopTextStatesMoney(t))) {
+    mods.add('revenue');
+  }
+  if (metaTexts.some((t) => backstopTextStatesExpense(t))) {
+    mods.add('expenses');
   }
   if (opts?.namesContact) {
     mods.add('crm');
@@ -202,8 +230,10 @@ export class RealtimeService {
         } = e;
         void _requiredModule;
         void _requiredModules;
-        return { data: JSON.stringify(wireEvent) } as MessageEvent;
+        return safeStringifyPayload(wireEvent);
       }),
+      filter((serialized): serialized is string => serialized !== null),
+      map((data) => ({ data }) as MessageEvent),
     );
   }
 }
