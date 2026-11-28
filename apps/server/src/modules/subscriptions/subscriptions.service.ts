@@ -28,7 +28,7 @@ export const SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED_MESSAGE =
   'Paid plan activation requires verified provider payment or platform admin approval.';
 
 function isPaidPlan(plan: PlanDefinition): boolean {
-  return plan.priceUSD > 0 || plan.priceTTD > 0;
+  return plan.id !== 'FREE' || plan.priceUSD > 0 || plan.priceTTD > 0;
 }
 
 /**
@@ -132,7 +132,9 @@ export class SubscriptionsService {
   }
 
   getPlan(planId: string): PlanDefinition | null {
-    return PLANS[planId] || null;
+    return typeof planId === 'string' && Object.prototype.hasOwnProperty.call(PLANS, planId)
+      ? PLANS[planId]
+      : null;
   }
 
   getFeatureRegistry() {
@@ -171,7 +173,7 @@ export class SubscriptionsService {
       };
     }
 
-    const plan = PLANS[sub.plan] || PLANS.FREE;
+    const plan = this.getPlan(sub.plan) || PLANS.FREE;
     return {
       plan: sub.plan,
       status: sub.status,
@@ -182,7 +184,7 @@ export class SubscriptionsService {
 
   async startTrial(businessId: string, actor: SubscriptionActor | undefined, planId: string, currency: string = 'TTD') {
     const authority = await this.assertPlanChangeAuthority(businessId, actor);
-    const plan = PLANS[planId];
+    const plan = this.getPlan(planId);
     if (!plan) throw new BadRequestException('Invalid plan');
     if (planId === 'FREE') throw new BadRequestException('Free plan does not require a trial');
 
@@ -242,7 +244,7 @@ export class SubscriptionsService {
     gatewaySubId?: string,
   ) {
     const authority = await this.assertPlanChangeAuthority(businessId, actor);
-    const plan = PLANS[planId];
+    const plan = this.getPlan(planId);
     if (!plan) throw new BadRequestException('Invalid plan');
 
     if (isPaidPlan(plan) && authority.standing !== 'SUPER_ADMIN') {
@@ -513,7 +515,7 @@ export class SubscriptionsService {
 
   async createCheckout(businessId: string, actor: SubscriptionActor | undefined, planId: string, currency: string, gateway: string) {
     const authority = await this.assertPlanChangeAuthority(businessId, actor);
-    const plan = PLANS[planId];
+    const plan = this.getPlan(planId);
     if (!plan) throw new BadRequestException('Invalid plan');
     if (planId === 'FREE') throw new BadRequestException('Free plan does not require payment');
     if (!['wipay', 'paypal', 'stripe'].includes(gateway)) throw new BadRequestException('Invalid gateway');
@@ -560,7 +562,7 @@ export class SubscriptionsService {
     notes?: string,
   ) {
     const authority = await this.assertPlanChangeAuthority(businessId, actor);
-    const plan = PLANS[planId];
+    const plan = this.getPlan(planId);
     if (!plan) throw new BadRequestException('Invalid plan');
     if (!isPaidPlan(plan)) throw new BadRequestException('Free plan does not require a payment');
 
@@ -666,7 +668,7 @@ export class SubscriptionsService {
 
   async getBillingDashboard(businessId: string) {
     const subInfo = await this.getActiveSubscription(businessId);
-    const plan = PLANS[subInfo.plan] || PLANS.FREE;
+    const plan = this.getPlan(subInfo.plan) || PLANS.FREE;
     const currency = subInfo.subscription?.currency || 'TTD';
 
     const startOfMonth = new Date();

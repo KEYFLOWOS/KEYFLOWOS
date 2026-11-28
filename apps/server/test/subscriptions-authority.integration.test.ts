@@ -23,11 +23,12 @@
  * team_activity_logs row naming the acting user (the mechanism identity and
  * onboarding already use). Read routes keep today's membership rule.
  *
- * OPEN POLICY QUESTION, not decided here (D-33): an owner's self-declared
- * manual payment, and /activate with any gateway string, still activate a paid
- * plan with no money moving. Whether manual recording should instead create a
- * PENDING payment that platform staff confirm is a new owner decision. [O04]
- * pins today's answer so a change to it is deliberate.
+ * OWNER RULING D-335 (P312 / FG-SUBSCRIPTION-PAID-ACTIVATE, resolves D-33):
+ * an owner's self-service /activate on a paid plan is refused 403
+ * SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED (zero writes), and an owner's
+ * manual /record-payment creates a PENDING subscription + PENDING payment row
+ * without replacing any live subscription. Only SUPER_ADMIN (or a verified
+ * payment gateway webhook) activates a paid plan. [O03] and [O04] pin this rule.
  *
  * HOW THE APP IS COMPOSED (the contacts-visibility model): a real Nest app with
  * the real SubscriptionsController, SubscriptionsService, PrismaService,
@@ -338,9 +339,11 @@ describe('R0-08c the owner changes the plan, and every change is audited against
   });
 
   it('[R0-08c-O03] owner ruling D-335 (P312): OWNER self-service activate of paid KEYFLOW is refused 403 SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED (zero writes), while SUPER_ADMIN activates KEYFLOW (201 ACTIVE), cancels FLOW, and writes one audit row', async () => {
+    const beforeRefused = await billingStateText(ID.bizPaid);
     const refused = await post(ID.owner, ID.bizPaid, 'activate', { plan: 'KEYFLOW', currency: 'USD', gateway: 'manual' });
     expect(refused.status, JSON.stringify(refused.body)).toBe(403);
     expect(refused.body).toMatchObject({ code: 'SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED' });
+    expect(await billingStateText(ID.bizPaid)).toBe(beforeRefused);
     expect((await db.subscription.findUnique({ where: { id: SEEDED_SUB } })).status).toBe('ACTIVE');
 
     let body: any;
