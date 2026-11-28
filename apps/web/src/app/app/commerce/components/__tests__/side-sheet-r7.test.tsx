@@ -172,7 +172,7 @@ describe("R7-3: a ConfirmDialog whose action is in flight is not cancelled", () 
     const cancelButton = screen.getByRole("button", { name: "Cancel" });
     expect(cancelButton.hasAttribute("disabled"), "Cancel is live while the action is in flight").toBe(true);
     fireEvent.click(cancelButton);
-    fireEvent.click(screen.getByRole("dialog").parentElement!); // the backdrop
+    fireEvent.click(screen.getByRole("dialog", { name: "Void payment?" }).parentElement!); // the backdrop (the sheet is a dialog too)
     expect(cancel).not.toHaveBeenCalled();
   });
   it("control: not busy, Escape cancels each", async () => {
