@@ -17,7 +17,8 @@ import React from "react";
 import fs from "node:fs";
 import { join, relative } from "node:path";
 import { render, cleanup, act, fireEvent, screen, waitFor } from "@testing-library/react";
-import { CLAIM_CLASSES, B, E, claimIn, norm, readings } from "@/__tests__/helpers/claim-classes";
+import { CLAIM_CLASSES, B, E, MARKUP_ATTRIBUTES, claimIn, norm, readings } from "@/__tests__/helpers/claim-classes";
+import { APPROVED_COPY, APPROVED_TEMPLATES } from "./auth-approved-copy";
 
 import AuthSignup from "../signup/page";
 import AuthLoginPage from "../login/page";
@@ -46,6 +47,32 @@ export const ALLOWED: Array<[string, RegExp]> = [
 const withoutAllowed = (t: string) => ALLOWED.reduce((s, [, p]) => s.replace(p, " "), t);
 /** The page's readings, with the allowed instructions taken out. */
 const read = () => readings().map(withoutAllowed).map(norm);
+
+/**
+ * P319 R1 (ruling on WEDGE's P238 R5 review): each page's copy is an approved list (auth-approved-copy.ts). Every shown
+ * text node and every non-markup attribute value, in every state, must be on it, and every entry on it must still be
+ * shown somewhere; the classes stay as a second net. Not copy, so not on the list: what this spec typed or served
+ * (FIXTURE_DATA), and the `value` attribute (what a visitor typed).
+ */
+const FIXTURE_DATA = new Set([
+  "Ada", "Lovelace", "ada_lovelace", "AL", "ada@example.com", "owner@p319.test", "p319", "The sign-in was cancelled",
+  // the server's own refusal, shown as the server words it (the callback's workspace-access view)
+  "Your access to this workspace has to be restored by an administrator before you can sign in to it. Contact support.",
+]);
+export function copyOf(): string[] {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement?.closest("script, style, noscript, template") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  const out: string[] = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) out.push(norm(n.textContent ?? ""));
+  for (const el of document.body.querySelectorAll("*")) {
+    for (const a of el.attributes) if (!MARKUP_ATTRIBUTES.has(a.name.toLowerCase()) && a.name !== "value") out.push(norm(a.value));
+  }
+  return out.filter((t) => t !== "" && !FIXTURE_DATA.has(t));
+}
+const approved = (t: string) => APPROVED_COPY.includes(t) || APPROVED_TEMPLATES.some(([, p]) => p.test(t));
+/** The copy shown now that is not on the approved list. */
+export const unapproved = () => [...new Set(copyOf().filter((t) => !approved(t)))];
 
 /** The server, as each state needs it. */
 const srv = {
@@ -121,6 +148,13 @@ export const SCREENS: Screen[] = [
   ["signup: username taken", async () => { srv.available = false; await signupStepOne(); await screen.findByText(/taken/i, undefined, WAIT); }, /taken/i],
   ["signup: username check failed", async () => { srv.available = "fails"; await signupStepOne(); await screen.findByText(/verify username/i, undefined, WAIT); }, /verify username/i],
   ["signup: credentials, rules shown", signupStepTwo, /12 or more characters/],
+  ["signup: username taken when the account is created", async () => {
+    await signupStepTwo();
+    await type("Create a strong password", "AnalyticalEngine1843");
+    srv.available = false; // taken meanwhile: the check made at Create account says so
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /create account/i })); });
+    await screen.findByText(/That username is taken/, undefined, WAIT);
+  }, /That username is taken/],
   ["signup: creating the account", async () => {
     let release = () => {};
     srv.holdSignup = new Promise<void>((r) => { release = r; });
@@ -205,6 +239,59 @@ export const SCREENS: Screen[] = [
 const after: Array<() => void> = [];
 
 const AUTH = join(__dirname, "..");
+const SRV_DEFAULTS = { available: true, holdSignup: null, resend: "sent", login: "rate_limited", bootstrap: null } as const;
+function freshServer() {
+  Object.assign(srv, SRV_DEFAULTS);
+  vi.stubGlobal("fetch", vi.fn(serve));
+  window.localStorage.clear();
+  window.sessionStorage.clear();
+}
+/** The head's copy: every string of the root layout's metadata (its viewport is settings, not copy). */
+export async function headCopy(): Promise<string[]> {
+  const strings = (v: unknown): string[] =>
+    typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v as Record<string, unknown>).flatMap(strings) : [];
+  const { metadata } = await import("../../layout");
+  return strings(metadata).map(norm).filter((t) => t !== "");
+}
+/**
+ * Every string of copy the auth pages show, in every state this spec reaches, and the head's: what the approved list
+ * is checked against for entries no longer shown.
+ */
+export async function collectAllCopy(): Promise<string[]> {
+  const seen = new Set<string>();
+  const take = () => copyOf().forEach((t) => seen.add(t));
+  for (const [, reach] of SCREENS) {
+    freshServer();
+    await reach();
+    take();
+    cleanup();
+    after.splice(0).forEach((f) => f());
+    at("/");
+  }
+  freshServer();
+  for (const route of ROUTES) {
+    const { default: RouteError } = await import(`../${route}/error.tsx`);
+    const { default: Loading } = await import(`../${route}/loading.tsx`);
+    render(<RouteError error={Object.assign(new Error("p319"), { digest: "p319" })} reset={() => {}} />);
+    take();
+    cleanup();
+    render(<Loading />);
+    take();
+    cleanup();
+  }
+  vi.stubEnv("NODE_ENV", "development");
+  vi.resetModules();
+  const fresh = await import("@testing-library/react");
+  const { default: DevLogin } = await import("../login/page");
+  at("/auth/login");
+  fresh.render(<DevLogin />);
+  await waitFor(() => expect(document.body.textContent ?? "").toMatch(/Dev mode/), WAIT);
+  take();
+  fresh.cleanup();
+  vi.unstubAllEnvs();
+  for (const t of await headCopy()) seen.add(t);
+  return [...seen].sort();
+}
 const ROUTES = ["callback", "login", "reset-password", "signup", "start"];
 
 export function defineAuthPageCases(scheme: "http:" | "https:") {
@@ -233,6 +320,7 @@ export function defineAuthPageCases(scheme: "http:" | "https:") {
       it(`${name}: no class, and none of the named lines, in the text or any attribute`, async () => {
         await reach();
         expect(document.body.textContent ?? "", `${name}: the state was not reached`).toMatch(shows);
+        expect(unapproved(), `${name} shows copy that is not on the approved list (auth-approved-copy.ts)`).toEqual([]);
         expect(claimIn(read()) ?? null, `${name} says`).toBeNull();
         for (const [line, p] of NAMED) for (const t of read()) expect(t, `${name} says "${line}"`).not.toMatch(p);
       });
@@ -246,6 +334,7 @@ export function defineAuthPageCases(scheme: "http:" | "https:") {
       freshRender(<DevLogin />);
       try {
         await waitFor(() => expect(document.body.textContent ?? "").toMatch(/Dev mode/), WAIT);
+        expect(unapproved(), "the dev banner shows copy that is not on the approved list").toEqual([]);
         expect(claimIn(read()) ?? null, "the dev banner says").toBeNull();
       } finally {
         freshCleanup();
@@ -257,9 +346,11 @@ export function defineAuthPageCases(scheme: "http:" | "https:") {
         const { default: Loading } = await import(`../${route}/loading.tsx`);
         render(<RouteError error={Object.assign(new Error("p319"), { digest: "p319" })} reset={() => {}} />);
         expect(document.body.textContent ?? "", "the error screen rendered nothing").toMatch(/\S/);
+        expect(unapproved(), `${route}/error.tsx shows copy that is not on the approved list`).toEqual([]);
         expect(claimIn(read()) ?? null, `${route}/error.tsx says`).toBeNull();
         cleanup();
         render(<Loading />);
+        expect(unapproved(), `${route}/loading.tsx shows copy that is not on the approved list`).toEqual([]);
         expect(claimIn(read()) ?? null, `${route}/loading.tsx says`).toBeNull();
       });
     }
@@ -270,6 +361,9 @@ export function defineAuthPageCases(scheme: "http:" | "https:") {
 export function defineHeadCases() {
   const strings = (v: unknown): string[] =>
     typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v as Record<string, unknown>).flatMap(strings) : [];
+  it("P319 R1: every string of the root layout's metadata is approved copy", async () => {
+    expect((await headCopy()).filter((t) => !approved(t)), "head copy that is not on the approved list").toEqual([]);
+  });
   it("P319 R1 (B N2): the root layout's metadata and viewport, and its <meta> tags, make no claim", async () => {
     const { metadata, viewport } = await import("../../layout");
     const head = [...strings(metadata), ...strings(viewport)];
@@ -329,6 +423,16 @@ export function defineCopyCases() {
       const banners = ["Email verified! Sign in to continue.", "Password updated. Sign in with your new password."];
       for (const b of banners) expect(source, `the banner "${b}" is no longer the form's`).toContain(b);
       expect(claimIn(banners.map(norm)) ?? null).toBeNull();
+    });
+    it("the approved list (auth-approved-copy.ts) has no entry that is no longer shown, and each template is used", async () => {
+      const seen = await collectAllCopy();
+      expect(APPROVED_COPY.filter((e) => !seen.includes(e)), "approved copy no auth page shows any more").toEqual([]);
+      for (const [what, p] of APPROVED_TEMPLATES) expect(seen.some((t) => p.test(t)), `the template for ${what} matches nothing shown`).toBe(true);
+      expect(new Set(APPROVED_COPY).size, "an entry is listed twice").toBe(APPROVED_COPY.length);
+    }, 120_000);
+    it("the approved list itself makes no claim of any class, and none of the named lines", () => {
+      expect(claimIn(APPROVED_COPY.map(withoutAllowed).map(norm)) ?? null).toBeNull();
+      for (const [line, p] of NAMED) for (const t of APPROVED_COPY) expect(t, `the list approves "${line}"`).not.toMatch(p);
     });
     it("every line P319 and R1 remove is caught, by a class or by name", () => {
       for (const line of [
