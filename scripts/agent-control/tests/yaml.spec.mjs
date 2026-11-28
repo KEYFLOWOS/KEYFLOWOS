@@ -218,3 +218,28 @@ test('a literal block scalar as a sequence item keeps its newlines', () => {
   assert.equal(doc.steps[0], 'one\ntwo');
   assert.equal(doc.steps[1], 'three');
 });
+
+test('keep-chomp block scalar headers (|+ and >+) are parsed in mappings and sequences', () => {
+  const doc = parseYaml(`
+lit: |+
+  step 1
+  step 2
+fold: >+
+  line one
+  line two
+items:
+  - |+
+    a
+    b
+  - >+
+    c
+    d
+after: tail
+`);
+  assert.equal(doc.lit, 'step 1\nstep 2');
+  assert.equal(doc.fold, 'line one line two');
+  assert.equal(doc.items[0], 'a\nb');
+  assert.equal(doc.items[1], 'c d');
+  assert.equal(doc.after, 'tail');
+});
+
