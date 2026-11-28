@@ -55,7 +55,7 @@
   "packageManager": "pnpm@9.15.0",
   "pnpm": {
     "patchedDependencies": {
-      "next@16.4.1": "patches/next@16.4.1.patch"
+      "next@16.4.6": "patches/next@16.4.6.patch"
     },
     "overrides": {
       "baseline-browser-mapping": "^2.8.32",
