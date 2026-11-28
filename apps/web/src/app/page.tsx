@@ -19,18 +19,16 @@ import {
   Lock,
   Globe,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useServedOverHttps } from "@/lib/use-served-over-https";
-import { HERO_WORDS } from "./hero-words";
-
+import { HERO_WORDS, HERO_TYPING, useTypingEffect } from "./hero-words";
 
 const MODULES = [
-  { icon: Bot, title: "AI Command Center", desc: "Voice-powered AI assistant that manages your daily operations, creates tasks, and provides real-time business intelligence.", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400" },
+  { icon: Bot, title: "AI Command Center", desc: "Voice-powered AI assistant that manages your daily operations, creates tasks, and answers questions about how your business is doing.", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400" },
   { icon: Users, title: "Smart CRM", desc: "Full pipeline management with AI-powered lead scoring, engagement sequences, and automated follow-ups.", color: "from-blue-500/20 to-cyan-500/20", iconColor: "text-blue-400" },
   { icon: ShoppingBag, title: "Commerce Engine", desc: "Products, quotes, invoices, and recurring billing — all with automatic TTD formatting and Caribbean payment gateways.", color: "from-emerald-500/20 to-green-500/20", iconColor: "text-emerald-400" },
   { icon: Calendar, title: "Smart Bookings", desc: "Online booking pages, automated confirmations, Google Calendar sync, and staff scheduling built in.", color: "from-violet-500/20 to-purple-500/20", iconColor: "text-violet-400" },
-  { icon: BarChart3, title: "ProfitLens Analytics", desc: "Revenue forecasts, expense tracking, cash flow projections, and actionable insights — all in real-time.", color: "from-rose-500/20 to-pink-500/20", iconColor: "text-rose-400" },
-  { icon: Mail, title: "Marketing Hub", desc: "Email campaigns, lead capture forms, WhatsApp integration, and audience segmentation on autopilot.", color: "from-teal-500/20 to-cyan-500/20", iconColor: "text-teal-400" },
+  { icon: BarChart3, title: "ProfitLens Analytics", desc: "Revenue forecasts, expense tracking, cash flow projections, and actionable insights.", color: "from-rose-500/20 to-pink-500/20", iconColor: "text-rose-400" },
+  { icon: Mail, title: "Marketing Hub", desc: "Email campaigns, lead capture forms, WhatsApp integration, and audience segmentation.", color: "from-teal-500/20 to-cyan-500/20", iconColor: "text-teal-400" },
 ];
 
 const STATS = [
@@ -41,43 +39,16 @@ const STATS = [
 const STEPS = [
   { num: "01", title: "Create your account", desc: "Create your workspace with email or Google. No credit card required." },
   { num: "02", title: "Tell us about your business", desc: "Our AI detects your industry and pre-configures everything automatically." },
-  { num: "03", title: "Go live on autopilot", desc: "Start accepting bookings, sending invoices, and managing clients — all automated." },
+  { num: "03", title: "Go live", desc: "Start accepting bookings, sending invoices, and managing clients — all automated." },
 ];
-
-function useTypingEffect(words: string[], speed = 100, pause = 2000) {
-  const [text, setText] = useState("");
-  const [wordIndex, setWordIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentWord = words[wordIndex];
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        setText(currentWord.slice(0, text.length + 1));
-        if (text.length + 1 === currentWord.length) {
-          setTimeout(() => setIsDeleting(true), pause);
-        }
-      } else {
-        setText(currentWord.slice(0, text.length - 1));
-        if (text.length === 0) {
-          setIsDeleting(false);
-          setWordIndex((i) => (i + 1) % words.length);
-        }
-      }
-    }, isDeleting ? speed / 2 : speed);
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, wordIndex, words, speed, pause]);
-
-  return text;
-}
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const stagger = { visible: { transition: { staggerChildren: 0.08 } } };
 
 export default function Home() {
   const servedOverHttps = useServedOverHttps();
-  // P238 R4-1: the typed words are the list the homepage spec reads (hero-words.ts).
-  const typedWord = useTypingEffect(HERO_WORDS, 80, 2200);
+  // P238 R4-1 / R5-1: the typed words, and the hook that types them, are hero-words.ts's (what the homepage spec reads).
+  const typedWord = useTypingEffect(HERO_WORDS, HERO_TYPING.speed, HERO_TYPING.pause);
 
   return (
     <div className="relative min-h-screen bg-[hsl(20_14%_4%)] text-[hsl(30_20%_98%)] overflow-hidden">
@@ -278,7 +249,7 @@ export default function Home() {
             </div>
             <span className="text-sm font-semibold text-[hsl(30_10%_45%)]">KeyFlowOS</span>
           </div>
-          <p className="text-xs text-[hsl(30_10%_30%)]">Your business, on autopilot.</p>
+          <p className="text-xs text-[hsl(30_10%_30%)]">Your business, in one place.</p>
           <div className="flex items-center gap-4 text-xs text-[hsl(30_10%_35%)]">
             <Link href="/directory" className="text-[hsl(24_95%_53%)] hover:text-[hsl(24_95%_63%)] transition-colors">Directory</Link>
             <Link href="/pricing" className="hover:text-[hsl(30_10%_60%)] transition-colors">Pricing</Link>

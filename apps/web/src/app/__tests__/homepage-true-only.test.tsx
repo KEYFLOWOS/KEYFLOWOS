@@ -349,13 +349,23 @@ describe("P238 R4-1 / R5-1: the hero's typed words", () => {
       const { speed, pause } = HERO_TYPING;
       // the budget is the hook's own timing: typing at speed, the pause, deleting at half speed, then the next word
       const cycle = HERO_WORDS.reduce((ms, w) => ms + w.length * speed + pause + w.length * (speed / 2) + speed, 0);
-      const seen: string[] = [];
-      for (let t = 0; t <= cycle * 1.5; t += 10) {
+      const seen: string[] = [typed()];
+      let seenAtCycle = -1;
+      let firstLetterAgain = false;
+      for (let t = 10; t <= cycle * 1.5; t += 10) {
         act(() => { vi.advanceTimersByTime(10); });
         const now = typed();
         if (seen.at(-1) !== now) seen.push(now);
+        if (t === cycle) seenAtCycle = seen.length;
+        if (t === cycle + speed) firstLetterAgain = now === HERO_WORDS[0][0];
       }
-      const expected = [...HERO_WORDS, ...HERO_WORDS].flatMap(typingStates);
+      // at the timing it states: after exactly one cycle every state of every word has been shown (the last word deleted
+      // to empty), and one letter's time later the first word's first letter is typed
+      const oneCycle = 1 + HERO_WORDS.reduce((n, w) => n + typingStates(w).length, 0);
+      expect(seenAtCycle, "the hero does not keep the timing it states (HERO_TYPING)").toBe(oneCycle);
+      expect(firstLetterAgain, "the first word did not start again one letter after the cycle").toBe(true);
+      // the hero starts empty; each word's states then end on "" again, before the next word's first letter
+      const expected = ["", ...[...HERO_WORDS, ...HERO_WORDS].flatMap(typingStates)];
       expect(seen.length, "the hero stopped typing").toBeGreaterThan(expected.length / 2);
       expect(seen, "the hero showed a state that is not the next one of its words").toEqual(expected.slice(0, seen.length));
       expect(seen.includes(HERO_WORDS[0]) && seen.lastIndexOf(HERO_WORDS[0]) > seen.indexOf(HERO_WORDS.at(-1)!), "the hero did not wrap to its first word").toBe(true);
