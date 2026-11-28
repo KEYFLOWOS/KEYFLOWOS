@@ -628,4 +628,21 @@ describe("SWP-INV-DETAIL review round 1 (31861dcf): pins and repairs", () => {
     expect(bytes).toContain("(TTD 1 234,50) Tj");
     expect(bytes).toContain("(???? ?) Tj");
   }, 20_000);
+
+  it("P306 R2: the totals start below the items table (from where the table ended: lastTableEnd)", async () => {
+    const items = Array.from({ length: 6 }, (_, i) => ({ id: `it_${i}`, description: `Line P306 ${i + 1}`, quantity: 1, unitPrice: 50, total: 50 }));
+    await mountDetail(invoice("SENT", [], { paidAmount: 0, remaining: 300 }, { total: 300, subtotal: 300, items: items as NonNullable<Invoice["items"]> }));
+    const bytes = await downloadedPdf();
+    // each "(...) Tj" follows the "x y Td" that places it (PDF y grows up the page)
+    const lines = bytes.split("\n");
+    const yOf = (s: string) => {
+      const at = lines.findIndex((l) => l === `(${s}) Tj`);
+      expect(at, `"${s}" was not written`).toBeGreaterThan(0);
+      return Number(lines[at - 1].match(/ ([\d.]+) Td$/)?.[1]);
+    };
+    const lastItem = yOf("Line P306 6");
+    const subtotal = yOf("Subtotal");
+    expect(Number.isFinite(lastItem) && Number.isFinite(subtotal)).toBe(true);
+    expect(subtotal, "the totals are written over the items table").toBeLessThan(lastItem);
+  }, 20_000);
 });
