@@ -1039,6 +1039,15 @@ describe("P237 R5 (F3 p43, F6): the not-certain lock belongs to the business, an
     expect(await statusToggle()).toBeEnabled();
     expect(screen.queryByRole("alert")).toBeNull();
   });
+  it("p43: A left not certain, then B whose storefront read fails (so no load of B clears it): B is not marked uncertain", async () => {
+    await leaveAUncertain();
+    client.fetchStorefrontConfig.mockImplementation(async () => failed());
+    select(B);
+    await waitFor(() => expect(latest().businessId).toBe(B));
+    await waitFor(() => expect(latest().loading).toBe(false));
+    expect(latest().statusUncertain, "A's lock was carried to B (the switch did not reset it)").toBe(false);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
   it("F6: A left not certain, then a load that reads both the storefront and the business answers: the lock clears", async () => {
     const { server } = await leaveAUncertain();
     server.configReadFails = false;
