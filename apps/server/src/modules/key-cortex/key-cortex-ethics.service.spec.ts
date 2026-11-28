@@ -2,6 +2,7 @@
  * The ethics organ evaluates proposed actions against KEY's values and checks
  * data-privacy consent. These assert the behaviour the rest of the CNS relies on.
  */
+import vm from 'node:vm';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { KeyCortexEthicsService } from './key-cortex-ethics.service';
 
@@ -213,6 +214,72 @@ describe('KeyCortexEthicsService', () => {
         await boundedSvc.evaluateAction('view_dashboard', { idx: i }, 'biz_cap');
       }
       expect(cacheMap.size).toBe(maxEntries);
+    });
+
+    it('P286: fails closed on privacy truncation, blocks sparse-array/binary DoS, handles detached/spoofed/null-proto/cross-realm built-ins, Map/Set refs, and extra own properties', async () => {
+      const { service: svc } = makeService({ consents: [] });
+      const hashOf = (p: Record<string, unknown>) => (svc as any).hashAction('check', p, 'biz_r2') as string | null;
+
+      // R2-MAJOR-1: scoreDataPrivacy must fail closed (-0.8 / hard veto) when exposure params exceed maxNodes or maxDepth.
+      const paddedExposure = { a_pad: new Array(2005).fill(0), z_email: 'victim@example.test' };
+      const paddedRes = await svc.evaluateAction('export_contacts', paddedExposure, 'biz_r2');
+      expect(paddedRes.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+      expect(paddedRes.permitted).toBe(false);
+
+      let deepExposure: Record<string, unknown> = { email: 'deep@example.test' };
+      for (let i = 0; i < 35; i += 1) {
+        deepExposure = { nested: deepExposure };
+      }
+      const deepRes = await svc.evaluateAction('export_contacts', deepExposure, 'biz_r2');
+      expect(deepRes.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+      expect(deepRes.permitted).toBe(false);
+
+      // R2-MAJOR-2: huge sparse array returns null immediately (no hang/OOM).
+      expect(hashOf({ sparse: new Array(10_000_000) })).toBeNull();
+
+      // R2-MAJOR-3: oversized binary buffer returns null; detached ArrayBuffer/view does not throw; spoofed constructor.name cannot collide.
+      expect(hashOf({ blob: Buffer.alloc(100_000) })).toBeNull();
+      const rawAb = new ArrayBuffer(8);
+      const detachedView = new Uint8Array(rawAb);
+      rawAb.transfer();
+      expect(typeof hashOf({ ab: rawAb })).toBe('string');
+      expect(typeof hashOf({ view: detachedView })).toBe('string');
+
+      const spoofedU8 = new Uint8Array([1, 2, 3]);
+      Object.defineProperty(spoofedU8, 'constructor', { value: { name: 'Int8Array' }, configurable: true });
+      const realI8 = new Int8Array([1, 2, 3]);
+      expect(hashOf({ b: spoofedU8 })).not.toBe(hashOf({ b: realI8 }));
+
+      // R2-CORR-3: Map/Set preserve insertion order without forward ref: references.
+      const shared = { x: 1 };
+      const serializedMap = (svc as any).serializeCanonical({
+        m: new Map([
+          ['b', shared],
+          ['a', shared],
+        ]),
+      }) as { text: string; exceeded: boolean };
+      expect(serializedMap.exceeded).toBe(false);
+      expect(serializedMap.text.indexOf('obj@')).toBeLessThan(serializedMap.text.indexOf('ref:'));
+
+      // R2-MINOR-1: extra own enumerable properties on built-ins affect both cache key and privacy scoring.
+      const arrWithProp = Object.assign([], { requiresApproval: true });
+      expect(hashOf({ a: arrWithProp })).not.toBe(hashOf({ a: [] }));
+      const errWithEmail = Object.assign(new Error('ok'), { email: 'leak@example.test' });
+      expect(hashOf({ e: errWithEmail })).not.toBe(hashOf({ e: new Error('ok') }));
+      const errPrivacy = await svc.evaluateAction('export_contacts', { e: errWithEmail }, 'biz_r2');
+      expect(errPrivacy.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+
+      // R2-MINOR-2: cross-realm Error does not collide with {}; null-prototype Date/Map/Set/RegExp neither throw nor collide.
+      const crossRealmErr = vm.runInNewContext('new Error("cross")');
+      expect(hashOf({ e: crossRealmErr })).not.toBe(hashOf({ e: {} }));
+
+      const nullDate = Object.setPrototypeOf(new Date(0), null);
+      const nullMap = Object.setPrototypeOf(new Map([['k', 'v']]), null);
+      const nullSet = Object.setPrototypeOf(new Set(['v']), null);
+      const nullReA = Object.setPrototypeOf(/a/gi, null);
+      const nullReB = Object.setPrototypeOf(/b/m, null);
+      expect(typeof hashOf({ d: nullDate, m: nullMap, s: nullSet })).toBe('string');
+      expect(hashOf({ r: nullReA })).not.toBe(hashOf({ r: nullReB }));
     });
 
     it('distinguishes actions — a destructive action is not scored like a benign one', async () => {

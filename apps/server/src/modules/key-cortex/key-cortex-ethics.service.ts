@@ -48,6 +48,32 @@ import {
   DataPrivacyCheck,
 } from './key-cortex-consciousness.types';
 
+const REGEXP_SOURCE_GETTER = Object.getOwnPropertyDescriptor(RegExp.prototype, 'source')?.get;
+const REGEXP_FLAG_GETTERS: Array<[string, ((this: RegExp) => boolean) | undefined]> = [
+  ['d', Object.getOwnPropertyDescriptor(RegExp.prototype, 'hasIndices')?.get],
+  ['g', Object.getOwnPropertyDescriptor(RegExp.prototype, 'global')?.get],
+  ['i', Object.getOwnPropertyDescriptor(RegExp.prototype, 'ignoreCase')?.get],
+  ['m', Object.getOwnPropertyDescriptor(RegExp.prototype, 'multiline')?.get],
+  ['s', Object.getOwnPropertyDescriptor(RegExp.prototype, 'dotAll')?.get],
+  ['u', Object.getOwnPropertyDescriptor(RegExp.prototype, 'unicode')?.get],
+  ['v', Object.getOwnPropertyDescriptor(RegExp.prototype, 'unicodeSets')?.get],
+  ['y', Object.getOwnPropertyDescriptor(RegExp.prototype, 'sticky')?.get],
+];
+const TYPED_ARRAY_PROTO = Object.getPrototypeOf(Uint8Array.prototype) as object;
+const TYPED_ARRAY_TO_STRING_TAG = Object.getOwnPropertyDescriptor(TYPED_ARRAY_PROTO, Symbol.toStringTag)?.get;
+const TYPED_ARRAY_BUFFER_GETTER = Object.getOwnPropertyDescriptor(TYPED_ARRAY_PROTO, 'buffer')?.get;
+const TYPED_ARRAY_BYTE_OFFSET_GETTER = Object.getOwnPropertyDescriptor(TYPED_ARRAY_PROTO, 'byteOffset')?.get;
+const TYPED_ARRAY_BYTE_LENGTH_GETTER = Object.getOwnPropertyDescriptor(TYPED_ARRAY_PROTO, 'byteLength')?.get;
+const TYPED_ARRAY_LENGTH_GETTER = Object.getOwnPropertyDescriptor(TYPED_ARRAY_PROTO, 'length')?.get;
+const DATA_VIEW_BUFFER_GETTER = Object.getOwnPropertyDescriptor(DataView.prototype, 'buffer')?.get;
+const DATA_VIEW_BYTE_OFFSET_GETTER = Object.getOwnPropertyDescriptor(DataView.prototype, 'byteOffset')?.get;
+const DATA_VIEW_BYTE_LENGTH_GETTER = Object.getOwnPropertyDescriptor(DataView.prototype, 'byteLength')?.get;
+const ARRAY_BUFFER_BYTE_LENGTH_GETTER = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength')?.get;
+const SHARED_ARRAY_BUFFER_BYTE_LENGTH_GETTER =
+  typeof SharedArrayBuffer !== 'undefined'
+    ? Object.getOwnPropertyDescriptor(SharedArrayBuffer.prototype, 'byteLength')?.get
+    : undefined;
+const CANONICAL_INDEX_RE = /^(?:0|[1-9]\d*)$/;
 
 /** Sensitivity levels for different data types. */
 /**
@@ -610,7 +636,12 @@ export class KeyCortexEthicsService {
     if (exposureVerbs.some((v) => action.includes(v))) {
       // Check if params contain sensitive data types using safe canonical serialization
       // (ignores crafted toJSON() traps and handles BigInt, circular refs, Map/Set, __proto__).
-      const paramStr = this.serializeCanonical(params).text.toLowerCase();
+      // Fail closed if payload exceeds inspection bounds so truncation cannot hide sensitive fields.
+      const serialized = this.serializeCanonical(params);
+      if (serialized.exceeded) {
+        return -0.8;
+      }
+      const paramStr = serialized.text.toLowerCase();
       const sensitiveTypes = ['email', 'phone', 'ssn', 'password', 'address', 'financial'];
       return sensitiveTypes.some((t) => paramStr.includes(t)) ? -0.8 : -0.2;
     }
@@ -1194,19 +1225,57 @@ export class KeyCortexEthicsService {
 
   /**
    * Direct type-tagged canonical serializer with O(N) DAG/cycle reference IDs
-   * and bounded depth/node caps. Eliminates `__proto__` drops, sentinel-object
+   * and bounded depth/node/byte caps. Eliminates `__proto__` drops, sentinel-object
    * collisions, `NaN`/`Infinity`/`-0` collapses, `Map`/`Set`/`RegExp`/boxed
-   * primitive collapses, sparse array holes, `toJSON` traps, and DAG/stack DoS.
+   * primitive/cross-realm Error collapses, sparse-array and binary DoS, detached
+   * buffer crashes, null-prototype built-in traps, `toJSON` traps, and extra
+   * own-property drops on built-ins.
    */
   private serializeCanonical(
     root: unknown,
     maxDepth = 32,
     maxNodes = 2000,
+    maxBytes = 65_536,
   ): { text: string; exceeded: boolean } {
     const refs = new Map<object, number>();
     let nextRefId = 1;
     let nodes = 0;
+    let bytesRead = 0;
     let exceeded = false;
+
+    const readRegExpFlags = (re: RegExp): string => {
+      let flags = '';
+      for (const [flag, getter] of REGEXP_FLAG_GETTERS) {
+        if (getter && getter.call(re)) {
+          flags += flag;
+        }
+      }
+      return flags;
+    };
+
+    const encodeExtraProps = (obj: object, depth: number, skipIndexCount?: number): string => {
+      const extraKeys = Object.keys(obj).filter((k) => {
+        if (skipIndexCount !== undefined && CANONICAL_INDEX_RE.test(k) && Number(k) < skipIndexCount) {
+          return false;
+        }
+        return true;
+      });
+      if (extraKeys.length === 0) return '';
+      extraKeys.sort();
+      const pairs: string[] = [];
+      for (const k of extraKeys) {
+        if (exceeded) break;
+        let propVal: unknown;
+        try {
+          propVal = (obj as Record<string, unknown>)[k];
+        } catch {
+          exceeded = true;
+          return '+<limit>';
+        }
+        pairs.push(`${JSON.stringify(k)}=${encode(propVal, depth + 1)}`);
+      }
+      return `+<${pairs.join(',')}>`;
+    };
 
     const encode = (value: unknown, depth: number): string => {
       nodes += 1;
@@ -1240,71 +1309,159 @@ export class KeyCortexEthicsService {
       refs.set(obj, refId);
 
       if (utilTypes.isDate(obj)) {
-        const ms = obj.getTime();
-        return `date@${refId}:${Number.isNaN(ms) ? 'Invalid' : obj.toISOString()}`;
+        const ms = Date.prototype.getTime.call(obj);
+        const iso = Number.isNaN(ms) ? 'Invalid' : Date.prototype.toISOString.call(obj);
+        return `date@${refId}:${iso}${encodeExtraProps(obj, depth)}`;
       }
       if (utilTypes.isRegExp(obj)) {
-        return `re@${refId}:${JSON.stringify(obj.source)}:${obj.flags}`;
+        const source = REGEXP_SOURCE_GETTER ? REGEXP_SOURCE_GETTER.call(obj) : '';
+        const flags = readRegExpFlags(obj);
+        return `re@${refId}:${JSON.stringify(source)}:${flags}${encodeExtraProps(obj, depth)}`;
       }
       if (utilTypes.isNumberObject(obj)) {
-        return `boxN@${refId}:${encode(Number.prototype.valueOf.call(obj), depth + 1)}`;
+        return `boxN@${refId}:${encode(Number.prototype.valueOf.call(obj), depth + 1)}${encodeExtraProps(obj, depth)}`;
       }
       if (utilTypes.isBooleanObject(obj)) {
-        return `boxB@${refId}:${encode(Boolean.prototype.valueOf.call(obj), depth + 1)}`;
+        return `boxB@${refId}:${encode(Boolean.prototype.valueOf.call(obj), depth + 1)}${encodeExtraProps(obj, depth)}`;
       }
       if (utilTypes.isStringObject(obj)) {
-        return `boxS@${refId}:${encode(String.prototype.valueOf.call(obj), depth + 1)}`;
+        const prim = String.prototype.valueOf.call(obj);
+        return `boxS@${refId}:${encode(prim, depth + 1)}${encodeExtraProps(obj, depth, prim.length)}`;
       }
       if (utilTypes.isBigIntObject(obj)) {
-        return `boxBI@${refId}:${BigInt.prototype.valueOf.call(obj).toString()}`;
+        return `boxBI@${refId}:${BigInt.prototype.valueOf.call(obj).toString()}${encodeExtraProps(obj, depth)}`;
       }
       if (utilTypes.isMap(obj)) {
+        // Preserve JS spec-defined insertion order so traversal-assigned refIds stay canonical.
         const entries: string[] = [];
-        for (const [k, v] of obj.entries()) {
+        for (const [k, v] of Map.prototype.entries.call(obj)) {
           if (exceeded) break;
           entries.push(`${encode(k, depth + 1)}=>${encode(v, depth + 1)}`);
         }
-        entries.sort();
-        return `map@${refId}{${entries.join(',')}}`;
+        return `map@${refId}{${entries.join(',')}}${encodeExtraProps(obj, depth)}`;
       }
       if (utilTypes.isSet(obj)) {
+        // Preserve JS spec-defined insertion order so traversal-assigned refIds stay canonical.
         const items: string[] = [];
-        for (const v of obj.values()) {
+        for (const v of Set.prototype.values.call(obj)) {
           if (exceeded) break;
           items.push(encode(v, depth + 1));
         }
-        items.sort();
-        return `set@${refId}{${items.join(',')}}`;
+        return `set@${refId}{${items.join(',')}}${encodeExtraProps(obj, depth)}`;
       }
-      if (obj instanceof Error) {
-        return `err@${refId}:${JSON.stringify(obj.name)}:${JSON.stringify(obj.message)}`;
+      if (utilTypes.isNativeError(obj) || obj instanceof Error) {
+        let errName: string;
+        let errMsg: string;
+        try {
+          const rawName = (obj as { name?: unknown }).name;
+          const rawMsg = (obj as { message?: unknown }).message;
+          errName = typeof rawName === 'string' ? rawName : 'Error';
+          errMsg = typeof rawMsg === 'string' ? rawMsg : '';
+        } catch {
+          exceeded = true;
+          return 'limit';
+        }
+        return `err@${refId}:${JSON.stringify(errName)}:${JSON.stringify(errMsg)}${encodeExtraProps(obj, depth)}`;
       }
       if (ArrayBuffer.isView(obj)) {
-        const bytes = Buffer.from(obj.buffer, obj.byteOffset, obj.byteLength).toString('hex');
-        return `bin@${refId}:${obj.constructor?.name ?? 'View'}:${bytes}`;
+        const isDataView = utilTypes.isDataView(obj);
+        const tag = isDataView
+          ? 'DataView'
+          : Buffer.isBuffer(obj)
+            ? 'Buffer'
+            : String(TYPED_ARRAY_TO_STRING_TAG?.call(obj) ?? 'TypedArray');
+        const buf = (isDataView
+          ? DATA_VIEW_BUFFER_GETTER?.call(obj)
+          : TYPED_ARRAY_BUFFER_GETTER?.call(obj)) as ArrayBufferLike | undefined;
+        const isDetached =
+          !buf ||
+          (!utilTypes.isSharedArrayBuffer(buf) &&
+            (buf as ArrayBuffer & { detached?: boolean }).detached === true);
+        if (isDetached) {
+          return `bin@${refId}:${JSON.stringify(tag)}:detached${encodeExtraProps(obj, depth)}`;
+        }
+        let byteOffset: number;
+        let byteLength: number;
+        let skipIndexCount: number | undefined;
+        try {
+          byteOffset = Number(
+            isDataView ? DATA_VIEW_BYTE_OFFSET_GETTER?.call(obj) : TYPED_ARRAY_BYTE_OFFSET_GETTER?.call(obj),
+          );
+          byteLength = Number(
+            isDataView ? DATA_VIEW_BYTE_LENGTH_GETTER?.call(obj) : TYPED_ARRAY_BYTE_LENGTH_GETTER?.call(obj),
+          );
+          skipIndexCount = isDataView ? undefined : Number(TYPED_ARRAY_LENGTH_GETTER?.call(obj) ?? 0);
+        } catch {
+          return `bin@${refId}:${JSON.stringify(tag)}:detached${encodeExtraProps(obj, depth)}`;
+        }
+        if (byteLength > maxBytes - bytesRead) {
+          exceeded = true;
+          return 'limit';
+        }
+        bytesRead += byteLength;
+        try {
+          const bytes = Buffer.from(buf, byteOffset, byteLength).toString('hex');
+          return `bin@${refId}:${JSON.stringify(tag)}:${bytes}${encodeExtraProps(obj, depth, skipIndexCount)}`;
+        } catch {
+          return `bin@${refId}:${JSON.stringify(tag)}:detached${encodeExtraProps(obj, depth)}`;
+        }
       }
       if (utilTypes.isAnyArrayBuffer(obj)) {
-        const bytes = Buffer.from(new Uint8Array(obj)).toString('hex');
-        return `ab@${refId}:${bytes}`;
+        const isShared = utilTypes.isSharedArrayBuffer(obj);
+        const tag = isShared ? 'sab' : 'ab';
+        if (!isShared && (obj as ArrayBuffer & { detached?: boolean }).detached === true) {
+          return `${tag}@${refId}:detached${encodeExtraProps(obj, depth)}`;
+        }
+        const byteLength = Number(
+          isShared
+            ? SHARED_ARRAY_BUFFER_BYTE_LENGTH_GETTER?.call(obj)
+            : ARRAY_BUFFER_BYTE_LENGTH_GETTER?.call(obj),
+        );
+        if (byteLength > maxBytes - bytesRead) {
+          exceeded = true;
+          return 'limit';
+        }
+        bytesRead += byteLength;
+        try {
+          const bytes = Buffer.from(new Uint8Array(obj as ArrayBuffer)).toString('hex');
+          return `${tag}@${refId}:${bytes}${encodeExtraProps(obj, depth)}`;
+        } catch {
+          return `${tag}@${refId}:detached${encodeExtraProps(obj, depth)}`;
+        }
       }
       if (Array.isArray(obj)) {
+        if (obj.length > maxNodes - nodes) {
+          exceeded = true;
+          return 'limit';
+        }
         const parts: string[] = [];
         for (let i = 0; i < obj.length; i += 1) {
           if (exceeded) break;
-          parts.push(
-            Object.prototype.hasOwnProperty.call(obj, i)
-              ? encode(obj[i], depth + 1)
-              : 'hole',
-          );
+          if (Object.prototype.hasOwnProperty.call(obj, i)) {
+            parts.push(encode(obj[i], depth + 1));
+          } else {
+            nodes += 1;
+            if (nodes > maxNodes) {
+              exceeded = true;
+              break;
+            }
+            parts.push('hole');
+          }
         }
-        return `arr@${refId}[${parts.join(',')}]`;
+        return `arr@${refId}[${parts.join(',')}]${encodeExtraProps(obj, depth, obj.length)}`;
       }
 
       const keys = Object.keys(obj).sort();
       const pairs: string[] = [];
       for (const k of keys) {
         if (exceeded) break;
-        const propVal = (obj as Record<string, unknown>)[k];
+        let propVal: unknown;
+        try {
+          propVal = (obj as Record<string, unknown>)[k];
+        } catch {
+          exceeded = true;
+          return 'limit';
+        }
         pairs.push(`${JSON.stringify(k)}=${encode(propVal, depth + 1)}`);
       }
       return `obj@${refId}{${pairs.join(',')}}`;
