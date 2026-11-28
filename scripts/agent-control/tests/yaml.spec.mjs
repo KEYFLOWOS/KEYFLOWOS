@@ -254,5 +254,11 @@ after: tail
   assert.equal(doc.items[0], 'a\nb\n');
   assert.equal(doc.items[1], 'c d\n\n');
   assert.equal(doc.after, 'tail');
-});
 
+  // EOF keep-chomp cases (must not count split() terminal empty element as an extra blank line).
+  assert.equal(parseYaml('a: |+\n  foo\n').a, 'foo\n');
+  assert.equal(parseYaml('a: |+\n  foo\n\n').a, 'foo\n\n');
+  assert.equal(parseYaml('a: |+\n').a, '');
+  assert.equal(parseYaml('a: |+\n  foo').a, 'foo');
+  assert.equal(parseYaml('a: >+\n  foo\n  bar\n').a, 'foo bar\n');
+});
