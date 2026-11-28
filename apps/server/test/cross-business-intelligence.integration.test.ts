@@ -14,7 +14,7 @@
  * 3. All-none STAFF member receives all-zero snapshot/aggregates/benchmarks and [].
  * 4. Unauthenticated request receives HTTP 401 (never 500).
  *
- * Fixture prefix: `p313_` (registered in apps/server/test/helpers/fixture-prefixes.json).
+ * Fixture prefix: `v92u_` (registered in apps/server/test/helpers/fixture-prefixes.json).
  */
 import 'reflect-metadata';
 import path from 'node:path';
@@ -26,8 +26,8 @@ import { sqlLikePrefix } from './helpers/sql-like.js';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
-const P = 'p313_';
-const HEADER = 'x-p313-user';
+const P = 'v92u_';
+const HEADER = 'x-v92u-user';
 
 const ID = {
   ownerBoth: `${P}owner_both`,
@@ -53,6 +53,7 @@ const ID = {
 };
 
 let db: typeof import('@keyflow/db').db;
+let resetTenantContextProvider: (() => void) | null = null;
 let app: import('@nestjs/common').INestApplication;
 
 async function cleanup() {
@@ -93,6 +94,9 @@ beforeAll(async () => {
 
   // Mirror apps/server/src/main.ts so the real Prisma ALS tenant-isolation extension is active.
   dbMod.setTenantContextProvider({ getCurrentBusinessId });
+  resetTenantContextProvider = () => {
+    dbMod.setTenantContextProvider({ getCurrentBusinessId: () => undefined });
+  };
 
   const prismaService = new PrismaService();
   await prismaService.onModuleInit();
@@ -111,7 +115,7 @@ beforeAll(async () => {
   app.use((req: any, _res: any, next: () => void) => {
     const uid = req.headers[HEADER];
     if (typeof uid === 'string' && uid.trim()) {
-      req.user = { id: uid.trim(), email: `${uid.trim()}@test.local`, role: 'USER' };
+      req.user = { id: uid.trim(), role: 'USER' };
     }
     next();
   });
@@ -122,9 +126,9 @@ beforeAll(async () => {
 
   await db.user.createMany({
     data: [
-      { id: ID.ownerBoth, email: `${ID.ownerBoth}@test.local`, name: 'Owner Both', role: 'USER' },
-      { id: ID.staffMixed, email: `${ID.staffMixed}@test.local`, name: 'Staff Mixed', role: 'USER' },
-      { id: ID.staffNone, email: `${ID.staffNone}@test.local`, name: 'Staff None', role: 'USER' },
+      { id: ID.ownerBoth, email: `${P}owner_both@test.local`, name: 'Owner Both', role: 'USER' },
+      { id: ID.staffMixed, email: `${P}staff_mixed@test.local`, name: 'Staff Mixed', role: 'USER' },
+      { id: ID.staffNone, email: `${P}staff_none@test.local`, name: 'Staff None', role: 'USER' },
     ],
   });
 
@@ -302,8 +306,12 @@ beforeAll(async () => {
 }, 60_000);
 
 afterAll(async () => {
-  await cleanup();
-  if (app) await app.close();
+  try {
+    await cleanup();
+    if (app) await app.close();
+  } finally {
+    resetTenantContextProvider?.();
+  }
 });
 
 describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: GET /ai/intelligence/cross-business (real Postgres)', () => {

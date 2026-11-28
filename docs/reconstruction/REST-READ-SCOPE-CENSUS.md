@@ -36,7 +36,7 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 
 ## High-Priority Non-Secret Findings
 
-- **`AiIntelligenceController.getCrossBusinessIntelligence` (`GET /ai/intelligence/cross-business`)** — queries `membership.findMany` across ALL businesses where the caller holds any membership and returns `totalRevenue`, `totalOverdueAmount`, `dealValue`, invoice/contact/booking counts, and dollar-amount insights with **zero per-business module-scope check** (recommended: enforce per-business `revenue:read` / `ai:read` filtering).
+- **`AiIntelligenceController.getCrossBusinessIntelligence` (`GET /ai/intelligence/cross-business`)** — **RESOLVED (P313 `FG-SEC-CROSS-BIZ-REV-ALS`)**: enforces per-business module scopes (`revenue:read`, `crm:read` + D-133 contact visibility, `bookings:read`, `content:read`) and isolates each membership query inside `runWithTenant` so ambient ALS cannot corrupt cross-business metrics.
 - **`SeoController` (all 12 GET routes)** — `SeoAdminGuard` (`modules/seo/seo-admin.guard.ts`) is only a `comingSoon` feature-flag rollout gate (`if (!status.exists || !status.comingSoon) return true;`), NOT a role or module-authority guard; once live, all 12 routes — including `getRevenueAttribution` (`revenue:read`) — are membership-only.
 - **`KeyCortexAuditController` (`auditDecisions`, `auditValues`, `auditAssessment`, `auditAcceptance`)** — BUG-065 class: all 4 audit GET routes run only `AuthGuard` + `BusinessGuard` (recommended: `settings:admin`).
 - **`KeystoreAdminController` (`getStats`, `getAllOrders`, `getOrder`)** — admin-prefixed controller mounted at `/keystore/admin/*` with only `AuthGuard` + `BusinessGuard` (no `AdminGuard`, no `ModuleScopeGuard`; recommended: `settings:admin`).
@@ -54,7 +54,7 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 3 |
+| applied | 4 |
 | exempt-admin | 27 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -63,7 +63,7 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 | exempt-owner | 1 |
 | exempt-public | 4 |
 | exempt-system | 10 |
-| open | 439 |
+| open | 438 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads

@@ -1787,9 +1787,9 @@
       "packet": "V1-63 (KEY-TOOL-ALLOWLIST)"
     },
     {
-      "prefix": "p313_",
+      "prefix": "v92u_",
       "owner": "apps/server/test/cross-business-intelligence.integration.test.ts",
-      "packet": "V1-P313 (FG-SEC-CROSS-BIZ-REV-ALS)"
+      "packet": "V1-92 (P313 FG-SEC-CROSS-BIZ-REV-ALS)"
     }
   ],
   "pendingRenames": [],

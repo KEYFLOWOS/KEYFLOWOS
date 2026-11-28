@@ -79,22 +79,31 @@ export class CrossBusinessIntelligenceService {
       throw new UnauthorizedException('Authentication required');
     }
 
-    const memberships = await this.prisma.client.membership.findMany(
-      skipTenantIsolation({
-        where: { userId },
-        include: { business: { select: { id: true, name: true } } },
+    const [user, memberships] = await Promise.all([
+      this.prisma.client.user.findUnique({
+        where: { id: userId },
+        select: { role: true },
       }),
-    );
+      this.prisma.client.membership.findMany(
+        skipTenantIsolation({
+          where: { userId },
+          include: { business: { select: { id: true, name: true } } },
+        }),
+      ),
+    ]);
+    const isSuperAdmin = user?.role === 'SUPER_ADMIN';
 
     const scopedSnapshots: ScopedSnapshot[] = [];
 
     for (const membership of memberships) {
-      const scopes: SnapshotScopeFlags = {
-        revenue: rankOf(memberModuleLevel(membership, 'revenue')) >= LEVEL_RANK.read,
-        crm: rankOf(memberModuleLevel(membership, 'crm')) >= LEVEL_RANK.read,
-        bookings: rankOf(memberModuleLevel(membership, 'bookings')) >= LEVEL_RANK.read,
-        content: rankOf(memberModuleLevel(membership, 'content')) >= LEVEL_RANK.read,
-      };
+      const scopes: SnapshotScopeFlags = isSuperAdmin
+        ? { revenue: true, crm: true, bookings: true, content: true }
+        : {
+            revenue: rankOf(memberModuleLevel(membership, 'revenue')) >= LEVEL_RANK.read,
+            crm: rankOf(memberModuleLevel(membership, 'crm')) >= LEVEL_RANK.read,
+            bookings: rankOf(memberModuleLevel(membership, 'bookings')) >= LEVEL_RANK.read,
+            content: rankOf(memberModuleLevel(membership, 'content')) >= LEVEL_RANK.read,
+          };
       const snapshot = await runWithTenant(membership.businessId, userId, () =>
         this.snapshotBusiness(
           membership.businessId,
@@ -114,6 +123,59 @@ export class CrossBusinessIntelligenceService {
     return { businesses: snapshots, benchmarks, aggregated, insights };
   }
 
+  /**
+   * Resolves which `callLog.contactId` values in `businessId` are visible to
+   * the caller under `contactVisClause`, without relying on an uncapped
+   * `contact.findMany` (which `defaultTakeExtension` caps at 1,000 rows).
+   */
+  private async resolveVisibleCallContactIds(
+    businessId: string,
+    contactVisClause: NonNullable<ReturnType<typeof visibilityClause>>,
+  ): Promise<string[]> {
+    const linkedIds: string[] = [];
+    const PAGE_SIZE = 500;
+    let cursorId: string | undefined;
+
+    for (;;) {
+      const batch = await this.prisma.client.callLog.findMany({
+        where: {
+          businessId,
+          contactId: { not: null },
+          ...(cursorId ? { id: { gt: cursorId } } : {}),
+        },
+        select: { id: true, contactId: true },
+        orderBy: { id: 'asc' },
+        take: PAGE_SIZE,
+      });
+      for (const row of batch) {
+        if (row.contactId) linkedIds.push(row.contactId);
+      }
+      if (batch.length < PAGE_SIZE) break;
+      cursorId = batch[batch.length - 1].id;
+    }
+
+    const uniqueIds = [...new Set(linkedIds)];
+    if (uniqueIds.length === 0) return [];
+
+    const visibleIds: string[] = [];
+    for (let i = 0; i < uniqueIds.length; i += PAGE_SIZE) {
+      const chunk = uniqueIds.slice(i, i + PAGE_SIZE);
+      const visibleChunk = await this.prisma.client.contact.findMany({
+        where: {
+          businessId,
+          deletedAt: null,
+          id: { in: chunk },
+          AND: [contactVisClause],
+        },
+        select: { id: true },
+        take: chunk.length,
+      });
+      for (const c of visibleChunk) visibleIds.push(c.id);
+    }
+
+    return visibleIds;
+  }
+
   private async snapshotBusiness(
     businessId: string,
     userId: string,
@@ -128,15 +190,25 @@ export class CrossBusinessIntelligenceService {
       contactVisClause = visibilityClause(crmAccess, userId);
     }
 
-    const visibleContactIds =
-      scopes.crm && contactVisClause && typeof this.prisma.client.contact.findMany === 'function'
-        ? (
-            await this.prisma.client.contact.findMany({
-              where: { businessId, deletedAt: null, AND: [contactVisClause] },
-              select: { id: true },
-            })
-          ).map((c) => c.id)
+    const visibleCallContactIds =
+      scopes.crm && contactVisClause
+        ? await this.resolveVisibleCallContactIds(businessId, contactVisClause)
         : null;
+
+    // For non-OWNER/non-SUPER_ADMIN members, contactless calls fail closed to caller's own calls
+    // (`{ contactId: null, callerId: userId }`) so unlinked private calls are never counted across members.
+    const callLogWhere =
+      visibleCallContactIds !== null
+        ? visibleCallContactIds.length > 0
+          ? {
+              businessId,
+              OR: [
+                { contactId: null, callerId: userId },
+                { contactId: { in: visibleCallContactIds } },
+              ],
+            }
+          : { businessId, contactId: null, callerId: userId }
+        : { businessId };
 
     const [
       contactCount,
@@ -211,11 +283,9 @@ export class CrossBusinessIntelligenceService {
             where: {
               businessId,
               deletedAt: null,
-              ...(visibleContactIds !== null
-                ? { contactId: { in: visibleContactIds } }
-                : contactVisClause
-                  ? { contact: { is: { businessId, deletedAt: null, ...contactVisClause } } }
-                  : {}),
+              ...(contactVisClause
+                ? { contact: { is: { businessId, deletedAt: null, AND: [contactVisClause] } } }
+                : {}),
             },
             _count: { id: true },
           })
@@ -223,19 +293,7 @@ export class CrossBusinessIntelligenceService {
       scopes.crm
         ? this.prisma.client.callLog.groupBy({
             by: ['completedAt'],
-            where: {
-              businessId,
-              ...(visibleContactIds !== null
-                ? {
-                    OR: [
-                      { contactId: null, callerId: userId },
-                      { contactId: { in: visibleContactIds } },
-                    ],
-                  }
-                : contactVisClause
-                  ? { contactId: null, callerId: userId }
-                  : {}),
-            },
+            where: callLogWhere,
             _count: { id: true },
           })
         : Promise.resolve([]),
@@ -298,7 +356,13 @@ export class CrossBusinessIntelligenceService {
       values.sort((a, b) => a - b);
       const sum = values.reduce((a, b) => a + b, 0);
       const avg = values.length > 0 ? sum / values.length : 0;
-      const median = values.length > 0 ? values[Math.floor(values.length / 2)] : 0;
+      const mid = Math.floor(values.length / 2);
+      const median =
+        values.length === 0
+          ? 0
+          : values.length % 2 === 1
+            ? values[mid]
+            : (values[mid - 1] + values[mid]) / 2;
       return {
         metric: m.label,
         userAvg: Math.round(avg * 100) / 100,

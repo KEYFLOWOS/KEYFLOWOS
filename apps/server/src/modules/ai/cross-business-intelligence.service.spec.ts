@@ -54,6 +54,7 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
             observedAlsByCall.push({ op: 'contact.count', alsBiz: getCurrentBusinessId(), whereBiz: where.businessId });
             return where.businessId === 'biz_a' ? 10 : 2;
           }),
+          findMany: vi.fn(async () => []),
         },
         invoice: {
           aggregate: vi.fn(async ({ where }: any) => {
@@ -81,6 +82,7 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
           groupBy: vi.fn(async () => []),
         },
         callLog: {
+          findMany: vi.fn(async () => []),
           groupBy: vi.fn(async () => []),
         },
         business: {
@@ -142,6 +144,9 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
         },
         contact: {
           count: vi.fn(async ({ where }: any) => (where.businessId === 'biz_a' ? 3 : 7)),
+          findMany: vi.fn(async ({ where }: any) =>
+            where.businessId === 'biz_a' ? [{ id: 'c_vis_a' }] : [{ id: 'c_vis_b' }],
+          ),
         },
         invoice: {
           aggregate: vi.fn(async ({ where }: any) => ({
@@ -174,6 +179,9 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
           groupBy: vi.fn(async () => [{ status: 'OPEN', _count: { id: 2 } }]),
         },
         callLog: {
+          findMany: vi.fn(async ({ where }: any) =>
+            where.businessId === 'biz_a' ? [{ id: 'cl_a1', contactId: 'c_vis_a' }] : [],
+          ),
           groupBy: vi.fn(async () => [{ completedAt: new Date(), _count: { id: 1 } }]),
         },
         business: {
@@ -190,7 +198,17 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
     const bizA = res.businesses.find((b) => b.businessId === 'biz_a')!;
     const bizB = res.businesses.find((b) => b.businessId === 'biz_b')!;
 
-    // biz_a revenue, bookings, content must be zeroed and never queried
+    // Restricted models must NEVER be queried for biz_a at all
+    const wasCalledForBizA = (mockFn: ReturnType<typeof vi.fn>) =>
+      mockFn.mock.calls.some((c: any) => c[0]?.where?.businessId === 'biz_a');
+    expect(wasCalledForBizA(prisma.client.invoice.aggregate)).toBe(false);
+    expect(wasCalledForBizA(prisma.client.invoice.groupBy)).toBe(false);
+    expect(wasCalledForBizA(prisma.client.quote.groupBy)).toBe(false);
+    expect(wasCalledForBizA(prisma.client.deal.aggregate)).toBe(false);
+    expect(wasCalledForBizA(prisma.client.booking.count)).toBe(false);
+    expect(wasCalledForBizA(prisma.client.contentRequest.groupBy)).toBe(false);
+
+    // biz_a revenue, bookings, content must be zeroed
     expect(bizA.totalRevenue).toBe(0);
     expect(bizA.invoiceCount).toBe(0);
     expect(bizA.overdueInvoiceCount).toBe(0);
@@ -206,11 +224,19 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
     expect(bizA.contentRequestCount).toBe(0);
     expect(bizA.contentDeliveredCount).toBe(0);
 
-    // biz_a CRM was queried with D-133 visibility clause (AND: [{ OR: ... }])
+    // biz_a CRM was queried with D-133 visibility clause on contact, contactTask relation, and callLog contactIds
     const bizAContactCall = prisma.client.contact.count.mock.calls.find(
       (c: any) => c[0]?.where?.businessId === 'biz_a',
     );
     expect(bizAContactCall?.[0]?.where?.AND).toBeDefined();
+    const bizATaskCall = prisma.client.contactTask.groupBy.mock.calls.find(
+      (c: any) => c[0]?.where?.businessId === 'biz_a',
+    );
+    expect(bizATaskCall?.[0]?.where?.contact?.is?.AND).toBeDefined();
+    const bizACallLogCall = prisma.client.callLog.groupBy.mock.calls.find(
+      (c: any) => c[0]?.where?.businessId === 'biz_a',
+    );
+    expect(bizACallLogCall?.[0]?.where?.OR).toContainEqual({ contactId: { in: ['c_vis_a'] } });
 
     // biz_b (OWNER) keeps its full metrics
     expect(bizB.totalRevenue).toBe(2500);
@@ -234,5 +260,154 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
     // Insights must not claim Alpha Restricted has overdue invoices or no content requests
     expect(res.insights.some((i) => i.includes('overdue'))).toBe(false);
     expect(res.insights.some((i) => i.includes('no content requests'))).toBe(false);
+  });
+
+  it('honors SUPER_ADMIN platform override, D-140 OWNER explicit map & JSON array fail-closed scopes, crm_view=owned with 0 contacts, even-length median, and business.findUnique fallback', async () => {
+    const prisma = {
+      client: {
+        membership: {
+          findMany: vi.fn(async ({ where }: any) => {
+            if (where.userId === 'u_super') {
+              return [
+                {
+                  businessId: 'biz_s',
+                  role: 'STAFF',
+                  permissionScopes: { crm: 'none', revenue: 'none', bookings: 'none', content: 'none' },
+                  business: null,
+                },
+              ];
+            }
+            if (where.userId === 'u_owner_d140') {
+              return [
+                {
+                  businessId: 'biz_o1',
+                  role: 'OWNER',
+                  permissionScopes: { revenue: 'none', crm: 'read', crm_view: 'owned', bookings: 'read', content: 'read' },
+                  business: { id: 'biz_o1', name: 'Owner Map Restricted' },
+                },
+                {
+                  businessId: 'biz_o2',
+                  role: 'OWNER',
+                  permissionScopes: [],
+                  business: { id: 'biz_o2', name: 'Owner Empty Array Fail-Closed' },
+                },
+                {
+                  businessId: 'biz_o3',
+                  role: 'OWNER',
+                  permissionScopes: null,
+                  business: { id: 'biz_o3', name: 'Owner Null Scopes High' },
+                },
+                {
+                  businessId: 'biz_o4',
+                  role: 'OWNER',
+                  permissionScopes: null,
+                  business: { id: 'biz_o4', name: 'Owner Null Scopes Low' },
+                },
+                {
+                  businessId: 'biz_s_owned',
+                  role: 'STAFF',
+                  permissionScopes: { revenue: 'none', crm: 'read', crm_view: 'owned', bookings: 'none', content: 'none' },
+                  business: { id: 'biz_s_owned', name: 'Staff Owned CRM Zero Contacts' },
+                },
+              ];
+            }
+            return [];
+          }),
+          findUnique: vi.fn(async ({ where }: any) => {
+            const bid = where.userId_businessId.businessId;
+            if (where.userId_businessId.userId === 'u_super') {
+              return { userId: 'u_super', businessId: bid, role: 'STAFF', permissionScopes: { crm: 'none', revenue: 'none' } };
+            }
+            if (bid === 'biz_o1') {
+              return {
+                userId: 'u_owner_d140',
+                businessId: bid,
+                role: 'OWNER',
+                permissionScopes: { revenue: 'none', crm: 'read', bookings: 'read', content: 'read' },
+              };
+            }
+            if (bid === 'biz_s_owned') {
+              return {
+                userId: 'u_owner_d140',
+                businessId: bid,
+                role: 'STAFF',
+                permissionScopes: { revenue: 'none', crm: 'read', crm_view: 'owned', bookings: 'none', content: 'none' },
+              };
+            }
+            return { userId: 'u_owner_d140', businessId: bid, role: 'OWNER', permissionScopes: bid === 'biz_o2' ? [] : null };
+          }),
+        },
+        user: {
+          findUnique: vi.fn(async ({ where }: any) => ({
+            id: where.id,
+            role: where.id === 'u_super' ? 'SUPER_ADMIN' : 'USER',
+          })),
+        },
+        contact: {
+          count: vi.fn(async ({ where }: any) => (where.businessId === 'biz_s_owned' ? 0 : 5)),
+          findMany: vi.fn(async ({ where }: any) => (where.businessId === 'biz_s_owned' ? [] : [{ id: 'c1' }])),
+        },
+        invoice: {
+          aggregate: vi.fn(async ({ where }: any) => ({
+            _sum: { total: where.businessId === 'biz_o4' ? 100 : where.businessId === 'biz_o3' ? 300 : 777 },
+            _avg: { total: 100 },
+          })),
+          groupBy: vi.fn(async ({ where }: any) => [
+            {
+              status: 'PAID',
+              _count: { id: 1 },
+              _sum: { total: where.businessId === 'biz_o4' ? 100 : where.businessId === 'biz_o3' ? 300 : 777 },
+            },
+          ]),
+        },
+        booking: { count: vi.fn(async () => 2) },
+        quote: { groupBy: vi.fn(async () => []) },
+        deal: { aggregate: vi.fn(async () => ({ _sum: { value: 0 }, _avg: { value: 0 }, _count: { id: 0 } })) },
+        contentRequest: { groupBy: vi.fn(async () => []) },
+        contactTask: { groupBy: vi.fn(async () => []) },
+        callLog: {
+          findMany: vi.fn(async ({ where }: any) =>
+            where.businessId === 'biz_s_owned' ? [{ id: 'cl_o1', contactId: 'c_not_owned' }] : [],
+          ),
+          groupBy: vi.fn(async () => []),
+        },
+        business: {
+          findUnique: vi.fn(async () => ({ name: 'Fallback Biz Name' })),
+        },
+      },
+    } as any;
+
+    const svc = new CrossBusinessIntelligenceService(prisma);
+
+    // 1. SUPER_ADMIN overrides restricted STAFF membership & falls back to business.findUnique when membership.business is null
+    const superRes = await svc.aggregateForUser('u_super');
+    expect(superRes.businesses).toHaveLength(1);
+    expect(superRes.businesses[0].businessName).toBe('Fallback Biz Name');
+    expect(superRes.businesses[0].totalRevenue).toBe(777);
+
+    // 2. D-140 / TOF-GRAPH-SCOPE-ARRAY OWNER: explicit map { revenue: 'none' } and JSON array [] both fail closed (0 revenue);
+    //    STAFF crm_view='owned' with 0 visible contacts omits { contactId: { in: [] } }; even-length median ([100, 300]) === 200
+    const ownerRes = await svc.aggregateForUser('u_owner_d140');
+    const o1 = ownerRes.businesses.find((b) => b.businessId === 'biz_o1')!;
+    const o2 = ownerRes.businesses.find((b) => b.businessId === 'biz_o2')!;
+    const o3 = ownerRes.businesses.find((b) => b.businessId === 'biz_o3')!;
+    const o4 = ownerRes.businesses.find((b) => b.businessId === 'biz_o4')!;
+    expect(o1.totalRevenue).toBe(0);
+    expect(o2.totalRevenue).toBe(0);
+    expect(o3.totalRevenue).toBe(300);
+    expect(o4.totalRevenue).toBe(100);
+
+    const ownedCallLogCall = prisma.client.callLog.groupBy.mock.calls.find(
+      (c: any) => c[0]?.where?.businessId === 'biz_s_owned',
+    );
+    expect(ownedCallLogCall?.[0]?.where).toEqual({
+      businessId: 'biz_s_owned',
+      contactId: null,
+      callerId: 'u_owner_d140',
+    });
+
+    const revBench = ownerRes.benchmarks.find((b) => b.metric === 'Total Revenue')!;
+    expect(revBench.userMedian).toBe(200);
+    expect(revBench.userAvg).toBe(200);
   });
 });
