@@ -783,6 +783,12 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       fireEvent.blur(input);
       expect(screen.queryByText(/Finish the date/)).toBeNull();
     });
+    it("R12-2b: leaving the field (blur) with a date the browser cannot finish names it, with no input event first", () => {
+      const input = add();
+      Object.defineProperty(input, "validity", { configurable: true, get: () => ({ badInput: true, valid: false }) });
+      fireEvent.blur(input);
+      expect(screen.getByText("Finish the date (day, month and 4-digit year).")).toBeTruthy();
+    });
     it("R12-3: the live region is always there (empty with no note), so a note that appears in it is announced", () => {
       const input = add();
       const region = input.parentElement!.querySelector('[aria-live="polite"]');
