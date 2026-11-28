@@ -65,41 +65,11 @@ function registryPathKey(e: MemoryStorePathEntry): string {
  * Every genuinely unfixed path in `MEMORY_STORE_PATHS` (`tenantPredicate === 'no'`
  * or `projection === 'unprojected'`) MUST appear here AND have a matching named
  * `it.todo(...)` citing its owning follow-up packet id.
+ *
+ * P282 FG-SEC-TIMELINE-TENANT (D-331): all 8 previously unfixed paths are now closed;
+ * this map stays permanently empty (0 unfixed paths permitted).
  */
-const UNFIXED_TODO_REGISTRY: ReadonlyMap<string, { followUp: string; leakClasses: string[] }> = new Map([
-  [
-    'modules/ai/proactive-suggestion.service.ts::ProactiveSuggestionService.generateSuggestions::AiMemory.findMany',
-    { followUp: 'MEM-CLASS-READ', leakClasses: ['E-REV-DIRECT', 'E-REV-INDIRECT', 'E-UNCLASS'] },
-  ],
-  [
-    'modules/business-events/business-event.service.ts::BusinessEventService.getTimeline::BusinessEvent.findMany',
-    { followUp: 'MEM-EVAL-SUITE, MEM-CLASS-READ', leakClasses: ['E-TEN'] },
-  ],
-  [
-    'modules/business-genome/key-genome/genome-memory.service.ts::GenomeMemoryService.getMemoryEvent::GenomeMemoryEvent.findUnique',
-    { followUp: 'MEM-EVAL-SUITE, FU-KEY-GENOME-READS-RESIDUAL', leakClasses: ['E-TEN'] },
-  ],
-  [
-    'modules/key-cortex/cognitive-event-bus.service.ts::CognitiveEventBusService.list::CognitiveEvent.findMany',
-    { followUp: 'MEM-CLASS-READ', leakClasses: ['E-REV-DIRECT', 'E-REV-INDIRECT', 'E-UNCLASS'] },
-  ],
-  [
-    'modules/key-cortex/key-cortex-actions.service.ts::KeyCortexActionsService.getActionHistory::CortexActionLog.findMany',
-    { followUp: 'MEM-EVAL-SUITE, MEM-CLASS-READ', leakClasses: ['E-TEN'] },
-  ],
-  [
-    'modules/key-cortex/key-cortex-learning.service.ts::KeyCortexLearningService.recordFeedback::CognitionMemory.findFirst',
-    { followUp: 'RR-LEARNING-OUTCOME-SEMANTICS, MEM-EVAL-SUITE', leakClasses: ['E-TEN', 'E-MEMBER'] },
-  ],
-  [
-    'modules/key-cortex/key-cortex-learning.service.ts::KeyCortexLearningService.recordFeedback::CognitionMemory.update',
-    { followUp: 'RR-LEARNING-OUTCOME-SEMANTICS, MEM-EVAL-SUITE', leakClasses: ['E-TEN', 'E-MEMBER'] },
-  ],
-  [
-    'modules/key-cortex/key-cortex-metacognition.service.ts::KeyCortexMetacognitionService.explainConfidence::BusinessEvent.findMany',
-    { followUp: 'MEM-EVAL-SUITE, MEM-CLASS-READ', leakClasses: ['E-TEN'] },
-  ],
-]);
+const UNFIXED_TODO_REGISTRY: ReadonlyMap<string, { followUp: string; leakClasses: string[] }> = new Map();
 
 /**
  * Every fixed projected read symbol in `MEMORY_STORE_PATHS` (`kind === 'read'`,
@@ -114,16 +84,21 @@ const ACTIVE_PROJECTED_READ_SYMBOLS: ReadonlySet<string> = new Set([
   'modules/ai/ai-memory.service.ts::AiMemoryService.getAll',
   'modules/ai/ai-memory.service.ts::AiMemoryService.getByCategory',
   'modules/ai/ai.controller.ts::AiController.servedExecutionLogPage',
+  'modules/ai/proactive-suggestion.service.ts::ProactiveSuggestionService.generateSuggestions',
   'modules/ai/proactive-suggestion.service.ts::ProactiveSuggestionService.getPendingSuggestions',
   'modules/ai/role-engine.service.ts::RoleEngineService.getRoleContext',
   'modules/ai/semantic-memory-sight.ts::semanticHitsVisibleTo',
   'modules/ai/semantic-memory.service.ts::SemanticMemoryService.search',
   'modules/business-events/business-event.service.ts::BusinessEventService.getAuditTrail',
   'modules/business-events/business-event.service.ts::BusinessEventService.getKpiStats',
+  'modules/business-events/business-event.service.ts::BusinessEventService.getTimeline',
   'modules/business-genome/key-genome/genome-memory.service.ts::GenomeMemoryService.countRecentFailedOutcomes',
   'modules/business-genome/key-genome/genome-memory.service.ts::GenomeMemoryService.countRecentMemoryEvents',
+  'modules/business-genome/key-genome/genome-memory.service.ts::GenomeMemoryService.getMemoryEvent',
   'modules/business-genome/key-genome/genome-memory.service.ts::GenomeMemoryService.listMemoryEvents',
   'modules/business-genome/key-genome/key-genome-governance.service.ts::KeyGenomeGovernanceService.summary',
+  'modules/key-cortex/cognitive-event-bus.service.ts::CognitiveEventBusService.list',
+  'modules/key-cortex/key-cortex-actions.service.ts::KeyCortexActionsService.getActionHistory',
   'modules/key-cortex/key-cortex-awareness.service.ts::KeyCortexAwarenessService.getAwareness',
   'modules/key-cortex/key-cortex-context-v2.service.ts::KeyCortexContextV2Service.getTemporalContext',
   'modules/key-cortex/key-cortex-creativity.service.ts::KeyCortexCreativityService.recentWeakSignals',
@@ -134,6 +109,7 @@ const ACTIVE_PROJECTED_READ_SYMBOLS: ReadonlySet<string> = new Set([
   'modules/key-cortex/key-cortex-event.service.ts::KeyCortexEventService.getEventStats',
   'modules/key-cortex/key-cortex-immune.service.ts::KeyCortexImmuneService.load',
   'modules/key-cortex/key-cortex-learning.service.ts::KeyCortexLearningService.retrieveLessons',
+  'modules/key-cortex/key-cortex-metacognition.service.ts::KeyCortexMetacognitionService.explainConfidence',
   'modules/key-cortex/key-cortex-prompt-context.service.ts::readersOwnCognitionMemory',
   'modules/key-cortex/key-cortex-reflection.service.ts::KeyCortexReflectionService.getLastReflectionSession',
   'modules/key-cortex/key-cortex-reflection.service.ts::KeyCortexReflectionService.getWeeklySessions',
@@ -174,6 +150,7 @@ let cortexEthicsService: any;
 let cortexReflectionService: any;
 let cortexCreativityService: any;
 let cortexActionsService: any;
+let cortexMetacognitionService: any;
 let cortexSalienceService: any;
 let cortexEndocrineService: any;
 let cortexImmuneService: any;
@@ -181,6 +158,7 @@ let businessEventService: any;
 let genomeMemoryService: any;
 let genomeGovernanceService: any;
 let cognitiveEventBus: any;
+let proactiveMonitorMock: { scanInsights: ReturnType<typeof vi.fn> };
 let KeyCortexEndocrineServiceCtor: any;
 let KeyCortexImmuneServiceCtor: any;
 let KeyCortexSalienceServiceCtor: any;
@@ -295,6 +273,7 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     const { KeyCortexReflectionService } = await import('../src/modules/key-cortex/key-cortex-reflection.service');
     const { KeyCortexCreativityService } = await import('../src/modules/key-cortex/key-cortex-creativity.service');
     const { KeyCortexActionsService } = await import('../src/modules/key-cortex/key-cortex-actions.service');
+    const { KeyCortexMetacognitionService } = await import('../src/modules/key-cortex/key-cortex-metacognition.service');
     const { KeyCortexSalienceService } = await import('../src/modules/key-cortex/key-cortex-salience.service');
     const { KeyCortexEndocrineService } = await import('../src/modules/key-cortex/key-cortex-endocrine.service');
     const { KeyCortexImmuneService } = await import('../src/modules/key-cortex/key-cortex-immune.service');
@@ -326,9 +305,10 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     aiMemory = new AiMemoryService(prisma, executionLog, { getBlueprint: async () => null } as any, semantic);
     roleEngine = new RoleEngineService(prisma, aiMemory, events);
     const oversight = new AiOversightService(prisma, executionLog, aiMemory, {} as any, {} as any, {} as any);
+    proactiveMonitorMock = { scanInsights: vi.fn(async () => []) };
     proactiveSuggestions = new ProactiveSuggestionService(
       prisma,
-      { scanInsights: async () => [] } as any,
+      proactiveMonitorMock as any,
       oversight,
       events,
       semantic,
@@ -379,6 +359,7 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
       {} as any,
       {} as any,
     );
+    cortexMetacognitionService = new KeyCortexMetacognitionService(prisma, cortexEventService, {} as any);
     KeyCortexEndocrineServiceCtor = KeyCortexEndocrineService;
     KeyCortexImmuneServiceCtor = KeyCortexImmuneService;
     KeyCortexSalienceServiceCtor = KeyCortexSalienceService;
@@ -478,6 +459,12 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
       (p) => p.tenantPredicate === 'no' || p.projection === 'unprojected',
     );
     const unfixedKeys = new Set(unfixedInRegistry.map(registryPathKey));
+
+    // P282 FG-SEC-TIMELINE-TENANT: zero unfixed memory paths remain in memory-path-registry.ts.
+    expect(
+      unfixedInRegistry.map(registryPathKey),
+      'All memory-path-registry entries must have a tenant predicate and reader projection (0 unfixed allowed)',
+    ).toEqual([]);
 
     // Every unfixed path in memory-path-registry.ts MUST be tracked in UNFIXED_TODO_REGISTRY (with a named it.todo below)
     const untrackedUnfixed = [...unfixedKeys].filter((k) => !UNFIXED_TODO_REGISTRY.has(k));
@@ -1451,7 +1438,7 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
           readerContext: ctx,
         }),
       ).toEqual([]);
-      expect(await cortexActionsService.getActionHistory(`${P}sess_ml`, ctx)).toEqual([]);
+      expect(await cortexActionsService.getActionHistory(ID.bizA, `${P}sess_ml`, ctx)).toEqual([]);
       expect((await executionLog.getHistory(ID.bizA, {}, 50, 0, ctx)).logs).toEqual([]);
       const ownCog = await readersOwnCognitionMemoryFn(prisma, ID.bizA, ctx.reader, [
         { id: `${P}cog_ml`, sourceType: 'cognition_memory' },
@@ -1803,10 +1790,10 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     });
     expect(staff1Aw.items.map((i: any) => i.id).sort()).toEqual([`${P}ws_shared`, `${P}ws_staff1`]);
 
-    // KeyCortexActionsService.getActionHistory: personal CortexActionLog isolated per user
-    const staff1Actions = await cortexActionsService.getActionHistory(sharedSession, staff1Ctx);
+    // KeyCortexActionsService.getActionHistory: personal CortexActionLog isolated per business & per user
+    const staff1Actions = await cortexActionsService.getActionHistory(ID.bizA, sharedSession, staff1Ctx);
     expect(staff1Actions.map((a: any) => a.description)).toEqual(['Staff1 private action']);
-    const ownerActions = await cortexActionsService.getActionHistory(sharedSession, ownerCtx);
+    const ownerActions = await cortexActionsService.getActionHistory(ID.bizA, sharedSession, ownerCtx);
     expect(ownerActions.map((a: any) => a.description)).toEqual(['Owner private action']);
 
     // AiExecutionLogService + RoleEngineService.getRoleContext
@@ -2226,39 +2213,325 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     markInvoked('modules/temporal-flow/temporal-flow.service.ts::TemporalFlowService.visibleMemoryIds');
   });
 
-  it('8. Runtime coverage proof: every symbol in ACTIVE_PROJECTED_READ_SYMBOLS was actually invoked against real Postgres', () => {
-    expect(ACTIVE_PROJECTED_READ_SYMBOLS.size).toBeGreaterThan(30);
+  it('8. P282 FG-SEC-TIMELINE-TENANT: all 8 closed memory-path-registry gaps enforce tenant predicates and reader-sight projection on real Postgres', async () => {
+    const ownerACtx = await viewerMemoryReaderContextFn(prisma, ID.bizA, ID.ownerA);
+    const staffACtx = await viewerMemoryReaderContextFn(prisma, ID.bizA, ID.staffA);
+    const now = new Date();
+
+    // 8a. BusinessEventService.getTimeline — E-TEN + E-REV-DIRECT
+    const sharedSubjectId = `${P}subj_shared`;
+    await db.businessEvent.createMany({
+      data: [
+        {
+          id: `${P}be_tl_a_gen`,
+          businessId: ID.bizA,
+          actorType: 'human',
+          actorId: ID.ownerA,
+          source: 'key_observation',
+          eventType: 'task.created',
+          subjectType: 'KeyInboxThread',
+          subjectId: sharedSubjectId,
+          action: 'created',
+          after: { title: 'Confirm venue setup' },
+          metadata: { module: 'operations' },
+          createdAt: now,
+        },
+        {
+          id: `${P}be_tl_a_rev`,
+          businessId: ID.bizA,
+          actorType: 'human',
+          actorId: ID.ownerA,
+          source: 'key_observation',
+          eventType: 'invoice.paid',
+          subjectType: 'KeyInboxThread',
+          subjectId: sharedSubjectId,
+          action: 'paid',
+          after: { total: 84600, label: 'Invoice $84,600 settled' },
+          metadata: { module: 'revenue' },
+          createdAt: new Date(now.getTime() + 1000),
+        },
+        {
+          id: `${P}be_tl_b_sec`,
+          businessId: ID.bizB,
+          actorType: 'human',
+          actorId: ID.ownerB,
+          source: 'key_observation',
+          eventType: 'task.created',
+          subjectType: 'KeyInboxThread',
+          subjectId: sharedSubjectId,
+          action: 'created',
+          after: { title: 'SECRET_B_TIMELINE_LEAK' },
+          metadata: { module: 'operations' },
+          createdAt: new Date(now.getTime() + 2000),
+        },
+      ],
+    });
+    const ownerTimeline = await businessEventService.getTimeline(ID.bizA, 'KeyInboxThread', sharedSubjectId, 50, ownerACtx);
+    expect(ownerTimeline.map((e: any) => e.id)).toEqual([`${P}be_tl_a_gen`, `${P}be_tl_a_rev`]);
+    expect(JSON.stringify(ownerTimeline)).not.toContain('SECRET_B_TIMELINE_LEAK');
+    const staffTimeline = await businessEventService.getTimeline(ID.bizA, 'KeyInboxThread', sharedSubjectId, 50, staffACtx);
+    expect(staffTimeline.map((e: any) => e.id)).toEqual([`${P}be_tl_a_gen`]);
+    expect(JSON.stringify(staffTimeline)).not.toContain('84600');
+    expect(JSON.stringify(staffTimeline)).not.toContain('SECRET_B_TIMELINE_LEAK');
+    markInvoked('modules/business-events/business-event.service.ts::BusinessEventService.getTimeline');
+
+    // 8b. GenomeMemoryService.getMemoryEvent — E-TEN scoped query (findFirst with { id, businessId })
+    await db.genomeMemoryEvent.createMany({
+      data: [
+        {
+          id: `${P}gm_p282_a`,
+          businessId: ID.bizA,
+          sourceType: 'GENOME_SIGNAL',
+          eventType: 'SIGNAL_ACCEPTED',
+          title: 'Tenant A genome note',
+          summary: 'Operations workflow aligned',
+          occurredAt: now,
+        },
+        {
+          id: `${P}gm_p282_b`,
+          businessId: ID.bizB,
+          sourceType: 'GENOME_SIGNAL',
+          eventType: 'SIGNAL_ACCEPTED',
+          title: 'SECRET_B_GENOME_EVENT',
+          summary: 'Tenant B secret note',
+          occurredAt: now,
+        },
+      ],
+    });
+    const findFirstSpy = vi.spyOn(prisma.client.genomeMemoryEvent, 'findFirst');
+    const gmA = await genomeMemoryService.getMemoryEvent(ID.bizA, `${P}gm_p282_a`);
+    expect(gmA.id).toBe(`${P}gm_p282_a`);
+    await expect(genomeMemoryService.getMemoryEvent(ID.bizA, `${P}gm_p282_b`)).rejects.toThrow(/not found/i);
+    expect(findFirstSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: `${P}gm_p282_b`, businessId: ID.bizA } }),
+    );
+    findFirstSpy.mockRestore();
+    markInvoked('modules/business-genome/key-genome/genome-memory.service.ts::GenomeMemoryService.getMemoryEvent');
+
+    // 8c. KeyCortexActionsService.getActionHistory — E-TEN on shared sessionId + userId across businesses
+    const sharedActionSess = `${P}sess_shared_act`;
+    await db.cortexActionLog.createMany({
+      data: [
+        {
+          id: `${P}cal_p282_a`,
+          businessId: ID.bizA,
+          userId: ID.ownerA,
+          sessionId: sharedActionSess,
+          actionType: 'cortex.create_task',
+          status: 'success',
+          description: 'Tenant A action log',
+          requiresApproval: false,
+          createdAt: now,
+        },
+        {
+          id: `${P}cal_p282_b`,
+          businessId: ID.bizB,
+          userId: ID.ownerA,
+          sessionId: sharedActionSess,
+          actionType: 'cortex.create_task',
+          status: 'success',
+          description: 'SECRET_B_ACTION_HISTORY',
+          requiresApproval: false,
+          createdAt: new Date(now.getTime() + 1000),
+        },
+      ],
+    });
+    const actHistA = await cortexActionsService.getActionHistory(ID.bizA, sharedActionSess, ownerACtx);
+    expect(actHistA.map((a: any) => a.description)).toEqual(['Tenant A action log']);
+    expect(JSON.stringify(actHistA)).not.toContain('SECRET_B_ACTION_HISTORY');
+    markInvoked('modules/key-cortex/key-cortex-actions.service.ts::KeyCortexActionsService.getActionHistory');
+
+    // 8d & 8e. KeyCortexLearningService.recordFeedback — E-TEN + E-MEMBER on findFirst and updateMany
+    const sharedFbSess = `${P}sess_fb_shared`;
+    const peerFbSess = `${P}sess_fb_peer`;
+    await db.cognitionMemory.createMany({
+      data: [
+        {
+          id: `${P}cm_p282_b`,
+          businessId: ID.bizB,
+          userId: ID.ownerB,
+          sessionId: sharedFbSess,
+          query: 'Tenant B secret query',
+          recommendation: 'SECRET_B_RECOMMENDATION',
+          userResponse: 'no_action',
+          confidence: 0.8,
+          lessonsLearned: [],
+          metadata: {},
+          createdAt: now,
+        },
+        {
+          id: `${P}cm_p282_a_owner`,
+          businessId: ID.bizA,
+          userId: ID.ownerA,
+          sessionId: peerFbSess,
+          query: 'Owner A private query',
+          recommendation: 'Owner A private recommendation',
+          userResponse: 'no_action',
+          confidence: 0.8,
+          lessonsLearned: [],
+          metadata: {},
+          createdAt: now,
+        },
+      ],
+    });
+    // Tenant A feedback on sharedFbSess must NOT touch Tenant B's row.
+    await learningService.recordFeedback({
+      businessId: ID.bizA,
+      userId: ID.ownerA,
+      sessionId: sharedFbSess,
+      userResponse: 'rejected',
+      actualOutcome: 'Tenant A rejected',
+    });
+    const bizBRowAfter = await db.cognitionMemory.findUniqueOrThrow({ where: { id: `${P}cm_p282_b` } });
+    expect(bizBRowAfter.userResponse).toBe('no_action');
+    expect(bizBRowAfter.actualOutcome).toBeNull();
+
+    // Staff A feedback on Owner A's peerFbSess must NOT overwrite Owner A's personal row (E-MEMBER).
+    await learningService.recordFeedback({
+      businessId: ID.bizA,
+      userId: ID.staffA,
+      sessionId: peerFbSess,
+      userResponse: 'rejected',
+      actualOutcome: 'Staff A cross-member overwrite attempt',
+    });
+    const ownerRowAfterStaff = await db.cognitionMemory.findUniqueOrThrow({ where: { id: `${P}cm_p282_a_owner` } });
+    expect(ownerRowAfterStaff.userResponse).toBe('no_action');
+
+    // Owner A feedback on their own peerFbSess updates their own row cleanly.
+    await learningService.recordFeedback({
+      businessId: ID.bizA,
+      userId: ID.ownerA,
+      sessionId: peerFbSess,
+      userResponse: 'accepted',
+      actualOutcome: 'Owner A confirmed',
+    });
+    const ownerRowAfterOwner = await db.cognitionMemory.findUniqueOrThrow({ where: { id: `${P}cm_p282_a_owner` } });
+    expect(ownerRowAfterOwner.userResponse).toBe('accepted');
+    expect(ownerRowAfterOwner.actualOutcome).toBe('Owner A confirmed');
+
+    // 8f. KeyCortexMetacognitionService.explainConfidence — E-TEN + E-REV-DIRECT
+    const sharedStmtId = `${P}stmt_shared`;
+    await db.businessEvent.createMany({
+      data: [
+        {
+          id: `${P}be_mc_b`,
+          businessId: ID.bizB,
+          actorType: 'human',
+          actorId: ID.ownerB,
+          source: 'key_observation',
+          eventType: 'decision_made',
+          subjectType: 'decision',
+          subjectId: `${P}dec_b`,
+          action: 'decided',
+          metadata: { correlationId: sharedStmtId, confidence: 0.91, decision: 'SECRET_B_DECISION' },
+          createdAt: now,
+        },
+        {
+          id: `${P}be_mc_a_rev`,
+          businessId: ID.bizA,
+          actorType: 'human',
+          actorId: ID.ownerA,
+          source: 'key_observation',
+          eventType: 'decision_made',
+          subjectType: 'invoice',
+          subjectId: `${P}dec_a_rev`,
+          action: 'decided',
+          metadata: {
+            correlationId: `${P}stmt_rev_a`,
+            module: 'revenue',
+            confidence: 0.88,
+            decision: 'Collect $84,600 overdue invoice',
+          },
+          createdAt: now,
+        },
+      ],
+    });
+    const explainTenantAOnB = await cortexMetacognitionService.explainConfidence(ID.bizA, sharedStmtId, ownerACtx);
+    expect(explainTenantAOnB).not.toContain('SECRET_B_DECISION');
+    expect(explainTenantAOnB).toContain("don't have a record");
+    const explainOwnerRev = await cortexMetacognitionService.explainConfidence(ID.bizA, `${P}stmt_rev_a`, ownerACtx);
+    expect(explainOwnerRev).toContain('Collect $84,600 overdue invoice');
+    const explainStaffRev = await cortexMetacognitionService.explainConfidence(ID.bizA, `${P}stmt_rev_a`, staffACtx);
+    expect(explainStaffRev).not.toContain('84,600');
+    expect(explainStaffRev).toContain("don't have a record");
+    markInvoked('modules/key-cortex/key-cortex-metacognition.service.ts::KeyCortexMetacognitionService.explainConfidence');
+
+    // 8g. ProactiveSuggestionService.generateSuggestions — E-REV-DIRECT / E-REV-INDIRECT / E-UNCLASS
+    await db.aiMemory.createMany({
+      data: [
+        {
+          id: `${P}am_sug_cd_rev`,
+          businessId: ID.bizA,
+          category: 'suggestion',
+          key: `revenue_${Date.now()}`,
+          value: JSON.stringify({ title: 'Past revenue $84,600 suggestion' }),
+          source: 'key_ai',
+          dataClass: 'REVENUE',
+          moduleScope: ['revenue'],
+          createdAt: now,
+        },
+      ],
+    });
+    proactiveMonitorMock.scanInsights.mockResolvedValueOnce([
+      {
+        id: `${P}ins_rev`,
+        category: 'billing',
+        severity: 'warning',
+        title: 'Overdue invoice $84,600',
+        description: 'Client owes $84,600 on invoice #104',
+        suggestedTool: 'commerce_send_invoice',
+      },
+      {
+        id: `${P}ins_crm`,
+        category: 'crm',
+        severity: 'opportunity',
+        title: 'Follow up with studio lead',
+        description: 'New lead requested consultation',
+        suggestedTool: 'crm_list_contacts',
+      },
+    ]);
+    const staffGenerated = await proactiveSuggestions.generateSuggestions(ID.bizA, staffACtx);
+    expect(JSON.stringify(staffGenerated)).not.toContain('84,600');
+    expect(staffGenerated.some((s: any) => s.title.includes('Follow up with studio lead'))).toBe(true);
+    markInvoked('modules/ai/proactive-suggestion.service.ts::ProactiveSuggestionService.generateSuggestions');
+
+    // 8h. CognitiveEventBusService.list — E-REV-DIRECT / E-REV-INDIRECT / E-UNCLASS
+    await db.cognitiveEvent.createMany({
+      data: [
+        {
+          id: `${P}ce_p282_gen`,
+          businessId: ID.bizA,
+          sourceType: 'operations',
+          eventType: 'task.created',
+          payload: { title: 'Prepare studio equipment', module: 'operations' },
+          confidence: 0.9,
+          createdAt: now,
+        },
+        {
+          id: `${P}ce_p282_rev`,
+          businessId: ID.bizA,
+          sourceType: 'commerce',
+          eventType: 'invoice.overdue',
+          payload: { amount: 84600, summary: 'Invoice overdue $84,600', module: 'revenue' },
+          confidence: 0.9,
+          createdAt: new Date(now.getTime() + 1000),
+        },
+      ],
+    });
+    const ownerCogEvents = await cognitiveEventBus.list(ID.bizA, { limit: 50, readerContext: ownerACtx });
+    expect(ownerCogEvents.map((e: any) => e.id).sort()).toEqual([`${P}ce_p282_gen`, `${P}ce_p282_rev`].sort());
+    const staffCogEvents = await cognitiveEventBus.list(ID.bizA, { limit: 50, readerContext: staffACtx });
+    expect(staffCogEvents.map((e: any) => e.id)).toEqual([`${P}ce_p282_gen`]);
+    expect(JSON.stringify(staffCogEvents)).not.toContain('84600');
+    markInvoked('modules/key-cortex/cognitive-event-bus.service.ts::CognitiveEventBusService.list');
+  });
+
+  it('9. Runtime coverage proof: every symbol in ACTIVE_PROJECTED_READ_SYMBOLS was actually invoked against real Postgres', () => {
+    expect(ACTIVE_PROJECTED_READ_SYMBOLS.size).toBeGreaterThan(35);
     const uninvoked = [...ACTIVE_PROJECTED_READ_SYMBOLS].filter((sym) => !invokedSymbols.has(sym));
     expect(
       uninvoked,
       'Every fixed projected memory reader listed in ACTIVE_PROJECTED_READ_SYMBOLS must be actively invoked at runtime',
     ).toEqual([]);
   });
-
-  // ── Explicit named it.todo cases for every genuinely unfixed path in memory-path-registry.ts ──
-  // Never silently skipped: each names the exact registry entry and owning follow-up packet id.
-  it.todo(
-    '[MEM-CLASS-READ] modules/ai/proactive-suggestion.service.ts :: ProactiveSuggestionService.generateSuggestions (AiMemory.findMany) — E-REV-DIRECT / E-REV-INDIRECT / E-UNCLASS: apply reader-sight projection to suggestion dedupe read',
-  );
-  it.todo(
-    '[MEM-EVAL-SUITE, MEM-CLASS-READ] modules/business-events/business-event.service.ts :: BusinessEventService.getTimeline (BusinessEvent.findMany) — E-TEN: add businessId predicate to subject timeline query',
-  );
-  it.todo(
-    '[MEM-EVAL-SUITE, FU-KEY-GENOME-READS-RESIDUAL] modules/business-genome/key-genome/genome-memory.service.ts :: GenomeMemoryService.getMemoryEvent (GenomeMemoryEvent.findUnique) — E-TEN: scope query by { id, businessId } instead of post-fetch check',
-  );
-  it.todo(
-    '[MEM-CLASS-READ] modules/key-cortex/cognitive-event-bus.service.ts :: CognitiveEventBusService.list (CognitiveEvent.findMany) — E-REV-DIRECT / E-REV-INDIRECT / E-UNCLASS: project raw CognitiveEvent rows by reader sight',
-  );
-  it.todo(
-    '[MEM-EVAL-SUITE, MEM-CLASS-READ] modules/key-cortex/key-cortex-actions.service.ts :: KeyCortexActionsService.getActionHistory (CortexActionLog.findMany) — E-TEN: add businessId predicate alongside sessionId',
-  );
-  it.todo(
-    '[RR-LEARNING-OUTCOME-SEMANTICS, MEM-EVAL-SUITE] modules/key-cortex/key-cortex-learning.service.ts :: KeyCortexLearningService.recordFeedback (CognitionMemory.findFirst) — E-TEN / E-MEMBER: scope sessionId lookup by input.businessId',
-  );
-  it.todo(
-    '[RR-LEARNING-OUTCOME-SEMANTICS, MEM-EVAL-SUITE] modules/key-cortex/key-cortex-learning.service.ts :: KeyCortexLearningService.recordFeedback (CognitionMemory.update) — E-TEN / E-MEMBER: scope cognitionMemory update by businessId + id',
-  );
-  it.todo(
-    '[MEM-EVAL-SUITE, MEM-CLASS-READ] modules/key-cortex/key-cortex-metacognition.service.ts :: KeyCortexMetacognitionService.explainConfidence (BusinessEvent.findMany) — E-TEN: add businessId predicate to correlationId lookup',
-  );
 });
