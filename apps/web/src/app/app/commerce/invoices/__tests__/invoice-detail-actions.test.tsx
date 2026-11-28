@@ -26,6 +26,17 @@ import { render, screen, cleanup, fireEvent, waitFor, within, act } from "@testi
 import type { Invoice, PaymentRecord, InvoiceTimelineEntry } from "@/lib/client";
 
 const getInvoice = vi.hoisted(() => vi.fn());
+// P306 R3-2: where each table the PDF draws ended (jspdf-autotable's lastAutoTable.finalY, in mm), read as drawn.
+const tableEnds = vi.hoisted(() => [] as number[]);
+vi.mock("jspdf-autotable", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("jspdf-autotable")>();
+  const autoTable: typeof actual.autoTable = (doc, options) => {
+    const result = actual.autoTable(doc, options);
+    tableEnds.push((doc as { lastAutoTable?: { finalY?: number } }).lastAutoTable?.finalY ?? Number.NaN);
+    return result;
+  };
+  return { ...actual, autoTable };
+});
 const getInvoiceTimeline = vi.hoisted(() => vi.fn());
 const listInvoicePayments = vi.hoisted(() => vi.fn());
 const updateInvoiceStatus = vi.hoisted(() => vi.fn());
@@ -629,7 +640,8 @@ describe("SWP-INV-DETAIL review round 1 (31861dcf): pins and repairs", () => {
     expect(bytes).toContain("(???? ?) Tj");
   }, 20_000);
 
-  it("P306 R2: the totals start below the items table (from where the table ended: lastTableEnd)", async () => {
+  it("P306 R2 / R3-2: the totals start below the items table's end (from where the table ended: lastTableEnd)", async () => {
+    tableEnds.length = 0;
     const items = Array.from({ length: 6 }, (_, i) => ({ id: `it_${i}`, description: `Line P306 ${i + 1}`, quantity: 1, unitPrice: 50, total: 50 }));
     await mountDetail(invoice("SENT", [], { paidAmount: 0, remaining: 300 }, { total: 300, subtotal: 300, items: items as NonNullable<Invoice["items"]> }));
     const bytes = await downloadedPdf();
@@ -644,5 +656,10 @@ describe("SWP-INV-DETAIL review round 1 (31861dcf): pins and repairs", () => {
     const subtotal = yOf("Subtotal");
     expect(Number.isFinite(lastItem) && Number.isFinite(subtotal)).toBe(true);
     expect(subtotal, "the totals are written over the items table").toBeLessThan(lastItem);
+    // R3-2: below the table's end itself (its bottom edge), not only below its last row's text: the end is in mm from
+    // the top of the A4 page, the stream's y in points from its bottom
+    expect(tableEnds, "the items table was not drawn once").toHaveLength(1);
+    const endInPoints = 841.89 - (tableEnds[0] * 72) / 25.4;
+    expect(subtotal, `the totals (y ${subtotal}) start above the items table's end (y ${endInPoints})`).toBeLessThan(endInPoints);
   }, 20_000);
 });
