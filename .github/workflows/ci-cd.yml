@@ -925,7 +925,7 @@ jobs:
         run: pnpm --filter @keyflow/api test:unit
 
       # P285 (FG-DB-PKG-TESTS, D-331): packages/db carries token-encryption
-      # unit specs (including the P311 production key guard and KDF cache).
+      # unit specs (roundtrip, tamper, key-chain, nested-decrypt, and KDF cache).
       # Pure unit specs (no DB/Redis); pinned by workspace-tests-in-ci.spec.mjs.
       - name: Run packages/db tests
         run: pnpm --filter @keyflow/db test:unit
