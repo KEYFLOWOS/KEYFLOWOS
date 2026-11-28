@@ -213,6 +213,28 @@ describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService
     expect(sent.htmlBody).toContain('— &lt;img src=x onerror=&quot;alert(1)&quot;&gt; Team &amp; &#39;Ops&#39;');
     expect(sent.htmlBody).not.toContain('<img ');
     expect(sent.htmlBody).not.toContain('<a href=');
+    expect(timeline.recordContactEvent).toHaveBeenCalledWith(
+      'biz_sec',
+      'c_sec',
+      'message.out',
+      expect.objectContaining({
+        channel: 'email',
+        to: 'ada@example.test',
+        subject: 'Invoice Ready Bcc: attacker@evil.test X-Injected: 1',
+      }),
+    );
+    expect(events.emit).toHaveBeenCalledWith(
+      'message.sent',
+      expect.objectContaining({
+        businessId: 'biz_sec',
+        contactId: 'c_sec',
+        channel: 'email',
+        meta: expect.objectContaining({
+          to: 'ada@example.test',
+          subject: 'Invoice Ready Bcc: attacker@evil.test X-Injected: 1',
+        }),
+      }),
+    );
 
     // Blank / CRLF-only subject falls back cleanly to default subject.
     await sender.sendMessage({
@@ -223,5 +245,42 @@ describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService
       body: 'Plain message',
     });
     expect(gmail.sendEmail.mock.calls[1][0].subject).toBe('Message from your business');
+
+    // SEC-P310-3: CR/LF/control characters or whitespace-only contact.email must fail closed before Gmail or logging.
+    for (const badEmail of [
+      'victim@example.test\r\nBcc: attacker@evil.test',
+      'victim@example.test\nCc: attacker@evil.test',
+      'victim@example.test\x00evil',
+      '   ',
+    ]) {
+      gmail.sendEmail.mockClear();
+      timeline.recordContactEvent.mockClear();
+      events.emit.mockClear();
+      prisma.client.contact.findFirst.mockResolvedValueOnce({
+        id: 'c_bad_email',
+        firstName: 'Bad',
+        lastName: 'Email',
+        email: badEmail,
+        phone: null,
+        whatsappNumber: null,
+        preferredChannel: 'email',
+      });
+
+      const rejected = await sender.sendMessage({
+        businessId: 'biz_sec',
+        contactId: 'c_bad_email',
+        channel: 'email',
+        subject: 'Normal',
+        body: 'Hello',
+      });
+      expect(rejected).toEqual({
+        success: false,
+        channel: 'email',
+        error: 'Contact has an invalid email address',
+      });
+      expect(gmail.sendEmail).not.toHaveBeenCalled();
+      expect(timeline.recordContactEvent).not.toHaveBeenCalled();
+      expect(events.emit).not.toHaveBeenCalled();
+    }
   });
 });
