@@ -1141,7 +1141,7 @@ export class CrmController {
   listAtRisk(
     @Param('businessId') businessId: string,
     @Query('limit') limit?: string,
-    @Req() req?: any,
+    @Req() req?: { user?: { id?: string } },
   ) {
     return this.relationshipHealth.listAtRisk(businessId, {
       limit: limit !== undefined ? Number(limit) : undefined,
