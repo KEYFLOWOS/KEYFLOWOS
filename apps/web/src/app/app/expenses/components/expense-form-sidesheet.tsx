@@ -227,9 +227,13 @@ function isCalendarDate(d: string): boolean {
  * The date part must be a calendar day (isCalendarDate). The time must lie in 00:00-23:59:59.999999999 (hh <= 23,
  * mm <= 59, ss <= 59: T24:00 and second 60 are refused). A zone's offset must be at most 23:59 (hh <= 23, mm <= 59).
  * Anything else is null.
+ * A space for the "T" is read like it: a zone-less "2026-11-05 10:00:00" is its written date, and a spaced value with a
+ * zone ("2026-11-05 02:30:00+04:00") is the instant it names, as with a "T" (R9-4).
  * Returns the written date part (`day`); and, when the value names its zone, the instant it names (`instant`), worked
- * out here from the parts (Date.UTC less the offset; fractions beyond milliseconds are dropped), so no engine's own
- * date-string parsing is relied on.
+ * out here from the parts (UTC from the date and time, less the offset in hours and minutes), so no engine's own
+ * date-string parsing is relied on. The year is set as written (R9-3: Date.UTC alone maps 0-99 to 1900-1999). The
+ * fraction is checked (1-9 digits) but left out of the instant (R9-2): it never reaches the next second, and a zone's
+ * offset is whole seconds, so it never changes the day.
  */
 const DATE_VALUE = /^(\d{4})-(\d{2})-(\d{2})(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(?:([Zz])|([+-])(\d{2}):?(\d{2}))?)?$/;
 export function readDateValue(value: string): { day: string; instant: Date | null } | null {
@@ -242,10 +246,10 @@ export function readDateValue(value: string): { day: string; instant: Date | nul
   if (hh > 23 || mm > 59 || ss > 59 || zh > 23 || zm > 59) return null;
   const zoned = m[8] !== undefined || m[9] !== undefined;
   if (!zoned) return { day, instant: null };
-  const ms = m[7] === undefined ? 0 : Number(m[7].padEnd(3, "0").slice(0, 3));
   const offsetMinutes = m[9] === undefined ? 0 : (m[9] === "-" ? -1 : 1) * (zh * 60 + zm);
-  const utc = Date.UTC(n(m[1]), n(m[2]) - 1, n(m[3]), hh, mm, ss, ms) - offsetMinutes * 60_000;
-  return { day, instant: new Date(utc) };
+  const at = new Date(Date.UTC(2000, n(m[2]) - 1, n(m[3]), hh, mm, ss));
+  at.setUTCFullYear(n(m[1]));
+  return { day, instant: new Date(at.getTime() - offsetMinutes * 60_000) };
 }
 
 const ACCENT = "rgb(244,63,94)"; // rose-500

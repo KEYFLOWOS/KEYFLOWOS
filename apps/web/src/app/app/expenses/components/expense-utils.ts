@@ -84,7 +84,10 @@ export function businessTimeZone(businessId?: string | null): string {
 
 /** The calendar day (YYYY-MM-DD) an instant falls on in a time zone. */
 export function dayInZone(at: Date, timeZone: string = businessTimeZone()): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+  // P267 R9-3: from the parts, with the year as four digits (the formatted string writes year 99 as "99").
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(at);
+  const part = (type: "year" | "month" | "day") => parts.find((p) => p.type === type)?.value ?? "";
+  return `${part("year").padStart(4, "0")}-${part("month")}-${part("day")}`;
 }
 
 /** EXPENSES-HUB-2 (BUG-028): today in the business's zone (Trinidad), never the UTC date. */
