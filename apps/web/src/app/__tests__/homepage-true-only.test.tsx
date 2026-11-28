@@ -21,7 +21,6 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
 
 const scheme = vi.hoisted(() => ({ stub: false, https: false }));
 vi.mock("@/lib/use-served-over-https", async (importOriginal) => {
