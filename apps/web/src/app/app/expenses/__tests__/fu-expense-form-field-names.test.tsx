@@ -599,6 +599,8 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
     ["2028-02-29T10:00", "2028-02-29"],
   ] as const) {
     it(`prefill "${value}" is accepted: ${day}`, () => {
+      // R13 (D-340): a 2028 day is within a year of 1 December 2027 (no 29 February lies within a year of NOW)
+      if (value.startsWith("2028")) vi.setSystemTime(new Date("2027-12-01T12:00:00Z"));
       expect(prefilled(value)).toBe(day);
     });
   }
@@ -685,6 +687,8 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
 
   // R10 (both reviews of R9)
   describe("R10-1: the leap-day base", () => {
+    // R13 (D-340): within a year of 1 December 2027, so 29 February 2028 is an allowed day
+    beforeEach(() => { vi.setSystemTime(new Date("2027-12-01T12:00:00Z")); });
     it('"2028-02-29T10:00:00Z" in Port of Spain (06:00 that day) is 2028-02-29, not 1 March', () => {
       expect(prefilled("2028-02-29T10:00:00Z")).toBe("2028-02-29");
     });

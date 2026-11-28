@@ -2,7 +2,7 @@
 
 import { ReadFailureNote } from "./read-failure-note";
 import type { BlockRead } from "./use-expenses-data";
-import React, { useState, useRef, useId, useCallback } from "react";
+import React, { useState, useRef, useId, useCallback, useEffect } from "react";
 import {
   X,
   Upload,
@@ -28,7 +28,7 @@ import {
 } from "@/lib/client";
 import { createBill, type CreateBillBody } from "@/lib/api/finance";
 import { formatCurrency as formatMoney } from "@/lib/currency";
-import { businessCurrency, businessTimeZone, dayInZone, dayInZoneWithin, FIRST_EXPENSE_YEAR, recurringScheduleBody, todayInBusinessZone, useShownBusiness, canStartFor, refusedStart, startRefusal, BUSINESS_CHANGED_ELSEWHERE, writeFailure } from "./expense-utils";
+import { businessCurrency, businessTimeZone, dayInZone, dayInZoneWithin, FIRST_EXPENSE_YEAR, latestExpenseDay, recurringScheduleBody, todayInBusinessZone, useShownBusiness, canStartFor, refusedStart, startRefusal, BUSINESS_CHANGED_ELSEWHERE, writeFailure } from "./expense-utils";
 import { useUpload } from "@/hooks/use-upload";
 import { useDriveUpload } from "@/hooks/use-drive-upload";
 import { API_BASE } from "@/lib/api";
@@ -322,8 +322,26 @@ export function ExpenseFormSideSheet({
   // saved-date note is about it: it is shown while that value is still the one held.
   // P267 R12-2b: the date input's own "cannot finish this date" state (validity.badInput).
   const [dateBadInput, setDateBadInput] = useState(false);
+  // P267 R13 (D-340): the latest day an expense may have, today in the business's zone plus one year, inclusive.
+  const latestDay = latestExpenseDay(todayInBusinessZone(new Date(), businessId));
+  // R13: a date value's day when it reads strictly (readDateValue) and is no later than latestDay; otherwise null, so
+  // a date after the ceiling is refused wherever a date comes from, like any other refused value.
+  const allowedDay = (value: string): string | null => {
+    const day = readDateValue(value)?.day;
+    return day !== undefined && day <= latestDay ? day : null;
+  };
+  // R11 (A1) / R13: a saved date the sheet cannot use, as first read (null when there is none or it is usable).
   const [unreadStoredDate] = useState(() =>
-    editingExpense?.date && readDateValue(editingExpense.date) === null ? editingExpense.date : null);
+    editingExpense?.date && allowedDay(editingExpense.date) === null ? editingExpense.date : null);
+  // R13 (M1): true from a typed change until the field is left; a typed date's notes wait for it to be false.
+  const [dateTyping, setDateTyping] = useState(false);
+  // R13 (N1): false for the first commit, so the date's live region is mounted empty and a note present at open is
+  // put into it after (a region mounted with its text is not announced).
+  const [regionMounted, setRegionMounted] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- R13 (N1): the second commit fills the live region mounted empty by the first
+    setRegionMounted(true);
+  }, []);
   const [formData, setFormData] = useState(() => {
     if (editingExpense) {
       return {
@@ -332,7 +350,7 @@ export function ExpenseFormSideSheet({
         // P267 R8 (item 9): a saved date read the same strict way, as a document date (its written date part); one that
         // does not read is kept as stored (shown as no date, so Save asks for one), never cut to a plausible day and
         // never replaced by today.
-        date: editingExpense.date ? (readDateValue(editingExpense.date)?.day ?? editingExpense.date) : "",
+        date: editingExpense.date ? (allowedDay(editingExpense.date) ?? editingExpense.date) : "",
         vendor: editingExpense.vendor || "",
         categoryId: editingExpense.categoryId || "",
         notes: editingExpense.notes || "",
@@ -357,10 +375,11 @@ export function ExpenseFormSideSheet({
     // and "12/03/2026" as 3 December, plausible days the owner never saw.
     const prefillDay = (value: string): string => {
       const read = readDateValue(value);
-      if (!read) return todayInBusinessZone(new Date(), businessId);
-      // R10-3 / R12: a zoned instant's day in the business's zone must lie in 1900-01-01..9999-12-31 too, or today.
-      if (!read.instant) return read.day;
-      return dayInZoneWithin(read.instant, businessTimeZone(businessId)) ?? todayInBusinessZone(new Date(), businessId);
+      const today = todayInBusinessZone(new Date(), businessId);
+      // R10-3 / R12 / R13: the day (a zoned instant's day in the business's zone) must lie in 1900-01-01..latestDay,
+      // or today.
+      const day = !read ? null : read.instant ? dayInZoneWithin(read.instant, businessTimeZone(businessId)) : read.day;
+      return day !== null && day <= latestDay ? day : today;
     };
     return {
       description: prefill?.description ?? "",
@@ -655,7 +674,8 @@ export function ExpenseFormSideSheet({
           // P267 R7-4: a receipt's issueDate is a document date: its written date part when the whole value reads
           // strictly (readDateValue), otherwise the form's date is kept. R8-3: deliberately unlike a prefill, whose zoned
           // value is an instant (the business's day of it): a receipt's date is the day printed on it.
-          date: (typeof inv.issueDate === "string" && readDateValue(inv.issueDate)?.day) || prev.date,
+          // R13 (D-340): and no later than latestDay
+          date: (typeof inv.issueDate === "string" && allowedDay(inv.issueDate)) || prev.date,
         }));
         toast.success(`Receipt extracted (${Math.round((data.confidence || 0) * 100)}% confidence)`);
       } else {
@@ -675,25 +695,36 @@ export function ExpenseFormSideSheet({
   const hasLinking = projects.length > 0 || contacts.length > 0 || services.length > 0;
   const amountNum = parseFloat(formData.amount || "0");
   // P267 R2-1/R3-2: the required fields left empty, in the form's order. Date counts as filled only as a calendar day
-  // written YYYY-MM-DD, from 1900-01-01 to 9999-12-31 (isCalendarDate, R4-2 / R10-3 / R12).
-  // R10-4 / R11 / R12: what the sheet says about a date it cannot use. A stored date that did not read, still held, is
-  // named (N2: on the edit path only). A date the browser holds but cannot finish (validity.badInput: in Chromium, a
-  // fifth year digit restarts the year field) is asked to be finished. A date before 1900 is told the floor; any other
-  // (a date input takes years up to 275760) is told the range. An empty date says nothing (M1).
+  // written YYYY-MM-DD, from 1900-01-01 to latestDay (isCalendarDate, R4-2 / R10-3 / R12; R13, D-340).
+  // R10-4 / R11 / R12 / R13: what the sheet says about a date it cannot use. A stored date that cannot be used, still
+  // held, is named (N2: on the edit path only), at once. A typed date is judged once the field is left (R13, M1: a
+  // date input sends 0002, 0020, 0202 while 2026 is typed): a date the browser holds but cannot finish
+  // (validity.badInput: in Chromium, a fifth year digit restarts the year field) is asked to be finished; a date before
+  // 1900 is told the floor; a calendar day after latestDay, or a year of five or more digits, is told the ceiling (a
+  // date input takes years up to 275760; Chromium keeps the last four digits of a longer one); anything else is told
+  // the range. An empty date says nothing (M1 of R10). Save's block follows the value throughout.
+  const usableDate = isCalendarDate(formData.date) && formData.date <= latestDay;
   const storedDateHeld = unreadStoredDate !== null && formData.date === unreadStoredDate;
+  const storedDay = storedDateHeld ? readDateValue(unreadStoredDate)?.day : undefined;
   const dateNote = storedDateHeld
-    ? `The saved date "${echoed(unreadStoredDate)}" could not be read as a day from 1900-01-01 to 9999-12-31. Choose the expense's date to save it.`
-    : dateBadInput
-      ? "Finish the date (day, month and 4-digit year)."
-      : formData.date !== "" && !isCalendarDate(formData.date)
-        ? /^\d{4}-/.test(formData.date) && Number(formData.date.slice(0, 4)) < FIRST_EXPENSE_YEAR
-          ? `Choose a date from ${FIRST_EXPENSE_YEAR} onward.`
-          : "The date could not be read. Choose a date between 1900-01-01 and 9999-12-31."
-        : null;
+    ? storedDay !== undefined
+      ? `The saved date "${echoed(unreadStoredDate)}" is more than a year ahead. Choose a date within the next year.`
+      : `The saved date "${echoed(unreadStoredDate)}" could not be read as a day from 1900-01-01 to ${latestDay}. Choose the expense's date to save it.`
+    : dateTyping
+      ? null
+      : dateBadInput
+        ? "Finish the date (day, month and 4-digit year)."
+        : formData.date !== "" && !usableDate
+          ? /^\d{4}-/.test(formData.date) && Number(formData.date.slice(0, 4)) < FIRST_EXPENSE_YEAR
+            ? `Choose a date from ${FIRST_EXPENSE_YEAR} onward.`
+            : isCalendarDate(formData.date) || /^\d{5,}-/.test(formData.date)
+              ? "Choose a date within the next year."
+              : `The date could not be read. Choose a date from 1900-01-01 to ${latestDay}.`
+          : null;
   const missingRequired = [
     !formData.description.trim() && "Description",
     !formData.amount && "Amount",
-    !isCalendarDate(formData.date) && "Date",
+    !usableDate && "Date",
   ].filter((f): f is string => Boolean(f));
 
   return (
@@ -819,10 +850,14 @@ export function ExpenseFormSideSheet({
                 onChange={(e) => {
                   setFormData({ ...formData, date: e.target.value });
                   setDateBadInput(e.currentTarget.validity?.badInput === true);
+                  setDateTyping(true);
                 }}
-                onBlur={(e) => setDateBadInput(e.currentTarget.validity?.badInput === true)}
+                onBlur={(e) => {
+                  setDateBadInput(e.currentTarget.validity?.badInput === true);
+                  setDateTyping(false);
+                }}
                 min="1900-01-01"
-                max="9999-12-31"
+                max={latestDay}
                 aria-invalid={dateNote ? true : undefined}
                 aria-describedby={dateNote ? dateNoteId : undefined}
                 className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-border/40 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-rose-500/40"
@@ -830,9 +865,10 @@ export function ExpenseFormSideSheet({
               {/* P267 R10-4 / R11 / R12: a saved date the sheet cannot read is kept as stored (never cut to a plausible
                   day, never today) and named here, as the input may show it empty (a malformed value) or as a date it
                   cannot save (a five-digit year). R12-3: the live region is always rendered, empty with no note, so a
-                  note put into it is announced (a region mounted with its text is not). */}
+                  note put into it is announced (a region mounted with its text is not). R13 (N1): a note there at
+                  open is put in after the first commit. */}
               <p id={dateNoteId} aria-live="polite" className={dateNote ? "mt-1.5 text-xs text-muted-foreground" : undefined}>
-                {dateNote ?? ""}
+                {regionMounted ? (dateNote ?? "") : ""}
               </p>
             </div>
           </div>
