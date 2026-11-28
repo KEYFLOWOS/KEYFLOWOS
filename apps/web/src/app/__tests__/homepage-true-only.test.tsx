@@ -18,6 +18,11 @@
  * stat "TTD" is labelled "Local currency", so "Caribbean-Native" is said once, by its badge (F6). The hero section
  * shows no percentage and no range (F7). The scheme check's own behaviour is pinned in
  * src/lib/__tests__/use-served-over-https.test.ts; this file pins what the homepage renders (F5).
+ *
+ * R3 (review B of R2, D-331): the absence pins named the reviewed wording, not the class of claim, so a new claim of
+ * the same kind passed. Page-wide class pins over the rendered text now refuse social proof, user counts, time claims
+ * (in digits or words), "save hours", multipliers, ratings out of 5, "24/7" and percentages. The text is read node by
+ * node with spaces between (textContent runs adjacent elements together, "CardJoin", which hides a word boundary).
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
@@ -136,5 +141,49 @@ describe("P238 R2 (D-330, D-331): no time figure and no implied user base", () =
     const shown = hero.textContent ?? "";
     expect(shown.match(/\d+\s*%/)?.[0], "a percentage in the hero").toBeUndefined();
     expect(shown.match(/\d+\s*[-–]\s*\d+/)?.[0], "a range in the hero").toBeUndefined();
+  });
+});
+
+/** Every text node of the page, joined with spaces (so each element's words keep their boundaries). */
+function spoken(): string {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const parts: string[] = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) parts.push(n.textContent ?? "");
+  return parts.join(" ").replace(/\s+/g, " ");
+}
+// A number in digits (a space after it or not: "5min") or in words (a space after it, so "a" + "min" in "Amin" is not one).
+const NUMBER_WORD = "(?:\\d+(?:[.,]\\d+)?\\s*|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a few|a couple of|half an?|an?)\\s+)";
+const TIME_UNIT = "(?:sec|secs|seconds?|min|mins|minutes?|hours?|hrs?|days?|weeks?)";
+/**
+ * R3: the classes of claim nothing on the page backs. None has a false positive on the page's true copy ("6 Core
+ * Engines", "Live in 3 steps", "in three steps" name no time unit, no count of users and no rate), so none is scoped.
+ */
+const CLAIM_CLASSES: Array<[string, RegExp]> = [
+  ["social proof", /\b(?:join|joined|trusted by|used by|loved by|chosen by|rated|reviews?|testimonials?|customers love)\b/i],
+  ["a count of users", /\b(?:hundreds|thousands|millions)\b|\d+\s*\+/i],
+  ["a time claim", new RegExp(`\\b${NUMBER_WORD}(?:(?:-|to)\\s*\\d+\\s*)?${TIME_UNIT}\\b`, "i")],
+  ["a time saved", /\bsav(?:e|es|ing|ed)\s+(?:you\s+)?(?:hours|minutes|days|time)\b/i],
+  ["a multiplier", /\d+(?:\.\d+)?\s*(?:x|×)(?![a-z])/i],
+  ["a rating out of 5", /\d(?:\.\d)?\s*\/\s*5\b/],
+  ["an always-on claim", /\b24\s*\/\s*7\b/],
+  ["a percentage", /\d+(?:\.\d+)?\s*%/],
+];
+
+describe("P238 R3 (D-331): no claim of any of these classes anywhere on the page", () => {
+  for (const [what, claim] of CLAIM_CLASSES) {
+    it(`no ${what}`, () => {
+      render(<Home />);
+      expect(spoken().match(claim)?.[0], `the page makes ${what} nothing backs`).toBeUndefined();
+    });
+  }
+  it("control: no class matches true copy of the kinds the page has", () => {
+    for (const fine of ["6 Core Engines", "Live in 3 steps", "in three steps", "Admin", "Amin", "Monday", "Spend less of your day", "TTD Local currency", "Sign up", "a 2xl heading"]) {
+      for (const [what, claim] of CLAIM_CLASSES) expect(fine.match(claim)?.[0], `"${fine}" read as ${what}`).toBeUndefined();
+    }
+  });
+  it("control: the spoken text is the page's (it has the CTA and the stats)", () => {
+    render(<Home />);
+    expect(spoken()).toMatch(/Ready to automate your business\?/);
+    expect(spoken()).toMatch(/\b6 Core Engines\b/);
   });
 });
