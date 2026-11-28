@@ -31,6 +31,10 @@
  *   CFP-05  while the list is pending (never answers) or failed ({data:null,
  *           error}), a USD cart and a TTD cart list no PayPal, PayPal is never
  *           the default, and placing the order sends 'cash'
+ *   CFP-06  PayPal chosen from a USD list that carries it, then the cart's
+ *           currency becomes TTD and the new list leaves PayPal out: PayPal is
+ *           no longer listed and the order is not sent to PayPal (the guard
+ *           that a chosen method the cart is no longer offered is never sent)
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import React from "react";
@@ -213,5 +217,41 @@ describe("storefront checkout: PayPal only where the server lists it (W10-PAYPAL
     expect(screen.getByRole("button", { name: /Cash \/ Manual Payment/ })).toBeInTheDocument();
 
     expect(await placeOrder(onSubmit), "the order is sent as cash").toBe("cash");
+  });
+
+  it("CFP-06 (W11-STOREFRONT-PAYPAL-LIST review): PayPal chosen from a USD list that carries it is not sent once the cart's currency becomes TTD and the new list leaves PayPal out", async () => {
+    apiGet.mockImplementation(async (path: string) => {
+      if (path === `/site/storefront/public/${SLUG}/gateways?currency=USD`) return { data: [{ id: "paypal", name: "paypal", currencies: ["USD"] }], error: null };
+      if (path === `/site/storefront/public/${SLUG}/gateways?currency=TTD`) return { data: [], error: null };
+      return { data: null, error: "unexpected path" };
+    });
+    const onSubmit = vi.fn(async () => undefined);
+    const props = (currency: string) => ({
+      business: business(currency),
+      cart: cartOf(currency),
+      staff: [],
+      primaryColor: "#112233",
+      secondaryColor: "#445566",
+      accentColor: "#778899",
+      cartTotal: 80,
+      cartCurrency: currency,
+      promoCode: null,
+      shippingZones: [],
+      onBack: vi.fn(),
+      onUpdateQuantity: vi.fn(),
+      onSubmit,
+    });
+    const { rerender } = render(<CheckoutFlow {...props("USD")} />);
+    fireEvent.change(screen.getByPlaceholderText("John"), { target: { value: "Cee" } });
+    fireEvent.change(screen.getByPlaceholderText("john@example.com"), { target: { value: "cfp@test.local" } });
+    fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /PayPal/ }));
+
+    rerender(<CheckoutFlow {...props("TTD")} />);
+    await waitFor(() => expect(apiGet.mock.calls.map(([p]) => String(p))).toContain(`/site/storefront/public/${SLUG}/gateways?currency=TTD`));
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+    expect(paypalOption(), "PayPal is not listed for the TTD list").toBeNull();
+
+    expect(await placeOrder(onSubmit), "the chosen PayPal is not sent once it is no longer offered").toBe("cash");
   });
 });

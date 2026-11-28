@@ -10,9 +10,10 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
  * page /book/<slug>, and the Payment step lists PayPal. The checkout listed PayPal until the server's gateway list
  * (GET /site/storefront/public/:slug/gateways?currency=) answered, and whenever that read failed.
  *
- * Live only (E2E_LIVE=1; README in e2e/journeys), at 1440x900 and 375x812. The real API answers every call; the
- * customer's browser only holds the gateway read back (then lets it through to the API unchanged), so the step is
- * read both while the answer is pending and after it has arrived. In both, the Payment step offers cash only.
+ * Live only (E2E_LIVE=1; README in e2e/journeys), at 1440x900 and 375x812. Nothing is mocked: the real API answers
+ * every call, including the gateway read. The customer's browser only delays that read (page.route holds it, then
+ * route.continue() sends it to the API unchanged and the API's own answer comes back), so the step is read both while
+ * the answer is pending and after it has arrived. In both, the Payment step offers cash only.
  */
 
 const auth = (t: Tenant) => ({ Authorization: `Bearer ${t.token}` });
@@ -167,8 +168,10 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         await shop.goto(`/book/${slug}`);
         await settle(shop, 1_000);
         await putInCart(shop, name);
+        // The store page's trust bar reads the same list before the checkout opens; the checkout's own read comes after.
+        const beforeCheckout = asked;
         await toPaymentStep(shop);
-        await expect.poll(() => asked, { message: "the checkout asks the server's gateway list" }).toBeGreaterThan(0);
+        await expect.poll(() => asked, { message: "a gateway read made after the checkout opened is held" }).toBeGreaterThan(beforeCheckout);
         // At df9b2b47: ["cash", "paypal"], with PayPal the default.
         expect(await paymentChoices(shop)).toEqual(["cash"]);
       });
