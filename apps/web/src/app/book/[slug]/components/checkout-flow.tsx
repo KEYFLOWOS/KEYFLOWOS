@@ -249,8 +249,8 @@ export function CheckoutFlow({
   const offeredPaymentMethods = paymentMethodsFor(cartCurrency, storefrontGateways);
   // Null until the customer picks one: the first offered method is the default, re-read once the server answers.
   const [chosenPayment, setSelectedPayment] = useState<PaymentMethod | null>(null);
-  // A method this cart is not offered (WiPay for a non-TTD cart, or for a business without WiPay; PayPal once the
-  // server's list leaves it out, D-106) is never the one sent.
+  // A method this cart is not offered (WiPay for a non-TTD cart, or for a business without WiPay; PayPal unless the
+  // server's list carries it, D-106, D-138: not while the list is pending or failed) is never the one sent.
   const selectedPayment: PaymentMethod = chosenPayment && offeredPaymentMethods.some((pm) => pm.id === chosenPayment)
     ? chosenPayment
     : offeredPaymentMethods[0].id;
