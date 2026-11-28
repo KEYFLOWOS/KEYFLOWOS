@@ -65,7 +65,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -923,6 +923,12 @@ jobs:
       # no Redis; "Build workspace packages" is enough.
       - name: Run packages/api tests
         run: pnpm --filter @keyflow/api test:unit
+
+      # P285 (FG-DB-PKG-TESTS, D-331): packages/db carries token-encryption
+      # unit specs (including the P311 production key guard and KDF cache).
+      # Pure unit specs (no DB/Redis); pinned by workspace-tests-in-ci.spec.mjs.
+      - name: Run packages/db tests
+        run: pnpm --filter @keyflow/db test:unit
 
   # TOF-CI-PYTHON-HARVESTER (PRS-M54): run scripts/intelligence harvester tests
   # with stdlib unittest on pinned Python 3.12 (no extra dependencies).
