@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fail-closed verifier for sharded Vitest JSON reports (P24: FU-CI-SHARD-PARALLEL, C3).
+ * Fail-closed verifier for sharded Vitest JSON reports (P24: FU-CI-SHARD-PARALLEL, C3;
+ * hardened under P284: FG-SHARD-SKIP-TODO, D-331).
  *
  * Usage:
  *   node scripts/ci/verify-vitest-shards.mjs \
@@ -11,16 +12,23 @@
  *
  * Exits 0 ONLY when:
  *   1. All shard-1.json .. shard-N.json exist, parse as JSON, and have
- *      success === true, numFailedTestSuites === 0, numFailedTests === 0.
- *   2. Every suite entry in every shard has status === 'passed'.
- *   3. Every tracked test file under <subdir> (git ls-files matching Vitest's
+ *      success === true, numFailedTestSuites === 0, numFailedTests === 0,
+ *      numPendingTestSuites === 0.
+ *   2. Every suite entry in every shard has status === 'passed', a non-empty
+ *      assertionResults array (0 empty/describe.skip suites), and every assertion
+ *      has status === 'passed' EXCEPT exact (status, count) matches registered
+ *      in the shrink-only NON_PASSED_ASSERTION_ALLOWLIST ledger.
+ *   3. Top-level integer counters numTotalTests, numPassedTests, numPendingTests,
+ *      and numTodoTests are present in every shard and match assertionResults.
+ *   4. Every tracked test file under <subdir> (git ls-files matching Vitest's
  *      default `*.{spec,test}.?(c|m)[jt]s?(x)` pattern, excluding dist/ and
  *      node_modules/) appears in EXACTLY ONE shard (0 missing, 0 duplicates,
- *      0 unexpected files).
+ *      0 unexpected files), and no allowlist entry is orphaned/unseen.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const TEST_FILE_RE = /\.(spec|test)\.[cm]?[jt]sx?$/;
 const EXCLUDED_SEGMENTS_RE = /(?:^|\/)(?:dist|node_modules)\//;
@@ -34,7 +42,8 @@ const EXCLUDED_SEGMENTS_RE = /(?:^|\/)(?:dist|node_modules)\//;
  * and `scripts/ci/gate-ledger-monotonic.mjs`.
  *
  * Any non-`passed` assertion outside this allowlist — or any count exceeding OR
- * falling below an active allowlist entry (stale entry) — fails closed.
+ * falling below an active allowlist entry (stale entry), or any orphaned entry —
+ * fails closed.
  */
 export const NON_PASSED_ASSERTION_ALLOWLIST = {
   'apps/server/src/core/config/unit-network-guard.spec.ts': {
@@ -61,16 +70,6 @@ export const NON_PASSED_ASSERTION_ALLOWLIST = {
     status: 'todo',
     count: 1,
     reason: 'CR-2 deferred todo for global Supabase session revocation on logout',
-  },
-  'apps/server/test/memory-eval-leak.integration.test.ts': {
-    status: 'todo',
-    count: 8,
-    reason: 'P150 MEM-EVAL-SUITE census todos awaiting memory-reader tenant remediation',
-  },
-  'apps/server/test/money-signals.integration.test.ts': {
-    status: 'todo',
-    count: 1,
-    reason: 'SEC-W11CCR-2 hand-off todo for CrmRelationshipHealthService.listAtRisk visibility',
   },
   'apps/server/test/ops-scope-command-procurement.integration.test.ts': {
     status: 'todo',
@@ -176,20 +175,70 @@ function normalizeReportedPath(rawName, rootDir, subdir) {
   return clean;
 }
 
-function main() {
-  const args = parseArgs(process.argv.slice(2));
-  const rootDir = path.resolve(args.root);
-  const shardsDir = path.resolve(args.shardsDir);
+function validateAllowlist(allowlist, normalizedSubdir, problems) {
+  if (!allowlist || typeof allowlist !== 'object' || Array.isArray(allowlist)) {
+    problems.push('Invalid allowlist: expected a plain object mapping repo-relative file paths to { status, count, reason }');
+    return false;
+  }
+  let valid = true;
+  for (const key of Object.keys(allowlist)) {
+    if (key.includes('\\') || path.posix.normalize(key) !== key || key.startsWith('..') || key.startsWith('/')) {
+      problems.push(`Invalid allowlist key ${JSON.stringify(key)}: must be a canonical repo-relative POSIX path`);
+      valid = false;
+      continue;
+    }
+    if (!key.startsWith(`${normalizedSubdir}/`)) {
+      continue;
+    }
+    const entry = allowlist[key];
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      problems.push(`Invalid allowlist entry for ${key}: expected object`);
+      valid = false;
+      continue;
+    }
+    if (entry.status !== 'skipped' && entry.status !== 'todo') {
+      problems.push(`Invalid allowlist entry for ${key}: status must be "skipped" or "todo", got ${JSON.stringify(entry.status)}`);
+      valid = false;
+    }
+    if (!Number.isInteger(entry.count) || entry.count < 1) {
+      problems.push(`Invalid allowlist entry for ${key}: count must be a positive integer, got ${JSON.stringify(entry.count)}`);
+      valid = false;
+    }
+    if (typeof entry.reason !== 'string' || entry.reason.trim() === '') {
+      problems.push(`Invalid allowlist entry for ${key}: reason must be a non-empty string`);
+      valid = false;
+    }
+  }
+  return valid;
+}
+
+export function verifyShards({
+  rootDir,
+  subdir = 'apps/server',
+  shardsDir,
+  totalShards,
+  allowlist = NON_PASSED_ASSERTION_ALLOWLIST,
+  checkUnseenAllowlist,
+}) {
+  if (!shardsDir) throw new Error('Missing required --shards-dir');
+  if (!Number.isInteger(totalShards) || totalShards < 1) {
+    throw new Error(`--total-shards must be a positive integer, got: ${totalShards}`);
+  }
+  const resolvedRoot = path.resolve(rootDir);
+  const resolvedShardsDir = path.resolve(shardsDir);
+  const normalizedSubdir = toPosix(subdir).replace(/^\/+|\/+$/g, '');
   const problems = [];
 
-  const expected = expectedTestFiles(rootDir, args.subdir);
+  validateAllowlist(allowlist, normalizedSubdir, problems);
+
+  const expected = expectedTestFiles(resolvedRoot, normalizedSubdir);
   if (expected.length === 0) {
-    problems.push(`No expected test files discovered under ${args.subdir}`);
+    problems.push(`No expected test files discovered under ${normalizedSubdir}`);
   }
   const expectedSet = new Set(expected);
 
-  if (!fs.existsSync(shardsDir) || !fs.statSync(shardsDir).isDirectory()) {
-    problems.push(`Shards directory does not exist: ${shardsDir}`);
+  if (!fs.existsSync(resolvedShardsDir) || !fs.statSync(resolvedShardsDir).isDirectory()) {
+    problems.push(`Shards directory does not exist: ${resolvedShardsDir}`);
   }
 
   const seenByFile = new Map();
@@ -197,20 +246,20 @@ function main() {
 
   if (problems.length === 0) {
     const expectedShardNames = new Set();
-    for (let i = 1; i <= args.totalShards; i += 1) {
+    for (let i = 1; i <= totalShards; i += 1) {
       expectedShardNames.add(`shard-${i}.json`);
     }
 
-    const dirEntries = fs.readdirSync(shardsDir).filter((f) => f.endsWith('.json')).sort();
+    const dirEntries = fs.readdirSync(resolvedShardsDir).filter((f) => f.endsWith('.json')).sort();
     for (const entry of dirEntries) {
       if (!expectedShardNames.has(entry)) {
         problems.push(`Unexpected extra shard report found: ${entry}`);
       }
     }
 
-    for (let shard = 1; shard <= args.totalShards; shard += 1) {
+    for (let shard = 1; shard <= totalShards; shard += 1) {
       const fileName = `shard-${shard}.json`;
-      const fullPath = path.join(shardsDir, fileName);
+      const fullPath = path.join(resolvedShardsDir, fileName);
       if (!fs.existsSync(fullPath)) {
         problems.push(`Missing shard report: ${fileName}`);
         continue;
@@ -241,11 +290,13 @@ function main() {
         continue;
       }
 
+      let shardTotalAssertions = 0;
+      let shardPassedTests = 0;
       let shardPendingTests = 0;
       let shardTodoTests = 0;
 
       for (const suite of report.testResults) {
-        const rel = normalizeReportedPath(suite?.name, rootDir, args.subdir);
+        const rel = normalizeReportedPath(suite?.name, resolvedRoot, normalizedSubdir);
         if (!rel) {
           problems.push(`${fileName}: could not normalize suite path ${JSON.stringify(suite?.name)}`);
           continue;
@@ -253,21 +304,25 @@ function main() {
         if (suite?.status !== 'passed') {
           problems.push(`${fileName}: suite ${rel} status is ${JSON.stringify(suite?.status)}, expected "passed"`);
         }
-        const allowEntry = hasOwn(NON_PASSED_ASSERTION_ALLOWLIST, rel)
-          ? NON_PASSED_ASSERTION_ALLOWLIST[rel]
-          : null;
+        const allowEntry = hasOwn(allowlist, rel) ? allowlist[rel] : null;
         let allowlistedCountForSuite = 0;
 
         if (!Array.isArray(suite?.assertionResults)) {
           problems.push(`${fileName}: suite ${rel} missing assertionResults array`);
+        } else if (suite.assertionResults.length === 0) {
+          problems.push(`${fileName}: suite ${rel} has 0 assertions in assertionResults (empty or describe.skip suite)`);
         } else {
           for (const assertion of suite.assertionResults) {
+            shardTotalAssertions += 1;
             if (!assertion || typeof assertion !== 'object') {
               problems.push(`${fileName}: suite ${rel} has non-object entry in assertionResults`);
               continue;
             }
             const status = assertion.status;
-            if (status === 'passed') continue;
+            if (status === 'passed') {
+              shardPassedTests += 1;
+              continue;
+            }
 
             if (status === 'skipped' || status === 'pending') shardPendingTests += 1;
             else if (status === 'todo') shardTodoTests += 1;
@@ -286,12 +341,12 @@ function main() {
             );
           }
 
-          if (allowEntry) {
+          if (allowEntry && allowlistedCountForSuite !== allowEntry.count) {
             if (allowlistedCountForSuite > allowEntry.count) {
               problems.push(
                 `${fileName}: suite ${rel} has ${allowlistedCountForSuite} ${allowEntry.status} assertion(s), exceeding allowlisted count ${allowEntry.count}`,
               );
-            } else if (allowlistedCountForSuite < allowEntry.count) {
+            } else {
               problems.push(
                 `${fileName}: suite ${rel} has stale allowlist entry (observed ${allowlistedCountForSuite} ${allowEntry.status}, allowlisted ${allowEntry.count}) — shrink NON_PASSED_ASSERTION_ALLOWLIST`,
               );
@@ -306,19 +361,25 @@ function main() {
         }
       }
 
-      if (report.numPendingTests !== undefined) {
-        if (!Number.isInteger(report.numPendingTests) || report.numPendingTests !== shardPendingTests) {
-          problems.push(
-            `${fileName}: numPendingTests is ${JSON.stringify(report.numPendingTests)}, expected ${shardPendingTests} matching assertionResults`,
-          );
-        }
+      if (!Number.isInteger(report.numTotalTests) || report.numTotalTests !== shardTotalAssertions) {
+        problems.push(
+          `${fileName}: numTotalTests is ${JSON.stringify(report.numTotalTests)}, expected ${shardTotalAssertions} matching assertionResults`,
+        );
       }
-      if (report.numTodoTests !== undefined) {
-        if (!Number.isInteger(report.numTodoTests) || report.numTodoTests !== shardTodoTests) {
-          problems.push(
-            `${fileName}: numTodoTests is ${JSON.stringify(report.numTodoTests)}, expected ${shardTodoTests} matching assertionResults`,
-          );
-        }
+      if (!Number.isInteger(report.numPassedTests) || report.numPassedTests !== shardPassedTests) {
+        problems.push(
+          `${fileName}: numPassedTests is ${JSON.stringify(report.numPassedTests)}, expected ${shardPassedTests} matching assertionResults`,
+        );
+      }
+      if (!Number.isInteger(report.numPendingTests) || report.numPendingTests !== shardPendingTests) {
+        problems.push(
+          `${fileName}: numPendingTests is ${JSON.stringify(report.numPendingTests)}, expected ${shardPendingTests} matching assertionResults`,
+        );
+      }
+      if (!Number.isInteger(report.numTodoTests) || report.numTodoTests !== shardTodoTests) {
+        problems.push(
+          `${fileName}: numTodoTests is ${JSON.stringify(report.numTodoTests)}, expected ${shardTodoTests} matching assertionResults`,
+        );
       }
     }
 
@@ -335,23 +396,64 @@ function main() {
         `Unexpected ${unexpected.length} reported test file(s) not in git ls-files: ${unexpected.slice(0, 10).join(', ')}${unexpected.length > 10 ? ', ...' : ''}`,
       );
     }
+
+    const shouldCheckUnseenAllowlist =
+      typeof checkUnseenAllowlist === 'boolean'
+        ? checkUnseenAllowlist
+        : allowlist !== NON_PASSED_ASSERTION_ALLOWLIST ||
+          fs.existsSync(path.join(resolvedRoot, 'scripts/ci/verify-vitest-shards.mjs'));
+    if (shouldCheckUnseenAllowlist) {
+      for (const key of Object.keys(allowlist)) {
+        if (!key.startsWith(`${normalizedSubdir}/`)) continue;
+        if (!seenByFile.has(key)) {
+          problems.push(
+            `Orphaned allowlist entry not seen in any shard: ${key} — remove stale entry from NON_PASSED_ASSERTION_ALLOWLIST`,
+          );
+        }
+      }
+    }
   }
 
-  if (problems.length > 0) {
-    for (const p of problems) {
+  return {
+    ok: problems.length === 0,
+    problems,
+    summary: `VERIFIED: ${totalShards} shards, ${totalPassedSuites}/${expected.length} unique ${normalizedSubdir} test files passed (0 missing, 0 duplicates, 0 failures)`,
+  };
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const result = verifyShards({
+    rootDir: args.root,
+    subdir: args.subdir,
+    shardsDir: args.shardsDir,
+    totalShards: args.totalShards,
+  });
+
+  if (!result.ok) {
+    for (const p of result.problems) {
       console.error(`ERROR: ${p}`);
     }
     process.exit(1);
   }
 
-  console.log(
-    `VERIFIED: ${args.totalShards} shards, ${totalPassedSuites}/${expected.length} unique ${args.subdir} test files passed (0 missing, 0 duplicates, 0 failures)`,
-  );
+  console.log(result.summary);
 }
 
-try {
-  main();
-} catch (err) {
-  console.error(`ERROR: ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isMainModule()) {
+  try {
+    main();
+  } catch (err) {
+    console.error(`ERROR: ${err instanceof Error ? err.message : String(err)}`);
+    process.exit(1);
+  }
 }
