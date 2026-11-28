@@ -154,32 +154,47 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
 
       const customer = await anonymousContext(browser, { who: "customer" });
       const shop = await customer.newPage();
-      // The customer's gateway read is held back until released, then sent to the API unchanged.
+      const gatewayRead = (url: string) => url.startsWith(`${API_URL}/site/storefront/public/${slug}/gateways`);
+      // The store page's trust bar reads the same list (with the cart's currency once the cart has an item), and the
+      // web's apiGet shares a read still in flight, so a read held before the checkout opens would be joined by the
+      // checkout instead of the checkout sending its own. Reads before the checkout opens therefore go straight to the
+      // API; only reads sent once the checkout opens are held, then sent to the API unchanged.
+      let holding = false;
       let release: () => void = () => undefined;
       const held = new Promise<void>((resolve) => { release = resolve; });
       let asked = 0;
+      let sent = 0;
       await shop.route(`${API_URL}/site/storefront/public/${slug}/gateways*`, async (route) => {
+        if (!holding) return route.continue();
         asked += 1;
         await held;
-        await route.continue();
+        // A held read the browser gave up on (its timeout) is retried by the web, and that retry is held too.
+        await route.continue().catch(() => undefined);
+        sent += 1;
       });
 
       await test.step("while the gateway answer is pending, the Payment step offers cash only", async () => {
         await shop.goto(`/book/${slug}`);
         await settle(shop, 1_000);
+        // The trust bar's TTD read, answered before the checkout opens (none when the page shows no trust bar).
+        const trustBarRead = shop.waitForResponse((r) => gatewayRead(r.url()) && r.url().includes("currency=TTD"), { timeout: 10_000 }).catch(() => null);
         await putInCart(shop, name);
-        // The store page's trust bar reads the same list before the checkout opens; the checkout's own read comes after.
-        const beforeCheckout = asked;
+        await trustBarRead;
+        await settle(shop, 500);
+        holding = true;
         await toPaymentStep(shop);
-        await expect.poll(() => asked, { message: "a gateway read made after the checkout opened is held" }).toBeGreaterThan(beforeCheckout);
+        await expect.poll(() => asked, { message: "the checkout's own gateway read is sent and held" }).toBeGreaterThan(0);
         // At df9b2b47: ["cash", "paypal"], with PayPal the default.
         expect(await paymentChoices(shop)).toEqual(["cash"]);
       });
 
       await test.step("once the answer arrives, the Payment step still offers cash only", async () => {
-        const answered = shop.waitForResponse((r) => r.url().startsWith(`${API_URL}/site/storefront/public/${slug}/gateways`));
+        const answers: number[] = [];
+        shop.on("response", (r) => { if (gatewayRead(r.url())) answers.push(r.status()); });
         release();
-        expect((await answered).status()).toBe(200);
+        await expect.poll(() => sent, { message: "every held read is sent to the API" }).toBe(asked);
+        await expect.poll(() => answers.length, { message: "the API answers every held read" }).toBeGreaterThanOrEqual(asked);
+        expect(answers.every((status) => status === 200), JSON.stringify(answers)).toBe(true);
         await settle(shop, 500);
         expect(await paymentChoices(shop)).toEqual(["cash"]);
       });
