@@ -89,9 +89,10 @@ async function requestPasswordReset(email: string) {
   }
 }
 
+// P319 (D-330, D-303): what the product does, with no figure, time or user base
 const FEATURES = [
-  { icon: Zap, label: "AI Autopilot", desc: "80-90% operations automated" },
-  { icon: BarChart3, label: "Smart Analytics", desc: "Real-time business intelligence" },
+  { icon: Zap, label: "AI Assistant", desc: "Drafts replies and suggests next steps" },
+  { icon: BarChart3, label: "Smart Analytics", desc: "Revenue, expense and cash-flow reports" },
   { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
