@@ -117,6 +117,32 @@ function R7Stack({ nested }: { nested: string }) {
     </div>
   );
 }
+function R8Modes({ m }: { m: string }) {
+  // a6-ui / a6-fin: a sheet and a dialog (a sibling after it) opened in one commit
+  // f5-ui / f5-fin: a dialog whose Confirm puts it in flight (and keeps it there)
+  // f7: finance's dialog, closed by H.close(); clicks land on it while it animates out
+  // f8: a confirm over the page with the shortcut hooks; kf:escape is sent by H.back()
+  // ime: a sheet with a field; Escape during an IME composition
+  const [o, setO] = useState(false);
+  const [busy, setBusy] = useState(false);
+  H.close = () => flushSync(() => setO(false));
+  H.back = () => window.dispatchEvent(new CustomEvent("kf:escape"));
+  H.r8 = (v: any) => flushSync(() => { if ("busy" in v) setBusy(v.busy); if ("open" in v) setO(v.open); });
+  const cancel = () => { H.log.push("cancel"); setO(false); };
+  const confirm = () => { H.log.push("confirm"); if (m.startsWith("f5")) setBusy(true); };
+  const fin = m.endsWith("fin") || m === "f7";
+  const dialog = fin
+    ? <FinanceConfirmDialog open={o} loading={busy} title="Void payment?" description="This cannot be undone." onConfirm={confirm} onCancel={cancel} />
+    : <UiConfirmDialog open={o} inFlight={busy} title="Stop schedule?" message="It will not run again." onConfirm={confirm} onCancel={cancel} />;
+  return (
+    <div>
+      <R7Shell />
+      <button id="opener" onClick={() => setO(true)}>Open</button>
+      {(m.startsWith("a6") || m === "ime") && <SideSheet open={m === "ime" || o} onClose={() => H.log.push("sheet:close")} title="Sheet"><input placeholder="Body" /></SideSheet>}
+      {m !== "ime" && dialog}
+    </div>
+  );
+}
 function DialogOverSheet({ which }: { which: string }) {
   const [ask, setAsk] = useState(false);
   const [sheet, setSheet] = useState(true);
@@ -186,7 +212,7 @@ function App() {
   const [mounted, setMounted] = useState(true);
   H.setMounted = (v: boolean) => flushSync(() => setMounted(v));
   if (!mounted) return <div id="unmounted" />;
-  return mode.startsWith("r7-") ? <R7Stack nested={mode.slice(3)} /> : mode.startsWith("dlg-") ? <DialogOverSheet which={mode.slice(4)} /> : ["pm", "pme", "noop", "cd", "move", "esc6"].includes(mode) ? <R6Modes m={mode} /> : mode === "compose" ? <Compose /> : mode === "expense" ? <Expense /> : mode === "contact" ? <Contact /> : mode === "outer" ? <Outer /> : mode === "inner" ? <InnerExit /> : <Basic />;
+  return mode.startsWith("r8-") ? <R8Modes m={mode.slice(3)} /> : mode.startsWith("r7-") ? <R7Stack nested={mode.slice(3)} /> : mode.startsWith("dlg-") ? <DialogOverSheet which={mode.slice(4)} /> : ["pm", "pme", "noop", "cd", "move", "esc6"].includes(mode) ? <R6Modes m={mode} /> : mode === "compose" ? <Compose /> : mode === "expense" ? <Expense /> : mode === "contact" ? <Contact /> : mode === "outer" ? <Outer /> : mode === "inner" ? <InnerExit /> : <Basic />;
 }
 if (mode === "hydrate") {
   H.recoverable = [] as string[];

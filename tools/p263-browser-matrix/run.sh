@@ -24,7 +24,7 @@ sleep 1
 
 # Playwright is resolved from the web checkout's apps/web (or PLAYWRIGHT_MODULE)
 cd "$WEB_ROOT/apps/web"
-for s in check compose esc274 r6 r7 dlg outer hydrate caret inflight; do
+for s in check compose esc274 r6 r7 r8 dlg outer hydrate caret inflight; do
   echo "=== $s"
   node "$HERE/$s.cjs"
 done

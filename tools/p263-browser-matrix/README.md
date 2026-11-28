@@ -58,6 +58,7 @@ or abort anything that is not the static server.
 | `esc274.cjs` | autoFocus kept after the open frame; Escape closes the top sheet only, then focus returns to the opener |
 | `r6.cjs` | R6-1 to R6-5: a phone mount keeps autoFocus and mount-effect focus; `<body>` left alone; a child moving focus in the flip commit; the opener removed; handled Escape and ContactSelect's list |
 | `r7.cjs` | R7-1 to R7-5: a nested layer opened in the same commit closes alone; Escape in Quick Add; finance `loading`; the app's Escape shortcut on `/app/expenses/exp_1`; finance ConfirmDialog semantics and focus |
+| `r8.cjs` | R8 (P263 R8 or later): A6 a sheet opened with a dialog keeps focus on the dialog; F5 focus moves to the dialog when its action goes in flight; F7 finance's closing dialog takes no click (the backdrop click is an untrusted `click()`, as the page has no stylesheet); F8 kf:escape closes the topmost layer and holds one in flight; IME, an Escape during a composition closes nothing (Chromium only, through CDP `Input.imeSetComposition`) |
 | `dlg.cjs` | Escape in a ConfirmDialog (ui, finance) or BillPayDialog over a sheet closes the dialog, then the sheet |
 | `outer.cjs` | a caller's AnimatePresence removes the sheet at once |
 | `hydrate.cjs` | hydrateRoot of a sheet rendered open on the server: no recoverable error |
