@@ -1144,7 +1144,7 @@ export class CrmController {
     @Req() req?: { user?: { id?: string } },
   ) {
     return this.relationshipHealth.listAtRisk(businessId, {
-      limit: limit !== undefined ? Number(limit) : undefined,
+      limit: typeof limit === 'string' && limit.trim() !== '' ? Number(limit) : undefined,
       actorId: this.requireActorUserId(req),
     });
   }

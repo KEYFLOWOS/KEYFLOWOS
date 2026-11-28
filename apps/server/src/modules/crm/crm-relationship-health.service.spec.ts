@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { ForbiddenException } from '@nestjs/common';
 import { CrmRelationshipHealthService } from './crm-relationship-health.service';
 import { DEFAULT_RELATIONSHIP_HEALTH_THRESHOLDS } from '@keyflow/shared';
 
@@ -24,6 +25,7 @@ function makePrisma(
     'super-1': { id: 'super-1', role: 'SUPER_ADMIN' },
     'staff-all': { id: 'staff-all', role: 'USER' },
     'staff-owned': { id: 'staff-owned', role: 'USER' },
+    'non-member-1': { id: 'non-member-1', role: 'USER' },
   };
   const memberships = overrides.memberships ?? {
     [`owner-1:${businessId}`]: { userId: 'owner-1', businessId, role: 'OWNER', permissionScopes: null },
@@ -282,51 +284,82 @@ describe('CrmRelationshipHealthService', () => {
       expect(query.where.AND).toBeUndefined();
     });
 
-    it('P281: enforces TEAM/SHARED/owner/share visibility clause for STAFF with viewAll', async () => {
+    it('P281: enforces TEAM/SHARED/owner/share visibility clause composed with base where for STAFF with viewAll', async () => {
       const p = makePrisma({ contacts: [] });
       const svc = build(p);
       await svc.listAtRisk(businessId, { limit: 10, actorId: 'staff-all' });
       const query = p.client.contact.findMany.mock.calls[0][0];
-      expect(query.where.AND).toEqual([
-        {
-          OR: [
-            { visibility: { in: ['TEAM', 'SHARED'] } },
-            { ownerId: 'staff-all' },
-            { shares: { some: { userId: 'staff-all' } } },
-          ],
-        },
-      ]);
+      expect(query.where).toEqual({
+        businessId,
+        deletedAt: null,
+        relationshipHealth: { in: ['AT_RISK', 'DORMANT'] },
+        AND: [
+          {
+            OR: [
+              { visibility: { in: ['TEAM', 'SHARED'] } },
+              { ownerId: 'staff-all' },
+              { shares: { some: { userId: 'staff-all' } } },
+            ],
+          },
+        ],
+      });
     });
 
-    it('P281: restricts to owned/shared contacts for STAFF with crm_view=owned', async () => {
+    it('P281: restricts to owned/shared contacts composed with base where for STAFF with crm_view=owned', async () => {
       const p = makePrisma({ contacts: [] });
       const svc = build(p);
       await svc.listAtRisk(businessId, { limit: 10, actorId: 'staff-owned' });
       const query = p.client.contact.findMany.mock.calls[0][0];
-      expect(query.where.AND).toEqual([
-        {
-          OR: [
-            { ownerId: 'staff-owned' },
-            { shares: { some: { userId: 'staff-owned' } } },
-          ],
-        },
-      ]);
+      expect(query.where).toEqual({
+        businessId,
+        deletedAt: null,
+        relationshipHealth: { in: ['AT_RISK', 'DORMANT'] },
+        AND: [
+          {
+            OR: [
+              { ownerId: 'staff-owned' },
+              { shares: { some: { userId: 'staff-owned' } } },
+            ],
+          },
+        ],
+      });
     });
 
-    it('P281: fails closed with ForbiddenException when actor is missing or not a member', async () => {
+    it('P281: fails closed with ForbiddenException when actor is missing, unknown, or not a business member', async () => {
       const p = makePrisma({ contacts: [] });
       const svc = build(p);
-      await expect(svc.listAtRisk(businessId, { actorId: '' })).rejects.toThrow(/Forbidden|required|not found|member/i);
-      await expect(svc.listAtRisk(businessId, { actorId: 'outsider-99' })).rejects.toThrow(/User not found|Not a member/i);
+
+      await expect(svc.listAtRisk(businessId, { actorId: '' })).rejects.toSatisfy(
+        (err: unknown) => err instanceof ForbiddenException && err.message === 'Actor identity required',
+      );
+      await expect(svc.listAtRisk(businessId, { actorId: 'outsider-99' })).rejects.toSatisfy(
+        (err: unknown) => err instanceof ForbiddenException && err.message === 'User not found',
+      );
+      await expect(svc.listAtRisk(businessId, { actorId: 'non-member-1' })).rejects.toSatisfy(
+        (err: unknown) => err instanceof ForbiddenException && err.message === 'Not a member of this business',
+      );
       expect(p.client.contact.findMany).not.toHaveBeenCalled();
     });
 
-    it('P281: clamps non-finite limit (e.g. NaN) safely to default 10', async () => {
-      const p = makePrisma({ contacts: [] });
-      const svc = build(p);
-      await svc.listAtRisk(businessId, { limit: Number('abc'), actorId: 'owner-1' });
-      const query = p.client.contact.findMany.mock.calls[0][0];
-      expect(query.take).toBe(10);
+    it('P281: sanitizes and clamps limit across undefined, NaN, Infinity, <=0, >50, and fractional values', async () => {
+      const cases: Array<[number | undefined, number]> = [
+        [undefined, 10],
+        [Number('abc'), 10],
+        [Infinity, 10],
+        [-Infinity, 10],
+        [0, 1],
+        [-5, 1],
+        [1.9, 1],
+        [25, 25],
+        [999, 50],
+      ];
+      for (const [input, expected] of cases) {
+        const p = makePrisma({ contacts: [] });
+        const svc = build(p);
+        await svc.listAtRisk(businessId, { limit: input, actorId: 'owner-1' });
+        const query = p.client.contact.findMany.mock.calls[0][0];
+        expect(query.take, `limit=${String(input)}`).toBe(expected);
+      }
     });
   });
 });

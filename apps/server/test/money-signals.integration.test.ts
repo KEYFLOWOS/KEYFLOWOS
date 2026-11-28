@@ -1598,16 +1598,17 @@ describe('W10-MONEY-SIGNALS-REST: the highlights are worked out from the contact
       }
     });
     // P281 FG-SEC-ATRISK-PRIVATE (SEC-W11CCR-2 hand-off, D-63, D-331): listAtRisk enforces viewer visibility in its where clause.
-    it("SEC-W11CCR-2 (D-63) (P281 FG-SEC-ATRISK-PRIVATE): GET .../relationship-health/at-risk serves each STAFF member (crm read; revenue read and revenue 'none') only the AT_RISK / DORMANT contacts that member may open (c3Team), never c3Priv (another member's PRIVATE contact, older lastContactedAt) whose id, name, email and phone appear nowhere and which does not consume limit=1 slots; the owner's list stays business-wide (both contacts)", async () => {
+    it("SEC-W11CCR-2 (D-63) (P281 FG-SEC-ATRISK-PRIVATE): GET .../relationship-health/at-risk serves each STAFF member (crm read; revenue read and revenue 'none') only the AT_RISK / DORMANT contacts that member may open (c3Team, plus a PRIVATE contact they own or that is shared with them), never another member's unshared PRIVATE contact (c3Priv, older lastContactedAt) whose id, name, email and phone appear nowhere and which does not consume limit=1 slots; the owner's list stays business-wide (both contacts) and ?limit= falls back to default 10", async () => {
       const origPriv = await db.contact.findUniqueOrThrow({
         where: { id: ID3.cPriv },
-        select: { relationshipHealth: true, lastContactedAt: true, phone: true },
+        select: { relationshipHealth: true, lastContactedAt: true, phone: true, ownerId: true },
       });
       const origTeam = await db.contact.findUniqueOrThrow({
         where: { id: ID3.cTeam },
         select: { relationshipHealth: true, lastContactedAt: true },
       });
       const privPhone = '+18685550911';
+      const shareId = `${P}p281_share_rev_c3priv`;
       const olderContactedAt = new Date(Date.now() - 90 * 86_400_000);
       const newerContactedAt = new Date(Date.now() - 60 * 86_400_000);
 
@@ -1615,16 +1616,21 @@ describe('W10-MONEY-SIGNALS-REST: the highlights are worked out from the contact
         for (const privHealth of ['AT_RISK', 'DORMANT'] as const) {
           await db.contact.update({
             where: { id: ID3.cPriv },
-            data: { relationshipHealth: privHealth, lastContactedAt: olderContactedAt, phone: privPhone },
+            data: { relationshipHealth: privHealth, lastContactedAt: olderContactedAt, phone: privPhone, ownerId: origPriv.ownerId },
           });
           await db.contact.update({
             where: { id: ID3.cTeam },
             data: { relationshipHealth: 'AT_RISK', lastContactedAt: newerContactedAt },
           });
 
-          // Control: owner sees both, with older c3Priv ranked first (and taking limit=1).
+          // Control: owner sees both (including privPhone), with older c3Priv ranked first (and taking limit=1); empty/whitespace ?limit= falls back to default 10.
           const ownerAll = (await ok3(ID.owner, 'relationship-health/at-risk')) as Array<{ id: string }>;
           expect(ownerAll.map((c) => c.id), `owner all (${privHealth})`).toEqual([ID3.cPriv, ID3.cTeam]);
+          expect(JSON.stringify(ownerAll), `owner control includes privPhone (${privHealth})`).toContain(privPhone);
+          const ownerEmptyLimit = (await ok3(ID.owner, 'relationship-health/at-risk?limit=')) as Array<{ id: string }>;
+          expect(ownerEmptyLimit.map((c) => c.id), `owner ?limit= default (${privHealth})`).toEqual([ID3.cPriv, ID3.cTeam]);
+          const ownerSpaceLimit = (await ok3(ID.owner, 'relationship-health/at-risk?limit=%20')) as Array<{ id: string }>;
+          expect(ownerSpaceLimit.map((c) => c.id), `owner ?limit=%20 default (${privHealth})`).toEqual([ID3.cPriv, ID3.cTeam]);
           const ownerOne = (await ok3(ID.owner, 'relationship-health/at-risk?limit=1')) as Array<{ id: string }>;
           expect(ownerOne.map((c) => c.id), `owner limit=1 (${privHealth})`).toEqual([ID3.cPriv]);
 
@@ -1639,9 +1645,32 @@ describe('W10-MONEY-SIGNALS-REST: the highlights are worked out from the contact
             const servedOne = (await ok3(user, 'relationship-health/at-risk?limit=1')) as Array<{ id: string }>;
             expect(servedOne.map((c) => c.id), `${user} limit=1 (${privHealth})`).toEqual([ID3.cTeam]);
             expectNoPriv(servedOne, `${user} GET relationship-health/at-risk?limit=1 (${privHealth})`);
+            expect(JSON.stringify(servedOne).includes(privPhone), `${user} limit=1 leaks c3Priv phone`).toBe(false);
           }
         }
+
+        // Positive PRIVATE access (shared): ContactShare admits ID.rev while ID.noRev stays excluded.
+        await db.contactShare.create({
+          data: { id: shareId, businessId: ID3.biz, contactId: ID3.cPriv, userId: ID.rev, createdBy: ID.owner },
+        });
+        const sharedRev = (await ok3(ID.rev, 'relationship-health/at-risk')) as Array<{ id: string }>;
+        expect(sharedRev.map((c) => c.id), 'STAFF with ContactShare sees shared PRIVATE contact').toEqual([ID3.cPriv, ID3.cTeam]);
+        const unsharedNoRev = (await ok3(ID.noRev, 'relationship-health/at-risk')) as Array<{ id: string }>;
+        expect(unsharedNoRev.map((c) => c.id), 'STAFF without ContactShare still excludes PRIVATE contact').toEqual([ID3.cTeam]);
+        expectNoPriv(unsharedNoRev, 'noRev unshared PRIVATE contact');
+        expect(JSON.stringify(unsharedNoRev).includes(privPhone), 'noRev unshared leaks privPhone').toBe(false);
+        await db.contactShare.deleteMany({ where: { id: shareId } });
+
+        // Positive PRIVATE access (owned): ownerId admits ID.rev while ID.noRev stays excluded.
+        await db.contact.update({ where: { id: ID3.cPriv }, data: { ownerId: ID.rev } });
+        const ownedRev = (await ok3(ID.rev, 'relationship-health/at-risk')) as Array<{ id: string }>;
+        expect(ownedRev.map((c) => c.id), 'STAFF owner sees own PRIVATE contact').toEqual([ID3.cPriv, ID3.cTeam]);
+        const nonOwnerNoRev = (await ok3(ID.noRev, 'relationship-health/at-risk')) as Array<{ id: string }>;
+        expect(nonOwnerNoRev.map((c) => c.id), 'other STAFF still excludes owned PRIVATE contact').toEqual([ID3.cTeam]);
+        expectNoPriv(nonOwnerNoRev, 'noRev other-owned PRIVATE contact');
+        expect(JSON.stringify(nonOwnerNoRev).includes(privPhone), 'noRev other-owned leaks privPhone').toBe(false);
       } finally {
+        await db.contactShare.deleteMany({ where: { id: shareId } });
         await db.contact.update({ where: { id: ID3.cPriv }, data: origPriv });
         await db.contact.update({ where: { id: ID3.cTeam }, data: origTeam });
       }
