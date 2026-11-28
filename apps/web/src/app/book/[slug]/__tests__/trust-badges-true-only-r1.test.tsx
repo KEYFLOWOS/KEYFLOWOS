@@ -183,7 +183,8 @@ describe("MINOR-1: the store's trust row with no trust line", () => {
     await waitFor(() => expect(within(screen.getByTestId("control")).getByText(/Payments by WiPay/)).toBeTruthy());
     expect(textWithoutControl(), "a trust line while the page's gateway read was pending").not.toMatch(NO_LINE);
     // P320 R2 (WEDGE M1): anchored on the page's own read: every answer so far, the page's among them, has resolved
-    // and been applied inside act (R1's control is kept as a second check, above)
+    // and been applied inside act (R1's control is kept as a second check, above). P320 R3: this catches a read that
+    // answers late; an answer applied late is caught by the 10 s re-read below, not by this anchor alone.
     release();
     await act(async () => { await Promise.all(api.apiGet.mock.results.map((r) => r.value)); });
     expect(textWithoutControl()).not.toMatch(NO_LINE); // no trust line at all

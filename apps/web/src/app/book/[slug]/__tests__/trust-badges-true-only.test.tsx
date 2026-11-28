@@ -90,7 +90,9 @@ function textWithoutControl(): string {
 }
 /**
  * P320 R2 (WEDGE M1): anchored on the bar under test's own read: every apiGet answer so far, the bar's among them, has
- * resolved, and what it set has been applied inside act. (R1's control is kept as a second check.)
+ * resolved, and what it set has been applied inside act. (R1's control is kept as a second check.) P320 R3: this anchor
+ * catches a read that answers late; an answer applied late (a timer after it lands, 30 ms or more) is caught by the
+ * 10 s re-read after it (laterStill), not by the anchor alone.
  */
 async function barAnswered() {
   expect(api.apiGet.mock.calls.some((c) => String(c[0]).startsWith(BAR_READ)), "the bar read its gateway list").toBe(true);
@@ -121,14 +123,30 @@ async function pendingSaysNothing() {
 }
 
 describe("the trust bar", () => {
-  it("renders none of the owner-picked rails", () => {
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" configuredRails={ALL_RAILS} />);
-    expectNoneOf(UNVERIFIED, "the trust bar (owner rails)");
+  // P320 R3 (NIT, M17): with no slug there is no read, but the bar is read again 10 s later too (fake time), so a claim a
+  // timer brings in later is caught
+  it("renders none of the owner-picked rails, at once and 10 s later", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" configuredRails={ALL_RAILS} />);
+      expectNoneOf(UNVERIFIED, "the trust bar (owner rails)");
+      await laterStill();
+      expectNoneOf(UNVERIFIED, "the trust bar (owner rails), 10 s later");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
-  it("its defaults claim no secure checkout, no instant confirmation and no secure payments", () => {
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge />);
-    expectNoneOf(UNVERIFIED, "the trust bar (defaults)");
+  it("its defaults claim no secure checkout, no instant confirmation and no secure payments, at once and 10 s later", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge />);
+      expectNoneOf(UNVERIFIED, "the trust bar (defaults)");
+      await laterStill();
+      expectNoneOf(UNVERIFIED, "the trust bar (defaults), 10 s later");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("keeps the true statements: the completed-order count and today's hours", () => {
@@ -173,6 +191,8 @@ describe("the trust bar", () => {
       expectNoneOf(UNVERIFIED, "the trust bar"); // the control bar says none of them either
       await laterStill();
       expect(textWithoutControl(), "a payments line appeared after the answer").not.toMatch(/Payments by/);
+      // P320 R3 (M16): and none of the unverified claims either, 10 s later
+      for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' after the answer`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
     });
 
     it("the owner can still hide the payments line: while pending, once its own answer is applied, and 10 s later", async () => {
@@ -184,6 +204,7 @@ describe("the trust bar", () => {
       expect(textWithoutControl()).not.toMatch(/Payments by/);
       await laterStill();
       expect(textWithoutControl(), "the hidden line appeared after the answer").not.toMatch(/Payments by/);
+      for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' after the answer`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
     });
   });
 });
