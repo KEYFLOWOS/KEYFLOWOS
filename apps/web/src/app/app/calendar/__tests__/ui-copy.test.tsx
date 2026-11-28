@@ -18,6 +18,7 @@
  *   UC-08  Journey J10: Schedule's Staff screen (Bookings > Setup > Staff, catalog-capacity-tab.tsx) did not say that
  *          booking staff are people you schedule, not app logins, and did not point to Settings > Team for logins;
  *          it called them "team members", the name Settings > Team gives app logins.
+ *   UC-10  The Settings tab strip named the page "L4 AI" (and its continuity header "Configure L4 AI").
  *   UC-09  At phone width the Setup tabs hide their text label, so the Staff tab had no name (J10 at 375px).
  *
  * The client calls are stubbed at @/lib/client (the payload the sheet sends is what is checked) and the toast at
@@ -52,6 +53,10 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
+vi.mock("@/lib/navigation-context", () => ({
+  useNavigationContext: () => ({ getOriginContext: () => null, setCurrentMeta: () => {} }),
+}));
+
 vi.mock("sonner", () => ({
   toast: Object.assign(vi.fn(), {
     success: vi.fn(), error: vi.fn(), message: vi.fn(),
@@ -64,6 +69,7 @@ import { toast } from "sonner";
 import { setCachedBusiness, setStoredBusinessId } from "@/lib/workspace";
 import { CreateEventDialog } from "../create-event-dialog";
 import AiSettingsPage from "../../settings/ai/page";
+import SettingsLayout from "../../settings/layout";
 import CatalogCapacityTab from "../../bookings/components/catalog-capacity-tab";
 
 const BUSINESS = "biz_ui_copy_1";
@@ -294,6 +300,27 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     fireEvent.click(screen.getByRole("button", { name: /authority grants/i }));
     await screen.findByText(/no authority grants/i);
     expect(document.body.textContent ?? "").not.toMatch(/tier-?\s?4/i);
+  });
+});
+
+describe("SWP-UI-COPY: the Settings tab strip", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("UC-10 RED-BEFORE: the tab for Settings > KEY is not named with an internal tier", async () => {
+    setStoredBusinessId(BUSINESS);
+    // The access read fails, which hides no tab (the server decides): every tab is drawn.
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ message: "Service Unavailable" }), {
+      status: 503, headers: { "content-type": "application/json" },
+    })));
+    render(
+      <SettingsLayout>
+        <p>KEY page</p>
+      </SettingsLayout>,
+    );
+    const aiTab = () => screen.queryAllByRole("tab").filter((t) => t.getAttribute("href") === "/app/settings/ai");
+    await waitFor(() => expect(aiTab(), "the tab for /app/settings/ai is drawn").toHaveLength(1));
+    expect(aiTab()[0].textContent ?? "", "the tab's name").toMatch(/KEY AI/);
+    expect(document.body.textContent ?? "", "an internal tier name anywhere in the strip").not.toMatch(/\bL4\b/);
   });
 });
 
