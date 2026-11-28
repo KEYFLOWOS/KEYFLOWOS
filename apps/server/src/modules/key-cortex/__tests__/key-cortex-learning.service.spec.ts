@@ -146,6 +146,44 @@ describe('KeyCortexLearningService', () => {
     );
   });
 
+  it('recordFeedback fails closed when businessId or sessionId is empty', async () => {
+    const mockPrisma = createMockPrisma();
+    const service = createService(mockPrisma, false);
+
+    await service.recordFeedback({ businessId: '', sessionId: 'sess_1', userResponse: 'accepted' });
+    await service.recordFeedback({ businessId: 'biz_1', sessionId: '', userResponse: 'accepted' });
+
+    expect(mockPrisma.client.cognitionMemory.findFirst).not.toHaveBeenCalled();
+    expect(mockPrisma.client.cognitionMemory.updateMany).not.toHaveBeenCalled();
+    expect(mockPrisma.client.cognitionMemory.create).not.toHaveBeenCalled();
+    expect(mockPrisma.client.genomeRecommendationOutcome.create).not.toHaveBeenCalled();
+  });
+
+  it('recordFeedback skips outcome logs when scoped updateMany matches 0 rows (TOCTOU guard)', async () => {
+    const existing = {
+      id: 'cm_1',
+      query: 'How do I grow revenue?',
+      recommendation: 'Focus on upselling existing customers.',
+      confidence: 0.8,
+      lessonsLearned: [],
+      metadata: {},
+    };
+    const mockPrisma = createMockPrisma([existing]);
+    mockPrisma.client.cognitionMemory.updateMany = vi.fn().mockResolvedValue({ count: 0 });
+    const service = createService(mockPrisma, false);
+
+    await service.recordFeedback({
+      sessionId: 'sess_1',
+      businessId: 'biz_1',
+      userId: 'user_1',
+      userResponse: 'accepted',
+    });
+
+    expect(mockPrisma.client.cognitionMemory.updateMany).toHaveBeenCalledTimes(1);
+    expect(mockPrisma.client.genomeRecommendationOutcome.create).not.toHaveBeenCalled();
+    expect(mockPrisma.client.keyEvolutionLog.create).not.toHaveBeenCalled();
+  });
+
   it('retrieveLessons returns formatted lessons relevant to query', async () => {
     const memories = [
       {

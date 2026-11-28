@@ -86,6 +86,43 @@ describe('BusinessEventService', () => {
     expect(timeline).toHaveLength(2);
     expect(timeline.every((e: any) => e.businessId === 'biz_1')).toBe(true);
     expect(await svc.getTimeline('', 'contact', 'c1')).toEqual([]);
+    expect(await svc.getTimeline('biz_1', '', 'c1')).toEqual([]);
+    expect(await svc.getTimeline('biz_1', 'contact', '')).toEqual([]);
+    expect(await svc.getTimeline('biz_1', 'contact', 'c1', 0)).toEqual([]);
+    expect(await svc.getTimeline('biz_1', 'contact', 'c1', -5)).toEqual([]);
+    expect(await svc.getTimeline('biz_1', 'contact', 'c1', Number.NaN)).toEqual([]);
+  });
+
+  it('filters secret-bearing before snapshots when getTimeline runs without readerContext', async () => {
+    const prisma = createMockPrisma();
+    const svc = new BusinessEventService(prisma as any);
+    prisma.store.set('evt_sec', {
+      id: 'evt_sec',
+      businessId: 'biz_1',
+      eventType: 'settings.updated',
+      subjectType: 'contact',
+      subjectId: 'c1',
+      action: 'update',
+      before: { apiKey: 'sk-proj-secret1234567890abcdef' },
+      after: { note: 'redacted' },
+      metadata: {},
+      createdAt: new Date(),
+    });
+    prisma.store.set('evt_ok', {
+      id: 'evt_ok',
+      businessId: 'biz_1',
+      eventType: 'task.created',
+      subjectType: 'contact',
+      subjectId: 'c1',
+      action: 'create',
+      before: null,
+      after: { title: 'Clean event' },
+      metadata: {},
+      createdAt: new Date(),
+    });
+
+    const timeline = await svc.getTimeline('biz_1', 'contact', 'c1');
+    expect(timeline.map((e: any) => e.id)).toEqual(['evt_ok']);
   });
 
   it('emits a batch of events', async () => {

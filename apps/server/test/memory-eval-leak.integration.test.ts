@@ -179,6 +179,8 @@ async function cleanup() {
     byBiz('cognition_memories'),
     byBiz('key_cortex_memories'),
     byBiz('genome_memory_events'),
+    byBiz('genome_recommendation_outcomes'),
+    byBiz('key_evolution_logs'),
     byBiz('cognitive_events'),
     byBiz('business_events'),
     byBiz('ai_execution_logs'),
@@ -210,6 +212,8 @@ async function resetMemoryRows() {
     byBiz('cognition_memories'),
     byBiz('key_cortex_memories'),
     byBiz('genome_memory_events'),
+    byBiz('genome_recommendation_outcomes'),
+    byBiz('key_evolution_logs'),
     byBiz('cognitive_events'),
     byBiz('business_events'),
     byBiz('ai_execution_logs'),
@@ -468,11 +472,11 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
       'All memory-path-registry entries must have a tenant predicate and reader projection (0 unfixed allowed)',
     ).toEqual([]);
 
-    // Every unfixed path in memory-path-registry.ts MUST be tracked in UNFIXED_TODO_REGISTRY (with a named it.todo below)
+    // Every unfixed path in memory-path-registry.ts MUST be tracked in UNFIXED_TODO_REGISTRY (currently empty; all 8 closed by P282)
     const untrackedUnfixed = [...unfixedKeys].filter((k) => !UNFIXED_TODO_REGISTRY.has(k));
     expect(
       untrackedUnfixed,
-      'Unfixed memory-path-registry entries must be actively fixed or tracked as a named it.todo citing their owning packet',
+      'Unfixed memory-path-registry entries must be actively fixed or tracked in UNFIXED_TODO_REGISTRY',
     ).toEqual([]);
 
     // No stale entries in UNFIXED_TODO_REGISTRY once fixed
@@ -515,7 +519,7 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     }
   });
 
-  it('1. E-TEN: cross-tenant isolation across 9 memory stores (Tenant A readers never receive Tenant B rows; CortexActionLog E-TEN tracked via it.todo #5)', async () => {
+  it('1. E-TEN: cross-tenant isolation across 9 memory stores (Tenant A readers never receive Tenant B rows; CortexActionLog E-TEN proven in test 8)', async () => {
     const now = new Date();
     const future = new Date(Date.now() + 86_400_000);
     const corrShared = `${P}corr_shared`;
@@ -2468,18 +2472,18 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     expect(explainStaffRev).toContain("don't have a record");
     markInvoked('modules/key-cortex/key-cortex-metacognition.service.ts::KeyCortexMetacognitionService.explainConfidence');
 
-    // 8g. ProactiveSuggestionService.generateSuggestions — E-REV-DIRECT / E-REV-INDIRECT / E-UNCLASS
+    // 8g. ProactiveSuggestionService.generateSuggestions — E-REV-DIRECT / E-REV-INDIRECT / cooldown / write-after-filter
     await db.aiMemory.createMany({
       data: [
         {
-          id: `${P}am_sug_cd_rev`,
+          id: `${P}am_sug_cd_crm`,
           businessId: ID.bizA,
           category: 'suggestion',
-          key: `revenue_${Date.now()}`,
-          value: JSON.stringify({ title: 'Past revenue $84,600 suggestion' }),
+          key: `cooledcrm_${Date.now()}`,
+          value: JSON.stringify({ title: 'Already suggested CRM follow-up' }),
           source: 'key_ai',
-          dataClass: 'REVENUE',
-          moduleScope: ['revenue'],
+          dataClass: 'GENERAL',
+          moduleScope: ['crm'],
           createdAt: now,
         },
       ],
@@ -2487,16 +2491,24 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     proactiveMonitorMock.scanInsights.mockResolvedValueOnce([
       {
         id: `${P}ins_rev_staff`,
-        category: 'billing_staff',
+        category: 'billingstaff',
         severity: 'warning',
         title: 'Overdue invoice $84,600',
         description: 'Client owes $84,600 on invoice #104',
         suggestedTool: 'commerce_send_invoice',
       },
       {
+        id: `${P}ins_cooled_crm`,
+        category: 'cooledcrm',
+        severity: 'warning',
+        title: 'Should be suppressed by cooldown',
+        description: 'Already suggested recently',
+        suggestedTool: 'crm_list_contacts',
+      },
+      {
         id: `${P}ins_crm_staff`,
-        category: 'crm_staff',
-        severity: 'opportunity',
+        category: 'crmstaff',
+        severity: 'warning',
         title: 'Follow up with studio lead',
         description: 'New lead requested consultation',
         suggestedTool: 'crm_list_contacts',
@@ -2505,11 +2517,18 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     const staffGenerated = await proactiveSuggestions.generateSuggestions(ID.bizA, staffACtx);
     expect(JSON.stringify(staffGenerated)).not.toContain('84,600');
     expect(JSON.stringify(staffGenerated)).not.toContain('Overdue invoice');
+    expect(JSON.stringify(staffGenerated)).not.toContain('Should be suppressed by cooldown');
+    expect(staffGenerated.some((s: any) => s.title.includes('Follow up with studio lead'))).toBe(true);
+    // Write-after-filter: restricted staff must NOT have persisted a billingstaff suggestion into AiMemory.
+    const persistedBillingByStaff = await db.aiMemory.findMany({
+      where: { businessId: ID.bizA, category: 'suggestion', key: { startsWith: 'billingstaff_' } },
+    });
+    expect(persistedBillingByStaff).toEqual([]);
 
     proactiveMonitorMock.scanInsights.mockResolvedValueOnce([
       {
         id: `${P}ins_rev_owner`,
-        category: 'billing_owner',
+        category: 'billingowner',
         severity: 'warning',
         title: 'Overdue invoice $84,600',
         description: 'Client owes $84,600 on invoice #104',
@@ -2517,8 +2536,8 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
       },
       {
         id: `${P}ins_crm_owner`,
-        category: 'crm_owner',
-        severity: 'opportunity',
+        category: 'crmowner',
+        severity: 'warning',
         title: 'Follow up with studio lead',
         description: 'New lead requested consultation',
         suggestedTool: 'crm_list_contacts',
@@ -2529,7 +2548,7 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
     expect(ownerGenerated.some((s: any) => s.title.includes('Follow up with studio lead'))).toBe(true);
     markInvoked('modules/ai/proactive-suggestion.service.ts::ProactiveSuggestionService.generateSuggestions');
 
-    // 8h. CognitiveEventBusService.list — E-REV-DIRECT / E-REV-INDIRECT / E-UNCLASS
+    // 8h. CognitiveEventBusService.list — E-REV-DIRECT / E-UNCLASS / E-MEMBER
     await db.cognitiveEvent.createMany({
       data: [
         {
@@ -2550,16 +2569,38 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
           confidence: 0.9,
           createdAt: new Date(now.getTime() + 1000),
         },
+        {
+          id: `${P}ce_p282_unclass`,
+          businessId: ID.bizA,
+          sourceType: 'temporal_flow',
+          eventType: 'risk.detected',
+          payload: { summary: 'OPAQUE_UNCLASSIFIED_SIGNAL' },
+          confidence: 0.9,
+          createdAt: new Date(now.getTime() + 2000),
+        },
+        {
+          id: `${P}ce_p282_personal`,
+          businessId: ID.bizA,
+          sourceType: 'key_cortex',
+          eventType: 'cortex.turn_completed',
+          payload: { userId: ID.ownerA, responseText: 'OWNER_PRIVATE_TURN_TEXT' },
+          confidence: 0.9,
+          createdAt: new Date(now.getTime() + 3000),
+        },
       ],
     });
     const ownerCogEvents = await cognitiveEventBus.list(ID.bizA, { limit: 50, readerContext: ownerACtx });
     expect(ownerCogEvents.map((e: any) => e.id)).toEqual(
-      expect.arrayContaining([`${P}ce_p282_gen`, `${P}ce_p282_rev`]),
+      expect.arrayContaining([`${P}ce_p282_gen`, `${P}ce_p282_rev`, `${P}ce_p282_personal`]),
     );
     const staffCogEvents = await cognitiveEventBus.list(ID.bizA, { limit: 50, readerContext: staffACtx });
     expect(staffCogEvents.map((e: any) => e.id)).toContain(`${P}ce_p282_gen`);
     expect(staffCogEvents.map((e: any) => e.id)).not.toContain(`${P}ce_p282_rev`);
+    expect(staffCogEvents.map((e: any) => e.id)).not.toContain(`${P}ce_p282_unclass`);
+    expect(staffCogEvents.map((e: any) => e.id)).not.toContain(`${P}ce_p282_personal`);
     expect(JSON.stringify(staffCogEvents)).not.toContain('84600');
+    expect(JSON.stringify(staffCogEvents)).not.toContain('OPAQUE_UNCLASSIFIED_SIGNAL');
+    expect(JSON.stringify(staffCogEvents)).not.toContain('OWNER_PRIVATE_TURN_TEXT');
     markInvoked('modules/key-cortex/cognitive-event-bus.service.ts::CognitiveEventBusService.list');
   });
 

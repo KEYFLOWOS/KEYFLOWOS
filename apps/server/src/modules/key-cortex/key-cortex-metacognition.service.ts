@@ -390,7 +390,7 @@ export class KeyCortexMetacognitionService {
     statementId: string,
     readerContext?: MemoryReaderContext,
   ): Promise<string> {
-    if (!businessId) {
+    if (!businessId || !statementId) {
       return `I don't have a record of statement ${statementId} in my memory.`;
     }
     // Look up the statement — search across decisions for this business only
@@ -413,7 +413,14 @@ export class KeyCortexMetacognitionService {
         })
       : filterOutSecretRows(rawEvents, (e) => ({
           dataClass: null,
-          texts: [e.eventType, e.subjectType, e.action, JSON.stringify(e.after ?? null), JSON.stringify(e.metadata ?? null)],
+          texts: [
+            e.eventType,
+            e.subjectType,
+            e.action,
+            JSON.stringify(e.before ?? null),
+            JSON.stringify(e.after ?? null),
+            JSON.stringify(e.metadata ?? null),
+          ],
         }));
 
     if (events.length === 0) {
@@ -438,6 +445,7 @@ export class KeyCortexMetacognitionService {
     const similarHistory = await this.findSimilarStatements(
       decisionEvent.businessId,
       decision,
+      readerContext,
     );
     const historicalAccuracy =
       similarHistory.length > 0
@@ -793,11 +801,16 @@ export class KeyCortexMetacognitionService {
   private async findSimilarStatements(
     businessId: string,
     statement: string,
+    readerContext?: MemoryReaderContext,
   ): Promise<Array<{ statement: string; confidence: number; outcome: string }>> {
-    const decisions = await this.eventService.getEvents(businessId, {
-      type: BusinessEventType.DECISION_MADE,
-      limit: 200,
-    });
+    const decisions = await this.eventService.getEvents(
+      businessId,
+      {
+        type: BusinessEventType.DECISION_MADE,
+        limit: 200,
+      },
+      readerContext,
+    );
 
     const keywords = statement
       .toLowerCase()

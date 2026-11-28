@@ -1340,34 +1340,114 @@ export interface CognitiveEventReadRow {
   payload?: unknown;
 }
 
+const COGNITIVE_PERSONAL_EVENT_RE =
+  /^(?:cortex\.(?:turn_|session_|command_status_changed|action_)|tool\.(?:executed|failed)|action\.|ACTION_(?:EXECUTED|FAILED|REPLAYED)$)/i;
+
 /**
  * Classifies and evaluates a raw `CognitiveEvent` row for a reader using its
- * sourceType, eventType, payload module hints, and text backstops.
+ * sourceType, eventType, payload module/dataClass/owner hints, and text backstops.
+ *
+ * Fail-closed invariants (D-234 / D-254 / D-257 / P282):
+ *  - Explicit `payload.dataClass` is parsed fail-closed (invalid or `SECRET_BEARING` denied).
+ *  - Explicit `payload.module` / `payload.moduleScope` is validated fail-closed (unknown strings
+ *    set `invalidModuleScope: true`, never silently dropped).
+ *  - Personal KEY turns, tool executions, and rows carrying `payload.userId`/`ownerUserId`
+ *    are classified `PERSONAL` with strict owner-column matching (`hasOwnerColumn: true`).
+ *  - Pure `expenses` events retain `moduleScope: ['expenses']` without forcing `REVENUE`.
+ *  - Opaque events with zero resolved canonical modules default to `UNCLASSIFIED` (D-234).
  */
 export function evaluateCognitiveEventForReader(
   row: CognitiveEventReadRow,
   ctx: MemoryReaderContext,
 ): MemoryAccessDecision {
-  const payloadMod =
+  const payloadObj =
     row.payload && typeof row.payload === 'object' && !Array.isArray(row.payload)
-      ? (row.payload as Record<string, unknown>).module
-      : undefined;
-  const scopes = modulesFromIdentifiers(
-    row.sourceType,
-    row.eventType,
-    typeof payloadMod === 'string' ? payloadMod : null,
-  );
-  const isMoney =
+      ? (row.payload as Record<string, unknown>)
+      : null;
+
+  let invalidDataClass = false;
+  let explicitDataClass: MemoryRowDataClass | null = null;
+  if (payloadObj && payloadObj.dataClass !== undefined && payloadObj.dataClass !== null) {
+    const parsedClass = parsePersistedDataClass(payloadObj.dataClass);
+    if (!parsedClass.valid) {
+      invalidDataClass = true;
+    } else {
+      explicitDataClass = parsedClass.value;
+    }
+  }
+
+  let invalidModuleScope = false;
+  const explicitModules: CanonicalModule[] = [];
+  if (payloadObj && payloadObj.module !== undefined && payloadObj.module !== null) {
+    if (typeof payloadObj.module !== 'string' || !payloadObj.module.trim()) {
+      invalidModuleScope = true;
+    } else {
+      const check = validateRawModuleScope([payloadObj.module.trim()]);
+      if (!check.valid) {
+        invalidModuleScope = true;
+      } else {
+        explicitModules.push(...check.modules);
+      }
+    }
+  }
+  if (payloadObj && payloadObj.moduleScope !== undefined && payloadObj.moduleScope !== null) {
+    const check = validateRawModuleScope(payloadObj.moduleScope);
+    if (!check.valid) {
+      invalidModuleScope = true;
+    } else {
+      explicitModules.push(...check.modules);
+    }
+  }
+
+  const inferredScopes = modulesFromIdentifiers(row.sourceType, row.eventType);
+  const scopes = [...new Set<CanonicalModule>([...inferredScopes, ...explicitModules])].sort();
+
+  const rawOwner = payloadObj?.ownerUserId ?? payloadObj?.userId;
+  const ownerUserId = typeof rawOwner === 'string' && rawOwner.trim().length > 0 ? rawOwner.trim() : null;
+  const isPersonalEvent =
+    explicitDataClass === 'PERSONAL' ||
+    ownerUserId !== null ||
+    (typeof row.eventType === 'string' && COGNITIVE_PERSONAL_EVENT_RE.test(row.eventType));
+
+  const isRevenue =
     scopes.includes('revenue') ||
-    scopes.includes('expenses') ||
     isMoneyLabel(row.sourceType) ||
     isMoneyLabel(row.eventType);
-  const texts = [row.sourceType, row.eventType, safeJsonText(row.payload)];
+
+  let derivedClass: MemoryRowDataClass;
+  if (explicitDataClass === 'SECRET_BEARING') {
+    derivedClass = 'SECRET_BEARING';
+  } else if (isPersonalEvent) {
+    derivedClass = 'PERSONAL';
+  } else if (explicitDataClass === 'REVENUE' || isRevenue) {
+    derivedClass = 'REVENUE';
+  } else if (explicitDataClass) {
+    derivedClass = explicitDataClass;
+  } else if (scopes.length > 0) {
+    derivedClass = 'GENERAL';
+  } else {
+    derivedClass = 'UNCLASSIFIED';
+  }
+
+  let payloadBackstopSource: unknown = row.payload;
+  if (payloadObj) {
+    const rest: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(payloadObj)) {
+      if (k === 'module' || k === 'moduleScope' || k === 'dataClass') continue;
+      rest[k] = v;
+    }
+    payloadBackstopSource = rest;
+  }
+
+  const texts = [row.sourceType, row.eventType, safeJsonText(payloadBackstopSource)];
   return evaluateMemoryClassAccess(
     {
-      dataClass: isMoney ? 'REVENUE' : 'GENERAL',
+      dataClass: derivedClass,
+      invalidDataClass,
       moduleScope: scopes,
-      hasOwnerColumn: false,
+      invalidModuleScope,
+      hasOwnerColumn: isPersonalEvent,
+      ownerUserId,
       backstopTexts: texts,
     },
     ctx,

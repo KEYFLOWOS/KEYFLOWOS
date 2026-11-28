@@ -1940,7 +1940,7 @@ export const MEMORY_STORE_PATHS: readonly MemoryStorePathEntry[] = [
     surface: 'api',
     projection: 'memory-class-read',
     dataClass: 'MIXED',
-    notes: 'Scopes metacognitive confidence lookup by { businessId, subjectId } and projects via MEM-CLASS-READ BusinessEvent projection when readerContext is supplied (with unconditional secret defense).',
+    notes: 'Scopes metacognitive confidence lookup by { businessId, metadata.correlationId = statementId } and projects via MEM-CLASS-READ BusinessEvent projection when readerContext is supplied (with unconditional secret defense).',
   },
   {
     file: 'modules/key-cortex/key-cortex-metacognition.service.ts',

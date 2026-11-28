@@ -574,7 +574,7 @@ export class KeyCortexActionsService implements OnModuleInit {
     readerContext?: MemoryReaderContext,
   ): Promise<CortexActionResult[]> {
     try {
-      if (!businessId) return [];
+      if (!businessId || !sessionId) return [];
       const mode = getMemoryClassReadMode();
       const activeScoped = Boolean(readerContext) && mode === 'ACTIVE';
       if (activeScoped && readerContext?.reader === null) {

@@ -56,6 +56,7 @@ export class ProactiveSuggestionService {
     businessId: string,
     readerContext?: MemoryReaderContext,
   ): Promise<ChatSuggestion[]> {
+    if (!businessId) return [];
     const settings = await this.governance.getAutonomySettings(businessId);
     if (settings.mode === 'restricted' || settings.mode === 'advisory') {
       return [];
@@ -94,8 +95,6 @@ export class ProactiveSuggestionService {
 
       const suggestion = this.insightToSuggestion(insight);
       if (suggestion) {
-        // Store in memory so we don't repeat. FU-MEMORY-COPIES-REWRITE: through the write door, so a suggestion
-        // rewritten in place (the same key) leaves no copy of the one it replaced.
         const key = `${insight.category}_${Date.now()}`;
         const expiresAt = new Date(Date.now() + SUGGESTION_COOLDOWN_HOURS * 60 * 60 * 1000);
         const serialized = JSON.stringify(suggestion);
@@ -110,22 +109,6 @@ export class ProactiveSuggestionService {
             ...suggestion.actions.map((a) => a.toolName),
           ),
         });
-        await upsertAiMemoryDroppingStaleCopies(this.prisma, businessId, { category: 'suggestion', key }, {
-          update: {
-            value: serialized,
-            expiresAt,
-            dataClass: classified.dataClass,
-            moduleScope: classified.moduleScope,
-          },
-          create: {
-            value: serialized,
-            confidence: insight.severity === 'critical' ? 0.95 : insight.severity === 'warning' ? 0.8 : 0.7,
-            source: 'key_ai',
-            expiresAt,
-            dataClass: classified.dataClass,
-            moduleScope: classified.moduleScope,
-          },
-        }, this.semantic);
         const rowView = {
           category: 'suggestion',
           key,
@@ -143,9 +126,29 @@ export class ProactiveSuggestionService {
               dataClass: s.dataClass,
               texts: [s.key, s.value],
             })).length > 0;
-        if (visibleToReader) {
-          suggestions.push(suggestion);
+        if (!visibleToReader) {
+          continue;
         }
+
+        // Store in memory so we don't repeat. FU-MEMORY-COPIES-REWRITE: through the write door, so a suggestion
+        // rewritten in place (the same key) leaves no copy of the one it replaced.
+        await upsertAiMemoryDroppingStaleCopies(this.prisma, businessId, { category: 'suggestion', key }, {
+          update: {
+            value: serialized,
+            expiresAt,
+            dataClass: classified.dataClass,
+            moduleScope: classified.moduleScope,
+          },
+          create: {
+            value: serialized,
+            confidence: insight.severity === 'critical' ? 0.95 : insight.severity === 'warning' ? 0.8 : 0.7,
+            source: 'key_ai',
+            expiresAt,
+            dataClass: classified.dataClass,
+            moduleScope: classified.moduleScope,
+          },
+        }, this.semantic);
+        suggestions.push(suggestion);
       }
     }
 

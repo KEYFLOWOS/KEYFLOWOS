@@ -173,6 +173,9 @@ export class KeyCortexLearningService {
   // ═══════════════════════════════════════════════════════════
 
   async recordFeedback(input: RecordFeedbackInput): Promise<void> {
+    if (!input?.businessId || !input?.sessionId) {
+      return;
+    }
     try {
       const existing = await (this.prisma.client as any).cognitionMemory.findFirst({
         where: {
@@ -196,7 +199,7 @@ export class KeyCortexLearningService {
       );
 
       if (existing) {
-        await (this.prisma.client as any).cognitionMemory.updateMany({
+        const updated = await (this.prisma.client as any).cognitionMemory.updateMany({
           where: {
             id: existing.id,
             businessId: input.businessId,
@@ -214,6 +217,12 @@ export class KeyCortexLearningService {
             },
           },
         });
+        if (!updated || updated.count === 0) {
+          this.logger.warn(
+            `[recordFeedback] Scoped updateMany matched 0 rows for memory ${existing.id} in business ${input.businessId}; skipping outcome logs`,
+          );
+          return;
+        }
       } else {
         await (this.prisma.client as any).cognitionMemory.create({
           data: {
