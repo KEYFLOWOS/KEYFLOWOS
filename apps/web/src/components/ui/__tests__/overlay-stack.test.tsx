@@ -4,17 +4,14 @@
  * BillPayDialog's own listener asks this before keeping an Escape from the window).
  */
 import { describe, it, expect, afterEach } from "vitest";
-import { useRef, useState } from "react";
-import { render, screen, cleanup, act } from "@testing-library/react";
+import { useRef } from "react";
+import { render, screen, cleanup } from "@testing-library/react";
 
 import { isTopmostLayer, hasOpenLayers, useOverlayLayer } from "../overlay-stack";
 
 afterEach(() => cleanup());
 
-let setOpenLayer: (open: boolean) => void = () => {};
-function Layer() {
-  const [open, setOpen] = useState(true);
-  setOpenLayer = setOpen;
+function Layer({ open = true }: { open?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useOverlayLayer(open, ref, () => {});
   return <div ref={ref} data-testid="layer" />;
@@ -35,10 +32,10 @@ describe("isTopmostLayer", () => {
     }
   });
   it("is true for the open layer, and false once its layer has closed", () => {
-    render(<Layer />);
+    const view = render(<Layer />);
     const el = screen.getByTestId("layer");
     expect(isTopmostLayer(el)).toBe(true);
-    act(() => { setOpenLayer(false); });
+    view.rerender(<Layer open={false} />);
     expect(hasOpenLayers()).toBe(false);
     expect(isTopmostLayer(el), "a closed layer counted as topmost").toBe(false);
   });
