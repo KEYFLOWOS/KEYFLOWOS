@@ -89,17 +89,31 @@ describe('encryptToken / decryptToken', () => {
     expect(decryptToken(underJwt)).toBe('secret');
   });
 
-  it('PINNED DEFECT: with no key set, production mode still encrypts under the in-repo dev literal', () => {
-    // The other four enc:v1: implementations refuse to start without a key;
-    // this one scrypts 'dev-only-local-key-not-for-production'. DO NOT "fix"
-    // this test by adding the throw casually: any production row already
-    // encrypted under the fallback becomes undecryptable the moment the guard
-    // lands. Sequence first: set the key in prod, verify no fallback
-    // ciphertext exists, then add the guard and flip this assertion.
+  it('P311: refuses to encrypt or decrypt in production when no key env var is set (no silent dev-literal fallback)', () => {
+    // Prepare a ciphertext under an explicit key first so we can prove decryptToken also refuses in prod without a key.
+    process.env.CONNECTOR_CREDENTIALS_KEY = 'prod-prep-key';
+    const ct = encryptToken('secret')!;
+    delete process.env.CONNECTOR_CREDENTIALS_KEY;
+
     process.env.NODE_ENV = 'production';
-    const ct = encryptToken('secret');
+    expect(() => encryptToken('secret')).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
+    expect(() => decryptToken(ct)).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
+
+    // Whitespace-only env vars also fail closed in production.
+    process.env.JWT_SECRET = '   ';
+    expect(() => encryptToken('secret')).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
+    expect(() => decryptToken(ct)).toThrow(/CONNECTOR_CREDENTIALS_KEY|CREDENTIALS_ENCRYPTION_KEY|JWT_SECRET/);
+
+    // classifyStoredToken remains safe & read-only for diagnostics/rotation even in production without an env var.
+    expect(tokenEncryption.classifyStoredToken(ct)).toBe('undecryptable');
+  });
+
+  it('P311: non-production dev/test mode still falls back to DEV_FALLBACK_SECRET when no key env var is set', () => {
+    process.env.NODE_ENV = 'development';
+    const ct = encryptToken('dev-secret')!;
     expect(ct).toMatch(/^enc:v1:/);
-    expect(decryptToken(ct)).toBe('secret');
+    expect(decryptToken(ct)).toBe('dev-secret');
+    expect(tokenEncryption.classifyStoredToken(ct)).toBe('fallback');
   });
 });
 

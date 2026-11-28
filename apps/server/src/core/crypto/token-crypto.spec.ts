@@ -60,8 +60,8 @@ const IMPLEMENTATIONS: Record<string, string> = {
   'packages/api/src/lib/credentials.ts': 'supplier-credentials-salt',
 };
 
-/** Implementations that do NOT refuse to run in production without a real key. */
-const NO_PRODUCTION_GUARD = ['packages/db/src/middleware/token-encryption.ts'];
+/** Implementations that do NOT refuse to run in production without a real key (P311: shrunk to zero). */
+const NO_PRODUCTION_GUARD: string[] = [];
 
 function filesDeclaringThePrefix(): string[] {
   const found: string[] = [];
