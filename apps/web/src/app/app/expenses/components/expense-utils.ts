@@ -100,7 +100,8 @@ export function dayInZoneWithin(at: Date, timeZone: string): string | null {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone, era: "short", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(at);
   const part = (type: "era" | "year" | "month" | "day") => parts.find((p) => p.type === type)?.value ?? "";
   const year = Number(part("year"));
-  if (part("era") !== AD || !(year >= 1 && year <= 9999)) return null;
+  // R11 (A6): a year below 1 is an era other than AD, so the era is the lower bound.
+  if (part("era") !== AD || year > 9999) return null;
   return `${String(year).padStart(4, "0")}-${part("month")}-${part("day")}`;
 }
 

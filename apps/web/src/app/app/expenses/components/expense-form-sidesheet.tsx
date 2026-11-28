@@ -211,7 +211,8 @@ const PLAIN_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /**
  * P267 R4-2: a date the calendar has ("2026-02-30" and "2026-13-01" match PLAIN_DATE but are no day: a date input shows
  * them as empty). Used both for taking a receipt's date and for whether Date is filled in. R10-3: from 0001-01-01 to
- * 9999-12-31, the days a date input holds (year 0000 is no day it shows).
+ * 9999-12-31 (year 0000 is no day a date input shows). R11 (A2): PLAIN_DATE is needed as well as the round trip: the
+ * round trip alone accepts "+010000-01" (an expanded-year ISO date that writes itself back the same).
  */
 function isCalendarDate(d: string): boolean {
   if (!PLAIN_DATE.test(d) || Number(d.slice(0, 4)) < 1) return false;
@@ -240,6 +241,15 @@ function isCalendarDate(d: string): boolean {
  * December). The fraction is checked (1-9 digits) but left out of the instant (R9-2): it never reaches a whole second,
  * so it never crosses any zone's midnight.
  */
+/**
+ * P267 R11 (N3, A7): a stored value as the sheet echoes it: without bidi controls (U+202A-U+202E, U+2066-U+2069, which
+ * could reorder the note's text), and cut to 40 characters with "…".
+ */
+function echoed(value: string): string {
+  const plain = value.replace(/[\u202A-\u202E\u2066-\u2069]/g, "");
+  return plain.length > 40 ? `${plain.slice(0, 40)}…` : plain;
+}
+
 const DATE_VALUE = /^(\d{4})-(\d{2})-(\d{2})(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(?:([Zz])|([+-])(\d{2}):?(\d{2}))?)?$/;
 export function readDateValue(value: string): { day: string; instant: Date | null } | null {
   const m = DATE_VALUE.exec(value);
@@ -307,6 +317,10 @@ export function ExpenseFormSideSheet({
   const { uploadFile, isUploading: uploading, progress } = useUpload();
   const { uploadToDrive } = useDriveUpload();
   const selectedFileRef = useRef<File | null>(prefill?.receiptFile ?? null);
+  // P267 R11 (A1): a stored date that does not read, as first read on the edit path (null when there is none). The
+  // saved-date note is about it: it is shown while that value is still the one held.
+  const [unreadStoredDate] = useState(() =>
+    editingExpense?.date && readDateValue(editingExpense.date) === null ? editingExpense.date : null);
   const [formData, setFormData] = useState(() => {
     if (editingExpense) {
       return {
@@ -659,9 +673,15 @@ export function ExpenseFormSideSheet({
   const amountNum = parseFloat(formData.amount || "0");
   // P267 R2-1/R3-2: the required fields left empty, in the form's order. Date counts as filled only as a calendar day
   // written YYYY-MM-DD, from 0001-01-01 to 9999-12-31 (isCalendarDate, R4-2 / R10-3).
-  // R10-4: a date held that is not a calendar day can only be a saved one kept as stored (a prefill or a receipt
-  // gives a day or today; the date input gives a day or "").
-  const dateUnreadable = formData.date !== "" && !isCalendarDate(formData.date);
+  // R10-4 / R11: what the sheet says about a date held that is not a calendar day in range. A stored date that did
+  // not read, still held, is named (N2: on the edit path only). Anything else (a date typed outside the input's range:
+  // a date input takes years up to 275760) is told the range. An empty date says nothing (M1).
+  const storedDateHeld = unreadStoredDate !== null && formData.date === unreadStoredDate;
+  const dateNote = storedDateHeld
+    ? `The saved date "${echoed(unreadStoredDate)}" could not be read as a day from 0001-01-01 to 9999-12-31. Choose the expense's date to save it.`
+    : formData.date !== "" && !isCalendarDate(formData.date)
+      ? "The date could not be read. Choose a date between 0001-01-01 and 9999-12-31."
+      : null;
   const missingRequired = [
     !formData.description.trim() && "Description",
     !formData.amount && "Amount",
@@ -787,14 +807,19 @@ export function ExpenseFormSideSheet({
                 type="date"
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                aria-describedby={dateUnreadable ? dateNoteId : undefined}
+                min="0001-01-01"
+                max="9999-12-31"
+                aria-invalid={dateNote ? true : undefined}
+                aria-describedby={dateNote ? dateNoteId : undefined}
                 className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-border/40 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-rose-500/40"
               />
-              {dateUnreadable && (
-                // P267 R10-4: a saved date the sheet cannot read is kept as stored (never cut to a plausible day, never
-                // today), and named here: the date input can only show it empty.
-                <p id={dateNoteId} className="mt-1.5 text-xs text-muted-foreground">
-                  The saved date &quot;{formData.date}&quot; could not be read. Choose the expense&apos;s date to save it.
+              {dateNote && (
+                // P267 R10-4 / R11: a saved date the sheet cannot read is kept as stored (never cut to a plausible day,
+                // never today) and named here, as the input may show it empty (a malformed value) or as a date it
+                // cannot save (a five-digit year). The note is announced (N1), and its echo is short and bidi-free (N3,
+                // A7).
+                <p id={dateNoteId} aria-live="polite" className="mt-1.5 text-xs text-muted-foreground">
+                  {dateNote}
                 </p>
               )}
             </div>
