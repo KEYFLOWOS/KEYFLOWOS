@@ -25,6 +25,84 @@ import path from 'node:path';
 const TEST_FILE_RE = /\.(spec|test)\.[cm]?[jt]sx?$/;
 const EXCLUDED_SEGMENTS_RE = /(?:^|\/)(?:dist|node_modules)\//;
 
+/**
+ * Shrink-only allowlist of acknowledged non-passed assertions (`skipped` or `todo`)
+ * in sharded Vitest runs (P284 / FG-SHARD-SKIP-TODO, D-331).
+ *
+ * Measured and enforced as a shrink-only ledger by `scripts/os/ledger-sizes.mjs`
+ * (`ci.shard_non_passed_allowlist_files` and `ci.shard_non_passed_allowlist_count`)
+ * and `scripts/ci/gate-ledger-monotonic.mjs`.
+ *
+ * Any non-`passed` assertion outside this allowlist — or any count exceeding OR
+ * falling below an active allowlist entry (stale entry) — fails closed.
+ */
+export const NON_PASSED_ASSERTION_ALLOWLIST = {
+  'apps/server/src/core/config/unit-network-guard.spec.ts': {
+    status: 'skipped',
+    count: 1,
+    reason: 'P291: it.runIf(UNDER_UNIT_CONFIG) skipped in default vitest run until src specs run under vitest.unit.config.ts in CI',
+  },
+  'apps/server/src/main.listen.spec.ts': {
+    status: 'todo',
+    count: 1,
+    reason: 'R0-D6 follow-up: LISTEN_HOST declaration in .env.example (tracked todo)',
+  },
+  'apps/server/src/modules/key-cortex/key-cortex-organ-tool-authority.spec.ts': {
+    status: 'todo',
+    count: 1,
+    reason: 'P292: CR-W11KOA-1 follow-up todo for plan queue & Pro Auto monitor dotted-tool refusal',
+  },
+  'apps/server/test/commerce-invoice-errors.integration.test.ts': {
+    status: 'todo',
+    count: 2,
+    reason: 'R0-27 deferred todos ST-27-1 and ST-27-5',
+  },
+  'apps/server/test/identity-boundary.integration.test.ts': {
+    status: 'todo',
+    count: 1,
+    reason: 'CR-2 deferred todo for global Supabase session revocation on logout',
+  },
+  'apps/server/test/memory-eval-leak.integration.test.ts': {
+    status: 'todo',
+    count: 8,
+    reason: 'P150 MEM-EVAL-SUITE census todos awaiting memory-reader tenant remediation',
+  },
+  'apps/server/test/money-signals.integration.test.ts': {
+    status: 'todo',
+    count: 1,
+    reason: 'SEC-W11CCR-2 hand-off todo for CrmRelationshipHealthService.listAtRisk visibility',
+  },
+  'apps/server/test/ops-scope-command-procurement.integration.test.ts': {
+    status: 'todo',
+    count: 1,
+    reason: 'OPS-T01 todo awaiting owner ruling on cockpit snapshot operations scope',
+  },
+  'apps/server/test/optional-services-fail-visibly.integration.test.ts': {
+    status: 'todo',
+    count: 3,
+    reason: 'R0-07 deferred review todos ST-2, ST-3, ST-4',
+  },
+  'apps/server/test/pay-link-token-gate.integration.test.ts': {
+    status: 'todo',
+    count: 1,
+    reason: 'TG-22 residual todo (PC-11b WiPay order_id binding and PC-08b PayPal TTD)',
+  },
+  'apps/server/test/revenue-authorization.integration.test.ts': {
+    status: 'todo',
+    count: 1,
+    reason: 'RA-G4-13 todo awaiting owner ruling on SUPER_ADMIN membership requirement',
+  },
+  'apps/server/test/sweep-census-families.integration.test.ts': {
+    status: 'todo',
+    count: 2,
+    reason: 'P292: CEN-CAT-C01 and CEN-CAT-01 todos for CatalogController revenue write scope',
+  },
+};
+
+function hasOwn(obj, key) {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+
 function parseArgs(argv) {
   const out = { root: process.cwd(), subdir: 'apps/server', shardsDir: null, totalShards: null };
   for (let i = 0; i < argv.length; i += 1) {
@@ -163,6 +241,9 @@ function main() {
         continue;
       }
 
+      let shardPendingTests = 0;
+      let shardTodoTests = 0;
+
       for (const suite of report.testResults) {
         const rel = normalizeReportedPath(suite?.name, rootDir, args.subdir);
         if (!rel) {
@@ -172,6 +253,11 @@ function main() {
         if (suite?.status !== 'passed') {
           problems.push(`${fileName}: suite ${rel} status is ${JSON.stringify(suite?.status)}, expected "passed"`);
         }
+        const allowEntry = hasOwn(NON_PASSED_ASSERTION_ALLOWLIST, rel)
+          ? NON_PASSED_ASSERTION_ALLOWLIST[rel]
+          : null;
+        let allowlistedCountForSuite = 0;
+
         if (!Array.isArray(suite?.assertionResults)) {
           problems.push(`${fileName}: suite ${rel} missing assertionResults array`);
         } else {
@@ -180,9 +266,34 @@ function main() {
               problems.push(`${fileName}: suite ${rel} has non-object entry in assertionResults`);
               continue;
             }
-            if (assertion.status === 'failed' || assertion.status === 'pending') {
+            const status = assertion.status;
+            if (status === 'passed') continue;
+
+            if (status === 'skipped' || status === 'pending') shardPendingTests += 1;
+            else if (status === 'todo') shardTodoTests += 1;
+
+            if (
+              allowEntry &&
+              (status === 'skipped' || status === 'todo') &&
+              status === allowEntry.status
+            ) {
+              allowlistedCountForSuite += 1;
+              continue;
+            }
+
+            problems.push(
+              `${fileName}: suite ${rel} assertion ${JSON.stringify(assertion.fullName ?? assertion.title ?? 'unknown')} has non-passed status ${JSON.stringify(status)}`,
+            );
+          }
+
+          if (allowEntry) {
+            if (allowlistedCountForSuite > allowEntry.count) {
               problems.push(
-                `${fileName}: suite ${rel} assertion ${JSON.stringify(assertion.fullName ?? assertion.title ?? 'unknown')} has status ${JSON.stringify(assertion.status)}`,
+                `${fileName}: suite ${rel} has ${allowlistedCountForSuite} ${allowEntry.status} assertion(s), exceeding allowlisted count ${allowEntry.count}`,
+              );
+            } else if (allowlistedCountForSuite < allowEntry.count) {
+              problems.push(
+                `${fileName}: suite ${rel} has stale allowlist entry (observed ${allowlistedCountForSuite} ${allowEntry.status}, allowlisted ${allowEntry.count}) — shrink NON_PASSED_ASSERTION_ALLOWLIST`,
               );
             }
           }
@@ -192,6 +303,21 @@ function main() {
         } else {
           seenByFile.set(rel, shard);
           totalPassedSuites += 1;
+        }
+      }
+
+      if (report.numPendingTests !== undefined) {
+        if (!Number.isInteger(report.numPendingTests) || report.numPendingTests !== shardPendingTests) {
+          problems.push(
+            `${fileName}: numPendingTests is ${JSON.stringify(report.numPendingTests)}, expected ${shardPendingTests} matching assertionResults`,
+          );
+        }
+      }
+      if (report.numTodoTests !== undefined) {
+        if (!Number.isInteger(report.numTodoTests) || report.numTodoTests !== shardTodoTests) {
+          problems.push(
+            `${fileName}: numTodoTests is ${JSON.stringify(report.numTodoTests)}, expected ${shardTodoTests} matching assertionResults`,
+          );
         }
       }
     }
