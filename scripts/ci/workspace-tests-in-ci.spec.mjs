@@ -248,7 +248,7 @@ export function workspacePatternToRegex(rawPattern) {
 export function discoverWorkspaces(rootDir, workspaceYamlText = null) {
   const rawYaml =
     workspaceYamlText ?? fs.readFileSync(path.join(rootDir, 'pnpm-workspace.yaml'), 'utf8');
-  const parsed = parseYaml(rawYaml);
+  const parsed = parseYaml(rawYaml, { strict: true });
   const patterns = parsed?.packages;
   if (!Array.isArray(patterns) || patterns.length === 0) {
     throw new Error('pnpm-workspace.yaml must declare a non-empty packages: array');
@@ -342,7 +342,7 @@ function isAllowedShell(shell) {
   if (typeof shell !== 'string') return false;
   // Default GitHub Actions bash uses `bash --noprofile --norc -eo pipefail {0}`.
   // Reject custom templates like `bash {0}` or `sh {0}` that drop `-e`/`-o pipefail`.
-  return shell.trim() === 'bash';
+  return shell === 'bash';
 }
 
 function isStrictlyDisabledContinueOnError(obj) {
@@ -1024,7 +1024,7 @@ function matchesWorkspaceTarget(filterValue, ws, baseDir) {
  * Returns an array of problem strings (empty === compliant).
  */
 export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
-  const doc = parseYaml(yamlText);
+  const doc = parseYaml(yamlText, { strict: true });
   const jobs = doc?.jobs;
   assert.ok(jobs && typeof jobs === 'object', 'workflow must define jobs:');
 
@@ -1207,7 +1207,7 @@ function isAllowedSelfPinPreStep(step, jobShell, jobWorkDir) {
  * and no `env:` / forbidden env key overrides.
  */
 export function assertSelfPinned(yamlText) {
-  const doc = parseYaml(yamlText);
+  const doc = parseYaml(yamlText, { strict: true });
   const jobs = doc?.jobs;
   assert.ok(jobs && typeof jobs === 'object', 'workflow must define jobs:');
   assert.equal(isSafeEnvObject(doc), true, 'workflow env must be a safe mapping without forbidden keys');
@@ -2115,6 +2115,127 @@ ${body}
     ].join('\n');
     const relatedProblems = auditWorkspacesAgainstWorkflow(dbWs, relatedYaml);
     assert.ok(relatedProblems.length > 0, 'Vitest --related must not satisfy full workspace test coverage');
+  });
+
+  it('P285-11 (R10): plain-scalar quote+# smuggling, non-ASCII/control whitespace, duplicate keys, and comment-terminated continuations fail closed', () => {
+    const dbWs = [{ dir: 'packages/db', name: '@keyflow/db', scripts: { 'test:unit': 'vitest run' }, testFiles: ['packages/db/src/a.spec.ts'] }];
+
+    // 1. Plain scalar with single/double quotes before ` #` comment (YAML 1.2 strips the comment, so zero tests run)
+    const sqPlainSmuggle = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: Bypass',
+      "        run: echo \\' \\ # ' \\' ; pnpm --filter @keyflow/db test:unit",
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.ok(
+      auditWorkspacesAgainstWorkflow(dbWs, sqPlainSmuggle).length > 0,
+      'plain scalar with single quote before # must strip comment and fail audit',
+    );
+
+    const dqPlainSmuggle = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: Bypass',
+      '        run: echo \\" \\ # " " ; pnpm --filter @keyflow/db test:unit',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.ok(
+      auditWorkspacesAgainstWorkflow(dbWs, dqPlainSmuggle).length > 0,
+      'plain scalar with double quote before # must strip comment and fail audit',
+    );
+
+    // 2. Non-YAML whitespace (\u00a0, \f, \v) before # and trailing shell whitespace
+    for (const wsChar of ['\u00a0', '\f', '\v']) {
+      const nbspAudit = [
+        'jobs:',
+        '  test-web-api:',
+        '    steps:',
+        '      - name: Bypass',
+        `        run: pnpm --filter @keyflow/db test:unit ${wsChar}# || true`,
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.ok(
+        auditWorkspacesAgainstWorkflow(dbWs, nbspAudit).length > 0,
+        `non-YAML whitespace U+${wsChar.charCodeAt(0).toString(16)} before # must not strip || true`,
+      );
+
+      const nbspSelfPin = [
+        'jobs:',
+        '  lint-and-typecheck:',
+        '    steps:',
+        '      - name: Self',
+        `        run: node --test scripts/ci/workspace-tests-in-ci.spec.mjs ${wsChar}# || true`,
+        '  ci-verdict:',
+        '    needs: [lint-and-typecheck]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.throws(
+        () => assertSelfPinned(nbspSelfPin),
+        /unconditionally run node --test/,
+        `non-YAML whitespace U+${wsChar.charCodeAt(0).toString(16)} before # must fail assertSelfPinned`,
+      );
+    }
+
+    const nbspShell = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: BadShell',
+      '        shell: bash\u00a0',
+      '        run: pnpm --filter @keyflow/db test:unit',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.ok(
+      auditWorkspacesAgainstWorkflow(dbWs, nbspShell).length > 0,
+      'shell: bash\\u00a0 must not be trimmed to bash',
+    );
+
+    // 3. Duplicate mapping keys fail closed
+    const dupKeys = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: Dup',
+      '        continue-on-error: true',
+      '        continue-on-error: false',
+      '        run: pnpm --filter @keyflow/db test:unit',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, dupKeys), /duplicate mapping key/);
+
+    // 4. Plain scalar with inline # comment followed by deeper-indented continuation fails closed
+    const commentContinuation = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: CommentCont',
+      '        run: echo ok # comment',
+      '          ; pnpm --filter @keyflow/db test:unit',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, commentContinuation), /unexpected indent/);
   });
 });
 
