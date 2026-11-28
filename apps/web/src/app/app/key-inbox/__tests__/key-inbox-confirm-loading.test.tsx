@@ -6,6 +6,8 @@
  *       Escape and the backdrop dead;
  *   (b) a due date that is not a date (new Date(..).toISOString() throws) left the confirm held for good, and every
  *       confirm opened after it.
+ * P263 R9 (WEDGE M1): a send that throws (a network failure) is caught: "Action failed" is said, no rejection escapes
+ * the confirm's handler, and loading is cleared.
  * Mounted on the real page; its data doors (@/lib/api/key-inbox) are stubbed with server-shaped answers.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -109,6 +111,24 @@ describe("F2: the KeyInbox action confirm is held only while its action is in fl
     await waitFor(() => expect(dialog()).toBeNull());
     fireEvent.click(screen.getByRole("button", { name: /Notify team/ }));
     expectLive("Confirm");
+  });
+  it("P263 R9 (WEDGE M1): a send that throws is told as \"Action failed\", leaves no unhandled rejection, and the confirm is live again", async () => {
+    const unhandled: unknown[] = [];
+    const onUnhandled = (reason: unknown) => { unhandled.push(reason); };
+    process.on("unhandledRejection", onUnhandled);
+    try {
+      api.executeThreadAction.mockRejectedValue(new TypeError("Failed to fetch"));
+      await openThread();
+      fireEvent.click(screen.getByRole("button", { name: /Mark done/ }));
+      fireEvent.click(within(dialog()!).getByRole("button", { name: "Confirm" }));
+      await waitFor(() => expect(toastMock.toast.error, "a thrown send was not told").toHaveBeenCalledWith("Action failed"));
+      await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
+      expect(api.executeThreadAction).toHaveBeenCalledTimes(1);
+      expectLive("Confirm");
+      expect(unhandled, "the thrown send escaped as an unhandled rejection").toEqual([]);
+    } finally {
+      process.off("unhandledRejection", onUnhandled);
+    }
   });
   it("control: while an action is in flight, its confirm is held; it closes once the action answers", async () => {
     let answer: (v: unknown) => void = () => {};
