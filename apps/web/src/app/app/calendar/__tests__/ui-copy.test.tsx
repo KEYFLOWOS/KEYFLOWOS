@@ -185,6 +185,20 @@ describe("SWP-UI-COPY: Calendar's New event sheet", () => {
     await waitFor(() => expect(timeInputs()[0]?.value, "the start follows the day picked when the sheet opens").toBe("2026-12-07T09:00"));
   });
 
+  it("UC-03d RED-BEFORE: a time just after a daylight-saving change is read with the zone's offset at that time", async () => {
+    // New York leaves daylight saving at 06:00 UTC on 1 November 2026; 03:00 that day is EST (UTC-5), not EDT (UTC-4).
+    useBusinessZone("America/New_York");
+    renderSheet(new Date(2026, 10, 1));
+    const [start] = timeInputs();
+    fireEvent.change(start, { target: { value: "2026-11-01T03:00" } });
+    fireEvent.change(screen.getByPlaceholderText(/what is this event/i), { target: { value: "Early delivery" } });
+    fireEvent.click(screen.getByRole("button", { name: /^create$/i }));
+    await waitFor(() => expect(client.createCalendarEvent).toHaveBeenCalledTimes(1));
+    const body = client.createCalendarEvent.mock.calls[0][1];
+    expect(body.startAt, "03:00 EST").toBe("2026-11-01T08:00:00.000Z");
+    expect(body.timezone).toBe("America/New_York");
+  });
+
   it("UC-03b RED-BEFORE: with no business zone cached, the sheet uses Trinidad's (Business.timezone's default)", async () => {
     setStoredBusinessId(BUSINESS);
     setCachedBusiness({ id: BUSINESS, name: "UI Copy Ltd" });
