@@ -244,13 +244,26 @@ function entries(label: string) {
 const EVERYWHERE = { sidebar: 1, drawer: 1, launcher: [1, 1] };
 const NOWHERE = { sidebar: 0, drawer: 0, launcher: [0, 0] };
 
+/**
+ * P325 (WOS-N04 flake): no request outlives its case. lib/api.ts shares an in-flight GET between callers (a module-level
+ * map, kept across cases), and lib/fetch-with-retry.ts retries a 503 after 300, 600 and 1200 ms (plus jitter). A case
+ * whose read was still backing off when it ended (WOS-N03's 503) had the next case's probes of the same business join
+ * it: their answer came only at the old read's next retry (served by the next case's stub), up to ~1.3 s later, past
+ * WOS-N04's wait ("expected sidebar 0, got 1" under load, when WOS-N03 ran long enough to reach the 1200 ms backoff).
+ * So every case runs on fake timers that advance with real time (waitFor and the reads behave as before), and before
+ * its teardown advances 5 s: every retry still pending runs, against this case's own stub, and settles.
+ */
+const DRAIN_MS = 5000;
 beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
   window.localStorage.setItem("kf_business_id", BIZ);
   window.localStorage.setItem("activeBusinessId", BIZ);
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
-afterEach(() => {
+afterEach(async () => {
+  await act(async () => { await vi.advanceTimersByTimeAsync(DRAIN_MS); });
+  vi.useRealTimers();
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -284,11 +297,15 @@ describe("W7-WEB-OPS-SCOPE (D-40, D-96): the nav's procurement entry follows the
   });
 
   it("[WOS-N03] an answer that is neither success nor 403 (503) keeps the entry: unknown never hides a door", async () => {
-    const { statsReads } = serve({});
+    const { statsReads, statsAnswered } = serve({});
     renderNav();
 
     await waitFor(() => expect(statsReads).toContain(BIZ));
-    await act(async () => {});
+    // P325: the 503 is retried (after 300, 600 and 1200 ms); the probe's answer is the last attempt's. It is read once
+    // that has landed: before, the entry was read while the read was still backing off ("unknown" for want of an
+    // answer, not because of it), so a probe reading a 503 as "denied" passed.
+    await act(async () => { await vi.advanceTimersByTimeAsync(DRAIN_MS); });
+    expect(statsAnswered.filter((b) => b === BIZ), "the 503 and its three retries").toHaveLength(4);
     expect(entries("Purchasing")).toEqual(EVERYWHERE);
   });
 
