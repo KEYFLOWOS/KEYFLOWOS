@@ -142,9 +142,10 @@ export function useKeyboardShortcuts(legacyGroups?: LegacyShortcutGroup[], _enab
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      // P263 R7-4: an Escape that a layer took (a sheet, a dialog, an open list: components/ui/overlay-stack marks it
-      // handled), or that comes while a layer is open, is that layer's: it is not the app's "go back" shortcut.
-      if (e.key === "Escape" && (e.defaultPrevented || hasOpenLayers())) return;
+      // P263 R7-4: an Escape that a layer took is that layer's, not the app's "go back" shortcut. The overlay stack
+      // (components/ui/overlay-stack) marks every Escape it gives to an open layer handled, and that mark is what is
+      // read here: by the time this window listener runs, React may already have removed the layer that closed.
+      if (e.key === "Escape" && e.defaultPrevented) return;
       // Don't trigger shortcuts when typing in inputs (unless global)
       if (isInputFocused() && !e.metaKey && !e.ctrlKey) return;
 
