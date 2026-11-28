@@ -357,6 +357,66 @@ describe('KeyCortexEthicsService', () => {
       (mutatedMsgErr as unknown as { message: unknown }).message = { email: 'mutated@example.test' };
       const mutatedPrivacy = await svc.evaluateAction('export_contacts', { e: mutatedMsgErr }, 'biz_r2');
       expect(mutatedPrivacy.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+
+      // R4-MAJOR-1: Proxy-wrapped Array with throwing/Symbol length or mid-loop revocation fails closed without throwing.
+      const throwingLenArr = new Proxy([], {
+        get() {
+          throw new Error('length trap');
+        },
+      });
+      expect(hashOf({ a: throwingLenArr })).toBeNull();
+      const symbolLenArr = new Proxy([], {
+        get(_t, prop) {
+          if (prop === 'length') return Symbol('bad');
+          return undefined;
+        },
+      });
+      expect(hashOf({ a: symbolLenArr })).toBeNull();
+      const revArr = Proxy.revocable([1, 2], {
+        get(target, prop, receiver) {
+          if (prop === '0') {
+            revArr.revoke();
+            return 1;
+          }
+          return Reflect.get(target, prop, receiver);
+        },
+      });
+      expect(hashOf({ a: revArr.proxy })).toBeNull();
+
+      // R4-MAJOR-2: TypedArray with throwing Proxy prototype fails closed inside Buffer.isBuffer guard.
+      const throwingProtoU8 = new Uint8Array([1, 2]);
+      Object.setPrototypeOf(
+        throwingProtoU8,
+        new Proxy({}, {
+          getPrototypeOf() {
+            throw new Error('getPrototypeOf trap');
+          },
+        }),
+      );
+      expect(hashOf({ b: throwingProtoU8 })).toBeNull();
+
+      // R4-MAJOR-3 / SEC-2: Bracketed err@(...) and fn@(...) prevent cause/errors/extra-props boundary collisions.
+      const errCauseWithProp = new Error('m', { cause: Object.assign(new Date(0), { x: 1 }) });
+      const errOuterWithProp = Object.assign(new Error('m', { cause: new Date(0) }), { x: 1 });
+      expect(hashOf({ e: errCauseWithProp })).not.toBe(hashOf({ e: errOuterWithProp }));
+
+      const errCauseWithErrors = new Error('m', { cause: Object.assign(new Error('inner'), { errors: [] }) });
+      const errOuterWithErrors = Object.assign(new Error('m', { cause: new Error('inner') }), { errors: [] });
+      expect(hashOf({ e: errCauseWithErrors })).not.toBe(hashOf({ e: errOuterWithErrors }));
+
+      const aggInnerProp = new AggregateError([], 'm');
+      Object.assign(aggInnerProp.errors, { x: 1 });
+      const aggOuterProp = Object.assign(new AggregateError([], 'm'), { x: 1 });
+      expect(hashOf({ e: aggInnerProp })).not.toBe(hashOf({ e: aggOuterProp }));
+
+      const fnInnerProp = () => {};
+      Object.defineProperty(fnInnerProp, 'name', { value: Object.assign(() => {}, { x: 1 }), configurable: true });
+      const fnOuterProp = Object.assign(() => {}, { x: 1 });
+      Object.defineProperty(fnOuterProp, 'name', { value: () => {}, configurable: true });
+      expect(hashOf({ f: fnInnerProp })).not.toBe(hashOf({ f: fnOuterProp }));
+
+      // R4-NIT-3: huge negative BigInt fails fast with zero-allocation bound check.
+      expect(hashOf({ bi: -(10n ** 100_000n) })).toBeNull();
     });
 
     it('distinguishes actions — a destructive action is not scored like a benign one', async () => {
