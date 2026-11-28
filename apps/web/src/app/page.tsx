@@ -33,11 +33,11 @@ const MODULES = [
 
 const STATS = [
   { value: "6", label: "Core Engines" },
-  { value: "TTD", label: "Caribbean-Native" },
+  { value: "TTD", label: "Local currency" },
 ];
 
 const STEPS = [
-  { num: "01", title: "Sign up in seconds", desc: "Create your workspace with email or Google. No credit card required." },
+  { num: "01", title: "Create your account", desc: "Create your workspace with email or Google. No credit card required." },
   { num: "02", title: "Tell us about your business", desc: "Our AI detects your industry and pre-configures everything automatically." },
   { num: "03", title: "Go live on autopilot", desc: "Start accepting bookings, sending invoices, and managing clients — all automated." },
 ];
@@ -218,7 +218,7 @@ export default function Home() {
           <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="text-center mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-[hsl(173_58%_50%)] mb-3">How It Works</p>
             <h2 className="text-3xl sm:text-4xl font-bold mb-3">Live in 3 steps</h2>
-            <p className="text-[hsl(30_10%_50%)] max-w-lg mx-auto">From sign-up to fully automated — in under 5 minutes.</p>
+            <p className="text-[hsl(30_10%_50%)] max-w-lg mx-auto">From sign-up to your first automated workflow, in three steps.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
@@ -248,7 +248,8 @@ export default function Home() {
             className="rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-10 sm:p-14">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">Ready to automate your business?</h2>
             <p className="text-[hsl(30_10%_50%)] max-w-md mx-auto mb-8">
-              Join Caribbean entrepreneurs who spend less than 5 minutes a day on operations.
+              {/* P238 R2 (D-330): no time figure and no implied user base, only what the product is for. */}
+              Spend less of your day on operations and more on your customers.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-8">
               <Link href="/auth/signup"
@@ -260,7 +261,7 @@ export default function Home() {
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[hsl(30_10%_45%)]">
               <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> Free forever plan</span>
               <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> No credit card</span>
-              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> Setup in 2 minutes</span>
+              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> Guided setup</span>
             </div>
           </motion.div>
         </motion.div>
