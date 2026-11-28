@@ -33,6 +33,13 @@
  * page and manifest no longer say "autopilot" or "real-time". Every attribute that is not markup is read, every
  * string of the metadata and manifest and the layout's <meta> tags, with \p{Cf} stripped and unshown text skipped.
  * Each class's test runs its own patterns only, and each named example is caught by its own class.
+ *
+ * R6 (both reviews of R5, D-339): an allow-list. Every string the page shows or says (each shown text node, each
+ * attribute that is not markup), the hero's typed words, and every string of the metadata, viewport, manifest and
+ * the layout's <meta> tags is in homepage-approved-copy.ts; a rendered string not there fails, and so does an entry no
+ * longer rendered, over http and https. The classes stay as a second net, over the list too. Step 03 no longer says
+ * "— all automated", and an autonomy class is added. Generated content (CSS content on ::before and ::after) is pinned
+ * from the stylesheet's source, as jsdom applies no stylesheet.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, act } from "@testing-library/react";
@@ -66,6 +73,10 @@ vi.mock("@/components/web-vitals", () => ({ WebVitals: () => null }));
 
 import Home from "../page";
 import { HERO_WORDS, HERO_TYPING } from "../hero-words";
+import {
+  APPROVED_TEXT, HTTPS_ONLY_TEXT, APPROVED_ATTRIBUTES, APPROVED_HERO_WORDS, APPROVED_METADATA, APPROVED_VIEWPORT,
+  APPROVED_MANIFEST, APPROVED_LAYOUT_META,
+} from "./homepage-approved-copy";
 
 afterEach(() => { cleanup(); scheme.stub = false; scheme.https = false; vi.stubGlobal("IntersectionObserver", NoIntersections); });
 const text = () => document.body.textContent ?? "";
@@ -227,9 +238,10 @@ const NOUNS = "owners|businesses|users|customers|entrepreneurs|companies|islands
 const re = (src: string) => new RegExp(src, "iu");
 
 /**
- * R3 to R5: the classes of claim nothing on the page backs. None has a false positive on the page's true copy (pinned
- * by the control below), so none is scoped. Plain "faster" and "more bookings" are not classes (R5-2: they are not a
- * figure and would catch true copy).
+ * R3 to R6: the classes of claim nothing on the page backs. None matches the page's approved copy (R6: the list in
+ * homepage-approved-copy.ts, checked below) or the control phrases, so none is scoped. Plain "faster" and "more
+ * bookings" are not classes (R5-2: they are not a figure, and would catch ordinary product copy). Passing the classes
+ * says a line makes none of these claims, not that the line is true (the approved list marks what P279 is to check).
  */
 const CLAIM_CLASSES: Array<[string, RegExp[]]> = [
   ["social proof", [
@@ -290,6 +302,10 @@ const CLAIM_CLASSES: Array<[string, RegExp[]]> = [
   ]],
   ["autopilot and real-time claims", [
     re(`${B}(?:auto-?pilot|real[- ]?time)${E}`),
+  ]],
+  // R6: that the product runs the business by itself
+  ["autonomy claims", [
+    re(`${B}(?:fully[- ]automated|fully[- ]automatic|all automated|everything(?:'s| is)? automated|runs? (?:it|your business|by )?itself|running itself|runs? on its own|on its own|hands[- ]?free|hands[- ]off|set[- ](?:it[- ])?and[- ]forget(?:[- ]it)?|without lifting a finger|while you sleep|in your sleep)${E}`),
   ]],
 ];
 /** The first claim one class (or, with no class named, any class) finds in any of the texts, as "class: match". */
@@ -397,12 +413,15 @@ describe("P238 R4-6 / R5-4: the head (every string of the layout's metadata and 
 });
 
 describe("P238 R4 / R5: the classes themselves", () => {
-  it("control: no class matches true copy of the kinds the page has", () => {
+  it("control: no class matches the phrases the page's copy is made of (a statement about the classes, not the copy's truth)", () => {
     for (const fine of [
       "6 Core Engines", "Live in 3 steps", "in three steps", "Six engines. One platform.", "Admin", "Amin", "Monday",
       "Spend less of your day on operations and more on your customers.", "TTD Local currency", "Sign up", "a 2xl heading",
       "Create your account", "Max", "the 3 steps", "01Create your account", "Go live", "lead scoring and lead capture",
       "Products, quotes, invoices, and recurring billing", "/icons/icon-72x72.png", "72x72", "Faster checkout", "more bookings",
+      // R6: automation words the autonomy class leaves alone
+      "pre-configures everything automatically", "automated follow-ups", "your first automated workflow", "automate your daily operations",
+      "Start accepting bookings, sending invoices, and managing clients.", "your own domain", "on its way",
     ]) {
       expect(claimIn([norm(fine)]), `"${fine}"`).toBeUndefined();
     }
@@ -420,6 +439,7 @@ describe("P238 R4 / R5: the classes themselves", () => {
     ["superlatives and awards", ["#1 platform", "the No. 1 choice", "number one in the Caribbean", "best-in-class", "the best tool", "award-winning", "industry-leading", "market-leading", "the leading platform", "world-class", "unmatched", "guaranteed results"]],
     ["security and compliance claims", ["bank-grade security", "military-grade encryption", "PCI compliant", "PCI-DSS compliant", "GDPR compliant", "HIPAA compliant", "SOC 2", "ISO 27001", "fully secure", "Secure Payments"]],
     ["autopilot and real-time claims", ["Go live on autopilot", "audience segmentation on autopilot", "Your business, on autopilot.", "Business Autopilot", "real-time business intelligence", "all in real-time", "realtime"]],
+    ["autonomy claims", ["fully automated", "Fully-automated invoicing", "managing clients — all automated.", "it runs itself", "Your business runs itself", "a shop running itself", "hands-free bookings", "hands free", "set and forget", "set-it-and-forget-it", "it works on its own", "without lifting a finger", "while you sleep", "paid in your sleep", "everything is automated", "hands-off operations"]],
   ] as const) {
     it(`${what}: every named example is caught by this class`, () => {
       for (const c of claims) expect(claimIn([norm(c)], what), `"${c}" was not caught as ${what}`).toBeTruthy();
@@ -446,5 +466,101 @@ describe("P238 R4 / R5: the classes themselves", () => {
     const all = readings();
     expect(all.some((r) => r === "Trusted by 500 businesses"), "a data-* attribute was not read").toBe(true);
     expect(all.slice(0, 2).some((r) => /Trusted/.test(r)), "unshown text was read").toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// R6: the approved copy (an allow-list), with the classes as a second net
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Each shown text node, read as the classes read text (norm), empty ones left out, in order. */
+function shownTextNodes(): string[] {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement?.closest(UNSHOWN) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  const out: string[] = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const t = norm(n.textContent ?? "");
+    if (t) out.push(t);
+  }
+  return out;
+}
+/** Each attribute value that is not markup, in order (as readings() reads them). */
+function copyAttributes(): string[] {
+  return [...document.body.querySelectorAll("*")].flatMap((el) =>
+    [...el.attributes].filter((a) => !MARKUP_ATTRIBUTES.has(a.name.toLowerCase()) && a.value.trim() !== "").map((a) => norm(a.value)));
+}
+/** What is in `got` and not in `approved`, and what is in `approved` and not in `got`. */
+function difference(got: readonly string[], approved: readonly string[]) {
+  return { unapproved: got.filter((g) => !approved.includes(g)), notRendered: approved.filter((a) => !got.includes(a)) };
+}
+const expectedText = (s: (typeof SCHEMES)[number]) => {
+  if (s === "http") return [...APPROVED_TEXT];
+  const at = APPROVED_TEXT.indexOf("Local currency") + 1;
+  return [...APPROVED_TEXT.slice(0, at), ...HTTPS_ONLY_TEXT, ...APPROVED_TEXT.slice(at)];
+};
+
+describe.each(SCHEMES)("P238 R6: the page says only its approved copy, and all of it, served over %s", (s) => {
+  beforeEach(() => serve(s));
+  it("every shown text node is approved, every approved line is shown, in the page's order", () => {
+    render(<Home />);
+    const got = shownTextNodes();
+    expect(difference(got, expectedText(s)), "a rendered line is not approved, or an approved line is gone").toEqual({ unapproved: [], notRendered: [] });
+    expect(got, "the approved lines are not shown in the approved order").toEqual(expectedText(s));
+  });
+  it("every attribute that is not markup is approved (the page has none)", () => {
+    render(<Home />);
+    expect(copyAttributes()).toEqual([...APPROVED_ATTRIBUTES]);
+  });
+  it(s === "http" ? 'control: over http, "SSL Encrypted" is not shown' : 'control: over https, "SSL Encrypted" is shown, after "Local currency"', () => {
+    render(<Home />);
+    expect(shownTextNodes().includes("SSL Encrypted")).toBe(s === "https");
+  });
+});
+
+describe("P238 R6: the hero's words and the head are approved, exactly", () => {
+  const strings = (v: unknown): string[] =>
+    typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v as Record<string, unknown>).flatMap(strings) : [];
+  it("the hero types only the approved words, in order", () => {
+    expect([...HERO_WORDS]).toEqual([...APPROVED_HERO_WORDS]);
+  });
+  it("every string of the metadata, the viewport and the manifest", async () => {
+    const { metadata, viewport } = await import("../layout");
+    const { default: manifest } = await import("../manifest");
+    expect(strings(metadata), "the metadata").toEqual([...APPROVED_METADATA]);
+    expect(strings(viewport), "the viewport").toEqual([...APPROVED_VIEWPORT]);
+    expect(strings(manifest()), "the manifest").toEqual([...APPROVED_MANIFEST]);
+  });
+  it("the layout's own <meta> tags (name, content and property, read from its source)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const source = readFileSync(join(__dirname, "../layout.tsx"), "utf8");
+    const metas = [...source.matchAll(/<meta\b[^>]*>/g)].flatMap((m) => [...m[0].matchAll(/(?:name|content|property)="([^"]*)"/g)].map((a) => a[1]));
+    expect(metas).toEqual([...APPROVED_LAYOUT_META]);
+  });
+  it("the second net: no class in any approved entry", () => {
+    const all = [...APPROVED_TEXT, ...HTTPS_ONLY_TEXT, ...APPROVED_ATTRIBUTES, ...APPROVED_HERO_WORDS, ...APPROVED_METADATA, ...APPROVED_VIEWPORT, ...APPROVED_MANIFEST, ...APPROVED_LAYOUT_META];
+    for (const entry of all) expect(claimIn([norm(entry)]), `the approved "${entry}"`).toBeUndefined();
+  });
+  it("step 03 says what the product does, with no autonomy claim", () => {
+    render(<Home />);
+    expect(screen.getByText("Start accepting bookings, sending invoices, and managing clients.")).toBeTruthy();
+    expect(claimIn(readings(), "autonomy claims"), "an autonomy claim on the page").toBeUndefined();
+  });
+  it("generated content: no CSS `content` with text in the stylesheet, and no content-[…] utility on the page", async () => {
+    // jsdom applies no stylesheet (Tailwind's CSS is not built in the test run), so the computed ::before and ::after
+    // content cannot be read there; the sources are read instead: globals.css is the app's only stylesheet, and the
+    // page could only add generated text through an arbitrary content-[…] utility class.
+    const { readFileSync, readdirSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const sheets = readdirSync(join(__dirname, "..")).filter((f) => f.endsWith(".css"));
+    expect(sheets, "a stylesheet besides globals.css is not read here").toEqual(["globals.css"]);
+    const css = readFileSync(join(__dirname, "../globals.css"), "utf8");
+    const declared = [...css.matchAll(/(?<![\w-])content\s*:\s*([^;}]*)/g)].map((m) => m[1].trim());
+    expect(declared.length, "no content declaration was read").toBeGreaterThan(0);
+    expect(declared.filter((v) => !/^(?:''|""|none|normal)$/.test(v)), "a content declaration with text").toEqual([]);
+    for (const file of ["../page.tsx", "../hero-words.ts"]) {
+      expect(readFileSync(join(__dirname, file), "utf8"), `${file} uses a content-[…] utility`).not.toMatch(/(?<![\w-])content-\[/);
+    }
   });
 });
