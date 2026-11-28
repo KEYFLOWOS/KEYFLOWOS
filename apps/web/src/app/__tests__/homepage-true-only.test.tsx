@@ -21,8 +21,18 @@
  *
  * R3 (review B of R2, D-331): the absence pins named the reviewed wording, not the class of claim, so a new claim of
  * the same kind passed. Page-wide class pins over the rendered text now refuse social proof, user counts, time claims
- * (in digits or words), "save hours", multipliers, ratings out of 5, "24/7" and percentages. The text is read node by
- * node with spaces between (textContent runs adjacent elements together, "CardJoin", which hides a word boundary).
+ * (in digits or words), "save hours", multipliers, ratings out of 5, "24/7" and percentages.
+ *
+ * R4 (both reviews of R3): the pins read the hero's typed words (hero-words.ts), both schemes, the head (metadata and
+ * manifest), and attributes; the classes widened, hardened (NFKC, Unicode-aware) and read two ways (as the browser
+ * joins text nodes, and spaced, since textContent runs adjacent elements together).
+ *
+ * R5 (both reviews of R4): the hero's typing hook typed the next word from a part and stuck on its last word; it now
+ * types each word from empty and wraps, pinned state by state. Classes for superlatives and awards, ratios and shares,
+ * growth, uptime, security and compliance, and autopilot and real-time claims (D-337, with P319) are added, and the
+ * page and manifest no longer say "autopilot" or "real-time". Every attribute that is not markup is read, every
+ * string of the metadata and manifest and the layout's <meta> tags, with \p{Cf} stripped and unshown text skipped.
+ * Each class's test runs its own patterns only, and each named example is caught by its own class.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, act } from "@testing-library/react";
@@ -55,7 +65,7 @@ vi.mock("@/components/ui/offline-banner", () => ({ OfflineBanner: () => null }))
 vi.mock("@/components/web-vitals", () => ({ WebVitals: () => null }));
 
 import Home from "../page";
-import { HERO_WORDS } from "../hero-words";
+import { HERO_WORDS, HERO_TYPING } from "../hero-words";
 
 afterEach(() => { cleanup(); scheme.stub = false; scheme.https = false; vi.stubGlobal("IntersectionObserver", NoIntersections); });
 const text = () => document.body.textContent ?? "";
@@ -162,23 +172,41 @@ describe.each(SCHEMES)("P238 R2 (D-330, D-331): no time figure and no implied us
 });
 
 // ---------------------------------------------------------------------------------------------------------------------
-// R3 / R4: classes of claim, read over everything the page and its head say
+// R3 to R5: classes of claim, read over everything the page and its head say or show
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** R4-5: text as a reader meets it: NFKC (fullwidth digits and ％), no zero-width or soft-hyphen characters. */
-const norm = (s: string) => s.normalize("NFKC").replace(/[​-‍﻿­]/g, "").replace(/\s+/g, " ").trim();
 /**
- * Everything the rendered page says, as separate readings (R4-3, R4-5):
- *   - its text nodes joined as the browser shows them (no separator: "Jo" + "in" is "Join");
- *   - its text nodes joined with spaces (so adjacent elements keep their word boundaries: no "CardJoin");
- *   - every alt, aria-label, aria-description, title, placeholder and content attribute, each on its own.
+ * R4-5 / R5-5: text as a reader meets it: NFKC (fullwidth digits and ％), with every format character (\p{Cf}: zero-width
+ * spaces and joiners, soft hyphens, bidi marks) removed.
+ */
+const norm = (s: string) => s.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\s+/g, " ").trim();
+/**
+ * R5-3: the attributes that are markup, not copy (never shown or spoken as words). Every other attribute is read,
+ * data-* and aria-* included.
+ */
+const MARKUP_ATTRIBUTES = new Set([
+  "class", "style", "href", "src", "srcset", "sizes", "d", "viewbox", "xmlns", "id", "role", "type", "width", "height",
+  "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "decoding", "loading", "target", "rel", "for",
+  "tabindex", "aria-hidden", "aria-controls", "aria-labelledby", "aria-describedby", "aria-expanded", "aria-selected",
+  "aria-current", "aria-busy", "data-nimg", "x", "y", "x1", "x2", "y1", "y2", "cx", "cy", "r", "rx", "ry", "points",
+  "transform", "name", "method", "action", "autocomplete", "inputmode", "dir", "lang", "colspan", "rowspan",
+]);
+/** R5-6: text inside these is not shown (a script, a style, noscript and template content). */
+const UNSHOWN = "script, style, noscript, template";
+/**
+ * Everything the rendered page says, as separate readings (R4-3, R4-5, R5-3, R5-6):
+ *   - its shown text nodes joined as the browser shows them (no separator: "Jo" + "in" is "Join");
+ *   - its shown text nodes joined with spaces (so adjacent elements keep their word boundaries: no "CardJoin");
+ *   - every attribute that is not markup, each on its own.
  */
 function readings(): string[] {
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement?.closest(UNSHOWN) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
   const parts: string[] = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) parts.push(n.textContent ?? "");
-  const attrs = [...document.querySelectorAll("*")].flatMap((el) =>
-    ["alt", "aria-label", "aria-description", "title", "placeholder", "content"].map((a) => el.getAttribute(a)).filter((v): v is string => !!v));
+  const attrs = [...document.body.querySelectorAll("*")].flatMap((el) =>
+    [...el.attributes].filter((a) => !MARKUP_ATTRIBUTES.has(a.name.toLowerCase()) && a.value.trim() !== "").map((a) => a.value));
   return [parts.join(""), parts.join(" "), ...attrs].map(norm);
 }
 /** The text nodes joined with spaces (a reading the controls look for the page's copy in). */
@@ -193,61 +221,82 @@ const TEENS = "ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eig
 const TENS = "twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety";
 /** R4-4: a number in words, one to ninety-nine and "hundred" (with "a few", "a couple of", "half an"). */
 const NW = `(?:(?:${TENS})(?:[- ](?:${UNITS}))?|${TEENS}|${UNITS}|(?:a |one )?hundred|a few|a couple of|half an?)`;
-const NOUNS = "owners|businesses|users|customers|entrepreneurs|companies|islands|clients|members|merchants|shops|stores|people";
+/** R5-2: a number of either kind. */
+const N = `(?:${D}|${NW})`;
+const NOUNS = "owners|businesses|users|customers|entrepreneurs|companies|islands|clients|members|merchants|people|teams|firms|brands|vendors|sellers|salons|restaurants|shops|stores";
 const re = (src: string) => new RegExp(src, "iu");
 
 /**
- * R3 / R4-4: the classes of claim nothing on the page backs. None has a false positive on the page's true copy (pinned
- * by the control below: "6 Core Engines", "Live in 3 steps", "in three steps", "Six engines. One platform.",
- * "real-time" and the rest), so none is scoped.
+ * R3 to R5: the classes of claim nothing on the page backs. None has a false positive on the page's true copy (pinned
+ * by the control below), so none is scoped. Plain "faster" and "more bookings" are not classes (R5-2: they are not a
+ * figure and would catch true copy).
  */
 const CLAIM_CLASSES: Array<[string, RegExp[]]> = [
   ["social proof", [
     re(`${B}(?:join|joined|trusted|used by|loved by|chosen by|rated|reviews?|reviewed|testimonials?|featured in|beloved|growing community|customers love)${E}`),
     re(`${B}(?:${NOUNS})\\s+love${E}|${B}loves?\\s+(?:by\\s+)?(?:\\p{L}+\\s+)?(?:${NOUNS})${E}`),
-    re(`[“"].{8,}[”"]\\s*[—–-]\\s*\\p{L}`),
+    re(`${B}(?:rely on us|use keyflowos|our (?:customers|clients|users) say|as (?:seen|featured) (?:in|on)|partnered with|backed by|recommended by|endorsed by|a favou?rite of|swear by|trustpilot|g2)${E}`),
+    // R5-2: a quote with an attribution: “…” — Name; “…,” says Name; Name, role: “…”
+    re(String.raw`[“"].{8,}[”"]\s*[—–-]\s*\p{L}`),
+    re(String.raw`[“"].{8,}[,.!?][”"]\s*(?:says|said)\s+\p{Lu}`),
+    re(String.raw`\p{Lu}\p{L}+,\s*\p{L}[\p{L} ]{1,40}:\s*[“"].{8,}[”"]`),
   ]],
   ["user counts", [
-    re(`${B}(?:hundreds|thousands|millions)${E}`),
-    re(String.raw`\p{Nd}+\s*\+`),
+    re(`${B}(?:hundreds|thousands|millions|dozens?|a thousand|a million|hundred-plus)${E}`),
+    re(String.raw`\p{Nd}+\s*[km]?\s*\+`),
     re(`${B}(?:\\p{Nd}{3,}|\\p{Nd}{1,3}(?:,\\p{Nd}{3})+|\\p{Nd}+(?:\\.\\p{Nd}+)?\\s*k)\\s+(?:\\p{L}+\\s+){0,2}(?:${NOUNS})${E}`),
     re(`${B}${NW}\\s+(?:\\p{L}+\\s+){0,2}(?:${NOUNS})${E}`),
   ]],
   ["time claims", [
-    re(`${B}${D}\\s*(?:(?:-|–|to)\\s*${D}\\s*)?(?:s|secs?|seconds?|m|mins?|minutes?|h|hrs?|hours?|days?|weeks?|months?|years?|yrs?)${E}`),
+    re(`${B}${D}\\s*(?:(?:-|–|to)\\s*${D}\\s*)?-?\\s*(?:s|secs?|seconds?|m|mins?|minutes?|h|hrs?|hours?|days?|weeks?|months?|years?|yrs?)${E}`),
     re(`${B}${NW}(?:\\s+|-)(?:(?:-|to)\\s*${NW}\\s+)?(?:secs?|seconds?|mins?|minutes?|hrs?|hours?|days?|weeks?|months?|years?)${E}`),
     re(`${B}an?\\s+(?:second|minute|hour|day|week|month|year)${E}`),
-    re(`${B}(?:in no time|within (?:moments|seconds|minutes)|overnight|minutes,?\\s+not\\s+hours)${E}`),
+    re(`${B}(?:in no time|within (?:moments|seconds|minutes|the hour)|overnight|minutes,?\\s+not\\s+hours|in (?:mere )?(?:minutes|seconds|moments)|same-day|by lunchtime|instantly|in an? (?:flash|snap|instant|heartbeat)|a handful of minutes)${E}`),
   ]],
-  ["time saved", [
+  ["time saved and benefits", [
     re(`${B}(?:sav(?:e|es|ing|ed)|free(?:s|d)?\\s+up|wins?\\s+back|won\\s+back|reclaim(?:s|ed|ing)?|cut(?:s|ting)?)\\s+(?:you\\s+|your\\s+)?(?:\\p{L}+\\s+){0,3}(?:hours|minutes|days|weeks|time)${E}`),
+    re(`${B}(?:hours back|get paid faster|fewer no-shows|less time on admin)${E}`),
   ]],
-  ["multipliers", [
+  ["multipliers and growth", [
     re(String.raw`\p{Nd}+(?:\.\p{Nd}+)?\s*[x×](?![\p{L}\p{Nd}])`),
     re(String.raw`(?<![\p{L}\p{Nd}])[x×]\s*\p{Nd}+`),
-    re(`${B}(?:\\p{Nd}+|${NW})\\s+times\\s+(?:more|faster|better|quicker|cheaper|less)${E}`),
-    re(`${B}(?:twice\\s+as|double\\s+your|triple\\s+your)${E}`),
+    re(`${B}${N}(?:\\s+to\\s+${N})?\\s+times\\s+(?:more|faster|better|quicker|cheaper|less)${E}`),
+    re(`${B}(?:twice\\s+(?:as|the)|double\\s+(?:your|the)|triple\\s+your|doubled|tripled|threefold|ten-times|triple-digit|${N}-?fold)${E}`),
   ]],
-  ["ratings", [
-    re(String.raw`\p{Nd}(?:\.\p{Nd})?\s*/\s*5(?!\p{Nd})`),
-    re(`${B}out\\s+of\\s+(?:5|five)${E}`),
+  ["ratings and ratios", [
+    re(String.raw`\p{Nd}(?:\.\p{Nd})?\s*/\s*(?:5|10)(?!\p{Nd})`),
+    re(`${B}(?:out\\s+of\\s+(?:5|five)|\\p{Nd}(?:\\.\\p{Nd})?\\s+of\\s+5|\\p{Nd}(?:\\.\\p{Nd})?\\s+rating)${E}`),
     re(`${B}(?:\\p{Nd}+(?:\\.\\p{Nd})?|${NW}|four-and-a-half|four and a half)[\\s-]+stars?${E}`),
     /★|☆/u,
+    re(`${B}${N}\\s+(?:in|of|out of)\\s+(?:every\\s+)?${N}${E}`),
+    re(`${B}(?:most (?:owners|businesses|users|customers)|half of all|half the|cut\\s+(?:\\p{L}+\\s+){0,3}in half)${E}`),
   ]],
   ["always-on claims", [
-    re(String.raw`(?<!\p{Nd})24\s*[-/]\s*7(?!\p{Nd})`),
-    re(`${B}(?:a)?round[- ]the[- ]clock${E}|${B}twenty[- ]four[- ]seven${E}|${B}never\\s+down${E}`),
+    re(String.raw`(?<!\p{Nd})24\s*[-/x×]\s*7(?!\p{Nd})`),
+    re(`${B}(?:a)?round[- ]the[- ]clock${E}|${B}twenty[- ]four[- ]seven${E}|${B}never\\s+(?:down|goes down|sleeps)${E}`),
+    re(`${B}(?:(?:zero|no)\\s+downtime|always\\s+(?:on|available)|nonstop|non-stop|day and night)${E}`),
   ]],
   ["percentages", [
-    re(String.raw`\p{Nd}+(?:[.,]\p{Nd}+)?\s*%`),
+    re(String.raw`\p{Nd}+(?:[.,]\p{Nd}+)?\s*(?:%|pc|pct)(?![\p{L}])`),
     re(`${B}per\\s?cent${E}`),
-    re(`${B}(?:\\p{Nd}+|${NW})\\s+in\\s+(?:10|ten)${E}`),
+    re(`${B}${N}\\s+in\\s+(?:10|ten)${E}`),
+  ]],
+  ["superlatives and awards", [
+    re(String.raw`(?<![\p{L}\p{Nd}])(?:#\s*1|no\.\s*1)(?!\p{Nd})`),
+    re(`${B}(?:number one|best-in-class|the best|award-winning|industry-leading|market-leading|leading platform|world-class|unmatched|guaranteed)${E}`),
+  ]],
+  ["security and compliance claims", [
+    re(`${B}(?:bank-grade|military-grade|(?:pci|gdpr|hipaa)(?:[- ]dss)?\\s+compliant|soc\\s*2|iso\\s*27001|fully secure|secure payments?)${E}`),
+  ]],
+  ["autopilot and real-time claims", [
+    re(`${B}(?:auto-?pilot|real[- ]?time)${E}`),
   ]],
 ];
-/** The first claim any class finds in any of the texts, as "class: match" (or undefined). */
-function claimIn(texts: string[]): string | undefined {
+/** The first claim one class (or, with no class named, any class) finds in any of the texts, as "class: match". */
+function claimIn(texts: string[], only?: string): string | undefined {
   for (const t of texts) {
     for (const [what, patterns] of CLAIM_CLASSES) {
+      if (only && what !== only) continue;
       for (const p of patterns) {
         const m = t.match(p);
         if (m) return `${what}: "${m[0]}"`;
@@ -257,14 +306,13 @@ function claimIn(texts: string[]): string | undefined {
   return undefined;
 }
 
-
-describe.each(SCHEMES)("P238 R3 / R4 (D-331): no claim of any class anywhere on the page, served over %s", (s) => {
+describe.each(SCHEMES)("P238 R3 to R5 (D-331): no claim of any class anywhere on the page, served over %s", (s) => {
   beforeEach(() => serve(s));
   for (const [what] of CLAIM_CLASSES) {
+    // R5-7: each class's test runs that class's patterns only
     it(`no ${what}, in the text or in any attribute`, () => {
       render(<Home />);
-      const found = claimIn(readings());
-      expect(found?.startsWith(what) ? found : undefined, `the page makes ${what} nothing backs`).toBeUndefined();
+      expect(claimIn(readings(), what), `the page makes ${what} nothing backs`).toBeUndefined();
     });
   }
   it("control: the readings are the page's (the CTA and the stats, and on https the SSL badge)", () => {
@@ -276,84 +324,117 @@ describe.each(SCHEMES)("P238 R3 / R4 (D-331): no claim of any class anywhere on 
   });
 });
 
-describe("P238 R4-1: the hero's typed words", () => {
+/**
+ * R5-1: the hero types each word from empty to full, holds it, deletes it to empty, then types the next, and after the
+ * last word starts the first again. This is every state it shows, in order, for one word.
+ */
+function typingStates(word: string): string[] {
+  const states: string[] = [];
+  for (let i = 1; i <= word.length; i++) states.push(word.slice(0, i));
+  for (let i = word.length - 1; i >= 0; i--) states.push(word.slice(0, i));
+  return states;
+}
+describe("P238 R4-1 / R5-1: the hero's typed words", () => {
   it("every word in the typed list is free of every class", () => {
     expect(HERO_WORDS.length, "the hero has no typed words").toBeGreaterThan(0);
     for (const word of HERO_WORDS) expect(claimIn([norm(word)]), `the typed word "${word}"`).toBeUndefined();
   });
-  it("over one full cycle the h1 shows each word in full, and no h1 it shows makes a claim", () => {
+  it("over a cycle and a half the h1 shows exactly the typed states, word by word, and wraps to the first word", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
       render(<Home />);
       const h1 = screen.getByRole("heading", { level: 1 });
-      const shown = new Set<string>();
-      const cycle = HERO_WORDS.reduce((ms, w) => ms + w.length * 80 + 2200 + w.length * 40 + 400, 0) + 2000;
-      for (let t = 0; t < cycle; t += 40) {
-        act(() => { vi.advanceTimersByTime(40); });
-        shown.add(norm(h1.textContent ?? ""));
+      const typed = () => norm(h1.textContent ?? "").replace(/^Run your business ?with ?/, "");
+      expect(typed(), "the hero starts with a word already typed").toBe("");
+      const { speed, pause } = HERO_TYPING;
+      // the budget is the hook's own timing: typing at speed, the pause, deleting at half speed, then the next word
+      const cycle = HERO_WORDS.reduce((ms, w) => ms + w.length * speed + pause + w.length * (speed / 2) + speed, 0);
+      const seen: string[] = [];
+      for (let t = 0; t <= cycle * 1.5; t += 10) {
+        act(() => { vi.advanceTimersByTime(10); });
+        const now = typed();
+        if (seen.at(-1) !== now) seen.push(now);
       }
-      for (const word of HERO_WORDS) {
-        expect([...shown].some((h) => h.endsWith(`with ${word}`)), `the h1 never showed "${word}" in full`).toBe(true);
-      }
-      expect(claimIn([...shown]), "an h1 the hero showed").toBeUndefined();
+      const expected = [...HERO_WORDS, ...HERO_WORDS].flatMap(typingStates);
+      expect(seen.length, "the hero stopped typing").toBeGreaterThan(expected.length / 2);
+      expect(seen, "the hero showed a state that is not the next one of its words").toEqual(expected.slice(0, seen.length));
+      expect(seen.includes(HERO_WORDS[0]) && seen.lastIndexOf(HERO_WORDS[0]) > seen.indexOf(HERO_WORDS.at(-1)!), "the hero did not wrap to its first word").toBe(true);
+      expect(claimIn(seen.map(norm)), "a state the hero showed").toBeUndefined();
     } finally {
       vi.useRealTimers();
     }
   });
 });
 
-describe("P238 R4-6: the head (the layout's metadata and the web app manifest)", () => {
-  it("no class in the title, description, Apple web-app title, Open Graph or Twitter text, or the manifest's name, short_name or description", async () => {
-    const { metadata } = await import("../layout");
+describe("P238 R4-6 / R5-4: the head (every string of the layout's metadata and of the web app manifest, and the layout's <meta> tags)", () => {
+  const strings = (v: unknown): string[] =>
+    typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v as Record<string, unknown>).flatMap(strings) : [];
+  it("no class in any string of the metadata or the manifest", async () => {
+    const { metadata, viewport } = await import("../layout");
     const { default: manifest } = await import("../manifest");
-    const strings = (v: unknown): string[] =>
-      typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v as Record<string, unknown>).flatMap(strings) : [];
-    const m = metadata as Record<string, unknown>;
-    const head = [
-      ...strings(m.title), ...strings(m.description), ...strings((m.appleWebApp as { title?: string } | undefined)?.title),
-      ...strings(m.openGraph), ...strings(m.twitter),
-    ];
-    const app = manifest();
-    head.push(...[app.name, app.short_name, app.description].filter((x): x is string => !!x));
-    expect(head.length, "no head text was read").toBeGreaterThan(2);
+    const head = [...strings(metadata), ...strings(viewport), ...strings(manifest())];
+    expect(head.length, "no head text was read").toBeGreaterThan(10);
     expect(claimIn(head.map(norm)), "the head makes a claim").toBeUndefined();
+  });
+  it("no class in the layout's own <meta> tags (name and content, read from its source)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const source = readFileSync(join(__dirname, "../layout.tsx"), "utf8");
+    const metas = [...source.matchAll(/<meta\b[^>]*>/g)].flatMap((m) => [...m[0].matchAll(/(?:name|content|property)="([^"]*)"/g)].map((a) => a[1]));
+    expect(metas.length, "no <meta> tag was read").toBeGreaterThan(0);
+    expect(claimIn(metas.map(norm)), "a <meta> tag makes a claim").toBeUndefined();
   });
 });
 
-describe("P238 R4: the classes themselves", () => {
+describe("P238 R4 / R5: the classes themselves", () => {
   it("control: no class matches true copy of the kinds the page has", () => {
     for (const fine of [
       "6 Core Engines", "Live in 3 steps", "in three steps", "Six engines. One platform.", "Admin", "Amin", "Monday",
       "Spend less of your day on operations and more on your customers.", "TTD Local currency", "Sign up", "a 2xl heading",
-      "real-time business intelligence", "Create your account", "Go live on autopilot", "Max", "the 3 steps", "01Create your account",
+      "Create your account", "Max", "the 3 steps", "01Create your account", "Go live", "lead scoring and lead capture",
+      "Products, quotes, invoices, and recurring billing", "/icons/icon-72x72.png", "72x72", "Faster checkout", "more bookings",
     ]) {
       expect(claimIn([norm(fine)]), `"${fine}"`).toBeUndefined();
     }
   });
-  // every example the reviews named, each in the class it belongs to
+  // R5-7: every example the reviews named, each caught by its own class
   for (const [what, claims] of [
-    ["social proof", ["Trusted by Caribbean businesses", "Join 500+ companies", "Trusted.", "Reviewed by owners", "Featured in the Gazette", "Our beloved tool", "Owners love it", "Loves by businesses", "A growing community", "“It changed how I run my shop” — Maria"]],
-    ["user counts", ["Used by hundreds of entrepreneurs", "Chosen by thousands", "1,200 businesses", "500 owners", "10k users", "2.5k customers", "five hundred businesses", "twenty-five companies", "forty shops"]],
-    ["time claims", ["Set up in under five minutes", "a five-minute setup", "ninety seconds", "12 months", "3 years", "15m to go live", "Reply in 5-10 min", "in no time", "within moments", "overnight", "minutes, not hours", "half an hour", "a few minutes", "Done in ٥ minutes", "Done in ５ minutes"]],
-    ["time saved", ["Save hours every week", "free up your time", "win back hours", "reclaim your weekends and time", "saving you hours", "cut admin time"]],
-    ["multipliers", ["Get paid 2x faster", "x2 revenue", "×3 bookings", "3 times faster", "ten times more", "twice as fast", "double your bookings", "triple your revenue"]],
-    ["ratings", ["Rated 4.9/5", "4.8 out of 5", "five out of five", "5 stars", "a 5-star app", "four-and-a-half stars", "★★★★★"]],
-    ["always-on claims", ["works 24/7", "24-7 support", "round-the-clock", "around the clock", "twenty-four seven", "never down"]],
-    ["percentages", ["Cut costs by 30 %", "50 per cent less", "40 percent more", "９０％ automated", "9 in 10 owners", "nine in ten"]],
+    ["social proof", ["Trusted by Caribbean businesses", "Join 500+ companies", "Trusted.", "Reviewed by owners", "Featured in the Gazette", "Our beloved tool", "Owners love it", "Loves by businesses", "A growing community", "“It changed how I run my shop” — Maria", "Teams rely on us", "Thousands use KeyFlowOS", "Our customers say it works", "As seen on TV", "As featured in Forbes", "Partnered with Visa", "Backed by investors", "Recommended by accountants", "Endorsed by the chamber", "A favourite of salons", "Owners swear by it", "Rated on Trustpilot", "Top-rated on G2", "“It changed everything,” says Maria", "Maria, salon owner: “It changed everything”"]],
+    ["user counts", ["Used by hundreds of entrepreneurs", "Chosen by thousands", "1,200 businesses", "500 owners", "10k users", "2.5k customers", "five hundred businesses", "twenty-five companies", "forty shops", "dozens of teams", "a dozen firms", "a thousand brands", "a million vendors", "10k+ sellers", "2m+ salons", "hundred-plus restaurants"]],
+    ["time claims", ["Set up in under five minutes", "a five-minute setup", "a 5-minute setup", "ninety seconds", "12 months", "3 years", "15m to go live", "Reply in 5-10 min", "in no time", "within moments", "overnight", "minutes, not hours", "half an hour", "a few minutes", "Done in ٥ minutes", "Done in ５ minutes", "set up in minutes", "paid in seconds", "within the hour", "same-day payouts", "by lunchtime", "instantly", "in a flash", "in a snap", "in an instant", "in a heartbeat", "in moments", "in mere minutes", "a handful of minutes"]],
+    ["time saved and benefits", ["Save hours every week", "free up your time", "win back hours", "reclaim your weekends and time", "saving you hours", "cut admin time", "get hours back", "get paid faster", "fewer no-shows", "less time on admin"]],
+    ["multipliers and growth", ["Get paid 2x faster", "x2 revenue", "×3 bookings", "3 times faster", "ten times more", "2 to 3 times faster", "twice as fast", "twice the bookings", "double your bookings", "double the revenue", "triple your revenue", "revenue doubled", "bookings tripled", "a threefold rise", "a ten-times return", "triple-digit growth", "a 5-fold increase"]],
+    ["ratings and ratios", ["Rated 4.9/5", "4.8 out of 5", "five out of five", "4.9 of 5", "a 4.9 rating", "9/10", "5 stars", "a 5-star app", "four-and-a-half stars", "★★★★★", "9 out of 10 owners", "three of four shops", "one in five users", "most owners", "half of all salons", "half the time", "cut admin in half"]],
+    ["always-on claims", ["works 24/7", "24-7 support", "24x7", "24×7", "round-the-clock", "around the clock", "twenty-four seven", "never down", "never goes down", "never sleeps", "zero downtime", "no downtime", "always on", "always available", "nonstop", "day and night"]],
+    ["percentages", ["Cut costs by 30 %", "50 per cent less", "40 percent more", "９０％ automated", "9 in 10 owners", "nine in ten", "30pc less", "20 pct more"]],
+    ["superlatives and awards", ["#1 platform", "the No. 1 choice", "number one in the Caribbean", "best-in-class", "the best tool", "award-winning", "industry-leading", "market-leading", "the leading platform", "world-class", "unmatched", "guaranteed results"]],
+    ["security and compliance claims", ["bank-grade security", "military-grade encryption", "PCI compliant", "PCI-DSS compliant", "GDPR compliant", "HIPAA compliant", "SOC 2", "ISO 27001", "fully secure", "Secure Payments"]],
+    ["autopilot and real-time claims", ["Go live on autopilot", "audience segmentation on autopilot", "Your business, on autopilot.", "Business Autopilot", "real-time business intelligence", "all in real-time", "realtime"]],
   ] as const) {
-    it(`${what}: every named example is caught`, () => {
-      for (const c of claims) {
-        const found = claimIn([norm(c)]);
-        expect(found, `"${c}" was not caught`).toBeTruthy();
-      }
+    it(`${what}: every named example is caught by this class`, () => {
+      for (const c of claims) expect(claimIn([norm(c)], what), `"${c}" was not caught as ${what}`).toBeTruthy();
     });
   }
-  it("R4-5: hidden splits are read through: zero-width characters, a soft hyphen, text split across nodes", () => {
+  it("R5-5: format characters are read through: zero-width characters, a soft hyphen, bidi marks, text split across nodes", () => {
     expect(claimIn([norm("Jo​in us")]), "a zero-width space").toBeTruthy();
     expect(claimIn([norm("tru­sted")]), "a soft hyphen").toBeTruthy();
-    const { container } = render(<p><span>Jo</span><span>in 500+ owners</span></p>);
-    void container;
+    expect(claimIn([norm("tru‎sted")]), "a left-to-right mark").toBeTruthy();
+    expect(claimIn([norm("auto⁠pilot")]), "a word joiner").toBeTruthy();
+    render(<p><span>Jo</span><span>in 500+ owners</span></p>);
     expect(readings()[0], "the browser's own join").toMatch(/Join 500\+ owners/);
     expect(claimIn(readings())).toBeTruthy();
+  });
+  it("R5-3 / R5-6: data-* and other attributes are read; script, style, noscript and template text is not", () => {
+    render(
+      <div>
+        <span data-tagline="Trusted by 500 businesses" />
+        <script>{"var x = 'Trusted by 500 businesses'"}</script>
+        <style>{".a::after { content: 'Trusted' }"}</style>
+        <noscript>Trusted by thousands</noscript>
+      </div>,
+    );
+    const all = readings();
+    expect(all.some((r) => r === "Trusted by 500 businesses"), "a data-* attribute was not read").toBe(true);
+    expect(all.slice(0, 2).some((r) => /Trusted/.test(r)), "unshown text was read").toBe(false);
   });
 });
