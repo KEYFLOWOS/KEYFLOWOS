@@ -134,11 +134,13 @@ const gate = { release: () => {} };
 // default (seen: COR MINOR-2, COR MINOR-6), so the file's test timeout is 30 s (here, once: no case sets its own).
 // P265 R3-R5: every wait for something to appear has a 10 s ceiling (a ceiling, not a delay: each ends as soon as it
 // holds).
-// P265 R6: what a switch removes (the old business's rows and figures, a sheet or builder open for it) is checked in
-// every render the page commits after the switch (a React.Profiler records the page's text and whether a dialog is
-// open at each commit), not only in the state once act() has ended: a removal made one render late (in an effect, a
-// microtask, or after an intermediate render) would show the old business in a committed render, and the check fails
-// on it. A tab change's removal (the Recurring builder) is asserted at once after the click.
+// P265 R6 / R8: what a switch removes (the old business's rows and figures, a sheet or builder open for it) is checked
+// in every render the page commits after the switch (a React.Profiler records what the page then shows and says, and
+// whether a dialog is open, at each commit). That covers the switch itself, every read of B landing, and then a
+// 2000 ms window in which each timer-driven render commits, and is recorded, on its own (afterBsReadsLand): a removal
+// made late (in an effect, a microtask, after an intermediate render, or re-shown by a timer within 2 s of B's last
+// read) shows the old business in a recorded render, and the check fails on it. A tab change's removal (the Recurring
+// builder) is asserted at once after the click.
 vi.setConfig({ testTimeout: 30000 });
 function holdReads(fns: Array<ReturnType<typeof vi.fn>>) {
   let release: () => void = () => {};
@@ -161,14 +163,16 @@ function switchTo(id: string) {
 }
 
 /**
- * P265 R6: every render the page commits, as the page then reads: its text, and whether a dialog is open. R7 (WEDGE N1):
- * the text also holds every element's aria-label, title, placeholder and alt, and the value of every input, select and
- * textarea, so A's figures in an attribute or a field count too.
+ * P265 R6: every render the page commits, as the page then reads: its text, and whether a dialog is open. R7 / R8
+ * (WEDGE N1, A4): the text also holds every element's aria-label, aria-description, aria-valuetext,
+ * aria-roledescription, title, placeholder and alt, and the value of every input, select and textarea, so A's figures
+ * in what is shown or spoken count too. data-* attributes are left out: they are neither shown nor spoken.
  */
 const commits: Array<{ text: string; dialog: boolean }> = [];
+const READ_ATTRIBUTES = ["aria-label", "aria-description", "aria-valuetext", "aria-roledescription", "title", "placeholder", "alt"];
 function pageRead(): string {
   const attrs = [...document.body.querySelectorAll("*")].flatMap((el) =>
-    ["aria-label", "title", "placeholder", "alt"].map((a) => el.getAttribute(a)).filter((v): v is string => !!v));
+    READ_ATTRIBUTES.map((a) => el.getAttribute(a)).filter((v): v is string => !!v));
   const values = [...document.body.querySelectorAll("input, select, textarea")].map((el) => (el as HTMLInputElement).value).filter(Boolean);
   return [text(), ...attrs, ...values].join(" | ");
 }
@@ -184,7 +188,11 @@ function switchWatched(id: string) {
 function expectNoCommitShows(gone: RegExp, what: string) {
   expect(commits.length, "no render was committed after the switch").toBeGreaterThan(0);
   const at = commits.findIndex((c) => gone.test(c.text));
-  expect(at, `render ${at + 1} of ${commits.length} after the switch still showed ${what}: "${commits[at]?.text.slice(0, 160)}"`).toBe(-1);
+  // R8 (A5): the message shows the text around what matched, not the start of the page
+  const shown = at < 0 ? "" : commits[at].text;
+  const hit = at < 0 ? -1 : shown.search(gone);
+  const around = hit < 0 ? "" : shown.slice(Math.max(0, hit - 60), hit + 100);
+  expect(at, `render ${at + 1} of ${commits.length} after the switch still showed ${what}: "…${around}…"`).toBe(-1);
 }
 /** No render committed since the switch had a dialog open. */
 function expectNoCommitHasDialog(what: string) {
@@ -194,15 +202,33 @@ function expectNoCommitHasDialog(what: string) {
 }
 const A_SHOWN = /alpha rent|4,321/i;
 afterEach(() => { commits.length = 0; });
+/** R8-2: every read the page makes (the expenses, its blocks, the pickers and the Recurring list). */
+const READS = () => [
+  client.fetchExpenses, client.fetchExpenseCategories, client.fetchExpenseSummary, client.fetchVendorAnalytics,
+  client.fetchExpenseBudgets, client.fetchMarginAnalysis, client.fetchProjects, client.fetchServices,
+  client.fetchContacts, client.fetchRecurringExpenses,
+];
+const readCalls = () => READS().reduce((n, fn) => n + fn.mock.calls.length, 0);
+/** The window after B's last read in which every timer-driven render is recorded on its own (R8-1). */
+const WINDOW_MS = 2000;
 /**
- * P265 R7-1 / R7-4: after B's reads have landed (the page no longer says it is loading), the page is left a while
- * longer, so a render that brings A back late (a figure re-shown, a sheet reopened, after B's answer) is committed, and
- * recorded, before the check that follows. 500 ms is a window, not a wait for a condition: it is past any re-show a
- * timer in the page would make on B's answer.
+ * P265 R8: after the switch, (1) every read made so far has answered, and again until no new read is made (R8-2,
+ * anchored to the reads themselves, not to the page's loading status; capped at 20 rounds, which fails loudly); then
+ * (2) a 2000 ms window, polled every 10 ms by waitFor outside act, so each render a timer brings (a figure re-shown, a
+ * sheet reopened, a flash of 30 ms) commits, and is recorded, on its own (R8-1). Fake timers are not used: the cases
+ * wait with RTL's waitFor on real timers, and timers the page set before fake ones were installed would stay real.
  */
 async function afterBsReadsLand() {
-  await waitFor(() => expect(screen.queryByRole("status", { name: /loading expenses/i })).toBeNull(), { timeout: 10000 });
-  await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
+  for (let round = 0; ; round++) {
+    expect(round, "the page kept making new reads (20 rounds)").toBeLessThan(20);
+    const before = readCalls();
+    await act(async () => {
+      await Promise.allSettled(READS().flatMap((fn) => fn.mock.results.map((r) => r.value)));
+    });
+    if (readCalls() === before) break;
+  }
+  const end = Date.now() + WINDOW_MS;
+  await waitFor(() => { if (Date.now() < end) throw new Error("the window is still open"); }, { interval: 10, timeout: WINDOW_MS + 1500 });
 }
 
 /** A photo as a browser gives it (jsdom's File has no arrayBuffer; the sheet's Drive copy reads the bytes). */
@@ -233,7 +259,7 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     for (const [label, read] of [["summary", client.fetchExpenseSummary], ["budgets", client.fetchExpenseBudgets], ["categories", client.fetchExpenseCategories]] as const) {
       expect(read.mock.calls.at(-1)?.[0], `the ${label} read was not made for B`).toBe("biz_B");
     }
-    // R7-1: and in no render up to B's last read landing, and a while after, was anything of A's shown
+    // R7-1 / R8: and in no render up to B's last read landing, and in the 2 s after it, was anything of A's shown
     await afterBsReadsLand();
     expectNoCommitShows(A_SHOWN, "A's rows or total");
   });
@@ -253,10 +279,10 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     await waitFor(() => expect(text()).toMatch(/alpha rent/i), { timeout: 10000 });
     client.fetchExpenses.mockImplementation(() => new Promise(() => {}));
     switchWatched("biz_B");
-    // P265 R7-3: what hides A at page level is the expenses read going back to loading in the switch handler (adopt),
-    // synchronously, before B's read is made: a loading read replaces the page's whole content (page.tsx:488). That
-    // A's lists are also cleared (clearAll) is pinned by the hook's guard pins (P259, M6e). So no render after the
-    // switch shows A, and the page says it is loading B.
+    // P265 R7-3 / R8-4: what hides A at page level is the expenses read going back to loading in the switch handler
+    // (adopt), synchronously, before B's read is made: a loading read replaces the page's whole content (page.tsx:488).
+    // That A's lists are also cleared (clearAll) is pinned by fu-expenses-data-guard-pins.test.tsx, site 1 (clearAll).
+    // So no render after the switch shows A, and the page says it is loading B.
     expectNoCommitShows(A_SHOWN, "A's rows or total");
     expect(text(), "A's rows were still shown after the switch to B").not.toMatch(/alpha rent/i);
     expect(text(), "A's total was still shown after the switch to B").not.toMatch(/4,321/);
@@ -359,7 +385,7 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     switchWatched("biz_B");
     await waitFor(() => expect(text()).toMatch(/beta oil/i), { timeout: 10000 });
     expectNoCommitShows(/alpha fuel|4,321/i, "A's categories or their totals");
-    // R7-1: and up to B's last read landing, and a while after
+    // R7-1 / R8: and up to B's last read landing, and in the 2 s after it
     await afterBsReadsLand();
     expectNoCommitShows(/alpha fuel|4,321/i, "A's categories or their totals");
   });
