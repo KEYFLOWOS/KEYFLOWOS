@@ -678,8 +678,13 @@ export class AiController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('ai', 'write')
   @Post('businesses/:businessId/ai/suggestions/refresh')
-  async refreshSuggestions(@Param('businessId') businessId: string) {
-    const suggestions = await this.suggestions.generateSuggestions(businessId);
+  async refreshSuggestions(
+    @Param('businessId') businessId: string,
+    @Req() req?: AuthenticatedRequest,
+  ) {
+    const reader = req?.user?.id ?? null;
+    const sight = await readersModuleSight(this.prisma, businessId, reader, undefined, 'aiSuggestions');
+    const suggestions = await this.suggestions.generateSuggestions(businessId, { reader, sight });
     return { suggestions, count: suggestions.length };
   }
 
