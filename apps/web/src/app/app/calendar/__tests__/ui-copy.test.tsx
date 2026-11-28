@@ -15,12 +15,17 @@
  *   UC-04  Settings > KEY counted "1 team members", and its heading and labels used internal names: "L4 AI Settings",
  *          "Manager-tier", "tier-4 authority", the raw member kinds "membership" and "staff", and the raw grant
  *          values "USER" and "tier4_operations" cut down to "operations".
+ *   UC-08  Journey J10: Schedule's Staff screen (Bookings > Setup > Staff, catalog-capacity-tab.tsx) did not say that
+ *          booking staff are people you schedule, not app logins, and did not point to Settings > Team for logins;
+ *          it called them "team members", the name Settings > Team gives app logins.
+ *   UC-09  At phone width the Setup tabs hide their text label, so the Staff tab had no name (J10 at 375px).
  *
  * The client calls are stubbed at @/lib/client (the payload the sheet sends is what is checked) and the toast at
  * sonner. The workspace cache is the real one (lib/workspace), so the business zone comes from where the app keeps it.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import type { ComponentType } from "react";
+import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 
 const client = vi.hoisted(() => ({
   createCalendarEvent: vi.fn(),
@@ -59,6 +64,7 @@ import { toast } from "sonner";
 import { setCachedBusiness, setStoredBusinessId } from "@/lib/workspace";
 import { CreateEventDialog } from "../create-event-dialog";
 import AiSettingsPage from "../../settings/ai/page";
+import CatalogCapacityTab from "../../bookings/components/catalog-capacity-tab";
 
 const BUSINESS = "biz_ui_copy_1";
 /** A business zone that is not the test process's zone, with no daylight saving: UTC+9 all year. */
@@ -288,5 +294,47 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     fireEvent.click(screen.getByRole("button", { name: /authority grants/i }));
     await screen.findByText(/no authority grants/i);
     expect(document.body.textContent ?? "").not.toMatch(/tier-?\s?4/i);
+  });
+});
+
+describe("SWP-UI-COPY: Schedule's Staff screen (Bookings > Setup > Staff, journey J10)", () => {
+  // The live screen is catalog-capacity-tab.tsx's Setup > Staff tab (bookings/page.tsx mounts it);
+  // bookings/components/staff-panel.tsx is imported nowhere (CONTRADICTION #273 7247352223, ruled yes).
+  function staffTab(staff: Array<{ id: string; name: string; email?: string | null }>) {
+    const props = {
+      services: [], staff, bookings: [], staffForm: { name: "", email: "" }, setStaffForm: () => {},
+      onCreateStaff: () => {}, onDeleteStaff: () => {}, calendarConnected: false, calendarEmail: null, loading: false,
+      businessId: BUSINESS, businessHoursSet: false, currency: "TTD", focusServiceId: null,
+      onServiceUpdated: () => {}, onFocusServiceHandled: () => {},
+    };
+    const Tab = CatalogCapacityTab as unknown as ComponentType<typeof props>;
+    render(<Tab {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: /^staff\b/i }));
+    return screen.getByRole("heading", { name: /^staff$/i }).closest("div.space-y-3") as HTMLElement;
+  }
+
+  it("UC-08 RED-BEFORE: it says booking staff are people you schedule, not app logins, and links to Settings > Team", () => {
+    const screenEl = staffTab([{ id: "st1", name: "Shanice", email: null }]);
+    const text = (screenEl.textContent ?? "").replace(/\s+/g, " ");
+    // The journey's own check (e2e/journeys/j-team.spec.ts J10).
+    expect(text, "it says booking staff do not sign in to the app").toMatch(
+      /(not|n't|never)\s.{0,30}(app )?(log ?ins?|sign ?ins?|logins|accounts|users)|(do not|don't|cannot|can't) (sign|log) in/i,
+    );
+    const link = within(screenEl).getByRole("link", { name: /settings\s*>\s*team/i });
+    expect(link.getAttribute("href"), "the link goes to Settings > Team").toBe("/app/settings/team");
+  });
+
+  it("UC-08b RED-BEFORE: with no staff yet, the note and the link are there too, and nothing calls booking staff 'team members'", () => {
+    const screenEl = staffTab([]);
+    expect(within(screenEl).getByRole("link", { name: /settings\s*>\s*team/i }).getAttribute("href")).toBe("/app/settings/team");
+    expect(screenEl.textContent ?? "", "Settings > Team's members are app logins; booking staff are not").not.toMatch(/team members?/i);
+  });
+
+  it("UC-09 RED-BEFORE: each Setup tab is named for screen readers and at phone width, where its text label is hidden", () => {
+    staffTab([]);
+    for (const label of ["Services", "Staff", "Availability", "Hours"]) {
+      const tab = screen.getByRole("button", { name: new RegExp(`^${label}\\b`, "i") });
+      expect(tab.getAttribute("aria-label") ?? "(none)", `${label}: named without its sm:inline text`).toMatch(new RegExp(`^${label}`));
+    }
   });
 });
