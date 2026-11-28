@@ -260,8 +260,9 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     const row = (await screen.findByText("u_ana")).closest("tr")!;
     expect(row.textContent ?? "", "the grantee kind").toMatch(/team member/i);
     expect(row.textContent ?? "", "the raw grantee kind").not.toMatch(/\bUSER\b/);
-    expect(row.textContent ?? "", "the scope, as the form names it").toMatch(/\bOperations\b/);
-    expect(row.textContent ?? "", "the scope's raw value").not.toMatch(/tier4|\boperations\b/);
+    const scopeCell = row.querySelector("td")?.textContent?.trim() ?? "";
+    expect(scopeCell, "the scope, as the form names it").toBe("Operations");
+    expect(row.textContent ?? "", "the scope's raw value").not.toMatch(/tier4|operations/);
   });
 
   it("UC-07 RED-BEFORE: with no grants, the tab does not speak of 'tier-4 authority'", async () => {
