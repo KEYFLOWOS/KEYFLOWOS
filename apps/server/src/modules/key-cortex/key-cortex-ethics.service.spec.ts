@@ -250,7 +250,7 @@ describe('KeyCortexEthicsService', () => {
       const realI8 = new Int8Array([1, 2, 3]);
       expect(hashOf({ b: spoofedU8 })).not.toBe(hashOf({ b: realI8 }));
 
-      // R2-CORR-3: Map/Set preserve insertion order without forward ref: references.
+      // R2-CORR-3: Map and Set preserve insertion order without forward ref: references (non-vacuous exact refId check).
       const shared = { x: 1 };
       const serializedMap = (svc as any).serializeCanonical({
         m: new Map([
@@ -259,7 +259,13 @@ describe('KeyCortexEthicsService', () => {
         ]),
       }) as { text: string; exceeded: boolean };
       expect(serializedMap.exceeded).toBe(false);
-      expect(serializedMap.text.indexOf('obj@')).toBeLessThan(serializedMap.text.indexOf('ref:'));
+      expect(serializedMap.text).toBe('obj@1{"m"=map@2{s:"b"=>obj@3{"x"=n:1},s:"a"=>ref:3}}');
+
+      const serializedSet = (svc as any).serializeCanonical({
+        s: new Set([{ b: 2 }, { a: 1 }]),
+      }) as { text: string; exceeded: boolean };
+      expect(serializedSet.exceeded).toBe(false);
+      expect(serializedSet.text).toBe('obj@1{"s"=set@2{obj@3{"b"=n:2},obj@4{"a"=n:1}}}');
 
       // R2-MINOR-1: extra own enumerable properties on built-ins affect both cache key and privacy scoring.
       const arrWithProp = Object.assign([], { requiresApproval: true });
@@ -269,7 +275,7 @@ describe('KeyCortexEthicsService', () => {
       const errPrivacy = await svc.evaluateAction('export_contacts', { e: errWithEmail }, 'biz_r2');
       expect(errPrivacy.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
 
-      // R2-MINOR-2: cross-realm Error does not collide with {}; null-prototype Date/Map/Set/RegExp neither throw nor collide.
+      // R2-MINOR-2: cross-realm Error does not collide with {}; null-prototype Date/Map/Set/RegExp neither throw nor collide with {} or each other.
       const crossRealmErr = vm.runInNewContext('new Error("cross")');
       expect(hashOf({ e: crossRealmErr })).not.toBe(hashOf({ e: {} }));
 
@@ -278,8 +284,79 @@ describe('KeyCortexEthicsService', () => {
       const nullSet = Object.setPrototypeOf(new Set(['v']), null);
       const nullReA = Object.setPrototypeOf(/a/gi, null);
       const nullReB = Object.setPrototypeOf(/b/m, null);
-      expect(typeof hashOf({ d: nullDate, m: nullMap, s: nullSet })).toBe('string');
+      expect(hashOf({ v: nullDate })).not.toBe(hashOf({ v: {} }));
+      expect(hashOf({ v: nullMap })).not.toBe(hashOf({ v: {} }));
+      expect(hashOf({ v: nullSet })).not.toBe(hashOf({ v: {} }));
       expect(hashOf({ r: nullReA })).not.toBe(hashOf({ r: nullReB }));
+
+      // R3-MAJOR-1: throwing getter on Array index fails closed (returns null hash & -0.8 privacy) instead of crashing.
+      const throwingArr: unknown[] = [];
+      Object.defineProperty(throwingArr, 0, {
+        enumerable: true,
+        get() {
+          throw new Error('array index trap');
+        },
+      });
+      expect(hashOf({ a: throwingArr })).toBeNull();
+      const arrTrapRes = await svc.evaluateAction('export_contacts', { a: throwingArr }, 'biz_r2');
+      expect(arrTrapRes.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+
+      // R3-MAJOR-2: spoofed or throwing .detached property on live ArrayBuffer cannot cause collisions, bypass maxBytes, or crash.
+      const liveAb1 = new Uint8Array([1, 2, 3, 4]).buffer;
+      const liveAb2 = new Uint8Array([5, 6, 7, 8]).buffer;
+      Object.defineProperty(liveAb1, 'detached', { value: true });
+      Object.defineProperty(liveAb2, 'detached', { value: true });
+      expect(hashOf({ ab: liveAb1 })).not.toBe(hashOf({ ab: liveAb2 }));
+      const throwingDetachedAb = new ArrayBuffer(4);
+      Object.defineProperty(throwingDetachedAb, 'detached', {
+        get() {
+          throw new Error('detached trap');
+        },
+      });
+      expect(typeof hashOf({ ab: throwingDetachedAb })).toBe('string');
+      const nullProtoDetachedAb = new ArrayBuffer(4);
+      nullProtoDetachedAb.transfer();
+      Object.setPrototypeOf(nullProtoDetachedAb, null);
+      expect(typeof hashOf({ ab: nullProtoDetachedAb })).toBe('string');
+
+      // R3-MAJOR-3: huge boxed String, primitive string, and huge BigInt fail fast within bounds.
+      expect(hashOf({ bs: new String('a'.repeat(500_000)) })).toBeNull();
+      expect(hashOf({ s: 'x'.repeat(100_000) })).toBeNull();
+      expect(hashOf({ bi: 10n ** 100_000n })).toBeNull();
+
+      // R3-MINOR-4/5/6/7: function traps & extra props, revoked Proxy, boxed Symbol, Error.cause / AggregateError / non-string message.
+      const fnWithEmail = Object.assign(() => {}, { email: 'fn-leak@example.test' });
+      expect(hashOf({ f: fnWithEmail })).not.toBe(hashOf({ f: () => {} }));
+      const fnPrivacy = await svc.evaluateAction('export_contacts', { f: fnWithEmail }, 'biz_r2');
+      expect(fnPrivacy.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+
+      const fnThrowingName = () => {};
+      Object.defineProperty(fnThrowingName, 'name', {
+        get() {
+          throw new Error('fn name trap');
+        },
+      });
+      expect(hashOf({ f: fnThrowingName })).toBeNull();
+
+      const revocable = Proxy.revocable({}, {});
+      revocable.revoke();
+      expect(hashOf({ p: revocable.proxy })).toBeNull();
+
+      expect(hashOf({ sym: Object(Symbol('email')) })).not.toBe(hashOf({ sym: {} }));
+      expect(hashOf({ sym: Object(Symbol('a')) })).not.toBe(hashOf({ sym: Object(Symbol('b')) }));
+
+      const errWithCause = new Error('ok', { cause: { email: 'cause@example.test' } });
+      expect(hashOf({ e: errWithCause })).not.toBe(hashOf({ e: new Error('ok') }));
+      const causePrivacy = await svc.evaluateAction('export_contacts', { e: errWithCause }, 'biz_r2');
+      expect(causePrivacy.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+
+      const aggErr = new AggregateError([new Error('inner email')], 'agg');
+      expect(hashOf({ e: aggErr })).not.toBe(hashOf({ e: new AggregateError([], 'agg') }));
+
+      const mutatedMsgErr = new Error('clean');
+      (mutatedMsgErr as unknown as { message: unknown }).message = { email: 'mutated@example.test' };
+      const mutatedPrivacy = await svc.evaluateAction('export_contacts', { e: mutatedMsgErr }, 'biz_r2');
+      expect(mutatedPrivacy.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
     });
 
     it('distinguishes actions — a destructive action is not scored like a benign one', async () => {
