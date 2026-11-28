@@ -132,9 +132,10 @@ afterEach(() => cleanup());
 const gate = { release: () => {} };
 // P265 R2: the whole page mounts in most of these cases; under a loaded parallel run a case can outlast the 5 s
 // default (seen: COR MINOR-2, COR MINOR-6). The test timeout is longer, as in expenses-tabs-mounted; what each case
-// asserts is unchanged. P265 R3/R4: every wait for something to appear, and every wait for something to go away, has
-// a 10 s ceiling (a ceiling, not a delay: each ends as soon as it holds). Checks that something never appears, or is
-// already gone in the render that should remove it (the sheet that closes on a switch), stay immediate.
+// asserts is unchanged. P265 R3-R5: every wait for something to appear has a 10 s ceiling (a ceiling, not a delay:
+// each ends as soon as it holds). What a switch or a tab change removes (the old business's rows and figures, the
+// sheet open for it, the Recurring builder) is asserted immediately, in the render that should remove it: a wait
+// there would pass a removal that came late, which for a business switch is a tenancy check.
 vi.setConfig({ testTimeout: 30000 });
 function holdReads(fns: Array<ReturnType<typeof vi.fn>>) {
   let release: () => void = () => {};
@@ -182,9 +183,10 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     await waitFor(() => expect(text()).toMatch(/alpha rent/i), { timeout: 10000 });
     client.fetchExpenses.mockImplementation(() => new Promise(() => {}));
     switchTo("biz_B");
-    // a wait for A's rows to go (they leave once B's read starts), not a check that they were never there
-    await waitFor(() => expect(text()).not.toMatch(/alpha rent/i), { timeout: 10000 });
-    expect(text()).not.toMatch(/4,321/);
+    // P265 R5-1: already gone in the render that shows B: the switch clears A's rows and figures (clearAll) in its
+    // own handler, before B's read is made, so this is asserted at once (switchTo flushes inside act).
+    expect(text(), "A's rows were still shown after the switch to B").not.toMatch(/alpha rent/i);
+    expect(text(), "A's total was still shown after the switch to B").not.toMatch(/4,321/);
   });
 
   it("a late reply for the old business is dropped", async () => {
@@ -374,8 +376,8 @@ async function recurringOpensOnce() {
   fireEvent.click(await screen.findByRole("button", { name: /new recurring expense/i }, { timeout: 10000 }));
   expect(await screen.findByRole("dialog", {}, { timeout: 10000 })).toBeTruthy();
   fireEvent.click(screen.getByRole("tab", { name: "Expenses" }));
-  // a wait for the builder to go once the tab is left (its exit animation may run first)
-  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), { timeout: 10000 });
+  // P265 R5-2: gone at once when the tab is left (asserted immediately, not waited for)
+  expect(screen.queryByRole("dialog"), "the Recurring builder outlived leaving its tab").toBeNull();
   fireEvent.click(screen.getByRole("tab", { name: "Recurring" }));
   await screen.findByText(/no recurring expenses/i, {}, { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 20));
