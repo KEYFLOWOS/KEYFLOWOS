@@ -1,0 +1,185 @@
+import { test, expect, API_URL, RUN, anonymousContext, settle, type Tenant } from "./journeys/journey-helpers";
+import { offeredPaymentMethods } from "./journeys/journey-text";
+import type { APIRequestContext, Locator, Page } from "@playwright/test";
+
+/**
+ * W11-STOREFRONT-PAYPAL-LIST, the browser half (sweep BUG-037; F-21 web half; owner rulings D-106, D-138). The jsdom
+ * half is src/app/book/[slug]/components/__tests__/checkout-flow-paypal-currency.test.tsx (CFP-03, CFP-05).
+ *
+ * The sweep's step: a customer of a TTD business with no PayPal (and no WiPay) of its own checks out on the public
+ * page /book/<slug>, and the Payment step lists PayPal. The checkout listed PayPal until the server's gateway list
+ * (GET /site/storefront/public/:slug/gateways?currency=) answered, and whenever that read failed.
+ *
+ * Live only (E2E_LIVE=1; README in e2e/journeys), at 1440x900 and 375x812. The real API answers every call; the
+ * customer's browser only holds the gateway read back (then lets it through to the API unchanged), so the step is
+ * read both while the answer is pending and after it has arrived. In both, the Payment step offers cash only.
+ */
+
+const auth = (t: Tenant) => ({ Authorization: `Bearer ${t.token}` });
+const stamp = () => `${Date.now().toString(36).slice(-5)}${Math.floor(Math.random() * 1e3)}`;
+
+async function api<T = Record<string, unknown>>(
+  request: APIRequestContext,
+  owner: Tenant,
+  method: "GET" | "POST" | "PATCH",
+  path: string,
+  data?: unknown,
+): Promise<T> {
+  const res = await request.fetch(`${API_URL}${path}`, { method, headers: auth(owner), data });
+  const text = await res.text();
+  expect(res.status(), `${method} ${path}: ${text.slice(0, 400)}`).toBe(method === "POST" ? 201 : 200);
+  return (text ? JSON.parse(text) : null) as T;
+}
+
+/**
+ * The store checkout is offered only to a business that already sells (WEDGE-HIDE-STORE, D-304; journey G's
+ * seedPastSale): one cash counter sale, as + New > Quick sale makes it.
+ */
+async function seedPastSale(request: APIRequestContext, owner: Tenant): Promise<void> {
+  const product = await api<{ id: string }>(request, owner, "POST", `/commerce/businesses/${owner.businessId}/products`, {
+    name: `Earlier sale ${stamp()}`,
+    price: 10,
+    currency: owner.currency,
+    category: "PRODUCT",
+  });
+  await api(request, owner, "POST", `/marketplace/businesses/${owner.businessId}/quick-sales`, {
+    items: [{ productId: product.id, quantity: 1 }],
+    paymentMethod: "cash",
+  });
+}
+
+/** The owner puts a product on the store from Your page's catalog ("Add to store"). */
+async function addToStore(page: Page, name: string): Promise<void> {
+  await page.goto("/app/store?tab=catalog");
+  await settle(page, 1_000);
+  const row = page.locator("tr, li, [role=row], [role=listitem], [role=option], article").filter({ hasText: name }).last();
+  await expect(row, `Your page lists '${name}'`).toBeVisible();
+  const done = page.waitForResponse((r) => ["POST", "PATCH", "PUT"].includes(r.request().method()) && r.status() < 400 && r.url().startsWith(API_URL));
+  await row.getByRole("button", { name: /add to store/i }).click();
+  await done;
+  await expect(row.getByRole("button", { name: /remove from store/i }), `'${name}' is on the store`).toBeVisible();
+}
+
+/** The open cart (the "Shopping cart" dialog), opening it when it is closed. */
+async function openCart(page: Page): Promise<Locator> {
+  const cart = page.getByRole("dialog", { name: /shopping cart|^(your )?cart$/i });
+  if (!(await cart.isVisible().catch(() => false))) {
+    const door = page.getByRole("button", { name: /open cart|^cart\b|view cart/i }).filter({ visible: true }).first();
+    for (const close of [() => page.keyboard.press("Escape"), () => page.mouse.click(5, 5)]) {
+      if (await door.click({ trial: true, timeout: 3_000 }).then(() => true).catch(() => false)) break;
+      await close();
+      await page.waitForTimeout(500);
+    }
+    await door.click();
+  }
+  await expect(cart, "the cart opens").toBeVisible();
+  return cart;
+}
+
+/** The product's card on the store: its Add (or its detail's Add to Cart). */
+async function putInCart(page: Page, name: string): Promise<void> {
+  await expect(page.getByText(name, { exact: true }).first(), `the store lists '${name}'`).toBeVisible();
+  const card = page.locator("div, article, li").filter({ has: page.getByText(name, { exact: true }) }).filter({ has: page.getByRole("button") }).last();
+  const add = card.getByRole("button", { name: /^add( to cart)?$/i });
+  if (await add.count()) await add.first().click();
+  else {
+    await page.getByText(name, { exact: true }).first().click();
+    await page.getByRole("button", { name: /^add to cart$/i }).filter({ visible: true }).first().click();
+  }
+  await page.waitForTimeout(500);
+  const detail = page.getByRole("dialog").filter({ visible: true }).filter({ hasNot: page.getByRole("button", { name: /proceed to checkout/i }) });
+  if (await detail.count()) {
+    const close = detail.first().getByRole("button", { name: /^close$/i }).filter({ visible: true });
+    if (await close.count()) await close.first().click().catch(() => {});
+    else await page.keyboard.press("Escape");
+    await expect(detail, "the item's detail closes").toHaveCount(0, { timeout: 5_000 }).catch(() => {});
+  }
+}
+
+/** Proceed to Checkout, the customer's details, Continue (and the delivery address when asked), to the Payment step. */
+async function toPaymentStep(page: Page): Promise<void> {
+  const cart = await openCart(page);
+  await cart.getByRole("button", { name: /proceed to checkout|checkout/i }).first().click();
+  const input = (placeholder: string) => page.getByPlaceholder(placeholder, { exact: true }).filter({ visible: true }).first();
+  await input("John").fill("Keisha");
+  await input("Doe").fill(`Buyer${stamp()}`);
+  await input("john@example.com").fill(`keisha.${stamp()}@v99h.test.local`);
+  const phone = page.getByPlaceholder(/555|868/).filter({ visible: true });
+  if (await phone.count()) await phone.first().fill("+18687004321");
+  await page.getByRole("button", { name: /^continue$/i }).filter({ visible: true }).first().click();
+  const street = page.getByPlaceholder("123 Main Street").filter({ visible: true });
+  await street.first().waitFor({ state: "visible", timeout: 3_000 }).catch(() => {});
+  if (await street.count()) {
+    await street.first().fill("5 Southern Main Road");
+    const city = page.getByPlaceholder("Port of Spain").filter({ visible: true });
+    if (await city.count()) await city.first().fill("Chaguanas");
+    await page.getByRole("button", { name: /^continue$/i }).filter({ visible: true }).first().click();
+  }
+  await expect(page.getByRole("button", { name: /place order/i }).first(), "the Payment step").toBeVisible();
+}
+
+/** The methods the Payment step offers (its choices: buttons, radios, options, labels). */
+async function paymentChoices(page: Page): Promise<string[]> {
+  const choices = await page.locator("button, [role=radio], [role=option], label").filter({ visible: true }).allInnerTexts();
+  return offeredPaymentMethods(choices.join("\n"));
+}
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+  test.describe(`BUG-037: the public page's Payment step offers only what the business can take (${viewport.width}x${viewport.height})`, () => {
+    test.use({
+      tenantOptions: { sells: "products", currency: "TTD" },
+      ...(viewport.width < 600 ? { viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport }),
+    });
+
+    test("a TTD business with no PayPal and no WiPay: Cash only, while the gateway answer is pending and after it arrives", async ({ page, request, owner, browser }) => {
+      test.setTimeout(4 * 60_000);
+      const name = `Doubles box ${stamp()}`;
+      const slug = `${RUN.replace(/_/g, "-")}-pay${viewport.width}-${stamp()}`.toLowerCase().replace(/[^a-z0-9-]/g, "-");
+
+      await test.step("the business already sells, has a store, and puts one product on it", async () => {
+        await seedPastSale(request, owner);
+        await api(request, owner, "PATCH", `/identity/businesses/${owner.businessId}`, { slug, storeEnabled: true });
+        await api(request, owner, "POST", `/commerce/businesses/${owner.businessId}/products`, { name, price: 25, currency: "TTD", category: "PRODUCT" });
+        await addToStore(page, name);
+      });
+
+      await test.step("the server's gateway list for a TTD cart carries neither PayPal nor WiPay", async () => {
+        const res = await request.get(`${API_URL}/site/storefront/public/${slug}/gateways?currency=TTD`);
+        expect(res.status(), await res.text()).toBe(200);
+        const ids = ((await res.json()) as Array<{ id: string }>).map((g) => g.id);
+        expect(ids, "the business has no PayPal or WiPay of its own (D-138)").not.toContain("paypal");
+        expect(ids).not.toContain("wipay");
+      });
+
+      const customer = await anonymousContext(browser, { who: "customer" });
+      const shop = await customer.newPage();
+      // The customer's gateway read is held back until released, then sent to the API unchanged.
+      let release: () => void = () => undefined;
+      const held = new Promise<void>((resolve) => { release = resolve; });
+      let asked = 0;
+      await shop.route(`${API_URL}/site/storefront/public/${slug}/gateways*`, async (route) => {
+        asked += 1;
+        await held;
+        await route.continue();
+      });
+
+      await test.step("while the gateway answer is pending, the Payment step offers cash only", async () => {
+        await shop.goto(`/book/${slug}`);
+        await settle(shop, 1_000);
+        await putInCart(shop, name);
+        await toPaymentStep(shop);
+        await expect.poll(() => asked, { message: "the checkout asks the server's gateway list" }).toBeGreaterThan(0);
+        // At df9b2b47: ["cash", "paypal"], with PayPal the default.
+        expect(await paymentChoices(shop)).toEqual(["cash"]);
+      });
+
+      await test.step("once the answer arrives, the Payment step still offers cash only", async () => {
+        const answered = shop.waitForResponse((r) => r.url().startsWith(`${API_URL}/site/storefront/public/${slug}/gateways`));
+        release();
+        expect((await answered).status()).toBe(200);
+        await settle(shop, 500);
+        expect(await paymentChoices(shop)).toEqual(["cash"]);
+      });
+    });
+  });
+}
