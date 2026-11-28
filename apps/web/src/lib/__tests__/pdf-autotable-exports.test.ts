@@ -53,13 +53,13 @@ vi.mock("jspdf", async (importOriginal) => {
 type Drawn = {
   head: string[];
   body: string[][];
-  headFill: unknown;
+  headStyles: unknown;
   startPage: number;
   startY: number;
   endPage: number;
   finalY: number;
 };
-const tables = vi.hoisted(() => [] as Array<{ head: string[]; body: string[][]; headFill: unknown; startPage: number; startY: number; endPage: number; finalY: number }>);
+const tables = vi.hoisted(() => [] as Array<{ head: string[]; body: string[][]; headStyles: unknown; startPage: number; startY: number; endPage: number; finalY: number }>);
 vi.mock("jspdf-autotable", async (importOriginal) => {
   const actual = await importOriginal<typeof import("jspdf-autotable")>();
   type Doc = Parameters<typeof actual.autoTable>[0] & { lastAutoTable?: { finalY: number }; getCurrentPageInfo(): { pageNumber: number } };
@@ -70,7 +70,7 @@ vi.mock("jspdf-autotable", async (importOriginal) => {
     tables.push({
       head: ((options.head?.[0] ?? []) as unknown[]).map(String),
       body: ((options.body ?? []) as unknown[][]).map((row) => row.map(String)),
-      headFill: (options.headStyles as { fillColor?: unknown } | undefined)?.fillColor,
+      headStyles: options.headStyles,
       startPage,
       startY: Number(options.startY),
       endPage: d.getCurrentPageInfo().pageNumber,
@@ -82,7 +82,7 @@ vi.mock("jspdf-autotable", async (importOriginal) => {
 });
 const NOW = new Date("2026-11-28T12:00:00.000Z");
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(NOW); });
-afterEach(() => { vi.useRealTimers(); saved.length = 0; tables.length = 0; written.length = 0; });
+afterEach(() => { vi.useRealTimers(); saved.length = 0; tables.length = 0; written.length = 0; cursor.at = 0; });
 
 /** The one PDF saved, and that it was the only one. */
 const onlyPdf = () => {
@@ -97,19 +97,53 @@ const tj = (s: string) => `(${winAnsi(s).replace(/[\\()]/g, (c) => `\\${c}`)}) T
 const streamTexts = (text: string) =>
   [...text.matchAll(/\(((?:\\.|[^\\)])*)\) Tj/g)].map((m) => m[1].replace(/\\(.)/g, "$1"));
 /**
- * R2-1: the table as given (head and every row, exact), and the same cells rendered in that order in the stream: the
- * head, then each row left to right, one after another (an empty cell writes an empty string).
+ * R3-7: each string the stream writes with where it is placed: jsPDF writes "x y Td" (PDF points, y up the page) on
+ * the line before each "(...) Tj".
  */
-function expectTable(i: number, text: string, head: string[], body: string[][], fill: number[], what: string) {
+const streamCells = (text: string) => {
+  const lines = text.split("\n");
+  const out: Array<{ s: string; x: number; y: number }> = [];
+  lines.forEach((line, i) => {
+    const m = line.match(/^\(((?:\\.|[^\\)])*)\) Tj$/);
+    if (!m) return;
+    const td = lines[i - 1]?.match(/^(-?[\d.]+) (-?[\d.]+) Td$/);
+    out.push({ s: m[1].replace(/\\(.)/g, "$1"), x: td ? Number(td[1]) : Number.NaN, y: td ? Number(td[2]) : Number.NaN });
+  });
+  return out;
+};
+/** R3-8: where in the stream the last table's run ended (each table's run is looked for after it). */
+const cursor = { at: 0 };
+/**
+ * R2-1: the table as given (head and every row, exact), with its head styles (R3-4: fill, text colour and weight), and
+ * the same cells rendered in that order in the stream: the head, then each row left to right, one after another (an
+ * empty cell writes an empty string). R3-8: the run is looked for after the previous table's run, so two tables never
+ * share one match. R3-7: with `grid`, the cells' placement is read too (the stream's Td): each column at one x, the
+ * columns left to right, each row at one y, and each row below the one before (the table is on one page).
+ */
+function expectTable(i: number, text: string, head: string[], body: string[][], headStyles: Record<string, unknown>, what: string, grid = false) {
   const t = tables[i];
   expect(t, `${what}: no table ${i}`).toBeTruthy();
   expect(t.head, `${what}: the head`).toEqual(head);
   expect(t.body, `${what}: the rows`).toEqual(body);
-  expect(t.headFill, `${what}: the head fill`).toEqual(fill);
+  expect(t.headStyles, `${what}: the head styles`).toEqual(headStyles);
   const cells = [...head, ...body.flat()].map(winAnsi);
-  const stream = streamTexts(text);
-  const at = stream.findIndex((_, k) => cells.every((c, j) => stream[k + j] === c));
-  expect(at, `${what}: the stream does not write the head and the rows in order (${cells.slice(0, 6).join(" | ")} …)`).toBeGreaterThanOrEqual(0);
+  const stream = streamCells(text);
+  let at = -1;
+  for (let k = cursor.at; k + cells.length <= stream.length; k++) {
+    if (cells.every((c, j) => stream[k + j].s === c)) { at = k; break; }
+  }
+  expect(at, `${what}: after the previous table, the stream does not write the head and the rows in order (${cells.slice(0, 6).join(" | ")} …)`).toBeGreaterThanOrEqual(0);
+  cursor.at = at + cells.length;
+  if (!grid) return;
+  const rows = [head, ...body].map((row, r) => row.map((_, c) => stream[at + r * head.length + c]));
+  for (const [r, row] of rows.entries()) {
+    for (const cell of row) expect(cell.y, `${what}: row ${r}'s cells are not on one line`).toBeCloseTo(row[0].y, 3);
+    for (let c = 1; c < row.length; c++) expect(row[c].x, `${what}: column ${c} is not right of column ${c - 1}`).toBeGreaterThan(row[c - 1].x);
+    if (r > 0) {
+      expect(row[0].y, `${what}: row ${r} is not below row ${r - 1}`).toBeLessThan(rows[r - 1][0].y);
+      for (const [c, cell] of row.entries()) expect(cell.x, `${what}: row ${r}'s column ${c} is not under the head's`).toBeCloseTo(rows[0][c].x, 3);
+    }
+  }
 }
 /** Every table starts below the one before it (a later page, or the same page lower than its end). */
 const expectInOrder = (count: number) => {
@@ -137,9 +171,9 @@ function expectHeadingOver(heading: string, i: number) {
 /** The pages the document has. */
 const pageCount = (text: string) => (text.match(/\/Type \/Page\b(?!s)/g) ?? []).length;
 
-const ORANGE = [249, 115, 22];
-const AMBER = [255, 165, 0];
-const GREEN = [16, 185, 129];
+const ORANGE = { fillColor: [249, 115, 22], textColor: 255, fontStyle: "bold" };
+const AMBER = { fillColor: [255, 165, 0], textColor: [0, 0, 0], fontStyle: "bold" };
+const GREEN = { fillColor: [16, 185, 129], textColor: 255, fontStyle: "bold" };
 
 describe("P306: the named autoTable, as the exports now use it", () => {
   it("autoTable(doc, options) writes the table's cells and records where it ended", async () => {
@@ -170,7 +204,7 @@ describe("P306 R2: contacts' exportToPDF", () => {
     expectTable(0, text, CONTACT_HEAD, [
       ["Ada1 Customer", "ada1@example.test", "+18685550001", "CLIENT", "Co1", "Arima", "Referral", "vip"],
       ["Bo Lead", "bo@example.test", "+18685550102", "LEAD", "Bo Co", "Sando", "Walk-in", "new, cold"],
-    ], ORANGE, "contacts");
+    ], ORANGE, "contacts", true);
     expectInOrder(1);
   });
   it("a contact with no phone, company, city or source: those cells are the placeholder", async () => {
@@ -213,8 +247,8 @@ describe("P306 R2: exportInsightsReport(pdf)", () => {
     const { name, text } = onlyPdf();
     expect(name).toBe("insights_report_2026-11-28.pdf");
     expect(text).toContain(tj("CRM Insights Report"));
-    expectTable(0, text, ["Metric", "Value"], SUMMARY, ORANGE, "the summary");
-    expectTable(1, text, ["#", "Client", "Revenue"], [["1", "Zed1 Revenue", "TTD 5,000"]], GREEN, "the top revenue clients");
+    expectTable(0, text, ["Metric", "Value"], SUMMARY, ORANGE, "the summary", true);
+    expectTable(1, text, ["#", "Client", "Revenue"], [["1", "Zed1 Revenue", "TTD 5,000"]], GREEN, "the top revenue clients", true);
     expectInOrder(2);
     expectHeadingOver("Top Revenue Clients", 1);
   });
@@ -255,7 +289,7 @@ describe("P306 R2: exportReportPDF", () => {
     await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "", metrics: reportMetrics(1) } as never);
     const { name, text } = onlyPdf();
     expect(name).toBe("Shop_P306_Executive_Summary_2026-11-28.pdf");
-    expectTable(0, text, ["Metric", "Value"], METRICS, AMBER, "the key metrics");
+    expectTable(0, text, ["Metric", "Value"], METRICS, AMBER, "the key metrics", true);
     expectTable(1, text, ["Category", "Amount", "Count"], [["Fuel P306", "TTD 900.00", "6"], ["Rent P306", "TTD 2,100.00", "3"]], AMBER, "the expense categories");
     expectTable(2, text, ["Client", "Revenue"], [["Client P306 1", "TTD 7,000.00"]], AMBER, "the top clients");
     expectInOrder(3);
@@ -263,17 +297,55 @@ describe("P306 R2: exportReportPDF", () => {
     expectHeadingOver("Expense Breakdown by Category", 1);
     expectHeadingOver("Top Revenue Clients", 2);
   });
-  it("R2-5: a heading that would start below y 240 starts the next page (at its top margin) with its table", async () => {
+  // R3-1: the break before the top clients (export-pdf: `if (y > 240)`), on each side of 240. The fixed row height puts
+  // 4 categories at a next y of 232.1 and 5 at 241.8. These are the nearest fixtures the layout allows on each side of
+  // 240: rows are 9.65 apart, and a category name long enough to wrap moves the next y from 232.1 to 246.7 at once
+  // (the table's columns are laid out again). Each fixture's y is checked first.
+  it("R3-1: a next y just above 240 (5 categories): the clients heading starts page 2, at its top margin", async () => {
     const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
-    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "", metrics: reportMetrics(1, 7) } as never);
+    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "", metrics: reportMetrics(1, 5) } as never);
     onlyPdf();
-    const categories = tables[1];
-    const yAfter = categories.finalY + 10;
-    expect(categories.endPage === 1 && yAfter > 240 && yAfter <= 270, `the setup no longer ends the categories on page 1 with the next y in (240, 270] (it is ${yAfter})`).toBe(true);
+    const yAfter = tables[1].finalY + 10;
+    expect(tables[1].endPage === 1 && yAfter > 240 && yAfter < 243, `the fixture's next y is not just above 240 (${yAfter})`).toBe(true);
     const heading = written.find((w) => w.text === "Top Revenue Clients")!;
-    expect(heading.page, "the heading was left at the foot of page 1").toBe(2);
-    expect(heading.y, "the heading does not start page 2 at its top margin").toBe(15);
+    expect([heading.page, heading.y], "the heading was not moved to the top of page 2").toEqual([2, 15]);
     expectHeadingOver("Top Revenue Clients", 2);
+  });
+  it("R3-1: a next y below 240 (4 categories): the clients heading stays on page 1, below the categories", async () => {
+    const m = reportMetrics(1, 4);
+    const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
+    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "", metrics: m } as never);
+    onlyPdf();
+    const yAfter = tables[1].finalY + 10;
+    expect(tables[1].endPage === 1 && yAfter > 230 && yAfter <= 240, `the fixture's next y is not the nearest below 240 (${yAfter})`).toBe(true);
+    const heading = written.find((w) => w.text === "Top Revenue Clients")!;
+    expect(heading.page, "the heading moved to a new page though it starts above y 240").toBe(1);
+    expect(heading.y).toBeCloseTo(yAfter, 5);
+    expectHeadingOver("Top Revenue Clients", 2);
+  });
+  // R3-3: the break before the AI analysis (`if (y > 200)`), on each side of 200. With the fixed row height, the
+  // nearest pair the layout allows is the metrics table alone (next y 166.9) and one client after it (next y 203.2).
+  it("R3-3: a next y above 200 (one client): the AI analysis starts page 2, at its top margin", async () => {
+    const metrics = { ...reportMetrics(1), expenses: { ...reportMetrics(1).expenses, byCategory: [] } };
+    const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
+    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "Revenue grew.", metrics } as never);
+    onlyPdf();
+    const yAfter = tables[1].finalY + 10;
+    expect(tables[1].endPage === 1 && yAfter > 200 && yAfter < 205, `the fixture's next y is not just above 200 (${yAfter})`).toBe(true);
+    const heading = written.find((w) => w.text === "AI-Powered Analysis")!;
+    expect([heading.page, heading.y], "the AI analysis was not moved to the top of page 2").toEqual([2, 15]);
+  });
+  it("R3-3: a next y below 200 (the metrics table alone): the AI analysis stays on page 1, below it", async () => {
+    const metrics = { ...reportMetrics(0), expenses: { ...reportMetrics(0).expenses, byCategory: [] } };
+    const { exportReportPDF } = await import("@/app/app/reports/components/export-pdf");
+    await exportReportPDF({ type: "executive", generatedAt: "2026-11-28T12:00:00.000Z", aiNarrative: "Revenue grew.", metrics } as never);
+    onlyPdf();
+    expectInOrder(1);
+    const yAfter = tables[0].finalY + 10;
+    expect(yAfter < 200, `the fixture's next y is not below 200 (${yAfter})`).toBe(true);
+    const heading = written.find((w) => w.text === "AI-Powered Analysis")!;
+    expect(heading.page, "the AI analysis moved to a new page though it starts above y 200").toBe(1);
+    expect(heading.y).toBeCloseTo(yAfter, 5);
   });
   it("the AI analysis starts below the last table (its y follows that table's end)", async () => {
     // No expense categories and one client: the top clients table ends on page 1 above y 200, where the analysis would
@@ -346,7 +418,7 @@ describe("P306 R2: exportRevenuePresetPDF, every preset", () => {
     const { name, text } = onlyPdf();
     expect(name).toBe(`Revenue_${preset}_2026-11-28.pdf`);
     expect(text).toContain(tj(title));
-    expectTable(0, text, head, body, AMBER, preset);
+    expectTable(0, text, head, body, AMBER, preset, true);
     expectInOrder(1);
     const t = written.find((w) => w.text === title);
     expect(t && t.y < tables[0].startY, "the title is not above the table").toBe(true);
