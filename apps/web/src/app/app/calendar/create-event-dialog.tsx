@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@keyflow/ui";
 import { toast } from "sonner";
@@ -81,10 +81,14 @@ export function CreateEventDialog({
   const [visibility, setVisibility] = useState<"PRIVATE" | "TEAM" | "PUBLIC">("PRIVATE");
   const [saving, setSaving] = useState(false);
 
-  // The calendar keeps this sheet mounted and only opens it, so the start is set each time it opens.
-  useEffect(() => {
-    if (open) setStart(defaultStart(defaultDate, timeZone));
-  }, [open, defaultDate, timeZone]);
+  // The calendar keeps this sheet mounted and only opens it, so the start is set each time it opens (on the day
+  // picked then), not once at first render. Adjusted while rendering, not in an effect.
+  const openedFor = open ? `${defaultDate ? defaultDate.getTime() : "now"}|${timeZone}` : null;
+  const [seenOpenedFor, setSeenOpenedFor] = useState(openedFor);
+  if (openedFor !== seenOpenedFor) {
+    setSeenOpenedFor(openedFor);
+    if (openedFor !== null) setStart(defaultStart(defaultDate, timeZone));
+  }
 
   const submit = async () => {
     if (!title.trim()) {
