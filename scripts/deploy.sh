@@ -409,7 +409,7 @@ else
     parse_github_origin() {
       local LC_ALL=C
       local tmp="$1" owner name
-      if [[ "$tmp" =~ ^(https://([^/@[:space:]]+@)?github\.com/|ssh://git@github\.com/|git@github\.com:|git://github\.com/)([A-Za-z0-9._-]+)/([A-Za-z0-9._-]+)$ ]]; then
+      if [[ "$tmp" =~ ^(https://([^/@?#[:space:]]+@)?github\.com/|ssh://git@github\.com/|git@github\.com:|git://github\.com/)([A-Za-z0-9._-]+)/([A-Za-z0-9._-]+)$ ]]; then
         owner="${BASH_REMATCH[3]}"
         name="${BASH_REMATCH[4]}"
         if [ "$owner" != "." ] && [ "$owner" != ".." ] && [ "$name" != "." ] && [ "$name" != ".." ]; then
@@ -435,7 +435,7 @@ else
       BEGIN {
         target = ENVIRON["TARGET"];
         in_str = 0; esc = 0;
-        in_runs_arr = 0; runs_arr_closed = 0;
+        in_runs_arr = 0; runs_arr_closed = 0; top_objs = 0;
         top_depth = 0; top_arr_depth = 0;
         top_key = ""; top_expect_val = 0;
         depth = 0; arr_depth = 0;
@@ -531,6 +531,7 @@ else
 
           if (!in_runs_arr) {
             if (ch == "{") {
+              if (top_depth == 0 && top_arr_depth == 0) top_objs++;
               if (top_depth == 1 && top_arr_depth == 0 && top_expect_val) {
                 top_expect_val = 0;
                 top_key = "";
@@ -620,7 +621,7 @@ else
       }
       END {
         finish_bare();
-        if (!parse_err && runs_arr_closed >= 1 && !in_runs_arr && !in_str && !esc && depth == 0 && arr_depth == 0 && top_depth == 0 && top_arr_depth == 0) {
+        if (!parse_err && top_objs >= 1 && runs_arr_closed == top_objs && !in_runs_arr && !in_str && !esc && depth == 0 && arr_depth == 0 && top_depth == 0 && top_arr_depth == 0) {
           printf "COUNT %d\n", total;
           if (saw_total_count) printf "TOTAL %s\n", page_total_count;
           printf "OK\n";
