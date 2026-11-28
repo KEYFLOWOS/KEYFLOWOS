@@ -602,7 +602,7 @@ export default function AuthSignup() {
           </AnimatePresence>
 
           <p className="text-center text-xs mt-6 text-[hsl(30_10%_25%)]">
-            KeyFlowOS — Your business, on autopilot.
+            KeyFlowOS — Your business, in one place.
           </p>
         </motion.div>
       </div>
