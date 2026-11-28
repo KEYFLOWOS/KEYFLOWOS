@@ -39,6 +39,12 @@
  *     zone never moves it); anything else starts on today (R7-1, R7-2, R7-3).
  *   - A receipt's issueDate is a document date: its written date part when the whole value reads strictly, otherwise
  *     the form's date is kept (R7-4); pinned from a real prefill date so "kept" and "today" differ (R7-5).
+ *
+ * R8 (both reviews of R7): the reading takes the forms real capture data carries, still strictly: an offset with or
+ * without its colon (+0400, +04:00), 1 to 9 fraction digits, lowercase t and z, a space for the T (R8-2); the bounds
+ * hold (seconds 60, zone minutes 60, +24:00 / +2400, 10 fraction digits; R8-1); no surrounding whitespace is trimmed
+ * away; a UTC+14 business zone; and the edit sheet reads a saved date the same strict way, keeping the stored value
+ * if it does not read (never today).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
@@ -46,7 +52,7 @@ import { render, screen, cleanup, fireEvent, within, getRoles, act } from "@test
 import type { Expense } from "@/lib/client";
 
 const blocked = vi.hoisted(() => ({ on: false }));
-const ws = vi.hoisted(() => ({ bid: "biz_A" as string | null }));
+const ws = vi.hoisted(() => ({ bid: "biz_A" as string | null, tz: "America/Port_of_Spain" }));
 const nav = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn() }));
 const routeParams = vi.hoisted(() => ({ id: "exp_A1" }));
 const client = vi.hoisted(() => ({
@@ -76,7 +82,7 @@ vi.mock("sonner", () => ({
 vi.mock("@/lib/workspace", () => ({
   BUSINESS_CHANGED_EVENT: "kf:business-changed",
   getStoredBusinessId: () => { if (blocked.on) throw new DOMException("The operation is insecure.", "SecurityError"); return ws.bid; },
-  getCachedBusiness: () => (ws.bid ? { id: ws.bid, name: `${ws.bid} Co`, currency: "TTD", timezone: "America/Port_of_Spain" } : null),
+  getCachedBusiness: () => (ws.bid ? { id: ws.bid, name: `${ws.bid} Co`, currency: "TTD", timezone: ws.tz } : null),
 }));
 vi.mock("@/hooks/use-upload", () => ({ useUpload: () => ({ uploadFile: vi.fn(), isUploading: false, progress: 0 }) }));
 vi.mock("@/hooks/use-drive-upload", () => ({ useDriveUpload: () => ({ uploadToDrive: vi.fn(async () => true) }) }));
@@ -532,5 +538,99 @@ describe("P267 R7-2: a prefill timestamp with no zone keeps its written date, wh
     process.env.TZ = "Asia/Tokyo";
     open("2026-03-12T02:30:00Z"); // 22:30 on 11 March in Port of Spain
     expect((screen.getByLabelText(/^Date/) as HTMLInputElement).value).toBe("2026-03-11");
+  });
+});
+
+describe("P267 R8: the forms real data carries, read strictly, at every bound", () => {
+  // 02:00 UTC on 15 June: 14 June in Port of Spain (UTC-4), 15 June in Kiritimati (UTC+14).
+  const NOW = new Date("2026-06-15T02:00:00Z");
+  const originalTz = process.env.TZ;
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(NOW); ws.tz = "America/Port_of_Spain"; });
+  afterEach(() => { vi.useRealTimers(); ws.tz = "America/Port_of_Spain"; process.env.TZ = originalTz; });
+  const date = () => screen.getByLabelText(/^Date/) as HTMLInputElement;
+  const prefilled = (value: string) => {
+    render(<ExpenseFormSideSheet businessId="biz_A" categories={CATS as never} editingExpense={null} prefill={{ date: value, description: "Toner", amount: 99, receiptUrl: "https://drive.google.com/file/d/abc/view" }} onClose={vi.fn()} onSaved={vi.fn()} isCurrentBusiness={() => true} />);
+    return date().value;
+  };
+  const fromReceipt = async (issueDate: string) => {
+    render(<ExpenseFormSideSheet businessId="biz_A" categories={CATS as never} editingExpense={null} prefill={{ date: "2026-03-10", description: "Toner", amount: 99, receiptUrl: "https://drive.google.com/file/d/abc/view" }} onClose={vi.fn()} onSaved={vi.fn()} isCurrentBusiness={() => true} />);
+    client.extractReceipt.mockResolvedValue(ok({ invoiceData: { total: 99, issueDate, lineItems: [{ description: "Toner" }] }, confidence: 0.9 }));
+    fireEvent.click(screen.getAllByRole("button").find((b) => /Extract with AI/.test(b.textContent ?? ""))!);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    return date().value;
+  };
+  const TODAY = "2026-06-14";
+
+  // R8-2: accepted, and read correctly (prefill: a zoned value is the business's day of the instant)
+  for (const [value, day] of [
+    ["2026-11-05T02:30:00+0400", "2026-11-04"], // 22:30Z on the 4th: 18:30 on the 4th in Port of Spain
+    ["2026-11-05T02:30:00+04:00", "2026-11-04"],
+    ["2026-11-05T02:30:00.123456Z", "2026-11-04"],
+    ["2026-11-05T10:00:00.1Z", "2026-11-05"],
+    ["2026-11-05T10:00:00.123Z", "2026-11-05"],
+    ["2026-11-05T10:00:00.123456789Z", "2026-11-05"],
+    ["2026-11-05t10:00:00z", "2026-11-05"],
+    ["2026-11-05T10:00:00Z", "2026-11-05"],
+    ["2026-11-05 10:00:00", "2026-11-05"], // zone-less: the written date
+    ["2028-02-29", "2028-02-29"],
+    ["2028-02-29T10:00", "2028-02-29"],
+  ] as const) {
+    it(`prefill "${value}" is accepted: ${day}`, () => {
+      expect(prefilled(value)).toBe(day);
+    });
+  }
+  // R8-1, R8-2 bounds, item 5's exact values and whitespace: refused, so today
+  for (const value of [
+    "2026-03-12T10:00:60Z", "2026-11-05T23:59:60Z", "2026-11-05T24:00:00Z", "2026-11-05T23:60:00Z", "2026-02-29T00:00Z",
+    "2026-11-05T10:00:00+24:00", "2026-11-05T10:00:00+2400", "2026-11-05T10:00:00+04:60", "2026-11-05T10:00:00.1234567890Z",
+    " 2026-11-05", "2026-11-05 ", "\t2026-11-05", "2026-11-05\n", "2026-11-05T10:00:00Z ",
+  ]) {
+    it(`prefill ${JSON.stringify(value)} is refused: today (${TODAY})`, () => {
+      expect(prefilled(value)).toBe(TODAY);
+    });
+  }
+  // the receipt: a document date (its written date part) when it reads; otherwise the form's 2026-03-10 is kept
+  for (const [issueDate, expected] of [
+    ["2026-03-12T10:00:00+0400", "2026-03-12"],
+    ["2026-03-12 08:15", "2026-03-12"],
+    ["2026-03-12t08:15z", "2026-03-12"],
+    ["2026-03-12T10:00:00+04:60", "2026-03-10"],
+    ["2026-03-12T25:00Z", "2026-03-10"],
+    ["2026-03-12T10:00:60Z", "2026-03-10"],
+    [" 2026-03-12", "2026-03-10"],
+    ["2026-03-12\n", "2026-03-10"],
+  ] as const) {
+    it(`receipt issueDate ${JSON.stringify(issueDate)}: ${expected}`, async () => {
+      expect(await fromReceipt(issueDate)).toBe(expected);
+    });
+  }
+  it("item 4: a zone-less 2026-11-05T02:00 with the device in Asia/Tokyo keeps 2026-11-05", () => {
+    process.env.TZ = "Asia/Tokyo";
+    expect(prefilled("2026-11-05T02:00")).toBe("2026-11-05");
+  });
+  describe("item 6: a UTC+14 business zone (Pacific/Kiritimati)", () => {
+    beforeEach(() => { ws.tz = "Pacific/Kiritimati"; });
+    it("today is the business's day: 2026-06-15 (UTC is still the 15th at 02:00; Port of Spain is the 14th)", () => {
+      expect(prefilled("not a date")).toBe("2026-06-15");
+    });
+    it('"2026-11-05T10:00Z" is 00:00 on the 6th in Kiritimati: 2026-11-06', () => {
+      expect(prefilled("2026-11-05T10:00Z")).toBe("2026-11-06");
+    });
+    it('"2026-12-31T23:59:59.999-12:00" is 01:59 on 2 January in Kiritimati: 2027-01-02', () => {
+      expect(prefilled("2026-12-31T23:59:59.999-12:00")).toBe("2027-01-02");
+    });
+  });
+  describe("item 9: the edit sheet reads a saved date the same strict way", () => {
+    const edit = (dateValue: string) => {
+      sheet({ ...EDITING, date: dateValue } as Expense);
+      return date().value;
+    };
+    it("a saved ISO instant keeps its written date (as before)", () => {
+      expect(edit("2026-10-15T00:00:00.000Z")).toBe("2026-10-15");
+    });
+    it('a malformed saved date ("2026-10-15Tjunk") is kept as stored, not cut to a plausible day and never today', () => {
+      expect(edit("2026-10-15Tjunk"), "a malformed saved date was cut to 2026-10-15").toBe("");
+      expect(isBlocked(screen.getByRole("button", { name: "Update Expense" })), "a malformed saved date counted as a date").toBe(true);
+    });
   });
 });
