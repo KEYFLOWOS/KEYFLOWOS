@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertTriangle } from "lucide-react";
 import { useTopmostEscape } from "@/components/ui/overlay-stack";
@@ -37,9 +37,23 @@ export function ConfirmDialog({
   children,
 }: ConfirmDialogProps) {
   const style = variantStyles[variant];
-  // P263 R6-11: a layer over what opened it (a sheet, say): Escape cancels this dialog only
+  // P263 R6-11: a layer over what opened it (a sheet, say): Escape cancels this dialog only. R7-3: not while the
+  // confirmed action is in flight (loading): Escape, Cancel and the backdrop then do nothing.
   const overlayRef = useRef<HTMLDivElement>(null);
-  useTopmostEscape(open, overlayRef, onCancel);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const cancel = () => { if (!loading) onCancel(); };
+  useTopmostEscape(open, overlayRef, cancel);
+  // R7-5: a dialog (role, aria-modal, labelled by its title, described by its description); focus moves to Cancel
+  // when it opens and back to what had it when it closes.
+  const titleId = useId();
+  const descriptionId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement;
+    (cancelRef.current && !cancelRef.current.disabled ? cancelRef.current : dialogRef.current)?.focus();
+    return () => { if (opener instanceof HTMLElement && opener.isConnected) opener.focus(); };
+  }, [open]);
 
   return (
     <AnimatePresence>
@@ -50,14 +64,20 @@ export function ConfirmDialog({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[60] p-4"
-          onClick={onCancel}
+          onClick={cancel}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            aria-describedby={descriptionId}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-2xl border border-border/60 bg-card shadow-2xl overflow-hidden"
+            className="w-full max-w-sm rounded-2xl border border-border/60 bg-card shadow-2xl overflow-hidden outline-none"
           >
             <div className="px-5 py-4">
               <div className="flex items-start gap-3">
@@ -65,8 +85,8 @@ export function ConfirmDialog({
                   <AlertTriangle className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{description}</p>
+                  <h3 id={titleId} className="text-sm font-semibold text-foreground">{title}</h3>
+                  <p id={descriptionId} className="text-xs text-muted-foreground mt-1 leading-relaxed">{description}</p>
                   {children && <div className="mt-3 space-y-2">{children}</div>}
                 </div>
               </div>
@@ -74,8 +94,10 @@ export function ConfirmDialog({
 
             <div className="flex items-center gap-2 px-5 py-4 border-t border-border/40">
               <button
-                onClick={onCancel}
-                className="flex-1 px-4 py-2.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-colors border border-border/40"
+                ref={cancelRef}
+                onClick={cancel}
+                disabled={loading}
+                className="flex-1 px-4 py-2.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-colors border border-border/40 disabled:opacity-50"
               >
                 {cancelLabel}
               </button>

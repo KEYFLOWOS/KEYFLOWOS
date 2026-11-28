@@ -3,6 +3,7 @@
 import { useEffect, useCallback, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
+import { hasOpenLayers } from "@/components/ui/overlay-stack";
 
 interface ShortcutConfig {
   key: string;
@@ -141,6 +142,9 @@ export function useKeyboardShortcuts(legacyGroups?: LegacyShortcutGroup[], _enab
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      // P263 R7-4: an Escape that a layer took (a sheet, a dialog, an open list: components/ui/overlay-stack marks it
+      // handled), or that comes while a layer is open, is that layer's: it is not the app's "go back" shortcut.
+      if (e.key === "Escape" && (e.defaultPrevented || hasOpenLayers())) return;
       // Don't trigger shortcuts when typing in inputs (unless global)
       if (isInputFocused() && !e.metaKey && !e.ctrlKey) return;
 
@@ -206,6 +210,8 @@ export function useRouteKeyboardShortcuts() {
     // Straight to the cockpit: /app/keyflow-command is a redirect stub to it.
     const goHome = () => router.push("/app/command-center");
     const handleEscape = () => {
+      // P263 R7-4: not while a layer is open (kf:escape also comes from the mobile back gesture)
+      if (hasOpenLayers()) return;
       // If on a detail page, go back to list
       const segments = pathname.split("/").filter(Boolean);
       if (segments.length > 2 && segments[0] === "app") {

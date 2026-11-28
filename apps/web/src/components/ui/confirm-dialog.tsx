@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "@keyflow/ui";
 import { useTopmostEscape } from "@/components/ui/overlay-stack";
 
@@ -13,8 +13,17 @@ type ConfirmDialogProps = {
   onConfirm: () => void;
   onCancel: () => void;
   variant?: "danger" | "default";
-  /** The confirmed action is in flight: the confirm button is disabled so it is not sent twice. */
+  /**
+   * Confirm is unavailable (the confirmed action is in flight, or what it acts on is still being read): the confirm
+   * button is disabled so it is not sent twice or too early. Cancel, Escape and the backdrop stay live (P263 R7-3: the
+   * refund dialog is busy while it reads the amount, and can be cancelled then).
+   */
   busy?: boolean;
+  /**
+   * P263 R7-3: the confirmed action is in flight. Confirm is disabled, and Escape, Cancel and the backdrop do nothing,
+   * so the dialog stays until the action answers (as SideSheet's closeDisabled and BillPayDialog do).
+   */
+  inFlight?: boolean;
 };
 
 export function ConfirmDialog({
@@ -27,17 +36,28 @@ export function ConfirmDialog({
   onCancel,
   variant = "default",
   busy = false,
+  inFlight = false,
 }: ConfirmDialogProps) {
-  // P263 R6-11: a layer over what opened it (a sheet, say): Escape cancels this dialog only
+  // P263 R6-11: a layer over what opened it (a sheet, say): Escape cancels this dialog only. R7-3: not while the
+  // confirmed action is in flight (inFlight): Escape, Cancel and the backdrop then do nothing.
   const overlayRef = useRef<HTMLDivElement>(null);
-  useTopmostEscape(open, overlayRef, onCancel);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const cancel = () => { if (!inFlight) onCancel(); };
+  useTopmostEscape(open, overlayRef, cancel);
+  // R7-5: focus moves to Cancel when the dialog opens, and back to what had it when it closes.
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement;
+    (cancelRef.current && !cancelRef.current.disabled ? cancelRef.current : overlayRef.current)?.focus();
+    return () => { if (opener instanceof HTMLElement && opener.isConnected) opener.focus(); };
+  }, [open]);
   if (!open) return null;
 
   return (
-    <div ref={overlayRef} className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-desc">
+    <div ref={overlayRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center outline-none" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-desc">
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-        onClick={onCancel}
+        onClick={cancel}
         role="button"
         aria-label="Close dialog"
       />
@@ -45,13 +65,13 @@ export function ConfirmDialog({
         <h3 className="text-lg font-semibold mb-2" id="confirm-dialog-title">{title}</h3>
         <p className="text-sm text-muted-foreground mb-6" id="confirm-dialog-desc">{message}</p>
         <div className="flex justify-end gap-2">
-          <Button variant="subtle" onClick={onCancel} autoFocus>
+          <Button ref={cancelRef} variant="subtle" onClick={cancel} disabled={inFlight}>
             {cancelLabel}
           </Button>
           <Button
             onClick={onConfirm}
-            disabled={busy}
-            aria-busy={busy || undefined}
+            disabled={busy || inFlight}
+            aria-busy={busy || inFlight || undefined}
             className={
               variant === "danger"
                 ? "bg-red-600 hover:bg-red-700 text-white"

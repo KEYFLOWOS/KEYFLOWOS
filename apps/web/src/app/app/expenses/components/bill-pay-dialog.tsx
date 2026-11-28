@@ -93,7 +93,7 @@ export function BillPayDialog({
   // P263 R6-11: Pay is a layer over the page (and over a sheet open on it): its Escape is its own while it is the
   // topmost layer, and a sheet underneath does not also take it
   const overlayRef = useRef<HTMLDivElement>(null);
-  useOverlayLayer(true, overlayRef);
+  useOverlayLayer(true, overlayRef, () => { if (!inFlight.current) onCloseRef.current(); });
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -105,13 +105,10 @@ export function BillPayDialog({
       const form = formRef.current;
       if (!form) return;
       if (e.key === "Escape") {
-        if (!isTopmostLayer(overlayRef.current)) return; // a layer opened over Pay has it
-        // Pay's Escape stays in Pay: the app's own Escape shortcut (use-keyboard-shortcuts, on window) would also go
-        // from this expense to the list, mid-pay included.
-        e.stopPropagation();
-        if (inFlight.current) return;
-        e.preventDefault();
-        onCloseRef.current();
+        // P263 R7-1: the overlay stack's one listener takes Pay's Escape when Pay is the topmost layer (and closes it,
+        // except while a pay is in flight); here it is only kept from the window, where the app's own Escape shortcut
+        // (use-keyboard-shortcuts) would also go from this expense to the list.
+        if (isTopmostLayer(overlayRef.current)) e.stopPropagation();
         return;
       }
       if (e.key !== "Tab") return;
