@@ -8,10 +8,9 @@ function getCrypto() {
   return crypto;
 }
 
-// The precedence chain, named once. getDerivedKey() and any external witness
-// (the diagnostics key-source check) must agree on which env var is in force;
-// a second hand-written copy of this order silently drifts, and the crypto
-// production guard is gated on that witness reading `pass`.
+// The precedence chain, named once. getDerivedKey() (including its production
+// key guard) and any external witness (the diagnostics key-source check) share
+// tokenEncryptionKeySource() so they can never drift apart.
 const KEY_ENV_CHAIN = [
   'CONNECTOR_CREDENTIALS_KEY',
   'CREDENTIALS_ENCRYPTION_KEY',
@@ -20,14 +19,23 @@ const KEY_ENV_CHAIN = [
 
 export type TokenEncryptionKeyVar = (typeof KEY_ENV_CHAIN)[number];
 
+const DEV_FALLBACK_SECRET = 'dev-only-local-key-not-for-production';
+const CORE_CHAIN_EXTRA_VAR = 'DRIVE_TOKEN_ENCRYPTION_SECRET';
+
 /**
  * Which env var this module's key derivation actually consults right now, or
- * null when none is set (the in-repo dev fallback). Derived from the SAME
- * chain getDerivedKey() uses, so a witness can never name a variable the
- * encryption layer no longer honors.
+ * null when none is set (or only blank / the in-repo dev fallback literal is
+ * set). Derived from the SAME chain getDerivedKey() uses, so a witness can
+ * never name a variable the encryption layer no longer honors.
  */
 export function tokenEncryptionKeySource(): TokenEncryptionKeyVar | null {
-  return KEY_ENV_CHAIN.find((k) => process.env[k]) ?? null;
+  return (
+    KEY_ENV_CHAIN.find((k) => {
+      const value = process.env[k];
+      const trimmed = value?.trim();
+      return Boolean(trimmed && trimmed !== DEV_FALLBACK_SECRET);
+    }) ?? null
+  );
 }
 
 // scryptSync is synchronous and deliberately slow; deriving on every token read
@@ -46,9 +54,6 @@ function deriveOnce(secret: string): Buffer {
   return key;
 }
 
-const DEV_FALLBACK_SECRET = 'dev-only-local-key-not-for-production';
-const CORE_CHAIN_EXTRA_VAR = 'DRIVE_TOKEN_ENCRYPTION_SECRET';
-
 export type TokenEncryptionKeyLabel =
   | 'plaintext'
   | 'current'
@@ -56,14 +61,35 @@ export type TokenEncryptionKeyLabel =
   | 'core-chain'
   | 'undecryptable';
 
+/**
+ * Single normalized production-mode predicate shared between getDerivedKey()
+ * and DiagnosticsService.checkTokenEncryptionKeySource() so casing or
+ * whitespace variants of NODE_ENV (e.g. 'PRODUCTION', ' production ') cannot
+ * bypass the production key guard or split diagnostics from crypto.
+ */
+export function isProductionTokenEncryptionEnv(): boolean {
+  return (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
+}
+
 function getDerivedKey(): Buffer {
   const source = tokenEncryptionKeySource();
   const secret = source ? process.env[source] : undefined;
-  return deriveOnce(secret || DEV_FALLBACK_SECRET);
+  if (!secret) {
+    if (isProductionTokenEncryptionEnv()) {
+      throw new Error(
+        `Token encryption requires a real key in ${KEY_ENV_CHAIN.join(', ')} in production`,
+      );
+    }
+    return deriveOnce(DEV_FALLBACK_SECRET);
+  }
+  return deriveOnce(secret);
 }
 
 export function encryptToken(plaintext: string | null | undefined): string | null {
   if (!plaintext) return plaintext ?? null;
+  // Enforce key availability before the idempotent pass-through so a prefixed
+  // value cannot bypass the production key guard and commit to storage.
+  getDerivedKey();
   if (plaintext.startsWith(PREFIX)) return plaintext;
   return seal(plaintext);
 }
