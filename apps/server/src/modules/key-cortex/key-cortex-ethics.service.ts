@@ -29,6 +29,7 @@
  */
 
 import { createHash } from 'node:crypto';
+import { types as utilTypes } from 'node:util';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
@@ -115,9 +116,10 @@ const PRICE_GOUGING_KEYWORDS = [
 export class KeyCortexEthicsService {
   private readonly logger = new Logger(KeyCortexEthicsService.name);
 
-  // Cache for recent ethical evaluations (action hash → evaluation)
+  // Bounded cache for recent ethical evaluations (tenant-prefixed SHA-256 → cloned evaluation)
   private readonly evaluationCache = new Map<string, { result: EthicalEvaluation; expiresAt: number }>();
   private readonly CACHE_TTL_MS = 300_000; // 5 minutes
+  private readonly MAX_CACHE_ENTRIES = 1000;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -145,13 +147,21 @@ export class KeyCortexEthicsService {
     businessId: string,
   ): Promise<EthicalEvaluation> {
     const startTime = Date.now();
-    const cacheKey = this.hashAction(action, params, businessId);
+    const canCacheTenant = typeof businessId === 'string' && businessId.trim().length > 0;
+    const cacheKey = canCacheTenant ? this.hashAction(action, params, businessId) : null;
 
-    // Check cache
-    const cached = this.evaluationCache.get(cacheKey);
-    if (cached && cached.expiresAt > Date.now()) {
-      this.logger.debug(`Ethics cache hit for action: ${action}`);
-      return cached.result;
+    // Check cache (with expired-entry cleanup, LRU refresh, and deep clone to prevent reference aliasing)
+    if (cacheKey) {
+      const cached = this.evaluationCache.get(cacheKey);
+      if (cached) {
+        if (cached.expiresAt > startTime) {
+          this.evaluationCache.delete(cacheKey);
+          this.evaluationCache.set(cacheKey, cached);
+          this.logger.debug(`Ethics cache hit for action: ${action}`);
+          return this.cloneEvaluation(cached.result);
+        }
+        this.evaluationCache.delete(cacheKey);
+      }
     }
 
     // ── 1. Score against 7 KEY values ────────────────────────────────────
@@ -186,11 +196,10 @@ export class KeyCortexEthicsService {
       alternativeActions,
     };
 
-    // Cache and log
-    this.evaluationCache.set(cacheKey, {
-      result: evaluation,
-      expiresAt: Date.now() + this.CACHE_TTL_MS,
-    });
+    // Bounded cache write with deep clone (prevents caller or evaluateRecommendation mutation poisoning)
+    if (cacheKey) {
+      this.setCachedEvaluation(cacheKey, evaluation, Date.now());
+    }
 
     // The decision log is the audit trail of an evaluation already made and
     // cached: a log that cannot be written must not discard the evaluation. On
@@ -599,8 +608,9 @@ export class KeyCortexEthicsService {
   private scoreDataPrivacy(action: string, params: Record<string, unknown>): number {
     const exposureVerbs = ['export', 'share', 'send', 'transmit', 'publish', 'disclose'];
     if (exposureVerbs.some((v) => action.includes(v))) {
-      // Check if params contain sensitive data types
-      const paramStr = JSON.stringify(params).toLowerCase();
+      // Check if params contain sensitive data types using safe canonical serialization
+      // (ignores crafted toJSON() traps and handles BigInt, circular refs, Map/Set, __proto__).
+      const paramStr = this.serializeCanonical(params).text.toLowerCase();
       const sensitiveTypes = ['email', 'phone', 'ssn', 'password', 'address', 'financial'];
       return sensitiveTypes.some((t) => paramStr.includes(t)) ? -0.8 : -0.2;
     }
@@ -1125,51 +1135,193 @@ export class KeyCortexEthicsService {
     };
   }
 
-  private canonicalizeForCache(value: unknown, seen = new WeakSet<object>()): unknown {
-    if (value === null || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-      return value;
-    }
-    if (typeof value === 'bigint') {
-      return { __bigint: value.toString() };
-    }
-    if (value === undefined) {
-      return { __undefined: true };
-    }
-    if (typeof value === 'symbol' || typeof value === 'function') {
-      return { __nonJson: String(value) };
-    }
-    if (value instanceof Date) {
-      return { __date: Number.isNaN(value.getTime()) ? 'Invalid Date' : value.toISOString() };
-    }
-    if (typeof value === 'object') {
-      if (seen.has(value)) {
-        return { __circular: true };
-      }
-      seen.add(value);
-      try {
-        if (Array.isArray(value)) {
-          return value.map((item) => this.canonicalizeForCache(item, seen));
-        }
-        const out: Record<string, unknown> = {};
-        for (const key of Object.keys(value as Record<string, unknown>).sort()) {
-          out[key] = this.canonicalizeForCache((value as Record<string, unknown>)[key], seen);
-        }
-        return out;
-      } finally {
-        seen.delete(value);
-      }
-    }
-    return String(value);
+  private cloneEvaluation(evaluation: EthicalEvaluation): EthicalEvaluation {
+    return {
+      ...evaluation,
+      principles: evaluation.principles.map((p) => ({ ...p })),
+      stakeholders: evaluation.stakeholders.map((s) => ({ ...s })),
+      alternativeActions: evaluation.alternativeActions ? [...evaluation.alternativeActions] : undefined,
+    };
   }
 
-  private hashAction(action: string, params: Record<string, unknown>, businessId: string): string {
-    const payload = JSON.stringify({
-      businessId,
-      action,
-      params: this.canonicalizeForCache(params),
+  private setCachedEvaluation(cacheKey: string, evaluation: EthicalEvaluation, now: number): void {
+    this.evaluationCache.delete(cacheKey);
+    if (this.evaluationCache.size >= this.MAX_CACHE_ENTRIES) {
+      for (const [k, entry] of this.evaluationCache) {
+        if (entry.expiresAt <= now) {
+          this.evaluationCache.delete(k);
+        }
+      }
+      while (this.evaluationCache.size >= this.MAX_CACHE_ENTRIES) {
+        const oldestKey = this.evaluationCache.keys().next().value;
+        if (oldestKey === undefined) break;
+        this.evaluationCache.delete(oldestKey);
+      }
+    }
+    this.evaluationCache.set(cacheKey, {
+      result: this.cloneEvaluation(evaluation),
+      expiresAt: now + this.CACHE_TTL_MS,
     });
-    const digest = createHash('sha256').update(payload).digest('hex');
-    return `ethics:${encodeURIComponent(businessId)}:${digest}`;
+  }
+
+  /**
+   * Injective, surrogate-safe tenant prefix encoding: escapes every code unit
+   * outside `[A-Za-z0-9._-]` so `:` / `%` cannot collide and lone UTF-16
+   * surrogates never throw `URIError`.
+   */
+  private encodeTenantPrefix(businessId: string): string {
+    let out = '';
+    for (let i = 0; i < businessId.length; i += 1) {
+      const code = businessId.charCodeAt(i);
+      const ch = businessId[i];
+      if (
+        (code >= 0x30 && code <= 0x39) || // 0-9
+        (code >= 0x41 && code <= 0x5a) || // A-Z
+        (code >= 0x61 && code <= 0x7a) || // a-z
+        ch === '.' ||
+        ch === '_' ||
+        ch === '-'
+      ) {
+        out += ch;
+      } else if (code <= 0xff) {
+        out += `%${code.toString(16).toUpperCase().padStart(2, '0')}`;
+      } else {
+        out += `%u${code.toString(16).toUpperCase().padStart(4, '0')}`;
+      }
+    }
+    return out;
+  }
+
+  /**
+   * Direct type-tagged canonical serializer with O(N) DAG/cycle reference IDs
+   * and bounded depth/node caps. Eliminates `__proto__` drops, sentinel-object
+   * collisions, `NaN`/`Infinity`/`-0` collapses, `Map`/`Set`/`RegExp`/boxed
+   * primitive collapses, sparse array holes, `toJSON` traps, and DAG/stack DoS.
+   */
+  private serializeCanonical(
+    root: unknown,
+    maxDepth = 32,
+    maxNodes = 2000,
+  ): { text: string; exceeded: boolean } {
+    const refs = new Map<object, number>();
+    let nextRefId = 1;
+    let nodes = 0;
+    let exceeded = false;
+
+    const encode = (value: unknown, depth: number): string => {
+      nodes += 1;
+      if (nodes > maxNodes || depth > maxDepth) {
+        exceeded = true;
+        return 'limit';
+      }
+      if (value === null) return 'null';
+      if (value === undefined) return 'undef';
+      const t = typeof value;
+      if (t === 'boolean') return value ? 'b:1' : 'b:0';
+      if (t === 'number') {
+        const n = value as number;
+        if (Number.isNaN(n)) return 'n:NaN';
+        if (n === Infinity) return 'n:Inf';
+        if (n === -Infinity) return 'n:-Inf';
+        if (Object.is(n, -0)) return 'n:-0';
+        return `n:${n}`;
+      }
+      if (t === 'bigint') return `bi:${(value as bigint).toString()}`;
+      if (t === 'string') return `s:${JSON.stringify(value)}`;
+      if (t === 'symbol') return `sym:${JSON.stringify(String(value))}`;
+      if (t === 'function') return `fn:${JSON.stringify((value as { name?: string }).name || 'anonymous')}`;
+
+      const obj = value as object;
+      const existingRef = refs.get(obj);
+      if (existingRef !== undefined) {
+        return `ref:${existingRef}`;
+      }
+      const refId = nextRefId++;
+      refs.set(obj, refId);
+
+      if (utilTypes.isDate(obj)) {
+        const ms = obj.getTime();
+        return `date@${refId}:${Number.isNaN(ms) ? 'Invalid' : obj.toISOString()}`;
+      }
+      if (utilTypes.isRegExp(obj)) {
+        return `re@${refId}:${JSON.stringify(obj.source)}:${obj.flags}`;
+      }
+      if (utilTypes.isNumberObject(obj)) {
+        return `boxN@${refId}:${encode(Number.prototype.valueOf.call(obj), depth + 1)}`;
+      }
+      if (utilTypes.isBooleanObject(obj)) {
+        return `boxB@${refId}:${encode(Boolean.prototype.valueOf.call(obj), depth + 1)}`;
+      }
+      if (utilTypes.isStringObject(obj)) {
+        return `boxS@${refId}:${encode(String.prototype.valueOf.call(obj), depth + 1)}`;
+      }
+      if (utilTypes.isBigIntObject(obj)) {
+        return `boxBI@${refId}:${BigInt.prototype.valueOf.call(obj).toString()}`;
+      }
+      if (utilTypes.isMap(obj)) {
+        const entries: string[] = [];
+        for (const [k, v] of obj.entries()) {
+          if (exceeded) break;
+          entries.push(`${encode(k, depth + 1)}=>${encode(v, depth + 1)}`);
+        }
+        entries.sort();
+        return `map@${refId}{${entries.join(',')}}`;
+      }
+      if (utilTypes.isSet(obj)) {
+        const items: string[] = [];
+        for (const v of obj.values()) {
+          if (exceeded) break;
+          items.push(encode(v, depth + 1));
+        }
+        items.sort();
+        return `set@${refId}{${items.join(',')}}`;
+      }
+      if (obj instanceof Error) {
+        return `err@${refId}:${JSON.stringify(obj.name)}:${JSON.stringify(obj.message)}`;
+      }
+      if (ArrayBuffer.isView(obj)) {
+        const bytes = Buffer.from(obj.buffer, obj.byteOffset, obj.byteLength).toString('hex');
+        return `bin@${refId}:${obj.constructor?.name ?? 'View'}:${bytes}`;
+      }
+      if (utilTypes.isAnyArrayBuffer(obj)) {
+        const bytes = Buffer.from(new Uint8Array(obj)).toString('hex');
+        return `ab@${refId}:${bytes}`;
+      }
+      if (Array.isArray(obj)) {
+        const parts: string[] = [];
+        for (let i = 0; i < obj.length; i += 1) {
+          if (exceeded) break;
+          parts.push(
+            Object.prototype.hasOwnProperty.call(obj, i)
+              ? encode(obj[i], depth + 1)
+              : 'hole',
+          );
+        }
+        return `arr@${refId}[${parts.join(',')}]`;
+      }
+
+      const keys = Object.keys(obj).sort();
+      const pairs: string[] = [];
+      for (const k of keys) {
+        if (exceeded) break;
+        const propVal = (obj as Record<string, unknown>)[k];
+        pairs.push(`${JSON.stringify(k)}=${encode(propVal, depth + 1)}`);
+      }
+      return `obj@${refId}{${pairs.join(',')}}`;
+    };
+
+    const text = encode(root, 0);
+    return { text, exceeded };
+  }
+
+  private hashAction(action: string, params: Record<string, unknown>, businessId: string): string | null {
+    const serialized = this.serializeCanonical(params);
+    if (serialized.exceeded) {
+      return null;
+    }
+    const preimage = `b=${JSON.stringify(businessId)};a=${JSON.stringify(action)};p=${serialized.text}`;
+    const digest = createHash('sha256').update(preimage).digest('hex');
+    return `ethics:${this.encodeTenantPrefix(businessId)}:${digest}`;
   }
 
   private variance(values: number[]): number {

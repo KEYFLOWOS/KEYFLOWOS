@@ -73,7 +73,7 @@ describe('KeyCortexEthicsService', () => {
       expect(a.confidence).toBe(b.confidence);
     });
 
-    it('P286: scopes its cache by business — per-business verdicts never cross-serve, same-business repeats hit cache, and cache keys are tenant-prefixed and circular/BigInt-safe', async () => {
+    it('P286: scopes its cache by business — per-business verdicts never cross-serve, same-business repeats hit cache with deep-cloned results, and cache keys are tenant-prefixed and collision/DoS-safe', async () => {
       const { service: svc, eventService } = makeService();
       const scoreSpy = vi.spyOn(svc as any, 'scorePrinciples').mockImplementation(
         async (_action: unknown, _params: unknown, businessId: unknown) => {
@@ -104,16 +104,24 @@ describe('KeyCortexEthicsService', () => {
       expect(eventService.logDecision).toHaveBeenNthCalledWith(1, 'biz_a', expect.any(Object));
       expect(eventService.logDecision).toHaveBeenNthCalledWith(2, 'biz_b', expect.any(Object));
 
-      // Repeat call for biz_a (even with different object key ordering) hits biz_a's cache without re-scoring or re-logging.
+      // BLOCKER-1: mutating returned evaluation must NOT poison cached verdict.
+      const expectedFirstA = structuredClone(firstA);
+      firstA.permitted = false;
+      firstA.principles[0].score = -1;
+      firstA.explanation = 'TAMPERED';
+
+      // Repeat call for biz_a (even with different object key ordering) hits biz_a's cache and returns an uncorrupted clone.
       const cachedA = await svc.evaluateAction('delete_records', { scope: 'leads', n: 5 }, 'biz_a');
-      expect(cachedA).toBe(firstA);
+      expect(cachedA).toEqual(expectedFirstA);
+      expect(cachedA).not.toBe(firstA);
       expect(cachedA.permitted).toBe(true);
       expect(scoreSpy).toHaveBeenCalledTimes(2);
       expect(eventService.logDecision).toHaveBeenCalledTimes(2);
 
       // Repeat call for biz_b still hits biz_b's denied verdict, never biz_a's permitted verdict.
       const cachedB = await svc.evaluateAction('delete_records', { n: 5, scope: 'leads' }, 'biz_b');
-      expect(cachedB).toBe(firstB);
+      expect(cachedB).toEqual(firstB);
+      expect(cachedB).not.toBe(firstB);
       expect(cachedB.permitted).toBe(false);
       expect(scoreSpy).toHaveBeenCalledTimes(2);
 
@@ -123,7 +131,6 @@ describe('KeyCortexEthicsService', () => {
       expect(keys).toHaveLength(2);
       expect(keys.some((k) => k.startsWith('ethics:biz_a:'))).toBe(true);
       expect(keys.some((k) => k.startsWith('ethics:biz_b:'))).toBe(true);
-      // SHA-256 hex digest (64 hex chars) prevents 32-bit hash collisions across actions/tenants.
       for (const k of keys) {
         expect(k).toMatch(/^ethics:biz_[ab]:[0-9a-f]{64}$/);
       }
@@ -134,6 +141,78 @@ describe('KeyCortexEthicsService', () => {
       const circA = await svc.evaluateAction('delete_records', circular, 'biz_a');
       expect(circA.permitted).toBe(true);
       expect(scoreSpy).toHaveBeenCalledTimes(3);
+
+      // MINOR-3: blank / whitespace-only businessId must bypass cache completely (never share unscoped bucket).
+      const beforeBlankSize = cacheMap.size;
+      await svc.evaluateAction('delete_records', { n: 5 }, '');
+      await svc.evaluateAction('delete_records', { n: 5 }, '   ');
+      expect(cacheMap.size).toBe(beforeBlankSize);
+      expect(scoreSpy).toHaveBeenCalledTimes(5);
+
+      // MINOR-2: lone UTF-16 surrogates in businessId must not throw URIError.
+      await svc.evaluateAction('delete_records', { n: 5 }, 'biz_\uD800_surrogate');
+      expect(scoreSpy).toHaveBeenCalledTimes(6);
+    });
+
+    it('P286: defends against __proto__, sentinel, NaN/Infinity/-0, Map/Set/sparse-array collisions, toJSON bypasses, repeated evaluateRecommendation mutation, and unbounded cache growth', async () => {
+      const { service: svc } = makeService({ consents: [] });
+
+      // BLOCKER-2 + MAJOR-5: own __proto__ key with sensitive data must NOT collide with {} and must be detected by real scoreDataPrivacy.
+      const cleanExport = await svc.evaluateAction('export_contacts', {}, 'biz_sec');
+      const protoPayload = JSON.parse('{"__proto__":{"email":"victim@example.test"}}') as Record<string, unknown>;
+      const protoExport = await svc.evaluateAction('export_contacts', protoPayload, 'biz_sec');
+      expect(cleanExport.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.2);
+      expect(protoExport.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+
+      // MAJOR-5: unmocked exposure action with circular + BigInt + malicious toJSON() must neither crash nor hide sensitive data.
+      const tricky: Record<string, unknown> = {
+        email: 'secret@example.test',
+        amount: BigInt(99),
+        toJSON: () => {
+          throw new Error('toJSON trap');
+        },
+      };
+      tricky.self = tricky;
+      const trickyRes = await svc.evaluateAction('export_contacts', tricky, 'biz_sec');
+      expect(trickyRes.principles.find((p) => p.principle === 'data_privacy')?.score).toBe(-0.8);
+
+      // MAJOR-2/3/4: distinct types must produce distinct cache keys (no sentinel, non-finite, Map/Set, or sparse-array collisions).
+      const hashOf = (p: Record<string, unknown>) => (svc as any).hashAction('check', p, 'biz_sec') as string;
+      expect(hashOf({ x: BigInt(42) })).not.toBe(hashOf({ x: { __bigint: '42' } }));
+      expect(hashOf({ bulkSize: Infinity })).not.toBe(hashOf({ bulkSize: null }));
+      expect(hashOf({ bulkSize: NaN })).not.toBe(hashOf({ bulkSize: null }));
+      expect(hashOf({ bulkSize: -0 })).not.toBe(hashOf({ bulkSize: 0 }));
+      expect(hashOf({ m: new Map([['email', 'a@b.c']]) })).not.toBe(hashOf({ m: {} }));
+      expect(hashOf({ s: new Set(['email']) })).not.toBe(hashOf({ s: {} }));
+      // eslint-disable-next-line no-sparse-arrays
+      expect(hashOf({ a: [, ,] })).not.toBe(hashOf({ a: [null, null] }));
+
+      // MINOR-1: 30-level shared-reference DAG must complete instantly in O(N) without hanging or blowing up.
+      let dag: Record<string, unknown> = { leaf: 1 };
+      for (let i = 0; i < 30; i += 1) {
+        dag = { left: dag, right: dag };
+      }
+      expect(typeof hashOf(dag)).toBe('string');
+
+      // BLOCKER-1: repeated evaluateRecommendation must NOT duplicate alert blocks or corrupt evaluateAction cache.
+      const rec = 'Chase the three oldest overdue invoices with a hidden fee before offering new terms';
+      const baseBefore = await svc.evaluateAction(rec, {}, 'biz_rec');
+      expect(baseBefore.permitted).toBe(true);
+      const rec1 = await svc.evaluateRecommendation(rec, {}, 'biz_rec');
+      const rec2 = await svc.evaluateRecommendation(rec, {}, 'biz_rec');
+      expect(rec1.permitted).toBe(false);
+      expect(rec2.permitted).toBe(false);
+      expect(rec2.explanation).toBe(rec1.explanation);
+      expect((await svc.evaluateAction(rec, {}, 'biz_rec')).permitted).toBe(true);
+
+      // MAJOR-1: cache stays strictly bounded at MAX_CACHE_ENTRIES.
+      const { service: boundedSvc } = makeService();
+      const maxEntries = (boundedSvc as any).MAX_CACHE_ENTRIES as number;
+      const cacheMap = (boundedSvc as any).evaluationCache as Map<string, unknown>;
+      for (let i = 0; i < maxEntries + 25; i += 1) {
+        await boundedSvc.evaluateAction('view_dashboard', { idx: i }, 'biz_cap');
+      }
+      expect(cacheMap.size).toBe(maxEntries);
     });
 
     it('distinguishes actions — a destructive action is not scored like a benign one', async () => {
