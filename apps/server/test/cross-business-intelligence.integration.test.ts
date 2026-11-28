@@ -411,6 +411,11 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: GET /ai/intelligence/cross-business (re
       avgCollectionRate: 0,
       avgDealSize: 0,
     });
+    expect(Array.isArray(res.body.benchmarks)).toBe(true);
+    expect(res.body.benchmarks.length).toBeGreaterThan(0);
+    for (const bench of res.body.benchmarks) {
+      expect(bench).toMatchObject({ userAvg: 0, userMax: 0, userMin: 0, userMedian: 0 });
+    }
     expect(res.body.insights).toEqual([]);
   });
 });

@@ -282,7 +282,7 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
                 {
                   businessId: 'biz_o1',
                   role: 'OWNER',
-                  permissionScopes: { revenue: 'none', crm: 'read', crm_view: 'owned', bookings: 'read', content: 'read' },
+                  permissionScopes: { revenue: 'none', crm: 'read', bookings: 'read', content: 'read' },
                   business: { id: 'biz_o1', name: 'Owner Map Restricted' },
                 },
                 {
@@ -409,5 +409,102 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
     const revBench = ownerRes.benchmarks.find((b) => b.metric === 'Total Revenue')!;
     expect(revBench.userMedian).toBe(200);
     expect(revBench.userAvg).toBe(200);
+  });
+
+  it('resolveVisibleCallContactIds paginates >500 callLogs via keyset cursor, chunks >500 contact IDs, and short-circuits on 0 linked calls', async () => {
+    const page1 = Array.from({ length: 500 }, (_, i) => ({
+      id: `cl_${String(i).padStart(4, '0')}`,
+      contactId: `c_${String(i).padStart(4, '0')}`,
+    }));
+    const page2 = [
+      { id: 'cl_0500', contactId: 'c_0500' },
+      { id: 'cl_0501', contactId: 'c_0000' }, // duplicate contactId across pages
+      { id: 'cl_0502', contactId: 'c_0500' },
+      { id: 'cl_0503', contactId: 'c_0001' },
+      { id: 'cl_0504', contactId: 'c_0002' },
+    ];
+
+    const callLogFindMany = vi.fn(async ({ where }: any) => {
+      if (where.businessId === 'biz_empty') return [];
+      if (!where.id?.gt) return page1;
+      if (where.id.gt === 'cl_0499') return page2;
+      return [];
+    });
+    const contactFindMany = vi.fn(async ({ where }: any) => {
+      const ids: string[] = where.id.in;
+      // Return first and last ID of each chunk as visible
+      return ids.length > 1 ? [{ id: ids[0] }, { id: ids[ids.length - 1] }] : [{ id: ids[0] }];
+    });
+    const callLogGroupBy = vi.fn(async () => []);
+
+    const prisma = {
+      client: {
+        membership: {
+          findMany: vi.fn(async () => [
+            {
+              businessId: 'biz_big',
+              role: 'STAFF',
+              permissionScopes: { crm: 'read', revenue: 'none', bookings: 'none', content: 'none' },
+              business: { id: 'biz_big', name: 'Big CRM' },
+            },
+            {
+              businessId: 'biz_empty',
+              role: 'STAFF',
+              permissionScopes: { crm: 'read', revenue: 'none', bookings: 'none', content: 'none' },
+              business: { id: 'biz_empty', name: 'No Linked Calls' },
+            },
+          ]),
+          findUnique: vi.fn(async ({ where }: any) => ({
+            userId: 'u_staff',
+            businessId: where.userId_businessId.businessId,
+            role: 'STAFF',
+            permissionScopes: { crm: 'read', revenue: 'none', bookings: 'none', content: 'none' },
+          })),
+        },
+        user: { findUnique: vi.fn(async ({ where }: any) => ({ id: where.id, role: 'USER' })) },
+        contact: { count: vi.fn(async () => 501), findMany: contactFindMany },
+        contactTask: { groupBy: vi.fn(async () => []) },
+        callLog: { findMany: callLogFindMany, groupBy: callLogGroupBy },
+        invoice: { aggregate: vi.fn(), groupBy: vi.fn() },
+        booking: { count: vi.fn() },
+        quote: { groupBy: vi.fn() },
+        deal: { aggregate: vi.fn() },
+        contentRequest: { groupBy: vi.fn() },
+        business: { findUnique: vi.fn() },
+      },
+    } as any;
+
+    const svc = new CrossBusinessIntelligenceService(prisma);
+    await svc.aggregateForUser('u_staff');
+
+    // biz_big: 2 keyset pages on callLog.findMany with cursor gt cl_0499 and take: 500
+    const bigCallLogPages = callLogFindMany.mock.calls.filter((c: any) => c[0]?.where?.businessId === 'biz_big');
+    expect(bigCallLogPages).toHaveLength(2);
+    expect(bigCallLogPages[0][0].take).toBe(500);
+    expect(bigCallLogPages[0][0].where.id).toBeUndefined();
+    expect(bigCallLogPages[1][0].where.id).toEqual({ gt: 'cl_0499' });
+    expect(bigCallLogPages[1][0].take).toBe(500);
+
+    // biz_big: 501 unique contactIds split across 2 contact.findMany chunks (500 + 1)
+    const bigContactChunks = contactFindMany.mock.calls.filter((c: any) => c[0]?.where?.businessId === 'biz_big');
+    expect(bigContactChunks).toHaveLength(2);
+    expect(bigContactChunks[0][0].take).toBe(500);
+    expect(bigContactChunks[1][0].take).toBe(1);
+
+    // All visible IDs across both chunks reach callLog.groupBy
+    const bigGroupCall = callLogGroupBy.mock.calls.find((c: any) => c[0]?.where?.businessId === 'biz_big');
+    expect(bigGroupCall?.[0]?.where?.OR).toContainEqual({
+      contactId: { in: ['c_0000', 'c_0499', 'c_0500'] },
+    });
+
+    // biz_empty: 0 linked callLogs -> contact.findMany never called for biz_empty; callLog.groupBy fails closed to caller's own contactless calls
+    const emptyContactChunks = contactFindMany.mock.calls.filter((c: any) => c[0]?.where?.businessId === 'biz_empty');
+    expect(emptyContactChunks).toHaveLength(0);
+    const emptyGroupCall = callLogGroupBy.mock.calls.find((c: any) => c[0]?.where?.businessId === 'biz_empty');
+    expect(emptyGroupCall?.[0]?.where).toEqual({
+      businessId: 'biz_empty',
+      contactId: null,
+      callerId: 'u_staff',
+    });
   });
 });
