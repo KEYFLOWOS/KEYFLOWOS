@@ -30,6 +30,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import * as ts from 'typescript';
 
 const SERVER = path.resolve(__dirname, '..', '..', '..');
 const REPO = path.resolve(SERVER, '..', '..');
@@ -85,26 +86,100 @@ describe('CI runs every test that exists', () => {
     }
   });
 
-  it('no test file sits outside every config that exists', () => {
-    // P318 (FG-SERVER-VACUOUS-NETNEW, D-331): every *.spec.ts / *.test.ts under
-    // src/ and test/ must be matched by at least one scoped vitest.*.config.ts
-    // (taking its exclude list into account), so zero files are orphaned when
-    // configs are run individually or composed.
-    const globToRegex = (glob: string): RegExp => {
-      const escaped = glob
-        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-        .replace(/\*\*\//g, '__GLOBSTAR_SLASH__')
-        .replace(/\*\*/g, '__GLOBSTAR__')
-        .replace(/\*/g, '[^/]*')
-        .replace(/__GLOBSTAR_SLASH__/g, '(?:.*/)?')
-        .replace(/__GLOBSTAR__/g, '.*');
-      return new RegExp(`^${escaped}$`);
+  it('no test file sits outside every config that exists (and zero overlap between scoped configs)', () => {
+    // P318 (FG-SERVER-VACUOUS-NETNEW, D-331): every test file under src/ and
+    // test/ matching Vitest's default discovery extensions must be matched by
+    // exactly one scoped vitest.*.config.ts (respecting include + exclude),
+    // extracted via the TypeScript AST so comments and character classes cannot
+    // cause fail-open parsing bugs.
+    const compileGlobSegment = (segment: string): string => {
+      let out = '';
+      for (let i = 0; i < segment.length; i += 1) {
+        const ch = segment[i];
+        if (ch === '{') {
+          const closeIdx = segment.indexOf('}', i + 1);
+          if (closeIdx !== -1) {
+            const alts = segment
+              .slice(i + 1, closeIdx)
+              .split(',')
+              .map((alt) => compileGlobSegment(alt));
+            out += `(?:${alts.join('|')})`;
+            i = closeIdx;
+            continue;
+          }
+        }
+        if (ch === '*' && segment[i + 1] === '*') {
+          if (segment[i + 2] === '/') {
+            out += '(?:.*/)?';
+            i += 2;
+          } else {
+            out += '.*';
+            i += 1;
+          }
+          continue;
+        }
+        if (ch === '*') {
+          out += '[^/]*';
+        } else if (ch === '?') {
+          out += '[^/]';
+        } else if (/[.+^$()|[\]\\]/.test(ch)) {
+          out += `\\${ch}`;
+        } else {
+          out += ch;
+        }
+      }
+      return out;
     };
 
-    const parseArray = (src: string, key: 'include' | 'exclude'): RegExp[] => {
-      const m = new RegExp(`${key}:\\s*\\[([\\s\\S]*?)\\]`).exec(src);
-      if (!m) return [];
-      return [...m[1].matchAll(/['"]([^'"]+)['"]/g)].map((x) => globToRegex(x[1]));
+    const globToRegex = (glob: string): RegExp => {
+      const normalized = glob.replace(/^\.\//, '');
+      return new RegExp(`^${compileGlobSegment(normalized)}$`);
+    };
+
+    const propNameOf = (name: ts.PropertyName): string | null => {
+      if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNoSubstitutionTemplateLiteral(name)) {
+        return name.text;
+      }
+      return null;
+    };
+
+    const parseTestPatterns = (
+      fileName: string,
+      src: string,
+    ): { include: RegExp[]; exclude: RegExp[] } => {
+      const sf = ts.createSourceFile(fileName, src, ts.ScriptTarget.ES2022, true);
+      let include: RegExp[] = [];
+      let exclude: RegExp[] = [];
+
+      const extractStrings = (arr: ts.ArrayLiteralExpression, key: string): RegExp[] =>
+        arr.elements.map((el) => {
+          expect(
+            ts.isStringLiteral(el) || ts.isNoSubstitutionTemplateLiteral(el),
+            `${fileName} test.${key} must contain static string literals`,
+          ).toBe(true);
+          return globToRegex((el as ts.StringLiteral | ts.NoSubstitutionTemplateLiteral).text);
+        });
+
+      const visit = (node: ts.Node) => {
+        if (
+          ts.isPropertyAssignment(node) &&
+          propNameOf(node.name) === 'test' &&
+          ts.isObjectLiteralExpression(node.initializer)
+        ) {
+          for (const prop of node.initializer.properties) {
+            if (!ts.isPropertyAssignment(prop)) continue;
+            const key = propNameOf(prop.name);
+            if ((key === 'include' || key === 'exclude') && ts.isArrayLiteralExpression(prop.initializer)) {
+              const compiled = extractStrings(prop.initializer, key);
+              if (key === 'include') include = compiled;
+              else exclude = compiled;
+            }
+          }
+        }
+        ts.forEachChild(node, visit);
+      };
+      visit(sf);
+      return { include, exclude };
     };
 
     const scopedConfigs = fs
@@ -112,11 +187,8 @@ describe('CI runs every test that exists', () => {
       .filter((f) => /^vitest\.(?!transform\.)[^.]+\.config\.ts$/.test(f))
       .map((f) => {
         const src = fs.readFileSync(path.join(SERVER, f), 'utf8');
-        return {
-          name: f,
-          include: parseArray(src, 'include'),
-          exclude: parseArray(src, 'exclude'),
-        };
+        const { include, exclude } = parseTestPatterns(f, src);
+        return { name: f, include, exclude };
       })
       .filter((c) => c.include.length > 0);
 
@@ -129,7 +201,7 @@ describe('CI runs every test that exists', () => {
         if (entry.isDirectory()) {
           if (['node_modules', 'dist', 'coverage'].includes(entry.name)) continue;
           walk(full);
-        } else if (/\.(spec|test)\.ts$/.test(entry.name)) {
+        } else if (/\.(spec|test)\.[cm]?[jt]sx?$/.test(entry.name)) {
           allTestFiles.push(path.relative(SERVER, full).split(path.sep).join('/'));
         }
       }
@@ -140,17 +212,26 @@ describe('CI runs every test that exists', () => {
 
     expect(allTestFiles.length, 'must discover server test files').toBeGreaterThan(500);
 
-    const orphans = allTestFiles.filter(
-      (rel) =>
-        !scopedConfigs.some(
-          (cfg) =>
-            cfg.include.some((re) => re.test(rel)) && !cfg.exclude.some((re) => re.test(rel)),
-        ),
-    );
+    const matchingConfigs = (rel: string) =>
+      scopedConfigs.filter(
+        (cfg) => cfg.include.some((re) => re.test(rel)) && !cfg.exclude.some((re) => re.test(rel)),
+      );
+
+    const orphans = allTestFiles.filter((rel) => matchingConfigs(rel).length === 0);
+    const overlaps = allTestFiles
+      .map((rel) => ({ rel, configs: matchingConfigs(rel).map((c) => c.name) }))
+      .filter((entry) => entry.configs.length > 1);
 
     expect(
       orphans,
       `${orphans.length} server test file(s) match no scoped vitest.*.config.ts include pattern: ${orphans.slice(0, 8).join(', ')}`,
+    ).toEqual([]);
+    expect(
+      overlaps,
+      `${overlaps.length} server test file(s) match multiple scoped vitest.*.config.ts configs: ${overlaps
+        .slice(0, 8)
+        .map((o) => `${o.rel} (${o.configs.join(', ')})`)
+        .join('; ')}`,
     ).toEqual([]);
 
     // The real guarantee: whatever the configs do, CI runs everything.

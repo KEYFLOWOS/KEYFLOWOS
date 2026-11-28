@@ -102,65 +102,99 @@ describe('KeyCortexIntuitionService', () => {
   });
 
   describe('resilience', () => {
-    it('survives a total database failure across detectors and signal history without unhandled rejections', async () => {
-      const failing = {
+    it('survives a total database failure across detectors and signal history without unhandled rejections or TypeErrors', async () => {
+      const makeFailingModel = () => ({
         findMany: vi.fn().mockRejectedValue(new Error('db down')),
         findFirst: vi.fn().mockRejectedValue(new Error('db down')),
         count: vi.fn().mockRejectedValue(new Error('db down')),
         aggregate: vi.fn().mockRejectedValue(new Error('db down')),
         groupBy: vi.fn().mockRejectedValue(new Error('db down')),
+        upsert: vi.fn().mockRejectedValue(new Error('db down')),
+      });
+      const models = {
+        supportTicket: makeFailingModel(),
+        keyInboxMessage: makeFailingModel(),
+        contactNote: makeFailingModel(),
+        businessEvent: makeFailingModel(),
+        contact: makeFailingModel(),
+        invoice: makeFailingModel(),
+        emailCampaign: makeFailingModel(),
+        business: makeFailingModel(),
+        subscription: makeFailingModel(),
+        task: makeFailingModel(),
+        keyCortexMemory: makeFailingModel(),
       };
-      const client = Object.fromEntries(
-        [
-          'supportTicket',
-          'businessEvent',
-          'contact',
-          'invoice',
-          'booking',
-          'payment',
-          'business',
-          'subscription',
-          'campaign',
-          'task',
-          'keyCortexMemory',
-          'cognitionMemory',
-          'expense',
-          'product',
-          'quote',
-          'project',
-          'message',
-        ].map((k) => [k, failing]),
-      );
+      const queryRaw = vi.fn().mockRejectedValue(new Error('db down'));
+      const eventService = {
+        getEvents: vi.fn().mockRejectedValue(new Error('db down')),
+        logInsight: vi.fn().mockRejectedValue(new Error('db down')),
+        logAlert: vi.fn().mockRejectedValue(new Error('db down')),
+      };
+      const contextService = {
+        getFullContext: vi.fn().mockRejectedValue(new Error('context down')),
+      };
+      const modelGateway = {
+        complete: vi.fn().mockRejectedValue(new Error('gateway down')),
+      };
+      const aiUsage = {
+        trackAndComplete: vi.fn().mockRejectedValue(new Error('ai down')),
+      };
+      const notifications = {
+        createAlert: vi.fn().mockRejectedValue(new Error('notify down')),
+      };
+
+      // Constructor order: (prisma, eventService, contextService, modelGateway, aiUsage, notifications?)
       const svc = new (KeyCortexIntuitionService as unknown as new (
         ...a: unknown[]
       ) => KeyCortexIntuitionService)(
-        { client: { ...client, $queryRaw: vi.fn().mockRejectedValue(new Error('x')) } },
-        { getEvents: vi.fn().mockRejectedValue(new Error('x')), logInsight: vi.fn(), logAlert: vi.fn() },
-        { complete: vi.fn().mockRejectedValue(new Error('x')) },
-        { trackAndComplete: vi.fn().mockRejectedValue(new Error('x')) },
-        { getFullContext: vi.fn().mockRejectedValue(new Error('x')) },
-        { createSignal: vi.fn(), createGenomeSignal: vi.fn() },
+        { client: { ...models, $queryRaw: queryRaw } },
+        eventService,
+        contextService,
+        modelGateway,
+        aiUsage,
+        notifications,
       );
 
-      const [weakSignals, churnPrecursors, revenueAnomalies, operationalStress, history] = await Promise.all([
-        svc.detectWeakSignals('biz_down'),
-        svc.detectChurnPrecursors('biz_down'),
-        svc.detectRevenueAnomalies('biz_down'),
-        svc.detectOperationalStress('biz_down'),
-        svc.getSignalHistory('biz_down'),
-      ]);
+      const errorLogs: string[] = [];
+      (svc as unknown as { logger: unknown }).logger = {
+        log: () => {},
+        warn: (m: unknown) => errorLogs.push(String(m)),
+        error: (m: unknown) => errorLogs.push(String(m)),
+        debug: () => {},
+        verbose: () => {},
+      };
 
+      // Run each detector explicitly so every DB-backed path's failure handling is proved individually.
+      const weakSignals = await svc.detectWeakSignals('biz_down');
       expect(weakSignals).toEqual([]);
+      expect(models.supportTicket.findMany).toHaveBeenCalled();
+      expect(models.keyInboxMessage.findMany).toHaveBeenCalled();
+      expect(models.contactNote.findMany).toHaveBeenCalled();
+      expect(models.businessEvent.findMany).toHaveBeenCalled();
+      expect(models.emailCampaign.findMany).toHaveBeenCalled();
+      expect(queryRaw).toHaveBeenCalled();
+      expect(contextService.getFullContext).toHaveBeenCalled();
+
+      const contactCallsBefore = models.contact.findMany.mock.calls.length;
+      const churnPrecursors = await svc.detectChurnPrecursors('biz_down');
       expect(churnPrecursors).toEqual([]);
+      expect(models.contact.findMany.mock.calls.length).toBeGreaterThan(contactCallsBefore);
+
+      const invoiceCallsBefore = models.invoice.findMany.mock.calls.length;
+      const revenueAnomalies = await svc.detectRevenueAnomalies('biz_down');
       expect(revenueAnomalies).toEqual([]);
+      expect(models.invoice.findMany.mock.calls.length).toBeGreaterThan(invoiceCallsBefore);
+
+      const taskCountCallsBefore = models.task.count.mock.calls.length;
+      const operationalStress = await svc.detectOperationalStress('biz_down');
       expect(operationalStress).toEqual([]);
+      expect(models.task.count.mock.calls.length).toBeGreaterThan(taskCountCallsBefore);
+
+      const history = await svc.getSignalHistory('biz_down');
       expect(history).toEqual([]);
-      // Non-vacuous proof: the failing DB layer was actually queried by the detectors.
-      expect(
-        failing.findMany.mock.calls.length +
-          failing.count.mock.calls.length +
-          failing.aggregate.mock.calls.length,
-      ).toBeGreaterThan(0);
+
+      // Ensure every failure was a genuine rejected DB/dependency error, never a mock TypeError.
+      expect(errorLogs.filter((m) => m.includes('TypeError'))).toEqual([]);
     });
   });
 
