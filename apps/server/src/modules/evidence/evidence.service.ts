@@ -96,7 +96,8 @@ export class EvidenceService {
     });
 
     this.emitter.emit('evidence.verified', {
-      evidence: { businessId: evidence.businessId, id: evidence.id },
+      evidence: { businessId: evidence.businessId, id: evidence.id, linkedType: evidence.linkedType },
+      linkedType: evidence.linkedType,
       verifierId: input.verifierId,
     });
 
@@ -158,7 +159,8 @@ export class EvidenceService {
     });
 
     this.emitter.emit('evidence.deleted', {
-      evidence: { businessId: evidence.businessId, id: evidence.id },
+      evidence: { businessId: evidence.businessId, id: evidence.id, linkedType: evidence.linkedType },
+      linkedType: evidence.linkedType,
       deletedBy,
     });
 
