@@ -35,7 +35,7 @@ vi.mock("../hooks/use-store-data", () => ({
     handleToggleStoreItem: vi.fn(), handleSelectAll: () => store.onSelectAll(), handleDeselectAll: vi.fn(),
     handleDeleteServiceFromStore: vi.fn(), setBusinessHours: vi.fn(), handleSaveHours: vi.fn(), hoursSaving: false,
     handleReorderProducts: vi.fn(), handleItemOverrideChange: vi.fn(), handleCategoryEmphasisChange: vi.fn(),
-    emitEvent: vi.fn(), loadData: vi.fn(), getPublicBookingUrl: () => "", toggleStoreEnabled: vi.fn(),
+    emitEvent: vi.fn(), loadData: vi.fn(), getPublicBookingUrl: () => "", handleStoreStatusChange: vi.fn(), statusSaving: false, statusLocked: false, statusUncertain: false,
     canSaveBusiness: true, canSaveStorefront: true, canChangeListing: true, listingRefused: false,
     bulkRunning: store.bulkRunning,
   }),

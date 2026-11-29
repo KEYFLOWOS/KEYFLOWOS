@@ -29,7 +29,7 @@ vi.mock("../hooks/use-store-data", () => ({
     loading: false, loadError: null, businessId: "biz_r4", storeEnabled: true,
     storefrontConfig: {}, businessData: { name: "Shop B" }, businessHours: {},
     commerceProducts: [{ id: "p1" }], services: [], activeDeliveryMethodsCount: 0, readiness: null, storeGraph: null,
-    emitEvent: vi.fn(), loadData: vi.fn(), getPublicBookingUrl: () => "", toggleStoreEnabled: vi.fn(),
+    emitEvent: vi.fn(), loadData: vi.fn(), getPublicBookingUrl: () => "", handleStoreStatusChange: vi.fn(), statusSaving: false, statusLocked: false, statusUncertain: false,
     ...flags,
   }),
 }));
