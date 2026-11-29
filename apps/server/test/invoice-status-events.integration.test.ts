@@ -1197,7 +1197,7 @@ describe('VR-05: a refund that reopens an invoice emits a status event its liste
       db.journeyTouchpoint.findMany({ where: { businessId: ID.biz, metadata: { path: ['invoiceId'], equals: inv } }, orderBy: { id: 'asc' } });
 
     const attr = wireOnBus(new StorefrontInvoiceAttributionListener(prismaSvc, new RevenueAttributionService(prismaSvc)));
-    const journey = wireOnBus(new JourneyListenerService(new CustomerJourneyService(prismaSvc)));
+    const journey = wireOnBus(new JourneyListenerService(new CustomerJourneyService(prismaSvc), undefined as never));
     try {
       expect(attr.events).toEqual(['invoice.paid']);
       expect(journey.events).toContain('invoice.paid');
