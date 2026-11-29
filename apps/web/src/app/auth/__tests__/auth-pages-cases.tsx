@@ -145,6 +145,8 @@ async function loginSubmit(code: string) {
 type Screen = [string, () => Promise<void>, RegExp];
 export const SCREENS: Screen[] = [
   ["signup", async () => { at("/auth/signup"); render(<AuthSignup />); await settle(); }, /Create your account/],
+  // P371 SWP-PUBLIC-SITE-MINOR (BUG-076): sign-up reached from /pricing's Flow "Start Free Trial" in USD.
+  ["signup: a plan picked on the pricing page", async () => { at("/auth/signup?plan=FLOW&currency=USD"); render(<AuthSignup />); await settle(); }, /Plan picked on the pricing page/],
   ["signup: username taken", async () => { srv.available = false; await signupStepOne(); await screen.findByText(/taken/i, undefined, WAIT); }, /taken/i],
   ["signup: username check failed", async () => { srv.available = "fails"; await signupStepOne(); await screen.findByText(/verify username/i, undefined, WAIT); }, /verify username/i],
   ["signup: credentials, rules shown", signupStepTwo, /12 or more characters/],

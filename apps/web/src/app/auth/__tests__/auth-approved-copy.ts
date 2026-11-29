@@ -143,4 +143,7 @@ export const APPROVED_COPY: string[] = [
 export const APPROVED_TEMPLATES: Array<[string, RegExp]> = [
   ["the resend cooldown note (login-form.tsx, signup/page.tsx)", /^Please wait \d+s before requesting another email\.$/],
   ["the resend cooldown button (signup/page.tsx)", /^Resend available in \d+s$/],
+  // P371 SWP-PUBLIC-SITE-MINOR (BUG-076): what the visitor picked on /pricing, said back as picked. It promises nothing:
+  // the plan is not applied at sign-up.
+  ["the plan picked on the pricing page (signup/page.tsx)", /^Plan picked on the pricing page: (Flow|KeyFlow), in (US|Trinidad & Tobago) dollars\.$/],
 ];
