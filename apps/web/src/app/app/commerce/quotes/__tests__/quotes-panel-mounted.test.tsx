@@ -225,6 +225,8 @@ function installServer() {
       const q = [DRAFT, SENT, ACCEPTED].find((x) => x.id === id)!;
       return jsonResponse(200, { ...q, status: url.pathname.endsWith("/sent") ? "SENT" : "ACCEPTED" });
     }
+    // P297: the contact detail read answers its real shape (no contact on file), not {}, which the client logs as a schema miss
+    if (method === "GET" && /^\/crm\/businesses\/[^/]+\/contacts\/[^/]+$/.test(url.pathname)) return jsonResponse(200, { contact: null, events: [], notes: [], tasks: [] });
     return jsonResponse(200, {});
   }));
   return {

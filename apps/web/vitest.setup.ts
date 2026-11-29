@@ -46,3 +46,25 @@ if (!window.ResizeObserver) {
     disconnect() {}
   } as unknown as typeof ResizeObserver;
 }
+
+// jsdom does not implement window.scrollTo (every browser does); without this each call logs "Not implemented" to
+// console.error, which P297's check below would count against the test.
+window.scrollTo = (() => {}) as typeof window.scrollTo;
+
+/**
+ * P297: a test fails on any console.error it did not declare with allowConsoleError (src/test/console-errors.ts),
+ * and on an allowance that matched nothing.
+ */
+import { beforeEach, afterEach } from "vitest";
+import { installConsoleErrorRecorder, consoleErrorProblems, resetConsoleErrors } from "./src/test/console-errors";
+installConsoleErrorRecorder();
+beforeEach(() => resetConsoleErrors());
+afterEach(() => {
+  const { undeclared, unused } = consoleErrorProblems();
+  resetConsoleErrors();
+  const lines = [
+    ...undeclared.map((s) => `  console.error not declared: ${s.split("\n")[0].slice(0, 300)}`),
+    ...unused.map((p) => `  allowConsoleError(${p}) matched nothing`),
+  ];
+  if (lines.length) throw new Error(`P297 console.error check:\n${lines.join("\n")}`);
+});

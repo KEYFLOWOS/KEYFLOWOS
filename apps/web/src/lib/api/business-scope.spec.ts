@@ -55,6 +55,7 @@ import { PipelineTabContent } from "@/app/app/crm/pipeline/pipeline-tab-content"
 import { useContactsPipeline } from "@/app/app/crm/pipeline/use-contacts-pipeline";
 import { selectBusiness } from "@/lib/workspace";
 import { toast } from "sonner";
+import { allowConsoleError } from "@/test/console-errors";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -475,7 +476,6 @@ describe(`runtime census: the ${HELPERS.length} exported helpers that name a bus
   beforeEach(() => {
     window.localStorage.clear();
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(console, "info").mockImplementation(() => {});
   });
@@ -502,6 +502,9 @@ describe(`runtime census: the ${HELPERS.length} exported helpers that name a bus
   });
 
   it("with a business selected, every request any of them sends for a missing business names the selected business (never biz_demo); with none selected, or an empty, null or undefined id, they send nothing", { timeout: 120_000 }, async () => {
+    // P297: the census answers every request with one stub body, which is not each route's shape, so the client logs
+    // its schema miss; that log is expected here (the census pins the requests, not the answers)
+    allowConsoleError(/^\[apiGet\] \S+ schema validation failed: /);
     const requests = stubNetwork();
     const exercised: string[] = [];
     const wrongBusiness: string[] = [];
@@ -627,6 +630,7 @@ describe(`runtime census: the ${HELPERS.length} exported helpers that name a bus
   });
 
   it("control: a business the caller names is the business called", async () => {
+    allowConsoleError(/^\[apiGet\] \S+ schema validation failed: /);
     window.localStorage.setItem("kf_business_id", SELECTED);
     const requests = stubNetwork();
     await client.fetchContacts(HANDED);
@@ -752,7 +756,6 @@ describe("the mounts read and write the business they are bound to", () => {
   beforeEach(() => {
     window.localStorage.clear();
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
   afterEach(() => {
     cleanup();

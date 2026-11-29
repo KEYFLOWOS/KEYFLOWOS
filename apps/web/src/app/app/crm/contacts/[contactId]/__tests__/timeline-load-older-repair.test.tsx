@@ -89,7 +89,6 @@ beforeEach(() => {
   fetchMock = vi.fn(async (input: RequestInfo | URL) => handler(new URL(urlOf(input), "http://localhost")));
   vi.stubGlobal("fetch", fetchMock);
   vi.spyOn(console, "warn").mockImplementation(() => {});
-  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 afterEach(() => {

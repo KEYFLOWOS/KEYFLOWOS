@@ -90,7 +90,6 @@ beforeEach(() => {
   vi.spyOn(globalThis, "fetch").mockImplementation(async (input: RequestInfo | URL) =>
     answer(typeof input === "string" ? input : input instanceof URL ? input.href : input.url),
   );
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 

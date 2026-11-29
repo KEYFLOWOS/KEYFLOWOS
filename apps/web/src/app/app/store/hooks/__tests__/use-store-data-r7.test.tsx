@@ -103,7 +103,6 @@ beforeEach(() => {
   client.createService.mockImplementation(async () => ok({ id: "svc_new" }));
   client.deleteService.mockImplementation(async () => ok({}));
   api.apiGet.mockImplementation(async () => ({ data: null, error: null }));
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
