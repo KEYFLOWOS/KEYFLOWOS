@@ -3,6 +3,7 @@ export {
   db,
   setTenantContextProvider,
   skipTenantIsolation,
+  scopeTenantQueryArgs,
   tokenEncryptionKeySource,
   isProductionTokenEncryptionEnv,
   decryptNestedRecord,

@@ -531,4 +531,84 @@ describe('tenant isolation extension (real database)', () => {
       expect(own?.businessId).toBe(BIZ_A);
     });
   });
+
+  describe('P316 (FG-PRISMA-TENANT-EXT): *AndReturn, nested business.connect, and update data.businessId guards', () => {
+    it('createManyAndReturn under A forces rows into A even when data requests B', async () => {
+      const id = `${P}cmar_1`;
+      const created = await asTenant(BIZ_A, () =>
+        db.taxRate.createManyAndReturn({
+          data: [{ id, businessId: BIZ_B, name: 'cmar', rate: 7 }],
+        }),
+      );
+      try {
+        expect(created).toHaveLength(1);
+        expect(created[0].businessId).toBe(BIZ_A);
+        const persisted = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id } }));
+        expect(persisted?.businessId).toBe(BIZ_A);
+      } finally {
+        await db.$executeRawUnsafe(`DELETE FROM tax_rates WHERE id = '${id}'`);
+      }
+    });
+
+    it("updateManyAndReturn under A cannot modify or return B's row by bare id", async () => {
+      const updated = await asTenant(BIZ_A, () =>
+        db.taxRate.updateManyAndReturn({
+          where: { id: `${P}rateB` },
+          data: { name: 'hijacked-umar' },
+        }),
+      );
+      expect(updated).toEqual([]);
+      const untouched = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id: `${P}rateB` } }));
+      expect(untouched?.name).toBe(`${P}rateB-name`);
+    });
+
+    it('create with nested business: { connect: { id: BIZ_B } } under A lands in A', async () => {
+      const id = `${P}conn_1`;
+      const created = await asTenant(BIZ_A, () =>
+        db.taxRate.create({
+          data: { id, business: { connect: { id: BIZ_B } }, name: 'conn', rate: 5 },
+        }),
+      );
+      try {
+        expect(created.businessId).toBe(BIZ_A);
+        const persisted = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id } }));
+        expect(persisted?.businessId).toBe(BIZ_A);
+      } finally {
+        await db.$executeRawUnsafe(`DELETE FROM tax_rates WHERE id = '${id}'`);
+      }
+    });
+
+    it('update, updateMany, updateManyAndReturn, and upsert reject cross-tenant data.businessId reassignment', async () => {
+      await expect(
+        asTenant(BIZ_A, () =>
+          db.taxRate.update({ where: { id: `${P}rateA` }, data: { businessId: BIZ_B } }),
+        ),
+      ).rejects.toThrow(/tenant isolation/i);
+
+      await expect(
+        asTenant(BIZ_A, () =>
+          db.taxRate.updateMany({ where: { id: `${P}rateA` }, data: { businessId: BIZ_B } }),
+        ),
+      ).rejects.toThrow(/tenant isolation/i);
+
+      await expect(
+        asTenant(BIZ_A, () =>
+          db.taxRate.updateManyAndReturn({ where: { id: `${P}rateA` }, data: { businessId: BIZ_B } }),
+        ),
+      ).rejects.toThrow(/tenant isolation/i);
+
+      await expect(
+        asTenant(BIZ_A, () =>
+          db.taxRate.upsert({
+            where: { id: `${P}rateA` },
+            update: { businessId: BIZ_B },
+            create: { id: `${P}rateA`, businessId: BIZ_A, name: 'x', rate: 1 },
+          }),
+        ),
+      ).rejects.toThrow(/tenant isolation/i);
+
+      const untouched = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id: `${P}rateA` } }));
+      expect(untouched?.businessId).toBe(BIZ_A);
+    });
+  });
 });

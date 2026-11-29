@@ -82,6 +82,8 @@ export const LEDGERS = [
   { name: 'web.redirect_shadowed_acknowledged', file: 'apps/web/src/lib/__tests__/redirect-shadowing.spec.ts', constant: 'ACKNOWLEDGED_SHADOWED', kind: 'strings', direction: 'shrink' },
   { name: 'routes.nav_service_check_inert_allowlist', file: 'apps/server/src/core/config/nav-route-scope-metadata.spec.ts', constant: 'SERVICE_CHECK_INERT_SCOPE_ALLOWLIST', kind: 'strings', direction: 'shrink' },
   { name: 'api.raw_record_debt', file: 'packages/api/src/no-raw-records.spec.ts', constant: 'RAW_RECORD_DEBT', kind: 'strings', direction: 'shrink' },
+  { name: 'tenant.skip_isolation_files', file: 'apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts', constant: 'ACKNOWLEDGED_SKIP_TENANT_ISOLATION', kind: 'record-keys', direction: 'shrink' },
+  { name: 'tenant.skip_isolation_sites', file: 'apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts', constant: 'ACKNOWLEDGED_SKIP_TENANT_ISOLATION', kind: 'record-sum', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
