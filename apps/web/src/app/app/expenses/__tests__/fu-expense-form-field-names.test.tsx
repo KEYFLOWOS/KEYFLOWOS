@@ -975,6 +975,15 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       expect(isBlocked(save())).toBe(true);
       expect(hint()).toMatch(/Still needed:.*Date/);
     });
+    it("R14-1 (tenancy): a sheet for A, with the stored business B in a zone a day ahead (Kiritimati): the ceiling is A's day plus a year", () => {
+      // the workspace caches B (UTC+14, where it is already 2026-06-15); the sheet is A's (Trinidad: 2026-06-14)
+      ws.bid = "biz_B";
+      ws.tz = "Pacific/Kiritimati";
+      const input = typed("2027-06-15");
+      expect(input.getAttribute("max"), "the ceiling was read in the stored business's zone").toBe("2027-06-14");
+      expect(screen.getByText(CEILING_NOTE), "B's ceiling let A's day after the ceiling through").toBeTruthy();
+      expect(isBlocked(save())).toBe(true);
+    });
     it("the ceiling follows the business zone: in Kiritimati 2027-06-15 is accepted, 2027-06-16 is not", () => {
       ws.tz = "Pacific/Kiritimati";
       typed("2027-06-15");
@@ -1045,21 +1054,38 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
   describe("R13 M1: a typed date's notes wait for the field to be left; Save's block follows the value", () => {
     const region = (input: HTMLInputElement) => input.parentElement!.querySelector('[aria-live="polite"]')!;
     const hint = () => screen.getByRole("status").textContent ?? "";
-    it("typing the year 2026 (0002, 0020, 0202, 2026): no note, no aria-invalid and an empty live region until blur", () => {
+    it("typing the year 2026 (0002, 0020, 0202, 2026): no note, no aria-invalid and an empty live region until blur; Save is held by the value, its status text by the field (R14-2)", () => {
       sheet();
+      fireEvent.change(named("textbox", "Description"), { target: { value: "Toner" } });
+      fireEvent.change(named("spinbutton", "Amount"), { target: { value: "99" } });
+      expect(hint(), "the filled sheet still names something").toBe("");
       const input = date();
       for (const value of ["0002-11-28", "0020-11-28", "0202-11-28"]) {
         fireEvent.change(input, { target: { value } });
         expect(region(input).textContent, `a note showed while ${value} was being typed`).toBe("");
         expect(input.getAttribute("aria-invalid"), `aria-invalid while ${value} was being typed`).toBeNull();
         expect(input.getAttribute("aria-describedby")).toBeNull();
-        expect(hint(), `Save was not held for ${value}`).toMatch(/Still needed:.*Date/);
+        expect(isBlocked(screen.getByRole("button", { name: /^Add Expense$/ })), `Save was not held for ${value}`).toBe(true);
+        // R14-2: the polite status says what it said when the field was last left, until it is left again
+        expect(hint(), `the status announced "Still needed: Date" while ${value} was being typed`).toBe("");
       }
       fireEvent.change(input, { target: { value: "2026-11-28" } });
       fireEvent.blur(input);
       expect(region(input).textContent).toBe("");
       expect(input.getAttribute("aria-invalid")).toBeNull();
       expect(hint()).not.toMatch(/Still needed:.*Date/);
+      expect(isBlocked(screen.getByRole("button", { name: /^Add Expense$/ }))).toBe(false);
+    });
+    it("R14-2: a date left unusable says so in the status on blur, and keeps saying it while a new date is typed, until the field is left again", () => {
+      sheet();
+      const input = date();
+      fireEvent.change(input, { target: { value: "0202-11-28" } });
+      fireEvent.blur(input);
+      expect(hint()).toMatch(/Still needed:.*Date/);
+      fireEvent.change(input, { target: { value: "2026-11-28" } });
+      expect(hint(), "the status changed while the date was being typed").toMatch(/Still needed:.*Date/);
+      fireEvent.blur(input);
+      expect(hint()).not.toMatch(/Date/);
     });
     it("a date left at 0202 is told the floor on blur, and the note waits again while the date is typed anew", () => {
       sheet();
