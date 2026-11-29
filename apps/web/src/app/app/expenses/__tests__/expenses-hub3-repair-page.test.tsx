@@ -14,6 +14,10 @@
  *   COR MINOR-8 a member refused the expenses read is not offered Record bill or Add expense
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import type { Mock } from "vitest";
+/** P400: vitest 4 types a bare vi.fn() as Mock<Procedure | Constructable>, which is not callable; this is its Procedure. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyMock = Mock<(...args: any[]) => any>;
 import React from "react";
 import { render, renderHook, screen, cleanup, fireEvent, waitFor, within, act } from "@testing-library/react";
 import type { Expense } from "@/lib/client";
@@ -142,7 +146,7 @@ const gate = { release: () => {} };
 // read) shows the old business in a recorded render, and the check fails on it. A tab change's removal (the Recurring
 // builder) is asserted at once after the click.
 vi.setConfig({ testTimeout: 30000 });
-function holdReads(fns: Array<ReturnType<typeof vi.fn>>) {
+function holdReads(fns: Array<AnyMock>) {
   let release: () => void = () => {};
   const opened = new Promise<void>((r) => { release = r; });
   gate.release = release;

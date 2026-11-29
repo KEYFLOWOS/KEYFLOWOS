@@ -15,6 +15,10 @@
  *           reads it): no closed banner, and its slots are asked for
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Mock } from "vitest";
+/** P400: vitest 4 types a bare vi.fn() as Mock<Procedure | Constructable>, which is not callable; this is its Procedure. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyMock = Mock<(...args: any[]) => any>;
 import React from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
@@ -57,7 +61,7 @@ const SERVICE: CartItem = {
   quantity: 1,
 } as CartItem;
 
-function renderToSchedule(opts: { hours?: Record<string, unknown>; staff?: Staff[]; onSubmit?: ReturnType<typeof vi.fn> } = {}) {
+function renderToSchedule(opts: { hours?: Record<string, unknown>; staff?: Staff[]; onSubmit?: AnyMock } = {}) {
   const onSubmit = opts.onSubmit ?? vi.fn(async () => undefined);
   const view = render(
     <CheckoutFlow

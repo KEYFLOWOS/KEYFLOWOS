@@ -9,6 +9,10 @@
  * hooks and the cached business are stubbed.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import type { Mock } from "vitest";
+/** P400: vitest 4 types a bare vi.fn() as Mock<Procedure | Constructable>, which is not callable; this is its Procedure. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyMock = Mock<(...args: any[]) => any>;
 import React from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 
@@ -89,7 +93,7 @@ vi.setConfig({ testTimeout: 30000 });
  * wait, so a lookup made at once always runs before any reply (as P265 R2-1 does in expenses-hub3-repair-page).
  */
 const gate = { release: () => {} };
-function holdReads(fns: Array<ReturnType<typeof vi.fn>>) {
+function holdReads(fns: Array<AnyMock>) {
   let release: () => void = () => {};
   const opened = new Promise<void>((r) => { release = r; });
   gate.release = release;

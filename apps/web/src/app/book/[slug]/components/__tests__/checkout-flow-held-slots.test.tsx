@@ -20,6 +20,10 @@
  *   HSF-09  a checkout whose cart loses a service while it is open releases the hold (the gate, not only the fill)
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Mock } from "vitest";
+/** P400: vitest 4 types a bare vi.fn() as Mock<Procedure | Constructable>, which is not callable; this is its Procedure. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyMock = Mock<(...args: any[]) => any>;
 import React from "react";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
@@ -73,7 +77,7 @@ function renderFlow(cart: CartItem[], heldReuseKey: string | null, staff: Staff[
   return Object.assign(onSubmit, { rerenderWith: (next: CartItem[]) => view.rerender(flowElement(next, heldReuseKey, staff, onSubmit)) });
 }
 
-function flowElement(cart: CartItem[], heldReuseKey: string | null, staff: Staff[], onSubmit: ReturnType<typeof vi.fn>) {
+function flowElement(cart: CartItem[], heldReuseKey: string | null, staff: Staff[], onSubmit: AnyMock) {
   return (
     <CheckoutFlow
       business={business}

@@ -14,6 +14,10 @@
  * the page exists each case fails on that import.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import type { Mock } from "vitest";
+/** P400: vitest 4 types a bare vi.fn() as Mock<Procedure | Constructable>, which is not callable; this is its Procedure. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyMock = Mock<(...args: any[]) => any>;
 import React from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 
@@ -235,7 +239,7 @@ describe("CATALOG-1 Sales > Products (/app/commerce/products)", () => {
   // shortcut (use-keyboard-shortcuts: kf:escape -> the parent route) whenever focus was not in a field, so the owner
   // was sent from Sales > Products to the Sales overview. Escape that closes something on this page closes only it.
   describe("Escape closes what is open on Sales > Products and goes no further (not to the app's Escape shortcut)", () => {
-    let appEscape: ReturnType<typeof vi.fn>;
+    let appEscape: AnyMock;
     let onWindowKey: (e: KeyboardEvent) => void;
     beforeEach(() => {
       appEscape = vi.fn();

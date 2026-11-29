@@ -4,7 +4,16 @@
 import { expect } from "vitest";
 import * as jestDomMatchers from "@testing-library/jest-dom/matchers";
 expect.extend(jestDomMatchers);
-import type {} from "@testing-library/jest-dom/vitest";
+// The types likewise: jest-dom's `declare module "vitest"` (types/vitest.d.ts) resolves from its folder to the root's
+// vitest 2.1.9, so apps/web's vitest 4 Assertion had none of the matchers (tsc: 1497 TS2339 errors). The same
+// augmentation, here, where "vitest" is apps/web's.
+import type { TestingLibraryMatchers } from "@testing-library/jest-dom/matchers";
+declare module "vitest" {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-empty-object-type
+  interface Assertion<T = any> extends TestingLibraryMatchers<any, T> {}
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-empty-object-type
+  interface AsymmetricMatchersContaining extends TestingLibraryMatchers<any, any> {}
+}
 import { vi } from "vitest";
 
 /**

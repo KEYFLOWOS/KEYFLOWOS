@@ -11,6 +11,10 @@
  * the stock read is made only for the business whose level was read.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import type { Mock } from "vitest";
+/** P400: vitest 4 types a bare vi.fn() as Mock<Procedure | Constructable>, which is not callable; this is its Procedure. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyMock = Mock<(...args: any[]) => any>;
 import { renderHook, waitFor, cleanup, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPost: vi.fn(async () => ({ data: null, error: null })) }));
@@ -108,8 +112,8 @@ describe("a reload of A still in flight when B is selected", () => {
     // The next read of A's products waits until released.
     let releaseA: () => void = () => {};
     const aHeld = new Promise<void>((r) => { releaseA = r; });
-    const plain = (globalThis.fetch as unknown as ReturnType<typeof vi.fn>).getMockImplementation()!;
-    (globalThis.fetch as unknown as ReturnType<typeof vi.fn>).mockImplementation(async (input: RequestInfo | URL) => {
+    const plain = (globalThis.fetch as unknown as AnyMock).getMockImplementation()!;
+    (globalThis.fetch as unknown as AnyMock).mockImplementation(async (input: RequestInfo | URL) => {
       if (String(input).includes(`/commerce/businesses/${A}/products`)) await aHeld;
       return plain(input);
     });

@@ -10,6 +10,10 @@
  *   CFR-06  a re-read that fails offers Try again on the review step, not the notice that the time is gone
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Mock } from "vitest";
+/** P400: vitest 4 types a bare vi.fn() as Mock<Procedure | Constructable>, which is not callable; this is its Procedure. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyMock = Mock<(...args: any[]) => any>;
 import React from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
@@ -48,7 +52,7 @@ const SERVICE = {
   quantity: 1,
 } as CartItem;
 
-function renderToSchedule(onSubmit: ReturnType<typeof vi.fn>) {
+function renderToSchedule(onSubmit: AnyMock) {
   const view = render(
     <CheckoutFlow
       business={business}
