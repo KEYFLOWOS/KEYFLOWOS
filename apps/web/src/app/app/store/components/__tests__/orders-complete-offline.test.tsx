@@ -154,6 +154,20 @@ describe("store order list: Complete offline on every unpaid cash storefront ord
     await waitFor(() => expect(completeOffline()).toBeNull(), WAIT);
   }, budget(2));
 
+  // P327 R3 (review A L1): the old OCO-01 opened the five orders one after another in one mounted panel; the per-order
+  // cases each start fresh, so a state that goes stale across opens is read here: two orders opened in a row in one
+  // panel, the second still offering Complete offline
+  it("OCO-01: in one panel, ORD-OCO-1 opened and closed, then ORD-OCO-2 opened, still offers Complete offline", async () => {
+    serveOrders(unpaidCash());
+    render(<OrdersPanel />);
+    await openOrder("ORD-OCO-1");
+    expect(completeOffline(), "ORD-OCO-1 offers Complete offline").not.toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => expect(completeOffline()).toBeNull(), WAIT);
+    await openOrder("ORD-OCO-2");
+    expect(completeOffline(), "ORD-OCO-2, opened second in the same panel, offers Complete offline").not.toBeNull();
+  }, budget(3));
+
   it("OCO-01: Complete offline calls the site route and renders the server's order", async () => {
     const orders = unpaidCash();
     serveOrders(orders);
