@@ -13,6 +13,8 @@
  *
  *   VR-01  every vi.restoreAllMocks() in apps/web's tests is followed by vi.resetAllMocks()
  *   VR-02  that pair does what vitest 2's vi.restoreAllMocks() did, on this vitest
+ *   VR-03  no .each title uses "%%": vitest 4 formats a title token by token and its "%%" takes the next value
+ *          ("75% 0.62 ... (USD undefined)"), where vitest 2 printed "%"; a lone "%" before a space is "%" in both
  */
 import { describe, it, expect, vi } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -50,6 +52,19 @@ describe("P400: vi.restoreAllMocks() under vitest 4", () => {
     }
     expect(calls.length, "the census finds the calls").toBeGreaterThan(100);
     expect(alone, "vi.restoreAllMocks() without vi.resetAllMocks() after it, on the same line").toEqual([]);
+  });
+
+  it("VR-03 RED-BEFORE: no .each title in apps/web's tests uses \"%%\"", () => {
+    const files = testFiles(join(WEB, "src")).filter((f) => f !== __filename);
+    const titled: string[] = [];
+    for (const file of files) {
+      const text = readFileSync(file, "utf8");
+      // An .each table, then its title: the first string literal after the table's closing "])(" or "`(".
+      for (const m of text.matchAll(/\.each\b[\s\S]*?(?:\]\)|`)\(\s*(["'`])((?:\\.|(?!\1)[^\\])*)\1/g)) {
+        if (m[2].includes("%%")) titled.push(`${relative(WEB, file)}: ${m[2]}`);
+      }
+    }
+    expect(titled).toEqual([]);
   });
 
   it("VR-02: restoreAllMocks then resetAllMocks clears calls, puts back a vi.fn's own implementation and restores spies", () => {
