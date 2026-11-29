@@ -309,7 +309,7 @@ describe("CR-2 — the callers hand SupabaseAdminService.signOut the caller's JW
       signupSvc as never,
       authSec as never,
       passwordSvc,
-      { client: {} } as never,
+      { client: { pushSubscription: { deleteMany: vi.fn(async () => ({ count: 0 })) } } } as never,
       supabaseAdmin as never,
       redis as never,
     );
@@ -950,6 +950,9 @@ describe('R0-ID-F4 review F4-C (R0-ID-F7) — a RISC event revokes the sessions 
           order.push('local session deleteMany');
           return { count: 2 };
         }),
+      },
+      pushSubscription: {
+        deleteMany: vi.fn(async () => ({ count: 0 })),
       },
       user: {
         findUnique: vi.fn(async () => ({ ...userRow, metaData: { ...userRow.metaData } })),

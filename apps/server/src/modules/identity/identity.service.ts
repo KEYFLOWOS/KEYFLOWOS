@@ -1343,7 +1343,14 @@ export class IdentityService {
     if (membership.role === 'OWNER') {
       throw new BadRequestException('Cannot remove the owner');
     }
-    await this.prisma.client.membership.delete({ where: { id: membershipId } });
+    await this.prisma.client.$transaction(async (tx) => {
+      await tx.membership.delete({ where: { id: membershipId } });
+      // P361 (FG-PUSH-ROWS-ON-LOGOUT): revoke this business's push subscriptions for the removed member
+      // while preserving any subscriptions they hold for other businesses.
+      await tx.pushSubscription.deleteMany({
+        where: { userId: membership.userId, businessId },
+      });
+    });
     await this.logTeamActivity(businessId, requesterId, 'team', 'member_removed', 'membership', membershipId, `Removed ${membership.user.email} from team`, undefined, { removedEmail: membership.user.email });
     return { success: true };
   }

@@ -264,7 +264,7 @@ export class PushNotificationService {
 
   async sendToUser(userId: string, payload: { title: string; body: string; icon?: string; url?: string }) {
     const allSubs = await this.prisma.client.pushSubscription.findMany({
-      where: { userId },
+      where: { userId, user: { deletedAt: null, bannedAt: null } },
       orderBy: { updatedAt: 'desc' },
     });
     if (allSubs.length === 0 || !this.isConfigured()) {
@@ -312,7 +312,7 @@ export class PushNotificationService {
 
   async sendToBusiness(businessId: string, payload: { title: string; body: string; icon?: string; url?: string }) {
     const subs = await this.prisma.client.pushSubscription.findMany({
-      where: { businessId },
+      where: { businessId, user: { deletedAt: null, bannedAt: null } },
     });
     if (subs.length === 0 || !this.isConfigured()) {
       return { sent: 0, failed: 0 };
@@ -365,7 +365,7 @@ export class PushNotificationService {
     }
 
     const subs = await this.prisma.client.pushSubscription.findMany({
-      where: { businessId, userId: { in: uniqueUserIds } },
+      where: { businessId, userId: { in: uniqueUserIds }, user: { deletedAt: null, bannedAt: null } },
     });
     if (subs.length === 0) {
       return { attempted: 0, sent: 0, failed: 0 };

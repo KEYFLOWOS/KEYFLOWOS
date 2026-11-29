@@ -787,6 +787,17 @@ export class IdentityController {
       failed.push('admin_cutoff');
     }
 
+    // P361 (FG-PUSH-ROWS-ON-LOGOUT): remove all device push rows for this user
+    // server-side so forced 401 sign-outs on this or other devices never keep
+    // receiving web-push notifications after logout. Isolated like the other
+    // local legs so a DB error is audited and never blocks logout.
+    try {
+      await this.prisma.client.pushSubscription.deleteMany({ where: { userId } });
+    } catch (err: any) {
+      this.logger.warn(`Push subscription cleanup failed on logout for ${userId}: ${err instanceof Error ? err.message : err}`);
+      failed.push('push_subscriptions');
+    }
+
     // Then the provider. auth-js admin.signOut(jwt, scope) takes the user's
     // ACCESS JWT, not their id: GoTrue revokes, for 'global', every session of
     // the user that JWT belongs to, which ends their refresh tokens at

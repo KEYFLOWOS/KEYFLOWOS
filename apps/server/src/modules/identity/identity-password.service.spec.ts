@@ -86,7 +86,10 @@ function build(over: Record<string, any> = {}) {
   const policy = { validate: vi.fn(async () => undefined), ...over.policy };
   // The local User row: active unless a case says otherwise.
   const prisma = {
-    client: { user: { findUnique: vi.fn(async () => ({ deletedAt: null, bannedAt: null })), ...over.user } },
+    client: {
+      user: { findUnique: vi.fn(async () => ({ deletedAt: null, bannedAt: null })), ...over.user },
+      pushSubscription: { deleteMany: vi.fn(async () => ({ count: 0 })), ...over.pushSubscription },
+    },
   };
   // One in-memory keyspace: the logout revocation marker, the recovery request
   // record and the single-use claim. Empty (no marker) unless a case says otherwise.

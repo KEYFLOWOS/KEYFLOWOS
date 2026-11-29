@@ -341,6 +341,9 @@ export class IdentityPasswordService {
     await this.bestEffort(userId, 'write the logout cutoff', () =>
       this.redis.setex(logoutRevocationKey(userId), LOGOUT_REVOCATION_TTL_SECONDS, logoutRevocationValue(Date.now())),
     );
+    await this.bestEffort(userId, 'remove push subscriptions after password reset', () =>
+      this.prisma.client.pushSubscription.deleteMany({ where: { userId } }),
+    );
     if (email) {
       await this.bestEffort(userId, 'consume the recovery request', () => this.redis.del(recoveryRequestKey(email)));
     }
@@ -639,6 +642,9 @@ export class IdentityPasswordService {
     const providerSignedOut = await this.revokeProviderSessions(args.accessToken, 'others', args.userId, 'Password change');
 
     await this.admin.updateUserPassword(args.userId, args.newPassword);
+    await this.bestEffort(args.userId, 'remove push subscriptions after password change', () =>
+      this.prisma.client.pushSubscription.deleteMany({ where: { userId: args.userId } }),
+    );
     return { providerSignedOut };
   }
 
