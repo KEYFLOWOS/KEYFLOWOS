@@ -155,6 +155,12 @@ describe("P323 R3: the scrub walk is bounded, and reads the shapes it missed", (
     expect(crumb.data.arguments.length, "cut to the budget").toBeLessThan(2_001);
     expect(crumb.data.arguments.at(-1)).toBe("[Truncated]");
     expect(crumb.data.arguments[0]).toBe("v0");
+    // An object is cut too: past the budget its remaining keys are neither read nor scrubbed.
+    const wide = Object.fromEntries(Array.from({ length: 50_000 }, (_, i) => [`k${i}`, i]));
+    const { out: wideOut, calls } = replaces(() => scrubBreadcrumb({ category: "console", data: { arguments: [wide] } }) as { data: { arguments: Array<Record<string, unknown>> } });
+    expect(Object.keys(wideOut.data.arguments[0]).length, "cut to the budget").toBeLessThan(2_002);
+    expect(wideOut.data.arguments[0]["[Truncated]"]).toBe("[Truncated]");
+    expect(calls, `${calls} replace passes`).toBeLessThan(2_000 * 2 * 40);
     const spans = (n: number) => Array.from({ length: n }, (_, i) => ({ op: "http.client", description: `GET /x/${i}` }));
     const whole = scrubEvent({ type: "transaction", spans: spans(5_000) }) as { spans: unknown[] };
     expect(whole.spans).toHaveLength(5_000);
