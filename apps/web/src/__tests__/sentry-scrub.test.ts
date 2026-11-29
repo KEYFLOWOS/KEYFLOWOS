@@ -17,13 +17,30 @@
  *                      secrets afterwards; what is not secret stays
  *   SC-04  RED-BEFORE  a breadcrumb: data.url, data.from, data.to and its message are scrubbed
  *   SC-05  RED-BEFORE  every runtime's options carry the scrubber, and no sendDefaultPii
+ * Round 2 (WEDGE B):
+ *   SC-07  RED-BEFORE  F1: request.cookies, request.data and request.query_string are deleted; the request headers are
+ *                      an allowlist (user-agent, accept, accept-language, content-type, content-length, host, origin,
+ *                      referer), any case; span, trace and breadcrumb data lose http.query, url.query, http.fragment and
+ *                      http.request.header.*
+ *   SC-08  RED-BEFORE  F2: a long string is scrubbed in bounded work: it is cut to SCRUB_MAX_CHARS first, and the email
+ *                      pattern is linear (bounded, anchored, only tried where an @ or %40 is); 1 MB strings of each
+ *                      adversarial shape return cut, well under a generous limit
+ *   SC-09  RED-BEFORE  F3: a value under a secret-named key is [Filtered] (access_token, password, token, api_key,
+ *                      client_secret, cookie, authorization, session, otp, signature, at any depth, in arrays); a
+ *                      secret pair in any form (name=, name:, "name":"…", Bearer …), with any prefix (api_key,
+ *                      client_secret) and the extra names (apikey, otp, invite, signature, session_id, pwd) is [Filtered]
+ *   SC-10  RED-BEFORE  F4: class instances, a Map and a URL are scrubbed too; object keys are scrubbed; a value deeper
+ *                      than the walk is [Filtered], never passed; a stack frame's filename keeps its route segment
+ *                      (source maps match it) and loses only its query
+ *   SC-11  RED-BEFORE  F5: no token or query survives a path with no leading slash, encoded or doubled slashes, upper
+ *                      case, a user:pass@ URL, a ws:// or wss:// URL, or a scheme-less host/path URL
  * Review A (same MAJOR):
  *   SC-06  pin         PayPal's return (?token=, PayerID) and every OAuth callback's ?code= and ?state= (the web's
  *                      auth/callback, api/…/callback and social oauth callback pages, and the API's callback routes)
  *                      leave nothing of either
  */
 import { describe, it, expect } from "vitest";
-import { scrubUrl, scrubEvent, scrubBreadcrumb, TOKEN_PATHS, sentryOptions } from "@/lib/sentry-options";
+import { scrubUrl, scrubEvent, scrubBreadcrumb, TOKEN_PATHS, sentryOptions, SCRUB_MAX_CHARS } from "@/lib/sentry-options";
 
 const TOKEN = "tok_9f8e7d6c5b4a3210";
 const EMAIL = "ada.byron@example.test";
@@ -178,6 +195,117 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
       const out = scrubUrl(form);
       for (const secret of [TOKEN, PAYPAL, CODE, STATE, "PAYER123"]) expect(out, `no ${secret} in ${out}`).not.toContain(secret);
     }
+  });
+
+  it("SC-07 RED-BEFORE (F1): cookies, body and query_string are deleted, headers are an allowlist, query data keys go", () => {
+    const event = {
+      request: {
+        url: "https://k.example/app", method: "POST", query_string: "PayerID=P1&state=S1",
+        cookies: { kf_token: "JWT1", kf_admin_token: "ADM1" }, data: { password: "PW1", card: "4111" },
+        headers: {
+          Cookie: "kf_token=JWT1", Authorization: "Bearer B1", "proxy-authorization": "Basic B1", "Set-Cookie": "s=1", "X-Forwarded-For": "203.0.113.9",
+          "x-real-ip": "203.0.113.9", "X-Custom-Secret": "C1", "User-Agent": "UA", Accept: "text/html", "content-type": "application/json", Host: "k.example",
+        },
+      },
+      contexts: { trace: { data: { "http.query": "?PayerID=P1", "url.query": "state=S1", "http.fragment": "#f", "http.request.header.cookie": "JWT1", "http.request.method": "POST" } } },
+      spans: [{ data: { "http.query": "?x=P1", "http.request.header.authorization": "Bearer B1", "url.full": "https://k.example/app?x=1" } }],
+      breadcrumbs: [{ category: "http", data: { "http.query": "?PayerID=P1", url: "https://k.example/app", method: "GET" } }],
+    };
+    const out = scrubEvent(event) as unknown as Record<string, Record<string, unknown>> & typeof event;
+    const text = JSON.stringify(out);
+    for (const secret of ["JWT1", "ADM1", "PW1", "4111", "B1", "P1", "S1", "203.0.113.9", "C1"]) expect(text, `no ${secret}`).not.toContain(secret);
+    expect("cookies" in out.request).toBe(false);
+    expect("data" in out.request).toBe(false);
+    expect("query_string" in out.request).toBe(false);
+    expect(Object.keys(out.request.headers as object).sort()).toEqual(["Accept", "Host", "User-Agent", "content-type"]);
+    expect(out.request.method).toBe("POST");
+    expect(out.contexts.trace.data).toEqual({ "http.request.method": "POST" });
+    expect(Object.keys(out.spans[0].data)).toEqual(["url.full"]);
+    expect(out.breadcrumbs[0].data).toEqual({ url: "https://k.example/app", method: "GET" });
+    const crumb = scrubBreadcrumb({ data: { "http.query": "?state=S1", "http.fragment": "#a", url: "/x" } }) as { data: Record<string, unknown> };
+    expect(crumb.data).toEqual({ url: "/x" });
+  });
+
+  it.each([
+    ["A run of letters", "A".repeat(1_000_000)],
+    ["A run of word characters around @", `${"a.".repeat(250_000)}@`],
+    ["many @s", "a@".repeat(500_000)],
+    ["a long path", `/${"pay/".repeat(200_000)}`],
+    ["a long query", `https://k.example/x?${"a=b&".repeat(250_000)}`],
+  ])("SC-08 RED-BEFORE (F2): %s (1 MB) is scrubbed in bounded work", (_label, text) => {
+    const started = performance.now();
+    const out = scrubUrl(text);
+    const took = performance.now() - started;
+    expect(out.length, "cut first").toBeLessThanOrEqual(SCRUB_MAX_CHARS + 32);
+    // A generous ceiling: a linear scrub of SCRUB_MAX_CHARS takes milliseconds; the quadratic one took seconds to minutes.
+    expect(took, `took ${Math.round(took)} ms`).toBeLessThan(1500);
+  });
+
+  it("SC-08 RED-BEFORE (F2): the email pattern is still applied where it should be", () => {
+    expect(scrubUrl("contact ada.byron+x@example.test now")).toBe("contact [email] now");
+    expect(scrubUrl("ada%40example.test")).toBe("[email]");
+    expect(scrubUrl("no at sign here")).toBe("no at sign here");
+  });
+
+  it("SC-09 RED-BEFORE (F3): values under secret-named keys, and every form of a secret pair, are filtered", () => {
+    const crumb = {
+      category: "console", message: "session",
+      data: { arguments: ["session", { access_token: "AT1", password: "PW2", token: "TK3", nested: { api_key: "AK4", client_secret: "CS5", sessionId: "SID6", otp: "OTP7", signature: "SIG8", cookie: "CK9", Authorization: "AUTH10", ok: "kept" } }] },
+    };
+    const out = JSON.stringify(scrubBreadcrumb(crumb));
+    for (const secret of ["AT1", "PW2", "TK3", "AK4", "CS5", "SID6", "OTP7", "SIG8", "CK9", "AUTH10"]) expect(out, `no ${secret}`).not.toContain(secret);
+    expect(out).toContain("kept");
+    expect(out).toContain("[Filtered]");
+    const forms = [
+      '{"token":"JT1","x":1}', "token: JT2", "Authorization: Bearer JT3", "Bearer JT4", "api_key=JT5", "client_secret=JT6",
+      "apikey=JT7", "otp=JT8", "invite=JT9", "signature=JT10", "session_id=JT11", "pwd=JT12", "x-api-key: JT13", '"access_token": "JT14"',
+      "refreshToken=JT15", "PASSWORD=JT16",
+    ];
+    for (const form of forms) {
+      const scrubbed = scrubUrl(`message ${form} end`);
+      expect(scrubbed, form).not.toMatch(/JT\d+/);
+      expect(scrubbed, form).toMatch(/^message .*end$/);
+    }
+  });
+
+  it("SC-10 RED-BEFORE (F4): instances, a Map and a URL are scrubbed; keys too; deep values filtered; frame filenames keep their route", () => {
+    class Holder { url = `https://k.example/pay/link/${TOKEN}?email=${EMAIL}`; }
+    const deep: Record<string, unknown> = {};
+    let cursor = deep;
+    for (let i = 0; i < 40; i += 1) { const next: Record<string, unknown> = {}; cursor.n = next; cursor = next; }
+    cursor.secret = `/quote/${TOKEN}`;
+    const event = {
+      extra: {
+        holder: new Holder(),
+        map: new Map([["link", `/order/${TOKEN}?email=${EMAIL}`]]),
+        url: new URL(`https://k.example/site/preview/${TOKEN}#access_token=${ACCESS}`),
+        [`/pay/link/${TOKEN}`]: "a key with a token",
+        [EMAIL]: "a key with an email",
+        deep,
+      },
+      exception: { values: [{ stacktrace: { frames: [{ filename: "app:///_next/static/chunks/app/pay/link/[token]/page-abc.js?v=1", abs_path: "https://k.example/_next/static/chunks/app/quote/[token]/page.js?dpl=x", function: "Pay" }] } }] },
+    };
+    const out = scrubEvent(event);
+    clean(out);
+    const frame = (out as typeof event).exception.values[0].stacktrace.frames[0];
+    expect(frame.filename).toBe("app:///_next/static/chunks/app/pay/link/[token]/page-abc.js");
+    expect(frame.abs_path).toBe("https://k.example/_next/static/chunks/app/quote/[token]/page.js");
+    expect(JSON.stringify(out)).toContain("[Filtered]");
+  });
+
+  it.each([
+    ["no leading slash", `GET pay/link/${TOKEN}`, `GET pay/link/<token>`],
+    ["encoded slashes", `%2Fpay%2Flink%2F${TOKEN}`, `%2Fpay%2Flink%2F<token>`],
+    ["doubled slashes", `//pay//link//${TOKEN}`, `//pay//link//<token>`],
+    ["upper case", `/PAY/LINK/${TOKEN.toUpperCase()}`, `/PAY/LINK/<token>`],
+    ["a user:pass@ URL", `https://user:hunter2@k.example/pay/link/${TOKEN}`, `https://k.example/pay/link/<token>`],
+    ["a ws:// URL", `ws://k.example/socket?token=${TOKEN}`, `ws://k.example/socket`],
+    ["a wss:// URL", `wss://k.example/order/${TOKEN}#x`, `wss://k.example/order/<token>`],
+    ["a scheme-less URL", `k.example/pay/link/${TOKEN}?PayerID=PAYER1`, `k.example/pay/link/<token>`],
+  ])("SC-11 RED-BEFORE (F5): %s", (_label, input, expected) => {
+    const out = scrubUrl(input);
+    expect(out).toBe(expected);
+    for (const secret of [TOKEN, TOKEN.toUpperCase(), "hunter2", "PAYER1"]) expect(out).not.toContain(secret);
   });
 });
 
