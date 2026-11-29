@@ -72,11 +72,22 @@ function installedVersion(fromPkgJson: string, name: string): string {
   return pkg.version ?? '';
 }
 
-function lockfileVersions(pkgName: string): string[] {
-  const lock = readFileSync(LOCKFILE, 'utf8');
+function parseLockfileVersions(lockContent: string, pkgName: string): string[] {
+  const pkgIdx = lockContent.indexOf('\npackages:\n');
+  if (pkgIdx < 0) {
+    throw new Error('pnpm-lock.yaml missing top-level packages: section');
+  }
+  const body = lockContent.slice(pkgIdx);
   const escaped = pkgName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(`^ {2}'?${escaped}@(\\d+\\.\\d+\\.\\d+[^:'\\s(]*)'?:`, 'gm');
-  return [...new Set([...lock.matchAll(re)].map((m) => m[1]))];
+  const re = new RegExp(
+    `^ {2}['"]?${escaped}@(\\d+\\.\\d+\\.\\d+[^:'"\\s(]*)(?:\\([^'"\\r\\n:]*\\))?['"]?:`,
+    'gm',
+  );
+  return [...new Set([...body.matchAll(re)].map((m) => m[1]))];
+}
+
+function lockfileVersions(pkgName: string): string[] {
+  return parseLockfileVersions(readFileSync(LOCKFILE, 'utf8'), pkgName);
 }
 
 function walkNonTestSourceFiles(dir: string): string[] {
@@ -94,7 +105,7 @@ function walkNonTestSourceFiles(dir: string): string[] {
   return out;
 }
 
-describe('P303: semver comparator helper', () => {
+describe('P303: semver comparator and lockfile parser helpers', () => {
   it('compares simple ranges and rejects prereleases, wildcards, and compound ranges', () => {
     expect(atLeast('2.17.3', '2.18.2')).toBe(false);
     expect(atLeast('^2.18.2', '2.18.2')).toBe(true);
@@ -108,6 +119,26 @@ describe('P303: semver comparator helper', () => {
     for (const bad of ['<3.0.0', '>2.18.2', '2.x', '*', '', 'latest', '>=2.18.2 <3', '2.18.2 || 1.0.0']) {
       expect(atLeast(bad, '2.0.0'), `"${bad}" must be refused`).toBe(false);
     }
+  });
+
+  it('parseLockfileVersions ignores overrides: and reads both packages: and peer-suffixed snapshots: entries', () => {
+    const sample = [
+      'lockfileVersion: "9.0"',
+      'overrides:',
+      '  tar@7.5.13: ^7.5.19',
+      'packages:',
+      "  '@sentry/nestjs@10.75.2':",
+      '    resolution: {}',
+      '  "tar@7.5.21":',
+      '    resolution: {}',
+      'snapshots:',
+      "  '@sentry/nestjs@10.75.2(@nestjs/common@11.1.19)(@nestjs/core@11.1.19)':",
+      '    dependencies: {}',
+      "  '@sentry/nestjs@10.53.1(@nestjs/core@11.1.19)':",
+      '    dependencies: {}',
+    ].join('\n');
+    expect(parseLockfileVersions(sample, 'tar')).toEqual(['7.5.21']);
+    expect(parseLockfileVersions(sample, '@sentry/nestjs')).toEqual(['10.75.2', '10.53.1']);
   });
 });
 
@@ -156,6 +187,11 @@ describe('P303: server runtime critical dependencies and Sentry parity are pinne
     const expressPkg = serverReq.resolve('express/package.json');
     const expressProxyAddr = installedVersion(expressPkg, 'proxy-addr');
     expect(atLeast(expressProxyAddr, '2.0.8'), `server express resolves proxy-addr@${expressProxyAddr}`).toBe(true);
+
+    const nestPlatformPkg = serverReq.resolve('@nestjs/platform-express/package.json');
+    const nestExpressPkg = createRequire(nestPlatformPkg).resolve('express/package.json');
+    const nestProxyAddr = installedVersion(nestExpressPkg, 'proxy-addr');
+    expect(atLeast(nestProxyAddr, '2.0.8'), `nest platform-express resolves proxy-addr@${nestProxyAddr}`).toBe(true);
 
     const mcpPkg = serverReq.resolve('@modelcontextprotocol/sdk/package.json');
     const mcpExpressPkg = createRequire(mcpPkg).resolve('express/package.json');
