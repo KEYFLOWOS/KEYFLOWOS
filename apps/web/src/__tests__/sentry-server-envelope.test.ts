@@ -123,7 +123,11 @@ describe("P323 R2 F1: the server runtime sends no cookie, credential, body or qu
     expect(items("event").length).toBeGreaterThan(0);
     expect(items("transaction").length).toBeGreaterThan(0);
     expect(text).not.toContain(S.quote);
-    expect(text).not.toMatch(/next-router-state-tree|next_router_state_tree|"next-url"|x-nextjs/i);
+    // Structurally (header names appear in this file's own source lines, which the SDK sends as context lines):
+    const headers = (items("event")[0].request as { headers: Record<string, unknown> }).headers;
+    expect(Object.keys(headers).map((h) => h.toLowerCase()).sort()).toEqual(["user-agent"]);
+    const data = (items("transaction")[0].contexts as Record<string, { data: Record<string, unknown> }>).trace.data;
+    for (const gone of ["http.request.header.next_router_state_tree", "http.request.header.next_url", "next-url"]) expect(data, gone).not.toHaveProperty(gone);
   });
 
   it("SV-04 pin: the redirect to login with an OAuth code URL-encoded in from sends no code or state", async () => {

@@ -54,6 +54,8 @@ export const TOKEN_PATHS: ReadonlyArray<readonly [string, RegExp]> = [
   ["api: marketplace/order-status/:token", mask("marketplace", "order-status")],
   ["api: commerce/public/invoice-link/:token", mask("commerce", "public", "invoice-link")],
   ["api: payments/public/invoice-link/:token", mask("payments", "public", "invoice-link")],
+  // P323 R2 (review A, item 4): the PayPal order id a capture names is a payment capability too.
+  ["api: payments/public/invoice-link/:token/paypal/capture/:orderId", mask("paypal", "capture")],
   ["api: commerce/public/quotes/:token", mask("commerce", "public", "quotes")],
   ["api: site/presence/preview/:token", mask("site", "presence", "preview")],
   ["api: marketing/unsubscribe/:token", mask("marketing", "unsubscribe")],
@@ -76,7 +78,7 @@ const CUT = "…[cut]";
  */
 const URL_OR_PATH = /(?:(?<![\w+.-])[a-z][a-z0-9+.-]{0,15}:\/\/|(?<![\w:/.@%-])\/|(?<![\w@.%/-])(?:[a-z0-9-]{1,63}\.){1,8}[a-z]{2,24}(?::\d{1,5})?\/)[^\s"'<>]*/gi;
 /** The names a secret is carried under, in a pair or as an object key. */
-const SECRET_NAME = String.raw`[\w-]{0,40}?(?:token|secret|password|passwd|pwd|api[-_]?key|apikey|key|otp|invite|signature|session(?:[-_]?id)?|code|email|auth)`;
+const SECRET_NAME = String.raw`[\w-]{0,40}?(?:token|secret|password|passwd|pwd|api[-_]?key|apikey|key|otp|invite|signature|session(?:[-_]?id)?|code|email|auth|state|payerid)`;
 /** `"name": "value"` (JSON). */
 const SECRET_JSON = new RegExp(String.raw`"(${SECRET_NAME})"\s*:\s*"[^"]*"`, "gi");
 /** `name=value` and `name: value`, the value up to a separator. A name starts a word, so it is tried once per word. */
@@ -87,30 +89,57 @@ const CREDENTIAL = /\b(Bearer|Basic)\s+[\w.~+/=-]+/gi;
 const EMAIL = /(?<![\w.+-])[\w.+-]{1,64}(?:@|%40)[\w-]{1,63}(?:\.[\w-]{1,63}){1,8}/gi;
 /** A key whose value is a secret, whatever the value looks like (F3). */
 const SECRET_KEY = /token|secret|password|passwd|pwd|authorization|cookie|api[-_]?key|session|otp|signature/i;
-/** Span, trace and breadcrumb data keys that carry a query, a fragment or a request header (F1): dropped. */
-const DROP_KEY = /^(?:http\.query|url\.query|http\.fragment|http\.request\.header\..*|http\.response\.header\.set-cookie)$/i;
-/** The request headers kept (F1): none carries a credential or the client's address. Any case. */
-const HEADER_ALLOW = new Set(["user-agent", "accept", "accept-language", "content-type", "content-length", "host", "origin", "referer"]);
+/**
+ * Keys dropped wherever they are (F1; review A R2 item 2): a query, a fragment or a request header in span, trace and
+ * breadcrumb data, and Next's router state (next-router-state-tree: URL-encoded JSON of the route's params, such as
+ * a quote's token; next-url; x-nextjs-*), as a header or an attribute.
+ */
+const DROP_KEY = /^(?:http\.query|url\.query|http\.fragment|http\.(?:request|response)\.header\..*|next[-_]router[-_]state[-_]tree|next[-_]url|x[-_]nextjs[-_].*)$/i;
+/** The headers kept, in any `headers` object (review A R2 item 1): exactly these four, any case; every other goes. */
+const HEADER_ALLOW = new Set(["user-agent", "accept", "accept-language", "content-type"]);
 /** Stack-frame file keys: they keep their route segment (source maps are matched on it); only a query goes. */
 const FRAME_FILE_KEYS = new Set(["filename", "abs_path"]);
 /** How deep the walk goes; anything deeper is filtered, never passed (F4). */
 const MAX_DEPTH = 20;
 
 const cut = (text: string) => (text.length > SCRUB_MAX_CHARS ? text.slice(0, SCRUB_MAX_CHARS) + CUT : text);
+/**
+ * Percent-encoded text decoded (review A R2 item 3: an OAuth callback URL, with its code, encoded inside the login
+ * redirect's `from`), up to three times for double encoding. Each run of escapes is decoded on its own: linear, and a
+ * malformed one is left as it is.
+ */
+function decoded(text: string): string {
+  let out = text;
+  for (let pass = 0; pass < 3 && /%[0-9a-f]{2}/i.test(out); pass += 1) {
+    const next = out.replace(/(?:%[0-9a-f]{2})+/gi, (run) => {
+      try {
+        return decodeURIComponent(run);
+      } catch {
+        return run;
+      }
+    });
+    if (next === out) break;
+    out = cut(next);
+  }
+  return out;
+}
 /** A URL's user:pass@, query and fragment removed. */
 const bareUrl = (url: string) => url.replace(/^([a-z][a-z0-9+.-]{0,15}:\/\/)[^/@\s]*@/i, "$1").replace(/[?#].*$/, "");
 
-/** One text, scrubbed: cut first; every URL bare; every capability segment masked; no secret pair, credential or email. */
+/**
+ * One text, scrubbed: cut first, then decoded; every URL bare; every capability segment masked; no secret pair,
+ * credential or email. A pass can lengthen the text ("<token>", "[Filtered]"): it is cut after each one, so no pass
+ * reads past the cap and what is sent stays bounded.
+ */
 export function scrubUrl(text: string): string {
-  let out = cut(text).replace(URL_OR_PATH, bareUrl);
-  // Masking can lengthen a text (each token becomes "<token>"): cut after each pass, so no pass reads past the cap.
+  let out = cut(decoded(cut(text)));
+  out = cut(out.replace(URL_OR_PATH, bareUrl));
   for (const [, pattern] of TOKEN_PATHS) out = cut(out.replace(pattern, "$1<token>"));
-  out = out
-    .replace(SECRET_JSON, '"$1":"[Filtered]"')
-    .replace(CREDENTIAL, "$1 [Filtered]")
-    .replace(SECRET_PAIR, "$1$2[Filtered]");
-  if (out.includes("@") || /%40/i.test(out)) out = out.replace(EMAIL, "[email]");
-  return cut(out);
+  out = cut(out.replace(SECRET_JSON, '"$1":"[Filtered]"'));
+  out = cut(out.replace(CREDENTIAL, "$1 [Filtered]"));
+  out = cut(out.replace(SECRET_PAIR, "$1$2[Filtered]"));
+  if (out.includes("@") || /%40/i.test(out)) out = cut(out.replace(EMAIL, "[email]"));
+  return out;
 }
 
 /** A stack frame's file: its route segment kept, its user:pass@, query and fragment gone. */
@@ -139,6 +168,10 @@ function scrubDeep(value: unknown, depth = 0, key = ""): unknown {
   const out: Record<string, unknown> = {};
   for (const [name, item] of entries) {
     if (DROP_KEY.test(name)) continue;
+    if (/^headers$/i.test(name)) {
+      out[name] = allowedHeaders(item);
+      continue;
+    }
     out[scrubUrl(name)] = SECRET_KEY.test(name) ? "[Filtered]" : scrubDeep(item, depth + 1, name);
   }
   return out;
