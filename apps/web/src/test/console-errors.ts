@@ -3,58 +3,123 @@
  * console.error (vi.spyOn(console, "error").mockImplementation(() => {})) and never looked at what was said, so an
  * error the code logged on the path under test passed unseen.
  *
- * vitest.setup.ts records every console.error a test makes. After the test, each one must match a pattern the test
+ * vitest.setup.ts records every console.error. After each test, each call the test made must match a pattern the test
  * declared with allowConsoleError, or the test fails; and each declared pattern must have matched at least once (an
  * allowance that matches nothing is stale, and fails too). Nothing is allowed globally.
  *
+ * Round 2 (review A):
+ * - a call made outside a test (at module scope, in beforeAll or afterAll, or after a test's check, by a late timer)
+ *   fails the file's next test at its start, or the file at its end (afterAll); a call made after the file's last hook
+ *   (while the worker tears the environment down) is out of reach of any hook;
+ * - allowances are per test (allowConsoleError outside a test throws), and one that matches the empty string or an
+ *   unrelated sentinel, or is stateful (the g or y flag), is refused;
+ * - consoleErrors() returns a frozen copy; the real recorder's reset, check and install are in
+ *   console-errors-harness.ts, which only vitest.setup.ts imports (console-errors.test.ts pins it);
+ * - after every test, vitest.setup.ts checks at run time that console.error is still the recorder (any spy,
+ *   assignment or defineProperty), puts it back, and fails the test.
+ * console.warn is not recorded, by design: P297's ruling covers console.error, where React reports act() and
+ * rendering errors; warnings (deprecations, library notices) are out of its scope.
+ *
  * The recorder is a plain function installed once, not a vi spy, so vi.restoreAllMocks() in a test does not remove
- * it. Tests do not spy on console.error themselves (src/test/__tests__/console-errors.test.ts checks every test file).
+ * it. Tests do not spy on console.error themselves (src/test/__tests__/console-errors.test.ts checks every file).
  */
 import { format } from "node:util";
 
 type Allowance = { pattern: RegExp; seen: number };
-type State = { said: string[]; allowed: Allowance[]; installed: boolean };
+type Target = { error: (...args: unknown[]) => void };
 
-const KEY = Symbol.for("keyflowos.p297.consoleErrors");
-const g = globalThis as unknown as Record<symbol, State | undefined>;
-const state: State = (g[KEY] ??= { said: [], allowed: [], installed: false });
+/** A line any undeclared call is unlikely to say: an allowance that matches it (or "") is too wide to mean anything. */
+const SENTINEL = "zzz unrelated";
 
-/** Installs the recorder (once per worker). The real console.error still prints anything not allowed. */
-export function installConsoleErrorRecorder(): void {
-  if (state.installed) return;
-  state.installed = true;
-  const real = console.error.bind(console);
-  console.error = (...args: unknown[]) => {
-    const said = format(...args);
-    state.said.push(said);
-    if (!state.allowed.some((a) => a.pattern.test(said))) real(...args);
+/** A console.error recorder over a console (the real one is made by console-errors-harness.ts, over console). */
+export function createConsoleErrorRecorder(target: Target) {
+  let said: string[] = [];
+  let outside: string[] = [];
+  let allowed: Allowance[] = [];
+  let inTest = false;
+  let real: (...args: unknown[]) => void = () => {};
+  function p297_console_error_recorder(...args: unknown[]) {
+    const line = format(...args);
+    if (!inTest) {
+      outside.push(line);
+      real(...args);
+      return;
+    }
+    said.push(line);
+    if (!allowed.some((a) => a.pattern.test(line))) real(...args);
+  }
+  const put = () => {
+    Object.defineProperty(target, "error", { value: p297_console_error_recorder, writable: true, configurable: true, enumerable: true });
+  };
+  return {
+    /** Puts the recorder in place of target.error (the one it replaces still prints anything not allowed). */
+    install() {
+      if (target.error === p297_console_error_recorder) return;
+      real = target.error.bind(target);
+      put();
+    },
+    isInstalled: () => target.error === p297_console_error_recorder,
+    restore: put,
+    allow(...patterns: RegExp[]) {
+      if (!inTest) throw new Error("allowConsoleError is per test: call it inside a test (or in a beforeEach or afterEach)");
+      for (const pattern of patterns) {
+        if (pattern.global || pattern.sticky) {
+          throw new Error(`allowConsoleError(${pattern}): a stateful pattern (g or y flag) matches by turns; drop the flag`);
+        }
+        if (pattern.test("") || pattern.test(SENTINEL)) {
+          throw new Error(`allowConsoleError(${pattern}) is too wide: it matches "" or "${SENTINEL}"`);
+        }
+        allowed.push({ pattern, seen: 0 });
+      }
+    },
+    /** The calls this test has made so far, formatted as printed (a frozen copy). */
+    said: (): readonly string[] => Object.freeze([...said]),
+    /** Starts a test; answers the calls made outside a test since the last check. */
+    beginTest(): string[] {
+      const out = outside;
+      outside = [];
+      said = [];
+      allowed = [];
+      inTest = true;
+      return out;
+    },
+    /** Ends a test; answers its undeclared calls and the allowances that matched nothing. */
+    endTest(): { undeclared: string[]; unused: string[] } {
+      const undeclared: string[] = [];
+      for (const line of said) {
+        const match = allowed.find((a) => a.pattern.test(line));
+        if (match) match.seen += 1;
+        else undeclared.push(line);
+      }
+      const unused = allowed.filter((a) => a.seen === 0).map((a) => String(a.pattern));
+      said = [];
+      allowed = [];
+      inTest = false;
+      return { undeclared, unused };
+    },
+    /** The file's end: answers the calls made outside a test since the last check. */
+    endFile(): string[] {
+      const out = outside;
+      outside = [];
+      inTest = false;
+      return out;
+    },
   };
 }
+export type ConsoleErrorRecorder = ReturnType<typeof createConsoleErrorRecorder>;
+
+const KEY = Symbol.for("keyflowos.p297.consoleErrors");
+const g = globalThis as unknown as Record<symbol, ConsoleErrorRecorder | undefined>;
+const recorder = () => (g[KEY] ??= createConsoleErrorRecorder(console as unknown as Target));
 
 /** Declares console.error output this test expects (each pattern must match at least one call). */
 export function allowConsoleError(...patterns: RegExp[]): void {
-  for (const pattern of patterns) state.allowed.push({ pattern, seen: 0 });
+  recorder().allow(...patterns);
 }
 
-/** Every console.error this test has made so far, formatted as printed. */
+/** Every console.error this test has made so far, formatted as printed (a frozen copy). */
 export function consoleErrors(): readonly string[] {
-  return state.said;
-}
-
-export function resetConsoleErrors(): void {
-  state.said = [];
-  state.allowed = [];
-}
-
-/** The undeclared calls and the allowances that matched nothing (empty both when the test is clean). */
-export function consoleErrorProblems(): { undeclared: string[]; unused: string[] } {
-  const undeclared: string[] = [];
-  for (const said of state.said) {
-    const match = state.allowed.find((a) => a.pattern.test(said));
-    if (match) match.seen += 1;
-    else undeclared.push(said);
-  }
-  return { undeclared, unused: state.allowed.filter((a) => a.seen === 0).map((a) => String(a.pattern)) };
+  return recorder().said();
 }
 
 /**
