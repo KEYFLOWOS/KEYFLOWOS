@@ -179,7 +179,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         e.preventDefault();
         if (keyEnabledRef.current) setOpen((prev) => !prev);
       } else if (e.key === "Escape") {
-        if (isComposingKey(e)) return;
+        if (e.defaultPrevented || isComposingKey(e) || modalDialogOpen()) return;
         cancelVoiceAndPtt();
       }
     };

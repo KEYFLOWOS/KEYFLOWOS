@@ -72,10 +72,11 @@ export function RecordDetailDrawer({
   width = "md",
 }: RecordDetailDrawerProps) {
   const isMobile = useIsMobile();
+  const layerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = `record-detail-${entity}`;
 
-  useOverlayLayer(open, panelRef, onClose);
+  useOverlayLayer(open, layerRef, onClose);
 
   useEffect(() => {
     if (!open) return;
@@ -177,6 +178,7 @@ export function RecordDetailDrawer({
     <AnimatePresence>
       {open && (
         <div
+          ref={layerRef}
           className={isMobile ? "fixed inset-0 z-50 flex items-end" : "fixed inset-0 z-50 flex justify-end"}
           role="dialog"
           aria-modal="true"

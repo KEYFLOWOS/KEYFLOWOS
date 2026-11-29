@@ -70,7 +70,7 @@ export function ReferContactDialog({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       role="dialog"
       aria-modal="true"
-      onClick={onClose}
+      onClick={submitting ? undefined : onClose}
     >
       <div
         className="w-full max-w-md rounded-xl bg-background border border-border p-5 space-y-4"

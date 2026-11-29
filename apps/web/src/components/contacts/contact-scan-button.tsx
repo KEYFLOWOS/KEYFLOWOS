@@ -32,19 +32,6 @@ export function ContactScanButton({ businessId, onScanSuccess }: ContactScanButt
   const galleryInputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setMounted(true), []);
-
-  useOverlayLayer(open && mounted, dialogRef, () => setOpen(false));
-
-  useEffect(() => {
-    if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open]);
-
   const reset = useCallback(() => {
     setImage(null);
     setPreview(null);
@@ -55,6 +42,19 @@ export function ContactScanButton({ businessId, onScanSuccess }: ContactScanButt
     setOpen(false);
     reset();
   }, [reset]);
+
+  useEffect(() => setMounted(true), []);
+
+  useOverlayLayer(open && mounted, dialogRef, handleClose);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
 
   const handleCapture = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];

@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useNavigationContext } from "@/lib/navigation-context";
 import { useThemeColors } from "@/lib/theme-context";
 import { usePlanLimitHandler } from "./use-plan";
-import { hasOpenLayers, isComposingKey, useOverlayLayer } from "@/components/ui/overlay-stack";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   clearStoredBusinessId,
   dismissSessionToasts,
@@ -435,10 +435,6 @@ export function useAppLayout(): AppLayoutState {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "n") {
         e.preventDefault();
         setAddMenuOpen((v) => !v);
-      }
-      if (e.key === "Escape") {
-        if (e.defaultPrevented || isComposingKey(e) || hasOpenLayers()) return;
-        setAddMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handler);
