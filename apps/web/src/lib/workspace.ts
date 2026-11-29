@@ -248,8 +248,10 @@ export async function refreshAccessToken(): Promise<boolean> {
   if (typeof window === "undefined") return false;
   const refreshToken = getStoredRefreshToken();
   if (!refreshToken) return false;
-  // The user this refresh is for, as the stored access token names them.
-  const startedFor = tokenSubject(getStoredToken());
+  // The user this refresh is for, as the stored access token names them, and that token itself (R3: an opaque token,
+  // or none, names no user, so only the very token the refresh started with identifies its session).
+  const startedWith = getStoredToken();
+  const startedFor = tokenSubject(startedWith);
   /**
    * Review R1 (MAJOR) and R2 (MINOR): whether another tab of the same user stored a rotated pair while this refresh was
    * in flight (the stored refresh token changed, one is still stored, and the stored access token names this refresh's
@@ -294,7 +296,10 @@ export async function refreshAccessToken(): Promise<boolean> {
       }
       // R2 (MINOR): the refresh key alone does not name the session: a sign-in that has no refresh token to write
       // stores another user's access token and leaves the key. The answer is written only over this refresh's user.
-      if (startedFor !== null && tokenSubject(getStoredToken()) !== startedFor) {
+      // R3 (review A, ruling): with no user to read (an opaque or missing access token), the answer is written only over
+      // the very token the refresh started with, byte for byte.
+      const stillThisSession = startedFor !== null ? tokenSubject(getStoredToken()) === startedFor : getStoredToken() === startedWith;
+      if (!stillThisSession) {
         return false;
       }
       setStoredToken(data.accessToken);

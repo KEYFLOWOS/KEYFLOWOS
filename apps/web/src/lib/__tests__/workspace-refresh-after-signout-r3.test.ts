@@ -10,6 +10,9 @@
  *                       while it was in flight with the refresh key unchanged, is kept, and the refresh reports false
  *   RAS-15  pin         (NIT 3, ruling) the same refresh, with the stored token unchanged, writes its answer and reports
  *                       true
+ *   RAS-16  pin         (FIX) a refresh that started with a JWT still goes by its user, not the token's bytes: the same
+ *                       user's newer access token stored meanwhile (refresh key unchanged) takes the answer, and the
+ *                       refresh reports true (a byte check there would report false and sign that session out)
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
@@ -86,6 +89,18 @@ describe("a token refresh R3: nothing rotated is false; an opaque start writes o
     pending[0].resolve(ok("opq-u1-2", "rt-2"));
     expect(await result).toBe(true);
     expect(getStoredToken()).toBe("opq-u1-2");
+    expect(getStoredRefreshToken()).toBe("rt-2");
+  });
+
+  it("RAS-16 pin: started with a JWT, the same user's newer access token stored meanwhile: the answer is written, true", async () => {
+    setStoredToken(jwt("user_1", 1));
+    setStoredRefreshToken("rt-1");
+    const result = refreshAccessToken();
+    await vi.waitFor(() => expect(pending).toHaveLength(1));
+    setStoredToken(jwt("user_1", 2));
+    pending[0].resolve(ok(jwt("user_1", 3), "rt-2"));
+    expect(await result).toBe(true);
+    expect(getStoredToken()).toBe(jwt("user_1", 3));
     expect(getStoredRefreshToken()).toBe("rt-2");
   });
 });
