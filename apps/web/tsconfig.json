@@ -35,9 +35,6 @@
     "**/*.mts"
   ],
   "exclude": [
-    "node_modules",
-    ".next",
-    "e2e/**",
-    "playwright.config.ts"
+    "node_modules"
   ]
 }

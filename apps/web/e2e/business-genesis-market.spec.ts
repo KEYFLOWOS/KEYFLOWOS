@@ -1,7 +1,8 @@
-import { test, expect, type Route } from "@playwright/test";
+import { test, expect, type BrowserContext, type Page, type Route } from "@playwright/test";
 import { createHmac, randomUUID } from "node:crypto";
+import { config as loadEnv } from "dotenv";
 
-require("dotenv").config({ path: "../../.env" });
+loadEnv({ path: "../../.env" });
 
 const WEB_BASE = "http://localhost:5000";
 const BUSINESS_ID = "cmpcs917u00go9z00hvf3wcw3";
@@ -26,11 +27,11 @@ function buildAdminToken(userId: string, email: string, role: string): string {
   return `${header}.${body}.${signature}`;
 }
 
-async function seedAuth(page, context) {
+async function seedAuth(page: Page, context: BrowserContext) {
   const token = buildAdminToken(DEV_USER_ID, "dev@keyflow.local", "SUPER_ADMIN");
   await page.goto(`${WEB_BASE}/auth/login`);
   await page.evaluate(
-    ({ token, bizId }) => {
+    ({ token, bizId }: { token: string; bizId: string }) => {
       window.localStorage.setItem("kf_token", token);
       window.localStorage.setItem("kf_business_id", bizId);
     },
@@ -94,7 +95,7 @@ const stubStrategyPayload = {
   },
 };
 
-async function stubBlueprintRoute(page) {
+async function stubBlueprintRoute(page: Page) {
   await page.route(new RegExp(`/blueprint/businesses/${BUSINESS_ID}`), (route: Route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ completeness: 60 }) }),
   );
