@@ -8,7 +8,9 @@
  *     --shards-dir .proof/server-shards \
  *     --total-shards 4 \
  *     [--root .] \
- *     [--subdir apps/server]
+ *     [--subdir apps/server] \
+ *     [--unit-shards-prefix unit-shard] \
+ *     [--extra-reports e2e-shard.json,smoke-shard.json]
  *
  * Exits 0 ONLY when:
  *   1. All shard-1.json .. shard-N.json exist, parse as JSON, and have
@@ -46,20 +48,10 @@ const EXCLUDED_SEGMENTS_RE = /(?:^|\/)(?:dist|node_modules)\//;
  * fails closed.
  */
 export const NON_PASSED_ASSERTION_ALLOWLIST = {
-  'apps/server/src/core/config/unit-network-guard.spec.ts': {
-    status: 'skipped',
-    count: 1,
-    reason: 'P291: it.runIf(UNDER_UNIT_CONFIG) skipped in default vitest run until src specs run under vitest.unit.config.ts in CI',
-  },
   'apps/server/src/main.listen.spec.ts': {
     status: 'todo',
     count: 1,
     reason: 'R0-D6 follow-up: LISTEN_HOST declaration in .env.example (tracked todo)',
-  },
-  'apps/server/src/modules/key-cortex/key-cortex-organ-tool-authority.spec.ts': {
-    status: 'todo',
-    count: 1,
-    reason: 'P292: CR-W11KOA-1 follow-up todo for plan queue & Pro Auto monitor dotted-tool refusal',
   },
   'apps/server/test/commerce-invoice-errors.integration.test.ts': {
     status: 'todo',
@@ -91,19 +83,43 @@ export const NON_PASSED_ASSERTION_ALLOWLIST = {
     count: 1,
     reason: 'RA-G4-13 todo awaiting owner ruling on SUPER_ADMIN membership requirement',
   },
-  'apps/server/test/sweep-census-families.integration.test.ts': {
-    status: 'todo',
-    count: 2,
-    reason: 'P292: CEN-CAT-C01 and CEN-CAT-01 todos for CatalogController revenue write scope',
-  },
 };
+
+const SAFE_PREFIX_RE = /^[a-z0-9][a-z0-9._-]*$/i;
+const SAFE_REPORT_FILE_RE = /^[a-z0-9][a-z0-9._-]*\.json$/i;
+const NON_UNIT_TEST_RE = /\.(integration|e2e|smoke)\.test\.[cm]?[jt]sx?$/;
+
+/**
+ * Matches the exact file partition executed by `apps/server/vitest.unit.config.ts`
+ * (P291 / FG-UNIT-GUARD-NOT-IN-CI): `src/**\/*.spec.*` and `test/**\/*.test.*`
+ * excluding `.integration.test.*`, `.e2e.test.*`, and `.smoke.test.*`.
+ * Note: `test/dto-validation-harness.spec.ts` belongs to `vitest.e2e.config.ts`.
+ */
+export function isUnitTestFile(relPath, subdir = 'apps/server') {
+  const normalizedSubdir = toPosix(subdir).replace(/^\/+|\/+$/g, '');
+  const normalizedRel = toPosix(String(relPath ?? ''));
+  const prefix = `${normalizedSubdir}/`;
+  if (!normalizedRel.startsWith(prefix)) return false;
+  const inside = normalizedRel.slice(prefix.length);
+  if (NON_UNIT_TEST_RE.test(inside)) return false;
+  if (/^src\/.*\.spec\.[cm]?[jt]sx?$/.test(inside)) return true;
+  if (/^test\/.*\.test\.[cm]?[jt]sx?$/.test(inside)) return true;
+  return false;
+}
 
 function hasOwn(obj, key) {
   return Object.prototype.hasOwnProperty.call(obj, key);
 }
 
 function parseArgs(argv) {
-  const out = { root: process.cwd(), subdir: 'apps/server', shardsDir: null, totalShards: null };
+  const out = {
+    root: process.cwd(),
+    subdir: 'apps/server',
+    shardsDir: null,
+    totalShards: null,
+    unitShardsPrefix: null,
+    extraReports: [],
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     const next = argv[i + 1];
@@ -119,6 +135,16 @@ function parseArgs(argv) {
     } else if (flag === '--total-shards' && next) {
       out.totalShards = Number(next);
       i += 1;
+    } else if (flag === '--unit-shards-prefix' && next) {
+      out.unitShardsPrefix = next;
+      i += 1;
+    } else if (flag === '--extra-reports' && next !== undefined) {
+      const items = next.split(',');
+      if (items.length === 0 || items.some((item) => item === '')) {
+        throw new Error(`Invalid --extra-reports list (empty entry): ${JSON.stringify(next)}`);
+      }
+      out.extraReports.push(...items);
+      i += 1;
     } else {
       throw new Error(`Unknown or incomplete argument: ${flag}`);
     }
@@ -126,6 +152,17 @@ function parseArgs(argv) {
   if (!out.shardsDir) throw new Error('Missing required --shards-dir');
   if (!Number.isInteger(out.totalShards) || out.totalShards < 1) {
     throw new Error(`--total-shards must be a positive integer, got: ${out.totalShards}`);
+  }
+  if (
+    out.unitShardsPrefix !== null &&
+    (!SAFE_PREFIX_RE.test(out.unitShardsPrefix) || out.unitShardsPrefix.toLowerCase() === 'shard')
+  ) {
+    throw new Error(`Invalid --unit-shards-prefix: ${JSON.stringify(out.unitShardsPrefix)}`);
+  }
+  for (const name of out.extraReports) {
+    if (!SAFE_REPORT_FILE_RE.test(name)) {
+      throw new Error(`Invalid --extra-reports filename: ${JSON.stringify(name)}`);
+    }
   }
   return out;
 }
@@ -217,12 +254,31 @@ export function verifyShards({
   subdir = 'apps/server',
   shardsDir,
   totalShards,
+  unitShardsPrefix = null,
+  extraReports = [],
   allowlist = NON_PASSED_ASSERTION_ALLOWLIST,
   checkUnseenAllowlist,
 }) {
   if (!shardsDir) throw new Error('Missing required --shards-dir');
   if (!Number.isInteger(totalShards) || totalShards < 1) {
     throw new Error(`--total-shards must be a positive integer, got: ${totalShards}`);
+  }
+  if (unitShardsPrefix !== null && unitShardsPrefix !== undefined) {
+    if (
+      typeof unitShardsPrefix !== 'string' ||
+      !SAFE_PREFIX_RE.test(unitShardsPrefix) ||
+      unitShardsPrefix.toLowerCase() === 'shard'
+    ) {
+      throw new Error(`Invalid --unit-shards-prefix: ${JSON.stringify(unitShardsPrefix)}`);
+    }
+  }
+  if (!Array.isArray(extraReports)) {
+    throw new Error('extraReports must be an array of .json filenames');
+  }
+  for (const name of extraReports) {
+    if (typeof name !== 'string' || !SAFE_REPORT_FILE_RE.test(name)) {
+      throw new Error(`Invalid --extra-reports filename: ${JSON.stringify(name)}`);
+    }
   }
   const resolvedRoot = path.resolve(rootDir);
   const resolvedShardsDir = path.resolve(shardsDir);
@@ -245,20 +301,40 @@ export function verifyShards({
   let totalPassedSuites = 0;
 
   if (problems.length === 0) {
+    const shardSpecs = [];
     const expectedShardNames = new Set();
+    const expectedShardNamesLower = new Set();
+    const addSpec = (fileName, label, kind) => {
+      const lower = fileName.toLowerCase();
+      if (expectedShardNamesLower.has(lower)) {
+        throw new Error(`Duplicate or colliding report filename: ${fileName}`);
+      }
+      expectedShardNames.add(fileName);
+      expectedShardNamesLower.add(lower);
+      shardSpecs.push({ fileName, label, kind });
+    };
+
     for (let i = 1; i <= totalShards; i += 1) {
-      expectedShardNames.add(`shard-${i}.json`);
+      if (unitShardsPrefix) {
+        addSpec(`${unitShardsPrefix}-${i}.json`, `${unitShardsPrefix}-${i}`, 'unit');
+        addSpec(`shard-${i}.json`, `shard-${i}`, 'non-unit');
+      } else {
+        addSpec(`shard-${i}.json`, `shard ${i}`, 'all');
+      }
+    }
+    for (const extraName of extraReports) {
+      addSpec(extraName, extraName.replace(/\.json$/i, ''), unitShardsPrefix ? 'non-unit' : 'all');
     }
 
-    const dirEntries = fs.readdirSync(resolvedShardsDir).filter((f) => f.endsWith('.json')).sort();
+    const dirEntries = fs.readdirSync(resolvedShardsDir).filter((f) => /\.json$/i.test(f)).sort();
     for (const entry of dirEntries) {
       if (!expectedShardNames.has(entry)) {
         problems.push(`Unexpected extra shard report found: ${entry}`);
       }
     }
 
-    for (let shard = 1; shard <= totalShards; shard += 1) {
-      const fileName = `shard-${shard}.json`;
+    for (const spec of shardSpecs) {
+      const { fileName, label, kind } = spec;
       const fullPath = path.join(resolvedShardsDir, fileName);
       if (!fs.existsSync(fullPath)) {
         problems.push(`Missing shard report: ${fileName}`);
@@ -300,6 +376,11 @@ export function verifyShards({
         if (!rel) {
           problems.push(`${fileName}: could not normalize suite path ${JSON.stringify(suite?.name)}`);
           continue;
+        }
+        if (kind === 'unit' && !isUnitTestFile(rel, normalizedSubdir)) {
+          problems.push(`${fileName}: non-unit suite ${rel} ran inside unit shard`);
+        } else if (kind === 'non-unit' && isUnitTestFile(rel, normalizedSubdir)) {
+          problems.push(`${fileName}: unit suite ${rel} ran outside unit network guard (in ${fileName})`);
         }
         if (suite?.status !== 'passed') {
           problems.push(`${fileName}: suite ${rel} status is ${JSON.stringify(suite?.status)}, expected "passed"`);
@@ -354,9 +435,9 @@ export function verifyShards({
           }
         }
         if (seenByFile.has(rel)) {
-          problems.push(`Duplicate test file across shards: ${rel} (shard ${seenByFile.get(rel)} and shard ${shard})`);
+          problems.push(`Duplicate test file across shards: ${rel} (${seenByFile.get(rel)} and ${label})`);
         } else {
-          seenByFile.set(rel, shard);
+          seenByFile.set(rel, label);
           totalPassedSuites += 1;
         }
       }
@@ -417,7 +498,7 @@ export function verifyShards({
   return {
     ok: problems.length === 0,
     problems,
-    summary: `VERIFIED: ${totalShards} shards, ${totalPassedSuites}/${expected.length} unique ${normalizedSubdir} test files passed (0 missing, 0 duplicates, 0 failures)`,
+    summary: `VERIFIED: ${totalShards} shards${unitShardsPrefix ? ' (unit + non-unit)' : ''}${extraReports.length ? ` + ${extraReports.length} extra report(s)` : ''}, ${totalPassedSuites}/${expected.length} unique ${normalizedSubdir} test files passed (0 missing, 0 duplicates, 0 failures)`,
   };
 }
 
@@ -428,6 +509,8 @@ function main() {
     subdir: args.subdir,
     shardsDir: args.shardsDir,
     totalShards: args.totalShards,
+    unitShardsPrefix: args.unitShardsPrefix,
+    extraReports: args.extraReports,
   });
 
   if (!result.ok) {

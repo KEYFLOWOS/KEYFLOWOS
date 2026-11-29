@@ -25,36 +25,68 @@ const SELF = 'scripts/ci/gate-ledger-census.spec.mjs';
 const CENSUS_JOB = 'lint-and-typecheck';
 
 export const PHRASE_PATTERN = 'shrink-only|may only shrink|only shrink|can only go down|may only fall';
+export const STRUCTURAL_LEDGER_PATTERN =
+  '(^|[[:space:]])(export[[:space:]]+)?(const|let|var)[[:space:]]+([A-Z][A-Z0-9_]*_)?(ALLOWLIST|ALLOW_LIST|ALLOW_LISTED|ACKNOWLEDGED|KNOWN_BROKEN|KNOWN_DEAD|KNOWN_OUTSIDE|KNOWN_FABRICATED|KNOWN_UNGATED|KNOWN_HANDLER_FAILURE|KNOWN_EXCEPTIONS|CEILING|RATCHET|FLOOR_PCT|DEBT|SKIP_LIST|EXEMPT|EXEMPTIONS|OUTSIDE_WRITE_SET)(_[A-Z0-9_]+)?\\b';
 export const SCAN_ROOTS = Object.freeze(['apps/', 'packages/', 'scripts/', '.github/']);
 
 /**
- * Files matching PHRASE_PATTERN that do NOT declare a new unregistered ledger
+ * Files matching PHRASE_PATTERN, STRUCTURAL_LEDGER_PATTERN, or workflow
+ * `--max-warnings` that do NOT declare a new unregistered ledger
  * constant/ratchet of their own (e.g. a test enforcing a ledger defined in
- * another already-registered file, the registry/census itself, or a manifest
- * quoting a test title). Every entry must match PHRASE_PATTERN today and must
- * NOT be registered in ledger-sizes.mjs (stale or needless entries fail CI).
+ * another already-registered file, a domain-rule design allowlist/exemption,
+ * runtime config/regex constants, the registry/census itself, or a manifest
+ * quoting a test title). Every entry must match today and must NOT be
+ * registered in ledger-sizes.mjs (stale or needless entries fail CI).
  */
 export const EXEMPT = Object.freeze({
+  'apps/server/src/core/auth/hidden-module-writes.decorator.ts':
+    'NestJS metadata key string HIDDEN_MODULE_WRITES_EXEMPT_KEY, not a debt ledger.',
   'apps/server/src/core/config/doc-debt-ledger.spec.ts':
     'Gate spec enforcing architecture/os/state/DOC_DEBT.md (already measured by docs.debt in ledger-sizes.mjs).',
   'apps/server/src/core/config/route-parity-ledger.spec.ts':
     'Gate spec enforcing architecture/os/state/ROUTE_PARITY.md (already measured by routes.parity_absent in ledger-sizes.mjs).',
+  'apps/server/src/modules/ai/direct-provider-census.spec.ts':
+    'Architectural self-exclusion sets (GATEWAY_EXEMPT_FILES, PROSE_HOST_ONLY_EXEMPT_FILES) for gateway implementation files; debt is measured by ai.direct_provider_census.',
   'apps/server/src/modules/ai/flow-orchestrator.service.ts':
     'Runtime comment referencing PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS (measured from flow-tool-registry.ts).',
+  'apps/server/src/modules/ai/memberless-key-allowlist.spec.ts':
+    'Product design allowlist of read-only/memberless tools, not a shrink-only debt ledger.',
   'apps/server/src/modules/ai/strict-tool-caller-census.spec.ts':
     'Gate spec enforcing PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS (measured from flow-tool-registry.ts).',
   'apps/server/src/modules/ai/strict-tool-schemas.spec.ts':
     'Gate spec enforcing NON_STRICT_OPENAI_TOOLS (measured from flow-tool-registry.ts).',
+  'apps/server/src/modules/commerce/d46-write-routes.spec.ts':
+    'D-46 non-invoice product/gmail handler scope list (architectural scope partition, not a shrink-only debt ledger).',
+  'apps/server/src/modules/key-autonomy/proposal-money-tag.ts':
+    'Runtime regex EXEMPT_COUNT_KEY_RE for non-monetary count keys, not a gate debt ledger.',
+  'apps/server/src/modules/key-cortex/cognitive-runtime-census.spec.ts':
+    'Architectural EXEMPT_FILES set naming the cognitive runtime service itself, not a shrink-only debt ledger.',
+  'apps/server/src/modules/key-cortex/key-cortex-homeostasis.service.ts':
+    'Runtime SLA constant LATENCY_CEILING_MS (15_000 ms), not a gate debt ledger.',
+  'apps/server/src/modules/public-events/public-events.ingest.service.ts':
+    'Runtime public-event payload key whitelist (input sanitization allowlist, not a gate debt ledger).',
   'apps/server/test/ai-credit-billing.integration.test.ts':
     'Integration test enforcing UNPRICED_ACKNOWLEDGED (already measured by billing.unpriced from plans.ts).',
+  'apps/server/test/census-hidden.integration.test.ts':
+    'Architectural @HiddenModuleWritesExempt route list (intentional handler-level scope check, not a shrink-only debt ledger).',
+  'apps/server/test/census-marketplace.integration.test.ts':
+    'Architectural EXEMPT_FULFILLMENT_HANDLERS list for non-marketplace fulfillment routes, not a shrink-only debt ledger.',
+  'apps/server/test/tenant-membership-boundary.integration.test.ts':
+    'Test error-message string constant named CEILING ("You cannot grant more authority than your own"), not a numeric ceiling.',
+  'apps/web/src/app/app/settings/team/page.tsx':
+    'UI error-matching regex CEILING_REFUSAL for authority-ceiling refusal copy, not a gate debt ledger.',
+  'scripts/ci/ci-misc-hardening.spec.mjs':
+    'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
   'scripts/ci/gate-ledger-census.spec.mjs':
-    'This census spec itself (embeds the phrase pattern in its detector and negative controls).',
+    'This census spec itself (embeds the phrase/structural patterns and EXEMPT map).',
   'scripts/ci/gate-ledger-monotonic.mjs':
     'The CI monotonic ledger comparator itself (reads LEDGERS from ledger-sizes.mjs, not a debt ledger).',
   'scripts/ci/gate-ledger-monotonic.spec.mjs':
     'Test suite for gate-ledger-monotonic.mjs (constructs synthetic fixture repos, not a debt ledger).',
   'scripts/ci/release0-gate.spec.mjs':
     'P293 gate spec verifying release0.explained_* ledgers registered in ledger-sizes.mjs (not a debt ledger itself).',
+  'scripts/ci/script-specs-in-ci.spec.mjs':
+    'Script-spec census EXEMPT map (self-pinned to exact 1 historical session proof in its own spec).',
   'scripts/ci/verify-vitest-shards.spec.mjs':
     'Gate spec testing NON_PASSED_ASSERTION_ALLOWLIST (measured by ci.shard_non_passed_allowlist_* from verify-vitest-shards.mjs).',
   'scripts/os/ledger-sizes.mjs':
@@ -82,23 +114,31 @@ const EXISTING_LEDGER_NAMES = [
   'routes.parity_absent',
 ];
 
-/** Tracked files under SCAN_ROOTS matching PHRASE_PATTERN (case-insensitive), sorted repo-relative POSIX paths. */
-export function matchingFiles(root = ROOT) {
-  const res = spawnSync(
-    'git',
-    ['grep', '-liE', PHRASE_PATTERN, '--', ...SCAN_ROOTS],
-    { cwd: root, encoding: 'utf8' },
-  );
+function gitGrepFiles(root, args) {
+  const res = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
   // git grep exits 1 when zero files match; >=2 is a real error.
   if (res.status !== 0 && res.status !== 1) {
-    throw new Error(`git grep failed (${res.status}): ${res.stderr}`);
+    throw new Error(`git ${args.join(' ')} failed (${res.status}): ${res.stderr}`);
   }
   if (res.status === 1) return [];
   return res.stdout
     .split(/\r?\n/)
     .map((f) => f.trim().replace(/\\/g, '/'))
-    .filter(Boolean)
-    .sort();
+    .filter(Boolean);
+}
+
+/**
+ * Tracked files under SCAN_ROOTS matching either PHRASE_PATTERN (case-insensitive),
+ * STRUCTURAL_LEDGER_PATTERN (UPPER_SNAKE_CASE ledger/allowlist/ceiling constants),
+ * or workflow `--max-warnings` lint ceilings — sorted repo-relative POSIX paths.
+ */
+export function matchingFiles(root = ROOT) {
+  const found = new Set([
+    ...gitGrepFiles(root, ['grep', '-liE', PHRASE_PATTERN, '--', ...SCAN_ROOTS]),
+    ...gitGrepFiles(root, ['grep', '-lE', STRUCTURAL_LEDGER_PATTERN, '--', ...SCAN_ROOTS]),
+    ...gitGrepFiles(root, ['grep', '-l', '-e', '--max-warnings', '--', '.github/workflows/']),
+  ]);
+  return [...found].sort();
 }
 
 /** Run scripts/os/ledger-sizes.mjs and return its parsed JSON rows. */
@@ -130,7 +170,7 @@ export function census(matchedFiles, registeredFiles, exempt = EXEMPT) {
     if (regSet.has(file)) continue;
     if (Object.prototype.hasOwnProperty.call(exempt, file)) continue;
     problems.push(
-      `${file}: declares a shrink-only ledger/ratchet phrase but is neither registered in ${LEDGER_SCRIPT} nor listed in EXEMPT`,
+      `${file}: matches shrink-only ledger/ratchet phrase, structural declaration, or workflow ceiling but is neither registered in ${LEDGER_SCRIPT} nor listed in EXEMPT`,
     );
   }
 
@@ -139,7 +179,7 @@ export function census(matchedFiles, registeredFiles, exempt = EXEMPT) {
       problems.push(`EXEMPT ${file}: missing one-line reason`);
     }
     if (!matchedSet.has(file)) {
-      problems.push(`EXEMPT ${file}: no longer matches phrase list (stale entry; remove it)`);
+      problems.push(`EXEMPT ${file}: no longer matches phrase, structural pattern, or workflow ceiling (stale entry; remove it)`);
     } else if (regSet.has(file)) {
       problems.push(`EXEMPT ${file}: already registered in ${LEDGER_SCRIPT} (needless entry; remove it)`);
     }
