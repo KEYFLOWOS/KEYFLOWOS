@@ -54,3 +54,17 @@ test('a value containing quotes survives a write/read round trip', () => {
   };
   assert.deepEqual(parseYaml(stringifyYaml(source)), source);
 });
+
+test('YAML 1.2 §5.7 double-quoted hex/unicode/control escapes decode faithfully and invalid escapes throw', () => {
+  assert.equal(parseYaml('a: "cmd \\x7c\\x7c true"\n').a, 'cmd || true');
+  assert.equal(parseYaml('a: "cmd\\x0acp /dev/null x"\n').a, 'cmd\ncp /dev/null x');
+  assert.equal(parseYaml('a: "\\U0000007c\\U0000007c"\n').a, '||');
+  assert.equal(parseYaml('a: "\\a\\v\\e\\ \\N\\_\\L\\P"\n').a, '\x07\v\x1b \u0085\u00a0\u2028\u2029');
+  assert.equal(parseYaml('"\\x69f": false\n').if, false);
+
+  assert.throws(() => parseYaml('a: "\\q"\n'), /unrecognized escape sequence/);
+  assert.throws(() => parseYaml('a: "\\x7"\n'), /invalid \\x escape/);
+  assert.throws(() => parseYaml('a: "\\u123"\n'), /invalid \\u escape/);
+  assert.throws(() => parseYaml('a: "\\U00110000"\n'), /out of Unicode range/);
+});
+
