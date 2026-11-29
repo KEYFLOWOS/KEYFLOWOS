@@ -13,25 +13,36 @@ interface Props {
 
 export function TodaysPlanCard({ businessId }: Props) {
   const [plan, setPlan] = useState<CalendarDailyPlan | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const loading = Boolean(businessId) && loadedBusinessId !== businessId;
 
   const load = async (refresh = false) => {
     if (!businessId) return;
     if (refresh) setRefreshing(true);
-    else setLoading(true);
     try {
       const res = await fetchCalendarDailyPlan(businessId, undefined, { refresh });
       if (res.data) setPlan(res.data);
     } finally {
-      setLoading(false);
+      setLoadedBusinessId(businessId);
       setRefreshing(false);
     }
   };
 
   useEffect(() => {
-    void load(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchCalendarDailyPlan(businessId, undefined, { refresh: false });
+        if (!cancelled && res.data) setPlan(res.data);
+      } finally {
+        if (!cancelled) setLoadedBusinessId(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
 
   if (!businessId) return null;

@@ -67,7 +67,7 @@ function formatNumber(n: number): string {
 
 export function AnalyticsPanel({ posts }: Props) {
   const [analytics, setAnalytics] = useState<SocialAnalytics | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<"engagement" | "posts">("engagement");
 
   const loadAnalytics = useCallback(async () => {
@@ -82,8 +82,20 @@ export function AnalyticsPanel({ posts }: Props) {
   }, []);
 
   useEffect(() => {
-    loadAnalytics();
-  }, [loadAnalytics]);
+    let cancelled = false;
+    void (async () => {
+      try {
+        const result = await fetchSocialAnalytics();
+        if (!cancelled && result.data) setAnalytics(result.data);
+      } catch {
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const postStats = useMemo(() => {
     if (posts.length === 0) return null;

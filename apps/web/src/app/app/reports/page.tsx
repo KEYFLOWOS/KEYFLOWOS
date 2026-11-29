@@ -42,15 +42,36 @@ const REPORT_TAB_KEYS = REPORT_TABS.map((t) => t.id);
 
 export default function ReportsPage() {
   const searchParams = useSearchParams();
+  const tabParam = searchParams.get("tab");
+  const validTabParam =
+    tabParam && REPORT_TAB_KEYS.includes(tabParam as ReportType)
+      ? (tabParam as ReportType)
+      : null;
+
   const [businessId, setBusinessId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<ReportType>("executive");
+  const [activeTab, setActiveTab] = useState<ReportType>(() => validTabParam ?? "executive");
+  const [prevValidTabParam, setPrevValidTabParam] = useState<ReportType | null>(validTabParam);
+  if (validTabParam !== prevValidTabParam) {
+    setPrevValidTabParam(validTabParam);
+    if (validTabParam) setActiveTab(validTabParam);
+  }
   const [datePreset, setDatePreset] = useState("this-month");
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [report, setReport] = useState<GeneratedReport | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [generating, setGenerating] = useState(false);
+  const [loadedQueryKey, setLoadedQueryKey] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [manualGenerating, setManualGenerating] = useState(false);
+  const isSelfManagedTab =
+    activeTab === "cash-flow" || activeTab === "revenue-detail" || activeTab === "pnl";
+  const reportQueryKey = `${businessId ?? ""}:${activeTab}:${datePreset}:${customStart}:${customEnd}:${comparePrevious}`;
+  const loading =
+    manualLoading ||
+    (!isSelfManagedTab && (!businessId || loadedQueryKey !== reportQueryKey));
+  const generating =
+    manualGenerating ||
+    (!isSelfManagedTab && Boolean(businessId) && loadedQueryKey !== reportQueryKey);
   const [error, setError] = useState<string | null>(null);
   const [showContactPicker, setShowContactPicker] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -59,32 +80,30 @@ export default function ReportsPage() {
   const reportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const tabParam = searchParams.get("tab");
-    if (tabParam && REPORT_TAB_KEYS.includes(tabParam as ReportType)) {
-      setActiveTab(tabParam as ReportType);
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
+    let cancelled = false;
     const initWorkspace = async () => {
       const fresh = await refreshWorkspace();
+      if (cancelled) return;
       if (fresh) { setBusinessId(fresh); return; }
       const stored = getStoredBusinessId();
       if (stored) setBusinessId(stored);
     };
     void initWorkspace();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const generateReport = useCallback(async (overrideTab?: ReportType) => {
     const tab = overrideTab || activeTab;
     if (!businessId) return;
     if (tab === "cash-flow" || tab === "revenue-detail" || tab === "pnl") {
-      setLoading(false);
-      setGenerating(false);
+      setManualLoading(false);
+      setManualGenerating(false);
       return;
     }
-    setLoading(true);
-    setGenerating(true);
+    setManualLoading(true);
+    setManualGenerating(true);
 
     let startDate: string | undefined;
     let endDate: string | undefined;
@@ -110,14 +129,50 @@ export default function ReportsPage() {
       console.error("Report generation error:", err);
       setError("Failed to generate report. Please try again.");
     } finally {
-      setLoading(false);
-      setGenerating(false);
+      setLoadedQueryKey(reportQueryKey);
+      setManualLoading(false);
+      setManualGenerating(false);
     }
-  }, [businessId, activeTab, datePreset, customStart, customEnd, comparePrevious]);
+  }, [businessId, activeTab, datePreset, customStart, customEnd, comparePrevious, reportQueryKey]);
 
   useEffect(() => {
-    if (businessId) void generateReport();
-  }, [businessId, activeTab, datePreset, comparePrevious, generateReport]);
+    if (!businessId || isSelfManagedTab) return;
+    let cancelled = false;
+
+    let startDate: string | undefined;
+    let endDate: string | undefined;
+
+    if (datePreset === "custom" && customStart && customEnd) {
+      startDate = new Date(customStart).toISOString();
+      endDate = new Date(customEnd).toISOString();
+    } else if (datePreset !== "custom") {
+      const range = getDateRange(datePreset);
+      startDate = range.start;
+      endDate = range.end;
+    }
+
+    void (async () => {
+      try {
+        const result = await fetchReport(businessId, activeTab, startDate, endDate, comparePrevious);
+        if (cancelled) return;
+        if (result.data) {
+          setError(null);
+          setReport(result.data);
+        } else {
+          setError("Failed to generate report. Please try again.");
+        }
+      } catch (err) {
+        console.error("Report generation error:", err);
+        if (!cancelled) setError("Failed to generate report. Please try again.");
+      } finally {
+        if (!cancelled) setLoadedQueryKey(reportQueryKey);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, activeTab, datePreset, customStart, customEnd, comparePrevious, isSelfManagedTab, reportQueryKey]);
 
   const exportPDF = useCallback(async () => {
     if (!report) return;

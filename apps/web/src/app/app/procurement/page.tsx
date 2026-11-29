@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { ShoppingCart, Plus, Loader2, ArrowRight, Clock, CheckCircle2, AlertCircle, XCircle, TrendingUp, DollarSign, BarChart3, Truck, Package, FileText } from "lucide-react";
@@ -44,27 +44,31 @@ export default function ProcurementPage() {
     pendingApprovals: number;
     averageBudget: number;
   } | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(getStoredBusinessId()));
 
-  const load = useCallback(async () => {
+  useEffect(() => {
     const biz = getStoredBusinessId();
-    if (!biz) { setLoading(false); return; }
-    setLoading(true);
-    try {
-      const [reqRes, statsRes] = await Promise.all([
-        fetchProcurementRequests(biz),
-        fetchProcurementStats(biz),
-      ]);
-      if (reqRes.data) setRequests(reqRes.data);
-      if (statsRes.data) setStats(statsRes.data);
-    } catch {
-      toast.error("Failed to load procurement data");
-    } finally {
-      setLoading(false);
-    }
+    if (!biz) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [reqRes, statsRes] = await Promise.all([
+          fetchProcurementRequests(biz),
+          fetchProcurementStats(biz),
+        ]);
+        if (cancelled) return;
+        if (reqRes.data) setRequests(reqRes.data);
+        if (statsRes.data) setStats(statsRes.data);
+      } catch {
+        if (!cancelled) toast.error("Failed to load procurement data");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   return (
     <WorkspaceShell
