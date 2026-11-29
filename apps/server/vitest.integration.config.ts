@@ -8,6 +8,6 @@ export default defineConfig({
     include: ['test/**/*.integration.test.ts', 'src/**/*.integration.test.ts'],
     globals: true,
     environment: 'node',
-    setupFiles: ['./test/no-keepalive.setup.ts'],
+    setupFiles: ['./test/no-keepalive.setup.js'],
   },
 });

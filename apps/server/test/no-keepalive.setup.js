@@ -5,6 +5,9 @@ import supertest from 'supertest';
 
 /**
  * P289 (FG-MAIN-FLAKES):
+ * JavaScript (matching test/unit.setup.js) so apps/server/tsconfig.json
+ * (rootDir: ./src) never hits TS6059 on a .ts file outside src/.
+ *
  * 1. Disables `keepAlive` on `http.globalAgent` and `https.globalAgent` so raw
  *    Node 22 HTTP client requests in tests never reuse a half-closed pooled socket.
  * 2. Prevents `supertest` concurrent `ECONNRESET: Connection reset by peer` flakes
@@ -24,31 +27,23 @@ import supertest from 'supertest';
 http.globalAgent.keepAlive = false;
 https.globalAgent.keepAlive = false;
 
-const autoBoundServers = new Set<http.Server>();
+const autoBoundServers = new Set();
 
-type SupertestTestCtor = {
-  prototype: {
-    serverAddress: (app: unknown, path: string) => string;
-    __kfPersistentBindPatched?: boolean;
-  };
-};
-
-const TestCtor = (supertest as unknown as { Test?: SupertestTestCtor }).Test;
+const TestCtor = supertest && supertest.Test;
 if (TestCtor?.prototype?.serverAddress && !TestCtor.prototype.__kfPersistentBindPatched) {
   const origServerAddress = TestCtor.prototype.serverAddress;
-  TestCtor.prototype.serverAddress = function patchedServerAddress(app: unknown, path: string) {
-    const srv = app as Partial<http.Server> | null | undefined;
+  TestCtor.prototype.serverAddress = function patchedServerAddress(app, path) {
     if (
-      srv &&
-      typeof srv.address === 'function' &&
-      typeof srv.listen === 'function' &&
-      !srv.address()
+      app &&
+      typeof app.address === 'function' &&
+      typeof app.listen === 'function' &&
+      !app.address()
     ) {
-      srv.listen(0);
-      if (typeof srv.unref === 'function') {
-        srv.unref();
+      app.listen(0);
+      if (typeof app.unref === 'function') {
+        app.unref();
       }
-      autoBoundServers.add(srv as http.Server);
+      autoBoundServers.add(app);
     }
     return origServerAddress.call(this, app, path);
   };
@@ -56,7 +51,7 @@ if (TestCtor?.prototype?.serverAddress && !TestCtor.prototype.__kfPersistentBind
 }
 
 afterAll(async () => {
-  const closing: Array<Promise<void>> = [];
+  const closing = [];
   for (const srv of autoBoundServers) {
     if (srv.listening) {
       closing.push(

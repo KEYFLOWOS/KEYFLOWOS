@@ -7,6 +7,6 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    setupFiles: ['./test/no-keepalive.setup.ts'],
+    setupFiles: ['./test/no-keepalive.setup.js'],
   },
 });
