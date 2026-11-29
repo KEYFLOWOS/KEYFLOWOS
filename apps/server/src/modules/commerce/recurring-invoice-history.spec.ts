@@ -34,14 +34,14 @@ function build(schedules: Array<{ id: string; businessId: string }>, invoices = 
   const findFirst = vi.fn(async ({ where }: any) =>
     schedules.find((s) => s.id === where.id && s.businessId === where.businessId) ?? null,
   );
-  const findMany = vi.fn(async () => invoices);
+  const findMany = vi.fn(async (_q: { where?: Record<string, unknown> }) => invoices);
   const prisma = {
     client: {
       recurringInvoice: { findFirst },
       invoice: { findMany },
     },
   };
-  const svc = new RecurringInvoiceService(prisma as never, { emit: vi.fn() } as never);
+  const svc = new RecurringInvoiceService(prisma as never, { emit: vi.fn() } as never, undefined as never);
   return { svc, findFirst, findMany };
 }
 
