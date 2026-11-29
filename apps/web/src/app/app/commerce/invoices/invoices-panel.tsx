@@ -568,7 +568,9 @@ export default function InvoicesPanel({
       if (data) {
         createKeyRef.current = null;
         if (invoiceTaskIdRef.current) { markTaskCompleted(invoiceTaskIdRef.current); invoiceTaskIdRef.current = null; }
-        setInvoices((prev) => [data, ...prev]);
+        // P297: the answer can be an invoice the list already holds (an idempotent replay returns the invoice its key
+        // made; a list read can have brought it in): it replaces that row, in front, so the list holds it once
+        setInvoices((prev) => [data, ...prev.filter((i) => i.id !== data.id)]);
         resetInvoiceForm();
         setShowInvoiceBuilder(false);
         toast.success("Invoice created");
