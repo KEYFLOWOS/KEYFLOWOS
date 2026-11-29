@@ -114,7 +114,10 @@
       "@modelcontextprotocol/sdk": "^1.32.0",
       "markdown-it": "^14.3.3",
       "body-parser@<1.20.9": "^1.20.9",
-      "body-parser@>=2.0.0 <2.4.0": "^2.4.0"
+      "body-parser@>=2.0.0 <2.4.0": "^2.4.0",
+      "multer": "^2.5.0",
+      "sharp": "^0.35.6",
+      "@opentelemetry/propagator-jaeger": "^2.12.0"
     }
   },
   "dependencies": {
