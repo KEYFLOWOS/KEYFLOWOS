@@ -67,7 +67,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -166,7 +166,7 @@ jobs:
   # expected red. The two errors were worth having: a deliberate lazy require()
   # that needed saying so, and a genuine cascading render in an effect.
   lint:
-    name: Lint (debt ratchet — blocks nothing)
+    name: Lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -1000,7 +1000,7 @@ jobs:
   ci-verdict:
     name: CI verdict (gating jobs)
     runs-on: ubuntu-latest
-    needs: [lint-and-typecheck, security-scan, build-server, build-web, e2e-mocked, test-server, test, test-proofs, test-web-api, gate-ledgers, test-python-harvester]
+    needs: [lint-and-typecheck, lint, security-scan, build-server, build-web, e2e-mocked, test-server, test, test-proofs, test-web-api, gate-ledgers, test-python-harvester]
     if: always()
     steps:
       - name: Red unless every gating job succeeded
@@ -1016,6 +1016,7 @@ jobs:
             if [ "$result" != success ]; then verdict=1; fi
           done <<'RESULTS'
           lint-and-typecheck=${{ needs.lint-and-typecheck.result }}
+          lint=${{ needs.lint.result }}
           security-scan=${{ needs.security-scan.result }}
           build-server=${{ needs.build-server.result }}
           build-web=${{ needs.build-web.result }}
