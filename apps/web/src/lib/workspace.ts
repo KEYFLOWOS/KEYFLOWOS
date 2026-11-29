@@ -1,5 +1,6 @@
 "use client";
 
+import { tokenSubject } from "./token-subject";
 import { toast } from "sonner";
 import { bootstrapIdentity } from "./client";
 // ./api-base rather than ./api: api.ts imports refreshAccessToken from THIS
@@ -237,21 +238,6 @@ export function getStoredTokenExpiry(): number | null {
  */
 let inFlightRefresh: { token: string; promise: Promise<boolean> } | null = null;
 
-/**
- * The `sub` claim of an access token, read locally without verifying it (the server verifies every request), or null
- * for a token that is not a JWT with a string `sub`. It only tells whether the stored session is still the same user's.
- */
-function tokenSubject(token: string | null): string | null {
-  const parts = token?.split(".") ?? [];
-  if (parts.length !== 3) return null;
-  try {
-    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-    const payload = JSON.parse(atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4))) as { sub?: unknown } | null;
-    return payload && typeof payload.sub === "string" && payload.sub !== "" ? payload.sub : null;
-  } catch {
-    return null;
-  }
-}
 
 /**
  * Attempt to refresh the Supabase access token using the stored refresh token.
@@ -264,6 +250,13 @@ export async function refreshAccessToken(): Promise<boolean> {
   if (!refreshToken) return false;
   // The user this refresh is for, as the stored access token names them.
   const startedFor = tokenSubject(getStoredToken());
+  /**
+   * Review R1 (MAJOR) and R2 (MINOR): whether another tab of the same user stored a rotated pair while this refresh was
+   * in flight (the stored refresh token changed, one is still stored, and the stored access token names this refresh's
+   * user). That session goes on: the caller retries with the stored token, whatever this tab's own answer was.
+   */
+  const rotatedBySameUser = () =>
+    getStoredRefreshToken() !== refreshToken && startedFor !== null && getStoredRefreshToken() !== null && tokenSubject(getStoredToken()) === startedFor;
 
   if (inFlightRefresh && inFlightRefresh.token === refreshToken) {
     return inFlightRefresh.promise;
@@ -286,7 +279,9 @@ export async function refreshAccessToken(): Promise<boolean> {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.accessToken) {
-        return false;
+        // R2 (MINOR): refused (for example, the other tab already spent the token) is not signed out when that tab
+        // stored its pair.
+        return rotatedBySameUser();
       }
       // FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): the answer belongs to the session that sent this refresh token. If it is
       // no longer the stored one, nothing is written: writing it would sign the device back in as the person who left
@@ -295,7 +290,12 @@ export async function refreshAccessToken(): Promise<boolean> {
       // its rotated pair first; that session goes on, so the refresh reports true and the caller retries with the
       // stored token. Only a signed-out device or another user's token reports false.
       if (getStoredRefreshToken() !== refreshToken) {
-        return startedFor !== null && getStoredRefreshToken() !== null && tokenSubject(getStoredToken()) === startedFor;
+        return rotatedBySameUser();
+      }
+      // R2 (MINOR): the refresh key alone does not name the session: a sign-in that has no refresh token to write
+      // stores another user's access token and leaves the key. The answer is written only over this refresh's user.
+      if (startedFor !== null && tokenSubject(getStoredToken()) !== startedFor) {
+        return false;
       }
       setStoredToken(data.accessToken);
       // Supabase ROTATES the refresh token on use, and the server passes the
@@ -307,7 +307,8 @@ export async function refreshAccessToken(): Promise<boolean> {
       }
       return true;
     } catch {
-      return false;
+      // R2 (MINOR): a request that failed outright, the same.
+      return rotatedBySameUser();
     } finally {
       if (inFlightRefresh === entry) inFlightRefresh = null;
     }
