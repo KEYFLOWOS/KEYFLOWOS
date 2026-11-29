@@ -29,6 +29,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiGet, apiPost } from '@/lib/api';
+import { getStoredToken } from '@/lib/workspace';
 
 export type PushStatus =
   /** Reading this device's state. */
@@ -102,19 +103,28 @@ export function releaseDevicePushOnSignOut(
   timeoutMs: number = SIGN_OUT_PUSH_TIMEOUT_MS,
 ): Promise<void> | null {
   if (!businessId || !pushSupported()) return null;
+  // Review R1 (MINOR, cross-member): the bound stops sign-out waiting, and it also ends the release. A step that
+  // answers after it (or after the session changed, another member now signed in) must not go on: the unsubscribe
+  // would carry the next member's token and remove their row, and the browser's subscription may be theirs by then.
+  const sessionAtStart = getStoredToken();
+  let timedOut = false;
+  const stillThisSession = () => !timedOut && getStoredToken() === sessionAtStart;
   const release = async () => {
     const sub = await currentSubscription();
-    if (!sub) return;
+    if (!sub || !stillThisSession()) return;
     const { data: removed, error } = await apiPost<{ count?: unknown }>({
       path: `/api/businesses/${encodeURIComponent(businessId)}/push/unsubscribe`,
       body: { endpoint: sub.endpoint },
     });
-    if (error || typeof removed?.count !== 'number' || removed.count < 1) return;
+    if (error || typeof removed?.count !== 'number' || removed.count < 1 || !stillThisSession()) return;
     await sub.unsubscribe();
   };
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<void>((resolve) => {
-    timer = setTimeout(resolve, timeoutMs);
+    timer = setTimeout(() => {
+      timedOut = true;
+      resolve();
+    }, timeoutMs);
   });
   return Promise.race([release().catch(() => undefined), timeout]).finally(() => clearTimeout(timer));
 }
