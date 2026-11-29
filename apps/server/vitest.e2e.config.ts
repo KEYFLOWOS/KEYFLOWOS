@@ -13,6 +13,7 @@ export default defineConfig({
   plugins: [serverTransform()],
   test: {
     include: ['test/**/*.e2e.test.ts', 'test/dto-validation-harness.spec.ts'],
+    setupFiles: ['./test/no-keepalive.setup.js'],
     globals: true,
     environment: 'node',
   },
