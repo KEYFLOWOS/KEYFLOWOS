@@ -712,12 +712,26 @@ describe('KeyConnectorController binds the tenant BusinessGuard checked (W7-KEY-
 /* ------------------------------------------------------------------ */
 
 /** The OpenAI SDK, replaced by a recorder: no request can leave this file. */
-const sdk = vi.hoisted(() => ({
-  attempts: [] as Array<{ apiKey?: string }>,
-  embeddings: [] as Array<Record<string, unknown>>,
-}));
+const sdk = vi.hoisted(() => {
+  // FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts isolate:false): clear any
+  // cached KeyCortexDocumentService loaded by an earlier spec in the same fork
+  // so it binds to the mocked `openai` module below.
+  vi.resetModules();
+  return {
+    attempts: [] as Array<{ apiKey?: string }>,
+    embeddings: [] as Array<Record<string, unknown>>,
+  };
+});
 
-vi.mock('openai', () => {
+afterAll(() => {
+  // FU-UNIT-MOCK-ISOLATION: clear modules loaded by ANY describe block in this
+  // file (including the voice-wrapper suite when shuffled after KeyCortexDocumentService)
+  // so no later spec in the same isolate:false fork inherits mocked `openai` bindings.
+  vi.resetModules();
+});
+
+vi.mock('openai', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('openai')>();
   class RecordingOpenAI {
     embeddings = {
       create: async (args: Record<string, unknown>) => {
@@ -729,7 +743,8 @@ vi.mock('openai', () => {
       sdk.attempts.push({ apiKey: options.apiKey });
     }
   }
-  return { default: RecordingOpenAI, OpenAI: RecordingOpenAI };
+  Object.assign(RecordingOpenAI, actual.default);
+  return { ...actual, default: RecordingOpenAI, OpenAI: RecordingOpenAI };
 });
 
 const OPENAI_ENV = ['AI_INTEGRATIONS_OPENAI_API_KEY', 'OPENAI_API_KEY'];
@@ -758,6 +773,12 @@ function documentServiceDeps() {
 
 describe('KeyCortexDocumentService builds no OpenAI client with a sentinel key (COST-LEDGER-001 section 7 item 8)', () => {
   const saved: Record<string, string | undefined> = {};
+  beforeAll(() => {
+    vi.resetModules();
+  });
+  afterAll(() => {
+    vi.resetModules();
+  });
   beforeEach(() => {
     for (const key of OPENAI_ENV) { saved[key] = process.env[key]; delete process.env[key]; }
     sdk.attempts.length = 0;

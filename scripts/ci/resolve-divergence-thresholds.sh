@@ -57,6 +57,15 @@ if [[ -z "$BRANCH" ]] || [[ ! -f "$OVERRIDES_FILE" ]]; then
   exit 0
 fi
 
+# Never apply per-branch overrides (including broad globs like `*` or `*/main/*`)
+# to GitHub Merge Queue refs — merge_group always uses strict workflow defaults.
+case "$BRANCH" in
+  gh-readonly-queue/*|refs/heads/gh-readonly-queue/*)
+    emit "$DEFAULT_MAX_COMMITS" "$DEFAULT_MAX_FILES" "$DEFAULT_MAX_LINES" ""
+    exit 0
+    ;;
+esac
+
 # Walk the YAML one override block at a time. We only support the keys
 # documented in the override file: branch / max_commits / max_files /
 # max_lines / reason / owner / expires.
@@ -119,19 +128,39 @@ if [[ ! -s "$TSV" ]]; then
   exit 0
 fi
 
+is_valid_iso_date() {
+  local d="$1"
+  [[ "$d" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || return 1
+  local normalized=""
+  if normalized=$(date -u -d "$d" +%Y-%m-%d 2>/dev/null); then
+    [[ "$normalized" == "$d" ]]
+    return $?
+  fi
+  if normalized=$(date -u -j -f "%Y-%m-%d" "$d" +%Y-%m-%d 2>/dev/null); then
+    [[ "$normalized" == "$d" ]]
+    return $?
+  fi
+  return 1
+}
+
 apply_match() {
   local ob="$1" mc="$2" mf="$3" ml="$4" reason="$5" owner="$6" expires="$7"
+  if [[ -z "$expires" ]] || ! is_valid_iso_date "$expires"; then
+    echo "::warning title=Invalid divergence override::Override for '$ob' has missing or malformed expires='${expires:-}' (expected valid YYYY-MM-DD). Ignoring override and enforcing strict workflow defaults."
+    emit "$DEFAULT_MAX_COMMITS" "$DEFAULT_MAX_FILES" "$DEFAULT_MAX_LINES" ""
+    return 0
+  fi
+  local today
+  today=$(date -u +%Y-%m-%d)
+  if [[ "$today" > "$expires" ]]; then
+    echo "::warning title=Expired divergence override::Override for '$ob' expired on $expires (today=$today). Ignoring expired override and enforcing strict workflow defaults. Remove it from .github/branch-divergence-overrides.yml or extend its expires date."
+    emit "$DEFAULT_MAX_COMMITS" "$DEFAULT_MAX_FILES" "$DEFAULT_MAX_LINES" ""
+    return 0
+  fi
   local out_mc="${mc:-$DEFAULT_MAX_COMMITS}"
   local out_mf="${mf:-$DEFAULT_MAX_FILES}"
   local out_ml="${ml:-$DEFAULT_MAX_LINES}"
-  local note="branch=$ob owner=${owner:-?} expires=${expires:-?} reason=${reason:-?}"
-  if [[ -n "$expires" ]]; then
-    local today
-    today=$(date -u +%Y-%m-%d)
-    if [[ "$today" > "$expires" ]]; then
-      echo "::warning title=Stale divergence override::Override for '$ob' expired on $expires (today=$today). Remove it from .github/branch-divergence-overrides.yml or extend its expires date."
-    fi
-  fi
+  local note="branch=$ob owner=${owner:-?} expires=${expires} reason=${reason:-?}"
   emit "$out_mc" "$out_mf" "$out_ml" "$note"
 }
 

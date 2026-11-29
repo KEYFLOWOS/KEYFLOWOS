@@ -61,7 +61,7 @@ function makeService(store: any[] = []) {
             return true;
           };
 
-          let result = store.filter((e) => matchesWhere(e, where));
+          const result = store.filter((e) => matchesWhere(e, where));
           result.sort((a, b) => b.occurredAt.getTime() - a.occurredAt.getTime());
           return take ? result.slice(0, take) : result;
         }),

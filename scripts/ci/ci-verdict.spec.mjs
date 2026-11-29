@@ -50,9 +50,7 @@ export const VERDICT_STEP = 'Red unless every gating job succeeded';
  * named in the verdict's `needs:` fails this spec until it is listed in one
  * of the two places.
  */
-export const NON_GATING = Object.freeze({
-  lint: 'the debt ratchet (Lint job): by design it blocks nothing, ci-cd.yml records why',
-});
+export const NON_GATING = Object.freeze({});
 
 /** The verdict job may set only these keys: env, continue-on-error, timeout-minutes, container, defaults, strategy or outputs can change what its step sees or whether its failure counts. */
 const VERDICT_JOB_KEYS = ['name', 'runs-on', 'needs', 'if', 'steps'];
@@ -531,7 +529,7 @@ function indentBlock(text, spaces) {
  * can be overridden by the controls.
  */
 export function fixture({
-  needs = ['lint-and-typecheck', 'build', 'test'],
+  needs = ['lint-and-typecheck', 'lint', 'build', 'test'],
   ifValue = 'always()',
   jobKeys = '',
   stepKeys = '',
@@ -599,7 +597,7 @@ export function fixture({
     .join('\n');
 }
 
-const FIXTURE_GATING = ['lint-and-typecheck', 'build', 'test'];
+const FIXTURE_GATING = ['lint-and-typecheck', 'lint', 'build', 'test'];
 
 // ---------------------------------------------------------------------------
 // The repository
@@ -626,8 +624,8 @@ describe('ci-verdict: one CI verdict job is red when any gating job failed, was 
     assert.equal(ids.at(-1), VERDICT_JOB, 'the verdict is the last job in the file');
   });
 
-  it('NON_GATING holds only the lint debt ratchet', () => {
-    assert.deepEqual(Object.keys(NON_GATING), ['lint']);
+  it('NON_GATING is empty (P295: lint is gating inside ci-verdict)', () => {
+    assert.deepEqual(Object.keys(NON_GATING), []);
   });
 
   it('the Type Check job runs this spec in the script-specs step (the census would fail otherwise)', () => {
@@ -660,7 +658,9 @@ describe('ci-verdict: negative controls', () => {
   });
 
   it("a verdict job that omits 'test' from needs fails", () => {
-    const problems = verdictProblems(fixture({ needs: ['lint-and-typecheck', 'build'], script: verdictScript(['lint-and-typecheck', 'build']) }));
+    const problems = verdictProblems(
+      fixture({ needs: ['lint-and-typecheck', 'lint', 'build'], script: verdictScript(['lint-and-typecheck', 'lint', 'build']) }),
+    );
     assert.deepEqual(problems, ['ci-verdict does not need test: list it in needs or in NON_GATING with a reason']);
   });
 
@@ -710,10 +710,11 @@ describe('ci-verdict: negative controls', () => {
   });
 
   it('needing a NON_GATING job, a job that does not exist, or a job twice fails', () => {
-    const lint = [...FIXTURE_GATING, 'lint'];
-    assert.deepEqual(verdictProblems(fixture({ needs: lint, script: verdictScript(FIXTURE_GATING) })), [
-      'ci-verdict needs lint, which NON_GATING says blocks nothing',
-    ]);
+    const withoutLint = ['lint-and-typecheck', 'build', 'test'];
+    assert.deepEqual(
+      verdictProblems(fixture({ needs: FIXTURE_GATING, script: verdictScript(withoutLint) }), { lint: 'synthetic non-gating control' }),
+      ['ci-verdict needs lint, which NON_GATING says blocks nothing'],
+    );
     const ghost = [...FIXTURE_GATING, 'ghost'];
     assert.deepEqual(verdictProblems(fixture({ needs: ghost, script: verdictScript(FIXTURE_GATING) })), [
       'ci-verdict needs ghost, which is not a job in the workflow',
@@ -723,7 +724,7 @@ describe('ci-verdict: negative controls', () => {
   });
 
   it('a stale NON_GATING entry fails', () => {
-    assert.deepEqual(verdictProblems(fixture(), { lint: 'ok', gone: 'removed job' }), [
+    assert.deepEqual(verdictProblems(fixture(), { gone: 'removed job' }), [
       'NON_GATING names gone, which is not a job in the workflow (stale exemption)',
     ]);
   });
@@ -762,7 +763,7 @@ describe('ci-verdict: negative controls', () => {
     );
     assert.ok(verdictProblems(second).some((p) => /exactly one step/.test(p)), verdictProblems(second).join('\n'));
     assert.ok(verdictProblems(fixture({ stepName: 'Verdict' })).some((p) => /must be named/.test(p)));
-    const flowAndBlock = fixture().replace('    needs: [lint-and-typecheck, build, test]', '    needs: [typecheck, build, test]\n      - lint');
+    const flowAndBlock = fixture().replace('    needs: [lint-and-typecheck, lint, build, test]', '    needs: [typecheck, build, test]\n      - lint');
     assert.ok(verdictProblems(flowAndBlock).some((p) => /must list its needs/.test(p)), verdictProblems(flowAndBlock).join('\n'));
   });
 
@@ -794,7 +795,7 @@ describe('ci-verdict: negative controls', () => {
     const formatted = `${verdictScript(FIXTURE_GATING)}\ncat <<'NOTE'\n\${{ format('Judged PR: {0}', github.event.pull_request.body) }}\nNOTE`;
     const problems = verdictProblems(fixture({ script: formatted }));
     assert.deepEqual(problems, [
-      "the verdict script has 4 '${{' expression openers for 3 gating jobs: only needs.<gating job>.result may reach the shell",
+      "the verdict script has 5 '${{' expression openers for 4 gating jobs: only needs.<gating job>.result may reach the shell",
     ]);
     const nested = `${verdictScript(FIXTURE_GATING)}\necho '\${{ fromJSON('{"a":{"b":1}}').a.b }}'`;
     // the regex can close on the inner `}}`, so this one is caught as a read, disallowed expression; either way it is red
@@ -914,7 +915,12 @@ describe('ci-verdict: negative controls', () => {
   });
 
   it('a verdict job with needs written as block lines passes', () => {
-    const block = fixture().replace('    needs: [lint-and-typecheck, build, test]', '    needs:\n      - lint-and-typecheck\n      - build\n      - test');
+    const base = fixture();
+    const block = base.replace(
+      '    needs: [lint-and-typecheck, lint, build, test]',
+      '    needs:\n      - lint-and-typecheck\n      - lint\n      - build\n      - test',
+    );
+    assert.notEqual(block, base, 'block-needs fixture replacement must apply');
     assert.deepEqual(verdictProblems(block), []);
   });
 
