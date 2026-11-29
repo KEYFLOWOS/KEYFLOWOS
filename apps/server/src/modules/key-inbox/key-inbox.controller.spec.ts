@@ -103,12 +103,21 @@ describe('KeyInboxController', () => {
     expect(businessEvents.emit).toHaveBeenCalled();
   });
 
-  it('returns a timeline', async () => {
+  it('returns a timeline scoped by businessId and readerContext', async () => {
     const { controller, businessEvents } = makeController();
-    const result = await controller.getTimeline('biz_1', 'thread_1');
+    const result = await controller.getTimeline('biz_1', 'thread_1', { user: { id: 'user_1' } });
 
     expect(result).toEqual([{ id: 'evt_1' }]);
-    expect(businessEvents.getTimeline).toHaveBeenCalledWith('KeyInboxThread', 'thread_1');
+    expect(businessEvents.getTimeline).toHaveBeenCalledWith(
+      'biz_1',
+      'KeyInboxThread',
+      'thread_1',
+      50,
+      expect.objectContaining({
+        reader: 'user_1',
+        sight: expect.any(Function),
+      }),
+    );
   });
 
   it('generates intelligence report', async () => {

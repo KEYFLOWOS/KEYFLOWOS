@@ -87,7 +87,14 @@ export default defineConfig({
   // Emits decorator metadata as tsc does, so the ValidationPipe validates. See vitest.transform.config.ts.
   plugins: [serverTransform()],
   test: {
-    include: ['src/**/*.spec.ts'],
+    include: ['src/**/*.spec.ts', 'test/**/*.test.ts'],
+    exclude: [
+      'test/**/*.integration.test.ts',
+      'test/**/*.e2e.test.ts',
+      'test/**/*.smoke.test.ts',
+      '**/node_modules/**',
+      '**/dist/**',
+    ],
     globals: true,
     environment: 'node',
     // Measured: 232s -> 92s. See the note above for what it trades away.

@@ -79,7 +79,7 @@ async function seedBusiness(businessId: string, slugSuffix: string, name: string
 async function activatePlan(businessId: string, plan: 'FLOW' | 'KEYFLOW') {
   const res = await request(app.getHttpServer())
     .post(`/subscriptions/businesses/${businessId}/record-payment`)
-    .set('x-test-user', ID.owner)
+    .set('x-test-user', ID.superAdminOutsider)
     .send({ plan, currency: 'USD', method: 'manual', reference: `${P}ref-${plan}` });
   expect(res.status, `activate ${plan}: ${JSON.stringify(res.body)}`).toBe(201);
 }

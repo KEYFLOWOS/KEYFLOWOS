@@ -42,6 +42,7 @@ import { ResponseDraftService } from '../communications/response-draft.service';
 import { SystemEmailService } from '../notifications/system-email.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { GmailService } from '../commerce/gmail.service';
+import { WhatsAppService } from '../whatsapp/whatsapp.service';
 import { TimelineService } from '../timeline/timeline.service';
 
 /** The message the sender returns (and the draft route throws) when the business has no usable Gmail. */
@@ -97,7 +98,8 @@ async function harness(gmail: Row | undefined) {
       { provide: PrismaService, useValue: { client } },
       { provide: EventEmitter2, useValue: events },
       { provide: TimelineService, useValue: timeline },
-      ...(gmail ? [{ provide: GmailService, useValue: gmail }] : []),
+      { provide: GmailService, useValue: gmail },
+      { provide: WhatsAppService, useValue: { sendMessage: vi.fn() } },
     ],
   }).compile();
   const sender = moduleRef.get(AiMessageSenderService);

@@ -2,6 +2,7 @@ import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
+  fetchProjectedBatch,
   filterOutSecretRows,
   projectBusinessEventRowsForReader,
   type MemoryReaderContext,
@@ -329,26 +330,60 @@ export class BusinessEventService {
    * Returns events in chronological order (oldest first).
    */
   async getTimeline(
+    businessId: string,
     subjectType: string,
     subjectId: string,
     limit: number = 50,
     readerContext?: MemoryReaderContext,
   ) {
-    const raw = await this.prisma.client.businessEvent.findMany({
-      where: { subjectType, subjectId },
-      orderBy: { createdAt: 'asc' },
-      take: readerContext ? Math.min(limit * 3, 500) : limit,
-    });
+    if (
+      typeof businessId !== 'string' ||
+      !businessId.trim() ||
+      typeof subjectType !== 'string' ||
+      !subjectType.trim() ||
+      typeof subjectId !== 'string' ||
+      !subjectId.trim()
+    ) {
+      return [];
+    }
+    if (typeof limit !== 'number' || !Number.isFinite(limit)) return [];
+    const safeLimit = Math.min(Math.floor(limit), 500);
+    if (safeLimit <= 0) return [];
+
+    const fetchPage = (skip: number, take: number) =>
+      this.prisma.client.businessEvent.findMany({
+        where: { businessId, subjectType, subjectId },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+        ...(skip > 0 ? { skip } : {}),
+        take,
+      });
+
     if (!readerContext) {
+      const raw = await fetchPage(0, safeLimit);
       return filterOutSecretRows(raw, (e) => ({
         dataClass: null,
-        texts: [e.eventType, e.subjectType, e.action, JSON.stringify(e.after ?? null), JSON.stringify(e.metadata ?? null)],
+        texts: [
+          e.eventType,
+          e.subjectType,
+          e.action,
+          JSON.stringify(e.before ?? null),
+          JSON.stringify(e.after ?? null),
+          JSON.stringify(e.metadata ?? null),
+        ],
       }));
     }
-    return projectBusinessEventRowsForReader(raw, readerContext, {
-      path: 'BusinessEventService.getTimeline',
-      logger: this.logger,
-    }).slice(0, limit);
+
+    return fetchProjectedBatch({
+      targetCount: safeLimit,
+      batchSize: Math.min(Math.max(safeLimit * 2, 50), 250),
+      fetchPage,
+      projectPage: (page) =>
+        projectBusinessEventRowsForReader(page, readerContext, {
+          path: 'BusinessEventService.getTimeline',
+          businessId,
+          logger: this.logger,
+        }),
+    });
   }
 
   /**
