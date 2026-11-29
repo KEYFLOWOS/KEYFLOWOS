@@ -10,21 +10,27 @@
  * characters removed and white space collapsed; empty nodes are left out. The order is the page's.
  */
 
-/** Every shown text node over http, in order. Over https, HTTPS_ONLY_TEXT is shown as well, after "Local currency". */
+/**
+ * Every shown text node over http, in order: R7 (review A of R6) reads `/` as it is served, the real RootLayout's body
+ * around the page (the offline banner, whose text is in the DOM even online, and the providers' toaster and install
+ * prompt). Over https, HTTPS_ONLY_TEXT is shown as well, after "Local currency".
+ */
 export const APPROVED_TEXT: readonly string[] = [
+  // the layout's offline banner (hidden off screen while online; the offline sync it promises is the service worker's)
+  "You're offline. Changes will sync when you reconnect.",
   // header
   "KeyFlowOS", "Directory", "Pricing", "Log in", "Start Free",
   // hero (the typed word is read from APPROVED_HERO_WORDS)
   "AI-Powered Business Operating System", // P279
   "Run your business", "with",
   "KeyFlowOS is built to automate your daily operations. CRM, invoicing, bookings, marketing — managed by AI so you can focus on growth.", // P279 ("managed by AI")
-  "Get Started Free", "View Demo",
+  "Get Started Free", "See pricing", // R7 (D-187): the old "View Demo" went to /app; it goes to /pricing, and says so
   // stats and badge
   "6", "Core Engines", "TTD", "Local currency", "Caribbean-Native",
   // modules
   "Everything You Need", "Six engines. One platform.",
   "Every module works together seamlessly — from first contact to recurring revenue.", // P279
-  "AI Command Center",
+  "AI Assistant", // R7 (D-337): /app/command-center is "Today"; the assistant is what the card describes
   "Voice-powered AI assistant that manages your daily operations, creates tasks, and answers questions about how your business is doing.", // P279 ("Voice-powered")
   "Smart CRM",
   "Full pipeline management with AI-powered lead scoring, engagement sequences, and automated follow-ups.", // P279
@@ -32,8 +38,8 @@ export const APPROVED_TEXT: readonly string[] = [
   "Products, quotes, invoices, and recurring billing — all with automatic TTD formatting and Caribbean payment gateways.", // P279
   "Smart Bookings",
   "Online booking pages, automated confirmations, Google Calendar sync, and staff scheduling built in.", // P279
-  "ProfitLens Analytics",
-  "Revenue forecasts, expense tracking, cash flow projections, and actionable insights.", // P279
+  "Reports", // R7 (D-303): the area is called Reports in the app (nav-config); nothing is called ProfitLens
+  "Profit and loss, revenue and collections, cash flow forecasts, expenses, and the balance sheet.", // R7: the Reports tabs
   "Marketing Hub",
   "Email campaigns, lead capture forms, WhatsApp integration, and audience segmentation.", // P279
   // how it works
@@ -59,8 +65,35 @@ export const APPROVED_TEXT: readonly string[] = [
 /** Shown only when the page is served over https (P238: the scheme check). */
 export const HTTPS_ONLY_TEXT: readonly string[] = ["SSL Encrypted"];
 
-/** Every attribute value that is not markup (the tests' MARKUP_ATTRIBUTES), in order. The page has none. */
-export const APPROVED_ATTRIBUTES: readonly string[] = [];
+/** Every attribute value that is not markup (the tests' MARKUP_ATTRIBUTES), in order: the toaster's region name. */
+export const APPROVED_ATTRIBUTES: readonly string[] = ["Notifications alt+T"];
+
+/**
+ * R7: the install prompt, as shown (the browser offered an install, and two seconds passed). R7 rewords it: "instant
+ * access" and "a native app experience" were claims nothing measures; the home screen and the offline support are what
+ * the manifest and the service worker give.
+ */
+export const APPROVED_PWA_TEXT: readonly string[] = [
+  "Install KEYFLOWOS",
+  "Add it to your home screen to open it like an app, with offline support.",
+  "Home screen", "Offline support", "Install",
+];
+/** R7: the install prompt's attributes that are not markup (its icon's alt). */
+export const APPROVED_PWA_ATTRIBUTES: readonly string[] = ["KEYFLOWOS"];
+
+/** R7: app/loading.tsx, shown while `/` loads. */
+export const APPROVED_LOADING_TEXT: readonly string[] = ["Loading KeyflowOS..."];
+
+/**
+ * R7: every file directly in src/app (the `/` route's own folder). A new wrapper (template.tsx), a route group, or a
+ * social or icon image with alt text (opengraph-image.*, twitter-image.*, icon.*, apple-icon.*, *.alt.txt) fails until
+ * it is rendered or read here and its copy approved. favicon.ico has no alt text; global-error.ts and not-found.tsx are
+ * not shown on `/`; robots.ts, sitemap.ts and manifest.ts are machine files (the manifest's strings are listed above).
+ */
+export const APPROVED_APP_ROOT_FILES: readonly string[] = [
+  "favicon.ico", "global-error.ts", "globals.css", "hero-words.ts", "layout.tsx", "loading.tsx", "manifest.ts",
+  "not-found.tsx", "page.tsx", "robots.ts", "sitemap.ts",
+];
 
 /** The hero's typed words (hero-words.ts), each typed from empty, in order. */
 export const APPROVED_HERO_WORDS: readonly string[] = ["clarity", "confidence", "intelligence", "ease"];

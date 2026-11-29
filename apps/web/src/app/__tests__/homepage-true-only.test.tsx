@@ -42,6 +42,10 @@
  * from the stylesheet's source, as jsdom applies no stylesheet.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import React from "react";
+import fs from "node:fs";
+import path from "node:path";
+import ts from "typescript";
 import { render, screen, cleanup, act } from "@testing-library/react";
 
 const scheme = vi.hoisted(() => ({ stub: false, https: false }));
@@ -66,16 +70,17 @@ vi.stubGlobal("IntersectionObserver", NoIntersections);
 
 // R4-6: the layout is imported for its metadata only: its fonts and app-wide components are not what is pinned.
 vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "" }), Geist_Mono: () => ({ variable: "" }) }));
-vi.mock("@/components/providers", () => ({ Providers: ({ children }: { children: unknown }) => children }));
-vi.mock("@/components/register-sw", () => ({ RegisterSW: () => null }));
-vi.mock("@/components/ui/offline-banner", () => ({ OfflineBanner: () => null }));
-vi.mock("@/components/web-vitals", () => ({ WebVitals: () => null }));
+// R7: the providers, the offline banner, the service worker registration and web vitals are the real ones (`/` is read
+// as it is served, the layout's body around the page); only the fonts, which load files, are stubbed.
 
 import Home from "../page";
+import RootLayout from "../layout";
+import RootLoading from "../loading";
 import { HERO_WORDS, HERO_TYPING } from "../hero-words";
 import {
   APPROVED_TEXT, HTTPS_ONLY_TEXT, APPROVED_ATTRIBUTES, APPROVED_HERO_WORDS, APPROVED_METADATA, APPROVED_VIEWPORT,
-  APPROVED_MANIFEST, APPROVED_LAYOUT_META,
+  APPROVED_MANIFEST, APPROVED_LAYOUT_META, APPROVED_PWA_TEXT, APPROVED_PWA_ATTRIBUTES, APPROVED_LOADING_TEXT,
+  APPROVED_APP_ROOT_FILES,
 } from "./homepage-approved-copy";
 
 afterEach(() => { cleanup(); scheme.stub = false; scheme.https = false; vi.stubGlobal("IntersectionObserver", NoIntersections); });
@@ -199,7 +204,7 @@ const MARKUP_ATTRIBUTES = new Set([
   "class", "style", "href", "src", "srcset", "sizes", "d", "viewbox", "xmlns", "id", "role", "type", "width", "height",
   "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "decoding", "loading", "target", "rel", "for",
   "tabindex", "aria-hidden", "aria-controls", "aria-labelledby", "aria-describedby", "aria-expanded", "aria-selected",
-  "aria-current", "aria-busy", "data-nimg", "x", "y", "x1", "x2", "y1", "y2", "cx", "cy", "r", "rx", "ry", "points",
+  "aria-current", "aria-busy", "aria-live", "aria-relevant", "aria-atomic", "data-nimg", "x", "y", "x1", "x2", "y1", "y2", "cx", "cy", "r", "rx", "ry", "points",
   "transform", "name", "method", "action", "autocomplete", "inputmode", "dir", "lang", "colspan", "rowspan",
 ]);
 /** R5-6: text inside these is not shown (a script, a style, noscript and template content). */
@@ -263,7 +268,7 @@ const CLAIM_CLASSES: Array<[string, RegExp[]]> = [
     re(`${B}${D}\\s*(?:(?:-|–|to)\\s*${D}\\s*)?-?\\s*(?:s|secs?|seconds?|m|mins?|minutes?|h|hrs?|hours?|days?|weeks?|months?|years?|yrs?)${E}`),
     re(`${B}${NW}(?:\\s+|-)(?:(?:-|to)\\s*${NW}\\s+)?(?:secs?|seconds?|mins?|minutes?|hrs?|hours?|days?|weeks?|months?|years?)${E}`),
     re(`${B}an?\\s+(?:second|minute|hour|day|week|month|year)${E}`),
-    re(`${B}(?:in no time|within (?:moments|seconds|minutes|the hour)|overnight|minutes,?\\s+not\\s+hours|in (?:mere )?(?:minutes|seconds|moments)|same-day|by lunchtime|instantly|in an? (?:flash|snap|instant|heartbeat)|a handful of minutes)${E}`),
+    re(`${B}(?:in no time|within (?:moments|seconds|minutes|the hour)|overnight|minutes,?\\s+not\\s+hours|in (?:mere )?(?:minutes|seconds|moments)|same-day|by lunchtime|instantly|instant(?: access| results| setup| payouts)?|in an? (?:flash|snap|instant|heartbeat)|a handful of minutes)${E}`),
   ]],
   ["time saved and benefits", [
     re(`${B}(?:sav(?:e|es|ing|ed)|free(?:s|d)?\\s+up|wins?\\s+back|won\\s+back|reclaim(?:s|ed|ing)?|cut(?:s|ting)?)\\s+(?:you\\s+|your\\s+)?(?:\\p{L}+\\s+){0,3}(?:hours|minutes|days|weeks|time)${E}`),
@@ -326,8 +331,8 @@ describe.each(SCHEMES)("P238 R3 to R5 (D-331): no claim of any class anywhere on
   beforeEach(() => serve(s));
   for (const [what] of CLAIM_CLASSES) {
     // R5-7: each class's test runs that class's patterns only
-    it(`no ${what}, in the text or in any attribute`, () => {
-      render(<Home />);
+    it(`no ${what}, in the text or in any attribute`, async () => {
+      await renderSlash();
       expect(claimIn(readings(), what), `the page makes ${what} nothing backs`).toBeUndefined();
     });
   }
@@ -502,20 +507,35 @@ const expectedText = (s: (typeof SCHEMES)[number]) => {
 
 describe.each(SCHEMES)("P238 R6: the page says only its approved copy, and all of it, served over %s", (s) => {
   beforeEach(() => serve(s));
-  it("every shown text node is approved, every approved line is shown, in the page's order", () => {
-    render(<Home />);
+  it("every shown text node is approved, every approved line is shown, in the page's order (R7: the layout's body around the page)", async () => {
+    await renderSlash();
     const got = shownTextNodes();
     expect(difference(got, expectedText(s)), "a rendered line is not approved, or an approved line is gone").toEqual({ unapproved: [], notRendered: [] });
     expect(got, "the approved lines are not shown in the approved order").toEqual(expectedText(s));
   });
-  it("every attribute that is not markup is approved (the page has none)", () => {
-    render(<Home />);
+  it("every attribute that is not markup is approved", async () => {
+    await renderSlash();
     expect(copyAttributes()).toEqual([...APPROVED_ATTRIBUTES]);
   });
-  it(s === "http" ? 'control: over http, "SSL Encrypted" is not shown' : 'control: over https, "SSL Encrypted" is shown, after "Local currency"', () => {
-    render(<Home />);
+  it(s === "http" ? 'control: over http, "SSL Encrypted" is not shown' : 'control: over https, "SSL Encrypted" is shown, after "Local currency"', async () => {
+    await renderSlash();
     expect(shownTextNodes().includes("SSL Encrypted")).toBe(s === "https");
   });
+  it("R7: the install prompt, once shown (the browser offers an install, two seconds pass), says only its approved copy", async () => {
+    await renderSlash();
+    const before = shownTextNodes();
+    const attrsBefore = copyAttributes();
+    const offer = Object.assign(new Event("beforeinstallprompt"), { prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome: "dismissed", platform: "web" }) });
+    await act(async () => { window.dispatchEvent(offer); await new Promise((r) => setTimeout(r, 2100)); });
+    // the hero types its word on a timer meanwhile: only what is outside the h1 is compared
+    const heading = document.querySelector("h1");
+    const remaining = [...before];
+    const added = shownTextNodesOutside(heading).filter((t) => { const i = remaining.indexOf(t); if (i === -1) return true; remaining.splice(i, 1); return false; });
+    expect(screen.getByText("Install KEYFLOWOS"), "the install prompt did not show").toBeTruthy();
+    expect(added).toEqual([...APPROVED_PWA_TEXT]);
+    const attrsLeft = [...attrsBefore];
+    expect(copyAttributes().filter((a) => { const i = attrsLeft.indexOf(a); if (i === -1) return true; attrsLeft.splice(i, 1); return false; })).toEqual([...APPROVED_PWA_ATTRIBUTES]);
+  }, 15_000);
 });
 
 describe("P238 R6: the hero's words and the head are approved, exactly", () => {
@@ -531,15 +551,32 @@ describe("P238 R6: the hero's words and the head are approved, exactly", () => {
     expect(strings(viewport), "the viewport").toEqual([...APPROVED_VIEWPORT]);
     expect(strings(manifest()), "the manifest").toEqual([...APPROVED_MANIFEST]);
   });
-  it("the layout's own <meta> tags (name, content and property, read from its source)", async () => {
-    const { readFileSync } = await import("node:fs");
+  it("R7: the layout's own <meta> and <title> elements, read from its syntax tree (any quoting, any expression)", async () => {
+    expect(layoutHeadStrings()).toEqual([...APPROVED_LAYOUT_META]);
+  });
+  it("R7: the head reader sees single-quoted, expression and template props, and a <title>'s text", () => {
+    expect(headStringsOf(`export default function L(){ return (<head><meta name='a' content={"b"} /><meta property={\`c\`} content={x} /><title>T {y}</title></head>); }`))
+      .toEqual(["a", "b", "c", "{x}", "T {y}"]);
+  });
+  it("R7: src/app holds only the files that are rendered or read here (no template.tsx, route group, or image or alt file)", async () => {
+    const { readdirSync } = await import("node:fs");
     const { join } = await import("node:path");
-    const source = readFileSync(join(__dirname, "../layout.tsx"), "utf8");
-    const metas = [...source.matchAll(/<meta\b[^>]*>/g)].flatMap((m) => [...m[0].matchAll(/(?:name|content|property)="([^"]*)"/g)].map((a) => a[1]));
-    expect(metas).toEqual([...APPROVED_LAYOUT_META]);
+    const entries = readdirSync(join(__dirname, ".."), { withFileTypes: true });
+    expect(entries.filter((e) => e.isDirectory() && /^\(.*\)$/.test(e.name)).map((e) => e.name), "a route group shares the / route").toEqual([]);
+    expect(entries.filter((e) => e.isFile()).map((e) => e.name).sort()).toEqual([...APPROVED_APP_ROOT_FILES].sort());
+  });
+  it("R7: app/loading.tsx, shown while / loads, says only its approved copy", () => {
+    render(<RootLoading />);
+    expect(shownTextNodes()).toEqual([...APPROVED_LOADING_TEXT]);
+  });
+  it("R7 (D-187): the hero's second button reads \"See pricing\" and goes to /pricing (there is no demo)", async () => {
+    await renderSlash();
+    const link = screen.getByRole("link", { name: "See pricing" });
+    expect(link.getAttribute("href")).toBe("/pricing");
+    expect(screen.queryByText(/view demo/i)).toBeNull();
   });
   it("the second net: no class in any approved entry", () => {
-    const all = [...APPROVED_TEXT, ...HTTPS_ONLY_TEXT, ...APPROVED_ATTRIBUTES, ...APPROVED_HERO_WORDS, ...APPROVED_METADATA, ...APPROVED_VIEWPORT, ...APPROVED_MANIFEST, ...APPROVED_LAYOUT_META];
+    const all = [...APPROVED_TEXT, ...HTTPS_ONLY_TEXT, ...APPROVED_ATTRIBUTES, ...APPROVED_HERO_WORDS, ...APPROVED_METADATA, ...APPROVED_VIEWPORT, ...APPROVED_MANIFEST, ...APPROVED_LAYOUT_META, ...APPROVED_PWA_TEXT, ...APPROVED_PWA_ATTRIBUTES, ...APPROVED_LOADING_TEXT];
     for (const entry of all) expect(claimIn([norm(entry)]), `the approved "${entry}"`).toBeUndefined();
   });
   it("step 03 says what the product does, with no autonomy claim", () => {
@@ -547,20 +584,100 @@ describe("P238 R6: the hero's words and the head are approved, exactly", () => {
     expect(screen.getByText("Start accepting bookings, sending invoices, and managing clients.")).toBeTruthy();
     expect(claimIn(readings(), "autonomy claims"), "an autonomy claim on the page").toBeUndefined();
   });
-  it("generated content: no CSS `content` with text in the stylesheet, and no content-[…] utility on the page", async () => {
+  it("generated content (R7): in every module and stylesheet the page and the layout import, transitively within apps/web/src, no CSS `content` with text, no content-[…] utility and no [content:…] property", async () => {
     // jsdom applies no stylesheet (Tailwind's CSS is not built in the test run), so the computed ::before and ::after
-    // content cannot be read there; the sources are read instead: globals.css is the app's only stylesheet, and the
-    // page could only add generated text through an arbitrary content-[…] utility class.
-    const { readFileSync, readdirSync } = await import("node:fs");
-    const { join } = await import("node:path");
-    const sheets = readdirSync(join(__dirname, "..")).filter((f) => f.endsWith(".css"));
-    expect(sheets, "a stylesheet besides globals.css is not read here").toEqual(["globals.css"]);
-    const css = readFileSync(join(__dirname, "../globals.css"), "utf8");
-    const declared = [...css.matchAll(/(?<![\w-])content\s*:\s*([^;}]*)/g)].map((m) => m[1].trim());
-    expect(declared.length, "no content declaration was read").toBeGreaterThan(0);
-    expect(declared.filter((v) => !/^(?:''|""|none|normal)$/.test(v)), "a content declaration with text").toEqual([]);
-    for (const file of ["../page.tsx", "../hero-words.ts"]) {
-      expect(readFileSync(join(__dirname, file), "utf8"), `${file} uses a content-[…] utility`).not.toMatch(/(?<![\w-])content-\[/);
+    // content cannot be read there; the sources are read instead
+    const files = importClosure(["page.tsx", "layout.tsx"]);
+    expect(files.some((f) => f.endsWith("globals.css")), "the closure did not reach globals.css").toBe(true);
+    expect(files.some((f) => f.endsWith("hero-words.ts")), "the closure did not reach hero-words.ts").toBe(true);
+    const { readFileSync } = await import("node:fs");
+    const found: string[] = [];
+    for (const f of files) {
+      const text = readFileSync(f, "utf8");
+      if (f.endsWith(".css")) {
+        for (const m of text.matchAll(/(?<![\w-])content\s*:\s*([^;}]*)/g)) if (!/^(?:''|""|none|normal)$/.test(m[1].trim())) found.push(`${f}: content: ${m[1].trim()}`);
+      } else {
+        for (const m of text.matchAll(/(?<![\w-])content-\[[^\]]*\]|\[content:[^\]]*\]/g)) found.push(`${f}: ${m[0]}`);
+      }
     }
+    expect(found).toEqual([]);
   });
 });
+
+// ---------------------------------------------------------------------------------------------------------------------
+// R7 helpers
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** `/` as it is served: the real RootLayout's body (offline banner, providers with the toaster and install prompt) around Home. */
+async function renderSlash() {
+  const tree = RootLayout({ children: <Home /> }) as React.ReactElement<{ children: React.ReactNode }>;
+  const body = (React.Children.toArray(tree.props.children) as React.ReactElement<{ children: React.ReactNode }>[]).find((c) => c.type === "body");
+  expect(body, "the layout renders no <body>").toBeTruthy();
+  render(<>{body!.props.children}</>);
+  await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
+}
+/** The shown text nodes outside an element (the h1, which types its word on a timer). */
+function shownTextNodesOutside(outside: Element | null): string[] {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement?.closest(UNSHOWN) || (outside && outside.contains(n)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  const out: string[] = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) { const t = norm(n.textContent ?? ""); if (t) out.push(t); }
+  return out;
+}
+/** Every attribute of every <meta> and <title> JSX element in a source, and a title's text, as written. */
+function headStringsOf(source: string): string[] {
+  const sf = ts.createSourceFile("layout.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const out: string[] = [];
+  const valueOf = (init: ts.JsxAttributeValue | undefined): string => {
+    if (!init) return "true";
+    if (ts.isStringLiteral(init)) return init.text;
+    if (ts.isJsxExpression(init) && init.expression) {
+      const e = init.expression;
+      if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return e.text;
+      return `{${e.getText(sf)}}`;
+    }
+    return init.getText(sf);
+  };
+  const visit = (node: ts.Node) => {
+    const opening = ts.isJsxElement(node) ? node.openingElement : ts.isJsxSelfClosingElement(node) ? node : null;
+    if (opening && ["meta", "title"].includes(opening.tagName.getText(sf))) {
+      for (const p of opening.attributes.properties) out.push(ts.isJsxAttribute(p) ? valueOf(p.initializer) : `{...${p.getText(sf)}}`);
+      if (ts.isJsxElement(node)) {
+        const text = node.children.map((c) => (ts.isJsxText(c) ? c.getText(sf) : ts.isJsxExpression(c) ? `{${c.expression?.getText(sf) ?? ""}}` : c.getText(sf))).join("").replace(/\s+/g, " ").trim();
+        if (text) out.push(text);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return out;
+}
+function layoutHeadStrings(): string[] {
+  return headStringsOf(fs.readFileSync(path.join(__dirname, "../layout.tsx"), "utf8"));
+}
+/** The modules and stylesheets the given src/app files import, transitively, within apps/web/src. */
+function importClosure(entries: string[]): string[] {
+  const SRC = path.join(__dirname, "..", "..");
+  const seen = new Set<string>();
+  const resolve = (from: string, spec: string): string | null => {
+    const base = spec.startsWith("@/") ? path.join(SRC, spec.slice(2)) : spec.startsWith(".") ? path.resolve(path.dirname(from), spec) : null;
+    if (!base) return null;
+    for (const c of [base, `${base}.ts`, `${base}.tsx`, `${base}.js`, path.join(base, "index.ts"), path.join(base, "index.tsx")]) {
+      if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
+    }
+    return null;
+  };
+  const walk = (file: string) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    if (file.endsWith(".css")) return;
+    const text = fs.readFileSync(file, "utf8");
+    for (const m of text.matchAll(/(?:import|export)\s[^;]*?from\s*["']([^"']+)["']|import\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
+      const target = resolve(file, m[1] ?? m[2] ?? m[3]);
+      if (target) walk(target);
+    }
+  };
+  for (const e of entries) walk(path.join(__dirname, "..", e));
+  return [...seen];
+}
