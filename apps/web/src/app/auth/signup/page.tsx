@@ -80,9 +80,29 @@ const PW_RULES = [
   { label: "Number", test: (p: string) => /[0-9]/.test(p) },
 ];
 
+/**
+ * SWP-PUBLIC-SITE-MINOR (BUG-076): the plan and currency picked on /pricing, whose "Start Free Trial" links
+ * /auth/signup?plan=<FLOW|KEYFLOW>&currency=<TTD|USD> (pricing/page.tsx). Kept under this key for onboarding's
+ * currency (app/app/onboarding/components/manual-setup-step.tsx reads it). Only what the pricing page offers is read;
+ * anything else is no choice.
+ */
+const SIGNUP_CHOICE_KEY = "kf_signup_choice";
+const PRICING_PLANS: Record<string, string> = { FLOW: "Flow", KEYFLOW: "KeyFlow" };
+const PRICING_CURRENCIES: Record<string, string> = { USD: "USD", TTD: "TTD" };
+
+function pricingChoiceOf(query: string): { plan: string; currency: string } | null {
+  const params = new URLSearchParams(query);
+  const plan = params.get("plan") ?? "";
+  const currency = params.get("currency") ?? "";
+  return Object.hasOwn(PRICING_PLANS, plan) && Object.hasOwn(PRICING_CURRENCIES, currency) ? { plan, currency } : null;
+}
+
 export default function AuthSignup() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  // Keyed by the query's text, not the searchParams object (a new one may come with every render).
+  const query = searchParams?.toString() ?? "";
+  const pricingChoice = useMemo(() => pricingChoiceOf(query), [query]);
   const [referralCode, setReferralCode] = useState<string | undefined>(undefined);
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
@@ -121,6 +141,14 @@ export default function AuthSignup() {
       }
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    // The pricing page's choice is kept for onboarding; sign-up opened without one drops a choice kept from an
+    // earlier visit, so it never carries into someone else's setup on a shared device.
+    if (typeof window === "undefined") return;
+    if (pricingChoice) window.localStorage.setItem(SIGNUP_CHOICE_KEY, JSON.stringify(pricingChoice));
+    else window.localStorage.removeItem(SIGNUP_CHOICE_KEY);
+  }, [pricingChoice]);
 
   useEffect(() => {
     if (!username.trim()) {
@@ -305,6 +333,12 @@ export default function AuthSignup() {
             <p className="text-sm mt-1.5 text-[hsl(30_10%_55%)]">
               {pendingVerification ? "Verify your email to get started" : step === 1 ? "Tell us about yourself" : "Set up your credentials"}
             </p>
+            {pricingChoice && !pendingVerification && (
+              // Said back as picked: the plan is not applied at sign-up (D-303).
+              <p className="text-xs mt-2 text-[hsl(30_10%_65%)]">
+                {`Plan picked on the pricing page: ${PRICING_PLANS[pricingChoice.plan]}, in ${PRICING_CURRENCIES[pricingChoice.currency]}.`}
+              </p>
+            )}
           </div>
 
           {!pendingVerification && (

@@ -62,7 +62,7 @@ afterEach(() => {
 describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the plan and currency picked on /pricing carry into sign-up", () => {
   it("SPC-01 RED-BEFORE: ?plan=FLOW&currency=USD is said on the sign-up form", async () => {
     openSignup("plan=FLOW&currency=USD");
-    expect(await screen.findByText("Plan picked on the pricing page: Flow, in US dollars.")).toBeInTheDocument();
+    expect(await screen.findByText("Plan picked on the pricing page: Flow, in USD.")).toBeInTheDocument();
     // Still the sign-up form, at its first step.
     expect(screen.getByRole("heading", { name: "Create your account" })).toBeInTheDocument();
   });
@@ -75,7 +75,7 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the plan and currency picked on /pric
 
   it("SPC-03 RED-BEFORE: ?plan=KEYFLOW&currency=TTD is said and kept", async () => {
     openSignup("plan=KEYFLOW&currency=TTD");
-    expect(await screen.findByText("Plan picked on the pricing page: KeyFlow, in Trinidad & Tobago dollars.")).toBeInTheDocument();
+    expect(await screen.findByText("Plan picked on the pricing page: KeyFlow, in TTD.")).toBeInTheDocument();
     expect(kept()).toEqual({ plan: "KEYFLOW", currency: "TTD" });
   });
 
@@ -112,7 +112,7 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the plan and currency picked on /pric
     expect(href, "the Flow plan's trial link").toBe("/auth/signup?plan=FLOW&currency=USD");
     unmount();
     openSignup(new URL(href!, "http://localhost").search.slice(1));
-    expect(await screen.findByText("Plan picked on the pricing page: Flow, in US dollars.")).toBeInTheDocument();
+    expect(await screen.findByText("Plan picked on the pricing page: Flow, in USD.")).toBeInTheDocument();
     expect(kept()).toEqual({ plan: "FLOW", currency: "USD" });
   });
 });

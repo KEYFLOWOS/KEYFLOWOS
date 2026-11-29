@@ -5,7 +5,11 @@ import { test, expect } from "@playwright/test";
  * src/app/auth/signup/__tests__/signup-plan-carry.test.tsx.
  *
  *   SPS-01  RED-BEFORE  BUG-126: the homepage's "View Demo" goes to the pricing page (D-187 `viewdemo`), never to
- *                       /app, which sends a visitor with no session to /auth/login
+ *                       /app, which sends a visitor with no session to /auth/login. The link and its label ("See
+ *                       pricing", D-303: there is no demo) land with P238 (the homepage is its file); this case turns
+ *                       green on a head with P238's change
+ *   SPS-02  RED-BEFORE  BUG-076: on /pricing in USD, the Flow plan's "Start Free Trial" opens sign-up with the plan and
+ *                       currency, which sign-up says back and keeps for onboarding
  *
  * No API is needed: the public pages render without one, and every request off the web server is refused.
  *
@@ -17,7 +21,7 @@ test.describe("SWP-PUBLIC-SITE-MINOR: the public site's doors", () => {
     const origin = new URL(baseURL!).origin;
     await page.route("**/*", (route) => (route.request().url().startsWith(origin) ? route.continue() : route.abort()));
     await page.goto("/");
-    const demo = page.getByRole("link", { name: /view demo/i });
+    const demo = page.getByRole("link", { name: /^(view demo|see pricing)$/i });
     await expect(demo).toBeVisible();
     await demo.click();
     await page.waitForURL((url) => url.pathname !== "/", { timeout: 60_000 });
@@ -25,4 +29,22 @@ test.describe("SWP-PUBLIC-SITE-MINOR: the public site's doors", () => {
     expect(new URL(page.url()).pathname).toBe("/pricing");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
+
+  test("SPS-02 RED-BEFORE: /pricing's Flow Start Free Trial in USD carries into sign-up", async ({ page, baseURL }) => {
+    const origin = new URL(baseURL!).origin;
+    await page.route("**/*", (route) => (route.request().url().startsWith(origin) ? route.continue() : route.abort()));
+    await page.goto("/pricing");
+    await page.getByRole("button", { name: /^usd \$$/i }).click();
+    const flow = page.locator("a", { hasText: /start free trial/i }).and(page.locator('[href*="plan=FLOW"]'));
+    await expect(flow).toHaveAttribute("href", "/auth/signup?plan=FLOW&currency=USD");
+    await flow.click();
+    await page.waitForURL((url) => url.pathname === "/auth/signup", { timeout: 60_000 });
+    expect(new URL(page.url()).search).toBe("?plan=FLOW&currency=USD");
+    await expect(page.getByText("Plan picked on the pricing page: Flow, in USD.")).toBeVisible();
+    // Journey A's step A1 (journeys/a-start-business.spec.ts, live only) reads the page for these two words.
+    await expect(page.getByText(/\bFlow\b/).first()).toBeVisible();
+    await expect(page.getByText(/\bUSD\b/).first()).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.localStorage.getItem("kf_signup_choice"))).toBe(JSON.stringify({ plan: "FLOW", currency: "USD" }));
+  });
 });
+

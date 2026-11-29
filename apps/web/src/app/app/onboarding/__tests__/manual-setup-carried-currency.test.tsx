@@ -10,9 +10,13 @@
  *   MC-02  RED-BEFORE  ... and finishing without touching it saves USD
  *   MC-03  control     the owner changes it to TTD: TTD is what is sent, never the carried USD
  *   MC-04  RED-BEFORE  after a successful save the carried choice is gone: the form loads the server's currency again
+ *   MC-04b RED-BEFORE  a finished setup clears it too, when finishing saves no profile (the complete-first path, for a
+ *                      business that already holds the profile shown)
  *   MC-05  control     nothing carried: the form is as it was (the server's TTD shown; a business with no currency
  *                      has nothing chosen)
  *   MC-06  control     a carried value that is not TTD or USD, or not JSON, is ignored
+ *   MC-08  control     the owner picks TTD before the server's answer lands: the late answer (and the carried USD)
+ *                      does not overwrite it
  *   MC-07  RED-BEFORE  end to end in the page code: sign-up opened from /pricing's Flow in USD, then the manual step
  *                      of a business the server holds in TTD, shows USD
  *
@@ -169,19 +173,24 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
     await waitFor(() => expect(sent.some((s) => s.method === "POST" && s.path === COMPLETE_PATH)).toBe(true));
     expect(window.localStorage.getItem(KEY), "cleared once the profile is saved").toBeNull();
     cleanup();
-    // A later visit to the step: the owner's saved TTD (the server's) is shown, not the old carried USD.
+    // A later visit to the step shows what the server holds (TTD here), not the old carried USD.
     const again = stubRoutes(ownerRoutes(FRESH));
     await mount(again);
     expect(select().value).toBe("TTD");
   });
 
-  it("MC-04b RED-BEFORE: a finished setup clears the carried choice", async () => {
+  it("MC-04b RED-BEFORE: a finished setup clears the carried choice, with no profile save in between", async () => {
     carry({ plan: "FLOW", currency: "USD" });
-    const sent = stubRoutes(ownerRoutes({ ...STORED, currency: "USD" }));
+    // Finishing on the complete-first path (an actor this form does not know as the owner: completeManualSetup), for
+    // a business that already holds the profile the form shows: setup completes and no profile is saved.
+    const sent = stubRoutes(ownerRoutes({ ...STORED, ...VALID, currency: "USD" }, {
+      "GET /identity/me": { status: 200, body: { id: "user_bsw_member", email: "member@example.test", role: "USER" } },
+    }));
     await mount(sent);
-    fill(VALID);
+    expect(select().value).toBe("USD");
     fireEvent.click(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
+    expect(patches(sent), "no profile save").toEqual([]);
     expect(window.localStorage.getItem(KEY)).toBeNull();
   });
 
@@ -211,11 +220,34 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
     window.history.replaceState(null, "", "/auth/signup?plan=FLOW&currency=USD");
     vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 404, headers: { "content-type": "application/json" } })));
     const signup = render(<AuthSignup />);
-    await screen.findByText("Plan picked on the pricing page: Flow, in US dollars.");
+    await screen.findByText("Plan picked on the pricing page: Flow, in USD.");
     signup.unmount();
     vi.unstubAllGlobals();
     const sent = stubRoutes(ownerRoutes(FRESH));
     await mount(sent);
     expect(select().value).toBe("USD");
   });
+
+  it("MC-08 control: the owner picks TTD before the server answers; the late answer and the carried USD do not overwrite it", async () => {
+    carry({ plan: "FLOW", currency: "USD" });
+    const sent = stubRoutes(ownerRoutes(FRESH));
+    // Hold GET of the business until the owner has chosen.
+    const answer = globalThis.fetch;
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if ((init?.method ?? "GET").toUpperCase() === "GET" && new URL(url, "http://localhost").pathname === BUSINESS_PATH) await held;
+      return answer(input, init);
+    }));
+    render(<Harness />);
+    await waitFor(() => expect(screen.getByLabelText("Business name")).toBeInTheDocument());
+    expect(select().value, "the carried USD before the server answers").toBe("USD");
+    fill({ currency: "TTD" });
+    release();
+    await waitFor(() => expect(sent.some((x) => x.method === "GET" && x.path === BUSINESS_PATH)).toBe(true));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(select().value).toBe("TTD");
+  });
 });
+

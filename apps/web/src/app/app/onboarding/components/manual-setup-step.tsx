@@ -287,6 +287,30 @@ export interface ManualSetup {
   finish: (event: FormEvent<HTMLFormElement>) => Promise<void>;
 }
 
+/**
+ * SWP-PUBLIC-SITE-MINOR (BUG-076, ruling A): the currency picked on /pricing and kept by sign-up
+ * (auth/signup/page.tsx, under this key), when it is TTD or USD; anything else is no choice. A business is created in
+ * the server's default currency, so in this step the carried choice wins over what the server holds, until the
+ * owner's profile is saved (then the business holds their own choice) or setup finishes. The owner sees it in the
+ * select and can change it (D-242).
+ */
+const SIGNUP_CHOICE_KEY = "kf_signup_choice";
+
+function carriedCurrency(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const choice = JSON.parse(window.localStorage.getItem(SIGNUP_CHOICE_KEY) ?? "null") as { currency?: unknown } | null;
+    const currency = choice && typeof choice === "object" ? choice.currency : null;
+    return typeof currency === "string" && SETUP_CURRENCIES.includes(currency) ? currency : null;
+  } catch {
+    return null;
+  }
+}
+
+function dropCarriedChoice() {
+  if (typeof window !== "undefined") window.localStorage.removeItem(SIGNUP_CHOICE_KEY);
+}
+
 /** The manual step's state. The page holds it, so a step change keeps it. */
 export function useManualSetup(): ManualSetup {
   const router = useRouter();
@@ -295,9 +319,11 @@ export function useManualSetup(): ManualSetup {
   // business creation); the writes must not follow it to a business whose
   // profile this form never showed.
   const [businessId] = useState<string | null>(getStoredBusinessId);
+  // The currency carried from /pricing, read once at mount (ruling A).
+  const [carried] = useState<string | null>(carriedCurrency);
   const [profile, setProfile] = useState<MinimalBusinessProfile>(() => ({
     name: "",
-    currency: "",
+    currency: carried ?? "",
     timezone: browserTimezone(),
   }));
   // The owner's answer to "What do you sell?" (null until they give one), and what the business holds.
@@ -337,14 +363,14 @@ export function useManualSetup(): ManualSetup {
       if (editedRef.current) return;
       setProfile((current) => ({
         name: data.name ?? current.name,
-        currency: data.currency ?? current.currency,
+        currency: carried ?? data.currency ?? current.currency,
         timezone: data.timezone || current.timezone,
       }));
     });
     return () => {
       cancelled = true;
     };
-  }, [businessId]);
+  }, [businessId, carried]);
 
   const update = (field: MinimalProfileField) => (value: string) => {
     editedRef.current = true;
@@ -387,6 +413,8 @@ export function useManualSetup(): ManualSetup {
       { stored: storedRef.current, storedSells: storedSellsRef.current, ownerId: ownerIdRef.current },
       () => {
         storedRef.current = clean;
+        // Saved: the business now holds the owner's own choice.
+        dropCarriedChoice();
         if (answer) {
           storedSellsRef.current = answer;
           setStoredSells(answer);
@@ -400,6 +428,7 @@ export function useManualSetup(): ManualSetup {
       return;
     }
 
+    dropCarriedChoice();
     router.replace("/app/command-center");
   };
 
