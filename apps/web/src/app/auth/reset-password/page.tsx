@@ -136,7 +136,7 @@ function ResetPasswordInner() {
             </div>
             <div>
               <h1 className="text-xl font-semibold text-white">Set a new password</h1>
-              <p className="text-xs text-slate-400">Choose a password you haven&apos;t used before.</p>
+              <p className="text-xs text-slate-400">Choose a new password.</p>
             </div>
           </div>
 
