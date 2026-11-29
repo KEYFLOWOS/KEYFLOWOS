@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Sparkles } from "lucide-react";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 const SHORTCUT_GROUPS = [
   {
@@ -38,21 +39,15 @@ const SHORTCUT_GROUPS = [
 
 export function KeyboardShortcutsHelp() {
   const [open, setOpen] = useState(false);
+  const layerRef = useRef<HTMLDivElement>(null);
+
+  useOverlayLayer(open, layerRef, () => setOpen(false));
 
   useEffect(() => {
     const handler = () => setOpen(true);
     window.addEventListener("kf:show-shortcuts", handler);
     return () => window.removeEventListener("kf:show-shortcuts", handler);
   }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [open]);
 
   return (
     <AnimatePresence>
@@ -66,6 +61,7 @@ export function KeyboardShortcutsHelp() {
             onClick={() => setOpen(false)}
           />
           <motion.div
+            ref={layerRef}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}

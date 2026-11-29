@@ -15,6 +15,7 @@ import { useTts } from "@/components/tts";
 import { pickRecorderMimeType, createSilenceMonitor } from "@/components/key/chat/voice-utils";
 import { VoiceConversation } from "@/components/key/chat/voice-conversation";
 import { openGenomeConversation } from "@/components/key/chat/open-genome-conversation";
+import { isComposingKey, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export type KeyMode = "chat" | "voice" | "palette" | "onboarding";
 
@@ -73,8 +74,6 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   const unmountedRef = useRef(false);
 
   const businessId = getStoredBusinessId() ?? "";
-
-  const close = useCallback(() => setOpen(false), [setOpen]);
 
   // Open the built-in Business Genome onboarding conversation inside the
   // native chat panel — the one continuous genome thread, shared with every
@@ -149,6 +148,22 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
     setPttRecording(false);
   }, []);
 
+  const pttOverlayRef = useRef<HTMLDivElement>(null);
+  const cancelVoiceAndPtt = useCallback(() => {
+    VoiceConversation.stop();
+    if (pttActiveRef.current) {
+      pttActiveRef.current = false;
+      if (pttTimerRef.current) {
+        clearTimeout(pttTimerRef.current);
+        pttTimerRef.current = null;
+      }
+      setPttActive(false);
+    }
+    abortPttRecording();
+  }, [abortPttRecording]);
+
+  useOverlayLayer(pttActive, pttOverlayRef, cancelVoiceAndPtt);
+
   // Keyboard shortcuts. KeyAgent is the one owner of Cmd/Ctrl+K (the palette) and Cmd/Ctrl+J (KEY's drawer): the
   // shell's useKeyboardShortcuts lists both for the shortcuts help but leaves the keypress here (ownedBy "KeyAgent";
   // FU-C4-CMDK-SEARCH, FU-KEY-CTRLJ-OWNERS).
@@ -164,23 +179,13 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         e.preventDefault();
         if (keyEnabledRef.current) setOpen((prev) => !prev);
       } else if (e.key === "Escape") {
-        close();
-        setPaletteOpen(false);
-        VoiceConversation.stop();
-        if (pttActiveRef.current) {
-          pttActiveRef.current = false;
-          if (pttTimerRef.current) {
-            clearTimeout(pttTimerRef.current);
-            pttTimerRef.current = null;
-          }
-          setPttActive(false);
-        }
-        abortPttRecording();
+        if (e.defaultPrevented || isComposingKey(e) || modalDialogOpen()) return;
+        cancelVoiceAndPtt();
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [abortPttRecording, close, keyEnabledRef, setOpen]);
+  }, [cancelVoiceAndPtt, keyEnabledRef, setOpen]);
 
   // Legacy event names from existing code paths still open KEY
   useEffect(() => {
@@ -452,6 +457,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       <AnimatePresence>
         {pttActive && (
           <motion.div
+            ref={pttOverlayRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
