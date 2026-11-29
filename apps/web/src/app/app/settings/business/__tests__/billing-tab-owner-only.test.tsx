@@ -107,13 +107,13 @@ describe("billing tab: a plan change refused as SUBSCRIPTION_OWNER_ONLY names th
     expect(posted).toEqual([`/subscriptions/businesses/${BUSINESS}/trial`]);
   });
 
-  it("[R0-08c-W02] Pay -> Activate refused with SUBSCRIPTION_OWNER_ONLY shows the owner-only message and does not report the plan activated", async () => {
+  it("[R0-08c-W02] Pay -> Submit Payment refused with SUBSCRIPTION_OWNER_ONLY shows the owner-only message and does not report the plan activated", async () => {
     const { posted } = stubServer(() => ownerOnly());
     render(<BillingTab />);
 
     const [pay] = await screen.findAllByRole("button", { name: /Pay/ });
     fireEvent.click(pay);
-    fireEvent.click(await screen.findByRole("button", { name: /Activate FLOW/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Submit FLOW Payment/ }));
 
     expect(await screen.findByText(OWNER_ONLY_TEXT)).toBeInTheDocument();
     expect(screen.queryByText(/plan activated/i)).not.toBeInTheDocument();
@@ -130,4 +130,27 @@ describe("billing tab: a plan change refused as SUBSCRIPTION_OWNER_ONLY names th
     expect(await screen.findByText("Business already has an active subscription")).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText(OWNER_ONLY_TEXT)).not.toBeInTheDocument());
   });
+
+  it("[P312-W01] Pay -> Submit Payment receiving a PENDING payment response shows pending verification and does not report the plan activated", async () => {
+    const { posted } = stubServer(() =>
+      jsonResponse(201, {
+        id: "sub_pending_1",
+        plan: "FLOW",
+        status: "PENDING",
+        paymentStatus: "PENDING",
+      }, "Created"),
+    );
+    render(<BillingTab />);
+
+    const [pay] = await screen.findAllByRole("button", { name: /Pay/ });
+    fireEvent.click(pay);
+    expect(await screen.findByText(/Pending admin verification/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Activate immediately/i)).not.toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: /Submit FLOW Payment/ }));
+
+    expect(await screen.findByText(/pending verification/i)).toBeInTheDocument();
+    expect(screen.queryByText(/plan activated/i)).not.toBeInTheDocument();
+    expect(posted).toEqual([`/subscriptions/businesses/${BUSINESS}/record-payment`]);
+  });
 });
+

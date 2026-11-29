@@ -6,7 +6,7 @@
  *
  *   file                                    salt                        prod guard
  *   core/crypto/token-crypto.ts             keyflow-token-salt-v1       throws
- *   packages/db .../token-encryption.ts     keyflow-token-salt-v1       NONE
+ *   packages/db .../token-encryption.ts     keyflow-token-salt-v1       throws
  *   core/connectors/connector-credentials   connector-credentials-salt  throws
  *   modules/supplier/credentials.util.ts    supplier-credentials-salt   throws
  *   packages/api/src/lib/credentials.ts     supplier-credentials-salt   throws
@@ -60,8 +60,8 @@ const IMPLEMENTATIONS: Record<string, string> = {
   'packages/api/src/lib/credentials.ts': 'supplier-credentials-salt',
 };
 
-/** Implementations that do NOT refuse to run in production without a real key. */
-const NO_PRODUCTION_GUARD = ['packages/db/src/middleware/token-encryption.ts'];
+/** Implementations that do NOT refuse to run in production without a real key (P311: shrunk to zero). */
+const NO_PRODUCTION_GUARD: string[] = [];
 
 function filesDeclaringThePrefix(): string[] {
   const found: string[] = [];
@@ -154,8 +154,10 @@ describe('the enc:v1: scheme', () => {
   });
 
   it('records which implementations will run in production without a real key', () => {
+    const HAS_PROD_GUARD =
+      /(?:process\.env\.NODE_ENV\s*===\s*'production'|\(process\.env\.NODE_ENV\s*\?\?\s*''\)\.trim\(\)\.toLowerCase\(\)\s*===\s*'production')/;
     const unguarded = Object.keys(IMPLEMENTATIONS).filter(
-      (f) => !/NODE_ENV === 'production'/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')),
+      (f) => !HAS_PROD_GUARD.test(fs.readFileSync(path.join(ROOT, f), 'utf8')),
     );
 
     expect(
@@ -163,10 +165,8 @@ describe('the enc:v1: scheme', () => {
       'an implementation lost its production guard. Without one, a deployment ' +
         'missing CONNECTOR_CREDENTIALS_KEY / CREDENTIALS_ENCRYPTION_KEY / ' +
         'JWT_SECRET encrypts with a key derived from a constant in this ' +
-        'repository, which is not encryption. packages/db is the existing ' +
-        'exception and is listed; adding a throw there would turn a silent ' +
-        'weakness into a failed boot, so it needs a deploy that sets the key ' +
-        'first.',
+        'repository, which is not encryption. Every enc:v1: implementation must ' +
+        'refuse to run in production without a real key.',
     ).toEqual(NO_PRODUCTION_GUARD.sort());
   });
 });
