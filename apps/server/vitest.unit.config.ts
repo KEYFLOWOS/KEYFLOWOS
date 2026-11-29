@@ -104,6 +104,11 @@ export default defineConfig({
     sequence: { shuffle: true },
     // Refuses outbound network in every unit spec. See NO NETWORK above.
     setupFiles: ['./test/unit.setup.js'],
+    // Vitest 3 enforces testTimeout after synchronous test bodies return; full-repo
+    // AST census specs (rest-scope, approval-model, status-patch, unused-model,
+    // connector-stack, goal-writer, self-promotion, cognitive-runtime) and large
+    // property matrices legitimately take 10–80s under parallel worker contention.
+    testTimeout: 120_000,
     // Tells a spec it runs under this config (unit-network-guard.spec.ts checks
     // that the guard is already in place when a spec module loads).
     env: { VITEST_KEYFLOW_UNIT: '1' },

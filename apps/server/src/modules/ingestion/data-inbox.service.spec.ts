@@ -141,7 +141,7 @@ describe('DataInboxService', () => {
 
       const result = await service.getItem('biz_1', 'item_1');
 
-      expect(result.id).toBe('item_1');
+      expect((result as Record<string, unknown>).id).toBe('item_1');
       expect(prisma.client.ingestionItem.findFirst).toHaveBeenCalledWith({
         where: { id: 'item_1', businessId: 'biz_1' },
       });

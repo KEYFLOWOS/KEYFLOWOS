@@ -26,7 +26,7 @@
 import http from 'node:http';
 import { promises as dnsPromises } from 'node:dns';
 import type { AddressInfo } from 'node:net';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import {
   isNonPublicAddress,
   OutboundAddressRefusedError,
@@ -97,7 +97,7 @@ describe('ST-38c-2 (W4-IMPORT-SSRF-PIN): resolvePublicAddress resolves a name on
       { address: PUBLIC_V4, family: 4 },
     ],
   };
-  let lookupSpy: ReturnType<typeof vi.spyOn>;
+  let lookupSpy: MockInstance;
 
   beforeEach(() => {
     lookupSpy = vi.spyOn(dnsPromises, 'lookup').mockImplementation((async (hostname: string, options?: { all?: boolean }) => {

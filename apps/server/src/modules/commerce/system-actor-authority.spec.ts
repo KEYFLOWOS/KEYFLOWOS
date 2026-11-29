@@ -231,7 +231,7 @@ describe('updateInvoice passes the scope it already had', () => {
   });
 
   it('forwards businessId when changing status to SENT', async () => {
-    const updateInvoiceStatus = vi.fn(async () => ({ id: 'inv_1', status: 'SENT' }));
+    const updateInvoiceStatus = vi.fn(async (_input: Record<string, unknown>) => ({ id: 'inv_1', status: 'SENT' }));
     const service = Object.assign(Object.create(CommerceService.prototype), {
       prisma: {
         client: {
