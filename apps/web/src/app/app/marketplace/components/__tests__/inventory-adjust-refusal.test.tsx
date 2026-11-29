@@ -12,7 +12,7 @@
  * reloaded as if applied); an applied one closes it.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor } from "@testing-library/react";
 
 const REFUSAL = "Insufficient permissions: storefront requires write access (you have read)";
 
@@ -29,6 +29,7 @@ vi.mock("@/lib/api", () => api);
 vi.mock("@/lib/download", () => ({ saveAs: vi.fn() }));
 
 import { InventoryCommandCenter } from "../inventory-command-center";
+import { clickAndSettle, settle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const WAREHOUSE = { id: "wh_1", name: "Main", type: "STORAGE", isActive: true } as never;
 const PRODUCT = { id: "prod_1", name: "Widget", sku: "W-1", price: 10 } as never;
@@ -55,11 +56,11 @@ function renderCentre() {
 }
 
 async function openAdjustAndApply() {
-  fireEvent.click(screen.getByRole("button", { name: /stock grid/i }));
-  fireEvent.click(await screen.findByRole("button", { name: /adjust/i }));
+  await clickAndSettle(screen.getByRole("button", { name: /stock grid/i }));
+  await clickAndSettle(await screen.findByRole("button", { name: /adjust/i }));
   await screen.findByText("Stock Adjustment");
-  fireEvent.click(screen.getByRole("button", { name: "−" }));
-  fireEvent.click(screen.getByRole("button", { name: /apply adjustment/i }));
+  await clickAndSettle(screen.getByRole("button", { name: "−" }));
+  await clickAndSettle(screen.getByRole("button", { name: /apply adjustment/i }));
 }
 
 beforeEach(() => {
@@ -76,6 +77,7 @@ describe("inventory command centre: refused stock adjustment", () => {
   it("[WEB-INV-01] a refused adjustment shows the server's refusal and keeps the modal open", async () => {
     api.apiPost.mockResolvedValue({ data: null, error: REFUSAL, status: 403 });
     renderCentre();
+    await settle(); // P297: the first tab\'s load lands inside act
     await openAdjustAndApply();
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(REFUSAL));
     expect(screen.getByText("Stock Adjustment")).toBeInTheDocument();
@@ -85,6 +87,7 @@ describe("inventory command centre: refused stock adjustment", () => {
   it("[WEB-INV-02] an applied adjustment closes the modal", async () => {
     api.apiPost.mockResolvedValue({ data: { id: "stock_1", quantity: 9 }, error: null });
     renderCentre();
+    await settle(); // P297: the first tab\'s load lands inside act
     await openAdjustAndApply();
     await waitFor(() => expect(screen.queryByText("Stock Adjustment")).toBeNull());
     expect(toast.error).not.toHaveBeenCalled();
@@ -105,7 +108,8 @@ describe("inventory command centre: refused inventory-sheet writes (CR-4)", () =
       path.includes("/inventory-sheet/status") ? { data: SHEET, error: null } : { data: null, error: null },
     );
     renderCentre();
-    fireEvent.click(screen.getByRole("button", { name: /spreadsheets/i }));
+    await settle(); // P297: the first tab\'s load lands inside act
+    await clickAndSettle(screen.getByRole("button", { name: /spreadsheets/i }));
     await screen.findByText("Owner stock sheet");
   }
 
@@ -113,7 +117,7 @@ describe("inventory command centre: refused inventory-sheet writes (CR-4)", () =
     api.apiDelete.mockResolvedValue({ data: null, error: REFUSAL, status: 403 });
     await openSpreadsheets();
     const unlink = document.querySelector('svg[class*="lucide-unlink"]')!.closest("button") as HTMLElement;
-    fireEvent.click(unlink);
+    await clickAndSettle(unlink);
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(REFUSAL));
     expect(screen.getByText("Owner stock sheet")).toBeInTheDocument();
   });
@@ -121,7 +125,7 @@ describe("inventory command centre: refused inventory-sheet writes (CR-4)", () =
   it("[WEB-INV-04] RED-BEFORE: a refused push to the sheet shows the server's refusal", async () => {
     api.apiPost.mockResolvedValue({ data: null, error: REFUSAL, status: 403 });
     await openSpreadsheets();
-    fireEvent.click(screen.getByRole("button", { name: /push to sheet/i }));
+    await clickAndSettle(screen.getByRole("button", { name: /push to sheet/i }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(REFUSAL));
   });
 
@@ -129,7 +133,7 @@ describe("inventory command centre: refused inventory-sheet writes (CR-4)", () =
     api.apiDelete.mockResolvedValue({ data: { success: true }, error: null });
     await openSpreadsheets();
     const unlink = document.querySelector('svg[class*="lucide-unlink"]')!.closest("button") as HTMLElement;
-    fireEvent.click(unlink);
+    await clickAndSettle(unlink);
     await waitFor(() => expect(screen.queryByText("Owner stock sheet")).toBeNull());
     expect(toast.error).not.toHaveBeenCalled();
   });
