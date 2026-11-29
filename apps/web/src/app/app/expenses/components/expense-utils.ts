@@ -84,7 +84,43 @@ export function businessTimeZone(businessId?: string | null): string {
 
 /** The calendar day (YYYY-MM-DD) an instant falls on in a time zone. */
 export function dayInZone(at: Date, timeZone: string = businessTimeZone()): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+  // P267 R9-3: from the parts, with the year as four digits (the formatted string writes year 99 as "99").
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(at);
+  const part = (type: "year" | "month" | "day") => parts.find((p) => p.type === type)?.value ?? "";
+  return `${part("year").padStart(4, "0")}-${part("month")}-${part("day")}`;
+}
+
+/** P267 R12 (D-338, the owner): the first year an expense date may have. */
+export const FIRST_EXPENSE_YEAR = 1900;
+
+/** P267 R13 (N2): the era Intl names for years from 1 onward, as this engine writes it. */
+const COMMON_ERA = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", era: "short" })
+  .formatToParts(new Date(Date.UTC(2000, 0, 1)))
+  .find((p) => p.type === "era")?.value;
+
+/**
+ * P267 R10-3 / R12 / R13: the business-zone day of an instant, or null when that day lies outside 1900-01-01 to
+ * 9999-12-31 (D-338). R13 (N2): the era is checked, as Intl writes a year before year 1 by its number in that era
+ * (2000 BC is "2000"), so the year alone does not place the day; every year kept has four digits.
+ */
+export function dayInZoneWithin(at: Date, timeZone: string): string | null {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone, era: "short", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(at);
+  const part = (type: "era" | "year" | "month" | "day") => parts.find((p) => p.type === type)?.value ?? "";
+  if (part("era") !== COMMON_ERA) return null;
+  const year = Number(part("year"));
+  if (!(year >= FIRST_EXPENSE_YEAR && year <= 9999)) return null;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+/**
+ * P267 R13 (D-340, the owner): the latest day an expense may have, `today` (YYYY-MM-DD, the business's day) plus one
+ * year, inclusive. 29 February plus a year is 28 February, so the latest day is never more than a year ahead.
+ */
+export function latestExpenseDay(today: string): string {
+  const [y, m, d] = [Number(today.slice(0, 4)), today.slice(5, 7), today.slice(8, 10)];
+  const year = y + 1;
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  return `${String(year).padStart(4, "0")}-${m}-${m === "02" && d === "29" && !leap ? "28" : d}`;
 }
 
 /** EXPENSES-HUB-2 (BUG-028): today in the business's zone (Trinidad), never the UTC date. */

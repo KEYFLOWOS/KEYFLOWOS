@@ -3410,6 +3410,9 @@ export async function getBusinessById(businessId: string) {
     businessHours: z.record(z.object({ open: z.string(), close: z.string(), closed: z.boolean().optional() })).nullable().optional(),
     // SWP-SERVICE-DEPOSIT: the business currency, which Bookings > Setup writes its money in.
     currency: z.string().nullable().optional(),
+    // P237 R6: whether the storefront is published (the column store_enabled; the Store screens' Live / Draft). The
+    // schema keeps only the keys it names, so without this the key the server sends was dropped from every read.
+    storeEnabled: z.boolean().optional(),
   });
   return apiGet(
     `/identity/businesses/${encodeURIComponent(businessId)}`,
