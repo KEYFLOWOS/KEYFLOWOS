@@ -289,6 +289,75 @@ test.describe("journey K: ask KEY (optional)", () => {
     });
   });
 
+  // FU-KEY-PTT-SPACE-SWALLOWED (P398, WCAG 2.1.1): KeyAgent's push-to-talk listener took every Space outside a text
+  // field, so with KEY on, Space pressed no button, tab or switch anywhere. A real browser only: jsdom does not
+  // activate a control on Space, and the unit specs do not mount the shell.
+  test("K2b Space presses the focused control (a favorite button, a tab, a switch); on the page it is still push-to-talk", async ({ page, request, owner }) => {
+    test.setTimeout(5 * 60_000);
+    const last = `Spc${Date.now().toString(36).slice(-5)}${Math.floor(Math.random() * 1e3)}`;
+    const made = await request.post(`${API_URL}/crm/businesses/${owner.businessId}/contacts`, {
+      headers: auth(owner),
+      data: { firstName: "Tess", lastName: last, email: `${last.toLowerCase()}@v62j.test.local` },
+    });
+    expect(made.status(), await made.text()).toBe(201);
+    const pttOverlay = page.getByText("Hold Space to speak");
+
+    await test.step("Customers, table view: Space on a row's favorite button adds the favorite, and Space again removes it", async () => {
+      await page.addInitScript(() => window.localStorage.setItem("kf_pipeline_view", "table"));
+      await page.goto("/app/crm/contacts");
+      await settle(page, 2_000);
+      const row = page.getByRole("row").filter({ hasText: last }).first();
+      await expect(row, "the customer's row in the table").toBeVisible();
+      const favorite = row.getByRole("button", { name: /favorites/i }).first();
+      await expect(favorite).toHaveAttribute("aria-label", "Add to favorites");
+      await favorite.focus();
+      await page.keyboard.press("Space");
+      await expect(favorite, "Space pressed the favorite button").toHaveAttribute("aria-label", "Remove from favorites");
+      await expect(pttOverlay, "Space on a button does not start push-to-talk").toHaveCount(0);
+      await favorite.focus();
+      await page.keyboard.press("Space");
+      await expect(favorite, "Space pressed it again").toHaveAttribute("aria-label", "Add to favorites");
+      expect(new URL(page.url()).pathname, "the row did not open").toBe("/app/crm/contacts");
+    });
+
+    await test.step("Money > Expenses: Space on a tab that is not selected selects it", async () => {
+      await page.goto("/app/expenses");
+      await settle(page, 1_500);
+      const tab = page.getByRole("tab", { selected: false }).filter({ visible: true }).first();
+      await expect(tab, "a tab that is not selected").toBeVisible();
+      await tab.focus();
+      await page.keyboard.press("Space");
+      await expect(tab, "Space selected the tab").toHaveAttribute("aria-selected", "true");
+      await expect(pttOverlay).toHaveCount(0);
+    });
+
+    await test.step("Settings > Notifications: Space on a switch flips it, and Space again flips it back", async () => {
+      await page.goto("/app/settings/notifications");
+      await settle(page, 1_500);
+      const toggle = page.getByRole("switch").filter({ visible: true }).first();
+      await expect(toggle, "a switch").toBeVisible();
+      const before = await toggle.getAttribute("aria-checked");
+      await toggle.focus();
+      await page.keyboard.press("Space");
+      await expect(toggle, "Space flipped the switch").toHaveAttribute("aria-checked", before === "true" ? "false" : "true");
+      await toggle.focus();
+      await page.keyboard.press("Space");
+      await expect(toggle, "Space flipped it back").toHaveAttribute("aria-checked", before ?? "false");
+      await expect(pttOverlay).toHaveCount(0);
+    });
+
+    await test.step(KEY_ON ? "on the page itself, holding Space is push-to-talk, and releasing ends it" : "under KEY_DISABLED, Space on the page starts nothing", async () => {
+      await openToday(page);
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.keyboard.down("Space");
+      if (KEY_ON) await expect(pttOverlay, "push-to-talk starts from the page").toBeVisible();
+      else await expect(pttOverlay, "no push-to-talk under KEY_DISABLED").toHaveCount(0);
+      // Released before the hold that would start recording (300 ms): no microphone is asked for.
+      await page.keyboard.up("Space");
+      await expect(pttOverlay, "it ends on release").toHaveCount(0);
+    });
+  });
+
   test("K3 Send, Deep think and Enter all send the message", async ({ page }) => {
     test.skip(!KEY_ON, KEY_ON_ONLY);
     test.setTimeout(5 * 60_000);
