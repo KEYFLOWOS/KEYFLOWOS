@@ -73,11 +73,12 @@ const FEATURES = [
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
 
+// P319 R3: the server's rule (password-policy.service.ts: 12 or more characters, a letter and a number; reset-password
+// asks the same), so a password reset takes is never refused here. The server's own further checks still decide.
 const PW_RULES = [
   { label: "12 or more characters", test: (p: string) => p.length >= 12 },
-  { label: "Uppercase", test: (p: string) => /[A-Z]/.test(p) },
-  { label: "Lowercase", test: (p: string) => /[a-z]/.test(p) },
-  { label: "Number", test: (p: string) => /[0-9]/.test(p) },
+  { label: "A letter", test: (p: string) => /[A-Za-z]/.test(p) },
+  { label: "A number", test: (p: string) => /[0-9]/.test(p) },
 ];
 
 /**
@@ -199,6 +200,12 @@ export default function AuthSignup() {
         referralCode,
       });
 
+      if (result.status === 429 || result.rawError?.code === "rate_limited") {
+        // P319 R3: the server's 429 says "a few minutes"; this throttle's windows are 60 minutes (auth-security.service.ts SIGNUP_IP, SIGNUP_EMAIL).
+        setError("Too many attempts. Wait up to an hour and try again.");
+        setLoading(false);
+        return;
+      }
       if (result.error || !result.data) {
         setError(result.error || "Sign up failed.");
         setLoading(false);
@@ -247,7 +254,10 @@ export default function AuthSignup() {
     setResendNote(null); setResending(true);
     try {
       const res = await identityResendVerification(email.trim());
-      if (res.error) {
+      if (res.status === 429 || res.rawError?.code === "rate_limited") {
+        // P319 R3: the server's 429 says "a few minutes"; this throttle's windows are 60 minutes (auth-security.service.ts RESEND_IP, RESEND_EMAIL).
+        setResendNote({ kind: "error", text: "Too many attempts. Wait up to an hour and try again." });
+      } else if (res.error) {
         setResendNote({ kind: "error", text: res.error });
       } else if (res.data?.cooldownRemainingMs && res.data.cooldownRemainingMs > 0) {
         const seconds = Math.ceil(res.data.cooldownRemainingMs / 1000);

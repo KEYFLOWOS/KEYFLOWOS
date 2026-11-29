@@ -16,6 +16,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
 import fs from "node:fs";
 import { join, relative } from "node:path";
+import ts from "typescript";
 import { render, cleanup, act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { CLAIM_CLASSES, B, E, MARKUP_ATTRIBUTES, claimIn, norm, readings } from "@/__tests__/helpers/claim-classes";
 import { APPROVED_COPY, APPROVED_TEMPLATES } from "./auth-approved-copy";
@@ -41,6 +42,9 @@ export const NAMED: Array<[string, RegExp]> = [
  */
 export const ALLOWED: Array<[string, RegExp]> = [
   ["the sign-in rate-limit instruction (login-form.tsx)", /Wait up to 15 minutes and try again\./g],
+  // P319 R3: the 60-minute throttles' instruction (signup, resend, reset-password): how long to wait, true by the
+  // server's windows (pinned in R3-1); it claims nothing about the product.
+  ["the hour rate-limit instruction (signup/page.tsx, login-form.tsx, reset-password/page.tsx)", /Wait up to an hour and try again\./g],
   ["the resend cooldown note (login-form.tsx, signup/page.tsx)", /Please wait \d+s before requesting another email\./g],
   ["the resend cooldown button (signup/page.tsx)", /Resend available in \d+s/g],
 ];
@@ -56,6 +60,8 @@ const read = () => readings().map(withoutAllowed).map(norm);
  */
 const FIXTURE_DATA = new Set([
   "Ada", "Lovelace", "ada_lovelace", "AL", "ada@example.com", "owner@p319.test", "p319", "The sign-in was cancelled",
+  // P319 R3: the server's own words for a refusal the page passes through (an unknown sign-in refusal)
+  "refused",
   // the server's own refusal, shown as the server words it (the callback's workspace-access view)
   "Your access to this workspace has to be restored by an administrator before you can sign in to it. Contact support.",
 ]);
@@ -81,6 +87,14 @@ const srv = {
   resend: "sent" as "sent" | "cooldown",
   login: "rate_limited" as string,
   bootstrap: null as null | { status: number; body: unknown },
+  // P319 R3: the answers the states below need.
+  signup: "sent" as "sent" | "rate_limited" | "empty",
+  resendCode: null as null | "rate_limited",
+  forgot: 200 as number,
+  reset: { status: 200, body: { status: "ok" } as unknown },
+  token: { status: 200, body: { access_token: "p319-oauth", refresh_token: "p319r", expires_in: 3600 } as unknown },
+  user: 200 as number,
+  holdUsername: null as null | Promise<void>,
 };
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -88,16 +102,29 @@ function json(status: number, body: unknown) {
 async function serve(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url, "http://localhost");
   const p = url.pathname;
-  if (p.endsWith("/identity/check-username")) return srv.available === "fails" ? json(500, {}) : json(200, { available: srv.available });
+  if (p.endsWith("/identity/check-username")) {
+    if (srv.holdUsername) await srv.holdUsername;
+    return srv.available === "fails" ? json(500, {}) : json(200, { available: srv.available });
+  }
   if (p.endsWith("/identity/signup") && init?.method === "POST") {
     if (srv.holdSignup) await srv.holdSignup;
+    // The server's 429 (auth-security.service.ts: code rate_limited and its own words, which the page does not show).
+    if (srv.signup === "rate_limited") return json(429, { code: "rate_limited", message: "Too many attempts. Please wait a few minutes and try again." });
+    if (srv.signup === "empty") return new Response("", { status: 200 });
     return json(201, { status: "verification_sent", userId: "u-p319", email: "ada@example.com", verificationRequired: true });
   }
-  if (p.endsWith("/identity/resend-verification")) return json(200, srv.resend === "cooldown" ? { status: "ok", verificationRequired: true, cooldownRemainingMs: 42000 } : { status: "ok", verificationRequired: true });
-  if (p.endsWith("/identity/login")) return json(srv.login === "rate_limited" ? 429 : 401, { code: srv.login, message: "refused" });
-  if (p.endsWith("/identity/forgot-password")) return json(200, { status: "ok" });
-  if (p.endsWith("/identity/reset-password")) return json(200, { status: "ok" });
-  if (p === "/auth/v1/user") return json(200, { email: "owner@p319.test", user_metadata: { full_name: "Ada Owner" }, identities: [] });
+  if (p.endsWith("/identity/resend-verification")) {
+    if (srv.resendCode === "rate_limited") return json(429, { code: "rate_limited", message: "Too many attempts. Please wait a few minutes and try again." });
+    return json(200, srv.resend === "cooldown" ? { status: "ok", verificationRequired: true, cooldownRemainingMs: 42000 } : { status: "ok", verificationRequired: true });
+  }
+  if (p.endsWith("/identity/login")) {
+    if (srv.login === "ok") return json(200, { status: "authenticated", accessToken: "p319-access", refreshToken: "p319-refresh", email: "ada@example.com" });
+    return json(srv.login === "rate_limited" ? 429 : 401, { code: srv.login, message: "refused" });
+  }
+  if (p.endsWith("/identity/forgot-password")) return json(srv.forgot, srv.forgot === 200 ? { status: "ok" } : { message: "refused" });
+  if (p.endsWith("/identity/reset-password")) return json(srv.reset.status, srv.reset.body);
+  if (p === "/auth/v1/token") return json(srv.token.status, srv.token.body);
+  if (p === "/auth/v1/user") return srv.user === 200 ? json(200, { email: "owner@p319.test", user_metadata: { full_name: "Ada Owner" }, identities: [] }) : json(srv.user, {});
   if (p.endsWith("/identity/bootstrap") && srv.bootstrap) return json(srv.bootstrap.status, srv.bootstrap.body);
   return json(503, {});
 }
@@ -212,6 +239,111 @@ export const SCREENS: Screen[] = [
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: /resend verification/i })); });
     await screen.findByText(/Verification email sent/, undefined, WAIT);
   }, /Verification email sent/],
+  // P319 R3 (review B F2): the states R2 never reached.
+  ["login: password reset required", async () => { await loginSubmit("password_reset_required"); await screen.findByText(/Password reset required/, undefined, WAIT); }, /continue with Google/],
+  ["login: sign-in unavailable", async () => { await loginSubmit("signin_unavailable"); await screen.findByText(/temporarily unavailable/, undefined, WAIT); }, /temporarily unavailable/],
+  ["login: sign-in failed", async () => { await loginSubmit("signin_failed"); await screen.findByText(/^Sign in failed\. Please try again\.$/, undefined, WAIT); }, /Sign in failed\. Please try again\./],
+  ["login: another refusal (the server's words)", async () => { await loginSubmit("p319_unknown"); await screen.findByText("refused", undefined, WAIT); }, /Welcome back/],
+  ["login: workspace not created", async () => {
+    srv.login = "ok";
+    srv.bootstrap = { status: 200, body: {} };
+    await loginWith("/auth/login");
+    await type("you@example.com", "ada@example.com");
+    fireEvent.change(document.querySelector('input[type="password"]')!, { target: { value: "AnalyticalEngine1843" } });
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText(/Could not create workspace/, undefined, WAIT);
+  }, /Could not create workspace/],
+  ["login: forgot password, no email", async () => {
+    await loginWith("/auth/login");
+    await act(async () => { fireEvent.click(screen.getAllByRole("button", { name: /forgot/i })[0]); });
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText("Enter your email address.", undefined, WAIT);
+  }, /Enter your email address\./],
+  ["login: forgot password, rate limited", async () => {
+    srv.forgot = 429;
+    await loginWith("/auth/login");
+    await act(async () => { fireEvent.click(screen.getAllByRole("button", { name: /forgot/i })[0]); });
+    await type("you@example.com", "ada@example.com");
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText(/Too many reset requests/, undefined, WAIT);
+  }, /Too many reset requests/],
+  ["login: forgot password, not sent", async () => {
+    srv.forgot = 500;
+    await loginWith("/auth/login");
+    await act(async () => { fireEvent.click(screen.getAllByRole("button", { name: /forgot/i })[0]); });
+    await type("you@example.com", "ada@example.com");
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText(/Could not send the reset email/, undefined, WAIT);
+  }, /Could not send the reset email/],
+  ["login: email not verified, resend rate limited", async () => {
+    srv.resendCode = "rate_limited";
+    await loginSubmit("email_not_confirmed");
+    await screen.findByText(/verify your email/i, undefined, WAIT);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /resend verification/i })); });
+    await screen.findByText(/Too many attempts/, undefined, WAIT);
+  }, /Too many attempts/],
+  ["login: email not verified, resend with no email", async () => {
+    await loginSubmit("email_not_confirmed");
+    await screen.findByText(/verify your email/i, undefined, WAIT);
+    await type("you@example.com", "");
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /resend verification/i })); });
+    await screen.findByText("Enter your email address first.", undefined, WAIT);
+  }, /Enter your email address first\./],
+  ["signup: first name missing", async () => {
+    at("/auth/signup");
+    render(<AuthSignup />);
+    await settle();
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText("What's your first name?", undefined, WAIT);
+  }, /What's your first name\?/],
+  ["signup: username still being checked", async () => {
+    let release = () => {};
+    srv.holdUsername = new Promise<void>((r) => { release = r; });
+    at("/auth/signup");
+    render(<AuthSignup />);
+    await settle();
+    await type("John", "Ada");
+    await type("Doe", "Lovelace");
+    await type("johndoe", "ada_lovelace");
+    await settle(600);
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText("Checking username availability…", undefined, WAIT);
+    after.push(release);
+  }, /Checking username availability/],
+  ["signup: username not checked yet", async () => {
+    at("/auth/signup");
+    render(<AuthSignup />);
+    await settle();
+    await type("John", "Ada");
+    await type("Doe", "Lovelace");
+    await act(async () => {
+      fireEvent.change(screen.getByPlaceholderText("johndoe"), { target: { value: "ada_lovelace" } });
+      fireEvent.submit(document.querySelector("form")!);
+    });
+    await screen.findByText(/Please wait for username verification\.|Checking username availability/, undefined, WAIT);
+  }, /Please wait for username verification\.|Checking username availability/],
+  ["signup: password rules not met", async () => {
+    await signupStepTwo();
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText("Please meet all password requirements.", undefined, WAIT);
+  }, /Please meet all password requirements\./],
+  ["signup: rate limited at Create account", async () => {
+    srv.signup = "rate_limited";
+    await signupCreate();
+    await screen.findByText(/Too many attempts/, undefined, WAIT);
+  }, /Too many attempts/],
+  ["signup: no answer from the server", async () => {
+    srv.signup = "empty";
+    await signupCreate();
+    await screen.findByText(/^Sign up failed\.$/, undefined, WAIT);
+  }, /Sign up failed\./],
+  ["signup: resend rate limited", async () => {
+    srv.resendCode = "rate_limited";
+    await signupCreate();
+    await screen.findByText("Check your inbox", undefined, WAIT);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /resend/i })); });
+    await screen.findByText(/Too many attempts/, undefined, WAIT);
+  }, /Too many attempts/],
   ["start", async () => { at("/auth/start"); render(<AuthStartPage />); await settle(); }, /Choose how you want to continue/],
   ["reset-password: no valid link", async () => { at("/auth/reset-password"); render(<ResetPasswordPage />); await settle(); }, /invalid|expired/i],
   ["reset-password: valid link", async () => { at("/auth/reset-password#access_token=p319-recovery&type=recovery"); render(<ResetPasswordPage />); await settle(); }, /Set a new password/],
@@ -223,6 +355,70 @@ export const SCREENS: Screen[] = [
     await act(async () => { fireEvent.submit(document.querySelector("form")!); });
     await screen.findByText(/Password updated/, undefined, WAIT);
   }, /Password updated/],
+  ...(["Short1", "nodigitsatallhere", "123456789012345", "mismatch"] as const).map((kind): Screen => [
+    `reset-password: refused before sending (${kind})`,
+    async () => {
+      at("/auth/reset-password#access_token=p319-recovery&type=recovery");
+      render(<ResetPasswordPage />);
+      await settle();
+      const [pw, confirm] = [...document.querySelectorAll<HTMLInputElement>('input[type="password"]')];
+      fireEvent.change(pw, { target: { value: kind === "mismatch" ? "AnalyticalEngine1843" : kind } });
+      fireEvent.change(confirm, { target: { value: kind === "mismatch" ? "AnalyticalEngine1844" : kind } });
+      await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+      await settle();
+    },
+    { Short1: /at least 12 characters/, nodigitsatallhere: /at least one number/, "123456789012345": /at least one letter/, mismatch: /don't match/ }[kind],
+  ]),
+  ...([
+    ["expired", { status: 400, body: { message: "Token has expired or is invalid" } }, /This reset link has expired/],
+    ["refused with no reason", { status: 400, body: {} }, /Could not update password\./],
+    ["rate limited", { status: 429, body: { code: "rate_limited", message: "Too many attempts. Please wait a few minutes and try again." } }, /Too many attempts/],
+  ] as const).map(([what, answer, shows]): Screen => [
+    `reset-password: the server says ${what}`,
+    async () => {
+      srv.reset = answer as typeof srv.reset;
+      at("/auth/reset-password#access_token=p319-recovery&type=recovery");
+      render(<ResetPasswordPage />);
+      await settle();
+      for (const el of document.querySelectorAll('input[type="password"]')) fireEvent.change(el, { target: { value: "AnalyticalEngine1843" } });
+      await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+      await screen.findByText(shows, undefined, WAIT);
+    },
+    shows,
+  ]),
+  ["reset-password: password shown", async () => {
+    at("/auth/reset-password#access_token=p319-recovery&type=recovery");
+    render(<ResetPasswordPage />);
+    await settle();
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /show password/i })); });
+  }, /Set a new password/],
+  ["callback: code without its verifier", async () => { at("/auth/callback?code=p319code"); render(<AuthCallbackPage />); await screen.findByText(/Missing PKCE verifier/, undefined, WAIT); }, /Missing PKCE verifier/],
+  ["callback: code not exchanged", async () => {
+    window.localStorage.setItem("kf_oauth_code_verifier", "p319-verifier");
+    srv.token = { status: 400, body: {} };
+    at("/auth/callback?code=p319code");
+    render(<AuthCallbackPage />);
+    await screen.findByText(/Failed to exchange OAuth code/, undefined, WAIT);
+  }, /Failed to exchange OAuth code/],
+  ["callback: no access token", async () => {
+    window.localStorage.setItem("kf_oauth_code_verifier", "p319-verifier");
+    srv.token = { status: 200, body: {} };
+    at("/auth/callback?code=p319code");
+    render(<AuthCallbackPage />);
+    await screen.findByText(/No access token received/, undefined, WAIT);
+  }, /No access token received/],
+  ["callback: user not read", async () => {
+    srv.user = 500;
+    at("/auth/callback#access_token=p319&refresh_token=p319r&expires_in=3600");
+    render(<AuthCallbackPage />);
+    await screen.findByText(/Failed to get user info/, undefined, WAIT);
+  }, /Failed to get user info/],
+  ["callback: workspace not created", async () => {
+    srv.bootstrap = { status: 200, body: {} };
+    at("/auth/callback#access_token=p319&refresh_token=p319r&expires_in=3600");
+    render(<AuthCallbackPage />);
+    await screen.findByText(/Could not create workspace/, undefined, WAIT);
+  }, /Could not create workspace/],
   ["callback: working", async () => { at("/auth/callback#access_token=p319&refresh_token=p319r&expires_in=3600"); srv.bootstrap = null; const never = new Promise<Response>(() => {}); vi.mocked(fetch).mockImplementation(() => never); render(<AuthCallbackPage />); }, /\S/],
   ["callback: provider error", async () => { at("/auth/callback?error=access_denied&error_description=The+sign-in+was+cancelled"); render(<AuthCallbackPage />); await screen.findByText(/cancelled/i, undefined, WAIT); }, /cancelled/i],
   ["callback: email already in use", async () => {
@@ -241,13 +437,72 @@ export const SCREENS: Screen[] = [
 const after: Array<() => void> = [];
 
 const AUTH = join(__dirname, "..");
-const SRV_DEFAULTS = { available: true, holdSignup: null, resend: "sent", login: "rate_limited", bootstrap: null } as const;
+const SRV_DEFAULTS = {
+  available: true, holdSignup: null, resend: "sent", login: "rate_limited", bootstrap: null,
+  signup: "sent", resendCode: null, forgot: 200, reset: { status: 200, body: { status: "ok" } },
+  token: { status: 200, body: { access_token: "p319-oauth", refresh_token: "p319r", expires_in: 3600 } }, user: 200, holdUsername: null,
+} as const;
 function freshServer() {
   Object.assign(srv, SRV_DEFAULTS);
   vi.stubGlobal("fetch", vi.fn(serve));
   window.localStorage.clear();
   window.sessionStorage.clear();
 }
+/**
+ * P319 R3 (review B F2): the copy written in the auth pages' source, whether or not a screen reaches it. Every
+ * user-facing string literal: JSX text; the aria-label, placeholder, title, alt and label attributes; the arguments of
+ * setError, setResendNote, setBanner, setNotice and new Error; the label, desc, title, text, description and message
+ * properties of object literals; variables named for copy (message, msg, text, label, title, error, note); and any
+ * string a JSX expression or those arguments can evaluate to (both branches of
+ * a conditional, either side of || and ??). A template literal is read with each expression as 42.
+ */
+const COPY_CALLS = new Set(["setError", "setResendNote", "setBanner", "setNotice", "Error"]);
+const COPY_ATTRIBUTES = new Set(["aria-label", "placeholder", "title", "alt", "label"]);
+const COPY_PROPERTIES = new Set(["label", "desc", "title", "text", "description", "message"]);
+/** A variable named for copy (`const message = err instanceof Error ? err.message : "…"`), whose strings are read too. */
+const COPY_VARIABLES = /^(?:message|msg|text|label|title|error|note|notice)$/i;
+export function sourceCopy(): Array<{ file: string; line: number; text: string }> {
+  const files = fs.readdirSync(AUTH, { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".tsx") && !f.includes("__tests__"))
+    .sort();
+  const out: Array<{ file: string; line: number; text: string }> = [];
+  for (const file of files) {
+    const text = fs.readFileSync(join(AUTH, file), "utf8");
+    const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const take = (node: ts.Node, value: string) => {
+      // JSX text keeps its HTML entities; the page shows them decoded.
+      const decoded = value.replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+      const t = norm(decoded);
+      if (t !== "" && /[A-Za-z]/.test(t) && !t.startsWith("/") && !/^https?:/.test(t)) out.push({ file, line: sf.getLineAndCharacterOfPosition(node.getStart()).line + 1, text: t });
+    };
+    /** Every string an expression can evaluate to: literals, templates (expressions as 42), and both branches. */
+    const strings = (e: ts.Expression | undefined): void => {
+      if (!e) return;
+      if (ts.isParenthesizedExpression(e) || ts.isAsExpression(e)) return strings(e.expression);
+      if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return take(e, e.text);
+      if (ts.isTemplateExpression(e)) return take(e, e.head.text + e.templateSpans.map((sp) => `42${sp.literal.text}`).join(""));
+      if (ts.isConditionalExpression(e)) { strings(e.whenTrue); strings(e.whenFalse); return; }
+      if (ts.isBinaryExpression(e) && [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.AmpersandAmpersandToken].includes(e.operatorToken.kind)) {
+        strings(e.left); strings(e.right); return;
+      }
+    };
+    const visit = (node: ts.Node) => {
+      if (ts.isJsxText(node)) take(node, node.text);
+      else if (ts.isJsxExpression(node) && !ts.isJsxAttribute(node.parent)) strings(node.expression);
+      else if (ts.isJsxAttribute(node) && COPY_ATTRIBUTES.has(node.name.getText(sf))) {
+        if (node.initializer && ts.isStringLiteral(node.initializer)) take(node.initializer, node.initializer.text);
+        else if (node.initializer && ts.isJsxExpression(node.initializer)) strings(node.initializer.expression);
+      } else if ((ts.isCallExpression(node) || ts.isNewExpression(node)) && COPY_CALLS.has(node.expression.getText(sf).replace(/^.*\./, ""))) {
+        for (const arg of node.arguments ?? []) strings(arg);
+      } else if (ts.isPropertyAssignment(node) && COPY_PROPERTIES.has(node.name.getText(sf))) strings(node.initializer);
+      else if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && COPY_VARIABLES.test(node.name.text)) strings(node.initializer);
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+  }
+  return out;
+}
+
 /** The head's copy: every string of the root layout's metadata (its viewport is settings, not copy). */
 export async function headCopy(): Promise<string[]> {
   const strings = (v: unknown): string[] =>
@@ -298,7 +553,7 @@ const ROUTES = ["callback", "login", "reset-password", "signup", "start"];
 
 export function defineAuthPageCases(scheme: "http:" | "https:") {
   beforeEach(() => {
-    Object.assign(srv, { available: true, holdSignup: null, resend: "sent", login: "rate_limited", bootstrap: null });
+    Object.assign(srv, SRV_DEFAULTS);
     vi.stubGlobal("fetch", vi.fn(serve));
     window.localStorage.clear();
     window.sessionStorage.clear();
@@ -457,6 +712,50 @@ export function defineCopyCases() {
     });
   });
 
+  describe("P319 R3 (review B): the rate limits name their windows; every written line is approved; one password rule", () => {
+    /** auth-security.service.ts's windows for these rules, in minutes (the server's own numbers). */
+    const windowsMinutes = (rules: string[]) => {
+      const source = fs.readFileSync(join(__dirname, "..", "..", "..", "..", "..", "server", "src", "modules", "identity", "auth-security.service.ts"), "utf8");
+      return rules.map((rule) => {
+        const m = new RegExp(String.raw`${rule}: \{[^}]*windowMs: (\d+) \* 60_000`).exec(source);
+        expect(m, `${rule}'s window in auth-security.service.ts`).not.toBeNull();
+        return Number(m![1]);
+      });
+    };
+    const HOUR = "Too many attempts. Wait up to an hour and try again.";
+
+    it.each([
+      ["signup: rate limited at Create account", ["SIGNUP_IP", "SIGNUP_EMAIL"]],
+      ["signup: resend rate limited", ["RESEND_IP", "RESEND_EMAIL"]],
+      ["login: email not verified, resend rate limited", ["RESEND_IP", "RESEND_EMAIL"]],
+      ["reset-password: the server says rate limited", ["RESET_IP"]],
+    ])("R3-1: %s says the throttle's real window (its rules: %j are 60 minutes)", async (name, rules) => {
+      expect(new Set(windowsMinutes(rules))).toEqual(new Set([60]));
+      await SCREENS.find(([n]) => n === name)![1]();
+      const said = readings()[1];
+      expect(said).toContain(HOUR);
+      expect(said, "never the server's 'a few minutes'").not.toMatch(/a few minutes/);
+    });
+
+    it("R3-2: every user-facing line the auth pages' source writes is approved copy, reached by a screen or not", () => {
+      const written = sourceCopy();
+      expect(written.length, "the census reads the source").toBeGreaterThan(100);
+      const isApproved = (t: string) => APPROVED_COPY.includes(t) || APPROVED_TEMPLATES.some(([, p]) => p.test(t)) || FIXTURE_DATA.has(t);
+      expect(written.filter((c) => !isApproved(c.text)).map((c) => `${c.file}:${c.line} ${JSON.stringify(c.text)}`)).toEqual([]);
+    });
+
+    it("R3-3: signup asks for the server's password rule (12 or more characters, a letter, a number), no more", async () => {
+      await SCREENS.find(([n]) => n === "signup: credentials, rules shown")![1]();
+      const said = readings()[1];
+      for (const rule of ["12 or more characters", "A letter", "A number"]) expect(said).toContain(rule);
+      expect(said).not.toMatch(/Uppercase|Lowercase/);
+      // A password the server and reset take (no capital) is taken here too.
+      await type("Create a strong password", "analyticalengine1843");
+      await settle();
+      expect(screen.getByRole("button", { name: /create account/i })).not.toBeDisabled();
+    });
+  });
+
   describe("P319 / R1: the readings, the classes, the named lines and the allow-list", () => {
     it("the login banners' own words (not shown today: see the ?verified=1 screen) make no claim", () => {
       const source = fs.readFileSync(join(AUTH, "login", "login-form.tsx"), "utf8");
@@ -466,7 +765,10 @@ export function defineCopyCases() {
     });
     it("the approved list (auth-approved-copy.ts) has no entry that is no longer shown, and each template is used", async () => {
       const seen = await collectAllCopy();
-      expect(APPROVED_COPY.filter((e) => !seen.includes(e)), "approved copy no auth page shows any more").toEqual([]);
+      // P319 R3: an entry is current when a screen shows it, or the source still writes it (a line no screen can reach:
+      // a fallback for a throw that is not an Error, say). One neither shown nor written is stale.
+      const written = new Set(sourceCopy().map((c) => c.text));
+      expect(APPROVED_COPY.filter((e) => !seen.includes(e) && !written.has(e)), "approved copy no auth page shows or writes any more").toEqual([]);
       for (const [what, p] of APPROVED_TEMPLATES) expect(seen.some((t) => p.test(t)), `the template for ${what} matches nothing shown`).toBe(true);
       expect(new Set(APPROVED_COPY).size, "an entry is listed twice").toBe(APPROVED_COPY.length);
     }, 120_000);
@@ -494,12 +796,12 @@ export function defineCopyCases() {
         expect(NAMED.some(([, p]) => p.test(norm(fine))), `"${fine}" (named)`).toBe(false);
       }
     });
-    it("the allow-list takes out exactly its three templates, and nothing else a class would catch", () => {
-      for (const ok of ["Too many attempts. Wait up to 15 minutes and try again.", "Please wait 42s before requesting another email.", "Resend available in 42s"]) {
+    it("the allow-list takes out exactly its four templates, and nothing else a class would catch", () => {
+      for (const ok of ["Too many attempts. Wait up to 15 minutes and try again.", "Too many attempts. Wait up to an hour and try again.", "Please wait 42s before requesting another email.", "Resend available in 42s"]) {
         expect(claimIn([norm(ok)]), `"${ok}" is caught without the allow-list (or the entry is not needed)`).toBeTruthy();
         expect(claimIn([norm(withoutAllowed(ok))]), `"${ok}" is still caught with the allow-list`).toBeUndefined();
       }
-      for (const claim of ["Wait up to 15 minutes: setup is done in 5 minutes.", "Please wait 42s while we set up your business in 2 minutes.", "Resend available in 42s. Live in 5 minutes.", "Done in a few minutes", "Ready in 42s"]) {
+      for (const claim of ["Wait up to 15 minutes: setup is done in 5 minutes.", "Wait up to an hour: live within an hour.", "Please wait 42s while we set up your business in 2 minutes.", "Resend available in 42s. Live in 5 minutes.", "Done in a few minutes", "Ready in 42s"]) {
         expect(claimIn([norm(withoutAllowed(claim))]), `"${claim}" slipped through the allow-list`).toBeTruthy();
       }
     });
