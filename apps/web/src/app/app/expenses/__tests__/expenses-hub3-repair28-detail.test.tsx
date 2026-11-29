@@ -54,6 +54,7 @@ vi.mock("@/lib/api/finance", () => finance);
 
 import { toast } from "sonner";
 import ExpenseDetailPage from "../[id]/page";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 function expense(over: Partial<Expense> = {}): Expense {
@@ -128,9 +129,9 @@ async function toA2(view: ReturnType<typeof render>) {
   await screen.findByRole("heading", { name: "November Vendor" });
 }
 async function confirmIn(button: RegExp, pick: (b: HTMLButtonElement) => boolean) {
-  fireEvent.click(screen.getByRole("button", { name: button }));
+  await clickAndSettle(screen.getByRole("button", { name: button }));
   const dialog = await screen.findByRole("dialog");
-  fireEvent.click(Array.from(dialog.querySelectorAll("button")).find((b) => pick(b as HTMLButtonElement))!);
+  await clickAndSettle(Array.from(dialog.querySelectorAll("button")).find((b) => pick(b as HTMLButtonElement))!);
 }
 const voidOk = (b: HTMLButtonElement) => /Void expense/.test(b.textContent ?? "");
 const deleteOk = (b: HTMLButtonElement) => (b.textContent ?? "").trim() === "Delete";
@@ -145,16 +146,16 @@ const ACTIONS: Act[] = [
   { name: "Delete", call: () => client.deleteExpense, start: () => confirmIn(/Delete expense/, deleteOk), answer: () => ok(null), said: "Expense deleted" },
   { name: "Pay", call: () => finance.payBill, bill: true,
     start: async () => {
-      fireEvent.click(screen.getByRole("button", { name: /Approve/ }));
+      await clickAndSettle(screen.getByRole("button", { name: /Approve/ }));
       const pay = await screen.findByRole("button", { name: /^Pay$/ });
       await waitFor(() => expect((pay as HTMLButtonElement).disabled).toBe(false));
-      fireEvent.click(pay);
+      await clickAndSettle(pay);
     },
     answer: () => ok(A1({ status: "PAID" })), said: "Bill paid" },
   { name: "Edit save", call: () => client.updateExpense,
     start: async () => {
-      fireEvent.click(screen.getByRole("button", { name: /Edit expense/ }));
-      fireEvent.click(await screen.findByRole("button", { name: "Update Expense" }));
+      await clickAndSettle(screen.getByRole("button", { name: /Edit expense/ }));
+      await clickAndSettle(await screen.findByRole("button", { name: "Update Expense" }));
     },
     answer: () => ok(A1({ description: "Edited on A1" })), said: "Expense saved" },
 ];
@@ -222,7 +223,7 @@ describe("R28-4: A1's budgets Retry lands before A2's expense answers; A2's budg
     const view = await onA1();
     const retryReply = deferred<unknown>();
     client.fetchExpenseBudgets.mockReturnValueOnce(retryReply.promise);
-    fireEvent.click(retryIn((await screen.findByText(/Couldn't load this category's budget/)).closest('[role="status"]')!));
+    await clickAndSettle(retryIn((await screen.findByText(/Couldn't load this category's budget/)).closest('[role="status"]')!));
     const a2Read = deferred<unknown>();
     client.getExpense.mockImplementation((_b: string, id: string) => (id === "exp_A2" ? a2Read.promise : Promise.resolve(ok(A1()))));
     client.fetchExpenseBudgets.mockRejectedValue(new TypeError("Failed to fetch"));
@@ -244,8 +245,8 @@ describe("R28-1: the edit sheet's refresh, held while the page moves to A2", () 
       const refresh = deferred<unknown>();
       const reads = client.getExpense.mock.calls.length;
       client.getExpense.mockImplementation((_b: string, id: string) => (id === "exp_A1" && client.getExpense.mock.calls.length > reads ? refresh.promise : Promise.resolve(ok(id === "exp_A2" ? A2() : A1()))));
-      fireEvent.click(screen.getByRole("button", { name: /Edit expense/ }));
-      fireEvent.click(await screen.findByRole("button", { name: "Update Expense" }));
+      await clickAndSettle(screen.getByRole("button", { name: /Edit expense/ }));
+      await clickAndSettle(await screen.findByRole("button", { name: "Update Expense" }));
       await waitFor(() => expect(client.getExpense.mock.calls.length).toBeGreaterThan(reads));
       await toA2(view);
       vi.mocked(toast.success).mockReset();
