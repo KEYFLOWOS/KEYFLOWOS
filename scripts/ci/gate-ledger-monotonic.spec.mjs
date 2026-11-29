@@ -65,6 +65,10 @@ function makeFixtureFiles(overrides = {}) {
         '\n';
     } else if (entries.every((e) => e.kind === 'md-rows')) {
       files[rel] = entries.map((e) => `${e.header}\n| --- |\n| stub |\n`).join('\n');
+    } else if (entries.every((e) => e.kind === 'json-array')) {
+      const obj = {};
+      for (const e of entries) obj[e.property] = [];
+      files[rel] = `${JSON.stringify(obj, null, 2)}\n`;
     } else {
       const seen = new Set();
       const lines = [];

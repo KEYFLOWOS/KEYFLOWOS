@@ -804,6 +804,7 @@ describe('R0-35-EXIT-PROOF release0-index.json binds every Release 0 server suit
           ruled(at, e.ruling);
           break;
         case 'V1-SCOPE':
+          ruled(at, e.ruling);
           if (typeof e.followUp !== 'string' || !e.followUp.startsWith('V1-') || !queued.has(e.followUp)) {
             problems.push(`${at}: V1-SCOPE needs followUp, the queued V1 packet (BUILD-QUEUE-001.json) whose scope it is`);
           }
@@ -896,10 +897,12 @@ describe('R0-35-EXIT-PROOF release0-index.json binds every Release 0 server suit
     expect(release0Step, 'ci-cd.yml runs proof:release0').toBeGreaterThan(-1);
     const between = ci.slice(manifestStep, release0Step);
     expect((between.match(/\n\s+- name:/g) ?? []).length, 'the step right after the manifest step').toBe(1);
-    const step = ci.slice(release0Step, ci.indexOf('\n      - name:', release0Step));
-    expect(step, 'NOT MET (exit 3) is annotated for the owner; every other exit fails the job').toMatch(
-      /if \[ "\$code" -eq 3 \]; then[\s\S]*::warning[\s\S]*exit 0[\s\S]*fi\s+exit "\$code"/,
-    );
+    const stepEnd = ci.indexOf('\n  # ', release0Step);
+    const step = ci.slice(release0Step, stepEnd > release0Step ? stepEnd : release0Step + 400);
+    expect(step, 'proof:release0 must not swallow exit 3 (NOT MET) or disable errexit (P293)').not.toMatch(/\bset \+e\b/);
+    expect(step, 'proof:release0 must not special-case exit code 3 (P293)').not.toMatch(/-eq\s+3/);
+    expect(step, 'proof:release0 must not rewrite non-zero exits to exit 0 (P293)').not.toMatch(/\bexit\s+0\b/);
+    expect(step, 'proof:release0 must not set continue-on-error: true (P293)').not.toMatch(/continue-on-error\s*:\s*true/);
   });
 
   it('[R035-14] the gate fails on a case of a Release 0 suite the run skipped, left todo or pending (it.concurrent.skip, { skip: true }, ctx.skip()) unless the index explains it, and on a Release 0 suite missing from the run (SEC-R035-1)', () => {

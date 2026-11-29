@@ -67,7 +67,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -866,15 +866,7 @@ jobs:
         run: node scripts/proof-admission/run-manifests.mjs --skip-build
 
       - name: Release 0 exit proof (proof:release0)
-        run: |
-          set +e
-          pnpm --filter server proof:release0 --skip-build
-          code=$?
-          if [ "$code" -eq 3 ]; then
-            echo "::warning title=Release 0 exit gate NOT MET::proof:release0 proved every Release 0 manifest and explained every skip; OPEN Release 0 items remain (see this step's log). The R0 exit gate needs exit 0."
-            exit 0
-          fi
-          exit "$code"
+        run: pnpm --filter server proof:release0 --skip-build
 
   # FU-CI-SHARD-PARALLEL (P24, C4): non-DB web, @keyflow/api, K12 evaluator,
   # and local-runner self-tests run in parallel without waiting for Postgres.
