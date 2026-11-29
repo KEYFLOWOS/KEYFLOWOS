@@ -66,6 +66,7 @@ import { useCompose } from "@/components/email/compose-context";
 import { formatAmount, getDaysUntilDue } from "../../utils/commerce-utils";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { attemptIdempotencyKey, newPaymentAttempt, type PaymentAttempt } from "../../../finance/components/payment-record-modal";
+import { lastTableEnd } from "@/lib/pdf-table";
 // SWP-INV-DETAIL (BUG-051): what a print of this page shows (the invoice sheet alone).
 import "./print.css";
 
@@ -1106,7 +1107,7 @@ async function invoicePdfBlob(doc: InvoiceDocument): Promise<Blob> {
     columnStyles: { 1: { halign: "right", cellWidth: 18 }, 2: { halign: "right", cellWidth: 36 }, 3: { halign: "right", cellWidth: 36 } },
     theme: "plain",
   });
-  y = ((pdf as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable?.finalY ?? y) + 8;
+  y = (lastTableEnd(pdf) ?? y) + 8;
 
   const totals = invoiceDocumentTotals(doc);
   room(totals.length * 6);
