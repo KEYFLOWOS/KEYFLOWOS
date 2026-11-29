@@ -279,7 +279,7 @@ describe("WEDGE-HIDE-STORE part 2: /book/<slug> offers the store checkout only o
     expect(screen.queryByRole("button", { name: /find your match/i })).toBeNull();
     // The only Add buttons are the service's (already in the cart: none adds a product).
     for (const button of screen.queryAllByRole("button", { name: ADD })) fireEvent.click(button);
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(); // P297: the wait runs inside act
     // Nothing was deleted: the product line is still stored.
     expect(storedCart().map((c) => c.id)).toEqual([PRODUCT.id, SERVICE.id]);
 
@@ -390,7 +390,7 @@ describe("WEDGE-HIDE-STORE part 2: /book/<slug> offers the store checkout only o
     await screen.findAllByText(SERVICE.name, { exact: true });
     expect(await screen.findByRole("button", { name: "Open cart with 1 items" })).toBeTruthy();
     expect(screen.getByText(COULD_NOT_CHECK)).toBeTruthy();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(); // P297: the wait runs inside act
     expect(storedCart().map((c) => c.id)).toEqual([PRODUCT.id, SERVICE.id]);
   });
 
@@ -508,10 +508,11 @@ describe("WEDGE-HIDE-STORE part 2: /book/<slug> offers the store checkout only o
     window.localStorage.setItem(CART_KEY, JSON.stringify([PRODUCT_LINE, SERVICE_LINE]));
     try {
       render(<PublicBookingPage />);
-      await new Promise((r) => setTimeout(r, 50));
+      await settle(); // P297: the wait runs inside act
       expect(storedCart().map((c) => c.id)).toEqual([PRODUCT.id, SERVICE.id]);
+      await act(async () => { release(null); }); // P297: the late answer lands inside act
     } finally {
-      release(null);
+      release(null); // a no-op once released; frees the read if an expect above failed
     }
     expect(await screen.findByRole("button", { name: "Open cart with 3 items" })).toBeTruthy();
     await settle();
