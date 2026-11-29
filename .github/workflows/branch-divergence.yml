@@ -84,35 +84,49 @@ jobs:
         run: bash scripts/ci/test-resolve-divergence-thresholds.sh
 
   # ---------------------------------------------------------------------------
-  # PR job: runs on every PR targeting `main`. Compares the PR head against
-  # the PR base. This is the job that branch protection should mark as a
-  # required check so a drifting branch cannot merge.
+  # PR & merge_group job: runs on every PR targeting `main` and every GitHub
+  # Merge Queue `merge_group` run. On `pull_request`, compares PR head <-> PR
+  # base with optional per-branch overrides. On `merge_group`, checks each
+  # queued PR entry in `base_sha..head_sha` against `base_sha` using strict
+  # Rule 5 defaults so merge queue runs never skip divergence checks.
   # ---------------------------------------------------------------------------
   check-pr:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
     name: Check divergence vs main (PR)
     needs: resolver-tests
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout (full history of PR head)
+      - name: Checkout (full history of PR or merge_group head)
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
 
-      - name: Fetch PR base ref
+      - name: Fetch base ref or merge_group base commit
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
+          MERGE_BASE_SHA: ${{ github.event.merge_group.base_sha }}
         run: |
-          git fetch --no-tags --quiet origin "$BASE_REF:refs/remotes/origin/$BASE_REF" || \
-            git fetch --no-tags --quiet origin "$BASE_REF"
-          git rev-parse --verify "origin/$BASE_REF" >/dev/null
+          if [ "$EVENT_NAME" = "merge_group" ]; then
+            if [ -z "$MERGE_BASE_SHA" ]; then
+              echo "::error::merge_group event missing github.event.merge_group.base_sha"
+              exit 1
+            fi
+            git cat-file -e "${MERGE_BASE_SHA}^{commit}" 2>/dev/null || \
+              git fetch --no-tags --quiet origin "$MERGE_BASE_SHA"
+            git rev-parse --verify "${MERGE_BASE_SHA}^{commit}" >/dev/null
+          else
+            git fetch --no-tags --quiet origin "$BASE_REF:refs/remotes/origin/$BASE_REF" || \
+              git fetch --no-tags --quiet origin "$BASE_REF"
+            git rev-parse --verify "origin/$BASE_REF" >/dev/null
+          fi
 
-      - name: Resolve thresholds for ${{ github.head_ref }}
+      - name: Resolve thresholds for ${{ github.head_ref || github.event.merge_group.head_ref }}
         id: thresholds
         env:
-          BRANCH: ${{ github.head_ref }}
+          BRANCH: ${{ github.event_name != 'merge_group' && github.head_ref || '' }}
           DEFAULT_MAX_COMMITS: "25"
           DEFAULT_MAX_FILES: "50"
           DEFAULT_MAX_LINES: "0"
@@ -121,31 +135,43 @@ jobs:
       - name: Run divergence check
         id: check
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          MERGE_BASE_SHA: ${{ github.event.merge_group.base_sha }}
           MAX_COMMITS: ${{ steps.thresholds.outputs.max_commits }}
           MAX_FILES: ${{ steps.thresholds.outputs.max_files }}
           MAX_LINES: ${{ steps.thresholds.outputs.max_lines }}
         run: |
           set +e
-          OUTPUT=$(scripts/check-branch-divergence.sh \
-            "origin/$BASE_REF" "$HEAD_SHA" \
-            --max-commits "$MAX_COMMITS" \
-            --max-files "$MAX_FILES" \
-            --max-lines "$MAX_LINES" \
-            --json)
-          STATUS=$?
-          set -e
-          echo "$OUTPUT" > divergence.json
-          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT_NAME" = "merge_group" ]; then
+            BASE_SHA="$MERGE_BASE_SHA" \
+            HEAD_SHA="$HEAD_SHA" \
+            MAX_COMMITS="$MAX_COMMITS" \
+            MAX_FILES="$MAX_FILES" \
+            MAX_LINES="$MAX_LINES" \
+              bash scripts/ci/check-merge-group-divergence.sh
+            STATUS=$?
+          else
+            OUTPUT=$(scripts/check-branch-divergence.sh \
+              "origin/$BASE_REF" "$HEAD_SHA" \
+              --max-commits "$MAX_COMMITS" \
+              --max-files "$MAX_FILES" \
+              --max-lines "$MAX_LINES" \
+              --json)
+            STATUS=$?
+            echo "$OUTPUT" > divergence.json
 
-          # Human-readable report, also archived as an artifact for reviewers.
-          scripts/check-branch-divergence.sh \
-            "origin/$BASE_REF" "$HEAD_SHA" \
-            --max-commits "$MAX_COMMITS" \
-            --max-files "$MAX_FILES" \
-            --max-lines "$MAX_LINES" \
-            | tee divergence-report.txt || true
+            # Human-readable report, also archived as an artifact for reviewers.
+            scripts/check-branch-divergence.sh \
+              "origin/$BASE_REF" "$HEAD_SHA" \
+              --max-commits "$MAX_COMMITS" \
+              --max-files "$MAX_FILES" \
+              --max-lines "$MAX_LINES" \
+              | tee divergence-report.txt || true
+          fi
+          set -e
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
 
           exit "$STATUS"
         continue-on-error: true
@@ -154,7 +180,7 @@ jobs:
         if: always()
         env:
           STATUS: ${{ steps.check.outputs.status }}
-          BRANCH: ${{ github.head_ref }}
+          BRANCH: ${{ github.head_ref || github.event.merge_group.head_ref }}
           MAX_COMMITS: ${{ steps.thresholds.outputs.max_commits }}
           MAX_FILES: ${{ steps.thresholds.outputs.max_files }}
           MAX_LINES: ${{ steps.thresholds.outputs.max_lines }}
@@ -171,8 +197,12 @@ jobs:
 
       - name: Fail when thresholds exceeded
         if: steps.check.outputs.status != '0'
+        env:
+          HEAD_REF: ${{ github.head_ref || github.event.merge_group.head_ref }}
+          BASE_REF: ${{ github.event.pull_request.base.ref || github.event.merge_group.base_ref }}
+          REPO: ${{ github.repository }}
         run: |
-          echo "::error title=Branch divergence threshold exceeded::PR head '${{ github.head_ref }}' has drifted past the configured thresholds vs '${{ github.event.pull_request.base.ref }}'. See https://github.com/${{ github.repository }}/blob/main/docs/branch-hygiene-policy.md#rule-5--detect-divergence-early for guidance, or add an override in .github/branch-divergence-overrides.yml."
+          echo "::error title=Branch divergence threshold exceeded::Head '${HEAD_REF}' has drifted past the configured thresholds vs '${BASE_REF}'. See https://github.com/${REPO}/blob/main/docs/branch-hygiene-policy.md#rule-5--detect-divergence-early for guidance, or add an override in .github/branch-divergence-overrides.yml."
           exit 1
 
   # ---------------------------------------------------------------------------
