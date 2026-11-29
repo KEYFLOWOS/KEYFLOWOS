@@ -44,7 +44,7 @@
     "prettier": "^3.2.5",
     "prisma": "^6.19.0",
     "tsx": "^4.20.6",
-    "turbo": "^2.5.2",
+    "turbo": "^2.9.14",
     "typescript": "^5.4.5",
     "typescript-eslint": "^8.59.3"
   },
