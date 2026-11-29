@@ -59,6 +59,7 @@ export default function ReportsPage() {
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [comparePrevious, setComparePrevious] = useState(false);
   const [report, setReport] = useState<GeneratedReport | null>(null);
   const [loadedQueryKey, setLoadedQueryKey] = useState<string | null>(null);
   const [manualLoading, setManualLoading] = useState(false);
@@ -76,7 +77,6 @@ export default function ReportsPage() {
   const [showContactPicker, setShowContactPicker] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportingCSV, setExportingCSV] = useState(false);
-  const [comparePrevious, setComparePrevious] = useState(false);
   const reportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

@@ -131,6 +131,7 @@ function formatSize(bytes?: string) {
 
 export default function GoogleDriveBrowser({ businessId, onSelect, allowedMimeTypes, pickerTitle }: GoogleDriveBrowserProps) {
   const isPicker = !!onSelect;
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
   const [connected, setConnected] = useState(false);
   const [email, setEmail] = useState<string | null>(null);
   const [loadedStatusFor, setLoadedStatusFor] = useState<string | null>(null);
@@ -143,11 +144,22 @@ export default function GoogleDriveBrowser({ businessId, onSelect, allowedMimeTy
   const searchQueryRef = useRef(searchQuery);
   const [mimeFilter, setMimeFilter] = useState("");
   const filesKey = `${businessId}:${mimeFilter}`;
-  const filesLoading = manualFilesLoading || (connected && loadedFilesKey !== filesKey);
   const [openFile, setOpenFile] = useState<DriveFile | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [disconnecting, setDisconnecting] = useState(false);
+
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setConnected(false);
+    setEmail(null);
+    setFiles([]);
+    setNextPageToken(undefined);
+    setOpenFile(null);
+  }
+
+  const filesLoading =
+    manualFilesLoading || (connected && loadedStatusFor === businessId && loadedFilesKey !== filesKey);
 
   useEffect(() => {
     searchQueryRef.current = searchQuery;
@@ -155,21 +167,24 @@ export default function GoogleDriveBrowser({ businessId, onSelect, allowedMimeTy
 
   const loadFiles = useCallback(async (append = false, pageToken?: string) => {
     setManualFilesLoading(true);
-    const params = new URLSearchParams();
-    if (pageToken) params.set("pageToken", pageToken);
-    if (searchQuery.trim()) params.set("q", searchQuery.trim());
-    if (mimeFilter) params.set("mimeType", mimeFilter);
-    params.set("pageSize", "25");
+    try {
+      const params = new URLSearchParams();
+      if (pageToken) params.set("pageToken", pageToken);
+      if (searchQuery.trim()) params.set("q", searchQuery.trim());
+      if (mimeFilter) params.set("mimeType", mimeFilter);
+      params.set("pageSize", "25");
 
-    const res = await apiGet<{ files: DriveFile[]; nextPageToken?: string }>(
-      `/drive/businesses/${businessId}/files?${params.toString()}`
-    );
-    if (res.data) {
-      setFiles(prev => append ? [...prev, ...res.data!.files] : res.data!.files);
-      setNextPageToken(res.data.nextPageToken);
+      const res = await apiGet<{ files: DriveFile[]; nextPageToken?: string }>(
+        `/drive/businesses/${businessId}/files?${params.toString()}`
+      );
+      if (res.data) {
+        setFiles(prev => append ? [...prev, ...res.data!.files] : res.data!.files);
+        setNextPageToken(res.data.nextPageToken);
+      }
+    } finally {
+      setLoadedFilesKey(filesKey);
+      setManualFilesLoading(false);
     }
-    setLoadedFilesKey(filesKey);
-    setManualFilesLoading(false);
   }, [businessId, searchQuery, mimeFilter, filesKey]);
 
   useEffect(() => {
@@ -179,13 +194,16 @@ export default function GoogleDriveBrowser({ businessId, onSelect, allowedMimeTy
       window.history.replaceState({}, "", window.location.pathname + "?tab=intelligence");
     }
     void (async () => {
-      const res = await apiGet<{ connected: boolean; email?: string }>(`/drive/businesses/${businessId}/status`);
-      if (cancelled) return;
-      if (res.data) {
-        setConnected(res.data.connected);
-        setEmail(res.data.email || null);
+      try {
+        const res = await apiGet<{ connected: boolean; email?: string }>(`/drive/businesses/${businessId}/status`);
+        if (cancelled) return;
+        if (res.data) {
+          setConnected(res.data.connected);
+          setEmail(res.data.email || null);
+        }
+      } finally {
+        if (!cancelled) setLoadedStatusFor(businessId);
       }
-      setLoadedStatusFor(businessId);
     })();
     return () => {
       cancelled = true;
@@ -193,28 +211,31 @@ export default function GoogleDriveBrowser({ businessId, onSelect, allowedMimeTy
   }, [businessId]);
 
   useEffect(() => {
-    if (!connected) return;
+    if (!connected || loadedStatusFor !== businessId) return;
     let cancelled = false;
     void (async () => {
-      const params = new URLSearchParams();
-      if (searchQueryRef.current.trim()) params.set("q", searchQueryRef.current.trim());
-      if (mimeFilter) params.set("mimeType", mimeFilter);
-      params.set("pageSize", "25");
+      try {
+        const params = new URLSearchParams();
+        if (searchQueryRef.current.trim()) params.set("q", searchQueryRef.current.trim());
+        if (mimeFilter) params.set("mimeType", mimeFilter);
+        params.set("pageSize", "25");
 
-      const res = await apiGet<{ files: DriveFile[]; nextPageToken?: string }>(
-        `/drive/businesses/${businessId}/files?${params.toString()}`
-      );
-      if (cancelled) return;
-      if (res.data) {
-        setFiles(res.data.files);
-        setNextPageToken(res.data.nextPageToken);
+        const res = await apiGet<{ files: DriveFile[]; nextPageToken?: string }>(
+          `/drive/businesses/${businessId}/files?${params.toString()}`
+        );
+        if (cancelled) return;
+        if (res.data) {
+          setFiles(res.data.files);
+          setNextPageToken(res.data.nextPageToken);
+        }
+      } finally {
+        if (!cancelled) setLoadedFilesKey(filesKey);
       }
-      setLoadedFilesKey(filesKey);
     })();
     return () => {
       cancelled = true;
     };
-  }, [connected, mimeFilter, businessId, filesKey]);
+  }, [connected, loadedStatusFor, mimeFilter, businessId, filesKey]);
 
   // W9-GOOGLE-WEB-403 (owner ruling D-99, [V94D-T04]): only the business owner
   // starts or disconnects the business's Google Drive; the server answers anyone
