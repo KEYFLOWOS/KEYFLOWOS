@@ -324,13 +324,20 @@ describe("GATE-HARNESS: e2e-live.yml", () => {
     }
   });
 
-  // Review repair GH-COR-4: the journeys are RED by design until the packets
-  // that fix them land, so they must not decide the job's verdict about Release 0.
-  it("keeps the Release 0 verdict apart: release0-live never continues on error, the journeys report RED unless dispatched with journeys_required, and the summary names each verdict", async () => {
+  // P287 (FG-E2E-NEVER-RUN): e2e-live.yml is an automatic gate (push main + nightly schedule)
+  // with zero continue-on-error across release0-live, harness-self-check, and journeys, and
+  // journeys-ai-on strictly gated on manual workflow_dispatch with inputs.ai_on == true.
+  it("gates release0-live, harness-self-check, and journeys with zero continue-on-error on automatic push/schedule runs, keeps ai-on manual-only, and writes each verdict to the job summary", async () => {
     const { doc } = await workflow();
-    const input = doc.on.workflow_dispatch?.inputs?.journeys_required;
-    expect(input?.type, "a journeys_required dispatch input").toBe("boolean");
-    expect(input?.default, "journeys are a RED report by default (GATE-JOURNEY-RUN dispatches with journeys_required)").toBe(false);
+    expect(doc.on.workflow_dispatch?.inputs?.journeys_required, "P287 removed the journeys_required continue-on-error toggle").toBeUndefined();
+    const pushBranches = (doc.on as Record<string, { branches?: string[] }>).push?.branches ?? [];
+    expect(pushBranches, "e2e-live.yml triggers automatically on push to main").toContain("main");
+    const schedule = (doc.on as Record<string, Array<{ cron?: string }>>).schedule ?? [];
+    expect(schedule.length, "e2e-live.yml has a nightly schedule trigger").toBeGreaterThan(0);
+    const aiOnJob = doc.jobs["journeys-ai-on"] as { if?: string } | undefined;
+    expect(aiOnJob?.if, "journeys-ai-on stays strictly manual-only").toMatch(
+      /github\.event_name\s*==\s*['"]workflow_dispatch['"]\s*&&\s*inputs\.ai_on\s*==\s*true/,
+    );
     for (const [name, job] of Object.entries(doc.jobs)) {
       const r0 = stepRunning(job, /playwright test e2e\/release0-live\.spec\.ts/)[0];
       const harness = stepRunning(job, /playwright test e2e\/journeys\/harness-self-check\.spec\.ts/);
@@ -340,9 +347,8 @@ describe("GATE-HARNESS: e2e-live.yml", () => {
       expect(harness[0]["continue-on-error"] ?? false, `${name}: the harness self-check decides the job`).toBe(false);
       expect(harness[0].run).toMatch(/--project=phone --project=desktop/);
       expect(harness[0].if, `${name}: the self-check runs even when Release 0 failed`).toMatch(/!cancelled\(\)/);
-      expect(String(journeys["continue-on-error"]), `${name}: journeys continue on error unless required`).toMatch(
-        /^\$\{\{\s*!\s*inputs\.journeys_required\s*\}\}$/,
-      );
+      expect(journeys["continue-on-error"] ?? false, `${name}: P287 removes continue-on-error from journeys`).toBe(false);
+      expect(journeys.if, `${name}: journeys run even if an earlier step failed so all verdicts report`).toMatch(/!cancelled\(\)/);
       expect(journeys.run, `${name}: the journeys' report leaves the self-check to its own step`).toMatch(/--grep-invert @harness/);
       const summary = (job.steps ?? []).find((s) => /GITHUB_STEP_SUMMARY/.test(s.run ?? ""));
       expect(summary, `${name}: a step writes the verdicts to the job summary`).toBeDefined();
