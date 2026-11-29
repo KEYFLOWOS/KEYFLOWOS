@@ -84,13 +84,21 @@ const FORBIDDEN_ENV_KEYS = new Set([
   'NODE_OPTIONS',
   'NODE_TEST_CONTEXT',
   'NODE_PATH',
+  'NODE_EXTRA_CA_CERTS',
   'PATH',
+  'HOME',
+  'PNPM_HOME',
   'BASH_ENV',
   'ENV',
   'CDPATH',
   'IFS',
   'SHELLOPTS',
   'BASHOPTS',
+  'PS4',
+  'ZDOTDIR',
+  'TMPDIR',
+  'TEMP',
+  'TMP',
 ]);
 
 const VALID_ENV_KEY_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -102,7 +110,28 @@ function isForbiddenEnvKey(key) {
   if (/^BASH_FUNC_/i.test(key)) return true;
   if (/^(?:LD|DYLD)_/i.test(key)) return true;
   if (/^INPUT_/i.test(key)) return true;
+  if (/^GIT_/i.test(key)) return true;
+  if (/^RUNNER_/i.test(key)) return true;
+  if (/^XDG_/i.test(key)) return true;
+  if (/^ACTIONS_/i.test(key)) return true;
+  if (/^GITHUB_/i.test(key)) return true;
+  if (/^COREPACK_/i.test(key)) return true;
   return false;
+}
+
+// Strict allowlist for workflow-level `env:` in assertSelfPinned so no unknown env var
+// can smuggle config/tool-cache/action-input behavior before the self-pin step runs.
+const ALLOWED_SELF_PIN_WORKFLOW_ENV_KEYS = new Set(['NODE_VERSION', 'PNPM_VERSION']);
+const SAFE_SEMVER_ENV_VAL_RE = /^\d+\.\d+\.\d+$/;
+
+function isAllowedSelfPinWorkflowEnv(doc) {
+  if (!hasOwn(doc, 'env')) return true;
+  if (!isSafeEnvObject(doc)) return false;
+  for (const [key, val] of Object.entries(doc.env)) {
+    if (!ALLOWED_SELF_PIN_WORKFLOW_ENV_KEYS.has(key)) return false;
+    if (typeof val !== 'string' || !SAFE_SEMVER_ENV_VAL_RE.test(val)) return false;
+  }
+  return true;
 }
 
 const INFORMATIONAL_FLAGS = new Set(['--help', '-h', '--version', '-v', '-V']);
@@ -1263,7 +1292,11 @@ export function assertSelfPinned(yamlText) {
   assertStrictLowercaseWorkflowKeys(doc);
   const jobs = doc?.jobs;
   assert.ok(jobs && typeof jobs === 'object', 'workflow must define jobs:');
-  assert.equal(isSafeEnvObject(doc), true, 'workflow env must be a safe mapping without forbidden keys');
+  assert.equal(
+    isAllowedSelfPinWorkflowEnv(doc),
+    true,
+    'workflow env must be a safe mapping without forbidden keys (only NODE_VERSION/PNPM_VERSION semver allowed for self-pin)',
+  );
 
   const gatingIds = extractGatingJobIds(jobs);
   assert.ok(
@@ -2724,6 +2757,87 @@ ${body}
         `${envKey} must fail closed in assertSelfPinned`,
       );
     }
+  });
+
+  it('P285-16: negative controls — GIT_*, RUNNER_*, XDG_*, ACTIONS_*, GITHUB_*, HOME, PNPM_HOME, and non-allowlisted self-pin workflow env fail closed', () => {
+    const dbWs = [
+      { dir: 'packages/db', name: '@keyflow/db', scripts: { 'test:unit': 'vitest run' }, testFiles: ['packages/db/src/a.spec.ts'] },
+    ];
+
+    for (const [envKey, envVal] of [
+      ['GIT_CONFIG_PARAMETERS', "'core.fsmonitor=true'"],
+      ['GIT_CONFIG_COUNT', '1'],
+      ['RUNNER_TOOL_CACHE', '/tmp/fake-cache'],
+      ['PNPM_HOME', '/tmp/fake-pnpm'],
+      ['HOME', '/tmp/fake-home'],
+      ['XDG_CONFIG_HOME', '/tmp/fake-xdg'],
+      ['ACTIONS_STEP_DEBUG', 'true'],
+      ['GITHUB_ENV', '/tmp/fake-env'],
+    ]) {
+      const auditYaml = [
+        'jobs:',
+        '  test-web-api:',
+        '    runs-on: ubuntu-latest',
+        '    env:',
+        `      ${envKey}: ${envVal}`,
+        '    steps:',
+        '      - run: pnpm --filter @keyflow/db test:unit',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.ok(
+        auditWorkspacesAgainstWorkflow(dbWs, auditYaml).length > 0,
+        `${envKey} must fail closed in auditWorkspacesAgainstWorkflow`,
+      );
+
+      const selfPinYaml = [
+        'env:',
+        `  ${envKey}: ${envVal}`,
+        'jobs:',
+        '  lint-and-typecheck:',
+        '    runs-on: ubuntu-latest',
+        '    steps:',
+        '      - uses: actions/checkout@v7',
+        '      - uses: pnpm/action-setup@v4',
+        `      - run: node --test ${SELF_SPEC_REL}`,
+        '      - run: pnpm install --frozen-lockfile',
+        '  ci-verdict:',
+        '    needs: [lint-and-typecheck]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.throws(
+        () => assertSelfPinned(selfPinYaml),
+        /workflow env must be a safe mapping without forbidden keys/,
+        `${envKey} must fail closed in assertSelfPinned`,
+      );
+    }
+
+    // Non-allowlisted workflow env key fails assertSelfPinned even if not on denylist,
+    // while NODE_VERSION / PNPM_VERSION semver values pass.
+    const unknownEnvSelfPin = [
+      'env:',
+      '  NODE_VERSION: "22.23.4"',
+      '  UNKNOWN_TOOL_OVERRIDE: /tmp/evil',
+      'jobs:',
+      '  lint-and-typecheck:',
+      '    runs-on: ubuntu-latest',
+      '    steps:',
+      '      - uses: actions/checkout@v7',
+      `      - run: node --test ${SELF_SPEC_REL}`,
+      '      - run: pnpm install --frozen-lockfile',
+      '  ci-verdict:',
+      '    needs: [lint-and-typecheck]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(
+      () => assertSelfPinned(unknownEnvSelfPin),
+      /workflow env must be a safe mapping without forbidden keys/,
+      'non-allowlisted workflow env key must fail closed in assertSelfPinned',
+    );
   });
 });
 
