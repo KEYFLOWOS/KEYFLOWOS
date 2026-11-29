@@ -44,6 +44,5 @@ const SELECTOR = SPACE_KEY_OWNERS.join(", ");
 /** Whether a Space pressed on this target belongs to a control (the target itself, or one it is inside). */
 export function spaceBelongsToControl(target: EventTarget | null): boolean {
   if (!target || !(target instanceof Element)) return false;
-  if (target instanceof HTMLElement && target.isContentEditable) return true;
   return target.closest(SELECTOR) !== null;
 }

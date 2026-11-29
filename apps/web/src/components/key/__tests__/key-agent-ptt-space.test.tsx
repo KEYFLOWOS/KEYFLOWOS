@@ -15,6 +15,7 @@
  *   PS-04  control     Space on the page itself still starts push-to-talk, and releasing it ends it
  *   PS-05  control     text fields keep Space, as before
  *   PS-06  control     with KEY off (KEY_DISABLED) nothing takes Space anywhere, as before
+ *   PS-08  pin         a repeat on its own never starts push-to-talk
  *   PS-07  RED-BEFORE  a held Space repeats: while push-to-talk is on, the repeats are cancelled too (the page does
  *                      not scroll under the overlay); a repeat on a control stays the control's
  */
@@ -209,6 +210,12 @@ describe("FU-KEY-PTT-SPACE-SWALLOWED: with KEY on, Space belongs to the control 
     fireEvent.keyUp(plain, { key: " ", code: "Space" });
     await settle(50);
     expect(fireEvent.keyDown(screen.getByTestId("button"), { key: " ", code: "Space", repeat: true }), "a repeat on a button is the button's").toBe(true);
+  });
+
+  it("PS-08 pin: a repeat alone does not start push-to-talk (Space held since before focus reached the page)", async () => {
+    await mount();
+    expect(fireEvent.keyDown(screen.getByTestId("plain"), { key: " ", code: "Space", repeat: true }), "a repeat with push-to-talk off is left alone").toBe(true);
+    expect(overlay()).toBeNull();
   });
 });
 
