@@ -382,5 +382,11 @@ test('parseYaml strict mode enforces YAML 1.2 plain comments, ASCII whitespace, 
   // Unconsumed trailing root content throws fail-closed
   assert.throws(() => parseYaml('  a: 1\na: 2\n', { strict: true }), /unexpected trailing content/);
   assert.throws(() => parseYaml('a: 1\n- bogus\n', { strict: true }), /unexpected trailing content/);
+
+  // BOM and raw Unicode line breaks (NEL/LS/PS) throw fail-closed
+  assert.throws(() => parseYaml('\uFEFFenv:\n  A: 1\n', { strict: true }), /BOM/);
+  for (const nl of ['\u0085', '\u2028', '\u2029']) {
+    assert.throws(() => parseYaml(`name: x${nl}if: false\n`, { strict: true }), /Unicode line-break/);
+  }
 });
 

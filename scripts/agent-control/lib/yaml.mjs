@@ -546,8 +546,14 @@ function parseMapping(lines, start, indent, hasTrailingNewline = true, opts = {}
 
 export function parseYaml(text, options = {}) {
   if (typeof text !== 'string') throw new TypeError('parseYaml expects a string');
+  if (text.includes('\uFEFF')) {
+    throw new Error('yaml: BOM characters are not permitted');
+  }
   if (/\r(?!\n)/.test(text)) {
     throw new Error('yaml: bare CR line endings are not permitted');
+  }
+  if (/[\u0085\u2028\u2029]/.test(text)) {
+    throw new Error('yaml: Unicode line-break characters (NEL/LS/PS) are not permitted');
   }
   const opts = {
     strictPlainComments: Boolean(options?.strictPlainComments ?? options?.strict ?? false),
