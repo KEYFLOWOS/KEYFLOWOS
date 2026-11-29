@@ -17,6 +17,12 @@
  *   LOP-05  the push request never answers: sign-out still completes (it does not wait on push), within a few seconds *   LOP-06  review R1 (MINOR, cross-member): the device's subscription is read only after sign-out stopped waiting (3 s),
  *           and the next member has signed in by then: the late release sends no unsubscribe (it would carry the next
  *           member's token and remove their row) and does not unsubscribe the browser
+ *   LOP-07  review R1: the server's answer to the unsubscribe arrives only after sign-out stopped waiting: the browser's
+ *           subscription is left alone (it may be the next member's by then)
+ *   LOP-08  releaseDevicePushOnSignOut itself: once its bound has passed, a late step does nothing, even with the session
+ *           unchanged
+ *   LOP-09  releaseDevicePushOnSignOut itself: once the stored session changed (another member signed in, as from
+ *           another tab), a late step does nothing, even before its bound
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, waitFor, cleanup, act } from "@testing-library/react";
@@ -46,6 +52,7 @@ vi.mock("@/lib/api", () => ({
 }));
 
 import { useAppLayout } from "@/hooks/use-app-layout";
+import { releaseDevicePushOnSignOut } from "@/hooks/use-push-notifications";
 
 const BIZ = "biz-logout-push";
 const ENDPOINT = "https://fcm.googleapis.com/fcm/send/device-lop";
@@ -187,4 +194,43 @@ describe("FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT: sign-out unsubscribes the device's pus
     expect(posted(), "no unsubscribe after sign-out stopped waiting").toEqual(["/identity/logout"]);
     expect(sub.unsubscribe, "the browser keeps its subscription").not.toHaveBeenCalled();
   }, 12_000);
+
+  it("LOP-07: the server's answer arrives only after sign-out stopped waiting: the browser keeps its subscription", async () => {
+    const sub = deviceWith(true)!;
+    apiPost.mockImplementation((opts: { path?: string }) =>
+      opts.path === UNSUBSCRIBE
+        ? new Promise((r) => setTimeout(() => r({ data: { count: 1 }, error: null }), 4_000))
+        : Promise.resolve({ data: null, error: null }));
+    const { result } = renderHook(() => useAppLayout());
+    act(() => {
+      void result.current.handleLogout();
+    });
+    await waitFor(() => expect(nav.router.push).toHaveBeenCalledWith("/auth/login"), { timeout: 4_000 });
+    window.localStorage.setItem("kf_token", "access-token-next-member");
+    await act(async () => { await new Promise((r) => setTimeout(r, 1_500)); });
+
+    expect(posted()).toEqual([UNSUBSCRIBE, "/identity/logout"]);
+    // At 7ae0dbdd: the late answer (count 1) unsubscribes the browser after the next member signed in.
+    expect(sub.unsubscribe, "the browser keeps its subscription").not.toHaveBeenCalled();
+  }, 12_000);
+
+  it("LOP-08: once the release's bound has passed, a late subscription read does nothing, with the session unchanged", async () => {
+    deviceWith(true, 200);
+    apiPost.mockResolvedValue({ data: { count: 1 }, error: null });
+    await releaseDevicePushOnSignOut(BIZ, 50);
+    await new Promise((r) => setTimeout(r, 400));
+    expect(window.localStorage.getItem("kf_token"), "the session is unchanged").toBe("access-token-1");
+    expect(posted(), "no unsubscribe after the bound").toEqual([]);
+  });
+
+  it("LOP-09: once the stored session changed, a late subscription read does nothing, before the release's bound", async () => {
+    const sub = deviceWith(true, 200)!;
+    apiPost.mockResolvedValue({ data: { count: 1 }, error: null });
+    const released = releaseDevicePushOnSignOut(BIZ, 5_000);
+    // Another member's session replaces this one (another tab signed in) while the read is pending.
+    window.localStorage.setItem("kf_token", "access-token-other-member");
+    await released;
+    expect(posted(), "no unsubscribe with the other member's session").toEqual([]);
+    expect(sub.unsubscribe).not.toHaveBeenCalled();
+  });
 });
