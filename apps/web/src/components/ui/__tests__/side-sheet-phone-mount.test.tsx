@@ -35,6 +35,7 @@ import { renderToString } from "react-dom/server";
 import { hydrateRoot, type Root } from "react-dom/client";
 
 import { SideSheet } from "../side-sheet";
+import { consoleErrors } from "@/test/console-errors";
 
 let phone = false;
 /** While true, no screen answers: a server render, where no media query can match. */
@@ -226,22 +227,18 @@ describe("FU-SIDESHEET-MOBILE-OFFSET: the shared SideSheet mounted open on a pho
     const host = document.createElement("div");
     host.innerHTML = html;
     document.body.appendChild(host);
-    const errors: string[] = [];
-    const spy = vi.spyOn(console, "error").mockImplementation((...args: unknown[]) => {
-      errors.push(args.map(String).join(" "));
-    });
+    const recoverable: string[] = [];
     let root: Root | undefined;
     try {
       await act(async () => {
         root = hydrateRoot(host, sheet, {
-          onRecoverableError: (e: unknown) => errors.push(`recoverable: ${String(e)}`),
+          onRecoverableError: (e: unknown) => recoverable.push(`recoverable: ${String(e)}`),
         });
       });
-      expect(errors.filter((e) => /hydrat|did not match|server rendered/i.test(e))).toEqual([]);
+      expect([...consoleErrors(), ...recoverable].filter((e) => /hydrat|did not match|server rendered/i.test(e))).toEqual([]);
       const dialog = screen.getByRole("dialog", { name: "Order KF-1042" });
       expect(tokens(dialog.getAttribute("class")).has("items-end"), "after hydration it is the phone's bottom sheet").toBe(true);
     } finally {
-      spy.mockRestore();
       await act(async () => root?.unmount());
     }
   });

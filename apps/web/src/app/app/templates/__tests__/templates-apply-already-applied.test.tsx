@@ -67,7 +67,6 @@ describe("templates page: a repeat apply says it added nothing", () => {
     window.localStorage.setItem("kf_business_id", BUSINESS);
     api.apiGet.mockResolvedValue({ data: [TEMPLATE], error: null });
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
   afterEach(() => {
     cleanup();

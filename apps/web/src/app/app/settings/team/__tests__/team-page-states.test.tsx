@@ -134,7 +134,6 @@ beforeEach(() => {
   api.apiPostSimple.mockResolvedValue({ data: { id: "mem_new" }, error: null });
   api.apiPatch.mockResolvedValue({ data: {}, error: null });
   vi.spyOn(console, "warn").mockImplementation(() => {});
-  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 afterEach(() => {

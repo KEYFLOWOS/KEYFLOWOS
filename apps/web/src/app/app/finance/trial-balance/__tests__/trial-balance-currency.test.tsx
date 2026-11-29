@@ -18,6 +18,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import TrialBalancePage from "../page";
 import { fetchTrialBalance } from "@/lib/api/finance";
+import { consoleErrors } from "@/test/console-errors";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() }),
@@ -58,15 +59,13 @@ afterEach(() => {
 });
 
 async function mount() {
-  const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
   render(<TrialBalancePage />);
   await screen.findAllByText("Accounts Receivable");
-  return errors;
 }
 
 describe("trial balance page: one line per (account, currency), totals per currency", () => {
   it("TB-CUR-01: an account in two currencies shows two lines, each with its currency and its own key", async () => {
-    const errors = await mount();
+    await mount();
     expect(fetchTrialBalance).toHaveBeenCalledWith(BUSINESS, undefined);
 
     const ar = screen.getAllByText("Accounts Receivable").map((cell) => cell.closest("tr") as HTMLElement);
@@ -75,7 +74,7 @@ describe("trial balance page: one line per (account, currency), totals per curre
     // Every server row is on the page: nothing collapsed.
     expect(screen.getAllByRole("row").filter((row) => row.querySelector("td"))).toHaveLength(ROWS.length);
     // No two rows share a React key.
-    const keyWarnings = errors.mock.calls.filter((args) => args.some((a) => typeof a === "string" && a.includes("same key")));
+    const keyWarnings = consoleErrors().filter((said) => said.includes("same key"));
     expect(keyWarnings).toEqual([]);
   });
 

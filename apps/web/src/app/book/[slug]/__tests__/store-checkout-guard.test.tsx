@@ -66,7 +66,6 @@ beforeEach(() => {
     if (path.endsWith("/services") || path.endsWith("/staff") || path.endsWith("/products")) return { data: [], error: null };
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 afterEach(() => {
   cleanup();

@@ -56,7 +56,6 @@ beforeEach(() => {
     if (path.endsWith("/inventory")) return { data: [{ productId: "p_x", quantity: 1, reserved: 0, product: { price: 99, compareAtPrice: 120 } }], error: null };
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 

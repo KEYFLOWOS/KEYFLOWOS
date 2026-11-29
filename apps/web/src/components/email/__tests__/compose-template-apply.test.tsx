@@ -48,7 +48,7 @@ function installServer() {
     const url = new URL(typeof input === "string" ? input : (input as Request).url ?? String(input), "http://localhost");
     const method = (init?.method ?? "GET").toUpperCase();
     calls.push({ method, path: url.pathname, body: init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null });
-    const text = JSON.stringify(url.pathname.endsWith("/contacts") ? { contacts: [] } : { messageId: "m1" });
+    const text = JSON.stringify(url.pathname.endsWith("/contacts") ? { contacts: [], nextCursor: null, hasMore: false } : { messageId: "m1" });
     return { ok: true, status: 200, json: async () => JSON.parse(text) as unknown, text: async () => text } as unknown as Response;
   }));
   return { calls };

@@ -64,7 +64,6 @@ describe("message intake page: a refused switch save shows the refusal and keeps
     window.localStorage.setItem("kf_business_id", BUSINESS);
     api.apiGet.mockResolvedValue({ data: { id: BUSINESS, messageIntakeEnabled: false }, error: null });
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
