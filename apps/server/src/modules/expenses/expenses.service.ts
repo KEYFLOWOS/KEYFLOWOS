@@ -46,9 +46,10 @@ function hasControlOrBackslashChar(raw: string): boolean {
 
 const DEFAULT_EXPENSE_TIME_ZONE = 'America/Port_of_Spain';
 const EXPENSE_DATE_FLOOR = { year: 1900, month: 1, day: 1 } as const;
+const MAX_DUE_DATE_FUTURE_YEARS = 10;
 const PURE_CALENDAR_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const ISO_DATETIME_RE =
-  /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(?:Z|[+-]\d{2}:?\d{2})?$/i;
+  /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|([+-])(\d{2}):?(\d{2}))$/i;
 
 interface ExpenseYmd {
   year: number;
@@ -112,8 +113,8 @@ function compareExpenseYmd(a: ExpenseYmd, b: ExpenseYmd): number {
   return a.day - b.day;
 }
 
-function addOneCalendarYear(ymd: ExpenseYmd): ExpenseYmd {
-  const nextYear = ymd.year + 1;
+function addCalendarYears(ymd: ExpenseYmd, years: number): ExpenseYmd {
+  const nextYear = ymd.year + years;
   return {
     year: nextYear,
     month: ymd.month,
@@ -146,8 +147,10 @@ function parseStrictDateInput(
     if (!isValidCalendarYmd(year, month, day)) {
       throw new BadRequestException(`${fieldName} must be a valid calendar date`);
     }
+    const utcDate = new Date(0);
+    utcDate.setUTCFullYear(year, month - 1, day);
     return {
-      date: new Date(Date.UTC(year, month - 1, day)),
+      date: utcDate,
       calendarYmd: { year, month, day },
     };
   }
@@ -166,6 +169,18 @@ function parseStrictDateInput(
       second > 59
     ) {
       throw new BadRequestException(`${fieldName} must be a valid calendar date`);
+    }
+    const tzSign = isoMatch[9];
+    if (tzSign) {
+      const tzHour = Number(isoMatch[10]);
+      const tzMin = Number(isoMatch[11]);
+      if (tzMin > 59) {
+        throw new BadRequestException(`${fieldName} must have a valid timezone offset`);
+      }
+      const totalOffsetMinutes = (tzSign === '-' ? -1 : 1) * (tzHour * 60 + tzMin);
+      if (totalOffsetMinutes < -12 * 60 || totalOffsetMinutes > 14 * 60) {
+        throw new BadRequestException(`${fieldName} must have a valid timezone offset`);
+      }
     }
     const normalized = trimmed.includes(' ') ? trimmed.replace(' ', 'T') : trimmed;
     const parsed = new Date(normalized);
@@ -600,15 +615,19 @@ export class ExpensesService {
       input.date !== undefined
         ? await this.validateExpenseDate(input.businessId, input.date, 'date')
         : new Date();
-    const paidAt =
-      status === 'PAID'
-        ? input.paidAt !== undefined && input.paidAt !== null
-          ? parseStrictDateInput(input.paidAt, 'paidAt').date
-          : expenseDate
+    const validatedPaidAt =
+      input.paidAt !== undefined && input.paidAt !== null
+        ? await this.validateExpenseDate(input.businessId, input.paidAt, 'paidAt')
         : null;
+    const paidAt = status === 'PAID' ? (validatedPaidAt ?? expenseDate) : null;
     const dueDate =
       input.dueDate !== undefined && input.dueDate !== null
-        ? parseStrictDateInput(input.dueDate, 'dueDate').date
+        ? await this.validateExpenseDate(
+            input.businessId,
+            input.dueDate,
+            'dueDate',
+            MAX_DUE_DATE_FUTURE_YEARS,
+          )
         : status === 'BILL'
         ? new Date(expenseDate.getTime() + 30 * 86400000)
         : null;
@@ -791,23 +810,10 @@ export class ExpensesService {
       }
     }
 
-    let requestedPaidAt: Date;
-    if (input.paidAt !== undefined && input.paidAt !== null) {
-      if (
-        !(
-          (typeof input.paidAt === 'string' && input.paidAt.trim().length > 0) ||
-          input.paidAt instanceof Date
-        )
-      ) {
-        throw new BadRequestException('paidAt must be a valid date');
-      }
-      requestedPaidAt = input.paidAt instanceof Date ? input.paidAt : new Date(input.paidAt.trim());
-      if (Number.isNaN(requestedPaidAt.getTime())) {
-        throw new BadRequestException('paidAt must be a valid date');
-      }
-    } else {
-      requestedPaidAt = new Date();
-    }
+    const requestedPaidAt =
+      input.paidAt !== undefined && input.paidAt !== null
+        ? await this.validateExpenseDate(input.businessId, input.paidAt, 'paidAt')
+        : new Date();
 
     let requestedPaymentMethod: string | undefined;
     if (input.paymentMethod !== undefined && input.paymentMethod !== null) {
@@ -1126,6 +1132,7 @@ export class ExpensesService {
     businessId: string,
     raw: unknown,
     fieldName = 'date',
+    maxFutureYears = 1,
   ): Promise<Date> {
     const parsed = parseStrictDateInput(raw, fieldName);
     const business = await this.prisma.client.business.findUnique({
@@ -1138,9 +1145,10 @@ export class ExpensesService {
       throw new BadRequestException(`${fieldName} cannot be earlier than 1900-01-01`);
     }
     const todayYmd = ymdInExpenseZone(new Date(), tz);
-    const ceilingYmd = addOneCalendarYear(todayYmd);
+    const ceilingYmd = addCalendarYears(todayYmd, maxFutureYears);
     if (compareExpenseYmd(targetYmd, ceilingYmd) > 0) {
-      throw new BadRequestException(`${fieldName} cannot be more than 1 year in the future`);
+      const unit = maxFutureYears === 1 ? '1 year' : `${maxFutureYears} years`;
+      throw new BadRequestException(`${fieldName} cannot be more than ${unit} in the future`);
     }
     return parsed.date;
   }
