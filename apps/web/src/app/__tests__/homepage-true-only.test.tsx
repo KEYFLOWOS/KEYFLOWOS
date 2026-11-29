@@ -513,6 +513,21 @@ describe.each(SCHEMES)("P238 R6: the page says only its approved copy, and all o
     expect(difference(got, expectedText(s)), "a rendered line is not approved, or an approved line is gone").toEqual({ unapproved: [], notRendered: [] });
     expect(got, "the approved lines are not shown in the approved order").toEqual(expectedText(s));
   });
+  // R8 (review A F1): the read does not depend on how far the hero has typed. It types a letter every 80 ms in real
+  // time, so on a loaded runner the partial word ("c", "cl") was read as a line; read after 170 ms and 900 ms of typing,
+  // the page's lines are still exactly the approved ones, and the typed word is a prefix of an approved word
+  for (const typedFor of [170, 900]) {
+    it(`R8: after ${typedFor} ms of typing, the lines are still exactly the approved ones, and the typed word is part of an approved word`, async () => {
+      await renderSlash();
+      await act(async () => { await new Promise((r) => setTimeout(r, typedFor)); });
+      const got = shownTextNodes();
+      expect(difference(got, expectedText(s)), `after ${typedFor} ms`).toEqual({ unapproved: [], notRendered: [] });
+      expect(got).toEqual(expectedText(s));
+      const typed = typedWordNow();
+      expect(HERO_WORDS.some((w) => w.startsWith(typed)), `the hero typed "${typed}"`).toBe(true);
+      expect(typed.length, `after ${typedFor} ms the hero has typed something`).toBeGreaterThan(0);
+    });
+  }
   it("every attribute that is not markup is approved", async () => {
     await renderSlash();
     expect(copyAttributes()).toEqual([...APPROVED_ATTRIBUTES]);
@@ -691,4 +706,10 @@ function importClosure(entries: string[]): string[] {
   };
   for (const e of entries) walk(path.join(__dirname, "..", e));
   return [...seen];
+}
+/** R8: the word the hero has typed so far (the text of the h1's typed span; "" before the first letter). */
+function typedWordNow(): string {
+  const span = document.querySelector("h1 span:last-of-type");
+  expect(span, "the hero has no typed span").toBeTruthy();
+  return [...span!.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent ?? "").join("").trim();
 }
