@@ -90,6 +90,7 @@ describe('KEYFlowOS operating system smoke', () => {
           criticalMissingFactCount: 0,
         }),
       } as any,
+      undefined as never,
     );
 
     const snapshot = await service.snapshot('biz_smoke');

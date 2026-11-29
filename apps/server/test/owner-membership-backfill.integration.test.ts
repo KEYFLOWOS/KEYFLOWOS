@@ -223,7 +223,10 @@ async function script(): Promise<{
   main: (argv: string[], deps?: Record<string, unknown>) => Promise<number>;
   backfillOwnerMemberships: (opts: Record<string, unknown>) => Promise<Record<string, unknown>>;
 }> {
-  return import('../scripts/backfill-owner-memberships');
+  return (await import('../scripts/backfill-owner-memberships')) as unknown as {
+    main: (argv: string[], deps?: Record<string, unknown>) => Promise<number>;
+    backfillOwnerMemberships: (opts: Record<string, unknown>) => Promise<Record<string, unknown>>;
+  };
 }
 
 /** Run the CLI entry on this suite's businesses; returns the exit code and everything it printed. */
