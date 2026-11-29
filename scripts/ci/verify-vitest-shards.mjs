@@ -53,11 +53,6 @@ export const NON_PASSED_ASSERTION_ALLOWLIST = {
     count: 1,
     reason: 'R0-D6 follow-up: LISTEN_HOST declaration in .env.example (tracked todo)',
   },
-  'apps/server/src/modules/key-cortex/key-cortex-organ-tool-authority.spec.ts': {
-    status: 'todo',
-    count: 1,
-    reason: 'P292: CR-W11KOA-1 follow-up todo for plan queue & Pro Auto monitor dotted-tool refusal',
-  },
   'apps/server/test/commerce-invoice-errors.integration.test.ts': {
     status: 'todo',
     count: 2,
@@ -87,11 +82,6 @@ export const NON_PASSED_ASSERTION_ALLOWLIST = {
     status: 'todo',
     count: 1,
     reason: 'RA-G4-13 todo awaiting owner ruling on SUPER_ADMIN membership requirement',
-  },
-  'apps/server/test/sweep-census-families.integration.test.ts': {
-    status: 'todo',
-    count: 2,
-    reason: 'P292: CEN-CAT-C01 and CEN-CAT-01 todos for CatalogController revenue write scope',
   },
 };
 
