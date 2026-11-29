@@ -124,7 +124,7 @@ const ACTIVE_FLOW = { id: 'sub_active', businessId: BIZ, plan: 'FLOW', status: '
 /** Every POST handler, with a body the owner's call succeeds with and the subscription state it needs. */
 const POST_HANDLERS: Array<{ name: string; path: string; activeSub: typeof ACTIVE_FLOW | null; call: (c: any, user: unknown) => Promise<unknown> }> = [
   { name: 'startTrial', path: 'businesses/:businessId/trial', activeSub: null, call: (c, u) => c.startTrial(BIZ, { plan: 'FLOW', currency: 'TTD' }, u) },
-  { name: 'activateSubscription', path: 'businesses/:businessId/activate', activeSub: ACTIVE_FLOW, call: (c, u) => c.activateSubscription(BIZ, { plan: 'KEYFLOW', currency: 'USD', gateway: 'manual' }, u) },
+  { name: 'activateSubscription', path: 'businesses/:businessId/activate', activeSub: ACTIVE_FLOW, call: (c, u) => c.activateSubscription(BIZ, { plan: 'FREE', currency: 'USD', gateway: 'manual' }, u) },
   { name: 'cancelSubscription', path: 'businesses/:businessId/cancel', activeSub: ACTIVE_FLOW, call: (c, u) => c.cancelSubscription(BIZ, u) },
   { name: 'createCheckout', path: 'businesses/:businessId/checkout', activeSub: ACTIVE_FLOW, call: (c, u) => c.createCheckout(BIZ, { plan: 'KEYFLOW', currency: 'USD', gateway: 'wipay' }, u) },
   { name: 'recordSubscriptionPayment', path: 'businesses/:businessId/record-payment', activeSub: ACTIVE_FLOW, call: (c, u) => c.recordSubscriptionPayment(BIZ, { plan: 'KEYFLOW', currency: 'USD', method: 'manual' }, u) },

@@ -201,8 +201,8 @@ async function conversationCount(businessId: string): Promise<number> {
   const [row] = await db.$queryRawUnsafe('SELECT count(*)::int AS n FROM whatsapp_contacts WHERE business_id = $1', businessId);
   return row.n;
 }
-const activatePlan = (actor: string, b: string) =>
-  as(http().post(`/subscriptions/businesses/${b}/activate`), actor).send({ plan: 'KEYFLOW', currency: 'USD', gateway: 'manual' });
+const activatePlan = (actor: string, b: string, plan: string = 'FREE') =>
+  as(http().post(`/subscriptions/businesses/${b}/activate`), actor).send({ plan, currency: 'USD', gateway: 'manual' });
 const keyConnectorConnect = (actor: string, b: string, providerKey: string, secret: string) =>
   as(http().post(`/key-connector/providers/${providerKey}/connect`), actor)
     .query({ businessId: b })
@@ -720,12 +720,16 @@ describe('W11-D116-CONNECTION-OWNER: plan changes are the OWNER-membership holde
     }
   });
 
-  it('[D116C-P02] CONTROL (owner ruling D-125): the co-owner activates a plan on bizA (201 ACTIVE): one subscription row and one team_activity_logs row naming the co-owner', async () => {
-    const res = await activatePlan(ID.coOwner, ID.bizA);
+  it('[D116C-P02] CONTROL (owner rulings D-125, D-335): the co-owner activates FREE on bizA (201 ACTIVE, audited under co-owner) and is refused 403 SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED on unverified paid KEYFLOW', async () => {
+    const paidRefused = await activatePlan(ID.coOwner, ID.bizA, 'KEYFLOW');
+    expect(paidRefused.status, JSON.stringify(paidRefused.body)).toBe(403);
+    expect(paidRefused.body?.code).toBe('SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED');
+
+    const res = await activatePlan(ID.coOwner, ID.bizA, 'FREE');
     expect(res.status, JSON.stringify(res.body)).toBe(201);
-    expect(res.body).toMatchObject({ businessId: ID.bizA, plan: 'KEYFLOW', status: 'ACTIVE' });
+    expect(res.body).toMatchObject({ businessId: ID.bizA, plan: 'FREE', status: 'ACTIVE' });
     const live = await db.subscription.findMany({ where: { businessId: ID.bizA, status: 'ACTIVE' } });
-    expect(live.map((s: { id: string; plan: string }) => [s.id, s.plan])).toEqual([[res.body.id, 'KEYFLOW']]);
+    expect(live.map((s: { id: string; plan: string }) => [s.id, s.plan])).toEqual([[res.body.id, 'FREE']]);
     const audit = await db.teamActivityLog.findMany({ where: { businessId: ID.bizA, userId: ID.coOwner } });
     expect(audit.map((a: { action: string; entityId: string | null }) => [a.action, a.entityId])).toEqual([['subscription_activated', res.body.id]]);
   });
