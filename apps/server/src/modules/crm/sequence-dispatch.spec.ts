@@ -16,6 +16,8 @@
  * path flow automation uses, so "queued" here means the message genuinely goes
  * out rather than that another TODO was reached.
  */
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { CrmSequenceSchedulerService } from './crm-sequence-scheduler.service';
 
@@ -143,11 +145,7 @@ describe('a step it cannot deliver says so, and writes nothing', () => {
 });
 
 describe('the send branch calls it and believes the result', () => {
-  const src = (() => {
-    const fs = require('node:fs') as typeof import('node:fs');
-    const path = require('node:path') as typeof import('node:path');
-    return fs.readFileSync(path.join(__dirname, 'crm-sequence-scheduler.service.ts'), 'utf8');
-  })();
+  const src = fs.readFileSync(path.join(__dirname, 'crm-sequence-scheduler.service.ts'), 'utf8');
 
   it('reads the scheduler — this gate is not vacuous', () => {
     expect(src.length).toBeGreaterThan(2000);
