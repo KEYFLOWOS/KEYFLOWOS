@@ -26,22 +26,220 @@ export function subjectType(subject) {
 
 const CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf']);
 
+/** Strip plan annotations such as ` (new)` / ` (edit)` and normalize slashes. */
+export function normalizePlanPath(entry) {
+  return String(entry ?? '')
+    .trim()
+    .replace(/\s+\([^)]*\)\s*$/, '')
+    .replace(/\\/g, '/')
+    .replace(/^\.\//, '');
+}
+
+/** True when a plan `files` entry is explicitly marked read-only (e.g. `schema.prisma (read)`). */
+function isReadOnlyPlanEntry(entry) {
+  return /\((?:read|read[- ]only\b[^)]*)\)\s*$/i.test(String(entry ?? '').trim());
+}
+
+/** True when a normalized plan entry is prose rather than a concrete repo path/glob. */
+function isProsePlanPath(p) {
+  return !p || /\s/.test(p) || !p.includes('/');
+}
+
+/** True when a repo-relative path is a test/spec/e2e source file rather than product code. */
+export function isTestFilePath(filePath) {
+  const p = normalizePlanPath(filePath);
+  if (!p) return false;
+  return (
+    /\.(?:spec|test)\.[cm]?[jt]sx?$/i.test(p) ||
+    /(?:^|\/)__tests__\//.test(p) ||
+    /^apps\/server\/test\//.test(p) ||
+    /^apps\/web\/e2e\//.test(p) ||
+    /^scripts\/(?:[^/]+\/)*tests\/.*\.(?:spec|test)\.[cm]?[jt]sx?$/i.test(p)
+  );
+}
+
+/** True when a repo-relative path is documentation or control metadata only. */
+export function isDocOnlyPath(filePath) {
+  const p = normalizePlanPath(filePath);
+  if (!p) return false;
+  return /^docs\//.test(p) || /\.md$/i.test(p) || /^\.agent-control\//.test(p);
+}
+
+function writablePlanEntries(packet) {
+  if (!Array.isArray(packet?.files)) return [];
+  return packet.files.filter((e) => !isReadOnlyPlanEntry(e)).map(normalizePlanPath).filter(Boolean);
+}
+
+/**
+ * True ONLY when the packet is explicitly declared tests-only (`tests_only: true`)
+ * or every writable path in a non-empty `packet.files` is a concrete test/spec path.
+ * Fails closed (`false`) when `packet.files` is empty, missing, or contains prose/product/doc files.
+ */
+export function isTestsOnlyPacket(packet) {
+  if (packet?.tests_only === true) return true;
+  const writable = writablePlanEntries(packet);
+  return writable.length > 0 && writable.every((p) => !isProsePlanPath(p) && isTestFilePath(p));
+}
+
+function planPathMatchesFile(planEntry, commitFile) {
+  const d = normalizePlanPath(planEntry);
+  const f = normalizePlanPath(commitFile);
+  if (!d || !f || isProsePlanPath(d)) return false;
+  if (f === d) return true;
+  if (d.endsWith('/') && f.startsWith(d)) return true;
+  if (d.includes('*')) {
+    const pattern = d
+      .split('*')
+      .map(escapeRe)
+      .join('.*');
+    return new RegExp(`^${pattern}$`).test(f);
+  }
+  return false;
+}
+
+/** True when commit changed-file tree backs a FIX commit for `packet`. */
+export function commitMatchesPacketTree(commit, packet, { requireDeclaredOverlap = false } = {}) {
+  if (!Array.isArray(commit?.files)) {
+    // Legacy synthetic unit-test commits without a `files` array: allow only when no tree was supplied.
+    return true;
+  }
+  if (commit.files.length === 0) return false;
+
+  const writable = writablePlanEntries(packet);
+  const hasProse = writable.some(isProsePlanPath);
+  const concrete = writable.filter((p) => !isProsePlanPath(p));
+  const expectsProductCode =
+    !isTestsOnlyPacket(packet) &&
+    (writable.length === 0 || hasProse || concrete.some((p) => !isTestFilePath(p) && !isDocOnlyPath(p)));
+
+  if (expectsProductCode) {
+    const hasProductFile = commit.files.some((f) => !isTestFilePath(f) && !isDocOnlyPath(f));
+    if (!hasProductFile) return false;
+    if (requireDeclaredOverlap && !hasProse && concrete.length > 0) {
+      return commit.files.some((f) => concrete.some((d) => planPathMatchesFile(d, f)));
+    }
+    return true;
+  }
+
+  // Non-product (test-only or census test+doc) packet: require tree overlap with declared concrete files when declared.
+  if (concrete.length > 0) {
+    return commit.files.some((f) => concrete.some((d) => planPathMatchesFile(d, f)));
+  }
+  return true;
+}
+
+const REVERT_TRAILER_RE = /^This reverts commit ([0-9a-f]{7,40})\.?$/gim;
+const REVERT_SUBJECT_RE = /^Revert\s+"(.+)"\s*$/;
+
+function isRevertCommit(commit) {
+  if (REVERT_SUBJECT_RE.test(commit?.subject ?? '')) return true;
+  REVERT_TRAILER_RE.lastIndex = 0;
+  return REVERT_TRAILER_RE.test(commit?.body ?? '');
+}
+
+/**
+ * Walk `commits` (newest-first, git log order) chronologically oldest-to-newest
+ * and return a Map<revertedSha, revertingSha> of commits whose effect is
+ * currently reverted (handling revert -> re-revert chains).
+ */
+export function computeRevertedCommits(commits) {
+  const chronological = [...commits].reverse();
+  const byFullSha = new Map();
+  const seen = [];
+  const revertedBy = new Map(); // targetSha -> revertingSha
+  const revertTargets = new Map(); // revertSha -> [targetShas...]
+
+  const resolveSha = (prefix) => {
+    const low = prefix.toLowerCase();
+    if (byFullSha.has(low)) return low;
+    const matches = seen.filter((c) => c.sha.toLowerCase().startsWith(low));
+    return matches.length === 1 ? matches[0].sha.toLowerCase() : null;
+  };
+
+  for (const commit of chronological) {
+    const sha = String(commit.sha ?? '').toLowerCase();
+    if (sha) {
+      byFullSha.set(sha, commit);
+      seen.push(commit);
+    }
+    if (!isRevertCommit(commit)) continue;
+
+    const targets = [];
+    const body = commit.body ?? '';
+    REVERT_TRAILER_RE.lastIndex = 0;
+    let m;
+    while ((m = REVERT_TRAILER_RE.exec(body)) !== null) {
+      const resolved = resolveSha(m[1]);
+      if (resolved) targets.push(resolved);
+    }
+    if (targets.length === 0) {
+      const sm = REVERT_SUBJECT_RE.exec(commit.subject ?? '');
+      if (sm) {
+        const unescaped = sm[1].replace(/\\"/g, '"');
+        for (let i = seen.length - 2; i >= 0; i -= 1) {
+          if (seen[i].subject === unescaped) {
+            targets.push(seen[i].sha.toLowerCase());
+            break;
+          }
+        }
+      }
+    }
+
+    if (targets.length > 0) {
+      revertTargets.set(sha, targets);
+      for (const targetSha of targets) {
+        if (revertTargets.has(targetSha)) {
+          // Re-revert: un-revert whatever `targetSha` originally reverted.
+          for (const origSha of revertTargets.get(targetSha)) {
+            if (revertedBy.get(origSha) === targetSha) {
+              revertedBy.delete(origSha);
+            }
+          }
+        } else {
+          revertedBy.set(targetSha, sha);
+        }
+      }
+    }
+  }
+  return revertedBy;
+}
+
 /**
  * Evidence for one packet in the commits that reached main after the prior status file.
- * commits: [{ sha, subject }] (any order).
+ * commits: [{ sha, subject, body?, files? }] (newest-first, git log order).
  */
-export function commitEvidence(id, commits) {
-  const named = commits.filter((c) => subjectNamesPacket(c.subject, id));
-  const compacted = named.filter(
+export function commitEvidence(id, commits, packet = null) {
+  const revertedBy = computeRevertedCommits(commits);
+  const named = commits.filter((c) => !isRevertCommit(c) && subjectNamesPacket(c.subject, id));
+  const isReverted = (c) => revertedBy.has(String(c.sha ?? '').toLowerCase());
+
+  const allCompacted = named.filter(
     (c) => CODE_TYPES.has(subjectType(c.subject)) && c.subject.includes(`pkt/V1-${id} (compacted)`),
   );
-  const code = named.filter((c) => CODE_TYPES.has(subjectType(c.subject)));
+  const allCode = named.filter((c) => CODE_TYPES.has(subjectType(c.subject)));
   const other = named.filter((c) => !CODE_TYPES.has(subjectType(c.subject)));
   // compact.sh gives a tests-only packet (gate and census packets) exactly one commit, its RED commit.
   // The whole subject must be compact.sh's RED subject, so a revert or a two-packet subject never counts.
   const red = new RegExp(`^test(\\([^)]*\\))?: RED for pkt/V1-${escapeRe(id)} \\(compacted\\)$`);
-  const testsOnly = named.filter((c) => red.test(c.subject));
-  return { compacted, code, other, testsOnly };
+  const allTestsOnly = named.filter((c) => red.test(c.subject));
+
+  const activeCompacted = allCompacted.filter(
+    (c) => !isReverted(c) && (!packet || commitMatchesPacketTree(c, packet, { requireDeclaredOverlap: false })),
+  );
+  const activeCode = allCode.filter(
+    (c) => !isReverted(c) && (!packet || commitMatchesPacketTree(c, packet, { requireDeclaredOverlap: true })),
+  );
+  const activeTestsOnly = allTestsOnly.filter((c) => !isReverted(c));
+
+  const reverted = [];
+  for (const c of [...allCompacted, ...allCode, ...allTestsOnly]) {
+    const key = String(c.sha ?? '').toLowerCase();
+    if (revertedBy.has(key) && !reverted.some((r) => r.sha === c.sha)) {
+      reverted.push({ sha: c.sha, revertedBy: revertedBy.get(key) });
+    }
+  }
+
+  return { compacted: activeCompacted, code: activeCode, other, testsOnly: activeTestsOnly, reverted };
 }
 
 /** A prior "wave-2b" row counts as merged only when a wave 2b commit is on main. */
@@ -54,13 +252,16 @@ export function wave2bMerged(commits) {
  * Returns { status: 'done'|'in-progress'|'todo', derived_from, uncertain, evidence }.
  */
 export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches }) {
-  const ev = commitEvidence(packet.id, commits);
+  const ev = commitEvidence(packet.id, commits, packet);
   const shas = (list) => list.map((c) => c.sha.slice(0, 8));
   if (ev.compacted.length) {
     return { status: 'done', derived_from: 'compacted-commit', uncertain: false, evidence: shas(ev.compacted) };
   }
   if (ev.testsOnly.length) {
-    return { status: 'done', derived_from: 'compacted-tests-only', uncertain: false, evidence: shas(ev.testsOnly) };
+    if (isTestsOnlyPacket(packet)) {
+      return { status: 'done', derived_from: 'compacted-tests-only', uncertain: false, evidence: shas(ev.testsOnly) };
+    }
+    return { status: 'in-progress', derived_from: 'red-without-fix', uncertain: true, evidence: shas(ev.testsOnly) };
   }
   if (priorRow?.status === 'merged-main') {
     return { status: 'done', derived_from: 'prior-status-file', uncertain: false, evidence: [] };
@@ -69,12 +270,20 @@ export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches
     return { status: 'done', derived_from: 'prior-status-file+wave-2b-commit', uncertain: false, evidence: [] };
   }
   if (ev.code.length) {
-    // A code commit on main names the packet, but not in the "(compacted)" form: likely done, not certain.
+    // A tree-backed code commit on main names the packet, but not in the "(compacted)" form: likely done, not certain.
     return { status: 'done', derived_from: 'code-commit-subject', uncertain: true, evidence: shas(ev.code) };
   }
   const branch = (branches ?? []).find((b) => b === `pkt/V1-${packet.id}`);
   if (branch) {
     return { status: 'in-progress', derived_from: 'unmerged-branch', uncertain: true, evidence: [`origin/${branch}`] };
+  }
+  if (ev.reverted.length) {
+    return {
+      status: 'todo',
+      derived_from: 'reverted',
+      uncertain: false,
+      evidence: ev.reverted.map((r) => r.revertedBy.slice(0, 8)),
+    };
   }
   if (priorRow && priorRow.status !== 'todo') {
     return {
@@ -333,21 +542,24 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       do_not_edit: 'Generated file. Change the inputs and re-run the script.',
       main_sha: mainSha,
       main_commit_date: mainDate,
-      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commit subjects)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
+      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
       how_status_is_derived: {
-        'compacted-commit': 'done: a fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)". Certain.',
+        'compacted-commit': 'done: an un-reverted fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)" touching product code (for non-tests-only packets). Certain.',
+        'compacted-tests-only': 'done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.',
+        'red-without-fix': 'in-progress: only a compacted RED commit landed for a non-tests-only packet (FIX commit still missing). UNCERTAIN.',
+        reverted: 'todo: the packet had a matching FIX/compacted commit that was subsequently reverted and not re-landed. Certain.',
         'prior-status-file': 'done or todo as V1-STATUS-2026-11-20.json recorded it ("merged-main" or "todo"). Certain for done; todo means no later evidence was found.',
         'prior-status-file+wave-2b-commit': 'done: the prior file said "wave-2b" and the wave 2b commit is on main. Certain.',
-        'code-commit-subject': 'done: a fix/feat commit on main names the packet id, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.',
+        'code-commit-subject': 'done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.',
         'unmerged-branch': 'in-progress: only with --with-branches (never in the committed file). origin/pkt/V1-<ID> exists in this clone and no done evidence is on main. UNCERTAIN: depends on which branches this clone has fetched; a stale branch also counts.',
         'prior-status-file(in-progress)': 'in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.',
         'prior-status-file(wave-2b)': 'in-progress: the prior file said "wave-2b" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.',
-        'no-evidence': 'todo: the packet was added to the plan after the prior status file and no fix or feat commit on main names it (docs and test commits may).',
+        'no-evidence': 'todo: the packet was added to the plan after the prior status file and no un-reverted tree-backed fix or feat commit on main names it (docs and test commits may).',
       },
       limits: [
         'Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.',
         'The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin "+refs/heads/pkt/*:refs/remotes/origin/pkt/*" && node scripts/agent-memory/status.mjs --with-branches --stdout',
-        'A compacted commit that was later reverted still counts as done: the script reads subjects, not trees.',
+        'Reverts are detected from standard `Revert "..."` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.',
         'The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later.',
       ],
     },

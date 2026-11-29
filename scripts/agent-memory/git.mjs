@@ -22,17 +22,29 @@ export function firstCommitAdding(root, ref, path) {
   return out.at(-1) ?? null;
 }
 
-/** Commits reachable from `ref` but not from `base` (all of history when base is null). */
+/**
+ * Commits reachable from `ref` but not from `base` (all of history when base is null),
+ * newest-first, including commit body (for revert trailers) and changed file paths.
+ */
 export function commitsSince(root, base, ref) {
   const range = base ? `${base}..${ref}` : ref;
-  return git(['log', '--format=%H%x09%cI%x09%s', range], root)
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => {
-      const i1 = line.indexOf('\t');
-      const i2 = i1 === -1 ? -1 : line.indexOf('\t', i1 + 1);
-      if (i1 === -1 || i2 === -1) return { sha: line, date: null, subject: '' };
-      return { sha: line.slice(0, i1), date: line.slice(i1 + 1, i2), subject: line.slice(i2 + 1) };
+  const raw = git(['log', '--format=%x1e%H%x1f%cI%x1f%s%x1f%b%x1f', '--name-only', range], root);
+  if (!raw.trim()) return [];
+  return raw
+    .split('\x1e')
+    .filter((rec) => rec.trim().length > 0)
+    .map((rec) => {
+      const parts = rec.split('\x1f');
+      const sha = (parts[0] ?? '').trim();
+      const date = (parts[1] ?? '').trim() || null;
+      const subject = (parts[2] ?? '').trim();
+      const body = parts[3] ?? '';
+      const filesRaw = parts.slice(4).join('\x1f');
+      const files = filesRaw
+        .split(/\r?\n/)
+        .map((f) => f.trim().replace(/\\/g, '/'))
+        .filter(Boolean);
+      return { sha, date, subject, body, files };
     });
 }
 

@@ -58,24 +58,32 @@ test('deriveStatus: each derivation and its certainty', () => {
 
 test('deriveStatus: a tests-only packet is done on its compacted RED commit alone', () => {
   // compact.sh gives a tests-only packet (gate and census packets) one commit, its RED commit (Codex review of #221).
+  // P299: only packets whose declared files are all test/spec files qualify; code packets stay in-progress on RED alone.
   const base = { commits: [], wave2bOnMain: false, branches: [] };
+  const testsOnlyA = pk('A', [], { files: ['apps/web/src/__tests__/a.spec.ts (new)'] });
   assert.deepEqual(
-    deriveStatus(pk('A'), { ...base, commits: [c('test(web): RED for pkt/V1-A (compacted)', 'c'.repeat(40))] }),
+    deriveStatus(testsOnlyA, { ...base, commits: [c('test(web): RED for pkt/V1-A (compacted)', 'c'.repeat(40))] }),
     { status: 'done', derived_from: 'compacted-tests-only', uncertain: false, evidence: ['cccccccc'] });
+  // a code packet with only a compacted RED commit is NOT done
+  assert.equal(
+    deriveStatus(pk('A', [], { files: ['apps/server/src/a.ts'] }), {
+      ...base, commits: [c('test(web): RED for pkt/V1-A (compacted)', 'c'.repeat(40))],
+    }).status,
+    'in-progress');
   // a code packet keeps its fix commit as the evidence
   const both = deriveStatus(pk('A'), { ...base, commits: [
     c('test(web): RED for pkt/V1-A (compacted)', 'c'.repeat(40)), c('fix(web): pkt/V1-A (compacted)', 'd'.repeat(40))] });
   assert.equal(both.derived_from, 'compacted-commit');
   assert.deepEqual(both.evidence, ['dddddddd']);
   // whole ids only, and a loose RED mention still is not done
-  assert.equal(deriveStatus(pk('A'), { ...base, commits: [c('test(web): RED for pkt/V1-A-2 (compacted)')] }).status, 'todo');
-  assert.equal(deriveStatus(pk('A'), { ...base, commits: [c('test: RED for A')] }).status, 'todo');
+  assert.equal(deriveStatus(testsOnlyA, { ...base, commits: [c('test(web): RED for pkt/V1-A-2 (compacted)')] }).status, 'todo');
+  assert.equal(deriveStatus(testsOnlyA, { ...base, commits: [c('test: RED for A')] }).status, 'todo');
   // the whole subject must be the RED subject (M36 wave security confirmation, MINOR-1)
-  assert.equal(deriveStatus(pk('A'), { ...base, commits: [c('test(web): RED for pkt/V1-A (compacted) revert')] }).status, 'todo');
-  assert.equal(deriveStatus(pk('B'), { ...base, commits: [c('test(web): RED for pkt/V1-A (compacted), B RED for pkt/V1-B (compacted)')] }).status, 'todo');
-  assert.equal(deriveStatus(pk('A'), { ...base, commits: [c('test(web)!: RED for pkt/V1-A (compacted)')] }).status, 'todo');
-  assert.equal(deriveStatus(pk('A'), { ...base, commits: [c('test: RED for pkt/V1-A (compacted)')] }).status, 'done');
-  assert.equal(deriveStatus(pk('A.B'), { ...base, commits: [c('test(web): RED for pkt/V1-AxB (compacted)')] }).status, 'todo');
+  assert.equal(deriveStatus(testsOnlyA, { ...base, commits: [c('test(web): RED for pkt/V1-A (compacted) revert')] }).status, 'todo');
+  assert.equal(deriveStatus(pk('B', [], { files: ['apps/web/src/__tests__/b.spec.ts'] }), { ...base, commits: [c('test(web): RED for pkt/V1-A (compacted), B RED for pkt/V1-B (compacted)')] }).status, 'todo');
+  assert.equal(deriveStatus(testsOnlyA, { ...base, commits: [c('test(web)!: RED for pkt/V1-A (compacted)')] }).status, 'todo');
+  assert.equal(deriveStatus(testsOnlyA, { ...base, commits: [c('test: RED for pkt/V1-A (compacted)')] }).status, 'done');
+  assert.equal(deriveStatus(pk('A.B', [], { files: ['apps/web/src/__tests__/ab.spec.ts'] }), { ...base, commits: [c('test(web): RED for pkt/V1-AxB (compacted)')] }).status, 'todo');
 });
 
 test('wave2bMerged', () => {
@@ -434,9 +442,11 @@ test('RR-STATUS-STALL-REPORT: ready rows carry ready_since and stalled (14-day b
       });
     gitIn(['init', '-b', 'main']);
     mkdirSync(resolve(tmpRepo, 'docs/reconstruction'), { recursive: true });
+    mkdirSync(resolve(tmpRepo, 'apps/server/src'), { recursive: true });
+    writeFileSync(resolve(tmpRepo, 'apps/server/src/a.ts'), 'export const a = 1;\n');
     writeFileSync(
       resolve(tmpRepo, 'docs/reconstruction/V1-PLAN-RECUT.json'),
-      JSON.stringify({ packets: [pk('A', [], { track: 'launch' }), pk('B', ['A'], { track: 'launch' })], validation: { critical_path: [] } }),
+      JSON.stringify({ packets: [pk('A', [], { track: 'launch', files: ['apps/server/src/a.ts'] }), pk('B', ['A'], { track: 'launch' })], validation: { critical_path: [] } }),
     );
     gitIn(['add', '.']);
     gitIn(['commit', '-m', 'fix(a): pkt/V1-A (compacted)'], {
