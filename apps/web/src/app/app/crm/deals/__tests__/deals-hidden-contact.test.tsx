@@ -74,7 +74,10 @@ describe("V1-89 ST-1 deal views render a deal listed without its contact", () =>
     expect(screen.getByText("V89 shown-contact deal")).toBeInTheDocument();
     expect(screen.getByText("Team Contact")).toBeInTheDocument();
     expect(contactLinks(container)).toEqual(["/app/crm/contacts/c_team"]);
-    expect(container.innerHTML).not.toContain("contactId=null");
+    // P347 R2 (review A NIT): the links are /app/crm/contacts/<id> now, so a missing id would read contacts/null or
+    // contacts/undefined (the old check, "contactId=null", could no longer fail).
+    expect(container.innerHTML).not.toContain("contacts/null");
+    expect(container.innerHTML).not.toContain("contacts/undefined");
   });
 
   it("the deal list shows the hidden-contact deal with a dash for its contact; the joined contact keeps its link", () => {
@@ -87,7 +90,10 @@ describe("V1-89 ST-1 deal views render a deal listed without its contact", () =>
     expect(hiddenRow!.textContent).toContain("—");
     expect(screen.getByText("Team Contact")).toBeInTheDocument();
     expect(contactLinks(container)).toEqual(["/app/crm/contacts/c_team"]);
-    expect(container.innerHTML).not.toContain("contactId=null");
+    // P347 R2 (review A NIT): the links are /app/crm/contacts/<id> now, so a missing id would read contacts/null or
+    // contacts/undefined (the old check, "contactId=null", could no longer fail).
+    expect(container.innerHTML).not.toContain("contacts/null");
+    expect(container.innerHTML).not.toContain("contacts/undefined");
   });
 
   it("W4-HOUSEKEEPING (V1-89 ST-1): Deal.contactId is string | null and Deal.contact admits null, and a deal typed Deal with contactId null renders on both deal views with no contact link", () => {
