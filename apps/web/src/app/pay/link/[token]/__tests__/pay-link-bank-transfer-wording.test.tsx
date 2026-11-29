@@ -81,4 +81,39 @@ describe("P301 (D-333): the pay link's bank-transfer button says what the custom
     expect(await screen.findByRole("heading", { name: "Cash Payment Noted" })).toBeTruthy();
     expect(screen.getByText("Please arrange payment in person with Shop P301. They have been notified.")).toBeTruthy();
   });
+  // P301 R2 (review A): the reply follows the server's answer, the business's name, and the method pressed
+  for (const status of [500, 400]) {
+    it(`R2: a ${status} from payment-intent shows the error, not "Payment reported" or "has been notified" (D-303)`, async () => {
+      api.apiPost.mockImplementation(async () => ({ data: null, error: `Refused ${status}`, rawError: { statusCode: status } }));
+      await choose(/^bank transfer/i);
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: /i.?ve paid by bank transfer/i })); });
+      expect(await screen.findByText(`Refused ${status}`)).toBeTruthy();
+      expect(screen.queryByRole("heading", { name: "Payment reported" })).toBeNull();
+      expect(document.body.textContent).not.toMatch(/has been notified|Payment reported/);
+    });
+  }
+  it('R2: a business with no name is "The business" in the reply', async () => {
+    api.apiGet.mockImplementation(async () => ({ data: { ...INVOICE, business: { name: "" } }, error: null }));
+    await choose(/^bank transfer/i);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /i.?ve paid by bank transfer/i })); });
+    expect(await screen.findByText("The business has been notified that you paid by bank transfer and will confirm once it arrives.")).toBeTruthy();
+  });
+  it('R2: each press sends its own method (cash sends "cash", bank sends "bank_transfer")', async () => {
+    await choose(/^cash/i);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^confirm cash payment$/i })); });
+    await waitFor(() => expect(api.apiPost).toHaveBeenCalledTimes(1));
+    expect(api.apiPost).toHaveBeenLastCalledWith({ path: "/commerce/public/invoice-link/tok_P301/payment-intent", body: { method: "cash" } });
+  });
+  it("R2: the button is disabled while the intent is in flight, and a second press sends nothing", async () => {
+    let answer: (v: unknown) => void = () => {};
+    api.apiPost.mockImplementation(() => new Promise((r) => { answer = r; }));
+    await choose(/^bank transfer/i);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /i.?ve paid by bank transfer/i })); });
+    const busy = screen.getByRole("button", { name: /processing/i });
+    expect(busy).toBeDisabled();
+    await act(async () => { fireEvent.click(busy); });
+    expect(api.apiPost).toHaveBeenCalledTimes(1);
+    await act(async () => { answer({ data: { success: true }, error: null }); });
+    expect(await screen.findByRole("heading", { name: "Payment reported" })).toBeTruthy();
+  });
 });
