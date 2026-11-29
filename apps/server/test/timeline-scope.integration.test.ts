@@ -2667,12 +2667,12 @@ describe('W7-BRIEFINGS-REST (D-63, D-73): the advisor, weekly and revenue-intell
   it("TS-20e (W7-BRIEFINGS-REST review SEC-W7BR-3, D-63, D-57): GET commerce/businesses/:businessId/financial-pulse, financial-alerts and cash-flow-forecast, the weekly briefing's figures and more, refuse a member without revenue read (403: no figure, no contact name), as POST weekly-briefing does; a revenue reader and the OWNER get them", async () => {
     try {
       await db.invoice.create({
-        data: { id: `${P}inv_pulse`, invoiceNumber: 'v84a-INV-PULSE', status: 'OVERDUE', subtotal: 900, total: 900, currency: 'TTD', dueDate: new Date(Date.now() - 20 * 86_400_000), businessId: ID.bizA, contactId: ID.cPriv },
+        data: { id: `${P}inv_pulse`, invoiceNumber: 'v84a-INV-PULSE', status: 'OVERDUE', subtotal: 91827, total: 91827, currency: 'TTD', dueDate: new Date(Date.now() - 20 * 86_400_000), businessId: ID.bizA, contactId: ID.cPriv },
       });
       for (const path of ['financial-pulse', 'financial-alerts', 'cash-flow-forecast']) {
         const refused = await rest('get', `/commerce/businesses/${ID.bizA}/${path}`, ID.staffRevNone);
         expect(refused.status, `staffRevNone ${path}: ${JSON.stringify(refused.body).slice(0, 200)}`).toBe(403);
-        expect(JSON.stringify(refused.body), `staffRevNone ${path}`).not.toMatch(/Priv|900|Receivables|cashPosition|currentBalance/);
+        expect(JSON.stringify(refused.body), `staffRevNone ${path}`).not.toMatch(/Priv|91827|Receivables|cashPosition|currentBalance/);
         for (const user of [ID.owner, ID.staffCrmNone]) {
           const res = await rest('get', `/commerce/businesses/${ID.bizA}/${path}`, user);
           expect(res.status, `${user} ${path}: ${JSON.stringify(res.body).slice(0, 200)}`).toBe(200);
