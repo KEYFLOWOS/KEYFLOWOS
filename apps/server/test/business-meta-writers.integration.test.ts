@@ -623,8 +623,11 @@ describe('FOLLOW3-D12 the public storefront event under a flood (review D12-ST-1
     const PgPool = createRequire(fromDb.resolve('pg'))('pg-pool');
     const original = PgPool.prototype.connect;
     let seen: any;
+    const recordPool = (pool: unknown) => {
+      seen ??= pool;
+    };
     PgPool.prototype.connect = function (this: unknown, ...args: unknown[]) {
-      seen ??= this;
+      recordPool(this);
       return original.apply(this, args);
     };
     try {

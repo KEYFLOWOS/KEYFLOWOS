@@ -9,6 +9,7 @@
     "build": "tsc --project tsconfig.json",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --ext .ts",
+    "lint:tests": "eslint -c eslint.test.config.mjs \"src/**/*.spec.ts\" \"src/**/*.test.ts\" \"test/**/*.ts\"",
     "test": "vitest run",
     "test:unit": "vitest run -c vitest.unit.config.ts",
     "test:smoke": "vitest run -c vitest.smoke.config.ts",
