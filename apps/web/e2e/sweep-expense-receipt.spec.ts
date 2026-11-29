@@ -140,7 +140,7 @@ for (const vp of VIEWPORTS) {
         await page.waitForURL(new RegExp(`/app/expenses/${stored}$`), { timeout: 30_000 });
         await expect(page.getByText(/receipt stored — viewing isn't available yet/i).first(), "the detail page says the receipt is stored").toBeVisible();
         const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-        expect(hrefs, "nothing links the stored path, which no route serves yet (P222)").not.toContain(`${API_URL}${storage.objectPath}`);
+        expect(hrefs, "nothing links the raw /objects/ path while the detail UI shows RECEIPT_STORED_NOTE").not.toContain(`${API_URL}${storage.objectPath}`);
         const reread = await request.get(`${API_URL}/expenses/businesses/${owner.businessId}/expenses/${stored}`, { headers: { Authorization: `Bearer ${owner.token}` } });
         expect(reread.status()).toBe(200);
         expect(((await reread.json()) as { receiptUrl?: string }).receiptUrl, "the API re-read holds the path").toBe(`${API_URL}${storage.objectPath}`);

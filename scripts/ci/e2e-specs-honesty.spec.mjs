@@ -27,16 +27,40 @@ function readRepoFile(relPath) {
   return fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8');
 }
 
+const REGEX_PRECEDING_KEYWORDS = new Set([
+  'return',
+  'case',
+  'throw',
+  'in',
+  'of',
+  'typeof',
+  'void',
+  'delete',
+  'new',
+  'yield',
+  'await',
+  'else',
+  'do',
+]);
+
 /**
- * Strip `//` and `/* ... *\/` comments from JS/TS source while preserving
- * string and regex-safe literals so commented-out guards cannot satisfy checks.
+ * Strip `//` and `/* ... *\/` comments from JS/TS source while respecting
+ * string literals, template literals, and regex literals (including `[...]`
+ * character classes and `\\` escapes) so regexes like `/['’]/`, `/[/*]/`, or
+ * `/^https:\/\/\//` cannot desync comment stripping.
  */
 export function stripTsComments(src) {
   let out = '';
   let i = 0;
+  let lastTokenKind = 'punct'; // 'punct' | 'expr-end' | 'keyword'
+
+  const isIdentStart = (c) => /[A-Za-z_$]/.test(c);
+  const isIdentPart = (c) => /[A-Za-z0-9_$]/.test(c);
+
   while (i < src.length) {
     const ch = src[i];
     const next = src[i + 1];
+
     if (ch === '"' || ch === "'" || ch === '`') {
       const quote = ch;
       out += ch;
@@ -52,23 +76,129 @@ export function stripTsComments(src) {
           break;
         }
       }
+      lastTokenKind = 'expr-end';
       continue;
     }
+
     if (ch === '/' && next === '/') {
       i += 2;
       while (i < src.length && src[i] !== '\n') i += 1;
       continue;
     }
+
     if (ch === '/' && next === '*') {
       i += 2;
       while (i < src.length && !(src[i] === '*' && src[i + 1] === '/')) i += 1;
       i += 2;
       continue;
     }
+
+    // Regex literal when `/` appears in expression-start position.
+    if (ch === '/' && lastTokenKind !== 'expr-end') {
+      out += ch;
+      i += 1;
+      let inClass = false;
+      while (i < src.length) {
+        const c = src[i];
+        out += c;
+        i += 1;
+        if (c === '\\' && i < src.length) {
+          out += src[i];
+          i += 1;
+        } else if (c === '[') {
+          inClass = true;
+        } else if (c === ']') {
+          inClass = false;
+        } else if (c === '/' && !inClass) {
+          while (i < src.length && /[a-z]/i.test(src[i])) {
+            out += src[i];
+            i += 1;
+          }
+          break;
+        } else if (c === '\n') {
+          break;
+        }
+      }
+      lastTokenKind = 'expr-end';
+      continue;
+    }
+
+    if (isIdentStart(ch)) {
+      let word = ch;
+      i += 1;
+      while (i < src.length && isIdentPart(src[i])) {
+        word += src[i];
+        i += 1;
+      }
+      out += word;
+      lastTokenKind = REGEX_PRECEDING_KEYWORDS.has(word) ? 'keyword' : 'expr-end';
+      continue;
+    }
+
+    if (/[0-9]/.test(ch)) {
+      let num = ch;
+      i += 1;
+      while (i < src.length && /[0-9a-zA-Z._]/.test(src[i])) {
+        num += src[i];
+        i += 1;
+      }
+      out += num;
+      lastTokenKind = 'expr-end';
+      continue;
+    }
+
     out += ch;
     i += 1;
+    if (!/\s/.test(ch)) {
+      lastTokenKind = ch === ')' || ch === ']' ? 'expr-end' : 'punct';
+    }
   }
   return out;
+}
+
+/**
+ * Strip YAML comment lines and unquoted inline `#` comments (respecting `\\`
+ * escapes inside double-quoted strings).
+ */
+function stripYamlComments(block) {
+  return block
+    .split(/\r?\n/)
+    .map((line) => {
+      let inSingle = false;
+      let inDouble = false;
+      for (let i = 0; i < line.length; i += 1) {
+        const ch = line[i];
+        if (inDouble && ch === '\\') {
+          i += 1;
+          continue;
+        }
+        if (ch === "'" && !inDouble) {
+          inSingle = !inSingle;
+        } else if (ch === '"' && !inSingle) {
+          inDouble = !inDouble;
+        } else if (ch === '#' && !inSingle && !inDouble && (i === 0 || /\s/.test(line[i - 1]))) {
+          return line.slice(0, i);
+        }
+      }
+      return line;
+    })
+    .filter((line) => line.trim().length > 0)
+    .join('\n');
+}
+
+function extractJobBlock(yml, jobId) {
+  const lines = yml.split(/\r?\n/);
+  const startRe = new RegExp(`^  ${jobId}:\\s*$`);
+  const start = lines.findIndex((l) => startRe.test(l));
+  assert.notEqual(start, -1, `ci-cd.yml must define job '${jobId}'`);
+  let end = lines.length;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    if (/^  [a-zA-Z0-9_-]+:\s*$/.test(lines[i])) {
+      end = i;
+      break;
+    }
+  }
+  return lines.slice(start, end).join('\n');
 }
 
 export function validateMockedSpecHasLiveSkip(rawSrc, label) {
@@ -80,23 +210,56 @@ export function validateMockedSpecHasLiveSkip(rawSrc, label) {
   );
 }
 
+/**
+ * Scan every `expect(...)` / `expect.soft(...)` / `expect.poll(...)` call
+ * statement up to its statement terminator `;` (tracking nested `()`, `[]`,
+ * `{}` and string/regex literals) and reject any `.catch(` chained onto it.
+ */
 export function validateNoSwallowedExpectCatch(rawSrc, label) {
   const src = stripTsComments(rawSrc);
-  // Reject any `.catch(` on the same statement as `expect(...)` (single or multi-line).
-  for (const line of src.split(/\r?\n/)) {
-    if (/\bexpect\s*(?:\.\s*(?:soft|poll))?\s*\(/.test(line)) {
-      assert.doesNotMatch(
-        line,
-        /\.catch\s*\(/,
-        `${label} must not attach .catch(...) to an expect(...) assertion: ${line.trim()}`,
-      );
+  const expectRe = /\bexpect\s*(?:\.\s*(?:soft|poll))?\s*\(/g;
+  for (const match of src.matchAll(expectRe)) {
+    let i = match.index + match[0].length - 1;
+    let paren = 0;
+    let bracket = 0;
+    let brace = 0;
+    let stmt = '';
+    for (; i < src.length; i += 1) {
+      const ch = src[i];
+      if (ch === '"' || ch === "'" || ch === '`') {
+        const quote = ch;
+        stmt += ch;
+        i += 1;
+        while (i < src.length) {
+          const c = src[i];
+          stmt += c;
+          if (c === '\\' && i + 1 < src.length) {
+            i += 1;
+            stmt += src[i];
+          } else if (c === quote) {
+            break;
+          }
+          i += 1;
+        }
+        continue;
+      }
+      if (ch === '(') paren += 1;
+      else if (ch === ')') paren = Math.max(0, paren - 1);
+      else if (ch === '[') bracket += 1;
+      else if (ch === ']') bracket = Math.max(0, bracket - 1);
+      else if (ch === '{') brace += 1;
+      else if (ch === '}') brace = Math.max(0, brace - 1);
+      else if (ch === ';' && paren === 0 && bracket === 0 && brace === 0) {
+        break;
+      }
+      stmt += ch;
     }
+    assert.doesNotMatch(
+      stmt,
+      /\.\s*catch\s*\(/,
+      `${label} must not attach .catch(...) to an expect(...) assertion: ${stmt.replace(/\s+/g, ' ').slice(0, 140)}`,
+    );
   }
-  assert.doesNotMatch(
-    src,
-    /\bexpect\s*(?:\.\s*(?:soft|poll))?\s*\([\s\S]{0,240}?\)\s*\.\s*(?:not\s*\.\s*)?(?:toHaveCount|toBeVisible|toBeHidden|toBe|toEqual|toContain|toMatch|toBeTruthy|toBeFalsy|toBeGreaterThan|toHaveText|toContainText|toHaveValue|toHaveURL|toBeEnabled|toBeDisabled)\s*\([^;]{0,160}?\)\s*\.\s*catch\s*\(/,
-    `${label} must not swallow an expect(...) matcher failure with .catch(...)`,
-  );
 }
 
 export function validateCatalogPhotoStepNoSilentSkip(rawSrc) {
@@ -122,13 +285,13 @@ export function validatePlaywrightRetriesZero(rawSrc) {
   const src = stripTsComments(rawSrc);
   assert.match(
     src,
-    /\bretries\s*:\s*0\s*,/,
+    /\bretries\s*:\s*0\b/,
     'apps/web/playwright.config.ts must set retries: 0 (no silent CI retries on mocked specs)',
   );
   assert.doesNotMatch(
     src,
-    /\bretries\s*:\s*[^,\n]*\?\s*[1-9]\d*/,
-    'apps/web/playwright.config.ts must not enable non-zero retries in CI',
+    /\bretries\s*:\s*(?!0\b)\S/,
+    'apps/web/playwright.config.ts must not set any non-zero or conditional retries value',
   );
 }
 
@@ -152,12 +315,11 @@ export function validateCiE2eCommentAndRegistration(yml) {
     /nothing is skipped silently/i,
     'ci-cd.yml must not falsely claim "nothing is skipped silently" above a 3-file e2e-mocked list',
   );
-  const lines = yml.split(/\r?\n/);
-  const active = lines.filter((l) => !/^\s*#/.test(l)).join('\n');
+  const typecheckJob = stripYamlComments(extractJobBlock(yml, 'lint-and-typecheck'));
   assert.match(
-    active,
-    /scripts\/ci\/e2e-specs-honesty\.spec\.mjs/,
-    'ci-cd.yml must run scripts/ci/e2e-specs-honesty.spec.mjs in Check every script spec runs in CI',
+    typecheckJob,
+    /^\s*(?:-\s+)?run\s*:\s*node\s+--test\b[^\n]*scripts\/ci\/e2e-specs-honesty\.spec\.mjs\b/m,
+    'ci-cd.yml must run scripts/ci/e2e-specs-honesty.spec.mjs via active node --test in lint-and-typecheck',
   );
 }
 
@@ -199,38 +361,86 @@ describe('P298 (FG-E2E-SPECS): Playwright E2E spec honesty & config invariants',
     validateCiE2eCommentAndRegistration(readRepoFile('.github/workflows/ci-cd.yml'));
   });
 
-  it('P298-7: negative controls reject bypass mutants for every P298 invariant', () => {
+  it('P298-7: negative controls reject bypass mutants (including regex literals, unlisted matchers, project retries, inline YAML comments)', () => {
+    // Live-skip mutants including unpaired quote inside regex literal before commented skip
     assert.throws(
       () => validateMockedSpecHasLiveSkip('// test.skip(process.env.E2E_LIVE === "1", "mock");\nconst API = "http://api.test.local";', 'mutant'),
       /must declare test\.skip/,
     );
     assert.throws(
+      () => validateMockedSpecHasLiveSkip('const re = /\'/;\n// test.skip(process.env.E2E_LIVE === "1", "fake");', 'mutant'),
+      /must declare test\.skip/,
+    );
+
+    // Swallowed expect().catch() mutants: single-line, multi-line unlisted matcher, regex with /* or //
+    assert.throws(
       () => validateNoSwallowedExpectCatch('await expect(detail, "closes").toHaveCount(0, { timeout: 5_000 }).catch(() => {});', 'mutant'),
       /must not attach \.catch/,
     );
     assert.throws(
-      () => validateNoSwallowedExpectCatch('await expect(detail)\n  .toBeVisible({ timeout: 5_000 })\n  .catch(() => {});', 'mutant'),
-      /must not swallow an expect/,
+      () => validateNoSwallowedExpectCatch('await expect(x)\n  .toBeGreaterThanOrEqual(400)\n  .catch(() => {});', 'mutant'),
+      /must not attach \.catch/,
     );
+    assert.throws(
+      () => validateNoSwallowedExpectCatch('const r = /[/*]/;\nawait expect(x).toBeVisible().catch(() => {});', 'mutant'),
+      /must not attach \.catch/,
+    );
+    assert.throws(
+      () => validateNoSwallowedExpectCatch('await expect(url).toMatch(/^https:\\/\\/\\//).catch(() => {});', 'mutant'),
+      /must not attach \.catch/,
+    );
+
+    // b-catalog silent return mutant
     assert.throws(
       () => validateCatalogPhotoStepNoSilentSkip('if ((await upload.count()) === 0) {\n  await page.keyboard.press("Escape");\n  return;\n}'),
       /must not silently return early/,
     );
+
+    // playwright retries mutants: ternary CI, falsy branch non-zero, project-level integer
     assert.throws(
       () => validatePlaywrightRetriesZero('export default defineConfig({ retries: process.env.CI && !LIVE ? 1 : 0, });'),
       /must set retries: 0/,
     );
     assert.throws(
+      () => validatePlaywrightRetriesZero('export default defineConfig({ retries: 0, projects: [{ retries: LIVE ? 0 : 1 }] });'),
+      /must not set any non-zero or conditional retries/,
+    );
+    assert.throws(
+      () => validatePlaywrightRetriesZero('export default defineConfig({ retries: 0, projects: [{ retries: 2 }] });'),
+      /must not set any non-zero or conditional retries/,
+    );
+
+    // Permanent test.fixme mutant
+    assert.throws(
       () => validateNoPermanentFixme('test("pending", async () => { test.fixme(true, "later"); });', 'mutant'),
       /must not contain permanent test\.fixme/,
     );
+
+    // ci-cd.yml mutants: stale comment, false claim, inline YAML comment hiding registration
+    const validYml = `
+jobs:
+  lint-and-typecheck:
+    steps:
+      - run: node --test scripts/ci/e2e-specs-honesty.spec.mjs
+`;
+    validateCiE2eCommentAndRegistration(validYml);
     assert.throws(
-      () => validateCiE2eCommentAndRegistration('# every /app/* spec seeds kf_token=test-token-e2e\nnode --test scripts/ci/e2e-specs-honesty.spec.mjs'),
+      () => validateCiE2eCommentAndRegistration('# every /app/* spec seeds kf_token=test-token-e2e\n' + validYml),
       /kf_token=test-token-e2e/,
     );
     assert.throws(
-      () => validateCiE2eCommentAndRegistration('# nothing is skipped silently\nnode --test scripts/ci/e2e-specs-honesty.spec.mjs'),
+      () => validateCiE2eCommentAndRegistration('# nothing is skipped silently\n' + validYml),
       /nothing is skipped silently/,
+    );
+    assert.throws(
+      () =>
+        validateCiE2eCommentAndRegistration(`
+jobs:
+  lint-and-typecheck:
+    steps:
+      - run: node --test scripts/ci/ci-verdict.spec.mjs # scripts/ci/e2e-specs-honesty.spec.mjs
+`),
+      /must run scripts\/ci\/e2e-specs-honesty\.spec\.mjs/,
     );
   });
 });

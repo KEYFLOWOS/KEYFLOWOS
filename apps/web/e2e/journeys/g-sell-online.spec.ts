@@ -586,10 +586,10 @@ test.describe("journey G: sell online", () => {
         .then(async () => {
           const deadline = Date.now() + 3_000;
           while (Date.now() < deadline) {
-            if (await place.isEnabled()) return true;
+            if (await place.isEnabled({ timeout: 500 })) return true;
             await shop.waitForTimeout(100);
           }
-          return place.isEnabled();
+          return place.isEnabled({ timeout: 500 });
         })
         .catch(() => false);
       let answered = "not sent: Place Order is not pressable";

@@ -15,20 +15,40 @@ describe("P298 (FG-E2E-SPECS): amountAfter ignores parenthesized/inline duration
     expect(amountAfter("Revenue 30d TTD 400.00", /revenue/i)).toBe(400);
   });
 
+  it("handles full-word, hyphenated, spaced, and uppercase duration qualifiers even with case-sensitive labels", () => {
+    expect(amountAfter("Revenue (12 months) TTD 400.00", /revenue/i)).toBe(400);
+    expect(amountAfter("Revenue (4 weeks) TTD 400.00", /revenue/i)).toBe(400);
+    expect(amountAfter("Revenue (1 year) TTD 400.00", /revenue/i)).toBe(400);
+    expect(amountAfter("Revenue (24 hours) TTD 400.00", /revenue/i)).toBe(400);
+    expect(amountAfter("Revenue (30-day) TTD 400.00", /revenue/i)).toBe(400);
+    expect(amountAfter("Revenue (30 d) TTD 400.00", /revenue/i)).toBe(400);
+    expect(amountAfter("Revenue (30D) TTD 400.00", /Revenue/)).toBe(400);
+    expect(amountAfter("Revenue (Last 30 Days) TTD 400.00", /Revenue/)).toBe(400);
+  });
+
   it("returns null when only a duration window follows the label and no currency amount exists", () => {
     expect(amountAfter("Revenue (30d): no payments yet", /revenue/i)).toBeNull();
     expect(amountAfter("Revenue (30d)", /revenue/i)).toBeNull();
+    expect(amountAfter("Revenue (30-day): no payments yet", /revenue/i)).toBeNull();
     expect(amountAfter("Sales (7 days) —", /sales/i)).toBeNull();
     expect(amountAfter("Revenue 30d", /revenue/i)).toBeNull();
   });
 
-  it("preserves existing totals, rates, signs, and plain-number layouts", () => {
+  it("preserves existing totals, rates, signs, capturing labels, currency+word layouts, and linear-time ReDoS safety", () => {
     expect(amountAfter("Revenue TTD 400.00", /revenue/i)).toBe(400);
     expect(amountAfter("Tax (12.5%) TTD 130.00", /\btax\b/i)).toBe(130);
     expect(amountAfter("Discount (10%) -TTD 104.00", /discount/i)).toBe(-104);
     expect(amountAfter("Tax TTD 130.00 (12.5%)", /\btax\b/i)).toBe(130);
     expect(amountAfter("Outstanding: 1,250.5 this month", /outstanding/i)).toBe(1250.5);
     expect(amountAfter("VAT 12.5% TTD 130.00", /\bvat\b/i)).toBe(130);
+    expect(amountAfter("Subtotal TTD 1,040.00", /(Subtotal)/i)).toBe(1040);
+    expect(amountAfter("Total: $50 min", /total/i)).toBe(50);
+    expect(amountAfter("Owed: $100 day", /owed/i)).toBe(100);
+
+    // ReDoS regression guard: repeated empty/whitespace parenthesized groups must finish in linear time.
+    const t0 = performance.now();
+    expect(amountAfter("Revenue" + " (   )".repeat(25) + " no amount", /revenue/i)).toBeNull();
+    expect(performance.now() - t0).toBeLessThan(100);
   });
 });
 

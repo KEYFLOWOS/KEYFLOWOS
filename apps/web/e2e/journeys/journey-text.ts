@@ -21,17 +21,31 @@
  */
 export function amountAfter(text: string, label: RegExp): number | null {
   const flags = label.flags.includes("i") ? "i" : "";
-  const durationValue = String.raw`(?:last\s+)?[0-9]+(?:[dhwmy]\b|\s*(?:hrs?|mins?|days?|wks?|mos?|yrs?)\b)`;
-  const durationTrail = String.raw`(?:[dhwmy]\b|\s*(?:hrs?|mins?|days?|wks?|mos?|yrs?)\b)`;
-  const qualifierAfterLabel = String.raw`(?:\s*\(\s*(?:[^()0-9]{1,40}|-?[0-9][0-9.,]*\s*%|${durationValue})\s*\)|\s*-?[0-9][0-9.,]*\s*%|\s*${durationValue})*`;
+  const durWord = String.raw`(?:[Hh](?:[Rr][Ss]?|[Oo][Uu][Rr][Ss]?)|[Mm](?:[Ii][Nn][Ss]?|[Ii][Nn][Uu][Tt][Ee][Ss]?|[Oo][Ss]?|[Oo][Nn][Tt][Hh][Ss]?)|[Dd][Aa][Yy][Ss]?|[Ww](?:[Kk][Ss]?|[Ee][Ee][Kk][Ss]?)|[Yy](?:[Rr][Ss]?|[Ee][Aa][Rr][Ss]?))`;
+  const durShort = String.raw`[DdHhWwMmYy]`;
+  const lastPrefix = String.raw`(?:[Ll][Aa][Ss][Tt]\s+)?`;
+  const durationInParens = String.raw`${lastPrefix}[0-9]+(?:(?:\s*-\s*|\s+)${durWord}|(?:\s*)${durShort})\b`;
+  const durationBare = String.raw`${lastPrefix}[0-9]+(?:(?:\s*-\s*|\s*)${durWord}|${durShort})\b`;
+  const durationTrail = String.raw`(?:${durShort}\b|(?:\s*-\s*|\s*)${durWord}\b)`;
+  // Keep each parenthesized branch disjoint on whitespace to prevent catastrophic backtracking (ReDoS).
+  const parenText = String.raw`[^\s()0-9][^()0-9]{0,39}`;
+  const parenRate = String.raw`\s*-?[0-9][0-9.,]*\s*%\s*`;
+  const parenDuration = String.raw`\s*${durationInParens}\s*`;
+  const qualifierAfterLabel = String.raw`(?:\s*\((?:${parenText}|${parenRate}|${parenDuration})\)|\s*-?[0-9][0-9.,]*\s*%|\s*${durationBare}){0,3}`;
+  const num = String.raw`[0-9][0-9,]*(?:\.[0-9]{1,2})?`;
+  const withCurrency = String.raw`(?<cs1>-)?\s*(?:[A-Za-z]{3}\s+|[$€£]\s*)(?<cs2>-)?\s*(?<camount>${num})(?![0-9]|[.,][0-9]|\s*%)`;
+  const bareAmount = String.raw`(?<bs1>-)?\s*(?<bamount>${num})(?![0-9]|[.,][0-9]|\s*%|${durationTrail})`;
   const re = new RegExp(
-    `(?:${label.source})${qualifierAfterLabel}[^0-9-]{0,40}?(-)?\\s*(?:[A-Za-z]{3}\\s*|[$€£]\\s*)?(-)?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\\s*%|${durationTrail})`,
+    `(?:${label.source})${qualifierAfterLabel}[^0-9-]{0,40}?(?:${withCurrency}|${bareAmount})`,
     flags,
   );
   const m = text.match(re);
-  if (!m) return null;
-  const value = Number(m[3].replace(/,/g, ""));
-  return m[1] || m[2] ? -value : value;
+  if (!m?.groups) return null;
+  const raw = m.groups.camount ?? m.groups.bamount;
+  if (!raw) return null;
+  const value = Number(raw.replace(/,/g, ""));
+  const negative = Boolean(m.groups.cs1 || m.groups.cs2 || m.groups.bs1);
+  return negative ? -value : value;
 }
 
 /** A visible text naming KEY outside the manual onboarding form, as A3's browser side collects it. */
