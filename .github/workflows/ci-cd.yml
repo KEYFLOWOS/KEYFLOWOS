@@ -67,7 +67,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/e2e-specs-honesty.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/web-types-gaps.spec.mjs scripts/ci/e2e-specs-honesty.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -109,13 +109,16 @@ jobs:
       # green while generating nothing and the type check failed anyway. Same
       # env pattern as the Build Web job below.
       #
-      # The `test -f` guard exists because of that silent-success behaviour: if
-      # typegen ever fails to emit again, fail here rather than three steps later.
+      # The `test -f` / `.next/types` guards exist because of that silent-success
+      # behaviour: if typegen ever fails to emit either next-env.d.ts or
+      # .next/types/**/*.ts, fail here rather than letting tsc skip route types.
       - name: Generate Next types
         run: |
           pnpm --filter web exec next typegen
           test -f apps/web/next-env.d.ts \
             || { echo "::error::next typegen did not emit next-env.d.ts"; exit 1; }
+          test -d apps/web/.next/types && test -n "$(find apps/web/.next/types -name '*.ts' -print -quit)" \
+            || { echo "::error::next typegen did not emit apps/web/.next/types/*.ts"; exit 1; }
         env:
           NEXT_PUBLIC_API_BASE_URL: ${{ secrets.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001' }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'http://localhost:5000' }}

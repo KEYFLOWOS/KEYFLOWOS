@@ -252,13 +252,6 @@ async function addToStore(page: Page, names: string[]): Promise<void> {
   }
 }
 
-/** Presses a primary button, failing with what covers it when something does. */
-async function press(button: Locator, what: string): Promise<void> {
-  await expect(button, what).toBeVisible();
-  expect(await coveredButtonFindings([{ what, locator: button }]), `${what} can be pressed`).toEqual([]);
-  await button.click();
-}
-
 /**
  * The text of each catalog card on the store page that names `name` exactly:
  * one entry per card (the name's element, widened to the nearest ancestor that
