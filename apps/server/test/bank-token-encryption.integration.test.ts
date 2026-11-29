@@ -757,7 +757,8 @@ describe('BankConnection.accessToken is encrypted at rest (RR-BANK-TOKEN-ENCRYPT
     expect(dry.code, `${dry.out}\n${dry.err}`).toBe(0);
     expect(dry.out).toMatch(/key source\s+JWT_SECRET/);
     expect(dry.out).not.toContain(wrong);
-    for (const env of [{ JWT_SECRET: wrong }, { CONNECTOR_CREDENTIALS_KEY: wrong }]) {
+    const envCases: Array<Record<string, string>> = [{ JWT_SECRET: wrong }, { CONNECTOR_CREDENTIALS_KEY: wrong }];
+    for (const env of envCases) {
       const run = await runScript(['--apply', scope], true, env);
       const all = `${run.out}\n${run.err}`;
       expect(run.code, all).toBe(2);

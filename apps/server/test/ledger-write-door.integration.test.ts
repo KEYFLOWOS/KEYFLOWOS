@@ -1747,10 +1747,11 @@ describe('review LC-1: a close shuts only its own month, so a settlement dated n
       // refused. (In a transaction that outlives the slow close, so its refusal is the period's, not a timeout.)
       let inMonthSettled = false;
       const inMonthInput = await probe(ID.bizSlow, `${P}slow_in_month`, new Date(Date.UTC(last.year, last.month - 1, 20, 12)));
-      inMonth = db
+      const inMonthPromise = db
         .$transaction((tx: any) => posting.post(inMonthInput, tx), { maxWait: 10_000, timeout: 60_000 })
         .finally(() => { inMonthSettled = true; });
-      inMonth.catch(() => undefined);
+      inMonth = inMonthPromise;
+      inMonthPromise.catch(() => undefined);
 
       const event = {
         id: `${P}evt_slow`,
@@ -1794,7 +1795,8 @@ describe('review LC-1: a close shuts only its own month, so a settlement dated n
     expect((await monthRows(m, null)).total).toBe(ROWS);
     const period = await periods.create(ID.bizSlow, m);
     const closed = await periods.close(ID.bizSlow, period.id, { closedById: ID.owner });
-    const stamp: string = closed.lockedTransactionStamp;
+    expect(closed.lockedTransactionStamp).toBeTruthy();
+    const stamp: string = closed.lockedTransactionStamp!;
     // At f366085e: 1000 (close read the month's rows through a findMany capped at 1000).
     expect(await monthRows(m, stamp)).toEqual({ stamped: ROWS, seeded: Math.ceil(ROWS / 3), total: ROWS });
     const [{ n: stampedAnywhere }] = await db.$queryRawUnsafe(
