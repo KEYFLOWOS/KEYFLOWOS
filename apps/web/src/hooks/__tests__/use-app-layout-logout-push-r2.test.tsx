@@ -21,6 +21,9 @@
  *   PB-11  pin (review B MINOR 4): the browser's unsubscribe rejects: the same
  *   PB-12  pin (review B MINOR 5, a floor on the bound): a server answer at 2.5 s still removes the browser's
  *          subscription
+ *   PB-14  pin (FIX): A's 401 inside the bound is a plain failure: no refresh, no retry, no kf:unauthorized
+ *   PB-15  pin (FIX): the session is the Authorization the requests carry: an admin token stored while the device is
+ *          read is another session, and no unsubscribe is sent
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, cleanup, act } from "@testing-library/react";
@@ -223,6 +226,37 @@ describe("P241 R2: pins (review B MINOR 4 and 5)", () => {
     expect(window.localStorage.getItem("kf_token")).toBeNull();
     expect(window.localStorage.getItem("kf_refresh_token")).toBeNull();
     expect(nav.router.push).toHaveBeenCalledWith("/auth/login");
+  });
+
+  it("PB-14 pin: A's 401 inside the bound is a plain failure: no refresh, no retry, no kf:unauthorized, nothing unsubscribed", async () => {
+    const sub = device();
+    const sent = server({
+      unsubscribe: [{ afterMs: 1_000, status: 401, body: { message: "Unauthorized" } }],
+      refresh: [{ afterMs: 0, status: 200, body: { accessToken: "token-A2", refreshToken: "refresh-A2" } }],
+    });
+    await signOutAndRun(10_000);
+
+    expect(unauthorized, "kf:unauthorized fired").toEqual([]);
+    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")), "a refresh was asked").toEqual([]);
+    expect(sent.filter((s) => s.path.endsWith("/push/unsubscribe")).length, "one unsubscribe, no retry").toBe(1);
+    expect(sub.unsubscribe, "the browser's subscription is left alone (whose it is is not known)").not.toHaveBeenCalled();
+    expect(window.localStorage.getItem("kf_token")).toBeNull();
+    expect(nav.router.push).toHaveBeenCalledWith("/auth/login");
+  });
+
+  it("PB-15 pin: an admin token that appears while the device is read is another session: no unsubscribe is sent", async () => {
+    const sub = device();
+    // The registration read answers late; meanwhile an admin token is stored (getAuthHeaders prefers it).
+    Object.defineProperty(window.navigator, "serviceWorker", {
+      configurable: true,
+      value: { getRegistration: () => new Promise((r) => setTimeout(() => r({ pushManager: { getSubscription: async () => sub } }), 500)) },
+    });
+    setTimeout(() => window.localStorage.setItem("kf_admin_token", "admin-token-X"), 200);
+    const sent = server({ unsubscribe: [{ afterMs: 0, status: 200, body: { count: 1 } }] });
+    await signOutAndRun(5_000);
+
+    expect(sent.filter((s) => s.path.endsWith("/push/unsubscribe")), "an unsubscribe was sent").toEqual([]);
+    expect(sub.unsubscribe).not.toHaveBeenCalled();
   });
 
   it("PB-12 pin: a server answer at 2.5 s, inside the bound, still removes the browser's subscription", async () => {

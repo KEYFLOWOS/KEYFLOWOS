@@ -28,8 +28,7 @@
  *   browser sweep (e2e/sweep-push-optin.spec.ts), which fakes the ServiceWorkerContainer. Nothing in the app sets it.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { apiGet, apiPost } from '@/lib/api';
-import { getStoredToken } from '@/lib/workspace';
+import { apiGet, apiPost, apiPostOnce, authHeadersNow } from '@/lib/api';
 
 export type PushStatus =
   /** Reading this device's state. */
@@ -95,8 +94,8 @@ export const SIGN_OUT_PUSH_TIMEOUT_MS = 3_000;
  * (count 0) the subscription is another member's on a shared device, and when the request failed whose it is is not
  * known, so in both cases it is left alone. Never throws, and never holds sign-out for more than `timeoutMs`.
  *
- * Returns null, at once, when there is nothing to release (no business, or a browser without push), so a sign-out on
- * such a device goes on in the same tick, as it did before.
+ * Returns null, at once, when there is nothing to release (no business, a browser without push, or no session to send
+ * it with), so a sign-out on such a device goes on in the same tick, as it did before.
  */
 export function releaseDevicePushOnSignOut(
   businessId: string | null,
@@ -106,15 +105,25 @@ export function releaseDevicePushOnSignOut(
   // Review R1 (MINOR, cross-member): the bound stops sign-out waiting, and it also ends the release. A step that
   // answers after it (or after the session changed, another member now signed in) must not go on: the unsubscribe
   // would carry the next member's token and remove their row, and the browser's subscription may be theirs by then.
-  const sessionAtStart = getStoredToken();
+  // R2 (review B, MAJOR, security): the unsubscribe is sent once, with the Authorization read now, and aborted at the
+  // bound (apiPostOnce: no 401 -> refresh -> retry, no kf:unauthorized). Through apiPost, a 401 answered near or after
+  // the bound refreshed and retried outside these guards: it wrote this member's rotated tokens over the next member's,
+  // or spent the next member's refresh token and removed their row, or signed them out.
+  const authorization = authHeadersNow().Authorization;
+  if (!authorization) return null;
+  const aborter = new AbortController();
   let timedOut = false;
-  const stillThisSession = () => !timedOut && getStoredToken() === sessionAtStart;
+  // R2: the session is the Authorization the requests carry (an admin token, else the member's), so a change of either
+  // is another session.
+  const stillThisSession = () => !timedOut && authHeadersNow().Authorization === authorization;
   const release = async () => {
     const sub = await currentSubscription();
     if (!sub || !stillThisSession()) return;
-    const { data: removed, error } = await apiPost<{ count?: unknown }>({
+    const { data: removed, error } = await apiPostOnce<{ count?: unknown }>({
       path: `/api/businesses/${encodeURIComponent(businessId)}/push/unsubscribe`,
       body: { endpoint: sub.endpoint },
+      authorization,
+      signal: aborter.signal,
     });
     if (error || typeof removed?.count !== 'number' || removed.count < 1 || !stillThisSession()) return;
     await sub.unsubscribe();
@@ -123,6 +132,7 @@ export function releaseDevicePushOnSignOut(
   const timeout = new Promise<void>((resolve) => {
     timer = setTimeout(() => {
       timedOut = true;
+      aborter.abort();
       resolve();
     }, timeoutMs);
   });

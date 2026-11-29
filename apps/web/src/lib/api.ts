@@ -194,6 +194,46 @@ function handleErrorResponse<T>(data: unknown, statusText: string, status?: numb
  * /businesses//... or reach a list route with an empty detail id. See
  * lib/api/_defaults.ts unsendableRequest.
  */
+/** The Authorization header a request sent now would carry ({} when signed out). */
+export function authHeadersNow(): Record<string, string> {
+  return getAuthHeaders();
+}
+
+/**
+ * P241 R2 (review B, MAJOR, security): one POST, sent once with the Authorization it is given (read by the caller when
+ * its work started) and the caller's own AbortSignal. Unlike apiPost there is no 401 -> refresh -> retry, no retry on a
+ * network error or timeout, and no kf:unauthorized or plan-limit event: a 401 is a plain failure. For work that must
+ * act only on the session it began in (the sign-out push release), where a refresh or a retry after the session ended
+ * would read, spend or overwrite the next member's tokens.
+ */
+export async function apiPostOnce<T>({ path, body, authorization, signal }: {
+  path: string;
+  body: unknown;
+  authorization: string;
+  signal?: AbortSignal;
+}): Promise<ApiResponse<T>> {
+  const refused = unsendableRequest(path, body);
+  if (refused) return refused;
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: authorization },
+      body: JSON.stringify(body),
+      signal,
+    });
+    const data: unknown = await res.json().catch(() => null);
+    if (!res.ok) {
+      const message = data && typeof data === "object" && typeof (data as { message?: unknown }).message === "string"
+        ? (data as { message: string }).message
+        : res.statusText || "Request failed";
+      return { data: null, error: message, status: res.status };
+    }
+    return { data: data as T, error: null };
+  } catch (error: unknown) {
+    return { data: null, error: error instanceof Error ? error.message : "Network error" };
+  }
+}
+
 export async function apiPost<T>({ path, body, init }: FetchOptions): Promise<ApiResponse<T>> {
   const refused = unsendableRequest(path, body);
   if (refused) return refused;

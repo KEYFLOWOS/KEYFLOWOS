@@ -50,6 +50,14 @@ vi.mock("@/lib/api", () => ({
   apiGet: async () => ({ data: null, error: null }),
   apiPatch: async () => ({ data: null, error: null }),
   apiPost: (...args: unknown[]) => apiPost(...args),
+  // R2: the release's unsubscribe is sent with apiPostOnce (the token read at the start, no refresh or retry; its own
+  // behaviour is pinned against the real lib/api.ts in use-app-layout-logout-push-r2.test.tsx). Here it is the same
+  // recorded call, so these cases read as before.
+  apiPostOnce: (opts: { path: string; body: unknown }) => apiPost({ path: opts.path, body: opts.body }),
+  authHeadersNow: () => {
+    const token = window.localStorage.getItem("kf_token");
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  },
 }));
 
 import { useAppLayout } from "@/hooks/use-app-layout";
