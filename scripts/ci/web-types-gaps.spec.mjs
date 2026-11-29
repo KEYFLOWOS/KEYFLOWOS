@@ -28,8 +28,9 @@ const WEB_E2E_DIR = path.join(REPO_ROOT, 'apps/web/e2e');
 const WEB_PLAYWRIGHT_CFG = path.join(REPO_ROOT, 'apps/web/playwright.config.ts');
 const CI_WORKFLOW_PATH = path.join(REPO_ROOT, '.github/workflows/ci-cd.yml');
 
-const NEXT_TYPES_EXCLUDE_RE = /^(?:\*\*\/|\.\/)*\.next(?:\/(?:types(?:\/.*)?|\*\*|\*)?)?$/;
+const NEXT_TYPES_EXCLUDE_RE = /^(?:\*\*\/|\.\/)*\.next(?:\/(?:(?:dev\/)?types(?:\/.*)?|(?:\*\*|\*)(?:\/.*)?))?$/;
 const E2E_EXCLUDE_RE = /^(?:\*\*\/|\.\/)*(?:e2e(?:\/.*)?|playwright\.config\.ts)$/;
+const FAILURE_MASK_RE = /\|\|\s*(?:true\b|:(?=$|[\s;&|)]))|;\s*true(?=$|[\s;&|)])/;
 
 const PROTECTED_ESLINT_RULES = [
   '@typescript-eslint/no-explicit-any',
@@ -98,19 +99,61 @@ function stripJsComments(src) {
 }
 
 /**
- * Strip YAML comment lines and unquoted inline `#` comments from a YAML block.
+ * Extract the content inside balanced `[...]` starting at `openBracketIdx`,
+ * respecting quoted string literals (so globs like `"foo/[a-z]/**"` do not
+ * prematurely close the array).
  */
-function stripYamlComments(block) {
-  return block
+function extractBalancedBracketBody(src, openBracketIdx) {
+  assert.equal(src[openBracketIdx], '[', 'expected opening bracket');
+  let depth = 0;
+  for (let i = openBracketIdx; i < src.length; i += 1) {
+    const ch = src[i];
+    if (ch === '"' || ch === "'" || ch === '`') {
+      const quote = ch;
+      i += 1;
+      while (i < src.length) {
+        const c = src[i];
+        if (c === '\\') {
+          i += 2;
+          continue;
+        }
+        if (c === quote) break;
+        i += 1;
+      }
+      continue;
+    }
+    if (ch === '[') {
+      depth += 1;
+    } else if (ch === ']') {
+      depth -= 1;
+      if (depth === 0) {
+        return src.slice(openBracketIdx + 1, i);
+      }
+    }
+  }
+  assert.fail('unterminated array literal in eslint config');
+}
+
+/**
+ * Strip YAML comment lines and unquoted inline `#` comments, then unfold
+ * shell backslash line continuations (`\\\n`) so multi-line commands are
+ * checked as a single logical command line.
+ */
+function stripYamlCommentsAndUnfold(block) {
+  const stripped = block
     .split(/\r?\n/)
     .map((line) => {
       let inSingle = false;
       let inDouble = false;
       for (let i = 0; i < line.length; i += 1) {
         const ch = line[i];
+        if (inDouble && ch === '\\') {
+          i += 1;
+          continue;
+        }
         if (ch === "'" && !inDouble) {
           inSingle = !inSingle;
-        } else if (ch === '"' && !inSingle && line[i - 1] !== '\\') {
+        } else if (ch === '"' && !inSingle) {
           inDouble = !inDouble;
         } else if (ch === '#' && !inSingle && !inDouble && (i === 0 || /\s/.test(line[i - 1]))) {
           return line.slice(0, i);
@@ -120,6 +163,7 @@ function stripYamlComments(block) {
     })
     .filter((line) => line.trim().length > 0)
     .join('\n');
+  return stripped.replace(/\\[ \t]*\r?\n[ \t]*/g, ' ');
 }
 
 function extractQuotedStrings(block) {
@@ -198,14 +242,17 @@ export function validateWebEslintConfig(rawSrc) {
 
   const src = stripJsComments(rawSrc);
 
-  // Inspect ALL globalIgnores([...]) calls (not only the first).
-  const globalIgnoresMatches = [...src.matchAll(/globalIgnores\s*\(\s*\[([\s\S]*?)\]\s*\)/g)];
+  // Inspect ALL globalIgnores([...], ...) calls (including 2-arg named forms
+  // and globs containing bracket character classes like "[a-z]").
+  const globalIgnoresOpeners = [...src.matchAll(/\bglobalIgnores\s*\(\s*\[/g)];
   assert.ok(
-    globalIgnoresMatches.length >= 1,
+    globalIgnoresOpeners.length >= 1,
     'apps/web/eslint.config.mjs must define at least one globalIgnores([...]) call',
   );
-  for (const match of globalIgnoresMatches) {
-    for (const pat of extractQuotedStrings(match[1])) {
+  for (const match of globalIgnoresOpeners) {
+    const openIdx = match.index + match[0].length - 1;
+    const body = extractBalancedBracketBody(src, openIdx);
+    for (const pat of extractQuotedStrings(body)) {
       assert.equal(
         E2E_EXCLUDE_RE.test(pat.trim()),
         false,
@@ -214,9 +261,12 @@ export function validateWebEslintConfig(rawSrc) {
     }
   }
 
-  // Ensure no secondary `ignores: [...]` block silently re-ignores e2e/** or playwright.config.ts.
-  for (const m of src.matchAll(/\bignores\s*:\s*\[([\s\S]*?)\]/g)) {
-    for (const pat of extractQuotedStrings(m[1])) {
+  // Ensure no secondary `ignores: [...]` (or `"ignores": [...]`) block silently
+  // re-ignores e2e/** or playwright.config.ts.
+  for (const match of src.matchAll(/(?:\bignores|["']ignores["'])\s*:\s*\[/g)) {
+    const openIdx = match.index + match[0].length - 1;
+    const body = extractBalancedBracketBody(src, openIdx);
+    for (const pat of extractQuotedStrings(body)) {
       assert.equal(
         E2E_EXCLUDE_RE.test(pat.trim()),
         false,
@@ -240,7 +290,7 @@ export function validateWebEslintConfig(rawSrc) {
 }
 
 export function validateCiWorkflow(yml) {
-  const typecheckJob = stripYamlComments(extractJobBlock(yml, 'lint-and-typecheck'));
+  const typecheckJob = stripYamlCommentsAndUnfold(extractJobBlock(yml, 'lint-and-typecheck'));
   assert.doesNotMatch(
     typecheckJob,
     /^\s*(?:-\s+)?continue-on-error\s*:\s*true\b/m,
@@ -256,8 +306,8 @@ export function validateCiWorkflow(yml) {
   assert.ok(typegenMatch, 'Type Check job must run `next typegen` before `tsc --noEmit`');
   assert.doesNotMatch(
     typegenMatch[0],
-    /\|\|\s*(?:true|:)\b/,
-    'next typegen must not mask failure with || true',
+    FAILURE_MASK_RE,
+    'next typegen must not mask failure with || true or || :',
   );
 
   const typesGuardMatch = typecheckJob.match(/[^\n]*apps\/web\/\.next\/types[^\n]*/);
@@ -267,16 +317,16 @@ export function validateCiWorkflow(yml) {
   );
   assert.doesNotMatch(
     typesGuardMatch[0],
-    /\|\|\s*(?:true|:)\b/,
-    'apps/web/.next/types guard must not mask failure with || true',
+    FAILURE_MASK_RE,
+    'apps/web/.next/types guard must not mask failure with || true or || :',
   );
 
   const tscMatch = typecheckJob.match(/cd\s+apps\/web\s+&&\s+npx\s+tsc\s+--noEmit[^\n]*/);
   assert.ok(tscMatch, 'Type Check job must run `tsc --noEmit` in apps/web');
   assert.doesNotMatch(
     tscMatch[0],
-    /\|\|\s*(?:true|:)\b/,
-    'web tsc --noEmit must not mask failure with || true',
+    FAILURE_MASK_RE,
+    'web tsc --noEmit must not mask failure with || true or || :',
   );
 
   assert.ok(
@@ -284,7 +334,7 @@ export function validateCiWorkflow(yml) {
     'Type Check job must run next typegen -> apps/web/.next/types guard -> web tsc --noEmit in strict order',
   );
 
-  const lintJob = stripYamlComments(extractJobBlock(yml, 'lint'));
+  const lintJob = stripYamlCommentsAndUnfold(extractJobBlock(yml, 'lint'));
   assert.doesNotMatch(
     lintJob,
     /^\s*(?:-\s+)?continue-on-error\s*:\s*true\b/m,
@@ -294,8 +344,8 @@ export function validateCiWorkflow(yml) {
   assert.ok(webLintMatch, 'Lint job must run `pnpm --filter web lint --max-warnings <N>`');
   assert.doesNotMatch(
     webLintMatch[0],
-    /\|\|\s*(?:true|:)\b/,
-    'web lint must not mask failure with || true',
+    FAILURE_MASK_RE,
+    'web lint must not mask failure with || true or || :',
   );
 }
 
@@ -319,77 +369,125 @@ describe('P296 (FG-WEB-TYPES-GAPS): web .next/types and e2e are type-checked and
     validateCiWorkflow(fs.readFileSync(CI_WORKFLOW_PATH, 'utf8'));
   });
 
-  it('P296-5: negative controls reject bypass mutants (globs, comment apostrophes, multi-globalIgnores, array rule-off, YAML comments/reordering/masking)', () => {
+  it('P296-5: negative controls reject bypass mutants (globs, comment apostrophes, 2-arg globalIgnores, bracket globs, array rule-off, YAML comments/reordering/continuations/|| :)', () => {
     // tsconfig mutants
-    assert.throws(() =>
-      validateWebTsconfigNextTypes({
-        include: ['next-env.d.ts', '.next/types/**/*.ts'],
-        exclude: ['node_modules', '.next/types/**/*.ts'],
-      }),
+    assert.throws(
+      () =>
+        validateWebTsconfigNextTypes({
+          include: ['next-env.d.ts', '.next/types/**/*.ts'],
+          exclude: ['node_modules', '.next/types/**/*.ts'],
+        }),
+      /exclude must not contain "\.next\/types\/\*\*\/\*\.ts"/,
     );
-    assert.throws(() =>
-      validateWebTsconfigNextTypes({
-        include: ['next-env.d.ts', '.next/types/**/*.ts'],
-        exclude: ['node_modules', '**/.next/**'],
-      }),
+    assert.throws(
+      () =>
+        validateWebTsconfigNextTypes({
+          include: ['next-env.d.ts', '.next/types/**/*.ts'],
+          exclude: ['node_modules', '.next/**/*.ts'],
+        }),
+      /exclude must not contain "\.next\/\*\*\/\*\.ts"/,
     );
-    assert.throws(() =>
-      validateWebTsconfigE2e({
-        include: ['**/*.ts'],
-        exclude: ['node_modules', 'e2e/**/*.spec.ts'],
-      }),
+    assert.throws(
+      () =>
+        validateWebTsconfigNextTypes({
+          include: ['next-env.d.ts', '.next/types/**/*.ts'],
+          exclude: ['node_modules', '**/.next/**'],
+        }),
+      /exclude must not contain "\*\*\/\.next\/\*\*"/,
     );
-    assert.throws(() =>
-      validateWebTsconfigE2e({
-        include: ['**/*.ts'],
-        exclude: ['node_modules', '**/playwright.config.ts'],
-      }),
+    assert.throws(
+      () =>
+        validateWebTsconfigE2e({
+          include: ['**/*.ts'],
+          exclude: ['node_modules', 'e2e/**/*.spec.ts'],
+        }),
+      /exclude must not drop Playwright files/,
     );
-
-    // eslint mutants: second globalIgnores, comment apostrophe desync, **/e2e/**, array rule off
-    assert.throws(() =>
-      validateWebEslintConfig(`
-        export default defineConfig([
-          globalIgnores([".next/**"]),
-          globalIgnores(["e2e/**"]),
-        ]);
-      `),
-    );
-    assert.throws(() =>
-      validateWebEslintConfig(`
-        export default defineConfig([
-          globalIgnores([
-            // Playwright's files shouldn't be skipped
-            "e2e/**",
-          ]),
-        ]);
-      `),
-    );
-    assert.throws(() =>
-      validateWebEslintConfig(`
-        export default defineConfig([
-          globalIgnores(["**/playwright.config.ts"]),
-        ]);
-      `),
-    );
-    assert.throws(() =>
-      validateWebEslintConfig(`
-        export default defineConfig([
-          { rules: { "@typescript-eslint/no-explicit-any": ["off"] } },
-          globalIgnores([".next/**"]),
-        ]);
-      `),
-    );
-    assert.throws(() =>
-      validateWebEslintConfig(`
-        export default defineConfig([
-          { rules: { "prefer-const": [0] } },
-          globalIgnores([".next/**"]),
-        ]);
-      `),
+    assert.throws(
+      () =>
+        validateWebTsconfigE2e({
+          include: ['**/*.ts'],
+          exclude: ['node_modules', '**/playwright.config.ts'],
+        }),
+      /exclude must not drop Playwright files/,
     );
 
-    // ci-cd.yml mutants: commented-out command, reversed order, continue-on-error, || true
+    // eslint mutants: second globalIgnores, 2-arg globalIgnores, bracket glob in ignores,
+    // comment apostrophe desync, **/playwright.config.ts, array rule off
+    assert.throws(
+      () =>
+        validateWebEslintConfig(`
+          export default defineConfig([
+            globalIgnores([".next/**"]),
+            globalIgnores(["e2e/**"]),
+          ]);
+        `),
+      /globalIgnores must not ignore "e2e\/\*\*"/,
+    );
+    assert.throws(
+      () =>
+        validateWebEslintConfig(`
+          export default defineConfig([
+            globalIgnores([".next/**"]),
+            globalIgnores(["e2e/**"], "ignore e2e"),
+          ]);
+        `),
+      /globalIgnores must not ignore "e2e\/\*\*"/,
+    );
+    assert.throws(
+      () =>
+        validateWebEslintConfig(`
+          export default defineConfig([
+            globalIgnores([".next/**"]),
+            { ignores: ["foo/[a-z]/**", "e2e/**"] },
+          ]);
+        `),
+      /ignores block must not ignore "e2e\/\*\*"/,
+    );
+    assert.throws(
+      () =>
+        validateWebEslintConfig(`
+          export default defineConfig([
+            globalIgnores([
+              // Playwright's files shouldn't be skipped
+              "e2e/**",
+            ]),
+          ]);
+        `),
+      /globalIgnores must not ignore "e2e\/\*\*"/,
+    );
+    assert.throws(
+      () =>
+        validateWebEslintConfig(`
+          export default defineConfig([
+            globalIgnores(["**/playwright.config.ts"]),
+          ]);
+        `),
+      /globalIgnores must not ignore "\*\*\/playwright\.config\.ts"/,
+    );
+    assert.throws(
+      () =>
+        validateWebEslintConfig(`
+          export default defineConfig([
+            { rules: { "@typescript-eslint/no-explicit-any": ["off"] } },
+            globalIgnores([".next/**"]),
+          ]);
+        `),
+      /must keep @typescript-eslint\/no-explicit-any enforced/,
+    );
+    assert.throws(
+      () =>
+        validateWebEslintConfig(`
+          export default defineConfig([
+            { rules: { "prefer-const": [0] } },
+            globalIgnores([".next/**"]),
+          ]);
+        `),
+      /must keep prefer-const enforced/,
+    );
+
+    // ci-cd.yml mutants: commented-out command, escaped-backslash YAML string comment,
+    // reversed order, continue-on-error, || true, || :, backslash-continued || true / || :
     const validYml = `
 jobs:
   lint-and-typecheck:
@@ -397,18 +495,32 @@ jobs:
       - run: node --test scripts/ci/web-types-gaps.spec.mjs
       - run: |
           pnpm --filter web exec next typegen
-          test -d apps/web/.next/types
+          test -d apps/web/.next/types \\
+            || { echo "::error::missing types"; exit 1; }
       - run: cd apps/web && npx tsc --noEmit
   lint:
     steps:
       - run: pnpm --filter web lint --max-warnings 26
 `;
     validateCiWorkflow(validYml);
-    assert.throws(() =>
-      validateCiWorkflow(validYml.replace('test -d apps/web/.next/types', '# test -d apps/web/.next/types')),
+    assert.throws(
+      () =>
+        validateCiWorkflow(validYml.replace('test -d apps/web/.next/types', '# test -d apps/web/.next/types')),
+      /must verify apps\/web\/\.next\/types/,
     );
-    assert.throws(() =>
-      validateCiWorkflow(`
+    assert.throws(
+      () =>
+        validateCiWorkflow(
+          validYml.replace(
+            'test -d apps/web/.next/types \\',
+            'echo "ok\\\\" # test -d apps/web/.next/types',
+          ),
+        ),
+      /must verify apps\/web\/\.next\/types/,
+    );
+    assert.throws(
+      () =>
+        validateCiWorkflow(`
 jobs:
   lint-and-typecheck:
     steps:
@@ -421,14 +533,46 @@ jobs:
     steps:
       - run: pnpm --filter web lint --max-warnings 26
 `),
+      /strict order/,
     );
-    assert.throws(() =>
-      validateCiWorkflow(validYml.replace('npx tsc --noEmit', 'npx tsc --noEmit || true')),
+    assert.throws(
+      () => validateCiWorkflow(validYml.replace('npx tsc --noEmit', 'npx tsc --noEmit || true')),
+      /must not mask failure/,
     );
-    assert.throws(() =>
-      validateCiWorkflow(
-        validYml.replace('    steps:\n      - run: pnpm --filter web lint', '    steps:\n      - continue-on-error: true\n        run: pnpm --filter web lint'),
-      ),
+    assert.throws(
+      () => validateCiWorkflow(validYml.replace('npx tsc --noEmit', 'npx tsc --noEmit || :')),
+      /must not mask failure/,
+    );
+    assert.throws(
+      () =>
+        validateCiWorkflow(
+          validYml.replace('|| { echo "::error::missing types"; exit 1; }', '|| true'),
+        ),
+      /must not mask failure/,
+    );
+    assert.throws(
+      () =>
+        validateCiWorkflow(
+          validYml.replace('|| { echo "::error::missing types"; exit 1; }', '|| :'),
+        ),
+      /must not mask failure/,
+    );
+    assert.throws(
+      () =>
+        validateCiWorkflow(
+          validYml.replace('pnpm --filter web lint --max-warnings 26', 'pnpm --filter web lint --max-warnings 26 || :'),
+        ),
+      /must not mask failure/,
+    );
+    assert.throws(
+      () =>
+        validateCiWorkflow(
+          validYml.replace(
+            '    steps:\n      - run: pnpm --filter web lint',
+            '    steps:\n      - continue-on-error: true\n        run: pnpm --filter web lint',
+          ),
+        ),
+      /continue-on-error/,
     );
   });
 });
