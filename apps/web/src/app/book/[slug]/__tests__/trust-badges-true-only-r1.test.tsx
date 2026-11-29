@@ -12,7 +12,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn() }));
 const scheme = vi.hoisted(() => ({ https: false }));
@@ -42,6 +42,7 @@ vi.mock("../components/trust-bar", async (importOriginal) => {
 import { TrustBar } from "../components/trust-bar";
 import { CartDrawer } from "../components/cart-drawer";
 import PublicBookingPage from "../page";
+import { settle } from "@/test/settle";
 
 /** An observer that reports every observed element as on screen at once, as a browser does for a bar in view. */
 const observed: Element[] = [];
@@ -159,8 +160,8 @@ describe("MINOR-1: the store's trust row with no trust line", () => {
     const wishlist = await screen.findByTitle("Wishlist");
     // P297: every read the page made (the gateway list included) has answered before "no trust line" is checked
     await waitFor(() => expect(api.apiGet.mock.calls.some((c) => String(c[0]).startsWith("/site/storefront/public/pepper-co/gateways"))).toBe(true));
-    await Promise.all(api.apiGet.mock.results.map((r) => r.value));
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { await Promise.all(api.apiGet.mock.results.map((r) => r.value)); }); // P297: the answers land inside act
+    await settle(20); // P297: the wait runs inside act
     expect(text()).not.toMatch(/Payments by|Orders Completed|Today:/); // no trust line at all
     const group = wishlist.parentElement!;
     const row = group.parentElement!;

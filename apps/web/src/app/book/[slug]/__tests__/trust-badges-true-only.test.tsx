@@ -16,7 +16,7 @@
  */
 import { describe, it, expect, vi, beforeAll, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPost: vi.fn() }));
 vi.mock("@/lib/api", async (importOriginal) => {
@@ -44,6 +44,7 @@ import ProductPage from "../product/[productId]/page";
 import PublicBookPage from "../../../public/book/page";
 import { MerchandisingPanel } from "../../../app/store/components/merchandising-panel";
 import type { TrustRailItem } from "@/lib/client";
+import { settle } from "@/test/settle";
 
 beforeAll(() => {
   vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} unobserve() {} takeRecords() { return []; } });
@@ -112,8 +113,8 @@ describe("the trust bar", () => {
     render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="pepper-co" currency="TTD" businessHoursToday="09:00 – 17:00" />);
     // P297: the gateway read was asked and has answered, and the bar is shown, before the absence is checked
     await waitFor(() => expect(api.apiGet).toHaveBeenCalled());
-    await api.apiGet.mock.results[0].value;
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { await api.apiGet.mock.results[0].value; }); // P297: the answer lands inside act
+    await settle(20); // P297: the wait runs inside act
     expect(text(), "the trust bar did not render").toMatch(/Today: 09:00 – 17:00/);
     expect(text()).not.toMatch(/Payments by/);
     expectNoneOf(UNVERIFIED, "the trust bar");
@@ -123,8 +124,8 @@ describe("the trust bar", () => {
     gateways([{ id: "wipay" } as never]);
     render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge={false} slug="pepper-co" currency="TTD" businessHoursToday="09:00 – 17:00" />);
     // P297: whatever the bar reads has answered, and the bar is shown, before the absence is checked
-    await Promise.all(api.apiGet.mock.results.map((r) => r.value));
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { await Promise.all(api.apiGet.mock.results.map((r) => r.value)); }); // P297: the answers land inside act
+    await settle(20); // P297: the wait runs inside act
     expect(text(), "the trust bar did not render").toMatch(/Today: 09:00 – 17:00/);
     expect(text()).not.toMatch(/Payments by/);
   });

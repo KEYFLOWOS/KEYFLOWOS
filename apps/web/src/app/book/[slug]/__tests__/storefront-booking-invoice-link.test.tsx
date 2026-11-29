@@ -163,6 +163,7 @@ vi.mock("../components/checkout-flow", () => ({
 
 import PublicBookingPage from "../page";
 import { allowConsoleError } from "@/test/console-errors";
+import { clickAndSettle } from "@/test/settle";
 
 let openSpy: MockInstance<typeof window.open>;
 
@@ -187,7 +188,7 @@ afterEach(() => {
 async function bookTheService() {
   render(<PublicBookingPage />);
   fireEvent.click(await screen.findByRole("button", { name: "Checkout" }, { timeout: 3000 }));
-  fireEvent.click(await screen.findByRole("button", { name: "Place booking" }));
+  await clickAndSettle(await screen.findByRole("button", { name: "Place booking" })); // P297: the booking's writes land inside act
   await waitFor(() => expect(net.posts.filter((p) => p.path === `/bookings/public/businesses/${BUSINESS.id}`)).toHaveLength(1));
   // The confirmation is on screen (the success heading OrderConfirmation shows).
   await screen.findByRole("heading", { name: "Booking Confirmed!" }, { timeout: 3000 });
@@ -262,7 +263,7 @@ function storeOrder(payment: Record<string, unknown> | null) {
 /** Opens the checkout from the storefront and submits it as `form`'s customer. */
 async function checkOut() {
   fireEvent.click(await screen.findByRole("button", { name: "Checkout" }, { timeout: 3000 }));
-  fireEvent.click(await screen.findByRole("button", { name: "Place booking" }));
+  await clickAndSettle(await screen.findByRole("button", { name: "Place booking" })); // P297: the booking's writes land inside act
 }
 
 /** Customer A (the default form) checks out the mixed cart with WiPay; the booking answers A's token link. */
@@ -417,7 +418,7 @@ describe("WEDGE-HIDE-STORE part 2: a booking checkout keeps the store lines it d
 
     fireEvent.click(screen.getByRole("button", { name: "Continue Shopping" }));
     net.storeCheckout = true;
-    fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
+    await clickAndSettle(await screen.findByRole("button", { name: "Try again" })); // P297: the retry lands inside act
     await waitFor(() => expect(screen.queryByRole("button", { name: "Try again" })).toBeNull());
     // Give the page its window before looking: a "nothing was deleted" check is worth nothing before it.
     await settle();

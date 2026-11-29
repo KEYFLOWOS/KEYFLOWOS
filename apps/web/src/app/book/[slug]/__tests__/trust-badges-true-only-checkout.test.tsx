@@ -32,6 +32,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { CheckoutFlow } from "../components/checkout-flow";
+import { settle } from "@/test/settle";
 
 afterEach(() => {
   cleanup();
@@ -64,12 +65,17 @@ function openCheckout() {
 }
 
 describe("the checkout", () => {
-  it("the details step says no 'kept private and secure', and the footer only 'Powered by KeyFlowOS'", () => {
+  it("the details step says no 'kept private and secure', and the footer only 'Powered by KeyFlowOS'", async () => {
     openCheckout();
     expect(screen.getByPlaceholderText("John")).toBeTruthy(); // the details step
     expect(text()).not.toMatch(/private and secure/i);
     expect(text()).toMatch(/Powered by KeyFlowOS/);
     expect(text()).not.toMatch(/Secure Checkout/i);
+    // P297: the gateway list's answer lands inside act, and the step still says neither
+    await settle();
+    expect(text(), "once the gateways answered").not.toMatch(/private and secure/i);
+    expect(text(), "once the gateways answered").not.toMatch(/Secure Checkout/i);
+    expect(text()).toMatch(/Powered by KeyFlowOS/);
   });
 
   it("the payment step shows no 'Secure Checkout' or 'Encrypted' badges", async () => {
