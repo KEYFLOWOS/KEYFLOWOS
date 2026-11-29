@@ -885,6 +885,8 @@ export default function InvoiceDetailPage() {
         confirmLabel={`${refundTarget && isOutOfBandRefundable(refundTarget.payment) ? "Record refund" : "Refund"}${refundTarget?.amount != null ? ` ${formatAmount(refundTarget.amount, invoice.currency)}` : ""}`}
         variant="danger"
         busy={refunding || refundTarget?.amount == null}
+        // P263 R7-3: only the refund itself makes Cancel, Escape and the backdrop inert (the amount read can be cancelled)
+        inFlight={refunding}
         onCancel={() => { if (!refundingRef.current) { refundLookupRef.current++; setRefundTarget(null); } }}
         onConfirm={() => void handleRefund()}
       />
