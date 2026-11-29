@@ -915,7 +915,12 @@ describe('ci-verdict: negative controls', () => {
   });
 
   it('a verdict job with needs written as block lines passes', () => {
-    const block = fixture().replace('    needs: [lint-and-typecheck, build, test]', '    needs:\n      - lint-and-typecheck\n      - build\n      - test');
+    const base = fixture();
+    const block = base.replace(
+      '    needs: [lint-and-typecheck, lint, build, test]',
+      '    needs:\n      - lint-and-typecheck\n      - lint\n      - build\n      - test',
+    );
+    assert.notEqual(block, base, 'block-needs fixture replacement must apply');
     assert.deepEqual(verdictProblems(block), []);
   });
 
