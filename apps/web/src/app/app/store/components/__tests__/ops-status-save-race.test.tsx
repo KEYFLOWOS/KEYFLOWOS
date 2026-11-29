@@ -639,6 +639,19 @@ describe("P237 R4 F3 / R5 (F1): a status press never writes the storefront this 
     expect(server.config.customDomain).toEqual({ domain: "shop-a.example" });
     expect((server.config.catalog as { productOrder?: string[] }).productOrder).toEqual(["p2", "p1"]);
   });
+  it("R6 (MINOR): a reorder sends only the product order, so another writer's catalog setting saved after this page read it survives", async () => {
+    const { server, save } = mirrorA();
+    server.config.catalog = { productOrder: ["p1", "p2"], showSectionHeader: false };
+    const hook = renderHook(() => useStoreData());
+    await loaded(hook, A);
+    // another writer turns the section header on after this page read the catalog
+    await save(A, { catalog: { showSectionHeader: true } });
+    client.updateStorefrontConfig.mockClear();
+    act(() => { hook.result.current.handleReorderProducts(["p2", "p1"]); });
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith("Display order saved"));
+    expect(client.updateStorefrontConfig.mock.calls.map((c) => c[1]), "the reorder wrote back catalog keys it had read").toEqual([{ catalog: { productOrder: ["p2", "p1"] } }]);
+    expect(server.config.catalog).toEqual({ productOrder: ["p2", "p1"], showSectionHeader: true });
+  });
   it("R5 (F5): a reorder whose save fails says so, and the order shown goes back to the one saved before", async () => {
     client.fetchStorefrontConfig.mockImplementation(async () =>
       ok({ hero: {}, appearance: {}, merchandising: {}, promotions: {}, socialProof: {}, seo: {}, storeSettings: { storeStatus: "active" }, catalog: { productOrder: ["p1", "p2"] } }));
