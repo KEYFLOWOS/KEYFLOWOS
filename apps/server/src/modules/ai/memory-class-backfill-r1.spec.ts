@@ -100,12 +100,12 @@ describe('P133 R1 regressions (MEM-CLASS-BACKFILL)', () => {
           ];
         }
         return [];
-      }),
+      }) as unknown as BackfillDb['$queryRawUnsafe'],
       $executeRawUnsafe: vi.fn(async (_sql: string, payloadJson: string) => {
         const parsed = JSON.parse(payloadJson) as Array<{ id: string; data_class: string; module_scope: string[] }>;
         updates.push(...parsed);
         return parsed.length;
-      }),
+      }) as unknown as BackfillDb['$executeRawUnsafe'],
     };
 
     const report = await runMemoryClassBackfill(db, {
