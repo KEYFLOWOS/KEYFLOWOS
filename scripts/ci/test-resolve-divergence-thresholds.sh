@@ -72,21 +72,24 @@ overrides:
     max_files: 400
     reason: "default for feature branches"
     owner: alice
+    expires: 2099-12-31
   - branch: feature/critical-rebase
     max_commits: 999
     max_files: 999
     reason: "explicit exact entry"
     owner: bob
+    expires: 2099-12-31
   - branch: spike/*
     max_commits: 75
     reason: "spike default"
     owner: alice
+    expires: 2099-12-31
   - branch: refactor/storage-layer
     max_commits: 250
     max_files: 500
     reason: "storage rewrite"
     owner: bob
-    expires: 2026-06-15
+    expires: 2099-12-31
   - branch: legacy/expired-test
     max_commits: 999
     reason: "intentionally expired override for the test suite"
@@ -114,8 +117,11 @@ run "refactor/storage-layer" "$OVERRIDES_FILE"
 assert_eq "max_commits" "250" "$MC"
 assert_eq "max_files"   "500" "$MF"
 
-echo "Test 5: expired override emits ::warning"
+echo "Test 5: expired override is ignored (strict defaults) and emits ::warning"
 run "legacy/expired-test" "$OVERRIDES_FILE"
+assert_eq "expired max_commits" "50"  "$MC"
+assert_eq "expired max_files"   "100" "$MF"
+assert_eq "expired reason"      ""    "$NOTE"
 if [[ -n "$WARN" ]]; then
   echo "  OK   warning emitted: $WARN"
   pass=$((pass + 1))

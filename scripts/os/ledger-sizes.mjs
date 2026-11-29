@@ -86,6 +86,10 @@ export const LEDGERS = [
   { name: 'ci.shard_non_passed_allowlist_count', file: 'scripts/ci/verify-vitest-shards.mjs', constant: 'NON_PASSED_ASSERTION_ALLOWLIST', kind: 'record-count-sum', direction: 'shrink' },
   { name: 'tenant.skip_isolation_files', file: 'apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts', constant: 'ACKNOWLEDGED_SKIP_TENANT_ISOLATION', kind: 'record-keys', direction: 'shrink' },
   { name: 'tenant.skip_isolation_sites', file: 'apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts', constant: 'ACKNOWLEDGED_SKIP_TENANT_ISOLATION', kind: 'record-sum', direction: 'shrink' },
+  // P300 (FG-CI-MISC): shrink-only ledgers discovered by structural constant census.
+  { name: 'schedulers.known_ungated', file: 'apps/server/src/core/config/scheduler-kill-switch.spec.ts', constant: 'KNOWN_UNGATED_OUTSIDE_WRITE_SET', kind: 'strings', direction: 'shrink' },
+  { name: 'security.committed_credential_outside', file: 'scripts/security/tests/no-committed-credential.spec.mjs', constant: 'KNOWN_OUTSIDE_WRITE_SET', kind: 'strings', direction: 'shrink' },
+  { name: 'web.whatsapp_url_exempt', file: 'apps/web/src/lib/__tests__/whatsapp.test.ts', constant: 'EXEMPT', kind: 'array-elements', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

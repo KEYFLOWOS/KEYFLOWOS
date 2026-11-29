@@ -25,14 +25,17 @@ const SELF = 'scripts/ci/gate-ledger-census.spec.mjs';
 const CENSUS_JOB = 'lint-and-typecheck';
 
 export const PHRASE_PATTERN = 'shrink-only|may only shrink|only shrink|can only go down|may only fall';
+export const STRUCTURAL_LEDGER_PATTERN =
+  '(^|[[:space:]])(export[[:space:]]+)?const[[:space:]]+(ALLOWLIST|ALLOW_LIST|ALLOW_LISTED|ACKNOWLEDGED|KNOWN_BROKEN|KNOWN_DEAD|KNOWN_OUTSIDE|KNOWN_FABRICATED|KNOWN_UNGATED|CEILING|RATCHET|FLOOR_PCT|DEBT|SKIP_LIST|EXEMPT|OUTSIDE_WRITE_SET|[A-Z][A-Z0-9_]*_(ALLOWLIST|ALLOW_LIST|ALLOW_LISTED|ACKNOWLEDGED|KNOWN_BROKEN|KNOWN_DEAD|KNOWN_OUTSIDE|KNOWN_FABRICATED|KNOWN_UNGATED|CEILING|RATCHET|FLOOR_PCT|DEBT|SKIP_LIST|EXEMPT|OUTSIDE_WRITE_SET))\\b';
 export const SCAN_ROOTS = Object.freeze(['apps/', 'packages/', 'scripts/', '.github/']);
 
 /**
- * Files matching PHRASE_PATTERN that do NOT declare a new unregistered ledger
- * constant/ratchet of their own (e.g. a test enforcing a ledger defined in
- * another already-registered file, the registry/census itself, or a manifest
- * quoting a test title). Every entry must match PHRASE_PATTERN today and must
- * NOT be registered in ledger-sizes.mjs (stale or needless entries fail CI).
+ * Files matching PHRASE_PATTERN or STRUCTURAL_LEDGER_PATTERN that do NOT
+ * declare a new unregistered ledger constant/ratchet of their own (e.g. a test
+ * enforcing a ledger defined in another already-registered file, a domain-rule
+ * design allowlist/exemption, the registry/census itself, or a manifest quoting
+ * a test title). Every entry must match today and must NOT be registered in
+ * ledger-sizes.mjs (stale or needless entries fail CI).
  */
 export const EXEMPT = Object.freeze({
   'apps/server/src/core/config/doc-debt-ledger.spec.ts':
@@ -41,18 +44,32 @@ export const EXEMPT = Object.freeze({
     'Gate spec enforcing architecture/os/state/ROUTE_PARITY.md (already measured by routes.parity_absent in ledger-sizes.mjs).',
   'apps/server/src/modules/ai/flow-orchestrator.service.ts':
     'Runtime comment referencing PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS (measured from flow-tool-registry.ts).',
+  'apps/server/src/modules/ai/memberless-key-allowlist.spec.ts':
+    'Product design allowlist of read-only/memberless tools, not a shrink-only debt ledger.',
   'apps/server/src/modules/ai/strict-tool-caller-census.spec.ts':
     'Gate spec enforcing PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS (measured from flow-tool-registry.ts).',
   'apps/server/src/modules/ai/strict-tool-schemas.spec.ts':
     'Gate spec enforcing NON_STRICT_OPENAI_TOOLS (measured from flow-tool-registry.ts).',
+  'apps/server/src/modules/commerce/d46-write-routes.spec.ts':
+    'D-46 non-invoice product/gmail handler scope list (architectural scope partition, not a shrink-only debt ledger).',
+  'apps/server/src/modules/public-events/public-events.ingest.service.ts':
+    'Runtime public-event payload key whitelist (input sanitization allowlist, not a gate debt ledger).',
   'apps/server/test/ai-credit-billing.integration.test.ts':
     'Integration test enforcing UNPRICED_ACKNOWLEDGED (already measured by billing.unpriced from plans.ts).',
+  'apps/server/test/census-hidden.integration.test.ts':
+    'Architectural @HiddenModuleWritesExempt route list (intentional handler-level scope check, not a shrink-only debt ledger).',
+  'apps/server/test/tenant-membership-boundary.integration.test.ts':
+    'Test error-message string constant named CEILING ("You cannot grant more authority than your own"), not a numeric ceiling.',
+  'scripts/ci/ci-misc-hardening.spec.mjs':
+    'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
   'scripts/ci/gate-ledger-census.spec.mjs':
-    'This census spec itself (embeds the phrase pattern in its detector and negative controls).',
+    'This census spec itself (embeds the phrase/structural patterns and EXEMPT map).',
   'scripts/ci/gate-ledger-monotonic.mjs':
     'The CI monotonic ledger comparator itself (reads LEDGERS from ledger-sizes.mjs, not a debt ledger).',
   'scripts/ci/gate-ledger-monotonic.spec.mjs':
     'Test suite for gate-ledger-monotonic.mjs (constructs synthetic fixture repos, not a debt ledger).',
+  'scripts/ci/script-specs-in-ci.spec.mjs':
+    'Script-spec census EXEMPT map (self-pinned to exact 1 historical session proof in its own spec).',
   'scripts/ci/verify-vitest-shards.spec.mjs':
     'Gate spec testing NON_PASSED_ASSERTION_ALLOWLIST (measured by ci.shard_non_passed_allowlist_* from verify-vitest-shards.mjs).',
   'scripts/os/ledger-sizes.mjs':
@@ -80,23 +97,31 @@ const EXISTING_LEDGER_NAMES = [
   'routes.parity_absent',
 ];
 
-/** Tracked files under SCAN_ROOTS matching PHRASE_PATTERN (case-insensitive), sorted repo-relative POSIX paths. */
-export function matchingFiles(root = ROOT) {
-  const res = spawnSync(
-    'git',
-    ['grep', '-liE', PHRASE_PATTERN, '--', ...SCAN_ROOTS],
-    { cwd: root, encoding: 'utf8' },
-  );
+function gitGrepFiles(root, args) {
+  const res = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
   // git grep exits 1 when zero files match; >=2 is a real error.
   if (res.status !== 0 && res.status !== 1) {
-    throw new Error(`git grep failed (${res.status}): ${res.stderr}`);
+    throw new Error(`git ${args.join(' ')} failed (${res.status}): ${res.stderr}`);
   }
   if (res.status === 1) return [];
   return res.stdout
     .split(/\r?\n/)
     .map((f) => f.trim().replace(/\\/g, '/'))
-    .filter(Boolean)
-    .sort();
+    .filter(Boolean);
+}
+
+/**
+ * Tracked files under SCAN_ROOTS matching either PHRASE_PATTERN (case-insensitive),
+ * STRUCTURAL_LEDGER_PATTERN (UPPER_SNAKE_CASE ledger/allowlist/ceiling constants),
+ * or workflow `--max-warnings` lint ceilings — sorted repo-relative POSIX paths.
+ */
+export function matchingFiles(root = ROOT) {
+  const found = new Set([
+    ...gitGrepFiles(root, ['grep', '-liE', PHRASE_PATTERN, '--', ...SCAN_ROOTS]),
+    ...gitGrepFiles(root, ['grep', '-lE', STRUCTURAL_LEDGER_PATTERN, '--', ...SCAN_ROOTS]),
+    ...gitGrepFiles(root, ['grep', '-l', '-e', '--max-warnings', '--', '.github/workflows/']),
+  ]);
+  return [...found].sort();
 }
 
 /** Run scripts/os/ledger-sizes.mjs and return its parsed JSON rows. */

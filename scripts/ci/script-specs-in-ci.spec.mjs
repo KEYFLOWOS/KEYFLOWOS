@@ -223,12 +223,200 @@ export function patternRuns(pattern, spec) {
   return path.posix.dirname(spec) === m[1];
 }
 
-/** For each spec: the `<workflow>:<line>` run lines that run it (empty when none). */
+/**
+ * Parse a job-level `needs:` (single value, flow array, or block sequence) from
+ * a job's code lines.
+ */
+function parseJobNeeds(jobLinesArr) {
+  for (let i = 0; i < jobLinesArr.length; i += 1) {
+    const m = /^ {4}needs:[ \t]*(.*)$/.exec(jobLinesArr[i]);
+    if (!m) continue;
+    const rest = m[1].trim();
+    if (rest.startsWith('[')) {
+      const inner = rest.replace(/^\[/, '').replace(/\]\s*$/, '');
+      return inner
+        .split(',')
+        .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
+        .filter(Boolean);
+    }
+    if (rest) return [rest.replace(/^['"]|['"]$/g, '')];
+    const items = [];
+    for (let j = i + 1; j < jobLinesArr.length; j += 1) {
+      const line = jobLinesArr[j];
+      if (line.trim() === '') continue;
+      if (indentOf(line) <= 4) break;
+      const item = /^\s*-\s+(.+?)\s*$/.exec(line);
+      if (item) items.push(item[1].replace(/^['"]|['"]$/g, ''));
+    }
+    return items;
+  }
+  return [];
+}
+
+/**
+ * True iff the workflow triggers on both `pull_request` and `merge_group`
+ * without `paths:` or `paths-ignore:` filters on `pull_request`.
+ */
+export function workflowIsGating(source) {
+  const lines = codeLines(source);
+  const onIdx = lines.findIndex((l) => /^on:[ \t]*/.test(l));
+  if (onIdx < 0) return false;
+  const inline = lines[onIdx].replace(/^on:[ \t]*/, '').trim();
+  if (inline) {
+    const tokens = inline
+      .replace(/^\[/, '')
+      .replace(/\]$/, '')
+      .split(',')
+      .map((s) => s.trim().replace(/^['"]|['"]$/g, ''));
+    return tokens.includes('pull_request') && tokens.includes('merge_group');
+  }
+  let end = onIdx + 1;
+  while (end < lines.length && (lines[end].trim() === '' || indentOf(lines[end]) > 0)) end += 1;
+  const onLines = lines.slice(onIdx + 1, end);
+
+  let hasPr = false;
+  let hasMg = false;
+  let prIdx = -1;
+  let prIndent = -1;
+  for (let i = 0; i < onLines.length; i += 1) {
+    const l = onLines[i];
+    if (l.trim() === '') continue;
+    const ind = indentOf(l);
+    if (/^\s*pull_request(?::|\s*$)/.test(l) && ind <= 4) {
+      hasPr = true;
+      prIdx = i;
+      prIndent = ind;
+    }
+    if (/^\s*merge_group(?::|\s*$)/.test(l) && ind <= 4) {
+      hasMg = true;
+    }
+  }
+  if (!hasPr || !hasMg) return false;
+  for (let i = prIdx + 1; i < onLines.length; i += 1) {
+    const l = onLines[i];
+    if (l.trim() === '') continue;
+    if (indentOf(l) <= prIndent) break;
+    if (/^\s*paths(?:-ignore)?:\s*/.test(l)) return false;
+  }
+  return true;
+}
+
+/** Parse top-level jobs under `jobs:` with gating metadata. */
+export function parseWorkflowJobs(source) {
+  const lines = codeLines(source);
+  const jobsIdx = lines.findIndex((l) => /^jobs:\s*$/.test(l));
+  if (jobsIdx < 0) return [];
+  const jobs = [];
+  for (let i = jobsIdx + 1; i < lines.length; i += 1) {
+    const m = /^ {2}([A-Za-z_][\w-]*):\s*$/.exec(lines[i]);
+    if (!m) {
+      if (lines[i].trim() !== '' && indentOf(lines[i]) === 0) break;
+      continue;
+    }
+    const id = m[1];
+    let end = i + 1;
+    while (end < lines.length && !/^ {2}[A-Za-z_][\w-]*:\s*$/.test(lines[end]) && !(lines[end].trim() !== '' && indentOf(lines[end]) === 0)) {
+      end += 1;
+    }
+    const block = lines.slice(i, end);
+    const continueOnError = block.some((l) => /^ {4}continue-on-error:\s*(?!false\b)\S/.test(l));
+    const hasIf = block.some((l) => /^ {4}if:\s*\S/.test(l));
+    const needs = parseJobNeeds(block);
+    jobs.push({ id, startLine: i, lines: block, continueOnError, hasIf, needs });
+    i = end - 1;
+  }
+  return jobs;
+}
+
+/** Extract non-swallowed, non-conditionally-skipped run commands from a job block. */
+function gatingRunCommandsForJob(job) {
+  const stepsIdx = job.lines.findIndex((l) => /^ {4}steps:\s*$/.test(l));
+  if (stepsIdx < 0) return [];
+  const stepBlocks = [];
+  let cur = null;
+  for (let i = stepsIdx + 1; i < job.lines.length; i += 1) {
+    const l = job.lines[i];
+    if (l.trim() !== '' && indentOf(l) <= 4) break;
+    if (/^ {6}-(?: |$)/.test(l)) {
+      if (cur) stepBlocks.push(cur);
+      cur = { startOffset: i, lines: [l] };
+    } else if (cur) {
+      cur.lines.push(l);
+    }
+  }
+  if (cur) stepBlocks.push(cur);
+
+  const runs = [];
+  for (const step of stepBlocks) {
+    const stepSwallowed = step.lines.some(
+      (l) =>
+        /^ {6}(?:- |  )continue-on-error:\s*(?!false\b)\S/.test(l) ||
+        /[{,]\s*continue-on-error:\s*(?!false\b)[^},]+/.test(l),
+    );
+    if (stepSwallowed) continue;
+    const stepIfLine = step.lines.find(
+      (l) => /^ {6}(?:- |  )if:\s*\S/.test(l) || /[{,]\s*if:\s*[^},]+/.test(l),
+    );
+    if (stepIfLine) {
+      let expr = '';
+      const mBlock = /^ {6}(?:- |  )if:\s*(.*)$/.exec(stepIfLine);
+      if (mBlock) {
+        expr = mBlock[1].trim();
+      } else {
+        const mFlow = /[{,]\s*if:\s*([^},]+)/.exec(stepIfLine);
+        expr = mFlow ? mFlow[1].trim() : '';
+      }
+      if (!/^(?:\$\{\{\s*)?!cancelled\(\)(?:\s*\}\})?$/.test(expr)) continue;
+    }
+    for (const r of runCommands(step.lines.join('\n'))) {
+      runs.push({ line: job.startLine + step.startOffset + r.line, text: r.text });
+    }
+  }
+  return runs;
+}
+
+/**
+ * Return the gating job blocks in a workflow that may credit script specs:
+ *   - Workflow must trigger on both `pull_request` (no `paths:` filter) and `merge_group`.
+ *   - `agent-control-worker-proof.yml`: `portable` and `gate` (unconditional) plus
+ *     `suites` (D-279 input-gated Windows suite aggregated by required `windows` job).
+ *   - `ci-cd.yml` (and any standard verdict workflow): ONLY jobs listed in `ci-verdict`'s
+ *     `needs:` with no job-level `continue-on-error: true` and no job-level `if:`.
+ */
+export function gatingJobsForWorkflow(name, source) {
+  if (!workflowIsGating(source)) return [];
+  const jobs = parseWorkflowJobs(source);
+  const byId = new Map(jobs.map((j) => [j.id, j]));
+
+  if (name === 'agent-control-worker-proof.yml') {
+    const win = byId.get('windows');
+    if (!win || win.continueOnError) return [];
+    const winNeeds = new Set(win.needs);
+    if (!winNeeds.has('gate') || !winNeeds.has('suites')) return [];
+    return jobs.filter((j) => {
+      if (j.continueOnError) return false;
+      if (j.id === 'portable' || j.id === 'gate') return !j.hasIf;
+      if (j.id === 'suites') return true;
+      return false;
+    });
+  }
+
+  const verdict = byId.get('ci-verdict');
+  if (!verdict || verdict.continueOnError) return [];
+  const needed = new Set(verdict.needs);
+  return jobs.filter((j) => needed.has(j.id) && !j.continueOnError && !j.hasIf);
+}
+
+/** For each spec: the `<workflow>:<line>` gating run lines that run it (empty when none). */
 export function coverage(specs, sources) {
   const named = [];
   for (const [name, source] of Object.entries(sources)) {
-    for (const run of runCommands(source)) {
-      for (const pattern of nodeTestPatterns(run.text)) named.push({ pattern, where: `${name}:${run.line}` });
+    for (const job of gatingJobsForWorkflow(name, source)) {
+      for (const run of gatingRunCommandsForJob(job)) {
+        for (const pattern of nodeTestPatterns(run.text)) {
+          named.push({ pattern, where: `${name}:${run.line}` });
+        }
+      }
     }
   }
   return Object.fromEntries(
@@ -236,14 +424,14 @@ export function coverage(specs, sources) {
   );
 }
 
-/** The census: problems is empty when every spec is run or exempt and EXEMPT is honest. */
+/** The census: problems is empty when every spec is run by a gating job or exempt and EXEMPT is honest. */
 export function census(specs, sources, exempt = EXEMPT) {
   const covered = coverage(specs, sources);
   const problems = [];
   for (const spec of specs) {
     if (covered[spec].length) continue;
     if (spec in exempt) continue;
-    problems.push(`${spec}: run by no workflow (no node --test line names it or <its dir>/*.spec.mjs)`);
+    problems.push(`${spec}: run by no gating workflow job (no gating node --test line names it or <its dir>/*.spec.mjs)`);
   }
   for (const [spec, reason] of Object.entries(exempt)) {
     if (!reason || !reason.trim()) problems.push(`EXEMPT ${spec}: no reason`);
@@ -307,88 +495,172 @@ describe('script-specs-in-ci: every scripts/** node:test spec runs in a workflow
 
 describe('script-specs-in-ci: negative controls', () => {
   const sources = workflowSources();
+  const gatingWf = (stepsBlock) => ({
+    'x.yml': [
+      'on: [pull_request, merge_group]',
+      'jobs:',
+      '  j:',
+      '    steps:',
+      ...stepsBlock,
+      '  ci-verdict:',
+      '    needs: [j]',
+      '    if: always()',
+      '    steps:',
+      '      - run: echo ok',
+      '',
+    ].join('\n'),
+  });
 
-  it('a spec under a fresh scripts/ directory is reported as run by no workflow', () => {
+  it('a spec under a fresh scripts/ directory is reported as run by no gating workflow job', () => {
     const fresh = 'scripts/fresh-census-fixture/a.spec.mjs';
     const { problems } = census([...trackedScriptSpecs(), fresh], sources);
-    assert.ok(problems.some((p) => p.startsWith(`${fresh}: run by no workflow`)), problems.join('\n'));
+    assert.ok(problems.some((p) => p.startsWith(`${fresh}: run by no gating workflow job`)), problems.join('\n'));
   });
 
   it('a bare directory does not count as running the specs in it', () => {
-    const wf = { 'x.yml': 'jobs:\n  j:\n    steps:\n      - run: node --test scripts/x/\n' };
+    const wf = gatingWf(['      - run: node --test scripts/x/']);
     assert.deepEqual(census(['scripts/x/a.spec.mjs'], wf, {}).problems, [
-      'scripts/x/a.spec.mjs: run by no workflow (no node --test line names it or <its dir>/*.spec.mjs)',
+      'scripts/x/a.spec.mjs: run by no gating workflow job (no gating node --test line names it or <its dir>/*.spec.mjs)',
     ]);
     assert.equal(patternRuns('scripts/x', 'scripts/x/a.spec.mjs'), false);
   });
 
   it('an exact file and a <dir>/*.spec.mjs glob count; the glob stops at the directory', () => {
-    const wf = {
-      'x.yml': 'jobs:\n  j:\n    steps:\n      - run: node --test scripts/x/*.spec.mjs scripts/y/b.spec.mjs\n',
-    };
+    const wf = gatingWf(['      - run: node --test scripts/x/*.spec.mjs scripts/y/b.spec.mjs']);
     const specs = ['scripts/x/a.spec.mjs', 'scripts/x/sub/c.spec.mjs', 'scripts/y/b.spec.mjs'];
     const { covered, problems } = census(specs, wf, {});
-    assert.deepEqual(covered['scripts/x/a.spec.mjs'], ['x.yml:4']);
-    assert.deepEqual(covered['scripts/y/b.spec.mjs'], ['x.yml:4']);
+    assert.deepEqual(covered['scripts/x/a.spec.mjs'], ['x.yml:5']);
+    assert.deepEqual(covered['scripts/y/b.spec.mjs'], ['x.yml:5']);
     assert.deepEqual(covered['scripts/x/sub/c.spec.mjs'], []);
     assert.deepEqual(problems, [
-      'scripts/x/sub/c.spec.mjs: run by no workflow (no node --test line names it or <its dir>/*.spec.mjs)',
+      'scripts/x/sub/c.spec.mjs: run by no gating workflow job (no gating node --test line names it or <its dir>/*.spec.mjs)',
     ]);
   });
 
   it('a ** glob and a commented-out run line do not count', () => {
     assert.equal(patternRuns('scripts/**/*.spec.mjs', 'scripts/x/a.spec.mjs'), false);
-    const wf = { 'x.yml': 'jobs:\n  j:\n    steps:\n      # - run: node --test scripts/x/a.spec.mjs\n      - run: echo hi\n' };
+    const wf = gatingWf([
+      '      # - run: node --test scripts/x/a.spec.mjs',
+      '      - run: echo hi',
+    ]);
     assert.equal(census(['scripts/x/a.spec.mjs'], wf, {}).problems.length, 1);
   });
 
   it('block-scalar, flow-mapping and line-continued run lines are read', () => {
-    const wf = {
-      'x.yml': [
-        'jobs:',
-        '  j:',
-        '    steps:',
-        '      - run: |',
-        '          echo start',
-        '          node --test-reporter=spec --test scripts/a/one.spec.mjs \\',
-        '            scripts/b/*.spec.mjs',
-        '      - { name: flow, run: node --test scripts/c/three.spec.mjs }',
-        '',
-      ].join('\n'),
-    };
+    const wf = gatingWf([
+      '      - run: |',
+      '          echo start',
+      '          node --test-reporter=spec --test scripts/a/one.spec.mjs \\',
+      '            scripts/b/*.spec.mjs',
+      '      - { name: flow, run: node --test scripts/c/three.spec.mjs }',
+    ]);
     const specs = ['scripts/a/one.spec.mjs', 'scripts/b/two.spec.mjs', 'scripts/c/three.spec.mjs'];
     const { covered, problems } = census(specs, wf, {});
     assert.deepEqual(problems, []);
-    assert.deepEqual(covered['scripts/a/one.spec.mjs'], ['x.yml:4']);
-    assert.deepEqual(covered['scripts/b/two.spec.mjs'], ['x.yml:4']);
-    assert.deepEqual(covered['scripts/c/three.spec.mjs'], ['x.yml:8']);
+    assert.deepEqual(covered['scripts/a/one.spec.mjs'], ['x.yml:5']);
+    assert.deepEqual(covered['scripts/b/two.spec.mjs'], ['x.yml:5']);
+    assert.deepEqual(covered['scripts/c/three.spec.mjs'], ['x.yml:9']);
   });
 
   it('an inline shell comment after the patterns is not a pattern', () => {
-    const wf = { 'x.yml': 'jobs:\n  j:\n    steps:\n      - run: node --test scripts/x/a.spec.mjs # not scripts/y/b.spec.mjs\n' };
+    const wf = gatingWf(['      - run: node --test scripts/x/a.spec.mjs # not scripts/y/b.spec.mjs']);
     const { covered } = census(['scripts/x/a.spec.mjs', 'scripts/y/b.spec.mjs'], wf, {});
-    assert.deepEqual(covered['scripts/x/a.spec.mjs'], ['x.yml:4']);
+    assert.deepEqual(covered['scripts/x/a.spec.mjs'], ['x.yml:5']);
     assert.deepEqual(covered['scripts/y/b.spec.mjs'], []);
     assert.deepEqual(nodeTestPatterns('node --test scripts/x/a.spec.mjs # not scripts/y/b.spec.mjs'), ['scripts/x/a.spec.mjs']);
   });
 
   it('text that merely mentions node --test (echo, a here-doc body) is not a run', () => {
-    const wf = {
-      'x.yml': [
-        'jobs:',
-        '  j:',
-        '    steps:',
-        '      - run: echo "node --test scripts/x/a.spec.mjs"',
-        '      - run: |',
-        '          cat > note.txt <<EOF',
-        '          run: node --test scripts/y/b.spec.mjs',
-        '          EOF',
-        '',
-      ].join('\n'),
-    };
+    const wf = gatingWf([
+      '      - run: echo "node --test scripts/x/a.spec.mjs"',
+      '      - run: |',
+      '          cat > note.txt <<EOF',
+      '          run: node --test scripts/y/b.spec.mjs',
+      '          EOF',
+    ]);
     const { covered } = census(['scripts/x/a.spec.mjs', 'scripts/y/b.spec.mjs'], wf, {});
     assert.deepEqual(covered['scripts/x/a.spec.mjs'], []);
     assert.deepEqual(covered['scripts/y/b.spec.mjs'], []);
+  });
+
+  it('non-gating jobs, path-filtered workflows, missing merge_group, job if, and step continue-on-error are never credited (P300)', () => {
+    const wf = {
+      'ci-cd.yml': [
+        'on:',
+        '  pull_request:',
+        '    branches: [main]',
+        '  merge_group: {}',
+        'jobs:',
+        '  gated:',
+        '    steps:',
+        '      - run: node --test scripts/x/good.spec.mjs',
+        '      - name: swallowed step',
+        '        continue-on-error: true',
+        '        run: node --test scripts/x/swallowed-step.spec.mjs',
+        '      - name: conditional step',
+        '        if: github.event_name == \'workflow_dispatch\'',
+        '        run: node --test scripts/x/cond-step.spec.mjs',
+        '  cond-job:',
+        '    if: github.ref == \'refs/heads/main\'',
+        '    steps:',
+        '      - run: node --test scripts/x/cond-job.spec.mjs',
+        '  advisory:',
+        '    steps:',
+        '      - run: node --test scripts/x/advisory.spec.mjs',
+        '  ci-verdict:',
+        '    needs: [gated, cond-job]',
+        '    if: always()',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+      'path-filtered.yml': [
+        'on:',
+        '  pull_request:',
+        '    paths:',
+        '      - scripts/**',
+        '  merge_group: {}',
+        'jobs:',
+        '  j:',
+        '    steps:',
+        '      - run: node --test scripts/x/path-filtered.spec.mjs',
+        '  ci-verdict:',
+        '    needs: [j]',
+        '    if: always()',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+      'no-merge-group.yml': [
+        'on:',
+        '  pull_request: {}',
+        'jobs:',
+        '  j:',
+        '    steps:',
+        '      - run: node --test scripts/x/no-mg.spec.mjs',
+        '  ci-verdict:',
+        '    needs: [j]',
+        '    if: always()',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+    };
+    const specs = [
+      'scripts/x/good.spec.mjs',
+      'scripts/x/swallowed-step.spec.mjs',
+      'scripts/x/cond-step.spec.mjs',
+      'scripts/x/cond-job.spec.mjs',
+      'scripts/x/advisory.spec.mjs',
+      'scripts/x/path-filtered.spec.mjs',
+      'scripts/x/no-mg.spec.mjs',
+    ];
+    const { covered, problems } = census(specs, wf, {});
+    assert.equal(covered['scripts/x/good.spec.mjs'].length, 1);
+    for (const bad of specs.slice(1)) {
+      assert.deepEqual(covered[bad], [], `${bad} must not be credited`);
+    }
+    assert.equal(problems.length, 6);
   });
 
   it('node as the command, behind env assignments, timeout or pnpm exec, counts; node flags with a separate value fail closed', () => {
@@ -461,11 +733,11 @@ describe('script-specs-in-ci: negative controls', () => {
   });
 
   it('a stale EXEMPT path fails, and so does a needless or unexplained one', () => {
-    const wf = { 'x.yml': 'jobs:\n  j:\n    steps:\n      - run: node --test scripts/x/a.spec.mjs\n' };
+    const wf = gatingWf(['      - run: node --test scripts/x/a.spec.mjs']);
     const stale = census(['scripts/x/a.spec.mjs'], wf, { 'scripts/gone/z.spec.mjs': 'was removed' }).problems;
     assert.deepEqual(stale, ['EXEMPT scripts/gone/z.spec.mjs: not a tracked spec (stale entry; remove it)']);
     const needless = census(['scripts/x/a.spec.mjs'], wf, { 'scripts/x/a.spec.mjs': 'no longer true' }).problems;
-    assert.deepEqual(needless, ['EXEMPT scripts/x/a.spec.mjs: run by x.yml:4 (needless entry; remove it)']);
+    assert.deepEqual(needless, ['EXEMPT scripts/x/a.spec.mjs: run by x.yml:5 (needless entry; remove it)']);
     const silent = census(['scripts/x/a.spec.mjs', 'scripts/q/q.spec.mjs'], wf, { 'scripts/q/q.spec.mjs': '' }).problems;
     assert.deepEqual(silent, ['EXEMPT scripts/q/q.spec.mjs: no reason']);
   });
