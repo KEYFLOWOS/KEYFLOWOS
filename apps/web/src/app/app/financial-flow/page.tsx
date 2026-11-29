@@ -10,6 +10,7 @@ import { FlowQuickLauncher } from "@/components/layout/flow-quick-launcher";
 import type { ModuleLauncherSection } from "@/components/ui/module-launcher-sheet";
 import { MetricCard } from "@/components/ui/metric-card";
 import { SectionCard } from "@/components/ui/section-card";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { apiGet } from "@/lib/api";
 import { fetchReserveBuckets, createReserveBucket, deleteReserveBucket, type ReserveBucket } from "@/lib/api/finance";
 import { fetchRoleFlowQueue, resolveFlowSignal, type FlowSignal } from "@/lib/api/flow-signal";
@@ -370,6 +371,9 @@ export default function FinancialFlowPage() {
     setDiscardTarget(null);
     setDiscardError(null);
   };
+
+  const discardDialogRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(Boolean(discardTarget), discardDialogRef, closeDiscard);
 
   /**
    * V1-65 (TOF-PAYROLL-DISCARD, D-144): discard the run with the member's reason, after the confirm. The server is the
@@ -875,6 +879,7 @@ export default function FinancialFlowPage() {
 
       {discardTarget && (
         <div
+          ref={discardDialogRef}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"

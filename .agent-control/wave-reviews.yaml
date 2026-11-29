@@ -1,0 +1,17 @@
+wave_branch: "wave/v1-wave-m140"
+reviewed_head: "430eece02e09e9e94f76527f86ddda03c077efe0"
+control_room_issue: 273
+packets:
+  - "P288"
+return_comments:
+  - 7262940173
+  - 7263250163
+reviews:
+  - reviewer_id: "fa30416b2c3e44b34ca85194cebcff81"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "430eece02e09e9e94f76527f86ddda03c077efe0"
+  - reviewer_id: "23cc5123cf596e9bff647cc1aaf96e6a"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "430eece02e09e9e94f76527f86ddda03c077efe0"
