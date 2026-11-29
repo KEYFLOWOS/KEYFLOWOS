@@ -1025,10 +1025,16 @@ function matchesWorkspaceTarget(filterValue, ws, baseDir) {
 function assertStrictLowercaseObjectKeys(obj, context) {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
   for (const key of Object.keys(obj)) {
-    if (key !== key.toLowerCase()) {
-      throw new Error(`workflow schema key ${JSON.stringify(key)} in ${context} must be lowercase`);
+    if (!/^[a-z0-9_-]+$/.test(key)) {
+      throw new Error(`workflow schema key ${JSON.stringify(key)} in ${context} must be ASCII lowercase`);
     }
   }
+}
+
+function isAllowedRunner(job) {
+  if (!hasOwn(job, 'runs-on')) return true;
+  const runner = job['runs-on'];
+  return typeof runner === 'string' && /^(?:ubuntu|macos)-[A-Za-z0-9._-]+$/.test(runner);
 }
 
 /**
@@ -1088,6 +1094,8 @@ export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
     if (hasOwn(job, 'if')) continue;
     if (!isStrictlyDisabledContinueOnError(job)) continue;
     if (!isSafeEnvObject(job)) continue;
+    if (hasOwn(job, 'container')) continue;
+    if (!isAllowedRunner(job)) continue;
     if (!hasValidJobMatrix(job)) continue;
 
     const jobDefaults = resolveDefaultsRun(job.defaults);
@@ -1274,6 +1282,8 @@ export function assertSelfPinned(yamlText) {
     'lint-and-typecheck must not set continue-on-error',
   );
   assert.equal(hasOwn(job, 'env'), false, 'lint-and-typecheck job must not set job-level env:');
+  assert.equal(hasOwn(job, 'container'), false, 'lint-and-typecheck job must not set container:');
+  assert.equal(isAllowedRunner(job), true, 'lint-and-typecheck job must use an allowed POSIX GitHub-hosted runner');
   assert.equal(hasOwn(job, 'strategy'), false, 'lint-and-typecheck job must not declare strategy/matrix');
 
   const jobDefaults = resolveDefaultsRun(job.defaults);
@@ -2569,7 +2579,7 @@ ${body}
     ]) {
       assert.throws(
         () => auditWorkspacesAgainstWorkflow(dbWs, badYaml),
-        /must be lowercase/,
+        /must be ASCII lowercase/,
         'uppercase GHA schema key must throw in auditWorkspacesAgainstWorkflow',
       );
     }
@@ -2589,7 +2599,78 @@ ${body}
       '    steps:',
       '      - run: echo ok',
     ].join('\n');
-    assert.throws(() => assertSelfPinned(upperSelfPin), /must be lowercase/);
+    assert.throws(() => assertSelfPinned(upperSelfPin), /must be ASCII lowercase/);
+  });
+
+  it('P285-14: negative controls — container: and non-POSIX runs-on (windows-latest/self-hosted/arrays/exprs) fail closed', () => {
+    const dbWs = [
+      { dir: 'packages/db', name: '@keyflow/db', scripts: { 'test:unit': 'vitest run' }, testFiles: ['packages/db/src/a.spec.ts'] },
+    ];
+
+    // 1. job.container bypass in both audit and self-pin
+    const containerYaml = [
+      'jobs:',
+      '  lint-and-typecheck:',
+      '    runs-on: ubuntu-latest',
+      '    container:',
+      '      image: node:22',
+      '      env:',
+      '        NODE_TEST_CONTEXT: child',
+      '    steps:',
+      '      - uses: actions/checkout@v7',
+      `      - run: node --test ${SELF_SPEC_REL}`,
+      '      - run: pnpm install --frozen-lockfile',
+      '  test-web-api:',
+      '    runs-on: ubuntu-latest',
+      '    container: node:22',
+      '    steps:',
+      '      - run: pnpm --filter @keyflow/db test:unit',
+      '  ci-verdict:',
+      '    needs: [lint-and-typecheck, test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.ok(
+      auditWorkspacesAgainstWorkflow(dbWs, containerYaml).length > 0,
+      'job.container must fail closed in auditWorkspacesAgainstWorkflow',
+    );
+    assert.throws(() => assertSelfPinned(containerYaml), /container/);
+
+    // 2. Non-POSIX runs-on (windows-latest, self-hosted, array, expression)
+    for (const badRunner of ['windows-latest', 'self-hosted', '[ubuntu-latest]', '${{ matrix.os }}']) {
+      const badRunnerAudit = [
+        'jobs:',
+        '  test-web-api:',
+        `    runs-on: ${badRunner}`,
+        '    steps:',
+        '      - run: |',
+        '          pnpm --filter @keyflow/db test:unit',
+        '          git --version',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.ok(
+        auditWorkspacesAgainstWorkflow(dbWs, badRunnerAudit).length > 0,
+        `non-POSIX runs-on (${badRunner}) must fail closed in auditWorkspacesAgainstWorkflow`,
+      );
+
+      const badRunnerSelfPin = [
+        'jobs:',
+        '  lint-and-typecheck:',
+        `    runs-on: ${badRunner}`,
+        '    steps:',
+        '      - uses: actions/checkout@v7',
+        `      - run: node --test ${SELF_SPEC_REL}`,
+        '      - run: pnpm install --frozen-lockfile',
+        '  ci-verdict:',
+        '    needs: [lint-and-typecheck]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.throws(() => assertSelfPinned(badRunnerSelfPin), /POSIX GitHub-hosted runner/);
+    }
   });
 });
 
