@@ -2,12 +2,14 @@
 
 import { BarChart3, TrendingUp, PieChart, Wallet, Store } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { GeneratedReport } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatCurrency } from "./report-types";
 import { MetricCard, DataTable, NarrativeSection, ProgressBar, CollapsibleSection } from "./shared-components";
 
 export function ExpensesView({ report }: { report: GeneratedReport }) {
+  const router = useRouter();
   const m = report.metrics;
   const c = report.comparison;
   return (
@@ -76,7 +78,7 @@ export function ExpensesView({ report }: { report: GeneratedReport }) {
                 title="No vendor data"
                 description="No vendor expenses found for this period."
                 actionLabel="Go to Expenses"
-                onAction={() => { window.location.href = "/app/expenses"; }}
+                onAction={() => { router.push("/app/expenses"); }}
                 tip="Assign vendors to expenses to track spending per supplier."
               />
             }

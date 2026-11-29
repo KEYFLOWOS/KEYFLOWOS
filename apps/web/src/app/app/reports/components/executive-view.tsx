@@ -16,6 +16,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { GeneratedReport } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -23,6 +24,7 @@ import { formatCurrency, formatDate } from "./report-types";
 import { MetricCard, DataTable, NarrativeSection, ProgressBar, CollapsibleSection } from "./shared-components";
 
 export function ExecutiveView({ report }: { report: GeneratedReport }) {
+  const router = useRouter();
   const m = report.metrics;
   const c = report.comparison;
 
@@ -137,7 +139,7 @@ export function ExecutiveView({ report }: { report: GeneratedReport }) {
               title="No client data"
               description="No revenue data found for this period. Try selecting a wider date range."
               actionLabel="Go to Invoices"
-              onAction={() => { window.location.href = "/app/commerce?tab=invoices"; }}
+              onAction={() => { router.push("/app/commerce?tab=invoices"); }}
               tip="Client revenue is calculated from paid invoices."
             />
           }

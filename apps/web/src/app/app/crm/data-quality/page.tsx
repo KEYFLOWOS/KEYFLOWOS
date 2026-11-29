@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   AlertTriangle,
@@ -62,6 +63,7 @@ function scoreColor(score: number | null | undefined) {
 }
 
 export default function DataQualityPage() {
+  const router = useRouter();
   const [businessId, setBusinessId] = useState<string | null>(() => getStoredBusinessId());
   const [stats, setStats] = useState<DataQualityStats | null>(null);
   const [issues, setIssues] = useState<DataQualityIssue[]>([]);
@@ -111,7 +113,36 @@ export default function DataQualityPage() {
     }
   }, [businessId, filterKinds, search]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [statsRes, issuesRes] = await Promise.all([
+          fetchDataQualityStats(businessId),
+          fetchDataQualityIssues(businessId, { kinds: filterKinds.length ? filterKinds : undefined, search: search.trim() || undefined, limit: 100 }),
+        ]);
+        if (cancelled) return;
+        if (statsRes.data) {
+          setStats(statsRes.data);
+          setStaleDays(statsRes.data.staleDays);
+        }
+        if (issuesRes.data) {
+          setIssues(issuesRes.data.items);
+          setTotal(issuesRes.data.total);
+          setError(null);
+        } else if (issuesRes.error) {
+          setError(issuesRes.error);
+        }
+        setSelected(new Set());
+      } catch (err) {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Failed to load");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [businessId, filterKinds, search]);
 
   const toggleKind = (kind: DataQualityKind) => {
     setFilterKinds((curr) => (curr.includes(kind) ? curr.filter((k) => k !== kind) : [...curr, kind]));
@@ -149,7 +180,7 @@ export default function DataQualityPage() {
       if (issue.kind === "suspected_duplicate") {
         const fix = issue.recommendedFix as { primaryId?: string; duplicateId?: string } | null;
         const url = `/app/crm/duplicates${fix?.primaryId && fix?.duplicateId ? `?primaryId=${fix.primaryId}&duplicateId=${fix.duplicateId}` : ""}`;
-        window.location.href = url;
+        router.push(url);
         return;
       }
       const { data, error: err } = await applyDataQualityFix(businessId, issue.id);
@@ -445,13 +476,15 @@ function CleanWizard({ businessId, onClose }: { businessId: string; onClose: () 
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    fetchDataQualityWizard(businessId, 25)
-      .then(({ data }) => {
+    (async () => {
+      try {
+        const { data } = await fetchDataQualityWizard(businessId, 25);
         if (cancelled) return;
         setItems((data?.items ?? []) as DataQualityIssue[]);
-      })
-      .finally(() => { if (!cancelled) setLoading(false); });
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
     return () => { cancelled = true; };
   }, [businessId]);
 

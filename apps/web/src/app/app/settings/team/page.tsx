@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users,
@@ -769,6 +770,7 @@ function ActivityFeed({
 }
 
 export default function TeamSettingsPage() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<Tab>("members");
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   // FAILURE-KIT: what the team read answered. A refusal is "no access", a failed load says so; neither is an empty team.
@@ -1032,7 +1034,7 @@ export default function TeamSettingsPage() {
               <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">{invitedCount} invited</span>
             )}
           </div>
-          <Button size="sm" variant="subtle" onClick={() => window.location.href = "/app/structure?tab=assignments"}>
+          <Button size="sm" variant="subtle" onClick={() => router.push("/app/structure?tab=assignments")}>
             <Network className="h-3.5 w-3.5 mr-1.5" />
             Structure
           </Button>
