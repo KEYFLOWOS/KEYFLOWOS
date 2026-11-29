@@ -320,6 +320,31 @@ describe("W7-WEB-OPS-SCOPE (D-40, D-96): the nav's procurement entry follows the
     await waitFor(() => expect(statsReads).toContain(OTHER));
     await waitFor(() => expect(entries("Purchasing")).toEqual(EVERYWHERE));
   });
+
+  // P325 R1 (WEDGE N1): the afterEach drain, pinned. WOS-N10 ends while its 503 is still backing off, and drains nothing
+  // itself (as WOS-N03 did before P325); WOS-N11, the next case, probes the same business. Only the file's afterEach
+  // drain keeps WOS-N10's read from outliving it: without it, WOS-N11's probe joins that read (lib/api.ts's shared
+  // in-flight GET) instead of sending its own, and is answered late, or never once the fake timers are gone.
+  it("[WOS-N10] a case may end with its 503 still backing off (it drains nothing itself)", async () => {
+    const { statsReads, statsAnswered } = serve({});
+    renderNav();
+    await waitFor(() => expect(statsReads).toContain(BIZ));
+    await waitFor(() => expect(statsAnswered).toContain(BIZ));
+    // The first attempt is answered (503); its retries are still pending when the case ends.
+    expect(statsAnswered.filter((b) => b === BIZ).length, "only the first attempt has landed").toBeLessThan(4);
+  });
+
+  it("[WOS-N11] the next case's probe of that business is its own read, sent at once and answered by this case's server", async () => {
+    const { statsReads, statsAnswered } = serve({ [BIZ]: forbidden(BIZ, "none") });
+    renderNav();
+    // No timer is advanced here: a probe joined to WOS-N10's backing-off read would wait for its next retry (300 ms and
+    // up). Its own read is sent on mount.
+    for (let i = 0; i < 10 && statsReads.length === 0; i += 1) await act(async () => { await Promise.resolve(); });
+    expect(statsReads, "this case's own read of the business, sent on mount").toEqual([BIZ]);
+    await waitFor(() => expect(statsAnswered).toEqual([BIZ]));
+    await waitFor(() => expect(entries("Purchasing")).toEqual(NOWHERE));
+    expect(statsReads, "one read, this case's").toEqual([BIZ]);
+  });
 });
 
 /** A business that is no longer one of the member's: still stored, until refreshWorkspace replaces it. */
