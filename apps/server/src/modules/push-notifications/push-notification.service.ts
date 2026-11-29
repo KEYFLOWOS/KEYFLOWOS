@@ -279,10 +279,11 @@ export class PushNotificationService {
             logoutSecByUser.set(uid, logoutRevocationCutoff(logoutMarker, nowMs, pttl));
           }
           if (adminMarker !== null) {
-            const parsedMs = Number(adminMarker);
-            if (Number.isFinite(parsedMs) && parsedMs > 0) {
-              adminMsByUser.set(uid, parsedMs);
-            }
+            const parsedMs = /^\d+$/.test(adminMarker) ? Number(adminMarker) : NaN;
+            adminMsByUser.set(
+              uid,
+              Number.isSafeInteger(parsedMs) && parsedMs >= 1_000_000_000_000 ? parsedMs : nowMs,
+            );
           }
         } catch (err: unknown) {
           this.logger.warn(

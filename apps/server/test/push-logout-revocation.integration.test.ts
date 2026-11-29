@@ -346,6 +346,23 @@ describe('P361 FG-PUSH-ROWS-ON-LOGOUT (real Postgres + Redis)', () => {
       // Both surviving pre-revocation rows were pruned.
       expect(await db.pushSubscription.count({ where: { userId: ID.cutoffUser } })).toBe(0);
       expect(await db.pushSubscription.count({ where: { userId: ID.redisRevoked } })).toBe(0);
+
+      // Corrupt / non-ms admin:user:<uid>:revokedAt value fails closed to nowMs and prunes.
+      await db.pushSubscription.create({
+        data: {
+          userId: ID.redisRevoked,
+          businessId: ID.bizA,
+          endpoint: `https://fcm.googleapis.com/fcm/send/${P}redisrev-corrupt-admin`,
+          p256dh: 'r-p256dh',
+          auth: 'r-auth',
+          updatedAt: staleTime,
+        },
+      });
+      await redis.del(logoutRevocationKey(ID.redisRevoked));
+      await redis.set(`admin:user:${ID.redisRevoked}:revokedAt`, 'corrupt-value');
+      expect(await pushService.sendToUser(ID.redisRevoked, { title: 't', body: 'b' })).toEqual({ sent: 0, failed: 0 });
+      expect(sendSpy).not.toHaveBeenCalled();
+      expect(await db.pushSubscription.count({ where: { userId: ID.redisRevoked } })).toBe(0);
     } finally {
       sendSpy.mockRestore();
       await db.user.update({ where: { id: ID.cutoffUser }, data: { metaData: {} } }).catch(() => undefined);
