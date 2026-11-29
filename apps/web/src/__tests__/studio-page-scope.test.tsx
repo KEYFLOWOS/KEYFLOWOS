@@ -25,6 +25,7 @@ import React from "react";
 import fs from "node:fs";
 import path from "node:path";
 import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 const nav = vi.hoisted(() => ({
   redirect: vi.fn(),
@@ -90,7 +91,8 @@ async function renderRoute(route: string) {
   expect(fs.existsSync(file), `a page serves ${route}`).toBe(true);
   const { default: Page } = (await import(/* @vite-ignore */ file)) as { default: React.ComponentType };
   render(<Page />);
-  await new Promise((r) => setTimeout(r, 30));
+  // P297: the page's first reads land inside act (the wait was outside it, so their updates warned)
+  await settle(30);
 }
 
 /** The entries /studio listed whose pages' reads need settings (or which the Settings index hides). */
