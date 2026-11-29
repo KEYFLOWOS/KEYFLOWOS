@@ -126,7 +126,7 @@ jobs:
       - name: Resolve thresholds for ${{ github.head_ref || github.event.merge_group.head_ref }}
         id: thresholds
         env:
-          BRANCH: ${{ github.head_ref || github.event.merge_group.head_ref }}
+          BRANCH: ${{ github.event_name == 'merge_group' && '' || github.head_ref }}
           DEFAULT_MAX_COMMITS: "25"
           DEFAULT_MAX_FILES: "50"
           DEFAULT_MAX_LINES: "0"
@@ -197,8 +197,12 @@ jobs:
 
       - name: Fail when thresholds exceeded
         if: steps.check.outputs.status != '0'
+        env:
+          HEAD_REF: ${{ github.head_ref || github.event.merge_group.head_ref }}
+          BASE_REF: ${{ github.event.pull_request.base.ref || github.event.merge_group.base_ref }}
+          REPO: ${{ github.repository }}
         run: |
-          echo "::error title=Branch divergence threshold exceeded::Head '${{ github.head_ref || github.event.merge_group.head_ref }}' has drifted past the configured thresholds vs '${{ github.event.pull_request.base.ref || github.event.merge_group.base_ref }}'. See https://github.com/${{ github.repository }}/blob/main/docs/branch-hygiene-policy.md#rule-5--detect-divergence-early for guidance, or add an override in .github/branch-divergence-overrides.yml."
+          echo "::error title=Branch divergence threshold exceeded::Head '${HEAD_REF}' has drifted past the configured thresholds vs '${BASE_REF}'. See https://github.com/${REPO}/blob/main/docs/branch-hygiene-policy.md#rule-5--detect-divergence-early for guidance, or add an override in .github/branch-divergence-overrides.yml."
           exit 1
 
   # ---------------------------------------------------------------------------

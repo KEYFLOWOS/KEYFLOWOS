@@ -52,10 +52,10 @@ fi
 if [[ "$BASE_SHA" == "$ZERO_SHA" ]] || [[ "$HEAD_SHA" == "$ZERO_SHA" ]]; then
   fail_input "All-zero SHA is not permitted for merge_group divergence checks."
 fi
-if [[ ! "$MAX_COMMITS" =~ ^[0-9]+$ ]] || [[ ! "$MAX_FILES" =~ ^[0-9]+$ ]] || [[ ! "$MAX_LINES" =~ ^[0-9]+$ ]]; then
-  fail_input "Thresholds must be non-negative integers (got commits=$MAX_COMMITS files=$MAX_FILES lines=$MAX_LINES)."
+if [[ ! "$MAX_COMMITS" =~ ^(0|[1-9][0-9]*)$ ]] || [[ ! "$MAX_FILES" =~ ^(0|[1-9][0-9]*)$ ]] || [[ ! "$MAX_LINES" =~ ^(0|[1-9][0-9]*)$ ]]; then
+  fail_input "Thresholds must be non-negative decimal integers without leading zeros (got commits=$MAX_COMMITS files=$MAX_FILES lines=$MAX_LINES)."
 fi
-if [[ ! -x "$DIV_BIN" ]] && [[ ! -f "$DIV_BIN" ]]; then
+if [[ ! -f "$DIV_BIN" ]]; then
   fail_input "Divergence script not found: $DIV_BIN"
 fi
 
@@ -113,12 +113,66 @@ check_pair() {
     echo
   } | tee -a "$REPORT_OUT"
 
-  if [[ "$rc" -eq 2 ]] || [[ -z "$json_out" ]]; then
+  if [[ "$rc" -ne 0 && "$rc" -ne 1 ]] || [[ -z "$json_out" ]]; then
     fail_input "check-branch-divergence.sh failed with exit $rc on entry $label ($ref_a..$ref_b)."
   fi
 
   ENTRIES_JSON+=("$json_out")
   if [[ "$rc" -ne 0 ]]; then
+    OVERALL_STATUS=1
+  fi
+}
+
+# Verify a merge commit's own tree diff against its first parent (prev_first_parent..commit)
+# so synthetic/evil merges or large conflict-resolution edits not present in p2 cannot bypass
+# MAX_FILES / MAX_LINES without incurring a false +1 commit-count penalty.
+check_merge_tree_diff() {
+  local label="$1"
+  local prev_sha="$2"
+  local merge_sha="$3"
+
+  local files ins del lines shortstat
+  files="$(git diff --name-only "$prev_sha" "$merge_sha" | wc -l | tr -d ' ')"
+  shortstat="$(git diff --shortstat "$prev_sha" "$merge_sha" 2>/dev/null || echo "")"
+  ins="$(echo "$shortstat" | grep -oE '[0-9]+ insertions' | head -1 | grep -oE '[0-9]+' || true)"
+  del="$(echo "$shortstat" | grep -oE '[0-9]+ deletions' | head -1 | grep -oE '[0-9]+' || true)"
+  ins="${ins:-0}"
+  del="${del:-0}"
+  lines="$((ins + del))"
+
+  local exceeded=()
+  if (( files > MAX_FILES )); then
+    exceeded+=("files:${files}>${MAX_FILES}")
+  fi
+  if (( MAX_LINES > 0 )) && (( lines > MAX_LINES )); then
+    exceeded+=("lines:${lines}>${MAX_LINES}")
+  fi
+
+  local entry_json
+  entry_json="$(printf '{"ref_a":"%s","sha_a":"%s","ref_b":"%s","sha_b":"%s","kind":"merge_tree","files_changed":%s,"insertions":%s,"deletions":%s,"thresholds":{"max_files":%s,"max_lines":%s},"exceeded":[' \
+    "$prev_sha" "$prev_sha" "$merge_sha" "$merge_sha" "$files" "$ins" "$del" "$MAX_FILES" "$MAX_LINES")"
+  local first=1
+  for x in "${exceeded[@]:-}"; do
+    [[ -z "$x" ]] && continue
+    if [[ "$first" -eq 1 ]]; then first=0; else entry_json+=","; fi
+    entry_json+="\"$x\""
+  done
+  entry_json+="]}"
+  ENTRIES_JSON+=("$entry_json")
+
+  {
+    echo "=== Entry: $label (merge tree diff) ==="
+    echo "  files changed: $files (max $MAX_FILES)"
+    echo "  diff lines:    +$ins / -$del (= $lines lines, max $MAX_LINES)"
+    if [[ "${#exceeded[@]}" -gt 0 ]]; then
+      echo "  EXCEEDED: ${exceeded[*]}"
+    else
+      echo "  status: OK"
+    fi
+    echo
+  } | tee -a "$REPORT_OUT"
+
+  if [[ "${#exceeded[@]}" -gt 0 ]]; then
     OVERALL_STATUS=1
   fi
 }
@@ -143,6 +197,7 @@ for commit in "${FIRST_PARENTS[@]}"; do
       pr_head="${parents[$idx]}"
       check_pair "merge:${commit:0:12}:parent${idx}:${pr_head:0:12}" "$BASE_RESOLVED" "$pr_head"
     done
+    check_merge_tree_diff "merge:${commit:0:12}:tree" "$prev_first_parent" "$commit"
   else
     if [[ -z "$linear_base" ]]; then
       linear_base="$prev_first_parent"
