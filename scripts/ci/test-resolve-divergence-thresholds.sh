@@ -153,6 +153,35 @@ run "anything" "$OVERRIDES_FILE"
 assert_eq "max_commits" "50"  "$MC"
 assert_eq "max_files"   "100" "$MF"
 
+# ---------------------------------------------------------------------------
+# Fixture 4: broad glob overrides must NEVER loosen merge_group queue refs.
+# ---------------------------------------------------------------------------
+cat > "$OVERRIDES_FILE" <<'EOF'
+overrides:
+  - branch: "*/main/*"
+    max_commits: 9999
+    max_files: 9999
+    reason: "Broad glob that would match merge queue ref without guard"
+    owner: test
+    expires: 2099-01-01
+  - branch: "*"
+    max_commits: 8888
+    max_files: 8888
+    reason: "Wildcard"
+    owner: test
+    expires: 2099-01-01
+EOF
+
+echo "Test 9: merge_group queue refs ignore all overrides (including broad globs)"
+run "refs/heads/gh-readonly-queue/main/pr-123-abcdef" "$OVERRIDES_FILE"
+assert_eq "max_commits" "50"  "$MC"
+assert_eq "max_files"   "100" "$MF"
+assert_eq "reason"      ""    "$NOTE"
+run "gh-readonly-queue/main/pr-123-abcdef" "$OVERRIDES_FILE"
+assert_eq "max_commits" "50"  "$MC"
+assert_eq "max_files"   "100" "$MF"
+assert_eq "reason"      ""    "$NOTE"
+
 echo
 echo "Results: $pass passed, $fail failed"
 [[ "$fail" -eq 0 ]] || exit 1
