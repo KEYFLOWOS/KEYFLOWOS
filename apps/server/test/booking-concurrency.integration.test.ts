@@ -314,7 +314,9 @@ beforeAll(async () => {
   // Same filter and pipe as app-bootstrap.ts, so status codes are the production ones.
   app.useGlobalFilters(new GlobalHttpExceptionFilter());
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-  await app.init();
+  // P289 (FG-MAIN-FLAKES): bind once on loopback so concurrent supertest requests
+  // never race on supertest's per-request listen()/close() lifecycle (ECONNRESET).
+  await app.listen(0, '127.0.0.1');
   bookingsService = moduleRef.get(BookingsService);
   keyBookings = moduleRef.get(BookingsAdapterService);
 
