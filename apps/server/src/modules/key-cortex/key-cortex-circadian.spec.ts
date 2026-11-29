@@ -16,6 +16,8 @@
  *   DST           handled by the tz database, not by offset arithmetic
  *   DEGRADATION   a bad timezone string must not stop the rhythm for everyone
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
 import { KeyCortexCircadianService } from './key-cortex-circadian.service';
 
@@ -140,10 +142,6 @@ describe('the rhythms actually use the clock', () => {
   // A clock nothing consults is a clock that does not exist — this repo's
   // signature defect.
   const engine = (() => {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const { readFileSync } = require('node:fs') as typeof import('node:fs');
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const { join } = require('node:path') as typeof import('node:path');
     return readFileSync(join(__dirname, 'key-proactive-engine.service.ts'), 'utf8');
   })();
 
