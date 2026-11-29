@@ -94,21 +94,28 @@ describe("P391: the pay link offers no Google Pay (there is no gateway behind it
     expect(browser.built, "the page asked the browser for a PaymentRequest").toBe(0);
   });
 
-  it("whatever the customer presses, Google's sheet is never shown or told \"success\", and no google_pay claim is posted", async () => {
-    render(<PaymentLinkPage />);
-    await screen.findByText("INV-3910");
-    await screen.findByRole("button", { name: /wipay/i });
-    // the Google Pay tile and its Pay button, if the page offers them (it did: the sheet, "success" and the claim)
-    const tile = screen.queryAllByRole("button", { name: /google pay/i }).find((b) => !/^pay /i.test((b.textContent ?? "").trim()));
-    if (tile) {
+  // R1 (review): every method the page offers is pressed, with its pay button, each on a page of its own; each press
+  // sends what it says it sends (so the case is not vacuous), and none sends google_pay or shows Google's sheet
+  for (const [method, tileName, expectSent] of [
+    ["bank transfer", /^bank transfer/i, (bodies: string[]) => bodies.some((b) => b.includes('"method":"bank_transfer"'))],
+    ["cash", /^cash/i, (bodies: string[]) => bodies.some((b) => b.includes('"method":"cash"'))],
+    ["WiPay", /wipay/i, (bodies: string[]) => bodies.length > 0],
+  ] as const) {
+    it(`R1: ${method}, chosen and paid, sends its own request, never google_pay, and never shows Google's sheet`, async () => {
+      render(<PaymentLinkPage />);
+      await screen.findByText("INV-3910");
+      const tile = await screen.findByRole("button", { name: tileName });
       await act(async () => { fireEvent.click(tile); });
-      const pay = screen.queryAllByRole("button", { name: /with google pay/i })[0];
-      if (pay) await act(async () => { fireEvent.click(pay); await new Promise((r) => setTimeout(r, 30)); });
-    }
-    expect(browser.shown, "Google's payment sheet was shown").toBe(0);
-    expect(browser.completed, "the page told Google's sheet a payment succeeded").toEqual([]);
-    expect(posts.filter((p) => JSON.stringify(p.body ?? "").includes("google_pay")), "a google_pay claim was posted").toEqual([]);
-  });
+      const pay = screen.getAllByRole("button").filter((b) => /^(confirm|pay |i.?ve paid)/i.test((b.textContent ?? "").trim())).at(-1);
+      expect(pay, `${method}: no pay button once chosen`).toBeTruthy();
+      await act(async () => { fireEvent.click(pay!); await new Promise((r) => setTimeout(r, 30)); });
+      const bodies = posts.map((p) => JSON.stringify(p.body ?? ""));
+      expect(expectSent(bodies), `${method}: the press sent nothing of its own (${JSON.stringify(posts)})`).toBe(true);
+      expect(bodies.filter((b) => /google_?pay/i.test(b)), "a Google Pay claim was posted").toEqual([]);
+      expect(browser.built + browser.shown, "a PaymentRequest was built or shown").toBe(0);
+      expect(browser.completed, "the page told Google's sheet a payment succeeded").toEqual([]);
+    });
+  }
 
   it("no web source builds a PaymentRequest, names google_pay or Google's pay method, or completes a sheet with \"success\"", () => {
     const SRC = join(__dirname, "..", "..", "..", "..");
@@ -119,9 +126,20 @@ describe("P391: the pay link offers no Google Pay (there is no gateway behind it
         return /\.(?:[cm]?[jt]sx?)$/.test(e.name) ? [p] : [];
       });
     })(SRC);
-    const offenders = files
-      .filter((f) => /\bnew\s+PaymentRequest\b|google_pay|google\.com\/pay|\.complete\(\s*["'`]success["'`]\s*\)/.test(readFileSync(f, "utf8")))
-      .map((f) => relative(SRC, f));
+    // R1: through window/globalThis, any spelling of the method, any visible copy (comments are not copy), and a
+    // payment sheet completed with any result
+    const code = (f: string) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+    const CENSUS = /\bnew\s+(?:\w+\.)*PaymentRequest\b|\bPaymentRequest\s*\(|google_?pay|google\.com\/pay|google\s+pay|\.complete\(\s*(?:["'`]\w+["'`]|\w+)\s*\)/i;
+    const offenders = files.filter((f) => CENSUS.test(code(f))).map((f) => relative(SRC, f));
     expect(offenders).toEqual([]);
+    for (const line of ["new window.PaymentRequest(m, d)", "new globalThis.PaymentRequest(m, d)", "googlepay", "Google Pay", "GooglePay",
+      'response.complete("success")', "response.complete(result)", "{ method: 'google_pay' }"]) {
+      expect(CENSUS.test(line), `the census misses ${line}`).toBe(true);
+    }
+    expect(CENSUS.test("// the Google Pay option was removed".replace(/(^|[^:])\/\/.*$/gm, "$1")), "a comment is not copy").toBe(false);
+  });
+  it("R1: no build or env config names the removed Google Pay settings (nothing reads them)", () => {
+    const turbo = readFileSync(join(__dirname, "..", "..", "..", "..", "..", "..", "..", "turbo.json"), "utf8");
+    expect(turbo.match(/NEXT_PUBLIC_GOOGLE_PAY_\w+/g) ?? []).toEqual([]);
   });
 });
