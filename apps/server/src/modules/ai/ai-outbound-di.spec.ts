@@ -168,7 +168,13 @@ describe('P310 FG-KEY-OUTBOUND-DI: AiModule wires GmailService & WhatsAppService
   });
 
   it('P310-05: neutralizes CRLF header injection in subject and HTML-escapes body and fromName (SEC-P310-1, SEC-P310-2)', async () => {
-    const gmail = { sendEmail: vi.fn(async () => ({ messageId: 'gmail_p310_sec' })) };
+    const gmail = {
+      sendEmail: vi.fn(
+        async (_msg: { businessId: string; to: string; subject: string; htmlBody: string; textBody: string }) => ({
+          messageId: 'gmail_p310_sec',
+        }),
+      ),
+    };
     const whatsapp = { sendMessage: vi.fn(async () => ({ success: true, messageId: 'wa_p310_sec' })) };
     const timeline = { recordContactEvent: vi.fn(async () => undefined) };
     const events = { emit: vi.fn() };
