@@ -81,7 +81,9 @@ describe("P297: a created invoice the list already holds is shown once", () => {
     render(<Panel initial={[invoice("inv_a", "SENT", 10), invoice("inv_known", "DRAFT", 99), invoice("inv_b", "PAID", 20)]} />);
     fireEvent.click(await screen.findByRole("button", { name: /^Create Invoice$/ }));
     await waitFor(() => expect(screen.queryByRole("button", { name: /^(Create Invoice|Saving\.\.\.)$/ })).toBeNull());
-    expect(shown.current.map((i) => i.id)).toEqual(["inv_known", "inv_a", "inv_b"]);
+    // P297 R3 (census, 1 run in 5 under load): the form can close a commit before the list does; the list is read
+    // once it has committed (the same expectation, not a weaker one)
+    await waitFor(() => expect(shown.current.map((i) => i.id)).toEqual(["inv_known", "inv_a", "inv_b"]));
     expect(shown.current[0].total, "the row is the create's answer").toBe(112.5);
   });
   it("control: a new invoice goes in front of the list", async () => {
@@ -89,6 +91,6 @@ describe("P297: a created invoice the list already holds is shown once", () => {
     render(<Panel initial={[invoice("inv_a", "SENT", 10)]} />);
     fireEvent.click(await screen.findByRole("button", { name: /^Create Invoice$/ }));
     await waitFor(() => expect(screen.queryByRole("button", { name: /^(Create Invoice|Saving\.\.\.)$/ })).toBeNull());
-    expect(shown.current.map((i) => i.id)).toEqual(["inv_new", "inv_a"]);
+    await waitFor(() => expect(shown.current.map((i) => i.id)).toEqual(["inv_new", "inv_a"]));
   });
 });
