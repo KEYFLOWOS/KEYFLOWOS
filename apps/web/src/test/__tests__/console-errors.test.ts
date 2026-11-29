@@ -169,9 +169,9 @@ describe("P297: the files the check does not cover yet (CONSOLE_CHECK_PENDING)",
   });
   it("the list is exactly the files that remain (one added fails here; a batch that lands removes its own)", () => {
     const batches = listed.filter((f) => CONSOLE_CHECK_PENDING[f].startsWith("P297 act() batch")).length;
-    // shrinks with each batch's commit, to 0 (batch 1: 55 to 40; batch 2: 40 to 25)
-    expect(batches).toBe(25);
-    expect(listed.length).toBe(25 + CONSOLE_CHECK_LAUNCH_EXCEPTIONS.length);
+    // shrinks with each batch's commit, to 0 (batch 1: 55 to 40; batch 2: 40 to 25; batch 3: 25 to 10)
+    expect(batches).toBe(10);
+    expect(listed.length).toBe(10 + CONSOLE_CHECK_LAUNCH_EXCEPTIONS.length);
     for (const f of CONSOLE_CHECK_LAUNCH_EXCEPTIONS) expect(listed, f).toContain(f);
   });
   it("round 2: the exact entries, named (a swap, or one added to both lists, fails here)", () => {
@@ -179,25 +179,10 @@ describe("P297: the files the check does not cover yet (CONSOLE_CHECK_PENDING)",
       "app/app/__tests__/newly-reachable-screens-mount.test.tsx",
       "app/app/__tests__/release0-journey.test.tsx",
       "app/app/commerce/templates/__tests__/document-templates-refusal.test.tsx",
-      "app/app/onboarding/__tests__/manual-setup-write-fence.test.tsx",
-      "app/app/payments/__tests__/payments-manual-refund.test.tsx",
-      "app/app/reports/components/__tests__/cash-flow-forecast-r1.test.tsx",
-      "app/app/settings/__tests__/settings-index.test.tsx",
-      "app/app/settings/__tests__/settings-layout-access.test.tsx",
       "app/app/settings/business/__tests__/billing-tab-owner-only.test.tsx",
       "app/app/settings/business/payments-tab.spec.tsx",
-      "app/app/settings/notifications/__tests__/notifications-push-moved.test.tsx",
-      "app/app/settings/profile/__tests__/account-page.test.tsx",
-      "app/app/settings/security/__tests__/security-audit-truth.test.tsx",
-      "app/app/settings/team/__tests__/team-page-states.test.tsx",
-      "app/app/store/__tests__/trust-copy-true-only-r6.test.tsx",
-      "app/app/store/components/__tests__/catalog-manager-bulk-running-r6.test.tsx",
-      "app/app/store/components/__tests__/orders-complete-offline.test.tsx",
       "app/app/templates/__tests__/templates-apply-refusal.test.tsx",
       "app/app/whatsapp/__tests__/whatsapp-status-access.test.tsx",
-      "app/book/[slug]/__tests__/booking-reuse-divergence.test.tsx",
-      "app/book/[slug]/__tests__/booking-reuse-held-slot.test.tsx",
-      "app/book/[slug]/__tests__/store-checkout-gate.test.tsx",
       "app/book/[slug]/__tests__/storefront-booking-invoice-link.test.tsx",
       "app/book/[slug]/__tests__/trust-badges-true-only-checkout.test.tsx",
       "app/book/[slug]/__tests__/trust-badges-true-only-r1.test.tsx",
