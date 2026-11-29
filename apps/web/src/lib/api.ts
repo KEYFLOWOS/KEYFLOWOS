@@ -194,9 +194,27 @@ function handleErrorResponse<T>(data: unknown, statusText: string, status?: numb
  * /businesses//... or reach a list route with an empty detail id. See
  * lib/api/_defaults.ts unsendableRequest.
  */
-/** The Authorization header a request sent now would carry ({} when signed out). */
-export function authHeadersNow(): Record<string, string> {
-  return getAuthHeaders();
+export async function apiPost<T>({ path, body, init }: FetchOptions): Promise<ApiResponse<T>> {
+  const refused = unsendableRequest(path, body);
+  if (refused) return refused;
+  const { headers: initHeaders, ...restInit } = init ?? {};
+  const headers = buildHeaders(initHeaders);
+
+  try {
+    const res = await fetchWithRefresh(`${API_BASE}${path}`, {
+      method: "POST",
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+      ...restInit,
+    });
+    const data: unknown = await res.json().catch(() => null);
+    if (!res.ok) return handleErrorResponse<T>(data, res.statusText, res.status, path);
+    return { data: data as T, error: null };
+  } catch (error: unknown) {
+    warnUnreachable(error);
+    const message = error instanceof Error ? error.message : "Network error";
+    return { data: null, error: message };
+  }
 }
 
 /**
@@ -231,29 +249,6 @@ export async function apiPostOnce<T>({ path, body, authorization, signal }: {
     return { data: data as T, error: null };
   } catch (error: unknown) {
     return { data: null, error: error instanceof Error ? error.message : "Network error" };
-  }
-}
-
-export async function apiPost<T>({ path, body, init }: FetchOptions): Promise<ApiResponse<T>> {
-  const refused = unsendableRequest(path, body);
-  if (refused) return refused;
-  const { headers: initHeaders, ...restInit } = init ?? {};
-  const headers = buildHeaders(initHeaders);
-
-  try {
-    const res = await fetchWithRefresh(`${API_BASE}${path}`, {
-      method: "POST",
-      headers,
-      body: body ? JSON.stringify(body) : undefined,
-      ...restInit,
-    });
-    const data: unknown = await res.json().catch(() => null);
-    if (!res.ok) return handleErrorResponse<T>(data, res.statusText, res.status, path);
-    return { data: data as T, error: null };
-  } catch (error: unknown) {
-    warnUnreachable(error);
-    const message = error instanceof Error ? error.message : "Network error";
-    return { data: null, error: message };
   }
 }
 

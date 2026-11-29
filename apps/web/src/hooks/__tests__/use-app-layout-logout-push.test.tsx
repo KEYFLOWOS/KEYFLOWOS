@@ -54,7 +54,7 @@ vi.mock("@/lib/api", () => ({
   // behaviour is pinned against the real lib/api.ts in use-app-layout-logout-push-r2.test.tsx). Here it is the same
   // recorded call, so these cases read as before.
   apiPostOnce: (opts: { path: string; body: unknown }) => apiPost({ path: opts.path, body: opts.body }),
-  authHeadersNow: () => {
+  getAuthHeaders: () => {
     const token = window.localStorage.getItem("kf_token");
     return token ? { Authorization: `Bearer ${token}` } : {};
   },

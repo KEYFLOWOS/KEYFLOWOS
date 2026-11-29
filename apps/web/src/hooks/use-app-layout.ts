@@ -17,7 +17,7 @@ import {
   canOpenOwnerConsole,
   BUSINESS_CHANGED_EVENT,
 } from "@/lib/workspace";
-import { apiGet, apiPatch, apiPost } from "@/lib/api";
+import { apiGet, apiPatch, apiPostOnce, getAuthHeaders } from "@/lib/api";
 import { releaseDevicePushOnSignOut } from "@/hooks/use-push-notifications";
 // The nav's reader of what the business sells (BIZ-SETTINGS-WEB). Not the settings page's hook of the same name
 // (app/app/settings/business/use-business-settings.ts).
@@ -102,7 +102,12 @@ export interface AppLayoutState {
   clearPlanLimit: () => void;
 
   handleLogout: () => void;
+  /** P241 R3: a sign-out is under way (the push release and the logout); its controls say so and are disabled. */
+  signingOut: boolean;
 }
+
+/** P241 R3: how long sign-out waits on the server's logout before it clears the session anyway. */
+export const SIGN_OUT_LOGOUT_TIMEOUT_MS = 5_000;
 
 export function useAppLayout(): AppLayoutState {
   const pathname = usePathname();
@@ -410,26 +415,49 @@ export function useAppLayout(): AppLayoutState {
     setUnreadCount(0);
   }, []);
 
+  const [signingOut, setSigningOut] = useState(false);
+  const signingOutRef = useRef(false);
   const handleLogout = useCallback(async () => {
-    // FU-UNDO-TOAST-SIGNOUT (D-283): the member chose to leave, so the session's toasts (a pending Undo among them) go
-    // now, not once the server answers; clearStoredBusinessId below dismisses any raised meanwhile.
-    dismissSessionToasts();
-    // FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT (D-319 Q44): the device's push goes with the session, asked while the session is
-    // still valid. Bounded and never throws, so sign-out never waits on it for long; null (nothing to release) is not
-    // awaited, so such a sign-out goes on in the same tick.
-    const pushReleased = releaseDevicePushOnSignOut(getStoredBusinessId());
-    if (pushReleased) await pushReleased;
+    // P241 R3 (review A, NIT 4): one sign-out at a time; a second press while one is under way does nothing.
+    if (signingOutRef.current) return;
+    signingOutRef.current = true;
+    setSigningOut(true);
     try {
-      // apiPost takes ONE options object; apiPatch two lines up is positional.
-      // That asymmetry is the whole bug — TS2554, which skipped every downstream
-      // CI job and blocked the deploy.
-      await apiPost({ path: "/identity/logout", body: {} });
-    } catch {
-      // Best-effort server-side revocation. Always clear local state so the
-      // user is not trapped if the API is unreachable.
+      // FU-UNDO-TOAST-SIGNOUT (D-283): the member chose to leave, so the session's toasts (a pending Undo among them) go
+      // now, not once the server answers; clearStoredBusinessId below dismisses any raised meanwhile.
+      dismissSessionToasts();
+      // P241 R3 (review A, MAJOR, security): the session signing out is the one stored now. Sign-out waits on the push
+      // release below (up to 3 s), and another member may sign in meanwhile (another tab): the logout must carry this
+      // session's Authorization, read now, and neither revoke nor wipe theirs.
+      const authorization = getAuthHeaders().Authorization;
+      // FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT (D-319 Q44): the device's push goes with the session, asked while the session is
+      // still valid. Bounded and never throws, so sign-out never waits on it for long; null (nothing to release) is not
+      // awaited, so such a sign-out goes on in the same tick.
+      const pushReleased = releaseDevicePushOnSignOut(getStoredBusinessId());
+      if (pushReleased) await pushReleased;
+      if (getAuthHeaders().Authorization !== authorization) {
+        // Another session is stored now: it is not this sign-out's to revoke or clear.
+        router.push("/auth/login");
+        return;
+      }
+      if (authorization) {
+        // Best-effort server-side revocation, sent once with this session's Authorization (apiPostOnce: no refresh, no
+        // retry, no kf:unauthorized; a 401 is a plain failure) and bounded, so an unreachable API never traps the member.
+        const aborter = new AbortController();
+        const timer = setTimeout(() => aborter.abort(), SIGN_OUT_LOGOUT_TIMEOUT_MS);
+        try {
+          await apiPostOnce({ path: "/identity/logout", body: {}, authorization, signal: aborter.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      // Always clear local state, whatever the server said.
+      clearStoredBusinessId();
+      router.push("/auth/login");
+    } finally {
+      signingOutRef.current = false;
+      setSigningOut(false);
     }
-    clearStoredBusinessId();
-    router.push("/auth/login");
   }, [router]);
 
   useEffect(() => {
@@ -490,6 +518,7 @@ export function useAppLayout(): AppLayoutState {
     planLimitHit,
     clearPlanLimit,
     handleLogout,
+    signingOut,
   };
 }
 

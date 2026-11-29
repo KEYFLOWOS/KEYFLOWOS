@@ -28,7 +28,7 @@
  *   browser sweep (e2e/sweep-push-optin.spec.ts), which fakes the ServiceWorkerContainer. Nothing in the app sets it.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { apiGet, apiPost, apiPostOnce, authHeadersNow } from '@/lib/api';
+import { apiGet, apiPost, apiPostOnce, getAuthHeaders } from '@/lib/api';
 
 export type PushStatus =
   /** Reading this device's state. */
@@ -109,13 +109,13 @@ export function releaseDevicePushOnSignOut(
   // bound (apiPostOnce: no 401 -> refresh -> retry, no kf:unauthorized). Through apiPost, a 401 answered near or after
   // the bound refreshed and retried outside these guards: it wrote this member's rotated tokens over the next member's,
   // or spent the next member's refresh token and removed their row, or signed them out.
-  const authorization = authHeadersNow().Authorization;
+  const authorization = getAuthHeaders().Authorization;
   if (!authorization) return null;
   const aborter = new AbortController();
   let timedOut = false;
   // R2: the session is the Authorization the requests carry (an admin token, else the member's), so a change of either
   // is another session.
-  const stillThisSession = () => !timedOut && authHeadersNow().Authorization === authorization;
+  const stillThisSession = () => !timedOut && getAuthHeaders().Authorization === authorization;
   const release = async () => {
     const sub = await currentSubscription();
     if (!sub || !stillThisSession()) return;

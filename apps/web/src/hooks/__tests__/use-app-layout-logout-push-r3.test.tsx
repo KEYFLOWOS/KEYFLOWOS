@@ -148,7 +148,10 @@ describe("P241 R3: sign-out acts only on the session that signed out (review A M
     await signOutAndRun(10_000);
 
     // At 7f82ff8a: POST /identity/logout at 2500 ms with Bearer token-B1 (the server revokes B), then B's tokens wiped.
-    expect(sent.filter((s) => B_CREDENTIALS.test(`${s.auth} ${s.body}`)).map((s) => `${s.path} ${s.auth}`), "requests with B's credentials").toEqual([]);
+    // Sign-out's own requests (B's session goes on making its own reads, which are B's).
+    const signOuts = sent.filter((s) => /\/identity\/logout$|\/identity\/refresh$|\/push\/unsubscribe$/.test(s.path));
+    expect(signOuts.filter((s) => B_CREDENTIALS.test(`${s.auth} ${s.body}`)).map((s) => `${s.path} ${s.auth}`), "sign-out requests with B's credentials").toEqual([]);
+    expect(signOuts.filter((s) => s.path.endsWith("/identity/logout")), "no logout: the session stored now is not the one that signed out").toEqual([]);
     expect(window.localStorage.getItem("kf_token")).toBe("token-B1");
     expect(window.localStorage.getItem("kf_refresh_token")).toBe("refresh-B1");
     expect(window.localStorage.getItem("kf_business_id")).toBe("biz-of-B");
