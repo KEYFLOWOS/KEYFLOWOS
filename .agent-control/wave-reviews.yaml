@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-wave-m139"
+reviewed_head: "abaeda67dd22eb5d909fe40b9d44d8429d275e08"
+control_room_issue: 273
+packets:
+  - "P297a"
+return_comments:
+  - 7262951122
+reviews:
+  - reviewer_id: "097b1bae0cb0893ff35007b35c773f5d"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "abaeda67dd22eb5d909fe40b9d44d8429d275e08"
+  - reviewer_id: "f167c110cc28ef66baa3caa4de68cf71"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "abaeda67dd22eb5d909fe40b9d44d8429d275e08"

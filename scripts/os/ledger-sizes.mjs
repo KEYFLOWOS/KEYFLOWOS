@@ -99,6 +99,14 @@ export const LEDGERS = [
   { name: 'release0.explained_v1_scope', file: 'scripts/proof-admission/release0-index.json', property: 'explained', where: { key: 'status', value: 'V1-SCOPE' }, kind: 'json-array', direction: 'shrink' },
   // P287 (FG-E2E-NEVER-RUN): shrink-only Playwright spec exemption ledger.
   { name: 'ci.playwright_spec_exemptions', file: 'scripts/ci/playwright-spec-exemptions.json', property: 'exemptions', kind: 'json-array', direction: 'shrink' },
+  // P308b (FU-OVERLAY-STACK-APP-WIDE): shrink-only overlay-stack census exemptions & allowlists.
+  { name: 'web.overlay_stack_exempt', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census.test.ts', constant: 'NON_OVERLAY_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
+  { name: 'web.overlay_stack_exempt_r2', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r2.test.ts', constant: 'OVERLAY_STACK_EXEMPT', kind: 'strings', direction: 'shrink' },
+  { name: 'web.overlay_stack_close_topmost_r2', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r2.test.ts', constant: 'CLOSE_TOPMOST_ONLY_ALLOWLIST', kind: 'strings', direction: 'shrink' },
+  { name: 'web.overlay_stack_global_escape_r2', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r2.test.ts', constant: 'GLOBAL_ESCAPE_WITH_STACK_ALLOWLIST', kind: 'strings', direction: 'shrink' },
+  { name: 'web.overlay_stack_exempt_r3', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r3.test.ts', constant: 'OVERLAY_STACK_EXEMPT', kind: 'strings', direction: 'shrink' },
+  { name: 'web.overlay_stack_close_topmost_r3', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r3.test.ts', constant: 'CLOSE_TOPMOST_ONLY_ALLOWLIST', kind: 'strings', direction: 'shrink' },
+  { name: 'web.overlay_stack_global_escape_r3', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r3.test.ts', constant: 'GLOBAL_ESCAPE_WITH_STACK_ALLOWLIST', kind: 'strings', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
