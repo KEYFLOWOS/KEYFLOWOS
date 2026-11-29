@@ -82,6 +82,43 @@ async function currentSubscription(): Promise<PushSubscription | null> {
   return reg ? reg.pushManager.getSubscription() : null;
 }
 
+/** How long sign-out waits on releasing the device's push before it goes on without it. */
+export const SIGN_OUT_PUSH_TIMEOUT_MS = 3_000;
+
+/**
+ * FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT (owner ruling D-319, question 44): sign-out releases this device's push, so a shared
+ * device stops getting the member's alerts. Called while the session is still valid (before /identity/logout).
+ *
+ * The server first: POST .../push/unsubscribe removes the caller's own rows for the device's endpoint, in every
+ * business (unsubscribeOwn). Only when it removed one is the browser's subscription removed too; when it removed none
+ * (count 0) the subscription is another member's on a shared device, and when the request failed whose it is is not
+ * known, so in both cases it is left alone. Never throws, and never holds sign-out for more than `timeoutMs`.
+ *
+ * Returns null, at once, when there is nothing to release (no business, or a browser without push), so a sign-out on
+ * such a device goes on in the same tick, as it did before.
+ */
+export function releaseDevicePushOnSignOut(
+  businessId: string | null,
+  timeoutMs: number = SIGN_OUT_PUSH_TIMEOUT_MS,
+): Promise<void> | null {
+  if (!businessId || !pushSupported()) return null;
+  const release = async () => {
+    const sub = await currentSubscription();
+    if (!sub) return;
+    const { data: removed, error } = await apiPost<{ count?: unknown }>({
+      path: `/api/businesses/${encodeURIComponent(businessId)}/push/unsubscribe`,
+      body: { endpoint: sub.endpoint },
+    });
+    if (error || typeof removed?.count !== 'number' || removed.count < 1) return;
+    await sub.unsubscribe();
+  };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, timeoutMs);
+  });
+  return Promise.race([release().catch(() => undefined), timeout]).finally(() => clearTimeout(timer));
+}
+
 /** An active service worker registration to subscribe with (the app's worker, /sw.js, registered if it is not yet). */
 async function activeRegistration(): Promise<ServiceWorkerRegistration> {
   if (!(await navigator.serviceWorker.getRegistration())) {

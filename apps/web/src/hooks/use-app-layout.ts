@@ -18,6 +18,7 @@ import {
   BUSINESS_CHANGED_EVENT,
 } from "@/lib/workspace";
 import { apiGet, apiPatch, apiPost } from "@/lib/api";
+import { releaseDevicePushOnSignOut } from "@/hooks/use-push-notifications";
 // The nav's reader of what the business sells (BIZ-SETTINGS-WEB). Not the settings page's hook of the same name
 // (app/app/settings/business/use-business-settings.ts).
 import { BUSINESS_SETTINGS_FRESH_MS, actingMemberNow, useBusinessSettings } from "@/lib/business-settings";
@@ -413,6 +414,11 @@ export function useAppLayout(): AppLayoutState {
     // FU-UNDO-TOAST-SIGNOUT (D-283): the member chose to leave, so the session's toasts (a pending Undo among them) go
     // now, not once the server answers; clearStoredBusinessId below dismisses any raised meanwhile.
     dismissSessionToasts();
+    // FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT (D-319 Q44): the device's push goes with the session, asked while the session is
+    // still valid. Bounded and never throws, so sign-out never waits on it for long; null (nothing to release) is not
+    // awaited, so such a sign-out goes on in the same tick.
+    const pushReleased = releaseDevicePushOnSignOut(getStoredBusinessId());
+    if (pushReleased) await pushReleased;
     try {
       // apiPost takes ONE options object; apiPatch two lines up is positional.
       // That asymmetry is the whole bug — TS2554, which skipped every downstream
