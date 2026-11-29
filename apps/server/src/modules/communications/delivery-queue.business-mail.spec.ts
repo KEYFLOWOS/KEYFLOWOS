@@ -160,7 +160,7 @@ function harness(row: Row) {
         if (where.status && where.status !== row.status) return null;
         return { ...row };
       }),
-      findMany: vi.fn(async () => [{ status: row.status }]),
+      findMany: vi.fn(async (): Promise<Row[]> => [{ status: row.status }]),
     },
     deliveryEvent: {
       create: vi.fn(async ({ data }: Row) => { events.push(data); return data; }),

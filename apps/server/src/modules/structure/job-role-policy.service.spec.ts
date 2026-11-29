@@ -1156,7 +1156,15 @@ describe('V1-21b review 3 — KEY never exceeds HTTP on the same scope map (IC-1
             throw new Error('REACHED_WRITE');
           },
         }),
-        ...([{}, {}, {}, {}, {}, {}, {}, {}, {}] as never[]),
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
       );
 
     const OTHERS = { id: 'c_other', businessId: 'biz_1', deletedAt: null, ownerId: 'u_2', visibility: 'TEAM', shares: [] };
@@ -1384,7 +1392,15 @@ describe('V1-21b review 4 — KEY never exceeds HTTP for the same holder (DRV-1,
             throw new Error('REACHED_WRITE');
           },
         }),
-        ...([{}, {}, {}, {}, {}, {}, {}, {}, {}] as never[]),
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
+        {} as never,
       );
 
     // staffB's PRIVATE contact; the holder is u_1

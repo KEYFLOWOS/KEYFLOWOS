@@ -527,7 +527,7 @@ describe('MEM-CLASS-READ R1 Hardening Suite', () => {
     });
 
     it('KeyCortexAwarenessService pushes userId ownership filter into SQL WHERE clause', async () => {
-      const findMany = vi.fn(async () => []);
+      const findMany = vi.fn(async (_q: { where: Record<string, unknown> }) => []);
       const svc = new KeyCortexAwarenessService({
         client: { keyCortexMemory: { findMany } },
       } as any);
@@ -537,7 +537,7 @@ describe('MEM-CLASS-READ R1 Hardening Suite', () => {
         readerContext: CRM_CTX,
       });
       expect(findMany).toHaveBeenCalledTimes(1);
-      const where = (findMany.mock.calls[0][0] as { where: Record<string, unknown> }).where;
+      const where = findMany.mock.calls[0][0].where;
       expect(where.OR).toEqual([{ userId: null }, { userId: 'staff_crm' }]);
     });
 
