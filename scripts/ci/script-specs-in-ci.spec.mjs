@@ -261,10 +261,20 @@ function parseSimpleYamlScalar(raw) {
   return s;
 }
 
+/** True if the next non-empty line after `idx` is indented deeper than `baseIndent`. */
+function hasIndentedContinuation(lines, idx, baseIndent) {
+  for (let j = idx + 1; j < lines.length; j += 1) {
+    if (lines[j].trim() === '') continue;
+    return indentOf(lines[j]) > baseIndent;
+  }
+  return false;
+}
+
 /** Parse an inline `[a, b]` or block `- a` list for a YAML key at `keyIdx` with `keyIndent`. */
 function parseYamlList(lines, keyIdx, keyIndent) {
   const rawRest = lines[keyIdx].replace(/^[^:]*:/, '').trim();
   if (rawRest.startsWith('[')) {
+    if (hasIndentedContinuation(lines, keyIdx, keyIndent)) return null;
     const fm = /^\[([^\[\]#]*)\](?:\s+#.*)?$/.exec(rawRest);
     if (!fm) return null;
     const items = [];
@@ -279,14 +289,19 @@ function parseYamlList(lines, keyIdx, keyIndent) {
   }
   const rawAfterColon = stripInlineComment(rawRest);
   if (rawAfterColon) {
+    if (hasIndentedContinuation(lines, keyIdx, keyIndent)) return null;
     const val = parseSimpleYamlScalar(rawRest);
     return val === null ? null : [val];
   }
   const items = [];
+  let itemIndent = -1;
   for (let j = keyIdx + 1; j < lines.length; j += 1) {
     const line = lines[j];
     if (line.trim() === '') continue;
-    if (indentOf(line) <= keyIndent) break;
+    const ind = indentOf(line);
+    if (ind <= keyIndent) break;
+    if (itemIndent < 0) itemIndent = ind;
+    if (ind !== itemIndent) return null;
     const item = /^\s*-\s+(.+?)\s*$/.exec(line);
     if (!item) return null;
     const val = parseSimpleYamlScalar(item[1]);
@@ -436,8 +451,9 @@ export function parseWorkflowJobs(source) {
       }
       if (/^ {4}(?:['"]continue-on-error['"]|continue-on-error):/.test(l)) {
         const val = stripInlineComment(l.replace(/^ {4}(?:['"]continue-on-error['"]|continue-on-error):/, ''));
-        if (val !== 'false') continueOnError = true;
+        if (val !== 'false' || hasIndentedContinuation(block, k, 4)) continueOnError = true;
       } else if (/^ {4}(?:['"]if['"]|if):/.test(l)) {
+        if (hasIndentedContinuation(block, k, 4)) continueOnError = true;
         ifExprs.push(stripInlineComment(l.replace(/^ {4}(?:['"]if['"]|if):/, '')));
       }
     }
@@ -521,7 +537,7 @@ function gatingRunCommandsForJob(job) {
 
     // Block-mapping step: dynamically derive `stepKeyIndent` from the first key line
     // (handles `- key:`, `-   key:`, and `-\n  key:`), skip non-run block scalars,
-    // fail closed on unclosed multi-line quoted scalars / YAML tags/anchors, and extract `run:` directly.
+    // fail closed on folded `run: >`, multi-line plain-scalar continuations, and YAML tags/anchors.
     let stepKeyIndent = -1;
     let rejected = false;
     const stepRuns = [];
@@ -578,12 +594,21 @@ function gatingRunCommandsForJob(job) {
           }
           if (rejected) break;
         }
-        if (key === 'run' && /^[|>][+-]?$/.test(val)) {
+        // Only credit literal block scalars (`|`, `|-`, `|+`) for `run:`; folded scalars (`>`) join lines with spaces
+        // so a trailing `|| true` / `| cat` / `&` on the next line would swallow exit status.
+        if (key === 'run' && /^\|[+-]?$/.test(val)) {
           stepRuns.push({ line: job.startLine + step.startOffset + k + 1, text: block.join('\n') });
         }
         k = j - 1;
-      } else if (key === 'run') {
-        stepRuns.push({ line: job.startLine + step.startOffset + k + 1, text: rawRest });
+      } else {
+        // Non-block-scalar step value: fail closed if an indented continuation line follows (multi-line plain scalar).
+        if (hasIndentedContinuation(step.lines, k, stepKeyIndent)) {
+          rejected = true;
+          break;
+        }
+        if (key === 'run') {
+          stepRuns.push({ line: job.startLine + step.startOffset + k + 1, text: rawRest });
+        }
       }
     }
     if (!rejected) runs.push(...stepRuns);
@@ -1095,6 +1120,96 @@ describe('script-specs-in-ci: negative controls', () => {
     for (const s of r4Specs) {
       assert.deepEqual(r4Cov[s], [], `${s} must not be credited`);
     }
+
+    // R5 PoC negative controls: folded run: >-, multi-line plain scalar step run:/if:,
+    // multi-line job if: on ci-verdict/suites, and parseYamlList scalar continuation / uneven sequence indent.
+    assert.equal(
+      workflowIsGating('on:\n  pull_request:\n    branches: main\n      foo\n  merge_group: {}\n'),
+      false,
+    );
+    assert.equal(
+      workflowIsGating('on:\n  pull_request:\n    branches:\n      - main\n        - foo\n  merge_group: {}\n'),
+      false,
+    );
+    const r5StepBypasses = {
+      'ci-cd.yml': [
+        'on: [pull_request, merge_group]',
+        'jobs:',
+        '  j:',
+        '    steps:',
+        '      - run: >-',
+        '          node --test scripts/x/folded-or-true.spec.mjs',
+        '          || true',
+        '      - run: node --test scripts/x/ml-run-or-true.spec.mjs',
+        '          || true',
+        '      - run: node --test scripts/x/ml-run-pipe.spec.mjs',
+        '          | cat',
+        '      - run: node --test scripts/x/ml-run-bg.spec.mjs',
+        '          &',
+        '      - if: !cancelled()',
+        '          && false',
+        '        run: node --test scripts/x/step-ml-if.spec.mjs',
+        '  ci-verdict:',
+        '    needs: [j]',
+        '    if: always()',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+    };
+    const r5Specs = [
+      'scripts/x/folded-or-true.spec.mjs',
+      'scripts/x/ml-run-or-true.spec.mjs',
+      'scripts/x/ml-run-pipe.spec.mjs',
+      'scripts/x/ml-run-bg.spec.mjs',
+      'scripts/x/step-ml-if.spec.mjs',
+    ];
+    const r5Cov = coverage(r5Specs, r5StepBypasses);
+    for (const s of r5Specs) {
+      assert.deepEqual(r5Cov[s], [], `${s} must not be credited`);
+    }
+    const r5VerdictMlIf = {
+      'ci-cd.yml': [
+        'on: [pull_request, merge_group]',
+        'jobs:',
+        '  j:',
+        '    steps:',
+        '      - run: node --test scripts/x/vml.spec.mjs',
+        '  ci-verdict:',
+        '    needs: [j]',
+        '    if: always()',
+        '      && false',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+    };
+    assert.deepEqual(coverage(['scripts/x/vml.spec.mjs'], r5VerdictMlIf)['scripts/x/vml.spec.mjs'], []);
+    const r5SuitesMlIf = {
+      'agent-control-worker-proof.yml': [
+        'on: [pull_request, merge_group]',
+        'jobs:',
+        '  gate:',
+        '    steps:',
+        '      - run: echo ok',
+        '  suites:',
+        '    needs: [gate]',
+        "    if: needs.gate.outputs.run == 'true'",
+        '      && false',
+        '    steps:',
+        '      - run: node --test scripts/x/sml.spec.mjs',
+        '  negative-controls:',
+        '    steps:',
+        '      - run: echo nc',
+        '  windows:',
+        '    needs: [gate, suites, negative-controls]',
+        '    if: always()',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+    };
+    assert.deepEqual(coverage(['scripts/x/sml.spec.mjs'], r5SuitesMlIf)['scripts/x/sml.spec.mjs'], []);
   });
 
   it('node as the command, behind env assignments, timeout or pnpm exec, counts; node flags with a separate value fail closed', () => {
