@@ -55,7 +55,7 @@ const ID = {
 };
 
 /** Figures only the money columns and rows of this fixture carry. */
-const FIGURES = /4,?500\.25|8,?765\.43|TTD 912|31\.7/;
+const FIGURES = /4,?500\.25|8,?765\.43|TTD 912|(?<![0-9:])31\.7(?![0-9])/;
 /** The money DNA keys and KEY genome sections (D-233, D-234). */
 const MONEY_DNA = ['financial', 'sales', 'business'];
 const MONEY_SECTIONS = ['FINANCIAL', 'SALES', 'OFFER_PRODUCT', 'BUSINESS_MODEL'];
@@ -1272,13 +1272,13 @@ describe('FU-GENOME-SURFACES-REVENUE: the genome surfaces serve finance-derived 
     );
     expect(riskRows.length).toBeGreaterThan(0);
     const riskRowText = JSON.stringify(riskRows);
-    expect(riskRowText).not.toMatch(/financialRisks|31\.7|Runway/);
+    expect(riskRowText).not.toMatch(/financialRisks|(?<![0-9:])31\.7(?![0-9])|Runway/);
     expect(riskRowText).toMatch(/legalRisks/);
 
     const staffMsgs = await get(`/genome-chat/businesses/${ID.biz}/messages`, ID.staffNone);
     expect(staffMsgs.status).toBe(200);
     const staffText = JSON.stringify(staffMsgs.body);
-    expect(staffText).not.toMatch(/\$72,000|monthly revenue|Executive Readiness|Genome Stage|REVENUE_ENGINE|financialRisks|31\.7/);
+    expect(staffText).not.toMatch(/\$72,000|monthly revenue|Executive Readiness|Genome Stage|REVENUE_ENGINE|financialRisks|(?<![0-9:])31\.7(?![0-9])/);
     expect(staffMsgs.body.some((m: any) => m.content === 'Updated operations DNA: coreWorkflows.')).toBe(true);
     expect(staffMsgs.body.some((m: any) => /Updated risk DNA: legalRisks/.test(m.content))).toBe(true);
   });

@@ -63,7 +63,6 @@ class PrismaStub {
     },
     timeEntry: {
       create: vi.fn(({ data }: { data: Record<string, unknown> }) => {
-        (globalThis as { __writes?: unknown[] }).__writes;
         return Promise.resolve({ id: 'te_1', ...data });
       }),
       updateMany: vi.fn(() => Promise.resolve({ count: 1 })),

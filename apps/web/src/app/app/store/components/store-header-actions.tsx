@@ -21,10 +21,18 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 type Props = {
   storeEnabled: boolean;
   publicUrl: string;
-  onToggleEnabled: () => void;
+  /**
+   * P237 R4 (F6, WEDGE ruling): the store status unit (useStoreData's handleStoreStatusChange): Go Live is "active",
+   * Take Offline is "paused", so the saved status and the published state change together, as on Operations.
+   */
+  onStoreStatusChange: (status: "active" | "paused") => Promise<void>;
+  /** A status change is in flight: the control says "Saving…". */
+  saving: boolean;
+  /** The status controls wait (useStoreData's statusLocked): the control is disabled and busy. */
+  busy: boolean;
 };
 
-export function StoreHeaderActions({ storeEnabled, publicUrl, onToggleEnabled }: Props) {
+export function StoreHeaderActions({ storeEnabled, publicUrl, onStoreStatusChange, saving, busy }: Props) {
   const [linkCopied, setLinkCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
@@ -77,10 +85,12 @@ export function StoreHeaderActions({ storeEnabled, publicUrl, onToggleEnabled }:
     <div className="flex items-center gap-3 flex-wrap">
       <Button
         variant={storeEnabled ? "soft" : "primary"}
-        onClick={onToggleEnabled}
+        onClick={() => void onStoreStatusChange(storeEnabled ? "paused" : "active")}
+        disabled={busy}
+        aria-busy={busy || undefined}
         leftIcon={<Power className="w-4 h-4" />}
       >
-        {storeEnabled ? "Take Offline" : "Go Live"}
+        {saving ? "Saving…" : storeEnabled ? "Take Offline" : "Go Live"}
       </Button>
 
       <div className="relative" ref={shareRef}>
