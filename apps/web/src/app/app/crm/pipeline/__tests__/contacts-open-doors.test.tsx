@@ -18,12 +18,17 @@
  *                      selects the focused customer in place, once (a second toggle would deselect), with no navigation
  *   OD-09  control     a key pressed on a link inside a focus card (its email, phone or WhatsApp) is that link's: the
  *                      card does not open; without openOnKey the card takes no keys at all
+ * Round 1 (review A):
+ *   OD-10  pin         a focus card is a button, not an option: it carries no aria-selected (a button has no selected
+ *                      state), while the list's card (an option) keeps it
+ *   OD-11  pin         Enter and Space on a focus card are default-prevented, so Space does not scroll the page and
+ *                      Enter does not submit a form around it; another key is not
  *
  * ContactsPage renders for real inside the app's providers (as focus-view-open.test.tsx mounts it); only fetch, the
  * Next router and the email composer are stubbed.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import type { ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 
 // Stable objects, as Next gives them: a new URLSearchParams per call re-runs every effect that depends on it.
@@ -238,6 +243,29 @@ describe("FU-CONTACTS-OPEN-DOORS: every door to a customer on the Customers page
     expect(option.hasAttribute("tabindex")).toBe(false);
     fireEvent.keyDown(option, { key: "Enter" });
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  const card = { id: "c_od_dee", firstName: "Dee", lastName: "Dunn", status: "LEAD" };
+
+  it("OD-10 pin: a focus card (a button) carries no aria-selected; the list's card (an option) keeps it", () => {
+    const { unmount } = render(<ContactCard contact={card} onClick={vi.fn()} openOnKey isSelected />);
+    const button = screen.getByRole("button", { name: /^dee dunn - lead$/i });
+    expect(button.hasAttribute("aria-selected"), "no aria-selected on a button").toBe(false);
+    unmount();
+    render(<ContactCard contact={card} onClick={vi.fn()} isSelected />);
+    expect(screen.getByRole("option", { name: /^dee dunn - lead$/i }).getAttribute("aria-selected")).toBe("true");
+  });
+
+  it.each([["Enter"], [" "]])("OD-11 pin: %j on a focus card is default-prevented (no scroll, no form submit)", (key) => {
+    const onClick = vi.fn();
+    const onSubmit = vi.fn((e: FormEvent) => e.preventDefault());
+    render(<form onSubmit={onSubmit}><ContactCard contact={card} onClick={onClick} openOnKey /></form>);
+    const button = screen.getByRole("button", { name: /^dee dunn - lead$/i });
+    // fireEvent returns dispatchEvent's answer: false when a handler called preventDefault.
+    expect(fireEvent.keyDown(button, { key }), `${JSON.stringify(key)} is default-prevented`).toBe(false);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(fireEvent.keyDown(button, { key: "a" }), "another key is left alone").toBe(true);
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 });
 
