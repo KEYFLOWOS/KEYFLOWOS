@@ -320,4 +320,31 @@ describe("the owner finishes connecting Gmail in the app, seeing the mailbox fir
     expect(toast.success).toHaveBeenCalledTimes(1);
     expect(toast.error).not.toHaveBeenCalled();
   });
+  it("[P263 R8 A1, m30] while the confirmation is in flight, Escape, \"Not this mailbox\" and the backdrop leave the dialog open and send nothing; it closes once answered", async () => {
+    const releases: Array<(res: Response) => void> = [];
+    const calls = stubServer((method, pathname) => {
+      if (method === "GET" && pathname.endsWith(gmailPath(`/pending/${PENDING_ID}`))) {
+        return jsonResponse(200, { pendingId: PENDING_ID, email: STAGED_EMAIL, expiresAt: new Date(Date.now() + 600_000).toISOString() });
+      }
+      if (method === "POST" && pathname.endsWith(gmailPath("/confirm"))) return new Promise<Response>((resolve) => { releases.push(resolve); }) as unknown as Response;
+      return undefined;
+    });
+    window.history.replaceState({}, "", `/app/commerce?gmail=pending&pending=${PENDING_ID}`);
+    render(<CommercePage />);
+    await screen.findByText(`Connect ${STAGED_EMAIL}?`);
+    fireEvent.click(screen.getByRole("button", { name: "Connect mailbox" }));
+    await screen.findByRole("button", { name: "Connecting..." });
+    await waitFor(() => expect(releases.length).toBe(1));
+    const before = calls.length;
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    const notThis = screen.getByRole("button", { name: "Not this mailbox" }) as HTMLButtonElement;
+    expect(notThis.disabled, "\"Not this mailbox\" is live while the confirmation is in flight").toBe(true);
+    fireEvent.click(notThis);
+    fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
+    expect(screen.queryByText(`Connect ${STAGED_EMAIL}?`), "the dialog of a confirmation in flight was closed").not.toBeNull();
+    expect(calls.slice(before), "a cancel was sent while the confirmation is in flight").toEqual([]);
+    await act(async () => { for (const release of releases) release(jsonResponse(201, { connected: true, email: STAGED_EMAIL }, "Created")); });
+    await waitFor(() => expect(screen.queryByText(`Connect ${STAGED_EMAIL}?`)).toBeNull());
+  });
 });

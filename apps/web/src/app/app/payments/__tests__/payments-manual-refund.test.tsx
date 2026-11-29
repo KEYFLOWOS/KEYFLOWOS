@@ -352,6 +352,38 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     expect(refundPayment).not.toHaveBeenCalled();
   });
 
+  it("P263 R8 (A1, m29): a refund in flight holds its dialog: Escape, Cancel and the backdrop leave it open; it closes once answered", async () => {
+    await mount([CASH]);
+    let answer: (v: unknown) => void = () => {};
+    refundPayment.mockReturnValue(new Promise((resolve) => { answer = resolve; }));
+    pressRefund("pay_cash");
+    fireEvent.click(await confirmFor(120));
+    expect(refundPayment).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    expect(dialog(), "Escape closed the dialog of a refund in flight").not.toBeNull();
+    const cancel = within(dialog()!).getByRole("button", { name: /^cancel$/i });
+    expect(cancel, "Cancel is live while the refund is in flight").toBeDisabled();
+    fireEvent.click(cancel);
+    fireEvent.click(within(dialog()!).getByRole("button", { name: "Close dialog" }));
+    expect(dialog(), "Cancel or the backdrop closed the dialog of a refund in flight").not.toBeNull();
+    fetchBusinessPayments.mockResolvedValue({ data: [refundOf("pay_cash_refund", CASH), CASH], error: null });
+    answer({ data: { ...refundOf("pay_cash_refund", CASH), refundOfPaymentId: "pay_cash", invoiceStatus: "SENT" }, error: null, status: 201 });
+    await waitFor(() => expect(dialog()).toBeNull());
+  });
+
+  it("P263 R8 (A1): while only the amount is read (busy, nothing in flight), Escape cancels the dialog and the late read does not reopen it", async () => {
+    await mount([CASH]);
+    const release = holdNextRead();
+    pressRefund("pay_cash");
+    await waitFor(() => expect(dialog()).not.toBeNull());
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    expect(dialog(), "Escape did not cancel while the amount is read").toBeNull();
+    release(listedFor([CASH], 120));
+    await new Promise((r) => setTimeout(r, 50));
+    expect(dialog(), "cancelled stays cancelled").toBeNull();
+    expect(refundPayment).not.toHaveBeenCalled();
+  });
+
   it("CONTROL (D-100): when the payments cannot be read (no revenue read), no amount is shown", async () => {
     fetchBusinessPayments.mockResolvedValue({ data: null, error: "Insufficient permissions: revenue requires read access (you have none)", status: 403 });
     render(<PaymentsPage />);

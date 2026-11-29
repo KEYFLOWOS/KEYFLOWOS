@@ -516,3 +516,39 @@ describe("SWP-INV-REFUND-UI: refund a manual payment on the invoice page (BUG-04
     expect(refundPayment).not.toHaveBeenCalled();
   });
 });
+
+describe("P263 R7-3 (the ruling on its CONTRADICTION): Escape on the refund dialog", () => {
+  /** Holds the next payments read until released (as GUARD-R2's helper does). */
+  function holdNextRead(): (answer: unknown) => void {
+    let release: (v: unknown) => void = () => {};
+    listInvoicePayments.mockImplementationOnce(() => new Promise((resolve) => { release = resolve; }));
+    return (answer) => release(answer);
+  }
+  it("during the amount read (busy, nothing in flight), Escape closes the dialog as Cancel does, and the late read does not reopen it", async () => {
+    await openPayments(invoice("PARTIALLY_PAID", [CASH], 100, 200), [CASH]);
+    const release = holdNextRead();
+    pressRefund("pay_cash");
+    await waitFor(() => expect(dialog()).not.toBeNull());
+    fireEvent.keyDown(dialog()!, { key: "Escape" });
+    expect(dialog(), "Escape did not close the dialog while it read the amount").toBeNull();
+    release(listed([CASH], 100, 200));
+    await new Promise((r) => setTimeout(r, 50));
+    expect(dialog(), "cancelled stays cancelled").toBeNull();
+    expect(refundPayment).not.toHaveBeenCalled();
+  });
+  it("a refund in flight ignores Escape, Cancel and the backdrop", async () => {
+    await openPayments(invoice("PARTIALLY_PAID", [CASH], 100, 200), [CASH]);
+    refundPayment.mockReturnValue(new Promise(() => {}));
+    pressRefund("pay_cash");
+    fireEvent.click(await confirmFor(100));
+    await waitFor(() => expect(refundPayment).toHaveBeenCalledTimes(1));
+    fireEvent.keyDown(dialog()!, { key: "Escape" });
+    expect(dialog(), "Escape closed the dialog of a refund in flight").not.toBeNull();
+    const cancel = within(dialog()!).getByRole("button", { name: /^cancel$/i });
+    expect(cancel, "Cancel is live while the refund is in flight").toBeDisabled();
+    fireEvent.click(cancel);
+    fireEvent.click(within(dialog()!).getByRole("button", { name: "Close dialog" }));
+    expect(dialog(), "the dialog of a refund in flight was closed").not.toBeNull();
+    expect(refundPayment).toHaveBeenCalledTimes(1);
+  });
+});

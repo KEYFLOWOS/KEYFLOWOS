@@ -13,6 +13,7 @@ import { useContactSearch } from "@/hooks/use-contact-search";
 import { createContact } from "@/lib/client";
 import { apiGet } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { isComposingKey, useTopmostEscape } from "@/components/ui/overlay-stack";
 import { moduleEvents } from "@/lib/module-events";
 import { useRefusal, answerFromThrown } from "@/lib/failure-kit";
 import { ContactChip } from "./contact-chip";
@@ -99,6 +100,9 @@ export function ContactSelect({
   const [picked, setPicked] = useState<ContactSelectItem | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  // P263 R7-2: the open list (with Quick Add) is a layer: an Escape anywhere in it closes the list only, not a sheet or
+  // dialog around it (components/ui/overlay-stack)
+  const listLayerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -201,6 +205,13 @@ export function ContactSelect({
     [onChange, setSearch, clearQuickAddError],
   );
 
+  const closeList = useCallback(() => {
+    setOpen(false);
+    setShowQuickAdd(false);
+    clearQuickAddError();
+  }, [clearQuickAddError]);
+  useTopmostEscape(open, listLayerRef, closeList);
+
   const handleClear = useCallback(() => {
     onChange("", undefined);
     setSearch("");
@@ -209,7 +220,14 @@ export function ContactSelect({
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
+      // P263 R8 (A2): an Escape that ends an IME composition is the composition's: the list stays open
+      if (e.key === "Escape" && isComposingKey(e.nativeEvent)) return;
       if (e.key === "Escape") {
+        // P263 R6-5: an Escape that closes the open list is the list's: a sheet or dialog around it stays open
+        if (open) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
         setOpen(false);
         setShowQuickAdd(false);
         clearQuickAddError();
@@ -363,7 +381,7 @@ export function ContactSelect({
       )}
 
       {open && (
-        <div className="absolute z-50 mt-1 w-full kf-card-glass border border-border rounded-xl shadow-lg overflow-hidden">
+        <div ref={listLayerRef} className="absolute z-50 mt-1 w-full kf-card-glass border border-border rounded-xl shadow-lg overflow-hidden">
           {loading && (
             <div className="flex items-center justify-center py-3">
               <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
