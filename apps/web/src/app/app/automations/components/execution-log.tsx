@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import {
   Clock,
   Zap,
@@ -52,7 +53,21 @@ interface ExecutionLogProps {
   onExecutionStatsChange?: (stats: { total: number; success: number; failed: number; skipped: number; successRate: number }) => void;
 }
 
+/**
+ * FU-CONTACTS-OPEN-DOORS R3 (board P347, review A item A): the page of the record an execution ran for, or null when the
+ * app has none. A client or a contact is the customer's page (/app/crm/contacts/<id>); no other kind has a page of its
+ * own (/app/clients, /app/invoices, /app/quotes and /app/<id> do not exist, and bookings and projects have no
+ * per-record page), so "Open Related Record" is not offered for them rather than leading to a 404.
+ */
+export function relatedRecordHref(entityType: string | undefined, entityId: string | undefined): string | null {
+  if (!entityId) return null;
+  const kind = (entityType ?? "").toLowerCase();
+  if (kind === "client" || kind === "contact") return `/app/crm/contacts/${encodeURIComponent(entityId)}`;
+  return null;
+}
+
 export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLogProps) {
+  const router = useRouter();
   const [items, setItems] = useState<ActivityItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -387,21 +402,13 @@ export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLo
                             {retryingId === item.id ? "Running..." : "Test Run"}
                           </button>
                         )}
-                        {item.entityId && (
+                        {relatedRecordHref(item.entityType, item.entityId) && (
                           <button
                             className="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1.5 rounded-lg transition-colors min-h-[32px]"
                             style={{ background: "hsl(var(--kf-accent1) / 0.1)", color: "hsl(var(--kf-accent1))" }}
                             onClick={() => {
-                              const routeMap: Record<string, string> = {
-                                invoice: "/app/invoices",
-                                client: "/app/clients",
-                                booking: "/app/bookings",
-                                quote: "/app/quotes",
-                                project: "/app/projects",
-                              };
-                              const entityType = item.entityType?.toLowerCase() || "";
-                              const base = routeMap[entityType] || "/app";
-                              window.location.href = `${base}/${item.entityId}`;
+                              const href = relatedRecordHref(item.entityType, item.entityId);
+                              if (href) router.push(href);
                             }}
                           >
                             <ExternalLink className="w-3 h-3" />
