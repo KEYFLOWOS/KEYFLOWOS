@@ -162,7 +162,7 @@ beforeEach(() => {
   client.backfillStoreLinks.mockImplementation(async () => {});
   api.apiGet.mockImplementation(async () => ({ data: null, error: null }));
 });
-afterEach(() => { cleanup(); vi.clearAllMocks(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.clearAllMocks(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 const savedStatus = () => {
   const calls = client.updateStorefrontConfig.mock.calls;
