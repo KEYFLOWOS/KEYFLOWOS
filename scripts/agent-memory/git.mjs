@@ -22,17 +22,38 @@ export function firstCommitAdding(root, ref, path) {
   return out.at(-1) ?? null;
 }
 
-/** Commits reachable from `ref` but not from `base` (all of history when base is null). */
+/**
+ * Commits reachable from `ref` but not from `base` (all of history when base is null),
+ * newest-first, including commit body (for revert trailers) and changed file paths.
+ */
 export function commitsSince(root, base, ref) {
   const range = base ? `${base}..${ref}` : ref;
-  return git(['log', '--format=%H%x09%cI%x09%s', range], root)
-    .split('\n')
+  // Git forbids NUL bytes in commit objects and paths; prefixing S:/B: guarantees non-empty
+  // fields so `\0\0` occurs exclusively between commit records. `-c core.quotePath=false`
+  // keeps non-ASCII paths unquoted so doc/test classifiers see the real repo path.
+  const raw = git(
+    ['-c', 'core.quotePath=false', 'log', '-z', '--name-only', '--format=%x00%H%x00%cI%x00S:%s%x00B:%b', range],
+    root,
+  );
+  if (!raw) return [];
+  const trimmed = raw.replace(/^\0/, '').replace(/\0$/, '');
+  if (!trimmed) return [];
+  return trimmed
+    .split('\0\0')
     .filter(Boolean)
-    .map((line) => {
-      const i1 = line.indexOf('\t');
-      const i2 = i1 === -1 ? -1 : line.indexOf('\t', i1 + 1);
-      if (i1 === -1 || i2 === -1) return { sha: line, date: null, subject: '' };
-      return { sha: line.slice(0, i1), date: line.slice(i1 + 1, i2), subject: line.slice(i2 + 1) };
+    .map((rec) => {
+      const parts = rec.split('\0');
+      const sha = (parts[0] ?? '').trim();
+      const date = (parts[1] ?? '').trim() || null;
+      const rawSubject = parts[2] ?? '';
+      const rawBody = parts[3] ?? '';
+      const subject = (rawSubject.startsWith('S:') ? rawSubject.slice(2) : rawSubject).trim();
+      const body = rawBody.startsWith('B:') ? rawBody.slice(2) : rawBody;
+      const files = parts
+        .slice(4)
+        .map((f, idx) => (idx === 0 ? f.replace(/^\r?\n/, '') : f).replace(/\\/g, '/'))
+        .filter(Boolean);
+      return { sha, date, subject, body, files };
     });
 }
 
