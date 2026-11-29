@@ -314,6 +314,14 @@ test.describe("journey K: ask KEY (optional)", () => {
       await page.keyboard.press("Space");
       await expect(page.getByRole("dialog").filter({ visible: true }).first(), "Space pressed the button: the form opened").toBeVisible();
       await expect(pttOverlay, "Space on a button does not start push-to-talk").toHaveCount(0);
+      // R1: the form is a modal dialog. With focus off its controls (a click on its padding leaves focus on the page),
+      // holding Space is not push-to-talk: the page behind a modal dialog is inert.
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.keyboard.down("Space");
+      await page.waitForTimeout(200);
+      await expect(pttOverlay, "no push-to-talk while a modal dialog is open").toHaveCount(0);
+      await page.keyboard.up("Space");
+      await expect(page.getByRole("dialog").filter({ visible: true }).first(), "the form is still open").toBeVisible();
       await page.keyboard.press("Escape");
     });
 
@@ -357,6 +365,15 @@ test.describe("journey K: ask KEY (optional)", () => {
       // Released before the hold that would start recording (300 ms): no microphone is asked for.
       await page.keyboard.up("Space");
       await expect(pttOverlay, "it ends on release").toHaveCount(0);
+      if (KEY_ON) {
+        // R1: the window losing focus ends it (the release then goes to another window and is never seen here).
+        await page.keyboard.down("Space");
+        await expect(pttOverlay).toBeVisible();
+        await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+        await expect(pttOverlay, "push-to-talk ends when the window loses focus").toHaveCount(0);
+        await page.keyboard.up("Space");
+        await expect(pttOverlay, "and the late release starts nothing").toHaveCount(0);
+      }
     });
   });
 

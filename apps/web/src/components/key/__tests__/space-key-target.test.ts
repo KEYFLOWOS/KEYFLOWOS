@@ -73,29 +73,6 @@ describe("FU-KEY-PTT-SPACE-SWALLOWED: who a Space belongs to", () => {
     expect(spaceBelongsToControl(null)).toBe(false);
   });
 
-  // R1: push-to-talk does not start inside a modal dialog. Read through the module, so this fails as an assertion
-  // (not an import error) where insideModalDialog does not exist yet.
-  const insideModalDialog = (t: EventTarget | null) => (target as unknown as { insideModalDialog?: (t: EventTarget | null) => boolean }).insideModalDialog?.(t);
-  it.each([
-    ["a modal dialog's own surface", `<div data-t role="dialog" aria-modal="true" tabindex="-1">x</div>`],
-    ["text inside a modal dialog", `<div role="dialog" aria-modal="true"><div><p data-t>x</p></div></div>`],
-    ["text inside a modal alert dialog", `<div role="alertdialog" aria-modal="true"><p data-t>x</p></div>`],
-  ])("SK-06 RED-BEFORE (R1): %s is inside a modal dialog", (_name, html) => {
-    expect(insideModalDialog(el(html))).toBe(true);
-  });
-  it.each([
-    ["text in a dialog that is not modal", `<div role="dialog"><p data-t>x</p></div>`],
-    ["text in a dialog marked aria-modal=false", `<div role="dialog" aria-modal="false"><p data-t>x</p></div>`],
-    ["a plain box", `<div data-t>x</div>`],
-  ])("SK-06 control (R1): %s is not", (_name, html) => {
-    expect(insideModalDialog(el(html))).toBe(false);
-  });
-  it("SK-06 (R1): the page, the window and nothing at all are not inside a modal dialog", () => {
-    expect(insideModalDialog(document.body)).toBe(false);
-    expect(insideModalDialog(window)).toBe(false);
-    expect(insideModalDialog(null)).toBe(false);
-  });
-
   it("SK-07 RED-BEFORE (R1): a modal dialog being open is known from anywhere on the page, and not once it is gone", () => {
     const open = () => (target as unknown as { modalDialogOpen?: () => boolean }).modalDialogOpen?.();
     document.body.innerHTML = "";
@@ -106,6 +83,10 @@ describe("FU-KEY-PTT-SPACE-SWALLOWED: who a Space belongs to", () => {
     expect(open()).toBe(false);
     el(`<div data-t role="dialog" aria-modal="false">x</div>`);
     expect(open(), "aria-modal=false is not modal").toBe(false);
+    el(`<div data-t role="dialog">x</div>`);
+    expect(open(), "a dialog that does not say it is modal is not").toBe(false);
+    el(`<div data-t role="alertdialog" aria-modal="true">x</div>`);
+    expect(open(), "a modal alert dialog is").toBe(true);
     document.body.innerHTML = "";
   });
 
