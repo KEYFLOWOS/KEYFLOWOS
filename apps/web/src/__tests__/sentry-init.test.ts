@@ -21,6 +21,9 @@
  *   SI-09  RED-BEFORE  web vitals are not issue events: the client's browserTracingIntegration records them on its
  *                      page-load spans, and nothing in apps/web sends a web vital with captureMessage (five issue
  *                      events a page load once a DSN is set; P323 ruling 3)
+ *   SI-11  RED-BEFORE  P323 R1 (WEDGE B): every runtime's init carries the scrubber (beforeSend,
+ *                      beforeSendTransaction, beforeBreadcrumb) and no sendDefaultPii; the client's own integrations are
+ *                      exactly BrowserTracing (Replay, or any other added, fails)
  *   SI-10  RED-BEFORE  with a DSN, web vitals still reach Sentry: page loads are traced (tracesSampleRate above 0, the
  *                      default 0.1 when unset or invalid) and browserTracingIntegration keeps its page-load and web
  *                      vitals instrumentation on (no option turns off the page load, INP or the long animation
@@ -193,6 +196,18 @@ describe("FU-WEB-SENTRY-NEVER-INIT: Sentry is initialised in every runtime Next 
         expect(options?.[key], `browserTracingIntegration's ${key} is not turned off`).not.toBe(false);
       }
     }
+  });
+
+  it("SI-11 RED-BEFORE: every runtime has the scrubber and no sendDefaultPii; the client's integrations are exactly BrowserTracing", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
+    const client = await clientInit();
+    const all = [...(await registerIn("nodejs")), ...(await registerIn("edge")), ...client.calls];
+    expect(all).toHaveLength(3);
+    for (const options of all) {
+      for (const hook of ["beforeSend", "beforeSendTransaction", "beforeBreadcrumb"]) expect(typeof options[hook], hook).toBe("function");
+      expect("sendDefaultPii" in options).toBe(false);
+    }
+    expect(((client.calls[0].integrations as Array<{ name?: string }>) ?? []).map((i) => i.name)).toEqual(["BrowserTracing"]);
   });
 });
 
