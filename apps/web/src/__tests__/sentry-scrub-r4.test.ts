@@ -4,8 +4,8 @@
  *   S4-01  RED-BEFORE  item 1 (BLOCKER, availability): the event's sdkProcessingMetadata (live Scope objects: client,
  *                      options, integrations, OTel state) is never walked: it is handed back as it is, unread
  *   S4-02  RED-BEFORE  item 2 (MAJOR, availability): every census mask is linear on a run of slashes (plain,
- *                      JSON-escaped, backslashes): each of the 17 patterns on 10k-character runs, and scrubUrl on a
- *                      run of SCRUB_MAX_CHARS slashes, return well inside a generous ceiling (quadratic: seconds)
+ *                      JSON-escaped, backslashes, dot segments): R5 counts the places a mask enters a run (one per run)
+ *                      instead of timing it
  *   S4-03  pin         item 3 (MAJOR, availability): the shapes that were exponential (a width-3 tree of shared
  *                      references 10, 12 and 14 deep; a 3-reference cycle) return in bounded reads
  *   S4-04  RED-BEFORE  item 4 (MINOR, leak): a JSON value with an escaped quote ("password":"a\"X"), authorization=
@@ -21,7 +21,8 @@
  *                      separates a token path
  */
 import { describe, it, expect } from "vitest";
-import { scrubUrl, scrubEvent, scrubBreadcrumb, TOKEN_PATHS, SCRUB_MAX_CHARS } from "@/lib/sentry-options";
+import * as options from "@/lib/sentry-options";
+import { scrubUrl, scrubEvent, scrubBreadcrumb, SCRUB_MAX_CHARS } from "@/lib/sentry-options";
 
 const TOKEN = "tok_R4abcdef012345";
 
@@ -48,12 +49,6 @@ function counted<T extends object>(root: T, max = 200_000) {
   return { value: wrap(root) as T, state };
 }
 
-function timed<T>(run: () => T): { out: T; ms: number } {
-  const started = performance.now();
-  const out = run();
-  return { out, ms: performance.now() - started };
-}
-
 describe("P323 R4: review A of R2, against R3", () => {
   it("S4-01 RED-BEFORE (item 1): sdkProcessingMetadata is handed back as it is, never read", () => {
     class Scope { client = { options: { dsn: "x" } }; integrations = new Map([["a", 1]]); }
@@ -66,20 +61,16 @@ describe("P323 R4: review A of R2, against R3", () => {
     expect(out.transaction).toBe("GET /x");
   });
 
-  it("S4-02 RED-BEFORE (item 2): every census mask is linear on runs of slashes", () => {
-    const runs = ["/".repeat(10_000), "\\/".repeat(5_000), "\\".repeat(10_000), `/pay${"/".repeat(10_000)}x`, "/./".repeat(3_000)];
-    let total = 0;
-    for (const [label, pattern] of TOKEN_PATHS) {
-      for (const run of runs) {
-        const { ms } = timed(() => run.replace(pattern, "$1<token>"));
-        total += ms;
-        // Linear: well under a millisecond per run; quadratic on 10k: tens to hundreds of ms each.
-        expect(ms, `${label} on ${run.slice(0, 6)}… (${run.length})`).toBeLessThan(100);
-      }
+  it("S4-02 RED-BEFORE (item 2): every census mask is linear on runs of slashes, by its entries, not a clock", () => {
+    // P323 R5 (review A of R4, BLOCKER 2): R4 timed this with generous ceilings, which passed while /./ runs were still
+    // quadratic (and failed on a loaded machine). The separator is matched atomically, so a mask's work on a run is
+    // bounded by the number of places it enters the run: one per run, counted, at the cap and past it.
+    const entries = (options as unknown as { censusEntries?: (text: string) => number }).censusEntries;
+    expect(typeof entries, "censusEntries is exported").toBe("function");
+    for (const run of ["/".repeat(10_000), "\\/".repeat(5_000), "\\".repeat(10_000), `/pay${"/".repeat(10_000)}x`, "/./".repeat(3_000), "/./".repeat(Math.ceil(SCRUB_MAX_CHARS / 3))]) {
+      expect(entries!(run), `entries into ${JSON.stringify(run.slice(0, 6))}… (${run.length})`).toBeLessThanOrEqual(1);
     }
-    expect(total, `all ${TOKEN_PATHS.length} patterns`).toBeLessThan(500);
-    const { ms } = timed(() => scrubUrl("/".repeat(SCRUB_MAX_CHARS)));
-    expect(ms, "scrubUrl on a run of slashes the length of the cap").toBeLessThan(50);
+    expect(scrubUrl("/".repeat(SCRUB_MAX_CHARS)), "a run of slashes the length of the cap is returned as it is").toBe("/".repeat(SCRUB_MAX_CHARS));
   });
 
   it.each([10, 12, 14])("S4-03 pin (item 3): a width-3 tree of shared references %i deep returns in bounded reads", (depth) => {
