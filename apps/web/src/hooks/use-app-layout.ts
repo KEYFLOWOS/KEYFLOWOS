@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useNavigationContext } from "@/lib/navigation-context";
 import { useThemeColors } from "@/lib/theme-context";
 import { usePlanLimitHandler } from "./use-plan";
+import { hasOpenLayers, isComposingKey, useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   clearStoredBusinessId,
   dismissSessionToasts,
@@ -426,6 +427,9 @@ export function useAppLayout(): AppLayoutState {
     router.push("/auth/login");
   }, [router]);
 
+  useOverlayLayer(notifOpen, notifRef, () => setNotifOpen(false));
+  useOverlayLayer(userMenuOpen, userMenuRef, () => setUserMenuOpen(false));
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "n") {
@@ -433,9 +437,8 @@ export function useAppLayout(): AppLayoutState {
         setAddMenuOpen((v) => !v);
       }
       if (e.key === "Escape") {
+        if (e.defaultPrevented || isComposingKey(e) || hasOpenLayers()) return;
         setAddMenuOpen(false);
-        setMobileDrawerOpen(false);
-        setNotifOpen(false);
       }
     };
     window.addEventListener("keydown", handler);

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export interface MobileActionSheetItem {
   key: string;
@@ -33,23 +34,22 @@ const TONE_FG: Record<string, string> = {
 };
 
 export function MobileActionSheet({ open, onClose, title, items }: MobileActionSheetProps) {
+  const layerRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, layerRef, onClose);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [open, onClose]);
+  }, [open]);
 
   return (
     <AnimatePresence>
       {open && (
         <div
+          ref={layerRef}
           className="fixed inset-0 z-50 flex items-end sm:hidden"
           role="dialog"
           aria-modal="true"

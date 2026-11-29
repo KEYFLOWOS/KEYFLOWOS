@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useCallback, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-is-mobile";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export type RecordDetailEntity = "quote" | "invoice" | "payment" | "recurring";
 
@@ -74,23 +75,16 @@ export function RecordDetailDrawer({
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = `record-detail-${entity}`;
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    },
-    [onClose],
-  );
+  useOverlayLayer(open, panelRef, onClose);
 
   useEffect(() => {
     if (!open) return;
-    document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
     requestAnimationFrame(() => panelRef.current?.focus());
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [open, handleKeyDown]);
+  }, [open]);
 
   const renderBody = () => {
     if (loading) {

@@ -112,19 +112,21 @@ function onKeyDown(e: KeyboardEvent) {
   }
 }
 
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 /**
  * Registers the element in `ref` as an open layer while `open`. `close` (the latest one passed) runs on an Escape it has
  * as the topmost layer; with none, the layer still takes the Escape and does nothing with it.
  */
 export function useOverlayLayer(open: boolean, ref: { current: HTMLElement | null }, close?: () => void): void {
   const closeRef = useRef(close);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     closeRef.current = close;
   });
   // R8 (F6): the element registered. When the element in `ref` is replaced while the layer is open (a keyed remount),
   // the new element takes the old one's place in the stack, in the same order.
   const registered = useRef<HTMLElement | null>(null);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (!open || !el) return;
     registered.current = el;
@@ -137,7 +139,7 @@ export function useOverlayLayer(open: boolean, ref: { current: HTMLElement | nul
       if (layers.size === 0) document.removeEventListener("keydown", onKeyDown);
     };
   }, [open, ref]);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const was = registered.current;
     const el = ref.current;
     if (!open || !was || !el || el === was) return;

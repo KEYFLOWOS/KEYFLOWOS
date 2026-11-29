@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   Sparkles,
   X,
@@ -270,17 +271,17 @@ export function AiCommandHub({
     }
   }, [ai.panelOpen]);
 
+  useOverlayLayer(ai.panelOpen, panelRef, () => {
+    if (ai.hubMode === "tool-result") {
+      ai.clearToolResult();
+    } else {
+      ai.setOpen(false);
+    }
+  });
+
   useEffect(() => {
     if (!ai.panelOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (ai.hubMode === "tool-result") {
-          ai.clearToolResult();
-        } else {
-          ai.setOpen(false);
-        }
-        return;
-      }
       if (e.key === "Tab" && panelRef.current) {
         const focusable = panelRef.current.querySelectorAll<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -303,8 +304,7 @@ export function AiCommandHub({
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally excludes 'ai' object as a whole; including it would re-create this hook on every AI hub state change. Only the specific method invoked is referenced.
-  }, [ai.panelOpen, ai.hubMode, ai.clearToolResult, ai.setOpen]);
+  }, [ai.panelOpen]);
 
   const handleToolExecute = useCallback((toolId: string) => {
     ai.executeTool(toolId);
