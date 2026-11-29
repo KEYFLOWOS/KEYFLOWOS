@@ -23,11 +23,12 @@
  * team_activity_logs row naming the acting user (the mechanism identity and
  * onboarding already use). Read routes keep today's membership rule.
  *
- * OPEN POLICY QUESTION, not decided here (D-33): an owner's self-declared
- * manual payment, and /activate with any gateway string, still activate a paid
- * plan with no money moving. Whether manual recording should instead create a
- * PENDING payment that platform staff confirm is a new owner decision. [O04]
- * pins today's answer so a change to it is deliberate.
+ * OWNER RULING D-335 (P312 / FG-SUBSCRIPTION-PAID-ACTIVATE, resolves D-33):
+ * an owner's self-service /activate on a paid plan is refused 403
+ * SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED (zero writes), and an owner's
+ * manual /record-payment creates a PENDING subscription + PENDING payment row
+ * without replacing any live subscription. Only SUPER_ADMIN (or a verified
+ * payment gateway webhook) activates a paid plan. [O03] and [O04] pin this rule.
  *
  * HOW THE APP IS COMPOSED (the contacts-visibility model): a real Nest app with
  * the real SubscriptionsController, SubscriptionsService, PrismaService,
@@ -337,10 +338,17 @@ describe('R0-08c the owner changes the plan, and every change is audited against
     expect(rows[0]).toMatchObject({ businessId: ID.bizPaid, userId: ID.owner, module: 'billing', action: 'subscription_checkout_started' });
   });
 
-  it('[R0-08c-O03] positive control: the OWNER activates KEYFLOW (201 ACTIVE), the FLOW subscription is cancelled, and exactly one audit row names the owner', async () => {
+  it('[R0-08c-O03] owner ruling D-335 (P312): OWNER self-service activate of paid KEYFLOW is refused 403 SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED (zero writes), while SUPER_ADMIN activates KEYFLOW (201 ACTIVE), cancels FLOW, and writes one audit row', async () => {
+    const beforeRefused = await billingStateText(ID.bizPaid);
+    const refused = await post(ID.owner, ID.bizPaid, 'activate', { plan: 'KEYFLOW', currency: 'USD', gateway: 'manual' });
+    expect(refused.status, JSON.stringify(refused.body)).toBe(403);
+    expect(refused.body).toMatchObject({ code: 'SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED' });
+    expect(await billingStateText(ID.bizPaid)).toBe(beforeRefused);
+    expect((await db.subscription.findUnique({ where: { id: SEEDED_SUB } })).status).toBe('ACTIVE');
+
     let body: any;
     const rows = await newAuditRows(ID.bizPaid, async () => {
-      const res = await post(ID.owner, ID.bizPaid, 'activate', { plan: 'KEYFLOW', currency: 'USD', gateway: 'manual' });
+      const res = await post(ID.superAdmin, ID.bizPaid, 'activate', { plan: 'KEYFLOW', currency: 'USD', gateway: 'manual' });
       expect(res.status, JSON.stringify(res.body)).toBe(201);
       body = res.body;
     });
@@ -349,29 +357,51 @@ describe('R0-08c the owner changes the plan, and every change is audited against
     expect(seeded.status).toBe('CANCELLED');
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({
-      businessId: ID.bizPaid, userId: ID.owner, module: 'billing', action: 'subscription_activated',
+      businessId: ID.bizPaid, userId: ID.superAdmin, module: 'billing', action: 'subscription_activated',
       entityType: 'subscription', entityId: body.id,
     });
   });
 
-  it('[R0-08c-O04] positive control, pinned for open question D-33: the OWNER records a manual payment (201 ACTIVE FLOW) with one COMPLETED manual SubscriptionPayment, and exactly one audit row names the owner', async () => {
+  it('[R0-08c-O04] owner ruling D-335 (P312): OWNER manual record-payment creates a PENDING payment & PENDING subscription without replacing the live KEYFLOW plan; SUPER_ADMIN record-payment activates ACTIVE FLOW with a COMPLETED payment', async () => {
     const paymentsBefore = await db.subscriptionPayment.count({ where: { businessId: ID.bizPaid } });
+    let pendingBody: any;
+    const ownerRows = await newAuditRows(ID.bizPaid, async () => {
+      const res = await post(ID.owner, ID.bizPaid, 'record-payment', { plan: 'FLOW', currency: 'USD', method: 'manual', reference: `${P}ref-pending` });
+      expect(res.status, JSON.stringify(res.body)).toBe(201);
+      pendingBody = res.body;
+    });
+    expect(pendingBody).toMatchObject({ businessId: ID.bizPaid, plan: 'FLOW', status: 'PENDING', paymentStatus: 'PENDING', currency: 'USD' });
+    // Live subscription remains KEYFLOW ACTIVE (never downgraded/upgraded by unverified manual submission)
+    const currentAfterOwner = await get(ID.owner, ID.bizPaid, 'current');
+    expect(currentAfterOwner.body).toMatchObject({ plan: 'KEYFLOW', status: 'ACTIVE' });
+    const pendingPayments = await db.subscriptionPayment.findMany({ where: { businessId: ID.bizPaid }, orderBy: { createdAt: 'asc' } });
+    expect(pendingPayments).toHaveLength(paymentsBefore + 1);
+    expect(pendingPayments[pendingPayments.length - 1]).toMatchObject({
+      subscriptionId: pendingBody.id, method: 'manual', status: 'PENDING', currency: 'USD', amount: 15, reference: `${P}ref-pending`,
+    });
+    expect(ownerRows).toHaveLength(1);
+    expect(ownerRows[0]).toMatchObject({
+      businessId: ID.bizPaid, userId: ID.owner, module: 'billing', action: 'subscription_payment_pending',
+      entityType: 'subscription', entityId: pendingBody.id,
+    });
+
+    // Platform admin confirms payment -> ACTIVE FLOW + COMPLETED payment
     let body: any;
     const rows = await newAuditRows(ID.bizPaid, async () => {
-      const res = await post(ID.owner, ID.bizPaid, 'record-payment', { plan: 'FLOW', currency: 'USD', method: 'manual', reference: `${P}ref-1` });
+      const res = await post(ID.superAdmin, ID.bizPaid, 'record-payment', { plan: 'FLOW', currency: 'USD', method: 'manual', reference: `${P}ref-1` });
       expect(res.status, JSON.stringify(res.body)).toBe(201);
       body = res.body;
     });
     expect(body).toMatchObject({ businessId: ID.bizPaid, plan: 'FLOW', status: 'ACTIVE', currency: 'USD' });
-    const payments = await db.subscriptionPayment.findMany({ where: { businessId: ID.bizPaid } });
-    expect(payments).toHaveLength(paymentsBefore + 1);
+    const payments = await db.subscriptionPayment.findMany({ where: { businessId: ID.bizPaid }, orderBy: { createdAt: 'asc' } });
+    expect(payments).toHaveLength(paymentsBefore + 2);
     expect(payments[payments.length - 1]).toMatchObject({
       subscriptionId: body.id, method: 'manual', status: 'COMPLETED', currency: 'USD', amount: 15, reference: `${P}ref-1`,
     });
     expect(await db.subscription.count({ where: { businessId: ID.bizPaid, status: { in: ['ACTIVE', 'TRIALING'] } } })).toBe(1);
     expect(rows, 'one row for the whole payment-and-activation, not one per step').toHaveLength(1);
     expect(rows[0]).toMatchObject({
-      businessId: ID.bizPaid, userId: ID.owner, module: 'billing', action: 'subscription_payment_recorded',
+      businessId: ID.bizPaid, userId: ID.superAdmin, module: 'billing', action: 'subscription_payment_recorded',
       entityType: 'subscription', entityId: body.id,
     });
   });
@@ -482,9 +512,9 @@ describe('R0-08c concurrent plan changes for one business are serialized (ST-R00
     for (const r of rows) expect(r.meta.replacedSubscriptions, r.id).toBe((r.meta.replacedSubscriptionIds as string[]).length);
   }
 
-  it(`[R0-08c-K01] RED-BEFORE: the review's probe — ${N} parallel OWNER record-payments {plan:'KEYFLOW',currency:'USD',method:'manual'} all answer 201 and leave exactly one live subscription; each audit row lists the one subscription it replaced; one cancel then leaves the business on Free`, async () => {
+  it(`[R0-08c-K01] RED-BEFORE (D-335): ${N} parallel SUPER_ADMIN record-payments {plan:'KEYFLOW',currency:'USD',method:'manual'} all answer 201 and leave exactly one live subscription; each audit row lists the one subscription it replaced; one cancel then leaves the business on Free`, async () => {
     const results = await Promise.all(Array.from({ length: N }, () =>
-      post(ID.owner, RACE.bizPay, 'record-payment', { plan: 'KEYFLOW', currency: 'USD', method: 'manual' })));
+      post(ID.superAdmin, RACE.bizPay, 'record-payment', { plan: 'KEYFLOW', currency: 'USD', method: 'manual' })));
     expect(results.map((r) => r.status), JSON.stringify(results.map((r) => r.body))).toEqual(Array(N).fill(201));
     const createdIds = results.map((r) => r.body.id as string);
 
@@ -522,10 +552,10 @@ describe('R0-08c concurrent plan changes for one business are serialized (ST-R00
     expect(rows.map((r: { action: string; entityId: string }) => [r.action, r.entityId])).toEqual([['subscription_trial_started', winner.body.id]]);
   }, RACE_TIMEOUT_MS);
 
-  it(`[R0-08c-K03] RED-BEFORE: ${N} parallel OWNER activates interleaved with ${N} parallel OWNER record-payments leave exactly one live subscription, and the audit rows form one replacement chain`, async () => {
+  it(`[R0-08c-K03] RED-BEFORE (D-335): ${N} parallel SUPER_ADMIN activates interleaved with ${N} parallel SUPER_ADMIN record-payments leave exactly one live subscription, and the audit rows form one replacement chain`, async () => {
     const calls = Array.from({ length: N }, () => [
-      post(ID.owner, RACE.bizMix, 'activate', { plan: 'KEYFLOW', currency: 'USD', gateway: 'manual' }),
-      post(ID.owner, RACE.bizMix, 'record-payment', { plan: 'FLOW', currency: 'TTD', method: 'bank_transfer' }),
+      post(ID.superAdmin, RACE.bizMix, 'activate', { plan: 'KEYFLOW', currency: 'USD', gateway: 'manual' }),
+      post(ID.superAdmin, RACE.bizMix, 'record-payment', { plan: 'FLOW', currency: 'TTD', method: 'bank_transfer' }),
     ]).flat();
     const results = await Promise.all(calls);
     expect(results.map((r) => r.status), JSON.stringify(results.map((r) => r.body))).toEqual(Array(2 * N).fill(201));

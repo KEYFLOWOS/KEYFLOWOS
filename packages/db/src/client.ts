@@ -3,7 +3,13 @@ import { Pool } from "pg";
 import { PrismaClient, Prisma } from "@prisma/client";
 import { softDelete } from "./middleware/soft-delete";
 import { tokenEncryptionExtension } from "./middleware/token-encryption";
-export { tokenEncryptionKeySource, decryptNestedRecord, ENCRYPTED_FIELDS, classifyStoredToken } from "./middleware/token-encryption";
+export {
+  tokenEncryptionKeySource,
+  isProductionTokenEncryptionEnv,
+  decryptNestedRecord,
+  ENCRYPTED_FIELDS,
+  classifyStoredToken,
+} from "./middleware/token-encryption";
 export type { TokenEncryptionKeyVar, EncryptedModel, TokenEncryptionKeyLabel } from "./middleware/token-encryption";
 
 // Tenant isolation support via AsyncLocalStorage (injected at runtime by apps/server)
@@ -726,3 +732,10 @@ export async function dbHealth(): Promise<{ ok: boolean; latencyMs: number }> {
 
 // Re-export generated Prisma types for convenience
 export * from "@prisma/client";
+export {
+  defaultCrmAccessForLevel,
+  resolveCrmAccessFromRecords,
+  resolveCrmModuleLevel,
+  visibilityClause,
+} from "./crm-access";
+export type { CrmAccess, CrmAccessResolution, CrmVisibilityClause } from "./crm-access";

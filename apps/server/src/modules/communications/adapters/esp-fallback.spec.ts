@@ -258,7 +258,7 @@ describe('D-82: business email never relays through the platform sender', () => 
       { client } as never,
       { emit: vi.fn() } as never,
       gmail as never,
-      undefined,
+      { sendMessage: vi.fn() } as never,
       { recordContactEvent: vi.fn(async () => undefined) } as never,
     );
     try {

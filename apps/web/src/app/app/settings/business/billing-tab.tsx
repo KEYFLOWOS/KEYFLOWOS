@@ -236,7 +236,7 @@ export function BillingTab() {
     setCheckoutProcessing(true);
     setMessage(null);
 
-    const res = await apiPost<unknown>({
+    const res = await apiPost<{ status?: string; paymentStatus?: string }>({
       path: `/subscriptions/businesses/${businessId}/record-payment`,
       body: {
         plan: checkoutPlan,
@@ -254,8 +254,16 @@ export function BillingTab() {
       // Retrying cannot succeed for this member: close the dialog so the reason shows.
       if (isOwnerOnlyRefusal(res)) setCheckoutPlan(null);
     } else {
-      setMessage({ type: "success", text: `${checkoutPlan} plan activated!` });
-      toast.success(`${checkoutPlan} plan activated with ${methodLabels[checkoutMethod] || checkoutMethod} payment!`);
+      const isPending = res.data?.status === "PENDING" || res.data?.paymentStatus === "PENDING";
+      const okText = isPending
+        ? `${checkoutPlan} payment submitted — pending verification.`
+        : `${checkoutPlan} plan activated!`;
+      setMessage({ type: "success", text: okText });
+      toast.success(
+        isPending
+          ? `${checkoutPlan} ${methodLabels[checkoutMethod] || checkoutMethod} payment submitted and pending verification.`
+          : `${checkoutPlan} plan activated with ${methodLabels[checkoutMethod] || checkoutMethod} payment!`,
+      );
       setCheckoutPlan(null);
       setCheckoutMethod("manual");
       setCheckoutRef("");
@@ -1128,7 +1136,7 @@ export function BillingTab() {
                 <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Payment Method</p>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { id: "manual", label: "Manual Activation", icon: CheckCircle2, desc: "Activate immediately" },
+                    { id: "manual", label: "Manual Payment", icon: CheckCircle2, desc: "Pending admin verification" },
                     { id: "bank_transfer", label: "Bank Transfer", icon: Banknote, desc: "Send proof of payment" },
                     { id: "cash", label: "Cash", icon: DollarSign, desc: "In-person payment" },
                     { id: "wipay", label: "Card (WiPay)", icon: CreditCard, desc: "Coming soon", disabled: true },
@@ -1196,7 +1204,7 @@ export function BillingTab() {
                   ) : (
                     <>
                       <CheckCircle2 className="w-4 h-4" />
-                      Activate {checkoutPlan}
+                      Submit {checkoutPlan} Payment
                     </>
                   )}
                 </button>
