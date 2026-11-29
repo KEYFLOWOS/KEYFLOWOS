@@ -65,8 +65,8 @@ describe("Finance settings: the accountant address, in true words (SEND-TO-ACCOU
     // package can be emailed in one click without re-typing the address."
     expect(section.textContent).not.toMatch(/Send to accountant/);
     expect(section.textContent).not.toMatch(/one click/i);
-    expect(section.textContent).toMatch(
-      /The address the accountant export goes to when you send it from Reports or Tax\. When set, it is filled in for you\./,
-    );
+    // R1 (orchestrator's ruling, D-303 exact): the line says only what the address does.
+    expect(section.textContent).toMatch(/The address filled in when you send the accountant export from Reports or Tax\./);
+    expect(section.textContent, "no second sentence").not.toMatch(/When set, it is filled in for you/);
   });
 });
