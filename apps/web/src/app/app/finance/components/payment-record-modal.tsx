@@ -16,7 +16,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { SideSheet } from "../../commerce/components/side-sheet";
-import { isTopmostModalLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
+import { isComposingKey, isTopmostModalLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 import { formatCurrency } from "@/lib/currency";
 import type { Invoice } from "@/lib/client";
 import { getInvoice, recordPaymentFromEvidence } from "@/lib/client";
@@ -206,7 +206,7 @@ export function PaymentRecordModal({ invoice, businessId, onClose, onSubmit, loa
   useEffect(() => {
     if (!overpayOpen && !drivePickerOpen) return;
     const handleTab = (e: KeyboardEvent) => {
-      if (e.key !== "Tab") return;
+      if (e.key !== "Tab" || e.defaultPrevented || isComposingKey(e) || e.ctrlKey || e.metaKey || e.altKey) return;
       const activeContainer =
         (drivePickerOpen && isTopmostModalLayer(drivePickerRef.current) && drivePickerRef.current) ||
         (overpayOpen && isTopmostModalLayer(overpayRef.current) && overpayRef.current) ||
