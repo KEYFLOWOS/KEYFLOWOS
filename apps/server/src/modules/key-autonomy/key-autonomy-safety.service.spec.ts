@@ -31,7 +31,7 @@ function createMockClient() {
       }),
     },
     autopilotSettings: {
-      findUnique: vi.fn(async () => null),
+      findUnique: vi.fn(async (): Promise<{ maxDailyAutoActions: number } | null> => null),
     },
     autonomyDailyActionCount: {
       findUnique: vi.fn(async ({ where }: any) => {

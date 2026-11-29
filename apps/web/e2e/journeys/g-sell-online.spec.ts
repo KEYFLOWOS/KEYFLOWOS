@@ -314,7 +314,7 @@ async function putInCart(page: Page, name: string): Promise<void> {
     const close = detail.first().getByRole("button", { name: /^close$/i }).filter({ visible: true });
     if (await close.count()) await close.first().click().catch(() => {});
     else await page.keyboard.press("Escape");
-    await expect(detail, "the item's detail closes").toHaveCount(0, { timeout: 5_000 }).catch(() => {});
+    await expect(detail, "the item's detail closes").toHaveCount(0, { timeout: 5_000 });
   }
 }
 
@@ -574,7 +574,17 @@ test.describe("journey G: sell online", () => {
       const terms = shop.getByText(/i agree to the terms/i).filter({ visible: true });
       if (await terms.count()) await terms.first().click();
       const place = shop.getByRole("button", { name: /place order/i }).first();
-      const pressable = await expect(place).toBeEnabled({ timeout: 3_000 }).then(() => true).catch(() => false);
+      const pressable = await place
+        .waitFor({ state: "visible", timeout: 3_000 })
+        .then(async () => {
+          const deadline = Date.now() + 3_000;
+          while (Date.now() < deadline) {
+            if (await place.isEnabled({ timeout: 500 })) return true;
+            await shop.waitForTimeout(100);
+          }
+          return place.isEnabled({ timeout: 500 });
+        })
+        .catch(() => false);
       let answered = "not sent: Place Order is not pressable";
       if (pressable) {
         const placed = shop.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).pathname === `/site/storefront/public/${slug}/checkout`, { timeout: 30_000 }).catch(() => null);

@@ -25,7 +25,7 @@ describe('RevenueEventListener (idempotency)', () => {
     };
     const timeline: any = { logEvent };
     const insights: any = { markStale };
-    const listener = new RevenueEventListener(prisma, timeline, insights);
+    const listener = new RevenueEventListener(prisma, timeline, insights, undefined as never);
     return { listener, logEvent, markStale, findManyContactEvent, findFirstInvoice, aggregateContact };
   }
 
