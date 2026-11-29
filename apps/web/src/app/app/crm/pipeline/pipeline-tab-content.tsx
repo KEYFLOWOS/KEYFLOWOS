@@ -355,7 +355,8 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
                   role="button"
                   tabIndex={0}
                   onClick={() => openFavorite(c.id)}
-                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFavorite(c.id); } }}
+                  // P347 R2 (review A, MAJOR): a key on the chip's own Remove button is the button's.
+                  onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openFavorite(c.id); } }}
                   className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border transition-all hover:bg-white/[0.03] cursor-pointer ${
                     selectedContactId === c.id
                       ? "border-[hsl(var(--kf-accent1))]/50 bg-[hsl(var(--kf-accent1))]/[0.06]"

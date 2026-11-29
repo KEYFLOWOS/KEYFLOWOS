@@ -285,7 +285,7 @@ export default function BookingDetailDrawer({
                 Client
               </div>
               <Link
-                href={`/app/clients?contact=${selectedBooking.contact.id}`}
+                href={`/app/crm/contacts/${encodeURIComponent(selectedBooking.contact.id)}`}
                 className="flex items-center gap-1 text-[10px] font-medium transition-colors hover:underline"
                 style={{ color: "hsl(var(--kf-accent2))" }}
               >

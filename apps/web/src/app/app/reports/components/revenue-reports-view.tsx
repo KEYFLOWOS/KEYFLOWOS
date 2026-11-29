@@ -5,6 +5,7 @@ import {
   TrendingUp, Users, Package, GitBranch, Clock, AlertTriangle, Wallet, RefreshCw, Loader2, FileSpreadsheet, Download,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import {
   fetchRevenueReport,
   type RevenueReportPreset,
@@ -181,6 +182,7 @@ function BySourcePanel({ report }: { report: RevenueBySourceReport }) {
 }
 
 function ByContactPanel({ report }: { report: RevenueByContactReport }) {
+  const router = useRouter();
   const top = report.rows.slice(0, 25);
   return (
     <CollapsibleSection title="Revenue by Contact" defaultOpen persistKey="rev-by-contact">
@@ -198,7 +200,8 @@ function ByContactPanel({ report }: { report: RevenueByContactReport }) {
         ])}
         onRowClick={(idx) => {
           const cid = top[idx]?.contactId;
-          if (cid) window.location.href = `/app/contacts/${cid}`;
+          // P347 R2 (a missed door): the customer's page. It named /app/contacts/<id>, a route that does not exist.
+          if (cid) router.push(`/app/crm/contacts/${encodeURIComponent(cid)}`);
         }}
         emptyText="No paid invoices in this period."
       />

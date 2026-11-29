@@ -225,6 +225,10 @@ function DatabaseTableInner({
   }, [somePageSelected, allPageSelected]);
 
   const handleRowKeyDown = useCallback((e: React.KeyboardEvent<HTMLTableRowElement>, contactId: string, idx: number) => {
+    // P347 R2 (review A, MAJOR): Enter, Space and X on the row's own controls (its checkbox, its favorite button) are
+    // theirs; only a key on the row itself opens or selects it. The arrows still move between rows from anywhere in it.
+    const onRowItself = e.target === e.currentTarget;
+    if ((e.key === "Enter" || e.key === " " || e.key === "x" || e.key === "X") && !onRowItself) return;
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       onSelectContact?.(contactId);
