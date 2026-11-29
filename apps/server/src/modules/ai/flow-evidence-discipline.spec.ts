@@ -18,6 +18,8 @@
  * reaches the model — rather than matching source text, which is what let the
  * original gap hide.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { KeyCortexExpertiseLensService } from '../key-cortex/key-cortex-expertise-lens.service';
 
@@ -120,8 +122,6 @@ describe('FlowOrchestratorService wiring', () => {
 
   it('imports the discipline rather than restating it', () => {
     // A copy would drift from the lens service silently.
-    const { readFileSync } = require('node:fs') as typeof import('node:fs');
-    const { join } = require('node:path') as typeof import('node:path');
     const src = readFileSync(join(__dirname, 'flow-orchestrator.service.ts'), 'utf8');
 
     expect(src).toContain('KeyCortexExpertiseLensService.EVIDENCE_DISCIPLINE');

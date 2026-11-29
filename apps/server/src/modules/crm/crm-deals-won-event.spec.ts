@@ -26,6 +26,8 @@
  * conversions would be recorded for some wins and not others, and the gap would
  * look like data rather than like a bug.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import { CrmDealsService } from './crm-deals.service';
@@ -121,8 +123,6 @@ describe('a won deal reaches the bus', () => {
   it('the sequence scheduler still listens for exactly this name', () => {
     // Emitting is pointless if the listener was renamed or removed, and these
     // two live in different files with nothing but this test connecting them.
-    const { readFileSync } = require('node:fs');
-    const { join } = require('node:path');
     const scheduler: string = readFileSync(join(__dirname, 'crm-sequence-scheduler.service.ts'), 'utf8');
 
     expect(scheduler).toMatch(/@OnEvent\(\s*'crm\.deal\.won'/);
@@ -133,8 +133,6 @@ describe('a won deal reaches the bus', () => {
   });
 
   it('bulkMoveStage delegates rather than being a third path that could forget', () => {
-    const { readFileSync } = require('node:fs');
-    const { join } = require('node:path');
     const source: string = readFileSync(join(__dirname, 'crm-deals.service.ts'), 'utf8');
     const bulk = source.slice(source.indexOf('async bulkMoveStage'), source.indexOf('async winDeal'));
 
