@@ -14,6 +14,8 @@
  *           account's tokens as they are
  *   RAS-03  a refresh asked for by the new session is its own request, not the old session's in-flight one
  *   RAS-04  control: with no sign-out, the answered tokens are stored and the refresh reports true
+ *   RAS-05  a refresh whose request throws at once (fetch throws synchronously) is not kept as the one in flight: the
+ *           next refresh sends its own request
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
@@ -125,5 +127,20 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     expect(getStoredToken()).toBe("access_A_new");
     expect(getStoredRefreshToken()).toBe("refresh_A_2");
     expect(tokenCookie()).not.toBeNull();
+  });
+
+  it("RAS-05: a refresh whose request throws at once is not kept as the one in flight: the next refresh sends its own request", async () => {
+    setStoredToken("access_A_old");
+    setStoredRefreshToken("refresh_A_1");
+    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
+    fetchMock.mockImplementationOnce(() => { throw new TypeError("Failed to fetch"); });
+    expect(await refreshAccessToken()).toBe(false);
+
+    const again = refreshAccessToken();
+    await flush();
+    expect(pending, "the next refresh is sent").toHaveLength(1);
+    answerWith(pending[0], "access_A_new", "refresh_A_2");
+    expect(await again).toBe(true);
+    expect(getStoredToken()).toBe("access_A_new");
   });
 });
