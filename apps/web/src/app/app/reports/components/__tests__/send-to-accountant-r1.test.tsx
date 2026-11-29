@@ -14,6 +14,7 @@
  *                      focus dropped to the page's body)
  *   SR-07  RED-BEFORE  (L2) a workspace with no mail sender is told so in plain words ("Nothing was sent: email isn't
  *                      set up for this workspace yet."), and the server's operator text (RESEND_API_KEY) is not shown
+ *   SR-07b pin         (L2) the same for the mailer down (a 503), as the journey reads it (journey-text.ts)
  *   SR-08  RED-BEFORE  (L3) the box says what it sends in plain words, with no brand: "Sends the accountant export ZIP
  *                      for <start> to <end> as an email attachment." (its description too)
  */
@@ -154,6 +155,14 @@ describe("SEND-TO-ACCOUNTANT R1: one send at a time, said plainly (review A)", (
     expect(said).toHaveTextContent("Nothing was sent: email isn't set up for this workspace yet.");
     expect(document.body.textContent).not.toMatch(/RESEND_API_KEY|EMAIL_FROM_ADDRESS/);
     expect(vi.mocked(toast.error).mock.calls.map(([m]) => String(m)).join(" ")).not.toMatch(/RESEND_API_KEY|EMAIL_FROM_ADDRESS/);
+  });
+
+  it("SR-07b pin: the mailer down (503) is said the same way, with no server text", async () => {
+    sendAccountantExportEmail.mockResolvedValue({ data: null, error: "Service Unavailable: mail provider unreachable (RESEND_API_KEY rate limit)", status: 503 });
+    openBox();
+    fireEvent.click(sendButton());
+    expect(await screen.findByRole("alert")).toHaveTextContent("Nothing was sent: email isn't set up for this workspace yet.");
+    expect(document.body.textContent).not.toMatch(/RESEND_API_KEY|mail provider unreachable/);
   });
 
   it("SR-08 RED-BEFORE: the box says what it sends with no brand, the end date set apart from the next word", () => {

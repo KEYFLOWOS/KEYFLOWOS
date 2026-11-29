@@ -232,8 +232,7 @@ function GeneralSection({ businessId }: { businessId: string }) {
       <div className="rounded-xl border border-border/40 bg-card/40 p-4 space-y-3">
         <h2 className="text-sm font-semibold">Accountant</h2>
         <p className="text-xs text-muted-foreground">
-          The address the accountant export goes to when you send it from Reports or Tax. When set, it is filled in
-          for you.
+          The address filled in when you send the accountant export from Reports or Tax.
         </p>
         <label className="flex items-center gap-3 text-sm">
           <span className="min-w-[160px]">Accountant email</span>

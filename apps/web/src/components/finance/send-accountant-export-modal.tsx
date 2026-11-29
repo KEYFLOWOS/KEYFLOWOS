@@ -5,7 +5,7 @@ import { Loader2, Mail, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import { sendAccountantExportEmail } from "@/lib/client";
 import { isModuleScopeRefusal } from "@/lib/module-scope-refusal";
-import { isComposingKey, isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
+import { isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 /** The controls Tab moves between inside the box. */
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
@@ -31,6 +31,9 @@ export const ACCOUNTANT_SAVE_REFUSED =
 export const ACCOUNTANT_SEND_ONLY =
   "This address is not saved as the default recipient: saving one needs settings admin access in this business.";
 
+/** What the box says when the workspace has no mail sender (R1, review A L2). */
+export const ACCOUNTANT_NO_MAIL_SENDER = "Nothing was sent: email isn't set up for this workspace yet.";
+
 type SendAnswer = { error?: string | null; status?: number } | null | undefined;
 
 /** Whether a send was refused for its saveRecipient (the server's binding refusal), not for the send itself. */
@@ -43,6 +46,9 @@ export function accountantSendRefusal(res: SendAnswer): string | null {
   if (!res || !res.error) return null;
   if (isAccountantSaveRefusal(res)) return ACCOUNTANT_SAVE_REFUSED;
   if (isModuleScopeRefusal(res, "revenue")) return "Nothing was sent: sending the accountant export needs access to this business's books.";
+  // R1 (review A, L2): no mail sender (a 400 'Email sender is not configured…', or the 503 when the mailer is down) is
+  // said in plain words; the server's operator text (which names its environment variables) is not shown.
+  if ((res.status === 400 && /email sender is not configured/i.test(res.error)) || res.status === 503) return ACCOUNTANT_NO_MAIL_SENDER;
   return `Nothing was sent. ${res.error}`;
 }
 
@@ -105,7 +111,9 @@ export function SendAccountantExportModal({
       if (e.key === "Escape") {
         // The overlay stack's listener takes the Escape (and closes the box unless a send is in flight); here it is
         // only kept from the window, where the app's own Escape shortcut would also act on the page behind.
-        if (!isComposingKey(e) && isTopmostLayer(dialog)) e.stopPropagation();
+        // R1 (review A, S3): an Escape that ends an IME composition is kept from the window too (the overlay stack leaves
+        // it to the composition, so the box stays open).
+        if (isTopmostLayer(dialog)) e.stopPropagation();
         return;
       }
       if (e.key !== "Tab" || !isTopmostLayer(dialog)) return;
@@ -133,12 +141,16 @@ export function SendAccountantExportModal({
   }, [opener]);
 
   const submit = async (saveRecipient: boolean) => {
+    // R1 (review A, S1/S2): one send at a time, whatever the buttons show (two presses in one batch, or a stale button).
+    if (inFlight.current) return;
     if (!to.trim()) {
       toast.error("Recipient email is required");
       return;
     }
     inFlight.current = true;
     setSending(true);
+    // R1 (review A, L1): the control pressed is about to be disabled; focus stays in the box, on the box itself.
+    dialogRef.current?.focus();
     setRefusal(null);
     setOfferUnsaved(false);
     let r: Awaited<ReturnType<typeof sendAccountantExportEmail>>;
@@ -194,8 +206,7 @@ export function SendAccountantExportModal({
         </div>
         <div className="p-4 space-y-3">
           <p id={periodId} className="text-xs text-muted-foreground">
-            Sends the accountant export ZIP for <strong>{start}</strong> to <strong>{end}</strong> as an
-            email attachment via Keyflow&apos;s mailer.
+            Sends the accountant export ZIP for <strong>{start}</strong> to <strong>{end}</strong> as an email attachment.
           </p>
           <label className="block">
             <span className="text-xs font-medium">Recipient email</span>
