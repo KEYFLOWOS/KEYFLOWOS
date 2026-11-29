@@ -14,6 +14,8 @@
  *           buttons cannot be used; once the send succeeds it closes
  *   STA-05  control: Cancel, the X and the backdrop close it as before when no send is in flight
  *   STA-06  Reports offers "Send to my accountant", which opens the dialog asking for the accountant's email
+ *   STA-08  pin (FIX): Tab and Shift+Tab stay inside the box
+ *   STA-09  pin (FIX): the box's Escape does not reach the window, where the app's Escape shortcut listens
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import React, { useState } from "react";
@@ -169,6 +171,39 @@ describe("Send accountant export is a modal dialog (SEND-TO-ACCOUNTANT, journey 
     close();
     await waitFor(() => expect(box()).toBeNull());
     expect(sendAccountantExportEmail).not.toHaveBeenCalled();
+  });
+});
+
+describe("Send accountant export keeps the keyboard in the box (SEND-TO-ACCOUNTANT pins)", () => {
+  it("STA-08 pin: Tab from the last control goes to the first, Shift+Tab from the first to the last; the page behind is not reached", () => {
+    openBox();
+    const dialog = screen.getByRole("dialog");
+    const recipient = screen.getByLabelText(/recipient email/i);
+    // The first control in the box is its X, the last is Send email (disabled until an address is typed).
+    fireEvent.change(recipient, { target: { value: "acct@firm.test" } });
+    const first = screen.getByRole("button", { name: "Close" });
+    const last = screen.getByRole("button", { name: /send email/i });
+    last.focus();
+    expect(fireEvent.keyDown(last, { key: "Tab" }), "Tab from the last control is kept in the box").toBe(false);
+    expect(document.activeElement).toBe(first);
+    expect(fireEvent.keyDown(first, { key: "Tab", shiftKey: true }), "Shift+Tab from the first is kept in the box").toBe(false);
+    expect(document.activeElement).toBe(last);
+    recipient.focus();
+    expect(fireEvent.keyDown(recipient, { key: "Tab" }), "Tab between controls is the browser's").toBe(true);
+    expect(dialog.contains(document.activeElement)).toBe(true);
+  });
+
+  it("STA-09 pin: the box's Escape does not reach the window (where the app's Escape shortcut listens)", async () => {
+    const onWindow = vi.fn();
+    window.addEventListener("keydown", onWindow);
+    try {
+      openBox();
+      fireEvent.keyDown(document.activeElement ?? document, { key: "Escape" });
+      await waitFor(() => expect(box()).toBeNull());
+      expect(onWindow.mock.calls.filter(([e]) => (e as KeyboardEvent).key === "Escape"), "the Escape reached the window").toEqual([]);
+    } finally {
+      window.removeEventListener("keydown", onWindow);
+    }
   });
 });
 

@@ -271,7 +271,7 @@ describe("The accountant box knows in advance whether \"Remember\" is allowed (F
   it("RM-01 RED-BEFORE: Reports, a member who may not save the address (no address saved yet): no \"Remember\" box, a plain note, and the send saves nothing and goes through", async () => {
     const calls = exportServer({ ...SETTINGS, accountantEmail: null, ...BOOKS_ONLY });
     render(<ReportsPage />);
-    const trigger = await screen.findByRole("button", { name: /Send to accountant/ });
+    const trigger = await screen.findByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     await waitFor(() => expect(calls.some((c) => c.method === "GET" && c.pathname.endsWith(`${FIN}/settings`))).toBe(true));
     await expectSendOnlyBox(await openBox(trigger), calls);
@@ -306,7 +306,7 @@ describe("The accountant box knows in advance whether \"Remember\" is allowed (F
   it("RM-03 control: a member who may save the address is offered \"Remember\", ticked when no address is saved, and the send asks to save it", async () => {
     const calls = exportServer({ ...SETTINGS, accountantEmail: null, ...ADDRESS_ONLY });
     render(<ReportsPage />);
-    const trigger = await screen.findByRole("button", { name: /Send to accountant/ });
+    const trigger = await screen.findByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     await waitFor(() => expect(calls.some((c) => c.method === "GET" && c.pathname.endsWith(`${FIN}/settings`))).toBe(true));
     const box = await openBox(trigger);

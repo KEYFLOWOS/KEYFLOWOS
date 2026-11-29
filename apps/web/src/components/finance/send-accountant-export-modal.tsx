@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Loader2, Mail, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import { sendAccountantExportEmail } from "@/lib/client";
 import { isModuleScopeRefusal } from "@/lib/module-scope-refusal";
+import { isComposingKey, isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
+
+/** The controls Tab moves between inside the box. */
+const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
 /**
  * FU-FINANCE-SETTINGS-SCOPE (V1-71): the server refuses a send that saves a new accountant address (saveRecipient)
@@ -48,6 +52,12 @@ export function accountantSendRefusal(res: SendAnswer): string | null {
  * asks the server to save it as Business.accountantEmail, and `onSavedDefault` runs only when the server says it did.
  * `mayRemember` is GET settings' mayChangeAccountantEmail: false hides "Remember" (FU-FINANCE-SETTINGS-PATCH); undefined
  * (not known) offers it.
+ *
+ * SEND-TO-ACCOUNTANT (board P348, journey H9): the box is a modal dialog (role="dialog", aria-modal, named by its
+ * title and described by the period line). Focus moves to the recipient field on open, stays inside on Tab and
+ * Shift+Tab, and returns to what opened the box on close. Escape closes it as the topmost overlay layer (the shared
+ * overlay stack; an Escape that ends an IME composition is the composition's). While a send is in flight nothing
+ * closes it (Escape, Cancel, the X, the backdrop) and its fields and buttons are disabled.
  */
 export function SendAccountantExportModal({
   businessId, start, end, defaultEmail, mayRemember, onClose, onSavedDefault,
@@ -68,22 +78,81 @@ export function SendAccountantExportModal({
   const [refusal, setRefusal] = useState<string | null>(null);
   // Review FSS-CR-3: the saveRecipient was refused, so the box offers the same send without saving.
   const [offerUnsaved, setOfferUnsaved] = useState(false);
+  const inFlight = useRef(false);
+  const titleId = useId();
+  const periodId = useId();
+
+  // What had focus when the box opened (read on the first render, before the recipient field takes focus).
+  const [opener] = useState<HTMLElement | null>(() =>
+    typeof document !== "undefined" && document.activeElement instanceof HTMLElement ? document.activeElement : null,
+  );
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+  /** Closes the box, unless a send is in flight. */
+  const close = () => {
+    if (!inFlight.current) onCloseRef.current();
+  };
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const recipientRef = useRef<HTMLInputElement>(null);
+  useOverlayLayer(true, dialogRef, close);
+  useEffect(() => {
+    recipientRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      if (e.key === "Escape") {
+        // The overlay stack's listener takes the Escape (and closes the box unless a send is in flight); here it is
+        // only kept from the window, where the app's own Escape shortcut would also act on the page behind.
+        if (!isComposingKey(e) && isTopmostLayer(dialog)) e.stopPropagation();
+        return;
+      }
+      if (e.key !== "Tab" || !isTopmostLayer(dialog)) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (focusable.length === 0) {
+        // Every control is disabled while a send is in flight: focus stays on the box itself, not the page behind.
+        e.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      const outside = active === dialog || !dialog.contains(active);
+      if (outside || (e.shiftKey ? active === first : active === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      if (opener && opener.isConnected) opener.focus();
+    };
+  }, [opener]);
 
   const submit = async (saveRecipient: boolean) => {
     if (!to.trim()) {
       toast.error("Recipient email is required");
       return;
     }
+    inFlight.current = true;
     setSending(true);
     setRefusal(null);
     setOfferUnsaved(false);
-    const r = await sendAccountantExportEmail(businessId, {
-      start, end,
-      to: to.trim(),
-      message: message.trim() || null,
-      saveRecipient,
-    });
-    setSending(false);
+    let r: Awaited<ReturnType<typeof sendAccountantExportEmail>>;
+    try {
+      r = await sendAccountantExportEmail(businessId, {
+        start, end,
+        to: to.trim(),
+        message: message.trim() || null,
+        saveRecipient,
+      });
+    } finally {
+      inFlight.current = false;
+      setSending(false);
+    }
     const refused = accountantSendRefusal(r);
     if (refused) {
       // The box stays open with what was typed. A refused save of the recipient unticks "Remember" (so a plain Send
@@ -103,19 +172,28 @@ export function SendAccountantExportModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="relative w-full max-w-md bg-background border border-border rounded-xl shadow-xl">
+      <div data-testid="accountant-export-backdrop" className="absolute inset-0 bg-black/50" onClick={close} aria-hidden="true" />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={periodId}
+        aria-busy={sending || undefined}
+        tabIndex={-1}
+        className="relative w-full max-w-md bg-background border border-border rounded-xl shadow-xl outline-none"
+      >
         <div className="px-4 py-3 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Mail className="w-4 h-4 text-primary" />
-            <h3 className="text-sm font-semibold">Send accountant export</h3>
+            <h3 id={titleId} className="text-sm font-semibold">Send accountant export</h3>
           </div>
-          <button type="button" onClick={onClose} className="p-1 rounded hover:bg-card text-muted-foreground" aria-label="Close">
+          <button type="button" onClick={close} disabled={sending} className="p-1 rounded hover:bg-card text-muted-foreground disabled:opacity-50" aria-label="Close">
             <X className="w-4 h-4" />
           </button>
         </div>
         <div className="p-4 space-y-3">
-          <p className="text-xs text-muted-foreground">
+          <p id={periodId} className="text-xs text-muted-foreground">
             Sends the accountant export ZIP for <strong>{start}</strong> to <strong>{end}</strong> as an
             email attachment via Keyflow&apos;s mailer.
           </p>
@@ -125,9 +203,10 @@ export function SendAccountantExportModal({
               type="email"
               value={to}
               onChange={(e) => setTo(e.target.value)}
+              ref={recipientRef}
+              disabled={sending}
               placeholder="accountant@firm.com"
-              className="mt-1 w-full rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-sm"
-              autoFocus
+              className="mt-1 w-full rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-sm disabled:opacity-50"
             />
           </label>
           <label className="block">
@@ -135,6 +214,7 @@ export function SendAccountantExportModal({
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
+              disabled={sending}
               rows={4}
               placeholder="Hi — attached is the latest export for your review."
               className="mt-1 w-full rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-sm resize-none"
@@ -146,6 +226,7 @@ export function SendAccountantExportModal({
                 type="checkbox"
                 checked={saveDefault}
                 onChange={(e) => setSaveDefault(e.target.checked)}
+                disabled={sending}
                 className="rounded border-border"
               />
               Remember this as the default recipient
@@ -173,8 +254,9 @@ export function SendAccountantExportModal({
         <div className="px-4 py-3 border-t border-border flex items-center justify-end gap-2">
           <button
             type="button"
-            onClick={onClose}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-border hover:bg-card"
+            onClick={close}
+            disabled={sending}
+            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-border hover:bg-card disabled:opacity-50"
           >
             Cancel
           </button>
