@@ -323,6 +323,9 @@ export function ExpenseFormSideSheet({
   // P267 R12-2b: the date input's own "cannot finish this date" state (validity.badInput).
   const [dateBadInput, setDateBadInput] = useState(false);
   // P267 R13 (D-340): the latest day an expense may have, today in the business's zone plus one year, inclusive.
+  // R14-3: it is read on each render, so a sheet left open across the business's midnight keeps the earlier day's
+  // ceiling (and its input's max) until it next renders; Save is judged on that same render, so no later date is let
+  // through, and the first render after midnight (any change or keystroke) moves the ceiling on.
   const latestDay = latestExpenseDay(todayInBusinessZone(new Date(), businessId));
   // R13: a date value's day when it reads strictly (readDateValue) and is no later than latestDay; otherwise null, so
   // a date after the ceiling is refused wherever a date comes from, like any other refused value.
@@ -335,6 +338,9 @@ export function ExpenseFormSideSheet({
     editingExpense?.date && allowedDay(editingExpense.date) === null ? editingExpense.date : null);
   // R13 (M1): true from a typed change until the field is left; a typed date's notes wait for it to be false.
   const [dateTyping, setDateTyping] = useState(false);
+  // R14-2: the date as it was when the field was last left (taken when typing starts, so it is only read while a date
+  // is being typed), which Save's status text speaks of then; Save's own block follows the value throughout.
+  const [dateAtLeave, setDateAtLeave] = useState<string | null>(null);
   // R13 (N1): false for the first commit, so the date's live region is mounted empty and a note present at open is
   // put into it after (a region mounted with its text is not announced).
   const [regionMounted, setRegionMounted] = useState(false);
@@ -726,6 +732,16 @@ export function ExpenseFormSideSheet({
     !formData.amount && "Amount",
     !usableDate && "Date",
   ].filter((f): f is string => Boolean(f));
+  // R14-2: what Save's polite status says: the same list, but while a date is being typed its Date entry is the one
+  // the date had when the field was last left (a year typed 2, 20, 202 is not announced as missing three times)
+  const usableAtLeave = (d: string) => isCalendarDate(d) && d <= latestDay;
+  const statusMissing = dateTyping && dateAtLeave !== null
+    ? [
+      !formData.description.trim() && "Description",
+      !formData.amount && "Amount",
+      !usableAtLeave(dateAtLeave) && "Date",
+    ].filter((f): f is string => Boolean(f))
+    : missingRequired;
 
   return (
     <>
@@ -757,7 +773,7 @@ export function ExpenseFormSideSheet({
             <div className="flex items-center gap-2">
               {/* R4-1: a polite status, always present so that its changes are announced; empty when nothing is missing. */}
               <span id={submitHintId} role="status" className="text-[10px] text-muted-foreground text-right">
-                {missingRequired.length > 0 ? `Still needed: ${missingRequired.join(", ")}` : ""}
+                {statusMissing.length > 0 ? `Still needed: ${statusMissing.join(", ")}` : ""}
               </span>
               <button
                 onClick={closeUnlessSaving}
@@ -770,7 +786,7 @@ export function ExpenseFormSideSheet({
                 onClick={handleSubmit}
                 disabled={submitting}
                 aria-disabled={missingRequired.length > 0 || undefined}
-                aria-describedby={missingRequired.length > 0 ? submitHintId : undefined}
+                aria-describedby={statusMissing.length > 0 ? submitHintId : undefined}
                 aria-busy={submitting || undefined}
                 className="px-4 py-2.5 rounded-xl text-xs font-medium transition-colors disabled:opacity-50 aria-disabled:opacity-50 aria-disabled:cursor-not-allowed"
                 style={{
@@ -848,6 +864,7 @@ export function ExpenseFormSideSheet({
                 // R12-2b: the browser's own "cannot finish this date" state, read on every input (React's onChange is the
                 // native input event) and when the field is left
                 onChange={(e) => {
+                  if (!dateTyping) setDateAtLeave(formData.date);
                   setFormData({ ...formData, date: e.target.value });
                   setDateBadInput(e.currentTarget.validity?.badInput === true);
                   setDateTyping(true);

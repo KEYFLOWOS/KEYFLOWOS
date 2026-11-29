@@ -380,6 +380,7 @@ describe("P267 R3-2: why the button is disabled is said beside it", () => {
     fireEvent.change(named("textbox", "Description"), { target: { value: "Printer toner" } });
     fireEvent.change(named("spinbutton", "Amount (TTD)"), { target: { value: "100" } });
     fireEvent.change(screen.getByLabelText(/^Date/), { target: { value: "" } });
+    fireEvent.blur(screen.getByLabelText(/^Date/)); // R14-2: the status speaks of the date as left
     expect(isBlocked(button())).toBe(true);
     expect(description(), "the button does not say what is missing").toMatch(/Date/);
     expect(description()).not.toMatch(/Description|Amount/);
@@ -413,6 +414,7 @@ describe("P267 R4-1: a blocked Save stays focusable, says why, and sends nothing
     sheet();
     fill();
     fireEvent.change(screen.getByLabelText(/^Date/), { target: { value: "" } });
+    fireEvent.blur(screen.getByLabelText(/^Date/)); // R14-2: the status speaks of the date as left
     expect(save().hasAttribute("disabled"), "a natively disabled Save is skipped by Tab and its description never heard").toBe(false);
     expect(save().getAttribute("aria-disabled")).toBe("true");
     save().focus();
@@ -1057,7 +1059,7 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
     it("typing the year 2026 (0002, 0020, 0202, 2026): no note, no aria-invalid and an empty live region until blur; Save is held by the value, its status text by the field (R14-2)", () => {
       sheet();
       fireEvent.change(named("textbox", "Description"), { target: { value: "Toner" } });
-      fireEvent.change(named("spinbutton", "Amount"), { target: { value: "99" } });
+      fireEvent.change(named("spinbutton", "Amount (TTD)"), { target: { value: "99" } });
       expect(hint(), "the filled sheet still names something").toBe("");
       const input = date();
       for (const value of ["0002-11-28", "0020-11-28", "0202-11-28"]) {
