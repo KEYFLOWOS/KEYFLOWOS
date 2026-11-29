@@ -83,7 +83,10 @@ describe('P1 — capability identity: a wrapper never substitutes for the capabi
 
     expect(row.action_type).toBe('EXECUTE_TOOL');
     expect(row.capability_name).toBe(TOOL);
-    expect(row.capability_version).toBe(fx.capabilities.get(TOOL)?.version);
+    const cap = fx.capabilities.get(TOOL);
+    expect(cap).toBeDefined();
+    if (!cap) throw new Error(`expected capability ${TOOL}`);
+    expect(row.capability_version).toBe(cap.version);
     expect(row.execution_surface).toBe('PROPOSAL');
     expect(row.action_fingerprint).toMatch(/^[0-9a-f]{64}$/);
     expect(row.action_envelope.material).toEqual({

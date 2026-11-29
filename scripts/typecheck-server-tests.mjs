@@ -77,6 +77,30 @@ export function partitionFiles(files, batchSize = DEFAULT_BATCH_SIZE) {
   return shards;
 }
 
+const ALLOWED_INT_FLAGS = new Set([
+  'batch-size',
+  'integration-batch-size',
+  'concurrency',
+  'from-shard',
+  'to-shard',
+]);
+
+function validateCliArgs(argv) {
+  const seen = new Set();
+  for (const arg of argv) {
+    if (arg === '--') continue;
+    const m = arg.match(/^--([a-z-]+)=([1-9]\d*)$/);
+    if (!m || !ALLOWED_INT_FLAGS.has(m[1])) {
+      throw new Error(`Unsupported CLI argument: ${arg}`);
+    }
+    seen.add(m[1]);
+  }
+  const isCi = Boolean(process.env.CI) && !['0', 'false'].includes(String(process.env.CI).toLowerCase());
+  if (isCi && (seen.has('from-shard') || seen.has('to-shard'))) {
+    throw new Error('Partial shard flags (--from-shard / --to-shard) are forbidden when CI is set');
+  }
+}
+
 function parseIntFlag(name, fallback) {
   const prefix = `--${name}=`;
   const raw = process.argv.find((a) => a.startsWith(prefix));
@@ -107,16 +131,18 @@ function runTscShard(shardConfigPath, activeChildren) {
     });
     child.on('error', (err) => {
       activeChildren.delete(child);
-      resolve({ status: null, error: err, stdout, stderr, elapsedSec: ((Date.now() - started) / 1000).toFixed(1) });
+      resolve({ status: null, signal: null, error: err, stdout, stderr, elapsedSec: ((Date.now() - started) / 1000).toFixed(1) });
     });
-    child.on('close', (code) => {
+    child.on('close', (code, signal) => {
       activeChildren.delete(child);
-      resolve({ status: code, error: null, stdout, stderr, elapsedSec: ((Date.now() - started) / 1000).toFixed(1) });
+      resolve({ status: code, signal: signal ?? null, error: null, stdout, stderr, elapsedSec: ((Date.now() - started) / 1000).toFixed(1) });
     });
   });
 }
 
 async function main() {
+  validateCliArgs(process.argv.slice(2));
+
   if (!fs.existsSync(BASE_TSCONFIG)) {
     console.error(`Missing ${BASE_TSCONFIG}`);
     process.exit(1);
@@ -215,8 +241,9 @@ async function main() {
           const output = `${res.stdout}${res.stderr}`.trim();
           const errLines = output.split(/\r?\n/).filter((l) => /error TS\d+:/.test(l));
           totalErrors += errLines.length;
+          const sigNote = res.signal ? `, signal=${res.signal}` : '';
           console.error(
-            `[shard ${idx + 1}/${shards.length}] FAIL (${shard.length} files, ${res.elapsedSec}s, ${errLines.length} TS errors, exit=${res.status})`,
+            `[shard ${idx + 1}/${shards.length}] FAIL (${shard.length} files, ${res.elapsedSec}s, ${errLines.length} TS errors, exit=${res.status}${sigNote})`,
           );
           if (output) console.error(output);
         } else {
@@ -242,7 +269,14 @@ async function main() {
   console.log(`\nServer test typecheck PASSED: shards ${fromShard}..${toShard}/${shards.length} (${indices.reduce((n, i) => n + shards[i].length, 0)} files), 0 errors.`);
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+let isMain = false;
+if (process.argv[1]) {
+  try {
+    isMain = fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    isMain = path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  }
+}
 if (isMain) {
   await main();
 }
