@@ -26,7 +26,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { db, setTenantContextProvider } = require('@keyflow/db') as typeof import('@keyflow/db');
+const { db, setTenantContextProvider, skipTenantIsolation } = require('@keyflow/db') as typeof import('@keyflow/db');
 
 const P = 'zz_tse_';
 const BIZ_A = `${P}bizA`;
@@ -609,6 +609,52 @@ describe('tenant isolation extension (real database)', () => {
 
       const untouched = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id: `${P}rateA` } }));
       expect(untouched?.businessId).toBe(BIZ_A);
+    });
+
+    it('P316 F1: soft-delete models (Contact) enforce tenant isolation on delete and deleteMany and still honor skipTenantIsolation', async () => {
+      const contactA = `${P}sd_contactA`;
+      const contactB = `${P}sd_contactB`;
+      await db.$executeRawUnsafe(
+        `INSERT INTO contacts (id, business_id, first_name, status, updated_at)
+         VALUES ('${contactA}', '${BIZ_A}', 'Alice', 'LEAD', NOW()),
+                ('${contactB}', '${BIZ_B}', 'Bob', 'LEAD', NOW())
+         ON CONFLICT (id) DO NOTHING`,
+      );
+      try {
+        // 1. Cross-tenant delete() under BIZ_A must NOT soft-delete BIZ_B's contact
+        await expect(
+          asTenant(BIZ_A, () => db.contact.delete({ where: { id: contactB } })),
+        ).rejects.toThrow();
+
+        const bAfterSingleDelete = await db.$queryRawUnsafe<Array<{ deleted_at: Date | null }>>(
+          `SELECT deleted_at FROM contacts WHERE id = '${contactB}'`,
+        );
+        expect(bAfterSingleDelete[0]?.deleted_at).toBeNull();
+
+        // 2. Cross-tenant deleteMany({ where: {} }) under BIZ_A must only soft-delete BIZ_A's contact
+        const dm = await asTenant(BIZ_A, () =>
+          db.contact.deleteMany({ where: { id: { in: [contactA, contactB] } } }),
+        );
+        expect(dm.count).toBe(1);
+
+        const rowsAfterDeleteMany = await db.$queryRawUnsafe<Array<{ id: string; deleted_at: Date | null }>>(
+          `SELECT id, deleted_at FROM contacts WHERE id IN ('${contactA}', '${contactB}') ORDER BY id`,
+        );
+        const byId = Object.fromEntries(rowsAfterDeleteMany.map((r) => [r.id, r.deleted_at]));
+        expect(byId[contactA]).not.toBeNull();
+        expect(byId[contactB]).toBeNull();
+
+        // 3. Explicit skipTenantIsolation opt-out under BIZ_A can still soft-delete BIZ_B's contact
+        await asTenant(BIZ_A, () =>
+          db.contact.delete(skipTenantIsolation({ where: { id: contactB } })),
+        );
+        const bAfterOptOut = await db.$queryRawUnsafe<Array<{ deleted_at: Date | null }>>(
+          `SELECT deleted_at FROM contacts WHERE id = '${contactB}'`,
+        );
+        expect(bAfterOptOut[0]?.deleted_at).not.toBeNull();
+      } finally {
+        await db.$executeRawUnsafe(`DELETE FROM contacts WHERE id IN ('${contactA}', '${contactB}')`);
+      }
     });
   });
 });

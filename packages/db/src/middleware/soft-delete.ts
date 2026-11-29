@@ -4,109 +4,96 @@ import { Prisma, PrismaClient } from "@prisma/client";
  * Creates a Prisma extension for soft-deleting records.
  * @param models - An array of model names that should have soft-delete enabled.
  */
-export function softDelete(models: Prisma.ModelName[]) {
+export function softDelete(models: Prisma.ModelName[], baseClient?: PrismaClient) {
+  const withNotDeleted = (args: unknown) => {
+    const a = (args ?? {}) as Record<string, unknown>;
+    const existingWhere =
+      a.where && typeof a.where === "object" && !Array.isArray(a.where)
+        ? (a.where as Record<string, unknown>)
+        : {};
+    return { ...a, where: { ...existingWhere, deletedAt: null } } as any;
+  };
+
+  const makeHandlers = (getTargetClient: () => any) => ({
+    async delete({ model, args, query }: any) {
+      if (!model || !models.includes(model as Prisma.ModelName)) {
+        return query(args);
+      }
+      // Convert delete to update with deletedAt. Execute on baseClient when
+      // provided so tenantIsolationExtension (chained BEFORE softDelete) has
+      // already scoped — or intentionally opted out via skipTenantIsolation —
+      // `args.where` without re-entering tenantIsolationExtension.update.
+      const targetClient = getTargetClient();
+      const modelClient = targetClient[model.charAt(0).toLowerCase() + model.slice(1)];
+      return modelClient.update({
+        where: args.where,
+        data: { deletedAt: new Date() },
+      });
+    },
+    async deleteMany({ model, args, query }: any) {
+      if (!model || !models.includes(model as Prisma.ModelName)) {
+        return query(args);
+      }
+      // Convert deleteMany to updateMany with deletedAt on baseClient (see above).
+      const targetClient = getTargetClient();
+      const modelClient = targetClient[model.charAt(0).toLowerCase() + model.slice(1)];
+      return modelClient.updateMany({
+        where: args.where,
+        data: { deletedAt: new Date() },
+      });
+    },
+    async findUnique({ model, args, query }: any) {
+      if (!model || !models.includes(model as Prisma.ModelName)) {
+        return query(args);
+      }
+      return query(withNotDeleted(args));
+    },
+    async findUniqueOrThrow({ model, args, query }: any) {
+      if (!model || !models.includes(model as Prisma.ModelName)) {
+        return query(args);
+      }
+      return query(withNotDeleted(args));
+    },
+    async findFirst({ model, args, query }: any) {
+      if (!model || !models.includes(model as Prisma.ModelName)) {
+        return query(args);
+      }
+      return query(withNotDeleted(args));
+    },
+    async findFirstOrThrow({ model, args, query }: any) {
+      if (!model || !models.includes(model as Prisma.ModelName)) {
+        return query(args);
+      }
+      return query(withNotDeleted(args));
+    },
+    async findMany({ model, args, query }: any) {
+      if (!model || !models.includes(model as Prisma.ModelName)) {
+        return query(args);
+      }
+      return query(withNotDeleted(args));
+    },
+    async count({ model, args, query }: any) {
+      if (!model || !models.includes(model as Prisma.ModelName)) {
+        return query(args);
+      }
+      return query(withNotDeleted(args));
+    },
+  });
+
+  if (baseClient) {
+    return Prisma.defineExtension({
+      name: "soft-delete",
+      query: {
+        $allModels: makeHandlers(() => baseClient),
+      },
+    } as never);
+  }
+
   return Prisma.defineExtension((client) => {
     return client.$extends({
       name: "soft-delete",
       query: {
-        $allModels: {
-          async delete({ model, args, query }) {
-            if (!model || !models.includes(model as Prisma.ModelName)) {
-              return query(args);
-            }
-            // Convert delete to update with deletedAt
-            const ctx = Prisma.getExtensionContext(client) as any;
-            const modelClient = ctx[model.charAt(0).toLowerCase() + model.slice(1)];
-            return modelClient.update({
-              where: args.where,
-              data: { deletedAt: new Date() },
-            });
-          },
-          async deleteMany({ model, args, query }) {
-            if (!model || !models.includes(model as Prisma.ModelName)) {
-              return query(args);
-            }
-            // Convert deleteMany to updateMany with deletedAt
-            const ctx = Prisma.getExtensionContext(client) as any;
-            const modelClient = ctx[model.charAt(0).toLowerCase() + model.slice(1)];
-            return modelClient.updateMany({
-              where: args.where,
-              data: { deletedAt: new Date() },
-            });
-          },
-          async findUnique({ model, args, query }) {
-            if (!model || !models.includes(model as Prisma.ModelName)) {
-              return query(args);
-            }
-            const newArgs = { ...args } as any;
-            if (newArgs.where) {
-              newArgs.where.deletedAt = null;
-            } else {
-              newArgs.where = { deletedAt: null };
-            }
-            return query(newArgs);
-          },
-          async findUniqueOrThrow({ model, args, query }) {
-            if (!model || !models.includes(model as Prisma.ModelName)) {
-              return query(args);
-            }
-            const newArgs = { ...args } as any;
-            if (newArgs.where) {
-              newArgs.where.deletedAt = null;
-            } else {
-              newArgs.where = { deletedAt: null };
-            }
-            return query(newArgs);
-          },
-          async findFirst({ model, args, query }) {
-            if (!model || !models.includes(model as Prisma.ModelName)) {
-              return query(args);
-            }
-            const newArgs = { ...args } as any;
-            if (newArgs.where) {
-              newArgs.where.deletedAt = null;
-            } else {
-              newArgs.where = { deletedAt: null };
-            }
-            return query(newArgs);
-          },
-          async findFirstOrThrow({ model, args, query }) {
-            if (!model || !models.includes(model as Prisma.ModelName)) {
-              return query(args);
-            }
-            const newArgs = { ...args } as any;
-            if (newArgs.where) {
-              newArgs.where.deletedAt = null;
-            } else {
-              newArgs.where = { deletedAt: null };
-            }
-            return query(newArgs);
-          },
-          async findMany({ model, args, query }) {
-            if (!model || !models.includes(model as Prisma.ModelName)) {
-              return query(args);
-            }
-            const newArgs = { ...args } as any;
-            if (newArgs.where) {
-              newArgs.where.deletedAt = null;
-            } else {
-              newArgs.where = { deletedAt: null };
-            }
-            return query(newArgs);
-          },
-          async count({ model, args, query }) {
-            if (!model || !models.includes(model as Prisma.ModelName)) {
-              return query(args);
-            }
-            const newArgs = { ...args } as any;
-            if (newArgs.where) {
-              newArgs.where.deletedAt = null;
-            } else {
-              newArgs.where = { deletedAt: null };
-            }
-            return query(newArgs);
-          },
-        },
+        $allModels: makeHandlers(() => Prisma.getExtensionContext(client)),
       },
     });
   });

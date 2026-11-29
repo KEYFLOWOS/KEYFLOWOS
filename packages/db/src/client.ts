@@ -23,8 +23,8 @@ function getCurrentBusinessId(): string | undefined {
   return _tenantContextProvider?.getCurrentBusinessId();
 }
 
-// Enable soft delete for all models that include a deletedAt column
-const softDeleteExtension = softDelete([
+// Models that include a deletedAt column and convert delete/deleteMany into soft-deletes.
+const SOFT_DELETE_MODELS: Prisma.ModelName[] = [
   "Business",
   "Contact",
   "Product",
@@ -39,7 +39,7 @@ const softDeleteExtension = softDelete([
   "ProjectTask",
   "Site",
   "CalendarEvent",
-]);
+];
 
 // Create a connection pool using the DATABASE_URL
 const connectionString = process.env.DATABASE_URL;
@@ -781,10 +781,22 @@ const tenantWriteIsolationExtension = Prisma.defineExtension({
   ),
 } as never);
 
-// Create and configure Prisma client with soft delete extension
+// Create and configure Prisma client with tenant isolation chained BEFORE soft-delete.
+// In Prisma 6, `$extends(E1).$extends(E2)` executes E1 first on entry: chaining
+// tenantIsolationExtension before softDelete ensures `delete` / `deleteMany` on
+// the 13 soft-delete tenant models inject `where.businessId` (or intentionally
+// strip `skipTenantIsolation`) before softDelete converts them to `update`/`updateMany`
+// against `baseClient`.
 // If adapter is null (no DATABASE_URL), the client still works for type-generation
 // but will throw on actual queries — which is the correct fail-fast behavior.
-export const db = new PrismaClient({ adapter }).$extends(softDeleteExtension).$extends(defaultTakeExtension).$extends(tenantIsolationExtension).$extends(tenantWriteIsolationExtension).$extends(tokenEncryptionExtension);
+const baseClient = new PrismaClient({ adapter });
+const softDeleteExtension = softDelete(SOFT_DELETE_MODELS, baseClient);
+export const db = baseClient
+  .$extends(tenantIsolationExtension)
+  .$extends(tenantWriteIsolationExtension)
+  .$extends(softDeleteExtension)
+  .$extends(defaultTakeExtension)
+  .$extends(tokenEncryptionExtension);
 
 /**
  * Health-check the database connection.
