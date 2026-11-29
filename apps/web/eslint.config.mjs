@@ -55,6 +55,18 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // Playwright E2E specs and config run in Node, not React components; keep
+  // all TypeScript/JS correctness rules enforced while disabling React/Next
+  // component rules that false-positive on Playwright's `use()` fixture API.
+  {
+    files: ["e2e/**/*.{ts,tsx,mts}", "playwright.config.ts"],
+    rules: {
+      "react-hooks/rules-of-hooks": "off",
+      "react-hooks/exhaustive-deps": "off",
+      "@next/next/no-img-element": "off",
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -62,9 +74,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Playwright e2e tests are linted/typechecked separately by Playwright
-    "e2e/**",
-    "playwright.config.ts",
     "playwright-report/**",
     "test-results/**",
   ]),
