@@ -74,7 +74,7 @@ export function GenomeHubShell() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-4 pb-28 md:pb-8 space-y-5">
+    <div className="max-w-5xl mx-auto px-4 py-4 md:pb-8 space-y-5">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">

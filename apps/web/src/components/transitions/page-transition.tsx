@@ -18,12 +18,18 @@ interface PageTransitionProps {
  * `position: fixed` content (BookingSideSheet). Users never saw that entrance or exit before: RequireAuth remounted
  * the whole shell on every navigation, and `initial={false}` skipped the first child's entrance. So the wrapper is
  * plain: the leaving page unmounts at once, the destination page mounts once, nothing is offset or faded.
+ *
+ * FU-SHELL-BOTTOM-PADDING (owner ruling D-319, question 46): min-h-full, not h-full. The app scroll root pads its
+ * bottom below md (pb-28) so a page's end clears the phone's fixed bottom navigation; with an h-full wrapper a page
+ * taller than the screen overflowed the wrapper, the padding sat at the wrapper's end under the overflow, and the
+ * page's last controls stayed under the bar however far it was scrolled. The wrapper now grows with its page, so the
+ * padding follows the page's end, once, for every page (the pages' own pb-24 / pb-28 patches are gone).
  */
 export function PageTransition({ children }: PageTransitionProps) {
   const pathname = usePathname();
 
   return (
-    <div key={pathname} className="h-full">
+    <div key={pathname} className="min-h-full">
       {children}
     </div>
   );
