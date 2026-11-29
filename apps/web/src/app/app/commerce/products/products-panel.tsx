@@ -85,7 +85,7 @@ function ProductRowActions({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  useOverlayLayer(open, ref, () => setOpen(false));
+  useOverlayLayer(open, ref, () => setOpen(false), { stopPropagation: true });
 
   useEffect(() => {
     if (!open) return;
@@ -356,7 +356,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
   const bulkArchiveRef = useRef<HTMLDivElement>(null);
   useOverlayLayer(bulkArchiveAsk, bulkArchiveRef, () => {
     if (!bulkLoading) setBulkArchiveAsk(false);
-  });
+  }, { stopPropagation: true });
 
   const productStats = useProductStats({
     productId: selectedProduct?.id ?? null,

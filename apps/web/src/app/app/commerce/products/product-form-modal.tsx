@@ -331,7 +331,7 @@ export const ProductFormModal = React.memo(function ProductFormModal({
   }, [saving, hasUnsavedData, editingProductId, onClose]);
 
   const dialogRef = useRef<HTMLDivElement>(null);
-  useOverlayLayer(open, dialogRef, handleClose);
+  useOverlayLayer(open, dialogRef, handleClose, { stopPropagation: true });
 
   useEffect(() => {
     if (!open) return;

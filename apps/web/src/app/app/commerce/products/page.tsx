@@ -193,7 +193,7 @@ function ProductsPageInner() {
   const archiveDialogRef = useRef<HTMLDivElement>(null);
   useOverlayLayer(Boolean(archiveTarget), archiveDialogRef, () => {
     if (!archiving) setArchiveTarget(null);
-  });
+  }, { stopPropagation: true });
 
   // COR-CAT-4: an edit shows the product's own currency; a new product, the business's.
   const editing = useMemo(

@@ -168,7 +168,7 @@ export default function InvoicesHubPage() {
   // A row's menu closes on Escape via overlay-stack, keeping the app's global Escape
   // ("go back", hooks/use-keyboard-shortcuts.ts) from leaving the list (journey D8).
   const isMenuMounted = !loading && Boolean(menuOpenId && paginated.some((inv) => inv.id === menuOpenId));
-  useOverlayLayer(isMenuMounted, menuRef, () => setMenuOpenId(null));
+  useOverlayLayer(isMenuMounted, menuRef, () => setMenuOpenId(null), { stopPropagation: true });
 
   // Stats. V1-29b-REFUND-READERS (review V36-CR-1): each invoice's balance is
   // the shared contract over the rows the list route serves

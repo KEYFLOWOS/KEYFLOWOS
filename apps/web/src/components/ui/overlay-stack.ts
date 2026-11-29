@@ -15,7 +15,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
  * R8 (F9): "opened last" is the order the layers' effects ran in. Layers opened in one commit that are not nested in
  * each other are ordered by React's effect order: the one later in the JSX is opened after, so it is on top.
  */
-type Layer = { opened: number; close: () => void };
+type Layer = { opened: number; close: () => void; stopPropagation: () => boolean };
 const layers = new Map<HTMLElement, Layer>();
 let openedCount = 0;
 
@@ -111,7 +111,7 @@ function onKeyDown(e: KeyboardEvent) {
     if (!isTopmostLayer(el)) continue;
     handledEvents.add(e);
     e.preventDefault();
-    e.stopPropagation();
+    if (layer.stopPropagation()) e.stopPropagation();
     layer.close();
     return;
   }
@@ -122,11 +122,20 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 /**
  * Registers the element in `ref` as an open layer while `open`. `close` (the latest one passed) runs on an Escape it has
  * as the topmost layer; with none, the layer still takes the Escape and does nothing with it.
+ * Passing `{ stopPropagation: true }` also stops Escape from bubbling to window listeners when this layer is topmost
+ * (default `false` preserves P263 R8 BP1 propagation with `defaultPrevented = true`).
  */
-export function useOverlayLayer(open: boolean, ref: { current: HTMLElement | null }, close?: () => void): void {
+export function useOverlayLayer(
+  open: boolean,
+  ref: { current: HTMLElement | null },
+  close?: () => void,
+  options?: { stopPropagation?: boolean },
+): void {
   const closeRef = useRef(close);
+  const stopPropagationRef = useRef(Boolean(options?.stopPropagation));
   useIsomorphicLayoutEffect(() => {
     closeRef.current = close;
+    stopPropagationRef.current = Boolean(options?.stopPropagation);
   });
   // R8 (F6): the element registered. When the element in `ref` is replaced while the layer is open (a keyed remount),
   // the new element takes the old one's place in the stack, in the same order.
@@ -135,7 +144,11 @@ export function useOverlayLayer(open: boolean, ref: { current: HTMLElement | nul
     const el = ref.current;
     if (!open || !el) return;
     registered.current = el;
-    layers.set(el, { opened: ++openedCount, close: () => closeRef.current?.() });
+    layers.set(el, {
+      opened: ++openedCount,
+      close: () => closeRef.current?.(),
+      stopPropagation: () => stopPropagationRef.current,
+    });
     if (layers.size === 1) {
       document.addEventListener("keydown", onKeyDown);
       window.addEventListener("keydown", onKeyDown);
