@@ -40,7 +40,7 @@ export const NAMED: Array<[string, RegExp]> = [
  * do and how long a cooldown lasts; they claim nothing about the product. Any other match of a class still fails.
  */
 export const ALLOWED: Array<[string, RegExp]> = [
-  ["the sign-in rate-limit instruction (login-form.tsx)", /Wait a few minutes and try again\./g],
+  ["the sign-in rate-limit instruction (login-form.tsx)", /Wait up to 15 minutes and try again\./g],
   ["the resend cooldown note (login-form.tsx, signup/page.tsx)", /Please wait \d+s before requesting another email\./g],
   ["the resend cooldown button (signup/page.tsx)", /Resend available in \d+s/g],
 ];
@@ -417,6 +417,44 @@ export function defineCopyCases() {
       expect(readings()[1]).toMatch(/New here\? Create an account\./);
     });
   });
+  describe("P319 R2 (review A's NITs): three lines say only what is so", () => {
+    /** auth-security.service.ts's sign-in throttle windows, in minutes (the server's own numbers, not a copy). */
+    const loginWindowsMinutes = () => {
+      const source = fs.readFileSync(join(__dirname, "..", "..", "..", "..", "..", "server", "src", "modules", "identity", "auth-security.service.ts"), "utf8");
+      return ["LOGIN_IP", "LOGIN_EMAIL"].map((rule) => {
+        const m = new RegExp(String.raw`${rule}: \{[^}]*windowMs: (\d+) \* 60_000`).exec(source);
+        expect(m, `${rule}'s window in auth-security.service.ts`).not.toBeNull();
+        return Number(m![1]);
+      });
+    };
+
+    it("reset-password: the form asks for a new password, and claims no password history (the server keeps none)", async () => {
+      await SCREENS.find(([n]) => n === "reset-password: valid link")![1]();
+      const said = readings()[1];
+      expect(said).toMatch(/Choose a new password\./);
+      expect(said).not.toMatch(/used before/i);
+    });
+
+    it("login: the rate-limit error names the throttle's real window (up to 15 minutes)", async () => {
+      const windows = loginWindowsMinutes();
+      expect(new Set(windows).size, "both sign-in throttles share one window").toBe(1);
+      await SCREENS.find(([n]) => n === "login: rate limited")![1]();
+      expect(readings()[1]).toMatch(new RegExp(String.raw`Too many attempts\. Wait up to ${windows[0]} minutes and try again\.`));
+      expect(readings()[1]).not.toMatch(/a few minutes/);
+    });
+
+    it("signup and login say the verification email was sent in the same words", async () => {
+      const sentLine = (text: string) => /Verification email sent[^.]*\.[^.]*\./.exec(text)?.[0];
+      await SCREENS.find(([n]) => n === "signup: resend sent")![1]();
+      const signup = sentLine(readings()[1]);
+      cleanup();
+      await SCREENS.find(([n]) => n === "login: email not verified, resend sent")![1]();
+      const login = sentLine(readings()[1]);
+      expect(signup).toBe("Verification email sent. Check your inbox.");
+      expect(login).toBe(signup);
+    });
+  });
+
   describe("P319 / R1: the readings, the classes, the named lines and the allow-list", () => {
     it("the login banners' own words (not shown today: see the ?verified=1 screen) make no claim", () => {
       const source = fs.readFileSync(join(AUTH, "login", "login-form.tsx"), "utf8");
@@ -455,11 +493,11 @@ export function defineCopyCases() {
       }
     });
     it("the allow-list takes out exactly its three templates, and nothing else a class would catch", () => {
-      for (const ok of ["Too many attempts. Wait a few minutes and try again.", "Please wait 42s before requesting another email.", "Resend available in 42s"]) {
+      for (const ok of ["Too many attempts. Wait up to 15 minutes and try again.", "Please wait 42s before requesting another email.", "Resend available in 42s"]) {
         expect(claimIn([norm(ok)]), `"${ok}" is caught without the allow-list (or the entry is not needed)`).toBeTruthy();
         expect(claimIn([norm(withoutAllowed(ok))]), `"${ok}" is still caught with the allow-list`).toBeUndefined();
       }
-      for (const claim of ["Wait a few minutes: setup is done in 5 minutes.", "Please wait 42s while we set up your business in 2 minutes.", "Resend available in 42s. Live in 5 minutes.", "Done in a few minutes", "Ready in 42s"]) {
+      for (const claim of ["Wait up to 15 minutes: setup is done in 5 minutes.", "Please wait 42s while we set up your business in 2 minutes.", "Resend available in 42s. Live in 5 minutes.", "Done in a few minutes", "Ready in 42s"]) {
         expect(claimIn([norm(withoutAllowed(claim))]), `"${claim}" slipped through the allow-list`).toBeTruthy();
       }
     });
