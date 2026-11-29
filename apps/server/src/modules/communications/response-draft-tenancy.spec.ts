@@ -37,6 +37,8 @@
  * violation would be triaged as missing data. updateMany returns a count, and a
  * count of zero is unambiguous.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
 import { ResponseDraftService } from './response-draft.service';
 
@@ -149,10 +151,10 @@ describe('the route stops throwing the tenant away', () => {
     // The literal shape of the bug: `@Param('businessId') _businessId`. The
     // underscore was the author telling the linter it was unused, which was
     // true and was the vulnerability.
-    const src = require('node:fs').readFileSync(
-      require('node:path').join(__dirname, 'omnichannel.controller.ts'),
+    const src = readFileSync(
+      join(__dirname, 'omnichannel.controller.ts'),
       'utf8',
-    ) as string;
+    );
 
     const drafts = src.slice(src.indexOf("@Post('drafts/"));
     expect(

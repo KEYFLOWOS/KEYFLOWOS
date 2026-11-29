@@ -134,9 +134,14 @@ describe('streamComplete: no fallback after partial output (RR-STREAM-ERROR-NO-E
   });
 
   it('control: every candidate failing before output still ends in one error chunk', async () => {
-    const { svc } = gatewayWith(async function* (provider) {
-      throw new Error(`${provider} refused`);
-    });
+    const { svc } = gatewayWith((provider) => ({
+      [Symbol.asyncIterator]() {
+        return this;
+      },
+      next: () => Promise.reject(new Error(`${provider} refused`)),
+      return: async () => ({ value: undefined as never, done: true as const }),
+      throw: (err: unknown) => Promise.reject(err),
+    } as unknown as AsyncGenerator<never>));
 
     const chunks = await collect(svc);
 

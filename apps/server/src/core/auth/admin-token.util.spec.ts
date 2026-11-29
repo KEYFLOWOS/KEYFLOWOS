@@ -10,6 +10,7 @@
  *
  * These tests pin the units so the "fix" cannot be reapplied silently.
  */
+import { createHmac } from 'node:crypto';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { buildAdminToken, verifyAdminToken } from './admin-token.util';
 
@@ -30,7 +31,6 @@ const USER = { id: 'u1', email: 'admin@example.com', role: 'SUPER_ADMIN' };
 
 /** Re-sign a payload so we can forge specific exp values. */
 function signPayload(payload: Record<string, unknown>, secret: string): string {
-  const { createHmac } = require('node:crypto') as typeof import('node:crypto');
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
   const sig = createHmac('sha256', secret).update(`${header}.${body}`).digest('base64url');
