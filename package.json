@@ -89,7 +89,7 @@
     }
   },
   "dependencies": {
-    "@sentry/nestjs": "10.75.2",
+    "@sentry/nestjs": "11.18.0",
     "@sentry/nextjs": "^10.75.2",
     "@sentry/node": "10.75.2",
     "@swc-node/register": "^1.11.1",
