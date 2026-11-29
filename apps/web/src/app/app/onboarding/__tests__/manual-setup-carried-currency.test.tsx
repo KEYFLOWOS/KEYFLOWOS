@@ -17,8 +17,13 @@
  *   MC-06  control     a carried value that is not TTD or USD, or not JSON, is ignored
  *   MC-08  control     the owner picks TTD before the server's answer lands: the late answer (and the carried USD)
  *                      does not overwrite it
- *   MC-07  RED-BEFORE  end to end in the page code: sign-up opened from /pricing's Flow in USD, then the manual step
- *                      of a business the server holds in TTD, shows USD
+ *   MC-07  pin         end to end in the page code: sign-up opened from /pricing's Flow in USD and completed (the
+ *                      email to verify), then the manual step of that person's business, held in TTD, shows USD
+ * Round 1 (review A, W11: one device, two people): the carried choice is kept with the email of the sign-up that
+ * made it, and applied only when the signed-in member (GET /identity/me) has that email.
+ *   MC-09  RED-BEFORE  another person's choice left on the device is not applied (the server's TTD shows; finishing
+ *                      saves TTD) and is cleared
+ *   MC-10  pin         the same person's choice survives verify-then-sign-in, whatever the email's case or spacing
  *
  * The form renders for real on the real api client; fetch and the Next router are stubbed (as
  * manual-setup-currency.test.tsx does).
@@ -26,7 +31,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import { ManualSetupStep, useManualSetup } from "../components/manual-setup-step";
-import AuthSignup from "@/app/auth/signup/page";
+import { signUpThrough } from "@/app/auth/signup/__tests__/signup-flow";
 
 const router = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn(), back: vi.fn(), forward: vi.fn(), prefetch: vi.fn() }));
 const nav = vi.hoisted(() => ({ searchParams: new URLSearchParams() }));
@@ -127,7 +132,11 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const carry = (value: unknown) => window.localStorage.setItem(KEY, typeof value === "string" ? value : JSON.stringify(value));
+/** A choice left by a sign-up: by default the owner's (GET /identity/me answers owner@example.test). */
+const carry = (value: unknown, email = "owner@example.test") =>
+  window.localStorage.setItem(KEY, typeof value === "string" ? value : JSON.stringify({ ...(value as object), email }));
+/** The carried currency is applied once GET /identity/me has answered: wait for what the select shows. */
+const shows = (currency: string) => waitFor(() => expect(select().value).toBe(currency));
 const select = () => currency() as HTMLSelectElement;
 const sentCurrency = (sent: Sent[]) => patches(sent).map((p) => p.body?.currency);
 
@@ -136,7 +145,7 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
     carry({ plan: "FLOW", currency: "USD" });
     const sent = stubRoutes(ownerRoutes(FRESH));
     await mount(sent);
-    expect(select().value).toBe("USD");
+    await shows("USD");
     // Still the real select of exactly TTD and USD (D-242), so the owner can change it.
     expect(Array.from(select().options).map((o) => o.value)).toEqual(["", "TTD", "USD"]);
   });
@@ -145,6 +154,7 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
     carry({ plan: "FLOW", currency: "USD" });
     const sent = stubRoutes(ownerRoutes(FRESH));
     await mount(sent);
+    await shows("USD");
     fill(VALID);
     fireEvent.click(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
@@ -166,6 +176,7 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
     carry({ plan: "FLOW", currency: "USD" });
     const sent = stubRoutes(ownerRoutes(FRESH, { [`POST ${COMPLETE_PATH}`]: { status: 500, body: { message: "Internal server error" } } }));
     await mount(sent);
+    await shows("USD");
     fill(VALID);
     fireEvent.click(finish());
     // The profile PATCH succeeds (USD saved); setup's completion is refused, so the form stays.
@@ -180,14 +191,16 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
   });
 
   it("MC-04b RED-BEFORE: a finished setup clears the carried choice, with no profile save in between", async () => {
-    carry({ plan: "FLOW", currency: "USD" });
+    carry({ plan: "FLOW", currency: "USD" }, "member@example.test");
     // Finishing on the complete-first path (an actor this form does not know as the owner: completeManualSetup), for
     // a business that already holds the profile the form shows: setup completes and no profile is saved.
     const sent = stubRoutes(ownerRoutes({ ...STORED, ...VALID, currency: "USD" }, {
       "GET /identity/me": { status: 200, body: { id: "user_bsw_member", email: "member@example.test", role: "USER" } },
     }));
     await mount(sent);
-    expect(select().value).toBe("USD");
+    await shows("USD");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(window.localStorage.getItem(KEY), "the member's own choice is kept until setup finishes").not.toBeNull();
     fireEvent.click(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent), "no profile save").toEqual([]);
@@ -215,17 +228,15 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
     expect(select().value).toBe("TTD");
   });
 
-  it("MC-07 RED-BEFORE: sign-up opened from /pricing's Flow in USD, then the manual step, shows USD", async () => {
-    nav.searchParams = new URLSearchParams("plan=FLOW&currency=USD");
-    window.history.replaceState(null, "", "/auth/signup?plan=FLOW&currency=USD");
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 404, headers: { "content-type": "application/json" } })));
-    const signup = render(<AuthSignup />);
-    await screen.findByText("Plan picked on the pricing page: Flow, in USD.");
-    signup.unmount();
+  it("MC-07 pin: sign-up from /pricing's Flow in USD, completed, then that person's manual step shows USD", async () => {
+    const flow = await signUpThrough("plan=FLOW&currency=USD", "owner@example.test", (q) => { nav.searchParams = q; });
+    expect(screen.getByText("Plan picked on the pricing page: Flow, in USD.")).toBeInTheDocument();
+    await flow.submit();
+    flow.view.unmount();
     vi.unstubAllGlobals();
     const sent = stubRoutes(ownerRoutes(FRESH));
     await mount(sent);
-    expect(select().value).toBe("USD");
+    await shows("USD");
   });
 
   it("MC-08 control: the owner picks TTD before the server answers; the late answer and the carried USD do not overwrite it", async () => {
@@ -242,12 +253,31 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
     }));
     render(<Harness />);
     await waitFor(() => expect(screen.getByLabelText("Business name")).toBeInTheDocument());
-    expect(select().value, "the carried USD before the server answers").toBe("USD");
+    await waitFor(() => expect(select().value, "the carried USD before the server answers").toBe("USD"));
     fill({ currency: "TTD" });
     release();
     await waitFor(() => expect(sent.some((x) => x.method === "GET" && x.path === BUSINESS_PATH)).toBe(true));
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(select().value).toBe("TTD");
+  });
+
+  it("MC-09 RED-BEFORE: another person's choice left on the device is not applied, and is cleared", async () => {
+    carry({ plan: "FLOW", currency: "USD" }, "someone.else@example.test");
+    const sent = stubRoutes(ownerRoutes(FRESH));
+    await mount(sent);
+    await waitFor(() => expect(window.localStorage.getItem(KEY), "cleared").toBeNull());
+    expect(select().value).toBe("TTD");
+    fill(VALID);
+    fireEvent.click(finish());
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
+    expect(sentCurrency(sent)).not.toContain("USD");
+  });
+
+  it("MC-10 pin: the same person's choice survives verify-then-sign-in, whatever the email's case or spacing", async () => {
+    carry({ plan: "FLOW", currency: "USD" }, "owner@example.test");
+    const sent = stubRoutes(ownerRoutes(FRESH, { "GET /identity/me": { status: 200, body: { id: OWNER, email: "  Owner@Example.TEST ", role: "USER" } } }));
+    await mount(sent);
+    await shows("USD");
   });
 });
 
