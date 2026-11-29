@@ -71,7 +71,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
   window.localStorage.clear();
   window.history.replaceState(null, "", "/");
 });
@@ -97,7 +97,7 @@ describe("W11-WEB-OWNER-MEMBERSHIP-REFUSAL: the OAuth callback names the owner-m
       serve(403, body);
       const result = await bootstrapIdentity({});
       expect(result).toMatchObject({ data: null, error: REFUSAL_TEXT, errorCode: "owner_membership_required", status: 403 });
-      vi.restoreAllMocks();
+      vi.restoreAllMocks(); vi.resetAllMocks();
     }
   });
 

@@ -118,7 +118,7 @@ describe("a saved deposit reaches the Bookings page's list (SWP-SERVICE-DEPOSIT 
     cleanup();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.history.replaceState(null, "", "/");
   });
 

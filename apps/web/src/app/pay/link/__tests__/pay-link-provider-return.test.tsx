@@ -178,7 +178,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("CR-02: a provider-success return whose link has since closed", () => {

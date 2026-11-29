@@ -99,7 +99,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 const NOT_OFFERED: Array<[string, Record<string, unknown> | "fails"]> = [

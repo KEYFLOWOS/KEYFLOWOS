@@ -70,7 +70,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("WEDGE-HIDE-STORE part 2: the page's addToCart refuses a product when the store checkout is not offered", () => {

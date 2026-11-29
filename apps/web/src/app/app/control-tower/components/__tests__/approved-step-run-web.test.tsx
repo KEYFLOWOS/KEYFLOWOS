@@ -94,7 +94,7 @@ afterEach(() => {
   cleanup();
   window.localStorage.clear();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
   vi.mocked(toast.success).mockClear();
   vi.mocked(toast.error).mockClear();
   vi.mocked(toast.info).mockClear();

@@ -83,7 +83,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("NAV-A3: the Launch Pad's Storefront tile (BUG-108)", () => {

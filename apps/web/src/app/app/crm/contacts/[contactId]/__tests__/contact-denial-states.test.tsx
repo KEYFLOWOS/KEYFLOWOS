@@ -137,7 +137,7 @@ describe("contact detail: not-found, no-access and failure are different states"
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -216,7 +216,7 @@ describe("contact detail: the read is bound to the member's business", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

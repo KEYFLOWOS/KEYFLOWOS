@@ -143,7 +143,7 @@ describe("Bookings > Setup: a service's deposit (SWP-SERVICE-DEPOSIT, BUG-048)",
     cleanup();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("DEP-01 a stored 25% deposit shows on the card and loads into the editor", () => {

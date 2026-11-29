@@ -312,7 +312,7 @@ describe("/app/crm/contacts/<id> opens the customer (BUG-038, journey C4)", () =
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

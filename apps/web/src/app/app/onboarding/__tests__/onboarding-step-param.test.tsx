@@ -87,7 +87,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
   window.localStorage.clear();
   search = new URLSearchParams();
 });

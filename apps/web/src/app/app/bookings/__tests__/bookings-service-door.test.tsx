@@ -124,7 +124,7 @@ describe("the deposit tip's door into Bookings > Setup (SWP-SERVICE-DEPOSIT)", (
     cleanup();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.history.replaceState(null, "", "/");
   });
 

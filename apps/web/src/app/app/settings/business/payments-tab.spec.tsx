@@ -99,7 +99,7 @@ describe("payments tab: payment provider secrets are write-only (R0-SEC2c)", () 
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -232,7 +232,7 @@ describe("payments tab: why PayPal is missing for the business currency (W10-PAY
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

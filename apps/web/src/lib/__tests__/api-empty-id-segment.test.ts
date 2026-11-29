@@ -180,7 +180,7 @@ describe("FOLLOW3-D11 the lib/api.ts transports refuse an empty or unbound id se
   afterEach(() => {
     window.localStorage.clear();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("WE-01: apiGet('/finance/businesses//accounts') sends nothing and answers 'No business selected'", async () => {
@@ -404,7 +404,7 @@ describe("SEC-D11-1 on the real wire: what reaches the server is judged, not the
     wire.length = 0;
     window.localStorage.clear();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   const pathnameOf = (url: string) => new URL(url, origin).pathname;

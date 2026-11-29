@@ -131,7 +131,7 @@ describe("V1-51 quote-convert-modal: prefilled from the quote (M20)", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("a 0% tax quote opens with tax 0, not the hard-coded 12.5", () => {

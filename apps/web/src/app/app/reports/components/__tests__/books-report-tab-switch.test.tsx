@@ -103,7 +103,7 @@ function boundaryText(): string | null {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("Books report tabs: switching never crashes (BUG-039)", () => {

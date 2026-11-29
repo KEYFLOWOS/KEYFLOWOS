@@ -126,7 +126,7 @@ describe("WhatsApp page and drawer: the masked status, and a refused read is no 
 
   afterEach(() => {
     cleanup();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

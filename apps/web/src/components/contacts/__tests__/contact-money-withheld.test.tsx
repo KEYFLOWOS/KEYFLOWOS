@@ -200,7 +200,7 @@ describe("contact detail and dossier with money withheld (W7-CONTACT-MONEY-VIEWS
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

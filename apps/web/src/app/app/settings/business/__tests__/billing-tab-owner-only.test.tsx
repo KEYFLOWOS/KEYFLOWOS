@@ -89,7 +89,7 @@ describe("billing tab: a plan change refused as SUBSCRIPTION_OWNER_ONLY names th
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

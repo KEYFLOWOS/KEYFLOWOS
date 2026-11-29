@@ -69,7 +69,7 @@ const alertText = () => screen.queryAllByRole("alert").map((n) => n.textContent 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("FinanceIntelPanel says every refusal (FU-FINANCE-INTEL-DOORS, D-258)", () => {

@@ -59,7 +59,7 @@ const REPORT = { ...TTD, byCurrency: { TTD, USD } };
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("Books balance sheet: one sheet per currency, never summed", () => {

@@ -58,7 +58,7 @@ beforeEach(() => {
     remove(t, l, o);
   });
 });
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => { vi.restoreAllMocks(); vi.resetAllMocks(); });
 /**
  * A trusted Escape as Chromium delivers it to the document's listeners: one at a time, with a microtask checkpoint
  * (React flushes the updates a listener scheduled) before the next. A listener removed meanwhile is not called.

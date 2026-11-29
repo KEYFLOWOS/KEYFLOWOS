@@ -85,7 +85,7 @@ describe("public quote page: accept carries the terms the customer saw (SEC-5)",
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("Accept sends the loaded termsVersion; a 409 quote_terms_changed reloads the updated terms with a notice instead of accepting; the next Accept sends the new version", async () => {

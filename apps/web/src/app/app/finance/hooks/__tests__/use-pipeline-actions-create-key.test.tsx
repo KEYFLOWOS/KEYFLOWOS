@@ -89,7 +89,7 @@ describe("V1-45b usePipelineActions: Duplicate sends one Idempotency-Key per cop
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

@@ -66,7 +66,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("WEDGE-HIDE-STORE part 2: /book/<slug>/product/<id>", () => {

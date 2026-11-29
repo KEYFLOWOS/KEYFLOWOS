@@ -200,7 +200,7 @@ describe("invoice detail page: one key per form open, reused on retry, single su
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

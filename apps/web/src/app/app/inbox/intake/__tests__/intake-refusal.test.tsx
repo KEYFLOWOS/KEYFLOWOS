@@ -70,7 +70,7 @@ describe("message intake page: a refused switch save shows the refusal and keeps
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

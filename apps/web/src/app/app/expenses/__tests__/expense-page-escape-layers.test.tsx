@@ -102,7 +102,7 @@ describe("R7-4 in Chromium's order: the document's listeners, a microtask checkp
       });
     }
   });
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => { vi.restoreAllMocks(); vi.resetAllMocks(); });
   /** A trusted Escape bubbling past the document to the window, with React's commit between them (the confirm the
    * document's listener cancelled is gone, and no layer is open, by the time the window's listeners run). */
   async function escapeWithCheckpoint(target: Element) {

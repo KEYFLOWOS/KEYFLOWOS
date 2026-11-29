@@ -70,7 +70,7 @@ function stubServer(accounts: () => Response) {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("Payroll disbursement accounts (CRR-P195KG-2)", () => {

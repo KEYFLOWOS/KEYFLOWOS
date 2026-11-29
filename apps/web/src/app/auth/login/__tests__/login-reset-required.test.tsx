@@ -70,7 +70,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("W10-RISC-RESET (D-113) — the sign-in form names the password-reset refusal", () => {

@@ -127,7 +127,7 @@ describe("V1-45b quotes-panel: the quote create carries one Idempotency-Key per 
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

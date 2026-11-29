@@ -53,7 +53,7 @@ async function openStore(search: string) {
 beforeEach(() => vi.spyOn(console, "warn").mockImplementation(() => {}));
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("NAV-A3: store tab links land on that tab (BUG-078)", () => {

@@ -106,7 +106,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
   (toast.success as ReturnType<typeof vi.fn>).mockClear();
   (toast.error as ReturnType<typeof vi.fn>).mockClear();
 });

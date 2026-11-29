@@ -209,7 +209,7 @@ describe("contacts IndexedDB cache: purged at sign-out", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
   });
   afterEach(async () => {
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     await resetDevice();
   });
 

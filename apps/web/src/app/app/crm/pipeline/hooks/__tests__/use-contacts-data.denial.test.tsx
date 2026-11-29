@@ -211,7 +211,7 @@ describe("useContactsData: a refused contacts read is a load error, not an empty
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -263,7 +263,7 @@ describe("contacts list screen: a 403/401 renders a denial, never 'No contacts y
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -420,7 +420,7 @@ describe("contacts focus, table and kanban views: a 403/401 renders the denial, 
     cleanup();
     await settle();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
     fakeIdb.databases.clear();
   });
@@ -567,7 +567,7 @@ describe("R0-15b repairs: a refusal in any view drops the device cache; a refuse
     cleanup();
     await settle();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
     fakeIdb.databases.clear();
   });

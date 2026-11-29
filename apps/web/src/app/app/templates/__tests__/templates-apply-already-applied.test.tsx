@@ -72,7 +72,7 @@ describe("templates page: a repeat apply says it added nothing", () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

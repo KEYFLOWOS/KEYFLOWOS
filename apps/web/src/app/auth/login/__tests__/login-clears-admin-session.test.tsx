@@ -86,7 +86,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("RR-ADMIN-LOGOUT: a user sign-in clears the admin session; the admin area can sign out", () => {

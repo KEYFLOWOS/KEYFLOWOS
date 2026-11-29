@@ -170,7 +170,7 @@ describe("Customers > Add contact (SWP-CONTACT-QUICKADD: BUG-009, BUG-034, BUG-0
     cleanup();
     await settle();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

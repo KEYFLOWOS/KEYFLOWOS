@@ -115,7 +115,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 30)); });

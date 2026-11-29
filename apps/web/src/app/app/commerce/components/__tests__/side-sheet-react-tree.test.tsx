@@ -17,7 +17,7 @@ import { AnimatePresence, usePresence } from "framer-motion";
 
 import { SideSheet } from "../side-sheet";
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 const wait = (ms: number) => act(async () => { await new Promise((r) => setTimeout(r, ms)); });
 
 describe("P263 R4-1: the children read the sheet's own presence", () => {

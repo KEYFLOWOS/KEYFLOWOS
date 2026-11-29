@@ -136,7 +136,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 type Hook = ReturnType<typeof renderHook<ReturnType<typeof useStoreData>, unknown>>;

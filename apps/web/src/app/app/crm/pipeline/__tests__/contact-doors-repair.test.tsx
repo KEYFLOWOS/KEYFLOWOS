@@ -157,7 +157,7 @@ afterEach(async () => {
   cleanup();
   await settle();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
   window.localStorage.clear();
 });
 

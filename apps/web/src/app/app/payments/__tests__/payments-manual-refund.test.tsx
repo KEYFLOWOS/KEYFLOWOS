@@ -158,7 +158,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-049, D-169)", () => {

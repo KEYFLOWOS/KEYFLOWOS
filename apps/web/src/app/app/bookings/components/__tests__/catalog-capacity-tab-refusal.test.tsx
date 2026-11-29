@@ -136,7 +136,7 @@ describe("catalog capacity tab: a refused business-hours save shows the refusal,
     cleanup();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("[R0-ID-UX-H01] 403 from the owner-only profile write shows the server's refusal and no success", async () => {

@@ -160,7 +160,7 @@ afterEach(() => {
   });
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("FU-UNDO-TOAST-SIGNOUT: RequireAuth ends the toasts of a session that ended or changed hands", () => {

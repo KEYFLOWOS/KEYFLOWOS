@@ -173,7 +173,7 @@ describe("R0-21 invoices-panel: a double click on save gives one POST", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -237,7 +237,7 @@ describe("V1-45b invoices-panel: the invoice create carries one Idempotency-Key 
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -289,7 +289,7 @@ describe("R0-21 invoices-panel: record payment carries one key per open and show
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -397,7 +397,7 @@ describe("R0-21 review: invoices-panel payment form", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

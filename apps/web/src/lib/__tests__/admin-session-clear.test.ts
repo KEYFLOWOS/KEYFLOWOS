@@ -71,7 +71,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind", () => {
@@ -127,7 +127,7 @@ describe("RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind", () => {
     expect(adminKeysLeft()).toEqual([]);
 
     for (const outcome of [500, "throw"] as const) {
-      vi.restoreAllMocks();
+      vi.restoreAllMocks(); vi.resetAllMocks();
       calls = [];
       seedAdminSession();
       serve(outcome);

@@ -100,7 +100,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("FU-C4-FOCUS-OPEN: a customer clicked on the Customers page opens their page", () => {

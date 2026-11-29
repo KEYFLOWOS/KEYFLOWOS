@@ -151,7 +151,7 @@ beforeEach(async () => {
 afterEach(() => {
   server.releaseMe?.();
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
   window.localStorage.clear();
   window.sessionStorage.clear();
 });

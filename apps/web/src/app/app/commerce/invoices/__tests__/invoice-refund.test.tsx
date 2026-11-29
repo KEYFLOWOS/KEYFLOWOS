@@ -198,7 +198,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("SWP-INV-REFUND-UI: refund a manual payment on the invoice page (BUG-049, D-169)", () => {

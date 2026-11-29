@@ -99,7 +99,7 @@ describe("V1-45b new invoice page: one Idempotency-Key per open of the page", ()
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

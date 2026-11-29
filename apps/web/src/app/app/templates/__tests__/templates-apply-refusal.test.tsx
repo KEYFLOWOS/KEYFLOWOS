@@ -82,7 +82,7 @@ describe("templates page: a refused apply shows the refusal and no success state
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

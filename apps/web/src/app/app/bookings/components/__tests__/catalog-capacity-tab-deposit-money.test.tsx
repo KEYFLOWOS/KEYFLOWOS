@@ -111,7 +111,7 @@ describe("Bookings > Setup: the deposit shown is the deposit billed (SWP-SERVICE
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it.each([

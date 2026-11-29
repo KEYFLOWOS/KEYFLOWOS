@@ -162,7 +162,7 @@ describe("Customers > Add contact (full form): the duplicate check reads phone s
     cleanup();
     await settle();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

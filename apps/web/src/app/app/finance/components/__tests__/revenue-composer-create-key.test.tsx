@@ -109,7 +109,7 @@ describe("V1-45b revenue composer: one Idempotency-Key per open of the quote and
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

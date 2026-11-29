@@ -86,7 +86,7 @@ describe("Bookings > Setup: the deposit editor's state rules (SWP-SERVICE-DEPOSI
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("STATE-01 Cancel, then reopen, shows the stored deposit, not what was typed", () => {

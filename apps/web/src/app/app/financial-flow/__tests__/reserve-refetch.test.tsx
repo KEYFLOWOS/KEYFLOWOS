@@ -165,7 +165,7 @@ const RENT: Bucket = { id: "rb_rent", name: "Rent reserve", purpose: "Rent", tar
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change", () => {

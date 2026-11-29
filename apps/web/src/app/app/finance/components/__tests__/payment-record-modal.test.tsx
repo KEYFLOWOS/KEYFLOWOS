@@ -151,7 +151,7 @@ describe("R0-21 payment-record-modal: status-aware figures from the server (M29)
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -202,7 +202,7 @@ describe("R0-21 payment-record-modal: overpayment is confirmed explicitly (M29)"
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -267,7 +267,7 @@ describe("R0-21 payment-record-modal: one idempotency key per open, single submi
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -360,7 +360,7 @@ describe("R0-21 review: payment-record-modal leaves the reference slot to the se
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

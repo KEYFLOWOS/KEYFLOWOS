@@ -150,7 +150,7 @@ describe("the deposit tip's door applies only to the remount it was kept for (SW
     cleanup();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.history.replaceState(null, "", "/");
   });
 

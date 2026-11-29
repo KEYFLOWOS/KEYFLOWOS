@@ -482,7 +482,7 @@ describe(`runtime census: the ${HELPERS.length} exported helpers that name a bus
   afterEach(() => {
     window.localStorage.clear();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("the census finds the helper layer (sanity)", () => {
@@ -758,7 +758,7 @@ describe("the mounts read and write the business they are bound to", () => {
     cleanup();
     window.localStorage.clear();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("contact detail: ContactDetail hands its business to the panel, so the custom fields read that business, not kf_business_id (SEC-R015c-1)", async () => {
@@ -903,7 +903,7 @@ describe("the lib/api.ts transports refuse an unbound business for every lib/api
   afterEach(() => {
     window.localStorage.clear();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("lib/api.ts refuses a request whose /businesses/ segment is empty, undefined or null, so no lib/api/* module or screen can send an empty business id", async () => {

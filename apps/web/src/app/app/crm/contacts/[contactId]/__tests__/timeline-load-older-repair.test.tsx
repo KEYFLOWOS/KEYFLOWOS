@@ -96,7 +96,7 @@ afterEach(() => {
   params.contactId = C;
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 function loadOlder() {

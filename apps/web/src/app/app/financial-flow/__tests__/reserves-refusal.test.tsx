@@ -66,7 +66,7 @@ function stubServer(reserves: () => Response) {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("Financial Flow reserves (CRR-P195KG-1)", () => {

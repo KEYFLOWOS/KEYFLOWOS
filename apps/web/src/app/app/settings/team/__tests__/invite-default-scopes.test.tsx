@@ -95,7 +95,7 @@ describe("team invite form: the default scope map is the server's role defaults"
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 
@@ -219,7 +219,7 @@ describe("team invite form: an inviter narrower than the role defaults (SEC-UX-1
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

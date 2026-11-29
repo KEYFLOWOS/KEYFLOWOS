@@ -74,7 +74,7 @@ describe("team invite form: STAFF handle bookings by default (SWEEP-P0-FOLLOWUP 
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
     window.localStorage.clear();
   });
 

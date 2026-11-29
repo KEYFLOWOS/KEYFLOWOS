@@ -69,7 +69,7 @@ describe("W6-TRASH-MODULE-SCOPE (D-95): the Trash page shows a refused restore o
   });
   afterEach(() => {
     cleanup();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); vi.resetAllMocks();
   });
 
   it("D95-W01 (D-95): a restore the server refuses (403 'crm requires write access') shows the server's message and keeps the row and the count", async () => {

@@ -203,7 +203,7 @@ afterEach(() => {
   selected.businessId = BIZ;
   cleanup();
   vi.unstubAllGlobals();
-  vi.restoreAllMocks();
+  vi.restoreAllMocks(); vi.resetAllMocks();
 });
 
 describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)", () => {
