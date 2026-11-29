@@ -9,6 +9,7 @@ import { getStoredBusinessId } from "@/lib/workspace";
 import { transcribeKeyflowSpeech } from "@/lib/client";
 import { useKeyChat, KeyChatPanel, useKeyChatActions, type CopilotModule } from "@/components/key/chat";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
+import { spaceBelongsToControl } from "./space-key-target";
 import { useLatestRef } from "@/hooks/use-latest-ref";
 import { useTts } from "@/components/tts";
 import { pickRecorderMimeType, createSilenceMonitor } from "@/components/key/chat/voice-utils";
@@ -33,14 +34,6 @@ export function openKey(detail: OpenKeyDetail = {}) {
 
 interface KeyAgentProps {
   currentModule?: CopilotModule;
-}
-
-function isInputElement(el: EventTarget | null): boolean {
-  if (!el || !(el instanceof HTMLElement)) return false;
-  const tag = el.tagName.toLowerCase();
-  if (tag === "input" || tag === "textarea" || tag === "select") return true;
-  if (el.isContentEditable) return true;
-  return !!el.closest("input, textarea, select, [contenteditable='true']");
 }
 
 export function KeyAgent({ currentModule }: KeyAgentProps) {
@@ -253,14 +246,19 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat) return;
       if (e.key !== " ") return;
       if (!keyEnabledRef.current) return;
-      if (isInputElement(e.target)) return;
+      // While push-to-talk is on, Space is its key: its repeats do not scroll the page under the overlay.
       if (pttActiveRef.current) {
         e.preventDefault();
         return;
       }
+      if (e.repeat) return;
+      // FU-KEY-PTT-SPACE-SWALLOWED (P398, WCAG 2.1.1): a Space on a control (a button, a link, a tab, a switch, a
+      // field, anything inside one) is the control's, and so is one a handler has already taken (a table row that
+      // opens on Space). Push-to-talk starts only from somewhere that does nothing with Space; it never cancels a
+      // key that is somebody else's.
+      if (e.defaultPrevented || spaceBelongsToControl(e.target)) return;
       e.preventDefault();
       pttActiveRef.current = true;
       holdStartRef.current = Date.now();

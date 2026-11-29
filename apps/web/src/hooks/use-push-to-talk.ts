@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
+import { spaceBelongsToControl } from "@/components/key/space-key-target";
 
 interface UsePushToTalkOptions {
   onStart?: () => void;
@@ -23,26 +24,19 @@ export function usePushToTalk({
   const activeRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const isInputElement = useCallback((el: EventTarget | null): boolean => {
-    if (!el || !(el instanceof HTMLElement)) return false;
-    const tag = el.tagName.toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select") return true;
-    if (el.isContentEditable) return true;
-    const parent = el.closest("input, textarea, select, [contenteditable='true']");
-    return !!parent;
-  }, []);
-
   useEffect(() => {
     if (disabled) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat) return;
       if (e.key !== " ") return;
-      if (isInputElement(e.target)) return;
       if (activeRef.current) {
         e.preventDefault();
         return;
       }
+      if (e.repeat) return;
+      // FU-KEY-PTT-SPACE-SWALLOWED (P398): as KeyAgent's listener. A Space on a control, or one already handled, is
+      // not push-to-talk's.
+      if (e.defaultPrevented || spaceBelongsToControl(e.target)) return;
       e.preventDefault();
       activeRef.current = true;
       holdStartRef.current = Date.now();
@@ -81,7 +75,7 @@ export function usePushToTalk({
       window.removeEventListener("keyup", handleKeyUp);
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [disabled, isListening, isInputElement, minHoldMs, onStart, onStop, onCancel]);
+  }, [disabled, isListening, minHoldMs, onStart, onStop, onCancel]);
 
   return { isListening, showOverlay };
 }
