@@ -14,7 +14,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, renderHook, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, renderHook, waitFor, act } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
@@ -38,7 +38,7 @@ async function generate(label: string) {
   fireEvent.click(screen.getByText(label));
   await screen.findByText(/Generating/);
   await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-  await new Promise((r) => setTimeout(r, 50));
+  await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
 }
 const suggestions = (data: Record<string, unknown>) =>
   generateStoreSuggestions({ businessId: "biz_1", activeView: "catalog", customData: { storeEnabled: true, hasHeroHeadline: true, hasHeroCta: true, storeProducts: [], storeServices: [], ...data } } as never);

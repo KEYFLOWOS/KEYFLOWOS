@@ -14,9 +14,9 @@
  *
  * Mounted on the real components; only the HTTP edge (lib/api's apiGet) and next/navigation are stubbed.
  */
-import { describe, it, expect, vi, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPost: vi.fn() }));
 vi.mock("@/lib/api", async (importOriginal) => {
@@ -63,21 +63,90 @@ const expectNoneOf = (claims: string[], where: string) => {
   for (const claim of claims) expect(text(), `${where} says '${claim}'`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
 };
 
+/**
+ * P320 R2: the gateway list for "pepper-co" (the bar under test) answers only when released, so the bar is read while
+ * its own read is pending, then once that answer is applied. "control-co" (a positive control, rendered after it) has
+ * WiPay and answers at once.
+ */
 function gateways(list: string[] | null) {
-  api.apiGet.mockImplementation(async (path: string) =>
-    path.startsWith("/site/storefront/public/pepper-co/gateways") ? { data: list, error: list ? null : "failed" } : { data: null, error: null },
-  );
+  let release = () => {};
+  const answered = new Promise<void>((r) => { release = r; });
+  api.apiGet.mockImplementation(async (path: string) => {
+    if (path.startsWith("/site/storefront/public/control-co/gateways")) return { data: [{ id: "wipay" }], error: null };
+    if (path.startsWith("/site/storefront/public/pepper-co/gateways")) {
+      await answered;
+      return { data: list, error: list ? null : "failed" };
+    }
+    return { data: null, error: null };
+  });
+  return { release };
+}
+const BAR_READ = "/site/storefront/public/pepper-co/gateways";
+/** The document's text without the positive control's subtree (so portals and anything outside the bar are kept). */
+function textWithoutControl(): string {
+  const body = document.body.cloneNode(true) as HTMLElement;
+  body.querySelectorAll('[data-testid="control"]').forEach((el) => el.remove());
+  return (body.textContent ?? "").replace(/\s+/g, " ");
+}
+/**
+ * P320 R2 (WEDGE M1): anchored on the bar under test's own read: every apiGet answer so far, the bar's among them, has
+ * resolved, and what it set has been applied inside act. (R1's control is kept as a second check.) P320 R3: this anchor
+ * catches a read that answers late; an answer applied late (a timer after it lands, 30 ms or more) is caught by the
+ * 10 s re-read after it (laterStill), not by the anchor alone.
+ */
+async function barAnswered() {
+  expect(api.apiGet.mock.calls.some((c) => String(c[0]).startsWith(BAR_READ)), "the bar read its gateway list").toBe(true);
+  await act(async () => { await Promise.all(api.apiGet.mock.results.map((r) => r.value)); });
+}
+/**
+ * P320 R2 (A, M4a): useStorefrontGateways reads once per slug and currency and has no retry or refresh, so there is no
+ * interval to pass; per the ruling, 10 s of fake time is advanced (vi.useFakeTimers with shouldAdvanceTime, so the
+ * reads still answer and waitFor still runs), and the absence is read again: a wrong line set later by a timer on the
+ * empty or failed path is caught. The limit: an update driven by something other than a timer (a later event, a
+ * refetch on focus) is not reached by this; the hook has none today.
+ */
+async function laterStill() {
+  await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+}
+const bar = (props: { showPaymentBadge?: boolean } = {}) => (
+  <>
+    <div data-testid="bar"><TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge={props.showPaymentBadge ?? true} slug="pepper-co" currency="TTD" /></div>
+    <div data-testid="control"><TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="control-co" currency="TTD" /></div>
+  </>
+);
+/** P320 R2 (A): while the bar's own read is pending, it says no "Payments by" and none of the unverified claims. */
+async function pendingSaysNothing() {
+  await act(async () => { await Promise.resolve(); });
+  await waitFor(() => expect(within(screen.getByTestId("control")).getByText(/Payments by WiPay/)).toBeTruthy());
+  expect(textWithoutControl(), "the bar said a payments line while its read was pending").not.toMatch(/Payments by/);
+  for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' while its read was pending`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
 }
 
 describe("the trust bar", () => {
-  it("renders none of the owner-picked rails", () => {
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" configuredRails={ALL_RAILS} />);
-    expectNoneOf(UNVERIFIED, "the trust bar (owner rails)");
+  // P320 R3 (NIT, M17): with no slug there is no read, but the bar is read again 10 s later too (fake time), so a claim a
+  // timer brings in later is caught
+  it("renders none of the owner-picked rails, at once and 10 s later", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" configuredRails={ALL_RAILS} />);
+      expectNoneOf(UNVERIFIED, "the trust bar (owner rails)");
+      await laterStill();
+      expectNoneOf(UNVERIFIED, "the trust bar (owner rails), 10 s later");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
-  it("its defaults claim no secure checkout, no instant confirmation and no secure payments", () => {
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge />);
-    expectNoneOf(UNVERIFIED, "the trust bar (defaults)");
+  it("its defaults claim no secure checkout, no instant confirmation and no secure payments, at once and 10 s later", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge />);
+      expectNoneOf(UNVERIFIED, "the trust bar (defaults)");
+      await laterStill();
+      expectNoneOf(UNVERIFIED, "the trust bar (defaults), 10 s later");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("keeps the true statements: the completed-order count and today's hours", () => {
@@ -87,36 +156,56 @@ describe("the trust bar", () => {
   });
 
   it("says 'Payments by WiPay' only when the storefront's gateway list has WiPay", async () => {
-    gateways([{ id: "wipay" } as never]);
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="pepper-co" currency="TTD" />);
-    await waitFor(() => expect(text()).toMatch(/Payments by WiPay/));
-    expect(text()).not.toMatch(/PayPal/);
+    const { release } = gateways([{ id: "wipay" } as never]);
+    render(bar());
+    await pendingSaysNothing();
+    release();
+    await waitFor(() => expect(within(screen.getByTestId("bar")).getByText(/Payments by WiPay/)).toBeTruthy());
+    expect(textWithoutControl()).not.toMatch(/PayPal/);
     expect(api.apiGet.mock.calls.some((c) => String(c[0]).startsWith("/site/storefront/public/pepper-co/gateways?currency=TTD"))).toBe(true);
   });
 
   it("names both gateways when both are connected", async () => {
-    gateways([{ id: "wipay" }, { id: "paypal" }] as never);
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="pepper-co" currency="TTD" />);
-    await waitFor(() => expect(text()).toMatch(/Payments by WiPay and PayPal/));
+    const { release } = gateways([{ id: "wipay" }, { id: "paypal" }] as never);
+    render(bar());
+    await pendingSaysNothing();
+    release();
+    await waitFor(() => expect(textWithoutControl()).toMatch(/Payments by WiPay and PayPal/));
   });
 
-  it.each([
-    ["no gateway connected", []],
-    ["the gateway read failed", null],
-  ])("says no 'Payments by' when %s", async (_what, list) => {
-    gateways(list as string[] | null);
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="pepper-co" currency="TTD" />);
-    await waitFor(() => expect(api.apiGet).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 20));
-    expect(text()).not.toMatch(/Payments by/);
-    expectNoneOf(UNVERIFIED, "the trust bar");
-  });
+  describe("absence (fake time, so a later update can be reached)", () => {
+    beforeEach(() => { vi.useFakeTimers({ shouldAdvanceTime: true }); });
+    afterEach(() => { vi.useRealTimers(); });
 
-  it("the owner can still hide the payments line", async () => {
-    gateways([{ id: "wipay" } as never]);
-    render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge={false} slug="pepper-co" currency="TTD" />);
-    await new Promise((r) => setTimeout(r, 20));
-    expect(text()).not.toMatch(/Payments by/);
+    it.each([
+      ["no gateway connected", []],
+      ["the gateway read failed", null],
+    ])("says no 'Payments by' when %s: while pending, once its own answer is applied, and 10 s later", async (_what, list) => {
+      const { release } = gateways(list as string[] | null);
+      render(bar());
+      await pendingSaysNothing();
+      release();
+      await barAnswered();
+      expect(within(screen.getByTestId("control")).getByText(/Payments by WiPay/), "control").toBeTruthy();
+      expect(textWithoutControl()).not.toMatch(/Payments by/);
+      expectNoneOf(UNVERIFIED, "the trust bar"); // the control bar says none of them either
+      await laterStill();
+      expect(textWithoutControl(), "a payments line appeared after the answer").not.toMatch(/Payments by/);
+      // P320 R3 (M16): and none of the unverified claims either, 10 s later
+      for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' after the answer`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
+    });
+
+    it("the owner can still hide the payments line: while pending, once its own answer is applied, and 10 s later", async () => {
+      const { release } = gateways([{ id: "wipay" } as never]);
+      render(bar({ showPaymentBadge: false }));
+      await pendingSaysNothing();
+      release();
+      await barAnswered();
+      expect(textWithoutControl()).not.toMatch(/Payments by/);
+      await laterStill();
+      expect(textWithoutControl(), "the hidden line appeared after the answer").not.toMatch(/Payments by/);
+      for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' after the answer`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
+    });
   });
 });
 
