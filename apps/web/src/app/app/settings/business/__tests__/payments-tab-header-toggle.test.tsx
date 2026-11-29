@@ -3,6 +3,9 @@
  * the Bank Transfer and Cash cards put their on/off switch inside the card header's expand button. A button in a
  * button is invalid HTML (assistive tech reads one control), and a press on the switch reached the header too, so it
  * also opened or closed the card. The switch now sits beside the header's button.
+ * Round 2 (review A): each card's open state is read from a line only the open card shows (the Cash card's own body
+ * text, not a null), so the header-opens and switch-does-not-open checks are real for both cards. The header has no
+ * aria-expanded and the switch no role="switch" / aria-checked / name (pre-existing; a board row), so neither is read.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
@@ -43,17 +46,16 @@ describe("P297: the payment cards' switches are not inside the header button", (
     const nested = Array.from(document.querySelectorAll("button")).filter((b) => b.querySelector("button"));
     expect(nested.map((b) => (b.textContent ?? "").slice(0, 40))).toEqual([]);
   });
-  for (const [title, field] of [["Bank Transfer", "Bank Name"], ["Cash / In-Person", null]] as const) {
+  for (const [title, field] of [["Bank Transfer", /^Bank Name/], ["Cash / In-Person", /When enabled, customers will see an option to pay with cash/]] as const) {
     it(`${title}: a press on the switch turns it on and leaves the card closed; a press on the header opens it`, async () => {
       render(<PaymentsTab />);
       await screen.findByText(title, { selector: "h3" });
       const before = switchOf(title).className;
       fireEvent.click(switchOf(title));
       expect(switchOf(title).className, "the switch did not change").not.toBe(before);
-      expect(header(title).getAttribute("aria-expanded") ?? "false", "the switch also opened the card").not.toBe("true");
-      if (field) expect(screen.queryByText(field), "the switch also opened the card").toBeNull();
+      expect(screen.queryByText(field), "closed before any press? the switch also opened the card").toBeNull();
       fireEvent.click(header(title));
-      if (field) expect(await screen.findByText(field)).toBeTruthy();
+      expect(await screen.findByText(field), "the header did not open the card").toBeTruthy();
     });
   }
 });
