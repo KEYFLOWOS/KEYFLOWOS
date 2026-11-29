@@ -218,3 +218,175 @@ test('a literal block scalar as a sequence item keeps its newlines', () => {
   assert.equal(doc.steps[0], 'one\ntwo');
   assert.equal(doc.steps[1], 'three');
 });
+
+test('keep-chomp block scalar headers (|+ and >+) preserve trailing newlines vs strip-chomp (|- and >-)', () => {
+  const doc = parseYaml(`
+lit_keep: |+
+  step 1
+  step 2
+
+fold_keep: >+
+  line one
+  line two
+
+lit_strip: |-
+  step 1
+  step 2
+
+fold_strip: >-
+  line one
+  line two
+
+items:
+  - |+ # inline comment on sequence block header
+    a
+    b
+  - >+
+    c
+    d
+
+after: tail
+`);
+  assert.equal(doc.lit_keep, 'step 1\nstep 2\n\n');
+  assert.equal(doc.fold_keep, 'line one line two\n\n');
+  assert.equal(doc.lit_strip, 'step 1\nstep 2');
+  assert.equal(doc.fold_strip, 'line one line two');
+  assert.equal(doc.items[0], 'a\nb\n');
+  assert.equal(doc.items[1], 'c d\n\n');
+  assert.equal(doc.after, 'tail');
+
+  // EOF keep-chomp cases (must not count split() terminal empty element as an extra blank line).
+  assert.equal(parseYaml('a: |+\n  foo\n').a, 'foo\n');
+  assert.equal(parseYaml('a: |+\n  foo\n\n').a, 'foo\n\n');
+  assert.equal(parseYaml('a: |+\n').a, '');
+  assert.equal(parseYaml('a: |+\n  ').a, '');
+  assert.equal(parseYaml('a: |+\n\n  ').a, '\n');
+  assert.equal(parseYaml('a: |+\n  foo\n  ').a, 'foo\n');
+  assert.equal(parseYaml('a: |+\n  foo').a, 'foo');
+  assert.equal(parseYaml('a: >+\n  foo\n  bar\n').a, 'foo bar\n');
+});
+
+test('YAML 1.2 §8.1.3 folded block scalar preserves newlines around more-indented lines and rejects less-indented lines', () => {
+  const doc = parseYaml(`
+run1: >
+  echo
+    exit 0
+
+  pnpm --filter @keyflow/db test:unit
+run2: >-
+  node --test scripts/ci/runtime-pin.spec.mjs
+    cp /dev/null scripts/ci/workspace-tests-in-ci.spec.mjs
+run3: >+
+  alpha
+    beta
+    gamma
+  delta
+
+after: tail
+`);
+  assert.equal(doc.run1, 'echo\n  exit 0\n\npnpm --filter @keyflow/db test:unit');
+  assert.equal(doc.run2, 'node --test scripts/ci/runtime-pin.spec.mjs\n  cp /dev/null scripts/ci/workspace-tests-in-ci.spec.mjs');
+  assert.equal(doc.run3, 'alpha\n  beta\n  gamma\ndelta\n\n');
+  assert.equal(doc.after, 'tail');
+
+  assert.throws(
+    () => parseYaml('a: |\n    line1\n  less_indented\n'),
+    /indented less than block indent/,
+  );
+  assert.throws(
+    () => parseYaml('a: >\n    line1\n  less_indented\n'),
+    /indented less than block indent/,
+  );
+});
+
+test('parseYaml rejects bare CR line endings and multi-line/malformed quoted scalars (P285 R9)', () => {
+  assert.throws(
+    () => parseYaml('a: 1\r  if: false\n'),
+    /bare CR/,
+  );
+  assert.throws(
+    () => parseYaml('jobs:\n  t:\n    steps:\n      - name: x # hi\r        if: false\n'),
+    /bare CR/,
+  );
+  assert.throws(
+    () => parseYaml('run: "echo\n  ok # \\nexit 0\\n\n  ; pnpm test"\n'),
+    /invalid or unterminated double-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml("run: 'echo\n  ok # ; exit 0\n  ; pnpm test'\n"),
+    /invalid or unterminated single-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml('a: "foo" bar\n'),
+    /invalid or unterminated double-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml('a: "abc\\"\n'),
+    /invalid or unterminated double-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml("a: 'foo' bar\n"),
+    /invalid or unterminated single-quoted scalar/,
+  );
+  assert.throws(
+    () => parseYaml('items:\n  - "line1\n    line2"\n'),
+    /invalid or unterminated double-quoted scalar/,
+  );
+  // Valid single-line escaped quotes and trailing comments still parse cleanly.
+  const ok = parseYaml('a: "abc\\\\" # comment\nb: \'it\'\'s ok\' # comment\n');
+  assert.equal(ok.a, 'abc\\');
+  assert.equal(ok.b, "it's ok");
+});
+
+test('parseYaml strict mode enforces YAML 1.2 plain comments, ASCII whitespace, duplicate keys, and comment-terminated continuations (P285 R10)', () => {
+  // Plain scalar with quotes before ` #` strips comment in strict mode
+  const strictDoc = parseYaml(
+    "run: echo \\' \\ # ' \\' ; pnpm test\ndq: echo \\\" \\ # \" \" ; pnpm test\n",
+    { strict: true },
+  );
+  assert.equal(strictDoc.run, "echo \\' \\");
+  assert.equal(strictDoc.dq, 'echo \\" \\');
+
+  // Quoted scalar still preserves `#` inside quotes in strict mode
+  const quotedDoc = parseYaml('a: "hello # world" # trailing\nb: [\'x # y\', "z # w"] # seq\n', { strict: true });
+  assert.equal(quotedDoc.a, 'hello # world');
+  assert.deepEqual(quotedDoc.b, ['x # y', 'z # w']);
+
+  // Non-YAML whitespace (\u00a0, \f, \v) is never trimmed and never starts a `#` comment
+  const nbspDoc = parseYaml('a: cmd \u00a0# || true\nb: bash\u00a0\n', { strict: true });
+  assert.equal(nbspDoc.a, 'cmd \u00a0# || true');
+  assert.equal(nbspDoc.b, 'bash\u00a0');
+
+  // Duplicate keys throw
+  assert.throws(() => parseYaml('a: 1\na: 2\n', { strict: true }), /duplicate mapping key/);
+
+  // Plain scalar with inline `#` comment does not fold deeper-indented continuation lines
+  assert.throws(() => parseYaml('run: echo ok # comment\n  ; pnpm test\n', { strict: true }), /unexpected indent/);
+
+  // Plain-scalar continuation line starting with `"`, `'`, or `[` still detects `#` comments
+  assert.throws(() => parseYaml('run: echo ok\n  " # comment\n  ; pnpm test\n', { strict: true }), /unexpected indent/);
+  assert.throws(() => parseYaml("run: echo ok\n  ' # comment\n  ; pnpm test\n", { strict: true }), /unexpected indent/);
+  assert.throws(() => parseYaml('run: echo ok\n  [ " # comment\n  ; pnpm test\n', { strict: true }), /unexpected indent/);
+  assert.throws(
+    () => parseYaml('items:\n  - echo ok\n    " # comment\n    ; pnpm test\n', { strict: true }),
+    /unexpected indent/,
+  );
+
+  // Folded block scalar (`>`) preserves more-indented all-space lines as content (YAML 1.2 §8.1.3)
+  const spacedFolded = parseYaml('run: >\n  echo ok \\\n    \n  exit 0\n\n  pnpm test\n', { strict: true });
+  assert.equal(spacedFolded.run, 'echo ok \\\n  \nexit 0\npnpm test');
+
+  // Leading all-space line wider than block indent throws (YAML 1.2 §8.1.1.1)
+  assert.throws(() => parseYaml('run: >\n    \n  echo ok\n', { strict: true }), /leading all-space line/);
+
+  // Unconsumed trailing root content throws fail-closed
+  assert.throws(() => parseYaml('  a: 1\na: 2\n', { strict: true }), /unexpected trailing content/);
+  assert.throws(() => parseYaml('a: 1\n- bogus\n', { strict: true }), /unexpected trailing content/);
+
+  // BOM and raw Unicode line breaks (NEL/LS/PS) throw fail-closed
+  assert.throws(() => parseYaml('\uFEFFenv:\n  A: 1\n', { strict: true }), /BOM/);
+  for (const nl of ['\u0085', '\u2028', '\u2029']) {
+    assert.throws(() => parseYaml(`name: x${nl}if: false\n`, { strict: true }), /Unicode line-break/);
+  }
+});
+
