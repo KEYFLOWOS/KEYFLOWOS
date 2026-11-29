@@ -468,6 +468,7 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
     await revocation;
     const result = await admission;
     expect(result.err).toBeInstanceOf(fx.errors.ActionNotClearedError);
+    if (!result.err) throw new Error('expected ActionNotClearedError');
     expect(result.err.code).toBe('EVIDENCE_PRINCIPAL_REVOKED');
     expect(await fx.tickets(ID.bizA)).toHaveLength(0);
   }, 60_000);
