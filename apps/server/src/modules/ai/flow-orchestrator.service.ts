@@ -6831,7 +6831,7 @@ ${triage.standingContext}`;
           businessId,
           amount: args.amount,
           description: args.description,
-          date: args.date ? new Date(args.date) : new Date(),
+          ...(args.date !== undefined ? { date: args.date } : {}),
           vendor: args.vendor,
         });
         return { expense };
