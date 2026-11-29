@@ -2,11 +2,133 @@
 
 import { Component, useEffect, useId, useLayoutEffect, useRef, useCallback, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useIsPresent } from "framer-motion";
 import { X } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-is-mobile";
-// P274-4, R6-11: Escape closes only the topmost layer (sheets and the dialogs opened over them)
-import { focusIsInLayerAbove, useTopmostEscape } from "@/components/ui/overlay-stack";
+// P274-4, R6-11, P307: Escape and Tab focus trap belong only to the topmost layer
+import { focusIsInLayerAbove, isComposingKey, isTopmostLayer, useTopmostEscape } from "@/components/ui/overlay-stack";
+
+const TABBABLE_SELECTOR = [
+  "a[href]",
+  "area[href]",
+  "button:not([disabled])",
+  'input:not([disabled]):not([type="hidden"])',
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "iframe",
+  "summary",
+  "[tabindex]",
+  '[contenteditable]:not([contenteditable="false"])',
+].join(", ");
+
+const NOOP = () => {};
+
+function isElementHiddenOrInert(el: HTMLElement, boundary: HTMLElement): boolean {
+  let cur: HTMLElement | null = el;
+  while (cur && cur !== boundary.parentElement) {
+    if (
+      cur.hidden ||
+      cur.hasAttribute("inert") ||
+      cur.getAttribute("aria-hidden") === "true"
+    ) {
+      return true;
+    }
+    const style = window.getComputedStyle(cur);
+    if (style.display === "none" || style.visibility === "hidden") {
+      return true;
+    }
+    if (
+      cur.parentElement instanceof HTMLDetailsElement &&
+      !cur.parentElement.open &&
+      !(cur.tagName === "SUMMARY" && cur.parentElement.querySelector(":scope > summary") === cur)
+    ) {
+      return true;
+    }
+    cur = cur.parentElement;
+  }
+  return false;
+}
+
+function getTabbableElements(container: HTMLElement): HTMLElement[] {
+  const candidates = Array.from(container.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR));
+  const visible = candidates.filter((el) => {
+    if (el.tabIndex < 0) return false;
+    if (el.getAttribute("tabindex") === "-1") return false;
+    if ("disabled" in el && (el as HTMLButtonElement).disabled) return false;
+    return !isElementHiddenOrInert(el, container);
+  });
+
+  // Radio groups: only the checked radio (or first if none checked) is tabbable.
+  const checkedRadioByName = new Map<string, HTMLInputElement>();
+  const firstRadioByName = new Map<string, HTMLInputElement>();
+  for (const el of visible) {
+    if (el instanceof HTMLInputElement && el.type === "radio" && el.name) {
+      if (!firstRadioByName.has(el.name)) firstRadioByName.set(el.name, el);
+      if (el.checked) checkedRadioByName.set(el.name, el);
+    }
+  }
+  const filtered = visible.filter((el) => {
+    if (el instanceof HTMLInputElement && el.type === "radio" && el.name) {
+      const winner = checkedRadioByName.get(el.name) ?? firstRadioByName.get(el.name);
+      return el === winner;
+    }
+    return true;
+  });
+
+  // Positive tabindex values precede tabindex=0 in ascending order, preserving DOM order for ties.
+  return filtered
+    .map((el, index) => ({ el, index, order: el.tabIndex > 0 ? el.tabIndex : Number.MAX_SAFE_INTEGER }))
+    .sort((a, b) => (a.order !== b.order ? a.order - b.order : a.index - b.index))
+    .map((item) => item.el);
+}
+
+/**
+ * P307: Traps Tab / Shift+Tab inside `panelRef` while `open` AND `overlayRef` is
+ * the topmost open layer in `overlay-stack`.
+ */
+function useTopmostFocusTrap(
+  open: boolean,
+  overlayRef: { current: HTMLElement | null },
+  panelRef: { current: HTMLElement | null },
+): void {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || e.defaultPrevented || isComposingKey(e)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const overlay = overlayRef.current;
+      const panel = panelRef.current;
+      if (!overlay || !panel || !isTopmostLayer(overlay)) return;
+
+      const tabbables = getTabbableElements(panel);
+      if (tabbables.length === 0) {
+        e.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = tabbables[0];
+      const last = tabbables[tabbables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (!active || !panel.contains(active)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
+      if (e.shiftKey) {
+        if (active === first || active === panel) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, overlayRef, panelRef]);
+}
 
 /** No store to subscribe to: useSyncExternalStore here only tells the server render (and hydration) from the client. */
 const subscribeNothing = () => () => {};
@@ -120,8 +242,9 @@ export function SideSheet({
     if (!closeDisabledRef.current) onCloseRef.current();
   }, []);
 
-  // P274-4: Escape closes this sheet only when it is the topmost open one.
+  // P274-4, P307: Escape and Tab focus trap apply only when this sheet is the topmost open layer.
   useTopmostEscape(open, overlayRef, close);
+  useTopmostFocusTrap(open, overlayRef, panelRef);
 
   // P274-3: the opener is what had focus when the overlay mounted (SheetCommitHooks' onOpen), before a child's
   // autoFocus took it. The open frame focuses the panel only if focus is not already in it (a child's autoFocus is
@@ -380,18 +503,91 @@ interface QuickSheetProps {
   children: ReactNode;
 }
 
+function QuickSheetPanel({
+  panelRef,
+  titleId,
+  title,
+  onClose,
+  children,
+}: {
+  panelRef: { current: HTMLDivElement | null };
+  titleId: string;
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const isPresent = useIsPresent();
+  return (
+    <motion.div
+      ref={panelRef}
+      role={isPresent ? "dialog" : undefined}
+      aria-modal={isPresent ? "true" : undefined}
+      aria-labelledby={isPresent ? titleId : undefined}
+      aria-hidden={!isPresent || undefined}
+      tabIndex={isPresent ? -1 : undefined}
+      initial={{ y: 20, opacity: 0, scale: 0.97 }}
+      animate={{ y: 0, opacity: 1, scale: 1 }}
+      exit={{ y: 20, opacity: 0, scale: 0.97 }}
+      transition={{ type: "spring", damping: 25, stiffness: 350 }}
+      className="w-full max-w-sm bg-card rounded-t-2xl sm:rounded-2xl border border-border/60 shadow-2xl overflow-hidden outline-none"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="p-4 border-b border-border/30">
+        <div className="flex items-center justify-between">
+          <h3 id={titleId} className="text-sm font-semibold">{title}</h3>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-muted rounded-lg transition-colors"
+          >
+            <X className="w-4 h-4 text-muted-foreground" />
+          </button>
+        </div>
+      </div>
+      <div className="p-4">{children}</div>
+    </motion.div>
+  );
+}
+
 export function QuickSheet({
   open,
   onClose,
   title,
   children,
 }: QuickSheetProps) {
-  // P274-4: Escape closes this sheet only when it is the topmost open one (a QuickSheet over a SideSheet closes alone).
+  // P274-4, P307: Escape and Tab focus trap belong only to the topmost open layer (a QuickSheet over a SideSheet acts alone).
   const overlayRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const titleId = `quicksheet-title-${useId()}`;
+
   const onCloseRef = useRef(onClose);
   useLayoutEffect(() => { onCloseRef.current = onClose; });
   const close = useCallback(() => onCloseRef.current(), []);
   useTopmostEscape(open, overlayRef, close);
+  useTopmostFocusTrap(open, overlayRef, panelRef);
+
+  const rememberOpener = useCallback(() => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    if (!previousFocusRef.current) previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const overlay = overlayRef.current;
+    const frame = requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (panel && !panel.contains(document.activeElement) && !focusIsInLayerAbove(overlay)) panel.focus();
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      const back = previousFocusRef.current;
+      previousFocusRef.current = null;
+      back?.focus();
+      const active = document.activeElement as HTMLElement | null;
+      if (overlay && active && overlay.contains(active)) active.blur();
+    };
+  }, [open]);
 
   return (
     <AnimatePresence>
@@ -402,30 +598,12 @@ export function QuickSheet({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[var(--kf-z-drawer)] flex items-end sm:items-center justify-center"
-          onClick={(e) => e.target === e.currentTarget && onClose()}
+          onClick={(e) => e.target === e.currentTarget && close()}
         >
-          <motion.div
-            initial={{ y: 20, opacity: 0, scale: 0.97 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 20, opacity: 0, scale: 0.97 }}
-            transition={{ type: "spring", damping: 25, stiffness: 350 }}
-            className="w-full max-w-sm bg-card rounded-t-2xl sm:rounded-2xl border border-border/60 shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="p-4 border-b border-border/30">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">{title}</h3>
-                <button
-                  onClick={onClose}
-                  aria-label="Close"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-muted rounded-lg transition-colors"
-                >
-                  <X className="w-4 h-4 text-muted-foreground" />
-                </button>
-              </div>
-            </div>
-            <div className="p-4">{children}</div>
-          </motion.div>
+          <SheetCommitHooks layout="quick" onOpen={rememberOpener} onBeforeSwap={NOOP} />
+          <QuickSheetPanel panelRef={panelRef} titleId={titleId} title={title} onClose={close}>
+            {children}
+          </QuickSheetPanel>
         </motion.div>
       )}
     </AnimatePresence>
