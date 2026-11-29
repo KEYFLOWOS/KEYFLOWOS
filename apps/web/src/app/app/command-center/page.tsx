@@ -125,7 +125,9 @@ export default function CommandCenterPage() {
   const [businessName, setBusinessName] = useState<string | null>(null);
   const [businessCurrency, setBusinessCurrency] = useState<string | null>(null);
   const [today, setToday] = useState<{ businessId: string; data: TodayAggregate } | null>(null);
-  const [todayLoading, setTodayLoading] = useState(true);
+  const [workspaceResolved, setWorkspaceResolved] = useState(false);
+  const [todayLoadedFor, setTodayLoadedFor] = useState<string | null>(null);
+  const [todayReloadingFor, setTodayReloadingFor] = useState<string | null>(null);
   /** A failed read, kept with the business it was for, so it never shows as another business's. */
   const [todayFailure, setTodayFailure] = useState<{ businessId: string; message: string } | null>(null);
   const todayRequest = useRef(0);
@@ -139,6 +141,7 @@ export default function CommandCenterPage() {
    * business shows, and a reply for an older request (the old business, or a refresh since) is dropped.
    */
   const [queue, setQueue] = useState<{ businessId: string; items: CommandItem[]; total: number; error: string | null } | null>(null);
+  const [queueLoadedFor, setQueueLoadedFor] = useState<string | null>(null);
   const [queueLoadingFor, setQueueLoadingFor] = useState<string | null>(null);
   const queueRequest = useRef(0);
   /**
@@ -165,11 +168,12 @@ export default function CommandCenterPage() {
       const stored = getStoredBusinessId() ?? null;
       const resolved = stored ?? (await ensureWorkspace());
       if (cancelled) return;
+      currentBusiness.current = resolved;
       setBusinessId(resolved);
       const cached = getCachedBusiness();
       setBusinessName(cached && cached.id === resolved ? cached.name : null);
       setBusinessCurrency(cached && cached.id === resolved ? (cached.currency ?? null) : null);
-      if (!resolved) setTodayLoading(false);
+      setWorkspaceResolved(true);
     };
     void resolveBusinessId();
     // A switch of business in this tab (selectBusiness) moves Today to the new business; the reads below follow it.
@@ -192,7 +196,7 @@ export default function CommandCenterPage() {
   const loadToday = useCallback(async () => {
     if (!businessId) return;
     const request = ++todayRequest.current;
-    setTodayLoading(true);
+    setTodayReloadingFor(businessId);
     const { data, error, status } = await fetchToday(businessId);
     // A reply for an older request (another business, or a refresh since) changes nothing: it neither clears the
     // current business's Today nor raises its alert (repair round 2, item 4).
@@ -207,7 +211,8 @@ export default function CommandCenterPage() {
       if (status === 401 || status === 403) setToday(null);
       setTodayFailure({ businessId, message: error || "the server did not answer" });
     }
-    setTodayLoading(false);
+    setTodayLoadedFor(businessId);
+    setTodayReloadingFor(null);
   }, [businessId]);
 
   /** Retry and Refresh read Today again, and the KEY switch too when its read failed (item 6). */
@@ -235,18 +240,47 @@ export default function CommandCenterPage() {
       if (refused) setOps({ businessId, level: refused });
       else if (data) setOps((prev) => (prev && prev.businessId === businessId && prev.level !== "none" ? prev : { businessId, level: "unknown" }));
     } finally {
-      if (request === queueRequest.current) setQueueLoadingFor(null);
+      if (request === queueRequest.current) {
+        setQueueLoadedFor(businessId);
+        setQueueLoadingFor(null);
+      }
     }
   }, [businessId]);
 
   useEffect(() => {
     currentBusiness.current = businessId;
-  }, [businessId]);
+    if (!businessId) return;
 
-  useEffect(() => {
-    void loadToday();
-    void loadQueue();
-  }, [loadToday, loadQueue]);
+    const todayReq = ++todayRequest.current;
+    (async () => {
+      const { data, error, status } = await fetchToday(businessId);
+      if (todayReq !== todayRequest.current) return;
+      if (data) {
+        setToday({ businessId, data });
+        setTodayFailure(null);
+      } else {
+        if (status === 401 || status === 403) setToday(null);
+        setTodayFailure({ businessId, message: error || "the server did not answer" });
+      }
+      setTodayLoadedFor(businessId);
+    })();
+
+    const queueReq = ++queueRequest.current;
+    (async () => {
+      try {
+        const res = await fetchCommandItems(businessId, { status: "OPEN", limit: 50 });
+        if (queueReq !== queueRequest.current || currentBusiness.current !== businessId) return;
+        const { data } = res;
+        const refused = operationsLevelFromAnswer(res);
+        const failed = !data && !refused ? res.error || "the server did not answer" : null;
+        setQueue({ businessId, items: data?.items ?? [], total: data?.total ?? 0, error: failed });
+        if (refused) setOps({ businessId, level: refused });
+        else if (data) setOps((prev) => (prev && prev.businessId === businessId && prev.level !== "none" ? prev : { businessId, level: "unknown" }));
+      } finally {
+        if (queueReq === queueRequest.current) setQueueLoadedFor(businessId);
+      }
+    })();
+  }, [businessId]);
 
   const handleComplete = async (id: string) => {
     if (!businessId) return;
@@ -310,10 +344,14 @@ export default function CommandCenterPage() {
   const keyOff = !keySwitch.enabled;
   const keyReadSettled = keySwitch.known || keySwitchFailed;
   const current = today && today.businessId === businessId ? today.data : null;
+  const todayLoading =
+    !workspaceResolved ||
+    (businessId !== null && (todayLoadedFor !== businessId || todayReloadingFor === businessId));
   const commandItems = queue && queue.businessId === businessId ? queue.items : [];
   const queueTotal = queue && queue.businessId === businessId ? queue.total : 0;
   const queueError = queue && queue.businessId === businessId ? queue.error : null;
-  const queueLoading = queueLoadingFor !== null && queueLoadingFor === businessId;
+  const queueLoading =
+    businessId !== null && (queueLoadedFor !== businessId || queueLoadingFor === businessId);
   const operationsLevel: OperationsLevel = ops && ops.businessId === businessId ? ops.level : "unknown";
   const todayError = todayFailure && todayFailure.businessId === businessId ? todayFailure.message : null;
 

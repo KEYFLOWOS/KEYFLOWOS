@@ -115,7 +115,7 @@ export default function InvoiceDetailPage() {
   const [activeTab, setActiveTab] = useState<"activity" | "payments" | "notes">("activity");
   const [timeline, setTimeline] = useState<InvoiceTimelineEntry[]>([]);
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
-  const [paymentsLoading, setPaymentsLoading] = useState(false);
+  const [paymentsFetching, setPaymentsFetching] = useState(false);
   const [actionLoading, setActionLoading] = useState<Record<string, boolean>>({});
   const [showPaymentForm, setShowPaymentForm] = useState(false);
   const [paymentForm, setPaymentForm] = useState({ amount: "", method: "Cash", reference: "", notes: "" });
@@ -179,7 +179,14 @@ export default function InvoiceDetailPage() {
     void load();
   }, [invoiceId, businessId]);
 
-  useEffect(() => { if (searchParams.get("action") === "record-payment" && invoice) setShowPaymentForm(true); }, [searchParams, invoice]);
+  const recordPaymentRequested = searchParams.get("action") === "record-payment" && Boolean(invoice);
+  const [prevRecordPaymentRequested, setPrevRecordPaymentRequested] = useState(false);
+  if (recordPaymentRequested !== prevRecordPaymentRequested) {
+    setPrevRecordPaymentRequested(recordPaymentRequested);
+    if (recordPaymentRequested) {
+      setShowPaymentForm(true);
+    }
+  }
 
   // SWP-INV-DETAIL (BUG-084): the Payments tab lists the server's rows. It reads them when it is first opened, and
   // again once something here changed them without answering them (Mark paid); a payment recorded here is listed
@@ -190,19 +197,32 @@ export default function InvoiceDetailPage() {
   const loadedInvoiceId = invoice?.id;
   const [paymentsLoaded, setPaymentsLoaded] = useState(false);
   const paymentsReadRef = useRef(0);
+  const needsInitialPayments = activeTab === "payments" && Boolean(businessId && loadedInvoiceId) && !paymentsLoaded;
+  const paymentsLoading = paymentsFetching || needsInitialPayments;
   const loadPayments = useCallback(async () => {
     if (!businessId || !loadedInvoiceId) return;
     const read = ++paymentsReadRef.current;
-    setPaymentsLoading(true);
+    setPaymentsFetching(true);
     try {
       const { data } = await listInvoicePayments(businessId, loadedInvoiceId);
       if (data && mountedRef.current && read === paymentsReadRef.current) setPayments(data.payments);
     } finally {
-      if (mountedRef.current && read === paymentsReadRef.current) { setPaymentsLoading(false); setPaymentsLoaded(true); }
+      if (mountedRef.current && read === paymentsReadRef.current) { setPaymentsFetching(false); setPaymentsLoaded(true); }
     }
   }, [businessId, loadedInvoiceId]);
 
-  useEffect(() => { if (activeTab === "payments" && !paymentsLoaded && !paymentsLoading) void loadPayments(); }, [activeTab, paymentsLoaded, paymentsLoading, loadPayments]);
+  useEffect(() => {
+    if (activeTab !== "payments" || paymentsLoaded || !businessId || !loadedInvoiceId) return;
+    const read = ++paymentsReadRef.current;
+    (async () => {
+      try {
+        const { data } = await listInvoicePayments(businessId, loadedInvoiceId);
+        if (data && mountedRef.current && read === paymentsReadRef.current) setPayments(data.payments);
+      } finally {
+        if (mountedRef.current && read === paymentsReadRef.current) setPaymentsLoaded(true);
+      }
+    })();
+  }, [activeTab, paymentsLoaded, businessId, loadedInvoiceId]);
 
   // SWP-INV-DETAIL (BUG-088, web side): the Activity tab is the server's timeline (its 'Invoice sent' entry comes
   // from the sentAt the server stamps on DRAFT -> SENT). It is read again after each action here that adds an entry,

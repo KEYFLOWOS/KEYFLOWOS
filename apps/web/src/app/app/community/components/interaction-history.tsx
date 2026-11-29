@@ -50,25 +50,40 @@ const STATUS_COLORS: Record<string, string> = {
 export function InteractionHistorySection({ businessId, otherBusinessId, otherBusinessName }: InteractionHistoryProps) {
   const [history, setHistory] = useState<IH | null>(null);
   const [reviewable, setReviewable] = useState<ReviewableTransaction[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [reviewTarget, setReviewTarget] = useState<ReviewableTransaction | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const queryKey = businessId && otherBusinessId ? `${businessId}:${otherBusinessId}` : null;
+  const loading = queryKey ? loadedKey !== queryKey : true;
 
   const loadAll = useCallback(async () => {
-    if (!businessId || !otherBusinessId) return;
+    if (!businessId || !otherBusinessId || !queryKey) return;
     const [h, r] = await Promise.all([
       fetchInteractionHistory(businessId, otherBusinessId).catch(() => ({ data: null as IH | null })),
       fetchReviewableTransactions(businessId, otherBusinessId).catch(() => ({ data: [] as ReviewableTransaction[] })),
     ]);
     if (h?.data) setHistory(h.data);
     setReviewable(r?.data ?? []);
-    setLoading(false);
-  }, [businessId, otherBusinessId]);
+    setLoadedKey(queryKey);
+  }, [businessId, otherBusinessId, queryKey]);
 
   useEffect(() => {
-    setLoading(true);
-    loadAll();
-  }, [loadAll]);
+    if (!businessId || !otherBusinessId || !queryKey) return;
+    let cancelled = false;
+    (async () => {
+      const [h, r] = await Promise.all([
+        fetchInteractionHistory(businessId, otherBusinessId).catch(() => ({ data: null as IH | null })),
+        fetchReviewableTransactions(businessId, otherBusinessId).catch(() => ({ data: [] as ReviewableTransaction[] })),
+      ]);
+      if (cancelled) return;
+      if (h?.data) setHistory(h.data);
+      setReviewable(r?.data ?? []);
+      setLoadedKey(queryKey);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, otherBusinessId, queryKey]);
 
   const submitReview = async (data: {
     rating: number;

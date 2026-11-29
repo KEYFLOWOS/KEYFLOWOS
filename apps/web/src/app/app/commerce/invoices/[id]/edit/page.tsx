@@ -40,13 +40,21 @@ export default function EditInvoicePage() {
   const [businessCurrency, setBusinessCurrency] = useState("TTD");
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedInvoiceId, setLoadedInvoiceId] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   // SWP-INV-FORM-UX (BUG-092): a missing or another business's invoice says so; there is nothing to edit.
   const [notFound, setNotFound] = useState<string | null>(null);
   // Any other failed load (a 500, a refusal, the network) is not "not found": it can be retried.
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [prevInvoiceId, setPrevInvoiceId] = useState(invoiceId);
+  if (invoiceId !== prevInvoiceId) {
+    setPrevInvoiceId(invoiceId);
+    setNotFound(null);
+    setLoadError(null);
+  }
+  const loading = loadedInvoiceId !== invoiceId || reloading;
 
   const [contactId, setContactId] = useState("");
   const [dueDate, setDueDate] = useState("");
@@ -60,12 +68,16 @@ export default function EditInvoicePage() {
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
 
   const load = useCallback(async () => {
-      setLoading(true);
+      setReloading(true);
       setNotFound(null);
       setLoadError(null);
       const fresh = await refreshWorkspace();
       const id = fresh ?? getStoredBusinessId();
-      if (!id) { setLoading(false); return; }
+      if (!id) {
+        setLoadedInvoiceId(invoiceId);
+        setReloading(false);
+        return;
+      }
       setBusinessId(id);
       try {
         const [contactsRes, productsRes, invoiceRes] = await Promise.all([fetchContacts(id), fetchProducts(id), getInvoice(id, invoiceId)]);
@@ -87,10 +99,54 @@ export default function EditInvoicePage() {
           setNotes(inv.notes || "");
         }
       } catch { toast.error("Failed to load"); }
-      finally { if (mountedRef.current) setLoading(false); }
+      finally {
+        if (mountedRef.current) {
+          setLoadedInvoiceId(invoiceId);
+          setReloading(false);
+        }
+      }
   }, [invoiceId]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const fresh = await refreshWorkspace();
+      const id = fresh ?? getStoredBusinessId();
+      if (cancelled || !mountedRef.current) return;
+      if (!id) {
+        setLoadedInvoiceId(invoiceId);
+        return;
+      }
+      setBusinessId(id);
+      try {
+        const [contactsRes, productsRes, invoiceRes] = await Promise.all([fetchContacts(id), fetchProducts(id), getInvoice(id, invoiceId)]);
+        if (cancelled || !mountedRef.current) return;
+        setContacts(contactsRes.data?.contacts ?? []);
+        setProducts((productsRes.data ?? []).map(p => p as Product));
+        if (!invoiceRes.data) {
+          if ((invoiceRes as { status?: number }).status === 404) setNotFound(invoiceRes.error ?? "This invoice may have been deleted.");
+          else setLoadError(invoiceRes.error ?? "Please check your connection and try again.");
+        } else {
+          const inv = invoiceRes.data;
+          setBusinessCurrency(inv.currency || "TTD");
+          setContactId(inv.contactId || "");
+          setDueDate(inv.dueDate ? inv.dueDate.split("T")[0] : "");
+          setItems((inv.items ?? []).map(item => ({ id: item.id ?? generateItemId(), productId: item.productId ?? "", description: item.description || "", quantity: String(item.quantity), unitPrice: String(item.unitPrice) })));
+          setTaxRate(inv.taxRate ? String(inv.taxRate) : "");
+          setDiscountType(inv.discountType || "PERCENT");
+          setDiscountValue(inv.discountValue ? String(inv.discountValue) : "");
+          setNotes(inv.notes || "");
+        }
+      } catch {
+        if (!cancelled) toast.error("Failed to load");
+      } finally {
+        if (!cancelled && mountedRef.current) setLoadedInvoiceId(invoiceId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [invoiceId]);
 
   const { addItem, removeItem, updateItem, selectProduct } = useLineItemHandlers((updater) => setItems(prev => updater(prev)), products);
 

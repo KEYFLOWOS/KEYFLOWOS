@@ -43,15 +43,22 @@ export function QuoteRequestModal({
   const [showSuggestions, setShowSuggestions] = useState(true);
   const suggestionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    if (!isOpen || !myBusinessId) return;
-    const desc = description.trim();
-    if (desc.length < 15) {
+  const desc = description.trim();
+  const hasEnoughDescription = desc.length >= 15;
+  const [prevHasEnoughDescription, setPrevHasEnoughDescription] = useState(hasEnoughDescription);
+  if (hasEnoughDescription !== prevHasEnoughDescription) {
+    setPrevHasEnoughDescription(hasEnoughDescription);
+    if (!hasEnoughDescription) {
       setSuggestions([]);
-      return;
     }
+  }
+
+  useEffect(() => {
+    if (!isOpen || !myBusinessId || !hasEnoughDescription) return;
+    let cancelled = false;
     if (suggestionTimer.current) clearTimeout(suggestionTimer.current);
     suggestionTimer.current = setTimeout(async () => {
+      if (cancelled) return;
       setLoadingSuggestions(true);
       try {
         const res = await fetchProvidersForNeed(myBusinessId, {
@@ -62,16 +69,17 @@ export function QuoteRequestModal({
           timeline: timeline.trim() || undefined,
           limit: 4,
         });
-        if (res.data && Array.isArray(res.data)) {
+        if (!cancelled && res.data && Array.isArray(res.data)) {
           setSuggestions(res.data.filter((s) => s.businessId !== toBusinessId));
         }
       } catch {}
-      setLoadingSuggestions(false);
+      if (!cancelled) setLoadingSuggestions(false);
     }, 800);
     return () => {
+      cancelled = true;
       if (suggestionTimer.current) clearTimeout(suggestionTimer.current);
     };
-  }, [isOpen, myBusinessId, title, description, budgetMin, budgetMax, timeline, toBusinessId]);
+  }, [isOpen, myBusinessId, title, desc, hasEnoughDescription, budgetMin, budgetMax, timeline, toBusinessId]);
 
   const handleSubmit = async () => {
     if (!title.trim() || !description.trim()) return;

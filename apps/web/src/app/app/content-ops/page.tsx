@@ -75,17 +75,20 @@ function ContentOpsPage() {
   const router = useRouter();
   const [requests, setRequests] = useState<ContentRequest[]>([]);
   const [pipeline, setPipeline] = useState<Record<string, number>>({});
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
   const [filterStatus, setFilterStatus] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
   const [showCreate, setShowCreate] = useState(false);
   const [creating, setCreating] = useState(false);
 
   const businessId = getStoredBusinessId();
+  const queryKey = `${businessId ?? ""}:${filterStatus}`;
+  const loading = businessId ? loadedKey !== queryKey || reloading : true;
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setReloading(true);
     try {
       const [listRes, pipeRes] = await Promise.all([
         fetchContentRequests(businessId, { status: filterStatus || undefined }),
@@ -98,13 +101,36 @@ function ContentOpsPage() {
     } catch (_err) {
       toast.error("Failed to load content requests");
     } finally {
-      setLoading(false);
+      setLoadedKey(queryKey);
+      setReloading(false);
     }
-  }, [businessId, filterStatus]);
+  }, [businessId, filterStatus, queryKey]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [listRes, pipeRes] = await Promise.all([
+          fetchContentRequests(businessId, { status: filterStatus || undefined }),
+          fetchContentRequestPipeline(businessId),
+        ]);
+        if (listRes.error) throw new Error(listRes.error);
+        if (pipeRes.error) throw new Error(pipeRes.error);
+        if (!cancelled) {
+          setRequests(listRes.data ?? []);
+          setPipeline(pipeRes.data?.counts ?? {});
+        }
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load content requests");
+      } finally {
+        if (!cancelled) setLoadedKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, filterStatus, queryKey]);
 
   const filtered = useMemo(() => {
     if (!searchQuery.trim()) return requests;

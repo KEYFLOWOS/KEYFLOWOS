@@ -233,12 +233,13 @@ export default function InvoicesPanel({
     onPrefillApplied?.();
   }, [prefillContactId, prefillItems, prefillToken, prefillInvoice, onPrefillApplied]);
   const [invoiceStatusFilter, setInvoiceStatusFilter] = useState<string>(initialStatusFilter ?? "ALL");
-
-  useEffect(() => {
+  const [prevInitialStatusFilter, setPrevInitialStatusFilter] = useState(initialStatusFilter);
+  if (initialStatusFilter !== prevInitialStatusFilter) {
+    setPrevInitialStatusFilter(initialStatusFilter);
     if (initialStatusFilter) {
       setInvoiceStatusFilter(initialStatusFilter);
     }
-  }, [initialStatusFilter]);
+  }
   const [invoiceSearch, setInvoiceSearch] = useState("");
   const [sortKey, setSortKey] = useState<BillingSortKey>("date-desc");
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);

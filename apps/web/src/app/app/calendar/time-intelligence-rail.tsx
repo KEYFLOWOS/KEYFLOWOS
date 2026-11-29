@@ -41,15 +41,18 @@ export function TimeIntelligenceRail({ businessId, rangeFrom, rangeTo, reloadKey
   const [conflicts, setConflicts] = useState<CalendarConflictResponse | null>(null);
   const [dailyPlan, setDailyPlan] = useState<CalendarDailyPlan | null>(null);
   const [weekly, setWeekly] = useState<CalendarWeeklyCapacity | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const fromIso = rangeFrom.toISOString();
+  const toIso = rangeTo.toISOString();
+  const queryKey = `${businessId}:${fromIso}:${toIso}:${reloadKey}`;
+  const loading = loadedKey !== queryKey;
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     Promise.all([
-      fetchCalendarInsights(businessId, rangeFrom.toISOString(), rangeTo.toISOString()),
-      fetchCalendarConflicts(businessId, rangeFrom.toISOString(), rangeTo.toISOString()),
+      fetchCalendarInsights(businessId, fromIso, toIso),
+      fetchCalendarConflicts(businessId, fromIso, toIso),
       fetchCalendarDailyPlan(businessId),
       fetchCalendarWeeklyCapacity(businessId),
     ])
@@ -61,12 +64,12 @@ export function TimeIntelligenceRail({ businessId, rangeFrom, rangeTo, reloadKey
         setWeekly(weeklyRes.data ?? null);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoadedKey(queryKey);
       });
     return () => {
       cancelled = true;
     };
-  }, [businessId, rangeFrom, rangeTo, reloadKey]);
+  }, [businessId, fromIso, toIso, queryKey]);
 
   const refreshAi = async () => {
     setRefreshing(true);

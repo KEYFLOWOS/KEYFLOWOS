@@ -50,17 +50,20 @@ export default function ApprovalsPage() {
   const [activeTab, setActiveTab] = useState<"manual" | "key">("manual");
   const [requests, setRequests] = useState<ApprovalRequest[]>([]);
   const [pendingForMe, setPendingForMe] = useState<ApprovalRequest[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
   const [filterStatus, setFilterStatus] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
   const [showCreate, setShowCreate] = useState(false);
   const [creating, setCreating] = useState(false);
 
   const businessId = getStoredBusinessId();
+  const queryKey = `${businessId ?? ""}:${filterStatus}`;
+  const loading = businessId ? loadedKey !== queryKey || reloading : true;
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setReloading(true);
     try {
       const [allRes, pendingRes] = await Promise.all([
         fetchApprovalRequests(businessId, { status: filterStatus || undefined }),
@@ -71,13 +74,34 @@ export default function ApprovalsPage() {
     } catch (_err) {
       toast.error("Failed to load approvals");
     } finally {
-      setLoading(false);
+      setLoadedKey(queryKey);
+      setReloading(false);
     }
-  }, [businessId, filterStatus]);
+  }, [businessId, filterStatus, queryKey]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [allRes, pendingRes] = await Promise.all([
+          fetchApprovalRequests(businessId, { status: filterStatus || undefined }),
+          fetchPendingApprovalsForMe(businessId).catch(() => ({ data: [] })),
+        ]);
+        if (!cancelled) {
+          if (allRes.data) setRequests(allRes.data.items);
+          if (pendingRes.data) setPendingForMe(pendingRes.data);
+        }
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load approvals");
+      } finally {
+        if (!cancelled) setLoadedKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, filterStatus, queryKey]);
 
   const filtered = useMemo(() => {
     if (!searchQuery.trim()) return requests;

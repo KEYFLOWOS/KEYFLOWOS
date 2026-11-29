@@ -40,7 +40,8 @@ export default function AssetsPage() {
   const router = useRouter();
   const [assets, setAssets] = useState<Asset[]>([]);
   const [folders, setFolders] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
   const [filterType, setFilterType] = useState<string>("");
   const [filterFolder, setFilterFolder] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
@@ -50,10 +51,12 @@ export default function AssetsPage() {
   const [uploading, setUploading] = useState(false);
 
   const businessId = getStoredBusinessId();
+  const queryKey = `${businessId ?? ""}:${filterType}:${filterFolder}:${searchQuery}`;
+  const loading = businessId ? loadedKey !== queryKey || reloading : true;
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setReloading(true);
     try {
       const [assetsRes, foldersRes] = await Promise.all([
         fetchAssets(businessId, {
@@ -68,13 +71,38 @@ export default function AssetsPage() {
     } catch (_err) {
       toast.error("Failed to load assets");
     } finally {
-      setLoading(false);
+      setLoadedKey(queryKey);
+      setReloading(false);
     }
-  }, [businessId, filterType, filterFolder, searchQuery]);
+  }, [businessId, filterType, filterFolder, searchQuery, queryKey]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [assetsRes, foldersRes] = await Promise.all([
+          fetchAssets(businessId, {
+            type: filterType || undefined,
+            folder: filterFolder || undefined,
+            search: searchQuery || undefined,
+          }),
+          fetchAssetFolders(businessId),
+        ]);
+        if (!cancelled) {
+          if (assetsRes.data) setAssets(assetsRes.data.items);
+          if (foldersRes.data) setFolders(foldersRes.data);
+        }
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load assets");
+      } finally {
+        if (!cancelled) setLoadedKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, filterType, filterFolder, searchQuery, queryKey]);
 
   const handleDelete = async (id: string) => {
     if (!businessId) return;
