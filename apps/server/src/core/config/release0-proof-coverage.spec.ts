@@ -897,8 +897,11 @@ describe('R0-35-EXIT-PROOF release0-index.json binds every Release 0 server suit
     expect(release0Step, 'ci-cd.yml runs proof:release0').toBeGreaterThan(-1);
     const between = ci.slice(manifestStep, release0Step);
     expect((between.match(/\n\s+- name:/g) ?? []).length, 'the step right after the manifest step').toBe(1);
-    const stepEnd = ci.indexOf('\n  # ', release0Step);
-    const step = ci.slice(release0Step, stepEnd > release0Step ? stepEnd : release0Step + 400);
+    const stepStart = ci.lastIndexOf('\n      - name:', release0Step);
+    expect(stepStart, 'proof:release0 must belong to a named step').toBeGreaterThan(-1);
+    const tail = ci.slice(release0Step);
+    const nextBoundary = tail.search(/\n(?:      - name:|  [A-Za-z_#])/);
+    const step = ci.slice(stepStart, nextBoundary >= 0 ? release0Step + nextBoundary : ci.length);
     expect(step, 'proof:release0 must not swallow exit 3 (NOT MET) or disable errexit (P293)').not.toMatch(/\bset \+e\b/);
     expect(step, 'proof:release0 must not special-case exit code 3 (P293)').not.toMatch(/-eq\s+3/);
     expect(step, 'proof:release0 must not rewrite non-zero exits to exit 0 (P293)').not.toMatch(/\bexit\s+0\b/);

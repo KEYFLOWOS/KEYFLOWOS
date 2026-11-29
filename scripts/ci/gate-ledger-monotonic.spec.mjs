@@ -501,4 +501,54 @@ describe('RR-GATE-LEDGER-MONOTONIC: monotonic comparison across git commits', ()
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('P293: json-array ledgers fail on growth, fail closed on non-object JSON at base, and handle missing property at base vs head', async () => {
+    const mod = await import('./gate-ledger-monotonic.mjs');
+    const rel = 'scripts/proof-admission/release0-index.json';
+
+    // Growth in explained_open / explained_total must fail
+    const grown = initFixtureRepo(
+      { raw: { [rel]: JSON.stringify({ explained: [{ status: 'CLOSED' }] }) } },
+      { raw: { [rel]: JSON.stringify({ explained: [{ status: 'CLOSED' }, { status: 'OPEN' }] }) } },
+    );
+    try {
+      const report = mod.compareRefs({ cwd: grown.dir, baseRef: grown.baseSha, headRef: grown.headSha });
+      assert.equal(report.ok, false);
+      assert.ok(report.violations.some((v) => v.name === 'release0.explained_total'));
+      assert.ok(report.violations.some((v) => v.name === 'release0.explained_open'));
+    } finally {
+      fs.rmSync(grown.dir, { recursive: true, force: true });
+    }
+
+    // Corrupt non-object JSON root ([], null) at base must fail closed (NOT treated as absent/new)
+    for (const badRoot of ['[]', 'null']) {
+      const badBase = initFixtureRepo({ raw: { [rel]: badRoot } }, {});
+      try {
+        const report = mod.compareRefs({ cwd: badBase.dir, baseRef: badBase.baseSha, headRef: badBase.headSha });
+        assert.equal(report.ok, false, `expected base JSON root ${badRoot} to fail closed`);
+        assert.ok(report.errors.some((e) => e.includes('base') && e.includes('JSON root is not an object')));
+      } finally {
+        fs.rmSync(badBase.dir, { recursive: true, force: true });
+      }
+    }
+
+    // Missing property at base is "new"; missing property at head fails closed
+    const absentProp = initFixtureRepo({ raw: { [rel]: '{}' } }, {});
+    try {
+      const report = mod.compareRefs({ cwd: absentProp.dir, baseRef: absentProp.baseSha, headRef: absentProp.headSha });
+      assert.equal(report.ok, true, `expected missing property at base to be new: ${JSON.stringify(report)}`);
+      assert.ok(report.added.some((a) => a.name === 'release0.explained_total' && a.status === 'new'));
+    } finally {
+      fs.rmSync(absentProp.dir, { recursive: true, force: true });
+    }
+
+    const headMissing = initFixtureRepo({}, { raw: { [rel]: '{}' } });
+    try {
+      const report = mod.compareRefs({ cwd: headMissing.dir, baseRef: headMissing.baseSha, headRef: headMissing.headSha });
+      assert.equal(report.ok, false);
+      assert.ok(report.errors.some((e) => e.includes('release0.explained_total')));
+    } finally {
+      fs.rmSync(headMissing.dir, { recursive: true, force: true });
+    }
+  });
 });

@@ -111,7 +111,10 @@ function countMarkdownRows(src, header) {
 
 function countJsonArray(src, property, where) {
   const parsed = JSON.parse(src);
-  if (!parsed || typeof parsed !== 'object' || !(property in parsed)) {
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('JSON root is not an object');
+  }
+  if (!Object.prototype.hasOwnProperty.call(parsed, property)) {
     throw new Error(`JSON property not found: ${property}`);
   }
   const arr = parsed[property];
@@ -119,7 +122,13 @@ function countJsonArray(src, property, where) {
     throw new Error(`JSON property ${property} is not an array`);
   }
   if (!where) return arr.length;
-  return arr.filter((item) => item && typeof item === 'object' && item[where.key] === where.value).length;
+  return arr.filter(
+    (item) =>
+      item &&
+      typeof item === 'object' &&
+      Object.prototype.hasOwnProperty.call(item, where.key) &&
+      item[where.key] === where.value,
+  ).length;
 }
 
 function isAbsenceError(ledger, err) {
