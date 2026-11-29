@@ -26,11 +26,12 @@
  *                      single- and double-quoted values, "is" and "=>", a bare JWT, //user@host, a token after
  *                      /pay/link/ past a space or a newline, and JSON-escaped slashes and quotes
  *   SB-08  RED-BEFORE  survivors 2 and 3: a "Headers" key in another case is reduced; an allowed header's value is
- *                      scrubbed (a token= inside user-agent)
+ *                      scrubbed (a token= inside user-agent), a string or not
  *   SB-09  RED-BEFORE  survivor 5: the cap is 4096, by value
  *   SB-10  RED-BEFORE  survivors 6–8: the email pass, called directly (no cap), masks an email with a long local part,
  *                      is linear on 200k characters built to make an unanchored pattern quadratic, and does not run
  *                      its pattern on a text with no @ or %40
+ *   SB-11  RED-BEFORE  an invalid Date is sent as "Invalid Date" (toISOString threw, and the event was lost)
  */
 import { describe, it, expect, vi } from "vitest";
 import * as options from "@/lib/sentry-options";
@@ -125,8 +126,9 @@ describe("P323 R3: the scrub walk is bounded, and reads the shapes it missed", (
         arguments: [body, win, element, new Headers({ authorization: "Bearer tok_HEADERS1" }), new Set(["tok_SET1"]), new Holder(), new Uint8Array([1, 2])],
       },
     }) as { data: { arguments: unknown[] } };
+    // Under vitest, jsdom's window is Node's global ("[object global]"); in a browser it is "[object Window]".
     expect(crumb.data.arguments).toEqual([
-      "[object HTMLBodyElement]", "[object Window]", "[object HTMLDivElement]", "[object Headers]", "[object Set]", "[object Object]", "[object Uint8Array]",
+      "[object HTMLBodyElement]", Object.prototype.toString.call(window), "[object HTMLDivElement]", "[object Headers]", "[object Set]", "[object Object]", "[object Uint8Array]",
     ]);
     expect(bodyReads.reads + winReads.reads, "a tag is a few reads").toBeLessThan(50);
     element.remove();
@@ -216,13 +218,17 @@ describe("P323 R3: the scrub walk is bounded, and reads the shapes it missed", (
     const out = scrubEvent({
       contexts: { x: { Headers: { authorization: "Bearer HD1", "user-agent": "UA" }, HEADERS: { cookie: "HD2", accept: "*/*" } } },
       request: { headers: { "User-Agent": "Mozilla/5.0 token=HD3", Accept: "text/html" } },
-      breadcrumbs: [{ data: { headers: { "user-agent": "UA email=ada@example.test" } } }],
+      breadcrumbs: [{ data: { headers: { "user-agent": "UA email=ada@example.test" } } }, { data: { headers: { "user-agent": ["UA token=HD4"] } } }],
     }) as unknown as { contexts: { x: Record<string, unknown> }; request: { headers: Record<string, string> } };
     expect(out.contexts.x.Headers).toEqual({ "user-agent": "UA" });
     expect(out.contexts.x.HEADERS).toEqual({ accept: "*/*" });
     const text = JSON.stringify(out);
-    for (const secret of ["HD1", "HD2", "HD3", "ada@example.test"]) expect(text, `no ${secret}`).not.toContain(secret);
+    for (const secret of ["HD1", "HD2", "HD3", "HD4", "ada@example.test"]) expect(text, `no ${secret}`).not.toContain(secret);
     expect(out.request.headers["User-Agent"]).toMatch(/^Mozilla\/5\.0 token=\[Filtered\]$/);
+  });
+
+  it("SB-11 RED-BEFORE: an invalid Date does not throw out of the scrubber (the event would be lost)", () => {
+    expect(scrubEvent({ extra: { when: new Date("not a date"), ok: new Date(0) } })).toEqual({ extra: { when: "Invalid Date", ok: "1970-01-01T00:00:00.000Z" } });
   });
 
   it("SB-09 RED-BEFORE (survivor 5): the cap is 4096 characters, by value", () => {
