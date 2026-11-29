@@ -97,6 +97,8 @@ export const LEDGERS = [
   { name: 'release0.explained_total', file: 'scripts/proof-admission/release0-index.json', property: 'explained', kind: 'json-array', direction: 'shrink' },
   { name: 'release0.explained_open', file: 'scripts/proof-admission/release0-index.json', property: 'explained', where: { key: 'status', value: 'OPEN' }, kind: 'json-array', direction: 'shrink' },
   { name: 'release0.explained_v1_scope', file: 'scripts/proof-admission/release0-index.json', property: 'explained', where: { key: 'status', value: 'V1-SCOPE' }, kind: 'json-array', direction: 'shrink' },
+  // P287 (FG-E2E-NEVER-RUN): shrink-only Playwright spec exemption ledger.
+  { name: 'ci.playwright_spec_exemptions', file: 'scripts/ci/playwright-spec-exemptions.json', property: 'exemptions', kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

@@ -1,0 +1,287 @@
+{
+  "$comment": "Shrink-only ledger of Playwright specs under apps/web/e2e/ not yet run in gating e2e-mocked or automatic e2e-live.yml. Monotonically enforced by scripts/os/ledger-sizes.mjs (ci.playwright_spec_exemptions, direction: down). Remove entries as P236/live-sweep packets graduate specs into CI; never add new entries.",
+  "exemptions": [
+    {
+      "spec": "auth-callback.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy auth spec awaiting P236 (FU-E2E-STALE-SPECS) stale selector/session repair."
+    },
+    {
+      "spec": "auth-login.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy auth spec awaiting P236 (FU-E2E-STALE-SPECS) stale selector/session repair."
+    },
+    {
+      "spec": "auth-signup.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy signup spec with skipped cases awaiting P236 (FU-E2E-STALE-SPECS)."
+    },
+    {
+      "spec": "business-genesis-legal.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy mocked spec requiring ADMIN_JWT_SECRET and updated selectors; tracked in P236."
+    },
+    {
+      "spec": "business-genesis-market.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy mocked spec requiring ADMIN_JWT_SECRET and updated selectors; tracked in P236."
+    },
+    {
+      "spec": "calendar-event-drawer.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked spec seeding non-JWT kf_token; tracked in P236."
+    },
+    {
+      "spec": "connect-business-profile.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked spec seeding non-JWT kf_token; tracked in P236."
+    },
+    {
+      "spec": "connect-contacts.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked spec seeding non-JWT kf_token; tracked in P236."
+    },
+    {
+      "spec": "connect-forms.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked spec seeding non-JWT kf_token; tracked in P236."
+    },
+    {
+      "spec": "event-drawer-allday.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked spec awaiting P236 selector and JWT token repair."
+    },
+    {
+      "spec": "event-drawer-timed.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked spec awaiting P236 selector and JWT token repair."
+    },
+    {
+      "spec": "inventory-xlsx-import.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked spec seeding non-JWT kf_token; tracked in P236."
+    },
+    {
+      "spec": "key-connect-smoke.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy mocked spec requiring ADMIN_JWT_SECRET; tracked in P236."
+    },
+    {
+      "spec": "live-journey.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Legacy standalone live-journey spec superseded by release0-live.spec.ts and e2e/journeys/* in e2e-live.yml."
+    },
+    {
+      "spec": "sweep-cash-forecast.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-contact-detail.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-contact-quickadd.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-contact-send-quote.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-crm-web-polish.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-deposit-totals.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-expense-bill.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-expense-detail.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-expense-receipt.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-invoice-amounts.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-invoice-detail.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-invoice-form.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-invoices-list.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-key-chat.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-manual-refund.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-notifications-refused.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-overlays.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-owner-alerts.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-product-catalog-r1.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-product-create.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-product-store-visible.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-profile-save.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-quote-to-invoice.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-removed-member.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-reports-tabs.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-service-deposit.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-shell-remount.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-team.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-timeline-channels.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-timeline-load-older.spec.ts",
+      "category": "live-sweep",
+      "packet": "P287",
+      "reason": "Live-API sweep requiring running backend + Postgres (E2E_LIVE=1)."
+    },
+    {
+      "spec": "sweep-undo-toast-signout.spec.ts",
+      "category": "toast-overlap-followup",
+      "packet": "P287",
+      "reason": "Sonner top-right Undo toast overlaps header User menu at 768px/1440px (UTB-01); fix Toaster offset/dismiss then promote to e2e-mocked."
+    },
+    {
+      "spec": "upload-presigned-put.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked upload spec awaiting P236 JWT token/selector repair."
+    },
+    {
+      "spec": "upload-real-surfaces.spec.ts",
+      "category": "stale-mocked-p236",
+      "packet": "P236",
+      "reason": "Legacy /app/* mocked upload spec awaiting P236 JWT token/selector repair."
+    }
+  ]
+}

@@ -43,6 +43,13 @@ async function signIn(page: Page, mods: Record<string, string>): Promise<void> {
   await page.context().addInitScript((token) => window.localStorage.setItem("kf_token", token), JWT_SHAPED);
   await mockCatchAll(page);
   await mockBaseLayout(page, { business: { sells: "services", advancedCrm: false } });
+  await page.route(/\/identity\/me(\?.*)?$/, (route: Route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ id: "user_e2e", email: "e2e@test.local", keyDisabled: false }),
+    }),
+  );
   await page.route(/\/identity\/businesses(\?.*)?$/, (route: Route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([{ id: TEST_BUSINESS_ID, name: "E2E Test Business" }]) }),
   );
