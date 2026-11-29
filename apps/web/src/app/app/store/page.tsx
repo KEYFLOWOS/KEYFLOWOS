@@ -236,7 +236,13 @@ export default function StorePage() {
                 </p>
               </div>
             </div>
-            <StoreHeaderActions storeEnabled={s.storeEnabled} publicUrl={s.getPublicBookingUrl()} onToggleEnabled={s.toggleStoreEnabled} />
+            <StoreHeaderActions
+              storeEnabled={s.storeEnabled}
+              publicUrl={s.getPublicBookingUrl()}
+              onStoreStatusChange={s.handleStoreStatusChange}
+              saving={s.statusSaving}
+              busy={s.statusLocked}
+            />
           </div>
         </Surface>
       </div>
@@ -381,11 +387,14 @@ export default function StorePage() {
                 storefrontConfig={cfg}
                 onConfigChange={s.handleConfigChange}
                 onSaveConfig={s.handleSaveConfig}
+                onStoreStatusChange={s.handleStoreStatusChange}
+                statusSaving={s.statusSaving}
+                statusLocked={s.statusLocked}
+                statusUncertain={s.statusUncertain}
                 configSaving={s.configSaving}
                 onHoursChange={s.setBusinessHours}
                 onSaveHours={s.handleSaveHours}
                 hoursSaving={s.hoursSaving}
-                onToggleStoreEnabled={s.toggleStoreEnabled}
                 commerceProducts={s.commerceProducts}
               />
             )}

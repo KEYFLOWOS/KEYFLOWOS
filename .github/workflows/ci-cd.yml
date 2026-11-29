@@ -67,7 +67,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -166,7 +166,7 @@ jobs:
   # expected red. The two errors were worth having: a deliberate lazy require()
   # that needed saying so, and a genuine cascading render in an effect.
   lint:
-    name: Lint (debt ratchet — blocks nothing)
+    name: Lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -355,7 +355,7 @@ jobs:
           version: '3.99.7@sha256:0d003fc3abc4e1565eca8462b992001314de51451e96e3c44de80d116794d5d1'
           base: ${{ github.event.merge_group.base_sha }}
           head: ${{ github.event.merge_group.head_sha }}
-          extra_args: --only-verified --fail-on-scan-errors
+          extra_args: --results=verified,unknown --fail-on-scan-errors
 
       # Re-raise and record every scanner's outcome (#114). A skipped scanner
       # does not fail a job by itself; this step does. The audit's own verdict
@@ -744,16 +744,26 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6144
         run: cd apps/server && pnpm run build
 
-      - name: Run server tests (shard ${{ matrix.shard }}/4)
+      - name: Run server unit and integration tests (shard ${{ matrix.shard }}/4)
         run: |
           mkdir -p apps/server/.proof/server-shards
-          cd apps/server && pnpm exec vitest run --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/shard-${{ matrix.shard }}.json
+          cd apps/server
+          pnpm run test:unit --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/unit-shard-${{ matrix.shard }}.json
+          pnpm run test:integration --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/shard-${{ matrix.shard }}.json
+
+      - name: Run server e2e tests (shard 1)
+        if: matrix.shard == 1
+        run: cd apps/server && pnpm run test:e2e --reporter=default --reporter=json --outputFile=.proof/server-shards/e2e-shard.json
+
+      - name: Run server smoke tests (shard 2)
+        if: matrix.shard == 2
+        run: cd apps/server && pnpm run test:smoke --reporter=default --reporter=json --outputFile=.proof/server-shards/smoke-shard.json
 
       - name: Upload server shard report
         uses: actions/upload-artifact@v7
         with:
           name: server-test-shard-${{ matrix.shard }}
-          path: apps/server/.proof/server-shards/shard-${{ matrix.shard }}.json
+          path: apps/server/.proof/server-shards/*.json
           retention-days: 1
           if-no-files-found: error
 
@@ -781,7 +791,7 @@ jobs:
           merge-multiple: true
 
       - name: Verify disjoint exhaustive server shard coverage
-        run: node scripts/ci/verify-vitest-shards.mjs --shards-dir .proof/server-shards --total-shards 4 --subdir apps/server
+        run: node scripts/ci/verify-vitest-shards.mjs --shards-dir .proof/server-shards --total-shards 4 --subdir apps/server --unit-shards-prefix unit-shard --extra-reports e2e-shard.json,smoke-shard.json
 
   # FU-CI-SHARD-PARALLEL (P24, C4): R0-16-PROOF-BINDING and R0-35-EXIT-PROOF
   # run in their own parallel gating job (keeping proof:release0 immediately
@@ -866,15 +876,7 @@ jobs:
         run: node scripts/proof-admission/run-manifests.mjs --skip-build
 
       - name: Release 0 exit proof (proof:release0)
-        run: |
-          set +e
-          pnpm --filter server proof:release0 --skip-build
-          code=$?
-          if [ "$code" -eq 3 ]; then
-            echo "::warning title=Release 0 exit gate NOT MET::proof:release0 proved every Release 0 manifest and explained every skip; OPEN Release 0 items remain (see this step's log). The R0 exit gate needs exit 0."
-            exit 0
-          fi
-          exit "$code"
+        run: pnpm --filter server proof:release0 --skip-build
 
   # FU-CI-SHARD-PARALLEL (P24, C4): non-DB web, @keyflow/api, K12 evaluator,
   # and local-runner self-tests run in parallel without waiting for Postgres.
@@ -1000,7 +1002,7 @@ jobs:
   ci-verdict:
     name: CI verdict (gating jobs)
     runs-on: ubuntu-latest
-    needs: [lint-and-typecheck, security-scan, build-server, build-web, e2e-mocked, test-server, test, test-proofs, test-web-api, gate-ledgers, test-python-harvester]
+    needs: [lint-and-typecheck, lint, security-scan, build-server, build-web, e2e-mocked, test-server, test, test-proofs, test-web-api, gate-ledgers, test-python-harvester]
     if: always()
     steps:
       - name: Red unless every gating job succeeded
@@ -1016,6 +1018,7 @@ jobs:
             if [ "$result" != success ]; then verdict=1; fi
           done <<'RESULTS'
           lint-and-typecheck=${{ needs.lint-and-typecheck.result }}
+          lint=${{ needs.lint.result }}
           security-scan=${{ needs.security-scan.result }}
           build-server=${{ needs.build-server.result }}
           build-web=${{ needs.build-web.result }}

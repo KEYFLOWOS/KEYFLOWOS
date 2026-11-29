@@ -86,6 +86,16 @@ export const LEDGERS = [
   { name: 'ci.shard_non_passed_allowlist_count', file: 'scripts/ci/verify-vitest-shards.mjs', constant: 'NON_PASSED_ASSERTION_ALLOWLIST', kind: 'record-count-sum', direction: 'shrink' },
   { name: 'tenant.skip_isolation_files', file: 'apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts', constant: 'ACKNOWLEDGED_SKIP_TENANT_ISOLATION', kind: 'record-keys', direction: 'shrink' },
   { name: 'tenant.skip_isolation_sites', file: 'apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts', constant: 'ACKNOWLEDGED_SKIP_TENANT_ISOLATION', kind: 'record-sum', direction: 'shrink' },
+  // P300 (FG-CI-MISC): shrink-only ledgers discovered by structural constant census.
+  { name: 'schedulers.known_ungated', file: 'apps/server/src/core/config/scheduler-kill-switch.spec.ts', constant: 'KNOWN_UNGATED_OUTSIDE_WRITE_SET', kind: 'strings', direction: 'shrink' },
+  { name: 'security.committed_credential_outside', file: 'scripts/security/tests/no-committed-credential.spec.mjs', constant: 'KNOWN_OUTSIDE_WRITE_SET', kind: 'strings', direction: 'shrink' },
+  { name: 'web.whatsapp_url_exempt', file: 'apps/web/src/lib/__tests__/whatsapp.test.ts', constant: 'EXEMPT', kind: 'array-elements', direction: 'shrink' },
+  { name: 'web.manual_parity_exemptions', file: 'apps/web/src/lib/tool-route-audit.ts', constant: 'MANUAL_PARITY_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
+  { name: 'ops.known_handler_failure', file: 'apps/server/test/ops-scope-command-procurement.integration.test.ts', constant: 'KNOWN_HANDLER_FAILURE', kind: 'object-keys', direction: 'shrink' },
+  { name: 'ci.runtime_pin_known_exceptions', file: 'scripts/ci/runtime-pin.spec.mjs', constant: 'KNOWN_EXCEPTIONS', kind: 'object-keys', direction: 'shrink' },
+  { name: 'release0.explained_total', file: 'scripts/proof-admission/release0-index.json', property: 'explained', kind: 'json-array', direction: 'shrink' },
+  { name: 'release0.explained_open', file: 'scripts/proof-admission/release0-index.json', property: 'explained', where: { key: 'status', value: 'OPEN' }, kind: 'json-array', direction: 'shrink' },
+  { name: 'release0.explained_v1_scope', file: 'scripts/proof-admission/release0-index.json', property: 'explained', where: { key: 'status', value: 'V1-SCOPE' }, kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
@@ -106,9 +116,32 @@ function countMarkdownRows(src, header) {
   return count;
 }
 
+function countJsonArray(src, property, where) {
+  const parsed = JSON.parse(src);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('JSON root is not an object');
+  }
+  if (!Object.prototype.hasOwnProperty.call(parsed, property)) {
+    throw new Error(`JSON property not found: ${property}`);
+  }
+  const arr = parsed[property];
+  if (!Array.isArray(arr)) {
+    throw new Error(`JSON property ${property} is not an array`);
+  }
+  if (!where) return arr.length;
+  return arr.filter(
+    (item) =>
+      item &&
+      typeof item === 'object' &&
+      Object.prototype.hasOwnProperty.call(item, where.key) &&
+      item[where.key] === where.value,
+  ).length;
+}
+
 function isAbsenceError(ledger, err) {
   const msg = err instanceof Error ? err.message : String(err);
   if (ledger.kind === 'md-rows') return msg.startsWith('table header not found:');
+  if (ledger.kind === 'json-array') return msg.startsWith('JSON property not found:');
   if (ledger.kind === 'workflow-max-warnings') {
     return msg === `expected exactly 1 active pnpm lint --max-warnings command for workspace "${ledger.workspace}", found 0`;
   }
@@ -140,6 +173,8 @@ export function measure(readFile = (rel) => readFileSync(resolve(ROOT, rel), 'ut
       let value;
       if (l.kind === 'md-rows') {
         value = countMarkdownRows(src, l.header);
+      } else if (l.kind === 'json-array') {
+        value = countJsonArray(src, l.property, l.where);
       } else if (l.kind === 'workflow-max-warnings') {
         value = parseWorkflowMaxWarnings(src, l.workspace);
       } else {
@@ -162,7 +197,10 @@ export function measure(readFile = (rel) => readFileSync(resolve(ROOT, rel), 'ut
       }
       if (!Number.isFinite(value)) throw new Error(`non-numeric result for ${l.name}`);
       const constantLabel =
-        l.constant ?? l.header ?? (l.workspace ? `lint:${l.workspace}:--max-warnings` : undefined);
+        l.constant ??
+        l.header ??
+        (l.property ? `json:${l.property}${l.where ? `[${l.where.key}=${l.where.value}]` : ''}` : undefined) ??
+        (l.workspace ? `lint:${l.workspace}:--max-warnings` : undefined);
       results.push({ name: l.name, file: l.file, constant: constantLabel, direction: l.direction, value });
     } catch (e) {
       if (isAbsenceError(l, e)) absent.push(l.name);

@@ -45,7 +45,7 @@ import {
   X,
 } from "lucide-react";
 import GoogleDriveBrowser from "@/app/app/profile/components/google-drive-browser";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeDocumentHtml, sanitizeImportedDocumentHtml, sanitizeDocumentPrintHtml } from "@/lib/sanitize";
 import { RichSectionEditor } from "./rich-section-editor";
 
 interface DocumentSection {
@@ -61,35 +61,6 @@ interface DocumentSection {
   lastModifiedBy: string | null;
   approvedBy: string | null;
   sortOrder: number;
-}
-
-const SANITIZE_CONFIG = {
-  allowedTags: [
-    "h1", "h2", "h3", "h4", "h5", "h6",
-    "p", "br", "hr",
-    "strong", "b", "em", "i", "u", "s", "sub", "sup",
-    "ul", "ol", "li",
-    "blockquote", "pre", "code",
-    "a",
-    "table", "thead", "tbody", "tr", "th", "td",
-    "span", "div",
-    "img",
-  ],
-  allowedAttributes: {
-    a: ["href", "target", "rel", "title"],
-    img: ["src", "alt", "title"],
-    th: ["colspan", "rowspan", "style"],
-    td: ["colspan", "rowspan", "style"],
-    span: ["style"],
-    div: ["style"],
-  },
-};
-
-function sanitizeImportedHtml(html: string): string {
-  // Google Docs export wraps content in <html><body>… — keep just the body.
-  const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
-  const inner = bodyMatch ? bodyMatch[1] : html;
-  return sanitizeHtml(inner, SANITIZE_CONFIG);
 }
 
 interface DocumentVersion {
@@ -758,7 +729,7 @@ export default function DocumentDetailPage() {
         return;
       }
 
-      const sanitized = sanitizeImportedHtml(contentRes.data.html);
+      const sanitized = sanitizeImportedDocumentHtml(contentRes.data.html);
 
       const importRes = await apiPostSimple<DocInstance>(
         `/documents/businesses/${businessId}/instances/${doc.id}/import-from-drive`,
@@ -839,11 +810,7 @@ export default function DocumentDetailPage() {
       payload,
     );
     if (res.data?.html) {
-      const safeHtml = sanitizeHtml(res.data.html, {
-        ...SANITIZE_CONFIG,
-        enforceHtmlBoundary: false,
-        allowedTags: [...SANITIZE_CONFIG.allowedTags, "html", "head", "body", "title", "meta"],
-      });
+      const safeHtml = sanitizeDocumentPrintHtml(res.data.html);
       const printWindow = window.open("", "_blank", "width=800,height=600");
       if (printWindow) {
         printWindow.document.write(safeHtml);
@@ -1300,7 +1267,7 @@ export default function DocumentDetailPage() {
               ) : section.contentFormat === "HTML" ? (
                 <div
                   className="prose prose-sm max-w-none text-sm text-[hsl(var(--foreground))] leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(section.content, SANITIZE_CONFIG) }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeDocumentHtml(section.content) }}
                 />
               ) : (
                 <div className="text-sm text-[hsl(var(--foreground))] whitespace-pre-wrap leading-relaxed">

@@ -41,7 +41,7 @@ vi.mock("../hooks/use-store-data", () => ({
     storefrontConfig: data.config, businessData: data.business, businessHours: data.hours,
     commerceProducts: data.products, services: data.services, activeDeliveryMethodsCount: 0, readiness: null, storeGraph: GRAPH,
     liveProductIds: data.live, stockByProduct: null,
-    emitEvent: vi.fn(), loadData: vi.fn(), getPublicBookingUrl: () => "", toggleStoreEnabled: vi.fn(),
+    emitEvent: vi.fn(), loadData: vi.fn(), getPublicBookingUrl: () => "", handleStoreStatusChange: vi.fn(), statusSaving: false, statusLocked: false, statusUncertain: false,
   }),
 }));
 vi.mock("../components/store-header-actions", () => ({ StoreHeaderActions: () => null }));
