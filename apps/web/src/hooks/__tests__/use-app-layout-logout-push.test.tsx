@@ -14,7 +14,8 @@
  *   LOP-03  control: a device with no push subscription: no push request; sign-out completes
  *   LOP-04  the push request fails: the browser's subscription is left alone (whose it is is not known); sign-out
  *           completes
- *   LOP-05  the push request never answers: sign-out still completes (it does not wait on push), within a few seconds *   LOP-06  review R1 (MINOR, cross-member): the device's subscription is read only after sign-out stopped waiting (3 s),
+ *   LOP-05  the push request never answers: sign-out still completes (it does not wait on push), within a few seconds
+ *   LOP-06  review R1 (MINOR, cross-member): the device's subscription is read only after sign-out stopped waiting (3 s),
  *           and the next member has signed in by then: the late release sends no unsubscribe (it would carry the next
  *           member's token and remove their row) and does not unsubscribe the browser
  *   LOP-07  review R1: the server's answer to the unsubscribe arrives only after sign-out stopped waiting: the browser's
