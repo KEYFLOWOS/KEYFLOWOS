@@ -16,6 +16,8 @@
  *   RAS-04  control: with no sign-out, the answered tokens are stored and the refresh reports true
  *   RAS-05  a refresh whose request throws at once (fetch throws synchronously) is not kept as the one in flight: the
  *           next refresh sends its own request
+ *   RAS-06  control: two refreshes asked for at once by the same session share one request (Supabase rotates the
+ *           refresh token on use, so a second request with the same token would be refused as already spent)
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
@@ -142,5 +144,18 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     answerWith(pending[0], "access_A_new", "refresh_A_2");
     expect(await again).toBe(true);
     expect(getStoredToken()).toBe("access_A_new");
+  });
+
+  it("RAS-06: control: two refreshes asked for at once by the same session share one request", async () => {
+    setStoredToken("access_A_old");
+    setStoredRefreshToken("refresh_A_1");
+    const first = refreshAccessToken();
+    const second = refreshAccessToken();
+    await flush();
+    expect(pending.map((p) => p.body.refreshToken), "one request").toEqual(["refresh_A_1"]);
+    answerWith(pending[0], "access_A_new", "refresh_A_2");
+    expect(await first).toBe(true);
+    expect(await second).toBe(true);
+    expect(getStoredRefreshToken()).toBe("refresh_A_2");
   });
 });
