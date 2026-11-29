@@ -15,6 +15,9 @@
  *   UC-04  Settings > KEY counted "1 team members", and its heading and labels used internal names: "L4 AI Settings",
  *          "Manager-tier", "tier-4 authority", the raw member kinds "membership" and "staff", and the raw grant
  *          values "USER" and "tier4_operations" cut down to "operations".
+ *          R1 (review A, D-303): the table lists app logins and booking staff, so the count names both ("1 team
+ *          member", "3 booking staff"), never booking staff as team members (UC-04b to UC-04d); every scope and
+ *          grantee kind is pinned (UC-06b).
  *   UC-08  Journey J10: Schedule's Staff screen (Bookings > Setup > Staff, catalog-capacity-tab.tsx) did not say that
  *          booking staff are people you schedule, not app logins, and did not point to Settings > Team for logins;
  *          it called them "team members", the name Settings > Team gives app logins.
@@ -260,12 +263,41 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent ?? "").toMatch(/KEY/);
   });
 
-  it("UC-04b control: two members are '2 team members'", async () => {
+  it("UC-04b RED-BEFORE (R1 review A, D-303): an app login and a booking staff member are counted apart, never as '2 team members'", async () => {
     setStoredBusinessId(BUSINESS);
     serveSettings([{ id: "m1", name: "Ana", type: "membership" }, { id: "s1", name: "Ben", type: "staff" }]);
     render(<AiSettingsPage />);
     await screen.findByText("Ben");
-    expect((document.body.textContent ?? "").replace(/\s+/g, " ")).toMatch(/(?<!\d)2 team members(?![a-z])/i);
+    const text = (document.body.textContent ?? "").replace(/\s+/g, " ");
+    // At 4bb83e3d: "2 team members" (booking staff are not team members: they are not app logins).
+    expect(text, "booking staff are not counted as team members").not.toMatch(/(?<!\d)2 team members/i);
+    expect(text).toMatch(/(?<!\d)1 team member(?![a-z])/i);
+    expect(text).toMatch(/(?<!\d)1 booking staff(?![a-z])/i);
+  });
+
+  it("UC-04c RED-BEFORE (R1 review A): one app login and three booking staff are '1 team member' and '3 booking staff'", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([
+      { id: "m1", name: "Ana", type: "membership" },
+      { id: "s1", name: "Ben", type: "staff" }, { id: "s2", name: "Cal", type: "staff" }, { id: "s3", name: "Dee", type: "staff" },
+    ]);
+    render(<AiSettingsPage />);
+    await screen.findByText("Dee");
+    const text = (document.body.textContent ?? "").replace(/\s+/g, " ");
+    expect(text).not.toMatch(/(?<!\d)4 team members/i);
+    expect(text).toMatch(/(?<!\d)1 team member(?![a-z])/i);
+    expect(text).toMatch(/(?<!\d)3 booking staff(?![a-z])/i);
+  });
+
+  it("UC-04d RED-BEFORE (R1 review A): the subtitle names booking staff apart from the team", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    const subtitle = screen.getByRole("heading", { level: 1 }).nextElementSibling?.textContent ?? "";
+    // At 4bb83e3d: "Your team's working hours and skills, ..." (the table lists booking staff too).
+    expect(subtitle).toMatch(/team members and booking staff/i);
+    expect(subtitle).not.toMatch(/your team's working hours/i);
   });
 
   it("UC-05 RED-BEFORE: the member kinds are said in plain words, not 'membership' and 'staff'", async () => {
@@ -291,6 +323,37 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     const scopeCell = row.querySelector("td")?.textContent?.trim() ?? "";
     expect(scopeCell, "the scope, as the form names it").toBe("Operations");
     expect(row.textContent ?? "", "the scope's raw value").not.toMatch(/tier4|operations/);
+  });
+
+  it("UC-06b (R1 review A, NIT): every grant scope and both grantee kinds are named in plain words", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    const grant = (id: string, granteeType: "USER" | "KEY", granteeId: string, scope: string) => ({
+      id, businessId: BUSINESS, grantorId: "u_owner", granteeType, granteeId, scope,
+      maxAmount: null, validFrom: "2026-11-01T00:00:00.000Z", validUntil: null, revokedAt: null,
+    });
+    client.fetchAuthorityGrants.mockResolvedValue({
+      data: [
+        grant("g_op", "USER", "u_ops", "tier4_operations"),
+        grant("g_fin", "KEY", "key_fin", "tier4_financial"),
+        grant("g_pub", "USER", "u_pub", "tier4_publishing"),
+      ],
+      error: null, status: 200,
+    });
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    fireEvent.click(screen.getByRole("button", { name: /authority grants/i }));
+    const expected: Array<[string, string, string]> = [
+      ["u_ops", "Operations", "Team member"],
+      ["key_fin", "Financial", "KEY"],
+      ["u_pub", "Publishing", "Team member"],
+    ];
+    for (const [granteeId, scope, kind] of expected) {
+      const row = (await screen.findByText(granteeId)).closest("tr")!;
+      const cells = row.querySelectorAll("td");
+      expect(cells[0]?.textContent?.trim(), `${granteeId}: scope`).toBe(scope);
+      expect(cells[1]?.querySelector("span")?.textContent?.trim(), `${granteeId}: grantee kind`).toBe(kind);
+    }
   });
 
   it("UC-07 RED-BEFORE: with no grants, the tab does not speak of 'tier-4 authority'", async () => {
