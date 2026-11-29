@@ -381,8 +381,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@sentry/nextjs':
-        specifier: ^10.53.1
-        version: 10.53.1(@opentelemetry/core@2.7.1(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.7.1(@opentelemetry/api@1.9.1))(next@16.2.4(patch_hash=raw2a4ulzc6vt4ehmb45t4yyoq)(@opentelemetry/api@1.9.1)(@playwright/test@1.59.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)(webpack@5.106.2(@swc/core@1.15.11(@swc/helpers@0.5.18))(postcss@8.5.13))
+        specifier: ^10.75.2
+        version: 10.75.2(@opentelemetry/core@2.7.1(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.7.1(@opentelemetry/api@1.9.1))(next@16.4.6(patch_hash=drhdnpgpklxjqlnnp6bccdtkjq)(@opentelemetry/api@1.9.1)(@playwright/test@1.59.1)(@types/node@20.19.31)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)(webpack@5.106.2(@swc/core@1.15.11(@swc/helpers@0.5.18))(postcss@8.5.34))
       '@tiptap/extension-link':
         specifier: ^2.11.0
         version: 2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))(@tiptap/pm@2.27.2)
