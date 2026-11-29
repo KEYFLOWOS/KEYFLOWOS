@@ -12,8 +12,8 @@ import * as ts from 'typescript';
 import { describe, it, expect } from 'vitest';
 
 const REPO_ROOT = path.resolve(__dirname, '../../../../..');
-const SCAN_ROOTS = ['apps/server/src', 'packages/db/src', 'packages/api/src'];
-const INFRA_SELF_FILES = new Set(['packages/db/src/client.ts']);
+const SCAN_ROOTS = ['apps/server/src', 'apps/voice-agent/src', 'packages/db/src', 'packages/api/src'];
+const INFRA_SELF_FILES = new Set(['packages/db/src/client.ts', 'packages/db/src/index.ts']);
 
 /**
  * Shrink-only ledger of production files permitted to call `skipTenantIsolation`
@@ -47,10 +47,39 @@ function walkProductionTs(dir: string, out: string[] = []): string[] {
   return out.sort();
 }
 
+const TARGET_NAMES = new Set(['skipTenantIsolation', '__skipTenantIsolation']);
+
+function isInsideImportDeclaration(node: ts.Node): boolean {
+  let cur: ts.Node | undefined = node.parent;
+  while (cur) {
+    if (ts.isImportDeclaration(cur)) return true;
+    cur = cur.parent;
+  }
+  return false;
+}
+
+function isPropertyOrMemberName(node: ts.Node): boolean {
+  const p = node.parent;
+  if (!p) return false;
+  if (ts.isPropertyAccessExpression(p) && p.name === node) return true;
+  if (ts.isPropertyAssignment(p) && p.name === node) return true;
+  if (ts.isShorthandPropertyAssignment(p) && p.name === node) return true;
+  if (ts.isGetAccessorDeclaration(p) && p.name === node) return true;
+  if (ts.isSetAccessorDeclaration(p) && p.name === node) return true;
+  if (ts.isMethodDeclaration(p) && p.name === node) return true;
+  if (ts.isPropertyDeclaration(p) && p.name === node) return true;
+  if (ts.isPropertySignature(p) && p.name === node) return true;
+  if (ts.isBindingElement(p) && (p.propertyName === node || p.name === node)) return true;
+  if (ts.isExportSpecifier(p) && (p.propertyName === node || p.name === node)) return true;
+  return false;
+}
+
 function countSkipTenantSites(sourceText: string, fileName = 'file.ts'): number {
+  if (!sourceText.includes('skipTenantIsolation') && !sourceText.includes('\\u') && !sourceText.includes('\\x')) {
+    return 0;
+  }
   const sf = ts.createSourceFile(fileName, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   const aliases = new Set<string>(['skipTenantIsolation']);
-  const namespaces = new Set<string>();
 
   for (const stmt of sf.statements) {
     if (!ts.isImportDeclaration(stmt) || !stmt.importClause?.namedBindings) continue;
@@ -60,56 +89,84 @@ function countSkipTenantSites(sourceText: string, fileName = 'file.ts'): number 
         const orig = el.propertyName ? el.propertyName.text : el.name.text;
         if (orig === 'skipTenantIsolation') aliases.add(el.name.text);
       }
-    } else if (ts.isNamespaceImport(bindings)) {
-      namespaces.add(bindings.name.text);
     }
   }
 
   let count = 0;
   function visit(node: ts.Node) {
-    if (ts.isCallExpression(node)) {
-      let callee: ts.Expression = node.expression;
-      while (ts.isParenthesizedExpression(callee)) callee = callee.expression;
-      if (ts.isIdentifier(callee) && aliases.has(callee.text)) {
-        count += 1;
-      } else if (ts.isPropertyAccessExpression(callee) && callee.name.text === 'skipTenantIsolation') {
-        count += 1;
-      } else if (
-        ts.isElementAccessExpression(callee) &&
-        ts.isStringLiteral(callee.argumentExpression) &&
-        callee.argumentExpression.text === 'skipTenantIsolation'
-      ) {
-        count += 1;
-      } else if (
-        ts.isPropertyAccessExpression(callee) &&
-        ts.isIdentifier(callee.expression) &&
-        namespaces.has(callee.expression.text) &&
-        callee.name.text === 'skipTenantIsolation'
-      ) {
+    // 1. Any non-import identifier referencing skipTenantIsolation (or import alias) or __skipTenantIsolation:
+    //    catches direct calls, local aliases (`const f = skipTenantIsolation`), indirect calls (`.call`, `.map`),
+    //    type assertions (`(skipTenantIsolation as any)(...)`), and comma expressions (`(0, skipTenantIsolation)(...)`).
+    if (ts.isIdentifier(node)) {
+      if (!isInsideImportDeclaration(node) && !isPropertyOrMemberName(node)) {
+        if (aliases.has(node.text) || node.text === '__skipTenantIsolation') {
+          count += 1;
+        }
+      }
+    } else if (ts.isPropertyAccessExpression(node)) {
+      // 2. Property reads & writes (`dbPkg.skipTenantIsolation`, `args.__skipTenantIsolation = true`)
+      if (TARGET_NAMES.has(node.name.text)) {
         count += 1;
       }
-    } else if (ts.isPropertyAssignment(node) || ts.isShorthandPropertyAssignment(node)) {
+    } else if (
+      ts.isPropertyAssignment(node) ||
+      ts.isShorthandPropertyAssignment(node) ||
+      ts.isGetAccessorDeclaration(node) ||
+      ts.isSetAccessorDeclaration(node) ||
+      ts.isMethodDeclaration(node) ||
+      ts.isPropertyDeclaration(node)
+    ) {
+      // 3. Object/class member declarations (`{ __skipTenantIsolation: true }`, `get __skipTenantIsolation()`, etc.)
       const name = node.name;
-      if (ts.isIdentifier(name) && name.text === '__skipTenantIsolation') {
+      if (ts.isIdentifier(name) && TARGET_NAMES.has(name.text)) {
         count += 1;
-      } else if (ts.isStringLiteral(name) && name.text === '__skipTenantIsolation') {
+      } else if (ts.isStringLiteral(name) && TARGET_NAMES.has(name.text)) {
         count += 1;
       } else if (
         ts.isComputedPropertyName(name) &&
         (ts.isStringLiteral(name.expression) || ts.isNoSubstitutionTemplateLiteral(name.expression)) &&
-        name.expression.text === '__skipTenantIsolation'
+        TARGET_NAMES.has(name.expression.text)
       ) {
+        count += 1;
+      }
+    } else if (ts.isBindingElement(node)) {
+      // 4. Object destructuring (`const { skipTenantIsolation: f } = ns`, `const { __skipTenantIsolation } = obj`)
+      const prop = node.propertyName ?? node.name;
+      if (ts.isIdentifier(prop) && TARGET_NAMES.has(prop.text)) {
+        count += 1;
+      } else if (ts.isStringLiteral(prop) && TARGET_NAMES.has(prop.text)) {
+        count += 1;
+      } else if (
+        ts.isComputedPropertyName(prop) &&
+        (ts.isStringLiteral(prop.expression) || ts.isNoSubstitutionTemplateLiteral(prop.expression)) &&
+        TARGET_NAMES.has(prop.expression.text)
+      ) {
+        count += 1;
+      }
+    } else if (ts.isExportSpecifier(node)) {
+      // 5. Re-exports (`export { skipTenantIsolation as x } from '@keyflow/db'`)
+      const exported = node.propertyName ?? node.name;
+      if (TARGET_NAMES.has(exported.text) || aliases.has(exported.text)) {
         count += 1;
       }
     } else if (
       (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) &&
-      node.text === '__skipTenantIsolation'
+      TARGET_NAMES.has(node.text)
     ) {
+      // 6. Any string or no-substitution template literal naming either symbol
+      //    (bracket access `ns['skipTenantIsolation']`, ``ns[`skipTenantIsolation`]``, Reflect.set, etc.)
       const parent = node.parent;
-      const alreadyCountedAsPropName =
+      const alreadyCountedAsMemberOrBindingName =
         parent &&
-        ((ts.isPropertyAssignment(parent) && parent.name === node) || ts.isComputedPropertyName(parent));
-      if (!alreadyCountedAsPropName) {
+        ((ts.isPropertyAssignment(parent) && parent.name === node) ||
+          (ts.isGetAccessorDeclaration(parent) && parent.name === node) ||
+          (ts.isSetAccessorDeclaration(parent) && parent.name === node) ||
+          (ts.isMethodDeclaration(parent) && parent.name === node) ||
+          (ts.isPropertyDeclaration(parent) && parent.name === node) ||
+          (ts.isBindingElement(parent) && parent.propertyName === node) ||
+          ts.isComputedPropertyName(parent) ||
+          ts.isImportDeclaration(parent));
+      if (!alreadyCountedAsMemberOrBindingName) {
         count += 1;
       }
     }
@@ -164,5 +221,23 @@ describe('P316 (FG-PRISMA-TENANT-EXT): shrink-only skipTenantIsolation census', 
     const ledgerSrc = fs.readFileSync(path.join(REPO_ROOT, 'scripts/os/ledger-sizes.mjs'), 'utf8');
     expect(ledgerSrc).toMatch(/skip-tenant-isolation-census\.spec\.ts/);
     expect(ledgerSrc).toMatch(/ACKNOWLEDGED_SKIP_TENANT_ISOLATION/);
+  });
+
+  it('[P316-C04] AST parser catches R1 evasion vectors (property writes, local aliases, destructuring, indirect calls, template brackets, type assertions, getters, re-exports)', () => {
+    const vectors = [
+      `const args: any = { where: {} }; args.__skipTenantIsolation = true;`,
+      `import { skipTenantIsolation } from '@keyflow/db'; const f = skipTenantIsolation; f({ where: {} });`,
+      `import * as ns from '@keyflow/db'; const { skipTenantIsolation: f } = ns; f({ where: {} });`,
+      `import { skipTenantIsolation } from '@keyflow/db'; skipTenantIsolation.call(null, { where: {} });`,
+      `import { skipTenantIsolation } from '@keyflow/db'; (0, skipTenantIsolation)({ where: {} });`,
+      `import { skipTenantIsolation } from '@keyflow/db'; [{ where: {} }].map(skipTenantIsolation);`,
+      `import * as ns from '@keyflow/db'; ns[\`skipTenantIsolation\`]({ where: {} });`,
+      `import { skipTenantIsolation } from '@keyflow/db'; (skipTenantIsolation as any)({ where: {} });`,
+      `const args = { where: {}, get __skipTenantIsolation() { return true; } };`,
+      `export { skipTenantIsolation as x } from '@keyflow/db';`,
+    ];
+    for (const code of vectors) {
+      expect(countSkipTenantSites(code), `evasion vector must be detected: ${code}`).toBeGreaterThanOrEqual(1);
+    }
   });
 });
