@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useCallback, useRef } from "react";
+import { useEffect, useCallback, useLayoutEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
+import { closeTopmostLayer, isComposingKey } from "@/components/ui/overlay-stack";
 
 interface ShortcutConfig {
   key: string;
@@ -128,6 +129,13 @@ export function useKeyboardShortcuts(legacyGroups?: LegacyShortcutGroup[], _enab
   const _router = useRouter();
   const _pathname = usePathname();
   const lastNavTime = useRef(0);
+  // P263 R8 (A5): the page's own shortcuts are read when a key is pressed, so they are the ones it passed last (a page
+  // passing an inline array that reads its state never has an earlier render's action run), and the listener is not
+  // added again on every render.
+  const legacyRef = useRef(legacyGroups);
+  useLayoutEffect(() => {
+    legacyRef.current = legacyGroups;
+  });
 
   const isInputFocused = useCallback(() => {
     const active = document.activeElement;
@@ -141,6 +149,12 @@ export function useKeyboardShortcuts(legacyGroups?: LegacyShortcutGroup[], _enab
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      // P263 R7-4: an Escape that a layer took is that layer's, not the app's "go back" shortcut. The overlay stack
+      // (components/ui/overlay-stack) marks every Escape it gives to an open layer handled, and that mark is what is
+      // read here: by the time this window listener runs, React may already have removed the layer that closed.
+      if (e.key === "Escape" && e.defaultPrevented) return;
+      // P263 R8 (A2, F1): a key that is part of an IME composition (an Escape that ends one, say) is the composition's
+      if (isComposingKey(e)) return;
       // Don't trigger shortcuts when typing in inputs (unless global)
       if (isInputFocused() && !e.metaKey && !e.ctrlKey) return;
 
@@ -174,8 +188,9 @@ export function useKeyboardShortcuts(legacyGroups?: LegacyShortcutGroup[], _enab
       }
 
       // Check legacy page-specific shortcuts
-      if (legacyGroups) {
-        for (const group of legacyGroups) {
+      const groups = legacyRef.current;
+      if (groups) {
+        for (const group of groups) {
           for (const shortcut of group.shortcuts) {
             const keyMatch = shortcut.key.toLowerCase() === key;
             const needsModifier = shortcut.key.length === 1 && /^[a-z0-9]$/i.test(shortcut.key);
@@ -206,6 +221,9 @@ export function useRouteKeyboardShortcuts() {
     // Straight to the cockpit: /app/keyflow-command is a redirect stub to it.
     const goHome = () => router.push("/app/command-center");
     const handleEscape = () => {
+      // P263 R7-4, R8 (F8): with a layer open, kf:escape (also sent by the mobile back gesture) closes the topmost
+      // layer (one whose action is in flight holds), and the page is not left
+      if (closeTopmostLayer()) return;
       // If on a detail page, go back to list
       const segments = pathname.split("/").filter(Boolean);
       if (segments.length > 2 && segments[0] === "app") {
