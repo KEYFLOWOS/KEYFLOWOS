@@ -172,6 +172,9 @@ function AiSettingsContent() {
 
   useEffect(() => { load(); }, [load]);
 
+  const teamMemberCount = members.filter((m) => m.type === "membership").length;
+  const bookingStaffCount = members.filter((m) => m.type === "staff").length;
+
   return (
     <div className="max-w-5xl space-y-6">
       <div className="flex items-center justify-between">
@@ -184,11 +187,16 @@ function AiSettingsContent() {
           </div>
           <div>
             <h1 className="text-lg font-bold text-foreground/90">KEY AI settings</h1>
-            <p className="text-xs text-muted-foreground/60">Your team&apos;s working hours and skills, and the authority you grant to team members and KEY</p>
+            <p className="text-xs text-muted-foreground/60">Working hours and skills of your team members and booking staff, and the authority you grant to team members and KEY</p>
           </div>
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{members.length} team {members.length === 1 ? "member" : "members"}</span>
+          {/* SWP-UI-COPY R1 (D-303): app logins are team members (Settings > Team); booking staff are not, so each is
+              counted apart. */}
+          <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{teamMemberCount} team {teamMemberCount === 1 ? "member" : "members"}</span>
+          {bookingStaffCount > 0 && (
+            <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{bookingStaffCount} booking staff</span>
+          )}
           <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{capacityHours}h capacity</span>
         </div>
       </div>
