@@ -339,7 +339,7 @@ export function ExpenseFormSideSheet({
   // put into it after (a region mounted with its text is not announced).
   const [regionMounted, setRegionMounted] = useState(false);
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- R13 (N1): the second commit fills the live region mounted empty by the first
+    // R13 (N1): the second commit fills the live region the first mounted empty
     setRegionMounted(true);
   }, []);
   const [formData, setFormData] = useState(() => {
