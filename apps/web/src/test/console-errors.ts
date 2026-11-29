@@ -125,8 +125,9 @@ export function consoleErrors(): readonly string[] {
 /**
  * P297 (orchestrator ruling, 2026-11-29): the test files the console.error check does not yet cover. A named, exact list
  * (src/test/__tests__/console-errors.test.ts pins it): every file not on it has zero tolerance. Each entry names what
- * clears it. The act() batches of P297 each remove their files in their FIX commit; before launch the list holds only
- * the Release 0 evidence files (waiting on the owner's r0_register ruling) and newly-reachable-screens-mount (P358).
+ * clears it. P297's four act() batches have each removed their files: the list holds only the launch exceptions, the
+ * Release 0 evidence files (waiting on the owner's r0_register ruling) and newly-reachable-screens-mount (P358), and
+ * the launch gate (console-errors.test.ts) holds it there unconditionally.
  */
 export const CONSOLE_CHECK_PENDING: Readonly<Record<string, string>> = {
   "app/app/__tests__/release0-journey.test.tsx": "evidence: Release 0 / proof-admission file, unchanged until the owner rules (r0_register AMEND)",
@@ -137,16 +138,6 @@ export const CONSOLE_CHECK_PENDING: Readonly<Record<string, string>> = {
   "app/app/whatsapp/__tests__/whatsapp-status-access.test.tsx": "evidence: Release 0 / proof-admission file, unchanged until the owner rules (r0_register AMEND)",
   "hooks/__tests__/use-genome-gate.test.ts": "evidence: Release 0 / proof-admission file, unchanged until the owner rules (r0_register AMEND)",
   "app/app/__tests__/newly-reachable-screens-mount.test.tsx": "P358 FU-SCREENS-SURVIVE-UNEXPECTED-DATA: its act() warnings are fixed with the screens' crashes",
-  "app/book/[slug]/__tests__/storefront-booking-invoice-link.test.tsx": "P297 act() batch 4",
-  "app/book/[slug]/__tests__/trust-badges-true-only-checkout.test.tsx": "P297 act() batch 4",
-  "app/book/[slug]/__tests__/trust-badges-true-only-r1.test.tsx": "P297 act() batch 4",
-  "app/book/[slug]/__tests__/trust-badges-true-only.test.tsx": "P297 act() batch 4",
-  "app/book/[slug]/components/__tests__/checkout-flow-held-slots.test.tsx": "P297 act() batch 4",
-  "components/email/__tests__/compose-template-apply.test.tsx": "P297 act() batch 4",
-  "hooks/__tests__/use-app-layout-me-notifications.test.ts": "P297 act() batch 4",
-  "hooks/__tests__/use-app-layout-module-levels.test.ts": "P297 act() batch 4",
-  "lib/__tests__/business-settings-write-order.test.ts": "P297 act() batch 4",
-  "lib/__tests__/business-settings.test.ts": "P297 act() batch 4",
 };
 
 /** The entries that may stay on the list at launch (the launch-gate check allows these and nothing else). */

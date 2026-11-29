@@ -169,9 +169,9 @@ describe("P297: the files the check does not cover yet (CONSOLE_CHECK_PENDING)",
   });
   it("the list is exactly the files that remain (one added fails here; a batch that lands removes its own)", () => {
     const batches = listed.filter((f) => CONSOLE_CHECK_PENDING[f].startsWith("P297 act() batch")).length;
-    // shrinks with each batch's commit, to 0 (batch 1: 55 to 40; batch 2: 40 to 25; batch 3: 25 to 10)
-    expect(batches).toBe(10);
-    expect(listed.length).toBe(10 + CONSOLE_CHECK_LAUNCH_EXCEPTIONS.length);
+    // shrank with each batch's commit, to 0 (batch 1: 55 to 40; batch 2: 40 to 25; batch 3: 25 to 10; batch 4: 10 to 0)
+    expect(batches).toBe(0);
+    expect(listed.length).toBe(CONSOLE_CHECK_LAUNCH_EXCEPTIONS.length);
     for (const f of CONSOLE_CHECK_LAUNCH_EXCEPTIONS) expect(listed, f).toContain(f);
   });
   it("round 2: the exact entries, named (a swap, or one added to both lists, fails here)", () => {
@@ -183,17 +183,7 @@ describe("P297: the files the check does not cover yet (CONSOLE_CHECK_PENDING)",
       "app/app/settings/business/payments-tab.spec.tsx",
       "app/app/templates/__tests__/templates-apply-refusal.test.tsx",
       "app/app/whatsapp/__tests__/whatsapp-status-access.test.tsx",
-      "app/book/[slug]/__tests__/storefront-booking-invoice-link.test.tsx",
-      "app/book/[slug]/__tests__/trust-badges-true-only-checkout.test.tsx",
-      "app/book/[slug]/__tests__/trust-badges-true-only-r1.test.tsx",
-      "app/book/[slug]/__tests__/trust-badges-true-only.test.tsx",
-      "app/book/[slug]/components/__tests__/checkout-flow-held-slots.test.tsx",
-      "components/email/__tests__/compose-template-apply.test.tsx",
-      "hooks/__tests__/use-app-layout-me-notifications.test.ts",
-      "hooks/__tests__/use-app-layout-module-levels.test.ts",
       "hooks/__tests__/use-genome-gate.test.ts",
-      "lib/__tests__/business-settings-write-order.test.ts",
-      "lib/__tests__/business-settings.test.ts",
     ]);
     expect([...CONSOLE_CHECK_LAUNCH_EXCEPTIONS].sort()).toEqual([
       "app/app/__tests__/newly-reachable-screens-mount.test.tsx",
@@ -209,9 +199,9 @@ describe("P297: the files the check does not cover yet (CONSOLE_CHECK_PENDING)",
   it("the evidence entries are the evidence files that still silence console.error, and nothing else", () => {
     expect(listed.filter((f) => CONSOLE_CHECK_PENDING[f].startsWith("evidence: ")).sort()).toEqual([...EVIDENCE_NOT_EDITED].sort());
   });
-  // The launch gate (orchestrator ruling): before launch the list holds only the named exceptions. It runs where the
-  // launch gate sets KF_LAUNCH_GATE=1, and fails today by design, while P297's act() batches are still listed.
-  it.runIf(process.env.KF_LAUNCH_GATE === "1")("launch gate: the list holds only the evidence files and newly-reachable-screens-mount (P358)", () => {
+  // The launch gate (orchestrator ruling): the list holds only the named exceptions. Unconditional since P297's act()
+  // batch 4 (it ran only under KF_LAUNCH_GATE=1 while the batches were still listed).
+  it("launch gate: the list holds only the evidence files and newly-reachable-screens-mount (P358)", () => {
     expect(listed.filter((f) => !CONSOLE_CHECK_LAUNCH_EXCEPTIONS.includes(f))).toEqual([]);
   });
 });
