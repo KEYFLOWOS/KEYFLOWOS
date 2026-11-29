@@ -461,26 +461,32 @@ const COPY_ATTRIBUTES = new Set(["aria-label", "placeholder", "title", "alt", "l
 const COPY_PROPERTIES = new Set(["label", "desc", "title", "text", "description", "message"]);
 /** A variable named for copy (`const message = err instanceof Error ? err.message : "…"`), whose strings are read too. */
 const COPY_VARIABLES = /^(?:message|msg|text|label|title|error|note|notice)$/i;
-export function sourceCopy(): Array<{ file: string; line: number; text: string }> {
+export function sourceCopy(): Array<{ file: string; line: number; text: string; pattern?: RegExp }> {
   const files = fs.readdirSync(AUTH, { recursive: true, encoding: "utf8" })
     .filter((f) => f.endsWith(".tsx") && !f.includes("__tests__"))
     .sort();
-  const out: Array<{ file: string; line: number; text: string }> = [];
+  const out: Array<{ file: string; line: number; text: string; pattern?: RegExp }> = [];
   for (const file of files) {
     const text = fs.readFileSync(join(AUTH, file), "utf8");
     const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-    const take = (node: ts.Node, value: string) => {
+    const take = (node: ts.Node, value: string, pattern?: RegExp) => {
       // JSX text keeps its HTML entities; the page shows them decoded.
       const decoded = value.replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
       const t = norm(decoded);
-      if (t !== "" && /[A-Za-z]/.test(t) && !t.startsWith("/") && !/^https?:/.test(t)) out.push({ file, line: sf.getLineAndCharacterOfPosition(node.getStart()).line + 1, text: t });
+      if (t !== "" && /[A-Za-z]/.test(t) && !t.startsWith("/") && !/^https?:/.test(t)) out.push({ file, line: sf.getLineAndCharacterOfPosition(node.getStart()).line + 1, text: t, pattern });
     };
     /** Every string an expression can evaluate to: literals, templates (expressions as 42), and both branches. */
     const strings = (e: ts.Expression | undefined): void => {
       if (!e) return;
       if (ts.isParenthesizedExpression(e) || ts.isAsExpression(e)) return strings(e.expression);
       if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return take(e, e.text);
-      if (ts.isTemplateExpression(e)) return take(e, e.head.text + e.templateSpans.map((sp) => `42${sp.literal.text}`).join(""));
+      if (ts.isTemplateExpression(e)) {
+        // P371: also its pattern (each expression any text), so a line made from a table (a plan's name) is approved
+        // when an approved entry is one of its forms.
+        const esc = (t: string) => norm(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const pattern = new RegExp(`^${esc(e.head.text)}${e.templateSpans.map((sp) => `.+?${esc(sp.literal.text)}`).join("")}$`);
+        return take(e, e.head.text + e.templateSpans.map((sp) => `42${sp.literal.text}`).join(""), pattern);
+      }
       if (ts.isConditionalExpression(e)) { strings(e.whenTrue); strings(e.whenFalse); return; }
       if (ts.isBinaryExpression(e) && [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.AmpersandAmpersandToken].includes(e.operatorToken.kind)) {
         strings(e.left); strings(e.right); return;
@@ -740,8 +746,10 @@ export function defineCopyCases() {
     it("R3-2: every user-facing line the auth pages' source writes is approved copy, reached by a screen or not", () => {
       const written = sourceCopy();
       expect(written.length, "the census reads the source").toBeGreaterThan(100);
-      const isApproved = (t: string) => APPROVED_COPY.includes(t) || APPROVED_TEMPLATES.some(([, p]) => p.test(t)) || FIXTURE_DATA.has(t);
-      expect(written.filter((c) => !isApproved(c.text)).map((c) => `${c.file}:${c.line} ${JSON.stringify(c.text)}`)).toEqual([]);
+      const isApproved = (c: { text: string; pattern?: RegExp }) =>
+        APPROVED_COPY.includes(c.text) || APPROVED_TEMPLATES.some(([, p]) => p.test(c.text)) || FIXTURE_DATA.has(c.text) ||
+        (c.pattern !== undefined && APPROVED_COPY.some((e) => c.pattern!.test(e)));
+      expect(written.filter((c) => !isApproved(c)).map((c) => `${c.file}:${c.line} ${JSON.stringify(c.text)}`)).toEqual([]);
     });
 
     it("R3-3: signup asks for the server's password rule (12 or more characters, a letter, a number), no more", async () => {

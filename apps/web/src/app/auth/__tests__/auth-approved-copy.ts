@@ -11,6 +11,9 @@
  * the login banners "Email verified! Sign in to continue." and "Password updated. Sign in with your new password.".
  */
 export const APPROVED_COPY: string[] = [
+  // P371: the plan line as the "signup: a plan picked on the pricing page" screen shows it (the source builds it from
+  // the pricing page's names; its other forms are the template below).
+  "Plan picked on the pricing page: Flow, in USD.",
   // P319 R3: the 60-minute throttles' line (signup, resend, reset), and signup's checklist as the server's rule.
   "Too many attempts. Wait up to an hour and try again.",
   // P319 R3: two fallbacks read through copy-named variables (a throw that is not an Error; an empty login refusal).
