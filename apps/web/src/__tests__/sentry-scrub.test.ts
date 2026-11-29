@@ -380,6 +380,8 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
 
   it("SC-14 RED-BEFORE: an encoded email and bare secret pairs outside any URL are filtered", () => {
     expect(scrubUrl(`signed up as user%40example.test today`)).toBe("signed up as [email] today");
+    // A malformed run of escapes is left encoded (it cannot be decoded): the %40 form is still an email.
+    expect(scrubUrl(`signed up as ada%E0%40example.test today`)).not.toContain("example.test");
     for (const pair of ["refresh_token=RT77", "code=CD77", "state=ST77", "PayerID=PY77"]) {
       const out = scrubUrl(`callback said ${pair} and stopped`);
       expect(out, pair).not.toMatch(/(RT|CD|ST|PY)77/);
