@@ -42,6 +42,9 @@ export const NAMED: Array<[string, RegExp]> = [
  */
 export const ALLOWED: Array<[string, RegExp]> = [
   ["the sign-in rate-limit instruction (login-form.tsx)", /Wait up to 15 minutes and try again\./g],
+  // P319 R3: the 60-minute throttles' instruction (signup, resend, reset-password): how long to wait, true by the
+  // server's windows (pinned in R3-1); it claims nothing about the product.
+  ["the hour rate-limit instruction (signup/page.tsx, login-form.tsx, reset-password/page.tsx)", /Wait up to an hour and try again\./g],
   ["the resend cooldown note (login-form.tsx, signup/page.tsx)", /Please wait \d+s before requesting another email\./g],
   ["the resend cooldown button (signup/page.tsx)", /Resend available in \d+s/g],
 ];
@@ -447,12 +450,15 @@ function freshServer() {
  * P319 R3 (review B F2): the copy written in the auth pages' source, whether or not a screen reaches it. Every
  * user-facing string literal: JSX text; the aria-label, placeholder, title, alt and label attributes; the arguments of
  * setError, setResendNote, setBanner, setNotice and new Error; the label, desc, title, text, description and message
- * properties of object literals; and any string a JSX expression or those arguments can evaluate to (both branches of
+ * properties of object literals; variables named for copy (message, msg, text, label, title, error, note); and any
+ * string a JSX expression or those arguments can evaluate to (both branches of
  * a conditional, either side of || and ??). A template literal is read with each expression as 42.
  */
 const COPY_CALLS = new Set(["setError", "setResendNote", "setBanner", "setNotice", "Error"]);
 const COPY_ATTRIBUTES = new Set(["aria-label", "placeholder", "title", "alt", "label"]);
 const COPY_PROPERTIES = new Set(["label", "desc", "title", "text", "description", "message"]);
+/** A variable named for copy (`const message = err instanceof Error ? err.message : "…"`), whose strings are read too. */
+const COPY_VARIABLES = /^(?:message|msg|text|label|title|error|note|notice)$/i;
 export function sourceCopy(): Array<{ file: string; line: number; text: string }> {
   const files = fs.readdirSync(AUTH, { recursive: true, encoding: "utf8" })
     .filter((f) => f.endsWith(".tsx") && !f.includes("__tests__"))
@@ -487,6 +493,7 @@ export function sourceCopy(): Array<{ file: string; line: number; text: string }
       } else if ((ts.isCallExpression(node) || ts.isNewExpression(node)) && COPY_CALLS.has(node.expression.getText(sf).replace(/^.*\./, ""))) {
         for (const arg of node.arguments ?? []) strings(arg);
       } else if (ts.isPropertyAssignment(node) && COPY_PROPERTIES.has(node.name.getText(sf))) strings(node.initializer);
+      else if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && COPY_VARIABLES.test(node.name.text)) strings(node.initializer);
       ts.forEachChild(node, visit);
     };
     visit(sf);
@@ -787,12 +794,12 @@ export function defineCopyCases() {
         expect(NAMED.some(([, p]) => p.test(norm(fine))), `"${fine}" (named)`).toBe(false);
       }
     });
-    it("the allow-list takes out exactly its three templates, and nothing else a class would catch", () => {
-      for (const ok of ["Too many attempts. Wait up to 15 minutes and try again.", "Please wait 42s before requesting another email.", "Resend available in 42s"]) {
+    it("the allow-list takes out exactly its four templates, and nothing else a class would catch", () => {
+      for (const ok of ["Too many attempts. Wait up to 15 minutes and try again.", "Too many attempts. Wait up to an hour and try again.", "Please wait 42s before requesting another email.", "Resend available in 42s"]) {
         expect(claimIn([norm(ok)]), `"${ok}" is caught without the allow-list (or the entry is not needed)`).toBeTruthy();
         expect(claimIn([norm(withoutAllowed(ok))]), `"${ok}" is still caught with the allow-list`).toBeUndefined();
       }
-      for (const claim of ["Wait up to 15 minutes: setup is done in 5 minutes.", "Please wait 42s while we set up your business in 2 minutes.", "Resend available in 42s. Live in 5 minutes.", "Done in a few minutes", "Ready in 42s"]) {
+      for (const claim of ["Wait up to 15 minutes: setup is done in 5 minutes.", "Wait up to an hour: live within an hour.", "Please wait 42s while we set up your business in 2 minutes.", "Resend available in 42s. Live in 5 minutes.", "Done in a few minutes", "Ready in 42s"]) {
         expect(claimIn([norm(withoutAllowed(claim))]), `"${claim}" slipped through the allow-list`).toBeTruthy();
       }
     });

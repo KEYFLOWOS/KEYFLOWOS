@@ -229,7 +229,10 @@ export default function LoginForm() {
     setResendNote(null); setResending(true);
     try {
       const res = await identityResendVerification(email.trim());
-      if (res.error) {
+      if (res.status === 429 || res.rawError?.code === "rate_limited") {
+        // P319 R3: the server's 429 says "a few minutes"; this throttle's windows are 60 minutes (auth-security.service.ts RESEND_IP, RESEND_EMAIL).
+        setResendNote("Too many attempts. Wait up to an hour and try again.");
+      } else if (res.error) {
         setResendNote(res.error);
       } else if (res.data?.cooldownRemainingMs && res.data.cooldownRemainingMs > 0) {
         const seconds = Math.ceil(res.data.cooldownRemainingMs / 1000);

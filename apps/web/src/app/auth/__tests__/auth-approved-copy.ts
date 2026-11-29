@@ -11,6 +11,13 @@
  * the login banners "Email verified! Sign in to continue." and "Password updated. Sign in with your new password.".
  */
 export const APPROVED_COPY: string[] = [
+  // P319 R3: the 60-minute throttles' line (signup, resend, reset), and signup's checklist as the server's rule.
+  "Too many attempts. Wait up to an hour and try again.",
+  // P319 R3: two fallbacks read through copy-named variables (a throw that is not an Error; an empty login refusal).
+  "Authentication failed",
+  "Sign in failed.",
+  "A letter",
+  "A number",
   // P319 R3 (review B F2): lines the source writes that R2 never reached (each now reached by a screen, or a
   // fallback no screen can reach: a throw that is not an Error). Each checked for truth (D-303).
   "Missing PKCE verifier. Please try signing in again.",
@@ -120,11 +127,9 @@ export const APPROVED_COPY: string[] = [
   "KeyFlowOS",
   "KeyFlowOS — Your business, in one place.",
   "Last name",
-  "Lowercase",
   "New here? Create an account.",
   "New password",
   "New to KeyFlowOS?",
-  "Number",
   "Password",
   "Password updated. Redirecting you to sign in...",
   "Phone",
@@ -159,7 +164,6 @@ export const APPROVED_COPY: string[] = [
   "Too many attempts. Wait up to 15 minutes and try again.",
   "Try Again",
   "Update password",
-  "Uppercase",
   "Username",
   "Verification email sent. Check your inbox.",
   "Verify your email to get started",
