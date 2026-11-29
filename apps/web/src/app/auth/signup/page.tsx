@@ -65,15 +65,16 @@ async function signUpWithGoogle() {
 }
 
 
+// P319 (D-330, D-303): what the product does, with no figure, time or user base
 const FEATURES = [
-  { icon: Zap, label: "AI Autopilot", desc: "80-90% operations automated" },
-  { icon: BarChart3, label: "Smart Analytics", desc: "Real-time business intelligence" },
+  { icon: Zap, label: "AI Assistant", desc: "Drafts replies and suggests next steps" },
+  { icon: BarChart3, label: "Smart Analytics", desc: "Revenue, expense and cash-flow reports" },
   { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
 
 const PW_RULES = [
-  { label: "12+ chars", test: (p: string) => p.length >= 12 },
+  { label: "12 or more characters", test: (p: string) => p.length >= 12 },
   { label: "Uppercase", test: (p: string) => /[A-Z]/.test(p) },
   { label: "Lowercase", test: (p: string) => /[a-z]/.test(p) },
   { label: "Number", test: (p: string) => /[0-9]/.test(p) },
@@ -258,7 +259,7 @@ export default function AuthSignup() {
             <span className="bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] bg-clip-text text-transparent">your empire.</span>
           </h2>
           <p className="text-[hsl(30_10%_55%)] text-lg max-w-md mb-10 leading-relaxed">
-            Join Caribbean entrepreneurs automating their businesses with AI. Set up takes less than 2 minutes.
+            Bookings, invoices, payments and customers in one place, with a guided setup.
           </p>
 
           <div className="grid grid-cols-2 gap-4 max-w-lg">
@@ -601,7 +602,7 @@ export default function AuthSignup() {
           </AnimatePresence>
 
           <p className="text-center text-xs mt-6 text-[hsl(30_10%_25%)]">
-            KeyFlowOS — Your business, on autopilot.
+            KeyFlowOS — Your business, in one place.
           </p>
         </motion.div>
       </div>

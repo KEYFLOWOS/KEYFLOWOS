@@ -89,9 +89,10 @@ async function requestPasswordReset(email: string) {
   }
 }
 
+// P319 (D-330, D-303): what the product does, with no figure, time or user base
 const FEATURES = [
-  { icon: Zap, label: "AI Autopilot", desc: "80-90% operations automated" },
-  { icon: BarChart3, label: "Smart Analytics", desc: "Real-time business intelligence" },
+  { icon: Zap, label: "AI Assistant", desc: "Drafts replies and suggests next steps" },
+  { icon: BarChart3, label: "Smart Analytics", desc: "Revenue, expense and cash-flow reports" },
   { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
@@ -260,10 +261,11 @@ export default function LoginForm() {
           <h2 className="text-4xl xl:text-5xl font-bold leading-tight mb-4">
             <span className="text-[hsl(30_20%_98%)]">Your business,</span>
             <br />
-            <span className="bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] bg-clip-text text-transparent">on autopilot.</span>
+            <span className="bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] bg-clip-text text-transparent">in one place.</span>
           </h2>
           <p className="text-[hsl(30_10%_55%)] text-lg max-w-md mb-10 leading-relaxed">
-            The AI-powered operating system built for Caribbean entrepreneurs. Automate, grow, and scale with confidence.
+            {/* P319 R1 (D-337, D-303): what the product is, with no autopilot claim */}
+            The AI-powered operating system built for Caribbean businesses.
           </p>
 
           <div className="grid grid-cols-2 gap-4 max-w-lg">
@@ -480,7 +482,7 @@ export default function LoginForm() {
           </div>
 
           <p className="text-center text-xs mt-6 text-[hsl(30_10%_25%)]">
-            KeyFlowOS — Your business, on autopilot.
+            KeyFlowOS — Your business, in one place.
           </p>
         </div>
       </div>
