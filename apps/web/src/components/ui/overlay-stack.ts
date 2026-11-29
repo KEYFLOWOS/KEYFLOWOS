@@ -31,6 +31,31 @@ export function isTopmostLayer(el: HTMLElement | null): boolean {
 }
 
 /**
+ * P307: Whether `el` is the topmost modal layer (for Tab focus trapping).
+ * Yields to any sibling layer opened after `el` and to any nested modal dialog
+ * (`role="dialog"`, `role="alertdialog"`, or `aria-modal="true"`), while NOT
+ * yielding to a non-modal nested dropdown (such as ContactSelect's listbox).
+ */
+export function isTopmostModalLayer(el: HTMLElement | null): boolean {
+  const mine = el ? layers.get(el)?.opened : undefined;
+  if (!el || mine === undefined) return false;
+  for (const [other, { opened }] of layers) {
+    if (other === el || other.contains(el)) continue;
+    if (el.contains(other)) {
+      const isModal =
+        other.getAttribute("aria-modal") === "true" ||
+        other.getAttribute("role") === "dialog" ||
+        other.getAttribute("role") === "alertdialog" ||
+        other.querySelector('[role="dialog"], [role="alertdialog"], [aria-modal="true"]') !== null;
+      if (isModal) return false;
+      continue;
+    }
+    if (opened > mine) return false;
+  }
+  return true;
+}
+
+/**
  * R8 (A2, F1): an Escape that ends an IME composition (isComposing; keyCode 229 where a browser reports the composition
  * only so) belongs to the composition: no layer, and not the app's Escape shortcut, takes it.
  */
