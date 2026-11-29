@@ -899,7 +899,11 @@ describe("P237 R4 F12: a reorder waits for the storefront write in flight", () =
     client.updateStorefrontConfig.mockImplementationOnce(() => write.promise);
     render(<Operations />);
     const toggle = await statusToggle();
+    // The reorder is taken only once every read of this business has landed (canSaveStorefront); the toggle can show
+    // before that, so wait for it as R3's hook cases do, then check the reorder's write really went out.
+    await waitFor(() => expect(latest().canSaveStorefront).toBe(true));
     act(() => { latest().handleReorderProducts(["p2", "p1"]); });
+    expect(client.updateStorefrontConfig, "the reorder was refused, so this case proves nothing").toHaveBeenCalledTimes(1);
     expect(toggle, "a status press could race the reorder's write").toBeDisabled();
     await act(async () => { write.release(ok({})); });
     await waitFor(() => expect(toggle).toBeEnabled());
