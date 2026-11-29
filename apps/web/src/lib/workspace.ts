@@ -394,12 +394,13 @@ function noteRemovedBusiness(stored: string, signedIn: CachedUser | null) {
   raiseRemovedBusinessNotice({ id: stored, name: cached?.id === stored && cached.name ? cached.name : null }, signedIn.id);
 }
 
-export function clearStoredBusinessId() {
+export function clearStoredBusinessId(options: { keepAdminSession?: boolean } = {}) {
   if (typeof window === "undefined") return;
   dismissRemovedBusinessNotice({ silent: true });
   purgeOnboardingTranscripts();
-  // RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind.
-  clearAdminSession();
+  // RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind. P241 R5: except an admin session that is someone
+  // else's (one that signed in at /admin/login while a member's sign-out was under way): the caller says so.
+  if (!options.keepAdminSession) clearAdminSession();
   window.localStorage.removeItem(BUSINESS_ID_KEY);
   window.localStorage.removeItem(TOKEN_KEY);
   window.localStorage.removeItem(REFRESH_TOKEN_KEY);

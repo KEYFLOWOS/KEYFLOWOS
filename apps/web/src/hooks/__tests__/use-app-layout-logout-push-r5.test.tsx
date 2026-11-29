@@ -20,6 +20,10 @@
  *                       still cleared (its business, its user cache)
  *   SO5-06  pin         (survivor M8) the same: the logout is still sent, with the bearer sign-out began with
  *   SO5-07  control     B (another member) signs in while the subscription is read: no unsubscribe is sent
+^ *   SO5-08  pin         an admin token there from the start and B signing in during the wait: the bearer sign-out
+ *                       began with (used once the session is B's) is A's member token, not the admin token
+ *   SO5-09  pin         a release that began with no member token (an admin session only): a member who signs in
+ *                       meanwhile is another session, so no unsubscribe is sent
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, cleanup, act } from "@testing-library/react";
@@ -244,6 +248,30 @@ describe("P241 R5: a member's sign-out is the member's only (review of efcd044f)
 
   it("SO5-07 control: B signs in while the subscription is read: no unsubscribe is sent, and B's subscription stays", async () => {
     const sub = slowDevice(500);
+    memberBSignsInAt(200);
+    const sent = server({ unsubscribe: [{ afterMs: 0, status: 200, body: { count: 1 } }] });
+    await signOutAndRun(10_000);
+
+    expect(unsubscribes(sent)).toEqual([]);
+    expect(sub.unsubscribe).not.toHaveBeenCalled();
+  });
+
+  it("SO5-08 pin (fails at efcd044f too): an admin token there from the start, and B signs in during the wait: A's logout still carries A's member token", async () => {
+    device();
+    window.localStorage.setItem("kf_admin_token", "admin-token-X");
+    const sent = server({ unsubscribe: [{ afterMs: 2_000, status: 200, body: { count: 0 } }] });
+    memberBSignsInAt(1_000);
+    await signOutAndRun(10_000);
+
+    // The bearer sign-out began with is the member's (kf_token), not getAuthHeaders(), which prefers the admin token.
+    expect(logouts(sent)).toEqual([`Bearer ${A1}`]);
+    expect(window.localStorage.getItem("kf_token"), "B stays").toBe(B1);
+  });
+
+  it("SO5-09 pin (fails at efcd044f too): a release that began with no member token: a member who signs in meanwhile is another session", async () => {
+    const sub = slowDevice(500);
+    window.localStorage.removeItem("kf_token");
+    window.localStorage.setItem("kf_admin_token", "admin-token-X");
     memberBSignsInAt(200);
     const sent = server({ unsubscribe: [{ afterMs: 0, status: 200, body: { count: 1 } }] });
     await signOutAndRun(10_000);

@@ -29,6 +29,8 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiGet, apiPost, apiPostOnce, getAuthHeaders } from '@/lib/api';
+import { ADMIN_SESSION_KEYS, getStoredToken } from '@/lib/workspace';
+import { tokenSubject } from '@/lib/token-subject';
 
 export type PushStatus =
   /** Reading this device's state. */
@@ -113,9 +115,20 @@ export function releaseDevicePushOnSignOut(
   if (!authorization) return null;
   const aborter = new AbortController();
   let timedOut = false;
-  // R2: the session is the Authorization the requests carry (an admin token, else the member's), so a change of either
-  // is another session.
-  const stillThisSession = () => !timedOut && getAuthHeaders().Authorization === authorization;
+  // R2: a change of either session the requests can carry (an admin token, else the member's) is another session.
+  // R5 (review MINOR 2): the member's by the member (the access token's sub), not the token string, so a refresh of
+  // their own token during the release is still them; a token that names no member is theirs only if it is the very
+  // token the release began with. The admin token is compared as it is (any change is someone else's sign-in).
+  const adminAtStart = window.localStorage.getItem(ADMIN_SESSION_KEYS[0]);
+  const memberAtStart = getStoredToken();
+  const subAtStart = tokenSubject(memberAtStart);
+  const sameMember = () => {
+    const now = getStoredToken();
+    if (now === null || memberAtStart === null) return now === memberAtStart;
+    return subAtStart !== null ? tokenSubject(now) === subAtStart : now === memberAtStart;
+  };
+  const stillThisSession = () =>
+    !timedOut && window.localStorage.getItem(ADMIN_SESSION_KEYS[0]) === adminAtStart && sameMember();
   const release = async () => {
     const sub = await currentSubscription();
     if (!sub || !stillThisSession()) return;

@@ -17,6 +17,7 @@ import {
   getCachedBusiness,
   canOpenOwnerConsole,
   BUSINESS_CHANGED_EVENT,
+  ADMIN_SESSION_KEYS,
 } from "@/lib/workspace";
 import { apiGet, apiPatch, apiPostOnce, getAuthHeaders } from "@/lib/api";
 import { tokenSubject } from "@/lib/token-subject";
@@ -110,6 +111,11 @@ export interface AppLayoutState {
 
 /** P241 R3: how long sign-out waits on the server's logout before it clears the session anyway. */
 export const SIGN_OUT_LOGOUT_TIMEOUT_MS = 5_000;
+
+/** The stored admin token (kf_admin_token, written by /admin/login on its own), or null. */
+function storedAdminToken(): string | null {
+  return typeof window === "undefined" ? null : window.localStorage.getItem(ADMIN_SESSION_KEYS[0]);
+}
 
 export function useAppLayout(): AppLayoutState {
   const pathname = usePathname();
@@ -431,9 +437,15 @@ export function useAppLayout(): AppLayoutState {
       // P241 R3/R4 (security, shared device): the session signing out is the one stored now: its bearer and its member
       // (the access token's sub). Sign-out waits on the push release, then on the logout, and the stored session can
       // change meanwhile: this member's own token refreshed (the same member), or another member signed in (another tab).
-      const signingOutBearer = getAuthHeaders().Authorization;
+      // R5 (review MINOR 1, ruling): a member's sign-out is sent with the member token (kf_token) only, never with an
+      // admin token (getAuthHeaders() prefers kf_admin_token, which /admin/login writes on its own): an admin's bearer
+      // revokes the admin, on every device, and not this member. With no member token, as before (getAuthHeaders()).
       const startedWith = getStoredToken();
+      const signingOutBearer = startedWith ? `Bearer ${startedWith}` : getAuthHeaders().Authorization;
       const member = tokenSubject(startedWith);
+      // R5: the admin session there when sign-out began. One that is there at the end and was not then is someone
+      // else's (an admin who signed in meanwhile): the device clear leaves it.
+      const adminAtStart = storedAdminToken();
       /** Whether the stored session is still the signing-out member's (or none is stored any more). */
       const stillThisMember = () => {
         const now = getStoredToken();
@@ -452,7 +464,8 @@ export function useAppLayout(): AppLayoutState {
         // session is still theirs (their own token may have been refreshed), else with the bearer sign-out began with.
         // Once (apiPostOnce: no refresh, no retry, no kf:unauthorized; a 401 is a plain failure) and bounded, so an
         // unreachable API never traps the member.
-        const bearer = stillThisMember() ? (getAuthHeaders().Authorization ?? signingOutBearer) : signingOutBearer;
+        const current = getStoredToken();
+        const bearer = stillThisMember() && current ? `Bearer ${current}` : signingOutBearer;
         const aborter = new AbortController();
         const timer = setTimeout(() => aborter.abort(), SIGN_OUT_LOGOUT_TIMEOUT_MS);
         try {
@@ -464,7 +477,10 @@ export function useAppLayout(): AppLayoutState {
       // R4 (F2): checked again once the logout has answered: a member who signed in meanwhile is not this sign-out's
       // to clear. Otherwise the device is cleared, whatever the server said (a device with no session too: its
       // contacts cache and the rest go).
-      if (stillThisMember()) clearStoredBusinessId();
+      if (stillThisMember()) {
+        const adminNow = storedAdminToken();
+        clearStoredBusinessId({ keepAdminSession: adminNow !== null && adminNow !== adminAtStart });
+      }
       router.push("/auth/login");
     } finally {
       signingOutRef.current = false;
