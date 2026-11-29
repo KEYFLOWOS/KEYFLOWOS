@@ -6,6 +6,8 @@
  *   TS-02  not three parts (two, four, none, null) gives null
  *   TS-03  an empty sub, a non-string sub, or no sub gives null
  *   TS-04  a payload that is not base64 JSON gives null, and never throws
+ *   TS-05  R3 (review A NIT 2): a payload whose base64url has both "-" and "_" (atob refuses either, so the swap to
+ *          "+" and "/" is what reads it); TS-01's payloads had neither
  */
 import { describe, it, expect } from "vitest";
 import { tokenSubject } from "../token-subject";
@@ -34,5 +36,15 @@ describe("tokenSubject: the sub claim of a JWT, read locally (FU-REFRESH-AFTER-S
   it("TS-04: a payload that is not base64 JSON gives null and does not throw", () => {
     expect(tokenSubject("h.%%%.s")).toBeNull();
     expect(tokenSubject(`h.${Buffer.from("not json").toString("base64url")}.s`)).toBeNull();
+  });
+});
+
+describe("tokenSubject R3 (review A NIT 2)", () => {
+  it("TS-05: a payload whose base64url has both '-' and '_' is read", () => {
+    const payload = { sub: "user_1", x: "aa?ab>ab?ab>" };
+    const encoded = part(payload);
+    expect(encoded, "the payload's base64url has a '-'").toContain("-");
+    expect(encoded, "the payload's base64url has a '_'").toContain("_");
+    expect(tokenSubject(`h.${encoded}.s`)).toBe("user_1");
   });
 });
