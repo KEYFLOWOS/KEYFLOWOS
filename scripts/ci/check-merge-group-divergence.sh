@@ -134,8 +134,8 @@ check_merge_tree_diff() {
   local files ins del lines shortstat
   files="$(git diff --name-only "$prev_sha" "$merge_sha" | wc -l | tr -d ' ')"
   shortstat="$(git diff --shortstat "$prev_sha" "$merge_sha" 2>/dev/null || echo "")"
-  ins="$(echo "$shortstat" | grep -oE '[0-9]+ insertions' | head -1 | grep -oE '[0-9]+' || true)"
-  del="$(echo "$shortstat" | grep -oE '[0-9]+ deletions' | head -1 | grep -oE '[0-9]+' || true)"
+  ins="$(echo "$shortstat" | grep -oE '[0-9]+ insertions?' | head -1 | grep -oE '[0-9]+' || true)"
+  del="$(echo "$shortstat" | grep -oE '[0-9]+ deletions?' | head -1 | grep -oE '[0-9]+' || true)"
   ins="${ins:-0}"
   del="${del:-0}"
   lines="$((ins + del))"
