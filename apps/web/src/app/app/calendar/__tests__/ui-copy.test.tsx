@@ -94,6 +94,7 @@ import { OriginAwareBreadcrumbs } from "@/components/ui/origin-aware-breadcrumbs
 import CatalogCapacityTab from "../../bookings/components/catalog-capacity-tab";
 import SettingsIndexPage from "../../settings/page";
 import { hubNav } from "@/lib/nav-config";
+import { SEMANTIC_TAB_MAP } from "@/lib/semantic-routes";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -201,6 +202,9 @@ describe("SWP-UI-COPY: Calendar's New event sheet", () => {
   });
 
   it("UC-03 RED-BEFORE: a day picked on the calendar starts at 09:00 that day in the business zone; the end is read in it too", async () => {
+    // R3 (review B MINOR 1): a fixed clock, on a date the device (UTC), Tokyo, Port of Spain and New York share.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-28T12:00:00.000Z"));
     useBusinessZone(BUSINESS_ZONE);
     renderSheet(new Date(2026, 11, 3));
     const [start, end] = timeInputs();
@@ -216,6 +220,9 @@ describe("SWP-UI-COPY: Calendar's New event sheet", () => {
   });
 
   it("UC-03c RED-BEFORE: the sheet stays mounted (master-calendar.tsx); opening it on a picked day starts at 09:00 that day", async () => {
+    // R3 (review B MINOR 1): a fixed clock, on a date the device (UTC), Tokyo, Port of Spain and New York share.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-28T12:00:00.000Z"));
     useBusinessZone(BUSINESS_ZONE);
     const props = { businessId: BUSINESS, onClose: () => {}, onCreated: () => {} };
     const view = render(<CreateEventDialog {...props} open={false} defaultDate={null} />);
@@ -224,6 +231,9 @@ describe("SWP-UI-COPY: Calendar's New event sheet", () => {
   });
 
   it("UC-03d RED-BEFORE: a time just after a daylight-saving change is read with the zone's offset at that time", async () => {
+    // R3 (review B MINOR 1): a fixed clock, on a date the device (UTC), Tokyo, Port of Spain and New York share.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-28T12:00:00.000Z"));
     // New York leaves daylight saving at 06:00 UTC on 1 November 2026; 03:00 that day is EST (UTC-5), not EDT (UTC-4).
     useBusinessZone("America/New_York");
     renderSheet(new Date(2026, 10, 1));
@@ -238,6 +248,9 @@ describe("SWP-UI-COPY: Calendar's New event sheet", () => {
   });
 
   it("UC-03b RED-BEFORE: with no business zone cached, the sheet uses Trinidad's (Business.timezone's default)", async () => {
+    // R3 (review B MINOR 1): a fixed clock, on a date the device (UTC), Tokyo, Port of Spain and New York share.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-28T12:00:00.000Z"));
     setStoredBusinessId(BUSINESS);
     setCachedBusiness({ id: BUSINESS, name: "UI Copy Ltd" });
     renderSheet(new Date(2026, 11, 3));
@@ -282,6 +295,8 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     expect(text).toMatch(/(?<!\d)1 team member(?![a-z])/i);
     expect(text, "internal tier names").not.toMatch(/\bL4\b|Manager-tier|tier-4|tier 4/i);
     expect(screen.getByRole("heading", { level: 1 }).textContent ?? "").toMatch(/KEY/);
+    // R3 (review B N7, R22): the exact heading.
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("KEY AI settings");
   });
 
   it("UC-04b RED-BEFORE (R1 review A, D-303): an app login and a booking staff member are counted apart, never as '2 team members'", async () => {
@@ -430,6 +445,27 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     expect(screen.queryByRole("option", { name: "User" })).toBeNull();
   });
 
+  it("UC-04h RED-BEFORE (R2 review B N6): when the capacity read fails, no team-member count is shown beside its error", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([]);
+    client.fetchTeamCapacity.mockResolvedValue({ data: null, error: "Could not load capacity", status: 500 });
+    teamRead.answer = { data: [{ id: "m1", invitePending: false }], error: null, status: 200 };
+    render(<AiSettingsPage />);
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Could not load capacity"));
+    // At 7ce32462: "0 team members" beside the error.
+    expect(document.body.textContent ?? "").not.toMatch(/\d+ team members?(?![a-z])/i);
+  });
+
+  it("UC-04i RED-BEFORE (R2 review B N7): a failed load says KEY AI, the page's name", async () => {
+    setStoredBusinessId(BUSINESS);
+    client.fetchAiSettings.mockRejectedValue(new Error("network"));
+    client.fetchSkills.mockResolvedValue({ data: [], error: null, status: 200 });
+    client.fetchAuthorityGrants.mockResolvedValue({ data: [], error: null, status: 200 });
+    client.fetchTeamCapacity.mockResolvedValue({ data: [], error: null, status: 200 });
+    render(<AiSettingsPage />);
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Failed to load KEY AI settings"));
+  });
+
   it("UC-07 RED-BEFORE: with no grants, the tab does not speak of 'tier-4 authority'", async () => {
     setStoredBusinessId(BUSINESS);
     serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
@@ -482,6 +518,11 @@ describe("SWP-UI-COPY R2 (review B): one name for Settings > KEY, and named tabs
     const unnamed = screen.getAllByRole("tab").filter((t) => !t.getAttribute("aria-label")).map((t) => t.getAttribute("href"));
     // At e4082243: every tab is named only by its sm:inline text.
     expect(unnamed, "tabs with no aria-label").toEqual([]);
+    // R3 (review B N7, R23): each tab's name is its visible label, word for word.
+    for (const tab of screen.getAllByRole("tab")) {
+      const visible = tab.querySelector("span.hidden")?.textContent ?? "";
+      expect(tab.getAttribute("aria-label"), `${tab.getAttribute("href")}: aria-label vs its label`).toBe(visible);
+    }
     const ai = screen.getAllByRole("tab").find((t) => t.getAttribute("href") === "/app/settings/ai")!;
     expect(ai.getAttribute("aria-label")).toBe("KEY AI");
   });
@@ -491,6 +532,8 @@ describe("SWP-UI-COPY R2 (review B): one name for Settings > KEY, and named tabs
     const sidebar = settingsHub.items?.find((i) => i.href === "/app/settings/ai");
     // At e4082243: "AI" in the sidebar.
     expect(sidebar?.label).toBe("KEY AI");
+    // R3 (review B N7): the Settings tab map's name for the ai segment.
+    expect(SEMANTIC_TAB_MAP["/app/settings"]?.ai).toBe("KEY AI");
     render(<SettingsIndexPage />);
     const link = await screen.findByRole("link", { name: /KEY AI/ });
     expect(link.getAttribute("href")).toBe("/app/settings/ai");

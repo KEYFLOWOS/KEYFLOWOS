@@ -95,7 +95,9 @@ describe("SWP-UI-COPY R2: the New event sheet in another device zone", () => {
     deviceZone("Asia/Tokyo");
     businessZone("America/Port_of_Spain");
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date("2026-11-28T03:00:00.000Z"));
+    // R3: 14:00 UTC is 28 November in Tokyo (23:00) and in Port of Spain (10:00), so the picked day maps to the same
+    // date (option a); at 03:00 UTC Port of Spain was still on the 27th.
+    vi.setSystemTime(new Date("2026-11-28T14:00:00.000Z"));
     // Local midnight in Tokyo is 15:00 UTC the day before: UTC getters read 2 December.
     render(<CreateEventDialog {...props} open defaultDate={new Date(2026, 11, 3)} />);
     expect(startInput().value).toBe("2026-12-03T09:00");
@@ -121,6 +123,9 @@ describe("SWP-UI-COPY R2: a wall time in a daylight-saving gap", () => {
   });
 
   it("DZ-04c RED-BEFORE: through the sheet, New York 02:30 on the spring-forward day is sent as 03:30 EDT", async () => {
+    // R3 (review B MINOR 1): a fixed clock, so the picked day is never today or past whatever the date.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-28T12:00:00.000Z"));
     businessZone("America/New_York");
     render(<CreateEventDialog {...props} open defaultDate={new Date(2026, 2, 8)} />);
     fireEvent.change(screen.getByPlaceholderText(/what is this event/i), { target: { value: "Early open" } });
@@ -133,6 +138,9 @@ describe("SWP-UI-COPY R2: a wall time in a daylight-saving gap", () => {
 
 describe("SWP-UI-COPY R2: reopening and clearing", () => {
   it("DZ-05 RED-BEFORE: reopening the sheet clears the end it was left with", async () => {
+    // R3 (review B MINOR 1): a fixed clock, so the picked day is never today or past whatever the date.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-28T12:00:00.000Z"));
     businessZone("America/Port_of_Spain");
     const view = render(<CreateEventDialog {...props} open defaultDate={new Date(2026, 11, 3)} />);
     fireEvent.change(endInput(), { target: { value: "2026-12-03T10:00" } });
@@ -144,6 +152,9 @@ describe("SWP-UI-COPY R2: reopening and clearing", () => {
   });
 
   it("DZ-06 (review B N5): a cleared start is refused in plain words and nothing is sent", async () => {
+    // R3 (review B MINOR 1): a fixed clock, so the picked day is never today or past whatever the date.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-28T12:00:00.000Z"));
     businessZone("America/Port_of_Spain");
     render(<CreateEventDialog {...props} open defaultDate={new Date(2026, 11, 3)} />);
     fireEvent.change(screen.getByPlaceholderText(/what is this event/i), { target: { value: "Stock count" } });

@@ -82,7 +82,7 @@ function rangeFor(view: CalendarViewMode, cursor: Date): { from: Date; to: Date 
   return { from, to: endOfDay(new Date(from.getTime() + 13 * 86400000)) };
 }
 
-function navigate(view: CalendarViewMode, cursor: Date, dir: 1 | -1): Date {
+export function navigate(view: CalendarViewMode, cursor: Date, dir: 1 | -1): Date {
   const next = new Date(cursor);
   if (view === "day") next.setDate(next.getDate() + dir);
   else if (view === "week" || view === "availability") next.setDate(next.getDate() + 7 * dir);
