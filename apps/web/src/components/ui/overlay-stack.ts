@@ -102,10 +102,14 @@ export function hasOpenLayers(): boolean {
  * layers and ContactSelect's search field do) is left alone; otherwise the topmost layer has it, and it is marked
  * handled (preventDefault) whether or not that layer closes now (a save in flight, closeDisabled).
  */
+const handledEvents = new WeakSet<Event>();
+
 function onKeyDown(e: KeyboardEvent) {
+  if (handledEvents.has(e)) return;
   if (e.key !== "Escape" || isComposingKey(e) || e.defaultPrevented) return;
   for (const [el, layer] of layers) {
     if (!isTopmostLayer(el)) continue;
+    handledEvents.add(e);
     e.preventDefault();
     layer.close();
     return;
@@ -131,12 +135,18 @@ export function useOverlayLayer(open: boolean, ref: { current: HTMLElement | nul
     if (!open || !el) return;
     registered.current = el;
     layers.set(el, { opened: ++openedCount, close: () => closeRef.current?.() });
-    if (layers.size === 1) document.addEventListener("keydown", onKeyDown);
+    if (layers.size === 1) {
+      document.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keydown", onKeyDown);
+    }
     return () => {
       const current = registered.current;
       registered.current = null;
       if (current) layers.delete(current);
-      if (layers.size === 0) document.removeEventListener("keydown", onKeyDown);
+      if (layers.size === 0) {
+        document.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keydown", onKeyDown);
+      }
     };
   }, [open, ref]);
   useIsomorphicLayoutEffect(() => {
