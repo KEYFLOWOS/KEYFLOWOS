@@ -4,6 +4,7 @@ export {
   setTenantContextProvider,
   skipTenantIsolation,
   tokenEncryptionKeySource,
+  isProductionTokenEncryptionEnv,
   decryptNestedRecord,
   ENCRYPTED_FIELDS,
   classifyStoredToken,
