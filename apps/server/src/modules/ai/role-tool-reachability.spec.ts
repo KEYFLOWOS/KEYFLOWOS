@@ -86,7 +86,7 @@ describe('the general role can actually act', () => {
 
   for (const tool of CORE_WRITES) {
     it(`allows ${tool}`, () => {
-      if (!TOOLS.includes(tool)) return; // tool renamed — covered by the orphan test
+      expect(TOOLS, `CORE_WRITES tool ${tool} must exist in registry`).toContain(tool);
       expect(engine.isToolAllowed('general', tool)).toBe(true);
     });
   }
@@ -151,7 +151,7 @@ describe('every role has a coherent baseline', () => {
 
   for (const tool of BASELINE) {
     it(`every role can ${tool}`, () => {
-      if (!TOOLS.includes(tool)) return;
+      expect(TOOLS, `BASELINE tool ${tool} must exist in registry`).toContain(tool);
       const missing = ROLES.filter((r) => !engine.isToolAllowed(r, tool));
       expect(missing, `${tool} missing for: ${missing.join(', ')}`).toEqual([]);
     });

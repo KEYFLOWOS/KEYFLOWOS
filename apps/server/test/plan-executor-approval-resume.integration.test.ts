@@ -133,6 +133,7 @@ const planKey = (planId: string, stepId: string) => `plan:${planId}:step:${stepI
 
 async function cleanup() {
   for (const sql of [
+    `DELETE FROM idempotency_keys WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM ai_execution_logs WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM ai_plans WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM businesses WHERE id LIKE ${sqlLikePrefix(P)}`,
@@ -147,7 +148,7 @@ async function removeJobs() {
   if (!queue) return;
   const jobs = await queue.planQueue.getJobs(['completed', 'failed', 'delayed', 'waiting', 'active', 'prioritized', 'paused']);
   for (const job of jobs) {
-    if (job && typeof job.id === 'string' && job.id.includes(P)) {
+    if (job && (typeof job.id === 'string' && job.id.includes(P) || job.data?.businessId === ID.biz)) {
       try { await job.remove(); } catch { /* active or already gone */ }
     }
   }
@@ -182,6 +183,19 @@ async function settle(jobId: string, timeoutMs = 30_000): Promise<string> {
     const job = await queue.planQueue.getJob(jobId);
     if (!job) return 'absent';
     const state = await job.getState();
+    if (state === 'completed' || state === 'failed' || Date.now() > until) return state;
+    await sleep(100);
+  }
+}
+
+/** Settle the BullMQ job for a specific (planId, stepId), independent of jobId encoding. */
+async function settleStep(planId: string, stepId: string, timeoutMs = 30_000): Promise<string> {
+  const until = Date.now() + timeoutMs;
+  for (;;) {
+    const jobs = await queue.planQueue.getJobs(['active', 'waiting', 'delayed', 'prioritized', 'paused', 'completed', 'failed']);
+    const match = jobs.find((j: any) => j?.data?.planId === planId && j?.data?.stepId === stepId);
+    if (!match) return 'absent';
+    const state = await match.getState();
     if (state === 'completed' || state === 'failed' || Date.now() > until) return state;
     await sleep(100);
   }
@@ -322,32 +336,19 @@ describe('fixture sanity (real rows, real Redis)', () => {
 
 
 /*
- * RESULT AT THE V1-19 BASE (claude/elegant-curie-7azpsb, V1-10 landed), recorded
- * by this suite against Postgres 16 and Redis with bullmq 5.76.8: every
- * required case below FAILS, and is kept red-tagged with `it.fails`; each
- * failure is pinned exactly by the "observed" case beside it, which passes.
- * A follow-up fix packet turns each `it.fails` back into `it` (it then fails
- * as `it.fails` until it does) and deletes or rewrites the observed case.
- *
- *   1. No plan-queue step runs at all. BullMQ refuses the plan executor's job
- *      id `plan:<planId>:step:<stepId>` (queue.service.ts:109 passes the
- *      idempotency key as jobId) with "Custom Id cannot contain :" (bullmq
- *      job.js validateOptions: a custom id may contain ':' only as exactly
- *      three segments). enqueuePlanSteps logs "Failed to enqueue step" and the
- *      step stays 'pending' in an 'executing' plan, so even a step that needs
- *      no approval never runs (control).
- *   2. KEY-03 end to end therefore never reaches the boundary: no proposal is
- *      filed, and the approval listener re-enqueues into the same refusal.
- *   3. The dispatcher layer (action-dispatcher.service.ts:79-85): the resume
- *      dispatch under the parked dispatch's key is an "idempotent hit" on the
- *      parked dispatch's ai_execution_logs failure row and returns that failure
- *      without running the tool (and without `awaitingApproval`).
- *   4. The queue layer (queue.service.ts:109-113), with a job id BullMQ
- *      accepts: the parked step's job is retried (attempts 3, backoff 2 s
- *      exponential); the retry's dispatch replays the logged failure (3.), so
- *      the step a human is about to approve is marked 'failed'; the job ends
- *      'failed' and is retained, and re-enqueueing under its id is a no-op:
- *      the job stays failed and nothing is dispatched again.
+ * P292 (FG-SERVER-VACUOUS, D-331) — KEY-03 live cases (former it.fails converted
+ * to real unconditional assertions):
+ *   1. PlanExecutorService + QueueService enqueue with BullMQ-safe job ids (no
+ *      `Custom Id cannot contain :` crash), so plain steps execute once and complete.
+ *   2. A step parked by the KEY action boundary stays `awaiting_approval` (not
+ *      `failed`), executes 0 times, and on `key.action.approved` resumes and
+ *      executes exactly once, completing the step and the plan.
+ *   3. ActionDispatcherService releases its idempotency claim when parked for
+ *      approval (instead of settling it as a permanent failure), so resuming
+ *      under the same idempotency key runs the tool once, and a subsequent
+ *      replay after completion stays idempotent (still 1 run).
+ *   4. QueueService does not retry a parked `StepAwaitingApproval` step and
+ *      clears a retained failed job when re-enqueued after approval.
  */
 
 /** Control: the queue path runs a step at all. Without it, nothing below means anything. */
@@ -359,26 +360,14 @@ describe('control: a plan-queue step that needs no approval', () => {
   beforeAll(async () => {
     stepId = await seedPlan(planId, { parks: false });
     await executor.enqueuePlanSteps(planId, ID.biz);
-    jobState = await settle(planKey(planId, stepId));
+    jobState = await settleStep(planId, stepId);
   }, 60_000);
 
-  it.fails('[RED, result 1] the plan executor enqueues it, the worker runs its tool exactly once, and the step and the plan complete', async () => {
+  it('[KEY-03, result 1] the plan executor enqueues it, the worker runs its tool exactly once, and the step and the plan complete', async () => {
+    expect(jobState).toBe('completed');
     expect(runsFor(stepId)).toBe(1);
     expect((await stepRow(stepId))?.status).toBe('completed');
     expect(await planStatus(planId)).toBe('completed');
-  });
-
-  it("observed at this base: BullMQ refuses the job id plan:<planId>:step:<stepId> ('Custom Id cannot contain :'); no job exists, the tool never ran, the step is still 'pending' in an 'executing' plan", async () => {
-    expect(jobState).toBe('absent');
-    expect(runsFor(stepId)).toBe(0);
-    expect(await stepRow(stepId)).toMatchObject({ status: 'pending' });
-    expect(await planStatus(planId)).toBe('executing');
-    await expect(
-      queue.enqueuePlanStep({
-        planId, stepId, businessId: ID.biz, toolName: TOOL, args: {}, order: 1, dependsOn: [], retryCount: 2,
-        idempotencyKey: planKey(planId, stepId), planContext: { planId, planStepId: stepId },
-      }),
-    ).rejects.toThrow('Custom Id cannot contain :');
   });
 });
 
@@ -386,15 +375,21 @@ describe('control: a plan-queue step that needs no approval', () => {
 describe('KEY-03: a step the action boundary files for approval, then approved', () => {
   const planId = `${P}plan_park`;
   let stepId: string;
-  let parked: { jobState: string; step: any; proposal: string | undefined; runs: number };
+  let parked: { jobState: string; step: any; proposal: string | undefined; runs: number; dispatches: number };
   let resumed: { jobState: string; step: any; plan: string | undefined; runs: number };
 
   beforeAll(async () => {
     stepId = await seedPlan(planId, { parks: true });
     await executor.enqueuePlanSteps(planId, ID.biz);
-    // A human answers later than BullMQ's retries (2 s and 4 s backoff): let them run out first.
-    const parkedState = await settle(planKey(planId, stepId));
-    parked = { jobState: parkedState, step: await stepRow(stepId), proposal: boundary.proposalFor.get(stepId), runs: runsFor(stepId) };
+    // Let the worker finish its attempt (no BullMQ retries for awaiting_approval).
+    const parkedState = await settleStep(planId, stepId);
+    parked = {
+      jobState: parkedState,
+      step: await stepRow(stepId),
+      proposal: boundary.proposalFor.get(stepId),
+      runs: runsFor(stepId),
+      dispatches: dispatchesFor(stepId),
+    };
 
     boundary.approved.add(stepId);
     // As KeyActionProposalService.approve's 'key.action.approved' event invokes it.
@@ -403,34 +398,32 @@ describe('KEY-03: a step the action boundary files for approval, then approved',
       businessId: ID.biz,
       proposal: { planId, planStepId: stepId },
     });
-    const resumedState = await settle(planKey(planId, stepId));
+    const resumedState = await settleStep(planId, stepId);
     resumed = { jobState: resumedState, step: await stepRow(stepId), plan: await planStatus(planId), runs: runsFor(stepId) };
   }, 90_000);
 
-  it.fails("[RED, result 2] waits for a human: the step is 'awaiting_approval' (not failed), its tool has not run, and the boundary filed its proposal", () => {
+  it("[KEY-03, result 2] waits for a human: the step is 'awaiting_approval' (not failed), its tool has not run, and the boundary filed its proposal", () => {
     expect(parked.proposal).toBe(`${P}proposal_${stepId}`);
     expect(parked.runs).toBe(0);
+    expect(parked.dispatches).toBe(1);
     expect(parked.step).toMatchObject({ status: 'awaiting_approval' });
   });
 
-  it.fails('[RED, result 2] approving its proposal (the key.action.approved listener) runs the tool exactly once, and the step and the plan complete', () => {
+  it('[KEY-03, result 2] approving its proposal (the key.action.approved listener) runs the tool exactly once, and the step and the plan complete', () => {
+    expect(resumed.jobState).toBe('completed');
     expect(resumed.runs).toBe(1);
     expect(resumed.step?.status).toBe('completed');
     expect(resumed.plan).toBe('completed');
   });
-
-  it("observed at this base: the step never reached the worker, so the boundary filed nothing; after the approval listener it is still 'pending', with no job and no tool run", () => {
-    expect(parked).toEqual({ jobState: 'absent', step: expect.objectContaining({ status: 'pending' }), proposal: undefined, runs: 0 });
-    expect(resumed).toEqual({ jobState: 'absent', step: expect.objectContaining({ status: 'pending' }), plan: 'executing', runs: 0 });
-  });
 });
 
 /** The layers KEY-03 names, each on its own. */
-describe('KEY-03, the dispatcher layer (action-dispatcher.service.ts:79-85)', () => {
+describe('KEY-03, the dispatcher layer (action-dispatcher.service.ts)', () => {
   const planId = `${P}plan_dispatch`;
   let stepId: string;
   let first: any;
   let second: any;
+  let third: any;
   let runsAfterFirst: number;
 
   beforeAll(async () => {
@@ -443,36 +436,32 @@ describe('KEY-03, the dispatcher layer (action-dispatcher.service.ts:79-85)', ()
     runsAfterFirst = runsFor(stepId);
     boundary.approved.add(stepId);
     second = await dispatcher.dispatch(ctx);
+    // Replay after completion must stay idempotent (still 1 run total).
+    third = await dispatcher.dispatch(ctx);
   }, 30_000);
 
-  it('the parked dispatch reports awaitingApproval with the proposal, and nothing ran (passes)', () => {
+  it('the parked dispatch reports awaitingApproval with the proposal, and nothing ran', () => {
     expect(first).toMatchObject({ success: false, awaitingApproval: { actionId: `${P}proposal_${stepId}` } });
     expect(runsAfterFirst).toBe(0);
   });
 
-  it.fails('[RED, result 3] after approval, the resume dispatch under the same idempotency key runs the tool exactly once and succeeds', () => {
+  it('[KEY-03, result 3] after approval, the resume dispatch under the same idempotency key runs the tool exactly once and succeeds, and a subsequent replay stays idempotent', () => {
     expect(runsFor(stepId)).toBe(1);
     expect(second.success).toBe(true);
-  });
-
-  it("observed at this base: the resume dispatch is an idempotent hit on the parked dispatch's ai_execution_logs failure row: it returns that failure, runs nothing, and no longer says it is awaiting approval", async () => {
-    expect(runsFor(stepId)).toBe(0);
-    expect(second.success).toBe(false);
-    expect(second.error).toContain(`sent for approval (proposal ${P}proposal_${stepId})`);
-    expect(second.awaitingApproval).toBeUndefined();
-    expect(second.durationMs).toBe(0);
-    expect(await db.aiExecutionLog.count({ where: { businessId: ID.biz, idempotencyKey: planKey(planId, stepId) } })).toBe(1);
+    expect(third.success).toBe(true);
+    expect(third.durationMs).toBe(0);
   });
 });
 
-describe("KEY-03, the queue layer (queue.service.ts:109-113), with a job id BullMQ accepts (no ':')", () => {
+describe("KEY-03, the queue layer (queue.service.ts), with a job id BullMQ accepts (no ':')", () => {
   const planId = `${P}plan_retained`;
   const jobId = `${planId}_s1_job`;
   let stepId: string;
   let firstState: string;
-  let stepAfterRetries: any;
+  let stepAfterPark: any;
   let dispatchedBefore: number;
   let secondState: string;
+  let stepAfterResume: any;
 
   beforeAll(async () => {
     stepId = await seedPlan(planId, { parks: true });
@@ -482,31 +471,28 @@ describe("KEY-03, the queue layer (queue.service.ts:109-113), with a job id Bull
     };
     await queue.enqueuePlanStep(job, { priority: 3 });
     firstState = await settle(jobId);
-    stepAfterRetries = await stepRow(stepId);
+    stepAfterPark = await stepRow(stepId);
     dispatchedBefore = dispatchesFor(stepId);
 
     // What onProposalApproved does before it enqueues again.
     boundary.approved.add(stepId);
     await db.aiPlanStep.update({ where: { id: stepId }, data: { status: 'pending', errorMessage: null } });
     await queue.enqueuePlanStep(job, { priority: 3 });
-    await sleep(1_500);
+    await sleep(500);
     secondState = await settle(jobId);
+    stepAfterResume = await stepRow(stepId);
   }, 90_000);
 
-  it.fails("[RED, result 4] while the step waits for approval, BullMQ's retries leave it 'awaiting_approval' (not failed)", () => {
-    expect(stepAfterRetries).toMatchObject({ status: 'awaiting_approval' });
-  });
-
-  it.fails('[RED, result 4] the step re-enqueued under the id of the job BullMQ retains as failed is run again', () => {
-    expect(dispatchesFor(stepId)).toBeGreaterThan(dispatchedBefore);
-  });
-
-  it("observed at this base: the retry replays the logged failure, so the step is marked 'failed'; the job ends 'failed' after 3 dispatches, and the re-enqueue is a no-op (still failed, nothing dispatched, the tool never ran)", () => {
+  it("[KEY-03, result 4] while the step waits for approval, BullMQ does not retry it into 'failed' and leaves it 'awaiting_approval'", () => {
     expect(firstState).toBe('failed');
-    expect(stepAfterRetries).toMatchObject({ status: 'failed', errorMessage: expect.stringContaining('sent for approval') });
-    expect(dispatchedBefore).toBe(3);
-    expect(secondState).toBe('failed');
-    expect(dispatchesFor(stepId)).toBe(dispatchedBefore);
-    expect(runsFor(stepId)).toBe(0);
+    expect(dispatchedBefore).toBe(1);
+    expect(stepAfterPark).toMatchObject({ status: 'awaiting_approval' });
+  });
+
+  it('[KEY-03, result 4] the step re-enqueued under the id of the parked job is run again once and completes', () => {
+    expect(dispatchesFor(stepId)).toBe(2);
+    expect(secondState).toBe('completed');
+    expect(runsFor(stepId)).toBe(1);
+    expect(stepAfterResume?.status).toBe('completed');
   });
 });

@@ -255,16 +255,51 @@ describe('ANALYTICS: the declared analytics scope is enforced', () => {
   });
 });
 
-describe('CATALOG: product writes (left open: a KEY seam needs an owner ruling)', () => {
-  // Withdrawn from this packet after the RED commit: gating CatalogController's product writes with
-  // revenue write (as CommerceController's are) makes CatalogService.createProduct / updateProduct
-  // governed, so the KEY derivation (job-role-tool-families.spec.ts) moves commerce_create_product,
-  // commerce_update_product and apply_storefront_recommendation into CANONICAL_MODULE_TOOLS.revenue
-  // and takes them from the legacy commerce_* job-role family, which job-role-policy.service.spec.ts
-  // pins as an owner decision ("the governed tools a legacy key loses") and ESC-3 pins as reachable.
-  // Recorded as `open` in docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md with that owner question.
-  it.todo('[CEN-CAT-C01] every CatalogController product write requires revenue write (owner ruling on the legacy commerce key first)');
-  it.todo('[CEN-CAT-01] a member with revenue read is refused creating, editing and deleting a product through /catalog');
+describe('CATALOG: product writes require revenue:write (P87 SWP-CENSUS-V1-A; P292)', () => {
+  it('[CEN-CAT-C01] every CatalogController product write requires revenue:write after AuthGuard and BusinessGuard', () => {
+    const productWriteHandlers = new Set(['createProduct', 'bulkUpdateProducts', 'updateProduct', 'deleteProduct']);
+    const routes = census(controllers.CatalogController).filter((r) => productWriteHandlers.has(r.handler));
+    expect(routes.map((r) => r.handler).sort()).toEqual([...productWriteHandlers].sort());
+    const problems = routes.flatMap((r) => chainProblems(r, { module: 'revenue', minLevel: 'write' }));
+    expect(problems).toEqual([]);
+  });
+
+  it('[CEN-CAT-01] a member with revenue read (STAFF default) is refused creating, editing, bulk-updating and deleting a product through /catalog, while revenue:write is admitted', async () => {
+    expect(
+      (await send('post', `/catalog/businesses/${ID.bizA}/products`, ID.staffDefault, { name: `${P}Denied`, price: 5 })).status,
+    ).toBe(403);
+    expect(
+      (await send('patch', `/catalog/businesses/${ID.bizA}/products/bulk`, ID.staffDefault, { ids: [ID.product], action: 'activate' })).status,
+    ).toBe(403);
+    expect(
+      (await send('patch', `/catalog/businesses/${ID.bizA}/products/${ID.product}`, ID.staffDefault, { name: `${P}DeniedEdit` })).status,
+    ).toBe(403);
+    expect(
+      (await send('delete', `/catalog/businesses/${ID.bizA}/products/${ID.product}`, ID.staffDefault)).status,
+    ).toBe(403);
+
+    // Confirm seeded product row was untouched by the refused calls
+    const unchanged = await db.product.findUnique({ where: { id: ID.product } });
+    expect(unchanged?.name).toBe(`${P}Widget`);
+    expect(unchanged?.deletedAt).toBeNull();
+
+    // Positive control: a member with explicit revenue:write is admitted
+    const created = await send('post', `/catalog/businesses/${ID.bizA}/products`, ID.revenueWrite, {
+      name: `${P}AllowedProduct`,
+      price: 25,
+    });
+    expect(created.status, JSON.stringify(created.body)).toBe(201);
+    const createdId = created.body?.id as string;
+    expect(createdId).toBeTruthy();
+
+    const updated = await send('patch', `/catalog/businesses/${ID.bizA}/products/${createdId}`, ID.revenueWrite, {
+      name: `${P}AllowedProductUpdated`,
+    });
+    expect(updated.status, JSON.stringify(updated.body)).toBe(200);
+
+    const deleted = await send('delete', `/catalog/businesses/${ID.bizA}/products/${createdId}`, ID.revenueWrite);
+    expect(deleted.status, JSON.stringify(deleted.body)).toBe(200);
+  });
 });
 
 describe('SOCIAL: a social connection read never answers its OAuth tokens', () => {
