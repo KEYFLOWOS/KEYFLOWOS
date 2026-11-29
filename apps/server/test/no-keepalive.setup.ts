@@ -15,10 +15,11 @@ import supertest from 'supertest';
  *    `app.listen(0)` and stores `this._server = app`, concurrent Request #2 piggybacks
  *    on that bound port, and when Request #1 finishes first it calls `server.close()`
  *    underneath in-flight Request #2.
- *    Binding unbound `http.Server` instances once on `127.0.0.1:0` (with `unref()` +
- *    `afterAll` cleanup) ensures `app.address()` is non-null before `supertest` runs,
- *    so `supertest` never tears down the server mid-flight while `app.close()` / `afterAll`
- *    still cleanly closes it at suite end.
+ *    Binding unbound `http.Server` instances once synchronously via `srv.listen(0)`
+ *    (omitting the host avoids Node 22's async `dns.lookup` path so `srv.address()`
+ *    is immediately non-null before `supertest` inspects it), with `unref()` +
+ *    `afterAll` cleanup, ensures `supertest` never sets `this._server` or tears down
+ *    the server mid-flight while `app.close()` / `afterAll` still cleanly closes it.
  */
 http.globalAgent.keepAlive = false;
 https.globalAgent.keepAlive = false;
@@ -43,7 +44,7 @@ if (TestCtor?.prototype?.serverAddress && !TestCtor.prototype.__kfPersistentBind
       typeof srv.listen === 'function' &&
       !srv.address()
     ) {
-      srv.listen(0, '127.0.0.1');
+      srv.listen(0);
       if (typeof srv.unref === 'function') {
         srv.unref();
       }

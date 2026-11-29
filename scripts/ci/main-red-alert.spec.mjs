@@ -307,15 +307,79 @@ describe('P289 (FG-MAIN-FLAKES): red main push opens blocking issue & Node 22 ke
     const ciWf = fs.readFileSync(path.join(ROOT, '.github/workflows/ci-cd.yml'), 'utf8');
     assert.match(ciWf, /cancel-in-progress:\s*\$\{\{\s*github\.ref\s*!=\s*'refs\/heads\/main'\s*\}\}/);
 
-    // 4. Concurrent integration suites bind once on 127.0.0.1:0 AND no-keepalive.setup.ts patches supertest.Test.prototype.serverAddress
+    // 4. Concurrent integration suites bind once on 127.0.0.1:0 AND no-keepalive.setup.ts patches supertest.Test.prototype.serverAddress synchronously via srv.listen(0)
     const setupSrc = fs.readFileSync(path.join(ROOT, SETUP_REL), 'utf8');
     assert.match(setupSrc, /TestCtor\.prototype\.serverAddress\s*=/);
+    assert.match(setupSrc, /srv\.listen\(0\)/);
     for (const rel of [
       'apps/server/test/booking-concurrency.integration.test.ts',
       'apps/server/test/invoice-status-events.integration.test.ts',
     ]) {
       const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
       assert.match(src, /await app\.listen\(0,\s*'127\.0\.0\.1'\)/, `${rel} must bind HTTP server once on loopback`);
+    }
+
+    // 5. runUrl custom port / userinfo rejected
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, runUrl: 'https://github.com:8443/KEYFLOWOS/KEYFLOWOS/actions/runs/46190390194' }, noopFetch),
+      /runUrl/,
+    );
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, runUrl: 'https://user:pass@github.com/KEYFLOWOS/KEYFLOWOS/actions/runs/46190390194' }, noopFetch),
+      /runUrl/,
+    );
+
+    // 6. Multi-page Link: rel="next" pagination succeeds on api.github.com/repos/<repo>/issues
+    const pageUrls = [];
+    const pagedFetch = async (url, init = {}) => {
+      const u = String(url);
+      pageUrls.push(u);
+      if (u.includes('/jobs')) return { ok: true, status: 200, json: async () => ({ jobs: [] }) };
+      if (u.includes('/issues?') && !u.includes('page=2')) {
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: (k) => (k.toLowerCase() === 'link' ? '<https://api.github.com/repos/KEYFLOWOS/KEYFLOWOS/issues?state=open&labels=main-red&per_page=100&page=2>; rel="next"' : null) },
+          json: async () => [{ number: 500, pull_request: {} }],
+        };
+      }
+      if (u.includes('page=2')) {
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => null },
+          json: async () => [{ number: 777, title: '[main-red] existing' }],
+        };
+      }
+      if (u.endsWith('/issues/777/comments') && init.method === 'POST') {
+        return { ok: true, status: 201, json: async () => ({ id: 99 }) };
+      }
+      throw new Error(`unexpected fetch: ${u}`);
+    };
+    const pagedRes = await mod.handleMainRedRun(baseCtx, pagedFetch);
+    assert.equal(pagedRes.action, 'commented');
+    assert.equal(pagedRes.issueNumber, 777);
+    assert.ok(pageUrls.some((u) => u.includes('page=2')), 'must follow valid api.github.com next page');
+
+    // 7. Off-origin or off-path Link: rel="next" fails closed BEFORE sending Bearer token to untrusted URL
+    for (const badLink of [
+      '<https://evil.test/repos/KEYFLOWOS/KEYFLOWOS/issues?page=2>; rel="next"',
+      '<https://api.github.com/repos/OTHER/REPO/issues?page=2>; rel="next"',
+    ]) {
+      const seenUrls = [];
+      const evilLinkFetch = async (url) => {
+        const u = String(url);
+        seenUrls.push(u);
+        if (u.includes('/jobs')) return { ok: true, status: 200, json: async () => ({ jobs: [] }) };
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: (k) => (k.toLowerCase() === 'link' ? badLink : null) },
+          json: async () => [],
+        };
+      };
+      await assert.rejects(() => mod.handleMainRedRun(baseCtx, evilLinkFetch), /unsafe Link rel="next"/);
+      assert.equal(seenUrls.some((u) => u.includes('evil.test') || u.includes('OTHER/REPO')), false);
     }
   });
 });

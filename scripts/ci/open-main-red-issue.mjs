@@ -56,8 +56,8 @@ function validateRunUrl(runUrl, repository, runId) {
     throw new Error(`open-main-red-issue: malformed runUrl "${runUrl}"`);
   }
   const expectedPrefix = `/${repository}/actions/runs/${runId}`;
-  if (parsed.protocol !== 'https:' || parsed.hostname !== 'github.com') {
-    throw new Error(`open-main-red-issue: runUrl must be https://github.com/... (got "${runUrl}")`);
+  if (parsed.origin !== 'https://github.com' || parsed.username || parsed.password) {
+    throw new Error(`open-main-red-issue: runUrl must be https://github.com/... without credentials or custom port (got "${runUrl}")`);
   }
   if (parsed.pathname !== expectedPrefix && !parsed.pathname.startsWith(`${expectedPrefix}/`)) {
     throw new Error(`open-main-red-issue: runUrl path mismatch (expected prefix "${expectedPrefix}", got "${parsed.pathname}")`);
@@ -109,10 +109,24 @@ async function ghRequest(fetchImpl, url, token, init = {}) {
   return { data, linkHeader };
 }
 
-function parseNextLink(linkHeader) {
+function parseNextLink(linkHeader, repository) {
   if (typeof linkHeader !== 'string' || !linkHeader) return null;
   const match = linkHeader.match(/<([^>]+)>;\s*rel="next"/);
-  return match ? match[1] : null;
+  if (!match) return null;
+  const candidate = match[1];
+  let parsed;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    throw new Error(`open-main-red-issue: malformed Link rel="next" URL "${candidate}"`);
+  }
+  const expectedPath = `/repos/${repository}/issues`;
+  if (parsed.origin !== API_BASE || parsed.username || parsed.password || parsed.pathname !== expectedPath) {
+    throw new Error(
+      `open-main-red-issue: unsafe Link rel="next" URL rejected (expected ${API_BASE}${expectedPath}, got "${candidate}")`,
+    );
+  }
+  return parsed.toString();
 }
 
 async function fetchFailedJobs(fetchImpl, repository, runId, token) {
@@ -134,9 +148,9 @@ async function findOpenMainRedIssue(fetchImpl, repository, token) {
   for (let page = 0; page < 10 && nextUrl; page += 1) {
     const { data, linkHeader } = await ghRequest(fetchImpl, nextUrl, token);
     const items = Array.isArray(data) ? data : [];
-    const existing = items.find((i) => i && typeof i.number === 'number' && !i.pull_request);
+    const existing = items.find((i) => i && Number.isInteger(i.number) && i.number > 0 && !i.pull_request);
     if (existing) return existing;
-    nextUrl = parseNextLink(linkHeader);
+    nextUrl = parseNextLink(linkHeader, repository);
   }
   return null;
 }
