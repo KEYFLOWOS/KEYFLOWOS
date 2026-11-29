@@ -56,6 +56,7 @@ const SPY = new RegExp([
  */
 const MAY_REPLACE: Record<string, string> = {
   "src/test/console-errors.ts": "the recorder itself",
+  "src/test/console-errors-harness.ts": "puts the console the recorder is installed on back after a test stubbed it (review B F3.4)",
   "src/components/dev-hmr-error-suppressor.ts": "product code, a no-op outside development (tests run with NODE_ENV=test); if a test ever ran it, the runtime check in vitest.setup.ts's afterEach would fail that test",
 };
 
@@ -155,7 +156,7 @@ describe("P297: the console.error check", () => {
     const { rec } = standIn();
     rec.beginTest();
     expect(() => rec.beginTest()).toThrow(/overlap|concurrent/);
-    const source = sourceFiles(SRC).filter((f) => /\.(test|spec)\.[jt]sx?$/.test(f) && /\b(?:describe|it|test)\.concurrent\b|sequence\s*:\s*\{[^}]*concurrent\s*:\s*true/.test(readFileSync(f, "utf8")));
+    const source = sourceFiles(SRC).filter((f) => !f.endsWith(join("test", "__tests__", "console-errors.test.ts")) && /\.(test|spec)\.[jt]sx?$/.test(f) && /\b(?:describe|it|test)\.concurrent\b|sequence\s*:\s*\{[^}]*concurrent\s*:\s*true/.test(readFileSync(f, "utf8")));
     expect(source.map((f) => relative(SRC, f)), "a concurrent test shares the recorder").toEqual([]);
     expect(readFileSync(join(WEB, "vitest.config.ts"), "utf8"), "the config runs tests concurrently").not.toMatch(/concurrent\s*:\s*true/);
   });

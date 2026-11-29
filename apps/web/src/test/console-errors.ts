@@ -17,19 +17,29 @@
  *   console-errors-harness.ts, which only vitest.setup.ts imports (console-errors.test.ts pins it);
  * - after every test, vitest.setup.ts checks at run time that console.error is still the recorder (any spy,
  *   assignment or defineProperty), puts it back, and fails the test.
+ * Review B:
+ * - the checks the setup runs are checkTestStart, checkTestEnd and checkFileEnd below (tested on recorders of their own;
+ *   the setup's calls are pinned), so a weakened check fails a test;
+ * - a replaced console object (vi.stubGlobal("console", ...)) fails the test as a replaced console.error does, and is put
+ *   back; an alias (const c = console; c.error = ...) is caught the same way, at run time, after the test;
+ * - tests run one at a time (a test that starts while another is open, as describe.concurrent would, is refused);
+ * - the limits, stated: a call is blamed on the test that is running when it is made, so a late timer from one test
+ *   that fires inside the next fails the next (the error is still never passed); a call made after the file's last
+ *   hook, while the worker tears the environment down, is out of reach of any hook.
  * console.warn is not recorded, by design: P297's ruling covers console.error, where React reports act() and
- * rendering errors; warnings (deprecations, library notices) are out of its scope.
+ * rendering errors; warnings (deprecations, library notices) are out of its scope (board P380).
  *
  * The recorder is a plain function installed once, not a vi spy, so vi.restoreAllMocks() in a test does not remove
  * it. Tests do not spy on console.error themselves (src/test/__tests__/console-errors.test.ts checks every file).
  */
 import { format } from "node:util";
+import { relative } from "node:path";
 
 type Allowance = { pattern: RegExp; seen: number };
 type Target = { error: (...args: unknown[]) => void };
 
-/** A line any undeclared call is unlikely to say: an allowance that matches it (or "") is too wide to mean anything. */
-const SENTINEL = "zzz unrelated";
+/** Lines no allowance should match: one that matches any of them (or "") is too wide to mean anything. */
+const SENTINELS = ["zzz unrelated", "x"];
 
 /** A console.error recorder over a console (the real one is made by console-errors-harness.ts, over console). */
 export function createConsoleErrorRecorder(target: Target) {
@@ -52,6 +62,8 @@ export function createConsoleErrorRecorder(target: Target) {
     Object.defineProperty(target, "error", { value: p297_console_error_recorder, writable: true, configurable: true, enumerable: true });
   };
   return {
+    /** The console this recorder is installed on. */
+    target,
     /** Puts the recorder in place of target.error (the one it replaces still prints anything not allowed). */
     install() {
       if (target.error === p297_console_error_recorder) return;
@@ -66,8 +78,8 @@ export function createConsoleErrorRecorder(target: Target) {
         if (pattern.global || pattern.sticky) {
           throw new Error(`allowConsoleError(${pattern}): a stateful pattern (g or y flag) matches by turns; drop the flag`);
         }
-        if (pattern.test("") || pattern.test(SENTINEL)) {
-          throw new Error(`allowConsoleError(${pattern}) is too wide: it matches "" or "${SENTINEL}"`);
+        if (pattern.test("") || SENTINELS.some((line) => pattern.test(line))) {
+          throw new Error(`allowConsoleError(${pattern}) is too wide: it matches "" or one of ${JSON.stringify(SENTINELS)}`);
         }
         allowed.push({ pattern, seen: 0 });
       }
@@ -76,6 +88,7 @@ export function createConsoleErrorRecorder(target: Target) {
     said: (): readonly string[] => Object.freeze([...said]),
     /** Starts a test; answers the calls made outside a test since the last check. */
     beginTest(): string[] {
+      if (inTest) throw new Error("P297 console.error check: tests overlap (describe.concurrent or it.concurrent): the recorder holds one test at a time");
       const out = outside;
       outside = [];
       said = [];
@@ -107,6 +120,57 @@ export function createConsoleErrorRecorder(target: Target) {
   };
 }
 export type ConsoleErrorRecorder = ReturnType<typeof createConsoleErrorRecorder>;
+
+const firstLine = (s: string) => s.split("\n")[0].slice(0, 300);
+const fail = (lines: string[]) => {
+  if (lines.length) throw new Error(`P297 console.error check:\n${lines.join("\n")}`);
+};
+
+/** Whether a test file (absolute path) is on the PENDING list, its path read from `srcRoot`. */
+export function isListed(testPath: string | undefined, srcRoot: string): boolean {
+  if (!testPath) return false;
+  const rel = relative(srcRoot, testPath).split("\\").join("/");
+  return !rel.startsWith("../") && Object.prototype.hasOwnProperty.call(CONSOLE_CHECK_PENDING, rel);
+}
+
+/** A test's start (beforeEach): fails on a call made outside a test since the last check, unless the file is listed. */
+export function checkTestStart(rec: ConsoleErrorRecorder, { listed }: { listed: boolean }): void {
+  const outside = rec.beginTest();
+  if (listed) return;
+  fail(outside.map((s) => `  called outside a test (at module scope, in beforeAll, or after the previous test's check, by a late timer): ${firstLine(s)}`));
+}
+
+/**
+ * A test's end (afterEach): puts the recorder back if it was replaced, and fails, unless the file is listed, on a
+ * replaced console.error or console object, an undeclared call, or an allowance that matched nothing.
+ */
+export function checkTestEnd(rec: ConsoleErrorRecorder, { listed, consoleNow }: { listed: boolean; consoleNow: unknown }): void {
+  const replacedConsole = consoleNow !== rec.target;
+  const inPlace = rec.isInstalled();
+  if (!inPlace) rec.restore();
+  const { undeclared, unused } = rec.endTest();
+  if (listed) return;
+  fail([
+    ...(replacedConsole ? ["  console was replaced (vi.stubGlobal(\"console\", ...) or an assignment) and not put back"] : []),
+    ...(inPlace ? [] : ["  console.error was replaced (a spy, an assignment or defineProperty) and not put back: use allowConsoleError"]),
+    ...undeclared.map((s) => `  console.error not declared: ${firstLine(s)}`),
+    ...unused.map((p) => `  allowConsoleError(${p}) matched nothing`),
+  ]);
+}
+
+/** A file's end (afterAll): fails, unless the file is listed, on a call after the last test's check or a replaced console. */
+export function checkFileEnd(rec: ConsoleErrorRecorder, { listed, consoleNow }: { listed: boolean; consoleNow: unknown }): void {
+  const replacedConsole = consoleNow !== rec.target;
+  const inPlace = rec.isInstalled();
+  if (!inPlace) rec.restore();
+  const outside = rec.endFile();
+  if (listed) return;
+  fail([
+    ...(replacedConsole ? ["  console was replaced (in beforeAll or afterAll) and not put back"] : []),
+    ...(inPlace ? [] : ["  console.error was replaced (in beforeAll or afterAll) and not put back"]),
+    ...outside.map((s) => `  called after the file's last test check (afterAll, or a late timer): ${firstLine(s)}`),
+  ]);
+}
 
 const KEY = Symbol.for("keyflowos.p297.consoleErrors");
 const g = globalThis as unknown as Record<symbol, ConsoleErrorRecorder | undefined>;

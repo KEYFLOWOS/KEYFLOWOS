@@ -54,50 +54,18 @@ window.scrollTo = (() => {}) as typeof window.scrollTo;
 /**
  * P297: a test fails on any console.error it did not declare with allowConsoleError (src/test/console-errors.ts),
  * and on an allowance that matched nothing. Round 2: a call outside a test (module scope, beforeAll or afterAll, a late
- * timer after a test's check) fails the next test at its start or the file at its end; and console.error must still
- * be the recorder after each test (any spy, assignment or defineProperty fails it; the recorder is put back).
+ * timer after a test's check) fails the next test at its start or the file at its end; and console.error, and the
+ * console itself, must still be the recorder's after each test (any spy, assignment, defineProperty or stubbed console
+ * fails it; the recorder is put back). Review B: the three checks are console-errors.ts's checkTestStart, checkTestEnd
+ * and checkFileEnd, run here through the harness (console-errors.test.ts tests them and pins these lines).
  * console.warn is not recorded (see console-errors.ts).
  */
 import { beforeEach, afterEach, afterAll, expect as expectState } from "vitest";
-import { relative as relativePath } from "node:path";
-import { CONSOLE_CHECK_PENDING } from "./src/test/console-errors";
-import { installConsoleErrorRecorder, beginTest, endTest, endFile, recorderInPlace, restoreRecorder } from "./src/test/console-errors-harness";
+import { installConsoleErrorRecorder, startTest, endTestCheck, endFileCheck } from "./src/test/console-errors-harness";
 installConsoleErrorRecorder();
-// a file on the named PENDING list (src/test/console-errors.ts) is not checked yet; every other file is
-const fileOf = () => expectState.getState().testPath;
-let thisFile = fileOf();
-const pending = (testPath: string | undefined) =>
-  !!testPath && relativePath(`${__dirname}/src`, testPath).split("\\").join("/") in CONSOLE_CHECK_PENDING;
-const firstLine = (s: string) => s.split("\n")[0].slice(0, 300);
-beforeEach(() => {
-  thisFile = fileOf() ?? thisFile;
-  const outside = beginTest();
-  if (!outside.length || pending(thisFile)) return;
-  throw new Error(
-    "P297 console.error check: called outside a test (at module scope, in beforeAll, or after the previous test's check, by a late timer):\n" +
-      outside.map((s) => `  ${firstLine(s)}`).join("\n"),
-  );
-});
-afterEach(() => {
-  const inPlace = recorderInPlace();
-  if (!inPlace) restoreRecorder();
-  const { undeclared, unused } = endTest();
-  if (pending(thisFile)) return;
-  const lines = [
-    ...(inPlace ? [] : ["  console.error was replaced (a spy, an assignment or defineProperty) and not put back: use allowConsoleError"]),
-    ...undeclared.map((s) => `  console.error not declared: ${firstLine(s)}`),
-    ...unused.map((p) => `  allowConsoleError(${p}) matched nothing`),
-  ];
-  if (lines.length) throw new Error(`P297 console.error check:\n${lines.join("\n")}`);
-});
-afterAll(() => {
-  const inPlace = recorderInPlace();
-  if (!inPlace) restoreRecorder();
-  const outside = endFile();
-  if (pending(thisFile)) return;
-  const lines = [
-    ...(inPlace ? [] : ["  console.error was replaced (in beforeAll or afterAll) and not put back"]),
-    ...outside.map((s) => `  called after the file's last test check (afterAll, or a late timer): ${firstLine(s)}`),
-  ];
-  if (lines.length) throw new Error(`P297 console.error check:\n${lines.join("\n")}`);
-});
+// the file under test (kept from the last test, for afterAll)
+let lastFile: string | undefined;
+const testFile = () => (lastFile = expectState.getState().testPath ?? lastFile);
+beforeEach(() => startTest(testFile()));
+afterEach(() => endTestCheck(testFile()));
+afterAll(() => endFileCheck(testFile()));
