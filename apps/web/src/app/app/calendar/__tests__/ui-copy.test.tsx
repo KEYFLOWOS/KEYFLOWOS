@@ -18,6 +18,9 @@
  *          R1 (review A, D-303): the table lists app logins and booking staff, so the count names both ("1 team
  *          member", "3 booking staff"), never booking staff as team members (UC-04b to UC-04d); every scope and
  *          grantee kind is pinned (UC-06b).
+ *          R2 (review B): pending invites are neither team members nor app logins (UC-04e); when the team list is
+ *          refused no such claim is made (UC-04f); the page is "KEY AI" in the tab, index, sidebar and governance hub
+ *          (UC-13, UC-13b); every Settings tab is named (UC-10b); the copy pins N10 to N14.
  *   UC-08  Journey J10: Schedule's Staff screen (Bookings > Setup > Staff, catalog-capacity-tab.tsx) did not say that
  *          booking staff are people you schedule, not app logins, and did not point to Settings > Team for logins;
  *          it called them "team members", the name Settings > Team gives app logins.
@@ -43,6 +46,19 @@ const client = vi.hoisted(() => ({
 vi.mock("@/lib/client", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/client")>();
   return { ...actual, ...client };
+});
+
+/** GET .../team (Settings > Team's list, with invitePending), as the page reads it; other reads go through. */
+const teamRead = vi.hoisted(() => ({ answer: { data: [] as unknown, error: null as string | null, status: 200 } }));
+vi.mock("@/lib/api", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api")>();
+  return {
+    ...actual,
+    apiGet: (path: string, ...rest: unknown[]) =>
+      /\/identity\/businesses\/[^/]+\/team$/.test(path)
+        ? Promise.resolve(teamRead.answer)
+        : (actual.apiGet as (...a: unknown[]) => unknown)(path, ...rest),
+  };
 });
 
 vi.mock("@/hooks/use-key-enabled", () => ({
@@ -76,6 +92,10 @@ import AiSettingsPage from "../../settings/ai/page";
 import SettingsLayout from "../../settings/layout";
 import { OriginAwareBreadcrumbs } from "@/components/ui/origin-aware-breadcrumbs";
 import CatalogCapacityTab from "../../bookings/components/catalog-capacity-tab";
+import SettingsIndexPage from "../../settings/page";
+import { hubNav } from "@/lib/nav-config";
+import fs from "node:fs";
+import path from "node:path";
 
 const BUSINESS = "biz_ui_copy_1";
 /** A business zone that is not the test process's zone, with no daylight saving: UTC+9 all year. */
@@ -108,6 +128,7 @@ function allToastText(): string {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  teamRead.answer = { data: [], error: null, status: 200 };
   window.localStorage.clear();
   client.createCalendarEvent.mockResolvedValue({ data: { id: "ev_1" }, error: null, status: 201 });
 });
@@ -356,6 +377,59 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     }
   });
 
+  it("UC-04e RED-BEFORE (R2 review B, D-303, BUG-116): a pending invite is not counted as a team member, nor called an app login", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }, { id: "m2", name: "invitee@ex.test", type: "membership" }]);
+    teamRead.answer = { data: [{ id: "m1", invitePending: false }, { id: "m2", invitePending: true }], error: null, status: 200 };
+    render(<AiSettingsPage />);
+    const invitee = (await screen.findByText("invitee@ex.test")).closest("tr")!;
+    const text = (document.body.textContent ?? "").replace(/\s+/g, " ");
+    // At e4082243: "2 team members", and the invitee is an "App login".
+    expect(text).toMatch(/(?<!\d)1 team member(?![a-z])/i);
+    expect(text).not.toMatch(/(?<!\d)2 team members/i);
+    expect(invitee.textContent ?? "").toMatch(/invite pending/i);
+    expect(invitee.textContent ?? "").not.toMatch(/app login/i);
+    expect(screen.getByText("Ana").closest("tr")!.textContent ?? "").toMatch(/app login/i);
+  });
+
+  it("UC-04f RED-BEFORE (R2 review B): when the team list cannot be read, no count or 'app login' is claimed for the memberships", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }, { id: "s1", name: "Ben", type: "staff" }]);
+    teamRead.answer = { data: null, error: "You need team access", status: 403 };
+    render(<AiSettingsPage />);
+    const ana = (await screen.findByText("Ana")).closest("tr")!;
+    const text = (document.body.textContent ?? "").replace(/\s+/g, " ");
+    expect(text, "a count that may include invites").not.toMatch(/\d+ team members?(?![a-z])/i);
+    expect(ana.textContent ?? "").not.toMatch(/app login/i);
+    expect(ana.textContent ?? "").toMatch(/team member/i);
+    expect(text, "booking staff are still counted").toMatch(/(?<!\d)1 booking staff(?![a-z])/i);
+  });
+
+  it("UC-04g (R2 review B N10, N11): only booking staff: '0 team members', and no booking-staff count when there are none", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "s1", name: "Ben", type: "staff" }]);
+    render(<AiSettingsPage />);
+    await screen.findByText("Ben");
+    expect((document.body.textContent ?? "").replace(/\s+/g, " ")).toMatch(/(?<!\d)0 team members(?![a-z])/i);
+    cleanup();
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    expect(document.body.textContent ?? "", "no '0 booking staff' badge").not.toMatch(/\d+ booking staff/i);
+  });
+
+  it("UC-06c (R2 review B N14): the new-grant form names a person 'Team member', not 'User'", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    fireEvent.click(screen.getByRole("button", { name: /authority grants/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /^new grant$/i }));
+    const option = await screen.findByRole("option", { name: "Team member" });
+    expect((option as HTMLOptionElement).value).toBe("USER");
+    expect(screen.queryByRole("option", { name: "User" })).toBeNull();
+  });
+
   it("UC-07 RED-BEFORE: with no grants, the tab does not speak of 'tier-4 authority'", async () => {
     setStoredBusinessId(BUSINESS);
     serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
@@ -365,6 +439,10 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     fireEvent.click(screen.getByRole("button", { name: /authority grants/i }));
     await screen.findByText(/no authority grants/i);
     expect(document.body.textContent ?? "").not.toMatch(/tier-?\s?4/i);
+    // R2 (review B N13): the exact empty-state copy.
+    expect(screen.getByText(/^Create a grant to give/).textContent).toBe(
+      "Create a grant to give a team member or KEY authority over operations, money or publishing.",
+    );
   });
 });
 
@@ -386,6 +464,45 @@ describe("SWP-UI-COPY: the Settings tab strip", () => {
     await waitFor(() => expect(aiTab(), "the tab for /app/settings/ai is drawn").toHaveLength(1));
     expect(aiTab()[0].textContent ?? "", "the tab's name").toMatch(/KEY AI/);
     expect(document.body.textContent ?? "", "an internal tier name anywhere in the strip").not.toMatch(/\bL4\b/);
+  });
+});
+
+describe("SWP-UI-COPY R2 (review B): one name for Settings > KEY, and named tabs", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("UC-10b RED-BEFORE: every Settings tab has an accessible name at phone width (its text is hidden sm:inline)", async () => {
+    setStoredBusinessId(BUSINESS);
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({}), { status: 503, headers: { "content-type": "application/json" } })));
+    render(
+      <SettingsLayout>
+        <p>KEY page</p>
+      </SettingsLayout>,
+    );
+    await waitFor(() => expect(screen.queryAllByRole("tab").length).toBeGreaterThan(5));
+    const unnamed = screen.getAllByRole("tab").filter((t) => !t.getAttribute("aria-label")).map((t) => t.getAttribute("href"));
+    // At e4082243: every tab is named only by its sm:inline text.
+    expect(unnamed, "tabs with no aria-label").toEqual([]);
+    const ai = screen.getAllByRole("tab").find((t) => t.getAttribute("href") === "/app/settings/ai")!;
+    expect(ai.getAttribute("aria-label")).toBe("KEY AI");
+  });
+
+  it("UC-13 RED-BEFORE: the Settings index and the sidebar call the page 'KEY AI'", async () => {
+    const settingsHub = hubNav.find((h) => h.id === "settings")!;
+    const sidebar = settingsHub.items?.find((i) => i.href === "/app/settings/ai");
+    // At e4082243: "AI" in the sidebar.
+    expect(sidebar?.label).toBe("KEY AI");
+    render(<SettingsIndexPage />);
+    const link = await screen.findByRole("link", { name: /KEY AI/ });
+    expect(link.getAttribute("href")).toBe("/app/settings/ai");
+  });
+
+  it("UC-13b RED-BEFORE: the governance hub links to Settings > KEY by its name, not as 'AI Autonomy' (Autonomy is another page)", () => {
+    const src = fs.readFileSync(path.resolve(__dirname, "../../governance-flow/page.tsx"), "utf8");
+    // At e4082243: two links to /app/settings/ai named "AI Autonomy".
+    expect(src).not.toMatch(/AI Autonomy/);
+    const named = [...src.matchAll(/label: "([^"]+)",[^}]*href: "\/app\/settings\/ai"/g)].map((m) => m[1]);
+    expect(named.length, "the hub's links to /app/settings/ai").toBe(2);
+    expect(new Set(named)).toEqual(new Set(["KEY AI"]));
   });
 });
 
@@ -439,5 +556,9 @@ describe("SWP-UI-COPY: Schedule's Staff screen (Bookings > Setup > Staff, journe
       const tab = screen.getByRole("button", { name: new RegExp(`^${label}\\b`, "i") });
       expect(tab.getAttribute("aria-label") ?? "(none)", `${label}: named without its sm:inline text`).toMatch(new RegExp(`^${label}`));
     }
+    // R2 (review B N12): the counted tabs carry their count, as their text does.
+    expect(screen.getByRole("button", { name: /^Services\b/ }).getAttribute("aria-label")).toBe("Services (0)");
+    expect(screen.getByRole("button", { name: /^Staff\b/ }).getAttribute("aria-label")).toBe("Staff (0)");
+    expect(screen.getByRole("button", { name: /^Availability\b/ }).getAttribute("aria-label")).toBe("Availability");
   });
 });
