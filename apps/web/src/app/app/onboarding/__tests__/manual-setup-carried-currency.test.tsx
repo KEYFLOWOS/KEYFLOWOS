@@ -1,0 +1,221 @@
+/**
+ * SWP-PUBLIC-SITE-MINOR (board P371; sweep BUG-076; journey A), the onboarding half: the currency picked on /pricing
+ * and carried through sign-up (localStorage kf_signup_choice, signup/page.tsx) is the manual setup form's currency.
+ * A business is created in the server's default currency (Business.currency @default("TTD")), and the form takes
+ * what the server holds, so a carried USD was overwritten as soon as the form loaded. Ruling (A), web only: in the
+ * manual step the carried TTD or USD wins over the server's value; the owner still sees it in the select and can
+ * change it (D-242); it is cleared once the profile is saved and when setup finishes.
+ *
+ *   MC-01  RED-BEFORE  a carried USD is what the select shows, though the server answers the business's TTD
+ *   MC-02  RED-BEFORE  ... and finishing without touching it saves USD
+ *   MC-03  control     the owner changes it to TTD: TTD is what is sent, never the carried USD
+ *   MC-04  RED-BEFORE  after a successful save the carried choice is gone: the form loads the server's currency again
+ *   MC-05  control     nothing carried: the form is as it was (the server's TTD shown; a business with no currency
+ *                      has nothing chosen)
+ *   MC-06  control     a carried value that is not TTD or USD, or not JSON, is ignored
+ *   MC-07  RED-BEFORE  end to end in the page code: sign-up opened from /pricing's Flow in USD, then the manual step
+ *                      of a business the server holds in TTD, shows USD
+ *
+ * The form renders for real on the real api client; fetch and the Next router are stubbed (as
+ * manual-setup-currency.test.tsx does).
+ */
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { ManualSetupStep, useManualSetup } from "../components/manual-setup-step";
+import AuthSignup from "@/app/auth/signup/page";
+
+const router = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn(), back: vi.fn(), forward: vi.fn(), prefetch: vi.fn() }));
+const nav = vi.hoisted(() => ({ searchParams: new URLSearchParams() }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => router,
+  usePathname: () => "/auth/signup",
+  useSearchParams: () => nav.searchParams,
+  useParams: () => ({}),
+  redirect: vi.fn(),
+  notFound: vi.fn(),
+}));
+
+
+const BIZ = "biz_bsw_onb";
+const OWNER = "user_bsw_owner";
+const BUSINESS_PATH = `/identity/businesses/${BIZ}`;
+const COMPLETE_PATH = `/onboarding-concierge/businesses/${BIZ}/complete`;
+
+type Sent = { method: string; path: string; body: Record<string, unknown> | null };
+type Answer = { status: number; body: unknown; bare?: boolean };
+type Routes = Record<string, Answer | ((body: Record<string, unknown> | null) => Answer)>;
+
+/** fetch answering by "METHOD /path"; an unlisted route is a 500 so nothing passes by accident. */
+function stubRoutes(routes: Routes): Sent[] {
+  const sent: Sent[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const method = (init?.method ?? "GET").toUpperCase();
+      const pathname = new URL(url, "http://localhost").pathname;
+      const body = typeof init?.body === "string" ? (JSON.parse(init.body) as Record<string, unknown>) : null;
+      sent.push({ method, path: pathname, body });
+      const route = routes[`${method} ${pathname}`];
+      const answer = route ? (typeof route === "function" ? route(body) : route) : { status: 500, body: { message: `no route ${method} ${pathname}` } };
+      return new Response(JSON.stringify(answer.body), {
+        status: answer.status,
+        statusText: answer.bare ? "" : answer.status === 403 ? "Forbidden" : answer.status >= 400 ? "Error" : "OK",
+        headers: { "content-type": "application/json" },
+      });
+    }),
+  );
+  return sent;
+}
+
+const STORED = { id: BIZ, ownerId: OWNER, name: "", currency: null, timezone: null, sells: "both", advancedCrm: false };
+
+/** The routes of an owner finishing setup; `business` is what GET answers, `over` replaces routes. */
+function ownerRoutes(business: Record<string, unknown> = STORED, over: Routes = {}): Routes {
+  return {
+    [`GET ${BUSINESS_PATH}`]: { status: 200, body: business },
+    "GET /identity/me": { status: 200, body: { id: OWNER, email: "owner@example.test", role: "USER" } },
+    // As the server answers a profile PATCH: the business as it now is, a sells it was sent included.
+    [`PATCH ${BUSINESS_PATH}`]: (body) => ({ status: 200, body: { sells: "both", ...business, ...(body ?? {}) } }),
+    [`POST ${COMPLETE_PATH}`]: { status: 201, body: { complete: true } },
+    ...over,
+  };
+}
+
+function Harness() {
+  const setup = useManualSetup();
+  return <ManualSetupStep setup={setup} />;
+}
+
+/** Mounts the form and waits for the prefill read to land. */
+async function mount(sent: Sent[]) {
+  render(<Harness />);
+  await waitFor(() => expect(sent.some((s) => s.method === "GET" && s.path === BUSINESS_PATH)).toBe(true));
+  // Let the prefill settle into the form before it is driven.
+  await waitFor(() => expect(screen.getByLabelText("Business name")).toBeInTheDocument());
+  await new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+const form = () => screen.getByRole("region", { name: /set up manually/i });
+const currency = () => within(form()).getByLabelText("Currency") as HTMLInputElement | HTMLSelectElement;
+const finish = () => within(form()).getByRole("button", { name: /finish setup/i });
+const patches = (sent: Sent[]) => sent.filter((s) => s.method === "PATCH");
+
+function fill(values: { name?: string; currency?: string; timezone?: string }) {
+  if (values.name !== undefined) fireEvent.change(within(form()).getByLabelText("Business name"), { target: { value: values.name } });
+  if (values.currency !== undefined) fireEvent.change(currency(), { target: { value: values.currency } });
+  if (values.timezone !== undefined) fireEvent.change(within(form()).getByLabelText("Timezone"), { target: { value: values.timezone } });
+}
+
+const VALID = { name: "Point Fortin Pastries", timezone: "America/Port_of_Spain" };
+
+const KEY = "kf_signup_choice";
+const FRESH = { ...STORED, currency: "TTD" };
+
+beforeEach(() => {
+  window.localStorage.clear();
+  window.localStorage.setItem("kf_business_id", BIZ);
+  router.replace.mockReset();
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+const carry = (value: unknown) => window.localStorage.setItem(KEY, typeof value === "string" ? value : JSON.stringify(value));
+const select = () => currency() as HTMLSelectElement;
+const sentCurrency = (sent: Sent[]) => patches(sent).map((p) => p.body?.currency);
+
+describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is the manual setup's currency", () => {
+  it("MC-01 RED-BEFORE: a carried USD is what the select shows, though the server answers TTD", async () => {
+    carry({ plan: "FLOW", currency: "USD" });
+    const sent = stubRoutes(ownerRoutes(FRESH));
+    await mount(sent);
+    expect(select().value).toBe("USD");
+    // Still the real select of exactly TTD and USD (D-242), so the owner can change it.
+    expect(Array.from(select().options).map((o) => o.value)).toEqual(["", "TTD", "USD"]);
+  });
+
+  it("MC-02 RED-BEFORE: finishing without touching it saves USD", async () => {
+    carry({ plan: "FLOW", currency: "USD" });
+    const sent = stubRoutes(ownerRoutes(FRESH));
+    await mount(sent);
+    fill(VALID);
+    fireEvent.click(finish());
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
+    expect(sentCurrency(sent)).toEqual(["USD"]);
+  });
+
+  it("MC-03 control: the owner changes it to TTD, and TTD is what is sent", async () => {
+    carry({ plan: "KEYFLOW", currency: "USD" });
+    const sent = stubRoutes(ownerRoutes({ ...STORED, currency: "USD" }));
+    await mount(sent);
+    fill({ ...VALID, currency: "TTD" });
+    expect(select().value).toBe("TTD");
+    fireEvent.click(finish());
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
+    expect(sentCurrency(sent)).toEqual(["TTD"]);
+  });
+
+  it("MC-04 RED-BEFORE: after a successful save the carried choice is gone, and the form loads the server's currency", async () => {
+    carry({ plan: "FLOW", currency: "USD" });
+    const sent = stubRoutes(ownerRoutes(FRESH, { [`POST ${COMPLETE_PATH}`]: { status: 500, body: { message: "Internal server error" } } }));
+    await mount(sent);
+    fill(VALID);
+    fireEvent.click(finish());
+    // The profile PATCH succeeds (USD saved); setup's completion is refused, so the form stays.
+    await waitFor(() => expect(sentCurrency(sent)).toEqual(["USD"]));
+    await waitFor(() => expect(sent.some((s) => s.method === "POST" && s.path === COMPLETE_PATH)).toBe(true));
+    expect(window.localStorage.getItem(KEY), "cleared once the profile is saved").toBeNull();
+    cleanup();
+    // A later visit to the step: the owner's saved TTD (the server's) is shown, not the old carried USD.
+    const again = stubRoutes(ownerRoutes(FRESH));
+    await mount(again);
+    expect(select().value).toBe("TTD");
+  });
+
+  it("MC-04b RED-BEFORE: a finished setup clears the carried choice", async () => {
+    carry({ plan: "FLOW", currency: "USD" });
+    const sent = stubRoutes(ownerRoutes({ ...STORED, currency: "USD" }));
+    await mount(sent);
+    fill(VALID);
+    fireEvent.click(finish());
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
+    expect(window.localStorage.getItem(KEY)).toBeNull();
+  });
+
+  it.each([
+    ["the server's TTD", FRESH, "TTD"],
+    ["nothing chosen for a business with no currency", STORED, ""],
+  ])("MC-05 control: nothing carried: %s", async (_label, business, shown) => {
+    const sent = stubRoutes(ownerRoutes(business));
+    await mount(sent);
+    expect(select().value).toBe(shown);
+  });
+
+  it.each([
+    ["EUR", { plan: "FLOW", currency: "EUR" }],
+    ["lower-case usd", { plan: "FLOW", currency: "usd" }],
+    ["no currency", { plan: "FLOW" }],
+    ["not JSON", "USD"],
+  ])("MC-06 control: a carried %s is ignored", async (_label, value) => {
+    carry(value);
+    const sent = stubRoutes(ownerRoutes(FRESH));
+    await mount(sent);
+    expect(select().value).toBe("TTD");
+  });
+
+  it("MC-07 RED-BEFORE: sign-up opened from /pricing's Flow in USD, then the manual step, shows USD", async () => {
+    nav.searchParams = new URLSearchParams("plan=FLOW&currency=USD");
+    window.history.replaceState(null, "", "/auth/signup?plan=FLOW&currency=USD");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 404, headers: { "content-type": "application/json" } })));
+    const signup = render(<AuthSignup />);
+    await screen.findByText("Plan picked on the pricing page: Flow, in US dollars.");
+    signup.unmount();
+    vi.unstubAllGlobals();
+    const sent = stubRoutes(ownerRoutes(FRESH));
+    await mount(sent);
+    expect(select().value).toBe("USD");
+  });
+});
