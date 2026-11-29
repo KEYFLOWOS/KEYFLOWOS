@@ -67,6 +67,11 @@ describe("SEC-CAT-7 the stock read follows the member's revenue level", () => {
   it("level not known (the access read failed): no inventory read", async () => {
     access.modules = null;
     const { result } = renderHook(() => useStoreData());
+    // P297: the absence is checked only once the access read was asked and has answered (failed); before that, no
+    // read is expected whatever the hook does
+    await waitFor(() => expect(api.apiGet.mock.calls.some((c) => String(c[0]).endsWith("/my-access"))).toBe(true));
+    const accessRead = api.apiGet.mock.results[api.apiGet.mock.calls.findIndex((c) => String(c[0]).endsWith("/my-access"))];
+    await expect(accessRead.value, "the access read did not fail").resolves.toMatchObject({ data: null, error: "unavailable" });
     await waitFor(() => expect(result.current.loading).toBe(false));
     await new Promise((r) => setTimeout(r, 50));
     expect(inventoryReads()).toBe(0);

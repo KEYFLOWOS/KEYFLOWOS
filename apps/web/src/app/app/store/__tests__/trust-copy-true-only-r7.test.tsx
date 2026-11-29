@@ -36,6 +36,7 @@ import { FaqManager } from "../components/faq-manager";
 import { MerchandisingMode } from "../components/merchandising-mode";
 import { useStoreAiHub, generateStoreSuggestions } from "../hooks/use-store-ai-hub";
 import { ALLOWED, onStore, strings, textNodes } from "./trust-copy-allowlist";
+import { openEveryOptionList } from "./open-every-option";
 
 afterEach(() => cleanup());
 
@@ -158,7 +159,7 @@ describe("R7-1: each kind named as /book names it, with its verbs", () => {
     const panel = button.parentElement!.parentElement!;
     fireEvent.click(button);
     await waitFor(() => expect(within(panel).queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-    for (const b of within(panel).queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
+    openEveryOptionList(panel);
     await new Promise((r) => setTimeout(r, 300));
     const t = (panel.textContent ?? "").replace(/\s+/g, " ");
     expect(t).toMatch(/Browse 2 services\. Buy online\./);
@@ -322,7 +323,7 @@ describe("R7-5: the AI Hero Copy panel", () => {
   it("never 'Explore Collection' or 'Shop Now' for services only, booked or bought", async () => {
     for (const props of [{ servicesCount: 2 }, { orderableServicesCount: 2 }, { servicesCount: 1, orderableServicesCount: 1 }]) {
       await hero(props);
-      for (const b of screen.queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
+      openEveryOptionList();
       await new Promise((r) => setTimeout(r, 300));
       expect(text(), JSON.stringify(props)).not.toMatch(/Explore Collection|Shop Now|Shop Today/);
       cleanup();
@@ -419,7 +420,7 @@ describe("R7-8: the allowlist over large and described stores, and every mix", (
     for (const sh of SHAPES) {
       render(<AiHeroCopyPanel storeName="Pepper Co" onApply={() => {}} {...sh.hero} />);
       await generate("Generate");
-      for (const b of screen.queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
+      openEveryOptionList();
       await new Promise((r) => setTimeout(r, 300));
       expect(unknown(textNodes()), sh.name).toEqual([]);
       cleanup();

@@ -157,6 +157,9 @@ describe("MINOR-1: the store's trust row with no trust line", () => {
     window.localStorage.clear();
     render(<PublicBookingPage />);
     const wishlist = await screen.findByTitle("Wishlist");
+    // P297: every read the page made (the gateway list included) has answered before "no trust line" is checked
+    await waitFor(() => expect(api.apiGet.mock.calls.some((c) => String(c[0]).startsWith("/site/storefront/public/pepper-co/gateways"))).toBe(true));
+    await Promise.all(api.apiGet.mock.results.map((r) => r.value));
     await new Promise((r) => setTimeout(r, 20));
     expect(text()).not.toMatch(/Payments by|Orders Completed|Today:/); // no trust line at all
     const group = wishlist.parentElement!;

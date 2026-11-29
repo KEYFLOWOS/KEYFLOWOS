@@ -34,6 +34,7 @@ import { FaqManager } from "../components/faq-manager";
 import { MerchandisingMode } from "../components/merchandising-mode";
 import { useStoreAiHub } from "../hooks/use-store-ai-hub";
 import { ALLOWED, onStore, strings, textNodes } from "./trust-copy-allowlist";
+import { openEveryOptionList } from "./open-every-option";
 
 afterEach(() => cleanup());
 
@@ -51,7 +52,7 @@ async function generate(label: string) {
 async function heroAll(props: { productsCount?: number; servicesCount?: number }) {
   render(<AiHeroCopyPanel storeName="Pepper Co" onApply={() => {}} {...props} />);
   await generate("Generate");
-  for (const b of screen.queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
+  openEveryOptionList();
   await new Promise((r) => setTimeout(r, 300));
 }
 

@@ -24,6 +24,7 @@ import { liveProducts, bookableServices } from "../storefront-counts";
 import { DesignMode } from "../components/design-mode";
 import { AiContentPanel, HAS_PLACEHOLDER } from "../components/ai-content-panel";
 import { useStoreAiHub } from "../hooks/use-store-ai-hub";
+import { openEveryOptionList } from "./open-every-option";
 
 afterEach(() => cleanup());
 
@@ -77,7 +78,7 @@ describe("R6B-2: the Design tab's AI Hero Copy panel counts the storefront", () 
     fireEvent.click(button);
     await screen.findByText(/Generating/);
     await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-    for (const b of within(panel).queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
+    openEveryOptionList(panel);
     await new Promise((r) => setTimeout(r, 300));
     return (panel.textContent ?? "").replace(/\s+/g, " ");
   };
