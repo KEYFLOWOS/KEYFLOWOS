@@ -110,26 +110,52 @@ export default function KeyWorkerPage() {
     }
   }, [businessId, logLimit]);
 
-  const loadLogs = useCallback(async () => {
+  useEffect(() => {
     if (!businessId) return;
-    setLogLoading(true);
-    try {
-      const res = await fetchAiExecutionLogs(businessId, { limit: logLimit });
-      if (res.data) setExecutionLogs(res.data ?? []);
-    } catch {
-      // silently fail
-    } finally {
-      setLogLoading(false);
-    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const [cmdRes, appRes, govRes, logRes, cfgRes] = await Promise.all([
+          apiGet<KeyCommand[]>(`/ai/businesses/${businessId}/key/commands`),
+          apiGet<{ items: ApprovalItem[] }>(`/ai/businesses/${businessId}/ai/approvals`),
+          apiGet<{ mode?: string; maxAutoTier?: number; blockedTools?: string[] }>(`/ai/businesses/${businessId}/ai/governance`),
+          fetchAiExecutionLogs(businessId, { limit: logLimit }),
+          fetchAgentConfig(businessId),
+        ]);
+        if (cancelled) return;
+        if (cmdRes.data) setCommands(cmdRes.data.slice(0, 20));
+        if (appRes.data) setApprovals(appRes.data.items ?? []);
+        if (govRes.data) setGovernance(govRes.data);
+        if (logRes.data) setExecutionLogs(logRes.data ?? []);
+        if (cfgRes.data) setAgentConfig(cfgRes.data);
+      } catch {
+        // silently fail
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId, logLimit]);
 
   useEffect(() => {
-    load();
-  }, [load]);
-
-  useEffect(() => {
-    loadLogs();
-  }, [loadLogs]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchAiExecutionLogs(businessId, { limit: logLimit });
+        if (!cancelled && res.data) setExecutionLogs(res.data ?? []);
+      } catch {
+        // silently fail
+      } finally {
+        if (!cancelled) setLogLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, logLimit]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

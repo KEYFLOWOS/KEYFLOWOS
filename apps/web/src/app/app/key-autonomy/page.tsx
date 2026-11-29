@@ -26,15 +26,11 @@ const TABS: { key: string; label: string; status?: KeyActionProposalStatus }[] =
 export default function KeyAutonomyPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [businessId, setBusinessId] = useState<string | null>(null);
+  const [businessId] = useState<string | null>(() => getStoredBusinessId() ?? null);
   const [proposals, setProposals] = useState<KeyActionProposal[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(businessId));
   const [error, setError] = useState<string | null>(null);
   const activeTab = searchParams.get("tab") || "all";
-
-  useEffect(() => {
-    setBusinessId(getStoredBusinessId() ?? null);
-  }, []);
 
   const load = async () => {
     if (!businessId) return;
@@ -55,12 +51,27 @@ export default function KeyAutonomyPage() {
   };
 
   useEffect(() => {
-    if (!businessId) {
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      const tab = TABS.find((t) => t.key === activeTab);
+      const { data, error: apiError } = await listKeyActionProposals(
+        businessId,
+        tab?.status ? { status: tab.status } : {},
+      );
+      if (cancelled) return;
+      if (apiError || !data) {
+        setError(apiError || "Failed to load proposals");
+        setProposals([]);
+      } else {
+        setError(null);
+        setProposals(data);
+      }
       setLoading(false);
-      return;
-    }
-    void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId, activeTab]);
 
   const handleTabChange = (key: string) => {

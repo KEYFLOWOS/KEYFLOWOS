@@ -119,17 +119,17 @@ function getTodayName(): string {
 export function DailyPlan({ businessId }: { businessId: string }) {
   const router = useRouter();
   const [plan, setPlan] = useState<WeeklyPlanData | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => Boolean(businessId));
   const [expanded, setExpanded] = useState(false);
   const [error, setError] = useState(false);
   const [executingBlock, setExecutingBlock] = useState<number | null>(null);
   const [completedBlocks, setCompletedBlocks] = useState<Set<number>>(new Set());
-  const [hasAutoLoaded, setHasAutoLoaded] = useState(false);
 
   const loadPlan = useCallback(async () => {
-    if (plan || loading) return;
+    if (!businessId) return;
     setLoading(true);
     setError(false);
+    setPlan(null);
     try {
       const res = await apiGet<RawPlanResponse>(
         `/ai/businesses/${encodeURIComponent(businessId)}/ai/strategic/weekly-plan`,
@@ -144,14 +144,33 @@ export function DailyPlan({ businessId }: { businessId: string }) {
     } finally {
       setLoading(false);
     }
-  }, [plan, loading, businessId]);
+  }, [businessId]);
 
   useEffect(() => {
-    if (!hasAutoLoaded && businessId) {
-      setHasAutoLoaded(true);
-      loadPlan();
-    }
-  }, [hasAutoLoaded, businessId, loadPlan]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await apiGet<RawPlanResponse>(
+          `/ai/businesses/${encodeURIComponent(businessId)}/ai/strategic/weekly-plan`,
+        );
+        if (cancelled) return;
+        if (res.data) {
+          setPlan(normalizePlan(res.data as RawPlanResponse));
+          setError(false);
+        } else {
+          setError(true);
+        }
+      } catch {
+        if (!cancelled) setError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   /*
    * V1-31c (the V1-31b companion): a block's toolName/toolArgs come from the
@@ -216,7 +235,7 @@ export function DailyPlan({ businessId }: { businessId: string }) {
             Could not generate plan right now
           </p>
           <button
-            onClick={() => { setPlan(null); setError(false); setHasAutoLoaded(false); }}
+            onClick={() => { void loadPlan(); }}
             className="text-[10px] mt-2 px-3 py-1.5 rounded-lg min-h-[28px]"
             style={{ background: "hsl(var(--kf-muted) / 0.1)", color: "hsl(var(--kf-accent1))" }}
           >

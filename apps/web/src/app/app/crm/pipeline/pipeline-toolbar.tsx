@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -548,7 +548,7 @@ function AddContactControl({
   onQuickCreate?: (data: { firstName: string; lastName?: string; email?: string; phone?: string; companyName?: string; ageGroup?: string }) => Promise<string | null>;
   onOpenFullForm: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => quickAddPending);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -558,20 +558,16 @@ function AddContactControl({
   const [showMore, setShowMore] = useState(false);
   const [saving, setSaving] = useState(false);
   // SWP-CONTACT-QUICKADD (BUG-009): the reason a save was refused, shown in the dialog; what was typed stays.
-  const [refusal, setRefusal] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  // A refusal's reason belongs to what was typed when it was refused: it clears when a field changes or the dialog
+  // is opened again (the draft itself is kept on close, as before). SWP-CONTACT-QUICKADD review MINOR-1, M4.
+  const draftKey = `${open}\0${firstName}\0${lastName}\0${email}\0${phone}\0${company}\0${ageGroup}`;
+  const [refusalState, setRefusalState] = useState<{ message: string; key: string } | null>(null);
+  const refusal = refusalState && refusalState.key === draftKey ? refusalState.message : null;
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const firstRef = useRef<HTMLInputElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
   useOverlayLayer(open && mounted && Boolean(onQuickCreate), dialogRef, () => setOpen(false));
-
-  useEffect(() => setMounted(true), []);
-
-  // A refusal's reason belongs to what was typed when it was refused: it clears when a field changes or the dialog
-  // is opened again (the draft itself is kept on close, as before). SWP-CONTACT-QUICKADD review MINOR-1, M4.
-  useEffect(() => {
-    setRefusal(null);
-  }, [open, firstName, lastName, email, phone, company, ageGroup]);
 
   useEffect(() => {
     if (!open) return;
@@ -593,14 +589,14 @@ function AddContactControl({
     setCompany("");
     setAgeGroup("");
     setShowMore(false);
-    setRefusal(null);
+    setRefusalState(null);
   }, []);
 
   const handleQuick = useCallback(async () => {
     if (!onQuickCreate || saving) return;
     if (!firstName.trim() && !lastName.trim() && !email.trim() && !phone.trim()) return;
     setSaving(true);
-    setRefusal(null);
+    setRefusalState(null);
     try {
       // onQuickCreate answers the refusal's reason, or null when the customer was saved (SWP-CONTACT-QUICKADD:
       // a refused save keeps the dialog open with what was typed, BUG-009; Company is sent, BUG-034).
@@ -613,7 +609,7 @@ function AddContactControl({
         ageGroup: ageGroup || undefined,
       });
       if (refused) {
-        setRefusal(refused);
+        setRefusalState({ message: refused, key: draftKey });
         return;
       }
       reset();
@@ -621,7 +617,7 @@ function AddContactControl({
     } finally {
       setSaving(false);
     }
-  }, [onQuickCreate, saving, firstName, lastName, email, phone, company, ageGroup, reset]);
+  }, [onQuickCreate, saving, firstName, lastName, email, phone, company, ageGroup, draftKey, reset]);
 
   const onFieldKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
@@ -631,11 +627,8 @@ function AddContactControl({
   };
 
   useEffect(() => {
-    // Mounted after the request was made (the module listener above kept it): open now.
-    if (quickAddPending) {
-      quickAddPending = false;
-      setOpen(true);
-    }
+    // Pending pre-mount request was already consumed by useState(() => quickAddPending).
+    quickAddPending = false;
     const onOpen = () => {
       quickAddPending = false;
       setOpen(true);
