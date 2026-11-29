@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type MockInstance } from 'vitest';
 import { ForbiddenException } from '@nestjs/common';
 import { SettingsAdapterService } from './settings-adapter.service';
 import { IdentityService } from '../../identity/identity.service';
@@ -143,7 +143,7 @@ describe('SettingsAdapterService — the D-11 owner rule on the command actor (R
   const OWNER_ONLY = new ForbiddenException('Only the business owner can edit the business profile').message;
   let service: SettingsAdapterService;
   let identity: IdentityService;
-  let updateBusiness: ReturnType<typeof vi.spyOn>;
+  let updateBusiness: MockInstance;
   let prisma: any;
 
   const cmd = (action: string, userId: unknown, parameters: Record<string, unknown>): ConnectorCommand => ({

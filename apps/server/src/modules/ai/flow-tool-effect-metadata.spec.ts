@@ -68,7 +68,8 @@ const EFFECT_CLASS_RANK: Record<ValidEffectClass, number> = {
   DESTRUCTIVE: 4,
 };
 
-export interface ToolWithMetadata extends Omit<FlowTool, 'effectClass'> {
+export interface ToolWithMetadata
+  extends Omit<FlowTool, 'effectClass' | 'idempotency' | 'reversibility' | 'contractVersion'> {
   effectClass?: unknown;
   idempotency?: unknown;
   reversibility?: unknown;
