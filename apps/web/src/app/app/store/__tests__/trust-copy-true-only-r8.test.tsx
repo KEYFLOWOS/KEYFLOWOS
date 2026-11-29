@@ -14,7 +14,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, renderHook, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, renderHook, waitFor } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
@@ -30,6 +30,7 @@ import { FaqManager } from "../components/faq-manager";
 import { PolicyEditor } from "../components/policy-editor";
 import { useStoreAiHub, generateStoreSuggestions } from "../hooks/use-store-ai-hub";
 import { onStore } from "./trust-copy-allowlist";
+import { settle } from "@/test/settle";
 
 afterEach(() => cleanup());
 
@@ -38,7 +39,7 @@ async function generate(label: string) {
   fireEvent.click(screen.getByText(label));
   await screen.findByText(/Generating/);
   await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-  await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+  await settle(50); // P297: the wait runs inside act
 }
 const PLACEHOLDERS = [
   { id: "a", question: "Refunds?", answer: "[your refund policy]", order: 0 },

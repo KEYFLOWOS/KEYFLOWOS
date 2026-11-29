@@ -126,14 +126,18 @@ async function pendingSaysNothing() {
 }
 
 describe("the trust bar", () => {
+  // P297: the bar renders nothing when it has no line (trust-bar.tsx returns null), so each absence below is checked
+  // on a bar shown with a true line (today's hours): a bar that rendered nothing would pass any absence.
   // P320 R3 (NIT, M17): with no slug there is no read, but the bar is read again 10 s later too (fake time), so a claim a
   // timer brings in later is caught
   it("renders none of the owner-picked rails, at once and 10 s later", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     try {
-      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" configuredRails={ALL_RAILS} />);
+      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" configuredRails={ALL_RAILS} businessHoursToday="09:00 – 17:00" />);
+      expect(text(), "the trust bar did not render").toMatch(/Today: 09:00 – 17:00/);
       expectNoneOf(UNVERIFIED, "the trust bar (owner rails)");
       await laterStill();
+      expect(text(), "the trust bar did not stay rendered").toMatch(/Today: 09:00 – 17:00/);
       expectNoneOf(UNVERIFIED, "the trust bar (owner rails), 10 s later");
     } finally {
       vi.useRealTimers();
@@ -143,9 +147,11 @@ describe("the trust bar", () => {
   it("its defaults claim no secure checkout, no instant confirmation and no secure payments, at once and 10 s later", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     try {
-      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge />);
+      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge businessHoursToday="09:00 – 17:00" />);
+      expect(text(), "the trust bar did not render").toMatch(/Today: 09:00 – 17:00/);
       expectNoneOf(UNVERIFIED, "the trust bar (defaults)");
       await laterStill();
+      expect(text(), "the trust bar did not stay rendered").toMatch(/Today: 09:00 – 17:00/);
       expectNoneOf(UNVERIFIED, "the trust bar (defaults), 10 s later");
     } finally {
       vi.useRealTimers();
@@ -292,6 +298,9 @@ describe("item details, order confirmation, product page, public booking form", 
 
   it("the public booking form claims no 'Secure & Encrypted' and no 'Instant confirmation'", () => {
     render(<PublicBookPage />);
+    // P297: the form itself is shown (its heading and its time field), not an empty or loading page
+    expect(screen.getByRole("heading", { level: 1, name: "Book a session with KeyFlowOS" })).toBeTruthy();
+    expect(screen.getByPlaceholderText("2025-12-01T15:00:00Z")).toBeTruthy();
     expectNoneOf(UNVERIFIED, "the public booking form");
   });
 });
@@ -299,6 +308,9 @@ describe("item details, order confirmation, product page, public booking form", 
 describe("the owner's store editor", () => {
   it("offers no Trust Rails picker", () => {
     render(<MerchandisingPanel config={{ merchandising: { trustRails: ["verified_business"] } } as never} products={[]} services={[]} onConfigChange={vi.fn()} onSave={vi.fn()} saving={false} />);
+    // P297: the panel itself is shown (its other sections), so the picker's absence is not an empty render
+    expect(screen.getByText("Item Badges")).toBeTruthy();
+    expect(screen.getByText("Promotions Banner")).toBeTruthy();
     expect(screen.queryByText("Trust Rails")).toBeNull();
     expect(screen.queryByText("Verified Business")).toBeNull();
   });
