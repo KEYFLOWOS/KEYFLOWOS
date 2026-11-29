@@ -28,9 +28,10 @@
  *   CFP-04  a USD cart of a store with no PayPal configured (the list leaves
  *           it out) is not offered PayPal; control: a USD cart whose list
  *           carries PayPal is offered it, as the default
- *   CFP-05  while the list is pending (never answers) or failed ({data:null,
- *           error}), a USD cart and a TTD cart list no PayPal, PayPal is never
- *           the default, and placing the order sends 'cash'
+ *   CFP-05  while the list is pending (never answers), failed ({data:null,
+ *           error}) or rejected (apiGet throws: the hook's .catch), a USD cart
+ *           and a TTD cart list no PayPal, PayPal is never the default, and
+ *           placing the order sends 'cash'
  *   CFP-06  PayPal chosen from a USD list that carries it, then the cart's
  *           currency becomes TTD and the new list leaves PayPal out: PayPal is
  *           no longer listed and the order is not sent to PayPal (the guard
@@ -208,6 +209,10 @@ describe("storefront checkout: PayPal only where the server lists it (W10-PAYPAL
     ["pending", "TTD", () => apiGet.mockImplementation(() => new Promise(() => undefined))],
     ["failed", "USD", () => apiGet.mockResolvedValue({ data: null, error: "Network error" })],
     ["failed", "TTD", () => apiGet.mockResolvedValue({ data: null, error: "Network error" })],
+    // P338 R1 (review B NIT): apiGet rejecting (it throws rather than answering {data:null}) goes through the hook's
+    // .catch, which must also leave PayPal out.
+    ["rejected", "USD", () => apiGet.mockRejectedValue(new Error("Failed to fetch"))],
+    ["rejected", "TTD", () => apiGet.mockRejectedValue(new Error("Failed to fetch"))],
   ])("CFP-05 (W11-STOREFRONT-PAYPAL-LIST, D-106, D-138): while the gateway answer is %s, a %s cart lists no PayPal, PayPal is never the default, and the order sends cash", async (state, currency, arrange) => {
     arrange();
     const onSubmit = toPaymentStep(currency);
