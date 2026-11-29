@@ -13,6 +13,7 @@ import { render, screen, waitFor, cleanup, act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { clearStoredBusinessId, selectBusiness } from "@/lib/workspace";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_whs_x";
 const BIZ_Y = "biz_whs_y";
@@ -138,7 +139,7 @@ describe("WEDGE-HIDE-STORE: the legacy-modules helper (fail closed, per business
       act(() => selectBusiness(BIZ_Y));
       await waitFor(() => expect(probe()).toBe("not-legacy"));
       api.release(BIZ);
-      await new Promise((r) => setTimeout(r, 100));
+      await settle(100); // P297: the wait runs inside act
       expect(probe()).toBe("not-legacy");
     } finally {
       api.releaseAll();
@@ -149,7 +150,7 @@ describe("WEDGE-HIDE-STORE: the legacy-modules helper (fail closed, per business
     window.localStorage.clear();
     const api = serve({});
     await mountProbe();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(probe()).toBe("not-legacy");
     expect(api.paths).toEqual([]);
   });
@@ -327,7 +328,7 @@ describe("WEDGE-HIDE-STORE repair round 2 (confirmation reviews at 1899e532)", (
     cleanup();
     await mountProbe();
     expect(probe()).toBe("legacy");
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(api.paths).toEqual([`/identity/businesses/${BIZ}/legacy-modules`]);
   });
 });

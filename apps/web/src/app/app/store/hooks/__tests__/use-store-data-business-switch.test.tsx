@@ -27,6 +27,7 @@ vi.mock("@/hooks/use-module-events", () => ({ useModuleEmit: () => vi.fn() }));
 vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }) }));
 
 import { useStoreData } from "../use-store-data";
+import { settle } from "@/test/settle";
 
 const A = "biz_A";
 const B = "biz_B";
@@ -69,7 +70,7 @@ async function loadOnAThenSelectB(how: "event" | "storage") {
   const hook = renderHook(() => useStoreData());
   await waitFor(() => expect(hook.result.current.commerceProducts.map((p) => p.id)).toEqual([`p_${A}`]));
   await waitFor(() => expect(api.apiGet.mock.calls.some((c) => c[0] === `/identity/businesses/${A}/my-access`)).toBe(true));
-  await new Promise((r) => setTimeout(r, 30));
+  await settle(30); // P297: the wait runs inside act
   expect(inventoryReads(A), "no stock read on A (revenue none)").toBe(0);
   act(() => {
     ws.businessId = B;
@@ -83,7 +84,7 @@ describe.each(["event", "storage"] as const)("Your page follows a business switc
   it("the reviewer's probe: once B's level (admin) is known, no stock read is made for A", async () => {
     await loadOnAThenSelectB(how);
     await act(async () => { releaseBAccess(); await new Promise((r) => setTimeout(r, 20)); });
-    await new Promise((r) => setTimeout(r, 100));
+    await settle(100); // P297: the wait runs inside act
     expect(inventoryReads(A), "GET /marketplace/businesses/biz_A/inventory under B's level").toBe(0);
   });
 
@@ -91,7 +92,7 @@ describe.each(["event", "storage"] as const)("Your page follows a business switc
     const { result } = await loadOnAThenSelectB(how);
     await waitFor(() => expect(result.current.businessId).toBe(B));
     await waitFor(() => expect(result.current.commerceProducts.map((p) => p.id)).toEqual([`p_${B}`]));
-    await new Promise((r) => setTimeout(r, 30));
+    await settle(30); // P297: the wait runs inside act
     expect(inventoryReads(A), "a stock read for A after the switch").toBe(0);
     expect(inventoryReads(B), "B's stock before B's level is known").toBe(0);
     await act(async () => { releaseBAccess(); await new Promise((r) => setTimeout(r, 20)); });

@@ -37,6 +37,7 @@ import { MerchandisingMode } from "../components/merchandising-mode";
 import { useStoreAiHub, generateStoreSuggestions } from "../hooks/use-store-ai-hub";
 import { ALLOWED, onStore, strings, textNodes } from "./trust-copy-allowlist";
 import { openEveryOptionList } from "./open-every-option";
+import { settle } from "@/test/settle";
 
 afterEach(() => cleanup());
 
@@ -46,7 +47,7 @@ async function generate(label: string) {
   fireEvent.click(screen.getByText(label));
   await screen.findByText(/Generating/);
   await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-  await new Promise((r) => setTimeout(r, 50));
+  await settle(50); // P297: the wait runs inside act
 }
 function hubTool(id: string) {
   const { result } = renderHook(() => useStoreAiHub());
@@ -160,7 +161,7 @@ describe("R7-1: each kind named as /book names it, with its verbs", () => {
     fireEvent.click(button);
     await waitFor(() => expect(within(panel).queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
     openEveryOptionList(panel);
-    await new Promise((r) => setTimeout(r, 300));
+    await settle(300); // P297: the wait runs inside act
     const t = (panel.textContent ?? "").replace(/\s+/g, " ");
     expect(t).toMatch(/Browse 2 services\. Buy online\./);
     expect(t).not.toMatch(/Shop Now|Explore Collection|\bproducts?\b|Book Today/);
@@ -324,7 +325,7 @@ describe("R7-5: the AI Hero Copy panel", () => {
     for (const props of [{ servicesCount: 2 }, { orderableServicesCount: 2 }, { servicesCount: 1, orderableServicesCount: 1 }]) {
       await hero(props);
       openEveryOptionList();
-      await new Promise((r) => setTimeout(r, 300));
+      await settle(300); // P297: the wait runs inside act
       expect(text(), JSON.stringify(props)).not.toMatch(/Explore Collection|Shop Now|Shop Today/);
       cleanup();
     }
@@ -334,7 +335,7 @@ describe("R7-5: the AI Hero Copy panel", () => {
     for (const props of [{ productsCount: 1 }, { packagesCount: 1 }]) {
       await hero(props);
       fireEvent.click(screen.getAllByText(/^\d+ options?$/).at(-1)!);
-      await new Promise((r) => setTimeout(r, 300));
+      await settle(300); // P297: the wait runs inside act
       expect(text(), JSON.stringify(props)).toMatch(/Explore Collection/);
       cleanup();
     }
@@ -421,7 +422,7 @@ describe("R7-8: the allowlist over large and described stores, and every mix", (
       render(<AiHeroCopyPanel storeName="Pepper Co" onApply={() => {}} {...sh.hero} />);
       await generate("Generate");
       openEveryOptionList();
-      await new Promise((r) => setTimeout(r, 300));
+      await settle(300); // P297: the wait runs inside act
       expect(unknown(textNodes()), sh.name).toEqual([]);
       cleanup();
     }

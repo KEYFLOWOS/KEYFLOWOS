@@ -41,6 +41,7 @@ vi.mock("@/lib/workspace", () => ({
 
 import { useExpensesData } from "../components/use-expenses-data";
 import { receiptKind } from "../components/expense-form-sidesheet";
+import { settle } from "@/test/settle";
 
 const ok = <T,>(data: T) => ({ data, error: null });
 function expense(id: string): Expense {
@@ -97,7 +98,7 @@ describe("R9-2: a filter change while on page 2 ends on page 1 with the new filt
     act(() => result.current.setFilterCategory("cat_X"));
     await waitFor(() => expect(result.current.expenses.map((e) => e.id)).toEqual(["cat_X_p1"]));
     await act(async () => { releasePage2(); });
-    await new Promise((r) => setTimeout(r, 30));
+    await settle(30); // P297: the wait runs inside act
     recording = false;
     const everyRow = applied.flat();
     expect(everyRow, `no rendered state holds the stale page-2 reply (states: ${JSON.stringify(applied)})`).not.toContain("cat_X_p2");

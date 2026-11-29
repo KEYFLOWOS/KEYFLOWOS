@@ -22,6 +22,7 @@ vi.mock("@/hooks/use-module-events", () => ({ useModuleEmit: () => vi.fn() }));
 vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }) }));
 
 import { useStoreData } from "../use-store-data";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_store_scope_1";
 const INVENTORY = `/marketplace/businesses/${BIZ}/inventory`;
@@ -58,7 +59,7 @@ describe("SEC-CAT-7 the stock read follows the member's revenue level", () => {
     const { result } = renderHook(() => useStoreData());
     await waitFor(() => expect(api.apiGet.mock.calls.some((c) => String(c[0]).endsWith("/my-access"))).toBe(true));
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(inventoryReads()).toBe(0);
     expect(result.current.stockByProduct).toBeNull();
   });
@@ -72,7 +73,7 @@ describe("SEC-CAT-7 the stock read follows the member's revenue level", () => {
     const accessRead = api.apiGet.mock.results[api.apiGet.mock.calls.findIndex((c) => String(c[0]).endsWith("/my-access"))];
     await expect(accessRead.value, "the access read did not fail").resolves.toMatchObject({ data: null, error: "unavailable" });
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(inventoryReads()).toBe(0);
   });
 

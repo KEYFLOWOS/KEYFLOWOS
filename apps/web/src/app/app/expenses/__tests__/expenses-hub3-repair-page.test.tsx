@@ -67,6 +67,7 @@ vi.mock("@/lib/workspace", () => ({
 import { toast } from "sonner";
 import ExpensesInboxPage from "../page";
 import { useExpensesData } from "../components/use-expenses-data";
+import { settle } from "@/test/settle";
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const REFUSED = { data: null, error: "Insufficient permissions: expenses requires read access (you have none)", status: 403 };
@@ -327,7 +328,7 @@ describe("COR MINOR-6: the Recurring builder opens only on a new click", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     fireEvent.click(screen.getByRole("tab", { name: "Recurring" }));
     await screen.findByText(/no recurring expenses/i);
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

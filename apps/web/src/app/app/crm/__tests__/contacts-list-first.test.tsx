@@ -59,6 +59,7 @@ import { GuideProvider } from "@/contexts/guide-context";
 import { TtsProvider } from "@/components/tts";
 import { KeyChatProvider } from "@/components/key/chat";
 import { GenomeProvider } from "@/contexts/genome-context";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_clf";
 /** Ada has a next action (Contacts requiring action); Ben has none (All contacts). */
@@ -175,7 +176,7 @@ describe("CONTACTS-LIST-FIRST (D-289, C8): the customer list comes first", () =>
     const rows = await screen.findAllByRole("option", { name: /byron|baker/i }, T);
     // Wait until the next actions have been read, so every card that main would draw is drawn.
     await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([u]) => String(u).includes("/next-actions"))).toBe(true), T);
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     const before = movedMarkers().filter(({ el }) => precedes(el, rows[0])).map(({ name }) => name);
     expect(before, "moved cards drawn before the first list row").toEqual([]);
   });

@@ -30,7 +30,7 @@
  */
 import type { ReactElement } from "react";
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
-import { render, screen, cleanup, act } from "@testing-library/react";
+import { render, screen, cleanup, act, waitFor } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { hydrateRoot, type Root } from "react-dom/client";
 
@@ -212,7 +212,7 @@ describe("FU-SIDESHEET-MOBILE-OFFSET: the shared SideSheet mounted open on a pho
     const first = seen.find((x) => x.who === "panel" && x.attr === "style")?.value ?? "";
     expect(first, "it slides in from the right").toMatch(/translateX\(100%\)|translate3d\(100%/);
     // ...and comes to rest at x: 0.
-    await vi.waitFor(() => expect(xOffset(panel.style.transform), `the panel's transform is "${panel.style.transform}"`).toBe("none"), {
+    await waitFor(() => expect(xOffset(panel.style.transform), `the panel's transform is "${panel.style.transform}"`).toBe("none"), {
       timeout: 4_000,
       interval: 50,
     });
@@ -250,7 +250,7 @@ describe("FU-SIDESHEET-MOBILE-OFFSET: the shared SideSheet mounted open on a pho
     const { panel } = await mountRecordingLayouts(sheet, "Order KF-1042");
     expect(panel.style.transform, "it began its slide from the right").toMatch(/translateX\((?!0)/);
     await act(async () => turnScreen(true));
-    await vi.waitFor(
+    await waitFor(
       () => {
         const t = panel.style.transform;
         expect(xOffset(t), `the panel's transform is "${t}"`).toBe("none");

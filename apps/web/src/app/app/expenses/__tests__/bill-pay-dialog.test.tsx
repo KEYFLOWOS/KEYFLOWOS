@@ -82,6 +82,7 @@ import { toast } from "sonner";
 import ExpenseDetailPage from "../[id]/page";
 import { BillPayDialog } from "../components/bill-pay-dialog";
 import type { Expense } from "@/lib/client";
+import { settle } from "@/test/settle";
 
 function jsonResponse(status: number, body: unknown, statusText = "OK"): Response {
   const text = body === undefined ? "" : JSON.stringify(body);
@@ -304,7 +305,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     const pay = within(dialog).getByRole("button", { name: /^Pay/ }) as HTMLButtonElement;
     expect(pay.disabled).toBe(true);
     await act(async () => { fireEvent.click(pay); });
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
   });
 
@@ -387,7 +388,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     expect(pay.disabled).toBe(true);
     await act(async () => { fireEvent.click(pay); });
     await act(async () => { fireEvent.submit(pay.closest("form") ?? dialog); });
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
 
     await act(async () => { releaseOther(jsonResponse(200, { items: [acct("fb_bank", "Other bank", "BANK", { businessId: OTHER, isDefault: true })] })); });
@@ -413,14 +414,14 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     expect(form, "the dialog is a form, so Enter submits it").not.toBeNull();
 
     await act(async () => { fireEvent.submit(form!); });
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
 
     retried = true;
     await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Retry$/ })); });
     await waitFor(() => expect(within(payDialog()).getByText(/loading accounts/i)).toBeTruthy());
     await act(async () => { fireEvent.submit(form!); });
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
 
     await act(async () => { releaseRetry(jsonResponse(200, { items: ACCOUNTS })); });
@@ -446,7 +447,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     const pay = within(payDialog()).getByRole("button", { name: /^Pay/ }) as HTMLButtonElement;
     expect(pay.disabled).toBe(true);
     await act(async () => { fireEvent.click(pay); });
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
   });
 
