@@ -20,5 +20,12 @@ import './no-keepalive.setup.js';
 
 installUnitNetworkGuard('vitest.unit.config.ts');
 
+// Captured before any spec can call vi.useFakeTimers() so the yield cannot stall.
+const realSetImmediate = globalThis.setImmediate;
+
 afterEach(() => assertNoUnitNetworkViolations());
+// Yield one macrotask tick between tests so back-to-back synchronous AST
+// census tests (e.g. rest-scope-census) let Node drain Vitest 3's worker
+// birpc onTaskUpdate IPC replies instead of hitting birpc's 60s RPC timeout.
+afterEach(() => new Promise((resolve) => realSetImmediate(resolve)));
 afterAll(() => assertNoUnitNetworkViolations());
