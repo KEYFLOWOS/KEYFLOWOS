@@ -64,7 +64,7 @@ on:
         default: false
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
@@ -287,7 +287,7 @@ jobs:
   # generate provider traffic.
   journeys-ai-on:
     name: Journeys and Release 0 (ai-on, phone + desktop; staging authority)
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.ai_on }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.ai_on == true }}
     environment: e2e-ai-on
     runs-on: ubuntu-24.04
     timeout-minutes: 120

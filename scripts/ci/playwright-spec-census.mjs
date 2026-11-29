@@ -1,221 +1,654 @@
 #!/usr/bin/env node
 /**
- * P287 (FG-E2E-NEVER-RUN, CRITICAL, D-331):
- * Exhaustive Playwright spec census and E2E gate verifier.
+ * P287 (FG-E2E-NEVER-RUN): Exhaustive Playwright E2E spec census & gate verifier.
  *
- * Verifies:
- *   1. `.github/workflows/ci-cd.yml` runs `e2e-mocked` (and includes it in
- *      `ci-verdict` needs) with explicit mocked Playwright specs.
- *   2. `.github/workflows/e2e-live.yml` triggers automatically on `push` to
- *      `main` and on a `schedule` cron, runs `release0-live.spec.ts`,
- *      `e2e/journeys/harness-self-check.spec.ts`, and `e2e/journeys/` with
- *      zero `continue-on-error`, and keeps `journeys-ai-on` strictly manual
- *      (`workflow_dispatch` + `inputs.ai_on`).
- *   3. Every `.spec.ts` file under `apps/web/e2e/` is accounted for in
- *      EXACTLY ONE of:
- *        - `ci-cd.yml` `e2e-mocked`
- *        - `e2e-live.yml` (`release0-live.spec.ts`, `journeys/*.spec.ts`)
- *        - the shrink-only exemption ledger `scripts/ci/playwright-spec-exemptions.json`
+ * Guarantees that:
+ *   1. Every `apps/web/e2e/**\/*.spec.ts` file on disk is accounted for in EXACTLY ONE of:
+ *        - `.github/workflows/ci-cd.yml` gating `e2e-mocked` job (active non-swallowed `playwright test`), OR
+ *        - `.github/workflows/e2e-live.yml` automatic `journeys` job (direct children of `e2e/journeys/` + `e2e/release0-live.spec.ts`), OR
+ *        - `scripts/ci/playwright-spec-exemptions.json` (shrink-only ledger registered in `scripts/os/ledger-sizes.mjs`).
+ *   2. No stale, duplicate, traversal/non-canonical, overlapping, or unexplained exemption entries exist.
+ *   3. `.github/workflows/e2e-live.yml` is an automatic gate (`push: branches: [main]` with no path/branch filters + valid 5-field `schedule`),
+ *      isolates `concurrency.group` by `github.event_name`, has zero `continue-on-error` anywhere, runs `release0-live`,
+ *      `harness-self-check`, and `journeys` in active non-swallowed steps without job-level `if:`, and strictly restricts
+ *      every job touching paid AI / `e2e-ai-on` / `secrets.*` to `workflow_dispatch && inputs.ai_on` (with `type: boolean, default: false`).
+ *   4. `.github/workflows/ci-cd.yml` `e2e-mocked` has no `continue-on-error` or disabling `if:`, and `ci-verdict.needs` includes `e2e-mocked`.
+ *
+ * Uses `scripts/agent-control/lib/yaml.mjs` (zero-dep, fail-closed on duplicate keys, flow mappings, anchors, and aliases).
  */
-import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+
+import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_ROOT = resolve(HERE, '..', '..');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '../..');
 
-export const ALLOWED_EXEMPTION_CATEGORIES = new Set([
+export const EXEMPTIONS_REL_PATH = 'scripts/ci/playwright-spec-exemptions.json';
+export const CI_WORKFLOW_REL_PATH = '.github/workflows/ci-cd.yml';
+export const E2E_LIVE_WORKFLOW_REL_PATH = '.github/workflows/e2e-live.yml';
+export const E2E_DIR_REL_PATH = 'apps/web/e2e';
+
+const ALLOWED_CATEGORIES = new Set([
   'live-sweep',
   'stale-mocked-p236',
   'toast-overlap-followup',
 ]);
 
-function stripYamlComment(line) {
-  let inSingle = false;
-  let inDouble = false;
-  for (let i = 0; i < line.length; i++) {
+const STRICT_AI_ON_IF_RE =
+  /^(?:\$\{\{\s*)?github\.event_name\s*==\s*['"]workflow_dispatch['"]\s*&&\s*inputs\.ai_on(?:\s*==\s*true)?(?:\s*\}\})?$/;
+
+const ALLOWED_LIVE_STEP_IF_RE = /^(?:\$\{\{\s*)?!cancelled\(\)(?:\s*\}\})?$/;
+
+const CRON_FIELD_RE = /^[0-9*/,-]+$/;
+const DIRECT_JOURNEY_SPEC_RE = /^journeys\/[^/]+\.spec\.ts$/;
+const CANONICAL_SPEC_RE = /^(?!\/)(?!\.\.?\/)(?!.*\/\.\.?(?:\/|$))[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\.spec\.ts$/;
+
+/**
+ * Recursively list every `*.spec.ts` under `e2eDir` relative to `e2eDir` (POSIX separators).
+ * Fails closed if any symlink is encountered inside `e2eDir`.
+ */
+export function listDiskPlaywrightSpecs(e2eDir) {
+  const specs = [];
+  function walk(absDir, relPrefix) {
+    const entries = fs.readdirSync(absDir, { withFileTypes: true });
+    for (const entry of entries) {
+      const rel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+      if (entry.isSymbolicLink()) {
+        throw new Error(`Refusing symlink inside Playwright e2e directory: ${rel}`);
+      }
+      const full = path.join(absDir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === 'node_modules') continue;
+        walk(full, rel);
+      } else if (entry.isFile() && entry.name.endsWith('.spec.ts')) {
+        specs.push(rel);
+      }
+    }
+  }
+  walk(e2eDir, '');
+  specs.sort();
+  return specs;
+}
+
+/**
+ * Strip shell comments (`# ...`) outside single/double quotes and handle backslash escapes accurately.
+ */
+function stripShellComment(line) {
+  let quote = null;
+  let atTokenStart = true;
+  for (let i = 0; i < line.length; i += 1) {
     const ch = line[i];
-    if (ch === "'" && !inDouble) {
-      inSingle = !inSingle;
-    } else if (ch === '"' && !inSingle && line[i - 1] !== '\\') {
-      inDouble = !inDouble;
-    } else if (ch === '#' && !inSingle && !inDouble && (i === 0 || /\s/.test(line[i - 1]))) {
+    if (quote === '"') {
+      if (ch === '\\') {
+        i += 1;
+      } else if (ch === '"') {
+        quote = null;
+      }
+      continue;
+    }
+    if (quote === "'") {
+      if (ch === "'") quote = null;
+      continue;
+    }
+    if (ch === '\\') {
+      i += 1;
+      atTokenStart = false;
+      continue;
+    }
+    if (ch === '"') {
+      quote = '"';
+      atTokenStart = false;
+      continue;
+    }
+    if (ch === "'" && atTokenStart) {
+      quote = "'";
+      atTokenStart = false;
+      continue;
+    }
+    if (ch === '#' && atTokenStart) {
       return line.slice(0, i);
     }
+    atTokenStart = /\s|[;|&()]/.test(ch);
   }
   return line;
 }
 
-function cleanYamlLines(yaml) {
-  return yaml.split(/\r?\n/).map(stripYamlComment);
+/**
+ * Split a shell script into logical command segments + following operators (`&&`, `||`, `|`, `;`, `\n`),
+ * respecting quotes and backslash line continuations.
+ */
+function splitShellCommands(script) {
+  const joined = String(script).replace(/\\\r?\n/g, ' ');
+  const cleaned = joined
+    .split(/\r?\n/)
+    .map((line) => stripShellComment(line))
+    .join('\n');
+
+  const commands = [];
+  let current = '';
+  let quote = null;
+
+  const pushCurrent = (nextOp) => {
+    const trimmed = current.trim();
+    if (trimmed) commands.push({ cmd: trimmed, nextOp });
+    current = '';
+  };
+
+  for (let i = 0; i < cleaned.length; i += 1) {
+    const ch = cleaned[i];
+    if (quote === '"') {
+      if (ch === '\\' && i + 1 < cleaned.length) {
+        current += ch + cleaned[i + 1];
+        i += 1;
+      } else {
+        if (ch === '"') quote = null;
+        current += ch;
+      }
+      continue;
+    }
+    if (quote === "'") {
+      if (ch === "'") quote = null;
+      current += ch;
+      continue;
+    }
+    if (ch === '\\' && i + 1 < cleaned.length) {
+      current += ch + cleaned[i + 1];
+      i += 1;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    const two = cleaned.slice(i, i + 2);
+    if (two === '&&' || two === '||') {
+      pushCurrent(two);
+      i += 1;
+      continue;
+    }
+    if (ch === ';' || ch === '|' || ch === '\n') {
+      pushCurrent(ch);
+      continue;
+    }
+    current += ch;
+  }
+  pushCurrent(null);
+  return commands;
 }
 
 /**
- * Extract the indented block belonging to a top-level section (e.g. `on:`) or
- * a specific job under `jobs:` (e.g. `e2e-mocked:`, `journeys:`, `journeys-ai-on:`).
+ * Tokenize a single shell command segment (respecting quotes).
  */
-function extractBlock(lines, headerRegex, baseIndent) {
-  let start = -1;
-  for (let i = 0; i < lines.length; i++) {
-    if (headerRegex.test(lines[i])) {
-      start = i;
-      break;
-    }
-  }
-  if (start < 0) return null;
-  const block = [lines[start]];
-  for (let i = start + 1; i < lines.length; i++) {
-    const raw = lines[i];
-    if (raw.trim() === '') {
-      block.push(raw);
+function tokenizeShellSegment(cmd) {
+  const tokens = [];
+  let cur = '';
+  let quote = null;
+  let hasToken = false;
+
+  for (let i = 0; i < cmd.length; i += 1) {
+    const ch = cmd[i];
+    if (quote === '"') {
+      if (ch === '\\' && i + 1 < cmd.length) {
+        cur += cmd[i + 1];
+        i += 1;
+      } else if (ch === '"') {
+        quote = null;
+      } else {
+        cur += ch;
+      }
+      hasToken = true;
       continue;
     }
-    const indent = raw.match(/^(\s*)/)[1].length;
-    if (indent <= baseIndent) break;
-    block.push(raw);
+    if (quote === "'") {
+      if (ch === "'") quote = null;
+      else cur += ch;
+      hasToken = true;
+      continue;
+    }
+    if (ch === '\\' && i + 1 < cmd.length) {
+      cur += cmd[i + 1];
+      i += 1;
+      hasToken = true;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      hasToken = true;
+      continue;
+    }
+    if (/\s/.test(ch)) {
+      if (hasToken) {
+        tokens.push(cur);
+        cur = '';
+        hasToken = false;
+      }
+      continue;
+    }
+    cur += ch;
+    hasToken = true;
   }
-  return block;
+  if (hasToken) tokens.push(cur);
+  return tokens;
 }
 
-export function listDiskPlaywrightSpecs(rootDir = DEFAULT_ROOT) {
-  const e2eRoot = join(rootDir, 'apps', 'web', 'e2e');
-  if (!existsSync(e2eRoot)) {
-    throw new Error(`apps/web/e2e directory not found at ${e2eRoot}`);
+/**
+ * Parse active `playwright test` invocations from a workflow step's `run:` script.
+ * Returns `{ invocations: Array<{ args: string[], swallowed: boolean, reason?: string }> }`.
+ * Ignores `echo`/`printf`/non-playwright commands and flags shell swallowing or dry-run flags.
+ */
+function extractPlaywrightInvocations(runScript) {
+  const segments = splitShellCommands(runScript);
+  const invocations = [];
+
+  for (let sIdx = 0; sIdx < segments.length; sIdx += 1) {
+    const { cmd, nextOp } = segments[sIdx];
+    const tokens = tokenizeShellSegment(cmd);
+    if (tokens.length < 2) continue;
+
+    // Strip leading VAR=val assignments and known transparent wrappers (`env`, `timeout`, `pnpm ... exec`, `npx`).
+    let idx = 0;
+    while (idx < tokens.length) {
+      const t = tokens[idx];
+      if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(t)) {
+        idx += 1;
+        continue;
+      }
+      if (t === 'env') {
+        idx += 1;
+        while (idx < tokens.length && (tokens[idx].startsWith('-') || /^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[idx]))) {
+          idx += 1;
+        }
+        continue;
+      }
+      if (t === 'npx') {
+        idx += 1;
+        while (idx < tokens.length && tokens[idx].startsWith('-')) idx += 1;
+        continue;
+      }
+      if (t === 'pnpm') {
+        idx += 1;
+        while (idx < tokens.length && tokens[idx] !== 'exec') {
+          if (tokens[idx] === '--filter' || tokens[idx] === '-C' || tokens[idx] === '--dir') {
+            idx += 2;
+          } else if (tokens[idx].startsWith('-')) {
+            idx += 1;
+          } else {
+            break;
+          }
+        }
+        if (tokens[idx] === 'exec') {
+          idx += 1;
+          continue;
+        }
+        // `pnpm` without `exec` is not a direct playwright test invocation
+        idx = tokens.length;
+        break;
+      }
+      break;
+    }
+
+    if (idx + 1 >= tokens.length) continue;
+    const bin = path.posix.basename(tokens[idx]);
+    if (bin !== 'playwright' || tokens[idx + 1] !== 'test') continue;
+
+    const args = tokens.slice(idx + 2);
+    let swallowed = false;
+    let reason;
+
+    // Detect dry-run or pass-on-empty flags
+    for (let a = 0; a < args.length; a += 1) {
+      const arg = args[a];
+      if (arg === '--list' || arg === '--pass-with-no-tests') {
+        swallowed = true;
+        reason = `disallowed Playwright flag ${arg}`;
+        break;
+      }
+      if (arg === '--grep=NONE' || (arg === '--grep' && args[a + 1] === 'NONE')) {
+        swallowed = true;
+        reason = 'disallowed --grep=NONE';
+        break;
+      }
+    }
+
+    // Detect shell-level error swallowing (`|| true`, `|| :`, `|| exit 0`, `| cat`, `| true`)
+    if (!swallowed && (nextOp === '||' || nextOp === '|') && sIdx + 1 < segments.length) {
+      const nextTokens = tokenizeShellSegment(segments[sIdx + 1].cmd);
+      const nextCmd = nextTokens[0] ?? '';
+      if (nextOp === '||' && (nextCmd === 'true' || nextCmd === ':' || (nextCmd === 'exit' && nextTokens[1] === '0'))) {
+        swallowed = true;
+        reason = `shell error swallowing (|| ${nextTokens.join(' ')})`;
+      } else if (nextOp === '|' && (nextCmd === 'cat' || nextCmd === 'true' || nextCmd === 'tee')) {
+        // Without `set -o pipefail`, piping masks Playwright's exit code unless pipefail is active.
+        const hasPipefail = /\bset\s+-[a-zA-Z]*o\s+pipefail\b/.test(runScript);
+        if (!hasPipefail) {
+          swallowed = true;
+          reason = `unprotected pipe (| ${nextCmd}) without set -o pipefail`;
+        }
+      }
+    }
+
+    invocations.push({ args, swallowed, reason });
   }
-  const specs = [];
-  function walk(dir) {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const full = join(dir, entry.name);
-      if (entry.isDirectory()) {
-        if (entry.name === 'node_modules' || entry.name === 'test-results') continue;
-        walk(full);
-      } else if (entry.name.endsWith('.spec.ts')) {
-        specs.push(relative(e2eRoot, full).replace(/\\/g, '/'));
+
+  return invocations;
+}
+
+/**
+ * Safely parse YAML via the zero-dep fail-closed agent-control YAML codec.
+ */
+function parseYamlSafe(yamlText) {
+  try {
+    const doc = parseYaml(yamlText);
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+      return { ok: false, error: 'YAML root is not a mapping' };
+    }
+    return { ok: true, doc };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+/**
+ * Recursively find any `continue-on-error` key anywhere in a parsed YAML value.
+ */
+function findContinueOnErrorKeys(value, trail = []) {
+  const hits = [];
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      hits.push(...findContinueOnErrorKeys(value[i], [...trail, `[${i}]`]));
+    }
+    return hits;
+  }
+  if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      if (k === 'continue-on-error') {
+        hits.push(`${trail.join('.') || '<root>'}.continue-on-error=${JSON.stringify(v)}`);
+      }
+      hits.push(...findContinueOnErrorKeys(v, [...trail, k]));
+    }
+  }
+  return hits;
+}
+
+/**
+ * Validate `.github/workflows/ci-cd.yml`'s `e2e-mocked` job and extract active gating specs.
+ */
+export function inspectMockedWorkflow(ciYaml) {
+  const violations = [];
+  const specs = new Set();
+  const parsed = parseYamlSafe(ciYaml);
+  if (!parsed.ok) {
+    violations.push(`ci-cd.yml failed strict YAML parse: ${parsed.error}`);
+    return { specs, violations, doc: null };
+  }
+  const { doc } = parsed;
+  const jobs = doc.jobs;
+  if (!jobs || typeof jobs !== 'object' || Array.isArray(jobs)) {
+    violations.push('ci-cd.yml is missing top-level jobs mapping');
+    return { specs, violations, doc };
+  }
+  const job = jobs['e2e-mocked'];
+  if (!job || typeof job !== 'object' || Array.isArray(job)) {
+    violations.push('ci-cd.yml is missing e2e-mocked job');
+    return { specs, violations, doc };
+  }
+  if (Object.prototype.hasOwnProperty.call(job, 'continue-on-error') && job['continue-on-error'] !== false) {
+    violations.push('ci-cd.yml e2e-mocked job must not set continue-on-error');
+  }
+  if (Object.prototype.hasOwnProperty.call(job, 'if')) {
+    violations.push('ci-cd.yml e2e-mocked job must not set job-level if:');
+  }
+  if (violations.length > 0) {
+    return { specs, violations, doc };
+  }
+
+  const steps = Array.isArray(job.steps) ? job.steps : [];
+  for (const step of steps) {
+    if (!step || typeof step !== 'object' || typeof step.run !== 'string') continue;
+    const invocations = extractPlaywrightInvocations(step.run);
+    if (invocations.length === 0) continue;
+
+    if (Object.prototype.hasOwnProperty.call(step, 'continue-on-error') && step['continue-on-error'] !== false) {
+      violations.push(`ci-cd.yml e2e-mocked Playwright step "${step.name ?? '<unnamed>'}" sets continue-on-error`);
+      continue;
+    }
+    if (Object.prototype.hasOwnProperty.call(step, 'if')) {
+      violations.push(`ci-cd.yml e2e-mocked Playwright step "${step.name ?? '<unnamed>'}" sets conditional if:`);
+      continue;
+    }
+    for (const inv of invocations) {
+      if (inv.swallowed) {
+        violations.push(`ci-cd.yml e2e-mocked Playwright invocation is neutered (${inv.reason})`);
+        continue;
+      }
+      for (const arg of inv.args) {
+        const m = /^e2e\/([A-Za-z0-9._/-]+\.spec\.ts)$/.exec(arg);
+        if (m) specs.add(m[1]);
       }
     }
   }
-  walk(e2eRoot);
-  return specs.sort();
+
+  return { specs, violations, doc };
 }
 
 /**
- * Extract all `e2e/<path>.spec.ts` arguments invoked by `playwright test` inside
- * the `e2e-mocked:` job of `.github/workflows/ci-cd.yml`.
+ * Extract the sorted list of Playwright spec paths (relative to `apps/web/e2e/`) actively run by
+ * the gating `e2e-mocked` job in `.github/workflows/ci-cd.yml`.
  */
 export function parseMockedWorkflowSpecs(ciYaml) {
-  const lines = cleanYamlLines(ciYaml);
-  const jobBlock = extractBlock(lines, /^ {2}e2e-mocked:\s*$/, 2);
-  if (!jobBlock) {
-    throw new Error('ci-cd.yml is missing the `e2e-mocked:` job');
-  }
-  const text = jobBlock.join('\n');
-  if (!/playwright\s+test\b/.test(text)) {
-    throw new Error('ci-cd.yml `e2e-mocked:` job has no `playwright test` invocation');
-  }
-  const found = new Set();
-  for (const m of text.matchAll(/\be2e\/([A-Za-z0-9._/-]+\.spec\.ts)\b/g)) {
-    found.add(m[1]);
-  }
-  return [...found].sort();
+  const arr = [...inspectMockedWorkflow(ciYaml).specs].sort();
+  Object.defineProperties(arr, {
+    size: { get: () => arr.length },
+    has: { value: (v) => arr.includes(v) },
+  });
+  return arr;
 }
 
 /**
- * Extract all Playwright specs executed by `.github/workflows/e2e-live.yml`'s
- * automatic `journeys:` job (expanding `e2e/journeys/` against disk specs).
+ * Extract the set of Playwright spec paths (relative to `apps/web/e2e/`) actively run by
+ * the automatic `journeys` job in `.github/workflows/e2e-live.yml`.
+ *
+ * Note: `e2e/journeys/` only matches direct children (`journeys/<file>.spec.ts`), matching
+ * `JOURNEY_TEST_MATCH` in `apps/web/playwright.config.ts`.
  */
 export function parseLiveWorkflowSpecs(liveYaml, diskSpecs) {
-  const lines = cleanYamlLines(liveYaml);
-  const jobBlock = extractBlock(lines, /^ {2}journeys:\s*$/, 2);
-  if (!jobBlock) {
-    return [];
+  const specs = new Set();
+  const parsed = parseYamlSafe(liveYaml);
+  if (!parsed.ok) return specs;
+
+  const job = parsed.doc.jobs?.journeys;
+  if (!job || typeof job !== 'object' || Array.isArray(job)) return specs;
+  if (Object.prototype.hasOwnProperty.call(job, 'continue-on-error') && job['continue-on-error'] !== false) {
+    return specs;
   }
-  const text = jobBlock.join('\n');
-  const found = new Set();
-  for (const m of text.matchAll(/\be2e\/([A-Za-z0-9._/-]+\.spec\.ts)\b/g)) {
-    found.add(m[1]);
-  }
-  if (/\bplaywright\s+test[^\n]*\be2e\/journeys\/(?:\s|$)/.test(text)) {
-    for (const s of diskSpecs) {
-      if (s.startsWith('journeys/')) found.add(s);
+  if (Object.prototype.hasOwnProperty.call(job, 'if')) return specs;
+
+  const steps = Array.isArray(job.steps) ? job.steps : [];
+  for (const step of steps) {
+    if (!step || typeof step !== 'object' || typeof step.run !== 'string') continue;
+    if (Object.prototype.hasOwnProperty.call(step, 'continue-on-error') && step['continue-on-error'] !== false) {
+      continue;
+    }
+    if (Object.prototype.hasOwnProperty.call(step, 'if')) {
+      const stepIf = String(step.if).trim();
+      if (!ALLOWED_LIVE_STEP_IF_RE.test(stepIf)) continue;
+    }
+    for (const inv of extractPlaywrightInvocations(step.run)) {
+      if (inv.swallowed) continue;
+      for (const arg of inv.args) {
+        const m = /^e2e\/([A-Za-z0-9._/-]+\.spec\.ts)$/.exec(arg);
+        if (m) {
+          specs.add(m[1]);
+        } else if (arg === 'e2e/journeys/' || arg === 'e2e/journeys') {
+          for (const d of diskSpecs) {
+            if (DIRECT_JOURNEY_SPEC_RE.test(d)) specs.add(d);
+          }
+        }
+      }
     }
   }
-  return [...found].sort();
+  return specs;
+}
+
+function isValidFiveFieldCron(cron) {
+  if (typeof cron !== 'string') return false;
+  const parts = cron.trim().split(/\s+/);
+  if (parts.length !== 5) return false;
+  return parts.every((p) => CRON_FIELD_RE.test(p));
 }
 
 /**
- * Validate `.github/workflows/e2e-live.yml` trigger and honesty invariants:
- *   - Must trigger automatically on `push` to `main` AND on a `schedule` cron.
- *   - Must NOT use `continue-on-error` anywhere in the workflow.
- *   - Must run `e2e/release0-live.spec.ts`, `e2e/journeys/harness-self-check.spec.ts`,
- *     and `e2e/journeys/` in the automatic `journeys` job.
- *   - If `journeys-ai-on` exists, its `if:` condition MUST require both
- *     `workflow_dispatch` and `inputs.ai_on` (never runs automatically on push/schedule).
+ * Validate `.github/workflows/e2e-live.yml` automatic gating, zero continue-on-error,
+ * event-isolated concurrency, and strict manual-only guard for every paid-AI job.
  */
 export function validateE2eLiveWorkflow(liveYaml) {
   const violations = [];
-  const lines = cleanYamlLines(liveYaml);
+  const parsed = parseYamlSafe(liveYaml);
+  if (!parsed.ok) {
+    return [`e2e-live.yml failed strict YAML parse: ${parsed.error}`];
+  }
+  const { doc } = parsed;
 
-  const onBlock = extractBlock(lines, /^on:\s*$/, 0);
-  if (!onBlock) {
-    violations.push('e2e-live.yml is missing top-level `on:` trigger block');
+  // 1. Trigger checks: automatic push on main (no path/branch filters) + valid 5-field cron schedule
+  const onCfg = doc.on;
+  if (!onCfg || typeof onCfg !== 'object' || Array.isArray(onCfg)) {
+    violations.push('e2e-live.yml is missing an `on:` mapping');
   } else {
-    const onText = onBlock.join('\n');
-    const pushBlock = extractBlock(onBlock, /^ {2}push:\s*$/, 2);
-    if (!pushBlock) {
-      violations.push('e2e-live.yml must trigger automatically on `push` to `main` (missing `on.push`)');
+    const pushCfg = onCfg.push;
+    if (!pushCfg || typeof pushCfg !== 'object' || Array.isArray(pushCfg)) {
+      violations.push('e2e-live.yml must trigger automatically on `push` to `main` (P287)');
     } else {
-      const pushText = pushBlock.join('\n');
-      const hasMain =
-        /branches:\s*\[[^\]]*\bmain\b[^\]]*\]/.test(pushText) ||
-        /branches:\s*\n(?:\s*-\s*[^\n]+\n)*\s*-\s*['"]?main['"]?\s*(?:\n|$)/.test(pushText);
-      if (!hasMain) {
-        violations.push('e2e-live.yml `on.push.branches` must include `main`');
+      const branches = Array.isArray(pushCfg.branches) ? pushCfg.branches.map(String) : [];
+      if (!branches.includes('main')) {
+        violations.push('e2e-live.yml `on.push.branches` must include exact branch `main` (P287)');
+      }
+      if (branches.includes('!main')) {
+        violations.push('e2e-live.yml `on.push.branches` must not negate `!main`');
+      }
+      if (Object.prototype.hasOwnProperty.call(pushCfg, 'branches-ignore')) {
+        violations.push('e2e-live.yml `on.push` must not set `branches-ignore`');
+      }
+      if (Object.prototype.hasOwnProperty.call(pushCfg, 'paths') || Object.prototype.hasOwnProperty.call(pushCfg, 'paths-ignore')) {
+        violations.push('e2e-live.yml `on.push` must not restrict runs with `paths` or `paths-ignore`');
       }
     }
 
-    const scheduleBlock = extractBlock(onBlock, /^ {2}schedule:\s*$/, 2);
-    if (!scheduleBlock || !/-\s*cron:\s*['"][^'"]+['"]/.test(scheduleBlock.join('\n'))) {
-      violations.push('e2e-live.yml must include an automatic `on.schedule` cron trigger');
+    const sched = onCfg.schedule;
+    if (!Array.isArray(sched) || sched.length === 0) {
+      violations.push('e2e-live.yml must declare a `schedule:` cron trigger (P287)');
+    } else {
+      for (let i = 0; i < sched.length; i += 1) {
+        const entry = sched[i];
+        if (!entry || typeof entry !== 'object' || !isValidFiveFieldCron(entry.cron)) {
+          violations.push(`e2e-live.yml schedule[${i}] has missing or invalid 5-field cron expression`);
+        }
+      }
     }
 
-    if (!/^ {2}workflow_dispatch:/m.test(onText)) {
-      violations.push('e2e-live.yml should retain `workflow_dispatch` for manual runs');
+    // workflow_dispatch.inputs.ai_on must be strictly boolean, default false
+    const aiOnInput = onCfg.workflow_dispatch?.inputs?.ai_on;
+    if (!aiOnInput || typeof aiOnInput !== 'object') {
+      violations.push('e2e-live.yml must declare `on.workflow_dispatch.inputs.ai_on`');
+    } else {
+      if (aiOnInput.type !== 'boolean') {
+        violations.push(`e2e-live.yml \`workflow_dispatch.inputs.ai_on.type\` must be boolean (got ${JSON.stringify(aiOnInput.type)})`);
+      }
+      if (aiOnInput.default !== false) {
+        violations.push(`e2e-live.yml \`workflow_dispatch.inputs.ai_on.default\` must be false (got ${JSON.stringify(aiOnInput.default)})`);
+      }
     }
   }
 
-  for (let i = 0; i < lines.length; i++) {
-    if (/^\s*continue-on-error\s*:/.test(lines[i])) {
-      violations.push(
-        `e2e-live.yml line ${i + 1} has \`continue-on-error\` (P287 forbids swallowing live E2E/journey failures)`,
-      );
-    }
+  // 2. Concurrency group must isolate by github.event_name so push cannot cancel schedule or manual dispatch
+  const concGroup = doc.concurrency && typeof doc.concurrency === 'object' ? String(doc.concurrency.group ?? '') : '';
+  if (!/github\.event_name/.test(concGroup)) {
+    violations.push(
+      'e2e-live.yml `concurrency.group` must include `github.event_name` so push merges cannot cancel nightly schedule or manual workflow_dispatch runs',
+    );
   }
 
-  const journeysBlock = extractBlock(lines, /^ {2}journeys:\s*$/, 2);
-  if (!journeysBlock) {
-    violations.push('e2e-live.yml is missing required `journeys:` job');
+  // 3. Zero continue-on-error anywhere in the workflow
+  for (const hit of findContinueOnErrorKeys(doc)) {
+    violations.push(`e2e-live.yml must not contain \`continue-on-error\` (P287): found ${hit}`);
+  }
+
+  // 4. Jobs checks
+  const jobs = doc.jobs;
+  if (!jobs || typeof jobs !== 'object' || Array.isArray(jobs)) {
+    violations.push('e2e-live.yml is missing top-level `jobs:` mapping');
+    return violations;
+  }
+
+  const journeysJob = jobs.journeys;
+  if (!journeysJob || typeof journeysJob !== 'object' || Array.isArray(journeysJob)) {
+    violations.push('e2e-live.yml is missing the `journeys` job');
   } else {
-    const jt = journeysBlock.join('\n');
-    if (!/\be2e\/release0-live\.spec\.ts\b/.test(jt)) {
-      violations.push('e2e-live.yml `journeys` job must run e2e/release0-live.spec.ts');
+    if (Object.prototype.hasOwnProperty.call(journeysJob, 'if')) {
+      violations.push('e2e-live.yml `journeys` job must not have a job-level `if:` condition');
     }
-    if (!/\be2e\/journeys\/harness-self-check\.spec\.ts\b/.test(jt)) {
-      violations.push('e2e-live.yml `journeys` job must run e2e/journeys/harness-self-check.spec.ts');
+    const steps = Array.isArray(journeysJob.steps) ? journeysJob.steps : [];
+    let ranRelease0 = false;
+    let ranHarness = false;
+    let ranJourneys = false;
+
+    for (const step of steps) {
+      if (!step || typeof step !== 'object' || typeof step.run !== 'string') continue;
+      const invocations = extractPlaywrightInvocations(step.run);
+      if (invocations.length === 0) continue;
+
+      if (Object.prototype.hasOwnProperty.call(step, 'if')) {
+        const stepIf = String(step.if).trim();
+        if (!ALLOWED_LIVE_STEP_IF_RE.test(stepIf)) {
+          violations.push(`e2e-live.yml journeys Playwright step "${step.name ?? step.id ?? '<unnamed>'}" has disallowed if: ${stepIf}`);
+          continue;
+        }
+      }
+
+      for (const inv of invocations) {
+        if (inv.swallowed) {
+          violations.push(`e2e-live.yml journeys Playwright invocation is neutered (${inv.reason})`);
+          continue;
+        }
+        for (const arg of inv.args) {
+          if (arg === 'e2e/release0-live.spec.ts') ranRelease0 = true;
+          if (arg === 'e2e/journeys/harness-self-check.spec.ts') ranHarness = true;
+          if (arg === 'e2e/journeys/' || arg === 'e2e/journeys') ranJourneys = true;
+        }
+      }
     }
-    if (!/\bplaywright\s+test[^\n]*\be2e\/journeys\/(?:\s|$)/.test(jt)) {
-      violations.push('e2e-live.yml `journeys` job must run e2e/journeys/');
+
+    if (!ranRelease0) {
+      violations.push('e2e-live.yml `journeys` job must actively run `playwright test e2e/release0-live.spec.ts`');
+    }
+    if (!ranHarness) {
+      violations.push('e2e-live.yml `journeys` job must actively run `playwright test e2e/journeys/harness-self-check.spec.ts`');
+    }
+    if (!ranJourneys) {
+      violations.push('e2e-live.yml `journeys` job must actively run `playwright test e2e/journeys/`');
     }
   }
 
-  const aiOnBlock = extractBlock(lines, /^ {2}journeys-ai-on:\s*$/, 2);
-  if (aiOnBlock) {
-    const ifLine = aiOnBlock.find((l) => /^ {4}if\s*:/.test(l)) ?? '';
-    const hasDispatchGuard =
-      /github\.event_name\s*==\s*['"]workflow_dispatch['"]/.test(ifLine) &&
-      /\binputs\.ai_on\b/.test(ifLine);
-    if (!hasDispatchGuard) {
+  // 5. Paid AI guard: journeys-ai-on AND any other job referencing e2e-ai-on / ai-on / secrets.* must carry the exact manual-only guard
+  if (!jobs['journeys-ai-on'] || typeof jobs['journeys-ai-on'] !== 'object') {
+    violations.push('e2e-live.yml is missing `journeys-ai-on` job');
+  }
+
+  for (const [jobId, job] of Object.entries(jobs)) {
+    if (!job || typeof job !== 'object') continue;
+    const serialized = JSON.stringify(job);
+    const touchesPaidAi =
+      jobId === 'journeys-ai-on' ||
+      /e2e-ai-on|E2E_AI_ON|ai-on|secrets\./i.test(serialized) ||
+      /ai[-_]?on/i.test(jobId);
+    if (!touchesPaidAi) continue;
+
+    const jobIf = typeof job.if === 'string' ? job.if.trim() : '';
+    if (!STRICT_AI_ON_IF_RE.test(jobIf)) {
       violations.push(
-        `e2e-live.yml \`journeys-ai-on\` must require \`github.event_name == 'workflow_dispatch' && inputs.ai_on\` so provider traffic never runs automatically; got: ${ifLine.trim() || '(missing if:)'}`,
+        `e2e-live.yml job "${jobId}" touches paid AI / secrets and MUST have strict manual-only guard \`if: \${{ github.event_name == 'workflow_dispatch' && inputs.ai_on == true }}\` (got ${JSON.stringify(job.if)})`,
       );
     }
   }
@@ -224,137 +657,173 @@ export function validateE2eLiveWorkflow(liveYaml) {
 }
 
 /**
- * Pure census evaluator across disk specs, mocked CI specs, live CI specs,
- * and ruled exemptions.
+ * Core pure census evaluator (unit-testable with synthetic fixtures).
+ * Supports both `{ exemptions }` (returns `string[]` violations) and `{ exemptionDoc }` (returns `{ ok, violations, summary }`).
  */
-export function evaluatePlaywrightCensus({ diskSpecs, mockedSpecs, liveSpecs, exemptions }) {
+export function evaluatePlaywrightCensus({ diskSpecs, mockedSpecs, liveSpecs, exemptionDoc, exemptions }) {
+  const returnStructured = exemptionDoc !== undefined;
   const violations = [];
-  const diskSet = new Set(diskSpecs);
-  const mockedSet = new Set(mockedSpecs);
-  const liveSet = new Set(liveSpecs);
 
-  // Verify every spec named in mockedSpecs / liveSpecs actually exists on disk
-  for (const s of mockedSet) {
-    if (!diskSet.has(s)) {
-      violations.push(`ci-cd.yml e2e-mocked references nonexistent spec: ${s}`);
+  let exemptionList;
+  if (returnStructured) {
+    if (!exemptionDoc || typeof exemptionDoc !== 'object' || Array.isArray(exemptionDoc)) {
+      return { ok: false, violations: ['Exemption ledger JSON root must be an object'], summary: null };
     }
-  }
-  for (const s of liveSet) {
-    if (!diskSet.has(s)) {
-      violations.push(`e2e-live.yml references nonexistent spec: ${s}`);
+    if (!Array.isArray(exemptionDoc.exemptions)) {
+      return { ok: false, violations: ['Exemption ledger JSON must contain an `exemptions` array'], summary: null };
     }
-  }
-
-  // Validate exemption entries
-  const exemptMap = new Map();
-  if (!Array.isArray(exemptions)) {
-    violations.push('playwright-spec-exemptions.json `exemptions` must be an array');
+    exemptionList = exemptionDoc.exemptions;
   } else {
-    for (let i = 0; i < exemptions.length; i++) {
-      const entry = exemptions[i];
-      if (!entry || typeof entry !== 'object') {
-        violations.push(`exemption[${i}] must be an object`);
-        continue;
-      }
-      const { spec, category, packet, reason } = entry;
-      if (typeof spec !== 'string' || !spec.endsWith('.spec.ts')) {
-        violations.push(`exemption[${i}] has invalid spec path: ${JSON.stringify(spec)}`);
-        continue;
-      }
-      if (!ALLOWED_EXEMPTION_CATEGORIES.has(category)) {
-        violations.push(
-          `exemption[${spec}] has invalid category ${JSON.stringify(category)} (allowed: ${[...ALLOWED_EXEMPTION_CATEGORIES].join(', ')})`,
-        );
-      }
-      if (typeof packet !== 'string' || !/^P\d+[a-z0-9-]*$/i.test(packet.trim())) {
-        violations.push(`exemption[${spec}] must name a valid owning board packet id (e.g. P236, P287), got: ${JSON.stringify(packet)}`);
-      }
-      if (typeof reason !== 'string' || reason.trim().length < 8) {
-        violations.push(`exemption[${spec}] must provide a clear non-empty reason (>= 8 chars)`);
-      }
-      if (!diskSet.has(spec)) {
-        violations.push(`stale exemption: ${spec} does not exist under apps/web/e2e/ (remove from ledger)`);
-      }
-      if (mockedSet.has(spec) || liveSet.has(spec)) {
-        violations.push(`redundant exemption: ${spec} already runs in CI (remove from shrink-only ledger)`);
-      }
-      if (exemptMap.has(spec)) {
-        violations.push(`duplicate exemption entry for ${spec}`);
-      }
-      exemptMap.set(spec, entry);
+    if (!Array.isArray(exemptions)) {
+      return ['Exemption ledger must provide an `exemptions` array'];
+    }
+    exemptionList = exemptions;
+  }
+
+  const diskSet = new Set(diskSpecs);
+  const mockedSet = mockedSpecs instanceof Set ? mockedSpecs : new Set(mockedSpecs);
+  const liveSet = liveSpecs instanceof Set ? liveSpecs : new Set(liveSpecs);
+  const exemptMap = new Map();
+
+  for (let i = 0; i < exemptionList.length; i += 1) {
+    const entry = exemptionList[i];
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      violations.push(`exemptions[${i}] must be an object`);
+      continue;
+    }
+    const { spec, category, packet, reason } = entry;
+    if (typeof spec !== 'string' || !spec.trim()) {
+      violations.push(`exemptions[${i}] is missing a non-empty \`spec\` path`);
+      continue;
+    }
+    if (!CANONICAL_SPEC_RE.test(spec)) {
+      violations.push(`exemptions[${i}] (${spec}): spec path must be a canonical relative POSIX *.spec.ts path without traversal`);
+      continue;
+    }
+    if (typeof category !== 'string' || !ALLOWED_CATEGORIES.has(category)) {
+      violations.push(`exemptions[${i}] (${spec}): invalid category "${category}"`);
+    }
+    if (typeof packet !== 'string' || !packet.trim()) {
+      violations.push(`exemptions[${i}] (${spec}): missing non-empty \`packet\` reference`);
+    }
+    if (typeof reason !== 'string' || reason.trim().length < 5) {
+      violations.push(`exemptions[${i}] (${spec}): reason must be a non-empty explanation`);
+    }
+    if (exemptMap.has(spec)) {
+      violations.push(`Duplicate exemption entry for ${spec}`);
+      continue;
+    }
+    exemptMap.set(spec, entry);
+  }
+
+  // Every spec in mockedSet must exist on disk and must not overlap liveSet
+  for (const spec of mockedSet) {
+    if (!diskSet.has(spec)) {
+      violations.push(`ci-cd.yml e2e-mocked references non-existent spec: ${spec}`);
+    }
+    if (liveSet.has(spec)) {
+      violations.push(`Spec is listed in both e2e-mocked and e2e-live.yml (must be in exactly one): ${spec}`);
     }
   }
 
-  // Verify every spec on disk is covered
+  // Every exemption must exist on disk and must NOT also run in a gating job
+  for (const spec of exemptMap.keys()) {
+    if (!diskSet.has(spec)) {
+      violations.push(`Stale exemption entry (spec does not exist on disk): ${spec}`);
+    }
+    if (mockedSet.has(spec)) {
+      violations.push(`Redundant exemption entry (spec already runs in gating e2e-mocked): ${spec}`);
+    }
+    if (liveSet.has(spec)) {
+      violations.push(`Redundant exemption entry (spec already runs in gating e2e-live.yml): ${spec}`);
+    }
+  }
+
+  // Every spec on disk must be in mockedSet, liveSet, or exemptMap
   for (const spec of diskSpecs) {
     if (!mockedSet.has(spec) && !liveSet.has(spec) && !exemptMap.has(spec)) {
-      violations.push(
-        `un-run Playwright spec: apps/web/e2e/${spec} is not executed by ci-cd.yml e2e-mocked or e2e-live.yml and is not in the shrink-only exemption ledger`,
-      );
+      violations.push(`Unaccounted Playwright spec (neither in gating e2e-mocked, e2e-live.yml, nor ruled exemption): ${spec}`);
     }
   }
 
-  return violations;
+  if (!returnStructured) return violations;
+  return {
+    ok: violations.length === 0,
+    violations,
+    summary: {
+      totalOnDisk: diskSpecs.length,
+      gatingMocked: mockedSet.size,
+      gatingLive: liveSet.size,
+      ruledExemptions: exemptMap.size,
+    },
+  };
 }
 
-export function runPlaywrightCensus(rootDir = DEFAULT_ROOT) {
-  const ciYaml = readFileSync(join(rootDir, '.github', 'workflows', 'ci-cd.yml'), 'utf8');
-  const liveYaml = readFileSync(join(rootDir, '.github', 'workflows', 'e2e-live.yml'), 'utf8');
-  const exemptionsRaw = JSON.parse(
-    readFileSync(join(rootDir, 'scripts', 'ci', 'playwright-spec-exemptions.json'), 'utf8'),
-  );
+/**
+ * Run the full repository Playwright spec census.
+ */
+export function runPlaywrightCensus(repoRoot = REPO_ROOT) {
+  const e2eDir = path.join(repoRoot, E2E_DIR_REL_PATH);
+  const ciYaml = fs.readFileSync(path.join(repoRoot, CI_WORKFLOW_REL_PATH), 'utf8');
+  const liveYaml = fs.readFileSync(path.join(repoRoot, E2E_LIVE_WORKFLOW_REL_PATH), 'utf8');
+  const exemptionDoc = JSON.parse(fs.readFileSync(path.join(repoRoot, EXEMPTIONS_REL_PATH), 'utf8'));
 
-  const diskSpecs = listDiskPlaywrightSpecs(rootDir);
-  const mockedSpecs = parseMockedWorkflowSpecs(ciYaml);
-  const liveSpecs = parseLiveWorkflowSpecs(liveYaml, diskSpecs);
+  const diskSpecs = listDiskPlaywrightSpecs(e2eDir);
+  const mockedInspection = inspectMockedWorkflow(ciYaml);
+  const mockedSpecs = [...mockedInspection.specs].sort();
+  const liveSpecs = [...parseLiveWorkflowSpecs(liveYaml, diskSpecs)].sort();
 
-  const violations = [];
+  const census = evaluatePlaywrightCensus({ diskSpecs, mockedSpecs, liveSpecs, exemptionDoc });
+  const liveWorkflowViolations = validateE2eLiveWorkflow(liveYaml);
 
-  // Ensure e2e-mocked is actually required by ci-verdict
-  const ciLines = cleanYamlLines(ciYaml);
-  const verdictBlock = extractBlock(ciLines, /^ {2}ci-verdict:\s*$/, 2);
-  if (!verdictBlock || !/\be2e-mocked\b/.test(verdictBlock.join('\n'))) {
-    violations.push('ci-cd.yml `ci-verdict` job must include `e2e-mocked` in `needs:`');
+  // Verify ci-cd.yml ci-verdict explicitly needs e2e-mocked
+  const verdictViolations = [];
+  const verdictNeeds = mockedInspection.doc?.jobs?.['ci-verdict']?.needs;
+  const needsList = Array.isArray(verdictNeeds)
+    ? verdictNeeds.map(String)
+    : typeof verdictNeeds === 'string'
+      ? [verdictNeeds]
+      : [];
+  if (!needsList.includes('e2e-mocked')) {
+    verdictViolations.push('ci-cd.yml ci-verdict job `needs:` must include `e2e-mocked`');
   }
 
-  violations.push(...validateE2eLiveWorkflow(liveYaml));
-  violations.push(
-    ...evaluatePlaywrightCensus({
-      diskSpecs,
-      mockedSpecs,
-      liveSpecs,
-      exemptions: exemptionsRaw?.exemptions,
-    }),
-  );
-
+  const allViolations = [
+    ...mockedInspection.violations,
+    ...census.violations,
+    ...liveWorkflowViolations,
+    ...verdictViolations,
+  ];
   return {
-    totalDiskSpecs: diskSpecs.length,
+    ok: allViolations.length === 0,
+    violations: allViolations,
     mockedSpecs,
     liveSpecs,
-    exemptionCount: Array.isArray(exemptionsRaw?.exemptions) ? exemptionsRaw.exemptions.length : 0,
-    violations,
+    totalDiskSpecs: diskSpecs.length,
+    summary: census.summary,
   };
 }
 
 function isMainModule() {
   if (!process.argv[1]) return false;
   try {
-    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
   } catch {
-    return resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+    return path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
   }
 }
 
 if (isMainModule()) {
-  const report = runPlaywrightCensus(DEFAULT_ROOT);
-  if (report.violations.length > 0) {
-    console.error('[playwright-spec-census] FAILED:');
-    for (const v of report.violations) {
+  const res = runPlaywrightCensus(REPO_ROOT);
+  if (!res.ok) {
+    console.error(`[playwright-spec-census] FAIL (${res.violations.length} violation(s)):`);
+    for (const v of res.violations) {
       console.error(`  - ${v}`);
     }
     process.exit(1);
   }
+  const s = res.summary;
   console.log(
-    `[playwright-spec-census] OK: ${report.totalDiskSpecs} specs accounted for (${report.mockedSpecs.length} gating e2e-mocked, ${report.liveSpecs.length} automatic e2e-live, ${report.exemptionCount} ruled shrink-only exemptions).`,
+    `[playwright-spec-census] OK: ${s.totalOnDisk} specs accounted for (${s.gatingMocked} gating e2e-mocked, ${s.gatingLive} automatic e2e-live, ${s.ruledExemptions} ruled shrink-only exemptions).`,
   );
 }
