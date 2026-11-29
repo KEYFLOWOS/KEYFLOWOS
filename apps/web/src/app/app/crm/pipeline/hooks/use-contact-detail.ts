@@ -108,6 +108,8 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
     [businessId],
   );
 
+  const loadInsightSnapshotRef = useRef<((contactId: string, options?: { force?: boolean }) => Promise<void>) | null>(null);
+
   const loadInsightSnapshot = useCallback(
     async (contactId: string, options: { force?: boolean } = {}) => {
       if (!businessId) return;
@@ -125,7 +127,7 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
           if (data.stale && !options.force) {
             if (insightPollRef.current) clearTimeout(insightPollRef.current);
             insightPollRef.current = setTimeout(() => {
-              void loadInsightSnapshot(contactId);
+              void loadInsightSnapshotRef.current?.(contactId);
             }, 4000);
           }
         }
@@ -137,6 +139,10 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
     },
     [businessId],
   );
+
+  useEffect(() => {
+    loadInsightSnapshotRef.current = loadInsightSnapshot;
+  }, [loadInsightSnapshot]);
 
   const handleRecomputeInsight = useCallback(async () => {
     if (!selectedContactId) return;
@@ -186,8 +192,14 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
     if (hasAutoSelectedRef.current) return;
     if (contacts.length > 0 && !selectedContactId) {
       hasAutoSelectedRef.current = true;
-      setSelectedContactId(contacts[0].id);
-      void loadDetail(contacts[0].id);
+      const firstId = contacts[0].id;
+      let cancelled = false;
+      void Promise.resolve().then(() => {
+        if (cancelled) return;
+        setSelectedContactId(firstId);
+        void loadDetail(firstId);
+      });
+      return () => { cancelled = true; };
     }
   }, [contacts, selectedContactId, loadDetail]);
 

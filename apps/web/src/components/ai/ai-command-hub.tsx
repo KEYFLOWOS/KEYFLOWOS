@@ -311,10 +311,17 @@ export function AiCommandHub({
   // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally excludes 'ai' object as a whole; including it would re-create this hook on every AI hub state change. Only the specific method invoked is referenced.
   }, [ai.executeTool]);
 
+  const [now, setNow] = useState<number>(() => Date.now());
+  useEffect(() => {
+    if (!ai.panelOpen) return;
+    const id = setInterval(() => setNow(Date.now()), 60000);
+    return () => clearInterval(id);
+  }, [ai.panelOpen]);
+
   if (!ai.panelOpen) return null;
 
   const timeAgo = ai.lastRefreshed
-    ? Math.round((Date.now() - ai.lastRefreshed) / 60000)
+    ? Math.max(0, Math.round((now - ai.lastRefreshed) / 60000))
     : null;
 
   const toolsByCategory = ai.tools.reduce<Record<string, AiTool[]>>((acc, tool) => {

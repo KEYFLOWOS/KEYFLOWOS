@@ -114,6 +114,33 @@ function formatDateTime(dateStr?: string | null) {
   return new Date(dateStr).toLocaleString();
 }
 
+function FilterSelect({
+  value,
+  onChange,
+  options,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  options: { value: string; label: string }[];
+  placeholder?: string;
+}) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="px-2.5 py-1.5 kf-radius-md kf-text-caption bg-muted/30 border border-border/20 text-foreground/80 min-w-[110px]"
+    >
+      {placeholder && <option value="">{placeholder}</option>}
+      {options.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 export default function KeyInboxPage() {
   const router = useRouter();
   const businessId = getStoredBusinessId();
@@ -174,7 +201,29 @@ export default function KeyInboxPage() {
   };
 
   useEffect(() => {
-    loadThreads();
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      const { data, error } = await fetchThreads(businessId, {
+        channel: filters.channel || undefined,
+        status: filters.status || undefined,
+        priority: filters.priority || undefined,
+        intent: filters.intent || undefined,
+        urgency: filters.urgency || undefined,
+        sentiment: filters.sentiment || undefined,
+        sendStatus: filters.sendStatus || undefined,
+        search: filters.search || undefined,
+        limit: 50,
+      });
+      if (cancelled) return;
+      if (error) {
+        toast.error(error);
+      } else {
+        setThreads(data ?? []);
+      }
+      setLoading(false);
+    })();
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [businessId, filters.channel, filters.status, filters.priority, filters.intent, filters.urgency, filters.sentiment, filters.sendStatus]);
 
@@ -346,31 +395,6 @@ export default function KeyInboxPage() {
     const leads = threads.filter((t) => t.aiIntent === "lead_inquiry").length;
     return { total, urgent, leads };
   }, [threads]);
-
-  const FilterSelect = ({
-    value,
-    onChange,
-    options,
-    placeholder,
-  }: {
-    value: string;
-    onChange: (v: string) => void;
-    options: { value: string; label: string }[];
-    placeholder?: string;
-  }) => (
-    <select
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="px-2.5 py-1.5 kf-radius-md kf-text-caption bg-muted/30 border border-border/20 text-foreground/80 min-w-[110px]"
-    >
-      {placeholder && <option value="">{placeholder}</option>}
-      {options.map((o) => (
-        <option key={o.value} value={o.value}>
-          {o.label}
-        </option>
-      ))}
-    </select>
-  );
 
   const ThreadRow = ({ thread }: { thread: KeyInboxThread }) => {
     const { icon: Icon, label, color } = getChannelIcon(thread.channel);
