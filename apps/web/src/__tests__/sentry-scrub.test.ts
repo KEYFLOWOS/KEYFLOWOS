@@ -145,5 +145,10 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     clean(sent);
     const crumb = (options.beforeBreadcrumb as (b: unknown, h: unknown) => unknown)({ data: { url: `https://k.example${WEDGE[1]}` } }, {});
     clean(crumb);
+    const transaction = (options.beforeSendTransaction as (e: unknown, h: unknown) => unknown)(
+      { type: "transaction", transaction: `/pay/link/${TOKEN}`, request: { url: `https://k.example${WEDGE[2]}` }, spans: [{ description: `GET https://k.example${WEDGE[0]}` }] },
+      {},
+    );
+    clean(transaction);
   });
 });

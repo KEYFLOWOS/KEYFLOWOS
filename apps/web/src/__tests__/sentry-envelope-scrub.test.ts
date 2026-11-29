@@ -6,6 +6,8 @@
  *
  *   SE-01  RED-BEFORE  the error's envelope, as sent, holds no token, email or fragment anywhere, and still names the
  *                      page (masked) and the error
+ *   SE-03  RED-BEFORE  a transaction (traces sampled at 1 here), named and described with the page's URL, is sent
+ *                      with none of it either
  *   SE-02  RED-BEFORE  the client's integrations are exactly these (no Replay: adding one fails), sendDefaultPii is
  *                      not set, and the scrubber hooks are the client's
  */
@@ -45,6 +47,7 @@ const decode = (body: unknown) =>
 
 beforeAll(async () => {
   vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
+  vi.stubEnv("NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE", "1");
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     if (url.includes("ingest.invalid")) envelopes.push(decode(init?.body));
@@ -68,6 +71,21 @@ describe("P323 R1: with a DSN, what the real SDK sends holds no secret from the 
     const sent = events.join("\n");
     expect(sent).toContain("/pay/link/<token>");
     expect(sent).toContain("P323 SE-01");
+  });
+
+  it("SE-03 RED-BEFORE: a transaction named with the page's URL is sent with no token, email or fragment", async () => {
+    const before = envelopes.length;
+    // Its own transaction (not a child of the open page-load span), so it is sent on its end.
+    Sentry.startSpan({ forceTransaction: true, name: `SE-03 ${window.location.href}`, op: "test", attributes: { "url.full": window.location.href, "http.query": window.location.search, "http.fragment": window.location.hash } }, () => {
+      Sentry.startSpan({ name: `GET http://api.invalid/commerce/public/invoice-link/${TOKEN}?email=${EMAIL}`, op: "http.client" }, () => {});
+    });
+    await Sentry.flush(2000);
+    const sent = envelopes.slice(before).filter((e) => e.includes('"type":"transaction"'));
+    expect(sent.length, "the transaction was sent").toBeGreaterThan(0);
+    for (const envelope of sent) {
+      for (const secret of SECRETS) expect(envelope, `no ${secret} in the transaction`).not.toContain(secret);
+    }
+    expect(sent.join("\n")).toContain("/commerce/public/invoice-link/<token>");
   });
 
   it("SE-02 RED-BEFORE: exactly these integrations (no Replay), no sendDefaultPii, and the scrubber hooks", () => {
