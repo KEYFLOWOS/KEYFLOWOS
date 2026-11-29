@@ -23,31 +23,32 @@ type HeaderRule = {
 
 async function loadHeadersForEnv(nodeEnv: "production" | "development"): Promise<HeaderRule[]> {
   vi.resetModules();
-  const prevNodeEnv = process.env.NODE_ENV;
-  const prevSkip = process.env.SKIP_ENV_VALIDATION;
-  const prevApi = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const prevSupaUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const prevSupaKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  process.env.NODE_ENV = nodeEnv;
-  process.env.SKIP_ENV_VALIDATION = "1";
-  process.env.NEXT_PUBLIC_API_BASE_URL = "https://api.keyflowos.test";
-  process.env.NEXT_PUBLIC_SUPABASE_URL = "https://supabase.keyflowos.test";
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "anon-key-test";
+  const env = process.env as Record<string, string | undefined>;
+  const prevNodeEnv = env.NODE_ENV;
+  const prevSkip = env.SKIP_ENV_VALIDATION;
+  const prevApi = env.NEXT_PUBLIC_API_BASE_URL;
+  const prevSupaUrl = env.NEXT_PUBLIC_SUPABASE_URL;
+  const prevSupaKey = env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  env.NODE_ENV = nodeEnv;
+  env.SKIP_ENV_VALIDATION = "1";
+  env.NEXT_PUBLIC_API_BASE_URL = "https://api.keyflowos.test";
+  env.NEXT_PUBLIC_SUPABASE_URL = "https://supabase.keyflowos.test";
+  env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "anon-key-test";
   try {
     const mod = (await import("../../next.config")) as { default: NextConfig };
     const rules = (await mod.default.headers?.()) ?? [];
     return rules as HeaderRule[];
   } finally {
-    if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
-    else process.env.NODE_ENV = prevNodeEnv;
-    if (prevSkip === undefined) delete process.env.SKIP_ENV_VALIDATION;
-    else process.env.SKIP_ENV_VALIDATION = prevSkip;
-    if (prevApi === undefined) delete process.env.NEXT_PUBLIC_API_BASE_URL;
-    else process.env.NEXT_PUBLIC_API_BASE_URL = prevApi;
-    if (prevSupaUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
-    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevSupaUrl;
-    if (prevSupaKey === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    else process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = prevSupaKey;
+    if (prevNodeEnv === undefined) delete env.NODE_ENV;
+    else env.NODE_ENV = prevNodeEnv;
+    if (prevSkip === undefined) delete env.SKIP_ENV_VALIDATION;
+    else env.SKIP_ENV_VALIDATION = prevSkip;
+    if (prevApi === undefined) delete env.NEXT_PUBLIC_API_BASE_URL;
+    else env.NEXT_PUBLIC_API_BASE_URL = prevApi;
+    if (prevSupaUrl === undefined) delete env.NEXT_PUBLIC_SUPABASE_URL;
+    else env.NEXT_PUBLIC_SUPABASE_URL = prevSupaUrl;
+    if (prevSupaKey === undefined) delete env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    else env.NEXT_PUBLIC_SUPABASE_ANON_KEY = prevSupaKey;
   }
 }
 
