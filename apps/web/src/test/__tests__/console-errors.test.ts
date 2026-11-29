@@ -47,6 +47,8 @@ const SPY = new RegExp([
   String.raw`${CONSOLE}\s*\.\s*error\s*=(?!=)`,
   String.raw`${CONSOLE}\s*\[\s*["'\`]error["'\`]\s*\]\s*=(?!=)`,
   String.raw`defineProperty\(\s*${CONSOLE}\s*,\s*["'\`]error["'\`]`,
+  // R3: defining the console's properties at once (as React's disableLogs does, in node_modules, which is not scanned)
+  String.raw`defineProperties\(\s*${CONSOLE}\s*,`,
   String.raw`stubGlobal\(\s*["'\`]console["'\`]`,
   String.raw`(?:globalThis|window|global|self)\s*\.\s*console\s*=(?!=)`,
 ].join("|"));
@@ -57,7 +59,7 @@ const SPY = new RegExp([
 const MAY_REPLACE: Record<string, string> = {
   "src/test/console-errors.ts": "the recorder itself",
   "src/test/console-errors-harness.ts": "puts the console the recorder is installed on back after a test stubbed it (review B F3.4)",
-  "src/components/dev-hmr-error-suppressor.ts": "product code, a no-op outside development (tests run with NODE_ENV=test); if a test ever ran it, the runtime check in vitest.setup.ts's afterEach would fail that test",
+  "src/components/dev-hmr-error-suppressor.ts": "product code, active only when NODE_ENV is development (R3: it was active in tests too, found by the watched console); dev-hmr-error-suppressor-scope.test.tsx pins that a test never runs it",
 };
 
 /** A recorder of its own, over a stand-in console (what the real one does to console, this does to `target`). */
@@ -66,7 +68,8 @@ function standIn() {
   const target = { error: (...args: unknown[]) => { printed.push(args.map(String).join(" ")); } };
   const rec = createConsoleErrorRecorder(target);
   rec.install();
-  return { target, rec, printed };
+  // R3: what code and tests are given is the recorder's watched console (the setup puts it on globalThis)
+  return { target: rec.console, rec, printed };
 }
 
 describe("P297: the console.error check", () => {
@@ -79,14 +82,14 @@ describe("P297: the console.error check", () => {
     const { target, rec } = standIn();
     rec.beginTest();
     target.error("not declared");
-    rec.allow(/never said/);
-    expect(rec.endTest()).toEqual({ undeclared: ["not declared"], unused: ["/never said/"] });
+    rec.allow(/this line was never said/);
+    expect(rec.endTest()).toEqual({ undeclared: ["not declared"], unused: ["/this line was never said/"] });
   });
   it("round 2: a declared call is not printed; an undeclared one is", () => {
     const { target, rec, printed } = standIn();
     rec.beginTest();
-    rec.allow(/^expected$/);
-    target.error("expected");
+    rec.allow(/^an expected line$/);
+    target.error("an expected line");
     target.error("surprise");
     expect(printed).toEqual(["surprise"]);
     expect(rec.endTest()).toEqual({ undeclared: ["surprise"], unused: [] });
@@ -108,18 +111,18 @@ describe("P297: the console.error check", () => {
     expect(() => rec.allow(/x/)).toThrow(/inside a test/);
   });
   it("round 2: consoleErrors() is a frozen copy, not the live record", () => {
-    allowConsoleError(/^frozen$/);
-    console.error("frozen");
+    allowConsoleError(/^a frozen copy line$/);
+    console.error("a frozen copy line");
     const got = consoleErrors();
     expect(Object.isFrozen(got)).toBe(true);
     expect(() => (got as string[]).push("x")).toThrow();
-    expect(consoleErrors()).toEqual(["frozen"]);
+    expect(consoleErrors()).toEqual(["a frozen copy line"]);
     expect(consoleErrors(), "a new copy each time").not.toBe(got);
   });
   it("round 2: a test cannot clear or check the real recorder (the public module exports no reset, problems or install)", () => {
     expect(Object.keys(publicApi).sort()).toEqual([
       "CONSOLE_CHECK_LAUNCH_EXCEPTIONS", "CONSOLE_CHECK_PENDING", "allowConsoleError", "checkFileEnd", "checkTestEnd",
-      "checkTestStart", "consoleErrors", "createConsoleErrorRecorder", "isListed",
+      "checkTestStart", "consoleErrors", "createConsoleErrorRecorder", "isListed", "longestLiteralRun",
     ]);
     const importers = sourceFiles(WEB)
       .filter((f) => /console-errors-harness|keyflowos\.p297\.consoleErrors/.test(readFileSync(f, "utf8")))
@@ -187,6 +190,8 @@ describe("P297: the console.error check", () => {
       // review B F3
       `vi.spyOn(globalThis.console, "error")`, `vi.spyOn(window.console, 'error')`, "globalThis.console.error = x",
       `vi.stubGlobal("console", { error() {} })`, "globalThis.console = fake",
+      // R3
+      "Object.defineProperties(console, { error: props })",
     ]) {
       expect(SPY.test(line), line).toBe(true);
     }
@@ -266,18 +271,18 @@ describe("P297 review B: the checks the setup runs", () => {
   it("checkTestEnd throws on an allowance that matched nothing, for an unlisted file", () => {
     const { target, rec } = standIn();
     rec.beginTest();
-    rec.allow(/never said/);
-    expect(() => checkTestEnd(rec, { listed: false, holder: { console: target } })).toThrow(/allowConsoleError\(\/never said\/\) matched nothing/);
+    rec.allow(/this line was never said/);
+    expect(() => checkTestEnd(rec, { listed: false, holder: { console: target } })).toThrow(/allowConsoleError\(\/this line was never said\/\) matched nothing/);
   });
   it("checkTestEnd reports both kinds together, and passes a clean test", () => {
     const { target, rec } = standIn();
     rec.beginTest();
     target.error("one");
-    rec.allow(/two/);
+    rec.allow(/the second line, never said/);
     let message = "";
     try { checkTestEnd(rec, { listed: false, holder: { console: target } }); } catch (e) { message = String(e); }
     expect(message).toMatch(/not declared: one/);
-    expect(message).toMatch(/\/two\/\) matched nothing/);
+    expect(message).toMatch(/\/the second line, never said\/\) matched nothing/);
     rec.beginTest();
     expect(() => checkTestEnd(rec, { listed: false, holder: { console: target } })).not.toThrow();
   });
@@ -285,7 +290,7 @@ describe("P297 review B: the checks the setup runs", () => {
     const { target, rec } = standIn();
     rec.beginTest();
     target.error("undeclared");
-    rec.allow(/never said/);
+    rec.allow(/this line was never said/);
     expect(() => checkTestEnd(rec, { listed: true, holder: { console: target } })).not.toThrow();
     rec.beginTest();
     expect(rec.said()).toEqual([]);
@@ -395,13 +400,29 @@ describe("P297 R3: the recorder holds against a test that tries to get round it"
     expect(spy).toHaveBeenCalledTimes(1);
     spy.mockRestore();
     expect(rec.isInstalled()).toBe(true);
+    expect(rec.wasReplaced(), "a listed file's replacement is not counted against it").toBe(false);
     expect(() => checkTestEnd(rec, { listed: true, holder: { console: target } })).not.toThrow();
+  });
+  it("item 2: React's own disableLogs (development builds) is not counted, and only that exact no-op is let through", () => {
+    const { target, rec } = standIn();
+    rec.beginTest();
+    // built at run time, so its source is exactly React's (the test transform would rewrite a function written here)
+    const disabledLog = new Function("return function disabledLog() {}")() as () => void;
+    const prev = target.error;
+    Object.defineProperties(target, { error: { configurable: true, enumerable: true, value: disabledLog, writable: true } });
+    Object.defineProperties(target, { error: { configurable: true, enumerable: true, value: prev, writable: true } });
+    expect(rec.wasReplaced(), "React's disableLogs and reenableLogs were counted").toBe(false);
+    function disabledLogButNot() { /* swallows */ }
+    Object.defineProperty(disabledLogButNot, "name", { value: "disabledLog" });
+    Object.defineProperties(target, { error: { configurable: true, enumerable: true, value: disabledLogButNot, writable: true } });
+    Object.defineProperties(target, { error: { configurable: true, enumerable: true, value: prev, writable: true } });
+    expect(rec.wasReplaced(), "a look-alike under React's name").toBe(true);
   });
   it("item 3: an allowance must hold a literal run of at least 12 characters (a catch-all is refused)", () => {
     for (const wide of [/^(?!zzz)../s, /[\s\S]{3,}/, /^.{2,}$/, /abcdefghijk/, /(?:a|b)+cdefghijklm?/, /\w+ \w+ \w+ \w+/]) {
       const { rec } = standIn();
       rec.beginTest();
-      expect(() => rec.allow(wide), String(wide)).toThrow(/literal/);
+      expect(() => rec.allow(wide), String(wide)).toThrow(/literal|too wide/);
     }
     for (const fine of [/abcdefghijkl/, /^Warning: An update to \w+ inside a test was not wrapped in act/, /^\[apiGet\] \S+ schema validation failed: /]) {
       const { rec } = standIn();
@@ -412,7 +433,7 @@ describe("P297 R3: the recorder holds against a test that tries to get round it"
   it("item 3: every allowConsoleError pattern in the web sources holds such a run (a census)", () => {
     const found: string[] = [];
     for (const f of sourceFiles(SRC)) {
-      for (const m of readFileSync(f, "utf8").matchAll(/allowConsoleError\(\s*\/((?:\\.|[^/\\\n])+)\/([a-z]*)/g)) found.push(m[1]);
+      for (const m of readFileSync(f, "utf8").matchAll(/allowConsoleError\(\s*\/((?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\\n[])+)\/([a-z]*)/g)) found.push(m[1]);
     }
     expect(found.length, "the census found no allowance").toBeGreaterThan(5);
     for (const source of found) {
