@@ -1,10 +1,14 @@
 /**
  * P302 R1 (review A, MINOR; the ruling: sanitize-html to the latest 2.x with no advisory open): every web caller's
  * sanitised output, pinned on a corpus of ordinary markup and known XSS shapes, for each caller's own options
- * (src/lib/sanitize.ts holds them; each caller uses it). Against 2.17.3 the corpus differs in two rows only, both the
- * advisories 2.18.x closes: `<xmp>` passed its raw `<script>` through (GHSA-rpr9-rxv7-x643, critical), and a literal
- * `</textarea/>` close hid the rest of the input (GHSA-jxwj-j7wr-gfrw: 2.18.2 keeps the img and strips its onerror).
- * Every other row is the same on both versions, so the upgrade changes no caller's allowed tags or attributes.
+ * (src/lib/sanitize.ts holds them; each caller uses it). Against 2.17.3 the corpus differs in four rows, each one an
+ * advisory 2.18.x closes: `<xmp>` passed its raw `<script>` through (GHSA-rpr9-rxv7-x643, critical); a literal
+ * `</textarea/>` close hid the rest of the input (GHSA-jxwj-j7wr-gfrw: 2.18.2 keeps the img and strips its onerror);
+ * and (R2, review A INFO) two `<![CDATA[` rows: outside SVG and MathML a browser reads `<![CDATA[` as a bogus comment
+ * that ends at the first `>`, and 2.18.2 now reads it the same way (GHSA-2rjc-9xvg-45j7), so what follows that `>` is
+ * sanitised as markup (the img kept, its onerror stripped) and the stray `]]>` is escaped text, where 2.17.3 dropped
+ * the whole section. A CDATA section with no `>` inside reads the same on both. Every other row is the same on both
+ * versions, so the upgrade changes no caller's allowed tags or attributes.
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -59,6 +63,13 @@ const CORPUS: Array<[string, string[]]> = [
     ["<p>after</p>", "<p>after</p>", "<p>after</p>", "<p>after</p>", "<p>after</p>"]],
   ["<a href=\"mailto:a@b.c\">m</a><a href=\"tel:+1868\">t</a><img src=\"https://e.com/a.png\" width=\"10\" height=\"10\" alt=\"a\">",
     ["<a href=\"mailto:a@b.c\">m</a><a href=\"tel:+1868\">t</a>", "<a href=\"mailto:a@b.c\">m</a><a href=\"tel:+1868\">t</a><img src=\"https://e.com/a.png\" alt=\"a\" />", "<a href=\"mailto:a@b.c\">m</a><a href=\"tel:+1868\">t</a><img src=\"https://e.com/a.png\" alt=\"a\" />", "<a href=\"mailto:a@b.c\">m</a><a href=\"tel:+1868\">t</a><img src=\"https://e.com/a.png\" alt=\"a\" />", "<a href=\"mailto:a@b.c\">m</a><a href=\"tel:+1868\">t</a><img src=\"https://e.com/a.png\" width=\"10\" height=\"10\" alt=\"a\" />"]],
+  // R2: CDATA (GHSA-2rjc-9xvg-45j7), one row per caller; the first two changed from 2.17.3 (which gave "" and "<p>after</p>")
+  ["<![CDATA[><img src=x onerror=alert(1)>]]>",
+    ["]]&gt;", "<img src=\"x\" />]]&gt;", "<img src=\"x\" />]]&gt;", "<img src=\"x\" />]]&gt;", "<img src=\"x\" />]]&gt;"]],
+  ["<![CDATA[<img src=x onerror=alert(1)>]]><p>after</p>",
+    ["]]&gt;<p>after</p>", "]]&gt;<p>after</p>", "]]&gt;<p>after</p>", "]]&gt;<p>after</p>", "]]&gt;<p>after</p>"]],
+  ["<p><![CDATA[a]]>b</p>",
+    ["<p>b</p>", "<p>b</p>", "<p>b</p>", "<p>b</p>", "<p>b</p>"]],
 ];
 
 describe("P302 R1: each web caller's sanitised output", () => {
