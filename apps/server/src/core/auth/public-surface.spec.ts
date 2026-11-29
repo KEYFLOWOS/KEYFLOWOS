@@ -3,9 +3,8 @@
  *
  * `grep APP_GUARD apps/server/src` returns nothing. Authentication is applied
  * per controller or per handler with `@UseGuards(AuthGuard, BusinessGuard)` —
- * 1,025 attachments — which means the default for a new route is PUBLIC, and
- * forgetting the decorator produces no error, no warning, and a working
- * endpoint.
+ * which means the default for a new route is PUBLIC, and forgetting the
+ * decorator produces no error, no warning, and a working endpoint.
  *
  * That is not hypothetical here. `POST /api/v1/cortex/phone/inbound` was live
  * and unauthenticated in production: the controller carried a guard on one of
@@ -13,25 +12,17 @@
  * returned `true` when no signing key was configured — which was the case in
  * production. It was fixed to fail closed, but nothing would have reported it.
  *
- * 227 of 2,177 handlers (10.4%) have no AuthGuard. Most are deliberate and carry
- * some other mechanism: a webhook signature, a one-time execution token, an
- * opaque share token, an inline super-admin assertion. This spec does not claim
- * they are all correct. It claims the SET is known, so that the 228th arrives as
- * a failing test rather than as a discovery.
- *
- * WHY THE COUNTS ARE PER HANDLER, AND WHY THAT MATTERS. The obvious check — does
- * this controller file mention AuthGuard — reports phone-voice as guarded,
- * because one of its two handlers is. It would have missed the only real
- * vulnerability of this kind the codebase has had. Hence the two assertions
- * below that pin phone-voice at exactly 1 and key-cortex at 0: they are the
- * cases that break this parser, and they are checked before its output is
- * trusted.
- *
- * That is not a theoretical concern. Getting this number right took four
- * attempts — 87, then 298, then 1,153, then 227 — and every intermediate answer
- * looked plausible enough to write down. The 1,153 came from a regex that had
- * acquired a literal backspace character, so it matched nothing and every
- * controller looked unguarded.
+ * P315 (FG-PUBLIC-SURFACE-AST, D-331 / D-334 N-6): rewritten from regex to
+ * TypeScript AST (`ts.createSourceFile`). The prior regex parser had three
+ * false-green holes:
+ *   1. Substring regex matching on `@UseGuards(...AuthGuard...)` treated
+ *      `OptionalAuthGuard` as `AuthGuard`, hiding unauthenticated `POST community/profile-views/:viewedBusinessId`
+ *      and `GET identity/businesses/slug-check/:slug`.
+ *   2. `@Sse` was missing from `ROUTE`, letting guarded `@Sse` handlers cancel
+ *      out unguarded HTTP handlers (`GET crm/health`).
+ *   3. Class-head slicing misclassified 5 class-guarded controllers (41 phantom
+ *      entries: `leverage`, `feature-flags`, `key-connector`, `keystore-admin`,
+ *      `keystore`), inflating `ACKNOWLEDGED_PUBLIC` from 168 to 209.
  *
  * NOT COUNTED HERE: /trpc. TrpcModule (apps/server/src/trpc.module.ts) mounts
  * @keyflow/api's router as Express middleware, not as controller handlers, so
@@ -45,11 +36,34 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import * as ts from 'typescript';
 
 const SRC = path.join(__dirname, '..', '..');
 
-const ROUTE = /@(Get|Post|Put|Patch|Delete|Head|Options|All)\s*\(/g;
-const GUARD_WITH_AUTH = /@UseGuards\([^)]*AuthGuard[^)]*\)/g;
+const HTTP_ROUTE_DECORATORS = new Set([
+  'Get',
+  'Post',
+  'Put',
+  'Patch',
+  'Delete',
+  'Head',
+  'Options',
+  'All',
+  'Sse',
+  'RequestMapping',
+  'Search',
+  'Propfind',
+  'Proppatch',
+  'Mkcol',
+  'Copy',
+  'Move',
+  'Lock',
+  'Unlock',
+]);
+
+function isAuthGuardModule(modSpec: string): boolean {
+  return /(?:^|\/)auth\.guard(?:\.ts)?$/.test(modSpec) || /(?:^|\/)auth(?:\/index(?:\.ts)?)?$/.test(modSpec);
+}
 
 function controllers(): string[] {
   const out: string[] = [];
@@ -63,7 +77,7 @@ function controllers(): string[] {
     }
   };
   walk(SRC);
-  return out;
+  return out.sort();
 }
 
 interface Surface {
@@ -71,28 +85,175 @@ interface Surface {
   open: number;
 }
 
+function getDecorators(node: ts.Node): readonly ts.Decorator[] {
+  return ts.canHaveDecorators(node) ? (ts.getDecorators(node) ?? []) : [];
+}
+
+function unwrapParens(expr: ts.Expression): ts.Expression {
+  let cur = expr;
+  while (ts.isParenthesizedExpression(cur)) cur = cur.expression;
+  return cur;
+}
+
+function decoratorTarget(dec: ts.Decorator): { ns: string | null; name: string } | null {
+  const expr = unwrapParens(dec.expression);
+  const target = ts.isCallExpression(expr) ? unwrapParens(expr.expression) : expr;
+  if (ts.isIdentifier(target)) return { ns: null, name: target.text };
+  if (ts.isPropertyAccessExpression(target)) {
+    const base = unwrapParens(target.expression);
+    if (ts.isIdentifier(base)) return { ns: base.text, name: target.name.text };
+    return { ns: '', name: target.name.text };
+  }
+  return null;
+}
+
+function isExactAuthGuardExpr(
+  expr: ts.Expression,
+  authGuardAliases: Set<string>,
+  authNamespaces: Set<string>,
+): boolean {
+  const unwrapped = unwrapParens(expr);
+  if (ts.isIdentifier(unwrapped)) {
+    return authGuardAliases.has(unwrapped.text);
+  }
+  if (ts.isPropertyAccessExpression(unwrapped)) {
+    const base = unwrapParens(unwrapped.expression);
+    return (
+      ts.isIdentifier(base) &&
+      authNamespaces.has(base.text) &&
+      unwrapped.name.text === 'AuthGuard'
+    );
+  }
+  return false;
+}
+
+function hasAuthGuard(
+  decorators: readonly ts.Decorator[],
+  authGuardAliases: Set<string>,
+  authNamespaces: Set<string>,
+  useGuardsAliases: Set<string>,
+  nestCommonNamespaces: Set<string>,
+): boolean {
+  for (const dec of decorators) {
+    const target = decoratorTarget(dec);
+    if (!target) continue;
+    const isNestUseGuards =
+      target.ns === null
+        ? useGuardsAliases.has(target.name)
+        : nestCommonNamespaces.has(target.ns) && target.name === 'UseGuards';
+    if (!isNestUseGuards) continue;
+    const expr = unwrapParens(dec.expression);
+    if (!ts.isCallExpression(expr)) continue;
+    for (const arg of expr.arguments) {
+      if (isExactAuthGuardExpr(arg, authGuardAliases, authNamespaces)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function surfaceOf(src: string): Surface {
-  const handlers = (src.match(ROUTE) || []).length;
-  if (!handlers) return { handlers: 0, open: 0 };
+  const sf = ts.createSourceFile(
+    'controller.ts',
+    src,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TS,
+  );
 
-  const ctrlIdx = src.search(/@Controller\s*\(/);
-  // The controller class is the first `class` AFTER @Controller. Searching for
-  // the first `export class` in the file instead lands on a DTO — key-cortex
-  // declares 650 lines of them first — which hides the class-level guard and
-  // reports all 72 of its handlers as open.
-  const after = ctrlIdx >= 0 ? src.slice(ctrlIdx) : src;
-  const rel = after.search(/class\s+\w+/);
-  const classIdx = ctrlIdx >= 0 && rel >= 0 ? ctrlIdx + rel : -1;
-  const classHead = classIdx > ctrlIdx ? src.slice(ctrlIdx, classIdx) : '';
+  // Track AuthGuard ONLY from real auth-guard module imports (never pre-seeded,
+  // never shadowed by OptionalAuthGuard or local classes/foreign modules), and
+  // track UseGuards ONLY from `@nestjs/common` imports (never arbitrary objects).
+  const authGuardAliases = new Set<string>();
+  const authNamespaces = new Set<string>();
+  const useGuardsAliases = new Set<string>();
+  const nestCommonNamespaces = new Set<string>();
+  const routeAliases = new Set<string>(HTTP_ROUTE_DECORATORS);
+  const controllerAliases = new Set<string>(['Controller']);
 
-  GUARD_WITH_AUTH.lastIndex = 0;
-  const classGuarded = GUARD_WITH_AUTH.test(classHead);
-  GUARD_WITH_AUTH.lastIndex = 0;
-  if (classGuarded) return { handlers, open: 0 };
+  for (const stmt of sf.statements) {
+    if (!ts.isImportDeclaration(stmt) || !stmt.importClause) continue;
+    const modSpec = ts.isStringLiteral(stmt.moduleSpecifier) ? stmt.moduleSpecifier.text : '';
+    const bindings = stmt.importClause.namedBindings;
+    if (!bindings) continue;
+    if (ts.isNamedImports(bindings)) {
+      for (const el of bindings.elements) {
+        const orig = el.propertyName ? el.propertyName.text : el.name.text;
+        if (orig === 'AuthGuard' && isAuthGuardModule(modSpec)) {
+          authGuardAliases.add(el.name.text);
+        }
+        if (orig === 'UseGuards' && modSpec === '@nestjs/common') {
+          useGuardsAliases.add(el.name.text);
+        }
+        if (HTTP_ROUTE_DECORATORS.has(orig)) routeAliases.add(el.name.text);
+        if (orig === 'Controller') controllerAliases.add(el.name.text);
+      }
+    } else if (ts.isNamespaceImport(bindings)) {
+      if (isAuthGuardModule(modSpec)) {
+        authNamespaces.add(bindings.name.text);
+      }
+      if (modSpec === '@nestjs/common') {
+        nestCommonNamespaces.add(bindings.name.text);
+      }
+    }
+  }
 
-  const body = classIdx >= 0 ? src.slice(classIdx) : src;
-  const methodGuards = (body.match(GUARD_WITH_AUTH) || []).length;
-  return { handlers, open: Math.max(0, handlers - methodGuards) };
+  let handlers = 0;
+  let open = 0;
+
+  const visit = (node: ts.Node) => {
+    if (ts.isClassDeclaration(node)) {
+      const classDecs = getDecorators(node);
+      const isController = classDecs.some((d) => {
+        const target = decoratorTarget(d);
+        if (!target) return false;
+        return target.ns === null
+          ? controllerAliases.has(target.name)
+          : target.name === 'Controller';
+      });
+      if (isController) {
+        const classGuarded = hasAuthGuard(
+          classDecs,
+          authGuardAliases,
+          authNamespaces,
+          useGuardsAliases,
+          nestCommonNamespaces,
+        );
+
+        for (const member of node.members) {
+          if (!ts.isMethodDeclaration(member)) continue;
+          const memberDecs = getDecorators(member);
+          const routeDecs = memberDecs.filter((d) => {
+            const target = decoratorTarget(d);
+            if (!target) return false;
+            return target.ns === null
+              ? routeAliases.has(target.name)
+              : HTTP_ROUTE_DECORATORS.has(target.name);
+          });
+          if (routeDecs.length === 0) continue;
+
+          handlers += routeDecs.length;
+          if (
+            !classGuarded &&
+            !hasAuthGuard(
+              memberDecs,
+              authGuardAliases,
+              authNamespaces,
+              useGuardsAliases,
+              nestCommonNamespaces,
+            )
+          ) {
+            open += routeDecs.length;
+          }
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+
+  return { handlers, open };
 }
 
 function measure(): Record<string, number> {
@@ -140,7 +301,6 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   // @PublicRateLimit(30, 60_000). Read-only; a projection with no payment
   // rows, references or customer email.
   'modules/commerce/commerce.controller.ts': 11,
-  'modules/commerce/leverage.controller.ts': 9,
   'modules/communications/communications.controller.ts': 3,
   'modules/communications/inbound-communications.controller.ts': 2,
   'modules/communications/omnichannel.controller.ts': 18,
@@ -151,7 +311,6 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   'modules/documents/documents.controller.ts': 3,
   'modules/education/education.controller.ts': 2,
   'modules/email-marketing/email-marketing.controller.ts': 3,
-  'modules/feature-flags/feature-flags.controller.ts': 1,
   'modules/flow-signal/flow-signal-role.controller.ts': 1,
   'modules/flow/flow.controller.ts': 13,
   'modules/gamification/gamification.controller.ts': 1,
@@ -175,9 +334,6 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   //                    (successes are once-an-hour routine and would bury the
   //                    ledger; a failure is what a replayed token looks like).
   'modules/identity/identity.controller.ts': 12,
-  'modules/key-connector/key-connector.controller.ts': 10,
-  'modules/keystore/keystore-admin.controller.ts': 11,
-  'modules/keystore/keystore.controller.ts': 10,
   'modules/lead-forms/lead-forms.controller.ts': 1,
   'modules/livekit/livekit.controller.ts': 1,
   'modules/marketplace/marketplace-public.controller.ts': 1,
@@ -204,7 +360,7 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
 describe('the unauthenticated HTTP surface', () => {
   it('the parser handles a class-level guard — key-cortex is fully covered', () => {
     // 72 handlers, one @UseGuards directly under @Controller. If this reads as
-    // open, the class-head slice is wrong and every number below is inflated.
+    // open, the class-level guard detection is wrong and every number below is inflated.
     const src = fs.readFileSync(
       path.join(SRC, 'modules', 'key-cortex', 'key-cortex.controller.ts'),
       'utf8',
@@ -212,6 +368,76 @@ describe('the unauthenticated HTTP surface', () => {
     const s = surfaceOf(src);
     expect(s.handlers).toBeGreaterThan(60);
     expect(s.open, 'a class-level guard was not detected').toBe(0);
+
+    // Negative controls (P315): comments, strings, and OptionalAuthGuard never satisfy AuthGuard.
+    expect(
+      surfaceOf(`
+        import { Controller, Get, Post, Sse, UseGuards } from '@nestjs/common';
+        import { OptionalAuthGuard } from '../../core/auth/optional-auth.guard';
+        @Controller('x')
+        export class XController {
+          // @UseGuards(AuthGuard)
+          @UseGuards(OptionalAuthGuard)
+          @Post('a') a() {}
+          @Get('b') b() { const fake = "@UseGuards(AuthGuard)"; return fake; }
+          @Sse('stream') stream() {}
+        }
+      `),
+    ).toEqual({ handlers: 3, open: 3 });
+
+    // Guarded @Sse never cancels out an unguarded @Get on the same controller.
+    expect(
+      surfaceOf(`
+        import { Controller, Get, Sse, UseGuards } from '@nestjs/common';
+        import { AuthGuard } from '../../core/auth/auth.guard';
+        @Controller('c')
+        export class CController {
+          @Get('health') health() {}
+          @UseGuards(AuthGuard, BusinessGuard)
+          @Sse('events') events() {}
+        }
+      `),
+    ).toEqual({ handlers: 2, open: 1 });
+
+    // P315-REV-2 negative controls: shadowed/foreign AuthGuard, @RequestMapping/@Search,
+    // fake Obj.UseGuards, and nested namespace controllers must all fail closed (count as open).
+    expect(
+      surfaceOf(`
+        import { Controller, Get, UseGuards } from '@nestjs/common';
+        import { OptionalAuthGuard as AuthGuard } from '../../core/auth/optional-auth.guard';
+        @Controller('x') export class XController { @UseGuards(AuthGuard) @Get('leak') leak() {} }
+      `),
+    ).toEqual({ handlers: 1, open: 1 });
+    expect(
+      surfaceOf(`
+        import { Controller, Get, UseGuards } from '@nestjs/common';
+        import { AuthGuard } from './fake-noop-guard';
+        @Controller('x') export class XController { @UseGuards(AuthGuard) @Get('leak') leak() {} }
+      `),
+    ).toEqual({ handlers: 1, open: 1 });
+    expect(
+      surfaceOf(`
+        import { Controller, RequestMapping, Search } from '@nestjs/common';
+        @Controller('x') export class XController {
+          @RequestMapping({ path: 'a' }) a() {}
+          @Search('b') b() {}
+        }
+      `),
+    ).toEqual({ handlers: 2, open: 2 });
+    expect(
+      surfaceOf(`
+        import { Controller, Get } from '@nestjs/common';
+        import { AuthGuard } from '../../core/auth/auth.guard';
+        const FakeObj = { UseGuards: (..._g: unknown[]) => () => {} };
+        @Controller('x') export class XController { @FakeObj.UseGuards(AuthGuard) @Get('leak') leak() {} }
+      `),
+    ).toEqual({ handlers: 1, open: 1 });
+    expect(
+      surfaceOf(`
+        import { Controller, Get } from '@nestjs/common';
+        namespace Inner { @Controller('x') export class XController { @Get('leak') leak() {} } }
+      `),
+    ).toEqual({ handlers: 1, open: 1 });
   });
 
   it('the parser handles a per-handler guard — phone-voice has exactly one open route', () => {
