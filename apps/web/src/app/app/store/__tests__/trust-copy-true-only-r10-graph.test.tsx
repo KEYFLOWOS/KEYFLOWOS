@@ -53,7 +53,6 @@ beforeEach(() => {
   client.fetchStoreAnalytics.mockImplementation(async () => ({ data: null, error: "x" }));
   client.backfillStoreLinks.mockImplementation(async () => {});
   api.apiGet.mockImplementation(async () => ({ data: null, error: null }));
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 afterEach(() => {
