@@ -8,7 +8,7 @@
  *                      are still masked
  *   S5-02  RED-BEFORE  item 3 (MAJOR): a walk has a character budget. A breadcrumb of 2,000 strings of 4 KB scrubs
  *                      only what fits (a bounded number of scrub passes) and truncates the rest; an event of 100
- *                      breadcrumbs of 4 KB the same
+ *                      breadcrumbs of 4 KB the same (a transaction has its own, larger budget)
  *   S5-03  RED-BEFORE  item 4 (MAJOR): a wide plain object is walked lazily: of 200,000 keys with getters, only the
  *                      ones inside the budget are read
  *   S5-04  RED-BEFORE  item 5 (MINOR): the dynamic sampling context's transaction (the envelope header's trace and the
@@ -65,20 +65,22 @@ describe("P323 R5: review A of R4", () => {
     const { out, calls } = replaces(() => scrubBreadcrumb({ category: "console", message: big, data: { arguments: Array(2000).fill(big) } }) as { data: { arguments: string[] } });
     // The budget is 16 KB of text: a handful of full strings, not 2,000.
     expect(calls, `${calls} passes (${unit} per string)`).toBeLessThan(unit * 12);
-    expect(out.data.arguments.filter((a) => a === "[Truncated]").length).toBeGreaterThan(1900);
+    // The array is cut where the budget ends: what fits, then one "[Truncated]".
+    expect(out.data.arguments.length, "cut, not 2,000 long").toBeLessThan(8);
+    expect(out.data.arguments.at(-1)).toBe("[Truncated]");
     expect(out.data.arguments[0], "what fits is kept").toBe(big);
   });
 
-  it("S5-02 RED-BEFORE (item 3): an event has one too: 100 breadcrumbs of 4 KB re-scrubbed in bounded passes", () => {
+  it("S5-02 RED-BEFORE (item 3): an event has one too: 1,000 breadcrumbs of 4 KB re-scrubbed in bounded passes", () => {
     const big = `GET /pay/link/${TOKEN} ${"y".repeat(SCRUB_MAX_CHARS - 40)}`;
     const unit = perScrub();
     const event = {
       exception: { values: [{ type: "Error", value: `at /quote/${TOKEN}` }] },
-      breadcrumbs: Array.from({ length: 100 }, () => ({ category: "console", message: big })),
+      breadcrumbs: Array.from({ length: 1_000 }, () => ({ category: "console", message: big })),
     };
     const { out, calls } = replaces(() => scrubEvent(event));
-    // 64 KB of text: about 16 full strings.
-    expect(calls, `${calls} passes`).toBeLessThan(unit * 40);
+    // 64 KB of text: about 16 full strings and their breadcrumbs' keys (R4: every one of the 4,000 values and keys).
+    expect(calls, `${calls} passes`).toBeLessThan(unit * 100);
     const text = JSON.stringify(out);
     expect(text).not.toContain(TOKEN);
     expect(text).toContain("[Truncated]");

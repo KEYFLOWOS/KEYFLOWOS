@@ -38,7 +38,23 @@ function sep(): string {
   return String.raw`(?:(?=(?<${group}>(?:[\\/](?:\.[\\/])*)+))\k<${group}>|%2[fF])`;
 }
 /** Where a path's first part may start: after a separator entered at its first character, or at a word's start. */
-const START = () => String.raw`(?:(?<![\\/])${sep()}|(?<![\w.%\\/-]))`;
+/**
+ * Where a separator run may be entered: at its first character only. P323 R5 (review A of R4, BLOCKER 1): not after
+ * a separator, and not after a separator and a dot (the middle of a "/./" run), so a run of dot segments is entered
+ * once, as a run of slashes is. R4 entered "/./" at every "/" after the ".", and each entry scanned the rest of the run.
+ */
+const ENTRY = String.raw`(?<![\\/])(?<![\\/]\.)`;
+const START = () => String.raw`(?:${ENTRY}${sep()}|(?<![\w.%\\/-]))`;
+const ENTRIES = new RegExp(String.raw`${ENTRY}(?=[\\/]|%2[fF])`, "g");
+/**
+ * How many places in `text` the census masks may enter a separator run (where their work on it starts). Each entry
+ * scans its run once (the separator is atomic), so the masks' work is linear when this is one per run. Pinned by S5-01.
+ */
+export function censusEntries(text: string): number {
+  let n = 0;
+  for (const _ of text.matchAll(ENTRIES)) n += 1;
+  return n;
+}
 /** One path segment: up to a separator, a query, a fragment, whitespace, a quote or a backslash. */
 const SEGMENT = String.raw`(?:(?!%2[fF])[^/\\?#\s"'<>])+`;
 /** Any one segment, where a path has a segment that is not the token (a campaign id, a contact id). */
@@ -147,11 +163,27 @@ const FRAME_FILE_KEYS = new Set(["filename", "abs_path"]);
  * console breadcrumb hands over a logged object raw) is walked 5 deep, like the SDK's own normalizeDepth; an event
  * keeps 20 for its stack frames, and a budget a 1,000-span transaction fits in many times over.
  */
-const EVENT_LIMITS = { depth: 20, values: 20_000 } as const;
-const BREADCRUMB_LIMITS = { depth: 5, values: 2_000 } as const;
+/*
+ * P323 R5 (review A of R4, MAJOR 3): and a budget of characters scrubbed (values and keys, each counted up to the
+ * cap): a value past it is "[Truncated]" unread. 2,000 values of 4 KB were 8 MB of scrubbing; now a breadcrumb scrubs
+ * at most 16 KB of text, an error event 64 KB (the error and its stack first, then the breadcrumbs it carries) and a
+ * transaction 256 KB.
+ */
+const EVENT_LIMITS = { depth: 20, values: 20_000, chars: 65_536 } as const;
+/** A transaction carries up to the SDK's 1,000 spans, each a few short values: 256 KB of text, mostly short strings. */
+const TRANSACTION_LIMITS = { depth: 20, values: 20_000, chars: 262_144 } as const;
+const BREADCRUMB_LIMITS = { depth: 5, values: 2_000, chars: 16_384 } as const;
 const TRUNCATED = "[Truncated]";
-type Walk = { seen: WeakSet<object>; left: number; depth: number };
-const walkOf = (limits: { depth: number; values: number }): Walk => ({ seen: new WeakSet(), left: limits.values, depth: limits.depth });
+type Limits = { depth: number; values: number; chars: number };
+type Walk = { seen: WeakSet<object>; left: number; chars: number; depth: number };
+const walkOf = (limits: Limits): Walk => ({ seen: new WeakSet(), left: limits.values, chars: limits.chars, depth: limits.depth });
+/** Charges a text to the walk's character budget; false when the budget is spent (the text is then not scrubbed). */
+function charge(walk: Walk, text: string): boolean {
+  if (walk.chars <= 0) return false;
+  walk.chars -= Math.min(text.length, SCRUB_MAX_CHARS);
+  return true;
+}
+const spent = (walk: Walk) => walk.left <= 0 || walk.chars <= 0;
 
 const cut = (text: string) => (text.length > SCRUB_MAX_CHARS ? text.slice(0, SCRUB_MAX_CHARS) + CUT : text);
 /**
@@ -222,9 +254,10 @@ function allowedHeaders(headers: unknown, walk: Walk, depth: number): unknown {
   if (!headers || typeof headers !== "object") return undefined;
   if (!walked(headers) || headers instanceof Map || Array.isArray(headers)) return scrubDeep(headers, walk, depth);
   const out: Record<string, unknown> = {};
-  for (const name of Object.keys(headers)) {
-    if (!HEADER_ALLOW.has(name.toLowerCase())) continue;
-    out[name] = scrubDeep((headers as Record<string, unknown>)[name], walk, depth + 1, name);
+  for (const [name, read] of ownEntries(headers as Record<string, unknown>)) {
+    if (spent(walk)) break;
+    if (!HEADER_ALLOW.has(String(name).toLowerCase())) continue;
+    out[String(name)] = scrubDeep(read(), walk, depth + 1, String(name));
   }
   return out;
 }
@@ -236,11 +269,23 @@ function walked(value: object): boolean {
   return proto === null || proto === Object.prototype;
 }
 
+/** A plain object's own enumerable entries, each value read only when the walk asks for it. */
+function* ownEntries(value: Record<string, unknown>): Generator<readonly [unknown, () => unknown]> {
+  for (const name in value) if (Object.prototype.hasOwnProperty.call(value, name)) yield [name, () => value[name]] as const;
+}
+/** A Map's entries, one at a time. */
+function* mapEntries(value: Map<unknown, unknown>): Generator<readonly [unknown, () => unknown]> {
+  for (const [name, item] of value) yield [name, () => item] as const;
+}
+
 /** Every value in a Sentry payload (an event, a transaction, a breadcrumb), scrubbed: keys and values alike. */
 function scrubDeep(value: unknown, walk: Walk, depth = 0, key = ""): unknown {
   if (walk.left <= 0) return TRUNCATED;
   walk.left -= 1;
-  if (typeof value === "string") return FRAME_FILE_KEYS.has(key) ? scrubFrameFile(value) : scrubUrl(value);
+  if (typeof value === "string") {
+    if (!charge(walk, value)) return TRUNCATED;
+    return FRAME_FILE_KEYS.has(key) ? scrubFrameFile(value) : scrubUrl(value);
+  }
   if (value === null || typeof value !== "object") return value;
   if (!walked(value)) return Object.prototype.toString.call(value);
   if (walk.seen.has(value)) return "[Circular]";
@@ -252,7 +297,7 @@ function scrubDeep(value: unknown, walk: Walk, depth = 0, key = ""): unknown {
   if (Array.isArray(value)) {
     const out: unknown[] = [];
     for (let index = 0; index < value.length; index += 1) {
-      if (walk.left <= 0) {
+      if (spent(walk)) {
         out.push(TRUNCATED);
         break;
       }
@@ -260,21 +305,22 @@ function scrubDeep(value: unknown, walk: Walk, depth = 0, key = ""): unknown {
     }
     return out;
   }
-  const entries: Iterable<readonly [unknown, unknown]> =
-    value instanceof Map ? value.entries() : Object.keys(value).map((name) => [name, (value as Record<string, unknown>)[name]] as const);
+  // P323 R5 (review A of R4, MAJOR 4): read lazily, one entry at a time, so the keys past the budget are never read
+  // (their getters never run). R4 built every entry first.
+  const entries = value instanceof Map ? mapEntries(value) : ownEntries(value as Record<string, unknown>);
   const out: Record<string, unknown> = {};
-  for (const [rawName, item] of entries) {
-    if (walk.left <= 0) {
+  for (const [rawName, read] of entries) {
+    const name = String(rawName);
+    if (spent(walk) || !charge(walk, name)) {
       out[TRUNCATED] = TRUNCATED;
       break;
     }
-    const name = String(rawName);
     if (DROP_KEY.test(name)) continue;
     if (/^headers$/i.test(name)) {
-      out[name] = allowedHeaders(item, walk, depth + 1);
+      out[name] = allowedHeaders(read(), walk, depth + 1);
       continue;
     }
-    out[scrubUrl(name)] = secretKey(name) ? "[Filtered]" : scrubDeep(item, walk, depth + 1, name);
+    out[scrubUrl(name)] = secretKey(name) ? "[Filtered]" : scrubDeep(read(), walk, depth + 1, name);
   }
   return out;
 }
@@ -285,7 +331,7 @@ function scrubDeep(value: unknown, walk: Walk, depth = 0, key = ""): unknown {
  * every `headers` object, keep only HEADER_ALLOW's; the user (if one is ever set) loses its IP address (P323 R3); then
  * every remaining value is scrubbed (all but sdkProcessingMetadata, the SDK's own state, which is never sent).
  */
-export function scrubEvent<T>(event: T): T {
+export function scrubEvent<T>(event: T, limits?: Limits): T {
   if (!event || typeof event !== "object") return event;
   const copy = { ...(event as Record<string, unknown>) };
   const request = copy.request;
@@ -301,8 +347,34 @@ export function scrubEvent<T>(event: T): T {
   // P323 R4 (review A item 1, BLOCKER): the SDK's own processing state (live Scope objects: client, options,
   // integrations, OTel) is never walked. It is handed back as it is; the SDK strips it before anything is sent.
   const { sdkProcessingMetadata, ...sent } = copy;
-  const out = scrubDeep(sent, walkOf(EVENT_LIMITS)) as Record<string, unknown>;
-  return ("sdkProcessingMetadata" in copy ? { ...out, sdkProcessingMetadata } : out) as T;
+  const budget = limits ?? (copy.type === "transaction" ? TRANSACTION_LIMITS : EVENT_LIMITS);
+  const out = scrubDeep(sent, walkOf(budget)) as Record<string, unknown>;
+  return ("sdkProcessingMetadata" in copy ? { ...out, sdkProcessingMetadata: withScrubbedDsc(sdkProcessingMetadata) } : out) as T;
+}
+
+/**
+ * P323 R5 (review A of R4, MINOR 5): the one field of the SDK's state that is sent: the dynamic sampling context's
+ * transaction (the envelope header's trace, and the baggage), the route name a token path's transaction carries. Only
+ * it is read and scrubbed; the rest is handed back as it is (shallow copies, so the SDK's own objects are not changed).
+ */
+function withScrubbedDsc(metadata: unknown): unknown {
+  if (!metadata || typeof metadata !== "object") return metadata;
+  const dsc = (metadata as { dynamicSamplingContext?: unknown }).dynamicSamplingContext;
+  if (!dsc || typeof dsc !== "object" || typeof (dsc as { transaction?: unknown }).transaction !== "string") return metadata;
+  const transaction = scrubUrl((dsc as { transaction: string }).transaction);
+  return { ...(metadata as object), dynamicSamplingContext: { ...(dsc as object), transaction } };
+}
+
+/**
+ * P323 R5 (review A of R4, MINOR 6): a span sent on its own (a standalone span: INP, CLS), which no other hook sees,
+ * and each span of a transaction: its description and data scrubbed as a breadcrumb's are; ids, timing and op kept.
+ */
+export function scrubSpan<S>(span: S): S {
+  if (!span || typeof span !== "object") return span;
+  const copy = { ...(span as Record<string, unknown>) };
+  if (typeof copy.description === "string") copy.description = scrubUrl(copy.description);
+  if (copy.data && typeof copy.data === "object") copy.data = scrubDeep(copy.data, walkOf(BREADCRUMB_LIMITS));
+  return copy as S;
 }
 
 /** A breadcrumb, scrubbed: its data.url, data.from, data.to and message, as every other value in it. */
@@ -320,7 +392,8 @@ export function sentryOptions() {
     tracesSampleRate: sampleRate(process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE),
     // P323 R1: nothing sent leaves without the scrubber (sendDefaultPii stays unset: no cookies, no IP, no user).
     beforeSend: <E>(event: E) => scrubEvent(event),
-    beforeSendTransaction: <E>(event: E) => scrubEvent(event),
+    beforeSendTransaction: <E>(event: E) => scrubEvent(event, TRANSACTION_LIMITS),
     beforeBreadcrumb: <B>(breadcrumb: B) => scrubBreadcrumb(breadcrumb),
+    beforeSendSpan: <S>(span: S) => scrubSpan(span),
   };
 }

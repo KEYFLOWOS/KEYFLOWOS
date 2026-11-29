@@ -57,7 +57,8 @@ describe("P323 R4: review A of R2, against R3", () => {
     const event = { type: "transaction", transaction: "GET /x", sdkProcessingMetadata: value };
     const out = scrubEvent(event) as typeof event;
     expect(out.sdkProcessingMetadata, "the same object, untouched").toBe(value);
-    expect(state.reads, "not one read of it").toBe(0);
+    // R5 (review A of R4, item 5): its dynamic sampling context's transaction is the one field read (there is none here).
+    expect(state.reads, "one read: dynamicSamplingContext").toBeLessThanOrEqual(1);
     expect(out.transaction).toBe("GET /x");
   });
 
@@ -67,8 +68,11 @@ describe("P323 R4: review A of R2, against R3", () => {
     // bounded by the number of places it enters the run: one per run, counted, at the cap and past it.
     const entries = (options as unknown as { censusEntries?: (text: string) => number }).censusEntries;
     expect(typeof entries, "censusEntries is exported").toBe("function");
-    for (const run of ["/".repeat(10_000), "\\/".repeat(5_000), "\\".repeat(10_000), `/pay${"/".repeat(10_000)}x`, "/./".repeat(3_000), "/./".repeat(Math.ceil(SCRUB_MAX_CHARS / 3))]) {
-      expect(entries!(run), `entries into ${JSON.stringify(run.slice(0, 6))}… (${run.length})`).toBeLessThanOrEqual(1);
+    for (const [run, runs] of [
+      ["/".repeat(10_000), 1], ["\\/".repeat(5_000), 1], ["\\".repeat(10_000), 1], [`/pay${"/".repeat(10_000)}x`, 2],
+      ["/./".repeat(3_000), 1], ["/./".repeat(Math.ceil(SCRUB_MAX_CHARS / 3)), 1],
+    ] as const) {
+      expect(entries!(run), `entries into ${JSON.stringify(run.slice(0, 6))}… (${run.length})`).toBeLessThanOrEqual(runs);
     }
     expect(scrubUrl("/".repeat(SCRUB_MAX_CHARS)), "a run of slashes the length of the cap is returned as it is").toBe("/".repeat(SCRUB_MAX_CHARS));
   });
