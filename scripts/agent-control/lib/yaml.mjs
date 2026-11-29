@@ -32,16 +32,17 @@ function yamlTrim(str) {
 
 // Exported so the issue #80 envelope parser (lib/control-envelope.mjs) reads
 // inline comments and quoting exactly as this codec does.
-export function stripComment(text, { strictPlainComments = false } = {}) {
+export function stripComment(text, { strictPlainComments = false, inPlainScalar = false } = {}) {
   // Only strip a '#' that starts a token (preceded by YAML 1.2 horizontal
   // whitespace: space or tab), so URLs and SHAs survive.
   // In strictPlainComments mode (YAML 1.2 §7.3.3), quotes only start a quoted
   // token at the start of the scalar or at element start inside a [...] flow
-  // sequence — quotes mid-plain-scalar are literal and never suppress '#'.
+  // sequence — quotes mid-plain-scalar (or on continuation lines of a plain
+  // scalar) are literal and never suppress '#'.
   let quote = null;
   let inFlowSeq = false;
-  let allowQuoteHere = true;
-  let seenNonWhite = false;
+  let allowQuoteHere = !inPlainScalar;
+  let seenNonWhite = Boolean(inPlainScalar);
 
   for (let i = 0; i < text.length; i += 1) {
     const ch = text[i];
@@ -248,16 +249,37 @@ function readBlockScalar(lines, start, parentIndent, style, chomp = '', hasTrail
   const collected = [];
   let i = start;
   let bodyIndent = null;
+  let maxLeadingSpaceLen = 0;
+  let maxLeadingSpaceLine = -1;
   while (i < lines.length) {
     const line = lines[i];
     if (yamlTrim(line) === '') {
-      collected.push('');
+      if (bodyIndent === null) {
+        if (line.length > maxLeadingSpaceLen) {
+          maxLeadingSpaceLen = line.length;
+          maxLeadingSpaceLine = i;
+        }
+        collected.push('');
+      } else if (line.length <= bodyIndent) {
+        collected.push('');
+      } else {
+        // YAML 1.2 §8.1.3: an all-space line longer than bodyIndent is a
+        // more-indented content line, not an empty line.
+        collected.push(line.slice(bodyIndent));
+      }
       i += 1;
       continue;
     }
     const ind = indentOf(line);
     if (ind <= parentIndent) break;
-    if (bodyIndent === null) bodyIndent = ind;
+    if (bodyIndent === null) {
+      if (maxLeadingSpaceLen > ind) {
+        throw new Error(
+          `yaml: leading all-space line (${maxLeadingSpaceLen} spaces) exceeds block indent (${ind}) at line ${maxLeadingSpaceLine + 1}`,
+        );
+      }
+      bodyIndent = ind;
+    }
     if (ind < bodyIndent) {
       throw new Error(`yaml: block scalar line indented less than block indent at line ${i + 1}`);
     }
@@ -329,6 +351,10 @@ function readBlockScalar(lines, start, parentIndent, style, chomp = '', hasTrail
 function absorbContinuation(lines, start, indent, initial, opts = {}) {
   const parts = [initial];
   let i = start;
+  const contOpts =
+    opts.strictPlainComments && !initial.startsWith('[')
+      ? { ...opts, inPlainScalar: true }
+      : opts;
   while (i < lines.length) {
     const line = lines[i];
     const trimmedLine = yamlTrim(line);
@@ -339,7 +365,7 @@ function absorbContinuation(lines, start, indent, initial, opts = {}) {
     const body = line.slice(ind);
     if (body.startsWith('- ')) break;
     if (matchKey(body, opts)) break;
-    const [stripped, hadComment] = stripCommentWithFlag(body, opts);
+    const [stripped, hadComment] = stripCommentWithFlag(body, contOpts);
     parts.push(yamlTrim(stripped));
     i += 1;
     if (hadComment) break;
@@ -530,7 +556,12 @@ export function parseYaml(text, options = {}) {
   const hasTrailingNewline = /\r?\n$/.test(text);
   const lines = hasTrailingNewline ? text.replace(/\r?\n$/, '').split(/\r?\n/) : text.split(/\r?\n/);
   if (lines.some((l) => l.includes('\t'))) throw new Error('yaml: tabs are not permitted for indentation');
-  const [value] = parseNode(lines, 0, 0, hasTrailingNewline, opts);
+  const [value, next] = parseNode(lines, 0, 0, hasTrailingNewline, opts);
+  let idx = next;
+  while (idx < lines.length && isBlank(lines[idx])) idx += 1;
+  if (idx < lines.length) {
+    throw new Error(`yaml: unexpected trailing content at line ${idx + 1}: ${lines[idx]}`);
+  }
   return value === null ? {} : value;
 }
 

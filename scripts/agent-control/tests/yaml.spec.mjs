@@ -362,5 +362,25 @@ test('parseYaml strict mode enforces YAML 1.2 plain comments, ASCII whitespace, 
 
   // Plain scalar with inline `#` comment does not fold deeper-indented continuation lines
   assert.throws(() => parseYaml('run: echo ok # comment\n  ; pnpm test\n', { strict: true }), /unexpected indent/);
+
+  // Plain-scalar continuation line starting with `"`, `'`, or `[` still detects `#` comments
+  assert.throws(() => parseYaml('run: echo ok\n  " # comment\n  ; pnpm test\n', { strict: true }), /unexpected indent/);
+  assert.throws(() => parseYaml("run: echo ok\n  ' # comment\n  ; pnpm test\n", { strict: true }), /unexpected indent/);
+  assert.throws(() => parseYaml('run: echo ok\n  [ " # comment\n  ; pnpm test\n', { strict: true }), /unexpected indent/);
+  assert.throws(
+    () => parseYaml('items:\n  - echo ok\n    " # comment\n    ; pnpm test\n', { strict: true }),
+    /unexpected indent/,
+  );
+
+  // Folded block scalar (`>`) preserves more-indented all-space lines as content (YAML 1.2 §8.1.3)
+  const spacedFolded = parseYaml('run: >\n  echo ok \\\n    \n  exit 0\n\n  pnpm test\n', { strict: true });
+  assert.equal(spacedFolded.run, 'echo ok \\\n  \nexit 0\npnpm test');
+
+  // Leading all-space line wider than block indent throws (YAML 1.2 §8.1.1.1)
+  assert.throws(() => parseYaml('run: >\n    \n  echo ok\n', { strict: true }), /leading all-space line/);
+
+  // Unconsumed trailing root content throws fail-closed
+  assert.throws(() => parseYaml('  a: 1\na: 2\n', { strict: true }), /unexpected trailing content/);
+  assert.throws(() => parseYaml('a: 1\n- bogus\n', { strict: true }), /unexpected trailing content/);
 });
 

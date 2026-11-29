@@ -321,16 +321,15 @@ function extractGatingJobIds(jobs) {
   assert.ok(verdict && typeof verdict === 'object', 'workflow must define a ci-verdict job');
   const needs = verdict.needs;
   if (typeof needs === 'string') {
-    const trimmed = needs.trim();
-    if (trimmed) return [trimmed];
+    if (needs.length > 0 && needs === needs.trim()) return [needs];
   }
   if (Array.isArray(needs) && needs.length > 0) {
     const ids = [];
     for (const item of needs) {
-      if (typeof item !== 'string' || !item.trim()) {
+      if (typeof item !== 'string' || item.length === 0 || item !== item.trim()) {
         throw new Error(`ci-verdict.needs contains invalid job id: ${JSON.stringify(item)}`);
       }
-      ids.push(item.trim());
+      ids.push(item);
     }
     if (ids.length > 0) return ids;
   }
@@ -427,9 +426,10 @@ function hasValidJobMatrix(job, matrixKeys = new Set()) {
  */
 function parseLinearShellScript(script, { allowMatrixExprs = false } = {}) {
   if (typeof script !== 'string' || !script.trim()) return null;
-  // Reject NUL bytes and bare CR (`\r` not followed by `\n`): Linux bash does not treat
-  // bare `\r` as whitespace or a command separator, so splitting on it would mis-parse `echo ok\rpnpm ...`.
-  if (script.includes('\0') || /\r(?!\n)/.test(script)) return null;
+  // Reject NUL bytes and any CR (`\r`): parseYaml already splits file CRLF endings into `\n`,
+  // so any `\r` here came from a YAML escape (`\r`/`\u000d`). On Linux, bash treats `\\\r\n`
+  // as an escaped literal CR followed by a command-terminating newline, NOT a continuation.
+  if (script.includes('\0') || script.includes('\r')) return null;
 
   const commands = [];
   const matrixKeys = new Set();
@@ -509,14 +509,10 @@ function parseLinearShellScript(script, { allowMatrixExprs = false } = {}) {
     // Reject `\` immediately before `${{` (GHA expands `${{` before bash processes escapes).
     if (script.startsWith('\\${{', i)) return null;
 
-    // Line continuation: backslash followed by LF or CRLF.
+    // Line continuation: backslash followed by LF.
     if (ch === '\\') {
       if (script[i + 1] === '\n') {
         i += 2;
-        continue;
-      }
-      if (script[i + 1] === '\r' && script[i + 2] === '\n') {
-        i += 3;
         continue;
       }
       if (i + 1 >= script.length) return null;
@@ -555,13 +551,6 @@ function parseLinearShellScript(script, { allowMatrixExprs = false } = {}) {
       const commentSlice = nl === -1 ? script.slice(i) : script.slice(i, nl);
       if (commentSlice.includes('${{')) return null;
       i = nl === -1 ? script.length : nl;
-      continue;
-    }
-
-    if (ch === '\r' && script[i + 1] === '\n') {
-      if (expectingAfterAnd && tokens.length === 0 && !inToken) return null;
-      if (flushCommand('newline') === null) return null;
-      i += 2;
       continue;
     }
 
@@ -705,8 +694,10 @@ function applyCd(currentDir, cdArgs) {
 }
 
 function resolveDirRelativeTo(baseDir, rawTarget) {
-  const target = String(rawTarget ?? '').trim();
-  if (!target || target.startsWith('~') || target.includes('$')) return null;
+  if (typeof rawTarget !== 'string' || rawTarget === '') return null;
+  if (rawTarget !== rawTarget.trim()) return null;
+  const target = rawTarget;
+  if (target.startsWith('~') || target.includes('$')) return null;
   if (target.startsWith('/')) return path.posix.normalize(target);
   if (baseDir === null) return null;
   return normalizeRelDir(baseDir ? `${baseDir}/${target}` : target);
@@ -743,8 +734,12 @@ export function runScriptTestsWorkspace(script, ws, stepWorkingDir = '', job = n
     return false;
   }
 
-  const trimmedWorkDir = typeof stepWorkingDir === 'string' ? stepWorkingDir.trim() : '';
-  let currentDir = trimmedWorkDir ? resolveDirRelativeTo('', trimmedWorkDir) : '';
+  let currentDir = '';
+  if (stepWorkingDir !== undefined && stepWorkingDir !== '') {
+    if (typeof stepWorkingDir !== 'string') return false;
+    currentDir = resolveDirRelativeTo('', stepWorkingDir);
+    if (currentDir === null) return false;
+  }
   let inAndChain = false;
   let andChainOnlyValidCd = true;
   let andChainHadCd = false;
@@ -903,16 +898,16 @@ function pnpmCommandTestsWorkspace(args, ws, effectiveDir, job = null) {
     const arg = args[i];
     if (arg === '--filter' || arg === '-F') {
       if (i + 1 >= args.length) return false;
-      const val = args[i + 1].trim();
-      if (!val || val.includes('${{')) return false;
+      const val = args[i + 1];
+      if (!val || val !== val.trim() || val.includes('${{')) return false;
       if (val.startsWith('!')) hasNegatedFilter = true;
       else filterValues.push(val);
       i += 2;
       continue;
     }
     if (arg.startsWith('--filter=')) {
-      const val = arg.slice('--filter='.length).trim();
-      if (!val || val.includes('${{')) return false;
+      const val = arg.slice('--filter='.length);
+      if (!val || val !== val.trim() || val.includes('${{')) return false;
       if (val.startsWith('!')) hasNegatedFilter = true;
       else filterValues.push(val);
       i += 1;
@@ -1003,17 +998,25 @@ function pnpmCommandTestsWorkspace(args, ws, effectiveDir, job = null) {
  * `./...`, `../...`, or `{...}` syntax and resolve relative to `baseDir`.
  */
 function matchesWorkspaceTarget(filterValue, ws, baseDir) {
-  const clean = filterValue.trim();
-  if (!clean) return false;
+  if (typeof filterValue !== 'string' || !filterValue || filterValue !== filterValue.trim()) {
+    return false;
+  }
+  const clean = filterValue;
   if (ws.name && clean === ws.name) return true;
 
   let dirSelector = null;
   if (clean.startsWith('./') || clean.startsWith('../')) {
     dirSelector = clean;
   } else if (clean.startsWith('{') && clean.endsWith('}') && clean.length > 2) {
-    dirSelector = clean.slice(1, -1).trim();
+    dirSelector = clean.slice(1, -1);
   }
-  if (!dirSelector || /[*?[\]{}]|\.\.\./.test(dirSelector)) return false;
+  if (
+    !dirSelector ||
+    dirSelector !== dirSelector.trim() ||
+    /[*?[\]{}]|\.\.\./.test(dirSelector)
+  ) {
+    return false;
+  }
 
   const resolved = resolveDirRelativeTo(baseDir, dirSelector);
   return resolved === ws.dir;
@@ -1173,15 +1176,14 @@ function isAllowedSelfPinPreStep(step, jobShell, jobWorkDir) {
     const rawWorkDir = hasOwn(step, 'working-directory') ? step['working-directory'] : jobWorkDir;
     if (rawWorkDir !== undefined) {
       if (typeof rawWorkDir !== 'string') return false;
-      const trimmed = rawWorkDir.trim();
-      if (trimmed !== '' && trimmed !== '.') return false;
+      if (rawWorkDir !== '' && rawWorkDir !== '.') return false;
     }
     return parseSafeNodeTestArgs(step.run) !== null;
   }
 
   // `uses:` pre-step allowlist (matches ci-verdict.spec.mjs A1 controls):
   if (typeof step.uses !== 'string') return false;
-  const uses = step.uses.trim();
+  const uses = step.uses;
   if (/^actions\/checkout@[A-Za-z0-9._-]+$/.test(uses)) {
     return !hasOwn(step, 'with');
   }
@@ -1247,8 +1249,7 @@ export function assertSelfPinned(yamlText) {
     const rawWorkDir = hasOwn(s, 'working-directory') ? s['working-directory'] : jobWorkDir;
     if (rawWorkDir !== undefined) {
       if (typeof rawWorkDir !== 'string') return false;
-      const trimmed = rawWorkDir.trim();
-      if (trimmed !== '' && trimmed !== '.') return false;
+      if (rawWorkDir !== '' && rawWorkDir !== '.') return false;
     }
     return runScriptRunsSelfSpec(s.run);
   });
@@ -2236,6 +2237,185 @@ ${body}
       '      - run: echo ok',
     ].join('\n');
     assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, commentContinuation), /unexpected indent/);
+  });
+
+  it('P285-12: negative controls — folded-scalar more-indented spaces, escaped CRLF, trimmed selectors/workdirs, continuation quote-comment, and trailing root lines', () => {
+    const dbWs = [
+      { dir: 'packages/db', name: '@keyflow/db', scripts: { 'test:unit': 'vitest run' }, testFiles: ['packages/db/src/a.spec.ts'] },
+    ];
+
+    // 1A. Folded block scalar with more-indented all-space line (12 spaces vs bodyIndent 10)
+    const foldedSpacesAudit = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: Bypass',
+      '        run: >',
+      '          echo ok \\',
+      '            ',
+      '          exit 0',
+      '',
+      '          pnpm --filter @keyflow/db test:unit',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.ok(
+      auditWorkspacesAgainstWorkflow(dbWs, foldedSpacesAudit).length > 0,
+      'more-indented all-space line inside folded scalar must preserve newline and stop at exit 0',
+    );
+
+    // 1B. Folded block scalar with more-indented all-space line in assertSelfPinned pre-step
+    const foldedSpacesSelfPin = [
+      'jobs:',
+      '  lint-and-typecheck:',
+      '    steps:',
+      '      - uses: actions/checkout@v7',
+      '      - name: Pre-step',
+      '        run: >',
+      '          node --test scripts/ci/runtime-pin.spec.mjs \\',
+      '            ',
+      '          cp /dev/null scripts/ci/workspace-tests-in-ci.spec.mjs',
+      `      - run: node --test ${SELF_SPEC_REL}`,
+      '  ci-verdict:',
+      '    needs: [lint-and-typecheck]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(
+      () => assertSelfPinned(foldedSpacesSelfPin),
+      /pre-step #1 before self-pin is not in the strict allowlist/,
+      'more-indented all-space line in folded pre-step must not fold cp into node --test',
+    );
+
+    // 2A. Double-quoted YAML escaped \\\r\n inside auditWorkspacesAgainstWorkflow
+    const escapedCrlfAudit = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - name: Bypass',
+      '        run: "echo ok \\\\\\r\\nexit 0\\npnpm --filter @keyflow/db test:unit"',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.ok(
+      auditWorkspacesAgainstWorkflow(dbWs, escapedCrlfAudit).length > 0,
+      'escaped \\r\\n in double-quoted step.run must fail closed',
+    );
+
+    // 2B. Double-quoted YAML escaped \\\r\n inside assertSelfPinned pre-step
+    const escapedCrlfSelfPin = [
+      'jobs:',
+      '  lint-and-typecheck:',
+      '    steps:',
+      '      - uses: actions/checkout@v7',
+      '      - name: Pre-step',
+      '        run: "node --test scripts/ci/runtime-pin.spec.mjs \\\\\\r\\ncp /dev/null scripts/ci/workspace-tests-in-ci.spec.mjs"',
+      `      - run: node --test ${SELF_SPEC_REL}`,
+      '  ci-verdict:',
+      '    needs: [lint-and-typecheck]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(
+      () => assertSelfPinned(escapedCrlfSelfPin),
+      /pre-step #1 before self-pin is not in the strict allowlist/,
+      'escaped \\r\\n in pre-step must fail closed',
+    );
+
+    // 3. No silent .trim() on --filter {...}, --dir, or working-directory (audit + self-pin)
+    for (const badRun of [
+      'pnpm --filter "{packages/db }" test:unit',
+      'pnpm --filter "{ packages/db}" test:unit',
+      'pnpm --filter "{ ./packages/db }" test:unit',
+      'pnpm --filter "{packages/db\u00a0}" test:unit',
+      'pnpm --dir "packages/db\u00a0" test:unit',
+    ]) {
+      const yaml = [
+        'jobs:',
+        '  test-web-api:',
+        '    steps:',
+        `      - run: ${badRun}`,
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.ok(
+        auditWorkspacesAgainstWorkflow(dbWs, yaml).length > 0,
+        `whitespace-padded selector/dir must not match: ${badRun}`,
+      );
+    }
+
+    for (const badWorkDir of ['"packages/db "', 'packages/db\u00a0']) {
+      const yaml = [
+        'jobs:',
+        '  test-web-api:',
+        '    steps:',
+        `      - working-directory: ${badWorkDir}`,
+        '        run: pnpm test:unit',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.ok(
+        auditWorkspacesAgainstWorkflow(dbWs, yaml).length > 0,
+        `whitespace-padded working-directory must not match: ${badWorkDir}`,
+      );
+    }
+
+    for (const badSelfWorkDir of ['.\u00a0', '" ."']) {
+      const yaml = [
+        'jobs:',
+        '  lint-and-typecheck:',
+        '    steps:',
+        '      - uses: actions/checkout@v7',
+        `      - working-directory: ${badSelfWorkDir}`,
+        `        run: node --test ${SELF_SPEC_REL}`,
+        '  ci-verdict:',
+        '    needs: [lint-and-typecheck]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.throws(
+        () => assertSelfPinned(yaml),
+        /unconditionally run node --test/,
+        `whitespace-padded working-directory must fail assertSelfPinned: ${badSelfWorkDir}`,
+      );
+    }
+
+    // 4. Plain-scalar continuation starting with quote before `#` fails closed
+    const quoteContComment = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - run: pnpm --filter @keyflow/db test:unit && echo "',
+      '          " # comment',
+      '          || true',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, quoteContComment), /unexpected indent/);
+
+    // 5. Trailing root content after early mapping exit throws fail-closed
+    const trailingRoot = [
+      'jobs:',
+      '  test-web-api:',
+      '    steps:',
+      '      - run: pnpm --filter @keyflow/db test:unit',
+      '  ci-verdict:',
+      '    needs: [test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+      '- bogus',
+    ].join('\n');
+    assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, trailingRoot), /unexpected trailing content/);
   });
 });
 
