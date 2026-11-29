@@ -1102,7 +1102,7 @@ describe('W11-CORTEX-SESSION-SNAPSHOT-SCOPE (KC-SEC-3, D-57, D-100): POST cortex
 
     // The snapshot cache always misses, so every snapshot is assembled from the seeded rows.
     const redis = { get: async () => null, set: async () => undefined, del: async () => undefined };
-    let context: InstanceType<typeof KeyCortexContextService>;
+    const contextRef: { current?: InstanceType<typeof KeyCortexContextService> } = {};
     const conversation = {
       createSession: async (businessId: string, userId: string) => {
         createdSessions += 1;
@@ -1114,7 +1114,7 @@ describe('W11-CORTEX-SESSION-SNAPSHOT-SCOPE (KC-SEC-3, D-57, D-100): POST cortex
     // the real snapshot, enriched with the V2 commerce figures.
     const reasoning = {
       processQuery: async (q: { businessId: string }) => {
-        const snapshot = await context.buildContextSnapshot(q.businessId);
+        const snapshot = await contextRef.current!.buildContextSnapshot(q.businessId);
         snapshot.keyMetrics.outstandingRevenue = OUTSTANDING;
         return { message: { role: 'assistant', content: 'v97o chat answer' }, actions: [], contextUsed: snapshot, suggestions: [] };
       },
@@ -1142,7 +1142,7 @@ describe('W11-CORTEX-SESSION-SNAPSHOT-SCOPE (KC-SEC-3, D-57, D-100): POST cortex
         return OFF_BOUNDARY.has(name) || name === 'KeyCortexContextV2Service' || name === 'KeyCortexInsightService' ? {} : undefined;
       })
       .compile();
-    context = moduleRef.get(KeyCortexContextService);
+    contextRef.current = moduleRef.get(KeyCortexContextService);
 
     app3 = moduleRef.createNestApplication();
     app3.use(async (req: any, _res: any, next: any) => {

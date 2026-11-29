@@ -61,7 +61,7 @@ function makeFixtureFiles(overrides = {}) {
     if (entries.every((e) => e.kind === 'workflow-max-warnings')) {
       files[rel] =
         'jobs:\n  lint:\n    steps:\n' +
-        entries.map((e) => `      - run: pnpm --filter ${e.workspace} lint --max-warnings 10`).join('\n') +
+        entries.map((e) => `      - run: pnpm --filter ${e.workspace} ${e.script ?? 'lint'} --max-warnings 10`).join('\n') +
         '\n';
     } else if (entries.every((e) => e.kind === 'md-rows')) {
       files[rel] = entries.map((e) => `${e.header}\n| --- |\n| stub |\n`).join('\n');
