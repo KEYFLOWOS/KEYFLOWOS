@@ -36,8 +36,8 @@ interface Seeded { contactId: string; contactName: string; usd: string; sent: st
 
 async function seed(request: APIRequestContext, owner: Tenant): Promise<Seeded> {
   const biz = owner.businessId;
-  // Several invoices: the owner moves to Flow (the manual activation the owner may record, D-162), as journey E does.
-  await api(request, owner, "POST", `/subscriptions/businesses/${biz}/record-payment`, { plan: "FLOW", currency: owner.currency, method: "manual", reference: "sweep SWP-INV-LIST" });
+  // Several invoices: the owner starts a FLOW trial (D-335 requires verified payment for paid activation), as journey E does.
+  await api(request, owner, "POST", `/subscriptions/businesses/${biz}/trial`, { plan: "FLOW", currency: owner.currency });
   const last = `List${stamp()}`;
   const contact = await api<{ id: string }>(request, owner, "POST", `/crm/businesses/${biz}/contacts`, { firstName: "Rena", lastName: last, whatsappNumber: "+18687550145" });
   const make = async (over: Record<string, unknown>) =>
