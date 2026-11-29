@@ -113,9 +113,16 @@ const completeOffline = () => screen.queryByRole("button", { name: /Complete off
  */
 const WAIT_MS = 10_000;
 const WAIT = { timeout: WAIT_MS };
-const WORK_MS = 20_000;
-/** A case's budget: the ceilings of its `waits` sequential waits, plus WORK_MS. */
-const budget = (waits: number) => waits * WAIT_MS + WORK_MS;
+const WORK_MS = 40_000;
+/**
+ * A case's budget: the ceilings of its `waits` sequential waits, plus `work` for what it does between them (WORK_MS,
+ * unless the case does more). P327 R2, measured pinned to one core with busy loops beside it, a hang planted in each
+ * case's last wait: at 96 loops the per-order and completion cases failed on that wait at 29 to 30 s, and OCO-06 (it
+ * renders the latest 100 orders twice) at 72 to 75 s; at 128 loops at 47, 56 and 99 to 101 s, past budgets of 40, 50
+ * and 70 s with a 20 s allowance (the case timeout then answered first, 1 run in 2). So the allowance is 40 s (budgets
+ * of 60, 70 and, for OCO-06's three times, 170 s), above each case's time at 128 loops.
+ */
+const budget = (waits: number, work = WORK_MS) => waits * WAIT_MS + work;
 
 async function openOrder(orderNumber: string) {
   fireEvent.click(await screen.findByText(orderNumber, undefined, WAIT));
@@ -235,7 +242,7 @@ describe("store order list: Complete offline reaches orders outside the latest p
     fireEvent.keyDown(document, { key: "Escape" });
     fireEvent.change(screen.getByLabelText("Search orders"), { target: { value: "" } });
     expect(await screen.findByText("ORD-OCO-1", undefined, WAIT), "the latest orders again").toBeInTheDocument();
-  }, budget(5));
+  }, budget(5, 3 * WORK_MS)); // renders the latest 100 orders twice: see budget()
 });
 
 /** Renders the store's Operations mode over these marketplace-route orders and loads the snapshot. */
