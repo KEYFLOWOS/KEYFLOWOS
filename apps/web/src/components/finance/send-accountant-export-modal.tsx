@@ -5,7 +5,7 @@ import { Loader2, Mail, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import { sendAccountantExportEmail } from "@/lib/client";
 import { isModuleScopeRefusal } from "@/lib/module-scope-refusal";
-import { isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
+import { isComposingKey, isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 /** The controls Tab moves between inside the box. */
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
@@ -30,6 +30,9 @@ export const ACCOUNTANT_SAVE_REFUSED =
 /** What the box says, in place of "Remember", to a member who may not save the address (mayRemember false). */
 export const ACCOUNTANT_SEND_ONLY =
   "This address is not saved as the default recipient: saving one needs settings admin access in this business.";
+
+/** What the box says when a send throws, the request never answered (R1, review B). */
+export const ACCOUNTANT_SEND_FAILED = "Nothing was sent: the export could not be sent. Try again.";
 
 /** What the box says when the workspace has no mail sender (R1, review A L2). */
 export const ACCOUNTANT_NO_MAIL_SENDER = "Nothing was sent: email isn't set up for this workspace yet.";
@@ -108,14 +111,6 @@ export function SendAccountantExportModal({
     const onKeyDown = (e: KeyboardEvent) => {
       const dialog = dialogRef.current;
       if (!dialog) return;
-      if (e.key === "Escape") {
-        // The overlay stack's listener takes the Escape (and closes the box unless a send is in flight); here it is
-        // only kept from the window, where the app's own Escape shortcut would also act on the page behind.
-        // R1 (review A, S3): an Escape that ends an IME composition is kept from the window too (the overlay stack leaves
-        // it to the composition, so the box stays open).
-        if (isTopmostLayer(dialog)) e.stopPropagation();
-        return;
-      }
       if (e.key !== "Tab" || !isTopmostLayer(dialog)) return;
       const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE));
       if (focusable.length === 0) {
@@ -133,8 +128,25 @@ export function SendAccountantExportModal({
         (e.shiftKey ? last : first).focus();
       }
     };
+    // R1 (review B, MINOR, real input): the box takes its own Escape in the capture phase, before the overlay stack's
+    // listener and before anything can unmount it. With real keyboard input the browser runs a microtask checkpoint
+    // between listeners: when the stack's listener closed the box, React unmounted it and the box's own bubble-phase
+    // stopper was gone before it ran, so the window (the app's Escape shortcuts) saw the Escape. Here, while the box is the
+    // topmost layer, an Escape goes no further (stopPropagation: neither the stack's listener nor any window listener
+    // sees it) and the box closes itself (unless a send is in flight, as the stack would); an Escape that ends an IME
+    // composition goes no further either and closes nothing (the composition's, R1 review A S3).
+    const onEscapeCapture = (e: KeyboardEvent) => {
+      const dialog = dialogRef.current;
+      if (e.key !== "Escape" || !dialog || !isTopmostLayer(dialog)) return;
+      e.stopPropagation();
+      if (isComposingKey(e)) return;
+      e.preventDefault();
+      close();
+    };
+    document.addEventListener("keydown", onEscapeCapture, true);
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      document.removeEventListener("keydown", onEscapeCapture, true);
       document.removeEventListener("keydown", onKeyDown);
       if (opener && opener.isConnected) opener.focus();
     };
@@ -161,6 +173,11 @@ export function SendAccountantExportModal({
         message: message.trim() || null,
         saveRecipient,
       });
+    } catch {
+      // R1 (review B): a send that throws (the request never answered) is said, and the box stays usable.
+      setRefusal(ACCOUNTANT_SEND_FAILED);
+      toast.error(ACCOUNTANT_SEND_FAILED);
+      return;
     } finally {
       inFlight.current = false;
       setSending(false);

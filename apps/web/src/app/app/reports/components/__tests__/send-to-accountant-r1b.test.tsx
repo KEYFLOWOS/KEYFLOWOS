@@ -9,6 +9,8 @@
  *               stayed only because the default was prevented before `undefined.focus()` threw)
  *   SB-03  pin  focus outside the box (on the page behind it): Tab enters at the box's first control, Shift+Tab at its
  *               last (the "outside" check removed survived)
+ *   SB-05  pin  (FIX) with a layer open above the box, Escape is that layer's: it closes, and the box stays (the box's
+ *               capture-phase Escape acts only while the box is the topmost layer)
  *   SB-04  RED-BEFORE  a send that throws is said ("Nothing was sent: the export could not be sent. Try again.") and
  *               leaves the box usable: Send is enabled again, and Cancel closes it (inFlight reset in the finally); at
  *               2283c25e the rejection escaped submit() unhandled and nothing was said
@@ -27,9 +29,9 @@ import { SendAccountantExportModal } from "@/components/finance/send-accountant-
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 /** A layer opened above the box (as a list or a confirm opened from it would be). */
-function LayerAbove() {
+function LayerAbove({ onClose = () => {} }: { onClose?: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  useOverlayLayer(true, ref, () => {});
+  useOverlayLayer(true, ref, onClose);
   return <div ref={ref} role="listbox" aria-label="Layer above"><button type="button">Above one</button><button type="button">Above two</button></div>;
 }
 
@@ -44,7 +46,7 @@ function Harness({ withLayerAbove = false }: { withLayerAbove?: boolean }) {
       {open && (
         <SendAccountantExportModal businessId="biz_sb" start="2026-11-01" end="2026-11-28" defaultEmail={null} mayRemember onClose={() => setOpen(false)} onSavedDefault={() => undefined} />
       )}
-      {above && <LayerAbove />}
+      {above && <LayerAbove onClose={() => setAbove(false)} />}
     </>
   );
 }
@@ -70,6 +72,16 @@ describe("SEND-TO-ACCOUNTANT R1 (review B): the box's keyboard, every branch", (
     // the layer's (or the browser's), not the box's: the box neither prevents it nor moves focus into itself.
     expect(fireEvent.keyDown(aboveTwo, { key: "Tab" }), "the box took a Tab that belongs to the layer above").toBe(true);
     expect(document.activeElement).toBe(aboveTwo);
+  });
+
+  it("SB-05 pin: with a layer above the box, Escape closes that layer and the box stays", () => {
+    openBox(true);
+    fireEvent.click(screen.getByRole("button", { name: "Open a layer above" }));
+    const above = screen.getByRole("button", { name: "Above one" });
+    above.focus();
+    fireEvent.keyDown(above, { key: "Escape" });
+    expect(screen.queryByRole("listbox", { name: "Layer above" }), "the layer above closes").toBeNull();
+    expect(screen.getByRole("dialog"), "the box stays").toBeInTheDocument();
   });
 
   it("SB-02 pin: Tab while every control is disabled throws nothing", async () => {

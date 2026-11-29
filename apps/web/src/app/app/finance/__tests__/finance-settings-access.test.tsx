@@ -289,7 +289,7 @@ describe("The accountant box knows in advance whether \"Remember\" is allowed (F
       return undefined;
     });
     render(<TaxPage />);
-    const [pageTrigger] = await screen.findAllByRole("button", { name: /Send to accountant/ });
+    const [pageTrigger] = await screen.findAllByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(pageTrigger).not.toBeDisabled());
     await waitFor(() => expect(calls.some((c) => c.method === "GET" && c.pathname.endsWith(`${FIN}/settings`))).toBe(true));
     await expectSendOnlyBox(await openBox(pageTrigger), calls);
@@ -298,7 +298,7 @@ describe("The accountant box knows in advance whether \"Remember\" is allowed (F
     calls.length = 0;
     vi.mocked(toast.success).mockClear();
     fireEvent.click(await screen.findByRole("button", { name: "Drill down" }));
-    const triggers = await screen.findAllByRole("button", { name: /Send to accountant/ });
+    const triggers = await screen.findAllByRole("button", { name: "Send to my accountant" });
     const drawerTrigger = triggers[triggers.length - 1];
     await expectSendOnlyBox(await openBox(drawerTrigger), calls);
   });

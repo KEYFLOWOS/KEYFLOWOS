@@ -308,7 +308,7 @@ describe("Tax accountant box (FU-FINANCE-SETTINGS-SCOPE)", () => {
       return undefined;
     });
     render(<TaxPage />);
-    const [trigger] = await screen.findAllByRole("button", { name: /Send to accountant/ });
+    const [trigger] = await screen.findAllByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     const box = await sendFromBox(trigger, "me@elsewhere.test");
     await waitFor(() => expect(within(box).getByRole("alert")).toBeInTheDocument());

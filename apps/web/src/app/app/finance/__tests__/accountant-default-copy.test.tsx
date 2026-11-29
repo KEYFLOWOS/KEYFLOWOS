@@ -10,6 +10,8 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 vi.mock("sonner", () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), message: vi.fn(), warning: vi.fn(), info: vi.fn(), loading: vi.fn(), dismiss: vi.fn() }),
@@ -80,9 +82,12 @@ describe("Finance settings: the accountant address, in true words (SEND-TO-ACCOU
       return json({});
     }));
     render(<TaxPage />);
-    // At b1cc59b6: both read "Send to accountant".
-    const doors = await screen.findAllByRole("button", { name: "Send to my accountant" });
-    expect(doors.length, "the page's door and the card's").toBe(2);
+    // At b1cc59b6: both read "Send to accountant". The page's door is on screen; the other is in the contributing
+    // drawer (opened from a section), so the page's source is read for it.
+    expect(await screen.findAllByRole("button", { name: "Send to my accountant" })).toHaveLength(1);
     expect(screen.queryAllByRole("button", { name: /^send to accountant$/i })).toEqual([]);
+    const source = readFileSync(join(__dirname, "..", "tax", "page.tsx"), "utf8");
+    expect(source.match(/Send to my accountant/g), "both doors' labels").toHaveLength(2);
+    expect(source).not.toMatch(/Send to accountant/);
   });
 });
