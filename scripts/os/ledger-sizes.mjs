@@ -82,6 +82,8 @@ export const LEDGERS = [
   { name: 'web.redirect_shadowed_acknowledged', file: 'apps/web/src/lib/__tests__/redirect-shadowing.spec.ts', constant: 'ACKNOWLEDGED_SHADOWED', kind: 'strings', direction: 'shrink' },
   { name: 'routes.nav_service_check_inert_allowlist', file: 'apps/server/src/core/config/nav-route-scope-metadata.spec.ts', constant: 'SERVICE_CHECK_INERT_SCOPE_ALLOWLIST', kind: 'strings', direction: 'shrink' },
   { name: 'api.raw_record_debt', file: 'packages/api/src/no-raw-records.spec.ts', constant: 'RAW_RECORD_DEBT', kind: 'strings', direction: 'shrink' },
+  { name: 'ci.shard_non_passed_allowlist_files', file: 'scripts/ci/verify-vitest-shards.mjs', constant: 'NON_PASSED_ASSERTION_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
+  { name: 'ci.shard_non_passed_allowlist_count', file: 'scripts/ci/verify-vitest-shards.mjs', constant: 'NON_PASSED_ASSERTION_ALLOWLIST', kind: 'record-count-sum', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
