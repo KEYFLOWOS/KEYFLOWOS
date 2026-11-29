@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-11-28 ~15:15 UTC by the acting orchestrator (`session_017o9EBfFipLMDKriFTiae7Y`, Claude Code), after
-M50 merged. Main is `f8444131`. Rewrite in place on every merge, packet return or owner ruling; never append. What you
+Last written: 2026-11-29 ~02:55 UTC by the acting orchestrator (`session_017o9EBfFipLMDKriFTiae7Y`, Claude Code), after
+M53 merged. Main is `ab400ac8`. Sections 0.3 and 0.4 date from 2026-11-28; the board is current. Rewrite in place on every merge, packet return or owner ruling; never append. What you
 remove stays in git history and on issue #80.
 
 Purpose: everything a fresh session, on any account or tool, needs to carry on the v1 programme without the
@@ -17,7 +17,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-11-28 ~15:15 UTC)
+## 0. Current state: the next session starts here (2026-11-29 ~02:55 UTC)
 
 **Control room: issue #273** (continuation of #80, which is full and read-only). Post with `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/273/comments -F body=@<file>`. Wherever this file, CLAUDE.md or the agent-memory docs say "#80" for posting, read #273.
 
@@ -27,101 +27,53 @@ pushed `pkt/V1-*` branches. No local branch, worktree, log or agent of this sess
 **Orchestrator:** `session_017o9EBfFipLMDKriFTiae7Y` (since 2026-11-27 ~00:50 UTC). An hourly scheduled check
 (`trig_01HUyoEU9w9zzJBNR3t5qFjL`) runs section 0.5 step 7 in this session.
 
-**State:** main `f8444131` (M50 #307 merged 2026-11-28 15:08 UTC; the server lane's M101 at 13:50; M48 #305 at 13:35). V1-STATUS: see V1-STATUS.md (regenerated at this merge). Production still runs `f5d58ef7` (16 Nov). Under D-321 the owner redeploys only after every launch-track packet has merged, with ADMIN_EMAIL and ADMIN_PASSWORD_HASH set (D-290); the owner runs the Q50 query (#273 7228553117) before that.
+**State:** main `ab400ac8` (M53 #328 merged 2026-11-29 02:31 UTC; the server lane's M114 #326 at 02:09, M113 #325 at 01:13). V1-STATUS at this merge: 396 packets, 288 done (75.2% of points), 108 todo; 67 ready to start (29 launch-track). Production still runs `f5d58ef7` (16 Nov). Under D-321 the owner redeploys only after every launch-track packet has merged, with ADMIN_EMAIL and ADMIN_PASSWORD_HASH set (D-290); the owner runs the Q50 query (#273 7228553117) before that.
 
 **Board numbering (D-297):** Claude-lane rows number from P200 up; Antigravity keeps its own sequence below 200. Claude
-waves are even-numbered, Antigravity's odd. Server follow-ups found in Claude reviews become Antigravity board rows.
+waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upward and Antigravity M100 upward). Server follow-ups found in Claude reviews become Antigravity board rows. Before taking a D-number or P-row, check #273 and the board for the highest in use (rulings reach D-340, rows P375).
 
-**Standing rule from 16:15 UTC, D-331 (owner): strictest settings everywhere, no false green.**
-- D-327 is withdrawn: every finding, NITs included, is fixed before a packet merges.
-- No wave merges with an open finding from its own reviews.
-- A test, gate or spec that can pass without proving what it claims is a defect.
-- Failures present on main are blocking launch work.
-- Where two instruction files differ, the stricter one governs.
+**Standing rules: D-331 (owner, strictest settings, no false green) as amended by D-339 (owner, 2026-11-28, speed-up).**
+- Every finding is fixed before merge, except: from review round 3 on, a test-only NIT becomes a board row instead of blocking. Bugs, security, tenancy, truthfulness and anything MINOR or higher still block.
+- No wave merges with an open blocking finding from its own reviews. A test, gate or spec that can pass without proving what it claims is a defect. Failures on main block launch work.
+- New V1 packets restart now; up to 5 cloud workers; small waves: merge each packet or pair as soon as both reviews confirm and its proof is clean (D-306 item 2: never with a packet still in repair).
+- Owner rulings this session: D-336 to D-340 (BUILD-MAP-001): D-337 "AI Assistant" everywhere (no "Autopilot"), D-338 expense date floor 1900, D-340 expense date ceiling today + 1 year, D-339 above.
 
 ### 0.1 Waves this session
 
-**Checkpoint 2026-11-28 15:15 UTC: M50 merged (#307, main `f8444131`). It carried P231 TRUST-BADGES-TRUE-ONLY part 1 of 2: all 25 code files, plus 23 specs and the helper.**
-- P231 (63 files, R20 `49226f8`) was split under WAVE-RUNBOOK 3. Part 2 is the r10 to r20 specs, tests only, in M52.
-- **Proof:** first run at `6028cc49`. Re-run at `8f56eb51` (after M101 merged with server changes) against `830ad374`: no step fails at the head only.
-  - G, F, E and `public-flows` fail identically at head and base. E and `public-flows` are new rows, P247 and P278.
-  - The release0-live phone failure in the first run didn't repeat.
-- **Confirmations and merge queue:** all four wave confirmations were CONFIRMED (two at the base head, two merge-delta). The first merge-queue run was dequeued by the server flake `proposal-revenue-sight` (P272, server lane); it was re-enqueued once.
-- **Done, waiting for M52:** P263 (`aa3ca40d`; the SideSheet keeps its children mounted through a portal inside the overlay, absorbing P269), P264 (`af5faf50`) and P265 (`04fa4c23`).
-- **Also done:** P262 (`652c8021`) and P270 (`c2d7c023`).
-- **In repair:** P267 R5 (field names and the date guard).
-- **Owner question:** P275 (item badges).
-- **Speed tracker (D-320):** P231 took about 55 h from first review to the part 1 merge, over 20 rounds. M50 took about 1.5 h from build to merge, including about 35 min of re-proof for M101 and one flake re-enqueue.
-
-**Checkpoint 2026-11-28 13:40 UTC: M48 merged (#305, main `4fd32079`).** It carried P258 FU-EXPENSES-DEAD-SURFACES-2 (`cef7044e`) and docs, 49 files.
-- Proof at `f817b48a` against `bd789777`: no step fails at the head only. H (H1, H3, H9) and J (J10) fail identically at both. A restart at about 13:05 interrupted the base run, and the resumable script finished it. CI server shard 2/4 flaked once on a wall-clock budget in `proposal-revenue-sight.spec.ts` (196 ms against 150 ms); it passed on re-run and was raised with the server lane. Both wave confirmations were CONFIRMED; their NITs are board rows P270 and P262.
-- **Done, waiting for a wave:**
-  - P265 FU-HUB3-REPAIR-PAGE-SWITCH-FLAKE (`04fa4c23`)
-  - P264 FU-RECURRING-EXIT-BUILDER-INERT (`af5faf50`, closed as a pin)
-  - P231 TRUST-BADGES-TRUE-ONLY (`49226f8`, 63 files, two-wave split)
-- **In repair or review:**
-  - P263 R3 (`ebd31dd2`): keep the SideSheet children mounted through a portal, absorbing P269. Its R3 review is checking a presence-ownership change: portalled children with `exit=` motion now register with the caller's outer AnimatePresence.
-  - P267 R2 (field names; Date is now validated to match its required marking).
-- **Ruling numbers:** the orchestrator's rulings are D-325 to D-327; the server lane recorded D-322 to D-324 from the same owner message (#273 7239023024).
-- **Speed tracker (D-320):** M48 took about 5 h from P258's first review to merge, most of it waiting for M47 and for the server lane's waves; proof to merge took about 45 min. Restarts at about 12:39 and 13:05 cost about 10 min (a proof resume).
-
-**Checkpoint 2026-11-28 12:10 UTC: M47 merged (#303, main `8e0d070b`).** It carried P257 FU-SIDESHEET-CLOSE-DISABLED-CUE (`a4d2efa5`, R1 to R6), P261 FU-EXPENSE-DETAIL-ONSAVED-ORDER (`58f11422`), P259 FU-EXPENSES-DATA-GUARD-PINS (`80658317`), P254 FU-RECURRING-NO-BUSINESS-READ (`67139ea0`, R10) and docs. This removed M46's MAJOR typing-focus regression from main.
-- Proof at `5e568bbf` against `856abb03`: Release 0 and release0-live passed, and the receipt sweep passed. Journey H fails H1, H3 and H9 and journey J fails J10, identically at head and base (P247). The security confirmation's two MINOR test gaps were fixed as P257 R6 (the `closeDisabledRef` reset is pinned) and P254 R10 (comment only, compiled output identical), then the wave was rebuilt at `4939f4b0`. The two merge-delta confirmations were CONFIRMED; the live proof stands because no app code token changed.
-- **Merge queue:** the first merge_group run failed on server test `MGR-02`, where a `computedAt` timestamp at `:13.7xx` seconds matched a figures regex. That is unrelated, and the server lane fixed it (`FU-MGR02-TIMESTAMP-FLAKE`, its Wave M99). It was re-enqueued once and merged. Check a merge_group failure's log before re-enqueuing.
-- **P231 TRUST-BADGES-TRUE-ONLY is RETURNED** (`49226f8`, R20 CONFIRMED x2; #273 7238313191). At 63 files it is over the 50-file gate on its own, so it ships split, like EH3 (M40 + M44).
-- **Next Claude waves:**
-  - **M48:** P258 FU-EXPENSES-DEAD-SURFACES-2 (`cef7044e`, CONFIRMED x2; rebase onto main first, since it sits on P259, now merged).
-  - **Then:** P231 in two waves.
-  - **Then:** P263 FU-SIDESHEET-LAYOUT-FLIP-FOCUS (R1 `adea2f93` under review) and P265 FU-HUB3-REPAIR-PAGE-SWITCH-FLAKE (R2 `833a7453`, one review CONFIRMED).
-- **New board rows:** P263 to P267 (P267 covers the expense form's field names and accessibility).
-- **Owner rulings 12:20 UTC ("All recommended please go ahead"):** D-325 (`;`/`:` keep a conditions marker; P266 item 1), D-326 (on a silent server lane, alert and proceed; ask the owner only if blocked), D-327 (from round 3, NITs become board rows; MINOR and above still block). The server lane recorded D-322 to D-324 from the same owner message (#273 7239023024); its D-324 moves P266 to follow-on (post-launch).
-- **Server lane:** M95 #301, M97 #302 and M99 are held until M47 merged (released at 12:05). The 10:48 silent-lane alert was cleared by its 11:40 post.
-- **Speed tracker (D-320):** M47 took about 3.5 h from P257's first review to merge (P257 6 rounds, P254 R6 to R10 today), including about 45 min for the two MINOR gaps and about 40 min of merge queue (one flake). No restart since about 09:02 UTC.
-
-**Checkpoint 2026-11-28 08:45 UTC: M46 merged (#300, main `856abb03`): P256 FU-EXPENSE-EDIT-CANCEL-MID-SAVE + P252 FU-EXPENSES-DEAD-SURFACES + docs.**
-- Proof at `c7af5115` against `cd31a482`: Release 0 and release0-live passed; journeys H and J have no head-only failures; the receipt sweep passed. CI's one red shard was `[CFN-X01]`, an order-dependent server fixture test (board P260, server lane), which passed on its single re-run. Both wave confirmations were CONFIRMED.
-- **Load rule (new):** running six local reviewers during a proof pushed load to about 20, and Release 0 (D11-S13) and journey H's nav checks timed out. While a wave proof runs, hold new reviewers; re-run a load-failed step alone when load is under about 10.
-- **Board-only packets** (P2xx rows not in `V1-PLAN-RECUT.json`) are tracked on the board, not by status.mjs. Their compacted commits are correctly formed, but status.mjs reads only plan IDs.
-- **Next Claude wave:** P259 (done, `80658317`, stacked on P252) plus whichever of P254 (R5/R5-3 under review, `aa815233`), P258 (`0072e6d3`, on P259), P261 (`58f11422`) and P257 (`1238f44e`, on M46's head) are confirmed by then. P231 is in round 19 (blocker: exponential time in clip()).
-
-**Checkpoint 2026-11-28 05:30 UTC: M40 (#284) and M44 (#295) merged; EXPENSES-HUB-3 is fully on main.**
-- EXPENSES-HUB-3 (P221) was RETURNed after 29 repair rounds (#273 7233136312), each round confirmed by two reviews. It is 85 files, over the 50-file divergence gate, so it ships in two waves (WAVE-RUNBOOK 3, no override):
-  - M40 = RED (7 changed + 21 new specs) + FIX (18 code files) + docs; merged.
-  - M44 = the other 39 specs, tests only; PR #295 @ `db181693`, merged 05:28 UTC after two wave confirmations.
-  - M40 + M44 equal `pkt/V1-EXPENSES-HUB-3` @ `f600c545`. Five business-switch guards are pinned only by M44's specs (now on main).
-- M40 proof at `782275fa` against `4fc49343`: Release 0 and release0-live passed at both. Journeys H and J have no head-only failures, and the wave fixes H4 (phone), H10 and J6. The receipt sweep passed. Confirmations: two at `e2f5e444` and two merge-delta at `782275fa`.
-- **Proof-harness fix:** a leftover `next-server` from a stopped proof held port 5000. `lsof` did not show it, and Playwright's `reuseExistingServer` reused it after `.next` was rebuilt, so every live page got 404s and 500s and stuck on "Verifying session…". Before a proof: `pgrep -f next-server` must be empty and `curl 127.0.0.1:5000` must fail. The proof script now checks both. Never `pkill` a proof without also killing its `next-server`.
-- **Main-moves loop:** M85 merged during the first M40 proof (it was already queued before the merge-window request), which forced one more merge and proof. Antigravity ACKed and held after that. Ask for the window when a Claude proof starts, and release it on MERGED.
-- **Speed tracker (D-320), running totals:** EH3 took about 33 h from first review to M40's merge (29 rounds; about 1 h of re-proofs for main moves; about 25 min lost to the harness incident). P231 is at about 27 h and 15 rounds. No restart losses since 02:15 UTC.
-
-**Checkpoint 2026-11-28 01:40 UTC: M42 merged (#285, main `f8ed5984`).**
-- M42 = WEDGE-HIDE-STORE parts 1 and 2 (P225) + P233 + P248 (server failsafe, Antigravity) + P232 FU-PORTAL-WEB-OPTIONAL-TOKEN + a B5 journey wait (`69bc3d5a`) + docs. Final head `7f3e7c76`.
-- Proof under D-313 (suites in CI; Release 0 and live journeys locally), re-run after each main merge (M77, M79, M81): Release 0 and release0-live passed at head and base; live B/F/G failed identical steps at head and base (all pre-existing, P247); G5 passed. Phone B5 was a test race (the step navigated before the save finished): 2 of 4 failed before the wait, 5 of 5 passed with it.
-- Confirmations: correctness and security CONFIRMED at `69bc3d5a`; merge-delta correctness and security CONFIRMED at `51b24c01` and at `7f3e7c76` (storefront gate integration 13/13 at each).
-- Follow-ups: P253 FU-STORE-GATE-SIDE-DOORS (server, launch-track).
-- **Main-moves loop:** main moved during three consecutive M42 proofs, each time pushing the wave past the 50-file divergence gate. Fix used: a merge-window request on #273 (7230989545); Antigravity held its enqueue (ACK 00:43 UTC) until M42 merged. Use the same request for the next Claude wave once its proof starts. Tell the server lane the window is open again after each Claude merge.
-- **Speed tracker (D-320), running totals:** M42 took about 10 h from first review to merge (three re-proofs for main moves, about 2.5 h of that). EH3 is at about 30 h and 27 rounds; P231 about 24 h and 13 rounds. Restart losses since 22:33 UTC on 2026-11-27: 0 min (no restart since).
-
-**Earlier checkpoints on 2026-11-27** (M38 merged at 05:53 UTC; M40 #284 is held on EH3 and is rebuilt as EH3 plus docs once EH3 is confirmed twice; the re-cut of the store gate into M42 at 15:55 UTC) are in git history and on #273.
-
-- **Container restarts:** after each, `service postgresql start; service redis-server start`; recover finished reviewers' reports from `subagents/agent-<id>.jsonl`. A proof running across a restart does not count; the resumable proof script (done.txt plus `ran:` markers) skips finished steps.
+**Checkpoint 2026-11-29 02:55 UTC: M53 merged (#328, main `ab400ac8`).** P264 FU-RECURRING-EXIT-BUILDER-INERT and P265 FU-HUB3-REPAIR-PAGE-SWITCH-FLAKE, test-only, 3 files. Gates on the merged head: full web vitest 449 files / 4600 tests, typegen and tsc 0.
+- **M54 (P263 overlay-stack + P306), `wave/v1-wave-m54` @ `0ffc6b43` on base `0166ec18`:** proof running. Head journeys e-invoice-paid, h-money and d-quote-deposit failed; the base leg decides whether they are head-only. Then merge main (`ab400ac8`), run the web gates on the merged head, PR, enqueue. When it lands, tell the W11 worker (P348 FIX waits on overlay-stack).
+- **M55 (planned):** P231 part 2 (r10–r20 specs) + P320 (R3 `51d0877`) + P237 (R6 `53e692d3`) + P267 (R14 `acc3a926`), all CONFIRMED by two reviewers.
+- **Then:** P302 (security: sanitize-html XSS live on main) as soon as R2 confirms; then P319, P238, P371.
+- Earlier this session: M50 (#307, P231 part 1), M48 (#305, P258); see git history of this file for their checkpoints.
+- **Speed tracker (D-320):** restarts lost about 10 min at ~00:56 UTC on 2026-11-29 (reviewer reports recovered from JSONL). P231 took about 55 h from first review to the part 1 merge, over 20 rounds; P238 is at R7 after about 10 h.
 
 ### 0.2 Claude packets in flight (heads as of this file)
 
-| Packet | Branch @ head | State | Next |
-| --- | --- | --- | --- |
-| **P256, P252** | merged | M46 #300 | — |
-| **P259** FU-EXPENSES-DATA-GUARD-PINS | `pkt/V1-FU-EXPENSES-DATA-GUARD-PINS` @ `80658317` (on P252) | CONFIRMED x2 | next wave |
-| **P254** FU-RECURRING-NO-BUSINESS-READ | `pkt/V1-FU-RECURRING-NO-BUSINESS-READ` @ `aa815233` | R5 + R5-3 under two reviews | then wave |
-| **P258** FU-EXPENSES-DEAD-SURFACES-2 | `pkt/V1-FU-EXPENSES-DEAD-SURFACES-2` @ `0072e6d3` (on P259) | under two reviews | then wave |
-| **P261** FU-EXPENSE-DETAIL-ONSAVED-ORDER | `pkt/V1-FU-EXPENSE-DETAIL-ONSAVED-ORDER` @ `58f11422` | under two reviews | then wave |
-| **P257** FU-SIDESHEET-CLOSE-DISABLED-CUE | `pkt/V1-FU-SIDESHEET-CLOSE-DISABLED-CUE` @ `1238f44e` (on M46 head) | under two reviews (commerce SideSheet; board row corrected) | then wave |
-| **P231** TRUST-BADGES-TRUE-ONLY | `pkt/V1-TRUST-BADGES-TRUE-ONLY` @ `f0d0a54` | R18 NOT CONFIRMED (exponential clip(), lone marks kept); R19 with worker | two reviews of R19 |
+| Packet | State | Next |
+| --- | --- | --- |
+| P263 + P306 | CONFIRMED (R9 `44493e4`, R5 `9ec7ed50`) | M54 proof |
+| P231 pt2, P320, P237, P267 | CONFIRMED | M55 |
+| P302 V1-DEP-CRIT-WEB-RUNTIME (security) | R2 returned `560d20…` (#273 7249521007) | WEDGE review B + one more review |
+| P238 V1-HOMEPAGE-TRUE-ONLY | R7 `8822e882` | local review A running; review B needed |
+| P323 FU-WEB-SENTRY-NEVER-INIT (MAJOR: tokens/PII to Sentry once a DSN is set) | R1 fix pushed by the P231 worker | worker finishing reviewer-A tests; then two reviews |
+| P297 FG-WEB-TESTS | act() batches 1–2 returned `26913416`; EH3 on the review-A round | WEDGE review B; batches 3–4 (launch gate unconditional at 4) |
+| P327 FU-OCO-06-FLAKE | R1 review A REPAIR (OCO-01 30 s budget, comment untrue) | P231 worker R2 |
+| P319 FU-AUTH-PAGES-COPY-TRUE-ONLY | R1 review A REPAIR (3 NITs; AI lines stand under D-17, orchestrator call) | P231 worker R2 |
+| P325 FU-WOS-N04-FLAKE | R1 review A CONFIRMED `e09161f` | WEDGE review B |
+| P339 SWP-UI-COPY | R1 `e4082243` | local review B running |
+| P371 SWP-PUBLIC-SITE-MINOR | returned (#273 7249511774) | W11 review A, then B |
+| P301 FG-PAYLINK-WORDING | R1 `ee7cc349` | local review A running; B needed |
+| P240, P241 (sign-out regressions) | R1 returned | SWP reviewer after P243 |
+| P347, P338, P31, P243, P348 | see board | reviews / repair per board |
 
-**Cloud workers** (on the `keyflowos` environment, Opus; at most three at once):
-- `session_017o9EBhDj4SCaLaHVacciEC`: EXPENSES-HUB-3 (returned; free for the next packet).
-- `session_017o9EBgz5HFUDMDrWzuesH1`: P231.
-- `session_017o9EBgPURGAKurygwgEU8p`: reviewer (WEDGE work merged). Owner answers D-299 to D-303 were given in this session.
+**Cloud workers** (`keyflowos` environment, at most five, D-339):
+- `session_017o9EBhDj4SCaLaHVacciEC` (EH3): P297.
+- `session_017o9EBgz5HFUDMDrWzuesH1` (P231 worker): P323 R1, then P319 R2, P327 R2.
+- `session_017o9EBgPURGAKurygwgEU8p` (WEDGE): reviewer (P302 R2 B, P297 B, P325 B, P327 B).
+- `session_017o9EBhLDVETDRA9u6sAf8v` (SWP-UI-COPY worker): reviewer (P323, P243, P240, P241).
+- `session_017o9EBew2R19i7ksto9YQ3y` (W11 worker): reviewer (P371 A); P348 FIX after M54.
+
+**Owner questions open (asked in this session, multiple choice):** P323 Session Replay (a: on, fully masked, recommended; b: no Replay; c: no web Sentry; d: unmasked; interim Replay off); P297 converting the 7 Release 0 evidence files that silence console.error (a: yes, recommended; b: leave exempt); P279 homepage promises (Free forever, No credit card, AI detects industry): not yet asked.
 
 ### 0.3 Antigravity (server lane)
 

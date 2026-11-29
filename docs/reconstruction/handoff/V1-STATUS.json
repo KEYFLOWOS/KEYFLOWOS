@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "f844413143892230b1fa9b06f23d3ccc8e90a77b",
-  "main_commit_date": "2026-11-28T14:54:42+00:00",
+  "main_sha": "ab400ac81b192eee65347fe2a9e6a9ad7ca5eeb0",
+  "main_commit_date": "2026-11-29T02:31:48+00:00",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -31,9 +31,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 287,
-    "points": 427,
-    "pct_by_points": 74.8
+    "packets": 288,
+    "points": 429,
+    "pct_by_points": 75.2
    },
    "in-progress": {
     "packets": 0,
@@ -41,9 +41,9 @@
     "pct_by_points": 0
    },
    "todo": {
-    "packets": 109,
-    "points": 143.5,
-    "pct_by_points": 25.2
+    "packets": 108,
+    "points": 141.5,
+    "pct_by_points": 24.8
    }
   },
   "by_step": {
@@ -66,9 +66,9 @@
     "total": 7
    },
    "3": {
-    "done": 112,
+    "done": 113,
     "in-progress": 0,
-    "todo": 37,
+    "todo": 36,
     "total": 149
    },
    "4": {
@@ -110,9 +110,9 @@
     "total": 87
    },
    "launch": {
-    "done": 197,
+    "done": 198,
     "in-progress": 0,
-    "todo": 58,
+    "todo": 57,
     "total": 255
    },
    "follow-on": {
@@ -123,8 +123,8 @@
    }
   },
   "by_derivation": {
-   "prior-status-file": 64,
-   "code-commit-subject": 135,
+   "prior-status-file": 63,
+   "code-commit-subject": 136,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "no-evidence": 64,
@@ -139,6 +139,7 @@
    "TOF-FINANCE-CANONICAL-TOOLS",
    "W11-OWNER-HELPER-REST",
    "TOF-KEY-SELF-MODEL",
+   "KEY-TOOL-ALLOWLIST",
    "KEY-CRONS-FLAGS",
    "SWP-SEC-AUDIT-TRUTH",
    "SWP-PROFILE-TEAMSIZE",
@@ -267,8 +268,8 @@
    "FU-WA-INBOUND-KEY-EXCLUDE",
    "FU-TIMELINE-EVENTS-PAGING"
   ],
-  "todo_with_dependencies_met": 65,
-  "todo_with_dependencies_met_launch": 27,
+  "todo_with_dependencies_met": 67,
+  "todo_with_dependencies_met_launch": 29,
   "stalled_ready": 0,
   "stalled_ready_launch": 0
  },
@@ -310,8 +311,20 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 30,
+   "unblocks": 29,
    "ready_since": "2026-11-26T04:11:16+00:00",
+   "stalled": false
+  },
+  {
+   "id": "DECIMALS-SERVER",
+   "step": 4,
+   "priority": "P1",
+   "size": "M",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 24,
+   "ready_since": "2026-11-28T14:38:04+00:00",
    "stalled": false
   },
   {
@@ -360,6 +373,18 @@
    "on_critical_path": false,
    "unblocks": 9,
    "ready_since": "2026-11-28T03:29:38+00:00",
+   "stalled": false
+  },
+  {
+   "id": "KEY-TOOL-DOMAIN-HIDE",
+   "step": 7,
+   "priority": "P1",
+   "size": "M",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 8,
+   "ready_since": "2026-11-28T14:38:04+00:00",
    "stalled": false
   },
   {
@@ -875,7 +900,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-27T06:09:27+00:00",
+   "ready_since": "2026-11-28T19:12:33+00:00",
    "stalled": false
   },
   {
@@ -1092,8 +1117,20 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 30,
+   "unblocks": 29,
    "ready_since": "2026-11-26T04:11:16+00:00",
+   "stalled": false
+  },
+  {
+   "id": "DECIMALS-SERVER",
+   "step": 4,
+   "priority": "P1",
+   "size": "M",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 24,
+   "ready_since": "2026-11-28T14:38:04+00:00",
    "stalled": false
   },
   {
@@ -1142,6 +1179,18 @@
    "on_critical_path": false,
    "unblocks": 9,
    "ready_since": "2026-11-28T03:29:38+00:00",
+   "stalled": false
+  },
+  {
+   "id": "KEY-TOOL-DOMAIN-HIDE",
+   "step": 7,
+   "priority": "P1",
+   "size": "M",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 8,
+   "ready_since": "2026-11-28T14:38:04+00:00",
    "stalled": false
   },
   {
@@ -1950,10 +1999,17 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "aeb5bf1e",
+    "95adc20a",
+    "41f75008",
+    "83eb2eb8",
+    "1b89970e",
+    "dcd7def1"
+   ],
    "depends_on": [
     "TOF-FINANCE-CANONICAL-TOOLS",
     "TOF-KNOWLEDGE-UPLOAD",
@@ -1961,7 +2017,7 @@
     "USAGE-COUNT-SCRIPT"
    ],
    "title": "KEY tool allowlist mechanism and the unconditional removals (execute_custom_logic, the D-119 dotted tools, payroll writes)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "KEY-CRONS-FLAGS",
@@ -2928,7 +2984,7 @@
     "SWP-STORE-LISTING-SERVER"
    ],
    "title": "Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWP-BOOKING-PAYMENT-GATE",
@@ -4323,7 +4379,7 @@
     "NAV-B-LEGACY-SERVER"
    ],
    "title": "KEY withholds hidden-module tool families per business, after the usage count, from the shared module list",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "NAV-B-HIDE",
@@ -5604,6 +5660,7 @@
    "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
+    "dcedb7b2",
     "8b44d3bb",
     "a1d0e984",
     "695c86e7"
