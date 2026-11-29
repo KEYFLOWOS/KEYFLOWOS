@@ -25,10 +25,10 @@ function sampleRate(value: string | undefined): number {
  * src/__tests__/sentry-scrub.test.ts. Each pattern's first group is kept; the segment after it is masked. Matching is
  * case-blind, takes doubled or encoded (%2F) slashes, and a path written with no leading slash ("GET pay/link/…").
  */
-/** A path separator: one or more slashes, or an encoded one. */
-const SEP = String.raw`(?:\/+|%2[fF])`;
-/** One path segment: up to a separator, a query, a fragment, whitespace or a quote. */
-const SEGMENT = String.raw`(?:(?!%2[fF])[^/?#\s"'<>])+`;
+/** A path separator: one or more slashes (JSON-escaped ones too, P323 R3), or an encoded one. */
+const SEP = String.raw`(?:(?:\\?\/)+|%2[fF])`;
+/** One path segment: up to a separator, a query, a fragment, whitespace, a quote or a backslash. */
+const SEGMENT = String.raw`(?:(?!%2[fF])[^/\\?#\s"'<>])+`;
 /** Any one segment, where a path has a segment that is not the token (a campaign id, a contact id). */
 const ANY = Symbol("any segment");
 /**
@@ -40,12 +40,13 @@ function mask(...parts: Array<string | typeof ANY>): RegExp {
   const name = (part: string | typeof ANY) => (part === ANY ? SEGMENT : part.replace(/[-.]/g, (c) => `\\${c}`));
   const [first, ...rest] = parts;
   const prefix = String.raw`(?:${SEP}|(?<![\w.%-]))` + name(first) + rest.map((part) => SEP + name(part)).join("");
-  return new RegExp(String.raw`(${prefix}${SEP})${SEGMENT}`, "gi");
+  // P323 R3: the token is masked past whitespace too ("/pay/link/ tok_…", a line break).
+  return new RegExp(String.raw`(${prefix}${SEP})\s*${SEGMENT}`, "gi");
 }
 export const TOKEN_PATHS: ReadonlyArray<readonly [string, RegExp]> = [
   ["web: /pay/link/[token]", mask("pay", "link")],
   // Any /pay/<id> but /pay/link itself (the pay-link page's own segment).
-  ["web: /pay/[invoiceId]", new RegExp(String.raw`((?:${SEP}|(?<![\w.%-]))pay${SEP})(?!link(?:[/?#\s"'<>%]|$))${SEGMENT}`, "gi")],
+  ["web: /pay/[invoiceId]", new RegExp(String.raw`((?:${SEP}|(?<![\w.%-]))pay${SEP})\s*(?!link(?:[/?#\s"'<>%]|$))${SEGMENT}`, "gi")],
   ["web: /widgets/pay/[invoiceId]", mask("widgets", "pay")],
   ["web: /order/[token]", mask("order")],
   ["web: /public/invoice/[token]", mask("public", "invoice")],
@@ -77,18 +78,40 @@ const CUT = "…[cut]";
  * alternative starts only where a word does not continue, so the pattern is tried once per word, not per character.
  */
 const URL_OR_PATH = /(?:(?<![\w+.-])[a-z][a-z0-9+.-]{0,15}:\/\/|(?<![\w:/.@%-])\/|(?<![\w@.%/-])(?:[a-z0-9-]{1,63}\.){1,8}[a-z]{2,24}(?::\d{1,5})?\/)[^\s"'<>]*/gi;
-/** The names a secret is carried under, in a pair or as an object key. */
-const SECRET_NAME = String.raw`[\w-]{0,40}?(?:token|secret|password|passwd|pwd|api[-_]?key|apikey|key|otp|invite|signature|session(?:[-_]?id)?|code|email|auth|state|payerid)`;
+/** The names a secret is carried under, in a pair (P323 R3: cookie, jwt, sig, hash, pin, cvv, card, pass…). */
+const SECRET_NAME = String.raw`[\w-]{0,40}?(?:token|secret|pass(?:word|wd|phrase)?|pwd|api[-_]?key|apikey|key|otp|invite|sig(?:nature)?|session(?:[-_]?id)?|code|email|auth|state|payerid|cookie|jwt|hash|pin|cvc|cvv|card|credentials?|bearer)`;
 /** `"name": "value"` (JSON). */
 const SECRET_JSON = new RegExp(String.raw`"(${SECRET_NAME})"\s*:\s*"[^"]*"`, "gi");
-/** `name=value` and `name: value`, the value up to a separator. A name starts a word, so it is tried once per word. */
-const SECRET_PAIR = new RegExp(String.raw`(?<![\w-])(${SECRET_NAME})(\s*[=:]\s*)(?:(?:Bearer|Basic)\s+)?[^&\s#"'<>,;}]*`, "gi");
+/**
+ * `name=value`, `name: value`, `name => value` and `name is value` (P323 R3), the value quoted (single, double,
+ * JSON-escaped double) or up to a separator. A name starts a word, so it is tried once per word.
+ */
+const SECRET_PAIR = new RegExp(
+  String.raw`(?<![\w-])(${SECRET_NAME})((?:\\?["'])?\s*(?:=>|[=:])\s*|\s+is\s+)` +
+    String.raw`(?:\\?"(?:[^"\\]|\\(?!"))*\\?"|'[^'\n]*'|(?:(?:Bearer|Basic)\s+)?[^&\s#"'<>,;}\\]*)`,
+  "gi",
+);
+/**
+ * P323 R3: an Authorization header written as text, whatever its scheme: the credential and every `name=value`
+ * parameter after it (Digest's username=…, response=…). The text after it stays.
+ */
+const AUTH_LINE = /(?<![\w-])((?:proxy-)?authorization)(\s*:\s*)(?:[a-z][\w-]*\s+)?[^\s,;"'<>]+(?:\s*,\s*[\w-]+=(?:"[^"\n]*"|[^\s,;"'<>]*))*/gi;
+/** P323 R3: a Cookie or Set-Cookie header written as text: every cookie and attribute in it, to the end of the line. */
+const COOKIE_LINE = /(?<![\w-])((?:set-)?cookie)(\s*:\s*)[^\r\n]*/gi;
+/** A JSON Web Token anywhere: three base64url parts, the first a JSON header ("eyJ"); signed or not (P323 R3). */
+const JWT = /(?<![\w-])eyJ[\w-]{4,}\.[\w-]{4,}\.[\w-]*/g;
 /** A bearer or basic credential, wherever it is left. */
 const CREDENTIAL = /\b(Bearer|Basic)\s+[\w.~+/=-]+/gi;
-/** An email address (or %40-encoded). Bounded and anchored to a word's start: linear (F2). */
-const EMAIL = /(?<![\w.+-])[\w.+-]{1,64}(?:@|%40)[\w-]{1,63}(?:\.[\w-]{1,63}){1,8}/gi;
-/** A key whose value is a secret, whatever the value looks like (F3). */
-const SECRET_KEY = /token|secret|password|passwd|pwd|authorization|cookie|api[-_]?key|session|otp|signature/i;
+/**
+ * An email address (or %40-encoded). Anchored to a word's start, so it is linear (F2): a start needs a character
+ * outside the local part's class before it, so no two starts scan the same run (P323 R3: no length bounds, so a long
+ * local part is masked too).
+ */
+const EMAIL = /(?<![\w.+-])[\w.+-]+(?:@|%40)[\w-]+(?:\.[\w-]+)+/gi;
+/** A key whose value is a secret, whatever the value looks like (F3), by any part of its name. */
+const SECRET_KEY = /token|secret|password|passwd|passphrase|pwd|authorization|cookie|api[-_]?key|session|otp|signature|credential|jwt|cvv/i;
+/** P323 R3: a key whose value is a secret by one of its words (camelCase, -, _ or . apart): "pin", not "shipping". */
+const SECRET_KEY_WORDS = new Set(["key", "pass", "pin", "sig", "hash", "card", "bearer", "auth", "cvc"]);
 /**
  * Keys dropped wherever they are (F1; review A R2 item 2): a query, a fragment or a request header in span, trace and
  * breadcrumb data, and Next's router state (next-router-state-tree: URL-encoded JSON of the route's params, such as
@@ -99,8 +122,17 @@ const DROP_KEY = /^(?:http\.query|url\.query|http\.fragment|http\.(?:request|res
 const HEADER_ALLOW = new Set(["user-agent", "accept", "accept-language", "content-type"]);
 /** Stack-frame file keys: they keep their route segment (source maps are matched on it); only a query goes. */
 const FRAME_FILE_KEYS = new Set(["filename", "abs_path"]);
-/** How deep the walk goes; anything deeper is filtered, never passed (F4). */
-const MAX_DEPTH = 20;
+/**
+ * P323 R3 (F6, availability): how far a walk goes. Each object is walked once (a repeat is "[Circular]"); past its
+ * depth a value is "[Filtered]", never passed (F4); past its budget of values, "[Truncated]". A breadcrumb (the
+ * console breadcrumb hands over a logged object raw) is walked 5 deep, like the SDK's own normalizeDepth; an event
+ * keeps 20 for its stack frames, and a budget a 1,000-span transaction fits in many times over.
+ */
+const EVENT_LIMITS = { depth: 20, values: 20_000 } as const;
+const BREADCRUMB_LIMITS = { depth: 5, values: 2_000 } as const;
+const TRUNCATED = "[Truncated]";
+type Walk = { seen: WeakSet<object>; left: number; depth: number };
+const walkOf = (limits: { depth: number; values: number }): Walk => ({ seen: new WeakSet(), left: limits.values, depth: limits.depth });
 
 const cut = (text: string) => (text.length > SCRUB_MAX_CHARS ? text.slice(0, SCRUB_MAX_CHARS) + CUT : text);
 /**
@@ -123,8 +155,8 @@ function decoded(text: string): string {
   }
   return out;
 }
-/** A URL's user:pass@, query and fragment removed. */
-const bareUrl = (url: string) => url.replace(/^([a-z][a-z0-9+.-]{0,15}:\/\/)[^/@\s]*@/i, "$1").replace(/[?#].*$/, "");
+/** A URL's user:pass@ (P323 R3: a protocol-relative one's too), query and fragment removed. */
+const bareUrl = (url: string) => url.replace(/^((?:[a-z][a-z0-9+.-]{0,15}:)?\/\/)[^/@\s]*@/i, "$1").replace(/[?#].*$/, "");
 
 /**
  * One text, scrubbed: cut first, then decoded; every URL bare; every capability segment masked; no secret pair,
@@ -133,69 +165,123 @@ const bareUrl = (url: string) => url.replace(/^([a-z][a-z0-9+.-]{0,15}:\/\/)[^/@
  */
 export function scrubUrl(text: string): string {
   let out = cut(decoded(cut(text)));
-  out = cut(out.replace(URL_OR_PATH, bareUrl));
+  // bareUrl only removes (userinfo, query, fragment), so this pass cannot lengthen the text: no cut is needed after it.
+  out = out.replace(URL_OR_PATH, bareUrl);
   for (const [, pattern] of TOKEN_PATHS) out = cut(out.replace(pattern, "$1<token>"));
   out = cut(out.replace(SECRET_JSON, '"$1":"[Filtered]"'));
+  out = cut(out.replace(AUTH_LINE, "$1$2[Filtered]"));
+  out = cut(out.replace(COOKIE_LINE, "$1$2[Filtered]"));
   out = cut(out.replace(CREDENTIAL, "$1 [Filtered]"));
+  out = cut(out.replace(JWT, "[Filtered]"));
   out = cut(out.replace(SECRET_PAIR, "$1$2[Filtered]"));
-  if (out.includes("@") || /%40/i.test(out)) out = cut(out.replace(EMAIL, "[email]"));
-  return out;
+  return cut(scrubEmails(out));
+}
+
+/** Every email in a text masked; the pattern runs only on a text with an @ or a %40 in it (F2). */
+export function scrubEmails(text: string): string {
+  return text.includes("@") || /%40/i.test(text) ? text.replace(EMAIL, "[email]") : text;
+}
+
+/** A key whose value is filtered whole: by any part of its name, or by one of its words. */
+function secretKey(name: string): boolean {
+  if (SECRET_KEY.test(name)) return true;
+  const words = cut(name).replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/);
+  return words.some((word) => SECRET_KEY_WORDS.has(word));
 }
 
 /** A stack frame's file: its route segment kept, its user:pass@, query and fragment gone. */
 const scrubFrameFile = (text: string) => cut(text).replace(URL_OR_PATH, bareUrl).replace(/[?#].*$/, "");
 
-/** The request's headers, reduced to HEADER_ALLOW (any case), each value scrubbed. */
-function allowedHeaders(headers: unknown): Record<string, unknown> | undefined {
+/**
+ * A `headers` object, reduced to HEADER_ALLOW (any case), each value scrubbed. A Headers instance or any other
+ * non-plain object is sent as its tag, like every value the walk does not read.
+ */
+function allowedHeaders(headers: unknown, walk: Walk, depth: number): unknown {
   if (!headers || typeof headers !== "object") return undefined;
+  if (!walked(headers) || headers instanceof Map || Array.isArray(headers)) return scrubDeep(headers, walk, depth);
   const out: Record<string, unknown> = {};
-  for (const [name, value] of Object.entries(headers as Record<string, unknown>)) {
-    if (HEADER_ALLOW.has(name.toLowerCase())) out[name] = typeof value === "string" ? scrubUrl(value) : value;
+  for (const name of Object.keys(headers)) {
+    if (!HEADER_ALLOW.has(name.toLowerCase())) continue;
+    out[name] = scrubDeep((headers as Record<string, unknown>)[name], walk, depth + 1, name);
   }
   return out;
 }
 
+/** P323 R3 (F6): the walk reads only these; anything else (a DOM node, window, Headers, a Set, a class instance) is its tag. */
+function walked(value: object): boolean {
+  if (Array.isArray(value) || value instanceof Map || value instanceof Error || value instanceof URL || value instanceof Date) return true;
+  const proto: unknown = Object.getPrototypeOf(value);
+  return proto === null || proto === Object.prototype;
+}
+
 /** Every value in a Sentry payload (an event, a transaction, a breadcrumb), scrubbed: keys and values alike. */
-function scrubDeep(value: unknown, depth = 0, key = ""): unknown {
+function scrubDeep(value: unknown, walk: Walk, depth = 0, key = ""): unknown {
+  if (walk.left <= 0) return TRUNCATED;
+  walk.left -= 1;
   if (typeof value === "string") return FRAME_FILE_KEYS.has(key) ? scrubFrameFile(value) : scrubUrl(value);
   if (value === null || typeof value !== "object") return value;
-  if (depth > MAX_DEPTH) return "[Filtered]";
-  if (Array.isArray(value)) return value.map((item) => scrubDeep(item, depth + 1));
+  if (!walked(value)) return Object.prototype.toString.call(value);
+  if (walk.seen.has(value)) return "[Circular]";
+  if (depth > walk.depth) return "[Filtered]";
+  walk.seen.add(value);
   if (value instanceof URL) return scrubUrl(value.href);
-  if (value instanceof Date) return value.toISOString();
-  if (value instanceof Error) return scrubDeep({ name: value.name, message: value.message, stack: value.stack }, depth + 1);
-  const entries = value instanceof Map ? [...value.entries()].map(([k, v]) => [String(k), v] as const) : Object.entries(value);
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? "Invalid Date" : value.toISOString();
+  if (value instanceof Error) return scrubDeep({ name: value.name, message: value.message, stack: value.stack }, walk, depth + 1);
+  if (Array.isArray(value)) {
+    const out: unknown[] = [];
+    for (let index = 0; index < value.length; index += 1) {
+      if (walk.left <= 0) {
+        out.push(TRUNCATED);
+        break;
+      }
+      out.push(scrubDeep(value[index], walk, depth + 1));
+    }
+    return out;
+  }
+  const entries: Iterable<readonly [unknown, unknown]> =
+    value instanceof Map ? value.entries() : Object.keys(value).map((name) => [name, (value as Record<string, unknown>)[name]] as const);
   const out: Record<string, unknown> = {};
-  for (const [name, item] of entries) {
+  for (const [rawName, item] of entries) {
+    if (walk.left <= 0) {
+      out[TRUNCATED] = TRUNCATED;
+      break;
+    }
+    const name = String(rawName);
     if (DROP_KEY.test(name)) continue;
     if (/^headers$/i.test(name)) {
-      out[name] = allowedHeaders(item);
+      out[name] = allowedHeaders(item, walk, depth + 1);
       continue;
     }
-    out[scrubUrl(name)] = SECRET_KEY.test(name) ? "[Filtered]" : scrubDeep(item, depth + 1, name);
+    out[scrubUrl(name)] = secretKey(name) ? "[Filtered]" : scrubDeep(item, walk, depth + 1, name);
   }
   return out;
 }
 
 /**
  * An error or a transaction event, scrubbed. The request (F1) loses its cookies, body, query string and server
- * environment outright (no value-shaped scrub can tell a session cookie or a JSON body from data), and keeps only
- * HEADER_ALLOW's headers; then every remaining value is scrubbed.
+ * environment outright (no value-shaped scrub can tell a session cookie or a JSON body from data); its headers, as
+ * every `headers` object, keep only HEADER_ALLOW's; the user (if one is ever set) loses its IP address (P323 R3); then
+ * every remaining value is scrubbed.
  */
 export function scrubEvent<T>(event: T): T {
   if (!event || typeof event !== "object") return event;
   const copy = { ...(event as Record<string, unknown>) };
   const request = copy.request;
   if (request && typeof request === "object") {
-    const { cookies: _cookies, data: _data, query_string: _query, env: _env, headers, ...rest } = request as Record<string, unknown>;
-    copy.request = { ...rest, ...(headers === undefined ? {} : { headers: allowedHeaders(headers) }) };
+    const { cookies: _cookies, data: _data, query_string: _query, env: _env, ...rest } = request as Record<string, unknown>;
+    copy.request = rest;
   }
-  return scrubDeep(copy) as T;
+  const user = copy.user;
+  if (user && typeof user === "object") {
+    const { ip_address: _ip, ...rest } = user as Record<string, unknown>;
+    copy.user = rest;
+  }
+  return scrubDeep(copy, walkOf(EVENT_LIMITS)) as T;
 }
 
 /** A breadcrumb, scrubbed: its data.url, data.from, data.to and message, as every other value in it. */
 export function scrubBreadcrumb<T>(breadcrumb: T): T {
-  return scrubDeep(breadcrumb) as T;
+  return scrubDeep(breadcrumb, walkOf(BREADCRUMB_LIMITS)) as T;
 }
 
 export function sentryOptions() {
