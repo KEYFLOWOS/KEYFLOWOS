@@ -44,6 +44,7 @@ const parts = (v: string) => {
 /** R2: one simple comparator (^, ~, =, >=, or none) and a full version; anything else is not read. */
 const SIMPLE = /^(?:\^|~|=|>=)?\s*v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const atLeast = (v: string, min: string) => {
+  if (!SIMPLE.test(v.trim())) return false;
   const [a, b] = [parts(v), parts(min)];
   for (let i = 0; i < 3; i++) if (a.nums[i] !== b.nums[i]) return a.nums[i] > b.nums[i];
   // R1: the same major.minor.patch: a prerelease is below its release
