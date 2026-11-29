@@ -152,7 +152,7 @@ describe("P323 R4: review A of R2, against R3", () => {
     const crumb = JSON.stringify(scrubBreadcrumb({ data: { passwd: "PW71", pwd: "PW72", "HTTP.QUERY": "?q=Q73", "Http.Fragment": "#Q74", "http.response.header.set-cookie": "Q75", kept: "OK" } }));
     for (const secret of ["PW71", "PW72", "Q73", "Q74", "Q75"]) expect(crumb, `no ${secret}`).not.toContain(secret);
     expect(crumb).toContain("OK");
-    const event = scrubEvent({ extra: { err: new Error(`failed at /pay/link/${TOKEN}`) } }) as { extra: { err: Record<string, unknown> } };
+    const event = scrubEvent({ extra: { err: new Error(`failed at /pay/link/${TOKEN}`) } }) as unknown as { extra: { err: Record<string, unknown> } };
     expect(event.extra.err).not.toBeInstanceOf(Error);
     expect(event.extra.err.message).toBe("failed at /pay/link/<token>");
     expect(event.extra.err.name).toBe("Error");
