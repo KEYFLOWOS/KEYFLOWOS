@@ -133,7 +133,7 @@ jobs:
       # Enforce dual independent CONFIRMED review records on `wave/*` PRs via
       # `.agent-control/wave-reviews.yaml`, and fail closed on `merge_group`
       # (resolving the queued PR from `merge_group.head_ref` and judging it
-      # rather than passing silently when `github.head_ref` is empty).
+      # rather than passing silently when `HEAD_REF` is empty).
       - name: Enforce wave/* dual reviews and fail-closed merge_group
         shell: bash
         env:
