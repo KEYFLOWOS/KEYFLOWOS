@@ -20,6 +20,9 @@
  *          the 02:00 that does not exist)
  *   CM-08  a year the sheet cannot use (five digits) is refused in plain words for the end too; a year below 100 is
  *          that year, not 19xx
+ *   CM-09  R4 (review B): the next whole hour is never already past. On a fall-back day whose change is not on the hour
+ *          (Pacific/Chatham, 4 April 2027: 03:45 CHADT becomes 02:45 CHAST), "03:00" is saved at its first occurrence,
+ *          13:15Z; at 14:10Z (02:55 CHAST) that is 55 minutes ago, so the sheet opens at 04:00 (15:15Z)
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, renderHook, cleanup, fireEvent, screen, waitFor, act } from "@testing-library/react";
@@ -198,6 +201,17 @@ describe("CM-06 to CM-08: wall times the zone does not have once, or at all", ()
     business("America/New_York");
     // At 7ce32462: "2026-03-08T02:00".
     expect(openOn(null)).toBe("2026-03-08T03:00");
+  });
+
+  it("CM-09 RED-BEFORE: the next whole hour is not already past on Chatham's fall-back day (02:55 CHAST, 03:00 was 13:15Z)", () => {
+    at("Pacific/Chatham", "2027-04-03T14:10:00.000Z");
+    business("Pacific/Chatham");
+    // At 41ba54c7: "2027-04-04T03:00", which the sheet saves at 13:15Z.
+    const value = openOn(null);
+    expect(wallTimeToInstant(value, "Pacific/Chatham")!.getTime(), `${value} is saved in the past`).toBeGreaterThan(Date.now());
+    expect(value).toBe("2027-04-04T04:00");
+    // The 09:00 branch falls back to the same rule for a day already past.
+    expect(openOn(gridDay(-1))).toBe("2027-04-04T04:00");
   });
 
   it("CM-08 RED-BEFORE: a five-digit year is refused for the end in plain words; a year below 100 is that year", async () => {
