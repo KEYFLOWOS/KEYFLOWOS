@@ -170,12 +170,27 @@ async function loginSubmit(code: string) {
 
 /** Every screen of every auth page: [name, how it is reached, a line the state must show]. */
 type Screen = [string, () => Promise<void>, RegExp];
+
+/** P319 R4: the signup page with `value` typed in the username field, once its check has run. */
+async function usernameTyped(value: string) {
+  at("/auth/signup");
+  render(<AuthSignup />);
+  await settle();
+  await type("johndoe", value);
+  await settle(600);
+}
+
 export const SCREENS: Screen[] = [
   ["signup", async () => { at("/auth/signup"); render(<AuthSignup />); await settle(); }, /Create your account/],
   // P371 SWP-PUBLIC-SITE-MINOR (BUG-076): sign-up reached from /pricing's Flow "Start Free Trial" in USD.
   ["signup: a plan picked on the pricing page", async () => { at("/auth/signup?plan=FLOW&currency=USD"); render(<AuthSignup />); await settle(); }, /Plan picked on the pricing page/],
   ["signup: username taken", async () => { srv.available = false; await signupStepOne(); await screen.findByText(/taken/i, undefined, WAIT); }, /taken/i],
   ["signup: username check failed", async () => { srv.available = "fails"; await signupStepOne(); await screen.findByText(/verify username/i, undefined, WAIT); }, /verify username/i],
+  // P319 R4 (review A W11): the username's format lines (lib/username-availability.ts validateUsernameFormat, through
+  // hooks/use-username-availability.ts), shown under the field. An empty field shows none (R4-2): it resets the check.
+  ["signup: username too short", async () => { await usernameTyped("a"); await screen.findByText(/at least 2 characters/, undefined, WAIT); }, /at least 2 characters/],
+  ["signup: username too long", async () => { await usernameTyped("a".repeat(33)); await screen.findByText(/no more than 32 characters/, undefined, WAIT); }, /no more than 32 characters/],
+  ["signup: username has other characters", async () => { await usernameTyped("ada!lovelace"); await screen.findByText(/can only contain/, undefined, WAIT); }, /can only contain/],
   ["signup: credentials, rules shown", signupStepTwo, /12 or more characters/],
   ["signup: username taken when the account is created", async () => {
     await signupStepTwo();
@@ -458,17 +473,105 @@ function freshServer() {
  */
 const COPY_CALLS = new Set(["setError", "setResendNote", "setBanner", "setNotice", "Error"]);
 const COPY_ATTRIBUTES = new Set(["aria-label", "placeholder", "title", "alt", "label"]);
-const COPY_PROPERTIES = new Set(["label", "desc", "title", "text", "description", "message"]);
+const COPY_PROPERTIES = new Set(["label", "desc", "title", "text", "description", "message", "error"]);
 /** A variable named for copy (`const message = err instanceof Error ? err.message : "…"`), whose strings are read too. */
 const COPY_VARIABLES = /^(?:message|msg|text|label|title|error|note|notice)$/i;
+/**
+ * P319 R4 (review A W11, MINOR): the auth pages also show copy written outside src/app/auth. Each module an auth page
+ * imports is one of these (pinned by R4-1): read whole (its copy is the auth pages'), read by function (a shared
+ * transport: only the functions the auth pages import, and the module's own or these modules' functions they call),
+ * or carrying no copy of its own, with why.
+ */
+const SRC = join(AUTH, "..", "..");
+export const COPY_MODULES = ["lib/username-availability.ts", "hooks/use-username-availability.ts", "components/ui/route-error-fallback.tsx"];
+export const SCOPED_MODULES = ["lib/client.ts", "lib/api.ts", "lib/workspace.ts"];
+export const NO_COPY_MODULES: Record<string, string> = {
+  "lib/oauth-pkce.ts": "the PKCE verifier and challenge: no text a page shows",
+  "lib/oauth-state.ts": "the OAuth state value: no text a page shows",
+  "lib/safe-redirect.ts": "where to go after sign-in: a path, never shown",
+  "components/ui/page-skeleton.tsx": "the loading placeholder: grey blocks, no text",
+};
+/** The module an import specifier names ("@/lib/x" or a relative path), as a path under src, or null (a package). */
+export function importedModule(fromFile: string, spec: string): string | null {
+  const base = spec.startsWith("@/") ? join(SRC, spec.slice(2)) : spec.startsWith(".") ? join(fromFile, "..", spec) : null;
+  if (!base) return null;
+  for (const candidate of [base, `${base}.ts`, `${base}.tsx`, join(base, "index.ts"), join(base, "index.tsx")]) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return relative(SRC, candidate);
+  }
+  return null;
+}
+/** Every import of every auth page (outside __tests__): the module, and the names it imports. */
+export function authImports(): Array<{ file: string; module: string; names: string[] }> {
+  const files = fs.readdirSync(AUTH, { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__"));
+  return files.flatMap((file) => {
+    const path = join(AUTH, file);
+    const sf = ts.createSourceFile(file, fs.readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    return sf.statements.filter(ts.isImportDeclaration).flatMap((d) => {
+      const mod = importedModule(path, (d.moduleSpecifier as ts.StringLiteral).text);
+      const bindings = d.importClause?.namedBindings;
+      const names = bindings && ts.isNamedImports(bindings) ? bindings.elements.map((e) => (e.propertyName ?? e.name).text) : [];
+      return mod ? [{ file, module: mod, names }] : [];
+    });
+  });
+}
+/** The top-level functions (declarations and `const f = (…) => …`) of a source file, by name. */
+function topLevelFunctions(sf: ts.SourceFile): Map<string, ts.Node> {
+  const out = new Map<string, ts.Node>();
+  for (const st of sf.statements) {
+    if (ts.isFunctionDeclaration(st) && st.name) out.set(st.name.text, st);
+    if (ts.isVariableStatement(st)) for (const d of st.declarationList.declarations) {
+      if (ts.isIdentifier(d.name) && d.initializer && (ts.isArrowFunction(d.initializer) || ts.isFunctionExpression(d.initializer))) out.set(d.name.text, d);
+    }
+  }
+  return out;
+}
+
 export function sourceCopy(): Array<{ file: string; line: number; text: string; pattern?: RegExp }> {
   const files = fs.readdirSync(AUTH, { recursive: true, encoding: "utf8" })
     .filter((f) => f.endsWith(".tsx") && !f.includes("__tests__"))
     .sort();
+  const parsed = new Map<string, ts.SourceFile>();
+  const parse = (mod: string) => {
+    if (!parsed.has(mod)) {
+      parsed.set(mod, ts.createSourceFile(mod, fs.readFileSync(join(SRC, mod), "utf8"), ts.ScriptTarget.Latest, true, mod.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS));
+    }
+    return parsed.get(mod)!;
+  };
+  // Whole files: the auth pages' own, and COPY_MODULES. Scoped: the functions reached from the auth pages' imports.
+  const sources: Array<{ file: string; sf: ts.SourceFile; roots: ts.Node[] }> = [
+    ...files.map((f) => { const sf = parse(relative(SRC, join(AUTH, f))); return { file: f, sf, roots: [sf as ts.Node] }; }),
+    ...COPY_MODULES.map((m) => { const sf = parse(m); return { file: m, sf, roots: [sf as ts.Node] }; }),
+  ];
+  const queue = authImports().filter((i) => SCOPED_MODULES.includes(i.module)).flatMap((i) => i.names.map((n) => [i.module, n] as const));
+  const done = new Set<string>();
+  const scoped = new Map<string, ts.Node[]>();
+  while (queue.length > 0) {
+    const [mod, name] = queue.shift()!;
+    if (done.has(`${mod}#${name}`)) continue;
+    done.add(`${mod}#${name}`);
+    const sf = parse(mod);
+    const fn = topLevelFunctions(sf).get(name);
+    if (!fn) continue;
+    scoped.set(mod, [...(scoped.get(mod) ?? []), fn]);
+    // The functions it calls: this module's own, and those it imports from another scoped module.
+    const imported = new Map<string, string>();
+    for (const d of sf.statements.filter(ts.isImportDeclaration)) {
+      const target = importedModule(join(SRC, mod), (d.moduleSpecifier as ts.StringLiteral).text);
+      const bindings = d.importClause?.namedBindings;
+      if (target && SCOPED_MODULES.includes(target) && bindings && ts.isNamedImports(bindings)) for (const e of bindings.elements) imported.set(e.name.text, target);
+    }
+    const calls = (node: ts.Node): void => {
+      if (ts.isIdentifier(node)) {
+        if (topLevelFunctions(sf).has(node.text)) queue.push([mod, node.text]);
+        else if (imported.has(node.text)) queue.push([imported.get(node.text)!, node.text]);
+      }
+      ts.forEachChild(node, calls);
+    };
+    calls(fn);
+  }
+  for (const [mod, roots] of scoped) sources.push({ file: mod, sf: parse(mod), roots });
   const out: Array<{ file: string; line: number; text: string; pattern?: RegExp }> = [];
-  for (const file of files) {
-    const text = fs.readFileSync(join(AUTH, file), "utf8");
-    const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  for (const { file, sf, roots } of sources) {
     const take = (node: ts.Node, value: string, pattern?: RegExp) => {
       // JSX text keeps its HTML entities; the page shows them decoded.
       const decoded = value.replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
@@ -504,7 +607,7 @@ export function sourceCopy(): Array<{ file: string; line: number; text: string; 
       else if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && COPY_VARIABLES.test(node.name.text)) strings(node.initializer);
       ts.forEachChild(node, visit);
     };
-    visit(sf);
+    for (const root of roots) visit(root);
   }
   return out;
 }
@@ -750,6 +853,27 @@ export function defineCopyCases() {
         APPROVED_COPY.includes(c.text) || APPROVED_TEMPLATES.some(([, p]) => p.test(c.text)) || FIXTURE_DATA.has(c.text) ||
         (c.pattern !== undefined && APPROVED_COPY.some((e) => c.pattern!.test(e)));
       expect(written.filter((c) => !isApproved(c)).map((c) => `${c.file}:${c.line} ${JSON.stringify(c.text)}`)).toEqual([]);
+    });
+
+    it("R4-1: every module an auth page imports is read for copy (whole or by function) or named as carrying none", () => {
+      const imports = authImports();
+      expect(imports.some((i) => i.module === "lib/username-availability.ts"), "the census sees the imports").toBe(true);
+      const classified = (m: string) => m.startsWith("app/auth/") || COPY_MODULES.includes(m) || SCOPED_MODULES.includes(m) || m in NO_COPY_MODULES;
+      expect([...new Set(imports.map((i) => i.module))].filter((m) => !classified(m)).sort(), "an import nobody has classified").toEqual([]);
+      const written = sourceCopy();
+      for (const m of [...COPY_MODULES, "lib/api.ts", "lib/client.ts"]) expect(written.some((c) => c.file === m), `the census reads ${m}`).toBe(true);
+      for (const line of ["Username is required.", "Username must be at least 42 characters.", "Username must be no more than 42 characters.", "Username can only contain letters, numbers, dots, underscores, and hyphens."]) {
+        expect(written.map((c) => c.text), `the census reads "${line}"`).toContain(line);
+      }
+    });
+
+    it("R4-2: an emptied username field shows no format line (the check resets), so 'Username is required.' has no screen", async () => {
+      await usernameTyped("a");
+      await screen.findByText(/at least 2 characters/, undefined, WAIT);
+      await type("johndoe", "");
+      await settle(600);
+      expect(screen.queryByText("Username is required.")).toBeNull();
+      expect(screen.queryByText(/at least 2 characters/)).toBeNull();
     });
 
     it("R3-3: signup asks for the server's password rule (12 or more characters, a letter, a number), no more", async () => {
