@@ -4,7 +4,12 @@
  * token-encryption.kdf-cache.spec.ts there). scryptSync is synchronous, so the
  * uncached version blocked the event loop on every encrypt and decrypt.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, afterAll } from 'vitest';
+
+// FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts isolate:false): reset cached
+// ./token-crypto before importing it so its `crypto.scryptSync` binding uses
+// the spy below, and clear after this file so later specs see real `crypto`.
+vi.hoisted(() => vi.resetModules());
 
 vi.mock('crypto', async (importOriginal) => {
   const real = await importOriginal<typeof import('crypto')>();
@@ -13,6 +18,10 @@ vi.mock('crypto', async (importOriginal) => {
 
 import { scryptSync } from 'crypto';
 import { encryptToken, decryptToken } from './token-crypto';
+
+afterAll(() => {
+  vi.resetModules();
+});
 
 const KEY_VARS = [
   'CONNECTOR_CREDENTIALS_KEY',
