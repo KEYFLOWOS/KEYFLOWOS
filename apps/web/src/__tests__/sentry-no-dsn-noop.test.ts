@@ -11,6 +11,18 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import * as Sentry from "@sentry/nextjs";
 
+// The browser build, as Next resolves @sentry/nextjs for instrumentation-client (the package's "browser" export); vitest
+// would otherwise resolve its Node build, which is not what the page runs.
+vi.mock("@sentry/nextjs", async () => {
+  const { createRequire } = await import("node:module");
+  const path = await import("node:path");
+  const { readFileSync } = await import("node:fs");
+  const require = createRequire(import.meta.url);
+  const manifest = require.resolve("@sentry/nextjs/package.json");
+  const { exports } = JSON.parse(readFileSync(manifest, "utf8")) as { exports: { ".": { browser: { require: string } } } };
+  return require(path.join(path.dirname(manifest), exports["."].browser.require));
+});
+
 /**
  * A module of the app, imported at run time: a literal import of a file that does not exist yet would fail this whole
  * file at transform time, so each case fails on its own instead.

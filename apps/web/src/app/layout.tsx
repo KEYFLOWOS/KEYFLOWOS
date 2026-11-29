@@ -4,7 +4,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { RegisterSW } from "@/components/register-sw";
 import { OfflineBanner } from "@/components/ui/offline-banner";
-import { WebVitals } from "@/components/web-vitals";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -151,7 +150,6 @@ export default function RootLayout({
 
       </head>
       <body className="overscroll-none">
-        <WebVitals />
         <RegisterSW />
         <OfflineBanner />
         <Providers>{children}</Providers>

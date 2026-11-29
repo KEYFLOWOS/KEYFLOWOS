@@ -1,6 +1,7 @@
 import path from "node:path";
 import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs";
 import { ensureValidWebEnv } from "./src/lib/env";
 
 const repoRoot = path.resolve(__dirname, "../../");
@@ -344,4 +345,19 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * FU-WEB-SENTRY-NEVER-INIT (P323): @sentry/nextjs's build wrapper (it loads nothing at run time itself: Next loads
+ * src/instrumentation.ts and src/instrumentation-client.ts). No network at build unless a release is configured:
+ * telemetry is off, and source maps are uploaded (and a release created) only with SENTRY_AUTH_TOKEN set.
+ */
+const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN || undefined;
+
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: sentryAuthToken,
+  silent: true,
+  telemetry: false,
+  sourcemaps: { disable: !sentryAuthToken },
+  release: { create: Boolean(sentryAuthToken) },
+});

@@ -1,8 +1,5 @@
+/** FU-WEB-SENTRY-NEVER-INIT (P323): loaded by src/instrumentation.ts in the edge runtime. Disabled with no DSN. */
 import * as Sentry from '@sentry/nextjs';
+import { sentryOptions } from './src/lib/sentry-options';
 
-Sentry.init({
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-  environment: process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT || 'development',
-  release: process.env.NEXT_PUBLIC_SENTRY_RELEASE,
-  tracesSampleRate: parseFloat(process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE ?? '0.1'),
-});
+Sentry.init(sentryOptions());
