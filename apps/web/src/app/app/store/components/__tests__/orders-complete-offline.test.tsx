@@ -53,7 +53,15 @@ vi.mock("sonner", () => ({ toast: { error: (...a: unknown[]) => toastError(...a)
 
 const BIZ = "biz_oco";
 
+// Operations mode's settings panels are not what OCO-04/05 read; stubbed once for the file (P327: no module reset and
+// fresh import per case, which was most of those cases' cost). The order list and its panels stay real.
+vi.mock("../delivery-config-panel", () => ({ DeliveryConfigPanel: () => null }));
+vi.mock("../shipping-zones-panel", () => ({ ShippingZonesPanel: () => null }));
+vi.mock("../qualification-config", () => ({ QualificationConfig: () => null }));
+vi.mock("../hours-editor", () => ({ HoursEditor: () => null }));
+
 import { OrdersPanel } from "../orders-panel";
+import { OperationsMode } from "../operations-mode";
 
 type ApiOrder = Record<string, unknown> & { id: string; orderNumber: string; status: string };
 
@@ -92,14 +100,15 @@ function serveOrders(orders: ApiOrder[]) {
 const completeOffline = () => screen.queryByRole("button", { name: /Complete offline/i });
 
 /**
- * P327 (OCO-06 flake): a ceiling, not a delay; each wait ends as soon as it holds. OCO-06 renders the latest 100 orders
- * twice (on load and when the search is cleared), plus a 300 ms debounced server search; under full-suite load the
- * case took past vitest's 5 s default (reproduced: rows made ~5x slower, the case needs ~7 s, and every check in it
- * holds). Its waits get this ceiling, and the case a timeout above them, so a step that does not happen fails on its
- * own wait, with its own message.
+ * P327 (OCO flakes): a ceiling, not a delay; each wait ends as soon as it holds. Under full-suite load these cases
+ * render slowly (OCO-06 renders the latest 100 orders twice; OCO-01 opens and closes five orders; OCO-04/05 render the
+ * whole Operations mode) and ran past vitest's 5 s default with every check in them holding (reproduced: rows made
+ * ~5x slower). So every wait in this file has this ceiling, and every case (each describe's timeout) a budget above
+ * the waits: a step that does not happen fails on its own wait, with its own message, never on the case's timeout.
+ * Timing the product promises (the search's 300 ms debounce) is pinned on fake timers, never on this ceiling.
  */
 const WAIT = { timeout: 10_000 };
-const CASE_TIMEOUT_MS = 30_000;
+const CASE = { timeout: 30_000 };
 
 async function openOrder(orderNumber: string) {
   fireEvent.click(await screen.findByText(orderNumber, undefined, WAIT));
@@ -117,7 +126,7 @@ afterEach(() => {
   cleanup();
 });
 
-describe("store order list: Complete offline on every unpaid cash storefront order (G6PUB-RC1-2)", () => {
+describe("store order list: Complete offline on every unpaid cash storefront order (G6PUB-RC1-2)", CASE, () => {
   it("OCO-01: five unpaid CASH / MANUAL storefront orders each offer Complete offline, which calls the site route and renders the server's order", async () => {
     const orders = [1, 2, 3, 4, 5].map((n) => apiOrder(n, n === 5 ? { paymentMethod: "manual", paymentStatus: "UNPAID", status: "awaiting_payment" } : {}));
     serveOrders(orders);
@@ -128,7 +137,7 @@ describe("store order list: Complete offline on every unpaid cash storefront ord
       // At c549a12f: the store order list has no Complete offline action.
       expect(completeOffline(), `${order.orderNumber} offers Complete offline`).not.toBeNull();
       fireEvent.keyDown(document, { key: "Escape" });
-      await waitFor(() => expect(completeOffline()).toBeNull());
+      await waitFor(() => expect(completeOffline()).toBeNull(), WAIT);
     }
 
     const answered = { ...orders[0], status: "CONFIRMED", paymentStatus: "PAID", updatedAt: "2026-11-03T12:00:00.000Z" };
@@ -136,12 +145,12 @@ describe("store order list: Complete offline on every unpaid cash storefront ord
     await openOrder("ORD-OCO-1");
     fireEvent.click(completeOffline()!);
 
-    await waitFor(() => expect(apiPost).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(apiPost).toHaveBeenCalledTimes(1), WAIT);
     const [{ path, body }] = apiPost.mock.calls[0] as [{ path: string; body?: Record<string, unknown> }];
     expect(path).toBe(`/site/businesses/${BIZ}/orders/ord_oco_1/complete-offline`);
     expect(body ?? {}).toEqual({});
     // The server's answer is rendered: the order is paid, so the action is gone.
-    await waitFor(() => expect(completeOffline()).toBeNull());
+    await waitFor(() => expect(completeOffline()).toBeNull(), WAIT);
     expect(toastError).not.toHaveBeenCalled();
   });
 
@@ -167,12 +176,12 @@ describe("store order list: Complete offline on every unpaid cash storefront ord
 
     fireEvent.click(completeOffline()!);
 
-    await waitFor(() => expect(toastError).toHaveBeenCalledWith(expect.stringMatching(/revenue requires write access/)));
+    await waitFor(() => expect(toastError).toHaveBeenCalledWith(expect.stringMatching(/revenue requires write access/)), WAIT);
     expect(completeOffline(), "still unpaid: the action stays").not.toBeNull();
   });
 });
 
-describe("store order list: Complete offline reaches orders outside the latest page (G6PUB-RC2-3)", () => {
+describe("store order list: Complete offline reaches orders outside the latest page (G6PUB-RC2-3)", CASE, () => {
   it("OCO-06: a search is answered by the server, so an older unpaid CASH order is found and offers Complete offline", async () => {
     const latest = Array.from({ length: 100 }, (_, i) => apiOrder(i + 1, { paymentStatus: "PAID", status: "DELIVERED" }));
     const older = apiOrder(500, { orderNumber: "ORD-OCO-OLD-500", customerName: "Olive Older", customerEmail: "older@test.local" });
@@ -186,9 +195,19 @@ describe("store order list: Complete offline reaches orders outside the latest p
     await screen.findByText("ORD-OCO-1", undefined, WAIT);
     expect(screen.queryByText("ORD-OCO-OLD-500"), "not among the latest 100").toBeNull();
 
-    fireEvent.change(screen.getByLabelText("Search orders"), { target: { value: "OLD-500" } });
-    // the debounced search reaches the server (its own wait, so a search never sent fails here, saying so)
-    await waitFor(() => expect(apiGet.mock.calls.some(([p]) => String(p).includes("search=OLD-500")), "the search went to the server").toBe(true), WAIT);
+    // The search is debounced 300 ms (orders-panel.tsx), pinned on fake timers: not sent at 299 ms, sent at 300 ms. A
+    // search that lags, or is never sent, fails here, saying so, whatever the load.
+    const searchSent = () => apiGet.mock.calls.some(([p]) => String(p).includes("search=OLD-500"));
+    vi.useFakeTimers();
+    try {
+      fireEvent.change(screen.getByLabelText("Search orders"), { target: { value: "OLD-500" } });
+      await vi.advanceTimersByTimeAsync(299);
+      expect(searchSent(), "not sent before the 300 ms debounce").toBe(false);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(searchSent(), "the search went to the server at 300 ms").toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
 
     // At 9f09d6c8: the search filters the 100 loaded orders in the browser, so the older order is never found.
     await openOrder("ORD-OCO-OLD-500");
@@ -205,17 +224,11 @@ describe("store order list: Complete offline reaches orders outside the latest p
     fireEvent.keyDown(document, { key: "Escape" });
     fireEvent.change(screen.getByLabelText("Search orders"), { target: { value: "" } });
     expect(await screen.findByText("ORD-OCO-1", undefined, WAIT), "the latest orders again").toBeInTheDocument();
-  }, CASE_TIMEOUT_MS);
+  });
 });
 
 /** Renders the store's Operations mode over these marketplace-route orders and loads the snapshot. */
 async function renderOperations(orders: ApiOrder[]) {
-  vi.resetModules();
-  vi.doMock("../delivery-config-panel", () => ({ DeliveryConfigPanel: () => null }));
-  vi.doMock("../shipping-zones-panel", () => ({ ShippingZonesPanel: () => null }));
-  vi.doMock("../qualification-config", () => ({ QualificationConfig: () => null }));
-  vi.doMock("../hours-editor", () => ({ HoursEditor: () => null }));
-  const { OperationsMode } = await import("../operations-mode");
 
   apiGet.mockImplementation(async (path: string) => {
     if (path.startsWith(`/marketplace/businesses/${BIZ}/orders`)) return { data: { data: orders, total: orders.length }, error: null };
@@ -240,7 +253,7 @@ async function renderOperations(orders: ApiOrder[]) {
   fireEvent.click(screen.getByRole("button", { name: /Load Orders/i }));
 }
 
-describe("Operations snapshot keeps the marketplace vocabulary's active orders (G6PUB-RC1-2)", () => {
+describe("Operations snapshot keeps the marketplace vocabulary's active orders (G6PUB-RC1-2)", CASE, () => {
   it("OCO-05: every unpaid CASH storefront order in the snapshot offers Complete offline (five, past the snapshot's 3 / 2 caps)", async () => {
     const orders = [
       apiOrder(1),
@@ -255,13 +268,13 @@ describe("Operations snapshot keeps the marketplace vocabulary's active orders (
     await renderOperations(orders);
 
     // At c549a12f (R1): 3 active and 2 completed panels are shown, so only 3 of the 5 unpaid cash orders offer it.
-    await waitFor(() => expect(screen.getAllByRole("button", { name: /Complete offline/i })).toHaveLength(5));
+    await waitFor(() => expect(screen.getAllByRole("button", { name: /Complete offline/i })).toHaveLength(5), WAIT);
   });
 
   it("OCO-04: an order answered 'awaiting_payment' stays among the active orders with its Complete offline action", async () => {
     await renderOperations([apiOrder(1, { status: "awaiting_payment" })]);
     // At c549a12f: 'awaiting_payment' is in neither list (0 active orders, no panel, no action).
-    expect(await screen.findByText(/^1 active order$/)).toBeInTheDocument();
-    expect(await screen.findByRole("button", { name: /Complete offline/i })).toBeInTheDocument();
+    expect(await screen.findByText(/^1 active order$/, undefined, WAIT)).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /Complete offline/i }, WAIT)).toBeInTheDocument();
   });
 });
