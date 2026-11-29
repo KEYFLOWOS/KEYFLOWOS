@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeCustomHtml } from "@/lib/sanitize";
 import { cn } from "@/lib/utils";
 
 type PresenceSection = {
@@ -196,26 +196,11 @@ function SectionRender({ section, business }: { section: PresenceSection; busine
       );
     }
     case "custom_html": {
-      // Allowlist sanitization via sanitize-html before rendering
+      // Allowlist sanitization via sanitize-html (src/lib/sanitize.ts) before rendering
       // operator-supplied HTML on the public page. Scripts, event handlers,
       // javascript: URLs, form/iframe/object/embed elements are stripped.
       const raw = (data.html as string) || "";
-      const safe = sanitizeHtml(raw, {
-        allowedTags: [
-          "h1", "h2", "h3", "h4", "h5", "h6", "p", "blockquote", "ul", "ol", "li", "br", "hr",
-          "strong", "em", "b", "i", "u", "s", "code", "pre", "a", "img", "figure", "figcaption",
-          "div", "span", "section", "article", "table", "thead", "tbody", "tr", "td", "th",
-        ],
-        allowedAttributes: {
-          a: ["href", "name", "target", "rel"],
-          img: ["src", "alt", "title", "width", "height"],
-          "*": ["class"],
-        },
-        allowedSchemes: ["http", "https", "mailto", "tel"],
-        allowedSchemesAppliedToAttributes: ["href", "src"],
-        allowProtocolRelative: false,
-        disallowedTagsMode: "discard",
-      });
+      const safe = sanitizeCustomHtml(raw);
       return (
         <section className="px-6 py-8 max-w-4xl mx-auto" dangerouslySetInnerHTML={{ __html: safe }} />
       );
