@@ -80,6 +80,9 @@ describe('RiscService', () => {
       session: {
         deleteMany: vi.fn().mockResolvedValue(undefined),
       },
+      pushSubscription: {
+        deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+      },
       user: {
         findUnique: vi.fn().mockResolvedValue(null),
         update: vi.fn().mockResolvedValue(undefined),

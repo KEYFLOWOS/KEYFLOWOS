@@ -390,7 +390,7 @@ test.describe("journey A: start the business", () => {
 
   test("A6 each Get set up step opens its real page and is ticked only when the thing exists", async ({ page, request, owner }) => {
     test.setTimeout(5 * 60_000);
-    let steps: Array<{ name: string; href: string; ticked: boolean }> = [];
+    const steps: Array<{ name: string; href: string; ticked: boolean }> = [];
 
     await test.step("Today lists the Get set up steps", async () => {
       await page.goto("/app/command-center");
