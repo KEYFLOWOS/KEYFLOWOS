@@ -643,6 +643,9 @@ describe('ST-4 — logout revocation is an issue-time cutoff, not a per-user fla
           user: {
             findUnique: vi.fn(async () => (opts.userRow === undefined ? { deletedAt: null, bannedAt: null } : opts.userRow)),
           },
+          pushSubscription: {
+            deleteMany: vi.fn(async () => ({ count: 0 })),
+          },
         },
       };
       const passwordSvc = new IdentityPasswordService(
@@ -667,7 +670,7 @@ describe('ST-4 — logout revocation is an issue-time cutoff, not a per-user fla
         authSec as any,
         passwordSvc,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test stub
-        { client: {} } as any,
+        { client: { pushSubscription: { deleteMany: vi.fn(async () => ({ count: 0 })) } } } as any,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test stub
         supabaseAdmin as any,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test stub
