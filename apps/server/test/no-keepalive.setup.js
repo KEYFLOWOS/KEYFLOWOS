@@ -33,17 +33,18 @@ const TestCtor = supertest && supertest.Test;
 if (TestCtor?.prototype?.serverAddress && !TestCtor.prototype.__kfPersistentBindPatched) {
   const origServerAddress = TestCtor.prototype.serverAddress;
   TestCtor.prototype.serverAddress = function patchedServerAddress(app, path) {
+    const srv = app;
     if (
-      app &&
-      typeof app.address === 'function' &&
-      typeof app.listen === 'function' &&
-      !app.address()
+      srv &&
+      typeof srv.address === 'function' &&
+      typeof srv.listen === 'function' &&
+      !srv.address()
     ) {
-      app.listen(0);
-      if (typeof app.unref === 'function') {
-        app.unref();
+      srv.listen(0);
+      if (typeof srv.unref === 'function') {
+        srv.unref();
       }
-      autoBoundServers.add(app);
+      autoBoundServers.add(srv);
     }
     return origServerAddress.call(this, app, path);
   };
