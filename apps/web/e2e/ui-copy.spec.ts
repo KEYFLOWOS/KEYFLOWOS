@@ -114,6 +114,7 @@ for (const width of WIDTHS) {
       const text = (await main.innerText()).replace(/\s+/g, " ");
       expect(text).toMatch(/(?<!\d)1 team member(?![a-z])/i);
       expect(text).not.toMatch(/\bL4\b|Manager-tier|tier-4/i);
+      await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("KEY AI");
     });
 
     test(`UIC-B3 the New event sheet names its time zone and refuses an end before the start (${width})`, async ({ page }) => {
