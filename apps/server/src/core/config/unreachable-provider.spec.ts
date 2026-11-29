@@ -130,7 +130,7 @@ function analyse(): { scanned: number; services: number; unreachable: Finding[] 
     if (sources.some((s) => s.f !== f && byInjection.test(s.src))) continue;
 
     // Or any of its methods called by name.
-    const methods = [...src.matchAll(/^  (?:async )?([a-zA-Z][\w]*)\(/gm)]
+    const methods = [...src.matchAll(/^ {2}(?:async )?([a-zA-Z][\w]*)\(/gm)]
       .map((m) => m[1])
       .filter((m) => m !== 'constructor');
     const called = methods.some((m) =>
