@@ -2,27 +2,30 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "114331bcb7705e5a6de464074404cba6414884c6",
-  "main_commit_date": "2026-11-29T03:43:28+00:00",
+  "main_sha": "5eca3c2a35397e12717a7772d8e660f3c2fd5365",
+  "main_commit_date": "2026-11-29T07:31:47+00:00",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
-   "git log fa4eb1f3^..main (commit subjects)"
+   "git log fa4eb1f3^..main (commits, bodies & changed files)"
   ],
   "how_status_is_derived": {
-   "compacted-commit": "done: a fix/feat commit on main with subject \"... pkt/V1-<ID> (compacted)\". Certain.",
+   "compacted-commit": "done: an un-reverted fix/feat commit on main with subject \"... pkt/V1-<ID> (compacted)\" touching product code (for non-tests-only packets). Certain.",
+   "compacted-tests-only": "done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.",
+   "red-without-fix": "in-progress: only a compacted RED commit landed for a non-tests-only packet (FIX commit still missing). UNCERTAIN.",
+   "reverted": "todo: the packet had a matching FIX/compacted commit that was subsequently reverted and not re-landed. Certain.",
    "prior-status-file": "done or todo as V1-STATUS-2026-11-20.json recorded it (\"merged-main\" or \"todo\"). Certain for done; todo means no later evidence was found.",
    "prior-status-file+wave-2b-commit": "done: the prior file said \"wave-2b\" and the wave 2b commit is on main. Certain.",
-   "code-commit-subject": "done: a fix/feat commit on main names the packet id, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
+   "code-commit-subject": "done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
    "unmerged-branch": "in-progress: only with --with-branches (never in the committed file). origin/pkt/V1-<ID> exists in this clone and no done evidence is on main. UNCERTAIN: depends on which branches this clone has fetched; a stale branch also counts.",
    "prior-status-file(in-progress)": "in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.",
    "prior-status-file(wave-2b)": "in-progress: the prior file said \"wave-2b\" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.",
-   "no-evidence": "todo: the packet was added to the plan after the prior status file and no fix or feat commit on main names it (docs and test commits may)."
+   "no-evidence": "todo: the packet was added to the plan after the prior status file and no un-reverted tree-backed fix or feat commit on main names it (docs and test commits may)."
   },
   "limits": [
    "Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.",
    "The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin \"+refs/heads/pkt/*:refs/remotes/origin/pkt/*\" && node scripts/agent-memory/status.mjs --with-branches --stdout",
-   "A compacted commit that was later reverted still counts as done: the script reads subjects, not trees.",
+   "Reverts are detected from standard `Revert \"...\"` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.",
    "The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later."
   ]
  },
@@ -5548,7 +5551,6 @@
    "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
-    "d645c31f",
     "357c4f8b",
     "0a595a17"
    ],
@@ -7622,7 +7624,6 @@
    "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
-    "4aa98e68",
     "e792ff0f",
     "e1cb1ce7"
    ],
@@ -7912,7 +7913,6 @@
    "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
-    "01e3c9db",
     "14432bb6",
     "1866e087"
    ],

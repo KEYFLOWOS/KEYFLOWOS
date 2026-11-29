@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-11-29 ~04:05 UTC by the acting orchestrator (`session_017o9EBfFipLMDKriFTiae7Y`, Claude Code), after
-M54 merged. Main is `114331bc`. Sections 0.3 and 0.4 date from 2026-11-28; the board is current. Rewrite in place on every merge, packet return or owner ruling; never append. What you
+Last written: 2026-11-29 ~07:55 UTC by the acting orchestrator (`session_017o9EBfFipLMDKriFTiae7Y`, Claude Code), after
+M55a merged. Main is `5eca3c2a`. Sections 0.3 and 0.4 date from 2026-11-28; the board is current. Rewrite in place on every merge, packet return or owner ruling; never append. What you
 remove stays in git history and on issue #80.
 
 Purpose: everything a fresh session, on any account or tool, needs to carry on the v1 programme without the
@@ -17,7 +17,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-11-29 ~04:05 UTC)
+## 0. Current state: the next session starts here (2026-11-29 ~07:55 UTC)
 
 **Control room: issue #273** (continuation of #80, which is full and read-only). Post with `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/273/comments -F body=@<file>`. Wherever this file, CLAUDE.md or the agent-memory docs say "#80" for posting, read #273.
 
@@ -27,7 +27,7 @@ pushed `pkt/V1-*` branches. No local branch, worktree, log or agent of this sess
 **Orchestrator:** `session_017o9EBfFipLMDKriFTiae7Y` (since 2026-11-27 ~00:50 UTC). An hourly scheduled check
 (`trig_01HUyoEU9w9zzJBNR3t5qFjL`) runs section 0.5 step 7 in this session.
 
-**State:** main `114331bc` (M54 #331 merged 2026-11-29 03:56 UTC; the server lane's M115 #327 at 03:14; M53 #328 at 02:31). V1-STATUS at this merge: 396 packets, 288 done (75.2% of points), 108 todo; 67 ready to start (29 launch-track). Production still runs `f5d58ef7` (16 Nov). Under D-321 the owner redeploys only after every launch-track packet has merged, with ADMIN_EMAIL and ADMIN_PASSWORD_HASH set (D-290); the owner runs the Q50 query (#273 7228553117) before that.
+**State:** main `5eca3c2a` (M55a #336 merged 2026-11-29 ~07:48 UTC; the server lane's M117–M121 between 05:00 and 06:15; M54 #331 at 03:56; M53 #328 at 02:31). V1-STATUS at this merge: 396 packets, 288 done (75.2% of points), 108 todo; 67 ready to start (29 launch-track). Production still runs `f5d58ef7` (16 Nov). Under D-321 the owner redeploys only after every launch-track packet has merged, with ADMIN_EMAIL and ADMIN_PASSWORD_HASH set (D-290); the owner runs the Q50 query (#273 7228553117) before that.
 
 **Board numbering (D-297):** Claude-lane rows number from P200 up; Antigravity keeps its own sequence below 200. Claude
 waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upward and Antigravity M100 upward). Server follow-ups found in Claude reviews become Antigravity board rows. Before taking a D-number or P-row, check #273 and the board for the highest in use (rulings reach D-340, rows P375).
@@ -40,9 +40,12 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 
 ### 0.1 Waves this session
 
-**Checkpoint 2026-11-29 04:05 UTC: M54 merged (#331, main `114331bc`).** P263 FU-SIDESHEET-LAYOUT-FLIP-FOCUS (shared overlay stack) and P306 FU-PDF-AUTOTABLE-EXPORTS (PDF exports, broken on main with no test), 36 files.
-- Proof at `0ffc6b43` on `0166ec18`: 0 head-only journey failures after one re-run; the one first-run head-only failure (D1 phone) is a spec race, board row P382. Merged-head gates at `aa36cb32`: 464 files / 4776 tests, typegen, tsc and eslint 0.
-- **Lesson:** the first merge-queue run failed the branch-divergence check (files 52 > 50) because M115 merged into main just before it; the queue's later run passed. Merge the latest main into a wave right before enqueueing.
+**Checkpoint 2026-11-29 07:55 UTC: M55a merged (#336, main `5eca3c2a`).** P302 V1-DEP-CRIT-WEB-RUNTIME (security: sanitize-html 2.18.2 closes the critical `<xmp>` XSS; postcss 8.5.34; Next 16.4.6; jspdf 4.2.1; Sentry 10.75.2) + P237 FU-OPS-STATUS-SAVE-RACE + P267 FU-EXPENSE-FORM-FIELD-NAMES, 37 files. M55 (64 files) was split under WAVE-RUNBOOK 3 into M55a (all product code) and M55b (tests only).
+- **Proof** at the combined head `8435b5cf`: 0 head-only product failures; the head-only journey-H failures are a spec race in `openMoney`, board row P396.
+- **Two CI blockers fixed by the orchestrator, each a single test-only commit on the packet branch, carried to the wave, two one-lens confirmations each:** (1) P267 `0e39df9e`: the CI ledger census (`scripts/ci/gate-ledger-census.spec.mjs`) reads any const named `*CEILING*`/`*EXEMPT*`/`*ALLOWLIST*` as a ledger; renamed to `LATEST_DAY`. (2) P237 `1baefaf3`: F12 flaked in CI because the harness's `latest()` snapshot lags the screen by one commit; it now waits for `canSaveStorefront` and asserts the write was sent (old flaked 1 in 40; new 180/180).
+- **Lessons:** add `node --test scripts/ci/gate-ledger-census.spec.mjs` to every wave's local gate; merge the latest main into a wave right before enqueue (the server lane's merges pushed M54 to 52 and M55a to 77 files against main); when main moves with 0 files under apps/web or packages, the web gate result holds (stated in each notice); ask the server lane on #273 to hold enqueues while a wave is in CI and the queue (it did, 07:24).
+- **Next:** M55b (#337, P231 part 2 + P320, tests only) and M56 (P238 + P325 + P301, proof clean at `a04bca1b`, 0 head-only) merged with `5eca3c2a`; web gates running; then enqueue M55b, then M56.
+- **M54** merged 03:56 (#331, P263 + P306).
 - **M53** merged 02:31 (#328, P264 + P265, test-only).
 - **M55 (in proof):** `wave/v1-wave-m55` @ `8435b5cf` on base `ab400ac8`: P231 part 2 + P320 + P237 + P267 + P302 (security, sanitize-html 2.18.2, postcss 8.5.34, Next 16.2.4 → 16.4.6). Journeys: release0-live, e-invoice-paid, g-sell-online, h-money, sweep-product-store-visible, sweep-expense-receipt, sweep-expense-detail. After the proof: merge main (`114331bc`), web gates, PR, enqueue.
 - **Next waves:** M56: P325 (CONFIRMED ×2) with whichever of P238 (R8 B CONFIRMED, A running), P241 (R1 A CONFIRMED, B running) and P301 (R2 under review) confirm next.
