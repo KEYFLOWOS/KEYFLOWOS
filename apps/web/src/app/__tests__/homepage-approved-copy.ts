@@ -17,7 +17,10 @@
  */
 export const APPROVED_TEXT: readonly string[] = [
   // the layout's offline banner (hidden off screen while online; the offline sync it promises is the service worker's)
-  "You're offline. Changes will sync when you reconnect.",
+  // R7: the offline banner (rendered by the layout, slid out of view while online; it is in the DOM, so it is copy). It
+  // said "Changes will sync when you reconnect": the service worker queues only same-origin writes, and the business
+  // data is written to the API's own origin (api.keyflowos.com), which the worker skips, so nothing is queued or synced.
+  "You're offline. Reconnect to load and save your work.",
   // header
   "KeyFlowOS", "Directory", "Pricing", "Log in", "Start Free",
   // hero (the typed word is read from APPROVED_HERO_WORDS)
@@ -70,13 +73,14 @@ export const APPROVED_ATTRIBUTES: readonly string[] = ["Notifications alt+T"];
 
 /**
  * R7: the install prompt, as shown (the browser offered an install, and two seconds passed). R7 rewords it: "instant
- * access" and "a native app experience" were claims nothing measures; the home screen and the offline support are what
- * the manifest and the service worker give.
+ * access" and "a native app experience" were claims nothing measures, and "offline support" is not given (the service
+ * worker caches the shell, but the business data comes from the API's own origin, which it skips: see the offline
+ * claims test). The home screen, and opening in its own window (the manifest's display: standalone), are what it gives.
  */
 export const APPROVED_PWA_TEXT: readonly string[] = [
   "Install KEYFLOWOS",
-  "Add it to your home screen to open it like an app, with offline support.",
-  "Home screen", "Offline support", "Install",
+  "Add it to your home screen to open it in its own window, like an app.",
+  "Home screen", "Install",
 ];
 /** R7: the install prompt's attributes that are not markup (its icon's alt). */
 export const APPROVED_PWA_ATTRIBUTES: readonly string[] = ["KEYFLOWOS"];

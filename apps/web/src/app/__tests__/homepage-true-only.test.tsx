@@ -565,6 +565,17 @@ describe("P238 R6: the hero's words and the head are approved, exactly", () => {
     expect(entries.filter((e) => e.isDirectory() && /^\(.*\)$/.test(e.name)).map((e) => e.name), "a route group shares the / route").toEqual([]);
     expect(entries.filter((e) => e.isFile()).map((e) => e.name).sort()).toEqual([...APPROVED_APP_ROOT_FILES].sort());
   });
+  it("R7: no offline or sync claim on / (base or install prompt): the service worker skips the API's origin, so the business data is neither cached nor queued", () => {
+    const sw = fs.readFileSync(path.join(__dirname, "../../../public/sw.js"), "utf8");
+    expect(sw, "the worker no longer skips cross-origin requests: re-judge the offline copy").toMatch(/if \(url\.origin !== self\.location\.origin\) return;/);
+    const tmpl = fs.readFileSync(path.join(__dirname, "../../../../../infrastructure/production.env.template"), "utf8");
+    const origin = (k: string) => new URL(tmpl.match(new RegExp(`^${k}=(\\S+)`, "m"))![1]).origin;
+    expect(origin("PUBLIC_API_URL"), "the API now shares the app's origin: re-judge the offline copy").not.toBe(origin("APP_URL"));
+    // a sync tied to the connection ("Google Calendar sync", P279, is a different claim and stays)
+    const OFFLINE_CLAIM = /\bsync\w*\b[^.]*\b(?:reconnect\w*|online|offline)\b|offline support|works? offline|use it offline|available offline/i;
+    expect(["Changes will sync when you reconnect.", "Add it, with offline support."].every((t) => OFFLINE_CLAIM.test(t)), "the pattern misses the old copy").toBe(true);
+    for (const line of [...APPROVED_TEXT, ...HTTPS_ONLY_TEXT, ...APPROVED_PWA_TEXT]) expect(line, "an offline claim").not.toMatch(OFFLINE_CLAIM);
+  });
   it("R7: app/loading.tsx, shown while / loads, says only its approved copy", () => {
     render(<RootLoading />);
     expect(shownTextNodes()).toEqual([...APPROVED_LOADING_TEXT]);
