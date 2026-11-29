@@ -820,9 +820,9 @@ export function useStoreData() {
     if (refuseStorefrontWrite()) return;
     const askedFor = businessId;
     const before = storefrontConfig.catalog?.productOrder;
-    // P237 R5: the catalog alone is sent (the server merges it into what it holds), so nothing else of the storefront
-    // this page read is written back.
-    const sent = { catalog: { ...storefrontConfig.catalog, productOrder: orderedIds } } as Partial<StorefrontConfig>;
+    // P237 R5 / R6: the product order alone is sent (the server merges `catalog` key by key into what it holds), so
+    // nothing else of the storefront this page read is written back, not even the catalog's other keys.
+    const sent = { catalog: { productOrder: orderedIds } } as Partial<StorefrontConfig>;
     handleConfigChange("catalog", { productOrder: orderedIds });
     const live = takeConfigWrite(askedFor);
     setConfigSaving(true);
