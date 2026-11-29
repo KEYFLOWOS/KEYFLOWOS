@@ -34,10 +34,13 @@ export function PWAInstallPrompt() {
       if (Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000) return;
     }
 
+    // P419: the show timer is cleared when the prompt unmounts (an uncleared one can fire after teardown)
+    let show: ReturnType<typeof setTimeout> | undefined;
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setTimeout(() => setShowBanner(true), 2000);
+      clearTimeout(show);
+      show = setTimeout(() => setShowBanner(true), 2000);
     };
 
     const installedHandler = () => {
@@ -50,6 +53,7 @@ export function PWAInstallPrompt() {
     window.addEventListener("appinstalled", installedHandler);
 
     return () => {
+      clearTimeout(show);
       window.removeEventListener("beforeinstallprompt", handler);
       window.removeEventListener("appinstalled", installedHandler);
     };
