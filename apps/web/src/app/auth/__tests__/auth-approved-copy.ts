@@ -182,6 +182,15 @@ export const APPROVED_COPY: string[] = [
   "you@example.com",
   "your empire.",
   "✓",
+  // P319 R4 (review A W11): the username's format lines (lib/username-availability.ts), and the transport's own
+  // fallbacks the auth pages show when a request fails (lib/client.ts, lib/api.ts). Each says what happened, no more.
+  "Username is required.",
+  "Username can only contain letters, numbers, dots, underscores, and hyphens.",
+  "Request failed",
+  "Unexpected response",
+  "Network error",
+  "Sign-in failed",
+  "Plan limit reached",
 ];
 
 /**
@@ -191,4 +200,7 @@ export const APPROVED_COPY: string[] = [
 export const APPROVED_TEMPLATES: Array<[string, RegExp]> = [
   ["the resend cooldown note (login-form.tsx, signup/page.tsx)", /^Please wait \d+s before requesting another email\.$/],
   ["the resend cooldown button (signup/page.tsx)", /^Resend available in \d+s$/],
+  // P319 R4: the username's length rule (lib/username-availability.ts USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH).
+  ["the username's shortest length (signup/page.tsx)", /^Username must be at least \d+ characters\.$/],
+  ["the username's longest length (signup/page.tsx)", /^Username must be no more than \d+ characters\.$/],
 ];
