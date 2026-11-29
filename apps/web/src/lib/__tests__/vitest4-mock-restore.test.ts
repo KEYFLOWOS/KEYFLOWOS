@@ -15,6 +15,9 @@
  *   VR-02  that pair does what vitest 2's vi.restoreAllMocks() did, on this vitest
  *   VR-03  no .each title uses "%%": vitest 4 formats a title token by token and its "%%" takes the next value
  *          ("75% 0.62 ... (USD undefined)"), where vitest 2 printed "%"; a lone "%" before a space is "%" in both
+ *   VR-04  jsdom's own errors ("Error: Not implemented: window.alert") reach the test's console.error, once, as
+ *          under vitest 2: vitest 4's test console is not the console jsdom's default virtual console writes to, so
+ *          they went to the worker's stderr, where no console.error spy (or P297's recorder) sees them
  */
 import { describe, it, expect, vi } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -65,6 +68,19 @@ describe("P400: vi.restoreAllMocks() under vitest 4", () => {
       }
     }
     expect(titled).toEqual([]);
+  });
+
+  it("VR-04 RED-BEFORE: jsdom's own errors reach the test's console.error, once", () => {
+    const seen: unknown[][] = [];
+    const before = console.error;
+    console.error = (...args: unknown[]) => { seen.push(args); };
+    try {
+      // window.alert: nothing stubs it (P297's setup stubs window.scrollTo).
+      window.alert("VR-04");
+    } finally {
+      console.error = before;
+    }
+    expect(seen.map((a) => String(a[0]).split("\n")[0])).toEqual(["Error: Not implemented: window.alert"]);
   });
 
   it("VR-02: restoreAllMocks then resetAllMocks clears calls, puts back a vi.fn's own implementation and restores spies", () => {
