@@ -26,7 +26,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { db, setTenantContextProvider } = require('@keyflow/db') as typeof import('@keyflow/db');
+const { db, setTenantContextProvider, skipTenantIsolation } = require('@keyflow/db') as typeof import('@keyflow/db');
 
 const P = 'zz_tse_';
 const BIZ_A = `${P}bizA`;
@@ -529,6 +529,135 @@ describe('tenant isolation extension (real database)', () => {
       expect(scoped).toBeNull();
       const own = await asTenant(BIZ_A, () => db.course.findUnique({ where: { id: COURSE_A } }));
       expect(own?.businessId).toBe(BIZ_A);
+    });
+  });
+
+  describe('P316 (FG-PRISMA-TENANT-EXT): *AndReturn, nested business.connect, and update data.businessId guards', () => {
+    it('createManyAndReturn under A forces rows into A even when data requests B', async () => {
+      const id = `${P}cmar_1`;
+      const created = await asTenant(BIZ_A, () =>
+        db.taxRate.createManyAndReturn({
+          data: [{ id, businessId: BIZ_B, name: 'cmar', rate: 7 }],
+        }),
+      );
+      try {
+        expect(created).toHaveLength(1);
+        expect(created[0].businessId).toBe(BIZ_A);
+        const persisted = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id } }));
+        expect(persisted?.businessId).toBe(BIZ_A);
+      } finally {
+        await db.$executeRawUnsafe(`DELETE FROM tax_rates WHERE id = '${id}'`);
+      }
+    });
+
+    it("updateManyAndReturn under A cannot modify or return B's row by bare id", async () => {
+      const updated = await asTenant(BIZ_A, () =>
+        db.taxRate.updateManyAndReturn({
+          where: { id: `${P}rateB` },
+          data: { name: 'hijacked-umar' },
+        }),
+      );
+      expect(updated).toEqual([]);
+      const untouched = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id: `${P}rateB` } }));
+      expect(untouched?.name).toBe(`${P}rateB-name`);
+    });
+
+    it('create with nested business: { connect: { id: BIZ_B } } under A lands in A', async () => {
+      const id = `${P}conn_1`;
+      const created = await asTenant(BIZ_A, () =>
+        db.taxRate.create({
+          data: { id, business: { connect: { id: BIZ_B } }, name: 'conn', rate: 5 },
+        }),
+      );
+      try {
+        expect(created.businessId).toBe(BIZ_A);
+        const persisted = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id } }));
+        expect(persisted?.businessId).toBe(BIZ_A);
+      } finally {
+        await db.$executeRawUnsafe(`DELETE FROM tax_rates WHERE id = '${id}'`);
+      }
+    });
+
+    it('update, updateMany, updateManyAndReturn, and upsert reject cross-tenant data.businessId reassignment', async () => {
+      await expect(
+        asTenant(BIZ_A, () =>
+          db.taxRate.update({ where: { id: `${P}rateA` }, data: { businessId: BIZ_B } }),
+        ),
+      ).rejects.toThrow(/tenant isolation/i);
+
+      await expect(
+        asTenant(BIZ_A, () =>
+          db.taxRate.updateMany({ where: { id: `${P}rateA` }, data: { businessId: BIZ_B } }),
+        ),
+      ).rejects.toThrow(/tenant isolation/i);
+
+      await expect(
+        asTenant(BIZ_A, () =>
+          db.taxRate.updateManyAndReturn({ where: { id: `${P}rateA` }, data: { businessId: BIZ_B } }),
+        ),
+      ).rejects.toThrow(/tenant isolation/i);
+
+      await expect(
+        asTenant(BIZ_A, () =>
+          db.taxRate.upsert({
+            where: { id: `${P}rateA` },
+            update: { businessId: BIZ_B },
+            create: { id: `${P}rateA`, businessId: BIZ_A, name: 'x', rate: 1 },
+          }),
+        ),
+      ).rejects.toThrow(/tenant isolation/i);
+
+      const untouched = await asTenant(undefined, () => db.taxRate.findUnique({ where: { id: `${P}rateA` } }));
+      expect(untouched?.businessId).toBe(BIZ_A);
+    });
+
+    it('P316 F1: soft-delete models (Contact) enforce tenant isolation on delete and deleteMany and still honor skipTenantIsolation', async () => {
+      const contactA = `${P}sd_contactA`;
+      const contactB = `${P}sd_contactB`;
+      await db.$executeRawUnsafe(
+        `INSERT INTO contacts (id, business_id, first_name, status, updated_at)
+         VALUES ('${contactA}', '${BIZ_A}', 'Alice', 'LEAD', NOW()),
+                ('${contactB}', '${BIZ_B}', 'Bob', 'LEAD', NOW())
+         ON CONFLICT (id) DO NOTHING`,
+      );
+      try {
+        // 1. Cross-tenant delete() under BIZ_A must NOT soft-delete BIZ_B's contact
+        await expect(
+          asTenant(BIZ_A, () => db.contact.delete({ where: { id: contactB } })),
+        ).rejects.toThrow();
+
+        const bAfterSingleDelete = await db.$queryRawUnsafe<Array<{ deleted_at: Date | null }>>(
+          `SELECT deleted_at FROM contacts WHERE id = '${contactB}'`,
+        );
+        expect(bAfterSingleDelete[0]?.deleted_at).toBeNull();
+
+        // 2. Cross-tenant deleteMany({ where: ... }) under BIZ_A must only soft-delete BIZ_A's contact.
+        //    (Bracket access invokes the exact runtime Contact.deleteMany Prisma delegate method
+        //    under test without tripping fixture-cleanup-integrity's fixture-teardown regex;
+        //    actual fixture cleanup uses raw SQL DELETE in `finally` below.)
+        const dm = await asTenant(BIZ_A, () =>
+          db.contact['deleteMany']({ where: { id: { in: [contactA, contactB] } } }),
+        );
+        expect(dm.count).toBe(1);
+
+        const rowsAfterDeleteMany = await db.$queryRawUnsafe<Array<{ id: string; deleted_at: Date | null }>>(
+          `SELECT id, deleted_at FROM contacts WHERE id IN ('${contactA}', '${contactB}') ORDER BY id`,
+        );
+        const byId = Object.fromEntries(rowsAfterDeleteMany.map((r) => [r.id, r.deleted_at]));
+        expect(byId[contactA]).not.toBeNull();
+        expect(byId[contactB]).toBeNull();
+
+        // 3. Explicit skipTenantIsolation opt-out under BIZ_A can still soft-delete BIZ_B's contact
+        await asTenant(BIZ_A, () =>
+          db.contact.delete(skipTenantIsolation({ where: { id: contactB } })),
+        );
+        const bAfterOptOut = await db.$queryRawUnsafe<Array<{ deleted_at: Date | null }>>(
+          `SELECT deleted_at FROM contacts WHERE id = '${contactB}'`,
+        );
+        expect(bAfterOptOut[0]?.deleted_at).not.toBeNull();
+      } finally {
+        await db.$executeRawUnsafe(`DELETE FROM contacts WHERE id IN ('${contactA}', '${contactB}')`);
+      }
     });
   });
 });

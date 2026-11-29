@@ -27,21 +27,21 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 ## Summary
 
 - Total `@Get` routes scanned in `apps/server/src`: **1001** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
-- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **924** (plus **6** member `@Sse` routes)
+- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **925** (plus **6** member `@Sse` routes)
 - Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **326** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **598** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **614** (598 membership-only GET + 5 membership-only SSE + 11 pinned enforced `applied`/`secret-read`)
+- Membership-only `@Get` routes (unenforced population): **599** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **615** (599 membership-only GET + 5 membership-only SSE + 11 pinned enforced `applied`/`secret-read`)
 
 | Disposition | Count |
 | --- | ---: |
 | applied | 6 |
-| exempt-admin | 27 |
+| exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
 | exempt-membership | 1 |
-| exempt-own | 12 |
+| exempt-own | 13 |
 | exempt-owner | 1 |
-| exempt-public | 4 |
+| exempt-public | 3 |
 | exempt-system | 10 |
 | open | 441 |
 | secret-read | 31 |
@@ -633,6 +633,12 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `CrmSequenceController.sequenceAnalytics` | GET | `/crm/businesses/:businessId/sequences/:id/analytics` | open | follow-up: `crm:read` (membership-only read; no enforced module scope) |
 | `CrmSequenceController.sequencesSummary` | GET | `/crm/businesses/:businessId/sequences/analytics/summary` | open | follow-up: `crm:read` (membership-only read; no enforced module scope) |
 
+### `modules/crm/crm.controller.ts` (1)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `CrmController.healthCheck` | GET | `/crm/health` | exempt-admin | guard:AdminGuard (P315: platform super-admin CRM health/cache diagnostics read, not a business member route) |
+
 ### `modules/device/device.controller.ts` (5)
 
 | route | verb | path | disposition | reason |
@@ -800,7 +806,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `IdentityController.checkSlugAvailability` | GET | `/identity/businesses/slug-check/:slug` | exempt-public | `OptionalAuthGuard` public business slug availability check; returns boolean availability only |
+| `IdentityController.checkSlugAvailability` | GET | `/identity/businesses/slug-check/:slug` | exempt-own | P315: `AuthGuard`-protected business slug availability check; returns boolean availability + `ownedByYou` only (no tenant business records) |
 | `IdentityController.getAuthAudit` | GET | `/identity/admin/auth-audit` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 | `IdentityController.getBusiness` | GET | `/identity/businesses/:businessId` | exempt-membership | core business profile shared by all business members; `sanitizeBusiness` strips credentials and `withholdBusinessFinanceSettings` withholds finance columns below `revenue:read` (D-205, D-221) |
 | `IdentityController.getBusinessContext` | GET | `/identity/businesses/:businessId/ai-context` | open | follow-up: `ai:read` (full AI business context aggregation currently membership-only) |

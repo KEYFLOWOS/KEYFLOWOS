@@ -58,7 +58,6 @@ import { GenerateProfileDto } from './dto/generate-profile.dto';
 import { BootstrapDto, UserIdentityDataDto } from './dto/bootstrap.dto';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { CurrentUser, AuthenticatedUser } from '../../core/decorators/current-user.decorator';
-import { OptionalAuthGuard } from '../../core/auth/optional-auth.guard';
 import { generateDocumentRecommendations } from './document-guidance.util';
 import { PROFILE_COMPLETENESS_FIELDS, COMPLETENESS_TIERS } from './profile-completeness.constants';
 
@@ -892,12 +891,12 @@ export class IdentityController {
   }
 
   /**
-   * Slug availability check — supports optional authentication.
-   * When authenticated, returns `ownedByYou: true` if the requesting user already owns the slug.
+   * Slug availability check — requires authentication (P315).
+   * Returns `ownedByYou: true` if the authenticated user already owns the slug.
    */
-  @UseGuards(OptionalAuthGuard)
+  @UseGuards(AuthGuard)
   @Get('businesses/slug-check/:slug')
-  async checkSlugAvailability(@Param('slug') slug: string, @CurrentUser() user?: AuthenticatedUser) {
+  async checkSlugAvailability(@Param('slug') slug: string, @CurrentUser() user: AuthenticatedUser) {
     return this.identity.checkSlugAvailability(slug, user?.id);
   }
 
