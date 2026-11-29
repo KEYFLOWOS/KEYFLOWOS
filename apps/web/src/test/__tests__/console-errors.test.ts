@@ -10,7 +10,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import * as publicApi from "../console-errors";
-import { allowConsoleError, consoleErrors, createConsoleErrorRecorder, CONSOLE_CHECK_PENDING, CONSOLE_CHECK_LAUNCH_EXCEPTIONS } from "../console-errors";
+import {
+  allowConsoleError, consoleErrors, createConsoleErrorRecorder, checkTestStart, checkTestEnd, checkFileEnd, isListed,
+  CONSOLE_CHECK_PENDING, CONSOLE_CHECK_LAUNCH_EXCEPTIONS,
+} from "../console-errors";
 
 const SRC = join(__dirname, "..", "..");
 const WEB = join(SRC, "..");
@@ -36,7 +39,17 @@ function sourceFiles(dir: string): string[] {
     return e.isFile() && /\.(?:[cm]?[jt]sx?)$/.test(e.name) ? [path] : [];
   });
 }
-const SPY = /spyOn\(\s*console\s*,\s*["'`]error["'`]\s*\)|console\s*\.\s*error\s*=(?!=)|console\s*\[\s*["'`]error["'`]\s*\]\s*=(?!=)|defineProperty\(\s*console\s*,\s*["'`]error["'`]/;
+// review B F3: the console may be reached through globalThis or window, and the whole console may be stubbed; an
+// alias (const c = console) is out of a text scan's reach, and is caught by the runtime check after every test
+const CONSOLE = String.raw`(?:(?:globalThis|window|global|self)\s*\.\s*)?console`;
+const SPY = new RegExp([
+  String.raw`spyOn\(\s*${CONSOLE}\s*,\s*["'\`]error["'\`]\s*\)`,
+  String.raw`${CONSOLE}\s*\.\s*error\s*=(?!=)`,
+  String.raw`${CONSOLE}\s*\[\s*["'\`]error["'\`]\s*\]\s*=(?!=)`,
+  String.raw`defineProperty\(\s*${CONSOLE}\s*,\s*["'\`]error["'\`]`,
+  String.raw`stubGlobal\(\s*["'\`]console["'\`]`,
+  String.raw`(?:globalThis|window|global|self)\s*\.\s*console\s*=(?!=)`,
+].join("|"));
 /**
  * Round 2: the files that may replace console.error, each with why. Everything else under apps/web (every test,
  * helper and setup file, any extension, in or outside src) may not.
@@ -103,7 +116,10 @@ describe("P297: the console.error check", () => {
     expect(consoleErrors(), "a new copy each time").not.toBe(got);
   });
   it("round 2: a test cannot clear or check the real recorder (the public module exports no reset, problems or install)", () => {
-    expect(Object.keys(publicApi).sort()).toEqual(["CONSOLE_CHECK_LAUNCH_EXCEPTIONS", "CONSOLE_CHECK_PENDING", "allowConsoleError", "consoleErrors", "createConsoleErrorRecorder"]);
+    expect(Object.keys(publicApi).sort()).toEqual([
+      "CONSOLE_CHECK_LAUNCH_EXCEPTIONS", "CONSOLE_CHECK_PENDING", "allowConsoleError", "checkFileEnd", "checkTestEnd",
+      "checkTestStart", "consoleErrors", "createConsoleErrorRecorder", "isListed",
+    ]);
     const importers = sourceFiles(WEB)
       .filter((f) => /console-errors-harness|keyflowos\.p297\.consoleErrors/.test(readFileSync(f, "utf8")))
       .map((f) => relative(WEB, f).split("\\").join("/"))
@@ -112,7 +128,7 @@ describe("P297: the console.error check", () => {
       ["src/test/__tests__/console-errors.test.ts", "src/test/console-errors-harness.ts", "src/test/console-errors.ts", "vitest.setup.ts"]);
   });
   it("round 2: an allowance that matches the empty string or an unrelated sentinel, or is stateful (g, y), is refused", () => {
-    for (const bad of [/.*/, /(?:)/, /x?/, /^|a/, /unrelated/, /zzz/, /e/, /expected/g, /expected/y]) {
+    for (const bad of [/.*/, /(?:)/, /x?/, /^|a/, /unrelated/, /zzz/, /e/, /x/, /[\s\S]*/, /[\s\S]+/, /./, /expected/g, /expected/y]) {
       const { rec } = standIn();
       rec.beginTest();
       expect(() => rec.allow(bad), String(bad)).toThrow(/too wide|stateful/);
@@ -135,6 +151,14 @@ describe("P297: the console.error check", () => {
       expect(rec.isInstalled()).toBe(true);
     }
   });
+  it("review B F3.9: tests that overlap (describe.concurrent, it.concurrent) are refused: the recorder holds one test at a time", () => {
+    const { rec } = standIn();
+    rec.beginTest();
+    expect(() => rec.beginTest()).toThrow(/overlap|concurrent/);
+    const source = sourceFiles(SRC).filter((f) => /\.(test|spec)\.[jt]sx?$/.test(f) && /\b(?:describe|it|test)\.concurrent\b|sequence\s*:\s*\{[^}]*concurrent\s*:\s*true/.test(readFileSync(f, "utf8")));
+    expect(source.map((f) => relative(SRC, f)), "a concurrent test shares the recorder").toEqual([]);
+    expect(readFileSync(join(WEB, "vitest.config.ts"), "utf8"), "the config runs tests concurrently").not.toMatch(/concurrent\s*:\s*true/);
+  });
   it("round 2: the real console.error is the recorder in this test (vitest.setup.ts checks it after every test)", () => {
     expect(String(console.error)).toMatch(/recorder/);
   });
@@ -151,7 +175,13 @@ describe("P297: the console.error check", () => {
     expect(offenders.filter((f) => f in MAY_REPLACE).sort(), "a named exemption no longer replaces console.error").toEqual(Object.keys(MAY_REPLACE).sort());
   });
   it("round 2: the scan's pattern sees each replacement form", () => {
-    for (const line of [`vi.spyOn(console, "error")`, "vi.spyOn( console , 'error' )", "console.error = () => {}", "console . error=x", `console["error"] = x`, `Object.defineProperty(console, "error", {})`]) {
+    for (const line of [
+      `vi.spyOn(console, "error")`, "vi.spyOn( console , 'error' )", "vi.spyOn(console, `error`)", "console.error = () => {}",
+      "console . error=x", `console["error"] = x`, `Object.defineProperty(console, "error", {})`,
+      // review B F3
+      `vi.spyOn(globalThis.console, "error")`, `vi.spyOn(window.console, 'error')`, "globalThis.console.error = x",
+      `vi.stubGlobal("console", { error() {} })`, "globalThis.console = fake",
+    ]) {
       expect(SPY.test(line), line).toBe(true);
     }
     expect(SPY.test("console.error === x")).toBe(false);
@@ -205,3 +235,98 @@ describe("P297: the files the check does not cover yet (CONSOLE_CHECK_PENDING)",
     expect(listed.filter((f) => !CONSOLE_CHECK_LAUNCH_EXCEPTIONS.includes(f))).toEqual([]);
   });
 });
+
+/**
+ * Review B F1: the enforcement itself. The three checks vitest.setup.ts runs are the exported checkTestStart,
+ * checkTestEnd and checkFileEnd (here on a recorder of their own; the setup passes the real one, through
+ * console-errors-harness.ts), so a check that stops throwing, drops a kind of line, or exempts every file fails here; and
+ * the setup's source is pinned to call them, in the right hooks.
+ */
+describe("P297 review B: the checks the setup runs", () => {
+  const LISTED = join(SRC, "app/app/__tests__/release0-journey.test.tsx");
+  const UNLISTED = join(SRC, "test/__tests__/console-errors.test.ts");
+  it("isListed: a PENDING entry is listed, any other file is not (nor a path outside src)", () => {
+    expect(isListed(LISTED, SRC)).toBe(true);
+    expect(isListed(UNLISTED, SRC)).toBe(false);
+    expect(isListed(join(WEB, "..", "elsewhere", "app/app/__tests__/release0-journey.test.tsx"), SRC)).toBe(false);
+    expect(isListed(undefined, SRC)).toBe(false);
+  });
+  it("checkTestEnd throws on an undeclared call, for an unlisted file", () => {
+    const { target, rec } = standIn();
+    rec.beginTest();
+    target.error("undeclared");
+    expect(() => checkTestEnd(rec, { listed: false, consoleNow: target })).toThrow(/console\.error not declared: undeclared/);
+  });
+  it("checkTestEnd throws on an allowance that matched nothing, for an unlisted file", () => {
+    const { target, rec } = standIn();
+    rec.beginTest();
+    rec.allow(/never said/);
+    expect(() => checkTestEnd(rec, { listed: false, consoleNow: target })).toThrow(/allowConsoleError\(\/never said\/\) matched nothing/);
+  });
+  it("checkTestEnd reports both kinds together, and passes a clean test", () => {
+    const { target, rec } = standIn();
+    rec.beginTest();
+    target.error("one");
+    rec.allow(/two/);
+    let message = "";
+    try { checkTestEnd(rec, { listed: false, consoleNow: target }); } catch (e) { message = String(e); }
+    expect(message).toMatch(/not declared: one/);
+    expect(message).toMatch(/\/two\/\) matched nothing/);
+    rec.beginTest();
+    expect(() => checkTestEnd(rec, { listed: false, consoleNow: target })).not.toThrow();
+  });
+  it("checkTestEnd passes a listed file whatever it said (and still clears the test)", () => {
+    const { target, rec } = standIn();
+    rec.beginTest();
+    target.error("undeclared");
+    rec.allow(/never said/);
+    expect(() => checkTestEnd(rec, { listed: true, consoleNow: target })).not.toThrow();
+    rec.beginTest();
+    expect(rec.said()).toEqual([]);
+  });
+  it("checkTestEnd throws when console.error was replaced, and puts the recorder back", () => {
+    const { target, rec } = standIn();
+    rec.beginTest();
+    target.error = () => {};
+    expect(() => checkTestEnd(rec, { listed: false, consoleNow: target })).toThrow(/console\.error was replaced/);
+    expect(rec.isInstalled()).toBe(true);
+  });
+  it("review B F3.4: checkTestEnd throws when the console object itself was replaced (vi.stubGlobal(\"console\", …))", () => {
+    const { target, rec } = standIn();
+    rec.beginTest();
+    expect(() => checkTestEnd(rec, { listed: false, consoleNow: { error: () => {} } })).toThrow(/console was replaced/);
+    void target;
+  });
+  it("checkTestStart throws on a call made outside a test, for an unlisted file, and not for a listed one", () => {
+    const a = standIn();
+    a.target.error("at import");
+    expect(() => checkTestStart(a.rec, { listed: false })).toThrow(/called outside a test[\s\S]*at import/);
+    const b = standIn();
+    b.target.error("at import");
+    expect(() => checkTestStart(b.rec, { listed: true })).not.toThrow();
+  });
+  it("checkFileEnd throws on a call after the last test's check, and when console was left replaced", () => {
+    const a = standIn();
+    a.rec.beginTest();
+    a.rec.endTest();
+    a.target.error("in afterAll");
+    expect(() => checkFileEnd(a.rec, { listed: false, consoleNow: a.target })).toThrow(/after the file's last test check[\s\S]*in afterAll/);
+    const b = standIn();
+    expect(() => checkFileEnd(b.rec, { listed: false, consoleNow: { error: () => {} } })).toThrow(/console was replaced/);
+    const c = standIn();
+    c.target.error("listed");
+    expect(() => checkFileEnd(c.rec, { listed: true, consoleNow: c.target })).not.toThrow();
+  });
+  it("the setup runs the three checks, in beforeEach, afterEach and afterAll, through the harness", () => {
+    const setup = readFileSync(join(WEB, "vitest.setup.ts"), "utf8");
+    expect(setup).toMatch(/^installConsoleErrorRecorder\(\);$/m);
+    expect(setup).toMatch(/^beforeEach\(\(\) => startTest\(testFile\(\)\)\);$/m);
+    expect(setup).toMatch(/^afterEach\(\(\) => endTestCheck\(testFile\(\)\)\);$/m);
+    expect(setup).toMatch(/^afterAll\(\(\) => endFileCheck\(testFile\(\)\)\);$/m);
+    const harness = readFileSync(join(SRC, "test", "console-errors-harness.ts"), "utf8");
+    expect(harness).toMatch(/export const startTest = \(testPath: string \| undefined\): void => checkTestStart\(recorder\(\), \{ listed: isListed\(testPath, SRC\) \}\);/);
+    expect(harness).toMatch(/export const endTestCheck = \(testPath: string \| undefined\): void => checkTestEnd\(recorder\(\), \{ listed: isListed\(testPath, SRC\), consoleNow: putConsoleBack\(\) \}\);/);
+    expect(harness).toMatch(/export const endFileCheck = \(testPath: string \| undefined\): void => checkFileEnd\(recorder\(\), \{ listed: isListed\(testPath, SRC\), consoleNow: putConsoleBack\(\) \}\);/);
+  });
+});
+
