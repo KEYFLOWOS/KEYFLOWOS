@@ -14,7 +14,9 @@
  *   LOP-03  control: a device with no push subscription: no push request; sign-out completes
  *   LOP-04  the push request fails: the browser's subscription is left alone (whose it is is not known); sign-out
  *           completes
- *   LOP-05  the push request never answers: sign-out still completes (it does not wait on push), within a few seconds
+ *   LOP-05  the push request never answers: sign-out still completes (it does not wait on push), within a few seconds *   LOP-06  review R1 (MINOR, cross-member): the device's subscription is read only after sign-out stopped waiting (3 s),
+ *           and the next member has signed in by then: the late release sends no unsubscribe (it would carry the next
+ *           member's token and remove their row) and does not unsubscribe the browser
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, waitFor, cleanup, act } from "@testing-library/react";
@@ -50,11 +52,12 @@ const ENDPOINT = "https://fcm.googleapis.com/fcm/send/device-lop";
 const UNSUBSCRIBE = `/api/businesses/${BIZ}/push/unsubscribe`;
 
 /** The device's push subscription (null for none), as the browser's service worker registration answers it. */
-function deviceWith(subscribed: boolean) {
+function deviceWith(subscribed: boolean, answerAfterMs = 0) {
   const sub = subscribed ? { endpoint: ENDPOINT, unsubscribe: vi.fn(async () => true), toJSON: () => ({ endpoint: ENDPOINT }) } : null;
+  const getSubscription = () => (answerAfterMs > 0 ? new Promise((r) => setTimeout(() => r(sub), answerAfterMs)) : Promise.resolve(sub));
   Object.defineProperty(window.navigator, "serviceWorker", {
     configurable: true,
-    value: { getRegistration: async () => ({ pushManager: { getSubscription: async () => sub } }) },
+    value: { getRegistration: async () => ({ pushManager: { getSubscription } }) },
   });
   Object.defineProperty(window, "PushManager", { configurable: true, value: function PushManager() {} });
   Object.defineProperty(window, "Notification", { configurable: true, value: function Notification() {} });
@@ -164,4 +167,24 @@ describe("FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT: sign-out unsubscribes the device's pus
     expect(window.localStorage.getItem("kf_token")).toBeNull();
     expect(Date.now() - started, "sign-out does not wait on push for long").toBeLessThan(6_000);
   }, 10_000);
+
+  it("LOP-06: the subscription is read only after sign-out stopped waiting and the next member signed in: no unsubscribe is sent and the browser keeps its subscription", async () => {
+    // getSubscription answers 4 s in, after the 3 s bound on sign-out's wait.
+    const sub = deviceWith(true, 4_000)!;
+    apiPost.mockImplementation(async (opts: { path?: string }) =>
+      opts.path === UNSUBSCRIBE ? { data: { count: 1 }, error: null } : { data: null, error: null });
+    const { result } = renderHook(() => useAppLayout());
+    act(() => {
+      void result.current.handleLogout();
+    });
+    await waitFor(() => expect(nav.router.push).toHaveBeenCalledWith("/auth/login"), { timeout: 4_000 });
+    expect(window.localStorage.getItem("kf_token")).toBeNull();
+    // The next member signs in on the device before the late subscription read answers.
+    window.localStorage.setItem("kf_token", "access-token-next-member");
+    await act(async () => { await new Promise((r) => setTimeout(r, 1_500)); });
+
+    // At 7ae0dbdd: the late release posts unsubscribe (with the next member's token) and unsubscribes the browser.
+    expect(posted(), "no unsubscribe after sign-out stopped waiting").toEqual(["/identity/logout"]);
+    expect(sub.unsubscribe, "the browser keeps its subscription").not.toHaveBeenCalled();
+  }, 12_000);
 });
