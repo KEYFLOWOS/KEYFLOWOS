@@ -1,4 +1,10 @@
-import "@testing-library/jest-dom/vitest";
+// P400: register jest-dom's matchers on apps/web's own vitest. "@testing-library/jest-dom/vitest" imports `expect`
+// from "vitest" as resolved from jest-dom's own folder, which is the root's vitest 2.1.9 (the server's, api's and db's),
+// not apps/web's vitest 4: its matchers then land on the wrong expect ("Invalid Chai property: toBeInTheDocument").
+import { expect } from "vitest";
+import * as jestDomMatchers from "@testing-library/jest-dom/matchers";
+expect.extend(jestDomMatchers);
+import type {} from "@testing-library/jest-dom/vitest";
 import { vi } from "vitest";
 
 /**
