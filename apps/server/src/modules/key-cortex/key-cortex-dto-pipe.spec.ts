@@ -83,7 +83,7 @@ describe('ChatQueryDto — the main chat endpoint', () => {
     const out = (await through(
       { ...valid, isAdmin: true },
       ChatQueryDto,
-    )) as Record<string, unknown>;
+    )) as unknown as Record<string, unknown>;
 
     expect(out.text).toBe(valid.text);
     expect(out.isAdmin).toBeUndefined();
