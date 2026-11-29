@@ -84,7 +84,7 @@ describe('the tools exist as more than a registry entry', () => {
     // assertAssignableInBusiness entirely, which is how trusted internal
     // callers opt out. A model that hallucinated an id from another tenant
     // would then be obeyed, so the tool must always pass it.
-    const assign = vi.fn(async () => ({ id: 'as_1' }));
+    const assign = vi.fn(async (_input: Record<string, unknown>) => ({ id: 'as_1' }));
     const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
       getTaskAssignment: () => ({ assign }),
     });
