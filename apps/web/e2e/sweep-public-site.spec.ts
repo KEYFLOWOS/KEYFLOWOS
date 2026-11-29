@@ -9,7 +9,7 @@ import { test, expect } from "@playwright/test";
  *                       pricing", D-303: there is no demo) land with P238 (the homepage is its file); this case turns
  *                       green on a head with P238's change
  *   SPS-02  RED-BEFORE  BUG-076: on /pricing in USD, the Flow plan's "Start Free Trial" opens sign-up with the plan and
- *                       currency, which sign-up says back and keeps for onboarding
+ *                       currency, which sign-up says back (and keeps nothing until an account is created: P371 R1)
  *
  * No API is needed: the public pages render without one, and every request off the web server is refused.
  *
@@ -44,7 +44,10 @@ test.describe("SWP-PUBLIC-SITE-MINOR: the public site's doors", () => {
     // Journey A's step A1 (journeys/a-start-business.spec.ts, live only) reads the page for these two words.
     await expect(page.getByText(/\bFlow\b/).first()).toBeVisible();
     await expect(page.getByText(/\bUSD\b/).first()).toBeVisible();
-    await expect.poll(() => page.evaluate(() => window.localStorage.getItem("kf_signup_choice"))).toBe(JSON.stringify({ plan: "FLOW", currency: "USD" }));
+    // P371 R1: kept only once a sign-up succeeds (with its email), never on opening the page; the unit specs drive a
+    // sign-up to completion (signup-plan-carry.test.tsx), which needs the API this spec does not have.
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.localStorage.getItem("kf_signup_choice"))).toBeNull();
   });
 });
 

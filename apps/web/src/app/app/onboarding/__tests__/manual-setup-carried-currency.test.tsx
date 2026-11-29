@@ -23,6 +23,9 @@
  * made it, and applied only when the signed-in member (GET /identity/me) has that email.
  *   MC-09  RED-BEFORE  another person's choice left on the device is not applied (the server's TTD shows; finishing
  *                      saves TTD) and is cleared
+ *   MC-11  pin         GET /identity/me answers before the business does: the server's TTD, landing after, does not
+ *                      overwrite the carried USD
+ *   MC-12  pin         the owner picks TTD before GET /identity/me answers: the late answer does not put USD back
  *   MC-10  pin         the same person's choice survives verify-then-sign-in, whatever the email's case or spacing
  *
  * The form renders for real on the real api client; fetch and the Next router are stubbed (as
@@ -278,6 +281,44 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the currency picked on /pricing is th
     const sent = stubRoutes(ownerRoutes(FRESH, { "GET /identity/me": { status: 200, body: { id: OWNER, email: "  Owner@Example.TEST ", role: "USER" } } }));
     await mount(sent);
     await shows("USD");
+  });
+
+  /** Holds every GET of `path` until the returned release is called (the order the answers land in is the case). */
+  function holdGet(path: string) {
+    const answer = globalThis.fetch;
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if ((init?.method ?? "GET").toUpperCase() === "GET" && new URL(url, "http://localhost").pathname === path) await held;
+      return answer(input, init);
+    }));
+    return release;
+  }
+
+  it("MC-11 pin: /identity/me answers first; the server's TTD, landing after, does not overwrite the carried USD", async () => {
+    carry({ plan: "FLOW", currency: "USD" });
+    const sent = stubRoutes(ownerRoutes(FRESH));
+    const release = holdGet(BUSINESS_PATH);
+    render(<Harness />);
+    await shows("USD");
+    release();
+    await waitFor(() => expect(sent.some((x) => x.method === "GET" && x.path === BUSINESS_PATH)).toBe(true));
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(select().value).toBe("USD");
+  });
+
+  it("MC-12 pin: the owner picks TTD before /identity/me answers; the late answer does not put USD back", async () => {
+    carry({ plan: "FLOW", currency: "USD" });
+    const sent = stubRoutes(ownerRoutes(FRESH));
+    const release = holdGet("/identity/me");
+    render(<Harness />);
+    await shows("TTD");
+    fill({ currency: "TTD" });
+    release();
+    await waitFor(() => expect(sent.some((x) => x.method === "GET" && x.path === "/identity/me")).toBe(true));
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(select().value).toBe("TTD");
   });
 });
 

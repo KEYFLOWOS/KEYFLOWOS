@@ -83,8 +83,9 @@ const PW_RULES = [
 /**
  * SWP-PUBLIC-SITE-MINOR (BUG-076): the plan and currency picked on /pricing, whose "Start Free Trial" links
  * /auth/signup?plan=<FLOW|KEYFLOW>&currency=<TTD|USD> (pricing/page.tsx). Kept under this key for onboarding's
- * currency (app/app/onboarding/components/manual-setup-step.tsx reads it). Only what the pricing page offers is read;
- * anything else is no choice.
+ * currency (app/app/onboarding/components/manual-setup-step.tsx reads it), with the email of the sign-up that made it
+ * and only once that sign-up succeeds (P371 R1: on a shared device, onboarding applies it only to that person). Only
+ * what the pricing page offers is read; anything else is no choice.
  */
 const SIGNUP_CHOICE_KEY = "kf_signup_choice";
 const PRICING_PLANS: Record<string, string> = { FLOW: "Flow", KEYFLOW: "KeyFlow" };
@@ -143,11 +144,10 @@ export default function AuthSignup() {
   }, [searchParams]);
 
   useEffect(() => {
-    // The pricing page's choice is kept for onboarding; sign-up opened without one drops a choice kept from an
-    // earlier visit, so it never carries into someone else's setup on a shared device.
+    // Sign-up opened without a choice drops one kept from an earlier visit. A choice is kept only once a sign-up
+    // succeeds (below), never on opening the page.
     if (typeof window === "undefined") return;
-    if (pricingChoice) window.localStorage.setItem(SIGNUP_CHOICE_KEY, JSON.stringify(pricingChoice));
-    else window.localStorage.removeItem(SIGNUP_CHOICE_KEY);
+    if (!pricingChoice) window.localStorage.removeItem(SIGNUP_CHOICE_KEY);
   }, [pricingChoice]);
 
   useEffect(() => {
@@ -203,6 +203,12 @@ export default function AuthSignup() {
         setError(result.error || "Sign up failed.");
         setLoading(false);
         return;
+      }
+
+      // P371 R1: the account exists now: keep the pricing page's choice for this person's onboarding, keyed to the
+      // email they signed up with (onboarding applies it only to a signed-in member with that email).
+      if (pricingChoice) {
+        window.localStorage.setItem(SIGNUP_CHOICE_KEY, JSON.stringify({ ...pricingChoice, email: email.trim().toLowerCase() }));
       }
 
       const data = result.data;
