@@ -209,7 +209,7 @@ describe('KEY-TOOL-ALLOWLIST (V1-63, D-318 Option 1): real-DB runtime refusal & 
         ),
       );
       const errText = res.err ? String(res.err.message ?? res.err) : JSON.stringify(res.value);
-      expect(res.err || res.value?.success === false, `${surface}: must refuse`).toBeTruthy();
+      expect(res.err || (res.value as { success?: boolean } | undefined)?.success === false, `${surface}: must refuse`).toBeTruthy();
       expect(errText.toLowerCase(), `${surface}: refusal text`).toContain('not available in this version');
     }
 
@@ -284,7 +284,7 @@ describe('KEY-TOOL-ALLOWLIST (V1-63, D-318 Option 1): real-DB runtime refusal & 
         ),
       );
       const errText = byName.err ? String(byName.err.message ?? byName.err) : JSON.stringify(byName.value);
-      expect(byName.err || byName.value?.success === false, `${tool} executeToolByName must refuse`).toBeTruthy();
+      expect(byName.err || (byName.value as { success?: boolean } | undefined)?.success === false, `${tool} executeToolByName must refuse`).toBeTruthy();
       expect(errText.toLowerCase(), `${tool} refusal text`).toContain('not available in this version');
 
       const toolRes = await orchestrator.executeTool(

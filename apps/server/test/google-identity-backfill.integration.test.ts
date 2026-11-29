@@ -242,7 +242,10 @@ async function script(): Promise<{
   main: (argv: string[], deps?: Record<string, unknown>) => Promise<number>;
   backfillGoogleIdentities: (opts: Record<string, unknown>) => Promise<Record<string, unknown>>;
 }> {
-  return import('../scripts/backfill-google-identities');
+  return (await import('../scripts/backfill-google-identities')) as unknown as {
+    main: (argv: string[], deps?: Record<string, unknown>) => Promise<number>;
+    backfillGoogleIdentities: (opts: Record<string, unknown>) => Promise<Record<string, unknown>>;
+  };
 }
 
 /** Run the script's CLI entry with its default GoTrue client and database; returns the exit code and everything it printed. */
@@ -479,7 +482,7 @@ describe('W9-IDENTITY-BACKFILL-SCRIPT (D-97 residual SEC-W8RSC-3) — operator b
     const doc = readFileSync(path.resolve(__dirname, '../../../docs/development/risc-setup.md'), 'utf8');
     const sql = doc.split('### RISC events that arrived before the backfill')[1]?.match(/```sql\n([\s\S]*?)```/)?.[1];
     expect(sql).toBeTruthy();
-    const listed = ((await db.$queryRawUnsafe(sql as string)) as { user_id: string }[]).filter((r) => Object.values(ID).includes(r.user_id));
+    const listed = ((await db.$queryRawUnsafe(sql as string)) as { user_id: string }[]).filter((r) => (Object.values(ID) as string[]).includes(r.user_id));
     expect(listed).toHaveLength(3);
     expect(new Set(listed.map((r) => r.user_id))).toEqual(new Set([ID.pre, ID.pre2]));
   });

@@ -358,7 +358,7 @@ describe('V1-91 (FU-CASH-LABEL-SANITISER): shared code-only currency sanitiser a
               ? cashflowForecast
               : undefined,
       },
-    }) as FlowOrchestratorService;
+    }) as InstanceType<typeof FlowOrchestratorService>;
     aiAdvisor = new AiAdvisorService(prismaStub, {} as any, {} as any, {} as any, cashPosition);
   }, 60_000);
 
@@ -383,7 +383,11 @@ describe('V1-91 (FU-CASH-LABEL-SANITISER): shared code-only currency sanitiser a
     expect(dto.otherCurrencyCash).toEqual(EXPECTED_OTHER_A);
     expect(JSON.stringify(dto)).not.toMatch(RAW_LEAK_A);
 
-    const toolData: any = await flowOrchestrator.executeToolAction(ID.bizA, 'finance_safe_to_spend', {});
+    const toolData = (await (
+      flowOrchestrator as unknown as {
+        executeToolAction: (biz: string, name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>;
+      }
+    ).executeToolAction(ID.bizA, 'finance_safe_to_spend', {})) as any;
     expect(toolData.cashBalance).toBe(1000);
     expect(toolData.otherCurrencyCash).toEqual(EXPECTED_OTHER_A);
     expect(JSON.stringify(toolData)).not.toMatch(RAW_LEAK_A);
@@ -438,7 +442,11 @@ describe('V1-91 (FU-CASH-LABEL-SANITISER): shared code-only currency sanitiser a
     expect(forecast.otherCurrencyCash).toEqual(EXPECTED_OTHER_A);
     expect(JSON.stringify(forecast)).not.toMatch(RAW_LEAK_A);
 
-    const toolData: any = await flowOrchestrator.executeToolAction(ID.bizA, 'finance_cashflow_forecast', { horizonDays: 90 });
+    const toolData = (await (
+      flowOrchestrator as unknown as {
+        executeToolAction: (biz: string, name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>;
+      }
+    ).executeToolAction(ID.bizA, 'finance_cashflow_forecast', { horizonDays: 90 })) as any;
     expect(toolData.openingCash).toBe(1000);
     expect(toolData.otherCurrencyCash).toEqual(EXPECTED_OTHER_A);
     expect(JSON.stringify(toolData)).not.toMatch(RAW_LEAK_A);
