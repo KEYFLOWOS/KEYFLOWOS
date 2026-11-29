@@ -1418,7 +1418,8 @@ function TokenPaymentPageInner() {
                       ) : (
                         <>
                           <Check className="w-4 h-4 mr-2" />
-                          Confirm {selectedMethod === "bank_transfer" ? "Bank Transfer" : "Cash Payment"}
+                          {/* P301 (D-333): the customer's own words for a transfer they have made */}
+                          {selectedMethod === "bank_transfer" ? "I've paid by bank transfer" : "Confirm Cash Payment"}
                         </>
                       )}
                     </Button>
