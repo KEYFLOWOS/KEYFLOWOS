@@ -230,8 +230,12 @@ export function getStoredTokenExpiry(): number | null {
   return Number.isNaN(ms) ? null : ms;
 }
 
-let isRefreshing = false;
-let refreshPromise: Promise<boolean> | null = null;
+/**
+ * The refresh in flight, with the refresh token it sent. FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): a caller shares it only
+ * while that token is still the stored one, so a session that started after it (a sign-out, then a sign-in) asks for
+ * its own refresh instead of waiting on the previous session's.
+ */
+let inFlightRefresh: { token: string; promise: Promise<boolean> } | null = null;
 
 /**
  * Attempt to refresh the Supabase access token using the stored refresh token.
@@ -243,12 +247,15 @@ export async function refreshAccessToken(): Promise<boolean> {
   const refreshToken = getStoredRefreshToken();
   if (!refreshToken) return false;
 
-  if (isRefreshing && refreshPromise) {
-    return refreshPromise;
+  if (inFlightRefresh && inFlightRefresh.token === refreshToken) {
+    return inFlightRefresh.promise;
   }
 
-  isRefreshing = true;
-  refreshPromise = (async () => {
+  // Registered before the request starts: a request that fails at once (fetch throwing synchronously) runs the finally
+  // below before this function returns, and must find its own entry there to clear.
+  const entry: { token: string; promise: Promise<boolean> } = { token: refreshToken, promise: Promise.resolve(false) };
+  inFlightRefresh = entry;
+  entry.promise = (async () => {
     try {
       // Goes through our server rather than straight to Supabase. Refresh was
       // the last auth flow that never crossed the backend, so a failed refresh
@@ -263,6 +270,13 @@ export async function refreshAccessToken(): Promise<boolean> {
       if (!res.ok || !data?.accessToken) {
         return false;
       }
+      // FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): the answer belongs to the session that sent this refresh token. If it is
+      // no longer the stored one, that session ended while the request was in flight (a sign-out cleared it, or another
+      // account's sign-in replaced it), and writing the answer would sign the device back in as the person who left,
+      // or over the account now signed in. Nothing is written.
+      if (getStoredRefreshToken() !== refreshToken) {
+        return false;
+      }
       setStoredToken(data.accessToken);
       // Supabase ROTATES the refresh token on use, and the server passes the
       // new one straight through. Keeping the old value here would leave the
@@ -275,12 +289,11 @@ export async function refreshAccessToken(): Promise<boolean> {
     } catch {
       return false;
     } finally {
-      isRefreshing = false;
-      refreshPromise = null;
+      if (inFlightRefresh === entry) inFlightRefresh = null;
     }
   })();
 
-  return refreshPromise;
+  return entry.promise;
 }
 
 /**
