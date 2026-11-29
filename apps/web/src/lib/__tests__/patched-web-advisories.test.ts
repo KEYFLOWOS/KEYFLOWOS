@@ -17,6 +17,10 @@
  *   - sharp, nanoid 3 via next's postcss: P302 (next 16.4.6 declares sharp ^0.35.5; postcss ^8.5.34). nanoid 3 is
  *     pinned here as well, since postcss's ^3.3.11 alone allows 3.3.11.
  *   - dev and test tools (vitest, tinypool, vite, flatted, js-yaml, form-data): P378b.
+ *   - sanitize-html, @sentry/nextjs, jspdf, next and postcss: P302 (merged in M55a; its patched-runtime-deps.test.ts).
+ *   - R1, after main's M55a: the @opentelemetry/* moderates via the root's @sentry/node (P404); the express and
+ *     socket.io chain via the root's @sentry/nestjs (the server's, P303); glob 13 via @sentry/bundler-plugin-core and
+ *     minimatch 10 via @fastify/otel, fixed only in a major outside their parents' ranges (board rows).
  *   - R1 (review A): brace-expansion 5 is not only a dev tool's: the web's server runtime reaches it through the root's
  *     @sentry/nextjs > @sentry/node > @fastify/otel > minimatch 10; and fast-uri 3 at build time through
  *     @sentry/nextjs > @sentry/webpack-plugin > webpack > schema-utils > ajv 8. Both are fixed in their parents' ranges.
@@ -47,6 +51,9 @@ const LINES: Line[] = [
   { pkg: "undici", major: 6, fixed: "6.29.1", advisories: ["GHSA-rfgv-xxqx-mfg5", "GHSA-xjj6-f33q-929c", "GHSA-2m5v-pch6-74hx", "GHSA-qrxm-fqhp-jwvm", "GHSA-vxpw-j846-p89q (all high)", "7 moderate, 3 low"], override: "undici" },
   { pkg: "tmp", major: 0, fixed: "0.2.6", advisories: ["GHSA-ph9p-34f9-6g65 (high)"], override: "tmp@<0.2.6" },
   { pkg: "brace-expansion", major: 1, fixed: "1.1.21", advisories: ["GHSA-3jxr-9vmj-r5cp", "GHSA-mh99-v99m-4gvg", "GHSA-rgw5-rvv9-x895", "GHSA-qhr7-859c-m2p7", "GHSA-6j4f-fj2g-mc7p (all high)", "GHSA-q2hr-2g5m-vwhr"], override: "brace-expansion@<1.1.21" },
+  { pkg: "fflate", major: 0, fixed: "0.8.3", advisories: ["GHSA-px8p-9vwx-vf98 (moderate)"], override: "fflate@<0.8.3" },
+  { pkg: "baseline-browser-mapping", major: 2, fixed: "2.11.0", advisories: ["GHSA-w5vr-8v7q-w6rv (moderate)"], override: "baseline-browser-mapping" },
+  { pkg: "@babel/core", major: 7, fixed: "7.29.6", advisories: ["GHSA-4x5r-pxfx-6jf8 (low)"], override: "@babel/core@>=7.0.0 <7.29.6" },
   { pkg: "brace-expansion", major: 5, fixed: "5.0.12", advisories: ["GHSA-3jxr-9vmj-r5cp", "GHSA-mh99-v99m-4gvg", "GHSA-rgw5-rvv9-x895", "GHSA-6j4f-fj2g-mc7p", "GHSA-qhr7-859c-m2p7 (all high)", "GHSA-jxxr-4gwj-5jf2", "GHSA-q2hr-2g5m-vwhr"], override: "brace-expansion@>=5.0.0 <5.0.12" },
   { pkg: "fast-uri", major: 3, fixed: "3.1.9", advisories: ["GHSA-q3j6-qgpj-74h6", "GHSA-v39h-62p7-jpjc", "GHSA-4c8g-83qw-93j6", "GHSA-v2hh-gcrm-f6hx", "GHSA-7p8r-x3mc-p8w7", "GHSA-f65p-4m7j-42xc", "GHSA-jqff-g426-hqxp", "GHSA-qw65-cvwx-89v3 (all high)", "GHSA-hrr3-gc8f-f4qj", "GHSA-w74x-v6f9-j3xg", "2 low"], override: "fast-uri@<3.1.9" },
   { pkg: "brace-expansion", major: 2, fixed: "2.1.7", advisories: ["the same five highs", "GHSA-q2hr-2g5m-vwhr"], override: "brace-expansion@>=2.0.0 <2.1.7" },
@@ -100,6 +107,9 @@ const resolvedVia = (chain: string[]): string =>
 /** The web's own path to each package (what the web runtime loads). */
 /** [package, the chain apps/web resolves it through, the major line (when the package has more than one)]. */
 const WEB_PATHS: Array<[string, string[], number?]> = [
+  ["fflate", ["jspdf", "fflate"]],
+  ["baseline-browser-mapping", ["next", "baseline-browser-mapping"]],
+  ["@babel/core", ["next", "styled-jsx", "@babel/core"]],
   ["brace-expansion", ["@sentry/nextjs", "@sentry/node", "@fastify/otel", "minimatch", "brace-expansion"], 5],
   ["fast-uri", ["@sentry/nextjs", "@sentry/webpack-plugin", "webpack", "schema-utils", "ajv", "fast-uri"], 3],
   ["prosemirror-view", ["@tiptap/pm", "prosemirror-view"]],
