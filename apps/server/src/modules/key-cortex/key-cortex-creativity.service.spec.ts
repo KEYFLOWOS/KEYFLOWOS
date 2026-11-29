@@ -77,8 +77,9 @@ describe('KeyCortexCreativityService', () => {
     it('passes the requested business through to context resolution', async () => {
       const { service: svc, contextService } = makeService();
       await svc.brainstorm('idea', 'biz_scoped', {});
+      expect(contextService.getFullContext).toHaveBeenCalledWith('biz_scoped');
       const called = contextService.getFullContext.mock.calls.flat();
-      if (called.length) expect(called).toContain('biz_scoped');
+      expect(called).toContain('biz_scoped');
     });
   });
 

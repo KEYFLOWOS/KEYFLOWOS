@@ -305,7 +305,7 @@ describe('Flow chat tool call sequencing (RR-TOOL-WRITES-SEQUENTIAL / P127)', ()
       const h = createBarrierHarness(['w1', 'w2']);
       const t = makeOrchestrator(TWO_WRITES, h.wrap());
 
-      let startedWhileW1Pending: string[] = [];
+      let startedWhileW1Pending: string[];
       let response: Awaited<ReturnType<FlowOrchestratorService['chat']>>;
       try {
         const turnPromise = t.orchestrator.chat(BIZ, 'create Ada and add a note', [], undefined, undefined, undefined, undefined, undefined, USER);
@@ -335,7 +335,7 @@ describe('Flow chat tool call sequencing (RR-TOOL-WRITES-SEQUENTIAL / P127)', ()
       const h = createBarrierHarness(['w1', 'w2']);
       const t = makeOrchestrator(TWO_WRITES, h.wrap());
 
-      let startedWhileW1Pending: string[] = [];
+      let startedWhileW1Pending: string[];
       let chunks: Array<Record<string, any>>;
       try {
         const turnPromise = runStream(t.orchestrator);
@@ -441,9 +441,9 @@ describe('Flow chat tool call sequencing (RR-TOOL-WRITES-SEQUENTIAL / P127)', ()
       const h = createBarrierHarness(['r1', 'r2', 'w1', 'w2', 'r3', 'r4']);
       const t = makeOrchestrator(MIXED_TURN, h.wrap());
 
-      let eventsAfterReadBatch1Start: string[] = [];
-      let eventsWhileW1Pending: string[] = [];
-      let eventsWhileW2Pending: string[] = [];
+      let eventsAfterReadBatch1Start: string[];
+      let eventsWhileW1Pending: string[];
+      let eventsWhileW2Pending: string[];
       let results: FlowToolResult[];
 
       try {
@@ -537,7 +537,7 @@ describe('Flow chat tool call sequencing (RR-TOOL-WRITES-SEQUENTIAL / P127)', ()
       const h = createBarrierHarness(['r1', 'unk', 'r2']);
       const t = makeOrchestrator(calls, h.wrap());
 
-      let eventsWhileUnkPending: string[] = [];
+      let eventsWhileUnkPending: string[];
       let response: Awaited<ReturnType<FlowOrchestratorService['chat']>>;
       try {
         const turnPromise = t.orchestrator.chat(BIZ, 'run unknown between reads', [], undefined, undefined, undefined, undefined, undefined, USER);
