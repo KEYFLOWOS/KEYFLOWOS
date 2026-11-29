@@ -20,6 +20,71 @@ function assertRequired(name, value) {
   return value.trim();
 }
 
+function validateRepository(repository) {
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
+    throw new Error(`open-main-red-issue: invalid repository slug "${repository}"`);
+  }
+  const [owner, repo] = repository.split('/');
+  if (owner === '.' || owner === '..' || repo === '.' || repo === '..') {
+    throw new Error(`open-main-red-issue: repository path traversal segment rejected "${repository}"`);
+  }
+  return repository;
+}
+
+function validateRunId(runId) {
+  if (!/^\d+$/.test(runId)) {
+    throw new Error(`open-main-red-issue: invalid numeric runId "${runId}"`);
+  }
+  return runId;
+}
+
+function validateConclusion(conclusion) {
+  if (!/^[a-z_]+$/.test(conclusion)) {
+    throw new Error(`open-main-red-issue: invalid conclusion "${conclusion}"`);
+  }
+  return conclusion;
+}
+
+function validateRunUrl(runUrl, repository, runId) {
+  if (/[\s()<>[\]\u0000-\u001f\u007f]/.test(runUrl)) {
+    throw new Error(`open-main-red-issue: unsafe characters in runUrl "${runUrl}"`);
+  }
+  let parsed;
+  try {
+    parsed = new URL(runUrl);
+  } catch {
+    throw new Error(`open-main-red-issue: malformed runUrl "${runUrl}"`);
+  }
+  const expectedPrefix = `/${repository}/actions/runs/${runId}`;
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'github.com') {
+    throw new Error(`open-main-red-issue: runUrl must be https://github.com/... (got "${runUrl}")`);
+  }
+  if (parsed.pathname !== expectedPrefix && !parsed.pathname.startsWith(`${expectedPrefix}/`)) {
+    throw new Error(`open-main-red-issue: runUrl path mismatch (expected prefix "${expectedPrefix}", got "${parsed.pathname}")`);
+  }
+  return parsed.toString();
+}
+
+function sanitizeMarkdownText(raw) {
+  const cleaned = String(raw ?? '')
+    .replace(/[\r\n\t\u0000-\u001f\u007f]+/g, ' ')
+    .trim();
+  return cleaned.replace(/[\\*_`[\]<>]/g, '\\$&');
+}
+
+function sanitizeSafeHttpsUrl(raw) {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed || /[\s()<>[\]\u0000-\u001f\u007f]/.test(trimmed)) return '';
+  try {
+    const u = new URL(trimmed);
+    if (u.protocol !== 'https:') return '';
+    return u.toString();
+  } catch {
+    return '';
+  }
+}
+
 function apiHeaders(token) {
   return {
     Accept: 'application/vnd.github+json',
@@ -30,7 +95,7 @@ function apiHeaders(token) {
   };
 }
 
-async function ghJson(fetchImpl, url, token, init = {}) {
+async function ghRequest(fetchImpl, url, token, init = {}) {
   const res = await fetchImpl(url, {
     ...init,
     headers: { ...apiHeaders(token), ...(init.headers ?? {}) },
@@ -39,12 +104,20 @@ async function ghJson(fetchImpl, url, token, init = {}) {
     const bodyText = typeof res.text === 'function' ? await res.text().catch(() => '') : '';
     throw new Error(`GitHub API ${init.method ?? 'GET'} ${url} failed with HTTP ${res.status}: ${bodyText.slice(0, 300)}`);
   }
-  return res.json();
+  const data = await res.json();
+  const linkHeader = typeof res.headers?.get === 'function' ? res.headers.get('link') : null;
+  return { data, linkHeader };
+}
+
+function parseNextLink(linkHeader) {
+  if (typeof linkHeader !== 'string' || !linkHeader) return null;
+  const match = linkHeader.match(/<([^>]+)>;\s*rel="next"/);
+  return match ? match[1] : null;
 }
 
 async function fetchFailedJobs(fetchImpl, repository, runId, token) {
   try {
-    const data = await ghJson(
+    const { data } = await ghRequest(
       fetchImpl,
       `${API_BASE}/repos/${repository}/actions/runs/${encodeURIComponent(runId)}/jobs?per_page=100`,
       token,
@@ -56,11 +129,30 @@ async function fetchFailedJobs(fetchImpl, repository, runId, token) {
   }
 }
 
+async function findOpenMainRedIssue(fetchImpl, repository, token) {
+  let nextUrl = `${API_BASE}/repos/${repository}/issues?state=open&labels=${encodeURIComponent(LABEL_NAME)}&per_page=100`;
+  for (let page = 0; page < 10 && nextUrl; page += 1) {
+    const { data, linkHeader } = await ghRequest(fetchImpl, nextUrl, token);
+    const items = Array.isArray(data) ? data : [];
+    const existing = items.find((i) => i && typeof i.number === 'number' && !i.pull_request);
+    if (existing) return existing;
+    nextUrl = parseNextLink(linkHeader);
+  }
+  return null;
+}
+
 function formatBody({ headSha, runId, runUrl, conclusion, failedJobs }) {
   const shortSha = headSha.slice(0, 9);
   const jobLines =
     failedJobs.length > 0
-      ? failedJobs.map((j) => `- **${j.name}** (\`${j.conclusion}\`)${j.html_url ? ` — ${j.html_url}` : ''}`).join('\n')
+      ? failedJobs
+          .map((j) => {
+            const safeName = sanitizeMarkdownText(j.name);
+            const safeConc = sanitizeMarkdownText(j.conclusion);
+            const safeUrl = sanitizeSafeHttpsUrl(j.html_url);
+            return `- **${safeName}** (\`${safeConc}\`)${safeUrl ? ` — ${safeUrl}` : ''}`;
+          })
+          .join('\n')
       : '- _(Failed job list unavailable; inspect the workflow run link below.)_';
 
   return [
@@ -88,31 +180,22 @@ export async function handleMainRedRun(ctx, fetchImpl = globalThis.fetch) {
   }
 
   const token = assertRequired('token', ctx?.token);
-  const repository = assertRequired('repository', ctx?.repository);
+  const repository = validateRepository(assertRequired('repository', ctx?.repository));
   const headSha = assertRequired('headSha', ctx?.headSha);
-  const runId = assertRequired('runId', String(ctx?.runId ?? ''));
-  const runUrl = assertRequired('runUrl', ctx?.runUrl);
-  assertRequired('conclusion', conclusion);
+  const runId = validateRunId(assertRequired('runId', String(ctx?.runId ?? '')));
+  const safeConclusion = validateConclusion(assertRequired('conclusion', conclusion));
+  const runUrl = validateRunUrl(assertRequired('runUrl', ctx?.runUrl), repository, runId);
 
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
-    throw new Error(`open-main-red-issue: invalid repository slug "${repository}"`);
-  }
   if (!/^[0-9a-f]{7,40}$/i.test(headSha)) {
     throw new Error(`open-main-red-issue: invalid headSha "${headSha}"`);
   }
 
   const failedJobs = await fetchFailedJobs(fetchImpl, repository, runId, token);
-  const body = formatBody({ headSha, runId, runUrl, conclusion, failedJobs });
+  const body = formatBody({ headSha, runId, runUrl, conclusion: safeConclusion, failedJobs });
 
-  const openIssues = await ghJson(
-    fetchImpl,
-    `${API_BASE}/repos/${repository}/issues?state=open&labels=${encodeURIComponent(LABEL_NAME)}&per_page=10`,
-    token,
-  );
-  const existing = Array.isArray(openIssues) ? openIssues.find((i) => i && typeof i.number === 'number' && !i.pull_request) : null;
-
+  const existing = await findOpenMainRedIssue(fetchImpl, repository, token);
   if (existing) {
-    await ghJson(
+    await ghRequest(
       fetchImpl,
       `${API_BASE}/repos/${repository}/issues/${existing.number}/comments`,
       token,
@@ -122,14 +205,14 @@ export async function handleMainRedRun(ctx, fetchImpl = globalThis.fetch) {
   }
 
   const shortSha = headSha.slice(0, 9);
-  const created = await ghJson(
+  const { data: created } = await ghRequest(
     fetchImpl,
     `${API_BASE}/repos/${repository}/issues`,
     token,
     {
       method: 'POST',
       body: JSON.stringify({
-        title: `[main-red] Blocking: main push CI failed (${conclusion}) @ ${shortSha}`,
+        title: `[main-red] Blocking: main push CI failed (${safeConclusion}) @ ${shortSha}`,
         body,
         labels: [LABEL_NAME],
       }),

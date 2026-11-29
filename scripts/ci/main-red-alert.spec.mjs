@@ -220,4 +220,102 @@ describe('P289 (FG-MAIN-FLAKES): red main push opens blocking issue & Node 22 ke
     );
     assert.match(cfnSrc, /P260 \(FU-CFN-X01-ORDER-FLAKE\)/, 'CFN-X01 distinct createdAt fix from P260 must remain intact');
   });
+
+  it('[P289-05] R1 hardening: rejects unsafe runUrl/runId/conclusion/repo, escapes job Markdown, guards main concurrency, and binds concurrent supertest servers', async () => {
+    const mod = await import(`file://${path.join(ROOT, SCRIPT_REL)}`);
+    const baseCtx = {
+      token: 'tok',
+      repository: 'KEYFLOWOS/KEYFLOWOS',
+      eventName: 'push',
+      headBranch: 'main',
+      headSha: 'df9b2b47dc5b2ec43f96b7abb89eee53c0e501cf',
+      runId: '46190390194',
+      runUrl: 'https://github.com/KEYFLOWOS/KEYFLOWOS/actions/runs/46190390194',
+      conclusion: 'failure',
+    };
+    const noopFetch = async () => {
+      throw new Error('fetch must not be invoked for invalid inputs');
+    };
+
+    // 1. Unsafe runUrl, non-numeric runId, invalid conclusion, and path-traversal repository all fail closed
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, runUrl: 'javascript:alert(1)' }, noopFetch),
+      /runUrl/,
+    );
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, runUrl: 'https://evil.test/KEYFLOWOS/KEYFLOWOS/actions/runs/46190390194' }, noopFetch),
+      /runUrl/,
+    );
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, runUrl: 'https://github.com/KEYFLOWOS/KEYFLOWOS/actions/runs/46190390194) [x](https://evil.test' }, noopFetch),
+      /runUrl/,
+    );
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, runId: '46190390194/evil' }, noopFetch),
+      /runId/,
+    );
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, conclusion: 'failure`)\n## injected' }, noopFetch),
+      /conclusion/,
+    );
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, repository: '../evil' }, noopFetch),
+      /traversal|invalid repository/,
+    );
+    await assert.rejects(
+      () => mod.handleMainRedRun({ ...baseCtx, repository: 'owner/..' }, noopFetch),
+      /traversal|invalid repository/,
+    );
+
+    // 2. Markdown metacharacters & newlines in job name and non-https job html_url are sanitized
+    let postedBody = '';
+    const sanitizeFetch = async (url, init = {}) => {
+      if (String(url).includes('/jobs')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            jobs: [
+              {
+                name: 'Evil *job*\n[click](https://evil.test)',
+                conclusion: 'failure',
+                html_url: 'javascript:alert(1)',
+              },
+            ],
+          }),
+        };
+      }
+      if (String(url).includes('/issues?') && (init.method ?? 'GET') === 'GET') {
+        return { ok: true, status: 200, json: async () => [] };
+      }
+      if (String(url).endsWith('/issues') && init.method === 'POST') {
+        postedBody = JSON.parse(init.body).body;
+        return { ok: true, status: 201, json: async () => ({ number: 1001, html_url: 'https://github.com/KEYFLOWOS/KEYFLOWOS/issues/1001' }) };
+      }
+      throw new Error(`unexpected fetch: ${url}`);
+    };
+    await mod.handleMainRedRun(baseCtx, sanitizeFetch);
+    assert.doesNotMatch(postedBody, /javascript:/);
+    assert.doesNotMatch(postedBody, /(?<!\\)\[click\]\(https:\/\/evil\.test\)/);
+    assert.match(postedBody, /\\\[click\\\]\(https:\/\/evil\.test\)/);
+
+    // 3. Workflow concurrency + persist-credentials: false + ci-cd.yml main cancel-in-progress guard
+    const alertWf = fs.readFileSync(path.join(ROOT, WORKFLOW_REL), 'utf8');
+    assert.match(alertWf, /concurrency:\s*\n\s+group:\s*main-red-alert\s*\n\s+cancel-in-progress:\s*false/);
+    assert.match(alertWf, /persist-credentials:\s*false/);
+
+    const ciWf = fs.readFileSync(path.join(ROOT, '.github/workflows/ci-cd.yml'), 'utf8');
+    assert.match(ciWf, /cancel-in-progress:\s*\$\{\{\s*github\.ref\s*!=\s*'refs\/heads\/main'\s*\}\}/);
+
+    // 4. Concurrent integration suites bind once on 127.0.0.1:0 AND no-keepalive.setup.ts patches supertest.Test.prototype.serverAddress
+    const setupSrc = fs.readFileSync(path.join(ROOT, SETUP_REL), 'utf8');
+    assert.match(setupSrc, /TestCtor\.prototype\.serverAddress\s*=/);
+    for (const rel of [
+      'apps/server/test/booking-concurrency.integration.test.ts',
+      'apps/server/test/invoice-status-events.integration.test.ts',
+    ]) {
+      const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      assert.match(src, /await app\.listen\(0,\s*'127\.0\.0\.1'\)/, `${rel} must bind HTTP server once on loopback`);
+    }
+  });
 });

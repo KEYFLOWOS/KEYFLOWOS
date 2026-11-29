@@ -7,10 +7,12 @@ on:
     branches: [main, master, develop, integration/2026-07-consolidation]
   merge_group: {}
 
-# Cancel in-progress runs for the same branch/PR to save CI minutes.
+# Cancel in-progress runs for feature/PR branches to save CI minutes,
+# but never cancel main push runs (P289: rapid wave merges must not lose CI or
+# trigger false-positive main-red blocking issues).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Must match the exact versions in the root package.json `engines` field.
 # Major-only ranges ('22'/'9') resolve to the latest patch. pnpm rejects an
