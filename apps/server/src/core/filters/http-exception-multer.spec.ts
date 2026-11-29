@@ -132,7 +132,7 @@ describe('GlobalHttpExceptionFilter MulterError handling (multer@2.5.0 compatibi
 
     for (const code of expected400Codes) {
       const { host, statusCalls, jsonPayloads } = makeMockHost();
-      const err = new MulterError(code, 'attacker<script>field'.repeat(10));
+      const err = new MulterError(code as MulterError['code'], 'attacker<script>field'.repeat(10));
       filter.catch(err, host);
 
       expect(statusCalls, `expected 400 for ${code}`).toEqual([400]);
@@ -167,7 +167,7 @@ describe('GlobalHttpExceptionFilter MulterError handling (multer@2.5.0 compatibi
     const { host, statusCalls, jsonPayloads, res } = makeMockHost();
     res.headersSent = true;
 
-    filter.catch(new MulterError('STREAM_DESTROYED'), host);
+    filter.catch(new MulterError('STREAM_DESTROYED' as MulterError['code']), host);
 
     expect(statusCalls).toEqual([]);
     expect(jsonPayloads).toEqual([]);
