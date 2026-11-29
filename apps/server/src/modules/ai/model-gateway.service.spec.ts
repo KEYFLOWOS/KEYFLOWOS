@@ -1048,9 +1048,14 @@ describe('ModelGatewayService', () => {
     it('streamComplete() records a BYOK stream failure on that key\'s circuit, not the platform one', async () => {
       const svc = createService(PLATFORM_OPENAI_ONLY);
       withTenants(svc, { 'tenant-E': 'tenant-E-revoked-key' });
-      (svc as any).streamOpenAi = vi.fn(async function* () {
-        throw new Error('OpenAI API error (401): Incorrect API key provided');
-      });
+      (svc as any).streamOpenAi = vi.fn(() => ({
+        [Symbol.asyncIterator]() {
+          return this;
+        },
+        next: () => Promise.reject(new Error('OpenAI API error (401): Incorrect API key provided')),
+        return: async () => ({ value: undefined as never, done: true as const }),
+        throw: (err: unknown) => Promise.reject(err),
+      }));
 
       for (let i = 0; i < 3; i++) {
         const chunks: any[] = [];

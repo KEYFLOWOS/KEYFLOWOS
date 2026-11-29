@@ -18,8 +18,7 @@ import { REDIS_CLIENT } from '../../core/redis/redis.constants';
 class CalendarPrismaMock {
   client: any;
   constructor() {
-    const self = this;
-    self.client = {
+    this.client = {
       business: {
         findFirst: vi.fn(({ where }: any) => {
           if (where.id === 'biz_1') return Promise.resolve({ id: 'biz_1' });
