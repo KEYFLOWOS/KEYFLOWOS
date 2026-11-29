@@ -8,7 +8,7 @@ export interface TodaySeedFixtures {
   yesterday: Date;
 }
 
-export declare function resolveSeedTimeZone(raw: string | null | undefined): string;
+export declare function resolveSeedTimeZone(raw?: string | null): string;
 export declare function localTimeTodayUtc(
   timeZone: string | null | undefined,
   hour: number,

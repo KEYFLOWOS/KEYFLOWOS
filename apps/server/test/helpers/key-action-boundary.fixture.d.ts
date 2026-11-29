@@ -1,10 +1,9 @@
+import type { Mock } from 'vitest';
 import type { db } from '@keyflow/db';
 import type { PrismaService } from '../../src/core/prisma/prisma.service';
 import type { HelpdeskService } from '../../src/modules/helpdesk/helpdesk.service';
 import type { AiOversightService } from '../../src/modules/ai/ai-oversight.service';
-import type { AiExecutionLogService } from '../../src/modules/ai/ai-execution-log.service';
 import type { CapabilityContractService } from '../../src/modules/capabilities/capability-contract.service';
-import type { TemporalFlowService } from '../../src/modules/temporal-flow/temporal-flow.service';
 import type {
   KeyActionBoundaryService,
   ActionNotClearedError,
@@ -19,10 +18,10 @@ export interface BoundaryFixture {
   helpdesk: HelpdeskService;
   capabilities: CapabilityContractService;
   events: { emitted: Array<{ name: string; payload: unknown }> };
-  temporal: TemporalFlowService;
-  executionLog: AiExecutionLogService;
+  temporal: { emit: Mock };
+  executionLog: { logToolExecution: Mock };
   proposals: KeyActionProposalService;
-  autonomyOrchestrator: Record<string, unknown>;
+  autonomyOrchestrator: { evaluateAction: Mock };
   provide: (token: unknown, instance: unknown) => void;
   moduleRef: { get: (token: unknown) => unknown };
   tokens: {
@@ -39,10 +38,13 @@ export interface BoundaryFixture {
   reset: () => Promise<void>;
   cleanup: () => Promise<void>;
   tickets: (businessId?: string) => Promise<Array<Record<string, unknown>>>;
-  claims: (actionId: string) => Promise<Array<Record<string, unknown>>>;
+  claims: (businessId?: string) => Promise<Array<Record<string, unknown>>>;
   actions: (businessId?: string) => Promise<Array<Record<string, unknown>>>;
-  action: (actionId: string) => Promise<Record<string, unknown> | null>;
-  setAutonomy: (businessId: string, level: string) => Promise<void>;
+  action: (id: string) => Promise<Record<string, unknown> | undefined>;
+  setAutonomy: (
+    level: number | null,
+    opts?: { blockedTools?: string[]; approvedTools?: string[] },
+  ) => Promise<void>;
   assertNoUnknownState: () => Promise<void>;
 }
 

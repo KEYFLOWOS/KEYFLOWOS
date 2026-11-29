@@ -75,7 +75,7 @@ const OK = {
   usage: { promptTokens: 10, completionTokens: 20, totalTokens: 30, estimatedCost: 0.001 },
 };
 
-const NO_HEADERS = undefined as unknown as Headers;
+const NO_HEADERS = undefined as unknown as NonNullable<ConstructorParameters<typeof OpenAI.APIError>[3]>;
 
 /** OpenAI SDK errors as the SDK builds them: (status, the inner error object, message, headers). */
 const rateLimit = () =>

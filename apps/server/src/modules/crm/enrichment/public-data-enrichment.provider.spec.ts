@@ -35,7 +35,7 @@
  */
 import net from 'node:net';
 import { promises as dnsPromises } from 'node:dns';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { PinnedDispatcher, pinnedLookup } from '../../../core/security/outbound-address';
 import {
   PublicDataEnrichmentProvider,
@@ -60,9 +60,9 @@ const asked: Record<string, number> = {};
 let pages: Record<string, (init: RequestInit & { signal?: AbortSignal }) => Response | Promise<Response>> = {};
 const tapped: Array<{ url: string; method: string; redirect: string | undefined; dispatcher: unknown; headers: Record<string, string> }> = [];
 
-let lookupSpy: { mockRestore(): void };
-let fetchSpy: { mockRestore(): void };
-let connectSpy: { mockRestore(): void };
+let lookupSpy: MockInstance;
+let fetchSpy: MockInstance;
+let connectSpy: MockInstance;
 const savedFlag = process.env[WEBSITE_ENRICHMENT_FLAG];
 
 function html(body: string, init: { status?: number; contentType?: string | null; location?: string } = {}): Response {

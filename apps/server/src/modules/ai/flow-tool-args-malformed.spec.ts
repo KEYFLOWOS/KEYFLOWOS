@@ -335,7 +335,8 @@ describe('Flow chat: a tool call with malformed arguments never runs (RR-TOOL-AR
     expect(JSON.stringify(refusal)).not.toMatch(/IGNORE PREVIOUS/);
     const followUp = t.trackAndComplete.mock.calls[1][3].messages as Array<Record<string, any>>;
     const toolMessage = followUp.find((m) => m.role === 'tool' && m.tool_call_id === 'call_bad');
-    expect(toolMessage.content).not.toMatch(/IGNORE PREVIOUS/);
+    expect(toolMessage).toBeDefined();
+    expect(toolMessage!.content).not.toMatch(/IGNORE PREVIOUS/);
     // the complete path's returned and saved calls carry no argument text for the refused call either
     expect(JSON.stringify(result.toolCalls)).not.toMatch(/IGNORE PREVIOUS/);
 
