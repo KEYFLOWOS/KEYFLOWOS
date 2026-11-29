@@ -99,8 +99,8 @@ index 3a71128..426c745 100644
 +    return useUnwrapState(state);
 +}
 +function useUnwrapState(_state) {
-+    const [state, setState] = useState(_state);
-+    useEffect(() => {
++    const [state, setState] = React.useState(_state);
++    React.useEffect(() => {
 +        if (isThenable(_state)) {
 +            _state.then(setState);
 +        } else {
