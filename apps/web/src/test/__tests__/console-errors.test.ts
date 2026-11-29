@@ -6,7 +6,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { allowConsoleError, consoleErrors, consoleErrorProblems, resetConsoleErrors } from "../console-errors";
+import { allowConsoleError, consoleErrors, consoleErrorProblems, resetConsoleErrors, CONSOLE_CHECK_PENDING, CONSOLE_CHECK_LAUNCH_EXCEPTIONS } from "../console-errors";
 
 const SRC = join(__dirname, "..", "..");
 /**
@@ -52,5 +52,30 @@ describe("P297: the console.error check", () => {
     expect(offenders.filter((f) => !EVIDENCE_NOT_EDITED.includes(f)), "use allowConsoleError (src/test/console-errors.ts) instead").toEqual([]);
     // the exemptions are exactly the evidence files that still do (one converted under a ruling leaves the list)
     expect(offenders.filter((f) => EVIDENCE_NOT_EDITED.includes(f)).sort()).toEqual([...EVIDENCE_NOT_EDITED].sort());
+  });
+});
+
+describe("P297: the files the check does not cover yet (CONSOLE_CHECK_PENDING)", () => {
+  const listed = Object.keys(CONSOLE_CHECK_PENDING);
+  it("every entry is a test file that exists, and names what clears it (a P297 act() batch, P358, or the evidence ruling)", () => {
+    for (const f of listed) {
+      expect(() => statSync(join(SRC, f)), `${f} is not a file`).not.toThrow();
+      expect(CONSOLE_CHECK_PENDING[f], f).toMatch(/^(P297 act\(\) batch [1-4]|P358 FU-SCREENS-SURVIVE-UNEXPECTED-DATA: |evidence: )/);
+    }
+  });
+  it("the list is exactly the files that remain (one added fails here; a batch that lands removes its own)", () => {
+    const batches = listed.filter((f) => CONSOLE_CHECK_PENDING[f].startsWith("P297 act() batch")).length;
+    // shrinks with each batch's FIX commit, to 0
+    expect(batches).toBe(55);
+    expect(listed.length).toBe(55 + CONSOLE_CHECK_LAUNCH_EXCEPTIONS.length);
+    for (const f of CONSOLE_CHECK_LAUNCH_EXCEPTIONS) expect(listed, f).toContain(f);
+  });
+  it("the evidence entries are the evidence files that still silence console.error, and nothing else", () => {
+    expect(listed.filter((f) => CONSOLE_CHECK_PENDING[f].startsWith("evidence: ")).sort()).toEqual([...EVIDENCE_NOT_EDITED].sort());
+  });
+  // The launch gate (orchestrator ruling): before launch the list holds only the named exceptions. It runs where the
+  // launch gate sets KF_LAUNCH_GATE=1, and fails today by design, while P297's act() batches are still listed.
+  it.runIf(process.env.KF_LAUNCH_GATE === "1")("launch gate: the list holds only the evidence files and newly-reachable-screens-mount (P358)", () => {
+    expect(listed.filter((f) => !CONSOLE_CHECK_LAUNCH_EXCEPTIONS.includes(f))).toEqual([]);
   });
 });
