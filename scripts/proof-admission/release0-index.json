@@ -1266,20 +1266,6 @@
   },
   "explained": [
     {
-      "suite": "src/core/config/key-cortex-tenant-binding.spec.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "key-connector/key-connector.controller.ts reads @Query('businessId')",
-      "reason": "CLOSED by W7-KEY-CONNECTOR-TENANT: the todo is a live, passing case in src/core/config/key-cortex-tenant-binding.spec.ts.",
-      "owner": "W7-KEY-CONNECTOR-TENANT",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/src/core/config/key-cortex-tenant-binding.spec.ts",
-          "contains": "it(\"key-connector/key-connector.controller.ts: none of its 10 BusinessGuard-guarded handlers"
-        }
-      ]
-    },
-    {
       "suite": "src/main.listen.spec.ts",
       "kind": "it.todo",
       "titleStartsWith": "LISTEN_HOST is declared in .env.example",
@@ -1290,34 +1276,6 @@
         {
           "file": ".env.example",
           "contains": "LISTEN_HOST="
-        }
-      ]
-    },
-    {
-      "suite": "test/ai-direct-provider-503.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "POST /commerce/businesses/:b/products/import/scan answers 503",
-      "reason": "CLOSED by W7-AI-SERVICES-503: the todo is a live, passing case in test/ai-direct-provider-503.integration.test.ts.",
-      "owner": "W7-AI-SERVICES-503",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/test/ai-direct-provider-503.integration.test.ts",
-          "contains": "it('POST /commerce/businesses/:b/products/import/scan answers 503"
-        }
-      ]
-    },
-    {
-      "suite": "test/ai-direct-provider-503.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "GET /ai/businesses/:b/agent/memory/search and POST .../agent/memory/backfill",
-      "reason": "CLOSED by W7-AI-SERVICES-503: the todo is a live, passing case in test/ai-direct-provider-503.integration.test.ts.",
-      "owner": "W7-AI-SERVICES-503",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/test/ai-direct-provider-503.integration.test.ts",
-          "contains": "it('GET /ai/businesses/:b/agent/memory/search and POST .../agent/memory/backfill"
         }
       ]
     },
@@ -1363,65 +1321,6 @@
       ]
     },
     {
-      "suite": "test/contacts-import-write-scope.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "FOLLOW-UP PACKET: POST crm/businesses/:businessId/google/import",
-      "reason": "CLOSED by W7-GOOGLE-IMPORT-SCOPE: the todo is a live, passing case in test/contacts-import-write-scope.integration.test.ts.",
-      "owner": "W7-GOOGLE-IMPORT-SCOPE",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/test/contacts-import-write-scope.integration.test.ts",
-          "contains": "it(\"W7-GOOGLE-IMPORT-SCOPE NEGATIVE CONTROL"
-        }
-      ]
-    },
-    {
-      "suite": "test/crm.e2e.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "KEY call_create_task records a member of the business as the caller",
-      "reason": "CLOSED by W7-CALL-TASK-CALLER: the todo is a live, passing case in test/crm.e2e.test.ts.",
-      "owner": "W7-CALL-TASK-CALLER",
-      "status": "CLOSED",
-      "followUp": "V1-54-CT-ROUTE-ORDER-CALLER",
-      "closedBy": [
-        {
-          "file": "apps/server/test/crm.e2e.test.ts",
-          "contains": "it('KEY call_create_task records a member of the business as the caller"
-        }
-      ]
-    },
-    {
-      "suite": "test/d11-sibling-writes.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "REQUIRED (follow-up; identity.service.ts updateBusiness",
-      "reason": "CLOSED by W7-SLUG-PRESENCE-DRAFT: the todo is a live, passing case in test/d11-sibling-writes.integration.test.ts.",
-      "owner": "W7-SLUG-PRESENCE-DRAFT",
-      "status": "CLOSED",
-      "followUp": "D-11",
-      "closedBy": [
-        {
-          "file": "apps/server/test/d11-sibling-writes.integration.test.ts",
-          "contains": "it(\"[D11-S10] W7-SLUG-PRESENCE-DRAFT"
-        }
-      ]
-    },
-    {
-      "suite": "test/evidence-feed.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "V55-13e (SEC-W5FC-1, D-90 / D-63, outside the write set)",
-      "reason": "CLOSED by W6-CONTACT-EVENTS-MONEY: V55-13e is a live case (GET contact events withholds money rows from a member with crm read and revenue none, D-90 / D-63).",
-      "owner": "W6-CONTACT-EVENTS-MONEY",
-      "status": "CLOSED",
-      "followUp": "D-90",
-      "closedBy": [
-        {
-          "file": "apps/server/test/evidence-feed.integration.test.ts",
-          "contains": "it(\"V55-13e"
-        }
-      ]
-    },
-    {
       "suite": "test/identity-boundary.integration.test.ts",
       "kind": "it.todo",
       "titleStartsWith": "REQUIRED (fix packet; identity.controller.ts logout, supabase-admin.service.ts signOut",
@@ -1446,41 +1345,12 @@
     {
       "suite": "test/ops-scope-command-procurement.integration.test.ts",
       "kind": "it.todo",
-      "titleStartsWith": "[OPS-T04] review SEC-R013g-4",
-      "reason": "CLOSED by W7-OPS-AUDIT-ACTOR: the todo is a live, passing case in test/ops-scope-command-procurement.integration.test.ts.",
-      "owner": "W7-OPS-AUDIT-ACTOR",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/test/ops-scope-command-procurement.integration.test.ts",
-          "contains": "it(\"[OPS-T04] review SEC-R013g-4"
-        }
-      ]
-    },
-    {
-      "suite": "test/ops-scope-command-procurement.integration.test.ts",
-      "kind": "it.todo",
       "titleStartsWith": "[OPS-T01] the cockpit snapshot",
       "reason": "RULED by owner ruling D-96: the cockpit snapshot stays open to every member and each tile is filtered by that member's own module permissions (V1-47); D-40's operations scope does not gate it.",
       "owner": "D-96 (owner ruling, 2026-11-10)",
       "status": "RULED",
       "followUp": "D-96",
       "ruling": "D-96"
-    },
-    {
-      "suite": "test/ops-scope-command-procurement.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "[OPS-T02] the web hides the procurement nav entry",
-      "reason": "CLOSED by W7-WEB-OPS-SCOPE: the web hides the procurement nav entry and disables command-item actions for a member without operations (D-40; the cockpit stays open per D-96).",
-      "owner": "W7-WEB-OPS-SCOPE",
-      "status": "CLOSED",
-      "followUp": "D-40",
-      "closedBy": [
-        {
-          "webSuite": "apps/web/src/app/app/command-center/__tests__/command-actions-ops-scope.test.tsx",
-          "case": "[WOS-C01] RED-BEFORE: a member without operations"
-        }
-      ]
     },
     {
       "suite": "test/optional-services-fail-visibly.integration.test.ts",
@@ -1541,48 +1411,6 @@
       ]
     },
     {
-      "suite": "test/payments-actor.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "PA-16n (SEC-CMF1-3)",
-      "reason": "CLOSED by W7-INVOICE-ACTOR-RULES: the todo is a live, passing case in test/payments-actor.integration.test.ts.",
-      "owner": "W7-INVOICE-ACTOR-RULES",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/test/payments-actor.integration.test.ts",
-          "contains": "it('PA-16n (SEC-CMF1-3)"
-        }
-      ]
-    },
-    {
-      "suite": "test/payments-actor.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "PA-16o (SEC-CMF1-5)",
-      "reason": "CLOSED by W7-INVOICE-ACTOR-RULES: the todo is a live, passing case in test/payments-actor.integration.test.ts.",
-      "owner": "W7-INVOICE-ACTOR-RULES",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/test/payments-actor.integration.test.ts",
-          "contains": "it('PA-16o (SEC-CMF1-5)"
-        }
-      ]
-    },
-    {
-      "suite": "test/payments-actor.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "PA-18e (SEC-CMF2-3)",
-      "reason": "CLOSED by W7-DRIVE-INTAKE-SCOPE: the todo is a live, passing case in test/payments-actor.integration.test.ts.",
-      "owner": "W7-DRIVE-INTAKE-SCOPE",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/test/payments-actor.integration.test.ts",
-          "contains": "it('PA-18e (SEC-CMF2-3)"
-        }
-      ]
-    },
-    {
       "suite": "test/revenue-authorization.integration.test.ts",
       "kind": "it.todo",
       "titleStartsWith": "RA-G4-13: SUPER_ADMIN still passes",
@@ -1590,108 +1418,6 @@
       "owner": "D-46 (ruling); R0-02-REV-AUTH-CONFORM parked it",
       "status": "RULED",
       "ruling": "D-46"
-    },
-    {
-      "suite": "test/revenue-authorization.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "RR-SEC3-02 (SEC3-ST-2)",
-      "reason": "CLOSED by W7-KEY-MARK-PAID-PROJECTION (V1-21d had landed the projection): the todo is a live, passing case in test/revenue-authorization.integration.test.ts.",
-      "owner": "W7-KEY-MARK-PAID-PROJECTION (V1-21d had landed the projection)",
-      "status": "CLOSED",
-      "closedBy": [
-        {
-          "file": "apps/server/test/revenue-authorization.integration.test.ts",
-          "contains": "it('RR-SEC3-02 (SEC3-ST-2)"
-        }
-      ]
-    },
-    {
-      "suite": "test/revenue-authorization.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "RA-G16-01 (service half)",
-      "reason": "DEFERRED BY RULING: D-05 authorized the legacy /webhooks/stripe route through the audited mark-paid door (R0-20b); refusing a direct markInvoicePaid call with no actor and no tenant is a commerce.service.ts change no production caller needs (RA-G16-01 census), deferred to INGRESS-001 in the V1+ backlog.",
-      "owner": "D-05 (ruling); R0-20b-LEGACY-STRIPE-WEBHOOK-DOOR parked it (under R0-20-MARKPAID-CONVERGENCE)",
-      "status": "DEFERRED",
-      "ruling": "D-05"
-    },
-    {
-      "suite": "test/supabase-admin.service.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "R0-ID-F7 review F7-SEC-2 (residual, needs a follow-up packet",
-      "reason": "CLOSED by W8-RISC-SIGNIN-CUTOFF under owner ruling D-97: a RISC hijacking or revocation event writes a durable per-user sign-in cutoff and the API refuses any token whose original sign-in predates it, even after a refresh, with SUPABASE_JWT_SECRET empty (R0-SEC-02); bootstrap persists UserIdentity from the verified provider record so RISC events resolve the user. Follow-ups outside F7-SEC-2: D-101 (password route after a cutoff), the UserIdentity backfill for accounts not signed in since deploy.",
-      "owner": "W8-RISC-SIGNIN-CUTOFF",
-      "status": "CLOSED",
-      "followUp": "D-97",
-      "ruling": "D-97",
-      "closedBy": [
-        {
-          "file": "apps/server/test/supabase-admin.service.test.ts",
-          "contains": "it(\"R0-ID-F7 review F7-SEC-2, closed by D-97"
-        }
-      ]
-    },
-    {
-      "suite": "test/stripe-ops-tenancy.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "SOT-10b: the refund of a payment recorded under its charge id",
-      "reason": "V1 SCOPE. payments-ops refundCharge writes the refund row unposted before Stripe's refund.created, which then posts nothing (money-state-writer-inventory: refundCharge 'unposted', owner V1-29-DM-REFUND-CONVENTION); routing it through the ledger door is V1 money work outside the V1-15d write set. The suite is V1-15d's; R0-20c only added SOT-01/02.",
-      "owner": "V1-15d-STRIPE-OPS-TENANCY (parked it); V1-29-DM-REFUND-CONVENTION owns the writer",
-      "status": "V1-SCOPE",
-      "followUp": "V1-29-DM-REFUND-CONVENTION"
-    },
-    {
-      "suite": "test/public-catalog-projection.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "qualification-recommend 404s a closed store and returns the product projection",
-      "reason": "V1 SCOPE. The public qualification-recommend route (qualification.service.ts scoreAndRecommend) lists a closed store's active products with executionMeta; whether executionMeta is public is an owner question. Public projections are V1-23's scope (review SEC-V123-3); R0-SEC3 only added the invoice-write projection cases to this suite.",
-      "owner": "V1-23-PUB-PUBLIC-PROJECTIONS (parked it, review SEC-V123-3)",
-      "status": "V1-SCOPE",
-      "followUp": "V1-23-PUB-PUBLIC-PROJECTIONS"
-    },
-    {
-      "suite": "test/evidence-feed.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "V55-13f (SEC-W6CEM-1, D-90 / D-63, residual of W",
-      "reason": "CLOSED by W7-CONTACT-MONEY-VIEWS: the todo is a live, passing case in test/evidence-feed.integration.test.ts.",
-      "owner": "W7-CONTACT-MONEY-VIEWS",
-      "status": "CLOSED",
-      "followUp": "D-90",
-      "closedBy": [
-        {
-          "file": "apps/server/test/evidence-feed.integration.test.ts",
-          "contains": "it(\"V55-13f (SEC-W6CEM-1, D-90 / D-63, W7-CONTACT-MONEY-VIEWS"
-        }
-      ]
-    },
-    {
-      "suite": "test/evidence-feed.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "V55-13g (SEC-W6CEM-2, D-90 / D-63, residual of W",
-      "reason": "CLOSED by W7-CONTACT-MONEY-VIEWS: the todo is a live, passing case in test/evidence-feed.integration.test.ts.",
-      "owner": "W7-CONTACT-MONEY-VIEWS",
-      "status": "CLOSED",
-      "followUp": "D-90",
-      "closedBy": [
-        {
-          "file": "apps/server/test/evidence-feed.integration.test.ts",
-          "contains": "it(\"V55-13g (SEC-W6CEM-2, D-90 / D-63, W7-CONTACT-MONEY-VIEWS"
-        }
-      ]
-    },
-    {
-      "suite": "test/evidence-feed.integration.test.ts",
-      "kind": "it.todo",
-      "titleStartsWith": "V55-13h (CR-W6CEM-1, D-90 / D-63, residual of W6",
-      "reason": "CLOSED by W7-CONTACT-MONEY-VIEWS: the todo is a live, passing case in test/evidence-feed.integration.test.ts.",
-      "owner": "W7-CONTACT-MONEY-VIEWS",
-      "status": "CLOSED",
-      "followUp": "D-90",
-      "closedBy": [
-        {
-          "file": "apps/server/test/evidence-feed.integration.test.ts",
-          "contains": "it(\"V55-13h (CR-W6CEM-1, D-90 / D-63, W7-CONTACT-MONEY-VIEWS"
-        }
-      ]
     }
   ],
   "editedOnly": [
