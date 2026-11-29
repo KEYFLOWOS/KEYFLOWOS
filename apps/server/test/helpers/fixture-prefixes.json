@@ -1790,6 +1790,11 @@
       "prefix": "v92u_",
       "owner": "apps/server/test/cross-business-intelligence.integration.test.ts",
       "packet": "V1-92 (P313 FG-SEC-CROSS-BIZ-REV-ALS)"
+    },
+    {
+      "prefix": "v92v_",
+      "owner": "apps/server/test/bootstrap-currency.integration.test.ts",
+      "packet": "V1-92 (P372 FG-BOOTSTRAP-CURRENCY server)"
     }
   ],
   "pendingRenames": [],
