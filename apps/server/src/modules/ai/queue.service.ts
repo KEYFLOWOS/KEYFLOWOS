@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject } from '@nestjs/common';
-import { Queue, Worker, Job, QueueEvents } from 'bullmq';
+import { Queue, Worker, Job, QueueEvents, UnrecoverableError } from 'bullmq';
 import { REDIS_CLIENT } from '../../core/redis/redis.constants';
 import type { Redis } from 'ioredis';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -27,11 +28,21 @@ export interface PlanStepJob {
 }
 
 /**
- * The step did not fail: it is waiting for a human. Thrown so the job ends
- * the way the pre-dispatch "requires manual approval" branch ends it, without
- * the step being marked failed on the way out.
+ * BullMQ rejects custom jobIds containing `:` (`Custom Id cannot contain :`).
+ * Keep colon-free keys verbatim; hash legacy keys containing `:` deterministically
+ * so distinct keys never collide.
  */
-class StepAwaitingApproval extends Error {}
+export function toPlanStepJobId(idempotencyKey: string): string {
+  if (!idempotencyKey.includes(':')) return idempotencyKey;
+  return `planstep_${createHash('sha256').update(idempotencyKey).digest('hex').slice(0, 32)}`;
+}
+
+/**
+ * The step did not fail: it is waiting for a human. Extends BullMQ's
+ * UnrecoverableError so BullMQ stops immediately with 0 retries while keeping
+ * the step in `awaiting_approval` until `onProposalApproved` re-enqueues it.
+ */
+class StepAwaitingApproval extends UnrecoverableError {}
 
 export interface CronTriggerJob {
   triggerId: string;
@@ -147,11 +158,25 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
   }
 
   async enqueuePlanStep(job: PlanStepJob, options?: { delay?: number; priority?: number }): Promise<Job<PlanStepJob>> {
+    const jobId = toPlanStepJobId(job.idempotencyKey);
+    // KEY-03 (P292): BullMQ retains failed jobs (removeOnFail) and treats a subsequent
+    // add() with the same jobId as a silent no-op. When an awaiting-approval or failed
+    // step is explicitly re-enqueued (e.g. PlanExecutorService.onProposalApproved),
+    // remove the retained failed job first so BullMQ schedules the new attempt.
+    // Completed jobs are NEVER removed here; ActionDispatcherService's durable
+    // KeyIdempotencyService still guarantees exactly-once execution.
+    const existing = await this.planQueue.getJob(jobId);
+    if (existing) {
+      const state = await existing.getState();
+      if (state === 'failed') {
+        await existing.remove();
+      }
+    }
     return this.planQueue.add(
       `plan-step:${job.planId}:${job.stepId}`,
       job,
       {
-        jobId: job.idempotencyKey,
+        jobId,
         delay: options?.delay,
         priority: options?.priority ?? 5,
         removeOnComplete: { age: 24 * 3600, count: 1000 },
@@ -255,7 +280,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     }
 
     const { planStepRunRefusal } = await import('./plan-step-authority');
-    const refusal = await planStepRunRefusal(this.prisma, data.businessId, data.planId, data.toolName);
+    const refusal = await planStepRunRefusal(this.prisma, data.businessId, data.planId, data.toolName, { flowDispatch: true });
     if (refusal) {
       this.logger.warn(`Plan step ${data.stepId} (${data.toolName}) refused: ${refusal}`);
       await this.prisma.client.aiPlanStep.update({
@@ -295,7 +320,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         data: { status: 'awaiting_approval' },
       });
       await this.stateMachine.transition(data.planId, data.businessId, 'awaiting_input', 'queue_worker');
-      throw new Error(`Step ${data.stepId} requires manual approval`);
+      throw new StepAwaitingApproval(`Step ${data.stepId} requires manual approval`);
     }
 
     try {

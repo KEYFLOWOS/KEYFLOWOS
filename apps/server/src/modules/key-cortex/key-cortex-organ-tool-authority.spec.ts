@@ -414,7 +414,7 @@ describe('W11-KEY-ORGAN-AUTHORITY-MAP review repairs (D-37, D-119): a dotted con
       expect(workerResult, `QueueService.processPlanStep(${tool})`).toEqual({ refused: expectedMsg });
       expect(dispatchSpy).not.toHaveBeenCalled();
 
-      // Pro Auto monitor (FlowOrchestratorService.executeAutoAction) refuses BEFORE reaching executeToolDirectly
+      // Pro Auto monitor (FlowOrchestratorService.autoExecuteToolForMonitoring) refuses BEFORE reaching executeToolDirectly
       const execSpy = vi.fn();
       const monitorSvc: any = Object.assign(Object.create(FlowOrchestratorService.prototype), {
         logger: { log() {}, warn() {}, error() {}, debug() {} },
@@ -424,14 +424,14 @@ describe('W11-KEY-ORGAN-AUTHORITY-MAP review repairs (D-37, D-119): a dotted con
         attributeExecutionLog: vi.fn().mockResolvedValue(undefined),
         executeToolDirectly: execSpy,
       });
-      const monitorOwnerRes = await monitorSvc.executeAutoAction('b1', tool, {}, { memberId: 'u1' });
-      expect(monitorOwnerRes, `executeAutoAction owner (${tool})`).toEqual({
+      const monitorOwnerRes = await monitorSvc.autoExecuteToolForMonitoring('b1', tool, {}, { memberId: 'u1' });
+      expect(monitorOwnerRes, `autoExecuteToolForMonitoring owner (${tool})`).toEqual({
         success: false,
         error: `Refused: ${expectedMsg}`,
         blocked: true,
       });
-      const monitorNoMemberRes = await monitorSvc.executeAutoAction('b1', tool, {});
-      expect(monitorNoMemberRes, `executeAutoAction no-member (${tool})`).toEqual({
+      const monitorNoMemberRes = await monitorSvc.autoExecuteToolForMonitoring('b1', tool, {});
+      expect(monitorNoMemberRes, `autoExecuteToolForMonitoring no-member (${tool})`).toEqual({
         success: false,
         error: `Refused: ${expectedMsg}`,
         blocked: true,
