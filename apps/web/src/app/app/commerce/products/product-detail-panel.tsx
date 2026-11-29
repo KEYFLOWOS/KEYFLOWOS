@@ -111,7 +111,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<ProductForm>(() => product ? productToForm(product) : { name: "", description: "", price: "", category: "SERVICE", duration: "", imageUrl: "", sku: "", isActive: true });
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(() => (product ? cachedImage || product.imageUrl || null : null));
   const [imageMode, setImageMode] = useState<"upload" | "url">("upload");
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -133,15 +133,19 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
   const [prevProductId, setPrevProductId] = useState<string | null>(productId);
   const [prevProductSyncKey, setPrevProductSyncKey] = useState<string | null>(productSyncKey);
 
-  if (product && productId !== prevProductId) {
+  if (productId !== prevProductId) {
     setPrevProductId(productId);
     setPrevProductSyncKey(productSyncKey);
-    setForm(productToForm(product));
+    if (product) {
+      setForm(productToForm(product));
+      setImagePreview(cachedImage || product.imageUrl || null);
+    } else {
+      setImagePreview(null);
+    }
     setEditing(false);
     setShowDeleteConfirm(false);
     setImgError(false);
     setImageFile(null);
-    setImagePreview(cachedImage || product.imageUrl || null);
     setSaving(false);
   } else if (product && !editing && productSyncKey !== prevProductSyncKey) {
     setPrevProductSyncKey(productSyncKey);
@@ -166,8 +170,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
       }
     });
     return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally re-runs only when the selected product identity changes (`dragY` is a stable MotionValue).
-  }, [productId]);
+  }, [productId, dragY]);
 
   const panelRef = useRef<HTMLDivElement>(null);
   useOverlayLayer(Boolean(product), panelRef, () => {

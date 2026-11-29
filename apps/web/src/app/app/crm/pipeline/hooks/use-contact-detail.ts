@@ -191,11 +191,11 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
   useEffect(() => {
     if (hasAutoSelectedRef.current) return;
     if (contacts.length > 0 && !selectedContactId) {
-      hasAutoSelectedRef.current = true;
       const firstId = contacts[0].id;
       let cancelled = false;
       void Promise.resolve().then(() => {
-        if (cancelled) return;
+        if (cancelled || hasAutoSelectedRef.current) return;
+        hasAutoSelectedRef.current = true;
         setSelectedContactId(firstId);
         void loadDetail(firstId);
       });
