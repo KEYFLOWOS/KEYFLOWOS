@@ -1,7 +1,7 @@
 /**
  * Shrink-only AST census of every production `skipTenantIsolation(...)` /
- * `__skipTenantIsolation` opt-out across `apps/server/src`, `packages/db/src`,
- * and `packages/api/src` (P316 / FG-PRISMA-TENANT-EXT, D-331 / D-334 N-7).
+ * `__skipTenantIsolation` opt-out across `apps/server/src`, `apps/voice-agent/src`,
+ * `packages/db/src`, and `packages/api/src` (P316 / FG-PRISMA-TENANT-EXT, D-331 / D-334 N-7).
  *
  * Tracked as a shrink-only ledger in `scripts/os/ledger-sizes.mjs`
  * (`tenant.skip_isolation_files` and `tenant.skip_isolation_sites`).
@@ -63,7 +63,6 @@ function isPropertyOrMemberName(node: ts.Node): boolean {
   if (!p) return false;
   if (ts.isPropertyAccessExpression(p) && p.name === node) return true;
   if (ts.isPropertyAssignment(p) && p.name === node) return true;
-  if (ts.isShorthandPropertyAssignment(p) && p.name === node) return true;
   if (ts.isGetAccessorDeclaration(p) && p.name === node) return true;
   if (ts.isSetAccessorDeclaration(p) && p.name === node) return true;
   if (ts.isMethodDeclaration(p) && p.name === node) return true;
@@ -95,8 +94,9 @@ function countSkipTenantSites(sourceText: string, fileName = 'file.ts'): number 
   let count = 0;
   function visit(node: ts.Node) {
     // 1. Any non-import identifier referencing skipTenantIsolation (or import alias) or __skipTenantIsolation:
-    //    catches direct calls, local aliases (`const f = skipTenantIsolation`), indirect calls (`.call`, `.map`),
-    //    type assertions (`(skipTenantIsolation as any)(...)`), and comma expressions (`(0, skipTenantIsolation)(...)`).
+    //    catches direct calls, local aliases (`const f = skipTenantIsolation`), shorthand object properties
+    //    (`const o = { alias }`), indirect calls (`.call`, `.map`), type assertions (`(skipTenantIsolation as any)(...)`),
+    //    and comma expressions (`(0, skipTenantIsolation)(...)`).
     if (ts.isIdentifier(node)) {
       if (!isInsideImportDeclaration(node) && !isPropertyOrMemberName(node)) {
         if (aliases.has(node.text) || node.text === '__skipTenantIsolation') {
@@ -110,7 +110,6 @@ function countSkipTenantSites(sourceText: string, fileName = 'file.ts'): number 
       }
     } else if (
       ts.isPropertyAssignment(node) ||
-      ts.isShorthandPropertyAssignment(node) ||
       ts.isGetAccessorDeclaration(node) ||
       ts.isSetAccessorDeclaration(node) ||
       ts.isMethodDeclaration(node) ||
@@ -151,7 +150,7 @@ function countSkipTenantSites(sourceText: string, fileName = 'file.ts'): number 
       }
     } else if (
       (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) &&
-      TARGET_NAMES.has(node.text)
+      (TARGET_NAMES.has(node.text) || node.text.includes('__skipTenantIsolation'))
     ) {
       // 6. Any string or no-substitution template literal naming either symbol
       //    (bracket access `ns['skipTenantIsolation']`, ``ns[`skipTenantIsolation`]``, Reflect.set, etc.)
@@ -235,6 +234,8 @@ describe('P316 (FG-PRISMA-TENANT-EXT): shrink-only skipTenantIsolation census', 
       `import { skipTenantIsolation } from '@keyflow/db'; (skipTenantIsolation as any)({ where: {} });`,
       `const args = { where: {}, get __skipTenantIsolation() { return true; } };`,
       `export { skipTenantIsolation as x } from '@keyflow/db';`,
+      `import { skipTenantIsolation as s } from '@keyflow/db'; const o = { s }; o.s({ where: {} });`,
+      `const args = JSON.parse('{"where":{},"__skipTenantIsolation":true}');`,
     ];
     for (const code of vectors) {
       expect(countSkipTenantSites(code), `evasion vector must be detected: ${code}`).toBeGreaterThanOrEqual(1);
