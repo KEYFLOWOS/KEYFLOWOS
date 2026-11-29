@@ -238,6 +238,22 @@ export function getStoredTokenExpiry(): number | null {
 let inFlightRefresh: { token: string; promise: Promise<boolean> } | null = null;
 
 /**
+ * The `sub` claim of an access token, read locally without verifying it (the server verifies every request), or null
+ * for a token that is not a JWT with a string `sub`. It only tells whether the stored session is still the same user's.
+ */
+function tokenSubject(token: string | null): string | null {
+  const parts = token?.split(".") ?? [];
+  if (parts.length !== 3) return null;
+  try {
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4))) as { sub?: unknown } | null;
+    return payload && typeof payload.sub === "string" && payload.sub !== "" ? payload.sub : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Attempt to refresh the Supabase access token using the stored refresh token.
  * Returns true if successful and the new token is stored. Safe to call multiple
  * times concurrently — only one refresh request will be in flight.
@@ -246,6 +262,8 @@ export async function refreshAccessToken(): Promise<boolean> {
   if (typeof window === "undefined") return false;
   const refreshToken = getStoredRefreshToken();
   if (!refreshToken) return false;
+  // The user this refresh is for, as the stored access token names them.
+  const startedFor = tokenSubject(getStoredToken());
 
   if (inFlightRefresh && inFlightRefresh.token === refreshToken) {
     return inFlightRefresh.promise;
@@ -271,11 +289,13 @@ export async function refreshAccessToken(): Promise<boolean> {
         return false;
       }
       // FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): the answer belongs to the session that sent this refresh token. If it is
-      // no longer the stored one, that session ended while the request was in flight (a sign-out cleared it, or another
-      // account's sign-in replaced it), and writing the answer would sign the device back in as the person who left,
-      // or over the account now signed in. Nothing is written.
+      // no longer the stored one, nothing is written: writing it would sign the device back in as the person who left
+      // (a sign-out cleared it), over the account now signed in (another account's sign-in replaced it), or over a
+      // newer pair. Review R1 (MAJOR): another tab of the same user may have refreshed with the same token and stored
+      // its rotated pair first; that session goes on, so the refresh reports true and the caller retries with the
+      // stored token. Only a signed-out device or another user's token reports false.
       if (getStoredRefreshToken() !== refreshToken) {
-        return false;
+        return startedFor !== null && getStoredRefreshToken() !== null && tokenSubject(getStoredToken()) === startedFor;
       }
       setStoredToken(data.accessToken);
       // Supabase ROTATES the refresh token on use, and the server passes the
