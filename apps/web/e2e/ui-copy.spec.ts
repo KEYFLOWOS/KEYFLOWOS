@@ -3,7 +3,8 @@
  *
  *   UIC-B1  Schedule's Staff screen (Bookings > Setup > Staff) is reached by its tab names at every width, says
  *           booking staff are not app logins, and links to Settings > Team.
- *   UIC-B2  Settings > KEY counts "1 team member" and has no internal tier names.
+ *   UIC-B2  Settings > KEY counts one app login as "1 team member" and one booking staff member as "1 booking staff",
+ *           and has no internal tier names.
  *   UIC-B3  Calendar's New event sheet says which time zone its times are in, and an end before the start is
  *           refused in plain words with nothing sent.
  *
@@ -44,6 +45,9 @@ async function mockApi(page: Page): Promise<Recorded> {
       if (path.includes("/ai/settings/team-capacity")) {
         return json(200, [{
           id: "m1", name: "Ana Login", type: "membership", dailyCapacityHours: 8, maxHoursPerWeek: null,
+          hourlyRate: null, skills: [], utilizationPercent: 0, assignedHours: 0,
+        }, {
+          id: "s1", name: "Ben Booking", type: "staff", dailyCapacityHours: null, maxHoursPerWeek: 40,
           hourlyRate: null, skills: [], utilizationPercent: 0, assignedHours: 0,
         }]);
       }
@@ -107,12 +111,15 @@ for (const width of WIDTHS) {
       await expect(link).toHaveAttribute("href", "/app/settings/team");
     });
 
-    test(`UIC-B2 Settings > KEY counts one member as "1 team member" (${width})`, async ({ page }) => {
+    test(`UIC-B2 Settings > KEY counts one login as "1 team member" and booking staff apart (${width})`, async ({ page }) => {
       await page.goto("/app/settings/ai");
       const main = page.locator("main").first();
       await expect(main.getByText("Ana Login").first()).toBeVisible({ timeout: 15_000 });
       const text = (await main.innerText()).replace(/\s+/g, " ");
       expect(text).toMatch(/(?<!\d)1 team member(?![a-z])/i);
+      // R1 (review A, D-303): booking staff are counted apart from team members.
+      expect(text).toMatch(/(?<!\d)1 booking staff(?![a-z])/i);
+      expect(text).not.toMatch(/(?<!\d)2 team members/i);
       expect(text).not.toMatch(/\bL4\b|Manager-tier|tier-4/i);
       await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("KEY AI");
     });
