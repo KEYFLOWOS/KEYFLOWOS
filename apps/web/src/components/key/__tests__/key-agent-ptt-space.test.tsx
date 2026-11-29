@@ -15,12 +15,23 @@
  *   PS-04  control     Space on the page itself still starts push-to-talk, and releasing it ends it
  *   PS-05  control     text fields keep Space, as before
  *   PS-06  control     with KEY off (KEY_DISABLED) nothing takes Space anywhere, as before
+ *   PS-09  RED-BEFORE  (R1) while a modal dialog is open (aria-modal="true") push-to-talk does not start: not on the
+ *                      dialog's own surface or text, and not on the page behind it, which is inert (a click on the
+ *                      dialog's padding leaves focus on <body>). A panel that is not modal is part of the page, and
+ *                      still starts it
+ *   PS-10  RED-BEFORE  (R1) the window losing focus ends push-to-talk: the key's release went to another window, so the
+ *                      overlay would stay, and the next Space, wherever it was, would be taken as that release
+ *   PS-11  RED-BEFORE  (R1) so does the tab being hidden
+ *   PS-12  RED-BEFORE  (R1) hooks/use-push-to-talk.ts, a second copy of this listener that nothing used, is gone, and
+ *                      nothing imports it
  *   PS-08  pin         a repeat on its own never starts push-to-talk
  *   PS-07  RED-BEFORE  a held Space repeats: while push-to-talk is on, the repeats are cancelled too (the page does
  *                      not scroll under the overlay); a repeat on a control stays the control's
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ReactNode } from "react";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
@@ -56,7 +67,7 @@ function answer(input: RequestInfo | URL): Promise<Response> {
 }
 
 /** One of every kind of control Space presses, and things that are not controls. */
-function Controls() {
+function Controls({ withModal = false }: { withModal?: boolean }) {
   return (
     <main>
       <button type="button" data-testid="button">Save</button>
@@ -87,6 +98,14 @@ function Controls() {
       <select data-testid="select"><option>One</option></select>
       <div contentEditable suppressContentEditableWarning data-testid="editable">Edit me</div>
       <p data-testid="text">Plain text</p>
+      {withModal && (
+        <div role="dialog" aria-modal="true" aria-label="New contact" tabIndex={-1} data-testid="modal">
+          <p data-testid="modal-text">Add a contact</p>
+        </div>
+      )}
+      <div role="dialog" aria-label="A panel that is not modal" tabIndex={-1} data-testid="panel">
+        <p data-testid="panel-text">Notes</p>
+      </div>
       <div data-testid="plain">A plain box</div>
       <div
         role="row"
@@ -102,13 +121,13 @@ function Controls() {
 
 const settle = (ms = 120) => act(async () => { await new Promise((r) => setTimeout(r, ms)); });
 
-async function mount() {
+async function mount(withModal = false) {
   render(
     <Providers>
       <TtsProvider>
         <KeyChatProvider>
           <KeyAgent />
-          <Controls />
+          <Controls withModal={withModal} />
         </KeyChatProvider>
       </TtsProvider>
     </Providers>,
@@ -216,6 +235,88 @@ describe("FU-KEY-PTT-SPACE-SWALLOWED: with KEY on, Space belongs to the control 
     await mount();
     expect(fireEvent.keyDown(screen.getByTestId("plain"), { key: " ", code: "Space", repeat: true }), "a repeat with push-to-talk off is left alone").toBe(true);
     expect(overlay()).toBeNull();
+  });
+});
+
+describe("FU-KEY-PTT-SPACE-SWALLOWED R1: modal dialogs, a window that loses focus, and the unused hook", () => {
+  it.each(["modal", "modal-text", "plain", "text"])("PS-09 RED-BEFORE: with a modal dialog open, Space on %s does not start push-to-talk and is not cancelled", async (id) => {
+    await mount(true);
+    expect(space(screen.getByTestId(id))).toEqual({ down: true, up: true });
+    expect(overlay(), "no push-to-talk over a modal dialog").toBeNull();
+  });
+
+  it("PS-09 RED-BEFORE: with a modal dialog open and focus on the page itself (a click on the dialog's padding leaves it there), Space does not start push-to-talk", async () => {
+    await mount(true);
+    expect(space(document.body)).toEqual({ down: true, up: true });
+    expect(overlay()).toBeNull();
+  });
+
+  it("PS-09 control: a control inside the modal dialog keeps Space", async () => {
+    await mount(true);
+    expect(space(screen.getByTestId("button"))).toEqual({ down: true, up: true });
+  });
+
+  it.each(["panel", "panel-text"])("PS-09 control: Space on %s (a dialog that is not modal) still starts push-to-talk", async (id) => {
+    await mount();
+    expect(fireEvent.keyDown(screen.getByTestId(id), { key: " ", code: "Space" })).toBe(false);
+    expect(overlay()).not.toBeNull();
+    fireEvent.keyUp(screen.getByTestId(id), { key: " ", code: "Space" });
+  });
+
+  it("PS-10 RED-BEFORE: the window losing focus ends push-to-talk; the next Space is not taken as its release", async () => {
+    await mount();
+    expect(fireEvent.keyDown(screen.getByTestId("plain"), { key: " ", code: "Space" })).toBe(false);
+    expect(overlay()).not.toBeNull();
+    // The key is released in another window: no keyup reaches this one.
+    fireEvent.blur(window);
+    await settle(400);
+    expect(overlay(), "the overlay goes when the window loses focus").toBeNull();
+    // Back in the window: a Space typed in a field is the field's, down and up.
+    expect(space(screen.getByTestId("input")), "the next Space is not cancelled").toEqual({ down: true, up: true });
+    // And the page starts push-to-talk afresh.
+    expect(fireEvent.keyDown(screen.getByTestId("plain"), { key: " ", code: "Space" })).toBe(false);
+    expect(overlay()).not.toBeNull();
+    fireEvent.keyUp(screen.getByTestId("plain"), { key: " ", code: "Space" });
+  });
+
+  it("PS-11 RED-BEFORE: the tab being hidden ends push-to-talk", async () => {
+    await mount();
+    expect(fireEvent.keyDown(screen.getByTestId("plain"), { key: " ", code: "Space" })).toBe(false);
+    expect(overlay()).not.toBeNull();
+    const hidden = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    fireEvent(document, new Event("visibilitychange"));
+    await settle(400);
+    expect(overlay(), "the overlay goes when the tab is hidden").toBeNull();
+    expect(fireEvent.keyUp(screen.getByTestId("input"), { key: " ", code: "Space" }), "a later keyup is not cancelled").toBe(true);
+    hidden.mockRestore();
+  });
+
+  it("PS-11 control: the tab becoming visible again does not end a push-to-talk that is on", async () => {
+    await mount();
+    expect(fireEvent.keyDown(screen.getByTestId("plain"), { key: " ", code: "Space" })).toBe(false);
+    fireEvent(document, new Event("visibilitychange")); // visibilityState is "visible" in jsdom
+    await settle(100);
+    expect(overlay(), "still on").not.toBeNull();
+    fireEvent.keyUp(screen.getByTestId("plain"), { key: " ", code: "Space" });
+  });
+
+  it("PS-12 RED-BEFORE: the unused hook is gone, and no source file imports it", () => {
+    const src = join(__dirname, "..", "..", "..");
+    expect(existsSync(join(src, "hooks", "use-push-to-talk.ts")), "hooks/use-push-to-talk.ts").toBe(false);
+    const importers: string[] = [];
+    let read = 0;
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) { if (name !== "node_modules") walk(path); continue; }
+        if (!/\.(tsx?|jsx?)$/.test(name) || path === __filename) continue;
+        read += 1;
+        if (/use-push-to-talk|usePushToTalk/.test(readFileSync(path, "utf8"))) importers.push(path.slice(src.length + 1));
+      }
+    };
+    walk(src);
+    expect(read, "source files read").toBeGreaterThan(500);
+    expect(importers).toEqual([]);
   });
 });
 
