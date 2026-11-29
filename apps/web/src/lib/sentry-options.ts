@@ -25,8 +25,20 @@ function sampleRate(value: string | undefined): number {
  * src/__tests__/sentry-scrub.test.ts. Each pattern's first group is kept; the segment after it is masked. Matching is
  * case-blind, takes doubled or encoded (%2F) slashes, and a path written with no leading slash ("GET pay/link/…").
  */
-/** A path separator: one or more slashes (JSON-escaped ones too, P323 R3), or an encoded one. */
-const SEP = String.raw`(?:(?:\\?\/)+|%2[fF])`;
+let separators = 0;
+/**
+ * A path separator: a run of slashes or backslashes (JSON-escaped slashes, and the backslash a browser reads as a
+ * slash: P323 R3, R4), with any "./" segments in it (R4: /quote/./X), or an encoded slash. P323 R4 (review A item 2,
+ * availability): the run is matched atomically (a lookahead capture, then its backreference), so it is never
+ * re-tried shorter; with the lookbehind in `mask` (a run is entered only at its first character) every census pattern
+ * is linear on a run of slashes, where it was quadratic. Each use gets its own group name.
+ */
+function sep(): string {
+  const group = `sep${(separators += 1)}`;
+  return String.raw`(?:(?=(?<${group}>(?:[\\/](?:\.[\\/])*)+))\k<${group}>|%2[fF])`;
+}
+/** Where a path's first part may start: after a separator entered at its first character, or at a word's start. */
+const START = () => String.raw`(?:(?<![\\/])${sep()}|(?<![\w.%\\/-]))`;
 /** One path segment: up to a separator, a query, a fragment, whitespace, a quote or a backslash. */
 const SEGMENT = String.raw`(?:(?!%2[fF])[^/\\?#\s"'<>])+`;
 /** Any one segment, where a path has a segment that is not the token (a campaign id, a contact id). */
@@ -39,14 +51,14 @@ const ANY = Symbol("any segment");
 function mask(...parts: Array<string | typeof ANY>): RegExp {
   const name = (part: string | typeof ANY) => (part === ANY ? SEGMENT : part.replace(/[-.]/g, (c) => `\\${c}`));
   const [first, ...rest] = parts;
-  const prefix = String.raw`(?:${SEP}|(?<![\w.%-]))` + name(first) + rest.map((part) => SEP + name(part)).join("");
+  const prefix = START() + name(first) + rest.map((part) => sep() + name(part)).join("");
   // P323 R3: the token is masked past whitespace too ("/pay/link/ tok_…", a line break).
-  return new RegExp(String.raw`(${prefix}${SEP})\s*${SEGMENT}`, "gi");
+  return new RegExp(String.raw`(${prefix}${sep()})\s*${SEGMENT}`, "gi");
 }
 export const TOKEN_PATHS: ReadonlyArray<readonly [string, RegExp]> = [
   ["web: /pay/link/[token]", mask("pay", "link")],
   // Any /pay/<id> but /pay/link itself (the pay-link page's own segment).
-  ["web: /pay/[invoiceId]", new RegExp(String.raw`((?:${SEP}|(?<![\w.%-]))pay${SEP})\s*(?!link(?:[/?#\s"'<>%]|$))${SEGMENT}`, "gi")],
+  ["web: /pay/[invoiceId]", new RegExp(String.raw`(${START()}pay${sep()})\s*(?!link(?:[/\\?#\s"'<>%]|$))${SEGMENT}`, "gi")],
   ["web: /widgets/pay/[invoiceId]", mask("widgets", "pay")],
   ["web: /order/[token]", mask("order")],
   ["web: /public/invoice/[token]", mask("public", "invoice")],
@@ -81,7 +93,7 @@ const URL_OR_PATH = /(?:(?<![\w+.-])[a-z][a-z0-9+.-]{0,15}:\/\/|(?<![\w:/.@%-])\
 /** The names a secret is carried under, in a pair (P323 R3: cookie, jwt, sig, hash, pin, cvv, card, pass…). */
 const SECRET_NAME = String.raw`[\w-]{0,40}?(?:token|secret|pass(?:word|wd|phrase)?|pwd|api[-_]?key|apikey|key|otp|invite|sig(?:nature)?|session(?:[-_]?id)?|code|email|auth|state|payerid|cookie|jwt|hash|pin|cvc|cvv|card|credentials?|bearer)`;
 /** `"name": "value"` (JSON). */
-const SECRET_JSON = new RegExp(String.raw`"(${SECRET_NAME})"\s*:\s*"[^"]*"`, "gi");
+const SECRET_JSON = new RegExp(String.raw`"(${SECRET_NAME})"\s*:\s*"(?:[^"\\]|\\.)*"`, "gi"); // R4: escaped quotes too
 /**
  * `name=value`, `name: value`, `name => value` and `name is value` (P323 R3), the value quoted (single, double,
  * JSON-escaped double) or up to a separator. A name starts a word, so it is tried once per word.
@@ -95,8 +107,13 @@ const SECRET_PAIR = new RegExp(
  * P323 R3: an Authorization header written as text, whatever its scheme: the credential and every `name=value`
  * parameter after it (Digest's username=…, response=…). The text after it stays.
  */
-const AUTH_LINE = /(?<![\w-])((?:proxy-)?authorization)(\s*:\s*)(?:[a-z][\w-]*\s+)?[^\s,;"'<>]+(?:\s*,\s*[\w-]+=(?:"[^"\n]*"|[^\s,;"'<>]*))*/gi;
+const AUTH_LINE = /(?<![\w-])((?:proxy-)?authorization)(\s*[:=]\s*)(?:[a-z][\w-]*\s+)?[^\s,;"'<>]+(?:\s*,\s*[\w-]+=(?:"[^"\n]*"|[^\s,;"'<>]*))*/gi;
 /** P323 R3: a Cookie or Set-Cookie header written as text: every cookie and attribute in it, to the end of the line. */
+/**
+ * P323 R4 (review A item 4): a compound secret name and its value with no "=" or ":" between them ("access_token X",
+ * "client_secret X"). Only compound names (a prefix, then _ or -), so "the token expired" is left alone.
+ */
+const COMPOUND_PAIR = /(?<![\w-])([\w-]{0,40}[_-](?:token|secret|key|password))([ \t]+)(?!(?:is|=>?|:)(?:\s|$))[^\s&#"'<>,;}\\[]+/gi;
 const COOKIE_LINE = /(?<![\w-])((?:set-)?cookie)(\s*:\s*)[^\r\n]*/gi;
 /** A JSON Web Token anywhere: three base64url parts, the first a JSON header ("eyJ"); signed or not (P323 R3). */
 const JWT = /(?<![\w-])eyJ[\w-]{4,}\.[\w-]{4,}\.[\w-]*/g;
@@ -107,11 +124,13 @@ const CREDENTIAL = /\b(Bearer|Basic)\s+[\w.~+/=-]+/gi;
  * outside the local part's class before it, so no two starts scan the same run (P323 R3: no length bounds, so a long
  * local part is masked too).
  */
-const EMAIL = /(?<![\w.+-])[\w.+-]+(?:@|%40)[\w-]+(?:\.[\w-]+)+/gi;
+const EMAIL = /(?<![\p{L}\p{N}_.+-])[\p{L}\p{N}_.+-]+(?:@|%40)[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)+/giu; // R4: any script
 /** A key whose value is a secret, whatever the value looks like (F3), by any part of its name. */
 const SECRET_KEY = /token|secret|password|passwd|passphrase|pwd|authorization|cookie|api[-_]?key|session|otp|signature|credential|jwt|cvv/i;
 /** P323 R3: a key whose value is a secret by one of its words (camelCase, -, _ or . apart): "pin", not "shipping". */
 const SECRET_KEY_WORDS = new Set(["key", "pass", "pin", "sig", "hash", "card", "bearer", "auth", "cvc"]);
+/** P323 R4 (review A item 5): keys that are a secret only as the whole name (an OAuth code and state): not status_code. */
+const SECRET_KEY_EXACT = /^(?:code|state|oauth[-_]?(?:code|state)|auth[-_]?code)$/i;
 /**
  * Keys dropped wherever they are (F1; review A R2 item 2): a query, a fragment or a request header in span, trace and
  * breadcrumb data, and Next's router state (next-router-state-tree: URL-encoded JSON of the route's params, such as
@@ -142,7 +161,8 @@ const cut = (text: string) => (text.length > SCRUB_MAX_CHARS ? text.slice(0, SCR
  */
 function decoded(text: string): string {
   let out = text;
-  for (let pass = 0; pass < 3 && /%[0-9a-f]{2}/i.test(out); pass += 1) {
+  // P323 R4 (review A item 5): until it is stable, up to 8 times (5 levels were seen: %2525252540).
+  for (let pass = 0; pass < 8 && /%[0-9a-f]{2}/i.test(out); pass += 1) {
     const next = out.replace(/(?:%[0-9a-f]{2})+/gi, (run) => {
       try {
         return decodeURIComponent(run);
@@ -151,7 +171,8 @@ function decoded(text: string): string {
       }
     });
     if (next === out) break;
-    out = cut(next);
+    // Decoding only shortens (an escape of 3 characters is at most 1), so no cut is needed after it.
+    out = next;
   }
   return out;
 }
@@ -174,6 +195,7 @@ export function scrubUrl(text: string): string {
   out = cut(out.replace(CREDENTIAL, "$1 [Filtered]"));
   out = cut(out.replace(JWT, "[Filtered]"));
   out = cut(out.replace(SECRET_PAIR, "$1$2[Filtered]"));
+  out = cut(out.replace(COMPOUND_PAIR, "$1$2[Filtered]"));
   return cut(scrubEmails(out));
 }
 
@@ -184,7 +206,7 @@ export function scrubEmails(text: string): string {
 
 /** A key whose value is filtered whole: by any part of its name, or by one of its words. */
 function secretKey(name: string): boolean {
-  if (SECRET_KEY.test(name)) return true;
+  if (SECRET_KEY.test(name) || SECRET_KEY_EXACT.test(name)) return true;
   const words = cut(name).replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/);
   return words.some((word) => SECRET_KEY_WORDS.has(word));
 }
@@ -261,7 +283,7 @@ function scrubDeep(value: unknown, walk: Walk, depth = 0, key = ""): unknown {
  * An error or a transaction event, scrubbed. The request (F1) loses its cookies, body, query string and server
  * environment outright (no value-shaped scrub can tell a session cookie or a JSON body from data); its headers, as
  * every `headers` object, keep only HEADER_ALLOW's; the user (if one is ever set) loses its IP address (P323 R3); then
- * every remaining value is scrubbed.
+ * every remaining value is scrubbed (all but sdkProcessingMetadata, the SDK's own state, which is never sent).
  */
 export function scrubEvent<T>(event: T): T {
   if (!event || typeof event !== "object") return event;
@@ -276,7 +298,11 @@ export function scrubEvent<T>(event: T): T {
     const { ip_address: _ip, ...rest } = user as Record<string, unknown>;
     copy.user = rest;
   }
-  return scrubDeep(copy, walkOf(EVENT_LIMITS)) as T;
+  // P323 R4 (review A item 1, BLOCKER): the SDK's own processing state (live Scope objects: client, options,
+  // integrations, OTel) is never walked. It is handed back as it is; the SDK strips it before anything is sent.
+  const { sdkProcessingMetadata, ...sent } = copy;
+  const out = scrubDeep(sent, walkOf(EVENT_LIMITS)) as Record<string, unknown>;
+  return ("sdkProcessingMetadata" in copy ? { ...out, sdkProcessingMetadata } : out) as T;
 }
 
 /** A breadcrumb, scrubbed: its data.url, data.from, data.to and message, as every other value in it. */
