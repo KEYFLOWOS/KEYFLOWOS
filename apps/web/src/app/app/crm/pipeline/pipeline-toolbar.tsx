@@ -563,7 +563,7 @@ function AddContactControl({
   const firstRef = useRef<HTMLInputElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
-  useOverlayLayer(open, dialogRef, () => setOpen(false));
+  useOverlayLayer(open && mounted && Boolean(onQuickCreate), dialogRef, () => setOpen(false));
 
   useEffect(() => setMounted(true), []);
 

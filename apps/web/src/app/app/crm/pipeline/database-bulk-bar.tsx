@@ -95,7 +95,7 @@ function DatabaseBulkBarInner({
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState("");
 
-  useOverlayLayer(Boolean(activeBulkAction), barRef, () => onSetBulkAction(null));
+  useOverlayLayer(Boolean(activeBulkAction && selectedCount > 0), barRef, () => onSetBulkAction(null));
   useOverlayLayer(showDeleteConfirm, deleteDialogRef, () => {
     setShowDeleteConfirm(false);
     setDeleteConfirmText("");

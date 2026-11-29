@@ -81,7 +81,7 @@ export function PipelineViewsPicker({
     return () => { cancelled = true; };
   }, [businessId]);
 
-  useOverlayLayer(open, wrapperRef, () => {
+  useOverlayLayer(open && Boolean(businessId), wrapperRef, () => {
     if (renamingId) {
       setRenamingId(null);
     } else {

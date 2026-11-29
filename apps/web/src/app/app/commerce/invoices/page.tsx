@@ -90,10 +90,6 @@ export default function InvoicesHubPage() {
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // A row's menu closes on Escape via overlay-stack, keeping the app's global Escape
-  // ("go back", hooks/use-keyboard-shortcuts.ts) from leaving the list (journey D8).
-  useOverlayLayer(Boolean(menuOpenId), menuRef, () => setMenuOpenId(null));
-
   const mountedRef = useRef(true);
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
 
@@ -168,6 +164,11 @@ export default function InvoicesHubPage() {
   const totalPages = Math.max(1, Math.ceil(searchFiltered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const paginated = searchFiltered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  // A row's menu closes on Escape via overlay-stack, keeping the app's global Escape
+  // ("go back", hooks/use-keyboard-shortcuts.ts) from leaving the list (journey D8).
+  const isMenuMounted = !loading && Boolean(menuOpenId && paginated.some((inv) => inv.id === menuOpenId));
+  useOverlayLayer(isMenuMounted, menuRef, () => setMenuOpenId(null));
 
   // Stats. V1-29b-REFUND-READERS (review V36-CR-1): each invoice's balance is
   // the shared contract over the rows the list route serves

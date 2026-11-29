@@ -320,6 +320,7 @@ export const ProductFormModal = React.memo(function ProductFormModal({
   }, [productForm.name, productForm.price, productForm.description, imagePreview]);
 
   const handleClose = useCallback(() => {
+    if (saving) return;
     if (hasUnsavedData && !editingProductId) {
       const confirmed = window.confirm(
         "You have unsaved changes. Are you sure you want to close?",
@@ -327,7 +328,7 @@ export const ProductFormModal = React.memo(function ProductFormModal({
       if (!confirmed) return;
     }
     onClose();
-  }, [hasUnsavedData, editingProductId, onClose]);
+  }, [saving, hasUnsavedData, editingProductId, onClose]);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   useOverlayLayer(open, dialogRef, handleClose);

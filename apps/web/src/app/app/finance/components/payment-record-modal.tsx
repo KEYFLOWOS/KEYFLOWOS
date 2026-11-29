@@ -16,7 +16,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { SideSheet } from "../../commerce/components/side-sheet";
-import { useOverlayLayer } from "@/components/ui/overlay-stack";
+import { isTopmostModalLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 import { formatCurrency } from "@/lib/currency";
 import type { Invoice } from "@/lib/client";
 import { getInvoice, recordPaymentFromEvidence } from "@/lib/client";
@@ -194,12 +194,46 @@ export function PaymentRecordModal({ invoice, businessId, onClose, onSubmit, loa
   const [overpay, setOverpay] = useState<{ amount: number; remaining: number } | null>(null);
   const overpayRef = useRef<HTMLDivElement>(null);
   const drivePickerRef = useRef<HTMLDivElement>(null);
-  useOverlayLayer(Boolean(invoice && overpay), overpayRef, () => {
+  const overpayOpen = Boolean(invoice && overpay);
+  const drivePickerOpen = Boolean(invoice && showDrivePicker && businessId);
+  useOverlayLayer(overpayOpen, overpayRef, () => {
     if (!loading) setOverpay(null);
   });
-  useOverlayLayer(Boolean(invoice && showDrivePicker && businessId), drivePickerRef, () => {
+  useOverlayLayer(drivePickerOpen, drivePickerRef, () => {
     setShowDrivePicker(false);
   });
+
+  useEffect(() => {
+    if (!overpayOpen && !drivePickerOpen) return;
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const activeContainer =
+        (drivePickerOpen && isTopmostModalLayer(drivePickerRef.current) && drivePickerRef.current) ||
+        (overpayOpen && isTopmostModalLayer(overpayRef.current) && overpayRef.current) ||
+        null;
+      if (!activeContainer) return;
+      const focusable = Array.from(
+        activeContainer.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey) {
+        if (!active || active === first || !activeContainer.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !activeContainer.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleTab);
+    return () => document.removeEventListener("keydown", handleTab);
+  }, [overpayOpen, drivePickerOpen]);
 
   const handleClose = () => {
     setAmount("");

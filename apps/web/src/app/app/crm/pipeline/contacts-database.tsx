@@ -21,7 +21,7 @@ import {
 import type { LocalContact } from "@/lib/contacts-db";
 import type { ExportFormat } from "@/lib/contacts-export";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { useOverlayLayer } from "@/components/ui/overlay-stack";
+import { isTopmostModalLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 import { useDatabaseState, ALL_COLUMNS } from "./hooks/use-database-state";
 import type { ColumnKey } from "./hooks/use-database-state";
 import { DatabaseTable } from "./database-table";
@@ -157,7 +157,7 @@ export function ContactsDatabase({
   useEffect(() => {
     if (!db.showExport) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Tab" && exportDialogRef.current) {
+      if (e.key === "Tab" && exportDialogRef.current && isTopmostModalLayer(exportDialogRef.current)) {
         const focusable = exportDialogRef.current.querySelectorAll<HTMLElement>(
           'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
         );
