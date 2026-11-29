@@ -282,7 +282,7 @@ export class IdentityPasswordService {
   async completeReset(
     accessToken: string,
     newPassword: string,
-  ): Promise<{ userId: string; email: string; providerSignedOut: boolean }> {
+  ): Promise<{ userId: string; email: string; providerSignedOut: boolean; pushCleaned: boolean }> {
     const user = await this.auth.getUserFromToken(accessToken);
     if (!user?.id) {
       throw new UnauthorizedException(INVALID_RESET_LINK);
@@ -341,7 +341,7 @@ export class IdentityPasswordService {
     await this.bestEffort(userId, 'write the logout cutoff', () =>
       this.redis.setex(logoutRevocationKey(userId), LOGOUT_REVOCATION_TTL_SECONDS, logoutRevocationValue(Date.now())),
     );
-    await this.bestEffort(userId, 'remove push subscriptions after password reset', () =>
+    const pushCleaned = await this.bestEffort(userId, 'remove push subscriptions after password reset', () =>
       this.prisma.client.pushSubscription.deleteMany({ where: { userId } }),
     );
     if (email) {
@@ -393,7 +393,7 @@ export class IdentityPasswordService {
       this.logger.log(`D-113: password reset for ${userId} after the sign-in cutoff: reset ${recorded}, clearing ${cleared}`);
     });
 
-    return { userId, email, providerSignedOut };
+    return { userId, email, providerSignedOut, pushCleaned };
   }
 
   /**
@@ -518,13 +518,20 @@ export class IdentityPasswordService {
   }
 
   /** A write after the password is set: logged on failure, never thrown. */
-  private async bestEffort(userId: string, what: string, write: () => Promise<unknown>): Promise<void> {
+  private async bestEffort(
+    userId: string,
+    what: string,
+    write: () => Promise<unknown>,
+    op = 'Password reset',
+  ): Promise<boolean> {
     try {
       await write();
+      return true;
     } catch (err) {
       this.logger.error(
-        `Password reset for ${userId}: could not ${what} (${err instanceof Error ? err.message : String(err)})`,
+        `${op} for ${userId}: could not ${what} (${err instanceof Error ? err.message : String(err)})`,
       );
+      return false;
     }
   }
 
@@ -601,7 +608,7 @@ export class IdentityPasswordService {
     /** Verifies the current password. Injected so this service does not depend
      *  on the signup service, which would be a cycle. */
     verifyCurrent: (email: string, password: string) => Promise<unknown>;
-  }): Promise<{ providerSignedOut: boolean }> {
+  }): Promise<{ providerSignedOut: boolean; pushCleaned: boolean }> {
     if (args.currentPassword === args.newPassword) {
       throw new BadRequestException('The new password must be different from the current one');
     }
@@ -642,10 +649,13 @@ export class IdentityPasswordService {
     const providerSignedOut = await this.revokeProviderSessions(args.accessToken, 'others', args.userId, 'Password change');
 
     await this.admin.updateUserPassword(args.userId, args.newPassword);
-    await this.bestEffort(args.userId, 'remove push subscriptions after password change', () =>
-      this.prisma.client.pushSubscription.deleteMany({ where: { userId: args.userId } }),
+    const pushCleaned = await this.bestEffort(
+      args.userId,
+      'remove push subscriptions after password change',
+      () => this.prisma.client.pushSubscription.deleteMany({ where: { userId: args.userId } }),
+      'Password change',
     );
-    return { providerSignedOut };
+    return { providerSignedOut, pushCleaned };
   }
 
   /** Reject a redirect that would send a recovery link off-site. */

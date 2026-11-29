@@ -207,6 +207,7 @@ describe('password recovery — completing', () => {
       userId: 'u1',
       email: 'person@example.com',
       providerSignedOut: true,
+      pushCleaned: true,
     });
     // SupabaseAdminService.signOut reports failure by resolving false.
     const failing = build({ admin: { signOut: vi.fn(async () => false) } });
@@ -329,7 +330,7 @@ describe('password recovery — completing', () => {
     it('positive control: a recovery-link token of an active user, with no logout on record, resets — in the AMREntry form and the RFC-8176 string form', async () => {
       for (const token of [recoveryJwt(NOW_S - 60), jwt({ iat: NOW_S - 60, exp: NOW_S + 3540, amr: ['recovery'] })]) {
         const h = build();
-        await expect(h.svc.completeReset(token, PW)).resolves.toEqual({ userId: 'u1', email: 'person@example.com', providerSignedOut: true });
+        await expect(h.svc.completeReset(token, PW)).resolves.toEqual({ userId: 'u1', email: 'person@example.com', providerSignedOut: true, pushCleaned: true });
         expect(h.redis.get).toHaveBeenCalledWith('auth:revoked:user:u1');
         expect(h.admin.signOut).toHaveBeenCalledWith(token, 'global');
         expect(h.admin.updateUserPassword).toHaveBeenCalledWith('u1', PW);
@@ -464,7 +465,7 @@ describe('password recovery — completing', () => {
 
         vi.setSystemTime(NOW_MS + 120_000);
         const token = implicitRecoveryJwt(NOW_S + 90);
-        await expect(h.svc.completeReset(token, PW)).resolves.toEqual({ userId: 'u1', email: EMAIL, providerSignedOut: true });
+        await expect(h.svc.completeReset(token, PW)).resolves.toEqual({ userId: 'u1', email: EMAIL, providerSignedOut: true, pushCleaned: true });
         expect(h.admin.signOut).toHaveBeenCalledWith(token, 'global');
         expect(h.admin.updateUserPassword).toHaveBeenCalledWith('u1', PW);
         expect(h.redis.store.has(recoveryRequestKey(EMAIL)), 'the request record is consumed').toBe(false);
@@ -762,7 +763,7 @@ describe('changing a password while signed in', () => {
     const { svc, admin } = build();
     await expect(
       svc.changePassword({ ...base, verifyCurrent: vi.fn(async () => undefined) }),
-    ).resolves.toEqual({ providerSignedOut: true });
+    ).resolves.toEqual({ providerSignedOut: true, pushCleaned: true });
     expect(admin.signOut).toHaveBeenCalledWith('callers-access-jwt', 'others');
     expect(admin.signOut).not.toHaveBeenCalledWith('u1', expect.anything());
   });
@@ -771,7 +772,7 @@ describe('changing a password while signed in', () => {
     const { svc, admin } = build();
     await expect(
       svc.changePassword({ ...base, accessToken: null, verifyCurrent: vi.fn(async () => undefined) }),
-    ).resolves.toEqual({ providerSignedOut: false });
+    ).resolves.toEqual({ providerSignedOut: false, pushCleaned: true });
     expect(admin.updateUserPassword).toHaveBeenCalledWith('u1', base.newPassword);
     expect(admin.signOut).not.toHaveBeenCalled();
   });
@@ -784,12 +785,12 @@ describe('changing a password while signed in', () => {
     });
     await expect(
       svc.changePassword({ ...base, verifyCurrent: vi.fn(async () => undefined) }),
-    ).resolves.toEqual({ providerSignedOut: false });
+    ).resolves.toEqual({ providerSignedOut: false, pushCleaned: true });
     // SupabaseAdminService.signOut reports failure by resolving false.
     const failing = build({ admin: { signOut: vi.fn(async () => false) } });
     await expect(
       failing.svc.changePassword({ ...base, verifyCurrent: vi.fn(async () => undefined) }),
-    ).resolves.toEqual({ providerSignedOut: false });
+    ).resolves.toEqual({ providerSignedOut: false, pushCleaned: true });
   });
 
   it("revokes the other sessions BEFORE setting the password: GoTrue's admin update ends every session itself, so a sign-out sent after it is refused (R0-ID-F4 review F4-A / CR-1)", async () => {
@@ -825,7 +826,16 @@ describe('changing a password while signed in', () => {
     const { svc, admin } = build({ admin: { signOut: vi.fn(async () => false) } });
     await expect(
       svc.changePassword({ ...base, verifyCurrent: vi.fn(async () => undefined) }),
-    ).resolves.toEqual({ providerSignedOut: false });
+    ).resolves.toEqual({ providerSignedOut: false, pushCleaned: true });
     expect(admin.updateUserPassword).toHaveBeenCalledWith('u1', base.newPassword);
+  });
+
+  it('P361: reports pushCleaned: false without throwing when push cleanup fails after password change', async () => {
+    const { svc } = build({
+      pushSubscription: { deleteMany: vi.fn(async () => { throw new Error('db reset'); }) },
+    });
+    await expect(
+      svc.changePassword({ ...base, verifyCurrent: vi.fn(async () => undefined) }),
+    ).resolves.toEqual({ providerSignedOut: true, pushCleaned: false });
   });
 });

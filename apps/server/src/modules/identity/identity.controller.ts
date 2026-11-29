@@ -544,7 +544,7 @@ export class IdentityController {
     }
 
     try {
-      const { providerSignedOut } = await this.passwordSvc.changePassword({
+      const { providerSignedOut, pushCleaned } = await this.passwordSvc.changePassword({
         userId: user.id,
         email: user.email,
         currentPassword: body.currentPassword,
@@ -555,9 +555,12 @@ export class IdentityController {
         // keeps the password service free of a dependency on it.
         verifyCurrent: (email, password) => this.signupSvc.signInWithPassword(email, password),
       });
+      const changeFailed: string[] = [];
+      if (!providerSignedOut) changeFailed.push('provider_signout');
+      if (!pushCleaned) changeFailed.push('push_subscriptions');
       await this.authSec.audit({
         event: 'password_changed', outcome: 'success', email: user.email, userId: user.id, ip, userAgent: ua,
-        reason: providerSignedOut ? undefined : 'revocation_incomplete: provider_signout',
+        reason: changeFailed.length > 0 ? `revocation_incomplete: ${changeFailed.join(', ')}` : undefined,
       });
       return { status: 'ok', message: 'Password updated. Other sessions have been signed out.' };
     } catch (err) {
@@ -709,10 +712,13 @@ export class IdentityController {
     }
 
     try {
-      const { userId, email, providerSignedOut } = await this.passwordSvc.completeReset(body.accessToken, body.password);
+      const { userId, email, providerSignedOut, pushCleaned } = await this.passwordSvc.completeReset(body.accessToken, body.password);
+      const resetFailed: string[] = [];
+      if (!providerSignedOut) resetFailed.push('provider_signout');
+      if (!pushCleaned) resetFailed.push('push_subscriptions');
       await this.authSec.audit({
         event: 'password_reset_completed', outcome: 'success', email, userId, ip, userAgent: ua,
-        reason: providerSignedOut ? undefined : 'revocation_incomplete: provider_signout',
+        reason: resetFailed.length > 0 ? `revocation_incomplete: ${resetFailed.join(', ')}` : undefined,
       });
       return { status: 'ok', message: 'Password updated. Please sign in.' };
     } catch (err) {
