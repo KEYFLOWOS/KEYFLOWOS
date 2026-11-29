@@ -143,7 +143,7 @@ const jwt = (sub: string, n: number) => `h.${Buffer.from(JSON.stringify({ sub, n
 const A1 = jwt("user_A", 1);
 const A2 = jwt("user_A", 2);
 const B1 = jwt("user_B", 1);
-const signOutRequests = (sent: Array<{ path: string }>) => sent.filter((s) => /\/identity\/logout$|\/identity\/refresh$|\/push\/unsubscribe$/.test(s.path));
+const signOutRequests = <T extends { path: string }>(sent: T[]) => sent.filter((s) => /\/identity\/logout$|\/identity\/refresh$|\/push\/unsubscribe$/.test(s.path));
 
 describe("P241 R4: sign-out goes by the member, before and after the logout (review of 7b5fff8d)", () => {
   it("SO4-01 RED-BEFORE: A's own token refreshed during the wait: A is logged out and the session cleared", async () => {
@@ -180,7 +180,7 @@ describe("P241 R4: sign-out goes by the member, before and after the logout (rev
 
     // At 7b5fff8d: no logout at all, so A's other sessions (every device) were never revoked.
     expect(sent.filter((s) => s.path.endsWith("/identity/logout")).map((s) => s.auth)).toEqual([`Bearer ${A1}`]);
-    expect(signOutRequests(sent).filter((s) => (s as { auth: string | null }).auth === `Bearer ${B1}`), "a sign-out request with B's bearer").toEqual([]);
+    expect(signOutRequests(sent).filter((s) => s.auth === `Bearer ${B1}`), "a sign-out request with B's bearer").toEqual([]);
     expect(window.localStorage.getItem("kf_token")).toBe(B1);
     expect(nav.router.push).toHaveBeenCalledWith("/auth/login");
   });
