@@ -105,29 +105,66 @@ export function mergeQueueProblems(workflowTexts) {
 
   // P317a: branch-divergence.yml must execute a real divergence check on merge_group
   // (not skip every divergence job and report a green no-op).
-  const isUnnegatedMergeGroupExpr = (expr) => {
-    const trimmed = String(expr || '')
+  const continueOnErrorMayBeTrue = (v) => v !== undefined && v !== false;
+  const splitTopLevelOr = (expr) => {
+    const parts = [];
+    let depth = 0;
+    let quote = null;
+    let start = 0;
+    for (let i = 0; i < expr.length; i += 1) {
+      const ch = expr[i];
+      if (quote) {
+        if (ch === quote) {
+          if (quote === "'" && expr[i + 1] === "'") {
+            i += 1;
+          } else {
+            quote = null;
+          }
+        }
+        continue;
+      }
+      if (ch === "'" || ch === '"') {
+        quote = ch;
+        continue;
+      }
+      if (ch === '(') {
+        depth += 1;
+      } else if (ch === ')') {
+        depth -= 1;
+        if (depth < 0) return null; // unbalanced ')' -> fail closed
+      } else if (depth === 0 && ch === '|' && expr[i + 1] === '|') {
+        parts.push(expr.slice(start, i));
+        i += 1;
+        start = i + 1;
+      }
+    }
+    if (depth !== 0 || quote !== null) return null; // unbalanced '(' or quote -> fail closed
+    parts.push(expr.slice(start));
+    return parts;
+  };
+  const isUnnegatedMergeGroupExpr = (rawIf) => {
+    if (rawIf === undefined || rawIf === true) return true;
+    if (typeof rawIf !== 'string') return false;
+    const trimmed = rawIf
       .trim()
       .replace(/^\$\{\{\s*/, '')
       .replace(/\s*\}\}$/, '')
       .trim();
-    if (trimmed === '') return true;
-    // Split top-level disjunctions (`||`): at least one branch must be an exact,
-    // unnegated `github.event_name == 'merge_group'` (not `false && ...` or `!=`).
-    return trimmed.split('||').some((branch) => {
-      const b = branch.trim();
-      return /^github\.event_name\s*==\s*['"]merge_group['"]$/.test(b);
-    });
+    if (trimmed === '') return false; // empty string `if: ""` is falsy in GHA
+    const branches = splitTopLevelOr(trimmed);
+    if (!branches) return false;
+    return branches.some((branch) => /^github\.event_name\s*==\s*['"]merge_group['"]$/.test(branch.trim()));
   };
   const stepRunsOnMergeGroup = (step) => {
     if (!step || typeof step !== 'object') return false;
-    if (step.if === undefined) return true;
+    if (step.if === undefined || step.if === true) return true;
     if (typeof step.if !== 'string') return false;
     const trimmed = step.if
       .trim()
       .replace(/^\$\{\{\s*/, '')
       .replace(/\s*\}\}$/, '')
       .trim();
+    if (trimmed === '') return false;
     if (trimmed === 'always()' || trimmed === 'success()') return true;
     return isUnnegatedMergeGroupExpr(trimmed);
   };
@@ -147,8 +184,8 @@ export function mergeQueueProblems(workflowTexts) {
   const bdJobs = bdDoc?.jobs && typeof bdDoc.jobs === 'object' ? bdDoc.jobs : {};
   const mergeGroupDivergenceJobs = Object.entries(bdJobs).filter(([, job]) => {
     if (!job || typeof job !== 'object' || !Array.isArray(job.steps)) return false;
-    const jobIf = typeof job.if === 'string' ? job.if : '';
-    if (!isUnnegatedMergeGroupExpr(jobIf)) return false;
+    if (continueOnErrorMayBeTrue(job['continue-on-error'])) return false;
+    if (!isUnnegatedMergeGroupExpr(job.if)) return false;
     return job.steps.some(
       (s) =>
         stepRunsOnMergeGroup(s) &&
@@ -175,7 +212,7 @@ export function mergeQueueProblems(workflowTexts) {
           `branch-divergence.yml job '${jobId}' merge_group divergence step must pass github.event.merge_group.base_sha and github.event.merge_group.head_sha via env/with`,
         );
       }
-      if (checkStep['continue-on-error'] === true) {
+      if (continueOnErrorMayBeTrue(checkStep['continue-on-error'])) {
         const stepId = typeof checkStep.id === 'string' ? checkStep.id : '';
         const statusRefRe = stepId
           ? new RegExp(`^steps\\.${stepId}\\.outputs\\.status\\s*!=\\s*['"]0['"]$`)
@@ -192,7 +229,7 @@ export function mergeQueueProblems(workflowTexts) {
             return (
               statusRefRe.test(normIf) &&
               hasUncommentedScriptCall(s.run, /\bexit\s+1\b/) &&
-              s['continue-on-error'] !== true
+              !continueOnErrorMayBeTrue(s['continue-on-error'])
             );
           });
         if (!hasFailStep) {
@@ -369,6 +406,68 @@ test('MQ-05 (D-278 / P317a): negative controls reject missing merge_group trigge
   assert.ok(
     mergeQueueProblems(gatedFailStep).some((e) => e.includes('unconditional merge_group fail step')),
     'gating Fail when thresholds exceeded off merge_group must fail',
+  );
+
+  // P317a R2 negative controls: boolean/empty if:, parenthesized || smuggling, expression/job continue-on-error
+  for (const [label, repl] of [
+    ['boolean job if: false', 'if: false'],
+    ['empty job if: ""', 'if: ""'],
+    [
+      'parenthesized false && (... || merge_group || false)',
+      "if: false && (github.event_name == 'pull_request' || github.event_name == 'merge_group' || false)",
+    ],
+    [
+      'negated !(pull_request || merge_group || false)',
+      "if: ${{ !(github.event_name == 'pull_request' || github.event_name == 'merge_group' || false) }}",
+    ],
+  ]) {
+    const mutated = {
+      ...baseline,
+      '.github/workflows/branch-divergence.yml': baseline['.github/workflows/branch-divergence.yml'].replace(
+        "if: github.event_name == 'pull_request' || github.event_name == 'merge_group'",
+        repl,
+      ),
+    };
+    assert.ok(
+      mergeQueueProblems(mutated).some((e) => e.includes('no divergence-checking job that runs on merge_group')),
+      `${label} must fail`,
+    );
+  }
+
+  const emptyStepIf = {
+    ...baseline,
+    '.github/workflows/branch-divergence.yml': baseline['.github/workflows/branch-divergence.yml'].replace(
+      '      - name: Run divergence check\n        id: check',
+      '      - name: Run divergence check\n        id: check\n        if: ""',
+    ),
+  };
+  assert.ok(
+    mergeQueueProblems(emptyStepIf).some((e) => e.includes('no divergence-checking job that runs on merge_group')),
+    'empty step `if: ""` must fail',
+  );
+
+  const jobContinueOnError = {
+    ...baseline,
+    '.github/workflows/branch-divergence.yml': baseline['.github/workflows/branch-divergence.yml'].replace(
+      '    name: Check divergence vs main (PR)',
+      '    name: Check divergence vs main (PR)\n    continue-on-error: true',
+    ),
+  };
+  assert.ok(
+    mergeQueueProblems(jobContinueOnError).some((e) => e.includes('no divergence-checking job that runs on merge_group')),
+    'job-level continue-on-error: true must fail',
+  );
+
+  const exprContinueOnFailStep = {
+    ...baseline,
+    '.github/workflows/branch-divergence.yml': baseline['.github/workflows/branch-divergence.yml'].replace(
+      "      - name: Fail when thresholds exceeded\n        if: steps.check.outputs.status != '0'",
+      "      - name: Fail when thresholds exceeded\n        if: steps.check.outputs.status != '0'\n        continue-on-error: ${{ github.event_name == 'merge_group' }}",
+    ),
+  };
+  assert.ok(
+    mergeQueueProblems(exprContinueOnFailStep).some((e) => e.includes('unconditional merge_group fail step')),
+    'expression-valued continue-on-error on fail step must fail',
   );
 });
 

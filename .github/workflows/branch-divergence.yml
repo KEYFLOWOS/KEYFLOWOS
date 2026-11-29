@@ -126,7 +126,7 @@ jobs:
       - name: Resolve thresholds for ${{ github.head_ref || github.event.merge_group.head_ref }}
         id: thresholds
         env:
-          BRANCH: ${{ github.event_name == 'merge_group' && '' || github.head_ref }}
+          BRANCH: ${{ github.event_name != 'merge_group' && github.head_ref || '' }}
           DEFAULT_MAX_COMMITS: "25"
           DEFAULT_MAX_FILES: "50"
           DEFAULT_MAX_LINES: "0"
