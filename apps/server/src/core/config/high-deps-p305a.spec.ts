@@ -38,6 +38,7 @@ function atLeast(v: string, min: string): boolean {
 }
 
 interface PkgJson {
+  version?: string;
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
 }
@@ -111,9 +112,34 @@ describe('P305a (DEP-HIGH-TRIAGE Wave 1): non-major HIGH advisories patched in l
     expect(atLeast('0.8.15', '0.8.15')).toBe(true);
     expect(atLeast('1.20.0-rc.1', '1.20.0')).toBe(false);
     expect(atLeast('*', '1.0.0')).toBe(false);
+    expect(atLeast('^1.20.0 || ^2.0.0', '1.20.0')).toBe(false);
+    expect(atLeast('>=1.20.0 <2.0.0', '1.20.0')).toBe(false);
+    expect(atLeast('1.x', '1.0.0')).toBe(false);
+    expect(atLeast('latest', '1.0.0')).toBe(false);
+    expect(atLeast('', '1.0.0')).toBe(false);
   });
 
-  it('apps/server/package.json declares patched floors for direct HIGH-advisory dependencies', () => {
+  it('parseLockfileVersions extracts scoped, quoted, and peer-qualified versions and throws if packages: is missing', () => {
+    const sample = [
+      'lockfileVersion: "9.0"',
+      'packages:',
+      "  '@xmldom/xmldom@0.8.15':",
+      '    resolution: {integrity: sha512-x}',
+      '  undici@6.29.1:',
+      '    resolution: {integrity: sha512-y}',
+      "  'undici@8.14.0(react@19.0.0)':",
+      '    resolution: {integrity: sha512-z}',
+      '  not-undici@1.0.0:',
+      '    resolution: {integrity: sha512-w}',
+    ].join('\n');
+    expect(parseLockfileVersions(sample, '@xmldom/xmldom')).toEqual(['0.8.15']);
+    expect(parseLockfileVersions(sample, 'undici')).toEqual(['6.29.1', '8.14.0']);
+    expect(() => parseLockfileVersions('lockfileVersion: "9.0"\n', 'undici')).toThrow(
+      /missing top-level packages:/,
+    );
+  });
+
+  it('apps/server/package.json declares and node_modules installs patched floors for direct HIGH-advisory dependencies', () => {
     const pkg = readPkg(SERVER_PKG);
     for (const [name, min] of DIRECT_SERVER_FLOORS) {
       const range = pkg.dependencies?.[name] ?? '';
@@ -121,13 +147,19 @@ describe('P305a (DEP-HIGH-TRIAGE Wave 1): non-major HIGH advisories patched in l
         atLeast(range, min),
         `apps/server/package.json dependencies["${name}"]="${range}" must be >= ${min}`,
       ).toBe(true);
+      const installed = readPkg(join(SERVER, 'node_modules', name, 'package.json'));
+      expect(
+        atLeast(installed.version ?? '', min),
+        `installed apps/server/node_modules/${name} version="${installed.version ?? ''}" must be >= ${min}`,
+      ).toBe(true);
     }
   });
 
-  it('every single-major HIGH-advisory package in pnpm-lock.yaml meets its patched floor', () => {
+  it('every single-major HIGH-advisory package in pnpm-lock.yaml is tracked and meets its patched floor', () => {
     const violations: string[] = [];
     for (const [pkg, min] of SINGLE_MAJOR_FLOORS) {
       const versions = parseLockfileVersions(lockContent, pkg);
+      expect(versions.length, `${pkg} expected in pnpm-lock.yaml`).toBeGreaterThan(0);
       for (const ver of versions) {
         if (!atLeast(ver, min)) {
           violations.push(`${pkg}@${ver} < ${min}`);
@@ -137,7 +169,7 @@ describe('P305a (DEP-HIGH-TRIAGE Wave 1): non-major HIGH advisories patched in l
     expect(violations, `Unpatched single-major HIGH packages in pnpm-lock.yaml`).toEqual([]);
   });
 
-  it('every multi-major HIGH-advisory package in pnpm-lock.yaml meets its per-major patched floor', () => {
+  it('every multi-major HIGH-advisory package in pnpm-lock.yaml meets its per-major patched floor (fail-closed on unmapped majors)', () => {
     const violations: string[] = [];
     for (const [pkg, floors] of Object.entries(MULTI_MAJOR_FLOORS)) {
       const versions = parseLockfileVersions(lockContent, pkg);
@@ -145,7 +177,11 @@ describe('P305a (DEP-HIGH-TRIAGE Wave 1): non-major HIGH advisories patched in l
       for (const ver of versions) {
         const major = parseSemver(ver).nums[0];
         const min = floors[major];
-        if (min && !atLeast(ver, min)) {
+        if (!min) {
+          violations.push(`${pkg}@${ver} has unmapped major ${major}`);
+          continue;
+        }
+        if (!atLeast(ver, min)) {
           violations.push(`${pkg}@${ver} < ${min} (major ${major})`);
         }
       }
@@ -153,13 +189,20 @@ describe('P305a (DEP-HIGH-TRIAGE Wave 1): non-major HIGH advisories patched in l
     expect(violations, `Unpatched multi-major HIGH packages in pnpm-lock.yaml`).toEqual([]);
   });
 
-  it('preserves P302/P303/P304 critical floors (no regression in tar, proxy-addr, sanitize-html, vitest, tinypool)', () => {
+  it('unifies prosemirror-model onto a single lockfile version (prevents Tiptap Fragment instanceof mismatch)', () => {
+    const versions = parseLockfileVersions(lockContent, 'prosemirror-model');
+    expect(versions.length, `prosemirror-model must resolve to a single version, found: ${versions.join(', ')}`).toBe(1);
+    expect(atLeast(versions[0], '1.25.13'), `prosemirror-model@${versions[0]} must be >= 1.25.13`).toBe(true);
+  });
+
+  it('preserves P302/P303/P304 critical floors (no regression in tar, proxy-addr, sanitize-html, vitest, tinypool, @storybook/core)', () => {
     const criticalFloors: ReadonlyArray<readonly [string, string]> = [
       ['tar', '7.5.19'],
       ['proxy-addr', '2.0.8'],
       ['sanitize-html', '2.18.2'],
       ['vitest', '3.2.6'],
       ['tinypool', '2.1.2'],
+      ['@storybook/core', '8.6.19'],
     ];
     for (const [pkg, min] of criticalFloors) {
       const versions = parseLockfileVersions(lockContent, pkg);
