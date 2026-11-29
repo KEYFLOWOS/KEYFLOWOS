@@ -563,7 +563,7 @@ describe('PR196-GENOME review: the transcript is the server\'s own, one per memb
 
   it('S3 a reply goes right after the turn it answers, even when a later turn finished first', async () => {
     const { svc, trackAndComplete } = makeChatService({}, 'unused');
-    let answerFirst: (v: unknown) => void = () => {};
+    let answerFirst: (v: { content: string }) => void = () => {};
     trackAndComplete.mockImplementationOnce(() => new Promise((resolve) => { answerFirst = resolve; }));
     const first = svc.chat('biz_s3', ME, 'first');
     await Promise.resolve();

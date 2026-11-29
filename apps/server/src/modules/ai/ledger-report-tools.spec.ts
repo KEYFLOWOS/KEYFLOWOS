@@ -54,8 +54,8 @@ const REPORT_TOOLS = [
 /** A sentinel per method, so a fabricated return cannot accidentally match. */
 function makeLedgerStub() {
   const stub = {
-    getPnl: vi.fn(async () => ({ __from: 'getPnl', netProfit: 4242 })),
-    getCashflow: vi.fn(async () => ({ __from: 'getCashflow', netCashflow: 77 })),
+    getPnl: vi.fn(async (..._args: unknown[]) => ({ __from: 'getPnl', netProfit: 4242 })),
+    getCashflow: vi.fn(async (..._args: unknown[]) => ({ __from: 'getCashflow', netCashflow: 77 })),
     getBalanceSheet: vi.fn(async () => ({ __from: 'getBalanceSheet' })),
     getTaxSummary: vi.fn(async () => ({ __from: 'getTaxSummary', taxCollected: 9 })),
     getRevenueBy: vi.fn(async () => [{ __from: 'getRevenueBy', total: 5 }]),
