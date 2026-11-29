@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '../..');
 
 const WORKFLOW_REL = '.github/workflows/main-red-alert.yml';
 const SCRIPT_REL = 'scripts/ci/open-main-red-issue.mjs';
-const SETUP_REL = 'apps/server/test/no-keepalive.setup.ts';
+const SETUP_REL = 'apps/server/test/no-keepalive.setup.js';
 
 describe('P289 (FG-MAIN-FLAKES): red main push opens blocking issue & Node 22 keep-alive ECONNRESET eliminated', () => {
   it('[P289-01] main-red-alert.yml triggers on CI/CD Pipeline completed push runs on main with least-privilege permissions and safe env passing', () => {
@@ -194,7 +194,7 @@ describe('P289 (FG-MAIN-FLAKES): red main push opens blocking issue & Node 22 ke
     );
   });
 
-  it('[P289-03] server vitest configs wire no-keepalive.setup.ts to disable Node 22 pooled keep-alive ECONNRESET flakes', () => {
+  it('[P289-03] server vitest configs wire no-keepalive.setup.js to disable Node 22 pooled keep-alive ECONNRESET flakes', () => {
     const setupPath = path.join(ROOT, SETUP_REL);
     assert.ok(fs.existsSync(setupPath), `${SETUP_REL} must exist`);
     const setupSrc = fs.readFileSync(setupPath, 'utf8');
@@ -203,7 +203,7 @@ describe('P289 (FG-MAIN-FLAKES): red main push opens blocking issue & Node 22 ke
 
     for (const cfgRel of ['apps/server/vitest.config.ts', 'apps/server/vitest.integration.config.ts']) {
       const cfgSrc = fs.readFileSync(path.join(ROOT, cfgRel), 'utf8');
-      assert.match(cfgSrc, /setupFiles.*no-keepalive\.setup\.ts/s, `${cfgRel} must register test/no-keepalive.setup.ts in setupFiles`);
+      assert.match(cfgSrc, /setupFiles.*no-keepalive\.setup\.js/s, `${cfgRel} must register test/no-keepalive.setup.js in setupFiles`);
     }
   });
 
@@ -307,7 +307,7 @@ describe('P289 (FG-MAIN-FLAKES): red main push opens blocking issue & Node 22 ke
     const ciWf = fs.readFileSync(path.join(ROOT, '.github/workflows/ci-cd.yml'), 'utf8');
     assert.match(ciWf, /cancel-in-progress:\s*\$\{\{\s*github\.ref\s*!=\s*'refs\/heads\/main'\s*\}\}/);
 
-    // 4. Concurrent integration suites bind once on 127.0.0.1:0 AND no-keepalive.setup.ts patches supertest.Test.prototype.serverAddress synchronously via srv.listen(0)
+    // 4. Concurrent integration suites bind once on 127.0.0.1:0 AND no-keepalive.setup.js patches supertest.Test.prototype.serverAddress synchronously via srv.listen(0)
     const setupSrc = fs.readFileSync(path.join(ROOT, SETUP_REL), 'utf8');
     assert.match(setupSrc, /TestCtor\.prototype\.serverAddress\s*=/);
     assert.match(setupSrc, /srv\.listen\(0\)/);
