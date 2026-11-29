@@ -41,7 +41,7 @@ import path from 'path';
 import { promises as dnsPromises } from 'node:dns';
 import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
-import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 
 vi.setConfig({ testTimeout: 30_000 });
@@ -134,8 +134,8 @@ const tapped: Array<{ url: string; method: string; redirect: unknown; dispatcher
 let db: any;
 let app: any;
 let PinnedDispatcherClass: any;
-let lookupSpy: ReturnType<typeof vi.spyOn> | undefined;
-let fetchSpy: ReturnType<typeof vi.spyOn> | undefined;
+let lookupSpy: MockInstance | undefined;
+let fetchSpy: MockInstance | undefined;
 const saved = { flag: process.env[FLAG], apollo: process.env.APOLLO_API_KEY };
 
 async function cleanup() {

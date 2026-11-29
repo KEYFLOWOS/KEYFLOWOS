@@ -197,7 +197,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
             order: step.order,
             dependsOn: step.dependsOn,
             retryCount: 2,
-            idempotencyKey: `plan:${planId}:step:${step.id}`,
+            idempotencyKey: `plan_${planId}_step_${step.id}`,
             planContext: { planId, planStepId: step.id },
           },
           { delay, priority: step.riskTier <= 2 ? 3 : 5 },
@@ -218,7 +218,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     // and enqueue them immediately without waiting for next poll
     await this.enqueueUnblockedSteps(planId, businessId);
 
-    // Check if plan is complete
+    // Check if plan is complete (never mark complete while any step is awaiting human approval)
     const updatedPlan = await this.prisma.client.aiPlan.findUnique({
       where: { id: planId },
       include: { steps: { orderBy: [{ order: 'asc' }, { id: 'asc' }] } },
@@ -226,7 +226,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
 
     if (!updatedPlan) return;
     const allDone = updatedPlan.steps.every((s) =>
-      ['completed', 'failed', 'skipped', 'awaiting_approval'].includes(s.status),
+      ['completed', 'failed', 'skipped'].includes(s.status),
     );
 
     if (allDone) {
@@ -319,7 +319,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
             order: step.order,
             dependsOn: step.dependsOn,
             retryCount: 2,
-            idempotencyKey: `plan:${planId}:step:${step.id}`,
+            idempotencyKey: `plan_${planId}_step_${step.id}`,
             planContext: { planId, planStepId: step.id },
           },
           { priority: step.riskTier <= 2 ? 3 : 5 },

@@ -722,7 +722,9 @@ beforeAll(async () => {
   });
   app.useGlobalFilters(new GlobalHttpExceptionFilter());
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-  await app.init();
+  // P289 (FG-MAIN-FLAKES): bind once on loopback so staged refund requests inside
+  // async listeners never race on supertest's per-request listen()/close() (ECONNRESET).
+  await app.listen(0, '127.0.0.1');
 
   moduleRef.get(EventEmitter2).onAny((name: string | string[], payload: any) => {
     emitted.push({ name: Array.isArray(name) ? name.join('.') : String(name), payload });
@@ -1195,7 +1197,7 @@ describe('VR-05: a refund that reopens an invoice emits a status event its liste
       db.journeyTouchpoint.findMany({ where: { businessId: ID.biz, metadata: { path: ['invoiceId'], equals: inv } }, orderBy: { id: 'asc' } });
 
     const attr = wireOnBus(new StorefrontInvoiceAttributionListener(prismaSvc, new RevenueAttributionService(prismaSvc)));
-    const journey = wireOnBus(new JourneyListenerService(new CustomerJourneyService(prismaSvc)));
+    const journey = wireOnBus(new JourneyListenerService(new CustomerJourneyService(prismaSvc), undefined as never));
     try {
       expect(attr.events).toEqual(['invoice.paid']);
       expect(journey.events).toContain('invoice.paid');

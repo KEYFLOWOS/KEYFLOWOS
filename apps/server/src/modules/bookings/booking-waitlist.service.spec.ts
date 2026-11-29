@@ -47,7 +47,7 @@ describe('BookingWaitlistService', () => {
           create: vi.fn((args: any) => Promise.resolve(mockEntry(args.data))),
           findFirst: vi.fn(() => Promise.resolve(null)),
           findMany: vi.fn((args: any) => {
-            let items = [...waitlistItems];
+            const items = [...waitlistItems];
             if (args.orderBy?.[0]?.createdAt === 'asc') {
               items.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
             }

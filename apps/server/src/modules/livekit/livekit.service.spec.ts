@@ -18,7 +18,12 @@
  *     it is on and accepts otherwise, and its entry returns before it joins the
  *     room, loads a blueprint or builds the OpenAI Realtime model.
  */
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, afterAll, vi } from 'vitest';
+
+// FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts runs isolate:false + sequence.shuffle)
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
+
 import { HttpException, Logger } from '@nestjs/common';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

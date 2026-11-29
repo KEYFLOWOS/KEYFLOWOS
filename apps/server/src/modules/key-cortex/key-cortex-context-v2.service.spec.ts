@@ -27,12 +27,6 @@ describe('KeyCortexContextV2Service device slice', () => {
     service = new KeyCortexContextV2Service(
       prisma as unknown as PrismaService,
       { get: vi.fn(), set: vi.fn(), del: vi.fn() } as unknown as RedisService,
-      {} as CrmService,
-      {} as CommerceService,
-      {} as BookingsService,
-      {} as AutopilotService,
-      {} as TemporalFlowMemoryService,
-      {} as KeyInboxIntelligenceService,
     );
   });
 

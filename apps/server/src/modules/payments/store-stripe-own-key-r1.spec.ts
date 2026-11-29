@@ -8,16 +8,11 @@ function makeService(prismaClient: Record<string, any>, storeOrderService?: any)
   const postingService = { post: vi.fn().mockResolvedValue(undefined) } as any;
   return new PaymentsService(
     prisma,
-    undefined,
-    undefined,
-    undefined,
-    undefined,
-    undefined,
-    undefined,
-    undefined,
+    undefined as never,
     invoiceWorkflow,
-    undefined,
     postingService,
+    undefined,
+    undefined,
     storeOrderService,
   );
 }

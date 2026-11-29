@@ -24,52 +24,51 @@ class PrismaMock {
   client: any;
 
   constructor(opts: PrismaMockOptions = {}) {
-    const self = this;
-    self.services = opts.services ?? [
+    this.services = opts.services ?? [
       { id: 'service_1', businessId: 'biz_1', duration: 60, price: 100, name: 'Consult', deletedAt: null, leadTimeMins: 0, bufferMins: 0 },
       { id: 'service_2', businessId: 'biz_2', duration: 60, price: 100, name: 'Consult', deletedAt: null, leadTimeMins: 0, bufferMins: 0 },
     ];
-    self.contacts = (opts.contacts ?? [
+    this.contacts = (opts.contacts ?? [
       { id: 'contact_1', businessId: 'biz_1' },
       { id: 'contact_2', businessId: 'biz_2' },
     ]).map((c) => ({ ...c, deletedAt: null }));
-    self.staff = (opts.staff ?? [
+    this.staff = (opts.staff ?? [
       { id: 'staff_1', businessId: 'biz_1' },
       { id: 'staff_2', businessId: 'biz_2' },
     ]).map((m) => ({ ...m, deletedAt: null }));
-    self.availabilities = opts.availabilities ?? [];
-    self.businessHours = opts.businessHours ?? null;
-    self.storeEnabled = opts.storeEnabled ?? true;
+    this.availabilities = opts.availabilities ?? [];
+    this.businessHours = opts.businessHours ?? null;
+    this.storeEnabled = opts.storeEnabled ?? true;
 
-    self.client = {
+    this.client = {
       // V1-16: every booking write claims its slot in a transaction under an
       // advisory lock. This stand-in runs the claim against itself.
-      $transaction: vi.fn((fn: (tx: any) => unknown) => fn(self.client)),
+      $transaction: vi.fn((fn: (tx: any) => unknown) => fn(this.client)),
       $executeRaw: vi.fn(() => 1),
       booking: {
         findMany: vi.fn(({ where }: any) =>
-          self.bookings.filter((b) => b.businessId === where.businessId && b.deletedAt === null),
+          this.bookings.filter((b) => b.businessId === where.businessId && b.deletedAt === null),
         ),
         findFirst: vi.fn(() => null),
         create: vi.fn(({ data }: any) => {
           const item = {
             ...data,
-            id: `booking_${self.bookings.length + 1}`,
+            id: `booking_${this.bookings.length + 1}`,
             deletedAt: null,
             createdAt: new Date(),
           };
-          self.bookings.push(item);
+          this.bookings.push(item);
           return item;
         }),
       },
       availability: {
         findMany: vi.fn(({ where }: any) =>
-          self.availabilities!.filter((a) => a.staffId === where.staffId),
+          this.availabilities!.filter((a) => a.staffId === where.staffId),
         ),
       },
       service: {
         findFirstOrThrow: vi.fn(({ where }: any) => {
-          const match = self.services.find(
+          const match = this.services.find(
             (s) => s.id === where.id && s.businessId === where.businessId && s.deletedAt === null,
           );
           if (!match) throw new Error('not found');
@@ -80,7 +79,7 @@ class PrismaMock {
         // check of any kind.
         findFirst: vi.fn(({ where }: any) => {
           return (
-            self.services.find(
+            this.services.find(
               (s) => s.id === where.id && s.businessId === where.businessId && s.deletedAt === null,
             ) ?? null
           );
@@ -89,22 +88,22 @@ class PrismaMock {
       contact: {
         // by id within the business (createBooking's check); any other lookup finds none, as before
         findFirst: vi.fn(({ where }: any = {}) =>
-          where?.id ? self.contacts.find((c) => c.id === where.id && c.businessId === where.businessId) ?? null : null,
+          where?.id ? this.contacts.find((c) => c.id === where.id && c.businessId === where.businessId) ?? null : null,
         ),
         create: vi.fn(),
       },
       staffMember: {
-        findFirst: vi.fn(({ where }: any) => self.staff.find((m) => m.id === where.id && m.businessId === where.businessId) ?? null),
+        findFirst: vi.fn(({ where }: any) => this.staff.find((m) => m.id === where.id && m.businessId === where.businessId) ?? null),
       },
       business: {
         findFirstOrThrow: vi.fn(() => ({
           id: 'biz_1',
           deletedAt: null,
-          storeEnabled: self.storeEnabled,
-          businessHours: self.businessHours,
+          storeEnabled: this.storeEnabled,
+          businessHours: this.businessHours,
         })),
         // createBooking reads the hours to apply the public path's schedule rules.
-        findUnique: vi.fn(() => ({ businessHours: self.businessHours })),
+        findUnique: vi.fn(() => ({ businessHours: this.businessHours })),
       },
     };
   }

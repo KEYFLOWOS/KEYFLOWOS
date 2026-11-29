@@ -155,7 +155,7 @@ async function cleanup() {
 
 type Verb = 'get' | 'post' | 'patch' | 'delete';
 function send(verb: Verb, url: string, actor: string, body?: unknown) {
-  let req = (request(app.getHttpServer()) as any)[verb](url).set(HEADER, actor);
+  const req = (request(app.getHttpServer()) as any)[verb](url).set(HEADER, actor);
   return body === undefined ? req : req.send(body);
 }
 

@@ -1,4 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+
+// FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts runs isolate:false + sequence.shuffle)
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
 
 vi.mock('../../core/prisma/prisma.service', () => ({
   PrismaService: class {},

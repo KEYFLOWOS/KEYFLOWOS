@@ -112,7 +112,7 @@ describe('FU-PLANNER-STEP-ORDER: every aiPlan include.steps query orders by orde
         userId: 'user_1',
         role: 'OWNER',
         permissionScopes: null,
-      })
+      } as never)
       .catch(() => undefined);
     expect(findFirst).toHaveBeenCalledTimes(1);
     assertOrderedStepsInclude(findFirst.mock.calls[0][0]?.include?.steps, 'executePlan(member)');
@@ -151,7 +151,7 @@ describe('FU-PLANNER-STEP-ORDER: every aiPlan include.steps query orders by orde
       userId: 'user_1',
       role: 'OWNER',
       permissionScopes: null,
-    });
+    } as never);
 
     expect(reloadFindUnique).toHaveBeenCalledTimes(1);
     assertOrderedStepsInclude(
@@ -169,6 +169,7 @@ describe('FU-PLANNER-STEP-ORDER: every aiPlan include.steps query orders by orde
       noop as never,
       noop as never,
       noop as never,
+      undefined as never,
     );
 
     await planner.approvePlan('plan_1', 'biz_1', 'user_1').catch(() => undefined);

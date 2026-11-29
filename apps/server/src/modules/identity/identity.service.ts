@@ -21,7 +21,12 @@ import { DefaultTriggersService } from '../ai/default-triggers.service';
 import { BUSINESS_META_PAYMENT_SECRET_KEYS, sanitizeBusiness } from '../../core/security/sanitize-business';
 import { isWipayPublicSandboxKey } from '../../core/connectors/implementations/wipay-merchant';
 import { computeProfileCompleteness, computeTieredCompleteness, COMPLETENESS_TIERS, PROGRESSIVE_DEEPENING_PROMPTS } from './profile-completeness.constants';
-import type { UserIdentityDataDto } from './dto/bootstrap.dto';
+import {
+  BOOTSTRAP_CURRENCIES,
+  normalizeBootstrapCurrency,
+  type BootstrapCurrency,
+  type UserIdentityDataDto,
+} from './dto/bootstrap.dto';
 import {
   ACCESS_LEVELS,
   CANONICAL_MODULES,
@@ -1750,6 +1755,7 @@ export class IdentityService {
     avatarUrl?: string;
     company?: string;
     referralCode?: string;
+    currency?: BootstrapCurrency;
     /**
      * D-97 (W8-RISC-SIGNIN-CUTOFF) / W7-RISC-REVOKE review SEC-W7RR-1: the
      * VERIFIED provider record's identities only (IdentityController reads
@@ -1766,6 +1772,20 @@ export class IdentityService {
      */
     proveEmailOwnership?: () => Promise<boolean>;
   } = {}) {
+    let normalizedCurrency: BootstrapCurrency | undefined;
+    if (input.currency !== undefined) {
+      const candidate = normalizeBootstrapCurrency(input.currency);
+      if (candidate !== undefined) {
+        if (
+          typeof candidate !== 'string' ||
+          !(BOOTSTRAP_CURRENCIES as readonly string[]).includes(candidate)
+        ) {
+          throw new BadRequestException('currency must be TTD or USD');
+        }
+        normalizedCurrency = candidate as BootstrapCurrency;
+      }
+    }
+
     if (input.username) {
       const usernameInUse = await this.prisma.client.user.findFirst({
         where: { name: input.username, NOT: { id: input.userId } },
@@ -1888,7 +1908,11 @@ export class IdentityService {
 
     const businessName = (input.company || `${input.firstName || desiredName}'s Workspace`).trim();
 
-    const { business, isNewBusiness } = await this.ensureBootstrapWorkspace(user.id, businessName);
+    const { business, isNewBusiness } = await this.ensureBootstrapWorkspace(
+      user.id,
+      businessName,
+      normalizedCurrency,
+    );
 
     // R0-SEC2b review SEC2b-R1: POST /identity/bootstrap answers the business it
     // found, a Business read like GET /identity/businesses/:id: no OAuth token
@@ -2105,7 +2129,11 @@ export class IdentityService {
    * Steps 1 and 2 answer isNewBusiness false, so the web sign-in restores the
    * caller's last workspace choice as it does for any returning user.
    */
-  private async ensureBootstrapWorkspace(userId: string, businessName: string) {
+  private async ensureBootstrapWorkspace(
+    userId: string,
+    businessName: string,
+    currency?: BootstrapCurrency,
+  ) {
     let lastError: unknown;
 
     for (let attempt = 0; attempt <= IdentityService.BOOTSTRAP_CONFLICT_RETRIES; attempt++) {
@@ -2170,6 +2198,7 @@ export class IdentityService {
               data: {
                 name: businessName,
                 ownerId: userId,
+                ...(currency ? { currency } : {}),
                 onboardingStep: 'welcome',
                 onboardingStartedAt: new Date(),
               },

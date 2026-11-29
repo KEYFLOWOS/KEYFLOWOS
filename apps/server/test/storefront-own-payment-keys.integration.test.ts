@@ -172,7 +172,7 @@ import path from 'path';
 import { createHmac } from 'crypto';
 import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
-import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -271,11 +271,11 @@ const inflight: Promise<unknown>[] = [];
 
 /** Every outbound request the server made in the current case (global fetch tap). */
 let requests: Array<{ host: string; path: string; authorization: string | null; body: string }> = [];
-let fetchSpy: ReturnType<typeof vi.spyOn> | undefined;
+let fetchSpy: MockInstance | undefined;
 /** The credentials each PayPal SDK client was built from (getPaypalClient stubbed), and the orders it was asked for. */
 let paypalBuilt: unknown[][] = [];
 let paypalOrdered: any[] = [];
-let paypalSpy: ReturnType<typeof vi.spyOn> | undefined;
+let paypalSpy: MockInstance | undefined;
 let stripeSessions = 0;
 /**
  * PR210-PAYPAL-STORE-REFUND: the PayPal app that signed this case's deliveries. Null: PayPal's verify-webhook-signature

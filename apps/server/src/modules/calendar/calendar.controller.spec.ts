@@ -97,8 +97,7 @@ class PrismaMock {
   client: any;
 
   constructor() {
-    const self = this;
-    self.client = {
+    this.client = {
       business: {
         findFirst: vi.fn(({ where }: any) =>
           where.id === 'biz_1' ? Promise.resolve({ id: 'biz_1' }) : Promise.resolve(null),
@@ -125,10 +124,10 @@ class PrismaMock {
       },
       calendarEvent: {
         count: vi.fn(({ where }: any) =>
-          Promise.resolve(self.filter(where).length),
+          Promise.resolve(this.filter(where).length),
         ),
         findMany: vi.fn(({ where, take, cursor, skip }: any) => {
-          const filtered = self.filter(where);
+          const filtered = this.filter(where);
           filtered.sort((a, b) => {
             const d = a.startAt.getTime() - b.startAt.getTime();
             return d !== 0 ? d : a.id.localeCompare(b.id);
@@ -142,7 +141,7 @@ class PrismaMock {
           return Promise.resolve(take ? sliced.slice(0, take) : sliced);
         }),
         findFirst: vi.fn(({ where }: any) => {
-          const found = self.events.find(
+          const found = this.events.find(
             (e) =>
               e.id === where.id &&
               e.businessId === where.businessId &&
@@ -152,7 +151,7 @@ class PrismaMock {
         }),
         upsert: vi.fn(({ where, create }: any) => {
           const key = where.businessId_sourceType_sourceId;
-          const existing = self.events.find(
+          const existing = this.events.find(
             (e) =>
               e.businessId === key.businessId &&
               e.sourceType === key.sourceType &&
@@ -160,17 +159,17 @@ class PrismaMock {
           );
           const ev = makeEvent({ ...(existing ?? {}), ...create });
           if (existing) Object.assign(existing, ev);
-          else self.events.push(ev);
+          else this.events.push(ev);
           return Promise.resolve(existing ?? ev);
         }),
         update: vi.fn(({ where, data }: any) => {
-          const ev = self.events.find((e) => e.id === where.id);
+          const ev = this.events.find((e) => e.id === where.id);
           if (!ev) return Promise.reject(new Error('not found'));
           Object.assign(ev, data);
           return Promise.resolve(ev);
         }),
         groupBy: vi.fn(({ where }: any) => {
-          const filtered = self.filter(where);
+          const filtered = this.filter(where);
           const m = new Map<string, { module: string; type: string; _count: { _all: number }; _sum: { amount: number | null } }>();
           for (const e of filtered) {
             const key = `${e.module}|${e.type}`;
@@ -207,7 +206,7 @@ class PrismaMock {
         ),
       },
       // V1-27: the write-back runs under the slot's advisory lock.
-      $transaction: vi.fn(async (fn: any) => fn(self.client)),
+      $transaction: vi.fn(async (fn: any) => fn(this.client)),
       $executeRaw: vi.fn(() => Promise.resolve(0)),
       contactTask: {
         updateMany: vi.fn(() => Promise.resolve({ count: 1 })),

@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [serverTransform()],
   test: {
     include: ['test/**/*.smoke.test.ts'],
+    setupFiles: ['./test/no-keepalive.setup.js'],
     globals: true,
     environment: 'node',
   },
