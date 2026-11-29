@@ -22,13 +22,15 @@
  *   OD-10  pin         a focus card is a button, not an option: it carries no aria-selected (a button has no selected
  *                      state), while the list's card (an option) keeps it
  *   OD-11  pin         Enter and Space on a focus card are default-prevented, so Space does not scroll the page and
- *                      Enter does not submit a form around it; another key is not
+ *                      Enter does not submit a form around it; another key is not (R2, WEDGE NIT: pinned by the
+ *                      dispatch's own answer; a keydown never submits a form in jsdom, so an onSubmit check there
+ *                      could not fail and is gone)
  *
  * ContactsPage renders for real inside the app's providers (as focus-view-open.test.tsx mounts it); only fetch, the
  * Next router and the email composer are stubbed.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import type { FormEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 
 // Stable objects, as Next gives them: a new URLSearchParams per call re-runs every effect that depends on it.
@@ -258,14 +260,12 @@ describe("FU-CONTACTS-OPEN-DOORS: every door to a customer on the Customers page
 
   it.each([["Enter"], [" "]])("OD-11 pin: %j on a focus card is default-prevented (no scroll, no form submit)", (key) => {
     const onClick = vi.fn();
-    const onSubmit = vi.fn((e: FormEvent) => e.preventDefault());
-    render(<form onSubmit={onSubmit}><ContactCard contact={card} onClick={onClick} openOnKey /></form>);
+    render(<ContactCard contact={card} onClick={onClick} openOnKey />);
     const button = screen.getByRole("button", { name: /^dee dunn - lead$/i });
     // fireEvent returns dispatchEvent's answer: false when a handler called preventDefault.
     expect(fireEvent.keyDown(button, { key }), `${JSON.stringify(key)} is default-prevented`).toBe(false);
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(fireEvent.keyDown(button, { key: "a" }), "another key is left alone").toBe(true);
-    expect(onSubmit).not.toHaveBeenCalled();
   });
 });
 
