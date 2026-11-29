@@ -18,6 +18,12 @@
  *           next refresh sends its own request
  *   RAS-06  control: two refreshes asked for at once by the same session share one request (Supabase rotates the
  *           refresh token on use, so a second request with the same token would be refused as already spent)
+ *   RAS-07  review R1 (MAJOR, a regression of the first fix): two tabs of one user refresh with the same token; the
+ *           other tab stores its rotated tokens first. This tab's answer writes nothing and the refresh reports true,
+ *           so the caller retries with the other tab's token: a request through apiGet that got a 401 is retried and
+ *           answered, and no kf:unauthorized is raised (which would send a signed-in tab to sign-in)
+ *   RAS-08  review R1 (NIT): a refresh that ends after the session changed leaves the new session's in-flight refresh
+ *           in place: a third refresh joins it (one request for the new token, not two)
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
@@ -39,6 +45,8 @@ function answerWith(p: Pending, accessToken: string, refreshToken: string) {
 }
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+/** A JWT-shaped token for `sub` (the client reads its sub claim only; the server verifies). */
+const jwt = (sub: string, n: number) => `h.${Buffer.from(JSON.stringify({ sub, n })).toString("base64url")}.sig`;
 const tokenCookie = () => document.cookie.split(";").map((c) => c.trim()).find((c) => c.startsWith("kf_token=")) ?? null;
 
 beforeEach(async () => {
@@ -157,5 +165,66 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     expect(await first).toBe(true);
     expect(await second).toBe(true);
     expect(getStoredRefreshToken()).toBe("refresh_A_2");
+  });
+
+  it("RAS-07: another tab of the same user rotated the tokens first: nothing is overwritten, the refresh reports true, and the caller's retry goes through with no kf:unauthorized", async () => {
+    const api = await import("../api");
+    const unauthorized = vi.fn();
+    window.addEventListener("kf:unauthorized", unauthorized);
+    const tabAccess = jwt("user_1", 1);
+    const otherTabAccess = jwt("user_1", 2);
+    setStoredToken(tabAccess);
+    setStoredRefreshToken("refresh_1");
+    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
+    const seen: string[] = [];
+    fetchMock.mockImplementation((url: string, init?: RequestInit) => {
+      if (String(url).endsWith("/identity/refresh")) {
+        return new Promise<Response>((resolve) => { pending.push({ body: JSON.parse(String(init?.body ?? "{}")), resolve }); });
+      }
+      const auth = new Headers(init?.headers).get("Authorization") ?? "";
+      seen.push(auth);
+      // The first token has expired; the other tab's is good.
+      return Promise.resolve(auth === `Bearer ${otherTabAccess}`
+        ? new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } })
+        : new Response(JSON.stringify({ message: "Unauthorized" }), { status: 401, headers: { "Content-Type": "application/json" } }));
+    });
+
+    const read = api.apiGet<{ ok: boolean }>("/crm/ras-07");
+    await vi.waitFor(() => expect(pending).toHaveLength(1));
+    // The other tab's refresh with the same token landed first: it stored its rotated pair.
+    setStoredToken(otherTabAccess);
+    setStoredRefreshToken("refresh_2");
+    answerWith(pending[0], jwt("user_1", 3), "refresh_3");
+    const res = await read;
+    window.removeEventListener("kf:unauthorized", unauthorized);
+
+    // At a367f985: the refresh reports false, the 401 stands, and kf:unauthorized is raised.
+    expect(res.error, JSON.stringify(res)).toBeNull();
+    expect(res.data).toEqual({ ok: true });
+    expect(seen.at(-1), "the retry carries the other tab's token").toBe(`Bearer ${otherTabAccess}`);
+    expect(getStoredToken(), "the other tab's tokens are not overwritten").toBe(otherTabAccess);
+    expect(getStoredRefreshToken()).toBe("refresh_2");
+    expect(unauthorized, "no kf:unauthorized").not.toHaveBeenCalled();
+  });
+
+  it("RAS-08: a refresh that ends after the session changed leaves the new session's in-flight refresh: a third refresh joins it", async () => {
+    setStoredToken(jwt("user_A", 1));
+    setStoredRefreshToken("refresh_A_1");
+    const first = refreshAccessToken();
+    await flush();
+    clearStoredBusinessId();
+    setStoredToken(jwt("user_B", 1));
+    setStoredRefreshToken("refresh_B_1");
+    const second = refreshAccessToken();
+    await flush();
+    answerWith(pending[0], jwt("user_A", 2), "refresh_A_2");
+    expect(await first).toBe(false);
+
+    const third = refreshAccessToken();
+    await flush();
+    expect(pending.map((p) => p.body.refreshToken), "one request for the new session's token").toEqual(["refresh_A_1", "refresh_B_1"]);
+    answerWith(pending[1], jwt("user_B", 2), "refresh_B_2");
+    expect(await second).toBe(true);
+    expect(await third).toBe(true);
   });
 });
