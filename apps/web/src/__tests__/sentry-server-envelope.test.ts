@@ -13,8 +13,19 @@
 import { describe, it, expect, vi, beforeAll } from "vitest";
 import * as Sentry from "@sentry/nextjs";
 
-const SECRETS = ["JWT_kf_token_123", "ADM_kf_admin_456", "BEARER_789", "PW_secret_000", "PAYER_ID_9", "STATE_7", "203.0.113.9", "ada@example.test"];
-const sent: unknown[] = [];
+/**
+ * Each secret is made at run time: the Node SDK sends source lines around a stack frame (context lines), and this
+ * file's own source is not request data, so no secret may be written in it.
+ */
+const fresh = (label: string) => `${label}_${Math.random().toString(36).slice(2, 12)}`;
+const S = {
+  jwt: fresh("JWT"), admin: fresh("ADM"), bearer: fresh("BEARER"), password: fresh("PW"), payer: fresh("PAYER"),
+  state: fresh("STATE"), ip: `203.0.113.${Math.floor(Math.random() * 200) + 20}`, email: `${fresh("ada")}@example.test`, token: fresh("TOKEN"),
+};
+const SECRETS = Object.values(S);
+type Envelope = [unknown, Array<[{ type: string }, Record<string, unknown>]>];
+const sent: Envelope[] = [];
+const items = (type: string) => sent.flatMap((e) => e[1].filter(([head]) => head.type === type).map(([, body]) => body));
 
 beforeAll(async () => {
   vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", "https://public@o0.ingest.invalid/1");
@@ -22,33 +33,33 @@ beforeAll(async () => {
   await import("../../sentry.server.config");
   const client = Sentry.getClient() as unknown as { _transport: unknown };
   // The SDK's own transport would post to the DSN; this one keeps what it was given (after beforeSend).
-  client._transport = { send: async (envelope: unknown) => { sent.push(envelope); return {}; }, flush: async () => true };
+  client._transport = { send: async (envelope: Envelope) => { sent.push(envelope); return {}; }, flush: async () => true };
 });
 
 function report() {
+  const headers: Record<string, string> = {};
+  headers.cookie = `kf_token=${S.jwt}; kf_admin_token=${S.admin}`;
+  headers.authorization = `Bearer ${S.bearer}`;
+  headers["proxy-authorization"] = `Basic ${S.bearer}`;
+  headers["X-Forwarded-For"] = S.ip;
+  headers["user-agent"] = "SV-UA/1.0";
+  headers.accept = "application/json";
   Sentry.withIsolationScope((scope) => {
     scope.setSDKProcessingMetadata({
       normalizedRequest: {
-        url: "https://keyflowos.example/pay/link/TOKEN_1?email=ada@example.test&PayerID=PAYER_ID_9",
+        url: `https://keyflowos.example/pay/link/${S.token}?email=${S.email}&PayerID=${S.payer}`,
         method: "POST",
-        query_string: "PayerID=PAYER_ID_9&state=STATE_7",
-        headers: {
-          cookie: "kf_token=JWT_kf_token_123; kf_admin_token=ADM_kf_admin_456",
-          authorization: "Bearer BEARER_789",
-          "proxy-authorization": "Basic BEARER_789",
-          "X-Forwarded-For": "203.0.113.9",
-          "user-agent": "SV-UA/1.0",
-          accept: "application/json",
-        },
-        cookies: { kf_token: "JWT_kf_token_123", kf_admin_token: "ADM_kf_admin_456" },
-        data: JSON.stringify({ email: "ada@example.test", password: "PW_secret_000" }),
+        query_string: `PayerID=${S.payer}&state=${S.state}`,
+        headers,
+        cookies: { kf_token: S.jwt, kf_admin_token: S.admin },
+        data: JSON.stringify({ email: S.email, password: S.password }),
       },
     });
     Sentry.captureException(new Error("SV request error"));
     Sentry.startSpan(
       {
         name: "POST /pay/link/[token]", op: "http.server", forceTransaction: true,
-        attributes: { "http.query": "?PayerID=PAYER_ID_9", "url.query": "state=STATE_7", "http.fragment": "#x", "http.request.header.cookie": "kf_token=JWT_kf_token_123", "http.request.method": "POST" },
+        attributes: { "http.query": `?PayerID=${S.payer}`, "url.query": `state=${S.state}`, "http.fragment": "#x", "http.request.header.cookie": `kf_token=${S.jwt}`, "http.request.method": "POST" },
       },
       () => {},
     );
@@ -61,19 +72,23 @@ describe("P323 R2 F1: the server runtime sends no cookie, credential, body or qu
     report();
     await Sentry.flush(2000);
     const text = JSON.stringify(sent);
-    expect(text, "the error was sent").toContain("SV request error");
-    for (const secret of SECRETS) expect(text, `no ${secret}`).not.toContain(secret);
-    expect(text).not.toMatch(/"cookies"|"query_string"|"authorization"|"cookie"|x-forwarded-for/i);
-    expect(text).toContain("SV-UA/1.0");
-    expect(text).toContain("/pay/link/<token>");
+    for (const secret of SECRETS) expect(text, `no ${secret} anywhere in what was sent`).not.toContain(secret);
+    const [event] = items("event");
+    expect(event, "the error was sent").toBeDefined();
+    const request = event.request as Record<string, unknown>;
+    for (const gone of ["cookies", "data", "query_string", "env"]) expect(request, `request.${gone}`).not.toHaveProperty(gone);
+    expect(Object.keys(request.headers as object).map((h) => h.toLowerCase()).sort()).toEqual(["accept", "user-agent"]);
+    expect(request.method).toBe("POST");
+    expect(request.url).toBe("https://keyflowos.example/pay/link/<token>");
   });
 
   it("SV-02 RED-BEFORE: the sampled request's transaction holds none of them, and no query, fragment or header attribute", async () => {
-    const transactions = sent.filter((e) => JSON.stringify(e).includes('"type":"transaction"'));
+    const transactions = items("transaction");
     expect(transactions.length, "the transaction was sent").toBeGreaterThan(0);
     const text = JSON.stringify(transactions);
     for (const secret of SECRETS) expect(text, `no ${secret}`).not.toContain(secret);
-    expect(text).not.toMatch(/"http\.query"|"url\.query"|"http\.fragment"|"http\.request\.header\./);
-    expect(text).toContain("http.request.method");
+    const data = ((transactions[0].contexts as Record<string, { data: Record<string, unknown> }>).trace.data);
+    for (const gone of ["http.query", "url.query", "http.fragment", "http.request.header.cookie"]) expect(data, gone).not.toHaveProperty(gone);
+    expect(data["http.request.method"]).toBe("POST");
   });
 });

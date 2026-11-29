@@ -18,7 +18,7 @@
  *   SC-04  RED-BEFORE  a breadcrumb: data.url, data.from, data.to and its message are scrubbed
  *   SC-05  RED-BEFORE  every runtime's options carry the scrubber, and no sendDefaultPii
  * Round 2 (WEDGE B):
- *   SC-07  RED-BEFORE  F1: request.cookies, request.data and request.query_string are deleted; the request headers are
+ *   SC-07  RED-BEFORE  F1: request.cookies, request.data, request.query_string and request.env are deleted; the request headers are
  *                      an allowlist (user-agent, accept, accept-language, content-type, content-length, host, origin,
  *                      referer), any case; span, trace and breadcrumb data lose http.query, url.query, http.fragment and
  *                      http.request.header.*
@@ -39,7 +39,7 @@
  *                      auth/callback, api/…/callback and social oauth callback pages, and the API's callback routes)
  *                      leave nothing of either
  */
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { scrubUrl, scrubEvent, scrubBreadcrumb, TOKEN_PATHS, sentryOptions, SCRUB_MAX_CHARS } from "@/lib/sentry-options";
 
 const TOKEN = "tok_9f8e7d6c5b4a3210";
@@ -201,7 +201,7 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     const event = {
       request: {
         url: "https://k.example/app", method: "POST", query_string: "PayerID=P1&state=S1",
-        cookies: { kf_token: "JWT1", kf_admin_token: "ADM1" }, data: { password: "PW1", card: "4111" },
+        cookies: { kf_token: "JWT1", kf_admin_token: "ADM1" }, data: { password: "PW1", card: "4111" }, env: { REMOTE_ADDR: "203.0.113.9" },
         headers: {
           Cookie: "kf_token=JWT1", Authorization: "Bearer B1", "proxy-authorization": "Basic B1", "Set-Cookie": "s=1", "X-Forwarded-For": "203.0.113.9",
           "x-real-ip": "203.0.113.9", "X-Custom-Secret": "C1", "User-Agent": "UA", Accept: "text/html", "content-type": "application/json", Host: "k.example",
@@ -217,6 +217,7 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     expect("cookies" in out.request).toBe(false);
     expect("data" in out.request).toBe(false);
     expect("query_string" in out.request).toBe(false);
+    expect("env" in out.request).toBe(false);
     expect(Object.keys(out.request.headers as object).sort()).toEqual(["Accept", "Host", "User-Agent", "content-type"]);
     expect(out.request.method).toBe("POST");
     expect(out.contexts.trace.data).toEqual({ "http.request.method": "POST" });
@@ -233,9 +234,25 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     ["a long path", `/${"pay/".repeat(200_000)}`],
     ["a long query", `https://k.example/x?${"a=b&".repeat(250_000)}`],
   ])("SC-08 RED-BEFORE (F2): %s (1 MB) is scrubbed in bounded work", (_label, text) => {
+    // Timing-free: every pattern pass (each replace and test) is given at most SCRUB_MAX_CHARS characters, and more,
+    // what masking adds back is cut again; so the work is bounded by the cap, not by the input.
+    const seen: number[] = [];
+    const replace = String.prototype.replace;
+    const test = RegExp.prototype.test;
+    const spies = [
+      vi.spyOn(String.prototype, "replace").mockImplementation(function (this: string, ...args: unknown[]) { seen.push(this.length); return (replace as (...a: unknown[]) => string).apply(this, args); }),
+      vi.spyOn(RegExp.prototype, "test").mockImplementation(function (this: RegExp, input: string) { seen.push(String(input).length); return test.call(this, input); }),
+    ];
     const started = performance.now();
-    const out = scrubUrl(text);
+    let out: string;
+    try {
+      out = scrubUrl(text);
+    } finally {
+      for (const spy of spies) spy.mockRestore();
+    }
     const took = performance.now() - started;
+    expect(seen.length, "the scrub ran its patterns").toBeGreaterThan(0);
+    expect(Math.max(...seen), "no pattern pass reads past the cap").toBeLessThanOrEqual(SCRUB_MAX_CHARS + 64);
     expect(out.length, "cut first").toBeLessThanOrEqual(SCRUB_MAX_CHARS + 32);
     // A generous ceiling: a linear scrub of SCRUB_MAX_CHARS takes milliseconds; the quadratic one took seconds to minutes.
     expect(took, `took ${Math.round(took)} ms`).toBeLessThan(1500);
@@ -287,6 +304,7 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     };
     const out = scrubEvent(event);
     clean(out);
+    expect((out as unknown as { extra: { map: unknown } }).extra.map, "a Map's entries are kept, scrubbed").toEqual({ link: "/order/<token>" });
     const frame = (out as typeof event).exception.values[0].stacktrace.frames[0];
     expect(frame.filename).toBe("app:///_next/static/chunks/app/pay/link/[token]/page-abc.js");
     expect(frame.abs_path).toBe("https://k.example/_next/static/chunks/app/quote/[token]/page.js");
