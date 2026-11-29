@@ -173,4 +173,10 @@ describe('P290a-2 (FG-SERVER-TESTS-UNTYPED): server test ESLint gate in CI', () 
     ].join('\n');
     assert.throws(() => parseWorkflowMaxWarnings(dupWf, 'server', 'lint:tests'), /found 2/);
   });
+
+  it('P290a2-6 (R1): lint:tests covers src/**/*.test.ts so tests under src/ excluded by eslint.config.mjs cannot escape linting', () => {
+    const pkg = JSON.parse(fs.readFileSync(SERVER_PKG_PATH, 'utf8'));
+    const cmd = pkg?.scripts?.['lint:tests'] ?? '';
+    assert.match(cmd, /src\/\*\*\/\*\.test\.ts/, 'lint:tests must cover src/**/*.test.ts');
+  });
 });
