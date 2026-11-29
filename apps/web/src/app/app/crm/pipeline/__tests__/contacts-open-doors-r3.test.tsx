@@ -193,11 +193,11 @@ describe("FU-CONTACTS-OPEN-DOORS round 3: a row's and a chip's own controls keep
     expect(document.activeElement, "focus moved to the previous row").toBe(rows[0]);
   });
 
-  it.each([["table"], ["list"]] as const)("OD-18 pin: Enter on the favorites chip itself, in the %s view, opens or selects the customer", async (view) => {
+  it.each([["table", "Enter"], ["list", "Enter"], ["table", " "], ["list", " "]] as const)("OD-18 pin: %s view, %j on the favorites chip itself opens or selects the customer", async (view, key) => {
     await mount(view);
     const chip = await favoriteChip();
     chip.focus();
-    expect(fireEvent.keyDown(chip, { key: "Enter" }), "the chip takes its Enter").toBe(false);
+    expect(fireEvent.keyDown(chip, { key }), "the chip takes its key").toBe(false);
     if (view === "table") {
       await waitFor(() => expect(pagePushes()).toEqual([`/app/crm/contacts/${ADA.id}`]), { timeout: 4000 });
     } else {

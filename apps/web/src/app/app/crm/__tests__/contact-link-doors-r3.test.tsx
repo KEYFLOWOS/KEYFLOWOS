@@ -43,7 +43,7 @@ const feed = vi.hoisted(() => ({ fetchActivityFeed: vi.fn() }));
 vi.mock("@/lib/client", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/client")>()), fetchActivityFeed: feed.fetchActivityFeed }));
 
 import BookingDetailDrawer from "../../bookings/components/booking-detail-drawer";
-import { ExecutionLog } from "../../automations/components/execution-log";
+import { ExecutionLog, relatedRecordHref } from "../../automations/components/execution-log";
 import type { ActivityItem } from "@/lib/client";
 
 /** An id with characters a path segment must encode. */
@@ -116,4 +116,13 @@ describe("FU-CONTACTS-OPEN-DOORS round 3: the link doors (review A, items A and 
       expect(nav.router.push).not.toHaveBeenCalled();
     },
   );
+
+  it("LD-16 pin (review B): relatedRecordHref matches exact kinds only, and needs an id", () => {
+    expect(relatedRecordHref("contact", undefined), "no id").toBeNull();
+    expect(relatedRecordHref("contact", ""), "an empty id").toBeNull();
+    for (const kind of ["contact_list", "contacts", "client-portal", "my_invoice", "expense_report"]) {
+      expect(relatedRecordHref(kind, "rec_1"), kind).toBeNull();
+    }
+    expect(relatedRecordHref("CONTACT", "c 1")).toBe("/app/crm/contacts/c%201");
+  });
 });
