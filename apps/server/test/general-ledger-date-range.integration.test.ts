@@ -507,7 +507,8 @@ describe('V1-66 SWP-FIN-LEDGER: the General Ledger end date covers its whole day
   });
 
   it('GLD-16: a later page carries the running balance on from the pages before it', async () => {
-    for (const range of [{ to: '2026-12-31' }, { from: D, to: D }]) {
+    const ranges: Array<Record<string, string | number>> = [{ to: '2026-12-31' }, { from: D, to: D }];
+    for (const range of ranges) {
       const whole = await ledger(ID.bizA, range);
       expect(whole.status).toBe(200);
       const expected = new Map<string, string>(whole.body.rows.map((r: any) => [r.entryId, String(r.runningBalance)]));

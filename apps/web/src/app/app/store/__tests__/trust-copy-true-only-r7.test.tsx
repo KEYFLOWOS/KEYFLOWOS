@@ -19,7 +19,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, renderHook, waitFor, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, renderHook, waitFor, within, act } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
@@ -45,7 +45,7 @@ async function generate(label: string) {
   fireEvent.click(screen.getByText(label));
   await screen.findByText(/Generating/);
   await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-  await new Promise((r) => setTimeout(r, 50));
+  await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
 }
 function hubTool(id: string) {
   const { result } = renderHook(() => useStoreAiHub());
@@ -159,7 +159,7 @@ describe("R7-1: each kind named as /book names it, with its verbs", () => {
     fireEvent.click(button);
     await waitFor(() => expect(within(panel).queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
     for (const b of within(panel).queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
-    await new Promise((r) => setTimeout(r, 300));
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
     const t = (panel.textContent ?? "").replace(/\s+/g, " ");
     expect(t).toMatch(/Browse 2 services\. Buy online\./);
     expect(t).not.toMatch(/Shop Now|Explore Collection|\bproducts?\b|Book Today/);
@@ -323,7 +323,7 @@ describe("R7-5: the AI Hero Copy panel", () => {
     for (const props of [{ servicesCount: 2 }, { orderableServicesCount: 2 }, { servicesCount: 1, orderableServicesCount: 1 }]) {
       await hero(props);
       for (const b of screen.queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
-      await new Promise((r) => setTimeout(r, 300));
+      await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
       expect(text(), JSON.stringify(props)).not.toMatch(/Explore Collection|Shop Now|Shop Today/);
       cleanup();
     }
@@ -333,7 +333,7 @@ describe("R7-5: the AI Hero Copy panel", () => {
     for (const props of [{ productsCount: 1 }, { packagesCount: 1 }]) {
       await hero(props);
       fireEvent.click(screen.getAllByText(/^\d+ options?$/).at(-1)!);
-      await new Promise((r) => setTimeout(r, 300));
+      await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
       expect(text(), JSON.stringify(props)).toMatch(/Explore Collection/);
       cleanup();
     }
@@ -420,7 +420,7 @@ describe("R7-8: the allowlist over large and described stores, and every mix", (
       render(<AiHeroCopyPanel storeName="Pepper Co" onApply={() => {}} {...sh.hero} />);
       await generate("Generate");
       for (const b of screen.queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
-      await new Promise((r) => setTimeout(r, 300));
+      await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
       expect(unknown(textNodes()), sh.name).toEqual([]);
       cleanup();
     }

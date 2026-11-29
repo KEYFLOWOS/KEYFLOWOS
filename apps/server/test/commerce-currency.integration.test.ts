@@ -1327,13 +1327,13 @@ describe('V1-37 review residuals (V1-37b): the balance sheet never sums across c
       }
       for (const tj of content.matchAll(/\[([^\]]*)\]\s*TJ/g)) {
         const hex = [...tj[1].matchAll(/<([0-9a-fA-F]*)>/g)].map((h) => h[1]).join('');
-        out.push(Buffer.from(hex, 'hex').toString('latin1').replace(/ /g, ' '));
+        out.push(Buffer.from(hex, 'hex').toString('latin1').replace(/\u00a0/g, ' '));
       }
     }
     return out;
   }
   const money = (n: number, currency: string) =>
-    new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: 'code' }).format(n).replace(/ /g, ' ');
+    new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: 'code' }).format(n).replace(/\u00a0/g, ' ');
 
   it('RV37b-CR-03 (W9-BALANCE-SHEET-EXPORT, was it.todo) RED-BEFORE: the CSV export carries the USD sheet, then the TTD sheet on its own; every amount row names its currency and equals that currency\'s sheet; nothing is summed (D-13)', async () => {
     const { asOf, expected } = await sheetNow();

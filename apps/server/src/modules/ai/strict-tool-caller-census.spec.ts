@@ -158,7 +158,10 @@ describe('RR-STRICT-TOOL-SCHEMAS — executeToolDirectly / direct caller census'
   });
 
   it('executes a stored plan step with declared keys cleanly through executeToolDirectly and refuses an undeclared key with 400', async () => {
-    const orchestrator = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService & {
+    type OrchestratorMock = Omit<
+      FlowOrchestratorService,
+      'memberScopeRefusal' | 'executeToolAction' | 'governance' | 'executionLog' | 'businessGraph' | 'attributeExecutionLog'
+    > & {
       memberScopeRefusal: ReturnType<typeof vi.fn>;
       executeToolAction: ReturnType<typeof vi.fn>;
       governance: { getToolTier: ReturnType<typeof vi.fn> };
@@ -166,6 +169,7 @@ describe('RR-STRICT-TOOL-SCHEMAS — executeToolDirectly / direct caller census'
       businessGraph: { invalidateCache: ReturnType<typeof vi.fn> };
       attributeExecutionLog: ReturnType<typeof vi.fn>;
     };
+    const orchestrator = Object.create(FlowOrchestratorService.prototype) as OrchestratorMock;
     orchestrator.memberScopeRefusal = vi.fn().mockResolvedValue(null);
     orchestrator.executeToolAction = vi.fn().mockResolvedValue({ contacts: [{ id: 'c_1' }] });
     orchestrator.governance = { getToolTier: vi.fn().mockReturnValue(1) };

@@ -47,6 +47,7 @@ type Fragment = {
   title: string;
   content: string;
   entityType?: string | null;
+  metadata?: Record<string, unknown>;
 };
 
 /** The stores UnifiedMemoryRetrievalService does not read when handed includeEpisodic false. */

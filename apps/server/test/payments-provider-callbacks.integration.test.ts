@@ -203,7 +203,7 @@ import { readFileSync } from 'fs';
 import { createHash } from 'crypto';
 import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
-import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, onTestFinished, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, onTestFinished, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 import type { PaymentsService } from '../src/modules/payments/payments.service';
 
@@ -848,7 +848,7 @@ describe('V1-05: a WiPay callback settles nothing without a keyed proof (D-19)',
 describe('review V05-SEC-1: the WiPay checkouts never hand the API key to the payer', () => {
   /** The WiPay requests the checkouts made (global fetch stubbed; no network). */
   let wipayRequests: Array<{ url: string; body: string }> = [];
-  let fetchSpy: ReturnType<typeof vi.spyOn> | undefined;
+  let fetchSpy: MockInstance | undefined;
 
   beforeEach(() => {
     wipayRequests = [];
@@ -1377,7 +1377,7 @@ describe('V1-05: the ledger', () => {
 describe('trial-N review: the storefront provider checkouts and settlements fail closed', () => {
   /** The provider requests the checkouts made (global fetch stubbed; no network). */
   let providerRequests: Array<{ url: string; body: string }> = [];
-  let fetchSpy: ReturnType<typeof vi.spyOn> | undefined;
+  let fetchSpy: MockInstance | undefined;
   const STRIPE_SESSION_URL = 'https://checkout.stripe.v05a.test/session';
 
   beforeEach(() => {
@@ -1538,7 +1538,7 @@ describe('trial-N review: the storefront provider checkouts and settlements fail
 describe('trial-N repair round 2: one WiPay merchant per checkout, TTD only (D-69)', () => {
   /** The provider requests the checkouts made (global fetch stubbed; no network). */
   let providerRequests: Array<{ url: string; body: string }> = [];
-  let fetchSpy: ReturnType<typeof vi.spyOn> | undefined;
+  let fetchSpy: MockInstance | undefined;
 
   beforeEach(() => {
     providerRequests = [];
@@ -1695,7 +1695,7 @@ describe('trial-N repair round 2: one WiPay merchant per checkout, TTD only (D-6
 describe("W10-WIPAY-KEY: WiPay only with the business's own key (D-105)", () => {
   /** The provider requests the checkouts made (global fetch stubbed; no network). */
   let providerRequests: Array<{ url: string; body: string }> = [];
-  let fetchSpy: ReturnType<typeof vi.spyOn> | undefined;
+  let fetchSpy: MockInstance | undefined;
 
   beforeEach(() => {
     providerRequests = [];

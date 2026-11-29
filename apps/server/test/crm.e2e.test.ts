@@ -65,22 +65,21 @@ class CrmPrismaMock {
   client: any;
 
   constructor() {
-    const self = this;
-    self.client = {
+    this.client = {
       user: {
         findUnique: vi.fn(({ where }: any) =>
-          Promise.resolve(self.users.find((u) => u.id === where.id) ?? null),
+          Promise.resolve(this.users.find((u) => u.id === where.id) ?? null),
         ),
       },
       contact: {
         findFirst: vi.fn(({ where }: any) =>
           Promise.resolve(
-            self.contacts.find((c) => c.id === where.id && c.businessId === where.businessId) ?? null,
+            this.contacts.find((c) => c.id === where.id && c.businessId === where.businessId) ?? null,
           ),
         ),
         findMany: vi.fn(({ where }: any) =>
           Promise.resolve(
-            self.contacts
+            this.contacts
               .filter((c) => where.id.in.includes(c.id) && c.businessId === where.businessId)
               .map((c) => ({ id: c.id })),
           ),
@@ -90,7 +89,7 @@ class CrmPrismaMock {
         findUnique: vi.fn(({ where }: any) => {
           const composite = where.userId_businessId;
           if (!composite) return Promise.resolve(null);
-          const match = self.memberships.find(
+          const match = this.memberships.find(
             (m) => m.userId === composite.userId && m.businessId === composite.businessId,
           );
           return Promise.resolve(match ?? null);
@@ -98,13 +97,13 @@ class CrmPrismaMock {
       },
       business: {
         findUnique: vi.fn(({ where }: any) =>
-          Promise.resolve(self.businesses.find((b) => b.id === where.id) ?? null),
+          Promise.resolve(this.businesses.find((b) => b.id === where.id) ?? null),
         ),
       },
       teamActivityLog: {
         create: vi.fn(({ data }: any) => {
-          const item = { id: `log_${self.teamActivityLogs.length + 1}`, ...data, createdAt: new Date() };
-          self.teamActivityLogs.push(item);
+          const item = { id: `log_${this.teamActivityLogs.length + 1}`, ...data, createdAt: new Date() };
+          this.teamActivityLogs.push(item);
           return Promise.resolve(item);
         }),
       },
@@ -1095,11 +1094,10 @@ class CallPrismaMock {
   client: any;
 
   constructor() {
-    const self = this;
-    self.client = {
+    this.client = {
       user: {
         findUnique: vi.fn(({ where }: any) =>
-          Promise.resolve(self.users.find((u) => u.id === where.id) ?? null),
+          Promise.resolve(this.users.find((u) => u.id === where.id) ?? null),
         ),
       },
       membership: {
@@ -1107,7 +1105,7 @@ class CallPrismaMock {
           const composite = where.userId_businessId;
           if (!composite) return Promise.resolve(null);
           return Promise.resolve(
-            self.memberships.find(
+            this.memberships.find(
               (m) => m.userId === composite.userId && m.businessId === composite.businessId,
             ) ?? null,
           );
@@ -1116,33 +1114,33 @@ class CallPrismaMock {
       contact: {
         findFirst: vi.fn(({ where }: any) =>
           Promise.resolve(
-            self.contacts.find((c) => c.id === where.id && c.businessId === where.businessId) ?? null,
+            this.contacts.find((c) => c.id === where.id && c.businessId === where.businessId) ?? null,
           ),
         ),
         findUnique: vi.fn(({ where }: any) =>
-          Promise.resolve(self.contacts.find((c) => c.id === where.id) ?? null),
+          Promise.resolve(this.contacts.find((c) => c.id === where.id) ?? null),
         ),
       },
       callLog: {
         create: vi.fn(({ data }: any) => {
-          const row = { id: `call_${self.callLogs.length + 1}`, completedAt: null, createdAt: new Date(), ...data };
-          self.callLogs.push(row);
+          const row = { id: `call_${this.callLogs.length + 1}`, completedAt: null, createdAt: new Date(), ...data };
+          this.callLogs.push(row);
           return Promise.resolve(row);
         }),
         findFirst: vi.fn(({ where }: any) =>
           Promise.resolve(
-            self.callLogs.find((l) => l.id === where.id && l.businessId === where.businessId) ?? null,
+            this.callLogs.find((l) => l.id === where.id && l.businessId === where.businessId) ?? null,
           ),
         ),
         findMany: vi.fn(() => Promise.resolve([])),
         count: vi.fn(() => Promise.resolve(0)),
         // applies its whole where, as Postgres does under the row lock (review ST-1)
         updateMany: vi.fn(({ where, data }: any) => {
-          const i = self.callLogs.findIndex((l) =>
+          const i = this.callLogs.findIndex((l) =>
             Object.entries(where).every(([k, v]) => (v === null ? l[k] == null : l[k] === v)),
           );
           if (i < 0) return Promise.resolve({ count: 0 });
-          self.callLogs[i] = { ...self.callLogs[i], ...data };
+          this.callLogs[i] = { ...this.callLogs[i], ...data };
           return Promise.resolve({ count: 1 });
         }),
       },

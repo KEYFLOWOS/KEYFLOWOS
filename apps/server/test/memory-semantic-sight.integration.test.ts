@@ -812,7 +812,7 @@ describe('MEM-SEMANTIC-SIGHT (D-234, D-257): semantic memory reaches a reader on
       await seedRevenue(2);
       const unprojected = (await semantic.search({ businessId: ID.biz, query: QUERY, limit: 50, includeDocumentExtractionCopies: true }))
         .map((h: any) => String(h.content));
-      const live = unprojected.filter((c) => !c.toLowerCase().includes(ORPHAN));
+      const live = unprojected.filter((c: string) => !c.toLowerCase().includes(ORPHAN));
       expect(unprojected.length - live.length, 'premise: the two unresolvable copies are in the unprojected read').toBe(2);
       expect(await searchFor('owner', 50)).toEqual(live);
       expect(await searchFor('revenue', 50)).toEqual(live);
