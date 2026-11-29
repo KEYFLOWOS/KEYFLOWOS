@@ -26,28 +26,47 @@ export function subjectType(subject) {
 
 const CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf']);
 
-/** Strip plan annotations such as ` (new)` / ` (edit)` and normalize slashes. */
+/**
+ * Strictly normalize a repo-relative POSIX path, rejecting leading `/` and any `..` traversal
+ * segment (returns `''` on invalid/empty inputs). Collapses `.` and duplicate `/` segments
+ * while preserving an explicit trailing `/`.
+ */
+function strictNormalizeRelPath(raw) {
+  if (typeof raw !== 'string') return '';
+  const slashed = raw.replace(/\\/g, '/').trim();
+  if (!slashed || slashed.startsWith('/')) return '';
+  const trailingSlash = slashed.endsWith('/');
+  const parts = slashed.split('/');
+  const out = [];
+  for (const part of parts) {
+    if (!part || part === '.') continue;
+    if (part === '..') return '';
+    out.push(part);
+  }
+  if (out.length === 0) return '';
+  return trailingSlash ? `${out.join('/')}/` : out.join('/');
+}
+
+/** Strip plan annotations such as ` (new)` / ` (edit)` and strictly normalize slashes. */
 export function normalizePlanPath(entry) {
-  return String(entry ?? '')
-    .trim()
-    .replace(/\s+\([^)]*\)\s*$/, '')
-    .replace(/\\/g, '/')
-    .replace(/^\.\//, '');
+  if (typeof entry !== 'string') return '';
+  const stripped = entry.trim().replace(/\s+\([^)]*\)\s*$/, '');
+  return strictNormalizeRelPath(stripped);
 }
 
 /** True when a plan `files` entry is explicitly marked read-only (e.g. `schema.prisma (read)`). */
 function isReadOnlyPlanEntry(entry) {
-  return /\((?:read|read[- ]only\b[^)]*)\)\s*$/i.test(String(entry ?? '').trim());
+  return typeof entry === 'string' && /\((?:read|read[- ]only\b[^)]*)\)\s*$/i.test(entry.trim());
 }
 
 /** True when a normalized plan entry is prose rather than a concrete repo path/glob. */
 function isProsePlanPath(p) {
-  return !p || /\s/.test(p) || !p.includes('/');
+  return !p || /\s/.test(p) || (!p.includes('/') && !TOP_LEVEL_FILE_RE.test(p));
 }
 
 /** True when a repo-relative path is a test/spec/e2e source file rather than product code. */
 export function isTestFilePath(filePath) {
-  const p = normalizePlanPath(filePath);
+  const p = strictNormalizeRelPath(filePath);
   if (!p) return false;
   return (
     /\.(?:spec|test)\.[cm]?[jt]sx?$/i.test(p) ||
@@ -60,76 +79,90 @@ export function isTestFilePath(filePath) {
 
 /** True when a repo-relative path is documentation or control metadata only. */
 export function isDocOnlyPath(filePath) {
-  const p = normalizePlanPath(filePath);
+  const p = strictNormalizeRelPath(filePath);
   if (!p) return false;
   return /^docs\//.test(p) || /\.md$/i.test(p) || /^\.agent-control\//.test(p);
 }
 
-function writablePlanEntries(packet) {
+function rawWritablePlanEntries(packet) {
   if (!Array.isArray(packet?.files)) return [];
-  return packet.files.filter((e) => !isReadOnlyPlanEntry(e)).map(normalizePlanPath).filter(Boolean);
+  return packet.files.filter((e) => !isReadOnlyPlanEntry(e));
+}
+
+function writablePlanEntries(packet) {
+  return rawWritablePlanEntries(packet).map(normalizePlanPath).filter(Boolean);
 }
 
 /**
  * True ONLY when the packet is explicitly declared tests-only (`tests_only: true`)
- * or every writable path in a non-empty `packet.files` is a concrete test/spec path.
- * Fails closed (`false`) when `packet.files` is empty, missing, or contains prose/product/doc files.
+ * or every writable entry in a non-empty `packet.files` is a valid concrete test/spec path.
+ * Fails closed (`false`) when `packet.files` is empty, missing, or contains invalid/prose/product/doc entries.
  */
 export function isTestsOnlyPacket(packet) {
   if (packet?.tests_only === true) return true;
-  const writable = writablePlanEntries(packet);
-  return writable.length > 0 && writable.every((p) => !isProsePlanPath(p) && isTestFilePath(p));
+  const rawWritable = rawWritablePlanEntries(packet);
+  if (rawWritable.length === 0) return false;
+  return rawWritable.every((entry) => {
+    const p = normalizePlanPath(entry);
+    return Boolean(p) && !isProsePlanPath(p) && isTestFilePath(p);
+  });
 }
 
 function planPathMatchesFile(planEntry, commitFile) {
   const d = normalizePlanPath(planEntry);
-  const f = normalizePlanPath(commitFile);
+  const f = strictNormalizeRelPath(commitFile);
   if (!d || !f || isProsePlanPath(d)) return false;
-  if (f === d) return true;
-  if (d.endsWith('/') && f.startsWith(d)) return true;
-  if (d.includes('*')) {
-    const pattern = d
-      .split('*')
-      .map(escapeRe)
-      .join('.*');
-    return new RegExp(`^${pattern}$`).test(f);
-  }
-  return false;
+  return matchSinglePattern(f, d);
 }
 
-/** True when commit changed-file tree backs a FIX commit for `packet`. */
-export function commitMatchesPacketTree(commit, packet, { requireDeclaredOverlap = false } = {}) {
-  if (!Array.isArray(commit?.files)) {
-    // Legacy synthetic unit-test commits without a `files` array: allow only when no tree was supplied.
-    return true;
-  }
-  if (commit.files.length === 0) return false;
+function normalizedCommitFiles(commit) {
+  if (!Array.isArray(commit?.files)) return [];
+  return commit.files.map(strictNormalizeRelPath).filter(Boolean);
+}
 
-  const writable = writablePlanEntries(packet);
-  const hasProse = writable.some(isProsePlanPath);
+/** True when commit changed-file tree backs a FIX (or tests-only RED) commit for `packet`. */
+export function commitMatchesPacketTree(commit, packet, { requireDeclaredOverlap = false } = {}) {
+  const files = normalizedCommitFiles(commit);
+  if (files.length === 0) return false;
+
+  const rawWritable = rawWritablePlanEntries(packet);
+  const writable = rawWritable.map(normalizePlanPath).filter(Boolean);
+  const hasInvalidWritable = writable.length !== rawWritable.length;
+  const hasProse = hasInvalidWritable || writable.some(isProsePlanPath);
   const concrete = writable.filter((p) => !isProsePlanPath(p));
+  const testsOnly = isTestsOnlyPacket(packet);
   const expectsProductCode =
-    !isTestsOnlyPacket(packet) &&
+    !testsOnly &&
     (writable.length === 0 || hasProse || concrete.some((p) => !isTestFilePath(p) && !isDocOnlyPath(p)));
 
   if (expectsProductCode) {
-    const hasProductFile = commit.files.some((f) => !isTestFilePath(f) && !isDocOnlyPath(f));
-    if (!hasProductFile) return false;
+    const productFiles = files.filter((f) => !isTestFilePath(f) && !isDocOnlyPath(f));
+    if (productFiles.length === 0) return false;
     if (requireDeclaredOverlap && !hasProse && concrete.length > 0) {
-      return commit.files.some((f) => concrete.some((d) => planPathMatchesFile(d, f)));
+      // Require the SAME product file to overlap a declared concrete path (prevents split-predicate bypass).
+      return productFiles.some((f) => concrete.some((d) => planPathMatchesFile(d, f)));
     }
     return true;
   }
 
-  // Non-product (test-only or census test+doc) packet: require tree overlap with declared concrete files when declared.
-  if (concrete.length > 0) {
-    return commit.files.some((f) => concrete.some((d) => planPathMatchesFile(d, f)));
+  if (testsOnly) {
+    const testFiles = files.filter(isTestFilePath);
+    if (testFiles.length === 0) return false;
+    if (!hasProse && concrete.length > 0) {
+      return testFiles.some((f) => concrete.some((d) => planPathMatchesFile(d, f)));
+    }
+    return true;
   }
-  return true;
+
+  // Non-product (e.g. census test+doc) packet: require tree overlap with declared concrete files when declared.
+  if (concrete.length > 0) {
+    return files.some((f) => concrete.some((d) => planPathMatchesFile(d, f)));
+  }
+  return files.some((f) => !isDocOnlyPath(f));
 }
 
-const REVERT_TRAILER_RE = /^This reverts commit ([0-9a-f]{7,40})\.?$/gim;
-const REVERT_SUBJECT_RE = /^Revert\s+"(.+)"\s*$/;
+const REVERT_TRAILER_RE = /^This reverts commit ([0-9a-f]{7,40})(?:\.|,\s*reversing changes made to [0-9a-f]{7,40}\.?|\s*$)/gim;
+const REVERT_SUBJECT_RE = /^Revert\s+"(.+)"(?:\s*\(#\d+\))?\s*$/;
 
 function isRevertCommit(commit) {
   if (REVERT_SUBJECT_RE.test(commit?.subject ?? '')) return true;
@@ -138,16 +171,38 @@ function isRevertCommit(commit) {
 }
 
 /**
+ * Anti-spoofing guard for un-revert (re-revert) commits: restoring a previously reverted root commit
+ * requires a genuine `Revert "..."` subject AND overlapping changed files with the root commit
+ * (including a product file if the root commit touched product code).
+ */
+function canUnrevertRootCommit(unrevertCommit, rootCommit) {
+  if (!REVERT_SUBJECT_RE.test(unrevertCommit?.subject ?? '')) return false;
+  if (!rootCommit) return false;
+  const unrevertFiles = normalizedCommitFiles(unrevertCommit);
+  const rootFiles = normalizedCommitFiles(rootCommit);
+  if (unrevertFiles.length === 0 || rootFiles.length === 0) return false;
+  const rootSet = new Set(rootFiles);
+  const overlap = unrevertFiles.filter((f) => rootSet.has(f));
+  if (overlap.length === 0) return false;
+  const rootHadProduct = rootFiles.some((f) => !isTestFilePath(f) && !isDocOnlyPath(f));
+  if (rootHadProduct) {
+    return overlap.some((f) => !isTestFilePath(f) && !isDocOnlyPath(f));
+  }
+  return true;
+}
+
+/**
  * Walk `commits` (newest-first, git log order) chronologically oldest-to-newest
  * and return a Map<revertedSha, revertingSha> of commits whose effect is
- * currently reverted (handling revert -> re-revert chains).
+ * currently reverted (handling merge reverts, GitHub squash-revert PRs, and
+ * arbitrary-depth revert / re-revert / triple-revert chains).
  */
 export function computeRevertedCommits(commits) {
   const chronological = [...commits].reverse();
   const byFullSha = new Map();
   const seen = [];
-  const revertedBy = new Map(); // targetSha -> revertingSha
-  const revertTargets = new Map(); // revertSha -> [targetShas...]
+  const revertedBy = new Map(); // rootSha -> revertingSha
+  const revertEffects = new Map(); // revertSha -> Array<{ rootSha: string, reverts: boolean }>
 
   const resolveSha = (prefix) => {
     const low = prefix.toLowerCase();
@@ -158,47 +213,61 @@ export function computeRevertedCommits(commits) {
 
   for (const commit of chronological) {
     const sha = String(commit.sha ?? '').toLowerCase();
+
+    if (isRevertCommit(commit)) {
+      const targets = [];
+      const body = commit.body ?? '';
+      REVERT_TRAILER_RE.lastIndex = 0;
+      let m;
+      while ((m = REVERT_TRAILER_RE.exec(body)) !== null) {
+        const resolved = resolveSha(m[1]);
+        if (resolved && !targets.includes(resolved)) targets.push(resolved);
+      }
+      if (targets.length === 0) {
+        const sm = REVERT_SUBJECT_RE.exec(commit.subject ?? '');
+        if (sm) {
+          const unescaped = sm[1].replace(/\\"/g, '"');
+          for (let i = seen.length - 1; i >= 0; i -= 1) {
+            if (seen[i].subject === unescaped) {
+              const targetSha = seen[i].sha.toLowerCase();
+              if (!targets.includes(targetSha)) targets.push(targetSha);
+              break;
+            }
+          }
+        }
+      }
+
+      if (targets.length > 0) {
+        const effects = [];
+        for (const targetSha of targets) {
+          if (revertEffects.has(targetSha)) {
+            for (const eff of revertEffects.get(targetSha)) {
+              const nextReverts = !eff.reverts;
+              if (nextReverts) {
+                revertedBy.set(eff.rootSha, sha);
+                effects.push({ rootSha: eff.rootSha, reverts: true });
+              } else if (canUnrevertRootCommit(commit, byFullSha.get(eff.rootSha))) {
+                if (revertedBy.get(eff.rootSha) === targetSha) {
+                  revertedBy.delete(eff.rootSha);
+                }
+                effects.push({ rootSha: eff.rootSha, reverts: false });
+              }
+            }
+          } else {
+            revertedBy.set(targetSha, sha);
+            effects.push({ rootSha: targetSha, reverts: true });
+          }
+        }
+        if (effects.length > 0 && sha) {
+          revertEffects.set(sha, effects);
+        }
+      }
+    }
+
+    // Record commit AFTER target resolution so a commit can never resolve to itself.
     if (sha) {
       byFullSha.set(sha, commit);
       seen.push(commit);
-    }
-    if (!isRevertCommit(commit)) continue;
-
-    const targets = [];
-    const body = commit.body ?? '';
-    REVERT_TRAILER_RE.lastIndex = 0;
-    let m;
-    while ((m = REVERT_TRAILER_RE.exec(body)) !== null) {
-      const resolved = resolveSha(m[1]);
-      if (resolved) targets.push(resolved);
-    }
-    if (targets.length === 0) {
-      const sm = REVERT_SUBJECT_RE.exec(commit.subject ?? '');
-      if (sm) {
-        const unescaped = sm[1].replace(/\\"/g, '"');
-        for (let i = seen.length - 2; i >= 0; i -= 1) {
-          if (seen[i].subject === unescaped) {
-            targets.push(seen[i].sha.toLowerCase());
-            break;
-          }
-        }
-      }
-    }
-
-    if (targets.length > 0) {
-      revertTargets.set(sha, targets);
-      for (const targetSha of targets) {
-        if (revertTargets.has(targetSha)) {
-          // Re-revert: un-revert whatever `targetSha` originally reverted.
-          for (const origSha of revertTargets.get(targetSha)) {
-            if (revertedBy.get(origSha) === targetSha) {
-              revertedBy.delete(origSha);
-            }
-          }
-        } else {
-          revertedBy.set(targetSha, sha);
-        }
-      }
     }
   }
   return revertedBy;
@@ -206,10 +275,10 @@ export function computeRevertedCommits(commits) {
 
 /**
  * Evidence for one packet in the commits that reached main after the prior status file.
- * commits: [{ sha, subject, body?, files? }] (newest-first, git log order).
+ * commits: [{ sha, subject, body?, files }] (newest-first, git log order).
  */
-export function commitEvidence(id, commits, packet = null) {
-  const revertedBy = computeRevertedCommits(commits);
+export function commitEvidence(id, commits, packet = null, precomputedReverted = null) {
+  const revertedBy = precomputedReverted ?? computeRevertedCommits(commits);
   const named = commits.filter((c) => !isRevertCommit(c) && subjectNamesPacket(c.subject, id));
   const isReverted = (c) => revertedBy.has(String(c.sha ?? '').toLowerCase());
 
@@ -229,7 +298,14 @@ export function commitEvidence(id, commits, packet = null) {
   const activeCode = allCode.filter(
     (c) => !isReverted(c) && (!packet || commitMatchesPacketTree(c, packet, { requireDeclaredOverlap: true })),
   );
-  const activeTestsOnly = allTestsOnly.filter((c) => !isReverted(c));
+  const activeTestsOnly = allTestsOnly.filter((c) => {
+    if (isReverted(c)) return false;
+    if (!packet) return true;
+    if (isTestsOnlyPacket(packet)) {
+      return commitMatchesPacketTree(c, packet, { requireDeclaredOverlap: true });
+    }
+    return normalizedCommitFiles(c).some(isTestFilePath);
+  });
 
   const reverted = [];
   for (const c of [...allCompacted, ...allCode, ...allTestsOnly]) {
@@ -251,17 +327,14 @@ export function wave2bMerged(commits) {
  * Derive one packet's status.
  * Returns { status: 'done'|'in-progress'|'todo', derived_from, uncertain, evidence }.
  */
-export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches }) {
-  const ev = commitEvidence(packet.id, commits, packet);
+export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null }) {
+  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted);
   const shas = (list) => list.map((c) => c.sha.slice(0, 8));
   if (ev.compacted.length) {
     return { status: 'done', derived_from: 'compacted-commit', uncertain: false, evidence: shas(ev.compacted) };
   }
-  if (ev.testsOnly.length) {
-    if (isTestsOnlyPacket(packet)) {
-      return { status: 'done', derived_from: 'compacted-tests-only', uncertain: false, evidence: shas(ev.testsOnly) };
-    }
-    return { status: 'in-progress', derived_from: 'red-without-fix', uncertain: true, evidence: shas(ev.testsOnly) };
+  if (ev.testsOnly.length && isTestsOnlyPacket(packet)) {
+    return { status: 'done', derived_from: 'compacted-tests-only', uncertain: false, evidence: shas(ev.testsOnly) };
   }
   if (priorRow?.status === 'merged-main') {
     return { status: 'done', derived_from: 'prior-status-file', uncertain: false, evidence: [] };
@@ -272,6 +345,9 @@ export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches
   if (ev.code.length) {
     // A tree-backed code commit on main names the packet, but not in the "(compacted)" form: likely done, not certain.
     return { status: 'done', derived_from: 'code-commit-subject', uncertain: true, evidence: shas(ev.code) };
+  }
+  if (ev.testsOnly.length) {
+    return { status: 'in-progress', derived_from: 'red-without-fix', uncertain: true, evidence: shas(ev.testsOnly) };
   }
   const branch = (branches ?? []).find((b) => b === `pkt/V1-${packet.id}`);
   if (branch) {
@@ -475,11 +551,18 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha }) {
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
+  const revertedBy = computeRevertedCommits(commits);
   const evidenceDateById = {};
   const rows = plan.packets.map((p) => {
-    const d = deriveStatus(p, { priorRow: priorById.get(p.id), commits, wave2bOnMain, branches });
+    const d = deriveStatus(p, {
+      priorRow: priorById.get(p.id),
+      commits,
+      wave2bOnMain,
+      branches,
+      precomputedReverted: revertedBy,
+    });
     if (d.status === 'done') {
-      const ev = commitEvidence(p.id, commits);
+      const ev = commitEvidence(p.id, commits, p, revertedBy);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
       else if (d.derived_from === 'compacted-tests-only') evidenceDateById[p.id] = newestCommitDate(ev.testsOnly);
       else if (d.derived_from === 'code-commit-subject') evidenceDateById[p.id] = newestCommitDate(ev.code);

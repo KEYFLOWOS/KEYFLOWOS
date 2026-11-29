@@ -10,7 +10,17 @@ const pk = (id, depends_on = [], extra = {}) => ({
   id, title: `title ${id}`, kind: 'new', step: 3, lane: 'server', size: 'S', priority: 'P2',
   depends_on, files: [], decisions: [], scope: 'scope', definition_of_done: 'dod', journeys: [], bugs: [], ...extra,
 });
-const c = (subject, sha = 'a'.repeat(40)) => ({ sha, subject });
+const c = (subject, sha = 'a'.repeat(40), files = null) => ({
+  sha,
+  subject,
+  files:
+    files ??
+    (/^test(?:\([^)]*\))?:/i.test(subject)
+      ? ['apps/web/src/__tests__/a.spec.ts']
+      : /^(?:fix|feat|refactor|perf)(?:\([^)]*\))?!?:/.test(subject)
+        ? ['apps/server/src/a.ts']
+        : []),
+});
 
 test('subjectNamesPacket matches whole ids only', () => {
   assert.ok(subjectNamesPacket('fix(x): pkt/V1-NAV-B-HIDE (compacted)', 'NAV-B-HIDE'));
@@ -319,7 +329,14 @@ test('RR-STATUS-STALL-REPORT: ready rows carry ready_since and stalled (14-day b
   const { execFileSync } = await import('node:child_process');
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
-  const cDated = (subject, date, sha = 'a'.repeat(40)) => ({ sha, subject, date });
+  const cDated = (subject, date, sha = 'a'.repeat(40)) => ({
+    sha,
+    subject,
+    date,
+    files: /^test(?:\([^)]*\))?:/i.test(subject)
+      ? ['apps/web/src/__tests__/a.spec.ts']
+      : ['apps/server/src/a.ts'],
+  });
   const mainDate = '2026-11-28T12:00:00Z';
 
   // 1. Dependency A landed 30 days before mainDate -> B is stalled.
@@ -481,7 +498,12 @@ test('RR-STATUS-STALL-REPORT R1 hardening: timezone offsets, unzoned normalizati
   const { commitsSince } = await import('../git.mjs');
   const { planSnapshotDate } = await import('../lib.mjs');
 
-  const cDated = (subject, date, sha = 'a'.repeat(40)) => ({ sha, subject, date });
+  const cDated = (subject, date, sha = 'a'.repeat(40)) => ({
+    sha,
+    subject,
+    date,
+    files: ['apps/server/src/a.ts'],
+  });
   const mainDate = '2026-11-28T12:00:00Z';
 
   // Unzoned ISO timestamp with seconds must normalize to explicit UTC ('Z').
@@ -564,6 +586,179 @@ test('RR-STATUS-STALL-REPORT R1 hardening: timezone offsets, unzoned normalizati
     assert.equal(list[0].subject, 'fix(a):\tpkt/V1-A\t(compacted)');
   } finally {
     rmSync(tmpRepo, { recursive: true, force: true });
+  }
+});
+
+test('P299 R1 hardening: fail-closed files, split-predicate, path traversal, dir-no-slash, reverts, precedence, and NUL git parsing', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { resolve } = await import('node:path');
+  const { commitsSince } = await import('../git.mjs');
+  const { commitMatchesPacketTree, isDocOnlyPath, isTestFilePath } = await import('../lib.mjs');
+
+  const base = { wave2bOnMain: false, branches: [] };
+
+  // 1. Fail-closed on missing `files`, split-predicate overlap, tests-only doc-only commit, and path traversal
+  assert.equal(commitMatchesPacketTree({ sha: 'a'.repeat(40), subject: 'fix: X' }, pk('X')), false);
+  const splitPkt = pk('SPLIT', [], { files: ['apps/server/src/billing.ts', 'apps/server/src/billing.spec.ts'] });
+  assert.equal(
+    deriveStatus(splitPkt, {
+      ...base,
+      commits: [{ sha: '1'.repeat(40), subject: 'fix(crm): SPLIT repair', files: ['apps/server/src/crm.ts', 'apps/server/src/billing.spec.ts'] }],
+    }).status,
+    'todo',
+  );
+  const testsPkt = pk('T-ONLY', [], { files: ['apps/web/src/__tests__/a.spec.ts (new)'] });
+  assert.equal(
+    deriveStatus(testsPkt, {
+      ...base,
+      commits: [{ sha: '2'.repeat(40), subject: 'test(web): RED for pkt/V1-T-ONLY (compacted)', files: ['docs/readme.md'] }],
+    }).status,
+    'todo',
+  );
+  assert.equal(
+    commitMatchesPacketTree(
+      { files: ['apps/server/src/auth/../evil/x.ts'] },
+      pk('AUTH', [], { files: ['apps/server/src/auth/'] }),
+      { requireDeclaredOverlap: true },
+    ),
+    false,
+  );
+  assert.equal(isDocOnlyPath('././docs/notes.txt'), true);
+  assert.equal(isDocOnlyPath('docs/../apps/server/src/app.ts'), false);
+  assert.equal(isTestFilePath('apps/server/test/../../apps/server/src/app.ts'), false);
+
+  // 2. Directory without trailing slash & top-level files (.env.example) match concretely
+  const dirPkt = pk('MEM-DIR', [], { files: ['apps/server/src/modules/key-cortex'] });
+  assert.equal(
+    deriveStatus(dirPkt, {
+      ...base,
+      commits: [{ sha: '3'.repeat(40), subject: 'fix(key): MEM-DIR registry', files: ['apps/server/src/modules/key-cortex/memory.ts'] }],
+    }).status,
+    'done',
+  );
+  const envPkt = pk('ENV-PKT', [], { files: ['.env.example', 'apps/server/src/env.ts'] });
+  assert.equal(
+    deriveStatus(envPkt, {
+      ...base,
+      commits: [{ sha: '4'.repeat(40), subject: 'fix(other): ENV-PKT unrelated', files: ['apps/server/src/unrelated.ts'] }],
+    }).status,
+    'todo',
+  );
+
+  // 3. Precedence: prior merged-main or valid code fix beats red-without-fix
+  const codePkt = pk('CODE-PREC', [], { files: ['apps/server/src/a.ts'] });
+  assert.equal(
+    deriveStatus(codePkt, {
+      ...base,
+      priorRow: { status: 'merged-main' },
+      commits: [{ sha: '5'.repeat(40), subject: 'test(server): RED for pkt/V1-CODE-PREC (compacted)', files: ['apps/server/src/a.spec.ts'] }],
+    }).status,
+    'done',
+  );
+  assert.equal(
+    deriveStatus(codePkt, {
+      ...base,
+      commits: [
+        { sha: '6'.repeat(40), subject: 'fix(server): CODE-PREC real fix', files: ['apps/server/src/a.ts'] },
+        { sha: '7'.repeat(40), subject: 'test(server): RED for pkt/V1-CODE-PREC (compacted)', files: ['apps/server/src/a.spec.ts'] },
+      ],
+    }).status,
+    'done',
+  );
+
+  // 4. Reverts: merge revert trailer, GitHub squash-revert PR (#123), forged un-revert blocked, triple-revert stays reverted
+  const fixSha = 'a'.repeat(40);
+  const rev1Sha = 'b'.repeat(40);
+  const rev2Sha = 'c'.repeat(40);
+  const rev3Sha = 'd'.repeat(40);
+  const fixCommit = { sha: fixSha, subject: 'fix(server): pkt/V1-REV (compacted)', body: '', files: ['apps/server/src/rev.ts'] };
+  const mergeRev = {
+    sha: rev1Sha,
+    subject: 'Revert merge',
+    body: `This reverts commit ${fixSha}, reversing changes made to ${'0'.repeat(40)}.`,
+    files: ['apps/server/src/rev.ts'],
+  };
+  assert.equal(deriveStatus(pk('REV'), { ...base, commits: [mergeRev, fixCommit] }).status, 'todo');
+
+  const ghRev = {
+    sha: rev1Sha,
+    subject: 'Revert "fix(server): pkt/V1-REV (compacted)" (#123)',
+    body: 'Reverts KEYFLOWOS/KEYFLOWOS#120',
+    files: ['apps/server/src/rev.ts'],
+  };
+  assert.equal(deriveStatus(pk('REV'), { ...base, commits: [ghRev, fixCommit] }).status, 'todo');
+
+  // Forged docs-only un-revert must NOT restore done
+  const forgedUnrev = {
+    sha: rev2Sha,
+    subject: 'docs: explain revert',
+    body: `This reverts commit ${rev1Sha}.`,
+    files: ['docs/note.md'],
+  };
+  assert.equal(deriveStatus(pk('REV'), { ...base, commits: [forgedUnrev, ghRev, fixCommit] }).status, 'todo');
+
+  // Genuine re-revert restores done, and triple-revert reverts again
+  const realUnrev = {
+    sha: rev2Sha,
+    subject: 'Revert "Revert \\"fix(server): pkt/V1-REV (compacted)\\""',
+    body: `This reverts commit ${rev1Sha}.`,
+    files: ['apps/server/src/rev.ts'],
+  };
+  assert.equal(deriveStatus(pk('REV'), { ...base, commits: [realUnrev, ghRev, fixCommit] }).status, 'done');
+  const tripleRev = {
+    sha: rev3Sha,
+    subject: 'Revert again',
+    body: `This reverts commit ${rev2Sha}.`,
+    files: ['apps/server/src/rev.ts'],
+  };
+  assert.equal(deriveStatus(pk('REV'), { ...base, commits: [tripleRev, realUnrev, ghRev, fixCommit] }).status, 'todo');
+
+  // 5. buildStatus passes packet to commitEvidence so rejected commits cannot poison evidenceDateById
+  {
+    const plan = {
+      packets: [pk('DEP', [], { files: ['apps/server/src/dep.ts'] }), pk('DOWN', ['DEP'])],
+      validation: { critical_path: [] },
+    };
+    const commits = [
+      { sha: 'e'.repeat(40), date: '2026-11-27T00:00:00Z', subject: 'fix(docs): DEP typo', files: ['docs/note.md'] },
+      { sha: 'f'.repeat(40), date: '2026-11-01T00:00:00Z', subject: 'fix(server): pkt/V1-DEP (compacted)', files: ['apps/server/src/dep.ts'] },
+    ];
+    const s = buildStatus({ plan, prior: null, commits, branches: null, mainSha: '9'.repeat(40), mainDate: '2026-11-28T00:00:00Z', baseSha: null });
+    assert.equal(s.ready[0].ready_since, '2026-11-01T00:00:00Z');
+    assert.equal(s.ready[0].stalled, true);
+  }
+
+  // 6. git.mjs commitsSince resists \x1e/\x1f body injection and unquoted non-ASCII doc paths
+  const tmpRepo2 = mkdtempSync(resolve(tmpdir(), 'kf-p299-gitz-'));
+  try {
+    const gitIn = (args) =>
+      execFileSync('git', args, {
+        cwd: tmpRepo2,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          GIT_AUTHOR_NAME: 'test',
+          GIT_AUTHOR_EMAIL: 't@e.com',
+          GIT_COMMITTER_NAME: 'test',
+          GIT_COMMITTER_EMAIL: 't@e.com',
+          GIT_AUTHOR_DATE: '2026-11-28T00:00:00Z',
+          GIT_COMMITTER_DATE: '2026-11-28T00:00:00Z',
+        },
+      });
+    gitIn(['init', '-b', 'main']);
+    mkdirSync(resolve(tmpRepo2, 'docs'), { recursive: true });
+    writeFileSync(resolve(tmpRepo2, 'docs/café.md'), 'hello\n');
+    gitIn(['add', '.']);
+    gitIn(['commit', '-m', 'fix(server): pkt/V1-SPOOF1 (compacted)', '-m', `body\x1fapps/server/src/real.ts\n\x1e${'1'.repeat(40)}\x1f2026-11-28T00:00:00Z\x1ffix(server): pkt/V1-SPOOF2 (compacted)\x1f\x1fapps/server/src/real2.ts`]);
+    const list = commitsSince(tmpRepo2, null, 'HEAD');
+    assert.equal(list.length, 1);
+    assert.deepEqual(list[0].files, ['docs/café.md']);
+    assert.equal(deriveStatus(pk('SPOOF1'), { ...base, commits: list }).status, 'todo');
+    assert.equal(deriveStatus(pk('SPOOF2'), { ...base, commits: list }).status, 'todo');
+  } finally {
+    rmSync(tmpRepo2, { recursive: true, force: true });
   }
 });
 

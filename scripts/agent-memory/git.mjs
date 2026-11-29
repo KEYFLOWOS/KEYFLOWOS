@@ -28,21 +28,30 @@ export function firstCommitAdding(root, ref, path) {
  */
 export function commitsSince(root, base, ref) {
   const range = base ? `${base}..${ref}` : ref;
-  const raw = git(['log', '--format=%x1e%H%x1f%cI%x1f%s%x1f%b%x1f', '--name-only', range], root);
-  if (!raw.trim()) return [];
-  return raw
-    .split('\x1e')
-    .filter((rec) => rec.trim().length > 0)
+  // Git forbids NUL bytes in commit objects and paths; prefixing S:/B: guarantees non-empty
+  // fields so `\0\0` occurs exclusively between commit records. `-c core.quotePath=false`
+  // keeps non-ASCII paths unquoted so doc/test classifiers see the real repo path.
+  const raw = git(
+    ['-c', 'core.quotePath=false', 'log', '-z', '--name-only', '--format=%x00%H%x00%cI%x00S:%s%x00B:%b', range],
+    root,
+  );
+  if (!raw) return [];
+  const trimmed = raw.replace(/^\0/, '').replace(/\0$/, '');
+  if (!trimmed) return [];
+  return trimmed
+    .split('\0\0')
+    .filter(Boolean)
     .map((rec) => {
-      const parts = rec.split('\x1f');
+      const parts = rec.split('\0');
       const sha = (parts[0] ?? '').trim();
       const date = (parts[1] ?? '').trim() || null;
-      const subject = (parts[2] ?? '').trim();
-      const body = parts[3] ?? '';
-      const filesRaw = parts.slice(4).join('\x1f');
-      const files = filesRaw
-        .split(/\r?\n/)
-        .map((f) => f.trim().replace(/\\/g, '/'))
+      const rawSubject = parts[2] ?? '';
+      const rawBody = parts[3] ?? '';
+      const subject = (rawSubject.startsWith('S:') ? rawSubject.slice(2) : rawSubject).trim();
+      const body = rawBody.startsWith('B:') ? rawBody.slice(2) : rawBody;
+      const files = parts
+        .slice(4)
+        .map((f, idx) => (idx === 0 ? f.replace(/^\r?\n/, '') : f).replace(/\\/g, '/'))
         .filter(Boolean);
       return { sha, date, subject, body, files };
     });
