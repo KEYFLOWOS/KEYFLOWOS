@@ -158,6 +158,12 @@ describe("P323 R4: review A of R2, against R3", () => {
     expect(event.extra.err.name).toBe("Error");
     expect(scrubUrl("token: Bearer QB1 end")).toBe("token: [Filtered] end");
     for (const pair of ["email=EM77", "auth=AU77"]) expect(scrubUrl(`said ${pair} ok`)).toBe(`said ${pair.split("=")[0]}=[Filtered] ok`);
+    // R4 mutant survivors: a response header attribute is dropped as a key (not only scrubbed as a value); a compound
+    // name's "is" form is filtered once, "is" kept; a backslash after /pay is a separator, so /pay\link\X is the pay link.
+    const attrs = scrubBreadcrumb({ data: { "http.response.header.location": "/x", "http.response.header.content_length": "12", ok: 1 } }) as { data: Record<string, unknown> };
+    expect(attrs.data).toEqual({ ok: 1 });
+    expect(scrubUrl("refresh_token is QR1")).toBe("refresh_token is [Filtered]");
+    expect(scrubUrl(`GET /pay\\link\\${TOKEN}`)).toBe("GET /pay\\link\\<token>");
     // %E0 cannot be decoded, so its run ("%E0%2F") is left encoded: the %2F there still separates the path.
     expect(scrubUrl(`%E0%2Fpay%2Flink%2F${TOKEN}`)).not.toContain(TOKEN);
   });
