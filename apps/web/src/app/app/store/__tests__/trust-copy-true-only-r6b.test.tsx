@@ -11,7 +11,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, renderHook, waitFor, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, renderHook, waitFor } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),

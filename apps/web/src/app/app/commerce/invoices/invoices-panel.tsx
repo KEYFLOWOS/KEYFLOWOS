@@ -316,7 +316,7 @@ export default function InvoicesPanel({
     } else {
       toast.error(error ?? "Bulk action failed");
     }
-  }, [businessId, selectedIds, invoices, setInvoices]);
+  }, [businessId, selectedIds, invoices, setInvoices, clearSelection]);
 
   const handleBulkDelete = useCallback(async () => {
     setConfirmState({

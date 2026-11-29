@@ -43,11 +43,12 @@ const invoice = (id: string, status: string, total: number): Invoice => ({
   issueDate: new Date().toISOString(), dueDate: null, contactId: null, contact: null, items: [],
 }) as unknown as Invoice;
 
-let shown: Invoice[] = [];
+/** The list the panel holds, as last committed. */
+const shown: { current: Invoice[] } = { current: [] };
 function Panel({ initial }: { initial: Invoice[] }) {
   const [invoices, setInvoices] = React.useState<Invoice[]>(initial);
   const [products, setProducts] = React.useState<import("@/lib/client").Product[]>([]);
-  shown = invoices;
+  React.useEffect(() => { shown.current = invoices; });
   const prefillItems = React.useMemo(() => [{ id: "li_1", productId: "", description: "Consultation", quantity: "1", unitPrice: "100" }], []);
   return (
     <InvoicesPanel
@@ -80,14 +81,14 @@ describe("P297: a created invoice the list already holds is shown once", () => {
     render(<Panel initial={[invoice("inv_a", "SENT", 10), invoice("inv_known", "DRAFT", 99), invoice("inv_b", "PAID", 20)]} />);
     fireEvent.click(await screen.findByRole("button", { name: /^Create Invoice$/ }));
     await waitFor(() => expect(screen.queryByRole("button", { name: /^(Create Invoice|Saving\.\.\.)$/ })).toBeNull());
-    expect(shown.map((i) => i.id)).toEqual(["inv_known", "inv_a", "inv_b"]);
-    expect(shown[0].total, "the row is the create's answer").toBe(112.5);
+    expect(shown.current.map((i) => i.id)).toEqual(["inv_known", "inv_a", "inv_b"]);
+    expect(shown.current[0].total, "the row is the create's answer").toBe(112.5);
   });
   it("control: a new invoice goes in front of the list", async () => {
     serve(invoice("inv_new", "DRAFT", 112.5));
     render(<Panel initial={[invoice("inv_a", "SENT", 10)]} />);
     fireEvent.click(await screen.findByRole("button", { name: /^Create Invoice$/ }));
     await waitFor(() => expect(screen.queryByRole("button", { name: /^(Create Invoice|Saving\.\.\.)$/ })).toBeNull());
-    expect(shown.map((i) => i.id)).toEqual(["inv_new", "inv_a"]);
+    expect(shown.current.map((i) => i.id)).toEqual(["inv_new", "inv_a"]);
   });
 });
