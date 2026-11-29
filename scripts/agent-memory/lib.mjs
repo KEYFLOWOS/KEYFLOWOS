@@ -89,10 +89,6 @@ function rawWritablePlanEntries(packet) {
   return packet.files.filter((e) => !isReadOnlyPlanEntry(e));
 }
 
-function writablePlanEntries(packet) {
-  return rawWritablePlanEntries(packet).map(normalizePlanPath).filter(Boolean);
-}
-
 /**
  * True ONLY when the packet is explicitly declared tests-only (`tests_only: true`)
  * or every writable entry in a non-empty `packet.files` is a valid concrete test/spec path.
@@ -127,8 +123,11 @@ export function commitMatchesPacketTree(commit, packet, { requireDeclaredOverlap
 
   const rawWritable = rawWritablePlanEntries(packet);
   const writable = rawWritable.map(normalizePlanPath).filter(Boolean);
-  const hasInvalidWritable = writable.length !== rawWritable.length;
-  const hasProse = hasInvalidWritable || writable.some(isProsePlanPath);
+  if (writable.length !== rawWritable.length) {
+    // Malformed / traversal writable path in packet.files fails closed rather than relaxing overlap checks.
+    return false;
+  }
+  const hasProse = writable.some(isProsePlanPath);
   const concrete = writable.filter((p) => !isProsePlanPath(p));
   const testsOnly = isTestsOnlyPacket(packet);
   const expectsProductCode =
@@ -161,8 +160,15 @@ export function commitMatchesPacketTree(commit, packet, { requireDeclaredOverlap
   return files.some((f) => !isDocOnlyPath(f));
 }
 
-const REVERT_TRAILER_RE = /^This reverts commit ([0-9a-f]{7,40})(?:\.|,\s*reversing changes made to [0-9a-f]{7,40}\.?|\s*$)/gim;
+// Handles standard `This reverts commit <sha>.` and `git revert -m 1` (which wraps across a newline
+// as `This reverts commit <sha>, reversing\nchanges made to <parent>.`).
+const REVERT_TRAILER_RE =
+  /^This reverts commit ([0-9a-f]{7,40})(?:\.|,\s*reversing\s+changes\s+made\s+to\s+[0-9a-f]{7,40}\.?|\s*$)/gim;
 const REVERT_SUBJECT_RE = /^Revert\s+"(.+)"(?:\s*\(#\d+\))?\s*$/;
+// Git 2.38+ uses `Reapply "..."` for re-reverts; accepted for un-revert subject verification only.
+const UNREVERT_SUBJECT_RE = /^(?:Revert|Reapply)\s+"(.+)"(?:\s*\(#\d+\))?\s*$/;
+const GH_REVERTS_PR_RE = /^Reverts\s+\S+#(\d+)\b/gim;
+const stripPrSuffix = (s) => String(s ?? '').replace(/\s*\(#\d+\)\s*$/, '');
 
 function isRevertCommit(commit) {
   if (REVERT_SUBJECT_RE.test(commit?.subject ?? '')) return true;
@@ -172,11 +178,11 @@ function isRevertCommit(commit) {
 
 /**
  * Anti-spoofing guard for un-revert (re-revert) commits: restoring a previously reverted root commit
- * requires a genuine `Revert "..."` subject AND overlapping changed files with the root commit
- * (including a product file if the root commit touched product code).
+ * requires a genuine `Revert "..."` or `Reapply "..."` subject AND overlapping changed files with
+ * the root commit (including a product file if the root commit touched product code).
  */
 function canUnrevertRootCommit(unrevertCommit, rootCommit) {
-  if (!REVERT_SUBJECT_RE.test(unrevertCommit?.subject ?? '')) return false;
+  if (!UNREVERT_SUBJECT_RE.test(unrevertCommit?.subject ?? '')) return false;
   if (!rootCommit) return false;
   const unrevertFiles = normalizedCommitFiles(unrevertCommit);
   const rootFiles = normalizedCommitFiles(rootCommit);
@@ -224,11 +230,28 @@ export function computeRevertedCommits(commits) {
         if (resolved && !targets.includes(resolved)) targets.push(resolved);
       }
       if (targets.length === 0) {
+        // GitHub squash-revert PR body (`Reverts OWNER/REPO#120`) matches a prior commit ending with ` (#120)`.
+        GH_REVERTS_PR_RE.lastIndex = 0;
+        let pm;
+        while ((pm = GH_REVERTS_PR_RE.exec(body)) !== null) {
+          const prSuffix = ` (#${pm[1]})`;
+          for (let i = seen.length - 1; i >= 0; i -= 1) {
+            if (String(seen[i].subject ?? '').endsWith(prSuffix)) {
+              const targetSha = seen[i].sha.toLowerCase();
+              if (!targets.includes(targetSha)) targets.push(targetSha);
+              break;
+            }
+          }
+        }
+      }
+      if (targets.length === 0) {
         const sm = REVERT_SUBJECT_RE.exec(commit.subject ?? '');
         if (sm) {
           const unescaped = sm[1].replace(/\\"/g, '"');
+          const unescapedNoPr = stripPrSuffix(unescaped);
           for (let i = seen.length - 1; i >= 0; i -= 1) {
-            if (seen[i].subject === unescaped) {
+            const seenSubj = seen[i].subject ?? '';
+            if (seenSubj === unescaped || stripPrSuffix(seenSubj) === unescapedNoPr) {
               const targetSha = seen[i].sha.toLowerCase();
               if (!targets.includes(targetSha)) targets.push(targetSha);
               break;

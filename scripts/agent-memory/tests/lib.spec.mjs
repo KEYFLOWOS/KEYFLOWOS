@@ -760,6 +760,51 @@ test('P299 R1 hardening: fail-closed files, split-predicate, path traversal, dir
   } finally {
     rmSync(tmpRepo2, { recursive: true, force: true });
   }
+
+  // 7. R2 security regressions: wrapped `git revert -m 1` trailer, GitHub squash-revert PR (#120/#123),
+  // git 2.38+ `Reapply "..."` un-revert, and fail-closed invalid writable entry in packet.files.
+  {
+    const wrappedMergeRev = {
+      sha: rev1Sha,
+      subject: 'Revert merge',
+      body: `This reverts commit ${fixSha}, reversing\nchanges made to ${'0'.repeat(40)}.\n`,
+      files: ['apps/server/src/rev.ts'],
+    };
+    assert.equal(deriveStatus(pk('REV'), { ...base, commits: [wrappedMergeRev, fixCommit] }).status, 'todo');
+
+    const squashFix = {
+      sha: fixSha,
+      subject: 'fix(server): pkt/V1-REV (compacted) (#120)',
+      body: '',
+      files: ['apps/server/src/rev.ts'],
+    };
+    const ghSquashRev = {
+      sha: rev1Sha,
+      subject: 'Revert "fix(server): pkt/V1-REV (compacted)" (#123)',
+      body: 'Reverts KEYFLOWOS/KEYFLOWOS#120',
+      files: ['apps/server/src/rev.ts'],
+    };
+    assert.equal(deriveStatus(pk('REV'), { ...base, commits: [ghSquashRev, squashFix] }).status, 'todo');
+
+    // Genuine git 2.38+ `Reapply "..."` re-revert restores done
+    const reapplyCommit = {
+      sha: rev2Sha,
+      subject: 'Reapply "fix(server): pkt/V1-REV (compacted)"',
+      body: `This reverts commit ${rev1Sha}.`,
+      files: ['apps/server/src/rev.ts'],
+    };
+    assert.equal(deriveStatus(pk('REV'), { ...base, commits: [reapplyCommit, wrappedMergeRev, fixCommit] }).status, 'done');
+
+    // Invalid traversal path in packet.files fails closed (never disables overlap check)
+    assert.equal(
+      commitMatchesPacketTree(
+        { files: ['apps/server/src/any.ts'] },
+        pk('BAD-FILES', [], { files: ['../bad'] }),
+        { requireDeclaredOverlap: true },
+      ),
+      false,
+    );
+  }
 });
 
 
