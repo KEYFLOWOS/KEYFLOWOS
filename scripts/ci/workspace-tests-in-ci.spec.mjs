@@ -100,7 +100,8 @@ function isForbiddenEnvKey(key) {
   if (FORBIDDEN_ENV_KEYS.has(key.toUpperCase())) return true;
   if (/^(?:npm|pnpm)_config_/i.test(key)) return true;
   if (/^BASH_FUNC_/i.test(key)) return true;
-  if (/^LD_/i.test(key)) return true;
+  if (/^(?:LD|DYLD)_/i.test(key)) return true;
+  if (/^INPUT_/i.test(key)) return true;
   return false;
 }
 
@@ -2670,6 +2671,58 @@ ${body}
         '      - run: echo ok',
       ].join('\n');
       assert.throws(() => assertSelfPinned(badRunnerSelfPin), /POSIX GitHub-hosted runner/);
+    }
+  });
+
+  it('P285-15: negative controls — INPUT_* action input smuggling and DYLD_* macOS loader env keys fail closed', () => {
+    const dbWs = [
+      { dir: 'packages/db', name: '@keyflow/db', scripts: { 'test:unit': 'vitest run' }, testFiles: ['packages/db/src/a.spec.ts'] },
+    ];
+
+    for (const [envKey, envVal] of [
+      ['INPUT_REF', 'main'],
+      ['INPUT_RUN_INSTALL', 'true'],
+      ['DYLD_INSERT_LIBRARIES', '/tmp/evil.dylib'],
+    ]) {
+      const auditYaml = [
+        'jobs:',
+        '  test-web-api:',
+        '    runs-on: macos-15',
+        '    env:',
+        `      ${envKey}: ${envVal}`,
+        '    steps:',
+        '      - run: pnpm --filter @keyflow/db test:unit',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.ok(
+        auditWorkspacesAgainstWorkflow(dbWs, auditYaml).length > 0,
+        `${envKey} must fail closed in auditWorkspacesAgainstWorkflow`,
+      );
+
+      const selfPinYaml = [
+        'env:',
+        `  ${envKey}: ${envVal}`,
+        'jobs:',
+        '  lint-and-typecheck:',
+        '    runs-on: macos-15',
+        '    steps:',
+        '      - uses: actions/checkout@v7',
+        '      - uses: pnpm/action-setup@v4',
+        `      - run: node --test ${SELF_SPEC_REL}`,
+        '      - run: pnpm install --frozen-lockfile',
+        '  ci-verdict:',
+        '    needs: [lint-and-typecheck]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.throws(
+        () => assertSelfPinned(selfPinYaml),
+        /workflow env must be a safe mapping without forbidden keys/,
+        `${envKey} must fail closed in assertSelfPinned`,
+      );
     }
   });
 });
