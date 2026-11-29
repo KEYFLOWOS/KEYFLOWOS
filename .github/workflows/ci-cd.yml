@@ -7,10 +7,12 @@ on:
     branches: [main, master, develop, integration/2026-07-consolidation]
   merge_group: {}
 
-# Cancel in-progress runs for the same branch/PR to save CI minutes.
+# Cancel in-progress runs for feature/PR branches to save CI minutes,
+# but never cancel main push runs (P289: rapid wave merges must not lose CI or
+# trigger false-positive main-red blocking issues).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Must match the exact versions in the root package.json `engines` field.
 # Major-only ranges ('22'/'9') resolve to the latest patch. pnpm rejects an
@@ -65,7 +67,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -353,7 +355,7 @@ jobs:
           version: '3.99.7@sha256:0d003fc3abc4e1565eca8462b992001314de51451e96e3c44de80d116794d5d1'
           base: ${{ github.event.merge_group.base_sha }}
           head: ${{ github.event.merge_group.head_sha }}
-          extra_args: --only-verified --fail-on-scan-errors
+          extra_args: --results=verified,unknown --fail-on-scan-errors
 
       # Re-raise and record every scanner's outcome (#114). A skipped scanner
       # does not fail a job by itself; this step does. The audit's own verdict
@@ -742,16 +744,26 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6144
         run: cd apps/server && pnpm run build
 
-      - name: Run server tests (shard ${{ matrix.shard }}/4)
+      - name: Run server unit and integration tests (shard ${{ matrix.shard }}/4)
         run: |
           mkdir -p apps/server/.proof/server-shards
-          cd apps/server && pnpm exec vitest run --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/shard-${{ matrix.shard }}.json
+          cd apps/server
+          pnpm run test:unit --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/unit-shard-${{ matrix.shard }}.json
+          pnpm run test:integration --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/shard-${{ matrix.shard }}.json
+
+      - name: Run server e2e tests (shard 1)
+        if: matrix.shard == 1
+        run: cd apps/server && pnpm run test:e2e --reporter=default --reporter=json --outputFile=.proof/server-shards/e2e-shard.json
+
+      - name: Run server smoke tests (shard 2)
+        if: matrix.shard == 2
+        run: cd apps/server && pnpm run test:smoke --reporter=default --reporter=json --outputFile=.proof/server-shards/smoke-shard.json
 
       - name: Upload server shard report
         uses: actions/upload-artifact@v7
         with:
           name: server-test-shard-${{ matrix.shard }}
-          path: apps/server/.proof/server-shards/shard-${{ matrix.shard }}.json
+          path: apps/server/.proof/server-shards/*.json
           retention-days: 1
           if-no-files-found: error
 
@@ -779,7 +791,7 @@ jobs:
           merge-multiple: true
 
       - name: Verify disjoint exhaustive server shard coverage
-        run: node scripts/ci/verify-vitest-shards.mjs --shards-dir .proof/server-shards --total-shards 4 --subdir apps/server
+        run: node scripts/ci/verify-vitest-shards.mjs --shards-dir .proof/server-shards --total-shards 4 --subdir apps/server --unit-shards-prefix unit-shard --extra-reports e2e-shard.json,smoke-shard.json
 
   # FU-CI-SHARD-PARALLEL (P24, C4): R0-16-PROOF-BINDING and R0-35-EXIT-PROOF
   # run in their own parallel gating job (keeping proof:release0 immediately

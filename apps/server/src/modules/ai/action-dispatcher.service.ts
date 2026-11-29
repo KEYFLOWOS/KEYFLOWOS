@@ -492,7 +492,11 @@ export class ActionDispatcherService {
       : undefined;
 
     if (activeClaim) {
-      await activeClaim.fail(lastError ?? 'Dispatch failed');
+      if (awaitingApproval) {
+        await activeClaim.release();
+      } else {
+        await activeClaim.fail(lastError ?? 'Dispatch failed');
+      }
     }
 
     await this.executionLog.logToolExecution(
@@ -507,7 +511,7 @@ export class ActionDispatcherService {
         planId: ctx.planId,
         planStepId: ctx.planStepId,
         riskTier: decision.tier,
-        idempotencyKey,
+        idempotencyKey: awaitingApproval ? undefined : idempotencyKey,
       },
     );
 

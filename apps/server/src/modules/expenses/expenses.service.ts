@@ -44,6 +44,154 @@ function hasControlOrBackslashChar(raw: string): boolean {
   return false;
 }
 
+const DEFAULT_EXPENSE_TIME_ZONE = 'America/Port_of_Spain';
+const EXPENSE_DATE_FLOOR = { year: 1900, month: 1, day: 1 } as const;
+const MAX_DUE_DATE_FUTURE_YEARS = 10;
+const PURE_CALENDAR_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const ISO_DATETIME_RE =
+  /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|([+-])(\d{2}):?(\d{2}))$/i;
+
+interface ExpenseYmd {
+  year: number;
+  month: number;
+  day: number;
+}
+
+function daysInCalendarMonth(year: number, month: number): number {
+  if (month === 2) {
+    const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    return isLeap ? 29 : 28;
+  }
+  return [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month] ?? 0;
+}
+
+function isValidCalendarYmd(year: number, month: number, day: number): boolean {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return false;
+  if (month < 1 || month > 12) return false;
+  const maxDay = daysInCalendarMonth(year, month);
+  return day >= 1 && day <= maxDay;
+}
+
+function resolveExpenseTimeZone(raw?: string | null): string {
+  const candidate = typeof raw === 'string' ? raw.trim() : '';
+  if (candidate) {
+    try {
+      new Intl.DateTimeFormat('en-CA', { timeZone: candidate });
+      return candidate;
+    } catch {
+      // Unknown IANA zone: fall back to the business schema default.
+    }
+  }
+  return DEFAULT_EXPENSE_TIME_ZONE;
+}
+
+function ymdInExpenseZone(at: Date, timeZone: string): ExpenseYmd {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    era: 'short',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(at);
+  let era = 'AD';
+  let year = 0;
+  let month = 1;
+  let day = 1;
+  for (const part of parts) {
+    if (part.type === 'era') era = part.value;
+    else if (part.type === 'year') year = Number(part.value);
+    else if (part.type === 'month') month = Number(part.value);
+    else if (part.type === 'day') day = Number(part.value);
+  }
+  const signedYear = /B/i.test(era) ? 1 - year : year;
+  return { year: signedYear, month, day };
+}
+
+function compareExpenseYmd(a: ExpenseYmd, b: ExpenseYmd): number {
+  if (a.year !== b.year) return a.year - b.year;
+  if (a.month !== b.month) return a.month - b.month;
+  return a.day - b.day;
+}
+
+function addCalendarYears(ymd: ExpenseYmd, years: number): ExpenseYmd {
+  const nextYear = ymd.year + years;
+  return {
+    year: nextYear,
+    month: ymd.month,
+    day: Math.min(ymd.day, daysInCalendarMonth(nextYear, ymd.month)),
+  };
+}
+
+function parseStrictDateInput(
+  raw: unknown,
+  fieldName: string,
+): { date: Date; calendarYmd?: ExpenseYmd } {
+  if (raw instanceof Date) {
+    if (!Number.isFinite(raw.getTime())) {
+      throw new BadRequestException(`${fieldName} must be a valid date`);
+    }
+    return { date: raw };
+  }
+  if (typeof raw !== 'string') {
+    throw new BadRequestException(`${fieldName} must be a valid date`);
+  }
+  const trimmed = raw.trim();
+  if (!trimmed || hasControlOrBackslashChar(trimmed)) {
+    throw new BadRequestException(`${fieldName} must be a valid date`);
+  }
+  const pureMatch = PURE_CALENDAR_DATE_RE.exec(trimmed);
+  if (pureMatch) {
+    const year = Number(pureMatch[1]);
+    const month = Number(pureMatch[2]);
+    const day = Number(pureMatch[3]);
+    if (!isValidCalendarYmd(year, month, day)) {
+      throw new BadRequestException(`${fieldName} must be a valid calendar date`);
+    }
+    const utcDate = new Date(0);
+    utcDate.setUTCFullYear(year, month - 1, day);
+    return {
+      date: utcDate,
+      calendarYmd: { year, month, day },
+    };
+  }
+  const isoMatch = ISO_DATETIME_RE.exec(trimmed);
+  if (isoMatch) {
+    const year = Number(isoMatch[1]);
+    const month = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+    const hour = Number(isoMatch[4]);
+    const minute = Number(isoMatch[5]);
+    const second = isoMatch[6] !== undefined ? Number(isoMatch[6]) : 0;
+    if (
+      !isValidCalendarYmd(year, month, day) ||
+      hour > 23 ||
+      minute > 59 ||
+      second > 59
+    ) {
+      throw new BadRequestException(`${fieldName} must be a valid calendar date`);
+    }
+    const tzSign = isoMatch[9];
+    if (tzSign) {
+      const tzHour = Number(isoMatch[10]);
+      const tzMin = Number(isoMatch[11]);
+      if (tzMin > 59) {
+        throw new BadRequestException(`${fieldName} must have a valid timezone offset`);
+      }
+      const totalOffsetMinutes = (tzSign === '-' ? -1 : 1) * (tzHour * 60 + tzMin);
+      if (totalOffsetMinutes < -12 * 60 || totalOffsetMinutes > 14 * 60) {
+        throw new BadRequestException(`${fieldName} must have a valid timezone offset`);
+      }
+    }
+    const normalized = trimmed.includes(' ') ? trimmed.replace(' ', 'T') : trimmed;
+    const parsed = new Date(normalized);
+    if (!Number.isFinite(parsed.getTime())) {
+      throw new BadRequestException(`${fieldName} must be a valid date`);
+    }
+    return { date: parsed };
+  }
+  throw new BadRequestException(`${fieldName} must be a valid ISO date`);
+}
+
 /**
  * P222 R2 (SEC-P222-1, SEC-P222-2, SEC-P222-6): inspect the raw receipt URL
  * BEFORE `new URL()` normalizes backslashes, strips CR/LF/TAB, or collapses
@@ -463,13 +611,26 @@ export class ExpensesService {
     const currency = await expenseCurrency(this.prisma, input.businessId, input.currency);
     const amount = toCentsAmount(input.amount);
     const items = centsItems(input.items);
-    const expenseDate = input.date ? new Date(input.date) : new Date();
-    const paidAt = status === 'PAID' ? (input.paidAt ? new Date(input.paidAt) : expenseDate) : null;
-    const dueDate = input.dueDate
-      ? new Date(input.dueDate)
-      : status === 'BILL'
-      ? new Date(expenseDate.getTime() + 30 * 86400000)
-      : null;
+    const expenseDate =
+      input.date !== undefined
+        ? await this.validateExpenseDate(input.businessId, input.date, 'date')
+        : new Date();
+    const validatedPaidAt =
+      input.paidAt !== undefined && input.paidAt !== null
+        ? await this.validateExpenseDate(input.businessId, input.paidAt, 'paidAt')
+        : null;
+    const paidAt = status === 'PAID' ? (validatedPaidAt ?? expenseDate) : null;
+    const dueDate =
+      input.dueDate !== undefined && input.dueDate !== null
+        ? await this.validateExpenseDate(
+            input.businessId,
+            input.dueDate,
+            'dueDate',
+            MAX_DUE_DATE_FUTURE_YEARS,
+          )
+        : status === 'BILL'
+        ? new Date(expenseDate.getTime() + 30 * 86400000)
+        : null;
 
     // Create + post in a single transaction so a failed posting rolls
     // back the expense row (no orphan business writes vs. ledger).
@@ -649,23 +810,10 @@ export class ExpensesService {
       }
     }
 
-    let requestedPaidAt: Date;
-    if (input.paidAt !== undefined && input.paidAt !== null) {
-      if (
-        !(
-          (typeof input.paidAt === 'string' && input.paidAt.trim().length > 0) ||
-          input.paidAt instanceof Date
-        )
-      ) {
-        throw new BadRequestException('paidAt must be a valid date');
-      }
-      requestedPaidAt = input.paidAt instanceof Date ? input.paidAt : new Date(input.paidAt.trim());
-      if (Number.isNaN(requestedPaidAt.getTime())) {
-        throw new BadRequestException('paidAt must be a valid date');
-      }
-    } else {
-      requestedPaidAt = new Date();
-    }
+    const requestedPaidAt =
+      input.paidAt !== undefined && input.paidAt !== null
+        ? await this.validateExpenseDate(input.businessId, input.paidAt, 'paidAt')
+        : new Date();
 
     let requestedPaymentMethod: string | undefined;
     if (input.paymentMethod !== undefined && input.paymentMethod !== null) {
@@ -980,6 +1128,31 @@ export class ExpensesService {
     };
   }
 
+  private async validateExpenseDate(
+    businessId: string,
+    raw: unknown,
+    fieldName = 'date',
+    maxFutureYears = 1,
+  ): Promise<Date> {
+    const parsed = parseStrictDateInput(raw, fieldName);
+    const business = await this.prisma.client.business.findUnique({
+      where: { id: businessId },
+      select: { timezone: true },
+    });
+    const tz = resolveExpenseTimeZone(business?.timezone);
+    const targetYmd = parsed.calendarYmd ?? ymdInExpenseZone(parsed.date, tz);
+    if (compareExpenseYmd(targetYmd, EXPENSE_DATE_FLOOR) < 0) {
+      throw new BadRequestException(`${fieldName} cannot be earlier than 1900-01-01`);
+    }
+    const todayYmd = ymdInExpenseZone(new Date(), tz);
+    const ceilingYmd = addCalendarYears(todayYmd, maxFutureYears);
+    if (compareExpenseYmd(targetYmd, ceilingYmd) > 0) {
+      const unit = maxFutureYears === 1 ? '1 year' : `${maxFutureYears} years`;
+      throw new BadRequestException(`${fieldName} cannot be more than ${unit} in the future`);
+    }
+    return parsed.date;
+  }
+
   async updateExpense(input: {
     businessId: string;
     expenseId: string;
@@ -1005,7 +1178,9 @@ export class ExpensesService {
     // FOLLOW3-B4: whole cents and a normalized currency (the business's when blank).
     if (input.amount !== undefined) updateData.amount = toCentsAmount(input.amount);
     if (input.currency !== undefined) updateData.currency = await expenseCurrency(this.prisma, input.businessId, input.currency);
-    if (input.date !== undefined) updateData.date = new Date(input.date);
+    if (input.date !== undefined) {
+      updateData.date = await this.validateExpenseDate(input.businessId, input.date, 'date');
+    }
     if (input.vendor !== undefined) updateData.vendor = input.vendor;
     if (input.receiptUrl !== undefined) {
       updateData.receiptUrl = this.validateReceiptUrl(input.businessId, input.receiptUrl);

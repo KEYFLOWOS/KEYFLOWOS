@@ -16,6 +16,7 @@
  */
 import { afterAll, afterEach } from 'vitest';
 import { assertNoUnitNetworkViolations, installUnitNetworkGuard } from './helpers/unit-network-guard.js';
+import './no-keepalive.setup.js';
 
 installUnitNetworkGuard('vitest.unit.config.ts');
 
