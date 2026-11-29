@@ -353,12 +353,141 @@ describe('W11-KEY-ORGAN-AUTHORITY-MAP review repairs (D-37, D-119): a dotted con
     );
   });
 
-  // Review CR-W11KOA-1, the other FLOW-dispatch surfaces: the plan queue (QueueService.processPlanStep ->
-  // planStepRunRefusal) and the Pro Auto monitor (noMemberToolRefusal) share memberToolRunAuthority with the KEY
-  // chat, so telling them apart needs plan-step-authority.ts (outside this write set). A mapped dotted step there
-  // now reaches the FLOW dispatcher, which answers 'Unknown tool': the step or monitor action still fails with
-  // nothing run (the owner's already did at base), but it fails at dispatch rather than with a refusal.
-  it.todo('CR-W11KOA-1 (GA-06, D-119): the plan queue and the Pro Auto monitor refuse a mapped dotted tool before FLOW dispatch (flowDispatch); follow-up packet, outside the W11-KEY-ORGAN-AUTHORITY-MAP write set');
+  it('CR-W11KOA-1 RED-BEFORE (GA-06, D-119): the plan queue and the Pro Auto monitor refuse a mapped dotted tool before FLOW dispatch (flowDispatch)', async () => {
+    const {
+      planStepRunRefusal,
+      memberToolRunAuthority,
+      noMemberToolRefusal,
+    } = await import('../ai/plan-step-authority');
+    const { QueueService } = await import('../ai/queue.service');
+    const { FlowOrchestratorService } = await import('../ai/flow-orchestrator.service');
+
+    const withPlan = (base: ReturnType<typeof authorityPrisma>, userId: string | null) => ({
+      ...base,
+      client: {
+        ...base.client,
+        aiPlan: {
+          findFirst: vi.fn(async () => ({ userId, objective: 'test', rawInput: '', scope: null })),
+        },
+      },
+    });
+
+    const ownerPrisma = withPlan(authorityPrisma({ owner: true }), 'u1');
+    const scopedOwnerPrisma = withPlan(authorityPrisma({ owner: true, permissionScopes: { crm: 'admin', revenue: 'admin' } }), 'u1');
+    const adminPrisma = withPlan(authorityPrisma({ role: 'ADMIN', permissionScopes: null }), 'u1');
+    const staffPrisma = withPlan(authorityPrisma({ role: 'STAFF', permissionScopes: { crm: 'read' } }), 'u1');
+    const superAdminPrisma = withPlan(authorityPrisma({ userRole: 'SUPER_ADMIN' }), 'u1');
+    const memberlessPrisma = withPlan(authorityPrisma({ owner: true }), null);
+
+    for (const tool of ['key_genome.get_blueprint', 'key_inbox.list_threads', 'cortex.create_task']) {
+      const expectedMsg = `Tool "${tool}" is a KEY cortex tool, which this route's dispatcher does not run, so it is not executed from this route`;
+
+      // Direct plan-step & monitor authority gates with flowDispatch: true across all principal shapes
+      for (const [label, prisma] of [
+        ['unrestricted OWNER', ownerPrisma],
+        ['scoped OWNER', scopedOwnerPrisma],
+        ['ADMIN', adminPrisma],
+        ['STAFF', staffPrisma],
+        ['SUPER_ADMIN', superAdminPrisma],
+        ['memberless plan', memberlessPrisma],
+      ] as const) {
+        expect(
+          await planStepRunRefusal(prisma as never, 'b1', 'plan_1', tool, { flowDispatch: true }),
+          `planStepRunRefusal(${label}, ${tool})`,
+        ).toBe(expectedMsg);
+      }
+      for (const [label, prisma] of [
+        ['unrestricted OWNER', ownerPrisma],
+        ['scoped OWNER', scopedOwnerPrisma],
+        ['ADMIN', adminPrisma],
+        ['STAFF', staffPrisma],
+        ['SUPER_ADMIN', superAdminPrisma],
+      ] as const) {
+        expect(
+          (await memberToolRunAuthority(prisma as never, 'b1', 'u1', tool, { flowDispatch: true })).refusal,
+          `memberToolRunAuthority(${label}, ${tool})`,
+        ).toBe(expectedMsg);
+      }
+      expect(
+        noMemberToolRefusal(tool, { flowDispatch: true }),
+        `noMemberToolRefusal(${tool})`,
+      ).toBe(expectedMsg);
+
+      // Plan queue worker (QueueService.processPlanStep) refuses BEFORE reaching actionDispatcher
+      const dispatchSpy = vi.fn();
+      const stepUpdateSpy = vi.fn().mockResolvedValue({});
+      const queueWorker: any = Object.assign(Object.create(QueueService.prototype), {
+        logger: { log() {}, warn() {}, error() {}, debug() {} },
+        prisma: {
+          client: {
+            ...ownerPrisma.client,
+            aiPlanStep: { update: stepUpdateSpy, findMany: vi.fn().mockResolvedValue([]), count: vi.fn().mockResolvedValue(1) },
+          },
+        },
+        events: { emit: vi.fn() },
+        governance: { evaluateAutoApproval: vi.fn().mockResolvedValue({ autoApproved: true, allowed: true, tier: 2 }) },
+        stateMachine: { transition: vi.fn().mockResolvedValue(true) },
+        actionDispatcher: { dispatch: dispatchSpy },
+      });
+      const workerResult = await queueWorker.processPlanStep({
+        data: {
+          planId: 'plan_1',
+          stepId: 'step_1',
+          businessId: 'b1',
+          toolName: tool,
+          args: {},
+          order: 1,
+          idempotencyKey: 'idem_koa_1',
+        },
+      });
+      expect(workerResult, `QueueService.processPlanStep(${tool})`).toEqual({ refused: expectedMsg });
+      expect(dispatchSpy).not.toHaveBeenCalled();
+
+      // Pro Auto monitor (FlowOrchestratorService.autoExecuteToolForMonitoring) refuses BEFORE governance.evaluate / executeToolAction
+      const execActionSpy = vi.fn();
+      const validateSpy = vi.fn();
+      const govEvaluateSpy = vi.fn().mockResolvedValue({ allowed: true });
+      const monitorSvc: any = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+        logger: { log() {}, warn() {}, error() {}, debug() {} },
+        prisma: ownerPrisma,
+        governance: { getToolTier: () => 2, evaluate: govEvaluateSpy },
+        executionLog: { logToolExecution: vi.fn().mockResolvedValue('log_1') },
+        attributeExecutionLog: vi.fn().mockResolvedValue(undefined),
+        validateToolInput: validateSpy,
+        executeToolAction: execActionSpy,
+      });
+      const monitorOwnerRes = await monitorSvc.autoExecuteToolForMonitoring('b1', tool, {}, { memberId: 'u1' });
+      expect(monitorOwnerRes, `autoExecuteToolForMonitoring owner (${tool})`).toEqual({
+        success: false,
+        error: `Refused: ${expectedMsg}`,
+        blocked: true,
+      });
+      const monitorNoMemberRes = await monitorSvc.autoExecuteToolForMonitoring('b1', tool, {});
+      expect(monitorNoMemberRes, `autoExecuteToolForMonitoring no-member (${tool})`).toEqual({
+        success: false,
+        error: `Refused: ${expectedMsg}`,
+        blocked: true,
+      });
+      expect(govEvaluateSpy).not.toHaveBeenCalled();
+      expect(validateSpy).not.toHaveBeenCalled();
+      expect(execActionSpy).not.toHaveBeenCalled();
+    }
+
+    // Positive controls: FLOW tool passes on flowDispatch; KEY cortex surface (flowDispatch omitted) still allows owner
+    expect(
+      await planStepRunRefusal(ownerPrisma as never, 'b1', 'plan_1', 'inbox_list_threads', { flowDispatch: true }),
+    ).toBeNull();
+    expect(
+      (await memberToolRunAuthority(ownerPrisma as never, 'b1', 'u1', 'key_genome.get_blueprint')).refusal,
+    ).toBeNull();
+    // Unmapped dotted tool & globally refused tool keep their own refusals under flowDispatch
+    expect(
+      noMemberToolRefusal('cortex.query_database', { flowDispatch: true }),
+    ).toMatch(/mapped to no module scope/);
+    expect(
+      await planStepRunRefusal(ownerPrisma as never, 'b1', 'plan_1', 'execute_custom_logic', { flowDispatch: true }),
+    ).toBe('not available in this version');
+  });
 });
 
 /**
