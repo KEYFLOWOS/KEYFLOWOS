@@ -80,21 +80,26 @@ export function softDelete(models: Prisma.ModelName[], baseClient?: PrismaClient
     },
   });
 
-  if (baseClient) {
-    return Prisma.defineExtension({
+  const buildObjectExtension = (target: PrismaClient) =>
+    Prisma.defineExtension({
       name: "soft-delete",
       query: {
-        $allModels: makeHandlers(() => baseClient),
+        $allModels: makeHandlers(() => target),
       },
     } as never);
-  }
 
-  return Prisma.defineExtension((client) => {
-    return client.$extends({
-      name: "soft-delete",
-      query: {
-        $allModels: makeHandlers(() => Prisma.getExtensionContext(client)),
-      },
-    });
+  const ext = baseClient
+    ? buildObjectExtension(baseClient)
+    : Prisma.defineExtension((client) => {
+        return client.$extends({
+          name: "soft-delete",
+          query: {
+            $allModels: makeHandlers(() => Prisma.getExtensionContext(client)),
+          },
+        });
+      });
+
+  return Object.assign(ext, {
+    forClient: (target: PrismaClient) => buildObjectExtension(target),
   });
 }

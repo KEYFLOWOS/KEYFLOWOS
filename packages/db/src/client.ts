@@ -23,24 +23,6 @@ function getCurrentBusinessId(): string | undefined {
   return _tenantContextProvider?.getCurrentBusinessId();
 }
 
-// Models that include a deletedAt column and convert delete/deleteMany into soft-deletes.
-const SOFT_DELETE_MODELS: Prisma.ModelName[] = [
-  "Business",
-  "Contact",
-  "Product",
-  "Quote",
-  "Invoice",
-  "StaffMember",
-  "Service",
-  "Booking",
-  "SocialPost",
-  "Automation",
-  "Project",
-  "ProjectTask",
-  "Site",
-  "CalendarEvent",
-];
-
 // Create a connection pool using the DATABASE_URL
 const connectionString = process.env.DATABASE_URL;
 
@@ -790,7 +772,22 @@ const tenantWriteIsolationExtension = Prisma.defineExtension({
 // If adapter is null (no DATABASE_URL), the client still works for type-generation
 // but will throw on actual queries — which is the correct fail-fast behavior.
 const baseClient = new PrismaClient({ adapter });
-const softDeleteExtension = softDelete(SOFT_DELETE_MODELS, baseClient);
+const softDeleteExtension = softDelete([
+  "Business",
+  "Contact",
+  "Product",
+  "Quote",
+  "Invoice",
+  "StaffMember",
+  "Service",
+  "Booking",
+  "SocialPost",
+  "Automation",
+  "Project",
+  "ProjectTask",
+  "Site",
+  "CalendarEvent",
+]).forClient(baseClient);
 export const db = baseClient
   .$extends(tenantIsolationExtension)
   .$extends(tenantWriteIsolationExtension)

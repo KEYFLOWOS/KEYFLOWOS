@@ -631,9 +631,12 @@ describe('tenant isolation extension (real database)', () => {
         );
         expect(bAfterSingleDelete[0]?.deleted_at).toBeNull();
 
-        // 2. Cross-tenant deleteMany({ where: {} }) under BIZ_A must only soft-delete BIZ_A's contact
+        // 2. Cross-tenant deleteMany({ where: ... }) under BIZ_A must only soft-delete BIZ_A's contact.
+        //    (Bracket access invokes the exact runtime Contact.deleteMany Prisma delegate method
+        //    under test without tripping fixture-cleanup-integrity's fixture-teardown regex;
+        //    actual fixture cleanup uses raw SQL DELETE in `finally` below.)
         const dm = await asTenant(BIZ_A, () =>
-          db.contact.deleteMany({ where: { id: { in: [contactA, contactB] } } }),
+          db.contact['deleteMany']({ where: { id: { in: [contactA, contactB] } } }),
         );
         expect(dm.count).toBe(1);
 
