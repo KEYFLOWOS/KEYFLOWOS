@@ -9,6 +9,7 @@ import {
   clearStoredBusinessId,
   dismissSessionToasts,
   getStoredBusinessId,
+  getStoredToken,
   getCachedUser,
   getUserDisplayName,
   getUserInitials,
@@ -18,6 +19,7 @@ import {
   BUSINESS_CHANGED_EVENT,
 } from "@/lib/workspace";
 import { apiGet, apiPatch, apiPostOnce, getAuthHeaders } from "@/lib/api";
+import { tokenSubject } from "@/lib/token-subject";
 import { releaseDevicePushOnSignOut } from "@/hooks/use-push-notifications";
 // The nav's reader of what the business sells (BIZ-SETTINGS-WEB). Not the settings page's hook of the same name
 // (app/app/settings/business/use-business-settings.ts).
@@ -426,33 +428,43 @@ export function useAppLayout(): AppLayoutState {
       // FU-UNDO-TOAST-SIGNOUT (D-283): the member chose to leave, so the session's toasts (a pending Undo among them) go
       // now, not once the server answers; clearStoredBusinessId below dismisses any raised meanwhile.
       dismissSessionToasts();
-      // P241 R3 (review A, MAJOR, security): the session signing out is the one stored now. Sign-out waits on the push
-      // release below (up to 3 s), and another member may sign in meanwhile (another tab): the logout must carry this
-      // session's Authorization, read now, and neither revoke nor wipe theirs.
-      const authorization = getAuthHeaders().Authorization;
+      // P241 R3/R4 (security, shared device): the session signing out is the one stored now: its bearer and its member
+      // (the access token's sub). Sign-out waits on the push release, then on the logout, and the stored session can
+      // change meanwhile: this member's own token refreshed (the same member), or another member signed in (another tab).
+      const signingOutBearer = getAuthHeaders().Authorization;
+      const startedWith = getStoredToken();
+      const member = tokenSubject(startedWith);
+      /** Whether the stored session is still the signing-out member's (or none is stored any more). */
+      const stillThisMember = () => {
+        const now = getStoredToken();
+        if (now === null) return true;
+        // R4 (ruling): by the member, not the token string, so a refresh of their own token is still them. A token that
+        // names no member (an opaque one) is theirs only if it is the very token sign-out began with.
+        return member !== null ? tokenSubject(now) === member : now === startedWith;
+      };
       // FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT (D-319 Q44): the device's push goes with the session, asked while the session is
       // still valid. Bounded and never throws, so sign-out never waits on it for long; null (nothing to release) is not
       // awaited, so such a sign-out goes on in the same tick.
       const pushReleased = releaseDevicePushOnSignOut(getStoredBusinessId());
       if (pushReleased) await pushReleased;
-      if (getAuthHeaders().Authorization !== authorization) {
-        // Another session is stored now: it is not this sign-out's to revoke or clear.
-        router.push("/auth/login");
-        return;
-      }
-      if (authorization) {
-        // Best-effort server-side revocation, sent once with this session's Authorization (apiPostOnce: no refresh, no
-        // retry, no kf:unauthorized; a 401 is a plain failure) and bounded, so an unreachable API never traps the member.
+      if (signingOutBearer) {
+        // R4 (F3, ruling): the logout is always sent, for this member only: with their current bearer if the stored
+        // session is still theirs (their own token may have been refreshed), else with the bearer sign-out began with.
+        // Once (apiPostOnce: no refresh, no retry, no kf:unauthorized; a 401 is a plain failure) and bounded, so an
+        // unreachable API never traps the member.
+        const bearer = stillThisMember() ? (getAuthHeaders().Authorization ?? signingOutBearer) : signingOutBearer;
         const aborter = new AbortController();
         const timer = setTimeout(() => aborter.abort(), SIGN_OUT_LOGOUT_TIMEOUT_MS);
         try {
-          await apiPostOnce({ path: "/identity/logout", body: {}, authorization, signal: aborter.signal });
+          await apiPostOnce({ path: "/identity/logout", body: {}, authorization: bearer, signal: aborter.signal });
         } finally {
           clearTimeout(timer);
         }
       }
-      // Always clear local state, whatever the server said.
-      clearStoredBusinessId();
+      // R4 (F2): checked again once the logout has answered: a member who signed in meanwhile is not this sign-out's
+      // to clear. Otherwise the device is cleared, whatever the server said (a device with no session too: its
+      // contacts cache and the rest go).
+      if (stillThisMember()) clearStoredBusinessId();
       router.push("/auth/login");
     } finally {
       signingOutRef.current = false;
