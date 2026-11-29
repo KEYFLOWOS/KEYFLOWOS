@@ -110,9 +110,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   }, [currentModule, keyEnabledRef, openGenomeOnboardingConversation, setCurrentModule, setInput, setOpen, setPageContext]);
 
   // Push-to-talk & hands-free voice recording handlers — voice turns end on silence and send immediately.
-  const abortRecordingMedia = useCallback(() => {
-    pttSessionRef.current += 1;
-    voiceConvSessionRef.current = false;
+  const clearActiveMediaRefs = useCallback(() => {
     monitorStopRef.current?.();
     monitorStopRef.current = null;
     const mr = mediaRecorderRef.current;
@@ -121,6 +119,12 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
   }, []);
+
+  const abortRecordingMedia = useCallback(() => {
+    pttSessionRef.current += 1;
+    voiceConvSessionRef.current = false;
+    clearActiveMediaRefs();
+  }, [clearActiveMediaRefs]);
 
   const abortPttRecording = useCallback(() => {
     abortRecordingMedia();
@@ -199,13 +203,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   const startPttRecording = useCallback(async (fromPtt = false) => {
     if (!businessId) return;
     // Tear down any pre-existing active session before opening a new mic stream.
-    monitorStopRef.current?.();
-    monitorStopRef.current = null;
-    const prevMr = mediaRecorderRef.current;
-    mediaRecorderRef.current = null;
-    teardownRecorder(prevMr);
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    streamRef.current = null;
+    clearActiveMediaRefs();
 
     const sessionId = ++pttSessionRef.current;
     voiceConvSessionRef.current = !fromPtt;
@@ -218,12 +216,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         return;
       }
       // Re-verify no other session installed refs while awaiting getUserMedia.
-      monitorStopRef.current?.();
-      monitorStopRef.current = null;
-      const staleMr = mediaRecorderRef.current;
-      mediaRecorderRef.current = null;
-      teardownRecorder(staleMr);
-      streamRef.current?.getTracks().forEach((t) => t.stop());
+      clearActiveMediaRefs();
 
       const sessionStream = stream;
       const sessionChunks: Blob[] = [];
@@ -318,7 +311,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         pttActiveRef.current = false;
       }
     }
-  }, [businessId, sendMessage, setOpen, stopPttRecording]);
+  }, [businessId, clearActiveMediaRefs, sendMessage, setOpen, stopPttRecording]);
 
   // Hands-free conversation loop: when KEY finishes speaking (or the turn
   // ends, if auto-speak is off), re-open the mic while voice mode is active.
