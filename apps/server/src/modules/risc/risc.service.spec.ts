@@ -1,6 +1,6 @@
-import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi, afterEach, type MockInstance } from 'vitest';
 import { ServiceUnavailableException } from '@nestjs/common';
-import { generateKeyPair, exportJWK, SignJWT } from 'jose';
+import { generateKeyPair, exportJWK, SignJWT, type JWK } from 'jose';
 import { RiscService } from './risc.service';
 import { RISC_EVENT_TYPES } from './risc.types';
 import { LOGOUT_REVOCATION_TTL_SECONDS, logoutRevocationKey } from '../../core/auth/auth.middleware';
@@ -13,9 +13,9 @@ describe('RiscService', () => {
   let redis: ReturnType<typeof makeRedis>;
   let order: string[];
   let keyPair: Awaited<ReturnType<typeof generateKeyPair>>;
-  let jwk: Record<string, unknown>;
+  let jwk: JWK;
   let discoveryDoc: { issuer: string; jwks_uri: string };
-  let fetchSpy: ReturnType<typeof vi.spyOn>;
+  let fetchSpy: MockInstance;
 
   const GOOGLE_ISSUER = 'https://accounts.google.com/';
   const CLIENT_ID = '123456789-abc.apps.googleusercontent.com';
