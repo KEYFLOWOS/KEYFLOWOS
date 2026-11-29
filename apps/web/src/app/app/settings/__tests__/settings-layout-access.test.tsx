@@ -38,6 +38,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/lib/navigation-context", () => ({ useNavigationContext: () => ({ getOriginContext: () => null, setCurrentMeta: () => {} }) }));
 
 import SettingsLayout from "../layout";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_c235";
 
@@ -96,7 +97,7 @@ describe("FU-NAV-A3-CODEX-235 (b): the settings tab strip follows the member's m
   it("SLA-03 control: an owner sees every tab", async () => {
     serve(every("admin"));
     renderLayout();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(tabs()).toContain("/app/settings/billing");
     expect(tabs()).toContain("/app/settings/team");
     expect(tabs()).toContain("/app/settings/ai");
@@ -106,7 +107,7 @@ describe("FU-NAV-A3-CODEX-235 (b): the settings tab strip follows the member's m
   it("SLA-04 control: an access read that fails hides nothing", async () => {
     serve(null);
     renderLayout();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(tabs().length).toBeGreaterThanOrEqual(19);
   });
 
@@ -126,7 +127,7 @@ describe("FU-NAV-A3-CODEX-235 (b): the settings tab strip follows the member's m
   it("SLA-07 RED-AT-034cf943: Invite & Earn, the member's own referral link, is every member's", async () => {
     serve({ ...every("none") });
     renderLayout();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     await waitFor(() => expect(tabs()).toEqual(["/app/settings/invite"]));
     expect(screen.queryByRole("tablist")).not.toBeNull();
   });
@@ -135,7 +136,7 @@ describe("FU-NAV-A3-CODEX-235 (b): the settings tab strip follows the member's m
     nav.pathname = "/app/settings/ai-control";
     serve(every("admin"));
     renderLayout();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     const selected = screen.queryAllByRole("tab").filter((t) => t.getAttribute("aria-selected") === "true").map((t) => t.getAttribute("href"));
     expect(selected).toEqual(["/app/settings/ai-control"]);
   });

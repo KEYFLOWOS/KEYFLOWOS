@@ -170,15 +170,21 @@ describe("NAV-A1 review round 2: the write mark is the acting member's", () => {
     window.localStorage.setItem("kf_token", tokenFor("usr_b"));
 
     // A's answer lands first, for nobody acting; then B's.
-    releases[1]();
-    await fromA;
+    // P297: each held answer is released, and its save's ending lands, inside act
+    await act(async () => {
+      releases[1]();
+      await fromA;
+    });
     // A's answer, landing for nobody acting, has the business read again for B (as before NAV-A1); let it land.
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
     const readsAfterA = gets.length;
-    releases[0]();
-    const answerB = await fromB;
+    let answerB!: Awaited<typeof fromB>;
+    await act(async () => {
+      releases[0]();
+      answerB = await fromB;
+    });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
