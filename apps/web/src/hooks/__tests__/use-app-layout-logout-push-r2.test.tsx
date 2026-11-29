@@ -213,9 +213,9 @@ describe("P241 R2: the sign-out release never acts on the next member's session 
 });
 
 describe("P241 R2: pins (review B MINOR 4 and 5)", () => {
-  it.each([
-    ["the registration read rejects", { registration: "rejects" as const }],
-    ["the browser's unsubscribe rejects", { unsubscribe: "rejects" as const }],
+  it.each<[string, { registration?: "rejects"; unsubscribe?: "rejects" }]>([
+    ["the registration read rejects", { registration: "rejects" }],
+    ["the browser's unsubscribe rejects", { unsubscribe: "rejects" }],
   ])("PB-10/11 pin: %s: sign-out still posts logout, clears the session and goes to the login page", async (_label, opts) => {
     const sub = device(opts);
     const sent = server({ unsubscribe: [{ afterMs: 0, status: 200, body: { count: 1 } }] });
