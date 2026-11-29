@@ -23,11 +23,11 @@ import { useServedOverHttps } from "@/lib/use-served-over-https";
 import { HERO_WORDS, HERO_TYPING, useTypingEffect } from "./hero-words";
 
 const MODULES = [
-  { icon: Bot, title: "AI Command Center", desc: "Voice-powered AI assistant that manages your daily operations, creates tasks, and answers questions about how your business is doing.", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400" },
+  { icon: Bot, title: "AI Assistant", desc: "Voice-powered AI assistant that manages your daily operations, creates tasks, and answers questions about how your business is doing.", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400" },
   { icon: Users, title: "Smart CRM", desc: "Full pipeline management with AI-powered lead scoring, engagement sequences, and automated follow-ups.", color: "from-blue-500/20 to-cyan-500/20", iconColor: "text-blue-400" },
   { icon: ShoppingBag, title: "Commerce Engine", desc: "Products, quotes, invoices, and recurring billing — all with automatic TTD formatting and Caribbean payment gateways.", color: "from-emerald-500/20 to-green-500/20", iconColor: "text-emerald-400" },
   { icon: Calendar, title: "Smart Bookings", desc: "Online booking pages, automated confirmations, Google Calendar sync, and staff scheduling built in.", color: "from-violet-500/20 to-purple-500/20", iconColor: "text-violet-400" },
-  { icon: BarChart3, title: "ProfitLens Analytics", desc: "Revenue forecasts, expense tracking, cash flow projections, and actionable insights.", color: "from-rose-500/20 to-pink-500/20", iconColor: "text-rose-400" },
+  { icon: BarChart3, title: "Reports", desc: "Profit and loss, revenue and collections, cash flow forecasts, expenses, and the balance sheet.", color: "from-rose-500/20 to-pink-500/20", iconColor: "text-rose-400" },
   { icon: Mail, title: "Marketing Hub", desc: "Email campaigns, lead capture forms, WhatsApp integration, and audience segmentation.", color: "from-teal-500/20 to-cyan-500/20", iconColor: "text-teal-400" },
 ];
 
@@ -117,10 +117,10 @@ export default function Home() {
               Get Started Free
               <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
-            <Link href="/app"
+            <Link href="/pricing"
               className="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.08] font-semibold text-base transition-all flex items-center justify-center gap-2">
               <Play className="w-4 h-4 text-[hsl(24_95%_53%)]" />
-              View Demo
+              See pricing
             </Link>
           </motion.div>
         </motion.div>
