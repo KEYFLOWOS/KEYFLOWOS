@@ -254,7 +254,7 @@ export default function AuthSignup() {
         setResendCooldownSec(60);
         setResendNote({
           kind: "success",
-          text: "Verification email sent — check your inbox.",
+          text: "Verification email sent. Check your inbox.",
         });
       }
     } catch (err: unknown) {

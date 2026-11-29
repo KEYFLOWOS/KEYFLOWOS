@@ -202,7 +202,8 @@ export default function LoginForm() {
         setError("That email and password don't match. Try again.");
         return;
       case "rate_limited":
-        setError("Too many attempts. Wait a few minutes and try again.");
+        // P319 R2: the sign-in throttle windows are 15 minutes (auth-security.service.ts LOGIN_IP, LOGIN_EMAIL).
+        setError("Too many attempts. Wait up to 15 minutes and try again.");
         return;
       case "signin_unavailable":
       case "signup_unavailable":
