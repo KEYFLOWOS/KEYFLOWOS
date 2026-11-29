@@ -31,7 +31,12 @@
  *     subject are the server's, and the subject is never 'agent-*';
  *   - with no authenticated member the session is refused before any room.
  */
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, afterAll, vi } from 'vitest';
+
+// FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts runs isolate:false + sequence.shuffle)
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
+
 import { createHash } from 'node:crypto';
 import { ExecutionContext, HttpException, Logger } from '@nestjs/common';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
