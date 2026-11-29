@@ -541,6 +541,8 @@ if (typeof window !== "undefined") {
   });
 }
 
+const emptySubscribe = () => () => {};
+
 function AddContactControl({
   onQuickCreate,
   onOpenFullForm,
@@ -561,9 +563,13 @@ function AddContactControl({
   // A refusal's reason belongs to what was typed when it was refused: it clears when a field changes or the dialog
   // is opened again (the draft itself is kept on close, as before). SWP-CONTACT-QUICKADD review MINOR-1, M4.
   const draftKey = `${open}\0${firstName}\0${lastName}\0${email}\0${phone}\0${company}\0${ageGroup}`;
-  const [refusalState, setRefusalState] = useState<{ message: string; key: string } | null>(null);
-  const refusal = refusalState && refusalState.key === draftKey ? refusalState.message : null;
-  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const [prevDraftKey, setPrevDraftKey] = useState(draftKey);
+  const [refusal, setRefusal] = useState<string | null>(null);
+  if (draftKey !== prevDraftKey) {
+    setPrevDraftKey(draftKey);
+    setRefusal(null);
+  }
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const firstRef = useRef<HTMLInputElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
@@ -589,14 +595,14 @@ function AddContactControl({
     setCompany("");
     setAgeGroup("");
     setShowMore(false);
-    setRefusalState(null);
+    setRefusal(null);
   }, []);
 
   const handleQuick = useCallback(async () => {
     if (!onQuickCreate || saving) return;
     if (!firstName.trim() && !lastName.trim() && !email.trim() && !phone.trim()) return;
     setSaving(true);
-    setRefusalState(null);
+    setRefusal(null);
     try {
       // onQuickCreate answers the refusal's reason, or null when the customer was saved (SWP-CONTACT-QUICKADD:
       // a refused save keeps the dialog open with what was typed, BUG-009; Company is sent, BUG-034).
@@ -609,7 +615,7 @@ function AddContactControl({
         ageGroup: ageGroup || undefined,
       });
       if (refused) {
-        setRefusalState({ message: refused, key: draftKey });
+        setRefusal(refused);
         return;
       }
       reset();
@@ -617,7 +623,7 @@ function AddContactControl({
     } finally {
       setSaving(false);
     }
-  }, [onQuickCreate, saving, firstName, lastName, email, phone, company, ageGroup, draftKey, reset]);
+  }, [onQuickCreate, saving, firstName, lastName, email, phone, company, ageGroup, reset]);
 
   const onFieldKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {

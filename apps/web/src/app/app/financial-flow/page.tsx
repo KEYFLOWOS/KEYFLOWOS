@@ -183,6 +183,11 @@ export default function FinancialFlowPage() {
   };
 
   const [loadErrors, setLoadErrors] = useState<string[]>([]);
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setLoadErrors([]);
+  }
 
   const loadReservingRuns = useCallback(async () => {
     if (!businessId) return;

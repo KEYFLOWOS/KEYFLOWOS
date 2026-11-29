@@ -66,6 +66,23 @@ function ReconciliationBody({ businessId }: { businessId: string }) {
     if (r.data) setRecons(r.data.items);
   }, [businessId]);
 
+  const loadAccounts = useCallback(async () => {
+    setLoading(true);
+    try {
+      const r = await fetchFinanceAccounts(businessId);
+      const refused = moduleReadRefusal(r, "revenue", "bank reconciliation");
+      if (refused) { setRefusal(refused); return; }
+      if (r.error) { toast.error(r.error); return; }
+      if (r.data) {
+        const banky = r.data.items.filter((a) => ["BANK", "CASH", "PAYMENT_PROCESSOR", "CREDIT_CARD"].includes(a.type));
+        setAccounts(banky);
+        if (banky.length) setAccountId((prev) => prev || banky[0].id);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [businessId]);
+
   useEffect(() => {
     let cancelled = false;
     (async () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -344,7 +344,18 @@ export default function KeyConnectPage() {
     [businessId, configs],
   );
 
+  const mountedRef = useRef(true);
+  const activeBusinessIdRef = useRef<string | null>(businessId);
+
   useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    activeBusinessIdRef.current = businessId;
     if (!businessId) return;
     let cancelled = false;
     (async () => {
@@ -434,18 +445,15 @@ export default function KeyConnectPage() {
     }
 
     if (!shouldRefresh || !businessId) return;
-    let cancelled = false;
+    const targetBusinessId = businessId;
     (async () => {
-      const res = await apiGet<DashboardEntry[]>(`/connectors/businesses/${encodeURIComponent(businessId)}/dashboard`);
-      if (cancelled) return;
+      const res = await apiGet<DashboardEntry[]>(`/connectors/businesses/${encodeURIComponent(targetBusinessId)}/dashboard`);
+      if (!mountedRef.current || activeBusinessIdRef.current !== targetBusinessId) return;
       if (res.data) {
         setEntries(res.data);
       }
       setLoading(false);
     })();
-    return () => {
-      cancelled = true;
-    };
   }, [searchParams, businessId, router]);
 
   const handleConnect = async (entry: DashboardEntry) => {
