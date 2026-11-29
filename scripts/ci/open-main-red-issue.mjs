@@ -121,9 +121,11 @@ function parseNextLink(linkHeader, repository) {
     throw new Error(`open-main-red-issue: malformed Link rel="next" URL "${candidate}"`);
   }
   const expectedPath = `/repos/${repository}/issues`;
-  if (parsed.origin !== API_BASE || parsed.username || parsed.password || parsed.pathname !== expectedPath) {
+  const validPath =
+    parsed.pathname === expectedPath || /^\/repositories\/\d+\/issues$/.test(parsed.pathname);
+  if (parsed.origin !== API_BASE || parsed.username || parsed.password || !validPath) {
     throw new Error(
-      `open-main-red-issue: unsafe Link rel="next" URL rejected (expected ${API_BASE}${expectedPath}, got "${candidate}")`,
+      `open-main-red-issue: unsafe Link rel="next" URL rejected (expected ${API_BASE}${expectedPath} or /repositories/<id>/issues, got "${candidate}")`,
     );
   }
   return parsed.toString();

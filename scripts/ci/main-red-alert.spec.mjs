@@ -339,7 +339,7 @@ describe('P289 (FG-MAIN-FLAKES): red main push opens blocking issue & Node 22 ke
         return {
           ok: true,
           status: 200,
-          headers: { get: (k) => (k.toLowerCase() === 'link' ? '<https://api.github.com/repos/KEYFLOWOS/KEYFLOWOS/issues?state=open&labels=main-red&per_page=100&page=2>; rel="next"' : null) },
+          headers: { get: (k) => (k.toLowerCase() === 'link' ? '<https://api.github.com/repositories/1092078528/issues?state=open&labels=main-red&per_page=100&page=2>; rel="next"' : null) },
           json: async () => [{ number: 500, pull_request: {} }],
         };
       }
