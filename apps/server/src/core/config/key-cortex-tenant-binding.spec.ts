@@ -723,7 +723,15 @@ const sdk = vi.hoisted(() => {
   };
 });
 
-vi.mock('openai', () => {
+afterAll(() => {
+  // FU-UNIT-MOCK-ISOLATION: clear modules loaded by ANY describe block in this
+  // file (including the voice-wrapper suite when shuffled after KeyCortexDocumentService)
+  // so no later spec in the same isolate:false fork inherits mocked `openai` bindings.
+  vi.resetModules();
+});
+
+vi.mock('openai', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('openai')>();
   class RecordingOpenAI {
     embeddings = {
       create: async (args: Record<string, unknown>) => {
@@ -735,7 +743,8 @@ vi.mock('openai', () => {
       sdk.attempts.push({ apiKey: options.apiKey });
     }
   }
-  return { default: RecordingOpenAI, OpenAI: RecordingOpenAI };
+  Object.assign(RecordingOpenAI, actual.default);
+  return { ...actual, default: RecordingOpenAI, OpenAI: RecordingOpenAI };
 });
 
 const OPENAI_ENV = ['AI_INTEGRATIONS_OPENAI_API_KEY', 'OPENAI_API_KEY'];
