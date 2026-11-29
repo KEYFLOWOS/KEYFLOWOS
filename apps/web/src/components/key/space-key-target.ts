@@ -47,8 +47,8 @@ export function spaceBelongsToControl(target: EventTarget | null): boolean {
   return target.closest(SELECTOR) !== null;
 }
 
-/** A modal dialog (aria-modal="true"): while one is open, the page behind it is inert. */
-const MODAL = "[aria-modal='true']";
+/** A modal dialog (aria-modal="true" or native <dialog open>): while one is open, the page behind it is inert. */
+const MODAL = "[aria-modal='true'], dialog[open]";
 
 /**
  * Whether a modal dialog is open anywhere on the page (R1). Push-to-talk does not start then: not from the dialog,

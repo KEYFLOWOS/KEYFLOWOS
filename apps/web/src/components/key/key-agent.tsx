@@ -32,6 +32,18 @@ export function openKey(detail: OpenKeyDetail = {}) {
   window.dispatchEvent(new CustomEvent(KEY_OPEN_EVENT, { detail }));
 }
 
+function teardownRecorder(mr: MediaRecorder | null) {
+  if (!mr) return;
+  mr.onstop = null;
+  if (mr.state !== "inactive") {
+    try {
+      mr.stop();
+    } catch {
+      // ignore recorder teardown failure
+    }
+  }
+}
+
 interface KeyAgentProps {
   currentModule?: CopilotModule;
 }
@@ -57,6 +69,8 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const monitorStopRef = useRef<(() => void) | null>(null);
+  const pttSessionRef = useRef(0);
+  const unmountedRef = useRef(false);
 
   const businessId = getStoredBusinessId() ?? "";
 
@@ -138,23 +152,49 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   // for a new owner is gone; the Genome's own cards on Today still open the Genome conversation when pressed.
 
   // Push-to-talk handlers — voice turns end on silence and send immediately.
-  const stopPttRecording = useCallback(() => {
+  const abortPttRecording = useCallback(() => {
+    pttSessionRef.current += 1;
     monitorStopRef.current?.();
     monitorStopRef.current = null;
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
-      mediaRecorderRef.current.stop();
-    }
+    const mr = mediaRecorderRef.current;
     mediaRecorderRef.current = null;
+    teardownRecorder(mr);
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
     setPttRecording(false);
   }, []);
 
-  const startPttRecording = useCallback(async () => {
+  const stopPttRecording = useCallback(() => {
+    monitorStopRef.current?.();
+    monitorStopRef.current = null;
+    const mr = mediaRecorderRef.current;
+    mediaRecorderRef.current = null;
+    if (mr && mr.state !== "inactive") {
+      mr.stop();
+    } else {
+      // No active recorder yet (e.g. released while getUserMedia is pending):
+      // invalidate the in-flight session and stop any lingering tracks.
+      pttSessionRef.current += 1;
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    setPttRecording(false);
+  }, []);
+
+  const startPttRecording = useCallback(async (fromPtt = false) => {
     if (!businessId) return;
+    const sessionId = ++pttSessionRef.current;
+    let stream: MediaStream | null = null;
+    let mr: MediaRecorder | null = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (unmountedRef.current || sessionId !== pttSessionRef.current || (fromPtt && !pttActiveRef.current)) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       streamRef.current = stream;
       const mimeType = pickRecorderMimeType();
-      const mr = mimeType
+      mr = mimeType
         ? new MediaRecorder(stream, { mimeType })
         : new MediaRecorder(stream);
       chunksRef.current = [];
@@ -167,12 +207,14 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         const audioBlob = new Blob(chunksRef.current, { type: mimeType ?? "audio/webm" });
         streamRef.current?.getTracks().forEach((t) => t.stop());
         streamRef.current = null;
+        if (unmountedRef.current) return;
         if (audioBlob.size < 200) {
           setPttThinking(false);
           return;
         }
         setPttThinking(true);
         const tx = await transcribeKeyflowSpeech(businessId, audioBlob);
+        if (unmountedRef.current) return;
         setPttThinking(false);
         setPttActive(false);
         if (tx.error) {
@@ -202,6 +244,14 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         },
       });
     } catch (err) {
+      monitorStopRef.current?.();
+      monitorStopRef.current = null;
+      const activeMr = mediaRecorderRef.current ?? mr;
+      mediaRecorderRef.current = null;
+      teardownRecorder(activeMr);
+      (streamRef.current ?? stream)?.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+      setPttRecording(false);
       if (err instanceof DOMException && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
         toast.error("Microphone access denied");
       } else {
@@ -238,7 +288,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
     }
     const timer = setTimeout(() => {
       if (VoiceConversation.isActive() && !mediaRecorderRef.current) {
-        void startPttRecording();
+        void startPttRecording(false);
       }
     }, 450);
     return () => clearTimeout(timer);
@@ -247,6 +297,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== " ") return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (!keyEnabledRef.current) return;
       // While push-to-talk is on, Space is its key: its repeats do not scroll the page under the overlay.
       if (pttActiveRef.current) {
@@ -259,7 +310,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       // opens on Space). Push-to-talk starts only from somewhere that does nothing with Space; it never cancels a
       // key that is somebody else's.
       if (e.defaultPrevented || spaceBelongsToControl(e.target)) return;
-      // R1: nor while a modal dialog is open: the page behind it is inert, and so is its hold-Space-to-talk.
+      // R1/R2: nor while a modal dialog ([aria-modal="true"] or native <dialog open>) is open: the page behind it is inert.
       if (modalDialogOpen()) return;
       e.preventDefault();
       pttActiveRef.current = true;
@@ -267,8 +318,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       setPttActive(true);
       pttTimerRef.current = setTimeout(() => {
         if (pttActiveRef.current) {
-          setPttRecording(true);
-          void startPttRecording();
+          void startPttRecording(true);
         }
       }, 300);
     };
@@ -284,17 +334,15 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       }
       const heldFor = Date.now() - holdStartRef.current;
       setPttActive(false);
-      if (pttRecording) {
-        setPttRecording(false);
+      if (heldFor >= 300 || mediaRecorderRef.current) {
         stopPttRecording();
-      } else if (heldFor < 300) {
-        setPttActive(false);
+      } else {
+        abortPttRecording();
       }
     };
 
-    // R1: the key's release is never seen when the window loses focus or the tab is hidden while Space is held: the
-    // overlay would stay, and the next Space, wherever it was pressed, would be taken as that release. So either ends
-    // push-to-talk, as a release does.
+    // R1/R2: the key's release is never seen when the window loses focus or the tab is hidden while Space is held:
+    // abort any active or pending getUserMedia session and clear the overlay.
     const endPushToTalk = () => {
       if (!pttActiveRef.current) return;
       pttActiveRef.current = false;
@@ -303,10 +351,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         pttTimerRef.current = null;
       }
       setPttActive(false);
-      if (pttRecording) {
-        setPttRecording(false);
-        stopPttRecording();
-      }
+      abortPttRecording();
     };
     const handleVisibility = () => {
       if (document.visibilityState === "hidden") endPushToTalk();
@@ -323,13 +368,15 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       document.removeEventListener("visibilitychange", handleVisibility);
       if (pttTimerRef.current) clearTimeout(pttTimerRef.current);
     };
-  }, [keyEnabledRef, pttRecording, startPttRecording, stopPttRecording]);
+  }, [abortPttRecording, keyEnabledRef, startPttRecording, stopPttRecording]);
 
   useEffect(() => {
+    unmountedRef.current = false;
     return () => {
-      streamRef.current?.getTracks().forEach((t) => t.stop());
+      unmountedRef.current = true;
+      abortPttRecording();
     };
-  }, []);
+  }, [abortPttRecording]);
 
   return (
     <>
