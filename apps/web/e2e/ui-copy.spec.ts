@@ -5,6 +5,7 @@
  *           booking staff are not app logins, and links to Settings > Team.
  *   UIC-B2  Settings > KEY counts one app login as "1 team member" and one booking staff member as "1 booking staff",
  *           and has no internal tier names.
+ *   UIC-B4  every Settings tab has a name at every width (the text is hidden below sm), Settings > KEY's as "KEY AI".
  *   UIC-B3  Calendar's New event sheet says which time zone its times are in, and an end before the start is
  *           refused in plain words with nothing sent.
  *
@@ -49,7 +50,14 @@ async function mockApi(page: Page): Promise<Recorded> {
         }, {
           id: "s1", name: "Ben Booking", type: "staff", dailyCapacityHours: null, maxHoursPerWeek: 40,
           hourlyRate: null, skills: [], utilizationPercent: 0, assignedHours: 0,
+        }, {
+          id: "m2", name: "Invitee Pending", type: "membership", dailyCapacityHours: 8, maxHoursPerWeek: null,
+          hourlyRate: null, skills: [], utilizationPercent: 0, assignedHours: 0,
         }]);
+      }
+      // Settings > Team's list: R2 reads it for invitePending.
+      if (path.endsWith(`/identity/businesses/${TEST_BUSINESS_ID}/team`)) {
+        return json(200, [{ id: "m1", invitePending: false }, { id: "m2", invitePending: true }]);
       }
       if (path.endsWith("/identity/businesses")) {
         return json(200, [{ id: TEST_BUSINESS_ID, name: "E2E Test Business", role: "OWNER", currency: "TTD", timezone: "America/Port_of_Spain" }]);
@@ -120,8 +128,20 @@ for (const width of WIDTHS) {
       // R1 (review A, D-303): booking staff are counted apart from team members.
       expect(text).toMatch(/(?<!\d)1 booking staff(?![a-z])/i);
       expect(text).not.toMatch(/(?<!\d)2 team members/i);
+      // R2 (review B): the pending invite is neither counted nor called an app login.
+      await expect(main.getByText("Invitee Pending").first()).toBeVisible();
+      expect(await main.locator("tr").filter({ hasText: "Invitee Pending" }).first().innerText()).toMatch(/invite pending/i);
       expect(text).not.toMatch(/\bL4\b|Manager-tier|tier-4/i);
       await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("KEY AI");
+    });
+
+    test(`UIC-B4 every Settings tab is named, the page's tab as "KEY AI" (${width})`, async ({ page }) => {
+      await page.goto("/app/settings/ai");
+      const tabs = page.getByRole("tab");
+      await expect(tabs.first()).toBeVisible({ timeout: 15_000 });
+      const names = await tabs.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""));
+      expect(names.filter((n) => !n), "tabs with no name").toEqual([]);
+      await expect(page.getByRole("tab", { name: "KEY AI" })).toHaveAttribute("href", "/app/settings/ai");
     });
 
     test(`UIC-B3 the New event sheet names its time zone and refuses an end before the start (${width})`, async ({ page }) => {
