@@ -17,7 +17,7 @@ export function OfflineBanner() {
       aria-live="polite"
     >
       <WifiOff className="h-4 w-4 shrink-0" />
-      <span>You&apos;re offline. Changes will sync when you reconnect.</span>
+      <span>You&apos;re offline. Reconnect to load and save your work.</span>
     </div>
   );
 }
