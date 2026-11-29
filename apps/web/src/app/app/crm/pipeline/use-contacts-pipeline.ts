@@ -173,10 +173,6 @@ export function useContactsPipeline() {
     onRetryDetail: handleRetryDetail,
     isPinned,
     contactName: detail.contactName,
-    healthMetrics: detail.healthMetrics,
-    journeyMilestones: detail.journeyMilestones,
-    crossJourney: detail.crossJourney,
-    conversationContext: detail.conversationContext,
     aiInsight: detail.aiInsight,
     aiInsightLoading: detail.aiInsightLoading,
     insightSnapshot: detail.insightSnapshot,
@@ -196,7 +192,6 @@ export function useContactsPipeline() {
     onDelete: handleDeleteForPanel,
     onLogEvent: actions.handleLogEvent,
     onGenerateAiInsight: detail.handleGenerateAiInsight,
-    onRefreshConversationContext: detail.handleRefreshConversationContext,
     relatedContacts,
     onSelectRelatedContact: selectContact,
     invoices: detail.detailInvoices,
@@ -205,15 +200,15 @@ export function useContactsPipeline() {
     businessId,
   }), [
     detail.selectedContact, detail.detailEvents, detail.detailNotes, detail.detailTasks,
-    detail.detailLoading, detailError, handleRetryDetail, isPinned, detail.contactName, detail.healthMetrics,
-    detail.journeyMilestones, detail.crossJourney, detail.conversationContext, detail.aiInsight, detail.aiInsightLoading,
+    detail.detailLoading, detailError, handleRetryDetail, isPinned, detail.contactName,
+    detail.aiInsight, detail.aiInsightLoading,
     detail.insightSnapshot, detail.insightLoading, detail.handleRecomputeInsight, detail.revenueSummary,
     contactsData.handleTogglePin, actions.handleAddNote, actions.handleAddTask, relatedContacts, selectContact,
     detail.detailCustomFieldValues,
     actions.handleCompleteTask, actions.handleDeleteNote, actions.handleDeleteTask,
     actions.handleUpdateNote, actions.handleUpdateTask, actions.handleUpdateStatus,
     actions.handleEditContact, handleDeleteForPanel, actions.handleLogEvent,
-    detail.handleGenerateAiInsight, detail.handleRefreshConversationContext,
+    detail.handleGenerateAiInsight,
     detail.detailInvoices, detail.detailBookings, businessId,
   ]);
 
@@ -257,9 +252,6 @@ export function useContactsPipeline() {
     revenueData: flow.revenueData,
     financialGrowth: flow.financialGrowth,
     aiNextActions: flow.aiNextActions,
-    healthMetrics: detail.healthMetrics,
-    journeyMilestones: detail.journeyMilestones,
-    conversationContext: detail.conversationContext,
     aiInsight: detail.aiInsight, aiInsightLoading: detail.aiInsightLoading,
     pinnedIds: contactsData.pinnedIds, pinnedContacts: contactsData.pinnedContacts,
     recentContacts: contactsData.recentContacts,
@@ -302,7 +294,6 @@ export function useContactsPipeline() {
     handleToggleSelect: contactsData.handleToggleSelect,
     handleSelectAll: contactsData.handleSelectAll,
     handleGenerateAiInsight: detail.handleGenerateAiInsight,
-    handleRefreshConversationContext: detail.handleRefreshConversationContext,
   };
 }
 
