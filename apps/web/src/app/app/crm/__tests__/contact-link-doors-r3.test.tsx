@@ -7,8 +7,12 @@
  *                      contact opens /app/crm/contacts/<id, encoded> (it set window.location to /app/clients/<id>, a
  *                      route that does not exist, and a contact fell through to /app/<id>)
  *   LD-15  RED-BEFORE  (A) a record with no page of its own in the app (a playbook, today the feed's only kind, and the
- *                      invoice, quote, booking and project the map named: none has a /app/<kind>s/<id> page) shows no
- *                      "Open Related Record" (it went to /app/<id>, or /app/invoices/<id> and the rest: each a 404)
+ *                      quote, booking and project the map named: none has a per-record page) shows no "Open Related
+ *                      Record" (it went to /app/<id>, or /app/quotes/<id> and the rest: each a 404)
+ *   R4 (review A of e1131f93, LOW): an invoice and an expense do have a page (/app/commerce/invoices/<id>,
+ *   /app/expenses/<id>), which LD-15 had pinned as button-less: they move to LD-14, opening it (RED-BEFORE at
+ *   e1131f93). NIT: LD-15 now checks the row is open ("Execution Trace", shown only in an open row) before it checks
+ *   there is no button (a row that never opened passed).
  *
  * LD-13 (contact-link-doors-r2.test.tsx) is widened in place: no source file links to /app/clients or /app/contacts at
  * all (neither route exists), not only the two old forms.
@@ -87,19 +91,27 @@ describe("FU-CONTACTS-OPEN-DOORS round 3: the link doors (review A, items A and 
     expect(screen.getByRole("link", { name: /open client/i }).getAttribute("href")).toBe(ODD_PATH);
   });
 
-  it.each([["client"], ["contact"], ["Client"]])("LD-14 RED-BEFORE: Open Related Record on a %s opens the customer's page", async (kind) => {
+  it.each([
+    ["client", ODD_PATH],
+    ["contact", ODD_PATH],
+    ["Client", ODD_PATH],
+    // R4: at e1131f93 no button (LD-15 pinned them so); before that, window.location to /app/invoices/<id>, a 404.
+    ["invoice", `/app/commerce/invoices/${encodeURIComponent(ODD)}`],
+    ["Invoice", `/app/commerce/invoices/${encodeURIComponent(ODD)}`],
+    ["expense", `/app/expenses/${encodeURIComponent(ODD)}`],
+  ])("LD-14 RED-BEFORE: Open Related Record on a %s opens its page", async (kind, page) => {
     await openRow(item(kind, ODD));
     // At 70b104c6: window.location.href = "/app/clients/<id>" (client) or "/app/<id>" (contact), each a 404.
     fireEvent.click(await screen.findByRole("button", { name: /open related record/i }));
-    expect(nav.router.push.mock.calls.map(([to]) => String(to))).toEqual([ODD_PATH]);
+    expect(nav.router.push.mock.calls.map(([to]) => String(to))).toEqual([page]);
   });
 
-  it.each([["playbook"], ["invoice"], ["quote"], ["booking"], ["project"], ["something-else"]])(
+  it.each([["playbook"], ["quote"], ["booking"], ["project"], ["something-else"]])(
     "LD-15 RED-BEFORE: a %s, which has no page of its own in the app, shows no Open Related Record",
     async (kind) => {
       await openRow(item(kind, "rec_1"));
-      // The row is open (its details show), and the door to a page that does not exist is not offered.
-      await screen.findByText("Ran for a " + kind);
+      // The row is open (R4 NIT: its trace shows only when it is), and the door to a page that does not exist is not offered.
+      expect(await screen.findByText(/execution trace/i)).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: /open related record/i })).toBeNull();
       expect(nav.router.push).not.toHaveBeenCalled();
     },
