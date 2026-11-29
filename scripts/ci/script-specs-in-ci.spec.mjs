@@ -175,17 +175,21 @@ export function nodeTestPatterns(shell) {
     .map((line) => line.replace(/(^|[\s;&|()])#.*$/, '$1'))
     .join('\n');
   const patterns = [];
-  // A pipeline ends at `;`, `&&`, `||` or a newline; `|` joins commands inside one. Only the first command of
-  // a pipeline is its head, where bash reads `time` as the keyword. A command followed by `||` (e.g. `|| true`)
-  // or piped into a later command (`| cat`) can swallow a non-zero exit status, so only the final `||` branch
-  // and final pipeline stage are credited.
+  // A command followed by background `&`, `||` (e.g. `cmd && true || true`), or piped into a later command
+  // (`| cat`) can swallow a non-zero exit status, so only the final segment after `&`, the final `||` branch
+  // (split on `&&` inside it — `&&` and `||` have equal left-to-right precedence in bash), and the final
+  // pipeline stage are credited.
   const commands = uncommented
-    .split(/\r?\n|;|&&/)
-    .flatMap((list) => {
-      const orBranches = list.split('||');
-      const finalBranch = orBranches[orBranches.length - 1];
-      const stages = finalBranch.split('|');
-      return [{ command: stages[stages.length - 1], head: stages.length === 1 }];
+    .split(/\r?\n|;/)
+    .flatMap((stmt) => {
+      const bgParts = stmt.split(/(?<![&><|])&(?![&>])/);
+      const foreground = bgParts[bgParts.length - 1];
+      const orBranches = foreground.split('||');
+      const finalOrBranch = orBranches[orBranches.length - 1];
+      return finalOrBranch.split('&&').map((pipeline) => {
+        const stages = pipeline.split('|');
+        return { command: stages[stages.length - 1], head: stages.length === 1 };
+      });
     });
   for (const { command, head: atHead } of commands) {
     let tokens = command.trim().split(/\s+/).filter(Boolean);
@@ -212,7 +216,9 @@ export function nodeTestPatterns(shell) {
     if (tokens[0] !== 'node') continue;
     const test = tokens.indexOf('--test');
     if (test < 0 || tokens.slice(1, test).some((t) => !t.startsWith('-'))) continue;
-    for (const t of tokens.slice(test + 1)) if (!t.startsWith('-')) patterns.push(normalise(t));
+    for (const t of tokens.slice(test + 1)) {
+      if (!t.startsWith('-') && !/^(?:\d*[<>]|&>)/.test(t)) patterns.push(normalise(t));
+    }
   }
   return patterns;
 }
@@ -309,21 +315,27 @@ export function workflowIsGating(source) {
   }
   if (prIdx < 0 || mgIdx < 0) return false;
 
-  // Validate pull_request trigger value and subkeys
+  // Validate pull_request trigger value and subkeys (whitelist only `branches` and `types`, handling quoted keys)
   const prRest = stripInlineComment(onLines[prIdx].replace(/^\s*pull_request:?/, ''));
   if (prRest && prRest !== '{}') return false;
+  let prSubIndent = -1;
   for (let i = prIdx + 1; i < onLines.length; i += 1) {
     const l = onLines[i];
     if (l.trim() === '') continue;
     const ind = indentOf(l);
     if (ind <= triggerIndent) break;
-    const keyM = /^\s*([A-Za-z_][\w-]*):/.exec(l);
-    if (!keyM) continue;
-    const key = keyM[1];
-    if (key === 'paths' || key === 'paths-ignore' || key === 'branches-ignore') return false;
+    if (prSubIndent < 0) prSubIndent = ind;
+    if (ind > prSubIndent) continue;
+    const keyM = /^\s*(?:['"]([A-Za-z_][\w-]*)['"]|([A-Za-z_][\w-]*)):/.exec(l);
+    if (!keyM) return false;
+    const key = keyM[1] ?? keyM[2];
     if (key === 'branches') {
       const branches = parseYamlList(onLines, i, ind);
-      if (!branches || (!branches.includes('main') && !branches.includes('*') && !branches.includes('**'))) {
+      if (
+        !branches ||
+        branches.some((b) => b.startsWith('!')) ||
+        (!branches.includes('main') && !branches.includes('*') && !branches.includes('**'))
+      ) {
         return false;
       }
     } else if (key === 'types') {
@@ -331,22 +343,30 @@ export function workflowIsGating(source) {
       if (!types || !['opened', 'synchronize', 'reopened'].every((t) => types.includes(t))) {
         return false;
       }
+    } else {
+      return false;
     }
   }
 
-  // Validate merge_group trigger value and subkeys
+  // Validate merge_group trigger value and subkeys (whitelist only `types`, handling quoted keys)
   const mgRest = stripInlineComment(onLines[mgIdx].replace(/^\s*merge_group:?/, ''));
   if (mgRest && mgRest !== '{}') return false;
+  let mgSubIndent = -1;
   for (let i = mgIdx + 1; i < onLines.length; i += 1) {
     const l = onLines[i];
     if (l.trim() === '') continue;
     const ind = indentOf(l);
     if (ind <= triggerIndent) break;
-    const keyM = /^\s*([A-Za-z_][\w-]*):/.exec(l);
-    if (!keyM) continue;
-    if (keyM[1] === 'types') {
+    if (mgSubIndent < 0) mgSubIndent = ind;
+    if (ind > mgSubIndent) continue;
+    const keyM = /^\s*(?:['"]([A-Za-z_][\w-]*)['"]|([A-Za-z_][\w-]*)):/.exec(l);
+    if (!keyM) return false;
+    const key = keyM[1] ?? keyM[2];
+    if (key === 'types') {
       const types = parseYamlList(onLines, i, ind);
       if (!types || !types.includes('checks_requested')) return false;
+    } else {
+      return false;
     }
   }
 
@@ -379,11 +399,11 @@ export function parseWorkflowJobs(source) {
     const ifExprs = [];
     for (let k = 1; k < block.length; k += 1) {
       const l = block[k];
-      if (/^ {4}continue-on-error:/.test(l)) {
-        const val = stripInlineComment(l.replace(/^ {4}continue-on-error:/, ''));
+      if (/^ {4}(?:['"]continue-on-error['"]|continue-on-error):/.test(l)) {
+        const val = stripInlineComment(l.replace(/^ {4}(?:['"]continue-on-error['"]|continue-on-error):/, ''));
         if (val !== 'false') continueOnError = true;
-      } else if (/^ {4}if:/.test(l)) {
-        ifExprs.push(stripInlineComment(l.replace(/^ {4}if:/, '')));
+      } else if (/^ {4}(?:['"]if['"]|if):/.test(l)) {
+        ifExprs.push(stripInlineComment(l.replace(/^ {4}(?:['"]if['"]|if):/, '')));
       }
     }
     const needs = parseJobNeeds(block);
@@ -413,45 +433,76 @@ function gatingRunCommandsForJob(job) {
 
   const runs = [];
   for (const step of stepBlocks) {
-    let rejected = false;
     const first = step.lines[0];
-    // Handle single-line flow-mapping step: `- { name: flow, run: ... }`
+    // Handle single-line flow-mapping step: `- { name: flow, run: ... }`.
+    // Multi-line flow mappings fail closed; every `if:` and `continue-on-error:` match is checked.
     if (/^ {6}-\s*\{/.test(first)) {
-      const coeFlow = /[{,]\s*continue-on-error:\s*([^},]*)/.exec(first);
-      if (coeFlow && stripInlineComment(coeFlow[1]) !== 'false') rejected = true;
-      const ifFlow = /[{,]\s*if:\s*([^},]*)/.exec(first);
-      if (ifFlow && !isNotCancelledExpr(stripInlineComment(ifFlow[1]))) rejected = true;
-    } else {
-      // Inspect only real step-level YAML key lines (skipping block-scalar bodies like `run: |`).
-      for (let k = 0; k < step.lines.length; k += 1) {
-        const l = step.lines[k];
-        const keyM = /^ {6}(?:- |  )([A-Za-z_][\w-]*):(.*)$/.exec(l);
-        if (!keyM) continue;
-        const key = keyM[1];
-        const val = stripInlineComment(keyM[2]);
-        if (key === 'continue-on-error') {
-          if (val !== 'false') {
-            rejected = true;
-            break;
-          }
-        } else if (key === 'if') {
-          if (!isNotCancelledExpr(val)) {
-            rejected = true;
-            break;
-          }
+      const nonEmptyLines = step.lines.filter((l) => l.trim() !== '');
+      if (nonEmptyLines.length !== 1 || !/\}\s*(?:#.*)?$/.test(first)) continue;
+      let rejected = false;
+      for (const m of first.matchAll(/[{,]\s*(?:['"]continue-on-error['"]|continue-on-error)\s*:\s*([^},]*)/g)) {
+        if (stripInlineComment(m[1]) !== 'false') rejected = true;
+      }
+      for (const m of first.matchAll(/[{,]\s*(?:['"]if['"]|if)\s*:\s*([^},]*)/g)) {
+        if (!isNotCancelledExpr(stripInlineComment(m[1]))) rejected = true;
+      }
+      if (rejected) continue;
+      for (const r of runCommands(first)) {
+        runs.push({ line: job.startLine + step.startOffset + r.line, text: r.text });
+      }
+      continue;
+    }
+
+    // Block-mapping step: dynamically derive `stepKeyIndent` from the first key line
+    // (handles `- key:`, `-   key:`, and `-\n  key:`), skip non-run block scalars,
+    // and extract `run:` directly inside the key loop (never re-scanning raw text).
+    let stepKeyIndent = -1;
+    let rejected = false;
+    const stepRuns = [];
+    for (let k = 0; k < step.lines.length; k += 1) {
+      const rawLine = step.lines[k];
+      if (rawLine.trim() === '') continue;
+      // Normalize the leading `- ` on line 0 into spaces of identical width so indent matches sibling keys.
+      const lineForKey = k === 0 ? rawLine.replace(/^( {6})-/, '$1 ') : rawLine;
+      if (lineForKey.trim() === '') continue;
+      const ind = indentOf(lineForKey);
+      if (stepKeyIndent < 0) stepKeyIndent = ind;
+      if (ind !== stepKeyIndent) continue;
+      const keyM = /^\s*(?:['"]([A-Za-z_][\w-]*)['"]|([A-Za-z_][\w-]*)):[ \t]*(.*)$/.exec(lineForKey);
+      if (!keyM) {
+        rejected = true;
+        break;
+      }
+      const key = keyM[1] ?? keyM[2];
+      const rawRest = keyM[3];
+      const val = stripInlineComment(rawRest);
+      if (key === 'continue-on-error') {
+        if (val !== 'false') {
+          rejected = true;
+          break;
         }
-        // Skip block-scalar body lines indented deeper than the step key (> 8 spaces)
-        if (/^[|>][+-]?$/.test(val)) {
-          while (k + 1 < step.lines.length && (step.lines[k + 1].trim() === '' || indentOf(step.lines[k + 1]) > 8)) {
-            k += 1;
-          }
+      } else if (key === 'if') {
+        if (!isNotCancelledExpr(val)) {
+          rejected = true;
+          break;
         }
       }
+
+      if (/^[|>][+-]?$/.test(val) || val === '') {
+        const block = [];
+        let j = k + 1;
+        for (; j < step.lines.length && (step.lines[j].trim() === '' || indentOf(step.lines[j]) > stepKeyIndent); j += 1) {
+          block.push(step.lines[j]);
+        }
+        if (key === 'run' && /^[|>][+-]?$/.test(val)) {
+          stepRuns.push({ line: job.startLine + step.startOffset + k + 1, text: block.join('\n') });
+        }
+        k = j - 1;
+      } else if (key === 'run') {
+        stepRuns.push({ line: job.startLine + step.startOffset + k + 1, text: rawRest });
+      }
     }
-    if (rejected) continue;
-    for (const r of runCommands(step.lines.join('\n'))) {
-      runs.push({ line: job.startLine + step.startOffset + r.line, text: r.text });
-    }
+    if (!rejected) runs.push(...stepRuns);
   }
   return runs;
 }
@@ -805,6 +856,59 @@ describe('script-specs-in-ci: negative controls', () => {
       ].join('\n'),
     };
     assert.deepEqual(coverage(['scripts/x/a.spec.mjs'], verdictDisabled)['scripts/x/a.spec.mjs'], []);
+
+    // R2 PoC negative controls: negated !main, quoted filter keys, && ... || true, background &,
+    // multiline flow step, flow matchAll spoof, dynamic step indent, fake run inside name: |
+    assert.equal(
+      workflowIsGating('on:\n  pull_request:\n    branches:\n      - "**"\n      - "!main"\n  merge_group: {}\n'),
+      false,
+    );
+    assert.equal(
+      workflowIsGating('on:\n  pull_request:\n    "paths": ["scripts/**"]\n  merge_group: {}\n'),
+      false,
+    );
+    assert.deepEqual(nodeTestPatterns('node --test scripts/x/a.spec.mjs && true || true'), []);
+    assert.deepEqual(nodeTestPatterns('node --test scripts/x/a.spec.mjs &'), []);
+    assert.deepEqual(nodeTestPatterns('node --test scripts/x/a.spec.mjs 2>&1'), ['scripts/x/a.spec.mjs']);
+
+    const r2StepBypasses = {
+      'ci-cd.yml': [
+        'on: [pull_request, merge_group]',
+        'jobs:',
+        '  j:',
+        '    steps:',
+        '      - {',
+        '          if: false,',
+        '          run: node --test scripts/x/ml-flow.spec.mjs',
+        '        }',
+        '      - { name: "x, if: !cancelled(), continue-on-error: false", if: false, continue-on-error: true, run: node --test scripts/x/flow-spoof.spec.mjs }',
+        '      -',
+        '          if: false',
+        '          run: node --test scripts/x/dash-nl.spec.mjs',
+        '      -   if: false',
+        '          run: node --test scripts/x/wide-dash.spec.mjs',
+        '      - name: |',
+        '          run: node --test scripts/x/name-block.spec.mjs',
+        '        run: echo noop',
+        '  ci-verdict:',
+        '    needs: [j]',
+        '    if: always()',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+    };
+    const r2Specs = [
+      'scripts/x/ml-flow.spec.mjs',
+      'scripts/x/flow-spoof.spec.mjs',
+      'scripts/x/dash-nl.spec.mjs',
+      'scripts/x/wide-dash.spec.mjs',
+      'scripts/x/name-block.spec.mjs',
+    ];
+    const r2Cov = coverage(r2Specs, r2StepBypasses);
+    for (const s of r2Specs) {
+      assert.deepEqual(r2Cov[s], [], `${s} must not be credited`);
+    }
   });
 
   it('node as the command, behind env assignments, timeout or pnpm exec, counts; node flags with a separate value fail closed', () => {
