@@ -34,6 +34,7 @@ type Fragment = {
   sourceType: string;
   title: string;
   entityType?: string | null;
+  entityId?: string | null;
   metadata?: Record<string, unknown>;
   content?: string;
 };
@@ -497,7 +498,10 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-3): a genome money memory event 
     [ge('g_ops_disguised', 'Operations snapshot computed', { sourceType: 'OPERATIONS_GENOME', eventType: 'OPERATIONS_SNAPSHOT_COMPUTED', domain: 'OPERATIONS', section: 'OPERATIONS' }, { sourceType: 'FINANCE_GENOME' }), false],
   ];
 
-  const keptGenome = async (reader: string | null, sight?: (module: string) => boolean) =>
+  const keptGenome = async (
+    reader: string | null,
+    sight?: ReturnType<typeof moduleSightOf> | ((module: string) => boolean),
+  ) =>
     new Set((await readersOwnPromptMemory(prisma as any, 'biz_1', reader, GENOME.map(([f]) => f) as any, 1000, undefined, undefined, sight as any)).map((f) => f.id));
 
   for (const reader of Object.keys(READS)) {

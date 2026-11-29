@@ -205,8 +205,33 @@ describe('P82 [GR2-02] KeyGenomeAdapterService organ tools (get_blueprint, calcu
       makePrismaForRole(role, scopes) as any,
     );
     const tools = new Map(adapter.listTools().map((t) => [t.name, t]));
-    const runTool = (name: string, ctx: any, input: Record<string, unknown> = {}) =>
-      adapter.executeTool(name, ctx, input);
+    interface OrganToolData {
+      identity: { industry?: string };
+      financials: { monthlyRevenue?: number };
+      taxProfile: { estimatedAnnualRevenue?: number };
+      projectionProfile: Record<string, unknown>;
+      offerArchitecture: Record<string, unknown>;
+      salesSystem: Record<string, unknown>;
+      riskProfile: { riskScore?: number };
+      completeness: number | null;
+      readinessScore: number | null;
+      genomeStage: string | null;
+      genomeIntegrity: number | null;
+      executiveReadinessScore: number | null;
+      withheldForRevenue: string[];
+      operatingModel: { revenueModel?: string };
+      constraints: { budgetRange?: string };
+      genomeDnaScores: { financial?: number; sales?: number; operations?: number };
+      dnaSections: Array<{ key: string }>;
+      readinessBreakdown: { finance?: number; sales?: number; operations?: number };
+      facts: Array<{ id: string }>;
+      count: number;
+      readiness: Array<{ module: string }> | null;
+    }
+    const runTool = async (name: string, ctx: any, input: Record<string, unknown> = {}) => {
+      const res = await adapter.executeTool(name, ctx, input);
+      return { ...res, data: res.data as OrganToolData };
+    };
     return { adapter, tools, runTool };
   }
 

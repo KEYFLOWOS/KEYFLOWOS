@@ -60,9 +60,9 @@ const asked: Record<string, number> = {};
 let pages: Record<string, (init: RequestInit & { signal?: AbortSignal }) => Response | Promise<Response>> = {};
 const tapped: Array<{ url: string; method: string; redirect: string | undefined; dispatcher: unknown; headers: Record<string, string> }> = [];
 
-let lookupSpy: ReturnType<typeof vi.spyOn>;
-let fetchSpy: ReturnType<typeof vi.spyOn>;
-let connectSpy: ReturnType<typeof vi.spyOn>;
+let lookupSpy: { mockRestore(): void };
+let fetchSpy: { mockRestore(): void };
+let connectSpy: { mockRestore(): void };
 const savedFlag = process.env[WEBSITE_ENRICHMENT_FLAG];
 
 function html(body: string, init: { status?: number; contentType?: string | null; location?: string } = {}): Response {
@@ -110,12 +110,16 @@ beforeEach(() => {
   }) as any);
   fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((async (input: unknown, init: any = {}) => {
     const url = String(input instanceof URL ? input.href : input);
+    const headers: Record<string, string> = {};
+    new Headers(init.headers ?? {}).forEach((value, key) => {
+      headers[key] = value;
+    });
     tapped.push({
       url,
       method: init.method ?? 'GET',
       redirect: init.redirect,
       dispatcher: init.dispatcher,
-      headers: Object.fromEntries(new Headers(init.headers ?? {}).entries()),
+      headers,
     });
     const page = pages[url];
     if (!page) throw new TypeError(`fetch failed: the tap has no page for ${url}`);
@@ -726,7 +730,7 @@ describe("TOF-WEBSITE-ENRICHMENT review COR-WEB-2: the page is decoded in the ch
   const latin1 = (text: string) => Uint8Array.from(Buffer.from(text, 'latin1'));
   const utf8 = (text: string) => new TextEncoder().encode(text);
   const bytesPage = (bytes: Uint8Array, contentType: string) => () =>
-    new Response(bytes, { status: 200, headers: { 'content-type': contentType } });
+    new Response(bytes as unknown as BodyInit, { status: 200, headers: { 'content-type': contentType } });
 
   beforeEach(() => {
     answers['v63l-latin.invalid'] = [{ address: PUBLIC_V4, family: 4 }];

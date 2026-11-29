@@ -75,15 +75,17 @@ const OK = {
   usage: { promptTokens: 10, completionTokens: 20, totalTokens: 30, estimatedCost: 0.001 },
 };
 
+const NO_HEADERS = undefined as unknown as Headers;
+
 /** OpenAI SDK errors as the SDK builds them: (status, the inner error object, message, headers). */
 const rateLimit = () =>
-  new OpenAI.RateLimitError(429, { message: 'Rate limit reached for gpt-4o', type: 'requests', code: 'rate_limit_exceeded' }, 'Rate limit reached for gpt-4o', undefined);
+  new OpenAI.RateLimitError(429, { message: 'Rate limit reached for gpt-4o', type: 'requests', code: 'rate_limit_exceeded' }, 'Rate limit reached for gpt-4o', NO_HEADERS);
 const quotaExhausted = () =>
-  new OpenAI.RateLimitError(429, { message: 'You exceeded your current quota', type: 'insufficient_quota', code: 'insufficient_quota' }, 'You exceeded your current quota', undefined);
+  new OpenAI.RateLimitError(429, { message: 'You exceeded your current quota', type: 'insufficient_quota', code: 'insufficient_quota' }, 'You exceeded your current quota', NO_HEADERS);
 const serverError = () =>
-  new OpenAI.InternalServerError(503, { message: 'The server is overloaded', type: 'server_error', code: null }, 'The server is overloaded', undefined);
+  new OpenAI.InternalServerError(503, { message: 'The server is overloaded', type: 'server_error', code: null }, 'The server is overloaded', NO_HEADERS);
 const badRequest = () =>
-  new OpenAI.BadRequestError(400, { message: "This model's maximum context length is 128000 tokens", type: 'invalid_request_error', code: 'context_length_exceeded' }, 'context length', undefined);
+  new OpenAI.BadRequestError(400, { message: "This model's maximum context length is 128000 tokens", type: 'invalid_request_error', code: 'context_length_exceeded' }, 'context length', NO_HEADERS);
 const callerAbort = () => new OpenAI.APIUserAbortError();
 
 /** Stub every provider; openai rejects with `primaryError`, anthropic (the balanced/general fallback) answers OK. */
@@ -100,7 +102,7 @@ function stubProviders(svc: ModelGatewayService, primaryError: () => Error) {
 
 const circuit = (svc: ModelGatewayService, provider: string) => (svc as any).circuitBreakers.get(provider);
 const health = (svc: ModelGatewayService, provider: string) =>
-  svc.getProviderHealth().find((h) => h.provider === provider)! as Record<string, unknown>;
+  svc.getProviderHealth().find((h) => h.provider === provider)! as unknown as Record<string, unknown>;
 
 describe('RR-GATEWAY-TYPED-FAILURES: provider failures are classified before they count', () => {
   let service: ModelGatewayService;
@@ -166,14 +168,14 @@ describe('RR-GATEWAY-TYPED-FAILURES: provider failures are classified before the
     it('a rate-limited stream moves to the next candidate and leaves the circuit closed', async () => {
       (service as any).streamOpenAi = vi.fn(async function* () { throw rateLimit(); yield undefined as never; });
       (service as any).streamAnthropic = vi.fn(async function* (): AsyncGenerator<StreamChunk> {
-        yield { type: 'text', content: 'streamed' } as StreamChunk;
+        yield { type: 'text', content: 'streamed' } as unknown as StreamChunk;
         yield { type: 'usage', usage: { promptTokens: 1, completionTokens: 1, totalTokens: 2, estimatedCost: 0 } } as StreamChunk;
       });
 
       const chunks: StreamChunk[] = [];
       for await (const chunk of service.streamComplete(baseRequest())) chunks.push(chunk);
 
-      expect(chunks.some((c) => c.type === 'text' && c.content === 'streamed')).toBe(true);
+      expect(chunks.some((c) => (c as unknown as { type: string; content?: string }).type === 'text' && (c as unknown as { content?: string }).content === 'streamed')).toBe(true);
       expect(chunks.some((c) => c.type === 'error')).toBe(false);
       const openai = circuit(service, 'openai');
       expect(openai.failures).toBe(0);
@@ -197,7 +199,7 @@ describe('RR-GATEWAY-TYPED-FAILURES: provider failures are classified before the
     });
 
     it('402 Payment Required counts as quota_exhausted and is not retried (OpenRouter and other OpenAI-compatible providers signal no credits that way)', async () => {
-      const { callOpenAi } = stubProviders(service, () => new OpenAI.APIError(402, { message: 'Insufficient credits', type: 'payment_required', code: null }, 'Insufficient credits', undefined));
+      const { callOpenAi } = stubProviders(service, () => new OpenAI.APIError(402, { message: 'Insufficient credits', type: 'payment_required', code: null }, 'Insufficient credits', NO_HEADERS));
 
       const result = await service.complete(baseRequest());
 
@@ -210,11 +212,11 @@ describe('RR-GATEWAY-TYPED-FAILURES: provider failures are classified before the
     it('a 429 is quota_exhausted only on a documented code or type, never on the words of the message', async () => {
       const { classifyProviderFailure } = await import('./provider-failure-class');
       // Google's ordinary per-minute throttle says "quota"; it is a rate limit.
-      expect(classifyProviderFailure(new OpenAI.RateLimitError(429, { message: 'Resource has been exhausted (e.g. check quota).', type: null, code: null }, 'Resource has been exhausted (e.g. check quota).', undefined))).toBe('rate_limited');
-      expect(classifyProviderFailure(new OpenAI.RateLimitError(429, { message: 'You exceeded your current quota, please check your plan and billing details.', type: null, code: null }, 'quota', undefined))).toBe('rate_limited');
+      expect(classifyProviderFailure(new OpenAI.RateLimitError(429, { message: 'Resource has been exhausted (e.g. check quota).', type: null, code: null }, 'Resource has been exhausted (e.g. check quota).', NO_HEADERS))).toBe('rate_limited');
+      expect(classifyProviderFailure(new OpenAI.RateLimitError(429, { message: 'You exceeded your current quota, please check your plan and billing details.', type: null, code: null }, 'quota', NO_HEADERS))).toBe('rate_limited');
       // OpenAI: code insufficient_quota (type alone also carries it); Moonshot: type exceeded_current_quota_error.
-      expect(classifyProviderFailure(new OpenAI.RateLimitError(429, { message: 'x', type: 'insufficient_quota', code: null }, 'x', undefined))).toBe('quota_exhausted');
-      expect(classifyProviderFailure(new OpenAI.RateLimitError(429, { message: 'Your account is not enough balance', type: 'exceeded_current_quota_error', code: null }, 'x', undefined))).toBe('quota_exhausted');
+      expect(classifyProviderFailure(new OpenAI.RateLimitError(429, { message: 'x', type: 'insufficient_quota', code: null }, 'x', NO_HEADERS))).toBe('quota_exhausted');
+      expect(classifyProviderFailure(new OpenAI.RateLimitError(429, { message: 'Your account is not enough balance', type: 'exceeded_current_quota_error', code: null }, 'x', NO_HEADERS))).toBe('quota_exhausted');
       // A plain Error with no status: only the documented token in its text says quota.
       expect(classifyProviderFailure(new Error('429 insufficient_quota'))).toBe('quota_exhausted');
       expect(classifyProviderFailure(new Error('HTTP 402 Payment Required'))).toBe('quota_exhausted');
@@ -235,7 +237,7 @@ describe('RR-GATEWAY-TYPED-FAILURES: provider failures are classified before the
     it('a 401 on a business key opens only that key\'s circuit (R0-07 ST-1 unchanged) and is classed auth', async () => {
       (service as any).getPreferences = vi.fn(async () => ({ aiMode: 'balanced', byokOpenai: 'tenant-typed-revoked-key' }));
       const callOpenAi = vi.fn(async (_m: unknown, _model: unknown, _req: unknown, byokKey?: string) => {
-        if (byokKey === 'tenant-typed-revoked-key') throw new OpenAI.AuthenticationError(401, { message: 'Incorrect API key provided', type: 'invalid_request_error', code: 'invalid_api_key' }, 'Incorrect API key provided', undefined);
+        if (byokKey === 'tenant-typed-revoked-key') throw new OpenAI.AuthenticationError(401, { message: 'Incorrect API key provided', type: 'invalid_request_error', code: 'invalid_api_key' }, 'Incorrect API key provided', NO_HEADERS);
         return OK;
       });
       (service as any).callOpenAi = callOpenAi;
@@ -351,11 +353,11 @@ describe('RR-GATEWAY-TYPED-FAILURES: provider failures are classified before the
         [rateLimit(), 'rate_limited'],
         [quotaExhausted(), 'quota_exhausted'],
         [serverError(), 'server'],
-        [new OpenAI.InternalServerError(500, { message: 'boom' }, 'boom', undefined), 'server'],
+        [new OpenAI.InternalServerError(500, { message: 'boom' }, 'boom', NO_HEADERS), 'server'],
         [badRequest(), 'bad_request'],
-        [new OpenAI.NotFoundError(404, { message: 'no such model' }, 'no such model', undefined), 'bad_request'],
-        [new OpenAI.AuthenticationError(401, { message: 'bad key' }, 'bad key', undefined), 'auth'],
-        [new OpenAI.PermissionDeniedError(403, { message: 'forbidden' }, 'forbidden', undefined), 'auth'],
+        [new OpenAI.NotFoundError(404, { message: 'no such model' }, 'no such model', NO_HEADERS), 'bad_request'],
+        [new OpenAI.AuthenticationError(401, { message: 'bad key' }, 'bad key', NO_HEADERS), 'auth'],
+        [new OpenAI.PermissionDeniedError(403, { message: 'forbidden' }, 'forbidden', NO_HEADERS), 'auth'],
         [callerAbort(), 'caller_aborted'],
         [new OpenAI.APIConnectionTimeoutError(), 'timeout'],
         [Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError', code: 23 }), 'timeout'],

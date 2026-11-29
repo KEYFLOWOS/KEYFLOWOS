@@ -435,7 +435,7 @@ describe('P313 FG-SEC-CROSS-BIZ-REV-ALS: AiIntelligenceController & CrossBusines
       // Return first and last ID of each chunk as visible
       return ids.length > 1 ? [{ id: ids[0] }, { id: ids[ids.length - 1] }] : [{ id: ids[0] }];
     });
-    const callLogGroupBy = vi.fn(async () => []);
+    const callLogGroupBy = vi.fn(async (_q?: { where?: Record<string, unknown> }) => []);
 
     const prisma = {
       client: {

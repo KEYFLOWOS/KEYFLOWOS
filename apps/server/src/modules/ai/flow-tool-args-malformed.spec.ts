@@ -51,8 +51,8 @@ function makeOrchestrator(toolCalls: Array<{ id: string; name: string; arguments
   const policy = new JobRolePolicyService();
   const roleEngine = new RoleEngineService({} as never, {} as never, {} as never);
   const governance = {
-    evaluate: vi.fn(async () => ({ allowed: true, tier: 1, reason: 'ok', requiresQuickConfirm: false, requiresFormalApproval: false, requiresAdminApproval: false })),
-    createApprovalItem: vi.fn(async () => undefined),
+    evaluate: vi.fn(async (..._args: unknown[]) => ({ allowed: true, tier: 1, reason: 'ok', requiresQuickConfirm: false, requiresFormalApproval: false, requiresAdminApproval: false })),
+    createApprovalItem: vi.fn(async (..._args: unknown[]) => undefined),
   };
   const trackAndComplete = vi
     .fn()
@@ -62,7 +62,7 @@ function makeOrchestrator(toolCalls: Array<{ id: string; name: string; arguments
       usage: { promptTokens: 10, completionTokens: 5, totalTokens: 15 },
     })
     .mockResolvedValueOnce({ content: 'Done, the follow-up.', usage: { promptTokens: 10, completionTokens: 5, totalTokens: 15 } });
-  const trackAndStream = vi.fn(async function* () {
+  const trackAndStream = vi.fn(async function* (..._args: unknown[]) {
     for (const [index, tc] of toolCalls.entries()) {
       yield { type: 'tool_call_delta', toolCall: { index, id: tc.id, name: tc.name, argumentsDelta: tc.arguments } };
     }
@@ -77,11 +77,11 @@ function makeOrchestrator(toolCalls: Array<{ id: string; name: string; arguments
       yield { type: 'content_delta', content: 'Done, the follow-up.' };
     })();
   });
-  const finalizeStreamSession = vi.fn(async function* () {
+  const finalizeStreamSession = vi.fn(async function* (..._args: unknown[]) {
     yield { type: 'done' };
   });
   const executeTool = vi.fn(async (_biz: string, name: string, _args: unknown, toolCallId: string) => okResult(toolCallId, name));
-  const saveConversationHistory = vi.fn(async () => undefined);
+  const saveConversationHistory = vi.fn(async (..._args: unknown[]) => undefined);
   const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
     logger: { log() {}, warn() {}, error() {}, debug() {} },
     governance,
@@ -143,8 +143,8 @@ describe('Flow chat: a tool call with malformed arguments never runs (RR-TOOL-AR
     expect(result.toolCalls?.[0]).toMatchObject({ name: 'crm_create_contact', description: NOT_RUN('crm_create_contact') });
     expect(result.toolCalls?.[0].arguments).toEqual({});
     const saved = t.saveConversationHistory.mock.calls[0][2] as Array<Record<string, any>>;
-    expect(saved.at(-1).toolCalls.map((tc: any) => tc.id)).toEqual(['call_bad', 'call_ok']);
-    expect(saved.at(-1).toolResults.map((r: any) => r.toolCallId)).toEqual(['call_bad', 'call_ok']);
+    expect(saved.at(-1)!.toolCalls.map((tc: any) => tc.id)).toEqual(['call_bad', 'call_ok']);
+    expect(saved.at(-1)!.toolResults.map((r: any) => r.toolCallId)).toEqual(['call_bad', 'call_ok']);
 
     // the model is told, in the follow-up, which call was not run
     const followUp = t.trackAndComplete.mock.calls[1][3].messages as Array<Record<string, any>>;
@@ -244,10 +244,10 @@ describe('Flow chat: a tool call with malformed arguments never runs (RR-TOOL-AR
     expect(result.toolResults?.map((r) => r.toolCallId)).toEqual(['call_bad']);
     expect(result.toolResults?.[0]).toMatchObject({ notExecuted: true, error: NOT_RUN('crm_create_contact') });
     const saved = t.saveConversationHistory.mock.calls[0][2] as Array<Record<string, any>>;
-    expect(saved.at(-1).toolResults.map((r: any) => r.toolCallId)).toEqual(['call_bad']);
+    expect(saved.at(-1)!.toolResults.map((r: any) => r.toolCallId)).toEqual(['call_bad']);
     // review round 2: the saved calls pair with the saved results; the blocked parsed call is not saved, as before
-    expect(saved.at(-1).toolCalls.map((tc: any) => tc.id)).toEqual(['call_bad']);
-    expect(saved.at(-1).toolCalls[0].arguments).toEqual({});
+    expect(saved.at(-1)!.toolCalls.map((tc: any) => tc.id)).toEqual(['call_bad']);
+    expect(saved.at(-1)!.toolCalls[0].arguments).toEqual({});
   });
 
   it('review round 2: when a sibling call needs quick confirmation (complete path), the refusal is reported, paired with a saved call, and is not a pending confirmation', async () => {
@@ -281,7 +281,7 @@ describe('Flow chat: a tool call with malformed arguments never runs (RR-TOOL-AR
     const chunks = await streamAll(s.orchestrator);
     expect(s.executeTool).not.toHaveBeenCalled();
     expect(chunks.find((ch) => ch.type === 'tool_results').toolResults.map((r: any) => r.toolCallId)).toEqual(['call_bad']);
-    expect(s.finalizeStreamSession.mock.calls[0][8].map((r: any) => r.toolCallId)).toEqual(['call_bad']);
+    expect((s.finalizeStreamSession.mock.calls[0][8] as Array<{ toolCallId: string }>).map((r) => r.toolCallId)).toEqual(['call_bad']);
   });
 
   it('review round 2: when governance blocks a sibling call on the stream path, the refusal is reported and reaches the session writer', async () => {
@@ -291,7 +291,7 @@ describe('Flow chat: a tool call with malformed arguments never runs (RR-TOOL-AR
     expect(t.executeTool).not.toHaveBeenCalled();
     expect(chunks.find((ch) => ch.type === 'tool_results').toolResults.map((r: any) => r.toolCallId)).toEqual(['call_bad']);
     expect(chunks.find((ch) => ch.type === 'content_delta').content).toMatch(/pinned block/);
-    expect(t.finalizeStreamSession.mock.calls[0][8].map((r: any) => r.toolCallId)).toEqual(['call_bad']);
+    expect((t.finalizeStreamSession.mock.calls[0][8] as Array<{ toolCallId: string }>).map((r) => r.toolCallId)).toEqual(['call_bad']);
   });
 
   it('review round 1: when a sibling call needs quick confirmation, the refusal is still reported and never becomes a pending confirmation (stream path)', async () => {
@@ -307,7 +307,7 @@ describe('Flow chat: a tool call with malformed arguments never runs (RR-TOOL-AR
     const results = chunks.find((c) => c.type === 'tool_results');
     expect(results.toolResults.map((r: any) => r.toolCallId)).toEqual(['call_bad']);
     // finalizeStreamSession(biz, session, history, message, enriched, attachments, content, toolCalls, toolResults, pending, usage, user)
-    expect(t.finalizeStreamSession.mock.calls[0][8].map((r: any) => r.toolCallId)).toEqual(['call_bad']);
+    expect((t.finalizeStreamSession.mock.calls[0][8] as Array<{ toolCallId: string }>).map((r) => r.toolCallId)).toEqual(['call_bad']);
   });
 
   it('every call malformed: nothing runs, nothing is put to governance, the model still gets the turn back with each refusal', async () => {

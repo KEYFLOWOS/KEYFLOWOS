@@ -90,11 +90,11 @@ const session = (id: string, overrides: Record<string, unknown> = {}) => ({
 
 describe('session persistence', () => {
   let prisma: MemoryStore;
-  let svc: KeyCortexReflectionService & Internals;
+  let svc: Omit<KeyCortexReflectionService, keyof Internals> & Internals;
 
   beforeEach(() => {
     prisma = new MemoryStore();
-    svc = makeService(prisma) as KeyCortexReflectionService & Internals;
+    svc = makeService(prisma) as unknown as Omit<KeyCortexReflectionService, keyof Internals> & Internals;
   });
 
   it('writes a session instead of discarding it', async () => {
@@ -165,11 +165,11 @@ describe('session persistence', () => {
 
 describe('hypothesis persistence', () => {
   let prisma: MemoryStore;
-  let svc: KeyCortexReflectionService & Internals;
+  let svc: Omit<KeyCortexReflectionService, keyof Internals> & Internals;
 
   beforeEach(() => {
     prisma = new MemoryStore();
-    svc = makeService(prisma) as KeyCortexReflectionService & Internals;
+    svc = makeService(prisma) as unknown as Omit<KeyCortexReflectionService, keyof Internals> & Internals;
   });
 
   const hypothesis = (status: string) => ({
