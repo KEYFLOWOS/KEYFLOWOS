@@ -55,12 +55,15 @@ afterEach(() => {
 
 const text = () => (document.body.textContent ?? "").replace(/\s+/g, " ");
 const ALL_RAILS: TrustRailItem[] = ["secure_checkout", "fast_delivery", "verified_business", "instant_booking", "custom_support", "digital_delivery"];
+/** Every RegExp metacharacter escaped, so a claim is matched literally (CodeQL js/incomplete-sanitization). */
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const UNVERIFIED = [
   "Trusted Platform", "Verified Business", "Instant Booking", "Instant Confirmation", "Secure Booking", "Secured by KeyFlowOS",
   "Secure Checkout", "Secure Payments", "Fast Delivery", "Custom Support", "Digital Delivery", "Secure & Encrypted",
 ];
 const expectNoneOf = (claims: string[], where: string) => {
-  for (const claim of claims) expect(text(), `${where} says '${claim}'`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
+  for (const claim of claims) expect(text(), `${where} says '${claim}'`).not.toMatch(new RegExp(escapeRegExp(claim), "i"));
 };
 
 /**
@@ -119,7 +122,7 @@ async function pendingSaysNothing() {
   await act(async () => { await Promise.resolve(); });
   await waitFor(() => expect(within(screen.getByTestId("control")).getByText(/Payments by WiPay/)).toBeTruthy());
   expect(textWithoutControl(), "the bar said a payments line while its read was pending").not.toMatch(/Payments by/);
-  for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' while its read was pending`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
+  for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' while its read was pending`).not.toMatch(new RegExp(escapeRegExp(claim), "i"));
 }
 
 describe("the trust bar", () => {
@@ -192,7 +195,7 @@ describe("the trust bar", () => {
       await laterStill();
       expect(textWithoutControl(), "a payments line appeared after the answer").not.toMatch(/Payments by/);
       // P320 R3 (M16): and none of the unverified claims either, 10 s later
-      for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' after the answer`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
+      for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' after the answer`).not.toMatch(new RegExp(escapeRegExp(claim), "i"));
     });
 
     it("the owner can still hide the payments line: while pending, once its own answer is applied, and 10 s later", async () => {
@@ -204,7 +207,7 @@ describe("the trust bar", () => {
       expect(textWithoutControl()).not.toMatch(/Payments by/);
       await laterStill();
       expect(textWithoutControl(), "the hidden line appeared after the answer").not.toMatch(/Payments by/);
-      for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' after the answer`).not.toMatch(new RegExp(claim.replace(/[&]/g, "\\&"), "i"));
+      for (const claim of UNVERIFIED) expect(textWithoutControl(), `the bar said '${claim}' after the answer`).not.toMatch(new RegExp(escapeRegExp(claim), "i"));
     });
   });
 });
