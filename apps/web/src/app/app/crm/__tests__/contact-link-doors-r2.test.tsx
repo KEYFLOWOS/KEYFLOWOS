@@ -11,7 +11,8 @@
  *   LD-12  RED-BEFORE  (MEDIUM, a missed door) the booking drawer's "Open Client" names /app/crm/contacts/<id>
  *                      (it named /app/clients?contact=<id>, a route that does not exist: a 404)
  *   LD-13  RED-BEFORE  census: no source file under src/ links to /app/contacts/<id> or /app/clients?contact=
- *                      (control-tower's growth-intelligence-panel.tsx, mounted nowhere, did twice; it is deleted)
+ *                      (control-tower's growth-intelligence-panel.tsx, mounted nowhere, did twice; it is deleted).
+ *                      R3 (review A, item A): widened to any link to /app/clients or /app/contacts (neither exists)
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -130,7 +131,7 @@ describe("FU-CONTACTS-OPEN-DOORS round 2: doors outside the CRM", () => {
     expect(screen.getByRole("link", { name: /open client/i }).getAttribute("href")).toBe(ODD_PATH);
   });
 
-  it("LD-13 RED-BEFORE census: no source file links to /app/contacts/<id> or /app/clients?contact=", () => {
+  it("LD-13 RED-BEFORE census: no source file links to /app/contacts or /app/clients (R3: any form)", () => {
     const root = join(__dirname, "../../../..");
     const offenders: string[] = [];
     let read = 0;
@@ -142,7 +143,8 @@ describe("FU-CONTACTS-OPEN-DOORS round 2: doors outside the CRM", () => {
         } else if (/\.(tsx?|jsx?)$/.test(name) && !/\.(test|spec)\./.test(name)) {
           const text = readFileSync(path, "utf8");
           read += 1;
-          if (/["'`]\/app\/contacts\/|\/app\/clients\?contact=/.test(text)) offenders.push(path.slice(root.length + 1));
+          // R3 (review A, item A): any link to /app/clients or /app/contacts (neither route exists), not only the two old forms.
+          if (/["'`]\/app\/(?:clients|contacts)\b|\/app\/clients\?contact=/.test(text)) offenders.push(path.slice(root.length + 1));
         }
       }
     };
