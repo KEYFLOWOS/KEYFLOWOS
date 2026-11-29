@@ -30,18 +30,30 @@ describe("P298 (FG-E2E-SPECS): amountAfter ignores parenthesized/inline duration
     expect(amountAfter("Revenue (30d): no payments yet", /revenue/i)).toBeNull();
     expect(amountAfter("Revenue (30d)", /revenue/i)).toBeNull();
     expect(amountAfter("Revenue (30-day): no payments yet", /revenue/i)).toBeNull();
+    expect(amountAfter("Revenue (last 30 days): no payments yet", /revenue/i)).toBeNull();
+    expect(amountAfter("Revenue (last 30 days)", /revenue/i)).toBeNull();
+    expect(amountAfter("Revenue (last 30d)", /revenue/i)).toBeNull();
+    expect(amountAfter("Revenue (Last 30 Days) —", /Revenue/)).toBeNull();
+    expect(amountAfter("Revenue (30 d): no payments yet", /revenue/i)).toBeNull();
+    expect(amountAfter("Revenue (30 d)", /revenue/i)).toBeNull();
+    expect(amountAfter("Revenue for 30 days", /revenue/i)).toBeNull();
+    expect(amountAfter("Total: avg 50 min", /total/i)).toBeNull();
     expect(amountAfter("Sales (7 days) —", /sales/i)).toBeNull();
     expect(amountAfter("Revenue 30d", /revenue/i)).toBeNull();
   });
 
-  it("preserves existing totals, rates, signs, capturing labels, currency+word layouts, and linear-time ReDoS safety", () => {
+  it("preserves existing totals, rates, signs, capturing labels, leading-space/chained parens, currency+word layouts, and linear-time ReDoS safety", () => {
     expect(amountAfter("Revenue TTD 400.00", /revenue/i)).toBe(400);
     expect(amountAfter("Tax (12.5%) TTD 130.00", /\btax\b/i)).toBe(130);
     expect(amountAfter("Discount (10%) -TTD 104.00", /discount/i)).toBe(-104);
+    expect(amountAfter("Discount -TTD400.00", /discount/i)).toBe(-400);
     expect(amountAfter("Tax TTD 130.00 (12.5%)", /\btax\b/i)).toBe(130);
     expect(amountAfter("Outstanding: 1,250.5 this month", /outstanding/i)).toBe(1250.5);
     expect(amountAfter("VAT 12.5% TTD 130.00", /\bvat\b/i)).toBe(130);
     expect(amountAfter("Subtotal TTD 1,040.00", /(Subtotal)/i)).toBe(1040);
+    expect(amountAfter("Revenue ( pre-tax ) TTD 400.00", /revenue/i)).toBe(400);
+    expect(amountAfter("Revenue ( est. ) (30d) TTD 400.00", /revenue/i)).toBe(400);
+    expect(amountAfter("Revenue ( est. ) (12.5%) TTD 400.00", /revenue/i)).toBe(400);
     expect(amountAfter("Total: $50 min", /total/i)).toBe(50);
     expect(amountAfter("Owed: $100 day", /owed/i)).toBe(100);
 

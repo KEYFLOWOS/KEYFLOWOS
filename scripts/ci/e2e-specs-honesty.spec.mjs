@@ -90,6 +90,7 @@ export function stripTsComments(src) {
       i += 2;
       while (i < src.length && !(src[i] === '*' && src[i + 1] === '/')) i += 1;
       i += 2;
+      out += ' ';
       continue;
     }
 
@@ -205,7 +206,7 @@ export function validateMockedSpecHasLiveSkip(rawSrc, label) {
   const src = stripTsComments(rawSrc);
   assert.match(
     src,
-    /\btest\.skip\(\s*process\.env\.E2E_LIVE\s*===\s*["']1["']\s*,/,
+    /\btest\s*\.\s*skip\s*\(\s*process\.env\.E2E_LIVE\s*===\s*["']1["']\s*,/,
     `${label} mocks api.test.local and must declare test.skip(process.env.E2E_LIVE === "1", ...)`,
   );
 }
@@ -213,18 +214,23 @@ export function validateMockedSpecHasLiveSkip(rawSrc, label) {
 /**
  * Scan every `expect(...)` / `expect.soft(...)` / `expect.poll(...)` call
  * statement up to its statement terminator `;` (tracking nested `()`, `[]`,
- * `{}` and string/regex literals) and reject any `.catch(` chained onto it.
+ * `{}`, string/template literals, and regex literals) and reject any `.catch(`
+ * chained onto it.
  */
 export function validateNoSwallowedExpectCatch(rawSrc, label) {
   const src = stripTsComments(rawSrc);
   const expectRe = /\bexpect\s*(?:\.\s*(?:soft|poll))?\s*\(/g;
+  const isIdentStart = (c) => /[A-Za-z_$]/.test(c);
+  const isIdentPart = (c) => /[A-Za-z0-9_$]/.test(c);
+
   for (const match of src.matchAll(expectRe)) {
     let i = match.index + match[0].length - 1;
     let paren = 0;
     let bracket = 0;
     let brace = 0;
+    let lastTokenKind = 'punct';
     let stmt = '';
-    for (; i < src.length; i += 1) {
+    while (i < src.length) {
       const ch = src[i];
       if (ch === '"' || ch === "'" || ch === '`') {
         const quote = ch;
@@ -233,14 +239,65 @@ export function validateNoSwallowedExpectCatch(rawSrc, label) {
         while (i < src.length) {
           const c = src[i];
           stmt += c;
-          if (c === '\\' && i + 1 < src.length) {
-            i += 1;
+          i += 1;
+          if (c === '\\' && i < src.length) {
             stmt += src[i];
+            i += 1;
           } else if (c === quote) {
             break;
           }
+        }
+        lastTokenKind = 'expr-end';
+        continue;
+      }
+      if (ch === '/' && lastTokenKind !== 'expr-end') {
+        stmt += ch;
+        i += 1;
+        let inClass = false;
+        while (i < src.length) {
+          const c = src[i];
+          stmt += c;
+          i += 1;
+          if (c === '\\' && i < src.length) {
+            stmt += src[i];
+            i += 1;
+          } else if (c === '[') {
+            inClass = true;
+          } else if (c === ']') {
+            inClass = false;
+          } else if (c === '/' && !inClass) {
+            while (i < src.length && /[a-z]/i.test(src[i])) {
+              stmt += src[i];
+              i += 1;
+            }
+            break;
+          } else if (c === '\n') {
+            break;
+          }
+        }
+        lastTokenKind = 'expr-end';
+        continue;
+      }
+      if (isIdentStart(ch)) {
+        let word = ch;
+        i += 1;
+        while (i < src.length && isIdentPart(src[i])) {
+          word += src[i];
           i += 1;
         }
+        stmt += word;
+        lastTokenKind = REGEX_PRECEDING_KEYWORDS.has(word) ? 'keyword' : 'expr-end';
+        continue;
+      }
+      if (/[0-9]/.test(ch)) {
+        let num = ch;
+        i += 1;
+        while (i < src.length && /[0-9a-zA-Z._]/.test(src[i])) {
+          num += src[i];
+          i += 1;
+        }
+        stmt += num;
+        lastTokenKind = 'expr-end';
         continue;
       }
       if (ch === '(') paren += 1;
@@ -253,6 +310,10 @@ export function validateNoSwallowedExpectCatch(rawSrc, label) {
         break;
       }
       stmt += ch;
+      i += 1;
+      if (!/\s/.test(ch)) {
+        lastTokenKind = ch === ')' || ch === ']' ? 'expr-end' : 'punct';
+      }
     }
     assert.doesNotMatch(
       stmt,
@@ -283,23 +344,25 @@ export function validateCatalogPhotoStepNoSilentSkip(rawSrc) {
 
 export function validatePlaywrightRetriesZero(rawSrc) {
   const src = stripTsComments(rawSrc);
-  assert.match(
-    src,
-    /\bretries\s*:\s*0\b/,
+  const matches = [...src.matchAll(/\bretries\s*:\s*([^,}\]\n]+)/g)];
+  assert.ok(
+    matches.length >= 1,
     'apps/web/playwright.config.ts must set retries: 0 (no silent CI retries on mocked specs)',
   );
-  assert.doesNotMatch(
-    src,
-    /\bretries\s*:\s*(?!0\b)\S/,
-    'apps/web/playwright.config.ts must not set any non-zero or conditional retries value',
-  );
+  for (const m of matches) {
+    assert.equal(
+      m[1].trim(),
+      '0',
+      `apps/web/playwright.config.ts must not set any non-zero or conditional retries value (found: ${m[1].trim()})`,
+    );
+  }
 }
 
 export function validateNoPermanentFixme(rawSrc, label) {
   const src = stripTsComments(rawSrc);
   assert.doesNotMatch(
     src,
-    /\btest\.fixme\s*\(/,
+    /\btest\s*\.\s*fixme\s*\(/,
     `${label} must not contain permanent test.fixme(...) stubs`,
   );
 }
@@ -361,7 +424,7 @@ describe('P298 (FG-E2E-SPECS): Playwright E2E spec honesty & config invariants',
     validateCiE2eCommentAndRegistration(readRepoFile('.github/workflows/ci-cd.yml'));
   });
 
-  it('P298-7: negative controls reject bypass mutants (including regex literals, unlisted matchers, project retries, inline YAML comments)', () => {
+  it('P298-7: negative controls reject bypass mutants (including regex literals, block-comment fusion, unlisted matchers, retries expressions, inline YAML comments)', () => {
     // Live-skip mutants including unpaired quote inside regex literal before commented skip
     assert.throws(
       () => validateMockedSpecHasLiveSkip('// test.skip(process.env.E2E_LIVE === "1", "mock");\nconst API = "http://api.test.local";', 'mutant'),
@@ -372,7 +435,7 @@ describe('P298 (FG-E2E-SPECS): Playwright E2E spec honesty & config invariants',
       /must declare test\.skip/,
     );
 
-    // Swallowed expect().catch() mutants: single-line, multi-line unlisted matcher, regex with /* or //
+    // Swallowed expect().catch() mutants: single-line, multi-line unlisted matcher, regex with /*, //, [)];, and block-comment fusion
     assert.throws(
       () => validateNoSwallowedExpectCatch('await expect(detail, "closes").toHaveCount(0, { timeout: 5_000 }).catch(() => {});', 'mutant'),
       /must not attach \.catch/,
@@ -389,6 +452,16 @@ describe('P298 (FG-E2E-SPECS): Playwright E2E spec honesty & config invariants',
       () => validateNoSwallowedExpectCatch('await expect(url).toMatch(/^https:\\/\\/\\//).catch(() => {});', 'mutant'),
       /must not attach \.catch/,
     );
+    assert.throws(
+      () => validateNoSwallowedExpectCatch('await expect(x).toMatch(/[)];/).catch(() => {});', 'mutant'),
+      /must not attach \.catch/,
+    );
+    assert.throws(
+      () => validateNoSwallowedExpectCatch('await/*c*/expect(x).toBeVisible().catch(() => {});', 'mutant'),
+      /must not attach \.catch/,
+    );
+    // Positive control: apostrophe inside regex literal on expect() does NOT bleed into a subsequent unrelated .catch()
+    validateNoSwallowedExpectCatch("await expect(x).toMatch(/don't/);\nawait row.hover().catch(() => {});", 'valid');
 
     // b-catalog silent return mutant
     assert.throws(
@@ -396,10 +469,10 @@ describe('P298 (FG-E2E-SPECS): Playwright E2E spec honesty & config invariants',
       /must not silently return early/,
     );
 
-    // playwright retries mutants: ternary CI, falsy branch non-zero, project-level integer
+    // playwright retries mutants: ternary CI, falsy branch non-zero, project-level integer, 0 || 2, 0 ? 0 : 1
     assert.throws(
       () => validatePlaywrightRetriesZero('export default defineConfig({ retries: process.env.CI && !LIVE ? 1 : 0, });'),
-      /must set retries: 0/,
+      /must not set any non-zero or conditional retries/,
     );
     assert.throws(
       () => validatePlaywrightRetriesZero('export default defineConfig({ retries: 0, projects: [{ retries: LIVE ? 0 : 1 }] });'),
@@ -409,10 +482,22 @@ describe('P298 (FG-E2E-SPECS): Playwright E2E spec honesty & config invariants',
       () => validatePlaywrightRetriesZero('export default defineConfig({ retries: 0, projects: [{ retries: 2 }] });'),
       /must not set any non-zero or conditional retries/,
     );
+    assert.throws(
+      () => validatePlaywrightRetriesZero('export default defineConfig({ retries: 0 || 2 });'),
+      /must not set any non-zero or conditional retries/,
+    );
+    assert.throws(
+      () => validatePlaywrightRetriesZero('export default defineConfig({ retries: 0, projects: [{ retries: 0 ? 0 : 1 }] });'),
+      /must not set any non-zero or conditional retries/,
+    );
 
-    // Permanent test.fixme mutant
+    // Permanent test.fixme mutant (including block-comment fusion)
     assert.throws(
       () => validateNoPermanentFixme('test("pending", async () => { test.fixme(true, "later"); });', 'mutant'),
+      /must not contain permanent test\.fixme/,
+    );
+    assert.throws(
+      () => validateNoPermanentFixme('else/*c*/test.fixme(true, "later");', 'mutant'),
       /must not contain permanent test\.fixme/,
     );
 
