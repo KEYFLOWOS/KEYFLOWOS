@@ -478,10 +478,15 @@ describe("P238 R4 / R5: the classes themselves", () => {
 // R6: the approved copy (an allow-list), with the classes as a second net
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** Each shown text node, read as the classes read text (norm), empty ones left out, in order. */
+/**
+ * Each shown text node, read as the classes read text (norm), empty ones left out, in order. R8: the hero's typed word
+ * (the text directly in the h1's typed span, which changes every 80 ms) is not one of them: it is read on its own
+ * (typedWordNow, which must be part of an approved word) and its words are pinned exactly (APPROVED_HERO_WORDS).
+ */
 function shownTextNodes(): string[] {
+  const typedSpan = document.querySelector("h1 span:last-of-type");
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => (n.parentElement?.closest(UNSHOWN) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    acceptNode: (n) => (n.parentElement?.closest(UNSHOWN) || (typedSpan && n.parentNode === typedSpan) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
   });
   const out: string[] = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -512,6 +517,9 @@ describe.each(SCHEMES)("P238 R6: the page says only its approved copy, and all o
     const got = shownTextNodes();
     expect(difference(got, expectedText(s)), "a rendered line is not approved, or an approved line is gone").toEqual({ unapproved: [], notRendered: [] });
     expect(got, "the approved lines are not shown in the approved order").toEqual(expectedText(s));
+    // R8: the typed word, read on its own, is part of an approved word ("" before the first letter)
+    const typed = typedWordNow();
+    expect(HERO_WORDS.some((w) => w.startsWith(typed)), `the hero typed "${typed}"`).toBe(true);
   });
   // R8 (review A F1): the read does not depend on how far the hero has typed. It types a letter every 80 ms in real
   // time, so on a loaded runner the partial word ("c", "cl") was read as a line; read after 170 ms and 900 ms of typing,
