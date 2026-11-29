@@ -13,7 +13,12 @@ function makeRegistrar(): {
   registry: KeyCortexToolRegistryService;
 } {
   const mockPrisma = { client: { cortexActionLog: { create: vi.fn().mockResolvedValue({}) } } } as any;
-  const registry = new KeyCortexToolRegistryService(mockPrisma);
+  const registry = new KeyCortexToolRegistryService(
+    mockPrisma,
+    undefined as never,
+    undefined as never,
+    undefined as never,
+  );
 
   const mockBus = { publish: vi.fn(), emit: vi.fn() } as any;
   const safeDatabase = new KeyCortexSafeDatabaseService(mockPrisma, mockBus);
@@ -73,11 +78,9 @@ function makeRegistrar(): {
 
   const mockKeyConnector = { listProviders: vi.fn(), listConnections: vi.fn(), checkHealth: vi.fn(), triggerSync: vi.fn() } as any;
   const mockCortexConnector = { execute: vi.fn() } as any;
-  const mockExternalConnector = { execute: vi.fn() } as any;
   const connectorAdapter = new KeyConnectorAdapterService(
     mockKeyConnector,
     mockCortexConnector,
-    mockExternalConnector,
     mockBus,
   );
 
