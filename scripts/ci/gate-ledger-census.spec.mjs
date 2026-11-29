@@ -83,6 +83,8 @@ export const EXEMPT = Object.freeze({
     'The CI monotonic ledger comparator itself (reads LEDGERS from ledger-sizes.mjs, not a debt ledger).',
   'scripts/ci/gate-ledger-monotonic.spec.mjs':
     'Test suite for gate-ledger-monotonic.mjs (constructs synthetic fixture repos, not a debt ledger).',
+  'scripts/ci/release0-gate.spec.mjs':
+    'P293 gate spec verifying release0.explained_* ledgers registered in ledger-sizes.mjs (not a debt ledger itself).',
   'scripts/ci/script-specs-in-ci.spec.mjs':
     'Script-spec census EXEMPT map (self-pinned to exact 1 historical session proof in its own spec).',
   'scripts/ci/verify-vitest-shards.spec.mjs':

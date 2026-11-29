@@ -79,6 +79,10 @@ const nextConfig: NextConfig = {
     root: repoRoot,
   },
   allowedDevOrigins: buildAllowedDevOrigins(),
+  // P302 R1 (the ruling: keep it on): Next 16.4's `experimental.agentUpgrade` is left at its default, 'security'.
+  // When `next build` or `next dev` is run by an agent, Next asks npm for advisories on the installed next and stops
+  // with a SecurityFatalError if one is open. That error means "upgrade next" (then move patches/next@<version>.patch
+  // and the pin in src/lib/__tests__/patched-runtime-deps.test.ts with it), not a build fault to switch off (D-331).
   experimental: {
     optimizePackageImports: [
       "lucide-react",
