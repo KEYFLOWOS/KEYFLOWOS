@@ -148,6 +148,8 @@ function AiSettingsContent() {
   const [capacityHours, setCapacityHours] = useState(0);
   /** The memberships whose invite is still pending (Settings > Team's list); null while unknown or when refused. */
   const [pendingIds, setPendingIds] = useState<ReadonlySet<string> | null>(null);
+  /** R3 (review B): whether the capacity list was read this time (a count from an empty or stale list is not true). */
+  const [capacityRead, setCapacityRead] = useState(false);
 
   const load = useCallback(async () => {
     const businessId = getStoredBusinessId();
@@ -173,13 +175,15 @@ function AiSettingsContent() {
         if (grantsRes.data) setGrants(grantsRes.data);
         else if (settingsRes.data.authorityGrants) setGrants(settingsRes.data.authorityGrants);
       }
+      setCapacityRead(Boolean(capacityRes.data));
       if (capacityRes.data) setMembers(capacityRes.data);
       else if (settingsRes.error) toast.error(settingsRes.error);
       if (skillsRes.error) toast.error(skillsRes.error);
       if (grantsRes.error) toast.error(grantsRes.error);
       if (capacityRes.error) toast.error(capacityRes.error);
     } catch {
-      toast.error("Failed to load AI settings");
+      setCapacityRead(false);
+      toast.error("Failed to load KEY AI settings");
     } finally {
       setLoading(false);
     }
@@ -187,8 +191,9 @@ function AiSettingsContent() {
 
   useEffect(() => { load(); }, [load]);
 
-  // Only once the team list says which invites are pending: before, a count could include them.
-  const teamMemberCount = pendingIds === null ? null : members.filter((m) => m.type === "membership" && !pendingIds.has(m.id)).length;
+  // Only once both the capacity list and the team list (which invites are pending) were read: otherwise a count could
+  // include pending invites, or count an empty list.
+  const teamMemberCount = pendingIds === null || !capacityRead ? null : members.filter((m) => m.type === "membership" && !pendingIds.has(m.id)).length;
   const bookingStaffCount = members.filter((m) => m.type === "staff").length;
 
   return (
