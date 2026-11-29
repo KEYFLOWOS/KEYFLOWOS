@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import type { TemplateId } from "../components/invoice-templates/template-types";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { InfoBadge } from "@/components/ui/info-badge";
 import { motion, AnimatePresence } from "framer-motion";
@@ -274,6 +275,16 @@ export default function QuotesPanel({
   const [extendDate, setExtendDate] = useState("");
   const [showConvertModal, setShowConvertModal] = useState(false);
   const [showAcceptPrompt, setShowAcceptPrompt] = useState(false);
+  const convertDialogRef = useRef<HTMLDivElement>(null);
+  const acceptDialogRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(Boolean(showConvertModal && selected), convertDialogRef, () => {
+    setShowConvertModal(false);
+    setSelectedQuote(null);
+  });
+  useOverlayLayer(Boolean(showAcceptPrompt && selected), acceptDialogRef, () => {
+    setShowAcceptPrompt(false);
+    setSelectedQuote(null);
+  });
   // V1-51 (M20): every open seeds this from the quote (quoteConvertDefaults); no 12.5 default.
   const [convertForm, setConvertForm] = useState<QuoteConvertForm>({
     taxRate: "",
@@ -1248,6 +1259,7 @@ export default function QuotesPanel({
         {showConvertModal && selected && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <motion.div
+              ref={convertDialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby="quote-convert-title"
@@ -1347,6 +1359,7 @@ export default function QuotesPanel({
         {showAcceptPrompt && selected && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <motion.div
+              ref={acceptDialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby="quote-accepted-title"
