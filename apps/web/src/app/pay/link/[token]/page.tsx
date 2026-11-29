@@ -897,11 +897,12 @@ function TokenPaymentPageInner() {
                 <CheckCircle2 className="w-10 h-10 text-blue-400" />
               </div>
               <h1 className="text-xl font-bold text-blue-400">
-                {selectedMethod === "bank_transfer" ? "Bank Transfer Noted" : "Cash Payment Noted"}
+                {/* P301 R1 (truthfulness): the customer has just said they paid by transfer; the reply says that */}
+                {selectedMethod === "bank_transfer" ? "Payment reported" : "Cash Payment Noted"}
               </h1>
               <p className="text-sm text-slate-400">
                 {selectedMethod === "bank_transfer"
-                  ? "Please complete the bank transfer using the details provided. The business has been notified of your intent to pay."
+                  ? `${business?.name || "The business"} has been notified that you paid by bank transfer and will confirm once it arrives.`
                   : `Please arrange payment in person with ${business?.name || "the business"}. They have been notified.`}
               </p>
             </div>
