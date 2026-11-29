@@ -362,6 +362,8 @@ export default function PaymentsPage() {
         confirmLabel={refundTarget?.amount != null ? `Refund ${formatCurrency(refundTarget.amount, refundTarget.payment.currency)}` : "Refund"}
         variant="danger"
         busy={refunding || refundTarget?.amount == null}
+        // P263 R7-3: only the refund itself makes Cancel, Escape and the backdrop inert (the amount read can be cancelled)
+        inFlight={refunding}
         onCancel={() => { if (!refundingRef.current) { refundLookupRef.current++; setRefundTarget(null); } }}
         onConfirm={() => void handleRefund()}
       />

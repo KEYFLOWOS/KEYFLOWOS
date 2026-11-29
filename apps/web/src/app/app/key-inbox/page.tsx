@@ -285,38 +285,55 @@ export default function KeyInboxPage() {
     });
   };
 
+  // P263 R8 (F2): the confirm is held (loading) only while its action is in flight: from the send until the server
+  // answers, whatever the answer, and not through the thread and list reads after it (a confirm opened meanwhile is
+  // live). A due date that is not a date sends nothing and says so.
   const handleConfirmAction = async () => {
     if (!businessId || !selectedThread || !confirmAction) return;
     const { action, index, messageId } = confirmAction;
     const actionKey = `${messageId ?? "thread"}-${index}`;
-    setConfirmLoading(true);
-    setExecutingAction(actionKey);
 
     const payloadOverride: Record<string, unknown> = {};
     if (action.type === "create_task" || action.type === "schedule_followup") {
       if (confirmForm.title.trim()) payloadOverride.title = confirmForm.title.trim();
-      if (confirmForm.dueDate) payloadOverride.dueDate = new Date(confirmForm.dueDate).toISOString();
+      if (confirmForm.dueDate) {
+        const due = new Date(confirmForm.dueDate);
+        if (Number.isNaN(due.getTime())) {
+          toast.error("Enter a valid due date.");
+          return;
+        }
+        payloadOverride.dueDate = due.toISOString();
+      }
     }
     if (action.type === "draft_reply" && confirmForm.content.trim()) {
       payloadOverride.draft = confirmForm.content.trim();
       payloadOverride.content = confirmForm.content.trim();
     }
 
-    const { data, error } = await executeThreadAction(businessId, selectedThread.id, index, messageId, payloadOverride);
+    setConfirmLoading(true);
+    setExecutingAction(actionKey);
+    let answer: Awaited<ReturnType<typeof executeThreadAction>>;
+    try {
+      answer = await executeThreadAction(businessId, selectedThread.id, index, messageId, payloadOverride);
+    } catch {
+      answer = { data: null, error: null };
+    } finally {
+      setConfirmLoading(false);
+      setExecutingAction(null);
+    }
+    const { data, error } = answer;
     if (error || !data) {
       toast.error(error ?? "Action failed");
-    } else {
-      setConfirmAction(null);
-      if (data.redirectUrl) {
-        router.push(data.redirectUrl);
-      } else {
-        toast.success(data.message);
-        await selectThread(selectedThread);
-        await loadThreads();
-      }
+      return;
     }
-    setConfirmLoading(false);
-    setExecutingAction(null);
+    setConfirmAction(null);
+    if (data.redirectUrl) {
+      router.push(data.redirectUrl);
+    } else {
+      toast.success(data.message);
+      await selectThread(selectedThread);
+      await loadThreads();
+    }
   };
 
   const handleExecuteAction = (action: KeyInboxSuggestedAction, index: number, messageId?: string) => {
