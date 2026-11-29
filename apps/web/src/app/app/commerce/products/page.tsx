@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Package, Plus, Loader2, X } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { fetchAllProducts, type Product } from "@/lib/client";
 import { apiGet } from "@/lib/api";
 import { refreshWorkspace, getStoredBusinessId, getCachedBusiness, BUSINESS_CHANGED_EVENT } from "@/lib/workspace";
@@ -189,18 +190,10 @@ function ProductsPageInner() {
     setArchiveTarget(p);
   }, []);
 
-  // Escape cancels the Archive confirmation and goes no further (the app's Escape shortcut would leave the page).
-  useEffect(() => {
-    if (!archiveTarget) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (!archiving) setArchiveTarget(null);
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [archiveTarget, archiving]);
+  const archiveDialogRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(Boolean(archiveTarget), archiveDialogRef, () => {
+    if (!archiving) setArchiveTarget(null);
+  });
 
   // COR-CAT-4: an edit shows the product's own currency; a new product, the business's.
   const editing = useMemo(
@@ -318,6 +311,7 @@ function ProductsPageInner() {
           onClick={(e) => { if (e.target === e.currentTarget && !archiving) setArchiveTarget(null); }}
         >
           <div
+            ref={archiveDialogRef}
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="archive-product-title"

@@ -24,6 +24,7 @@ import { Button } from "@keyflow/ui";
 import { ProductForm } from "../components/commerce-types";
 import Image from "next/image";
 import Link from "next/link";
+import { isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 const CATEGORY_CARDS: {
   value: "SERVICE" | "PRODUCT" | "PACKAGE";
@@ -328,25 +329,21 @@ export const ProductFormModal = React.memo(function ProductFormModal({
     onClose();
   }, [hasUnsavedData, editingProductId, onClose]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, dialogRef, handleClose);
+
   useEffect(() => {
     if (!open) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        // CATALOG-1: Escape closes the form and goes no further. Without this the app's Escape shortcut
-        // (use-keyboard-shortcuts, kf:escape: back to the parent route) also ran when focus was not in a field.
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        handleClose();
-      }
+      if (!isTopmostLayer(dialogRef.current)) return;
       if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
         e.preventDefault();
         onSave();
       }
     };
-    // Capture: ahead of the app's window listeners, so stopping the event keeps it from them.
-    window.addEventListener("keydown", handler, true);
-    return () => window.removeEventListener("keydown", handler, true);
-  }, [open, handleClose, onSave]);
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [open, onSave]);
 
   const formattedPrice = useMemo(() => {
     const num = parseFloat(productForm.price);
@@ -413,6 +410,7 @@ export const ProductFormModal = React.memo(function ProductFormModal({
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={dialogRef}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

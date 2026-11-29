@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import { CONTACT_AGE_GROUPS, CONTACT_AGE_GROUP_LABELS } from "@/lib/crm-constants";
 import { RichTooltip } from "@/components/ui/rich-tooltip";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { ContactScanButton } from "@/components/contacts/contact-scan-button";
 import { PipelineViewsPicker, type PipelineFilterState } from "./pipeline-views-picker";
 import type { ContactSavedView } from "@/lib/client";
@@ -560,6 +561,9 @@ function AddContactControl({
   const [refusal, setRefusal] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const firstRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useOverlayLayer(open, dialogRef, () => setOpen(false));
 
   useEffect(() => setMounted(true), []);
 
@@ -571,15 +575,10 @@ function AddContactControl({
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
     requestAnimationFrame(() => firstRef.current?.focus());
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
   }, [open]);
@@ -668,6 +667,7 @@ function AddContactControl({
         className="fixed inset-0 z-[101] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
       >
         <motion.div
+          ref={dialogRef}
           initial={{ opacity: 0, y: -8, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.98 }}

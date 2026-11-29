@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Mail, Users, Send, RefreshCw, Plug, Megaphone, X, Tag, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { SectionCard } from "@/components/ui/section-card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
 import {
   fetchMarketingLists,
@@ -36,6 +37,10 @@ export default function MarketingListsPage() {
   const [pushing, setPushing] = useState(false);
   const [campaigns, setCampaigns] = useState<Record<MarketingProvider, MarketingCampaign[]>>({ mailchimp: [], klaviyo: [] });
   const [triggering, setTriggering] = useState<string | null>(null);
+  const pushDialogRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(Boolean(pushDialog), pushDialogRef, () => {
+    if (!pushing) setPushDialog(null);
+  });
 
   useEffect(() => {
     (async () => {
@@ -269,7 +274,7 @@ export default function MarketingListsPage() {
       ))}
 
       {pushDialog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
+        <div ref={pushDialogRef} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
           <div className="kf-card kf-radius-lg w-full max-w-md p-5">
             <div className="flex items-start justify-between mb-3">
               <div>

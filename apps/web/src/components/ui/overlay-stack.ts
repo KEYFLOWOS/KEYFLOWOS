@@ -111,6 +111,7 @@ function onKeyDown(e: KeyboardEvent) {
     if (!isTopmostLayer(el)) continue;
     handledEvents.add(e);
     e.preventDefault();
+    e.stopPropagation();
     layer.close();
     return;
   }

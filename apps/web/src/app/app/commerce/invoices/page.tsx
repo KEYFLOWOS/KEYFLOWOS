@@ -55,6 +55,7 @@ import { useCompose } from "@/components/email/compose-context";
 import { ownBusinessCountry, readWhatsAppShareNumber } from "@/lib/whatsapp";
 import { useWhatsAppDocumentShare } from "@/components/whatsapp/whatsapp-document-share";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { formatAmount, getDaysUntilDue } from "../utils/commerce-utils";
 import { INVOICE_STATUS_FILTERS, BILLING_SORT_OPTIONS, BillingSortKey } from "../components/commerce-types";
 import { useCommerceSearch } from "../hooks/use-commerce-search";
@@ -87,19 +88,11 @@ export default function InvoicesHubPage() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmAction, setConfirmAction] = useState<(() => void) | null>(null);
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-  // A row's menu closes on Escape, and that Escape is the menu's: the app's global Escape ("go back",
-  // hooks/use-keyboard-shortcuts.ts, on window in the bubble phase) would otherwise leave the list (journey D8).
-  useEffect(() => {
-    if (!menuOpenId) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.stopPropagation();
-      setMenuOpenId(null);
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [menuOpenId]);
+  // A row's menu closes on Escape via overlay-stack, keeping the app's global Escape
+  // ("go back", hooks/use-keyboard-shortcuts.ts) from leaving the list (journey D8).
+  useOverlayLayer(Boolean(menuOpenId), menuRef, () => setMenuOpenId(null));
 
   const mountedRef = useRef(true);
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
@@ -432,7 +425,7 @@ export default function InvoicesHubPage() {
                               <MoreHorizontal className="w-4 h-4 text-muted-foreground" />
                             </button>
                             {menuOpenId === inv.id && (
-                              <div className="absolute right-0 top-full mt-1 z-50 min-w-[180px] rounded-xl border border-border bg-popover shadow-lg py-1" onClick={() => setMenuOpenId(null)}>
+                              <div ref={menuRef} className="absolute right-0 top-full mt-1 z-50 min-w-[180px] rounded-xl border border-border bg-popover shadow-lg py-1" onClick={() => setMenuOpenId(null)}>
                                 <DropdownItem icon={Send} label="Send" onClick={() => handleSend(inv.id)} show={inv.status === "DRAFT"} loading={actionLoading[inv.id] === "send"} />
                                 <DropdownItem icon={DollarSign} label={inv.status === "PARTIALLY_PAID" ? "Record balance" : "Record payment"} onClick={() => router.push(`/app/commerce/invoices/${inv.id}?action=record-payment`)} show={inv.status === "SENT" || inv.status === "OVERDUE" || inv.status === "PARTIALLY_PAID"} />
                                 <DropdownItem icon={MessageCircle} label="Remind" onClick={() => remindWhatsApp(inv)} show={inv.status === "PARTIALLY_PAID" && invoiceBalanceOfStoredRows(Number(inv.total), inv.payments ?? [], inv.currency).remaining > 0} />

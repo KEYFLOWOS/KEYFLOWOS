@@ -16,6 +16,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { SideSheet } from "../../commerce/components/side-sheet";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { formatCurrency } from "@/lib/currency";
 import type { Invoice } from "@/lib/client";
 import { getInvoice, recordPaymentFromEvidence } from "@/lib/client";
@@ -191,6 +192,14 @@ export function PaymentRecordModal({ invoice, businessId, onClose, onSubmit, loa
 
   // R0-21 (M29): an amount above the remaining balance is confirmed explicitly.
   const [overpay, setOverpay] = useState<{ amount: number; remaining: number } | null>(null);
+  const overpayRef = useRef<HTMLDivElement>(null);
+  const drivePickerRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(Boolean(invoice && overpay), overpayRef, () => {
+    if (!loading) setOverpay(null);
+  });
+  useOverlayLayer(Boolean(invoice && showDrivePicker && businessId), drivePickerRef, () => {
+    setShowDrivePicker(false);
+  });
 
   const handleClose = () => {
     setAmount("");
@@ -310,6 +319,7 @@ export function PaymentRecordModal({ invoice, businessId, onClose, onSubmit, loa
       footer={
         overpay ? (
           <div
+            ref={overpayRef}
             role="alertdialog"
             aria-labelledby="payment-overpay-title"
             aria-describedby="payment-overpay-detail"
@@ -521,6 +531,10 @@ export function PaymentRecordModal({ invoice, businessId, onClose, onSubmit, loa
             onClick={() => setShowDrivePicker(false)}
           >
             <motion.div
+              ref={drivePickerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Select Payment Evidence"
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}

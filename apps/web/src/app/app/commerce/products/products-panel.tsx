@@ -16,6 +16,7 @@ import { useProductStats } from "../hooks/use-product-stats";
 import { ProductCard } from "./product-card";
 import { ProductDetailPanel } from "./product-detail-panel";
 import Image from "next/image";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 type ViewMode = "grid" | "list";
 function getStoredViewMode(): ViewMode {
@@ -84,23 +85,18 @@ function ProductRowActions({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, ref, () => setOpen(false));
 
   useEffect(() => {
     if (!open) return;
     const onPointer = (e: MouseEvent | TouchEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => {
-      // Escape closes the menu and goes no further (not to the app's Escape shortcut on window).
-      if (e.key === "Escape") { e.stopPropagation(); setOpen(false); }
-    };
     document.addEventListener("mousedown", onPointer);
     document.addEventListener("touchstart", onPointer);
-    document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("mousedown", onPointer);
       document.removeEventListener("touchstart", onPointer);
-      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -221,13 +217,11 @@ export const ProductsPanel = React.memo(function ProductsPanel({
   const sortRef = useRef<HTMLDivElement>(null);
   const sortMenuRef = useRef<HTMLDivElement>(null);
 
+  useOverlayLayer(showSortMenu, sortMenuRef, () => setShowSortMenu(false));
+
   useEffect(() => {
     if (!showSortMenu) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setShowSortMenu(false);
-        return;
-      }
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         const buttons = sortMenuRef.current?.querySelectorAll("button");
@@ -359,17 +353,10 @@ export const ProductsPanel = React.memo(function ProductsPanel({
     onBulkAction?.();
   }, [businessId, selectedIds, onBulkAction]);
 
-  useEffect(() => {
-    if (!bulkArchiveAsk) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (!bulkLoading) setBulkArchiveAsk(false);
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [bulkArchiveAsk, bulkLoading]);
+  const bulkArchiveRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(bulkArchiveAsk, bulkArchiveRef, () => {
+    if (!bulkLoading) setBulkArchiveAsk(false);
+  });
 
   const productStats = useProductStats({
     productId: selectedProduct?.id ?? null,
@@ -874,6 +861,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
           onClick={(e) => { if (e.target === e.currentTarget && !bulkLoading) setBulkArchiveAsk(false); }}
         >
           <div
+            ref={bulkArchiveRef}
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="bulk-archive-title"
