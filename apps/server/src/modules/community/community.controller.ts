@@ -12,7 +12,6 @@ import { NetworkAnalyticsService } from './network-analytics.service';
 import { BusinessMatchingService } from '../ai/business-matching.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
-import { OptionalAuthGuard } from '../../core/auth/optional-auth.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
@@ -1054,7 +1053,7 @@ export class CommunityController {
   // NETWORK ANALYTICS (Phase 5)
   // ==========================================
 
-  @UseGuards(OptionalAuthGuard)
+  @UseGuards(AuthGuard)
   @Post('community/profile-views/:viewedBusinessId')
   async recordProfileView(
     @Param('viewedBusinessId') viewedBusinessId: string,

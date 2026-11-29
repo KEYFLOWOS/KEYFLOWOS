@@ -84,6 +84,8 @@ export const LEDGERS = [
   { name: 'api.raw_record_debt', file: 'packages/api/src/no-raw-records.spec.ts', constant: 'RAW_RECORD_DEBT', kind: 'strings', direction: 'shrink' },
   { name: 'ci.shard_non_passed_allowlist_files', file: 'scripts/ci/verify-vitest-shards.mjs', constant: 'NON_PASSED_ASSERTION_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'ci.shard_non_passed_allowlist_count', file: 'scripts/ci/verify-vitest-shards.mjs', constant: 'NON_PASSED_ASSERTION_ALLOWLIST', kind: 'record-count-sum', direction: 'shrink' },
+  { name: 'tenant.skip_isolation_files', file: 'apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts', constant: 'ACKNOWLEDGED_SKIP_TENANT_ISOLATION', kind: 'record-keys', direction: 'shrink' },
+  { name: 'tenant.skip_isolation_sites', file: 'apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts', constant: 'ACKNOWLEDGED_SKIP_TENANT_ISOLATION', kind: 'record-sum', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
