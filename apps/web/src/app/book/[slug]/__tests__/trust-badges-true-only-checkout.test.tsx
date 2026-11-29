@@ -105,6 +105,7 @@ describe("the checkout", () => {
     expect(text(), "10 s later").not.toMatch(/private and secure/i);
     expect(text(), "10 s later").not.toMatch(/Secure Checkout/i);
     expect(text(), "10 s later").not.toMatch(/Encrypted/i);
+    expect(text()).toMatch(/Powered by KeyFlowOS/);
   });
 
   // P320 R1 (MINOR): the test's own timeout (15 s) is above the WiPay wait's (10 s), so a gateway that never shows

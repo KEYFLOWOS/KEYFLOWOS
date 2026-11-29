@@ -29,6 +29,7 @@ vi.mock("sonner", () => ({ toast: { error: toastError, success: vi.fn() } }));
 
 import AdminLayout from "@/app/admin/layout";
 import AdminLoginPage from "@/app/admin/login/page";
+import { settle } from "@/test/settle";
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -55,7 +56,7 @@ describe("OBS-1: the admin layout does not guard its own login page", () => {
       renderAt(path, <AdminLoginPage />);
       expect(await screen.findByPlaceholderText("admin@example.com")).toBeTruthy();
       expect(screen.getByRole("button", { name: /sign in/i })).toBeTruthy();
-      await new Promise((r) => setTimeout(r, 20));
+      await settle(20); // P297: the wait runs inside act
       expect(toastError).not.toHaveBeenCalled();
       expect(nav.router.replace).not.toHaveBeenCalled();
     });

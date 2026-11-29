@@ -86,6 +86,7 @@ vi.mock("@/lib/client", async (importOriginal) => {
 import { toast } from "sonner";
 import InvoiceDetailPage from "../[id]/page";
 import { formatAmount } from "../../utils/commerce-utils";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_rf";
 const INV = "inv_rf";
@@ -481,7 +482,7 @@ describe("SWP-INV-REFUND-UI: refund a manual payment on the invoice page (BUG-04
     fireEvent.click(within(dialog()!).getByRole("button", { name: /^cancel$/i }));
     expect(dialog()).toBeNull();
     release(listed([CASH], 100, 200));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(dialog(), "cancelled stays cancelled").toBeNull();
     expect(refundPayment).not.toHaveBeenCalled();
   });
@@ -503,7 +504,7 @@ describe("SWP-INV-REFUND-UI: refund a manual payment on the invoice page (BUG-04
     pressRefund("pay_other");
     await confirmFor(50);
     releaseFirst(listed([CASH, other], 150, 150));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(within(dialog()!).queryByRole("button", { name: `Refund ${TTD(100)}` }), "the stale read is ignored").toBeNull();
     expect(within(dialog()!).getByRole("button", { name: `Refund ${TTD(50)}` })).toBeInTheDocument();
   });
