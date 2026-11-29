@@ -277,14 +277,15 @@ function tokenizeShellSegment(cmd) {
  */
 function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, mode = 'mocked' } = {}) {
   const raw = String(runScript);
+  const rawNormalized = raw.replace(/\\\r?\n/g, ' ');
   // GitHub Actions expands `${{ ... }}` before bash parses comments or single quotes.
-  if (/\bplaywright\s+test\b/.test(raw) && raw.includes('${{')) {
+  if (/\bplaywright\s+test\b/.test(rawNormalized) && raw.includes('${{')) {
     return { ok: false, reason: 'disallowed GitHub Actions `${{ }}` expression inside Playwright step' };
   }
 
   const stripped = stripShellCommentsAcrossLines(raw);
   if (!stripped.ok) {
-    if (/\bplaywright\s+test\b/.test(raw)) {
+    if (/\bplaywright\s+test\b/.test(rawNormalized)) {
       return { ok: false, reason: stripped.error };
     }
     return null;
@@ -293,6 +294,9 @@ function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, 
   const trimmed = stripped.text.trim();
   if (!/\bplaywright\s+test\b/.test(trimmed)) {
     return null;
+  }
+  if (raw.includes('${{')) {
+    return { ok: false, reason: 'disallowed GitHub Actions `${{ }}` expression inside Playwright step' };
   }
 
   const segments = [];
@@ -354,10 +358,10 @@ function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, 
     pwSegment = segments[0];
   } else if (segments.length === 2) {
     const cdTokens = tokenizeShellSegment(segments[0]);
-    if (cdTokens.length !== 2 || cdTokens[0] !== 'cd' || cdTokens[1].startsWith('-')) {
+    if (cdTokens.length !== 2 || cdTokens[0] !== 'cd' || !ALLOWED_PNPM_DIRS.has(cdTokens[1])) {
       return {
         ok: false,
-        reason: `leading command before && in Playwright step must be plain \`cd <dir>\` (got \`${segments[0]}\`)`,
+        reason: `leading command before && in Playwright step must be \`cd apps/web\` (got \`${segments[0]}\`)`,
       };
     }
     pwSegment = segments[1];
@@ -412,6 +416,7 @@ function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, 
   const rawArgs = tokens.slice(idx + 2);
   const positionalArgs = [];
   const projects = [];
+  let hasHarnessGrepInvert = false;
   for (let a = 0; a < rawArgs.length; a += 1) {
     const arg = rawArgs[a];
     if (arg.startsWith('-')) {
@@ -439,6 +444,7 @@ function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, 
         if (!allowHarnessGrepInvert || val !== '@harness') {
           return { ok: false, reason: `disallowed --grep-invert ${val ?? '<missing>'}` };
         }
+        hasHarnessGrepInvert = true;
         continue;
       }
       return { ok: false, reason: `Playwright CLI flag "${arg}" is not in the safe allowlist` };
@@ -465,7 +471,7 @@ function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, 
     }
   }
 
-  return { ok: true, positionalArgs, projects };
+  return { ok: true, positionalArgs, projects, hasHarnessGrepInvert };
 }
 
 /**
@@ -486,8 +492,9 @@ function checkAllowedShell(doc, job, step, label) {
 }
 
 /**
- * Validate workflow/job/step `env:` on `e2e-mocked`: forbid `E2E_LIVE=1` (silently skips 9/11 specs)
- * and dangerous runtime-override env vars (`NODE_OPTIONS`, `PATH`, `BASH_ENV`, `ENV`).
+ * Validate workflow/job/step `env:` on `e2e-mocked`: forbid non-falsy `E2E_LIVE`
+ * (including GHA `${{ ... }}` expressions) and dangerous runtime-override env vars
+ * (`NODE_OPTIONS`, `PATH`, `BASH_ENV`, `ENV`).
  */
 function checkMockedEnv(envObj, label) {
   if (!envObj || typeof envObj !== 'object' || Array.isArray(envObj)) return [];
@@ -496,8 +503,29 @@ function checkMockedEnv(envObj, label) {
     if (FORBIDDEN_MOCKED_ENV_KEYS.has(k)) {
       violations.push(`${label} must not set ${k}`);
     }
-    if (k === 'E2E_LIVE' && (v === 1 || v === true || String(v).trim() === '1' || String(v).trim().toLowerCase() === 'true')) {
-      violations.push(`${label} must not set E2E_LIVE=${JSON.stringify(v)} (silently skips mocked Playwright specs)`);
+    if (k === 'E2E_LIVE') {
+      const isExplicitlyOff =
+        v === false ||
+        v === 0 ||
+        (typeof v === 'string' && /^(?:|0|false)$/i.test(v.trim()));
+      if (!isExplicitlyOff) {
+        violations.push(`${label} must not set E2E_LIVE=${JSON.stringify(v)} (fails closed against mocked spec skip)`);
+      }
+    }
+  }
+  return violations;
+}
+
+/**
+ * Validate workflow/job/Playwright-step `env:` on `e2e-live.yml` `journeys`:
+ * forbid dangerous runtime-override env vars (`NODE_OPTIONS`, `PATH`, `BASH_ENV`, `ENV`).
+ */
+function checkLiveEnv(envObj, label) {
+  if (!envObj || typeof envObj !== 'object' || Array.isArray(envObj)) return [];
+  const violations = [];
+  for (const k of Object.keys(envObj)) {
+    if (FORBIDDEN_MOCKED_ENV_KEYS.has(k)) {
+      violations.push(`${label} must not set ${k}`);
     }
   }
   return violations;
@@ -636,7 +664,15 @@ export function inspectMockedWorkflow(ciYaml) {
     }
     for (const arg of pw.positionalArgs) {
       const m = /^e2e\/([A-Za-z0-9._/-]+\.spec\.ts)$/.exec(arg);
-      if (m) specs.add(m[1]);
+      if (m) {
+        if (/^journeys\//.test(m[1])) {
+          violations.push(
+            `ci-cd.yml e2e-mocked must not list journey spec "${arg}" (chromium project testIgnore skips e2e/journeys/)`,
+          );
+          continue;
+        }
+        specs.add(m[1]);
+      }
     }
   }
 
@@ -660,8 +696,8 @@ export function parseMockedWorkflowSpecs(ciYaml) {
  * Extract the set of Playwright spec paths (relative to `apps/web/e2e/`) actively run by
  * the automatic `journeys` job in `.github/workflows/e2e-live.yml`.
  *
- * Note: `e2e/journeys/` only matches direct children (`journeys/<file>.spec.ts`), matching
- * `JOURNEY_TEST_MATCH` in `apps/web/playwright.config.ts`.
+ * Note: `phone`/`desktop` projects use `testMatch: JOURNEY_TEST_MATCH`, which only matches
+ * `release0-live.spec.ts` and direct `journeys/<file>.spec.ts` children.
  */
 export function parseLiveWorkflowSpecs(liveYaml, diskSpecs) {
   const specs = new Set();
@@ -675,12 +711,16 @@ export function parseLiveWorkflowSpecs(liveYaml, diskSpecs) {
     return specs;
   }
   if (Object.prototype.hasOwnProperty.call(job, 'if')) return specs;
+  if (Object.prototype.hasOwnProperty.call(job, 'needs')) return specs;
   if (validateMatrix(job, 'e2e-live.yml journeys').length > 0) return specs;
+  if (checkLiveEnv(doc.env, 'e2e-live.yml workflow env').length > 0) return specs;
+  if (checkLiveEnv(job.env, 'e2e-live.yml journeys env').length > 0) return specs;
 
   const steps = Array.isArray(job.steps) ? job.steps : [];
   for (const step of steps) {
     if (!step || typeof step !== 'object' || typeof step.run !== 'string') continue;
     if (checkAllowedShell(doc, job, step, 'e2e-live.yml journeys')) continue;
+    if (checkLiveEnv(step.env, 'e2e-live.yml journeys step env').length > 0) continue;
     if (Object.prototype.hasOwnProperty.call(step, 'continue-on-error') && step['continue-on-error'] !== false) {
       continue;
     }
@@ -693,10 +733,19 @@ export function parseLiveWorkflowSpecs(liveYaml, diskSpecs) {
     for (const arg of pw.positionalArgs) {
       const m = /^e2e\/([A-Za-z0-9._/-]+\.spec\.ts)$/.exec(arg);
       if (m) {
-        specs.add(m[1]);
+        const spec = m[1];
+        if (spec !== 'release0-live.spec.ts' && !DIRECT_JOURNEY_SPEC_RE.test(spec)) {
+          continue;
+        }
+        if (pw.hasHarnessGrepInvert && spec === 'journeys/harness-self-check.spec.ts') {
+          continue;
+        }
+        specs.add(spec);
       } else if (arg === 'e2e/journeys/' || arg === 'e2e/journeys') {
         for (const d of diskSpecs) {
-          if (DIRECT_JOURNEY_SPEC_RE.test(d)) specs.add(d);
+          if (!DIRECT_JOURNEY_SPEC_RE.test(d)) continue;
+          if (pw.hasHarnessGrepInvert && d === 'journeys/harness-self-check.spec.ts') continue;
+          specs.add(d);
         }
       }
     }
@@ -888,7 +937,12 @@ export function validateE2eLiveWorkflow(liveYaml) {
     if (Object.prototype.hasOwnProperty.call(journeysJob, 'if')) {
       violations.push('e2e-live.yml `journeys` job must not have a job-level `if:` condition');
     }
+    if (Object.prototype.hasOwnProperty.call(journeysJob, 'needs')) {
+      violations.push('e2e-live.yml `journeys` job must not declare `needs:` (cannot be gated behind another job)');
+    }
     violations.push(...validateMatrix(journeysJob, 'e2e-live.yml journeys'));
+    violations.push(...checkLiveEnv(doc.env, 'e2e-live.yml workflow env'));
+    violations.push(...checkLiveEnv(journeysJob.env, 'e2e-live.yml journeys env'));
 
     const steps = Array.isArray(journeysJob.steps) ? journeysJob.steps : [];
     let ranRelease0 = false;
@@ -900,15 +954,21 @@ export function validateE2eLiveWorkflow(liveYaml) {
       const pw = parseStrictPlaywrightStep(step.run, { allowHarnessGrepInvert: true, mode: 'live' });
       if (pw === null) continue;
 
-      const shellErr = checkAllowedShell(doc, journeysJob, step, `e2e-live.yml journeys step "${step.name ?? step.id ?? '<unnamed>'}"`);
+      const stepLabel = `e2e-live.yml journeys step "${step.name ?? step.id ?? '<unnamed>'}"`;
+      const shellErr = checkAllowedShell(doc, journeysJob, step, stepLabel);
       if (shellErr) {
         violations.push(shellErr);
+        continue;
+      }
+      const stepEnvErrs = checkLiveEnv(step.env, `${stepLabel} env`);
+      if (stepEnvErrs.length > 0) {
+        violations.push(...stepEnvErrs);
         continue;
       }
       if (Object.prototype.hasOwnProperty.call(step, 'if')) {
         const stepIf = String(step.if).trim();
         if (!ALLOWED_LIVE_STEP_IF_RE.test(stepIf)) {
-          violations.push(`e2e-live.yml journeys Playwright step "${step.name ?? step.id ?? '<unnamed>'}" has disallowed if: ${stepIf}`);
+          violations.push(`${stepLabel} has disallowed if: ${stepIf}`);
           continue;
         }
       }
@@ -917,9 +977,28 @@ export function validateE2eLiveWorkflow(liveYaml) {
         continue;
       }
       for (const arg of pw.positionalArgs) {
-        if (arg === 'e2e/release0-live.spec.ts') ranRelease0 = true;
-        if (arg === 'e2e/journeys/harness-self-check.spec.ts') ranHarness = true;
-        if (arg === 'e2e/journeys/' || arg === 'e2e/journeys') ranJourneys = true;
+        if (arg === 'e2e/release0-live.spec.ts') {
+          ranRelease0 = true;
+          continue;
+        }
+        if (arg === 'e2e/journeys/harness-self-check.spec.ts') {
+          if (pw.hasHarnessGrepInvert) {
+            violations.push(`${stepLabel} cannot run harness-self-check.spec.ts with --grep-invert @harness`);
+          } else {
+            ranHarness = true;
+          }
+          continue;
+        }
+        if (arg === 'e2e/journeys/' || arg === 'e2e/journeys') {
+          ranJourneys = true;
+          continue;
+        }
+        const m = /^e2e\/([A-Za-z0-9._/-]+\.spec\.ts)$/.exec(arg);
+        if (m && !DIRECT_JOURNEY_SPEC_RE.test(m[1])) {
+          violations.push(
+            `${stepLabel} lists non-journey spec "${arg}" (phone/desktop project testMatch silently ignores it)`,
+          );
+        }
       }
     }
 
