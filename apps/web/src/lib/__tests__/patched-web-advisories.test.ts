@@ -19,8 +19,7 @@
  *   - dev and test tools (vitest, tinypool, vite, flatted, js-yaml, form-data, brace-expansion 5): P378b.
  */
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 
 const WEB = join(__dirname, "..", "..", "..");
@@ -76,18 +75,22 @@ const lockVersions = (pkg: string) => {
 };
 const overrides = (JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { pnpm?: { overrides?: Record<string, string> } }).pnpm?.overrides ?? {};
 
+/**
+ * Where `name` is installed as seen from a package directory: Node's lookup (each node_modules up the tree), read on
+ * disk, so a package whose "exports" map hides its package.json (@tiptap/pm, isomorphic-dompurify) is still found.
+ */
+const pkgDirFrom = (fromDir: string, name: string): string => {
+  for (let dir = fromDir; ; dir = dirname(dir)) {
+    const candidate = join(dir, "node_modules", name, "package.json");
+    if (existsSync(candidate)) return dirname(realpathSync(candidate));
+    if (dirname(dir) === dir) throw new Error(`${name} is not installed where ${fromDir} would load it`);
+  }
+};
+/** Where a package's own package.json lives, resolved from apps/web through each parent in turn. */
+const dirVia = (chain: string[]) => chain.reduce((from, name) => pkgDirFrom(from, name), WEB);
 /** The installed version of `chain`'s last package, resolved from apps/web through each parent in turn. */
-const resolvedVia = (chain: string[]): string => {
-  let from = join(WEB, "package.json");
-  for (const name of chain) from = createRequire(from).resolve(`${name}/package.json`);
-  return (JSON.parse(readFileSync(from, "utf8")) as { version: string }).version;
-};
-/** Where a package's own package.json lives, resolved from apps/web through each parent. */
-const dirVia = (chain: string[]) => {
-  let from = join(WEB, "package.json");
-  for (const name of chain) from = createRequire(from).resolve(`${name}/package.json`);
-  return dirname(from);
-};
+const resolvedVia = (chain: string[]): string =>
+  (JSON.parse(readFileSync(join(dirVia(chain), "package.json"), "utf8")) as { version: string }).version;
 
 /** The web's own path to each package (what the web runtime loads). */
 const WEB_PATHS: Array<[string, string[]]> = [
@@ -126,6 +129,15 @@ describe("P378a: the web runtime's transitive dependencies are outside every adv
     const declared = (JSON.parse(readFileSync(join(dirVia(["isomorphic-dompurify", "jsdom"]), "package.json"), "utf8")) as { dependencies: Record<string, string> }).dependencies.undici;
     expect(declared, "jsdom's undici range").toBeTruthy();
     expect(atLeast(resolvedVia(["isomorphic-dompurify", "jsdom", "undici"]), "6.29.1")).toBe(true);
+  });
+  it("the editor loads one copy of each ProseMirror core package (a second prosemirror-model breaks its instanceof checks)", () => {
+    // prosemirror-view 1.42.3 and later declare prosemirror-model ^1.25.12; the rest of @tiptap/pm had resolved 1.25.4.
+    for (const pkg of ["prosemirror-model", "prosemirror-state", "prosemirror-transform", "prosemirror-view"]) {
+      expect(lockVersions(pkg), `${pkg} versions in the lockfile`).toHaveLength(1);
+    }
+    const viaView = resolvedVia(["@tiptap/pm", "prosemirror-view", "prosemirror-model"]);
+    const viaState = resolvedVia(["@tiptap/pm", "prosemirror-state", "prosemirror-model"]);
+    expect(viaView, "the model prosemirror-view loads is the one prosemirror-state loads").toBe(viaState);
   });
   it("the comparison itself", () => {
     expect(atLeast("1.41.6", "1.42.3")).toBe(false);
