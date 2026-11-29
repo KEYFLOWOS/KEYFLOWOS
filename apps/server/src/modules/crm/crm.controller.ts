@@ -29,6 +29,7 @@ import {
 } from '@keyflow/shared';
 import { BestChannelService } from './best-channel.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
+import { AdminGuard } from '../../core/auth/admin.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-audit.interceptor';
@@ -467,6 +468,7 @@ export class CrmController {
     });
   }
 
+  @UseGuards(AuthGuard, AdminGuard)
   @Get('health')
   async healthCheck() {
     const start = Date.now();
