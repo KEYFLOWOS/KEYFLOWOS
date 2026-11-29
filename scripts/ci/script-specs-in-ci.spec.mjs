@@ -244,29 +244,31 @@ const isNotCancelledExpr = (expr) => /^(?:\$\{\{\s*)?!cancelled\(\)(?:\s*\}\})?$
 const isGateRunTrueExpr = (expr) =>
   /^(?:\$\{\{\s*)?needs\.gate\.outputs\.run\s*==\s*['"]true['"](?:\s*\}\})?$/.test(expr);
 
-/** Return null if a single YAML scalar token uses a block-scalar indicator or double-quoted backslash escape. */
+/** Return null if a single YAML scalar token uses block-scalar indicators, escapes, anchors/tags, or malformed quotes. */
 function parseSimpleYamlScalar(raw) {
-  const s = stripInlineComment(raw);
-  if (!s || /^[|>]/.test(s)) return null;
-  if (s.startsWith('"')) {
-    if (!s.endsWith('"') || s.length < 2 || s.includes('\\')) return null;
-    return s.slice(1, -1);
+  const t = raw.trim();
+  if (!t) return null;
+  if (t.startsWith('"')) {
+    const m = /^"([^"\\]*)"(?:\s+#.*)?$/.exec(t);
+    return m ? m[1] : null;
   }
-  if (s.startsWith("'")) {
-    if (!s.endsWith("'") || s.length < 2) return null;
-    return s.slice(1, -1);
+  if (t.startsWith("'")) {
+    const m = /^'([^']*)'(?:\s+#.*)?$/.exec(t);
+    return m ? m[1] : null;
   }
+  const s = stripInlineComment(t);
+  if (!s || /^[|>!&*%@`{}\[\],'"]/.test(s) || /["'\\{}\[\]#\s]/.test(s)) return null;
   return s;
 }
 
 /** Parse an inline `[a, b]` or block `- a` list for a YAML key at `keyIdx` with `keyIndent`. */
 function parseYamlList(lines, keyIdx, keyIndent) {
-  const rawAfterColon = stripInlineComment(lines[keyIdx].replace(/^[^:]*:/, ''));
-  if (rawAfterColon.startsWith('[')) {
-    if (!rawAfterColon.endsWith(']')) return null;
-    const inner = rawAfterColon.slice(1, -1);
+  const rawRest = lines[keyIdx].replace(/^[^:]*:/, '').trim();
+  if (rawRest.startsWith('[')) {
+    const fm = /^\[([^\[\]#]*)\](?:\s+#.*)?$/.exec(rawRest);
+    if (!fm) return null;
     const items = [];
-    for (const part of inner.split(',')) {
+    for (const part of fm[1].split(',')) {
       const trimmed = part.trim();
       if (!trimmed) continue;
       const val = parseSimpleYamlScalar(trimmed);
@@ -275,8 +277,9 @@ function parseYamlList(lines, keyIdx, keyIndent) {
     }
     return items;
   }
+  const rawAfterColon = stripInlineComment(rawRest);
   if (rawAfterColon) {
-    const val = parseSimpleYamlScalar(rawAfterColon);
+    const val = parseSimpleYamlScalar(rawRest);
     return val === null ? null : [val];
   }
   const items = [];
@@ -425,6 +428,12 @@ export function parseWorkflowJobs(source) {
     const ifExprs = [];
     for (let k = 1; k < block.length; k += 1) {
       const l = block[k];
+      if (l.trim() !== '' && indentOf(l) === 4) {
+        if (!/^ {4}(?:['"]([A-Za-z_][\w-]*)['"]|([A-Za-z_][\w-]*)):[ \t]*(.*)$/.test(l)) {
+          continueOnError = true;
+          continue;
+        }
+      }
       if (/^ {4}(?:['"]continue-on-error['"]|continue-on-error):/.test(l)) {
         const val = stripInlineComment(l.replace(/^ {4}(?:['"]continue-on-error['"]|continue-on-error):/, ''));
         if (val !== 'false') continueOnError = true;
@@ -437,6 +446,17 @@ export function parseWorkflowJobs(source) {
     i = end - 1;
   }
   return jobs;
+}
+
+/** True when a YAML value starts a multi-line quoted scalar or uses YAML tags/anchors/flow indicators. */
+function hasUnclosedQuoteOrYamlProp(raw, allowBangExpr = false) {
+  const t = raw.trim();
+  if (!t) return false;
+  if (t.startsWith('"')) return !/^"(?:[^"\\]|\\.)*"(?:\s+#.*)?$/.test(t);
+  if (t.startsWith("'")) return !/^'(?:[^']|'')*'(?:\s+#.*)?$/.test(t);
+  if (/^[&*{\[]/.test(t)) return true;
+  if (t.startsWith('!') && !(allowBangExpr && isNotCancelledExpr(stripInlineComment(t)))) return true;
+  return false;
 }
 
 /** Extract non-swallowed, non-conditionally-skipped run commands from a job block. */
@@ -461,14 +481,14 @@ function gatingRunCommandsForJob(job) {
   for (const step of stepBlocks) {
     const first = step.lines[0];
     // Handle single-line flow-mapping step: `- { name: flow, run: ... }`.
-    // Multi-line flow mappings, quotes, backslashes, nested braces, or malformed entries fail closed.
+    // Multi-line flow mappings, quotes, backslashes, nested braces/brackets, comments, or malformed entries fail closed.
     if (/^ {6}-\s*\{/.test(first)) {
       const nonEmptyLines = step.lines.filter((l) => l.trim() !== '');
       if (nonEmptyLines.length !== 1) continue;
       const flowM = /^ {6}-\s*\{([^}]*)\}\s*(?:#.*)?$/.exec(first);
       if (!flowM) continue;
       const inner = flowM[1];
-      if (/['"\\{}]/.test(inner)) continue;
+      if (/['"\\{}\[\]#]/.test(inner)) continue;
       let rejected = false;
       const flowRuns = [];
       for (const rawEntry of inner.split(',')) {
@@ -501,7 +521,7 @@ function gatingRunCommandsForJob(job) {
 
     // Block-mapping step: dynamically derive `stepKeyIndent` from the first key line
     // (handles `- key:`, `-   key:`, and `-\n  key:`), skip non-run block scalars,
-    // fail closed on unclosed multi-line quoted scalars, and extract `run:` directly.
+    // fail closed on unclosed multi-line quoted scalars / YAML tags/anchors, and extract `run:` directly.
     let stepKeyIndent = -1;
     let rejected = false;
     const stepRuns = [];
@@ -521,12 +541,8 @@ function gatingRunCommandsForJob(job) {
       }
       const key = keyM[1] ?? keyM[2];
       const rawRest = keyM[3];
-      const trimmedRest = rawRest.trim();
-      // Reject unclosed multi-line quoted scalars whose continuation could mimic a sibling `run:` key.
-      if (
-        (trimmedRest.startsWith('"') && !/^"(?:[^"\\]|\\.)*"(?:\s+#.*)?$/.test(trimmedRest)) ||
-        (trimmedRest.startsWith("'") && !/^'(?:[^']|'')*'(?:\s+#.*)?$/.test(trimmedRest))
-      ) {
+      // Reject unclosed multi-line quoted scalars and YAML tags/anchors/flow indicators whose continuation could spoof `run:`.
+      if (hasUnclosedQuoteOrYamlProp(rawRest, key === 'if')) {
         rejected = true;
         break;
       }
@@ -548,6 +564,19 @@ function gatingRunCommandsForJob(job) {
         let j = k + 1;
         for (; j < step.lines.length && (step.lines[j].trim() === '' || indentOf(step.lines[j]) > stepKeyIndent); j += 1) {
           block.push(step.lines[j]);
+        }
+        if (val === '') {
+          // For nested mappings (e.g. `env:` / `with:`), reject unclosed quoted scalars or YAML props inside the block.
+          for (const bl of block) {
+            if (bl.trim() === '') continue;
+            const colonIdx = bl.indexOf(':');
+            const nestedVal = colonIdx >= 0 ? bl.slice(colonIdx + 1) : '';
+            if (hasUnclosedQuoteOrYamlProp(bl) || hasUnclosedQuoteOrYamlProp(nestedVal)) {
+              rejected = true;
+              break;
+            }
+          }
+          if (rejected) break;
         }
         if (key === 'run' && /^[|>][+-]?$/.test(val)) {
           stepRuns.push({ line: job.startLine + step.startOffset + k + 1, text: block.join('\n') });
@@ -1010,6 +1039,61 @@ describe('script-specs-in-ci: negative controls', () => {
     const r3Cov = coverage(r3Specs, r3StepBypasses);
     for (const s of r3Specs) {
       assert.deepEqual(r3Cov[s], [], `${s} must not be credited`);
+    }
+
+    // R4 PoC negative controls: flow-list comment/single-quote escape, YAML anchors,
+    // nested env unclosed quote, tag/anchor unclosed quote, flow bracket spoof, escaped job keys.
+    assert.equal(
+      workflowIsGating('on:\n  pull_request:\n    branches: ["**", \'a\'\'] #\',\n      "!main"]\n  merge_group: {}\n'),
+      false,
+    );
+    assert.equal(
+      workflowIsGating('on:\n  pull_request:\n    branches: ["**", \'a\'\'] #\', "!main"]\n  merge_group: {}\n'),
+      false,
+    );
+    assert.equal(
+      workflowIsGating('on:\n  pull_request:\n    branches:\n      - "**"\n      - &a "!main"\n  merge_group: {}\n'),
+      false,
+    );
+    assert.equal(
+      workflowIsGating('on:\n  pull_request:\n    branches: ["**", &a "!main"]\n  merge_group: {}\n'),
+      false,
+    );
+    const r4StepBypasses = {
+      'ci-cd.yml': [
+        'on: [pull_request, merge_group]',
+        'jobs:',
+        '  j:',
+        '    steps:',
+        '      - env:',
+        '          FOO: "hello',
+        '        run: node --test scripts/x/env-dq.spec.mjs "',
+        '        uses: actions/checkout@v4',
+        '      - name: !!str "hello',
+        '        run: node --test scripts/x/tag-dq.spec.mjs "',
+        '        uses: actions/checkout@v4',
+        '      - { env: [a, run: node --test scripts/x/bracket.spec.mjs, x: b], run: echo noop }',
+        '  j_esc:',
+        '    "\\x69f": false',
+        '    steps:',
+        '      - run: node --test scripts/x/job-esc-if.spec.mjs',
+        '  ci-verdict:',
+        '    needs: [j, j_esc]',
+        '    if: always()',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+    };
+    const r4Specs = [
+      'scripts/x/env-dq.spec.mjs',
+      'scripts/x/tag-dq.spec.mjs',
+      'scripts/x/bracket.spec.mjs',
+      'scripts/x/job-esc-if.spec.mjs',
+    ];
+    const r4Cov = coverage(r4Specs, r4StepBypasses);
+    for (const s of r4Specs) {
+      assert.deepEqual(r4Cov[s], [], `${s} must not be credited`);
     }
   });
 
