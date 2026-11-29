@@ -77,7 +77,7 @@ describe('FU-TIMELINE-EVENTS-PAGING (P66, D-284, D-100)', () => {
   let c45OrderedIds: string[] = [];
   let cMixVisibleOrderedIds: string[] = [];
   let cMixAllOrderedIds: string[] = [];
-  let cMixMoneyIdSet: Set<string> = new Set();
+  const cMixMoneyIdSet: Set<string> = new Set();
 
   beforeAll(async () => {
     await cleanup();

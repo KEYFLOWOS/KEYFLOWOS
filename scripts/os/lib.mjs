@@ -347,7 +347,7 @@ const ENV_ASSIGNMENT_RE = /^[A-Za-z_][A-Za-z0-9_]*=/;
  * `pnpm` as the actual command word (rejecting `echo` and commented spoofs), and fails closed if
  * zero or more than one active run matches.
  */
-export function parseWorkflowMaxWarnings(source, workspace) {
+export function parseWorkflowMaxWarnings(source, workspace, script = 'lint') {
   const matches = [];
   for (const run of extractWorkflowRunCommands(source)) {
     const joined = run.text.replace(/\\\r?\n\s*/g, ' ');
@@ -382,7 +382,7 @@ export function parseWorkflowMaxWarnings(source, workspace) {
       }
       if (tokens[0] !== 'pnpm') continue;
       let sawFilter = false;
-      let sawLint = false;
+      let sawScript = false;
       let maxWarnings = null;
       for (let t = 1; t < tokens.length; t += 1) {
         const tok = tokens[t];
@@ -391,8 +391,8 @@ export function parseWorkflowMaxWarnings(source, workspace) {
           t += 1;
         } else if (tok === `--filter=${workspace}`) {
           sawFilter = true;
-        } else if (tok === 'lint') {
-          sawLint = true;
+        } else if (tok === script) {
+          sawScript = true;
         } else if (tok === '--max-warnings' && /^\d+$/.test(tokens[t + 1] ?? '')) {
           maxWarnings = Number(tokens[t + 1]);
           t += 1;
@@ -401,14 +401,14 @@ export function parseWorkflowMaxWarnings(source, workspace) {
           if (/^\d+$/.test(val)) maxWarnings = Number(val);
         }
       }
-      if (sawFilter && sawLint && maxWarnings !== null) {
+      if (sawFilter && sawScript && maxWarnings !== null) {
         matches.push(maxWarnings);
       }
     }
   }
   if (matches.length !== 1) {
     throw new Error(
-      `expected exactly 1 active pnpm lint --max-warnings command for workspace "${workspace}", found ${matches.length}`,
+      `expected exactly 1 active pnpm ${script} --max-warnings command for workspace "${workspace}", found ${matches.length}`,
     );
   }
   return matches[0];
