@@ -14,6 +14,19 @@ declare module "vitest" {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-empty-object-type
   interface AsymmetricMatchersContaining extends TestingLibraryMatchers<any, any> {}
 }
+
+// P400: jsdom's own errors ("Error: Not implemented: window.alert", navigation, ...) reach the test's console.error,
+// once, as under vitest 2. Under vitest 4 the test's console is not the console jsdom's default virtual console writes
+// to, so they went to the worker's stderr, unseen by any console.error spy. The window's virtual console's jsdomError
+// listener (jsdom's sendTo: `console.error(e.stack, e.detail)`) is replaced by the same call on the console the test
+// sees, read when the error happens (VR-04 in src/lib/__tests__/vitest4-mock-restore.test.ts).
+if (typeof window !== "undefined") {
+  const jsdomConsole = (window as unknown as { _virtualConsole?: import("node:events").EventEmitter })._virtualConsole;
+  if (jsdomConsole) {
+    jsdomConsole.removeAllListeners("jsdomError");
+    jsdomConsole.on("jsdomError", (e: Error & { detail?: unknown }) => globalThis.console.error(e.stack, e.detail));
+  }
+}
 import { vi } from "vitest";
 
 /**
