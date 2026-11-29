@@ -3,6 +3,10 @@ import { BadRequestException, INestApplication, ValidationPipe } from '@nestjs/c
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 
+// FU-UNIT-MOCK-ISOLATION: clear cached WebhooksController/stripe modules so
+// the file-local stripe mock binds cleanly under vitest.unit.config.ts (isolate: false).
+vi.hoisted(() => vi.resetModules());
+
 vi.mock('stripe', () => ({
   default: class Stripe {
     webhooks = {
@@ -146,12 +150,9 @@ describe('WebhooksController', () => {
   let controller: WebhooksController;
   let currentUserId: string | undefined = 'user_1';
 
-  const originalStripeWebhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  const originalStripeSecretKey = process.env.STRIPE_SECRET_KEY;
-
   beforeAll(async () => {
-    process.env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
-    process.env.STRIPE_SECRET_KEY = 'sk_test_123';
+    vi.stubEnv('STRIPE_WEBHOOK_SECRET', 'whsec_test');
+    vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_123');
     prismaMock = new WebhooksPrismaMock();
 
     const moduleRef = await Test.createTestingModule({
@@ -183,9 +184,12 @@ describe('WebhooksController', () => {
   });
 
   afterAll(async () => {
-    await app.close();
-    process.env.STRIPE_WEBHOOK_SECRET = originalStripeWebhookSecret;
-    process.env.STRIPE_SECRET_KEY = originalStripeSecretKey;
+    try {
+      await app?.close();
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
   });
 
   beforeEach(() => {

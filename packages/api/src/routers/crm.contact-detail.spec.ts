@@ -11,13 +11,13 @@
  * mount-path fix away from live, and this spec gates the procedure for the
  * day tRPC is re-enabled with fixes.
  *
- * crm.contactDetail checks business access only (assertBusinessAccess), then
- * reads the contact and its events, notes and tasks, so a STAFF member
- * limited to their own book would read another
- * member's PRIVATE contact in full. The REST detail route refuses that read
- * (V1-08: assertContactVisible in
- * apps/server/src/modules/crm/crm-permissions.helper.ts answers 404
- * 'Contact not found', the same as an unknown id, before any child read).
+ * Previously, crm.contactDetail checked business access only (assertBusinessAccess),
+ * then read the contact and its events, notes and tasks, so a STAFF member
+ * limited to their own book could read another member's PRIVATE contact in full.
+ * P283 extracted the shared CRM access/visibility rule into @keyflow/db
+ * (imported by both REST crm-permissions.helper.ts and tRPC routers/crm.ts) so
+ * crm.contactDetail now enforces the exact same NOT_FOUND 'Contact not found'
+ * visibility refusal as REST before any child read.
  *
  * ctx.db is an in-memory fake that EVALUATES the `where` it is handed (equality,
  * null, `in`, OR/AND, `members.some`, `shares.some`) and throws on anything
@@ -268,42 +268,30 @@ beforeEach(() => {
 
 describe('crm.contactDetail record visibility (V1-26, PRS-M13, M06)', () => {
   /**
-   * RED, BLOCKED (V1-26 deviation): the three record-visibility refusals were
-   * recorded failing at bb6b86d4 (commit "V1-26-CT-TRPC-VISIBILITY tests
-   * first": each call resolved with the contact plus its events, notes and
-   * tasks) and still fail. The fix must reuse the rule V1-08 landed for REST
-   * (resolveCrmAccess + visibilityClause + assertContactVisible in
-   * apps/server/src/modules/crm/crm-permissions.helper.ts), and packages/api
-   * cannot reach it: apps/server depends on @keyflow/api (not the reverse), the
-   * helper takes the Nest PrismaService and throws Nest exceptions, and a
-   * relative import fails `tsc -p packages/api` with TS6059 (outside rootDir).
-   * Reuse needs a shared helper outside this packet's write set (the pure rule
-   * moved to a workspace package both sides import, or a visibility check the
-   * server injects into AppContext), which needs an owner ruling, and the
-   * packet forbids copying the rule here.
-   *
-   * They are `it.fails`, not `it.todo`, so CI runs them: they pass while the
-   * hole is live, and the day the rule lands they start failing, which forces
-   * the follow-up to turn each one back into `it`. Each expects the message an
-   * unknown id gets as well as the code, so a hidden contact and an absent one
-   * cannot be told apart once they flip.
+   * P283 (FG-SEC-CONTACTDETAIL-ITFAILS): the three record-visibility refusals
+   * originally stood as RED `it.fails` cases (V1-26, bb6b86d4) while the pure
+   * rule lived only in apps/server. P283 moved the single source of truth into
+   * @keyflow/db (`packages/db/src/crm-access.ts`), wired both REST and tRPC to
+   * it, and flipped all three `it.fails` cases back to active `it` assertions.
+   * Each expects the exact same NOT_FOUND code and message an unknown id gets,
+   * so a hidden contact and an absent one cannot be told apart.
    */
-  describe('refused by record visibility (RED, blocked on a shared visibility helper)', () => {
-    it.fails("[RED] a STAFF member limited to their own book (crm_view 'owned') gets NOT_FOUND for another member's PRIVATE contact, and events, notes and tasks are never read", async () => {
+  describe('refused by record visibility (P283 FG-SEC-CONTACTDETAIL-ITFAILS)', () => {
+    it("a STAFF member limited to their own book (crm_view 'owned') gets NOT_FOUND for another member's PRIVATE contact, and events, notes and tasks are never read", async () => {
       await expect(
         callerFor(STAFF_OWNED).contactDetail({ businessId: BIZ, contactId: C_PRIVATE_OTHER }),
       ).rejects.toMatchObject({ code: 'NOT_FOUND', message: 'Contact not found' });
       expectNoChildRead();
     });
 
-    it.fails("[RED] a STAFF member limited to their own book gets NOT_FOUND for another member's TEAM contact", async () => {
+    it("a STAFF member limited to their own book gets NOT_FOUND for another member's TEAM contact", async () => {
       await expect(
         callerFor(STAFF_OWNED).contactDetail({ businessId: BIZ, contactId: C_TEAM_OTHER }),
       ).rejects.toMatchObject({ code: 'NOT_FOUND', message: 'Contact not found' });
       expectNoChildRead();
     });
 
-    it.fails("[RED] a STAFF member who views all (default crm 'read') still gets NOT_FOUND for another member's PRIVATE contact", async () => {
+    it("a STAFF member who views all (default crm 'read') still gets NOT_FOUND for another member's PRIVATE contact", async () => {
       await expect(
         callerFor(STAFF_READ).contactDetail({ businessId: BIZ, contactId: C_PRIVATE_OTHER }),
       ).rejects.toMatchObject({ code: 'NOT_FOUND', message: 'Contact not found' });
