@@ -766,19 +766,40 @@ describe('P291 (FG-UNIT-GUARD-NOT-IN-CI): --unit-shards-prefix and --extra-repor
   });
 
   it('P291-S02: fails closed when a unit spec runs in a non-unit shard or extra report', () => {
-    const { dir, shardsDir } = makeTempRepo(SPLIT_FILES);
-    try {
-      fs.writeFileSync(path.join(shardsDir, 'unit-shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[0]])));
-      fs.writeFileSync(path.join(shardsDir, 'unit-shard-2.json'), JSON.stringify(makeReport(dir, [])));
-      fs.writeFileSync(path.join(shardsDir, 'shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[1], SPLIT_FILES[2]])));
-      fs.writeFileSync(path.join(shardsDir, 'shard-2.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[3]])));
-      fs.writeFileSync(path.join(shardsDir, 'e2e-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[4], SPLIT_FILES[5]])));
-      fs.writeFileSync(path.join(shardsDir, 'smoke-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[6]])));
-      const res = runSplit(dir, shardsDir, 2);
-      assert.notEqual(res.status, 0, 'unit spec in non-unit shard must fail closed');
-      assert.match(res.stderr, /ran outside unit network guard/);
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true });
+    // Unit spec inside shard-1.json
+    {
+      const { dir, shardsDir } = makeTempRepo(SPLIT_FILES);
+      try {
+        fs.writeFileSync(path.join(shardsDir, 'unit-shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[0]])));
+        fs.writeFileSync(path.join(shardsDir, 'unit-shard-2.json'), JSON.stringify(makeReport(dir, [])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[1], SPLIT_FILES[2]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-2.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[3]])));
+        fs.writeFileSync(path.join(shardsDir, 'e2e-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[4], SPLIT_FILES[5]])));
+        fs.writeFileSync(path.join(shardsDir, 'smoke-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[6]])));
+        const res = runSplit(dir, shardsDir, 2);
+        assert.notEqual(res.status, 0, 'unit spec in non-unit shard must fail closed');
+        assert.match(res.stderr, /ran outside unit network guard/);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    }
+
+    // Unit spec inside e2e-shard.json (extra report)
+    {
+      const { dir, shardsDir } = makeTempRepo(SPLIT_FILES);
+      try {
+        fs.writeFileSync(path.join(shardsDir, 'unit-shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[0]])));
+        fs.writeFileSync(path.join(shardsDir, 'unit-shard-2.json'), JSON.stringify(makeReport(dir, [])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[2]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-2.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[3]])));
+        fs.writeFileSync(path.join(shardsDir, 'e2e-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[1], SPLIT_FILES[4], SPLIT_FILES[5]])));
+        fs.writeFileSync(path.join(shardsDir, 'smoke-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[6]])));
+        const res = runSplit(dir, shardsDir, 2);
+        assert.notEqual(res.status, 0, 'unit spec in extra report must fail closed');
+        assert.match(res.stderr, /ran outside unit network guard/);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
     }
   });
 
@@ -799,7 +820,7 @@ describe('P291 (FG-UNIT-GUARD-NOT-IN-CI): --unit-shards-prefix and --extra-repor
     }
   });
 
-  it('P291-S04: fails closed on missing extra report, duplicate across lanes, colliding report name, or path traversal', () => {
+  it('P291-S04: fails closed on missing unit/extra report, cross-lane duplicate, stray .JSON, colliding/case-insensitive names, empty CSV slots, or path traversal', () => {
     // Missing smoke-shard.json
     {
       const { dir, shardsDir } = makeTempRepo(SPLIT_FILES);
@@ -817,8 +838,45 @@ describe('P291 (FG-UNIT-GUARD-NOT-IN-CI): --unit-shards-prefix and --extra-repor
       }
     }
 
-    // Bad prefix or colliding prefix
-    for (const badPrefix of ['../evil', 'shard', 'a/b']) {
+    // Missing unit-shard-2.json
+    {
+      const { dir, shardsDir } = makeTempRepo(SPLIT_FILES);
+      try {
+        fs.writeFileSync(path.join(shardsDir, 'unit-shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[0], SPLIT_FILES[1]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[2]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-2.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[3]])));
+        fs.writeFileSync(path.join(shardsDir, 'e2e-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[4], SPLIT_FILES[5]])));
+        fs.writeFileSync(path.join(shardsDir, 'smoke-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[6]])));
+        const res = runSplit(dir, shardsDir, 2);
+        assert.notEqual(res.status, 0, 'missing unit-shard-2.json must fail closed');
+        assert.match(res.stderr, /unit-shard-2\.json/);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    }
+
+    // Duplicate across lanes (shard-1.json and e2e-shard.json) + stray uppercase .JSON
+    {
+      const { dir, shardsDir } = makeTempRepo(SPLIT_FILES);
+      try {
+        fs.writeFileSync(path.join(shardsDir, 'unit-shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[0]])));
+        fs.writeFileSync(path.join(shardsDir, 'unit-shard-2.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[1]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-1.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[2], SPLIT_FILES[4]])));
+        fs.writeFileSync(path.join(shardsDir, 'shard-2.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[3]])));
+        fs.writeFileSync(path.join(shardsDir, 'e2e-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[4], SPLIT_FILES[5]])));
+        fs.writeFileSync(path.join(shardsDir, 'smoke-shard.json'), JSON.stringify(makeReport(dir, [SPLIT_FILES[6]])));
+        fs.writeFileSync(path.join(shardsDir, 'stray.JSON'), JSON.stringify(makeReport(dir, [])));
+        const res = runSplit(dir, shardsDir, 2);
+        assert.notEqual(res.status, 0, 'cross-lane duplicate and stray .JSON must fail closed');
+        assert.match(res.stderr, /Duplicate test file across shards/);
+        assert.match(res.stderr, /stray\.JSON/);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    }
+
+    // Bad prefix or case-insensitive colliding prefix
+    for (const badPrefix of ['../evil', 'shard', 'SHARD', 'a/b']) {
       const { dir, shardsDir } = makeTempRepo(SPLIT_FILES);
       try {
         const res = runSplit(dir, shardsDir, 2, badPrefix);
@@ -829,12 +887,23 @@ describe('P291 (FG-UNIT-GUARD-NOT-IN-CI): --unit-shards-prefix and --extra-repor
       }
     }
 
-    // Bad or colliding extra report names
-    for (const badExtra of ['../escape.json', 'not-json.txt', 'shard-1.json', 'e2e-shard.json,e2e-shard.json']) {
+    // Bad, empty-slot, whitespace, or colliding extra report names (including case-insensitive)
+    for (const badExtra of [
+      '../escape.json',
+      'not-json.txt',
+      'shard-1.json',
+      'SHARD-1.json',
+      'unit-shard-1.json',
+      'e2e-shard.json,e2e-shard.json',
+      'e2e-shard.json,E2E-SHARD.json',
+      'e2e-shard.json,,smoke-shard.json',
+      'e2e-shard.json,',
+      ' e2e-shard.json ',
+    ]) {
       const { dir, shardsDir } = makeTempRepo(SPLIT_FILES);
       try {
         const res = runSplit(dir, shardsDir, 2, 'unit-shard', badExtra);
-        assert.notEqual(res.status, 0, `bad extra report ${badExtra} must fail closed`);
+        assert.notEqual(res.status, 0, `bad extra report ${JSON.stringify(badExtra)} must fail closed`);
         assert.match(res.stderr, /Invalid --extra-reports|Duplicate or colliding report filename/);
       } finally {
         fs.rmSync(dir, { recursive: true, force: true });

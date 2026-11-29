@@ -8,7 +8,9 @@
  *     --shards-dir .proof/server-shards \
  *     --total-shards 4 \
  *     [--root .] \
- *     [--subdir apps/server]
+ *     [--subdir apps/server] \
+ *     [--unit-shards-prefix unit-shard] \
+ *     [--extra-reports e2e-shard.json,smoke-shard.json]
  *
  * Exits 0 ONLY when:
  *   1. All shard-1.json .. shard-N.json exist, parse as JSON, and have
@@ -105,9 +107,10 @@ const NON_UNIT_TEST_RE = /\.(integration|e2e|smoke)\.test\.[cm]?[jt]sx?$/;
  */
 export function isUnitTestFile(relPath, subdir = 'apps/server') {
   const normalizedSubdir = toPosix(subdir).replace(/^\/+|\/+$/g, '');
+  const normalizedRel = toPosix(String(relPath ?? ''));
   const prefix = `${normalizedSubdir}/`;
-  if (!relPath.startsWith(prefix)) return false;
-  const inside = relPath.slice(prefix.length);
+  if (!normalizedRel.startsWith(prefix)) return false;
+  const inside = normalizedRel.slice(prefix.length);
   if (NON_UNIT_TEST_RE.test(inside)) return false;
   if (/^src\/.*\.spec\.[cm]?[jt]sx?$/.test(inside)) return true;
   if (/^test\/.*\.test\.[cm]?[jt]sx?$/.test(inside)) return true;
@@ -145,9 +148,11 @@ function parseArgs(argv) {
     } else if (flag === '--unit-shards-prefix' && next) {
       out.unitShardsPrefix = next;
       i += 1;
-    } else if (flag === '--extra-reports' && next) {
-      const items = next.split(',').map((s) => s.trim()).filter(Boolean);
-      if (items.length === 0) throw new Error('--extra-reports requires at least one .json filename');
+    } else if (flag === '--extra-reports' && next !== undefined) {
+      const items = next.split(',');
+      if (items.length === 0 || items.some((item) => item === '')) {
+        throw new Error(`Invalid --extra-reports list (empty entry): ${JSON.stringify(next)}`);
+      }
       out.extraReports.push(...items);
       i += 1;
     } else {
@@ -158,7 +163,10 @@ function parseArgs(argv) {
   if (!Number.isInteger(out.totalShards) || out.totalShards < 1) {
     throw new Error(`--total-shards must be a positive integer, got: ${out.totalShards}`);
   }
-  if (out.unitShardsPrefix !== null && (!SAFE_PREFIX_RE.test(out.unitShardsPrefix) || out.unitShardsPrefix === 'shard')) {
+  if (
+    out.unitShardsPrefix !== null &&
+    (!SAFE_PREFIX_RE.test(out.unitShardsPrefix) || out.unitShardsPrefix.toLowerCase() === 'shard')
+  ) {
     throw new Error(`Invalid --unit-shards-prefix: ${JSON.stringify(out.unitShardsPrefix)}`);
   }
   for (const name of out.extraReports) {
@@ -266,7 +274,11 @@ export function verifyShards({
     throw new Error(`--total-shards must be a positive integer, got: ${totalShards}`);
   }
   if (unitShardsPrefix !== null && unitShardsPrefix !== undefined) {
-    if (typeof unitShardsPrefix !== 'string' || !SAFE_PREFIX_RE.test(unitShardsPrefix) || unitShardsPrefix === 'shard') {
+    if (
+      typeof unitShardsPrefix !== 'string' ||
+      !SAFE_PREFIX_RE.test(unitShardsPrefix) ||
+      unitShardsPrefix.toLowerCase() === 'shard'
+    ) {
       throw new Error(`Invalid --unit-shards-prefix: ${JSON.stringify(unitShardsPrefix)}`);
     }
   }
@@ -301,11 +313,14 @@ export function verifyShards({
   if (problems.length === 0) {
     const shardSpecs = [];
     const expectedShardNames = new Set();
+    const expectedShardNamesLower = new Set();
     const addSpec = (fileName, label, kind) => {
-      if (expectedShardNames.has(fileName)) {
+      const lower = fileName.toLowerCase();
+      if (expectedShardNamesLower.has(lower)) {
         throw new Error(`Duplicate or colliding report filename: ${fileName}`);
       }
       expectedShardNames.add(fileName);
+      expectedShardNamesLower.add(lower);
       shardSpecs.push({ fileName, label, kind });
     };
 
@@ -321,7 +336,7 @@ export function verifyShards({
       addSpec(extraName, extraName.replace(/\.json$/i, ''), unitShardsPrefix ? 'non-unit' : 'all');
     }
 
-    const dirEntries = fs.readdirSync(resolvedShardsDir).filter((f) => f.endsWith('.json')).sort();
+    const dirEntries = fs.readdirSync(resolvedShardsDir).filter((f) => /\.json$/i.test(f)).sort();
     for (const entry of dirEntries) {
       if (!expectedShardNames.has(entry)) {
         problems.push(`Unexpected extra shard report found: ${entry}`);

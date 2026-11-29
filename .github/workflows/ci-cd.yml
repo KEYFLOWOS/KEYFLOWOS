@@ -742,18 +742,20 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6144
         run: cd apps/server && pnpm run build
 
-      - name: Run server tests (shard ${{ matrix.shard }}/4)
+      - name: Run server unit and integration tests (shard ${{ matrix.shard }}/4)
         run: |
           mkdir -p apps/server/.proof/server-shards
           cd apps/server
-          pnpm exec vitest run --config vitest.unit.config.ts --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/unit-shard-${{ matrix.shard }}.json
-          pnpm exec vitest run --config vitest.integration.config.ts --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/shard-${{ matrix.shard }}.json
-          if [ "${{ matrix.shard }}" = "1" ]; then
-            pnpm exec vitest run --config vitest.e2e.config.ts --reporter=default --reporter=json --outputFile=.proof/server-shards/e2e-shard.json
-          fi
-          if [ "${{ matrix.shard }}" = "2" ]; then
-            pnpm exec vitest run --config vitest.smoke.config.ts --reporter=default --reporter=json --outputFile=.proof/server-shards/smoke-shard.json
-          fi
+          pnpm run test:unit --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/unit-shard-${{ matrix.shard }}.json
+          pnpm run test:integration --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/shard-${{ matrix.shard }}.json
+
+      - name: Run server e2e tests (shard 1)
+        if: matrix.shard == 1
+        run: cd apps/server && pnpm run test:e2e --reporter=default --reporter=json --outputFile=.proof/server-shards/e2e-shard.json
+
+      - name: Run server smoke tests (shard 2)
+        if: matrix.shard == 2
+        run: cd apps/server && pnpm run test:smoke --reporter=default --reporter=json --outputFile=.proof/server-shards/smoke-shard.json
 
       - name: Upload server shard report
         uses: actions/upload-artifact@v7
