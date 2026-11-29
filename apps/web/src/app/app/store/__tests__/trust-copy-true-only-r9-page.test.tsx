@@ -27,7 +27,7 @@ vi.mock("../hooks/use-store-data", () => ({
     loading: false, loadError: null, businessId: "biz_r9", storeEnabled: true,
     storefrontConfig: CONFIG, businessData: { name: "Pepper Co" }, businessHours: {},
     commerceProducts: [{ id: "p1" }], services: [], activeDeliveryMethodsCount: 0, readiness: null, storeGraph: null,
-    liveProductIds: new Set(), emitEvent: vi.fn(), loadData: vi.fn(), getPublicBookingUrl: () => "", toggleStoreEnabled: vi.fn(),
+    liveProductIds: new Set(), emitEvent: vi.fn(), loadData: vi.fn(), getPublicBookingUrl: () => "", handleStoreStatusChange: vi.fn(), statusSaving: false, statusLocked: false, statusUncertain: false,
   }),
 }));
 vi.mock("../components/store-header-actions", () => ({ StoreHeaderActions: () => null }));
