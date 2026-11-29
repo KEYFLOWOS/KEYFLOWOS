@@ -152,7 +152,7 @@ describe('the 24-hour customer service window', () => {
               status: 'RECEIVED',
               templateName: null,
               scheduledAt: null,
-              sentAt: null,
+              sentAt: null as Date | null,
               errorMessage: null,
               createdAt: new Date(Date.now() - lastInboundAgo),
             },

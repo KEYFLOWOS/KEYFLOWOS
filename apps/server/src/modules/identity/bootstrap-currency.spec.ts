@@ -95,7 +95,7 @@ describe('P372 FG-BOOTSTRAP-CURRENCY (server, D-242): BootstrapDto, controller f
       },
     } as unknown as PrismaService;
 
-    const service = new IdentityService(prisma, { inferFromOnboarding: async () => ({}) } as unknown as BlueprintService);
+    const service = new IdentityService(prisma, { inferFromOnboarding: async () => ({}) } as unknown as BlueprintService, undefined as never);
 
     await expect(
       service.bootstrapUser({
