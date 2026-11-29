@@ -20,9 +20,9 @@ import { test, expect, API_URL, settle } from "./journeys/journey-helpers";
  * request and the PUT it names (a localhost address: the harness fails any request that leaves localhost).
  * Everything after the upload (the expense save, the reload, the re-read) is the real API and database.
  *
- * Not asserted: that the image loads. No server route serves /objects/... (CONTRADICTION on issue #80,
- * comment 7199263047), so the stored path answers nothing yet for anyone. The read from another session is the
- * pending case below, named for server row P222 (an authenticated, business-scoped receipt read route).
+ * Not asserted: that the image loads in a second session. Server P222 (FU-RECEIPT-READ-ROUTE, PR #287) is live on
+ * main, while the web expense detail UI still displays RECEIPT_STORED_NOTE until the web receipt-viewer packet wires
+ * the UI to that route.
  *
  * Live only (E2E_LIVE=1, a production build, a real API and database: the journey harness's fixtures, README in
  * e2e/journeys); without E2E_LIVE every case is skipped. Run it in the "chromium" project.
@@ -146,13 +146,5 @@ for (const vp of VIEWPORTS) {
         expect(((await reread.json()) as { receiptUrl?: string }).receiptUrl, "the API re-read holds the path").toBe(`${API_URL}${storage.objectPath}`);
       });
     });
-
-    test(
-      "another session sees the receipt image (pending server row P222: an authenticated, business-scoped receipt read route)",
-      { tag: "@pending-P222" },
-      async () => {
-        test.fixme(true, "P222: no server route serves /objects/...; issue #80 CONTRADICTION 7199263047. Unblock when P222 lands.");
-      },
-    );
   });
 }

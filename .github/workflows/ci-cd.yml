@@ -67,7 +67,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/e2e-specs-honesty.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -579,32 +579,16 @@ jobs:
           NEXT_PUBLIC_API_BASE_URL: ${{ secrets.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001' }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'http://localhost:5000' }}
 
-  # R0-25-PLAYWRIGHT-R0. The Playwright specs under apps/web/e2e had never run
-  # in CI. This job runs the non-live ones with the API mocked at the network
-  # edge (page.route on http://api.test.local): E2E_NO_SERVER is unset, so
-  # playwright.config.ts starts the web server itself, here the standalone
-  # server (next.config.ts builds `output: "standalone"`, which `next start`
-  # does not serve; R0-15d) on a build made with
-  # NEXT_PUBLIC_API_BASE_URL=http://api.test.local (a dev server compiles each
-  # route on first visit, past the mocked specs' 15 s navigation timeout). The live specs (release0-live, live-journey) need a
-  # real stack and run in e2e-live.yml, by hand.
+  # R0-25-PLAYWRIGHT-R0 / P298 (FG-E2E-SPECS). Runs mocked Playwright specs
+  # with the API intercepted at the network edge (page.route on
+  # http://api.test.local) against the production standalone web build
+  # (`output: "standalone"`, E2E_WEB_COMMAND=standalone). Live specs
+  # (release0-live, live-journey, e2e/journeys/*) need a real API + DB and run
+  # in e2e-live.yml.
   #
-  # THE SPEC LIST IS EXPLICIT: the files green at this head. The other 15 files
-  # are stale and were reported by R0-25, not fixed (outside its scope). With
-  # this job's setup, all 20 files at the R0-25 base gave 43 failed, 29 passed,
-  # 3 skipped:
-  #   - every /app/* spec seeds kf_token=test-token-e2e (e2e/helpers/
-  #     workspace.ts), which is not a JWT, so src/middleware.ts sends the page
-  #     to /auth/login before it renders (calendar-event-drawer,
-  #     connect-business-profile, connect-contacts, connect-forms,
-  #     inventory-xlsx-import; the post-login steps of auth-callback,
-  #     auth-login, auth-signup);
-  #   - business-genesis-legal, business-genesis-market and key-connect-smoke
-  #     throw "ADMIN_JWT_SECRET not set" before the page opens;
-  #   - event-drawer-allday, event-drawer-timed, upload-presigned-put,
-  #     upload-real-surfaces and two auth-signup / auth-login banner cases do
-  #     not find the elements they wait for.
-  # A spec joins this list when it is green here; nothing is skipped silently.
+  # The spec list below is currently restricted to 3 mocked specs; adding the
+  # remaining mocked sweeps and an exhaustive Playwright spec census is tracked
+  # by P287 (FG-E2E-NEVER-RUN).
   e2e-mocked:
     name: E2E (Playwright, mocked API)
     # Pinned: ubuntu-latest moved to 26.04, where Playwright 1.59.1 cannot install its browser

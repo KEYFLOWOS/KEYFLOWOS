@@ -21,9 +21,11 @@
  */
 export function amountAfter(text: string, label: RegExp): number | null {
   const flags = label.flags.includes("i") ? "i" : "";
-  const rateAfterLabel = String.raw`(?:\s*\(\s*-?[0-9][0-9.,]*\s*%\s*\)|\s*\([^)0-9]{1,40}\)|\s*-?[0-9][0-9.,]*\s*%)?`;
+  const durationValue = String.raw`(?:last\s+)?[0-9]+(?:[dhwmy]\b|\s*(?:hrs?|mins?|days?|wks?|mos?|yrs?)\b)`;
+  const durationTrail = String.raw`(?:[dhwmy]\b|\s*(?:hrs?|mins?|days?|wks?|mos?|yrs?)\b)`;
+  const qualifierAfterLabel = String.raw`(?:\s*\(\s*(?:[^()0-9]{1,40}|-?[0-9][0-9.,]*\s*%|${durationValue})\s*\)|\s*-?[0-9][0-9.,]*\s*%|\s*${durationValue})*`;
   const re = new RegExp(
-    `(?:${label.source})${rateAfterLabel}[^0-9-]{0,40}?(-)?\\s*(?:[A-Za-z]{3}\\s*|[$€£]\\s*)?(-)?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\\s*%)`,
+    `(?:${label.source})${qualifierAfterLabel}[^0-9-]{0,40}?(-)?\\s*(?:[A-Za-z]{3}\\s*|[$€£]\\s*)?(-)?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\\s*%|${durationTrail})`,
     flags,
   );
   const m = text.match(re);
