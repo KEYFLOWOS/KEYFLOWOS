@@ -9806,8 +9806,8 @@ ${triage.standingContext}`;
     }
     const { memberToolRunAuthority, noMemberToolRefusal } = await import('./plan-step-authority');
     const refusal = memberId
-      ? (await memberToolRunAuthority(this.prisma, businessId, memberId, toolName)).refusal
-      : noMemberToolRefusal(toolName);
+      ? (await memberToolRunAuthority(this.prisma, businessId, memberId, toolName, { flowDispatch: true })).refusal
+      : noMemberToolRefusal(toolName, { flowDispatch: true });
     if (refusal) {
       await this.executionLog.logToolExecution(businessId, toolName, args, `Refused: ${refusal}`, false, 0, {
         riskTier: this.governance.getToolTier(toolName),
