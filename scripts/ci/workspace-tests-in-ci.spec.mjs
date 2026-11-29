@@ -97,7 +97,7 @@ const VALID_ENV_KEY_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
 function isForbiddenEnvKey(key) {
   if (typeof key !== 'string' || !VALID_ENV_KEY_RE.test(key)) return true;
-  if (FORBIDDEN_ENV_KEYS.has(key)) return true;
+  if (FORBIDDEN_ENV_KEYS.has(key.toUpperCase())) return true;
   if (/^(?:npm|pnpm)_config_/i.test(key)) return true;
   if (/^BASH_FUNC_/i.test(key)) return true;
   if (/^LD_/i.test(key)) return true;
@@ -1022,12 +1022,53 @@ function matchesWorkspaceTarget(filterValue, ws, baseDir) {
   return resolved === ws.dir;
 }
 
+function assertStrictLowercaseObjectKeys(obj, context) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
+  for (const key of Object.keys(obj)) {
+    if (key !== key.toLowerCase()) {
+      throw new Error(`workflow schema key ${JSON.stringify(key)} in ${context} must be lowercase`);
+    }
+  }
+}
+
+/**
+ * GitHub Actions resolves workflow/job/step/defaults/strategy/matrix/with schema
+ * keys case-insensitively (OrdinalIgnoreCase). Reject any non-lowercase schema
+ * key fail-closed so `IF:`, `ENV:`, `Continue-On-Error:`, `WITH:`, etc. cannot
+ * bypass exact-lowercase checks.
+ */
+function assertStrictLowercaseWorkflowKeys(doc) {
+  assertStrictLowercaseObjectKeys(doc, 'workflow root');
+  assertStrictLowercaseObjectKeys(doc?.defaults, 'workflow defaults');
+  assertStrictLowercaseObjectKeys(doc?.defaults?.run, 'workflow defaults.run');
+  if (doc?.jobs && typeof doc.jobs === 'object' && !Array.isArray(doc.jobs)) {
+    assertStrictLowercaseObjectKeys(doc.jobs, 'jobs');
+    for (const [jobId, job] of Object.entries(doc.jobs)) {
+      if (!job || typeof job !== 'object' || Array.isArray(job)) continue;
+      assertStrictLowercaseObjectKeys(job, `jobs.${jobId}`);
+      assertStrictLowercaseObjectKeys(job.defaults, `jobs.${jobId}.defaults`);
+      assertStrictLowercaseObjectKeys(job.defaults?.run, `jobs.${jobId}.defaults.run`);
+      assertStrictLowercaseObjectKeys(job.strategy, `jobs.${jobId}.strategy`);
+      assertStrictLowercaseObjectKeys(job.strategy?.matrix, `jobs.${jobId}.strategy.matrix`);
+      if (Array.isArray(job.steps)) {
+        for (let idx = 0; idx < job.steps.length; idx += 1) {
+          const step = job.steps[idx];
+          if (!step || typeof step !== 'object' || Array.isArray(step)) continue;
+          assertStrictLowercaseObjectKeys(step, `jobs.${jobId}.steps[${idx}]`);
+          assertStrictLowercaseObjectKeys(step.with, `jobs.${jobId}.steps[${idx}].with`);
+        }
+      }
+    }
+  }
+}
+
 /**
  * Audit a workflow YAML string against discovered workspaces.
  * Returns an array of problem strings (empty === compliant).
  */
 export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
   const doc = parseYaml(yamlText, { strict: true });
+  assertStrictLowercaseWorkflowKeys(doc);
   const jobs = doc?.jobs;
   assert.ok(jobs && typeof jobs === 'object', 'workflow must define jobs:');
 
@@ -1210,6 +1251,7 @@ function isAllowedSelfPinPreStep(step, jobShell, jobWorkDir) {
  */
 export function assertSelfPinned(yamlText) {
   const doc = parseYaml(yamlText, { strict: true });
+  assertStrictLowercaseWorkflowKeys(doc);
   const jobs = doc?.jobs;
   assert.ok(jobs && typeof jobs === 'object', 'workflow must define jobs:');
   assert.equal(isSafeEnvObject(doc), true, 'workflow env must be a safe mapping without forbidden keys');
@@ -2416,6 +2458,138 @@ ${body}
       '- bogus',
     ].join('\n');
     assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, trailingRoot), /unexpected trailing content/);
+  });
+
+  it('P285-13: negative controls — BOM, raw Unicode line breaks (NEL/LS/PS), and case-insensitive GHA schema keys fail closed', () => {
+    const dbWs = [
+      { dir: 'packages/db', name: '@keyflow/db', scripts: { 'test:unit': 'vitest run' }, testFiles: ['packages/db/src/a.spec.ts'] },
+    ];
+
+    // 1. Leading UTF-8 BOM hiding top-level env:
+    const bomYaml = [
+      '\uFEFFenv:',
+      '  NODE_OPTIONS: --import=data:text/javascript,process.exit(0)',
+      'jobs:',
+      '  lint-and-typecheck:',
+      '    steps:',
+      '      - uses: actions/checkout@v7',
+      `      - run: node --test ${SELF_SPEC_REL}`,
+      '      - run: pnpm install --frozen-lockfile',
+      '  test-web-api:',
+      '    steps:',
+      '      - run: pnpm --filter @keyflow/db test:unit',
+      '  ci-verdict:',
+      '    needs: [lint-and-typecheck, test-web-api]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, bomYaml), /BOM/);
+    assert.throws(() => assertSelfPinned(bomYaml), /BOM/);
+
+    // 2. Raw Unicode line breaks (NEL/LS/PS) smuggling if: false or exit 0
+    for (const uBreak of ['\u0085', '\u2028', '\u2029']) {
+      const breakSelfPin = [
+        'jobs:',
+        '  lint-and-typecheck:',
+        `    name: x${uBreak}    if: false`,
+        '    steps:',
+        '      - uses: actions/checkout@v7',
+        `      - run: node --test ${SELF_SPEC_REL}`,
+        '      - run: pnpm install --frozen-lockfile',
+        '  ci-verdict:',
+        '    needs: [lint-and-typecheck]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.throws(() => assertSelfPinned(breakSelfPin), /Unicode line-break/);
+
+      const breakRun = [
+        'jobs:',
+        '  test-web-api:',
+        '    steps:',
+        '      - name: Bypass',
+        '        run: |',
+        `          echo ok${uBreak}          exit 0`,
+        '          pnpm --filter @keyflow/db test:unit',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n');
+      assert.throws(() => auditWorkspacesAgainstWorkflow(dbWs, breakRun), /Unicode line-break/);
+    }
+
+    // 3. Case-insensitive GHA workflow schema keys (`IF:`, `Continue-On-Error:`, `ENV:`, `Shell:`, `WITH:`)
+    for (const badYaml of [
+      [
+        'jobs:',
+        '  test-web-api:',
+        '    IF: false',
+        '    steps:',
+        '      - run: pnpm --filter @keyflow/db test:unit',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n'),
+      [
+        'jobs:',
+        '  test-web-api:',
+        '    steps:',
+        '      - Continue-On-Error: true',
+        '        run: pnpm --filter @keyflow/db test:unit',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n'),
+      [
+        'ENV:',
+        '  NODE_OPTIONS: --import=data:text/javascript,process.exit(0)',
+        'jobs:',
+        '  test-web-api:',
+        '    steps:',
+        '      - run: pnpm --filter @keyflow/db test:unit',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n'),
+      [
+        'jobs:',
+        '  test-web-api:',
+        '    steps:',
+        '      - Shell: bash {0}',
+        '        run: pnpm --filter @keyflow/db test:unit',
+        '  ci-verdict:',
+        '    needs: [test-web-api]',
+        '    steps:',
+        '      - run: echo ok',
+      ].join('\n'),
+    ]) {
+      assert.throws(
+        () => auditWorkspacesAgainstWorkflow(dbWs, badYaml),
+        /must be lowercase/,
+        'uppercase GHA schema key must throw in auditWorkspacesAgainstWorkflow',
+      );
+    }
+
+    const upperSelfPin = [
+      'jobs:',
+      '  lint-and-typecheck:',
+      '    IF: false',
+      '    steps:',
+      '      - uses: actions/checkout@v7',
+      '        WITH:',
+      '          ref: evil',
+      `      - run: node --test ${SELF_SPEC_REL}`,
+      '      - run: pnpm install --frozen-lockfile',
+      '  ci-verdict:',
+      '    needs: [lint-and-typecheck]',
+      '    steps:',
+      '      - run: echo ok',
+    ].join('\n');
+    assert.throws(() => assertSelfPinned(upperSelfPin), /must be lowercase/);
   });
 });
 
