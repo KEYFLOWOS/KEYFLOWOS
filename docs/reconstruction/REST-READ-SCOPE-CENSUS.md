@@ -39,9 +39,9 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-check | 75 |
 | exempt-guard | 6 |
 | exempt-membership | 1 |
-| exempt-own | 12 |
+| exempt-own | 13 |
 | exempt-owner | 1 |
-| exempt-public | 4 |
+| exempt-public | 3 |
 | exempt-system | 10 |
 | open | 441 |
 | secret-read | 31 |
@@ -806,7 +806,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `IdentityController.checkSlugAvailability` | GET | `/identity/businesses/slug-check/:slug` | exempt-public | `OptionalAuthGuard` public business slug availability check; returns boolean availability only |
+| `IdentityController.checkSlugAvailability` | GET | `/identity/businesses/slug-check/:slug` | exempt-own | P315: `AuthGuard`-protected business slug availability check; returns boolean availability + `ownedByYou` only (no tenant business records) |
 | `IdentityController.getAuthAudit` | GET | `/identity/admin/auth-audit` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 | `IdentityController.getBusiness` | GET | `/identity/businesses/:businessId` | exempt-membership | core business profile shared by all business members; `sanitizeBusiness` strips credentials and `withholdBusinessFinanceSettings` withholds finance columns below `revenue:read` (D-205, D-221) |
 | `IdentityController.getBusinessContext` | GET | `/identity/businesses/:businessId/ai-context` | open | follow-up: `ai:read` (full AI business context aggregation currently membership-only) |

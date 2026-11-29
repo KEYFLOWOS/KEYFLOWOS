@@ -50,7 +50,20 @@ const HTTP_ROUTE_DECORATORS = new Set([
   'Options',
   'All',
   'Sse',
+  'RequestMapping',
+  'Search',
+  'Propfind',
+  'Proppatch',
+  'Mkcol',
+  'Copy',
+  'Move',
+  'Lock',
+  'Unlock',
 ]);
+
+function isAuthGuardModule(modSpec: string): boolean {
+  return /(?:^|\/)auth\.guard(?:\.ts)?$/.test(modSpec) || /(?:^|\/)auth(?:\/index(?:\.ts)?)?$/.test(modSpec);
+}
 
 function controllers(): string[] {
   const out: string[] = [];
@@ -82,16 +95,14 @@ function unwrapParens(expr: ts.Expression): ts.Expression {
   return cur;
 }
 
-function decoratorName(dec: ts.Decorator): string | null {
+function decoratorTarget(dec: ts.Decorator): { ns: string | null; name: string } | null {
   const expr = unwrapParens(dec.expression);
-  if (ts.isCallExpression(expr)) {
-    const callee = unwrapParens(expr.expression);
-    if (ts.isIdentifier(callee)) return callee.text;
-    if (ts.isPropertyAccessExpression(callee)) return callee.name.text;
-  } else if (ts.isIdentifier(expr)) {
-    return expr.text;
-  } else if (ts.isPropertyAccessExpression(expr)) {
-    return expr.name.text;
+  const target = ts.isCallExpression(expr) ? unwrapParens(expr.expression) : expr;
+  if (ts.isIdentifier(target)) return { ns: null, name: target.text };
+  if (ts.isPropertyAccessExpression(target)) {
+    const base = unwrapParens(target.expression);
+    if (ts.isIdentifier(base)) return { ns: base.text, name: target.name.text };
+    return { ns: '', name: target.name.text };
   }
   return null;
 }
@@ -120,9 +131,17 @@ function hasAuthGuard(
   decorators: readonly ts.Decorator[],
   authGuardAliases: Set<string>,
   authNamespaces: Set<string>,
+  useGuardsAliases: Set<string>,
+  nestCommonNamespaces: Set<string>,
 ): boolean {
   for (const dec of decorators) {
-    if (decoratorName(dec) !== 'UseGuards') continue;
+    const target = decoratorTarget(dec);
+    if (!target) continue;
+    const isNestUseGuards =
+      target.ns === null
+        ? useGuardsAliases.has(target.name)
+        : nestCommonNamespaces.has(target.ns) && target.name === 'UseGuards';
+    if (!isNestUseGuards) continue;
     const expr = unwrapParens(dec.expression);
     if (!ts.isCallExpression(expr)) continue;
     for (const arg of expr.arguments) {
@@ -143,29 +162,39 @@ function surfaceOf(src: string): Surface {
     ts.ScriptKind.TS,
   );
 
-  // Track exact AuthGuard identifier and any `import { AuthGuard as Alias }` or
-  // `import * as ns from '.../auth.guard'` bindings. Never match `OptionalAuthGuard`
-  // or any other guard whose name merely contains `AuthGuard` as a substring.
-  const authGuardAliases = new Set<string>(['AuthGuard']);
+  // Track AuthGuard ONLY from real auth-guard module imports (never pre-seeded,
+  // never shadowed by OptionalAuthGuard or local classes/foreign modules), and
+  // track UseGuards ONLY from `@nestjs/common` imports (never arbitrary objects).
+  const authGuardAliases = new Set<string>();
   const authNamespaces = new Set<string>();
+  const useGuardsAliases = new Set<string>();
+  const nestCommonNamespaces = new Set<string>();
   const routeAliases = new Set<string>(HTTP_ROUTE_DECORATORS);
   const controllerAliases = new Set<string>(['Controller']);
 
   for (const stmt of sf.statements) {
     if (!ts.isImportDeclaration(stmt) || !stmt.importClause) continue;
+    const modSpec = ts.isStringLiteral(stmt.moduleSpecifier) ? stmt.moduleSpecifier.text : '';
     const bindings = stmt.importClause.namedBindings;
     if (!bindings) continue;
     if (ts.isNamedImports(bindings)) {
       for (const el of bindings.elements) {
         const orig = el.propertyName ? el.propertyName.text : el.name.text;
-        if (orig === 'AuthGuard') authGuardAliases.add(el.name.text);
+        if (orig === 'AuthGuard' && isAuthGuardModule(modSpec)) {
+          authGuardAliases.add(el.name.text);
+        }
+        if (orig === 'UseGuards' && modSpec === '@nestjs/common') {
+          useGuardsAliases.add(el.name.text);
+        }
         if (HTTP_ROUTE_DECORATORS.has(orig)) routeAliases.add(el.name.text);
         if (orig === 'Controller') controllerAliases.add(el.name.text);
       }
     } else if (ts.isNamespaceImport(bindings)) {
-      const modSpec = ts.isStringLiteral(stmt.moduleSpecifier) ? stmt.moduleSpecifier.text : '';
-      if (/auth\.guard(\.ts)?$/.test(modSpec) || /\/auth(\/index)?$/.test(modSpec)) {
+      if (isAuthGuardModule(modSpec)) {
         authNamespaces.add(bindings.name.text);
+      }
+      if (modSpec === '@nestjs/common') {
+        nestCommonNamespaces.add(bindings.name.text);
       }
     }
   }
@@ -173,32 +202,56 @@ function surfaceOf(src: string): Surface {
   let handlers = 0;
   let open = 0;
 
-  for (const stmt of sf.statements) {
-    if (!ts.isClassDeclaration(stmt)) continue;
-    const classDecs = getDecorators(stmt);
-    const isController = classDecs.some((d) => {
-      const name = decoratorName(d);
-      return name !== null && controllerAliases.has(name);
-    });
-    if (!isController) continue;
-
-    const classGuarded = hasAuthGuard(classDecs, authGuardAliases, authNamespaces);
-
-    for (const member of stmt.members) {
-      if (!ts.isMethodDeclaration(member)) continue;
-      const memberDecs = getDecorators(member);
-      const routeDecs = memberDecs.filter((d) => {
-        const name = decoratorName(d);
-        return name !== null && routeAliases.has(name);
+  const visit = (node: ts.Node) => {
+    if (ts.isClassDeclaration(node)) {
+      const classDecs = getDecorators(node);
+      const isController = classDecs.some((d) => {
+        const target = decoratorTarget(d);
+        if (!target) return false;
+        return target.ns === null
+          ? controllerAliases.has(target.name)
+          : target.name === 'Controller';
       });
-      if (routeDecs.length === 0) continue;
+      if (isController) {
+        const classGuarded = hasAuthGuard(
+          classDecs,
+          authGuardAliases,
+          authNamespaces,
+          useGuardsAliases,
+          nestCommonNamespaces,
+        );
 
-      handlers += routeDecs.length;
-      if (!classGuarded && !hasAuthGuard(memberDecs, authGuardAliases, authNamespaces)) {
-        open += routeDecs.length;
+        for (const member of node.members) {
+          if (!ts.isMethodDeclaration(member)) continue;
+          const memberDecs = getDecorators(member);
+          const routeDecs = memberDecs.filter((d) => {
+            const target = decoratorTarget(d);
+            if (!target) return false;
+            return target.ns === null
+              ? routeAliases.has(target.name)
+              : HTTP_ROUTE_DECORATORS.has(target.name);
+          });
+          if (routeDecs.length === 0) continue;
+
+          handlers += routeDecs.length;
+          if (
+            !classGuarded &&
+            !hasAuthGuard(
+              memberDecs,
+              authGuardAliases,
+              authNamespaces,
+              useGuardsAliases,
+              nestCommonNamespaces,
+            )
+          ) {
+            open += routeDecs.length;
+          }
+        }
       }
     }
-  }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
 
   return { handlers, open };
 }
@@ -319,6 +372,8 @@ describe('the unauthenticated HTTP surface', () => {
     // Negative controls (P315): comments, strings, and OptionalAuthGuard never satisfy AuthGuard.
     expect(
       surfaceOf(`
+        import { Controller, Get, Post, Sse, UseGuards } from '@nestjs/common';
+        import { OptionalAuthGuard } from '../../core/auth/optional-auth.guard';
         @Controller('x')
         export class XController {
           // @UseGuards(AuthGuard)
@@ -333,6 +388,8 @@ describe('the unauthenticated HTTP surface', () => {
     // Guarded @Sse never cancels out an unguarded @Get on the same controller.
     expect(
       surfaceOf(`
+        import { Controller, Get, Sse, UseGuards } from '@nestjs/common';
+        import { AuthGuard } from '../../core/auth/auth.guard';
         @Controller('c')
         export class CController {
           @Get('health') health() {}
@@ -341,6 +398,46 @@ describe('the unauthenticated HTTP surface', () => {
         }
       `),
     ).toEqual({ handlers: 2, open: 1 });
+
+    // P315-REV-2 negative controls: shadowed/foreign AuthGuard, @RequestMapping/@Search,
+    // fake Obj.UseGuards, and nested namespace controllers must all fail closed (count as open).
+    expect(
+      surfaceOf(`
+        import { Controller, Get, UseGuards } from '@nestjs/common';
+        import { OptionalAuthGuard as AuthGuard } from '../../core/auth/optional-auth.guard';
+        @Controller('x') export class XController { @UseGuards(AuthGuard) @Get('leak') leak() {} }
+      `),
+    ).toEqual({ handlers: 1, open: 1 });
+    expect(
+      surfaceOf(`
+        import { Controller, Get, UseGuards } from '@nestjs/common';
+        import { AuthGuard } from './fake-noop-guard';
+        @Controller('x') export class XController { @UseGuards(AuthGuard) @Get('leak') leak() {} }
+      `),
+    ).toEqual({ handlers: 1, open: 1 });
+    expect(
+      surfaceOf(`
+        import { Controller, RequestMapping, Search } from '@nestjs/common';
+        @Controller('x') export class XController {
+          @RequestMapping({ path: 'a' }) a() {}
+          @Search('b') b() {}
+        }
+      `),
+    ).toEqual({ handlers: 2, open: 2 });
+    expect(
+      surfaceOf(`
+        import { Controller, Get } from '@nestjs/common';
+        import { AuthGuard } from '../../core/auth/auth.guard';
+        const FakeObj = { UseGuards: (..._g: unknown[]) => () => {} };
+        @Controller('x') export class XController { @FakeObj.UseGuards(AuthGuard) @Get('leak') leak() {} }
+      `),
+    ).toEqual({ handlers: 1, open: 1 });
+    expect(
+      surfaceOf(`
+        import { Controller, Get } from '@nestjs/common';
+        namespace Inner { @Controller('x') export class XController { @Get('leak') leak() {} } }
+      `),
+    ).toEqual({ handlers: 1, open: 1 });
   });
 
   it('the parser handles a per-handler guard — phone-voice has exactly one open route', () => {
