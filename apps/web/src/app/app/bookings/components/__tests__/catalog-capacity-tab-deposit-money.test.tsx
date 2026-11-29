@@ -121,7 +121,7 @@ describe("Bookings > Setup: the deposit shown is the deposit billed (SWP-SERVICE
     [8.2, 7.5, "0.62"],
     [0.82, 75, "0.62"],
     [2.05, 30, "0.62"],
-  ])("MONEY-01 %s at %s%% is shown as the server bills it (USD %s)", (price, percent, billed) => {
+  ])("MONEY-01 %s at %s% is shown as the server bills it (USD %s)", (price, percent, billed) => {
     // P400: the case's name says what it checks (vitest 4 read this title's "%%" as a placeholder: "USD undefined").
     expect(expect.getState().currentTestName).toContain(`MONEY-01 ${price} at ${percent}% is shown as the server bills it (USD ${billed})`);
     // The server's own function agrees with the literal cents pinned here.
