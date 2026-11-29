@@ -42,6 +42,7 @@ import {
   type TeamCapacityMember,
 } from "@/lib/client";
 import { toast } from "sonner";
+import { apiGet } from "@/lib/api";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
 type TabKey = "capacity" | "skills" | "authority";
@@ -68,11 +69,17 @@ function Skeleton() {
   );
 }
 
-/** SWP-UI-COPY: plain names for the values the server sends. */
-const MEMBER_KIND_LABEL: Record<TeamCapacityMember["type"], string> = {
-  membership: "App login",
-  staff: "Booking staff",
-};
+/**
+ * SWP-UI-COPY: plain names for the values the server sends. R2 (review B, D-303, BUG-116): a membership is an app
+ * login once its person has signed in; while the invite is pending it is not (Settings > Team counts it apart). Which
+ * memberships are pending comes from the team list (GET .../team, team read); when that list cannot be read (a member
+ * with operations but no team access) neither is claimed, and a membership is only a "Team member".
+ */
+function memberKindLabel(m: TeamCapacityMember, pendingIds: ReadonlySet<string> | null): string {
+  if (m.type === "staff") return "Booking staff";
+  if (pendingIds === null) return "Team member";
+  return pendingIds.has(m.id) ? "Invite pending" : "App login";
+}
 const GRANT_SCOPE_LABEL: Record<AuthorityGrant["scope"], string> = {
   tier4_operations: "Operations",
   tier4_financial: "Financial",
@@ -139,18 +146,26 @@ function AiSettingsContent() {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [grants, setGrants] = useState<AuthorityGrant[]>([]);
   const [capacityHours, setCapacityHours] = useState(0);
+  /** The memberships whose invite is still pending (Settings > Team's list); null while unknown or when refused. */
+  const [pendingIds, setPendingIds] = useState<ReadonlySet<string> | null>(null);
 
   const load = useCallback(async () => {
     const businessId = getStoredBusinessId();
     if (!businessId) { setLoading(false); return; }
     setLoading(true);
     try {
-      const [settingsRes, skillsRes, grantsRes, capacityRes] = await Promise.all([
+      const [settingsRes, skillsRes, grantsRes, capacityRes, teamRes] = await Promise.all([
         fetchAiSettings(businessId),
         fetchSkills(businessId),
         fetchAuthorityGrants(businessId),
         fetchTeamCapacity(businessId),
+        apiGet<Array<{ id?: unknown; invitePending?: unknown }>>(`/identity/businesses/${encodeURIComponent(businessId)}/team`),
       ]);
+      setPendingIds(
+        Array.isArray(teamRes.data)
+          ? new Set(teamRes.data.filter((t) => t?.invitePending === true && typeof t.id === "string").map((t) => t.id as string))
+          : null,
+      );
       if (settingsRes.data) {
         setCapacityHours(settingsRes.data.capacityHours);
         if (skillsRes.data) setSkills(skillsRes.data);
@@ -172,7 +187,8 @@ function AiSettingsContent() {
 
   useEffect(() => { load(); }, [load]);
 
-  const teamMemberCount = members.filter((m) => m.type === "membership").length;
+  // Only once the team list says which invites are pending: before, a count could include them.
+  const teamMemberCount = pendingIds === null ? null : members.filter((m) => m.type === "membership" && !pendingIds.has(m.id)).length;
   const bookingStaffCount = members.filter((m) => m.type === "staff").length;
 
   return (
@@ -193,7 +209,9 @@ function AiSettingsContent() {
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           {/* SWP-UI-COPY R1 (D-303): app logins are team members (Settings > Team); booking staff are not, so each is
               counted apart. */}
-          <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{teamMemberCount} team {teamMemberCount === 1 ? "member" : "members"}</span>
+          {teamMemberCount !== null && (
+            <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{teamMemberCount} team {teamMemberCount === 1 ? "member" : "members"}</span>
+          )}
           {bookingStaffCount > 0 && (
             <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{bookingStaffCount} booking staff</span>
           )}
@@ -229,7 +247,7 @@ function AiSettingsContent() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
             >
-              <CapacityTab members={members} skills={skills} onChange={load} />
+              <CapacityTab members={members} skills={skills} pendingIds={pendingIds} onChange={load} />
             </motion.div>
           )}
           {activeTab === "skills" && (
@@ -260,10 +278,12 @@ function AiSettingsContent() {
 
 function CapacityTab({
   members,
+  pendingIds,
   onChange,
 }: {
   members: TeamCapacityMember[];
   skills: Skill[];
+  pendingIds: ReadonlySet<string> | null;
   onChange: () => void;
 }) {
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -335,7 +355,7 @@ function CapacityTab({
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-full border ${
                       m.type === "membership" ? "bg-blue-500/10 text-blue-400 border-blue-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                     }`}>
-                      {MEMBER_KIND_LABEL[m.type] ?? m.type}
+                      {memberKindLabel(m, pendingIds)}
                     </span>
                   </td>
                   <td className="px-3 py-2.5">

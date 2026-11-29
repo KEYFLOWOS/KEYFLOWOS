@@ -35,7 +35,9 @@ export function wallTimeInZone(at: Date, timeZone: string): string {
 
 /**
  * SWP-UI-COPY: the instant a datetime-local value means in a time zone (not in the browser's zone), or null when it
- * is not a date and time. Daylight saving is handled by re-reading the zone's offset at the first guess.
+ * is not a date and time. Daylight saving is handled by re-reading the zone's offset at the first guess. R2 (review
+ * B): a wall time that does not exist (a spring-forward gap) moves later by the gap, in every zone (New York 02:30 is
+ * 03:30 EDT), as most calendars do.
  */
 export function wallTimeToInstant(value: string, timeZone: string): Date | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(value);
@@ -46,17 +48,29 @@ export function wallTimeToInstant(value: string, timeZone: string): Date | null 
     const w = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(wallTimeInZone(new Date(t), timeZone))!;
     return Date.UTC(Number(w[1]), Number(w[2]) - 1, Number(w[3]), Number(w[4]), Number(w[5])) - t;
   };
-  const first = naive - offsetAt(naive);
-  const second = naive - offsetAt(first);
-  return new Date(second);
+  const before = offsetAt(naive);
+  const first = naive - before;
+  const after = offsetAt(first);
+  const second = naive - after;
+  if (wallTimeInZone(new Date(second), timeZone) === value.slice(0, 16)) return new Date(second);
+  // In a gap: no instant shows this wall time. The earlier offset of the two, applied, lands after the gap.
+  return new Date(naive - Math.min(before, after));
+}
+
+/** Whether a date falls on the device's today (the calendar's grid days are the device's dates). */
+function isDeviceToday(date: Date): boolean {
+  const now = new Date();
+  return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
 }
 
 /**
  * The sheet's first start, in the business's zone: 09:00 on a day picked on the calendar (its grid days are the
- * browser's dates), else the next whole hour.
+ * browser's dates), else the next whole hour. R2 (review B): the calendar's Create passes its cursor, which is now
+ * unless the member moved it, so today is "nothing picked": the next whole hour in the business's zone, not 09:00 on
+ * the device's date (a device in Tokyo for a business in Port of Spain is a day ahead).
  */
 function defaultStart(date: Date | null | undefined, timeZone: string) {
-  if (date) return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T09:00`;
+  if (date && !isDeviceToday(date)) return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T09:00`;
   const now = wallTimeInZone(new Date(), timeZone);
   const [day, time] = now.split("T");
   const [y, mo, d] = day.split("-").map(Number);
@@ -87,7 +101,11 @@ export function CreateEventDialog({
   const [seenOpenedFor, setSeenOpenedFor] = useState(openedFor);
   if (openedFor !== seenOpenedFor) {
     setSeenOpenedFor(openedFor);
-    if (openedFor !== null) setStart(defaultStart(defaultDate, timeZone));
+    if (openedFor !== null) {
+      setStart(defaultStart(defaultDate, timeZone));
+      // R2 (review B): an end left from the last time is not kept against the new start.
+      setEnd("");
+    }
   }
 
   const submit = async () => {
@@ -100,11 +118,8 @@ export function CreateEventDialog({
       toast.error("Choose a start date and time.");
       return;
     }
+    // A datetime-local input's value is a full date and time or empty (the browser drops anything else).
     const endAt = end ? wallTimeToInstant(end, timeZone) : null;
-    if (end && !endAt) {
-      toast.error("Choose an end date and time, or leave it empty.");
-      return;
-    }
     if (endAt && endAt.getTime() <= startAt.getTime()) {
       toast.error("The end must be after the start.");
       return;

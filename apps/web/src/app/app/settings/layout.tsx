@@ -91,6 +91,8 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
               key={item.href}
               href={item.href}
               role="tab"
+              // SWP-UI-COPY R2 (review B): named at phone width too, where the text label is hidden (sm:inline).
+              aria-label={item.label}
               aria-selected={isActive}
               className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 shrink-0 ${
                 isActive
