@@ -20,10 +20,15 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 type Props = {
   storeEnabled: boolean;
   publicUrl: string;
-  onToggleEnabled: () => void;
+  /** P237 R4 (F6): the store status unit, as StoreHeaderActions takes it (Go Live "active", Take Offline "paused"). */
+  onStoreStatusChange: (status: "active" | "paused") => Promise<void>;
+  /** A status change is in flight: the control says "Saving…". */
+  saving: boolean;
+  /** The status controls wait (useStoreData's statusLocked). */
+  busy: boolean;
 };
 
-export function StoreHeader({ storeEnabled, publicUrl, onToggleEnabled }: Props) {
+export function StoreHeader({ storeEnabled, publicUrl, onStoreStatusChange, saving, busy }: Props) {
   const [linkCopied, setLinkCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const shareRef = useRef<HTMLDivElement>(null);
@@ -82,9 +87,11 @@ export function StoreHeader({ storeEnabled, publicUrl, onToggleEnabled }: Props)
             <Button
               variant={storeEnabled ? "soft" : "primary"}
               leftIcon={<Power className="w-4 h-4" />}
-              onClick={onToggleEnabled}
+              onClick={() => void onStoreStatusChange(storeEnabled ? "paused" : "active")}
+              disabled={busy}
+              aria-busy={busy || undefined}
             >
-              {storeEnabled ? "Take Offline" : "Go Live"}
+              {saving ? "Saving…" : storeEnabled ? "Take Offline" : "Go Live"}
             </Button>
 
             <div className="relative" ref={shareRef}>

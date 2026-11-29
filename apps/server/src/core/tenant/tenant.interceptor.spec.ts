@@ -133,7 +133,7 @@ function guardFor(memberOf: string[]) {
  */
 async function guardedPipeline(req: Req, memberOf: string[] = [A]) {
   const { guard, checked } = guardFor(memberOf);
-  let admitted = false;
+  let admitted: boolean;
   try {
     admitted = await guard.canActivate(ctxFor(req));
   } catch (err) {
