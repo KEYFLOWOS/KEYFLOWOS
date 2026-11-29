@@ -8,6 +8,7 @@
     "start:prod": "node dist/main.js",
     "build": "tsc --project tsconfig.json",
     "typecheck": "tsc --noEmit",
+    "typecheck:tests": "node ../../scripts/typecheck-server-tests.mjs",
     "lint": "eslint src --ext .ts",
     "lint:tests": "eslint -c eslint.test.config.mjs \"src/**/*.spec.ts\" \"src/**/*.test.ts\" \"test/**/*.ts\"",
     "test": "vitest run",

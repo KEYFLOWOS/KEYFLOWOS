@@ -263,7 +263,7 @@ describe('P361 FG-PUSH-ROWS-ON-LOGOUT (real Postgres + Redis)', () => {
       const bizRes = await pushService.sendToBusiness(ID.bizA, { title: 't', body: 'b' });
       expect(bizRes).toEqual({ sent: 1, failed: 0 });
       expect(sendSpy).toHaveBeenCalledTimes(1);
-      expect(sendSpy.mock.calls[0]?.[0]?.endpoint).toContain(`${P}bystander-active-device`);
+      expect((sendSpy.mock.calls[0]?.[0] as { endpoint?: string } | undefined)?.endpoint).toContain(`${P}bystander-active-device`);
     } finally {
       sendSpy.mockRestore();
     }
@@ -297,7 +297,7 @@ describe('P361 FG-PUSH-ROWS-ON-LOGOUT (real Postgres + Redis)', () => {
       const bizRes = await pushService.sendToBusiness(ID.bizA, { title: 't', body: 'b' });
       expect(bizRes).toEqual({ sent: 1, failed: 0 });
       expect(sendSpy).toHaveBeenCalledTimes(1);
-      expect(sendSpy.mock.calls[0]?.[0]?.endpoint).toContain(`${P}bystander-int05`);
+      expect((sendSpy.mock.calls[0]?.[0] as { endpoint?: string } | undefined)?.endpoint).toContain(`${P}bystander-int05`);
       // Stale non-member row was pruned from DB.
       expect(await db.pushSubscription.count({ where: { userId: ID.exMember, businessId: ID.bizA } })).toBe(0);
     } finally {
