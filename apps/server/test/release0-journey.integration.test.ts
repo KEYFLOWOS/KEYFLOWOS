@@ -219,7 +219,7 @@ function freePort(): Promise<number> {
   });
 }
 
-const stripAnsi = (s: string) => s.replace(/\x1b\[[0-9;]*m/g, '');
+const stripAnsi = (s: string) => s.replace(new RegExp(`${String.fromCharCode(0x1b)}\\[[0-9;]*m`, 'g'), '');
 
 function requireServer() {
   if (!baseUrl || childExitCode !== undefined) {
