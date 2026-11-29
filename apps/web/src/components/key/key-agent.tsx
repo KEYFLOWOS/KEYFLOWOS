@@ -66,10 +66,10 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   const pttActiveRef = useRef(false);
   const pttTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const monitorStopRef = useRef<(() => void) | null>(null);
   const pttSessionRef = useRef(0);
+  const voiceConvSessionRef = useRef(false);
   const unmountedRef = useRef(false);
 
   const businessId = getStoredBusinessId() ?? "";
@@ -109,6 +109,42 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
     return () => window.removeEventListener(KEY_OPEN_EVENT, handler);
   }, [currentModule, keyEnabledRef, openGenomeOnboardingConversation, setCurrentModule, setInput, setOpen, setPageContext]);
 
+  // Push-to-talk & hands-free voice recording handlers — voice turns end on silence and send immediately.
+  const abortRecordingMedia = useCallback(() => {
+    pttSessionRef.current += 1;
+    voiceConvSessionRef.current = false;
+    monitorStopRef.current?.();
+    monitorStopRef.current = null;
+    const mr = mediaRecorderRef.current;
+    mediaRecorderRef.current = null;
+    teardownRecorder(mr);
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+  }, []);
+
+  const abortPttRecording = useCallback(() => {
+    abortRecordingMedia();
+    setPttRecording(false);
+  }, [abortRecordingMedia]);
+
+  const stopPttRecording = useCallback(() => {
+    voiceConvSessionRef.current = false;
+    monitorStopRef.current?.();
+    monitorStopRef.current = null;
+    const mr = mediaRecorderRef.current;
+    mediaRecorderRef.current = null;
+    if (mr && mr.state !== "inactive") {
+      mr.stop();
+    } else {
+      // No active recorder yet (e.g. released while getUserMedia is pending):
+      // invalidate the in-flight session and stop any lingering tracks.
+      pttSessionRef.current += 1;
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    setPttRecording(false);
+  }, []);
+
   // Keyboard shortcuts. KeyAgent is the one owner of Cmd/Ctrl+K (the palette) and Cmd/Ctrl+J (KEY's drawer): the
   // shell's useKeyboardShortcuts lists both for the shortcuts help but leaves the keypress here (ownedBy "KeyAgent";
   // FU-C4-CMDK-SEARCH, FU-KEY-CTRLJ-OWNERS).
@@ -127,11 +163,20 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         close();
         setPaletteOpen(false);
         VoiceConversation.stop();
+        if (pttActiveRef.current) {
+          pttActiveRef.current = false;
+          if (pttTimerRef.current) {
+            clearTimeout(pttTimerRef.current);
+            pttTimerRef.current = null;
+          }
+          setPttActive(false);
+        }
+        abortPttRecording();
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [close, keyEnabledRef, setOpen]);
+  }, [abortPttRecording, close, keyEnabledRef, setOpen]);
 
   // Legacy event names from existing code paths still open KEY
   useEffect(() => {
@@ -151,39 +196,19 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   // button or Cmd/Ctrl+J, never by itself"). The once-per-session Genome nudge that opened it on Today 2 s after load
   // for a new owner is gone; the Genome's own cards on Today still open the Genome conversation when pressed.
 
-  // Push-to-talk handlers — voice turns end on silence and send immediately.
-  const abortPttRecording = useCallback(() => {
-    pttSessionRef.current += 1;
-    monitorStopRef.current?.();
-    monitorStopRef.current = null;
-    const mr = mediaRecorderRef.current;
-    mediaRecorderRef.current = null;
-    teardownRecorder(mr);
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    streamRef.current = null;
-    setPttRecording(false);
-  }, []);
-
-  const stopPttRecording = useCallback(() => {
-    monitorStopRef.current?.();
-    monitorStopRef.current = null;
-    const mr = mediaRecorderRef.current;
-    mediaRecorderRef.current = null;
-    if (mr && mr.state !== "inactive") {
-      mr.stop();
-    } else {
-      // No active recorder yet (e.g. released while getUserMedia is pending):
-      // invalidate the in-flight session and stop any lingering tracks.
-      pttSessionRef.current += 1;
-      streamRef.current?.getTracks().forEach((t) => t.stop());
-      streamRef.current = null;
-    }
-    setPttRecording(false);
-  }, []);
-
   const startPttRecording = useCallback(async (fromPtt = false) => {
     if (!businessId) return;
+    // Tear down any pre-existing active session before opening a new mic stream.
+    monitorStopRef.current?.();
+    monitorStopRef.current = null;
+    const prevMr = mediaRecorderRef.current;
+    mediaRecorderRef.current = null;
+    teardownRecorder(prevMr);
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+
     const sessionId = ++pttSessionRef.current;
+    voiceConvSessionRef.current = !fromPtt;
     let stream: MediaStream | null = null;
     let mr: MediaRecorder | null = null;
     try {
@@ -192,21 +217,39 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
-      streamRef.current = stream;
+      // Re-verify no other session installed refs while awaiting getUserMedia.
+      monitorStopRef.current?.();
+      monitorStopRef.current = null;
+      const staleMr = mediaRecorderRef.current;
+      mediaRecorderRef.current = null;
+      teardownRecorder(staleMr);
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+
+      const sessionStream = stream;
+      const sessionChunks: Blob[] = [];
+      let sessionMonitorStop: (() => void) | null = null;
+
+      streamRef.current = sessionStream;
       const mimeType = pickRecorderMimeType();
       mr = mimeType
-        ? new MediaRecorder(stream, { mimeType })
-        : new MediaRecorder(stream);
-      chunksRef.current = [];
+        ? new MediaRecorder(sessionStream, { mimeType })
+        : new MediaRecorder(sessionStream);
       mr.ondataavailable = (e) => {
-        if (e.data.size > 0) chunksRef.current.push(e.data);
+        if (e.data.size > 0) sessionChunks.push(e.data);
       };
       mr.onstop = async () => {
-        monitorStopRef.current?.();
-        monitorStopRef.current = null;
-        const audioBlob = new Blob(chunksRef.current, { type: mimeType ?? "audio/webm" });
-        streamRef.current?.getTracks().forEach((t) => t.stop());
-        streamRef.current = null;
+        sessionMonitorStop?.();
+        if (monitorStopRef.current === sessionMonitorStop) {
+          monitorStopRef.current = null;
+        }
+        const audioBlob = new Blob(sessionChunks, { type: mimeType ?? "audio/webm" });
+        sessionStream.getTracks().forEach((t) => t.stop());
+        if (streamRef.current === sessionStream) {
+          streamRef.current = null;
+        }
+        if (sessionId === pttSessionRef.current) {
+          voiceConvSessionRef.current = false;
+        }
         if (unmountedRef.current) return;
         if (audioBlob.size < 200) {
           setPttThinking(false);
@@ -235,30 +278,45 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       mediaRecorderRef.current = mr;
       mr.start();
       setPttRecording(true);
-      monitorStopRef.current = createSilenceMonitor(stream, {
-        onSilence: () => stopPttRecording(),
+      sessionMonitorStop = createSilenceMonitor(sessionStream, {
+        onSilence: () => {
+          if (sessionId === pttSessionRef.current) {
+            stopPttRecording();
+          }
+        },
         onNoSpeech: () => {
+          if (sessionId !== pttSessionRef.current) return;
           toast.info("Didn't hear anything — try again.");
           VoiceConversation.stop();
           stopPttRecording();
         },
       });
+      monitorStopRef.current = sessionMonitorStop;
     } catch (err) {
+      teardownRecorder(mr);
+      stream?.getTracks().forEach((t) => t.stop());
+      if (sessionId !== pttSessionRef.current) {
+        return;
+      }
       monitorStopRef.current?.();
       monitorStopRef.current = null;
-      const activeMr = mediaRecorderRef.current ?? mr;
-      mediaRecorderRef.current = null;
-      teardownRecorder(activeMr);
-      (streamRef.current ?? stream)?.getTracks().forEach((t) => t.stop());
-      streamRef.current = null;
-      setPttRecording(false);
-      if (err instanceof DOMException && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
-        toast.error("Microphone access denied");
-      } else {
-        toast.error("Voice recording isn't supported in this browser");
+      if (mediaRecorderRef.current === mr) {
+        mediaRecorderRef.current = null;
       }
-      setPttActive(false);
-      pttActiveRef.current = false;
+      if (streamRef.current === stream) {
+        streamRef.current = null;
+      }
+      voiceConvSessionRef.current = false;
+      if (!unmountedRef.current) {
+        setPttRecording(false);
+        if (err instanceof DOMException && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+          toast.error("Microphone access denied");
+        } else {
+          toast.error("Voice recording isn't supported in this browser");
+        }
+        setPttActive(false);
+        pttActiveRef.current = false;
+      }
     }
   }, [businessId, sendMessage, setOpen, stopPttRecording]);
 
@@ -268,9 +326,16 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   const prevChatStatusRef = useRef(status);
 
   useEffect(() => {
-    if (ttsState.muted) VoiceConversation.stop();
-    if (!open) VoiceConversation.stop();
-  }, [ttsState.muted, open]);
+    if (ttsState.muted || !open) {
+      VoiceConversation.stop();
+      if (!pttActiveRef.current && (mediaRecorderRef.current || streamRef.current || voiceConvSessionRef.current)) {
+        abortRecordingMedia();
+        queueMicrotask(() => {
+          if (!unmountedRef.current) setPttRecording(false);
+        });
+      }
+    }
+  }, [abortRecordingMedia, ttsState.muted, open]);
 
   useEffect(() => {
     const wasPlaying = prevTtsPlayingRef.current;
@@ -341,7 +406,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       }
     };
 
-    // R1/R2: the key's release is never seen when the window loses focus or the tab is hidden while Space is held:
+    // R1/R2/R3: the key's release is never seen when the window loses focus or the tab is hidden while Space is held:
     // abort any active or pending getUserMedia session and clear the overlay.
     const endPushToTalk = () => {
       if (!pttActiveRef.current) return;
@@ -354,7 +419,14 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       abortPttRecording();
     };
     const handleVisibility = () => {
-      if (document.visibilityState === "hidden") endPushToTalk();
+      if (document.visibilityState === "hidden") {
+        VoiceConversation.stop();
+        if (pttActiveRef.current) {
+          endPushToTalk();
+        } else {
+          abortPttRecording();
+        }
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
