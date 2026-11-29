@@ -540,7 +540,7 @@ export function sourceCopy(): Array<{ file: string; line: number; text: string }
     ...files.map((f) => { const sf = parse(relative(SRC, join(AUTH, f))); return { file: f, sf, roots: [sf as ts.Node] }; }),
     ...COPY_MODULES.map((m) => { const sf = parse(m); return { file: m, sf, roots: [sf as ts.Node] }; }),
   ];
-  const queue = authImports().filter((i) => SCOPED_MODULES.includes(i.mod)).flatMap((i) => i.names.map((n) => [i.mod, n] as const));
+  const queue = authImports().filter((i) => SCOPED_MODULES.includes(i.module)).flatMap((i) => i.names.map((n) => [i.module, n] as const));
   const done = new Set<string>();
   const scoped = new Map<string, ts.Node[]>();
   while (queue.length > 0) {
@@ -551,7 +551,7 @@ export function sourceCopy(): Array<{ file: string; line: number; text: string }
     const fn = topLevelFunctions(sf).get(name);
     if (!fn) continue;
     scoped.set(mod, [...(scoped.get(mod) ?? []), fn]);
-    // The functions it calls: this mod's own, and those it imports from another scoped mod.
+    // The functions it calls: this module's own, and those it imports from another scoped module.
     const imported = new Map<string, string>();
     for (const d of sf.statements.filter(ts.isImportDeclaration)) {
       const target = importedModule(join(SRC, mod), (d.moduleSpecifier as ts.StringLiteral).text);
