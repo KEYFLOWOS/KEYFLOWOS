@@ -22,7 +22,13 @@
  * CommerceService and GmailService are stubs; the email template is the real
  * one, wrapped in a spy so the figures handed to it can be read.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
+
+// FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts runs isolate:false + sequence.shuffle):
+// reset the module registry before this file's imports and after its last test so the
+// invoice-email.template spy binds cleanly even when another spec loaded InvoiceReceiptListener first.
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
 
 vi.mock('./invoice-email.template', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./invoice-email.template')>();
