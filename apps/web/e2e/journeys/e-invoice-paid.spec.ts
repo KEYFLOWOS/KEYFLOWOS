@@ -326,8 +326,8 @@ async function recordPayment(page: Page, businessId: string, invoiceId: string, 
 test.describe("journey E: invoice and get paid", () => {
   test("E1 the preview total equals the saved total for every mix of discount and tax", async ({ page, request, owner }) => {
     test.setTimeout(8 * 60_000);
-    // Six invoices: the owner moves to Flow (the manual activation the owner may record, D-162) so FREE's monthly cap does not cut the run short.
-    await api(request, owner, "POST", `/subscriptions/businesses/${owner.businessId}/record-payment`, { plan: "FLOW", currency: owner.currency, method: "manual", reference: "journey gate E1" });
+    // Six invoices: the owner starts a FLOW trial (D-335 requires verified payment for paid activation) so FREE's monthly cap does not cut the run short.
+    await api(request, owner, "POST", `/subscriptions/businesses/${owner.businessId}/trial`, { plan: "FLOW", currency: owner.currency });
     const customer = await seedCustomer(request, owner);
     const lines: FormLine[] = [
       { description: "Consulting", quantity: "2", price: "150" },
