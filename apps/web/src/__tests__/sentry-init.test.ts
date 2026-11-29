@@ -24,6 +24,9 @@
  *   SI-11  RED-BEFORE  P323 R1 (WEDGE B): every runtime's init carries the scrubber (beforeSend,
  *                      beforeSendTransaction, beforeBreadcrumb) and no sendDefaultPii; the client's own integrations are
  *                      exactly BrowserTracing (Replay, or any other added, fails)
+ *   SI-12  pin         review A: the server's and the edge's own beforeSend scrub what onRequestError reports
+ *                      (captureRequestError: the request path with its query, the route, the headers' Referer)
+ *   SI-03b pin         review A: a DSN of whitespace only is no DSN: disabled
  *   SI-10  RED-BEFORE  with a DSN, web vitals still reach Sentry: page loads are traced (tracesSampleRate above 0, the
  *                      default 0.1 when unset or invalid) and browserTracingIntegration keeps its page-load and web
  *                      vitals instrumentation on (no option turns off the page load, INP or the long animation
@@ -208,6 +211,34 @@ describe("FU-WEB-SENTRY-NEVER-INIT: Sentry is initialised in every runtime Next 
       expect("sendDefaultPii" in options).toBe(false);
     }
     expect(((client.calls[0].integrations as Array<{ name?: string }>) ?? []).map((i) => i.name)).toEqual(["BrowserTracing"]);
+  });
+
+  it("SI-12 pin: the server's and the edge's beforeSend scrub a request error's path, query and Referer", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
+    const token = "tok_server_1a2b3c4d";
+    const email = "ada.byron@example.test";
+    for (const runtime of ["nodejs", "edge"]) {
+      const [options] = await registerIn(runtime);
+      const event = {
+        request: { url: `https://keyflowos.example/pay/link/${token}?email=${email}`, method: "GET", headers: { referer: `https://keyflowos.example/quote/${token}?email=${email}` } },
+        transaction: `GET /pay/link/${token}`,
+        contexts: { nextjs: { request_path: `/pay/link/${token}?email=${email}`, router_kind: "App Router", route_type: "render" } },
+        exception: { values: [{ type: "Error", value: `render failed for ${email}` }] },
+      };
+      const sent = JSON.stringify((options.beforeSend as (e: unknown, h: unknown) => unknown)(event, {}));
+      expect(sent, runtime).not.toContain(token);
+      expect(sent, runtime).not.toContain(email);
+      expect(sent, runtime).toContain("/pay/link/<token>");
+      expect(sent, runtime).toContain("App Router");
+    }
+  });
+
+  it.each([" ", "  \t\n"])("SI-03b pin: a DSN of whitespace only (%j) is no DSN: disabled in every runtime", async (blank) => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", blank);
+    for (const options of [...(await registerIn("nodejs")), ...(await registerIn("edge")), ...(await clientInit()).calls]) {
+      expect(options.enabled).toBe(false);
+      expect(options.dsn).toBeUndefined();
+    }
   });
 });
 

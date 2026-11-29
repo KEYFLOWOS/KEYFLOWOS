@@ -25,24 +25,34 @@ function sampleRate(value: string | undefined): number {
  * src/__tests__/sentry-scrub.test.ts. Each pattern's first group is kept; the segment after it is masked.
  */
 const SEGMENT = String.raw`[^/?#\s"'<>]+`;
-const mask = (prefix: string) => new RegExp(String.raw`(${prefix})${SEGMENT}`, "g");
+/** Any one segment, where a path has a segment that is not the token (a campaign id, a contact id). */
+const ANY = Symbol("any segment");
+/**
+ * The pattern for a path whose segments are `parts`, then the token: the parts are kept (group 1) and the token masked.
+ * Built from the segments' names, so no path-shaped string is written here (lib's path-template census reads those).
+ */
+function mask(...parts: Array<string | typeof ANY>): RegExp {
+  const prefix = parts.map((part) => String.raw`\/` + (part === ANY ? SEGMENT : part.replace(/[-.]/g, (c) => `\\${c}`))).join("");
+  return new RegExp(String.raw`(${prefix}\/)${SEGMENT}`, "g");
+}
 export const TOKEN_PATHS: ReadonlyArray<readonly [string, RegExp]> = [
-  ["web: /pay/link/[token]", mask(String.raw`\/pay\/link\/`)],
+  ["web: /pay/link/[token]", mask("pay", "link")],
+  // Any /pay/<id> but /pay/link itself (the pay-link page's own segment).
   ["web: /pay/[invoiceId]", new RegExp(String.raw`(\/pay\/)(?!link(?:[/?#\s"'<>]|$))${SEGMENT}`, "g")],
-  ["web: /widgets/pay/[invoiceId]", mask(String.raw`\/widgets\/pay\/`)],
-  ["web: /order/[token]", mask(String.raw`\/order\/`)],
-  ["web: /public/invoice/[token]", mask(String.raw`\/public\/invoice\/`)],
-  ["web: /quote/[token]", mask(String.raw`\/quote\/`)],
-  ["web: /site/preview/[token]", mask(String.raw`\/site\/preview\/`)],
-  ["api: marketplace/order-status/:token", mask(String.raw`\/marketplace\/order-status\/`)],
-  ["api: commerce/public/invoice-link/:token", mask(String.raw`\/commerce\/public\/invoice-link\/`)],
-  ["api: payments/public/invoice-link/:token", mask(String.raw`\/payments\/public\/invoice-link\/`)],
-  ["api: commerce/public/quotes/:token", mask(String.raw`\/commerce\/public\/quotes\/`)],
-  ["api: site/presence/preview/:token", mask(String.raw`\/site\/presence\/preview\/`)],
-  ["api: marketing/unsubscribe/:token", mask(String.raw`\/marketing\/unsubscribe\/`)],
-  ["api: marketing/track/open/:campaignId/:contactId/:token.gif", mask(String.raw`\/marketing\/track\/open\/${SEGMENT}\/${SEGMENT}\/`)],
-  ["api: marketing/track/click/:campaignId/:contactId/:token", mask(String.raw`\/marketing\/track\/click\/${SEGMENT}\/${SEGMENT}\/`)],
-  ["api: crm/privacy contact-exports/:token/download", mask(String.raw`\/contact-exports\/`)],
+  ["web: /widgets/pay/[invoiceId]", mask("widgets", "pay")],
+  ["web: /order/[token]", mask("order")],
+  ["web: /public/invoice/[token]", mask("public", "invoice")],
+  ["web: /quote/[token]", mask("quote")],
+  ["web: /site/preview/[token]", mask("site", "preview")],
+  ["api: marketplace/order-status/:token", mask("marketplace", "order-status")],
+  ["api: commerce/public/invoice-link/:token", mask("commerce", "public", "invoice-link")],
+  ["api: payments/public/invoice-link/:token", mask("payments", "public", "invoice-link")],
+  ["api: commerce/public/quotes/:token", mask("commerce", "public", "quotes")],
+  ["api: site/presence/preview/:token", mask("site", "presence", "preview")],
+  ["api: marketing/unsubscribe/:token", mask("marketing", "unsubscribe")],
+  ["api: marketing/track/open/:campaignId/:contactId/:token.gif", mask("marketing", "track", "open", ANY, ANY)],
+  ["api: marketing/track/click/:campaignId/:contactId/:token", mask("marketing", "track", "click", ANY, ANY)],
+  ["api: crm/privacy contact-exports/:token/download", mask("contact-exports")],
 ];
 
 /** A URL or a path in any text (absolute, or starting with "/" after a non-word character): its query and fragment go. */

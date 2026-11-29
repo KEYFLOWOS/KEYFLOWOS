@@ -17,6 +17,10 @@
  *                      secrets afterwards; what is not secret stays
  *   SC-04  RED-BEFORE  a breadcrumb: data.url, data.from, data.to and its message are scrubbed
  *   SC-05  RED-BEFORE  every runtime's options carry the scrubber, and no sendDefaultPii
+ * Review A (same MAJOR):
+ *   SC-06  pin         PayPal's return (?token=, PayerID) and every OAuth callback's ?code= and ?state= (the web's
+ *                      auth/callback, api/…/callback and social oauth callback pages, and the API's callback routes)
+ *                      leave nothing of either
  */
 import { describe, it, expect } from "vitest";
 import { scrubUrl, scrubEvent, scrubBreadcrumb, TOKEN_PATHS, sentryOptions } from "@/lib/sentry-options";
@@ -151,4 +155,29 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     );
     clean(transaction);
   });
+
+  const CODE = "4/0AfJohXn-oauthcode-123";
+  const STATE = "st_9a8b7c6d5e4f";
+  const PAYPAL = "EC-7PAYPALTOKEN12345";
+  const CALLBACKS = [
+    `/pay/link/${TOKEN}?token=${PAYPAL}&PayerID=PAYER123`,
+    `/auth/callback?code=${CODE}&state=${STATE}`,
+    `/api/drive/callback?code=${CODE}&state=${STATE}`,
+    `/api/crm/google/callback?code=${CODE}&state=${STATE}`,
+    `/api/commerce/gmail/callback?code=${CODE}&state=${STATE}`,
+    `/api/bookings/calendar/callback?code=${CODE}&state=${STATE}`,
+    `/app/social/oauth/instagram/callback?code=${CODE}&state=${STATE}`,
+    `/crm/google/callback?code=${CODE}&state=${STATE}`,
+    `/google-drive/callback?code=${CODE}&state=${STATE}`,
+    `/connect/microsoft/callback?code=${CODE}&state=${STATE}`,
+    `/calendar/sync/google/callback?code=${CODE}&state=${STATE}`,
+    `/payments/wipay/callback?order_id=o1&transaction_id=${STATE}&hash=${CODE}`,
+  ];
+  it.each(CALLBACKS)("SC-06 pin: %s leaves no token, code or state", (url) => {
+    for (const form of [url, `https://keyflowos.example${url}`, `GET https://api.keyflowos.example${url}`, `navigated to ${url} ok`]) {
+      const out = scrubUrl(form);
+      for (const secret of [TOKEN, PAYPAL, CODE, STATE, "PAYER123"]) expect(out, `no ${secret} in ${out}`).not.toContain(secret);
+    }
+  });
 });
+
