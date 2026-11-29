@@ -65,9 +65,9 @@ describe("P297: the files the check does not cover yet (CONSOLE_CHECK_PENDING)",
   });
   it("the list is exactly the files that remain (one added fails here; a batch that lands removes its own)", () => {
     const batches = listed.filter((f) => CONSOLE_CHECK_PENDING[f].startsWith("P297 act() batch")).length;
-    // shrinks with each batch's commit, to 0 (batch 1: 55 to 40)
-    expect(batches).toBe(40);
-    expect(listed.length).toBe(40 + CONSOLE_CHECK_LAUNCH_EXCEPTIONS.length);
+    // shrinks with each batch's commit, to 0 (batch 1: 55 to 40; batch 2: 40 to 25)
+    expect(batches).toBe(25);
+    expect(listed.length).toBe(25 + CONSOLE_CHECK_LAUNCH_EXCEPTIONS.length);
     for (const f of CONSOLE_CHECK_LAUNCH_EXCEPTIONS) expect(listed, f).toContain(f);
   });
   it("the evidence entries are the evidence files that still silence console.error, and nothing else", () => {
