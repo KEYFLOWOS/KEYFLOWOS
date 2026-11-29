@@ -54,16 +54,24 @@ interface ExecutionLogProps {
 }
 
 /**
- * FU-CONTACTS-OPEN-DOORS R3 (board P347, review A item A): the page of the record an execution ran for, or null when the
- * app has none. A client or a contact is the customer's page (/app/crm/contacts/<id>); no other kind has a page of its
- * own (/app/clients, /app/invoices, /app/quotes and /app/<id> do not exist, and bookings and projects have no
- * per-record page), so "Open Related Record" is not offered for them rather than leading to a 404.
+ * FU-CONTACTS-OPEN-DOORS R3 (board P347, review A item A) and R4: the page of the record an execution ran for, or null
+ * when the app has none. A client or a contact is the customer's page (/app/crm/contacts/<id>), an invoice its page
+ * (/app/commerce/invoices/<id>), an expense its page (/app/expenses/<id>). A playbook, a quote, a booking and a project
+ * have no per-record page in the app (there is no /app/quotes, and bookings and projects open in their lists), nor has
+ * any other kind, so "Open Related Record" is not offered for them rather than leading to a 404.
  */
+const RELATED_RECORD_PAGES: Record<string, (id: string) => string> = {
+  client: (id) => `/app/crm/contacts/${id}`,
+  contact: (id) => `/app/crm/contacts/${id}`,
+  invoice: (id) => `/app/commerce/invoices/${id}`,
+  expense: (id) => `/app/expenses/${id}`,
+};
+
 export function relatedRecordHref(entityType: string | undefined, entityId: string | undefined): string | null {
   if (!entityId) return null;
   const kind = (entityType ?? "").toLowerCase();
-  if (kind === "client" || kind === "contact") return `/app/crm/contacts/${encodeURIComponent(entityId)}`;
-  return null;
+  // Own keys only: a kind named like an Object.prototype member ("constructor") has no page either.
+  return Object.hasOwn(RELATED_RECORD_PAGES, kind) ? RELATED_RECORD_PAGES[kind](encodeURIComponent(entityId)) : null;
 }
 
 export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLogProps) {

@@ -106,7 +106,7 @@ describe("FU-CONTACTS-OPEN-DOORS round 3: the link doors (review A, items A and 
     expect(nav.router.push.mock.calls.map(([to]) => String(to))).toEqual([page]);
   });
 
-  it.each([["playbook"], ["quote"], ["booking"], ["project"], ["something-else"]])(
+  it.each([["playbook"], ["quote"], ["booking"], ["project"], ["something-else"], ["constructor"]])(
     "LD-15 RED-BEFORE: a %s, which has no page of its own in the app, shows no Open Related Record",
     async (kind) => {
       await openRow(item(kind, "rec_1"));
