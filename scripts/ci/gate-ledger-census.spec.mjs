@@ -26,22 +26,27 @@ const CENSUS_JOB = 'lint-and-typecheck';
 
 export const PHRASE_PATTERN = 'shrink-only|may only shrink|only shrink|can only go down|may only fall';
 export const STRUCTURAL_LEDGER_PATTERN =
-  '(^|[[:space:]])(export[[:space:]]+)?const[[:space:]]+(ALLOWLIST|ALLOW_LIST|ALLOW_LISTED|ACKNOWLEDGED|KNOWN_BROKEN|KNOWN_DEAD|KNOWN_OUTSIDE|KNOWN_FABRICATED|KNOWN_UNGATED|CEILING|RATCHET|FLOOR_PCT|DEBT|SKIP_LIST|EXEMPT|OUTSIDE_WRITE_SET|[A-Z][A-Z0-9_]*_(ALLOWLIST|ALLOW_LIST|ALLOW_LISTED|ACKNOWLEDGED|KNOWN_BROKEN|KNOWN_DEAD|KNOWN_OUTSIDE|KNOWN_FABRICATED|KNOWN_UNGATED|CEILING|RATCHET|FLOOR_PCT|DEBT|SKIP_LIST|EXEMPT|OUTSIDE_WRITE_SET))\\b';
+  '(^|[[:space:]])(export[[:space:]]+)?(const|let|var)[[:space:]]+([A-Z][A-Z0-9_]*_)?(ALLOWLIST|ALLOW_LIST|ALLOW_LISTED|ACKNOWLEDGED|KNOWN_BROKEN|KNOWN_DEAD|KNOWN_OUTSIDE|KNOWN_FABRICATED|KNOWN_UNGATED|KNOWN_HANDLER_FAILURE|KNOWN_EXCEPTIONS|CEILING|RATCHET|FLOOR_PCT|DEBT|SKIP_LIST|EXEMPT|EXEMPTIONS|OUTSIDE_WRITE_SET)(_[A-Z0-9_]+)?\\b';
 export const SCAN_ROOTS = Object.freeze(['apps/', 'packages/', 'scripts/', '.github/']);
 
 /**
- * Files matching PHRASE_PATTERN or STRUCTURAL_LEDGER_PATTERN that do NOT
- * declare a new unregistered ledger constant/ratchet of their own (e.g. a test
- * enforcing a ledger defined in another already-registered file, a domain-rule
- * design allowlist/exemption, the registry/census itself, or a manifest quoting
- * a test title). Every entry must match today and must NOT be registered in
- * ledger-sizes.mjs (stale or needless entries fail CI).
+ * Files matching PHRASE_PATTERN, STRUCTURAL_LEDGER_PATTERN, or workflow
+ * `--max-warnings` that do NOT declare a new unregistered ledger
+ * constant/ratchet of their own (e.g. a test enforcing a ledger defined in
+ * another already-registered file, a domain-rule design allowlist/exemption,
+ * runtime config/regex constants, the registry/census itself, or a manifest
+ * quoting a test title). Every entry must match today and must NOT be
+ * registered in ledger-sizes.mjs (stale or needless entries fail CI).
  */
 export const EXEMPT = Object.freeze({
+  'apps/server/src/core/auth/hidden-module-writes.decorator.ts':
+    'NestJS metadata key string HIDDEN_MODULE_WRITES_EXEMPT_KEY, not a debt ledger.',
   'apps/server/src/core/config/doc-debt-ledger.spec.ts':
     'Gate spec enforcing architecture/os/state/DOC_DEBT.md (already measured by docs.debt in ledger-sizes.mjs).',
   'apps/server/src/core/config/route-parity-ledger.spec.ts':
     'Gate spec enforcing architecture/os/state/ROUTE_PARITY.md (already measured by routes.parity_absent in ledger-sizes.mjs).',
+  'apps/server/src/modules/ai/direct-provider-census.spec.ts':
+    'Architectural self-exclusion sets (GATEWAY_EXEMPT_FILES, PROSE_HOST_ONLY_EXEMPT_FILES) for gateway implementation files; debt is measured by ai.direct_provider_census.',
   'apps/server/src/modules/ai/flow-orchestrator.service.ts':
     'Runtime comment referencing PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS (measured from flow-tool-registry.ts).',
   'apps/server/src/modules/ai/memberless-key-allowlist.spec.ts':
@@ -52,14 +57,24 @@ export const EXEMPT = Object.freeze({
     'Gate spec enforcing NON_STRICT_OPENAI_TOOLS (measured from flow-tool-registry.ts).',
   'apps/server/src/modules/commerce/d46-write-routes.spec.ts':
     'D-46 non-invoice product/gmail handler scope list (architectural scope partition, not a shrink-only debt ledger).',
+  'apps/server/src/modules/key-autonomy/proposal-money-tag.ts':
+    'Runtime regex EXEMPT_COUNT_KEY_RE for non-monetary count keys, not a gate debt ledger.',
+  'apps/server/src/modules/key-cortex/cognitive-runtime-census.spec.ts':
+    'Architectural EXEMPT_FILES set naming the cognitive runtime service itself, not a shrink-only debt ledger.',
+  'apps/server/src/modules/key-cortex/key-cortex-homeostasis.service.ts':
+    'Runtime SLA constant LATENCY_CEILING_MS (15_000 ms), not a gate debt ledger.',
   'apps/server/src/modules/public-events/public-events.ingest.service.ts':
     'Runtime public-event payload key whitelist (input sanitization allowlist, not a gate debt ledger).',
   'apps/server/test/ai-credit-billing.integration.test.ts':
     'Integration test enforcing UNPRICED_ACKNOWLEDGED (already measured by billing.unpriced from plans.ts).',
   'apps/server/test/census-hidden.integration.test.ts':
     'Architectural @HiddenModuleWritesExempt route list (intentional handler-level scope check, not a shrink-only debt ledger).',
+  'apps/server/test/census-marketplace.integration.test.ts':
+    'Architectural EXEMPT_FULFILLMENT_HANDLERS list for non-marketplace fulfillment routes, not a shrink-only debt ledger.',
   'apps/server/test/tenant-membership-boundary.integration.test.ts':
     'Test error-message string constant named CEILING ("You cannot grant more authority than your own"), not a numeric ceiling.',
+  'apps/web/src/app/app/settings/team/page.tsx':
+    'UI error-matching regex CEILING_REFUSAL for authority-ceiling refusal copy, not a gate debt ledger.',
   'scripts/ci/ci-misc-hardening.spec.mjs':
     'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
   'scripts/ci/gate-ledger-census.spec.mjs':
@@ -153,7 +168,7 @@ export function census(matchedFiles, registeredFiles, exempt = EXEMPT) {
     if (regSet.has(file)) continue;
     if (Object.prototype.hasOwnProperty.call(exempt, file)) continue;
     problems.push(
-      `${file}: declares a shrink-only ledger/ratchet phrase but is neither registered in ${LEDGER_SCRIPT} nor listed in EXEMPT`,
+      `${file}: matches shrink-only ledger/ratchet phrase, structural declaration, or workflow ceiling but is neither registered in ${LEDGER_SCRIPT} nor listed in EXEMPT`,
     );
   }
 
@@ -162,7 +177,7 @@ export function census(matchedFiles, registeredFiles, exempt = EXEMPT) {
       problems.push(`EXEMPT ${file}: missing one-line reason`);
     }
     if (!matchedSet.has(file)) {
-      problems.push(`EXEMPT ${file}: no longer matches phrase list (stale entry; remove it)`);
+      problems.push(`EXEMPT ${file}: no longer matches phrase, structural pattern, or workflow ceiling (stale entry; remove it)`);
     } else if (regSet.has(file)) {
       problems.push(`EXEMPT ${file}: already registered in ${LEDGER_SCRIPT} (needless entry; remove it)`);
     }

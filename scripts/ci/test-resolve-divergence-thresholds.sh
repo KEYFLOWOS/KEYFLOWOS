@@ -188,6 +188,43 @@ assert_eq "max_commits" "50"  "$MC"
 assert_eq "max_files"   "100" "$MF"
 assert_eq "reason"      ""    "$NOTE"
 
+# ---------------------------------------------------------------------------
+# Fixture 5: expired exact entry not rescued by valid glob; undated/malformed ignored.
+# ---------------------------------------------------------------------------
+cat > "$OVERRIDES_FILE" <<'EOF'
+overrides:
+  - branch: legacy/expired-exact
+    max_commits: 999
+    reason: "expired exact"
+    owner: test
+    expires: 2020-01-01
+  - branch: legacy/*
+    max_commits: 777
+    reason: "valid future glob"
+    owner: test
+    expires: 2099-12-31
+  - branch: feature/undated
+    max_commits: 555
+    reason: "missing expires"
+    owner: test
+  - branch: feature/bad-leap
+    max_commits: 444
+    reason: "impossible calendar date"
+    owner: test
+    expires: 2026-02-29
+EOF
+
+echo "Test 10: expired exact not rescued by valid glob; undated & malformed ignored"
+run "legacy/expired-exact" "$OVERRIDES_FILE"
+assert_eq "expired exact max_commits" "50" "$MC"
+assert_eq "expired exact reason"      ""   "$NOTE"
+run "feature/undated" "$OVERRIDES_FILE"
+assert_eq "undated max_commits" "50" "$MC"
+assert_eq "undated reason"      ""   "$NOTE"
+run "feature/bad-leap" "$OVERRIDES_FILE"
+assert_eq "bad leap max_commits" "50" "$MC"
+assert_eq "bad leap reason"      ""   "$NOTE"
+
 echo
 echo "Results: $pass passed, $fail failed"
 [[ "$fail" -eq 0 ]] || exit 1

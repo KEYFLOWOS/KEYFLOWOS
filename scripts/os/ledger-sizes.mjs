@@ -90,6 +90,9 @@ export const LEDGERS = [
   { name: 'schedulers.known_ungated', file: 'apps/server/src/core/config/scheduler-kill-switch.spec.ts', constant: 'KNOWN_UNGATED_OUTSIDE_WRITE_SET', kind: 'strings', direction: 'shrink' },
   { name: 'security.committed_credential_outside', file: 'scripts/security/tests/no-committed-credential.spec.mjs', constant: 'KNOWN_OUTSIDE_WRITE_SET', kind: 'strings', direction: 'shrink' },
   { name: 'web.whatsapp_url_exempt', file: 'apps/web/src/lib/__tests__/whatsapp.test.ts', constant: 'EXEMPT', kind: 'array-elements', direction: 'shrink' },
+  { name: 'web.manual_parity_exemptions', file: 'apps/web/src/lib/tool-route-audit.ts', constant: 'MANUAL_PARITY_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
+  { name: 'ops.known_handler_failure', file: 'apps/server/test/ops-scope-command-procurement.integration.test.ts', constant: 'KNOWN_HANDLER_FAILURE', kind: 'object-keys', direction: 'shrink' },
+  { name: 'ci.runtime_pin_known_exceptions', file: 'scripts/ci/runtime-pin.spec.mjs', constant: 'KNOWN_EXCEPTIONS', kind: 'object-keys', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

@@ -176,10 +176,17 @@ export function nodeTestPatterns(shell) {
     .join('\n');
   const patterns = [];
   // A pipeline ends at `;`, `&&`, `||` or a newline; `|` joins commands inside one. Only the first command of
-  // a pipeline is its head, where bash reads `time` as the keyword.
+  // a pipeline is its head, where bash reads `time` as the keyword. A command followed by `||` (e.g. `|| true`)
+  // or piped into a later command (`| cat`) can swallow a non-zero exit status, so only the final `||` branch
+  // and final pipeline stage are credited.
   const commands = uncommented
-    .split(/\r?\n|;|&&|\|\|/)
-    .flatMap((pipeline) => pipeline.split('|').map((command, k) => ({ command, head: k === 0 })));
+    .split(/\r?\n|;|&&/)
+    .flatMap((list) => {
+      const orBranches = list.split('||');
+      const finalBranch = orBranches[orBranches.length - 1];
+      const stages = finalBranch.split('|');
+      return [{ command: stages[stages.length - 1], head: stages.length === 1 }];
+    });
   for (const { command, head: atHead } of commands) {
     let tokens = command.trim().split(/\s+/).filter(Boolean);
     let head = atHead; // still at the first word of the pipeline: nothing but the keyword `time` read so far
@@ -223,49 +230,63 @@ export function patternRuns(pattern, spec) {
   return path.posix.dirname(spec) === m[1];
 }
 
+const REQUIRED_GATING_WORKFLOWS = Object.freeze(new Set(['ci-cd.yml', 'agent-control-worker-proof.yml']));
+
+const stripInlineComment = (v) => v.replace(/(^|\s)#.*$/, '').trim();
+const isAlwaysExpr = (expr) => /^(?:\$\{\{\s*)?always\(\)(?:\s*\}\})?$/.test(expr);
+const isNotCancelledExpr = (expr) => /^(?:\$\{\{\s*)?!cancelled\(\)(?:\s*\}\})?$/.test(expr);
+const isGateRunTrueExpr = (expr) =>
+  /^(?:\$\{\{\s*)?needs\.gate\.outputs\.run\s*==\s*['"]true['"](?:\s*\}\})?$/.test(expr);
+
+/** Parse an inline `[a, b]` or block `- a` list for a YAML key at `keyIdx` with `keyIndent`. */
+function parseYamlList(lines, keyIdx, keyIndent) {
+  const rawAfterColon = stripInlineComment(lines[keyIdx].replace(/^[^:]*:/, ''));
+  if (rawAfterColon.startsWith('[')) {
+    if (!rawAfterColon.endsWith(']')) return null;
+    const inner = rawAfterColon.slice(1, -1);
+    return inner
+      .split(',')
+      .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
+      .filter(Boolean);
+  }
+  if (rawAfterColon) return [rawAfterColon.replace(/^['"]|['"]$/g, '')];
+  const items = [];
+  for (let j = keyIdx + 1; j < lines.length; j += 1) {
+    const line = lines[j];
+    if (line.trim() === '') continue;
+    if (indentOf(line) <= keyIndent) break;
+    const item = /^\s*-\s+(.+?)\s*$/.exec(line);
+    if (item) items.push(stripInlineComment(item[1]).replace(/^['"]|['"]$/g, ''));
+  }
+  return items;
+}
+
 /**
  * Parse a job-level `needs:` (single value, flow array, or block sequence) from
  * a job's code lines.
  */
 function parseJobNeeds(jobLinesArr) {
   for (let i = 0; i < jobLinesArr.length; i += 1) {
-    const m = /^ {4}needs:[ \t]*(.*)$/.exec(jobLinesArr[i]);
-    if (!m) continue;
-    const rest = m[1].trim();
-    if (rest.startsWith('[')) {
-      const inner = rest.replace(/^\[/, '').replace(/\]\s*$/, '');
-      return inner
-        .split(',')
-        .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
-        .filter(Boolean);
-    }
-    if (rest) return [rest.replace(/^['"]|['"]$/g, '')];
-    const items = [];
-    for (let j = i + 1; j < jobLinesArr.length; j += 1) {
-      const line = jobLinesArr[j];
-      if (line.trim() === '') continue;
-      if (indentOf(line) <= 4) break;
-      const item = /^\s*-\s+(.+?)\s*$/.exec(line);
-      if (item) items.push(item[1].replace(/^['"]|['"]$/g, ''));
-    }
-    return items;
+    if (!/^ {4}needs:(?:[ \t]|$)/.test(jobLinesArr[i])) continue;
+    return parseYamlList(jobLinesArr, i, 4) ?? [];
   }
   return [];
 }
 
 /**
- * True iff the workflow triggers on both `pull_request` and `merge_group`
- * without `paths:` or `paths-ignore:` filters on `pull_request`.
+ * True iff the workflow triggers unconditionally on `pull_request` (covering
+ * `main` and opened/synchronize/reopened without path/branch-ignore filters or
+ * inline flow filters) AND on `merge_group`.
  */
 export function workflowIsGating(source) {
   const lines = codeLines(source);
   const onIdx = lines.findIndex((l) => /^on:[ \t]*/.test(l));
   if (onIdx < 0) return false;
-  const inline = lines[onIdx].replace(/^on:[ \t]*/, '').trim();
+  const inline = stripInlineComment(lines[onIdx].replace(/^on:[ \t]*/, ''));
   if (inline) {
+    if (!inline.startsWith('[') || !inline.endsWith(']')) return false;
     const tokens = inline
-      .replace(/^\[/, '')
-      .replace(/\]$/, '')
+      .slice(1, -1)
       .split(',')
       .map((s) => s.trim().replace(/^['"]|['"]$/g, ''));
     return tokens.includes('pull_request') && tokens.includes('merge_group');
@@ -274,55 +295,99 @@ export function workflowIsGating(source) {
   while (end < lines.length && (lines[end].trim() === '' || indentOf(lines[end]) > 0)) end += 1;
   const onLines = lines.slice(onIdx + 1, end);
 
-  let hasPr = false;
-  let hasMg = false;
+  const nonEmptyIndents = onLines.filter((l) => l.trim() !== '').map(indentOf);
+  if (nonEmptyIndents.length === 0) return false;
+  const triggerIndent = Math.min(...nonEmptyIndents);
+
   let prIdx = -1;
-  let prIndent = -1;
+  let mgIdx = -1;
   for (let i = 0; i < onLines.length; i += 1) {
     const l = onLines[i];
-    if (l.trim() === '') continue;
-    const ind = indentOf(l);
-    if (/^\s*pull_request(?::|\s*$)/.test(l) && ind <= 4) {
-      hasPr = true;
-      prIdx = i;
-      prIndent = ind;
-    }
-    if (/^\s*merge_group(?::|\s*$)/.test(l) && ind <= 4) {
-      hasMg = true;
-    }
+    if (l.trim() === '' || indentOf(l) !== triggerIndent) continue;
+    if (/^\s*pull_request(?::|$)/.test(l)) prIdx = i;
+    if (/^\s*merge_group(?::|$)/.test(l)) mgIdx = i;
   }
-  if (!hasPr || !hasMg) return false;
+  if (prIdx < 0 || mgIdx < 0) return false;
+
+  // Validate pull_request trigger value and subkeys
+  const prRest = stripInlineComment(onLines[prIdx].replace(/^\s*pull_request:?/, ''));
+  if (prRest && prRest !== '{}') return false;
   for (let i = prIdx + 1; i < onLines.length; i += 1) {
     const l = onLines[i];
     if (l.trim() === '') continue;
-    if (indentOf(l) <= prIndent) break;
-    if (/^\s*paths(?:-ignore)?:\s*/.test(l)) return false;
+    const ind = indentOf(l);
+    if (ind <= triggerIndent) break;
+    const keyM = /^\s*([A-Za-z_][\w-]*):/.exec(l);
+    if (!keyM) continue;
+    const key = keyM[1];
+    if (key === 'paths' || key === 'paths-ignore' || key === 'branches-ignore') return false;
+    if (key === 'branches') {
+      const branches = parseYamlList(onLines, i, ind);
+      if (!branches || (!branches.includes('main') && !branches.includes('*') && !branches.includes('**'))) {
+        return false;
+      }
+    } else if (key === 'types') {
+      const types = parseYamlList(onLines, i, ind);
+      if (!types || !['opened', 'synchronize', 'reopened'].every((t) => types.includes(t))) {
+        return false;
+      }
+    }
   }
+
+  // Validate merge_group trigger value and subkeys
+  const mgRest = stripInlineComment(onLines[mgIdx].replace(/^\s*merge_group:?/, ''));
+  if (mgRest && mgRest !== '{}') return false;
+  for (let i = mgIdx + 1; i < onLines.length; i += 1) {
+    const l = onLines[i];
+    if (l.trim() === '') continue;
+    const ind = indentOf(l);
+    if (ind <= triggerIndent) break;
+    const keyM = /^\s*([A-Za-z_][\w-]*):/.exec(l);
+    if (!keyM) continue;
+    if (keyM[1] === 'types') {
+      const types = parseYamlList(onLines, i, ind);
+      if (!types || !types.includes('checks_requested')) return false;
+    }
+  }
+
   return true;
 }
 
 /** Parse top-level jobs under `jobs:` with gating metadata. */
 export function parseWorkflowJobs(source) {
   const lines = codeLines(source);
-  const jobsIdx = lines.findIndex((l) => /^jobs:\s*$/.test(l));
+  const jobsIdx = lines.findIndex((l) => /^jobs:(?:\s+#.*)?\s*$/.test(l));
   if (jobsIdx < 0) return [];
   const jobs = [];
   for (let i = jobsIdx + 1; i < lines.length; i += 1) {
-    const m = /^ {2}([A-Za-z_][\w-]*):\s*$/.exec(lines[i]);
+    const m = /^ {2}([A-Za-z_][\w-]*):(?:\s+#.*)?\s*$/.exec(lines[i]);
     if (!m) {
       if (lines[i].trim() !== '' && indentOf(lines[i]) === 0) break;
       continue;
     }
     const id = m[1];
     let end = i + 1;
-    while (end < lines.length && !/^ {2}[A-Za-z_][\w-]*:\s*$/.test(lines[end]) && !(lines[end].trim() !== '' && indentOf(lines[end]) === 0)) {
+    while (
+      end < lines.length &&
+      !/^ {2}[A-Za-z_][\w-]*:(?:\s+#.*)?\s*$/.test(lines[end]) &&
+      !(lines[end].trim() !== '' && indentOf(lines[end]) === 0)
+    ) {
       end += 1;
     }
     const block = lines.slice(i, end);
-    const continueOnError = block.some((l) => /^ {4}continue-on-error:\s*(?!false\b)\S/.test(l));
-    const hasIf = block.some((l) => /^ {4}if:\s*\S/.test(l));
+    let continueOnError = false;
+    const ifExprs = [];
+    for (let k = 1; k < block.length; k += 1) {
+      const l = block[k];
+      if (/^ {4}continue-on-error:/.test(l)) {
+        const val = stripInlineComment(l.replace(/^ {4}continue-on-error:/, ''));
+        if (val !== 'false') continueOnError = true;
+      } else if (/^ {4}if:/.test(l)) {
+        ifExprs.push(stripInlineComment(l.replace(/^ {4}if:/, '')));
+      }
+    }
     const needs = parseJobNeeds(block);
-    jobs.push({ id, startLine: i, lines: block, continueOnError, hasIf, needs });
+    jobs.push({ id, startLine: i, lines: block, continueOnError, ifExprs, needs });
     i = end - 1;
   }
   return jobs;
@@ -330,7 +395,7 @@ export function parseWorkflowJobs(source) {
 
 /** Extract non-swallowed, non-conditionally-skipped run commands from a job block. */
 function gatingRunCommandsForJob(job) {
-  const stepsIdx = job.lines.findIndex((l) => /^ {4}steps:\s*$/.test(l));
+  const stepsIdx = job.lines.findIndex((l) => /^ {4}steps:(?:\s+#.*)?\s*$/.test(l));
   if (stepsIdx < 0) return [];
   const stepBlocks = [];
   let cur = null;
@@ -348,26 +413,42 @@ function gatingRunCommandsForJob(job) {
 
   const runs = [];
   for (const step of stepBlocks) {
-    const stepSwallowed = step.lines.some(
-      (l) =>
-        /^ {6}(?:- |  )continue-on-error:\s*(?!false\b)\S/.test(l) ||
-        /[{,]\s*continue-on-error:\s*(?!false\b)[^},]+/.test(l),
-    );
-    if (stepSwallowed) continue;
-    const stepIfLine = step.lines.find(
-      (l) => /^ {6}(?:- |  )if:\s*\S/.test(l) || /[{,]\s*if:\s*[^},]+/.test(l),
-    );
-    if (stepIfLine) {
-      let expr = '';
-      const mBlock = /^ {6}(?:- |  )if:\s*(.*)$/.exec(stepIfLine);
-      if (mBlock) {
-        expr = mBlock[1].trim();
-      } else {
-        const mFlow = /[{,]\s*if:\s*([^},]+)/.exec(stepIfLine);
-        expr = mFlow ? mFlow[1].trim() : '';
+    let rejected = false;
+    const first = step.lines[0];
+    // Handle single-line flow-mapping step: `- { name: flow, run: ... }`
+    if (/^ {6}-\s*\{/.test(first)) {
+      const coeFlow = /[{,]\s*continue-on-error:\s*([^},]*)/.exec(first);
+      if (coeFlow && stripInlineComment(coeFlow[1]) !== 'false') rejected = true;
+      const ifFlow = /[{,]\s*if:\s*([^},]*)/.exec(first);
+      if (ifFlow && !isNotCancelledExpr(stripInlineComment(ifFlow[1]))) rejected = true;
+    } else {
+      // Inspect only real step-level YAML key lines (skipping block-scalar bodies like `run: |`).
+      for (let k = 0; k < step.lines.length; k += 1) {
+        const l = step.lines[k];
+        const keyM = /^ {6}(?:- |  )([A-Za-z_][\w-]*):(.*)$/.exec(l);
+        if (!keyM) continue;
+        const key = keyM[1];
+        const val = stripInlineComment(keyM[2]);
+        if (key === 'continue-on-error') {
+          if (val !== 'false') {
+            rejected = true;
+            break;
+          }
+        } else if (key === 'if') {
+          if (!isNotCancelledExpr(val)) {
+            rejected = true;
+            break;
+          }
+        }
+        // Skip block-scalar body lines indented deeper than the step key (> 8 spaces)
+        if (/^[|>][+-]?$/.test(val)) {
+          while (k + 1 < step.lines.length && (step.lines[k + 1].trim() === '' || indentOf(step.lines[k + 1]) > 8)) {
+            k += 1;
+          }
+        }
       }
-      if (!/^(?:\$\{\{\s*)?!cancelled\(\)(?:\s*\}\})?$/.test(expr)) continue;
     }
+    if (rejected) continue;
     for (const r of runCommands(step.lines.join('\n'))) {
       runs.push({ line: job.startLine + step.startOffset + r.line, text: r.text });
     }
@@ -377,34 +458,42 @@ function gatingRunCommandsForJob(job) {
 
 /**
  * Return the gating job blocks in a workflow that may credit script specs:
- *   - Workflow must trigger on both `pull_request` (no `paths:` filter) and `merge_group`.
- *   - `agent-control-worker-proof.yml`: `portable` and `gate` (unconditional) plus
- *     `suites` (D-279 input-gated Windows suite aggregated by required `windows` job).
- *   - `ci-cd.yml` (and any standard verdict workflow): ONLY jobs listed in `ci-verdict`'s
- *     `needs:` with no job-level `continue-on-error: true` and no job-level `if:`.
+ *   - Workflow name must be in REQUIRED_GATING_WORKFLOWS (`ci-cd.yml` or
+ *     `agent-control-worker-proof.yml`) and trigger unconditionally on both
+ *     `pull_request` (including `main`) and `merge_group`.
+ *   - `agent-control-worker-proof.yml`: `windows` aggregator must have no
+ *     `continue-on-error`, `if: always()` (or none), and need `gate`, `suites`,
+ *     `negative-controls`; `portable`/`gate` must be unconditional; `suites`
+ *     must need `gate` and carry `if: needs.gate.outputs.run == 'true'`.
+ *   - `ci-cd.yml`: `ci-verdict` must have no `continue-on-error` and `if: always()`
+ *     (or none); ONLY jobs listed in `ci-verdict.needs` with no job-level
+ *     `continue-on-error` and no job-level `if:` are credited.
  */
 export function gatingJobsForWorkflow(name, source) {
+  if (!REQUIRED_GATING_WORKFLOWS.has(name)) return [];
   if (!workflowIsGating(source)) return [];
   const jobs = parseWorkflowJobs(source);
   const byId = new Map(jobs.map((j) => [j.id, j]));
 
   if (name === 'agent-control-worker-proof.yml') {
     const win = byId.get('windows');
-    if (!win || win.continueOnError) return [];
+    if (!win || win.continueOnError || !win.ifExprs.every(isAlwaysExpr)) return [];
     const winNeeds = new Set(win.needs);
-    if (!winNeeds.has('gate') || !winNeeds.has('suites')) return [];
+    if (!winNeeds.has('gate') || !winNeeds.has('suites') || !winNeeds.has('negative-controls')) return [];
     return jobs.filter((j) => {
       if (j.continueOnError) return false;
-      if (j.id === 'portable' || j.id === 'gate') return !j.hasIf;
-      if (j.id === 'suites') return true;
+      if (j.id === 'portable' || j.id === 'gate') return j.ifExprs.length === 0;
+      if (j.id === 'suites') {
+        return j.needs.includes('gate') && j.ifExprs.length === 1 && isGateRunTrueExpr(j.ifExprs[0]);
+      }
       return false;
     });
   }
 
   const verdict = byId.get('ci-verdict');
-  if (!verdict || verdict.continueOnError) return [];
+  if (!verdict || verdict.continueOnError || !verdict.ifExprs.every(isAlwaysExpr)) return [];
   const needed = new Set(verdict.needs);
-  return jobs.filter((j) => needed.has(j.id) && !j.continueOnError && !j.hasIf);
+  return jobs.filter((j) => needed.has(j.id) && !j.continueOnError && j.ifExprs.length === 0);
 }
 
 /** For each spec: the `<workflow>:<line>` gating run lines that run it (empty when none). */
@@ -496,7 +585,7 @@ describe('script-specs-in-ci: every scripts/** node:test spec runs in a workflow
 describe('script-specs-in-ci: negative controls', () => {
   const sources = workflowSources();
   const gatingWf = (stepsBlock) => ({
-    'x.yml': [
+    'ci-cd.yml': [
       'on: [pull_request, merge_group]',
       'jobs:',
       '  j:',
@@ -529,8 +618,8 @@ describe('script-specs-in-ci: negative controls', () => {
     const wf = gatingWf(['      - run: node --test scripts/x/*.spec.mjs scripts/y/b.spec.mjs']);
     const specs = ['scripts/x/a.spec.mjs', 'scripts/x/sub/c.spec.mjs', 'scripts/y/b.spec.mjs'];
     const { covered, problems } = census(specs, wf, {});
-    assert.deepEqual(covered['scripts/x/a.spec.mjs'], ['x.yml:5']);
-    assert.deepEqual(covered['scripts/y/b.spec.mjs'], ['x.yml:5']);
+    assert.deepEqual(covered['scripts/x/a.spec.mjs'], ['ci-cd.yml:5']);
+    assert.deepEqual(covered['scripts/y/b.spec.mjs'], ['ci-cd.yml:5']);
     assert.deepEqual(covered['scripts/x/sub/c.spec.mjs'], []);
     assert.deepEqual(problems, [
       'scripts/x/sub/c.spec.mjs: run by no gating workflow job (no gating node --test line names it or <its dir>/*.spec.mjs)',
@@ -557,15 +646,15 @@ describe('script-specs-in-ci: negative controls', () => {
     const specs = ['scripts/a/one.spec.mjs', 'scripts/b/two.spec.mjs', 'scripts/c/three.spec.mjs'];
     const { covered, problems } = census(specs, wf, {});
     assert.deepEqual(problems, []);
-    assert.deepEqual(covered['scripts/a/one.spec.mjs'], ['x.yml:5']);
-    assert.deepEqual(covered['scripts/b/two.spec.mjs'], ['x.yml:5']);
-    assert.deepEqual(covered['scripts/c/three.spec.mjs'], ['x.yml:9']);
+    assert.deepEqual(covered['scripts/a/one.spec.mjs'], ['ci-cd.yml:5']);
+    assert.deepEqual(covered['scripts/b/two.spec.mjs'], ['ci-cd.yml:5']);
+    assert.deepEqual(covered['scripts/c/three.spec.mjs'], ['ci-cd.yml:9']);
   });
 
   it('an inline shell comment after the patterns is not a pattern', () => {
     const wf = gatingWf(['      - run: node --test scripts/x/a.spec.mjs # not scripts/y/b.spec.mjs']);
     const { covered } = census(['scripts/x/a.spec.mjs', 'scripts/y/b.spec.mjs'], wf, {});
-    assert.deepEqual(covered['scripts/x/a.spec.mjs'], ['x.yml:5']);
+    assert.deepEqual(covered['scripts/x/a.spec.mjs'], ['ci-cd.yml:5']);
     assert.deepEqual(covered['scripts/y/b.spec.mjs'], []);
     assert.deepEqual(nodeTestPatterns('node --test scripts/x/a.spec.mjs # not scripts/y/b.spec.mjs'), ['scripts/x/a.spec.mjs']);
   });
@@ -583,7 +672,7 @@ describe('script-specs-in-ci: negative controls', () => {
     assert.deepEqual(covered['scripts/y/b.spec.mjs'], []);
   });
 
-  it('non-gating jobs, path-filtered workflows, missing merge_group, job if, and step continue-on-error are never credited (P300)', () => {
+  it('non-gating jobs, path/branch/type filters, multiline if/continue-on-error, name spoofs, verdict/worker-proof if:false, unrequired workflows, and || true / | cat are never credited (P300)', () => {
     const wf = {
       'ci-cd.yml': [
         'on:',
@@ -597,49 +686,71 @@ describe('script-specs-in-ci: negative controls', () => {
         '      - name: swallowed step',
         '        continue-on-error: true',
         '        run: node --test scripts/x/swallowed-step.spec.mjs',
-        '      - name: conditional step',
-        '        if: github.event_name == \'workflow_dispatch\'',
-        '        run: node --test scripts/x/cond-step.spec.mjs',
-        '  cond-job:',
-        '    if: github.ref == \'refs/heads/main\'',
+        '      - name: "Run { if: !cancelled() }"',
+        '        if: false',
+        '        run: node --test scripts/x/spoofed-if.spec.mjs',
+        '      - name: multiline if step',
+        '        if:',
+        '          false',
+        '        run: node --test scripts/x/ml-step-if.spec.mjs',
+        '      - name: multiline coe step',
+        '        continue-on-error:',
+        '          true',
+        '        run: node --test scripts/x/ml-step-coe.spec.mjs',
+        '      - run: node --test scripts/x/or-true.spec.mjs || true',
+        '      - run: node --test scripts/x/piped.spec.mjs | cat',
+        '  ml-job:',
+        '    if:',
+        '      false',
         '    steps:',
-        '      - run: node --test scripts/x/cond-job.spec.mjs',
+        '      - run: node --test scripts/x/ml-job-if.spec.mjs',
+        '  ml-coe-job:',
+        '    continue-on-error:',
+        '      true',
+        '    steps:',
+        '      - run: node --test scripts/x/ml-job-coe.spec.mjs',
         '  advisory:',
         '    steps:',
         '      - run: node --test scripts/x/advisory.spec.mjs',
         '  ci-verdict:',
-        '    needs: [gated, cond-job]',
+        '    needs: [gated, ml-job, ml-coe-job]',
         '    if: always()',
         '    steps:',
         '      - run: echo ok',
         '',
       ].join('\n'),
-      'path-filtered.yml': [
+      'unrequired-fake.yml': [
+        'on: [pull_request, merge_group]',
+        'jobs:',
+        '  j:',
+        '    steps:',
+        '      - run: node --test scripts/x/unrequired.spec.mjs',
+        '  ci-verdict:',
+        '    needs: [j]',
+        '    if: always()',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+      'agent-control-worker-proof.yml': [
         'on:',
         '  pull_request:',
-        '    paths:',
-        '      - scripts/**',
+        '    types: [opened, synchronize, reopened]',
         '  merge_group: {}',
         'jobs:',
-        '  j:',
+        '  gate:',
         '    steps:',
-        '      - run: node --test scripts/x/path-filtered.spec.mjs',
-        '  ci-verdict:',
-        '    needs: [j]',
-        '    if: always()',
+        '      - run: echo gate',
+        '  suites:',
+        '    needs: [gate]',
+        '    if: false',
         '    steps:',
-        '      - run: echo ok',
-        '',
-      ].join('\n'),
-      'no-merge-group.yml': [
-        'on:',
-        '  pull_request: {}',
-        'jobs:',
-        '  j:',
+        '      - run: node --test scripts/x/wp-suites-false.spec.mjs',
+        '  negative-controls:',
         '    steps:',
-        '      - run: node --test scripts/x/no-mg.spec.mjs',
-        '  ci-verdict:',
-        '    needs: [j]',
+        '      - run: echo nc',
+        '  windows:',
+        '    needs: [gate, suites, negative-controls]',
         '    if: always()',
         '    steps:',
         '      - run: echo ok',
@@ -649,18 +760,51 @@ describe('script-specs-in-ci: negative controls', () => {
     const specs = [
       'scripts/x/good.spec.mjs',
       'scripts/x/swallowed-step.spec.mjs',
-      'scripts/x/cond-step.spec.mjs',
-      'scripts/x/cond-job.spec.mjs',
+      'scripts/x/spoofed-if.spec.mjs',
+      'scripts/x/ml-step-if.spec.mjs',
+      'scripts/x/ml-step-coe.spec.mjs',
+      'scripts/x/or-true.spec.mjs',
+      'scripts/x/piped.spec.mjs',
+      'scripts/x/ml-job-if.spec.mjs',
+      'scripts/x/ml-job-coe.spec.mjs',
       'scripts/x/advisory.spec.mjs',
-      'scripts/x/path-filtered.spec.mjs',
-      'scripts/x/no-mg.spec.mjs',
+      'scripts/x/unrequired.spec.mjs',
+      'scripts/x/wp-suites-false.spec.mjs',
     ];
     const { covered, problems } = census(specs, wf, {});
     assert.equal(covered['scripts/x/good.spec.mjs'].length, 1);
     for (const bad of specs.slice(1)) {
       assert.deepEqual(covered[bad], [], `${bad} must not be credited`);
     }
-    assert.equal(problems.length, 6);
+    assert.equal(problems.length, specs.length - 1);
+
+    // Workflow trigger bypass controls
+    assert.equal(workflowIsGating('on:\n  pull_request: { paths: ["scripts/**"] }\n  merge_group: {}\n'), false);
+    assert.equal(workflowIsGating('on:\n  pull_request:\n    branches-ignore: [main]\n  merge_group: {}\n'), false);
+    assert.equal(workflowIsGating('on:\n  pull_request:\n    branches: [release-only]\n  merge_group: {}\n'), false);
+    assert.equal(workflowIsGating('on:\n  pull_request:\n    types: [closed]\n  merge_group: {}\n'), false);
+    assert.equal(
+      workflowIsGating('on:\n  workflow_dispatch:\n    inputs:\n      pull_request: {}\n      merge_group: {}\n'),
+      false,
+    );
+
+    // ci-verdict with if: false must not credit any job
+    const verdictDisabled = {
+      'ci-cd.yml': [
+        'on: [pull_request, merge_group]',
+        'jobs:',
+        '  j:',
+        '    steps:',
+        '      - run: node --test scripts/x/a.spec.mjs',
+        '  ci-verdict:',
+        '    needs: [j]',
+        '    if: false',
+        '    steps:',
+        '      - run: echo ok',
+        '',
+      ].join('\n'),
+    };
+    assert.deepEqual(coverage(['scripts/x/a.spec.mjs'], verdictDisabled)['scripts/x/a.spec.mjs'], []);
   });
 
   it('node as the command, behind env assignments, timeout or pnpm exec, counts; node flags with a separate value fail closed', () => {
@@ -737,7 +881,7 @@ describe('script-specs-in-ci: negative controls', () => {
     const stale = census(['scripts/x/a.spec.mjs'], wf, { 'scripts/gone/z.spec.mjs': 'was removed' }).problems;
     assert.deepEqual(stale, ['EXEMPT scripts/gone/z.spec.mjs: not a tracked spec (stale entry; remove it)']);
     const needless = census(['scripts/x/a.spec.mjs'], wf, { 'scripts/x/a.spec.mjs': 'no longer true' }).problems;
-    assert.deepEqual(needless, ['EXEMPT scripts/x/a.spec.mjs: run by x.yml:5 (needless entry; remove it)']);
+    assert.deepEqual(needless, ['EXEMPT scripts/x/a.spec.mjs: run by ci-cd.yml:5 (needless entry; remove it)']);
     const silent = census(['scripts/x/a.spec.mjs', 'scripts/q/q.spec.mjs'], wf, { 'scripts/q/q.spec.mjs': '' }).problems;
     assert.deepEqual(silent, ['EXEMPT scripts/q/q.spec.mjs: no reason']);
   });

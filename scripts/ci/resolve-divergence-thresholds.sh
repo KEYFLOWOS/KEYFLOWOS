@@ -131,9 +131,16 @@ fi
 is_valid_iso_date() {
   local d="$1"
   [[ "$d" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || return 1
-  local normalized
-  normalized=$(date -u -d "$d" +%Y-%m-%d 2>/dev/null || true)
-  [[ "$normalized" == "$d" ]]
+  local normalized=""
+  if normalized=$(date -u -d "$d" +%Y-%m-%d 2>/dev/null); then
+    [[ "$normalized" == "$d" ]]
+    return $?
+  fi
+  if normalized=$(date -u -j -f "%Y-%m-%d" "$d" +%Y-%m-%d 2>/dev/null); then
+    [[ "$normalized" == "$d" ]]
+    return $?
+  fi
+  return 1
 }
 
 apply_match() {
