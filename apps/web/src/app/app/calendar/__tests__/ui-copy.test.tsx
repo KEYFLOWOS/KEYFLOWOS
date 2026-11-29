@@ -19,6 +19,7 @@
  *          booking staff are people you schedule, not app logins, and did not point to Settings > Team for logins;
  *          it called them "team members", the name Settings > Team gives app logins.
  *   UC-10  The Settings tab strip named the page "L4 AI" (and its continuity header "Configure L4 AI").
+ *   UC-11  The breadcrumb on Settings > KEY read "Settings > Ai" (the route segment, title-cased).
  *   UC-09  At phone width the Setup tabs hide their text label, so the Staff tab had no name (J10 at 375px).
  *
  * The client calls are stubbed at @/lib/client (the payload the sheet sends is what is checked) and the toast at
@@ -70,6 +71,7 @@ import { setCachedBusiness, setStoredBusinessId } from "@/lib/workspace";
 import { CreateEventDialog } from "../create-event-dialog";
 import AiSettingsPage from "../../settings/ai/page";
 import SettingsLayout from "../../settings/layout";
+import { OriginAwareBreadcrumbs } from "@/components/ui/origin-aware-breadcrumbs";
 import CatalogCapacityTab from "../../bookings/components/catalog-capacity-tab";
 
 const BUSINESS = "biz_ui_copy_1";
@@ -321,6 +323,17 @@ describe("SWP-UI-COPY: the Settings tab strip", () => {
     await waitFor(() => expect(aiTab(), "the tab for /app/settings/ai is drawn").toHaveLength(1));
     expect(aiTab()[0].textContent ?? "", "the tab's name").toMatch(/KEY AI/);
     expect(document.body.textContent ?? "", "an internal tier name anywhere in the strip").not.toMatch(/\bL4\b/);
+  });
+});
+
+describe("SWP-UI-COPY: the breadcrumb on Settings > KEY", () => {
+  it("UC-11 RED-BEFORE: the last crumb is the page's name, not the route segment 'Ai'", () => {
+    // next/navigation is mocked above with usePathname() === "/app/settings/ai".
+    render(<OriginAwareBreadcrumbs />);
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    const text = (nav.textContent ?? "").replace(/\s+/g, " ");
+    expect(text).toMatch(/Settings.*KEY AI/);
+    expect(text, "the raw segment").not.toMatch(/\bAi\b/);
   });
 });
 
