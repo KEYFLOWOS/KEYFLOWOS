@@ -16,6 +16,8 @@
  *   OD-07  RED-BEFORE  Space on a focus view card opens the customer's page, exactly once
  *   OD-08  control     in the list view the cards are not tab stops: the listbox is the one tab stop, and Enter on it
  *                      selects the focused customer in place, once (a second toggle would deselect), with no navigation
+ *   OD-09  control     a key pressed on a link inside a focus card (its email, phone or WhatsApp) is that link's: the
+ *                      card does not open; without openOnKey the card takes no keys at all
  *
  * ContactsPage renders for real inside the app's providers (as focus-view-open.test.tsx mounts it); only fetch, the
  * Next router and the email composer are stubbed.
@@ -41,6 +43,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/components/email/compose-context", () => ({ useCompose: () => ({ open: () => {} }) }));
 
 import ContactsPage from "../../contacts/page";
+import { ContactCard } from "@/components/contacts/contact-card";
 import { NavigationContextProvider } from "@/lib/navigation-context";
 import { AiContextProvider } from "@/contexts/ai-context";
 import { NotesProvider } from "@/components/keyflow/notes-context";
@@ -213,4 +216,28 @@ describe("FU-CONTACTS-OPEN-DOORS: every door to a customer on the Customers page
     expect(screen.getAllByRole("option", { name: /baker/i }).some((o) => o.getAttribute("aria-selected") === "true"), "selected once, not toggled back").toBe(true);
     expect(pagePushes()).toEqual([]);
   });
+
+  it("OD-09 control: a key on a link inside a focus card is the link's; without openOnKey the card takes no keys", () => {
+    const onClick = vi.fn();
+    const cat = { id: "c_od_cat", firstName: "Cat", lastName: "Cole", status: "LEAD", email: "cat@od.test", phone: "+18685550100" };
+    const { unmount } = render(<ContactCard contact={cat} onClick={onClick} openOnKey />);
+    const card = screen.getByRole("button", { name: /^cat cole - lead$/i });
+    const inner = [...card.querySelectorAll<HTMLElement>("a")];
+    expect(inner.length, "the card shows its contact links").toBeGreaterThan(0);
+    for (const link of inner) {
+      fireEvent.keyDown(link, { key: "Enter" });
+      fireEvent.keyDown(link, { key: " " });
+    }
+    expect(onClick).not.toHaveBeenCalled();
+    fireEvent.keyDown(card, { key: "Enter" });
+    fireEvent.keyDown(card, { key: "a" });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    unmount();
+    render(<ContactCard contact={cat} onClick={onClick} />);
+    const option = screen.getByRole("option", { name: /^cat cole - lead$/i });
+    expect(option.hasAttribute("tabindex")).toBe(false);
+    fireEvent.keyDown(option, { key: "Enter" });
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
 });
+

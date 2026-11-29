@@ -73,7 +73,7 @@ describe("V1-89 ST-1 deal views render a deal listed without its contact", () =>
     expect(screen.getByText("V89 hidden-contact deal")).toBeInTheDocument();
     expect(screen.getByText("V89 shown-contact deal")).toBeInTheDocument();
     expect(screen.getByText("Team Contact")).toBeInTheDocument();
-    expect(contactLinks(container)).toEqual(["/app/crm?contactId=c_team"]);
+    expect(contactLinks(container)).toEqual(["/app/crm/contacts/c_team"]);
     expect(container.innerHTML).not.toContain("contactId=null");
   });
 
@@ -86,7 +86,7 @@ describe("V1-89 ST-1 deal views render a deal listed without its contact", () =>
     expect(hiddenRow!.querySelector("a")).toBeNull();
     expect(hiddenRow!.textContent).toContain("—");
     expect(screen.getByText("Team Contact")).toBeInTheDocument();
-    expect(contactLinks(container)).toEqual(["/app/crm?contactId=c_team"]);
+    expect(contactLinks(container)).toEqual(["/app/crm/contacts/c_team"]);
     expect(container.innerHTML).not.toContain("contactId=null");
   });
 

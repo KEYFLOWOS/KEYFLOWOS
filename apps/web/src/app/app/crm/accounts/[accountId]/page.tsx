@@ -121,7 +121,7 @@ export default function AccountDetailPage() {
                   {contacts.map((c) => (
                   <tr key={c.id} className="border-t border-border first:border-0">
                     <td className="p-2">
-                      <Link href={`/app/crm?contactId=${c.id}`} className="font-medium text-[hsl(var(--kf-accent2))] hover:underline">
+                      <Link href={`/app/crm/contacts/${encodeURIComponent(c.id)}`} className="font-medium text-[hsl(var(--kf-accent2))] hover:underline">
                         {c.displayName || `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim() || c.email || "Contact"}
                       </Link>
                       {c.jobTitle && <div className="text-xs text-muted-foreground">{c.jobTitle}</div>}

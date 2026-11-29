@@ -160,7 +160,7 @@ export function DealsListView({ businessId, loading, deals, stages, reasons, onC
                     </td>
                     <td className="p-2">
                       {d.contact ? (
-                        <Link href={`/app/crm?contactId=${d.contactId}`} className="text-xs text-[hsl(var(--kf-accent2))] hover:underline">
+                        <Link href={`/app/crm/contacts/${encodeURIComponent(d.contact.id)}`} className="text-xs text-[hsl(var(--kf-accent2))] hover:underline">
                           {d.contact.displayName || `${d.contact.firstName ?? ""} ${d.contact.lastName ?? ""}`.trim() || d.contact.email || "Contact"}
                         </Link>
                       ) : <span className="text-xs text-muted-foreground">—</span>}

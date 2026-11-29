@@ -158,7 +158,7 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
     favoriteIds, favoriteContacts, handleToggleFavorite,
     setShowBroadcast,
     detailPanelProps,
-    loadContacts, loadFlowData, selectContact, toggleContact, clearSelectedContact,
+    loadContacts, loadFlowData, selectContact, toggleContact, clearSelectedContact, openContactPage,
     handleSubmitContact, handleImportFile, handleImportLink, handleDeviceImport,
     handleToggleSelect, handleTogglePin,
     handleDeleteContact, handleQuickAction,
@@ -302,6 +302,14 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
     }
   }, [clearSelectedContact]);
 
+  // FU-CONTACTS-OPEN-DOORS (journey C4): only the list view has the side panel, so a customer chosen anywhere else
+  // opens their page; in the list view the favorites strip still selects in place, as the list's own rows do.
+  const openFavorite = useCallback(
+    (contactId: string) => (viewMode === "list" ? selectContact(contactId) : openContactPage(contactId)),
+    [viewMode, selectContact, openContactPage],
+  );
+  const openRowContact = useCallback((contactId: string) => openContactPage(contactId), [openContactPage]);
+
   const expandedPanel = useMemo(
     () => (selectedContactId && detailPanelProps.contact
       ? <PipelineDetailPanel {...detailPanelProps} onClose={handleDetailClose} />
@@ -346,8 +354,8 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
                   key={c.id}
                   role="button"
                   tabIndex={0}
-                  onClick={() => selectContact(c.id)}
-                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectContact(c.id); } }}
+                  onClick={() => openFavorite(c.id)}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFavorite(c.id); } }}
                   className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border transition-all hover:bg-white/[0.03] cursor-pointer ${
                     selectedContactId === c.id
                       ? "border-[hsl(var(--kf-accent1))]/50 bg-[hsl(var(--kf-accent1))]/[0.06]"
@@ -614,7 +622,7 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
             onRefresh={handleRefresh}
             activeListId={activeListId}
             onSelectList={(listId, contactIds) => { setActiveListId(listId); setActiveListContactIds(contactIds ?? null); }}
-            onSelectContact={selectContact}
+            onSelectContact={openRowContact}
             favoriteIds={favoriteIds}
             onToggleFavorite={handleToggleFavorite}
             search={searchInput}
