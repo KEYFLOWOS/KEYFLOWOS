@@ -1330,6 +1330,7 @@ export class IdentityController {
       avatarUrl: body.avatarUrl,
       company: body.company,
       referralCode: body.referralCode,
+      currency: body.currency,
       // D-97 (W8-RISC-SIGNIN-CUTOFF) / W7-RISC-REVOKE review SEC-W7RR-1: the
       // identity-provider links persisted for RISC come from the VERIFIED
       // provider record of the token's own subject, never from

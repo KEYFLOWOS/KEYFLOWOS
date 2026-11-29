@@ -30,6 +30,8 @@
  * The writers outside this service (the tRPC create, the waitlist offer and
  * the calendar write-back) do not go through the guard yet: V1-27.
  */
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
 import { BookingsService } from './bookings.service';
 
@@ -92,8 +94,6 @@ async function checkOverlap(h: ReturnType<typeof harness>, bufferMins: number | 
 
 describe('the source enforces overlap unconditionally', () => {
   const src = (() => {
-    const fs = require('node:fs') as typeof import('node:fs');
-    const path = require('node:path') as typeof import('node:path');
     return fs.readFileSync(path.join(__dirname, 'bookings.service.ts'), 'utf8');
   })();
 
@@ -193,8 +193,6 @@ describe('a service with no buffer still refuses an occupied slot', () => {
  */
 describe('the free-slot API answers with the same rule the writes enforce', () => {
   const src = (() => {
-    const fs = require('node:fs') as typeof import('node:fs');
-    const path = require('node:path') as typeof import('node:path');
     return fs.readFileSync(path.join(__dirname, 'bookings.service.ts'), 'utf8');
   })();
 
@@ -225,8 +223,6 @@ describe('the free-slot API answers with the same rule the writes enforce', () =
   it('the route parses the date as local, not UTC', () => {
     // `new Date('2026-12-15')` is UTC midnight, which in UTC-4 is the 14th at
     // 20:00 — measured: asking for the 15th returned the 14th's slots.
-    const fs = require('node:fs') as typeof import('node:fs');
-    const path = require('node:path') as typeof import('node:path');
     const ctrl = fs.readFileSync(path.join(__dirname, 'bookings.controller.ts'), 'utf8');
     const at = ctrl.indexOf('async publicAvailableSlots(');
     expect(at, 'route not found').toBeGreaterThan(-1);

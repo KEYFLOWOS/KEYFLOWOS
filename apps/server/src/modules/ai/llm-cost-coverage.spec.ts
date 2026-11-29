@@ -33,7 +33,7 @@ function directModels(): string[] {
   const files = ['ai-usage.service.ts', 'semantic-memory.service.ts'];
   const found = new Set<string>();
   for (const f of files) {
-    let src = '';
+    let src: string;
     try {
       src = readFileSync(join(__dirname, f), 'utf8');
     } catch {
