@@ -320,8 +320,8 @@ beforeAll(async () => {
   await m(ID.ownerB, 'OWNER', undefined, ID.bizB);
   await coa.ensureDefaults(ID.biz);
   await coa.ensureDefaults(ID.bizB);
-  for (const key of ['BANK', 'CASH', 'OWNER_EQUITY']) COA[key] = (await coa.getBySystemKey(ID.biz, key)).id;
-  coaB = (await coa.getBySystemKey(ID.bizB, 'BANK')).id;
+  for (const key of ['BANK', 'CASH', 'OWNER_EQUITY']) COA[key] = (await coa.getBySystemKey(ID.biz, key))!.id;
+  coaB = (await coa.getBySystemKey(ID.bizB, 'BANK'))!.id;
 
   // Figures the reads would carry.
   ROW.bank = (await db.financialAccount.create({

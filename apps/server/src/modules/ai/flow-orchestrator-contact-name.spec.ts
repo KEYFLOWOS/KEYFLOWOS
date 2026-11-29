@@ -16,7 +16,7 @@ function makeFlow(overrides: {
   createBooking?: ReturnType<typeof vi.fn>;
   addToWaitlist?: ReturnType<typeof vi.fn>;
 }) {
-  const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService & Record<string, unknown>;
+  const flow = Object.create(FlowOrchestratorService.prototype) as Record<string, unknown>;
   flow.prisma = {
     client: {
       contact: {
@@ -38,7 +38,7 @@ function makeFlow(overrides: {
 }
 
 async function invokeTool(
-  flow: FlowOrchestratorService & Record<string, unknown>,
+  flow: Record<string, unknown>,
   toolName: string,
   args: Record<string, unknown>,
 ) {

@@ -1312,7 +1312,7 @@ describe('R0-CMF5 a Gmail callback links nothing; the owner who started it confi
   it('[R0-CMF5-B15] the confirm route refuses (400) a confirmation with no pending id, or with a pending id that is not a string, and links nothing', async () => {
     await clearMailbox(ID.bizTwo);
     for (const bad of [undefined, '', 42, { not: 'x' }, ['x']]) {
-      const res = await confirm(ID.bizTwo, bad, ID.owner);
+      const res = await confirm(ID.bizTwo, bad, ID.owner, undefined);
       expect(res.status, JSON.stringify({ bad, body: res.body })).toBe(400);
     }
     expect((await mailboxOf(ID.bizTwo)).email).toBeNull();
