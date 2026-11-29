@@ -105,34 +105,102 @@ export function mergeQueueProblems(workflowTexts) {
 
   // P317a: branch-divergence.yml must execute a real divergence check on merge_group
   // (not skip every divergence job and report a green no-op).
+  const isUnnegatedMergeGroupExpr = (expr) => {
+    const trimmed = String(expr || '')
+      .trim()
+      .replace(/^\$\{\{\s*/, '')
+      .replace(/\s*\}\}$/, '')
+      .trim();
+    if (trimmed === '') return true;
+    // Split top-level disjunctions (`||`): at least one branch must be an exact,
+    // unnegated `github.event_name == 'merge_group'` (not `false && ...` or `!=`).
+    return trimmed.split('||').some((branch) => {
+      const b = branch.trim();
+      return /^github\.event_name\s*==\s*['"]merge_group['"]$/.test(b);
+    });
+  };
+  const stepRunsOnMergeGroup = (step) => {
+    if (!step || typeof step !== 'object') return false;
+    if (step.if === undefined) return true;
+    if (typeof step.if !== 'string') return false;
+    const trimmed = step.if
+      .trim()
+      .replace(/^\$\{\{\s*/, '')
+      .replace(/\s*\}\}$/, '')
+      .trim();
+    if (trimmed === 'always()' || trimmed === 'success()') return true;
+    return isUnnegatedMergeGroupExpr(trimmed);
+  };
+  const hasUncommentedScriptCall = (runText, pattern) => {
+    if (typeof runText !== 'string') return false;
+    return runText
+      .split('\n')
+      .map((line) => line.replace(/#.*$/, '').trim())
+      .some((line) => line.length > 0 && pattern.test(line));
+  };
+  const envOrWithIncludes = (step, needle) => {
+    const envVals = step?.env && typeof step.env === 'object' ? Object.values(step.env) : [];
+    const withVals = step?.with && typeof step.with === 'object' ? Object.values(step.with) : [];
+    return [...envVals, ...withVals].some((v) => typeof v === 'string' && v.includes(needle));
+  };
+
   const bdJobs = bdDoc?.jobs && typeof bdDoc.jobs === 'object' ? bdDoc.jobs : {};
   const mergeGroupDivergenceJobs = Object.entries(bdJobs).filter(([, job]) => {
     if (!job || typeof job !== 'object' || !Array.isArray(job.steps)) return false;
     const jobIf = typeof job.if === 'string' ? job.if : '';
-    const runsOnMergeGroup =
-      jobIf === '' || /github\.event_name\s*==\s*['"]merge_group['"]/.test(jobIf);
-    if (!runsOnMergeGroup) return false;
-    const stepText = job.steps
-      .map((s) => `${s?.run || ''}\n${JSON.stringify(s?.with || {})}\n${JSON.stringify(s?.env || {})}`)
-      .join('\n');
-    return /check-(?:branch|merge-group)-divergence\.sh/.test(stepText);
+    if (!isUnnegatedMergeGroupExpr(jobIf)) return false;
+    return job.steps.some(
+      (s) =>
+        stepRunsOnMergeGroup(s) &&
+        hasUncommentedScriptCall(s?.run, /(?:^|[\s"'/])check-merge-group-divergence\.sh(?:$|[\s"'])/),
+    );
   });
   if (mergeGroupDivergenceJobs.length === 0) {
     problems.push(
       'branch-divergence.yml has no divergence-checking job that runs on merge_group (all divergence jobs skip merge_group)',
     );
   } else {
-    const hasBothMergeGroupShas = mergeGroupDivergenceJobs.some(([, job]) => {
-      const text = JSON.stringify(job);
-      return (
-        text.includes('github.event.merge_group.base_sha') &&
-        text.includes('github.event.merge_group.head_sha')
+    for (const [jobId, job] of mergeGroupDivergenceJobs) {
+      const checkIdx = job.steps.findIndex(
+        (s) =>
+          stepRunsOnMergeGroup(s) &&
+          hasUncommentedScriptCall(s?.run, /(?:^|[\s"'/])check-merge-group-divergence\.sh(?:$|[\s"'])/),
       );
-    });
-    if (!hasBothMergeGroupShas) {
-      problems.push(
-        'branch-divergence.yml merge_group divergence job must pass github.event.merge_group.base_sha and github.event.merge_group.head_sha',
-      );
+      const checkStep = job.steps[checkIdx];
+      const hasBothMergeGroupShas =
+        envOrWithIncludes(checkStep, 'github.event.merge_group.base_sha') &&
+        envOrWithIncludes(checkStep, 'github.event.merge_group.head_sha');
+      if (!hasBothMergeGroupShas) {
+        problems.push(
+          `branch-divergence.yml job '${jobId}' merge_group divergence step must pass github.event.merge_group.base_sha and github.event.merge_group.head_sha via env/with`,
+        );
+      }
+      if (checkStep['continue-on-error'] === true) {
+        const stepId = typeof checkStep.id === 'string' ? checkStep.id : '';
+        const statusRefRe = stepId
+          ? new RegExp(`^steps\\.${stepId}\\.outputs\\.status\\s*!=\\s*['"]0['"]$`)
+          : null;
+        const hasFailStep =
+          statusRefRe !== null &&
+          job.steps.slice(checkIdx + 1).some((s) => {
+            if (!s || typeof s !== 'object' || typeof s.if !== 'string') return false;
+            const normIf = s.if
+              .trim()
+              .replace(/^\$\{\{\s*/, '')
+              .replace(/\s*\}\}$/, '')
+              .trim();
+            return (
+              statusRefRe.test(normIf) &&
+              hasUncommentedScriptCall(s.run, /\bexit\s+1\b/) &&
+              s['continue-on-error'] !== true
+            );
+          });
+        if (!hasFailStep) {
+          problems.push(
+            `branch-divergence.yml job '${jobId}' sets continue-on-error on the divergence step without an unconditional merge_group fail step checking steps.${stepId}.outputs.status != '0'`,
+          );
+        }
+      }
     }
   }
 
@@ -253,6 +321,55 @@ test('MQ-05 (D-278 / P317a): negative controls reject missing merge_group trigge
     mergeQueueProblems(noDivergenceBaseSha).some((e) => e.includes('merge_group.base_sha')),
     'dropping github.event.merge_group.base_sha from branch-divergence.yml must fail',
   );
+
+  // P317a R1 negative controls: dead job `if:`, step-level `if:`, commented script, gated fail step
+  const deadJobIf = {
+    ...baseline,
+    '.github/workflows/branch-divergence.yml': baseline['.github/workflows/branch-divergence.yml'].replace(
+      "if: github.event_name == 'pull_request' || github.event_name == 'merge_group'",
+      "if: false && github.event_name == 'merge_group'",
+    ),
+  };
+  assert.ok(
+    mergeQueueProblems(deadJobIf).some((e) => e.includes('no divergence-checking job that runs on merge_group')),
+    'dead job `if: false && ...` must fail',
+  );
+
+  const stepGatedPrOnly = {
+    ...baseline,
+    '.github/workflows/branch-divergence.yml': baseline['.github/workflows/branch-divergence.yml'].replace(
+      '      - name: Run divergence check\n        id: check',
+      "      - name: Run divergence check\n        id: check\n        if: github.event_name == 'pull_request'",
+    ),
+  };
+  assert.ok(
+    mergeQueueProblems(stepGatedPrOnly).some((e) => e.includes('no divergence-checking job that runs on merge_group')),
+    'step-level `if: pull_request` on Run divergence check must fail',
+  );
+
+  const commentedScript = {
+    ...baseline,
+    '.github/workflows/branch-divergence.yml': baseline['.github/workflows/branch-divergence.yml'].replace(
+      'bash scripts/ci/check-merge-group-divergence.sh',
+      '# bash scripts/ci/check-merge-group-divergence.sh\n              true',
+    ),
+  };
+  assert.ok(
+    mergeQueueProblems(commentedScript).some((e) => e.includes('no divergence-checking job that runs on merge_group')),
+    'commenting out check-merge-group-divergence.sh must fail',
+  );
+
+  const gatedFailStep = {
+    ...baseline,
+    '.github/workflows/branch-divergence.yml': baseline['.github/workflows/branch-divergence.yml'].replace(
+      "if: steps.check.outputs.status != '0'",
+      "if: github.event_name == 'pull_request' && steps.check.outputs.status != '0'",
+    ),
+  };
+  assert.ok(
+    mergeQueueProblems(gatedFailStep).some((e) => e.includes('unconditional merge_group fail step')),
+    'gating Fail when thresholds exceeded off merge_group must fail',
+  );
 });
 
 test('MQ-06 (P317a): check-merge-group-divergence.sh enforces Rule 5 per queued PR and fails closed on invalid ranges', () => {
@@ -282,6 +399,10 @@ test('MQ-06 (P317a): check-merge-group-divergence.sh enforces Rule 5 per queued 
     fs.writeFileSync(path.join(tmp, 'base.txt'), 'base\n');
     git('add', '.');
     git('commit', '-m', 'base');
+    const oldSha = git('rev-parse', 'HEAD');
+    fs.writeFileSync(path.join(tmp, 'base2.txt'), 'base2\n');
+    git('add', '.');
+    git('commit', '-m', 'base2');
     const baseSha = git('rev-parse', 'HEAD');
 
     // PR 1: 3 files (within threshold of 4 files)
@@ -319,6 +440,15 @@ test('MQ-06 (P317a): check-merge-group-divergence.sh enforces Rule 5 per queued 
     commitFiles('lin', 5, 'linear 5 files');
     const mqLinearBad = git('rev-parse', 'HEAD');
 
+    // Evil/synthetic merge commit (-p baseSha -p oldSha) adding 6 extra files in merge tree
+    git('checkout', '-b', 'mq-evil-merge', baseSha);
+    for (let i = 0; i < 6; i += 1) {
+      fs.writeFileSync(path.join(tmp, `evil-${i}.txt`), `evil-${i}\n`);
+    }
+    git('add', '.');
+    const evilTree = git('write-tree');
+    const mqEvilMerge = git('commit-tree', evilTree, '-p', baseSha, '-p', oldSha, '-m', 'evil merge');
+
     const runMg = (env) =>
       spawnSync('bash', [mgScript], {
         cwd: tmp,
@@ -333,19 +463,21 @@ test('MQ-06 (P317a): check-merge-group-divergence.sh enforces Rule 5 per queued 
         },
       });
 
-    // 1. Single compliant PR passes and produces valid JSON
+    // 1. Single compliant PR passes and produces valid JSON (1 parent entry + 1 merge_tree entry)
     const r1 = runMg({ BASE_SHA: baseSha, HEAD_SHA: mqSingleOk });
     assert.equal(r1.status, 0, `single compliant merge_group must pass: ${r1.stdout}\n${r1.stderr}`);
     const j1 = JSON.parse(fs.readFileSync(path.join(tmp, 'divergence.json'), 'utf8'));
     assert.equal(j1.status, 'ok');
-    assert.equal(j1.entries.length, 1);
+    assert.equal(j1.entries.filter((e) => e.kind !== 'merge_tree').length, 1);
+    assert.equal(j1.entries.filter((e) => e.kind === 'merge_tree').length, 1);
 
     // 2. Two batched compliant PRs pass (each 3 <= 4, not falsely penalized for combined 6 > 4)
     const r2 = runMg({ BASE_SHA: baseSha, HEAD_SHA: mqBatchOk });
     assert.equal(r2.status, 0, `batched compliant merge_group must pass: ${r2.stdout}\n${r2.stderr}`);
     const j2 = JSON.parse(fs.readFileSync(path.join(tmp, 'divergence.json'), 'utf8'));
     assert.equal(j2.status, 'ok');
-    assert.equal(j2.entries.length, 2);
+    assert.equal(j2.entries.filter((e) => e.kind !== 'merge_tree').length, 2);
+    assert.equal(j2.entries.filter((e) => e.kind === 'merge_tree').length, 2);
 
     // 3. Batch containing an oversized PR fails closed (exit 1)
     const r3 = runMg({ BASE_SHA: baseSha, HEAD_SHA: mqBatchBad });
@@ -355,7 +487,11 @@ test('MQ-06 (P317a): check-merge-group-divergence.sh enforces Rule 5 per queued 
     const r4 = runMg({ BASE_SHA: baseSha, HEAD_SHA: mqLinearBad });
     assert.equal(r4.status, 1, `linear oversized merge_group must fail with exit 1; got ${r4.status}`);
 
-    // 5. Fail closed on missing, all-zero, unknown, empty-range, or non-ancestor SHAs
+    // 5. Evil/synthetic merge commit adding files in its own tree fails closed (exit 1)
+    const rEvil = runMg({ BASE_SHA: baseSha, HEAD_SHA: mqEvilMerge });
+    assert.equal(rEvil.status, 1, `evil merge adding >MAX_FILES in merge tree must fail with exit 1; got ${rEvil.status}`);
+
+    // 6. Fail closed on missing, all-zero, unknown, empty-range, non-ancestor, or octal threshold inputs
     for (const [label, env] of [
       ['missing BASE_SHA', { BASE_SHA: '', HEAD_SHA: mqSingleOk }],
       ['missing HEAD_SHA', { BASE_SHA: baseSha, HEAD_SHA: '' }],
@@ -363,9 +499,10 @@ test('MQ-06 (P317a): check-merge-group-divergence.sh enforces Rule 5 per queued 
       ['unknown HEAD_SHA', { BASE_SHA: baseSha, HEAD_SHA: 'f'.repeat(40) }],
       ['empty range', { BASE_SHA: baseSha, HEAD_SHA: baseSha }],
       ['reversed non-ancestor', { BASE_SHA: mqSingleOk, HEAD_SHA: baseSha }],
+      ['leading-zero octal MAX_FILES', { BASE_SHA: baseSha, HEAD_SHA: mqSingleOk, MAX_FILES: '010' }],
     ]) {
       const res = runMg(env);
-      assert.notEqual(res.status, 0, `${label} must fail closed`);
+      assert.equal(res.status, 2, `${label} must fail closed with exit 2; got ${res.status}`);
     }
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
