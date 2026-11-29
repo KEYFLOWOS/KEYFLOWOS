@@ -697,7 +697,7 @@ export default function ExpenseDetailPage() {
         />
       )}
 
-      {/* Confirm delete */}
+      {/* Confirm delete (P263 R8 A7: held while the delete is in flight: Escape, Cancel and the backdrop wait) */}
       <ConfirmDialog
         open={confirmDelete}
         title="Delete expense?"
@@ -706,10 +706,10 @@ export default function ExpenseDetailPage() {
         variant="danger"
         onConfirm={handleDelete}
         onCancel={() => setConfirmDelete(false)}
-        busy={actionLoading === "delete"}
+        inFlight={actionLoading === "delete"}
       />
 
-      {/* Confirm void (D-170) */}
+      {/* Confirm void (D-170; P263 R8 A7: held while the void is in flight) */}
       <ConfirmDialog
         open={confirmVoid}
         title="Void this expense?"
@@ -718,7 +718,7 @@ export default function ExpenseDetailPage() {
         variant="danger"
         onConfirm={handleVoid}
         onCancel={() => setConfirmVoid(false)}
-        busy={actionLoading === "void"}
+        inFlight={actionLoading === "void"}
       />
 
       {/* Pay a bill: asks the account and the method (D-168) */}

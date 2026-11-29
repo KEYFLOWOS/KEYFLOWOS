@@ -57,6 +57,15 @@ if [[ -z "$BRANCH" ]] || [[ ! -f "$OVERRIDES_FILE" ]]; then
   exit 0
 fi
 
+# Never apply per-branch overrides (including broad globs like `*` or `*/main/*`)
+# to GitHub Merge Queue refs — merge_group always uses strict workflow defaults.
+case "$BRANCH" in
+  gh-readonly-queue/*|refs/heads/gh-readonly-queue/*)
+    emit "$DEFAULT_MAX_COMMITS" "$DEFAULT_MAX_FILES" "$DEFAULT_MAX_LINES" ""
+    exit 0
+    ;;
+esac
+
 # Walk the YAML one override block at a time. We only support the keys
 # documented in the override file: branch / max_commits / max_files /
 # max_lines / reason / owner / expires.
