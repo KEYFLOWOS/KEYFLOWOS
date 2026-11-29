@@ -81,7 +81,7 @@ function pdfRuns(pdf: Buffer): Run[][] {
 const pdfPages = (pdf: Buffer): string[][] => pdfRuns(pdf).map((runs) => runs.map((r) => r.text));
 
 const money = (n: number, currency: string) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: 'code' }).format(n).replace(/ /g, ' ');
+  new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: 'code' }).format(n).replace(/\u00a0/g, ' ');
 
 const HEADINGS = ['Assets', 'Liabilities', 'Equity', 'TTD balances', 'USD balances'];
 

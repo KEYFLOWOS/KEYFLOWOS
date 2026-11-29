@@ -1,8 +1,18 @@
 import { Transform, Type } from 'class-transformer';
-import { IsArray, IsEmail, IsObject, IsOptional, IsString, IsUrl, MaxLength, ValidateNested } from 'class-validator';
+import { IsArray, IsEmail, IsIn, IsObject, IsOptional, IsString, IsUrl, MaxLength, ValidateNested } from 'class-validator';
+
+export const BOOTSTRAP_CURRENCIES = ['TTD', 'USD'] as const;
+export type BootstrapCurrency = (typeof BOOTSTRAP_CURRENCIES)[number];
 
 function emptyToUndefined(value: unknown): unknown {
   return typeof value === 'string' && value.trim() === '' ? undefined : value;
+}
+
+export function normalizeBootstrapCurrency(value: unknown): unknown {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== 'string') return value;
+  const trimmed = value.trim();
+  return trimmed === '' ? undefined : trimmed.toUpperCase();
 }
 
 /**
@@ -81,6 +91,12 @@ export class BootstrapDto {
   @MaxLength(32)
   @Transform(({ value }) => emptyToUndefined(value))
   referralCode?: string;
+
+  @IsOptional()
+  @Transform(({ value }) => normalizeBootstrapCurrency(value))
+  @IsString({ message: 'currency must be TTD or USD' })
+  @IsIn(BOOTSTRAP_CURRENCIES, { message: 'currency must be TTD or USD' })
+  currency?: BootstrapCurrency;
 
   @IsArray()
   @IsOptional()
