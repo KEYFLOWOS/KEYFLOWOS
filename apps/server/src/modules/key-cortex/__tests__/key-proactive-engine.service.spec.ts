@@ -15,6 +15,8 @@ afterEach(() => {
 const mockContextSnapshot = (
   overrides: Partial<{
     pendingInvoices: number;
+    overdueTasks: number;
+    unconvertedLeads: number;
     executiveReadiness: number;
     genomeDna: Record<string, number>;
   }> = {},
