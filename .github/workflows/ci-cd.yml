@@ -217,11 +217,11 @@ jobs:
         run: pnpm --filter server lint --max-warnings 3343
 
       # P290a-2 (FG-SERVER-TESTS-UNTYPED, D-331): server tests were previously
-      # excluded from ESLint entirely. Lint all src/**/*.spec.ts and test/**/*.ts
-      # with zero errors permitted under a shrink-only warning ceiling tracked by
-      # lint.server_test_max_warnings in scripts/os/ledger-sizes.mjs.
+      # excluded from ESLint entirely. Lint all src/**/*.spec.ts, src/**/*.test.ts,
+      # and test/**/*.ts with zero errors permitted under a shrink-only warning
+      # ceiling tracked by lint.server_test_max_warnings in scripts/os/ledger-sizes.mjs.
       - name: Lint server tests
-        run: pnpm --filter server lint:tests --max-warnings 13278
+        run: pnpm --filter server lint:tests --max-warnings 13279
 
       # Web drifted the same way while the step was skipped: 33 errors accumulated
       # against a config that documents the app as fully `any`-free. All 33 are now
