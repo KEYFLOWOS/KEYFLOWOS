@@ -22,7 +22,7 @@ const ENTRIES: HubIndexEntry[] = [
   { name: "Documents & messages", href: "/app/settings/templates", description: "Invoice, quote and message templates", icon: FileText, module: "settings" },
   { name: "Notifications", href: "/app/settings/notifications", description: "The emails your customers get", icon: Bell, module: "settings" },
   { name: "Plan & billing", href: "/app/settings/billing", description: "Your plan, usage and invoices", icon: CreditCard, module: "settings" },
-  // As the nav's Settings > AI entry: its reads need operations.
+  // As the nav's Settings > KEY AI entry: its reads need operations.
   // SWP-UI-COPY R2 (ruling within D-337): "KEY AI" wherever the page is linked (tab, breadcrumb, heading, sidebar).
   { name: "KEY AI", href: KEY_HREF, description: "What KEY may do for you", icon: Bot, module: "operations" },
   { name: "My account", href: "/app/settings/profile", description: "Your own name, photo, phone and push notifications", icon: UserRound },

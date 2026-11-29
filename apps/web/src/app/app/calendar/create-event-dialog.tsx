@@ -80,12 +80,19 @@ function deviceDay(date: Date): number {
   return Math.round(utc(date.getFullYear(), date.getMonth() + 1, date.getDate()) / DAY_MS);
 }
 
-/** The next whole hour of the business's wall clock after `now`, as the wall time the event is saved at. */
+/**
+ * The next whole hour of the business's wall clock after `now`, as the wall time the event is saved at. R3 (review B):
+ * shown as resolved, so an hour a spring-forward gap skips shows the time it is saved at. R4 (review B): a whole hour
+ * a fall-back shows twice is saved at its first occurrence, which can be past (Chatham, 4 April 2027: at 02:55 CHAST,
+ * "03:00" is 13:15Z); then the hour after it, until the saved instant is after now.
+ */
 function nextWholeHour(now: Date, timeZone: string): string {
   const w = WALL.exec(wallTimeInZone(now, timeZone))!;
-  const wall = wallOf(utc(Number(w[1]), Number(w[2]), Number(w[3]), Number(w[4]) + 1, 0));
-  // R3 (review B): shown as resolved, so an hour a spring-forward gap skips shows the time it is saved at.
-  return wallTimeInZone(wallTimeToInstant(wall, timeZone)!, timeZone);
+  for (let ahead = 1; ; ahead += 1) {
+    const at = wallTimeToInstant(wallOf(utc(Number(w[1]), Number(w[2]), Number(w[3]), Number(w[4]) + ahead, 0)), timeZone)!;
+    // A zone's clock goes back at most a few hours, so this ends within a few steps.
+    if (at.getTime() > now.getTime() || ahead >= 48) return wallTimeInZone(at, timeZone);
+  }
 }
 
 /**
