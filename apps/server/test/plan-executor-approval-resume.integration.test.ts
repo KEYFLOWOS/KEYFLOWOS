@@ -1,19 +1,18 @@
 /**
- * V1-19-KEY-IDEMPOTENCY-CLAIM (characterization): an approved plan-queue step
- * runs its tool exactly once (REAL database, REAL Redis and BullMQ). #174
- * KEY-03, PRS-M27. This packet changes no plan-executor, queue or dispatcher
- * code; it records what the path does today.
+ * V1-19-KEY-IDEMPOTENCY-CLAIM / P292 (FG-SERVER-VACUOUS): an approved plan-queue
+ * step runs its tool exactly once (REAL database, REAL Redis and BullMQ). #174
+ * KEY-03, PRS-M27.
  *
- * KEY-03 was read across three files and never exercised:
- *   - plan-executor.service.ts (onProposalApproved, 409-427) sets an approved
- *     step back to 'pending' and calls enqueuePlanSteps, which enqueues it
- *     under the same idempotency key as before, `plan:<planId>:step:<stepId>`
- *     (lines 194 and 316);
- *   - queue.service.ts:109 uses that key as the BullMQ job id, and keeps a
- *     failed job for seven days (removeOnFail, line 113);
- *   - action-dispatcher.service.ts:79-85 answers a dispatch whose key already
- *     has an ai_execution_logs row with that row's outcome, without running
- *     the tool.
+ * Verifies the live fix across all three layers:
+ *   - plan-executor.service.ts uses BullMQ-safe colon-free idempotency keys
+ *     (`plan_<planId>_step_<stepId>`) and excludes `awaiting_approval` from
+ *     plan completion until the proposal is decided;
+ *   - queue.service.ts parks manual-approval steps with BullMQ UnrecoverableError
+ *     (0 retries) and evicts ONLY approval-parked retained failed jobs matching
+ *     (businessId, planId, stepId) when re-enqueued after approval;
+ *   - action-dispatcher.service.ts releases its durable idempotency claim when
+ *     parked for approval (instead of settling it as failed) while preserving
+ *     exactly-once replay after completion.
  *
  * Required, and asserted here: a step that needs no approval is run once by
  * the queue worker and completes (control); a step whose action the KEY action

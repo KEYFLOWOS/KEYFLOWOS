@@ -28,13 +28,19 @@ export interface PlanStepJob {
 }
 
 /**
- * BullMQ rejects custom jobIds containing `:` (`Custom Id cannot contain :`).
- * Keep colon-free keys verbatim; hash legacy keys containing `:` deterministically
- * so distinct keys never collide.
+ * BullMQ rejects custom jobIds containing `:` (`Custom Id cannot contain :`) or
+ * purely numeric strings (`Custom Id cannot be integers`). Keep safe keys
+ * verbatim; hash keys containing `:` or pure integers deterministically so
+ * distinct keys never collide.
  */
 export function toPlanStepJobId(idempotencyKey: string): string {
-  if (!idempotencyKey.includes(':')) return idempotencyKey;
+  if (!idempotencyKey.includes(':') && !/^\d+$/.test(idempotencyKey)) return idempotencyKey;
   return `planstep_${createHash('sha256').update(idempotencyKey).digest('hex').slice(0, 32)}`;
+}
+
+/** Deterministic BullMQ failedReason recorded by StepAwaitingApproval. */
+export function stepAwaitingApprovalReason(stepId: string): string {
+  return `Step ${stepId} requires manual approval`;
 }
 
 /**
@@ -159,16 +165,22 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
 
   async enqueuePlanStep(job: PlanStepJob, options?: { delay?: number; priority?: number }): Promise<Job<PlanStepJob>> {
     const jobId = toPlanStepJobId(job.idempotencyKey);
-    // KEY-03 (P292): BullMQ retains failed jobs (removeOnFail) and treats a subsequent
-    // add() with the same jobId as a silent no-op. When an awaiting-approval or failed
-    // step is explicitly re-enqueued (e.g. PlanExecutorService.onProposalApproved),
-    // remove the retained failed job first so BullMQ schedules the new attempt.
-    // Completed jobs are NEVER removed here; ActionDispatcherService's durable
-    // KeyIdempotencyService still guarantees exactly-once execution.
+    // KEY-03 (P292 R1 MAJOR-1): BullMQ retains failed jobs (removeOnFail) and treats
+    // a subsequent add() with the same jobId as a silent no-op. Evict an existing
+    // retained job ONLY when it was parked for human approval (StepAwaitingApproval)
+    // and belongs to the exact same (businessId, planId, stepId). Genuinely failed
+    // jobs and completed jobs are NEVER evicted, preserving BullMQ-level dedup and
+    // diagnostics alongside ActionDispatcherService's durable KeyIdempotencyService.
     const existing = await this.planQueue.getJob(jobId);
     if (existing) {
       const state = await existing.getState();
-      if (state === 'failed') {
+      if (
+        state === 'failed' &&
+        existing.failedReason === stepAwaitingApprovalReason(job.stepId) &&
+        existing.data?.businessId === job.businessId &&
+        existing.data?.planId === job.planId &&
+        existing.data?.stepId === job.stepId
+      ) {
         await existing.remove();
       }
     }
@@ -320,7 +332,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         data: { status: 'awaiting_approval' },
       });
       await this.stateMachine.transition(data.planId, data.businessId, 'awaiting_input', 'queue_worker');
-      throw new StepAwaitingApproval(`Step ${data.stepId} requires manual approval`);
+      throw new StepAwaitingApproval(stepAwaitingApprovalReason(data.stepId));
     }
 
     try {
@@ -349,7 +361,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
           data: { status: 'awaiting_approval' },
         });
         await this.stateMachine.transition(data.planId, data.businessId, 'awaiting_input', 'queue_worker');
-        throw new StepAwaitingApproval(`Step ${data.stepId} requires manual approval`);
+        throw new StepAwaitingApproval(stepAwaitingApprovalReason(data.stepId));
       }
 
       if (!dispatchResult.success) {

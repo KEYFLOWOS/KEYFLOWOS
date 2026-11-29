@@ -10,10 +10,9 @@
  *              and ModuleScopeGuard: analytics read for a GET (as declared), analytics write for
  *              every POST (each writes: projections, insights, their read/dismissed state, a
  *              maturity assessment).
- *   CATALOG    CatalogController's product writes (the canonical catalog surface) run AuthGuard and
- *              BusinessGuard only, while the same writes through CommerceController's deprecated
- *              pass-throughs need revenue write. Left open (it.todo): gating them moves KEY tools out
- *              of the legacy commerce job-role family, which is pinned as an owner decision.
+ *   CATALOG    CatalogController's product writes (the canonical catalog surface) run AuthGuard,
+ *              BusinessGuard, and ModuleScopeGuard with revenue:write (applied in P87 SWP-CENSUS-V1-A;
+ *              pinned live in P292).
  *   SOCIAL     GET /social/businesses/:id/connections answered every SocialConnection row whole,
  *              its OAuth access token and refresh token included, to every member. A census
  *              secret-bearing read: the tokens are now never answered (the server reads them
@@ -257,9 +256,15 @@ describe('ANALYTICS: the declared analytics scope is enforced', () => {
 
 describe('CATALOG: product writes require revenue:write (P87 SWP-CENSUS-V1-A; P292)', () => {
   it('[CEN-CAT-C01] every CatalogController product write requires revenue:write after AuthGuard and BusinessGuard', () => {
-    const productWriteHandlers = new Set(['createProduct', 'bulkUpdateProducts', 'updateProduct', 'deleteProduct']);
-    const routes = census(controllers.CatalogController).filter((r) => productWriteHandlers.has(r.handler));
-    expect(routes.map((r) => r.handler).sort()).toEqual([...productWriteHandlers].sort());
+    const routes = census(controllers.CatalogController).filter(
+      (r) => r.method !== 'GET' && r.path.includes('/products'),
+    );
+    expect(routes.map((r) => r.handler).sort()).toEqual([
+      'bulkUpdateProducts',
+      'createProduct',
+      'deleteProduct',
+      'updateProduct',
+    ]);
     const problems = routes.flatMap((r) => chainProblems(r, { module: 'revenue', minLevel: 'write' }));
     expect(problems).toEqual([]);
   });
@@ -283,7 +288,7 @@ describe('CATALOG: product writes require revenue:write (P87 SWP-CENSUS-V1-A; P2
     expect(unchanged?.name).toBe(`${P}Widget`);
     expect(unchanged?.deletedAt).toBeNull();
 
-    // Positive control: a member with explicit revenue:write is admitted
+    // Positive control: a member with explicit revenue:write is admitted on all 4 product writes
     const created = await send('post', `/catalog/businesses/${ID.bizA}/products`, ID.revenueWrite, {
       name: `${P}AllowedProduct`,
       price: 25,
@@ -291,6 +296,12 @@ describe('CATALOG: product writes require revenue:write (P87 SWP-CENSUS-V1-A; P2
     expect(created.status, JSON.stringify(created.body)).toBe(201);
     const createdId = created.body?.id as string;
     expect(createdId).toBeTruthy();
+
+    const bulked = await send('patch', `/catalog/businesses/${ID.bizA}/products/bulk`, ID.revenueWrite, {
+      ids: [createdId],
+      action: 'activate',
+    });
+    expect(bulked.status, JSON.stringify(bulked.body)).toBe(200);
 
     const updated = await send('patch', `/catalog/businesses/${ID.bizA}/products/${createdId}`, ID.revenueWrite, {
       name: `${P}AllowedProductUpdated`,
