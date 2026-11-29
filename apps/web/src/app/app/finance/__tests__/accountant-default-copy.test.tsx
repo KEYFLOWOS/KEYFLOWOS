@@ -6,6 +6,7 @@
  * send anything "in one click": the box opens with the address filled in, and the member presses Send.
  *
  *   STA-07  the section names no button, and says the address is filled in when the export is sent from Reports or Tax
+ *   TX-01   R1 (review B): Tax's two doors say what Reports' does, "Send to my accountant", and none says the old name
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
@@ -29,6 +30,7 @@ vi.mock("@/lib/workspace", async (importOriginal) => ({
 }));
 
 import FinanceSettingsPage from "../settings/page";
+import TaxPage from "../tax/page";
 
 const FIN = "/finance/businesses/biz_1";
 const SETTINGS = {
@@ -68,5 +70,19 @@ describe("Finance settings: the accountant address, in true words (SEND-TO-ACCOU
     // R1 (orchestrator's ruling, D-303 exact): the line says only what the address does.
     expect(section.textContent).toMatch(/The address filled in when you send the accountant export from Reports or Tax\./);
     expect(section.textContent, "no second sentence").not.toMatch(/When set, it is filled in for you/);
+  });
+
+  it("TX-01 RED-BEFORE: the Tax page's two doors read 'Send to my accountant', as Reports' does", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+      const { pathname } = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url, "http://localhost");
+      if (pathname.endsWith(`${FIN}/settings`)) return json(SETTINGS);
+      if (pathname.endsWith(`${FIN}/accounts`)) return json({ items: [] });
+      return json({});
+    }));
+    render(<TaxPage />);
+    // At b1cc59b6: both read "Send to accountant".
+    const doors = await screen.findAllByRole("button", { name: "Send to my accountant" });
+    expect(doors.length, "the page's door and the card's").toBe(2);
+    expect(screen.queryAllByRole("button", { name: /^send to accountant$/i })).toEqual([]);
   });
 });
