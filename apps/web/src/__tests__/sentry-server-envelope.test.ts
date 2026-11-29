@@ -9,6 +9,11 @@
  *                      headers are an allowlist; it still holds the method, the masked URL and the user-agent
  *   SV-02  RED-BEFORE  a sampled request's transaction holds none of them either: span and trace data keys
  *                      http.query, url.query, http.fragment and http.request.header.* are gone
+ * Review A R2:
+ *   SV-03  RED-BEFORE  an RSC request for /quote/<token> (its next-router-state-tree header, URL-encoded JSON holding
+ *                      qt_<token>, next-url, an x-nextjs header, an x-api-key) sends none of it, as a header or a span
+ *                      attribute, in the error or the transaction
+ *   SV-04  pin         the redirect to login with an OAuth code URL-encoded in `from` sends no code or state
  */
 import { describe, it, expect, vi, beforeAll } from "vitest";
 import * as Sentry from "@sentry/nextjs";
@@ -20,7 +25,7 @@ import * as Sentry from "@sentry/nextjs";
 const fresh = (label: string) => `${label}_${Math.random().toString(36).slice(2, 12)}`;
 const S = {
   jwt: fresh("JWT"), admin: fresh("ADM"), bearer: fresh("BEARER"), password: fresh("PW"), payer: fresh("PAYER"),
-  state: fresh("STATE"), ip: `203.0.113.${Math.floor(Math.random() * 200) + 20}`, email: `${fresh("ada")}@example.test`, token: fresh("TOKEN"),
+  state: fresh("STATE"), apiKey: fresh("APIKEY"), quote: fresh("qt"), code: fresh("OAUTHCODE"), ip: `203.0.113.${Math.floor(Math.random() * 200) + 20}`, email: `${fresh("ada")}@example.test`, token: fresh("TOKEN"),
 };
 const SECRETS = Object.values(S);
 type Envelope = [unknown, Array<[{ type: string }, Record<string, unknown>]>];
@@ -42,6 +47,7 @@ function report() {
   headers.authorization = `Bearer ${S.bearer}`;
   headers["proxy-authorization"] = `Basic ${S.bearer}`;
   headers["X-Forwarded-For"] = S.ip;
+  headers["x-api-key"] = S.apiKey;
   headers["user-agent"] = "SV-UA/1.0";
   headers.accept = "application/json";
   Sentry.withIsolationScope((scope) => {
@@ -91,4 +97,46 @@ describe("P323 R2 F1: the server runtime sends no cookie, credential, body or qu
     for (const gone of ["http.query", "url.query", "http.fragment", "http.request.header.cookie"]) expect(data, gone).not.toHaveProperty(gone);
     expect(data["http.request.method"]).toBe("POST");
   });
+
+  it("SV-03 RED-BEFORE: an RSC request for /quote/<token> sends no router-state, next-url or x-nextjs header, in any form", async () => {
+    sent.length = 0;
+    const tree = encodeURIComponent(JSON.stringify(["", { children: ["quote", { token: S.quote }, "__PAGE__"] }]));
+    Sentry.withIsolationScope((scope) => {
+      scope.setSDKProcessingMetadata({
+        normalizedRequest: {
+          url: `https://keyflowos.example/quote/${S.quote}?_rsc=abc`,
+          method: "GET",
+          headers: { rsc: "1", "next-router-state-tree": tree, "next-url": `/quote/${S.quote}`, "x-nextjs-data": S.quote, "user-agent": "SV-UA/1.0" },
+        },
+      });
+      Sentry.captureException(new Error("SV-03 rsc error"));
+      Sentry.startSpan(
+        {
+          name: "GET /quote/[token]", op: "http.server", forceTransaction: true,
+          attributes: { "http.request.header.next_router_state_tree": tree, "http.request.header.next_url": `/quote/${S.quote}`, "next-url": `/quote/${S.quote}` },
+        },
+        () => {},
+      );
+    });
+    await Sentry.flush(2000);
+    const text = JSON.stringify(sent);
+    expect(items("event").length).toBeGreaterThan(0);
+    expect(items("transaction").length).toBeGreaterThan(0);
+    expect(text).not.toContain(S.quote);
+    expect(text).not.toMatch(/next-router-state-tree|next_router_state_tree|"next-url"|x-nextjs/i);
+  });
+
+  it("SV-04 pin: the redirect to login with an OAuth code URL-encoded in from sends no code or state", async () => {
+    sent.length = 0;
+    const from = encodeURIComponent(`/app/social/oauth/facebook/callback?code=${S.code}&state=${S.state}`);
+    Sentry.withIsolationScope((scope) => {
+      scope.setSDKProcessingMetadata({ normalizedRequest: { url: `https://keyflowos.example/auth/login?from=${from}`, method: "GET", query_string: `from=${from}`, headers: { "user-agent": "SV-UA/1.0" } } });
+      Sentry.captureMessage(`redirected to /auth/login?from=${from}`);
+    });
+    await Sentry.flush(2000);
+    const text = JSON.stringify(sent);
+    expect(items("event").length).toBeGreaterThan(0);
+    for (const secret of [S.code, S.state]) expect(text, `no ${secret}`).not.toContain(secret);
+  });
 });
+

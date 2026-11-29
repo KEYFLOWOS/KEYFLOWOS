@@ -34,6 +34,15 @@
  *                      (source maps match it) and loses only its query
  *   SC-11  RED-BEFORE  F5: no token or query survives a path with no leading slash, encoded or doubled slashes, upper
  *                      case, a user:pass@ URL, a ws:// or wss:// URL, or a scheme-less host/path URL
+ * Round 2, review A and WEDGE's mutants (R2b):
+ *   SC-12  RED-BEFORE  any `headers` object (request, contexts.*, breadcrumb data) keeps exactly user-agent, accept,
+ *                      accept-language and content-type; Next's router-state (next-router-state-tree, next-url,
+ *                      x-nextjs-*) goes as a header, a key and a span attribute
+ *   SC-13  RED-BEFORE  percent-encoded text is decoded before it is matched: the login redirect's
+ *                      from=%2Fapp%2Fsocial%2Foauth%2F…%3Fcode%3D… holds no OAuth code or state afterwards, in a URL,
+ *                      a bare value and a breadcrumb; double-encoded too
+ *   SC-14  RED-BEFORE  an encoded email (%40) in a message, and bare refresh_token=, code=, state= and PayerID= pairs
+ *                      outside any URL, are filtered
  * Review A (same MAJOR):
  *   SC-06  pin         PayPal's return (?token=, PayerID) and every OAuth callback's ?code= and ?state= (the web's
  *                      auth/callback, api/…/callback and social oauth callback pages, and the API's callback routes)
@@ -87,7 +96,9 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     ["web: /site/preview/[token]", "/site/preview/T", "/site/preview/<token>"],
     ["api: marketplace/order-status/:token", "/marketplace/order-status/T", "/marketplace/order-status/<token>"],
     ["api: commerce/public/invoice-link/:token", "/commerce/public/invoice-link/T/pay", "/commerce/public/invoice-link/<token>/pay"],
-    ["api: payments/public/invoice-link/:token", "/payments/public/invoice-link/T/paypal/capture/ORDER1", "/payments/public/invoice-link/<token>/paypal/capture/ORDER1"],
+    ["api: payments/public/invoice-link/:token", "/payments/public/invoice-link/T/gateways", "/payments/public/invoice-link/<token>/gateways"],
+    // Review A R2 (item 4): the PayPal order id in the capture path is a payment capability too.
+    ["api: payments/public/invoice-link/:token/paypal/capture/:orderId", "/payments/public/invoice-link/T/paypal/capture/T", "/payments/public/invoice-link/<token>/paypal/capture/<token>"],
     ["api: commerce/public/quotes/:token", "/commerce/public/quotes/T/accept", "/commerce/public/quotes/<token>/accept"],
     ["api: site/presence/preview/:token", "/site/presence/preview/T", "/site/presence/preview/<token>"],
     ["api: marketing/unsubscribe/:token", "/marketing/unsubscribe/T", "/marketing/unsubscribe/<token>"],
@@ -101,7 +112,7 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
   });
 
   it.each(CENSUS)("SC-02 RED-BEFORE: %s is masked on every origin", (_name, path, masked) => {
-    const p = path.replace("T", TOKEN);
+    const p = path.replaceAll("/T", `/${TOKEN}`).replace(/\/T\.gif$/, `/${TOKEN}.gif`);
     expect(scrubUrl(p)).toBe(masked);
     expect(scrubUrl(`https://keyflowos.example${p}?email=${EMAIL}`)).toBe(`https://keyflowos.example${masked}`);
     expect(scrubUrl(`http://localhost:3001${p}#x`)).toBe(`http://localhost:3001${masked}`);
@@ -204,7 +215,8 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
         cookies: { kf_token: "JWT1", kf_admin_token: "ADM1" }, data: { password: "PW1", card: "4111" }, env: { REMOTE_ADDR: "203.0.113.9" },
         headers: {
           Cookie: "kf_token=JWT1", Authorization: "Bearer B1", "proxy-authorization": "Basic B1", "Set-Cookie": "s=1", "X-Forwarded-For": "203.0.113.9",
-          "x-real-ip": "203.0.113.9", "X-Custom-Secret": "C1", "User-Agent": "UA", Accept: "text/html", "content-type": "application/json", Host: "k.example",
+          "x-real-ip": "203.0.113.9", "X-Custom-Secret": "C1", "x-api-key": "C1", "User-Agent": "UA", Accept: "text/html", "content-type": "application/json", Host: "k.example",
+          "next-router-state-tree": "%5B%22%22%2C%7B%22token%22%3A%22qt_C1%22%7D%5D", "Next-Url": "/quote/C1", "x-nextjs-data": "C1", Referer: "https://k.example/x",
         },
       },
       contexts: { trace: { data: { "http.query": "?PayerID=P1", "url.query": "state=S1", "http.fragment": "#f", "http.request.header.cookie": "JWT1", "http.request.method": "POST" } } },
@@ -218,7 +230,8 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     expect("data" in out.request).toBe(false);
     expect("query_string" in out.request).toBe(false);
     expect("env" in out.request).toBe(false);
-    expect(Object.keys(out.request.headers as object).sort()).toEqual(["Accept", "Host", "User-Agent", "content-type"]);
+    // Review A R2 (item 1): exactly these four, any case; host, referer, x-api-key, x-forwarded-for and the rest go.
+    expect(Object.keys(out.request.headers as object).sort()).toEqual(["Accept", "User-Agent", "content-type"]);
     expect(out.request.method).toBe("POST");
     expect(out.contexts.trace.data).toEqual({ "http.request.method": "POST" });
     expect(Object.keys(out.spans[0].data)).toEqual(["url.full"]);
@@ -233,6 +246,8 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     ["many @s", "a@".repeat(500_000)],
     ["a long path", `/${"pay/".repeat(200_000)}`],
     ["a long query", `https://k.example/x?${"a=b&".repeat(250_000)}`],
+    // Filtering lengthens a text ("token=x" becomes "token=[Filtered]"): the result is cut again.
+    ["many short secret pairs", "token=x ".repeat(125_000)],
   ])("SC-08 RED-BEFORE (F2): %s (1 MB) is scrubbed in bounded work", (_label, text) => {
     // Timing-free: every pattern pass (each replace and test) is given at most SCRUB_MAX_CHARS characters, and more,
     // what masking adds back is cut again; so the work is bounded by the cap, not by the input.
@@ -276,7 +291,7 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     const forms = [
       '{"token":"JT1","x":1}', "token: JT2", "Authorization: Bearer JT3", "Bearer JT4", "api_key=JT5", "client_secret=JT6",
       "apikey=JT7", "otp=JT8", "invite=JT9", "signature=JT10", "session_id=JT11", "pwd=JT12", "x-api-key: JT13", '"access_token": "JT14"',
-      "refreshToken=JT15", "PASSWORD=JT16",
+      "refreshToken=JT15", "PASSWORD=JT16", "refresh_token=JT17", "code=JT18", "state=JT19", "PayerID=JT20",
     ];
     for (const form of forms) {
       const scrubbed = scrubUrl(`message ${form} end`);
@@ -313,7 +328,8 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
 
   it.each([
     ["no leading slash", `GET pay/link/${TOKEN}`, `GET pay/link/<token>`],
-    ["encoded slashes", `%2Fpay%2Flink%2F${TOKEN}`, `%2Fpay%2Flink%2F<token>`],
+    // Review A R2 (item 3): percent-encoded text is decoded before it is matched, so it comes back decoded.
+    ["encoded slashes", `%2Fpay%2Flink%2F${TOKEN}`, `/pay/link/<token>`],
     ["doubled slashes", `//pay//link//${TOKEN}`, `//pay//link//<token>`],
     ["upper case", `/PAY/LINK/${TOKEN.toUpperCase()}`, `/PAY/LINK/<token>`],
     ["a user:pass@ URL", `https://user:hunter2@k.example/pay/link/${TOKEN}`, `https://k.example/pay/link/<token>`],
@@ -324,6 +340,51 @@ describe("P323 R1: nothing secret in a URL reaches Sentry", () => {
     const out = scrubUrl(input);
     expect(out).toBe(expected);
     for (const secret of [TOKEN, TOKEN.toUpperCase(), "hunter2", "PAYER1"]) expect(out).not.toContain(secret);
+  });
+
+  it("SC-12 RED-BEFORE: every headers object keeps exactly four headers; router-state goes everywhere", () => {
+    const tree = `%5B%22%22%2C%7B%22children%22%3A%5B%22quote%22%2C%7B%22token%22%3A%22qt_${TOKEN}%22%7D%5D%7D%5D`;
+    const event = {
+      contexts: { response: { headers: { "set-cookie": `kf_token=${TOKEN}`, "content-type": "text/html" } }, nextjs: { headers: { "next-url": `/quote/${TOKEN}`, "user-agent": "UA" } } },
+      breadcrumbs: [{ category: "http", data: { headers: { authorization: `Bearer ${TOKEN}`, accept: "*/*" }, "next-router-state-tree": tree } }],
+      spans: [{ data: { "http.request.header.next_router_state_tree": tree, "http.request.header.next_url": `/quote/${TOKEN}`, "next-url": `/quote/${TOKEN}`, "x-nextjs-data": TOKEN, "http.method": "GET" } }],
+    };
+    const out = scrubEvent(event) as typeof event;
+    clean(out);
+    expect(JSON.stringify(out)).not.toContain(`qt_`);
+    expect(out.contexts.response.headers).toEqual({ "content-type": "text/html" });
+    expect(out.contexts.nextjs.headers).toEqual({ "user-agent": "UA" });
+    expect(out.breadcrumbs[0].data).toEqual({ headers: { accept: "*/*" } });
+    expect(out.spans[0].data).toEqual({ "http.method": "GET" });
+  });
+
+  it("SC-13 RED-BEFORE: an encoded URL inside a value is decoded first: no OAuth code or state in the login redirect", () => {
+    const CODE = "AQDoauthCODE123";
+    const STATE = "stOAUTH456";
+    const inner = `/app/social/oauth/facebook/callback?code=${CODE}&state=${STATE}`;
+    const once = encodeURIComponent(inner);
+    const twice = encodeURIComponent(once);
+    for (const text of [
+      `https://k.example/auth/login?from=${once}`,
+      `from=${once}`,
+      `redirect to /auth/login?from=${twice} now`,
+      once,
+      twice,
+    ]) {
+      const out = scrubUrl(text);
+      for (const secret of [CODE, STATE]) expect(out, `no ${secret} in ${out}`).not.toContain(secret);
+    }
+    const crumb = scrubBreadcrumb({ category: "navigation", data: { from: `/x`, to: `/auth/login?from=${once}`, note: `from=${once}` } });
+    expect(JSON.stringify(crumb)).not.toMatch(new RegExp(`${CODE}|${STATE}`));
+  });
+
+  it("SC-14 RED-BEFORE: an encoded email and bare secret pairs outside any URL are filtered", () => {
+    expect(scrubUrl(`signed up as user%40example.test today`)).toBe("signed up as [email] today");
+    for (const pair of ["refresh_token=RT77", "code=CD77", "state=ST77", "PayerID=PY77"]) {
+      const out = scrubUrl(`callback said ${pair} and stopped`);
+      expect(out, pair).not.toMatch(/(RT|CD|ST|PY)77/);
+      expect(out, pair).toMatch(/^callback said .* and stopped$/);
+    }
   });
 });
 
