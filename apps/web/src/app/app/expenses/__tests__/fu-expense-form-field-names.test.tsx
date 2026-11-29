@@ -762,7 +762,7 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
     const SAVED = /The saved date ".*" could not be read/;
     const RANGE = /The date could not be read/;
     const FLOOR = "Choose a date from 1900 onward.";
-    const CEILING_NOTE = "Choose a date within the next year.";
+    const LATEST_DAY_NOTE = "Choose a date within the next year.";
     /** R13 (M1): a typed date is judged once the field is left. */
     const type = (input: HTMLInputElement, value: string) => { fireEvent.change(input, { target: { value } }); fireEvent.blur(input); };
     const save = () => screen.getByRole("button", { name: /^(Add|Update) Expense$/ });
@@ -825,7 +825,7 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       // R12-2a: jsdom keeps the five-digit year; Chromium does not (with max set, its year field restarts on a fifth digit:
       // that case is R12-2b's badInput), so this pins the sheet's own handling of a value it is given
       expect(input.value, "jsdom kept the five-digit year").toBe("10000-01-01");
-      expect(screen.getByText(CEILING_NOTE)).toBeTruthy();
+      expect(screen.getByText(LATEST_DAY_NOTE)).toBeTruthy();
       expect(screen.queryByText(SAVED), "a typed date was called a saved one").toBeNull();
       expect(input.getAttribute("aria-invalid")).toBe("true");
       expect(isBlocked(save())).toBe(true);
@@ -833,7 +833,7 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
     it("A1 / R13 (D-340): a typed 10000-01-01 in Edit (over a readable saved date): the ceiling is said, not the saved-date note", () => {
       const input = edit("2026-10-15T00:00:00.000Z");
       type(input, "10000-01-01");
-      expect(screen.getByText(CEILING_NOTE)).toBeTruthy();
+      expect(screen.getByText(LATEST_DAY_NOTE)).toBeTruthy();
       expect(screen.queryByText(RANGE)).toBeNull();
       expect(screen.queryByText(SAVED)).toBeNull();
       expect(isBlocked(save())).toBe(true);
@@ -942,9 +942,9 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
 
   // R13 (the owner's D-340): today in Port of Spain is 2026-06-14, so the latest expense date is 2027-06-14
   describe("R13 (D-340): the latest expense date is today plus one year in the business's zone, inclusive", () => {
-    const CEILING = "2027-06-14";
+    const LATEST_DAY = "2027-06-14";
     const LATER = "2027-06-15";
-    const CEILING_NOTE = "Choose a date within the next year.";
+    const LATEST_DAY_NOTE = "Choose a date within the next year.";
     const save = () => screen.getByRole("button", { name: /^(Add|Update) Expense$/ });
     const hint = () => screen.getByRole("status").textContent ?? "";
     const typed = (value: string) => {
@@ -956,24 +956,24 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
     };
     it("the date input's max is that day, in the business's zone (Kiritimati's today is 2026-06-15)", () => {
       sheet();
-      expect(date().getAttribute("max")).toBe(CEILING);
+      expect(date().getAttribute("max")).toBe(LATEST_DAY);
       cleanup();
       ws.tz = "Pacific/Kiritimati";
       sheet();
       expect(date().getAttribute("max")).toBe("2027-06-15");
     });
     it("typed: the day at the ceiling is accepted (no note, not invalid, Save not held for Date)", () => {
-      const input = typed(CEILING);
-      expect(input.value).toBe(CEILING);
-      expect(screen.queryByText(CEILING_NOTE)).toBeNull();
+      const input = typed(LATEST_DAY);
+      expect(input.value).toBe(LATEST_DAY);
+      expect(screen.queryByText(LATEST_DAY_NOTE)).toBeNull();
       expect(input.getAttribute("aria-invalid")).toBeNull();
       expect(hint()).not.toMatch(/Still needed:.*Date/);
     });
     it('typed: the day after is refused: "Choose a date within the next year.", invalid, Save held for Date', () => {
       const input = typed(LATER);
-      expect(screen.getByText(CEILING_NOTE)).toBeTruthy();
+      expect(screen.getByText(LATEST_DAY_NOTE)).toBeTruthy();
       expect(input.getAttribute("aria-invalid")).toBe("true");
-      expect(input.getAttribute("aria-describedby")).toBe(screen.getByText(CEILING_NOTE).id);
+      expect(input.getAttribute("aria-describedby")).toBe(screen.getByText(LATEST_DAY_NOTE).id);
       expect(isBlocked(save())).toBe(true);
       expect(hint()).toMatch(/Still needed:.*Date/);
     });
@@ -983,29 +983,29 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       ws.tz = "Pacific/Kiritimati";
       const input = typed("2027-06-15");
       expect(input.getAttribute("max"), "the ceiling was read in the stored business's zone").toBe("2027-06-14");
-      expect(screen.getByText(CEILING_NOTE), "B's ceiling let A's day after the ceiling through").toBeTruthy();
+      expect(screen.getByText(LATEST_DAY_NOTE), "B's ceiling let A's day after the ceiling through").toBeTruthy();
       expect(isBlocked(save())).toBe(true);
     });
     it("the ceiling follows the business zone: in Kiritimati 2027-06-15 is accepted, 2027-06-16 is not", () => {
       ws.tz = "Pacific/Kiritimati";
       typed("2027-06-15");
-      expect(screen.queryByText(CEILING_NOTE)).toBeNull();
+      expect(screen.queryByText(LATEST_DAY_NOTE)).toBeNull();
       cleanup();
       typed("2027-06-16");
-      expect(screen.getByText(CEILING_NOTE)).toBeTruthy();
+      expect(screen.getByText(LATEST_DAY_NOTE)).toBeTruthy();
     });
     for (const value of ["5760-06-14", "275760-06-14"]) {
       it(`a typed 275760 (Chromium keeps its last four digits, 5760; jsdom keeps all six): "${value}" is refused`, () => {
         const input = typed(value);
         expect(input.value).toBe(value);
-        expect(screen.getByText(CEILING_NOTE)).toBeTruthy();
+        expect(screen.getByText(LATEST_DAY_NOTE)).toBeTruthy();
         expect(input.getAttribute("aria-invalid")).toBe("true");
         expect(isBlocked(save())).toBe(true);
       });
     }
     for (const [value, expected] of [
-      [CEILING, CEILING],
-      [`${CEILING}T12:00Z`, CEILING],
+      [LATEST_DAY, LATEST_DAY],
+      [`${LATEST_DAY}T12:00Z`, LATEST_DAY],
       [LATER, TODAY],
       [`${LATER}T12:00Z`, TODAY],
     ] as const) {
@@ -1013,19 +1013,19 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
         expect(prefilled(value)).toBe(expected);
       });
     }
-    it(`prefill "${LATER}T03:30:00Z" (23:30 on ${CEILING} in Port of Spain) is accepted as ${CEILING}; "${LATER}T04:30:00Z" (00:30 on ${LATER}) is refused: today`, () => {
-      expect(prefilled(`${LATER}T03:30:00Z`)).toBe(CEILING);
+    it(`prefill "${LATER}T03:30:00Z" (23:30 on ${LATEST_DAY} in Port of Spain) is accepted as ${LATEST_DAY}; "${LATER}T04:30:00Z" (00:30 on ${LATER}) is refused: today`, () => {
+      expect(prefilled(`${LATER}T03:30:00Z`)).toBe(LATEST_DAY);
       cleanup();
       expect(prefilled(`${LATER}T04:30:00Z`)).toBe(TODAY);
     });
-    it(`receipt "${CEILING}" is taken; "${LATER}" keeps the form's date`, async () => {
-      expect(await fromReceipt(CEILING)).toBe(CEILING);
+    it(`receipt "${LATEST_DAY}" is taken; "${LATER}" keeps the form's date`, async () => {
+      expect(await fromReceipt(LATEST_DAY)).toBe(LATEST_DAY);
       cleanup();
       expect(await fromReceipt(LATER)).toBe("2026-03-10");
     });
     it("edit: a saved date at the ceiling reads as its day, with no note", () => {
-      sheet({ ...EDITING, date: `${CEILING}T00:00:00.000Z` } as Expense);
-      expect(date().value).toBe(CEILING);
+      sheet({ ...EDITING, date: `${LATEST_DAY}T00:00:00.000Z` } as Expense);
+      expect(date().value).toBe(LATEST_DAY);
       expect(screen.queryByText(/The saved date/)).toBeNull();
       expect(isBlocked(save())).toBe(false);
     });
@@ -1045,10 +1045,10 @@ describe("P267 R8: the forms real data carries, read strictly, at every bound", 
       expect(date().getAttribute("max")).toBe("2029-02-28");
       fireEvent.change(date(), { target: { value: "2029-03-01" } });
       fireEvent.blur(date());
-      expect(screen.getByText(CEILING_NOTE)).toBeTruthy();
+      expect(screen.getByText(LATEST_DAY_NOTE)).toBeTruthy();
       fireEvent.change(date(), { target: { value: "2029-02-28" } });
       fireEvent.blur(date());
-      expect(screen.queryByText(CEILING_NOTE)).toBeNull();
+      expect(screen.queryByText(LATEST_DAY_NOTE)).toBeNull();
     });
   });
 
