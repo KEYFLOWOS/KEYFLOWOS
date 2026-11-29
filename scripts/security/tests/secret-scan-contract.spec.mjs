@@ -64,7 +64,7 @@ const SCANNER_WITH = {
   base: '${{ github.event.merge_group.base_sha }}',
   head: '${{ github.event.merge_group.head_sha }}',
   version: SCANNER_VERSION,
-  extra_args: '--only-verified --fail-on-scan-errors',
+  extra_args: '--results=verified,unknown --fail-on-scan-errors',
 };
 // An explicit file glob. `node --test scripts/security/tests/` runs ZERO specs
 // on Node 20 (a .spec.mjs file in a directory not named `test` matches none
@@ -684,11 +684,14 @@ function securityContractProblems(workflow, pkg = packageSource) {
   if (extraArgs === undefined) problems.push('missing scanner extra_args');
   const args = (extraArgs || '').split(/\s+/).filter(Boolean);
   if (!args.includes('--fail-on-scan-errors')) problems.push('scan-source errors must fail the job');
-  if (!args.includes('--only-verified')) problems.push('verified-only scan must remain explicit');
+  if (args.includes('--only-verified')) problems.push('--only-verified silently drops unknown verification outcomes');
+  if (!args.includes('--results=verified,unknown')) {
+    problems.push('scanner must report both verified and unknown outcomes (--results=verified,unknown)');
+  }
   // The pinned action injects --fail; adding it again aborts before any scan.
   if (args.includes('--fail')) problems.push('duplicate --fail aborts scan');
-  // Anything else narrows the scan (--exclude-*), or, with --only-verified,
-  // stops it reporting at all (--no-verification).
+  // Anything else narrows the scan (--exclude-*), or stops verification
+  // (--no-verification).
   if (args.join(' ') !== SCANNER_WITH.extra_args) {
     problems.push(`scanner extra_args must be exactly \`${SCANNER_WITH.extra_args}\``);
   }
@@ -916,7 +919,7 @@ test('negative controls: restoring any old false-green mechanism makes the contr
     ['default checkout depth', inJob((job) => job.replace('          fetch-depth: 0\n', ''))],
     ['hardcoded base', inJob((job) => job.replace('          base: ${{ github.event.merge_group.base_sha }}\n', '          base: main\n'))],
     ['hardcoded head', inJob((job) => job.replace('          head: ${{ github.event.merge_group.head_sha }}\n', '          head: HEAD\n'))],
-    ['swallowed scan failure', inJob((job) => job.replace('          extra_args: --only-verified --fail-on-scan-errors\n', '          extra_args: --only-verified --fail-on-scan-errors\n        continue-on-error: true\n'))],
+    ['swallowed scan failure', inJob((job) => job.replace('          extra_args: --results=verified,unknown --fail-on-scan-errors\n', '          extra_args: --results=verified,unknown --fail-on-scan-errors\n        continue-on-error: true\n'))],
     ['swallowed audit capture failure', inJob((job) => job.replace(auditId, `${auditId}        continue-on-error: true\n`))],
     ['audit failure masked in shell', inJob((job) => job.replace(`${AUDIT} || audit_exit=$?`, `${AUDIT} || true`))],
     ['audit level lowered', inJob((job) => job.replace(`${AUDIT} ||`, 'pnpm audit --audit-level critical ||'))],
@@ -928,13 +931,15 @@ test('negative controls: restoring any old false-green mechanism makes the contr
     ['audit verdict dropped', inJob((job) => job.replace(/^ *echo "::warning::.*\n/m, ''))],
     ['enforcement unmapped from the audit exit code', inJob((job) => job.replace('${{ steps.dependency_audit.outputs.exit_code }}', "${{ '0' }}"))],
     ['swallowed suite failure', inJob((job) => job.replace(suiteRun, `${suiteRun}        continue-on-error: true\n`))],
-    ['scan error ignored', inJob((job) => job.replace('--only-verified --fail-on-scan-errors', '--only-verified'))],
-    ['duplicate --fail', inJob((job) => job.replace('--only-verified --fail-on-scan-errors', '--only-verified --fail --fail-on-scan-errors'))],
-    ['verified filtering omitted', inJob((job) => job.replace('--only-verified --fail-on-scan-errors', '--fail-on-scan-errors'))],
+    ['scan error ignored', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--results=verified,unknown'))],
+    ['duplicate --fail', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--results=verified,unknown --fail --fail-on-scan-errors'))],
+    ['legacy --only-verified restored', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--only-verified --fail-on-scan-errors'))],
+    ['unknown outcomes dropped (--results=verified)', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--results=verified --fail-on-scan-errors'))],
+    ['results filter omitted', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--fail-on-scan-errors'))],
     // SEC-V101-3: anything added to the scanner arguments, or a narrowed path.
-    ['verification disabled', inJob((job) => job.replace('--only-verified --fail-on-scan-errors', '--only-verified --fail-on-scan-errors --no-verification'))],
-    ['detectors excluded', inJob((job) => job.replace('--only-verified --fail-on-scan-errors', '--only-verified --fail-on-scan-errors --exclude-detectors=aws'))],
-    ['paths excluded', inJob((job) => job.replace('--only-verified --fail-on-scan-errors', '--only-verified --fail-on-scan-errors --exclude-paths=.trufflehogignore'))],
+    ['verification disabled', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--results=verified,unknown --fail-on-scan-errors --no-verification'))],
+    ['detectors excluded', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--results=verified,unknown --fail-on-scan-errors --exclude-detectors=aws'))],
+    ['paths excluded', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--results=verified,unknown --fail-on-scan-errors --exclude-paths=.trufflehogignore'))],
     ['scan path narrowed', inJob((job) => job.replace('          path: ./\n', '          path: ./docs\n'))],
     ['floating action', inJob((job) => job.replace(SCANNER_ACTION, 'trufflesecurity/trufflehog@main'))],
     ['untagged commit pin', inJob((job) => job.replace(SCANNER_ACTION, UNTAGGED_PIN))],
