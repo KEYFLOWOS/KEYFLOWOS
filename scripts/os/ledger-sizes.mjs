@@ -52,6 +52,7 @@ export const LEDGERS = [
   { name: 'trpc.broken_ctx_business', file: 'apps/server/src/trpc.module.spec.ts', constant: 'BROKEN_BY_MISSING_CTX_BUSINESS', kind: 'strings', direction: 'shrink' },
   { name: 'cast.known_broken', file: 'apps/server/src/core/config/cast-call-integrity.spec.ts', constant: 'KNOWN_BROKEN', kind: 'strings', direction: 'shrink' },
   { name: 'lint.server_max_warnings', file: '.github/workflows/ci-cd.yml', workspace: 'server', kind: 'workflow-max-warnings', direction: 'shrink' },
+  { name: 'lint.server_test_max_warnings', file: '.github/workflows/ci-cd.yml', workspace: 'server', script: 'lint:tests', kind: 'workflow-max-warnings', direction: 'shrink' },
   { name: 'lint.web_max_warnings', file: '.github/workflows/ci-cd.yml', workspace: 'web', kind: 'workflow-max-warnings', direction: 'shrink' },
   { name: 'fixtures.legacy_prefixes', file: 'apps/server/src/core/config/fixture-prefix-registry.spec.ts', constant: 'LEGACY', kind: 'strings', direction: 'shrink' },
   { name: 'routes.shadowing_allow_listed', file: 'apps/server/src/core/config/route-shadowing.spec.ts', constant: 'ALLOW_LISTED', kind: 'array-elements', direction: 'shrink' },
@@ -143,7 +144,8 @@ function isAbsenceError(ledger, err) {
   if (ledger.kind === 'md-rows') return msg.startsWith('table header not found:');
   if (ledger.kind === 'json-array') return msg.startsWith('JSON property not found:');
   if (ledger.kind === 'workflow-max-warnings') {
-    return msg === `expected exactly 1 active pnpm lint --max-warnings command for workspace "${ledger.workspace}", found 0`;
+    const script = ledger.script ?? 'lint';
+    return msg === `expected exactly 1 active pnpm ${script} --max-warnings command for workspace "${ledger.workspace}", found 0`;
   }
   return msg === `constant ${ledger.constant} not found`;
 }
@@ -176,7 +178,7 @@ export function measure(readFile = (rel) => readFileSync(resolve(ROOT, rel), 'ut
       } else if (l.kind === 'json-array') {
         value = countJsonArray(src, l.property, l.where);
       } else if (l.kind === 'workflow-max-warnings') {
-        value = parseWorkflowMaxWarnings(src, l.workspace);
+        value = parseWorkflowMaxWarnings(src, l.workspace, l.script ?? 'lint');
       } else {
         const init = extractInitializer(src, l.constant);
         if (l.kind === 'strings') value = stringLiterals(init).length;
@@ -200,7 +202,7 @@ export function measure(readFile = (rel) => readFileSync(resolve(ROOT, rel), 'ut
         l.constant ??
         l.header ??
         (l.property ? `json:${l.property}${l.where ? `[${l.where.key}=${l.where.value}]` : ''}` : undefined) ??
-        (l.workspace ? `lint:${l.workspace}:--max-warnings` : undefined);
+        (l.workspace ? `${l.script ?? 'lint'}:${l.workspace}:--max-warnings` : undefined);
       results.push({ name: l.name, file: l.file, constant: constantLabel, direction: l.direction, value });
     } catch (e) {
       if (isAbsenceError(l, e)) absent.push(l.name);
