@@ -21,7 +21,7 @@ import {
  * dropped them, swc and tsc (production) keep them
  * (FU-VITEST-DECORATOR-METADATA). These checks are about what the code does.
  */
-function codeOf(fn: (...args: never[]) => unknown): string {
+function codeOf(fn: { toString(): string }): string {
   return ts.transpileModule(fn.toString(), {
     compilerOptions: { removeComments: true, target: ts.ScriptTarget.ES2022 },
   }).outputText;

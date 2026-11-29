@@ -468,7 +468,7 @@ async function verifyScopeGuardEnforces(
 
   if (typeof guardRef === 'function') {
     guardLabel = guardRef.name || 'AnonymousScopeGuardSubclass';
-    const resolved = resolveGuardConstructorArgs(guardRef, mockPrisma, reflector);
+    const resolved = resolveGuardConstructorArgs(guardRef as AnyCallable, mockPrisma, reflector);
     if (resolved.error) return resolved.error;
     try {
       instance = new (guardRef as new (...args: unknown[]) => ModuleScopeGuard)(
