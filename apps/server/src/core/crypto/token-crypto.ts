@@ -230,7 +230,7 @@ export function isTokenEncrypted(ciphertext: string | null | undefined): boolean
 
 export function inspectTokenKeyVersion(value: string | null | undefined): TokenKeyVersionInfo {
   if (!value) return { format: 'plaintext', keyId: null, needsRotation: false };
-  let activeKeyId: string | null = null;
+  let activeKeyId: string | null;
   try {
     activeKeyId = parseKeyRing()?.activeKeyId ?? null;
   } catch {
