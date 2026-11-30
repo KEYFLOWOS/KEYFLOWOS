@@ -102,23 +102,32 @@ function panelOf(dialog: Locator): Locator {
 
 type Box = { x: number; y: number; width: number; height: number };
 
-/** The panel's box once it has stopped moving (two reads 150ms apart agree). */
+/** How far a box may move between two reads and still count as not moving, and how many such steps in a row. */
+const STILL = { tolerance: 0.5, steps: 1 };
+
+/** Whether the last `STILL.steps` steps of `reads` each moved less than `STILL.tolerance` on every side. */
+function isStill(reads: Array<Box | null>): boolean {
+  if (reads.length < STILL.steps + 1) return false;
+  const tail = reads.slice(-(STILL.steps + 1));
+  if (tail.some((b) => !b)) return false;
+  return tail.slice(1).every((now, i) =>
+    (["x", "y", "width", "height"] as const).every((k) => Math.abs(now![k] - tail[i]![k]) < STILL.tolerance),
+  );
+}
+
+/** The panel's box once it has stopped moving (isStill over reads 150ms apart). */
 async function settledBox(panel: Locator): Promise<Box> {
-  let last: Box | null = null;
-  let settled: Box | null = null;
+  const reads: Array<Box | null> = [];
   await expect
     .poll(
       async () => {
-        const now = await panel.boundingBox();
-        const same = !!now && !!last && ["x", "y", "width", "height"].every((k) => Math.abs(now[k as keyof Box] - last![k as keyof Box]) < 0.5);
-        last = now;
-        if (same) settled = now;
-        return same;
+        reads.push(await panel.boundingBox());
+        return isStill(reads);
       },
       { message: "the sheet stops moving", intervals: [150], timeout: 10_000 },
     )
     .toBe(true);
-  return settled as unknown as Box;
+  return reads[reads.length - 1] as Box;
 }
 
 /** The DoD: the panel, its title and its Close button are inside the viewport; nothing scrolls sideways; no hydration error. */
