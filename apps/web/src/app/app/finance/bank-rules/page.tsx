@@ -53,8 +53,28 @@ export default function BankRulesPage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchBankRules(businessId);
+        if (cancelled) return;
+        const refused = moduleReadRefusal(res, "revenue", "bank rules");
+        setRefusal(refused);
+        setError(!refused && res.error ? res.error : null);
+        setRules(!res.error ? (res.data?.items ?? []) : []);
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load bank rules");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleCreate = async () => {
     if (!businessId || !name.trim() || !pattern.trim() || !accountId.trim()) return;

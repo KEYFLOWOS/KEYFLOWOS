@@ -89,7 +89,6 @@ describe("team invite form: the default scope map is the server's role defaults"
     api.apiGet.mockResolvedValue({ data: DASHBOARD, error: null });
     api.apiPostSimple.mockResolvedValue({ data: { id: "mem_new" }, error: null });
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -213,7 +212,6 @@ describe("team invite form: an inviter narrower than the role defaults (SEC-UX-1
     window.localStorage.setItem("kf_business_id", BUSINESS);
     api.apiPostSimple.mockResolvedValue({ data: { id: "mem_new" }, error: null });
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

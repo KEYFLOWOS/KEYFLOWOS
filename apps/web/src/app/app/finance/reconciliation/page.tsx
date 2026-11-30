@@ -29,9 +29,7 @@ import { SkeletonGrid } from "../_overview-client";
 import { moduleReadRefusal } from "@/lib/module-access";
 
 export default function FinanceReconciliationPage() {
-  const [businessId, setBusinessId] = useState<string | null>(null);
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setBusinessId(getStoredBusinessId()); }, []);
+  const [businessId] = useState<string | null>(() => getStoredBusinessId());
   if (!businessId) return <SkeletonGrid />;
   return <ReconciliationBody businessId={businessId} />;
 }
@@ -53,18 +51,6 @@ function ReconciliationBody({ businessId }: { businessId: string }) {
   const [refusal, setRefusal] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const loadAccounts = useCallback(async () => {
-    const r = await fetchFinanceAccounts(businessId);
-    const refused = moduleReadRefusal(r, "revenue", "bank reconciliation");
-    if (refused) { setRefusal(refused); return; }
-    if (r.error) { toast.error(r.error); return; }
-    if (r.data) {
-      const banky = r.data.items.filter((a) => ["BANK", "CASH", "PAYMENT_PROCESSOR", "CREDIT_CARD"].includes(a.type));
-      setAccounts(banky);
-      if (!accountId && banky.length) setAccountId(banky[0].id);
-    }
-  }, [businessId, accountId]);
-
   const loadSplit = useCallback(async (id: string) => {
     if (!id) return;
     const r = await fetchBankSplitView(businessId, id);
@@ -80,17 +66,69 @@ function ReconciliationBody({ businessId }: { businessId: string }) {
     if (r.data) setRecons(r.data.items);
   }, [businessId]);
 
-  useEffect(() => {
+  const loadAccounts = useCallback(async () => {
     setLoading(true);
-    loadAccounts().finally(() => setLoading(false));
-  }, [loadAccounts]);
+    try {
+      const r = await fetchFinanceAccounts(businessId);
+      const refused = moduleReadRefusal(r, "revenue", "bank reconciliation");
+      if (refused) { setRefusal(refused); return; }
+      if (r.error) { toast.error(r.error); return; }
+      if (r.data) {
+        const banky = r.data.items.filter((a) => ["BANK", "CASH", "PAYMENT_PROCESSOR", "CREDIT_CARD"].includes(a.type));
+        setAccounts(banky);
+        if (banky.length) setAccountId((prev) => prev || banky[0].id);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [businessId]);
 
   useEffect(() => {
-    if (accountId) {
-      loadSplit(accountId);
-      loadRecons(accountId);
-    }
-  }, [accountId, loadSplit, loadRecons]);
+    let cancelled = false;
+    (async () => {
+      try {
+        const r = await fetchFinanceAccounts(businessId);
+        if (cancelled) return;
+        const refused = moduleReadRefusal(r, "revenue", "bank reconciliation");
+        if (refused) { setRefusal(refused); return; }
+        if (r.error) { toast.error(r.error); return; }
+        if (r.data) {
+          const banky = r.data.items.filter((a) => ["BANK", "CASH", "PAYMENT_PROCESSOR", "CREDIT_CARD"].includes(a.type));
+          setAccounts(banky);
+          if (banky.length) setAccountId((prev) => prev || banky[0].id);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
+
+  useEffect(() => {
+    if (!accountId) return;
+    let cancelled = false;
+    (async () => {
+      const [splitRes, reconRes] = await Promise.all([
+        fetchBankSplitView(businessId, accountId),
+        listReconciliations(businessId, accountId),
+      ]);
+      if (cancelled) return;
+      const refused = moduleReadRefusal(splitRes, "revenue", "bank reconciliation");
+      if (refused) {
+        setRefusal(refused);
+      } else if (splitRes.error) {
+        toast.error(splitRes.error);
+      } else if (splitRes.data) {
+        setSplit(splitRes.data);
+      }
+      if (reconRes.data) setRecons(reconRes.data.items);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, accountId]);
 
   const onFile = async (file: File | null) => {
     if (!file || !accountId) return;

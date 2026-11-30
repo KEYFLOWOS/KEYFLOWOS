@@ -66,7 +66,6 @@ beforeEach(() => {
   window.history.replaceState(null, "", "/auth/callback#access_token=omr-access&refresh_token=omr-refresh&expires_in=3600");
   nav.router.push.mockClear();
   nav.router.replace.mockClear();
-  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 afterEach(() => {

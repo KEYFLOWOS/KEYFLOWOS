@@ -97,40 +97,73 @@ function SeverityBadge({ severity }: { severity: string }) {
   );
 }
 
+async function fetchGrowthTrajectory(businessId: string) {
+  const [ov, sn, mat, proj, ins] = await Promise.all([
+    fetchAnalyticsOverview(businessId, 30),
+    fetchAnalyticsSnapshots(businessId, "daily", 30),
+    fetchLatestMaturity(businessId),
+    fetchProjections(businessId),
+    fetchInsights(businessId, { limit: 10 }),
+  ]);
+  return {
+    overview: ov.data,
+    snapshots: sn.data ?? [],
+    maturity: mat.data,
+    projections: proj.data ?? {},
+    insights: ins.data ?? { items: [], total: 0 },
+  };
+}
+
 export function GrowthTrajectoryPanel({ businessId }: GrowthTrajectoryPanelProps) {
   const [overview, setOverview] = useState<Awaited<ReturnType<typeof fetchAnalyticsOverview>>["data"] | null>(null);
   const [snapshots, setSnapshots] = useState<Awaited<ReturnType<typeof fetchAnalyticsSnapshots>>["data"]>([]);
   const [maturity, setMaturity] = useState<Awaited<ReturnType<typeof fetchLatestMaturity>>["data"]>(null);
   const [projections, setProjections] = useState<Awaited<ReturnType<typeof fetchProjections>>["data"]>({});
   const [insights, setInsights] = useState<{ items: Array<{ id: string; title: string; description: string | null; severity: string; suggestedAction: string | null }>; total: number }>({ items: [], total: 0 });
-  const [loading, setLoading] = useState(false);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (Boolean(businessId) && loadedBusinessId !== businessId);
   const [generating, setGenerating] = useState(false);
 
   const loadData = async () => {
     if (!businessId) return;
-    setLoading(true);
+    setManualLoading(true);
     try {
-      const [ov, sn, mat, proj, ins] = await Promise.all([
-        fetchAnalyticsOverview(businessId, 30),
-        fetchAnalyticsSnapshots(businessId, "daily", 30),
-        fetchLatestMaturity(businessId),
-        fetchProjections(businessId),
-        fetchInsights(businessId, { limit: 10 }),
-      ]);
-      setOverview(ov.data);
-      setSnapshots(sn.data ?? []);
-      setMaturity(mat.data);
-      setProjections(proj.data ?? {});
-      setInsights(ins.data ?? { items: [], total: 0 });
+      const result = await fetchGrowthTrajectory(businessId);
+      setOverview(result.overview);
+      setSnapshots(result.snapshots);
+      setMaturity(result.maturity);
+      setProjections(result.projections);
+      setInsights(result.insights);
     } catch (e) {
       console.error("Failed to load analytics", e);
     } finally {
-      setLoading(false);
+      setLoadedBusinessId(businessId);
+      setManualLoading(false);
     }
   };
 
   useEffect(() => {
-    loadData();
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const result = await fetchGrowthTrajectory(businessId);
+        if (cancelled) return;
+        setOverview(result.overview);
+        setSnapshots(result.snapshots);
+        setMaturity(result.maturity);
+        setProjections(result.projections);
+        setInsights(result.insights);
+      } catch (e) {
+        if (!cancelled) console.error("Failed to load analytics", e);
+      } finally {
+        if (!cancelled) setLoadedBusinessId(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
 
   const handleAssessMaturity = async () => {

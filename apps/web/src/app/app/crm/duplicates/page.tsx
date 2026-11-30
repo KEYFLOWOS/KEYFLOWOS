@@ -51,27 +51,28 @@ export default function DuplicatesPage() {
   const [merging, setMerging] = useState(false);
   const [openPair, setOpenPair] = useState<Pair | null>(null);
 
-  const load = useCallback(async (reset = false) => {
+  const load = useCallback(async (reset = false, explicitOffset?: number) => {
     if (!businessId) return;
     setLoading(true);
     setError(null);
     try {
-      const nextOffset = reset ? 0 : offset;
+      const nextOffset = reset ? 0 : (explicitOffset ?? offset);
       const { data } = await fetchDuplicateContacts(businessId, { importId, limit: PAGE_SIZE, minConfidence: 0.5, offset: nextOffset });
       const incoming = (data?.pairs as Pair[]) ?? [];
-      setPairs(reset ? incoming : [...pairs, ...incoming]);
+      setPairs((prev) => (reset ? incoming : [...prev, ...incoming]));
       setTotal(data?.total ?? incoming.length);
-      if (reset) setOffset(0);
+      setOffset(nextOffset);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load duplicates");
     } finally {
       setLoading(false);
     }
-  }, [businessId, importId, offset, pairs]);
+  }, [businessId, importId, offset]);
 
   const loadMore = useCallback(() => {
-    setOffset((o) => o + PAGE_SIZE);
-  }, []);
+    const nextOffset = offset + PAGE_SIZE;
+    void load(false, nextOffset);
+  }, [load, offset]);
 
   useEffect(() => {
     if (businessId) return;
@@ -80,19 +81,37 @@ export default function DuplicatesPage() {
     return () => { cancelled = true; };
   }, [businessId]);
 
-  useEffect(() => {
-    if (!businessId) return;
+  const scopeKey = `${businessId ?? ""}:${importId ?? ""}`;
+  const [prevScopeKey, setPrevScopeKey] = useState(scopeKey);
+  if (scopeKey !== prevScopeKey) {
+    setPrevScopeKey(scopeKey);
     setPairs([]);
     setOffset(0);
-    void load(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [businessId, importId]);
+  }
 
   useEffect(() => {
-    if (!businessId || offset === 0) return;
-    void load(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [offset]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data } = await fetchDuplicateContacts(businessId, { importId, limit: PAGE_SIZE, minConfidence: 0.5, offset: 0 });
+        if (cancelled) return;
+        const incoming = (data?.pairs as Pair[]) ?? [];
+        setPairs(incoming);
+        setTotal(data?.total ?? incoming.length);
+        setError(null);
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load duplicates");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, importId]);
 
   const handleMerge = async (keepId: string, dupeId: string, fieldOverrides: Record<string, unknown>) => {
     if (!businessId) return;

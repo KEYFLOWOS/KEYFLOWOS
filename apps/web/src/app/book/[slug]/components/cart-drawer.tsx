@@ -73,11 +73,13 @@ export function CartDrawer({
   const [promoError, setPromoError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (cartCount > 0) {
-      setFabPulse(true);
-      const t = setTimeout(() => setFabPulse(false), 600);
-      return () => clearTimeout(t);
-    }
+    if (cartCount <= 0) return;
+    const startTimer = setTimeout(() => setFabPulse(true), 0);
+    const endTimer = setTimeout(() => setFabPulse(false), 600);
+    return () => {
+      clearTimeout(startTimer);
+      clearTimeout(endTimer);
+    };
   }, [cartCount]);
 
   useScrollLock(cartOpen);

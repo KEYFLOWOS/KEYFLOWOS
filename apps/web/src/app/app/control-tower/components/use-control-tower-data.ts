@@ -270,8 +270,10 @@ function enrichPriorities(
 
 export function useControlTowerData(): ControlTowerState {
   const businessId = getStoredBusinessId() ?? "";
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(() => Boolean(businessId));
+  const [error, setError] = useState<string | null>(() =>
+    businessId ? null : "No business selected",
+  );
   const [data, setData] = useState<ControlTowerData | null>(null);
   const [graph, setGraph] = useState<GraphResponse | null>(null);
   const [actionItems, setActionItems] = useState<ActionQueueItem[]>([]);
@@ -316,8 +318,41 @@ export function useControlTowerData(): ControlTowerState {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [ctRes, graphRes, queueRes] = await Promise.all([
+          fetchControlTower(businessId),
+          fetchBusinessGraph(businessId),
+          fetchActionQueue(businessId, undefined, 50),
+        ]);
+        if (cancelled) return;
+        if (graphRes.data) {
+          setGraph(graphRes.data);
+        }
+        if (ctRes.data) {
+          setData(ctRes.data);
+        } else if (!graphRes.data) {
+          setError("Failed to load Command Flow data");
+        }
+        if (queueRes.data) {
+          setActionItems(queueRes.data.items ?? []);
+        }
+      } catch {
+        if (!cancelled) {
+          setError("Failed to load Command Flow data");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const refreshSilent = useCallback(() => {
     if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);

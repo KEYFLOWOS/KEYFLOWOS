@@ -38,8 +38,30 @@ export default function AccountingPeriodsPage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchAccountingPeriods(businessId);
+        if (cancelled) return;
+        if (res.data) {
+          setPeriods(res.data.items ?? []);
+          setError(null);
+        } else {
+          setError(res.error ?? "Failed to load accounting periods");
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load accounting periods");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleCreate = async () => {
     if (!businessId || !year || !month) return;

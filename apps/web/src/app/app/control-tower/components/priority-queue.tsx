@@ -126,6 +126,14 @@ function getSnoozedIds(businessId: string): Map<string, number> {
   if (typeof window === "undefined") return new Map();
   try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getSnoozedKey(businessId)) ?? "{}")).map(([k, v]) => [k, Number(v)])); } catch { return new Map(); }
 }
+function getActiveSnoozedIds(businessId: string): Map<string, number> {
+  const snoozed = getSnoozedIds(businessId);
+  const now = Date.now();
+  for (const [id, until] of snoozed) {
+    if (until < now) snoozed.delete(id);
+  }
+  return snoozed;
+}
 function saveSnoozedIds(businessId: string, ids: Map<string, number>) { try { localStorage.setItem(getSnoozedKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch {} }
 
 const DISMISS_REASONS = [
@@ -146,16 +154,21 @@ export function PriorityQueue({
 }) {
   const router = useRouter();
   const [expanded, setExpanded] = useState(false);
-  const [pinnedIds, setPinnedIds] = useState<Set<string>>(new Set());
-  const [dismissedIds, setDismissedIds] = useState<Map<string, string>>(new Map());
-  const [snoozedIds, setSnoozedIds] = useState<Map<string, number>>(new Map());
+  const [pinnedIds, setPinnedIds] = useState<Set<string>>(() => getPinnedIds(businessId));
+  const [dismissedIds, setDismissedIds] = useState<Map<string, string>>(() => getDismissedIds(businessId));
+  const [snoozedIds, setSnoozedIds] = useState<Map<string, number>>(() => getActiveSnoozedIds(businessId));
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setPinnedIds(getPinnedIds(businessId));
+    setDismissedIds(getDismissedIds(businessId));
+    setSnoozedIds(getActiveSnoozedIds(businessId));
+  }
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const [executingAction, setExecutingAction] = useState<string | null>(null);
   const [dismissPrompt, setDismissPrompt] = useState<string | null>(null);
 
   useEffect(() => {
-    setPinnedIds(getPinnedIds(businessId));
-    setDismissedIds(getDismissedIds(businessId));
     const snoozed = getSnoozedIds(businessId);
     const now = Date.now();
     let changed = false;
@@ -163,7 +176,6 @@ export function PriorityQueue({
       if (until < now) { snoozed.delete(id); changed = true; }
     }
     if (changed) saveSnoozedIds(businessId, snoozed);
-    setSnoozedIds(snoozed);
   }, [businessId]);
 
   const togglePin = useCallback((id: string, e: React.MouseEvent) => {

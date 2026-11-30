@@ -58,6 +58,7 @@ vi.mock("sonner", () => ({
 }));
 
 import TeamSettingsPage from "../page";
+import { settle, clickAndSettle } from "@/test/settle";
 import { clearStoredBusinessId, setCachedUser } from "@/lib/workspace";
 
 const BUSINESS = "biz_tps";
@@ -97,6 +98,7 @@ const onlyThese = (levels: Record<string, string>) => ({ ...Object.fromEntries(C
 async function renderAs(meId: string) {
   setCachedUser({ id: meId, email: `${meId}@example.com`, role: "USER" });
   render(<TeamSettingsPage />);
+  await settle(); // P297: the team read lands inside act
 }
 
 /** Opens the invite form with its Invite toggle, unless it is open already (the toggle would close it). */
@@ -113,7 +115,7 @@ async function sendInvite(email: string, role?: string): Promise<Record<string, 
   const before = api.apiPostSimple.mock.calls.length;
   fireEvent.change(screen.getByLabelText("Team member email"), { target: { value: email } });
   if (role) fireEvent.change(inviteRole(), { target: { value: role } });
-  fireEvent.click(screen.getByRole("button", { name: /Send Invite/ }));
+  await clickAndSettle(screen.getByRole("button", { name: /Send Invite/ })); // P297: the invite and the reload land inside act
   await waitFor(() => expect(api.apiPostSimple).toHaveBeenCalledTimes(before + 1));
   const [path, payload] = api.apiPostSimple.mock.calls[before] as [string, Record<string, unknown>];
   expect(path).toBe(`/identity/businesses/${BUSINESS}/team`);
@@ -134,7 +136,6 @@ beforeEach(() => {
   api.apiPostSimple.mockResolvedValue({ data: { id: "mem_new" }, error: null });
   api.apiPatch.mockResolvedValue({ data: {}, error: null });
   vi.spyOn(console, "warn").mockImplementation(() => {});
-  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 afterEach(() => {
@@ -213,7 +214,7 @@ describe("SWP-TEAM-WEB: the invite form (BUG-115, journey J2, J3)", () => {
     await renderAs(OWNER_ID);
     await openInviteForm();
     await sendInvite("ade@example.com", "FRONT_DESK");
-    await new Promise((r) => setTimeout(r, 400));
+    await settle(400); // P297: the wait runs inside act
     const email = screen.queryByLabelText("Team member email") as HTMLInputElement | null;
     expect(email, "the invite form after an invite").not.toBeNull();
     expect(email!.value).toBe("");
@@ -281,17 +282,17 @@ describe("SWP-TEAM-WEB: members from the old 11-item form (legacyaccess, D-179)"
     await renderAs(OWNER_ID);
     const row = await rowOf("usr_tps_legacy");
     expect(within(row).getByText(/Analytics and Operations: No access/i)).toBeTruthy();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(api.apiPatch, "nothing is granted by itself").not.toHaveBeenCalled();
 
-    fireEvent.click(within(row).getByRole("button", { name: /grant analytics and operations/i }));
+    await clickAndSettle(within(row).getByRole("button", { name: /grant analytics and operations/i })); // P297: the grant lands inside act
     await waitFor(() => expect(api.apiPatch).toHaveBeenCalledTimes(1));
     const [path, body] = api.apiPatch.mock.calls[0] as [string, { scopes: Record<string, string>; maxApprovalTier: number }];
     expect(path).toBe(`/identity/businesses/${BUSINESS}/team/mem_usr_tps_legacy/permissions`);
     expect(body).toEqual({ scopes: { ...legacyScopes, analytics: "read", operations: "read" }, maxApprovalTier: 0 });
 
     const adminRow = await rowOf("usr_tps_legacy_admin");
-    fireEvent.click(within(adminRow).getByRole("button", { name: /grant analytics and operations/i }));
+    await clickAndSettle(within(adminRow).getByRole("button", { name: /grant analytics and operations/i })); // P297
     await waitFor(() => expect(api.apiPatch).toHaveBeenCalledTimes(2));
     const [, adminBody] = api.apiPatch.mock.calls[1] as [string, { scopes: Record<string, string>; maxApprovalTier: number }];
     expect(adminBody).toEqual({ scopes: { ...legacyAdminScopes, analytics: "admin", operations: "admin" }, maxApprovalTier: 3 });
@@ -419,7 +420,7 @@ describe("SWP-TEAM-WEB repair 1", () => {
 
     serveTeam([owner(), member("usr_tpr_kept", "STAFF", { ...ROLE_DEFAULT_SCOPES.STAFF }, 0), member("usr_tpr_cara", "STAFF", { ...ROLE_DEFAULT_SCOPES.STAFF }, 0)]);
     void good;
-    fireEvent.click(within(notice).getByRole("button", { name: /try again/i }));
+    await clickAndSettle(within(notice).getByRole("button", { name: /try again/i })); // P297: the reload lands inside act
     await screen.findByText("usr_tpr_cara@example.com");
     await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
   });
@@ -494,6 +495,7 @@ describe("SWP-TEAM-WEB repair 2", { timeout: 15_000 }, () => {
     window.localStorage.setItem("kf_business_id", BUSINESS);
     serveTeam([owner(), kept()]);
     render(<TeamSettingsPage />);
+    await settle(); // P297: the team read lands inside act
     await screen.findByText("usr_tpr_kept2@example.com");
     api.apiPostSimple.mockResolvedValue({ data: null, error: "Insufficient permissions: team requires write access (you have read)", status: 403 });
     await openInviteForm();
@@ -535,9 +537,9 @@ describe("SWP-TEAM-WEB repair 3", { timeout: 15_000 }, () => {
     const retry = await screen.findByRole("button", { name: /try again/i });
 
     serveTeam([owner(), other()]);
-    fireEvent.click(retry);
+    await clickAndSettle(retry); // P297: the reload lands inside act
     await screen.findByText("usr_tpr_other3@example.com");
-    await new Promise((r) => setTimeout(r, 300));
+    await settle(300); // P297: the wait runs inside act
     expect(screen.queryByText(/Permissions for usr_tpr_other3/), "the editor came back").toBeNull();
     expect(screen.queryByText(/Are you sure you want to remove/), "the remove confirm came back").toBeNull();
     expect(screen.queryByLabelText("Team member email"), "the invite form came back").toBeNull();
@@ -557,7 +559,7 @@ describe("SWP-TEAM-WEB repair 3", { timeout: 15_000 }, () => {
       await openInviteForm();
       api.apiGet.mockResolvedValue(answer);
       await sendInvite("hal@example.com");
-      await new Promise((r) => setTimeout(r, 200));
+      await settle(200); // P297: the wait runs inside act
       if (screen.queryByText("usr_tpr_other3@example.com")) kept.push(name);
       cleanup();
       api.apiPostSimple.mockClear();
@@ -579,7 +581,7 @@ describe("SWP-TEAM-WEB repair 3", { timeout: 15_000 }, () => {
     await renderAs(OWNER_ID);
     const row = rowAround(await screen.findByText("usr_tpr_nullmem@example.com"))!;
     fireEvent.click(within(row).getByRole("button", { name: "Edit permissions" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save Permissions" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Save Permissions" })); // P297: the save lands inside act
     await waitFor(() => expect(api.apiPatch).toHaveBeenCalledTimes(1));
     const [, body] = api.apiPatch.mock.calls[0] as [string, { scopes: Record<string, string> }];
     expect(body.scopes).toEqual(ROLE_DEFAULT_SCOPES.STAFF);
@@ -614,7 +616,7 @@ describe("SWP-TEAM-WEB repair 3", { timeout: 15_000 }, () => {
     await sendInvite("jo@example.com");
     const retry = await screen.findByRole("button", { name: /try again/i });
     api.apiGet.mockResolvedValue(refusedBy("Bad gateway", 502));
-    fireEvent.click(retry);
+    await clickAndSettle(retry); // P297: the reload lands inside act
     await waitFor(() => expect(document.body.textContent ?? "").toMatch(/Couldn't load your team: Bad gateway/));
     expect(document.body.textContent ?? "").not.toMatch(/No access to this business/);
   });

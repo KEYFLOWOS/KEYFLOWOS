@@ -40,6 +40,7 @@ vi.mock("sonner", () => ({ toast: toastMock }));
 vi.mock("@/lib/workspace", () => ({ getStoredBusinessId: () => "biz_v1mq" }));
 
 import { ComposeModal, type ComposePrefill } from "../compose-modal";
+import { settle } from "@/test/settle";
 
 type Call = { method: string; path: string; body: Record<string, unknown> | null };
 function installServer() {
@@ -48,7 +49,7 @@ function installServer() {
     const url = new URL(typeof input === "string" ? input : (input as Request).url ?? String(input), "http://localhost");
     const method = (init?.method ?? "GET").toUpperCase();
     calls.push({ method, path: url.pathname, body: init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null });
-    const text = JSON.stringify(url.pathname.endsWith("/contacts") ? { contacts: [] } : { messageId: "m1" });
+    const text = JSON.stringify(url.pathname.endsWith("/contacts") ? { contacts: [], nextCursor: null, hasMore: false } : { messageId: "m1" });
     return { ok: true, status: 200, json: async () => JSON.parse(text) as unknown, text: async () => text } as unknown as Response;
   }));
   return { calls };
@@ -160,10 +161,14 @@ describe("MOUNT-QUOTES: the Send Quote compose", () => {
     expect(onSent).not.toHaveBeenCalled();
   });
 
-  it("CTA-06 RED-BEFORE: the subject is fixed when the document's own route sends (it sets the subject)", () => {
+  it("CTA-06 RED-BEFORE: the subject is fixed when the document's own route sends (it sets the subject)", async () => {
     installServer();
     open({ to: "ana@example.test", context: quoteContext(null), send: vi.fn(async () => ({})) });
     expect(subjectInput().disabled).toBe(true);
     expect(subjectInput().value).toBe("Quote #Q-7 from Acme Bakery");
+    // P297: the contacts read the modal starts lands inside act, and the subject stays fixed
+    await settle();
+    expect(subjectInput().disabled, "once the contacts answered").toBe(true);
+    expect(subjectInput().value, "once the contacts answered").toBe("Quote #Q-7 from Acme Bakery");
   });
 });

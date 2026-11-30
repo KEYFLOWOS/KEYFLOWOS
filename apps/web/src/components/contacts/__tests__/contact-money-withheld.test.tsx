@@ -43,6 +43,7 @@ import {
   type CrossJourneyResponse,
   type ContactDetail,
 } from "@/lib/client";
+import { consoleErrors } from "@/test/console-errors";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -182,19 +183,17 @@ function stubReads() {
 }
 
 /** The client's schema-miss log (apiGet logs and passes the raw body on). */
-function schemaMisses(spy: ReturnType<typeof vi.spyOn>): unknown[][] {
-  return spy.mock.calls.filter((args: unknown[]) => String(args[0]).includes("schema validation failed"));
+function schemaMisses(): string[] {
+  return consoleErrors().filter((said) => said.includes("schema validation failed"));
 }
 
 describe("contact detail and dossier with money withheld (W7-CONTACT-MONEY-VIEWS, D-90 / D-63)", () => {
-  let errorSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     window.localStorage.clear();
     window.localStorage.setItem("kf_token", "token-a");
     window.localStorage.setItem("kf_business_id", BUSINESS);
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -223,7 +222,7 @@ describe("contact detail and dossier with money withheld (W7-CONTACT-MONEY-VIEWS
     const health = await fetchContactHealthMetrics("c_1", BUSINESS);
     expect(health.error).toBeNull();
     expect(health.data).toEqual(WITHHELD_DOSSIER.health);
-    expect(schemaMisses(errorSpy)).toEqual([]);
+    expect(schemaMisses()).toEqual([]);
   });
 
   it("V55-13h web: the contact screen renders the withheld detail (Lifetime Value and Avg Spend read $0, the record loads, no failure state)", async () => {
@@ -240,7 +239,7 @@ describe("contact detail and dossier with money withheld (W7-CONTACT-MONEY-VIEWS
     expect(card("Avg Spend")).toContain("$0");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.queryByText(/do not have access/i)).not.toBeInTheDocument();
-    expect(schemaMisses(errorSpy)).toEqual([]);
+    expect(schemaMisses()).toEqual([]);
   });
 
   it("V55-13h web: the Timeline tab draws the withheld detail (events and invoices) with no amount, the Revenue chip reads '—'", () => {
@@ -305,7 +304,7 @@ describe("contact detail and dossier with money withheld (W7-CONTACT-MONEY-VIEWS
     const res = await fetchContactHealthMetrics("c_1", BUSINESS);
     expect(res.error).toBeNull();
     expect(res.data).toEqual(body);
-    expect(schemaMisses(errorSpy)).toEqual([]);
+    expect(schemaMisses()).toEqual([]);
 
     render(
       <TimelineTabPanel
@@ -344,6 +343,6 @@ describe("contact detail and dossier with money withheld (W7-CONTACT-MONEY-VIEWS
     }
     expect(screen.queryByText("Payment")).not.toBeInTheDocument();
     expect(document.body.textContent ?? "").not.toMatch(/\D\/100/);
-    expect(schemaMisses(errorSpy)).toEqual([]);
+    expect(schemaMisses()).toEqual([]);
   });
 });

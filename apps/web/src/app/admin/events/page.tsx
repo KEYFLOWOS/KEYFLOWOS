@@ -1,34 +1,36 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { Activity } from "lucide-react";
 import { fetchAdminEvents, type AdminEvent } from "@/lib/api/admin-analytics";
 
 export default function AdminEvents() {
   const [events, setEvents] = useState<AdminEvent[]>([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(false);
   const [offset, setOffset] = useState(0);
+  const [loadedOffset, setLoadedOffset] = useState<number | null>(null);
   const limit = 25;
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetchAdminEvents(undefined, limit, offset);
-      if (res.data) {
-        setEvents(res.data.items);
-        setTotal(res.data.total);
-      }
-    } catch (e) {
-      console.error("Failed to load events", e);
-    } finally {
-      setLoading(false);
-    }
-  }, [offset]);
+  const loading = loadedOffset !== offset;
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchAdminEvents(undefined, limit, offset);
+        if (!cancelled && res.data) {
+          setEvents(res.data.items);
+          setTotal(res.data.total);
+        }
+      } catch (e) {
+        console.error("Failed to load events", e);
+      } finally {
+        if (!cancelled) setLoadedOffset(offset);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [offset]);
 
   return (
     <div className="space-y-4">

@@ -25,6 +25,7 @@ function nameOf(c: NetworkContact): string {
 }
 
 const WIDTH = 600;
+const EMPTY_POSITIONS: SimNode[] = [];
 
 /**
  * Lightweight force-directed graph. Implements a small in-house simulation
@@ -35,7 +36,7 @@ const WIDTH = 600;
  */
 export function NetworkGraph({ rootId, nodes, edges, height = 360, onNodeClick }: GraphProps) {
   const [hover, setHover] = useState<string | null>(null);
-  const [, force] = useState(0);
+  const [positions, setPositions] = useState<SimNode[]>([]);
   const simRef = useRef<SimNode[]>([]);
   const rafRef = useRef<number | null>(null);
 
@@ -71,7 +72,6 @@ export function NetworkGraph({ rootId, nodes, edges, height = 360, onNodeClick }
   useEffect(() => {
     if (nodes.length === 0) {
       simRef.current = [];
-      force((v) => v + 1);
       return;
     }
     const cx = WIDTH / 2;
@@ -166,7 +166,7 @@ export function NetworkGraph({ rootId, nodes, edges, height = 360, onNodeClick }
         n.y = Math.max(20, Math.min(height - 20, n.y));
       }
       tick++;
-      force((v) => v + 1);
+      setPositions(sim.map((n) => ({ ...n })));
       if (tick < MAX_TICKS) {
         rafRef.current = requestAnimationFrame(step);
       }
@@ -177,8 +177,8 @@ export function NetworkGraph({ rootId, nodes, edges, height = 360, onNodeClick }
     };
   }, [nodes, edges, depths, rootId, height]);
 
-  const positions = simRef.current;
-  const byId = useMemo(() => new Map(positions.map((n) => [n.id, n])), [positions]);
+  const activePositions = nodes.length === 0 ? EMPTY_POSITIONS : positions;
+  const byId = useMemo(() => new Map(activePositions.map((n) => [n.id, n])), [activePositions]);
 
   if (nodes.length === 0) {
     return (
@@ -210,7 +210,7 @@ export function NetworkGraph({ rootId, nodes, edges, height = 360, onNodeClick }
             />
           );
         })}
-        {positions.map((n) => {
+        {activePositions.map((n) => {
           const isRoot = n.id === rootId;
           const r = isRoot ? 18 : n.depth === 1 ? 12 : 8;
           const fill =
