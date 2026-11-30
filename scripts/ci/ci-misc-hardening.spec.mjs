@@ -335,3 +335,28 @@ describe('P300-4: Script-spec census credits only gating jobs, never non-gating 
     assert.equal(problems.length, 3, `expected 3 uncredited specs, got: ${JSON.stringify(problems)}`);
   });
 });
+
+/**
+ * V1-FU-DOCKER-BUILD-HEAP: the production image builds the server with the Dockerfile's NODE_OPTIONS. CI builds and
+ * type-checks the same server with --max-old-space-size=6144 (ci-cd.yml, e2e-live.yml); the Dockerfile's 4096 ran out
+ * of heap during `pnpm --filter server build` in the 2026-11-30 production deploy. The image's build heap may not be
+ * lower than the largest heap CI's server builds use.
+ *
+ *   DBH-01 RED-BEFORE  the Dockerfile's build heap is at least the largest --max-old-space-size CI's workflows set
+ */
+describe('V1-FU-DOCKER-BUILD-HEAP: the image build heap is not lower than CI\'s server builds', () => {
+  it('DBH-01 RED-BEFORE: Dockerfile NODE_OPTIONS --max-old-space-size >= the largest one in ci-cd.yml and e2e-live.yml', () => {
+    const heapsIn = (text) => [...text.matchAll(/--max-old-space-size=(\d+)/g)].map((m) => Number(m[1]));
+    const dockerfile = fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8');
+    const dockerEnv = dockerfile.split('\n').filter((l) => /^\s*ENV\s+NODE_OPTIONS=/.test(l));
+    assert.equal(dockerEnv.length, 1, 'the Dockerfile sets NODE_OPTIONS exactly once');
+    const [dockerHeap] = heapsIn(dockerEnv[0]);
+    assert.ok(Number.isInteger(dockerHeap), `the Dockerfile NODE_OPTIONS sets --max-old-space-size (${dockerEnv[0]})`);
+    const ciHeaps = ['ci-cd.yml', 'e2e-live.yml'].flatMap((f) =>
+      heapsIn(fs.readFileSync(path.join(ROOT, '.github', 'workflows', f), 'utf8')),
+    );
+    assert.ok(ciHeaps.length > 0, 'CI sets a build heap');
+    const ciMax = Math.max(...ciHeaps);
+    assert.ok(dockerHeap >= ciMax, `Dockerfile build heap ${dockerHeap} MB is below CI's ${ciMax} MB`);
+  });
+});
