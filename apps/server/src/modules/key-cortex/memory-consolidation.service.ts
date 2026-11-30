@@ -218,14 +218,19 @@ export class MemoryConsolidationService {
   private async promoteFacts(businessId: string): Promise<number> {
     const highConfidence = await this.prisma.client.cognitionMemory.findMany({
       where: { businessId, userId: null, confidence: { gte: 0.9 }, userResponse: 'accepted' },
-      // P439 R2: newest first, so the cap keeps the latest (with no age decay, old accepted rows stay eligible).
+      // P439 R2/R3: newest first, so the cap keeps the latest rows (with no age decay, old accepted rows stay
+      // eligible), and the first row per key below is the newest one.
       orderBy: { createdAt: 'desc' },
       take: 50,
     });
 
     let promoted = 0;
+    // P439 R3: one write per key, from its newest row (several rows of one function share a key; the last write won).
+    const keysWritten = new Set<string>();
     for (const memory of highConfidence) {
       const key = promotedKey(memory.functionId);
+      if (keysWritten.has(key)) continue;
+      keysWritten.add(key);
       const value = promotedValue(memory.recommendation);
       const classified = classifyAiMemoryWrite({
         category: PROMOTED_CATEGORY,
