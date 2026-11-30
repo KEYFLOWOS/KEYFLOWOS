@@ -1,18 +1,16 @@
-wave_branch: "wave/v1-wave-m158"
-reviewed_head: "a7762f8a5286907c5602e11881b1920c7176bbdc"
+wave_branch: "wave/v1-wave-m171"
+reviewed_head: "5144ed6bbb2b1ef0ae4a14dda42e7217670478dd"
 control_room_issue: 273
 packets:
-  - "S3-E11-MEETING-SECRETARY-SERVER"
-  - "S2-E8-RELATIONSHIP-CRM-SERVER"
+  - "V1-FU-WHATSAPP-SID-FIXTURE"
 return_comments:
-  - 7272053674
-  - 7272931864
+  - 7295146198
 reviews:
-  - reviewer_id: "antigravity-wave-m158-r2-security-e6abdc4e"
+  - reviewer_id: "claude-wave-m171-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "a7762f8a5286907c5602e11881b1920c7176bbdc"
-  - reviewer_id: "antigravity-wave-m158-r2-correctness-247b0855"
+    reviewed_sha: "5144ed6bbb2b1ef0ae4a14dda42e7217670478dd"
+  - reviewer_id: "claude-wave-m171-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "a7762f8a5286907c5602e11881b1920c7176bbdc"
+    reviewed_sha: "5144ed6bbb2b1ef0ae4a14dda42e7217670478dd"
