@@ -29,7 +29,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiGet, apiPost, apiPostOnce, getAuthHeaders } from '@/lib/api';
-import { ADMIN_SESSION_KEYS, getStoredToken } from '@/lib/workspace';
+import { ADMIN_SESSION_KEYS, getStoredToken, refreshAccessToken } from '@/lib/workspace';
 import { tokenSubject } from '@/lib/token-subject';
 
 export type PushStatus =
@@ -136,12 +136,22 @@ export function releaseDevicePushOnSignOut(
   const release = async () => {
     const sub = await currentSubscription();
     if (!sub || !stillThisSession()) return;
-    const { data: removed, error } = await apiPostOnce<{ count?: unknown }>({
+    const unsubscribe = (bearer: string) => apiPostOnce<{ count?: unknown }>({
       path: `/api/businesses/${encodeURIComponent(businessId)}/push/unsubscribe`,
       body: { endpoint: sub.endpoint },
-      authorization,
+      authorization: bearer,
       signal: aborter.signal,
     });
+    let { data: removed, error, status } = await unsubscribe(authorization);
+    // R7 (sweep S1 review, MAJOR): a member token that simply expired got a 401, and the device's push stayed. Sent again
+    // after one refresh, only on the member-token path and while the session is still this member's (a refresh of their
+    // own token keeps their sub; it writes only for them, P240), with the refreshed token, inside the same bound.
+    // Only for a member the token names (subAtStart): an opaque token's refresh is not provably the same member.
+    if (status === 401 && memberToken && subAtStart !== null && stillThisSession()) {
+      const refreshed = await refreshAccessToken().catch(() => false);
+      const now = getStoredToken();
+      if (refreshed && now && stillThisSession()) ({ data: removed, error, status } = await unsubscribe(`Bearer ${now}`));
+    }
     if (error || typeof removed?.count !== 'number' || removed.count < 1 || !stillThisSession()) return;
     await sub.unsubscribe();
   };

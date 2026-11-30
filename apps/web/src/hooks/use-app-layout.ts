@@ -11,6 +11,7 @@ import {
   dismissSessionToasts,
   getStoredBusinessId,
   getStoredToken,
+  refreshAccessToken,
   getCachedUser,
   getUserDisplayName,
   getUserInitials,
@@ -116,6 +117,18 @@ export const SIGN_OUT_LOGOUT_TIMEOUT_MS = 5_000;
 /** The stored admin token (kf_admin_token, written by /admin/login on its own), or null. */
 function storedAdminToken(): string | null {
   return typeof window === "undefined" ? null : window.localStorage.getItem(ADMIN_SESSION_KEYS[0]);
+}
+
+/** One refresh of the stored session (refreshAccessToken), given up as failed once `ms` has passed. */
+async function refreshWithin(ms: number): Promise<boolean> {
+  if (ms <= 0) return false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(false), ms); });
+  try {
+    return await Promise.race([refreshAccessToken().catch(() => false), late]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export function useAppLayout(): AppLayoutState {
@@ -468,9 +481,23 @@ export function useAppLayout(): AppLayoutState {
         const current = getStoredToken();
         const bearer = stillThisMember() && current ? `Bearer ${current}` : signingOutBearer;
         const aborter = new AbortController();
+        const deadline = Date.now() + SIGN_OUT_LOGOUT_TIMEOUT_MS;
         const timer = setTimeout(() => aborter.abort(), SIGN_OUT_LOGOUT_TIMEOUT_MS);
         try {
-          await apiPostOnce({ path: "/identity/logout", body: {}, authorization: bearer, signal: aborter.signal });
+          const sent = await apiPostOnce({ path: "/identity/logout", body: {}, authorization: bearer, signal: aborter.signal });
+          // R7 (sweep S1 review, MAJOR): a member whose access token simply expired (a tab hidden for an hour) got a 401
+          // and signed out locally only: the server kept their sessions and push rows. As on main, the logout is sent
+          // again after one refresh, but only while the stored session is still this member's, within the same bound,
+          // and with the refreshed token (the refresh writes only for the same member, P240).
+          // Only for a session whose member the access token names (a JWT's sub): an opaque token refreshed to another
+          // is not provably this member's, and would leave the refreshed session on the device after sign-out.
+          if (sent.status === 401 && member !== null && getStoredToken() !== null && stillThisMember() && !aborter.signal.aborted) {
+            const refreshed = await refreshWithin(deadline - Date.now());
+            const now = getStoredToken();
+            if (refreshed && now && stillThisMember() && !aborter.signal.aborted) {
+              await apiPostOnce({ path: "/identity/logout", body: {}, authorization: `Bearer ${now}`, signal: aborter.signal });
+            }
+          }
         } finally {
           clearTimeout(timer);
         }
