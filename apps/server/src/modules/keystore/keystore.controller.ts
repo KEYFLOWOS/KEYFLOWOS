@@ -5,6 +5,7 @@
 import {
   Body,
   Controller,
+  ForbiddenException,
   Get,
   Param,
   Post,
@@ -14,6 +15,7 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { GuardedBusinessId } from '../../core/auth/request-business-id';
 import { KeystoreService } from './keystore.service';
 import {
   CreateOrderDto,
@@ -29,10 +31,22 @@ import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorat
 export class KeystoreController {
   constructor(private readonly keystoreService: KeystoreService) {}
 
+  /**
+   * V1-AR-ACCESS-1 (D-373): every handler serves the tenant BusinessGuard and
+   * ModuleScopeGuard checked (@GuardedBusinessId(), the shared resolver:
+   * params, then body, then query), and a request that names no tenant is
+   * refused before the service runs.
+   */
+  private requireGuardedTenant(businessId: string | undefined): string {
+    if (!businessId) throw new ForbiddenException('businessId is required');
+    return businessId;
+  }
+
   // ── Categories ──────────────────────────────────────────────────────────
 
   @Get('categories')
-  async getCategories(@Query('businessId') businessId: string) {
+  async getCategories(@GuardedBusinessId() guardedBusinessId: string | undefined) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.getCategories(businessId);
   }
 
@@ -40,17 +54,19 @@ export class KeystoreController {
 
   @Get('listings')
   async getListings(
-    @Query('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Query('categoryId') categoryId?: string,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.getListings(businessId, categoryId);
   }
 
   @Get('listings/:slug')
   async getListingBySlug(
-    @Query('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Param('slug') slug: string,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.getListingBySlug(businessId, slug);
   }
 
@@ -59,36 +75,40 @@ export class KeystoreController {
   @Post('orders')
   async createOrder(
     @Request() req: { user: { id: string } },
-    @Body('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Body() dto: CreateOrderDto,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.createOrder(businessId, req.user.id, dto);
   }
 
   @Get('orders')
   async getMyOrders(
     @Request() req: { user: { id: string } },
-    @Query('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.getUserOrders(businessId, req.user.id);
   }
 
   @Get('orders/:id')
   async getOrder(
     @Request() req: { user: { id: string } },
-    @Query('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Param('id') id: string,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.getOrder(businessId, id, req.user.id);
   }
 
   @Post('orders/:id/messages')
   async sendMessage(
     @Request() req: { user: { id: string } },
-    @Body('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Param('id') id: string,
     @Body() dto: SendMessageDto,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.sendMessage(
       businessId,
       id,
@@ -100,10 +120,11 @@ export class KeystoreController {
   @Post('orders/:id/accept-quote')
   async acceptQuote(
     @Request() req: { user: { id: string } },
-    @Body('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Param('id') id: string,
     @Body() dto: AcceptQuoteDto,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.acceptQuote(
       businessId,
       id,
@@ -115,10 +136,11 @@ export class KeystoreController {
   @Post('orders/:id/cancel')
   async cancelOrder(
     @Request() req: { user: { id: string } },
-    @Body('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Param('id') id: string,
     @Body('reason') reason?: string,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.cancelOrder(
       businessId,
       id,
@@ -130,10 +152,11 @@ export class KeystoreController {
   @Post('orders/:id/rate')
   async rateOrder(
     @Request() req: { user: { id: string } },
-    @Body('businessId') businessId: string,
+    @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Param('id') id: string,
     @Body() dto: RateOrderDto,
   ) {
+    const businessId = this.requireGuardedTenant(guardedBusinessId);
     return this.keystoreService.rateOrder(
       businessId,
       id,
