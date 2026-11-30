@@ -50,6 +50,42 @@ export class RedisService implements OnModuleDestroy {
     await this.redis.del(key);
   }
 
+  /**
+   * Atomically read and delete a key (single-use consumption for OAuth states/nonces).
+   * Uses native Redis `GETDEL` (Redis 6.2+) when supported, falling back to an atomic
+   * `MULTI / GET / DEL / EXEC` transaction when `getdel` is unavailable.
+   */
+  async getDel(key: string): Promise<string | null> {
+    const client = this.redis as unknown as {
+      getdel?: (k: string) => Promise<string | null>;
+      multi?: () => {
+        get: (k: string) => unknown;
+        del: (k: string) => unknown;
+        exec: () => Promise<Array<[Error | null, unknown]> | null>;
+      };
+      get?: (k: string) => Promise<string | null>;
+      del?: (k: string) => Promise<unknown>;
+    };
+    if (typeof client.getdel === 'function') {
+      return client.getdel(key);
+    }
+    if (typeof client.multi === 'function') {
+      const tx = client.multi();
+      tx.get(key);
+      tx.del(key);
+      const results = await tx.exec();
+      if (!results || !results[0]) return null;
+      const [err, value] = results[0];
+      if (err) throw err;
+      return typeof value === 'string' ? value : null;
+    }
+    const value = typeof client.get === 'function' ? await client.get(key) : null;
+    if (value !== null && typeof client.del === 'function') {
+      await client.del(key);
+    }
+    return value;
+  }
+
   async getJson<T>(key: string): Promise<T | null> {
     const raw = await this.get(key);
     if (!raw) return null;

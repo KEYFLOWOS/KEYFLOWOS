@@ -191,7 +191,10 @@ describe('SEC-OAUTH-PKCE-AND-REDIS-STATE (R26 + REC-SOCIAL-OAUTH-STATE)', () => 
         user: { findUnique: vi.fn(async () => ({ role: 'OWNER' })) },
         membership: { findUnique: vi.fn(async () => ({ role: 'OWNER', permissionScopes: null })) },
         business: { update: vi.fn(async () => ({})) },
-        connectorStatus: { upsert: vi.fn(async () => ({})) },
+        connectorStatus: {
+          findUnique: vi.fn(async () => null),
+          upsert: vi.fn(async () => ({})),
+        },
       },
     };
     const activity = { record: vi.fn(async () => ({})) };
