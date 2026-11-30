@@ -7,10 +7,14 @@
  * over this list.
  *
  * Not copy, so not here: what the spec typed or its server answered (FIXTURE_DATA in auth-pages-cases.tsx), and the
- * `value` attribute (what a visitor typed). Not here either, because the page never shows them (a bug, P319 RETURN):
- * the login banners "Email verified! Sign in to continue." and "Password updated. Sign in with your new password.".
+ * `value` attribute (what a visitor typed).
  */
 export const APPROVED_COPY: string[] = [
+  // Sweep S5 (main's P309a, e1a4d55fd, computes login's banner at render instead of in an effect, so these now show,
+  // fixing the bug P319's RETURN recorded): true when shown: ?verified=1 comes from the email-verification link, and
+  // ?reset=1 from a completed password reset.
+  "Email verified! Sign in to continue.",
+  "Password updated. Sign in with your new password.",
   // P371: the plan line as the "signup: a plan picked on the pricing page" screen shows it (the source builds it from
   // the pricing page's names; its other forms are the template below).
   "Plan picked on the pricing page: Flow, in USD.",

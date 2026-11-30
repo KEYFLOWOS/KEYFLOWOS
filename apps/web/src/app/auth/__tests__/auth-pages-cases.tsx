@@ -666,7 +666,6 @@ export function defineAuthPageCases(scheme: "http:" | "https:") {
     vi.stubGlobal("fetch", vi.fn(serve));
     window.localStorage.clear();
     window.sessionStorage.clear();
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
   afterEach(() => {
     cleanup();
