@@ -61,8 +61,10 @@ let apiBase = '';
 
 function isDoNotTrack(): boolean {
   if (typeof navigator === 'undefined') return false;
+  // P435: `window?.x` still throws when window is undeclared (after a test's teardown), so test it with typeof.
+  const legacyWindow = typeof window !== 'undefined' ? (window as unknown as { doNotTrack?: unknown }).doNotTrack : undefined;
   // @ts-expect-error legacy & vendor signals
-  const dnt = navigator.doNotTrack || window?.doNotTrack || navigator.msDoNotTrack;
+  const dnt = navigator.doNotTrack || legacyWindow || navigator.msDoNotTrack;
   if (dnt === '1' || dnt === 'yes' || dnt === true) return true;
   // @ts-expect-error global privacy control (Sec-GPC)
   if (navigator.globalPrivacyControl) return true;
@@ -186,6 +188,8 @@ function scheduleFlush() {
 }
 
 async function flush() {
+  // P435: the timer can fire after the page has gone (a test's teardown); with no window there is nothing to send.
+  if (typeof window === 'undefined') return;
   if (queue.length === 0) return;
   if (!apiBase) return;
   if (isDoNotTrack()) { queue.length = 0; return; }
