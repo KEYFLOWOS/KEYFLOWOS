@@ -166,6 +166,20 @@ async function expectOnScreen(page: Page, dialog: Locator, hydration: string[]) 
   expect(hydration, "no hydration error").toEqual([]);
 }
 
+/**
+ * SSB-00 (P432, the merge-queue flake of 2026-11-30): a spring's tail is not "still". The sheet slides in on a spring
+ * that eases out over its last pixel, moving under 0.5 px per 150 ms while still short of where it rests, so SSB-01
+ * measured 810.9 for a bottom of 812 at 375x812 and failed. Pure: no browser.
+ */
+test("SSB-00 RED-BEFORE: a sheet still easing its last pixel is not still; one that has stopped is", () => {
+  const at = (y: number): Box => ({ x: 0, y, width: 375, height: 697 });
+  // A spring's tail: 113.9 -> 114.8 -> 114.95 ... -> 115 (bottom 812), then at rest.
+  const easing = [at(112.0), at(113.6), at(114.4), at(114.8)];
+  expect(isStill(easing), "a box still moving (0.4 px a read) is not still").toBe(false);
+  const resting = [...easing, at(115), at(115), at(115)];
+  expect(isStill(resting), "a box that has stopped is still").toBe(true);
+});
+
 for (const width of [375, 768, 1024, 1440]) {
   test.describe(`at ${width}px`, () => {
     test.use({ viewport: { width, height: width < 600 ? 812 : 900 } });
