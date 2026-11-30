@@ -52,7 +52,28 @@ function makeFakePrisma(policy: AuthorityMatrixPolicy | null, priorRequests: Arr
   const createdRequests: Array<Record<string, unknown>> = [];
   const stepUpdates: Array<Record<string, unknown>> = [];
 
-  const client: Record<string, any> = {
+  const client: {
+    $queryRaw: ReturnType<typeof vi.fn>;
+    business: {
+      findUnique: ReturnType<typeof vi.fn>;
+      findFirst: ReturnType<typeof vi.fn>;
+      update: ReturnType<typeof vi.fn>;
+    };
+    approvalRequest: {
+      findMany: ReturnType<typeof vi.fn>;
+      create: ReturnType<typeof vi.fn>;
+      findFirst: ReturnType<typeof vi.fn>;
+      findUnique: ReturnType<typeof vi.fn>;
+      update: ReturnType<typeof vi.fn>;
+    };
+    approvalStep: {
+      update: ReturnType<typeof vi.fn>;
+    };
+    membership?: {
+      findMany: ReturnType<typeof vi.fn>;
+    };
+    $transaction: ReturnType<typeof vi.fn>;
+  } = {
     $queryRaw: vi.fn(async () => [{ id: 'biz_med' }]),
     business: {
       findUnique: vi.fn(async () => ({ id: 'biz_med', metaData: savedMeta })),
@@ -83,7 +104,7 @@ function makeFakePrisma(policy: AuthorityMatrixPolicy | null, priorRequests: Arr
   };
 
   return {
-    prisma: { client } as any,
+    prisma: { client } as never,
     client,
     getSavedMeta: () => savedMeta,
     createdRequests,
@@ -94,8 +115,8 @@ function makeFakePrisma(policy: AuthorityMatrixPolicy | null, priorRequests: Arr
 describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
   it('stores and validates policy in Business.metaData preserving sibling metadata keys and rejecting invalid/negative caps', async () => {
     const { prisma, getSavedMeta } = makeFakePrisma(null);
-    const emitter = { emit: vi.fn() } as any;
-    const svc = new AuthorityMatrixService(prisma, emitter);
+    const emitter = { emit: vi.fn() };
+    const svc = new AuthorityMatrixService(prisma, emitter as never);
 
     const policy = makeMedDomainPolicy();
     const saved = await svc.upsertPolicy('biz_med', 'founder_a', policy);
@@ -155,7 +176,7 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
       },
     ];
     const { prisma } = makeFakePrisma(makeMedDomainPolicy(), prior);
-    const emitter = { emit: vi.fn() } as any;
+    const emitter = { emit: vi.fn() } as never;
     const matrix = new AuthorityMatrixService(prisma, emitter);
     const approvals = new ApprovalRequestService(prisma, emitter, undefined, matrix);
 
@@ -190,7 +211,7 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
     ).rejects.toThrow(ForbiddenException);
 
     // Supplying 2 distinct non-conflicted approvers succeeds as PENDING (never auto-approved!) with audit trail attached
-    const created: any = await approvals.createRequest({
+    const created = (await approvals.createRequest({
       businessId: 'biz_med',
       requesterId: 'ops_mgr',
       requestType: 'expense',
@@ -202,14 +223,14 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
         { stepOrder: 1, approverId: 'founder_a' },
         { stepOrder: 2, approverId: 'founder_b' },
       ],
-    });
+    })) as { status: string; payload: { _authorityAudit: { antiSplitting: { triggered: boolean } } } };
     expect(created.status).toBe('pending');
     expect(created.payload._authorityAudit.antiSplitting.triggered).toBe(true);
   });
 
   it('enforces dual-founder reserved-matter quorum and blocks duplicate approver spoofing or auto-approve', async () => {
     const { prisma } = makeFakePrisma(makeMedDomainPolicy());
-    const emitter = { emit: vi.fn() } as any;
+    const emitter = { emit: vi.fn() } as never;
     const matrix = new AuthorityMatrixService(prisma, emitter);
     const approvals = new ApprovalRequestService(prisma, emitter, undefined, matrix);
 
@@ -258,7 +279,7 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
     ).rejects.toThrow(ForbiddenException);
 
     // Both founders -> succeeds as PENDING (auto-approve blocked!)
-    const created: any = await approvals.createRequest({
+    const created = (await approvals.createRequest({
       businessId: 'biz_med',
       requesterId: 'ops_mgr',
       requestType: 'general',
@@ -270,14 +291,14 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
         { stepOrder: 1, approverId: 'founder_a' },
         { stepOrder: 2, approverId: 'founder_b' },
       ],
-    });
+    })) as { status: string; payload: { _authorityAudit: { reservedMatter: { matched: boolean } } } };
     expect(created.status).toBe('pending');
     expect(created.payload._authorityAudit.reservedMatter.matched).toBe(true);
   });
 
   it('enforces conflict-of-interest recusal and blocks self-approval + delegation laundering to conflicted or duplicate signers', async () => {
     const { prisma, client } = makeFakePrisma(makeMedDomainPolicy());
-    const emitter = { emit: vi.fn() } as any;
+    const emitter = { emit: vi.fn() } as never;
     const matrix = new AuthorityMatrixService(prisma, emitter);
     const approvals = new ApprovalRequestService(prisma, emitter, undefined, matrix);
 
@@ -313,7 +334,7 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
     ).rejects.toThrow(ForbiddenException);
 
     // Non-conflicted quorum (founder_b + independent_dir) is allowed!
-    const ok: any = await approvals.createRequest({
+    const ok = (await approvals.createRequest({
       businessId: 'biz_med',
       requesterId: 'ops_mgr',
       requestType: 'po',
@@ -327,7 +348,7 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
         { stepOrder: 1, approverId: 'founder_b' },
         { stepOrder: 2, approverId: 'independent_dir' },
       ],
-    });
+    })) as { status: string };
     expect(ok.status).toBe('pending');
 
     // Runtime delegation laundering blocked: founder_b cannot delegate to conflicted founder_a, requester ops_mgr, or fellow quorum signer independent_dir!
@@ -404,13 +425,13 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
           })),
         },
       },
-    } as any;
-    const corruptedMatrix = new AuthorityMatrixService(corruptedPrisma, { emit: vi.fn() } as any);
+    } as never;
+    const corruptedMatrix = new AuthorityMatrixService(corruptedPrisma, { emit: vi.fn() } as never);
     await expect(corruptedMatrix.getPolicy('biz_corrupt')).rejects.toThrow(/corrupted|fail-closed/i);
 
     // 2. Disabled / unconfigured policy keeps backward-compat for legacy negative/non-numeric payloads
     const disabledFake = makeFakePrisma(null);
-    const disabledMatrix = new AuthorityMatrixService(disabledFake.prisma, { emit: vi.fn() } as any);
+    const disabledMatrix = new AuthorityMatrixService(disabledFake.prisma, { emit: vi.fn() } as never);
     const disabledEval = await disabledMatrix.evaluateRequest('biz_med', {
       requesterId: 'ops_mgr',
       requestType: 'expense',
@@ -423,14 +444,14 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
     // 3. Monetary smuggling: { value: 50000 } and { amount: 0, totalAmount: 50000 } and hex "0x1388" cannot bypass!
     const activeFake = makeFakePrisma(makeMedDomainPolicy());
     activeFake.client.membership = {
-      findMany: vi.fn(async ({ where }: any) =>
-        (where.userId.in as string[])
+      findMany: vi.fn(async ({ where }: { where: { userId: { in: string[] } } }) =>
+        where.userId.in
           .filter((id) => !id.startsWith('external_'))
           .map((userId) => ({ userId })),
       ),
     };
-    const matrix = new AuthorityMatrixService(activeFake.prisma, { emit: vi.fn() } as any);
-    const approvals = new ApprovalRequestService(activeFake.prisma, { emit: vi.fn() } as any, undefined, matrix);
+    const matrix = new AuthorityMatrixService(activeFake.prisma, { emit: vi.fn() } as never);
+    const approvals = new ApprovalRequestService(activeFake.prisma, { emit: vi.fn() } as never, undefined, matrix);
 
     // { value: 50000 } triggers Major Capex (needs BOTH founder_a + founder_b; 1 approver or [founder_a, staff_1] rejected!)
     await expect(
@@ -554,7 +575,7 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
         createdAt: new Date(),
       },
     ]);
-    const fpMatrix = new AuthorityMatrixService(fpFake.prisma, { emit: vi.fn() } as any);
+    const fpMatrix = new AuthorityMatrixService(fpFake.prisma, { emit: vi.fn() } as never);
     const fpEval = await fpMatrix.evaluateRequest('biz_med', {
       requesterId: 'ops_mgr',
       requestType: 'expense',
@@ -567,38 +588,42 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
     // 9. Controller binds requesterId to authenticated actor (anti-oracle) and rejects malformed array/null bodies with 400
     const controller = new AuthorityMatrixController(matrix);
     await expect(
-      controller.upsertPolicy('biz_med', [] as any, { user: { id: 'founder_a' } } as any),
+      controller.upsertPolicy('biz_med', [] as never, { user: { id: 'founder_a' } } as never),
     ).rejects.toThrow(BadRequestException);
     await expect(
-      controller.evaluate('biz_med', null, { user: { id: 'founder_a' } } as any),
+      controller.evaluate('biz_med', null, { user: { id: 'founder_a' } } as never),
     ).rejects.toThrow(BadRequestException);
     const evalSpy = vi.spyOn(matrix, 'evaluateRequest');
     await controller.evaluate(
       'biz_med',
       { requesterId: 'someone_else', requestType: 'expense', payload: { amount: 10 }, steps: [{ stepOrder: 1, approverId: 'founder_b' }] },
-      { user: { id: 'actor_self' } } as any,
+      { user: { id: 'actor_self' } } as never,
     );
     expect(evalSpy).toHaveBeenCalledWith(
       'biz_med',
       expect.objectContaining({ requesterId: 'actor_self' }),
     );
 
-    // 10. R2 fail-closed corruption checks: missing/non-boolean enabled, non-object antiSplitting, non-array requiredApproverIds, and blank/untrimmed requesterId
-    for (const badMeta of [
-      {},
-      { enabled: null },
-      { enabled: true, antiSplitting: [] },
-      { enabled: true, conflictOfInterest: 'bad' },
-      { enabled: true, reservedMatters: [{ code: 'eq', label: 'Eq', quorumCount: 2, requiredApproverIds: 'founder_a' }] },
+    // 10. R2 + Wave M154 fail-closed corruption checks: corrupted top-level Business.metaData, missing/non-boolean enabled, non-boolean antiSplitting.enabled, non-object antiSplitting, non-array requiredApproverIds, and blank/untrimmed requesterId
+    for (const rawMetaData of [
+      'not-an-object',
+      [],
+      42,
+      { authorityMatrix: {} },
+      { authorityMatrix: { enabled: null } },
+      { authorityMatrix: { enabled: true, antiSplitting: [] } },
+      { authorityMatrix: { enabled: true, antiSplitting: { enabled: null, windowDays: 30, maxCumulativeAmount: 5000, matchDimensions: ['requester'], escalateRequiredApprovals: 2, blockAutoApprove: true } } },
+      { authorityMatrix: { enabled: true, conflictOfInterest: 'bad' } },
+      { authorityMatrix: { enabled: true, reservedMatters: [{ code: 'eq', label: 'Eq', quorumCount: 2, requiredApproverIds: 'founder_a' }] } },
     ]) {
       const badPrisma = {
         client: {
           business: {
-            findUnique: vi.fn(async () => ({ id: 'biz_bad', metaData: { authorityMatrix: badMeta } })),
+            findUnique: vi.fn(async () => ({ id: 'biz_bad', metaData: rawMetaData })),
           },
         },
-      } as any;
-      const badMatrix = new AuthorityMatrixService(badPrisma, { emit: vi.fn() } as any);
+      } as never;
+      const badMatrix = new AuthorityMatrixService(badPrisma, { emit: vi.fn() } as never);
       await expect(badMatrix.getPolicy('biz_bad')).rejects.toThrow(/corrupted|fail-closed/i);
     }
 
@@ -613,14 +638,14 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
       }),
     ).rejects.toThrow(BadRequestException);
 
-    const trimmedReq: any = await approvals.createRequest({
+    const trimmedReq = (await approvals.createRequest({
       businessId: 'biz_med',
       requesterId: '  ops_mgr  ',
       requestType: 'expense',
       title: 'Trimmed requester',
       payload: { amount: 10 },
       steps: [{ stepOrder: 1, approverId: '  founder_a  ' }],
-    });
+    })) as { requesterId: string };
     expect(trimmedReq.requesterId).toBe('ops_mgr');
   });
 });

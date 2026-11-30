@@ -682,7 +682,7 @@ export class HealthcarePrivacyService {
           metaData: {
             ...existingMeta,
             healthcarePrivacy: next,
-          } as any,
+          } as never,
         },
       });
       return result;

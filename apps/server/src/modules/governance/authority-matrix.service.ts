@@ -139,14 +139,14 @@ function extractConflictedUsers(payload?: Record<string, unknown> | null): strin
 
 type PrismaLike = {
   business: {
-    findUnique(args: any): Promise<any>;
-    update(args: any): Promise<any>;
+    findUnique(args: Record<string, unknown>): Promise<{ id: string; metaData?: unknown } | null>;
+    update(args: Record<string, unknown>): Promise<unknown>;
   };
   approvalRequest: {
-    findMany(args: any): Promise<any[]>;
+    findMany(args: Record<string, unknown>): Promise<Array<{ id: string; requesterId: string; payload: unknown; status?: string }>>;
   };
   membership?: {
-    findMany(args: any): Promise<Array<{ userId: string }>>;
+    findMany(args: Record<string, unknown>): Promise<Array<{ userId: string }>>;
   };
 };
 
@@ -168,10 +168,17 @@ export class AuthorityMatrixService {
     if (!business) {
       throw new NotFoundException('Business not found');
     }
-    const meta =
-      business.metaData && typeof business.metaData === 'object' && !Array.isArray(business.metaData)
-        ? (business.metaData as Record<string, unknown>)
-        : {};
+    if (
+      business.metaData !== null &&
+      business.metaData !== undefined &&
+      (typeof business.metaData !== 'object' || Array.isArray(business.metaData))
+    ) {
+      this.logger.error(`Corrupted top-level Business.metaData on business ${businessId}: expected plain object`);
+      throw new ServiceUnavailableException(
+        'Business metadata is corrupted; governed approvals are halted fail-closed',
+      );
+    }
+    const meta = (business.metaData as Record<string, unknown> | null | undefined) ?? {};
     const stored = meta.authorityMatrix;
     if (stored === undefined || stored === null) {
       return createDefaultAuthorityMatrixPolicy();
@@ -209,7 +216,7 @@ export class AuthorityMatrixService {
           metaData: {
             ...existingMeta,
             authorityMatrix: validated,
-          } as any,
+          } as never,
         },
       });
     });
@@ -755,6 +762,9 @@ export class AuthorityMatrixService {
     const anti = policy.antiSplitting ?? defaults.antiSplitting;
     if (!anti || typeof anti !== 'object' || Array.isArray(anti)) {
       throw new BadRequestException('antiSplitting must be an object');
+    }
+    if (typeof anti.enabled !== 'boolean') {
+      throw new BadRequestException('antiSplitting.enabled must be a boolean');
     }
     if (!Number.isInteger(anti.windowDays) || anti.windowDays < 1 || anti.windowDays > 365) {
       throw new BadRequestException('antiSplitting.windowDays must be an integer between 1 and 365');
