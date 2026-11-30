@@ -239,7 +239,7 @@ export async function runTokenEncryptionKeyCensus(
           : `"${target.dbColumn}" IS NOT NULL AND "${target.dbColumn}" <> ''`;
 
         for (;;) {
-          const rows = (
+          const rows: Array<{ id: string; val: string | null }> =
             lastId === null
               ? await tx.$queryRawUnsafe<Array<{ id: string; val: string | null }>>(
                   `SELECT id, ${valExpr} AS val FROM "${target.table}" WHERE ${nonEmptyPred} ORDER BY id ASC LIMIT $1`,
@@ -249,8 +249,7 @@ export async function runTokenEncryptionKeyCensus(
                   `SELECT id, ${valExpr} AS val FROM "${target.table}" WHERE ${nonEmptyPred} AND id > $1 ORDER BY id ASC LIMIT $2`,
                   lastId,
                   pageSize,
-                )
-          );
+                );
 
           for (const row of rows) {
             if (typeof row.val !== 'string' || row.val.length === 0) continue;

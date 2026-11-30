@@ -28,9 +28,12 @@ describe('SEC-CONNECTOR-TOKEN-ENCRYPTION: token-encryption-key-census & bank key
       $transaction: async <T>(fn: (client: typeof tx) => Promise<T>) => fn(tx),
     };
 
-    const report = await runTokenEncryptionKeyCensus(prisma, {
-      encryptedFields: { IntegrationConnection: ['authData'] },
-    });
+    const report = await runTokenEncryptionKeyCensus(
+      prisma as unknown as Parameters<typeof runTokenEncryptionKeyCensus>[0],
+      {
+        encryptedFields: { IntegrationConnection: ['authData'] },
+      },
+    );
 
     expect(queries).toHaveLength(1);
     expect(queries[0]).not.toContain(`"auth_data" <> ''`);
