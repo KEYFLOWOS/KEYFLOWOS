@@ -29,7 +29,7 @@ let identity: any;
 let founding: any;
 let moduleScopeGuard: any;
 
-const stubs = () => [{} as any, { seedForBusiness: async () => 0 } as any];
+const stubs = () => [{} as any, { seedForBusiness: async () => 0 } as any] as const;
 
 function scopeCtx(user: { id: string; role?: string } | undefined, businessId?: string) {
   return {

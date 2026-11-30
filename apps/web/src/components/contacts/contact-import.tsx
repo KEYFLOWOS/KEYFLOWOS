@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback, DragEvent } from "react";
+import { useSyncExternalStore, useState, useRef, useCallback, DragEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Upload,
@@ -271,6 +271,16 @@ function parseName(fullName: string): { firstName: string; lastName: string } {
   return { firstName: parts[0], lastName: parts.slice(1).join(" ") };
 }
 
+const emptySubscribe = () => () => {};
+
+function getDeviceContactsSupported(): boolean {
+  return (
+    typeof navigator !== "undefined" &&
+    "contacts" in navigator &&
+    typeof (navigator as Navigator & { contacts?: { select?: unknown } }).contacts?.select === "function"
+  );
+}
+
 export function ContactImport({ onImportFile, onImportLink, onDeviceImport, loading, businessId }: ContactImportProps) {
   const [expanded, setExpanded] = useState(false);
   const [method, setMethod] = useState<ImportMethod>("file");
@@ -298,15 +308,11 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
   const [, setSkipDuplicates] = useState(false);
   const [postImportDuplicateCount, setPostImportDuplicateCount] = useState(0);
   const [postImportImportId, setPostImportImportId] = useState<string | null>(null);
-  const [deviceSupported, setDeviceSupported] = useState(false);
+  const deviceSupported = useSyncExternalStore(emptySubscribe, getDeviceContactsSupported, () => false);
   const [deviceLoading, setDeviceLoading] = useState(false);
   const [deviceSelected, setDeviceSelected] = useState<{ firstName?: string; lastName?: string; email?: string; phone?: string }[]>([]);
   const [deviceImported, setDeviceImported] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    setDeviceSupported(typeof navigator !== "undefined" && "contacts" in navigator && typeof (navigator as Navigator & { contacts?: { select?: unknown } }).contacts?.select === "function");
-  }, []);
 
   const handleDevicePick = async () => {
     try {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import { CONTACT_AGE_GROUPS, CONTACT_AGE_GROUP_LABELS } from "@/lib/crm-constants";
 import { RichTooltip } from "@/components/ui/rich-tooltip";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { ContactScanButton } from "@/components/contacts/contact-scan-button";
 import { PipelineViewsPicker, type PipelineFilterState } from "./pipeline-views-picker";
 import type { ContactSavedView } from "@/lib/client";
@@ -540,6 +541,8 @@ if (typeof window !== "undefined") {
   });
 }
 
+const emptySubscribe = () => () => {};
+
 function AddContactControl({
   onQuickCreate,
   onOpenFullForm,
@@ -547,7 +550,7 @@ function AddContactControl({
   onQuickCreate?: (data: { firstName: string; lastName?: string; email?: string; phone?: string; companyName?: string; ageGroup?: string }) => Promise<string | null>;
   onOpenFullForm: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => quickAddPending);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -557,29 +560,27 @@ function AddContactControl({
   const [showMore, setShowMore] = useState(false);
   const [saving, setSaving] = useState(false);
   // SWP-CONTACT-QUICKADD (BUG-009): the reason a save was refused, shown in the dialog; what was typed stays.
-  const [refusal, setRefusal] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
-  const firstRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => setMounted(true), []);
-
   // A refusal's reason belongs to what was typed when it was refused: it clears when a field changes or the dialog
   // is opened again (the draft itself is kept on close, as before). SWP-CONTACT-QUICKADD review MINOR-1, M4.
-  useEffect(() => {
+  const draftKey = `${open}\0${firstName}\0${lastName}\0${email}\0${phone}\0${company}\0${ageGroup}`;
+  const [prevDraftKey, setPrevDraftKey] = useState(draftKey);
+  const [refusal, setRefusal] = useState<string | null>(null);
+  if (draftKey !== prevDraftKey) {
+    setPrevDraftKey(draftKey);
     setRefusal(null);
-  }, [open, firstName, lastName, email, phone, company, ageGroup]);
+  }
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const firstRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useOverlayLayer(open && mounted && Boolean(onQuickCreate), dialogRef, () => setOpen(false));
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
     requestAnimationFrame(() => firstRef.current?.focus());
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
   }, [open]);
@@ -632,11 +633,8 @@ function AddContactControl({
   };
 
   useEffect(() => {
-    // Mounted after the request was made (the module listener above kept it): open now.
-    if (quickAddPending) {
-      quickAddPending = false;
-      setOpen(true);
-    }
+    // Pending pre-mount request was already consumed by useState(() => quickAddPending).
+    quickAddPending = false;
     const onOpen = () => {
       quickAddPending = false;
       setOpen(true);
@@ -668,6 +666,7 @@ function AddContactControl({
         className="fixed inset-0 z-[101] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
       >
         <motion.div
+          ref={dialogRef}
           initial={{ opacity: 0, y: -8, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.98 }}

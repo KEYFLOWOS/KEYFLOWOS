@@ -67,7 +67,7 @@ interface ActionQueueProps {
 export function ActionQueue({ maxItems, showFilters = true, onCountChange }: ActionQueueProps) {
   const [pendingItems, setPendingItems] = useState<AiApprovalItem[]>([]);
   const [handledItems, setHandledItems] = useState<AiApprovalItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(getStoredBusinessId()));
   const [resolving, setResolving] = useState<string | null>(null);
   const [view, setView] = useState<QueueView>("waiting");
 
@@ -97,7 +97,37 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
     }
   }, [onCountChange]);
 
-  useEffect(() => { loadItems(); }, [loadItems]);
+  useEffect(() => {
+    const businessId = getStoredBusinessId();
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [pendingRes, historyRes] = await Promise.all([
+          fetchAiPendingApprovals(businessId),
+          fetchAiApprovalHistory(businessId, 20),
+        ]);
+        if (cancelled) return;
+        if (pendingRes.data) {
+          setPendingItems(pendingRes.data);
+          const pendingCount = pendingRes.data.filter(i => i.status === "pending").length;
+          onCountChange?.(pendingCount);
+        } else if (pendingRes.error) {
+          toast.error(pendingRes.error);
+        }
+        if (historyRes.data) {
+          setHandledItems(historyRes.data.filter(i => i.status !== "pending"));
+        }
+      } catch {
+        if (!cancelled) toast.error("Failed to load action queue");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [onCountChange]);
 
   const handleResolve = useCallback(async (approvalId: string, resolution: 'approved' | 'rejected' | 'deferred') => {
     const businessId = getStoredBusinessId();

@@ -54,14 +54,29 @@ export function AutopilotSettingsPanel({ open, onClose, businessId }: AutopilotS
   const [settings, setSettings] = useState<AutopilotSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+
+  if (open !== prevOpen || businessId !== prevBusinessId) {
+    setPrevOpen(open);
+    setPrevBusinessId(businessId);
+    if (open) setLoading(true);
+  }
 
   useEffect(() => {
     if (!open) return;
-    setLoading(true);
-    fetchAutopilotSettings(businessId).then((res) => {
-      if (res.data) setSettings(res.data);
-      setLoading(false);
-    });
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchAutopilotSettings(businessId);
+        if (!cancelled && res.data) setSettings(res.data);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [open, businessId]);
 
   const save = useCallback(async (patch: Partial<AutopilotSettings>) => {

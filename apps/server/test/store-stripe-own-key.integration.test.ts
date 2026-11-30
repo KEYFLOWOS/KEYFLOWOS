@@ -52,7 +52,7 @@ import path from 'path';
 import { createHmac } from 'crypto';
 import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
-import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 
 vi.mock('stripe', async () => {
@@ -138,7 +138,7 @@ let seen: string[] = [];
 let expenses: Array<{ businessId: string; amount: number }> = [];
 const inflight: Promise<unknown>[] = [];
 let requests: Array<{ host: string; path: string; authorization: string | null; body: string }> = [];
-let fetchSpy: ReturnType<typeof vi.spyOn> | undefined;
+let fetchSpy: MockInstance | undefined;
 let stripeSessionSeq = 0;
 let orderSeq = 0;
 

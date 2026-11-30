@@ -38,6 +38,7 @@ import { formatCurrency } from "@/lib/currency";
 import { PRODUCT_CATEGORY_CONFIG, type ProductForm } from "../components/commerce-types";
 import Image from "next/image";
 import { toast } from "sonner";
+import { isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 const CATEGORY_ICONS = { SERVICE: Zap, PRODUCT: Package, PACKAGE: Layers } as const;
 
@@ -110,7 +111,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<ProductForm>(() => product ? productToForm(product) : { name: "", description: "", price: "", category: "SERVICE", duration: "", imageUrl: "", sku: "", isActive: true });
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(() => (product ? cachedImage || product.imageUrl || null : null));
   const [imageMode, setImageMode] = useState<"upload" | "url">("upload");
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -123,48 +124,65 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
   const [editingCost, setEditingCost] = useState(false);
   const [costForm, setCostForm] = useState({ sourceCost: "", shippingEstimate: "", dutiesEstimate: "", packagingCost: "", transactionCost: "" });
   const [savingCost, setSavingCost] = useState(false);
+  const [now] = useState(() => Date.now());
 
-  useEffect(() => {
+  const productId = product?.id ?? null;
+  const productSyncKey = product
+    ? `${product.id}|${product.name}|${product.price}|${product.description ?? ""}|${product.category}|${product.sku ?? ""}|${product.duration ?? ""}|${product.imageUrl ?? ""}|${String(product.isActive)}|${cachedImage ?? ""}`
+    : null;
+  const [prevProductId, setPrevProductId] = useState<string | null>(productId);
+  const [prevProductSyncKey, setPrevProductSyncKey] = useState<string | null>(productSyncKey);
+
+  if (productId !== prevProductId) {
+    setPrevProductId(productId);
+    setPrevProductSyncKey(productSyncKey);
     if (product) {
       setForm(productToForm(product));
-      setEditing(false);
-      setShowDeleteConfirm(false);
-      setImgError(false);
-      setImageFile(null);
       setImagePreview(cachedImage || product.imageUrl || null);
-      setSaving(false);
-      dragY.set(0);
-      // Fetch margin data
-      fetchProductCostProfile(product.id).then((res) => {
-        if (res.data) {
-          setMargin({
-            grossMargin: res.data.grossMargin,
-            marginBand: res.data.marginBand,
-            landedCost: res.data.landedCost,
-          });
-        } else {
-          setMargin(null);
-        }
-      });
+    } else {
+      setImagePreview(null);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally re-runs only when the selected product identity changes, to reset all editor state. Including `product`/`cachedImage`/`dragY` would clobber in-progress edits whenever any field of the same product mutated.
-  }, [product?.id]);
+    setEditing(false);
+    setShowDeleteConfirm(false);
+    setImgError(false);
+    setImageFile(null);
+    setSaving(false);
+  } else if (product && !editing && productSyncKey !== prevProductSyncKey) {
+    setPrevProductSyncKey(productSyncKey);
+    setForm(productToForm(product));
+    setImagePreview(cachedImage || product.imageUrl || null);
+  }
 
   useEffect(() => {
-    if (product && !editing) {
-      setForm(productToForm(product));
-      setImagePreview(cachedImage || product.imageUrl || null);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally re-syncs the form from the current product fields only; including `product`/`cachedImage`/`editing` directly would either refetch on identity churn or fight the `editing` guard.
-  }, [product?.name, product?.price, product?.description, product?.category, product?.sku, product?.duration, product?.imageUrl, product?.isActive]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (showDeleteConfirm) setShowDeleteConfirm(false);
-        else if (editing) setEditing(false);
-        else onClose();
+    if (!productId) return;
+    dragY.set(0);
+    let cancelled = false;
+    fetchProductCostProfile(productId).then((res) => {
+      if (cancelled) return;
+      if (res.data) {
+        setMargin({
+          grossMargin: res.data.grossMargin,
+          marginBand: res.data.marginBand,
+          landedCost: res.data.landedCost,
+        });
+      } else {
+        setMargin(null);
       }
+    });
+    return () => { cancelled = true; };
+  }, [productId, dragY]);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(Boolean(product), panelRef, () => {
+    if (showDeleteConfirm) setShowDeleteConfirm(false);
+    else if (editing) setEditing(false);
+    else onClose();
+  });
+
+  useEffect(() => {
+    if (!product) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isTopmostLayer(panelRef.current)) return;
       if (e.key === "e" && !editing && !showDeleteConfirm && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) {
         e.preventDefault();
         setEditing(true);
@@ -172,7 +190,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [onClose, showDeleteConfirm, editing]);
+  }, [product, showDeleteConfirm, editing]);
 
   const handleFileSelect = useCallback((file: File) => {
     setImageFile(file);
@@ -237,6 +255,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
         onClick={onClose}
       >
         <motion.div
+          ref={panelRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Product details: ${product.name}`}
@@ -585,7 +604,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                   if (price === 0) { healthIssues.push("Price is zero"); score -= 30; }
 
                   const rawCreatedAt = (product as Record<string, unknown>)["createdAt"];
-                  const daysSinceCreated = rawCreatedAt ? Math.floor((Date.now() - new Date(rawCreatedAt as string).getTime()) / (1000 * 60 * 60 * 24)) : 0;
+                  const daysSinceCreated = rawCreatedAt ? Math.floor((now - new Date(rawCreatedAt as string).getTime()) / (1000 * 60 * 60 * 24)) : 0;
                   if (daysSinceCreated > 180 && invoiceCount === 0) { healthIssues.push("Stale — no sales in 6+ months"); score -= 20; }
                   score = Math.max(0, score);
                   const scoreColor = score >= 80 ? "text-emerald-400" : score >= 50 ? "text-amber-400" : "text-red-400";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { Download, X, Smartphone, Zap } from "lucide-react";
+import { Download, X, Smartphone } from "lucide-react";
 import Image from "next/image";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -34,10 +34,13 @@ export function PWAInstallPrompt() {
       if (Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000) return;
     }
 
+    // P419: the show timer is cleared when the prompt unmounts (an uncleared one can fire after teardown)
+    let show: ReturnType<typeof setTimeout> | undefined;
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setTimeout(() => setShowBanner(true), 2000);
+      clearTimeout(show);
+      show = setTimeout(() => setShowBanner(true), 2000);
     };
 
     const installedHandler = () => {
@@ -50,6 +53,7 @@ export function PWAInstallPrompt() {
     window.addEventListener("appinstalled", installedHandler);
 
     return () => {
+      clearTimeout(show);
       window.removeEventListener("beforeinstallprompt", handler);
       window.removeEventListener("appinstalled", installedHandler);
     };
@@ -118,7 +122,7 @@ export function PWAInstallPrompt() {
                 Install KEYFLOWOS
               </h3>
               <p className="text-xs text-white/45 leading-relaxed">
-                Add to your home screen for instant access, offline support, and a native app experience.
+                Add it to your home screen to open it in its own window, like an app.
               </p>
             </div>
           </div>
@@ -126,12 +130,8 @@ export function PWAInstallPrompt() {
           <div className="flex items-center gap-4 mt-3 pt-3 border-t border-white/[0.06]">
             <div className="flex items-center gap-3 flex-1">
               <div className="flex items-center gap-1.5 text-[10px] text-white/35">
-                <Zap className="w-3 h-3" />
-                <span>Instant</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[10px] text-white/35">
                 <Smartphone className="w-3 h-3" />
-                <span>Native feel</span>
+                <span>Home screen</span>
               </div>
             </div>
 

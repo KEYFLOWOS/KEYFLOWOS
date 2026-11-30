@@ -92,7 +92,8 @@ describe.each(["toggle", "duplicate", "inline"] as const)("SEC-CAT-R4-1: %s aske
     act(() => { run = start(hook, write); });
     ws.businessId = B;
     hook.rerender({ biz: B });
-    await act(async () => { w.release(answerFor(write)); await run.catch(() => {}); });
+    // P297: the write must settle without throwing (a rejection is a failure, not swallowed)
+    await act(async () => { w.release(answerFor(write)); await run; });
     nothingSaidOrApplied();
   });
 
@@ -105,7 +106,8 @@ describe.each(["toggle", "duplicate", "inline"] as const)("SEC-CAT-R4-1: %s aske
     ws.businessId = B;
     if (how === "event") window.dispatchEvent(new CustomEvent("kf:business-changed", { detail: { businessId: B } }));
     else window.dispatchEvent(new StorageEvent("storage", { key: "kf_business_id", newValue: B }));
-    await act(async () => { w.release(answerFor(write)); await run.catch(() => {}); });
+    // P297: the write must settle without throwing (a rejection is a failure, not swallowed)
+    await act(async () => { w.release(answerFor(write)); await run; });
     nothingSaidOrApplied();
   });
 

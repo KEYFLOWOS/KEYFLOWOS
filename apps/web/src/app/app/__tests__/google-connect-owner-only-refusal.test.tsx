@@ -67,6 +67,7 @@ import { ConnectorHealthSection } from "../key-connect/components/connector-heal
 import { ContactSyncSettings } from "../key-connect/components/contact-sync-settings";
 import KeyConnectPage from "../key-connect/page";
 import { ContactImport } from "@/components/contacts/contact-import";
+import { allowConsoleError } from "@/test/console-errors";
 
 const BUSINESS = "biz_1";
 const DRIVE = `/drive/businesses/${BUSINESS}`;
@@ -313,6 +314,9 @@ describe("W9-GOOGLE-WEB-403 review CR-W9GW403-1 (D-99): the CRM contact import's
 
   it("[V95K-W03] control (W9-GOOGLE-WEB-403 review CR-W9GW403-1; D-99): contact import Google tab, an answer with no consent URL and no server message still shows the generic error and goes nowhere", async () => {
     contactImportServer(() => jsonResponse(200, { notAUrl: true }));
+    // P297: the malformed answer is this case's point, and the client logs its schema miss (declared, and so pinned).
+    // P305d: zod 4's wording for the missing url (zod 3 logged "url: Required").
+    allowConsoleError(/^\[apiGet\] \/crm\/businesses\/[^/]+\/google\/auth-url schema validation failed: url: Invalid input: expected string, received undefined$/);
     const connect = await openContactImportGoogleTab();
 
     fireEvent.click(connect);

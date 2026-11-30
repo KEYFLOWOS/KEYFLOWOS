@@ -124,7 +124,7 @@ const contactSchema = z.object({
   status: z.string().optional(),
   source: z.string().nullable().optional(),
   tags: z.array(z.string()).optional(),
-  custom: z.record(z.unknown()).nullable().optional(),
+  custom: z.record(z.string(), z.unknown()).nullable().optional(),
   displayName: z.string().nullable().optional(),
   secondaryEmail: z.string().nullable().optional(),
   secondaryPhone: z.string().nullable().optional(),
@@ -370,7 +370,7 @@ const contactPlaybookSchema = z.object({
   contactId: z.string(),
   type: z.string(),
   schemaVersion: z.string(),
-  data: z.record(z.unknown()),
+  data: z.record(z.string(), z.unknown()),
   createdAt: z.string(),
   updatedAt: z.string(),
   lastUsedAt: z.string().nullable().optional(),
@@ -646,7 +646,7 @@ const contactDetailSchema = z.object({
       type: z.string(),
       description: z.string().nullable(),
       placeholder: z.string().nullable(),
-      options: z.record(z.unknown()).nullable(),
+      options: z.record(z.string(), z.unknown()).nullable(),
       defaultValue: z.unknown().nullable(),
       required: z.boolean(),
       order: z.number(),
@@ -697,7 +697,7 @@ const timelineEntrySchema = z.object({
   title: z.string(),
   description: z.string().optional(),
   timestamp: z.string(),
-  meta: z.record(z.unknown()).optional(),
+  meta: z.record(z.string(), z.unknown()).optional(),
 });
 
 const nextActionSchema = z.object({
@@ -3405,9 +3405,9 @@ export async function getBusinessById(businessId: string) {
     primaryColor: z.string().nullable().optional(),
     secondaryColor: z.string().nullable().optional(),
     complianceStatus: z.string().nullable().optional(),
-    complianceData: z.record(z.boolean()).nullable().optional(),
+    complianceData: z.record(z.string(), z.boolean()).nullable().optional(),
     lastHealthCheck: z.string().nullable().optional(),
-    businessHours: z.record(z.object({ open: z.string(), close: z.string(), closed: z.boolean().optional() })).nullable().optional(),
+    businessHours: z.record(z.string(), z.object({ open: z.string(), close: z.string(), closed: z.boolean().optional() })).nullable().optional(),
     // SWP-SERVICE-DEPOSIT: the business currency, which Bookings > Setup writes its money in.
     currency: z.string().nullable().optional(),
     // P237 R6: whether the storefront is published (the column store_enabled; the Store screens' Live / Draft). The
@@ -3623,7 +3623,7 @@ export async function fetchPosts(businessId: string = selectedBusinessId(), opts
       externalUrl: z.string().nullable().optional(),
       externalPostId: z.string().nullable().optional(),
       lastError: z.string().nullable().optional(),
-      publishResults: z.array(z.record(z.unknown())).nullable().optional(),
+      publishResults: z.array(z.record(z.string(), z.unknown())).nullable().optional(),
       createdAt: z.string(),
     })),
     [],
@@ -9073,7 +9073,7 @@ const contactSavedViewSchema = z.object({
   businessId: z.string(),
   userId: z.string(),
   name: z.string(),
-  filterState: z.record(z.unknown()),
+  filterState: z.record(z.string(), z.unknown()),
   sort: z.object({ sortBy: z.string().optional(), sortOrder: z.enum(["asc", "desc"]).optional() }).nullable().optional(),
   visibleColumns: z.array(z.string()).default([]),
   createdAt: z.string(),
@@ -10438,7 +10438,7 @@ export async function fetchCrossModuleWorkflows(businessId?: string): Promise<Ap
       category: z.string(),
       triggerEvent: z.string(),
       enabled: z.boolean(),
-      config: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])),
+      config: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])),
       configSchema: z.array(z.object({ key: z.string(), label: z.string(), type: z.string(), default: z.union([z.string(), z.number(), z.boolean(), z.null()]) })),
       lastRunAt: z.string().nullable(),
       runCount: z.number(),
@@ -12121,7 +12121,7 @@ const conversationEntrySchema = z.object({
   status: z.string().nullable().optional(),
   actorId: z.string().nullable().optional(),
   actorType: z.string().nullable().optional(),
-  meta: z.record(z.unknown()).optional(),
+  meta: z.record(z.string(), z.unknown()).optional(),
   sentiment: z.string().nullable().optional(),
   intent: z.string().nullable().optional(),
 });
@@ -12278,7 +12278,7 @@ export async function runDataQualityScan(businessId: string = selectedBusinessId
 export async function fetchUnreadCounts(businessId: string = selectedBusinessId(), opts?: { signal?: AbortSignal }) {
   return apiGet(
     `/crm/businesses/${encodeURIComponent(businessId)}/contacts/unread-counts`,
-    z.object({ counts: z.record(z.number()) }),
+    z.object({ counts: z.record(z.string(), z.number()) }),
     { counts: {} },
     { signal: opts?.signal },
   );
@@ -12360,7 +12360,7 @@ const conversationInsightsSchema = z.object({
     lastSummary: z.string().nullable(),
     lastAnalyzedAt: z.string().nullable(),
   }),
-  perMessage: z.record(z.object({
+  perMessage: z.record(z.string(), z.object({
     sentiment: z.string().nullable(),
     intent: z.string().nullable(),
     urgency: z.string().nullable().optional(),
@@ -15477,7 +15477,7 @@ const snapshotSchema = z.object({
   healthScore: z.number().nullable(),
   momentumScore: z.number().nullable(),
   growthRate: z.number().nullable(),
-  metadata: z.record(z.any()),
+  metadata: z.record(z.string(), z.any()),
   createdAt: z.string(),
 });
 
@@ -15491,11 +15491,11 @@ const projectionSchema = z.object({
   baselineValue: z.number().nullable(),
   baselinePeriods: z.array(z.any()),
   projectedValues: z.array(z.any()),
-  confidenceInterval: z.record(z.any()),
+  confidenceInterval: z.record(z.string(), z.any()),
   growthAssumption: z.number().nullable(),
   actualValues: z.array(z.any()).nullable(),
   accuracy: z.number().nullable(),
-  metadata: z.record(z.any()),
+  metadata: z.record(z.string(), z.any()),
   createdAt: z.string(),
 });
 
@@ -15516,7 +15516,7 @@ const maturityScoreSchema = z.object({
   stage: z.string(),
   gaps: z.array(z.string()),
   strengths: z.array(z.string()),
-  recommendations: z.array(z.record(z.any())),
+  recommendations: z.array(z.record(z.string(), z.any())),
   createdAt: z.string(),
 });
 
@@ -15537,7 +15537,7 @@ const growthInsightSchema = z.object({
   actionRoute: z.string().nullable(),
   dimension: z.string().nullable(),
   dimensionKey: z.string().nullable(),
-  metrics: z.record(z.any()).nullable(),
+  metrics: z.record(z.string(), z.any()).nullable(),
   status: z.string(),
   acknowledgedAt: z.string().nullable(),
   appliedAt: z.string().nullable(),
@@ -15554,7 +15554,7 @@ export async function fetchAnalyticsOverview(
     `/api/businesses/${encodeURIComponent(businessId)}/analytics/overview?days=${days}`,
     z.object({
       snapshot: snapshotSchema.nullable(),
-      totals: z.record(z.number()),
+      totals: z.record(z.string(), z.number()),
       insights: z.array(growthInsightSchema),
     }),
     { snapshot: null, totals: {}, insights: [] },
@@ -15620,7 +15620,7 @@ export async function fetchProjections(
 ): Promise<ApiResult<Record<string, z.infer<typeof projectionSchema> | null>>> {
   return apiGet(
     `/api/businesses/${encodeURIComponent(businessId)}/analytics/projections`,
-    z.record(projectionSchema.nullable()),
+    z.record(z.string(), projectionSchema.nullable()),
     {},
   );
 }
@@ -15703,7 +15703,7 @@ export async function fetchTrashItems(
   if (params?.offset) query.set("offset", String(params.offset));
   return apiGet(
     `/api/businesses/${encodeURIComponent(businessId)}/trash?${query.toString()}`,
-    z.object({ items: z.array(z.record(z.any())), total: z.number(), model: z.string().optional() }),
+    z.object({ items: z.array(z.record(z.string(), z.any())), total: z.number(), model: z.string().optional() }),
     { items: [], total: 0 },
   );
 }

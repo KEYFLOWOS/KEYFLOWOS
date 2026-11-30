@@ -64,23 +64,30 @@ const CACHE_TTL = 5 * 60 * 1000;
 
 export function usePlan(): UsePlanResult {
   const [data, setData] = useState<PlanData | null>(planCache.data);
-  const [loading, setLoading] = useState(!planCache.data);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(() =>
+    planCache.data ? planCache.businessId : null,
+  );
+  const reqSeqRef = useRef(0);
 
   const businessId = typeof window !== "undefined" ? getStoredBusinessId() : null;
 
   const load = useCallback(async (force = false) => {
     if (!businessId) return;
+    const seq = ++reqSeqRef.current;
 
     const now = Date.now();
     if (!force && planCache.data && planCache.businessId === businessId && now - planCache.timestamp < CACHE_TTL) {
       setData(planCache.data);
-      setLoading(false);
+      setLoadedBusinessId(businessId);
+      setManualLoading(false);
       return;
     }
 
-    setLoading(true);
+    setManualLoading(true);
     try {
       const res = await apiGet<PlanData>(`/subscriptions/businesses/${businessId}/billing-dashboard`);
+      if (reqSeqRef.current !== seq) return;
       if (res.data) {
         const d = res.data;
         const planData: PlanData = {
@@ -95,12 +102,66 @@ export function usePlan(): UsePlanResult {
       }
     } catch {
     } finally {
-      setLoading(false);
+      if (reqSeqRef.current === seq) {
+        setLoadedBusinessId(businessId);
+        setManualLoading(false);
+      }
     }
   }, [businessId]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!businessId) return;
+    const seq = ++reqSeqRef.current;
 
+    if (
+      planCache.data &&
+      planCache.businessId === businessId &&
+      Date.now() - planCache.timestamp < CACHE_TTL
+    ) {
+      const cached = planCache.data;
+      void Promise.resolve().then(() => {
+        if (reqSeqRef.current === seq) {
+          setData(cached);
+          setLoadedBusinessId(businessId);
+          setManualLoading(false);
+        }
+      });
+      return () => {
+        reqSeqRef.current += 1;
+      };
+    }
+
+    void (async () => {
+      try {
+        const res = await apiGet<PlanData>(`/subscriptions/businesses/${businessId}/billing-dashboard`);
+        if (reqSeqRef.current !== seq) return;
+        if (res.data) {
+          const d = res.data;
+          const planData: PlanData = {
+            plan: d.plan,
+            resourceUsage: d.resourceUsage ?? [],
+            featureAccess: d.featureAccess ?? [],
+          };
+          planCache.data = planData;
+          planCache.timestamp = Date.now();
+          planCache.businessId = businessId;
+          setData(planData);
+        }
+      } catch {
+      } finally {
+        if (reqSeqRef.current === seq) {
+          setLoadedBusinessId(businessId);
+          setManualLoading(false);
+        }
+      }
+    })();
+
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [businessId]);
+
+  const loading = Boolean(businessId) && (manualLoading || loadedBusinessId !== businessId);
   const plan = (data?.plan?.id ?? "FREE") as PlanTier;
 
   const checkFeature = useCallback((featureKey: string) => {

@@ -155,7 +155,6 @@ describe("Customers > Add contact (full form): the duplicate check reads phone s
     window.localStorage.setItem("kf_pipeline_view", "list");
     setCachedUser({ id: "user_a", email: "a@example.test" });
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(async () => {

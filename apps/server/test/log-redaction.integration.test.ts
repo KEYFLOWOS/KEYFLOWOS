@@ -424,7 +424,7 @@ describe('log redaction: no contact email, bearer token or providerPaymentId in 
   /** Run one flow inside a capture window. */
   async function captureWindow(name: string, flow: () => Promise<number[]>) {
     const cap = startCapture();
-    let status: number[] = [];
+    let status: number[];
     try {
       status = await flow();
       await settle();

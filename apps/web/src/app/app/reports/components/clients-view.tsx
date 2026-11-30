@@ -2,6 +2,7 @@
 
 import { Users, Calendar, DollarSign, Building2, AlertTriangle, Shield } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { GeneratedReport } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatCurrency } from "./report-types";
@@ -21,6 +22,7 @@ function estimateChurnProbability(clientTotal: number, avgInvoice: number, total
 }
 
 export function ClientsView({ report }: { report: GeneratedReport }) {
+  const router = useRouter();
   const m = report.metrics;
   const c = report.comparison;
 
@@ -155,7 +157,7 @@ export function ClientsView({ report }: { report: GeneratedReport }) {
             title="No client revenue data"
             description="No paid invoices found for this period."
             actionLabel="Go to CRM"
-            onAction={() => { window.location.href = "/app/crm/contacts"; }}
+            onAction={() => { router.push("/app/crm/contacts"); }}
             tip="Revenue per client is calculated from paid invoices linked to contacts."
           />
         )}

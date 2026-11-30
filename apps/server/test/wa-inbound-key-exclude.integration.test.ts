@@ -162,7 +162,7 @@ beforeAll(async () => {
     aiUsageStub as any,
   );
   conversationAi = new ConversationAiService(prismaService, aiUsageStub as any, events);
-  patternDetector = new PatternDetectorService(prismaService, aiUsageStub as any, noop as any);
+  patternDetector = new PatternDetectorService(prismaService, aiUsageStub as any, noop as any, undefined as never, undefined as never);
   customerJourney = new CustomerJourneyService(prismaService);
 
   markStaleSpy = vi.fn(async () => undefined);

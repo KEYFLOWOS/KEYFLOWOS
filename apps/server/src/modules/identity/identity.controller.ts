@@ -543,7 +543,7 @@ export class IdentityController {
     }
 
     try {
-      const { providerSignedOut } = await this.passwordSvc.changePassword({
+      const { providerSignedOut, pushCleaned } = await this.passwordSvc.changePassword({
         userId: user.id,
         email: user.email,
         currentPassword: body.currentPassword,
@@ -554,9 +554,12 @@ export class IdentityController {
         // keeps the password service free of a dependency on it.
         verifyCurrent: (email, password) => this.signupSvc.signInWithPassword(email, password),
       });
+      const changeFailed: string[] = [];
+      if (!providerSignedOut) changeFailed.push('provider_signout');
+      if (!pushCleaned) changeFailed.push('push_subscriptions');
       await this.authSec.audit({
         event: 'password_changed', outcome: 'success', email: user.email, userId: user.id, ip, userAgent: ua,
-        reason: providerSignedOut ? undefined : 'revocation_incomplete: provider_signout',
+        reason: changeFailed.length > 0 ? `revocation_incomplete: ${changeFailed.join(', ')}` : undefined,
       });
       return { status: 'ok', message: 'Password updated. Other sessions have been signed out.' };
     } catch (err) {
@@ -708,10 +711,13 @@ export class IdentityController {
     }
 
     try {
-      const { userId, email, providerSignedOut } = await this.passwordSvc.completeReset(body.accessToken, body.password);
+      const { userId, email, providerSignedOut, pushCleaned } = await this.passwordSvc.completeReset(body.accessToken, body.password);
+      const resetFailed: string[] = [];
+      if (!providerSignedOut) resetFailed.push('provider_signout');
+      if (!pushCleaned) resetFailed.push('push_subscriptions');
       await this.authSec.audit({
         event: 'password_reset_completed', outcome: 'success', email, userId, ip, userAgent: ua,
-        reason: providerSignedOut ? undefined : 'revocation_incomplete: provider_signout',
+        reason: resetFailed.length > 0 ? `revocation_incomplete: ${resetFailed.join(', ')}` : undefined,
       });
       return { status: 'ok', message: 'Password updated. Please sign in.' };
     } catch (err) {
@@ -784,6 +790,17 @@ export class IdentityController {
     } catch (err: any) {
       this.logger.warn(`Redis admin-token revocation set failed for ${userId}: ${err instanceof Error ? err.message : err}`);
       failed.push('admin_cutoff');
+    }
+
+    // P361 (FG-PUSH-ROWS-ON-LOGOUT): remove all device push rows for this user
+    // server-side so forced 401 sign-outs on this or other devices never keep
+    // receiving web-push notifications after logout. Isolated like the other
+    // local legs so a DB error is audited and never blocks logout.
+    try {
+      await this.prisma.client.pushSubscription.deleteMany({ where: { userId } });
+    } catch (err: any) {
+      this.logger.warn(`Push subscription cleanup failed on logout for ${userId}: ${err instanceof Error ? err.message : err}`);
+      failed.push('push_subscriptions');
     }
 
     // Then the provider. auth-js admin.signOut(jwt, scope) takes the user's

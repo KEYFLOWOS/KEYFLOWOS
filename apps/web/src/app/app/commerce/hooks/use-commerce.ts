@@ -27,13 +27,59 @@ export interface CommercePrefill {
   _token: number;
 }
 
+function readInitialCommerceUrl(): {
+  tab: Tab;
+  pendingPrefill: CommercePrefill | null;
+  shouldCleanUrl: boolean;
+} {
+  if (typeof window === "undefined") {
+    return { tab: "invoices", pendingPrefill: null, shouldCleanUrl: false };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const urlTab = params.get("tab");
+  const urlSegment = params.get("segment");
+  const urlContactId = params.get("contactId");
+  const urlProductIds = params.get("productIds");
+
+  let tab: Tab = "invoices";
+  const validTabs: Tab[] = ["invoices", "quotes", "payments", "recurring"];
+  if (urlTab && validTabs.includes(urlTab as Tab)) tab = urlTab as Tab;
+  if (urlTab === "schedules") tab = "recurring";
+  if (urlTab === "billing") tab = "invoices";
+  if (urlTab === "catalog" || urlTab === "insights" || urlTab === "snapshot") tab = "invoices";
+
+  let pendingPrefill: CommercePrefill | null = null;
+  if (urlContactId) {
+    const items: InvoiceLineItem[] = urlProductIds
+      ? urlProductIds.split(",").map((pid) => ({
+          id: generateItemId(),
+          productId: pid.trim(),
+          description: "",
+          quantity: "1",
+          unitPrice: "",
+        }))
+      : [];
+    const targetSeg = (urlSegment === "quotes" ? "quotes" : "invoices") as "quotes" | "invoices";
+    pendingPrefill = {
+      contactId: urlContactId,
+      items: items.length > 0 ? items : undefined,
+      targetSegment: targetSeg,
+      _token: Date.now(),
+    };
+    tab = targetSeg === "quotes" ? "quotes" : "invoices";
+  }
+
+  return { tab, pendingPrefill, shouldCleanUrl: Boolean(urlContactId || urlTab) };
+}
+
 export function useCommerce() {
+  const [initialUrl] = useState(readInitialCommerceUrl);
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [businessCurrency, setBusinessCurrency] = useState<string>("TTD");
   const [workspaceLoading, setWorkspaceLoading] = useState(true);
   const [workspaceError, setWorkspaceError] = useState<string | null>(null);
 
-  const [tab, setTab] = useState<Tab>("invoices");
+  const [tab, setTab] = useState<Tab>(initialUrl.tab);
   const [products, setProducts] = useState<Product[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [quotes, setQuotes] = useState<Quote[]>([]);
@@ -48,7 +94,7 @@ export function useCommerce() {
   const [triggerNewInvoice, setTriggerNewInvoice] = useState(0);
   const [triggerNewSchedule, setTriggerNewSchedule] = useState(0);
 
-  const [pendingPrefill, setPendingPrefill] = useState<CommercePrefill | null>(null);
+  const [pendingPrefill, setPendingPrefill] = useState<CommercePrefill | null>(initialUrl.pendingPrefill);
 
   const productHook = useProducts(businessId, setProducts, { currency: businessCurrency });
   const integrations = useCommerceIntegrations(businessId);
@@ -66,48 +112,14 @@ export function useCommerce() {
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const urlTab = params.get("tab");
-    const urlSegment = params.get("segment");
-    const urlContactId = params.get("contactId");
-    const urlProductIds = params.get("productIds");
-
-    const validTabs: Tab[] = ["invoices", "quotes", "payments", "recurring"];
-    if (urlTab && validTabs.includes(urlTab as Tab)) setTab(urlTab as Tab);
-    if (urlTab === "schedules") setTab("recurring");
-    if (urlTab === "billing") setTab("invoices");
-    if (urlTab === "catalog" || urlTab === "insights" || urlTab === "snapshot") setTab("invoices");
-
-    if (urlContactId) {
-      const items: InvoiceLineItem[] = urlProductIds
-        ? urlProductIds.split(",").map((pid) => ({
-            id: generateItemId(),
-            productId: pid.trim(),
-            description: "",
-            quantity: "1",
-            unitPrice: "",
-          }))
-        : [];
-      const targetSeg = (urlSegment === "quotes" ? "quotes" : "invoices") as "quotes" | "invoices";
-      setPendingPrefill({
-        contactId: urlContactId,
-        items: items.length > 0 ? items : undefined,
-        targetSegment: targetSeg,
-        _token: Date.now(),
-      });
-      setTab(targetSeg === "quotes" ? "quotes" : "invoices");
-    }
-
-    if (urlContactId || urlTab) {
-      const cleanUrl = new URL(window.location.href);
-      cleanUrl.searchParams.delete("tab");
-      cleanUrl.searchParams.delete("segment");
-      cleanUrl.searchParams.delete("contactId");
-      cleanUrl.searchParams.delete("productIds");
-      window.history.replaceState({}, "", cleanUrl.toString());
-    }
-  }, []);
+    if (typeof window === "undefined" || !initialUrl.shouldCleanUrl) return;
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete("tab");
+    cleanUrl.searchParams.delete("segment");
+    cleanUrl.searchParams.delete("contactId");
+    cleanUrl.searchParams.delete("productIds");
+    window.history.replaceState({}, "", cleanUrl.toString());
+  }, [initialUrl.shouldCleanUrl]);
 
   useEffect(() => {
     if (!businessId) return;

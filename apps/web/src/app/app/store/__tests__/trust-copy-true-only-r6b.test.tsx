@@ -11,7 +11,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, renderHook, waitFor, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, renderHook, waitFor } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
@@ -24,6 +24,8 @@ import { liveProducts, bookableServices } from "../storefront-counts";
 import { DesignMode } from "../components/design-mode";
 import { AiContentPanel, HAS_PLACEHOLDER } from "../components/ai-content-panel";
 import { useStoreAiHub } from "../hooks/use-store-ai-hub";
+import { openEveryOptionList } from "./open-every-option";
+import { settle } from "@/test/settle";
 
 afterEach(() => cleanup());
 
@@ -33,7 +35,7 @@ async function generate(label: string) {
   fireEvent.click(screen.getByText(label));
   await screen.findByText(/Generating/);
   await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-  await new Promise((r) => setTimeout(r, 50));
+  await settle(50); // P297: the wait runs inside act
 }
 
 // r7: PRODUCT, the kind /book draws as a product (a product without a category is a SERVICE, as /book shows it).
@@ -77,8 +79,8 @@ describe("R6B-2: the Design tab's AI Hero Copy panel counts the storefront", () 
     fireEvent.click(button);
     await screen.findByText(/Generating/);
     await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-    for (const b of within(panel).queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
-    await new Promise((r) => setTimeout(r, 300));
+    openEveryOptionList(panel);
+    await settle(300); // P297: the wait runs inside act
     return (panel.textContent ?? "").replace(/\s+/g, " ");
   };
 

@@ -2374,7 +2374,7 @@ describe('job role tools — derived from the route decorators (V1-21b)', () => 
       const cached = { id: 'ins_old', scope: 'DAILY' };
       const make = (insights: unknown[]) => {
         const inbox = { listInsights: vi.fn(async () => insights), generateBrief: vi.fn(async () => ({ id: 'ins_new' })) };
-        return { inbox, controller: new KeyInboxController(inbox as any, {} as any, {} as any, {} as any) };
+        return { inbox, controller: new KeyInboxController(inbox as any, {} as any, {} as any, {} as any, undefined as never) };
       };
       const withBrief = make([cached]);
       expect(await withBrief.controller.getBrief('biz_1', 'DAILY')).toBe(cached);

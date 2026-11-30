@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Trash2, RotateCcw, AlertTriangle, X } from "lucide-react";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
@@ -66,7 +66,6 @@ export default function TrashPage() {
   const [items, setItems] = useState<Array<Record<string, unknown>>>([]);
   const [total, setTotal] = useState(0);
   const [selectedModel, setSelectedModel] = useState<string>("");
-  const [loading, setLoading] = useState(false);
   const [restoring, setRestoring] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
   const [offset, setOffset] = useState(0);
@@ -75,31 +74,42 @@ export default function TrashPage() {
   // access', 404, 409), shown instead of passing for success or an empty trash.
   const [error, setError] = useState<string | null>(null);
   const limit = 25;
+  const queryKey = `${businessId ?? ""}:${selectedModel}:${offset}`;
+  const [loadedQueryKey, setLoadedQueryKey] = useState<string | null>(null);
+  const loading = Boolean(businessId) && loadedQueryKey !== queryKey;
 
-  const load = useCallback(async () => {
-    if (!businessId) return;
-    setLoading(true);
-    try {
-      const res = await fetchTrashItems(businessId, {
-        model: selectedModel || undefined,
-        limit,
-        offset,
-      });
-      setError(res.error);
-      if (res.data) {
-        setItems(res.data.items);
-        setTotal(res.data.total);
-      }
-    } catch (e) {
-      console.error("Failed to load trash", e);
-    } finally {
-      setLoading(false);
-    }
-  }, [businessId, selectedModel, offset]);
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setError(null);
+  }
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchTrashItems(businessId, {
+          model: selectedModel || undefined,
+          limit,
+          offset,
+        });
+        if (cancelled) return;
+        setError(res.error);
+        if (res.data) {
+          setItems(res.data.items);
+          setTotal(res.data.total);
+        }
+      } catch (e) {
+        if (!cancelled) console.error("Failed to load trash", e);
+      } finally {
+        if (!cancelled) setLoadedQueryKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, selectedModel, offset, queryKey]);
 
   const handleRestore = async (model: string, id: string) => {
     if (!businessId) return;

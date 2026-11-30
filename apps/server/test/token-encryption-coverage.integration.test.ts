@@ -38,6 +38,7 @@
  * found, the customer's link stops working, and nothing logs an error.
  */
 import { describe, it, expect } from 'vitest';
+import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as encryption from '../../../packages/db/src/middleware/token-encryption';
@@ -264,12 +265,11 @@ describe('the lookup-key exclusions are real, not an excuse', () => {
     // If one of these stops being a lookup key, it should be encrypted like the
     // others rather than staying on an exemption list forever.
     const server = join(__dirname, '..', 'src');
-    const { execSync } = require('node:child_process') as typeof import('node:child_process');
 
     for (const model of Object.keys(LOOKUP_KEY)) {
       const delegate = model[0].toLowerCase() + model.slice(1);
       const field = LOOKUP_FIELD[model];
-      let hits = '';
+      let hits: string;
       try {
         hits = execSync(
           `grep -rn -A 3 "${delegate}\\.\\(findUnique\\|findFirst\\|updateMany\\)" "${server}" --include=*.ts`,

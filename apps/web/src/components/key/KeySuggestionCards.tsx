@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getApiBase } from "@/lib/api-base";
 import {
@@ -104,17 +104,21 @@ export function KeySuggestionCards({
   onDismiss,
 }: KeySuggestionCardsProps) {
   const [suggestions, setSuggestions] = useState<KeySuggestion[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [executingId, setExecutingId] = useState<string | null>(null);
   const [activeFilter, setActiveFilter] = useState<SuggestionCategory | "all">("all");
+  const reqSeqRef = useRef(0);
+  const fetchKey = businessId ? `${businessId}:${maxCards}` : null;
 
   /* ---------------------------------------------------------------- */
   /*  Fetch suggestions                                                 */
   /* ---------------------------------------------------------------- */
   const fetchSuggestions = useCallback(async () => {
-    if (!businessId) return;
-    setLoading(true);
+    if (!businessId || !fetchKey) return;
+    const seq = ++reqSeqRef.current;
+    setManualLoading(true);
     setError(null);
 
     try {
@@ -122,21 +126,57 @@ export function KeySuggestionCards({
         `${API_BASE}/api/v1/cortex/recommendations?businessId=${businessId}&limit=${maxCards}`,
         { credentials: "include" }
       );
+      if (reqSeqRef.current !== seq) return;
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as { suggestions?: KeySuggestion[] };
+      if (reqSeqRef.current !== seq) return;
       setSuggestions(data.suggestions || []);
     } catch (err) {
+      if (reqSeqRef.current !== seq) return;
       setError((err as Error).message);
       // Load mock data for demo
       setSuggestions(getMockSuggestions());
     } finally {
-      setLoading(false);
+      if (reqSeqRef.current === seq) {
+        setLoadedKey(fetchKey);
+        setManualLoading(false);
+      }
     }
-  }, [businessId, maxCards]);
+  }, [businessId, maxCards, fetchKey]);
 
   useEffect(() => {
-    void fetchSuggestions();
-  }, [fetchSuggestions]);
+    if (!businessId || !fetchKey) return;
+    const seq = ++reqSeqRef.current;
+    void (async () => {
+      try {
+        const res = await fetch(
+          `${API_BASE}/api/v1/cortex/recommendations?businessId=${businessId}&limit=${maxCards}`,
+          { credentials: "include" }
+        );
+        if (reqSeqRef.current !== seq) return;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as { suggestions?: KeySuggestion[] };
+        if (reqSeqRef.current !== seq) return;
+        setError(null);
+        setSuggestions(data.suggestions || []);
+      } catch (err) {
+        if (reqSeqRef.current !== seq) return;
+        setError((err as Error).message);
+        // Load mock data for demo
+        setSuggestions(getMockSuggestions());
+      } finally {
+        if (reqSeqRef.current === seq) {
+          setLoadedKey(fetchKey);
+          setManualLoading(false);
+        }
+      }
+    })();
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, maxCards, fetchKey]);
+
+  const loading = Boolean(fetchKey) && (manualLoading || loadedKey !== fetchKey);
 
   /* ---------------------------------------------------------------- */
   /*  Handle "Do it"                                                    */

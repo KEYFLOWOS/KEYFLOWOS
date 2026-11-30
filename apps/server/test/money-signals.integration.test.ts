@@ -167,7 +167,7 @@ const REVENUE_ASC = [...REVENUE_DESC].reverse();
 // ---- the AI gateway recorder (no provider traffic) ---------------------------
 const AI_SUMMARY_MARK = 'v94e recorded AI summary';
 /** POST ai-search (W9-MONEY-RANKING): the filters the recorded model parses out of each query. */
-const NL_SEARCH = {
+const NL_SEARCH: Record<string, { query: string; filters: { sortBy: string; sortOrder?: 'asc' | 'desc' } }> = {
   scoreDesc: { query: 'v94e best leads first', filters: { sortBy: 'score' } },
   scoreAsc: { query: 'v94e weakest leads first', filters: { sortBy: 'score', sortOrder: 'asc' } },
   revenueDesc: { query: 'v94e top payers first', filters: { sortBy: 'revenue', sortOrder: 'desc' } },
@@ -323,7 +323,7 @@ beforeAll(async () => {
       { provide: CrmAiService, useValue: crmAi },
       // W11-CRM-COUNTS-RULING review repairs: the real data-quality reads (GET .../data-quality/stats); the
       // duplicate detector is on no path here.
-      { provide: CrmDataQualityService, useValue: new CrmDataQualityService(prisma, {} as any) },
+      { provide: CrmDataQualityService, useValue: new CrmDataQualityService(prisma, {} as any, undefined as never, undefined as never) },
       // P281 FG-SEC-ATRISK-PRIVATE: the real relationship-health at-risk read.
       { provide: CrmRelationshipHealthService, useValue: new CrmRelationshipHealthService(prisma, crmTimeline, crmStats) },
       { provide: EventEmitter2, useValue: events },
@@ -1158,7 +1158,7 @@ describe('W10-MONEY-SIGNALS-REST: the highlights are worked out from the contact
     }
   }, 60_000);
 
-  const ids = (rows: Array<{ contactId: string }>) => rows.map((row) => row.contactId);
+  const ids = (rows: Array<Record<string, unknown>>) => rows.map((row) => row.contactId);
   const segmentsByKey = (payload: Highlights) => new Map(payload.segments.map((segment) => [segment.key, segment]));
 
   it("SEC-W9MR-1 residual (D-63, D-100): GET .../highlights is worked out from the contacts the viewer may open whenever a visibility rule hides some (visibilityClause, the rule GET contacts/:c applies): a member with revenue read is served no high-potential card, overdue reminder, next action, segment contact or count, timeline entry or service-affinity booking of another member's PRIVATE contact, and a member without revenue read no segment contact or count, timeline entry or service-affinity booking of it either; the owner's highlights are unchanged and name it in every part (W10-MONEY-SIGNALS-REST, D-63, was it.todo)", async () => {

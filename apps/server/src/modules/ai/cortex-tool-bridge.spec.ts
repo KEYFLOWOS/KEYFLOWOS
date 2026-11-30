@@ -94,7 +94,7 @@ describe('the bridged tools are first-class, not smuggled in', () => {
   it('is reachable by at least one role', () => {
     // A tool advertised and then refused by every role is worse than absent:
     // the model tries it and reports an error to the user.
-    const engine = new RoleEngineService(...([] as never[]));
+    const engine = new RoleEngineService(undefined as never, undefined as never, undefined as never);
     const roles = ['sales', 'finance', 'support', 'operations', 'marketing', 'general', 'operator', 'executive'] as const;
 
     for (const name of BRIDGED) {
@@ -107,7 +107,7 @@ describe('the bridged tools are first-class, not smuggled in', () => {
     // Reading what a customer said is orientation — finance chasing an invoice
     // needs the thread where the client disputed it. Resolving a thread is
     // inbox work.
-    const engine = new RoleEngineService(...([] as never[]));
+    const engine = new RoleEngineService(undefined as never, undefined as never, undefined as never);
 
     expect(engine.isToolAllowed('finance', 'inbox_read_thread')).toBe(true);
     expect(engine.isToolAllowed('marketing', 'inbox_list_threads')).toBe(true);
@@ -177,7 +177,7 @@ describe('the organ tool it points at actually exists', () => {
 });
 
 function makeOrchestrator(opts: { hasTool?: boolean; result?: any; registryMissing?: boolean } = {}) {
-  const execute = vi.fn(async () => opts.result ?? { success: true, data: { threads: [] } });
+  const execute = vi.fn(async (..._args: unknown[]) => opts.result ?? { success: true, data: { threads: [] } });
   const registry = {
     hasTool: vi.fn(() => opts.hasTool ?? true),
     execute,

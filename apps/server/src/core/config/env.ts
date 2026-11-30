@@ -22,7 +22,8 @@ const optionalNonEmpty = z
   .or(z.literal('').transform(() => undefined));
 
 const requiredNonEmpty = z
-  .string({ required_error: 'is required' })
+  // zod 4 dropped required_error: an absent value (input undefined) keeps its own message.
+  .string({ error: (issue) => (issue.input === undefined ? 'is required' : undefined) })
   .trim()
   .min(1, 'must be a non-empty string');
 

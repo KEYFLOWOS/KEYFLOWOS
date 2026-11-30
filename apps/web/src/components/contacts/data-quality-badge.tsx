@@ -30,21 +30,32 @@ export function DataQualityBadge({ businessId, contactId, score }: { businessId:
   const [issues, setIssues] = useState<DataQualityIssue[]>([]);
   const [loading, setLoading] = useState(false);
   const [working, setWorking] = useState<string | null>(null);
+  const targetKey = `${businessId}:${contactId}`;
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [prevTargetKey, setPrevTargetKey] = useState(targetKey);
 
-  const load = async () => {
-    setLoading(true);
-    try {
-      const { data } = await fetchContactDataQuality(businessId, contactId);
-      setIssues((data?.items ?? []) as DataQualityIssue[]);
-    } finally {
-      setLoading(false);
-    }
-  };
+  if (open !== prevOpen || targetKey !== prevTargetKey) {
+    setPrevOpen(open);
+    setPrevTargetKey(targetKey);
+    if (open) setLoading(true);
+  }
 
   useEffect(() => {
     if (!open) return;
-    void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let cancelled = false;
+    void (async () => {
+      try {
+        const { data } = await fetchContactDataQuality(businessId, contactId);
+        if (!cancelled) {
+          setIssues((data?.items ?? []) as DataQualityIssue[]);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [open, businessId, contactId]);
 
   const handleApply = async (issue: DataQualityIssue) => {

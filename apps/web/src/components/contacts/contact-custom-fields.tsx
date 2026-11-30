@@ -109,10 +109,12 @@ export function useCustomFieldDefinitions(businessId?: string | null) {
 export function ContactCustomFields({ businessId, values = NO_VALUES, onChange, readOnly = false }: ContactCustomFieldsProps) {
   const { definitions, loading } = useCustomFieldDefinitions(businessId);
   const [localValues, setLocalValues] = useState<Record<string, unknown>>(values);
+  const [prevValues, setPrevValues] = useState(values);
 
-  useEffect(() => {
+  if (values !== prevValues) {
+    setPrevValues(values);
     setLocalValues(values);
-  }, [values]);
+  }
 
   const handleChange = useCallback((name: string, value: unknown) => {
     const next = { ...localValues, [name]: value };

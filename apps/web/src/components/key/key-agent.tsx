@@ -9,11 +9,13 @@ import { getStoredBusinessId } from "@/lib/workspace";
 import { transcribeKeyflowSpeech } from "@/lib/client";
 import { useKeyChat, KeyChatPanel, useKeyChatActions, type CopilotModule } from "@/components/key/chat";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
+import { modalDialogOpen, spaceBelongsToControl } from "./space-key-target";
 import { useLatestRef } from "@/hooks/use-latest-ref";
 import { useTts } from "@/components/tts";
 import { pickRecorderMimeType, createSilenceMonitor } from "@/components/key/chat/voice-utils";
 import { VoiceConversation } from "@/components/key/chat/voice-conversation";
 import { openGenomeConversation } from "@/components/key/chat/open-genome-conversation";
+import { isComposingKey, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export type KeyMode = "chat" | "voice" | "palette" | "onboarding";
 
@@ -31,16 +33,20 @@ export function openKey(detail: OpenKeyDetail = {}) {
   window.dispatchEvent(new CustomEvent(KEY_OPEN_EVENT, { detail }));
 }
 
-interface KeyAgentProps {
-  currentModule?: CopilotModule;
+function teardownRecorder(mr: MediaRecorder | null) {
+  if (!mr) return;
+  mr.onstop = null;
+  if (mr.state !== "inactive") {
+    try {
+      mr.stop();
+    } catch {
+      // ignore recorder teardown failure
+    }
+  }
 }
 
-function isInputElement(el: EventTarget | null): boolean {
-  if (!el || !(el instanceof HTMLElement)) return false;
-  const tag = el.tagName.toLowerCase();
-  if (tag === "input" || tag === "textarea" || tag === "select") return true;
-  if (el.isContentEditable) return true;
-  return !!el.closest("input, textarea, select, [contenteditable='true']");
+interface KeyAgentProps {
+  currentModule?: CopilotModule;
 }
 
 export function KeyAgent({ currentModule }: KeyAgentProps) {
@@ -61,13 +67,13 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   const pttActiveRef = useRef(false);
   const pttTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const monitorStopRef = useRef<(() => void) | null>(null);
+  const pttSessionRef = useRef(0);
+  const voiceConvSessionRef = useRef(false);
+  const unmountedRef = useRef(false);
 
   const businessId = getStoredBusinessId() ?? "";
-
-  const close = useCallback(() => setOpen(false), [setOpen]);
 
   // Open the built-in Business Genome onboarding conversation inside the
   // native chat panel — the one continuous genome thread, shared with every
@@ -102,6 +108,62 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
     return () => window.removeEventListener(KEY_OPEN_EVENT, handler);
   }, [currentModule, keyEnabledRef, openGenomeOnboardingConversation, setCurrentModule, setInput, setOpen, setPageContext]);
 
+  // Push-to-talk & hands-free voice recording handlers — voice turns end on silence and send immediately.
+  const clearActiveMediaRefs = useCallback(() => {
+    monitorStopRef.current?.();
+    monitorStopRef.current = null;
+    const mr = mediaRecorderRef.current;
+    mediaRecorderRef.current = null;
+    teardownRecorder(mr);
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+  }, []);
+
+  const abortRecordingMedia = useCallback(() => {
+    pttSessionRef.current += 1;
+    voiceConvSessionRef.current = false;
+    clearActiveMediaRefs();
+  }, [clearActiveMediaRefs]);
+
+  const abortPttRecording = useCallback(() => {
+    abortRecordingMedia();
+    setPttRecording(false);
+  }, [abortRecordingMedia]);
+
+  const stopPttRecording = useCallback(() => {
+    voiceConvSessionRef.current = false;
+    monitorStopRef.current?.();
+    monitorStopRef.current = null;
+    const mr = mediaRecorderRef.current;
+    mediaRecorderRef.current = null;
+    if (mr && mr.state !== "inactive") {
+      mr.stop();
+    } else {
+      // No active recorder yet (e.g. released while getUserMedia is pending):
+      // invalidate the in-flight session and stop any lingering tracks.
+      pttSessionRef.current += 1;
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    setPttRecording(false);
+  }, []);
+
+  const pttOverlayRef = useRef<HTMLDivElement>(null);
+  const cancelVoiceAndPtt = useCallback(() => {
+    VoiceConversation.stop();
+    if (pttActiveRef.current) {
+      pttActiveRef.current = false;
+      if (pttTimerRef.current) {
+        clearTimeout(pttTimerRef.current);
+        pttTimerRef.current = null;
+      }
+      setPttActive(false);
+    }
+    abortPttRecording();
+  }, [abortPttRecording]);
+
+  useOverlayLayer(pttActive, pttOverlayRef, cancelVoiceAndPtt);
+
   // Keyboard shortcuts. KeyAgent is the one owner of Cmd/Ctrl+K (the palette) and Cmd/Ctrl+J (KEY's drawer): the
   // shell's useKeyboardShortcuts lists both for the shortcuts help but leaves the keypress here (ownedBy "KeyAgent";
   // FU-C4-CMDK-SEARCH, FU-KEY-CTRLJ-OWNERS).
@@ -117,14 +179,13 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
         e.preventDefault();
         if (keyEnabledRef.current) setOpen((prev) => !prev);
       } else if (e.key === "Escape") {
-        close();
-        setPaletteOpen(false);
-        VoiceConversation.stop();
+        if (e.defaultPrevented || isComposingKey(e) || modalDialogOpen()) return;
+        cancelVoiceAndPtt();
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [close, keyEnabledRef, setOpen]);
+  }, [cancelVoiceAndPtt, keyEnabledRef, setOpen]);
 
   // Legacy event names from existing code paths still open KEY
   useEffect(() => {
@@ -144,42 +205,57 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   // button or Cmd/Ctrl+J, never by itself"). The once-per-session Genome nudge that opened it on Today 2 s after load
   // for a new owner is gone; the Genome's own cards on Today still open the Genome conversation when pressed.
 
-  // Push-to-talk handlers — voice turns end on silence and send immediately.
-  const stopPttRecording = useCallback(() => {
-    monitorStopRef.current?.();
-    monitorStopRef.current = null;
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
-      mediaRecorderRef.current.stop();
-    }
-    mediaRecorderRef.current = null;
-    setPttRecording(false);
-  }, []);
-
-  const startPttRecording = useCallback(async () => {
+  const startPttRecording = useCallback(async (fromPtt = false) => {
     if (!businessId) return;
+    // Tear down any pre-existing active session before opening a new mic stream.
+    clearActiveMediaRefs();
+
+    const sessionId = ++pttSessionRef.current;
+    voiceConvSessionRef.current = !fromPtt;
+    let stream: MediaStream | null = null;
+    let mr: MediaRecorder | null = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      streamRef.current = stream;
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (unmountedRef.current || sessionId !== pttSessionRef.current || (fromPtt && !pttActiveRef.current)) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      // Re-verify no other session installed refs while awaiting getUserMedia.
+      clearActiveMediaRefs();
+
+      const sessionStream = stream;
+      const sessionChunks: Blob[] = [];
+      let sessionMonitorStop: (() => void) | null = null;
+
+      streamRef.current = sessionStream;
       const mimeType = pickRecorderMimeType();
-      const mr = mimeType
-        ? new MediaRecorder(stream, { mimeType })
-        : new MediaRecorder(stream);
-      chunksRef.current = [];
+      mr = mimeType
+        ? new MediaRecorder(sessionStream, { mimeType })
+        : new MediaRecorder(sessionStream);
       mr.ondataavailable = (e) => {
-        if (e.data.size > 0) chunksRef.current.push(e.data);
+        if (e.data.size > 0) sessionChunks.push(e.data);
       };
       mr.onstop = async () => {
-        monitorStopRef.current?.();
-        monitorStopRef.current = null;
-        const audioBlob = new Blob(chunksRef.current, { type: mimeType ?? "audio/webm" });
-        streamRef.current?.getTracks().forEach((t) => t.stop());
-        streamRef.current = null;
+        sessionMonitorStop?.();
+        if (monitorStopRef.current === sessionMonitorStop) {
+          monitorStopRef.current = null;
+        }
+        const audioBlob = new Blob(sessionChunks, { type: mimeType ?? "audio/webm" });
+        sessionStream.getTracks().forEach((t) => t.stop());
+        if (streamRef.current === sessionStream) {
+          streamRef.current = null;
+        }
+        if (sessionId === pttSessionRef.current) {
+          voiceConvSessionRef.current = false;
+        }
+        if (unmountedRef.current) return;
         if (audioBlob.size < 200) {
           setPttThinking(false);
           return;
         }
         setPttThinking(true);
         const tx = await transcribeKeyflowSpeech(businessId, audioBlob);
+        if (unmountedRef.current) return;
         setPttThinking(false);
         setPttActive(false);
         if (tx.error) {
@@ -200,24 +276,47 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       mediaRecorderRef.current = mr;
       mr.start();
       setPttRecording(true);
-      monitorStopRef.current = createSilenceMonitor(stream, {
-        onSilence: () => stopPttRecording(),
+      sessionMonitorStop = createSilenceMonitor(sessionStream, {
+        onSilence: () => {
+          if (sessionId === pttSessionRef.current) {
+            stopPttRecording();
+          }
+        },
         onNoSpeech: () => {
+          if (sessionId !== pttSessionRef.current) return;
           toast.info("Didn't hear anything — try again.");
           VoiceConversation.stop();
           stopPttRecording();
         },
       });
+      monitorStopRef.current = sessionMonitorStop;
     } catch (err) {
-      if (err instanceof DOMException && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
-        toast.error("Microphone access denied");
-      } else {
-        toast.error("Voice recording isn't supported in this browser");
+      teardownRecorder(mr);
+      stream?.getTracks().forEach((t) => t.stop());
+      if (sessionId !== pttSessionRef.current) {
+        return;
       }
-      setPttActive(false);
-      pttActiveRef.current = false;
+      monitorStopRef.current?.();
+      monitorStopRef.current = null;
+      if (mediaRecorderRef.current === mr) {
+        mediaRecorderRef.current = null;
+      }
+      if (streamRef.current === stream) {
+        streamRef.current = null;
+      }
+      voiceConvSessionRef.current = false;
+      if (!unmountedRef.current) {
+        setPttRecording(false);
+        if (err instanceof DOMException && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+          toast.error("Microphone access denied");
+        } else {
+          toast.error("Voice recording isn't supported in this browser");
+        }
+        setPttActive(false);
+        pttActiveRef.current = false;
+      }
     }
-  }, [businessId, sendMessage, setOpen, stopPttRecording]);
+  }, [businessId, clearActiveMediaRefs, sendMessage, setOpen, stopPttRecording]);
 
   // Hands-free conversation loop: when KEY finishes speaking (or the turn
   // ends, if auto-speak is off), re-open the mic while voice mode is active.
@@ -225,9 +324,16 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
   const prevChatStatusRef = useRef(status);
 
   useEffect(() => {
-    if (ttsState.muted) VoiceConversation.stop();
-    if (!open) VoiceConversation.stop();
-  }, [ttsState.muted, open]);
+    if (ttsState.muted || !open) {
+      VoiceConversation.stop();
+      if (!pttActiveRef.current && (mediaRecorderRef.current || streamRef.current || voiceConvSessionRef.current)) {
+        abortRecordingMedia();
+        queueMicrotask(() => {
+          if (!unmountedRef.current) setPttRecording(false);
+        });
+      }
+    }
+  }, [abortRecordingMedia, ttsState.muted, open]);
 
   useEffect(() => {
     const wasPlaying = prevTtsPlayingRef.current;
@@ -245,7 +351,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
     }
     const timer = setTimeout(() => {
       if (VoiceConversation.isActive() && !mediaRecorderRef.current) {
-        void startPttRecording();
+        void startPttRecording(false);
       }
     }, 450);
     return () => clearTimeout(timer);
@@ -253,22 +359,29 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat) return;
       if (e.key !== " ") return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (!keyEnabledRef.current) return;
-      if (isInputElement(e.target)) return;
+      // While push-to-talk is on, Space is its key: its repeats do not scroll the page under the overlay.
       if (pttActiveRef.current) {
         e.preventDefault();
         return;
       }
+      if (e.repeat) return;
+      // FU-KEY-PTT-SPACE-SWALLOWED (P398, WCAG 2.1.1): a Space on a control (a button, a link, a tab, a switch, a
+      // field, anything inside one) is the control's, and so is one a handler has already taken (a table row that
+      // opens on Space). Push-to-talk starts only from somewhere that does nothing with Space; it never cancels a
+      // key that is somebody else's.
+      if (e.defaultPrevented || spaceBelongsToControl(e.target)) return;
+      // R1/R2: nor while a modal dialog ([aria-modal="true"] or native <dialog open>) is open: the page behind it is inert.
+      if (modalDialogOpen()) return;
       e.preventDefault();
       pttActiveRef.current = true;
       holdStartRef.current = Date.now();
       setPttActive(true);
       pttTimerRef.current = setTimeout(() => {
         if (pttActiveRef.current) {
-          setPttRecording(true);
-          void startPttRecording();
+          void startPttRecording(true);
         }
       }, 300);
     };
@@ -284,28 +397,56 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       }
       const heldFor = Date.now() - holdStartRef.current;
       setPttActive(false);
-      if (pttRecording) {
-        setPttRecording(false);
+      if (heldFor >= 300 || mediaRecorderRef.current) {
         stopPttRecording();
-      } else if (heldFor < 300) {
-        setPttActive(false);
+      } else {
+        abortPttRecording();
+      }
+    };
+
+    // R1/R2/R3: the key's release is never seen when the window loses focus or the tab is hidden while Space is held:
+    // abort any active or pending getUserMedia session and clear the overlay.
+    const endPushToTalk = () => {
+      if (!pttActiveRef.current) return;
+      pttActiveRef.current = false;
+      if (pttTimerRef.current) {
+        clearTimeout(pttTimerRef.current);
+        pttTimerRef.current = null;
+      }
+      setPttActive(false);
+      abortPttRecording();
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        VoiceConversation.stop();
+        if (pttActiveRef.current) {
+          endPushToTalk();
+        } else {
+          abortPttRecording();
+        }
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("keyup", handleKeyUp);
+    window.addEventListener("blur", endPushToTalk);
+    document.addEventListener("visibilitychange", handleVisibility);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("keyup", handleKeyUp);
+      window.removeEventListener("blur", endPushToTalk);
+      document.removeEventListener("visibilitychange", handleVisibility);
       if (pttTimerRef.current) clearTimeout(pttTimerRef.current);
     };
-  }, [keyEnabledRef, pttRecording, startPttRecording, stopPttRecording]);
+  }, [abortPttRecording, keyEnabledRef, startPttRecording, stopPttRecording]);
 
   useEffect(() => {
+    unmountedRef.current = false;
     return () => {
-      streamRef.current?.getTracks().forEach((t) => t.stop());
+      unmountedRef.current = true;
+      abortPttRecording();
     };
-  }, []);
+  }, [abortPttRecording]);
 
   return (
     <>
@@ -316,6 +457,7 @@ export function KeyAgent({ currentModule }: KeyAgentProps) {
       <AnimatePresence>
         {pttActive && (
           <motion.div
+            ref={pttOverlayRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

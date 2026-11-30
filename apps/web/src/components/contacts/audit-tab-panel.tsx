@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Filter, RefreshCw, History, AlertCircle } from "lucide-react";
 import { apiGet } from "@/lib/api";
 
@@ -89,13 +89,15 @@ export function AuditTabPanel({ businessId, contactId }: AuditTabPanelProps) {
   const [entries, setEntries] = useState<ContactAuditEntry[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedPath, setLoadedPath] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [actionFilter, setActionFilter] = useState("");
   const [actorFilter, setActorFilter] = useState("");
   const [sinceFilter, setSinceFilter] = useState("");
   const [untilFilter, setUntilFilter] = useState("");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const reqSeqRef = useRef(0);
 
   const buildPath = useCallback(
     (cursorVal?: string | null) => {
@@ -111,31 +113,67 @@ export function AuditTabPanel({ businessId, contactId }: AuditTabPanelProps) {
     [businessId, contactId, actionFilter, actorFilter, sinceFilter, untilFilter],
   );
 
+  const resetPath = buildPath(null);
+
   const load = useCallback(
     async (mode: "reset" | "more") => {
       if (!businessId) return;
-      setLoading(true);
+      const seq = ++reqSeqRef.current;
+      const targetPath = buildPath(mode === "more" ? cursor : null);
+      setManualLoading(true);
       setError(null);
       try {
-        const res = await apiGet<ListResponse>(buildPath(mode === "more" ? cursor : null));
+        const res = await apiGet<ListResponse>(targetPath);
+        if (reqSeqRef.current !== seq) return;
         if (res.error || !res.data) throw new Error(res.error || "Failed to load audit log");
-        const data = res.data!;
+        const data = res.data;
         setEntries((prev) => (mode === "more" ? [...prev, ...data.entries] : data.entries));
         setCursor(data.nextCursor);
         setHasMore(data.hasMore);
       } catch (err) {
-        setError(err instanceof Error ? err.message : String(err));
+        if (reqSeqRef.current === seq) {
+          setError(err instanceof Error ? err.message : String(err));
+        }
       } finally {
-        setLoading(false);
+        if (reqSeqRef.current === seq) {
+          setLoadedPath(resetPath);
+          setManualLoading(false);
+        }
       }
     },
-    [businessId, buildPath, cursor],
+    [businessId, buildPath, cursor, resetPath],
   );
 
   useEffect(() => {
-    void load("reset");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [businessId, contactId, actionFilter, actorFilter, sinceFilter, untilFilter]);
+    if (!businessId) return;
+    const seq = ++reqSeqRef.current;
+    void (async () => {
+      try {
+        const res = await apiGet<ListResponse>(resetPath);
+        if (reqSeqRef.current !== seq) return;
+        if (res.error || !res.data) throw new Error(res.error || "Failed to load audit log");
+        const data = res.data;
+        setError(null);
+        setEntries(data.entries);
+        setCursor(data.nextCursor);
+        setHasMore(data.hasMore);
+      } catch (err) {
+        if (reqSeqRef.current === seq) {
+          setError(err instanceof Error ? err.message : String(err));
+        }
+      } finally {
+        if (reqSeqRef.current === seq) {
+          setLoadedPath(resetPath);
+          setManualLoading(false);
+        }
+      }
+    })();
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, resetPath]);
+
+  const loading = Boolean(businessId) && (manualLoading || loadedPath !== resetPath);
 
   const grouped = useMemo(() => {
     const out: Array<{ day: string; items: ContactAuditEntry[] }> = [];

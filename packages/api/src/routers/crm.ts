@@ -198,7 +198,7 @@ export const crmRouter: AnyRouter = router({
         status: z.string().optional(),
         source: z.string().optional(),
         tags: z.array(z.string()).optional(),
-        custom: z.record(z.any()).optional(),
+        custom: z.record(z.string(), z.any()).optional(),
       }),
     )
     .mutation(async ({ input, ctx }) => {

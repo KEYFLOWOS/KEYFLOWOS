@@ -119,9 +119,9 @@ export default function ProfileSettingsPage() {
   const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [savedForm, setSavedForm] = useState({ email: "", name: "", firstName: "", lastName: "", phone: "" });
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-  const [businessId, setBusinessId] = useState<string | null>(null);
+  const [businessId] = useState<string | null>(() => getStoredBusinessId());
   const [businessData, setBusinessData] = useState<ProfileBusinessData | null>(null);
-  const [businessLoading, setBusinessLoading] = useState(false);
+  const [businessLoading, setBusinessLoading] = useState(() => Boolean(getStoredBusinessId()));
   const [profileCompleteness, setProfileCompleteness] = useState(0);
   const [docCount, setDocCount] = useState(0);
   const [bizBrandData, setBizBrandData] = useState<{
@@ -137,12 +137,11 @@ export default function ProfileSettingsPage() {
   const [blueprintCompleteness, setBlueprintCompleteness] = useState(0);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>(initialTab);
-
-  useEffect(() => {
-    const current = searchParams.get("tab") || "overview";
-    const mapped = mapLegacyTab(current);
-    setActiveTab(prev => (mapped !== prev ? mapped : prev));
-  }, [searchParams]);
+  const [prevUrlTab, setPrevUrlTab] = useState<ActiveTab>(initialTab);
+  if (initialTab !== prevUrlTab) {
+    setPrevUrlTab(initialTab);
+    setActiveTab(initialTab);
+  }
 
   const setStatus = useCallback((s: StatusMessage | null) => {
     setStatusRaw(s);
@@ -217,64 +216,66 @@ export default function ProfileSettingsPage() {
   }, []);
 
   useEffect(() => {
-    const bid = getStoredBusinessId();
-    if (bid) {
-       
-      setBusinessId(bid);
-      setBusinessLoading(true);
-      apiGet<unknown[]>(`/documents/businesses/${bid}/instances`)
-        .then(({ data }) => {
-          if (data) setDocCount(data.length);
-        })
-        .catch((err) => {
-          console.error("Failed to load document count:", err);
-        });
-      apiGet<ProfileBusinessData>(`/identity/businesses/${bid}`)
-        .then(({ data, error }) => {
-          if (error) {
-            setStatus({ type: "error", message: `Failed to load business data: ${error}` });
-            return;
-          }
-          if (data) {
-            setBusinessData(data);
-            setProfileCompleteness(data.profileCompleteness || 0);
-            setBizBrandData({
-              primaryColor: data.primaryColor ?? null,
-              facebook: data.facebook ?? null,
-              instagram: data.instagram ?? null,
-              twitter: data.twitter ?? null,
-              linkedin: data.linkedin ?? null,
-            });
-          }
-        })
-        .catch(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    apiGet<unknown[]>(`/documents/businesses/${businessId}/instances`)
+      .then(({ data }) => {
+        if (!cancelled && data) setDocCount(data.length);
+      })
+      .catch((err) => {
+        console.error("Failed to load document count:", err);
+      });
+    apiGet<ProfileBusinessData>(`/identity/businesses/${businessId}`)
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (error) {
+          setStatus({ type: "error", message: `Failed to load business data: ${error}` });
+          return;
+        }
+        if (data) {
+          setBusinessData(data);
+          setProfileCompleteness(data.profileCompleteness || 0);
+          setBizBrandData({
+            primaryColor: data.primaryColor ?? null,
+            facebook: data.facebook ?? null,
+            instagram: data.instagram ?? null,
+            twitter: data.twitter ?? null,
+            linkedin: data.linkedin ?? null,
+          });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
           setStatus({ type: "error", message: "Failed to load business data. Please refresh." });
-        })
-        .finally(() => {
-          setBusinessLoading(false);
-        });
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setBusinessLoading(false);
+      });
 
-      apiGet<{ overallScore: number; tiers: IntelligenceTier[] }>(`/identity/businesses/${bid}/tiered-completeness`)
-        .then(({ data }) => {
-          if (data) {
-            setIntelligenceTiers(data.tiers || []);
-            setOverallIntelligenceScore(data.overallScore || 0);
-          }
-        })
-        .catch((err) => {
-          console.error("Failed to load intelligence tiers:", err);
-        });
+    apiGet<{ overallScore: number; tiers: IntelligenceTier[] }>(`/identity/businesses/${businessId}/tiered-completeness`)
+      .then(({ data }) => {
+        if (!cancelled && data) {
+          setIntelligenceTiers(data.tiers || []);
+          setOverallIntelligenceScore(data.overallScore || 0);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to load intelligence tiers:", err);
+      });
 
-      apiGet<{ completeness: number }>(`/blueprint/businesses/${bid}`)
-        .then(({ data }) => {
-          if (data) setBlueprintCompleteness(data.completeness || 0);
-        })
-        .catch((err) => {
-          console.error("Failed to load blueprint completeness:", err);
-        });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot mount-time bootstrap: business id is read from storage and used to fetch initial profile data. `setStatus` is a stable useCallback wrapper but excluded to keep this from re-firing on status changes.
-  }, []);
+    apiGet<{ completeness: number }>(`/blueprint/businesses/${businessId}`)
+      .then(({ data }) => {
+        if (!cancelled && data) setBlueprintCompleteness(data.completeness || 0);
+      })
+      .catch((err) => {
+        console.error("Failed to load blueprint completeness:", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, setStatus]);
 
   useEffect(() => {
     const load = async () => {

@@ -380,7 +380,7 @@ describe('FU-PROPOSAL-REVENUE-SIGHT review repairs (security MAJOR-1, MAJOR-2; D
       { id: 'kap_task', title: 'Call the supplier', summary: 'About the delivery slot.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'CREATE_TASK', module: 'crm', toolName: null },
     ]);
     const blind = await service.summary('biz_1', { readsRevenue: false });
-    expect(blind.autonomyBlocks.map((b) => b.sourceId)).toEqual(['kap_task']);
+    expect(blind.autonomyBlocks.map((b: { sourceId: string }) => b.sourceId)).toEqual(['kap_task']);
     expect(blind.counts.autonomyBlockedActions).toBe(1);
   });
 

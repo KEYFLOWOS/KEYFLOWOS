@@ -67,7 +67,7 @@ const RISC_PROVIDER_BAN_SECONDS = 60 * 60 + 5 * 60;
  * A revocation leg of a session-ending event that can fail, named as
  * POST /identity/logout names its legs in the audit reason.
  */
-type RevocationLeg = 'revocation_marker' | 'admin_cutoff' | 'signin_cutoff' | 'local_sessions' | 'provider_ban';
+type RevocationLeg = 'revocation_marker' | 'admin_cutoff' | 'signin_cutoff' | 'local_sessions' | 'push_subscriptions' | 'provider_ban';
 
 /**
  * Whether handleEvent ends the user's sessions (terminateUserSessions) for this
@@ -541,6 +541,13 @@ export class RiscService {
     } catch (err: unknown) {
       this.logger.warn(`Failed to delete local sessions for ${userId}: ${reason(err)}`);
       failed.push('local_sessions');
+    }
+
+    try {
+      await this.prisma.client.pushSubscription.deleteMany({ where: { userId } });
+    } catch (err: unknown) {
+      this.logger.warn(`Failed to delete push subscriptions for ${userId}: ${reason(err)}`);
+      failed.push('push_subscriptions');
     }
 
     if (opts.providerBan) {

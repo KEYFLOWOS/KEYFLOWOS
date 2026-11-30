@@ -32,16 +32,20 @@ export default function GeneralLedgerPage() {
   const [rows, setRows] = useState<GeneralLedgerRow[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [accountId, setAccountId] = useState("");
   const [accounts, setAccounts] = useState<ChartOfAccount[]>([]);
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
 
+  const queryKey = `${businessId}:${accountId}:${dateFrom}:${dateTo}:${page}`;
+  const loading = manualLoading || (Boolean(businessId) && loadedKey !== queryKey);
+
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setManualLoading(true);
     setError(null);
     try {
       // The dates go as picked (YYYY-MM-DD): the server reads a date-only end date as that whole day.
@@ -66,13 +70,49 @@ export default function GeneralLedgerPage() {
       setTotal(0);
       setError(e instanceof Error ? e.message : "Failed to load ledger");
     } finally {
-      setLoading(false);
+      setLoadedKey(queryKey);
+      setManualLoading(false);
     }
-  }, [businessId, accountId, dateFrom, dateTo, page]);
+  }, [businessId, accountId, dateFrom, dateTo, page, queryKey]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        // The dates go as picked (YYYY-MM-DD): the server reads a date-only end date as that whole day.
+        const res = await fetchGeneralLedger(businessId, {
+          accountId: accountId || undefined,
+          from: dateFrom || undefined,
+          to: dateTo || undefined,
+          page,
+          pageSize: PAGE_SIZE,
+        });
+        if (cancelled) return;
+        if (res.error) {
+          // A refused or failed read says so; it is not an empty ledger.
+          setRows([]);
+          setTotal(0);
+          setError(res.error);
+        } else {
+          setRows(res.data?.rows ?? []);
+          setTotal(res.data?.total ?? 0);
+          setError(null);
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setRows([]);
+          setTotal(0);
+          setError(e instanceof Error ? e.message : "Failed to load ledger");
+        }
+      } finally {
+        if (!cancelled) setLoadedKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, accountId, dateFrom, dateTo, page, queryKey]);
 
   // The accounts to pick from, by name. A list that cannot be read leaves "All accounts" only.
   useEffect(() => {

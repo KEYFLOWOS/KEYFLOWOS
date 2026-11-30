@@ -63,13 +63,22 @@ const CATEGORY_LABEL: Record<string, string> = {
 export default function SecurityAuditPage() {
   const businessId = getStoredBusinessId();
   const [result, setResult] = useState<AuditResult | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (Boolean(businessId) && loadedBusinessId !== businessId);
   // The server refused this member (GET .../audit needs settings read): say so, never an empty audit.
   const [refused, setRefused] = useState(false);
 
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setResult(null);
+    setRefused(false);
+  }
+
   const runAudit = async () => {
     if (!businessId) return;
-    setLoading(true);
+    setManualLoading(true);
     try {
       const res = await apiGet<AuditResult>(`/security/businesses/${businessId}/audit`);
       // Only ModuleScopeGuard's refusal of settings says this member lacks the audit's access. Any
@@ -87,12 +96,37 @@ export default function SecurityAuditPage() {
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Audit failed");
     } finally {
-      setLoading(false);
+      setLoadedBusinessId(businessId);
+      setManualLoading(false);
     }
   };
 
   useEffect(() => {
-    void runAudit();
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await apiGet<AuditResult>(`/security/businesses/${businessId}/audit`);
+        if (cancelled) return;
+        if (isModuleScopeRefusal(res, "settings")) {
+          setResult(null);
+          setRefused(true);
+          return;
+        }
+        if (res.error) throw new Error(res.error);
+        setRefused(false);
+        setResult(res.data ?? null);
+      } catch (err) {
+        if (!cancelled) {
+          toast.error(err instanceof Error ? err.message : "Audit failed");
+        }
+      } finally {
+        if (!cancelled) setLoadedBusinessId(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
 
   const score = result?.score ?? null;

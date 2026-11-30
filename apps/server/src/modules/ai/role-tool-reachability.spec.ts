@@ -26,7 +26,7 @@ import { RoleEngineService } from './role-engine.service';
 import type { BusinessRole } from './role-engine.service';
 import { getOpenAiToolDefinitions } from './flow-tool-registry';
 
-const engine = new RoleEngineService(...([] as never[]));
+const engine = new RoleEngineService(undefined as never, undefined as never, undefined as never);
 const TOOLS = getOpenAiToolDefinitions().map((t) => t.function.name);
 const ROLES: BusinessRole[] = [
   'sales',

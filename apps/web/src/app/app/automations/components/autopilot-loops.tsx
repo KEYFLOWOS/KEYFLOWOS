@@ -88,6 +88,16 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
   const [runningLoops, setRunningLoops] = useState<Set<string>>(new Set());
   const [togglingLoops, setTogglingLoops] = useState<Set<string>>(new Set());
 
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setError(null);
+    setLoops([]);
+    setExpandedLoop(null);
+    setRunHistory({});
+    setLoading(true);
+  }
+
   const fetchLoops = useCallback(async () => {
     if (!businessId) return;
     try {
@@ -103,8 +113,25 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
   }, [businessId]);
 
   useEffect(() => {
-    fetchLoops();
-  }, [fetchLoops]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await apiGet<DelegationLoop[]>(`/autopilot/businesses/${businessId}/loops`);
+        if (!cancelled) {
+          if (res.data) setLoops(res.data);
+          setError(res.error ?? null);
+        }
+      } catch {
+        if (!cancelled) setError("Failed to load delegation loops");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const toggleLoop = async (loopId: string, enabled: boolean) => {
     if (!businessId) return;

@@ -393,7 +393,7 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
 
     function stubOpenAiCompatCompletions(captured: Array<Record<string, any>>) {
       const completionsProto = Object.getPrototypeOf(new OpenAI({ apiKey: 'stub' }).chat.completions);
-      return vi.spyOn(completionsProto, 'create').mockImplementation(async (params: Record<string, any>) => {
+      return vi.spyOn(completionsProto, 'create').mockImplementation((async (params: Record<string, any>) => {
         captured.push(params);
         if (params.stream) {
           return (async function* () {
@@ -413,7 +413,7 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
           choices: [{ index: 0, message: { role: 'assistant', content: 'ok' }, finish_reason: 'stop' }],
           usage: { prompt_tokens: 5, completion_tokens: 2, total_tokens: 7 },
         };
-      });
+      }) as never);
     }
 
     it('preserves strict:true for OpenAI-strict tools and closed non-strict for NON_STRICT_OPENAI_TOOLS on both complete and streamComplete', async () => {

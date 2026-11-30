@@ -18,38 +18,40 @@ export default function InvitePage() {
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  const fetchReferral = useCallback(async () => {
-    try {
-      const res = await fetch(`${API_BASE}/identity/referral`, {
-        headers: getAuthHeaders(),
-        cache: "no-store",
-      });
-      if (!res.ok) throw new Error("Failed to load referral data");
-      const json: ReferralData = await res.json();
-      setData(json);
-    } catch {
-      setData(null);
-    } finally {
-      setLoading(false);
-    }
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      try {
+        const res = await fetch(`${API_BASE}/identity/referral`, {
+          headers: getAuthHeaders(),
+          cache: "no-store",
+        });
+        if (!res.ok) throw new Error("Failed to load referral data");
+        const json: ReferralData = await res.json();
+        if (active) setData(json);
+      } catch {
+        if (active) setData(null);
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
   }, []);
 
-  useEffect(() => {
-    fetchReferral();
-  }, [fetchReferral]);
+  const referralLink = data?.link;
 
   const handleCopy = useCallback(() => {
-    if (!data?.link) return;
-    navigator.clipboard.writeText(data.link);
+    if (!referralLink) return;
+    navigator.clipboard.writeText(referralLink);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  }, [data?.link]);
+  }, [referralLink]);
 
   const handleShare = useCallback(() => {
-    if (!data?.link) return;
-    const waUrl = buildWhatsAppLink({ text: "I'm using KeyFlowOS to run my business on autopilot. Join me!", link: data.link });
+    if (!referralLink) return;
+    const waUrl = buildWhatsAppLink({ text: "I'm using KeyFlowOS to run my business on autopilot. Join me!", link: referralLink });
     window.open(waUrl, "_blank");
-  }, [data?.link]);
+  }, [referralLink]);
 
   if (loading) {
     return (

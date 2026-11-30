@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -35,13 +35,8 @@ export default function PlanDetailPage() {
   const params = useParams();
   const router = useRouter();
   const planId = params.planId as string;
-  const [businessId, setBusinessId] = useState<string | null>(null);
+  const [businessId] = useState<string | null>(() => getStoredBusinessId());
   const [activeTab, setActiveTab] = useState("timeline");
-
-  useEffect(() => {
-    const bid = getStoredBusinessId();
-    if (bid) setBusinessId(bid);
-  }, []);
 
   const {
     plan,

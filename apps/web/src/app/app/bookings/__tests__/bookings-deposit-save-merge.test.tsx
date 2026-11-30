@@ -111,7 +111,6 @@ describe("a saved deposit reaches the Bookings page's list (SWP-SERVICE-DEPOSIT 
       return jsonResponse(404, { message: "Not stubbed" }, "Not Found");
     }));
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

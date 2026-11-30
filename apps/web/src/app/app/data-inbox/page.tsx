@@ -153,14 +153,36 @@ export default function DataInboxPage() {
   );
 
   useEffect(() => {
-    loadItems();
-  }, [loadItems]);
+    if (!businessId) return;
+    let cancelled = false;
+    const runFetch = async () => {
+      const { data, error } = await fetchIngestionItems(businessId, filters);
+      if (cancelled) return;
+      if (error) {
+        toast.error(error);
+      } else if (data) {
+        setItems(data.items);
+        setHasMore(data.hasMore);
+        setNextCursor(data.nextCursor);
+      }
+      setLoading(false);
+    };
 
-  useEffect(() => {
-    const timer = setTimeout(() => loadItems(), 300);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters.search]);
+    if (filters.search) {
+      const timer = setTimeout(() => {
+        void runFetch();
+      }, 300);
+      return () => {
+        cancelled = true;
+        clearTimeout(timer);
+      };
+    }
+
+    void runFetch();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, filters]);
 
   const selectItem = async (item: IngestionItem) => {
     if (!businessId) return;

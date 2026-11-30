@@ -25,7 +25,7 @@
  * The page renders for real on the real client; only fetch and the Next router hooks are stubbed.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { act, render, screen, cleanup, fireEvent, within } from "@testing-library/react";
+import { act, render, screen, cleanup, fireEvent, within, waitFor } from "@testing-library/react";
 
 const params = vi.hoisted(() => ({ contactId: "c_tlr" }));
 vi.mock("next/navigation", () => ({
@@ -89,7 +89,6 @@ beforeEach(() => {
   fetchMock = vi.fn(async (input: RequestInfo | URL) => handler(new URL(urlOf(input), "http://localhost")));
   vi.stubGlobal("fetch", fetchMock);
   vi.spyOn(console, "warn").mockImplementation(() => {});
-  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 afterEach(() => {
@@ -116,7 +115,7 @@ function countOfAll(): string | undefined {
 async function renderTimeline() {
   const view = render(<ContactTimelinePage />);
   await screen.findByRole("heading", { name: "Timeline" });
-  await vi.waitFor(() => expect(screen.queryByText(/loading timeline/i)).not.toBeInTheDocument());
+  await waitFor(() => expect(screen.queryByText(/loading timeline/i)).not.toBeInTheDocument());
   return view;
 }
 /** The "<label> n" words listed, as numbers, newest first. */
@@ -187,7 +186,7 @@ describe("COR-TLO-1 / COR-TLO-2: stale and doubled reads", () => {
       return serveHistory(url);
     };
     const view = render(<ContactTimelinePage />);
-    await vi.waitFor(() => expect(releaseA).not.toBeNull());
+    await waitFor(() => expect(releaseA).not.toBeNull());
     params.contactId = OTHER;
     view.rerender(<ContactTimelinePage />);
     await screen.findByText("Bravo 1");
@@ -209,7 +208,7 @@ describe("COR-TLO-1 / COR-TLO-2: stale and doubled reads", () => {
       button.click();
       button.click();
     });
-    await vi.waitFor(() => expect(screen.getByText(/^40 items from the latest 40 records$/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^40 items from the latest 40 records$/)).toBeInTheDocument());
     const cursors = eventsReads().map((u) => u.searchParams.get("cursor"));
     expect(cursors).toEqual([null, cursorFor(newestFirst(histories[`${BIZ}/${C}`])[19].id)]);
     expect(listed()).toEqual(range(5, 44));
@@ -236,12 +235,12 @@ describe("COR-TLO-3: a refused older read is not retried with the same cursor", 
 
     refuse = false;
     fireEvent.click(reloadButton()!);
-    await vi.waitFor(() => expect(loadOlder()).not.toBeNull());
+    await waitFor(() => expect(loadOlder()).not.toBeNull());
     const reads = eventsReads();
     expect(reads[reads.length - 1].searchParams.has("cursor")).toBe(false);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     fireEvent.click(loadOlder()!);
-    await vi.waitFor(() => expect(screen.getByText(/^40 items from the latest 40 records$/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^40 items from the latest 40 records$/)).toBeInTheDocument());
     expect(listed()).toEqual(range(5, 44));
   });
 
@@ -255,10 +254,10 @@ describe("COR-TLO-3: a refused older read is not retried with the same cursor", 
     expect(loadOlder()).not.toBeNull();
     expect(reloadButton()).toBeNull();
     fireEvent.click(loadOlder()!);
-    await vi.waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/service unavailable/i));
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/service unavailable/i));
     expect(loadOlder()).not.toBeNull();
     fireEvent.click(loadOlder()!);
-    await vi.waitFor(() => expect(screen.getByText(/^30 events$/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^30 events$/)).toBeInTheDocument());
     const cursors = eventsReads().map((u) => u.searchParams.get("cursor")).filter(Boolean);
     expect(new Set(cursors).size).toBe(1);
     expect(cursors).toHaveLength(3);
@@ -271,21 +270,21 @@ describe("SEC-TLO-2 / SEC-TLO-3: a switch of business or customer starts over", 
     histories[`${BIZ2}/${C}`] = Array.from({ length: 25 }, (_, i) => sms(i, "Bravo"));
     await renderTimeline();
     fireEvent.click(loadOlder()!);
-    await vi.waitFor(() => expect(screen.getByText(/^40 items from the latest 40 records$/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^40 items from the latest 40 records$/)).toBeInTheDocument());
     const before = eventsReads().length;
     await act(async () => {
       window.localStorage.setItem("kf_business_id", BIZ2);
       doSwitch();
       await tick();
     });
-    await vi.waitFor(() => expect(screen.getByText(/^20 items from the latest 20 records$/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^20 items from the latest 20 records$/)).toBeInTheDocument());
     const after = eventsReads().slice(before);
     // One fresh read of the newest page, for the new business; no cursor of the old one.
     expect(after.map((u) => `${eventsReadOf(u)} ${u.searchParams.get("cursor")}`)).toEqual([`${BIZ2}/${C} null`]);
     expect(listed("Alpha")).toEqual([]);
     expect(listed("Bravo")).toEqual(range(5, 24));
     fireEvent.click(loadOlder()!);
-    await vi.waitFor(() => expect(screen.getByText(/^25 events$/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^25 events$/)).toBeInTheDocument());
     const last = eventsReads()[eventsReads().length - 1];
     expect(eventsReadOf(last)).toBe(`${BIZ2}/${C}`);
     expect(last.searchParams.get("cursor")).toBe(cursorFor(newestFirst(histories[`${BIZ2}/${C}`])[19].id));
@@ -312,7 +311,7 @@ describe("SEC-TLO-2 / SEC-TLO-3: a switch of business or customer starts over", 
     expect(loadOlder()).not.toBeNull();
     params.contactId = OTHER;
     view.rerender(<ContactTimelinePage />);
-    await vi.waitFor(() => expect(releaseB).not.toBeNull());
+    await waitFor(() => expect(releaseB).not.toBeNull());
     expect(listed("Alpha")).toEqual([]);
     expect(loadOlder()).toBeNull();
     await act(async () => {

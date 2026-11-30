@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertTriangle, Beaker, Check, FileText, FlaskConical, Gavel, Loader2, Shield, Target, X } from "lucide-react";
 import { Button } from "@keyflow/ui";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   bridgeRecommendationAction,
   previewRecommendationAction,
@@ -68,6 +69,11 @@ export function RecommendationBridgeModal({
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{ status: string; message: string; entityId?: string; entityType?: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useOverlayLayer(open, dialogRef, () => {
+    if (!submitting) onClose();
+  });
 
   useEffect(() => {
     if (!open || !recommendation) return;
@@ -113,13 +119,13 @@ export function RecommendationBridgeModal({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div ref={dialogRef} className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={onClose}
+            onClick={() => { if (!submitting) onClose(); }}
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 8 }}

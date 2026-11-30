@@ -29,7 +29,7 @@ const mockModelGateway = {
 function createService(mockPrisma: any, withGateway = true) {
   return new KeyCortexLearningService(
     mockPrisma,
-    withGateway ? mockModelGateway : undefined,
+    withGateway ? (mockModelGateway as never) : undefined,
   );
 }
 

@@ -130,7 +130,6 @@ beforeEach(() => {
     if (biz) return { data: deliveryOf[biz] };
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 

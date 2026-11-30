@@ -21,6 +21,7 @@ import {
 import type { LocalContact } from "@/lib/contacts-db";
 import type { ExportFormat } from "@/lib/contacts-export";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { isTopmostModalLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 import { useDatabaseState, ALL_COLUMNS } from "./hooks/use-database-state";
 import type { ColumnKey } from "./hooks/use-database-state";
 import { DatabaseTable } from "./database-table";
@@ -112,15 +113,16 @@ export function ContactsDatabase({
   const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>({});
   const [hasUnreadFilter, setHasUnreadFilter] = useState(false);
 
-  const refreshUnread = useCallback(async () => {
-    if (!businessId) return;
-    const res = await fetchUnreadCounts(businessId);
-    if (res.data) setUnreadCounts(res.data.counts ?? {});
-  }, [businessId]);
-
   useEffect(() => {
-    void refreshUnread();
-    const interval = setInterval(() => { void refreshUnread(); }, 30_000);
+    if (!businessId) return;
+    let live = true;
+    const loadUnread = () => {
+      void fetchUnreadCounts(businessId).then((res) => {
+        if (live && res.data) setUnreadCounts(res.data.counts ?? {});
+      });
+    };
+    loadUnread();
+    const interval = setInterval(loadUnread, 30_000);
     const onRead = (e: Event) => {
       const detail = (e as CustomEvent<{ contactId: string }>).detail;
       if (!detail?.contactId) return;
@@ -133,22 +135,29 @@ export function ContactsDatabase({
     };
     window.addEventListener("kf:contact-read", onRead);
     return () => {
+      live = false;
       clearInterval(interval);
       window.removeEventListener("kf:contact-read", onRead);
     };
-  }, [refreshUnread]);
+  }, [businessId]);
 
   const unreadTotal = Object.values(unreadCounts).reduce((a, b) => a + b, 0);
+
+  useOverlayLayer(db.showExport, exportDialogRef, () => {
+    db.closeExport();
+    exportTriggerRef.current?.focus();
+  });
+  useOverlayLayer(db.showColumnPicker, columnPickerRef, () => db.closeColumnPicker());
+  useOverlayLayer(db.showViewsPicker, viewsPickerRef, () => {
+    db.closeViewsPicker();
+    setShowSaveInput(false);
+    setSavingViewName("");
+  });
 
   useEffect(() => {
     if (!db.showExport) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        db.closeExport();
-        exportTriggerRef.current?.focus();
-        return;
-      }
-      if (e.key === "Tab" && exportDialogRef.current) {
+      if (e.key === "Tab" && exportDialogRef.current && isTopmostModalLayer(exportDialogRef.current)) {
         const focusable = exportDialogRef.current.querySelectorAll<HTMLElement>(
           'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
         );
@@ -170,8 +179,7 @@ export function ContactsDatabase({
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally narrowed deps: only the export-related fields drive this focus-trap effect. The full `db` object identity changes on every parent state update and would re-bind the listener uselessly.
-  }, [db.showExport, db.closeExport]);
+  }, [db.showExport]);
 
   useEffect(() => {
     if (db.showExport && exportDialogRef.current) {
@@ -179,30 +187,6 @@ export function ContactsDatabase({
       firstBtn?.focus();
     }
   }, [db.showExport]);
-
-  useEffect(() => {
-    if (!db.showColumnPicker) return;
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") db.closeColumnPicker();
-    };
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally narrowed deps to picker-specific fields. Including `db` would re-bind the keydown listener on unrelated state changes.
-  }, [db.showColumnPicker, db.closeColumnPicker]);
-
-  useEffect(() => {
-    if (!db.showViewsPicker) return;
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        db.closeViewsPicker();
-        setShowSaveInput(false);
-        setSavingViewName("");
-      }
-    };
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally narrowed deps to picker-specific fields. Including `db` would re-bind the keydown listener on unrelated state changes.
-  }, [db.showViewsPicker, db.closeViewsPicker]);
 
   return (
     <div className="space-y-3">
