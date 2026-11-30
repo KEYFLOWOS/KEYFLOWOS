@@ -115,21 +115,28 @@ const EXPENSE_PAYMENTS: ReadonlyArray<readonly [string, string]> = [
  * the reserves, the bank connections and the exchange rates are listed as owner questions.
  */
 const REVIEWED_UNSCOPED: Readonly<Record<string, string>> = {
-  'POST tax-rates': 'tax rates: invoice settings; the default rate is the owner-only profile (D-11)',
-  'PATCH tax-rates/:id': 'tax rates: invoice settings; the default rate is the owner-only profile (D-11)',
-  'DELETE tax-rates/:id': 'tax rates: invoice settings; the default rate is the owner-only profile (D-11)',
   'POST accounts/:accountId/statement-sources': "the business owner's (D-132): assertGoogleConnectOwner",
   'POST accounts/:accountId/statement-sources/:source/sweep': "the business owner's (D-132): assertGoogleConnectOwner",
-  'POST reserves': 'cash reserve buckets: a safe-to-spend figure, not the ledger (owner question)',
-  'PATCH reserves/:id': 'cash reserve buckets: a safe-to-spend figure, not the ledger (owner question)',
-  'DELETE reserves/:id': 'cash reserve buckets: a safe-to-spend figure, not the ledger (owner question)',
-  // SWEEP-P0-FOLLOWUP (REST scope census owner question 12): POST, PATCH and DELETE bank-connections write the
-  // provider credential (BankConnection.accessToken), so they carry settings admin now and are no longer exempt.
-  'POST bank-connections/:id/sync': 'records the provider sync cursor only (BankConnectionService.recordSync)',
-  'POST exchange-rates': 'exchange rates: no posting reads them (D-13: one currency per business)',
-  'POST exchange-rates/bulk': 'exchange rates: no posting reads them (D-13: one currency per business)',
-  'DELETE exchange-rates/:id': 'exchange rates: no posting reads them (D-13: one currency per business)',
 };
+
+/**
+ * V1-AR-ACCESS-1 (access-control re-audit AR-03, D-373; the owner closed the open questions above on
+ * 2026-11-30): the tax rates, the cash reserves and the exchange rates are Money settings, so each write
+ * needs revenue write (D-57: revenue is the Books' module). POST bank-connections/:id/sync overwrites the
+ * provider's sync cursor and clears the connection's error state, so it needs settings admin like the
+ * other bank-connection writes (SWEEP-P0-FOLLOWUP). Before this packet each checked membership only.
+ */
+const MONEY_SETTINGS_WRITES: ReadonlyArray<readonly [string, string]> = [
+  ['createTaxRate', 'POST tax-rates'],
+  ['updateTaxRate', 'PATCH tax-rates/:id'],
+  ['deleteTaxRate', 'DELETE tax-rates/:id'],
+  ['createReserve', 'POST reserves'],
+  ['updateReserve', 'PATCH reserves/:id'],
+  ['deleteReserve', 'DELETE reserves/:id'],
+  ['createExchangeRate', 'POST exchange-rates'],
+  ['bulkCreateExchangeRates', 'POST exchange-rates/bulk'],
+  ['deleteExchangeRate', 'DELETE exchange-rates/:id'],
+];
 
 describe('PR195-BOOKS-DOORS: every door that writes the Books needs a module write (SEC-P195JS-1)', () => {
   it.each(BOOKS_WRITES)('BWS-U01 RED-BEFORE: %s (%s) runs ModuleScopeGuard with revenue write', (method, route) => {
@@ -151,6 +158,18 @@ describe('PR195-BOOKS-DOORS: every door that writes the Books needs a module wri
     expect(routeOf(finance[method])).toBe(route);
     expect(scopeOf(finance[method])).toEqual(REVENUE_READ);
     expect(guardsOf(finance[method])).toEqual([ModuleScopeGuard]);
+  });
+
+  it.each(MONEY_SETTINGS_WRITES)('BWS-U08 RED-BEFORE (V1-AR-ACCESS-1, AR-03): %s (%s) runs ModuleScopeGuard with revenue write', (method, route) => {
+    expect(routeOf(finance[method])).toBe(route);
+    expect(scopeOf(finance[method])).toEqual(REVENUE_WRITE);
+    expect(guardsOf(finance[method])).toEqual([ModuleScopeGuard]);
+  });
+
+  it('BWS-U09 RED-BEFORE (V1-AR-ACCESS-1, AR-03): syncBankConnection (POST bank-connections/:id/sync) runs ModuleScopeGuard with settings admin', () => {
+    expect(routeOf(finance.syncBankConnection)).toBe('POST bank-connections/:id/sync');
+    expect(scopeOf(finance.syncBankConnection)).toEqual({ module: 'settings', minLevel: 'admin' });
+    expect(guardsOf(finance.syncBankConnection)).toEqual([ModuleScopeGuard]);
   });
 
   it('BWS-U04 RED-BEFORE: every write route on FinanceController carries a module scope, or is a reviewed exemption', () => {
