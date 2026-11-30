@@ -206,6 +206,7 @@ export function useStoreData() {
           return;
         }
       } catch {}
+      if (cancelled) return;
       if (!stored) {
         try {
           await new Promise((r) => { retryDelay = setTimeout(r, 1000); });
@@ -217,6 +218,7 @@ export function useStoreData() {
             return;
           }
         } catch {}
+        if (cancelled) return;
         const fallback = getStoredBusinessId();
         if (fallback) {
           switchTo(fallback);
