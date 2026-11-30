@@ -269,7 +269,14 @@ describe('KeyConnectorController authority (W7-KEY-CONNECTOR-TENANT review SEC-W
       ID.bizA,
     );
     expect(rows).toHaveLength(1);
-    expect(rows[0].auth_data).toEqual({ apiKey: SECRET_NEW });
+    expect(typeof rows[0].auth_data).toBe('string');
+    expect(rows[0].auth_data as string).toMatch(/^enc:v1:/);
+    expect(rows[0].auth_data as string).not.toContain(SECRET_NEW);
+    const decrypted = await db.integrationConnection.findUnique({
+      where: { businessId_providerKey: { businessId: ID.bizA, providerKey: 'mailchimp' } },
+      select: { authData: true },
+    });
+    expect(decrypted?.authData).toEqual({ apiKey: SECRET_NEW });
     expect(httpCalls).toBe(0);
   });
 

@@ -758,7 +758,16 @@ describe('W11-D116-CONNECTION-OWNER: KEY connector connections are managed by an
       expect(JSON.stringify(res.body)).not.toContain(secret);
       const connections = await db.$queryRawUnsafe(
         `SELECT business_id, auth_data FROM integration_connections WHERE provider_key = $1 AND business_id = $2`, providerKey, businessId);
-      expect(connections, `${providerKey} connection on ${businessId}`).toEqual([{ business_id: businessId, auth_data: { apiKey: secret } }]);
+      expect(connections, `${providerKey} connection on ${businessId}`).toHaveLength(1);
+      expect(connections[0].business_id).toBe(businessId);
+      expect(typeof connections[0].auth_data).toBe('string');
+      expect(connections[0].auth_data as string).toMatch(/^enc:v1:/);
+      expect(connections[0].auth_data as string).not.toContain(secret);
+      const decrypted = await db.integrationConnection.findUnique({
+        where: { businessId_providerKey: { businessId, providerKey } },
+        select: { authData: true },
+      });
+      expect(decrypted?.authData).toEqual({ apiKey: secret });
       const audit = await db.$queryRawUnsafe(`SELECT user_id, action FROM connector_audit_logs WHERE business_id = $1 AND user_id = $2`, businessId, actor);
       expect(audit, businessId).toEqual([{ user_id: actor, action: 'connect_provider' }]);
     }
