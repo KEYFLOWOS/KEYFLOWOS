@@ -5,10 +5,13 @@
  * 861f5c14) and the dependency-audit outcome capture of #114. Owner ruling
  * D-22 (docs/reconstruction/BUILD-MAP-001.md section (g)) makes the secret
  * scan blocking: nothing in the security-scan job, step or job header, may
- * skip the job or swallow a failure. D-22 does not name the dependency audit
- * and the packet makes its enforcement wait on D-22 while high advisories
- * exist, so the audit runs on every head and its exit code is recorded (log,
- * ::warning, step summary) without failing the job.
+ * skip the job or swallow a failure. D-22 did not name the dependency audit,
+ * and its enforcement waited while high advisories existed: until P317b the
+ * audit's exit code was recorded (log, ::warning, step summary) without
+ * failing the job. P317b (FG-CI-DIVERGENCE-AUDIT, D-331) makes it blocking
+ * once P302-P305 cleared every high and critical advisory: the exit code is
+ * still recorded (log, step summary), and any non-zero exit is an ::error
+ * that fails the job.
  *
  * Before this packet the job could never fail: a shallow checkout,
  * trufflehog@main told to scan from a literal `base: main` that a checkout
@@ -71,7 +74,7 @@ const SCANNER_WITH = {
 // of its naming rules, and it exits 0) and fails to start on Node 22.
 const SECURITY_SUITE = 'node --test scripts/security/tests/*.spec.mjs';
 const AUDIT = 'pnpm audit --audit-level high';
-// The audit's result is recorded, not enforced (see the header).
+// The audit's step records its result; the enforcement step fails the job on it (P317b, see the header).
 const AUDIT_CAPTURE = ['audit_exit=0', `${AUDIT} || audit_exit=$?`, 'echo "exit_code=$audit_exit" >> "$GITHUB_OUTPUT"'];
 const ZERO_SHA = '0'.repeat(40);
 
@@ -499,14 +502,17 @@ function enforceBehaviourProblems(step) {
         }
       }
     }
-    // The audit ran and found advisories: recorded, not enforced.
+    // The audit ran and found advisories (or could not complete): blocking (P317b).
+    for (const code of ['1', '2']) {
+      const advisory = runEnforceStep(step, {}, code);
+      if (advisory.status === 0 || !/^::error::.*dependency_audit/m.test(advisory.stdout)) {
+        problems.push(`outcome enforcement: a dependency audit that exited ${code} does not fail the job with an ::error (P317b makes the audit blocking)`);
+      }
+      if (!new RegExp(`exited ${code}\\b`).test(advisory.summary)) {
+        problems.push(`outcome enforcement: a dependency audit that exited ${code} is not in the step summary`);
+      }
+    }
     const advisory = runEnforceStep(step, {}, '1');
-    if (advisory.status !== 0 || /^::error::/m.test(advisory.stdout)) {
-      problems.push('outcome enforcement: a failing dependency audit fails the job (D-22 does not make the audit blocking; record it)');
-    }
-    if (!/^::warning::.*dependency_audit/m.test(advisory.stdout) || !/exited 1\b/.test(advisory.summary)) {
-      problems.push('outcome enforcement: a failing dependency audit is not recorded as a ::warning and in the step summary');
-    }
     if (!/^dependency_audit_exit_code=1$/m.test(advisory.stdout)) {
       problems.push('outcome enforcement: the dependency audit exit code is not in the log');
     }
@@ -865,7 +871,7 @@ test('outcome enforcement re-raises every scanner outcome, including the depende
   assert.match(result.stdout, /^::error::.*dependency_audit/m);
 });
 
-test('the dependency audit is recorded on every run, as a ::warning, without failing the job (D-22 names the secret scan, not the audit)', () => {
+test('the dependency audit is recorded on every run, and any high or critical advisory fails the job (P317b, D-331)', () => {
   const steps = parseSteps(jobText(source, 'security-scan') || '');
   const audit = steps.find((step) => step.name === STEP.audit);
   const enforce = steps.find((step) => step.name === STEP.enforce);
@@ -881,13 +887,18 @@ test('the dependency audit is recorded on every run, as a ::warning, without fai
     assert.match(step.output, new RegExp(`^exit_code=${exit}$`, 'm'));
   }
 
-  // Advisories found: a warning in the log and the step summary, job green.
+  // Advisories found: an ::error in the log, the step summary, and the job fails.
   const advisory = runEnforceStep(enforce, {}, '1');
-  assert.equal(advisory.status, 0, advisory.stdout);
-  assert.doesNotMatch(advisory.stdout, /^::error::/m);
+  assert.notEqual(advisory.status, 0, advisory.stdout);
   assert.match(advisory.stdout, /^dependency_audit_exit_code=1$/m);
-  assert.match(advisory.stdout, /^::warning::.*dependency_audit.*exited 1/m);
-  assert.match(advisory.summary, /exited 1: recorded, not enforced/);
+  assert.match(advisory.stdout, /^::error::.*dependency_audit.*exited 1/m);
+  assert.doesNotMatch(advisory.stdout, /^::warning::.*dependency_audit/m);
+  assert.match(advisory.summary, /exited 1: blocking/);
+
+  // The audit could not complete (registry unreachable and the like): also blocking.
+  const incomplete = runEnforceStep(enforce, {}, '2');
+  assert.notEqual(incomplete.status, 0, incomplete.stdout);
+  assert.match(incomplete.stdout, /^::error::.*dependency_audit.*exited 2/m);
 
   // No advisories: no annotation at all.
   const clean = runEnforceStep(enforce, {}, '0');
@@ -924,11 +935,13 @@ test('negative controls: restoring any old false-green mechanism makes the contr
     ['audit failure masked in shell', inJob((job) => job.replace(`${AUDIT} || audit_exit=$?`, `${AUDIT} || true`))],
     ['audit level lowered', inJob((job) => job.replace(`${AUDIT} ||`, 'pnpm audit --audit-level critical ||'))],
     ['audit result not recorded', inJob((job) => job.replace('          echo "exit_code=$audit_exit" >> "$GITHUB_OUTPUT"\n', ''))],
-    // CR-V101-1: a blocking audit turns the required pipeline red at every
-    // head until every advisory is cleared, without a ruling that it blocks.
+    // The audit blocks in the enforcement step (P317b), not in its own step:
+    // its step must still record the exit code for the log and the summary.
     ['audit made blocking in its step', inJob((job) => job.replace(/        run: \|\n          audit_exit=0\n.*\n.*\n/, `        run: ${AUDIT}\n`))],
-    ['audit made blocking in the enforcement', inJob((job) => job.replace(/^( *)echo "::warning::.*\n/m, '$1status=1\n'))],
-    ['audit verdict dropped', inJob((job) => job.replace(/^ *echo "::warning::.*\n/m, ''))],
+    // P317b: the old record-only verdict, and a verdict that annotates but does not fail.
+    ['audit verdict downgraded to a ::warning', inJob((job) => job.replace(/^( *)echo "::error::Security Scan: dependency_audit .*\n((?:.*\n)*?) *status=1\n/m, '$1echo "::warning::Security Scan: dependency_audit exited $audit_exit: recorded, not enforced."\n$2'))],
+    ['audit verdict annotated but not failing', inJob((job) => job.replace(/^( *echo "::error::Security Scan: dependency_audit .*\n(?:.*\n)*?) *status=1\n/m, '$1'))],
+    ['audit verdict dropped', inJob((job) => job.replace(/^ *echo "::error::Security Scan: dependency_audit .*\n((?:.*\n)*?) *status=1\n/m, '$1'))],
     ['enforcement unmapped from the audit exit code', inJob((job) => job.replace('${{ steps.dependency_audit.outputs.exit_code }}', "${{ '0' }}"))],
     ['swallowed suite failure', inJob((job) => job.replace(suiteRun, `${suiteRun}        continue-on-error: true\n`))],
     ['scan error ignored', inJob((job) => job.replace('--results=verified,unknown --fail-on-scan-errors', '--results=verified,unknown'))],
