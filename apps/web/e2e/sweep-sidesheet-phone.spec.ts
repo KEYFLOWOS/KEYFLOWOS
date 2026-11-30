@@ -102,8 +102,12 @@ function panelOf(dialog: Locator): Locator {
 
 type Box = { x: number; y: number; width: number; height: number };
 
-/** How far a box may move between two reads and still count as not moving, and how many such steps in a row. */
-const STILL = { tolerance: 0.5, steps: 1 };
+/**
+ * How far a box may move between two reads and still count as not moving, and how many such steps in a row (P432).
+ * A spring eases its last pixel by tenths per read and then rests exactly (framer snaps at rest), so "not moving" is
+ * no movement at all, twice running: 0.5 px once let SSB-01 measure a sheet 1 px short of the bottom.
+ */
+const STILL = { tolerance: 0.01, steps: 2 };
 
 /** Whether the last `STILL.steps` steps of `reads` each moved less than `STILL.tolerance` on every side. */
 function isStill(reads: Array<Box | null>): boolean {
