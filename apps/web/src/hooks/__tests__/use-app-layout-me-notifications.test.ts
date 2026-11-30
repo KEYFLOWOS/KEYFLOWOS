@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 /**
  * FU-ME-NOTIFICATIONS-SCOPE (owner ruling D-276): the Me menu offers "Notifications" (the business's customer emails
@@ -61,7 +62,9 @@ function modules(granted: Record<string, "read" | "write" | "admin">) {
 
 async function renderShell() {
   const { useAppLayout } = await import("@/hooks/use-app-layout");
-  return renderHook(() => useAppLayout());
+  const shell = renderHook(() => useAppLayout());
+  await settle(); // P297: the shell's first reads (my-access unless held, the business settings) land inside act
+  return shell;
 }
 
 const meLabels = (layout: { meNav: { label: string }[] }) => layout.meNav.map((i) => i.label);
@@ -92,6 +95,7 @@ describe("FU-ME-NOTIFICATIONS-SCOPE (D-276): the Me menu's Notifications is for 
     await waitFor(() => expect(result.current.visibleHubs.map((h) => h.id)).not.toContain("settings"));
     expect(meLabels(result.current)).toEqual(["My account"]);
     expect(result.current.meNav.map((i) => i.href)).not.toContain("/app/settings/notifications");
+    await settle(); // P297: the shell's other reads (the business settings) land inside act before it unmounts
     unmount();
   });
 
@@ -102,6 +106,7 @@ describe("FU-ME-NOTIFICATIONS-SCOPE (D-276): the Me menu's Notifications is for 
       const { result, unmount } = await renderShell();
       await waitFor(() => expect(result.current.visibleHubs.map((h) => h.id)).not.toContain("sales"));
       expect(meLabels(result.current), level).toEqual(["My account", "Notifications"]);
+      await settle(); // P297: the shell's other reads (the business settings) land inside act before it unmounts
       unmount();
     }
   });
@@ -110,8 +115,9 @@ describe("FU-ME-NOTIFICATIONS-SCOPE (D-276): the Me menu's Notifications is for 
     serveAccess({ data: null, error: "Internal Server Error", status: 500 });
     const { result, unmount } = await renderShell();
     await waitFor(accessAsked);
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(meLabels(result.current)).toEqual(["My account", "Notifications"]);
+    await settle(); // P297: the shell's other reads (the business settings) land inside act before it unmounts
     unmount();
   });
 
@@ -120,6 +126,7 @@ describe("FU-ME-NOTIFICATIONS-SCOPE (D-276): the Me menu's Notifications is for 
     const { result, unmount } = await renderShell();
     await waitFor(() => expect(result.current.visibleHubs.map((h) => h.id)).not.toContain("sales"));
     expect(meLabels(result.current)).toEqual(["My account", "Notifications"]);
+    await settle(); // P297: the shell's other reads (the business settings) land inside act before it unmounts
     unmount();
   });
 });

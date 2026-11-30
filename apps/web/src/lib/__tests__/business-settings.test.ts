@@ -25,6 +25,7 @@ import * as settings from "../business-settings";
 import { apiGet } from "../api";
 import { clearStoredBusinessId, setStoredBusinessId, setStoredToken } from "../workspace";
 import type { BusinessAdvancedSettingsWrite, BusinessSells } from "../business-settings";
+import { settle } from "@/test/settle";
 
 /**
  * The library, with its two doors also callable with what the types forbid: what a caller that got past the types
@@ -566,7 +567,7 @@ describe("review COR-3 / COR-4: one read for many readers, and a long-lived read
 
     const later = renderHook(() => lib.useBusinessSettings(BIZ_A));
     expect(later.result.current).toMatchObject({ status: "ready", sells: "products" });
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle(10); // P297: the wait runs inside act
     expect(gets(sent)).toBe(1);
   });
 
@@ -586,7 +587,7 @@ describe("review COR-3 / COR-4: one read for many readers, and a long-lived read
 
     // Looked at again at once: nothing is asked.
     act(() => void window.dispatchEvent(new Event("focus")));
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle(10); // P297: the wait runs inside act
     expect(gets(sent)).toBe(1);
 
     // An admin turned Advanced CRM on from another device; the owner comes back to this tab later.
@@ -611,7 +612,7 @@ describe("review COR-3 / COR-4: one read for many readers, and a long-lived read
     const clock = vi.spyOn(Date, "now").mockReturnValue(now + lib.BUSINESS_SETTINGS_FRESH_MS + 1);
     try {
       act(() => void window.dispatchEvent(new Event("focus")));
-      await new Promise((resolve) => setTimeout(resolve, 10));
+      await settle(10); // P297: the wait runs inside act
       expect(gets(sent)).toBe(1);
       const second = renderHook(() => lib.useBusinessSettings(BIZ_A));
       await waitFor(() => expect(gets(sent)).toBe(2));
@@ -677,7 +678,7 @@ describe("review round 2 (SEC2-1, SEC2-2): a write is saved only when the server
       },
     });
     const sending = send();
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle(10); // P297: the wait runs inside act
     setStoredToken(tokenFor("user_bsw_two"));
     release({ status: 200, body: business(BIZ_A, { sells: "products", advancedCrm: true }) });
     await sending;
@@ -700,10 +701,10 @@ describe("review round 3 (SEC3-1/COR3-1, SEC3-2, SEC3-3)", () => {
       [`GET /identity/businesses/${BIZ_A}`]: () => new Promise<Answer>((resolve) => (releaseRead = resolve)),
     });
     const sending = lib.saveBusinessSells(BIZ_A, "products");
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle(10); // P297: the wait runs inside act
     setStoredToken(tokenFor("user_bsw_two"));
     const second = renderHook(() => lib.useBusinessSettings(BIZ_A));
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle(10); // P297: the wait runs inside act
 
     let res: { error: string | null } = { error: null };
     await act(async () => {
@@ -851,7 +852,7 @@ describe("review round 5 (SEC5-1): a write whose answer never arrived may have b
     await waitFor(() => expect(result.current.status).toBe("ready"));
     const readsBefore = sent.filter((s) => s.method === "GET").length;
     await act(async () => void (await lib.saveBusinessSells(BIZ_A, "products")));
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle(10); // P297: the wait runs inside act
     expect(sent.filter((s) => s.method === "GET").length).toBe(readsBefore);
   });
 });
@@ -935,7 +936,7 @@ describe("review round 6 (SEC6-1/COR6-1, SEC6-2): an outcome nobody knows is nev
     await waitFor(() => expect(result.current.status).toBe("ready"));
     const readsBefore = wire(sent);
     await act(async () => void (await lib.saveAdvancedSettings(BIZ_A, { advancedCrm: true })));
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle(10); // P297: the wait runs inside act
     expect(wire(sent)).toBe(readsBefore);
     expect(result.current).toMatchObject({ status: "ready", advancedCrm: false });
   });
@@ -1016,8 +1017,12 @@ describe("FU-SETTINGS-MANUAL-STEP-FENCE review round 1: a numbered answer fences
     act(() => {
       expect(lib.noteBusinessSettings(BIZ_A, null, lib.actingMemberNow(), mine)).toBe(false);
     });
-    releaseOlder!();
-    await older;
+    // P297: the older answer is released, and the read it forces lands, inside act
+    await act(async () => {
+      releaseOlder!();
+      await older;
+    });
+    await settle(10);
     await waitFor(() => expect(reader.result.current.status).toBe("ready"));
     // The older answer is fenced: the store shows what the server holds (the read), not the older snapshot.
     expect(reader.result.current.sells).toBe("services");

@@ -23,6 +23,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup, screen, within, waitFor } from '@testing-library/react';
 import { BusinessTimeline, BusinessActivityFeed, businessFeedAccess } from '../business-timeline';
+import { settle } from "@/test/settle";
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({
@@ -279,7 +280,7 @@ describe('V1-25 review repairs: the cockpit feed respects access, and shows each
       const unavailable = screen.getByTestId('business-timeline-unavailable');
       expect(unavailable.textContent).toContain('Activity unavailable');
       expect(screen.queryByText('No activity yet')).toBeNull();
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      await settle(50); // P297: the wait runs inside act
       expect(timelineRequests()).toEqual([]);
       cleanup();
     }
