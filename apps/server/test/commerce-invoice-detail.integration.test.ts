@@ -556,6 +556,16 @@ describe('GET /commerce/businesses/:businessId/invoices/:invoiceId through the r
 });
 
 describe('regression control: the public bare-id route and its viewer-aware shape are unchanged', () => {
+  // D-374 (V1-AR-ACCESS-2, AR-04): the bare-id public route opens an invoice only while it has a live payment link
+  // of its own tenant (token links only), so the invoices this control reads are given one. The never-linked case
+  // is pinned at the end of this block.
+  beforeAll(async () => {
+    for (const invoiceId of [ID.invSent, ID.invPartial]) {
+      await db.paymentLink.create({ data: { id: `${invoiceId}_link`, token: `${invoiceId}_tok`, invoiceId, businessId: ID.bizA, active: true } });
+    }
+    await clearPublicInvoiceRouteRateLimit();
+  });
+
   it('anonymous: a SENT invoice is served as the public projection (no payment rows, no customer email, no canary)', async () => {
     const res = await bareId(null, ID.invSent);
     expect(res.status).toBe(200);
@@ -590,5 +600,17 @@ describe('regression control: the public bare-id route and its viewer-aware shap
     expect(none.status).toBe(200);
     expect(none.body).not.toHaveProperty('payments');
     expect(none.body.contact).toEqual({ firstName: 'Cid', lastName: 'Customer' });
+  });
+
+  it('D-374: a shareable invoice that never had a payment link answers 404 on the public route to anonymous and revenue:none readers; the operator still gets the operator shape', async () => {
+    expect(await db.paymentLink.count({ where: { invoiceId: ID.invPaid } })).toBe(0);
+    for (const actor of [null, ID.staffNoneA]) {
+      const res = await bareId(actor, ID.invPaid);
+      expect(res.status, String(actor)).toBe(404);
+      expectNoCanary(res.body);
+    }
+    const operator = await bareId(ID.ownerA, ID.invPaid);
+    expect(operator.status).toBe(200);
+    expect(operator.body.id).toBe(ID.invPaid);
   });
 });
