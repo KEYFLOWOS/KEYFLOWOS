@@ -70,7 +70,7 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 **After M149 — Claude-lane Phase 1 sweep (plan #273 7268687162):**
 - **S1 (security) RETURNED, CONFIRMED x2:** P240 + P241 together on `pkt/V1-FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT` @ `82ed50994` (#273 7269137200), 24 files; compact to RED+FIX per packet before the merge queue.
 - **Next:**
-  - S2 money: P338 + P348 + P262 + P270.
+  - ~~S2 money~~ **RETURNED, CONFIRMED x2** (#273 7269617773): P338 `34e80c1ad`, P348 `ad4931b8d`, P262 `652c80211`, P270 `e5cd1eb3d`; 22 files; rebuild the combined build from the packet heads at wave time. New row P422.
   - S3 deps: P323, after P305d. P378 is held on its CONTRADICTION.
   - S4 CRM/shell: P347 + P31 + P243.
   - S5 copy: P319 + P371 + P327.
