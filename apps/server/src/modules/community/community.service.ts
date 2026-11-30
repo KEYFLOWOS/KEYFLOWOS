@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -216,7 +216,8 @@ export class CommunityService {
     if (matches.length > 0) {
       const providerIds = matches.map((m) => m.businessId);
       const providers = await this.prisma.client.business.findMany({
-        where: { id: { in: providerIds } },
+        // V1-AR-ACCESS-2 (D-376): only listed, live businesses are stored on the post.
+        where: { id: { in: providerIds }, ...LISTED_BUSINESS },
         select: { id: true, name: true, logoUrl: true, headline: true },
       });
       const byId = new Map(providers.map((p) => [p.id, p]));
@@ -1000,7 +1001,21 @@ export class CommunityService {
   // SAVED BUSINESSES / SHORTLIST
   // ==========================================
 
+  /**
+   * V1-AR-ACCESS-2 (D-376): the 404 of an unknown business unless the target
+   * opted in to the public listing and is not deleted. Used where a business
+   * picked by id is saved or followed, which answers its card.
+   */
+  private async assertListedTarget(targetBusinessId: string) {
+    const target = await this.prisma.client.business.findFirst({
+      where: { id: targetBusinessId, ...LISTED_BUSINESS },
+      select: { id: true },
+    });
+    if (!target) throw new NotFoundException('Business not found');
+  }
+
   async saveBusiness(businessId: string, savedBusinessId: string, note?: string) {
+    await this.assertListedTarget(savedBusinessId);
     return this.prisma.client.savedBusiness.upsert({
       where: { businessId_savedBusinessId: { businessId, savedBusinessId } },
       create: { businessId, savedBusinessId, note: note ?? null },
@@ -1019,7 +1034,8 @@ export class CommunityService {
 
   async listSavedBusinesses(businessId: string) {
     return this.prisma.client.savedBusiness.findMany({
-      where: { businessId },
+      // V1-AR-ACCESS-2 (D-376): the shortlist shows listed, live businesses only.
+      where: { businessId, savedBusiness: { ...LISTED_BUSINESS } },
       orderBy: { createdAt: 'desc' },
       include: {
         savedBusiness: { select: { ...this.businessSelect, bio: true, city: true, country: true, skills: true } },
@@ -1193,6 +1209,7 @@ export class CommunityService {
       },
     });
     if (existing) return existing;
+    await this.assertListedTarget(toBusinessId);
 
     return this.prisma.client.networkConnection.create({
       data: { fromBusinessId, toBusinessId, type },
@@ -1212,8 +1229,10 @@ export class CommunityService {
   }
 
   async getConnections(businessId: string, direction: 'from' | 'to' = 'from', type?: string) {
+    // V1-AR-ACCESS-2 (D-376): the businesses the caller follows are shown while
+    // they are listed and live; those that follow the caller are unchanged.
     const where: any = direction === 'from'
-      ? { fromBusinessId: businessId }
+      ? { fromBusinessId: businessId, toBusiness: { ...LISTED_BUSINESS } }
       : { toBusinessId: businessId };
     if (type) where.type = type;
 
