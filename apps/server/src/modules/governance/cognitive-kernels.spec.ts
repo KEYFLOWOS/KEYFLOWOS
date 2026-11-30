@@ -58,16 +58,63 @@ function createPrismaMock(opts?: {
     },
   };
 
-  const client = {
+  const txClient = {
     business: businessApi,
+    approvalRequest: {
+      findMany: async () => [],
+    },
     $queryRaw: async () => [{ id: 'locked' }],
-    $transaction: async <T>(fn: (tx: typeof client) => Promise<T>): Promise<T> =>
-      fn(client),
+  };
+
+  const client = {
+    ...txClient,
+    $transaction: async <T>(
+      fn: (tx: typeof txClient) => Promise<T>,
+    ): Promise<T> => fn(txClient),
   };
 
   return {
     client: { client },
     rawStore: store,
+  };
+}
+
+function createEnabledAuthorityPolicy() {
+  return {
+    version: 1 as const,
+    enabled: true,
+    currency: 'TTD',
+    defaultSingleSignerLimit: 1000,
+    spendTiers: [
+      {
+        id: 'tier-1',
+        label: 'Standard',
+        minAmount: 0,
+        maxAmount: 1000,
+        requiredApprovals: 1,
+      },
+      {
+        id: 'tier-2',
+        label: 'Executive',
+        minAmount: 1000.01,
+        maxAmount: null,
+        requiredApprovals: 2,
+      },
+    ],
+    antiSplitting: {
+      enabled: true,
+      windowDays: 30,
+      maxCumulativeAmount: 2500,
+      matchDimensions: ['requester' as const],
+      escalateRequiredApprovals: 2,
+      blockAutoApprove: true,
+    },
+    reservedMatters: [],
+    conflictOfInterest: {
+      enforceRecusal: true,
+      blockSelfApproval: true,
+      blockRelatedPartyApprovers: true,
+    },
   };
 }
 
@@ -80,8 +127,9 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
 
   beforeEach(() => {
     prisma = createPrismaMock();
-    authority = new AuthorityMatrixService(prisma.client as never);
-    privacy = new HealthcarePrivacyService(prisma.client as never);
+    const emitter = { emit: () => true };
+    authority = new AuthorityMatrixService(prisma.client as never, emitter as never);
+    privacy = new HealthcarePrivacyService(prisma.client as never, emitter as never);
     service = new CognitiveKernelsService(
       prisma.client as never,
       authority,
@@ -227,8 +275,8 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
     });
 
     it('scrubs PHI unconditionally under HEALTHCARE_STRICT when storing or querying memory', async () => {
-      await privacy.updatePrivacyConfig('biz-med-domain', 'cmo-1', {
-        tier: 'HEALTHCARE_STRICT',
+      await privacy.updatePrivacyTier('biz-med-domain', 'cmo-1', {
+        privacyTier: 'HEALTHCARE_STRICT',
       });
 
       const stored = await service.recordScopedMemory('biz-med-domain', {
@@ -265,13 +313,11 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
 
   describe('7-Kernel Cognitive Cycle, Degraded Cognition Rule & K5 Authority/Privacy Delegation', () => {
     it('allows EXECUTE_WITH_APPROVAL when all 7 kernels are NOMINAL, within economic budget, and Authority Matrix approves', async () => {
-      await authority.upsertPolicy('biz-continental', 'owner-1', {
-        enabled: true,
-        singleApprovalLimitCents: 100_000,
-        dualApprovalLimitCents: 500_000,
-        antiSplitWindowDays: 30,
-        reservedMatters: [],
-      });
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
 
       const cycle = await service.evaluateCognitiveCycle('biz-continental', {
         actorId: 'owner-1',
@@ -306,13 +352,11 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
     });
 
     it('reduces autonomy strictly under Degraded Cognition (K3 DEGRADED -> DRAFT_ONLY; K5 DEGRADED -> READ_ONLY; CRITICAL -> HALTED)', async () => {
-      await authority.upsertPolicy('biz-continental', 'owner-1', {
-        enabled: true,
-        singleApprovalLimitCents: 100_000,
-        dualApprovalLimitCents: 500_000,
-        antiSplitWindowDays: 30,
-        reservedMatters: [],
-      });
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
 
       const k3Degraded = await service.evaluateCognitiveCycle('biz-continental', {
         actorId: 'owner-1',
@@ -372,13 +416,11 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
     });
 
     it('blocks execution when CORRELATION_ONLY is used for autonomous execution (Association != Causation) or economic budget exceeded (MT-16)', async () => {
-      await authority.upsertPolicy('biz-continental', 'owner-1', {
-        enabled: true,
-        singleApprovalLimitCents: 100_000,
-        dualApprovalLimitCents: 500_000,
-        antiSplitWindowDays: 30,
-        reservedMatters: [],
-      });
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
 
       const corrOnly = await service.evaluateCognitiveCycle('biz-continental', {
         actorId: 'owner-1',
@@ -416,8 +458,8 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
     });
 
     it('halts clinical prescribing or active kill-switch under HEALTHCARE_STRICT', async () => {
-      await privacy.updatePrivacyConfig('biz-med-domain', 'cmo-1', {
-        tier: 'HEALTHCARE_STRICT',
+      await privacy.updatePrivacyTier('biz-med-domain', 'cmo-1', {
+        privacyTier: 'HEALTHCARE_STRICT',
       });
 
       const clinical = await service.evaluateCognitiveCycle('biz-med-domain', {
@@ -438,11 +480,11 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
       expect(clinical.maxPermittedAutonomy).toBe('HALTED');
       expect(clinical.reasons.some((r) => r.includes('CLINICAL_SAFETY_REFUSAL'))).toBe(true);
 
-      await privacy.setKillSwitch('biz-med-domain', 'cmo-1', {
-        active: true,
-        reason: 'Emergency clinical audit',
-        haltedFlows: ['ALL'],
-      });
+      await privacy.activateKillSwitch(
+        'biz-med-domain',
+        'cmo-1',
+        'Emergency clinical audit',
+      );
 
       const halted = await service.evaluateCognitiveCycle('biz-med-domain', {
         actorId: 'cmo-1',
@@ -466,13 +508,11 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
 
   describe('K6 Execution != Verified Business Outcome & Restart != Recovery (MT-08, MT-09, MT-10)', () => {
     it('requires independent outcome verification by a distinct verifier before marking outcomeVerified=true', async () => {
-      await authority.upsertPolicy('biz-continental', 'owner-1', {
-        enabled: true,
-        singleApprovalLimitCents: 100_000,
-        dualApprovalLimitCents: 500_000,
-        antiSplitWindowDays: 30,
-        reservedMatters: [],
-      });
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
 
       const cycle = await service.evaluateCognitiveCycle('biz-continental', {
         actorId: 'operator-1',
@@ -520,13 +560,11 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
 
   describe('K7 Loop 3 Governed Evolution Proposal Ledger (MT-11..MT-14)', () => {
     it('blocks gate weakening, blocks self-verification/self-admission, requires L6 evidence, and admits only with 3-way SoD', async () => {
-      await authority.upsertPolicy('biz-continental', 'owner-1', {
-        enabled: true,
-        singleApprovalLimitCents: 100_000,
-        dualApprovalLimitCents: 500_000,
-        antiSplitWindowDays: 30,
-        reservedMatters: [],
-      });
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
 
       // Any proposal that weakens an existing gate is unconditionally rejected
       await expect(
@@ -628,13 +666,11 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
       expect(cold.allPassed).toBe(false);
 
       // Now supply real evidence across scopes, cycles, independent verification, K7 L6 evolution, and authority policy
-      await authority.upsertPolicy('biz-continental', 'owner-1', {
-        enabled: true,
-        singleApprovalLimitCents: 100_000,
-        dualApprovalLimitCents: 500_000,
-        antiSplitWindowDays: 30,
-        reservedMatters: [],
-      });
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
       await service.recordScopedMemory('biz-continental', {
         actorId: 'owner-1',
         scopeType: 'User',
@@ -725,19 +761,19 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
         MODULE_SCOPE_KEY,
         CognitiveKernelsController.prototype.getMissionAcceptanceSuite,
       );
-      expect(readScope).toEqual({ module: 'ai', level: 'read' });
+      expect(readScope).toEqual({ module: 'ai', minLevel: 'read' });
 
       const writeScope = Reflect.getMetadata(
         MODULE_SCOPE_KEY,
         CognitiveKernelsController.prototype.evaluateCycle,
       );
-      expect(writeScope).toEqual({ module: 'ai', level: 'write' });
+      expect(writeScope).toEqual({ module: 'ai', minLevel: 'write' });
 
       const adminScope = Reflect.getMetadata(
         MODULE_SCOPE_KEY,
         CognitiveKernelsController.prototype.admitProposal,
       );
-      expect(adminScope).toEqual({ module: 'ai', level: 'admin' });
+      expect(adminScope).toEqual({ module: 'ai', minLevel: 'admin' });
     });
 
     it('rejects unauthenticated requests, prototype pollution, and missing businesses', async () => {

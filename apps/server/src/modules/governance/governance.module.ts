@@ -15,6 +15,8 @@ import { BoardPackRegistersController } from './board-pack-registers.controller'
 import { BoardPackRegistersService } from './board-pack-registers.service';
 import { DeterministicKeyController } from './deterministic-key.controller';
 import { DeterministicKeyService } from './deterministic-key.service';
+import { CognitiveKernelsController } from './cognitive-kernels.controller';
+import { CognitiveKernelsService } from './cognitive-kernels.service';
 
 @Module({
   imports: [PrismaModule, AuthModule],
@@ -26,6 +28,7 @@ import { DeterministicKeyService } from './deterministic-key.service';
     RelationshipCrmController,
     BoardPackRegistersController,
     DeterministicKeyController,
+    CognitiveKernelsController,
   ],
   providers: [
     GovernanceService,
@@ -35,6 +38,7 @@ import { DeterministicKeyService } from './deterministic-key.service';
     RelationshipCrmService,
     BoardPackRegistersService,
     DeterministicKeyService,
+    CognitiveKernelsService,
   ],
   exports: [
     GovernanceService,
@@ -44,6 +48,7 @@ import { DeterministicKeyService } from './deterministic-key.service';
     RelationshipCrmService,
     BoardPackRegistersService,
     DeterministicKeyService,
+    CognitiveKernelsService,
   ],
 })
 export class GovernanceModule {}
