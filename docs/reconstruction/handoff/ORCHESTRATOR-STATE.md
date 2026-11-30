@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-11-30 ~02:45 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code), after
-P305d and P317b were RETURNed (P305d R3 after M143). Main is `d24cddb6a` (M148 merged; Wave M149 `wave/v1-wave-m149` @ `61fa4653e` in proof, both wave confirmations CONFIRMED). KEY audit: `docs/key/KEY-AUDIT-2026-11-30.md`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
+Last written: 2026-11-30 ~07:20 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code), after
+**Wave M149 merged (PR #376, main `15215f3ec`, 07:12 UTC): P305d + P317b + P419. V1 hard blockers: 41 / 41.** P421 RETURNED (CONFIRMED x2). KEY audit: `docs/key/KEY-AUDIT-2026-11-30.md`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
 Rewrite in place on every merge, packet return or owner ruling; never append. What you remove stays in git history
 and on issues #80 and #273.
 
@@ -18,7 +18,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-11-30 ~02:45 UTC)
+## 0. Current state: the next session starts here (2026-11-30 ~07:20 UTC)
 
 **Control room: issue #273** (continuation of #80, which is full and read-only). Post with `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/273/comments -F body=@<file>`. Wherever this file, CLAUDE.md or the agent-memory docs say "#80" for posting, read #273.
 
@@ -28,11 +28,11 @@ pushed `pkt/V1-*` branches. No local branch, worktree, log or agent of this sess
 **Orchestrator:** the Claude lane runs from `session_01TnVBvFAnsdkiqtdcH2kV3W` since 2026-11-30 ~01:15 UTC (back from quota). The
 earlier orchestrator session `session_017o9EBfFipLMDKriFTiae7Y` and its hourly check are not assumed to be running.
 
-**State:** main `dd1be01c1` (M142 #369 merged 2026-11-30 00:42 UTC). The server lane (Antigravity) is draining its merge-queue
-train: M143 #370 (P297d, global fail-on-console.error gate), then M144 to M148 (P309a-e, eslint-config-next 16.4.6;
-M148 = P309e edits `apps/web/package.json` and `pnpm-lock.yaml`). Hard V1 blockers: 37 of 41 merged at `dd1be01c1`; P297
-and P309 close two more; **P305d + P317b (Claude) close the last two: 41 / 41.** Production still runs `f5d58ef7` (16 Nov);
-under D-321 the owner redeploys only after every launch-track packet has merged (D-290 env set; Q50 query first).
+**State:** main `15215f3ec` (Wave M149 #376 merged 2026-11-30 07:12 UTC, all CI green at the exact head, first-shot merge
+queue). **All 41 V1 hard blockers are merged.** P317b's Security Scan now hard-fails on any high advisory (`pnpm audit
+--audit-level high` exit 0 on main). Production still runs `f5d58ef7` (16 Nov); under D-321 the owner redeploys only after
+every launch-track packet has merged (D-290 env set; Q50 query first). Next: the owner's Phase 1 (sweep of returned
+branches + Tier 1 hardening, lane split #273 7268532172).
 
 **Board numbering (D-297):** Claude-lane rows number from P200 up; Antigravity keeps its own sequence below 200. Claude
 waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upward and Antigravity M100 upward). Server follow-ups found in Claude reviews become Antigravity board rows. Before taking a D-number or P-row, check #273 and the board for the highest in use (rulings reach D-340, rows P375).
@@ -63,9 +63,10 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 
 | Packet | Branch @ head | State | Next |
 | --- | --- | --- | --- |
-| **P305d** zod 4 + deepmerge-ts 8 (HIGH) | `pkt/V1-P305d-ZOD4-DEEPMERGE8` @ `e4668ffd4` (main `f9819d7b1`, M143, merged in) | **RETURNED** #273 7266832645, R3 delta 7267100684; CONFIRMED x2 at `e4668ffd4`; `pnpm audit --audit-level high` exit 0; web 5570/5570 under P297d's gate, server unit 10096 pass | Wave with P317b after M148 |
-| **P419** FU-STORE-DRAWER-LATE-TIMER (CI flake, owner Phase 0) | `pkt/V1-FU-STORE-DRAWER-LATE-TIMER` @ `6e842bc4d` (main `384ab3fd1` merged) | **RETURNED** #273 7268082096; CONFIRMED x2; web 5568/5568 | Same wave |
-| **P317b** Security Scan audit hard-fail (CRITICAL) | `pkt/V1-P317b-AUDIT-HIGH-HARDFAIL` @ `a9f0b9bfe` (on `dd1be01c1`) | **RETURNED** #273 7266685685; CONFIRMED x2; red alone until P305d lands | Same wave, after P305d |
+| **P421** FU-ONBOARDING-CHAT-TEARDOWN-RACE + 4 sibling timer sites (the M149 proof flake) | `packet/p421-teardown-race` @ `cca629902` (on main `d24cddb6a`) | **RETURNED** #273 7271370286; CONFIRMED x2 (R2); 5 new test files, 12 cases; tsc 0 | Own wave from main `15215f3ec` (merge main, re-prove) |
+
+Merged in M149 (#376 `15215f3ec`): P305d (`e4668ffd4`), P317b (`a9f0b9bfe`), P419 (`6e842bc4d`). New follow-up rows: P426
+(pay-link poll stops on a rejected read, pre-existing), P427 (onboarding restore rejection re-thrown, NIT).
 
 **After M149 — Claude-lane Phase 1 sweep (plan #273 7268687162):**
 - **S1 (security) RETURNED, CONFIRMED x2:** P240 + P241 together on `pkt/V1-FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT` @ `82ed50994` (#273 7269137200), 24 files; compact to RED+FIX per packet before the merge queue.
@@ -74,24 +75,18 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
   - S3 deps: P323, after P305d. P378 is held on its CONTRADICTION.
   - ~~S4 CRM/shell~~ **RETURNED, CONFIRMED x2** (#273 7269990930): P347 `a6240fce0`, P31 `6b55f2009`, P243 `7e2c6e464`; 36 files. **Lesson:** every pre-P297d packet branch needs its specs settled under the console.error gate (spies refused) before it can merge; run tsc after any conflicted merge (a duplicate import slipped past lint).
   - ~~S5 copy~~ **RETURNED, CONFIRMED x2** (#273 7270401650): P371 `b82491c3c` (carries P319), P327 `8f8b8b33e`; 17 files. Fixed a D-303 truth bug: an expired verification link said "Email verified!". New rows P423-P425.
-  - S6 copy: P339.
+  - S6 copy: P339 R4 `5d5062ef0` (#273 7253144056): R4 security CONFIRMED, R4 correctness never recorded. Next: merge main `15215f3ec`, re-prove, both reviews on the final head.
   - Then web Tier 1: BIZ-SWITCHER, P358, P251, P418, P384, sw.js.
 - **Board cleanup:** 11 stale rows are verified on main and marked merged (`coord/board` `45ea6fcbe`).
 
-**The next Claude wave (closes V1 41 / 41):** wait for M148 (P309e) to merge (Antigravity posts it on #273). Then:
-1. Build `wave/v1-wave-<n>` from that main: merge P305d, then P317b, then P419.
-2. Re-resolve `pnpm-lock.yaml` with `pnpm install` on top of P309e's lockfile. Prove that:
-   - `node --test scripts/security/tests/*.spec.mjs` passes;
-   - `pnpm audit --audit-level high` exits 0;
-   - the server, web and packages/api suites pass, with web under P297d's console.error gate;
-   - typecheck passes in all four workspaces;
-   - `gate-ledger-census` passes.
-3. Get two wave confirmations (security + correctness).
-4. Commit `.agent-control/wave-reviews.yaml` and self-verify it.
-5. Open the PR and enqueue it.
-The wave is about 26 files and 15 commits, under the 50-file and 25-commit limits. P305d changes 3 web source files (`contact-form.tsx` gets only a new test): `use-products.ts` changes one line, `lib/client.ts` changes 20 `z.record` calls, and `lib/env.ts` gains one `error` callback. Check them for conflicts with P309's set-state-in-effect fixes. The P309 packet branches were not on GitHub at 01:20 UTC; Antigravity was asked to push them.
+**Wave recipe (every Claude wave):** build `wave/v1-wave-<n>` from current main; merge the packet heads; re-resolve
+`pnpm-lock.yaml` if any packet touched it; prove (security specs, ci specs, server/web/api suites with web under P297d's
+console.error gate, tsc in all four workspaces, lint, `pnpm audit --audit-level high` exit 0); two wave confirmations;
+commit `.agent-control/wave-reviews.yaml` after `reviewed_head` and self-verify with `verify-agent-control-wave.mjs`; open
+the PR with the repo template (PR #376's body is the model); enable auto-merge (it enqueues once CI is green). tsc works
+only in a worktree with its own install (symlinked node_modules lose `next` types).
 
-**Known follow-ups from P305d (not blocking):** board row P421 (onboarding chat teardown race, a test flake seen once); `artifacts/mockup-sandbox` (outside the pnpm workspace) still pins zod 3 in its own npm lockfile; `openai@4`'s optional zod 3 peer (helper unused); Next.js's compiled zod is invisible to audit.
+**Known follow-ups from P305d (not blocking):** `artifacts/mockup-sandbox` (outside the pnpm workspace) still pins zod 3 in its own npm lockfile; `openai@4`'s optional zod 3 peer (helper unused); Next.js's compiled zod is invisible to audit.
 
 ### 0.3 Antigravity (server lane)
 
