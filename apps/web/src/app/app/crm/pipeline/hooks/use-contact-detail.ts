@@ -3,23 +3,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ContactDetailData } from "@/components/contacts/contact-detail";
 import type { ContactEvent, ContactNote, ContactTask } from "@/components/contacts/contact-detail";
-import type { HealthMetrics } from "@/components/contacts/contact-health-score";
-import type { JourneyMilestone } from "@/components/contacts/relationship-timeline";
-import type { ConversationContextData } from "@/components/contacts/conversation-context";
 import type { AiInsight } from "@/components/contacts/ai-copilot";
-import type { Contact, ContactDetail as ContactDetailAPI, ContactInsightSnapshot, ContactRevenueSummary, CrossJourneyResponse } from "@/lib/client";
+import type { Contact, ContactDetail as ContactDetailAPI, ContactInsightSnapshot, ContactRevenueSummary } from "@/lib/client";
 import {
   fetchContactDetail,
-  fetchContactHealthMetrics,
-  fetchContactJourney,
-  fetchConversationContext,
   fetchContactInsightSnapshot,
   recomputeContactInsightSnapshot,
   generateAiInsight,
-  fetchContactCrossJourney,
   fetchContactRevenueSummary,
 } from "@/lib/client";
 
+/**
+ * The list's side panel: the selected contact's detail, revenue summary, insight card and AI insight, and the
+ * auto-select of the first contact (release0-live relies on it).
+ *
+ * FU-CONTACT-PANEL-PRUNE (CDC-5, Codex P2 on #236): SWP-CONTACT-DETAIL retired the panel's tabs (BUG-062), so the panel
+ * no longer reads health metrics, journey, conversation context or cross-journey, which only those tabs drew.
+ */
 export function useContactDetail(businessId: string | null, contacts: Contact[]) {
   const [selectedContactId, setSelectedContactId] = useState<string | null>(null);
   const [contactDetail, setContactDetail] = useState<ContactDetailAPI | null>(null);
@@ -27,10 +27,6 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
   const [detailError, setDetailError] = useState<string | null>(null);
   const [showMobileDetail, setShowMobileDetail] = useState(false);
 
-  const [healthMetrics, setHealthMetrics] = useState<HealthMetrics | null>(null);
-  const [journeyMilestones, setJourneyMilestones] = useState<JourneyMilestone[]>([]);
-  const [crossJourney, setCrossJourney] = useState<CrossJourneyResponse | null>(null);
-  const [conversationContext, setConversationContext] = useState<ConversationContextData | null>(null);
   const [aiInsight, setAiInsight] = useState<AiInsight | null>(null);
   const [aiInsightLoading, setAiInsightLoading] = useState(false);
   const [insightSnapshot, setInsightSnapshot] = useState<ContactInsightSnapshot | null>(null);
@@ -55,10 +51,6 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
 
       setDetailLoading(true);
       setDetailError(null);
-      setCrossJourney(null);
-      setHealthMetrics(null);
-      setJourneyMilestones([]);
-      setConversationContext(null);
       setAiInsight(null);
       setInsightSnapshot(null);
       setRevenueSummary(null);
@@ -69,10 +61,6 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
       try {
         const results = await Promise.allSettled([
           fetchContactDetail(contactId, businessId, { signal }),
-          fetchContactHealthMetrics(contactId, businessId, { signal }),
-          fetchContactJourney(contactId, businessId, { signal }),
-          fetchConversationContext(contactId, businessId, { signal }),
-          fetchContactCrossJourney(contactId, businessId, { signal }),
           fetchContactRevenueSummary(contactId, businessId),
         ]);
         if (signal.aborted) return;
@@ -88,11 +76,7 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
         } else {
           setDetailError("Failed to load contact details. Please try again.");
         }
-        if (results[1].status === "fulfilled" && results[1].value.data) setHealthMetrics(results[1].value.data);
-        if (results[2].status === "fulfilled" && results[2].value.data) setJourneyMilestones(results[2].value.data);
-        if (results[3].status === "fulfilled" && results[3].value.data) setConversationContext(results[3].value.data);
-        if (results[4].status === "fulfilled" && results[4].value.data) setCrossJourney(results[4].value.data);
-        if (results[5]?.status === "fulfilled" && results[5].value.data) setRevenueSummary(results[5].value.data);
+        if (results[1].status === "fulfilled" && results[1].value.data) setRevenueSummary(results[1].value.data);
         setAiInsight(null);
       } catch (err: unknown) {
         if (err instanceof DOMException && err.name === "AbortError") return;
@@ -176,17 +160,6 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
     }
   }, [selectedContactId, businessId]);
 
-  const handleRefreshConversationContext = useCallback(async () => {
-    if (!selectedContactId || !businessId) return;
-    const currentSignal = detailAbortRef.current?.signal;
-    try {
-      const { data } = await fetchConversationContext(selectedContactId, businessId, { signal: currentSignal });
-      if (!currentSignal?.aborted && data) setConversationContext(data);
-    } catch (err: unknown) {
-      if (err instanceof DOMException && err.name === "AbortError") return;
-    }
-  }, [selectedContactId, businessId]);
-
   const hasAutoSelectedRef = useRef(false);
   useEffect(() => {
     if (hasAutoSelectedRef.current) return;
@@ -237,12 +210,11 @@ export function useContactDetail(businessId: string | null, contacts: Contact[])
     contactDetail, setContactDetail,
     detailLoading, detailError,
     showMobileDetail, setShowMobileDetail,
-    healthMetrics, journeyMilestones, crossJourney, conversationContext,
     aiInsight, aiInsightLoading,
     insightSnapshot, insightLoading, handleRecomputeInsight,
     revenueSummary,
     selectedContact, detailEvents, detailNotes, detailTasks, detailInvoices, detailBookings, detailCustomFieldValues, contactName,
     loadDetail, selectContact,
-    handleGenerateAiInsight, handleRefreshConversationContext,
+    handleGenerateAiInsight,
   };
 }

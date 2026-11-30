@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { MessageSquare, Sparkles, ChevronUp, ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
-import type { CrossJourneyResponse } from "@/lib/client";
 import { apiPost, apiGet } from "@/lib/api";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { ContactDetailHeader } from "./contact-detail-header";
@@ -116,10 +115,6 @@ interface ContactDetailProps {
   onDelete?: () => void;
   onQuickAction?: (contactId: string, action: DetailQuickAction) => void;
   onLogEvent?: (type: string, description?: string) => Promise<void>;
-  healthMetrics?: { engagement: number; payment?: number; responsiveness: number; relationship: number } | null;
-  journeyMilestones?: Array<{ id: string; type: string; title: string; description?: string; date: string; value?: number; isNext?: boolean }>;
-  crossJourney?: CrossJourneyResponse | null;
-  conversationContext?: { lastDiscussed?: string; concerns?: string[]; preferences?: string[]; suggestedOpening?: string; sentiment?: string; engagementLevel?: string } | null;
   aiInsight?: { summary: string; nextBestAction: string; reasoning?: string; confidence: number; suggestedMessage?: string; tags?: string[] } | null;
   aiInsightLoading?: boolean;
   onGenerateAiInsight?: () => Promise<void>;
@@ -127,7 +122,6 @@ interface ContactDetailProps {
   insightLoading?: boolean;
   onRecomputeInsight?: () => Promise<void> | void;
   revenueSummary?: import("@/lib/client").ContactRevenueSummary | null;
-  onRefreshConversationContext?: () => Promise<void>;
   relatedContacts?: Array<{ id: string; firstName?: string | null; lastName?: string | null; email?: string | null; status?: string | null; jobTitle?: string | null }>;
   onSelectRelatedContact?: (contactId: string) => void;
   customFieldValues?: Array<{ id: string; definitionId: string; value?: unknown; definition: { name: string; label: string; type: string; description: string | null; placeholder: string | null } }>;

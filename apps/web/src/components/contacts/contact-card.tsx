@@ -74,6 +74,12 @@ interface ContactCardProps {
   isFavorite?: boolean;
   onToggleFavorite?: (id: string) => void;
   onClick?: () => void;
+  /**
+   * FU-CONTACTS-OPEN-DOORS: the card stands alone (the focus view) and opens from the keyboard: it is a button, a tab
+   * stop, and Enter or Space runs onClick. Off by default: inside the list view's listbox the listbox is the one tab
+   * stop and handles the keys itself.
+   */
+  openOnKey?: boolean;
   onDelete?: (contact: ContactCardData) => void;
   onQuickAction?: (contactId: string, action: QuickActionType) => void;
   /** Whether Quick actions offer Send Quote: false for a member who may not write quotes (SEC-SQD-1). */
@@ -81,7 +87,7 @@ interface ContactCardProps {
   index?: number;
 }
 
-function ContactCardInner({ contact, isSelected, selectable, selected, onToggleSelect, onClick, onDelete, onQuickAction, offerQuote = true, index = 0 }: ContactCardProps) {
+function ContactCardInner({ contact, isSelected, selectable, selected, onToggleSelect, onClick, openOnKey = false, onDelete, onQuickAction, offerQuote = true, index = 0 }: ContactCardProps) {
   const [showActions, setShowActions] = useState(false);
   const actionsRef = useRef<HTMLDivElement>(null);
   const fullName = `${contact.firstName ?? ""} ${contact.lastName ?? ""}`.trim() || "Unnamed";
@@ -125,8 +131,15 @@ function ContactCardInner({ contact, isSelected, selectable, selected, onToggleS
 
   return (
     <motion.div
-      role="option"
-      aria-selected={isSelected || selected || false}
+      role={openOnKey ? "button" : "option"}
+      aria-selected={openOnKey ? undefined : isSelected || selected || false}
+      tabIndex={openOnKey ? 0 : undefined}
+      onKeyDown={openOnKey ? (e: React.KeyboardEvent<HTMLDivElement>) => {
+        // Only a key on the card itself: its own buttons (pin, favorite, the actions menu) keep their keys.
+        if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        onClick?.();
+      } : undefined}
       aria-label={`${fullName} - ${contact.status ?? "LEAD"}`}
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}

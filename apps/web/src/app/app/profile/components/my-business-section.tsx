@@ -574,11 +574,9 @@ export default function MyBusinessSection({
   }
 
   return (
-    // pb-24 below md: on a phone the page can be scrolled until Save Business Info clears the bottom bar. The app
-    // shell's scroll root pads its bottom (pb-28), but its page wrapper (PageTransition) is h-full, so a long page
-    // overflows that wrapper and the padding ends up above the overflow: without this, Save stayed under the bottom
-    // bar however far the page was scrolled (e2e/sweep-profile-save.spec.ts, phone).
-    <div className="space-y-4 pb-24 md:pb-0">
+    // On a phone, Save Business Info can be scrolled clear of the bottom bar by the app shell's own clearance
+    // (FU-SHELL-BOTTOM-PADDING; e2e/sweep-profile-save.spec.ts, phone).
+    <div className="space-y-4">
       <div className="flex items-center gap-2 text-sm font-semibold">
         <Building2 className="h-4 w-4" style={{ color: "hsl(var(--kf-accent2))" }} aria-hidden="true" />
         My Business
