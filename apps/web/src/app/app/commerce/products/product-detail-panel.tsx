@@ -38,6 +38,7 @@ import { formatCurrency } from "@/lib/currency";
 import { PRODUCT_CATEGORY_CONFIG, type ProductForm } from "../components/commerce-types";
 import Image from "next/image";
 import { toast } from "sonner";
+import { isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 const CATEGORY_ICONS = { SERVICE: Zap, PRODUCT: Package, PACKAGE: Layers } as const;
 
@@ -158,13 +159,17 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally re-syncs the form from the current product fields only; including `product`/`cachedImage`/`editing` directly would either refetch on identity churn or fight the `editing` guard.
   }, [product?.name, product?.price, product?.description, product?.category, product?.sku, product?.duration, product?.imageUrl, product?.isActive]);
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(Boolean(product), panelRef, () => {
+    if (showDeleteConfirm) setShowDeleteConfirm(false);
+    else if (editing) setEditing(false);
+    else onClose();
+  });
+
   useEffect(() => {
+    if (!product) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (showDeleteConfirm) setShowDeleteConfirm(false);
-        else if (editing) setEditing(false);
-        else onClose();
-      }
+      if (!isTopmostLayer(panelRef.current)) return;
       if (e.key === "e" && !editing && !showDeleteConfirm && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) {
         e.preventDefault();
         setEditing(true);
@@ -172,7 +177,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [onClose, showDeleteConfirm, editing]);
+  }, [product, showDeleteConfirm, editing]);
 
   const handleFileSelect = useCallback((file: File) => {
     setImageFile(file);
@@ -237,6 +242,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
         onClick={onClose}
       >
         <motion.div
+          ref={panelRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Product details: ${product.name}`}

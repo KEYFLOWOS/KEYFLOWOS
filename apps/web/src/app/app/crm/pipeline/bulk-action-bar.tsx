@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import { UserCheck, Tag, Send, X, ChevronDown, Trash2, ListPlus, Loader2, PenSquare } from "lucide-react";
 import { Button } from "@keyflow/ui";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export interface BulkActionBarProps {
   selectedCount: number;
@@ -42,6 +43,8 @@ function BulkActionBarInner({
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState("");
 
+  const barRef = useRef<HTMLDivElement>(null);
+  const deleteDialogRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const tagRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -52,20 +55,11 @@ function BulkActionBarInner({
     setShowList(false);
   }, []);
 
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (showDeleteConfirm) {
-          setShowDeleteConfirm(false);
-          setDeleteConfirmText("");
-        } else {
-          closeAllDropdowns();
-        }
-      }
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [showDeleteConfirm, closeAllDropdowns]);
+  useOverlayLayer(showStatus || showTag || showList, barRef, closeAllDropdowns);
+  useOverlayLayer(showDeleteConfirm, deleteDialogRef, () => {
+    setShowDeleteConfirm(false);
+    setDeleteConfirmText("");
+  });
 
   const handleStatusChange = useCallback((s: string) => {
     onStatusChange(s);
@@ -84,7 +78,7 @@ function BulkActionBarInner({
 
   return (
     <>
-    <div className="kf-card border border-[hsl(var(--kf-accent2))]/30 bg-[hsl(var(--kf-accent2))]/5 p-3 rounded-xl flex items-center gap-2 flex-wrap" role="toolbar" aria-label="Bulk actions">
+    <div ref={barRef} className="kf-card border border-[hsl(var(--kf-accent2))]/30 bg-[hsl(var(--kf-accent2))]/5 p-3 rounded-xl flex items-center gap-2 flex-wrap" role="toolbar" aria-label="Bulk actions">
       {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
       <span className="text-sm font-medium">{selectedCount} selected</span>
       <button
@@ -244,7 +238,7 @@ function BulkActionBarInner({
     </div>
 
     {showDeleteConfirm && (
-      <div className="fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="bulk-delete-title" aria-describedby="bulk-delete-desc">
+      <div ref={deleteDialogRef} className="fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="bulk-delete-title" aria-describedby="bulk-delete-desc">
         <div
           className="absolute inset-0 bg-background/60 backdrop-blur-sm"
           onClick={() => { setShowDeleteConfirm(false); setDeleteConfirmText(""); }}

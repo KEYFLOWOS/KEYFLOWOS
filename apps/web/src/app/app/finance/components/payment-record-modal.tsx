@@ -16,6 +16,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { SideSheet } from "../../commerce/components/side-sheet";
+import { isComposingKey, isTopmostModalLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 import { formatCurrency } from "@/lib/currency";
 import type { Invoice } from "@/lib/client";
 import { getInvoice, recordPaymentFromEvidence } from "@/lib/client";
@@ -191,6 +192,48 @@ export function PaymentRecordModal({ invoice, businessId, onClose, onSubmit, loa
 
   // R0-21 (M29): an amount above the remaining balance is confirmed explicitly.
   const [overpay, setOverpay] = useState<{ amount: number; remaining: number } | null>(null);
+  const overpayRef = useRef<HTMLDivElement>(null);
+  const drivePickerRef = useRef<HTMLDivElement>(null);
+  const overpayOpen = Boolean(invoice && overpay);
+  const drivePickerOpen = Boolean(invoice && showDrivePicker && businessId);
+  useOverlayLayer(overpayOpen, overpayRef, () => {
+    if (!loading) setOverpay(null);
+  });
+  useOverlayLayer(drivePickerOpen, drivePickerRef, () => {
+    setShowDrivePicker(false);
+  });
+
+  useEffect(() => {
+    if (!overpayOpen && !drivePickerOpen) return;
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || e.defaultPrevented || isComposingKey(e) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const activeContainer =
+        (drivePickerOpen && isTopmostModalLayer(drivePickerRef.current) && drivePickerRef.current) ||
+        (overpayOpen && isTopmostModalLayer(overpayRef.current) && overpayRef.current) ||
+        null;
+      if (!activeContainer) return;
+      const focusable = Array.from(
+        activeContainer.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey) {
+        if (!active || active === first || !activeContainer.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !activeContainer.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleTab);
+    return () => document.removeEventListener("keydown", handleTab);
+  }, [overpayOpen, drivePickerOpen]);
 
   const handleClose = () => {
     setAmount("");
@@ -310,6 +353,7 @@ export function PaymentRecordModal({ invoice, businessId, onClose, onSubmit, loa
       footer={
         overpay ? (
           <div
+            ref={overpayRef}
             role="alertdialog"
             aria-labelledby="payment-overpay-title"
             aria-describedby="payment-overpay-detail"
@@ -521,6 +565,10 @@ export function PaymentRecordModal({ invoice, businessId, onClose, onSubmit, loa
             onClick={() => setShowDrivePicker(false)}
           >
             <motion.div
+              ref={drivePickerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Select Payment Evidence"
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
