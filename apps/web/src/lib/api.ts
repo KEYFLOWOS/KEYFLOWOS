@@ -142,10 +142,13 @@ async function fetchWithRefresh(url: string, init: RequestInit): Promise<Respons
       // sign in again; the retry is a no-op rather than a fix.
       const headers = buildHeaders(init.headers);
       const { Authorization } = getAuthHeaders();
-      // Unconditional set/delete: refreshAccessToken() only returns true after
-      // writing a token, so the absent case is unreachable today — but keeping
-      // the delete means a future change to that contract degrades to an
-      // unauthenticated retry rather than silently replaying a stale header.
+      // Unconditional set/delete. refreshAccessToken() returns true after writing
+      // a token, and also (P240 R1/R2) when another tab of the same user stored
+      // its rotated pair first, in which case it wrote nothing and the stored
+      // token is that tab's: the retry is re-stamped from storage either way. A
+      // stored token can be absent by then (a sign-out in another tab): the
+      // delete makes that an unauthenticated retry rather than a replay of the
+      // stale header.
       if (Authorization) headers.set("Authorization", Authorization);
       else headers.delete("Authorization");
       res = await fetchWithTimeout(url, { ...init, headers });
