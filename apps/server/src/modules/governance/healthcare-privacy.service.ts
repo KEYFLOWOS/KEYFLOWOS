@@ -689,7 +689,7 @@ export class HealthcarePrivacyService {
     });
   }
 
-  private readPolicyFromMetaOrFailClosed(
+  public readPolicyFromMetaOrFailClosed(
     businessId: string,
     metaData: unknown,
   ): HealthcarePrivacyPolicy {
