@@ -62,6 +62,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { RequireAuth } from "../require-auth";
+import { consoleErrors } from "@/test/console-errors";
 
 // ── tokens shaped like Supabase's (header.payload.signature, base64url) ───
 
@@ -405,7 +406,6 @@ describe("FU-REQUIRE-AUTH-REMOUNT repair: the boundary's other paths", () => {
 
   it("S12 an unmount while /identity/me is on its way: a late 401 neither redirects nor updates state", async () => {
     meAnswerFor = () => "hang";
-    const err = vi.spyOn(console, "error").mockImplementation(() => {});
     const { unmount } = render(<App />);
     await settle();
     unmount();
@@ -413,7 +413,7 @@ describe("FU-REQUIRE-AUTH-REMOUNT repair: the boundary's other paths", () => {
     await settle();
     expect(nav.router.replace).not.toHaveBeenCalled();
     expect(window.localStorage.getItem("kf_token"), "the session is not cleared by a stale answer").toBe(TOKEN_A);
-    expect(err).not.toHaveBeenCalled();
+    expect(consoleErrors()).toEqual([]);
   });
 
   it("S13 a 401 with a refresh token: the refreshed token is verified and stored, no sign-out", async () => {

@@ -59,6 +59,7 @@ vi.mock("@/hooks/use-module-events", () => ({ useModuleEmit: () => emit }));
 vi.mock("sonner", () => ({ toast }));
 
 import { useStoreData } from "../use-store-data";
+import { allowConsoleError } from "@/test/console-errors";
 
 const product = (biz: string, n = 1) => ({ id: `p_${biz}_${n}`, name: `Item ${n} of ${biz}`, price: 5, currency: "TTD", category: "PRODUCT", isActive: true });
 const graphOf = (biz: string, live: string[] = []) => ({
@@ -91,7 +92,6 @@ beforeEach(() => {
   client.createService.mockImplementation(async () => ok({ id: "svc_new" }));
   client.deleteService.mockImplementation(async () => ok({}));
   api.apiGet.mockImplementation(async () => ({ data: null, error: null }));
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
@@ -172,6 +172,8 @@ describe("SEC-R7-m1 / MIN-B: a load closure for A starting after B's load has ru
       if (biz === B) throw new Error("services read failed");
       return ok([]);
     });
+    // P297: B's failing load is the case, and the hook logs it
+    allowConsoleError(/^Failed to load store data: Error: services read failed/);
     const hook = await loadA();
     await settle();
     const loadOfA = hook.result.current.loadData;
