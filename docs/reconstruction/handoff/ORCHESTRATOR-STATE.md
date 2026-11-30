@@ -1,7 +1,9 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-11-30 ~07:20 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code), after
-**Wave M149 merged (PR #376, main `15215f3ec`, 07:12 UTC): P305d + P317b + P419. V1 hard blockers: 41 / 41.** P421 RETURNED (CONFIRMED x2). KEY audit: `docs/key/KEY-AUDIT-2026-11-30.md`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
+Last written: 2026-11-30 ~09:45 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `7e35025ad`:
+Wave M149 (#376, V1 41/41), M150 (#378, Antigravity, server crypto) and **M151 (#380, P421 + P262 + P270)** merged.
+**Wave M153 PR #382 open** (S6 P339 + S5 P371/P319/P327, dual CONFIRMED); it enqueues after Antigravity's M152 (#381).
+KEY audit: `docs/key/KEY-AUDIT-2026-11-30.md`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
 Rewrite in place on every merge, packet return or owner ruling; never append. What you remove stays in git history
 and on issues #80 and #273.
 
@@ -18,7 +20,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-11-30 ~07:20 UTC)
+## 0. Current state: the next session starts here (2026-11-30 ~09:45 UTC)
 
 **Control room: issue #273** (continuation of #80, which is full and read-only). Post with `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/273/comments -F body=@<file>`. Wherever this file, CLAUDE.md or the agent-memory docs say "#80" for posting, read #273.
 
@@ -28,11 +30,11 @@ pushed `pkt/V1-*` branches. No local branch, worktree, log or agent of this sess
 **Orchestrator:** the Claude lane runs from `session_01TnVBvFAnsdkiqtdcH2kV3W` since 2026-11-30 ~01:15 UTC (back from quota). The
 earlier orchestrator session `session_017o9EBfFipLMDKriFTiae7Y` and its hourly check are not assumed to be running.
 
-**State:** main `15215f3ec` (Wave M149 #376 merged 2026-11-30 07:12 UTC, all CI green at the exact head, first-shot merge
-queue). **All 41 V1 hard blockers are merged.** P317b's Security Scan now hard-fails on any high advisory (`pnpm audit
---audit-level high` exit 0 on main). Production still runs `f5d58ef7` (16 Nov); under D-321 the owner redeploys only after
-every launch-track packet has merged (D-290 env set; Q50 query first). Next: the owner's Phase 1 (sweep of returned
-branches + Tier 1 hardening, lane split #273 7268532172).
+**State:** main `7e35025ad` (M151 #380 merged 09:18 UTC). All 41 V1 hard blockers merged (M149). Waves alternate with
+Antigravity, one in the merge queue at a time (D-272): M150 (theirs) → M151 (ours) → M152 #381 (theirs, in queue) →
+M153 #382 (ours: after #381 merges, merge main into `wave/v1-wave-m153` (both touch `ci-cd.yml`'s e2e-mocked list),
+re-verify the record with `verify-agent-control-wave.mjs`, then `gh api -X PUT repos/KEYFLOWOS/KEYFLOWOS/pulls/382/ccr/auto_merge -f merge_method=merge`).
+Production still runs `f5d58ef7`; redeploy is the owner's call (D-321).
 
 **Board numbering (D-297):** Claude-lane rows number from P200 up; Antigravity keeps its own sequence below 200. Claude
 waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upward and Antigravity M100 upward). Server follow-ups found in Claude reviews become Antigravity board rows. Before taking a D-number or P-row, check #273 and the board for the highest in use (rulings reach D-340, rows P375).
@@ -61,14 +63,22 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 
 ### 0.2 Claude packets in flight (heads as of this file)
 
-| Packet | Branch @ head | State | Next |
+| Wave / packet | Branch @ head | State | Next |
 | --- | --- | --- | --- |
-| **P421** FU-ONBOARDING-CHAT-TEARDOWN-RACE + 4 sibling timer sites (the M149 proof flake) | `packet/p421-teardown-race` @ `cca629902` (on main `d24cddb6a`) | **RETURNED** #273 7271370286; CONFIRMED x2 (R2); 5 new test files, 12 cases; tsc 0 | Own wave from main `15215f3ec` (merge main, re-prove) |
+| **M153** S6 P339 + S5 P371/P319/P327 | `wave/v1-wave-m153` @ `5e8756630` (reviewed `d18c57fab`), PR #382 | dual CONFIRMED (3 rounds); web 5866 pass, tsc 0, mocked e2e 18/18 | Enqueue after M152 |
+| S6 compact | `pkt/V1-SWP-UI-COPY-compact` | in M153 | — |
+| S5 compact | `pkt/V1-S5-compact` | in M153 | — |
 
-Merged in M149 (#376 `15215f3ec`): P305d (`e4668ffd4`), P317b (`a9f0b9bfe`), P419 (`6e842bc4d`). New follow-up rows: P426
-(pay-link poll stops on a rejected read, pre-existing), P427 (onboarding restore rejection re-thrown, NIT).
+Merged today: M149 (P305d, P317b, P419), M151 (P421, P262, P270). New rows: P426-P430.
 
-**After M149 — Claude-lane Phase 1 sweep (plan #273 7268687162):**
+**Lessons (2026-11-30):** (1) after merging main into an old packet branch, check every auto-merged file the packet
+touches against main's commits: P309d silently rewrote a load effect and dropped a packet's reads (only tests caught
+it). (2) The P287 Playwright census reports one unwired spec at a time: wire every new `apps/web/e2e/*.spec.ts` into
+e2e-mocked and run it locally (`PW_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium E2E_WEB_COMMAND=standalone`, after a
+build with `NEXT_PUBLIC_API_BASE_URL=http://api.test.local`). (3) Enabling auto-merge on a PR that is `dirty` enqueues
+and immediately dequeues it; merge main first.
+
+**Claude-lane Phase 1 sweep (plan #273 7268687162). Remaining after M153: S1 (P240+P241), S2 (P338, P348), S4 (P347, P31, P243), S3 (P323), then web Tier 1.**
 - **S1 (security) RETURNED, CONFIRMED x2:** P240 + P241 together on `pkt/V1-FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT` @ `82ed50994` (#273 7269137200), 24 files; compact to RED+FIX per packet before the merge queue.
 - **Next:**
   - ~~S2 money~~ **RETURNED, CONFIRMED x2** (#273 7269617773): P338 `34e80c1ad`, P348 `ad4931b8d`, P262 `652c80211`, P270 `e5cd1eb3d`; 22 files; rebuild the combined build from the packet heads at wave time. New row P422.
