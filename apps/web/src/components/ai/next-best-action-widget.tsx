@@ -144,7 +144,7 @@ export function NextBestActionWidget({ businessId, compact = false }: NextBestAc
     };
   }, [businessId]);
 
-  const loading = refreshing || (Boolean(businessId) && loadedBusinessId !== businessId);
+  const loading = Boolean(businessId) && (refreshing || loadedBusinessId !== businessId);
   const dismiss = (id: string) => setDismissed((s) => new Set([...s, id]));
   const visible = actions.filter((a) => !dismissed.has(a.id));
 

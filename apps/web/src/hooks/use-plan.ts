@@ -64,7 +64,7 @@ const CACHE_TTL = 5 * 60 * 1000;
 
 export function usePlan(): UsePlanResult {
   const [data, setData] = useState<PlanData | null>(planCache.data);
-  const [manualLoading, setManualLoading] = useState(!planCache.data);
+  const [manualLoading, setManualLoading] = useState(false);
   const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(() =>
     planCache.data ? planCache.businessId : null,
   );
@@ -161,7 +161,7 @@ export function usePlan(): UsePlanResult {
     };
   }, [businessId]);
 
-  const loading = manualLoading || (Boolean(businessId) && loadedBusinessId !== businessId);
+  const loading = Boolean(businessId) && (manualLoading || loadedBusinessId !== businessId);
   const plan = (data?.plan?.id ?? "FREE") as PlanTier;
 
   const checkFeature = useCallback((featureKey: string) => {

@@ -85,7 +85,8 @@ export function useContactSearch({
   const results = localResults ?? remoteResults;
   const loading =
     !initialContacts &&
-    (searchLoading || (Boolean(businessId) && loadedBusinessId !== businessId));
+    Boolean(businessId) &&
+    (searchLoading || loadedBusinessId !== businessId);
 
   return { results, search, setSearch, loading };
 }

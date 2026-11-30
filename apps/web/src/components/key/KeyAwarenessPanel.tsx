@@ -222,7 +222,7 @@ export function KeyAwarenessPanel({
     };
   }, [businessId, keyEnabled, fetchKey]);
 
-  const loading = !fetchKey || manualLoading || loadedKey !== fetchKey;
+  const loading = Boolean(fetchKey) && (manualLoading || loadedKey !== fetchKey);
 
   const visible = useMemo(
     () => (filter === "all" ? items : items.filter((i) => i.kind === filter)).slice(0, limit),

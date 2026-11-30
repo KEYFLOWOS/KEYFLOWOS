@@ -38,21 +38,48 @@ export const PROTECTED_RULES = Object.freeze([
 ]);
 
 /**
- * Parse a semver string (optionally prefixed with `^`, `~`, `=`, `>=`, or
- * followed by prerelease/peer-dep metadata) into `[major, minor, patch]`.
- * Returns `null` if invalid or a loose wildcard (`*`, `latest`, `x`).
+ * Parse a single semver pin/range specifier (optionally prefixed with `^`, `~`,
+ * `=`, `>=`, with optional prerelease/build metadata) into
+ * `[major, minor, patch, prerelease]`.
+ * Returns `null` for loose wildcards (`*`, `latest`, `x`) or compound ranges
+ * (`||`, whitespace-separated comparators, hyphen ranges).
  */
 export function parseSemverFloor(raw) {
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
-  const match = /^(?:\^|~|>=|=)?\s*(\d+)\.(\d+)\.(\d+)(?:$|[(\s+-])/.exec(trimmed);
+  const match =
+    /^(?:\^|~|>=|=)?\s*(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.exec(
+      trimmed,
+    );
   if (!match) return null;
-  return [Number(match[1]), Number(match[2]), Number(match[3])];
+  return [Number(match[1]), Number(match[2]), Number(match[3]), match[4] ?? null];
 }
 
 export function compareSemver(a, b) {
   for (let i = 0; i < 3; i += 1) {
     if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  const aPre = a[3] ?? null;
+  const bPre = b[3] ?? null;
+  if (aPre === bPre) return 0;
+  if (aPre === null) return 1;
+  if (bPre === null) return -1;
+  const aParts = aPre.split('.');
+  const bParts = bPre.split('.');
+  const len = Math.max(aParts.length, bParts.length);
+  for (let i = 0; i < len; i += 1) {
+    if (i >= aParts.length) return -1;
+    if (i >= bParts.length) return 1;
+    const aNum = /^\d+$/.test(aParts[i]);
+    const bNum = /^\d+$/.test(bParts[i]);
+    if (aNum && bNum) {
+      const diff = Number(aParts[i]) - Number(bParts[i]);
+      if (diff !== 0) return diff;
+    } else if (aNum !== bNum) {
+      return aNum ? -1 : 1;
+    } else if (aParts[i] !== bParts[i]) {
+      return aParts[i] < bParts[i] ? -1 : 1;
+    }
   }
   return 0;
 }
@@ -70,8 +97,9 @@ export function validateWebPackageJson(pkg) {
     return problems;
   }
   if (compareSemver(parsed, MIN_ESLINT_CONFIG_NEXT) < 0) {
+    const versionStr = `${parsed.slice(0, 3).join('.')}${parsed[3] ? `-${parsed[3]}` : ''}`;
     problems.push(
-      `apps/web/package.json eslint-config-next "${raw}" (${parsed.join('.')}) is older than ${MIN_ESLINT_CONFIG_NEXT.join('.')}`,
+      `apps/web/package.json eslint-config-next "${raw}" (${versionStr}) is older than ${MIN_ESLINT_CONFIG_NEXT.join('.')}`,
     );
   }
   return problems;
@@ -79,7 +107,7 @@ export function validateWebPackageJson(pkg) {
 
 /**
  * Extract resolved package versions from `pnpm-lock.yaml` `packages:` entries
- * (`  <pkgName>@<version>:`) and importer `apps/web` `devDependencies`.
+ * (`  <pkgName>@<version>:`).
  */
 export function extractLockfileVersions(lockfileText, pkgName) {
   const escaped = pkgName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -293,6 +321,38 @@ describe('P309 (FU-LINT-RULES-UPGRADE): eslint-config-next >= 16.4.6 and react-h
     ].join('\n');
     const hooks701Problems = validateLockfile(hooks701Lockfile);
     assert.equal(hooks701Problems.length, 1, 'expected eslint-plugin-react-hooks@7.0.1 to fail');
+
+    const compoundRangeProblems = validateWebPackageJson({
+      devDependencies: { 'eslint-config-next': '^16.4.6 || ^15.0.0' },
+    });
+    assert.ok(
+      compoundRangeProblems.length > 0,
+      'expected compound range "^16.4.6 || ^15.0.0" to fail package.json validation',
+    );
+    assert.equal(parseSemverFloor('>=16.4.6 <17.0.0'), null, 'expected whitespace range to be rejected');
+    assert.equal(parseSemverFloor('16.4.6 - 17.0.0'), null, 'expected hyphen range to be rejected');
+
+    const prereleasePkgProblems = validateWebPackageJson({
+      devDependencies: { 'eslint-config-next': '16.4.6-canary.0' },
+    });
+    assert.ok(
+      prereleasePkgProblems.length > 0,
+      'expected prerelease "16.4.6-canary.0" to fail package.json validation',
+    );
+
+    const prereleaseLockfile = [
+      'packages:',
+      '  eslint-config-next@16.4.6-canary.0:',
+      '    resolution: {integrity: sha512-stub}',
+      '  eslint-plugin-react-hooks@7.1.1-rc.1:',
+      '    resolution: {integrity: sha512-stub}',
+    ].join('\n');
+    const prereleaseLockProblems = validateLockfile(prereleaseLockfile);
+    assert.equal(
+      prereleaseLockProblems.length,
+      2,
+      `expected 2 prerelease lockfile failures, got: ${prereleaseLockProblems.join('; ')}`,
+    );
 
     const disabledRuleConfig = `
       export default [

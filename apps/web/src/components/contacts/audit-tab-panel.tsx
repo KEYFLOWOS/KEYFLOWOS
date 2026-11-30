@@ -173,7 +173,7 @@ export function AuditTabPanel({ businessId, contactId }: AuditTabPanelProps) {
     };
   }, [businessId, resetPath]);
 
-  const loading = manualLoading || (Boolean(businessId) && loadedPath !== resetPath);
+  const loading = Boolean(businessId) && (manualLoading || loadedPath !== resetPath);
 
   const grouped = useMemo(() => {
     const out: Array<{ day: string; items: ContactAuditEntry[] }> = [];

@@ -83,7 +83,7 @@ export function DealsTabPanel({ contact, businessId }: Props) {
     };
   }, [businessId, contact.id, fetchKey]);
 
-  const loading = !fetchKey || manualLoading || loadedKey !== fetchKey;
+  const loading = Boolean(fetchKey) && (manualLoading || loadedKey !== fetchKey);
 
   const handleMove = async (dealId: string, stageId: string) => {
     if (!businessId) return;

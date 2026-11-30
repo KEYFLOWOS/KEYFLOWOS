@@ -176,7 +176,7 @@ export function KeySuggestionCards({
     };
   }, [businessId, maxCards, fetchKey]);
 
-  const loading = manualLoading || (Boolean(fetchKey) && loadedKey !== fetchKey);
+  const loading = Boolean(fetchKey) && (manualLoading || loadedKey !== fetchKey);
 
   /* ---------------------------------------------------------------- */
   /*  Handle "Do it"                                                    */

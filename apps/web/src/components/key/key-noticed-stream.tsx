@@ -81,7 +81,7 @@ export function KeyNoticedStream({ businessId, limit = 6 }: KeyNoticedStreamProp
     };
   }, [businessId, limit, fetchKey, load]);
 
-  const loading = manualLoading || (Boolean(fetchKey) && loadedKey !== fetchKey);
+  const loading = Boolean(fetchKey) && (manualLoading || loadedKey !== fetchKey);
 
   return (
     <section

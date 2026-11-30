@@ -25,6 +25,7 @@ const GenomeContext = createContext<GenomeContextValue | null>(null);
 
 export function GenomeProvider({ children }: { children: ReactNode }) {
   const businessId = getStoredBusinessId();
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
   const [state, setState] = useState<{
     forBusinessId: string | null;
     genome: GenomeIntegrityResult | null;
@@ -40,6 +41,17 @@ export function GenomeProvider({ children }: { children: ReactNode }) {
   });
   const reqSeqRef = useRef(0);
   const inFlightRef = useRef<{ businessId: string; seq: number } | null>(null);
+
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setState({
+      forBusinessId: businessId,
+      genome: null,
+      loading: false,
+      error: null,
+      hasLoaded: false,
+    });
+  }
 
   // Invalidate any in-flight genome fetch when the active business changes.
   useEffect(() => {
