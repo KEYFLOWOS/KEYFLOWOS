@@ -90,12 +90,17 @@ describe('V2-BETA-CONVERGENCE-PLAN.json integrity', () => {
         assert.ok(stageIds.has(sid), `horizon ${horizon.id} references unknown stage ${sid}`);
       }
     }
+    const bizToEngines = new Map(plan.beta_businesses.map((b) => [b.id, new Set(b.required_engines)]));
     const engineToBiz = new Map();
     for (const eng of plan.engines) {
       assert.ok(stageIds.has(eng.stage), `engine ${eng.id} references unknown stage ${eng.stage}`);
       engineToBiz.set(eng.id, new Set(eng.businesses));
       for (const bid of eng.businesses) {
         assert.ok(bizIds.has(bid), `engine ${eng.id} references unknown business ${bid}`);
+        assert.ok(
+          bizToEngines.get(bid)?.has(eng.id),
+          `asymmetric mapping: ${eng.id}.businesses names ${bid}, but ${bid}.required_engines omits ${eng.id}`,
+        );
       }
     }
     for (const biz of plan.beta_businesses) {
