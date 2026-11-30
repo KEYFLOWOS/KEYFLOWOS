@@ -17,7 +17,7 @@
  * shows 'No access' and to ask the business owner, with no score, no checks and no toast.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, within, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, within, waitFor } from "@testing-library/react";
 
 const REFUSAL_READ = "Insufficient permissions: settings requires read access (you have none)";
 
@@ -29,6 +29,7 @@ const api = vi.hoisted(() => ({ apiGet: vi.fn() }));
 vi.mock("@/lib/api", () => api);
 
 import SecurityAuditPage from "../page";
+import { clickAndSettle } from "@/test/settle";
 
 const MFA = {
   id: "mfa-enforcement",
@@ -135,7 +136,7 @@ describe("security audit page: what the audit measured", () => {
   it("[WEB-SAT-04] a failure that is not a refusal keeps the toast and shows no score (control)", async () => {
     api.apiGet.mockResolvedValue({ data: null, error: "Internal server error", status: 500 });
     render(<SecurityAuditPage />);
-    await vi.waitFor(() => expect(toast.error).toHaveBeenCalledWith("Internal server error"));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Internal server error"));
     expect(screen.queryByText(/security score/i)).toBeNull();
     expect(screen.queryByRole("alert")).toBeNull();
   });
@@ -160,7 +161,7 @@ describe("security audit page: a 403 that is not the settings refusal", () => {
       api.apiGet.mockResolvedValueOnce({ data: null, error, status: 403 });
       render(<SecurityAuditPage />);
 
-      await vi.waitFor(() => expect(toast.error).toHaveBeenCalledWith(error));
+      await waitFor(() => expect(toast.error).toHaveBeenCalledWith(error));
       expect(screen.queryByRole("alert"), "no refusal notice").toBeNull();
       expect(screen.queryByText(/no access, ask the owner/i)).toBeNull();
       expect(screen.queryByText(/security score/i)).toBeNull();
@@ -168,7 +169,7 @@ describe("security audit page: a 403 that is not the settings refusal", () => {
       // The owner retries in place once the server can answer again.
       api.apiGet.mockResolvedValueOnce({ data: AUDIT, error: null, status: 200 });
       const rerun = screen.getByRole("button", { name: /run audit/i });
-      fireEvent.click(rerun);
+      await clickAndSettle(rerun); // P297: the audit lands inside act
       await screen.findByText("Multi-factor authentication");
       expect(screen.getByText(/1 of 2 checks passed/)).toBeInTheDocument();
       expect(api.apiGet).toHaveBeenCalledTimes(2);

@@ -326,8 +326,8 @@ async function recordPayment(page: Page, businessId: string, invoiceId: string, 
 test.describe("journey E: invoice and get paid", () => {
   test("E1 the preview total equals the saved total for every mix of discount and tax", async ({ page, request, owner }) => {
     test.setTimeout(8 * 60_000);
-    // Six invoices: the owner moves to Flow (the manual activation the owner may record, D-162) so FREE's monthly cap does not cut the run short.
-    await api(request, owner, "POST", `/subscriptions/businesses/${owner.businessId}/record-payment`, { plan: "FLOW", currency: owner.currency, method: "manual", reference: "journey gate E1" });
+    // Six invoices: the owner starts a FLOW trial (D-335 requires verified payment for paid activation) so FREE's monthly cap does not cut the run short.
+    await api(request, owner, "POST", `/subscriptions/businesses/${owner.businessId}/trial`, { plan: "FLOW", currency: owner.currency });
     const customer = await seedCustomer(request, owner);
     const lines: FormLine[] = [
       { description: "Consulting", quantity: "2", price: "150" },
@@ -584,7 +584,9 @@ test.describe("journey E: invoice and get paid", () => {
         const claim = pay.getByRole("button", { name: /i.?ve paid by bank transfer/i });
         await expect(claim, "/pay/link offers 'I've paid by bank transfer'").toBeVisible();
         await claim.click();
-        await expect(pay.getByText(new RegExp(`let ${owner.businessName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} know|notified`, "i")).first()).toBeVisible();
+        // P301 R2: the reply is the new one, exactly (the old "let <biz> know" and any "notified" no longer pass)
+        await expect(pay.getByRole("heading", { name: "Payment reported" })).toBeVisible();
+        await expect(pay.getByText(`${owner.businessName} has been notified that you paid by bank transfer and will confirm once it arrives.`, { exact: true })).toBeVisible();
       });
 
       await test.step(`Needs you on Today shows the claim; ${answer}`, async () => {
@@ -615,6 +617,9 @@ test.describe("journey E: invoice and get paid", () => {
     const visitor = await anonymousContext(browser, { who: "customer" });
     const pay = await visitor.newPage();
     await pay.goto(`/pay/link/${token}`);
+    // P301 R2: the claim button is shown only once Bank Transfer is chosen (as E8a and E8b do)
+    await expect(pay.getByText(invoice.invoiceNumber).first()).toBeVisible();
+    await pay.getByRole("button", { name: /^bank transfer/i }).filter({ visible: true }).first().click();
     await pay.getByRole("button", { name: /i.?ve paid by bank transfer/i }).click();
     const mailbox = process.env.E2E_STAGING_MAILBOX_URL ?? "";
     expect(mailbox, "E2E_STAGING_MAILBOX_URL (GATE-STAGING-RUN) reads the owner's alert").not.toBe("");

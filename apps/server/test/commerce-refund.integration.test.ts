@@ -502,7 +502,7 @@ beforeAll(async () => {
   const { PaymentsOpsService } = await import('../src/modules/payments/payments-ops.service');
   receiptListener = new InvoiceReceiptListener(commerce, gmailStub as any);
   receivables = new ReceivablesService(moduleRef.get(PrismaService), moduleRef.get(ChartOfAccountsSeederService));
-  paymentsOps = new PaymentsOpsService(moduleRef.get(PrismaService), {} as any, {} as any, {} as any, {} as any);
+  paymentsOps = new PaymentsOpsService(moduleRef.get(PrismaService), {} as any, {} as any, {} as any, {} as any, undefined as never);
 
   app = moduleRef.createNestApplication();
   // Identity attachment only. No guard is overridden.

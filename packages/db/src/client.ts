@@ -3,7 +3,13 @@ import { Pool } from "pg";
 import { PrismaClient, Prisma } from "@prisma/client";
 import { softDelete } from "./middleware/soft-delete";
 import { tokenEncryptionExtension } from "./middleware/token-encryption";
-export { tokenEncryptionKeySource, decryptNestedRecord, ENCRYPTED_FIELDS, classifyStoredToken } from "./middleware/token-encryption";
+export {
+  tokenEncryptionKeySource,
+  isProductionTokenEncryptionEnv,
+  decryptNestedRecord,
+  ENCRYPTED_FIELDS,
+  classifyStoredToken,
+} from "./middleware/token-encryption";
 export type { TokenEncryptionKeyVar, EncryptedModel, TokenEncryptionKeyLabel } from "./middleware/token-encryption";
 
 // Tenant isolation support via AsyncLocalStorage (injected at runtime by apps/server)
@@ -16,24 +22,6 @@ export function setTenantContextProvider(provider: { getCurrentBusinessId: () =>
 function getCurrentBusinessId(): string | undefined {
   return _tenantContextProvider?.getCurrentBusinessId();
 }
-
-// Enable soft delete for all models that include a deletedAt column
-const softDeleteExtension = softDelete([
-  "Business",
-  "Contact",
-  "Product",
-  "Quote",
-  "Invoice",
-  "StaffMember",
-  "Service",
-  "Booking",
-  "SocialPost",
-  "Automation",
-  "Project",
-  "ProjectTask",
-  "Site",
-  "CalendarEvent",
-]);
 
 // Create a connection pool using the DATABASE_URL
 const connectionString = process.env.DATABASE_URL;
@@ -490,34 +478,125 @@ type HookParams = {
   query: (a: never) => Promise<unknown>;
 };
 
-/** One shape for the where-injecting operations; strips the marker on every route. */
+/** One shape for the where-injecting read/delete operations; strips the marker on every route. */
 function scoped(model: string, args: unknown): unknown {
   if (!tenantOperationAllowed(model) || skipRequested(args)) return stripSkipFlag(args);
   return withTenantWhere(args as Record<string, unknown>, activeBusinessId()!);
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function ownKeys(obj: Record<string, unknown>): string[] {
+  return Object.keys(obj);
+}
+
+/**
+ * Normalize a nested `business` relation write on create/createMany/createManyAndReturn/upsert.create.
+ *
+ * Only `{ connect: { id: ... } }` is permitted (preserving the legitimate server
+ * call sites that connect the parent business via relation syntax), and its `id`
+ * is unconditionally forced to the active `businessId`. Every other relation
+ * shape (`connect: { slug }`, `create`, `connectOrCreate`, `disconnect`, `set`,
+ * extra keys, or non-objects) fails closed.
+ */
+function normalizeCreateBusinessRelation(relation: unknown, businessId: string): { connect: { id: string } } {
+  if (!isPlainObject(relation)) {
+    throw new Error('Tenant isolation violation: unsupported nested business relation write under active tenant context');
+  }
+  const relKeys = ownKeys(relation);
+  if (relKeys.length !== 1 || relKeys[0] !== 'connect') {
+    throw new Error('Tenant isolation violation: unsupported nested business relation write under active tenant context');
+  }
+  const connect = relation.connect;
+  if (!isPlainObject(connect)) {
+    throw new Error('Tenant isolation violation: business.connect must specify only { id } under active tenant context');
+  }
+  const connectKeys = ownKeys(connect);
+  if (connectKeys.length !== 1 || connectKeys[0] !== 'id' || typeof connect.id !== 'string' || connect.id.trim() === '') {
+    throw new Error('Tenant isolation violation: business.connect must specify only a non-empty { id } under active tenant context');
+  }
+  return { connect: { id: businessId } };
+}
+
+/**
+ * Reject any `data.businessId` or `data.business` mutation on update/updateMany/
+ * updateManyAndReturn/upsert.update that could reassign a row across tenants or
+ * detach/mutate the Business relation. Same-tenant no-ops (`businessId: active`,
+ * `businessId: { set: active }`, `business: { connect: { id: active } }`) remain valid.
+ */
+function assertUpdateDataTenantSafe(data: unknown, businessId: string): void {
+  if (!isPlainObject(data)) return;
+
+  if (Object.prototype.hasOwnProperty.call(data, 'businessId') && data.businessId !== undefined) {
+    const val = data.businessId;
+    const isSameScalar = typeof val === 'string' && val === businessId;
+    const isSameSet =
+      isPlainObject(val) &&
+      ownKeys(val).length === 1 &&
+      ownKeys(val)[0] === 'set' &&
+      val.set === businessId;
+    if (!isSameScalar && !isSameSet) {
+      throw new Error('Tenant isolation violation: cannot reassign businessId under active tenant context');
+    }
+  }
+
+  if (Object.prototype.hasOwnProperty.call(data, 'business') && data.business !== undefined) {
+    const rel = data.business;
+    const isSameConnect =
+      isPlainObject(rel) &&
+      ownKeys(rel).length === 1 &&
+      ownKeys(rel)[0] === 'connect' &&
+      isPlainObject(rel.connect) &&
+      ownKeys(rel.connect).length === 1 &&
+      ownKeys(rel.connect)[0] === 'id' &&
+      rel.connect.id === businessId;
+    if (!isSameConnect) {
+      throw new Error('Tenant isolation violation: cannot reassign or mutate business relation under active tenant context');
+    }
+  }
+}
+
+/** update / updateMany / updateManyAndReturn: scope `where` AND block cross-tenant `data` reassignment. */
+function scopedUpdate(model: string, args: unknown): unknown {
+  if (!tenantOperationAllowed(model) || skipRequested(args)) return stripSkipFlag(args);
+  const businessId = activeBusinessId()!;
+  const a = (args ?? {}) as Record<string, unknown>;
+  assertUpdateDataTenantSafe(a.data, businessId);
+  return withTenantWhere(a, businessId);
+}
+
 /**
  * Force a row being written into the caller's tenant, overriding whatever
- * businessId the caller supplied.
+ * `businessId` or nested `business: { connect: { id } }` the caller supplied.
  *
  * MEASURED, NOT ASSUMED. Against a real database, with business A's context
  * active, `taxRate.create({ data: { businessId: BIZ_B, ... } })` created the row
- * inside B. The caller named the tenant and the extension had no opinion.
- *
- * A nested `business: { connect: { id } }` and a scalar `businessId` are
- * mutually exclusive in Prisma — supplying both is a validation error. Three
- * call sites in apps/server use the relation form, so those are left alone
- * rather than broken. They are not thereby scoped; the relation form can still
- * name a foreign business, and that is a service-layer concern.
+ * inside B. A nested `business: { connect: { id: BIZ_B } }` and a scalar
+ * `businessId` are mutually exclusive in Prisma; when `business` is present,
+ * `normalizeCreateBusinessRelation` forces `{ connect: { id: businessId } }`
+ * and fails closed on any other relation shape (`slug`, `create`, `connectOrCreate`).
  */
 function withBusinessId(data: unknown, businessId: string): unknown {
   if (!data || typeof data !== 'object') return data;
   if (Array.isArray(data)) return data.map((row) => withBusinessId(row, businessId));
-  if ('business' in (data as Record<string, unknown>)) return data;
-  return { ...(data as Record<string, unknown>), businessId };
+  const rec = data as Record<string, unknown>;
+  if (Object.prototype.hasOwnProperty.call(rec, 'business') && rec.business !== undefined) {
+    if (Object.prototype.hasOwnProperty.call(rec, 'businessId') && rec.businessId !== undefined) {
+      throw new Error('Tenant isolation violation: cannot supply both business and businessId in create data');
+    }
+    return { ...rec, business: normalizeCreateBusinessRelation(rec.business, businessId) };
+  }
+  if (Object.prototype.hasOwnProperty.call(rec, 'business')) {
+    const rest = { ...rec };
+    delete rest.business;
+    return { ...rest, businessId };
+  }
+  return { ...rec, businessId };
 }
 
-/** create / createMany: the row lands in the caller's tenant, whatever it asked for. */
+/** create / createMany / createManyAndReturn: the row lands in the caller's tenant, whatever it asked for. */
 function scopedCreate(model: string, args: unknown): unknown {
   if (!tenantOperationAllowed(model) || skipRequested(args)) return stripSkipFlag(args);
   const a = (args ?? {}) as Record<string, unknown>;
@@ -525,29 +604,52 @@ function scopedCreate(model: string, args: unknown): unknown {
 }
 
 /**
- * upsert: scope the lookup AND force the created row into the caller's tenant.
- *
- * Both halves are required, and for different reasons.
- *
- * The `where` injection is what closes the hole: measured against a real
- * database, `taxRate.upsert({ where: { id: <B's id> }, update: {...} })` under
- * business A's context REWROTE B's row. 154 call sites had that shape.
- *
- * The `create` injection is what keeps the fix from being worse than the bug.
- * A `where` that no longer matches does not make Prisma throw — it makes Prisma
- * take the create branch. Without forcing the tenant there, a refused
- * cross-tenant update would quietly become a cross-tenant INSERT, which is the
- * same breach wearing a different verb.
+ * upsert: scope the lookup, guard `update` against cross-tenant reassignment,
+ * AND force the created row into the caller's tenant.
  */
 function scopedUpsert(model: string, args: unknown): unknown {
   if (!tenantOperationAllowed(model) || skipRequested(args)) return stripSkipFlag(args);
   const businessId = activeBusinessId()!;
   const a = (args ?? {}) as Record<string, unknown>;
+  assertUpdateDataTenantSafe(a.update, businessId);
   return {
     ...a,
     where: { ...((a.where as Record<string, unknown>) ?? {}), businessId },
     create: withBusinessId(a.create, businessId),
   };
+}
+
+/**
+ * Pure dispatcher for all 17 tenant-scoped Prisma query operations.
+ * Exported so unit tests (`packages/db/src/tenant-isolation.spec.ts`) can exercise
+ * the exact same scoping functions wired into the Prisma extensions below.
+ */
+export function scopeTenantQueryArgs(model: string, operation: string, args: unknown): unknown {
+  switch (operation) {
+    case 'findUnique':
+    case 'findUniqueOrThrow':
+    case 'findFirst':
+    case 'findFirstOrThrow':
+    case 'findMany':
+    case 'count':
+    case 'delete':
+    case 'deleteMany':
+    case 'aggregate':
+    case 'groupBy':
+      return scoped(model, args);
+    case 'update':
+    case 'updateMany':
+    case 'updateManyAndReturn':
+      return scopedUpdate(model, args);
+    case 'create':
+    case 'createMany':
+    case 'createManyAndReturn':
+      return scopedCreate(model, args);
+    case 'upsert':
+      return scopedUpsert(model, args);
+    default:
+      throw new Error(`Tenant isolation: unsupported Prisma operation ${JSON.stringify(operation)}`);
+  }
 }
 
 /**
@@ -572,33 +674,20 @@ export function skipTenantIsolation<T extends object>(args: T): T {
 }
 
 /**
- * Tenant isolation extension: auto-injects businessId into WHERE clauses
- * for all read and mutation operations when a tenant context is active.
- * Models without a businessId field (or the tenant root Business model)
- * pass through unchanged.
+ * Tenant isolation extension: auto-injects businessId into WHERE clauses for all
+ * read/delete/update operations, blocks cross-tenant `data.businessId`/`data.business`
+ * reassignment on updates, and forces tenant ownership on creates/upserts when a
+ * tenant context is active. Models without a businessId field (or the tenant root
+ * Business model) pass through unchanged.
  *
- * `__skipTenantIsolation: true` opts one call out, for a query that must
- * legitimately read across businesses — a cross-tenant validation check needs
- * to SEE the foreign row in order to reject it. Scoping such a query does not
- * harden it, it deletes the control and leaves a misleading error in its place.
+ * SEVENTEEN operations are intercepted across `tenantIsolationExtension` (all 13
+ * `$allModels` operations: 5 finds, count, aggregate, groupBy, delete, deleteMany,
+ * update, updateMany, updateManyAndReturn) and `tenantWriteIsolationExtension`
+ * (4 per-model write operations on `BUSINESS_ID_MODELS`: create, createMany,
+ * createManyAndReturn, upsert).
  *
- * FIFTEEN operations are intercepted. The previous ten were the five finds,
- * count, update, updateMany, delete and deleteMany; create, createMany, upsert,
- * aggregate and groupBy were not, and the comment here said so — which is why
- * "add the model to BUSINESS_ID_MODELS" was never the whole fix. The models
- * were already in the set. The operations were not in the extension.
- *
- * All five were measured leaking against a real database on 2026-08-09, under
- * business A's context, at 441 call sites in apps/server:
- *
- *   upsert    (154)  rewrote B's row by its bare id          — cross-tenant WRITE
- *   create     (22)  planted a row inside B                  — cross-tenant WRITE
- *   aggregate (165)  counted both tenants                    — disclosure
- *   groupBy   (100)  returned B's group                      — disclosure
- *
- * What this still does NOT cover, stated so nobody reads more into it:
- * createManyAndReturn, and any write whose tenant is named through a nested
- * `business: { connect: ... }` relation rather than the scalar column.
+ * `skipTenantIsolation(...)` opts one call out (monitored by the shrink-only AST
+ * census in `apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts`).
  */
 const tenantIsolationExtension = Prisma.defineExtension({
   query: {
@@ -622,10 +711,13 @@ const tenantIsolationExtension = Prisma.defineExtension({
         return query(scoped(model, args) as never);
       },
       async update({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return query(scopedUpdate(model, args) as never);
       },
       async updateMany({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return query(scopedUpdate(model, args) as never);
+      },
+      async updateManyAndReturn({ model, args, query }) {
+        return query(scopedUpdate(model, args) as never);
       },
       async delete({ model, args, query }) {
         return query(scoped(model, args) as never);
@@ -644,42 +736,14 @@ const tenantIsolationExtension = Prisma.defineExtension({
 });
 
 /**
- * The three write operations, hooked PER MODEL.
+ * The four write operations (`create`, `createMany`, `createManyAndReturn`,
+ * `upsert`), hooked PER MODEL across `BUSINESS_ID_MODELS`.
  *
- * WHY NOT $allModels
- *
- * Prisma 6.19 types `query.$allModels` with exactly THIRTEEN operation keys —
- * the five finds, update, updateMany, updateManyAndReturn, delete, deleteMany,
- * aggregate, groupBy and count. Every one carries a `where`. A `create` key is
- * rejected outright:
- *
- *   TS2353: Object literal may only specify known properties,
- *           and 'create' does not exist in type '{ $allOperations?: ... }'
- *
- * (The first error was TS7031, implicit-any on the destructured parameters,
- * which reads like Prisma merely failing to infer. Annotating them revealed the
- * real one. The parameters were untyped because the KEY was invalid.)
- *
- * WHY NOT $allOperations EITHER — THE PART THAT COST A BOOT
- *
- * `$allModels.$allOperations` accepts them at runtime; all four leaking tests
- * went green with it. It also STOPPED THE SERVER FROM BOOTING. Measured, with a
- * negative control: chained, `node dist/main.js` produced no output for 45s and
- * the boot gate failed; unchained and rebuilt, the same binary reached listening
- * in 34.5s. It wraps every operation on all 428 models, and the cost of building
- * that lands at startup.
- *
- * Nothing else in the suite could see it. tsc was clean and 3,355 tests passed
- * against a build that never serves a request — which is the sentence
- * app-module-boots.integration.test.ts exists to be able to print.
- *
- * WHAT THIS DOES INSTEAD
- *
- * Names each model explicitly, exactly as middleware/token-encryption.ts does
- * (`query: { business: { create } }`) — per-model extensions accept the full
- * operation set. Built from BUSINESS_ID_MODELS, so it covers the 77 models that
- * have a businessId and no others, and adding a model to that set widens the
- * write scoping automatically rather than silently leaving it behind.
+ * WHY NOT $allModels: Prisma 6.19 types `query.$allModels` with only the 13
+ * `where`-carrying operations above. WHY NOT `$allOperations`: chaining
+ * `$allModels.$allOperations` wraps every operation on all 400+ models and stalls
+ * server boot (`app-module-boots.integration.test.ts`). Per-model hooking on
+ * `BUSINESS_ID_MODELS` covers every tenant-scoped model with minimal startup cost.
  */
 function delegateName(model: string): string {
   return model[0].toLowerCase() + model.slice(1);
@@ -692,16 +756,44 @@ const tenantWriteIsolationExtension = Prisma.defineExtension({
       {
         create: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
         createMany: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
+        createManyAndReturn: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
         upsert: ({ args, query }: HookParams) => query(scopedUpsert(model, args) as never),
       },
     ]),
   ),
 } as never);
 
-// Create and configure Prisma client with soft delete extension
+// Create and configure Prisma client with tenant isolation chained BEFORE soft-delete.
+// In Prisma 6, `$extends(E1).$extends(E2)` executes E1 first on entry: chaining
+// tenantIsolationExtension before softDelete ensures `delete` / `deleteMany` on
+// the 13 soft-delete tenant models inject `where.businessId` (or intentionally
+// strip `skipTenantIsolation`) before softDelete converts them to `update`/`updateMany`
+// against `baseClient`.
 // If adapter is null (no DATABASE_URL), the client still works for type-generation
 // but will throw on actual queries — which is the correct fail-fast behavior.
-export const db = new PrismaClient({ adapter }).$extends(softDeleteExtension).$extends(defaultTakeExtension).$extends(tenantIsolationExtension).$extends(tenantWriteIsolationExtension).$extends(tokenEncryptionExtension);
+const baseClient = new PrismaClient({ adapter });
+const softDeleteExtension = softDelete([
+  "Business",
+  "Contact",
+  "Product",
+  "Quote",
+  "Invoice",
+  "StaffMember",
+  "Service",
+  "Booking",
+  "SocialPost",
+  "Automation",
+  "Project",
+  "ProjectTask",
+  "Site",
+  "CalendarEvent",
+]).forClient(baseClient);
+export const db = baseClient
+  .$extends(tenantIsolationExtension)
+  .$extends(tenantWriteIsolationExtension)
+  .$extends(softDeleteExtension)
+  .$extends(defaultTakeExtension)
+  .$extends(tokenEncryptionExtension);
 
 /**
  * Health-check the database connection.
@@ -726,3 +818,10 @@ export async function dbHealth(): Promise<{ ok: boolean; latencyMs: number }> {
 
 // Re-export generated Prisma types for convenience
 export * from "@prisma/client";
+export {
+  defaultCrmAccessForLevel,
+  resolveCrmAccessFromRecords,
+  resolveCrmModuleLevel,
+  visibilityClause,
+} from "./crm-access";
+export type { CrmAccess, CrmAccessResolution, CrmVisibilityClause } from "./crm-access";

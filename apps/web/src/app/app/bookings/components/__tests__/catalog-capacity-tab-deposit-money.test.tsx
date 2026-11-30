@@ -105,7 +105,6 @@ function referenceDepositCents(priceCents: number, rate: number): number {
 describe("Bookings > Setup: the deposit shown is the deposit billed (SWP-SERVICE-DEPOSIT repair round 1)", () => {
   beforeEach(() => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

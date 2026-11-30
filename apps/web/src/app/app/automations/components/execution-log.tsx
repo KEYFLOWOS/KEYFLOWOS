@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import {
   Clock,
   Zap,
@@ -53,6 +54,7 @@ interface ExecutionLogProps {
 }
 
 export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLogProps) {
+  const router = useRouter();
   const [items, setItems] = useState<ActivityItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -62,10 +64,9 @@ export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLo
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const [retryingId, setRetryingId] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    if (!businessId) return;
+  const fetchExecutionItems = useCallback(async (bid: string) => {
     const results = await Promise.all(
-      AUTOMATION_MODULES.map((mod) => fetchActivityFeed(businessId, { module: mod, limit: 50 }))
+      AUTOMATION_MODULES.map((mod) => fetchActivityFeed(bid, { module: mod, limit: 50 }))
     );
     const executionActions = new Set(["executed", "failed", "skipped"]);
     const allItems: ActivityItem[] = [];
@@ -77,14 +78,29 @@ export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLo
       }
     }
     allItems.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-    setItems(allItems.slice(0, 100));
+    return allItems.slice(0, 100);
+  }, []);
+
+  const load = useCallback(async () => {
+    if (!businessId) return;
+    const nextItems = await fetchExecutionItems(businessId);
+    setItems(nextItems);
     setLoading(false);
-  }, [businessId]);
+  }, [businessId, fetchExecutionItems]);
 
   useEffect(() => {
-    setLoading(true);
-    void load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      const nextItems = await fetchExecutionItems(businessId);
+      if (cancelled) return;
+      setItems(nextItems);
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, fetchExecutionItems]);
 
   async function handleRefresh() {
     setRefreshing(true);
@@ -401,7 +417,7 @@ export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLo
                               };
                               const entityType = item.entityType?.toLowerCase() || "";
                               const base = routeMap[entityType] || "/app";
-                              window.location.href = `${base}/${item.entityId}`;
+                              router.push(`${base}/${item.entityId}`);
                             }}
                           >
                             <ExternalLink className="w-3 h-3" />

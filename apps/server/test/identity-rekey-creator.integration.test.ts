@@ -147,7 +147,7 @@ beforeAll(async () => {
   const { KeyCortexPlannerService } = await import('../src/modules/key-cortex/key-cortex-planner.service');
 
   prisma = new PrismaService();
-  identity = new IdentityService(prisma, {} as any);
+  identity = new IdentityService(prisma, {} as any, undefined as never);
   (identity as any).logger = new Logger('v92d-identity');
 
   // PlannerService.createPlan, as it writes a plan: the AiPlan row for the member it is handed.

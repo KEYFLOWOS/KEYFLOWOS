@@ -86,8 +86,9 @@
  * favourites the member may open. The same finding's data-quality issues and
  * wizard reads, handed off as it.todo, are closed by FU-DATAQUALITY-MASS-ASSIGN's
  * review repair SEC-DQ-1 (CrmDataQualityService.listIssues and wizardQueue apply
- * the member's visibility); the relationship-health at-risk read is still an
- * it.todo hand-off: its contacts come from a service outside both write sets.
+ * the member's visibility); the relationship-health at-risk read hand-off is
+ * closed by P281 FG-SEC-ATRISK-PRIVATE (CrmRelationshipHealthService.listAtRisk
+ * enforces viewer visibility in its where clause).
  *
  * The AI rate limit (checkAiRateLimit: 10 AI calls a minute per business)
  * bounds the AI routes this suite calls: 4 to ai-insight and the recompute,
@@ -99,7 +100,7 @@
  * membership / contact / invoice / quote rows, the real CrmController and
  * CrmAiController and the services the routes here call (CrmService,
  * CrmStatsService, CrmJourneyService, CrmRevenueService, ContactInsightService
- * with BestChannelService, CrmAiService, CrmDataQualityService). Identity is attached by a test middleware from
+ * with BestChannelService, CrmAiService, CrmDataQualityService, CrmRelationshipHealthService). Identity is attached by a test middleware from
  * `x-test-user` exactly as the Supabase-verifying AuthMiddleware would after
  * token verification. Stand-ins: the AI gateway (AiUsageService.callAi) is a
  * recorder whose summary repeats the lifetime value it was given and whose
@@ -166,7 +167,7 @@ const REVENUE_ASC = [...REVENUE_DESC].reverse();
 // ---- the AI gateway recorder (no provider traffic) ---------------------------
 const AI_SUMMARY_MARK = 'v94e recorded AI summary';
 /** POST ai-search (W9-MONEY-RANKING): the filters the recorded model parses out of each query. */
-const NL_SEARCH = {
+const NL_SEARCH: Record<string, { query: string; filters: { sortBy: string; sortOrder?: 'asc' | 'desc' } }> = {
   scoreDesc: { query: 'v94e best leads first', filters: { sortBy: 'score' } },
   scoreAsc: { query: 'v94e weakest leads first', filters: { sortBy: 'score', sortOrder: 'asc' } },
   revenueDesc: { query: 'v94e top payers first', filters: { sortBy: 'revenue', sortOrder: 'desc' } },
@@ -283,6 +284,7 @@ beforeAll(async () => {
   const { BestChannelService } = await import('../src/modules/crm/best-channel.service');
   const { ContactAuditService } = await import('../src/modules/crm/privacy/contact-audit.service');
   const { CrmDataQualityService } = await import('../src/modules/crm/crm-data-quality.service');
+  const { CrmRelationshipHealthService } = await import('../src/modules/crm/crm-relationship-health.service');
 
   // ---- the real services over the real client -------------------------------
   const prisma = { client: db } as any;
@@ -321,7 +323,9 @@ beforeAll(async () => {
       { provide: CrmAiService, useValue: crmAi },
       // W11-CRM-COUNTS-RULING review repairs: the real data-quality reads (GET .../data-quality/stats); the
       // duplicate detector is on no path here.
-      { provide: CrmDataQualityService, useValue: new CrmDataQualityService(prisma, {} as any) },
+      { provide: CrmDataQualityService, useValue: new CrmDataQualityService(prisma, {} as any, undefined as never, undefined as never) },
+      // P281 FG-SEC-ATRISK-PRIVATE: the real relationship-health at-risk read.
+      { provide: CrmRelationshipHealthService, useValue: new CrmRelationshipHealthService(prisma, crmTimeline, crmStats) },
       { provide: EventEmitter2, useValue: events },
     ],
   })
@@ -1154,7 +1158,7 @@ describe('W10-MONEY-SIGNALS-REST: the highlights are worked out from the contact
     }
   }, 60_000);
 
-  const ids = (rows: Array<{ contactId: string }>) => rows.map((row) => row.contactId);
+  const ids = (rows: Array<Record<string, unknown>>) => rows.map((row) => row.contactId);
   const segmentsByKey = (payload: Highlights) => new Map(payload.segments.map((segment) => [segment.key, segment]));
 
   it("SEC-W9MR-1 residual (D-63, D-100): GET .../highlights is worked out from the contacts the viewer may open whenever a visibility rule hides some (visibilityClause, the rule GET contacts/:c applies): a member with revenue read is served no high-potential card, overdue reminder, next action, segment contact or count, timeline entry or service-affinity booking of another member's PRIVATE contact, and a member without revenue read no segment contact or count, timeline entry or service-affinity booking of it either; the owner's highlights are unchanged and name it in every part (W10-MONEY-SIGNALS-REST, D-63, was it.todo)", async () => {
@@ -1593,9 +1597,84 @@ describe('W10-MONEY-SIGNALS-REST: the highlights are worked out from the contact
         expectNoPriv(served, `${user} GET data-quality/wizard`);
       }
     });
-    // SEC-W11CCR-2 hand-off: this read takes its contacts from a service outside this packet's write set; the
-    // visibility clause belongs in its own query (a follow-up packet).
-    it.todo("SEC-W11CCR-2 (D-63) (W11-CRM-COUNTS-RULING review, hand-off): GET .../relationship-health/at-risk (CrmRelationshipHealthService.listAtRisk) serves a STAFF member another member's AT_RISK or DORMANT PRIVATE contact with its id, name, email and phone. The visibility clause belongs in listAtRisk's where (crm-relationship-health.service.ts, outside this packet's write set), so hidden contacts neither show nor take the list's places");
+    // P281 FG-SEC-ATRISK-PRIVATE (SEC-W11CCR-2 hand-off, D-63, D-331): listAtRisk enforces viewer visibility in its where clause.
+    it("SEC-W11CCR-2 (D-63) (P281 FG-SEC-ATRISK-PRIVATE): GET .../relationship-health/at-risk serves each STAFF member (crm read; revenue read and revenue 'none') only the AT_RISK / DORMANT contacts that member may open (c3Team, plus a PRIVATE contact they own or that is shared with them), never another member's unshared PRIVATE contact (c3Priv, older lastContactedAt) whose id, name, email and phone appear nowhere and which does not consume limit=1 slots; the owner's list stays business-wide (both contacts) and ?limit= falls back to default 10", async () => {
+      const origPriv = await db.contact.findUniqueOrThrow({
+        where: { id: ID3.cPriv },
+        select: { relationshipHealth: true, lastContactedAt: true, phone: true, ownerId: true },
+      });
+      const origTeam = await db.contact.findUniqueOrThrow({
+        where: { id: ID3.cTeam },
+        select: { relationshipHealth: true, lastContactedAt: true },
+      });
+      const privPhone = '+18685550911';
+      const shareId = `${P}p281_share_rev_c3priv`;
+      const olderContactedAt = new Date(Date.now() - 90 * 86_400_000);
+      const newerContactedAt = new Date(Date.now() - 60 * 86_400_000);
+
+      try {
+        for (const privHealth of ['AT_RISK', 'DORMANT'] as const) {
+          await db.contact.update({
+            where: { id: ID3.cPriv },
+            data: { relationshipHealth: privHealth, lastContactedAt: olderContactedAt, phone: privPhone, ownerId: origPriv.ownerId },
+          });
+          await db.contact.update({
+            where: { id: ID3.cTeam },
+            data: { relationshipHealth: 'AT_RISK', lastContactedAt: newerContactedAt },
+          });
+
+          // Control: owner sees both (including privPhone), with older c3Priv ranked first (and taking limit=1); empty/whitespace ?limit= falls back to default 10.
+          const ownerAll = (await ok3(ID.owner, 'relationship-health/at-risk')) as Array<{ id: string }>;
+          expect(ownerAll.map((c) => c.id), `owner all (${privHealth})`).toEqual([ID3.cPriv, ID3.cTeam]);
+          expect(JSON.stringify(ownerAll), `owner control includes privPhone (${privHealth})`).toContain(privPhone);
+          const ownerEmptyLimit = (await ok3(ID.owner, 'relationship-health/at-risk?limit=')) as Array<{ id: string }>;
+          expect(ownerEmptyLimit.map((c) => c.id), `owner ?limit= default (${privHealth})`).toEqual([ID3.cPriv, ID3.cTeam]);
+          const ownerSpaceLimit = (await ok3(ID.owner, 'relationship-health/at-risk?limit=%20')) as Array<{ id: string }>;
+          expect(ownerSpaceLimit.map((c) => c.id), `owner ?limit=%20 default (${privHealth})`).toEqual([ID3.cPriv, ID3.cTeam]);
+          const ownerOne = (await ok3(ID.owner, 'relationship-health/at-risk?limit=1')) as Array<{ id: string }>;
+          expect(ownerOne.map((c) => c.id), `owner limit=1 (${privHealth})`).toEqual([ID3.cPriv]);
+
+          for (const user of [ID.rev, ID.noRev]) {
+            expect((await call3(user, `contacts/${ID3.cPriv}`)).status, user).toBe(404);
+            const servedAll = (await ok3(user, 'relationship-health/at-risk')) as Array<{ id: string }>;
+            expect(servedAll.map((c) => c.id), `${user} all (${privHealth})`).toEqual([ID3.cTeam]);
+            expectNoPriv(servedAll, `${user} GET relationship-health/at-risk (${privHealth})`);
+            expect(JSON.stringify(servedAll).includes(privPhone), `${user} leaks c3Priv phone`).toBe(false);
+
+            // Hidden PRIVATE contact must not consume limit=1 slot.
+            const servedOne = (await ok3(user, 'relationship-health/at-risk?limit=1')) as Array<{ id: string }>;
+            expect(servedOne.map((c) => c.id), `${user} limit=1 (${privHealth})`).toEqual([ID3.cTeam]);
+            expectNoPriv(servedOne, `${user} GET relationship-health/at-risk?limit=1 (${privHealth})`);
+            expect(JSON.stringify(servedOne).includes(privPhone), `${user} limit=1 leaks c3Priv phone`).toBe(false);
+          }
+        }
+
+        // Positive PRIVATE access (shared): ContactShare admits ID.rev while ID.noRev stays excluded.
+        await db.contactShare.create({
+          data: { id: shareId, businessId: ID3.biz, contactId: ID3.cPriv, userId: ID.rev, createdBy: ID.owner },
+        });
+        const sharedRev = (await ok3(ID.rev, 'relationship-health/at-risk')) as Array<{ id: string }>;
+        expect(sharedRev.map((c) => c.id), 'STAFF with ContactShare sees shared PRIVATE contact').toEqual([ID3.cPriv, ID3.cTeam]);
+        const unsharedNoRev = (await ok3(ID.noRev, 'relationship-health/at-risk')) as Array<{ id: string }>;
+        expect(unsharedNoRev.map((c) => c.id), 'STAFF without ContactShare still excludes PRIVATE contact').toEqual([ID3.cTeam]);
+        expectNoPriv(unsharedNoRev, 'noRev unshared PRIVATE contact');
+        expect(JSON.stringify(unsharedNoRev).includes(privPhone), 'noRev unshared leaks privPhone').toBe(false);
+        await db.contactShare.deleteMany({ where: { id: shareId } });
+
+        // Positive PRIVATE access (owned): ownerId admits ID.rev while ID.noRev stays excluded.
+        await db.contact.update({ where: { id: ID3.cPriv }, data: { ownerId: ID.rev } });
+        const ownedRev = (await ok3(ID.rev, 'relationship-health/at-risk')) as Array<{ id: string }>;
+        expect(ownedRev.map((c) => c.id), 'STAFF owner sees own PRIVATE contact').toEqual([ID3.cPriv, ID3.cTeam]);
+        const nonOwnerNoRev = (await ok3(ID.noRev, 'relationship-health/at-risk')) as Array<{ id: string }>;
+        expect(nonOwnerNoRev.map((c) => c.id), 'other STAFF still excludes owned PRIVATE contact').toEqual([ID3.cTeam]);
+        expectNoPriv(nonOwnerNoRev, 'noRev other-owned PRIVATE contact');
+        expect(JSON.stringify(nonOwnerNoRev).includes(privPhone), 'noRev other-owned leaks privPhone').toBe(false);
+      } finally {
+        await db.contactShare.deleteMany({ where: { id: shareId } });
+        await db.contact.update({ where: { id: ID3.cPriv }, data: origPriv });
+        await db.contact.update({ where: { id: ID3.cTeam }, data: origTeam });
+      }
+    });
   });
 });
 

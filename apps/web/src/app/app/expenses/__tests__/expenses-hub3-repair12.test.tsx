@@ -179,7 +179,11 @@ const CASES: Case[] = [
       const view = render(<RecurringExpensesPanel businessId={bid} categories={[]} triggerNew={0} />);
       return { rerenderFor: (b) => view.rerender(<RecurringExpensesPanel businessId={b} categories={[]} triggerNew={0} />) };
     },
-    act: async () => { fireEvent.click(await screen.findByRole("button", { name: /Run Now/i })); },
+    act: async () => {
+      const button = await screen.findByRole("button", { name: /Run Now/i });
+      // P297: the click, and the whole of what its handler awaits (the write, the toast, the reload), inside act
+      await act(async () => { fireEvent.click(button); await new Promise((r) => setTimeout(r, 30)); });
+    },
     success: "Expense generated",
     failure: "Failed to run",
     reloadCalls: () => client.fetchRecurringExpenses.mock.calls.filter((c) => c[0] === "biz_A").length,
@@ -191,7 +195,11 @@ const CASES: Case[] = [
       const view = render(<RecurringExpensesPanel businessId={bid} categories={[]} triggerNew={0} />);
       return { rerenderFor: (b) => view.rerender(<RecurringExpensesPanel businessId={b} categories={[]} triggerNew={0} />) };
     },
-    act: async () => { fireEvent.click(await screen.findByRole("button", { name: /^Cancel$/i })); },
+    act: async () => {
+      const button = await screen.findByRole("button", { name: /^Cancel$/i });
+      // P297: the click, and the whole of what its handler awaits (the write, the toast, the reload), inside act
+      await act(async () => { fireEvent.click(button); await new Promise((r) => setTimeout(r, 30)); });
+    },
     success: "Cancelled",
     failure: "Failed to cancel",
     reloadCalls: () => client.fetchRecurringExpenses.mock.calls.filter((c) => c[0] === "biz_A").length,

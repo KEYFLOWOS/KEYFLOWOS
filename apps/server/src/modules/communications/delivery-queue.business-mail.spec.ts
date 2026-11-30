@@ -25,7 +25,11 @@
  * stubbed fetch. No provider traffic.
  */
 import { BadRequestException } from '@nestjs/common';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+// FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts runs isolate:false + sequence.shuffle)
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
 
 const resendSend = vi.hoisted(() => vi.fn(async () => ({ data: { id: 'platform_relay_1' }, error: null })));
 vi.mock('resend', () => ({
@@ -156,7 +160,7 @@ function harness(row: Row) {
         if (where.status && where.status !== row.status) return null;
         return { ...row };
       }),
-      findMany: vi.fn(async () => [{ status: row.status }]),
+      findMany: vi.fn(async (): Promise<Row[]> => [{ status: row.status }]),
     },
     deliveryEvent: {
       create: vi.fn(async ({ data }: Row) => { events.push(data); return data; }),

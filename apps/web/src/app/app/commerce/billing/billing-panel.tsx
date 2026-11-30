@@ -176,19 +176,19 @@ export function BillingPanel({
 }: BillingPanelProps) {
   const router = useRouter();
   const { pushContext, setTaskOrigin, current } = useNavigationContext();
-  const [segment, setSegment] = useState<BillingSegment>(defaultSegment);
+  const [segment, setSegment] = useState<BillingSegment>(activeSegment ?? defaultSegment);
+  const [prevActiveSegment, setPrevActiveSegment] = useState(activeSegment);
   const [savedView, setSavedView] = useState<SavedViewKey>("all_invoices");
   const emitEvent = useModuleEmit();
   const [serverStats, setServerStats] = useState<CommerceStats | null>(null);
   const [schedulesCount, setSchedulesCount] = useState(0);
 
-  useEffect(() => {
+  if (activeSegment !== prevActiveSegment) {
+    setPrevActiveSegment(activeSegment);
     if (activeSegment && activeSegment !== segment) {
-       
       setSegment(activeSegment);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally syncs only when the controlled `activeSegment` prop changes; including local `segment` would re-fire on every internal segment change and overwrite user navigation.
-  }, [activeSegment]);
+  }
 
   useEffect(() => {
     if (!businessId) return;

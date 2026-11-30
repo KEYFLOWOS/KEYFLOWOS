@@ -72,21 +72,24 @@ overrides:
     max_files: 400
     reason: "default for feature branches"
     owner: alice
+    expires: 2099-12-31
   - branch: feature/critical-rebase
     max_commits: 999
     max_files: 999
     reason: "explicit exact entry"
     owner: bob
+    expires: 2099-12-31
   - branch: spike/*
     max_commits: 75
     reason: "spike default"
     owner: alice
+    expires: 2099-12-31
   - branch: refactor/storage-layer
     max_commits: 250
     max_files: 500
     reason: "storage rewrite"
     owner: bob
-    expires: 2026-06-15
+    expires: 2099-12-31
   - branch: legacy/expired-test
     max_commits: 999
     reason: "intentionally expired override for the test suite"
@@ -114,8 +117,11 @@ run "refactor/storage-layer" "$OVERRIDES_FILE"
 assert_eq "max_commits" "250" "$MC"
 assert_eq "max_files"   "500" "$MF"
 
-echo "Test 5: expired override emits ::warning"
+echo "Test 5: expired override is ignored (strict defaults) and emits ::warning"
 run "legacy/expired-test" "$OVERRIDES_FILE"
+assert_eq "expired max_commits" "50"  "$MC"
+assert_eq "expired max_files"   "100" "$MF"
+assert_eq "expired reason"      ""    "$NOTE"
 if [[ -n "$WARN" ]]; then
   echo "  OK   warning emitted: $WARN"
   pass=$((pass + 1))
@@ -152,6 +158,72 @@ echo "Test 8: missing overrides file -> defaults"
 run "anything" "$OVERRIDES_FILE"
 assert_eq "max_commits" "50"  "$MC"
 assert_eq "max_files"   "100" "$MF"
+
+# ---------------------------------------------------------------------------
+# Fixture 4: broad glob overrides must NEVER loosen merge_group queue refs.
+# ---------------------------------------------------------------------------
+cat > "$OVERRIDES_FILE" <<'EOF'
+overrides:
+  - branch: "*/main/*"
+    max_commits: 9999
+    max_files: 9999
+    reason: "Broad glob that would match merge queue ref without guard"
+    owner: test
+    expires: 2099-01-01
+  - branch: "*"
+    max_commits: 8888
+    max_files: 8888
+    reason: "Wildcard"
+    owner: test
+    expires: 2099-01-01
+EOF
+
+echo "Test 9: merge_group queue refs ignore all overrides (including broad globs)"
+run "refs/heads/gh-readonly-queue/main/pr-123-abcdef" "$OVERRIDES_FILE"
+assert_eq "max_commits" "50"  "$MC"
+assert_eq "max_files"   "100" "$MF"
+assert_eq "reason"      ""    "$NOTE"
+run "gh-readonly-queue/main/pr-123-abcdef" "$OVERRIDES_FILE"
+assert_eq "max_commits" "50"  "$MC"
+assert_eq "max_files"   "100" "$MF"
+assert_eq "reason"      ""    "$NOTE"
+
+# ---------------------------------------------------------------------------
+# Fixture 5: expired exact entry not rescued by valid glob; undated/malformed ignored.
+# ---------------------------------------------------------------------------
+cat > "$OVERRIDES_FILE" <<'EOF'
+overrides:
+  - branch: legacy/expired-exact
+    max_commits: 999
+    reason: "expired exact"
+    owner: test
+    expires: 2020-01-01
+  - branch: legacy/*
+    max_commits: 777
+    reason: "valid future glob"
+    owner: test
+    expires: 2099-12-31
+  - branch: feature/undated
+    max_commits: 555
+    reason: "missing expires"
+    owner: test
+  - branch: feature/bad-leap
+    max_commits: 444
+    reason: "impossible calendar date"
+    owner: test
+    expires: 2026-02-29
+EOF
+
+echo "Test 10: expired exact not rescued by valid glob; undated & malformed ignored"
+run "legacy/expired-exact" "$OVERRIDES_FILE"
+assert_eq "expired exact max_commits" "50" "$MC"
+assert_eq "expired exact reason"      ""   "$NOTE"
+run "feature/undated" "$OVERRIDES_FILE"
+assert_eq "undated max_commits" "50" "$MC"
+assert_eq "undated reason"      ""   "$NOTE"
+run "feature/bad-leap" "$OVERRIDES_FILE"
+assert_eq "bad leap max_commits" "50" "$MC"
+assert_eq "bad leap reason"      ""   "$NOTE"
 
 echo
 echo "Results: $pass passed, $fail failed"

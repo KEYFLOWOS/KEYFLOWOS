@@ -12,7 +12,7 @@
  *   - the invoice is read through GET /commerce/public/invoice-link/:token/pay
  *     (the same redacted projection the bare-id read serves; 404 once the
  *     link is deactivated or expired);
- *   - the bank-transfer, cash and Google Pay intents go through POST
+ *   - the bank-transfer and cash intents go through POST
  *     /commerce/public/invoice-link/:token/payment-intent;
  *   - provider returns (WiPay, PayPal, Stripe) come back to this URL and
  *     re-read through the token. When the link has closed by then (paying a
@@ -63,7 +63,6 @@ import {
   MapPin,
   Wallet,
   ArrowRight,
-  Shield,
   Landmark,
   Banknote,
   Copy,
@@ -156,7 +155,7 @@ function creditedOf(poll: PayLinkStatus | undefined | null): number | null {
   return typeof figure === "number" ? figure : null;
 }
 
-type PaymentMethod = "wipay" | "paypal" | "stripe" | "google_pay" | "bank_transfer" | "cash";
+type PaymentMethod = "wipay" | "paypal" | "stripe" | "bank_transfer" | "cash";
 
 function ConfettiParticles() {
   const [particles] = useState(() => {
@@ -292,7 +291,6 @@ function TokenPaymentPageInner() {
   // W5-CREDIT-AWARE-PAY (CR-AR-2): the server's credited figure for a part-credited invoice; null otherwise.
   const [credited, setCredited] = useState<number | null>(null);
 
-  const [googlePayAvailable, setGooglePayAvailable] = useState(false);
 
   const wipayStatus = searchParams.get("status");
   const wipayOrderId = searchParams.get("order_id");
@@ -432,112 +430,11 @@ function TokenPaymentPageInner() {
     loadInvoice();
   }, [payPath, token]);
 
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.PaymentRequest) return;
-    const methods = [{
-      supportedMethods: "https://google.com/pay",
-      data: {
-        environment: process.env.NEXT_PUBLIC_GOOGLE_PAY_ENV === "PRODUCTION" ? "PRODUCTION" : "TEST",
-        apiVersion: 2,
-        apiVersionMinor: 0,
-        allowedPaymentMethods: [{
-          type: "CARD",
-          parameters: {
-            allowedAuthMethods: ["PAN_ONLY", "CRYPTOGRAM_3DS"],
-            allowedCardNetworks: ["VISA", "MASTERCARD", "AMEX"],
-          },
-          tokenizationSpecification: {
-            type: "PAYMENT_GATEWAY",
-            parameters: {
-              gateway: process.env.NEXT_PUBLIC_GOOGLE_PAY_GATEWAY || "example",
-              gatewayMerchantId: process.env.NEXT_PUBLIC_GOOGLE_PAY_MERCHANT_ID || "exampleMerchantId",
-            },
-          },
-        }],
-      },
-    }];
-    const details = { total: { label: "Check", amount: { currency: "USD", value: "0.01" } } };
-    try {
-      const req = new PaymentRequest(methods, details);
-      req.canMakePayment().then((can) => { if (can) setGooglePayAvailable(true); }).catch(() => {});
-    } catch { /* PaymentRequest not supported for Google Pay */ }
-  }, []);
 
-  const handleGooglePay = useCallback(async () => {
-    if (!invoice || !window.PaymentRequest) return;
-    setPaying(true);
-    setStep("processing");
-
-    // W5-CREDIT-AWARE-PAY: what is still owed (net of payments and credit notes), not the total.
-    const invTotal = String(typeof invoice.remaining === "number" ? invoice.remaining : invoice.total ?? 0);
-    const invCurrency = invoice.currency ?? "TTD";
-
-    try {
-      const methods = [{
-        supportedMethods: "https://google.com/pay",
-        data: {
-          environment: process.env.NEXT_PUBLIC_GOOGLE_PAY_ENV === "PRODUCTION" ? "PRODUCTION" : "TEST",
-          apiVersion: 2,
-          apiVersionMinor: 0,
-          merchantInfo: { merchantName: invoice.business?.name || "KeyFlowOS" },
-          allowedPaymentMethods: [{
-            type: "CARD",
-            parameters: {
-              allowedAuthMethods: ["PAN_ONLY", "CRYPTOGRAM_3DS"],
-              allowedCardNetworks: ["VISA", "MASTERCARD", "AMEX"],
-            },
-            tokenizationSpecification: {
-              type: "PAYMENT_GATEWAY",
-              parameters: {
-                gateway: process.env.NEXT_PUBLIC_GOOGLE_PAY_GATEWAY || "example",
-                gatewayMerchantId: process.env.NEXT_PUBLIC_GOOGLE_PAY_MERCHANT_ID || "exampleMerchantId",
-              },
-            },
-          }],
-          transactionInfo: {
-            totalPriceStatus: "FINAL",
-            totalPrice: invTotal,
-            currencyCode: invCurrency,
-            countryCode: "TT",
-          },
-        },
-      }];
-
-      const details = {
-        total: { label: invoice.business?.name || "Payment", amount: { currency: invCurrency, value: invTotal } },
-        displayItems: (invoice.items || []).map((item) => ({
-          label: item.description,
-          amount: { currency: invCurrency, value: String(item.total) },
-        })),
-      };
-
-      const request = new PaymentRequest(methods, details);
-      const response = await request.show();
-      await response.complete("success");
-
-      const res = await apiPost<{ success: boolean }>({
-        path: intentPath,
-        body: { method: "google_pay" },
-      });
-
-      if (res.data?.success) {
-        setOfflineConfirmed(true);
-      } else if (res.rawError?.statusCode === 404) {
-        // V1-46: the link was deactivated or expired since the page loaded.
-        setInvoice(null);
-        setError(LINK_UNAVAILABLE);
-      } else {
-        setError(res.error || "Payment could not be processed");
-      }
-    } catch (err: unknown) {
-      if (!(err instanceof Error) || err.name !== "AbortError") {
-        setError("Google Pay payment was cancelled or failed");
-      }
-    }
-
-    setPaying(false);
-    setStep("review");
-  }, [invoice, intentPath]);
+  // P391 (D-303, D-331): no Google Pay. The page offered it with a placeholder gateway ("example"), told Google's
+  // sheet "success", dropped the card token and posted a Google Pay payment-intent (an offline claim) while saying
+  // "pay in person": the customer was charged nothing after approving a card payment. There is no Google Pay
+  // gateway behind the page, so it offers none, builds no PaymentRequest and posts no such claim.
 
   /**
    * V1-46b: every provider checkout goes through the token route. A 404 means
@@ -592,12 +489,14 @@ function TokenPaymentPageInner() {
       return;
     }
 
-    const returnUrl = encodeURIComponent(window.location.origin + window.location.pathname);
+    const returnUrl = window.location.origin + window.location.pathname;
     const paypalClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "";
     const isLive = paypalClientId.startsWith("A");
     const paypalBase = isLive ? "https://www.paypal.com" : "https://www.sandbox.paypal.com";
-    const approvalUrl = `${paypalBase}/checkoutnow?token=${orderId}&return=${returnUrl}`;
-    window.location.href = approvalUrl;
+    const approvalUrl = new URL("/checkoutnow", paypalBase);
+    approvalUrl.searchParams.set("token", orderId);
+    approvalUrl.searchParams.set("return", returnUrl);
+    window.location.href = approvalUrl.toString();
   }, [invoice, startCheckout]);
 
   const handleStripePay = useCallback(async () => {
@@ -668,9 +567,7 @@ function TokenPaymentPageInner() {
 
     setError(null);
 
-    if (selectedMethod === "google_pay") {
-      await handleGooglePay();
-    } else if (selectedMethod === "wipay") {
+    if (selectedMethod === "wipay") {
       await handleWipayPay();
     } else if (selectedMethod === "paypal") {
       await handlePaypalPay();
@@ -679,7 +576,7 @@ function TokenPaymentPageInner() {
     } else if (selectedMethod === "bank_transfer" || selectedMethod === "cash") {
       await handleOfflinePayment(selectedMethod);
     }
-  }, [selectedMethod, handleGooglePay, handleWipayPay, handlePaypalPay, handleStripePay, handleOfflinePayment]);
+  }, [selectedMethod, handleWipayPay, handlePaypalPay, handleStripePay, handleOfflinePayment]);
 
   const business = invoice?.business;
   const primaryColor = business?.primaryColor || "#F97316";
@@ -898,11 +795,12 @@ function TokenPaymentPageInner() {
                 <CheckCircle2 className="w-10 h-10 text-blue-400" />
               </div>
               <h1 className="text-xl font-bold text-blue-400">
-                {selectedMethod === "bank_transfer" ? "Bank Transfer Noted" : "Cash Payment Noted"}
+                {/* P301 R1 (truthfulness): the customer has just said they paid by transfer; the reply says that */}
+                {selectedMethod === "bank_transfer" ? "Payment reported" : "Cash Payment Noted"}
               </h1>
               <p className="text-sm text-slate-400">
                 {selectedMethod === "bank_transfer"
-                  ? "Please complete the bank transfer using the details provided. The business has been notified of your intent to pay."
+                  ? `${business?.name || "The business"} has been notified that you paid by bank transfer and will confirm once it arrives.`
                   : `Please arrange payment in person with ${business?.name || "the business"}. They have been notified.`}
               </p>
             </div>
@@ -1222,27 +1120,6 @@ function TokenPaymentPageInner() {
                       </button>
                     )}
 
-                    {googlePayAvailable && (
-                      <button
-                        onClick={() => { setSelectedMethod("google_pay"); setError(null); }}
-                        className={`text-left p-4 rounded-xl border-2 transition-all ${
-                          selectedMethod === "google_pay"
-                            ? "bg-white/[0.06] scale-[1.02]"
-                            : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
-                        }`}
-                        style={selectedMethod === "google_pay" ? { borderColor: primaryColor } : {}}
-                      >
-                        <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-3 bg-white/[0.08]">
-                          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
-                            <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z" fill="white"/>
-                          </svg>
-                        </div>
-                        <div className="font-medium text-sm mb-1">Google Pay</div>
-                        <div className="text-xs text-slate-500">Fast & secure checkout</div>
-                        <div className="text-[10px] text-slate-600 mt-2 font-medium">{currency}</div>
-                      </button>
-                    )}
-
                     <button
                       onClick={() => { setSelectedMethod("bank_transfer"); setError(null); }}
                       className={`text-left p-4 rounded-xl border-2 transition-all ${
@@ -1401,14 +1278,6 @@ function TokenPaymentPageInner() {
                           <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                           Processing...
                         </>
-                      ) : selectedMethod === "google_pay" ? (
-                        <>
-                          <svg viewBox="0 0 24 24" className="w-4 h-4 mr-2" fill="none">
-                            <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z" fill="white"/>
-                          </svg>
-                          Pay {formatPrice(amountDue, currency)} with Google Pay
-                          <ArrowRight className="w-4 h-4 ml-2" />
-                        </>
                       ) : selectedMethod === "wipay" || selectedMethod === "paypal" || selectedMethod === "stripe" ? (
                         <>
                           <CreditCard className="w-4 h-4 mr-2" />
@@ -1419,16 +1288,14 @@ function TokenPaymentPageInner() {
                       ) : (
                         <>
                           <Check className="w-4 h-4 mr-2" />
-                          Confirm {selectedMethod === "bank_transfer" ? "Bank Transfer" : "Cash Payment"}
+                          {/* P301 (D-333): the customer's own words for a transfer they have made */}
+                          {selectedMethod === "bank_transfer" ? "I've paid by bank transfer" : "Confirm Cash Payment"}
                         </>
                       )}
                     </Button>
                   )}
 
-                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-600">
-                    <Shield className="w-3 h-3" />
-                    <span>Secure payment processing</span>
-                  </div>
+                  {/* P231 r1 (D-303): no 'Secure payment processing'; the page verifies no such thing. */}
                 </>
               )}
             </div>

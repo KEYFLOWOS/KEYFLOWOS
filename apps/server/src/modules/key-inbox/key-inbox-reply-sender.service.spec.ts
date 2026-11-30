@@ -18,7 +18,7 @@
  *     a fallback would fire if one existed. No provider traffic: Gmail is a stub.
  */
 import { ServiceUnavailableException } from '@nestjs/common';
-import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 
 const resendSend = vi.hoisted(() => vi.fn(async () => ({ data: { id: 'platform_relay_1' }, error: null })));
 /**
@@ -105,7 +105,7 @@ function emailThread(overrides: Record<string, unknown> = {}) {
 const outbound = { id: 'msg_out_1', contentText: 'Thanks, see you Tuesday.', contentHtml: null } as any;
 
 describe('KEY inbox email replies never relay through the platform sender (D-82)', () => {
-  let platformSend: ReturnType<typeof vi.spyOn>;
+  let platformSend: MockInstance;
 
   beforeEach(() => {
     process.env.RESEND_API_KEY = 're_test_d82_not_a_key';

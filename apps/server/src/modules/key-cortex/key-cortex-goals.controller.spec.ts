@@ -71,7 +71,7 @@ describe('KeyCortexGoalsController', () => {
     });
 
     it('rejects goal creation without businessId or title', async () => {
-      await expect(controller.createGoal({ businessId: '', title: '' } as any)).rejects.toThrow(BadRequestException);
+      await expect(controller.createGoal({ businessId: '', title: '' } as any, undefined as never)).rejects.toThrow(BadRequestException);
     });
 
     it('lists goals', async () => {
@@ -125,7 +125,7 @@ describe('KeyCortexGoalsController', () => {
       // and the service resolved it with findUnique on the bare id, so a user of
       // one business could build a plan from another business's goal and read
       // its title and description back in the response.
-      await expect(controller.createPlanFromGoal('goal_1', {})).rejects.toThrow(/businessId is required/);
+      await expect(controller.createPlanFromGoal('goal_1', {}, undefined as never)).rejects.toThrow(/businessId is required/);
       expect(planner.createPlanFromGoal).not.toHaveBeenCalled();
     });
 

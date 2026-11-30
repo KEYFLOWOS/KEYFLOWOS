@@ -131,6 +131,8 @@ function at(iso: string) {
 describe("store hero: no unearned badges", () => {
   it("shows neither 'Verified Business' nor 'Instant Booking' (nothing verified them)", () => {
     renderHero(business(WEEKDAYS_9_TO_5));
+    // P297: the hero itself is shown (the business's name), so the absence is not an empty render
+    expect(pageText(), "the hero did not render").toContain("Pepper Co");
     for (const badge of ["Verified Business", "Instant Booking"]) {
       expect(pageText(), `the hero shows '${badge}'`).not.toMatch(new RegExp(badge, "i"));
     }
@@ -140,6 +142,7 @@ describe("store hero: no unearned badges", () => {
     for (const hours of [null, undefined, {} as BusinessHours]) {
       renderHero(business(hours));
       const text = pageText();
+      expect(text, `hours ${JSON.stringify(hours)}: the hero did not render`).toContain("Pepper Co");
       expect(text, `hours ${JSON.stringify(hours)}: 'Open Now'`).not.toMatch(/open now/i);
       expect(text, `hours ${JSON.stringify(hours)}: an open or closed claim`).not.toMatch(/\bopen\b|\bcloses?\b|\bclosed\b|opens at/i);
       cleanup();
@@ -195,7 +198,11 @@ describe("store hero: the hours as the store saves them (short day keys)", () =>
 describe("trust bar: no unearned badges", () => {
   it("never falls back to 'Guaranteed by KeyFlowOS', with or without today's hours", () => {
     for (const businessHoursToday of [null, undefined, "09:00 – 17:00"]) {
-      render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" businessHoursToday={businessHoursToday} />);
+      const { container } = render(<TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" businessHoursToday={businessHoursToday} />);
+      // P297: with today's hours the bar is shown (and says them); with none it has no line and renders nothing at
+      // all (no fallback badge in its place): each case is checked, not only the absence
+      if (businessHoursToday) expect(pageText(), "the trust bar did not render").toContain(`Today: ${businessHoursToday}`);
+      else expect(container.innerHTML, `hours today ${JSON.stringify(businessHoursToday)}: the bar rendered something`).toBe("");
       for (const badge of UNEARNED) {
         expect(pageText(), `hours today ${JSON.stringify(businessHoursToday)}: '${badge}'`).not.toMatch(new RegExp(badge, "i"));
       }
@@ -274,6 +281,8 @@ describe("order confirmation: no subscribe-to-updates promise, no call to a miss
     const fetchMock = vi.fn(async () => new Response("{}", { status: 404 }));
     vi.stubGlobal("fetch", fetchMock);
     renderOrderConfirmation(null);
+    // P297: the confirmation itself is shown (its order number), so the absences are not an empty render
+    expect(document.body.textContent, "the order confirmation did not render").toContain("ORD-0001");
     expect(screen.queryByRole("button", { name: /notify me/i }), "a 'Notify Me' button").toBeNull();
     expect(screen.queryByText(/get order updates/i), "'Get Order Updates'").toBeNull();
     expect(screen.queryByText(/receive status notifications/i), "a promise of status emails").toBeNull();
@@ -383,7 +392,7 @@ describe("/book/<slug> trust bar: today's hours on the business's clock, or noth
     window.localStorage.clear();
     render(<PublicBookingPage />);
     await screen.findAllByText("Pepper Co");
-    await waitFor(() => expect(screen.getByText("Secure Checkout")).toBeTruthy());
+    await waitFor(() => expect(screen.getByTitle("Wishlist")).toBeTruthy()); // the trust section has rendered
     return pageText();
   }
 

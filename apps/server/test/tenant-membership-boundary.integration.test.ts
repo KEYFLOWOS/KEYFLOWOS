@@ -92,7 +92,7 @@ beforeAll(async () => {
   const { IdentityService } = await import('../src/modules/identity/identity.service');
   const { BusinessGuard } = await import('../src/core/auth/business.guard');
   const prisma = new PrismaService();
-  identity = new IdentityService(prisma as any, {} as any); // BlueprintService unused by team paths
+  identity = new IdentityService(prisma as any, {} as any, undefined as never); // BlueprintService unused by team paths
   guard = new BusinessGuard(prisma as any);
   // The two role-name gates' owner and KEY's team adapter, real over the same Prisma;
   // only collaborators the exercised paths never reach are stubbed.

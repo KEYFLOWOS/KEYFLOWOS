@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 import type { WonLostReason } from "@/lib/client";
 
@@ -16,7 +16,15 @@ export function ReasonPickerModal({ open, kind, reasons, onCancel, onSubmit }: R
   const [reasonId, setReasonId] = useState<string>("");
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
-  useEffect(() => { if (open) { setReasonId(""); setNotes(""); setBusy(false); } }, [open]);
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) {
+      setReasonId("");
+      setNotes("");
+      setBusy(false);
+    }
+  }
   if (!open) return null;
   const filtered = reasons.filter((r) => r.kind === kind);
   const canSubmit = !busy && (reasonId !== "" || notes.trim().length > 0);

@@ -204,7 +204,7 @@ describe('MKA-01: the memberless allowlist is explicit and reviewed', () => {
       expect(NO_MEMBER_LEDGER_WRITE_TOOLS.has(tool), tool).toBe(false);
       const requirement = graphActionRequirement(tool);
       expect(requirement && !('refused' in requirement), `${tool} is mapped`).toBe(true);
-      for (const s of (requirement as { scopes: Array<{ module: string }> }).scopes) {
+      for (const s of (requirement as unknown as { scopes: Array<{ module: string }> }).scopes) {
         expect(['revenue', 'expenses', 'settings', 'team', 'connect', 'ai', 'analytics'], `${tool} ${s.module}`).not.toContain(s.module);
       }
       expect(graphActionModuleScope(tool)?.module, tool).not.toBe('revenue');
@@ -230,10 +230,11 @@ describe('MKA-02/03: every memberless surface is refused a money write and a Boo
   it.each(MEMBERLESS)('MKA-02 RED-BEFORE: %s — executeToolDirectly refuses every money write, Books read and other tool off the list; no service is called', async (_label, action) => {
     const { orchestrator, writes, reads, rec } = orchestratorFor();
     for (const [tool, args] of [...MONEY_WRITES, ...BOOKS_READS, ...OTHER_OFF_LIST]) {
+      const expected = tool === 'payroll_mark_paid' ? /not available in this version/ : REFUSED;
       await expect(
         orchestrator.executeToolDirectly(BIZ, tool, { ...args }, undefined, action ? { ...action } : undefined),
         tool,
-      ).rejects.toThrow(REFUSED);
+      ).rejects.toThrow(expected);
     }
     expect(writes()).toBe(0);
     expect(reads()).toBe(0);
@@ -243,7 +244,8 @@ describe('MKA-02/03: every memberless surface is refused a money write and a Boo
   it.each(MEMBERLESS)('MKA-03 RED-BEFORE: %s — executeToolByName (the phone stream\'s and an inner call\'s door) refuses them too', async (_label, action) => {
     const { orchestrator, writes, reads } = orchestratorFor();
     for (const [tool, args] of [...MONEY_WRITES, ...BOOKS_READS]) {
-      await expect(orchestrator.executeToolByName(BIZ, tool, { ...args }, action ? { ...action } : undefined), tool).rejects.toThrow(REFUSED);
+      const expected = tool === 'payroll_mark_paid' ? /not available in this version/ : REFUSED;
+      await expect(orchestrator.executeToolByName(BIZ, tool, { ...args }, action ? { ...action } : undefined), tool).rejects.toThrow(expected);
     }
     expect(writes()).toBe(0);
     expect(reads()).toBe(0);

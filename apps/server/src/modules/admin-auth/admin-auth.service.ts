@@ -109,6 +109,14 @@ export class AdminAuthService {
 
   async revokeAllTokens(userId: string): Promise<void> {
     await this.redis.set(`admin:user:${userId}:revokedAt`, String(Date.now()));
+    // P361 (FG-PUSH-ROWS-ON-LOGOUT): clear server-side push rows alongside admin logout/revocation.
+    try {
+      await this.prisma.client.pushSubscription.deleteMany({ where: { userId } });
+    } catch (err: unknown) {
+      this.logger.warn(
+        `Push subscription cleanup failed on admin token revocation for ${userId}: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
   }
 
   private verifyPassword(password: string, hash: string): Promise<boolean> {

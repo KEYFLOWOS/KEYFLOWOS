@@ -112,7 +112,7 @@ import { promises as dnsPromises } from 'node:dns';
 import { createHmac } from 'node:crypto';
 import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL.
@@ -513,7 +513,7 @@ afterAll(async () => {
 // W4-IMPORT-SSRF-PIN (ST-38c-2): the link host resolves to a public address
 // (the import then fetches through a dispatcher pinned to it, which the global
 // fetch stand-ins below ignore); any other lookup throws.
-let lookupSpy: ReturnType<typeof vi.spyOn>;
+let lookupSpy: MockInstance;
 beforeAll(() => {
   lookupSpy = vi.spyOn(dnsPromises, 'lookup').mockImplementation((async (hostname: string, options?: { all?: boolean }) => {
     if (hostname !== 'k13b-import.example.test') throw new Error(`unexpected outbound lookup in a test: ${hostname}`);
@@ -562,7 +562,7 @@ describe('NEGATIVE CONTROL: STAFF with crm write but crm_edit none cannot import
   });
 
   describe('import/link (global fetch stood in for two fixed URLs)', () => {
-    let fetchSpy: ReturnType<typeof vi.spyOn>;
+    let fetchSpy: MockInstance;
     const served: Record<string, string> = {
       [LINK_URL_DENIED]: csv([
         { first: `${P}LinkDeniedA`, email: `${P}link-denied-a@test.local` },
@@ -711,7 +711,7 @@ describe('positive control: an OWNER import still works through every route', ()
   });
 
   describe('import/link (global fetch stood in for two fixed URLs)', () => {
-    let fetchSpy: ReturnType<typeof vi.spyOn>;
+    let fetchSpy: MockInstance;
     const served: Record<string, string> = {
       [LINK_URL_OWNER]: csv([
         { first: `${P}LinkOwnerA`, email: `${P}link-owner-a@test.local` },
@@ -921,7 +921,7 @@ describe('import/link settles each row on its own: a refused row is FAILED and t
   const MIX_A = `${P}link-mix-a@test.local`;
   const MIX_C = `${P}link-mix-c@test.local`;
   const TWICE = `${P}link-twice@test.local`;
-  let fetchSpy: ReturnType<typeof vi.spyOn>;
+  let fetchSpy: MockInstance;
   const served: Record<string, string> = {
     [LINK_URL_MIXED]: csv([
       { first: `${P}LinkMixA`, email: MIX_A },
@@ -1222,7 +1222,7 @@ describe('W7-GOOGLE-IMPORT-SCOPE (review finding ST-1): the Google contact impor
     expect(await contactTraces(G.cPrivGoogle)).toEqual(privBefore);
   }
 
-  let fetchSpy: ReturnType<typeof vi.spyOn>;
+  let fetchSpy: MockInstance;
 
   beforeAll(async () => {
     // A crm read-only member and three Google-matched contacts, seeded here so

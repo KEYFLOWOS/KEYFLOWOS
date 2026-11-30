@@ -198,6 +198,7 @@ export async function buildBoundaryFixture(P) {
     db.$queryRawUnsafe(`SELECT * FROM key_action_proposals WHERE business_id ${like(businessId)} ORDER BY created_at`);
   const action = async (id) => {
     const rows = await db.$queryRawUnsafe(`SELECT * FROM key_action_proposals WHERE id = '${id}'`);
+    if (!rows[0]) throw new Error(`key_action_proposals row not found for id=${id}`);
     return rows[0];
   };
 

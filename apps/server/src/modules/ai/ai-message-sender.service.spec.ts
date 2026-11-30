@@ -28,7 +28,11 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Test } from '@nestjs/testing';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
+
+// FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts runs isolate:false + sequence.shuffle)
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
 
 const resendSend = vi.hoisted(() => vi.fn(async () => ({ data: { id: 'platform_relay_1' }, error: null })));
 vi.mock('resend', () => ({
@@ -42,6 +46,7 @@ import { ResponseDraftService } from '../communications/response-draft.service';
 import { SystemEmailService } from '../notifications/system-email.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { GmailService } from '../commerce/gmail.service';
+import { WhatsAppService } from '../whatsapp/whatsapp.service';
 import { TimelineService } from '../timeline/timeline.service';
 
 /** The message the sender returns (and the draft route throws) when the business has no usable Gmail. */
@@ -97,7 +102,8 @@ async function harness(gmail: Row | undefined) {
       { provide: PrismaService, useValue: { client } },
       { provide: EventEmitter2, useValue: events },
       { provide: TimelineService, useValue: timeline },
-      ...(gmail ? [{ provide: GmailService, useValue: gmail }] : []),
+      { provide: GmailService, useValue: gmail },
+      { provide: WhatsAppService, useValue: { sendMessage: vi.fn() } },
     ],
   }).compile();
   const sender = moduleRef.get(AiMessageSenderService);
@@ -105,7 +111,7 @@ async function harness(gmail: Row | undefined) {
 }
 
 describe('AiMessageSenderService email never relays through the platform sender (D-82, SE-1)', () => {
-  let platformSend: ReturnType<typeof vi.spyOn>;
+  let platformSend: MockInstance;
 
   beforeEach(() => {
     process.env.RESEND_API_KEY = 're_test_se1_not_a_key';

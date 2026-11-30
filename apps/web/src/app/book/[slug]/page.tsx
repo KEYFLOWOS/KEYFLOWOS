@@ -171,11 +171,19 @@ function PublicBookingPageInner() {
   // stored cart) and the page offers Try again, which reads again (retryStoreCheck).
   const [storeCheckFailed, setStoreCheckFailed] = useState(false);
   const [storeCheckRetrying, setStoreCheckRetrying] = useState(false);
-  const [storedCart, setCart] = useState<CartItem[]>([]);
+  const [storedCart, setCart] = useState<CartItem[]>(() => (typeof window !== "undefined" && slug ? loadCart(slug) : []));
   const cart = useMemo(() => (storeOffered === true ? storedCart : withoutStoreLines(storedCart)), [storeOffered, storedCart]);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutMode, setCheckoutMode] = useState(false);
-  const [promoCode, setPromoCode] = useState<PromoCode | null>(null);
+  const [promoCode, setPromoCode] = useState<PromoCode | null>(() => (typeof window !== "undefined" && slug ? loadPromoCode(slug) : null));
+  const [prevCartSlug, setPrevCartSlug] = useState(slug);
+  if (slug && slug !== prevCartSlug) {
+    setPrevCartSlug(slug);
+    if (typeof window !== "undefined") {
+      setCart(loadCart(slug));
+      setPromoCode(loadPromoCode(slug));
+    }
+  }
 
   const [success, setSuccess] = useState(false);
   const [paymentFailed, setPaymentFailed] = useState(false);
@@ -437,14 +445,6 @@ function PublicBookingPageInner() {
     };
     loadBusiness();
   }, [slug, readStorefront]);
-
-  useEffect(() => {
-    if (slug) {
-       
-      setCart(loadCart(slug));
-      setPromoCode(loadPromoCode(slug));
-    }
-  }, [slug]);
 
   // WEDGE-HIDE-STORE part 2: `cart` above is what the page shows and checks out; it never holds a product line
   // unless the store checkout is offered. Only a definite answer that is not `true` (storeOffered === false) drops
@@ -764,6 +764,7 @@ function PublicBookingPageInner() {
     return postStorefrontCheckout(slug, payload, checkoutKeyring.keyFor(payload));
   }, [slug, checkoutKeyring, storeOffered]);
 
+  const currentBusinessId = business?.id;
   const handleStoreOrderResult = useCallback((
     storeOrder: StoreOrderResponse | null,
     bookingRefs: BookingRef[],
@@ -858,9 +859,9 @@ function PublicBookingPageInner() {
     setFailedOrderPayload(null);
     clearCheckedOutCart();
     handleRemovePromo();
-    if (business?.id) trackStoreEvent(business.id, 'checkout_complete');
+    if (currentBusinessId) trackStoreEvent(currentBusinessId, 'checkout_complete');
     return false;
-  }, [cart, cartTotal, shippingZones, business?.id, clearCheckedOutCart, handleRemovePromo, slug]);
+  }, [cart, cartTotal, shippingZones, currentBusinessId, clearCheckedOutCart, handleRemovePromo, slug]);
 
   const handleCheckoutSubmit = async (data: {
     serviceBookings: Record<string, ServiceBookingData>;
@@ -1270,6 +1271,8 @@ function PublicBookingPageInner() {
         const showPaymentBadge = trustSectionStyle?.showPaymentBadge !== false;
         return (
           <div key="trust" className="flex items-center justify-between">
+            {/* P231 r1: a wrapper that stays when the bar has no line, so the share and wishlist group keeps its place. */}
+            <div className="min-w-0">
             <TrustBar
               primaryColor={primaryColor}
               secondaryColor={secondaryColor}
@@ -1277,8 +1280,11 @@ function PublicBookingPageInner() {
               completedOrdersCount={completedOrdersCount}
               configuredRails={storefrontConfig?.merchandising?.trustRails}
               showPaymentBadge={showPaymentBadge}
+              slug={slug}
+              currency={cartCurrency}
               businessHoursToday={todaysHoursLabel(business?.businessHours, business?.timezone)}
             />
+            </div>
             <div className="flex items-center gap-2 flex-shrink-0">
               <ShareStoreButton
                 url={pageUrl}

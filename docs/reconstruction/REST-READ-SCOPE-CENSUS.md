@@ -1,69 +1,49 @@
 # REST Read-Side Scope Census (SWP-READ-SCOPE-CENSUS)
 
-Every membership-only `@Get(...)` route under `apps/server/src` (`modules/`, `core/`, and the app root)
+Every membership-only `@Get(...)` and `@Sse(...)` route under `apps/server/src` (`modules/`, `core/`, and the app root)
 that runs a member guard (`AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`) without an enforced
-`@RequireModuleScope` + `ModuleScopeGuard`, plus pinned V1 plan `applied` and `secret-read` GET rows.
-Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01`–`RCEN-04`).
+`@RequireModuleScope` + `ModuleScopeGuard`, plus pinned V1 plan `applied` and `secret-read` rows.
+Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01`–`RCEN-06`).
 
-## Stop-the-Line Secret-Read Findings (Immediate P0 Follow-Up Required)
+## Resolved Stop-the-Line Secret-Read Findings (Mitigated in P145, P149 & P314)
 
-1. **`PortalController.listAccess` (`GET /portal/businesses/:businessId/access`)** — **UNPROTECTED MEMBERSHIP-ONLY SECRET READ.**
-   Runs only `AuthGuard`, `BusinessGuard`, `RateLimitGuard` (no `@RequireModuleScope`, no `ModuleScopeGuard`).
-   `PortalService.list` returns raw `PortalAccess` rows including live 32-byte hex bearer `token`s without applying `portalAccessView`.
-   As `portal-access-view.ts` notes, whoever holds the token reads that contact's invoices, projects, and bookings without logging in.
-   Any STAFF member with `crm:none` / `revenue:none` / `bookings:none` / `projects:none` can harvest every client portal token.
-   **Recommended P0 fix:** gate on `crm:read` and redact `token` via `portalAccessView` unless the caller holds `crm:write`.
+All four stop-the-line secret-read classes previously flagged here are now resolved and pinned by `RCEN-06` (zero `STOP-THE-LINE` entries allowed):
 
-2. **`IntegrationHubController.getDashboard` (`GET /integration-hub/businesses/:businessId/dashboard`)** — **UNREDACTED SECRET FIELDS ON `connect:read` ROUTE.**
-   Although gated on `@RequireModuleScope('connect', 'read')` (which defaults to `none` for all roles), `IntegrationHubService.getDashboard`
-   returns raw `IntegrationConnection` rows (`connection: c ?? null`) including `authData` and `authDataRef` without stripping
-   (unlike `KeyConnectorController.getConnections`, which applies `connectionView`).
-   **Recommended P0 fix:** project `IntegrationConnection` rows through a strict allowlist that strips `authData` and `authDataRef`.
-
-3. **`SupplierController.getSupplierProduct` (`GET /supplier/businesses/:businessId/supplier-products/:supplierProductId`) & `SupplierController.getProductSourceLinks` (`GET /supplier/businesses/:businessId/products/:productId/source-links`)** — **UNSTRIPPED NESTED `SupplierConnection.credentials` RETURN.**
-   Both routes run only `AuthGuard`, `BusinessGuard`, `CrmRateLimitGuard` (no `@RequireModuleScope`, no `ModuleScopeGuard`).
-   `SupplierService.getSupplierProduct` (`include: { supplierConnection: true }`) and `SupplierService.getProductSourceLinks`
-   (`include: { supplierProduct: { include: { supplierConnection: true } } }`) serialize the raw `SupplierConnection.credentials`
-   column (`enc:v1:...`) to any business member without projection/stripping.
-   **Tracked follow-up:** `FU-SUPPLIER-CREDENTIALS-NESTED-INCLUDE` (replace `supplierConnection: true` with an explicit non-secret `select:` and gate on `storefront:read`).
-
-4. **`CommunicationsController.getContent` (`GET /communications/businesses/:businessId/content/:id`), `CommunicationsController.getConnection` (`GET /communications/businesses/:businessId/connections/:id`), & `CommunicationsController.listConnections` (`GET /communications/businesses/:businessId/connections`)** — **UNSTRIPPED NESTED `ChannelDestination.destinationMeta` PAGE `accessToken`.**
-   All three routes run only `AuthGuard` + `BusinessGuard` (no `@RequireModuleScope`, no `ModuleScopeGuard`).
-   `getContent` includes `deliveries: { include: { destination: true } }`, returning raw `ChannelDestination.destinationMeta`
-   (including Facebook/Instagram page `accessToken`) directly to any business member; `getConnection` and `listConnections` call
-   `stripSecrets` on top-level `ChannelConnection.token`/`refreshToken` ONLY, leaving nested `destinations[].destinationMeta` unstripped.
-   **Tracked P0 follow-up:** `FU-COMMS-DESTINATION-META-SECRETS` (apply `stripSecretsFromDestination` to nested `destination`/`destinations` across all three reads and gate on `content:read`).
+1. **`PortalController.listAccess` (`GET /portal/businesses/:businessId/access`)** — **RESOLVED (P145)**: gated on `crm:read` (`ModuleScopeGuard`) and redacts `token` via `portalAccessView` unless the caller holds `crm:write`.
+2. **`IntegrationHubController.getDashboard` (`GET /integration-hub/businesses/:businessId/dashboard`)** — **RESOLVED (P145)**: gated on `connect:read` and projects `IntegrationConnection` through `integrationConnectionView` + `INTEGRATION_CONNECTION_PUBLIC_SELECT` (strips `authData` and `authDataRef`).
+3. **`SupplierController.getSupplierProduct` & `SupplierController.getProductSourceLinks`** — **RESOLVED (P149 + P314)**: `SupplierService` strips `SupplierConnection.credentials` (`select: SUPPLIER_CONNECTION_PUBLIC_SELECT`, P149) and both routes enforce `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` (P314).
+4. **`CommunicationsController.getContent`, `getConnection`, & `listConnections`** — **RESOLVED (P149 + P314)**: `stripConnectionSecrets` / `stripDestinationSecrets` strip top-level tokens, `providerMeta` secrets, and nested `destinationMeta` secrets across all three routes (P149 + P314); `getContent` enforces `@RequireModuleScope('content', 'read')` + `ModuleScopeGuard` (P314); `getConnection` and `listConnections` stay membership-readable per `SWEEP-P0-SCOPES` `[CHN-C02]`/`[CHN-06]`.
 
 ## High-Priority Non-Secret Findings
 
-- **`AiIntelligenceController.getCrossBusinessIntelligence` (`GET /ai/intelligence/cross-business`)** — queries `membership.findMany` across ALL businesses where the caller holds any membership and returns `totalRevenue`, `totalOverdueAmount`, `dealValue`, invoice/contact/booking counts, and dollar-amount insights with **zero per-business module-scope check** (recommended: enforce per-business `revenue:read` / `ai:read` filtering).
+- **`AiIntelligenceController.getCrossBusinessIntelligence` (`GET /ai/intelligence/cross-business`)** — **RESOLVED (P313 `FG-SEC-CROSS-BIZ-REV-ALS`)**: enforces per-business module scopes (`revenue:read`, `crm:read` + D-133 contact visibility, `bookings:read`, `content:read`) and isolates each membership query inside `runWithTenant` so ambient ALS cannot corrupt cross-business metrics.
 - **`SeoController` (all 12 GET routes)** — `SeoAdminGuard` (`modules/seo/seo-admin.guard.ts`) is only a `comingSoon` feature-flag rollout gate (`if (!status.exists || !status.comingSoon) return true;`), NOT a role or module-authority guard; once live, all 12 routes — including `getRevenueAttribution` (`revenue:read`) — are membership-only.
 - **`KeyCortexAuditController` (`auditDecisions`, `auditValues`, `auditAssessment`, `auditAcceptance`)** — BUG-065 class: all 4 audit GET routes run only `AuthGuard` + `BusinessGuard` (recommended: `settings:admin`).
 - **`KeystoreAdminController` (`getStats`, `getAllOrders`, `getOrder`)** — admin-prefixed controller mounted at `/keystore/admin/*` with only `AuthGuard` + `BusinessGuard` (no `AdminGuard`, no `ModuleScopeGuard`; recommended: `settings:admin`).
 - **`FlowController.universalSearch` (`GET /api/flows/businesses/:businessId/search`)** — enforces `revenue:read` on invoices via `memberModuleLevel`, but still queries contacts, bookings, and projects without checking `crm:read`, `bookings:read`, or `projects:read`.
-- **`PresenceController.getDraft` (`GET /site/presence/businesses/:businessId/draft`)** — returns `SitePageDraft.previewToken` to any business member without `content:read`.
+- **`PresenceController.getDraft` (`GET /site/presence/businesses/:businessId/draft`)** — **RESOLVED (P145)**: enforces `@RequireModuleScope('content', 'read')` + `ModuleScopeGuard`.
 - **`TrashController.listTrashed`** — carries an inert `@RequireModuleScope('settings')` (no `ModuleScopeGuard`), though its handler honestly enforces per-model module scope via `readAccess` + `readRefusal` (D-95).
 
 ## Summary
 
-- Total `@Get` routes scanned in `apps/server/src`: **1000**
-- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **921**
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **318**
-- Membership-only `@Get` routes (unenforced population): **603**
-- Total rows pinned in this census: **609** (603 membership-only + 6 pinned enforced `applied`/`secret-read`)
+- Total `@Get` routes scanned in `apps/server/src`: **1001** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
+- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **925** (plus **6** member `@Sse` routes)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **326** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **599** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **615** (599 membership-only GET + 5 membership-only SSE + 11 pinned enforced `applied`/`secret-read`)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 3 |
-| exempt-admin | 27 |
+| applied | 6 |
+| exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
 | exempt-membership | 1 |
-| exempt-own | 12 |
+| exempt-own | 13 |
 | exempt-owner | 1 |
-| exempt-public | 4 |
+| exempt-public | 3 |
 | exempt-system | 10 |
-| open | 439 |
+| open | 441 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -71,10 +51,12 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
 | `CommerceController.listPaymentClaims` | GET | `/commerce/businesses/:businessId/claims` | applied | `revenue:write` — CLAIM-LOOP: enforced via `@RequireModuleScope('revenue', 'write')` + `ModuleScopeGuard` |
+| `EventStreamController.streamEvents` | SSE | `/businesses/:businessId/events/stream` | applied | service-check:canReadStreamEvent — P314 FG-SEC-READ-CENSUS-SECRETS-SSE: per-member SSE reader sight via `readersModuleSight` (`operations:read`, `content:read`, `revenue:read`, `expenses:read`) with fail-closed unknown-event denial |
 | `ReadyToSendController.listDue` | GET | `/commerce/businesses/:businessId/ready-to-send` | applied | service-check:listDue — READY-TO-SEND: per-member module-scoped ready-to-send queue; overdue invoices require `revenue:read` and tomorrow's bookings require `bookings:read` |
+| `RealtimeController.events` | SSE | `/realtime/businesses/:businessId/events` | applied | service-check:canReadRealtimeEvent — P314 FG-SEC-READ-CENSUS-SECRETS-SSE: per-member SSE reader sight via `readersModuleSight` (`operations:read`, `automations:read`, `revenue:read`, `expenses:read` + `requiredModules`) with fail-closed unknown-event denial |
 | `TodayController.getToday` | GET | `/business-command-center/businesses/:businessId/today` | applied | service-check:getToday — TODAY-AGGREGATE (D-57, D-96): per-member module-scoped Today aggregate; Pulse strictly requires `revenue:read`, overdue invoices require `revenue:read`/`revenue:write`, bookings require `bookings:read` |
 
-## Secret-Bearing Reads (Reviewed & Stop-the-Line)
+## Secret-Bearing Reads (Reviewed & Mitigated)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
@@ -82,35 +64,35 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 | `AiController.getAiProviders` | GET | `/ai/businesses/:businessId/ai/providers` | secret-read | reads preferences internally (`service-check:listSelectableProviders`) and returns only `usingOwnKey: boolean` and provider availability metadata; no key leaves the handler |
 | `ApiKeysController.list` | GET | `/api/businesses/:businessId/api-keys` | secret-read | `settings:read` — name, prefix, and scopes only (raw key hashed and returned once at create) |
 | `CommunicationsController.deliverySummary` | GET | `/communications/businesses/:businessId/content/:id/delivery-summary` | secret-read | reads `destination: true` internally (`service-check:getDeliverySummary`) and returns an explicit non-secret summary allowlist; no destination tokens leave the handler; follow-up should gate on `content:read` |
-| `CommunicationsController.getConnection` | GET | `/communications/businesses/:businessId/connections/:id` | secret-read | STOP-THE-LINE FINDING (partial strip): `service-check:stripSecrets` removes top-level `token`/`refreshToken` ONLY and still leaves nested `destinations[].destinationMeta` (with Facebook/Instagram page `accessToken`) unstripped; tracked in `FU-COMMS-DESTINATION-META-SECRETS` (apply `stripSecretsFromDestination` + gate on `content:read`) |
-| `CommunicationsController.getContent` | GET | `/communications/businesses/:businessId/content/:id` | secret-read | STOP-THE-LINE FINDING (unstripped nested include): includes `deliveries: { include: { destination: true } }`, returning raw `ChannelDestination.destinationMeta` (with Facebook/Instagram page `accessToken`) to any business member without scope; tracked in `FU-COMMS-DESTINATION-META-SECRETS` (strip `destinationMeta` + gate on `content:read`) |
+| `CommunicationsController.getConnection` | GET | `/communications/businesses/:businessId/connections/:id` | secret-read | `service-check:stripConnectionSecrets` strips top-level `token`/`refreshToken`, `providerMeta`, and nested `destinations[].destinationMeta` secrets (P149 + P314); stays membership-readable per `SWEEP-P0-SCOPES` `[CHN-C02]`/`[CHN-06]` |
+| `CommunicationsController.getContent` | GET | `/communications/businesses/:businessId/content/:id` | secret-read | `content:read` — enforced via `ModuleScopeGuard` + `@RequireModuleScope('content', 'read')` (P314); `service-check:stripDestinationSecrets` strips nested `deliveries[].destination.destinationMeta` secrets (P149 + P314) |
 | `CommunicationsController.healthSummary` | GET | `/communications/businesses/:businessId/connections/health-summary` | secret-read | reads `channelConnection.findMany` (`service-check:getHealthSummary`) and maps to an explicit non-secret allowlist (`id`, `provider`, `label`, `healthState`, `healthMessage`, `lastCheckedAt`, destination counts); no tokens leave the handler; follow-up should gate on `content:read` |
-| `CommunicationsController.listConnections` | GET | `/communications/businesses/:businessId/connections` | secret-read | STOP-THE-LINE FINDING (partial strip): `service-check:stripSecrets` removes top-level `token`/`refreshToken` ONLY and still leaves nested `destinations[].destinationMeta` (with Facebook/Instagram page `accessToken`) unstripped; tracked in `FU-COMMS-DESTINATION-META-SECRETS` (apply `stripSecretsFromDestination` + gate on `content:read`) |
+| `CommunicationsController.listConnections` | GET | `/communications/businesses/:businessId/connections` | secret-read | `service-check:stripConnectionSecrets` strips top-level `token`/`refreshToken`, `providerMeta`, and nested `destinations[].destinationMeta` secrets (P149 + P314); stays membership-readable per `SWEEP-P0-SCOPES` `[CHN-C02]`/`[CHN-06]` |
 | `CommunicationsController.listDestinations` | GET | `/communications/businesses/:businessId/destinations` | secret-read | `service-check:stripSecretsFromDestination` removes page access tokens and credential keys from `destinationMeta` (SWEEP-P0 CW-2); follow-up should gate on `content:read` |
 | `ConnectorController.getCredentials` | GET | `/connectors/businesses/:businessId/credentials/:type` | secret-read | secret fields answered masked (`check:getMaskedCredentials`, last 4 chars only); form schema stays readable by members (SWEEP-P0 reviewed) |
 | `ConnectorController.getWebhookInfo` | GET | `/connectors/businesses/:businessId/webhook-info/:type` | secret-read | `settings:admin` — returns inbound form webhook signing secret (SWEEP-P0 SEC-1) |
 | `FinanceController.getBankConnection` | GET | `/finance/businesses/:businessId/bank-connections/:id` | secret-read | `service-check:strip` (`BankConnectionService.strip`) removes `accessToken` on the row; follow-up should gate on `revenue:read` |
 | `FinanceController.listBankConnections` | GET | `/finance/businesses/:businessId/bank-connections` | secret-read | `service-check:strip` (`BankConnectionService.strip`) removes `accessToken` on every row (SWEEP-P0 reviewed); follow-up should gate on `revenue:read` |
-| `IntegrationHubController.getDashboard` | GET | `/integration-hub/businesses/:businessId/dashboard` | secret-read | `connect:read` — STOP-THE-LINE FINDING (enforced route returns unredacted secrets): `IntegrationHubService.getDashboard` returns raw `IntegrationConnection` rows including `authData` and `authDataRef` without stripping (unlike `KeyConnectorController.getConnections` which uses `connectionView`); immediate P0 fix needed to strip `authData`/`authDataRef` |
+| `IntegrationHubController.getDashboard` | GET | `/integration-hub/businesses/:businessId/dashboard` | secret-read | `connect:read` — enforced via `ModuleScopeGuard`; `service-check:integrationConnectionView` + `INTEGRATION_CONNECTION_PUBLIC_SELECT` strip `authData` and `authDataRef` before returning (P145) |
 | `KeyConnectorController.getConnections` | GET | `/key-connector/connections` | secret-read | `check:connectionView` strips `authData` and `authDataRef` before returning (SWEEP-P0 reviewed); follow-up should gate on `connect:read` |
 | `KeyConnectorController.getProviderDetail` | GET | `/key-connector/providers/:key` | secret-read | `check:connectionView` strips `authData` and `authDataRef` before returning; follow-up should gate on `connect:read` |
 | `KeyConnectorController.getProviders` | GET | `/key-connector/providers` | secret-read | `check:connectionView` strips `authData` and `authDataRef` before returning; follow-up should gate on `connect:read` |
 | `MarketplaceController.getOrderToken` | GET | `/marketplace/businesses/:businessId/orders/:orderId/token` | secret-read | returns app-issued customer order-tracking link token (`token`), answered to members by design (SWEEP-P0 reviewed); follow-up may narrow to `storefront:read` |
-| `PortalController.listAccess` | GET | `/portal/businesses/:businessId/access` | secret-read | STOP-THE-LINE FINDING (unprotected secret read): membership-only (`AuthGuard`, `BusinessGuard`, `RateLimitGuard`, no scope); `PortalService.list` returns raw `PortalAccess` rows including live 32-byte hex bearer `token`s without `portalAccessView` redaction — any STAFF with `crm:none`/`revenue:none` can harvest client portal tokens and open contacts' invoices, projects, and bookings without logging in; immediate P0 fix needed (`crm:read` + redact `token` via `portalAccessView` below `crm:write`) |
-| `PresenceController.getDraft` | GET | `/site/presence/businesses/:businessId/draft` | secret-read | returns `SitePageDraft.previewToken` (app-issued unpublished site draft preview link token) to any business member without scope; follow-up should gate on `content:read` |
+| `PortalController.listAccess` | GET | `/portal/businesses/:businessId/access` | secret-read | `crm:read` — enforced via `ModuleScopeGuard` + `@RequireModuleScope('crm', 'read')`; `service-check:portalAccessView` omits `token` below `crm:write` (P145) |
+| `PresenceController.getDraft` | GET | `/site/presence/businesses/:businessId/draft` | secret-read | `content:read` — enforced via `ModuleScopeGuard` + `@RequireModuleScope('content', 'read')` (P145); returns `SitePageDraft.previewToken` only to `content:read` members |
 | `SocialController.listConnections` | GET | `/social/businesses/:businessId/connections` | secret-read | OAuth `token` and `refreshToken` stripped from every row (`service-check:listConnections`; SWEEP-P0 `CEN-SOC-01`) |
 | `SocialController.oauthAvailability` | GET | `/social/businesses/:businessId/connections/oauth-availability` | secret-read | reads `getPlatformCredentials` internally and returns only `Record<platform, boolean>` availability flags; no secret leaves the handler |
 | `SocialController.recentPosts` | GET | `/social/businesses/:businessId/recent-posts` | secret-read | reads `socialConnection.findMany` internally (`service-check:fetchRecentExternalPosts`) to fetch recent external posts and returns only external post summaries; no OAuth token leaves the handler; follow-up should gate on `content:read` |
 | `SupplierController.getConnection` | GET | `/supplier/businesses/:businessId/connections/:connectionId` | secret-read | credentials stripped (`service-check:getSupplierConnection`; SWEEP-P0 reviewed); follow-up should gate on `storefront:read` |
 | `SupplierController.getConnections` | GET | `/supplier/businesses/:businessId/connections` | secret-read | credentials stripped from every row (`service-check:getSupplierConnections`; SWEEP-P0 reviewed); follow-up should gate on `storefront:read` |
-| `SupplierController.getProductSourceLinks` | GET | `/supplier/businesses/:businessId/products/:productId/source-links` | secret-read | STOP-THE-LINE FINDING (unstripped nested include): `SupplierService.getProductSourceLinks` uses nested `include: { supplierProduct: { include: { supplierConnection: true } } }`, serializing raw `SupplierConnection.credentials` (`enc:v1:...`) to any business member without scope; tracked in `FU-SUPPLIER-CREDENTIALS-NESTED-INCLUDE` (`storefront:read` + explicit non-secret `select:`) |
-| `SupplierController.getSupplierProduct` | GET | `/supplier/businesses/:businessId/supplier-products/:supplierProductId` | secret-read | STOP-THE-LINE FINDING (unstripped nested include): `SupplierService.getSupplierProduct` uses `include: { supplierConnection: true }`, serializing raw `SupplierConnection.credentials` (`enc:v1:...`) to any business member without scope; tracked in `FU-SUPPLIER-CREDENTIALS-NESTED-INCLUDE` (`storefront:read` + explicit non-secret `select:`) |
+| `SupplierController.getProductSourceLinks` | GET | `/supplier/businesses/:businessId/products/:productId/source-links` | secret-read | `storefront:read` — enforced via `ModuleScopeGuard` + `@RequireModuleScope('storefront', 'read')` (P314); explicit `SUPPLIER_CONNECTION_PUBLIC_SELECT` omits `credentials` (P149) |
+| `SupplierController.getSupplierProduct` | GET | `/supplier/businesses/:businessId/supplier-products/:supplierProductId` | secret-read | `storefront:read` — enforced via `ModuleScopeGuard` + `@RequireModuleScope('storefront', 'read')` (P314); explicit `SUPPLIER_CONNECTION_PUBLIC_SELECT` omits `credentials` (P149) |
 | `SupplierController.getSupplierProducts` | GET | `/supplier/businesses/:businessId/connections/:connectionId/products` | secret-read | reads `supplierConnection.findFirst` solely to verify tenant ownership (`service-check:getSupplierProducts`) before querying `supplierProduct`; no supplier credentials leave the handler; follow-up should gate on `storefront:read` |
 | `WebhooksController.deliveries` | GET | `/webhooks/businesses/:businessId/webhooks/:webhookId/deliveries` | secret-read | `settings:read` — receiver URL origin-only below `settings:write` (SEC-3) or for readers who may not receive the webhook's events (SV-5) |
 | `WebhooksController.list` | GET | `/webhooks/businesses/:businessId/webhooks` | secret-read | `settings:read` — signing secret selected for settings admin only (CR-5) and per-webhook event-read check (SV-5); receiver URL origin-only below `settings:write` (SEC-3) |
 | `WhatsAppController.getConfig` | GET | `/whatsapp/businesses/:businessId/config` | secret-read | tokens masked via `WhatsAppService.getConfigView` with `check:isConfigOwner` (R0-SEC2, `whatsapp-config-authority`) |
 
-## Remaining Membership-Only GET Routes by Controller
+## Remaining Membership-Only GET/SSE Routes by Controller
 
 ### `core/connectors/connector.controller.ts` (7)
 
@@ -180,7 +162,7 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `AiIntelligenceController.getCrossBusinessIntelligence` | GET | `/ai/intelligence/cross-business` | open | follow-up: `revenue:read` and `ai:read` (HIGH-PRIORITY: queries `membership.findMany` across ALL businesses where caller holds any membership and returns `totalRevenue`, `totalOverdueAmount`, `dealValue`, invoice/contact/booking counts, and dollar-amount insights with zero per-business module-scope check) |
+| `AiIntelligenceController.getCrossBusinessIntelligence` | GET | `/ai/intelligence/cross-business` | applied | service-check:aggregateForUser — P313 FG-SEC-CROSS-BIZ-REV-ALS: per-membership canonical module scopes (`revenue:read`, `crm:read` + D-133 contact visibility, `bookings:read`, `content:read`) and per-business `runWithTenant` ALS isolation |
 
 ### `modules/ai/ai-usage-admin.controller.ts` (6)
 
@@ -651,6 +633,12 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 | `CrmSequenceController.sequenceAnalytics` | GET | `/crm/businesses/:businessId/sequences/:id/analytics` | open | follow-up: `crm:read` (membership-only read; no enforced module scope) |
 | `CrmSequenceController.sequencesSummary` | GET | `/crm/businesses/:businessId/sequences/analytics/summary` | open | follow-up: `crm:read` (membership-only read; no enforced module scope) |
 
+### `modules/crm/crm.controller.ts` (1)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `CrmController.healthCheck` | GET | `/crm/health` | exempt-admin | guard:AdminGuard (P315: platform super-admin CRM health/cache diagnostics read, not a business member route) |
+
 ### `modules/device/device.controller.ts` (5)
 
 | route | verb | path | disposition | reason |
@@ -818,7 +806,7 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `IdentityController.checkSlugAvailability` | GET | `/identity/businesses/slug-check/:slug` | exempt-public | `OptionalAuthGuard` public business slug availability check; returns boolean availability only |
+| `IdentityController.checkSlugAvailability` | GET | `/identity/businesses/slug-check/:slug` | exempt-own | P315: `AuthGuard`-protected business slug availability check; returns boolean availability + `ownedByYou` only (no tenant business records) |
 | `IdentityController.getAuthAudit` | GET | `/identity/admin/auth-audit` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 | `IdentityController.getBusiness` | GET | `/identity/businesses/:businessId` | exempt-membership | core business profile shared by all business members; `sanitizeBusiness` strips credentials and `withholdBusinessFinanceSettings` withholds finance columns below `revenue:read` (D-205, D-221) |
 | `IdentityController.getBusinessContext` | GET | `/identity/businesses/:businessId/ai-context` | open | follow-up: `ai:read` (full AI business context aggregation currently membership-only) |
@@ -885,10 +873,11 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 | `KeyCortexGoalsController.listGoals` | GET | `//api/v1/cortex/goals` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `KeyCortexGoalsController.listTriggerRules` | GET | `//api/v1/cortex/triggers` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 
-### `modules/key-cortex/key-cortex.controller.ts` (25)
+### `modules/key-cortex/key-cortex.controller.ts` (28)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
+| `KeyCortexController.consciousStream` | SSE | `/api/v1/cortex/conscious/stream` | open | follow-up: `ai:read` (KEY cortex conscious SSE stream; per-session ownership enforced via `check:ownSessionId`) |
 | `KeyCortexController.documentGet` | GET | `/api/v1/cortex/documents/:id` | open | follow-up: `operations:read` (KEY cortex phone/document read currently membership-only) |
 | `KeyCortexController.documentList` | GET | `/api/v1/cortex/documents` | open | follow-up: `operations:read` (KEY cortex phone/document read currently membership-only) |
 | `KeyCortexController.evolutionExplainDecision` | GET | `/api/v1/cortex/evolution/decision` | exempt-guard | guard:CortexMemberAuthorityGuard (member authority guard with per-module filtering) |
@@ -914,6 +903,8 @@ Pinned by `apps/server/src/core/config/rest-read-scope-census.spec.ts` (`RCEN-01
 | `KeyCortexController.phoneHistory` | GET | `/api/v1/cortex/phone/history` | open | follow-up: `operations:read` (KEY cortex phone/document read currently membership-only) |
 | `KeyCortexController.phoneStatus` | GET | `/api/v1/cortex/phone/status` | open | follow-up: `operations:read` (KEY cortex phone/document read currently membership-only) |
 | `KeyCortexController.sandboxTemplates` | GET | `/api/v1/cortex/sandbox/templates` | exempt-system | static list of sandbox code templates; reads no tenant records |
+| `KeyCortexController.streamChat` | SSE | `/api/v1/cortex/chat/stream` | open | follow-up: `ai:read` (KEY cortex chat SSE stream; per-session ownership enforced via `check:ownSessionId`) |
+| `KeyCortexController.streamEvents` | SSE | `/api/v1/cortex/stream` | open | follow-up: `ai:read` (KEY cortex SSE event stream; authenticated caller scoped via `check:requestActorId`) |
 
 ### `modules/keyflow-command/keyflow-command.controller.ts` (2)
 

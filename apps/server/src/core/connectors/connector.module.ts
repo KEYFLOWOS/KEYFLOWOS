@@ -1,4 +1,4 @@
-import { Global, Module } from '@nestjs/common';
+import { Global, Module, forwardRef } from '@nestjs/common';
 import { ConnectorRegistryService } from './connector-registry.service';
 import { ConnectorActivityService } from './connector-activity.service';
 import { ConnectorHealthMonitorService } from './connector-health-monitor.service';
@@ -42,7 +42,7 @@ import {
 
 @Global()
 @Module({
-  imports: [NotificationsModule, KeyInboxModule],
+  imports: [NotificationsModule, forwardRef(() => KeyInboxModule)],
   controllers: [ConnectorController, GoogleSuiteController, FormWebhookController],
   providers: [
     ConnectorRegistryService,

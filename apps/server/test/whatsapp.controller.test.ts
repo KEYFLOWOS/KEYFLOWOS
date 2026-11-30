@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { createHmac } from 'crypto';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { WhatsAppController, WhatsAppOperationsScopeGuard } from '../src/modules/whatsapp/whatsapp.controller';
@@ -69,8 +69,12 @@ describe('WhatsAppController webhook signatures', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     claimed.clear();
-    process.env.WHATSAPP_APP_SECRET = SECRET;
-    process.env.TWILIO_AUTH_TOKEN = TOKEN;
+    vi.stubEnv('WHATSAPP_APP_SECRET', SECRET);
+    vi.stubEnv('TWILIO_AUTH_TOKEN', TOKEN);
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it('rejects a Meta payload with a bad signature', async () => {
@@ -146,7 +150,7 @@ describe('WhatsAppController webhook signatures', () => {
 
   it("[TW-1] Twilio's published test vector is accepted (auth token '12345', HMAC-SHA1 over the URL and the sorted params)", async () => {
     // The request of Twilio's security documentation and twilio-node's validateRequest spec.
-    process.env.TWILIO_AUTH_TOKEN = '12345';
+    vi.stubEnv('TWILIO_AUTH_TOKEN', '12345');
     const params = { CallSid: 'CA1234567890ABCDE', Caller: '+14158675309', Digits: '1234', From: '+14158675309', To: '+18005551212' };
     const req = makeReq({
       headers: { host: 'mycompany.com', 'x-twilio-signature': 'RSOYDt4T1cUTdK1PDd93/VVr8B8=' },

@@ -96,7 +96,7 @@ describe('the fallback adapter sends', () => {
 
   it('does not render a text body as raw markup', async () => {
     // The queue stores text. Passing it as html would show tags literally.
-    const sendTransactional = vi.fn(async () => ({ id: 'm' }));
+    const sendTransactional = vi.fn(async (_msg: { html: string }) => ({ id: 'm' }));
     const adapter = new ResendEmailAdapter({ sendTransactional } as never);
     await adapter.publish(null, {}, { recipientEmail: 'a@b.test', textBody: '5 < 6 & <b>bold</b>' });
 
@@ -258,7 +258,7 @@ describe('D-82: business email never relays through the platform sender', () => 
       { client } as never,
       { emit: vi.fn() } as never,
       gmail as never,
-      undefined,
+      { sendMessage: vi.fn() } as never,
       { recordContactEvent: vi.fn(async () => undefined) } as never,
     );
     try {

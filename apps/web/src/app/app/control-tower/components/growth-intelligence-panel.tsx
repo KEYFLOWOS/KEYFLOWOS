@@ -135,8 +135,30 @@ export function GrowthIntelligencePanel({ businessId }: { businessId: string }) 
   }, [businessId]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await apiGet<Dashboard>(`/growth-intelligence/businesses/${businessId}/dashboard`);
+        if (cancelled) return;
+        if (res.error) {
+          setError(res.error);
+        } else if (res.data) {
+          setData(res.data);
+          setError(null);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError((err as Error).message ?? "Failed to load growth intelligence");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const regenerate = async () => {
     if (!businessId || regenerating) return;

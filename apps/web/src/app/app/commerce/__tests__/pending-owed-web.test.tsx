@@ -81,6 +81,7 @@ import { CommerceInsightsTab } from "../insights/commerce-insights-tab";
 import CollectionsPanel from "../billing/collections-panel";
 import InvoicesPanel from "../invoices/invoices-panel";
 import { formatAmount } from "../utils/commerce-utils";
+import { settle } from "@/test/settle";
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date().toISOString();
@@ -432,7 +433,7 @@ describe("FU-PENDING-OWED-WEB (D-256): every web owed figure counts PENDING rema
     expect(screen.getByText("Send reminder")).toBeTruthy();
   });
 
-  it("PO-W16 RED-BEFORE (R2): BillingDetailModal Client Intelligence Outstanding counts PENDING and PARTIALLY_PAID remaining balance", () => {
+  it("PO-W16 RED-BEFORE (R2): BillingDetailModal Client Intelligence Outstanding counts PENDING and PARTIALLY_PAID remaining balance", async () => {
     const contactId = "ct_pow_modal";
     const pending = invoice("inv_pend_modal", "PENDING", 500, [payment("inv_pend_modal", 100)], { contactId });
     const partial = invoice("inv_part_modal", "PARTIALLY_PAID", 250, [payment("inv_part_modal", 50)], { contactId });
@@ -460,6 +461,8 @@ describe("FU-PENDING-OWED-WEB (D-256): every web owed figure counts PENDING rema
       />,
     );
 
+    // P297: the modal's saved-WhatsApp read lands before the figures are read
+    await settle();
     const outBox = screen.getByText("Outstanding").closest("div.rounded-lg") as HTMLElement;
     expect(outBox).toBeTruthy();
     expect(outBox.textContent).toContain(formatAmount(600, "TTD"));

@@ -66,6 +66,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from 'node:os';
 import { describe, it, expect, beforeAll, afterAll, vi, onTestFinished } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { V1_KEY_TOOLS } from '../src/modules/ai/v1-tool-allowlist';
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 120_000 });
 
@@ -102,47 +103,8 @@ const OUR_BUSINESSES = [ID.bizA, ID.bizB, ID.bizGone, ID.bizNone];
 /** The identity header V61-07's test app reads (seeded v61a_ users only). */
 const HEADER = 'x-v61a-user';
 
-/**
- * Every FLOW tool that is NOT in a hidden module's `keyTools`, reviewed one by
- * one against the audit's v1 hubs (review SEC-V61-3). A FLOW tool in neither
- * fails V61-01, so a new tool, or one acting in a hidden module, is classified
- * before KEY-TOOL-ALLOWLIST / KEY-TOOL-DOMAIN-HIDE read the list.
- */
-const V1_KEY_TOOLS = new Set([
-  // Today: approvals, obligations and the read-outs behind its blocks.
-  'approval_create_request', 'approval_decide_step', 'approval_list', 'command_create_item', 'command_discharge_obligation', 'command_list_due_obligations',
-  'fetch_business_summary', 'fetch_client_health', 'fetch_expense_pressure', 'fetch_revenue_risk', 'fetch_schedule_health',
-  'fetch_storefront_quality',
-  // Customers: contacts, notes and tasks on them, follow-ups, segments, tags, messages to a contact.
-  'crm_add_note', 'crm_add_task', 'crm_create_contact', 'crm_create_reminder', 'crm_delete_contact', 'crm_find_duplicates', 'crm_list_contacts',
-  'crm_merge_execute', 'crm_merge_preview', 'crm_recommend_follow_ups', 'crm_search_contacts', 'crm_update_contact', 'create_followup_queue', 'create_task',
-  'draft_followup_message', 'keyflow_create_note', 'segment_contacts', 'send_message_with_approval', 'tag_contact',
-  'update_status_with_confirmation',
-  // Sales: quotes, invoices, products, store orders and listings, stock (warehouses stay a tab of a v1 hub).
-  'commerce_convert_quote', 'commerce_create_invoice', 'commerce_create_product', 'commerce_create_quote', 'commerce_delete_invoice',
-  'commerce_list_invoices', 'commerce_mark_invoice_paid', 'commerce_send_invoice', 'commerce_summarize_revenue', 'commerce_update_invoice', 'commerce_update_product',
-  'draft_payment_reminder', 'marketplace_list_listings', 'marketplace_list_orders', 'store_list_products', 'store_list_recent_orders',
-  'inventory_adjust_stock', 'inventory_list_movements', 'inventory_list_stock', 'inventory_list_warehouses', 'inventory_low_stock_alerts',
-  'inventory_summary', 'inventory_transfer_stock',
-  // Schedule: bookings and the calendar.
-  'bookings_cancel_booking', 'bookings_create_booking', 'bookings_list_bookings', 'bookings_list_services', 'bookings_mark_no_show',
-  'bookings_reschedule_booking', 'calendar_check_conflicts', 'calendar_create_event', 'calendar_list_events',
-  // Money: expenses, Books, Getting paid, reconciliation, reports.
-  'expenses_create', 'expenses_list',
-  'finance_auto_match_bank', 'finance_balance_sheet', 'finance_cashflow', 'finance_cashflow_forecast', 'finance_create_bill', 'finance_create_coa_account',
-  'finance_create_invoice_reminder_draft', 'finance_customer_balance', 'finance_expense_breakdown', 'finance_list_action_items', 'finance_list_bank_accounts', 'finance_list_bills',
-  'finance_list_coa', 'finance_list_overdue_invoices', 'finance_money_moves', 'finance_pay_bill', 'finance_post_journal_entry', 'finance_profit_and_loss', 'finance_revenue_breakdown',
-  'finance_safe_to_spend', 'finance_tax_summary', 'finance_view_payables', 'finance_view_receivables',
-  'payments_create_link', 'payments_list_gateways', 'payments_list_links', 'payments_list_transactions', 'payments_refund_charge',
-  'payments_revoke_link', 'payments_search_transactions',
-  'reconcile_connect_statement_source', 'reconcile_list_statement_sources', 'reconcile_list_unmatched', 'reconcile_match_line',
-  'reconcile_run_auto_match', 'reconcile_sweep_statements', 'reports_generate',
-  // Your page.
-  'apply_storefront_recommendation', 'draft_storefront_copy',
-  // Settings: the team, the business profile and its documents, onboarding.
-  'people_assign_task', 'people_list', 'people_recommend_assignee', 'people_workload', 'update_business_blueprint', 'documents_list',
-  'documents_search', 'present_onboarding_card', 'save_onboarding_step',
-]);
+// V1_KEY_TOOLS is imported from apps/server/src/modules/ai/v1-tool-allowlist.ts
+// (moved there by KEY-TOOL-ALLOWLIST per review SEC-V61-3 so there is one source of truth).
 
 /** Canaries: seeded into names, emails, titles, amounts and credentials; never in the report. */
 const CANARY = {
@@ -345,7 +307,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     const keys = V1_HIDDEN_MODULES.map((m: any) => m.key);
     expect(new Set(keys).size).toBe(keys.length);
     expect([...V1_HIDDEN_MODULE_KEYS]).toEqual(keys);
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       expect(m.key).toMatch(/^[a-z][a-z0-9_]*$/);
       const names = [...m.tables, ...(m.facets ?? [])].map((t: any) => t.name);
       expect(new Set(names).size, `${m.key}: count names unique`).toBe(names.length);
@@ -374,7 +336,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     );
     const have = new Set(rows.map((r) => `${r.table_name}.${r.column_name}`));
     const missing: string[] = [];
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const t of [...m.tables, ...(m.facets ?? [])]) {
         for (const col of [t.businessColumn, t.softDeleteColumn, ...(t.whereColumns ?? [])].filter(Boolean)) {
           if (!have.has(`${t.table}.${col}`)) missing.push(`${m.key}.${t.name}: ${t.table}.${col}`);
@@ -387,7 +349,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
   it('every column a count reads is an id, a soft-delete marker or a status flag, except businesses.meta_data (credentials-bearing), which only whatsapp.config reads, in a WHERE testing a key\'s presence', async () => {
     const { V1_HIDDEN_MODULES } = await hidden();
     const read: string[] = [];
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const t of [...m.tables, ...(m.facets ?? [])]) {
         for (const col of [t.businessColumn, t.softDeleteColumn, ...(t.whereColumns ?? [])].filter(Boolean)) {
           if (!ALLOWED_READ_COLUMNS.has(col)) read.push(`${m.key}.${t.name}: ${t.table}.${col}`);
@@ -398,10 +360,10 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     // businesses.meta_data is NOT a flag: it is the JSON bag that holds the WhatsApp provider
     // credentials and sender number (review SEC-V61-2). Only the WhatsApp setup count reads it, in a
     // WHERE that tests the key's presence and extracts no value (the projection is pinned in V61-04).
-    const metaReaders = (V1_HIDDEN_MODULES as any[]).flatMap((m) => [...m.tables, ...(m.facets ?? [])].filter((t: any) => (t.whereColumns ?? []).includes('meta_data')).map((t: any) => ({ at: `${m.key}.${t.name}`, table: t.table, where: t.where })));
+    const metaReaders = (V1_HIDDEN_MODULES as readonly any[]).flatMap((m) => [...m.tables, ...(m.facets ?? [])].filter((t: any) => (t.whereColumns ?? []).includes('meta_data')).map((t: any) => ({ at: `${m.key}.${t.name}`, table: t.table, where: t.where })));
     expect(metaReaders).toEqual([{ at: 'whatsapp.config', table: 'businesses', where: "jsonb_typeof(t.\"meta_data\" -> 'whatsapp') = 'object'" }]);
     // The list says so where an operator reads it.
-    const config = (V1_HIDDEN_MODULES as any[]).find((m) => m.key === 'whatsapp').tables.find((t: any) => t.name === 'config');
+    const config = (V1_HIDDEN_MODULES as readonly any[]).find((m) => m.key === 'whatsapp').tables.find((t: any) => t.name === 'config');
     expect(config.note).toMatch(/credential/i);
   });
 
@@ -409,7 +371,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     const { V1_HIDDEN_MODULES } = await hidden();
     const seen = new Map<string, string>();
     const problems: string[] = [];
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const route of [...m.routes, ...(m.pages ?? [])]) {
         const dir = path.join(WEB_APP_DIR, ...route.split('/').filter(Boolean));
         if (!existsSync(dir) || !statSync(dir).isDirectory()) problems.push(`${m.key}: ${route} has no apps/web/src/app directory`);
@@ -426,7 +388,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     const registered = new Set(FLOW_TOOLS.map((t: { name: string }) => t.name));
     const owner = new Map<string, string>();
     const problems: string[] = [];
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const tool of m.keyTools) {
         if (!registered.has(tool)) problems.push(`${m.key}: ${tool} is not in FLOW_TOOLS`);
         if (owner.has(tool)) problems.push(`${tool} in ${owner.get(tool)} and ${m.key}`);
@@ -444,7 +406,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     const { FLOW_TOOLS } = await import('../src/modules/ai/flow-tool-registry');
     const registered = new Set<string>(FLOW_TOOLS.map((t: { name: string }) => t.name));
     const owner = new Map<string, string>();
-    for (const m of V1_HIDDEN_MODULES as any[]) for (const tool of m.keyTools) owner.set(tool, m.key);
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) for (const tool of m.keyTools) owner.set(tool, m.key);
     // A tool in neither is unclassified: KEY-TOOL-DOMAIN-HIDE, which takes its families only from the
     // list, would keep offering and dispatching it whatever module it acts in.
     expect([...registered].filter((t) => !owner.has(t) && !V1_KEY_TOOLS.has(t)).sort(), 'unclassified FLOW tools').toEqual([]);
@@ -662,7 +624,7 @@ describe('V61-04 no PII column is selected, and nothing leaves the process', () 
       ['businesses', new Set(['id', 'deleted_at'])],
       ['_prisma_migrations', new Set(['migration_name', 'finished_at', 'rolled_back_at'])],
     ]);
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const t of [...m.tables, ...(m.facets ?? [])]) {
         const cols = grants.get(t.table) ?? new Set<string>();
         for (const c of [t.businessColumn, t.softDeleteColumn, ...(t.whereColumns ?? [])].filter(Boolean)) cols.add(c);
@@ -715,7 +677,7 @@ describe('V61-04 no PII column is selected, and nothing leaves the process', () 
       ['businesses', new Set(['id', 'deleted_at'])],
       ['_prisma_migrations', new Set(['migration_name', 'finished_at', 'rolled_back_at'])],
     ]);
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const t of [...m.tables, ...(m.facets ?? [])]) {
         const cols = grants.get(t.table) ?? new Set<string>();
         for (const c of [t.businessColumn, t.softDeleteColumn, ...(t.whereColumns ?? [])].filter(Boolean)) if (c !== 'meta_data') cols.add(c);
@@ -763,7 +725,7 @@ describe('V61-05 an older schema', () => {
   it('a table this database does not have is reported absent, and the rest is still counted', async () => {
     const { runReadOnly, countModuleUsage } = await script();
     const { V1_HIDDEN_MODULES } = await hidden();
-    const projects = (V1_HIDDEN_MODULES as any[]).find((m) => m.key === 'projects');
+    const projects = (V1_HIDDEN_MODULES as readonly any[]).find((m) => m.key === 'projects');
     const modules = [
       projects,
       { key: 'later', label: 'A later module', treatment: 'defer-v1plus', rulings: [], routes: [], keyTools: [],
@@ -1044,9 +1006,9 @@ describe('V61-08 what is posted to #80 carries no business id', () => {
     expect(a.liveBusinesses).toBe(d.liveBusinesses);
     expect(a.summary).toEqual(d.summary);
     expect(a.schema).toEqual(d.schema);
-    expect(a.modules.map((m) => m.key)).toEqual(d.modules.map((m) => m.key));
+    expect(a.modules.map((m: { key: string }) => m.key)).toEqual(d.modules.map((m: { key: string }) => m.key));
     for (const m of a.modules) {
-      const full = d.modules.find((x) => x.key === m.key)!;
+      const full = d.modules.find((x: { key: string }) => x.key === m.key)!;
       expect(Object.keys(m).sort(), m.key).toEqual(
         ['absent', 'businessCount', 'key', 'label', 'measured', 'returnsIn', 'treatment', 'unreadable', ...(m.facetBusinessCounts ? ['facetBusinessCounts'] : [])].sort(),
       );
@@ -1054,15 +1016,15 @@ describe('V61-08 what is posted to #80 carries no business id', () => {
       expect(m.absent, m.key).toEqual(full.absent);
       expect(m.unreadable, m.key).toEqual(full.unreadable);
       // A facet is aggregated as the number of businesses with it above zero.
-      const facetNames = [...new Set(full.businesses.flatMap((b) => Object.keys(b.facets ?? {})))];
+      const facetNames: string[] = [...new Set<string>(full.businesses.flatMap((b: { facets?: Record<string, number> }) => Object.keys(b.facets ?? {})))];
       if (facetNames.length) {
         expect(m.facetBusinessCounts, m.key).toEqual(
-          Object.fromEntries(facetNames.map((f) => [f, full.businesses.filter((b) => (b.facets?.[f] ?? 0) > 0).length])),
+          Object.fromEntries(facetNames.map((f) => [f, full.businesses.filter((b: { facets?: Record<string, number> }) => (b.facets?.[f] ?? 0) > 0).length])),
         );
       }
     }
     // The D-144 facet survives aggregation: A has DRAFT and APPROVED runs.
-    expect(a.modules.find((m) => m.key === 'payroll')!.facetBusinessCounts!.runs_reserving_safe_to_spend).toBeGreaterThanOrEqual(1);
+    expect(a.modules.find((m: { key: string }) => m.key === 'payroll')!.facetBusinessCounts!.runs_reserving_safe_to_spend).toBeGreaterThanOrEqual(1);
   });
 
   it('--per-business holds the ids and says it is the owner\'s alone, never posted to #80', async () => {

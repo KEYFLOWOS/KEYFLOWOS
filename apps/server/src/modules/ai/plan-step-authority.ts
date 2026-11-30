@@ -14,6 +14,7 @@ import {
   isExplicitScopeMap,
   type GraphActionScope,
 } from './graph-actions.controller';
+import { v1ToolRefusalReason } from './v1-tool-allowlist';
 
 /**
  * KEY-R3b-PLAN-AUTHORITY (owner rulings D-71 and D-73, 2026-11-03; D-46): who a stored ai plan step
@@ -47,13 +48,27 @@ import {
  * re-enters the dispatcher for any tool) or maps to no module scope (an MCP tool, an unknown name)
  * is refused, as assertMayRunGraphAction refuses it to every member.
  */
-export function noMemberToolRefusal(toolName: string): string | null {
+export function flowDispatchDottedToolRefusal(toolName: string): string | null {
+  if (!keyOrganToolAuthority(toolName)) return null;
+  return `Tool "${toolName}" is a KEY cortex tool, which this route's dispatcher does not run, so it is not executed from this route`;
+}
+
+export function noMemberToolRefusal(
+  toolName: string,
+  options: { flowDispatch?: boolean } = {},
+): string | null {
+  const v1Refusal = v1ToolRefusalReason(toolName);
+  if (v1Refusal) return v1Refusal;
   const requirement = graphActionRequirement(toolName);
   if (!requirement) {
     return `"${toolName}" is mapped to no module scope, so a KEY plan or monitor with no member principal does not run it (D-73: denied by default)`;
   }
   if ('refused' in requirement) {
     return `"${toolName}" is not executed for a KEY plan or monitor, whoever asks: ${requirement.refused} (D-73)`;
+  }
+  if (options.flowDispatch) {
+    const dottedRefusal = flowDispatchDottedToolRefusal(toolName);
+    if (dottedRefusal) return dottedRefusal;
   }
   if (graphActionReadsContacts(toolName)) {
     return `"${toolName}" reads the business's contacts, and a KEY plan or monitor with no member principal reads no contacts (D-73)`;
@@ -128,8 +143,9 @@ export async function planStepRunRefusal(
   businessId: string,
   planId: string,
   toolName: string,
+  options: PlanStepRunOptions = {},
 ): Promise<string | null> {
-  return (await planStepRunAuthority(prisma, businessId, planId, toolName)).refusal;
+  return (await planStepRunAuthority(prisma, businessId, planId, toolName, options)).refusal;
 }
 
 export interface PlanStepRunOptions {
@@ -143,6 +159,12 @@ export interface PlanStepRunOptions {
    * the plan queue dispatches with no principal.
    */
   memberIsPrincipal?: boolean;
+  /**
+   * CR-W11KOA-1 (GA-06, D-119; P292): set on surfaces that dispatch through FlowOrchestratorService
+   * (plan queue, Pro Auto monitor), which executes no dotted KEY cortex tools. Refuses mapped dotted
+   * tools before dispatch (even for an unrestricted OWNER or no-member plan/monitor).
+   */
+  flowDispatch?: boolean;
 }
 
 /**
@@ -160,12 +182,19 @@ export async function planStepRunAuthority(
   toolName: string,
   options: PlanStepRunOptions = {},
 ): Promise<{ memberId: string | null; principalId: string | null; refusal: string | null }> {
+  const v1Refusal = v1ToolRefusalReason(toolName);
+  if (v1Refusal) return { memberId: null, principalId: null, refusal: v1Refusal };
   const plan = await prisma.client.aiPlan.findFirst({ where: { id: planId, businessId }, select: SYSTEM_PLAN_MARKERS });
   if (!plan) return { memberId: null, principalId: null, refusal: 'Plan not found in this business' };
   // W4-D93-NO-MEMBER-CONTACTS (D-93): a plan only the system can have stored with no member runs as the owner.
   const memberId = plan.userId ?? (await systemPlanOwner(prisma, businessId, plan));
-  if (!memberId) return { memberId: null, principalId: null, refusal: noMemberToolRefusal(toolName) };
-  const run = await memberToolRunAuthority(prisma, businessId, memberId, toolName, { asPrincipal: !!options.memberIsPrincipal });
+  if (!memberId) {
+    return { memberId: null, principalId: null, refusal: noMemberToolRefusal(toolName, { flowDispatch: !!options.flowDispatch }) };
+  }
+  const run = await memberToolRunAuthority(prisma, businessId, memberId, toolName, {
+    asPrincipal: !!options.memberIsPrincipal,
+    flowDispatch: !!options.flowDispatch,
+  });
   return { memberId, principalId: run.principal ? memberId : null, refusal: run.refusal };
 }
 
@@ -259,8 +288,10 @@ export async function memberToolRunAuthority(
   businessId: string,
   memberId: string,
   toolName: string,
-  options: { asPrincipal?: boolean } = {},
+  options: { asPrincipal?: boolean; flowDispatch?: boolean } = {},
 ): Promise<{ refusal: string | null; principal: boolean }> {
+  const v1Refusal = v1ToolRefusalReason(toolName);
+  if (v1Refusal) return { refusal: v1Refusal, principal: false };
   // W11-D116-KEY-OWNER (owner rulings D-116, D-125; D-119): the owner arm is the OWNER membership, the
   // recorded owner's or a co-owner's, never Business.ownerId (D-104 had admitted the recorded owner
   // holding any membership, so one holding ADMIN ran D-119's owner-only tools).
@@ -281,6 +312,11 @@ export async function memberToolRunAuthority(
   // POST .../execute and ModuleScopeGuard give the owner too.
   const requirement = graphActionRequirement(toolName);
   const organ = keyOrganToolAuthority(toolName) !== null;
+  // CR-W11KOA-1 (GA-06, D-119; P292): FLOW-dispatch surfaces (plan queue, Pro Auto monitor) run no dotted KEY
+  // cortex tools, even for an unrestricted OWNER. Keep unmapped / globally refused errors ahead of this check.
+  if (options.flowDispatch && requirement && !('refused' in requirement) && organ) {
+    return { refusal: flowDispatchDottedToolRefusal(toolName), principal: false };
+  }
   if (!requirement || 'refused' in requirement || organ) {
     const membership = await prisma.client.membership.findUnique({
       where: { userId_businessId: { userId: memberId, businessId } },
@@ -306,6 +342,7 @@ export async function memberToolRunAuthority(
   try {
     await assertMayRunGraphAction(prisma, businessId, { id: memberId, role: user?.role ?? undefined }, toolName, memberId, {
       noPrincipal: !options.asPrincipal,
+      flowDispatch: !!options.flowDispatch,
     });
     return { refusal: null, principal: !!options.asPrincipal };
   } catch (err) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqPlaceholderWarning } from "./faq-placeholder-warning";
 import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import {
@@ -50,11 +51,24 @@ type Props = {
 
   onConfigChange: (section: string, updates: Record<string, unknown>) => void;
   onSaveConfig: () => Promise<void>;
+  /**
+   * P237 R3: a store status change as one unit (the config save and the store-enabled write); nothing is shown until
+   * both succeed, a failure leaves things as they were, and it never rejects.
+   */
+  onStoreStatusChange: (status: StoreStatus) => Promise<void>;
+  /** P237 R3: a store status change is in flight. */
+  statusSaving: boolean;
+  /**
+   * P237 R4: the status controls wait: a storefront write is in flight (a status change, a save, a reorder), or the
+   * status saved is not certain (statusUncertain).
+   */
+  statusLocked: boolean;
+  /** P237 R4 (F4): a status change failed and what is saved could not be read back: said here until a reload. */
+  statusUncertain: boolean;
   configSaving: boolean;
   onHoursChange: (hours: BusinessHoursMap) => void;
   onSaveHours: () => Promise<void>;
   hoursSaving: boolean;
-  onToggleStoreEnabled: () => void;
   commerceProducts?: Product[];
 };
 
@@ -67,12 +81,23 @@ const STATUS_OPTIONS: { key: StoreStatus; label: string; description: string; ic
 function StoreStatusControl({
   storeStatus,
   onStatusChange,
+  busy = false,
+  saving = false,
 }: {
   storeStatus: StoreStatus;
   onStatusChange: (s: StoreStatus) => void;
+  /** P237 R3-4: a status save is in flight: the choices wait for it. */
+  busy?: boolean;
+  /** P237 R4: a status change is in flight: the choices say so. */
+  saving?: boolean;
 }) {
   return (
-    <div className="space-y-2 pt-2">
+    <div role="group" aria-label="Store status" className="space-y-2 pt-2">
+      {saving && (
+        <p role="status" className="text-[10px] font-semibold" style={{ color: "hsl(var(--kf-muted-foreground))" }}>
+          Saving…
+        </p>
+      )}
       {STATUS_OPTIONS.map((s) => {
         const Icon = s.icon;
         const isSelected = storeStatus === s.key;
@@ -80,7 +105,9 @@ function StoreStatusControl({
           <button
             key={s.key}
             onClick={() => onStatusChange(s.key)}
-            className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all min-h-[44px]"
+            disabled={busy}
+            aria-busy={busy || undefined}
+            className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               background: isSelected ? `${s.color}14` : "hsl(var(--kf-muted)/0.04)",
               border: `1px solid ${isSelected ? `${s.color}36` : "hsl(var(--kf-border)/0.25)"}`,
@@ -495,11 +522,14 @@ export function OperationsMode({
   storefrontConfig,
   onConfigChange,
   onSaveConfig,
+  onStoreStatusChange,
+  statusSaving,
+  statusLocked,
+  statusUncertain,
   configSaving,
   onHoursChange,
   onSaveHours,
   hoursSaving,
-  onToggleStoreEnabled,
   commerceProducts,
 }: Props) {
   const primaryColor = "hsl(var(--kf-accent1))";
@@ -515,14 +545,14 @@ export function OperationsMode({
   const hoursActive = Object.values(businessHours).filter((h) => (h as Record<string, unknown>)?.enabled).length;
   const hasContact = !!(contactOptions.whatsappNumber || contactOptions.email || contactOptions.phone);
 
+  // P237 R3/R4: the status controls wait for any storefront write, not only a status change (every one writes the
+  // whole storefront), and stay locked while the status saved is not certain. "Saving…" is said for a status change.
+  const statusBusy = statusLocked;
   function handleStatusChange(newStatus: StoreStatus) {
-    onConfigChange("storeSettings", { storeStatus: newStatus });
-    if (newStatus === "active" && !storeEnabled) {
-      onToggleStoreEnabled();
-    } else if (newStatus !== "active" && storeEnabled) {
-      onToggleStoreEnabled();
-    }
-    void onSaveConfig();
+    // P237 R3: the config save and the store-enabled write are one unit in the hook, which also refuses a second status
+    // change while one is in flight (a ref, so even two presses before a render send one); it never rejects. Every
+    // control that calls this is disabled while statusBusy, so no guard is repeated here.
+    void onStoreStatusChange(newStatus);
   }
 
   const liveStatusLabel = STATUS_OPTIONS.find((s) => s.key === storeStatus)?.label ?? "Active";
@@ -558,14 +588,17 @@ export function OperationsMode({
     },
   ];
 
-  const aiRecs: { type: "action" | "insight" | "risk" | "opportunity"; priority: "high" | "medium" | "low"; title: string; description: string; actionLabel?: string; onAction?: () => void }[] = [];
-  if (!storeEnabled) aiRecs.push({ type: "risk", priority: "high", title: "Store is Offline", description: "Your storefront is not accepting orders. Toggle it to Active to start receiving customers.", actionLabel: "Go Live", onAction: () => handleStatusChange("active") });
+  const aiRecs: { type: "action" | "insight" | "risk" | "opportunity"; priority: "high" | "medium" | "low"; title: string; description: string; actionLabel?: string; onAction?: () => void; actionBusy?: boolean }[] = [];
+  if (!storeEnabled) aiRecs.push({ type: "risk", priority: "high", title: "Store is Offline", description: "Your storefront is not accepting orders. Toggle it to Active to start receiving customers.", actionLabel: statusSaving ? "Saving…" : "Go Live", onAction: () => handleStatusChange("active"), actionBusy: statusBusy });
   if (deliveryOptions.length === 0) aiRecs.push({ type: "action", priority: "high", title: "No Delivery Methods", description: "Customers can't complete purchases without a delivery method. Add shipping, pickup, or digital delivery." });
   if (!hasContact) aiRecs.push({ type: "insight", priority: "medium", title: "No Contact Info", description: "Add WhatsApp, email, or phone so customers can reach you. This builds trust and reduces abandoned carts." });
   if (hoursActive === 0) aiRecs.push({ type: "opportunity", priority: "medium", title: "Set Business Hours", description: "Let customers know when you're available. Stores with hours configured receive more bookings." });
 
   return (
     <div className="space-y-4">
+      {/* P231 r8-r9: the store status, delivery and contact saves write the whole storefront config, FAQ entries
+          included (the Hours save does not). */}
+      <FaqPlaceholderWarning entries={storefrontConfig.faqEntries} where="elsewhere" saves="the store status, delivery and contact saves here save" />
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
         <WorkspaceMetricStrip items={metrics} columns={4} compact />
       </motion.div>
@@ -593,16 +626,24 @@ export function OperationsMode({
         </div>
         <button
           onClick={() => handleStatusChange(storeStatus === "active" ? "paused" : "active")}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold min-h-[40px] transition-all hover:opacity-90"
+          disabled={statusBusy}
+          aria-busy={statusBusy || undefined}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold min-h-[40px] transition-all hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
           style={{
             background: storeStatus === "active" ? "hsl(var(--kf-warning)/0.15)" : "hsl(var(--kf-success)/0.15)",
             color: storeStatus === "active" ? "hsl(var(--kf-warning))" : "hsl(var(--kf-success))",
             border: `1px solid ${storeStatus === "active" ? "hsl(var(--kf-warning)/0.3)" : "hsl(var(--kf-success)/0.3)"}`,
           }}
         >
-          {storeStatus === "active" ? <><Pause className="w-3 h-3" /> Pause</> : <><Play className="w-3 h-3" /> Go Live</>}
+          {statusSaving ? "Saving…" : storeStatus === "active" ? <><Pause className="w-3 h-3" /> Pause</> : <><Play className="w-3 h-3" /> Go Live</>}
         </button>
       </motion.div>
+      {statusUncertain && (
+        <p role="alert" className="rounded-xl border border-border/60 bg-card px-4 py-3 text-caption text-foreground">
+          The store&apos;s status is not certain: a change failed and what is saved could not be read. Refresh the page
+          before changing it.
+        </p>
+      )}
 
       {aiRecs.length > 0 && (
         <motion.div
@@ -620,6 +661,7 @@ export function OperationsMode({
               description={rec.description}
               actionLabel={rec.actionLabel}
               onAction={rec.onAction}
+              actionBusy={rec.actionBusy}
             />
           ))}
         </motion.div>
@@ -639,7 +681,7 @@ export function OperationsMode({
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>
         <AccordionGroup title="Store Operations" brandColor="hsl(var(--kf-accent1))">
           <AccordionSection title="Store Status" subtitle="How your storefront appears to customers" icon={Power} accentColor={successColor} defaultOpen>
-            <StoreStatusControl storeStatus={storeStatus} onStatusChange={handleStatusChange} />
+            <StoreStatusControl storeStatus={storeStatus} onStatusChange={handleStatusChange} busy={statusBusy} saving={statusSaving} />
           </AccordionSection>
 
           <AccordionSection title="Order Fulfillment" subtitle="View and manage customer orders" icon={Package} accentColor={primaryColor} defaultOpen>

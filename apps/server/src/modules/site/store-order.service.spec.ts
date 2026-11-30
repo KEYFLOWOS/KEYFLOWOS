@@ -105,7 +105,7 @@ function build(stored: ReturnType<typeof order>) {
       updateMany: vi.fn(async () => { writes.push('routes.cancel'); return { count: 0 }; }),
     },
     $executeRaw: vi.fn(async () => { writes.push('tx.executeRaw'); return 1; }),
-    $queryRaw: vi.fn(async () => []),
+    $queryRaw: vi.fn(async (): Promise<Array<Record<string, unknown>>> => []),
   };
 
   const client = {
@@ -125,7 +125,7 @@ function build(stored: ReturnType<typeof order>) {
     product: {
       findMany: vi.fn(async () => [{ id: 'prod_v18', inventoryMode: null, outOfStockBehavior: null, name: 'Widget', _count: { inventoryStocks: 0 } }]),
     },
-    $transaction: vi.fn(async (fn: (t: typeof tx) => unknown) => fn(tx)),
+    $transaction: vi.fn(async (fn: (t: typeof tx) => unknown, _opts?: Record<string, unknown>) => fn(tx)),
   };
 
   const invoiceWorkflow = { transition: vi.fn(async () => ({})) };

@@ -77,8 +77,22 @@ export default function GoalsPage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await apiGet<AiGoal[]>(`/api/v1/cortex/goals?businessId=${businessId}`);
+        if (!cancelled) setGoals(Array.isArray(res.data) ? res.data : []);
+      } catch {
+        if (!cancelled) toast.error("Failed to load goals");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const createGoal = async () => {
     if (!businessId || !form.title) return;

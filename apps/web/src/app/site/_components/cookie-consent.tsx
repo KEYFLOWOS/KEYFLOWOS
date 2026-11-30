@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 const CONSENT_KEY = "cookie-consent";
 
@@ -10,6 +11,8 @@ type ConsentValue = "all" | "essential" | null;
 export function CookieConsentBanner() {
   const [consent, setConsent] = useState<ConsentValue>(null);
   const [mounted, setMounted] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -26,6 +29,9 @@ export function CookieConsentBanner() {
     return () => clearTimeout(timer);
   }, []);
 
+  const visible = mounted && consent === null && !dismissed;
+  useOverlayLayer(visible, dialogRef, () => setDismissed(true));
+
   const save = (value: ConsentValue) => {
     try {
       if (value) localStorage.setItem(CONSENT_KEY, value);
@@ -36,10 +42,11 @@ export function CookieConsentBanner() {
     setConsent(value);
   };
 
-  if (!mounted || consent !== null) return null;
+  if (!visible) return null;
 
   return (
     <div
+      ref={dialogRef}
       className={cn(
         "fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-3 shadow-lg",
         "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3",

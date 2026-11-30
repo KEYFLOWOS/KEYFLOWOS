@@ -133,7 +133,8 @@ describe('W1F-ORDER-TRANSITIONS R1 review regression tests', () => {
     });
 
     const out = await h.svc.fulfillOrder(BIZ, ORDER_ID, 'add_tracking', { carrier: 'DHL', trackingNumber: 'TRK-R1' }, 'actor_1');
-    expect(out.status).toBe('shipped');
+    expect(out).not.toBeNull();
+    expect(out!.status).toBe('shipped');
     expect(h.tx.marketplaceOrder.update).not.toHaveBeenCalled();
     expect(h.tx.marketplaceOrder.updateMany).not.toHaveBeenCalled();
   });

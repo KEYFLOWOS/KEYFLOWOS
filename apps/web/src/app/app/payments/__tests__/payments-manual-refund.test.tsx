@@ -69,6 +69,7 @@ vi.mock("@/lib/client", async (importOriginal) => {
 import { toast } from "sonner";
 import PaymentsPage from "../page";
 import { formatCurrency } from "@/lib/currency";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_hub";
 const USD = (n: number) => formatCurrency(n, "USD");
@@ -288,7 +289,7 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     fireEvent.change(box, { target: { value: "r" } });
     fireEvent.change(box, { target: { value: "re" } });
     fireEvent.change(box, { target: { value: "ren" } });
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(fetchBusinessPayments.mock.calls.length).toBe(reads);
   });
 
@@ -304,7 +305,7 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     pressRefund("pay_other");
     await confirmFor(70);
     first(listedFor([CASH], 120));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(within(dialog()!).queryByRole("button", { name: `Refund ${USD(120)}` }), "the stale lookup is ignored").toBeNull();
     expect(within(dialog()!).getByRole("button", { name: `Refund ${USD(70)}` })).toBeInTheDocument();
   });
@@ -337,7 +338,7 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     fireEvent.click(within(dialog()!).getByRole("button", { name: /^cancel$/i }));
     expect(dialog()).toBeNull();
     release(listedFor([CASH], 120));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(dialog(), "cancelled stays cancelled").toBeNull();
     expect(refundPayment).not.toHaveBeenCalled();
   });
@@ -348,6 +349,38 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     pressRefund("pay_cash");
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Payments could not be read: connection reset"));
     expect(dialog()).toBeNull();
+    expect(refundPayment).not.toHaveBeenCalled();
+  });
+
+  it("P263 R8 (A1, m29): a refund in flight holds its dialog: Escape, Cancel and the backdrop leave it open; it closes once answered", async () => {
+    await mount([CASH]);
+    let answer: (v: unknown) => void = () => {};
+    refundPayment.mockReturnValue(new Promise((resolve) => { answer = resolve; }));
+    pressRefund("pay_cash");
+    fireEvent.click(await confirmFor(120));
+    expect(refundPayment).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    expect(dialog(), "Escape closed the dialog of a refund in flight").not.toBeNull();
+    const cancel = within(dialog()!).getByRole("button", { name: /^cancel$/i });
+    expect(cancel, "Cancel is live while the refund is in flight").toBeDisabled();
+    fireEvent.click(cancel);
+    fireEvent.click(within(dialog()!).getByRole("button", { name: "Close dialog" }));
+    expect(dialog(), "Cancel or the backdrop closed the dialog of a refund in flight").not.toBeNull();
+    fetchBusinessPayments.mockResolvedValue({ data: [refundOf("pay_cash_refund", CASH), CASH], error: null });
+    answer({ data: { ...refundOf("pay_cash_refund", CASH), refundOfPaymentId: "pay_cash", invoiceStatus: "SENT" }, error: null, status: 201 });
+    await waitFor(() => expect(dialog()).toBeNull());
+  });
+
+  it("P263 R8 (A1): while only the amount is read (busy, nothing in flight), Escape cancels the dialog and the late read does not reopen it", async () => {
+    await mount([CASH]);
+    const release = holdNextRead();
+    pressRefund("pay_cash");
+    await waitFor(() => expect(dialog()).not.toBeNull());
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    expect(dialog(), "Escape did not cancel while the amount is read").toBeNull();
+    release(listedFor([CASH], 120));
+    await new Promise((r) => setTimeout(r, 50));
+    expect(dialog(), "cancelled stays cancelled").toBeNull();
     expect(refundPayment).not.toHaveBeenCalled();
   });
 

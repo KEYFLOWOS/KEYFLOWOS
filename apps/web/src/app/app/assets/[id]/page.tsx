@@ -62,8 +62,23 @@ export default function AssetDetailPage() {
   }, [id, businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!id || !businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchAsset(businessId, id);
+        if (res.error) throw new Error(res.error);
+        if (!cancelled) setAsset(res.data ?? null);
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load asset");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [id, businessId]);
 
   const handleDelete = async () => {
     if (!asset || !businessId) return;

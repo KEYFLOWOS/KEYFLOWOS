@@ -5,8 +5,9 @@ export default defineConfig({
   // Emits decorator metadata as tsc does, so the ValidationPipe validates. See vitest.transform.config.ts.
   plugins: [serverTransform()],
   test: {
-    include: ['test/**/*.integration.test.ts'],
+    include: ['test/**/*.integration.test.ts', 'src/**/*.integration.test.ts'],
     globals: true,
     environment: 'node',
+    setupFiles: ['./test/no-keepalive.setup.js'],
   },
 });

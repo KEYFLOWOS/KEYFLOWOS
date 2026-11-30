@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   ShoppingCart,
   X,
@@ -11,7 +12,6 @@ import {
   ArrowRight,
   AlertTriangle,
   Package,
-  ShieldCheck,
   Tag,
   Loader2,
   ShoppingBag,
@@ -21,6 +21,7 @@ import { formatPrice } from "@/lib/format";
 import type { CartItem, PromoCode } from "./types";
 import { typeBadge, calculateDiscount } from "./utils";
 import Image from "next/image";
+import { useServedOverHttps } from "./trust-bar";
 
 type Props = {
   cart: CartItem[];
@@ -63,6 +64,8 @@ export function CartDrawer({
   onApplyPromo,
   onRemovePromo,
 }: Props) {
+  const servedOverHttps = useServedOverHttps();
+  const drawerRef = useRef<HTMLDivElement>(null);
   const [fabPulse, setFabPulse] = useState(false);
   const [removingItem, setRemovingItem] = useState<string | null>(null);
   const [promoInput, setPromoInput] = useState("");
@@ -78,6 +81,7 @@ export function CartDrawer({
   }, [cartCount]);
 
   useScrollLock(cartOpen);
+  useOverlayLayer(cartOpen, drawerRef, onClose);
 
   const handleRemove = (itemId: string, itemType: string) => {
     setRemovingItem(`${itemId}_${itemType}`);
@@ -146,7 +150,7 @@ export function CartDrawer({
       )}
 
       {cartOpen && (
-        <div className="fixed inset-0 flex items-end sm:items-stretch sm:justify-end" role="dialog" aria-label="Shopping cart" aria-modal="true" style={{ zIndex: "var(--kf-z-drawer)" }}>
+        <div ref={drawerRef} className="fixed inset-0 flex items-end sm:items-stretch sm:justify-end" role="dialog" aria-label="Shopping cart" aria-modal="true" style={{ zIndex: "var(--kf-z-drawer)" }}>
           <div
             className="absolute inset-0 bg-black/70 backdrop-blur-md transition-opacity duration-300"
             onClick={onClose}
@@ -357,17 +361,15 @@ export function CartDrawer({
                     Continue Shopping
                   </button>
 
-                  <div className="flex items-center justify-center gap-4 text-[10px] text-muted-foreground/40">
-                    <span className="flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3" />
-                      Secure checkout
-                    </span>
-                    <span className="w-px h-3 bg-border/50" />
-                    <span className="flex items-center gap-1">
-                      <Lock className="w-3 h-3" />
-                      SSL Encrypted
-                    </span>
-                  </div>
+                  {/* P231 r1 (D-303): no 'Secure checkout'; 'SSL Encrypted' only when the page is served over https. */}
+                  {servedOverHttps && (
+                    <div className="flex items-center justify-center gap-4 text-[10px] text-muted-foreground/40">
+                      <span className="flex items-center gap-1">
+                        <Lock className="w-3 h-3" />
+                        SSL Encrypted
+                      </span>
+                    </div>
+                  )}
                 </div>
               </>
             )}

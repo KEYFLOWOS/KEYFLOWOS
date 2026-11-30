@@ -12,6 +12,7 @@ import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrat
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
+import { v1ToolRefusalReasonForInvocation } from './v1-tool-allowlist';
 
 export interface PlanExecutionResult {
   planId: string;
@@ -161,7 +162,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
 
       // Governance pre-check
       const toolName = step.toolName ?? step.action;
-      const decision = await this.evaluateStep(businessId, toolName);
+      const decision = await this.evaluateStep(businessId, toolName, step.inputPayload);
       if (!decision.allowed) {
         await this.prisma.client.aiPlanStep.update({
           where: { id: step.id },
@@ -196,7 +197,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
             order: step.order,
             dependsOn: step.dependsOn,
             retryCount: 2,
-            idempotencyKey: `plan:${planId}:step:${step.id}`,
+            idempotencyKey: `plan_${planId}_step_${step.id}`,
             planContext: { planId, planStepId: step.id },
           },
           { delay, priority: step.riskTier <= 2 ? 3 : 5 },
@@ -217,7 +218,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     // and enqueue them immediately without waiting for next poll
     await this.enqueueUnblockedSteps(planId, businessId);
 
-    // Check if plan is complete
+    // Check if plan is complete (never mark complete while any step is awaiting human approval)
     const updatedPlan = await this.prisma.client.aiPlan.findUnique({
       where: { id: planId },
       include: { steps: { orderBy: [{ order: 'asc' }, { id: 'asc' }] } },
@@ -225,7 +226,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
 
     if (!updatedPlan) return;
     const allDone = updatedPlan.steps.every((s) =>
-      ['completed', 'failed', 'skipped', 'awaiting_approval'].includes(s.status),
+      ['completed', 'failed', 'skipped'].includes(s.status),
     );
 
     if (allDone) {
@@ -289,7 +290,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
 
       // Dependency just resolved — enqueue this step now
       const toolName = step.toolName ?? step.action;
-      const decision = await this.evaluateStep(businessId, toolName);
+      const decision = await this.evaluateStep(businessId, toolName, step.inputPayload);
       if (!decision.allowed) {
         await this.prisma.client.aiPlanStep.update({
           where: { id: step.id },
@@ -318,7 +319,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
             order: step.order,
             dependsOn: step.dependsOn,
             retryCount: 2,
-            idempotencyKey: `plan:${planId}:step:${step.id}`,
+            idempotencyKey: `plan_${planId}_step_${step.id}`,
             planContext: { planId, planStepId: step.id },
           },
           { priority: step.riskTier <= 2 ? 3 : 5 },
@@ -337,10 +338,26 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
   private async evaluateStep(
     businessId: string,
     toolName: string,
+    inputPayload?: unknown,
   ): Promise<{ allowed: boolean; reason: string; requiresFormalApproval: boolean; requiresAdminApproval: boolean }> {
+    const v1Refusal = v1ToolRefusalReasonForInvocation(toolName, inputPayload);
+    if (v1Refusal) {
+      return {
+        allowed: false,
+        reason: v1Refusal,
+        requiresFormalApproval: false,
+        requiresAdminApproval: false,
+      };
+    }
     if (this.autonomyOrchestrator) {
       try {
-        const verdict = await this.autonomyOrchestrator.evaluateAction(businessId, toolName);
+        const verdict = await this.autonomyOrchestrator.evaluateAction(
+          businessId,
+          toolName,
+          inputPayload && typeof inputPayload === 'object' && !Array.isArray(inputPayload)
+            ? (inputPayload as Record<string, unknown>)
+            : undefined,
+        );
         return {
           allowed: verdict.allowed,
           reason: verdict.reason,

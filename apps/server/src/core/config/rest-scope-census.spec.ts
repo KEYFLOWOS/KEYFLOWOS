@@ -3279,6 +3279,7 @@ describe('CEN-12 (SWP-CENSUS-HIDDEN): the hidden-module controllers carry one wr
     'FlowSignalController.snooze': 'exempt',
     'VoiceController.synthesize': 'exempt', // COR-HID-3: KEY chat's voice follows KEY chat (writes no row)
     'CommunityController.likePost': 'no-tenant', // COR-HID-2, SEC-HID-3: a bare post id behind AuthGuard alone
+    'CommunityController.recordProfileView': 'no-tenant', // P315: upgraded from OptionalAuthGuard to AuthGuard; path names no :businessId tenant
   };
 
   it('[CEN-12d] the gate leaves exactly the pinned member write handlers of these controllers: the ones exempted by name and the ones whose path names no tenant', () => {

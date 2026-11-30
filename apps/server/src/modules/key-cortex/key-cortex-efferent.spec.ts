@@ -25,6 +25,8 @@
  * claimed the tool "requires explicit user approval" while offering no way to
  * ask for any.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { KeyCortexEfferentBridgeService } from './key-cortex-efferent-bridge.service';
 import { KeyCortexToolRegistryService } from './key-cortex-tool-registry.service';
@@ -251,10 +253,6 @@ describe('a refusal becomes a request', () => {
 });
 
 function readSource(): string {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const { readFileSync } = require('node:fs') as typeof import('node:fs');
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const { join } = require('node:path') as typeof import('node:path');
   return readFileSync(join(__dirname, 'key-cortex-efferent-bridge.service.ts'), 'utf8')
     .split('\n')
     .filter((l) => !l.trim().startsWith('*') && !l.trim().startsWith('//') && !l.trim().startsWith('/**'))

@@ -348,7 +348,7 @@ beforeAll(async () => {
   const { ReceivablesService } = await import('../src/modules/finance/receivables.service');
   const { PaymentsOpsService } = await import('../src/modules/payments/payments-ops.service');
   receivables = new ReceivablesService(prismaSvc, moduleRef.get(ChartOfAccountsSeederService));
-  paymentsOps = new PaymentsOpsService(prismaSvc, {} as any, {} as any, {} as any, {} as any);
+  paymentsOps = new PaymentsOpsService(prismaSvc, {} as any, {} as any, {} as any, {} as any, undefined as never);
 
   app = moduleRef.createNestApplication();
   // Identity attachment only. No guard is overridden.

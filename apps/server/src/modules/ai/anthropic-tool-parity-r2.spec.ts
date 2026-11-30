@@ -89,18 +89,28 @@ function createGateway(path: DispatchPath) {
     traceGeneration: vi.fn(),
   } as unknown as LangfuseService;
 
-  const gateway = new ModelGatewayService(cost, langfuse);
+  const prisma = {
+    client: {
+      aiMemory: {
+        findUnique: vi.fn().mockResolvedValue(null),
+        upsert: vi.fn().mockResolvedValue({}),
+      },
+    },
+  };
+
+  const gateway = new ModelGatewayService(prisma as never, cost, langfuse);
   return { gateway, capturedBodies, rawPayloads };
 }
 
 async function dispatch(
   gateway: ModelGatewayService,
   path: DispatchPath,
-  req: Omit<GatewayRequest, 'businessId' | 'provider'>,
+  req: Omit<GatewayRequest, 'businessId' | 'taskCategory'>,
 ): Promise<void> {
   const fullReq: GatewayRequest = {
     businessId: 'biz_p157_r2',
-    provider: 'anthropic',
+    taskCategory: 'general',
+    providerOverride: 'anthropic',
     model: 'claude-3-5-sonnet-20241022',
     ...req,
   };
