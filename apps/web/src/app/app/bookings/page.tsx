@@ -115,8 +115,12 @@ function doorKeptForThisMount(): DoorSlot | null {
 export default function BookingsPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const calendarParam = searchParams?.get("calendar") ?? null;
+  const actionParam = searchParams?.get("action") ?? null;
+  const contactIdParam = searchParams?.get("contactId") ?? null;
+  const serviceIdParam = searchParams?.get("serviceId") ?? null;
   const [businessId, setBusinessId] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>("schedule");
+  const [tab, setTab] = useState<Tab>(() => (serviceIdParam ? "catalog" : "schedule"));
   const { checkLimit } = usePlan();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [services, setServices] = useState<Service[]>([]);
@@ -127,11 +131,11 @@ export default function BookingsPage() {
   const [loading, setLoading] = useState(true);
   const [, setError] = useState<string | null>(null);
 
-  const [showCreateBooking, setShowCreateBooking] = useState(false);
+  const [showCreateBooking, setShowCreateBooking] = useState(() => Boolean(contactIdParam));
   const [formError, setFormError] = useState<string | null>(null);
   const [prefillDate, setPrefillDate] = useState<string | undefined>(undefined);
   const [prefillTime, setPrefillTime] = useState<string | undefined>(undefined);
-  const [prefillContactId, setPrefillContactId] = useState<string | undefined>(undefined);
+  const [prefillContactId, setPrefillContactId] = useState<string | undefined>(() => contactIdParam ?? undefined);
   const [bookingSaving, setBookingSaving] = useState(false);
   const bookingTaskIdRef = useRef<string | null>(null);
   const bookingSessionIdRef = useRef<string | null>(null);
@@ -169,7 +173,15 @@ export default function BookingsPage() {
 
   const [calendarConnected, setCalendarConnected] = useState(false);
   const [calendarEmail, setCalendarEmail] = useState<string | null>(null);
-  const [banner, setBanner] = useState<{ text: string; type: "success" | "error" | "info" } | null>(null);
+  const [banner, setBanner] = useState<{ text: string; type: "success" | "error" | "info" } | null>(() => {
+    if (calendarParam === "success") {
+      return { text: "Google Calendar connected successfully!", type: "success" };
+    }
+    if (calendarParam === "error") {
+      return { text: "Failed to connect Google Calendar. Please try again.", type: "error" };
+    }
+    return null;
+  });
 
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [shareModalOpen, setShareModalOpen] = useState(false);
@@ -188,11 +200,34 @@ export default function BookingsPage() {
   // SWP-SERVICE-DEPOSIT: the service the deposit tip's door names (?serviceId=), until Setup has opened it; on the
   // remount the strip causes, the door kept for this mount.
   const [keptDoor] = useState<DoorSlot | null>(() => doorKeptForThisMount());
-  const [focusServiceId, setFocusServiceId] = useState<string | null>(() => keptDoor?.serviceId ?? null);
+  const [focusServiceId, setFocusServiceId] = useState<string | null>(() => serviceIdParam ?? keptDoor?.serviceId ?? null);
   useEffect(() => {
     // This mount has taken the door kept for it: no other mount may take it again.
     if (keptDoor && pendingDoor === keptDoor) pendingDoor = null;
   }, [keptDoor]);
+
+  const urlActionKey = `${calendarParam ?? ""}|${actionParam === "share" && businessSlug ? "share" : ""}|${contactIdParam ?? ""}|${serviceIdParam ?? ""}`;
+  const [prevUrlActionKey, setPrevUrlActionKey] = useState(urlActionKey);
+  if (urlActionKey !== prevUrlActionKey) {
+    setPrevUrlActionKey(urlActionKey);
+    if (calendarParam === "success") {
+      setBanner({ text: "Google Calendar connected successfully!", type: "success" });
+    } else if (calendarParam === "error") {
+      setBanner({ text: "Failed to connect Google Calendar. Please try again.", type: "error" });
+    }
+    if (actionParam === "share" && businessSlug) {
+      setShareModalOpen(true);
+    }
+    if (contactIdParam) {
+      setPrefillContactId(contactIdParam);
+      setShowCreateBooking(true);
+    }
+    if (serviceIdParam) {
+      setTab("catalog");
+      setFocusServiceId(serviceIdParam);
+    }
+  }
+
   const [pendingWaitlistData, setPendingWaitlistData] = useState<{
     contactId: string;
     serviceId: string;
@@ -243,32 +278,19 @@ export default function BookingsPage() {
   ]);
 
   useEffect(() => {
-    const calendarParam = searchParams?.get("calendar");
-    if (calendarParam === "success") {
-      setBanner({ text: "Google Calendar connected successfully!", type: "success" });
-      window.history.replaceState({}, "", "/app/bookings");
-    } else if (calendarParam === "error") {
-      setBanner({ text: "Failed to connect Google Calendar. Please try again.", type: "error" });
+    if (calendarParam === "success" || calendarParam === "error") {
       window.history.replaceState({}, "", "/app/bookings");
     }
-    const actionParam = searchParams?.get("action");
     if (actionParam === "share" && businessSlug) {
-      setShareModalOpen(true);
       window.history.replaceState({}, "", "/app/bookings");
     }
-    const contactIdParam = searchParams?.get("contactId");
     if (contactIdParam) {
-      setPrefillContactId(contactIdParam);
-      setShowCreateBooking(true);
       window.history.replaceState({}, "", "/app/bookings");
     }
     // SWP-SERVICE-DEPOSIT (BUG-048): Presence's "add a deposit" tip links to ?tab=catalog&serviceId=<id>. The shell
     // reads ?tab=; the service is a one-time hand-off, so it is taken and leaves the URL (?tab= stays, so a reload
     // stays on Setup), and Setup opens that service's deposit editor.
-    const serviceIdParam = searchParams?.get("serviceId");
     if (serviceIdParam) {
-      setTab("catalog");
-      setFocusServiceId(serviceIdParam);
       const url = new URL(window.location.href);
       url.searchParams.delete("serviceId");
       // Kept for the remount this strip causes: this business, this URL, a few seconds.
@@ -280,7 +302,7 @@ export default function BookingsPage() {
       };
       window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
     }
-  }, [searchParams, businessSlug]);
+  }, [calendarParam, actionParam, businessSlug, contactIdParam, serviceIdParam]);
 
   const handleFocusServiceHandled = useCallback(() => {
     pendingDoor = null;

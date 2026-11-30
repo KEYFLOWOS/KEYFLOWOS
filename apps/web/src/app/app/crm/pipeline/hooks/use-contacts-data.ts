@@ -159,8 +159,8 @@ export function useContactsData() {
 
   const [isPending, startTransition] = useTransition();
 
-  const [pinnedIds, setPinnedIdsState] = useState<string[]>([]);
-  const [recentIds, setRecentIds] = useState<string[]>([]);
+  const [pinnedIds, setPinnedIdsState] = useState<string[]>(() => (typeof window !== "undefined" ? getPinnedIds() : []));
+  const [recentIds, setRecentIds] = useState<string[]>(() => (typeof window !== "undefined" ? getRecentIds() : []));
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
 
   const setSearchInput = useCallback((v: string) => dispatch({ type: "SET_SEARCH_INPUT", payload: v }), []);
@@ -177,7 +177,9 @@ export function useContactsData() {
     dispatch({ type: "SET_SELECT_MODE", payload: v });
   }, []);
   const selectedIdsRef = useRef(filters.selectedIds);
-  selectedIdsRef.current = filters.selectedIds;
+  useEffect(() => {
+    selectedIdsRef.current = filters.selectedIds;
+  }, [filters.selectedIds]);
   const setSelectedIds = useCallback((v: Set<string> | ((prev: Set<string>) => Set<string>)) => {
     if (typeof v === "function") {
       dispatch({ type: "SET_SELECTED_IDS", payload: v(selectedIdsRef.current) });
@@ -187,21 +189,16 @@ export function useContactsData() {
   }, []);
 
   useEffect(() => {
-    setPinnedIdsState(getPinnedIds());
-    setRecentIds(getRecentIds());
-  }, []);
-
-  const loadFavorites = useCallback(async () => {
     if (!businessId) return;
-    const { data } = await fetchFavorites(businessId);
-    if (data) {
-      setFavoriteIds(new Set(data.map((c) => c.id)));
-    }
+    let cancelled = false;
+    void (async () => {
+      const { data } = await fetchFavorites(businessId);
+      if (!cancelled && data) {
+        setFavoriteIds(new Set(data.map((c) => c.id)));
+      }
+    })();
+    return () => { cancelled = true; };
   }, [businessId]);
-
-  useEffect(() => {
-    if (businessId) void loadFavorites();
-  }, [businessId, loadFavorites]);
 
   const handleToggleFavorite = useCallback(async (id: string) => {
     if (!businessId) return;
@@ -383,7 +380,9 @@ export function useContactsData() {
   }, []);
 
   const contactsRef = useRef(contacts);
-  contactsRef.current = contacts;
+  useEffect(() => {
+    contactsRef.current = contacts;
+  }, [contacts]);
 
   const handleSelectAll = useCallback(() => {
     const currentContacts = contactsRef.current;
@@ -407,15 +406,14 @@ export function useContactsData() {
     return recentIds.map((id) => contacts.find((c) => c.id === id)).filter(Boolean) as Contact[];
   }, [contacts, recentIds]);
 
+  const [now] = useState(() => Date.now());
   const segmentCutoffs = useMemo(() => {
-    const now = Date.now();
     return {
       newCutoff: now - SEGMENT_THRESHOLDS.newThisWeekDays * 86_400_000,
       staleCutoff: now - SEGMENT_THRESHOLDS.staleDays * 86_400_000,
       atRiskCutoff: now - SEGMENT_THRESHOLDS.atRiskDays * 86_400_000,
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contacts.length]);
+  }, [now]);
 
   const segmentCounts = useMemo(() => {
     const { newCutoff, staleCutoff, atRiskCutoff } = segmentCutoffs;

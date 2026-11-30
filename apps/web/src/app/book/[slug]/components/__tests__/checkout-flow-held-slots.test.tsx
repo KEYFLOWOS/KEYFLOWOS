@@ -32,6 +32,7 @@ vi.mock("@/lib/api", () => ({
 
 import { CheckoutFlow } from "../checkout-flow";
 import type { Business, CartItem, Staff } from "../types";
+import { settle } from "@/test/settle";
 
 const DAY = "2026-12-15";
 const at = (hhmm: string) => `${DAY}T${String(Number(hhmm.slice(0, 2)) + 4).padStart(2, "0")}:${hhmm.slice(3)}:00.000Z`; // Port of Spain, UTC-4
@@ -217,6 +218,10 @@ describe("SWP-BOOKING-SLOTS: held slots only while the whole reuse key matches",
     expect(a.date.value, "the other customer's row does not keep the held date").toBe("");
     expect((a.card.querySelector('input[type="text"]') as HTMLInputElement | null)?.value ?? "").toBe("");
     expect(screen.queryByText(RELEASED), "another customer is not told about someone else's hold").toBeNull();
+    // P297: the slot reads the rows started land inside act, and the row stays cleared
+    await settle();
+    expect(rowOf("Service Alpha").date.value, "once the slot reads answered").toBe("");
+    expect(screen.queryByText(RELEASED), "once the slot reads answered").toBeNull();
   });
 
   it("HSF-07 a kept key with more lines than the cart does not match: nothing is filled and the held time is never offered", async () => {
@@ -239,6 +244,9 @@ describe("SWP-BOOKING-SLOTS: held slots only while the whole reuse key matches",
     const location = rowOf("Service Alpha").card.querySelector('input[type="text"]') as HTMLInputElement;
     fireEvent.change(location, { target: { value: "Studio 3" } });
     expect(screen.getByText(KEEP_HOW)).toBeInTheDocument();
+    // P297: the slot reads land inside act, and the notice is still shown
+    await settle();
+    expect(screen.getByText(KEEP_HOW), "once the slot reads answered").toBeInTheDocument();
   });
 
   it("HSF-09 a checkout whose cart loses a service while it is open releases the hold", async () => {

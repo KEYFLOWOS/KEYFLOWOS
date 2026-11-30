@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, ArrowRight, RotateCcw, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -29,6 +30,7 @@ interface GenesisConversationProps {
 }
 
 export function GenesisConversation({ onComplete }: GenesisConversationProps) {
+  const router = useRouter();
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [step, setStep] = useState<Step>("idea");
   const [loading, setLoading] = useState(false);
@@ -338,13 +340,13 @@ export function GenesisConversation({ onComplete }: GenesisConversationProps) {
           className="flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-muted-foreground"
         >
           <button
-            onClick={() => (window.location.href = "/app/genome")}
+            onClick={() => router.push("/app/genome")}
             className="flex items-center gap-1.5 hover:text-foreground transition-colors"
           >
             Prefer manual setup?
           </button>
           <button
-            onClick={() => (window.location.href = "/app/command-center")}
+            onClick={() => router.push("/app/command-center")}
             className="flex items-center gap-1.5 hover:text-foreground transition-colors"
           >
             Continue to app

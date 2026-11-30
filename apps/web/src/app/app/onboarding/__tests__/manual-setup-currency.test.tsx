@@ -27,6 +27,7 @@ const router = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 import { ManualSetupStep, useManualSetup } from "../components/manual-setup-step";
+import { clickAndSettle, settle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const BIZ = "biz_bsw_onb";
 const OWNER = "user_bsw_owner";
@@ -85,7 +86,7 @@ async function mount(sent: Sent[]) {
   await waitFor(() => expect(sent.some((s) => s.method === "GET" && s.path === BUSINESS_PATH)).toBe(true));
   // Let the prefill settle into the form before it is driven.
   await waitFor(() => expect(screen.getByLabelText("Business name")).toBeInTheDocument());
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await settle(0); // P297: inside act
 }
 
 const form = () => screen.getByRole("region", { name: /set up manually/i });
@@ -141,12 +142,11 @@ describe("BUG-077: the currency is TTD or USD", () => {
     await mount(sent);
     fill({ ...VALID, currency: value });
     expect(select().value).toBe("");
-    fireEvent.click(finish());
-
+    await clickAndSettle(finish());
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Currency must be TTD or USD.");
     // Refused in the browser: no profile write, no completion, no navigation.
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(20); // P297: inside act
     expect(writes(sent)).toEqual([]);
     expect(router.replace).not.toHaveBeenCalled();
   });
@@ -155,9 +155,9 @@ describe("BUG-077: the currency is TTD or USD", () => {
     const sent = stubRoutes(ownerRoutes());
     await mount(sent);
     fill(VALID);
-    fireEvent.click(finish());
+    await clickAndSettle(finish());
     expect(await screen.findByRole("alert")).toHaveTextContent("Currency must be TTD or USD.");
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(20); // P297: inside act
     expect(writes(sent)).toEqual([]);
     expect(router.replace).not.toHaveBeenCalled();
   });
@@ -167,8 +167,7 @@ describe("BUG-077: the currency is TTD or USD", () => {
     await mount(sent);
     fill({ ...VALID, currency: chosen });
     expect(select().value).toBe(chosen);
-    fireEvent.click(finish());
-
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent)).toHaveLength(1);
     expect(patches(sent)[0]).toMatchObject({ path: BUSINESS_PATH, body: { name: VALID.name, currency: chosen, timezone: VALID.timezone } });
@@ -182,8 +181,8 @@ describe("BUG-077: the currency is TTD or USD", () => {
     const sent = stubRoutes(ownerRoutes({ ...STORED, name: VALID.name, currency: held, timezone: VALID.timezone }));
     await mount(sent);
     await waitFor(() => expect(select().value).toBe(saved));
-    fireEvent.click(choiceOf("Products"));
-    fireEvent.click(finish());
+    await clickAndSettle(choiceOf("Products"));
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent)[0].body).toMatchObject({ currency: saved });
   });
@@ -194,13 +193,13 @@ describe("BUG-077: the currency is TTD or USD", () => {
     await waitFor(() => expect((within(form()).getByLabelText("Business name") as HTMLInputElement).value).toBe(VALID.name));
     expect(select().value).toBe("");
     expect(Array.from(select().options).map((o) => o.value)).toEqual(["", "TTD", "USD"]);
-    fireEvent.click(finish());
+    await clickAndSettle(finish());
     expect(await screen.findByRole("alert")).toHaveTextContent("Currency must be TTD or USD.");
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(20); // P297: inside act
     expect(writes(sent)).toEqual([]);
 
     fill({ currency: "USD" });
-    fireEvent.click(finish());
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent)[0].body).toMatchObject({ currency: "USD" });
   });
@@ -219,7 +218,7 @@ describe("BUG-077: the currency is TTD or USD", () => {
     );
     await mount(sent);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(finish());
+    await clickAndSettle(finish());
     expect(await screen.findByRole("alert")).toHaveTextContent("Currency must be TTD or USD.");
     expect(completions).toBeGreaterThan(0);
     expect(router.replace).not.toHaveBeenCalled();
@@ -245,10 +244,9 @@ describe("the form asks what the business sells", () => {
     const sent = stubRoutes(ownerRoutes());
     await mount(sent);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(choice("Products"));
+    await clickAndSettle(choice("Products"));
     expect(choice("Products").checked).toBe(true);
-    fireEvent.click(finish());
-
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent)).toEqual([
       { method: "PATCH", path: BUSINESS_PATH, body: { name: VALID.name, currency: "TTD", timezone: VALID.timezone, sells: "products" } },
@@ -262,8 +260,8 @@ describe("the form asks what the business sells", () => {
     const sent = stubRoutes(ownerRoutes({ ...STORED, sells: "products" }));
     await mount(sent);
     fill({ ...VALID, currency: "USD" });
-    fireEvent.click(choice(answer));
-    fireEvent.click(finish());
+    await clickAndSettle(choice(answer));
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalled());
     expect(patches(sent)[0].body).toMatchObject({ sells: answer });
   });
@@ -272,7 +270,7 @@ describe("the form asks what the business sells", () => {
     const sent = stubRoutes(ownerRoutes());
     await mount(sent);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(finish());
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent)).toEqual([{ method: "PATCH", path: BUSINESS_PATH, body: { name: VALID.name, currency: "TTD", timezone: VALID.timezone } }]);
   });
@@ -300,8 +298,8 @@ describe("the form asks what the business sells", () => {
     await mount(sent);
     await waitFor(() => expect((currency() as HTMLInputElement).value).toBe("TTD"));
     expect((within(question()).getAllByRole("radio") as HTMLInputElement[]).filter((r) => r.checked)).toEqual([]);
-    fireEvent.click(choice("Both"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Both"));
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent)).toHaveLength(1);
     expect(patches(sent)[0].body).toMatchObject({ sells: "both" });
@@ -317,8 +315,8 @@ describe("the form asks what the business sells", () => {
     );
     await mount(sent);
     await waitFor(() => expect((currency() as HTMLInputElement).value).toBe("TTD"));
-    fireEvent.click(choice("Services"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Services"));
+    await clickAndSettle(finish());
     expect(await screen.findByRole("alert")).toHaveTextContent(/setup is finished, but your changes were not saved/i);
     expect(router.replace).not.toHaveBeenCalled();
   });
@@ -342,12 +340,12 @@ describe("the form asks what the business sells", () => {
     );
     render(<Harness />);
     try {
-      fireEvent.click(choice("Products"));
+      await clickAndSettle(choice("Products"));
     } finally {
       // Always let the read go, so a failure here leaves no request in flight for the next test.
       release();
     }
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(20); // P297: inside act
     expect(choice("Products").checked).toBe(true);
     expect(choice("Services").checked).toBe(false);
   });
@@ -361,8 +359,8 @@ describe("the form asks what the business sells", () => {
     );
     await mount(sent);
     await waitFor(() => expect((currency() as HTMLInputElement).value).toBe("TTD"));
-    fireEvent.click(choice("Services"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Services"));
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(writes(sent).map((s) => `${s.method} ${s.path}`)).toEqual([`POST ${COMPLETE_PATH}`, `PATCH ${BUSINESS_PATH}`]);
     expect(patches(sent)[0].body).toMatchObject({ sells: "services" });
@@ -377,8 +375,8 @@ describe("the form asks what the business sells", () => {
     );
     await mount(sent);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(choice("Products"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Products"));
+    await clickAndSettle(finish());
     expect(await screen.findByRole("alert")).toHaveTextContent("Only the business owner can finish onboarding.");
     expect(patches(sent)).toEqual([]);
     expect(router.replace).not.toHaveBeenCalled();
@@ -392,8 +390,8 @@ describe("the form asks what the business sells", () => {
     );
     await mount(sent);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(choice("Products"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Products"));
+    await clickAndSettle(finish());
     expect(await screen.findByRole("alert")).toHaveTextContent("Only the business owner can edit the business profile");
     expect(sent.some((s) => s.method === "POST" && s.path === COMPLETE_PATH)).toBe(false);
     expect(router.replace).not.toHaveBeenCalled();
@@ -406,8 +404,8 @@ describe("the form asks what the business sells", () => {
     );
     await mount(sent);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(choice("Products"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Products"));
+    await clickAndSettle(finish());
     const alert = await screen.findByRole("alert");
     expect((alert.textContent ?? "").trim()).not.toBe("");
     expect(sent.some((s) => s.method === "POST" && s.path === COMPLETE_PATH)).toBe(false);
@@ -417,7 +415,7 @@ describe("the form asks what the business sells", () => {
   it("review OBS-7: a prefill answer naming another business is not taken as this business's answer", async () => {
     const sent = stubRoutes(ownerRoutes({ ...STORED, id: "biz_bsw_someone_else", name: "Someone Else Ltd", sells: "services" }));
     await mount(sent);
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(20); // P297: inside act
     // Nothing of it is drawn: not its 'services', not its name; and (COR-2) no answer stands in for the unread one.
     expect((within(question()).getAllByRole("radio") as HTMLInputElement[]).filter((r) => r.checked)).toEqual([]);
     expect((within(form()).getByLabelText("Business name") as HTMLInputElement).value).toBe("");
@@ -426,11 +424,11 @@ describe("the form asks what the business sells", () => {
   it("review COR-2: when what the business holds could not be read, no answer is drawn as its own, and none is sent", async () => {
     const sent = stubRoutes(ownerRoutes(STORED, { [`GET ${BUSINESS_PATH}`]: { status: 500, body: { statusCode: 500, message: "Internal server error" } } }));
     await mount(sent);
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(20); // P297: inside act
     const radios = within(question()).getAllByRole("radio") as HTMLInputElement[];
     expect(radios.filter((r) => r.checked)).toEqual([]);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(finish());
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent).every((p) => !("sells" in (p.body ?? {})))).toBe(true);
   });
@@ -440,8 +438,8 @@ describe("the form asks what the business sells", () => {
     await mount(sent);
     await waitFor(() => expect(choice("Both").checked).toBe(true));
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(choice("Both"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Both"));
+    await clickAndSettle(finish());
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/app/command-center"));
     expect(patches(sent)).toHaveLength(1);
     expect(patches(sent)[0].body).toMatchObject({ sells: "both" });
@@ -457,8 +455,8 @@ describe("the form asks what the business sells", () => {
     const sent = stubRoutes(ownerRoutes(STORED, { [`PATCH ${BUSINESS_PATH}`]: { status: 200, body: { ...STORED, sells: "both" } } }));
     await mount(sent);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(choice("Products"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Products"));
+    await clickAndSettle(finish());
     const alert = await screen.findByRole("alert");
     expect((alert.textContent ?? "").trim()).not.toBe("");
     expect(sent.some((s) => s.method === "POST" && s.path === COMPLETE_PATH)).toBe(false);
@@ -487,8 +485,8 @@ describe("the form asks what the business sells", () => {
     );
     await mount(sent);
     fill({ ...VALID, currency: "TTD" });
-    fireEvent.click(choice("Products"));
-    fireEvent.click(finish());
+    await clickAndSettle(choice("Products"));
+    await clickAndSettle(finish());
     await waitFor(() => expect(patches(sent)).toHaveLength(1));
     window.localStorage.setItem("kf_token", token("user_bsw_someone_else"));
     release({ status: 200, body: { ...STORED, name: VALID.name, currency: "TTD", timezone: VALID.timezone, sells: "products" } });

@@ -139,9 +139,45 @@ export default function CommercePage() {
 
   const { businessId, businessCurrency, invoices, quotes } = shell;
 
-  const [activeTab, setActiveTab] = useState<RevenueTabKey>("snapshot");
+  const paramTab = searchParams.get("tab");
+  const paramView = searchParams.get("view");
+  const paramContactId = searchParams.get("contactId");
+  const urlLanding = paramTab ? landingFor(paramTab, paramView) : "snapshot";
+  const urlTabKey = `${paramTab ?? ""}|${paramView ?? ""}`;
+
+  const [activeTab, setActiveTab] = useState<RevenueTabKey>(() =>
+    urlLanding && urlLanding !== "invoices" ? urlLanding : "snapshot",
+  );
+  const [prevUrlTabKey, setPrevUrlTabKey] = useState(urlTabKey);
+  if (urlTabKey !== prevUrlTabKey) {
+    setPrevUrlTabKey(urlTabKey);
+    if (!paramTab) {
+      setActiveTab("snapshot");
+    } else if (urlLanding && urlLanding !== "invoices") {
+      setActiveTab(urlLanding);
+    }
+  }
+
+  const [prevPendingPrefill, setPrevPendingPrefill] = useState(billing.pendingPrefill);
+  if (billing.pendingPrefill !== prevPendingPrefill) {
+    setPrevPendingPrefill(billing.pendingPrefill);
+    if (billing.pendingPrefill?.targetSegment === "quotes" && activeTab !== "quotes") {
+      setActiveTab("quotes");
+    }
+  }
+
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
-  const [recordDrawer, setRecordDrawer] = useState<{ entity: RecordDetailEntity; id: string } | null>(null);
+  const [recordDrawer, setRecordDrawer] = useState<{ entity: RecordDetailEntity; id: string } | null>(() => {
+    const recordType = searchParams.get("recordType");
+    const recordId = searchParams.get("recordId");
+    if (recordType && recordId && ["quote", "invoice", "payment", "recurring"].includes(recordType)) {
+      return { entity: recordType as RecordDetailEntity, id: recordId };
+    }
+    // Money's activity feed links a quote as ?tab=pipeline&quote=<id> (MOUNT-QUOTES).
+    const quoteId = searchParams.get("quote");
+    if (quoteId) return { entity: "quote", id: quoteId };
+    return null;
+  });
   const [paymentRecorderOpen, setPaymentRecorderOpen] = useState(false);
 
   const closeRecordDrawer = useCallback(() => {
@@ -194,13 +230,8 @@ export default function CommercePage() {
   // only leaves the URL by such a navigation, so no tab means the Snapshot.
   // handleTabChange writes its tab back through replaceState, which Next feeds
   // into useSearchParams, so following the URL there is a no-op.
-  const paramTab = searchParams.get("tab");
-  const paramView = searchParams.get("view");
   useEffect(() => {
-    if (!paramTab) {
-      setActiveTab("snapshot");
-      return;
-    }
+    if (!paramTab) return;
     const landing = landingFor(paramTab, paramView);
     if (!landing) return;
     if (landing === "invoices") {
@@ -208,7 +239,6 @@ export default function CommercePage() {
       router.replace(INVOICES_ROUTE);
       return;
     }
-    setActiveTab(landing);
     if (landing !== paramTab || paramView) {
       // The legacy door is rewritten to the tab it landed on (the command
       // palette, the new-entity menu, the contact actions and Money's doors
@@ -229,7 +259,6 @@ export default function CommercePage() {
   // listened for had no sender left and is gone. A client navigation mounts this page once since
   // FU-REQUIRE-AUTH-REMOUNT (RequireAuth no longer remounts the shell on a pathname change), so it reads the id
   // (FU-CONTACT-SEND-QUOTE-DOOR).
-  const paramContactId = searchParams.get("contactId");
   useEffect(() => {
     if (!paramContactId || !paramTab || landingFor(paramTab, paramView) !== "quotes") return;
     billing.prefillForContact(paramContactId, "quotes");
@@ -238,19 +267,6 @@ export default function CommercePage() {
     window.history.replaceState({}, "", url.toString());
     // eslint-disable-next-line react-hooks/exhaustive-deps -- billing's prefillForContact is stable (useCallback, no deps)
   }, [paramContactId, paramTab, paramView]);
-
-  useEffect(() => {
-    const recordType = searchParams.get("recordType");
-    const recordId = searchParams.get("recordId");
-    if (recordType && recordId && ["quote", "invoice", "payment", "recurring"].includes(recordType)) {
-      setRecordDrawer({ entity: recordType as RecordDetailEntity, id: recordId });
-      return;
-    }
-    // Money's activity feed links a quote as ?tab=pipeline&quote=<id> (MOUNT-QUOTES).
-    const quoteId = searchParams.get("quote");
-    if (quoteId) setRecordDrawer({ entity: "quote", id: quoteId });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot mount-time deep-link read
-  }, []);
 
   // R0-CMF5-GMAIL-CONNECT-BINDING: Google consent (from Revenue, Marketing or
   // the Google Suite sign-in) lands here with gmail=pending&pending=<id>. Nothing
@@ -284,7 +300,11 @@ export default function CommercePage() {
     // Quotes tab, where the panel reads it; an invoice prefill goes to the
     // invoice list's builder.
     if (billing.pendingPrefill?.targetSegment === "quotes") {
-      if (activeTab !== "quotes") handleTabChange("quotes");
+      overview.handleTabChange("quotes");
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", "quotes");
+      url.searchParams.delete("view");
+      window.history.replaceState({}, "", url.toString());
     } else if (billing.pendingPrefill?.targetSegment === "invoices") {
       router.push(`${INVOICES_ROUTE}/new`);
     }

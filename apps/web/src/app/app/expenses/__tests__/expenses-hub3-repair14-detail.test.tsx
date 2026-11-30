@@ -10,7 +10,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 import type { Expense } from "@/lib/client";
 
 const ws = vi.hoisted(() => ({ bid: "biz_A" as string | null }));
@@ -52,6 +52,7 @@ vi.mock("@/lib/api/finance", () => finance);
 
 import { toast } from "sonner";
 import ExpenseDetailPage from "../[id]/page";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 function deferred<T>() {
@@ -121,9 +122,9 @@ const ACTIONS: Action[] = [
     over: { status: "PAID" },
     call: () => finance.voidBill,
     start: async () => {
-      fireEvent.click(screen.getByRole("button", { name: /Void expense/ }));
+      await clickAndSettle(screen.getByRole("button", { name: /Void expense/ }));
       const dialog = await screen.findByRole("dialog");
-      fireEvent.click(Array.from(dialog.querySelectorAll("button")).find((b) => /Void expense/.test(b.textContent ?? ""))!);
+      await clickAndSettle(Array.from(dialog.querySelectorAll("button")).find((b) => /Void expense/.test(b.textContent ?? ""))!);
     },
     success: "Expense voided",
     failure: "Couldn't void this expense.",
@@ -133,9 +134,9 @@ const ACTIONS: Action[] = [
     over: { status: "PAID" },
     call: () => client.deleteExpense,
     start: async () => {
-      fireEvent.click(screen.getByRole("button", { name: /Delete expense/ }));
+      await clickAndSettle(screen.getByRole("button", { name: /Delete expense/ }));
       const dialog = await screen.findByRole("dialog");
-      fireEvent.click(Array.from(dialog.querySelectorAll("button")).find((b) => (b.textContent ?? "").trim() === "Delete")!);
+      await clickAndSettle(Array.from(dialog.querySelectorAll("button")).find((b) => (b.textContent ?? "").trim() === "Delete")!);
     },
     success: "Expense deleted",
     failure: "Couldn't delete this expense.",
@@ -145,10 +146,10 @@ const ACTIONS: Action[] = [
     over: { status: "BILL" },
     call: () => finance.payBill,
     start: async () => {
-      fireEvent.click(screen.getByRole("button", { name: /Approve/ }));
+      await clickAndSettle(screen.getByRole("button", { name: /Approve/ }));
       const pay = await screen.findByRole("button", { name: /^Pay$/ });
       await waitFor(() => expect((pay as HTMLButtonElement).disabled).toBe(false));
-      fireEvent.click(pay);
+      await clickAndSettle(pay);
     },
     success: "Bill paid",
     failure: "Couldn't pay this bill.",

@@ -163,7 +163,6 @@ describe("Customers > Add contact (SWP-CONTACT-QUICKADD: BUG-009, BUG-034, BUG-0
     vi.mocked(toast.success).mockClear();
     vi.mocked(toast.error).mockClear();
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(async () => {
