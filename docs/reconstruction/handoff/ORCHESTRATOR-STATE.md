@@ -72,7 +72,7 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 - **Next:**
   - ~~S2 money~~ **RETURNED, CONFIRMED x2** (#273 7269617773): P338 `34e80c1ad`, P348 `ad4931b8d`, P262 `652c80211`, P270 `e5cd1eb3d`; 22 files; rebuild the combined build from the packet heads at wave time. New row P422.
   - S3 deps: P323, after P305d. P378 is held on its CONTRADICTION.
-  - S4 CRM/shell: P347 + P31 + P243.
+  - ~~S4 CRM/shell~~ **RETURNED, CONFIRMED x2** (#273 7269990930): P347 `a6240fce0`, P31 `6b55f2009`, P243 `7e2c6e464`; 36 files. **Lesson:** every pre-P297d packet branch needs its specs settled under the console.error gate (spies refused) before it can merge; run tsc after any conflicted merge (a duplicate import slipped past lint).
   - S5 copy: P319 + P371 + P327.
   - S6 copy: P339.
   - Then web Tier 1: BIZ-SWITCHER, P358, P251, P418, P384, sw.js.
