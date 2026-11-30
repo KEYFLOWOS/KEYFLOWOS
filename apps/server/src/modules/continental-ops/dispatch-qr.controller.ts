@@ -33,6 +33,29 @@ import type {
 
 type PrincipalRequest = ExpressRequest & { user?: { id?: string } };
 
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function hasForbiddenKeysDeep(value: unknown, depth = 0): boolean {
+  if (depth > 12) return true;
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      if (hasForbiddenKeysDeep(item, depth + 1)) return true;
+    }
+    return false;
+  }
+  if (value !== null && typeof value === 'object') {
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null) return true;
+    for (const key of Object.keys(value as Record<string, unknown>)) {
+      if (FORBIDDEN_KEYS.has(key)) return true;
+      if (hasForbiddenKeysDeep((value as Record<string, unknown>)[key], depth + 1)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function actorOf(req: PrincipalRequest | undefined): string {
   const id = req?.user?.id;
   if (typeof id !== 'string' || id.trim().length === 0) {
@@ -44,6 +67,9 @@ function actorOf(req: PrincipalRequest | undefined): string {
 function assertPlainBody(body: unknown, label: string): Record<string, unknown> {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     throw new BadRequestException(`${label} payload must be a JSON object`);
+  }
+  if (hasForbiddenKeysDeep(body)) {
+    throw new BadRequestException(`${label} payload contains forbidden or non-plain keys`);
   }
   return body as Record<string, unknown>;
 }
