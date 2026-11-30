@@ -36,6 +36,7 @@ function makeMockPrisma(opts: {
       return [{ id: businessId ?? 'biz-1', metaData: state.metaData }];
     }),
     business: {
+      findFirst: vi.fn(async () => ({ id: 'biz-1', metaData: state.metaData })),
       findUnique: vi.fn(async () => ({ id: 'biz-1', metaData: state.metaData })),
       update: vi.fn(async (args: { data: { metaData: unknown } }) => {
         state.metaData = args.data.metaData;
