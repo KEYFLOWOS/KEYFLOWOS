@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { ReputationService } from './reputation.service';
@@ -158,14 +158,29 @@ export class PartnerProgramService {
     });
   }
 
-  async getById(programId: string) {
-    return this.prisma.client.partnerProgram.findUnique({
+  /**
+   * V1-AR-ACCESS-2 (C-3): a program is read by a member of either party
+   * business; any other signed-in account reads it only when it is PUBLIC and
+   * ACTIVE (what listPublicForProfile shows). Anything else is the 404 of an
+   * unknown id.
+   */
+  async getById(programId: string, viewerUserId?: string | null) {
+    const program = await this.prisma.client.partnerProgram.findUnique({
       where: { id: programId },
       include: {
         initiator: { select: businessSelect },
         partner: { select: businessSelect },
       },
     });
+    if (!program) throw new NotFoundException('Partner program not found');
+    if (program.visibility === 'PUBLIC' && program.status === 'ACTIVE') return program;
+    if (viewerUserId) {
+      const party = await this.prisma.client.membership.count({
+        where: { userId: viewerUserId, businessId: { in: [program.initiatorBusinessId, program.partnerBusinessId] } },
+      });
+      if (party > 0) return program;
+    }
+    throw new NotFoundException('Partner program not found');
   }
 
   async countActiveForBusiness(businessId: string) {

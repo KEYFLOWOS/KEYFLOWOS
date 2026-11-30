@@ -1112,8 +1112,9 @@ export class PaymentsService {
   /**
    * V1-46b (ST-1): the anonymous bare-id routes (status, gateway list, the
    * generic checkout's invoice payables) answer like an unknown id once every
-   * link of the invoice is revoked or expired (CommerceService.
-   * isBareIdPublicAccessOpen). Unknown and closed share one 404 body.
+   * link of the invoice is revoked or expired, and (D-374) for an invoice that
+   * never had a link (CommerceService.isBareIdPublicAccessOpen). Unknown and
+   * closed share one 404 body.
    */
   private async assertBareIdInvoiceOpen(invoiceId: string): Promise<void> {
     if (!(await this.commerceService.isBareIdPublicAccessOpen(invoiceId))) {

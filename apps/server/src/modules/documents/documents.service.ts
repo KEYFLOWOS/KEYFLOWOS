@@ -19,21 +19,29 @@ export class DocumentsService {
     @Inject(GoogleDriveService) private driveService: GoogleDriveService,
   ) {}
 
-  async getCategories(businessId?: string) {
-    const categories = await this.prisma.client.documentCategory.findMany({
+  /** V1-AR-ACCESS-2 (C-9): the public catalogue, with no per-business counts. */
+  async getCategories() {
+    return this.prisma.client.documentCategory.findMany({
+      orderBy: { sortOrder: 'asc' },
+      include: {
+        documentTypes: { orderBy: { sortOrder: 'asc' } },
+      },
+    });
+  }
+
+  /** V1-AR-ACCESS-2 (C-9): the catalogue with this business's instance counts (member route, operations:read). */
+  async getCategoriesForBusiness(businessId: string) {
+    return this.prisma.client.documentCategory.findMany({
       orderBy: { sortOrder: 'asc' },
       include: {
         documentTypes: {
           orderBy: { sortOrder: 'asc' },
           include: {
-            _count: businessId
-              ? { select: { instances: { where: { businessId } } } }
-              : undefined,
+            _count: { select: { instances: { where: { businessId } } } },
           },
         },
       },
     });
-    return categories;
   }
 
   async getDocumentTypes(categorySlug?: string) {

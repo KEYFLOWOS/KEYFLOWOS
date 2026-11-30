@@ -1755,9 +1755,9 @@ export class CommerceService {
    *
    * V1-46b-TOKEN-PAY-COMPLETE (M34, D-07: token links only): the projection
    * branch also passes the bare-id link gate (`isBareIdPublicAccessOpen`), so
-   * once every link of the invoice is revoked or expired the id no longer
-   * opens it: the same null, so the same 404 as an unknown id. The operator
-   * branch is unchanged.
+   * once every link of the invoice is revoked or expired, or (D-374) when it
+   * never had one, the id does not open it: the same null, so the same 404 as
+   * an unknown id. The operator branch is unchanged.
    */
   async getInvoiceForViewer(invoiceId: string, viewer?: { id?: string; role?: string } | null) {
     if (viewer?.id && (await this.viewerMayReadInvoiceAsOperator(invoiceId, viewer.id, viewer.role))) {
@@ -1776,14 +1776,15 @@ export class CommerceService {
    * invoice payables. The customer pays through the token routes; the id
    * alone must not outlive the link the business revoked.
    *
-   * Closed (false) for an unknown invoice and for one whose own-tenant links
-   * are ALL inactive or past their expiry: revoking or letting the link lapse
-   * then stops the bare-id routes too, not only the token routes. Open while
-   * the invoice has a live link, and for an invoice that never had a link,
-   * which keeps the KF-REVENUE-AUTH-PROJECTION-001 answer pinned by
-   * release0-journey step 6 (a separate decision; no link was revoked there).
-   * A link row of another tenant (M31: no FK ties the two) is not one of this
-   * invoice's links in either direction.
+   * Open only while the invoice has a live link of its own tenant. Closed
+   * (false) for an unknown invoice, for one whose own-tenant links are ALL
+   * inactive or past their expiry (revoking or letting the link lapse stops
+   * the bare-id routes too, not only the token routes), and, under D-374
+   * (V1-AR-ACCESS-2, AR-04: a customer opens an invoice only through its
+   * payment-link token), for one that never had a link. A link row of another
+   * tenant (M31: no FK ties the two) is not one of this invoice's links in
+   * either direction. A server flow that needs a customer page for an invoice
+   * mints its link the normal way (createPaymentLink / publicInvoiceUrl).
    */
   async isBareIdPublicAccessOpen(invoiceId: string): Promise<boolean> {
     const invoice = await this.prisma.client.invoice.findUnique({
@@ -1795,7 +1796,6 @@ export class CommerceService {
       where: { invoiceId, businessId: invoice.businessId },
       select: { active: true, expiresAt: true },
     });
-    if (links.length === 0) return true;
     const now = new Date();
     return links.some((l) => l.active && (!l.expiresAt || l.expiresAt > now));
   }

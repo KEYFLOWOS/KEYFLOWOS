@@ -16,7 +16,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, MODULE_SCOPE_KEY } from '../../core/auth/module-scope.guard';
 
 function serviceWith() {
-  const findMany = vi.fn(async () => []);
+  const findMany = vi.fn(async (_args: unknown) => [] as unknown[]);
   const prisma = { client: { documentCategory: { findMany } } };
   const svc = Object.create(DocumentsService.prototype) as DocumentsService;
   (svc as unknown as { prisma: unknown }).prisma = prisma;

@@ -187,6 +187,9 @@ model Business {
   skills        String[] @default([])
   businessStage String?  @map("business_stage") // IDEA, STARTUP, GROWTH, ESTABLISHED, SCALING
   interests     String[] @default([])
+  /// D-376 (V1-AR-ACCESS-2, AR-09): the business opted in to the public community listing; the anonymous
+  /// community profile answers only when true. Off by default.
+  publicListing Boolean  @default(false) @map("public_listing")
 
   // Transactional Presence
   acceptingWork         Boolean  @default(true) @map("accepting_work")

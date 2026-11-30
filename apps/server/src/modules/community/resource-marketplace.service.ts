@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NetworkActivityService } from './network-activity.service';
 import { CatalogService } from '../catalog/catalog.service';
@@ -8,6 +8,24 @@ const businessSelect = {
 };
 
 const RESOURCE_TYPES = ['TEMPLATE', 'PROMPT_LIBRARY', 'PROCESS_DOC', 'EDU_CONTENT', 'CANVA_KIT', 'OTHER'] as const;
+
+/**
+ * V1-AR-ACCESS-2 (C-4): a resource is free when it is marked free or has no
+ * price. A paid resource's downloadUrl is its content: it is served only to the
+ * publishing business (listForBusiness, and its own download), because no
+ * purchase path exists yet to record a paid download.
+ */
+function isFreeResource(product: { isFree?: boolean | null; price?: unknown }): boolean {
+  return product.isFree === true || !(Number(product.price) > 0);
+}
+
+function withoutPaidContent<T extends { isFree?: boolean | null; price?: unknown; downloadUrl?: string | null; businessId?: string }>(
+  product: T,
+  viewerBusinessId?: string | null,
+): T {
+  if (isFreeResource(product) || (viewerBusinessId && product.businessId === viewerBusinessId)) return product;
+  return { ...product, downloadUrl: null };
+}
 
 @Injectable()
 export class ResourceMarketplaceService {
@@ -108,17 +126,18 @@ export class ResourceMarketplaceService {
       this.prisma.client.product.count({ where }),
     ]);
 
-    return { data, total, page, limit };
+    return { data: data.map((p) => withoutPaidContent(p)), total, page, limit };
   }
 
   async getById(productId: string) {
-    return this.prisma.client.product.findFirst({
-      where: { id: productId, resourceType: { not: null }, deletedAt: null },
+    const product = await this.prisma.client.product.findFirst({
+      where: { id: productId, resourceType: { not: null }, deletedAt: null, isActive: true },
       include: {
         business: { select: businessSelect },
         _count: { select: { resourceDownloads: true } },
       },
     });
+    return product ? withoutPaidContent(product) : null;
   }
 
   async listForBusiness(businessId: string) {
@@ -129,18 +148,28 @@ export class ResourceMarketplaceService {
     });
   }
 
+  /**
+   * V1-AR-ACCESS-2 (C-4): records a download of an active resource that is
+   * free, or that the downloading business published itself, at pricePaid 0.
+   * A paid resource of another business is refused (402) and nothing is
+   * written: no purchase path exists, so no download row may carry a price
+   * that was not paid.
+   */
   async recordDownload(downloaderBusinessId: string, productId: string, source?: string) {
     const product = await this.prisma.client.product.findFirst({
-      where: { id: productId, resourceType: { not: null }, deletedAt: null },
+      where: { id: productId, resourceType: { not: null }, deletedAt: null, isActive: true },
     });
     if (!product) return { error: 'Resource not found' };
     if (!product.downloadUrl) return { error: 'Resource has no download URL' };
+    if (!isFreeResource(product) && product.businessId !== downloaderBusinessId) {
+      throw new HttpException('This resource is paid; it can be downloaded once it has been purchased', HttpStatus.PAYMENT_REQUIRED);
+    }
 
     const download = await this.prisma.client.resourceDownload.create({
       data: {
         productId,
         downloaderBusinessId,
-        pricePaid: product.isFree ? 0 : product.price,
+        pricePaid: 0,
         currency: product.currency,
         source: source ?? null,
       },
@@ -150,7 +179,7 @@ export class ResourceMarketplaceService {
   }
 
   async listMyDownloads(businessId: string) {
-    return this.prisma.client.resourceDownload.findMany({
+    const rows = await this.prisma.client.resourceDownload.findMany({
       where: { downloaderBusinessId: businessId },
       orderBy: { createdAt: 'desc' },
       include: {
@@ -159,5 +188,7 @@ export class ResourceMarketplaceService {
         },
       },
     });
+    // V1-AR-ACCESS-2 (C-4): a paid resource's content stays with its publisher.
+    return rows.map((row) => (row.product ? { ...row, product: withoutPaidContent(row.product, businessId) } : row));
   }
 }

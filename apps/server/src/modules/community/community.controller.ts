@@ -1,5 +1,5 @@
 // @keyflow:dormant — UI surface gated by featureFlags (KEY-9 cleanup target).
-import { Body, Controller, Delete, Get, Inject, Param, Patch, Post, Query, Req, UseGuards, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Inject, NotFoundException, Param, Patch, Post, Query, Req, UseGuards, ValidationPipe } from '@nestjs/common';
 import { CommunityService } from './community.service';
 import { CreatePostDto, CreateCommentDto } from './dto';
 import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
@@ -922,10 +922,12 @@ export class CommunityController {
     return this.partners.listPublicForProfile(businessId);
   }
 
+  // V1-AR-ACCESS-2 (C-3): bound to the caller: a member of either party reads
+  // the program; anyone else reads it only when it is PUBLIC and ACTIVE.
   @UseGuards(AuthGuard)
   @Get('community/partner-programs/:id')
-  getPartnerProgram(@Param('id') id: string) {
-    return this.partners.getById(id);
+  getPartnerProgram(@Param('id') id: string, @Req() req: { user?: { id?: string } }) {
+    return this.partners.getById(id, req?.user?.id ?? null);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
@@ -974,8 +976,11 @@ export class CommunityController {
 
   @UseGuards(AuthGuard)
   @Get('community/resources/:id')
-  getResource(@Param('id') id: string) {
-    return this.resources.getById(id);
+  async getResource(@Param('id') id: string) {
+    // V1-AR-ACCESS-2 (C-4): active resources only; an unknown or inactive id is a 404.
+    const resource = await this.resources.getById(id);
+    if (!resource) throw new NotFoundException('Resource not found');
+    return resource;
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
