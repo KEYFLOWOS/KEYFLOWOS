@@ -247,6 +247,14 @@ const DECLARED_BEFORE: Record<string, string> = {
   'GoogleDriveController.unlinkInventorySheet': 'storefront:write',
   'GoogleDriveController.pushInventoryToSheet': 'storefront:write',
   'GoogleDriveController.applyPulledInventory': 'storefront:write',
+  'KeystoreAdminController.activateListing': 'settings:admin',
+  'KeystoreAdminController.archiveListing': 'settings:admin',
+  'KeystoreAdminController.createListing': 'settings:admin',
+  'KeystoreAdminController.deliverFiles': 'settings:admin',
+  'KeystoreAdminController.pauseListing': 'settings:admin',
+  'KeystoreAdminController.sendMessage': 'settings:admin',
+  'KeystoreAdminController.updateListing': 'settings:admin',
+  'KeystoreAdminController.updateOrderStatus': 'settings:admin',
   'MarketingSyncController.pushContacts': 'content:write',
   'MarketingSyncController.triggerCampaign': 'content:write',
   'ShopifyController.connect': 'settings:admin',
@@ -684,9 +692,11 @@ describe('CH-RW: through the real services, the refused member writes nothing an
   }
 });
 
-describe('CH-W01: the gate needs exactly write; D-181 needs settings admin for connector syncs and tests', () => {
+describe('CH-W01: the gate needs exactly write; D-181 and SEC-KEYSTORE-ADMIN-GUARD (R27) need settings admin', () => {
   it('[CH-W01a] a member holding every module at write passes the decorator\'s write routes', async () => {
-    for (const [name, verb, url, body] of REPRESENTATIVE.filter(([n]) => !['ShopifyController'].includes(n))) {
+    for (const [name, verb, url, body] of REPRESENTATIVE.filter(
+      ([n]) => !['ShopifyController', 'KeystoreAdminController'].includes(n),
+    )) {
       reached.length = 0;
       const res = await send(verb, url, ID.allWrite, body);
       expect(res.status, `${name} as allWrite: ${JSON.stringify(res.body)}`).toBeLessThan(300);
@@ -694,8 +704,8 @@ describe('CH-W01: the gate needs exactly write; D-181 needs settings admin for c
     }
   });
 
-  it('[CH-W01b] RED-BEFORE: a member with settings write (not admin) is refused the connector syncs and the social connection test; the owner reaches them', async () => {
-    const d181: Array<[Verb, string]> = [
+  it('[CH-W01b] RED-BEFORE: a member with settings write (not admin) is refused the connector syncs, KeystoreAdminController writes, and the social connection test; the owner reaches them', async () => {
+    const d181: Array<[Verb, string, Record<string, unknown>?]> = [
       ['post', `/shopify/businesses/${ID.bizA}/sync/products`],
       ['post', `/shopify/businesses/${ID.bizA}/sync/orders`],
       ['post', `/shopify/businesses/${ID.bizA}/sync/customers`],
@@ -703,12 +713,13 @@ describe('CH-W01: the gate needs exactly write; D-181 needs settings admin for c
       ['post', `/connect/businesses/${ID.bizA}/outlook-contacts/sync`],
       ['post', `/connect/businesses/${ID.bizA}/forms/${P}form/backfill`],
       ['post', `/connect/businesses/${ID.bizA}/forms/${P}form/process-new`],
+      ['post', `/keystore/admin/listings`, { businessId: ID.bizA, title: 'x' }],
     ];
-    for (const [verb, url] of d181) {
+    for (const [verb, url, body] of d181) {
       reached.length = 0;
-      expect((await send(verb, url, ID.allWrite)).status, `${url} as allWrite`).toBe(403);
+      expect((await send(verb, url, ID.allWrite, body)).status, `${url} as allWrite`).toBe(403);
       expect(reached, url).toEqual([]);
-      expect((await send(verb, url, ID.owner)).status, `${url} as owner`).toBeLessThan(300);
+      expect((await send(verb, url, ID.owner, body)).status, `${url} as owner`).toBeLessThan(300);
     }
     // the social connection test (real controller; its handler reads the stored connection and makes no call when there is none)
     reached.length = 0;

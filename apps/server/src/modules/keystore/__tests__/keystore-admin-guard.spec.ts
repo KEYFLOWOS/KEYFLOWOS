@@ -48,6 +48,8 @@ describe('SEC-KEYSTORE-ADMIN-GUARD (R27): KeystoreAdminController enforces setti
       expect(chain, `KeystoreAdminController.${method} must run AuthGuard`).toContain(AuthGuard);
       expect(chain, `KeystoreAdminController.${method} must run BusinessGuard`).toContain(BusinessGuard);
       expect(chain, `KeystoreAdminController.${method} must run ModuleScopeGuard`).toContain(ModuleScopeGuard);
+      expect(chain.indexOf(AuthGuard)).toBeLessThan(chain.indexOf(BusinessGuard));
+      expect(chain.indexOf(BusinessGuard)).toBeLessThan(chain.indexOf(ModuleScopeGuard));
 
       const scope = Reflect.getMetadata(MODULE_SCOPE_KEY, handler) as ModuleScopeRequirement | undefined;
       expect(scope, `KeystoreAdminController.${method} must declare @RequireModuleScope('settings', 'admin')`).toEqual({
