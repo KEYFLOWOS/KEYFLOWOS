@@ -18,6 +18,8 @@ import {
 import type { NavItem, NavSection } from "@/lib/nav-config";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
 import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperationsAccess } from "./operations-nav";
+import { sectionsForKey } from "./key-nav";
+import { useKeyEnabled } from "@/hooks/use-key-enabled";
 
 interface MobileDrawerProps {
   mobileDrawerOpen: boolean;
@@ -162,7 +164,8 @@ export function MobileDrawer({
   // W7-WEB-OPS-SCOPE (D-40): no Purchasing entry for a member the server refuses operations; the cockpit stays (D-96).
   const operationsAccess = useOperationsAccess();
   const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
-  const visibleBuildSections = sectionsForOperationsAccess(buildSectionsIn, operationsAccess);
+  const { enabled: keyEnabled } = useKeyEnabled();
+  const visibleBuildSections = sectionsForKey(sectionsForOperationsAccess(buildSectionsIn, operationsAccess), keyEnabled);
   const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
 
   useEffect(() => {
