@@ -9,6 +9,8 @@
  *   LDA-01  RED-BEFORE  revenue 'none': no Open Related Record on an invoice
  *   LDA-02  RED-BEFORE  expenses 'none': none on an expense
  *   LDA-03  RED-BEFORE  crm 'none': none on a client or contact, and no Open Client in the booking drawer
+ *   LDA-05  RED-BEFORE  (round 2, security MAJOR) Reports > Revenue by Contact: with crm 'none' a row is not a door
+ *                       (no pointer, a click opens nothing); with crm open, or unknown, it opens the customer's page
  *   LDA-04  pin         the levels allow (or are unknown): each door is offered and opens its page
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -33,8 +35,12 @@ vi.mock("sonner", () => ({
 }));
 vi.mock("@/components/email/compose-context", () => ({ useCompose: () => ({ open: () => {} }) }));
 vi.mock("../../commerce/components/time-log-widget", () => ({ TimeLogWidget: () => null }));
-const feed = vi.hoisted(() => ({ fetchActivityFeed: vi.fn() }));
-vi.mock("@/lib/client", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/client")>()), fetchActivityFeed: feed.fetchActivityFeed }));
+const feed = vi.hoisted(() => ({ fetchActivityFeed: vi.fn(), fetchRevenueReport: vi.fn() }));
+vi.mock("@/lib/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/client")>()),
+  fetchActivityFeed: feed.fetchActivityFeed,
+  fetchRevenueReport: feed.fetchRevenueReport,
+}));
 const access = vi.hoisted(() => ({ levels: null as Record<string, "none" | "read" | "write" | "admin"> | null }));
 vi.mock("@/hooks/use-app-layout", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/hooks/use-app-layout")>()),
@@ -43,6 +49,8 @@ vi.mock("@/hooks/use-app-layout", async (importOriginal) => ({
 
 import BookingDetailDrawer from "../../bookings/components/booking-detail-drawer";
 import { ExecutionLog } from "../../automations/components/execution-log";
+import { RevenueReportsView } from "../../reports/components/revenue-reports-view";
+import { settle } from "@/test/settle";
 import type { ActivityItem } from "@/lib/client";
 
 beforeEach(() => {
@@ -112,6 +120,32 @@ describe("Wave M155 MINOR: a door only for a member whose access opens its page"
     await openRow(item(kind));
     fireEvent.click(screen.getByRole("button", { name: /open related record/i }));
     expect(nav.router.push.mock.calls.map(([to]) => String(to))).toEqual([page]);
+  });
+
+  async function byContactRow() {
+    feed.fetchRevenueReport.mockResolvedValue({
+      data: { currency: "TTD", totalRevenue: 500, rows: [{ contactId: "c_1", name: "Ada Byron", revenue: 500, invoiceCount: 2, avgInvoice: 250, lastPaymentAt: "2026-11-28T00:00:00.000Z" }] },
+      error: null,
+    });
+    render(<RevenueReportsView businessId="biz_lda" initialPreset="by-contact" />);
+    const row = (await screen.findByText("Ada Byron", {}, { timeout: 4000 })).closest("tr") as HTMLElement;
+    await settle(20);
+    return row;
+  }
+
+  it("LDA-05 RED-BEFORE: crm 'none': a Revenue by Contact row is not a door", async () => {
+    access.levels = { crm: "none", revenue: "read", analytics: "read" };
+    const row = await byContactRow();
+    expect(row.className).not.toMatch(/cursor-pointer/);
+    fireEvent.click(row);
+    expect(nav.router.push).not.toHaveBeenCalled();
+  });
+
+  it.each([[{ crm: "read", revenue: "read" }], [null]] as const)("LDA-05 pin: levels %j: a Revenue by Contact row opens the customer's page", async (levels) => {
+    access.levels = levels ? { ...levels } : null;
+    const row = await byContactRow();
+    fireEvent.click(row);
+    expect(nav.router.push.mock.calls.map(([to]) => String(to))).toEqual(["/app/crm/contacts/c_1"]);
   });
 
   it("LDA-04 pin: crm 'read': the booking drawer offers Open Client", () => {
