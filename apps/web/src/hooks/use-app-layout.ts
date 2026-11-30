@@ -508,6 +508,9 @@ export function useAppLayout(): AppLayoutState {
       if (stillThisMember()) {
         const adminNow = storedAdminToken();
         clearStoredBusinessId({ keepAdminSession: adminNow !== null && adminNow !== adminAtStart });
+        // R7 (review NIT): toasts raised during the wait go too; clearStoredBusinessId dismisses them only on the path
+        // that also clears the admin session, so they are dismissed here on both.
+        dismissSessionToasts();
       }
       router.push("/auth/login");
     } finally {
