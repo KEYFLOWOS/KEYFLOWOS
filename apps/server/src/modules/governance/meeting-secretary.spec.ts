@@ -191,13 +191,20 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
 
   it('produces role-scoped briefings that redact internal risks/board matters from clients AND scrubs PHI under HEALTHCARE_STRICT', async () => {
     const { prisma } = makeMockPrisma({
-      healthcarePrivacyPolicy: {
+      healthcarePrivacy: {
         version: 1,
-        tier: 'HEALTHCARE_STRICT',
-        requireExplicitConsent: true,
-        blockClinicalDiagnosisAi: true,
-        scrubExecutivePhi: true,
-        killSwitch: { active: false, haltedFlows: [] },
+        privacyTier: 'HEALTHCARE_STRICT',
+        stripPhiFromExecutiveAggregates: true,
+        blockAutonomousClinicalDiagnosis: true,
+        blockAutonomousPrescribing: true,
+        requireConsentForReferral: true,
+        killSwitch: {
+          active: false,
+          activatedAt: null,
+          activatedBy: null,
+          reason: null,
+          haltedFlows: [],
+        },
         consents: [],
       },
     });
@@ -254,16 +261,19 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
 
   it('halts digestion fail-closed when CMO/CIO kill-switch is active and locks finalized minutes immutably', async () => {
     const { prisma, state } = makeMockPrisma({
-      healthcarePrivacyPolicy: {
+      healthcarePrivacy: {
         version: 1,
-        tier: 'HEALTHCARE_STRICT',
-        requireExplicitConsent: true,
-        blockClinicalDiagnosisAi: true,
-        scrubExecutivePhi: true,
+        privacyTier: 'HEALTHCARE_STRICT',
+        stripPhiFromExecutiveAggregates: true,
+        blockAutonomousClinicalDiagnosis: true,
+        blockAutonomousPrescribing: true,
+        requireConsentForReferral: true,
         killSwitch: {
           active: true,
+          activatedAt: '2026-11-30T00:00:00.000Z',
+          activatedBy: 'cmo-1',
           reason: 'Emergency compliance audit',
-          haltedFlows: ['ALL'],
+          haltedFlows: ['meeting_ingestion'],
         },
         consents: [],
       },
@@ -295,7 +305,7 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     ).rejects.toBeInstanceOf(ServiceUnavailableException);
 
     // Deactivate kill-switch -> digest & finalize
-    (state.metaData as Record<string, any>).healthcarePrivacyPolicy.killSwitch.active =
+    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
       false;
     await service.digestMeeting('biz-1', 'user-1', session.id);
 
