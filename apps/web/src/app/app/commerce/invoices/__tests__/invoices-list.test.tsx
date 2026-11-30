@@ -128,6 +128,10 @@ beforeEach(() => {
       if (method === "GET" && url.pathname.startsWith(`/crm/businesses/${BIZ}/contacts/`)) {
         return jsonResponse(200, { contact: { id: "ct_rena", firstName: "Rena", lastName: "Ali", phone: "+18687550145", whatsappNumber: "+18687550145" }, events: [], notes: [], tasks: [] });
       }
+      // P297: the contact and product pickers' reads answer their real (empty) shapes, not {}, which the client logs as
+      // a schema miss
+      if (method === "GET" && url.pathname === `/crm/businesses/${BIZ}/contacts`) return jsonResponse(200, { contacts: [], nextCursor: null, hasMore: false });
+      if (method === "GET" && url.pathname === `/commerce/businesses/${BIZ}/products`) return jsonResponse(200, { data: [], total: 0, page: 1, pageSize: 100, totalPages: 1 });
       return jsonResponse(200, {});
     }),
   );

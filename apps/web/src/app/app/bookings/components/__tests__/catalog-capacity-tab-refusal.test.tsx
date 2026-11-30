@@ -133,7 +133,6 @@ describe("catalog capacity tab: a refused business-hours save shows the refusal,
       return jsonResponse(404, { message: "Not stubbed" }, "Not Found");
     }));
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

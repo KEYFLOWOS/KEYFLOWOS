@@ -52,6 +52,7 @@ vi.mock("@/app/app/commerce/hooks/use-business-preview", () => ({
 
 import { ContactSelect, type ContactSelectItem } from "../contact-select";
 import { RevenueComposer } from "@/app/app/finance/components/revenue-composer";
+import { settle } from "@/test/settle";
 
 function jsonResponse(status: number, body: unknown): Response {
   const text = JSON.stringify(body);
@@ -151,7 +152,7 @@ describe("SWP-QUOTE-COMPOSER-CONTACT: the client field", () => {
     // Said at the client field: inside the ContactSelect that the "Client" label heads.
     const field = screen.getByText(/^Client/, { selector: "label" }).closest("div.relative") as HTMLElement;
     expect(field.contains(alert)).toBe(true);
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(server.writes()).toEqual([]);
   });
 
@@ -180,7 +181,7 @@ describe("SWP-QUOTE-COMPOSER-CONTACT: the client field", () => {
     const alert = await screen.findByText("Choose a client for this invoice.");
     const field = screen.getByText(/^Client/, { selector: "label" }).closest("div.relative") as HTMLElement;
     expect(field.contains(alert)).toBe(true);
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(server.writes()).toEqual([]);
     fireEvent.focus(within(field).getByRole("combobox"));
     fireEvent.click(await within(field).findByText("Ada Customer"));
@@ -245,7 +246,7 @@ describe("SWP-QUOTE-COMPOSER-CONTACT: the client field", () => {
     fireEvent.change(screen.getByPlaceholderText("0.00"), { target: { value: "150" } });
     fireEvent.click(screen.getByRole("button", { name: /create quote/i }));
     expect(await screen.findByText("Choose a client for this quote.")).toBeInTheDocument();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(server.writes()).toEqual([]);
   });
 });

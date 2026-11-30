@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-wave-m143"
+reviewed_head: "53f1c085ed693149a43748e76e6555d387f64d89"
+control_room_issue: 273
+packets:
+  - "P297d"
+return_comments:
+  - 7265514111
+reviews:
+  - reviewer_id: "8df2515c71e53e47d4419462606f67d8"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "53f1c085ed693149a43748e76e6555d387f64d89"
+  - reviewer_id: "0840ce6c178328fbe2b0791616e74384"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "53f1c085ed693149a43748e76e6555d387f64d89"

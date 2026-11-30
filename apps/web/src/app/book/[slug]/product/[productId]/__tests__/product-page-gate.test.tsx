@@ -62,7 +62,6 @@ beforeEach(() => {
     if (path.endsWith("/products")) return { data: [PRODUCT], error: null };
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 afterEach(() => {
   cleanup();

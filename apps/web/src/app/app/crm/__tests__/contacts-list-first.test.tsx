@@ -59,6 +59,7 @@ import { GuideProvider } from "@/contexts/guide-context";
 import { TtsProvider } from "@/components/tts";
 import { KeyChatProvider } from "@/components/key/chat";
 import { GenomeProvider } from "@/contexts/genome-context";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_clf";
 /** Ada has a next action (Contacts requiring action); Ben has none (All contacts). */
@@ -93,7 +94,6 @@ beforeEach(() => {
   window.localStorage.clear();
   window.localStorage.setItem("kf_token", "clf-token");
   window.localStorage.setItem("kf_business_id", BIZ);
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal(
     "fetch",
@@ -103,7 +103,7 @@ beforeEach(() => {
       const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
       if (pathname === "/identity/businesses") return json(200, [{ id: BIZ }]);
       if (pathname === "/identity/me") return json(200, { id: "u_clf", email: "owner@clf.test" });
-      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN] });
+      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN], nextCursor: null, hasMore: false }); // P297: the list read's whole shape
       if (pathname === `/crm/businesses/${BIZ}/next-actions`) return json(200, [CALL_ADA]);
       return json(404, { statusCode: 404, message: `not stubbed: ${pathname}` });
     }),
@@ -176,7 +176,7 @@ describe("CONTACTS-LIST-FIRST (D-289, C8): the customer list comes first", () =>
     const rows = await screen.findAllByRole("option", { name: /byron|baker/i }, T);
     // Wait until the next actions have been read, so every card that main would draw is drawn.
     await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([u]) => String(u).includes("/next-actions"))).toBe(true), T);
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     const before = movedMarkers().filter(({ el }) => precedes(el, rows[0])).map(({ name }) => name);
     expect(before, "moved cards drawn before the first list row").toEqual([]);
   });
