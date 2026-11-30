@@ -21,7 +21,11 @@
  *   PB-11  pin (review B MINOR 4): the browser's unsubscribe rejects: the same
  *   PB-12  pin (review B MINOR 5, a floor on the bound): a server answer at 2.5 s still removes the browser's
  *          subscription
- *   PB-14  pin (FIX): A's 401 inside the bound is a plain failure: no refresh, no retry, no kf:unauthorized
+ *   PB-14  pin (FIX): A's 401 inside the bound: no kf:unauthorized, and nothing unsubscribed for anyone else. Since R7
+ *          (sweep S1 correctness MAJOR, an expired token must still sign out) a session whose member a JWT names may be
+ *          refreshed once and the request sent again with the refreshed token; the R2 rule "no refresh at all" is
+ *          replaced by: a refresh writes only for A (P240), an opaque session is never refreshed, and nothing is ever
+ *          sent with another member's credentials
  *   PB-15  pin (FIX): the session is the Authorization the requests carry: an admin token stored while the device is
  *          read is another session, and no unsubscribe is sent
  */
@@ -160,7 +164,12 @@ describe("P241 R2: the sign-out release never acts on the next member's session 
     // unsubscribe with token-A2 after logout.
     expect(window.localStorage.getItem("kf_token"), "B's access token").toBe("token-B1");
     expect(window.localStorage.getItem("kf_refresh_token"), "B's refresh token").toBe("refresh-B1");
-    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")), "the release asks for no refresh").toEqual([]);
+    // R7: A's own refresh may be asked (it is A's refresh token, and P240 lets it write only for A, so B's pair above
+    // stays B's); what must not happen is any request with B's credentials, or a retry once B is signed in.
+    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")).map((s) => s.body), "a refresh for anyone but A").toEqual(
+      sent.filter((s) => s.path.endsWith("/identity/refresh")).map(() => JSON.stringify({ refreshToken: "refresh-A1" })),
+    );
+    expect(sent.filter((s) => /\/identity\/logout$|\/identity\/refresh$|\/push\/unsubscribe$/.test(s.path) && s.auth === "Bearer token-B1"), "a sign-out request with B's token").toEqual([]);
     expect(sent.filter((s) => s.path.endsWith("/push/unsubscribe")).length, "one unsubscribe, no retry").toBe(1);
   });
 
@@ -228,7 +237,7 @@ describe("P241 R2: pins (review B MINOR 4 and 5)", () => {
     expect(nav.router.push).toHaveBeenCalledWith("/auth/login");
   });
 
-  it("PB-14 pin: A's 401 inside the bound is a plain failure: no refresh, no retry, no kf:unauthorized, nothing unsubscribed", async () => {
+  it("PB-14 pin: A's 401 inside the bound: no kf:unauthorized; an opaque session is not refreshed; nothing unsubscribed", async () => {
     const sub = device();
     const sent = server({
       unsubscribe: [{ afterMs: 1_000, status: 401, body: { message: "Unauthorized" } }],
@@ -237,7 +246,9 @@ describe("P241 R2: pins (review B MINOR 4 and 5)", () => {
     await signOutAndRun(10_000);
 
     expect(unauthorized, "kf:unauthorized fired").toEqual([]);
-    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")), "a refresh was asked").toEqual([]);
+    // R7: token-A1 names no member, so its session is not refreshed (a refresh to another opaque token is not provably
+    // A's, and would leave it on the device); only a member a JWT names is (SO7-01/02).
+    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")), "a refresh of an opaque session").toEqual([]);
     expect(sent.filter((s) => s.path.endsWith("/push/unsubscribe")).length, "one unsubscribe, no retry").toBe(1);
     expect(sub.unsubscribe, "the browser's subscription is left alone (whose it is is not known)").not.toHaveBeenCalled();
     expect(window.localStorage.getItem("kf_token")).toBeNull();

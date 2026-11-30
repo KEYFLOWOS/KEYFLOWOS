@@ -10,7 +10,8 @@
  *   SO-01  RED-BEFORE  (MAJOR) B signs in during the wait: no request carries B's credentials (no logout with B's token),
  *                      and B's tokens and business stay
  *   SO-02  RED-BEFORE  (MAJOR) the same session throughout: logout carries A's Authorization, read when sign-out began; a
- *                      401 on it is a plain failure (no refresh, no kf:unauthorized), and the session still clears
+ *                      401 on it raises no kf:unauthorized and the session still clears (R7: an opaque session is not
+ *                      refreshed; a member a JWT names is refreshed once and the logout sent again, SO7-01)
  *   SO-03  RED-BEFORE  (NIT 4) a second sign-out during the wait does nothing: one release, one logout
  *   SO-04  RED-BEFORE  (NIT 5) while sign-out waits, useAppLayout says so (signingOut), and stops saying so if the page
  *                      stays
@@ -167,7 +168,8 @@ describe("P241 R3: sign-out acts only on the session that signed out (review A M
     const logouts = sent.filter((s) => s.path.endsWith("/identity/logout"));
     expect(logouts.map((s) => s.auth)).toEqual(["Bearer token-A1"]);
     // At 7f82ff8a: apiPost's 401 -> POST /identity/refresh with refresh-A1 -> kf:unauthorized.
-    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")), "a refresh was asked").toEqual([]);
+    // R7: token-A1 names no member, so its session is not refreshed (only a member a JWT names is, SO7-01).
+    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")), "a refresh of an opaque session").toEqual([]);
     expect(unauthorized, "kf:unauthorized fired").toEqual([]);
     expect(window.localStorage.getItem("kf_token")).toBeNull();
     expect(nav.router.push).toHaveBeenCalledWith("/auth/login");
