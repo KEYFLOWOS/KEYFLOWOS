@@ -294,20 +294,63 @@ function isNonEmptyStr(v: unknown): v is string {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
-function collectStringLeaves(value: unknown, out: string[], depth = 0): void {
-  if (depth > 8 || out.length >= 64) return;
+const MAX_SCAN_DEPTH = 8;
+const MAX_SCAN_LEAVES = 64;
+const MAX_SCAN_LEAF_LEN = 4000;
+const MAX_SCAN_TOTAL_CHARS = 16_384;
+
+function collectStringLeavesFailClosed(
+  value: unknown,
+  out: string[],
+  budget: { chars: number },
+  depth = 0,
+): void {
+  if (depth > MAX_SCAN_DEPTH) {
+    throw new BadRequestException(
+      `payload nesting exceeds maximum safety scan depth of ${MAX_SCAN_DEPTH}`,
+    );
+  }
+  const pushToken = (raw: string) => {
+    const trimmed = raw.trim();
+    if (trimmed.length === 0) return;
+    if (trimmed.length > MAX_SCAN_LEAF_LEN) {
+      throw new BadRequestException(
+        `payload string exceeds maximum safety scan length of ${MAX_SCAN_LEAF_LEN}`,
+      );
+    }
+    if (out.length >= MAX_SCAN_LEAVES) {
+      throw new BadRequestException(
+        `payload exceeds maximum safety scan leaf count of ${MAX_SCAN_LEAVES}`,
+      );
+    }
+    budget.chars += trimmed.length;
+    if (budget.chars > MAX_SCAN_TOTAL_CHARS) {
+      throw new BadRequestException(
+        `payload exceeds maximum total safety scan budget of ${MAX_SCAN_TOTAL_CHARS} characters`,
+      );
+    }
+    out.push(trimmed);
+  };
+
   if (typeof value === 'string') {
-    const trimmed = value.trim();
-    if (trimmed.length > 0) out.push(trimmed.slice(0, 500));
+    pushToken(value);
     return;
   }
   if (Array.isArray(value)) {
-    for (const item of value) collectStringLeaves(item, out, depth + 1);
+    for (const item of value) {
+      collectStringLeavesFailClosed(item, out, budget, depth + 1);
+    }
     return;
   }
   if (value !== null && typeof value === 'object') {
     for (const key of Object.keys(value as Record<string, unknown>)) {
-      collectStringLeaves((value as Record<string, unknown>)[key], out, depth + 1);
+      pushToken(key);
+      collectStringLeavesFailClosed(
+        (value as Record<string, unknown>)[key],
+        out,
+        budget,
+        depth + 1,
+      );
     }
   }
 }
@@ -549,7 +592,7 @@ function parseStore(
 
 function escapeCsvField(value: string): string {
   const normalized = value.normalize('NFKC');
-  const lines = normalized.split(/\r?\n/).map((line) => {
+  const lines = normalized.split(/\r\n|\r|\n/).map((line) => {
     return /^[\s\t]*[=+\-@|]/.test(line) ? `'${line}` : line;
   });
   const safe = lines.join('\n');
@@ -1338,11 +1381,11 @@ export class DeterministicKeyService {
       };
     }
 
-    // 2. Composite clinical safety & prompt-injection scan across actionType, promptText, rollbackPlan, and payload leaves
+    // 2. Composite clinical safety & prompt-injection scan across actionType, promptText, rollbackPlan, and payload keys/leaves (fail-closed bounds)
     const scanParts: string[] = [actionType];
     if (promptText !== null) scanParts.push(promptText);
     if (rollbackPlan !== null) scanParts.push(rollbackPlan);
-    collectStringLeaves(cleanPayload, scanParts);
+    collectStringLeavesFailClosed(cleanPayload, scanParts, { chars: 0 });
     const compositePrompt = scanParts.join(' | ');
 
     const clinicalSafety = await this.healthcarePrivacy.evaluateClinicalAiSafety(
@@ -1424,7 +1467,16 @@ export class DeterministicKeyService {
       );
 
       if (input.requestedTier === 'PROPOSE_WITH_ROLLBACK') {
-        const needsApproval = !matrixEval.autoApproveAllowed || blockingViolations.length > 0;
+        const needsApproval =
+          !matrixEval.policyEnabled ||
+          !matrixEval.autoApproveAllowed ||
+          blockingViolations.length > 0;
+        const proposalReasons = !matrixEval.policyEnabled
+          ? [
+              ...combinedReasons,
+              'Authority Matrix is not enabled; human approval is required before execution',
+            ]
+          : combinedReasons;
         return {
           businessId: cleanBusinessId,
           requestedTier: input.requestedTier,
@@ -1433,7 +1485,7 @@ export class DeterministicKeyService {
           requiresHumanApproval: needsApproval,
           epistemicTag: needsApproval ? 'NEEDS_YOUR_DECISION' : 'VERIFIED',
           clinicalRefusalCode: null,
-          authorityReasons: combinedReasons,
+          authorityReasons: proposalReasons,
         };
       }
 
@@ -1566,9 +1618,11 @@ export class DeterministicKeyService {
         );
       }
 
-      const remediationTopics = Array.from(rawRemediationSet)
-        .map((t) => this.scrubTextForPolicy(policy, t))
-        .sort(compareAscii);
+      const remediationTopics = Array.from(
+        new Set(
+          Array.from(rawRemediationSet).map((t) => this.scrubTextForPolicy(policy, t)),
+        ),
+      ).sort(compareAscii);
 
       const record: MicroDrillRecord = {
         id: `drl_${randomUUID()}`,

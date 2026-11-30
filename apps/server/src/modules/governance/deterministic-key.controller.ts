@@ -66,9 +66,24 @@ function actorOf(req: PrincipalRequest | undefined): string {
   return id.trim();
 }
 
+const CANONICAL_ROLES = new Set([
+  'OWNER',
+  'ADMIN',
+  'MANAGER',
+  'STAFF',
+  'VIEWER',
+  'SUPER_ADMIN',
+]);
+
 function actorRoleOf(req: PrincipalRequest | undefined): string {
-  const role = req?.businessMembership?.role ?? req?.user?.role ?? 'STAFF';
-  return typeof role === 'string' && role.trim().length > 0 ? role.trim().toUpperCase() : 'STAFF';
+  const candidates = [req?.businessMembership?.role, req?.user?.role];
+  for (const raw of candidates) {
+    if (typeof raw === 'string') {
+      const normalized = raw.trim().toUpperCase();
+      if (CANONICAL_ROLES.has(normalized)) return normalized;
+    }
+  }
+  return 'STAFF';
 }
 
 function assertPlainBody(body: unknown, label: string): Record<string, unknown> {

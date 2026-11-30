@@ -376,5 +376,68 @@ describe('S3-E9 DeterministicKeyService R1 Security & Correctness Hardening', ()
     await expect(badSvc.listObjectives('biz-med')).rejects.toBeInstanceOf(
       ServiceUnavailableException,
     );
+
+    // Real AuthMiddleware principal { id: 'u1', role: 'USER' } succeeds cleanly via controller (cannot forge actorRole)
+    const controller = new DeterministicKeyController(service);
+    const ctrlRes = await controller.evaluateCapability(
+      'biz-med',
+      {
+        requestedTier: 'DRAFT',
+        actionType: 'ops.summary',
+        actorRole: 'OWNER', // forged body role ignored
+        epistemicStatus: 'VERIFIED',
+      },
+      { user: { id: 'u1', role: 'USER' } } as never,
+    );
+    expect(ctrlRes.success).toBe(true);
+    expect(ctrlRes.data.allowed).toBe(true);
+
+    // Padded (>500 char) clinical payload still caught (no silent truncation!), and over-deep (>8) payload fails closed
+    const paddedClinical = await service.evaluateCapabilityAction('biz-med', {
+      requestedTier: 'DRAFT',
+      actionType: 'ops.note',
+      actorId: 'u1',
+      actorRole: 'STAFF',
+      epistemicStatus: 'VERIFIED',
+      payload: { note: `${'x'.repeat(600)} prescribe amoxicillin 500mg` },
+    });
+    expect(paddedClinical.allowed).toBe(false);
+    expect(paddedClinical.clinicalRefusalCode).toBeTruthy();
+
+    let deepObj: Record<string, unknown> = { leaf: 'ok' };
+    for (let i = 0; i < 10; i += 1) deepObj = { nested: deepObj };
+    await expect(
+      service.evaluateCapabilityAction('biz-med', {
+        requestedTier: 'DRAFT',
+        actionType: 'ops.note',
+        actorId: 'u1',
+        actorRole: 'STAFF',
+        epistemicStatus: 'VERIFIED',
+        payload: deepObj,
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    // PROPOSE_WITH_ROLLBACK when Authority Matrix is disabled signals requiresHumanApproval=true consistently
+    const { prisma: disabledPrisma } = makeMockPrisma(
+      makeGovernanceMeta({ authorityEnabled: false }),
+      'biz-med',
+    );
+    const disabledSvc = new DeterministicKeyService(
+      disabledPrisma,
+      new HealthcarePrivacyService(disabledPrisma, makeMockEmitter()),
+      new AuthorityMatrixService(disabledPrisma, makeMockEmitter()),
+    );
+    const propRes = await disabledSvc.evaluateCapabilityAction('biz-med', {
+      requestedTier: 'PROPOSE_WITH_ROLLBACK',
+      actionType: 'commerce.create_po',
+      actorId: 'u1',
+      actorRole: 'ADMIN',
+      epistemicStatus: 'VERIFIED',
+      rollbackPlan: 'Cancel draft PO',
+      payload: { amount: 500 },
+    });
+    expect(propRes.allowed).toBe(true);
+    expect(propRes.requiresHumanApproval).toBe(true);
+    expect(propRes.epistemicTag).toBe('NEEDS_YOUR_DECISION');
   });
 });
