@@ -1,8 +1,9 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-11-29 ~07:55 UTC by the acting orchestrator (`session_017o9EBfFipLMDKriFTiae7Y`, Claude Code), after
-M55a merged. Main is `5eca3c2a`. Sections 0.3 and 0.4 date from 2026-11-28; the board is current. Rewrite in place on every merge, packet return or owner ruling; never append. What you
-remove stays in git history and on issue #80.
+Last written: 2026-11-30 ~02:45 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code), after
+P305d and P317b were RETURNed. Main is `dd1be01c1`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
+Rewrite in place on every merge, packet return or owner ruling; never append. What you remove stays in git history
+and on issues #80 and #273.
 
 Purpose: everything a fresh session, on any account or tool, needs to carry on the v1 programme without the
 conversation that produced it. Read `docs/development/agent-memory/README.md` first.
@@ -17,17 +18,21 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-11-29 ~07:55 UTC)
+## 0. Current state: the next session starts here (2026-11-30 ~02:45 UTC)
 
 **Control room: issue #273** (continuation of #80, which is full and read-only). Post with `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/273/comments -F body=@<file>`. Wherever this file, CLAUDE.md or the agent-memory docs say "#80" for posting, read #273.
 
 Everything below is on GitHub: this file (branch `wave/v1-docs-p19`), the board (`coord/board`), issues #80 and #273 and the
 pushed `pkt/V1-*` branches. No local branch, worktree, log or agent of this session is needed.
 
-**Orchestrator:** `session_017o9EBfFipLMDKriFTiae7Y` (since 2026-11-27 ~00:50 UTC). An hourly scheduled check
-(`trig_01HUyoEU9w9zzJBNR3t5qFjL`) runs section 0.5 step 7 in this session.
+**Orchestrator:** the Claude lane runs from `session_01TnVBvFAnsdkiqtdcH2kV3W` since 2026-11-30 ~01:15 UTC (back from quota). The
+earlier orchestrator session `session_017o9EBfFipLMDKriFTiae7Y` and its hourly check are not assumed to be running.
 
-**State:** main `5eca3c2a` (M55a #336 merged 2026-11-29 ~07:48 UTC; the server lane's M117–M121 between 05:00 and 06:15; M54 #331 at 03:56; M53 #328 at 02:31). V1-STATUS at this merge: 396 packets, 288 done (75.2% of points), 108 todo; 67 ready to start (29 launch-track). Production still runs `f5d58ef7` (16 Nov). Under D-321 the owner redeploys only after every launch-track packet has merged, with ADMIN_EMAIL and ADMIN_PASSWORD_HASH set (D-290); the owner runs the Q50 query (#273 7228553117) before that.
+**State:** main `dd1be01c1` (M142 #369 merged 2026-11-30 00:42 UTC). The server lane (Antigravity) is draining its merge-queue
+train: M143 #370 (P297d, global fail-on-console.error gate), then M144 to M148 (P309a-e, eslint-config-next 16.4.6;
+M148 = P309e edits `apps/web/package.json` and `pnpm-lock.yaml`). Hard V1 blockers: 37 of 41 merged at `dd1be01c1`; P297
+and P309 close two more; **P305d + P317b (Claude) close the last two: 41 / 41.** Production still runs `f5d58ef7` (16 Nov);
+under D-321 the owner redeploys only after every launch-track packet has merged (D-290 env set; Q50 query first).
 
 **Board numbering (D-297):** Claude-lane rows number from P200 up; Antigravity keeps its own sequence below 200. Claude
 waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upward and Antigravity M100 upward). Server follow-ups found in Claude reviews become Antigravity board rows. Before taking a D-number or P-row, check #273 and the board for the highest in use (rulings reach D-340, rows P375).
@@ -38,47 +43,43 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 - New V1 packets restart now; up to 5 cloud workers; small waves: merge each packet or pair as soon as both reviews confirm and its proof is clean (D-306 item 2: never with a packet still in repair).
 - Owner rulings this session: D-336 to D-340 (BUILD-MAP-001): D-337 "AI Assistant" everywhere (no "Autopilot"), D-338 expense date floor 1900, D-340 expense date ceiling today + 1 year, D-339 above.
 
-### 0.1 Waves this session
+### 0.1 Waves and rulings since the last checkpoint
 
-**Checkpoint 2026-11-29 07:55 UTC: M55a merged (#336, main `5eca3c2a`).** P302 V1-DEP-CRIT-WEB-RUNTIME (security: sanitize-html 2.18.2 closes the critical `<xmp>` XSS; postcss 8.5.34; Next 16.4.6; jspdf 4.2.1; Sentry 10.75.2) + P237 FU-OPS-STATUS-SAVE-RACE + P267 FU-EXPENSE-FORM-FIELD-NAMES, 37 files. M55 (64 files) was split under WAVE-RUNBOOK 3 into M55a (all product code) and M55b (tests only).
-- **Proof** at the combined head `8435b5cf`: 0 head-only product failures; the head-only journey-H failures are a spec race in `openMoney`, board row P396.
-- **Two CI blockers fixed by the orchestrator, each a single test-only commit on the packet branch, carried to the wave, two one-lens confirmations each:** (1) P267 `0e39df9e`: the CI ledger census (`scripts/ci/gate-ledger-census.spec.mjs`) reads any const named `*CEILING*`/`*EXEMPT*`/`*ALLOWLIST*` as a ledger; renamed to `LATEST_DAY`. (2) P237 `1baefaf3`: F12 flaked in CI because the harness's `latest()` snapshot lags the screen by one commit; it now waits for `canSaveStorefront` and asserts the write was sent (old flaked 1 in 40; new 180/180).
-- **Lessons:** add `node --test scripts/ci/gate-ledger-census.spec.mjs` to every wave's local gate; merge the latest main into a wave right before enqueue (the server lane's merges pushed M54 to 52 and M55a to 77 files against main); when main moves with 0 files under apps/web or packages, the web gate result holds (stated in each notice); ask the server lane on #273 to hold enqueues while a wave is in CI and the queue (it did, 07:24).
-- **Next:** M55b (#337, P231 part 2 + P320, tests only) and M56 (P238 + P325 + P301, proof clean at `a04bca1b`, 0 head-only) merged with `5eca3c2a`; web gates running; then enqueue M55b, then M56.
-- **M54** merged 03:56 (#331, P263 + P306).
-- **M53** merged 02:31 (#328, P264 + P265, test-only).
-- **M55 (in proof):** `wave/v1-wave-m55` @ `8435b5cf` on base `ab400ac8`: P231 part 2 + P320 + P237 + P267 + P302 (security, sanitize-html 2.18.2, postcss 8.5.34, Next 16.2.4 → 16.4.6). Journeys: release0-live, e-invoice-paid, g-sell-online, h-money, sweep-product-store-visible, sweep-expense-receipt, sweep-expense-detail. After the proof: merge main (`114331bc`), web gates, PR, enqueue.
-- **Next waves:** M56: P325 (CONFIRMED ×2) with whichever of P238 (R8 B CONFIRMED, A running), P241 (R1 A CONFIRMED, B running) and P301 (R2 under review) confirm next.
-- Earlier this session: M50 (#307, P231 part 1), M48 (#305, P258); see git history of this file for their checkpoints.
-- **Speed tracker (D-320):** restarts lost about 10 min at ~00:56 UTC on 2026-11-29 (reviewer reports recovered from JSONL). P231 took about 55 h from first review to the part 1 merge, over 20 rounds; P238 is at R7 after about 10 h.
+- **Owner ruling 2026-11-30 (Claude session, #273 7266138070): `P400` Option A.** P400 leaves the V1 hard-blocker list: its
+  high/critical scope is already met on main (vitest 3.2.7, vite 6.4.6, tinypool 2.2.0 via P304/P305a). The vitest 4 bump
+  (moderates only) is re-cut later as an R2 packet from post-M148 main in waves of 50 files or fewer. The stale branch
+  `pkt/V1-FU-WEB-DEP-ADVISORIES-DEV` @ `eab615c10` (179 behind, 152 files) is kept for reference and is not merged.
+- **Owner direction after 41 / 41 (#273 7265997568):** blitz R2 + R3 in phases toward 3 live beta businesses. Phase 1: the
+  24 already-returned R2/R3 packets plus R2 security/privacy and screen resilience (P358). Phase 2: AI / intelligence /
+  agentic / RAG / harness and design / UI / a11y (P375, P383) plus the owner's custom beta features. Phase 3: the live beta.
+- **New mandatory gate (P288, on main):** every `wave/*` PR carries `.agent-control/wave-reviews.yaml` as a commit after
+  `reviewed_head` (first-parent), with the 40-char `reviewed_head`, `control_room_issue: 273`, `return_comments`, and two
+  distinct CONFIRMED reviewers (security + correctness). Self-verify before push:
+  `GITHUB_EVENT_NAME=pull_request HEAD_REF=wave/<name> PR_HEAD_SHA=$(git rev-parse HEAD) PR_BASE_SHA=$(git rev-parse origin/main) node scripts/ci/verify-agent-control-wave.mjs`.
+- **New web test gate (P297d, M143):** every touched web test passes under `apps/web/vitest.setup.ts`'s global
+  fail-on-console.error gate with no new allowlist entry.
 
 ### 0.2 Claude packets in flight (heads as of this file)
 
-| Packet | State | Next |
-| --- | --- | --- |
-| P263 + P306 | CONFIRMED (R9 `44493e4`, R5 `9ec7ed50`) | M54 proof |
-| P231 pt2, P320, P237, P267 | CONFIRMED | M55 |
-| P302 V1-DEP-CRIT-WEB-RUNTIME (security) | R2 returned `560d20…` (#273 7249521007) | WEDGE review B + one more review |
-| P238 V1-HOMEPAGE-TRUE-ONLY | R7 `8822e882` | local review A running; review B needed |
-| P323 FU-WEB-SENTRY-NEVER-INIT (MAJOR: tokens/PII to Sentry once a DSN is set) | R1 fix pushed by the P231 worker | worker finishing reviewer-A tests; then two reviews |
-| P297 FG-WEB-TESTS | act() batches 1–2 returned `26913416`; EH3 on the review-A round | WEDGE review B; batches 3–4 (launch gate unconditional at 4) |
-| P327 FU-OCO-06-FLAKE | R1 review A REPAIR (OCO-01 30 s budget, comment untrue) | P231 worker R2 |
-| P319 FU-AUTH-PAGES-COPY-TRUE-ONLY | R1 review A REPAIR (3 NITs; AI lines stand under D-17, orchestrator call) | P231 worker R2 |
-| P325 FU-WOS-N04-FLAKE | R1 review A CONFIRMED `e09161f` | WEDGE review B |
-| P339 SWP-UI-COPY | R1 `e4082243` | local review B running |
-| P371 SWP-PUBLIC-SITE-MINOR | returned (#273 7249511774) | W11 review A, then B |
-| P301 FG-PAYLINK-WORDING | R1 `ee7cc349` | local review A running; B needed |
-| P240, P241 (sign-out regressions) | R1 returned | SWP reviewer after P243 |
-| P347, P338, P31, P243, P348 | see board | reviews / repair per board |
+| Packet | Branch @ head | State | Next |
+| --- | --- | --- | --- |
+| **P305d** zod 4 + deepmerge-ts 8 (HIGH) | `pkt/V1-P305d-ZOD4-DEEPMERGE8` @ `ea9898e3c` (on `dd1be01c1`) | **RETURNED** #273 7266832645; CONFIRMED x2; `pnpm audit --audit-level high` exit 0; web 5531/5531, server unit 10096 pass | Wave with P317b after M148 |
+| **P317b** Security Scan audit hard-fail (CRITICAL) | `pkt/V1-P317b-AUDIT-HIGH-HARDFAIL` @ `a9f0b9bfe` (on `dd1be01c1`) | **RETURNED** #273 7266685685; CONFIRMED x2; red alone until P305d lands | Same wave, after P305d |
 
-**Cloud workers** (`keyflowos` environment, at most five, D-339):
-- `session_017o9EBhDj4SCaLaHVacciEC` (EH3): P297.
-- `session_017o9EBgz5HFUDMDrWzuesH1` (P231 worker): P323 R1, then P319 R2, P327 R2.
-- `session_017o9EBgPURGAKurygwgEU8p` (WEDGE): reviewer (P302 R2 B, P297 B, P325 B, P327 B).
-- `session_017o9EBhLDVETDRA9u6sAf8v` (SWP-UI-COPY worker): reviewer (P323, P243, P240, P241).
-- `session_017o9EBew2R19i7ksto9YQ3y` (W11 worker): reviewer (P371 A); P348 FIX after M54.
+**The next Claude wave (closes V1 41 / 41):** wait for M148 (P309e) to merge (Antigravity posts it on #273). Then:
+1. Build `wave/v1-wave-<n>` from that main: merge P305d, then P317b.
+2. Re-resolve `pnpm-lock.yaml` with `pnpm install` on top of P309e's lockfile. Prove that:
+   - `node --test scripts/security/tests/*.spec.mjs` passes;
+   - `pnpm audit --audit-level high` exits 0;
+   - the server, web and packages/api suites pass, with web under P297d's console.error gate;
+   - typecheck passes in all four workspaces;
+   - `gate-ledger-census` passes.
+3. Get two wave confirmations (security + correctness).
+4. Commit `.agent-control/wave-reviews.yaml` and self-verify it.
+5. Open the PR and enqueue it.
+The wave is about 23 files and 10 commits, under the 50-file and 25-commit limits. P305d changes 3 web source files (`contact-form.tsx` gets only a new test): `use-products.ts` changes one line, `lib/client.ts` changes 20 `z.record` calls, and `lib/env.ts` gains one `error` callback. Check them for conflicts with P309's set-state-in-effect fixes. The P309 packet branches were not on GitHub at 01:20 UTC; Antigravity was asked to push them.
 
-**Owner questions open (asked in this session, multiple choice):** P323 Session Replay (a: on, fully masked, recommended; b: no Replay; c: no web Sentry; d: unmasked; interim Replay off); P297 converting the 7 Release 0 evidence files that silence console.error (a: yes, recommended; b: leave exempt); P279 homepage promises (Free forever, No credit card, AI detects industry): not yet asked.
+**Known follow-ups from P305d (not blocking):** `artifacts/mockup-sandbox` (outside the pnpm workspace) still pins zod 3 in its own npm lockfile; `openai@4`'s optional zod 3 peer (helper unused); Next.js's compiled zod is invisible to audit.
 
 ### 0.3 Antigravity (server lane)
 
