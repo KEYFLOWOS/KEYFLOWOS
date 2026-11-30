@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import {
   type AntiSplittingDimension,
   type AuthorityEvaluationInput,
@@ -191,27 +192,26 @@ export class AuthorityMatrixService {
   ): Promise<AuthorityMatrixPolicy> {
     const validated = this.validatePolicy(policy);
 
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { id: true, metaData: true },
-    });
-    if (!business) {
-      throw new NotFoundException('Business not found');
-    }
+    await this.prisma.client.$transaction(async (tx) => {
+      const business = await lockBusinessMeta(tx, businessId);
+      if (!business) {
+        throw new NotFoundException('Business not found');
+      }
 
-    const existingMeta =
-      business.metaData && typeof business.metaData === 'object' && !Array.isArray(business.metaData)
-        ? (business.metaData as Record<string, unknown>)
-        : {};
+      if (business.metaData !== null && business.metaData !== undefined && (typeof business.metaData !== 'object' || Array.isArray(business.metaData))) {
+        throw new ServiceUnavailableException('Business metadata is corrupted; refusing to overwrite');
+      }
+      const existingMeta = (business.metaData as Record<string, unknown> | null) ?? {};
 
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: {
-        metaData: {
-          ...existingMeta,
-          authorityMatrix: validated,
-        } as any,
-      },
+      await tx.business.update({
+        where: { id: businessId },
+        data: {
+          metaData: {
+            ...existingMeta,
+            authorityMatrix: validated,
+          } as any,
+        },
+      });
     });
 
     this.emitter.emit('governance.authority_matrix.updated', {
