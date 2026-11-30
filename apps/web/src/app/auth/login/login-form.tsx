@@ -112,8 +112,18 @@ export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const initialBanner = verified
+  // Sweep S5 (D-303): an expired or invalid verification link comes back to this same ?verified=1 with the failure in
+  // the fragment (#error=...&error_code=...); then nothing was verified, so the page says the link did not work (an
+  // unverified sign-in then offers a new link) instead of "Email verified!".
+  const verifyLinkFailed = useMemo(() => {
+    if (!verified || typeof window === "undefined") return false;
+    const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    return fragment.has("error") || fragment.has("error_code");
+  }, [verified]);
+  const [error, setError] = useState<string | null>(
+    verifyLinkFailed ? "That verification link didn't work. It may have expired: sign in to get a new one." : null,
+  );
+  const initialBanner = verified && !verifyLinkFailed
     ? "Email verified! Sign in to continue."
     : resetOk
       ? "Password updated. Sign in with your new password."
