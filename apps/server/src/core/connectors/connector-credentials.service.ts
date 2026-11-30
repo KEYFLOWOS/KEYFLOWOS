@@ -45,10 +45,18 @@ export class ConnectorCredentialsService {
       where: { businessId_connectorType: { businessId, connectorType } },
       select: { metadata: true },
     });
+    const existingMeta: Record<string, unknown> =
+      typeof existing?.metadata === 'object' && existing?.metadata !== null
+        ? { ...(existing.metadata as Record<string, unknown>) }
+        : {};
+    // Scrub any legacy plaintext copies of credential fields being sealed into encryptedCredentials.
+    for (const key of Object.keys(values)) {
+      if (key !== 'encryptedCredentials' && key !== 'boundBy') {
+        delete existingMeta[key];
+      }
+    }
     const merged = {
-      ...(typeof existing?.metadata === 'object' && existing?.metadata !== null
-        ? (existing.metadata as Record<string, unknown>)
-        : {}),
+      ...existingMeta,
       encryptedCredentials: encrypted,
       ...(opts.boundBy ? { boundBy: opts.boundBy } : {}),
     };
