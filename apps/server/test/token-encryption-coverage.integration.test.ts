@@ -246,7 +246,7 @@ describe('every secret column has a decided home', () => {
     // hands it back as ciphertext — the integration keeps working right up
     // until something tries to USE the token, and then fails at the provider
     // with an auth error that names nothing.
-    for (const delegate of ['business', 'socialConnection', 'channelConnection', 'webhook', 'bankConnection']) {
+    for (const delegate of ['business', 'socialConnection', 'channelConnection', 'webhook', 'bankConnection', 'integrationConnection']) {
       const at = extension.indexOf(`    ${delegate}: {`);
       expect(at, `${delegate} is not hooked`).toBeGreaterThan(-1);
       const next = extension.indexOf('\n    },', at);
