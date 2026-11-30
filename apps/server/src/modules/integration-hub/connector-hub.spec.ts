@@ -421,5 +421,176 @@ describe('S2-E10 ConnectorHubService & ConnectorHubController', () => {
     await expect(
       controller.setProviderMode('biz-1', 'google_drive', { mode: 'LIVE' }, undefined as never),
     ).rejects.toBeInstanceOf(UnauthorizedException);
+    await expect(
+      controller.updateBrandMediaGuardrails('biz-1', {}, undefined as never),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+  });
+
+  it('blocks LIVE promotion on blank credentials, non-refreshable empty authData, and DB EXPIRED/ERROR rows; supports FACEBOOK_APP_ID & whatsapp_business parity', async () => {
+    const { prisma } = makeMockPrisma({
+      metaData: {},
+      integrationConnections: [
+        {
+          id: 'ic-stripe-empty',
+          businessId: 'biz-1',
+          providerKey: 'stripe',
+          status: 'CONNECTED',
+          authData: {}, // missing secretKey/apiKey/authDataRef!
+          scopes: [],
+        },
+        {
+          id: 'ic-drive-blank',
+          businessId: 'biz-1',
+          providerKey: 'google_drive',
+          status: 'CONNECTED',
+          authData: {
+            accessToken: '   ', // blank token despite future expiry!
+            refreshToken: 'ref',
+            expiresAt: new Date(NOW + 5 * 60 * 60_000).toISOString(),
+          },
+          scopes: ['https://www.googleapis.com/auth/drive.readonly'],
+        },
+        {
+          id: 'ic-wa-alias',
+          businessId: 'biz-1',
+          providerKey: 'whatsapp_business',
+          status: 'CONNECTED',
+          authData: { apiToken: 'wa-tok' },
+          scopes: ['whatsapp_business_messaging'],
+        },
+      ],
+      socialConnections: [
+        {
+          id: 'sc-ig-1',
+          businessId: 'biz-1',
+          platform: 'INSTAGRAM',
+          status: 'CONNECTED',
+          token: 'tok-1',
+          refreshToken: 'ref-1',
+          expiresAt: new Date(NOW + 10 * 60_000), // urgent
+          scopes: 'instagram_basic,instagram_content_publish,pages_show_list',
+        },
+        {
+          id: 'sc-ig-2',
+          businessId: 'biz-1',
+          platform: 'INSTAGRAM',
+          status: 'EXPIRED', // second account EXPIRED despite future expiresAt!
+          token: 'tok-2',
+          refreshToken: null,
+          expiresAt: new Date(NOW + 3 * 60 * 60_000),
+          scopes: 'instagram_basic,instagram_content_publish,pages_show_list',
+        },
+      ],
+    });
+
+    const service = new ConnectorHubService(prisma, {
+      STRIPE_SECRET_KEY: 'sk_test',
+      GOOGLE_CLIENT_ID: 'gid',
+      GOOGLE_CLIENT_SECRET: 'gsec',
+      WHATSAPP_ACCESS_TOKEN: 'wat',
+      WHATSAPP_PHONE_NUMBER_ID: 'wpid',
+      FACEBOOK_APP_ID: 'fb-id',
+      FACEBOOK_APP_SECRET: 'fb-sec',
+    });
+
+    const readiness = await service.getHubReadiness('biz-1', NOW);
+    const stripe = readiness.providers.find((p) => p.providerKey === 'stripe');
+    expect(stripe?.tokenHealth).toBe('missing');
+    expect(stripe?.canPromoteToLive).toBe(false);
+
+    const drive = readiness.providers.find((p) => p.providerKey === 'google_drive');
+    expect(drive?.tokenHealth).toBe('missing');
+    expect(drive?.canPromoteToLive).toBe(false);
+
+    const wa = readiness.providers.find((p) => p.providerKey === 'whatsapp');
+    expect(wa?.connectionStatus).toBe('connected');
+    expect(wa?.canPromoteToLive).toBe(true);
+
+    // Multi-row SocialConnection: FACEBOOK_APP_ID alias satisfies env, but broken 2nd IG row blocks LIVE & BOTH rows appear in refresh plan
+    const ig = readiness.providers.find((p) => p.providerKey === 'meta_instagram');
+    expect(ig?.envConfigured).toBe(true);
+    expect(ig?.canPromoteToLive).toBe(false);
+
+    const plan = await service.planProactiveTokenRefresh('biz-1', NOW);
+    const igIds = plan.items
+      .filter((i) => i.providerKey === 'meta_instagram')
+      .map((i) => `${i.connectionId}:${i.priority}:${i.recommendedAction}`);
+    expect(igIds).toEqual([
+      'sc-ig-1:urgent:auto_refresh',
+      'sc-ig-2:reconnect_required:reconnect_oauth',
+    ]);
+  });
+
+  it('fails closed on enforceBrandPalette without colors, hardened SSRF bypasses, punctuation/combining claims, mixed-format video duration, and bad policy version', async () => {
+    const { prisma: badVerPrisma } = makeMockPrisma({
+      metaData: { connectorHubPolicy: { version: 2 } },
+    });
+    const badVerService = new ConnectorHubService(badVerPrisma, {});
+    await expect(badVerService.getPolicy('biz-1')).rejects.toBeInstanceOf(
+      ServiceUnavailableException,
+    );
+
+    const { prisma } = makeMockPrisma({
+      metaData: {
+        connectorHubPolicy: {
+          version: 1,
+          proactiveRefreshLeadMinutes: 60,
+          providerModes: {},
+          brandMediaGuardrails: {
+            prohibitedClaims: ['guaranteed cure'],
+            brandPaletteHexes: ['#0F172A'],
+            enforceBrandPalette: true,
+          },
+        },
+      },
+    });
+    const service = new ConnectorHubService(prisma, {});
+
+    // Saving enforceBrandPalette: true with empty palette -> rejected
+    await expect(
+      service.updateBrandMediaGuardrails('biz-1', 'user-1', {
+        brandPaletteHexes: [],
+        enforceBrandPalette: true,
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    // Missing dominantHexColors + trailing dot SSRF + video without duration + punctuation/combining claim
+    const res1 = await service.validateMediaBridgeAsset('biz-1', {
+      targetFormat: 'meta_facebook_post',
+      sourceType: 'https_url',
+      sourceRef: 'https://metadata.google.internal./latest',
+      mimeType: 'video/mp4',
+      sizeBytes: 1024,
+      widthPx: 1080,
+      heightPx: 1080,
+      overlayText: 'g\u0301uaranteed-cure!',
+    });
+    expect(res1.valid).toBe(false);
+    const c1 = res1.violations.map((v) => v.code);
+    expect(c1).toContain('SSRF_BLOCKED_HOST');
+    expect(c1).toContain('DURATION_REQUIRED');
+    expect(c1).toContain('PROHIBITED_BRAND_CLAIM');
+    expect(c1).toContain('OFF_PALETTE_COLOR');
+
+    // Single-label internal host, IPv6 NAT64, non-443 port -> all blocked
+    for (const badUrl of [
+      'https://redis/asset.jpg',
+      'https://[64:ff9b::a9fe:a9fe]/asset.jpg',
+      'https://cdn.example.com:6379/asset.jpg',
+      'http://cdn.example.com/asset.jpg',
+      'https://user:pass@cdn.example.com/asset.jpg',
+    ]) {
+      const r = await service.validateMediaBridgeAsset('biz-1', {
+        targetFormat: 'google_gbp_post',
+        sourceType: 'https_url',
+        sourceRef: badUrl,
+        mimeType: 'image/jpeg',
+        sizeBytes: 1024,
+        widthPx: 1200,
+        heightPx: 900,
+        dominantHexColors: ['#0F172A'],
+      });
+      expect(r.valid).toBe(false);
+    }
   });
 });

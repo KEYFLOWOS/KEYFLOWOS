@@ -52,7 +52,7 @@ function assertPlainBody(body: unknown, label: string): Record<string, unknown> 
  * ───────────────────────────────────────────────────────────────────────
  */
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, RateLimitGuard)
-@Controller('key-connector/hub')
+@Controller('connector-hub')
 export class ConnectorHubController {
   constructor(
     @Inject(ConnectorHubService) private readonly service: ConnectorHubService,
