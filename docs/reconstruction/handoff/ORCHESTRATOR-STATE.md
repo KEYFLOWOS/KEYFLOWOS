@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
 Last written: 2026-11-30 ~02:45 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code), after
-P305d and P317b were RETURNed (P305d R3 after M143). Main is `384ab3fd1` (M144 merged). KEY audit: `docs/key/KEY-AUDIT-2026-11-30.md`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
+P305d and P317b were RETURNed (P305d R3 after M143). Main is `d24cddb6a` (M148 merged; Wave M149 `wave/v1-wave-m149` @ `61fa4653e` in proof, both wave confirmations CONFIRMED). KEY audit: `docs/key/KEY-AUDIT-2026-11-30.md`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
 Rewrite in place on every merge, packet return or owner ruling; never append. What you remove stays in git history
 and on issues #80 and #273.
 
@@ -73,7 +73,7 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
   - ~~S2 money~~ **RETURNED, CONFIRMED x2** (#273 7269617773): P338 `34e80c1ad`, P348 `ad4931b8d`, P262 `652c80211`, P270 `e5cd1eb3d`; 22 files; rebuild the combined build from the packet heads at wave time. New row P422.
   - S3 deps: P323, after P305d. P378 is held on its CONTRADICTION.
   - ~~S4 CRM/shell~~ **RETURNED, CONFIRMED x2** (#273 7269990930): P347 `a6240fce0`, P31 `6b55f2009`, P243 `7e2c6e464`; 36 files. **Lesson:** every pre-P297d packet branch needs its specs settled under the console.error gate (spies refused) before it can merge; run tsc after any conflicted merge (a duplicate import slipped past lint).
-  - S5 copy: P319 + P371 + P327.
+  - ~~S5 copy~~ **RETURNED, CONFIRMED x2** (#273 7270401650): P371 `b82491c3c` (carries P319), P327 `8f8b8b33e`; 17 files. Fixed a D-303 truth bug: an expired verification link said "Email verified!". New rows P423-P425.
   - S6 copy: P339.
   - Then web Tier 1: BIZ-SWITCHER, P358, P251, P418, P384, sw.js.
 - **Board cleanup:** 11 stale rows are verified on main and marked merged (`coord/board` `45ea6fcbe`).
