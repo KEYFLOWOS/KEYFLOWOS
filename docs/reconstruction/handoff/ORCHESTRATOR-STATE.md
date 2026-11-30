@@ -1,11 +1,10 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-11-30 ~09:45 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `7e35025ad`:
-Wave M149 (#376, V1 41/41), M150 (#378, Antigravity, server crypto) and **M151 (#380, P421 + P262 + P270)** merged.
-**Wave M153 PR #382 open** (S6 P339 + S5 P371/P319/P327, dual CONFIRMED); it enqueues after Antigravity's M152 (#381).
-KEY audit: `docs/key/KEY-AUDIT-2026-11-30.md`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
-Rewrite in place on every merge, packet return or owner ruling; never append. What you remove stays in git history
-and on issues #80 and #273.
+Last written: 2026-11-30 ~23:55 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main
+`6d0fb04f` (M159 merged; M158 merged at `0a5cf2098`). **Production runs `0a5cf2098`, drift-identical** (owner deploy,
+confirmed by deploy-drift run 46537460967). The plan of execution is now `docs/reconstruction/EXECUTION-PLAN-001.md`
+(D-378). Rewrite in place on every merge, packet return or owner ruling; never append. What you remove stays in git
+history and on issues #80 and #273.
 
 Purpose: everything a fresh session, on any account or tool, needs to carry on the v1 programme without the
 conversation that produced it. Read `docs/development/agent-memory/README.md` first.
@@ -20,162 +19,22 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-11-30 ~09:45 UTC)
+## 0. Current state: the next session starts here (2026-11-30 ~23:55 UTC)
 
-**Control room: issue #273** (continuation of #80, which is full and read-only). Post with `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/273/comments -F body=@<file>`. Wherever this file, CLAUDE.md or the agent-memory docs say "#80" for posting, read #273.
-
-Everything below is on GitHub: this file (branch `wave/v1-docs-p19`), the board (`coord/board`), issues #80 and #273 and the
-pushed `pkt/V1-*` branches. No local branch, worktree, log or agent of this session is needed.
-
-**Orchestrator:** the Claude lane runs from `session_01TnVBvFAnsdkiqtdcH2kV3W` since 2026-11-30 ~01:15 UTC (back from quota). The
-earlier orchestrator session `session_017o9EBfFipLMDKriFTiae7Y` and its hourly check are not assumed to be running.
-
-**State:** main `7e35025ad` (M151 #380 merged 09:18 UTC). All 41 V1 hard blockers merged (M149). Waves alternate with
-Antigravity, one in the merge queue at a time (D-272): M150 (theirs) → M151 (ours) → M152 #381 (theirs, in queue) →
-M153 #382 (ours: after #381 merges, merge main into `wave/v1-wave-m153` (both touch `ci-cd.yml`'s e2e-mocked list),
-re-verify the record with `verify-agent-control-wave.mjs`, then `gh api -X PUT repos/KEYFLOWOS/KEYFLOWOS/pulls/382/ccr/auto_merge -f merge_method=merge`).
-Production still runs `f5d58ef7`; redeploy is the owner's call (D-321).
-
-**Board numbering (D-297):** Claude-lane rows number from P200 up; Antigravity keeps its own sequence below 200. Claude
-waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upward and Antigravity M100 upward). Server follow-ups found in Claude reviews become Antigravity board rows. Before taking a D-number or P-row, check #273 and the board for the highest in use (rulings reach D-340, rows P375).
-
-**Standing rules: D-331 (owner, strictest settings, no false green) as amended by D-339 (owner, 2026-11-28, speed-up).**
-- Every finding is fixed before merge, except: from review round 3 on, a test-only NIT becomes a board row instead of blocking. Bugs, security, tenancy, truthfulness and anything MINOR or higher still block.
-- No wave merges with an open blocking finding from its own reviews. A test, gate or spec that can pass without proving what it claims is a defect. Failures on main block launch work.
-- New V1 packets restart now; up to 5 cloud workers; small waves: merge each packet or pair as soon as both reviews confirm and its proof is clean (D-306 item 2: never with a packet still in repair).
-- Owner rulings this session: D-336 to D-340 (BUILD-MAP-001): D-337 "AI Assistant" everywhere (no "Autopilot"), D-338 expense date floor 1900, D-340 expense date ceiling today + 1 year, D-339 above.
-
-### 0.1 Waves and rulings since the last checkpoint
-
-- **Owner ruling 2026-11-30 (Claude session, #273 7266138070): `P400` Option A.** P400 leaves the V1 hard-blocker list: its
-  high/critical scope is already met on main (vitest 3.2.7, vite 6.4.6, tinypool 2.2.0 via P304/P305a). The vitest 4 bump
-  (moderates only) is re-cut later as an R2 packet from post-M148 main in waves of 50 files or fewer. The stale branch
-  `pkt/V1-FU-WEB-DEP-ADVISORIES-DEV` @ `eab615c10` (179 behind, 152 files) is kept for reference and is not merged.
-- **Owner direction after 41 / 41 (#273 7265997568):** blitz R2 + R3 in phases toward 3 live beta businesses. Phase 1: the
-  24 already-returned R2/R3 packets plus R2 security/privacy and screen resilience (P358). Phase 2: AI / intelligence /
-  agentic / RAG / harness and design / UI / a11y (P375, P383) plus the owner's custom beta features. Phase 3: the live beta.
-- **New mandatory gate (P288, on main):** every `wave/*` PR carries `.agent-control/wave-reviews.yaml` as a commit after
-  `reviewed_head` (first-parent), with the 40-char `reviewed_head`, `control_room_issue: 273`, `return_comments`, and two
-  distinct CONFIRMED reviewers (security + correctness). Self-verify before push:
-  `GITHUB_EVENT_NAME=pull_request HEAD_REF=wave/<name> PR_HEAD_SHA=$(git rev-parse HEAD) PR_BASE_SHA=$(git rev-parse origin/main) node scripts/ci/verify-agent-control-wave.mjs`.
-- **New web test gate (P297d, M143):** every touched web test passes under `apps/web/vitest.setup.ts`'s global
-  fail-on-console.error gate with no new allowlist entry.
-
-### 0.2 Claude packets in flight (heads as of this file)
-
-| Wave / packet | Branch @ head | State | Next |
-| --- | --- | --- | --- |
-| **M153** S6 P339 + S5 P371/P319/P327 | `wave/v1-wave-m153` @ `5e8756630` (reviewed `d18c57fab`), PR #382 | dual CONFIRMED (3 rounds); web 5866 pass, tsc 0, mocked e2e 18/18 | Enqueue after M152 |
-| S6 compact | `pkt/V1-SWP-UI-COPY-compact` | in M153 | — |
-| S5 compact | `pkt/V1-S5-compact` | in M153 | — |
-
-Merged today: M149 (P305d, P317b, P419), M151 (P421, P262, P270). New rows: P426-P430.
-
-**Lessons (2026-11-30):** (1) after merging main into an old packet branch, check every auto-merged file the packet
-touches against main's commits: P309d silently rewrote a load effect and dropped a packet's reads (only tests caught
-it). (2) The P287 Playwright census reports one unwired spec at a time: wire every new `apps/web/e2e/*.spec.ts` into
-e2e-mocked and run it locally (`PW_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium E2E_WEB_COMMAND=standalone`, after a
-build with `NEXT_PUBLIC_API_BASE_URL=http://api.test.local`). (3) Enabling auto-merge on a PR that is `dirty` enqueues
-and immediately dequeues it; merge main first.
-
-**Claude-lane Phase 1 sweep (plan #273 7268687162). Remaining after M153: S1 (P240+P241), S2 (P338, P348), S4 (P347, P31, P243), S3 (P323), then web Tier 1.**
-- **S1 (security) RETURNED, CONFIRMED x2:** P240 + P241 together on `pkt/V1-FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT` @ `82ed50994` (#273 7269137200), 24 files; compact to RED+FIX per packet before the merge queue.
-- **Next:**
-  - ~~S2 money~~ **RETURNED, CONFIRMED x2** (#273 7269617773): P338 `34e80c1ad`, P348 `ad4931b8d`, P262 `652c80211`, P270 `e5cd1eb3d`; 22 files; rebuild the combined build from the packet heads at wave time. New row P422.
-  - S3 deps: P323, after P305d. P378 is held on its CONTRADICTION.
-  - ~~S4 CRM/shell~~ **RETURNED, CONFIRMED x2** (#273 7269990930): P347 `a6240fce0`, P31 `6b55f2009`, P243 `7e2c6e464`; 36 files. **Lesson:** every pre-P297d packet branch needs its specs settled under the console.error gate (spies refused) before it can merge; run tsc after any conflicted merge (a duplicate import slipped past lint).
-  - ~~S5 copy~~ **RETURNED, CONFIRMED x2** (#273 7270401650): P371 `b82491c3c` (carries P319), P327 `8f8b8b33e`; 17 files. Fixed a D-303 truth bug: an expired verification link said "Email verified!". New rows P423-P425.
-  - S6 copy: P339 R4 `5d5062ef0` (#273 7253144056): R4 security CONFIRMED, R4 correctness never recorded. Next: merge main `15215f3ec`, re-prove, both reviews on the final head.
-  - Then web Tier 1: BIZ-SWITCHER, P358, P251, P418, P384, sw.js.
-- **Board cleanup:** 11 stale rows are verified on main and marked merged (`coord/board` `45ea6fcbe`).
-
-**Wave recipe (every Claude wave):** build `wave/v1-wave-<n>` from current main; merge the packet heads; re-resolve
-`pnpm-lock.yaml` if any packet touched it; prove (security specs, ci specs, server/web/api suites with web under P297d's
-console.error gate, tsc in all four workspaces, lint, `pnpm audit --audit-level high` exit 0); two wave confirmations;
-commit `.agent-control/wave-reviews.yaml` after `reviewed_head` and self-verify with `verify-agent-control-wave.mjs`; open
-the PR with the repo template (PR #376's body is the model); enable auto-merge (it enqueues once CI is green). tsc works
-only in a worktree with its own install (symlinked node_modules lose `next` types).
-
-**Known follow-ups from P305d (not blocking):** `artifacts/mockup-sandbox` (outside the pnpm workspace) still pins zod 3 in its own npm lockfile; `openai@4`'s optional zod 3 peer (helper unused); Next.js's compiled zod is invisible to audit.
-
-### 0.3 Antigravity (server lane)
-
-Active on #80 and on the board (rows below 200). Server rows Claude raised for them under D-297: P202
-RR-ADMIN-API-SIGNIN-KIND (D-291), P203 FU-TODAY-AGGREGATE-TZ-SEED, P204 FU-STORE-ADD-IDEMPOTENT, P205
-FU-TODAY-ORDERS-PREMISE, P206 FU-TODAY-APPROVALS-STAFF, P207 FU-TODAY-OVERVIEW-PARITY (absorbs FU-TODAY-PULSE-OVERVIEW), P213 FU-RECURRING-EXPENSE-SERVER (returned 7204446156), P214 FU-TODAY-QUOTE-HREF, P222 FU-RECEIPT-READ-ROUTE (blocks EXPENSES-HUB-3's cross-session leg), P223 FU-REPORTS-DATE-RANGE-STABLE, P226 FU-PUBLIC-BOOKING-GRID, P227 FU-SLOTS-HOURS-READER (merged in M47), P228 FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK, P229 FU-SLOTS-OVERNIGHT-HOURS (owner question 70). Asked on #80 7204091370. P202 returned. Under D-298, Journey I2/I3/I4 are the done condition of P206/P205/P207.
-
-### 0.4 Queue and follow-ups (Claude lane)
-
-- Owner-gated: RR-OWNER-RULINGS-RECORD (docs; answers to OQ-5/13/19/30 and two RR migrations); NAV-B-HIDE needs the
-  owner to re-run USAGE-COUNT-SCRIPT on production, and its dependencies SWP-CALENDAR-TRUTH, W11-WEB-INVENTORY-REFUSALS
-  and HARNESS-REMOVAL are still todo.
-- Web rows on the board: P209 FU-PALETTE-INERT, P210 FU-CONTACT-PAGE-FLAKE, P212 EXPENSES-HUB-1-WEB (the Pay dialog; the plan counts EXPENSES-HUB-1 done on its server half only). P211 was absorbed into TODAY-4BLOCK.
-- **Follow-ups found in reviews, not yet in the plan:**
-  - FU-KEY-DISABLED-NAV-TODAY, FU-CENSUS-HARDENING, FU-SW-QUEUE-NO-AUTH (request bodies too),
-    FU-CONTACT-SOURCE-CHIPS-PLAIN (raw `source` on the timeline and notes, ai-insights `bestChannel`/`trend`).
-  - **Smaller items:**
-    - the CRM walkthrough targets hidden while the panel is closed (P98 MINOR-2);
-    - "Highest Revenue" sort and the High Value/Unpaid chips shown to every CRM viewer (already on main; a D-100 check);
-    - the `store-tab-deep-links` mock lacks `canSave*`/`listingRefused`;
-    - P28's C6 detector checks leaf HTML elements only.
-  - **Carried:** SEC-CJ-1 and COR-CJ-1 (Ctrl+J); an invoice-for-customer URL; app-wide `h-5.5`/`h-4.5`; the bottom-bar
-    clearance (question 46); `pwa-install-prompt` via `lib/install-prompt`; the server `getInventory` money projection;
-    bulk product delete has no audit or events; https-only image links on the server DTO; refund-door scope gating;
-    dead ContactDetail header actions; other Your page counters use the old sum; /book name-dedupe hides a listed
-    product; delete `next-actions-widget.tsx`; dark-mode `bg-white` dashboard cards; FU-REFRESH-AFTER-SIGNOUT; add
-    `seed-workspace-session.spec.ts` to CI's mocked list; the PKCE verifier's `Math.random` fallback.
-
-### 0.5 Resume recipe for the Claude lane (any account or AI)
-
-1. **Read the live state.**
-   - #80 since this file's time (`gh api 'repos/KEYFLOWOS/KEYFLOWOS/issues/80/comments?per_page=100&since=<ISO>'`).
-     `gh issue comment` is refused from cloud sessions (GraphQL): post with
-     `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/80/comments -F body=@<file>`.
-   - The board: `git show origin/coord/board:BOARD.md`.
-   - `git ls-remote origin 'refs/heads/pkt/V1-*' 'refs/heads/wave/*'`.
-2. **Finish a packet:** read its RETURN or PACKET REPORT on #80. If it has not returned, check out the pkt branch and
-   follow PACKET-WORKER-BRIEF.md. Claims are an atomic empty-commit push (CHECKLISTS B1) plus a CLAIM on #80.
-3. **Assemble a wave:**
-   1. `git worktree add -b wave/v1-wave-<N> <dir> origin/main`, and copy the main checkout's `.env` in (local DB and
-      Redis URLs only; no secrets).
-   2. For each packet: `COMMIT_TRAILER=... scripts/agent-memory/compact.sh pkt/V1-<branch> <PACKET-ID> web`. When two
-      packets conflict, squash-merge by hand and split the tests (RED) and fix commits the same way compact.sh does.
-   3. `git merge --squash origin/wave/v1-docs-p19`, committed as `docs: wave/v1-docs-p19 (compacted) at <sha>`. Check
-      that no file has conflict markers: `git grep -n '^<<<<<<< ' HEAD`.
-   4. Verify every packet file equals its pkt tip, or a clean 3-way merge you inspect (`git merge-file`).
-   5. `scripts/check-branch-divergence.sh origin/main HEAD --max-commits 25 --max-files 50`.
-4. **Wave proof** (one strict sequential script that checks the head before and after each step):
-   - **Fresh container:** run SECOND-ACCOUNT-SETUP.md's setup script, then create `keyflowos_e2e`, alias the
-     Playwright browsers and write `~/.kf-e2e-jwt-secret` (LIVE-PROOF-RUNBOOK §0).
-   - **Turbo trap:** in a second worktree, `pnpm db:generate` can be a turbo cache hit replayed from another worktree,
-     leaving `@prisma/client` empty. Use `TURBO_FORCE=1 pnpm db:generate`, or
-     `cd packages/db && npx prisma generate --schema=./prisma/schema.prisma`.
-   - **`next typegen`** needs `NEXT_PUBLIC_API_BASE_URL` set (as CI sets it), or tsc reports TS2688 and checks nothing.
-   - **Server:** `pnpm install --frozen-lockfile`, prisma generate, build the packages, server `tsc --noEmit`,
-     `NODE_OPTIONS=--max-old-space-size=8192 pnpm --filter server build`, `vitest run` with `.env` loaded,
-     `pnpm proof:release0 -- --skip-build`. Avoid 02:00 to 04:00 UTC, or expect today-aggregate TD-01/02 to fail (0.3).
-   - **Web:** `next typegen` + `tsc --noEmit`, `vitest run --minWorkers=1 --maxWorkers=2`, `pnpm lint --max-warnings 26`.
-   - **Mocked build** (`NEXT_PUBLIC_API_BASE_URL=http://api.test.local`), then the 3 CI e2e specs and any mocked sweeps.
-   - **Live** per LIVE-PROOF-RUNBOOK §3, API on 3001 against `keyflowos_e2e`: release0-live, the touched journeys and
-     sweeps, and always a base run on main. Prove a flaky failure by re-running it alone at head and base.
-5. **PR and merge:** open the PR with `gh api -X POST repos/KEYFLOWOS/KEYFLOWOS/pulls` (mirror PR #254). Two wave
-   confirmations. When every required check is green at the exact head and the PR is mergeable, ENQUEUE with
-   `gh api -X PUT repos/KEYFLOWOS/KEYFLOWOS/pulls/<n>/ccr/auto_merge -f merge_method=merge`. Never merge directly;
-   never push to main. A failed job gets one re-run, after its run completes. If the queue dequeues it, find the root
-   cause; if the base moved and the PR conflicts, merge main into the wave branch (no rebase or force-push).
-6. **After a merge or return:** `node scripts/agent-memory/status.mjs` (commit, then `--ref HEAD` and amend), rewrite
-   this file in place, update the board row, post on #80.
-7. **Recreate session-only things** (they do not survive a session):
-   - **An hourly #80 check:** a scheduled task bound to the new orchestrator session. This session's is
-     `trig_01HUyoEU9w9zzJBNR3t5qFjL`. Delete it if you take over; it fires into this session.
-   - **A PR subscription** for each open wave PR.
-   - **Cloud workers:** tell each one, by `send_message` or on #80, the new orchestrator session id.
-   - **After a container restart:** `service postgresql start; service redis-server start`. Results from background
-     reviewers that finished during a restart are in their transcripts, under
-     `~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`. Look for the last SubagentHandback tool call.
-   - **Reviewers:** give each one its own worktree and scratch space inside it, never a shared `/tmp` path (two
-     reviewers collided there on 2026-11-26).
-
+1. **Read `docs/reconstruction/EXECUTION-PLAN-001.md` first** (D-378): the phases and the definition of done.
+2. **Queue (phase 0), one wave at a time (D-272):** M171 #392 (auto-merge on) > M161 #389 > M165 #390 (then the owner
+   redeploys) > M167 #391 > M175 #395 > M177 #396 (stacked on M175; then the owner redeploys) > M173 #393. Before each
+   enqueue: merge main in, keep the wave's own `.agent-control/wave-reviews.yaml` on conflict, self-verify with
+   `scripts/ci/verify-agent-control-wave.mjs`, push, then `gh api -X PUT .../pulls/<n>/ccr/auto_merge -f
+   merge_method=merge`. A wave must fit the merge-queue divergence limit (50 files, 25 commits; no override applies in
+   the queue): split larger waves into stacked waves with byte-identical files (done for V1-AR-ACCESS-2: 2a + 2b).
+3. **Today's packets:** V1-AR-ACCESS-1 (M165), V1-AR-ACCESS-2 split 2a/2b (M175/M177; seven review rounds, rulings
+   D-374 to D-377), V1-KEY-OFF-NAV (M167, D-368), V1-FU-WHATSAPP-SID-FIXTURE (M171, the WAH-R8 false failure),
+   V1-FU-DOCKER-BUILD-HEAP (M173). Private notes: the session scratchpad `key-audit-private/` (never commit).
+4. **Server lane (Antigravity):** IA-012 R3 returned CHANGES_REQUESTED (public items on #273 7287161216; private brief
+   given to the owner); KEY-TOOL-DOMAIN-HIDE moves to the Claude lane after its ack (D-350).
+5. **Next for the Claude lane after the queue:** phase 1 (FG-STATUS-MJS and the claimed-done re-verification), the
+   journey gaps (P247, P278), KEY-TOOL-DOMAIN-HIDE, then phase 3 rows by dependency.
 
 ## 1. Standing instructions from the owner
 
@@ -245,14 +104,19 @@ referred to on the board but is not yet a row.
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `c1ea190d`. Production runs `f5d58ef7` (16 Nov), far behind main; the owner redeploys (D-266).
+Main is at `6d0fb04f`. Production runs `0a5cf2098`, drift-identical at deploy time (D-370).
 
-| Work | Branch / head | State | Next action |
+| Work | Branch / PR | State | Next action |
 | --- | --- | --- | --- |
-| **Claude packets** | section 0.2 | Reviews, repairs, two returned | RETURNs, then the next Claude wave |
-| **Antigravity** | their claims on #80 (0.3) | Building and merging (M25 to M31 merged) | Their waves; board rows P202 to P207 |
-| **Owner** | - | - | Section 4 question 50 (production data); USAGE-COUNT-SCRIPT re-run for NAV-B-HIDE; production redeploy (D-266) with ADMIN_EMAIL and ADMIN_PASSWORD_HASH set (D-290) |
-| `wave/v1-docs-p19` | main `c1ea190d` merged in | This file and V1-STATUS | Squashed into each Claude wave |
+| M171 V1-FU-WHATSAPP-SID-FIXTURE | `wave/v1-wave-m171` #392 | auto-merge on | merges, then M161 |
+| M161 S1 (P240, P241) | `wave/v1-wave-m161` #389 | ready | merge main in, enqueue |
+| M165 V1-AR-ACCESS-1 | `wave/v1-wave-m165` #390 | ready | enqueue; owner redeploys after merge |
+| M167 V1-KEY-OFF-NAV | `wave/v1-wave-m167` #391 | ready | enqueue |
+| M175 / M177 V1-AR-ACCESS-2a / 2b | `wave/v1-wave-m175` #395, `wave/v1-wave-m177` #396 | ready (stacked) | enqueue in order; owner redeploys after M177 |
+| M173 V1-FU-DOCKER-BUILD-HEAP | `wave/v1-wave-m173` #393 | ready | enqueue |
+| S2 (P338, P348) | `pkt/V1-S2-compact` `2458d2032` | its live journeys pass; the journeys job is red on main (phase 1/3) | wave reviews, then a wave |
+| IA-012 (server lane) | `pkt/IA-012-KEY-ACTION-BOUNDARY` | R3 changes requested | server lane fix head, then two re-reviews |
+| `wave/v1-docs-p19` | docs | rulings D-341 to D-378, this file, EXECUTION-PLAN-001 | land on main as a docs wave (D-347) |
 
 How every proof was run (the server proof at an exact head, the web proof, live journeys and sweeps with the API on
 `keyflowos_e2e`, browser RED at the base, and reviews in detached worktrees) is written down step by step in
