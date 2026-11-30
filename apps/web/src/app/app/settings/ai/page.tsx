@@ -245,7 +245,8 @@ function AiSettingsContent() {
   // Only once both the capacity list and the team list (which invites are pending) were read: otherwise a count could
   // include pending invites, or count an empty list.
   const teamMemberCount = pendingIds === null || !capacityRead ? null : members.filter((m) => m.type === "membership" && !pendingIds.has(m.id)).length;
-  const bookingStaffCount = members.filter((m) => m.type === "staff").length;
+  // M153 wave review (D-303): like the team-member count, only from a capacity list read this time.
+  const bookingStaffCount = capacityRead ? members.filter((m) => m.type === "staff").length : 0;
 
   return (
     <div className="max-w-5xl space-y-6">
