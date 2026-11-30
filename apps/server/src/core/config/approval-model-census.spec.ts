@@ -1044,10 +1044,81 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
   }
 
   /**
+   * Resolves local/module `const`/`let` string and object-literal bindings so
+   * indirect payloads (e.g. `const data = { status: 'approved' }`,
+   * `const src = 'proactive_watcher'`) are statically visible and unresolvable
+   * variables fail closed.
+   */
+  function collectBindings(sf: ts.SourceFile): {
+    stringVars: Map<string, string>;
+    objectVars: Map<string, ts.ObjectLiteralExpression>;
+    mutatedObjStatus: Set<string>;
+  } {
+    const stringVars = new Map<string, string>();
+    const objectVars = new Map<string, ts.ObjectLiteralExpression>();
+    const mutatedObjStatus = new Set<string>();
+
+    const visit = (node: ts.Node) => {
+      if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+        const init = unwrapExpr(node.initializer);
+        if (ts.isStringLiteral(init) || ts.isNoSubstitutionTemplateLiteral(init)) {
+          stringVars.set(node.name.text, init.text);
+        } else if (ts.isObjectLiteralExpression(init)) {
+          objectVars.set(node.name.text, init);
+        }
+      }
+      if (
+        ts.isBinaryExpression(node) &&
+        node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+        ts.isPropertyAccessExpression(node.left) &&
+        ts.isIdentifier(node.left.expression) &&
+        node.left.name.text === 'status'
+      ) {
+        mutatedObjStatus.add(node.left.expression.text);
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+    return { stringVars, objectVars, mutatedObjStatus };
+  }
+
+  function resolveStringExpr(expr: ts.Expression | null, stringVars: Map<string, string>): string | null {
+    if (!expr) return null;
+    const u = unwrapExpr(expr);
+    if (ts.isStringLiteral(u) || ts.isNoSubstitutionTemplateLiteral(u)) return u.text;
+    if (ts.isIdentifier(u)) return stringVars.get(u.text) ?? null;
+    return null;
+  }
+
+  function resolveObjectExpr(
+    expr: ts.Expression | null,
+    objectVars: Map<string, ts.ObjectLiteralExpression>,
+  ): ts.ObjectLiteralExpression | null {
+    if (!expr) return null;
+    const u = unwrapExpr(expr);
+    if (ts.isObjectLiteralExpression(u)) return u;
+    if (ts.isIdentifier(u)) return objectVars.get(u.text) ?? null;
+    return null;
+  }
+
+  const PROACTIVE_OR_VOICE_OUTBOUND_METHODS = new Set([
+    'sendBroadcast',
+    'sendEmail',
+    'sendMessage',
+    'sendWhatsapp',
+    'sendPush',
+    'sendPushNotification',
+    'sendNotification',
+  ]);
+
+  const DOMAIN_EVENT_BRIDGE_FILE = 'apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts';
+
+  /**
    * Dynamic AST scan over ALL server source files (not a fixed list):
-   * detects governed KEY/voice/proactive/intake side-effect calls that execute
-   * outside a real `admitGovernedEffect(...)` callback. Comments and string
-   * literals are ignored by the TypeScript AST.
+   * detects governed KEY/voice/proactive/intake/outbound side-effect calls that
+   * execute outside a real `admitGovernedEffect(...)` callback. Comments and
+   * string literals are ignored by the TypeScript AST; variable-held sources
+   * and payloads are resolved and fail closed when unresolved.
    */
   function auditGovernedEffectBindings(files: readonly BoundaryAuditFile[]): string[] {
     const violations: string[] = [];
@@ -1055,6 +1126,7 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
     for (const { relPath, sourceText } of files) {
       const sf = ts.createSourceFile(relPath, sourceText, ts.ScriptTarget.Latest, true);
       const boundHelpers = buildBoundHelperSet(sf);
+      const { stringVars, objectVars } = collectBindings(sf);
 
       const isBoundNode = (node: ts.Node): boolean => {
         if (isInsideAdmitGovernedEffectCallback(node)) return true;
@@ -1069,21 +1141,41 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
         }
       };
 
+      const inKeyVoiceOrAutopilot =
+        relPath.includes('/phone-voice/') ||
+        relPath.includes('/key-cortex/') ||
+        relPath.includes('/autopilot/') ||
+        relPath.includes('/key-autonomy/');
+
       const visit = (node: ts.Node) => {
         if (ts.isCallExpression(node)) {
           const chain = getCallMemberChain(node.expression);
           const last = chain[chain.length - 1] ?? '';
           const prev = chain[chain.length - 2] ?? '';
 
-          // 1. Outbound Twilio voice calls anywhere in phone-voice
-          if (relPath.includes('/phone-voice/') && prev === 'calls' && last === 'create') {
+          // 1. Outbound Twilio voice calls and SMS/messages anywhere in apps/server/src
+          if (prev === 'calls' && last === 'create') {
             recordIfUnbound(node, 'twilio calls.create');
           }
+          if (prev === 'messages' && last === 'create') {
+            recordIfUnbound(node, 'twilio messages.create');
+          }
 
-          // 2. Proactive watcher eventBus.publish anywhere in apps/server/src
+          // 2. Proactive watcher / non-literal eventBus.publish anywhere in apps/server/src
           if (prev === 'eventBus' && last === 'publish') {
             const arg0 = node.arguments[0] ? unwrapExpr(node.arguments[0]) : null;
-            if (arg0 && ts.isObjectLiteralExpression(arg0) && objectLiteralPropString(arg0, 'source') === 'proactive_watcher') {
+            const payloadObj = resolveObjectExpr(arg0, objectVars);
+            const sourceNode = payloadObj ? objectLiteralPropNode(payloadObj, 'source') : null;
+            const typeNode = payloadObj ? objectLiteralPropNode(payloadObj, 'type') : null;
+            const resolvedSource = resolveStringExpr(sourceNode, stringVars);
+            const resolvedType = resolveStringExpr(typeNode, stringVars);
+            const isKnownProactive =
+              resolvedSource === 'proactive_watcher' ||
+              (resolvedType !== null && resolvedType.startsWith('proactive.'));
+            const isUnresolvedOutsideBridge =
+              relPath !== DOMAIN_EVENT_BRIDGE_FILE &&
+              (!payloadObj || resolvedSource === null);
+            if (isKnownProactive || isUnresolvedOutsideBridge) {
               recordIfUnbound(node, 'proactive_watcher eventBus.publish');
             }
           }
@@ -1093,9 +1185,19 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
             recordIfUnbound(node, 'momentumService.runDailySweep');
           }
 
-          // 4. Proactive digest broadcast in key-cortex
-          if (relPath.includes('/key-cortex/') && prev === 'communications' && last === 'sendBroadcast') {
-            recordIfUnbound(node, 'key-cortex communications.sendBroadcast');
+          // 4. Outbound email / SMS / WhatsApp / broadcast / push / notification sends
+          //    in KEY / voice / autopilot / autonomy modules (skipping same-class `this.*` wrappers
+          //    whose own bodies are audited when calling the underlying sender service).
+          if (inKeyVoiceOrAutopilot && prev !== '' && prev !== 'this' && prev !== 'logger') {
+            if (prev === 'transactionalEmail' && last === 'send') {
+              recordIfUnbound(node, 'outbound transactionalEmail.send');
+            } else if (prev === 'notifications' && last === 'create' && relPath.includes('/adapters/')) {
+              recordIfUnbound(node, 'outbound notifications.create');
+            } else if (prev === 'webpush' && last === 'sendNotification') {
+              recordIfUnbound(node, 'outbound webpush.sendNotification');
+            } else if (PROACTIVE_OR_VOICE_OUTBOUND_METHODS.has(last)) {
+              recordIfUnbound(node, `outbound ${prev}.${last}`);
+            }
           }
 
           // 5. Pro-auto monitor tool auto-execution anywhere in apps/server/src
@@ -1111,23 +1213,32 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
             recordIfUnbound(node, `delegation loop ${last}`);
           }
 
-          // 7. Intake plan approval execution claims
+          // 7. Intake plan approval execution claims & knowledge source approval
           if (prev === 'driveIntakeFile' && last === 'updateMany') {
             const arg0 = node.arguments[0] ? unwrapExpr(node.arguments[0]) : null;
-            const dataNode = arg0 && ts.isObjectLiteralExpression(arg0) ? objectLiteralPropNode(arg0, 'data') : null;
-            if (dataNode && ts.isObjectLiteralExpression(dataNode) && objectLiteralPropString(dataNode, 'status') === 'approved') {
+            const obj = resolveObjectExpr(arg0, objectVars);
+            const dataNode = obj ? objectLiteralPropNode(obj, 'data') : null;
+            const dataObj = resolveObjectExpr(dataNode, objectVars);
+            const statusStr = dataObj ? resolveStringExpr(objectLiteralPropNode(dataObj, 'status'), stringVars) : null;
+            if (!dataObj || statusStr === 'approved') {
               recordIfUnbound(node, 'driveIntakeFile.updateMany(status=approved)');
             }
           }
           if (prev === 'messageIntake' && last === 'updateMany') {
             const arg0 = node.arguments[0] ? unwrapExpr(node.arguments[0]) : null;
-            const dataNode = arg0 && ts.isObjectLiteralExpression(arg0) ? objectLiteralPropNode(arg0, 'data') : null;
-            if (dataNode && ts.isObjectLiteralExpression(dataNode) && objectLiteralPropString(dataNode, 'status') === 'approved') {
+            const obj = resolveObjectExpr(arg0, objectVars);
+            const dataNode = obj ? objectLiteralPropNode(obj, 'data') : null;
+            const dataObj = resolveObjectExpr(dataNode, objectVars);
+            const statusStr = dataObj ? resolveStringExpr(objectLiteralPropNode(dataObj, 'status'), stringVars) : null;
+            if (!dataObj || statusStr === 'approved') {
               recordIfUnbound(node, 'messageIntake.updateMany(status=approved)');
             }
           }
           if (relPath.endsWith('/ingestion-orchestrator.service.ts') && prev === 'keyInboxActionExecutor' && last === 'execute') {
             recordIfUnbound(node, 'ingestion keyInboxActionExecutor.execute');
+          }
+          if (relPath.endsWith('/knowledge-ingestion.controller.ts') && prev === 'knowledge' && last === 'approveSource') {
+            recordIfUnbound(node, 'knowledge.approveSource');
           }
 
           // 8. Stale-quote follow-up effect in commerce.controller.ts
@@ -1145,13 +1256,13 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
 
   /**
    * Dynamic AST scan over ALL server source files (not a fixed list):
-   * every `AiApprovalItem` write that sets `status` to `'approved'` (or a
-   * dynamic status expression that can be `'approved'`) MUST either run inside
-   * `admitGovernedEffect(...)` OR be gated in its method (or all intra-class
-   * callers) by a verified authority check (`membershipApprovalTier`,
+   * every `AiApprovalItem` write that sets `status` to `'approved'` (or passes
+   * a dynamic/variable `data` object that can set `status`) MUST either run
+   * inside `admitGovernedEffect(...)` OR be gated in its method (or all
+   * intra-class callers) by a verified authority check (`membershipApprovalTier`,
    * `resolveMembershipApprovalTier`, `assertCanResolveApproval`, or
    * `approvalTierForPosition`). Catches rogue bulk-approvers even when
-   * registered with `effectRunsWithoutApproval: false`.
+   * registered with `effectRunsWithoutApproval: false` or passing `data` in a variable.
    */
   const VERIFIED_APPROVAL_AUTHORITY_GATES = new Set([
     'membershipApprovalTier',
@@ -1168,6 +1279,7 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
     for (const { relPath, sourceText } of files) {
       const sf = ts.createSourceFile(relPath, sourceText, ts.ScriptTarget.Latest, true);
       const boundHelpers = buildBoundHelperSet(sf);
+      const { stringVars, objectVars, mutatedObjStatus } = collectBindings(sf);
 
       // Collect per-method authority gate calls and intra-class caller edges
       const methodsWithGate = new Set<string>();
@@ -1211,27 +1323,45 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
           // Prisma delegate writes to aiApprovalItem
           if (prev === 'aiApprovalItem' && ['update', 'updateMany', 'updateManyAndReturn', 'upsert'].includes(last)) {
             const arg0 = node.arguments[0] ? unwrapExpr(node.arguments[0]) : null;
-            if (arg0 && ts.isObjectLiteralExpression(arg0)) {
+            const argObj = resolveObjectExpr(arg0, objectVars);
+            const method = enclosingMethodName(node);
+            const guarded = isInsideAdmitGovernedEffectCallback(node) || methodHasAuthorityGate(method);
+
+            const recordViolation = (statusLabel: string) => {
+              if (!guarded) {
+                const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+                violations.push(
+                  `${relPath}#${method}@L${line}: ungated AiApprovalItem approval write (status=${statusLabel})`,
+                );
+              }
+            };
+
+            if (!argObj) {
+              // Whole Prisma update argument passed as an opaque variable: fail closed.
+              recordViolation('<opaque-arg>');
+            } else {
               const dataNode =
-                objectLiteralPropNode(arg0, 'data') ?? objectLiteralPropNode(arg0, 'update');
-              if (dataNode && ts.isObjectLiteralExpression(dataNode)) {
-                const statusNode = objectLiteralPropNode(dataNode, 'status');
-                if (statusNode) {
-                  const lit =
-                    ts.isStringLiteral(statusNode) || ts.isNoSubstitutionTemplateLiteral(statusNode)
-                      ? statusNode.text
-                      : null;
-                  const canApprove = lit === null || !NON_APPROVAL_STATUS_LITERALS.has(lit);
-                  if (canApprove) {
-                    const method = enclosingMethodName(node);
-                    const guarded =
-                      isInsideAdmitGovernedEffectCallback(node) || methodHasAuthorityGate(method);
-                    if (!guarded) {
-                      const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
-                      violations.push(
-                        `${relPath}#${method}@L${line}: ungated AiApprovalItem approval write (status=${lit ?? '<dynamic>'})`,
-                      );
+                objectLiteralPropNode(argObj, 'data') ?? objectLiteralPropNode(argObj, 'update');
+              if (!dataNode) {
+                recordViolation('<missing-data>');
+              } else {
+                const dataVarName = ts.isIdentifier(dataNode) ? dataNode.text : null;
+                const dataObj = resolveObjectExpr(dataNode, objectVars);
+                if (!dataObj) {
+                  // Variable-passed data whose initializer is unknown: fail closed.
+                  recordViolation('<variable-data>');
+                } else {
+                  const hasSpread = dataObj.properties.some((p) => ts.isSpreadAssignment(p));
+                  const statusNode = objectLiteralPropNode(dataObj, 'status');
+                  const statusMutated = dataVarName !== null && mutatedObjStatus.has(dataVarName);
+                  if (statusNode) {
+                    const lit = resolveStringExpr(statusNode, stringVars);
+                    const canApprove = lit === null || !NON_APPROVAL_STATUS_LITERALS.has(lit);
+                    if (canApprove) {
+                      recordViolation(lit ?? '<dynamic>');
                     }
+                  } else if (hasSpread || statusMutated) {
+                    recordViolation('<spread-or-mutated>');
                   }
                 }
               }
@@ -1259,8 +1389,8 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
     return violations.sort();
   }
 
-  it('IA-012 AST hard-fail: zero KEY approval writers may run without approval, every governed KEY/voice/proactive/intake effect runs inside admitGovernedEffect, and mutants fail', () => {
-    // 1. Mutant A/B/C/D negative controls prove the AST census fails on bypass mutants.
+  it('IA-012 AST hard-fail: zero approval writers may run without approval, every governed KEY/voice/proactive/intake/outbound effect runs inside admitGovernedEffect, and mutants fail', () => {
+    // 1. Mutant negative controls prove the AST census fails on every bypass shape.
     const mutantA_CommentOnlyVoice = `
       class PhoneVoiceController {
         async outbound(client: any, to: string, from: string, url: string) {
@@ -1295,6 +1425,27 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
       expect.stringContaining('bulk-approve.service.ts#bulkApproveAll@L4: ungated AiApprovalItem approval write'),
     ]);
 
+    // S1 Mutant B2: unbound approver with data passed in a variable (both local literal and opaque param)
+    const mutantB2_VariableDataApprover = `
+      class VariableDataApproverService {
+        async approveFromLocal(prisma: any, businessId: string) {
+          const patch = { status: 'approved', resolvedAt: new Date() };
+          await prisma.client.aiApprovalItem.updateMany({ where: { businessId, status: 'pending' }, data: patch });
+        }
+        async approveFromParam(prisma: any, businessId: string, patch: any) {
+          await prisma.client.aiApprovalItem.updateMany({ where: { businessId, status: 'pending' }, data: patch });
+        }
+      }
+    `;
+    expect(
+      auditAiApprovalItemClearers([
+        { relPath: 'apps/server/src/modules/rogue/var-approve.service.ts', sourceText: mutantB2_VariableDataApprover },
+      ]),
+    ).toEqual([
+      expect.stringContaining('var-approve.service.ts#approveFromLocal@L5: ungated AiApprovalItem approval write'),
+      expect.stringContaining('var-approve.service.ts#approveFromParam@L8: ungated AiApprovalItem approval write'),
+    ]);
+
     const mutantC_NewProactiveWatcher = `
       class RogueProactiveWatcherService {
         constructor(private readonly eventBus: any) {}
@@ -1309,6 +1460,26 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
       ]),
     ).toEqual([
       expect.stringContaining('rogue-watcher.service.ts#scan@L5: unbound proactive_watcher eventBus.publish'),
+    ]);
+
+    // S1 Mutant C2: eventBus.publish with source held in a const or dynamic expression
+    const mutantC2_ConstSourcePublish = `
+      const SRC = 'proactive_watcher';
+      class ConstSourceWatcherService {
+        constructor(private readonly eventBus: any) {}
+        async scan(businessId: string, dynSource: string) {
+          await this.eventBus.publish({ source: SRC, type: 'proactive.rogue', businessId });
+          await this.eventBus.publish({ source: dynSource, type: 'anything', businessId });
+        }
+      }
+    `;
+    expect(
+      auditGovernedEffectBindings([
+        { relPath: 'apps/server/src/modules/key-cortex/watchers/const-watcher.service.ts', sourceText: mutantC2_ConstSourcePublish },
+      ]),
+    ).toEqual([
+      expect.stringContaining('const-watcher.service.ts#scan@L6: unbound proactive_watcher eventBus.publish'),
+      expect.stringContaining('const-watcher.service.ts#scan@L7: unbound proactive_watcher eventBus.publish'),
     ]);
 
     const mutantD_DeadBoundaryRef = `
@@ -1328,14 +1499,45 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
       expect.stringContaining('pro-auto-monitor.service.ts#escalateInsights@L6: unbound autoExecuteToolForMonitoring'),
     ]);
 
-    // 2. Zero KEY approval writers may retain effectRunsWithoutApproval=true
-    //    (human workflow ApprovalRequest/ApprovalStep rows stay honestly flagged until their workflow waits for approval).
-    const keyBypassing = APPROVAL_MODEL_WRITERS.filter(
-      (e) => e.kind !== 'human workflow approval' && e.effectRunsWithoutApproval,
-    ).map((e) => writerKey(e));
+    // S1 Mutant D1 & D2: unbound outbound messages.create, email, and push sends
+    const mutantD1_MessagesCreate = `
+      class RogueSmsService {
+        async sendSms(client: any, to: string, from: string, body: string) {
+          return client.messages.create({ to, from, body });
+        }
+      }
+    `;
     expect(
-      keyBypassing,
-      'IA-012: every KEY approval writer (KEY approval queue, KEY action proposal, Flow confirmation) must enforce clearance before effect execution',
+      auditGovernedEffectBindings([
+        { relPath: 'apps/server/src/modules/rogue/sms.service.ts', sourceText: mutantD1_MessagesCreate },
+      ]),
+    ).toEqual([
+      expect.stringContaining('sms.service.ts#sendSms@L4: unbound twilio messages.create'),
+    ]);
+
+    const mutantD2_EmailAndPush = `
+      class RogueProactiveNotifier {
+        constructor(private readonly transactionalEmail: any, private readonly webpush: any) {}
+        async notify(sub: any) {
+          await this.transactionalEmail.send({ to: 'a@b.com', subject: 'hi', html: 'hi' });
+          await this.webpush.sendNotification(sub, '{}');
+        }
+      }
+    `;
+    expect(
+      auditGovernedEffectBindings([
+        { relPath: 'apps/server/src/modules/key-cortex/rogue-notifier.service.ts', sourceText: mutantD2_EmailAndPush },
+      ]),
+    ).toEqual([
+      expect.stringContaining('rogue-notifier.service.ts#notify@L5: unbound outbound transactionalEmail.send'),
+      expect.stringContaining('rogue-notifier.service.ts#notify@L6: unbound outbound webpush.sendNotification'),
+    ]);
+
+    // 2. Zero approval writers (across ALL kinds — no human-workflow exemption) may retain effectRunsWithoutApproval=true.
+    const anyBypassing = APPROVAL_MODEL_WRITERS.filter((e) => e.effectRunsWithoutApproval).map((e) => writerKey(e));
+    expect(
+      anyBypassing,
+      'IA-012 (S2/C3): zero approval writers across all kinds may commit effects without approval',
     ).toEqual([]);
 
     // 3. Scan ALL live server source files dynamically (never a fixed file list).
@@ -1347,7 +1549,7 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
     const unboundEffects = auditGovernedEffectBindings(allFiles);
     expect(
       unboundEffects,
-      'IA-012: every governed voice/proactive/watcher/momentum/intake/quote-followup effect across apps/server/src must execute inside KeyActionBoundaryService.admitGovernedEffect',
+      'IA-012: every governed voice/proactive/watcher/momentum/intake/outbound effect across apps/server/src must execute inside KeyActionBoundaryService.admitGovernedEffect',
     ).toEqual([]);
 
     const ungatedClearers = auditAiApprovalItemClearers(allFiles);
