@@ -9,6 +9,8 @@ import { HealthcarePrivacyController } from './healthcare-privacy.controller';
 import { HealthcarePrivacyService } from './healthcare-privacy.service';
 import { MeetingSecretaryController } from './meeting-secretary.controller';
 import { MeetingSecretaryService } from './meeting-secretary.service';
+import { RelationshipCrmController } from './relationship-crm.controller';
+import { RelationshipCrmService } from './relationship-crm.service';
 
 @Module({
   imports: [PrismaModule, AuthModule],
@@ -17,18 +19,21 @@ import { MeetingSecretaryService } from './meeting-secretary.service';
     AuthorityMatrixController,
     HealthcarePrivacyController,
     MeetingSecretaryController,
+    RelationshipCrmController,
   ],
   providers: [
     GovernanceService,
     AuthorityMatrixService,
     HealthcarePrivacyService,
     MeetingSecretaryService,
+    RelationshipCrmService,
   ],
   exports: [
     GovernanceService,
     AuthorityMatrixService,
     HealthcarePrivacyService,
     MeetingSecretaryService,
+    RelationshipCrmService,
   ],
 })
 export class GovernanceModule {}
