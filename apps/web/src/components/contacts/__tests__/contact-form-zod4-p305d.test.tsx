@@ -47,7 +47,7 @@ describe("P305d: contact form validation under zod 4", () => {
   });
 
   it("a first name and a good email submit", async () => {
-    const onSubmit = vi.fn(async () => true);
+    const onSubmit = vi.fn(async (_data: unknown) => true);
     render(<ContactForm onSubmit={onSubmit} onCancel={vi.fn()} businessId="biz_selected" />);
     fireEvent.change(document.getElementById("contact-form-firstName") as HTMLInputElement, { target: { value: "Grace" } });
     fireEvent.change(document.getElementById("contact-form-email") as HTMLInputElement, { target: { value: "grace@example.com" } });

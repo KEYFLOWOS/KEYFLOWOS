@@ -14,7 +14,7 @@ describe("P305d: web env messages under zod 4", () => {
   });
 
   it("an empty one keeps its own message", () => {
-    const report = validateWebEnv({ NEXT_PUBLIC_API_BASE_URL: "  " } as NodeJS.ProcessEnv);
+    const report = validateWebEnv({ NEXT_PUBLIC_API_BASE_URL: "  " } as unknown as NodeJS.ProcessEnv);
     expect(report.missingRequired[0]).toMatch(/^NEXT_PUBLIC_API_BASE_URL: is required \(e\.g\./);
   });
 });

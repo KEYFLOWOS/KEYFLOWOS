@@ -84,12 +84,19 @@ function* sources(dir) {
 
 test('no source imports the frozen v3 copy (`zod/v3`), which keeps the advisory behaviour', () => {
   const hits = [];
-  for (const ws of ['packages/api/src', 'apps/server/src', 'apps/server/test', 'apps/web/src', 'apps/voice-agent/src']) {
-    for (const f of sources(join(ROOT, ws))) {
-      if (/from\s+['"]zod\/v3['"]|require\(\s*['"]zod\/v3['"]\s*\)/.test(readFileSync(f, 'utf8'))) {
+  const roots = ['apps', 'packages'].flatMap((d) => readdirSync(join(ROOT, d)).map((w) => join(ROOT, d, w)))
+    .filter((p) => statSync(p).isDirectory());
+  for (const ws of roots) {
+    for (const f of sources(ws)) {
+      if (/['"]zod\/v3['"]/.test(readFileSync(f, 'utf8'))) {
         hits.push(relative(ROOT, f));
       }
     }
   }
   assert.deepEqual(hits, []);
+});
+
+test('the root smol-toml override stays (P305a floor; its only path left the graph in P305d)', () => {
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  assert.equal(pkg.pnpm?.overrides?.['smol-toml'], '^1.7.1');
 });

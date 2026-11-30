@@ -4,10 +4,6 @@
  * reporting on, every element of an oversized input. zod <4.6.6 kept one issue
  * per failing element (200 001 here), which let one large tRPC input exhaust
  * memory. See scripts/security/tests/dep-high-p305d.spec.mjs.
- *
- * The record and default pins below hold the router behaviour this workspace
- * relies on across the zod 4 API change (one-argument z.record is gone in 4,
- * and an object `.default({})` no longer runs the inner defaults).
  */
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';

@@ -44,7 +44,8 @@ describe('P305d: bounded collections fail fast in the server (zod >= 4.6.6)', ()
     expect(r.error?.issues[0]?.code).toBe('too_big');
   });
 
-  it('an oversized sections array in a stored draft falls back to the default page', async () => {
+  // A pin, not RED: it passes on zod 3 too. It holds the outcome an oversized draft must keep.
+  it('an oversized sections array in a stored draft still falls back to the default page', async () => {
     const svc = serviceWithDraft({ sections: Array(100_000).fill({ id: 'x', type: 'nope' }) });
     const { draft } = await svc.getDraft('biz_1');
     expect(draft.payload.sections.map((s: { type: string }) => s.type)).toEqual(
