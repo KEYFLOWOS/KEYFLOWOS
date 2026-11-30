@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Param, Body, Query, Req, UseGuards, Inject, NotFoundException } from '@nestjs/common';
+import { Controller, Get, Post, Param, Body, Query, Req, UseGuards, Inject, Optional, forwardRef, ForbiddenException, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { ClientMomentumService } from './client-momentum.service';
 import { MomentumAiService } from './momentum-ai.service';
@@ -13,6 +13,7 @@ import {
   visibilityClause,
 } from '../crm/crm-permissions.helper';
 import { contactWhereBase } from '../crm/crm.helpers';
+import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 /** The most recommendations GET recommendations answers (its `limit` cap). */
 const MAX_RECOMMENDATIONS = 50;
@@ -24,6 +25,7 @@ export class MomentumController {
     @Inject(ClientMomentumService) private readonly momentumService: ClientMomentumService,
     @Inject(MomentumAiService) private readonly momentumAi: MomentumAiService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Optional() @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary?: KeyActionBoundaryService,
   ) {}
 
   /**
@@ -186,7 +188,29 @@ export class MomentumController {
   @Post('sweep')
   async runDailySweep(
     @Param('businessId') businessId: string,
+    @Req() req?: { user?: { id?: string } },
   ) {
-    return this.momentumService.runDailySweep(businessId);
+    if (!this.actionBoundary) {
+      throw new ForbiddenException('Action boundary unavailable');
+    }
+    try {
+      const { result } = await this.actionBoundary.admitGovernedEffect(
+        businessId,
+        'proactive_momentum_sweep',
+        { dateKey: new Date().toISOString().slice(0, 10) },
+        {
+          surface: 'PROPOSAL',
+          principalUserId: req?.user?.id ?? null,
+          actorOrigin: 'human_manual',
+        },
+        async () => this.momentumService.runDailySweep(businessId),
+      );
+      return result;
+    } catch (err) {
+      if (err instanceof ActionNotClearedError) {
+        throw new ForbiddenException(err.message);
+      }
+      throw err;
+    }
   }
 }

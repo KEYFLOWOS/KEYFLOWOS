@@ -493,6 +493,15 @@ describe('the outbound route names only the tenant BusinessGuard verified', () =
         business: {
           // BusinessGuard's predicate: the caller owns or is a member of exactly BIZ_A.
           findFirst: vi.fn(async ({ where }: { where: { id: string } }) => (where.id === BIZ_A ? { id: BIZ_A } : null)),
+          findUnique: vi.fn(async ({ where }: { where: { id: string } }) =>
+            where.id === BIZ_A ? { id: BIZ_A, country: 'US', metaData: { phoneVoice: { allowedCountries: ['US'] } } } : null,
+          ),
+        },
+        contact: {
+          findMany: vi.fn(async () => [{ id: 'cnt_v14', doNotContact: false, phone: '+15551112222' }]),
+        },
+        businessAutonomyProfile: {
+          findUnique: vi.fn(async () => ({ globalKillSwitch: false })),
         },
         membership: {
           // ModuleScopeGuard (SWP-CENSUS-HIDDEN: an outbound call is a crm write, @HiddenModuleWrites): the same
@@ -502,9 +511,20 @@ describe('the outbound route names only the tenant BusinessGuard verified', () =
         },
       },
     };
+    const { KeyActionBoundaryService } = await import('../key-autonomy/action-boundary/key-action-boundary.service');
+    const actionBoundary = {
+      admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, ctx: { beforeClaim?: () => Promise<void> }, fn: () => Promise<unknown>) => {
+        if (ctx?.beforeClaim) await ctx.beforeClaim();
+        return { actionId: 'v14_act', fingerprint: 'fp', result: await fn(), replayed: false };
+      }),
+    };
     const moduleRef = await Test.createTestingModule({
       controllers: [PhoneVoiceController],
-      providers: [BusinessGuard, { provide: PrismaService, useValue: prisma }],
+      providers: [
+        BusinessGuard,
+        { provide: PrismaService, useValue: prisma },
+        { provide: KeyActionBoundaryService, useValue: actionBoundary },
+      ],
     })
       .overrideGuard(AuthGuard)
       .useValue({

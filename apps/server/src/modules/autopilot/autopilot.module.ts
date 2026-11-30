@@ -8,9 +8,10 @@ import { AiModule } from '../ai/ai.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { MomentumModule } from '../momentum/momentum.module';
 import { CrmModule } from '../crm/crm.module';
+import { KeyAutonomyModule } from '../key-autonomy/key-autonomy.module';
 
 @Module({
-  imports: [PrismaModule, forwardRef(() => AiModule), NotificationsModule, forwardRef(() => MomentumModule), forwardRef(() => CrmModule)],
+  imports: [PrismaModule, forwardRef(() => AiModule), NotificationsModule, forwardRef(() => MomentumModule), forwardRef(() => CrmModule), forwardRef(() => KeyAutonomyModule)],
   controllers: [AutopilotController],
   providers: [AutopilotService, AutopilotAiService, DelegationLoopService],
   exports: [AutopilotService, AutopilotAiService, DelegationLoopService],

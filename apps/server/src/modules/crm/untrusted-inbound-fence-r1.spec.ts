@@ -314,7 +314,15 @@ describe('R1 Security & Correctness Repairs (V1-86 FU-UNTRUSTED-INBOUND-FENCE)',
         complete: vi.fn().mockResolvedValue({ text: 'NEGATIVE:0.95:echoed injection text' }),
       };
 
-      const watcher = new SentimentWatcherService(mockPrisma as any, eventBus as any, modelGateway as any);
+      const actionBoundary = {
+        admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+          actionId: 'test',
+          fingerprint: 'fp',
+          result: await fn(),
+          replayed: false,
+        })),
+      };
+      const watcher = new SentimentWatcherService(mockPrisma as any, eventBus as any, modelGateway as any, actionBoundary as any);
       const count = await watcher.scan('biz_r1');
 
       expect(count).toBe(1);

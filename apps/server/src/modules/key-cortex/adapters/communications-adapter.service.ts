@@ -11,6 +11,7 @@ import {
   CreateTemplateInput,
   DeleteTemplateInput,
 } from '../../communications/communications.service';
+import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 /**
  * Typed adapter that exposes the communications methods expected by
@@ -20,7 +21,10 @@ import {
  */
 @Injectable()
 export class CommunicationsAdapterService {
-  constructor(@Inject(forwardRef(() => CommunicationsService)) private readonly communications: CommunicationsService) {}
+  constructor(
+    @Inject(forwardRef(() => CommunicationsService)) private readonly communications: CommunicationsService,
+    @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary: KeyActionBoundaryService,
+  ) {}
 
   async sendMessage(input: SendMessageInput) {
     return this.communications.sendMessage(input);
@@ -43,7 +47,18 @@ export class CommunicationsAdapterService {
   }
 
   async sendBroadcast(input: SendBroadcastInput) {
-    return this.communications.sendBroadcast(input);
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'proactive_digest_delivery',
+      { digestType: 'broadcast', periodLabel: input.channel, recipientCount: 1 },
+      {
+        surface: input.sender?.id ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: input.sender?.id ?? null,
+        policyToolName: 'comms_send_broadcast',
+      },
+      async () => this.communications.sendBroadcast(input),
+    );
+    return result;
   }
 
   async markRead(input: ConversationInput) {

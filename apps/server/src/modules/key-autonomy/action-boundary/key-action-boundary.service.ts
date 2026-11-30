@@ -22,14 +22,22 @@ import {
   monotonicCarriesMoney,
   structuralTextCarriesMoney,
 } from '../proposal-money-tag';
+import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../../core/authority/module-vocabulary';
+import { keyDisabled } from '../../../core/config/env';
+import { keyDisabledRefusal } from '../../ai/model-gateway.service';
 import {
   ActionEnvelopeError,
+  GOVERNED_EFFECT_CAPABILITIES,
   HELPDESK_CREATE_TICKET,
+  buildGovernedEffectEnvelope,
   buildHelpdeskCreateTicketEnvelope,
   fingerprintEnvelope,
+  fingerprintGovernedEffectEnvelope,
   isBoundaryCapability,
+  isGovernedEffectCapability,
   parseStoredEnvelope,
   type ActionEnvelope,
+  type GovernedEffectCapabilityName,
 } from './action-envelope';
 import {
   CONFIRMATION_TTL_MS,
@@ -139,7 +147,12 @@ export type ActionRefusalCode =
   | 'ACTION_NOT_EXECUTABLE'
   | 'ACTION_ARGUMENTS_MISMATCH'
   | 'ACTION_ALREADY_RESOLVED'
-  | 'EXECUTION_FAILED';
+  | 'EXECUTION_FAILED'
+  | 'KILL_SWITCH_ACTIVE'
+  | 'APPROVAL_REQUIRED'
+  | 'CAPABILITY_UNKNOWN'
+  | 'CONTROL_EVIDENCE_EXPIRED'
+  | 'AUTONOMY_DENIED';
 
 /**
  * The action did not execute. Thrown to the tool path, which reports it as a
@@ -293,7 +306,9 @@ export class KeyActionBoundaryService {
     payload?: unknown;
     inputPayload?: unknown;
   }): boolean {
-    if (record.capabilityName) return this.adopts(record.capabilityName);
+    if (record.capabilityName) {
+      return this.adopts(record.capabilityName) || isGovernedEffectCapability(record.capabilityName);
+    }
     if (record.actionType !== 'EXECUTE_TOOL') return false;
     return this.adopts(this.resolveInvocation(record).toolName);
   }
@@ -425,40 +440,38 @@ export class KeyActionBoundaryService {
         payload: proposalPayload,
         inputPayload: envelope.material,
       });
-      const row = await this.prisma.client.keyActionProposal.create({
-        data: {
-          businessId,
-          userId: requestedBy,
-          sourceType: proposalSourceType,
-          sourceId: ctx.sourceId ?? null,
-          sourceMode: surface,
-          title: proposalTitle,
-          summary: proposalSummary,
-          rationale: requirement.reason,
-          actionType: 'EXECUTE_TOOL',
-          payload: proposalPayload as unknown as Prisma.InputJsonValue,
-          toolName: capability.name,
-          module: capability.ownerModule,
-          inputPayload: envelope.material as unknown as Prisma.InputJsonValue,
-          planId: ctx.planId ?? null,
-          planStepId: ctx.planStepId ?? null,
-          sessionId: ctx.sessionId ?? null,
-          correlationId: ctx.correlationId ?? null,
-          riskLevel: capability.riskLevel.toUpperCase(),
-          status: 'PENDING',
-          requiresApproval: requirement.kind !== 'NONE',
-          carriesMoney,
-          capabilityName: capability.name,
-          capabilityVersion: capability.version,
-          executionSurface: surface,
-          actionEnvelope: envelope as unknown as Prisma.InputJsonValue,
-          actionFingerprint: fingerprint,
-          controlRequirement: recordedRequirement as unknown as Prisma.InputJsonValue,
-          requestedBy,
-          // The model proposed it on every surface but the graph route, where
-          // the authenticated caller named the tool and its arguments.
-          proposedBy: surface === 'GRAPH_ACTION' && requestedBy ? requestedBy : 'key_ai',
-        },
+      const row = await this.createProposalRow({
+        businessId,
+        userId: requestedBy,
+        sourceType: proposalSourceType,
+        sourceId: ctx.sourceId ?? null,
+        sourceMode: surface,
+        title: proposalTitle,
+        summary: proposalSummary,
+        rationale: requirement.reason,
+        actionType: 'EXECUTE_TOOL',
+        payload: proposalPayload as unknown as Prisma.InputJsonValue,
+        toolName: capability.name,
+        module: capability.ownerModule,
+        inputPayload: envelope.material as unknown as Prisma.InputJsonValue,
+        planId: ctx.planId ?? null,
+        planStepId: ctx.planStepId ?? null,
+        sessionId: ctx.sessionId ?? null,
+        correlationId: ctx.correlationId ?? null,
+        riskLevel: capability.riskLevel.toUpperCase(),
+        status: 'PENDING',
+        requiresApproval: requirement.kind !== 'NONE',
+        carriesMoney,
+        capabilityName: capability.name,
+        capabilityVersion: capability.version,
+        executionSurface: surface,
+        actionEnvelope: envelope as unknown as Prisma.InputJsonValue,
+        actionFingerprint: fingerprint,
+        controlRequirement: recordedRequirement as unknown as Prisma.InputJsonValue,
+        requestedBy,
+        // The model proposed it on every surface but the graph route, where
+        // the authenticated caller named the tool and its arguments.
+        proposedBy: surface === 'GRAPH_ACTION' && requestedBy ? requestedBy : 'key_ai',
       });
       actionId = row.id;
       if (requirement.kind === 'HUMAN_APPROVAL') this.announceProposal(businessId, actionId, surface);
@@ -486,8 +499,8 @@ export class KeyActionBoundaryService {
     record: { actionType?: string | null; toolName?: string | null; payload?: unknown; inputPayload?: unknown },
     proposedBy: string | null,
   ): Record<string, unknown> | null {
-    if (!this.governs(record)) return null;
     const { toolName, args } = this.resolveInvocation(record);
+    if (!this.adopts(toolName)) return null;
     const capability = this.resolveCapability(toolName as string);
     const base = {
       capabilityName: capability.name,
@@ -530,6 +543,79 @@ export class KeyActionBoundaryService {
       if (!EXECUTABLE_STATUSES.includes(found.status)) {
         throw new ConflictException(`This action is already ${found.status.toLowerCase()}`);
       }
+
+      // IA-012 governed-effect proposals (e.g. phone_voice_outbound_call, proactive_delegation_action):
+      // verify canonical stored envelope + fingerprint and live approver tier >= capability riskTier.
+      if (found.capabilityName && isGovernedEffectCapability(found.capabilityName)) {
+        const descriptor = GOVERNED_EFFECT_CAPABILITIES[found.capabilityName];
+        const rawEnvelope =
+          found.actionEnvelope && typeof found.actionEnvelope === 'object' && !Array.isArray(found.actionEnvelope)
+            ? (found.actionEnvelope as Record<string, unknown>)
+            : null;
+        if (
+          !rawEnvelope ||
+          rawEnvelope.v !== 1 ||
+          rawEnvelope.capability !== found.capabilityName ||
+          rawEnvelope.businessId !== businessId ||
+          !rawEnvelope.material ||
+          typeof rawEnvelope.material !== 'object' ||
+          Array.isArray(rawEnvelope.material)
+        ) {
+          throw new BadRequestException('Stored governed effect envelope is missing or invalid');
+        }
+        const rebuilt = buildGovernedEffectEnvelope({
+          businessId,
+          capability: found.capabilityName,
+          rawArgs: rawEnvelope.material as Record<string, unknown>,
+        });
+        const recomputedFingerprint = fingerprintGovernedEffectEnvelope(rebuilt);
+        if (!found.actionFingerprint || found.actionFingerprint !== recomputedFingerprint) {
+          throw new BadRequestException('Stored governed effect fingerprint does not match its envelope');
+        }
+
+        const giver = await this.readPrincipal(tx, businessId, principalUserId);
+        if (giver.basis === 'none' || (giver.basis !== 'super_admin' && giver.approvalTier < descriptor.riskTier)) {
+          throw new ForbiddenException(
+            `Approving ${descriptor.name} requires tier-${descriptor.riskTier} authority`,
+          );
+        }
+
+        const settingsRow = await tx.autopilotSettings
+          .findUnique({ where: { businessId }, select: { approvalTimeoutHours: true } })
+          .catch(() => null);
+        const approvalTimeoutHours =
+          typeof settingsRow?.approvalTimeoutHours === 'number' && settingsRow.approvalTimeoutHours > 0
+            ? settingsRow.approvalTimeoutHours
+            : 24;
+        const now = new Date();
+        const expiresAt = new Date(now.getTime() + approvalTimeoutHours * 60 * 60 * 1000);
+        const evidence: ControlEvidence = {
+          v: 1,
+          kind: 'APPROVAL',
+          fingerprint: recomputedFingerprint,
+          principalUserId,
+          issuedAt: now.toISOString(),
+          expiresAt: expiresAt.toISOString(),
+          assumptions: {
+            basis: giver.basis,
+            membershipId: giver.membershipId,
+            approvalTier: giver.approvalTier,
+          },
+        };
+
+        return tx.keyActionProposal.update({
+          where: { id: actionId },
+          data: {
+            status: 'APPROVED',
+            approvedBy: principalUserId,
+            approvedAt: now,
+            resolvedByUserId: principalUserId,
+            controlEvidence: evidence as unknown as Prisma.InputJsonValue,
+            evidenceExpiresAt: expiresAt,
+          },
+        });
+      }
+
       const record = await this.sealIfUnsealed(tx, found);
 
       const fresh = await this.readFresh(tx, businessId, record, [principalUserId]);
@@ -930,6 +1016,565 @@ export class KeyActionBoundaryService {
   async confirmAndExecute(businessId: string, actionId: string, principalUserId: string): Promise<AdmissionOutcome> {
     await this.recordEvidence(businessId, actionId, principalUserId);
     return this.admit(businessId, actionId, { executedBy: principalUserId, log: true });
+  }
+
+  /**
+   * Create (or reuse a pending) fingerprinted KeyActionProposal for a governed
+   * effect capability (e.g. phone_voice_outbound_call, proactive_delegation_action).
+   * Approved via the canonical proposal approval route (`recordEvidence`) and
+   * consumed single-use inside `admitGovernedEffect`.
+   */
+  async prepareGovernedEffect(
+    businessId: string,
+    capabilityName: GovernedEffectCapabilityName,
+    rawArgs: Record<string, unknown>,
+    ctx: ActionContext & { title?: string; summary?: string },
+  ): Promise<{
+    actionId: string;
+    capability: GovernedEffectCapabilityName;
+    fingerprint: string;
+    status: 'PENDING';
+    requiresHumanApproval: boolean;
+  }> {
+    if (keyDisabled()) {
+      throw keyDisabledRefusal();
+    }
+
+    const descriptor = GOVERNED_EFFECT_CAPABILITIES[capabilityName];
+    if (!descriptor) {
+      throw new ActionNotClearedError(
+        'CAPABILITY_UNKNOWN',
+        `Unknown governed capability "${String(capabilityName)}"`,
+        null,
+        'DENIED',
+      );
+    }
+
+    const surface: ExecutionSurface = isExecutionSurface(ctx?.surface) ? ctx.surface : 'UNDECLARED';
+    if (tenantBindingOf(surface) !== 'trusted') {
+      throw new ActionNotClearedError(
+        'UNTRUSTED_TENANT_BINDING',
+        `Surface ${surface} does not carry a trusted tenant binding for ${capabilityName}`,
+        null,
+        'DENIED',
+      );
+    }
+
+    const profile = await this.prisma.client.businessAutonomyProfile.findUnique({
+      where: { businessId },
+      select: { globalKillSwitch: true },
+    });
+    if (profile?.globalKillSwitch) {
+      throw new ActionNotClearedError(
+        'KILL_SWITCH_ACTIVE',
+        `Business KEY kill switch is active for ${businessId}; ${capabilityName} refused`,
+        null,
+        'DENIED',
+      );
+    }
+
+    const principalId =
+      typeof ctx?.principalUserId === 'string' && ctx.principalUserId.trim().length > 0
+        ? ctx.principalUserId.trim()
+        : null;
+    if (principalId) {
+      const principal = await this.readPrincipal(this.prisma.client, businessId, principalId);
+      if (principal.basis === 'none') {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          `Principal ${principalId} is not an active member of business ${businessId}`,
+          null,
+          'DENIED',
+        );
+      }
+    }
+
+    const envelope = buildGovernedEffectEnvelope({ businessId, capability: capabilityName, rawArgs });
+    const fingerprint = fingerprintGovernedEffectEnvelope(envelope);
+
+    const existing = await this.prisma.client.keyActionProposal.findFirst({
+      where: {
+        businessId,
+        capabilityName,
+        actionFingerprint: fingerprint,
+        status: 'PENDING',
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (existing) {
+      return {
+        actionId: existing.id,
+        capability: capabilityName,
+        fingerprint,
+        status: 'PENDING',
+        requiresHumanApproval: descriptor.requiresHumanApproval,
+      };
+    }
+
+    const title = ctx.title ?? `Approve ${capabilityName}`;
+    const summary = ctx.summary ?? `Governed action ${capabilityName}`;
+    const sourceType = this.sourceTypeFor(surface);
+    const payload = { toolName: capabilityName, inputPayload: envelope.material };
+    const carriesMoney = computeProposalCarriesMoney({
+      sourceType,
+      actionType: 'EXECUTE_TOOL',
+      toolName: capabilityName,
+      module: descriptor.ownerModule,
+      title,
+      summary,
+      payload,
+      inputPayload: envelope.material,
+    });
+    const riskLevel =
+      descriptor.riskTier >= 4 ? 'CRITICAL' : descriptor.riskTier === 3 ? 'HIGH' : descriptor.riskTier === 2 ? 'MEDIUM' : 'LOW';
+
+    const row = await this.createProposalRow({
+      businessId,
+      userId: principalId,
+      sourceType,
+      sourceId: ctx.sourceId ?? null,
+      sourceMode: surface,
+      title,
+      summary,
+      rationale: `Governed effect ${capabilityName} (tier ${descriptor.riskTier})`,
+      actionType: 'EXECUTE_TOOL',
+      payload: payload as unknown as Prisma.InputJsonValue,
+      toolName: capabilityName,
+      module: descriptor.ownerModule,
+      inputPayload: envelope.material as unknown as Prisma.InputJsonValue,
+      riskLevel,
+      status: 'PENDING',
+      requiresApproval: descriptor.requiresHumanApproval,
+      carriesMoney,
+      capabilityName,
+      capabilityVersion: descriptor.version,
+      executionSurface: surface,
+      actionEnvelope: envelope as unknown as Prisma.InputJsonValue,
+      actionFingerprint: fingerprint,
+      requestedBy: principalId,
+      proposedBy: principalId ?? 'key_ai',
+    });
+    if (descriptor.requiresHumanApproval) {
+      this.announceProposal(businessId, row.id, surface);
+    }
+
+    return {
+      actionId: row.id,
+      capability: capabilityName,
+      fingerprint,
+      status: 'PENDING',
+      requiresHumanApproval: descriptor.requiresHumanApproval,
+    };
+  }
+
+  /**
+   * Single canonical boundary KeyActionProposal create site (enforced by
+   * FU-PROPOSAL-MONEY-TAG static writer census). Callers must pass an
+   * authoritative `carriesMoney` computed via `computeProposalCarriesMoney`.
+   */
+  private createProposalRow(data: Prisma.KeyActionProposalUncheckedCreateInput) {
+    return this.prisma.client.keyActionProposal.create({ data });
+  }
+
+  /**
+   * IA-012 unified boundary gate for governed KEY, voice, proactive, intake,
+   * and approval-bound effects.
+   *
+   * - `actorOrigin: 'human_manual'` gates plain human operator routes without
+   *   coupling them to KEY_DISABLED, BusinessAutonomyProfile.globalKillSwitch,
+   *   or KEY advisory/restricted mode; it still enforces trusted surface, live
+   *   active membership, and canonical module write scope.
+   * - `actorOrigin: 'key_autonomous'` (default) enforces KEY_DISABLED,
+   *   per-business globalKillSwitch, trusted tenant surface, principal
+   *   authority, live KEY autonomy policy evaluated against the real
+   *   `policyToolName` (or capability), and prior single-use APPROVED
+   *   KeyActionProposal clearance (running optional `beforeClaim` pre-checks
+   *   such as rate limits / provider config before consuming APPROVED -> EXECUTED).
+   */
+  async admitGovernedEffect<T>(
+    businessId: string,
+    capabilityName: GovernedEffectCapabilityName,
+    rawArgs: Record<string, unknown>,
+    ctx: ActionContext & {
+      actorOrigin?: 'key_autonomous' | 'human_manual';
+      policyToolName?: string;
+      beforeClaim?: () => Promise<void>;
+    },
+    effectFn: () => Promise<T>,
+  ): Promise<{ actionId: string; fingerprint: string; result: T; replayed: boolean }> {
+    const descriptor = GOVERNED_EFFECT_CAPABILITIES[capabilityName];
+    if (!descriptor) {
+      throw new ActionNotClearedError(
+        'CAPABILITY_UNKNOWN',
+        `Unknown governed capability "${String(capabilityName)}"`,
+        null,
+        'DENIED',
+      );
+    }
+
+    const surface: ExecutionSurface = isExecutionSurface(ctx?.surface) ? ctx.surface : 'UNDECLARED';
+    if (tenantBindingOf(surface) !== 'trusted') {
+      throw new ActionNotClearedError(
+        'UNTRUSTED_TENANT_BINDING',
+        `Surface ${surface} does not carry a trusted tenant binding for ${capabilityName}`,
+        null,
+        'DENIED',
+      );
+    }
+
+    const envelope = buildGovernedEffectEnvelope({ businessId, capability: capabilityName, rawArgs });
+    const fingerprint = fingerprintGovernedEffectEnvelope(envelope);
+    const actorOrigin = ctx?.actorOrigin ?? 'key_autonomous';
+
+    const principalId =
+      typeof ctx?.principalUserId === 'string' && ctx.principalUserId.trim().length > 0
+        ? ctx.principalUserId.trim()
+        : null;
+
+    // Plain human manual routes: never gated by KEY_DISABLED, globalKillSwitch, or KEY autonomy mode.
+    // Still enforce live active business membership and canonical module write scope.
+    if (actorOrigin === 'human_manual') {
+      if (!principalId) {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          `An authenticated business member is required for ${capabilityName}`,
+          null,
+          'DENIED',
+        );
+      }
+      const { principal, membership } = await this.readPrincipalWithMembership(
+        this.prisma.client,
+        businessId,
+        principalId,
+      );
+      if (principal.basis === 'none') {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          `Principal ${principalId} is not an active member of business ${businessId}`,
+          null,
+          'DENIED',
+        );
+      }
+      if (principal.basis !== 'super_admin') {
+        const level = membership ? memberModuleLevel(membership, descriptor.ownerModule) : 'none';
+        if (rankOf(level) < LEVEL_RANK.write) {
+          throw new ActionNotClearedError(
+            'PRINCIPAL_NOT_AUTHORIZED',
+            `Insufficient permissions: ${descriptor.ownerModule} requires write access (you have ${level})`,
+            null,
+            'DENIED',
+          );
+        }
+      }
+      if (ctx?.beforeClaim) {
+        await ctx.beforeClaim();
+      }
+      const result = await effectFn();
+      return {
+        actionId: `human_${fingerprint.slice(0, 16)}`,
+        fingerprint,
+        result,
+        replayed: false,
+      };
+    }
+
+    // KEY / voice / proactive / system-autonomous path: fail-closed KEY controls.
+    if (keyDisabled()) {
+      throw keyDisabledRefusal();
+    }
+
+    const profile = await this.prisma.client.businessAutonomyProfile.findUnique({
+      where: { businessId },
+      select: { globalKillSwitch: true },
+    });
+    if (profile?.globalKillSwitch) {
+      throw new ActionNotClearedError(
+        'KILL_SWITCH_ACTIVE',
+        `Business KEY kill switch is active for ${businessId}; ${capabilityName} refused`,
+        null,
+        'DENIED',
+      );
+    }
+
+    const principal: PrincipalAuthority | null = principalId
+      ? await this.readPrincipal(this.prisma.client, businessId, principalId)
+      : null;
+
+    if (principal && principal.basis === 'none') {
+      throw new ActionNotClearedError(
+        'PRINCIPAL_NOT_AUTHORIZED',
+        `Principal ${principalId} is not an active member of business ${businessId}`,
+        null,
+        'DENIED',
+      );
+    }
+
+    // Evaluate live autonomy policy against the real tool name (when provided) so
+    // tier-1 tools are never misclassified as unknown tier-2 synthetic names.
+    const policyTool =
+      typeof ctx?.policyToolName === 'string' && ctx.policyToolName.trim().length > 0
+        ? ctx.policyToolName.trim()
+        : capabilityName;
+
+    let oversightService: AiOversightService | null;
+    try {
+      oversightService = this.oversight ?? null;
+    } catch {
+      oversightService = null;
+    }
+
+    let autonomy: KeyAutonomyVerdict;
+    if (typeof oversightService?.evaluate === 'function') {
+      try {
+        autonomy = await oversightService.evaluate(
+          businessId,
+          policyTool,
+          undefined,
+          ctx?.crew ? [...ctx.crew] : undefined,
+        );
+      } catch {
+        autonomy = UNEVALUATED_AUTONOMY;
+      }
+    } else {
+      autonomy = await this.evaluateFallbackAutonomy(businessId, policyTool, descriptor.ownerModule, descriptor.riskTier);
+    }
+
+    if (!autonomy.allowed) {
+      throw new ActionNotClearedError(
+        'AUTONOMY_DENIED',
+        `Autonomy policy refuses ${policyTool}: ${autonomy.reason}`,
+        null,
+        'DENIED',
+      );
+    }
+
+    // Governed server-issued KeyActionProposal path: verify APPROVED status,
+    // capability + fingerprint match, non-null expiry, controlEvidence, and live
+    // approver authority BEFORE running beforeClaim and atomically claiming APPROVED -> EXECUTED.
+    if (ctx?.actionId) {
+      const proposal = await this.prisma.client.keyActionProposal.findFirst({
+        where: { id: ctx.actionId, businessId },
+      });
+      if (!proposal) {
+        throw new ActionNotClearedError(
+          'ACTION_NOT_FOUND',
+          `Governed action ${ctx.actionId} not found for business ${businessId}`,
+          ctx.actionId,
+          'DENIED',
+        );
+      }
+      if (proposal.status !== 'APPROVED') {
+        throw new ActionNotClearedError(
+          'APPROVAL_REQUIRED',
+          `Governed action ${ctx.actionId} is ${proposal.status}, not APPROVED`,
+          ctx.actionId,
+          'AWAITING_APPROVAL',
+        );
+      }
+      if (proposal.capabilityName !== capabilityName) {
+        throw new ActionNotClearedError(
+          'ACTION_ARGUMENTS_MISMATCH',
+          `Governed action ${ctx.actionId} was approved for ${String(proposal.capabilityName ?? '<none>')}, not ${capabilityName}`,
+          ctx.actionId,
+          'DENIED',
+        );
+      }
+      if (!proposal.actionFingerprint || proposal.actionFingerprint !== fingerprint) {
+        throw new ActionNotClearedError(
+          'ACTION_ARGUMENTS_MISMATCH',
+          `Governed action ${ctx.actionId} arguments do not match approved fingerprint`,
+          ctx.actionId,
+          'DENIED',
+        );
+      }
+      if (!proposal.evidenceExpiresAt || proposal.evidenceExpiresAt.getTime() <= Date.now()) {
+        throw new ActionNotClearedError(
+          'CONTROL_EVIDENCE_EXPIRED',
+          `Approval evidence for governed action ${ctx.actionId} is missing an expiry or has expired`,
+          ctx.actionId,
+          'AWAITING_APPROVAL',
+        );
+      }
+      let approverUserId: string | null = proposal.approvedBy ?? null;
+      if (proposal.controlEvidence !== null && proposal.controlEvidence !== undefined) {
+        const evidence = parseStoredEvidence(proposal.controlEvidence);
+        if (!evidence) {
+          throw new ActionNotClearedError(
+            'ACTION_ARGUMENTS_MISMATCH',
+            `Governed action ${ctx.actionId} carries unreadable controlEvidence`,
+            ctx.actionId,
+            'DENIED',
+          );
+        }
+        if (evidence.fingerprint !== fingerprint) {
+          throw new ActionNotClearedError(
+            'ACTION_ARGUMENTS_MISMATCH',
+            `Governed action ${ctx.actionId} controlEvidence fingerprint does not match`,
+            ctx.actionId,
+            'DENIED',
+          );
+        }
+        const evidenceExp = new Date(evidence.expiresAt).getTime();
+        if (!Number.isFinite(evidenceExp) || evidenceExp <= Date.now()) {
+          throw new ActionNotClearedError(
+            'CONTROL_EVIDENCE_EXPIRED',
+            `Control evidence for governed action ${ctx.actionId} has expired`,
+            ctx.actionId,
+            'AWAITING_APPROVAL',
+          );
+        }
+        if (descriptor.requiresHumanApproval && evidence.kind !== 'APPROVAL') {
+          throw new ActionNotClearedError(
+            'APPROVAL_REQUIRED',
+            `Governed action ${ctx.actionId} requires APPROVAL evidence, got ${evidence.kind}`,
+            ctx.actionId,
+            'AWAITING_APPROVAL',
+          );
+        }
+        approverUserId = evidence.principalUserId;
+      }
+      if (!approverUserId) {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          `Governed action ${ctx.actionId} carries no verified approver principal`,
+          ctx.actionId,
+          'AWAITING_APPROVAL',
+        );
+      }
+      const approver = await this.readPrincipal(this.prisma.client, businessId, approverUserId);
+      if (approver.basis === 'none' || (approver.basis !== 'super_admin' && approver.approvalTier < descriptor.riskTier)) {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          `Approver ${approverUserId} no longer holds tier ${descriptor.riskTier} authority`,
+          ctx.actionId,
+          'AWAITING_APPROVAL',
+        );
+      }
+
+      // Run pre-claim checks (rate limits, provider configuration) BEFORE consuming
+      // the single-use APPROVED proposal so 429/503 refusals preserve approval.
+      if (ctx?.beforeClaim) {
+        await ctx.beforeClaim();
+      }
+
+      const claimed = await this.prisma.client.keyActionProposal.updateMany({
+        where: { id: proposal.id, businessId, status: 'APPROVED' },
+        data: { status: 'EXECUTED', executedAt: new Date() },
+      });
+      if (claimed.count !== 1) {
+        throw new ActionNotClearedError(
+          'APPROVAL_REQUIRED',
+          `Governed action ${ctx.actionId} has already been consumed`,
+          ctx.actionId,
+          'DENIED',
+        );
+      }
+      const result = await effectFn();
+      return { actionId: proposal.id, fingerprint, result, replayed: false };
+    }
+
+    const autonomousTier1Cleared =
+      !descriptor.requiresHumanApproval &&
+      !autonomy.requiresFormalApproval &&
+      !autonomy.requiresAdminApproval &&
+      !autonomy.requiresQuickConfirm;
+
+    if (!autonomousTier1Cleared) {
+      throw new ActionNotClearedError(
+        'APPROVAL_REQUIRED',
+        `${capabilityName} requires tier-${descriptor.riskTier} approval clearance through KeyActionBoundaryService`,
+        null,
+        'AWAITING_APPROVAL',
+      );
+    }
+
+    if (ctx?.beforeClaim) {
+      await ctx.beforeClaim();
+    }
+
+    const result = await effectFn();
+    return {
+      actionId: `gov_${fingerprint.slice(0, 16)}`,
+      fingerprint,
+      result,
+      replayed: false,
+    };
+  }
+
+  private async evaluateFallbackAutonomy(
+    businessId: string,
+    toolName: string,
+    _ownerModule: string,
+    riskTier: 1 | 2 | 3 | 4,
+  ): Promise<KeyAutonomyVerdict> {
+    let mode = 'assisted';
+    let maxAutoTier = 1;
+    let blockedTools: string[] = [];
+
+    try {
+      const typed = await this.prisma.client.autopilotSettings.findUnique({
+        where: { businessId },
+      });
+      if (typed) {
+        const level = Number(typed.autonomyLevel);
+        mode = level <= 0 ? 'advisory' : level <= 1 ? 'assisted' : level >= 5 ? 'autopilot' : 'pro_auto';
+        maxAutoTier = Math.max(1, Math.min(4, level));
+        blockedTools = Array.isArray(typed.blockedTools) ? typed.blockedTools : [];
+      }
+    } catch {
+      return UNEVALUATED_AUTONOMY;
+    }
+
+    if (mode === 'restricted' || mode === 'advisory') {
+      return {
+        allowed: false,
+        requiresQuickConfirm: false,
+        requiresFormalApproval: true,
+        requiresAdminApproval: false,
+        tier: riskTier,
+        reason: `AI is in ${mode} mode`,
+      };
+    }
+    if (blockedTools.includes(toolName)) {
+      return {
+        allowed: false,
+        requiresQuickConfirm: false,
+        requiresFormalApproval: true,
+        requiresAdminApproval: false,
+        tier: riskTier,
+        reason: `Tool ${toolName} is blocked by business settings`,
+      };
+    }
+    return {
+      allowed: true,
+      requiresQuickConfirm: riskTier > maxAutoTier && riskTier === 2,
+      requiresFormalApproval: riskTier >= 3,
+      requiresAdminApproval: riskTier >= 4,
+      tier: riskTier,
+      reason: 'Evaluated via AutopilotSettings',
+    };
+  }
+
+  private async readPrincipalWithMembership(
+    client: Pick<BoundaryTx, 'user' | 'business' | 'membership'>,
+    businessId: string,
+    userId: string,
+  ): Promise<{
+    principal: PrincipalAuthority;
+    membership: { id: string; role: string; maxApprovalTier: number | null; permissionScopes: unknown } | null;
+  }> {
+    const [user, business, membership] = await Promise.all([
+      client.user.findUnique({ where: { id: userId }, select: { role: true, deletedAt: true, bannedAt: true } }),
+      client.business.findFirst({ where: { id: businessId }, select: { ownerId: true } }),
+      client.membership.findUnique({
+        where: { userId_businessId: { userId, businessId } },
+        select: { id: true, role: true, maxApprovalTier: true, permissionScopes: true },
+      }),
+    ]);
+    return {
+      principal: resolvePrincipalAuthority({ userId, user, business, membership }),
+      membership,
+    };
   }
 
   notCleared(prepared: PreparedAction): ActionNotClearedError {

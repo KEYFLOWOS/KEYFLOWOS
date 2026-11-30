@@ -332,6 +332,7 @@ beforeAll(async () => {
   const { ExpensePostingService } = await import('../src/modules/finance/expense-posting.service');
   const { TimelineService } = await import('../src/modules/timeline/timeline.service');
   const { TenantInterceptor } = await import('../src/core/tenant/tenant.interceptor');
+  const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
   CrossModuleAgent = (await import('../src/modules/flow/cross-module-agent.service')).CrossModuleAgentService;
 
   previousNamespace = process.env.RATE_LIMIT_KEY_NAMESPACE;
@@ -355,6 +356,7 @@ beforeAll(async () => {
       RevenuePostingService,
       PostingService,
       ChartOfAccountsSeederService,
+      KeyActionBoundaryService,
       { provide: ExpensePostingService, useValue: { onProductSold: async () => null } },
       { provide: EventEmitter2, useValue: eventRecorder },
       { provide: CrmService, useValue: crmRecorder },

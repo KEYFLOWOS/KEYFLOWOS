@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { MessageIntakeOrchestrator } from './message-intake-orchestrator.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
@@ -20,7 +21,7 @@ interface AuthenticatedRequest {
 
 @HiddenModuleWrites('inbox', 'crm')
 @Controller('communications/businesses/:businessId/message-intake')
-@UseGuards(AuthGuard, BusinessGuard)
+@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
 export class MessageIntakeController {
   constructor(
     private readonly orchestrator: MessageIntakeOrchestrator,
@@ -28,6 +29,7 @@ export class MessageIntakeController {
   ) {}
 
   @Get()
+  @RequireModuleScope('crm', 'read')
   async list(
     @Param('businessId') businessId: string,
     @Query('status') status?: string,
@@ -48,6 +50,7 @@ export class MessageIntakeController {
   }
 
   @Post(':intakeId/approve')
+  @RequireModuleScope('crm', 'write')
   async approve(
     @Param('businessId') businessId: string,
     @Param('intakeId') intakeId: string,
@@ -59,6 +62,7 @@ export class MessageIntakeController {
   }
 
   @Post(':intakeId/reject')
+  @RequireModuleScope('crm', 'write')
   async reject(
     @Param('businessId') businessId: string,
     @Param('intakeId') intakeId: string,

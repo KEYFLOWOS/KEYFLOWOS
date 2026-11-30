@@ -470,6 +470,7 @@ beforeAll(async () => {
   const { APP_INTERCEPTOR } = await import('@nestjs/core');
   const { BusinessEventInterceptor } = await import('../src/modules/business-events/business-event.interceptor');
   const { ResilientEmitterService } = await import('../src/modules/business-events/resilient-emitter.service');
+  const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
 
   // What tsc emits for DriveIntakeController's constructor (vitest's esbuild
   // transform emits no design:paramtypes; payments-actor does the same).
@@ -526,6 +527,7 @@ beforeAll(async () => {
       // The real DriveIntakeOrchestrator; the seeded plans carry only
       // record_payment steps and no contact, so these stubs are never called.
       DriveIntakeOrchestrator,
+      KeyActionBoundaryService,
       { provide: ConnectorIntelligenceService, useValue: {} },
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },

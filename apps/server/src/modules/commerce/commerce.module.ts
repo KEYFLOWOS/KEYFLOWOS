@@ -62,6 +62,7 @@ import { DriveIntakeOrchestrator } from './drive-intake-orchestrator.service';
 import { DriveIntakeListener } from './drive-intake.listener';
 import { ReadyToSendController } from './ready-to-send.controller';
 import { ReadyToSendService } from './ready-to-send.service';
+import { KeyAutonomyModule } from '../key-autonomy/key-autonomy.module';
 import type { NotificationsModule as NotificationsModuleType } from '../notifications/notifications.module';
 
 @Module({
@@ -76,6 +77,7 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
     // in commerce or projects read timeEntry.
     TimeTrackingModule,
     forwardRef(() => AiModule),
+    forwardRef(() => KeyAutonomyModule),
     CatalogModule,
     forwardRef(() => FinanceModule),
     // Registers DocumentTemplateController itself. This module ALSO listed that

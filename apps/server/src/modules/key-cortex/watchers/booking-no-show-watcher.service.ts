@@ -6,9 +6,10 @@
  * so follow-up workflows (reschedule, charge no-show fee, outreach) can run.
  */
 
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { KeyCortexEventBusService } from '../key-cortex-event-bus.service';
+import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 @Injectable()
 export class BookingNoShowWatcherService {
@@ -17,6 +18,8 @@ export class BookingNoShowWatcherService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly eventBus: KeyCortexEventBusService,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   /**
@@ -40,37 +43,57 @@ export class BookingNoShowWatcherService {
       orderBy: { startTime: 'asc' },
     });
 
+    let emitted = 0;
     for (const booking of bookings) {
       const minutesLate = Math.floor(
         (now.getTime() - new Date(booking.startTime).getTime()) / (1000 * 60),
       );
 
-      await this.eventBus.publish({
-        source: 'proactive_watcher',
-        type: 'proactive.booking_no_show',
-        businessId,
-        payload: {
-          bookingId: booking.id,
-          startTime: booking.startTime,
-          endTime: booking.endTime,
-          minutesLate,
-          contact: booking.contact,
-          service: booking.service,
-          staff: booking.staff,
-          notes: booking.notes,
-        },
-        metadata: {
-          entityType: 'Booking',
-          entityId: booking.id,
-          importance: minutesLate > 60 ? 'high' : 'normal',
-        },
-      });
+      try {
+        await this.actionBoundary.admitGovernedEffect(
+          businessId,
+          'proactive_watcher_emit',
+          {
+            watcher: 'booking_no_show',
+            eventType: 'proactive.booking_no_show',
+            entityId: booking.id,
+          },
+          { surface: 'PRO_AUTO_MONITOR', principalUserId: null },
+          async () => {
+            await this.eventBus.publish({
+              source: 'proactive_watcher',
+              type: 'proactive.booking_no_show',
+              businessId,
+              payload: {
+                bookingId: booking.id,
+                startTime: booking.startTime,
+                endTime: booking.endTime,
+                minutesLate,
+                contact: booking.contact,
+                service: booking.service,
+                staff: booking.staff,
+                notes: booking.notes,
+              },
+              metadata: {
+                entityType: 'Booking',
+                entityId: booking.id,
+                importance: minutesLate > 60 ? 'high' : 'normal',
+              },
+            });
+          },
+        );
+        emitted++;
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        this.logger.debug(`[scan] ${businessId}: booking no-show emit refused by boundary: ${msg}`);
+        break;
+      }
     }
 
     this.logger.debug(
-      `[scan] ${businessId}: emitted ${bookings.length} no-show event(s)`,
+      `[scan] ${businessId}: emitted ${emitted} no-show event(s)`,
     );
-    return bookings.length;
+    return emitted;
   }
 
   /**

@@ -26,6 +26,17 @@ function createEventBus() {
   };
 }
 
+function createActionBoundary() {
+  return {
+    admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+      actionId: 'test',
+      fingerprint: 'fp',
+      result: await fn(),
+      replayed: false,
+    })),
+  };
+}
+
 describe('SentimentWatcherService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -47,7 +58,7 @@ describe('SentimentWatcherService', () => {
     ];
     const mockPrisma = createMockPrisma({ keyInboxMessages });
     const eventBus = createEventBus();
-    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any);
+    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any, undefined, createActionBoundary() as any);
 
     const count = await service.scan('biz_1');
 
@@ -81,7 +92,7 @@ describe('SentimentWatcherService', () => {
     ];
     const mockPrisma = createMockPrisma({ keyInboxMessages });
     const eventBus = createEventBus();
-    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any);
+    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any, undefined, createActionBoundary() as any);
 
     const count = await service.scan('biz_1');
 
@@ -90,7 +101,7 @@ describe('SentimentWatcherService', () => {
   });
 
   it('detectSentiment returns detected true with matching keywords', async () => {
-    const service = new SentimentWatcherService({} as any, {} as any);
+    const service = new SentimentWatcherService({} as any, {} as any, undefined, createActionBoundary() as any);
     const result = await service.detectSentiment('This is absolutely unacceptable and ridiculous.');
 
     expect(result.detected).toBe(true);
@@ -100,7 +111,7 @@ describe('SentimentWatcherService', () => {
   });
 
   it('detectSentiment returns detected false for neutral text', async () => {
-    const service = new SentimentWatcherService({} as any, {} as any);
+    const service = new SentimentWatcherService({} as any, {} as any, undefined, createActionBoundary() as any);
     const result = await service.detectSentiment('Hello, can we schedule a call next week?');
 
     expect(result.detected).toBe(false);
@@ -111,7 +122,7 @@ describe('SentimentWatcherService', () => {
     const modelGateway = {
       complete: vi.fn().mockResolvedValue({ text: 'NEGATIVE:0.95:customer is angry about refund' }),
     };
-    const service = new SentimentWatcherService({} as any, {} as any, modelGateway as any);
+    const service = new SentimentWatcherService({} as any, {} as any, modelGateway as any, createActionBoundary() as any);
     const result = await service.detectSentiment('I want a refund, this is fraud!');
 
     expect(result.detected).toBe(true);
@@ -136,7 +147,7 @@ describe('SentimentWatcherService', () => {
     ];
     const mockPrisma = createMockPrisma({ businesses, keyInboxMessages });
     const eventBus = createEventBus();
-    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any);
+    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any, undefined, createActionBoundary() as any);
 
     const count = await service.scanAll();
 
@@ -162,7 +173,7 @@ describe('SentimentWatcherService', () => {
       ])
       .mockRejectedValueOnce(new Error('DB error'));
     const eventBus = createEventBus();
-    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any);
+    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any, undefined, createActionBoundary() as any);
 
     const count = await service.scanAll();
 

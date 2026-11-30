@@ -430,7 +430,9 @@ beforeAll(async () => {
     call.result = await runToolAction.call(this, businessId, toolName, args, action);
     return call.result;
   };
-  monitor = new ProAutoMonitorService(prisma, { getSnapshot: async () => ({}) } as any, governance as any, executionLog, monitorFlow);
+  const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
+  const monitorBoundary = new KeyActionBoundaryService(prisma, moduleRef);
+  monitor = new ProAutoMonitorService(prisma, { getSnapshot: async () => ({}) } as any, governance as any, executionLog, monitorFlow, undefined, undefined, monitorBoundary);
 
   // The system plan creators (D-93): the real AgentTriggerService, DefaultTriggersService,
   // JourneyOrchestratorService and MorningBriefingService, with a planner that writes the plan row

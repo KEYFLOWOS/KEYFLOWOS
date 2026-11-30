@@ -266,7 +266,7 @@ const OTHER_CONSTRUCTOR_DEPS: Record<string, string[]> = {
 const BIZ = 'biz_d46';
 const USER_ID = 'user_d46';
 const MEMBERSHIP_LOOKUP = 'prisma.client.membership.findUnique';
-const CONSTRUCTOR_DEPS = ['commerce', 'timeEntries', 'receipts', 'gmail', 'prisma', 'vision', 'subscriptions', 'storeReadiness', 'paymentEvidence', 'profileOwners'];
+const CONSTRUCTOR_DEPS = ['commerce', 'timeEntries', 'receipts', 'gmail', 'prisma', 'vision', 'subscriptions', 'storeReadiness', 'paymentEvidence', 'profileOwners', 'pricing', 'actionBoundary'];
 
 let Controller: any;
 

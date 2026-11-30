@@ -40,6 +40,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { SKIP_BUSINESS_EVENT_KEY, auditOnClaim } from '../business-events/business-event.interceptor';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { BUSINESS_PROFILE_OWNER_ONLY, FinanceSettingsService } from '../finance/finance-settings.service';
+import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 /** R0-09g (owner ruling D-11): the refusal a non-owner's document-templates PATCH answers. */
 const DOCUMENT_TEMPLATES_OWNER_ONLY_MESSAGE = 'Only the business owner can change the document templates.';
@@ -235,6 +236,11 @@ export class CommerceController {
     // CommerceController for unrelated routes resolving while the 4 tier
     // pricing routes fail closed if it is absent.
     @Optional() @Inject(PricingService) private readonly pricing?: PricingService,
+    // IA-012: CommerceModule imports KeyAutonomyModule so the app always
+    // supplies KeyActionBoundaryService; @Optional() keeps unrelated test
+    // modules that compose CommerceController resolving while sendQuoteFollowUp
+    // fails closed if it is absent.
+    @Optional() @Inject(KeyActionBoundaryService) private readonly actionBoundary?: KeyActionBoundaryService,
   ) {}
 
   private requirePricing(): PricingService {
@@ -1157,32 +1163,55 @@ export class CommerceController {
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'quote');
     const actorId = req?.user?.id ?? null;
-    const quote = await this.commerce.markQuoteFollowedUp({ quoteId, businessId, actorId });
-    // Resolve any pending stale-quote Action Queue cards for this quote.
-    const pending = await this.prisma.client.aiApprovalItem.findMany({
-      where: {
-        businessId,
-        status: 'pending',
-        toolName: 'commerce_send_quote_reminder',
-      },
-      select: { id: true, inputPayload: true },
-    });
-    const matches = pending.filter(
-      (p) => (p.inputPayload as Record<string, unknown> | null)?.quoteId === quoteId,
-    );
-    if (matches.length > 0) {
-      await this.prisma.client.aiApprovalItem.updateMany({
-        where: { id: { in: matches.map((m) => m.id) } },
-        data: {
-          status: 'approved',
-          resolution: 'approved',
-          resolvedAt: new Date(),
-          resolvedBy: actorId,
-          resolvedByUserId: actorId,
-        },
-      });
+    if (!this.actionBoundary) {
+      throw new ForbiddenException('Action boundary unavailable');
     }
-    return { success: true, quote: toQuoteWriteResponse(quote), resolvedApprovals: matches.length };
+    try {
+      const { result } = await this.actionBoundary.admitGovernedEffect(
+        businessId,
+        'commerce_quote_followup',
+        { quoteId },
+        {
+          surface: 'PROPOSAL',
+          principalUserId: actorId,
+          actorOrigin: 'human_manual',
+        },
+        async () => {
+          const quote = await this.commerce.markQuoteFollowedUp({ quoteId, businessId, actorId });
+          // Resolve any pending stale-quote Action Queue cards for this quote.
+          const pending = await this.prisma.client.aiApprovalItem.findMany({
+            where: {
+              businessId,
+              status: 'pending',
+              toolName: 'commerce_send_quote_reminder',
+            },
+            select: { id: true, inputPayload: true },
+          });
+          const matches = pending.filter(
+            (p) => (p.inputPayload as Record<string, unknown> | null)?.quoteId === quoteId,
+          );
+          if (matches.length > 0) {
+            await this.prisma.client.aiApprovalItem.updateMany({
+              where: { id: { in: matches.map((m) => m.id) } },
+              data: {
+                status: 'approved',
+                resolution: 'approved',
+                resolvedAt: new Date(),
+                resolvedBy: actorId,
+                resolvedByUserId: actorId,
+              },
+            });
+          }
+          return { success: true, quote: toQuoteWriteResponse(quote), resolvedApprovals: matches.length };
+        },
+      );
+      return result;
+    } catch (err) {
+      if (err instanceof ActionNotClearedError) {
+        throw new ForbiddenException(err.message);
+      }
+      throw err;
+    }
   }
 
   // R0-PC-01: the operator quote detail read. Declared after `quotes/stale`

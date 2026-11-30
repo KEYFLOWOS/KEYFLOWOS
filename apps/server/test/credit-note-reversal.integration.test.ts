@@ -252,6 +252,7 @@ let creditNotes: any;
 let prismaService: any;
 let paymentsSvc: any;
 let DriveIntakeOrchestratorClass: any;
+let KeyActionBoundaryServiceClass: any;
 
 async function cleanup() {
   for (const sql of [
@@ -451,6 +452,7 @@ beforeAll(async () => {
   const { ModuleScopeGuard } = await import('../src/core/auth/module-scope.guard');
   const { TenantInterceptor } = await import('../src/core/tenant/tenant.interceptor');
   DriveIntakeOrchestratorClass = (await import('../src/modules/commerce/drive-intake-orchestrator.service')).DriveIntakeOrchestrator;
+  KeyActionBoundaryServiceClass = (await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service')).KeyActionBoundaryService;
   const { FinanceController } = await import('../src/modules/finance/finance.controller');
   const { CreditNoteService } = await import('../src/modules/finance/credit-note.service');
   const { PostingService } = await import('../src/modules/finance/posting.service');
@@ -1110,6 +1112,7 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
       creditNotes,
       {} as any, // TaskAssignmentService
       {} as any, // PaymentEvidenceService: no record_payment step
+      new KeyActionBoundaryServiceClass(prismaService, { get: () => null } as any),
     );
   }
 

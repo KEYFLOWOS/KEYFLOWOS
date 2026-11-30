@@ -784,6 +784,7 @@ describe('W9-TEXT-ONLY-CONTACT-WRITERS (D-63): rows that name a contact only in 
     ROW.invTeam = await sendInvoice(INV.team);
 
     // The approved message intake, its row written by the real TimelineService (fire-and-forget in executePlan).
+    const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
     const intakes = new MessageIntakeOrchestrator(
       prisma,
       {} as any,
@@ -795,6 +796,7 @@ describe('W9-TEXT-ONLY-CONTACT-WRITERS (D-63): rows that name a contact only in 
       {} as any,
       {} as any,
       app.get(TimelineService),
+      new KeyActionBoundaryService(prisma, { get: () => null } as any),
     );
     const approve = async (id: string, from: string, contactId: string | null) => {
       const subject = contactId === C.priv ? HIDDEN_SUBJECT : 'v84a T13 general question';
