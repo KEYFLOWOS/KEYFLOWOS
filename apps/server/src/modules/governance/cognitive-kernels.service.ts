@@ -277,12 +277,22 @@ function scrubCycleRecord(
   c: CognitiveCycleRecord,
 ): CognitiveCycleRecord {
   if (!isStrict) return c;
+  const scrubbedCheckpoint = scrubOptionalPhi(
+    privacy,
+    true,
+    c.recoveryCheckpointId,
+  );
   return {
     ...c,
     objective: scrubPhiText(privacy, c.objective),
     rollbackPlan: scrubPhiText(privacy, c.rollbackPlan),
     executionSummary: scrubOptionalPhi(privacy, true, c.executionSummary),
-    recoveryCheckpointId: scrubOptionalPhi(privacy, true, c.recoveryCheckpointId),
+    recoveryCheckpointId:
+      scrubbedCheckpoint === null
+        ? null
+        : scrubbedCheckpoint.trim().length > 0
+          ? scrubbedCheckpoint
+          : '[REDACTED_PHI]',
     verificationSummary: scrubOptionalPhi(privacy, true, c.verificationSummary),
   };
 }
@@ -1160,6 +1170,18 @@ export class CognitiveKernelsService {
             128,
           )
         : null;
+
+    if (
+      recoveryCheckpointId !== null &&
+      recoveryCheckpointId
+        .normalize('NFKC')
+        .replace(/[\u00AD\u200B-\u200D\uFEFF]/g, '')
+        .trim().length === 0
+    ) {
+      throw new BadRequestException(
+        'recoveryCheckpointId must contain visible non-empty characters',
+      );
+    }
 
     if (recoveredAfterRestart && !recoveryCheckpointId) {
       throw new BadRequestException(

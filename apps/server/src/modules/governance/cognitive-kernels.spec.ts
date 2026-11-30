@@ -1243,5 +1243,46 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
         }),
       ).rejects.toThrow(ForbiddenException);
     });
+
+    it('rejects invisible-only recoveryCheckpointId (zero-width / soft-hyphen) under HEALTHCARE_STRICT without bricking the tenant store', async () => {
+      await authority.upsertPolicy(
+        'biz-med-domain',
+        'cmo-1',
+        createEnabledAuthorityPolicy(),
+      );
+      await privacy.updatePrivacyTier('biz-med-domain', 'cmo-1', {
+        privacyTier: 'HEALTHCARE_STRICT',
+      });
+      const cycle = await service.evaluateCognitiveCycle('biz-med-domain', {
+        actorId: 'cmo-1',
+        actorRole: 'OWNER',
+        scopeType: 'Business',
+        scopeId: 'biz-med-domain',
+        requestedAutonomy: 'EXECUTE_WITH_APPROVAL',
+        objective: 'Check clinic staffing schedule',
+        reasoningBasis: 'CAUSAL_PROVEN',
+        estimatedCostCents: 0,
+        budgetCapCents: 5_000,
+        estimatedToolCalls: 1,
+        maxToolCalls: 5,
+        rollbackPlan: 'Revert schedule draft',
+      });
+
+      for (const invisible of ['\u200B', '\u00AD', '\u200C\u200D']) {
+        await expect(
+          service.recordCycleExecution('biz-med-domain', cycle.id, {
+            actorId: 'cmo-1',
+            executionSummary: 'Executed cleanly',
+            recoveredAfterRestart: true,
+            recoveryCheckpointId: invisible,
+          }),
+        ).rejects.toThrow(BadRequestException);
+      }
+
+      // Subsequent read must succeed cleanly (never 503 DoS)
+      const suite =
+        await service.evaluateMissionAcceptanceSuite('biz-med-domain');
+      expect(suite.totalTests).toBe(16);
+    });
   });
 });
