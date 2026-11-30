@@ -1353,6 +1353,25 @@ Ruled by the owner on 2026-11-13: "All 41 recommended please", and every decisio
 | D-351 | KEY audit section 9: Q1 (a) and Q2 (a) are ruled as recommended (see D-344, D-345). Q3 to Q16 are accepted as the Claude lane answered them in chat (owner, 2026-11-30, "yes to all"). The audit doc marks no recommendation for those, so each answer must be written into `KEY-AUDIT-2026-11-30.md` section 9 before it counts as a ruling. | KEY audit s9 |
 | D-352 | MCP stays off in production (KEY audit OQ-1) (owner, 2026-11-30, "yes to all"). | MCP / production |
 | D-353 | Memory retention per data class (KEY audit Q13): the Claude lane drafts the retention table, and the owner approves the draft before any retention code lands (owner, 2026-11-30, "yes to all"). | memory retention |
+| D-354 | KEY audit Q3 (personal, non-business memory): option (a), a separate store and product after the beta; no personal data in the business store. The owner delegated the call ("no compromise, best decision"); the Claude lane chose (a) as the only option that keeps personal data out of business tenancy (owner, 2026-11-30; decided by the Claude lane). | KEY audit s9 Q3 |
+| D-355 | KEY audit Q4 (are coding-agent and KEY memory separate?): option (a), separate stores that share the same laws and contracts. Chosen from the owner's instruction to derive the decision from the project principles and R&D (owner, 2026-11-30; decided by the Claude lane). | KEY audit s9 Q4 |
+| D-356 | KEY audit Q5 (memory confidence decay by age): option (a), as ruled in D-346. Recorded again for the audit (owner, 2026-11-30). | KEY audit s9 Q5 |
+| D-357 | KEY audit Q6 (cortex organ services with no measured effect): option (a), census by proof level, then retire or measure each (owner, 2026-11-30). | KEY audit s9 Q6 |
+| D-358 | KEY audit Q7 (Loop 3 and the parked Builder KEY): option (a), revive the D-268 design for Stage 4 (owner, 2026-11-30). | KEY audit s9 Q7 |
+| D-359 | KEY audit Q8 (multi-agent development model in KEY's product): option (b), port it as wave R11 (bounded A2A) (owner, 2026-11-30). | KEY audit s9 Q8 |
+| D-360 | KEY audit Q9 (personal health or biometric data in KEY state): option (b), only under the strict healthcare tier with the consent ledger (V2 E7). Owner condition: any build must be HIPAA and GDPR compliant and pass all medico-legal checks before it ships. No such data is in scope until those checks exist (owner, 2026-11-30). | KEY audit s9 Q9 |
+| D-361 | KEY audit Q10 (admission of web-learned knowledge): option (b), automatic admission with provenance and confidence tags (owner, 2026-11-30). Provenance and confidence tags are required, not optional. | KEY audit s9 Q10 |
+| D-362 | KEY audit Q11 (symbolic and sacred-geometry research): option (a), inspiration only, no packets (owner, 2026-11-30). | KEY audit s9 Q11 |
+| D-363 | KEY audit Q12 (Kimi Code): option (b), kept as an optional lane. All main OpenAI and LLM providers stay as options (owner, 2026-11-30). | KEY audit s9 Q12 |
+| D-364 | KEY audit Q13 (maturity stages): both (a) and (b). The V2 horizons are used, and the stages are added with executable acceptance criteria (owner, 2026-11-30). | KEY audit s9 Q13 |
+| D-365 | KEY audit Q14 (canonical ownership map): option (a), kernels K1 to K7 are canonical; the twelve organs are a crosswalk (owner, 2026-11-30). | KEY audit s9 Q14 |
+| D-366 | KEY audit Q15 (V2 E10 and the Growth Engine): option (a), E10 is the Growth Engine beta slice (owner, 2026-11-30). | KEY audit s9 Q15 |
+| D-367 | KEY audit Q16 (higher-order memory): option (a), a packet only after a benchmark beats a simpler baseline (owner, 2026-11-30). | KEY audit s9 Q16 |
+| D-368 | Journeys gate (owner choice A1): the gate stays red. The missing v1 features are built as packets, and the KEY kill-switch failure in the smoke test is fixed first, with a test. No journey spec is relaxed (owner, 2026-11-30). | journeys gate |
+| D-369 | IA-012 security findings go to Antigravity privately (owner choice B1). The public findings stay on #273 (owner, 2026-11-30). | IA-012 |
+| D-370 | Redeploy (owner choice D1): deploy as soon as M158 merges, per D-341 (owner, 2026-11-30). | redeploy |
+| D-371 | AC-01 and AC-02 are requested privately from Antigravity (owner choice E) (owner, 2026-11-30). | KEY audit s10 |
+| D-372 | Memory retention table (owner choice F2): drafting waits until after the redeploy. D-353 stays open (owner, 2026-11-30). | memory retention |
 
 D-191 to D-203 were ruled on 2026-11-16 ("All recommended"): the four Team-permission questions from the SWEEP-P0 round-3 rechecks and the nine questions from v1 wave 1. D-195 and D-196 approve the Release 0 amendments recorded for W1F-KEYCHAT-OWNSESSION and W1F-STORE-STRIPE-R0 in the plan's r0_register.
 
