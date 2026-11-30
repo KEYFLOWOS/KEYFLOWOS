@@ -1,11 +1,19 @@
-import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { createHmac, randomBytes } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { RedisService } from '../../core/redis/redis.service';
+import { generatePkcePair, sealPkceVerifier, unsealPkceVerifier } from '../../core/crypto/oauth-pkce';
 import { ConnectorActivityService } from '../../core/connectors/connector-activity.service';
 import { connectorExportReads } from '../../core/connectors/connector-exports';
 import { receiverReadRefusal } from '../../core/auth/receiver-reads';
 import { assertMemberModuleLevel } from '../../core/auth/member-module-level';
+
+const MICROSOFT_NONCE_PREFIX = 'oauth:nonce:microsoft:';
+
+function isProductionEnv(): boolean {
+  return (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
+}
 
 interface OAuthState {
   businessId: string;
@@ -13,6 +21,8 @@ interface OAuthState {
   boundBy: string;
   nonce: string;
   exp: number;
+  /** R26: AES-256-GCM sealed RFC 7636 PKCE code_verifier. */
+  pkce?: string;
 }
 
 const SCOPES = ['Contacts.ReadWrite', 'User.Read', 'offline_access'];
@@ -29,10 +39,12 @@ export class MicrosoftOAuthService {
   private readonly tenant = process.env.MICROSOFT_TENANT || 'common';
   private readonly stateSecret = process.env.MICROSOFT_STATE_SECRET || process.env.GOOGLE_STATE_SECRET || '';
   private readonly redirectUri = process.env.MICROSOFT_REDIRECT_URI || '';
+  private readonly acceptedStateNonces = new Map<string, number>();
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(ConnectorActivityService) private readonly activity: ConnectorActivityService,
+    @Optional() @Inject(RedisService) private readonly redis?: RedisService,
   ) {}
 
   buildAuthUrl(businessId: string, boundBy: string): string {
@@ -46,6 +58,7 @@ export class MicrosoftOAuthService {
       throw new BadRequestException('MICROSOFT_STATE_SECRET (or GOOGLE_STATE_SECRET) not configured');
     }
     if (!boundBy) throw new BadRequestException('Authentication required');
+    const pkce = generatePkcePair();
     const state: OAuthState = {
       businessId,
       boundBy,
@@ -55,6 +68,7 @@ export class MicrosoftOAuthService {
       // guessable nonce makes distinct states guessable too.
       nonce: randomBytes(16).toString('hex'),
       exp: Date.now() + 10 * 60 * 1000,
+      pkce: sealPkceVerifier(pkce.codeVerifier, this.stateSecret),
     };
     const signed = this.signState(state);
     const params = new URLSearchParams({
@@ -64,9 +78,36 @@ export class MicrosoftOAuthService {
       scope: SCOPES.join(' '),
       response_mode: 'query',
       prompt: 'consent',
+      code_challenge: pkce.codeChallenge,
+      code_challenge_method: pkce.codeChallengeMethod,
       state: signed,
     });
     return `https://login.microsoftonline.com/${this.tenant}/oauth2/v2.0/authorize?${params.toString()}`;
+  }
+
+  private async claimStateNonce(nonce: string, exp: number): Promise<boolean> {
+    const ttlMs = Math.max(1000, exp - Date.now());
+    if (this.redis) {
+      try {
+        return await this.redis.setNx(`${MICROSOFT_NONCE_PREFIX}${nonce}`, '1', ttlMs);
+      } catch (err: unknown) {
+        this.logger.error(
+          `Failed to claim Microsoft OAuth nonce in Redis: ${err instanceof Error ? err.message : String(err)}`,
+        );
+        if (isProductionEnv()) {
+          throw new ServiceUnavailableException('OAuth state store unavailable');
+        }
+      }
+    } else if (isProductionEnv()) {
+      throw new ServiceUnavailableException('OAuth state store unavailable');
+    }
+    const now = Date.now();
+    for (const [key, expiresAt] of this.acceptedStateNonces) {
+      if (expiresAt < now) this.acceptedStateNonces.delete(key);
+    }
+    if (this.acceptedStateNonces.has(nonce)) return false;
+    this.acceptedStateNonces.set(nonce, exp);
+    return true;
   }
 
   /**
@@ -79,7 +120,18 @@ export class MicrosoftOAuthService {
    */
   async handleCallback(code: string, signedState: string) {
     const state = this.verifyState(signedState);
-    if (!state || typeof state.boundBy !== 'string' || !state.boundBy) throw new BadRequestException('Invalid or expired OAuth state');
+    if (!state || typeof state.boundBy !== 'string' || !state.boundBy || typeof state.nonce !== 'string' || !state.nonce) {
+      throw new BadRequestException('Invalid or expired OAuth state');
+    }
+    const codeVerifier = state.pkce ? unsealPkceVerifier(state.pkce, this.stateSecret) : null;
+    if (!codeVerifier) {
+      throw new BadRequestException('Invalid or expired OAuth state');
+    }
+    const claimed = await this.claimStateNonce(state.nonce, state.exp);
+    if (!claimed) {
+      this.logger.warn('Microsoft OAuth state already used');
+      throw new BadRequestException('Invalid or expired OAuth state');
+    }
     if (!this.clientId || !this.clientSecret || !this.redirectUri) {
       throw new BadRequestException('Microsoft OAuth not configured');
     }
@@ -112,6 +164,7 @@ export class MicrosoftOAuthService {
           redirect_uri: this.redirectUri,
           grant_type: 'authorization_code',
           code,
+          code_verifier: codeVerifier,
           scope: SCOPES.join(' '),
         }),
       },

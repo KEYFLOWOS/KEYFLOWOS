@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0.0",
+  "_about": {
+    "what": "Canonical post-V1 convergence plan for KEYFLOWOS and KEY: Stages 1-4, 12 shared platform engines, 3 Trinidad & Tobago live beta businesses, 7-Kernel cognitive alignment, and the 16-Test KEY Mission Acceptance Suite.",
+    "authored_at": "2026-11-30",
+    "base_v1_gate": "41/41 honest V1 closed by P309a-e (Waves M144-M148) + P305d + P317b + P419 (Wave M149)"
+  },
+  "owner_approval": {
+    "ruling": "YES+YES",
+    "control_room_issue": 273,
+    "comment_id": 7267860888,
+    "claude_ack_comment_id": 7268556922,
+    "antigravity_ack_comment_id": 7268635922,
+    "p400_option_a_comment_id": 7266138070
+  },
+  "owner_holds": [
+    {
+      "id": "AC-01-AC-02-D24",
+      "description": "Private D-24 security findings (KEY-SEC-1, KEY-SEC-4, KEY-SEC-5) held pending owner sharing the private D-24 file.",
+      "blocking_rule": "Do not cut, spec, or modify private D-24 security fixes without owner-supplied D-24 text."
+    },
+    {
+      "id": "IA-012-KEY-ACTION-BOUNDARY",
+      "description": "KeyActionBoundaryService unifying KEY Voice and Proactive autonomy gates held until private D-24 review confirms zero conflict with KEY-SEC-1/4/5.",
+      "blocking_rule": "Hold packet authoring until morning owner sync on D-24."
+    }
+  ],
+  "engineering_laws": {
+    "proof_level_required": 6,
+    "proof_ladder": [
+      "L1_REGISTERED",
+      "L2_REACHABLE",
+      "L3_UNIT_VERIFIED",
+      "L4_INTEGRATION_VERIFIED",
+      "L5_NEGATIVE_CONTROLS",
+      "L6_PROVEN_REAL_RUNTIME"
+    ],
+    "non_negotiable_distinctions": [
+      "Intelligence != Authority",
+      "Knowledge != Permission",
+      "Capability != Autonomy",
+      "Confidence != Truth",
+      "Repetition != Verification",
+      "Association != Causation",
+      "Inference != Accepted Fact",
+      "Procedure != Permission",
+      "Projection != Canonical Reality",
+      "Execution != Verified Business Outcome",
+      "Agent Consensus != Independent Evidence",
+      "Restart != Recovery"
+    ],
+    "key_identity_scopes": [
+      "KEY",
+      "User",
+      "Business",
+      "Project",
+      "Agent",
+      "Session",
+      "Model",
+      "Device"
+    ],
+    "degraded_cognition_rule": "Degraded cognition always reduces autonomy; never weaken a test, gate, or proof bar.",
+    "wave_limits": {
+      "max_files_per_pr": 50,
+      "max_commits_per_pr": 25,
+      "dual_independent_reviews_required": true,
+      "single_active_mq_wave": true
+    }
+  },
+  "horizons": [
+    {
+      "id": "H1",
+      "name": "KEYFLOWOS v1 + 3-Business Beta",
+      "stages": ["STAGE_1_SECURITY_AND_SWEEP", "STAGE_2_CORE_BETA_ENGINES", "STAGE_3_DEEP_GOVERNANCE_AND_AI"],
+      "goal": "Close 41/41 V1, execute Stage 1 security & returned-branch sweep, and deliver Engines 1-12 for live parallel beta across 3 distinct T&T businesses."
+    },
+    {
+      "id": "H2",
+      "name": "Unified 7-Kernel Cognitive KEY",
+      "stages": ["STAGE_3_DEEP_GOVERNANCE_AND_AI", "STAGE_4_SCALE_AND_JARVIS"],
+      "goal": "Converge key-cortex and all 6 runtime pathways onto shared K1-K7 kernel contracts proven at Level 6."
+    },
+    {
+      "id": "H3",
+      "name": "Cross-Environment Personal JARVIS + Loop 3 Governed Evolution",
+      "stages": ["STAGE_4_SCALE_AND_JARVIS"],
+      "goal": "Decoupled persistent KEY identity across all 8 scopes with zero cross-business/personal bleed and bounded Loop 3 self-improvement proposals."
+    }
+  ],
+  "beta_businesses": [
+    {
+      "id": "continental-hvac",
+      "name": "Continental HVAC Imports Ltd.",
+      "domain": "Multi-branch HVAC imports, wholesale/retail sales, installation & servicing",
+      "rollout_order": 2,
+      "privacy_tier": "STANDARD",
+      "strict_tenant_isolation": true,
+      "required_engines": [
+        "E1-CHAINED-COMMERCE",
+        "E2-SERIALIZED-WARRANTY",
+        "E3-FIELD-DISPATCH",
+        "E4-AUTHORITY-MATRIX",
+        "E5-BOARD-PACK",
+        "E6-COMPLIANCE-REGISTERS",
+        "E8-RELATIONSHIP-CRM",
+        "E9-DETERMINISTIC-KEY",
+        "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+        "E11-MEETING-SECRETARY",
+        "E12-JOURNEY-MAPS-REGISTRY"
+      ],
+      "key_success_variables": [
+        "stock_shrinkage_zero",
+        "paid_invoice_to_signed_dn_parity",
+        "install_completion_photo_rate",
+        "wholesale_vs_retail_tier_accuracy",
+        "linx_cash_bank_recon_daily"
+      ]
+    },
+    {
+      "id": "med-domain",
+      "name": "Med Domain",
+      "domain": "Integrated healthcare & digital health (HomeCare V1 -> clinics/lab/group V5)",
+      "rollout_order": 3,
+      "privacy_tier": "HEALTHCARE_STRICT",
+      "strict_tenant_isolation": true,
+      "required_engines": [
+        "E3-FIELD-DISPATCH",
+        "E4-AUTHORITY-MATRIX",
+        "E5-BOARD-PACK",
+        "E6-COMPLIANCE-REGISTERS",
+        "E7-PRIVACY-RBAC-RAG",
+        "E8-RELATIONSHIP-CRM",
+        "E9-DETERMINISTIC-KEY",
+        "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+        "E11-MEETING-SECRETARY",
+        "E12-JOURNEY-MAPS-REGISTRY"
+      ],
+      "key_success_variables": [
+        "dual_founder_reserved_matter_enforcement",
+        "anti_splitting_spend_cap_compliance",
+        "clinician_credential_indemnity_validity",
+        "zero_phi_in_board_or_general_ai",
+        "six_month_cash_runway_floor"
+      ]
+    },
+    {
+      "id": "caribbean-hearing-solutions",
+      "name": "Caribbean Hearing Solutions (CHS)",
+      "domain": "Audiology, hearing aid provision, fitting, servicing & partner-clinic network",
+      "rollout_order": 1,
+      "privacy_tier": "HEALTHCARE_STRICT",
+      "strict_tenant_isolation": true,
+      "required_engines": [
+        "E1-CHAINED-COMMERCE",
+        "E2-SERIALIZED-WARRANTY",
+        "E3-FIELD-DISPATCH",
+        "E5-BOARD-PACK",
+        "E6-COMPLIANCE-REGISTERS",
+        "E7-PRIVACY-RBAC-RAG",
+        "E8-RELATIONSHIP-CRM",
+        "E9-DETERMINISTIC-KEY",
+        "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+        "E11-MEETING-SECRETARY",
+        "E12-JOURNEY-MAPS-REGISTRY"
+      ],
+      "key_success_variables": [
+        "downpayment_to_import_sla_under_30d",
+        "two_year_warranty_servicing_retention",
+        "battery_and_drying_kit_reorder_rate",
+        "qr_partner_clinic_booking_conversion",
+        "caregiver_consent_and_privacy_isolation"
+      ]
+    }
+  ],
+  "engines": [
+    {
+      "id": "E1-CHAINED-COMMERCE",
+      "number": 1,
+      "name": "Chained Commerce -> Deposit/PO -> Fulfillment -> Collated Pack",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "businesses": ["continental-hvac", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E2-SERIALIZED-WARRANTY",
+      "number": 2,
+      "name": "Serialized Devices, Warranty & Aftercare Lifecycle",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "businesses": ["continental-hvac", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E3-FIELD-DISPATCH",
+      "number": 3,
+      "name": "Multi-Location & Field Dispatch + Mobile Proof",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "businesses": ["continental-hvac", "med-domain", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E4-AUTHORITY-MATRIX",
+      "number": 4,
+      "name": "Authority Matrix, Dual-Consent & Anti-Splitting Controls",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "businesses": ["continental-hvac", "med-domain"]
+    },
+    {
+      "id": "E5-BOARD-PACK",
+      "number": 5,
+      "name": "Automated Management Accounts & Monthly Board Pack",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "businesses": ["continental-hvac", "med-domain", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E6-COMPLIANCE-REGISTERS",
+      "number": 6,
+      "name": "Governance, Quality, Risk, Credentialing & Compliance Registers",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "businesses": ["continental-hvac", "med-domain", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E7-PRIVACY-RBAC-RAG",
+      "number": 7,
+      "name": "Privacy-Tiered RBAC, Consent Ledger, AI Safety & Grounded RAG",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "businesses": ["med-domain", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E8-RELATIONSHIP-CRM",
+      "number": 8,
+      "name": "Relationship CRM (Caregiver/B2B) & Multi-Channel Outreach",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "businesses": ["continental-hvac", "med-domain", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E9-DETERMINISTIC-KEY",
+      "number": 9,
+      "name": "Outcome-Driven Deterministic KEY (Dot-Class Persistent Operator)",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "businesses": ["continental-hvac", "med-domain", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+      "number": 10,
+      "name": "End-to-End Social Media, AI Branded Creative Studio & 1-Click Connector Hub",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "businesses": ["continental-hvac", "med-domain", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E11-MEETING-SECRETARY",
+      "number": 11,
+      "name": "Meeting Capture (In-App + Google Meet), AI Company Secretary & Strategic Pathways",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "businesses": ["continental-hvac", "med-domain", "caribbean-hearing-solutions"]
+    },
+    {
+      "id": "E12-JOURNEY-MAPS-REGISTRY",
+      "number": 12,
+      "name": "Deterministic End-to-End User Journey Maps & Modular Capacity Registry",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "businesses": ["continental-hvac", "med-domain", "caribbean-hearing-solutions"]
+    }
+  ],
+  "stages": [
+    {
+      "id": "STAGE_1_SECURITY_AND_SWEEP",
+      "name": "Stage 1 — Tier 0/1 Security Hardening & Returned Branch Fast-Sweep",
+      "gate": "All Stage 1 server crypto/guard/OAuth packets + Claude web sweep waves S1-S6 + Tier 1 web hardening merged with zero regressions."
+    },
+    {
+      "id": "STAGE_2_CORE_BETA_ENGINES",
+      "name": "Stage 2 — Core Beta Plug-In Engines (E1, E2, E3, E4, E8, E10)",
+      "gate": "CHS Day-1 live ready, Continental Stage A/B parallel-run ready, Med Domain governance & dispatch dry-run ready, 1-click Meta/TikTok/Google Connector Hub live."
+    },
+    {
+      "id": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "name": "Stage 3 — Executive Governance, Privacy/RAG, Deterministic KEY, Company Secretary & Journey Compiler (E5, E6, E7, E9, E11, E12)",
+      "gate": "Monthly Board Pack, Credentialing/CAPA/HSSE registers, Healthcare PHI isolation & red-team evals, Dot-Class KEY, Meeting Secretary, and Journey Compiler CI gate passing."
+    },
+    {
+      "id": "STAGE_4_SCALE_AND_JARVIS",
+      "name": "Stage 4 — Full Platform Convergence, 7-Kernel Cognitive KEY & Horizon 3 Personal JARVIS",
+      "gate": "Remaining R2/R3 + KeyPortal + 7-Kernel convergence + 8-scope Personal JARVIS + Loop 3 governed evolution passing all 16 Mission Acceptance Tests at Level 6."
+    }
+  ],
+  "packets": [
+    {
+      "id": "S1-A-SEC-CONNECTOR-CRYPTO",
+      "title": "Encrypt IntegrationConnection.authData at rest, read encrypted Shopify credentials, scrub legacy plaintext metadata, and add JSONB key-census support",
+      "stage": "STAGE_1_SECURITY_AND_SWEEP",
+      "lane": "antigravity",
+      "engines": ["E10-SOCIAL-CREATIVE-CONNECTOR-HUB"],
+      "depends_on": [],
+      "definition_of_done": [
+        "IntegrationConnection.authData sealed via AES-256-GCM in tokenEncryptionExtension on all write hooks and decrypted on all read hooks + decryptNestedRecord",
+        "ShopifyService reads ConnectorCredentialsService first with legacy metadata fallback",
+        "ConnectorCredentialsService.setCredentials scrubs legacy plaintext copies of credential keys from top-level ConnectorStatus.metadata",
+        "token-encryption-key-census.ts uses JSONB-safe SQL for Json columns",
+        "RED->GREEN unit proofs and server tsc --noEmit green; dual independent reviews CONFIRMED x2"
+      ]
+    },
+    {
+      "id": "S1-B-SEC-KEYSTORE-ADMIN-GUARD",
+      "title": "Enforce ModuleScopeGuard + settings:admin on all 11 KeystoreAdminController endpoints (R27) and update REST read/write censuses",
+      "stage": "STAGE_1_SECURITY_AND_SWEEP",
+      "lane": "antigravity",
+      "engines": ["E4-AUTHORITY-MATRIX"],
+      "depends_on": [],
+      "definition_of_done": [
+        "KeystoreAdminController runs AuthGuard, BusinessGuard, ModuleScopeGuard with @RequireModuleScope('settings', 'admin') on all 11 routes (3 GET + 8 writes)",
+        "STAFF and revoked-settings ADMIN receive 403; OWNER and settings:admin admitted",
+        "REST-READ-SCOPE-CENSUS.md and REST-SCOPE-CENSUS-2026-11-13.md updated and census specs green",
+        "Dual independent reviews CONFIRMED x2"
+      ]
+    },
+    {
+      "id": "S1-C-SEC-OAUTH-PKCE-REDIS",
+      "title": "Move Social OAuth sessions to fail-closed Redis store (REC-SOCIAL-OAUTH-STATE) and enforce PKCE S256 + Redis single-use nonces on Google Suite & Microsoft OAuth (R26)",
+      "stage": "STAGE_1_SECURITY_AND_SWEEP",
+      "lane": "antigravity",
+      "engines": ["E10-SOCIAL-CREATIVE-CONNECTOR-HUB"],
+      "depends_on": [],
+      "definition_of_done": [
+        "RedisService exposes atomic getDel for single-use OAuth state consumption",
+        "SocialConnectionsService stores OAuth sessions in Redis with 600s TTL and fails closed in production when Redis is unavailable",
+        "GoogleSuiteService and MicrosoftOAuthService send S256 code_challenge on authorize, seal code_verifier with AES-256-GCM inside signed state, send code_verifier on token exchange, and claim nonces in Redis via setNx",
+        "Dual independent reviews CONFIRMED x2"
+      ]
+    },
+    {
+      "id": "S1-D-SEC-TOKEN-KEY-ROTATION",
+      "title": "Add versioned key-ring rotation (enc:v2:<kid>:...) backward-compatible with enc:v1: across packages/db and apps/server token crypto (CF-012 / IA-015)",
+      "stage": "STAGE_1_SECURITY_AND_SWEEP",
+      "lane": "antigravity",
+      "engines": ["E7-PRIVACY-RBAC-RAG", "E10-SOCIAL-CREATIVE-CONNECTOR-HUB"],
+      "depends_on": ["S1-A-SEC-CONNECTOR-CRYPTO"],
+      "definition_of_done": [
+        "TOKEN_ENCRYPTION_KEY_RING + TOKEN_ENCRYPTION_ACTIVE_KEY_ID emit enc:v2:<kid>: ciphertext while preserving enc:v1: default when ring is unset",
+        "decryptToken decrypts enc:v2:<kid>: via the named key and decrypts legacy enc:v1: across active/ring/legacy keys without downtime",
+        "reencryptToken and inspectTokenKeyVersion helpers exported with negative controls for unknown kid, tampered payload, and missing prod key",
+        "Dual independent reviews CONFIRMED x2"
+      ]
+    },
+    {
+      "id": "S1-E-V2-BETA-CONVERGENCE-PLAN",
+      "title": "Commit canonical machine-readable V2-BETA-CONVERGENCE-PLAN.json with schema/referential-integrity CI test",
+      "stage": "STAGE_1_SECURITY_AND_SWEEP",
+      "lane": "antigravity",
+      "engines": ["E12-JOURNEY-MAPS-REGISTRY"],
+      "depends_on": [],
+      "definition_of_done": [
+        "docs/reconstruction/V2-BETA-CONVERGENCE-PLAN.json committed with all 4 stages, 3 beta businesses, 12 engines, 16 KEY mission tests, and explicit D-24/IA-012 holds",
+        "scripts/ci/v2-beta-convergence-plan.spec.mjs passes cleanly",
+        "Dual independent reviews CONFIRMED x2"
+      ]
+    },
+    {
+      "id": "S1-CLAUDE-WEB-SWEEP",
+      "title": "Claude lane: land returned web waves S1-S6 (15 branches) + Web Tier 1 hardening (BIZ-SWITCHER, P358, P251, P418, P384, sw.js)",
+      "stage": "STAGE_1_SECURITY_AND_SWEEP",
+      "lane": "claude",
+      "engines": ["E12-JOURNEY-MAPS-REGISTRY"],
+      "depends_on": [],
+      "definition_of_done": [
+        "Waves S1-S6 re-proved on post-M149 main with dual reviews and merged",
+        "Web Tier 1 hardening packets (BIZ-SWITCHER, P358, P251, P418, P384, sw.js) merged cleanly"
+      ]
+    },
+    {
+      "id": "S2-E1E2-COMMERCE-SERIAL-WARRANTY",
+      "title": "Chained Quote -> Downpayment/Import SLA (<30d) -> Goods Receipt -> Invoice (LINX/VAT) -> Signed D/N -> Collated Warranty PDF + Serial/Aftercare Clock",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "lane": "shared",
+      "engines": ["E1-CHAINED-COMMERCE", "E2-SERIALIZED-WARRANTY"],
+      "depends_on": ["S1-A-SEC-CONNECTOR-CRYPTO", "S1-E-V2-BETA-CONVERGENCE-PLAN"],
+      "definition_of_done": [
+        "End-to-end Quote->Deposit->ImportOrder(30d SLA)->GRN->Invoice(LINX)->DN->Collated PDF verified on Continental HVAC & CHS synthetic tenants",
+        "SerialNumber lifecycle, 2-year warranty clock, and automated servicing/battery reorder triggers proven with unit + integration tests"
+      ]
+    },
+    {
+      "id": "S2-E3-DISPATCH-QR-MOBILE",
+      "title": "Unified Field Dispatch Board (HVAC crews, HomeCare clinicians, CHS partner-clinic QR bookings + capacity caps + mobile completion photos)",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "lane": "shared",
+      "engines": ["E3-FIELD-DISPATCH"],
+      "depends_on": ["S1-E-V2-BETA-CONVERGENCE-PLAN"],
+      "definition_of_done": [
+        "Multi-location slot & crew dispatch board with mobile 375px proof-of-completion photos and incomplete-job reschedule loop",
+        "Public QR booking with daily capacity cap and CRM attribution proven E2E"
+      ]
+    },
+    {
+      "id": "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
+      "title": "Configurable Authority Matrix, cumulative anti-splitting spend caps, dual-founder reserved-matter sign-off, and conflict recusal",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "lane": "antigravity",
+      "engines": ["E4-AUTHORITY-MATRIX"],
+      "depends_on": ["S1-B-SEC-KEYSTORE-ADMIN-GUARD"],
+      "definition_of_done": [
+        "Spend cap enforcement + rolling cumulative anti-splitting check proven with adversarial negative controls",
+        "Dual-founder reserved-matter quorum and related-party recusal enforced on server and UI"
+      ]
+    },
+    {
+      "id": "S2-E8-RELATIONSHIP-CRM",
+      "title": "Household/Caregiver co-decision links, Wholesale/B2B tier tags, and consent-gated inter-entity referrals (Med Domain <-> CHS)",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "lane": "shared",
+      "engines": ["E8-RELATIONSHIP-CRM"],
+      "depends_on": ["S1-E-V2-BETA-CONVERGENCE-PLAN"],
+      "definition_of_done": [
+        "Caregiver links and referral attribution work end-to-end with zero silent cross-tenant data leakage",
+        "Inter-entity referral requires explicit logged consent before transfer"
+      ]
+    },
+    {
+      "id": "S2-E10-CONNECTOR-SOCIAL-CREATIVE",
+      "title": "1-Click Meta/TikTok/Google Connector Hub, Drive->CDN Media Bridge, Brand-Locked AI Creative Studio (Stills/Carousels/Reels), and live Insights replacing analytics-stub",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "lane": "shared",
+      "engines": ["E10-SOCIAL-CREATIVE-CONNECTOR-HUB"],
+      "depends_on": ["S1-A-SEC-CONNECTOR-CRYPTO", "S1-C-SEC-OAUTH-PKCE-REDIS"],
+      "definition_of_done": [
+        "1-click OAuth discovery + SANDBOX/LIVE toggle + real scope probe + proactive token auto-refresh",
+        "IG Reels/Carousels, FB Reels/Ads, TikTok FILE_UPLOAD, WhatsApp Template Broadcasts, and Drive->CDN importer proven",
+        "Deterministic brand overlay compositor + Remotion/FFmpeg reel pipeline and real Insights replacing analytics-stub.tsx"
+      ]
+    },
+    {
+      "id": "S3-E5E6-BOARD-PACK-REGISTERS",
+      "title": "1-Click Monthly Management & Board Pack (aggregate/de-identified) + Unified Incident/CAPA, Credentialing, HSSE/IPC, HR & 15-field Release Registers",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "lane": "shared",
+      "engines": ["E5-BOARD-PACK", "E6-COMPLIANCE-REGISTERS"],
+      "depends_on": ["S2-E4-AUTHORITY-MATRIX-ANTISPLIT"],
+      "definition_of_done": [
+        "Monthly Board Pack generates P&L, VAT, cash runway, AR/AP, stock variance, KPIs, and incidents with zero PHI",
+        "Credentialing expiry watchers and CAPA/HSSE/HR registers proven with integration tests"
+      ]
+    },
+    {
+      "id": "S3-E7-PRIVACY-RAG-EVALS",
+      "title": "Healthcare Privacy Tier (HEALTHCARE_STRICT), revocable Consent Ledger, clinical AI refusal guardrails, CMO/CIO kill-switch, and tenant-scoped Grounded RAG",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "lane": "antigravity",
+      "engines": ["E7-PRIVACY-RBAC-RAG"],
+      "depends_on": ["S1-D-SEC-TOKEN-KEY-ROTATION", "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"],
+      "definition_of_done": [
+        "Red-team eval suite proves zero cross-tenant prompt injection, zero PHI leakage into AI/executive aggregates, and hard refusal of autonomous diagnosis/prescribing",
+        "Emergency kill-switch halts autonomous clinical/outreach flows immediately"
+      ]
+    },
+    {
+      "id": "S3-E9-DETERMINISTIC-KEY",
+      "title": "Outcome-Driven Deterministic KEY: Success-Equation Engine, Epistemic Tags, Persistent Objective Memory, Artifact Factory, Scheduled Watchers & Micro-Drill Engine",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "lane": "shared",
+      "engines": ["E9-DETERMINISTIC-KEY"],
+      "depends_on": ["S3-E7-PRIVACY-RAG-EVALS"],
+      "definition_of_done": [
+        "Every KEY outcome decomposes into live-verified variables with VERIFIED/UNVERIFIED/NEEDS_YOUR_DECISION epistemic tags",
+        "Persistent objective ledger, real file artifact factory, read/draft scheduled watchers, and Authority Matrix capability ladder proven at Level 6"
+      ]
+    },
+    {
+      "id": "S3-E11-MEETING-SECRETARY",
+      "title": "In-App Resilient Recorder + Google Meet Auto-Ingestion -> Diarized Digestion -> Company-Secretary Minutes, Resolutions, Role-Scoped Briefings & Strategic Pathways",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "lane": "shared",
+      "engines": ["E11-MEETING-SECRETARY"],
+      "depends_on": ["S2-E10-CONNECTOR-SOCIAL-CREATIVE", "S3-E9-DETERMINISTIC-KEY"],
+      "definition_of_done": [
+        "In-app chunked recorder, Google Meet ingestion, and direct audio upload enforce mandatory consent & optional PHI redaction",
+        "Generates formal PDF/DOCX/Google Docs minutes with conflicts/resolutions/reserved-matter flags, role-scoped stakeholder briefings, and 1-click task/approval/watcher execution pathways"
+      ]
+    },
+    {
+      "id": "S3-E12-JOURNEY-COMPILER-GATE",
+      "title": "Canonical architecture/journeys/*.journey.json format, verify-journey-maps.mjs CI gate, Module Manifest plug-in contract, and live Proof Heatmap",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "lane": "shared",
+      "engines": ["E12-JOURNEY-MAPS-REGISTRY"],
+      "depends_on": ["S2-E1E2-COMMERCE-SERIAL-WARRANTY", "S2-E3-DISPATCH-QR-MOBILE", "S2-E10-CONNECTOR-SOCIAL-CREATIVE", "S3-E11-MEETING-SECRETARY"],
+      "definition_of_done": [
+        "Every beta business end-to-end journey declared in architecture/journeys/*.journey.json with non-happy paths and attached success variables",
+        "scripts/ci/verify-journey-maps.mjs blocks any PR with orphaned routes, unguarded endpoints, or broken KEY tool links"
+      ]
+    },
+    {
+      "id": "S4-SEVEN-KERNEL-AND-JARVIS",
+      "title": "Horizon 2/3 Convergence: 7-Kernel Cognitive KEY (K1-K7), 8-Scope Personal JARVIS isolation, KeyPortal, R2/R3 scale backlog, and Loop 3 Governed Evolution",
+      "stage": "STAGE_4_SCALE_AND_JARVIS",
+      "lane": "shared",
+      "engines": ["E7-PRIVACY-RBAC-RAG", "E9-DETERMINISTIC-KEY", "E12-JOURNEY-MAPS-REGISTRY"],
+      "depends_on": ["S3-E12-JOURNEY-COMPILER-GATE"],
+      "definition_of_done": [
+        "All 16 KEY Mission Acceptance Tests pass at Level 6 across all 3 beta businesses plus personal scope",
+        "Zero cross-scope bleed across all 8 KEY identity scopes; Loop 3 proposals gated by independent proof & admission"
+      ]
+    }
+  ],
+  "key_mission_acceptance_suite": [
+    { "id": "MT-01-IDENTITY-CONTINUITY", "name": "Identity Continuity", "proof_level": 6 },
+    { "id": "MT-02-DURABLE-MEMORY", "name": "Durable Memory", "proof_level": 6 },
+    { "id": "MT-03-CONTEXT-ISOLATION", "name": "Context Isolation", "proof_level": 6 },
+    { "id": "MT-04-REALITY-UNDERSTANDING", "name": "Reality Understanding", "proof_level": 6 },
+    { "id": "MT-05-COGNITION", "name": "Cognition", "proof_level": 6 },
+    { "id": "MT-06-PLANNING", "name": "Planning", "proof_level": 6 },
+    { "id": "MT-07-AUTHORITY", "name": "Authority", "proof_level": 6 },
+    { "id": "MT-08-EXECUTION", "name": "Execution", "proof_level": 6 },
+    { "id": "MT-09-OUTCOME-VERIFICATION", "name": "Outcome Verification", "proof_level": 6 },
+    { "id": "MT-10-RECOVERY", "name": "Recovery", "proof_level": 6 },
+    { "id": "MT-11-LEARNING", "name": "Learning", "proof_level": 6 },
+    { "id": "MT-12-COLLECTIVE-INTELLIGENCE", "name": "Collective Intelligence", "proof_level": 6 },
+    { "id": "MT-13-CAPABILITY-EXPANSION", "name": "Capability Expansion", "proof_level": 6 },
+    { "id": "MT-14-CONTINUOUS-RD", "name": "Continuous R&D", "proof_level": 6 },
+    { "id": "MT-15-HUMAN-AGENCY", "name": "Human Agency", "proof_level": 6 },
+    { "id": "MT-16-ECONOMIC-EFFICIENCY", "name": "Economic Efficiency", "proof_level": 6 }
+  ]
+}
