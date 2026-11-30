@@ -62,7 +62,7 @@ const fragments = [
     content: 'fact: hours = we open at nine',
     metadata: { category: 'fact', key: 'hours', confidence: 1 },
   },
-];
+] as unknown as Parameters<typeof readersOwnPromptMemory>[3];
 const EXTRACTION_IDS = ['row', 'copy_entry', 'copy_entry_bare', 'copy_value'];
 
 describe('MEM-DOC-EXTRACTION-SIGHT: readersOwnPromptMemory', () => {

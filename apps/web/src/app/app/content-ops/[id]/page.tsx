@@ -147,8 +147,29 @@ export default function ContentRequestDetailPage() {
   }, [businessId, requestId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId || !requestId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [res, deliveryRes] = await Promise.all([
+          fetchContentRequest(businessId, requestId),
+          fetchContentDeliveryStatus(businessId, requestId).catch(() => null),
+        ]);
+        if (res.error) throw new Error(res.error);
+        if (!cancelled) {
+          setReq(res.data ?? null);
+          setDeliveryStatus(deliveryRes?.data ?? null);
+        }
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load content request");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, requestId]);
 
   const handleAction = async (action: string) => {
     if (!businessId || !req) return;

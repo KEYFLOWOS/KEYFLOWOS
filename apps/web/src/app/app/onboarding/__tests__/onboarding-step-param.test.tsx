@@ -13,6 +13,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, cleanup } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 const router = { push: vi.fn(), replace: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() };
 let search = new URLSearchParams();
@@ -134,7 +135,7 @@ describe("TODAY-4BLOCK BUG-010: ?step on a completed onboarding opens that step'
     await waitFor(() => expect(api.posted.length).toBeGreaterThan(0));
     // The hook shows the template step (where products are added during onboarding).
     await waitFor(() => expect(screen.getByTestId("probe").textContent).toBe("template"));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(replaced()).not.toContain("/app/settings/catalog");
     expect(replaced()).not.toContain("/app/command-center");
   });

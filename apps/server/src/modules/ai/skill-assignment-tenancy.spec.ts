@@ -59,7 +59,7 @@ function makePrisma() {
 }
 
 function makeService(prisma: ReturnType<typeof makePrisma>) {
-  return new AiSettingsService(prisma as never);
+  return new AiSettingsService(prisma as never, undefined as never);
 }
 
 describe('one business cannot change another business’s skills', () => {
@@ -195,7 +195,7 @@ describe('deleting from the shared skill catalogue', () => {
 
   it('refuses when another business has it assigned to someone', async () => {
     const prisma = prismaWith({ memberships: [BIZ_A, OTHER], staffMembers: [] });
-    const svc = new AiSettingsService(prisma as never);
+    const svc = new AiSettingsService(prisma as never, undefined as never);
     await expect(svc.deleteSkill(BIZ_A, SKILL)).rejects.toThrow(BadRequestException);
     expect(prisma.client.skill.delete).not.toHaveBeenCalled();
   });
@@ -204,27 +204,27 @@ describe('deleting from the shared skill catalogue', () => {
     // Two relations point at Skill. Checking one and forgetting the other is
     // the obvious way to half-fix this.
     const prisma = prismaWith({ memberships: [], staffMembers: [OTHER] });
-    const svc = new AiSettingsService(prisma as never);
+    const svc = new AiSettingsService(prisma as never, undefined as never);
     await expect(svc.deleteSkill(BIZ_A, SKILL)).rejects.toThrow(BadRequestException);
     expect(prisma.client.skill.delete).not.toHaveBeenCalled();
   });
 
   it('allows it when only the caller’s own business uses it', async () => {
     const prisma = prismaWith({ memberships: [BIZ_A], staffMembers: [BIZ_A] });
-    const svc = new AiSettingsService(prisma as never);
+    const svc = new AiSettingsService(prisma as never, undefined as never);
     await expect(svc.deleteSkill(BIZ_A, SKILL)).resolves.toEqual({ deleted: true });
     expect(prisma.client.skill.delete).toHaveBeenCalled();
   });
 
   it('allows it when nobody uses it at all', async () => {
     const prisma = prismaWith({ memberships: [], staffMembers: [] });
-    const svc = new AiSettingsService(prisma as never);
+    const svc = new AiSettingsService(prisma as never, undefined as never);
     await expect(svc.deleteSkill(BIZ_A, SKILL)).resolves.toEqual({ deleted: true });
   });
 
   it('says who is holding it, so the message is actionable', async () => {
     const prisma = prismaWith({ memberships: [OTHER, 'biz_third'], staffMembers: [] });
-    const svc = new AiSettingsService(prisma as never);
+    const svc = new AiSettingsService(prisma as never, undefined as never);
     await expect(svc.deleteSkill(BIZ_A, SKILL)).rejects.toThrow(/2 other businesses/);
   });
 });

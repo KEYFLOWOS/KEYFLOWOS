@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Badge, Button, Card, Drawer } from "@keyflow/ui";
 import {
   fetchPresenceOverview,
@@ -100,7 +100,7 @@ function isOverviewEmpty(overview: PresenceOverviewResponse | null): boolean {
 export function PresenceAnalyticsWidget({ businessId, className }: Props) {
   const [days, setDays] = useState<RangeDays>(7);
   const [overview, setOverview] = useState<PresenceOverviewResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [topSources, setTopSources] = useState<
     PresenceSourcesResponse["sources"]["source"]
@@ -110,70 +110,72 @@ export function PresenceAnalyticsWidget({ businessId, className }: Props) {
   const [sourcesReport, setSourcesReport] = useState<PresenceSourcesResponse | null>(null);
   const [pagesReport, setPagesReport] = useState<PresencePagesResponse | null>(null);
   const [funnelReport, setFunnelReport] = useState<PresenceFunnelResponse | null>(null);
-  const [drillLoading, setDrillLoading] = useState(false);
+  const [loadedDrillKey, setLoadedDrillKey] = useState<string | null>(null);
   const [drillError, setDrillError] = useState<string | null>(null);
 
-  const load = useCallback(
-    async (signal?: AbortSignal) => {
-      setLoading(true);
-      setError(null);
+  const currentKey = `${businessId}:${days}`;
+  const loading = loadedKey !== currentKey;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    (async () => {
       try {
         const [ov, src] = await Promise.all([
           fetchPresenceOverview(businessId, days, { signal }),
           fetchPresenceSourcesReport(businessId, days, { signal }),
         ]);
-        if (signal?.aborted) return;
-        if (ov.error) setError(ov.error);
+        if (signal.aborted) return;
+        setError(ov.error ?? null);
         setOverview(ov.data ?? null);
         setTopSources((src.data?.sources?.source ?? []).slice(0, 3));
       } catch (err) {
-        if (!signal?.aborted) {
+        if (!signal.aborted) {
           setError((err as Error).message ?? "Failed to load presence analytics");
         }
       } finally {
-        if (!signal?.aborted) setLoading(false);
+        if (!signal.aborted) setLoadedKey(currentKey);
       }
-    },
-    [businessId, days],
-  );
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void load(controller.signal);
+    })();
     return () => controller.abort();
-  }, [load]);
+  }, [businessId, days, currentKey]);
 
-  const loadDrill = useCallback(
-    async (tab: DrillTab) => {
-      setDrillLoading(true);
-      setDrillError(null);
-      try {
-        if (tab === "sources") {
-          const res = await fetchPresenceSourcesReport(businessId, days);
-          if (res.error) setDrillError(res.error);
-          setSourcesReport(res.data ?? null);
-        } else if (tab === "pages") {
-          const res = await fetchPresencePagesReport(businessId, days);
-          if (res.error) setDrillError(res.error);
-          setPagesReport(res.data ?? null);
-        } else {
-          const res = await fetchPresenceFunnelReport(businessId, days);
-          if (res.error) setDrillError(res.error);
-          setFunnelReport(res.data ?? null);
-        }
-      } catch (err) {
-        setDrillError((err as Error).message ?? "Failed to load report");
-      } finally {
-        setDrillLoading(false);
-      }
-    },
-    [businessId, days],
-  );
+  const currentDrillKey = `${businessId}:${days}:${drillTab}`;
+  const drillLoading = drillOpen && loadedDrillKey !== currentDrillKey;
 
   useEffect(() => {
     if (!drillOpen) return;
-    void loadDrill(drillTab);
-  }, [drillOpen, drillTab, loadDrill]);
+    let cancelled = false;
+    (async () => {
+      try {
+        if (drillTab === "sources") {
+          const res = await fetchPresenceSourcesReport(businessId, days);
+          if (cancelled) return;
+          setDrillError(res.error ?? null);
+          setSourcesReport(res.data ?? null);
+        } else if (drillTab === "pages") {
+          const res = await fetchPresencePagesReport(businessId, days);
+          if (cancelled) return;
+          setDrillError(res.error ?? null);
+          setPagesReport(res.data ?? null);
+        } else {
+          const res = await fetchPresenceFunnelReport(businessId, days);
+          if (cancelled) return;
+          setDrillError(res.error ?? null);
+          setFunnelReport(res.data ?? null);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setDrillError((err as Error).message ?? "Failed to load report");
+        }
+      } finally {
+        if (!cancelled) setLoadedDrillKey(currentDrillKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [drillOpen, drillTab, businessId, days, currentDrillKey]);
 
   const visitors = visitorCount(overview);
   const conversions = conversionCount(overview);

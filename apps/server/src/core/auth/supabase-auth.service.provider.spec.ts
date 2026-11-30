@@ -191,7 +191,7 @@ describe('callers that check nothing after getUserFromToken', () => {
       signOut: vi.fn(async () => false),
     };
     const policy = { validate: vi.fn(async () => undefined) };
-    const svc = new IdentityPasswordService(admin as never, new SupabaseAuthService(), policy as never);
+    const svc = new IdentityPasswordService(admin as never, new SupabaseAuthService(), policy as never, undefined as never, undefined as never);
 
     await expect(svc.completeReset(mintHosted(), 'a-new-long-password-1!')).rejects.toBeInstanceOf(UnauthorizedException);
     expect(admin.signOut).not.toHaveBeenCalled();

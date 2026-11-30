@@ -102,8 +102,27 @@ export function DuplicateDetector({ businessId, onMergeComplete }: DuplicateDete
   }, [businessId]);
 
   useEffect(() => {
-    loadDuplicates();
-  }, [loadDuplicates]);
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data } = await fetchDuplicateContacts(businessId);
+        if (cancelled) return;
+        if (data?.groups) setGroups(data.groups);
+        else setGroups([]);
+        setError(null);
+      } catch (err) {
+        if (!cancelled) {
+          const message = err instanceof Error ? err.message : "Failed to load duplicates";
+          setError(message);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
 
   const handleMerge = async (keepId: string, dupeId: string, fieldOverrides: Record<string, unknown>) => {

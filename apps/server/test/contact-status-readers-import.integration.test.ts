@@ -99,7 +99,7 @@ import path from 'path';
 import { promises as dnsPromises } from 'node:dns';
 import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL.
@@ -345,7 +345,7 @@ const RESOLVER: Record<string, ResolverAnswer[] | ((before: number) => ResolverA
   'v86e-mixed.example.test': [{ address: PUBLIC_V4, family: 4 }, { address: '10.0.0.1', family: 4 }],
   'v86e-nxdomain.example.test': () => { throw enotfound('v86e-nxdomain.example.test'); },
 };
-let lookupSpy: ReturnType<typeof vi.spyOn>;
+let lookupSpy: MockInstance;
 const lookedUp = new Map<string, number>();
 
 beforeAll(() => {
@@ -686,7 +686,7 @@ describe('V1-38c (W3-V1-38c-IMPORT-STATUS, CF-49): the CSV and link imports stor
   });
 
   describe('import/link (global fetch stood in for one fixed URL)', () => {
-    let fetchSpy: ReturnType<typeof vi.spyOn>;
+    let fetchSpy: MockInstance;
     const served = [
       'first_name,email,status',
       ...V38C_LINK_ROWS.map((r) => `${P}V38cLink ${r.key},${v38cEmail('link', r.key)},${r.cell}`),
@@ -748,7 +748,7 @@ describe('ST-38c-2 (V1-38c review): import/link fetches only a public address, a
   const LOOP = `${ORIGIN}/loop.csv`;
   const REDIRECT_EMAIL = `${P}v38c-redirect@test.local`;
   const servedRedirected = ['first_name,email,status', `${P}V38cRedirect,${REDIRECT_EMAIL},Client`].join('\n');
-  let fetchSpy: ReturnType<typeof vi.spyOn>;
+  let fetchSpy: MockInstance;
 
   beforeAll(() => {
     fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((async (input: any) => {
@@ -856,7 +856,7 @@ describe('ST-38c-2 (W4-IMPORT-SSRF-PIN): import/link resolves a link host once, 
   const emailFor = (url: string) => `${P}w4pin-${new URL(url).hostname.split('.')[0]}@test.local`;
   const csv = (first: string, email: string) => ['first_name,email,status', `${first},${email},Client`].join('\n');
   const PRIVATE_HOSTS = new Set(PRIVATE.map(([, url]) => new URL(url).hostname));
-  let fetchSpy: ReturnType<typeof vi.spyOn>;
+  let fetchSpy: MockInstance;
 
   beforeAll(() => {
     fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((async (input: any) => {

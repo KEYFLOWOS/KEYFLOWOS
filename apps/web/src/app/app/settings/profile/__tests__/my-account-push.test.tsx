@@ -34,6 +34,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import { API_BASE } from "@/lib/api";
+import { settle } from "@/test/settle";
 
 const router = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn(), refresh: vi.fn() }));
 vi.mock("next/navigation", () => ({
@@ -343,7 +344,7 @@ describe("D-282: a member turns push on and off for their own device from My acc
     const { container } = await renderMyAccount();
     await screen.findByRole("heading", { name: /my account/i });
     await waitFor(() => expect(container.textContent).toContain(ME.email));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(sent.filter((r) => /customer-(preferences|log)/.test(r.path))).toEqual([]);
     // The customer-email toggles ("Toggle Booking Confirmation" ... "Toggle Payment Receipt") are not here. (The phone
     // field's own hint, "Used for booking confirmations and account recovery", is the member's, not the business's.)

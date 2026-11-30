@@ -222,7 +222,7 @@ describe('IdentityService.bootstrapUser', () => {
     async (role) => {
       const { prisma, state } = makePrismaMock();
       seedHolder(state, role);
-      const service = new IdentityService(prisma, blueprintMock);
+      const service = new IdentityService(prisma, blueprintMock, undefined as never);
 
       const attempt = service.bootstrapUser({
         userId: 'new-supabase-id',
@@ -254,7 +254,7 @@ describe('IdentityService.bootstrapUser', () => {
   it('a returning user with the same id is idempotent: same row, same role, same business, one membership', async () => {
     const { prisma, state } = makePrismaMock();
     seedHolder(state, 'SUPER_ADMIN');
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
 
     const first = await service.bootstrapUser({ userId: 'old-local-id', email: 'collision@test.local' });
     const second = await service.bootstrapUser({ userId: 'old-local-id', email: 'collision@test.local' });
@@ -271,7 +271,7 @@ describe('IdentityService.bootstrapUser', () => {
 
   it('creates a fresh User and Business for a brand-new Supabase user (no regression)', async () => {
     const { prisma, state } = makePrismaMock();
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
 
     const result = await service.bootstrapUser({
       userId: 'brand-new-id',
@@ -295,7 +295,7 @@ describe('IdentityService.bootstrapUser', () => {
   it('never asks for an ownership proof when an account holds the email (the 409 path stays proof-free)', async () => {
     const { prisma, state } = makePrismaMock();
     seedHolder(state, 'SUPER_ADMIN');
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
     const proveEmailOwnership = vi.fn(async () => true);
 
     const attempt = service.bootstrapUser(
@@ -335,7 +335,7 @@ describe('IdentityService.bootstrapUser — a pending team invitation (R0-SEC-01
   it('with proof of email ownership, adopts the placeholder: the STAFF membership moves to the caller, which also gets its own workspace', async () => {
     const { prisma, state } = makePrismaMock();
     seedInvitePlaceholder(state);
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
     const proveEmailOwnership = vi.fn(async () => true);
 
     const result = await service.bootstrapUser(
@@ -368,7 +368,7 @@ describe('IdentityService.bootstrapUser — a pending team invitation (R0-SEC-01
   ])('when $label, answers 409 invite_email_unverified and writes nothing', async ({ prove }) => {
     const { prisma, state } = makePrismaMock();
     seedInvitePlaceholder(state);
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
 
     const attempt = service.bootstrapUser(
       { userId: 'invitee-sub', email: 'invitee@test.local' },
@@ -394,7 +394,7 @@ describe('IdentityService.bootstrapUser — a pending team invitation (R0-SEC-01
     const { prisma, state } = makePrismaMock();
     seedInvitePlaceholder(state);
     state.memberships.length = 0;
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
     const proveEmailOwnership = vi.fn(async () => false);
 
     const result = await service.bootstrapUser(
@@ -416,7 +416,7 @@ describe('IdentityService.bootstrapUser — a pending team invitation (R0-SEC-01
   ])('a row that $label is an account: 409 account_email_in_use, no proof asked, no transaction', async ({ meta }) => {
     const { prisma, state } = makePrismaMock();
     seedInvitePlaceholder(state, meta);
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
     const proveEmailOwnership = vi.fn(async () => true);
 
     const attempt = service.bootstrapUser(
@@ -438,7 +438,7 @@ describe('IdentityService.reconcileUserId (never for an account; bootstrap uses 
   it('moves the row, memberships, sessions and Business.ownerId from the old id to the new one', async () => {
     const { prisma, state } = makePrismaMock();
     seedHolder(state, 'USER');
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
 
     const user = await (service as any).reconcileUserId('old-local-id', {
       userId: 'new-supabase-id',
@@ -467,7 +467,7 @@ describe('IdentityService.bootstrapUser — transient deadlock retry (W11-TRANSI
         'Invalid `tx.business.create()` invocation:\n\nConnectorError(ConnectorError { kind: QueryError(PostgresError { code: "40P01", message: "deadlock detected", severity: "ERROR" }) })',
       );
     });
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
 
     const result = await service.bootstrapUser({
       userId: 'deadlock-user-1',
@@ -496,7 +496,7 @@ describe('IdentityService.bootstrapUser — transient deadlock retry (W11-TRANSI
         code: 'P2010',
       });
     });
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
 
     const result = await service.bootstrapUser({
       userId: 'deadlock-user-2',
@@ -523,7 +523,7 @@ describe('IdentityService.bootstrapUser — transient deadlock retry (W11-TRANSI
     client.$transaction.mockImplementationOnce(async () => {
       throw Object.assign(new Error('Unique constraint failed'), { code: 'P2002' });
     });
-    const service = new IdentityService(prisma, blueprintMock);
+    const service = new IdentityService(prisma, blueprintMock, undefined as never);
 
     await expect(
       service.bootstrapUser({

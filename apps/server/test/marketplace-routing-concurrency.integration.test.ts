@@ -813,10 +813,10 @@ async function behindHolder(heldRow: string, first: () => Promise<unknown>, seco
     { timeout: 20_000, maxWait: 5_000 },
   );
   await held;
-  let firstAnswer: Promise<unknown> = Promise.resolve();
-  let secondAnswer: Promise<unknown> = Promise.resolve();
-  let firstWaited = false;
-  let bothWaited = false;
+  let firstAnswer!: Promise<unknown>;
+  let secondAnswer!: Promise<unknown>;
+  let firstWaited!: boolean;
+  let bothWaited!: boolean;
   try {
     firstAnswer = answerOf(first());
     firstWaited = await within(5_000, async () => (await waitingSessions()) >= 1);
@@ -1129,7 +1129,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
       await raise('40P01')(args[0]);
       return route;
     });
-    let attempts = 0;
+    let attempts!: number;
     try {
       await listener.onStoreOrderPaid({ order: { id: order.id }, businessId: ID.biz });
       attempts = spy.mock.calls.length;
@@ -1161,8 +1161,8 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
       }
       return real(...args);
     });
-    let orderId = '';
-    let routers = 0;
+    let orderId!: string;
+    let routers!: number;
     try {
       const order = await market.createOrder(
         ID.biz,
@@ -2893,9 +2893,9 @@ async function whileTheCancelWaits(heldRow: string, cancel: () => Promise<unknow
     { timeout: 20_000, maxWait: 5_000 },
   );
   await held;
-  let cancelAnswer: Promise<unknown> = Promise.resolve();
+  let cancelAnswer!: Promise<unknown>;
   let otherAnswer: unknown;
-  let cancelWaited = false;
+  let cancelWaited!: boolean;
   try {
     cancelAnswer = answerOf(cancel());
     cancelWaited = await within(5_000, async () => (await waitingSessions()) >= 1);
@@ -3561,7 +3561,7 @@ describe('W11-INV-SET-MOVEMENT a direct stock set writes one ADJUSTMENT movement
         await Promise.race([gathered, sleep(HOLD_WINDOW_MS)]);
       }, 'findFirst');
       let outcome: any;
-      let transactions = 0;
+      let transactions!: number;
       try {
         outcome = await movementsAddedBy(() =>
           Promise.all([

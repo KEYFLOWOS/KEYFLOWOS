@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 interface SetupModalProps {
   open: boolean;
@@ -26,28 +27,23 @@ export function SetupModal({
   settingsLabel = "Full Settings",
   icon,
 }: SetupModalProps) {
-  const handleEscape = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    },
-    [onClose],
-  );
+  const layerRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, layerRef, onClose);
 
   useEffect(() => {
     if (open) {
-      document.addEventListener("keydown", handleEscape);
       document.body.style.overflow = "hidden";
     }
     return () => {
-      document.removeEventListener("keydown", handleEscape);
       document.body.style.overflow = "";
     };
-  }, [open, handleEscape]);
+  }, [open]);
 
   return (
     <AnimatePresence>
       {open && (
         <div
+          ref={layerRef}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"

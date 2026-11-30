@@ -59,8 +59,22 @@ function EvidencePage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchEvidence(businessId);
+        if (!cancelled && res.data) setEvidence(res.data);
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load evidence");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const filtered = useMemo(() => {
     let result = evidence;

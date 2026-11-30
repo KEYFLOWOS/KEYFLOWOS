@@ -31,8 +31,25 @@ export default function KeyFlowsDirectoryPage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [rolesRes, summariesRes] = await Promise.all([
+          fetchFlowRoles(),
+          fetchBusinessRoleSummaries(businessId),
+        ]);
+        if (cancelled) return;
+        if (rolesRes.data) setRoles(rolesRes.data);
+        if (summariesRes.data) setSummaries(summariesRes.data);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const summaryMap = new Map(summaries.map((s) => [s.roleKey, s]));
 

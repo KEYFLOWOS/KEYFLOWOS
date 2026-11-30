@@ -34,7 +34,7 @@ KEYFLOWOS provides small and medium businesses with CRM, commerce/invoicing, boo
 | Name | Path | Technology | Role |
 |------|------|------------|------|
 | `server` | `apps/server/` | NestJS 11, tRPC 10, BullMQ, Vitest | API, background jobs, connectors, AI gateway |
-| `web` | `apps/web/` | Next.js 16.2.4, React 19, Tailwind | App Router frontend, PWA, admin, public pages |
+| `web` | `apps/web/` | Next.js 16.4.6, React 19, Tailwind | App Router frontend, PWA, admin, public pages |
 | `voice-agent` | `apps/voice-agent/` | LiveKit agents, OpenAI Realtime | Full-duplex in-app voice worker |
 | `@keyflow/db` | `packages/db/` | Prisma 6, `pg` adapter | Schema, generated client, tenant/soft-delete/encryption extensions |
 | `@keyflow/api` | `packages/api/` | tRPC 10, Zod | Typed routers mounted by the server |

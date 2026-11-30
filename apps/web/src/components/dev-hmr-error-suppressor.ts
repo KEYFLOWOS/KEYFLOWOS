@@ -43,7 +43,8 @@ function shouldSuppress(message: unknown): boolean {
 
 export function useSuppressTurbopackHmrFactoryError(): void {
   useEffect(() => {
-    if (process.env.NODE_ENV === "production") return;
+    // P297 R3: development only, as this file says (it returned only for production, so it ran under tests too)
+    if (process.env.NODE_ENV !== "development") return;
     if (typeof window === "undefined") return;
 
     const originalConsoleError = console.error;

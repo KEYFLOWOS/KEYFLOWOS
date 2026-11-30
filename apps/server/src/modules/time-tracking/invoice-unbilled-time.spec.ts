@@ -45,7 +45,13 @@ function makeService(entries: unknown[], markedCount = entries.length) {
   return new TimeEntryService(prisma as never);
 }
 
-const createInvoice = vi.fn(async () => ({ id: 'inv_1', invoiceNumber: 'INV-001', total: 100 }));
+const createInvoice = vi.fn(
+  async (_input: { items: Array<{ description: string; quantity: number; unitPrice: number }> }) => ({
+    id: 'inv_1',
+    invoiceNumber: 'INV-001',
+    total: 100,
+  }),
+);
 
 beforeEach(() => createInvoice.mockClear());
 
@@ -93,7 +99,7 @@ describe('invoicing unbilled time', () => {
     // The silent-zero class. updateMany returns a count and this is the only
     // place that reads it. If the count is short, those hours are on an invoice
     // AND still look unbilled, so the next run bills them again.
-    const svc = makeService([entry({ id: 'a' }), entry({ id: 'b', id: 'b' })], 1);
+    const svc = makeService([entry({ id: 'a' }), entry({ id: 'b' })], 1);
     await expect(
       svc.invoiceUnbilledTime(BIZ, { projectId: 'p1', createInvoice }),
     ).rejects.toThrow(/only 1 of 2 time entries were marked billed/i);

@@ -45,9 +45,9 @@ function fmtRange(start: string, end: string): string {
 }
 
 export default function FinanceTaxPage() {
-  const [businessId, setBusinessId] = useState<string | null>(null);
+  const [businessId] = useState<string | null>(() => getStoredBusinessId());
   const [items, setItems] = useState<Liab[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(businessId));
   const [recomputing, setRecomputing] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [drawer, setDrawer] = useState<Liab | null>(null);
@@ -64,18 +64,19 @@ export default function FinanceTaxPage() {
 
   useEffect(() => {
     if (!businessId) return;
+    let cancelled = false;
     void (async () => {
       const r = await fetchFinanceSettings(businessId);
+      if (cancelled) return;
       if (r.data) {
         setDefaultAccountantEmail(r.data.accountantEmail ?? null);
         setMayRememberRecipient(r.data.mayChangeAccountantEmail);
       }
     })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
-
-  useEffect(() => {
-    setBusinessId(getStoredBusinessId());
-  }, []);
 
   const load = useCallback(async (bid: string) => {
     const r = await fetchTaxLiabilities(bid);
@@ -97,9 +98,29 @@ export default function FinanceTaxPage() {
 
   useEffect(() => {
     if (!businessId) return;
-    setLoading(true);
-    void load(businessId);
-  }, [businessId, load]);
+    let cancelled = false;
+    (async () => {
+      const r = await fetchTaxLiabilities(businessId);
+      if (cancelled) return;
+      const refused = moduleReadRefusal(r, "revenue", "the tax centre");
+      setRefusal(refused);
+      if (refused) {
+        setItems([]);
+        setLoading(false);
+        return;
+      }
+      if (r.error) {
+        toast.error(r.error);
+        setLoading(false);
+        return;
+      }
+      setItems(r.data?.items ?? []);
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const recompute = async () => {
     if (!businessId) return;
