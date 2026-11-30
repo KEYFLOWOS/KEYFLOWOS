@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
 import { getStoredBusinessId } from "@/lib/workspace";
 import {
   sendFlowChat,
@@ -21,15 +21,8 @@ export function useKeyChatActions() {
   const chat = useKeyChat();
   const { start: startStream, stop: stopStream } = useKeyStream();
   const { think, stop: stopThinking } = useKeyCognition();
+  const { isAlive } = chat;
   const processingRef = useRef(false);
-  // P433: a session read that answers after the component unmounted sets nothing (it threw after jsdom teardown).
-  const mountedRef = useRef(true);
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
 
   const chatMode = (chat.chatMode ?? "general") as string;
 
@@ -165,7 +158,9 @@ export function useKeyChatActions() {
     }
 
     const res = await fetchFlowSessions(businessId);
-    if (!mountedRef.current) return;
+    // P433: once the chat store itself has unmounted (it threw after jsdom teardown), a late answer sets nothing;
+    // while the store lives, the answer lands even if the component that asked has gone.
+    if (!isAlive()) return;
     if (!res.data || !Array.isArray(res.data)) return;
 
     const sessions: KeyChatSession[] = (res.data as Array<Record<string, unknown>>).map((s) => {
@@ -182,7 +177,7 @@ export function useKeyChatActions() {
     // The pinned genome conversation always sorts first.
     sessions.sort((a, b) => (a.id === "onboarding" ? -1 : b.id === "onboarding" ? 1 : 0));
     setSessions(sessions);
-  }, [setSessions, chatMode]);
+  }, [setSessions, chatMode, isAlive]);
 
   const selectSession = useCallback(
     async (sessionId: string) => {
@@ -193,7 +188,9 @@ export function useKeyChatActions() {
       chat.setStatus("loading");
 
       const res = await fetchFlowSessions(businessId);
-      if (!mountedRef.current) return;
+      // P433: once the chat store itself has unmounted (it threw after jsdom teardown), a late answer sets nothing;
+      // while the store lives, the answer lands even if the component that asked has gone.
+      if (!chat.isAlive()) return;
       const session = ((res.data as Array<Record<string, unknown>>) ?? []).find((s) => s.id === sessionId);
       if (session && Array.isArray(session.messages as unknown[])) {
         const restored: KeyChatMessage[] = (session.messages as Array<Record<string, unknown>>).map((m, idx: number) => ({

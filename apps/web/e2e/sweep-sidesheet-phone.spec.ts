@@ -177,7 +177,7 @@ async function expectOnScreen(page: Page, dialog: Locator, hydration: string[]) 
  */
 test("SSB-00 RED-BEFORE: a sheet still easing its last pixel is not still; one that has stopped is", () => {
   const at = (y: number): Box => ({ x: 0, y, width: 375, height: 697 });
-  // A spring's tail: 113.9 -> 114.8 -> 114.95 ... -> 115 (bottom 812), then at rest.
+  // A spring's tail: 112.0 -> 113.6 -> 114.4 -> 114.8 ... -> 115 (bottom 812), then at rest.
   const easing = [at(112.0), at(113.6), at(114.4), at(114.8)];
   expect(isStill(easing), "a box still moving (0.4 px a read) is not still").toBe(false);
   const resting = [...easing, at(115), at(115), at(115)];
