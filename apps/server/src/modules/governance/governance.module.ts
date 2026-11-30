@@ -11,6 +11,8 @@ import { MeetingSecretaryController } from './meeting-secretary.controller';
 import { MeetingSecretaryService } from './meeting-secretary.service';
 import { RelationshipCrmController } from './relationship-crm.controller';
 import { RelationshipCrmService } from './relationship-crm.service';
+import { BoardPackRegistersController } from './board-pack-registers.controller';
+import { BoardPackRegistersService } from './board-pack-registers.service';
 
 @Module({
   imports: [PrismaModule, AuthModule],
@@ -20,6 +22,7 @@ import { RelationshipCrmService } from './relationship-crm.service';
     HealthcarePrivacyController,
     MeetingSecretaryController,
     RelationshipCrmController,
+    BoardPackRegistersController,
   ],
   providers: [
     GovernanceService,
@@ -27,6 +30,7 @@ import { RelationshipCrmService } from './relationship-crm.service';
     HealthcarePrivacyService,
     MeetingSecretaryService,
     RelationshipCrmService,
+    BoardPackRegistersService,
   ],
   exports: [
     GovernanceService,
@@ -34,6 +38,7 @@ import { RelationshipCrmService } from './relationship-crm.service';
     HealthcarePrivacyService,
     MeetingSecretaryService,
     RelationshipCrmService,
+    BoardPackRegistersService,
   ],
 })
 export class GovernanceModule {}
