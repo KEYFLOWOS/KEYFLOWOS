@@ -37,6 +37,8 @@ export function PreviewFrame({ html, width, title = "Preview", className }: Prev
     const srcdoc = buildPrintHtml(html, title);
     iframe.srcdoc = srcdoc;
 
+    // P421: the late re-measures are cleared with the effect, so none runs after unmount.
+    const timers: ReturnType<typeof setTimeout>[] = [];
     const onLoad = () => {
       try {
         const doc = iframe.contentDocument;
@@ -46,13 +48,15 @@ export function PreviewFrame({ html, width, title = "Preview", className }: Prev
           setContentHeight(h);
         };
         measure();
-        setTimeout(measure, 200);
-        setTimeout(measure, 700);
+        timers.push(setTimeout(measure, 200), setTimeout(measure, 700));
       } catch {}
     };
 
     iframe.addEventListener("load", onLoad);
-    return () => iframe.removeEventListener("load", onLoad);
+    return () => {
+      iframe.removeEventListener("load", onLoad);
+      timers.forEach(clearTimeout);
+    };
   }, [html, title]);
 
   return (
