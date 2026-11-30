@@ -10,6 +10,9 @@ import {
   getStoredToken,
   refreshAccessToken,
 } from "@/lib/workspace";
+// The sub claim decides whether a changed token still belongs to the user the shell was verified for (the shell then
+// stays while /identity/me confirms it in the background); one helper, shared with the token refresh.
+import { tokenSubject } from "@/lib/token-subject";
 
 type Status = "checking" | "authenticated" | "redirecting" | "error";
 
@@ -19,23 +22,6 @@ const BACKOFF_MS = 500;
 /** The user token, and the admin bearer getAuthHeaders sends ahead of it (lib/api.ts). */
 const ADMIN_TOKEN_KEY = "kf_admin_token";
 const SESSION_STORAGE_KEYS = new Set(["kf_token", ADMIN_TOKEN_KEY]);
-
-/**
- * The `sub` claim of a JWT, decoded locally WITHOUT verifying the signature. It only decides whether a changed token
- * still belongs to the user the shell was verified for (the shell then stays while /identity/me confirms it in the
- * background); the server verifies every request. Null for anything that is not a JWT with a string `sub`.
- */
-function tokenSubject(token: string): string | null {
-  const parts = token.split(".");
-  if (parts.length !== 3) return null;
-  try {
-    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-    const payload = JSON.parse(atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4))) as { sub?: unknown } | null;
-    return payload && typeof payload.sub === "string" && payload.sub !== "" ? payload.sub : null;
-  } catch {
-    return null;
-  }
-}
 
 /** The session as it is stored: the user token (none means signed out) and the admin bearer. */
 interface StoredSession {
