@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "businessId": "continental-hvac",
+  "businessName": "Continental HVAC Imports Ltd.",
+  "privacyTier": "STANDARD",
+  "journeys": [
+    {
+      "id": "J-CHVAC-01-WHOLESALE-RETAIL-QUOTE-INVOICE-DN-PACK",
+      "name": "Tiered Wholesale/Retail Quote -> LINX/Cash Invoice -> Signed Delivery Note -> Collated Warranty Pack",
+      "engines": ["E1-CHAINED-COMMERCE", "E2-SERIALIZED-WARRANTY", "E8-RELATIONSHIP-CRM"],
+      "successVariables": [
+        "wholesale_vs_retail_tier_accuracy",
+        "paid_invoice_to_signed_dn_parity",
+        "stock_shrinkage_zero"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "sales_rep",
+          "action": "Select B2B contractor or retail customer and apply tiered wholesale/retail pricing",
+          "webRoute": "/app/crm/contacts",
+          "serverModule": "crm",
+          "prismaModels": ["Contact", "ProductTierPrice"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "cashier",
+          "action": "Issue VAT-compliant invoice and record LINX, cash, or bank payment receipt",
+          "webRoute": "/app/continental-ops/receipts",
+          "serverModule": "continental-ops",
+          "prismaModels": ["Invoice", "Payment"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "warehouse_clerk",
+          "action": "Release serialized condenser/evaporator units on signed delivery note and verify stock count",
+          "webRoute": "/app/continental-ops/delivery-notes",
+          "serverModule": "continental-ops",
+          "prismaModels": ["DeliveryNote", "StockCount"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-CHVAC-01a",
+          "scenario": "Warehouse attempts to release stock for unpaid invoice without approved credit override",
+          "expectedGuard": "Paid-invoice-to-DN parity guard blocks release and requires Authority Matrix approval"
+        },
+        {
+          "id": "NH-CHVAC-01b",
+          "scenario": "Sales rep attempts to grant wholesale tier discount above cap without approval",
+          "expectedGuard": "AuthorityMatrixService enforces multi-signer approval and blocks auto-approve"
+        }
+      ]
+    },
+    {
+      "id": "J-CHVAC-02-IMPORT-CONTAINER-GRN-AND-FIELD-INSTALL",
+      "name": "Container Import PO -> Goods Receipt -> Multi-Branch Field Install Dispatch -> Mobile Proof Photos",
+      "engines": ["E1-CHAINED-COMMERCE", "E3-FIELD-DISPATCH"],
+      "successVariables": ["stock_shrinkage_zero", "install_completion_photo_rate"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "procurement_officer",
+          "action": "Create supplier import PO and log received quantities in Goods Receipt",
+          "webRoute": "/app/continental-ops/goods-receipts",
+          "serverModule": "continental-ops",
+          "prismaModels": ["PurchaseOrder", "GoodsReceipt"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "dispatcher",
+          "action": "Assign HVAC installation crew across North/South branches",
+          "webRoute": "/app/schedule/calendar",
+          "serverModule": "calendar",
+          "prismaModels": ["CalendarEvent", "Booking"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "field_technician",
+          "action": "Upload completion proof photos and close installation job",
+          "webRoute": "/app/evidence",
+          "serverModule": "evidence",
+          "prismaModels": ["Project", "ProjectTask"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-CHVAC-02a",
+          "scenario": "Technician attempts to close installation without completion photos",
+          "expectedGuard": "Incomplete-job loop holds completion and schedules follow-up"
+        }
+      ]
+    },
+    {
+      "id": "J-CHVAC-03-SPEND-CONTROL-DAILY-RECON-BOARD-PACK",
+      "name": "Anti-Splitting Spend Approval -> Daily LINX/Cash/Bank Reconciliation -> Monthly Board Pack & Risk Register",
+      "engines": ["E4-AUTHORITY-MATRIX", "E5-BOARD-PACK", "E6-COMPLIANCE-REGISTERS"],
+      "successVariables": ["linx_cash_bank_recon_daily", "stock_shrinkage_zero"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "branch_manager",
+          "action": "Submit branch expense / PO evaluated against rolling cumulative anti-splitting caps",
+          "webRoute": "/app/approvals",
+          "serverModule": "approvals",
+          "prismaModels": ["ApprovalRequest", "ApprovalStep", "Expense"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "accountant",
+          "action": "Reconcile daily LINX terminal settlements, cash drawer, and bank feed",
+          "webRoute": "/app/finance/reconciliation",
+          "serverModule": "finance",
+          "prismaModels": ["Payment", "Invoice"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "director",
+          "action": "Review monthly P&L, VAT, stock variance, and open operational risks",
+          "webRoute": "/app/governance-flow",
+          "serverModule": "governance",
+          "prismaModels": ["BusinessRisk", "BusinessSnapshot"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-CHVAC-03a",
+          "scenario": "Branch manager splits 12,000 TTD expense into three 4,000 TTD requests within 7 days",
+          "expectedGuard": "AuthorityMatrixService triggers ANTI_SPLITTING_BREACH, disables auto-approve, and requires 2 distinct approvers"
+        }
+      ]
+    },
+    {
+      "id": "J-CHVAC-04-PROMOS-SECRETARY-AND-KEY-OPERATOR",
+      "name": "Seasonal HVAC Promo Hub -> Management Meeting Secretary -> Deterministic KEY Watchers & Journey Audit",
+      "engines": ["E9-DETERMINISTIC-KEY", "E10-SOCIAL-CREATIVE-CONNECTOR-HUB", "E11-MEETING-SECRETARY", "E12-JOURNEY-MAPS-REGISTRY"],
+      "successVariables": ["paid_invoice_to_signed_dn_parity", "linx_cash_bank_recon_daily"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "marketing",
+          "action": "Publish seasonal AC servicing promotion via connected social channels",
+          "webRoute": "/app/social",
+          "serverModule": "social",
+          "prismaModels": ["SocialConnection", "Asset"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "director",
+          "action": "Record monthly operations meeting and extract structured resolutions & action pathways",
+          "webRoute": "/app/capture",
+          "serverModule": "voice",
+          "prismaModels": ["DocumentInstance", "KeyActionProposal"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "director",
+          "action": "Verify live shrinkage, reconciliation, and module proof status via KEY & Control Tower",
+          "webRoute": "/app/control-tower",
+          "serverModule": "diagnostics",
+          "prismaModels": ["AiGoal", "BusinessHealthSnapshot"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-CHVAC-04a",
+          "scenario": "KEY watcher detects unpaid-vs-delivered discrepancy but lacks autonomous write clearance",
+          "expectedGuard": "KEY emits read/draft alert and queues ApprovalRequest without mutating ledger"
+        }
+      ]
+    }
+  ]
+}

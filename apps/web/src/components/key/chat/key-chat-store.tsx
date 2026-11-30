@@ -6,6 +6,7 @@ import {
   useState,
   useCallback,
   useEffect,
+  useRef,
   type ReactNode,
 } from "react";
 import type {
@@ -62,6 +63,9 @@ interface KeyChatContextValue {
   setShowHistory: (value: boolean | ((prev: boolean) => boolean)) => void;
 
   resetForNewSession: () => void;
+
+  /** P433: whether this store is still mounted (a read that answers later sets nothing once it is not). */
+  isAlive: () => boolean;
 }
 
 const KeyChatContext = createContext<KeyChatContextValue | undefined>(undefined);
@@ -79,6 +83,16 @@ export function KeyChatProvider({ children }: { children: ReactNode }) {
   const [chatMode, setChatMode] = useState<KeyChatMode | undefined>("general");
   const [error, setErrorState] = useState<string | undefined>(undefined);
   const [showHistory, setShowHistoryState] = useState(true);
+
+  // P433: the store's own lifetime (it sits in the app layout and outlives the components that read through it).
+  const aliveRef = useRef(true);
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+    };
+  }, []);
+  const isAlive = useCallback(() => aliveRef.current, []);
 
   // Mobile: the history rail overlays the chat — start collapsed on small screens.
   useEffect(() => {
@@ -182,6 +196,7 @@ export function KeyChatProvider({ children }: { children: ReactNode }) {
   return (
     <KeyChatContext.Provider
       value={{
+        isAlive,
         open,
         setOpen,
         toggle,
