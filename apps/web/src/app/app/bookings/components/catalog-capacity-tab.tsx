@@ -973,10 +973,9 @@ export default function CatalogCapacityTab({
   ];
 
   return (
-    // SWP-SERVICE-DEPOSIT: below md, the last card's controls (Save deposit, Buffer & lead time) sat under the floating
-    // Mobile navigation bar even fully scrolled: PageTransition's h-full box lets a tall page overflow past the scroll
-    // root's pb-28, so that padding never clears the bar. This tab keeps its own clearance until that is fixed.
-    <div className="space-y-4 pb-24 md:pb-0">
+    // SWP-SERVICE-DEPOSIT: below md the last card's controls (Save deposit, Buffer & lead time) must clear the floating
+    // Mobile navigation bar when scrolled to the end; the app shell's clearance does it (FU-SHELL-BOTTOM-PADDING).
+    <div className="space-y-4">
       <div className="kf-card rounded-xl p-3">
         <div className="flex items-center justify-between mb-2.5">
           <div>
