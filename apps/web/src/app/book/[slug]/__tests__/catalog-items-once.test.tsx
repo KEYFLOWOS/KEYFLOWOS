@@ -71,7 +71,6 @@ beforeEach(() => {
     if (path === `/commerce/public/businesses/${BUSINESS.id}/products`) return { data: products, error: null };
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 

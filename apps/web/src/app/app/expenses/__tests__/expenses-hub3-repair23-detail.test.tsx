@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 import type { Expense } from "@/lib/client";
 
 const blocked = vi.hoisted(() => ({ on: false }));
@@ -50,6 +50,7 @@ vi.mock("@/lib/api/finance", () => finance);
 
 import { toast } from "sonner";
 import ExpenseDetailPage from "../[id]/page";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 function expense(over: Partial<Expense> = {}): Expense {
@@ -109,8 +110,8 @@ function trapUnhandled() {
   return { seen, stop: () => { window.removeEventListener("unhandledrejection", onWin); process.off("unhandledRejection", onNode); } };
 }
 async function openEditAndSave() {
-  fireEvent.click(screen.getByRole("button", { name: /Edit expense/ }));
-  fireEvent.click(await screen.findByRole("button", { name: "Update Expense" }));
+  await clickAndSettle(screen.getByRole("button", { name: /Edit expense/ }));
+  await clickAndSettle(await screen.findByRole("button", { name: "Update Expense" }));
 }
 
 describe("R23-4: the detail page's edit save", () => {

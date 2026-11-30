@@ -53,51 +53,71 @@ export default function DirectoryPage() {
   const [activeCity, setActiveCity] = useState("All");
   const [page, setPage] = useState(1);
   const [data, setData] = useState<DirectoryResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  const [retrying, setRetrying] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const directoryUrl = useMemo(() => {
+    const params = new URLSearchParams();
+    params.set("page", String(page));
+    params.set("pageSize", "24");
+    if (search.trim()) params.set("q", search.trim());
+    if (activeCategory !== "All") params.set("industry", activeCategory);
+    if (activeCity !== "All") params.set("city", activeCity);
+    return `${API_BASE}/site/presence/directory?${params.toString()}`;
+  }, [search, activeCategory, activeCity, page]);
+
+  const loading = retrying || loadedUrl !== directoryUrl;
+
   const fetchDirectory = useCallback(async () => {
-    setLoading(true);
+    setRetrying(true);
     setError(null);
     try {
-      const params = new URLSearchParams();
-      params.set("page", String(page));
-      params.set("pageSize", "24");
-      if (search.trim()) params.set("q", search.trim());
-      if (activeCategory !== "All") params.set("industry", activeCategory);
-      if (activeCity !== "All") params.set("city", activeCity);
-
-      const res = await fetch(`${API_BASE}/site/presence/directory?${params.toString()}`, {
-        cache: "no-store",
-      });
+      const res = await fetch(directoryUrl, { cache: "no-store" });
       if (!res.ok) throw new Error(`Failed to load directory (${res.status})`);
       const json: DirectoryResponse = await res.json();
       setData(json);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load directory");
     } finally {
-      setLoading(false);
+      setLoadedUrl(directoryUrl);
+      setRetrying(false);
     }
-  }, [search, activeCategory, activeCity, page]);
+  }, [directoryUrl]);
 
   useEffect(() => {
-    fetchDirectory();
-  }, [fetchDirectory]);
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const res = await fetch(directoryUrl, { cache: "no-store", signal: controller.signal });
+        if (!res.ok) throw new Error(`Failed to load directory (${res.status})`);
+        const json: DirectoryResponse = await res.json();
+        if (!controller.signal.aborted) {
+          setError(null);
+          setData(json);
+        }
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Failed to load directory");
+      } finally {
+        if (!controller.signal.aborted) setLoadedUrl(directoryUrl);
+      }
+    })();
+    return () => controller.abort();
+  }, [directoryUrl]);
 
-  // Reset page when filters change
-  useEffect(() => {
-    setPage(1);
-  }, [search, activeCategory, activeCity]);
+  const filterIndustries = data?.filters.industries;
+  const filterCities = data?.filters.cities;
 
   const categories = useMemo(() => {
-    if (!data?.filters.industries) return ["All"];
-    return ["All", ...data.filters.industries.map((i) => i.value)];
-  }, [data?.filters.industries]);
+    if (!filterIndustries) return ["All"];
+    return ["All", ...filterIndustries.map((i) => i.value)];
+  }, [filterIndustries]);
 
   const cities = useMemo(() => {
-    if (!data?.filters.cities) return ["All"];
-    return ["All", ...data.filters.cities.map((c) => c.value)];
-  }, [data?.filters.cities]);
+    if (!filterCities) return ["All"];
+    return ["All", ...filterCities.map((c) => c.value)];
+  }, [filterCities]);
 
   return (
     <div className="relative min-h-screen bg-[hsl(20_14%_4%)] text-[hsl(30_20%_98%)] overflow-hidden">
@@ -192,7 +212,7 @@ export default function DirectoryPage() {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => { setSearch(e.target.value); setPage(1); }}
               placeholder="Search by business name, category or location"
               className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] pl-11 pr-4 py-3.5 text-sm placeholder:text-[hsl(30_10%_40%)] focus:border-[hsl(24_95%_53%)] focus:outline-none focus:ring-1 focus:ring-[hsl(24_95%_53%/0.2)] transition-all"
             />
@@ -210,7 +230,7 @@ export default function DirectoryPage() {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => { setActiveCategory(cat); setPage(1); }}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                 activeCategory === cat
                   ? "bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] text-white shadow-lg shadow-orange-500/20"
@@ -234,7 +254,7 @@ export default function DirectoryPage() {
             {cities.map((city) => (
               <button
                 key={city}
-                onClick={() => setActiveCity(city)}
+                onClick={() => { setActiveCity(city); setPage(1); }}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
                   activeCity === city
                     ? "bg-[hsl(173_58%_39%/0.2)] border border-[hsl(173_58%_39%/0.4)] text-[hsl(173_58%_60%)]"
@@ -272,7 +292,7 @@ export default function DirectoryPage() {
             </h3>
             <p className="text-sm text-[hsl(30_10%_45%)] mb-4">{error}</p>
             <button
-              onClick={fetchDirectory}
+              onClick={() => { void fetchDirectory(); }}
               className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all"
             >
               Try Again

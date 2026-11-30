@@ -60,7 +60,6 @@ beforeEach(() => {
     }
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 

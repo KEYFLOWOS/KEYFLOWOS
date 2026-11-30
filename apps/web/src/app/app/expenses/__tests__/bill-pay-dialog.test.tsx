@@ -51,7 +51,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, waitFor, within, act } from "@testing-library/react";
 
 const BUSINESS = "biz_hub1_pay";
 const BILL_ID = "exp_hub1_bill";
@@ -82,6 +82,7 @@ import { toast } from "sonner";
 import ExpenseDetailPage from "../[id]/page";
 import { BillPayDialog } from "../components/bill-pay-dialog";
 import type { Expense } from "@/lib/client";
+import { settle } from "@/test/settle";
 
 function jsonResponse(status: number, body: unknown, statusText = "OK"): Response {
   const text = body === undefined ? "" : JSON.stringify(body);
@@ -161,7 +162,7 @@ function payDialog(): HTMLElement {
 }
 
 async function openPay() {
-  fireEvent.click(screen.getByRole("button", { name: /^Approve/ }));
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Approve/ })); });
   const dialog = await screen.findByRole("dialog", { name: /pay bill/i });
   // The account list has arrived (or its refusal has been said).
   // The client retries a failed read itself (lib/fetch-with-retry: 300ms base, doubling), so a failure is answered
@@ -207,8 +208,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     const dialog = await openPay();
     fireEvent.change(within(dialog).getByRole("combobox", { name: /pay from/i }), { target: { value: "fa_bank" } });
     fireEvent.change(within(dialog).getByRole("combobox", { name: /payment method/i }), { target: { value: "bank_transfer" } });
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ }));
-
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect(pays).toHaveLength(1));
     expect(pays[0].body).toEqual({ paymentAccountId: "fa_bank", paymentMethod: "bank_transfer" });
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
@@ -221,8 +221,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     const pays = stubServer();
     await mount();
     const dialog = await openPay();
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Cancel$/ }));
-
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Cancel$/ })); });
     expect(screen.queryByRole("dialog", { name: /pay bill/i })).toBeNull();
     expect(pays).toEqual([]);
     expect(screen.getByRole("button", { name: /^Approve/ })).toBeTruthy();
@@ -236,8 +235,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     await mount();
     const dialog = await openPay();
     fireEvent.change(within(dialog).getByRole("combobox", { name: /pay from/i }), { target: { value: "fa_bank" } });
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ }));
-
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect(within(payDialog()).getByText(words)).toBeTruthy());
     expect(toast.success).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: /^Approve/ })).toBeTruthy();
@@ -254,8 +252,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     expect(within(dialog).getByText(/revenue/i)).toBeTruthy();
     expect(within(dialog).queryByRole("combobox", { name: /pay from/i })).toBeNull();
     fireEvent.change(within(dialog).getByRole("combobox", { name: /payment method/i }), { target: { value: "cheque" } });
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ }));
-
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect(pays).toHaveLength(1));
     expect(pays[0].body).toEqual({ paymentMethod: "cheque" });
   });
@@ -266,11 +263,11 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     await mount();
     const dialog = await openPay();
     const pay = within(dialog).getByRole("button", { name: /^Pay/ });
-    fireEvent.click(pay);
-    fireEvent.click(pay);
+    await act(async () => { fireEvent.click(pay); });
+    await act(async () => { fireEvent.click(pay); });
     await waitFor(() => expect(pays).toHaveLength(1));
-    fireEvent.click(within(payDialog()).getByRole("button", { name: /^Pay/ }));
-    release(jsonResponse(201, PAID, "Created"));
+    await act(async () => { fireEvent.click(within(payDialog()).getByRole("button", { name: /^Pay/ })); });
+    await act(async () => { release(jsonResponse(201, PAID, "Created")); });
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
     expect(pays).toHaveLength(1);
   });
@@ -279,14 +276,14 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     let release: (r: Response) => void = () => {};
     const pays = stubServer({ accounts: () => new Promise<Response>((r) => { release = r; }) as unknown as Response });
     await mount();
-    fireEvent.click(screen.getByRole("button", { name: /^Approve/ }));
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Approve/ })); });
     const dialog = await screen.findByRole("dialog", { name: /pay bill/i });
 
     expect(within(dialog).getByText(/loading accounts/i)).toBeTruthy();
     expect(within(dialog).queryByRole("combobox")).toBeNull();
     expect((within(dialog).getByRole("button", { name: /^Pay/ }) as HTMLButtonElement).disabled).toBe(true);
 
-    release(jsonResponse(200, { items: ACCOUNTS }));
+    await act(async () => { release(jsonResponse(200, { items: ACCOUNTS })); });
     await waitFor(() => expect(within(payDialog()).getByRole("combobox", { name: /pay from/i })).toBeTruthy());
     expect(within(payDialog()).getByRole("combobox", { name: /payment method/i })).toBeTruthy();
     expect(pays).toEqual([]);
@@ -307,8 +304,8 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     expect(within(dialog).queryByText(/sends the method only/i)).toBeNull();
     const pay = within(dialog).getByRole("button", { name: /^Pay/ }) as HTMLButtonElement;
     expect(pay.disabled).toBe(true);
-    fireEvent.click(pay);
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { fireEvent.click(pay); });
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
   });
 
@@ -321,15 +318,14 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     await mount();
     const dialog = await openPay();
     retried = true;
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Retry$/ }));
-
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Retry$/ })); });
     const account = await within(payDialog()).findByRole("combobox", { name: /pay from/i }, { timeout: 8_000 });
     expect(within(payDialog()).queryByText(/couldn't load the payment accounts/i)).toBeNull();
     fireEvent.change(account, { target: { value: "fa_bank" } });
     fireEvent.change(within(payDialog()).getByRole("combobox", { name: /payment method/i }), { target: { value: "bank_transfer" } });
     const pay = within(payDialog()).getByRole("button", { name: /^Pay/ }) as HTMLButtonElement;
     expect(pay.disabled).toBe(false);
-    fireEvent.click(pay);
+    await act(async () => { fireEvent.click(pay); });
     await waitFor(() => expect(pays).toHaveLength(1));
     expect(pays[0].body).toEqual({ paymentAccountId: "fa_bank", paymentMethod: "bank_transfer" });
   });
@@ -344,7 +340,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     expect(within(dialog).getByText(/No payment account in TTD\./)).toBeTruthy();
     expect(within(dialog).queryByRole("combobox", { name: /pay from/i })).toBeNull();
     fireEvent.change(within(dialog).getByRole("combobox", { name: /payment method/i }), { target: { value: "cheque" } });
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ }));
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect(pays).toHaveLength(1));
     expect(pays[0].body).toEqual({ paymentMethod: "cheque" });
   });
@@ -358,7 +354,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
 
     expect(Array.from(select.options).map((o) => o.value)[0]).toBe("fa_cash");
     expect(select.value).toBe("fa_cash");
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ }));
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect(pays).toHaveLength(1));
     expect((pays[0].body as { paymentAccountId?: string }).paymentAccountId).toBe("fa_cash");
   });
@@ -390,15 +386,15 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     expect(within(dialog).queryByRole("combobox", { name: /pay from/i })).toBeNull();
     const pay = within(dialog).getByRole("button", { name: /^Pay/ }) as HTMLButtonElement;
     expect(pay.disabled).toBe(true);
-    fireEvent.click(pay);
-    fireEvent.submit(pay.closest("form") ?? dialog);
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { fireEvent.click(pay); });
+    await act(async () => { fireEvent.submit(pay.closest("form") ?? dialog); });
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
 
-    releaseOther(jsonResponse(200, { items: [acct("fb_bank", "Other bank", "BANK", { businessId: OTHER, isDefault: true })] }));
+    await act(async () => { releaseOther(jsonResponse(200, { items: [acct("fb_bank", "Other bank", "BANK", { businessId: OTHER, isDefault: true })] })); });
     const second = (await within(payDialog()).findByRole("combobox", { name: /pay from/i })) as HTMLSelectElement;
     expect(Array.from(second.options).map((o) => o.value)).toEqual(["fb_bank"]);
-    fireEvent.click(within(payDialog()).getByRole("button", { name: /^Pay/ }));
+    await act(async () => { fireEvent.click(within(payDialog()).getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect(pays).toHaveLength(1));
     expect(pays[0].path).toContain(`/finance/businesses/${OTHER}/bills/`);
     expect((pays[0].body as { paymentAccountId?: string }).paymentAccountId).toBe("fb_bank");
@@ -417,20 +413,20 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     const form = pay.closest("form");
     expect(form, "the dialog is a form, so Enter submits it").not.toBeNull();
 
-    fireEvent.submit(form!);
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { fireEvent.submit(form!); });
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
 
     retried = true;
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Retry$/ }));
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Retry$/ })); });
     await waitFor(() => expect(within(payDialog()).getByText(/loading accounts/i)).toBeTruthy());
-    fireEvent.submit(form!);
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { fireEvent.submit(form!); });
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
 
-    releaseRetry(jsonResponse(200, { items: ACCOUNTS }));
+    await act(async () => { releaseRetry(jsonResponse(200, { items: ACCOUNTS })); });
     await within(payDialog()).findByRole("combobox", { name: /pay from/i });
-    fireEvent.submit(form!);
+    await act(async () => { fireEvent.submit(form!); });
     await waitFor(() => expect(pays).toHaveLength(1));
   });
 
@@ -442,7 +438,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     await mount();
     const dialog = await openPay();
     const before = reads;
-    fireEvent.click(within(dialog).getByRole("button", { name: /^Retry$/ }));
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^Retry$/ })); });
     await waitFor(() => expect(reads).toBeGreaterThan(before));
     await waitFor(() => expect(within(payDialog()).getByRole("button", { name: /^Retry$/ })).toBeTruthy(), { timeout: 8_000 });
 
@@ -450,8 +446,8 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     expect(within(payDialog()).queryByRole("combobox")).toBeNull();
     const pay = within(payDialog()).getByRole("button", { name: /^Pay/ }) as HTMLButtonElement;
     expect(pay.disabled).toBe(true);
-    fireEvent.click(pay);
-    await new Promise((r) => setTimeout(r, 20));
+    await act(async () => { fireEvent.click(pay); });
+    await settle(20); // P297: the wait runs inside act
     expect(pays).toEqual([]);
   });
 
@@ -488,10 +484,13 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     const form = (screen.getByRole("button", { name: /^Pay/ }) as HTMLButtonElement).form!;
 
     // Both land before React re-renders and disables the button: only pay()'s inFlight ref stands between them.
-    form.requestSubmit();
-    form.requestSubmit();
+    // P297: both inside one act, so React re-renders only after both (as before: the inFlight ref is what is pinned)
+    act(() => {
+      form.requestSubmit();
+      form.requestSubmit();
+    });
     await waitFor(() => expect(pays).toHaveLength(1));
-    release(jsonResponse(201, PAID, "Created"));
+    await act(async () => { release(jsonResponse(201, PAID, "Created")); });
     await waitFor(() => expect(onPaid).toHaveBeenCalledTimes(1));
     expect(pays).toHaveLength(1);
   });
@@ -507,7 +506,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     const { rerender } = render(<BillPayDialog businessId={BUSINESS} {...props} />);
     await screen.findByRole("combobox", { name: /pay from/i });
     fireEvent.change(screen.getByRole("combobox", { name: /payment method/i }), { target: { value: "cheque" } });
-    fireEvent.click(screen.getByRole("button", { name: /^Pay/ }));
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect(within(payDialog()).getByText(words)).toBeTruthy());
 
     stored.id = OTHER; // the switch that re-renders the dialog for OTHER
@@ -533,11 +532,11 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     expect(within(payDialog()).queryByRole("combobox", { name: /pay from/i })).toBeNull();
     expect((within(payDialog()).getByRole("button", { name: /^Pay/ }) as HTMLButtonElement).disabled).toBe(true);
 
-    releaseSecond(jsonResponse(200, { items: ACCOUNTS }));
+    await act(async () => { releaseSecond(jsonResponse(200, { items: ACCOUNTS })); });
     const second = (await within(payDialog()).findByRole("combobox", { name: /pay from/i })) as HTMLSelectElement;
     expect(second.value).toBe("fa_cash");
     expect((within(payDialog()).getByRole("combobox", { name: /payment method/i }) as HTMLSelectElement).value).toBe("card");
-    fireEvent.click(within(payDialog()).getByRole("button", { name: /^Pay/ }));
+    await act(async () => { fireEvent.click(within(payDialog()).getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect(pays).toHaveLength(1));
     expect(pays[0].path).toContain(`/bills/${BILL2.id}/pay`);
     expect(pays[0].body).toEqual({ paymentAccountId: "fa_cash", paymentMethod: "card" });
@@ -550,12 +549,12 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     render(<BillPayDialog businessId={BUSINESS} bill={BILL as unknown as Expense} onClose={onClose} onPaid={vi.fn()} />);
     await screen.findByRole("combobox", { name: /pay from/i });
 
-    fireEvent.click(screen.getByRole("button", { name: /^Pay/ }));
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect((screen.getByRole("button", { name: /^Pay/ }) as HTMLButtonElement).disabled).toBe(true));
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     expect(onClose).not.toHaveBeenCalled();
 
-    release(jsonResponse(400, { statusCode: 400, message: "Bill changed status concurrently", error: "Conflict" }, "Conflict"));
+    await act(async () => { release(jsonResponse(400, { statusCode: 400, message: "Bill changed status concurrently", error: "Conflict" }, "Conflict")); });
     await waitFor(() => expect((screen.getByRole("button", { name: /^Pay/ }) as HTMLButtonElement).disabled).toBe(false));
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     expect(onClose).toHaveBeenCalledTimes(1);
@@ -566,7 +565,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
     await mount();
     const approve = screen.getByRole("button", { name: /^Approve/ });
     approve.focus();
-    fireEvent.click(approve);
+    await act(async () => { fireEvent.click(approve); });
     const dialog = await screen.findByRole("dialog", { name: /pay bill/i });
     await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
     await within(dialog).findByRole("combobox", { name: /pay from/i });
@@ -598,12 +597,12 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
       render(<BillPayDialog businessId={BUSINESS} bill={BILL as unknown as Expense} onClose={onClose} onPaid={vi.fn()} />);
       await screen.findByRole("combobox", { name: /pay from/i });
 
-      fireEvent.click(screen.getByRole("button", { name: /^Pay/ }));
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Pay/ })); });
       await waitFor(() => expect((screen.getByRole("button", { name: /^Pay/ }) as HTMLButtonElement).disabled).toBe(true));
       fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
       expect(appEscape).not.toHaveBeenCalled();
 
-      release(jsonResponse(400, { statusCode: 400, message: "Bill changed status concurrently", error: "Conflict" }, "Conflict"));
+      await act(async () => { release(jsonResponse(400, { statusCode: 400, message: "Bill changed status concurrently", error: "Conflict" }, "Conflict")); });
       await waitFor(() => expect((screen.getByRole("button", { name: /^Pay/ }) as HTMLButtonElement).disabled).toBe(false));
       fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
       expect(onClose).toHaveBeenCalledTimes(1);
@@ -623,7 +622,7 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
       </>,
     );
     await screen.findByRole("combobox", { name: /pay from/i });
-    fireEvent.click(screen.getByRole("button", { name: /^Pay/ }));
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Pay/ })); });
     await waitFor(() => expect((screen.getByRole("button", { name: /^Pay/ }) as HTMLButtonElement).disabled).toBe(true));
     const dialog = payDialog();
     expect(dialog.querySelectorAll("select:not([disabled]), button:not([disabled])")).toHaveLength(0);
@@ -639,6 +638,6 @@ describe("EXPENSES-HUB-1: paying a bill asks which account and method (D-168, BU
       expect(notPrevented, `Tab${shiftKey ? " with Shift" : ""} is kept in the dialog`).toBe(false);
       expect(dialog.contains(document.activeElement), "focus is inside the dialog").toBe(true);
     }
-    release(jsonResponse(201, PAID, "Created"));
+    await act(async () => { release(jsonResponse(201, PAID, "Created")); });
   });
 });

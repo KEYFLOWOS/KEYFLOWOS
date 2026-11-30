@@ -15,6 +15,10 @@ import {
 } from "lucide-react";
 import { aiNoteAnalysis, type AiNoteAnalysis } from "@/lib/client";
 
+function computeDueDateIso(dueInDays: number): string {
+  return new Date(Date.now() + dueInDays * 86400000).toISOString();
+}
+
 interface AiNoteIntelligenceProps {
   contactId: string;
   noteBody: string;
@@ -55,7 +59,7 @@ export function AiNoteIntelligence({ contactId, noteBody, noteId, onCreateTask, 
 
   const handleCreateTask = async (item: { title: string; priority: string; dueInDays: number }, index: number) => {
     if (!onCreateTask) return;
-    const dueDate = new Date(Date.now() + item.dueInDays * 86400000).toISOString();
+    const dueDate = computeDueDateIso(item.dueInDays);
     try {
       await onCreateTask(item.title, { priority: item.priority, dueDate });
       setCreatedTasks(prev => new Set(prev).add(index));

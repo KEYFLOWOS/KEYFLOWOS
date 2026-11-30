@@ -32,6 +32,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { InventoryCommandCenter } from "../inventory-command-center";
+import { settle } from "@/test/settle";
 
 const BUSINESS = "biz_1";
 const BASE = `/marketplace/businesses/${BUSINESS}`;
@@ -113,7 +114,7 @@ describe("inventory command center: Mark Received (CRR-P195BD-1)", () => {
     expect(toast.success).not.toHaveBeenCalled();
     const reloads = () => calls.filter((c) => c.method === "GET" && c.pathname.endsWith(`${BASE}/purchase-orders`)).length;
     const before = reloads();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(reloads()).toBe(before);
     expect(screen.getByRole("button", { name: /Mark Received/ })).toBeInTheDocument();
   });

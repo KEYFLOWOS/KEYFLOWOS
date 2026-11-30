@@ -10,7 +10,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 import type { ExpenseBudget, ExpenseCategory, RecurringExpense } from "@/lib/client";
 
 const ZONES: Record<string, string> = vi.hoisted(() => ({ biz_A: "America/Port_of_Spain", biz_B: "America/Port_of_Spain" } as Record<string, string>));
@@ -69,6 +69,7 @@ import { toast } from "sonner";
 import { useExpensesData } from "../components/use-expenses-data";
 import ExpensesInboxPage from "../page";
 import { renderHook } from "@testing-library/react";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS: Record<string, ExpenseCategory[]> = {
@@ -138,7 +139,8 @@ const LONG = { timeout: 10000 };
 async function pageFor(view?: "Categories" | "Recurring") {
   render(<ExpensesInboxPage />);
   await waitFor(() => expect(client.fetchExpenses).toHaveBeenCalledWith("biz_A", expect.anything()), LONG);
-  if (view) fireEvent.click(await screen.findByRole("tab", { name: view }, LONG));
+  // P297: the view's panel mounts and starts its reads inside act
+  if (view) await clickAndSettle(await screen.findByRole("tab", { name: view }, LONG));
 }
 
 describe("R24b: the data hook's secondary reads, in the client's real failure shape", () => {
@@ -190,7 +192,7 @@ describe("R24b: the page says a refused categories read where categories show", 
     expect(screen.queryByText("No categories yet")).toBeNull();
     const before = client.fetchExpenseCategories.mock.calls.length;
     client.fetchExpenseCategories.mockImplementation(async (b: string) => ok(CATS[b] ?? []));
-    fireEvent.click(screen.getAllByRole("button", { name: "Retry" })[0]);
+    await clickAndSettle(screen.getAllByRole("button", { name: "Retry" })[0]);
     await waitFor(() => expect(client.fetchExpenseCategories.mock.calls.length).toBeGreaterThan(before));
     await waitFor(() => expect(screen.queryByText(/Couldn't load expense categories/)).toBeNull());
   }, 30000);
@@ -202,7 +204,7 @@ describe("R24b: the page says a refused categories read where categories show", 
   it("the category filter says it", async () => {
     client.fetchExpenseCategories.mockResolvedValue(refusedAnswer());
     await pageFor();
-    fireEvent.click(await screen.findByRole("button", { name: "Filters" }, LONG));
+    await clickAndSettle(await screen.findByRole("button", { name: "Filters" }, LONG));
     const filters = document.getElementById("expenses-filters")!;
     await waitFor(() => expect(filters.textContent).toMatch(/Couldn't load expense categories/));
   }, 30000);
@@ -210,19 +212,20 @@ describe("R24b: the page says a refused categories read where categories show", 
     client.fetchExpenseCategories.mockResolvedValue(refusedAnswer());
     await pageFor("Recurring");
     expect(await screen.findByText(/Couldn't load expense categories/, {}, LONG)).toBeTruthy();
+    await settle(); // P297: the page's other reads (the recurring list) land inside act, before the test ends
   }, 30000);
   it("the Add expense sheet says it under Category, and says the refused links", async () => {
     client.fetchExpenseCategories.mockResolvedValue(refusedAnswer());
     client.fetchProjects.mockResolvedValue(refusedAnswer());
     await pageFor();
-    fireEvent.click((await screen.findAllByRole("button", { name: /add expense/i }, LONG))[0]);
+    await clickAndSettle((await screen.findAllByRole("button", { name: /add expense/i }, LONG))[0]);
     const dialog = await screen.findByRole("dialog", {}, LONG);
     await waitFor(() => expect(dialog.textContent).toMatch(/Couldn't load expense categories/));
     expect(dialog.textContent).toMatch(/Couldn't load the projects, services and contacts to link/);
   }, 30000);
   it("the Add expense sheet: control, nothing says it failed", async () => {
     await pageFor();
-    fireEvent.click((await screen.findAllByRole("button", { name: /add expense/i }, LONG))[0]);
+    await clickAndSettle((await screen.findAllByRole("button", { name: /add expense/i }, LONG))[0]);
     const dialog = await screen.findByRole("dialog", {}, LONG);
     await settle();
     expect(dialog.textContent).not.toMatch(/Couldn't load/);

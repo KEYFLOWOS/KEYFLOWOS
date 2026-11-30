@@ -74,6 +74,7 @@ import { useExpensesData } from "../components/use-expenses-data";
 import ExpensesInboxPage from "../page";
 import { ReadFailureNote } from "../components/read-failure-note";
 import { renderHook } from "@testing-library/react";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS: Record<string, ExpenseCategory[]> = {
@@ -149,10 +150,11 @@ const LONG = { timeout: 10000 };
 async function pageFor(view?: "Categories" | "Recurring") {
   render(<ExpensesInboxPage />);
   await waitFor(() => expect(client.fetchExpenses).toHaveBeenCalledWith("biz_A", expect.anything()), LONG);
-  if (view) fireEvent.click(await screen.findByRole("tab", { name: view }, LONG));
+  // P297: the view's panel mounts and starts its reads inside act
+  if (view) await clickAndSettle(await screen.findByRole("tab", { name: view }, LONG));
 }
 async function openSheet() {
-  fireEvent.click((await screen.findAllByRole("button", { name: /add expense/i }, LONG))[0]);
+  await clickAndSettle((await screen.findAllByRole("button", { name: /add expense/i }, LONG))[0]);
   return screen.findByRole("dialog", {}, LONG);
 }
 const retryIn = (el: HTMLElement) => Array.from(el.querySelectorAll("button")).find((b) => b.textContent === "Retry") as HTMLButtonElement | undefined;
@@ -165,7 +167,7 @@ describe("R25-2: the Recurring list's own read", () => {
     expect(screen.queryByText(/no recurring expenses/i)).toBeNull();
     expect(screen.queryByRole("button", { name: "Add Recurring Expense" })).toBeNull();
     client.fetchRecurringExpenses.mockResolvedValue(ok([SCHEDULE]));
-    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByRole("button", { name: /Run Now/i })).toBeTruthy();
     expect(screen.queryByText(/Couldn't load recurring expenses/)).toBeNull();
   });
@@ -297,7 +299,7 @@ describe("R25-6 (e): each note's Retry reads its block again", () => {
     const before = client.fetchProjects.mock.calls.length;
     client.fetchProjects.mockResolvedValue(ok([]));
     const note = Array.from(dialog.querySelectorAll('[role="status"]')).find((n) => /projects/.test(n.textContent ?? "")) as HTMLElement;
-    fireEvent.click(retryIn(note)!);
+    await clickAndSettle(retryIn(note)!);
     await waitFor(() => expect(client.fetchProjects.mock.calls.length).toBeGreaterThan(before));
   }, 30000);
   it("the sheet's categories Retry reads the categories again", async () => {
@@ -307,17 +309,17 @@ describe("R25-6 (e): each note's Retry reads its block again", () => {
     await waitFor(() => expect(dialog.textContent).toMatch(/Couldn't load expense categories/));
     const before = client.fetchExpenseCategories.mock.calls.length;
     const note = Array.from(dialog.querySelectorAll('[role="status"]')).find((n) => /categories/.test(n.textContent ?? "")) as HTMLElement;
-    fireEvent.click(retryIn(note)!);
+    await clickAndSettle(retryIn(note)!);
     await waitFor(() => expect(client.fetchExpenseCategories.mock.calls.length).toBeGreaterThan(before));
   }, 30000);
   it("the filter's Retry reads the categories again", async () => {
     client.fetchExpenseCategories.mockResolvedValue(refusedAnswer());
     await pageFor();
-    fireEvent.click(await screen.findByRole("button", { name: "Filters" }, LONG));
+    await clickAndSettle(await screen.findByRole("button", { name: "Filters" }, LONG));
     const filters = document.getElementById("expenses-filters")!;
     await waitFor(() => expect(filters.textContent).toMatch(/Couldn't load expense categories/));
     const before = client.fetchExpenseCategories.mock.calls.length;
-    fireEvent.click(retryIn(filters)!);
+    await clickAndSettle(retryIn(filters)!);
     await waitFor(() => expect(client.fetchExpenseCategories.mock.calls.length).toBeGreaterThan(before));
   }, 30000);
   it("the Recurring view's Retry reads the categories again", async () => {
@@ -325,8 +327,9 @@ describe("R25-6 (e): each note's Retry reads its block again", () => {
     await pageFor("Recurring");
     const note = (await screen.findByText(/Couldn't load expense categories/, {}, LONG)).closest('[role="status"]') as HTMLElement;
     const before = client.fetchExpenseCategories.mock.calls.length;
-    fireEvent.click(retryIn(note)!);
+    await clickAndSettle(retryIn(note)!);
     await waitFor(() => expect(client.fetchExpenseCategories.mock.calls.length).toBeGreaterThan(before));
+    await settle(); // P297: the page's other reads (the recurring list) land inside act, before the test ends
   }, 30000);
 });
 
@@ -337,7 +340,7 @@ describe("R25-7: two smaller items", () => {
     render(<ExpenseFormSideSheet businessId="biz_A" categories={[]} editingExpense={null} onClose={vi.fn()} onSaved={vi.fn()} isCurrentBusiness={always} initialKind="bill" />);
     fill("A supplier", "300");
     fireEvent.change(screen.getByPlaceholderText(/tag/i), { target: { value: "urgent" } });
-    fireEvent.click(screen.getByRole("button", { name: "Record bill" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Record bill" }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("its tags were not saved")));
     expect(vi.mocked(toast.error).mock.calls.some(([m]) => /receipt/.test(String(m))), "names a receipt that was never there").toBe(false);
   });
@@ -362,6 +365,7 @@ describe("R25-2 / R25-4: the switch reset and the thrown picker read's generatio
     expect(await screen.findByText(/Couldn't load recurring expenses/)).toBeTruthy();
     ws.bid = "biz_B";
     view.rerender(el("biz_B"));
+    await settle(); // P297: what the switch started lands inside act (B's read never answers: still before it does)
     expect(screen.queryByText(/Couldn't load recurring expenses/), "A's failure said on B").toBeNull();
   });
   it("an older picker read that throws never lands over a newer success", async () => {

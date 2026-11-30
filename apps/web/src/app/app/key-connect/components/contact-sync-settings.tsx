@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Users,
   RefreshCw,
@@ -114,6 +115,19 @@ function formatTimeAgo(dateStr: string | null): string {
 interface ContactSyncSettingsProps {
   businessId: string;
   type: "google_contacts" | "outlook_contacts";
+}
+
+function DisconnectedContactSyncState({ providerLabel }: { providerLabel: string }) {
+  const router = useRouter();
+  return (
+    <EmptyState
+      icon={Users}
+      title={`${providerLabel} isn’t connected`}
+      description={`Connect ${providerLabel} from Key Connect, then come back to sync.`}
+      actionLabel="Open Key Connect"
+      onAction={() => router.push("/app/key-connect")}
+    />
+  );
 }
 
 export function ContactSyncSettings({ businessId, type }: ContactSyncSettingsProps) {
@@ -300,13 +314,7 @@ export function ContactSyncSettings({ businessId, type }: ContactSyncSettingsPro
       {loading ? (
         <div className="h-72 rounded-2xl bg-muted/10 border border-border/20 animate-pulse" />
       ) : !status?.connected ? (
-        <EmptyState
-          icon={Users}
-          title={`${providerLabel} isn’t connected`}
-          description={`Connect ${providerLabel} from Key Connect, then come back to sync.`}
-          actionLabel="Open Key Connect"
-          onAction={() => (window.location.href = "/app/key-connect")}
-        />
+        <DisconnectedContactSyncState providerLabel={providerLabel} />
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
