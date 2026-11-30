@@ -19,29 +19,33 @@ export function AddDealModal({ open, businessId, stageId, stageName, onCancel, o
   const [contactSearch, setContactSearch] = useState("");
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [contactId, setContactId] = useState<string>("");
-  const [loadingContacts, setLoadingContacts] = useState(false);
+  const [loadedQueryKey, setLoadedQueryKey] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [prevOpen, setPrevOpen] = useState(open);
 
-  useEffect(() => {
+  if (open !== prevOpen) {
+    setPrevOpen(open);
     if (!open) {
       setTitle(""); setValue(""); setContactSearch(""); setContactId(""); setBusy(false); setError(null);
-      return;
+      setLoadedQueryKey(null);
     }
-  }, [open]);
+  }
+
+  const currentQueryKey = `${businessId}:${contactSearch}`;
+  const loadingContacts = open && loadedQueryKey !== currentQueryKey;
 
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    setLoadingContacts(true);
     const handle = setTimeout(async () => {
       const res = await fetchContacts(businessId, { search: contactSearch || undefined, take: 25 });
       if (cancelled) return;
       setContacts(res.data?.contacts ?? []);
-      setLoadingContacts(false);
+      setLoadedQueryKey(currentQueryKey);
     }, 200);
     return () => { cancelled = true; clearTimeout(handle); };
-  }, [open, businessId, contactSearch]);
+  }, [open, businessId, contactSearch, currentQueryKey]);
 
   if (!open) return null;
 

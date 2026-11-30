@@ -117,6 +117,9 @@ beforeEach(() => {
         detailReads += 1;
         return jsonResponse(200, { contact: customer, events: [], notes: [], tasks: [] });
       }
+      // P297: the pickers' list reads answer their real (empty) shapes, not {}
+      if (method === "GET" && url.pathname === `/crm/businesses/${BIZ}/contacts`) return jsonResponse(200, { contacts: [], nextCursor: null, hasMore: false });
+      if (method === "GET" && url.pathname === `/commerce/businesses/${BIZ}/products`) return jsonResponse(200, { data: [], total: 0, page: 1, pageSize: 100, totalPages: 1 });
       return jsonResponse(200, {});
     }),
   );

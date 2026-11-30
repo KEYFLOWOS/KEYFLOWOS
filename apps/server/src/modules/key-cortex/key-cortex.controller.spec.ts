@@ -70,7 +70,8 @@ describe('KeyCortexController new endpoints', () => {
       safety as KeyAutonomySafetyService,
       {} as any, // approvalOrchestrator
       {} as any, // consciousness
-      { findSession: vi.fn(async (id: string) => conversation.getSession(id)) } as any, // session service
+      { findSession: vi.fn(async (id: string) => conversation.getSession!(id)) } as any, // session service
+      undefined as never, // awareness
     );
   });
 

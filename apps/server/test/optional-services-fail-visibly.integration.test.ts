@@ -856,12 +856,12 @@ describe('Gmail OAuth state (R0-07 review)', () => {
   it('ST-2: a signed state is accepted once; the same state replayed is refused, and a fresh state still works', async () => {
     const gmail = await configuredGmail();
 
-    const first = stateOf(gmail.getAuthUrl(ID.biz));
+    const first = stateOf(gmail.getAuthUrl(ID.biz, undefined as never));
     expect(gmail.verifyState(first)).toMatchObject({ businessId: ID.biz, purpose: 'gmail' });
     expect(gmail.verifyState(first)).toBeNull();
     expect(gmail.verifyState(first)).toBeNull();
 
-    const second = stateOf(gmail.getAuthUrl(ID.biz));
+    const second = stateOf(gmail.getAuthUrl(ID.biz, undefined as never));
     expect(gmail.verifyState(second)).toMatchObject({ businessId: ID.biz, purpose: 'gmail' });
     expect(outbound).toEqual([]);
   });

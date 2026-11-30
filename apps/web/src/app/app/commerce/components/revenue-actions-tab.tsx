@@ -97,7 +97,17 @@ export function RevenueActionsTab({
     if (res.data) setItems(res.data.items);
   }, [businessId]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      const res = await fetchRevenueActions(businessId, { status: "PENDING", limit: 100 });
+      if (!cancelled && res.data) setItems(res.data.items);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const grouped = useMemo(() => {
     const buckets: Record<number, RevenueAction[]> = { 1: [], 2: [], 3: [] };

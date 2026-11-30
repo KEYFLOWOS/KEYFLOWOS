@@ -2,12 +2,14 @@
 
 import { DollarSign, TrendingUp, ArrowDownRight, PieChart, FileText, Wallet } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { GeneratedReport } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatCurrency } from "./report-types";
 import { MetricCard, DataTable, NarrativeSection, StatusBadge, CollapsibleSection } from "./shared-components";
 
 export function PnlView({ report }: { report: GeneratedReport }) {
+  const router = useRouter();
   const m = report.metrics;
   const c = report.comparison;
   const revenueItems = Object.entries(m.revenue.byStatus).map(([status, data]) => ({
@@ -82,7 +84,7 @@ export function PnlView({ report }: { report: GeneratedReport }) {
                 title="No expense data"
                 description="No expenses recorded for this period."
                 actionLabel="Go to Expenses"
-                onAction={() => { window.location.href = "/app/expenses"; }}
+                onAction={() => { router.push("/app/expenses"); }}
                 tip="Categorize expenses to see a full breakdown here."
               />
             }

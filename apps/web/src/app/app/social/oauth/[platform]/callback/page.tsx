@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Loader2, CheckCircle2, XCircle } from "lucide-react";
 import { apiPostSimple } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
@@ -27,7 +27,7 @@ interface OAuthMessage {
   error?: string;
 }
 
-function notifyOpener(data: OAuthMessage) {
+function notifyOpener(data: OAuthMessage, onFallbackRedirect: (path: string) => void) {
   try {
     if (window.opener && !window.opener.closed) {
       window.opener.postMessage(data, window.location.origin);
@@ -37,14 +37,14 @@ function notifyOpener(data: OAuthMessage) {
     } else {
       if (data.type === "social-oauth-success") {
         setTimeout(() => {
-          window.location.assign("/app/key-connect?tab=social");
+          onFallbackRedirect("/app/key-connect?tab=social");
         }, 2000);
       }
     }
   } catch {
     if (data.type === "social-oauth-success") {
       setTimeout(() => {
-        window.location.assign("/app/key-connect?tab=social");
+        onFallbackRedirect("/app/key-connect?tab=social");
       }, 2000);
     }
   }
@@ -57,6 +57,7 @@ async function exchangeCode(
   state: string,
   setStatus: (s: CallbackStatus) => void,
   setMessage: (m: string) => void,
+  onFallbackRedirect: (path: string) => void,
 ) {
   try {
     setMessage(`Connecting your ${platformDisplayName(platform)} account...`);
@@ -69,7 +70,7 @@ async function exchangeCode(
     if (res.error) {
       setStatus("error");
       setMessage(res.error);
-      notifyOpener({ type: "social-oauth-error", platform, error: res.error });
+      notifyOpener({ type: "social-oauth-error", platform, error: res.error }, onFallbackRedirect);
       return;
     }
 
@@ -77,23 +78,24 @@ async function exchangeCode(
       setStatus("success");
       const name = res.data.connection?.accountName;
       setMessage(name ? `Connected as ${name}` : `${platformDisplayName(platform)} connected successfully!`);
-      notifyOpener({ type: "social-oauth-success", platform, connection: res.data.connection });
+      notifyOpener({ type: "social-oauth-success", platform, connection: res.data.connection }, onFallbackRedirect);
     } else {
       setStatus("error");
       const errMsg = res.data?.error || "Failed to complete connection";
       setMessage(errMsg);
-      notifyOpener({ type: "social-oauth-error", platform, error: errMsg });
+      notifyOpener({ type: "social-oauth-error", platform, error: errMsg }, onFallbackRedirect);
     }
   } catch (err: unknown) {
     const errMessage = err instanceof Error ? err.message : "An unexpected error occurred";
     setStatus("error");
     setMessage(errMessage);
-    notifyOpener({ type: "social-oauth-error", platform, error: errMessage });
+    notifyOpener({ type: "social-oauth-error", platform, error: errMessage }, onFallbackRedirect);
   }
 }
 
 export default function SocialOAuthCallbackPage() {
   const params = useParams();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [status, setStatus] = useState<CallbackStatus>("processing");
   const [message, setMessage] = useState("Completing connection...");
@@ -103,6 +105,7 @@ export default function SocialOAuthCallbackPage() {
     if (processed.current) return;
     processed.current = true;
 
+    const redirectFallback = (path: string) => router.push(path);
     const platform = (params.platform as string || "").toUpperCase();
     const code = searchParams.get("code");
     const state = searchParams.get("state");
@@ -113,21 +116,21 @@ export default function SocialOAuthCallbackPage() {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs external or derived state into local component state
       setStatus("error");
       setMessage(errorDesc || `Authorization was denied or cancelled for ${platform}.`);
-      notifyOpener({ type: "social-oauth-error", platform, error: errorDesc || errorParam });
+      notifyOpener({ type: "social-oauth-error", platform, error: errorDesc || errorParam }, redirectFallback);
       return;
     }
 
     if (!code) {
       setStatus("error");
       setMessage("No authorization code received. Please try again.");
-      notifyOpener({ type: "social-oauth-error", platform, error: "No code received" });
+      notifyOpener({ type: "social-oauth-error", platform, error: "No code received" }, redirectFallback);
       return;
     }
 
     if (!state) {
       setStatus("error");
       setMessage("Missing security token. Please close this window and try connecting again.");
-      notifyOpener({ type: "social-oauth-error", platform, error: "Missing OAuth state" });
+      notifyOpener({ type: "social-oauth-error", platform, error: "Missing OAuth state" }, redirectFallback);
       return;
     }
 
@@ -135,12 +138,12 @@ export default function SocialOAuthCallbackPage() {
     if (!businessId) {
       setStatus("error");
       setMessage("No business context found. Please close this window and try again.");
-      notifyOpener({ type: "social-oauth-error", platform, error: "No business context" });
+      notifyOpener({ type: "social-oauth-error", platform, error: "No business context" }, redirectFallback);
       return;
     }
 
-    void exchangeCode(businessId, platform, code, state, setStatus, setMessage);
-  }, [params.platform, searchParams]);
+    void exchangeCode(businessId, platform, code, state, setStatus, setMessage, redirectFallback);
+  }, [params.platform, searchParams, router]);
 
   return (
     <div className="min-h-[60dvh] flex items-center justify-center bg-background p-4">

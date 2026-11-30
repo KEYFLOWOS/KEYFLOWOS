@@ -293,9 +293,9 @@ async function whileWaitingOnStock(first: () => Promise<any>, second: () => Prom
     { timeout: 20_000, maxWait: 5_000 },
   );
   await held;
-  let firstPromise: Promise<Outcome> = Promise.resolve({ code: 0 });
-  let secondOutcome: Outcome | string = '';
-  let waited = false;
+  let firstPromise: Promise<Outcome>;
+  let secondOutcome: Outcome | string;
+  let waited: boolean;
   try {
     firstPromise = outcomeOf(first());
     waited = await within(5_000, async () => (await waitingSessions()) >= 1);

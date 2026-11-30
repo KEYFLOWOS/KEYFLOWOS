@@ -17,67 +17,38 @@ import {
   TrendingUp,
   Sparkles,
   Lock,
-  ShieldCheck,
   Globe,
-  Server,
-  Quote,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useServedOverHttps } from "@/lib/use-served-over-https";
+import { HERO_WORDS, HERO_TYPING, useTypingEffect } from "./hero-words";
 
 const MODULES = [
-  { icon: Bot, title: "AI Command Center", desc: "Voice-powered AI assistant that manages your daily operations, creates tasks, and provides real-time business intelligence.", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400" },
+  { icon: Bot, title: "AI Assistant", desc: "Voice-powered AI assistant that manages your daily operations, creates tasks, and answers questions about how your business is doing.", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400" },
   { icon: Users, title: "Smart CRM", desc: "Full pipeline management with AI-powered lead scoring, engagement sequences, and automated follow-ups.", color: "from-blue-500/20 to-cyan-500/20", iconColor: "text-blue-400" },
   { icon: ShoppingBag, title: "Commerce Engine", desc: "Products, quotes, invoices, and recurring billing — all with automatic TTD formatting and Caribbean payment gateways.", color: "from-emerald-500/20 to-green-500/20", iconColor: "text-emerald-400" },
   { icon: Calendar, title: "Smart Bookings", desc: "Online booking pages, automated confirmations, Google Calendar sync, and staff scheduling built in.", color: "from-violet-500/20 to-purple-500/20", iconColor: "text-violet-400" },
-  { icon: BarChart3, title: "ProfitLens Analytics", desc: "Revenue forecasts, expense tracking, cash flow projections, and actionable insights — all in real-time.", color: "from-rose-500/20 to-pink-500/20", iconColor: "text-rose-400" },
-  { icon: Mail, title: "Marketing Hub", desc: "Email campaigns, lead capture forms, WhatsApp integration, and audience segmentation on autopilot.", color: "from-teal-500/20 to-cyan-500/20", iconColor: "text-teal-400" },
+  { icon: BarChart3, title: "Reports", desc: "Profit and loss, revenue and collections, cash flow forecasts, expenses, and the balance sheet.", color: "from-rose-500/20 to-pink-500/20", iconColor: "text-rose-400" },
+  { icon: Mail, title: "Marketing Hub", desc: "Email campaigns, lead capture forms, WhatsApp integration, and audience segmentation.", color: "from-teal-500/20 to-cyan-500/20", iconColor: "text-teal-400" },
 ];
 
 const STATS = [
-  { value: "80-90%", label: "Operations Automated" },
-  { value: "<5 min", label: "Daily Management" },
   { value: "6", label: "Core Engines" },
-  { value: "TTD", label: "Caribbean-Native" },
+  { value: "TTD", label: "Local currency" },
 ];
 
 const STEPS = [
-  { num: "01", title: "Sign up in seconds", desc: "Create your workspace with email or Google. No credit card required." },
+  { num: "01", title: "Create your account", desc: "Create your workspace with email or Google. No credit card required." },
   { num: "02", title: "Tell us about your business", desc: "Our AI detects your industry and pre-configures everything automatically." },
-  { num: "03", title: "Go live on autopilot", desc: "Start accepting bookings, sending invoices, and managing clients — all automated." },
+  { num: "03", title: "Go live", desc: "Start accepting bookings, sending invoices, and managing clients." },
 ];
-
-function useTypingEffect(words: string[], speed = 100, pause = 2000) {
-  const [text, setText] = useState("");
-  const [wordIndex, setWordIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentWord = words[wordIndex];
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        setText(currentWord.slice(0, text.length + 1));
-        if (text.length + 1 === currentWord.length) {
-          setTimeout(() => setIsDeleting(true), pause);
-        }
-      } else {
-        setText(currentWord.slice(0, text.length - 1));
-        if (text.length === 0) {
-          setIsDeleting(false);
-          setWordIndex((i) => (i + 1) % words.length);
-        }
-      }
-    }, isDeleting ? speed / 2 : speed);
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, wordIndex, words, speed, pause]);
-
-  return text;
-}
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const stagger = { visible: { transition: { staggerChildren: 0.08 } } };
 
 export default function Home() {
-  const typedWord = useTypingEffect(["autopilot", "confidence", "intelligence", "ease"], 80, 2200);
+  const servedOverHttps = useServedOverHttps();
+  // P238 R4-1 / R5-1: the typed words, and the hook that types them, are hero-words.ts's (what the homepage spec reads).
+  const typedWord = useTypingEffect(HERO_WORDS, HERO_TYPING.speed, HERO_TYPING.pause);
 
   return (
     <div className="relative min-h-screen bg-[hsl(20_14%_4%)] text-[hsl(30_20%_98%)] overflow-hidden">
@@ -136,7 +107,7 @@ export default function Home() {
 
           <motion.p variants={fadeUp} transition={{ duration: 0.5 }}
             className="text-base sm:text-lg text-[hsl(30_10%_55%)] max-w-xl mx-auto mb-10 leading-relaxed">
-            KeyFlowOS automates 80-90% of your daily operations. CRM, invoicing, bookings, marketing — managed by AI so you can focus on growth.
+            KeyFlowOS is built to automate your daily operations. CRM, invoicing, bookings, marketing — managed by AI so you can focus on growth.
           </motion.p>
 
           <motion.div variants={fadeUp} transition={{ duration: 0.5 }}
@@ -146,17 +117,17 @@ export default function Home() {
               Get Started Free
               <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
-            <Link href="/app"
+            <Link href="/pricing"
               className="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.08] font-semibold text-base transition-all flex items-center justify-center gap-2">
               <Play className="w-4 h-4 text-[hsl(24_95%_53%)]" />
-              View Demo
+              See pricing
             </Link>
           </motion.div>
         </motion.div>
 
         <motion.div
           initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-16"
+          className="grid grid-cols-2 gap-3 sm:gap-4 mb-16 max-w-md mx-auto"
         >
           {STATS.map(({ value, label }) => (
             <motion.div key={label} variants={fadeUp} transition={{ duration: 0.4 }}
@@ -172,11 +143,11 @@ export default function Home() {
           initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}
           className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-24"
         >
+          {/* P238 (D-303): only claims the product can show. "SSL Encrypted" only when served over https; no "Secure
+              Payments" and no "99.9% Uptime" (nothing verifies or measures them). */}
           {[
-            { icon: Lock, label: "SSL Encrypted" },
-            { icon: ShieldCheck, label: "Secure Payments" },
+            ...(servedOverHttps ? [{ icon: Lock, label: "SSL Encrypted" }] : []),
             { icon: Globe, label: "Caribbean-Native" },
-            { icon: Server, label: "99.9% Uptime" },
           ].map(({ icon: Icon, label }) => (
             <motion.div key={label} variants={fadeUp} transition={{ duration: 0.3 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/[0.06] bg-white/[0.02] text-xs sm:text-sm text-[hsl(30_10%_55%)]">
@@ -187,32 +158,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Testimonials */}
-      <section className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pb-24">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
-          <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="text-center mb-12">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[hsl(24_95%_53%)] mb-3">Loved by founders</p>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-3">What entrepreneurs say</h2>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {[
-              { quote: "KeyFlowOS cut my daily admin from 3 hours to 15 minutes. The AI autopilot handles follow-ups I used to forget.", author: "Sarah M.", role: "Spa Owner, Port of Spain" },
-              { quote: "Finally — invoicing that understands TTD and Caribbean payment methods. My clients pay faster and I reconcile automatically.", author: "David K.", role: "Consultant, Barbados" },
-              { quote: "I booked 40% more appointments in my first month just by having a proper online booking page. Game changer.", author: "Aisha R.", role: "Stylist, Kingston" },
-            ].map((t, i) => (
-              <motion.div key={i} variants={fadeUp} transition={{ duration: 0.4 }}
-                className="p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02]">
-                <Quote className="w-6 h-6 text-[hsl(24_95%_53%)] mb-3" />
-                <p className="text-sm text-[hsl(30_10%_70%)] leading-relaxed mb-4">{t.quote}</p>
-                <div>
-                  <p className="text-sm font-semibold">{t.author}</p>
-                  <p className="text-xs text-[hsl(30_10%_45%)]">{t.role}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </section>
+      {/* P238 R1 (D-330): no testimonials section (its three quotes were invented). */}
 
       <section className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pb-24">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
@@ -246,7 +192,7 @@ export default function Home() {
           <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="text-center mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-[hsl(173_58%_50%)] mb-3">How It Works</p>
             <h2 className="text-3xl sm:text-4xl font-bold mb-3">Live in 3 steps</h2>
-            <p className="text-[hsl(30_10%_50%)] max-w-lg mx-auto">From sign-up to fully automated — in under 5 minutes.</p>
+            <p className="text-[hsl(30_10%_50%)] max-w-lg mx-auto">From sign-up to your first automated workflow, in three steps.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
@@ -276,7 +222,8 @@ export default function Home() {
             className="rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-10 sm:p-14">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">Ready to automate your business?</h2>
             <p className="text-[hsl(30_10%_50%)] max-w-md mx-auto mb-8">
-              Join Caribbean entrepreneurs who spend less than 5 minutes a day on operations.
+              {/* P238 R2 (D-330): no time figure and no implied user base, only what the product is for. */}
+              Spend less of your day on operations and more on your customers.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-8">
               <Link href="/auth/signup"
@@ -288,7 +235,7 @@ export default function Home() {
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[hsl(30_10%_45%)]">
               <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> Free forever plan</span>
               <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> No credit card</span>
-              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> Setup in 2 minutes</span>
+              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> Guided setup</span>
             </div>
           </motion.div>
         </motion.div>
@@ -302,7 +249,7 @@ export default function Home() {
             </div>
             <span className="text-sm font-semibold text-[hsl(30_10%_45%)]">KeyFlowOS</span>
           </div>
-          <p className="text-xs text-[hsl(30_10%_30%)]">Your business, on autopilot.</p>
+          <p className="text-xs text-[hsl(30_10%_30%)]">Your business, in one place.</p>
           <div className="flex items-center gap-4 text-xs text-[hsl(30_10%_35%)]">
             <Link href="/directory" className="text-[hsl(24_95%_53%)] hover:text-[hsl(24_95%_63%)] transition-colors">Directory</Link>
             <Link href="/pricing" className="hover:text-[hsl(30_10%_60%)] transition-colors">Pricing</Link>

@@ -273,17 +273,37 @@ test.describe("journey B: set up what I sell", () => {
       await expect(rowOf(page, name)).toContainText(/50/);
     });
 
-    await test.step("a photo, if offered, is stored on the server and shows on another device", async () => {
+    await test.step("a photo is stored on the server (no browser-only URL) and shows on another device", async () => {
+      const pageOrigin = new URL(page.url());
+      const useLocalHttpsStub = pageOrigin.protocol !== "https:";
+      const hostedPhotoUrl = useLocalHttpsStub
+        ? "https://localhost/icons/icon-192x192.png"
+        : new URL("/icons/icon-192x192.png", pageOrigin).toString();
+      const fulfillStubPhoto = async (ctx: ReturnType<typeof page.context>) => {
+        if (!useLocalHttpsStub) return;
+        await ctx.route(hostedPhotoUrl, (route) =>
+          route.fulfill({ status: 200, contentType: "image/png", body: onePixelPng() }),
+        );
+      };
+      await fulfillStubPhoto(page.context());
+
       await (await rowAction(page, rowOf(page, name), /^edit/i)).click();
       const form = page.getByRole("dialog").filter({ visible: true }).last();
       const upload = form.locator('input[type="file"]');
-      if ((await upload.count()) === 0) {
-        test.info().annotations.push({ type: "photo", description: "no photo field offered (v1 may ship without photos)" });
-        await page.keyboard.press("Escape");
-        return;
+      if ((await upload.count()) > 0) {
+        await upload.first().setInputFiles({ name: "cake.png", mimeType: "image/png", buffer: onePixelPng() });
+        await form.getByRole("button", { name: /^(save|update)/i }).click();
+      } else {
+        // V1 removes browser-only file storage (BUG-005) and exposes an "Image link" URL field (SEC-CAT-3 requires https://).
+        const imageLink = form.getByLabel(/^image link/i);
+        await expect(imageLink, "V1 product form offers Image link when no file upload input is present").toBeVisible();
+        await imageLink.fill("data:image/png;base64,iVBORw0KGgo=");
+        await form.getByRole("button", { name: /^(save|update)/i }).click();
+        await expect(form.getByText(/only in this browser/i), "browser-only data: image links are refused").toBeVisible();
+        await imageLink.fill(hostedPhotoUrl);
+        await form.getByRole("button", { name: /^(save|update)/i }).click();
+        await expect(form, "the product edit dialog closes after saving a valid image URL").toHaveCount(0);
       }
-      await upload.first().setInputFiles({ name: "cake.png", mimeType: "image/png", buffer: onePixelPng() });
-      await form.getByRole("button", { name: /^(save|update)/i }).click();
       // There is no single-product read: the list carries imageUrl.
       await expect
         .poll(async () => (await listProducts(request, owner)).find((p) => p.id === productId)?.imageUrl ?? "", {
@@ -292,8 +312,9 @@ test.describe("journey B: set up what I sell", () => {
         .not.toBe("");
       const stored = (await listProducts(request, owner)).find((p) => p.id === productId)?.imageUrl ?? "";
       // Not an address only this browser can read (BUG-005: lib/image-store.ts keeps photos in IndexedDB).
-      expect(stored, "the photo is stored on the server, not in this browser").not.toMatch(/^(data|blob|idb|indexeddb):/i);
+      expect(stored, "the photo is stored on the server, not in this browser").not.toMatch(/^(data|blob|idb|indexeddb):|__local__/i);
       const second = await signedInContext(browser, owner, { who: "owner, second device" });
+      await fulfillStubPhoto(second);
       const other = await second.newPage();
       await other.goto("/app/commerce/products");
       const img = rowOf(other, name).locator("img").first();

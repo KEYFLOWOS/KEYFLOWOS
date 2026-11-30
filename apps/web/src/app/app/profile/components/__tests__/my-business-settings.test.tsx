@@ -24,6 +24,7 @@ vi.mock("sonner", () => ({ toast, Toaster: () => null }));
 
 import MyBusinessSection from "../my-business-section";
 import { resetBusinessSettings } from "@/lib/business-settings";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_bsw_profile";
 const OTHER = "biz_bsw_other";
@@ -436,7 +437,7 @@ describe("review round 2 (COR2-1, COR2-2): the keyboard is not dropped, and a pr
     fireEvent.click(retry);
     fireEvent.click(retry);
     await waitFor(() => expect(reads).toBe(2));
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle(10); // P297: the wait runs inside act
     expect(reads).toBe(2);
     release({ status: 200, body: business({ sells: "products" }) });
     await ready();
@@ -461,7 +462,7 @@ describe("review round 4 (COR4-1, COR4-3): recovery never takes the keyboard fro
     answer = { status: 200, body: business({ sells: "products" }) };
     fireEvent(window, new Event("focus"));
     await ready();
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(document.activeElement).toBe(nameInput());
   });
 
@@ -483,7 +484,7 @@ describe("review round 4 (COR4-1, COR4-3): recovery never takes the keyboard fro
     nameInput().focus();
     release({ status: 200, body: business({ sells: "products" }) });
     await ready();
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(document.activeElement).toBe(nameInput());
   });
 

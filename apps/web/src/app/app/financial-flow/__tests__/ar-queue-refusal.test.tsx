@@ -13,7 +13,8 @@
  *   AR-03  both answered: the item is cleared and the queue reloaded, nothing is said
  */
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor, cleanup, fireEvent } from "@testing-library/react";
+import { render, screen, waitFor, cleanup } from "@testing-library/react";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 // The first case imports the whole page cold; the claim is about what the page says, not how fast it loads.
 vi.setConfig({ testTimeout: 20_000 });
@@ -74,7 +75,7 @@ async function pressRemind() {
   const { default: FinancialFlowPage } = await import("../page");
   render(<FinancialFlowPage />);
   await waitFor(() => expect(screen.getByText(SIGNAL.title)).toBeTruthy());
-  fireEvent.click(screen.getByRole("button", { name: /Remind/ }));
+  await clickAndSettle(screen.getByRole("button", { name: /Remind/ }));
 }
 
 describe("Financial Flow: AR Clerk Queue says a refusal (SWP-CENSUS-HIDDEN review COR-HID-1)", () => {

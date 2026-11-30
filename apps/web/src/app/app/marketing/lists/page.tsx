@@ -1,11 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Mail, Users, Send, RefreshCw, Plug, Megaphone, X, Tag, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { SectionCard } from "@/components/ui/section-card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
 import {
   fetchMarketingLists,
@@ -23,6 +25,7 @@ const PROVIDER_LABEL: Record<MarketingProvider, string> = {
 };
 
 export default function MarketingListsPage() {
+  const router = useRouter();
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [connected, setConnected] = useState(false);
@@ -36,6 +39,10 @@ export default function MarketingListsPage() {
   const [pushing, setPushing] = useState(false);
   const [campaigns, setCampaigns] = useState<Record<MarketingProvider, MarketingCampaign[]>>({ mailchimp: [], klaviyo: [] });
   const [triggering, setTriggering] = useState<string | null>(null);
+  const pushDialogRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(Boolean(pushDialog), pushDialogRef, () => {
+    if (!pushing) setPushDialog(null);
+  });
 
   useEffect(() => {
     (async () => {
@@ -169,7 +176,7 @@ export default function MarketingListsPage() {
             title="Connect a marketing provider"
             description="Link Mailchimp or Klaviyo to push your contacts to lists and trigger campaigns directly from Keyflow."
             actionLabel="Connect provider"
-            onAction={() => { window.location.href = "/app/integrations?category=marketing"; }}
+            onAction={() => { router.push("/app/integrations?category=marketing"); }}
             tip="Available providers: Mailchimp, Klaviyo"
           />
         </SectionCard>
@@ -269,7 +276,7 @@ export default function MarketingListsPage() {
       ))}
 
       {pushDialog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
+        <div ref={pushDialogRef} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
           <div className="kf-card kf-radius-lg w-full max-w-md p-5">
             <div className="flex items-start justify-between mb-3">
               <div>

@@ -37,8 +37,27 @@ export default function ExchangeRatesPage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchExchangeRates(businessId);
+        if (!cancelled && res.data) {
+          setRates(res.data.items ?? []);
+          setError(null);
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load exchange rates");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleCreate = async () => {
     if (!businessId || !fromCurrency || !toCurrency || !rate || !date) return;

@@ -1,7 +1,7 @@
 // @keyflow:dormant
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { FileText, UserPlus, Handshake, MessageSquare, Clock, Star, CheckCircle2, XCircle } from "lucide-react";
 import {
@@ -50,25 +50,51 @@ const STATUS_COLORS: Record<string, string> = {
 export function InteractionHistorySection({ businessId, otherBusinessId, otherBusinessName }: InteractionHistoryProps) {
   const [history, setHistory] = useState<IH | null>(null);
   const [reviewable, setReviewable] = useState<ReviewableTransaction[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [reviewTarget, setReviewTarget] = useState<ReviewableTransaction | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const reqSeqRef = useRef(0);
+  const queryKey = businessId && otherBusinessId ? `${businessId}:${otherBusinessId}` : null;
+  const loading = queryKey ? loadedKey !== queryKey : true;
 
   const loadAll = useCallback(async () => {
-    if (!businessId || !otherBusinessId) return;
-    const [h, r] = await Promise.all([
-      fetchInteractionHistory(businessId, otherBusinessId).catch(() => ({ data: null as IH | null })),
-      fetchReviewableTransactions(businessId, otherBusinessId).catch(() => ({ data: [] as ReviewableTransaction[] })),
-    ]);
-    if (h?.data) setHistory(h.data);
-    setReviewable(r?.data ?? []);
-    setLoading(false);
-  }, [businessId, otherBusinessId]);
+    if (!businessId || !otherBusinessId || !queryKey) return;
+    const seq = ++reqSeqRef.current;
+    try {
+      const [h, r] = await Promise.all([
+        fetchInteractionHistory(businessId, otherBusinessId).catch(() => ({ data: null as IH | null })),
+        fetchReviewableTransactions(businessId, otherBusinessId).catch(() => ({ data: [] as ReviewableTransaction[] })),
+      ]);
+      if (seq !== reqSeqRef.current) return;
+      if (h?.data) setHistory(h.data);
+      setReviewable(r?.data ?? []);
+    } finally {
+      if (seq === reqSeqRef.current) setLoadedKey(queryKey);
+    }
+  }, [businessId, otherBusinessId, queryKey]);
 
   useEffect(() => {
-    setLoading(true);
-    loadAll();
-  }, [loadAll]);
+    if (!businessId || !otherBusinessId || !queryKey) return;
+    let cancelled = false;
+    const seq = ++reqSeqRef.current;
+    (async () => {
+      try {
+        const [h, r] = await Promise.all([
+          fetchInteractionHistory(businessId, otherBusinessId).catch(() => ({ data: null as IH | null })),
+          fetchReviewableTransactions(businessId, otherBusinessId).catch(() => ({ data: [] as ReviewableTransaction[] })),
+        ]);
+        if (cancelled || seq !== reqSeqRef.current) return;
+        if (h?.data) setHistory(h.data);
+        setReviewable(r?.data ?? []);
+      } finally {
+        if (!cancelled && seq === reqSeqRef.current) setLoadedKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, otherBusinessId, queryKey]);
 
   const submitReview = async (data: {
     rating: number;

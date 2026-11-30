@@ -258,15 +258,22 @@ function clearDraftFromStorage() {
   try { sessionStorage.removeItem(DRAFT_STORAGE_KEY); } catch {}
 }
 
-function loadCrossModulePrefill(): { body?: string; subject?: string } {
+function peekCrossModulePrefill(): { body?: string; subject?: string } {
   const result: { body?: string; subject?: string } = {};
   try {
     const b = sessionStorage.getItem("kf_composer_body");
     const s = sessionStorage.getItem("kf_composer_subject");
-    if (b) { result.body = b; sessionStorage.removeItem("kf_composer_body"); }
-    if (s) { result.subject = s; sessionStorage.removeItem("kf_composer_subject"); }
+    if (b) result.body = b;
+    if (s) result.subject = s;
   } catch {}
   return result;
+}
+
+function clearCrossModulePrefill() {
+  try {
+    sessionStorage.removeItem("kf_composer_body");
+    sessionStorage.removeItem("kf_composer_subject");
+  } catch {}
 }
 
 export function UnifiedComposer({
@@ -280,27 +287,80 @@ export function UnifiedComposer({
   onClose,
   healthData,
 }: UnifiedComposerProps) {
+  const [initialSeed] = useState(() => {
+    if (editContentId) return null;
+    const prefill = peekCrossModulePrefill();
+    if (prefill.body || prefill.subject) {
+      return { kind: "prefill" as const, prefill };
+    }
+    const draft = loadDraftFromStorage();
+    if (draft && draft.body) {
+      return { kind: "draft" as const, draft };
+    }
+    return null;
+  });
+
   const [step, setStep] = useState<ComposerStep>("compose");
-  const [contentType, setContentType] = useState<ContentTypeOption>(initialContentType);
-  const [body, setBody] = useState(initialBody);
-  const [subject, setSubject] = useState(initialSubject);
+  const [contentType, setContentType] = useState<ContentTypeOption>(() =>
+    initialSeed?.kind === "draft"
+      ? ((initialSeed.draft.contentType as ContentTypeOption) || "social")
+      : initialContentType,
+  );
+  const [body, setBody] = useState(() =>
+    initialSeed?.kind === "prefill"
+      ? (initialSeed.prefill.body ?? initialBody)
+      : initialSeed?.kind === "draft"
+        ? initialSeed.draft.body
+        : initialBody,
+  );
+  const [subject, setSubject] = useState(() =>
+    initialSeed?.kind === "prefill"
+      ? (initialSeed.prefill.subject ?? initialSubject)
+      : initialSeed?.kind === "draft"
+        ? (initialSeed.draft.subject || "")
+        : initialSubject,
+  );
   const [previewText, setPreviewText] = useState("");
-  const [objective, setObjective] = useState("");
-  const [tone, setTone] = useState("");
-  const [audience, setAudience] = useState("all");
-  const [mediaUrls, setMediaUrls] = useState<string[]>([]);
+  const [objective, setObjective] = useState(() =>
+    initialSeed?.kind === "draft" ? (initialSeed.draft.objective || "") : "",
+  );
+  const [tone, setTone] = useState(() =>
+    initialSeed?.kind === "draft" ? (initialSeed.draft.tone || "") : "",
+  );
+  const [audience, setAudience] = useState(() =>
+    initialSeed?.kind === "draft" ? (initialSeed.draft.audience || "all") : "all",
+  );
+  const [mediaUrls, setMediaUrls] = useState<string[]>(() =>
+    initialSeed?.kind === "draft" ? (initialSeed.draft.mediaUrls || []) : [],
+  );
   const [selectedDestinations, setSelectedDestinations] = useState<ChannelDestination[]>([]);
-  const [variants, setVariants] = useState<VariantData[]>([]);
+  const [variants, setVariants] = useState<VariantData[]>(() =>
+    initialSeed?.kind === "draft" && initialSeed.draft.variants?.length
+      ? initialSeed.draft.variants
+      : [],
+  );
   const [showPreview, setShowPreview] = useState(false);
   const [showAiPanel, setShowAiPanel] = useState(false);
-  const [scheduleMode, setScheduleMode] = useState<"now" | "later">("now");
-  const [scheduledAt, setScheduledAt] = useState("");
-  const [timezone, setTimezone] = useState("America/Port_of_Spain");
+  const [scheduleMode, setScheduleMode] = useState<"now" | "later">(() =>
+    initialSeed?.kind === "draft" && initialSeed.draft.scheduleMode
+      ? (initialSeed.draft.scheduleMode as "now" | "later")
+      : "now",
+  );
+  const [scheduledAt, setScheduledAt] = useState(() =>
+    initialSeed?.kind === "draft" && initialSeed.draft.scheduledAt
+      ? initialSeed.draft.scheduledAt
+      : "",
+  );
+  const [timezone, setTimezone] = useState(() =>
+    initialSeed?.kind === "draft" && initialSeed.draft.timezone
+      ? initialSeed.draft.timezone
+      : "America/Port_of_Spain",
+  );
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [savedContentId, setSavedContentId] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
-  const [draftRestored, setDraftRestored] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(() => initialSeed?.kind === "draft");
   const [segmentTags, setSegmentTags] = useState<string[]>([]);
   const [ageGroups, setAgeGroups] = useState<string[]>([]);
   const [emailValidation, setEmailValidation] = useState<import("@/lib/client").EmailValidationResult | null>(null);
@@ -310,90 +370,85 @@ export function UnifiedComposer({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     if (editContentId) {
       void (async () => {
         const res = await getOutboundContent(editContentId, businessId);
-        if (res.data) {
-          const c = res.data;
-          setBody(c.body || "");
-          setSubject(c.subject || "");
-          setObjective(c.objective || "");
-          setTone(c.tone || "");
-          setAudience(c.audience || "all");
-          setMediaUrls(c.mediaUrls || []);
-          setSavedContentId(c.id);
-          if (c.contentType === "campaign_email") setContentType("email");
-          else if (c.contentType === "whatsapp_message") setContentType("messaging");
-          else if (c.contentType === "multi_channel_broadcast") setContentType("multi");
-          else setContentType("social");
+        if (cancelled || !res.data) return;
+        const c = res.data;
+        setBody(c.body || "");
+        setSubject(c.subject || "");
+        setObjective(c.objective || "");
+        setTone(c.tone || "");
+        setAudience(c.audience || "all");
+        setMediaUrls(c.mediaUrls || []);
+        setSavedContentId(c.id);
+        if (c.contentType === "campaign_email") setContentType("email");
+        else if (c.contentType === "whatsapp_message") setContentType("messaging");
+        else if (c.contentType === "multi_channel_broadcast") setContentType("multi");
+        else setContentType("social");
 
-          if (c.deliveries && c.deliveries.length > 0) {
-            const destIds = [...new Set(c.deliveries.map(d => d.destinationId))];
-            const { listChannelDestinations } = await import("@/lib/client");
-            const destRes = await listChannelDestinations(businessId);
-            if (destRes.data) {
-              const restored = destRes.data.filter(d => destIds.includes(d.id));
-              if (restored.length > 0) setSelectedDestinations(restored);
-            }
+        if (c.deliveries && c.deliveries.length > 0) {
+          const destIds = [...new Set(c.deliveries.map(d => d.destinationId))];
+          const { listChannelDestinations } = await import("@/lib/client");
+          const destRes = await listChannelDestinations(businessId);
+          if (!cancelled && destRes.data) {
+            const restored = destRes.data.filter(d => destIds.includes(d.id));
+            if (restored.length > 0) setSelectedDestinations(restored);
           }
+        }
 
-          if (c.variants && c.variants.length > 0) {
-            const meta = (v: typeof c.variants[0]) => (v.metadata || {}) as Record<string, string>;
-            setVariants(c.variants.map(v => ({
-              destinationId: v.destinationId,
-              platform: v.platform,
-              textBody: v.body || c.body || "",
-              subject: v.subject || meta(v).subject,
-              previewText: meta(v).previewText,
-              hashtags: meta(v).hashtags,
-              customized: true,
-            })));
-          }
+        if (cancelled) return;
 
-          if (c.scheduledAt) {
-            setScheduleMode("later");
-            setScheduledAt(new Date(c.scheduledAt).toISOString().slice(0, 16));
-          }
-          if (c.timezone) setTimezone(c.timezone);
+        if (c.variants && c.variants.length > 0) {
+          const meta = (v: typeof c.variants[0]) => (v.metadata || {}) as Record<string, string>;
+          setVariants(c.variants.map(v => ({
+            destinationId: v.destinationId,
+            platform: v.platform,
+            textBody: v.body || c.body || "",
+            subject: v.subject || meta(v).subject,
+            previewText: meta(v).previewText,
+            hashtags: meta(v).hashtags,
+            customized: true,
+          })));
+        }
 
-          setDraftRestored(true);
+        if (c.scheduledAt) {
+          setScheduleMode("later");
+          setScheduledAt(new Date(c.scheduledAt).toISOString().slice(0, 16));
+        }
+        if (c.timezone) setTimezone(c.timezone);
+
+        setDraftRestored(true);
+      })();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (initialSeed?.kind === "prefill") {
+      clearCrossModulePrefill();
+    } else if (
+      initialSeed?.kind === "draft" &&
+      initialSeed.draft.selectedDestinationIds &&
+      initialSeed.draft.selectedDestinationIds.length > 0
+    ) {
+      const destIds = initialSeed.draft.selectedDestinationIds;
+      void (async () => {
+        const { listChannelDestinations } = await import("@/lib/client");
+        const destRes = await listChannelDestinations(businessId);
+        if (!cancelled && destRes.data) {
+          const restored = destRes.data.filter(d => destIds.includes(d.id));
+          if (restored.length > 0) setSelectedDestinations(restored);
         }
       })();
-      return;
     }
 
-    const prefill = loadCrossModulePrefill();
-    if (prefill.body) setBody(prefill.body);
-    if (prefill.subject) setSubject(prefill.subject);
-
-    if (!prefill.body && !prefill.subject) {
-      const draft = loadDraftFromStorage();
-      if (draft && draft.body) {
-        setBody(draft.body);
-        setSubject(draft.subject || "");
-        setObjective(draft.objective || "");
-        setTone(draft.tone || "");
-        setAudience(draft.audience || "all");
-        setContentType((draft.contentType as ContentTypeOption) || "social");
-        setMediaUrls(draft.mediaUrls || []);
-        if (draft.variants && draft.variants.length > 0) setVariants(draft.variants);
-        if (draft.scheduleMode) setScheduleMode(draft.scheduleMode as "now" | "later");
-        if (draft.scheduledAt) setScheduledAt(draft.scheduledAt);
-        if (draft.timezone) setTimezone(draft.timezone);
-        if (draft.selectedDestinationIds && draft.selectedDestinationIds.length > 0) {
-          void (async () => {
-            const { listChannelDestinations } = await import("@/lib/client");
-            const destRes = await listChannelDestinations(businessId);
-            if (destRes.data) {
-              const restored = destRes.data.filter(d => draft.selectedDestinationIds!.includes(d.id));
-              if (restored.length > 0) setSelectedDestinations(restored);
-            }
-          })();
-        }
-        setDraftRestored(true);
-      }
-    }
-  }, [editContentId, businessId]);
+    return () => {
+      cancelled = true;
+    };
+  }, [editContentId, businessId, initialSeed]);
 
   useEffect(() => {
     if (body.trim()) {

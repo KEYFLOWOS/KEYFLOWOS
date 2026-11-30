@@ -24,6 +24,7 @@ import {
   Wallet,
 } from "lucide-react";
 import NextLink from "next/link";
+import { useRouter } from "next/navigation";
 import { EmptyState } from "@/components/ui/empty-state";
 import type { Service, StaffMember, Booking } from "./bookings-types";
 import { formatAmount } from "../../commerce/utils/commerce-utils";
@@ -870,6 +871,21 @@ function DependencyWarning({ message, actionLabel, onAction }: { message: string
   );
 }
 
+function EmptyServicesState({ loading }: { loading: boolean }) {
+  const router = useRouter();
+  return (
+    <EmptyState
+      icon={Briefcase}
+      title="No services yet"
+      description={loading ? "Loading services..." : "Add services from your Store to start accepting bookings."}
+      actionLabel={loading ? undefined : "Go to Store"}
+      actionIcon={Briefcase}
+      onAction={loading ? undefined : () => { router.push("/app/store?tab=products"); }}
+      tip={loading ? undefined : "Services define what your clients can book — set pricing, duration, and availability."}
+    />
+  );
+}
+
 export default function CatalogCapacityTab({
   services,
   staff,
@@ -1063,15 +1079,7 @@ export default function CatalogCapacityTab({
           )}
 
           {services.length === 0 ? (
-            <EmptyState
-              icon={Briefcase}
-              title="No services yet"
-              description={loading ? "Loading services..." : "Add services from your Store to start accepting bookings."}
-              actionLabel={loading ? undefined : "Go to Store"}
-              actionIcon={Briefcase}
-              onAction={loading ? undefined : () => { window.location.href = "/app/store?tab=products"; }}
-              tip={loading ? undefined : "Services define what your clients can book — set pricing, duration, and availability."}
-            />
+            <EmptyServicesState loading={loading} />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
               {services.map((service) => {

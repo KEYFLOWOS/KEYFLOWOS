@@ -20,9 +20,9 @@ import { test, expect, API_URL, settle } from "./journeys/journey-helpers";
  * request and the PUT it names (a localhost address: the harness fails any request that leaves localhost).
  * Everything after the upload (the expense save, the reload, the re-read) is the real API and database.
  *
- * Not asserted: that the image loads. No server route serves /objects/... (CONTRADICTION on issue #80,
- * comment 7199263047), so the stored path answers nothing yet for anyone. The read from another session is the
- * pending case below, named for server row P222 (an authenticated, business-scoped receipt read route).
+ * Not asserted: that the image loads in a second session. Server P222 (FU-RECEIPT-READ-ROUTE, PR #287) is live on
+ * main, while the web expense detail UI still displays RECEIPT_STORED_NOTE until the web receipt-viewer packet wires
+ * the UI to that route.
  *
  * Live only (E2E_LIVE=1, a production build, a real API and database: the journey harness's fixtures, README in
  * e2e/journeys); without E2E_LIVE every case is skipped. Run it in the "chromium" project.
@@ -140,19 +140,11 @@ for (const vp of VIEWPORTS) {
         await page.waitForURL(new RegExp(`/app/expenses/${stored}$`), { timeout: 30_000 });
         await expect(page.getByText(/receipt stored — viewing isn't available yet/i).first(), "the detail page says the receipt is stored").toBeVisible();
         const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-        expect(hrefs, "nothing links the stored path, which no route serves yet (P222)").not.toContain(`${API_URL}${storage.objectPath}`);
+        expect(hrefs, "nothing links the raw /objects/ path while the detail UI shows RECEIPT_STORED_NOTE").not.toContain(`${API_URL}${storage.objectPath}`);
         const reread = await request.get(`${API_URL}/expenses/businesses/${owner.businessId}/expenses/${stored}`, { headers: { Authorization: `Bearer ${owner.token}` } });
         expect(reread.status()).toBe(200);
         expect(((await reread.json()) as { receiptUrl?: string }).receiptUrl, "the API re-read holds the path").toBe(`${API_URL}${storage.objectPath}`);
       });
     });
-
-    test(
-      "another session sees the receipt image (pending server row P222: an authenticated, business-scoped receipt read route)",
-      { tag: "@pending-P222" },
-      async () => {
-        test.fixme(true, "P222: no server route serves /objects/...; issue #80 CONTRADICTION 7199263047. Unblock when P222 lands.");
-      },
-    );
   });
 }

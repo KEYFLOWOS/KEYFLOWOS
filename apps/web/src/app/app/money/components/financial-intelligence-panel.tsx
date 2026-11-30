@@ -68,6 +68,66 @@ interface ExpenseBreakdownDto {
   items: Array<{ category: string; amount: number; budget: number }>;
 }
 
+async function fetchFinancialIntelligence(businessId: string) {
+  const [forecastRes, insightRes, breakdownRes, overviewRes] = await Promise.all([
+    apiGet<ForecastDto>(`/finance/businesses/${businessId}/cashflow-forecast?days=180`),
+    apiGet<InsightStripDto>(`/finance/businesses/${businessId}/intelligence/insight`),
+    apiGet<ExpenseBreakdownDto>(`/finance/businesses/${businessId}/expense-breakdown`),
+    apiGet<OverviewDto>(`/finance/businesses/${businessId}/overview`),
+  ]);
+
+  let predictions: CashflowPrediction[] | null = null;
+  if (forecastRes.data) {
+    const months = new Map<string, { projected: number; conservative: number; optimistic: number }>();
+    const pushMonth = (dateStr: string, key: "projected" | "conservative" | "optimistic", value: number) => {
+      const d = new Date(dateStr);
+      const label = d.toLocaleDateString("default", { month: "short" });
+      const existing = months.get(label) ?? { projected: 0, conservative: 0, optimistic: 0 };
+      existing[key] = Math.round(value);
+      months.set(label, existing);
+    };
+
+    forecastRes.data.scenarios.expected.forEach((p) => pushMonth(p.date, "projected", p.cash));
+    forecastRes.data.scenarios.conservative.forEach((p) => pushMonth(p.date, "conservative", p.cash));
+    forecastRes.data.scenarios.optimistic.forEach((p) => pushMonth(p.date, "optimistic", p.cash));
+
+    predictions = Array.from(months.entries())
+      .map(([month, values]) => ({ month, ...values }))
+      .slice(0, 6);
+  }
+
+  let insights: FinancialInsight[] | null = null;
+  if (insightRes.data) {
+    const type: FinancialInsight["type"] = insightRes.data.source === "ai" ? "prediction" : "risk";
+    insights = [
+      {
+        id: "insight-1",
+        type,
+        title: insightRes.data.headline,
+        description: insightRes.data.body,
+        impact: "AI-generated",
+        actionLabel: "Review",
+      },
+    ];
+  }
+
+  let expenses: ExpenseCategory[] | null = null;
+  if (breakdownRes.data?.items) {
+    expenses = breakdownRes.data.items.map((item) => {
+      const previousBudget = item.budget || item.amount * 1.05;
+      const trend = previousBudget ? Math.round(((item.amount - previousBudget) / previousBudget) * 100) : 0;
+      return { ...item, trend };
+    });
+  }
+
+  return {
+    overview: overviewRes.data ?? null,
+    predictions,
+    insights,
+    expenses,
+  };
+}
+
 export function FinancialIntelligencePanel() {
   const businessId = getStoredBusinessId();
   const [loading, setLoading] = useState(true);
@@ -78,64 +138,22 @@ export function FinancialIntelligencePanel() {
   const [overview, setOverview] = useState<OverviewDto | null>(null);
   const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
 
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setError(null);
+  }
+
   const load = async () => {
     if (!businessId) return;
     setLoading(true);
     setError(null);
     try {
-      const [forecastRes, insightRes, breakdownRes, overviewRes] = await Promise.all([
-        apiGet<ForecastDto>(`/finance/businesses/${businessId}/cashflow-forecast?days=180`),
-        apiGet<InsightStripDto>(`/finance/businesses/${businessId}/intelligence/insight`),
-        apiGet<ExpenseBreakdownDto>(`/finance/businesses/${businessId}/expense-breakdown`),
-        apiGet<OverviewDto>(`/finance/businesses/${businessId}/overview`),
-      ]);
-
-      if (overviewRes.data) setOverview(overviewRes.data);
-
-      if (forecastRes.data) {
-        const months = new Map<string, { projected: number; conservative: number; optimistic: number }>();
-        const pushMonth = (dateStr: string, key: "projected" | "conservative" | "optimistic", value: number) => {
-          const d = new Date(dateStr);
-          const label = d.toLocaleDateString("default", { month: "short" });
-          const existing = months.get(label) ?? { projected: 0, conservative: 0, optimistic: 0 };
-          existing[key] = Math.round(value);
-          months.set(label, existing);
-        };
-
-        forecastRes.data.scenarios.expected.forEach((p) => pushMonth(p.date, "projected", p.cash));
-        forecastRes.data.scenarios.conservative.forEach((p) => pushMonth(p.date, "conservative", p.cash));
-        forecastRes.data.scenarios.optimistic.forEach((p) => pushMonth(p.date, "optimistic", p.cash));
-
-        const merged = Array.from(months.entries()).map(([month, values]) => ({
-          month,
-          ...values,
-        }));
-        setPredictions(merged.slice(0, 6));
-      }
-
-      if (insightRes.data) {
-        const type: FinancialInsight["type"] = insightRes.data.source === "ai" ? "prediction" : "risk";
-        setInsights([
-          {
-            id: "insight-1",
-            type,
-            title: insightRes.data.headline,
-            description: insightRes.data.body,
-            impact: "AI-generated",
-            actionLabel: "Review",
-          },
-        ]);
-      }
-
-      if (breakdownRes.data?.items) {
-        const items = breakdownRes.data.items.map((item) => {
-          const previousBudget = item.budget || item.amount * 1.05;
-          const trend = previousBudget ? Math.round(((item.amount - previousBudget) / previousBudget) * 100) : 0;
-          return { ...item, trend };
-        });
-        setExpenses(items);
-      }
-
+      const result = await fetchFinancialIntelligence(businessId);
+      if (result.overview) setOverview(result.overview);
+      if (result.predictions) setPredictions(result.predictions);
+      if (result.insights) setInsights(result.insights);
+      if (result.expenses) setExpenses(result.expenses);
       setLastRefresh(new Date());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load financial intelligence");
@@ -145,9 +163,34 @@ export function FinancialIntelligencePanel() {
   };
 
   useEffect(() => {
-    load();
-    const interval = setInterval(load, 5 * 60 * 1000);
-    return () => clearInterval(interval);
+    if (!businessId) return;
+    let cancelled = false;
+    const run = async () => {
+      try {
+        const result = await fetchFinancialIntelligence(businessId);
+        if (cancelled) return;
+        if (result.overview) setOverview(result.overview);
+        if (result.predictions) setPredictions(result.predictions);
+        if (result.insights) setInsights(result.insights);
+        if (result.expenses) setExpenses(result.expenses);
+        setError(null);
+        setLastRefresh(new Date());
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load financial intelligence");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void run();
+    const interval = setInterval(() => {
+      void run();
+    }, 5 * 60 * 1000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
   }, [businessId]);
 
   const maxProjected = useMemo(

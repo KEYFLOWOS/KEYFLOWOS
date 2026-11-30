@@ -97,7 +97,7 @@ export default defineConfig({
   expect: { timeout: LIVE ? 15_000 : 5_000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI && !LIVE ? 1 : 0,
+  retries: 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? [["github"], ["list"]] : [["list"]],
   use: {

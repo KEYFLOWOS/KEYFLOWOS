@@ -53,6 +53,7 @@ vi.mock("@/lib/client", async (importOriginal) => {
 
 import NewInvoicePage from "../new/page";
 import EditInvoicePage from "../[id]/edit/page";
+import { settle } from "@/test/settle";
 
 function jsonResponse(status: number, body: unknown): Response {
   const text = JSON.stringify(body);
@@ -117,7 +118,7 @@ describe("SWP-INV-FORM-UX: the invoice forms", () => {
     fireEvent.click(screen.getByRole("button", { name: /save draft/i }));
     expect(await screen.findByText(/choose a client/i)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button", { name: /save & send/i })[0]!);
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(server.writes()).toEqual([]);
     expect(nav.push).not.toHaveBeenCalled();
   });
@@ -129,7 +130,7 @@ describe("SWP-INV-FORM-UX: the invoice forms", () => {
     fireEvent.change(clientSelect(), { target: { value: "" } });
     fireEvent.click(screen.getAllByRole("button", { name: /save changes/i })[0]!);
     expect(await screen.findByText(/choose a client/i)).toBeInTheDocument();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(server.writes()).toEqual([]);
   });
 
@@ -197,7 +198,7 @@ describe("SWP-INV-FORM-UX: the invoice forms", () => {
     await fillFirstLine("Consulting", "2", "100");
     fireEvent.click(screen.getAllByRole("button", { name: /save & send/i })[0]!);
     expect(await screen.findByText(/choose a client/i)).toBeInTheDocument();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(server.writes()).toEqual([]);
   });
 });

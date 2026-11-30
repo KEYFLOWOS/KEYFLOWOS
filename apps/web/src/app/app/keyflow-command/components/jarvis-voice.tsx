@@ -68,8 +68,8 @@ export default function JarvisVoice({ businessId, pageContext }: Props) {
   const [active, setActive] = useState(false);
   const [recording, setRecording] = useState(false);
   const [thinking, setThinking] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [voice, setVoice] = useState<KeyVoiceKey>("alloy");
+  const [muted, setMuted] = useState(() => loadLocalSettings().muted);
+  const [voice, setVoice] = useState<KeyVoiceKey>(() => loadLocalSettings().voice);
   const [turns, setTurns] = useState<VoiceTurn[]>([]);
   const [inputText, setInputText] = useState("");
 
@@ -82,14 +82,14 @@ export default function JarvisVoice({ businessId, pageContext }: Props) {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sessionIdRef = useRef<string | null>(null);
 
-  // Seed voice/muted from localStorage immediately, then overlay cloud preference
+  // Overlay cloud preference over localStorage defaults
   useEffect(() => {
+    let cancelled = false;
     const local = loadLocalSettings();
-    setVoice(local.voice);
-    setMuted(local.muted);
 
     fetchVoicePreferences(businessId)
       .then((res) => {
+        if (cancelled) return;
         const prefs = res.data;
         if (!prefs || prefs.length === 0) return;
         const pref = prefs.find((p) => p.isDefault) ?? prefs[0];
@@ -111,6 +111,10 @@ export default function JarvisVoice({ businessId, pageContext }: Props) {
       .catch(() => {
         // cloud preference optional; local settings remain
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
 
   // Keep localStorage in sync when user changes voice/mute inside Jarvis

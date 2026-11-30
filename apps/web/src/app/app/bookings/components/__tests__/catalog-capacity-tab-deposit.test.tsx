@@ -136,7 +136,6 @@ describe("Bookings > Setup: a service's deposit (SWP-SERVICE-DEPOSIT, BUG-048)",
   beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(404, { message: "Not stubbed" }, "Not Found")));
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
