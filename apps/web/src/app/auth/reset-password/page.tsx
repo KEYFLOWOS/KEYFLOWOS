@@ -107,6 +107,12 @@ function ResetPasswordInner() {
         body: JSON.stringify({ accessToken, password }),
       });
       const json = await res.json().catch(() => null);
+      if (res.status === 429 || json?.code === "rate_limited") {
+        // P319 R3: the server's 429 says "a few minutes"; this throttle's windows are 60 minutes (auth-security.service.ts RESET_IP).
+        setError("Too many attempts. Wait up to an hour and try again.");
+        setStatus("ready");
+        return;
+      }
       if (!res.ok) {
         const msg = (json?.message || json?.msg || json?.error_description || "Could not update password.") as string;
         if (/expired|invalid/i.test(msg)) {
@@ -136,7 +142,7 @@ function ResetPasswordInner() {
             </div>
             <div>
               <h1 className="text-xl font-semibold text-white">Set a new password</h1>
-              <p className="text-xs text-slate-400">Choose a password you haven&apos;t used before.</p>
+              <p className="text-xs text-slate-400">Choose a new password.</p>
             </div>
           </div>
 

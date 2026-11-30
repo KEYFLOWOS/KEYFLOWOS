@@ -287,6 +287,36 @@ export interface ManualSetup {
   finish: (event: FormEvent<HTMLFormElement>) => Promise<void>;
 }
 
+/**
+ * SWP-PUBLIC-SITE-MINOR (BUG-076, ruling A): the currency picked on /pricing and kept by a successful sign-up
+ * (auth/signup/page.tsx, under this key, with that sign-up's email), when it is TTD or USD; anything else is no
+ * choice. A business is created in the server's default currency, so in this step the carried choice wins over what
+ * the server holds, until the owner's profile is saved (then the business holds their own choice) or setup finishes.
+ * P371 R1 (one device, two people): it is applied only when the signed-in member (GET /identity/me) has the email it
+ * was kept with; for anyone else it is ignored and cleared. The owner sees it in the select and can change it (D-242).
+ */
+const SIGNUP_CHOICE_KEY = "kf_signup_choice";
+
+const sameEmail = (a: unknown, b: unknown) =>
+  typeof a === "string" && typeof b === "string" && a.trim().toLowerCase() !== "" && a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** The kept choice: its currency (TTD or USD) and the email it was kept with; null when there is none to use. */
+function keptChoice(): { currency: string; email: string } | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const choice = JSON.parse(window.localStorage.getItem(SIGNUP_CHOICE_KEY) ?? "null") as { currency?: unknown; email?: unknown } | null;
+    if (!choice || typeof choice !== "object") return null;
+    const { currency, email } = choice;
+    return typeof currency === "string" && SETUP_CURRENCIES.includes(currency) && typeof email === "string" && email.trim() ? { currency, email } : null;
+  } catch {
+    return null;
+  }
+}
+
+function dropCarriedChoice() {
+  if (typeof window !== "undefined") window.localStorage.removeItem(SIGNUP_CHOICE_KEY);
+}
+
 /** The manual step's state. The page holds it, so a step change keeps it. */
 export function useManualSetup(): ManualSetup {
   const router = useRouter();
@@ -295,6 +325,9 @@ export function useManualSetup(): ManualSetup {
   // business creation); the writes must not follow it to a business whose
   // profile this form never showed.
   const [businessId] = useState<string | null>(getStoredBusinessId);
+  // The currency carried from /pricing (ruling A), once GET /identity/me says the signed-in member is the person
+  // whose sign-up kept it (P371 R1). Until then, and for anyone else, nothing is carried.
+  const carriedRef = useRef<string | null>(null);
   const [profile, setProfile] = useState<MinimalBusinessProfile>(() => ({
     name: "",
     currency: "",
@@ -337,7 +370,7 @@ export function useManualSetup(): ManualSetup {
       if (editedRef.current) return;
       setProfile((current) => ({
         name: data.name ?? current.name,
-        currency: data.currency ?? current.currency,
+        currency: carriedRef.current ?? data.currency ?? current.currency,
         timezone: data.timezone || current.timezone,
       }));
     });
@@ -345,6 +378,25 @@ export function useManualSetup(): ManualSetup {
       cancelled = true;
     };
   }, [businessId]);
+
+  useEffect(() => {
+    const choice = keptChoice();
+    if (!choice) return;
+    let cancelled = false;
+    void fetchMe().then(({ data }) => {
+      if (cancelled) return;
+      if (!sameEmail(data?.email, choice.email)) {
+        // Someone else's choice (or no member to compare): never applied, and not left for the next person.
+        dropCarriedChoice();
+        return;
+      }
+      carriedRef.current = choice.currency;
+      if (!editedRef.current) setProfile((current) => ({ ...current, currency: choice.currency }));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const update = (field: MinimalProfileField) => (value: string) => {
     editedRef.current = true;
@@ -387,6 +439,8 @@ export function useManualSetup(): ManualSetup {
       { stored: storedRef.current, storedSells: storedSellsRef.current, ownerId: ownerIdRef.current },
       () => {
         storedRef.current = clean;
+        // Saved: the business now holds the owner's own choice.
+        dropCarriedChoice();
         if (answer) {
           storedSellsRef.current = answer;
           setStoredSells(answer);
@@ -400,6 +454,7 @@ export function useManualSetup(): ManualSetup {
       return;
     }
 
+    dropCarriedChoice();
     router.replace("/app/command-center");
   };
 
