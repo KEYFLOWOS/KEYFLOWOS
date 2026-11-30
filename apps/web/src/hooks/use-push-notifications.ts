@@ -111,7 +111,11 @@ export function releaseDevicePushOnSignOut(
   // bound (apiPostOnce: no 401 -> refresh -> retry, no kf:unauthorized). Through apiPost, a 401 answered near or after
   // the bound refreshed and retried outside these guards: it wrote this member's rotated tokens over the next member's,
   // or spent the next member's refresh token and removed their row, or signed them out.
-  const authorization = getAuthHeaders().Authorization;
+  // R6 (sweep S1 security review, MINOR): the release goes with the member token (kf_token) when one is stored, as the
+  // logout does (R5): getAuthHeaders() prefers kf_admin_token, so with an admin session on the device the unsubscribe
+  // ran as the admin, removed none of this member's rows, and left their subscription. With no member token, as before.
+  const memberToken = getStoredToken();
+  const authorization = memberToken ? `Bearer ${memberToken}` : getAuthHeaders().Authorization;
   if (!authorization) return null;
   const aborter = new AbortController();
   let timedOut = false;
