@@ -36,9 +36,16 @@ function actorOf(req: PrincipalRequest | undefined): string {
   return id.trim();
 }
 
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 function assertPlainBody(body: unknown, label: string): Record<string, unknown> {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     throw new BadRequestException(`${label} payload must be a JSON object`);
+  }
+  for (const key of Object.keys(body as Record<string, unknown>)) {
+    if (FORBIDDEN_KEYS.has(key)) {
+      throw new BadRequestException(`${label} payload contains forbidden property`);
+    }
   }
   return body as Record<string, unknown>;
 }

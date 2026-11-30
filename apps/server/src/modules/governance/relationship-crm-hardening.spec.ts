@@ -9,6 +9,10 @@ import {
 import { HealthcarePrivacyService } from './healthcare-privacy.service';
 import { RelationshipCrmService } from './relationship-crm.service';
 import { RelationshipCrmController } from './relationship-crm.controller';
+import { MeetingSecretaryService } from './meeting-secretary.service';
+import { MeetingSecretaryController } from './meeting-secretary.controller';
+import { sanitizeBusiness } from '../../core/security/sanitize-business';
+import { PROFILE_PATCH_RESERVED_META_KEYS } from '../identity/identity.service';
 
 function makeMockEmitter() {
   return { emit: vi.fn() } as never;
@@ -312,3 +316,61 @@ describe('S2-E8 RelationshipCrmService R1 Security & Correctness Hardening', () 
     ).rejects.toBeInstanceOf(BadRequestException);
   });
 });
+
+describe('Wave M158 R2 security hardening — Business.metaData projection & PATCH boundary', () => {
+  it('sanitizeBusiness omits meetingSecretaryStore, relationshipCrmStore, healthcarePrivacy, and authorityMatrix without mutating input', () => {
+    const input = {
+      id: 'biz-med',
+      name: 'Med Domain',
+      metaData: {
+        theme: 'clinical-light',
+        authorityMatrix: { enabled: true, thresholds: [] },
+        healthcarePrivacy: { privacyTier: 'HEALTHCARE_STRICT', consents: [{ id: 'con_1' }] },
+        meetingSecretaryStore: {
+          sessions: [{ id: 'mtg_1', segments: [{ text: 'Confidential board PHI' }] }],
+        },
+        relationshipCrmStore: {
+          referrals: [{ id: 'ref_1', clinicalSummary: 'Raw audiogram PHI' }],
+        },
+      },
+    };
+
+    const sanitized = sanitizeBusiness(input);
+    const meta = sanitized.metaData as Record<string, unknown>;
+
+    expect(Object.prototype.hasOwnProperty.call(meta, 'meetingSecretaryStore')).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(meta, 'relationshipCrmStore')).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(meta, 'healthcarePrivacy')).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(meta, 'authorityMatrix')).toBe(false);
+    expect(meta.theme).toBe('clinical-light');
+
+    // Original input object remains unmutated
+    expect(input.metaData.meetingSecretaryStore.sessions).toHaveLength(1);
+    expect(input.metaData.relationshipCrmStore.referrals).toHaveLength(1);
+    expect(input.metaData.healthcarePrivacy.consents).toHaveLength(1);
+    expect(input.metaData.authorityMatrix.enabled).toBe(true);
+  });
+
+  it('PROFILE_PATCH_RESERVED_META_KEYS reserves all governance & privacy store keys against PATCH /identity/businesses/:businessId', () => {
+    expect(PROFILE_PATCH_RESERVED_META_KEYS).toContain('meetingSecretaryStore');
+    expect(PROFILE_PATCH_RESERVED_META_KEYS).toContain('relationshipCrmStore');
+    expect(PROFILE_PATCH_RESERVED_META_KEYS).toContain('healthcarePrivacy');
+    expect(PROFILE_PATCH_RESERVED_META_KEYS).toContain('authorityMatrix');
+  });
+
+  it('MeetingSecretaryController rejects prototype-pollution payload keys with BadRequestException', async () => {
+    const { prisma } = makeMockPrisma({}, 'biz-1');
+    const privacy = new HealthcarePrivacyService(prisma, makeMockEmitter());
+    const service = new MeetingSecretaryService(prisma, privacy);
+    const controller = new MeetingSecretaryController(service);
+
+    const polluted = JSON.parse('{"constructor":{"polluted":true},"title":"Board"}') as Record<
+      string,
+      unknown
+    >;
+    await expect(
+      controller.startSession('biz-1', polluted, { user: { id: 'u1' } } as never),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+});
+
