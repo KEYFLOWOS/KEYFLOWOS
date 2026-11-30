@@ -70,7 +70,7 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
   const emitEvent = useModuleEmit();
   const [recurring, setRecurring] = useState<RecurringInvoice[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showBuilder, setShowBuilder] = useState(false);
+  const [showBuilder, setShowBuilder] = useState(() => Boolean(triggerNew && triggerNew > 0));
   const [editingId, setEditingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmState, setConfirmState] = useState<{open: boolean; action: () => void}>({open: false, action: () => {}});
@@ -123,12 +123,14 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
     });
   }
 
-  useEffect(() => {
+  const [prevTriggerNew, setPrevTriggerNew] = useState(triggerNew);
+  if (triggerNew !== prevTriggerNew) {
+    setPrevTriggerNew(triggerNew);
     if (triggerNew && triggerNew > 0) {
       resetForm();
       setShowBuilder(true);
     }
-  }, [triggerNew]);
+  }
 
   function addItem() {
     setForm((f) => ({

@@ -8,6 +8,7 @@ import {
   type ComponentType,
 } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   FileText,
@@ -1078,6 +1079,7 @@ function ConnectorFormsTab({
   businessId: string;
   source: Exclude<Provider, "google">;
 }) {
+  const router = useRouter();
   const [forms, setForms] = useState<ConnectorForm[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -1466,7 +1468,7 @@ function ConnectorFormsTab({
           title="No submissions yet"
           description="Once your form sends a submission to KeyFlow, it will appear here."
           actionLabel="Open KeyFlow Connect"
-          onAction={() => (window.location.href = "/app/connect")}
+          onAction={() => router.push("/app/connect")}
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1562,6 +1564,7 @@ export function FormsManageDrawer({
   businessId: string;
   type: ConnectorType;
 }) {
+  const router = useRouter();
   const [tab, setTab] = useState<Provider>(TYPE_TO_PROVIDER[type]);
   const [statuses, setStatuses] = useState<Record<string, string>>({});
   const [selectedGoogleFormId, setSelectedGoogleFormId] = useState<string | null>(
@@ -1627,7 +1630,7 @@ export function FormsManageDrawer({
       Object.keys(statuses).length > 0 ? (
         <ProviderDisconnected
           label={PROVIDER_TABS.find((t) => t.id === tab)?.label ?? tab}
-          onConnect={() => (window.location.href = "/app/connect")}
+          onConnect={() => router.push("/app/connect")}
         />
       ) : tab === "google" ? (
         selectedGoogleFormId ? (

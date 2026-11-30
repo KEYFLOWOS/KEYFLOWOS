@@ -39,24 +39,31 @@ afterEach(async () => {
 
 const chat = (userId: string, extra: Record<string, unknown> = {}) => ({ surface: 'CHAT' as const, principalUserId: userId, ...extra });
 
+function mustId(id: string | null | undefined): string {
+  if (!id) throw new Error('expected non-null actionId');
+  return id;
+}
+
 /** A staff member asks for a ticket in chat; under default autonomy it needs their confirmation. */
 async function prepareForStaff(args: Record<string, unknown> = { title: 'Printer is on fire' }) {
   const prepared = await fx.boundary.prepare(ID.bizA, TOOL, args, chat(ID.staff));
   expect(prepared.disposition).toBe('AWAITING_CONFIRMATION');
-  return prepared.actionId as string;
+  return mustId(prepared.actionId);
 }
 
 /** A principalless surface files a proposal; an admin approves it. */
 async function proposeAndApprove(args: Record<string, unknown> = { title: 'Call back the customer' }) {
   const prepared = await fx.boundary.prepare(ID.bizA, TOOL, args, { surface: 'INBOUND_CONVERSATION' });
   expect(prepared.disposition).toBe('AWAITING_APPROVAL');
-  await fx.boundary.recordEvidence(ID.bizA, prepared.actionId, ID.admin);
-  return prepared.actionId as string;
+  const actionId = mustId(prepared.actionId);
+  await fx.boundary.recordEvidence(ID.bizA, actionId, ID.admin);
+  return actionId;
 }
 
 async function expectRefused(p: Promise<unknown>, code: string) {
   const r = await settle(p);
   expect(r.err, `expected a refusal with ${code}, but the action executed`).toBeInstanceOf(fx.errors.ActionNotClearedError);
+  if (!r.err) throw new Error(`expected refusal with ${code}`);
   expect(r.err.code).toBe(code);
   return r.err;
 }
@@ -76,7 +83,10 @@ describe('P1 — capability identity: a wrapper never substitutes for the capabi
 
     expect(row.action_type).toBe('EXECUTE_TOOL');
     expect(row.capability_name).toBe(TOOL);
-    expect(row.capability_version).toBe(fx.capabilities.get(TOOL).version);
+    const cap = fx.capabilities.get(TOOL);
+    expect(cap).toBeDefined();
+    if (!cap) throw new Error(`expected capability ${TOOL}`);
+    expect(row.capability_version).toBe(cap.version);
     expect(row.execution_surface).toBe('PROPOSAL');
     expect(row.action_fingerprint).toMatch(/^[0-9a-f]{64}$/);
     expect(row.action_envelope.material).toEqual({
@@ -322,7 +332,7 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
     expect(prepared.disposition).toBe('CLEARABLE');
     await fx.db.user.update({ where: { id: ID.staff }, data: { bannedAt: new Date() } });
 
-    await expectRefused(fx.boundary.admit(ID.bizA, prepared.actionId), 'PRINCIPAL_NOT_AUTHORIZED');
+    await expectRefused(fx.boundary.admit(ID.bizA, mustId(prepared.actionId)), 'PRINCIPAL_NOT_AUTHORIZED');
     expect(await fx.tickets(ID.bizA)).toHaveLength(0);
   });
 
@@ -357,10 +367,11 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
     it('cannot approve a proposal nobody requested: no authority in this business (D-104)', async () => {
       const prepared = await fx.boundary.prepare(ID.bizBare, TOOL, { title: 'From the queue' }, { surface: 'PLAN_QUEUE' });
       expect(prepared.disposition).toBe('AWAITING_APPROVAL');
-      await expect(fx.boundary.recordEvidence(ID.bizBare, prepared.actionId, ID.bareOwner)).rejects.toThrow(
+      const actionId = mustId(prepared.actionId);
+      await expect(fx.boundary.recordEvidence(ID.bizBare, actionId, ID.bareOwner)).rejects.toThrow(
         /You have no authority in this business/,
       );
-      expect((await fx.action(prepared.actionId)).control_evidence).toBeNull();
+      expect((await fx.action(actionId)).control_evidence).toBeNull();
       expect(await fx.tickets(ID.bizBare)).toHaveLength(0);
     });
 
@@ -375,7 +386,8 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
       await fx.db.$executeRawUnsafe(`DELETE FROM memberships WHERE id = '${mTemp}'`);
 
       // The confirmation exactly as the retired arm stored it.
-      const recorded = await fx.action(prepared.actionId);
+      const actionId = mustId(prepared.actionId);
+      const recorded = await fx.action(actionId);
       const now = Date.now();
       const expiresAt = new Date(now + 10 * 60 * 1000);
       const legacy = {
@@ -388,7 +400,7 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
         assumptions: { basis: 'owner_without_membership', membershipId: null, approvalTier: 0 },
       };
       await fx.db.keyActionProposal.update({
-        where: { id: prepared.actionId },
+        where: { id: actionId },
         data: {
           status: 'APPROVED',
           approvedBy: ID.bareOwner,
@@ -398,10 +410,10 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
           evidenceExpiresAt: expiresAt,
         },
       });
-      expect((await fx.action(prepared.actionId)).control_evidence.assumptions.basis).toBe('owner_without_membership');
+      expect((await fx.action(actionId)).control_evidence.assumptions.basis).toBe('owner_without_membership');
 
-      await expectRefused(fx.boundary.admit(ID.bizBare, prepared.actionId, { executedBy: ID.bareOwner }), 'PRINCIPAL_NOT_AUTHORIZED');
-      expect((await fx.action(prepared.actionId)).status).not.toBe('EXECUTED');
+      await expectRefused(fx.boundary.admit(ID.bizBare, actionId, { executedBy: ID.bareOwner }), 'PRINCIPAL_NOT_AUTHORIZED');
+      expect((await fx.action(actionId)).status).not.toBe('EXECUTED');
       expect(await fx.tickets(ID.bizBare)).toHaveLength(0);
     });
   });
@@ -409,17 +421,19 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
   it('a STAFF member below the capability tier cannot approve a proposal nobody requested: approval needs the capability tier', async () => {
     const prepared = await fx.boundary.prepare(ID.bizA, TOOL, { title: 'From the queue' }, { surface: 'PLAN_QUEUE' });
     expect(prepared.requirement).toMatchObject({ kind: 'HUMAN_APPROVAL', minApprovalTier: 2 });
-    await expect(fx.boundary.recordEvidence(ID.bizA, prepared.actionId, ID.staff)).rejects.toThrow(/approval tier 2 or higher/);
-    expect((await fx.action(prepared.actionId)).control_evidence).toBeNull();
+    const actionId = mustId(prepared.actionId);
+    await expect(fx.boundary.recordEvidence(ID.bizA, actionId, ID.staff)).rejects.toThrow(/approval tier 2 or higher/);
+    expect((await fx.action(actionId)).control_evidence).toBeNull();
     expect(await fx.tickets(ID.bizA)).toHaveLength(0);
   });
 
   it('SUPER_ADMIN may approve without a Membership, and loses that with the role', async () => {
     const prepared = await fx.boundary.prepare(ID.bizA, TOOL, { title: 'Escalated' }, { surface: 'CORTEX_BRIDGE' });
-    await fx.boundary.recordEvidence(ID.bizA, prepared.actionId, ID.superAdmin);
+    const actionId = mustId(prepared.actionId);
+    await fx.boundary.recordEvidence(ID.bizA, actionId, ID.superAdmin);
     await fx.db.user.update({ where: { id: ID.superAdmin }, data: { role: 'USER' } });
 
-    await expectRefused(fx.boundary.admit(ID.bizA, prepared.actionId), 'EVIDENCE_PRINCIPAL_REVOKED');
+    await expectRefused(fx.boundary.admit(ID.bizA, actionId), 'EVIDENCE_PRINCIPAL_REVOKED');
     expect(await fx.tickets(ID.bizA)).toHaveLength(0);
     await fx.db.user.update({ where: { id: ID.superAdmin }, data: { role: 'SUPER_ADMIN' } });
   });
@@ -454,6 +468,7 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
     await revocation;
     const result = await admission;
     expect(result.err).toBeInstanceOf(fx.errors.ActionNotClearedError);
+    if (!result.err) throw new Error('expected ActionNotClearedError');
     expect(result.err.code).toBe('EVIDENCE_PRINCIPAL_REVOKED');
     expect(await fx.tickets(ID.bizA)).toHaveLength(0);
   }, 60_000);
@@ -467,10 +482,12 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
     const real = fx.helpdesk;
     const HelpdeskService = fx.tokens.HelpdeskService;
     class PausingHelpdesk extends HelpdeskService {
-      async createTicketRow(client: any, businessId: string, body: any) {
-        insideClaim.resolve();
-        await release.promise;
-        return real.createTicketRow(client, businessId, body);
+      createTicketRow(client: any, businessId: string, body: any): ReturnType<typeof real.createTicketRow> {
+        return (async () => {
+          insideClaim.resolve();
+          await release.promise;
+          return real.createTicketRow(client, businessId, body);
+        })() as ReturnType<typeof real.createTicketRow>;
       }
     }
     fx.provide(HelpdeskService, Object.assign(Object.create(PausingHelpdesk.prototype), real));
@@ -504,13 +521,14 @@ describe('P5 — tightened policy or reduced autonomy forces reevaluation or rej
     expect(prepared.disposition).toBe('CLEARABLE');
 
     await fx.setAutonomy(1);
-    const err = await expectRefused(fx.boundary.admit(ID.bizA, prepared.actionId), 'CONTROL_EVIDENCE_REQUIRED');
+    const actionId = mustId(prepared.actionId);
+    const err = await expectRefused(fx.boundary.admit(ID.bizA, actionId), 'CONTROL_EVIDENCE_REQUIRED');
     expect(err.disposition).toBe('AWAITING_CONFIRMATION');
-    expect(err.requirement.kind).toBe('PRINCIPAL_CONFIRMATION');
+    expect(err.requirement?.kind).toBe('PRINCIPAL_CONFIRMATION');
     expect(await fx.tickets(ID.bizA)).toHaveLength(0);
 
     // Reevaluated, not dead: the requester confirms and it runs.
-    await fx.boundary.confirmAndExecute(ID.bizA, prepared.actionId, ID.staff);
+    await fx.boundary.confirmAndExecute(ID.bizA, actionId, ID.staff);
     expect(await fx.tickets(ID.bizA)).toHaveLength(1);
   });
 
@@ -616,8 +634,8 @@ describe('P6 — concurrent N-way execution gives exactly one claim and one tick
     const b = await fx.boundary.prepare(ID.bizA, TOOL, { title: 'Same' }, chat(ID.staff, { sourceId: 'call_2' }));
     expect(a.actionId).not.toBe(b.actionId);
     expect(a.fingerprint).toBe(b.fingerprint);
-    await fx.boundary.confirmAndExecute(ID.bizA, a.actionId, ID.staff);
-    await fx.boundary.confirmAndExecute(ID.bizA, b.actionId, ID.staff);
+    await fx.boundary.confirmAndExecute(ID.bizA, mustId(a.actionId), ID.staff);
+    await fx.boundary.confirmAndExecute(ID.bizA, mustId(b.actionId), ID.staff);
     expect(await fx.tickets(ID.bizA)).toHaveLength(2);
     expect(await fx.claims(ID.bizA)).toHaveLength(2);
   });
@@ -644,7 +662,7 @@ describe('P6 — concurrent N-way execution gives exactly one claim and one tick
 
   it('a rejected action can never execute afterwards', async () => {
     const actionId = await proposeAndApprove();
-    await fx.proposals.reject(ID.bizA, (await fx.boundary.prepare(ID.bizA, TOOL, { title: 'Other' }, { surface: 'PLAN_QUEUE' })).actionId, ID.admin, 'no');
+    await fx.proposals.reject(ID.bizA, mustId((await fx.boundary.prepare(ID.bizA, TOOL, { title: 'Other' }, { surface: 'PLAN_QUEUE' })).actionId), ID.admin, 'no');
     await fx.boundary.voidAction(ID.bizA, actionId, 'REJECTED', ID.owner, 'no');
 
     await expectRefused(fx.boundary.admit(ID.bizA, actionId, { executedBy: ID.admin }), 'ACTION_ALREADY_RESOLVED');
@@ -770,7 +788,7 @@ describe('P10 — the principal chain is preserved', () => {
 
   it('on the graph route the caller proposed the action themselves', async () => {
     const prepared = await fx.boundary.prepare(ID.bizA, TOOL, { title: 'Mine' }, { surface: 'GRAPH_ACTION', principalUserId: ID.staff });
-    expect((await fx.action(prepared.actionId)).proposed_by).toBe(ID.staff);
+    expect((await fx.action(mustId(prepared.actionId))).proposed_by).toBe(ID.staff);
   });
 });
 
@@ -782,10 +800,12 @@ describe('P9 — failure is explicit; a rollback before commit is retryable and 
     const HelpdeskService = fx.tokens.HelpdeskService;
     let crashes = 1;
     class CrashingHelpdesk extends HelpdeskService {
-      async createTicketRow(client: any, businessId: string, body: any) {
-        const ticket = await real.createTicketRow(client, businessId, body);
-        if (crashes-- > 0) throw Object.assign(new Error('process killed before commit'), { name: 'SimulatedCrash' });
-        return ticket;
+      createTicketRow(client: any, businessId: string, body: any): ReturnType<typeof real.createTicketRow> {
+        return (async () => {
+          const ticket = await real.createTicketRow(client, businessId, body);
+          if (crashes-- > 0) throw Object.assign(new Error('process killed before commit'), { name: 'SimulatedCrash' });
+          return ticket;
+        })() as ReturnType<typeof real.createTicketRow>;
       }
     }
     fx.provide(HelpdeskService, Object.assign(Object.create(CrashingHelpdesk.prototype), real));
@@ -818,9 +838,11 @@ describe('P9 — failure is explicit; a rollback before commit is retryable and 
     const real = fx.helpdesk;
     const HelpdeskService = fx.tokens.HelpdeskService;
     class RacingHelpdesk extends HelpdeskService {
-      async createTicketRow(client: any, businessId: string, body: any) {
-        await fx.db.$executeRawUnsafe(`DELETE FROM contacts WHERE id = '${doomed}'`);
-        return real.createTicketRow(client, businessId, body);
+      createTicketRow(client: any, businessId: string, body: any): ReturnType<typeof real.createTicketRow> {
+        return (async () => {
+          await fx.db.$executeRawUnsafe(`DELETE FROM contacts WHERE id = '${doomed}'`);
+          return real.createTicketRow(client, businessId, body);
+        })() as ReturnType<typeof real.createTicketRow>;
       }
     }
     fx.provide(HelpdeskService, Object.assign(Object.create(RacingHelpdesk.prototype), real));
@@ -958,7 +980,7 @@ describe('a plan step is one action, however often and from wherever the step is
     // The plan runner's resume: the queue files the action, a human approves
     // it, the step is set pending and the queue runs it again.
     const first = await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue()), 'CONTROL_EVIDENCE_REQUIRED');
-    await fx.proposals.approve(ID.bizA, first.actionId, ID.admin);
+    await fx.proposals.approve(ID.bizA, mustId(first.actionId), ID.admin);
 
     const ticket = await fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue());
 
@@ -993,7 +1015,7 @@ describe('a plan step is one action, however often and from wherever the step is
 
   it('the step run again after it executed is given the same ticket and creates nothing', async () => {
     const first = await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue()), 'CONTROL_EVIDENCE_REQUIRED');
-    await fx.boundary.recordEvidence(ID.bizA, first.actionId, ID.admin);
+    await fx.boundary.recordEvidence(ID.bizA, mustId(first.actionId), ID.admin);
     const ticket = await fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue());
 
     const again = await Promise.all(Array.from({ length: 6 }, () => fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue())));
@@ -1013,7 +1035,7 @@ describe('a plan step is one action, however often and from wherever the step is
 
   it('an approval for one step does not clear another step, or the same step with other parameters', async () => {
     const first = await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue('step_1')), 'CONTROL_EVIDENCE_REQUIRED');
-    await fx.boundary.recordEvidence(ID.bizA, first.actionId, ID.admin);
+    await fx.boundary.recordEvidence(ID.bizA, mustId(first.actionId), ID.admin);
 
     const otherStep = await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue('step_2')), 'CONTROL_EVIDENCE_REQUIRED');
     const otherArgs = await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { title: 'Something else' }, queue('step_1')), 'CONTROL_EVIDENCE_REQUIRED');
@@ -1025,7 +1047,7 @@ describe('a plan step is one action, however often and from wherever the step is
 
   it('an approval that has since been invalidated does not survive the re-run', async () => {
     const first = await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue()), 'CONTROL_EVIDENCE_REQUIRED');
-    await fx.boundary.recordEvidence(ID.bizA, first.actionId, ID.admin);
+    await fx.boundary.recordEvidence(ID.bizA, mustId(first.actionId), ID.admin);
     await fx.db.$executeRawUnsafe(`DELETE FROM memberships WHERE id = '${ID.mAdmin}'`);
 
     await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue()), 'EVIDENCE_PRINCIPAL_REVOKED');
@@ -1034,7 +1056,7 @@ describe('a plan step is one action, however often and from wherever the step is
 
   it('a rejected step action is not resumed: the step asks again', async () => {
     const first = await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue()), 'CONTROL_EVIDENCE_REQUIRED');
-    await fx.proposals.reject(ID.bizA, first.actionId, ID.admin, 'not now');
+    await fx.proposals.reject(ID.bizA, mustId(first.actionId), ID.admin, 'not now');
 
     const second = await expectRefused(fx.boundary.executeFromTool(ID.bizA, TOOL, { ...STEP }, queue()), 'CONTROL_EVIDENCE_REQUIRED');
     expect(second.actionId).not.toBe(first.actionId);

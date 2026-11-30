@@ -43,6 +43,7 @@ import { DetailViewPrint } from "./detail-parts/detail-view-print";
 import { buildWhatsAppLink, ownBusinessCountry, readSavedWhatsAppNumber, toE164 } from "@/lib/whatsapp";
 import { statusLabel } from "@/lib/status-labels";
 import { OWED_STATUSES, invoiceRemainingOwed, safeInvoiceAmount } from "@/lib/commerce-status";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export interface BusinessDataForPreview {
   name: string;
@@ -283,22 +284,16 @@ export function BillingDetailModal({
     ? buildWhatsAppLink({ to: savedWhatsApp, country: whatsAppCountry })
     : null;
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    },
-    [onClose],
-  );
+  const containerRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(true, containerRef, onClose);
 
   useEffect(() => {
-    document.addEventListener("keydown", handleKeyDown);
     const prevActive = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
       prevActive?.focus();
     };
-  }, [handleKeyDown]);
+  }, []);
 
   const handlePrint = useCallback(() => {
     const docType = type === "invoice" ? "Invoice" : "Quote";
@@ -365,6 +360,7 @@ export function BillingDetailModal({
 
   return (
     <motion.div
+      ref={containerRef}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

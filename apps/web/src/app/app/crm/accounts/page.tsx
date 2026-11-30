@@ -48,10 +48,14 @@ export default function AccountsPage() {
   const [proposals, setProposals] = useState<Array<{ companyName: string; contactCount: number; existingAccountId: string | null; suggestedDomain: string | null; selected: boolean }>>([]);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       const id = getStoredBusinessId() || (await ensureWorkspace());
-      setBusinessId(id);
+      if (!cancelled) setBusinessId(id);
     })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const reload = useCallback(async () => {
@@ -71,7 +75,28 @@ export default function AccountsPage() {
     }
   }, [businessId, filters, search, industry]);
 
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const r = await fetchAccounts(
+          { ...filters, search: search || undefined, industry: industry || undefined },
+          businessId,
+        );
+        if (cancelled) return;
+        if (r.data) {
+          setAccounts(r.data.accounts);
+          setTotal(r.data.total);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, filters, search, industry]);
 
   const industries = useMemo(() => {
     const s = new Set<string>();

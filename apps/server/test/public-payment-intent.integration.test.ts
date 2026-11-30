@@ -670,7 +670,7 @@ describe('R0-22 review repairs: status-blind readers, cents and the latest inten
     const prisma = app.get(PrismaService);
     // The three readers on the real PrismaService; only their side channels
     // (gateways, signal and action writers) are stubs.
-    const ops = new PaymentsOpsService(prisma, {} as any, {} as any, {} as any, {} as any);
+    const ops = new PaymentsOpsService(prisma, {} as any, {} as any, {} as any, {} as any, undefined as never);
     const health: any = new HealthScoreService(prisma);
     const signals: Array<{ entityId: string; value: number }> = [];
     const scans: any = new ScheduledScansService(

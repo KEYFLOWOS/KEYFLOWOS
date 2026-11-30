@@ -36,6 +36,7 @@ import {
   restoreCustomFieldDefinition,
   deleteCustomFieldDefinition,
 } from "@/lib/client";
+import { consoleErrors } from "@/test/console-errors";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -252,12 +253,11 @@ describe("ContactCustomFields reads the selected business, never biz_demo", () =
     // exceeded"; in the browser the form's custom fields never stop rendering.
     // The spy passes through: a silenced console turns the loop into one that
     // never yields, and the run hangs instead of failing.
-    const errors = vi.spyOn(console, "error");
     stubApi();
     const view = renderFields(<ContactCustomFields businessId={HANDED} />);
 
     expect(await screen.findByText("Membership tier")).toBeInTheDocument();
-    const loops = errors.mock.calls.map((c) => String(c[0])).filter((m) => m.includes("Maximum update depth"));
+    const loops = consoleErrors().filter((m) => m.includes("Maximum update depth"));
     expect(loops).toEqual([]);
     // The loop itself, counted rather than inferred from a warning: once the
     // read has answered, time passing commits nothing more.

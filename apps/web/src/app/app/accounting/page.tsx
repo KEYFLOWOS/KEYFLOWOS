@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Calculator, RefreshCw, Send, Users, BookOpen, Plug, CheckCircle2, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { SectionCard } from "@/components/ui/section-card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -61,6 +62,7 @@ function formatDate(d: string | null) {
 }
 
 export default function AccountingPage() {
+  const router = useRouter();
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>("invoices");
   const [summary, setSummary] = useState<AccountingSummary | null>(null);
@@ -246,7 +248,7 @@ export default function AccountingPage() {
             title="Connect an accounting provider"
             description="Link QuickBooks or Xero to push your invoices and customers, view your chart of accounts, and keep books in sync."
             actionLabel="Connect provider"
-            onAction={() => { window.location.href = "/app/integrations?category=accounting"; }}
+            onAction={() => { router.push("/app/integrations?category=accounting"); }}
             tip="Available providers: QuickBooks, Xero"
           />
         </SectionCard>

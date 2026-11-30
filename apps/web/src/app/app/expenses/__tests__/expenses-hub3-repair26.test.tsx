@@ -67,6 +67,7 @@ import { toast } from "sonner";
 import RecurringExpensesPanel from "../components/recurring-expenses-panel";
 import { ExpenseFormSideSheet } from "../components/expense-form-sidesheet";
 import ExpensesInboxPage from "../page";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS: Record<string, ExpenseCategory[]> = {
@@ -138,8 +139,8 @@ describe("R26-5: the Recurring list's Retry", () => {
     const retry = await screen.findByRole("button", { name: "Retry" });
     const before = client.fetchRecurringExpenses.mock.calls.length;
     client.fetchRecurringExpenses.mockReturnValue(new Promise(() => {}));
-    fireEvent.click(retry);
-    fireEvent.click(retry);
+    await clickAndSettle(retry);
+    await clickAndSettle(retry);
     await settle();
     expect(client.fetchRecurringExpenses.mock.calls.length - before, "two reads for one list").toBe(1);
     expect(screen.queryByRole("button", { name: "Retry" }), "Retry offered while the read is out").toBeNull();
@@ -150,7 +151,7 @@ describe("R26-6: the hub's 'New recurring expense'", () => {
   const open = async () => {
     render(<ExpensesInboxPage />);
     await waitFor(() => expect(client.fetchExpenses).toHaveBeenCalledWith("biz_A", expect.anything()), LONG);
-    fireEvent.click(await screen.findByRole("tab", { name: "Recurring" }, LONG));
+    await clickAndSettle(await screen.findByRole("tab", { name: "Recurring" }, LONG));
   };
   it("refused list: not offered", async () => {
     client.fetchRecurringExpenses.mockResolvedValue(refusedAnswer());
@@ -176,7 +177,7 @@ describe("R26-7: the bill-extras notice's was/were", () => {
     client.updateExpense.mockResolvedValue(refusedAnswer());
     render(<ExpenseFormSideSheet businessId="biz_A" categories={[]} editingExpense={null} onClose={vi.fn()} onSaved={vi.fn()} isCurrentBusiness={always} initialKind="bill" prefill={{ receiptUrl: "http://api.test/objects/uploads/biz_A/obj_1" }} />);
     fill("A supplier", "300");
-    fireEvent.click(screen.getByRole("button", { name: "Record bill" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Record bill" }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("its receipt was not saved")));
   });
 });

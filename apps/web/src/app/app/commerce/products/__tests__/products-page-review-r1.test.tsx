@@ -44,6 +44,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import ProductsPage from "../page";
+import { settle } from "@/test/settle";
 
 const USD_BIZ = "biz_r1_usd";
 const TTD_BIZ = "biz_r1_ttd";
@@ -427,7 +428,7 @@ describe("SEC-CAT-4 a one-time notice when this browser kept product photos", ()
     stubIndexedDb(["some-other-db"]);
     mount();
     await rowEl("Pepper sauce");
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: inside act
     expect(screen.queryByRole("status", { name: /photos kept in this browser/i })).toBeNull();
   });
 });

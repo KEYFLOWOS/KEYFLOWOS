@@ -2025,6 +2025,12 @@ Every other route is applied (above).
 | `PushNotificationController.subscribe` | POST | `/api/businesses/:businessId/push/subscribe` | exempt-own | the member's own device (SWEEP-P0-FOLLOWUP, census owner question 3, answered by default: the inert `@RequireModuleScope('settings')` is dropped); the routes now act on the caller's own subscriptions only (subscribe stored the device under the user id the body named and unsubscribe removed any endpoint, so a member could take the owner's pushes or remove the owner's device; subscribeOwn / unsubscribeOwn, and the test push goes to the caller's own devices) |
 | `PushNotificationController.unsubscribe` | POST | `/api/businesses/:businessId/push/unsubscribe` | exempt-own | the member's own device (SWEEP-P0-FOLLOWUP, census owner question 3, answered by default: the inert `@RequireModuleScope('settings')` is dropped); the routes now act on the caller's own subscriptions only (subscribe stored the device under the user id the body named and unsubscribe removed any endpoint, so a member could take the owner's pushes or remove the owner's device; subscribeOwn / unsubscribeOwn, and the test push goes to the caller's own devices) |
 
+### PushUserController (`push-notifications/push-notification.controller.ts`)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `PushUserController.unsubscribe` | POST | `/api/push/unsubscribe` | exempt-own | the caller's own device (P390 FG-LOGOUT-RELEASES-PUSH-ROWS): AuthGuard only without BusinessGuard so a signed-in user removed from a stored business can still release their own browser push endpoint via `unsubscribeOwn(callerId, endpoint)` without hitting 403 |
+
 ### RetainerController (`retainers/retainer.controller.ts`)
 
 | route | verb | path | disposition | reason |

@@ -920,7 +920,6 @@ beforeEach(() => {
   window.localStorage.setItem("kf_business_id", BIZ);
   window.localStorage.setItem("activeBusinessId", BIZ);
   vi.spyOn(console, "warn").mockImplementation(() => {});
-  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 afterEach(() => {

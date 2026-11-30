@@ -68,7 +68,6 @@ describe("team invite form: STAFF handle bookings by default (SWEEP-P0-FOLLOWUP 
     });
     api.apiPostSimple.mockResolvedValue({ data: { id: "mem_new" }, error: null });
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

@@ -171,14 +171,14 @@ beforeAll(async () => {
 
   // Stub ONLY the outbound web-push network call (never hit external push servers in tests).
   vi.spyOn(pushService as any, 'sendPushNotification').mockImplementation(
-    async (sub: { endpoint: string }, rawPayload: string) => {
+    (async (sub: { endpoint: string }, rawPayload: string) => {
       pushCalls.push({ endpoint: sub.endpoint, payload: JSON.parse(rawPayload) });
       if (failPushEndpoints.has(sub.endpoint)) {
         const err = Object.assign(new Error('Gone'), { statusCode: 410 });
         throw err;
       }
       return { statusCode: 201 };
-    },
+    }) as never,
   );
 
   await cleanup();

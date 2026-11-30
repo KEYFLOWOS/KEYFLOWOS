@@ -97,7 +97,7 @@ function makeService(opts: { timezone?: string; existingDate?: Date } = {}) {
     recordEvent: vi.fn(async () => undefined),
   };
 
-  const service = new ExpensesService(prisma as never, events as never, posting as never, timeline as never);
+  const service = new ExpensesService(prisma as never, events as never, posting as never, timeline as never, undefined as never);
   return { service, prisma, tx, createdExpenses, updatedExpenses, posting };
 }
 

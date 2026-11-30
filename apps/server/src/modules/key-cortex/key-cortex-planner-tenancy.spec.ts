@@ -51,8 +51,6 @@ function makeService(prisma: PrismaStub) {
     noop as never,
     noop as never,
     noop as never,
-    noop as never,
-    noop as never,
   );
 }
 

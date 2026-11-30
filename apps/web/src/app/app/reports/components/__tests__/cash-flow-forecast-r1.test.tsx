@@ -17,7 +17,7 @@
  * recharts is reduced to elements that carry their data (and the Tooltip to its formatter's answer).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn() }));
 
@@ -106,7 +106,8 @@ function refreshButton(container: HTMLElement): HTMLButtonElement {
 }
 
 async function settle() {
-  for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0));
+  // P297: the waits run inside act
+  await act(async () => { for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0)); });
 }
 
 beforeEach(() => {

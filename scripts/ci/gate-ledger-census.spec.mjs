@@ -83,8 +83,16 @@ export const EXEMPT = Object.freeze({
     'The CI monotonic ledger comparator itself (reads LEDGERS from ledger-sizes.mjs, not a debt ledger).',
   'scripts/ci/gate-ledger-monotonic.spec.mjs':
     'Test suite for gate-ledger-monotonic.mjs (constructs synthetic fixture repos, not a debt ledger).',
+  'scripts/ci/playwright-spec-census.mjs':
+    'P287 Playwright census enforcing scripts/ci/playwright-spec-exemptions.json (already measured by ci.playwright_spec_exemptions in ledger-sizes.mjs).',
+  'scripts/ci/playwright-spec-census.spec.mjs':
+    'P287 gate spec verifying ci.playwright_spec_exemptions registered in ledger-sizes.mjs (not a debt ledger itself).',
+  'scripts/ci/release0-gate.spec.mjs':
+    'P293 gate spec verifying release0.explained_* ledgers registered in ledger-sizes.mjs (not a debt ledger itself).',
   'scripts/ci/script-specs-in-ci.spec.mjs':
     'Script-spec census EXEMPT map (self-pinned to exact 1 historical session proof in its own spec).',
+  'scripts/ci/server-tests-linted.spec.mjs':
+    'P290a-2 gate spec verifying lint.server_test_max_warnings registered in ledger-sizes.mjs (not a debt ledger itself).',
   'scripts/ci/verify-vitest-shards.spec.mjs':
     'Gate spec testing NON_PASSED_ASSERTION_ALLOWLIST (measured by ci.shard_non_passed_allowlist_* from verify-vitest-shards.mjs).',
   'scripts/os/ledger-sizes.mjs':
@@ -213,6 +221,12 @@ describe('RR-GATE-LEDGER-CENSUS: every shrink-only ledger/ratchet is measured by
     assert.equal(serverLint.file, '.github/workflows/ci-cd.yml');
     assert.equal(serverLint.direction, 'shrink');
     assert.ok(Number.isInteger(serverLint.value) && serverLint.value >= 0);
+
+    const serverTestLint = byName.get('lint.server_test_max_warnings');
+    assert.ok(serverTestLint, 'lint.server_test_max_warnings must be registered in ledger-sizes.mjs');
+    assert.equal(serverTestLint.file, '.github/workflows/ci-cd.yml');
+    assert.equal(serverTestLint.direction, 'shrink');
+    assert.ok(Number.isInteger(serverTestLint.value) && serverTestLint.value >= 0);
 
     const webLint = byName.get('lint.web_max_warnings');
     assert.ok(webLint, 'lint.web_max_warnings must be registered in ledger-sizes.mjs');

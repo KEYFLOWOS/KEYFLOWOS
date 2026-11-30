@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
+import { consoleErrors } from "@/test/console-errors";
 
 /**
  * FU-NAV-A1-CODEX-224 review round 2 (nit 1): the original finding's idle render is the hydration render, where the
@@ -63,7 +64,6 @@ describe("app shell, hydrated: a products-only business never sees Schedule", ()
     const { useAppLayout } = await import("@/hooks/use-app-layout");
     const settingsStatus = (await import("@/lib/business-settings")).useBusinessSettings;
     const renders: { status: string; hubs: string[]; bar: string[] }[] = [];
-    const consoleError = vi.spyOn(console, "error");
     const container = document.createElement("div");
     document.body.appendChild(container);
     const { result, unmount } = renderHook(
@@ -81,8 +81,7 @@ describe("app shell, hydrated: a products-only business never sees Schedule", ()
     // The render this pins: the hydration render, where the settings are idle (the stored business not yet read).
     expect(renders[0].status).toBe("idle");
     // A real hydration, with nothing mismatched.
-    expect(consoleError).not.toHaveBeenCalled();
-    consoleError.mockRestore();
+    expect(consoleErrors()).toEqual([]);
     expect(renders.filter((r) => r.hubs.includes("schedule") || r.bar.includes("schedule"))).toEqual([]);
     unmount();
   });

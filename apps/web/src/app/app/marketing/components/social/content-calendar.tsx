@@ -1,7 +1,7 @@
 // @keyflow:dormant
 "use client";
 
-import { useState, useMemo, useCallback, useRef, useEffect } from "react";
+import { useState, useMemo, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
@@ -91,10 +91,14 @@ function InlineBookingForm({
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  const [prevPropDate, setPrevPropDate] = useState(date);
+  const [prevPropTime, setPrevPropTime] = useState(time);
+  if (date !== prevPropDate || time !== prevPropTime) {
+    setPrevPropDate(date);
+    setPrevPropTime(time);
     setBookDate(date);
     setBookTime(time);
-  }, [date, time]);
+  }
 
   const selectedService = useMemo(() => services.find((s) => s.id === serviceId), [services, serviceId]);
   const durationMins = selectedService ? (selectedService.durationMins ?? selectedService.duration ?? 60) : null;

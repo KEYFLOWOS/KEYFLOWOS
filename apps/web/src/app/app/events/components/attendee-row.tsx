@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Mail, Phone, Ticket, Trash2, Edit2, CheckCircle2, CreditCard } from "lucide-react";
 import { toast } from "sonner";
 import { Surface, Badge, Button } from "@/components/ui-v2";
@@ -29,7 +30,11 @@ const statusColors: Record<AttendeeStatus, "teal" | "rose" | "mint" | "sky"> = {
  * pointed at the link once the server answers; it closes again on a refusal
  * (a paid or void invoice gets no new link).
  */
-async function openTicketPayLink(businessId: string, invoiceId: string) {
+async function openTicketPayLink(
+  businessId: string,
+  invoiceId: string,
+  onFallbackNavigate: (path: string) => void,
+) {
   const tab = window.open("", "_blank");
   const { data, error } = await createInvoicePaymentLink(businessId, invoiceId);
   if (!data?.token) {
@@ -37,16 +42,17 @@ async function openTicketPayLink(businessId: string, invoiceId: string) {
     toast.error(error ?? "Could not create a payment link for this ticket");
     return;
   }
-  const url = `${window.location.origin}/public/invoice/${encodeURIComponent(data.token)}`;
+  const path = `/public/invoice/${encodeURIComponent(data.token)}`;
   if (tab) {
     tab.opener = null;
-    tab.location.href = url;
+    tab.location.href = `${window.location.origin}${path}`;
   } else {
-    window.location.href = url;
+    onFallbackNavigate(path);
   }
 }
 
 export function AttendeeRow({ attendee, onEdit, onDelete }: AttendeeRowProps) {
+  const router = useRouter();
   const [opening, setOpening] = useState(false);
   const paymentId = attendee.paymentId;
   return (
@@ -86,7 +92,7 @@ export function AttendeeRow({ attendee, onEdit, onDelete }: AttendeeRowProps) {
               onClick={async () => {
                 setOpening(true);
                 try {
-                  await openTicketPayLink(attendee.businessId, paymentId);
+                  await openTicketPayLink(attendee.businessId, paymentId, (path) => router.push(path));
                 } finally {
                   setOpening(false);
                 }

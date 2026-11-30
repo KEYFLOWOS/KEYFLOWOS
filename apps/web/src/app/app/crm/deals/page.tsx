@@ -43,7 +43,7 @@ type AccountBucket = { accountId: string | null; label: string; count: number; o
 
 export default function DealsPage() {
   const [businessId, setBusinessId] = useState<string | null>(null);
-  const [view, setView] = useState<DealsView>("list");
+  const [view, setView] = useState<DealsView>(() => readStoredView());
   const [stages, setStages] = useState<DealStage[]>([]);
   const [deals, setDeals] = useState<Deal[]>([]);
   const [closedDeals, setClosedDeals] = useState<Deal[]>([]);
@@ -60,13 +60,14 @@ export default function DealsPage() {
   const [stageFilter, setStageFilter] = useState<string>("");
   const [rangeId, setRangeId] = useState<string>("90");
 
-  // Initialize from storage
+  // Initialize workspace
   useEffect(() => {
-    setView(readStoredView());
-    (async () => {
+    let active = true;
+    void (async () => {
       const id = getStoredBusinessId() || (await ensureWorkspace());
-      setBusinessId(id);
+      if (active) setBusinessId(id);
     })();
+    return () => { active = false; };
   }, []);
 
   const setViewPersist = useCallback((v: DealsView) => {
@@ -74,15 +75,15 @@ export default function DealsPage() {
     persistView(v);
   }, []);
 
+  const [now] = useState(() => Date.now());
   const range = DATE_RANGES.find((r) => r.id === rangeId) ?? DATE_RANGES[1];
   const rangeFromIso = useMemo(() => {
     if (range.days === 0) return undefined;
-    return new Date(Date.now() - range.days * 86_400_000).toISOString();
-  }, [range]);
+    return new Date(now - range.days * 86_400_000).toISOString();
+  }, [range, now]);
 
   const reload = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
     try {
       // Build per-view request shape. Always need stages, forecast, velocity, reasons.
       const filtersForList: DealListFilters = {
@@ -141,7 +142,7 @@ export default function DealsPage() {
     }
   }, [businessId, filters, search, stageFilter, view, rangeFromIso]);
 
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => { void reload(); }, [reload]);
 
   const totalValue = useMemo(
     () => deals.filter((d) => d.status === "OPEN").reduce((acc, d) => acc + (d.value ?? 0), 0),

@@ -128,6 +128,7 @@ afterEach(() => { blocked.on = false; });
 
 const LONG = { timeout: 10000 };
 import type { BlockRead } from "../components/use-expenses-data";
+import { allowConsoleError } from "@/test/console-errors";
 
 describe("P254: the recurring panel with no business", () => {
   it("mounted with no business: no empty state, no Add, and a read that is not ok", async () => {
@@ -466,6 +467,8 @@ describe("P254 R6-1: A's queued New, run while B's render is in progress (before
     return null;
   }
   it("A, New, then B: the open run mid-render opens no builder under B", async () => {
+    // P297: the update from the probe's render is the case (see above), and React says so
+    allowConsoleError(/^Cannot update a component \(`RecurringExpensesPanel`\) while rendering a different component \(`RenderProbe`\)/);
     let queued: (() => void) | null = null;
     let fired = false;
     const run = () => { if (queued && !fired) { fired = true; queued(); } };
@@ -481,11 +484,9 @@ describe("P254 R6-1: A's queued New, run while B's render is in progress (before
     view.rerender(el("biz_A", 1, false));
     spy.mockRestore();
     expect(queued, "New queued no open").toBeTruthy();
-    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
     act(() => { view.rerender(el("biz_B", 1, true)); });
     await settle();
     await settle();
-    quiet.mockRestore();
     expect(fired).toBe(true);
     expect(screen.queryByRole("dialog"), "A's New opened the builder under B").toBeNull();
   });

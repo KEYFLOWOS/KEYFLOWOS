@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, ChevronLeft, Footprints } from "lucide-react";
 import { useGuide } from "@/contexts/guide-context";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 function Spotlight({ rect }: { rect: DOMRect | null }) {
   if (!rect) return null;
@@ -147,18 +148,20 @@ function GuideTooltip({
 
 export function GuideOverlay() {
   const { isActive, currentStep, targetRect, steps, currentIndex, nextStep, prevStep, endGuide } = useGuide();
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useOverlayLayer(isActive, overlayRef, endGuide);
 
   // Keyboard navigation
   useEffect(() => {
     if (!isActive) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") endGuide();
       if (e.key === "ArrowRight" || e.key === "Enter") nextStep();
       if (e.key === "ArrowLeft") prevStep();
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [isActive, endGuide, nextStep, prevStep]);
+  }, [isActive, nextStep, prevStep]);
 
   // Auto-advance if configured
   useEffect(() => {
@@ -191,6 +194,7 @@ export function GuideOverlay() {
     <AnimatePresence>
       {isActive && (
         <motion.div
+          ref={overlayRef}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

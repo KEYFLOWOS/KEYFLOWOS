@@ -307,7 +307,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     const keys = V1_HIDDEN_MODULES.map((m: any) => m.key);
     expect(new Set(keys).size).toBe(keys.length);
     expect([...V1_HIDDEN_MODULE_KEYS]).toEqual(keys);
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       expect(m.key).toMatch(/^[a-z][a-z0-9_]*$/);
       const names = [...m.tables, ...(m.facets ?? [])].map((t: any) => t.name);
       expect(new Set(names).size, `${m.key}: count names unique`).toBe(names.length);
@@ -336,7 +336,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     );
     const have = new Set(rows.map((r) => `${r.table_name}.${r.column_name}`));
     const missing: string[] = [];
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const t of [...m.tables, ...(m.facets ?? [])]) {
         for (const col of [t.businessColumn, t.softDeleteColumn, ...(t.whereColumns ?? [])].filter(Boolean)) {
           if (!have.has(`${t.table}.${col}`)) missing.push(`${m.key}.${t.name}: ${t.table}.${col}`);
@@ -349,7 +349,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
   it('every column a count reads is an id, a soft-delete marker or a status flag, except businesses.meta_data (credentials-bearing), which only whatsapp.config reads, in a WHERE testing a key\'s presence', async () => {
     const { V1_HIDDEN_MODULES } = await hidden();
     const read: string[] = [];
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const t of [...m.tables, ...(m.facets ?? [])]) {
         for (const col of [t.businessColumn, t.softDeleteColumn, ...(t.whereColumns ?? [])].filter(Boolean)) {
           if (!ALLOWED_READ_COLUMNS.has(col)) read.push(`${m.key}.${t.name}: ${t.table}.${col}`);
@@ -360,10 +360,10 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     // businesses.meta_data is NOT a flag: it is the JSON bag that holds the WhatsApp provider
     // credentials and sender number (review SEC-V61-2). Only the WhatsApp setup count reads it, in a
     // WHERE that tests the key's presence and extracts no value (the projection is pinned in V61-04).
-    const metaReaders = (V1_HIDDEN_MODULES as any[]).flatMap((m) => [...m.tables, ...(m.facets ?? [])].filter((t: any) => (t.whereColumns ?? []).includes('meta_data')).map((t: any) => ({ at: `${m.key}.${t.name}`, table: t.table, where: t.where })));
+    const metaReaders = (V1_HIDDEN_MODULES as readonly any[]).flatMap((m) => [...m.tables, ...(m.facets ?? [])].filter((t: any) => (t.whereColumns ?? []).includes('meta_data')).map((t: any) => ({ at: `${m.key}.${t.name}`, table: t.table, where: t.where })));
     expect(metaReaders).toEqual([{ at: 'whatsapp.config', table: 'businesses', where: "jsonb_typeof(t.\"meta_data\" -> 'whatsapp') = 'object'" }]);
     // The list says so where an operator reads it.
-    const config = (V1_HIDDEN_MODULES as any[]).find((m) => m.key === 'whatsapp').tables.find((t: any) => t.name === 'config');
+    const config = (V1_HIDDEN_MODULES as readonly any[]).find((m) => m.key === 'whatsapp').tables.find((t: any) => t.name === 'config');
     expect(config.note).toMatch(/credential/i);
   });
 
@@ -371,7 +371,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     const { V1_HIDDEN_MODULES } = await hidden();
     const seen = new Map<string, string>();
     const problems: string[] = [];
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const route of [...m.routes, ...(m.pages ?? [])]) {
         const dir = path.join(WEB_APP_DIR, ...route.split('/').filter(Boolean));
         if (!existsSync(dir) || !statSync(dir).isDirectory()) problems.push(`${m.key}: ${route} has no apps/web/src/app directory`);
@@ -388,7 +388,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     const registered = new Set(FLOW_TOOLS.map((t: { name: string }) => t.name));
     const owner = new Map<string, string>();
     const problems: string[] = [];
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const tool of m.keyTools) {
         if (!registered.has(tool)) problems.push(`${m.key}: ${tool} is not in FLOW_TOOLS`);
         if (owner.has(tool)) problems.push(`${tool} in ${owner.get(tool)} and ${m.key}`);
@@ -406,7 +406,7 @@ describe('V61-01 the hidden-module list (packages/shared/src/v1-modules.ts)', ()
     const { FLOW_TOOLS } = await import('../src/modules/ai/flow-tool-registry');
     const registered = new Set<string>(FLOW_TOOLS.map((t: { name: string }) => t.name));
     const owner = new Map<string, string>();
-    for (const m of V1_HIDDEN_MODULES as any[]) for (const tool of m.keyTools) owner.set(tool, m.key);
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) for (const tool of m.keyTools) owner.set(tool, m.key);
     // A tool in neither is unclassified: KEY-TOOL-DOMAIN-HIDE, which takes its families only from the
     // list, would keep offering and dispatching it whatever module it acts in.
     expect([...registered].filter((t) => !owner.has(t) && !V1_KEY_TOOLS.has(t)).sort(), 'unclassified FLOW tools').toEqual([]);
@@ -624,7 +624,7 @@ describe('V61-04 no PII column is selected, and nothing leaves the process', () 
       ['businesses', new Set(['id', 'deleted_at'])],
       ['_prisma_migrations', new Set(['migration_name', 'finished_at', 'rolled_back_at'])],
     ]);
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const t of [...m.tables, ...(m.facets ?? [])]) {
         const cols = grants.get(t.table) ?? new Set<string>();
         for (const c of [t.businessColumn, t.softDeleteColumn, ...(t.whereColumns ?? [])].filter(Boolean)) cols.add(c);
@@ -677,7 +677,7 @@ describe('V61-04 no PII column is selected, and nothing leaves the process', () 
       ['businesses', new Set(['id', 'deleted_at'])],
       ['_prisma_migrations', new Set(['migration_name', 'finished_at', 'rolled_back_at'])],
     ]);
-    for (const m of V1_HIDDEN_MODULES as any[]) {
+    for (const m of V1_HIDDEN_MODULES as readonly any[]) {
       for (const t of [...m.tables, ...(m.facets ?? [])]) {
         const cols = grants.get(t.table) ?? new Set<string>();
         for (const c of [t.businessColumn, t.softDeleteColumn, ...(t.whereColumns ?? [])].filter(Boolean)) if (c !== 'meta_data') cols.add(c);
@@ -725,7 +725,7 @@ describe('V61-05 an older schema', () => {
   it('a table this database does not have is reported absent, and the rest is still counted', async () => {
     const { runReadOnly, countModuleUsage } = await script();
     const { V1_HIDDEN_MODULES } = await hidden();
-    const projects = (V1_HIDDEN_MODULES as any[]).find((m) => m.key === 'projects');
+    const projects = (V1_HIDDEN_MODULES as readonly any[]).find((m) => m.key === 'projects');
     const modules = [
       projects,
       { key: 'later', label: 'A later module', treatment: 'defer-v1plus', rulings: [], routes: [], keyTools: [],
@@ -1006,9 +1006,9 @@ describe('V61-08 what is posted to #80 carries no business id', () => {
     expect(a.liveBusinesses).toBe(d.liveBusinesses);
     expect(a.summary).toEqual(d.summary);
     expect(a.schema).toEqual(d.schema);
-    expect(a.modules.map((m) => m.key)).toEqual(d.modules.map((m) => m.key));
+    expect(a.modules.map((m: { key: string }) => m.key)).toEqual(d.modules.map((m: { key: string }) => m.key));
     for (const m of a.modules) {
-      const full = d.modules.find((x) => x.key === m.key)!;
+      const full = d.modules.find((x: { key: string }) => x.key === m.key)!;
       expect(Object.keys(m).sort(), m.key).toEqual(
         ['absent', 'businessCount', 'key', 'label', 'measured', 'returnsIn', 'treatment', 'unreadable', ...(m.facetBusinessCounts ? ['facetBusinessCounts'] : [])].sort(),
       );
@@ -1016,15 +1016,15 @@ describe('V61-08 what is posted to #80 carries no business id', () => {
       expect(m.absent, m.key).toEqual(full.absent);
       expect(m.unreadable, m.key).toEqual(full.unreadable);
       // A facet is aggregated as the number of businesses with it above zero.
-      const facetNames = [...new Set(full.businesses.flatMap((b) => Object.keys(b.facets ?? {})))];
+      const facetNames: string[] = [...new Set<string>(full.businesses.flatMap((b: { facets?: Record<string, number> }) => Object.keys(b.facets ?? {})))];
       if (facetNames.length) {
         expect(m.facetBusinessCounts, m.key).toEqual(
-          Object.fromEntries(facetNames.map((f) => [f, full.businesses.filter((b) => (b.facets?.[f] ?? 0) > 0).length])),
+          Object.fromEntries(facetNames.map((f) => [f, full.businesses.filter((b: { facets?: Record<string, number> }) => (b.facets?.[f] ?? 0) > 0).length])),
         );
       }
     }
     // The D-144 facet survives aggregation: A has DRAFT and APPROVED runs.
-    expect(a.modules.find((m) => m.key === 'payroll')!.facetBusinessCounts!.runs_reserving_safe_to_spend).toBeGreaterThanOrEqual(1);
+    expect(a.modules.find((m: { key: string }) => m.key === 'payroll')!.facetBusinessCounts!.runs_reserving_safe_to_spend).toBeGreaterThanOrEqual(1);
   });
 
   it('--per-business holds the ids and says it is the owner\'s alone, never posted to #80', async () => {

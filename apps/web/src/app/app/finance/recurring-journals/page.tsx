@@ -84,8 +84,37 @@ export default function RecurringJournalsPage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [entriesRes, accountsRes, settingsRes] = await Promise.all([
+          fetchRecurringJournals(businessId),
+          fetchChartOfAccounts(businessId),
+          fetchFinanceSettings(businessId).catch(() => ({ data: null, error: null })),
+        ]);
+        if (cancelled) return;
+        const refused = readRefusal(entriesRes);
+        setRefusal(refused);
+        setListFailed(!refused && Boolean(entriesRes.error));
+        setError(!refused && entriesRes.error ? entriesRes.error : null);
+        setEntries(!entriesRes.error && Array.isArray(entriesRes.data?.items) ? entriesRes.data.items : []);
+        setAccounts(Array.isArray(accountsRes.data?.items) ? accountsRes.data.items : []);
+        if (typeof settingsRes.data?.currency === "string" && settingsRes.data.currency.trim()) {
+          setBusinessCurrency(settingsRes.data.currency.trim().toUpperCase());
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load recurring journals");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleCreate = async () => {
     if (!businessId || !name.trim() || !nextRunDate) return;

@@ -34,6 +34,8 @@ import { FaqManager } from "../components/faq-manager";
 import { MerchandisingMode } from "../components/merchandising-mode";
 import { useStoreAiHub } from "../hooks/use-store-ai-hub";
 import { ALLOWED, onStore, strings, textNodes } from "./trust-copy-allowlist";
+import { openEveryOptionList } from "./open-every-option";
+import { settle } from "@/test/settle";
 
 afterEach(() => cleanup());
 
@@ -44,15 +46,15 @@ async function generate(label: string) {
   fireEvent.click(screen.getByText(label));
   await screen.findByText(/Generating/);
   await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-  await new Promise((r) => setTimeout(r, 50));
+  await settle(50); // P297: the wait runs inside act
 }
 
 /** Every option of every list the hero panel offers, opened. */
 async function heroAll(props: { productsCount?: number; servicesCount?: number }) {
   render(<AiHeroCopyPanel storeName="Pepper Co" onApply={() => {}} {...props} />);
   await generate("Generate");
-  for (const b of screen.queryAllByText(/^\d+ options?$/)) fireEvent.click(b);
-  await new Promise((r) => setTimeout(r, 300));
+  openEveryOptionList();
+  await settle(300); // P297: the wait runs inside act
 }
 
 function hubTool(id: string) {
@@ -264,7 +266,7 @@ describe("R6-5: the [bracketed]-part warning, where the merchant fills in and sa
     fireEvent.click(screen.getByText("Add All to FAQ"));
     expect(text()).toMatch(/Added\. Check the FAQ Manager: fill in the \[bracketed\] parts there before you save\./);
     expect(text()).not.toMatch(/fill them in before your customers see them/);
-    await new Promise((r) => setTimeout(r, 3100));
+    await settle(3100); // P297: the wait runs inside act
     expect(text()).toMatch(/Added\. Check the FAQ Manager/);
   }, LONG);
 

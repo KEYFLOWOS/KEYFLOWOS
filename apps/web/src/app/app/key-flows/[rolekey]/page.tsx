@@ -44,11 +44,6 @@ export default function KeyFlowsRolePage() {
   );
   const roleKey = role?.key ?? paramKey.toUpperCase();
 
-  const loadRoles = useCallback(async () => {
-    const res = await fetchFlowRoles();
-    if (res.data) setRoles(res.data);
-  }, []);
-
   const loadQueue = useCallback(async () => {
     if (!businessId || !roleKey) return;
     setLoading(true);
@@ -64,12 +59,34 @@ export default function KeyFlowsRolePage() {
   }, [businessId, roleKey]);
 
   useEffect(() => {
-    loadRoles();
-  }, [loadRoles]);
+    let cancelled = false;
+    (async () => {
+      const res = await fetchFlowRoles();
+      if (!cancelled && res.data) setRoles(res.data);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
-    loadQueue();
-  }, [loadQueue]);
+    if (!businessId || !roleKey) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchRoleFlowQueue(businessId, roleKey);
+        if (!cancelled && res.data) {
+          setSignals(res.data.items);
+          setQueueMeta({ total: res.data.total, summary: res.data.summary });
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, roleKey]);
 
   const handleResolve = async (signalId: string) => {
     if (!businessId) return;

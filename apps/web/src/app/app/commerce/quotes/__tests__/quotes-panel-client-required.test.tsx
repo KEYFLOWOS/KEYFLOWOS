@@ -64,6 +64,7 @@ vi.mock("../../components/invoice-drive-uploader", () => ({ InvoiceDriveUploader
 
 import QuotesPanel from "../quotes-panel";
 import type { Quote, Invoice } from "@/lib/client";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_qpc";
 
@@ -108,7 +109,7 @@ describe("SWP-QUOTE-COMPOSER-CONTACT: the quotes tab's own New Quote", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "New Quote" })[0]!);
     fireEvent.click(await screen.findByRole("button", { name: "Create Quote" }));
     expect(await screen.findByTestId("client-field-error")).toHaveTextContent("Choose a client for this quote.");
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(server.writes()).toEqual([]);
   });
 

@@ -1,7 +1,10 @@
-import { BadRequestException, ForbiddenException, Injectable, Inject, Logger } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, Inject, Logger, Optional } from '@nestjs/common';
 import { isIP } from 'node:net';
 import * as webpush from 'web-push';
+import type { Redis } from 'ioredis';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { REDIS_CLIENT } from '../../core/redis/redis.constants';
+import { logoutRevocationCutoff, logoutRevocationKey, signInCutoffOf } from '../../core/auth/auth.middleware';
 
 const MAX_PUSH_ENDPOINT_LENGTH = 2048;
 const MAX_PUSH_KEY_LENGTH = 512;
@@ -114,6 +117,7 @@ export class PushNotificationService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Optional() @Inject(REDIS_CLIENT) private readonly redis?: Redis,
   ) {
     if (!this.ensureVapidConfigured() && !(process.env.VAPID_PUBLIC_KEY?.trim() && process.env.VAPID_PRIVATE_KEY?.trim())) {
       this.logger.warn('VAPID keys not configured. Push notifications will not work.');
@@ -205,6 +209,19 @@ export class PushNotificationService {
     const keys = assertValidPushKeys(subscription?.keys);
     return this.prisma.client.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(18842, hashtext(${endpoint}))`;
+      // P361 (MEDIUM-1): re-verify active user + business membership inside the
+      // transaction so an in-flight POST /push/subscribe racing removeTeamMember
+      // cannot commit an orphaned subscription row for an ex-member.
+      const [userRow, membership] = await Promise.all([
+        tx.user.findUnique({ where: { id: userId }, select: { role: true, deletedAt: true, bannedAt: true } }),
+        tx.membership.findUnique({ where: { userId_businessId: { userId, businessId } }, select: { id: true } }),
+      ]);
+      if (!userRow || userRow.deletedAt || userRow.bannedAt) {
+        throw new ForbiddenException('Account is not active');
+      }
+      if (!membership && userRow.role !== 'SUPER_ADMIN') {
+        throw new ForbiddenException('Active business membership required to subscribe for push notifications');
+      }
       const heldByOther = await tx.pushSubscription.findFirst({
         where: { endpoint, userId: { not: userId } },
         select: { userId: true },
@@ -237,6 +254,126 @@ export class PushNotificationService {
     });
   }
 
+  private async readRedisRevocationCutoffs(
+    userIds: string[],
+  ): Promise<{ logoutSecByUser: Map<string, number>; adminMsByUser: Map<string, number> }> {
+    const logoutSecByUser = new Map<string, number>();
+    const adminMsByUser = new Map<string, number>();
+    if (!this.redis || userIds.length === 0) {
+      return { logoutSecByUser, adminMsByUser };
+    }
+    const nowMs = Date.now();
+    await Promise.all(
+      userIds.map(async (uid) => {
+        try {
+          const [logoutMarker, adminMarker] = await Promise.all([
+            this.redis!.get(logoutRevocationKey(uid)),
+            this.redis!.get(`admin:user:${uid}:revokedAt`),
+          ]);
+          if (logoutMarker !== null) {
+            let pttl: number | null = null;
+            if (logoutMarker === '1') {
+              const rawPttl = await this.redis!.pttl(logoutRevocationKey(uid));
+              pttl = typeof rawPttl === 'number' && rawPttl > 0 ? rawPttl : null;
+            }
+            logoutSecByUser.set(uid, logoutRevocationCutoff(logoutMarker, nowMs, pttl));
+          }
+          if (adminMarker !== null) {
+            const parsedMs = /^\d+$/.test(adminMarker) ? Number(adminMarker) : NaN;
+            adminMsByUser.set(
+              uid,
+              Number.isSafeInteger(parsedMs) && parsedMs >= 1_000_000_000_000 ? parsedMs : nowMs,
+            );
+          }
+        } catch (err: unknown) {
+          this.logger.warn(
+            `Push delivery Redis cutoff check failed for ${uid}: ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      }),
+    );
+    return { logoutSecByUser, adminMsByUser };
+  }
+
+  /**
+   * P361 (MEDIUM-1 & MEDIUM-2): enforce active business membership (for business-
+   * scoped delivery), durable RISC `User.metaData.signInCutoffAt`, and Redis
+   * logout/admin revocation cutoffs at delivery time, pruning any stale rows
+   * that survived a prior DB error or pre-P361 member removal.
+   */
+  private async filterActiveSubscriptions<
+    T extends {
+      id: string;
+      userId: string;
+      endpoint: string;
+      p256dh: string;
+      auth: string;
+      updatedAt: Date;
+      user?: { role?: string | null; metaData?: unknown } | null;
+    },
+  >(subs: T[], businessId?: string): Promise<T[]> {
+    if (subs.length === 0) return [];
+    const uniqueUserIds = Array.from(new Set(subs.map((s) => s.userId)));
+
+    let memberSet: Set<string> | null = null;
+    if (businessId) {
+      const memberships = await this.prisma.client.membership.findMany({
+        where: { businessId, userId: { in: uniqueUserIds } },
+        select: { userId: true },
+      });
+      memberSet = new Set(memberships.map((m) => m.userId));
+    }
+
+    const { logoutSecByUser, adminMsByUser } = await this.readRedisRevocationCutoffs(uniqueUserIds);
+
+    const active: T[] = [];
+    const staleIds: string[] = [];
+
+    for (const sub of subs) {
+      const isSuperAdmin = sub.user?.role === 'SUPER_ADMIN';
+      if (memberSet && !isSuperAdmin && !memberSet.has(sub.userId)) {
+        staleIds.push(sub.id);
+        continue;
+      }
+
+      const updatedMs = sub.updatedAt instanceof Date ? sub.updatedAt.getTime() : NaN;
+      if (Number.isFinite(updatedMs)) {
+        const updatedSec = Math.floor(updatedMs / 1000);
+        const signInCutoff = signInCutoffOf(sub.user?.metaData);
+        if (signInCutoff !== null && updatedSec <= signInCutoff) {
+          staleIds.push(sub.id);
+          continue;
+        }
+        const logoutCutoff = logoutSecByUser.get(sub.userId);
+        if (logoutCutoff !== undefined && updatedSec <= logoutCutoff) {
+          staleIds.push(sub.id);
+          continue;
+        }
+        const adminCutoff = adminMsByUser.get(sub.userId);
+        if (adminCutoff !== undefined && updatedMs <= adminCutoff) {
+          staleIds.push(sub.id);
+          continue;
+        }
+      }
+
+      active.push(sub);
+    }
+
+    if (staleIds.length > 0) {
+      try {
+        await this.prisma.client.pushSubscription.deleteMany({
+          where: { id: { in: staleIds } },
+        });
+      } catch (err: unknown) {
+        this.logger.warn(
+          `Failed to prune ${staleIds.length} stale push subscription(s): ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+    }
+
+    return active;
+  }
+
   private dispatchPush(
     subscription: webpush.PushSubscription,
     serializedPayload: string,
@@ -263,10 +400,12 @@ export class PushNotificationService {
   }
 
   async sendToUser(userId: string, payload: { title: string; body: string; icon?: string; url?: string }) {
-    const allSubs = await this.prisma.client.pushSubscription.findMany({
-      where: { userId },
+    const rawSubs = await this.prisma.client.pushSubscription.findMany({
+      where: { userId, user: { deletedAt: null, bannedAt: null } },
+      include: { user: { select: { role: true, metaData: true } } },
       orderBy: { updatedAt: 'desc' },
     });
+    const allSubs = await this.filterActiveSubscriptions(rawSubs);
     if (allSubs.length === 0 || !this.isConfigured()) {
       return { sent: 0, failed: 0 };
     }
@@ -311,9 +450,11 @@ export class PushNotificationService {
   }
 
   async sendToBusiness(businessId: string, payload: { title: string; body: string; icon?: string; url?: string }) {
-    const subs = await this.prisma.client.pushSubscription.findMany({
-      where: { businessId },
+    const rawSubs = await this.prisma.client.pushSubscription.findMany({
+      where: { businessId, user: { deletedAt: null, bannedAt: null } },
+      include: { user: { select: { role: true, metaData: true } } },
     });
+    const subs = await this.filterActiveSubscriptions(rawSubs, businessId);
     if (subs.length === 0 || !this.isConfigured()) {
       return { sent: 0, failed: 0 };
     }
@@ -364,9 +505,11 @@ export class PushNotificationService {
       return { attempted: 0, sent: 0, failed: 0 };
     }
 
-    const subs = await this.prisma.client.pushSubscription.findMany({
-      where: { businessId, userId: { in: uniqueUserIds } },
+    const rawSubs = await this.prisma.client.pushSubscription.findMany({
+      where: { businessId, userId: { in: uniqueUserIds }, user: { deletedAt: null, bannedAt: null } },
+      include: { user: { select: { role: true, metaData: true } } },
     });
+    const subs = await this.filterActiveSubscriptions(rawSubs, businessId);
     if (subs.length === 0) {
       return { attempted: 0, sent: 0, failed: 0 };
     }

@@ -1,7 +1,7 @@
 // @keyflow:dormant
 "use client";
 
-import { useState, useEffect, useRef, useCallback, type Dispatch, type SetStateAction, type RefObject } from "react";
+import { useState, useEffect, useRef, type Dispatch, type SetStateAction, type RefObject } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
@@ -224,7 +224,17 @@ export function InventoryCommandCenter({
   const [summary, setSummary] = useState<InventorySummaryDto | null>(null);
   const [movements, setMovements] = useState<InventoryMovementDto[]>([]);
   const [alerts, setAlerts] = useState<InventoryAlertDto[]>([]);
-  const [loadingData, setLoadingData] = useState(false);
+  const [loadedTabKey, setLoadedTabKey] = useState<string | null>(null);
+  const tabNeedsFetch =
+    Boolean(businessId) &&
+    (activeTab === "overview" ||
+      activeTab === "valuation" ||
+      activeTab === "movements" ||
+      activeTab === "alerts" ||
+      activeTab === "orders" ||
+      activeTab === "spreadsheets");
+  const tabLoadKey = `${businessId}:${activeTab}`;
+  const loadingData = tabNeedsFetch && loadedTabKey !== tabLoadKey;
 
   const [stockSearch, setStockSearch] = useState("");
   const [stockWarehouseFilter, setStockWarehouseFilter] = useState("all");
@@ -256,39 +266,54 @@ export function InventoryCommandCenter({
   const productsById: Record<string, ProductDto> = Object.fromEntries(products.map((p) => [p.id, p]));
   const warehousesById: Record<string, WarehouseDto> = Object.fromEntries(warehouses.map((w) => [w.id, w]));
 
-  useEffect(() => { setWarehouses(initialWarehouses); }, [initialWarehouses]);
-  useEffect(() => { setInventory(initialInventory); }, [initialInventory]);
-  useEffect(() => { setPurchaseOrders(initialPOs); }, [initialPOs]);
+  const [prevInitialWarehouses, setPrevInitialWarehouses] = useState(initialWarehouses);
+  if (initialWarehouses !== prevInitialWarehouses) {
+    setPrevInitialWarehouses(initialWarehouses);
+    setWarehouses(initialWarehouses);
+  }
+  const [prevInitialInventory, setPrevInitialInventory] = useState(initialInventory);
+  if (initialInventory !== prevInitialInventory) {
+    setPrevInitialInventory(initialInventory);
+    setInventory(initialInventory);
+  }
+  const [prevInitialPOs, setPrevInitialPOs] = useState(initialPOs);
+  if (initialPOs !== prevInitialPOs) {
+    setPrevInitialPOs(initialPOs);
+    setPurchaseOrders(initialPOs);
+  }
 
-  const loadTabData = useCallback(async (tab: ICCTab) => {
-    if (!businessId) return;
-    setLoadingData(true);
-    try {
-      if (tab === "overview" || tab === "valuation") {
-        const res = await apiGet<InventorySummaryDto>(`${basePath}/inventory/summary`);
-        if (res.data) setSummary(res.data);
-      }
-      if (tab === "movements") {
-        const res = await apiGet<InventoryMovementDto[]>(`${basePath}/inventory/movements`);
-        if (res.data) setMovements(res.data);
-      }
-      if (tab === "alerts") {
-        const res = await apiGet<InventoryAlertDto[]>(`${basePath}/inventory/alerts`);
-        if (res.data) setAlerts(Array.isArray(res.data) ? res.data : []);
-      }
-      if (tab === "orders") {
-        const res = await apiGet<PurchaseOrderDto[] | { data: PurchaseOrderDto[] }>(`${basePath}/purchase-orders`);
-        if (res.data) setPurchaseOrders(Array.isArray(res.data) ? res.data : (res.data.data ?? []));
-      }
-      if (tab === "spreadsheets") {
-        const res = await apiGet<InventorySheetStatusDto>(`/drive/businesses/${businessId}/inventory-sheet/status`);
-        if (res.data) setSheetStatus(res.data);
-      }
-    } catch {}
-    setLoadingData(false);
-  }, [basePath, businessId]);
-
-  useEffect(() => { loadTabData(activeTab); }, [activeTab, loadTabData]);
+  useEffect(() => {
+    if (!tabNeedsFetch) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        if (activeTab === "overview" || activeTab === "valuation") {
+          const res = await apiGet<InventorySummaryDto>(`${basePath}/inventory/summary`);
+          if (!cancelled && res.data) setSummary(res.data);
+        }
+        if (activeTab === "movements") {
+          const res = await apiGet<InventoryMovementDto[]>(`${basePath}/inventory/movements`);
+          if (!cancelled && res.data) setMovements(res.data);
+        }
+        if (activeTab === "alerts") {
+          const res = await apiGet<InventoryAlertDto[]>(`${basePath}/inventory/alerts`);
+          if (!cancelled && res.data) setAlerts(Array.isArray(res.data) ? res.data : []);
+        }
+        if (activeTab === "orders") {
+          const res = await apiGet<PurchaseOrderDto[] | { data: PurchaseOrderDto[] }>(`${basePath}/purchase-orders`);
+          if (!cancelled && res.data) setPurchaseOrders(Array.isArray(res.data) ? res.data : (res.data.data ?? []));
+        }
+        if (activeTab === "spreadsheets") {
+          const res = await apiGet<InventorySheetStatusDto>(`/drive/businesses/${businessId}/inventory-sheet/status`);
+          if (!cancelled && res.data) setSheetStatus(res.data);
+        }
+      } catch {}
+      if (!cancelled) setLoadedTabKey(tabLoadKey);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, basePath, businessId, tabLoadKey, tabNeedsFetch]);
 
   const filteredInventory = inventory.filter(inv => {
     const product = productsById[inv.productId] || inv.product;

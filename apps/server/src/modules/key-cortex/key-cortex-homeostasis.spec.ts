@@ -65,7 +65,7 @@ class InteroStub {
   // usually served no traffic for the business, so the peek cache was always
   // cold and bodyIntegrity was structurally null on every sweep — a reading
   // that never contributed while still paying for a discarded organ fan-out.
-  senseBody = vi.fn(() => Promise.resolve(this.body));
+  senseBody = vi.fn(async (_businessId: string) => this.body);
   peekBody = vi.fn(() => {
     throw new Error('homeostasis must SENSE, not peek — the cron cache is always cold');
   });

@@ -42,7 +42,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? (typeof window !== "undefin
 const SUPABASE_CONFIGURED = !!SUPABASE_URL && !SUPABASE_URL.includes("your-project");
 
 async function signUpWithGoogle() {
-  if (!SUPABASE_CONFIGURED) return;
+  if (!SUPABASE_CONFIGURED || !SUPABASE_URL) return;
   // Always redirect back to the origin the user is actually on (localhost,
   // tunnel, preview, etc.). The cookie/state is set on the same origin.
   const origin = typeof window !== "undefined" ? window.location.origin : SITE_URL;
@@ -61,7 +61,12 @@ async function signUpWithGoogle() {
   storeCodeVerifier(codeVerifier);
   const codeChallenge = await generateCodeChallenge(codeVerifier);
 
-  window.location.href = `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}&code_challenge=${encodeURIComponent(codeChallenge)}&code_challenge_method=S256`;
+  const url = new URL(`${SUPABASE_URL.replace(/\/$/, "")}/auth/v1/authorize`);
+  url.searchParams.set("provider", "google");
+  url.searchParams.set("redirect_to", redirectTo);
+  url.searchParams.set("code_challenge", codeChallenge);
+  url.searchParams.set("code_challenge_method", "S256");
+  window.location.href = url.toString();
 }
 
 
@@ -105,7 +110,10 @@ export default function AuthSignup() {
   // Keyed by the query's text, not the searchParams object (a new one may come with every render).
   const query = searchParams?.toString() ?? "";
   const pricingChoice = useMemo(() => pricingChoiceOf(query), [query]);
-  const [referralCode, setReferralCode] = useState<string | undefined>(undefined);
+  const [storedReferralCode] = useState<string | undefined>(() =>
+    searchParams?.get("ref") || (typeof window !== "undefined" ? window.localStorage.getItem("kf_referral_code") || undefined : undefined)
+  );
+  const referralCode = searchParams?.get("ref") || storedReferralCode;
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -134,15 +142,11 @@ export default function AuthSignup() {
   }, [resendCooldownSec]);
 
   useEffect(() => {
-    // Capture referral code from URL or localStorage and keep it for bootstrap.
-    const ref = searchParams?.get("ref") || (typeof window !== "undefined" ? window.localStorage.getItem("kf_referral_code") || undefined : undefined);
-    if (ref) {
-      setReferralCode(ref);
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem("kf_referral_code", ref);
-      }
+    // Persist referral code from URL or localStorage for bootstrap / OAuth return.
+    if (referralCode && typeof window !== "undefined") {
+      window.localStorage.setItem("kf_referral_code", referralCode);
     }
-  }, [searchParams]);
+  }, [referralCode]);
 
   useEffect(() => {
     // Sign-up opened without a choice drops one kept from an earlier visit. A choice is kept only once a sign-up

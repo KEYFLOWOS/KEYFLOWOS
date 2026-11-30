@@ -311,7 +311,7 @@ describe('P160 promoted canonical tool specs (all 6 tools)', () => {
       const { EXTRA_SCOPED_GOVERNED_TOOLS, JobRolePolicyService } = await import('../structure/job-role-policy.service');
       const { graphActionBoundByContactVisibility, graphActionRequirement } = await import('./graph-actions.controller');
 
-      const roleEngine = new RoleEngineService();
+      const roleEngine = new RoleEngineService(undefined as never, undefined as never, undefined as never);
       expect(roleEngine.isToolAllowed('general', 'command_create_item')).toBe(true);
 
       // Every promoted Prisma-backed tool is in EXTRA_SCOPED_GOVERNED_TOOLS so family wildcards cannot grant it
@@ -325,7 +325,7 @@ describe('P160 promoted canonical tool specs (all 6 tools)', () => {
         expect(EXTRA_SCOPED_GOVERNED_TOOLS.has(tool), tool).toBe(true);
       }
 
-      const policy = new JobRolePolicyService({ client: {} } as any);
+      const policy = new JobRolePolicyService();
       const crmReadEnv = policy.envelopeForJobRole({ id: 'r1', name: 'CRM Read', permissions: { crm: 'read', crm_view: 'owned' } as any });
       expect(policy.isToolAllowed(crmReadEnv, 'crm_create_reminder')).toBe(false);
       expect(policy.isToolAllowed(crmReadEnv, 'crm_recommend_follow_ups')).toBe(false);

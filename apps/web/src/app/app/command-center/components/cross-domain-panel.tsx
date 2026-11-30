@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
@@ -160,6 +160,31 @@ function buildAutonomySummary(decisions: GenomeAutonomyGateResult[]): PanelAuton
   };
 }
 
+async function evaluateAutonomyForBusiness(
+  businessId: string,
+  recommendations: GenomeRecommendationRankingResult | null,
+): Promise<PanelAutonomy | null> {
+  const candidates = recommendations?.rankedRecommendations.slice(0, 5) ?? [];
+  if (candidates.length === 0) return null;
+
+  const results = await Promise.all(
+    candidates.map((rec) =>
+      checkGenomeAutonomyGate(businessId, {
+        actionType: rec.title,
+        affectedDomains: rec.affectedDomains,
+        payload: { recommendationId: rec.id },
+      }).catch(() => ({ data: null, error: "check failed" })),
+    ),
+  );
+
+  const decisions = results
+    .map((r) => r.data)
+    .filter((d): d is GenomeAutonomyGateResult => !!d);
+  if (decisions.length === 0) return null;
+
+  return { decisions, summary: buildAutonomySummary(decisions) };
+}
+
 export function CrossDomainPanel({ businessId }: CrossDomainPanelProps) {
   const [data, setData] = useState<PanelData>({
     snapshot: null,
@@ -167,56 +192,44 @@ export function CrossDomainPanel({ businessId }: CrossDomainPanelProps) {
     opportunities: null,
     autonomy: null,
   });
-  const [loading, setLoading] = useState(true);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const evaluateAutonomy = async (
-    recommendations: GenomeRecommendationRankingResult | null,
-  ): Promise<PanelAutonomy | null> => {
-    const candidates = recommendations?.rankedRecommendations.slice(0, 5) ?? [];
-    if (candidates.length === 0) return null;
-
-    const results = await Promise.all(
-      candidates.map((rec) =>
-        checkGenomeAutonomyGate(businessId, {
-          actionType: rec.title,
-          affectedDomains: rec.affectedDomains,
-          payload: { recommendationId: rec.id },
-        }).catch(() => ({ data: null, error: "check failed" })),
-      ),
-    );
-
-    const decisions = results
-      .map((r) => r.data)
-      .filter((d): d is GenomeAutonomyGateResult => !!d);
-    if (decisions.length === 0) return null;
-
-    return { decisions, summary: buildAutonomySummary(decisions) };
-  };
+  const reqSeqRef = useRef(0);
+  const loading = loadedBusinessId !== businessId || reloading;
 
   const load = async () => {
-    setLoading(true);
+    const seq = ++reqSeqRef.current;
+    setReloading(true);
     setError(null);
-    const [snapshotRes, recommendationsRes, opportunitiesRes] = await Promise.all([
-      getGenomeCrossDomainSnapshot(businessId, { includeOpportunities: true }),
-      getGenomeCrossDomainRankedRecommendations(businessId),
-      getGenomeCrossDomainOpportunities(businessId),
-    ]);
+    try {
+      const [snapshotRes, recommendationsRes, opportunitiesRes] = await Promise.all([
+        getGenomeCrossDomainSnapshot(businessId, { includeOpportunities: true }),
+        getGenomeCrossDomainRankedRecommendations(businessId),
+        getGenomeCrossDomainOpportunities(businessId),
+      ]);
+      if (seq !== reqSeqRef.current) return;
 
-    const snapshot = snapshotRes.error ? null : snapshotRes.data;
-    const recommendations = recommendationsRes.error ? null : recommendationsRes.data;
-    const opportunities = opportunitiesRes.error ? null : opportunitiesRes.data;
+      const snapshot = snapshotRes.error ? null : snapshotRes.data;
+      const recommendations = recommendationsRes.error ? null : recommendationsRes.data;
+      const opportunities = opportunitiesRes.error ? null : opportunitiesRes.data;
 
-    const autonomy = await evaluateAutonomy(recommendations);
+      const autonomy = await evaluateAutonomyForBusiness(businessId, recommendations);
+      if (seq !== reqSeqRef.current) return;
 
-    setData({ snapshot, recommendations, opportunities, autonomy });
+      setData({ snapshot, recommendations, opportunities, autonomy });
 
-    const firstError = snapshotRes.error ?? recommendationsRes.error ?? opportunitiesRes.error;
-    if (firstError) {
-      setError(firstError);
+      const firstError = snapshotRes.error ?? recommendationsRes.error ?? opportunitiesRes.error;
+      if (firstError) {
+        setError(firstError);
+      }
+    } finally {
+      if (seq === reqSeqRef.current) {
+        setLoadedBusinessId(businessId);
+        setReloading(false);
+      }
     }
-    setLoading(false);
   };
 
   const generate = async () => {
@@ -231,7 +244,7 @@ export function CrossDomainPanel({ businessId }: CrossDomainPanelProps) {
     const snapshot = snapshotRes.error ? data.snapshot : snapshotRes.data;
     const recommendations = recommendationsRes.error ? data.recommendations : recommendationsRes.data;
     const opportunities = opportunitiesRes.error ? data.opportunities : opportunitiesRes.data;
-    const autonomy = await evaluateAutonomy(recommendations);
+    const autonomy = await evaluateAutonomyForBusiness(businessId, recommendations);
 
     setData({ snapshot, recommendations, opportunities, autonomy });
 
@@ -243,8 +256,39 @@ export function CrossDomainPanel({ businessId }: CrossDomainPanelProps) {
   };
 
   useEffect(() => {
-    void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let cancelled = false;
+    const seq = ++reqSeqRef.current;
+    (async () => {
+      try {
+        const [snapshotRes, recommendationsRes, opportunitiesRes] = await Promise.all([
+          getGenomeCrossDomainSnapshot(businessId, { includeOpportunities: true }),
+          getGenomeCrossDomainRankedRecommendations(businessId),
+          getGenomeCrossDomainOpportunities(businessId),
+        ]);
+        if (cancelled || seq !== reqSeqRef.current) return;
+
+        const snapshot = snapshotRes.error ? null : snapshotRes.data;
+        const recommendations = recommendationsRes.error ? null : recommendationsRes.data;
+        const opportunities = opportunitiesRes.error ? null : opportunitiesRes.data;
+
+        const autonomy = await evaluateAutonomyForBusiness(businessId, recommendations);
+        if (cancelled || seq !== reqSeqRef.current) return;
+
+        setData({ snapshot, recommendations, opportunities, autonomy });
+
+        const firstError = snapshotRes.error ?? recommendationsRes.error ?? opportunitiesRes.error;
+        setError(firstError ?? null);
+      } finally {
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedBusinessId(businessId);
+          setReloading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+      reqSeqRef.current += 1;
+    };
   }, [businessId]);
 
   if (loading) {

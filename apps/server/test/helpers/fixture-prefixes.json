@@ -578,6 +578,11 @@
       "packet": "V1-61 (W11-STORE-OWN-PAYMENT-KEYS)"
     },
     {
+      "prefix": "v61p_",
+      "owner": "apps/server/test/push-logout-revocation.integration.test.ts",
+      "packet": "V1-61 / P361 (FG-PUSH-ROWS-ON-LOGOUT)"
+    },
+    {
       "prefix": "v63b_",
       "owner": "apps/server/test/knowledge-upload-scope.integration.test.ts",
       "packet": "V1-63 (TOF-KNOWLEDGE-UPLOAD)"
@@ -1790,6 +1795,11 @@
       "prefix": "v92u_",
       "owner": "apps/server/test/cross-business-intelligence.integration.test.ts",
       "packet": "V1-92 (P313 FG-SEC-CROSS-BIZ-REV-ALS)"
+    },
+    {
+      "prefix": "v92v_",
+      "owner": "apps/server/test/bootstrap-currency.integration.test.ts",
+      "packet": "V1-92 (P372 FG-BOOTSTRAP-CURRENCY server)"
     }
   ],
   "pendingRenames": [],

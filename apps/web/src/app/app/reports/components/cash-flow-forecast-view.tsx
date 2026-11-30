@@ -80,16 +80,26 @@ const TREND_CONFIG: Record<string, { icon: typeof TrendingUp; color: string; lab
 
 export function CashFlowForecastView({ businessId }: CashFlowForecastViewProps) {
   const [forecast, setForecast] = useState<CashFlowForecast | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (Boolean(businessId) && loadedBusinessId !== businessId);
   // W11-AI-CASHFLOW-REVENUE (D-57, D-100): the forecast needs revenue read; the server answers 403 otherwise.
   const [denied, setDenied] = useState(false);
   // SWP-FIN-CASH-SOURCES review SEC-CFW-2: any other failure (a 5xx, a network error) is said, with Retry,
   // and the earlier figures are cleared, so a failed Refresh never leaves them up as if they were current.
   const [failed, setFailed] = useState(false);
 
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setForecast(null);
+    setDenied(false);
+    setFailed(false);
+  }
+
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setManualLoading(true);
     try {
       const res = await fetchCashFlowForecast(businessId, 90);
       if (res.data) {
@@ -108,11 +118,43 @@ export function CashFlowForecastView({ businessId }: CashFlowForecastViewProps) 
       setForecast(null);
       setFailed(true);
     } finally {
-      setLoading(false);
+      setLoadedBusinessId(businessId);
+      setManualLoading(false);
     }
   }, [businessId]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchCashFlowForecast(businessId, 90);
+        if (cancelled) return;
+        if (res.data) {
+          setForecast(res.data);
+          setDenied(false);
+          setFailed(false);
+        } else if ((res as { status?: number }).status === 403) {
+          setForecast(null);
+          setDenied(true);
+          setFailed(false);
+        } else {
+          setForecast(null);
+          setFailed(true);
+        }
+      } catch {
+        if (!cancelled) {
+          setForecast(null);
+          setFailed(true);
+        }
+      } finally {
+        if (!cancelled) setLoadedBusinessId(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   // A refusal is final for this member: a notice, no figure and no refresh that asks again (D-57, D-100).
   if (denied) {

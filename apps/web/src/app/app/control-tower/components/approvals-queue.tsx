@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import {
@@ -45,28 +45,30 @@ export function ApprovalsQueue({
   onResolve?: () => void;
 }) {
   const [approvals, setApprovals] = useState<AiApprovalItem[]>([]);
-  const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [resolving, setResolving] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [bulkResolving, setBulkResolving] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetchAiPendingApprovals(businessId);
-      setApprovals(res.data ?? []);
-    } catch {
-      toast.error("Failed to load approvals");
-    } finally {
-      setLoading(false);
-      setLoaded(true);
-    }
-  }, [businessId]);
-
   useEffect(() => {
-    if (pendingCount > 0) load();
-  }, [pendingCount, load]);
+    if (pendingCount <= 0) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchAiPendingApprovals(businessId);
+        if (!cancelled) setApprovals(res.data ?? []);
+      } catch {
+        if (!cancelled) toast.error("Failed to load approvals");
+      } finally {
+        if (!cancelled) setLoaded(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingCount, businessId]);
+
+  const loading = pendingCount > 0 && !loaded;
 
   const handleResolve = async (id: string, resolution: "approved" | "rejected" | "deferred") => {
     setResolving(id);

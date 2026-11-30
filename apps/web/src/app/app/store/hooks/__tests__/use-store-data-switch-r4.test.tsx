@@ -75,6 +75,7 @@ vi.mock("sonner", () => ({ toast }));
 
 import { useStoreData } from "../use-store-data";
 import { DEFAULT_HOURS } from "../../components/hours-editor";
+import { allowConsoleError } from "@/test/console-errors";
 
 const product = (biz: string, n = 1) => ({ id: `p_${biz}_${n}`, name: `Item ${n} of ${biz}`, price: 5, currency: "TTD", category: "PRODUCT", isActive: true });
 const graphOf = (biz: string, live: string[] = []) => ({
@@ -129,7 +130,6 @@ beforeEach(() => {
     if (biz) return { data: deliveryOf[biz] };
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
@@ -235,7 +235,7 @@ describe.each(["event", "storage"] as const)("SEC-CAT-R3-1 / COR-R3-1: after a s
       void s.handleSaveConfig();
       void s.handleSaveHours();
       s.handleReorderProducts([`p_${B}_1`]);
-      void s.toggleStoreEnabled();
+      void s.handleStoreStatusChange("paused"); // P237 R4 (F6): the publish control is the status unit
       s.setStoreSlug("typed-early");
     });
     act(() => {
@@ -260,9 +260,13 @@ describe.each(["event", "storage"] as const)("SEC-CAT-R3-1 / COR-R3-1: after a s
     await waitFor(() => expect(hook.result.current.storefrontConfig.hero).toEqual({ headline: "B's hero" }));
     await act(async () => { await hook.result.current.handleSaveConfig(); });
     act(() => { hook.result.current.handleReorderProducts([`p_${B}_1`]); });
-    await act(async () => { await hook.result.current.toggleStoreEnabled(); });
+    // P237 R4 (F12): one storefront write at a time, so the reorder's write lands before the status press
     await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
-    expect(writesTo(client.updateStorefrontConfig, B)).toHaveLength(2);
+    // P237 R4 (F6): unpublishing is the status unit, which saves the status (a third storefront write) and then the
+    // store-enabled state
+    await act(async () => { await hook.result.current.handleStoreStatusChange("paused"); });
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+    expect(writesTo(client.updateStorefrontConfig, B)).toHaveLength(3);
     expect(writesTo(client.updateStorefrontConfig, B).filter(carriesA)).toEqual([]);
     expect(client.updateBusiness).toHaveBeenCalledWith(expect.objectContaining({ businessId: B, storeEnabled: false }));
   });
@@ -281,7 +285,7 @@ describe.each(["event", "storage"] as const)("a read of B that failed keeps what
     await act(async () => {
       await hook.result.current.handleSaveHours();
       await hook.result.current.handleSaveSlug();
-      await hook.result.current.toggleStoreEnabled();
+      await hook.result.current.handleStoreStatusChange("paused");
     });
     expect(writesTo(client.updateBusiness, B)).toEqual([]);
     expect(hook.result.current.canSaveBusiness).toBe(false);
@@ -335,7 +339,7 @@ describe("SEC-CAT-R3-2: a write asked for A and answered after the switch is not
     const hook = await loadA();
     const save = held<Res<unknown>>();
     client.updateBusiness.mockImplementationOnce(() => save.promise);
-    act(() => { void hook.result.current.toggleStoreEnabled(); });
+    act(() => { void hook.result.current.handleStoreStatusChange("active"); });
     await waitFor(() => expect(client.updateBusiness).toHaveBeenCalledWith(expect.objectContaining({ businessId: A, storeEnabled: true })));
     bizOf[B] = { ...(bizOf[B] as object), storeEnabled: false };
     bizReadOf[B] = async () => ok(bizOf[B]);
@@ -397,6 +401,8 @@ describe("COR-R3-2: A's load failing after the switch", () => {
   it("control: B's own load failing still says so", async () => {
     const hook = await loadA();
     servicesReadOf[B] = async () => { throw new Error("network down"); };
+    // P297: B's failing load is the case, and the hook logs it
+    allowConsoleError(/^Failed to load store data: Error: network down/);
     selectB("event");
     await waitFor(() => expect(hook.result.current.loadError).toBe("Failed to load store data. Please refresh the page."));
   });

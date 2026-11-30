@@ -68,6 +68,7 @@ import { toast } from "sonner";
 import RecurringExpensesPanel from "../components/recurring-expenses-panel";
 import { ExpenseCategoriesTab } from "../components/expense-categories-tab";
 import { ExpenseFormSideSheet } from "../components/expense-form-sidesheet";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS: Record<string, ExpenseCategory[]> = {
@@ -148,8 +149,8 @@ describe("R17-1: a save whose first write has landed completes for A, silently",
     const view = render(sheet("biz_A", { initialKind: "bill", onSaved, onClose }));
     fill("A supplier", "300");
     fireEvent.change(screen.getByPlaceholderText("tag1, tag2, ..."), { target: { value: "supplies" } });
-    fireEvent.click(screen.getByRole("checkbox", { name: /Recurring expense/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Record bill" }));
+    await clickAndSettle(screen.getByRole("checkbox", { name: /Recurring expense/ }));
+    await clickAndSettle(screen.getByRole("button", { name: "Record bill" }));
     await waitFor(() => expect(client.updateExpense).toHaveBeenCalledWith("biz_A", "exp_A_bill", expect.objectContaining({ tags: ["supplies"] })));
     ws.bid = "biz_B";
     view.rerender(sheet("biz_B", { initialKind: "bill", onSaved, onClose }));
@@ -173,8 +174,8 @@ describe("R17-1: a save whose first write has landed completes for A, silently",
     const onClose = vi.fn();
     const view = render(sheet("biz_A", { prefill, onSaved, onClose }));
     fill();
-    fireEvent.click(screen.getByRole("checkbox", { name: /Recurring expense/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+    await clickAndSettle(screen.getByRole("checkbox", { name: /Recurring expense/ }));
+    await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
     await waitFor(() => expect(client.createRecurringExpense).toHaveBeenCalledWith("biz_A", expect.anything()));
     ws.bid = "biz_B";
     view.rerender(sheet("biz_B", { prefill, onSaved, onClose }));
@@ -195,8 +196,8 @@ describe("R17-1: a save whose first write has landed completes for A, silently",
     const view = render(sheet("biz_A", { initialKind: "bill", onSaved }));
     fill("A supplier", "300");
     fireEvent.change(screen.getByPlaceholderText("tag1, tag2, ..."), { target: { value: "supplies" } });
-    fireEvent.click(screen.getByRole("checkbox", { name: /Recurring expense/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Record bill" }));
+    await clickAndSettle(screen.getByRole("checkbox", { name: /Recurring expense/ }));
+    await clickAndSettle(screen.getByRole("button", { name: "Record bill" }));
     await waitFor(() => expect(finance.createBill).toHaveBeenCalledWith("biz_A", expect.anything()));
     ws.bid = "biz_B";
     view.rerender(sheet("biz_B", { initialKind: "bill", onSaved }));
@@ -219,8 +220,8 @@ describe("R17-1: a save whose first write has landed completes for A, silently",
     const onSaved = vi.fn();
     const view = render(sheet("biz_A", { prefill, onSaved }));
     fill();
-    fireEvent.click(screen.getByRole("checkbox", { name: /Recurring expense/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+    await clickAndSettle(screen.getByRole("checkbox", { name: /Recurring expense/ }));
+    await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
     await waitFor(() => expect(client.createExpense).toHaveBeenCalledWith("biz_A", expect.anything()));
     ws.bid = "biz_B";
     view.rerender(sheet("biz_B", { prefill, onSaved }));
@@ -236,7 +237,7 @@ describe("R17-1: a save whose first write has landed completes for A, silently",
     render(sheet("biz_A"));
     fill();
     silentSwitch("biz_B");
-    fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
     await settle();
     expect(client.createExpense).not.toHaveBeenCalled();
   });
@@ -248,19 +249,19 @@ const STARTS: Start[] = [
   {
     name: "recurring Run Now", call: () => client.runRecurringExpenseNow,
     mount: () => { render(<RecurringExpensesPanel businessId="biz_A" categories={[]} triggerNew={0} isCurrentBusiness={always} />); },
-    go: async () => { fireEvent.click(await screen.findByRole("button", { name: /Run Now/i })); },
+    go: async () => { await clickAndSettle(await screen.findByRole("button", { name: /Run Now/i })); },
   },
   {
     name: "recurring Cancel", call: () => client.cancelRecurringExpense,
     mount: () => { render(<RecurringExpensesPanel businessId="biz_A" categories={[]} triggerNew={0} isCurrentBusiness={always} />); },
-    go: async () => { fireEvent.click(await screen.findByRole("button", { name: /^Cancel$/i })); },
+    go: async () => { await clickAndSettle(await screen.findByRole("button", { name: /^Cancel$/i })); },
   },
   {
     name: "recurring save (Update)", call: () => client.updateRecurringExpense,
     mount: () => { render(<RecurringExpensesPanel businessId="biz_A" categories={[]} triggerNew={0} isCurrentBusiness={always} />); },
     go: async () => {
-      fireEvent.click(await screen.findByRole("button", { name: /^Edit$/i }));
-      fireEvent.click(await screen.findByRole("button", { name: /^Update$/ }));
+      await clickAndSettle(await screen.findByRole("button", { name: /^Edit$/i }));
+      await clickAndSettle(await screen.findByRole("button", { name: /^Update$/ }));
     },
   },
   {
@@ -268,18 +269,18 @@ const STARTS: Start[] = [
     mount: () => { render(<ExpenseCategoriesTab businessId="biz_A" categories={CATS.biz_A} isCurrentBusiness={always} addCategory={() => true} removeCategory={() => true} summary={null} budgets={[]} />); },
     go: async () => {
       fireEvent.change(screen.getByPlaceholderText(/category name/i), { target: { value: "Supplies" } });
-      fireEvent.click(screen.getByRole("button", { name: /^add category$/i }));
+      await clickAndSettle(screen.getByRole("button", { name: /^add category$/i }));
     },
   },
   {
     name: "delete category", call: () => client.deleteExpenseCategory,
     mount: () => { render(<ExpenseCategoriesTab businessId="biz_A" categories={CATS.biz_A} isCurrentBusiness={always} addCategory={() => true} removeCategory={() => true} summary={null} budgets={[]} />); },
-    go: async () => { fireEvent.click(screen.getByRole("button", { name: "Delete category Fuel A" })); },
+    go: async () => { await clickAndSettle(screen.getByRole("button", { name: "Delete category Fuel A" })); },
   },
   {
     name: "the sheet's Extract with AI", call: () => client.extractReceipt,
     mount: () => { render(sheet("biz_A", { editingExpense: expense({ status: "PAID", receiptUrl: "https://drive.google.com/file/d/abc/view" }) })); },
-    go: async () => { fireEvent.click(screen.getAllByRole("button").find((b) => /Extract with AI/.test(b.textContent ?? ""))!); },
+    go: async () => { await clickAndSettle(screen.getAllByRole("button").find((b) => /Extract with AI/.test(b.textContent ?? ""))!); },
   },
   {
     name: "the sheet's receipt upload", call: () => upload.uploadFile,
@@ -295,7 +296,7 @@ describe("R17-2b: the start check consults the check it is given", () => {
     render(<RecurringExpensesPanel businessId="biz_A" categories={[]} triggerNew={0} isCurrentBusiness={() => shown} />);
     const run = await screen.findByRole("button", { name: /Run Now/i });
     shown = false; // the parent's check has moved on (the stored id has not yet)
-    fireEvent.click(run);
+    await clickAndSettle(run);
     await settle();
     expect(client.runRecurringExpenseNow).not.toHaveBeenCalled();
   });

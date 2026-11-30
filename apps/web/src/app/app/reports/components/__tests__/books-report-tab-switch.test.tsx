@@ -108,7 +108,6 @@ afterEach(() => {
 
 describe("Books report tabs: switching never crashes (BUG-039)", () => {
   it("TAB-01: P&L, then Cash flow, then Balance sheet, then Tax, each answering late: each tab shows loading, then its own report, never the error boundary", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
     const pnl = slow(PNL);
     const cashflow = slow(CASHFLOW);
     const sheet = slow(BALANCE_SHEET);
@@ -157,7 +156,6 @@ describe("Books report tabs: switching never crashes (BUG-039)", () => {
   });
 
   it("TAB-02: a report that answers after its tab was left is never drawn under the next tab", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
     const pnl = slow(PNL);
     const cashflow = slow(CASHFLOW);
     vi.mocked(fetchLedgerPnl).mockReturnValue(pnl.answer as never);
@@ -176,7 +174,6 @@ describe("Books report tabs: switching never crashes (BUG-039)", () => {
   });
 
   it("TAB-03: going back to a tab already seen draws it again from its own report", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
     vi.mocked(fetchLedgerPnl).mockResolvedValue({ data: PNL, error: null } as never);
     vi.mocked(fetchLedgerCashflow).mockResolvedValue({ data: CASHFLOW, error: null } as never);
     vi.mocked(fetchLedgerBalanceSheet).mockResolvedValue({ data: BALANCE_SHEET, error: null } as never);
@@ -213,7 +210,6 @@ function Probe({ seen }: { seen: string[] }) {
 
 describe("Books report tabs: review repair round 1", () => {
   it("TAB-04 (SEC M1): switching business never shows the first business's figures under the second", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
     const x = slow({ ...PNL, netProfit: 111 });
     const y = slow({ ...PNL, netProfit: 222 });
     vi.mocked(fetchLedgerPnl).mockImplementation(((businessId: string) => (businessId === "biz_x" ? x.answer : y.answer)) as never);
@@ -240,7 +236,6 @@ describe("Books report tabs: review repair round 1", () => {
   });
 
   it("TAB-05 (COR MINOR-1): the tab's own answer comes first, then the left tab's late one: the tab stays on its report", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
     const pnl = slow(PNL);
     const cashflow = slow(CASHFLOW);
     vi.mocked(fetchLedgerPnl).mockReturnValue(pnl.answer as never);
@@ -259,7 +254,6 @@ describe("Books report tabs: review repair round 1", () => {
   });
 
   it("TAB-06 (COR MINOR-2): the first commit after a tab switch, before any effect runs, already says loading (never blank)", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
     vi.mocked(fetchLedgerPnl).mockResolvedValue({ data: PNL, error: null } as never);
     const cashflow = slow(CASHFLOW);
     vi.mocked(fetchLedgerCashflow).mockReturnValue(cashflow.answer as never);
@@ -278,7 +272,6 @@ describe("Books report tabs: review repair round 1", () => {
   });
 
   it("TAB-07 (SEC M2): the business goes away while a report is on the way: the view stops saying it is loading", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
     const pnl = slow(PNL);
     vi.mocked(fetchLedgerPnl).mockReturnValue(pnl.answer as never);
 
