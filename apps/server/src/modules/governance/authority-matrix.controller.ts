@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -23,10 +24,10 @@ type PrincipalRequest = ExpressRequest & { user?: { id?: string } };
 
 function actorOf(req: PrincipalRequest | undefined): string {
   const id = req?.user?.id;
-  if (typeof id !== 'string' || id.length === 0) {
+  if (typeof id !== 'string' || id.trim().length === 0) {
     throw new UnauthorizedException('An authenticated user is required');
   }
-  return id;
+  return id.trim();
 }
 
 @Controller('governance/businesses/:businessId/authority-matrix')
@@ -59,15 +60,30 @@ export class AuthorityMatrixController {
   @RateLimit(60, 60_000)
   async evaluate(
     @Param('businessId') businessId: string,
-    @Body() body: Omit<AuthorityEvaluationInput, 'requesterId'> & { requesterId?: string },
+    @Body() body: unknown,
     @Request() req: PrincipalRequest,
   ) {
+    // Bind requesterId strictly to the authenticated actor so read-only callers
+    // cannot enumerate another user's rolling cumulative spend history.
     const actorId = actorOf(req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      throw new BadRequestException('Evaluation body must be a JSON object');
+    }
+    const input = body as Partial<AuthorityEvaluationInput>;
+    if (typeof input.requestType !== 'string' || input.requestType.trim().length === 0) {
+      throw new BadRequestException('requestType must be a non-empty string');
+    }
+    if (
+      input.payload !== undefined &&
+      (typeof input.payload !== 'object' || input.payload === null || Array.isArray(input.payload))
+    ) {
+      throw new BadRequestException('payload must be a JSON object when provided');
+    }
     return this.authorityMatrix.evaluateRequest(businessId, {
-      requesterId: body.requesterId?.trim() || actorId,
-      requestType: body.requestType,
-      payload: body.payload,
-      steps: Array.isArray(body.steps) ? body.steps : [],
+      requesterId: actorId,
+      requestType: input.requestType.trim(),
+      payload: input.payload,
+      steps: Array.isArray(input.steps) ? input.steps : [],
     });
   }
 }

@@ -6,7 +6,6 @@ export interface AuthoritySpendTier {
   minAmount: number;
   maxAmount: number | null;
   requiredApprovals: number;
-  allowedRoles?: string[];
   requiredApproverIds?: string[];
 }
 
@@ -47,6 +46,7 @@ export interface AuthorityMatrixPolicy {
 export type AuthorityViolationCode =
   | 'SELF_APPROVAL_BLOCKED'
   | 'CONFLICTED_APPROVER_RECUSED'
+  | 'NON_MEMBER_APPROVER'
   | 'INSUFFICIENT_DISTINCT_APPROVERS'
   | 'RESERVED_MATTER_QUORUM_UNMET'
   | 'TIER_REQUIRED_APPROVER_MISSING'
@@ -85,30 +85,33 @@ export interface AuthorityEvaluationResult {
   reservedMatter: {
     matched: boolean;
     code: string | null;
+    matchedCodes: string[];
     requiredApproverIds: string[];
     quorumCount: number;
   };
   recusedUserIds: string[];
 }
 
-export const DEFAULT_AUTHORITY_MATRIX_POLICY: AuthorityMatrixPolicy = {
-  version: 1,
-  enabled: false,
-  currency: 'TTD',
-  defaultSingleSignerLimit: null,
-  spendTiers: [],
-  antiSplitting: {
+export function createDefaultAuthorityMatrixPolicy(): AuthorityMatrixPolicy {
+  return {
+    version: 1,
     enabled: false,
-    windowDays: 7,
-    maxCumulativeAmount: 0,
-    matchDimensions: ['requester', 'vendor'],
-    escalateRequiredApprovals: 2,
-    blockAutoApprove: true,
-  },
-  reservedMatters: [],
-  conflictOfInterest: {
-    enforceRecusal: true,
-    blockSelfApproval: true,
-    blockRelatedPartyApprovers: true,
-  },
-};
+    currency: 'TTD',
+    defaultSingleSignerLimit: null,
+    spendTiers: [],
+    antiSplitting: {
+      enabled: false,
+      windowDays: 7,
+      maxCumulativeAmount: 0,
+      matchDimensions: ['requester', 'vendor'],
+      escalateRequiredApprovals: 2,
+      blockAutoApprove: true,
+    },
+    reservedMatters: [],
+    conflictOfInterest: {
+      enforceRecusal: true,
+      blockSelfApproval: true,
+      blockRelatedPartyApprovers: true,
+    },
+  };
+}

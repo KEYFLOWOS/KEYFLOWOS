@@ -127,7 +127,15 @@ export class ApprovalRequestService {
       throw new BadRequestException('At least one approval step is required');
     }
 
-    const sortedSteps = [...input.steps].sort((a, b) => a.stepOrder - b.stepOrder);
+    const sortedSteps = [...input.steps]
+      .map((s) => {
+        const approverId = typeof s.approverId === 'string' ? s.approverId.trim() : '';
+        if (!approverId) {
+          throw new BadRequestException('Every approval step must specify a non-empty approverId');
+        }
+        return { ...s, approverId };
+      })
+      .sort((a, b) => a.stepOrder - b.stepOrder);
     const seenOrders = new Set<number>();
     for (const s of sortedSteps) {
       if (seenOrders.has(s.stepOrder)) {
@@ -135,50 +143,90 @@ export class ApprovalRequestService {
       }
       seenOrders.add(s.stepOrder);
     }
-    const amount = this.extractAmount(input.payload);
-    let canAutoApprove = input.allowAutoApprove !== false;
-    let effectivePayload: Record<string, unknown> | null = input.payload ? { ...input.payload } : null;
 
-    if (this.authorityMatrix) {
-      if (effectivePayload && '_authorityAudit' in effectivePayload) {
-        delete effectivePayload._authorityAudit;
-      }
-      const evaluation = await this.authorityMatrix.evaluateRequest(input.businessId, {
-        requesterId: input.requesterId,
-        requestType: input.requestType,
-        payload: effectivePayload ?? undefined,
-        steps: sortedSteps,
-      });
-      if (evaluation.policyEnabled) {
-        if (!evaluation.allowed) {
-          throw new ForbiddenException({
-            message: evaluation.violations.map((v) => v.message).join('; '),
-            code: 'AUTHORITY_MATRIX_VIOLATION',
-            violations: evaluation.violations,
-            antiSplitting: evaluation.antiSplitting,
-            reservedMatter: evaluation.reservedMatter,
-          });
+    const persistRequest = async (dbClient: any) => {
+      let amount = this.extractAmount(input.payload);
+      let canAutoApprove = input.allowAutoApprove !== false;
+      let effectivePayload: Record<string, unknown> | null = input.payload ? { ...input.payload } : null;
+
+      if (this.authorityMatrix) {
+        if (effectivePayload && '_authorityAudit' in effectivePayload) {
+          delete effectivePayload._authorityAudit;
         }
-        if (!evaluation.autoApproveAllowed) {
-          canAutoApprove = false;
+        if (typeof dbClient.$executeRaw === 'function') {
+          await dbClient.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`authority_matrix:${input.businessId}`}))`;
         }
-        effectivePayload = {
-          ...(effectivePayload ?? {}),
-          _authorityAudit: {
-            evaluatedAt: new Date().toISOString(),
-            requiredApprovals: evaluation.requiredApprovals,
-            autoApproveAllowed: evaluation.autoApproveAllowed,
-            reasons: evaluation.reasons,
-            antiSplitting: evaluation.antiSplitting,
-            reservedMatter: evaluation.reservedMatter,
-            recusedUserIds: evaluation.recusedUserIds,
+        const evaluation = await this.authorityMatrix.evaluateRequest(
+          input.businessId,
+          {
+            requesterId: input.requesterId,
+            requestType: input.requestType,
+            payload: effectivePayload ?? undefined,
+            steps: sortedSteps,
           },
-        };
+          dbClient,
+        );
+        if (evaluation.policyEnabled) {
+          if (!evaluation.allowed) {
+            throw new ForbiddenException({
+              message: evaluation.violations.map((v) => v.message).join('; '),
+              code: 'AUTHORITY_MATRIX_VIOLATION',
+              violations: evaluation.violations,
+              antiSplitting: evaluation.antiSplitting,
+              reservedMatter: evaluation.reservedMatter,
+            });
+          }
+          if (!evaluation.autoApproveAllowed) {
+            canAutoApprove = false;
+          }
+          amount = evaluation.amount ?? undefined;
+          effectivePayload = {
+            ...(effectivePayload ?? {}),
+            _authorityAudit: {
+              evaluatedAt: new Date().toISOString(),
+              requiredApprovals: evaluation.requiredApprovals,
+              autoApproveAllowed: evaluation.autoApproveAllowed,
+              reasons: evaluation.reasons,
+              antiSplitting: evaluation.antiSplitting,
+              reservedMatter: evaluation.reservedMatter,
+              recusedUserIds: evaluation.recusedUserIds,
+            },
+          };
+        }
       }
-    }
 
-    if (canAutoApprove && input.threshold !== undefined && amount !== undefined && amount <= input.threshold) {
-      const request = await this.prisma.client.approvalRequest.create({
+      if (canAutoApprove && input.threshold !== undefined && amount !== undefined && amount <= input.threshold) {
+        const request = await dbClient.approvalRequest.create({
+          data: {
+            businessId: input.businessId,
+            requestType: input.requestType,
+            requesterId: input.requesterId,
+            title: input.title,
+            description: input.description,
+            payload: effectivePayload as any,
+            threshold: input.threshold ?? null,
+            status: 'approved',
+            currentStep: sortedSteps.length,
+            resolvedAt: new Date(),
+            resolution: 'approved',
+            steps: {
+              create: sortedSteps.map((s) => ({
+                stepOrder: s.stepOrder,
+                approverId: s.approverId,
+                status: 'approved',
+                decidedAt: new Date(),
+                decision: 'approved',
+                comment: 'Auto-approved: under threshold',
+              })),
+            },
+          },
+          include: { steps: true },
+        });
+        return { request, autoApproved: true };
+      }
+
+      const initialStepOrder = sortedSteps[0].stepOrder;
+      const request = await dbClient.approvalRequest.create({
         data: {
           businessId: input.businessId,
           requestType: input.requestType,
@@ -187,50 +235,30 @@ export class ApprovalRequestService {
           description: input.description,
           payload: effectivePayload as any,
           threshold: input.threshold ?? null,
-          status: 'approved',
-          currentStep: sortedSteps.length,
-          resolvedAt: new Date(),
-          resolution: 'approved',
+          status: 'pending',
+          currentStep: initialStepOrder,
           steps: {
             create: sortedSteps.map((s) => ({
               stepOrder: s.stepOrder,
               approverId: s.approverId,
-              status: 'approved',
-              decidedAt: new Date(),
-              decision: 'approved',
-              comment: 'Auto-approved: under threshold',
+              status: 'pending',
             })),
           },
         },
         include: { steps: true },
       });
+      return { request, autoApproved: false };
+    };
 
+    const { request, autoApproved } =
+      this.authorityMatrix && typeof this.prisma.client.$transaction === 'function'
+        ? await this.prisma.client.$transaction((tx) => persistRequest(tx))
+        : await persistRequest(this.prisma.client);
+
+    if (autoApproved) {
       this.emitEvent(input.businessId, 'approval.auto_approved', request);
       return request;
     }
-
-    const initialStepOrder = sortedSteps[0].stepOrder;
-    const request = await this.prisma.client.approvalRequest.create({
-      data: {
-        businessId: input.businessId,
-        requestType: input.requestType,
-        requesterId: input.requesterId,
-        title: input.title,
-        description: input.description,
-        payload: effectivePayload as any,
-        threshold: input.threshold ?? null,
-        status: 'pending',
-        currentStep: initialStepOrder,
-        steps: {
-          create: sortedSteps.map((s) => ({
-            stepOrder: s.stepOrder,
-            approverId: s.approverId,
-            status: 'pending',
-          })),
-        },
-      },
-      include: { steps: true },
-    });
 
     this.emitEvent(input.businessId, 'approval.created', request);
 
@@ -251,23 +279,29 @@ export class ApprovalRequestService {
     }
 
     const currentStep = request.steps.find(
-      (s) => s.stepOrder === request.currentStep && s.status === 'pending',
+      (s) => s.stepOrder === request.currentStep && (s.status === 'pending' || s.status === 'delegated'),
     );
 
     if (!currentStep) {
       throw new BadRequestException('No pending step found');
     }
 
-    if (currentStep.approverId !== input.approverId && currentStep.delegatedTo !== input.approverId) {
+    const actorId = typeof input.approverId === 'string' ? input.approverId.trim() : '';
+    const isAuthorizedForStep =
+      currentStep.status === 'delegated'
+        ? currentStep.delegatedTo?.trim() === actorId
+        : currentStep.approverId.trim() === actorId || currentStep.delegatedTo?.trim() === actorId;
+
+    if (!actorId || !isAuthorizedForStep) {
       throw new BadRequestException('You are not authorized to decide this step');
     }
 
     if (this.authorityMatrix) {
-      await this.authorityMatrix.assertStepDecisionAllowed(request, input.approverId);
+      await this.authorityMatrix.assertStepDecisionAllowed(request, actorId, currentStep.stepOrder);
     }
 
     const nextStep = request.steps.find(
-      (s) => s.stepOrder > request.currentStep && s.status === 'pending',
+      (s) => s.stepOrder > request.currentStep && (s.status === 'pending' || s.status === 'delegated'),
     );
 
     await this.prisma.client.$transaction(async (tx) => {
@@ -332,19 +366,24 @@ export class ApprovalRequestService {
     );
 
     if (!currentStep) throw new BadRequestException('No pending step found');
-    if (currentStep.approverId !== input.approverId) {
+    if (currentStep.approverId.trim() !== input.approverId.trim()) {
       throw new BadRequestException('Only the assigned approver can delegate');
     }
 
+    const normalizedDelegatedTo = typeof input.delegatedTo === 'string' ? input.delegatedTo.trim() : '';
+    if (!normalizedDelegatedTo) {
+      throw new BadRequestException('delegatedTo must be a non-empty user ID');
+    }
+
     if (this.authorityMatrix) {
-      await this.authorityMatrix.assertDelegationAllowed(request, currentStep.stepOrder, input.delegatedTo);
+      await this.authorityMatrix.assertDelegationAllowed(request, currentStep.stepOrder, normalizedDelegatedTo);
     }
 
     await this.prisma.client.approvalStep.update({
       where: { id: currentStep.id },
       data: {
         status: 'delegated',
-        delegatedTo: input.delegatedTo,
+        delegatedTo: normalizedDelegatedTo,
         comment: input.comment,
       },
     });
@@ -420,7 +459,7 @@ export class ApprovalRequestService {
         status: 'pending',
         steps: {
           some: {
-            status: 'pending',
+            status: { in: ['pending', 'delegated'] },
             OR: [{ approverId: userId }, { delegatedTo: userId }],
           },
         },
@@ -432,7 +471,11 @@ export class ApprovalRequestService {
 
     return requests.filter((req) => {
       const currentStep = req.steps.find((s) => s.stepOrder === req.currentStep);
-      return currentStep && (currentStep.approverId === userId || currentStep.delegatedTo === userId);
+      if (!currentStep) return false;
+      if (currentStep.status === 'delegated') {
+        return currentStep.delegatedTo === userId;
+      }
+      return currentStep.status === 'pending' && (currentStep.approverId === userId || currentStep.delegatedTo === userId);
     });
   }
 

@@ -390,4 +390,195 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
       minLevel: 'read',
     });
   });
+
+  it('R1 hardening: fails closed on corrupted policy JSON, preserves disabled backward-compat, blocks monetary smuggling/reserved-matter shadowing/capex delegation laundering/non-members, and fixes floating-point cap boundaries', async () => {
+    // 1. Corrupted stored policy fails CLOSED (ServiceUnavailableException), never silently disables enforcement
+    const corruptedPrisma = {
+      client: {
+        business: {
+          findUnique: vi.fn(async () => ({
+            id: 'biz_corrupt',
+            metaData: { authorityMatrix: { enabled: true, antiSplitting: { windowDays: -5 } } },
+          })),
+        },
+      },
+    } as any;
+    const corruptedMatrix = new AuthorityMatrixService(corruptedPrisma, { emit: vi.fn() } as any);
+    await expect(corruptedMatrix.getPolicy('biz_corrupt')).rejects.toThrow(/corrupted|fail-closed/i);
+
+    // 2. Disabled / unconfigured policy keeps backward-compat for legacy negative/non-numeric payloads
+    const disabledFake = makeFakePrisma(null);
+    const disabledMatrix = new AuthorityMatrixService(disabledFake.prisma, { emit: vi.fn() } as any);
+    const disabledEval = await disabledMatrix.evaluateRequest('biz_med', {
+      requesterId: 'ops_mgr',
+      requestType: 'expense',
+      payload: { amount: 'N/A', total: -50 },
+      steps: [{ stepOrder: 1, approverId: 'founder_a' }],
+    });
+    expect(disabledEval.policyEnabled).toBe(false);
+    expect(disabledEval.allowed).toBe(true);
+
+    // 3. Monetary smuggling: { value: 50000 } and { amount: 0, totalAmount: 50000 } and hex "0x1388" cannot bypass!
+    const activeFake = makeFakePrisma(makeMedDomainPolicy());
+    activeFake.client.membership = {
+      findMany: vi.fn(async ({ where }: any) =>
+        (where.userId.in as string[])
+          .filter((id) => !id.startsWith('external_'))
+          .map((userId) => ({ userId })),
+      ),
+    };
+    const matrix = new AuthorityMatrixService(activeFake.prisma, { emit: vi.fn() } as any);
+    const approvals = new ApprovalRequestService(activeFake.prisma, { emit: vi.fn() } as any, undefined, matrix);
+
+    // { value: 50000 } triggers Major Capex (needs BOTH founder_a + founder_b; 1 approver or [founder_a, staff_1] rejected!)
+    await expect(
+      approvals.createRequest({
+        businessId: 'biz_med',
+        requesterId: 'ops_mgr',
+        requestType: 'expense',
+        title: 'Smuggled via value',
+        payload: { value: 50000 },
+        threshold: 100000,
+        allowAutoApprove: true,
+        steps: [
+          { stepOrder: 1, approverId: 'founder_a' },
+          { stepOrder: 2, approverId: 'staff_1' },
+        ],
+      }),
+    ).rejects.toThrow(ForbiddenException);
+
+    // { amount: 0, totalAmount: 50000 } takes Math.max -> triggers Major Capex!
+    const smugEval = await matrix.evaluateRequest('biz_med', {
+      requesterId: 'ops_mgr',
+      requestType: 'expense',
+      payload: { amount: 0, totalAmount: 50000 },
+      steps: [
+        { stepOrder: 1, approverId: 'founder_a' },
+        { stepOrder: 2, approverId: 'staff_1' },
+      ],
+    });
+    expect(smugEval.amount).toBe(50000);
+    expect(smugEval.allowed).toBe(false);
+    expect(smugEval.violations.some((v) => v.code === 'TIER_REQUIRED_APPROVER_MISSING')).toBe(true);
+
+    // Hex string "0x1388" rejected strictly
+    await expect(
+      matrix.evaluateRequest('biz_med', {
+        requesterId: 'ops_mgr',
+        requestType: 'expense',
+        payload: { amount: '0x1388' },
+        steps: [{ stepOrder: 1, approverId: 'founder_a' }],
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    // 4. Reserved matter on requestType cannot be bypassed by bogus payload.reservedMatterCode
+    const shadowEval = await matrix.evaluateRequest('biz_med', {
+      requesterId: 'ops_mgr',
+      requestType: 'equity_change',
+      payload: { reservedMatterCode: 'harmless_fake_code', amount: 100 },
+      steps: [{ stepOrder: 1, approverId: 'founder_a' }],
+    });
+    expect(shadowEval.reservedMatter.matched).toBe(true);
+    expect(shadowEval.reservedMatter.matchedCodes).toContain('equity_change');
+    expect(shadowEval.autoApproveAllowed).toBe(false);
+    expect(shadowEval.allowed).toBe(false);
+
+    // 5. Non-member approver rejected
+    const nonMemberEval = await matrix.evaluateRequest('biz_med', {
+      requesterId: 'ops_mgr',
+      requestType: 'expense',
+      payload: { amount: 100 },
+      steps: [{ stepOrder: 1, approverId: 'external_attacker' }],
+    });
+    expect(nonMemberEval.allowed).toBe(false);
+    expect(nonMemberEval.violations.some((v) => v.code === 'NON_MEMBER_APPROVER')).toBe(true);
+
+    // 6. Spend-tier delegation laundering blocked: Major Capex [founder_a, founder_b] cannot delegate founder_a -> staff_1
+    activeFake.client.approvalRequest.findFirst.mockResolvedValue({
+      id: 'req_capex',
+      businessId: 'biz_med',
+      requesterId: 'ops_mgr',
+      requestType: 'po',
+      status: 'pending',
+      currentStep: 1,
+      payload: { amount: 50000 },
+      steps: [
+        { id: 's1', stepOrder: 1, approverId: 'founder_a', status: 'pending', delegatedTo: null },
+        { id: 's2', stepOrder: 2, approverId: 'founder_b', status: 'pending', delegatedTo: null },
+      ],
+    });
+    await expect(
+      approvals.delegateStep({ approvalRequestId: 'req_capex', approverId: 'founder_a', delegatedTo: 'staff_1' }),
+    ).rejects.toThrow(ForbiddenException);
+
+    // 7. Valid delegation -> delegatee CAN decide, original delegator CANNOT decide
+    activeFake.client.approvalRequest.findFirst.mockResolvedValue({
+      id: 'req_del_ok',
+      businessId: 'biz_med',
+      requesterId: 'ops_mgr',
+      requestType: 'expense',
+      status: 'pending',
+      currentStep: 1,
+      payload: { amount: 1000 },
+      steps: [{ id: 'sd1', stepOrder: 1, approverId: 'founder_a', status: 'delegated', delegatedTo: 'founder_b' }],
+    });
+    activeFake.client.approvalRequest.findUnique.mockResolvedValue({
+      id: 'req_del_ok',
+      businessId: 'biz_med',
+      status: 'approved',
+      steps: [],
+    });
+    await expect(
+      approvals.decideStep({ approvalRequestId: 'req_del_ok', approverId: 'founder_a', decision: 'approve' }),
+    ).rejects.toThrow(BadRequestException);
+    const decided = await approvals.decideStep({
+      approvalRequestId: 'req_del_ok',
+      approverId: 'founder_b',
+      decision: 'approve',
+    });
+    expect(decided?.status).toBe('approved');
+
+    // 8. Floating-point exact boundary (0.1 + 0.2 === 0.3) must NOT false-trigger anti-splitting
+    const fpPolicy = makeMedDomainPolicy();
+    fpPolicy.antiSplitting.maxCumulativeAmount = 0.3;
+    const fpFake = makeFakePrisma(fpPolicy, [
+      {
+        id: 'req_fp1',
+        businessId: 'biz_med',
+        requesterId: 'ops_mgr',
+        requestType: 'expense',
+        status: 'approved',
+        payload: { amount: 0.1 },
+        createdAt: new Date(),
+      },
+    ]);
+    const fpMatrix = new AuthorityMatrixService(fpFake.prisma, { emit: vi.fn() } as any);
+    const fpEval = await fpMatrix.evaluateRequest('biz_med', {
+      requesterId: 'ops_mgr',
+      requestType: 'expense',
+      payload: { amount: 0.2 },
+      steps: [{ stepOrder: 1, approverId: 'founder_a' }],
+    });
+    expect(fpEval.antiSplitting.projectedTotal).toBe(0.3);
+    expect(fpEval.antiSplitting.triggered).toBe(false);
+
+    // 9. Controller binds requesterId to authenticated actor (anti-oracle) and rejects malformed array/null bodies with 400
+    const controller = new AuthorityMatrixController(matrix);
+    await expect(
+      controller.upsertPolicy('biz_med', [] as any, { user: { id: 'founder_a' } } as any),
+    ).rejects.toThrow(BadRequestException);
+    await expect(
+      controller.evaluate('biz_med', null, { user: { id: 'founder_a' } } as any),
+    ).rejects.toThrow(BadRequestException);
+    const evalSpy = vi.spyOn(matrix, 'evaluateRequest');
+    await controller.evaluate(
+      'biz_med',
+      { requesterId: 'someone_else', requestType: 'expense', payload: { amount: 10 }, steps: [{ stepOrder: 1, approverId: 'founder_b' }] },
+      { user: { id: 'actor_self' } } as any,
+    );
+    expect(evalSpy).toHaveBeenCalledWith(
+      'biz_med',
+      expect.objectContaining({ requesterId: 'actor_self' }),
+    );
+  });
 });

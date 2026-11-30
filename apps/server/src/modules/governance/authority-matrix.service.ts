@@ -3,7 +3,9 @@ import {
   ForbiddenException,
   Inject,
   Injectable,
+  Logger,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -12,12 +14,24 @@ import {
   type AuthorityEvaluationInput,
   type AuthorityEvaluationResult,
   type AuthorityMatrixPolicy,
+  type AuthoritySpendTier,
   type AuthorityViolation,
-  DEFAULT_AUTHORITY_MATRIX_POLICY,
+  createDefaultAuthorityMatrixPolicy,
   type ReservedMatterRule,
 } from './authority-matrix.types';
 
 const VALID_DIMENSIONS = new Set<AntiSplittingDimension>(['requester', 'vendor', 'category']);
+const STRICT_DECIMAL = /^\d+(?:\.\d+)?$/;
+const MONETARY_KEYS = [
+  'amount',
+  'total',
+  'totalAmount',
+  'grandTotal',
+  'discountAmount',
+  'value',
+  'threshold',
+] as const;
+const MAX_ROLLING_WINDOW_ROWS = 2000;
 
 function normalizeId(value: unknown): string | null {
   if (typeof value !== 'string') return null;
@@ -30,6 +44,14 @@ function normalizeKey(value: unknown): string | null {
   return s ? s.toLowerCase() : null;
 }
 
+function toCents(amount: number): number {
+  return Math.round(amount * 100);
+}
+
+function fromCents(cents: number): number {
+  return Math.round(cents) / 100;
+}
+
 function extractStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   const out: string[] = [];
@@ -40,22 +62,54 @@ function extractStringArray(value: unknown): string[] {
   return out;
 }
 
-function extractPayloadAmount(payload?: Record<string, unknown> | null): number | null {
-  if (!payload || typeof payload !== 'object') return null;
-  for (const key of ['amount', 'total', 'totalAmount', 'grandTotal', 'discountAmount'] as const) {
+/**
+ * Canonical monetary amount extractor shared across governed evaluation and
+ * approval creation. Inspects ALL monetary fields (including `value` and
+ * `threshold` used by legacy `ApprovalRequestService.extractAmount`), validates
+ * every present key strictly (decimal-only non-negative finite numbers — blocking
+ * hex/scientific/negative/NaN), and returns `Math.max(...)` across all present
+ * monetary keys so multi-field smuggling (e.g. `{ amount: 0, totalAmount: 999999 }`)
+ * can never downgrade a request.
+ */
+export function extractCanonicalPayloadAmount(
+  payload?: Record<string, unknown> | null,
+  options?: { strict?: boolean },
+): number | null {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
+  const strict = options?.strict !== false;
+  let maxAmount: number | null = null;
+
+  for (const key of MONETARY_KEYS) {
     const raw = payload[key];
     if (raw === undefined || raw === null) continue;
-    const num = typeof raw === 'number' ? raw : typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : NaN;
-    if (!Number.isFinite(num) || num < 0) {
-      throw new BadRequestException(`Invalid monetary amount in approval payload field "${key}"`);
+
+    let parsed = NaN;
+    if (typeof raw === 'number') {
+      parsed = raw;
+    } else if (typeof raw === 'string') {
+      const trimmed = raw.trim();
+      if (STRICT_DECIMAL.test(trimmed)) {
+        parsed = Number(trimmed);
+      }
     }
-    return num;
+
+    if (!Number.isFinite(parsed) || parsed < 0) {
+      if (strict) {
+        throw new BadRequestException(`Invalid monetary amount in approval payload field "${key}"`);
+      }
+      continue;
+    }
+
+    if (maxAmount === null || parsed > maxAmount) {
+      maxAmount = parsed;
+    }
   }
-  return null;
+
+  return maxAmount;
 }
 
 function extractPayloadVendor(payload?: Record<string, unknown> | null): string | null {
-  if (!payload || typeof payload !== 'object') return null;
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
   return (
     normalizeKey(payload.vendorId) ??
     normalizeKey(payload.vendor) ??
@@ -65,7 +119,7 @@ function extractPayloadVendor(payload?: Record<string, unknown> | null): string 
 }
 
 function extractPayloadCategory(payload?: Record<string, unknown> | null): string | null {
-  if (!payload || typeof payload !== 'object') return null;
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
   return (
     normalizeKey(payload.categoryId) ??
     normalizeKey(payload.expenseCategory) ??
@@ -74,7 +128,7 @@ function extractPayloadCategory(payload?: Record<string, unknown> | null): strin
 }
 
 function extractConflictedUsers(payload?: Record<string, unknown> | null): string[] {
-  if (!payload || typeof payload !== 'object') return [];
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return [];
   const merged = new Set<string>([
     ...extractStringArray(payload.conflictedUserIds),
     ...extractStringArray(payload.relatedPartyUserIds),
@@ -82,24 +136,31 @@ function extractConflictedUsers(payload?: Record<string, unknown> | null): strin
   return [...merged];
 }
 
-function extractReservedMatterCode(
-  requestType: string,
-  payload?: Record<string, unknown> | null,
-): string | null {
-  const fromPayload = normalizeKey(payload?.reservedMatterCode);
-  if (fromPayload) return fromPayload;
-  return normalizeKey(requestType);
-}
+type PrismaLike = {
+  business: {
+    findUnique(args: any): Promise<any>;
+    update(args: any): Promise<any>;
+  };
+  approvalRequest: {
+    findMany(args: any): Promise<any[]>;
+  };
+  membership?: {
+    findMany(args: any): Promise<Array<{ userId: string }>>;
+  };
+};
 
 @Injectable()
 export class AuthorityMatrixService {
+  private readonly logger = new Logger(AuthorityMatrixService.name);
+
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly emitter: EventEmitter2,
   ) {}
 
-  async getPolicy(businessId: string): Promise<AuthorityMatrixPolicy> {
-    const business = await this.prisma.client.business.findUnique({
+  async getPolicy(businessId: string, tx?: PrismaLike): Promise<AuthorityMatrixPolicy> {
+    const db = tx ?? (this.prisma.client as unknown as PrismaLike);
+    const business = await db.business.findUnique({
       where: { id: businessId },
       select: { id: true, metaData: true },
     });
@@ -111,10 +172,16 @@ export class AuthorityMatrixService {
         ? (business.metaData as Record<string, unknown>)
         : {};
     const stored = meta.authorityMatrix;
-    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) {
-      return { ...DEFAULT_AUTHORITY_MATRIX_POLICY };
+    if (stored === undefined || stored === null) {
+      return createDefaultAuthorityMatrixPolicy();
     }
-    return this.sanitizeStoredPolicy(stored as Partial<AuthorityMatrixPolicy>);
+    if (typeof stored !== 'object' || Array.isArray(stored)) {
+      this.logger.error(`Corrupted authorityMatrix metadata on business ${businessId}: expected object`);
+      throw new ServiceUnavailableException(
+        'Authority Matrix configuration is corrupted; governed approvals are halted fail-closed',
+      );
+    }
+    return this.parseStoredPolicyOrFailClosed(businessId, stored as Partial<AuthorityMatrixPolicy>);
   }
 
   async upsertPolicy(
@@ -164,17 +231,21 @@ export class AuthorityMatrixService {
   async evaluateRequest(
     businessId: string,
     input: AuthorityEvaluationInput,
+    tx?: PrismaLike,
   ): Promise<AuthorityEvaluationResult> {
-    const policy = await this.getPolicy(businessId);
-    const amount = extractPayloadAmount(input.payload);
+    const db = tx ?? (this.prisma.client as unknown as PrismaLike);
+    const policy = await this.getPolicy(businessId, db);
 
+    // Preserve 100% backward compatibility when Authority Matrix is unconfigured or disabled:
+    // never throw on legacy/non-monetary payload fields when policy.enabled is false.
     if (!policy.enabled) {
+      const legacyAmount = extractCanonicalPayloadAmount(input.payload, { strict: false });
       return {
         policyEnabled: false,
         allowed: true,
         autoApproveAllowed: true,
         requiredApprovals: 1,
-        amount,
+        amount: legacyAmount,
         reasons: [],
         violations: [],
         antiSplitting: {
@@ -182,13 +253,14 @@ export class AuthorityMatrixService {
           windowDays: policy.antiSplitting.windowDays,
           priorCount: 0,
           priorTotal: 0,
-          projectedTotal: amount ?? 0,
+          projectedTotal: legacyAmount ?? 0,
           cap: null,
           matchedRequestIds: [],
         },
         reservedMatter: {
           matched: false,
           code: null,
+          matchedCodes: [],
           requiredApproverIds: [],
           quorumCount: 0,
         },
@@ -196,15 +268,35 @@ export class AuthorityMatrixService {
       };
     }
 
+    const requesterId = normalizeId(input.requesterId);
+    if (!requesterId) {
+      throw new BadRequestException('requesterId must be a non-empty string');
+    }
+    if (!Array.isArray(input.steps)) {
+      throw new BadRequestException('steps must be an array');
+    }
+    for (let i = 0; i < input.steps.length; i += 1) {
+      const step = input.steps[i];
+      if (!step || typeof step !== 'object' || !normalizeId(step.approverId)) {
+        throw new BadRequestException(`steps[${i}].approverId must be a non-empty string`);
+      }
+    }
+
+    const amount = extractCanonicalPayloadAmount(input.payload, { strict: true });
+    const amountCents = amount !== null ? toCents(amount) : null;
+
     const reasons: string[] = [];
     const violations: AuthorityViolation[] = [];
     let autoApproveAllowed = true;
     let requiredApprovals = 1;
-    const tierRequiredApproverIds = new Set<string>();
 
-    // 1. Default single-signer cap + spend tier rules
-    if (amount !== null) {
-      if (policy.defaultSingleSignerLimit !== null && amount > policy.defaultSingleSignerLimit) {
+    // 1. Default single-signer cap + spend tier rules (tracked per tier individually)
+    const matchedTiers = amount !== null ? this.findMatchedSpendTiers(policy, amount) : [];
+    if (amount !== null && amountCents !== null) {
+      if (
+        policy.defaultSingleSignerLimit !== null &&
+        amountCents > toCents(policy.defaultSingleSignerLimit)
+      ) {
         requiredApprovals = Math.max(requiredApprovals, 2);
         autoApproveAllowed = false;
         reasons.push(
@@ -212,25 +304,18 @@ export class AuthorityMatrixService {
         );
       }
 
-      for (const tier of policy.spendTiers) {
-        const aboveMin = amount >= tier.minAmount;
-        const belowMax = tier.maxAmount === null || amount <= tier.maxAmount;
-        if (aboveMin && belowMax) {
-          requiredApprovals = Math.max(requiredApprovals, tier.requiredApprovals);
-          if (tier.requiredApprovals > 1) {
-            autoApproveAllowed = false;
-          }
-          if (tier.requiredApproverIds?.length) {
-            for (const uid of tier.requiredApproverIds) tierRequiredApproverIds.add(uid);
-          }
-          reasons.push(
-            `Matched spend tier "${tier.label}" requiring ${tier.requiredApprovals} distinct approval(s)`,
-          );
+      for (const tier of matchedTiers) {
+        requiredApprovals = Math.max(requiredApprovals, tier.requiredApprovals);
+        if (tier.requiredApprovals > 1 || (tier.requiredApproverIds && tier.requiredApproverIds.length > 0)) {
+          autoApproveAllowed = false;
         }
+        reasons.push(
+          `Matched spend tier "${tier.label}" requiring ${tier.requiredApprovals} distinct approval(s)`,
+        );
       }
     }
 
-    // 2. Cumulative rolling-window anti-splitting check
+    // 2. Cumulative rolling-window anti-splitting check (integer minor-unit arithmetic)
     const antiSplittingResult = {
       triggered: false,
       windowDays: policy.antiSplitting.windowDays,
@@ -241,9 +326,9 @@ export class AuthorityMatrixService {
       matchedRequestIds: [] as string[],
     };
 
-    if (policy.antiSplitting.enabled && amount !== null && amount > 0) {
+    if (policy.antiSplitting.enabled && amount !== null && amountCents !== null && amountCents > 0) {
       const windowStart = new Date(Date.now() - policy.antiSplitting.windowDays * 86_400_000);
-      const priorRows = await this.prisma.client.approvalRequest.findMany({
+      const priorRows = await db.approvalRequest.findMany({
         where: {
           businessId,
           status: { notIn: ['rejected', 'cancelled'] },
@@ -257,13 +342,15 @@ export class AuthorityMatrixService {
           payload: true,
           createdAt: true,
         },
+        orderBy: { createdAt: 'desc' },
+        take: MAX_ROLLING_WINDOW_ROWS,
       });
 
       const incomingVendor = extractPayloadVendor(input.payload);
       const incomingCategory = extractPayloadCategory(input.payload);
       const dims = new Set(policy.antiSplitting.matchDimensions);
 
-      let priorTotal = 0;
+      let priorCents = 0;
       const matchedIds: string[] = [];
 
       for (const row of priorRows) {
@@ -273,15 +360,11 @@ export class AuthorityMatrixService {
             ? (row.payload as Record<string, unknown>)
             : null;
 
-        let priorAmount: number | null = null;
-        try {
-          priorAmount = extractPayloadAmount(rowPayload);
-        } catch {
-          priorAmount = null;
-        }
+        const priorAmount = extractCanonicalPayloadAmount(rowPayload, { strict: false });
         if (priorAmount === null || priorAmount <= 0) continue;
 
-        const matchesRequester = dims.has('requester') && row.requesterId === input.requesterId;
+        const matchesRequester =
+          dims.has('requester') && normalizeId(row.requesterId) === requesterId;
         const matchesVendor =
           dims.has('vendor') &&
           incomingVendor !== null &&
@@ -292,68 +375,97 @@ export class AuthorityMatrixService {
           extractPayloadCategory(rowPayload) === incomingCategory;
 
         if (matchesRequester || matchesVendor || matchesCategory) {
-          priorTotal += priorAmount;
+          priorCents += toCents(priorAmount);
           matchedIds.push(row.id);
         }
       }
 
-      const projectedTotal = priorTotal + amount;
+      const projectedCents = priorCents + amountCents;
+      const capCents = toCents(policy.antiSplitting.maxCumulativeAmount);
       antiSplittingResult.priorCount = matchedIds.length;
-      antiSplittingResult.priorTotal = priorTotal;
-      antiSplittingResult.projectedTotal = projectedTotal;
+      antiSplittingResult.priorTotal = fromCents(priorCents);
+      antiSplittingResult.projectedTotal = fromCents(projectedCents);
       antiSplittingResult.matchedRequestIds = matchedIds;
 
-      if (projectedTotal > policy.antiSplitting.maxCumulativeAmount) {
+      if (projectedCents > capCents) {
         antiSplittingResult.triggered = true;
         requiredApprovals = Math.max(
           requiredApprovals,
           Math.max(2, policy.antiSplitting.escalateRequiredApprovals),
         );
-        if (policy.antiSplitting.blockAutoApprove) {
-          autoApproveAllowed = false;
-        }
+        autoApproveAllowed = false;
         reasons.push(
-          `Anti-splitting cap breached: cumulative ${projectedTotal} ${policy.currency} across ${matchedIds.length + 1} request(s) in ${policy.antiSplitting.windowDays}d exceeds ${policy.antiSplitting.maxCumulativeAmount} ${policy.currency}`,
+          `Anti-splitting cap breached: cumulative ${antiSplittingResult.projectedTotal} ${policy.currency} across ${matchedIds.length + 1} request(s) in ${policy.antiSplitting.windowDays}d exceeds ${policy.antiSplitting.maxCumulativeAmount} ${policy.currency}`,
         );
       }
     }
 
-    // 3. Dual-founder / board Reserved Matters
-    const matchedMatter = this.findReservedMatter(policy, input.requestType, input.payload);
+    // 3. Dual-founder / board Reserved Matters (evaluate BOTH requestType AND payload.reservedMatterCode!)
+    const matchedMatters = this.findMatchedReservedMatters(policy, input.requestType, input.payload);
+    const unionReservedApprovers = [
+      ...new Set(matchedMatters.flatMap((m) => m.requiredApproverIds)),
+    ];
+    const maxReservedQuorum = matchedMatters.reduce((max, m) => Math.max(max, m.quorumCount), 0);
     const reservedMatterResult = {
-      matched: Boolean(matchedMatter),
-      code: matchedMatter?.code ?? null,
-      requiredApproverIds: matchedMatter ? [...matchedMatter.requiredApproverIds] : [],
-      quorumCount: matchedMatter?.quorumCount ?? 0,
+      matched: matchedMatters.length > 0,
+      code: matchedMatters[0]?.code ?? null,
+      matchedCodes: matchedMatters.map((m) => m.code),
+      requiredApproverIds: unionReservedApprovers,
+      quorumCount: maxReservedQuorum,
     };
 
-    if (matchedMatter) {
+    for (const matter of matchedMatters) {
       autoApproveAllowed = false;
-      requiredApprovals = Math.max(requiredApprovals, matchedMatter.quorumCount);
+      requiredApprovals = Math.max(requiredApprovals, matter.quorumCount);
       reasons.push(
-        `Reserved matter "${matchedMatter.label}" (${matchedMatter.code}) requires quorum of ${matchedMatter.quorumCount} designated signer(s); auto-approval disabled`,
+        `Reserved matter "${matter.label}" (${matter.code}) requires quorum of ${matter.quorumCount} designated signer(s); auto-approval disabled`,
       );
     }
 
-    // 4. Conflict-of-interest recusal & self-approval enforcement
+    // Any multi-approver requirement unconditionally forbids auto-approval
+    if (requiredApprovals > 1) {
+      autoApproveAllowed = false;
+    }
+
+    // 4. Conflict-of-interest recusal, self-approval, and business-membership enforcement
     const conflictedUsers = new Set<string>(extractConflictedUsers(input.payload));
     const recusedSet = new Set<string>();
     if (policy.conflictOfInterest.enforceRecusal && policy.conflictOfInterest.blockRelatedPartyApprovers) {
       for (const uid of conflictedUsers) recusedSet.add(uid);
     }
     if (policy.conflictOfInterest.blockSelfApproval) {
-      recusedSet.add(input.requesterId);
+      recusedSet.add(requesterId);
+    }
+
+    const normalizedStepApprovers = input.steps
+      .map((s) => normalizeId(s.approverId))
+      .filter((id): id is string => id !== null);
+
+    // Verify all supplied approvers are live members of businessId (when membership table is available)
+    let memberSet: Set<string> | null = null;
+    if (db.membership?.findMany && normalizedStepApprovers.length > 0) {
+      const uniqueApprovers = [...new Set(normalizedStepApprovers)];
+      const rows = await db.membership.findMany({
+        where: { businessId, userId: { in: uniqueApprovers } },
+        select: { userId: true },
+      });
+      memberSet = new Set(rows.map((r) => r.userId));
     }
 
     const eligibleDistinctApprovers = new Set<string>();
-    for (const step of input.steps) {
-      const approverId = normalizeId(step.approverId);
-      if (!approverId) continue;
+    for (const approverId of normalizedStepApprovers) {
+      if (memberSet !== null && !memberSet.has(approverId)) {
+        violations.push({
+          code: 'NON_MEMBER_APPROVER',
+          message: `Approver "${approverId}" is not an active member of this business`,
+        });
+        continue;
+      }
 
-      if (policy.conflictOfInterest.blockSelfApproval && approverId === input.requesterId) {
+      if (policy.conflictOfInterest.blockSelfApproval && approverId === requesterId) {
         violations.push({
           code: 'SELF_APPROVAL_BLOCKED',
-          message: `Requester "${input.requesterId}" cannot approve their own governed request`,
+          message: `Requester "${requesterId}" cannot approve their own governed request`,
         });
         continue;
       }
@@ -380,24 +492,30 @@ export class AuthorityMatrixService {
       });
     }
 
-    if (matchedMatter && matchedMatter.requiredApproverIds.length > 0) {
-      const designatedSet = new Set(matchedMatter.requiredApproverIds);
-      const qualifiedDesignated = [...eligibleDistinctApprovers].filter((id) => designatedSet.has(id));
-      if (qualifiedDesignated.length < matchedMatter.quorumCount) {
-        violations.push({
-          code: 'RESERVED_MATTER_QUORUM_UNMET',
-          message: `Reserved matter "${matchedMatter.code}" requires ${matchedMatter.quorumCount} distinct non-conflicted approver(s) from designated signers (${matchedMatter.requiredApproverIds.join(', ')})`,
-        });
+    for (const matter of matchedMatters) {
+      if (matter.requiredApproverIds.length > 0) {
+        const designatedSet = new Set(matter.requiredApproverIds);
+        const qualifiedDesignated = [...eligibleDistinctApprovers].filter((id) => designatedSet.has(id));
+        if (qualifiedDesignated.length < matter.quorumCount) {
+          violations.push({
+            code: 'RESERVED_MATTER_QUORUM_UNMET',
+            message: `Reserved matter "${matter.code}" requires ${matter.quorumCount} distinct non-conflicted approver(s) from designated signers (${matter.requiredApproverIds.join(', ')})`,
+          });
+        }
       }
     }
 
-    if (tierRequiredApproverIds.size > 0) {
-      const hasDesignated = [...eligibleDistinctApprovers].some((id) => tierRequiredApproverIds.has(id));
-      if (!hasDesignated) {
-        violations.push({
-          code: 'TIER_REQUIRED_APPROVER_MISSING',
-          message: `Spend tier requires at least one designated approver from (${[...tierRequiredApproverIds].join(', ')})`,
-        });
+    for (const tier of matchedTiers) {
+      if (tier.requiredApproverIds && tier.requiredApproverIds.length > 0) {
+        const designatedSet = new Set(tier.requiredApproverIds);
+        const requiredFromTier = Math.min(tier.requiredApprovals, designatedSet.size);
+        const qualifiedFromTier = [...eligibleDistinctApprovers].filter((id) => designatedSet.has(id));
+        if (qualifiedFromTier.length < requiredFromTier) {
+          violations.push({
+            code: 'TIER_REQUIRED_APPROVER_MISSING',
+            message: `Spend tier "${tier.label}" requires at least ${requiredFromTier} distinct designated approver(s) from (${tier.requiredApproverIds.join(', ')})`,
+          });
+        }
       }
     }
 
@@ -421,26 +539,49 @@ export class AuthorityMatrixService {
       requesterId: string;
       requestType: string;
       payload: unknown;
+      steps?: Array<{ stepOrder: number; approverId: string; delegatedTo?: string | null; status: string }>;
     },
     actorId: string,
+    currentStepOrder?: number,
   ): Promise<void> {
     const policy = await this.getPolicy(request.businessId);
     if (!policy.enabled) return;
+
+    const normalizedActor = normalizeId(actorId);
+    const normalizedRequester = normalizeId(request.requesterId);
+    if (!normalizedActor) {
+      throw new ForbiddenException('Authority Matrix: valid authenticated actor required');
+    }
 
     const payload =
       request.payload && typeof request.payload === 'object' && !Array.isArray(request.payload)
         ? (request.payload as Record<string, unknown>)
         : null;
 
-    if (policy.conflictOfInterest.blockSelfApproval && actorId === request.requesterId) {
+    if (policy.conflictOfInterest.blockSelfApproval && normalizedActor === normalizedRequester) {
       throw new ForbiddenException('Authority Matrix: requester cannot decide their own governed approval request');
     }
 
     if (policy.conflictOfInterest.enforceRecusal && policy.conflictOfInterest.blockRelatedPartyApprovers) {
       const conflicted = new Set(extractConflictedUsers(payload));
-      if (conflicted.has(actorId)) {
+      if (conflicted.has(normalizedActor)) {
         throw new ForbiddenException(
-          `Authority Matrix: user "${actorId}" is recused due to a conflict of interest and cannot decide this request`,
+          `Authority Matrix: user "${normalizedActor}" is recused due to a conflict of interest and cannot decide this request`,
+        );
+      }
+    }
+
+    // Prevent the same actor from deciding multiple steps of a multi-signer chain
+    if (Array.isArray(request.steps)) {
+      const alreadyApprovedEarlierStep = request.steps.some((s) => {
+        if (currentStepOrder !== undefined && s.stepOrder === currentStepOrder) return false;
+        if (s.status !== 'approved') return false;
+        const effectiveDecider = normalizeId(s.delegatedTo) ?? normalizeId(s.approverId);
+        return effectiveDecider === normalizedActor;
+      });
+      if (alreadyApprovedEarlierStep) {
+        throw new ForbiddenException(
+          `Authority Matrix: user "${normalizedActor}" already approved an earlier step and cannot double-sign a multi-signer quorum`,
         );
       }
     }
@@ -465,14 +606,30 @@ export class AuthorityMatrixService {
       throw new BadRequestException('delegatedTo must be a non-empty user ID');
     }
 
-    await this.assertStepDecisionAllowed(request, target);
+    // Verify delegation target is an active member of businessId (when membership table is available)
+    const db = this.prisma.client as unknown as PrismaLike;
+    if (db.membership?.findMany) {
+      const rows = await db.membership.findMany({
+        where: { businessId: request.businessId, userId: { in: [target] } },
+        select: { userId: true },
+      });
+      if (!rows.some((r) => r.userId === target)) {
+        throw new ForbiddenException(
+          `Authority Matrix: cannot delegate to "${target}" because they are not a member of this business`,
+        );
+      }
+    }
+
+    await this.assertStepDecisionAllowed(request, target, currentStepOrder);
 
     // Block collapsing a multi-signer quorum into a single individual via delegation!
     const otherSigners = new Set<string>();
     for (const step of request.steps) {
       if (step.stepOrder === currentStepOrder) continue;
-      otherSigners.add(step.approverId);
-      if (step.delegatedTo) otherSigners.add(step.delegatedTo);
+      const appId = normalizeId(step.approverId);
+      const delId = normalizeId(step.delegatedTo);
+      if (appId) otherSigners.add(appId);
+      if (delId) otherSigners.add(delId);
     }
     if (otherSigners.has(target)) {
       throw new ForbiddenException(
@@ -484,28 +641,77 @@ export class AuthorityMatrixService {
       request.payload && typeof request.payload === 'object' && !Array.isArray(request.payload)
         ? (request.payload as Record<string, unknown>)
         : null;
-    const matter = this.findReservedMatter(policy, request.requestType, payload);
-    if (matter && matter.requiredApproverIds.length > 0 && !matter.requiredApproverIds.includes(target)) {
-      throw new ForbiddenException(
-        `Authority Matrix: cannot delegate reserved matter "${matter.code}" outside designated signers`,
-      );
+
+    // Enforce every matched reserved matter's designated signers
+    const matchedMatters = this.findMatchedReservedMatters(policy, request.requestType, payload);
+    for (const matter of matchedMatters) {
+      if (matter.requiredApproverIds.length > 0 && !matter.requiredApproverIds.includes(target)) {
+        throw new ForbiddenException(
+          `Authority Matrix: cannot delegate reserved matter "${matter.code}" outside designated signers`,
+        );
+      }
+    }
+
+    // Enforce every matched spend tier's designated signers (prevents capex delegation laundering)
+    const amount = extractCanonicalPayloadAmount(payload, { strict: false });
+    if (amount !== null) {
+      const matchedTiers = this.findMatchedSpendTiers(policy, amount);
+      for (const tier of matchedTiers) {
+        if (tier.requiredApproverIds && tier.requiredApproverIds.length > 0) {
+          const designatedSet = new Set(tier.requiredApproverIds);
+          const requiredFromTier = Math.min(tier.requiredApprovals, designatedSet.size);
+          // Count how many distinct designated signers will remain after this delegation
+          const projectedSigners = new Set<string>([target]);
+          for (const step of request.steps) {
+            if (step.stepOrder === currentStepOrder) continue;
+            const effective = normalizeId(step.delegatedTo) ?? normalizeId(step.approverId);
+            if (effective) projectedSigners.add(effective);
+          }
+          const qualifiedAfter = [...projectedSigners].filter((id) => designatedSet.has(id));
+          if (qualifiedAfter.length < requiredFromTier) {
+            throw new ForbiddenException(
+              `Authority Matrix: delegation would drop spend tier "${tier.label}" below ${requiredFromTier} designated signer(s)`,
+            );
+          }
+        }
+      }
     }
   }
 
-  private findReservedMatter(
+  private findMatchedSpendTiers(
+    policy: AuthorityMatrixPolicy,
+    amount: number,
+  ): AuthoritySpendTier[] {
+    const amountCents = toCents(amount);
+    return policy.spendTiers.filter((tier) => {
+      const aboveMin = amountCents >= toCents(tier.minAmount);
+      const belowMax = tier.maxAmount === null || amountCents <= toCents(tier.maxAmount);
+      return aboveMin && belowMax;
+    });
+  }
+
+  private findMatchedReservedMatters(
     policy: AuthorityMatrixPolicy,
     requestType: string,
     payload?: Record<string, unknown> | null,
-  ): ReservedMatterRule | null {
-    const code = extractReservedMatterCode(requestType, payload);
-    if (!code) return null;
-    return policy.reservedMatters.find((m) => normalizeKey(m.code) === code) ?? null;
+  ): ReservedMatterRule[] {
+    const candidateCodes = new Set<string>();
+    const fromPayload = normalizeKey(payload?.reservedMatterCode);
+    const fromType = normalizeKey(requestType);
+    if (fromPayload) candidateCodes.add(fromPayload);
+    if (fromType) candidateCodes.add(fromType);
+    if (candidateCodes.size === 0) return [];
+    return policy.reservedMatters.filter((m) => {
+      const ruleCode = normalizeKey(m.code);
+      return ruleCode !== null && candidateCodes.has(ruleCode);
+    });
   }
 
   private validatePolicy(policy: AuthorityMatrixPolicy): AuthorityMatrixPolicy {
-    if (!policy || typeof policy !== 'object') {
-      throw new BadRequestException('Authority matrix policy payload is required');
+    if (!policy || typeof policy !== 'object' || Array.isArray(policy)) {
+      throw new BadRequestException('Authority matrix policy payload must be a JSON object');
     }
+    const defaults = createDefaultAuthorityMatrixPolicy();
     const currency = normalizeId(policy.currency) ?? 'TTD';
     if (
       policy.defaultSingleSignerLimit !== null &&
@@ -515,32 +721,42 @@ export class AuthorityMatrixService {
       throw new BadRequestException('defaultSingleSignerLimit must be null or a non-negative finite number');
     }
 
-    const spendTiers = (Array.isArray(policy.spendTiers) ? policy.spendTiers : []).map((tier, idx) => {
-      if (!Number.isFinite(tier.minAmount) || tier.minAmount < 0) {
+    if (policy.spendTiers !== undefined && !Array.isArray(policy.spendTiers)) {
+      throw new BadRequestException('spendTiers must be an array');
+    }
+    const spendTiers = (policy.spendTiers ?? []).map((tier, idx) => {
+      if (!tier || typeof tier !== 'object' || Array.isArray(tier)) {
+        throw new BadRequestException(`spendTiers[${idx}] must be an object`);
+      }
+      if (typeof tier.minAmount !== 'number' || !Number.isFinite(tier.minAmount) || tier.minAmount < 0) {
         throw new BadRequestException(`spendTiers[${idx}].minAmount must be a non-negative finite number`);
       }
-      if (tier.maxAmount !== null && (!Number.isFinite(tier.maxAmount) || tier.maxAmount < tier.minAmount)) {
+      const maxAmount = tier.maxAmount === undefined ? null : tier.maxAmount;
+      if (maxAmount !== null && (typeof maxAmount !== 'number' || !Number.isFinite(maxAmount) || maxAmount < tier.minAmount)) {
         throw new BadRequestException(`spendTiers[${idx}].maxAmount must be null or >= minAmount`);
       }
       if (!Number.isInteger(tier.requiredApprovals) || tier.requiredApprovals < 1) {
         throw new BadRequestException(`spendTiers[${idx}].requiredApprovals must be an integer >= 1`);
       }
+      const requiredApproverIds = tier.requiredApproverIds ? extractStringArray(tier.requiredApproverIds) : undefined;
       return {
         id: normalizeId(tier.id) ?? `tier-${idx + 1}`,
         label: normalizeId(tier.label) ?? `Tier ${idx + 1}`,
         minAmount: tier.minAmount,
-        maxAmount: tier.maxAmount ?? null,
+        maxAmount,
         requiredApprovals: tier.requiredApprovals,
-        ...(tier.allowedRoles ? { allowedRoles: extractStringArray(tier.allowedRoles) } : {}),
-        ...(tier.requiredApproverIds ? { requiredApproverIds: extractStringArray(tier.requiredApproverIds) } : {}),
+        ...(requiredApproverIds && requiredApproverIds.length > 0 ? { requiredApproverIds } : {}),
       };
     });
 
-    const anti = policy.antiSplitting ?? DEFAULT_AUTHORITY_MATRIX_POLICY.antiSplitting;
+    const anti = policy.antiSplitting ?? defaults.antiSplitting;
+    if (!anti || typeof anti !== 'object' || Array.isArray(anti)) {
+      throw new BadRequestException('antiSplitting must be an object');
+    }
     if (!Number.isInteger(anti.windowDays) || anti.windowDays < 1 || anti.windowDays > 365) {
       throw new BadRequestException('antiSplitting.windowDays must be an integer between 1 and 365');
     }
-    if (!Number.isFinite(anti.maxCumulativeAmount) || anti.maxCumulativeAmount < 0) {
+    if (typeof anti.maxCumulativeAmount !== 'number' || !Number.isFinite(anti.maxCumulativeAmount) || anti.maxCumulativeAmount < 0) {
       throw new BadRequestException('antiSplitting.maxCumulativeAmount must be a non-negative finite number');
     }
     if (anti.enabled && anti.maxCumulativeAmount <= 0) {
@@ -556,34 +772,41 @@ export class AuthorityMatrixService {
       throw new BadRequestException('antiSplitting.matchDimensions must include at least one valid dimension');
     }
 
-    const reservedMatters = (Array.isArray(policy.reservedMatters) ? policy.reservedMatters : []).map(
-      (matter, idx) => {
-        const code = normalizeKey(matter.code);
-        if (!code) {
-          throw new BadRequestException(`reservedMatters[${idx}].code is required`);
-        }
-        if (!Number.isInteger(matter.quorumCount) || matter.quorumCount < 2) {
-          throw new BadRequestException(
-            `reservedMatters[${idx}].quorumCount must be an integer >= 2 for dual/multi-party reserved matters`,
-          );
-        }
-        const requiredApproverIds = extractStringArray(matter.requiredApproverIds);
-        if (requiredApproverIds.length > 0 && requiredApproverIds.length < matter.quorumCount) {
-          throw new BadRequestException(
-            `reservedMatters[${idx}].requiredApproverIds must contain at least quorumCount (${matter.quorumCount}) distinct user IDs`,
-          );
-        }
-        return {
-          code,
-          label: normalizeId(matter.label) ?? code,
-          quorumCount: matter.quorumCount,
-          requiredApproverIds,
-          allowAutoApprove: false as const,
-        };
-      },
-    );
+    if (policy.reservedMatters !== undefined && !Array.isArray(policy.reservedMatters)) {
+      throw new BadRequestException('reservedMatters must be an array');
+    }
+    const reservedMatters = (policy.reservedMatters ?? []).map((matter, idx) => {
+      if (!matter || typeof matter !== 'object' || Array.isArray(matter)) {
+        throw new BadRequestException(`reservedMatters[${idx}] must be an object`);
+      }
+      const code = normalizeKey(matter.code);
+      if (!code) {
+        throw new BadRequestException(`reservedMatters[${idx}].code is required`);
+      }
+      if (!Number.isInteger(matter.quorumCount) || matter.quorumCount < 2) {
+        throw new BadRequestException(
+          `reservedMatters[${idx}].quorumCount must be an integer >= 2 for dual/multi-party reserved matters`,
+        );
+      }
+      const requiredApproverIds = extractStringArray(matter.requiredApproverIds);
+      if (requiredApproverIds.length > 0 && requiredApproverIds.length < matter.quorumCount) {
+        throw new BadRequestException(
+          `reservedMatters[${idx}].requiredApproverIds must contain at least quorumCount (${matter.quorumCount}) distinct user IDs`,
+        );
+      }
+      return {
+        code,
+        label: normalizeId(matter.label) ?? code,
+        quorumCount: matter.quorumCount,
+        requiredApproverIds,
+        allowAutoApprove: false as const,
+      };
+    });
 
-    const coi = policy.conflictOfInterest ?? DEFAULT_AUTHORITY_MATRIX_POLICY.conflictOfInterest;
+    const coi = policy.conflictOfInterest ?? defaults.conflictOfInterest;
+    if (!coi || typeof coi !== 'object' || Array.isArray(coi)) {
+      throw new BadRequestException('conflictOfInterest must be an object');
+    }
 
     return {
       version: 1,
@@ -597,7 +820,7 @@ export class AuthorityMatrixService {
         maxCumulativeAmount: anti.maxCumulativeAmount,
         matchDimensions: matchDimensions.length > 0 ? [...new Set(matchDimensions)] : ['requester', 'vendor'],
         escalateRequiredApprovals: anti.escalateRequiredApprovals,
-        blockAutoApprove: anti.blockAutoApprove !== false,
+        blockAutoApprove: true,
       },
       reservedMatters,
       conflictOfInterest: {
@@ -608,22 +831,39 @@ export class AuthorityMatrixService {
     };
   }
 
-  private sanitizeStoredPolicy(stored: Partial<AuthorityMatrixPolicy>): AuthorityMatrixPolicy {
+  private parseStoredPolicyOrFailClosed(
+    businessId: string,
+    stored: Partial<AuthorityMatrixPolicy>,
+  ): AuthorityMatrixPolicy {
+    if (stored.enabled === false) {
+      try {
+        const defaults = createDefaultAuthorityMatrixPolicy();
+        return this.validatePolicy({
+          ...defaults,
+          ...stored,
+          antiSplitting: { ...defaults.antiSplitting, ...(stored.antiSplitting ?? {}) },
+          conflictOfInterest: { ...defaults.conflictOfInterest, ...(stored.conflictOfInterest ?? {}) },
+        });
+      } catch {
+        return createDefaultAuthorityMatrixPolicy();
+      }
+    }
+
     try {
+      const defaults = createDefaultAuthorityMatrixPolicy();
       return this.validatePolicy({
-        ...DEFAULT_AUTHORITY_MATRIX_POLICY,
+        ...defaults,
         ...stored,
-        antiSplitting: {
-          ...DEFAULT_AUTHORITY_MATRIX_POLICY.antiSplitting,
-          ...(stored.antiSplitting ?? {}),
-        },
-        conflictOfInterest: {
-          ...DEFAULT_AUTHORITY_MATRIX_POLICY.conflictOfInterest,
-          ...(stored.conflictOfInterest ?? {}),
-        },
+        antiSplitting: { ...defaults.antiSplitting, ...(stored.antiSplitting ?? {}) },
+        conflictOfInterest: { ...defaults.conflictOfInterest, ...(stored.conflictOfInterest ?? {}) },
       });
-    } catch {
-      return { ...DEFAULT_AUTHORITY_MATRIX_POLICY };
+    } catch (err: unknown) {
+      this.logger.error(
+        `Corrupted authorityMatrix policy on business ${businessId} — failing closed: ${err instanceof Error ? err.message : 'unknown error'}`,
+      );
+      throw new ServiceUnavailableException(
+        'Authority Matrix configuration is corrupted; governed approvals are halted fail-closed',
+      );
     }
   }
 }
