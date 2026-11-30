@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
 Last written: 2026-11-30 ~02:45 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code), after
-P305d and P317b were RETURNed. Main is `dd1be01c1`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
+P305d and P317b were RETURNed (P305d R3 after M143). Main is `f9819d7b1`. Sections 0.3 to 5 date from 2026-11-28/29; the board is current.
 Rewrite in place on every merge, packet return or owner ruling; never append. What you remove stays in git history
 and on issues #80 and #273.
 
@@ -63,7 +63,7 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 
 | Packet | Branch @ head | State | Next |
 | --- | --- | --- | --- |
-| **P305d** zod 4 + deepmerge-ts 8 (HIGH) | `pkt/V1-P305d-ZOD4-DEEPMERGE8` @ `ea9898e3c` (on `dd1be01c1`) | **RETURNED** #273 7266832645; CONFIRMED x2; `pnpm audit --audit-level high` exit 0; web 5531/5531, server unit 10096 pass | Wave with P317b after M148 |
+| **P305d** zod 4 + deepmerge-ts 8 (HIGH) | `pkt/V1-P305d-ZOD4-DEEPMERGE8` @ `e4668ffd4` (main `f9819d7b1`, M143, merged in) | **RETURNED** #273 7266832645, R3 delta 7267100684; CONFIRMED x2 at `e4668ffd4`; `pnpm audit --audit-level high` exit 0; web 5570/5570 under P297d's gate, server unit 10096 pass | Wave with P317b after M148 |
 | **P317b** Security Scan audit hard-fail (CRITICAL) | `pkt/V1-P317b-AUDIT-HIGH-HARDFAIL` @ `a9f0b9bfe` (on `dd1be01c1`) | **RETURNED** #273 7266685685; CONFIRMED x2; red alone until P305d lands | Same wave, after P305d |
 
 **The next Claude wave (closes V1 41 / 41):** wait for M148 (P309e) to merge (Antigravity posts it on #273). Then:
@@ -79,7 +79,7 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 5. Open the PR and enqueue it.
 The wave is about 23 files and 10 commits, under the 50-file and 25-commit limits. P305d changes 3 web source files (`contact-form.tsx` gets only a new test): `use-products.ts` changes one line, `lib/client.ts` changes 20 `z.record` calls, and `lib/env.ts` gains one `error` callback. Check them for conflicts with P309's set-state-in-effect fixes. The P309 packet branches were not on GitHub at 01:20 UTC; Antigravity was asked to push them.
 
-**Known follow-ups from P305d (not blocking):** `artifacts/mockup-sandbox` (outside the pnpm workspace) still pins zod 3 in its own npm lockfile; `openai@4`'s optional zod 3 peer (helper unused); Next.js's compiled zod is invisible to audit.
+**Known follow-ups from P305d (not blocking):** board row P421 (onboarding chat teardown race, a test flake seen once); `artifacts/mockup-sandbox` (outside the pnpm workspace) still pins zod 3 in its own npm lockfile; `openai@4`'s optional zod 3 peer (helper unused); Next.js's compiled zod is invisible to audit.
 
 ### 0.3 Antigravity (server lane)
 
