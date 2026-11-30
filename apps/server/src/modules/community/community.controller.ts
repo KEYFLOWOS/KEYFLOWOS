@@ -272,7 +272,10 @@ export class CommunityController {
 
   @UseGuards(AuthGuard)
   @Get('community/endorsements/:businessId')
-  getEndorsements(@Param('businessId') businessId: string) {
+  async getEndorsements(@Param('businessId') businessId: string, @Req() req: any) {
+    // V1-AR-ACCESS-2 (D-376, D-377): a deleted or unlisted business answers the
+    // empty endorsements an unknown id gets, unless it is the caller's own.
+    if (!(await this.mayReadProfileOf(businessId, req))) return { endorsements: [], topSkills: [], total: 0 };
     return this.community.getEndorsements(businessId);
   }
 
