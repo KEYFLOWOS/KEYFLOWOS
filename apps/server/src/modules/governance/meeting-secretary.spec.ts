@@ -18,6 +18,10 @@ import { HealthcarePrivacyService } from './healthcare-privacy.service';
 import { MeetingSecretaryService } from './meeting-secretary.service';
 import { MeetingSecretaryController } from './meeting-secretary.controller';
 
+function makeMockEmitter() {
+  return { emit: vi.fn() } as never;
+}
+
 function makeMockPrisma(initialMeta: unknown = {}) {
   const state = {
     metaData: initialMeta,
@@ -51,9 +55,9 @@ function makeMockPrisma(initialMeta: unknown = {}) {
 }
 
 describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
-  it('requires explicit recording consent and validates Google Meet codes on session start', async () => {
+  it('requires explicit recording consent, validates Google Meet codes, and rejects duplicate participant emails', async () => {
     const { prisma, state } = makeMockPrisma({});
-    const privacy = new HealthcarePrivacyService(prisma);
+    const privacy = new HealthcarePrivacyService(prisma, makeMockEmitter());
     const service = new MeetingSecretaryService(prisma, privacy);
 
     // Missing recording consent -> fail closed
@@ -83,6 +87,20 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
       }),
     ).rejects.toBeInstanceOf(BadRequestException);
 
+    // Duplicate participant email (case-insensitive) -> rejected
+    await expect(
+      service.startRecordingSession('biz-1', 'user-1', {
+        title: 'Duplicate Email Check',
+        captureSource: 'IN_APP_RECORDING',
+        meetingType: 'OPERATIONS',
+        recordingConsentConfirmed: true,
+        participants: [
+          { name: 'A', email: 'dup@continental.tt', role: 'DIRECTOR' },
+          { name: 'B', email: 'DUP@continental.tt', role: 'CLIENT' },
+        ],
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
     // Valid Google Meet session -> created under lockBusinessMeta
     const session = await service.startRecordingSession('biz-1', 'user-1', {
       title: 'Continental HVAC Q4 Board & Ops Review',
@@ -103,9 +121,9 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     expect(state.lockedIds.length).toBeGreaterThan(0);
   });
 
-  it('ingests chunked diarized segments idempotently and digests minutes, resolutions, actions, risks, and strategic pathways with citations', async () => {
+  it('ingests chunked segments idempotently, rejects conflicting chunkSeq, invalidates stale digest on append, and digests minutes/resolutions/actions/risks/pathways', async () => {
     const { prisma } = makeMockPrisma({});
-    const privacy = new HealthcarePrivacyService(prisma);
+    const privacy = new HealthcarePrivacyService(prisma, makeMockEmitter());
     const service = new MeetingSecretaryService(prisma, privacy);
 
     const session = await service.startRecordingSession('biz-1', 'user-1', {
@@ -116,6 +134,7 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
       participants: [
         { name: 'Founder A', email: 'fa@company.tt', role: 'FOUNDER' },
         { name: 'Ops Manager', email: 'ops@company.tt', role: 'MANAGER' },
+        { name: 'Staff Member', email: 'staff@company.tt', role: 'STAFF' },
         { name: 'Client Lead', email: 'client@partner.tt', role: 'CLIENT' },
       ],
     });
@@ -143,11 +162,11 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
         speakerRole: 'MANAGER' as const,
         startOffsetSec: 96,
         endOffsetSec: 130,
-        text: 'Action: Ops Manager will send the revised shipment schedule and follow up with customs broker by Friday.',
+        text: 'Action: Review the customs broker schedule by Friday.',
       },
     ];
 
-    // Append twice to verify resilient idempotency by chunkSeq
+    // Append twice to verify resilient idempotency by identical chunkSeq
     await service.appendTranscriptSegments('biz-1', 'user-1', session.id, segments);
     const afterRetry = await service.appendTranscriptSegments(
       'biz-1',
@@ -156,6 +175,20 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
       segments,
     );
     expect(afterRetry.segments.length).toBe(3);
+
+    // Conflicting chunkSeq overwrite -> ConflictException
+    await expect(
+      service.appendTranscriptSegments('biz-1', 'user-1', session.id, [
+        {
+          chunkSeq: 1,
+          speakerName: 'Founder A',
+          speakerRole: 'FOUNDER',
+          startOffsetSec: 0,
+          endOffsetSec: 45,
+          text: 'Tampered resolution text',
+        },
+      ]),
+    ).rejects.toBeInstanceOf(ConflictException);
 
     const digested = await service.digestMeeting('biz-1', 'user-1', session.id);
     expect(digested.status).toBe('DIGESTED');
@@ -166,7 +199,7 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     expect(digested.digest!.minutes.attendeesPresent).toContain('Founder A');
     expect(digested.digest!.minutes.attendeesPresent).toContain('Ops Manager');
 
-    // Formal resolution extracted & flagged for Authority Matrix review (monetary + reserved matter)
+    // Formal resolution extracted & flagged for Authority Matrix review
     expect(digested.digest!.resolutions.length).toBeGreaterThanOrEqual(1);
     expect(digested.digest!.resolutions[0].requiresAuthorityMatrixReview).toBe(true);
     expect(digested.digest!.resolutions[0].sourceSegmentSeqs).toContain(1);
@@ -176,7 +209,7 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     expect(digested.digest!.risks[0].epistemicTag).toBe('DERIVED_ASSESSMENT');
     expect(digested.digest!.risks[0].severity).toBe('HIGH');
 
-    // Action item extracted
+    // Action item extracted via fixed "Action:" regex
     expect(digested.digest!.actionItems.length).toBeGreaterThanOrEqual(1);
     expect(digested.digest!.actionItems[0].ownerName).toBe('Ops Manager');
 
@@ -187,9 +220,55 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
         (p) => p.epistemicTag === 'RECOMMENDED_PATHWAY',
       ),
     ).toBe(true);
+
+    // Appending a new segment after DIGESTED resets status to RECORDING and clears stale digest!
+    const afterLateChunk = await service.appendTranscriptSegments(
+      'biz-1',
+      'user-1',
+      session.id,
+      [
+        {
+          chunkSeq: 4,
+          speakerName: 'Ops Manager',
+          speakerRole: 'MANAGER',
+          startOffsetSec: 131,
+          endOffsetSec: 150,
+          text: 'Ops will follow up with the warehouse manager.',
+        },
+      ],
+    );
+    expect(afterLateChunk.status).toBe('RECORDING');
+    expect(afterLateChunk.digest).toBeNull();
+
+    // Cannot finalize stale RECORDING meeting before re-digesting
+    await expect(
+      service.finalizeAndDistribute('biz-1', 'user-admin', session.id, {
+        channel: 'EMAIL',
+        allowExternalRecipients: false,
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    // Re-digest -> role-scoped briefings properly isolate BOARD/OPS/TEAM/CLIENT
+    await service.digestMeeting('biz-1', 'user-1', session.id);
+    const briefings = await service.buildStakeholderBriefings('biz-1', session.id);
+    const clientBrief = briefings.briefings.find(
+      (b) => b.audienceRole === 'CLIENT_EXTERNAL',
+    )!;
+    const teamBrief = briefings.briefings.find(
+      (b) => b.audienceRole === 'TEAM_MEMBER',
+    )!;
+    const opsBrief = briefings.briefings.find(
+      (b) => b.audienceRole === 'OPERATIONS_LEAD',
+    )!;
+    expect(JSON.stringify(clientBrief)).not.toContain('75,000');
+    expect(JSON.stringify(clientBrief)).not.toContain('dividend');
+    expect(JSON.stringify(clientBrief)).not.toContain('customs delay');
+    expect(teamBrief.resolutions).toEqual([]);
+    expect(teamBrief.strategicPathways).toEqual([]);
+    expect(opsBrief.resolutions).toEqual([]); // reserved board resolution excluded from ops lead
   });
 
-  it('produces role-scoped briefings that redact internal risks/board matters from clients AND scrubs PHI under HEALTHCARE_STRICT', async () => {
+  it('scrubs inline PHI (including NFKC/zero-width/SSN/DOB/formatted phones) across ALL read/write surfaces under HEALTHCARE_STRICT and isolates CLIENT_EXTERNAL', async () => {
     const { prisma } = makeMockPrisma({
       healthcarePrivacy: {
         version: 1,
@@ -208,11 +287,11 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
         consents: [],
       },
     });
-    const privacy = new HealthcarePrivacyService(prisma);
+    const privacy = new HealthcarePrivacyService(prisma, makeMockEmitter());
     const service = new MeetingSecretaryService(prisma, privacy);
 
     const session = await service.startRecordingSession('biz-1', 'user-1', {
-      title: 'Med Domain Clinical Operations Sync',
+      title: 'Clinical Sync for jane.doe@example.com',
       captureSource: 'IN_APP_RECORDING',
       meetingType: 'CLINICAL_OPS',
       recordingConsentConfirmed: true,
@@ -229,11 +308,13 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
         speakerRole: 'DIRECTOR',
         startOffsetSec: 0,
         endOffsetSec: 50,
-        text: 'Resolved: Approved new onboarding protocol for homecare referrals. Risk: Internal nurse staffing shortfall. Patient email jane.doe@example.com phone 868-555-0199 MRN-994821.',
+        text: 'Resolved: Approved new onboarding protocol for homecare referrals. Risk: Internal nurse staffing shortfall. Patient email jane\u200B.doe@example.com phone (868) 555-0199 MRN-994821 SSN 123-45-6789 DOB=1985-04-12.',
       },
     ]);
 
-    await service.digestMeeting('biz-1', 'user-1', session.id);
+    const digested = await service.digestMeeting('biz-1', 'user-1', session.id);
+    const fetched = await service.getMeeting('biz-1', session.id);
+    const listed = await service.listMeetings('biz-1');
     const briefings = await service.buildStakeholderBriefings('biz-1', session.id);
 
     const clientBrief = briefings.briefings.find(
@@ -246,20 +327,26 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     expect(clientBrief).toBeDefined();
     expect(boardBrief).toBeDefined();
 
-    // Client briefing must NEVER expose internal risks or internal strategic pathways
+    // Client briefing must NEVER expose internal risks, even when combined in same segment as "Resolved:"
     expect(clientBrief!.risks).toEqual([]);
+    expect(clientBrief!.resolutions).toEqual([]);
     expect(clientBrief!.strategicPathways).toEqual([]);
     expect(clientBrief!.internalMattersRedacted).toBe(true);
+    expect(JSON.stringify(clientBrief)).not.toContain('staffing shortfall');
 
-    // HEALTHCARE_STRICT must scrub PHI (email, phone, MRN) from ALL briefings
-    const serialized = JSON.stringify(briefings);
-    expect(serialized).not.toContain('jane.doe@example.com');
-    expect(serialized).not.toContain('868-555-0199');
-    expect(serialized).not.toContain('MRN-994821');
+    // HEALTHCARE_STRICT must scrub ALL PHI across briefings, getMeeting, listMeetings, and digestMeeting
+    for (const surface of [briefings, fetched, listed, digested]) {
+      const serialized = JSON.stringify(surface);
+      expect(serialized).not.toContain('jane.doe@example.com');
+      expect(serialized).not.toContain('868) 555-0199');
+      expect(serialized).not.toContain('MRN-994821');
+      expect(serialized).not.toContain('123-45-6789');
+      expect(serialized).not.toContain('1985-04-12');
+    }
     expect(boardBrief!.phiScrubbed).toBe(true);
   });
 
-  it('halts digestion fail-closed when CMO/CIO kill-switch is active and locks finalized minutes immutably', async () => {
+  it('enforces CMO/CIO meeting_ingestion kill-switch on ALL write/briefing paths, gates external distribution, and locks finalized minutes immutably', async () => {
     const { prisma, state } = makeMockPrisma({
       healthcarePrivacy: {
         version: 1,
@@ -278,17 +365,55 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
         consents: [],
       },
     });
-    const privacy = new HealthcarePrivacyService(prisma);
+    const privacy = new HealthcarePrivacyService(prisma, makeMockEmitter());
     const service = new MeetingSecretaryService(prisma, privacy);
 
+    // Kill-switch active -> startRecordingSession itself is halted fail-closed!
+    await expect(
+      service.startRecordingSession('biz-1', 'user-1', {
+        title: 'Clinical Safety Review',
+        captureSource: 'IN_APP_RECORDING',
+        meetingType: 'CLINICAL_OPS',
+        recordingConsentConfirmed: true,
+        participants: [
+          { name: 'CMO', email: 'cmo@med.tt', role: 'DIRECTOR' },
+          { name: 'External Partner', email: 'ext@partner.tt', role: 'CLIENT' },
+        ],
+      }),
+    ).rejects.toBeInstanceOf(ServiceUnavailableException);
+
+    // Lift kill-switch -> start session
+    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+      false;
     const session = await service.startRecordingSession('biz-1', 'user-1', {
       title: 'Clinical Safety Review',
       captureSource: 'IN_APP_RECORDING',
       meetingType: 'CLINICAL_OPS',
       recordingConsentConfirmed: true,
-      participants: [{ name: 'CMO', email: 'cmo@med.tt', role: 'DIRECTOR' }],
+      participants: [
+        { name: 'CMO', email: 'cmo@med.tt', role: 'DIRECTOR' },
+        { name: 'External Partner', email: 'ext@partner.tt', role: 'CLIENT' },
+      ],
     });
 
+    // Re-activate kill-switch -> appendTranscriptSegments halted fail-closed!
+    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+      true;
+    await expect(
+      service.appendTranscriptSegments('biz-1', 'user-1', session.id, [
+        {
+          chunkSeq: 1,
+          speakerName: 'CMO',
+          startOffsetSec: 0,
+          endOffsetSec: 20,
+          text: 'Resolved: Hold automated outreach pending review.',
+        },
+      ]),
+    ).rejects.toBeInstanceOf(ServiceUnavailableException);
+
+    // Lift kill-switch -> append, re-activate -> digest halted!
+    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+      false;
     await service.appendTranscriptSegments('biz-1', 'user-1', session.id, [
       {
         chunkSeq: 1,
@@ -299,24 +424,53 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
       },
     ]);
 
-    // Kill-switch active -> fail closed!
+    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+      true;
     await expect(
       service.digestMeeting('biz-1', 'user-1', session.id),
     ).rejects.toBeInstanceOf(ServiceUnavailableException);
 
-    // Deactivate kill-switch -> digest & finalize
+    // Lift -> digest; re-activate -> briefings & finalize halted!
     (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
       false;
     await service.digestMeeting('biz-1', 'user-1', session.id);
 
-    const finalized = await service.finalizeAndDistribute('biz-1', 'user-admin', session.id, {
-      channel: 'EMAIL',
-      allowExternalRecipients: false,
-    });
+    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+      true;
+    await expect(
+      service.buildStakeholderBriefings('biz-1', session.id),
+    ).rejects.toBeInstanceOf(ServiceUnavailableException);
+    await expect(
+      service.finalizeAndDistribute('biz-1', 'user-admin', session.id, {
+        channel: 'EMAIL',
+        allowExternalRecipients: false,
+      }),
+    ).rejects.toBeInstanceOf(ServiceUnavailableException);
+
+    // Lift -> finalize with allowExternalRecipients=false excludes CLIENT_EXTERNAL
+    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+      false;
+    await expect(
+      service.finalizeAndDistribute('biz-1', 'user-admin', session.id, {
+        channel: 'EMAIL',
+        allowExternalRecipients: 'true' as unknown as boolean,
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    const finalized = await service.finalizeAndDistribute(
+      'biz-1',
+      'user-admin',
+      session.id,
+      {
+        channel: 'EMAIL',
+        allowExternalRecipients: false,
+      },
+    );
     expect(finalized.status).toBe('FINALIZED');
     expect(finalized.distributionLog.length).toBe(1);
+    expect(finalized.distributionLog[0].audienceRole).toBe('BOARD_EXECUTIVE');
 
-    // Immutable once finalized -> appending segments or re-finalizing throws ConflictException
+    // Immutable once finalized -> append, digest, AND finalize ALL throw ConflictException!
     await expect(
       service.appendTranscriptSegments('biz-1', 'user-1', session.id, [
         {
@@ -328,16 +482,36 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
         },
       ]),
     ).rejects.toBeInstanceOf(ConflictException);
+    await expect(
+      service.digestMeeting('biz-1', 'user-1', session.id),
+    ).rejects.toBeInstanceOf(ConflictException);
+    await expect(
+      service.finalizeAndDistribute('biz-1', 'user-admin', session.id, {
+        channel: 'EMAIL',
+        allowExternalRecipients: false,
+      }),
+    ).rejects.toBeInstanceOf(ConflictException);
   });
 
-  it('fails closed on corrupted Business.metaData and guards all MeetingSecretaryController endpoints', async () => {
+  it('fails closed on corrupted Business.metaData or store version and guards all MeetingSecretaryController endpoints', async () => {
     const { prisma } = makeMockPrisma({
       meetingSecretaryStore: 'corrupted-not-an-object',
     });
-    const privacy = new HealthcarePrivacyService(prisma);
+    const privacy = new HealthcarePrivacyService(prisma, makeMockEmitter());
     const service = new MeetingSecretaryService(prisma, privacy);
 
     await expect(service.listMeetings('biz-1')).rejects.toBeInstanceOf(
+      ServiceUnavailableException,
+    );
+
+    const { prisma: badVerPrisma } = makeMockPrisma({
+      meetingSecretaryStore: { version: 99, sessions: [] },
+    });
+    const badVerService = new MeetingSecretaryService(
+      badVerPrisma,
+      new HealthcarePrivacyService(badVerPrisma, makeMockEmitter()),
+    );
+    await expect(badVerService.listMeetings('biz-1')).rejects.toBeInstanceOf(
       ServiceUnavailableException,
     );
 
@@ -349,7 +523,10 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
       RateLimitGuard,
     ]);
 
-    const proto = MeetingSecretaryController.prototype as unknown as Record<string, unknown>;
+    const proto = MeetingSecretaryController.prototype as unknown as Record<
+      string,
+      unknown
+    >;
     expect(Reflect.getMetadata(MODULE_SCOPE_KEY, proto.listMeetings as object)).toEqual({
       module: 'settings',
       minLevel: 'read',
