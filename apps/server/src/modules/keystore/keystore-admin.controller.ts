@@ -16,6 +16,7 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { KeystoreService } from './keystore.service';
 import {
   CreateListingDto,
@@ -27,13 +28,14 @@ import {
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
 @HiddenModuleWrites('community', 'storefront')
-@UseGuards(AuthGuard, BusinessGuard)
+@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
 @Controller('keystore/admin')
 export class KeystoreAdminController {
   constructor(private readonly keystoreService: KeystoreService) {}
 
   // ── Dashboard Stats ─────────────────────────────────────────────────────
 
+  @RequireModuleScope('settings', 'admin')
   @Get('stats')
   async getStats(@Query('businessId') businessId: string) {
     return this.keystoreService.getOrderStats(businessId);
@@ -41,6 +43,7 @@ export class KeystoreAdminController {
 
   // ── Order Management ────────────────────────────────────────────────────
 
+  @RequireModuleScope('settings', 'admin')
   @Get('orders')
   async getAllOrders(
     @Query('businessId') businessId: string,
@@ -55,6 +58,7 @@ export class KeystoreAdminController {
     });
   }
 
+  @RequireModuleScope('settings', 'admin')
   @Get('orders/:id')
   async getOrder(
     @Query('businessId') businessId: string,
@@ -63,6 +67,7 @@ export class KeystoreAdminController {
     return this.keystoreService.getOrder(businessId, id);
   }
 
+  @RequireModuleScope('settings', 'admin')
   @Patch('orders/:id/status')
   async updateOrderStatus(
     @Request() req: { user: { id: string } },
@@ -78,6 +83,7 @@ export class KeystoreAdminController {
     );
   }
 
+  @RequireModuleScope('settings', 'admin')
   @Post('orders/:id/messages')
   async sendMessage(
     @Request() req: { user: { id: string } },
@@ -93,6 +99,7 @@ export class KeystoreAdminController {
     );
   }
 
+  @RequireModuleScope('settings', 'admin')
   @Post('orders/:id/deliver')
   async deliverFiles(
     @Request() req: { user: { id: string } },
@@ -110,6 +117,7 @@ export class KeystoreAdminController {
 
   // ── Listing Management ──────────────────────────────────────────────────
 
+  @RequireModuleScope('settings', 'admin')
   @Post('listings')
   async createListing(
     @Body('businessId') businessId: string,
@@ -118,6 +126,7 @@ export class KeystoreAdminController {
     return this.keystoreService.createListing(businessId, dto);
   }
 
+  @RequireModuleScope('settings', 'admin')
   @Patch('listings/:id')
   async updateListing(
     @Body('businessId') businessId: string,
@@ -127,6 +136,7 @@ export class KeystoreAdminController {
     return this.keystoreService.updateListing(businessId, id, dto);
   }
 
+  @RequireModuleScope('settings', 'admin')
   @Delete('listings/:id/archive')
   async archiveListing(
     @Query('businessId') businessId: string,
@@ -135,6 +145,7 @@ export class KeystoreAdminController {
     return this.keystoreService.archiveListing(businessId, id);
   }
 
+  @RequireModuleScope('settings', 'admin')
   @Post('listings/:id/pause')
   async pauseListing(
     @Body('businessId') businessId: string,
@@ -143,6 +154,7 @@ export class KeystoreAdminController {
     return this.keystoreService.pauseListing(businessId, id);
   }
 
+  @RequireModuleScope('settings', 'admin')
   @Post('listings/:id/activate')
   async activateListing(
     @Body('businessId') businessId: string,

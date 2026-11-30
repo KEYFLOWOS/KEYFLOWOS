@@ -19,7 +19,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 - **`AiIntelligenceController.getCrossBusinessIntelligence` (`GET /ai/intelligence/cross-business`)** — **RESOLVED (P313 `FG-SEC-CROSS-BIZ-REV-ALS`)**: enforces per-business module scopes (`revenue:read`, `crm:read` + D-133 contact visibility, `bookings:read`, `content:read`) and isolates each membership query inside `runWithTenant` so ambient ALS cannot corrupt cross-business metrics.
 - **`SeoController` (all 12 GET routes)** — `SeoAdminGuard` (`modules/seo/seo-admin.guard.ts`) is only a `comingSoon` feature-flag rollout gate (`if (!status.exists || !status.comingSoon) return true;`), NOT a role or module-authority guard; once live, all 12 routes — including `getRevenueAttribution` (`revenue:read`) — are membership-only.
 - **`KeyCortexAuditController` (`auditDecisions`, `auditValues`, `auditAssessment`, `auditAcceptance`)** — BUG-065 class: all 4 audit GET routes run only `AuthGuard` + `BusinessGuard` (recommended: `settings:admin`).
-- **`KeystoreAdminController` (`getStats`, `getAllOrders`, `getOrder`)** — admin-prefixed controller mounted at `/keystore/admin/*` with only `AuthGuard` + `BusinessGuard` (no `AdminGuard`, no `ModuleScopeGuard`; recommended: `settings:admin`).
+- **`KeystoreAdminController` (`getStats`, `getAllOrders`, `getOrder`)** — **RESOLVED (`SEC-KEYSTORE-ADMIN-GUARD`, R27)**: enforces `@RequireModuleScope('settings', 'admin')` + `ModuleScopeGuard` across all 11 admin endpoints (reads and writes).
 - **`FlowController.universalSearch` (`GET /api/flows/businesses/:businessId/search`)** — enforces `revenue:read` on invoices via `memberModuleLevel`, but still queries contacts, bookings, and projects without checking `crm:read`, `bookings:read`, or `projects:read`.
 - **`PresenceController.getDraft` (`GET /site/presence/businesses/:businessId/draft`)** — **RESOLVED (P145)**: enforces `@RequireModuleScope('content', 'read')` + `ModuleScopeGuard`.
 - **`TrashController.listTrashed`** — carries an inert `@RequireModuleScope('settings')` (no `ModuleScopeGuard`), though its handler honestly enforces per-model module scope via `readAccess` + `readRefusal` (D-95).
@@ -28,13 +28,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 - Total `@Get` routes scanned in `apps/server/src`: **1001** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **925** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **326** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **599** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **615** (599 membership-only GET + 5 membership-only SSE + 11 pinned enforced `applied`/`secret-read`)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **596** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **615** (596 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 6 |
+| applied | 9 |
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -43,7 +43,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 441 |
+| open | 438 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -917,9 +917,9 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `KeystoreAdminController.getAllOrders` | GET | `/keystore/admin/orders` | open | follow-up: `settings:admin` (admin-prefixed KeyStore all-orders controller lacks `AdminGuard` and `ModuleScopeGuard`; currently membership-only) |
-| `KeystoreAdminController.getOrder` | GET | `/keystore/admin/orders/:id` | open | follow-up: `settings:admin` (admin-prefixed KeyStore order detail lacks `AdminGuard` and `ModuleScopeGuard`; currently membership-only) |
-| `KeystoreAdminController.getStats` | GET | `/keystore/admin/stats` | open | follow-up: `settings:admin` (admin-prefixed KeyStore stats controller lacks `AdminGuard` and `ModuleScopeGuard`; currently membership-only) |
+| `KeystoreAdminController.getAllOrders` | GET | `/keystore/admin/orders` | applied | `settings:admin` (`SEC-KEYSTORE-ADMIN-GUARD`, R27: enforces `@RequireModuleScope('settings', 'admin')` + `ModuleScopeGuard`) |
+| `KeystoreAdminController.getOrder` | GET | `/keystore/admin/orders/:id` | applied | `settings:admin` (`SEC-KEYSTORE-ADMIN-GUARD`, R27: enforces `@RequireModuleScope('settings', 'admin')` + `ModuleScopeGuard`) |
+| `KeystoreAdminController.getStats` | GET | `/keystore/admin/stats` | applied | `settings:admin` (`SEC-KEYSTORE-ADMIN-GUARD`, R27: enforces `@RequireModuleScope('settings', 'admin')` + `ModuleScopeGuard`) |
 
 ### `modules/keystore/keystore.controller.ts` (5)
 
