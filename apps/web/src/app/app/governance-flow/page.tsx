@@ -32,7 +32,8 @@ export default function GovernanceFlowPage() {
   const sections = [
     { label: "Approvals", href: "/app/approvals", icon: CheckCircle2, desc: "Pending and resolved approvals" },
     { label: "Audit Logs", href: "/app/evidence", icon: FileText, desc: "Business event history" },
-    { label: "AI Autonomy", href: "/app/settings/ai", icon: Settings, desc: "KEY governance settings" },
+    // SWP-UI-COPY R2: this is Settings > KEY AI (team hours, skills and authority), not the Autonomy page.
+    { label: "KEY AI", href: "/app/settings/ai", icon: Settings, desc: "Team hours, skills and authority" },
   ];
 
   const launcherSections: ModuleLauncherSection[] = [
@@ -42,7 +43,7 @@ export default function GovernanceFlowPage() {
       items: [
         { id: "approvals", label: "Approvals", icon: CheckCircle2, href: "/app/approvals", tone: "mint" },
         { id: "evidence", label: "Audit Logs", icon: FileText, href: "/app/evidence", tone: "sky" },
-        { id: "ai-settings", label: "AI Autonomy", icon: Settings, href: "/app/settings/ai", tone: "violet" },
+        { id: "ai-settings", label: "KEY AI", icon: Settings, href: "/app/settings/ai", tone: "violet" },
         { id: "contracts", label: "Contracts", icon: FileText, href: "/app/contracts", tone: "teal" },
       ],
     },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Brain,
@@ -42,6 +42,7 @@ import {
   type TeamCapacityMember,
 } from "@/lib/client";
 import { toast } from "sonner";
+import { apiGet } from "@/lib/api";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
 type TabKey = "capacity" | "skills" | "authority";
@@ -67,6 +68,27 @@ function Skeleton() {
     </div>
   );
 }
+
+/**
+ * SWP-UI-COPY: plain names for the values the server sends. R2 (review B, D-303, BUG-116): a membership is an app
+ * login once its person has signed in; while the invite is pending it is not (Settings > Team counts it apart). Which
+ * memberships are pending comes from the team list (GET .../team, team read); when that list cannot be read (a member
+ * with operations but no team access) neither is claimed, and a membership is only a "Team member".
+ */
+function memberKindLabel(m: TeamCapacityMember, pendingIds: ReadonlySet<string> | null): string {
+  if (m.type === "staff") return "Booking staff";
+  if (pendingIds === null) return "Team member";
+  return pendingIds.has(m.id) ? "Invite pending" : "App login";
+}
+const GRANT_SCOPE_LABEL: Record<AuthorityGrant["scope"], string> = {
+  tier4_operations: "Operations",
+  tier4_financial: "Financial",
+  tier4_publishing: "Publishing",
+};
+const GRANTEE_KIND_LABEL: Record<AuthorityGrant["granteeType"], string> = {
+  USER: "Team member",
+  KEY: "KEY",
+};
 
 function getUtilizationColor(pct: number) {
   if (pct > 100) return "text-red-400";
@@ -117,6 +139,52 @@ export default function AiSettingsPage() {
   );
 }
 
+/** What one read of Settings > KEY found (S6 R5: the single reader behind the first load and every refresh). */
+type KeySettingsRead =
+  | { ok: false }
+  | {
+      ok: true;
+      /** The memberships whose invite is still pending; null when the team list was not read. */
+      pendingIds: ReadonlySet<string> | null;
+      capacityHours: number | null;
+      skills: Skill[] | null;
+      grants: AuthorityGrant[] | null;
+      /** The capacity list; null when it was not read (no count is shown then). */
+      members: TeamCapacityMember[] | null;
+      errors: string[];
+    };
+
+async function readKeySettings(businessId: string): Promise<KeySettingsRead> {
+  try {
+    const [settingsRes, skillsRes, grantsRes, capacityRes, teamRes] = await Promise.all([
+      fetchAiSettings(businessId),
+      fetchSkills(businessId),
+      fetchAuthorityGrants(businessId),
+      fetchTeamCapacity(businessId),
+      apiGet<Array<{ id?: unknown; invitePending?: unknown }>>(`/identity/businesses/${encodeURIComponent(businessId)}/team`),
+    ]);
+    const settings = settingsRes.data;
+    const errors: string[] = [];
+    if (!capacityRes.data && settingsRes.error) errors.push(settingsRes.error);
+    if (skillsRes.error) errors.push(skillsRes.error);
+    if (grantsRes.error) errors.push(grantsRes.error);
+    if (capacityRes.error) errors.push(capacityRes.error);
+    return {
+      ok: true,
+      pendingIds: Array.isArray(teamRes.data)
+        ? new Set(teamRes.data.filter((t) => t?.invitePending === true && typeof t.id === "string").map((t) => t.id as string))
+        : null,
+      capacityHours: settings ? settings.capacityHours : null,
+      skills: settings ? (skillsRes.data ?? settings.skills ?? null) : null,
+      grants: settings ? (grantsRes.data ?? settings.authorityGrants ?? null) : null,
+      members: capacityRes.data ?? null,
+      errors,
+    };
+  } catch {
+    return { ok: false };
+  }
+}
+
 function AiSettingsContent() {
   const [activeTab, setActiveTab] = useState<TabKey>("capacity");
   const [loading, setLoading] = useState(() => Boolean(getStoredBusinessId()));
@@ -124,72 +192,60 @@ function AiSettingsContent() {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [grants, setGrants] = useState<AuthorityGrant[]>([]);
   const [capacityHours, setCapacityHours] = useState(0);
+  /** The memberships whose invite is still pending (Settings > Team's list); null while unknown or when refused. */
+  const [pendingIds, setPendingIds] = useState<ReadonlySet<string> | null>(null);
+  /** R3 (review B): whether the capacity list was read this time (a count from an empty or stale list is not true). */
+  const [capacityRead, setCapacityRead] = useState(false);
 
-  const load = useCallback(async () => {
-    const businessId = getStoredBusinessId();
-    if (!businessId) { setLoading(false); return; }
-    setLoading(true);
-    try {
-      const [settingsRes, skillsRes, grantsRes, capacityRes] = await Promise.all([
-        fetchAiSettings(businessId),
-        fetchSkills(businessId),
-        fetchAuthorityGrants(businessId),
-        fetchTeamCapacity(businessId),
-      ]);
-      if (settingsRes.data) {
-        setCapacityHours(settingsRes.data.capacityHours);
-        if (skillsRes.data) setSkills(skillsRes.data);
-        else if (settingsRes.data.skills) setSkills(settingsRes.data.skills);
-        if (grantsRes.data) setGrants(grantsRes.data);
-        else if (settingsRes.data.authorityGrants) setGrants(settingsRes.data.authorityGrants);
-      }
-      if (capacityRes.data) setMembers(capacityRes.data);
-      else if (settingsRes.error) toast.error(settingsRes.error);
-      if (skillsRes.error) toast.error(skillsRes.error);
-      if (grantsRes.error) toast.error(grantsRes.error);
-      if (capacityRes.error) toast.error(capacityRes.error);
-    } catch {
-      toast.error("Failed to load AI settings");
-    } finally {
-      setLoading(false);
+  // One reader for the first load and the tabs' refresh (S6 R5: two copies drifted once, when main's P309d rewrote the
+  // effect). Each read takes a ticket; only the newest read, on a mounted page, sets anything.
+  const ticket = useRef(0);
+  const applyRead = useCallback((r: KeySettingsRead) => {
+    if (!r.ok) {
+      setCapacityRead(false);
+      toast.error("Failed to load KEY AI settings");
+      return;
     }
+    setPendingIds(r.pendingIds);
+    if (r.capacityHours !== null) setCapacityHours(r.capacityHours);
+    if (r.skills) setSkills(r.skills);
+    if (r.grants) setGrants(r.grants);
+    setCapacityRead(r.members !== null);
+    if (r.members) setMembers(r.members);
+    r.errors.forEach((e) => toast.error(e));
   }, []);
 
   useEffect(() => {
     const businessId = getStoredBusinessId();
     if (!businessId) return;
-    let cancelled = false;
+    const mine = ++ticket.current;
     void (async () => {
-      try {
-        const [settingsRes, skillsRes, grantsRes, capacityRes] = await Promise.all([
-          fetchAiSettings(businessId),
-          fetchSkills(businessId),
-          fetchAuthorityGrants(businessId),
-          fetchTeamCapacity(businessId),
-        ]);
-        if (cancelled) return;
-        if (settingsRes.data) {
-          setCapacityHours(settingsRes.data.capacityHours);
-          if (skillsRes.data) setSkills(skillsRes.data);
-          else if (settingsRes.data.skills) setSkills(settingsRes.data.skills);
-          if (grantsRes.data) setGrants(grantsRes.data);
-          else if (settingsRes.data.authorityGrants) setGrants(settingsRes.data.authorityGrants);
-        }
-        if (capacityRes.data) setMembers(capacityRes.data);
-        else if (settingsRes.error) toast.error(settingsRes.error);
-        if (skillsRes.error) toast.error(skillsRes.error);
-        if (grantsRes.error) toast.error(grantsRes.error);
-        if (capacityRes.error) toast.error(capacityRes.error);
-      } catch {
-        if (!cancelled) toast.error("Failed to load AI settings");
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
+      const r = await readKeySettings(businessId);
+      if (ticket.current !== mine) return;
+      applyRead(r);
+      setLoading(false);
     })();
     return () => {
-      cancelled = true;
+      ticket.current += 1;
     };
-  }, []);
+  }, [applyRead]);
+
+  /** The tabs' onChange: the same reads, with the loading state while they run. */
+  const load = useCallback(async () => {
+    const businessId = getStoredBusinessId();
+    if (!businessId) return;
+    const mine = ++ticket.current;
+    setLoading(true);
+    const r = await readKeySettings(businessId);
+    if (ticket.current !== mine) return;
+    applyRead(r);
+    setLoading(false);
+  }, [applyRead]);
+
+  // Only once both the capacity list and the team list (which invites are pending) were read: otherwise a count could
+  // include pending invites, or count an empty list.
+  const teamMemberCount = pendingIds === null || !capacityRead ? null : members.filter((m) => m.type === "membership" && !pendingIds.has(m.id)).length;
+  const bookingStaffCount = members.filter((m) => m.type === "staff").length;
 
   return (
     <div className="max-w-5xl space-y-6">
@@ -202,12 +258,19 @@ function AiSettingsContent() {
             <Brain className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-foreground/90">L4 AI Settings</h1>
-            <p className="text-xs text-muted-foreground/60">Manager-tier capacity, skills, and authority grants</p>
+            <h1 className="text-lg font-bold text-foreground/90">KEY AI settings</h1>
+            <p className="text-xs text-muted-foreground/60">Working hours and skills of your team members and booking staff, and the authority you grant to team members and KEY</p>
           </div>
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{members.length} team members</span>
+          {/* SWP-UI-COPY R1 (D-303): app logins are team members (Settings > Team); booking staff are not, so each is
+              counted apart. */}
+          {teamMemberCount !== null && (
+            <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{teamMemberCount} team {teamMemberCount === 1 ? "member" : "members"}</span>
+          )}
+          {bookingStaffCount > 0 && (
+            <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{bookingStaffCount} booking staff</span>
+          )}
           <span className="px-2 py-1 rounded bg-muted/20 border border-border/30">{capacityHours}h capacity</span>
         </div>
       </div>
@@ -240,7 +303,7 @@ function AiSettingsContent() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
             >
-              <CapacityTab members={members} skills={skills} onChange={load} />
+              <CapacityTab members={members} skills={skills} pendingIds={pendingIds} onChange={load} />
             </motion.div>
           )}
           {activeTab === "skills" && (
@@ -271,10 +334,12 @@ function AiSettingsContent() {
 
 function CapacityTab({
   members,
+  pendingIds,
   onChange,
 }: {
   members: TeamCapacityMember[];
   skills: Skill[];
+  pendingIds: ReadonlySet<string> | null;
   onChange: () => void;
 }) {
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -346,7 +411,7 @@ function CapacityTab({
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-full border ${
                       m.type === "membership" ? "bg-blue-500/10 text-blue-400 border-blue-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                     }`}>
-                      {m.type}
+                      {memberKindLabel(m, pendingIds)}
                     </span>
                   </td>
                   <td className="px-3 py-2.5">
@@ -726,7 +791,7 @@ function AuthorityTab({
                         {g.scope === "tier4_financial" ? <DollarSign className="w-3 h-3 text-emerald-400" /> :
                          g.scope === "tier4_publishing" ? <Crown className="w-3 h-3 text-amber-400" /> :
                          <Shield className="w-3 h-3 text-blue-400" />}
-                        <span className="text-foreground/80">{g.scope.replace("tier4_", "")}</span>
+                        <span className="text-foreground/80">{GRANT_SCOPE_LABEL[g.scope] ?? g.scope}</span>
                       </div>
                     </td>
                     <td className="px-3 py-2.5">
@@ -734,7 +799,7 @@ function AuthorityTab({
                         <span className={`text-[10px] px-1.5 py-0.5 rounded border ${
                           g.granteeType === "KEY" ? "bg-purple-500/10 text-purple-400 border-purple-500/20" : "bg-blue-500/10 text-blue-400 border-blue-500/20"
                         }`}>
-                          {g.granteeType}
+                          {GRANTEE_KIND_LABEL[g.granteeType] ?? g.granteeType}
                         </span>
                         <span className="text-muted-foreground truncate max-w-[120px]">{g.granteeId}</span>
                       </div>
@@ -779,7 +844,7 @@ function AuthorityTab({
         <div className="kf-card p-8 text-center">
           <Shield className="h-10 w-10 mx-auto text-muted-foreground/50 mb-3" />
           <h3 className="text-sm font-medium mb-1">No Authority Grants</h3>
-          <p className="text-xs text-muted-foreground">Create grants to delegate tier-4 authority.</p>
+          <p className="text-xs text-muted-foreground">Create a grant to give a team member or KEY authority over operations, money or publishing.</p>
         </div>
       )}
 
@@ -792,7 +857,7 @@ function AuthorityTab({
               value={newGrant.granteeType}
               onChange={(e) => setNewGrant((p) => ({ ...p, granteeType: e.target.value as "KEY" | "USER" }))}
             >
-              <option value="USER">User</option>
+              <option value="USER">Team member</option>
               <option value="KEY">KEY</option>
             </select>
           </div>
