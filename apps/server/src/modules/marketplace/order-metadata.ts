@@ -276,3 +276,46 @@ export function mergeOrderMetadataObject(
            updated_at = NOW()
      WHERE id = ${orderId} AND business_id = ${businessId}`;
 }
+
+/**
+ * V1-AR-ACCESS-2 (AR-08, D-375): the fulfilment steps of an order's statusTimeline, as the anonymous order-status
+ * read shows them. The allowlist is the one store-order.service.ts applies for a fulfilment-only reader
+ * (FULFILMENT_TIMELINE_STATUSES): payment, refund and unknown steps are left out. Each step keeps its status, its
+ * timestamp and its shipping fields (carrier, tracking number, tracking URL), all strings; notes and anything else are
+ * left out.
+ */
+const PUBLIC_TIMELINE_STATUSES: ReadonlySet<string> = new Set([
+  'placed',
+  'pending',
+  'confirmed',
+  'processing',
+  'awaiting_fulfillment',
+  'routes_created',
+  'routed',
+  'supplier_ordered',
+  'picking_packing',
+  'shipped',
+  'delivered',
+  'completed',
+  'cancelled',
+  'on_hold',
+  'tracking_updated',
+]);
+
+export function publicOrderTimeline(metadata: unknown): Array<Record<string, string>> {
+  if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) return [];
+  const timeline = (metadata as Record<string, unknown>).statusTimeline;
+  if (!Array.isArray(timeline)) return [];
+  const out: Array<Record<string, string>> = [];
+  for (const entry of timeline) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    const e = entry as Record<string, unknown>;
+    if (typeof e.status !== 'string' || !PUBLIC_TIMELINE_STATUSES.has(e.status.trim().toLowerCase())) continue;
+    const step: Record<string, string> = { status: e.status };
+    for (const key of ['timestamp', 'carrier', 'trackingNumber', 'trackingUrl'] as const) {
+      if (typeof e[key] === 'string') step[key] = e[key] as string;
+    }
+    out.push(step);
+  }
+  return out;
+}

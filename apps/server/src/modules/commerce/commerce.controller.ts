@@ -2342,7 +2342,7 @@ export class CommerceController {
   //                                         became of the link.
   // The bare-id public read GET invoices/:invoiceId keeps its redacted
   // projection (KF-REVENUE-AUTH-PROJECTION-001) only while the invoice has a
-  // live link or never had one (release0-journey step 6 pins the latter);
+  // live link (D-374, V1-AR-ACCESS-2: a never-linked invoice is closed too);
   // widgets/pay/[invoiceId] no longer reads it (retired, review ST-2). The
   // operator app reads the tenant-bound route (R0-QI-01).
   // What stands in for a guard on both token routes: the token IS the
