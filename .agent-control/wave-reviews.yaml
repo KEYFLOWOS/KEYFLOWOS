@@ -1,5 +1,5 @@
 wave_branch: "wave/v1-wave-m150"
-reviewed_head: "d39e5f03c2b0a8ac5fc696ace8366a91d99a3552"
+reviewed_head: "619b6d36fe0e9dd84df72fd0d0419839c8814f84"
 control_room_issue: 273
 packets:
   - "S1-A-SEC-CONNECTOR-CRYPTO"
@@ -8,11 +8,11 @@ return_comments:
   - 7269494234
   - 7269995595
 reviews:
-  - reviewer_id: "antigravity-wave-m150-security-714ce5d5"
+  - reviewer_id: "antigravity-wave-m150-security-835cd266"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "d39e5f03c2b0a8ac5fc696ace8366a91d99a3552"
-  - reviewer_id: "antigravity-wave-m150-correctness-ec127213"
+    reviewed_sha: "619b6d36fe0e9dd84df72fd0d0419839c8814f84"
+  - reviewer_id: "antigravity-wave-m150-correctness-83ed1ada"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "d39e5f03c2b0a8ac5fc696ace8366a91d99a3552"
+    reviewed_sha: "619b6d36fe0e9dd84df72fd0d0419839c8814f84"
