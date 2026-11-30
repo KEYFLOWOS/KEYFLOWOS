@@ -125,7 +125,7 @@ for (const width of [375, 768, 1024, 1440]) {
       expect(new URL(page.url()).pathname).toBe("/app/settings");
       await expect
         .poll(() => indexEntries(page), { timeout: 10_000 })
-        .toEqual(["Business profile", "Getting paid", "Team", "Documents & messages", "Notifications", "Plan & billing", "KEY", "My account"]);
+        .toEqual(["Business profile", "Getting paid", "Team", "Documents & messages", "Notifications", "Plan & billing", "KEY AI", "My account"]);
     });
 
     test(`SPB-04 signed out: the sign-in page, no settings entry (${width})`, async ({ page }) => {
