@@ -39,7 +39,25 @@ export default function StockCountsPage() {
     }
   }, [businessId]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchStockCounts(businessId);
+        if (!cancelled && res.data) setCounts(res.data.items ?? []);
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load stock counts");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleCreate = async () => {
     if (!businessId || !countNumber.trim()) return;

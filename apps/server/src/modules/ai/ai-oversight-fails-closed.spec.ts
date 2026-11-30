@@ -54,7 +54,7 @@ function makePrisma(opts: {
           : vi.fn(async () => opts.legacyValue !== undefined
             ? { value: opts.legacyValue }
             : (opts.policy ? { value: JSON.stringify(opts.policy) } : null)),
-        upsert: vi.fn(async () => ({})),
+        upsert: vi.fn(async (_q?: { create: { value: string } }) => ({})),
       },
       user: { findUnique: vi.fn(async () => ({ id: 'u1', role: 'SUPER_ADMIN' })) },
       // The audit write that follows the upsert. Omitting it made the service
@@ -70,7 +70,7 @@ function makeService(prisma: ReturnType<typeof makePrisma>) {
   // Only the settings path is exercised; the rest are never reached.
   return new AiOversightService(
     prisma as never, {} as never, {} as never, {} as never,
-    {} as never, {} as never, {} as never, {} as never,
+    {} as never, {} as never,
   );
 }
 

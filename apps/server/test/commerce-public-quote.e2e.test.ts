@@ -53,11 +53,10 @@ class CommercePrismaMock {
   client: any;
 
   constructor() {
-    const self = this;
-    self.client = {
+    this.client = {
       quote: {
         findUnique: vi.fn(({ where, include, select }: any) => {
-          const match = self.quotes.find((q) => {
+          const match = this.quotes.find((q) => {
             if (where.id) return q.id === where.id;
             if (where.viewToken) return q.viewToken === where.viewToken;
             return false;
@@ -91,10 +90,10 @@ class CommercePrismaMock {
           return Promise.resolve({ ...match });
         }),
         update: vi.fn(({ where, data, include }: any) => {
-          const idx = self.quotes.findIndex((q) => q.id === where.id);
+          const idx = this.quotes.findIndex((q) => q.id === where.id);
           if (idx === -1) return Promise.resolve(null);
-          self.quotes[idx] = { ...self.quotes[idx], ...data };
-          const updated = self.quotes[idx];
+          this.quotes[idx] = { ...this.quotes[idx], ...data };
+          const updated = this.quotes[idx];
           if (include) {
             return Promise.resolve({
               ...updated,

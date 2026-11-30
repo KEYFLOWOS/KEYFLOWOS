@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { Globe, CheckCircle2, Loader2, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { updateStorefrontConfig } from "@/lib/client";
@@ -13,12 +13,13 @@ interface Props {
 
 export function CustomDomainPanel({ businessId, domain: initialDomain, onChange }: Props) {
   const [domain, setDomain] = useState(initialDomain);
+  const [prevInitialDomain, setPrevInitialDomain] = useState(initialDomain);
+  if (initialDomain !== prevInitialDomain) {
+    setPrevInitialDomain(initialDomain);
+    setDomain(initialDomain);
+  }
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-
-  useEffect(() => {
-    setDomain(initialDomain);
-  }, [initialDomain]);
 
   const handleSave = useCallback(async () => {
     setSaving(true);

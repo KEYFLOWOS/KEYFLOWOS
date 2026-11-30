@@ -1,0 +1,21 @@
+wave_branch: "wave/v1-wave-m149"
+reviewed_head: "61fa4653ed517a52a389ae46d84246cf1631ee1b"
+control_room_issue: 273
+packets:
+  - "P305d"
+  - "P317b"
+  - "P419"
+return_comments:
+  - 7266832645
+  - 7267100684
+  - 7266685685
+  - 7268082096
+reviews:
+  - reviewer_id: "claude-wave-m149-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "61fa4653ed517a52a389ae46d84246cf1631ee1b"
+  - reviewer_id: "claude-wave-m149-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "61fa4653ed517a52a389ae46d84246cf1631ee1b"

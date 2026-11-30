@@ -808,7 +808,7 @@ describe('V1-16 consumers of the business clock outside this packet (review CR-V
       // bizK and staffK1 work Mondays only, so the Monday is asked about, once each.
       const week = await keyCommand('get_availability', { serviceId: K.svc, from: '2030-02-04', to: '2030-02-10' });
       expect(week.success, week.error).toBe(true);
-      expect(asked.mock.calls.map((c) => [c[0].staffId, ymd(askedDay(c))]).sort()).toEqual([
+      expect(asked.mock.calls.map((c) => [(c[0] as { staffId: string }).staffId, ymd(askedDay(c))]).sort()).toEqual([
         [K.staff1, '2030-02-04'],
         [K.staff2, '2030-02-04'],
       ]);

@@ -24,6 +24,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 import { ManualSetupStep, useManualSetup } from "../components/manual-setup-step";
 import * as settings from "@/lib/business-settings";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_msf_onb";
 const OWNER = "user_msf_owner";
@@ -99,7 +100,7 @@ const choice = (name: string) =>
 async function finishWith(sells: string) {
   render(<Harness />);
   await waitFor(() => expect(within(form()).getByLabelText("Business name")).toBeInTheDocument());
-  await new Promise((r) => setTimeout(r, 0));
+  await settle(0); // P297: the wait runs inside act
   fireEvent.change(within(form()).getByLabelText("Business name"), { target: { value: "Point Fortin Pastries" } });
   fireEvent.change(within(form()).getByLabelText("Currency"), { target: { value: "TTD" } });
   fireEvent.change(within(form()).getByLabelText("Timezone"), { target: { value: "America/Port_of_Spain" } });
@@ -122,7 +123,7 @@ describe("FU-SETTINGS-MANUAL-STEP-FENCE: the manual step's save is fenced like e
     // The older write's answer (a snapshot from before the manual save) now lands.
     releaseOlder!();
     await older;
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     await waitFor(() => expect(reader.result.current.status).toBe("ready"));
     expect(reader.result.current.sells, "the store holds the manual step's newer save, as the server does").toBe("services");
     expect(held.sells).toBe("services");
@@ -145,18 +146,18 @@ describe("FU-SETTINGS-MANUAL-STEP-FENCE: the manual step's save is fenced like e
     manualStatus = 500;
     render(<Harness />);
     await waitFor(() => expect(within(form()).getByLabelText("Business name")).toBeInTheDocument());
-    await new Promise((r) => setTimeout(r, 0));
+    await settle(0); // P297: the wait runs inside act
     fireEvent.change(within(form()).getByLabelText("Business name"), { target: { value: "Point Fortin Pastries" } });
     fireEvent.change(within(form()).getByLabelText("Currency"), { target: { value: "TTD" } });
     fireEvent.change(within(form()).getByLabelText("Timezone"), { target: { value: "America/Port_of_Spain" } });
     fireEvent.click(choice("Services"));
     fireEvent.click(within(form()).getByRole("button", { name: /finish setup/i }));
     await waitFor(() => expect(held.sells).toBe("services"));
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     // The older write's answer (a snapshot from before the manual save) lands last.
     releaseOlder!();
     await older;
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     await waitFor(() => expect(reader.result.current.status).toBe("ready"));
     expect(reader.result.current.sells, "an older answer does not replace what the server holds").toBe("services");
   });

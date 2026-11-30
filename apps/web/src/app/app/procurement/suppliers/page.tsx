@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Truck, ArrowLeft, Loader2, Plug } from "lucide-react";
 import { toast } from "sonner";
@@ -20,23 +20,26 @@ interface Supplier {
 export default function ProcurementSuppliersPage() {
   const router = useRouter();
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(getStoredBusinessId()));
 
-  const load = useCallback(async () => {
+  useEffect(() => {
     const biz = getStoredBusinessId();
-    if (!biz) { setLoading(false); return; }
-    setLoading(true);
-    try {
-      const res = await fetchProcurementSuppliers(biz);
-      if (res.data) setSuppliers(res.data);
-    } catch {
-      toast.error("Failed to load suppliers");
-    } finally {
-      setLoading(false);
-    }
+    if (!biz) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchProcurementSuppliers(biz);
+        if (!cancelled && res.data) setSuppliers(res.data);
+      } catch {
+        if (!cancelled) toast.error("Failed to load suppliers");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   return (
     <WorkspaceShell

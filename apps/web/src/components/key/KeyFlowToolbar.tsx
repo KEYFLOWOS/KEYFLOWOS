@@ -87,12 +87,14 @@ export function KeyFlowToolbar({
 }: KeyFlowToolbarProps) {
   const [isEditingName, setIsEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState(flowName);
+  const [prevFlowName, setPrevFlowName] = useState(flowName);
   const [execDropdownOpen, setExecDropdownOpen] = useState(false);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  if (flowName !== prevFlowName) {
+    setPrevFlowName(flowName);
     setNameDraft(flowName);
-  }, [flowName]);
+  }
 
   useEffect(() => {
     if (isEditingName && nameInputRef.current) {

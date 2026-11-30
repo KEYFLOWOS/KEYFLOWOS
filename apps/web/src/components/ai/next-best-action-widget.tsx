@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Brain,
@@ -101,23 +101,50 @@ interface NextBestActionWidgetProps {
 
 export function NextBestActionWidget({ businessId, compact = false }: NextBestActionWidgetProps) {
   const [actions, setActions] = useState<CrossModuleAction[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
   const [dismissed, setDismissed] = useState<Set<string>>(new Set());
+  const reqSeqRef = useRef(0);
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    const seq = ++reqSeqRef.current;
+    setRefreshing(true);
     try {
       const res = await fetchAiNextActions(businessId);
+      if (reqSeqRef.current !== seq) return;
       if (res.data) setActions(deriveActions(res.data));
     } catch {
     } finally {
-      setLoading(false);
+      if (reqSeqRef.current === seq) {
+        setLoadedBusinessId(businessId);
+        setRefreshing(false);
+      }
     }
   }, [businessId]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!businessId) return;
+    const seq = ++reqSeqRef.current;
+    void (async () => {
+      try {
+        const res = await fetchAiNextActions(businessId);
+        if (reqSeqRef.current !== seq) return;
+        if (res.data) setActions(deriveActions(res.data));
+      } catch {
+      } finally {
+        if (reqSeqRef.current === seq) {
+          setLoadedBusinessId(businessId);
+          setRefreshing(false);
+        }
+      }
+    })();
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [businessId]);
 
+  const loading = Boolean(businessId) && (refreshing || loadedBusinessId !== businessId);
   const dismiss = (id: string) => setDismissed((s) => new Set([...s, id]));
   const visible = actions.filter((a) => !dismissed.has(a.id));
 

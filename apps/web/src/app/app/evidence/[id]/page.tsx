@@ -47,8 +47,24 @@ export default function EvidenceDetailPage() {
   }, [id]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!id) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchEvidenceItem(id);
+        if (cancelled) return;
+        if (res.error) throw new Error(res.error);
+        setItem(res.data ?? null);
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load evidence");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   const handleVerify = async () => {
     if (!item) return;

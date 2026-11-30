@@ -6,7 +6,7 @@
  * (useMemberModuleLevels, GET /identity/businesses/:id/my-access); until it is known nothing is asked.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { renderHook, waitFor, cleanup } from "@testing-library/react";
+import { renderHook, waitFor, cleanup, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPost: vi.fn(async () => ({ data: null, error: null })) }));
 const access = vi.hoisted(() => ({ modules: null as Record<string, string> | null }));
@@ -22,6 +22,18 @@ vi.mock("@/hooks/use-module-events", () => ({ useModuleEmit: () => vi.fn() }));
 vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }) }));
 
 import { useStoreData } from "../use-store-data";
+
+/**
+ * P297 round 2 (review A): an absence is read only once every timer the hook has pending has run (its 1 s workspace
+ * retry included), on fake timers that advance with real time (as P320's laterStill), so a read a timer brings in
+ * late is caught, not missed by a fixed window.
+ */
+async function pastEveryTimer() {
+  await act(async () => {
+    for (let i = 0; i < 20 && vi.getTimerCount() > 0; i++) await vi.runOnlyPendingTimersAsync();
+  });
+  expect(vi.getTimerCount(), "a timer is still pending after twenty rounds").toBe(0);
+}
 
 const BIZ = "biz_store_scope_1";
 const INVENTORY = `/marketplace/businesses/${BIZ}/inventory`;
@@ -43,11 +55,12 @@ beforeEach(() => {
     if (path === INVENTORY) return { data: [{ productId: "p_1", quantity: 2, reserved: 0, product: { price: 99, compareAtPrice: 120 } }], error: null };
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.useFakeTimers({ shouldAdvanceTime: true });
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   cleanup();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
@@ -59,7 +72,7 @@ describe("SEC-CAT-7 the stock read follows the member's revenue level", () => {
     const { result } = renderHook(() => useStoreData());
     await waitFor(() => expect(api.apiGet.mock.calls.some((c) => String(c[0]).endsWith("/my-access"))).toBe(true));
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await new Promise((r) => setTimeout(r, 50));
+    await pastEveryTimer();
     expect(inventoryReads()).toBe(0);
     expect(result.current.stockByProduct).toBeNull();
   });
@@ -67,8 +80,13 @@ describe("SEC-CAT-7 the stock read follows the member's revenue level", () => {
   it("level not known (the access read failed): no inventory read", async () => {
     access.modules = null;
     const { result } = renderHook(() => useStoreData());
+    // P297: the absence is checked only once the access read was asked and has answered (failed); before that, no
+    // read is expected whatever the hook does
+    await waitFor(() => expect(api.apiGet.mock.calls.some((c) => String(c[0]).endsWith("/my-access"))).toBe(true));
+    const accessRead = api.apiGet.mock.results[api.apiGet.mock.calls.findIndex((c) => String(c[0]).endsWith("/my-access"))];
+    await expect(accessRead.value, "the access read did not fail").resolves.toMatchObject({ data: null, error: "unavailable" });
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await new Promise((r) => setTimeout(r, 50));
+    await pastEveryTimer();
     expect(inventoryReads()).toBe(0);
   });
 

@@ -77,7 +77,19 @@ export default function FlowsPage() {
   };
 
   useEffect(() => {
-    load();
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await listFlows(businessId, { limit: 50 });
+        if (!cancelled) setFlows(res.data?.items ?? []);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
 
   const handleCreate = async () => {

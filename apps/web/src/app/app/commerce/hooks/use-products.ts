@@ -212,7 +212,7 @@ export function useProducts(
       description: productForm.description || undefined,
     });
     if (!parsed.success) {
-      setFormError(parsed.error.errors[0]?.message ?? "Invalid input");
+      setFormError(parsed.error.issues[0]?.message ?? "Invalid input");
       return false;
     }
     if (isBrowserOnlyImage(productForm.imageUrl) || isBrowserOnlyImage(imagePreview)) {

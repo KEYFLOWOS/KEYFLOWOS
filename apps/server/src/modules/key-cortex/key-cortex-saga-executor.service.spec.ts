@@ -77,7 +77,7 @@ describe('KeyCortexSagaExecutorService', () => {
         {
           id: 'r1',
           command: commands[0] as any,
-          result: { success: true, data: { id: 'c1' }, executionTimeMs: 10 },
+          result: { success: true, command: commands[0] as never, data: { id: 'c1' }, executionTimeMs: 10 },
           startedAt: new Date(),
           finishedAt: new Date(),
           durationMs: 10,
@@ -126,7 +126,7 @@ describe('KeyCortexSagaExecutorService', () => {
         {
           id: 'r1',
           command: commands[0] as any,
-          result: { success: true, data: { id: 'c1' }, executionTimeMs: 10 },
+          result: { success: true, command: commands[0] as never, data: { id: 'c1' }, executionTimeMs: 10 },
           startedAt: new Date(),
           finishedAt: new Date(),
           durationMs: 10,
@@ -136,7 +136,7 @@ describe('KeyCortexSagaExecutorService', () => {
         {
           id: 'r2',
           command: commands[1] as any,
-          result: { success: false, error: 'Invoice failed', executionTimeMs: 10 },
+          result: { success: false, command: commands[1] as never, error: 'Invoice failed', executionTimeMs: 10 },
           startedAt: new Date(),
           finishedAt: new Date(),
           durationMs: 10,
@@ -176,7 +176,7 @@ describe('KeyCortexSagaExecutorService', () => {
         {
           id: 'r1',
           command: commands[0] as any,
-          result: { success: true, data: {}, executionTimeMs: 10 },
+          result: { success: true, command: commands[0] as never, data: {}, executionTimeMs: 10 },
           startedAt: new Date(),
           finishedAt: new Date(),
           durationMs: 10,

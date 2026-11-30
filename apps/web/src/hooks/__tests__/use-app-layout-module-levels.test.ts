@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { renderHook, waitFor } from "@testing-library/react";
+import { renderHook, waitFor, act } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 /**
  * WEDGE-WA-INBOUND-CAPTURE review repair COR-4: the New menu's From WhatsApp door follows the shell's answer.
@@ -44,10 +45,16 @@ function jsonResponse(status: number, body: unknown): Response {
   return { ok: status >= 200 && status < 300, status, json: async () => body } as unknown as Response;
 }
 
-/** my-access answers `answer`; the business's settings are ready (a services business); every other read is empty. */
-function serveAccess(answer: { data: unknown; error: string | null; status?: number }) {
+/**
+ * my-access answers `answer` (once `held` resolves, when given); the business's settings are ready (a services
+ * business); every other read is empty.
+ */
+function serveAccess(answer: { data: unknown; error: string | null; status?: number }, held?: Promise<void>) {
   apiGet.mockImplementation(async (path: string) => {
-    if (path === `/identity/businesses/${BIZ}/my-access`) return answer;
+    if (path === `/identity/businesses/${BIZ}/my-access`) {
+      if (held) await held;
+      return answer;
+    }
     if (path === `/identity/businesses/${BIZ}`) return { data: { id: BIZ, sells: "services", advancedCrm: false }, error: null, status: 200 };
     return { data: null, error: null };
   });
@@ -60,7 +67,9 @@ function modules(granted: Record<string, "read" | "write" | "admin">) {
 
 async function renderShell() {
   const { useAppLayout } = await import("@/hooks/use-app-layout");
-  return renderHook(() => useAppLayout());
+  const shell = renderHook(() => useAppLayout());
+  await settle(); // P297: the shell's first reads (my-access unless held, the business settings) land inside act
+  return shell;
 }
 
 const accessAsked = () =>
@@ -84,12 +93,18 @@ afterEach(() => {
 
 describe("COR-4: the shell hands the member's levels down", () => {
   it("NML-01 useAppLayout exposes the levels my-access answered (null until then)", async () => {
-    serveAccess({ data: { modules: modules({ crm: "read", revenue: "write" }) }, error: null, status: 200 });
+    // P297: my-access is held until the null is read, so "null until then" is read while it is unanswered by
+    // construction (not by how fast it answers); everything else the shell reads has landed
+    let answer: () => void = () => {};
+    serveAccess({ data: { modules: modules({ crm: "read", revenue: "write" }) }, error: null, status: 200 }, new Promise<void>((r) => { answer = r; }));
     const { result, unmount } = await renderShell();
     const shell = () => result.current as unknown as { moduleLevels?: Record<string, string> | null };
+    await waitFor(accessAsked);
     expect(shell().moduleLevels ?? null).toBeNull();
+    await act(async () => { answer(); });
     await waitFor(() => expect(shell().moduleLevels?.crm).toBe("read"));
     expect(shell().moduleLevels?.revenue).toBe("write");
+    await settle(); // P297: the shell's other reads (the business settings) land inside act before it unmounts
     unmount();
   });
 
@@ -97,10 +112,11 @@ describe("COR-4: the shell hands the member's levels down", () => {
     serveAccess({ data: null, error: "Internal Server Error", status: 500 });
     const { result, unmount } = await renderShell();
     await waitFor(accessAsked);
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     const shell = result.current as unknown as Record<string, unknown>;
     expect("moduleLevels" in shell).toBe(true);
     expect(shell.moduleLevels).toBeNull();
+    await settle(); // P297: the shell's other reads (the business settings) land inside act before it unmounts
     unmount();
   });
 });

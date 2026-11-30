@@ -193,7 +193,6 @@ export function useOnboarding(): UseOnboardingReturn {
 
   useEffect(() => {
     if (!loadedRef.current) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- async hydration: load() without a spinner sets no state before its first await, which this rule does not model
       void load();
     }
   }, [load]);

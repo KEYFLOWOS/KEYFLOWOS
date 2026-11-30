@@ -236,29 +236,32 @@ export function useStoreData() {
     };
   }, [switchTo]);
 
-  const loadData = useCallback(async (showLoader = false) => {
-    if (!businessId) return;
-    // An answer for a business no longer selected (a reload in flight across a switch) is dropped.
-    const stale = () => currentBusiness.current !== null && currentBusiness.current !== businessId;
-    // Round 7 (SEC-R6-m1): a load starting for a business no longer selected sends nothing (the backfill is a POST)
-    // and leaves the selected business's backfill to its own load.
-    if (stale()) return;
-    if (showLoader) setLoading(true);
-    setLoadError(null);
-    try {
-      if (backfillRan.current !== businessId) {
-        backfillRan.current = businessId;
-        backfillStoreLinks(businessId);
-      }
-      const [servicesRes, staffRes, bizRes, productsRes, graphRes] = await Promise.all([
-        fetchServices(businessId),
-        fetchStaff(businessId),
-        getBusinessById(businessId).catch(() => ({ data: null, error: null })),
-        // COR-CAT-5: every product, not the first page of 50.
-        fetchAllProducts(businessId).catch(() => ({ data: null, error: null })),
-        fetchStoreGraph(businessId).catch(() => ({ data: null, error: null })),
-      ]);
-      if (stale()) return;
+  const fetchStorePrimary = useCallback(async (bid: string) => {
+    const [servicesRes, staffRes, bizRes, productsRes, graphRes] = await Promise.all([
+      fetchServices(bid),
+      fetchStaff(bid),
+      getBusinessById(bid).catch(() => ({ data: null, error: null })),
+      // COR-CAT-5: every product, not the first page of 50.
+      fetchAllProducts(bid).catch(() => ({ data: null, error: null })),
+      fetchStoreGraph(bid).catch(() => ({ data: null, error: null })),
+    ]);
+    return { servicesRes, staffRes, bizRes, productsRes, graphRes };
+  }, []);
+
+  const fetchStoreSecondary = useCallback(async (bid: string) => {
+    const [configRes, analyticsRes, deliveryRes, readinessRes] = await Promise.all([
+      fetchStorefrontConfig(bid).catch(() => ({ data: null, error: null })),
+      fetchStoreAnalytics(bid, 30).catch(() => ({ data: null, error: null })),
+      apiGet<Record<string, { enabled?: boolean }>>(`/marketplace/businesses/${bid}/delivery-config`).catch(() => ({ data: null })),
+      fetchStoreReadiness(bid).catch(() => ({ data: null, error: null })),
+    ]);
+    return { configRes, analyticsRes, deliveryRes, readinessRes };
+  }, []);
+
+  const applyPrimaryResult = useCallback(
+    (primary: Awaited<ReturnType<typeof fetchStorePrimary>>) => {
+      const { servicesRes, staffRes, bizRes, productsRes, graphRes } = primary;
+      setLoadError(null);
       const loadedServices = servicesRes.data ?? [];
       const productsResExt = productsRes as { data?: Product[] | null; error?: string | null };
       const loadedProducts = productsResExt?.data ?? [];
@@ -297,13 +300,19 @@ export function useStoreData() {
         setDriftedItems(drifts);
       }
 
-      const [configRes, analyticsRes, deliveryRes, readinessRes] = await Promise.all([
-        fetchStorefrontConfig(businessId).catch(() => ({ data: null, error: null })),
-        fetchStoreAnalytics(businessId, 30).catch(() => ({ data: null, error: null })),
-        apiGet<Record<string, { enabled?: boolean }>>(`/marketplace/businesses/${businessId}/delivery-config`).catch(() => ({ data: null })),
-        fetchStoreReadiness(businessId).catch(() => ({ data: null, error: null })),
-      ]);
-      if (stale()) return;
+      return { bizRes, graph, graphRefused };
+    },
+    [],
+  );
+
+  const applySecondaryResult = useCallback(
+    (
+      bid: string,
+      secondary: Awaited<ReturnType<typeof fetchStoreSecondary>>,
+      primarySummary: { bizRes: { data?: unknown }; graph: unknown; graphRefused: boolean },
+    ) => {
+      const { configRes, analyticsRes, deliveryRes, readinessRes } = secondary;
+      const { bizRes, graph, graphRefused } = primarySummary;
       setLoadGeneration((g) => g + 1);
       // P237 R5 (F6): a load that read both the storefront and the business shows what is saved, so a status left not
       // certain by a failed change is known again.
@@ -320,15 +329,39 @@ export function useStoreData() {
       if (readinessRes.data) setReadiness(readinessRes.data);
       // A read that landed once for this business stays landed; a later reload that fails keeps this business's data.
       setLanded((prev) => {
-        const kept = prev?.businessId === businessId ? prev : null;
+        const kept = prev?.businessId === bid ? prev : null;
         return {
-          businessId,
+          businessId: bid,
           business: !!kept?.business || !!bizRes.data,
           storefront: !!kept?.storefront || !!configRes.data,
           graph: !!kept?.graph || !!graph,
           graphRefused: !kept?.graph && !graph && graphRefused,
         };
       });
+    },
+    [],
+  );
+
+  const loadData = useCallback(async (showLoader = false) => {
+    if (!businessId) return;
+    // An answer for a business no longer selected (a reload in flight across a switch) is dropped.
+    const stale = () => currentBusiness.current !== null && currentBusiness.current !== businessId;
+    // Round 7 (SEC-R6-m1): a load starting for a business no longer selected sends nothing (the backfill is a POST)
+    // and leaves the selected business's backfill to its own load.
+    if (stale()) return;
+    if (showLoader) setLoading(true);
+    setLoadError(null);
+    try {
+      if (backfillRan.current !== businessId) {
+        backfillRan.current = businessId;
+        backfillStoreLinks(businessId);
+      }
+      const primary = await fetchStorePrimary(businessId);
+      if (stale()) return;
+      const primarySummary = applyPrimaryResult(primary);
+      const secondary = await fetchStoreSecondary(businessId);
+      if (stale()) return;
+      applySecondaryResult(businessId, secondary, primarySummary);
     } catch (e) {
       // COR-R3-2: a failure of a load for a business no longer selected says nothing on this one's page.
       if (stale()) return;
@@ -338,11 +371,34 @@ export function useStoreData() {
     } finally {
       if (!stale()) setLoading(false);
     }
-  }, [businessId]);
+  }, [businessId, fetchStorePrimary, fetchStoreSecondary, applyPrimaryResult, applySecondaryResult]);
 
   useEffect(() => {
-    void loadData(true);
-  }, [loadData, switchCount]);
+    if (!businessId) return;
+    const stale = () => currentBusiness.current !== null && currentBusiness.current !== businessId;
+    if (stale()) return;
+    void (async () => {
+      try {
+        if (backfillRan.current !== businessId) {
+          backfillRan.current = businessId;
+          backfillStoreLinks(businessId);
+        }
+        const primary = await fetchStorePrimary(businessId);
+        if (stale()) return;
+        const primarySummary = applyPrimaryResult(primary);
+        const secondary = await fetchStoreSecondary(businessId);
+        if (stale()) return;
+        applySecondaryResult(businessId, secondary, primarySummary);
+      } catch (e) {
+        if (stale()) return;
+        console.error("Failed to load store data:", e);
+        setLoadError("Failed to load store data. Please refresh the page.");
+        toast.error("Failed to load store data");
+      } finally {
+        if (!stale()) setLoading(false);
+      }
+    })();
+  }, [businessId, switchCount, fetchStorePrimary, fetchStoreSecondary, applyPrimaryResult, applySecondaryResult]);
 
   // The stock, read again with every load, and only when the member may read prices (SEC-CAT-7).
   useEffect(() => {
@@ -367,10 +423,31 @@ export function useStoreData() {
   }, [businessId, canReadStock, loadGeneration]);
 
   useEffect(() => {
-    if (businessId && hasProductChangedSinceLastFetch()) {
-      void loadData();
-    }
-  }, [businessId, loadData]);
+    if (!businessId || !hasProductChangedSinceLastFetch()) return;
+    const stale = () => currentBusiness.current !== null && currentBusiness.current !== businessId;
+    if (stale()) return;
+    void (async () => {
+      try {
+        if (backfillRan.current !== businessId) {
+          backfillRan.current = businessId;
+          backfillStoreLinks(businessId);
+        }
+        const primary = await fetchStorePrimary(businessId);
+        if (stale()) return;
+        const primarySummary = applyPrimaryResult(primary);
+        const secondary = await fetchStoreSecondary(businessId);
+        if (stale()) return;
+        applySecondaryResult(businessId, secondary, primarySummary);
+      } catch (e) {
+        if (stale()) return;
+        console.error("Failed to load store data:", e);
+        setLoadError("Failed to load store data. Please refresh the page.");
+        toast.error("Failed to load store data");
+      } finally {
+        if (!stale()) setLoading(false);
+      }
+    })();
+  }, [businessId, fetchStorePrimary, fetchStoreSecondary, applyPrimaryResult, applySecondaryResult]);
 
   useEffect(() => {
     const unsub = onProductsChanged(() => {

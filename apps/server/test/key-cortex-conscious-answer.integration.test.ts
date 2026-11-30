@@ -742,7 +742,7 @@ describe('V70H-02 a failing bookkeeping step costs only its own contribution (th
     const decisionLog = vi.spyOn(consciousness.ethics.eventService, 'logDecision')
       .mockRejectedValueOnce(new Error('Invalid invocation\n\nv70h: decision log refused the write'));
     let response: any;
-    let calls = 0;
+    let calls: number;
     try {
       response = await consciousness.processConsciously(QUESTION, deliberateSession());
     } finally {

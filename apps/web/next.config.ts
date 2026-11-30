@@ -311,6 +311,16 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ];
+    // P415 (Owner Ruling Option A #273 7257301298): authenticated /app routes
+    // require microphone=(self) for KEY voice input and camera=(self) for
+    // contact/receipt capture; all public routes stay denied via securityHeaders.
+    const appMediaHeaders = [
+      { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=()" },
+    ];
+    const appMediaRules = [
+      { source: "/app", headers: appMediaHeaders },
+      { source: "/app/:path*", headers: appMediaHeaders },
+    ];
 
     // Production: Next.js/Vercel owns Cache-Control for hashed /_next/static
     // assets. Overriding it here produces a Next.js warning and can interfere
@@ -327,6 +337,7 @@ const nextConfig: NextConfig = {
           source: "/(.*)",
           headers: securityHeaders,
         },
+        ...appMediaRules,
       ];
     }
 
@@ -344,6 +355,7 @@ const nextConfig: NextConfig = {
           ...securityHeaders,
         ],
       },
+      ...appMediaRules,
     ];
   },
 };

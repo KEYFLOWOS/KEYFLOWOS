@@ -140,7 +140,7 @@ function ListField({ label, icon: Icon, category, items, onAdd, onRemove, saving
 
 export function AiPreferencesPanel() {
   const [memories, setMemories] = useState<AiMemoryEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(getStoredBusinessId()));
   const [saving, setSaving] = useState(false);
   const [summarizing, setSummarizing] = useState(false);
 
@@ -159,7 +159,26 @@ export function AiPreferencesPanel() {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const biz = getStoredBusinessId();
+    if (!biz) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchAiMemory(biz);
+        if (cancelled) return;
+        if (res.data) setMemories(res.data.memories);
+        else if (res.error) toast.error(res.error);
+      } catch {
+        if (!cancelled) toast.error("Failed to load AI preferences");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const getByCategory = (cat: string) => memories.filter(m => m.category === cat);
   const getSingleValue = (cat: string, key: string) => {

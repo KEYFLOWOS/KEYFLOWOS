@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Link as LinkIcon, DollarSign, Bell, Receipt, X, MessageCircle, Mail } from "lucide-react";
 import { canShareInvoicePayLink } from "@/lib/commerce-status";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 interface Action {
   key: string;
@@ -46,6 +48,8 @@ export function InvoiceMobileActions({
   onSendReminder,
   onResendReceipt,
 }: Props) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, dialogRef, onClose);
   const actions: Action[] = [];
 
   if (status === "DRAFT" && hasGmail && onSend) {
@@ -83,6 +87,7 @@ export function InvoiceMobileActions({
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={dialogRef}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

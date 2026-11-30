@@ -211,12 +211,12 @@ export function MarketingBriefPanel({ businessId, isOpen, onClose }: MarketingBr
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [snapshot, setSnapshot] = useState<BusinessSnapshot | null>(null);
-  const [loadingSnapshot, setLoadingSnapshot] = useState(false);
+  const [snapshotLoadedFor, setSnapshotLoadedFor] = useState<string | null>(null);
+  const loadingSnapshot = isOpen && Boolean(businessId) && !snapshot && snapshotLoadedFor !== businessId;
 
   useEffect(() => {
-    if (!isOpen || !businessId || snapshot) return;
+    if (!isOpen || !businessId || snapshot || snapshotLoadedFor === businessId) return;
     let cancelled = false;
-    setLoadingSnapshot(true);
     (async () => {
       try {
         const { fetchBusinessSnapshot } = await import("@/lib/client");
@@ -233,11 +233,12 @@ export function MarketingBriefPanel({ businessId, isOpen, onClose }: MarketingBr
         }
       } catch {
         // silent
+      } finally {
+        if (!cancelled) setSnapshotLoadedFor(businessId);
       }
-      if (!cancelled) setLoadingSnapshot(false);
     })();
     return () => { cancelled = true; };
-  }, [isOpen, businessId, snapshot]);
+  }, [isOpen, businessId, snapshot, snapshotLoadedFor]);
 
   const toggleMulti = useCallback((field: keyof BriefData, value: string) => {
     setBrief(prev => {

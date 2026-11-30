@@ -110,11 +110,62 @@ function computeStats(
   };
 }
 
+async function fetchMarketingBundle(businessId: string) {
+  const [campaignsRes, formsRes, contactsRes, postsRes, statsRes, pipelineRes, financialRes] = await Promise.all([
+    fetchCampaigns(businessId),
+    fetchLeadForms(businessId),
+    fetchContacts(businessId, { take: 200 }),
+    fetchPosts(businessId),
+    fetchMarketingStatsApi(businessId).catch(() => ({ data: null, error: "Failed" })),
+    fetchFlowIntelligence(businessId).catch(() => ({ data: null, error: "Failed" })),
+    fetchFinancialGrowth(businessId).catch(() => ({ data: null, error: "Failed" })),
+  ]);
+
+  let subsMap: Record<string, LeadFormSubmission[]> | null = null;
+  if (formsRes.data) {
+    subsMap = {};
+    await Promise.all(
+      formsRes.data.map(async (f) => {
+        try {
+          const subRes = await fetchLeadFormSubmissions(businessId, f.id);
+          if (subRes.data) subsMap![f.id] = subRes.data;
+        } catch {}
+      }),
+    );
+  }
+
+  const contactTags: string[] = [];
+  let contactCount = 0;
+  if (contactsRes.data?.contacts) {
+    const tags = new Set<string>();
+    contactsRes.data.contacts.forEach((c: { tags?: string[] }) => c.tags?.forEach((t) => tags.add(t)));
+    contactTags.push(...Array.from(tags));
+    contactCount = contactsRes.data.contacts.length;
+  }
+
+  return {
+    serverStats: statsRes.data ?? null,
+    campaigns: campaignsRes.data ?? null,
+    posts: postsRes.data ?? null,
+    forms: formsRes.data ?? null,
+    subsMap,
+    availableTags: contactsRes.data?.contacts ? contactTags : null,
+    businessPulse: {
+      pipeline: pipelineRes.data ?? null,
+      financial: financialRes.data ?? null,
+      contactCount,
+      recentContactTags: contactTags,
+    } as BusinessPulse,
+  };
+}
+
 export function useMarketing(): UseMarketingReturn {
   const router = useRouter();
   const emitEvent = useModuleEmit();
-  const [businessId, setBusinessId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [businessId, setBusinessId] = useState<string | null>(() => getStoredBusinessId());
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const loading = refreshing || (Boolean(businessId) && loadedBusinessId !== businessId);
   const [campaigns, setCampaigns] = useState<EmailCampaign[]>([]);
   const [forms, setForms] = useState<LeadForm[]>([]);
   const [submissions, setSubmissions] = useState<Record<string, LeadFormSubmission[]>>({});
@@ -134,15 +185,15 @@ export function useMarketing(): UseMarketingReturn {
   const bumpVersion = useCallback(() => setDataVersion((v) => v + 1), []);
 
   useEffect(() => {
-    const stored = getStoredBusinessId();
-    if (stored) {
-      setBusinessId(stored);
-      return;
-    }
+    if (businessId) return;
+    let cancelled = false;
     refreshWorkspace().then((fresh) => {
-      if (fresh) setBusinessId(fresh);
+      if (!cancelled && fresh) setBusinessId(fresh);
     });
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const addSignal = useCallback((signal: Omit<CrossModuleSignal, "id" | "timestamp">) => {
     const newSignal: CrossModuleSignal = {
@@ -178,61 +229,49 @@ export function useMarketing(): UseMarketingReturn {
   }, [businessId]);
 
   const loadData = useCallback(async () => {
-    if (!businessId) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
+    if (!businessId) return;
+    setRefreshing(true);
     try {
-      const [campaignsRes, formsRes, contactsRes, postsRes, statsRes, pipelineRes, financialRes] = await Promise.all([
-        fetchCampaigns(businessId),
-        fetchLeadForms(businessId),
-        fetchContacts(businessId, { take: 200 }),
-        fetchPosts(businessId),
-        fetchMarketingStatsApi(businessId).catch(() => ({ data: null, error: "Failed" })),
-        fetchFlowIntelligence(businessId).catch(() => ({ data: null, error: "Failed" })),
-        fetchFinancialGrowth(businessId).catch(() => ({ data: null, error: "Failed" })),
-      ]);
-      if (statsRes.data) setServerStats(statsRes.data);
-      if (campaignsRes.data) setCampaigns(campaignsRes.data);
-      if (postsRes.data) setSocialPosts(postsRes.data);
-      if (formsRes.data) {
-        setForms(formsRes.data);
-        const subsMap: Record<string, LeadFormSubmission[]> = {};
-        await Promise.all(
-          formsRes.data.map(async (f) => {
-            try {
-              const subRes = await fetchLeadFormSubmissions(businessId, f.id);
-              if (subRes.data) subsMap[f.id] = subRes.data;
-            } catch {}
-          }),
-        );
-        setSubmissions(subsMap);
-      }
-      const contactTags: string[] = [];
-      let contactCount = 0;
-      if (contactsRes.data?.contacts) {
-        const tags = new Set<string>();
-        contactsRes.data.contacts.forEach((c: { tags?: string[] }) => c.tags?.forEach((t) => tags.add(t)));
-        setAvailableTags(Array.from(tags));
-        contactTags.push(...Array.from(tags));
-        contactCount = contactsRes.data.contacts.length;
-      }
-      setBusinessPulse({
-        pipeline: pipelineRes.data ?? null,
-        financial: financialRes.data ?? null,
-        contactCount,
-        recentContactTags: contactTags,
-      });
+      const result = await fetchMarketingBundle(businessId);
+      if (result.serverStats) setServerStats(result.serverStats);
+      if (result.campaigns) setCampaigns(result.campaigns);
+      if (result.posts) setSocialPosts(result.posts);
+      if (result.forms) setForms(result.forms);
+      if (result.subsMap) setSubmissions(result.subsMap);
+      if (result.availableTags) setAvailableTags(result.availableTags);
+      setBusinessPulse(result.businessPulse);
     } catch {
       toast.error("Failed to load marketing data");
+    } finally {
+      setLoadedBusinessId(businessId);
+      setRefreshing(false);
     }
-    setLoading(false);
   }, [businessId]);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const result = await fetchMarketingBundle(businessId);
+        if (cancelled) return;
+        if (result.serverStats) setServerStats(result.serverStats);
+        if (result.campaigns) setCampaigns(result.campaigns);
+        if (result.posts) setSocialPosts(result.posts);
+        if (result.forms) setForms(result.forms);
+        if (result.subsMap) setSubmissions(result.subsMap);
+        if (result.availableTags) setAvailableTags(result.availableTags);
+        setBusinessPulse(result.businessPulse);
+      } catch {
+        if (!cancelled) toast.error("Failed to load marketing data");
+      } finally {
+        if (!cancelled) setLoadedBusinessId(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleGmailConnect = useCallback(async () => {
     if (!businessId) return;

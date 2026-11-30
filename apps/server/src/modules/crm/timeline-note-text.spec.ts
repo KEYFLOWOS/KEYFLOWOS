@@ -159,6 +159,9 @@ describe('P239 FU-TIMELINE-NOTE-TEXT — contact Timeline note.created text hydr
     const service = new CrmTimelineService(
       { client } as unknown as PrismaService,
       { emit: vi.fn() } as unknown as EventEmitter2,
+      undefined as never,
+      undefined as never,
+      undefined as never,
     );
 
     const listed = await service.listContactEvents({
@@ -252,6 +255,9 @@ describe('P239 FU-TIMELINE-NOTE-TEXT — contact Timeline note.created text hydr
     const service = new CrmTimelineService(
       { client } as unknown as PrismaService,
       { emit: vi.fn() } as unknown as EventEmitter2,
+      undefined as never,
+      undefined as never,
+      undefined as never,
     );
 
     const listed = await service.listContactEvents({
@@ -439,6 +445,9 @@ describe('P239 FU-TIMELINE-NOTE-TEXT — contact Timeline note.created text hydr
     const service = new CrmTimelineService(
       { client } as unknown as PrismaService,
       { emit: vi.fn() } as unknown as EventEmitter2,
+      undefined as never,
+      undefined as never,
+      undefined as never,
     );
 
     const timeline = await service.getContactTimeline(BIZ_A, CONTACT_1, 10);

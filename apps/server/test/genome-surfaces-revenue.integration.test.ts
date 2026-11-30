@@ -532,7 +532,7 @@ beforeAll(async () => {
       BusinessGuard,
       ModuleScopeGuard,
       live(BlueprintService, blueprintOf),
-      { provide: GenomeGateGuard, inject: [PrismaService], useFactory: (prisma: any) => new GenomeGateGuard(blueprintOf(prisma), prisma) },
+      { provide: GenomeGateGuard, inject: [PrismaService], useFactory: (prisma: any) => new GenomeGateGuard(blueprintOf(prisma)) },
       live(TemporalFlowService, temporalOf),
       live(GenomeEvolutionService, evolutionOf),
       live(KeyActionProposalService, proposalsOf),

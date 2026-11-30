@@ -152,6 +152,7 @@ function SeoPage() {
         router.replace("/app");
         return;
       }
+      setBusinessId(getStoredBusinessId());
       setAccessChecked(true);
     })();
     return () => {
@@ -166,7 +167,9 @@ function SeoPage() {
   const [revenue, setRevenue] = useState<RevenueAttribution | null>(null);
   const [gscStatus, setGscStatus] = useState<{ connected: boolean; siteUrl: string | null; lastSync: string | null } | null>(null);
   const [ga4Status, setGa4Status] = useState<{ connected: boolean; propertyId: string | null; lastSync: string | null } | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (!accessChecked || (Boolean(businessId) && loadedBusinessId !== businessId));
   const [syncing, setSyncing] = useState(false);
   const [showAddKeyword, setShowAddKeyword] = useState(false);
   const [newKeyword, setNewKeyword] = useState("");
@@ -180,14 +183,9 @@ function SeoPage() {
   const [ga4PropertyId, setGa4PropertyId] = useState("");
   const [ga4Token, setGa4Token] = useState("");
 
-  useEffect(() => {
-    if (!accessChecked) return;
-    setBusinessId(getStoredBusinessId());
-  }, [accessChecked]);
-
   const refresh = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setManualLoading(true);
     try {
       const [d, p, k, i, b, r, gsc, ga4] = await Promise.all([
         apiGet<SeoDashboard>(`/seo/businesses/${businessId}/dashboard`),
@@ -208,11 +206,43 @@ function SeoPage() {
       if (gsc.data) setGscStatus(gsc.data);
       if (ga4.data) setGa4Status(ga4.data);
     } finally {
-      setLoading(false);
+      setLoadedBusinessId(businessId);
+      setManualLoading(false);
     }
   }, [businessId]);
 
-  useEffect(() => { void refresh(); }, [refresh]);
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [d, p, k, i, b, r, gsc, ga4] = await Promise.all([
+          apiGet<SeoDashboard>(`/seo/businesses/${businessId}/dashboard`),
+          apiGet<SeoPage[]>(`/seo/businesses/${businessId}/pages`),
+          apiGet<SeoKeyword[]>(`/seo/businesses/${businessId}/keywords`),
+          apiGet<SeoIssue[]>(`/seo/businesses/${businessId}/issues?status=open`),
+          apiGet<ContentBrief[]>(`/seo/businesses/${businessId}/briefs`),
+          apiGet<RevenueAttribution>(`/seo/businesses/${businessId}/revenue-attribution`),
+          apiGet<{ connected: boolean; siteUrl: string | null; lastSync: string | null }>(`/seo/businesses/${businessId}/connectors/gsc`),
+          apiGet<{ connected: boolean; propertyId: string | null; lastSync: string | null }>(`/seo/businesses/${businessId}/connectors/ga4`),
+        ]);
+        if (cancelled) return;
+        if (d.data) setDashboard(d.data);
+        if (p.data) setPages(p.data);
+        if (k.data) setKeywords(k.data);
+        if (i.data) setIssues(i.data);
+        if (b.data) setBriefs(b.data);
+        if (r.data) setRevenue(r.data);
+        if (gsc.data) setGscStatus(gsc.data);
+        if (ga4.data) setGa4Status(ga4.data);
+      } finally {
+        if (!cancelled) setLoadedBusinessId(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const onSyncPages = async () => {
     if (!businessId) return;

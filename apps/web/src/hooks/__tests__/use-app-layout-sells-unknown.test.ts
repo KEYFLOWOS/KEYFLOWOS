@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 /**
  * FU-NAV-A1-CODEX-224 (a): the app shell shows a sells-dependent hub only for what the business is known to sell.
@@ -99,7 +100,7 @@ describe("app shell: sells is known only when the business's settings are ready"
     const { result, renders, unmount } = await renderShell();
     await waitFor(() => expect(apiGet).toHaveBeenCalledWith(`/identity/businesses/${BIZ}`, expect.anything()));
     await waitFor(() => expect(renders.length).toBeGreaterThan(2));
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
 
     expect(result.current.visibleHubs.map((h) => h.id)).not.toContain("schedule");
     expect(result.current.bottomBarHubs).toEqual([]);

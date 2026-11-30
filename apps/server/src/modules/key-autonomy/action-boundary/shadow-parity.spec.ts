@@ -48,7 +48,7 @@ const PRINCIPALS: Record<string, PrincipalAuthority | null> = {
   stranger: { userId: 'x', basis: 'none', membershipId: null, membershipRole: null, approvalTier: 0 },
   staff: member(0),
   admin: member(3),
-  owner_without_membership: { userId: 'o', basis: 'owner_without_membership', membershipId: null, membershipRole: null, approvalTier: 0 },
+  owner_without_membership: { userId: 'o', basis: 'owner_without_membership' as PrincipalAuthority['basis'], membershipId: null, membershipRole: null, approvalTier: 0 },
   super_admin: { userId: 's', basis: 'super_admin', membershipId: null, membershipRole: null, approvalTier: 4 },
 };
 
@@ -123,7 +123,7 @@ describe('shadow parity: boundary beside legacy oversight', () => {
   it.each([
     ['PHONE_STREAM', 'E4: no governance at all'],
     ['UNDECLARED', 'a caller that declares no surface'],
-  ] as const)('%s (%s) executed under every verdict and is now blocked under every verdict', (surface) => {
+  ] as const)('%s (%s) executed under every verdict and is now blocked under every verdict', (surface, _reason) => {
     for (const c of cells.filter((x) => x.surface === surface)) {
       expect(c).toMatchObject({ legacy: 'EXECUTE', boundary: 'BLOCK', parity: 'BOUNDARY_STRICTER' });
     }
@@ -136,7 +136,7 @@ describe('shadow parity: boundary beside legacy oversight', () => {
     ['CORTEX_BRIDGE', 'E9: no oversight decision'],
     ['CUSTOM_LOGIC', 'E11: no oversight decision'],
     ['PROPOSAL', 'E8: evaluated as key_autonomy.EXECUTE_TOOL'],
-  ] as const)('%s (%s): with no principal, an allowed action now waits for a human', (surface) => {
+  ] as const)('%s (%s): with no principal, an allowed action now waits for a human', (surface, _reason) => {
     const principalless = cells.filter((c) => c.surface === surface && c.principal === 'nobody_on_the_surface' && c.verdict !== 'blocked');
     expect(principalless).toHaveLength(4);
     for (const c of principalless) {

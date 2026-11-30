@@ -21,7 +21,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
 import type { Invoice } from "@/lib/client";
 import { toast } from "sonner";
 
@@ -67,7 +67,9 @@ function mount(invoices: Invoice[], businessId: string | null = BIZ) {
 }
 
 async function clickSendReminder() {
-  fireEvent.click(screen.getByTitle("Send Reminder"));
+  // P297: the click's handler awaits the reminder door; inside an async act its rest (the toast and the loading
+  // state cleared) lands inside act too (after a bare click it ran in the next microtask, outside act)
+  await act(async () => { fireEvent.click(screen.getByTitle("Send Reminder")); });
 }
 
 beforeEach(() => {

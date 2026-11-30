@@ -34,6 +34,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, within, cleanup, fireEvent } from "@testing-library/react";
 import { toast } from "sonner";
 import { GenomeProvider } from "@/contexts/genome-context";
+import { consoleErrors } from "@/test/console-errors";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -295,13 +296,12 @@ describe("D-72: the Command Center page mounts the approved-action queue with it
    * through React's duplicate-key report, which fires on every render, loaded or not.
    */
   it("CC-AQ-10 (W4-FLAKE-HARDEN, D-72) the Command Center page mounts exactly one approved-actions panel, and it is the one that shows the queue answer", async () => {
-    const consoleError = vi.spyOn(console, "error");
     serve({ queue: [{ status: 200, body: queueBody([PENDING, EXECUTED]) }] });
     await renderCommandCenter();
 
     await waitFor(() => expect(screen.getAllByTestId("approved-actions-empty").length).toBeGreaterThan(0), { timeout: 10_000 });
     // The defect's deterministic trace: React reports the shared sibling key on every render, loaded or not.
-    const duplicateKey = consoleError.mock.calls.filter((args) => args.some((a) => typeof a === "string" && a.includes("Encountered two children with the same key")));
+    const duplicateKey = consoleErrors().filter((said) => said.includes("Encountered two children with the same key"));
     expect(duplicateKey, "no two Command Center siblings share a React key").toEqual([]);
     const panels = screen.getAllByTestId("approved-actions-panel");
     expect(panels, "one approved-actions panel on the page (no orphan left by a shared sibling key)").toHaveLength(1);

@@ -49,6 +49,7 @@ vi.mock("@/lib/workspace", () => ({
 
 import { useExpensesData } from "../components/use-expenses-data";
 import { receiptKind } from "../components/expense-form-sidesheet";
+import { settle } from "@/test/settle";
 
 const ok = <T,>(data: T) => ({ data, error: null });
 function expense(id: string): Expense {
@@ -146,7 +147,7 @@ describe("C-4: a late reload from before A → B → A reads the current view af
     await waitFor(() => expect(result.current.expenses.map((e) => e.id)).toEqual(["b1"]));
     const before = client.fetchExpenses.mock.calls.length;
     await act(async () => { await staleOfA(); });
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
     expect(client.fetchExpenses.mock.calls.length).toBe(before);
     expect(result.current.expenses.map((e) => e.id)).toEqual(["b1"]);
   });

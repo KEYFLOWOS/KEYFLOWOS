@@ -189,9 +189,13 @@ export function ContactSelect({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [clearQuickAddError]);
 
-  useEffect(() => {
+  const [prevSearch, setPrevSearch] = useState(search);
+  const [prevResults, setPrevResults] = useState(results);
+  if (search !== prevSearch || results !== prevResults) {
+    setPrevSearch(search);
+    setPrevResults(results);
     setActiveIndex(-1);
-  }, [search, results]);
+  }
 
   const handleSelect = useCallback(
     (contact: ContactSelectItem) => {

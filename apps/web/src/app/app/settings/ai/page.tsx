@@ -141,7 +141,7 @@ export default function AiSettingsPage() {
 
 function AiSettingsContent() {
   const [activeTab, setActiveTab] = useState<TabKey>("capacity");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(getStoredBusinessId()));
   const [members, setMembers] = useState<TeamCapacityMember[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [grants, setGrants] = useState<AuthorityGrant[]>([]);
@@ -189,7 +189,41 @@ function AiSettingsContent() {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const businessId = getStoredBusinessId();
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [settingsRes, skillsRes, grantsRes, capacityRes] = await Promise.all([
+          fetchAiSettings(businessId),
+          fetchSkills(businessId),
+          fetchAuthorityGrants(businessId),
+          fetchTeamCapacity(businessId),
+        ]);
+        if (cancelled) return;
+        if (settingsRes.data) {
+          setCapacityHours(settingsRes.data.capacityHours);
+          if (skillsRes.data) setSkills(skillsRes.data);
+          else if (settingsRes.data.skills) setSkills(settingsRes.data.skills);
+          if (grantsRes.data) setGrants(grantsRes.data);
+          else if (settingsRes.data.authorityGrants) setGrants(settingsRes.data.authorityGrants);
+        }
+        if (capacityRes.data) setMembers(capacityRes.data);
+        else if (settingsRes.error) toast.error(settingsRes.error);
+        if (skillsRes.error) toast.error(skillsRes.error);
+        if (grantsRes.error) toast.error(grantsRes.error);
+        if (capacityRes.error) toast.error(capacityRes.error);
+      } catch {
+        if (!cancelled) toast.error("Failed to load AI settings");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Only once both the capacity list and the team list (which invites are pending) were read: otherwise a count could
   // include pending invites, or count an empty list.

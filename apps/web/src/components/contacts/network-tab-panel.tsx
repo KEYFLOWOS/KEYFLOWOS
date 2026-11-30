@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Plus, Trash2, ExternalLink, Loader2 } from "lucide-react";
 import { Button } from "@keyflow/ui";
 import { toast } from "sonner";
@@ -31,28 +31,60 @@ export function NetworkTabPanel({ contactId, contactName, businessId, onNavigate
   const bizId = businessId || undefined;
   const [relationships, setRelationships] = useState<ContactRelationships>({ outgoing: [], incoming: [] });
   const [graph, setGraph] = useState<NetworkGraph>({ rootId: contactId, nodes: [], edges: [] });
-  const [loading, setLoading] = useState(true);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [linkType, setLinkType] = useState<string>("colleague_of");
   const [searchQ, setSearchQ] = useState("");
   const [results, setResults] = useState<Contact[]>([]);
   const [searching, setSearching] = useState(false);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const reqSeqRef = useRef(0);
+  const fetchKey = `${contactId}:${bizId ?? ""}`;
 
   const refresh = useCallback(async () => {
-    setLoading(true);
-    const [rels, net] = await Promise.all([
-      fetchContactRelationships(contactId, bizId),
-      fetchContactNetwork(contactId, bizId, 2),
-    ]);
-    if (rels.data) setRelationships(rels.data);
-    if (net.data) setGraph(net.data);
-    setLoading(false);
-  }, [contactId, bizId]);
+    const seq = ++reqSeqRef.current;
+    setManualLoading(true);
+    try {
+      const [rels, net] = await Promise.all([
+        fetchContactRelationships(contactId, bizId),
+        fetchContactNetwork(contactId, bizId, 2),
+      ]);
+      if (reqSeqRef.current !== seq) return;
+      if (rels.data) setRelationships(rels.data);
+      if (net.data) setGraph(net.data);
+    } finally {
+      if (reqSeqRef.current === seq) {
+        setLoadedKey(fetchKey);
+        setManualLoading(false);
+      }
+    }
+  }, [contactId, bizId, fetchKey]);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    const seq = ++reqSeqRef.current;
+    void (async () => {
+      try {
+        const [rels, net] = await Promise.all([
+          fetchContactRelationships(contactId, bizId),
+          fetchContactNetwork(contactId, bizId, 2),
+        ]);
+        if (reqSeqRef.current !== seq) return;
+        if (rels.data) setRelationships(rels.data);
+        if (net.data) setGraph(net.data);
+      } finally {
+        if (reqSeqRef.current === seq) {
+          setLoadedKey(fetchKey);
+          setManualLoading(false);
+        }
+      }
+    })();
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [contactId, bizId, fetchKey]);
+
+  const loading = manualLoading || loadedKey !== fetchKey;
 
   const runSearch = useCallback(async (q: string) => {
     if (q.trim().length < 2) {

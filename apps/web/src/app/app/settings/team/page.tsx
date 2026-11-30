@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users,
@@ -1032,10 +1033,13 @@ export default function TeamSettingsPage() {
               <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">{invitedCount} invited</span>
             )}
           </div>
-          <Button size="sm" variant="subtle" onClick={() => window.location.href = "/app/structure?tab=assignments"}>
+          <Link
+            href="/app/structure?tab=assignments"
+            className="inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-medium bg-muted/40 hover:bg-muted/60 text-foreground border border-border/50 transition-colors"
+          >
             <Network className="h-3.5 w-3.5 mr-1.5" />
             Structure
-          </Button>
+          </Link>
           {canInvite && (
             <Button size="sm" onClick={() => setShowInvite(!showInvite)}>
               <UserPlus className="h-3.5 w-3.5 mr-1.5" />

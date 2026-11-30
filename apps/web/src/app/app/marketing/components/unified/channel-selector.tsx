@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
@@ -122,6 +123,7 @@ function getDisabledReason(connection: ChannelConnection): string | null {
 }
 
 export function ChannelSelector({ businessId, selectedDestinations, onSelectionChange, contentType: _contentType, healthData }: ChannelSelectorProps) {
+  const router = useRouter();
   const [localConnections, setLocalConnections] = useState<ChannelConnection[]>([]);
   const [localActiveDestinations, setLocalActiveDestinations] = useState<ChannelDestination[]>([]);
   const [localAllDestinations, setLocalAllDestinations] = useState<ChannelDestination[]>([]);
@@ -146,22 +148,22 @@ export function ChannelSelector({ businessId, selectedDestinations, onSelectionC
   const handleConnectClick = useCallback(async (platform: string) => {
     const upper = platform.toUpperCase();
     if (upper === "WHATSAPP") {
-      window.location.href = "/app/whatsapp";
+      router.push("/app/whatsapp");
       return;
     }
     if (upper === "GOOGLE" || upper === "EMAIL") {
-      window.location.href = "/app/key-connect";
+      router.push("/app/key-connect");
       return;
     }
     if (!OAUTH_PLATFORMS.has(upper)) {
-      window.location.href = "/app/key-connect";
+      router.push("/app/key-connect");
       return;
     }
     setConnectingPlatform(upper);
     const ok = await startOAuthPopup(businessId, upper);
     setConnectingPlatform(null);
     if (ok) await loadData();
-  }, [businessId, loadData]);
+  }, [businessId, loadData, router]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- loadData hydrates local state from API on mount/businessId change
   useEffect(() => { void loadData(); }, [loadData]);

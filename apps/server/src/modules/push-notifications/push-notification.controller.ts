@@ -10,6 +10,7 @@ import {
   BadRequestException,
   UnauthorizedException,
 } from '@nestjs/common';
+import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
@@ -107,3 +108,29 @@ export class PushNotificationController {
     };
   }
 }
+
+/**
+ * P390 (FG-LOGOUT-RELEASES-PUSH-ROWS): user-scoped push unsubscribe without `BusinessGuard`.
+ *
+ * `PushNotificationService.unsubscribeOwn(callerId, endpoint)` deletes only the authenticated
+ * caller's own push subscription rows across businesses. Exposing this behind `AuthGuard` alone
+ * ensures a user who was removed from their stored business can still release their browser's
+ * push endpoint without hitting a `403` from `BusinessGuard` (while `POST /identity/logout`
+ * already removes all of the caller's push rows server-side per P361).
+ */
+@Controller('api/push')
+@UseGuards(AuthGuard)
+export class PushUserController {
+  constructor(
+    @Inject(PushNotificationService) private readonly push: PushNotificationService,
+  ) {}
+
+  @Post('unsubscribe')
+  async unsubscribe(@Body() body: { endpoint?: string }, @Req() req: MemberRequest) {
+    if (typeof body?.endpoint !== 'string' || !body.endpoint.trim()) {
+      throw new BadRequestException('Endpoint required');
+    }
+    return this.push.unsubscribeOwn(callerOf(req), body.endpoint);
+  }
+}
+
