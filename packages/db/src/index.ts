@@ -9,8 +9,16 @@ export {
   decryptNestedRecord,
   ENCRYPTED_FIELDS,
   classifyStoredToken,
+  isTokenEncrypted,
+  inspectTokenKeyVersion,
+  reencryptToken,
 } from './client';
-export type { TokenEncryptionKeyVar, EncryptedModel, TokenEncryptionKeyLabel } from './client';
+export type {
+  TokenEncryptionKeyVar,
+  EncryptedModel,
+  TokenEncryptionKeyLabel,
+  TokenKeyVersionInfo,
+} from './client';
 export {
   defaultCrmAccessForLevel,
   resolveCrmAccessFromRecords,

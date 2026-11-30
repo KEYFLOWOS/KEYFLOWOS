@@ -9,8 +9,16 @@ export {
   decryptNestedRecord,
   ENCRYPTED_FIELDS,
   classifyStoredToken,
+  isTokenEncrypted,
+  inspectTokenKeyVersion,
+  reencryptToken,
 } from "./middleware/token-encryption";
-export type { TokenEncryptionKeyVar, EncryptedModel, TokenEncryptionKeyLabel } from "./middleware/token-encryption";
+export type {
+  TokenEncryptionKeyVar,
+  EncryptedModel,
+  TokenEncryptionKeyLabel,
+  TokenKeyVersionInfo,
+} from "./middleware/token-encryption";
 
 // Tenant isolation support via AsyncLocalStorage (injected at runtime by apps/server)
 let _tenantContextProvider: { getCurrentBusinessId: () => string | undefined } | undefined;
