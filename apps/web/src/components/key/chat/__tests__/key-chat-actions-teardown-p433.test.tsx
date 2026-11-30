@@ -9,10 +9,12 @@
  *
  *   KCA-01  RED-BEFORE  selectSession's read answers after unmount, with window gone: no unhandled rejection
  *   KCA-02  RED-BEFORE  loadSessions' read answers after unmount, with window gone: no unhandled rejection
+ *   KCA-04  RED-BEFORE  (R2, security MAJOR) the provider outlives the consumer (it sits in the app layout; the history
+ *                       rail that asked can be hidden mid-read): the read still lands, and the chat is not left 'loading'
  *   KCA-03  pin         mounted, selectSession still restores the session's messages
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { render, cleanup, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => {
@@ -76,7 +78,37 @@ async function lateAnswerAfterUnmount(start: (h: Handle) => Promise<unknown>) {
   }
 }
 
+/** Shows the store's status and messages; stays mounted while the consumer that asked comes and goes. */
+function StoreView() {
+  const chat = useKeyChat();
+  return <div data-testid="store">{chat.status}:{chat.messages.map((m) => m.content).join("|")}</div>;
+}
+
+const toggleRef: { current: ((v: boolean) => void) | null } = { current: null };
+function Host() {
+  const [shown, setShown] = useState(true);
+  useEffect(() => {
+    toggleRef.current = setShown;
+  }, []);
+  return (
+    <>
+      <StoreView />
+      {shown && <Probe />}
+    </>
+  );
+}
+
 describe("P433: KEY chat's session reads set nothing after unmount", () => {
+  it("KCA-04 RED-BEFORE: the provider outlives the consumer: the read lands and the chat is not left loading", async () => {
+    const view = render(<KeyChatProvider><Host /></KeyChatProvider>);
+    let pending: Promise<unknown> = Promise.resolve();
+    act(() => { pending = probeRef.current!.actions.selectSession("s1"); });
+    expect(view.getByTestId("store").textContent).toBe("loading:");
+    act(() => { toggleRef.current!(false); });
+    await act(async () => { api.release({ data: SESSION, error: null }); await pending; });
+    expect(view.getByTestId("store").textContent, "the store the app still shows").toBe("idle:hello");
+  });
+
   it("KCA-01 RED-BEFORE: selectSession answering after unmount dispatches no state", async () => {
     expect(await lateAnswerAfterUnmount((h) => h.actions.selectSession("s1")), "a state update after unmount").toEqual([]);
   });
