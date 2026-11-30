@@ -103,7 +103,9 @@ const INVOICE_ROW = [
  * `nextCursor` and `hasMore`, which the journey does not assert. CrmService
  * returns both, so the browser is fine today, but nothing on the server side
  * proves them: against this list the screen logs "schema validation failed:
- * nextCursor: Required, hasMore: Required" and renders the rows from the raw
+ * nextCursor: Invalid input: expected string, received undefined, hasMore:
+ * Invalid input: expected boolean, received undefined" (zod 4's wording since
+ * P305d; zod 3 logged "nextCursor: Required, hasMore: Required") and renders the rows from the raw
  * body (apiGet's fallback). Asserting both in the journey closes it. That log
  * is the only schema failure afterEach lets through (isRecordedContactsDrift),
  * and the step-2 case asserts it is still logged, so closing the drift (or a
@@ -333,7 +335,8 @@ function schemaFailures(): Array<{ path: string; issues: string }> {
 }
 /** The one recorded drift (see CONTACT_LIST): the contact list, missing exactly nextCursor and hasMore. */
 const isRecordedContactsDrift = (f: { path: string; issues: string }) =>
-  f.path.split("?")[0] === P.contacts && f.issues === "nextCursor: Required, hasMore: Required";
+  f.path.split("?")[0] === P.contacts && f.issues ===
+    "nextCursor: Invalid input: expected string, received undefined, hasMore: Invalid input: expected boolean, received undefined";
 
 beforeAll(() => {
   installFetch();
