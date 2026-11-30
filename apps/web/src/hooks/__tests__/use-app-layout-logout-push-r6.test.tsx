@@ -83,14 +83,6 @@ function device(opts: { registration?: "rejects"; unsubscribe?: "rejects" } = {}
   return sub;
 }
 
-/** Member B signs in on this device (as from the login page, or another tab) `atMs` after sign-out started. */
-function memberBSignsInAt(atMs: number) {
-  setTimeout(() => {
-    window.localStorage.setItem("kf_token", B1);
-    window.localStorage.setItem("kf_refresh_token", "refresh-B1");
-    window.localStorage.setItem("kf_business_id", "biz-of-B");
-  }, atMs);
-}
 
 /** Member A signs out, and the clock runs on to `untilMs`. */
 async function signOutAndRun(untilMs: number) {
@@ -135,28 +127,8 @@ afterEach(() => {
 
 const jwt = (sub: string, n: number) => `h.${Buffer.from(JSON.stringify({ sub, n })).toString("base64url")}.sig`;
 const A1 = jwt("user_A", 1);
-const A2 = jwt("user_A", 2);
-const B1 = jwt("user_B", 1);
 const signOutRequests = <T extends { path: string }>(sent: T[]) => sent.filter((s) => /\/identity\/logout$|\/identity\/refresh$|\/push\/unsubscribe$/.test(s.path));
 
-const ADMIN_B = "admin-token-B";
-/** Admin B signs in at /admin/login on this device `atMs` after sign-out started (it writes only the admin keys). */
-function adminBSignsInAt(atMs: number) {
-  setTimeout(() => {
-    window.localStorage.setItem("kf_admin_token", ADMIN_B);
-    window.localStorage.setItem("kf_admin_user_cache", JSON.stringify({ id: "admin_B" }));
-    window.localStorage.setItem("kf_auth_mode", "admin");
-  }, atMs);
-}
-/** The registration read answers after `ms` (the device's subscription is read slowly). */
-function slowDevice(ms: number) {
-  const sub = device();
-  Object.defineProperty(window.navigator, "serviceWorker", {
-    configurable: true,
-    value: { getRegistration: () => new Promise((r) => setTimeout(() => r({ pushManager: { getSubscription: async () => sub } }), ms)) },
-  });
-  return sub;
-}
 const logouts = (sent: Sent[]) => sent.filter((s) => s.path.endsWith("/identity/logout")).map((s) => s.auth);
 const unsubscribes = (sent: Sent[]) => sent.filter((s) => s.path.endsWith("/push/unsubscribe")).map((s) => s.auth);
 
