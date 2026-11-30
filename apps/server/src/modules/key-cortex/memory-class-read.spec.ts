@@ -741,7 +741,7 @@ describe('P137 (MEM-CLASS-READ): unified reader projection contract', () => {
           temporalFlowEvent: { findMany: vi.fn(async () => []) },
         },
       };
-      const svc = new KeyCortexContextV2Service(prisma as any);
+      const svc = new KeyCortexContextV2Service(prisma as any, undefined as never);
 
       const ctx = await (svc as any).getTemporalContext('biz_1', { reader: 'staff_no_rev', sight: STAFF_NO_REV_SIGHT });
       expect(ctx.recentMemories.map((m: any) => m.id)).toEqual(['tm_ok']);

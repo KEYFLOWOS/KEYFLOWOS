@@ -484,7 +484,7 @@ beforeAll(async () => {
   await m(ID.crmOnly, 'STAFF', { crm: 'read' });
   await m(ID.adminRevNone, 'ADMIN', { crm: 'admin', revenue: 'none', operations: 'admin', expenses: 'admin' });
   await coa.ensureDefaults(ID.biz);
-  for (const key of ['BANK', 'CASH', 'OWNER_EQUITY']) COA[key] = (await coa.getBySystemKey(ID.biz, key)).id;
+  for (const key of ['BANK', 'CASH', 'OWNER_EQUITY']) COA[key] = (await coa.getBySystemKey(ID.biz, key))!.id;
   bankAccountId = await newBankAccount('main');
 }, 120_000);
 

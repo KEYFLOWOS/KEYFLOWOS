@@ -117,7 +117,6 @@ describe("the deposit tip's door into Bookings > Setup (SWP-SERVICE-DEPOSIT)", (
       return jsonResponse(404, { message: "Not stubbed" }, "Not Found");
     }));
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

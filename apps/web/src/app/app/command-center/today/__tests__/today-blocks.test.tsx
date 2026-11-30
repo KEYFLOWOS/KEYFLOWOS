@@ -19,10 +19,11 @@
  * router and the toaster are stubbed. Every read the test does not name answers 503.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor, within, cleanup, fireEvent } from "@testing-library/react";
+import { render, screen, waitFor, within, cleanup, fireEvent, act } from "@testing-library/react";
 import { GenomeProvider } from "@/contexts/genome-context";
 import { resetKeySwitchForTests } from "@/hooks/use-key-enabled";
 import { selectBusiness } from "@/lib/workspace";
+import { settle } from "@/test/settle";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -395,7 +396,7 @@ describe("TODAY-4BLOCK: Today is four blocks from one server read", () => {
     const container = await renderToday();
     await waitFor(() => expect(screen.getAllByText(/INV-0042/).length).toBeGreaterThan(0));
     await screen.findByText(KEY_ITEM.title, {}, { timeout: 10_000 });
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: inside act
     expect(screen.queryByRole("button", { name: /^execute$/i })).toBeNull();
     expect(screen.queryByText("Chase the overdue wholesale invoice")).toBeNull();
     expect(screen.queryByTestId("approved-actions-panel")).toBeNull();
@@ -556,10 +557,10 @@ describe("TODAY-4BLOCK repair round 2 (confirmation reviews at 14934c7c)", () =>
     );
     await waitFor(() => expect(firstReads).toBe(1), { timeout: 10_000 });
     try {
-      selectBusiness(BIZ2);
+      act(() => { selectBusiness(BIZ2); }); // P297: the switch\'s updates inside act
       expect(await screen.findByText("INV-0077", {}, { timeout: 10_000 })).toBeTruthy();
       failFirst!();
-      await new Promise((r) => setTimeout(r, 200));
+      await settle(200); // P297: inside act
       expect(screen.getAllByText("INV-0077").length).toBeGreaterThan(0);
       expect(screen.queryByTestId("today-unavailable")).toBeNull();
     } finally {
@@ -690,11 +691,11 @@ describe("TODAY-4BLOCK repair round 3 (confirmation reviews at a173d9bc): nothin
     try {
       await mountPage();
       await screen.findByText(KEY_ITEM.title, {}, { timeout: 10_000 });
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await waitFor(() => expect(api.wasRequested(BIZ_Y, "items")).toBe(true));
       await waitFor(() => expect(screen.queryByText(KEY_ITEM.title)).toBeNull(), { timeout: 2_000 });
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -706,17 +707,17 @@ describe("TODAY-4BLOCK repair round 3 (confirmation reviews at a173d9bc): nothin
     try {
       await mountPage();
       await waitFor(() => expect(api.wasRequested(BIZ, "items")).toBe(true), { timeout: 10_000 });
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       // Y's own queue answer, not X's 'Command Queue (0)' while X's read is still held.
       await waitFor(() => expect(api.answered(BIZ_Y, "items")).toBe(true), { timeout: 10_000 });
-      await new Promise((r) => setTimeout(r, 200));
+      await settle(200); // P297: inside act
       expect(screen.getByText("Command Queue (0)")).toBeTruthy();
-      api.release(BIZ, "items");
-      await new Promise((r) => setTimeout(r, 300));
+      await act(async () => { api.release(BIZ, "items"); }); // P297: inside act
+      await settle(300); // P297: inside act
       expect(screen.queryByText(KEY_ITEM.title)).toBeNull();
       expect(screen.getByText("Command Queue (0)")).toBeTruthy();
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -734,12 +735,12 @@ describe("TODAY-4BLOCK repair round 3 (confirmation reviews at a173d9bc): nothin
       await screen.findByText(RESTOCK_X.title, {}, { timeout: 10_000 });
       fireEvent.click(screen.getByRole("button", { name: "Done" }));
       await screen.findByTestId("command-actions-withheld", {}, { timeout: 10_000 });
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await screen.findByText("Reorder low stock for Y", {}, { timeout: 10_000 });
       expect(screen.queryByTestId("command-actions-withheld")).toBeNull();
       expect((screen.getByRole("button", { name: "Done" }) as HTMLButtonElement).disabled).toBe(false);
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -754,15 +755,15 @@ describe("TODAY-4BLOCK repair round 3 (confirmation reviews at a173d9bc): nothin
     try {
       await mountPage();
       await waitFor(() => expect(api.wasRequested(BIZ, "due")).toBe(true), { timeout: 10_000 });
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await waitFor(() => expect(api.answered(BIZ_Y, "due")).toBe(true), { timeout: 10_000 });
       await screen.findByText(OBLIGATION_Y.title, {}, { timeout: 10_000 });
-      api.release(BIZ, "due");
-      await new Promise((r) => setTimeout(r, 300));
+      await act(async () => { api.release(BIZ, "due"); }); // P297: inside act
+      await settle(300); // P297: inside act
       expect(screen.queryByText(OBLIGATION_X.title)).toBeNull();
       expect(screen.getByText(OBLIGATION_Y.title)).toBeTruthy();
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -774,13 +775,13 @@ describe("TODAY-4BLOCK repair round 3 (confirmation reviews at a173d9bc): nothin
     try {
       await mountPage();
       await screen.findByRole("heading", { level: 2, name: /^pulse$/i }, { timeout: 10_000 });
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await screen.findByTestId("today-unavailable", {}, { timeout: 10_000 });
       expect(screen.queryByRole("heading", { name: /^pulse$/i })).toBeNull();
       expect(screen.queryByText(/INV-0042/)).toBeNull();
       expect(document.body.textContent ?? "").not.toMatch(/400\.00/);
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -795,15 +796,15 @@ describe("TODAY-4BLOCK repair round 3 (confirmation reviews at a173d9bc): nothin
     try {
       await mountPage();
       await screen.findByTestId("today-unavailable", {}, { timeout: 10_000 });
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await waitFor(() => expect(api.wasRequested(BIZ_Y, "today")).toBe(true), { timeout: 5_000 });
-      await new Promise((r) => setTimeout(r, 200));
+      await settle(200); // P297: inside act
       expect(screen.queryByTestId("today-unavailable")).toBeNull();
-      api.release(BIZ_Y, "today");
+      await act(async () => { api.release(BIZ_Y, "today"); }); // P297: inside act
       await screen.findByRole("heading", { level: 2, name: /^get set up$/i }, { timeout: 10_000 });
       expect(screen.queryByTestId("today-unavailable")).toBeNull();
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -841,19 +842,19 @@ describe("TODAY-4BLOCK repair round 4 (confirmation reviews at 3b4bb17b): an act
       await screen.findByText(RESTOCK_X.title, {}, { timeout: 10_000 });
       fireEvent.click(doneIn(RESTOCK_X.title));
       await waitFor(() => expect(api.calls(BIZ, "action")).toBe(1));
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await screen.findByText(Y_ITEM.title, {}, { timeout: 10_000 });
       fireEvent.click(doneIn(Y_ITEM.title));
       await screen.findByTestId("command-actions-withheld", {}, { timeout: 10_000 });
-      api.release(BIZ, "action");
-      await new Promise((r) => setTimeout(r, 400));
+      await act(async () => { api.release(BIZ, "action"); }); // P297: inside act
+      await settle(400); // P297: inside act
       expect(screen.getByText(Y_ITEM.title)).toBeTruthy();
       expect(screen.getByText("Command Queue (1)")).toBeTruthy();
       expect(screen.queryByText(RESTOCK_X.title)).toBeNull();
       expect(screen.getByTestId("command-actions-withheld").textContent).toMatch(/write access/i);
       expect(api.calls(BIZ, "items")).toBe(1);
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -870,16 +871,16 @@ describe("TODAY-4BLOCK repair round 4 (confirmation reviews at 3b4bb17b): an act
       await screen.findByText(OBLIGATION_X.title, {}, { timeout: 10_000 });
       fireEvent.click(doneIn(OBLIGATION_X.title));
       await waitFor(() => expect(api.calls(BIZ, "action")).toBe(1));
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await screen.findByText(OBLIGATION_Y.title, {}, { timeout: 10_000 });
-      api.release(BIZ, "action");
-      await new Promise((r) => setTimeout(r, 400));
+      await act(async () => { api.release(BIZ, "action"); }); // P297: inside act
+      await settle(400); // P297: inside act
       expect(screen.getByText(OBLIGATION_Y.title)).toBeTruthy();
       expect(screen.queryByText(/checking what is due/i)).toBeNull();
       expect(screen.queryByText(OBLIGATION_X.title)).toBeNull();
       expect(api.calls(BIZ, "due")).toBe(1);
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -896,15 +897,15 @@ describe("TODAY-4BLOCK repair round 4 (confirmation reviews at 3b4bb17b): an act
     try {
       await mountPage();
       await waitFor(() => expect(api.wasRequested(BIZ, "items")).toBe(true), { timeout: 10_000 });
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await screen.findByText(Y_ITEM.title, {}, { timeout: 10_000 });
-      api.release(BIZ, "items");
+      await act(async () => { api.release(BIZ, "items"); }); // P297: inside act
       await waitFor(() => expect(api.answered(BIZ, "items")).toBe(true));
-      await new Promise((r) => setTimeout(r, 300));
+      await settle(300); // P297: inside act
       expect(screen.getByText(Y_ITEM.title)).toBeTruthy();
       expect(screen.getByText("Command Queue (1)")).toBeTruthy();
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -922,13 +923,13 @@ describe("TODAY-4BLOCK repair round 4 (confirmation reviews at 3b4bb17b): an act
       fireEvent.click(doneIn(RESTOCK_X.title));
       await screen.findByTestId("command-actions-withheld", {}, { timeout: 10_000 });
       expect(screen.getByText("Command Queue (1)")).toBeTruthy();
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await waitFor(() => expect(api.wasRequested(BIZ_Y, "items")).toBe(true), { timeout: 5_000 });
-      await new Promise((r) => setTimeout(r, 200));
+      await settle(200); // P297: inside act
       expect(screen.queryByText("Command Queue (1)")).toBeNull();
       expect(screen.queryByTestId("command-actions-withheld")).toBeNull();
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -943,13 +944,13 @@ describe("TODAY-4BLOCK repair round 4 (confirmation reviews at 3b4bb17b): an act
     try {
       await mountPage();
       await screen.findByText(OBLIGATION_X.title, {}, { timeout: 10_000 });
-      selectBusiness(BIZ_Y);
+      act(() => { selectBusiness(BIZ_Y); }); // P297: the switch\'s updates inside act
       await waitFor(() => expect(api.wasRequested(BIZ_Y, "due")).toBe(true), { timeout: 5_000 });
-      await new Promise((r) => setTimeout(r, 200));
+      await settle(200); // P297: inside act
       expect(screen.queryByText(OBLIGATION_X.title)).toBeNull();
       expect(screen.queryByRole("button", { name: "Done" })).toBeNull();
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -968,7 +969,7 @@ describe("TODAY-4BLOCK repair round 4 (confirmation reviews at 3b4bb17b): an act
       expect(screen.getByText("Command Queue (1)")).toBeTruthy();
       expect(api.calls(BIZ, "items")).toBe(2);
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -985,10 +986,10 @@ describe("TODAY-4BLOCK repair round 4 (confirmation reviews at 3b4bb17b): an act
       const busy = screen.getByRole("button", { name: /trying again/i }) as HTMLButtonElement;
       expect(busy.disabled).toBe(true);
       expect(busy.getAttribute("aria-busy")).toBe("true");
-      api.release(BIZ, "due");
+      await act(async () => { api.release(BIZ, "due"); }); // P297: inside act
       await screen.findByText(OBLIGATION_X.title, {}, { timeout: 10_000 });
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 });
@@ -1015,13 +1016,13 @@ describe("TODAY-4BLOCK repair round 5: the request counters pinned for one busin
       fireEvent.click(screen.getAllByRole("button", { name: /^refresh$/i })[0]);
       await waitFor(() => expect(api.calls(BIZ, "items")).toBe(3));
       await screen.findByText(NEW.title, {}, { timeout: 10_000 });
-      api.release(BIZ, "items");
+      await act(async () => { api.release(BIZ, "items"); }); // P297: inside act
       await waitFor(() => expect(api.answeredCount(BIZ, "items")).toBe(3));
-      await new Promise((r) => setTimeout(r, 300));
+      await settle(300); // P297: inside act
       expect(screen.getByText(NEW.title)).toBeTruthy();
       expect(screen.queryByText(OLD.title)).toBeNull();
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 
@@ -1049,13 +1050,13 @@ describe("TODAY-4BLOCK repair round 5: the request counters pinned for one busin
       fireEvent.click(doneOf(TWO.title));
       await waitFor(() => expect(api.calls(BIZ, "due")).toBe(3), { timeout: 10_000 });
       await screen.findByText(NEW_DUE.title, {}, { timeout: 10_000 });
-      api.release(BIZ, "due");
+      await act(async () => { api.release(BIZ, "due"); }); // P297: inside act
       await waitFor(() => expect(api.answeredCount(BIZ, "due")).toBe(3));
-      await new Promise((r) => setTimeout(r, 300));
+      await settle(300); // P297: inside act
       expect(screen.getByText(NEW_DUE.title)).toBeTruthy();
       expect(screen.queryByText(OLD_DUE.title)).toBeNull();
     } finally {
-      api.releaseAll();
+      await act(async () => { api.releaseAll(); await new Promise((r) => setTimeout(r, 0)); }); // P297: held reads land inside act, before the test ends
     }
   }, CASE_MS);
 });

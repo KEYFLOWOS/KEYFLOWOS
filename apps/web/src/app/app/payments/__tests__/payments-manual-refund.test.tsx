@@ -69,6 +69,7 @@ vi.mock("@/lib/client", async (importOriginal) => {
 import { toast } from "sonner";
 import PaymentsPage from "../page";
 import { formatCurrency } from "@/lib/currency";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_hub";
 const USD = (n: number) => formatCurrency(n, "USD");
@@ -288,7 +289,7 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     fireEvent.change(box, { target: { value: "r" } });
     fireEvent.change(box, { target: { value: "re" } });
     fireEvent.change(box, { target: { value: "ren" } });
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(fetchBusinessPayments.mock.calls.length).toBe(reads);
   });
 
@@ -304,7 +305,7 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     pressRefund("pay_other");
     await confirmFor(70);
     first(listedFor([CASH], 120));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(within(dialog()!).queryByRole("button", { name: `Refund ${USD(120)}` }), "the stale lookup is ignored").toBeNull();
     expect(within(dialog()!).getByRole("button", { name: `Refund ${USD(70)}` })).toBeInTheDocument();
   });
@@ -337,7 +338,7 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     fireEvent.click(within(dialog()!).getByRole("button", { name: /^cancel$/i }));
     expect(dialog()).toBeNull();
     release(listedFor([CASH], 120));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(dialog(), "cancelled stays cancelled").toBeNull();
     expect(refundPayment).not.toHaveBeenCalled();
   });

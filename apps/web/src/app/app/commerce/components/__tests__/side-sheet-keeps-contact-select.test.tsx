@@ -65,7 +65,7 @@ describe("P263 R3: a ContactSelect in the sheet keeps what was typed across a la
     render(<Builder />);
     await settle();
     const search = screen.getByRole("combobox") as HTMLInputElement;
-    search.focus();
+    act(() => { search.focus(); }); // P297: the focus opens the list (a state update) inside act
     fireEvent.change(search, { target: { value: "Ad" } });
     await flip(true);
     expect(layout(), "the flip did not reach the sheet").toBe("phone");
@@ -81,7 +81,7 @@ describe("P263 R3: a ContactSelect in the sheet keeps what was typed across a la
     fireEvent.click(await screen.findByRole("button", { name: /quick add contact/i }));
     fireEvent.change(screen.getByPlaceholderText("First name *"), { target: { value: "Kezia" } });
     const phoneField = screen.getByPlaceholderText("Phone") as HTMLInputElement;
-    phoneField.focus();
+    act(() => { phoneField.focus(); }); // P297: inside act, as the search's
     fireEvent.change(phoneField, { target: { value: "+1868777" } });
     await flip(true);
     expect(screen.queryByPlaceholderText("First name *"), "the Quick Add form closed on the flip").not.toBeNull();

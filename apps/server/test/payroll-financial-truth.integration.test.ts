@@ -114,7 +114,7 @@ let cashPosition: any;
 let graph: any;
 let prisma: any;
 let expensePosting: any;
-let mods: any = {};
+const mods: any = {};
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 /** A Nest ExecutionContext over `req` for `handler` of `cls`, as the guards read one. */

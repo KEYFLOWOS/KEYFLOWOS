@@ -12,7 +12,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within, act } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ apiGet: vi.fn() }));
 const scheme = vi.hoisted(() => ({ https: false }));
@@ -145,20 +145,52 @@ describe("MAJOR-1: the cart drawer", () => {
 });
 
 describe("MINOR-1: the store's trust row with no trust line", () => {
-  it("keeps a placeholder before the share and wishlist group", async () => {
+  // P320 R2: fake time (advancing with real time, so the page's reads answer and waitFor runs), to read 10 s later too
+  beforeEach(() => { vi.useFakeTimers({ shouldAdvanceTime: true }); });
+  afterEach(() => { vi.useRealTimers(); });
+  it("keeps a placeholder before the share and wishlist group (while its gateway read is pending, once it is applied, and 10 s later)", async () => {
     const BUSINESS = { id: "biz_true_r1", name: "Pepper Co", slug: "pepper-co", currency: "TTD", timezone: "America/Port_of_Spain", storeEnabled: true };
+    let release = () => {};
+    const answered = new Promise<void>((r) => { release = r; });
     api.apiGet.mockImplementation(async (path: string) => {
       if (path === "/identity/businesses/slug/pepper-co") return { data: BUSINESS, error: null };
       if (path === "/site/storefront/public/pepper-co") return { data: { storefront: {} }, error: null };
-      if (path.startsWith("/site/storefront/public/pepper-co/gateways")) return { data: [], error: null };
+      if (path.startsWith("/site/storefront/public/pepper-co/gateways")) { await answered; return { data: [], error: null }; }
+      if (path.startsWith("/site/storefront/public/control-co/gateways")) return { data: [{ id: "wipay" }], error: null };
       if (path.endsWith("/services") || path.endsWith("/staff") || path.endsWith("/products")) return { data: [], error: null };
       return { data: null, error: null };
     });
     window.localStorage.clear();
-    render(<PublicBookingPage />);
+    // The whole document is read, without the positive control's subtree (so portals and anything outside the page's
+    // container are kept: P320 R2, WEDGE N1).
+    const textWithoutControl = () => {
+      const body = document.body.cloneNode(true) as HTMLElement;
+      body.querySelectorAll('[data-testid="control"]').forEach((el) => el.remove());
+      return (body.textContent ?? "").replace(/\s+/g, " ");
+    };
+    const NO_LINE = /Payments by|Orders Completed|Today:/;
+    const Harness = ({ control }: { control: boolean }) => (
+      <>
+        <div data-testid="page"><PublicBookingPage /></div>
+        {control && <div data-testid="control"><TrustBar primaryColor="#f97316" secondaryColor="#0ea5e9" showPaymentBadge slug="control-co" currency="TTD" /></div>}
+      </>
+    );
+    const view = render(<Harness control={false} />);
     const wishlist = await screen.findByTitle("Wishlist");
-    await new Promise((r) => setTimeout(r, 20));
-    expect(text()).not.toMatch(/Payments by|Orders Completed|Today:/); // no trust line at all
+    await waitFor(() => expect(api.apiGet.mock.calls.some((c) => String(c[0]).startsWith("/site/storefront/public/pepper-co/gateways")), "the page asked for its gateway list").toBe(true));
+    // P320 R2 (A): while the page's own gateway read is pending, no trust line
+    view.rerender(<Harness control />);
+    await waitFor(() => expect(within(screen.getByTestId("control")).getByText(/Payments by WiPay/)).toBeTruthy());
+    expect(textWithoutControl(), "a trust line while the page's gateway read was pending").not.toMatch(NO_LINE);
+    // P320 R2 (WEDGE M1): anchored on the page's own read: every answer so far, the page's among them, has resolved
+    // and been applied inside act (R1's control is kept as a second check, above). P320 R3: this catches a read that
+    // answers late; an answer applied late is caught by the 10 s re-read below, not by this anchor alone.
+    release();
+    await act(async () => { await Promise.all(api.apiGet.mock.results.map((r) => r.value)); });
+    expect(textWithoutControl()).not.toMatch(NO_LINE); // no trust line at all
+    // P320 R2 (A, M4a): the hook has no retry or refresh; 10 s of fake time, and still none (see the trust bar spec)
+    await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+    expect(textWithoutControl(), "a trust line appeared after the answer").not.toMatch(NO_LINE);
     const group = wishlist.parentElement!;
     const row = group.parentElement!;
     expect(row.className).toMatch(/justify-between/);

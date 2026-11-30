@@ -32,8 +32,29 @@ import { InvoiceLineItem, generateItemId, getDueDateFromTerms, PAYMENT_TERMS } f
 import { useLineItemHandlers } from "../../hooks/use-line-item-handlers";
 import { newPaymentAttemptKey } from "../../../finance/components/payment-record-modal";
 
+interface DuplicateInvoiceDraft {
+  contactId?: string;
+  items?: Array<{ description: string; quantity: number; unitPrice: number; productId?: string }>;
+  taxRate?: number | string;
+  discountType?: "PERCENT" | "FIXED";
+  discountValue?: number | string;
+  notes?: string;
+}
+
+function readDuplicateInvoiceDraft(): DuplicateInvoiceDraft | null {
+  if (typeof window === "undefined") return null;
+  const dup = sessionStorage.getItem("invoice_duplicate");
+  if (!dup) return null;
+  try {
+    return JSON.parse(dup) as DuplicateInvoiceDraft;
+  } catch {
+    return null;
+  }
+}
+
 export default function NewInvoicePage() {
   const router = useRouter();
+  const [dupDraft] = useState<DuplicateInvoiceDraft | null>(readDuplicateInvoiceDraft);
   const [businessId, setBusinessId] = useState<string | null>(null);
   // V1-37 (CF-38, D-13): the figures are shown in the business currency, the
   // one the server writes when the form names none (it was always "TTD").
@@ -45,13 +66,24 @@ export default function NewInvoicePage() {
   const [sending, setSending] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const [contactId, setContactId] = useState("");
+  const [contactId, setContactId] = useState(() => dupDraft?.contactId || "");
   const [dueDate, setDueDate] = useState("");
-  const [items, setItems] = useState<InvoiceLineItem[]>([{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }]);
-  const [taxRate, setTaxRate] = useState("");
-  const [discountType, setDiscountType] = useState<"PERCENT" | "FIXED">("PERCENT");
-  const [discountValue, setDiscountValue] = useState("");
-  const [notes, setNotes] = useState("");
+  const [items, setItems] = useState<InvoiceLineItem[]>(() => {
+    if (dupDraft?.items && Array.isArray(dupDraft.items)) {
+      return dupDraft.items.map((it) => ({
+        id: generateItemId(),
+        productId: it.productId || "",
+        description: it.description,
+        quantity: String(it.quantity),
+        unitPrice: String(it.unitPrice),
+      }));
+    }
+    return [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }];
+  });
+  const [taxRate, setTaxRate] = useState(() => (dupDraft?.taxRate ? String(dupDraft.taxRate) : ""));
+  const [discountType, setDiscountType] = useState<"PERCENT" | "FIXED">(() => dupDraft?.discountType || "PERCENT");
+  const [discountValue, setDiscountValue] = useState(() => (dupDraft?.discountValue ? String(dupDraft.discountValue) : ""));
+  const [notes, setNotes] = useState(() => dupDraft?.notes || "");
 
   const mountedRef = useRef(true);
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
@@ -81,22 +113,10 @@ export default function NewInvoicePage() {
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const dup = sessionStorage.getItem("invoice_duplicate");
-    if (dup) {
-      try {
-        const data = JSON.parse(dup);
-        setContactId(data.contactId || "");
-        setItems(data.items.map((it: { description: string; quantity: number; unitPrice: number; productId?: string }) => ({ id: generateItemId(), productId: it.productId || "", description: it.description, quantity: String(it.quantity), unitPrice: String(it.unitPrice) })));
-        setTaxRate(data.taxRate ? String(data.taxRate) : "");
-        setDiscountType(data.discountType || "PERCENT");
-        setDiscountValue(data.discountValue ? String(data.discountValue) : "");
-        setNotes(data.notes || "");
-        sessionStorage.removeItem("invoice_duplicate");
-        toast.success("Invoice data copied. Edit and save.");
-      } catch { /* ignore */ }
-    }
-  }, []);
+    if (typeof window === "undefined" || !dupDraft) return;
+    sessionStorage.removeItem("invoice_duplicate");
+    toast.success("Invoice data copied. Edit and save.");
+  }, [dupDraft]);
 
   const { addItem, removeItem, updateItem, selectProduct } = useLineItemHandlers((updater) => setItems(prev => updater(prev)), products);
 

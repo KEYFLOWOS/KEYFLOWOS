@@ -39,12 +39,12 @@ function harness(overrides: { tier?: number } = {}) {
     client: {
       projectPlanEvent: {
         findFirst: vi.fn(async () => event),
-        update: vi.fn(async () => ({})),
+        update: vi.fn(async (_arg: { data?: { status?: string } }) => ({})),
       },
       projectTask: { update: vi.fn(async () => ({})) },
     },
   };
-  const timeline = { recordEvent: vi.fn(async () => ({})) };
+  const timeline = { recordEvent: vi.fn(async (_arg: { action?: string }) => ({})) };
   const governance = { getToolTier: vi.fn(() => overrides.tier ?? 1) };
 
   // (prisma, events, timeline, governance, planner) — the order matters and

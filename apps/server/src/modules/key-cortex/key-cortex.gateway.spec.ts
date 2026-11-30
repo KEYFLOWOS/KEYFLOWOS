@@ -809,7 +809,7 @@ describe('ST-WS-R1 — through the real KeyCortexWsAuthService: each revocation 
     const service = new KeyCortexWsAuthService(supabaseAuth as any, prisma as any, redis as any);
     const approval = { approveAction: vi.fn(async () => ({ actionDescription: 'x' })), rejectAction: vi.fn() };
     const executor = { executeApprovedAction: vi.fn() };
-    const gw = new KeyCortexGateway({} as any, approval as any, { emit: vi.fn() } as any, executor as any, service);
+    const gw = new KeyCortexGateway({} as any, approval as any, { emit: vi.fn() } as any, executor as any, service, undefined as never);
     (gw as any).server = { to: vi.fn(() => ({ emit: vi.fn() })) };
     return { state, gw, approval, executor };
   }

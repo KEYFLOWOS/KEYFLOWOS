@@ -400,10 +400,10 @@ describe('FU-REMINDER-HONESTY (server half)', () => {
     const inv = await seedInvoice(ID.bizA, ID.contactA, 'SENT', false);
 
     const origCreate = commerceService.createPaymentLink.bind(commerceService);
-    vi.spyOn(commerceService, 'createPaymentLink').mockImplementationOnce(async (invoiceId: string, bizId: string) => {
+    vi.spyOn(commerceService, 'createPaymentLink').mockImplementationOnce((async (invoiceId: string, bizId: string) => {
       await db.invoice.update({ where: { id: inv }, data: { status: 'VOID' } });
       return origCreate(invoiceId, bizId);
-    });
+    }) as never);
 
     const res = await agent()
       .post(`/commerce/businesses/${ID.bizA}/invoices/${inv}/send-reminder`)

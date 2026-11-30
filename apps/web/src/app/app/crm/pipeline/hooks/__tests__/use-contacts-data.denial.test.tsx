@@ -205,7 +205,6 @@ describe("useContactsData: a refused contacts read is a load error, not an empty
     window.localStorage.setItem("kf_token", "token-a");
     window.localStorage.setItem("kf_business_id", "biz_1");
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -257,7 +256,6 @@ describe("contacts list screen: a 403/401 renders a denial, never 'No contacts y
     window.localStorage.setItem("kf_token", "token-a");
     window.localStorage.setItem("kf_business_id", "biz_1");
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -413,7 +411,6 @@ describe("contacts focus, table and kanban views: a 403/401 renders the denial, 
     setCachedUser({ id: ME.userId, email: "a@example.test" });
     fakeIdb.databases.clear();
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(async () => {
@@ -560,7 +557,6 @@ describe("R0-15b repairs: a refusal in any view drops the device cache; a refuse
     setCachedUser({ id: ME.userId, email: "a@example.test" });
     fakeIdb.databases.clear();
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(async () => {

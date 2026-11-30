@@ -900,7 +900,7 @@ describe('R0-35-EXIT-PROOF release0-index.json binds every Release 0 server suit
     const stepStart = ci.lastIndexOf('\n      - name:', release0Step);
     expect(stepStart, 'proof:release0 must belong to a named step').toBeGreaterThan(-1);
     const tail = ci.slice(release0Step);
-    const nextBoundary = tail.search(/\n(?:      - name:|  [A-Za-z_#])/);
+    const nextBoundary = tail.search(/\n(?: {6}- name:| {2}[A-Za-z_#])/);
     const step = ci.slice(stepStart, nextBoundary >= 0 ? release0Step + nextBoundary : ci.length);
     expect(step, 'proof:release0 must not swallow exit 3 (NOT MET) or disable errexit (P293)').not.toMatch(/\bset \+e\b/);
     expect(step, 'proof:release0 must not special-case exit code 3 (P293)').not.toMatch(/-eq\s+3/);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { Badge, Button, Card } from "@keyflow/ui";
 import { motion } from "framer-motion";
 import { CheckCircle, Loader2, Mail, Phone, FileText, AlertCircle, Receipt } from "lucide-react";
@@ -86,6 +86,7 @@ function formatDate(value?: string | null) {
 
 export default function PublicInvoicePage() {
   const params = useParams<{ token: string }>();
+  const router = useRouter();
   const token = params?.token ?? "";
   const [state, setState] = useState<{ loading: boolean; payload: PublicInvoicePayload | null; error: string | null }>({
     loading: true,
@@ -364,7 +365,7 @@ export default function PublicInvoicePage() {
                   // pay page itself, keyed by this same token. It no longer
                   // downgrades to the retired bare-id /pay/:invoiceId page,
                   // so deactivating or expiring the link stops payment too.
-                  window.location.href = `/pay/link/${encodeURIComponent(token)}`;
+                  router.push(`/pay/link/${encodeURIComponent(token)}`);
                 }}
               >
                 Pay this invoice

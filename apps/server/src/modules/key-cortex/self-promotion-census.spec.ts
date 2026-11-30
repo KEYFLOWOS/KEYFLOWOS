@@ -219,7 +219,7 @@ function declarationName(name: ts.PropertyName | ts.Identifier | undefined): str
 function isInsideAssignmentLhs(node: ts.Node): boolean {
   let cur: ts.Node | undefined = node;
   while (cur && cur.parent) {
-    const parent = cur.parent;
+    const parent: ts.Node = cur.parent;
     if (
       ts.isBinaryExpression(parent) &&
       parent.operatorToken.kind === ts.SyntaxKind.EqualsToken &&

@@ -20,6 +20,8 @@ import { amountAfter } from "./journeys/journey-text";
 const API = "http://api.test.local";
 const TOKEN = "tok_sweep_public_quote";
 
+test.skip(process.env.E2E_LIVE === "1", "mocked sweep: runs against http://api.test.local without a live API");
+
 function quote(logoUrl: string) {
   return {
     id: "q_sweep", quoteNumber: "QT-0107", status: "SENT", lifecycleStep: "VIEWED", currency: "TTD",

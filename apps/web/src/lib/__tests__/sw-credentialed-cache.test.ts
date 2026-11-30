@@ -73,7 +73,6 @@ function bootServiceWorker() {
 
   const fetchMock = vi.fn().mockResolvedValue({ status: 200, clone: () => ({}) });
 
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
   new Function(
     "self",
     "caches",

@@ -41,7 +41,7 @@ function baseOversight(overrides: Partial<GovernanceDecision> = {}): GovernanceD
     requiresQuickConfirm: false,
     requiresFormalApproval: false,
     requiresAdminApproval: false,
-    tier: 'LOW',
+    tier: 'LOW' as never,
     reason: 'OK',
     ...overrides,
   };

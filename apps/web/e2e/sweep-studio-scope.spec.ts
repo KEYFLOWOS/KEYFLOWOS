@@ -19,8 +19,7 @@ import { TEST_BUSINESS_ID, e2eBaseURL, mockBaseLayout, mockCatchAll, seedWorkspa
  *          page redirected in itself: a 200 with a meta refresh).
  *
  * Run at 375, 768, 1024 and 1440. Mocked: every API call is answered by page.route on api.test.local; skipped under
- * E2E_LIVE. CI's e2e-mocked step runs a fixed list of specs that does not include this one: it is the packet's browser
- * proof, and the standing guards are SPS-01..06 in Vitest.
+ * E2E_LIVE. Runs in CI's gating `e2e-mocked` job (P287), alongside standing guards SPS-01..06 in Vitest.
  *   pnpm run build (NEXT_PUBLIC_API_BASE_URL=http://api.test.local), then
  *   E2E_WEB_COMMAND=standalone E2E_PORT=5300 pnpm exec playwright test e2e/sweep-studio-scope.spec.ts --project=chromium
  */
@@ -43,6 +42,13 @@ async function signIn(page: Page, mods: Record<string, string>): Promise<void> {
   await page.context().addInitScript((token) => window.localStorage.setItem("kf_token", token), JWT_SHAPED);
   await mockCatchAll(page);
   await mockBaseLayout(page, { business: { sells: "services", advancedCrm: false } });
+  await page.route(/\/identity\/me(\?.*)?$/, (route: Route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ id: "user_e2e", email: "e2e@test.local", role: "STAFF", keyDisabled: false }),
+    }),
+  );
   await page.route(/\/identity\/businesses(\?.*)?$/, (route: Route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([{ id: TEST_BUSINESS_ID, name: "E2E Test Business" }]) }),
   );

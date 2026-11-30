@@ -175,6 +175,7 @@ export function ContactDetail({
 }: ContactDetailProps) {
   // Each action says what it does (BUG-128): a delete goes to Trash, a GDPR forget erases for good.
   const [confirmState, setConfirmState] = useState<ConfirmRequest>(NO_CONFIRM);
+  const [now] = useState(() => Date.now());
   if (loading) {
     return (
       <div className="kf-card p-5 space-y-4 h-full">
@@ -306,7 +307,7 @@ export function ContactDetail({
           onUpdateStatus={onUpdateStatus}
           onQuickAction={onQuickAction}
           onAddTask={onAddTask}
-          nextBookingDate={bookings?.find(b => new Date(b.startTime).getTime() > Date.now())?.startTime}
+          nextBookingDate={bookings?.find(b => new Date(b.startTime).getTime() > now)?.startTime}
         />
 
         {/* BUG-062: the side panel is a summary; the contact's page holds the timeline, notes, tasks and money. */}

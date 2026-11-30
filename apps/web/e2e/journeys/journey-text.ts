@@ -19,17 +19,34 @@
  * size), "Tax TTD 130.00 (12.5%)" -> 130 (a figure followed by % is a rate,
  * never the amount).
  */
+const QUALIFIER_RE =
+  /^\s*(?:\(\s*(?:-?[0-9][0-9.,]*\s*%|(?:last\s+)?[0-9]+(?:(?:\s*-\s*|\s+)(?:hrs?|hours?|mins?|minutes?|days?|wks?|weeks?|mos?|months?|yrs?|years?)|\s*[dhwmy]\b)|[^\s()0-9][^()0-9]{0,39})\s*\)|-?[0-9][0-9.,]*\s*%|(?:last\s+)?[0-9]+(?:(?:\s*-\s*|\s+)(?:hrs?|hours?|mins?|minutes?|days?|wks?|weeks?|mos?|months?|yrs?|years?)|[dhwmy])\b)/i;
+
+const AMOUNT_WITH_CURRENCY_RE =
+  /^[^0-9-]{0,40}?(?<s1>-)?\s*(?:(?<![A-Za-z])[A-Z]{3}\s*|[$€£]\s*)(?<s2>-)?\s*(?<amount>[0-9][0-9,]*(?:\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\s*%)/;
+
+const AMOUNT_BARE_RE =
+  /^[^0-9-]{0,40}?(?<s1>-)?\s*(?<amount>[0-9][0-9,]*(?:\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\s*%|\s*[DdHhWwMmYy]\b|(?:\s*-\s*|\s*)(?:[Hh](?:[Rr][Ss]?|[Oo][Uu][Rr][Ss]?)|[Mm](?:[Ii][Nn][Ss]?|[Ii][Nn][Uu][Tt][Ee][Ss]?|[Oo][Ss]?|[Oo][Nn][Tt][Hh][Ss]?)|[Dd][Aa][Yy][Ss]?|[Ww](?:[Kk][Ss]?|[Ee][Ee][Kk][Ss]?)|[Yy](?:[Rr][Ss]?|[Ee][Aa][Rr][Ss]?))\b)/;
+
 export function amountAfter(text: string, label: RegExp): number | null {
-  const flags = label.flags.includes("i") ? "i" : "";
-  const rateAfterLabel = String.raw`(?:\s*\(\s*-?[0-9][0-9.,]*\s*%\s*\)|\s*\([^)0-9]{1,40}\)|\s*-?[0-9][0-9.,]*\s*%)?`;
-  const re = new RegExp(
-    `(?:${label.source})${rateAfterLabel}[^0-9-]{0,40}?(-)?\\s*(?:[A-Za-z]{3}\\s*|[$€£]\\s*)?(-)?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\\s*%)`,
-    flags,
-  );
-  const m = text.match(re);
-  if (!m) return null;
-  const value = Number(m[3].replace(/,/g, ""));
-  return m[1] || m[2] ? -value : value;
+  const baseFlags = label.flags.replace(/[gy]/g, "");
+  const labelRe = new RegExp(label.source, `${baseFlags}g`);
+  for (const m of text.matchAll(labelRe)) {
+    if (m.index === undefined) continue;
+    let rest = text.slice(m.index + m[0].length);
+    // Deterministically consume up to 3 leading qualifiers without backtracking into a consumed qualifier.
+    for (let q = 0; q < 3; q += 1) {
+      const qm = rest.match(QUALIFIER_RE);
+      if (!qm) break;
+      rest = rest.slice(qm[0].length);
+    }
+    const am = rest.match(AMOUNT_WITH_CURRENCY_RE) ?? rest.match(AMOUNT_BARE_RE);
+    if (!am?.groups?.amount) continue;
+    const value = Number(am.groups.amount.replace(/,/g, ""));
+    const negative = Boolean(am.groups.s1 || am.groups.s2);
+    return negative ? -value : value;
+  }
+  return null;
 }
 
 /** A visible text naming KEY outside the manual onboarding form, as A3's browser side collects it. */

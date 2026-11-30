@@ -75,6 +75,7 @@ vi.mock("sonner", () => ({ toast }));
 
 import { useStoreData } from "../use-store-data";
 import { DEFAULT_HOURS } from "../../components/hours-editor";
+import { allowConsoleError } from "@/test/console-errors";
 
 const product = (biz: string, n = 1) => ({ id: `p_${biz}_${n}`, name: `Item ${n} of ${biz}`, price: 5, currency: "TTD", category: "PRODUCT", isActive: true });
 const graphOf = (biz: string, live: string[] = []) => ({
@@ -129,7 +130,6 @@ beforeEach(() => {
     if (biz) return { data: deliveryOf[biz] };
     return { data: null, error: null };
   });
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
@@ -401,6 +401,8 @@ describe("COR-R3-2: A's load failing after the switch", () => {
   it("control: B's own load failing still says so", async () => {
     const hook = await loadA();
     servicesReadOf[B] = async () => { throw new Error("network down"); };
+    // P297: B's failing load is the case, and the hook logs it
+    allowConsoleError(/^Failed to load store data: Error: network down/);
     selectB("event");
     await waitFor(() => expect(hook.result.current.loadError).toBe("Failed to load store data. Please refresh the page."));
   });

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   ShoppingCart,
   X,
@@ -64,6 +65,7 @@ export function CartDrawer({
   onRemovePromo,
 }: Props) {
   const servedOverHttps = useServedOverHttps();
+  const drawerRef = useRef<HTMLDivElement>(null);
   const [fabPulse, setFabPulse] = useState(false);
   const [removingItem, setRemovingItem] = useState<string | null>(null);
   const [promoInput, setPromoInput] = useState("");
@@ -79,6 +81,7 @@ export function CartDrawer({
   }, [cartCount]);
 
   useScrollLock(cartOpen);
+  useOverlayLayer(cartOpen, drawerRef, onClose);
 
   const handleRemove = (itemId: string, itemType: string) => {
     setRemovingItem(`${itemId}_${itemType}`);
@@ -147,7 +150,7 @@ export function CartDrawer({
       )}
 
       {cartOpen && (
-        <div className="fixed inset-0 flex items-end sm:items-stretch sm:justify-end" role="dialog" aria-label="Shopping cart" aria-modal="true" style={{ zIndex: "var(--kf-z-drawer)" }}>
+        <div ref={drawerRef} className="fixed inset-0 flex items-end sm:items-stretch sm:justify-end" role="dialog" aria-label="Shopping cart" aria-modal="true" style={{ zIndex: "var(--kf-z-drawer)" }}>
           <div
             className="absolute inset-0 bg-black/70 backdrop-blur-md transition-opacity duration-300"
             onClick={onClose}

@@ -1,7 +1,8 @@
-import { test, expect, type Route } from "@playwright/test";
+import { test, expect, type BrowserContext, type Page, type Route } from "@playwright/test";
 import { createHmac, randomUUID } from "node:crypto";
+import { config as loadEnv } from "dotenv";
 
-require("dotenv").config({ path: "../../.env" });
+loadEnv({ path: "../../.env" });
 
 const WEB_BASE = "http://localhost:5000";
 const BUSINESS_ID = "biz-legal-e2e-0001";
@@ -26,11 +27,11 @@ function buildAdminToken(userId: string, email: string, role: string): string {
   return `${header}.${body}.${signature}`;
 }
 
-async function seedAuth(page, context) {
+async function seedAuth(page: Page, context: BrowserContext) {
   const token = buildAdminToken(DEV_USER_ID, "dev@keyflow.local", "OWNER");
   await page.goto(`${WEB_BASE}/auth/login`);
   await page.evaluate(
-    ({ token, bizId }) => {
+    ({ token, bizId }: { token: string; bizId: string }) => {
       window.localStorage.setItem("kf_token", token);
       window.localStorage.setItem("kf_business_id", bizId);
     },
@@ -42,7 +43,7 @@ async function seedAuth(page, context) {
   ]);
 }
 
-function stubLegalHubApi(context) {
+function stubLegalHubApi(context: BrowserContext) {
   context.route(
     new RegExp(`/business-genesis/businesses/${BUSINESS_ID}/readiness`),
     (route: Route) =>
@@ -144,7 +145,7 @@ function stubLegalHubApi(context) {
   );
 
   // Identity/bootstrap calls used by the app shell.
-  context.route(/\/(identity|connect|crm|commerce|ai|onboarding-concierge|command)\//, (route) =>
+  context.route(/\/(identity|connect|crm|commerce|ai|onboarding-concierge|command)\//, (route: Route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: "{}" }),
   );
 }

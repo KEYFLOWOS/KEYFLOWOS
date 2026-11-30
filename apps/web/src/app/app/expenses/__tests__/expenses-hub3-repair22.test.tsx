@@ -78,6 +78,7 @@ import { useExpensesData } from "../components/use-expenses-data";
 import ExpensesInboxPage from "../page";
 import { canStartFor, startRefusal, BUSINESS_CHANGED_ELSEWHERE } from "../components/expense-utils";
 import { renderHook } from "@testing-library/react";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS: Record<string, ExpenseCategory[]> = {
@@ -184,21 +185,21 @@ type Site = {
 const SITES: Site[] = [
   { name: "recurring save (Update)", call: () => client.updateRecurringExpense, mount: () => { render(panelEl()); },
     prep: async () => { fireEvent.click(await screen.findByRole("button", { name: /^Edit$/i })); await screen.findByRole("button", { name: /^Update$/ }); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: /^Update$/ })); } },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: /^Update$/ })); } },
   { name: "recurring Cancel", call: () => client.cancelRecurringExpense, mount: () => { render(panelEl()); },
     prep: async () => { await screen.findByRole("button", { name: /^Cancel$/i }); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: /^Cancel$/i })); } },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: /^Cancel$/i })); } },
   { name: "recurring Run Now", call: () => client.runRecurringExpenseNow, mount: () => { render(panelEl()); },
     prep: async () => { await screen.findByRole("button", { name: /Run Now/i }); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: /Run Now/i })); } },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: /Run Now/i })); } },
   { name: "categories Add", call: () => client.createExpenseCategory,
     mount: () => { render(<ExpenseCategoriesTab businessId="biz_A" categories={CATS.biz_A} isCurrentBusiness={check} addCategory={() => true} removeCategory={() => true} summary={null} budgets={[]} />); },
     prep: async () => { fireEvent.change(screen.getByPlaceholderText(/category name/i), { target: { value: "Supplies" } }); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: /^add category$/i })); },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: /^add category$/i })); },
     answer: () => ok({ id: "cat_new", name: "Supplies", color: "#f97316" }) },
   { name: "categories delete", call: () => client.deleteExpenseCategory,
     mount: () => { render(<ExpenseCategoriesTab businessId="biz_A" categories={CATS.biz_A} isCurrentBusiness={check} addCategory={() => true} removeCategory={() => true} summary={null} budgets={[]} />); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: "Delete category Fuel A" })); } },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: "Delete category Fuel A" })); } },
   { name: "Pay", call: () => finance.payBill,
     mount: () => {
       client.fetchFinanceAccounts.mockResolvedValue(ok({ items: [] }));
@@ -207,32 +208,32 @@ const SITES: Site[] = [
       return { onPaid };
     },
     prep: async () => { const pay = await screen.findByRole("button", { name: /^Pay$/ }); await waitFor(() => expect((pay as HTMLButtonElement).disabled).toBe(false)); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: /^Pay$/ })); },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: /^Pay$/ })); },
     answer: () => ok(expense({ status: "PAID" })) },
   { name: "the sheet's bill (createBill)", call: () => finance.createBill, mount: () => sheetMount({ initialKind: "bill" }),
     prep: async () => { fill("A supplier", "300"); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: "Record bill" })); },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: "Record bill" })); },
     answer: () => ({ data: null, error: "Insufficient permissions: finance requires write access", status: 403 }) },
   { name: "the sheet's save (createExpense)", call: () => client.createExpense, mount: () => sheetMount(),
     prep: async () => { fill(); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: "Add Expense" })); },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: "Add Expense" })); },
     answer: () => ({ data: null, error: "Amount can't change on a posted expense", status: 409 }) },
   { name: "the sheet's Drive copy", call: () => drive.uploadToDrive, notAStart: true,
     mount: () => { client.createExpense.mockResolvedValue(ok({ id: "exp_A_new" })); return sheetMount({ prefill: withReceipt() }); },
     prep: async () => { fill(); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: "Add Expense" })); },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: "Add Expense" })); },
     answer: () => true, clearAfterSend: true },
   { name: "the sheet's schedule", call: () => client.createRecurringExpense, notAStart: true,
     mount: () => { client.createExpense.mockResolvedValue(ok({ id: "exp_A_new" })); return sheetMount(); },
     prep: async () => { fill(); fireEvent.click(screen.getByRole("checkbox", { name: /Recurring/ })); },
-    fire: async () => { fireEvent.click(screen.getByRole("button", { name: "Add Expense" })); },
+    fire: async () => { await clickAndSettle(screen.getByRole("button", { name: "Add Expense" })); },
     answer: () => ({ data: null, error: "Schedule refused", status: 409 }) },
   { name: "the sheet's receipt upload", call: () => upload.uploadFile, mount: () => sheetMount(),
     fire: async () => { pickFile(); },
     answer: () => ({ uploadURL: "http://s3.test/put", objectPath: "/objects/uploads/biz_A/obj_1", metadata: {} }) },
   { name: "the sheet's Extract with AI", call: () => client.extractReceipt,
     mount: () => sheetMount({ editingExpense: expense({ status: "PAID", receiptUrl: "https://drive.google.com/file/d/abc/view" }) }),
-    fire: async () => { fireEvent.click(extractButton()); },
+    fire: async () => { await clickAndSettle(extractButton()); },
     answer: () => ok({ invoiceData: { total: 99, lineItems: [{ description: "A toner" }] }, confidence: 0.9 }) },
 ];
 
@@ -350,7 +351,7 @@ describe("R22-4: a refused pre-check shows no confirm", () => {
         const b = (await screen.findAllByRole("button", { name: button }))[0];
         if (how === "this tab shows B") shown.id = "biz_B";
         else ws.bid = "biz_B";
-        fireEvent.click(b);
+        await clickAndSettle(b);
         await settle();
         expect(confirm, "a confirm for a write that cannot start").not.toHaveBeenCalled();
       });
@@ -383,7 +384,7 @@ describe("R22-2: the sheet's Extract under a silent switch", () => {
       const ex = deferred<unknown>();
       client.extractReceipt.mockReturnValue(ex.promise);
       render(<ExpenseFormSideSheet businessId="biz_A" categories={[]} editingExpense={expense({ status: "PAID", receiptUrl: "https://drive.google.com/file/d/abc/view" })} onClose={vi.fn()} onSaved={vi.fn()} isCurrentBusiness={always} />);
-      fireEvent.click(extractButton());
+      await clickAndSettle(extractButton());
       await waitFor(() => expect(client.extractReceipt).toHaveBeenCalled());
       ws.bid = "biz_B";
       await act(async () => {
@@ -408,8 +409,8 @@ describe("R22-P (from the retired modal): the sheet's schedule under a silent sw
       const onClose = vi.fn();
       render(<ExpenseFormSideSheet businessId="biz_A" categories={[]} editingExpense={null} onClose={onClose} onSaved={onSaved} isCurrentBusiness={always} />);
       fill();
-      fireEvent.click(screen.getByRole("checkbox", { name: /Recurring/ }));
-      fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+      await clickAndSettle(screen.getByRole("checkbox", { name: /Recurring/ }));
+      await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
       await waitFor(() => expect(client.createRecurringExpense).toHaveBeenCalled());
       ws.bid = "biz_B";
       await act(async () => {

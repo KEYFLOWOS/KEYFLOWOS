@@ -80,7 +80,7 @@ class TeamPrismaFake {
 const blueprint = { inferFromOnboarding: vi.fn(async () => ({})) } as unknown as BlueprintService;
 
 function serviceWith(fake: TeamPrismaFake) {
-  return new IdentityService(fake as unknown as PrismaService, blueprint);
+  return new IdentityService(fake as unknown as PrismaService, blueprint, undefined as never);
 }
 
 /** Admit a request through the REAL guard against whatever the writer persisted. */

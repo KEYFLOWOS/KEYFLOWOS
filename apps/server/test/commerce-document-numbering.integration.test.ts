@@ -677,7 +677,7 @@ describe('V1-43 LEDGER — a retried allocation never writes a second Invoice or
   it('L-01 RED-BEFORE: a create that meets a committed collision is retried with the following number; one Invoice, posted once on issue', async () => {
     const hold = await holdUncommitted(ID.bizR, ID.contactR, 'INV-0001');
     const pending = createInvoice(ID.bizR, ID.contactR).then((r) => r);
-    let blocked = false;
+    let blocked: boolean;
     try {
       blocked = await waitForBlockedInsert('invoices');
     } finally {
@@ -702,7 +702,7 @@ describe('V1-43 LEDGER — a retried allocation never writes a second Invoice or
     const createdBefore = emitted.filter((e) => e.name === 'invoice.created' && e.payload?.businessId === ID.bizR).length;
     const hold = await holdUncommitted(ID.bizR, ID.contactR, 'INV-0003');
     const pending = recurringRunner(ID.bizR).processRecurringInvoices();
-    let blocked = false;
+    let blocked: boolean;
     try {
       blocked = await waitForBlockedInsert('invoices');
     } finally {

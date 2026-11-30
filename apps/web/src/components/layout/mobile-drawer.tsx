@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   X,
   ChevronDown,
@@ -176,12 +177,14 @@ export function MobileDrawer({
     return () => window.removeEventListener("kf:mobile-drawer-open", handler);
   }, [setMobileDrawerOpen]);
 
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeDrawer = () => setMobileDrawerOpen(false);
+  useOverlayLayer(mobileDrawerOpen, drawerRef, closeDrawer);
+
   if (!mobileDrawerOpen) return null;
 
-  const closeDrawer = () => setMobileDrawerOpen(false);
-
   return (
-    <div className="md:hidden fixed inset-0 z-[var(--kf-z-modal)]" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div ref={drawerRef} className="md:hidden fixed inset-0 z-[var(--kf-z-modal)]" role="dialog" aria-modal="true" aria-label="Navigation menu">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

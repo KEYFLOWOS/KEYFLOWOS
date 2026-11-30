@@ -1629,7 +1629,7 @@ describe('KeyCortexQueryPipelineService parsed-command autonomy fails closed', (
     expect(step5.data.outcome).toBe('authority_check_failed_closed');
     expect(toolExecute).not.toHaveBeenCalled();
     expect(executorService.executeBatch).not.toHaveBeenCalled();
-    expect(response.actions.filter((a: any) => a.status === 'success')).toEqual([]);
+    expect((response.actions ?? []).filter((a: any) => a.status === 'success')).toEqual([]);
   });
 
   // ── V1-02 review repair CR-V102-1: approval-required commands ─────────────
@@ -1977,28 +1977,28 @@ describe('KeyCortexQueryPipelineService v2 BatchResult is consumed without legac
     expect(mockActionsService.executeActions).not.toHaveBeenCalled();
     expect(mockActionDetectionService.detectActions).not.toHaveBeenCalled();
     expect(response.actions).toHaveLength(1);
-    expect(response.actions[0]).toMatchObject({
+    expect(response.actions![0]).toMatchObject({
       actionType: 'EXECUTE_TOOL',
       status: 'error',
       requiresApproval: false,
     });
-    expect(response.actions[0].description).toContain('unverified');
-    expect(response.actions[0].error).toContain('not attempted');
+    expect(response.actions![0].description).toContain('unverified');
+    expect(response.actions![0].error).toContain('not attempted');
   });
 
   it('V1-02-BR05 processQuery reports one unverified result, and replays nothing, for an unreadable batch envelope', async () => {
     const t = setup({ detected: [detectedTask] });
     // The legacy array shape the pipeline used to expect.
-    t.executorService.executeBatch.mockImplementation(async (commands: any[]) =>
-      commands.map((command) => ({ command, success: true, data: {} })),
-    );
+    t.executorService.executeBatch.mockImplementation((async (commands: any[]) =>
+      commands.map((command) => ({ command, success: true, data: {} }))
+    ) as never);
 
     const response = await t.run();
 
     expect(mockActionsService.executeActions).not.toHaveBeenCalled();
     expect(response.actions).toHaveLength(1);
-    expect(response.actions[0]).toMatchObject({ actionType: 'EXECUTE_TOOL', status: 'error' });
-    expect(response.actions[0].description).toContain('unverified');
+    expect(response.actions![0]).toMatchObject({ actionType: 'EXECUTE_TOOL', status: 'error' });
+    expect(response.actions![0].description).toContain('unverified');
   });
 
   it('V1-02-BR06 processQuery does not invent results for commands a stopped batch never attempted', async () => {
@@ -2128,9 +2128,9 @@ describe('KeyCortexQueryPipelineService v2 BatchResult is consumed without legac
 
   it('V1-02-ST06 streamQuery yields one unverified result, not a replay, for an unreadable batch envelope', async () => {
     const t = setup({ detected: [detectedTask] });
-    t.executorService.executeBatch.mockImplementation(async (commands: any[]) =>
-      commands.map((command) => ({ command, success: true, data: {} })),
-    );
+    t.executorService.executeBatch.mockImplementation((async (commands: any[]) =>
+      commands.map((command) => ({ command, success: true, data: {} }))
+    ) as never);
 
     const chunks = await t.stream();
 
