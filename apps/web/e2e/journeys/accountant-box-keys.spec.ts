@@ -1,4 +1,4 @@
-import { test, expect, settle } from "./journeys/journey-helpers";
+import { test, expect, settle } from "./journey-helpers";
 
 /**
  * SEND-TO-ACCOUNTANT R1 (board P348; review B, P231 worker, real Chromium, MINOR): with real keyboard input, the

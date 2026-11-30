@@ -1,5 +1,5 @@
-import { test, expect, API_URL, RUN, anonymousContext, settle, type Tenant } from "./journeys/journey-helpers";
-import { offeredPaymentMethods } from "./journeys/journey-text";
+import { test, expect, API_URL, RUN, anonymousContext, settle, type Tenant } from "./journey-helpers";
+import { offeredPaymentMethods } from "./journey-text";
 import type { APIRequestContext, Locator, Page } from "@playwright/test";
 
 /**
