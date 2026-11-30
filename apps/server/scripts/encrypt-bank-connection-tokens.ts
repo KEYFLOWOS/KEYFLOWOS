@@ -46,10 +46,10 @@
  * @keyflow/db build (either mode) or a refused --apply.
  */
 import { Prisma } from '@prisma/client';
-import { db, tokenEncryptionKeySource, ENCRYPTED_FIELDS } from '@keyflow/db';
+import { db, isTokenEncrypted, tokenEncryptionKeySource, ENCRYPTED_FIELDS } from '@keyflow/db';
 
-/** The extension's ciphertext form (packages/db/src/middleware/token-encryption.ts PREFIX). */
-const CIPHER_PREFIX = 'enc:v1:';
+/** The extension's ciphertext prefixes (packages/db/src/middleware/token-encryption.ts). */
+const CIPHER_PREFIXES = ['enc:v1:', 'enc:v2:'] as const;
 
 interface BankConnectionDelegate {
   update(args: { where: { id: string; accessToken: string }; data: { accessToken: string }; select: { id: true } }): Promise<unknown>;
@@ -84,7 +84,8 @@ export type TokenState = 'plaintext' | 'encrypted' | 'none';
 
 export function tokenState(stored: string | null): TokenState {
   if (stored === null || stored === '') return 'none';
-  return stored.startsWith(CIPHER_PREFIX) ? 'encrypted' : 'plaintext';
+  if (isTokenEncrypted(stored) || stored.startsWith('enc:v2:')) return 'encrypted';
+  return 'plaintext';
 }
 
 /** A failure described without the values it carried (Prisma errors can quote the query's arguments). */
@@ -96,13 +97,19 @@ function describeFailure(err: unknown): string {
 
 /**
  * The cipher's own failure, recognised by a positive signal (SEC-V72S-R4-1, COR-V72S-R4-1): Node's AES-GCM
- * authentication failure (a plain Error with that message), or an ERR_CRYPTO_* / ERR_OSSL_* code (a bad IV or tag
- * length). Anything else, a Prisma error or a raw driver or network error, is a failed read.
+ * authentication failure (a plain Error with that message), an ERR_CRYPTO_* / ERR_OSSL_* code (a bad IV or tag
+ * length), or v2 key-ring/malformed-ciphertext rejection. Anything else, a Prisma error or a raw driver or
+ * network error, is a failed read.
  */
 function isDecryptFailure(err: unknown): boolean {
   const e = err as { code?: unknown; message?: unknown };
   if (typeof e?.code === 'string') return /^ERR_(CRYPTO|OSSL)_/.test(e.code);
-  return typeof e?.message === 'string' && e.message === 'Unsupported state or unable to authenticate data';
+  if (typeof e?.message !== 'string') return false;
+  return (
+    e.message === 'Unsupported state or unable to authenticate data' ||
+    e.message === 'Malformed enc:v2 token ciphertext' ||
+    e.message.startsWith('Unknown token encryption key id:')
+  );
 }
 
 const row = (label: string, n: number) => `  ${label.padEnd(24)} ${n}`;
@@ -152,7 +159,11 @@ export async function proveKey(database: Db, fields: Record<string, readonly str
     for (const field of fields[model]) {
       const isJson = isJsonEncryptedField(model, field);
       const candidates = await delegate.findMany({
-        where: { [field]: isJson ? { string_starts_with: CIPHER_PREFIX } : { startsWith: CIPHER_PREFIX } },
+        where: {
+          OR: CIPHER_PREFIXES.map((prefix) => ({
+            [field]: isJson ? { string_starts_with: prefix } : { startsWith: prefix },
+          })),
+        },
         select: { id: true },
         orderBy: { updatedAt: 'desc' },
         take: PROOF_SAMPLE,

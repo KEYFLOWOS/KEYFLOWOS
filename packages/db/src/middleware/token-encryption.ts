@@ -5,6 +5,18 @@ const ALGORITHM = 'aes-256-gcm';
 const PREFIX = 'enc:v1:';
 const V2_PREFIX = 'enc:v2:';
 const VALID_KEY_ID = /^[A-Za-z0-9_-]{1,32}$/;
+const FORBIDDEN_KEY_IDS = new Set([
+  '__proto__',
+  'constructor',
+  'prototype',
+  'toString',
+  'valueOf',
+  'hasOwnProperty',
+]);
+
+function isValidKeyId(kid: string): boolean {
+  return VALID_KEY_ID.test(kid) && !FORBIDDEN_KEY_IDS.has(kid);
+}
 
 function getCrypto() {
   return crypto;
@@ -19,31 +31,39 @@ const KEY_ENV_CHAIN = [
   'JWT_SECRET',
 ] as const;
 
-export type TokenEncryptionKeyVar = (typeof KEY_ENV_CHAIN)[number];
+export type LegacyTokenEncryptionKeyVar = (typeof KEY_ENV_CHAIN)[number];
+export type TokenEncryptionKeyVar = LegacyTokenEncryptionKeyVar | 'TOKEN_ENCRYPTION_KEY_RING';
 
 export interface TokenKeyVersionInfo {
   format: 'plaintext' | 'v1' | 'v2';
   keyId: string | null;
+  needsRotation: boolean;
 }
 
 const DEV_FALLBACK_SECRET = 'dev-only-local-key-not-for-production';
 const CORE_CHAIN_EXTRA_VAR = 'DRIVE_TOKEN_ENCRYPTION_SECRET';
 
 interface ParsedKeyRing {
-  ring: Record<string, string>;
+  ring: Map<string, string>;
   activeKeyId: string;
 }
 
 /**
  * Parses `TOKEN_ENCRYPTION_KEY_RING` (JSON object `{ "<kid>": "<secret>" }`) and
- * `TOKEN_ENCRYPTION_ACTIVE_KEY_ID` when configured. Returns `null` when
- * `TOKEN_ENCRYPTION_KEY_RING` is unset/blank (preserving legacy `enc:v1:` mode).
- * Fails closed on malformed JSON, empty/invalid key IDs, dev-fallback literals,
- * or a missing/unknown active key ID.
+ * `TOKEN_ENCRYPTION_ACTIVE_KEY_ID` when configured. Returns `null` when both
+ * are unset/blank (preserving legacy `enc:v1:` mode).
+ * Fails closed on partial config, malformed JSON, empty/invalid/prototype key IDs,
+ * dev-fallback literals, or a missing/unknown active key ID.
  */
 function parseKeyRing(): ParsedKeyRing | null {
   const rawRing = process.env.TOKEN_ENCRYPTION_KEY_RING?.trim();
-  if (!rawRing) return null;
+  const rawActiveKeyId = process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID?.trim();
+  if (!rawRing) {
+    if (rawActiveKeyId) {
+      throw new Error('TOKEN_ENCRYPTION_ACTIVE_KEY_ID is set without TOKEN_ENCRYPTION_KEY_RING');
+    }
+    return null;
+  }
 
   let parsed: unknown;
   try {
@@ -54,22 +74,22 @@ function parseKeyRing(): ParsedKeyRing | null {
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a non-empty JSON object');
   }
-  const ring: Record<string, string> = {};
+  const ring = new Map<string, string>();
   for (const [kid, secret] of Object.entries(parsed as Record<string, unknown>)) {
-    if (!VALID_KEY_ID.test(kid)) {
+    if (!isValidKeyId(kid)) {
       throw new Error(`Invalid TOKEN_ENCRYPTION_KEY_RING key id: ${kid}`);
     }
     if (typeof secret !== 'string' || !secret.trim() || secret.trim() === DEV_FALLBACK_SECRET) {
       throw new Error(`Invalid TOKEN_ENCRYPTION_KEY_RING secret for key id: ${kid}`);
     }
-    ring[kid] = secret;
+    ring.set(kid, secret);
   }
-  if (Object.keys(ring).length === 0) {
+  if (ring.size === 0) {
     throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must contain at least one key');
   }
 
-  const activeKeyId = (process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID ?? '').trim();
-  if (!activeKeyId || !(activeKeyId in ring)) {
+  const activeKeyId = rawActiveKeyId ?? '';
+  if (!activeKeyId || !isValidKeyId(activeKeyId) || !ring.has(activeKeyId)) {
     throw new Error('TOKEN_ENCRYPTION_ACTIVE_KEY_ID must name an entry present in TOKEN_ENCRYPTION_KEY_RING');
   }
   return { ring, activeKeyId };
@@ -81,7 +101,7 @@ function parseV2Token(value: string): { keyId: string; payload: string } | null 
   if (sep === -1) return null;
   const keyId = value.slice(V2_PREFIX.length, sep);
   const payload = value.slice(sep + 1);
-  if (!VALID_KEY_ID.test(keyId) || !payload) return null;
+  if (!isValidKeyId(keyId) || !payload) return null;
   return { keyId, payload };
 }
 
@@ -90,20 +110,24 @@ export function isTokenEncrypted(ciphertext: string | null | undefined): boolean
 }
 
 export function inspectTokenKeyVersion(value: string | null | undefined): TokenKeyVersionInfo {
-  if (!value) return { format: 'plaintext', keyId: null };
+  if (!value) return { format: 'plaintext', keyId: null, needsRotation: false };
+  let activeKeyId: string | null = null;
+  try {
+    activeKeyId = parseKeyRing()?.activeKeyId ?? null;
+  } catch {
+    activeKeyId = null;
+  }
   const v2 = parseV2Token(value);
-  if (v2) return { format: 'v2', keyId: v2.keyId };
-  if (value.startsWith(PREFIX)) return { format: 'v1', keyId: null };
-  return { format: 'plaintext', keyId: null };
+  if (v2) {
+    return { format: 'v2', keyId: v2.keyId, needsRotation: v2.keyId !== activeKeyId };
+  }
+  if (value.startsWith(PREFIX)) {
+    return { format: 'v1', keyId: null, needsRotation: activeKeyId !== null };
+  }
+  return { format: 'plaintext', keyId: null, needsRotation: true };
 }
 
-/**
- * Which env var this module's key derivation actually consults right now, or
- * null when none is set (or only blank / the in-repo dev fallback literal is
- * set). Derived from the SAME chain getDerivedKey() uses, so a witness can
- * never name a variable the encryption layer no longer honors.
- */
-export function tokenEncryptionKeySource(): TokenEncryptionKeyVar | null {
+function legacyTokenEncryptionKeySource(): LegacyTokenEncryptionKeyVar | null {
   return (
     KEY_ENV_CHAIN.find((k) => {
       const value = process.env[k];
@@ -111,6 +135,24 @@ export function tokenEncryptionKeySource(): TokenEncryptionKeyVar | null {
       return Boolean(trimmed && trimmed !== DEV_FALLBACK_SECRET);
     }) ?? null
   );
+}
+
+/**
+ * Which env var this module's key derivation actually consults right now, or
+ * null when none is set (or only blank / the in-repo dev fallback literal /
+ * malformed key ring is set). Derived from the SAME chain getDerivedKey() and
+ * parseKeyRing() use, so a witness can never name a variable the encryption
+ * layer no longer honors.
+ */
+export function tokenEncryptionKeySource(): TokenEncryptionKeyVar | null {
+  if (process.env.TOKEN_ENCRYPTION_KEY_RING?.trim() || process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID?.trim()) {
+    try {
+      return parseKeyRing() ? 'TOKEN_ENCRYPTION_KEY_RING' : null;
+    } catch {
+      return null;
+    }
+  }
+  return legacyTokenEncryptionKeySource();
 }
 
 // scryptSync is synchronous and deliberately slow; deriving on every token read
@@ -147,7 +189,7 @@ export function isProductionTokenEncryptionEnv(): boolean {
 }
 
 function getDerivedKey(): Buffer {
-  const source = tokenEncryptionKeySource();
+  const source = legacyTokenEncryptionKeySource();
   const secret = source ? process.env[source] : undefined;
   if (!secret) {
     if (isProductionTokenEncryptionEnv()) {
@@ -160,12 +202,20 @@ function getDerivedKey(): Buffer {
   return deriveOnce(secret);
 }
 
-function decryptBufferWithKey(data: Buffer, key: Buffer): string {
+function decryptBufferWithKey(data: Buffer, key: Buffer, aad?: string): string {
+  if (data.length < 32) {
+    const err = new Error('Malformed encrypted token payload') as NodeJS.ErrnoException;
+    err.code = 'ERR_CRYPTO_INVALID_ARG_VALUE';
+    throw err;
+  }
   const { createDecipheriv } = getCrypto();
   const iv = data.subarray(0, 16);
   const tag = data.subarray(16, 32);
   const encrypted = data.subarray(32);
-  const decipher = createDecipheriv(ALGORITHM, key, iv);
+  const decipher = createDecipheriv(ALGORITHM, key, iv, { authTagLength: 16 });
+  if (aad !== undefined) {
+    decipher.setAAD(Buffer.from(aad, 'utf8'));
+  }
   decipher.setAuthTag(tag);
   const decrypted = Buffer.concat([decipher.update(encrypted), decipher.final()]);
   return decrypted.toString('utf8');
@@ -183,14 +233,18 @@ export function encryptToken(plaintext: string | null | undefined): string | nul
 
 /**
  * AES-256-GCM with a random IV. Always encrypts: a prefixed input is sealed like any other.
- * Emits `enc:v2:<activeKid>:` when `TOKEN_ENCRYPTION_KEY_RING` is configured, else `enc:v1:`.
+ * Emits `enc:v2:<activeKid>:` (with AAD bound to `enc:v2:<activeKid>`) when
+ * `TOKEN_ENCRYPTION_KEY_RING` is configured, else `enc:v1:`.
  */
 function seal(plaintext: string): string {
   const { createCipheriv, randomBytes } = getCrypto();
   const keyRing = parseKeyRing();
-  const key = keyRing ? deriveOnce(keyRing.ring[keyRing.activeKeyId]) : getDerivedKey();
+  const key = keyRing ? deriveOnce(keyRing.ring.get(keyRing.activeKeyId)!) : getDerivedKey();
   const iv = randomBytes(16);
-  const cipher = createCipheriv(ALGORITHM, key, iv);
+  const cipher = createCipheriv(ALGORITHM, key, iv, { authTagLength: 16 });
+  if (keyRing) {
+    cipher.setAAD(Buffer.from(`${V2_PREFIX}${keyRing.activeKeyId}`, 'utf8'));
+  }
   const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
   const tag = cipher.getAuthTag();
   const body = Buffer.concat([iv, tag, encrypted]).toString('base64');
@@ -203,12 +257,12 @@ export function decryptToken(ciphertext: string | null | undefined): string | nu
     const parsed = parseV2Token(ciphertext);
     if (!parsed) throw new Error('Malformed enc:v2 token ciphertext');
     const keyRing = parseKeyRing();
-    const secret = keyRing?.ring[parsed.keyId];
+    const secret = keyRing?.ring.get(parsed.keyId);
     if (!secret) {
       throw new Error(`Unknown token encryption key id: ${parsed.keyId}`);
     }
     const data = Buffer.from(parsed.payload, 'base64');
-    return decryptBufferWithKey(data, deriveOnce(secret));
+    return decryptBufferWithKey(data, deriveOnce(secret), `${V2_PREFIX}${parsed.keyId}`);
   }
   if (!ciphertext.startsWith(PREFIX)) return ciphertext;
   const data = Buffer.from(ciphertext.slice(PREFIX.length), 'base64');
@@ -216,12 +270,12 @@ export function decryptToken(ciphertext: string | null | undefined): string | nu
   if (keyRing) {
     // Zero-downtime rotation: try active key, remaining ring keys, then legacy env chain.
     const candidates: string[] = [
-      keyRing.ring[keyRing.activeKeyId],
-      ...Object.entries(keyRing.ring)
+      keyRing.ring.get(keyRing.activeKeyId)!,
+      ...[...keyRing.ring.entries()]
         .filter(([kid]) => kid !== keyRing.activeKeyId)
         .map(([, secret]) => secret),
     ];
-    const legacySource = tokenEncryptionKeySource();
+    const legacySource = legacyTokenEncryptionKeySource();
     const legacySecret = legacySource ? process.env[legacySource] : undefined;
     if (legacySecret && !candidates.includes(legacySecret)) {
       candidates.push(legacySecret);
@@ -241,26 +295,27 @@ export function decryptToken(ciphertext: string | null | undefined): string | nu
 
 /**
  * Re-encrypts a plaintext, `enc:v1:`, or older `enc:v2:<oldKid>:` token under the
- * currently active key. No-op when the value is already encrypted with the active
- * `enc:v2:<activeKid>:` key.
+ * currently active key. Always verifies authenticity of encrypted inputs first;
+ * returns the input unchanged only when it is already validly encrypted with the
+ * active `enc:v2:<activeKid>:` key.
  */
 export function reencryptToken(value: string | null | undefined): string | null {
   if (!value) return value ?? null;
   const keyRing = parseKeyRing();
+  const plaintext = decryptToken(value);
+  if (plaintext === null) return null;
   if (keyRing) {
     const info = inspectTokenKeyVersion(value);
     if (info.format === 'v2' && info.keyId === keyRing.activeKeyId) {
       return value;
     }
   }
-  const plaintext = decryptToken(value);
-  if (plaintext === null) return null;
   return seal(plaintext);
 }
 
-function canDecryptPayload(data: Buffer, secret: string): boolean {
+function canDecryptPayload(data: Buffer, secret: string, aad?: string): boolean {
   try {
-    decryptBufferWithKey(data, deriveOnce(secret));
+    decryptBufferWithKey(data, deriveOnce(secret), aad);
     return true;
   } catch {
     return false;
@@ -285,8 +340,8 @@ export function classifyStoredToken(value: string): TokenEncryptionKeyLabel {
     if (data.length < 32) return 'undecryptable';
     try {
       const keyRing = parseKeyRing();
-      const secret = keyRing?.ring[parsed.keyId];
-      if (secret && canDecryptPayload(data, secret)) return 'current';
+      const secret = keyRing?.ring.get(parsed.keyId);
+      if (secret && canDecryptPayload(data, secret, `${V2_PREFIX}${parsed.keyId}`)) return 'current';
     } catch {
       return 'undecryptable';
     }
@@ -301,7 +356,7 @@ export function classifyStoredToken(value: string): TokenEncryptionKeyLabel {
   try {
     const keyRing = parseKeyRing();
     if (keyRing) {
-      for (const secret of Object.values(keyRing.ring)) {
+      for (const secret of keyRing.ring.values()) {
         if (canDecryptPayload(data, secret)) return 'current';
       }
     }
@@ -309,7 +364,7 @@ export function classifyStoredToken(value: string): TokenEncryptionKeyLabel {
     // Fall through to legacy env chain classification when key ring is malformed.
   }
 
-  const source = tokenEncryptionKeySource();
+  const source = legacyTokenEncryptionKeySource();
   const activeSecret = source ? process.env[source] : undefined;
   if (activeSecret && activeSecret !== DEV_FALLBACK_SECRET) {
     if (canDecryptPayload(data, activeSecret)) return 'current';
@@ -455,7 +510,7 @@ function encryptJsonValue(value: unknown): unknown {
 }
 
 function decryptJsonValue(value: unknown): unknown {
-  if (typeof value !== 'string' || !isTokenEncrypted(value)) return value;
+  if (typeof value !== 'string' || (!value.startsWith(PREFIX) && !value.startsWith(V2_PREFIX))) return value;
   const raw = decryptToken(value);
   if (typeof raw !== 'string') return raw;
   try {

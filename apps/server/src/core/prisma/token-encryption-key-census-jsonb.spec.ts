@@ -53,7 +53,12 @@ describe('SEC-CONNECTOR-TOKEN-ENCRYPTION: token-encryption-key-census & bank key
 
     expect(findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { authData: { string_starts_with: 'enc:v1:' } },
+        where: {
+          OR: [
+            { authData: { string_starts_with: 'enc:v1:' } },
+            { authData: { string_starts_with: 'enc:v2:' } },
+          ],
+        },
       }),
     );
     expect(proof).toEqual({ provenBy: 'IntegrationConnection', decrypted: 1, failed: 0 });
