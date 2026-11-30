@@ -12,9 +12,17 @@
  *   MCD-03  RED-BEFORE  (review R1, correctness MINOR) promotion reads its 50 candidates newest first: with no age
  *                       decay, old accepted rows stay eligible for good, and an unordered take: 50 let the promoted
  *                       value of a key flip between nights once a business has more than 50
+ *   MCD-04  RED-BEFORE  (review R2, correctness MINOR) of two rows promoted into the same key, the newer one's value is
+ *                       what is written: the read is newest first, so the first row per key wins (not the last)
  *   MCD-02  pin         run() still withdraws, resolves conflicts and promotes (the other three steps run)
  */
 import { describe, it, expect, vi } from 'vitest';
+
+const doors = vi.hoisted(() => ({ upsert: vi.fn(async () => ({})) }));
+vi.mock('../ai/ai-memory.service', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../ai/ai-memory.service')>()),
+  upsertAiMemoryDroppingStaleCopies: doors.upsert,
+}));
 import { MemoryConsolidationService } from './memory-consolidation.service';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -34,6 +42,21 @@ function prismaWith() {
 }
 
 describe('P439: consolidation does not decay confidence by age', () => {
+  it('MCD-04 RED-BEFORE: of two rows for the same key, the newer recommendation is the one promoted', async () => {
+    doors.upsert.mockClear();
+    const prisma = prismaWith();
+    const newer = { id: 'cog_new', businessId: 'biz_mcd', userId: null, functionId: 'fn_quotes', recommendation: 'NEWER advice', confidence: 0.95, userResponse: 'accepted', createdAt: new Date(Date.now() - 1 * DAY) };
+    const older = { ...newer, id: 'cog_old2', recommendation: 'OLDER advice', createdAt: new Date(Date.now() - 300 * DAY) };
+    // The promotion read answers newest first, as its orderBy asks.
+    prisma.client.cognitionMemory.findMany.mockImplementation(async (args: { where?: Record<string, unknown>; take?: number }) =>
+      args?.where && 'confidence' in args.where && args.take !== undefined ? [newer, older] : [],
+    );
+    await new MemoryConsolidationService(prisma).run('biz_mcd');
+    const values = doors.upsert.mock.calls.map((call: unknown[]) => (call[3] as { update: { value: string } }).update.value);
+    expect(values.at(-1), 'the value left in the promoted key').toBe('NEWER advice');
+    expect(values, 'an older row overwriting the newer one').not.toContain('OLDER advice');
+  });
+
   it('MCD-03 RED-BEFORE: promotion reads its candidates newest first', async () => {
     const prisma = prismaWith();
     await new MemoryConsolidationService(prisma).run('biz_mcd');
