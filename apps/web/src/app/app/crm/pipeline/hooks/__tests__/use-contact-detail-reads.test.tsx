@@ -50,6 +50,9 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
     const path = pathOf(input);
     sent.push(path);
+    // P31 R2 (S4 review NIT): a retired read answers 404, so on the code before the prune UCD-04 is a clean control (a
+    // plain failed read, no schema error under P297d's gate); UCD-01/02 still see that it was sent.
+    if (RETIRED.test(path)) return new Response(JSON.stringify({ statusCode: 404, message: "Not Found" }), { status: 404, headers: { "Content-Type": "application/json" } });
     return new Response(JSON.stringify(answer(path)), { status: 200, headers: { "Content-Type": "application/json" } });
   }));
 });
