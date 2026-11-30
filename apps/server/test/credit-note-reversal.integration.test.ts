@@ -2165,6 +2165,8 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
   it('CN-36 SEC-CAR-1 W4-CREDIT-AWARE-READERS (D-78; ST-PL04-1 / CR-PL04-2): a credit-note void that commits between mark-paid reading a settled PARTIALLY_CREDITED invoice and its reload is answered 409, not 200 for an invoice that owes again; nothing written, and the retry collects what is owed', async () => {
     const { CommerceService } = await import('../src/modules/commerce/commerce.service');
     const inv = await seedInvoice('car1_race', 'SENT');
+    // D-374 (V1-AR-ACCESS-2, AR-04): the bare-id public view opens an invoice only while it has a live pay link.
+    expect((await createLink(inv)).status).toBe(201);
     expect((await recordPaymentRoute(inv, 70, 'car1_race_pay')).status).toBe(201);
     const note = await createNote(inv, 30);
     expect((await applyNote(note.id)).status).toBe(201);

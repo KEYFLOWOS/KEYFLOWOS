@@ -50,10 +50,10 @@
  *   GET  /commerce/invoices/:invoiceId, GET /payments/invoice/:id/{status,gateways},
  *   POST /payments/create-checkout (invoice payables), anonymous
  *                                                          -> V1-46b: the unknown-id 404 for an invoice whose
- *                                                             own-tenant links are ALL revoked or expired; an
- *                                                             invoice with a live link, or one that never had
- *                                                             a link (release0-journey step 6 pins that one),
- *                                                             keeps the KF-REVENUE-AUTH-PROJECTION-001 answer;
+ *                                                             own-tenant links are ALL revoked or expired, and
+ *                                                             (D-374, V1-AR-ACCESS-2) for one that never had a
+ *                                                             link; an invoice with a live link keeps the
+ *                                                             KF-REVENUE-AUTH-PROJECTION-001 answer;
  *                                                             the operator (authenticated, revenue:read) read
  *                                                             and the tenant-bound routes are unchanged
  *   guards                    -> PublicRateLimitGuard only on every token route (the token is the
@@ -1281,18 +1281,28 @@ describe('revocation holds on the bare-id routes (V1-46b, ST-1)', () => {
     expectUnknownAnswer(asOther, unknownBareRead, 'tenant B owner');
   });
 
-  it('TG-15c: an invoice with a live link, and one that never had a link, keep the bare-id projection (KF-REVENUE-AUTH-PROJECTION-001; release0-journey step 6 pins the never-linked case)', async () => {
-    for (const inv of [ID.invResolver, ID.invNoLink]) {
-      await clearRateLimits();
-      const read = await bareProjection(inv);
-      expect(read.status, `${inv}: read`).toBe(200);
-      expect(read.body).toMatchObject({ id: inv, status: 'SENT', remaining: TOTAL });
-      expectNoPaymentRowsOrEmail(read.body);
-      const status = await bareStatus(inv);
-      expect(status.status, `${inv}: status`).toBe(200);
-      expect(Object.keys(status.body).sort()).toEqual(['currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
-      expect((await bareGateways(inv)).status, `${inv}: gateways`).toBe(200);
-    }
+  it('TG-15c (D-374): an invoice with a live link keeps the bare-id projection; one that never had a link answers the unknown-id 404 on the read, the status, the gateway list and the generic checkout (token links only)', async () => {
+    await clearRateLimits();
+    const read = await bareProjection(ID.invResolver);
+    expect(read.status, `${ID.invResolver}: read`).toBe(200);
+    expect(read.body).toMatchObject({ id: ID.invResolver, status: 'SENT', remaining: TOTAL });
+    expectNoPaymentRowsOrEmail(read.body);
+    const status = await bareStatus(ID.invResolver);
+    expect(status.status, `${ID.invResolver}: status`).toBe(200);
+    expect(Object.keys(status.body).sort()).toEqual(['currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
+    expect((await bareGateways(ID.invResolver)).status, `${ID.invResolver}: gateways`).toBe(200);
+
+    // D-374 (owner ruling, V1-AR-ACCESS-2, AR-04): a customer opens an invoice only through its payment-link token.
+    // Before it, an invoice that never had a link kept the bare-id projection (KF-REVENUE-AUTH-PROJECTION-001).
+    await clearRateLimits();
+    const calls = providerCalls.length;
+    const before = await paymentsOf(ID.invNoLink);
+    expectUnknownAnswer(await bareProjection(ID.invNoLink), unknownBareRead, `${ID.invNoLink}: GET /commerce/invoices/:id`);
+    expectUnknownAnswer(await bareStatus(ID.invNoLink), unknownBareStatus, `${ID.invNoLink}: status`);
+    expectUnknownAnswer(await bareGateways(ID.invNoLink), unknownBareGateways, `${ID.invNoLink}: gateways`);
+    expectUnknownAnswer(await bareCheckout(ID.invNoLink), unknownBareCheckout, `${ID.invNoLink}: create-checkout`);
+    expect(providerCalls.length, 'no provider request').toBe(calls);
+    expect(await paymentsOf(ID.invNoLink)).toEqual(before);
     expect(await linksOf(ID.invNoLink)).toHaveLength(0);
   });
 

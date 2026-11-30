@@ -1328,6 +1328,13 @@ describe('Review repairs: the public status route hides non-shareable invoices (
   });
 
   it('RR-ST3-02: shareable statuses still answer the poll (SENT and PAID)', async () => {
+    // D-374 (V1-AR-ACCESS-2, AR-04): the bare-id poll opens an invoice only while it has a live payment link (token
+    // links only); ID.invSent has one from the fixture, ID.invPaid is given one here.
+    await db.paymentLink.upsert({
+      where: { id: `${P}link_paid_st3` },
+      create: { id: `${P}link_paid_st3`, token: `${P}tok_paid_st3`, invoiceId: ID.invPaid, businessId: ID.bizA, active: true },
+      update: {},
+    });
     const sent = await publicStatus(ID.invSent);
     expect(sent.status).toBe(200);
     expect(sent.body.status).toBe('SENT');
@@ -1435,8 +1442,8 @@ describe('V1-46b: the anonymous bare-id branch closes behind revoked links (D-07
       ['v46b_expired', { active: true, expiresAt: new Date('2020-01-01T00:00:00.000Z') }],
     ] as const) {
       const copy = await createCopy(tag, { status: 'SENT' });
-      // Open while it has no link (the KF-REVENUE-AUTH-PROJECTION-001 answer, unchanged).
-      expect((await publicInvoice(copy)).status, `${tag}: no link yet`).toBe(200);
+      // D-374 (V1-AR-ACCESS-2, AR-04): closed while it has no link too (token links only); it was open here before.
+      expect((await publicInvoice(copy)).status, `${tag}: no link yet`).toBe(404);
       await db.paymentLink.create({ data: { id: `${P}link_${tag}`, token: `${P}tok_${tag}`, invoiceId: copy, businessId: ID.bizA, ...link } });
 
       const view = await publicInvoice(copy);
