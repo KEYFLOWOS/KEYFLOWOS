@@ -141,3 +141,48 @@ describe('D-376 review round 4: need matching and intro drafts', () => {
     expect((await introHarness(2).svc.draftIntroMessage(SOURCE, 'biz_unlisted')).draft).toBe('Hello there');
   });
 });
+
+describe('D-377 review round 5: the intro-draft exception counts only contact from the target', () => {
+  function oneWayHarness(outbound: number, inboundCount: number) {
+    const rows: Record<string, Record<string, unknown>> = {
+      [SOURCE]: { ...profile(SOURCE, true) },
+      biz_unlisted: profile('biz_unlisted', false),
+    };
+    const callAi = vi.fn(async () => ({ content: '{"draft":"Hello there","tone":"warm"}' }));
+    const count = vi.fn(async ({ where }: any) => {
+      if (where.OR) return outbound + inboundCount;
+      if (where.fromBusinessId === 'biz_unlisted' && where.toBusinessId === SOURCE) return inboundCount;
+      if (where.fromBusinessId === SOURCE && where.toBusinessId === 'biz_unlisted') return outbound;
+      return 0;
+    });
+    const prisma = {
+      client: {
+        business: {
+          findUnique: vi.fn(async ({ where }: any) => rows[where.id] ?? null),
+          findFirst: vi.fn(async ({ where }: any) => {
+            const row = rows[where.id];
+            if (!row) return null;
+            return Object.entries(where).every(([k, v]) => k === 'id' || row[k] === v) ? row : null;
+          }),
+        },
+        businessMessage: { count },
+      },
+    };
+    const svc = new BusinessMatchingService(prisma as never, { callAi } as never);
+    const recorded = vi.spyOn(svc, 'recordSuggestionEvent').mockResolvedValue(null);
+    return { svc, callAi, recorded };
+  }
+
+  it('ARB-41 RED-BEFORE: the caller\'s own messages to an unlisted business do not open a draft; the refusal records no suggestion event and calls no model', async () => {
+    const { svc, callAi, recorded } = oneWayHarness(3, 0);
+    await expect(svc.draftIntroMessage(SOURCE, 'biz_unlisted')).rejects.toMatchObject({ status: 404 });
+    expect(callAi).not.toHaveBeenCalled();
+    expect(recorded).not.toHaveBeenCalled();
+  });
+
+  it('ARB-41b control: a message from the unlisted business to the caller opens a draft, and the draft is recorded', async () => {
+    const { svc, recorded } = oneWayHarness(0, 1);
+    expect((await svc.draftIntroMessage(SOURCE, 'biz_unlisted')).draft).toBe('Hello there');
+    expect(recorded).toHaveBeenCalledTimes(1);
+  });
+});
