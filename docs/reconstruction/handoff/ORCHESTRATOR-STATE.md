@@ -67,6 +67,17 @@ waves are even-numbered, Antigravity's odd (the Claude lane now numbers M53 upwa
 | **P419** FU-STORE-DRAWER-LATE-TIMER (CI flake, owner Phase 0) | `pkt/V1-FU-STORE-DRAWER-LATE-TIMER` @ `6e842bc4d` (main `384ab3fd1` merged) | **RETURNED** #273 7268082096; CONFIRMED x2; web 5568/5568 | Same wave |
 | **P317b** Security Scan audit hard-fail (CRITICAL) | `pkt/V1-P317b-AUDIT-HIGH-HARDFAIL` @ `a9f0b9bfe` (on `dd1be01c1`) | **RETURNED** #273 7266685685; CONFIRMED x2; red alone until P305d lands | Same wave, after P305d |
 
+**After M149 — Claude-lane Phase 1 sweep (plan #273 7268687162):**
+- **S1 (security) RETURNED, CONFIRMED x2:** P240 + P241 together on `pkt/V1-FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT` @ `82ed50994` (#273 7269137200), 24 files; compact to RED+FIX per packet before the merge queue.
+- **Next:**
+  - S2 money: P338 + P348 + P262 + P270.
+  - S3 deps: P323, after P305d. P378 is held on its CONTRADICTION.
+  - S4 CRM/shell: P347 + P31 + P243.
+  - S5 copy: P319 + P371 + P327.
+  - S6 copy: P339.
+  - Then web Tier 1: BIZ-SWITCHER, P358, P251, P418, P384, sw.js.
+- **Board cleanup:** 11 stale rows are verified on main and marked merged (`coord/board` `45ea6fcbe`).
+
 **The next Claude wave (closes V1 41 / 41):** wait for M148 (P309e) to merge (Antigravity posts it on #273). Then:
 1. Build `wave/v1-wave-<n>` from that main: merge P305d, then P317b, then P419.
 2. Re-resolve `pnpm-lock.yaml` with `pnpm install` on top of P309e's lockfile. Prove that:
