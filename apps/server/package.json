@@ -108,6 +108,6 @@
     "supertest": "^7.0.0",
     "tsx": "^4.20.6",
     "unplugin-swc": "1.5.1",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.11"
   }
 }
