@@ -114,7 +114,10 @@ export default function LoginForm() {
   const [loading, setLoading] = useState(false);
   // Sweep S5 (D-303): an expired or invalid verification link comes back to this same ?verified=1 with the failure in
   // the fragment (#error=...&error_code=...); then nothing was verified, so the page says the link did not work (an
-  // unverified sign-in then offers a new link) instead of "Email verified!".
+  // unverified sign-in then offers a new link) instead of "Email verified!". The fragment is never sent to the server:
+  // this holds because /auth/login is statically prerendered and LoginForm (useSearchParams, inside page.tsx's
+  // Suspense) renders in the browser only. If the route ever becomes dynamic (headers(), cookies(), a nonce), move this
+  // check into an effect so the server HTML cannot say "Email verified!" for a failed link.
   const verifyLinkFailed = useMemo(() => {
     if (!verified || typeof window === "undefined") return false;
     const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
