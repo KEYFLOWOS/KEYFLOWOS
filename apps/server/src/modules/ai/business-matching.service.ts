@@ -742,13 +742,6 @@ export class BusinessMatchingService {
     const goal = options?.goal ?? 'introduce';
     const source = options?.source ?? 'message_modal';
 
-    void this.recordSuggestionEvent(fromBusinessId, {
-      eventType: 'INTRO_DRAFT_GENERATED',
-      source,
-      targetBusinessId: toBusinessId,
-      metadata: { goal },
-    });
-
     const [from, to] = await Promise.all([
       this.prisma.client.business.findUnique({
         where: { id: fromBusinessId },
@@ -786,12 +779,23 @@ export class BusinessMatchingService {
     } catch (err: any) {
         this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
       }
-    // V1-AR-ACCESS-2 (D-376): a draft to a business that is not in the public
-    // listing needs an existing conversation with it; otherwise the answer is
-    // the 404 of an unknown business, and no draft is built.
-    if (!to.publicListing && priorInteractions === 0) {
-      throw new NotFoundException('Business not found');
+    // V1-AR-ACCESS-2 (D-376, D-377): a draft to a business that is not in the
+    // public listing needs a message from that business to the caller;
+    // otherwise the answer is the 404 of an unknown business, and nothing is
+    // recorded or built.
+    if (!to.publicListing) {
+      const inbound = await this.prisma.client.businessMessage.count({
+        where: { fromBusinessId: toBusinessId, toBusinessId: fromBusinessId },
+      });
+      if (inbound === 0) throw new NotFoundException('Business not found');
     }
+
+    void this.recordSuggestionEvent(fromBusinessId, {
+      eventType: 'INTRO_DRAFT_GENERATED',
+      source,
+      targetBusinessId: toBusinessId,
+      metadata: { goal },
+    });
 
     const sourceSkills = new Set(from.skills.map((s) => s.toLowerCase()));
     const sharedSkills = to.skills.filter((s) => sourceSkills.has(s.toLowerCase())).slice(0, 3);

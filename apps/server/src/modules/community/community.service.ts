@@ -601,6 +601,7 @@ export class CommunityService {
     aiSuggestionSource?: string;
     aiSuggestionScore?: number;
   }) {
+    await this.assertMayContact(fromBusinessId, input.toBusinessId);
     const request = await this.prisma.client.communityQuoteRequest.create({
       data: {
         fromBusinessId,
@@ -707,6 +708,7 @@ export class CommunityService {
     opportunity: string;
     context?: string;
   }) {
+    await this.assertMayContact(fromBusinessId, input.toBusinessId);
     const referral = await this.prisma.client.communityReferral.create({
       data: {
         fromBusinessId,
@@ -795,6 +797,7 @@ export class CommunityService {
     proposedTerms?: string;
     timeline?: string;
   }) {
+    await this.assertMayContact(fromBusinessId, input.toBusinessId);
     const collab = await this.prisma.client.communityCollaboration.create({
       data: {
         fromBusinessId,
@@ -886,6 +889,7 @@ export class CommunityService {
     aiDraftUsed?: boolean;
     aiSuggestionSource?: string;
   }) {
+    await this.assertMayContact(fromBusinessId, input.toBusinessId);
     const threadId = this.generateThreadId(fromBusinessId, input.toBusinessId);
 
     const message = await this.prisma.client.businessMessage.create({
@@ -1012,6 +1016,33 @@ export class CommunityService {
       select: { id: true },
     });
     if (!target) throw new NotFoundException('Business not found');
+  }
+
+  /**
+   * V1-AR-ACCESS-2 (owner ruling D-377): community first contact needs a
+   * target that is listed and not deleted, or one that has already contacted
+   * the caller (a message, quote request, referral, collaboration or
+   * collaboration request from the target to the caller). Anything else,
+   * unknown ids included, is one not-found, answered before anything is written.
+   */
+  private async assertMayContact(callerBusinessId: string, targetBusinessId: string) {
+    const target = await this.prisma.client.business.findFirst({
+      where: { id: targetBusinessId, deletedAt: null },
+      select: { id: true, publicListing: true },
+    });
+    if (target?.publicListing) return;
+    if (target) {
+      const inbound = { fromBusinessId: targetBusinessId, toBusinessId: callerBusinessId };
+      const counts = await Promise.all([
+        this.prisma.client.businessMessage.count({ where: inbound }),
+        this.prisma.client.communityQuoteRequest.count({ where: inbound }),
+        this.prisma.client.communityReferral.count({ where: inbound }),
+        this.prisma.client.communityCollaboration.count({ where: inbound }),
+        this.prisma.client.collaborationRequest.count({ where: inbound }),
+      ]);
+      if (counts.some((n) => n > 0)) return;
+    }
+    throw new NotFoundException('Business not found');
   }
 
   async saveBusiness(businessId: string, savedBusinessId: string, note?: string) {
@@ -1576,6 +1607,7 @@ export class CommunityService {
     input: { type?: string; title: string; message?: string; aiSuggestionSource?: string },
   ) {
     if (fromBusinessId === toBusinessId) return { error: 'Cannot send a request to yourself' };
+    await this.assertMayContact(fromBusinessId, toBusinessId);
 
     const existing = await this.prisma.client.collaborationRequest.findFirst({
       where: {

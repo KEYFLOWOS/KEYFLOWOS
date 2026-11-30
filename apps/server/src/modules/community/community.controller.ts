@@ -719,7 +719,8 @@ export class CommunityController {
   @UseGuards(AuthGuard)
   @Get('community/reputation/:businessId')
   getReputation(@Param('businessId') businessId: string) {
-    return this.reputation.getOrCompute(businessId);
+    // V1-AR-ACCESS-2 (D-376, D-377): unknown, deleted and unlisted answer one empty snapshot.
+    return this.reputation.getPublicSnapshot(businessId);
   }
 
   @UseGuards(AuthGuard)
