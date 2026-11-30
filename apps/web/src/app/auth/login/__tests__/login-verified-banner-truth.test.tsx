@@ -8,6 +8,8 @@
  *
  *   LVB-01  RED-BEFORE  ?verified=1 with an error in the fragment: no "Email verified!"; it says the link did not work,
  *                       and that signing in offers a new one (true: an unverified sign-in shows the resend control)
+ *   LVB-01b pin         (S5 R3, correctness R2-F1) the same with only `error` in the fragment, and with only `error_code`:
+ *                       either key alone is a failed link (each kills a mutant that reads only the other)
  *   LVB-02  pin         ?verified=1 with no error: "Email verified! Sign in to continue."
  *   LVB-03  pin         ?reset=1: "Password updated. Sign in with your new password."
  */
@@ -43,6 +45,16 @@ afterEach(() => {
 describe("the login page's verification banner is true when shown (sweep S5, F1)", () => {
   it("LVB-01 RED-BEFORE: an expired verification link does not say 'Email verified!'", () => {
     at(`/auth/login?verified=1${EXPIRED}`);
+    render(<LoginForm />);
+    expect(screen.queryByText(/Email verified/), "a verified claim for a link that failed").toBeNull();
+    expect(screen.getByText("That verification link didn't work. It may have expired: sign in to get a new one.")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["only error", "#error=access_denied&error_description=Email+link+is+invalid+or+has+expired"],
+    ["only error_code", "#error_code=otp_expired"],
+  ])("LVB-01b pin: a fragment with %s is a failed link too", (_which, fragment) => {
+    at(`/auth/login?verified=1${fragment}`);
     render(<LoginForm />);
     expect(screen.queryByText(/Email verified/), "a verified claim for a link that failed").toBeNull();
     expect(screen.getByText("That verification link didn't work. It may have expired: sign in to get a new one.")).toBeInTheDocument();
