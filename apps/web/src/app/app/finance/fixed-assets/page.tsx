@@ -53,8 +53,28 @@ export default function FixedAssetsPage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchFixedAssets(businessId);
+        if (cancelled) return;
+        const refused = moduleReadRefusal(res, "revenue", "the asset register");
+        setRefusal(refused);
+        setError(!refused && res.error ? res.error : null);
+        setAssets(!res.error && res.data ? (res.data.items ?? []) : []);
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load fixed assets");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleCreate = async () => {
     if (!businessId || !name.trim() || !purchaseDate || !purchaseCost || !usefulLifeMonths) return;
