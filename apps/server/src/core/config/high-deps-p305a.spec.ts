@@ -27,6 +27,16 @@ function parseSemver(v: string): { nums: [number, number, number]; prerelease: b
   return { nums: [maj, min, pat], prerelease: pre.length > 0 };
 }
 
+/**
+ * Packages a later packet removed from the dependency graph entirely. Absence
+ * is allowed for these only; if one comes back it must still meet its floor
+ * (the loop below checks every resolved version), and the root override stays.
+ * - smol-toml: its only path was @vercel/node 5.7 > @vercel/build-utils 13.21 >
+ *   @vercel/python-analysis; P305d moved @vercel/node to 5.10 (build-utils 14,
+ *   which no longer depends on python-analysis) to drop that path's zod 3.22.4.
+ */
+const LEFT_THE_GRAPH = new Set<string>(['smol-toml']);
+
 function atLeast(v: string, min: string): boolean {
   if (!SIMPLE.test(v.trim())) return false;
   const a = parseSemver(v);
@@ -159,7 +169,9 @@ describe('P305a (DEP-HIGH-TRIAGE Wave 1): non-major HIGH advisories patched in l
     const violations: string[] = [];
     for (const [pkg, min] of SINGLE_MAJOR_FLOORS) {
       const versions = parseLockfileVersions(lockContent, pkg);
-      expect(versions.length, `${pkg} expected in pnpm-lock.yaml`).toBeGreaterThan(0);
+      if (!LEFT_THE_GRAPH.has(pkg)) {
+        expect(versions.length, `${pkg} expected in pnpm-lock.yaml`).toBeGreaterThan(0);
+      }
       for (const ver of versions) {
         if (!atLeast(ver, min)) {
           violations.push(`${pkg}@${ver} < ${min}`);

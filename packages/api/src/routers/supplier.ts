@@ -53,8 +53,8 @@ export const supplierRouter: AnyRouter = router({
       businessId: z.string(),
       providerType: z.string().min(1),
       displayName: z.string().min(1),
-      credentials: z.record(z.unknown()).optional(),
-      accountMeta: z.record(z.unknown()).optional(),
+      credentials: z.record(z.string(), z.unknown()).optional(),
+      accountMeta: z.record(z.string(), z.unknown()).optional(),
       syncCapabilities: z.array(z.string()).optional().default([]),
     }))
     .mutation(async ({ input, ctx }) => {
@@ -84,8 +84,8 @@ export const supplierRouter: AnyRouter = router({
       businessId: z.string(),
       connectionId: z.string(),
       displayName: z.string().optional(),
-      credentials: z.record(z.unknown()).optional(),
-      accountMeta: z.record(z.unknown()).optional(),
+      credentials: z.record(z.string(), z.unknown()).optional(),
+      accountMeta: z.record(z.string(), z.unknown()).optional(),
       syncCapabilities: z.array(z.string()).optional(),
       connectionHealth: z.string().optional(),
       isActive: z.boolean().optional(),
@@ -171,7 +171,7 @@ export const supplierRouter: AnyRouter = router({
       businessId: z.string(),
       supplierConnectionId: z.string(),
       externalId: z.string(),
-      rawData: z.record(z.unknown()),
+      rawData: z.record(z.string(), z.unknown()),
       normalizedTitle: z.string().optional(),
       normalizedDescription: z.string().optional(),
       normalizedPrice: z.number().optional(),
@@ -275,7 +275,7 @@ export const supplierRouter: AnyRouter = router({
     .input(z.object({
       businessId: z.string(),
       productId: z.string(),
-      attributes: z.record(z.string()),
+      attributes: z.record(z.string(), z.string()),
       sku: z.string().optional(),
       priceOverride: z.number().optional(),
       imageUrl: z.string().optional(),
@@ -306,7 +306,7 @@ export const supplierRouter: AnyRouter = router({
     .input(z.object({
       businessId: z.string(),
       variantId: z.string(),
-      attributes: z.record(z.string()).optional(),
+      attributes: z.record(z.string(), z.string()).optional(),
       sku: z.string().optional(),
       priceOverride: z.number().optional(),
       imageUrl: z.string().optional(),
@@ -374,7 +374,7 @@ export const supplierRouter: AnyRouter = router({
       sourceCost: z.number().optional(),
       leadTimeDays: z.number().int().optional(),
       moq: z.number().int().optional().default(1),
-      shippingAssumptions: z.record(z.unknown()).optional(),
+      shippingAssumptions: z.record(z.string(), z.unknown()).optional(),
       availabilityState: z.string().optional().default('available'),
       priority: z.number().int().optional().default(1),
     }))

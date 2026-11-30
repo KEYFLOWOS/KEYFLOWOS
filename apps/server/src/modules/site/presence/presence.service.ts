@@ -30,7 +30,7 @@ const heroSection = z.object({
     subheadline: shortStr(400).optional().default(''),
     ctaLabel: shortStr(80).optional().default(''),
     coverImageUrl: urlSchema,
-  }).default({}),
+  }).prefault({}),
 });
 
 const aboutSection = z.object({
@@ -39,19 +39,19 @@ const aboutSection = z.object({
   data: z.object({
     heading: shortStr(120).optional().default('About us'),
     body: shortStr(5000).optional().default(''),
-  }).default({}),
+  }).prefault({}),
 });
 
 const servicesSection = z.object({
   ...baseSection,
   type: z.literal('services'),
-  data: z.object({ heading: shortStr(120).optional().default('Services') }).default({}),
+  data: z.object({ heading: shortStr(120).optional().default('Services') }).prefault({}),
 });
 
 const productsSection = z.object({
   ...baseSection,
   type: z.literal('products'),
-  data: z.object({ heading: shortStr(120).optional().default('Products') }).default({}),
+  data: z.object({ heading: shortStr(120).optional().default('Products') }).prefault({}),
 });
 
 const trustSection = z.object({
@@ -60,7 +60,7 @@ const trustSection = z.object({
   data: z.object({
     heading: shortStr(120).optional().default('Why choose us'),
     items: z.array(shortStr(160)).max(20).optional().default([]),
-  }).default({}),
+  }).prefault({}),
 });
 
 const gallerySection = z.object({
@@ -68,7 +68,7 @@ const gallerySection = z.object({
   type: z.literal('gallery'),
   data: z.object({
     images: z.array(z.string().max(1000)).max(40).optional().default([]),
-  }).default({}),
+  }).prefault({}),
 });
 
 const faqSection = z.object({
@@ -79,7 +79,7 @@ const faqSection = z.object({
       question: shortStr(300),
       answer: shortStr(2000),
     })).max(40).optional().default([]),
-  }).default({}),
+  }).prefault({}),
 });
 
 const contactSection = z.object({
@@ -90,7 +90,7 @@ const contactSection = z.object({
     showWhatsApp: z.boolean().optional().default(true),
     showEmail: z.boolean().optional().default(true),
     showPhone: z.boolean().optional().default(true),
-  }).default({}),
+  }).prefault({}),
 });
 
 const locationSection = z.object({
@@ -99,7 +99,7 @@ const locationSection = z.object({
   data: z.object({
     showMap: z.boolean().optional().default(true),
     showHours: z.boolean().optional().default(true),
-  }).default({}),
+  }).prefault({}),
 });
 
 const customHtmlSection = z.object({
@@ -107,7 +107,7 @@ const customHtmlSection = z.object({
   type: z.literal('custom_html'),
   data: z.object({
     html: shortStr(50_000).optional().default(''),
-  }).default({}),
+  }).prefault({}),
 });
 
 const reviewsSection = z.object({
@@ -121,7 +121,7 @@ const reviewsSection = z.object({
       text: shortStr(2000),
       imageUrl: urlSchema,
     })).max(20).optional().default([]),
-  }).default({}),
+  }).prefault({}),
 });
 
 const sectionSchema = z.discriminatedUnion('type', [
@@ -137,7 +137,7 @@ const presenceSchema = z.object({
     primaryColor: colorSchema,
     secondaryColor: colorSchema,
     fontPairing: shortStr(60).optional(),
-  }).default({}),
+  }).prefault({}),
   sections: z.array(sectionSchema).max(30).default([]),
   seo: z.object({
     metaTitle: shortStr(200).optional(),
@@ -145,7 +145,7 @@ const presenceSchema = z.object({
     socialImageUrl: urlSchema,
     canonicalUrl: shortStr(500).optional(),
     robotsIndex: z.boolean().optional().default(true),
-  }).default({}),
+  }).prefault({}),
   slug: z.string().regex(/^[a-z0-9-]{1,64}$/).optional(),
   customDomain: shortStr(200).optional(),
 });
