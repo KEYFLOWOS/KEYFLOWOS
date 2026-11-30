@@ -18,6 +18,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, within } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 const nav = vi.hoisted(() => ({
   router: { push: vi.fn(), replace: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() },
@@ -58,10 +59,10 @@ beforeEach(() => {
   window.localStorage.clear();
   window.localStorage.setItem("kf_token", "ld-token");
   window.localStorage.setItem("kf_business_id", BIZ);
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
-afterEach(() => {
+afterEach(async () => {
+  await settle(50);
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();

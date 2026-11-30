@@ -27,6 +27,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 // Stable objects, as Next gives them: a new URLSearchParams per call re-runs every effect that depends on it.
 const nav = vi.hoisted(() => ({
@@ -90,7 +91,6 @@ beforeEach(() => {
   window.localStorage.clear();
   window.localStorage.setItem("kf_token", "od-token");
   window.localStorage.setItem("kf_business_id", BIZ);
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal(
     "fetch",
@@ -101,7 +101,7 @@ beforeEach(() => {
       const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
       if (pathname === "/identity/businesses") return json(200, [{ id: BIZ }]);
       if (pathname === "/identity/me") return json(200, { id: "u_od", email: "owner@od.test" });
-      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN] });
+      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN], nextCursor: null, hasMore: false });
       if (pathname === `/crm/businesses/${BIZ}/next-actions`) return json(200, nextActions);
       if (pathname === `/crm/businesses/${BIZ}/contacts/favorites`) return json(200, favorites);
       if (method === "POST" && /\/contacts\/[^/]+\/favorite$/.test(pathname)) {
@@ -112,7 +112,8 @@ beforeEach(() => {
     }),
   );
 });
-afterEach(() => {
+afterEach(async () => {
+  await settle(50);
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -123,6 +124,7 @@ const pagePushes = () => nav.router.push.mock.calls.map(([to]) => String(to)).fi
 async function mount(view: "focus" | "list" | "table" | "kanban" | "data-quality") {
   window.localStorage.setItem("kf_pipeline_view", view);
   render(<AppProviders><ContactsPage /></AppProviders>);
+  await settle(100);
 }
 /** Ada's chip in the favorites strip (the strip's label is "Favorites"). */
 async function favoriteChip() {
@@ -156,7 +158,7 @@ async function chipFor(name: RegExp) {
   const label = await screen.findByText(/^favorites$/i, {}, { timeout: 4000 });
   return within(label.closest(".space-y-2") as HTMLElement).getByRole("button", { name });
 }
-const settleMs = () => new Promise((r) => setTimeout(r, 200));
+const settleMs = () => settle(200);
 
 describe("FU-CONTACTS-OPEN-DOORS round 3: a row's and a chip's own controls keep their keys, and act", () => {
   it.each([

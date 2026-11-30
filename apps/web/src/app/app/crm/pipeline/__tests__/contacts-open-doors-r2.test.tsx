@@ -17,6 +17,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 // Stable objects, as Next gives them: a new URLSearchParams per call re-runs every effect that depends on it.
 const nav = vi.hoisted(() => ({
@@ -77,7 +78,6 @@ beforeEach(() => {
   window.localStorage.clear();
   window.localStorage.setItem("kf_token", "od-token");
   window.localStorage.setItem("kf_business_id", BIZ);
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal(
     "fetch",
@@ -87,14 +87,15 @@ beforeEach(() => {
       const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
       if (pathname === "/identity/businesses") return json(200, [{ id: BIZ }]);
       if (pathname === "/identity/me") return json(200, { id: "u_od", email: "owner@od.test" });
-      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN] });
+      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN], nextCursor: null, hasMore: false });
       if (pathname === `/crm/businesses/${BIZ}/next-actions`) return json(200, nextActions);
       if (pathname === `/crm/businesses/${BIZ}/contacts/favorites`) return json(200, favorites);
       return json(404, { statusCode: 404, message: `not stubbed: ${pathname}` });
     }),
   );
 });
-afterEach(() => {
+afterEach(async () => {
+  await settle(50);
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -105,6 +106,7 @@ const pagePushes = () => nav.router.push.mock.calls.map(([to]) => String(to)).fi
 async function mount(view: "focus" | "list" | "table" | "kanban" | "data-quality") {
   window.localStorage.setItem("kf_pipeline_view", view);
   render(<AppProviders><ContactsPage /></AppProviders>);
+  await settle(100);
 }
 /** Ada's chip in the favorites strip (the strip's label is "Favorites"). */
 async function favoriteChip() {
@@ -135,7 +137,7 @@ describe("FU-CONTACTS-OPEN-DOORS round 2: a door's own controls keep their keys;
       // At 2fe617ad: the row's handler takes the key, prevents its default and opens Ada's page.
       expect(notPrevented, `${control.getAttribute("aria-label")}: the key is not default-prevented`).toBe(true);
     }
-    await new Promise((r) => setTimeout(r, 200));
+    await settle(200);
     expect(pagePushes(), "no navigation from a key on the row's own controls").toEqual([]);
     // Control: the row itself still opens on the key.
     row.focus();
@@ -160,7 +162,7 @@ describe("FU-CONTACTS-OPEN-DOORS round 2: a door's own controls keep their keys;
     const notPrevented = fireEvent.keyDown(remove, { key });
     // At 2fe617ad: the chip's handler takes the key and opens (or selects) Ben.
     expect(notPrevented, "the key is not default-prevented").toBe(true);
-    await new Promise((r) => setTimeout(r, 200));
+    await settle(200);
     expect(pagePushes(), "no navigation").toEqual([]);
     if (view === "list") {
       expect(screen.getAllByRole("option", { name: /baker/i }).some((o) => o.getAttribute("aria-selected") === "true"), "Ben is not selected").toBe(false);

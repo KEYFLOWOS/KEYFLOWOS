@@ -32,6 +32,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 // Stable objects, as Next gives them: a new URLSearchParams per call re-runs every effect that depends on it.
 const nav = vi.hoisted(() => ({
@@ -93,7 +94,6 @@ beforeEach(() => {
   window.localStorage.clear();
   window.localStorage.setItem("kf_token", "od-token");
   window.localStorage.setItem("kf_business_id", BIZ);
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal(
     "fetch",
@@ -103,14 +103,15 @@ beforeEach(() => {
       const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
       if (pathname === "/identity/businesses") return json(200, [{ id: BIZ }]);
       if (pathname === "/identity/me") return json(200, { id: "u_od", email: "owner@od.test" });
-      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN] });
+      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN], nextCursor: null, hasMore: false });
       if (pathname === `/crm/businesses/${BIZ}/next-actions`) return json(200, nextActions);
       if (pathname === `/crm/businesses/${BIZ}/contacts/favorites`) return json(200, favorites);
       return json(404, { statusCode: 404, message: `not stubbed: ${pathname}` });
     }),
   );
 });
-afterEach(() => {
+afterEach(async () => {
+  await settle(50);
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -121,6 +122,7 @@ const pagePushes = () => nav.router.push.mock.calls.map(([to]) => String(to)).fi
 async function mount(view: "focus" | "list" | "table") {
   window.localStorage.setItem("kf_pipeline_view", view);
   render(<AppProviders><ContactsPage /></AppProviders>);
+  await settle(100);
 }
 /** Ada's chip in the favorites strip (the strip's label is "Favorites"). */
 async function favoriteChip() {
@@ -198,7 +200,7 @@ describe("FU-CONTACTS-OPEN-DOORS: every door to a customer on the Customers page
     fireEvent.keyDown(card, { key });
     await waitFor(() => expect(pagePushes()).toEqual([`/app/crm/contacts/${ADA.id}`]), { timeout: 4000 });
     // Nothing else opens it a second time once the key's work is done.
-    await new Promise((r) => setTimeout(r, 200));
+    await settle(200);
     expect(pagePushes()).toEqual([`/app/crm/contacts/${ADA.id}`]);
   });
 
@@ -219,7 +221,7 @@ describe("FU-CONTACTS-OPEN-DOORS: every door to a customer on the Customers page
     await waitFor(() =>
       expect(screen.getAllByRole("option", { name: /baker/i }).some((o) => o.getAttribute("aria-selected") === "true")).toBe(true),
     { timeout: 4000 });
-    await new Promise((r) => setTimeout(r, 200));
+    await settle(200);
     expect(screen.getAllByRole("option", { name: /baker/i }).some((o) => o.getAttribute("aria-selected") === "true"), "selected once, not toggled back").toBe(true);
     expect(pagePushes()).toEqual([]);
   });
