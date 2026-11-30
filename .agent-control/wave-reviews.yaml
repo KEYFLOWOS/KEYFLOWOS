@@ -1,19 +1,20 @@
-wave_branch: "wave/v1-wave-m151"
-reviewed_head: "16470b0c17f5b0974f3bb54c98c3254774c68d09"
+wave_branch: "wave/v1-wave-m152"
+reviewed_head: "bf38a3e41e2278d83c1fe2f7f22f6f80af9c2024"
 control_room_issue: 273
 packets:
-  - "P421"
-  - "P262"
-  - "P270"
+  - "S1-B-SEC-KEYSTORE-ADMIN-GUARD"
+  - "S1-C-SEC-OAUTH-PKCE-REDIS"
+  - "S1-E-V2-BETA-CONVERGENCE-PLAN"
 return_comments:
-  - 7271370286
-  - 7269617773
+  - 7269341815
+  - 7269710197
+  - 7269098366
 reviews:
-  - reviewer_id: "claude-wave-m151-security"
+  - reviewer_id: "antigravity-wave-m152-security-116438b6"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "16470b0c17f5b0974f3bb54c98c3254774c68d09"
-  - reviewer_id: "claude-wave-m151-correctness"
+    reviewed_sha: "bf38a3e41e2278d83c1fe2f7f22f6f80af9c2024"
+  - reviewer_id: "antigravity-wave-m152-correctness-7fda5484"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "16470b0c17f5b0974f3bb54c98c3254774c68d09"
+    reviewed_sha: "bf38a3e41e2278d83c1fe2f7f22f6f80af9c2024"
