@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   ChevronDown,
   CheckCircle2,
@@ -39,6 +40,7 @@ export function ConnectionsDropdown({
   onGmailConnect,
   loading,
 }: ConnectionsDropdownProps) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -173,7 +175,7 @@ export function ConnectionsDropdown({
 
             <div className="border-t border-border px-4 py-3">
               <button
-                onClick={() => { setOpen(false); window.location.href = "/app/key-connect"; }}
+                onClick={() => { setOpen(false); router.push("/app/key-connect"); }}
                 className="flex items-center justify-center gap-2 w-full text-sm font-medium text-[hsl(var(--kf-accent1))] hover:underline transition-colors"
               >
                 <Settings className="w-3.5 h-3.5" />

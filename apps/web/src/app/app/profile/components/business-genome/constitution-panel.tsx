@@ -57,38 +57,64 @@ function isSparse(section: ConstitutionSection): boolean {
   return false;
 }
 
+async function fetchConstitutionData(businessId: string) {
+  const [{ data: latest }, { data: list }, { data: stale }] = await Promise.all([
+    getLatestConstitutionVersion(businessId),
+    getConstitutionVersions(businessId),
+    getConstitutionStaleness(businessId),
+  ]);
+  return {
+    version: latest,
+    versions: list ?? [],
+    staleness: stale,
+  };
+}
+
 export function ConstitutionPanel({ genome }: ConstitutionPanelProps) {
   const businessId = getStoredBusinessId();
   const [version, setVersion] = useState<ConstitutionVersion | null>(null);
   const [versions, setVersions] = useState<ConstitutionVersion[]>([]);
   const [staleness, setStaleness] = useState<ConstitutionStaleness | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (Boolean(businessId) && loadedBusinessId !== businessId);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [changeNotes, setChangeNotes] = useState("");
 
-  const load = async () => {
-    if (!businessId) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
     setError(null);
-    const [{ data: latest }, { data: list }, { data: stale }] = await Promise.all([
-      getLatestConstitutionVersion(businessId),
-      getConstitutionVersions(businessId),
-      getConstitutionStaleness(businessId),
-    ]);
-    setVersion(latest);
-    setVersions(list ?? []);
-    setStaleness(stale);
-    setLoading(false);
+  }
+
+  const load = async () => {
+    if (!businessId) return;
+    setManualLoading(true);
+    setError(null);
+    const result = await fetchConstitutionData(businessId);
+    setVersion(result.version);
+    setVersions(result.versions);
+    setStaleness(result.staleness);
+    setLoadedBusinessId(businessId);
+    setManualLoading(false);
   };
 
   useEffect(() => {
-    void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      const result = await fetchConstitutionData(businessId);
+      if (cancelled) return;
+      setVersion(result.version);
+      setVersions(result.versions);
+      setStaleness(result.staleness);
+      setLoadedBusinessId(businessId);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
 
   const handleGenerate = async () => {

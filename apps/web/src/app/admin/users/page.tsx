@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { Search, Users } from "lucide-react";
 import { fetchAdminUsers, type AdminUser } from "@/lib/api/admin-analytics";
 
@@ -8,28 +8,31 @@ export default function AdminUsers() {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [total, setTotal] = useState(0);
   const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(false);
   const [offset, setOffset] = useState(0);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const limit = 25;
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetchAdminUsers(search || undefined, limit, offset);
-      if (res.data) {
-        setUsers(res.data.items);
-        setTotal(res.data.total);
-      }
-    } catch (e) {
-      console.error("Failed to load users", e);
-    } finally {
-      setLoading(false);
-    }
-  }, [search, offset]);
+  const queryKey = `${search}:${offset}`;
+  const loading = loadedKey !== queryKey;
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchAdminUsers(search || undefined, limit, offset);
+        if (!cancelled && res.data) {
+          setUsers(res.data.items);
+          setTotal(res.data.total);
+        }
+      } catch (e) {
+        console.error("Failed to load users", e);
+      } finally {
+        if (!cancelled) setLoadedKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [search, offset, queryKey]);
 
   return (
     <div className="space-y-4">

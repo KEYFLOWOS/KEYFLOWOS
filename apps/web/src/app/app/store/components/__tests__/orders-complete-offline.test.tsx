@@ -35,7 +35,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
 
 const apiPost = vi.fn();
 const apiGet = vi.fn();
@@ -64,6 +64,7 @@ vi.mock("../hours-editor", () => ({ HoursEditor: () => null }));
 
 import { OrdersPanel } from "../orders-panel";
 import { OperationsMode } from "../operations-mode";
+import { clickAndSettle } from "@/test/settle";
 
 type ApiOrder = Record<string, unknown> & { id: string; orderNumber: string; status: string };
 
@@ -125,7 +126,7 @@ const WORK_MS = 40_000;
 const budget = (waits: number, work = WORK_MS) => waits * WAIT_MS + work;
 
 async function openOrder(orderNumber: string) {
-  fireEvent.click(await screen.findByText(orderNumber, undefined, WAIT));
+  await clickAndSettle(await screen.findByText(orderNumber, undefined, WAIT)); // P297: what the open starts lands inside act
 }
 
 beforeEach(() => {
@@ -175,7 +176,7 @@ describe("store order list: Complete offline on every unpaid cash storefront ord
     const answered = { ...orders[0], status: "CONFIRMED", paymentStatus: "PAID", updatedAt: "2026-11-03T12:00:00.000Z" };
     apiPost.mockResolvedValue({ data: answered, error: null });
     await openOrder("ORD-OCO-1");
-    fireEvent.click(completeOffline()!);
+    await clickAndSettle(completeOffline()!); // P297: the write and the reload land inside act
 
     await waitFor(() => expect(apiPost).toHaveBeenCalledTimes(1), WAIT);
     const [{ path, body }] = apiPost.mock.calls[0] as [{ path: string; body?: Record<string, unknown> }];
@@ -206,7 +207,7 @@ describe("store order list: Complete offline on every unpaid cash storefront ord
     render(<OrdersPanel />);
     await openOrder("ORD-OCO-1");
 
-    fireEvent.click(completeOffline()!);
+    await clickAndSettle(completeOffline()!); // P297: the write and the reload land inside act
 
     await waitFor(() => expect(toastError).toHaveBeenCalledWith(expect.stringMatching(/revenue requires write access/)), WAIT);
     expect(completeOffline(), "still unpaid: the action stays").not.toBeNull();
@@ -232,10 +233,11 @@ describe("store order list: Complete offline reaches orders outside the latest p
     const searchSent = () => apiGet.mock.calls.some(([p]) => String(p).includes("search=OLD-500"));
     vi.useFakeTimers();
     try {
-      fireEvent.change(screen.getByLabelText("Search orders"), { target: { value: "OLD-500" } });
-      await vi.advanceTimersByTimeAsync(299);
+      // Sweep S5 (P297d gate): the change and the clock run inside act, so the search's answer lands inside it too.
+      act(() => { fireEvent.change(screen.getByLabelText("Search orders"), { target: { value: "OLD-500" } }); });
+      await act(async () => { await vi.advanceTimersByTimeAsync(299); });
       expect(searchSent(), "not sent before the 300 ms debounce").toBe(false);
-      await vi.advanceTimersByTimeAsync(1);
+      await act(async () => { await vi.advanceTimersByTimeAsync(1); });
       expect(searchSent(), "the search went to the server at 300 ms").toBe(true);
     } finally {
       vi.useRealTimers();
@@ -248,7 +250,7 @@ describe("store order list: Complete offline reaches orders outside the latest p
     expect(searched.some((p) => p.includes("search=OLD-500")), "the search went to the server").toBe(true);
 
     apiPost.mockResolvedValue({ data: { ...older, status: "CONFIRMED", paymentStatus: "PAID" }, error: null });
-    fireEvent.click(completeOffline()!);
+    await clickAndSettle(completeOffline()!); // P297: the write and the reload land inside act
     await waitFor(() => expect(apiPost).toHaveBeenCalledTimes(1), WAIT);
     expect((apiPost.mock.calls[0] as [{ path: string }])[0].path).toBe(`/site/businesses/${BIZ}/orders/ord_oco_500/complete-offline`);
     await waitFor(() => expect(completeOffline()).toBeNull(), WAIT);
@@ -284,7 +286,7 @@ async function renderOperations(orders: ApiOrder[]) {
       hoursSaving={false}
     />,
   );
-  fireEvent.click(screen.getByRole("button", { name: /Load Orders/i }));
+  await clickAndSettle(screen.getByRole("button", { name: /Load Orders/i })); // P297: the orders read lands inside act
 }
 
 describe("Operations snapshot keeps the marketplace vocabulary's active orders (G6PUB-RC1-2)", () => {

@@ -30,6 +30,7 @@ import { AiContentPanel } from "../components/ai-content-panel";
 import { AiHeroCopyPanel } from "../components/ai-hero-copy-panel";
 import { CatalogMode } from "../components/catalog-mode";
 import { useStoreAiHub, generateStoreSuggestions } from "../hooks/use-store-ai-hub";
+import { settle } from "@/test/settle";
 
 afterEach(() => cleanup());
 
@@ -38,7 +39,7 @@ async function generate(label: string) {
   fireEvent.click(screen.getByText(label));
   await screen.findByText(/Generating/);
   await waitFor(() => expect(screen.queryByText(/Generating/)).toBeNull(), { timeout: 4000 });
-  await new Promise((r) => setTimeout(r, 50));
+  await settle(50); // P297: the wait runs inside act
 }
 const suggestions = (data: Record<string, unknown>) =>
   generateStoreSuggestions({ businessId: "biz_1", activeView: "catalog", customData: { storeEnabled: true, hasHeroHeadline: true, hasHeroCta: true, storeProducts: [], storeServices: [], ...data } } as never);

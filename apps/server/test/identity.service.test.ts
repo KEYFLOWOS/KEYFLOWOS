@@ -75,7 +75,7 @@ const blueprintMock = {
 describe('IdentityService', () => {
   it('creates and lists businesses scoped by owner', async () => {
     const prisma = new PrismaMock();
-    const service = new IdentityService(prisma as unknown as PrismaService, blueprintMock);
+    const service = new IdentityService(prisma as unknown as PrismaService, blueprintMock, undefined as never);
 
     await service.createBusiness({ name: 'Acme', ownerId: 'user_1' });
     await service.createBusiness({ name: 'Beta', ownerId: 'user_2' });
@@ -91,7 +91,7 @@ describe('IdentityService', () => {
 
   it('gives each new business exactly one founding OWNER membership', async () => {
     const prisma = new PrismaMock();
-    const service = new IdentityService(prisma as unknown as PrismaService, blueprintMock);
+    const service = new IdentityService(prisma as unknown as PrismaService, blueprintMock, undefined as never);
 
     const business = await service.createBusiness({ name: 'Acme', ownerId: 'user_1' });
 
@@ -104,7 +104,7 @@ describe('IdentityService', () => {
     // The behaviour change this packet exists for. Under the previous
     // ownerId-only predicate this returned an empty list.
     const prisma = new PrismaMock();
-    const service = new IdentityService(prisma as unknown as PrismaService, blueprintMock);
+    const service = new IdentityService(prisma as unknown as PrismaService, blueprintMock, undefined as never);
 
     const business = await service.createBusiness({ name: 'Acme', ownerId: 'user_1' });
     prisma.addMembership('staff_1', business.id, 'STAFF');

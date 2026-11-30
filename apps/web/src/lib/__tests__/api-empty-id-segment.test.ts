@@ -387,7 +387,8 @@ describe("SEC-D11-1 on the real wire: what reaches the server is judged, not the
     server = http.createServer((req, res) => {
       wire.push({ method: req.method ?? "", url: req.url ?? "" });
       res.writeHead(200, { "Content-Type": "application/json" });
-      res.end("{}");
+      // P297: the contact detail read answers its real shape (fetchContactDetail validates it; {} is logged as a miss)
+      res.end(/\/contacts\/[^/?#]+$/.test(new URL(req.url ?? "/", "http://x").pathname) ? JSON.stringify({ contact: null, events: [], notes: [], tasks: [] }) : "{}");
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
     origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -396,7 +397,6 @@ describe("SEC-D11-1 on the real wire: what reaches the server is judged, not the
   beforeEach(() => {
     window.localStorage.clear();
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
     // Only the origin is swapped: the path reaches the real URL parser untouched.
     vi.stubGlobal("fetch", (input: string, init?: RequestInit) => realFetch(String(input).replace(api.API_BASE, origin), init));
   });

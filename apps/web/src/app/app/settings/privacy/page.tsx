@@ -30,37 +30,41 @@ const STATUS_TONE: Record<string, string> = {
 };
 
 export default function PrivacySettingsPage() {
-  const [activeBusinessId, setActiveBusinessId] = useState<string | null>(null);
-  useEffect(() => { setActiveBusinessId(getStoredBusinessId()); }, []);
+  const [activeBusinessId] = useState<string | null>(() => getStoredBusinessId());
   const [settings, setSettings] = useState<PrivacySettings | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(activeBusinessId));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [graceDays, setGraceDays] = useState(7);
   const [defaultReason, setDefaultReason] = useState("");
 
-  const load = async () => {
+  useEffect(() => {
     if (!activeBusinessId) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await apiGet<PrivacySettings>(
-        `/crm/businesses/${activeBusinessId}/privacy-settings`,
-      );
-      if (res.error || !res.data) throw new Error(res.error || "Failed to load privacy settings");
-      const data = res.data;
-      setSettings(data);
-      setGraceDays(data.forgetGraceDays);
-      setDefaultReason(data.defaultForgetReason ?? "");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { void load(); }, [activeBusinessId]);
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await apiGet<PrivacySettings>(
+          `/crm/businesses/${activeBusinessId}/privacy-settings`,
+        );
+        if (cancelled) return;
+        if (res.error || !res.data) throw new Error(res.error || "Failed to load privacy settings");
+        const data = res.data;
+        setError(null);
+        setSettings(data);
+        setGraceDays(data.forgetGraceDays);
+        setDefaultReason(data.defaultForgetReason ?? "");
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : String(err));
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBusinessId]);
 
   const save = async () => {
     if (!activeBusinessId) return;

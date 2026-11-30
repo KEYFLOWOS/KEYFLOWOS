@@ -371,7 +371,7 @@ describe('MEM-CLASS-COLUMNS R1 regressions', () => {
       temporalFlowEvent: { findMany: vi.fn().mockResolvedValue([]) },
     };
     const prisma = { client: { ...tx, $transaction: vi.fn(async (fn: any) => fn(tx)) } } as any;
-    const service = new TemporalFlowMemoryService(prisma);
+    const service = new TemporalFlowMemoryService(prisma, undefined as never);
 
     await service.updateMemory('biz_1', 'tfm_gen', { moduleScope: ['revenue'] });
     expect(updateMock).toHaveBeenLastCalledWith(

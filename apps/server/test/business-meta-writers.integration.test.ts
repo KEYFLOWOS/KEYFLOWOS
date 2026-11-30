@@ -437,7 +437,7 @@ beforeAll(async () => {
   const prisma = pausing.service as any;
   site = new SiteService(prisma, {} as any);
   plainSite = new SiteService({ client: db } as any, {} as any);
-  marketplace = new MarketplaceService(prisma, {} as any, {} as any, new EventEmitter2(), {} as any);
+  marketplace = new MarketplaceService(prisma, {} as any, {} as any, new EventEmitter2(), {} as any, undefined as never);
   whatsapp = new WhatsAppService(prisma, new EventEmitter2(), {} as any, {} as any, {} as any);
   // FOLLOW3-D13 writers. Their other collaborators (CRM timeline, business
   // events, AI usage, catalog, blueprint, demo seeder, CRM, public events) are
@@ -452,7 +452,7 @@ beforeAll(async () => {
   // W3-D13b-META-WRITERS writers. CrmAiService's other collaborators (AI
   // usage, sequences, lists, timeline) are not on saveGuidelines' path.
   salesTeam = new SalesTeamService(prisma);
-  crmAi = new CrmAiService(prisma, {} as any, {} as any, {} as any, {} as any);
+  crmAi = new CrmAiService(prisma, {} as any, {} as any, {} as any, {} as any, undefined as never);
   gamificationSvc = new GamificationService(prisma);
 
   await cleanup(); // in case a prior run aborted
@@ -623,8 +623,11 @@ describe('FOLLOW3-D12 the public storefront event under a flood (review D12-ST-1
     const PgPool = createRequire(fromDb.resolve('pg'))('pg-pool');
     const original = PgPool.prototype.connect;
     let seen: any;
+    const recordPool = (pool: unknown) => {
+      seen ??= pool;
+    };
     PgPool.prototype.connect = function (this: unknown, ...args: unknown[]) {
-      seen ??= this;
+      recordPool(this);
       return original.apply(this, args);
     };
     try {
@@ -899,10 +902,10 @@ describe('FOLLOW3-D13 the remaining metaData writers read and write under the bu
       );
       const meta = await storedMeta();
       const lost: string[] = [];
-      if (!((meta.leadMagnets ?? []) as Array<{ id: string }>).some((m) => m.id === magnet.id)) lost.push('lead magnet (metaData.leadMagnets)');
+      if (!((meta.leadMagnets ?? []) as Array<{ id: string }>).some((m) => m.id === (magnet as { id: string }).id)) lost.push('lead magnet (metaData.leadMagnets)');
       if (meta.autopilot?.quietHoursStart !== '21:00') lost.push('autopilot settings (metaData.autopilot)');
       expect(lost, 'writes lost to the interleaving').toEqual([]);
-      expect(writerResult.quietHoursStart).toBe('21:00');
+      expect((writerResult as { quietHoursStart?: string }).quietHoursStart).toBe('21:00');
       expect(meta.stripeSecretKey).toBe(STRIPE_SECRET);
       expect(order, 'the lead-magnet write waited for the settings save\'s row lock').toBe('waiting');
     } finally {
@@ -970,7 +973,7 @@ describe('FOLLOW3-D13 the remaining metaData writers read and write under the bu
       expect(writerResult).toMatchObject({ snoozed: true });
       const meta = await storedMeta();
       expect(has(meta, 'stripeSecretKey'), 'the cleared stripeSecretKey stored again by the snooze').toBe(false);
-      expect(meta.snoozedNudges?.products).toBe(writerResult.until);
+      expect(meta.snoozedNudges?.products).toBe((writerResult as { until?: unknown }).until);
       expect(order, 'the PATCH waited for the snooze\'s row lock').toBe('waiting');
     } finally {
       await reset();

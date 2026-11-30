@@ -229,13 +229,14 @@ describe('V1-81 review repairs: the KEY doors to the money reports need revenue:
   });
 
   it.each(REPORT_TOOLS)('A7-SEC-1: a JobRole without revenue:read does not reach %s; revenue:read does', (tool) => {
-    for (const permissions of [
+    const permissionCases: Array<Record<string, string>> = [
       { finance: 'read' },
       { finance: 'admin', expenses: 'admin' },
       { analytics: 'admin' },
       { revenue: 'none', finance: 'admin' },
       { Revenue: 'read' },
-    ]) {
+    ];
+    for (const permissions of permissionCases) {
       expect(reaches(permissions, tool), `${JSON.stringify(permissions)} -> ${tool}`).toBe(false);
     }
     expect(reaches({ revenue: 'read' }, tool)).toBe(true);

@@ -75,6 +75,7 @@ import RecurringExpensesPanel from "../components/recurring-expenses-panel";
 import { ExpenseFormSideSheet } from "../components/expense-form-sidesheet";
 import { useExpensesData } from "../components/use-expenses-data";
 import { renderHook } from "@testing-library/react";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS: Record<string, ExpenseCategory[]> = {
@@ -203,7 +204,7 @@ const SHEET: SheetSite[] = [
   {
     name: "Extract with AI (reply and catch)", call: () => client.extractReceipt,
     mount: () => mountSheet({ editingExpense: expense({ status: "PAID", receiptUrl: "https://drive.google.com/file/d/abc/view" }) }),
-    go: async () => { fireEvent.click(screen.getAllByRole("button").find((b) => /Extract with AI/.test(b.textContent ?? ""))!); },
+    go: async () => { await clickAndSettle(screen.getAllByRole("button").find((b) => /Extract with AI/.test(b.textContent ?? ""))!); },
     answer: () => ok({ invoiceData: { total: 99, lineItems: [{ description: "A toner" }] }, confidence: 0.9 }), outcomes: ["answers", "throws"],
   },
 ];
@@ -264,6 +265,9 @@ describe("R21-3: the recurring panel, re-rendered A -> B", () => {
     await screen.findByRole("button", { name: /Run Now/i });
     ws.bid = "biz_B";
     view.rerender(el("biz_B"));
+    // P297: what the switch started (B's read going out) lands inside act; B's read never answers, so this is still
+    // the time before it does
+    await settle();
     expect(screen.queryByText(/no recurring expenses/i), "B shows 'No recurring expenses' before its read answers").toBeNull();
     expect(screen.queryByRole("button", { name: "Add Recurring Expense" })).toBeNull();
   });

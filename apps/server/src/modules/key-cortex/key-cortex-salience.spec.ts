@@ -438,7 +438,7 @@ describe('it cannot flood, stall or act', () => {
 
   it('survives a database failure', async () => {
     const { svc, prisma } = make();
-    prisma.client.$queryRaw = vi.fn(() => Promise.reject(new Error('locked')));
+    prisma.client.$queryRaw.mockRejectedValue(new Error('locked'));
 
     await expect(svc.rank('biz_1')).resolves.toEqual([]);
   });
@@ -448,7 +448,7 @@ describe('it cannot flood, stall or act', () => {
     prisma.client.business.findMany = vi.fn(() =>
       Promise.resolve([{ id: 'biz_1' }, { id: 'biz_2' }]),
     );
-    prisma.client.$queryRaw = vi.fn(() => Promise.reject(new Error('locked')));
+    prisma.client.$queryRaw.mockRejectedValue(new Error('locked'));
 
     await expect(svc.scheduledAppraisal()).resolves.toBeUndefined();
   });

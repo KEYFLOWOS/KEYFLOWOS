@@ -390,7 +390,7 @@ describe('RR-MCP-TENANT-BOUND (D-261, D-262): the MCP bridge serves a business o
       { ...SERVER, key: 'wsscheme', url: 'ws://mcp.v91a.invalid/mcp', businessIds: [BIZ_A] },
     ];
     setServers([...bad, { ...SERVER, key: 'plainhttp', url: 'http://mcp.v91a.invalid/mcp', businessIds: [BIZ_A] }]);
-    expect(loadMcpServerConfigs((m) => errorLog(m)).map((c) => c.key)).toEqual(['plainhttp']);
+    expect(loadMcpServerConfigs((m) => (errorLog as unknown as (msg: string) => void)(m)).map((c) => c.key)).toEqual(['plainhttp']);
     for (const { key } of bad) {
       expect(errorLines().some((l) => l.includes(`"${key}"`) && /url/.test(l)), `no error log for ${key}`).toBe(true);
     }

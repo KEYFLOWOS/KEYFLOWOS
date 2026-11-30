@@ -84,8 +84,29 @@ export default function ApprovalDetailPage() {
   }, [businessId, id]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId || !id) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [res, team] = await Promise.all([
+          fetchApprovalRequest(businessId, id),
+          fetchTeamMembers(businessId),
+        ]);
+        if (res.error) throw new Error(res.error);
+        if (!cancelled) {
+          setReq(res.data ?? null);
+          setMembers(team);
+        }
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load approval request");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, id]);
 
   const getApproverName = (approverId: string) => {
     const member = members.find((m) => m.userId === approverId || m.id === approverId);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useMemo, useRef } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Store } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -61,20 +61,16 @@ export default function StorePage() {
   const s = useStoreData();
   const ai = useStoreAiHub();
   // NAV-A3 (BUG-078): a linked tab is the first tab drawn, so the page does not flash Overview and slide over.
-  const [activeTab, setActiveTab] = useState<TabKey>(() => tabFromParam(searchParams.get("tab")) ?? "overview");
+  const urlTab = tabFromParam(searchParams.get("tab"));
+  const [activeTab, setActiveTab] = useState<TabKey>(() => urlTab ?? "overview");
+  const [prevUrlTab, setPrevUrlTab] = useState<TabKey | null>(urlTab);
+  if (urlTab !== prevUrlTab) {
+    setPrevUrlTab(urlTab);
+    if (urlTab) setActiveTab(urlTab);
+  }
   const [dir, setDir] = useState(0);
-  const initRef = useRef(false);
   const { setCurrentMeta } = useNavigationContext();
   useReturnNavigation({ restoreScrollOnMount: true });
-
-  useEffect(() => {
-    if (initRef.current) return;
-    const tab = tabFromParam(searchParams.get("tab"));
-    if (tab) {
-      setActiveTab(tab);
-      initRef.current = true;
-    }
-  }, [searchParams]);
 
   const productCount = s.commerceProducts.length;
   const serviceCount = s.services.length;

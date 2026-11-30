@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Clock, Plus, Trash2 } from "lucide-react";
 import { apiGet, apiPost, apiDelete } from "@/lib/api";
 
@@ -32,29 +32,65 @@ interface Props {
  */
 export function TimeLogWidget({ businessId, refType, refId, accentColor = "#10b981" }: Props) {
   const [entries, setEntries] = useState<TimeCostEntry[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
   const [adding, setAdding] = useState(false);
   const [minutes, setMinutes] = useState("");
   const [costRate, setCostRate] = useState("");
   const [notes, setNotes] = useState("");
+  const reqSeqRef = useRef(0);
+  const queryKey = businessId && refId ? `${businessId}:${refType}:${refId}` : null;
+  const loading = queryKey !== null && (loadedKey !== queryKey || reloading);
 
   const reload = async () => {
-    setLoading(true);
-    const res = await apiGet<{ entries: TimeCostEntry[] } | TimeCostEntry[]>(
-      `/commerce/businesses/${businessId}/time-cost/by-ref/${refType}/${refId}`,
-    );
-    const data = res.data;
-    if (Array.isArray(data)) setEntries(data);
-    else if (data && Array.isArray((data as { entries?: TimeCostEntry[] }).entries)) {
-      setEntries((data as { entries: TimeCostEntry[] }).entries);
-    } else setEntries([]);
-    setLoading(false);
+    if (!queryKey) return;
+    const seq = ++reqSeqRef.current;
+    setReloading(true);
+    try {
+      const res = await apiGet<{ entries: TimeCostEntry[] } | TimeCostEntry[]>(
+        `/commerce/businesses/${businessId}/time-cost/by-ref/${refType}/${refId}`,
+      );
+      if (seq !== reqSeqRef.current) return;
+      const data = res.data;
+      if (Array.isArray(data)) setEntries(data);
+      else if (data && Array.isArray((data as { entries?: TimeCostEntry[] }).entries)) {
+        setEntries((data as { entries: TimeCostEntry[] }).entries);
+      } else setEntries([]);
+    } finally {
+      if (seq === reqSeqRef.current) {
+        setLoadedKey(queryKey);
+        setReloading(false);
+      }
+    }
   };
 
   useEffect(() => {
-    if (businessId && refId) void reload();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [businessId, refId, refType]);
+    if (!businessId || !refId || !queryKey) return;
+    let cancelled = false;
+    const seq = ++reqSeqRef.current;
+    (async () => {
+      try {
+        const res = await apiGet<{ entries: TimeCostEntry[] } | TimeCostEntry[]>(
+          `/commerce/businesses/${businessId}/time-cost/by-ref/${refType}/${refId}`,
+        );
+        if (cancelled || seq !== reqSeqRef.current) return;
+        const data = res.data;
+        if (Array.isArray(data)) setEntries(data);
+        else if (data && Array.isArray((data as { entries?: TimeCostEntry[] }).entries)) {
+          setEntries((data as { entries: TimeCostEntry[] }).entries);
+        } else setEntries([]);
+      } finally {
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedKey(queryKey);
+          setReloading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, refId, refType, queryKey]);
 
   const totalMinutes = entries.reduce((s, e) => s + e.minutes, 0);
   const totalCost = entries.reduce((s, e) => s + (Number(e.costAmount) || 0), 0);

@@ -72,6 +72,39 @@ interface ContactDetailInfoProps {
   businessId?: string | null;
 }
 
+function ToggleChip({
+  active,
+  onClick,
+  activeClass,
+  inactiveClass,
+  icon: Icon,
+  label,
+  saving,
+}: {
+  active: boolean;
+  onClick: () => void;
+  activeClass: string;
+  inactiveClass: string;
+  icon: typeof Megaphone;
+  label: string;
+  saving: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={saving}
+      aria-pressed={active}
+      className={`inline-flex items-center gap-1 text-xs px-2 py-1 rounded-lg border transition-colors disabled:opacity-60 ${active ? activeClass : inactiveClass}`}
+      title={`Click to ${active ? "disable" : "enable"} ${label}`}
+    >
+      <Icon className="w-3 h-3" />
+      {label}
+      <span className={`ml-1 inline-block w-2 h-2 rounded-full ${active ? "bg-current" : "bg-current opacity-30"}`} />
+    </button>
+  );
+}
+
 export function ContactDetailInfo({
   contact,
   relatedContacts,
@@ -322,31 +355,6 @@ export function ContactDetailInfo({
     customFieldValues?.length ||
     (relatedContacts && relatedContacts.length > 0) ||
     (contact.tags && contact.tags.length > 0)
-  );
-
-  const ToggleChip = ({
-    active, onClick, activeClass, inactiveClass, icon: Icon, label, saving,
-  }: {
-    active: boolean;
-    onClick: () => void;
-    activeClass: string;
-    inactiveClass: string;
-    icon: typeof Megaphone;
-    label: string;
-    saving: boolean;
-  }) => (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={saving}
-      aria-pressed={active}
-      className={`inline-flex items-center gap-1 text-xs px-2 py-1 rounded-lg border transition-colors disabled:opacity-60 ${active ? activeClass : inactiveClass}`}
-      title={`Click to ${active ? "disable" : "enable"} ${label}`}
-    >
-      <Icon className="w-3 h-3" />
-      {label}
-      <span className={`ml-1 inline-block w-2 h-2 rounded-full ${active ? "bg-current" : "bg-current opacity-30"}`} />
-    </button>
   );
 
   return (

@@ -30,7 +30,7 @@ function txRecorder() {
         calls.push('business.create');
         return { id: 'biz-new', ...data };
       }),
-      findFirst: vi.fn(async () => {
+      findFirst: vi.fn(async (): Promise<{ id: string; name: string } | null> => {
         calls.push('business.findFirst');
         return null;
       }),
@@ -274,7 +274,7 @@ describe('IdentityService bootstrap workspace — atomicity and convergence', ()
 
 describe('IdentityService.listBusinesses — Membership-first discovery', () => {
   it('matches on Membership only: the ownerId compatibility arm is gone (W10-OWNER-MEMBERSHIP, D-104)', async () => {
-    const findMany = vi.fn(async () => []);
+    const findMany = vi.fn(async (_q: { where: Record<string, unknown> }) => []);
     const service = buildIdentity({ business: { findMany } });
 
     await service.listBusinesses('user-1');
@@ -287,7 +287,7 @@ describe('IdentityService.listBusinesses — Membership-first discovery', () => 
     // The pre-packet predicate was `{ ownerId, deletedAt: null }` with no OR at
     // all, which returned an empty list for every non-owner member. Since D-104
     // ownerId is no arm at all.
-    const findMany = vi.fn(async () => []);
+    const findMany = vi.fn(async (_q: { where: Record<string, unknown> }) => []);
     const service = buildIdentity({ business: { findMany } });
 
     await service.listBusinesses('user-1');

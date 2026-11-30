@@ -233,12 +233,13 @@ export default function InvoicesPanel({
     onPrefillApplied?.();
   }, [prefillContactId, prefillItems, prefillToken, prefillInvoice, onPrefillApplied]);
   const [invoiceStatusFilter, setInvoiceStatusFilter] = useState<string>(initialStatusFilter ?? "ALL");
-
-  useEffect(() => {
+  const [prevInitialStatusFilter, setPrevInitialStatusFilter] = useState(initialStatusFilter);
+  if (initialStatusFilter !== prevInitialStatusFilter) {
+    setPrevInitialStatusFilter(initialStatusFilter);
     if (initialStatusFilter) {
       setInvoiceStatusFilter(initialStatusFilter);
     }
-  }, [initialStatusFilter]);
+  }
   const [invoiceSearch, setInvoiceSearch] = useState("");
   const [sortKey, setSortKey] = useState<BillingSortKey>("date-desc");
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
@@ -316,7 +317,7 @@ export default function InvoicesPanel({
     } else {
       toast.error(error ?? "Bulk action failed");
     }
-  }, [businessId, selectedIds, invoices, setInvoices]);
+  }, [businessId, selectedIds, invoices, setInvoices, clearSelection]);
 
   const handleBulkDelete = useCallback(async () => {
     setConfirmState({
@@ -568,7 +569,9 @@ export default function InvoicesPanel({
       if (data) {
         createKeyRef.current = null;
         if (invoiceTaskIdRef.current) { markTaskCompleted(invoiceTaskIdRef.current); invoiceTaskIdRef.current = null; }
-        setInvoices((prev) => [data, ...prev]);
+        // P297: the answer can be an invoice the list already holds (an idempotent replay returns the invoice its key
+        // made; a list read can have brought it in): it replaces that row, in front, so the list holds it once
+        setInvoices((prev) => [data, ...prev.filter((i) => i.id !== data.id)]);
         resetInvoiceForm();
         setShowInvoiceBuilder(false);
         toast.success("Invoice created");

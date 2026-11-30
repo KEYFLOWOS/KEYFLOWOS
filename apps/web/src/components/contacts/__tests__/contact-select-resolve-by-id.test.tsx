@@ -60,6 +60,7 @@ import { ContactSelect, type ContactSelectItem } from "../contact-select";
 import BookingForm from "@/app/app/bookings/components/booking-form";
 import BookingSideSheet from "@/app/app/bookings/components/booking-side-sheet";
 import { BillingFormModal } from "@/app/app/commerce/components/billing-form-modal";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_csr";
 const loaded: ContactSelectItem[] = Array.from({ length: 60 }, (_, i) => ({
@@ -172,7 +173,7 @@ describe("COR-2 / SEC-WAW-2: the customer field names a chosen customer outside 
   it("CSR-04 guard: an id in the loaded list shows with no read", async () => {
     render(<Harness initial="c_csr_7" onChange={onChange} />);
     expect(screen.getByText("Loaded7 Customer")).toBeInTheDocument();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(detailCalls()).toEqual([]);
     expect(onChange).not.toHaveBeenCalled();
   });

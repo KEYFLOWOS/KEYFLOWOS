@@ -466,17 +466,56 @@ export default function ContentPage() {
   const channelHealth = useChannelHealth(mk.businessId || "");
   const intelligence = useGraphIntelligence({ businessId: mk.businessId, module: "marketing" });
 
-  const [activeTab, setActiveTab] = useState<ContentTab>("create");
-  const [createSubmode, setCreateSubmode] = useState<CreateSubmode>("compose");
-  const [composeType, setComposeType] = useState<"email" | "social" | "multi">("email");
+  const tabParam = searchParams.get("tab");
+  const contactIdParam = searchParams.get("contactId");
+  const composeParam = searchParams.get("compose");
+  const contentTypeParam = searchParams.get("contentType");
+
+  const [activeTab, setActiveTab] = useState<ContentTab>(() => {
+    if (composeParam === "true") return "create";
+    if (!tabParam) return "create";
+    if (["social", "campaigns", "posts", "scheduled"].includes(tabParam)) return "create";
+    if (["studio", "connections", "channels"].includes(tabParam)) return "studio";
+    const mapped = LEGACY_TAB_MAP[tabParam] || tabParam;
+    return TAB_KEYS.includes(mapped as ContentTab) ? (mapped as ContentTab) : "create";
+  });
+  const [createSubmode, setCreateSubmode] = useState<CreateSubmode>(() => {
+    if (composeParam === "true") return "compose";
+    if (tabParam === "social") return "compose";
+    if (tabParam === "campaigns") return "campaigns";
+    if (tabParam === "posts") return "posts";
+    if (tabParam === "scheduled") return "scheduled";
+    return "compose";
+  });
+  const [composeType, setComposeType] = useState<"email" | "social" | "multi">(() => {
+    if (composeParam === "true") {
+      if (contentTypeParam === "email") return "email";
+      if (contentTypeParam === "multi") return "multi";
+      return "social";
+    }
+    return tabParam === "social" ? "social" : "email";
+  });
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const [outboundContent, setOutboundContent] = useState<OutboundContent[]>([]);
   const [editingContentId, setEditingContentId] = useState<string | undefined>();
-  const initialTabSet = useRef(false);
   const composeTaskIdRef = useRef<string | null>(null);
   const composeSessionIdRef = useRef<string | null>(null);
-  const [prefillContactId, setPrefillContactId] = useState<string | undefined>(undefined);
+  const [prefillContactId] = useState<string | undefined>(() => contactIdParam ?? undefined);
+  const [now] = useState(() => Date.now());
+
+  const composeQueryKey = `${composeParam ?? ""}|${contentTypeParam ?? ""}`;
+  const [prevComposeQueryKey, setPrevComposeQueryKey] = useState(composeQueryKey);
+  if (composeQueryKey !== prevComposeQueryKey) {
+    setPrevComposeQueryKey(composeQueryKey);
+    if (composeParam === "true") {
+      setActiveTab("create");
+      setCreateSubmode("compose");
+      if (contentTypeParam === "email") setComposeType("email");
+      else if (contentTypeParam === "multi") setComposeType("multi");
+      else setComposeType("social");
+    }
+  }
 
   const handleMarketingAiAction = useCallback((actionKey: string) => {
     if (actionKey.startsWith("switch_tab:")) {
@@ -515,43 +554,10 @@ export default function ContentPage() {
   }, [activeTab, createSubmode, composeType]);
 
   useEffect(() => {
-    if (initialTabSet.current) return;
-    const tabParam = searchParams.get("tab");
-    const contactIdParam = searchParams.get("contactId");
     if (contactIdParam) {
-      setPrefillContactId(contactIdParam);
       window.history.replaceState({}, "", "/app/marketing");
     }
-    if (tabParam) {
-      if (tabParam === "social") {
-        setActiveTab("create");
-        setCreateSubmode("compose");
-        setComposeType("social");
-        initialTabSet.current = true;
-      } else if (tabParam === "campaigns") {
-        setActiveTab("create");
-        setCreateSubmode("campaigns");
-        initialTabSet.current = true;
-      } else if (tabParam === "posts") {
-        setActiveTab("create");
-        setCreateSubmode("posts");
-        initialTabSet.current = true;
-      } else if (tabParam === "scheduled") {
-        setActiveTab("create");
-        setCreateSubmode("scheduled");
-        initialTabSet.current = true;
-      } else if (tabParam === "studio" || tabParam === "connections" || tabParam === "channels") {
-        setActiveTab("studio");
-        initialTabSet.current = true;
-      } else {
-        const mapped = LEGACY_TAB_MAP[tabParam] || tabParam;
-        if (TAB_KEYS.includes(mapped as ContentTab)) {
-          setActiveTab(mapped as ContentTab);
-          initialTabSet.current = true;
-        }
-      }
-    }
-  }, [searchParams]);
+  }, [contactIdParam]);
 
   useEffect(() => {
     if (mk.businessId) {
@@ -592,18 +598,6 @@ export default function ContentPage() {
     setComposeType("email");
     document.querySelector<HTMLButtonElement>("[data-marketing-new-campaign]")?.click();
   }, [handleTabChange]));
-
-  useEffect(() => {
-    const composeParam = searchParams.get("compose");
-    const contentTypeParam = searchParams.get("contentType");
-    if (composeParam === "true") {
-      setActiveTab("create");
-      setCreateSubmode("compose");
-      if (contentTypeParam === "email") setComposeType("email");
-      else if (contentTypeParam === "multi") setComposeType("multi");
-      else setComposeType("social");
-    }
-  }, [searchParams]);
 
   const handleNewItem = useCallback(() => {
     if (activeTab === "create") {
@@ -691,7 +685,6 @@ export default function ContentPage() {
       }
     }
 
-    const now = Date.now();
     const thisWeekEnd = now + 7 * 24 * 60 * 60 * 1000;
     const thisWeekCount = scheduledItems.filter((i) => {
       const t = new Date(i.scheduledFor).getTime();
@@ -703,7 +696,7 @@ export default function ContentPage() {
 
     return warnings;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scheduledItems, mk.dataVersion]);
+  }, [scheduledItems, mk.dataVersion, now]);
 
   const shortcuts = useMemo<ShortcutGroup[]>(() => [
     {
@@ -998,7 +991,7 @@ export default function ContentPage() {
                       <div className="space-y-2">
                         {scheduledItems.map((item) => {
                           const scheduledDate = new Date(item.scheduledFor);
-                          const isClose = scheduledDate.getTime() - Date.now() < 24 * 60 * 60 * 1000;
+                          const isClose = scheduledDate.getTime() - now < 24 * 60 * 60 * 1000;
                           const hour = scheduledDate.getHours();
                           const dayOfWeek = scheduledDate.getDay();
                           const bestTimeHint = (() => {

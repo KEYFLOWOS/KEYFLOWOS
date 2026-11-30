@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { useForm, useFieldArray, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -320,6 +321,8 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
       previouslyFocused?.focus();
     };
   }, []);
+
+  useOverlayLayer(true, modalRef, handleCancel);
 
   const firstName = watch("firstName");
   const hasErrors = Object.keys(errors).length > 0;

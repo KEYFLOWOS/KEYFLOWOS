@@ -72,71 +72,113 @@ export default function OperationsPage() {
 
   const businessId = getStoredBusinessId();
 
-  const load = useCallback(async () => {
-    if (!businessId) return;
-    setLoading(true);
-    try {
-      const today = new Date().toISOString().split("T")[0];
-      const [
-        contentRes,
-        deliveredRes,
-        approvalsRes,
-        myApprovalsRes,
-        callsRes,
-        evidenceRes,
-        workloadRes,
-        prioritiesRes,
-        alertsRes,
-        execRes,
-        aiPendingRes,
-      ] = await Promise.all([
-        fetchContentRequests(businessId, { status: "in_production" }),
-        fetchContentRequests(businessId, { status: "delivered" }),
-        fetchApprovalRequests(businessId, { status: "pending" }),
-        fetchPendingApprovalsForMe(businessId).catch(() => ({ data: [] })),
-        fetchScheduledCalls(businessId, today),
-        fetchEvidence(businessId),
-        fetchWorkload(businessId).catch(() => ({ data: null })),
-        fetchPriorities(businessId).catch(() => ({ data: [] })),
-        fetchCapacityAlerts(businessId).catch(() => ({ data: [] })),
-        fetchAiExecutionStats(businessId, 1).catch(() => ({ data: null })),
-        fetchAiPendingApprovals(businessId).catch(() => ({ data: [] })),
-      ]);
+  const fetchOperationsDashboard = useCallback(async (bid: string) => {
+    const today = new Date().toISOString().split("T")[0];
+    const [
+      contentRes,
+      deliveredRes,
+      approvalsRes,
+      myApprovalsRes,
+      callsRes,
+      evidenceRes,
+      workloadRes,
+      prioritiesRes,
+      alertsRes,
+      execRes,
+      aiPendingRes,
+    ] = await Promise.all([
+      fetchContentRequests(bid, { status: "in_production" }),
+      fetchContentRequests(bid, { status: "delivered" }),
+      fetchApprovalRequests(bid, { status: "pending" }),
+      fetchPendingApprovalsForMe(bid).catch(() => ({ data: [] })),
+      fetchScheduledCalls(bid, today),
+      fetchEvidence(bid),
+      fetchWorkload(bid).catch(() => ({ data: null })),
+      fetchPriorities(bid).catch(() => ({ data: [] })),
+      fetchCapacityAlerts(bid).catch(() => ({ data: [] })),
+      fetchAiExecutionStats(bid, 1).catch(() => ({ data: null })),
+      fetchAiPendingApprovals(bid).catch(() => ({ data: [] })),
+    ]);
 
-      const content = contentRes.data ?? [];
-      const delivered = deliveredRes.data ?? [];
-      const approvals = approvalsRes.data?.items ?? [];
-      const myApprs = myApprovalsRes.data ?? [];
-      const calls = callsRes.data ?? [];
-      const evidence = evidenceRes.data ?? [];
+    const content = contentRes.data ?? [];
+    const delivered = deliveredRes.data ?? [];
+    const approvals = approvalsRes.data?.items ?? [];
+    const myApprs = myApprovalsRes.data ?? [];
+    const calls = callsRes.data ?? [];
+    const evidence = evidenceRes.data ?? [];
 
-      setContentRequests(content.slice(0, 5));
-      setPendingApprovals(approvals.slice(0, 5));
-      setMyApprovals(myApprs.slice(0, 5));
-      setScheduledCalls(calls.slice(0, 5));
-      setPendingEvidence(evidence.filter((e) => !e.verifiedAt).slice(0, 5));
-      setWorkload(workloadRes.data ?? null);
-      setPriorities((prioritiesRes.data ?? []).slice(0, 8));
-      setAlerts((alertsRes.data ?? []).slice(0, 6));
-      setExecutionStats(execRes.data ?? null);
-      setAiApprovalsPending(aiPendingRes.data?.length ?? 0);
-      setStats({
+    return {
+      contentRequests: content.slice(0, 5),
+      pendingApprovals: approvals.slice(0, 5),
+      myApprovals: myApprs.slice(0, 5),
+      scheduledCalls: calls.slice(0, 5),
+      pendingEvidence: evidence.filter((e) => !e.verifiedAt).slice(0, 5),
+      workload: workloadRes.data ?? null,
+      priorities: (prioritiesRes.data ?? []).slice(0, 8),
+      alerts: (alertsRes.data ?? []).slice(0, 6),
+      executionStats: execRes.data ?? null,
+      aiApprovalsPending: aiPendingRes.data?.length ?? 0,
+      stats: {
         contentPending: content.length,
         contentInvoiced: delivered.filter((r) => r.invoiceId).length,
         approvalsPending: approvals.length,
         callsToday: calls.length,
         evidencePending: evidence.length,
-      });
+      },
+    };
+  }, []);
+
+  const load = useCallback(async () => {
+    if (!businessId) return;
+    setLoading(true);
+    try {
+      const data = await fetchOperationsDashboard(businessId);
+      setContentRequests(data.contentRequests);
+      setPendingApprovals(data.pendingApprovals);
+      setMyApprovals(data.myApprovals);
+      setScheduledCalls(data.scheduledCalls);
+      setPendingEvidence(data.pendingEvidence);
+      setWorkload(data.workload);
+      setPriorities(data.priorities);
+      setAlerts(data.alerts);
+      setExecutionStats(data.executionStats);
+      setAiApprovalsPending(data.aiApprovalsPending);
+      setStats(data.stats);
     } catch (_err) {
       toast.error("Failed to load operations dashboard");
     } finally {
       setLoading(false);
     }
-  }, [businessId]);
+  }, [businessId, fetchOperationsDashboard]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const data = await fetchOperationsDashboard(businessId);
+        if (cancelled) return;
+        setContentRequests(data.contentRequests);
+        setPendingApprovals(data.pendingApprovals);
+        setMyApprovals(data.myApprovals);
+        setScheduledCalls(data.scheduledCalls);
+        setPendingEvidence(data.pendingEvidence);
+        setWorkload(data.workload);
+        setPriorities(data.priorities);
+        setAlerts(data.alerts);
+        setExecutionStats(data.executionStats);
+        setAiApprovalsPending(data.aiApprovalsPending);
+        setStats(data.stats);
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load operations dashboard");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, fetchOperationsDashboard]);
 
   const handleRebalance = async () => {
     if (!businessId) return;

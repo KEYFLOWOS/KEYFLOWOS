@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import {
   ShoppingCart,
@@ -59,29 +59,34 @@ export default function ProcurementDetailPage() {
   const params = useParams();
   const requestId = params.requestId as string;
   const [req, setReq] = useState<ProcurementRequest | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedRequestId, setLoadedRequestId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [rejectReason, setRejectReason] = useState("");
   const [showRejectInput, setShowRejectInput] = useState(false);
   const [suppliers, setSuppliers] = useState<Array<{ id: string; displayName: string }>>([]);
   const [selectedVendor, setSelectedVendor] = useState<string>("");
+  const businessId = getStoredBusinessId();
+  const loading = Boolean(businessId && requestId) && loadedRequestId !== requestId;
 
-  const load = useCallback(async () => {
-    const biz = getStoredBusinessId();
-    if (!biz || !requestId) { setLoading(false); return; }
-    setLoading(true);
-    try {
-      const res = await fetchProcurementRequest(biz, requestId);
-      if (res.data) setReq(res.data);
-      else toast.error("Request not found");
-    } catch {
-      toast.error("Failed to load request");
-    } finally {
-      setLoading(false);
-    }
-  }, [requestId]);
-
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!businessId || !requestId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchProcurementRequest(businessId, requestId);
+        if (cancelled) return;
+        if (res.data) setReq(res.data);
+        else toast.error("Request not found");
+      } catch {
+        if (!cancelled) toast.error("Failed to load request");
+      } finally {
+        if (!cancelled) setLoadedRequestId(requestId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, requestId]);
 
   const handleSubmit = async () => {
     const biz = getStoredBusinessId();
@@ -142,14 +147,17 @@ export default function ProcurementDetailPage() {
     }
   };
 
-  const loadSuppliers = useCallback(async () => {
-    const biz = getStoredBusinessId();
-    if (!biz) return;
-    const res = await fetchProcurementSuppliers(biz);
-    if (res.data) setSuppliers(res.data);
-  }, []);
-
-  useEffect(() => { loadSuppliers(); }, [loadSuppliers]);
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      const res = await fetchProcurementSuppliers(businessId);
+      if (!cancelled && res.data) setSuppliers(res.data);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleSelectVendor = async () => {
     const biz = getStoredBusinessId();

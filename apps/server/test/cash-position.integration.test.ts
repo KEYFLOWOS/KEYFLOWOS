@@ -1090,7 +1090,7 @@ describe('V1-37b account opening balances are posted through the door (CR-34-01)
     expect(new Date(opening.date).getTime()).toBe(new Date(bankD.createdAt).getTime());
 
     // Every surface reads it from the ledger alone: nothing is bridged.
-    let read = await expectCash(ID.bizD, ID.ownerD, 2500);
+    const read = await expectCash(ID.bizD, ID.ownerD, 2500);
     expect(read.safe.explanation.some((line: string) => line.includes('not yet posted'))).toBe(false);
 
     // A liability's opening is what is owed: CR the card / DR OWNER_EQUITY; cash
@@ -1099,7 +1099,7 @@ describe('V1-37b account opening balances are posted through the door (CR-34-01)
     expect((await openingsOf(ID.bizD, cardD.id)).map((t: any) => t.legs)).toEqual([[['CREDIT_CARD', 0, 300, 'TTD'], ['OWNER_EQUITY', 300, 0, 'TTD']]]);
     const tillD = await accounts.create(ID.bizD, { name: 'V34A Till D', type: 'CASH' });
     expect(await db.financialTransaction.count({ where: { businessId: ID.bizD, sourceId: tillD.id } })).toBe(0);
-    read = await expectCash(ID.bizD, ID.ownerD, 2500);
+    await expectCash(ID.bizD, ID.ownerD, 2500);
 
     // Idempotent: the backfill finds nothing more to post for these accounts.
     const backfill = await accounts.backfillOpeningBalances(ID.bizD);

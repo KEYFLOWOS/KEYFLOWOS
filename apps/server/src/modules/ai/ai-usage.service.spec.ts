@@ -1257,7 +1257,7 @@ describe('KEY_DISABLED stops every direct AI provider path, and a refused stream
 
     it('control: a stream a provider answered (text, then usage) still writes exactly one credited row with the provider and usage', async () => {
       mockGateway.streamComplete.mockImplementation(async function* () {
-        yield { type: 'text', content: 'hi', provider: 'anthropic', model: 'claude-x' } as StreamChunk;
+        yield { type: 'text', content: 'hi', provider: 'anthropic', model: 'claude-x' } as unknown as StreamChunk;
         yield {
           type: 'usage',
           usage: { promptTokens: 10, completionTokens: 5, totalTokens: 15, estimatedCost: 0.0012 },

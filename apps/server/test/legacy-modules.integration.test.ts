@@ -137,7 +137,7 @@ function wrapTxOrClient(target: any): any {
           if (recording) {
             const text = Array.isArray(strings)
               ? strings.join(' ? ')
-              : Array.isArray(strings?.strings)
+              : strings && typeof strings === 'object' && 'strings' in strings && Array.isArray(strings.strings)
                 ? strings.strings.join(' ? ')
                 : String(strings);
             recordedSql.push(text);

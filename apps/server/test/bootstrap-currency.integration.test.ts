@@ -32,7 +32,7 @@ async function cleanup() {
 describe('P372 FG-BOOTSTRAP-CURRENCY (real Postgres, D-242): POST /identity/bootstrap persists initial currency and preserves existing business currency', () => {
   const prisma = new PrismaService();
   const blueprintStub = { inferFromOnboarding: async () => ({}) } as unknown as BlueprintService;
-  const service = new IdentityService(prisma, blueprintStub);
+  const service = new IdentityService(prisma, blueprintStub, undefined as never);
 
   beforeEach(async () => {
     await cleanup();

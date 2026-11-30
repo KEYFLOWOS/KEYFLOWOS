@@ -55,7 +55,12 @@ export default function ProductDetailPage() {
   // stored cart) and the page offers Try again, which reads again.
   const [storeCheckFailed, setStoreCheckFailed] = useState(false);
   const [storeCheckRetrying, setStoreCheckRetrying] = useState(false);
-  const [storedCart, setCart] = useState<CartItem[]>([]);
+  const [storedCart, setCart] = useState<CartItem[]>(() => (slug ? loadCart(slug) : []));
+  const [prevCartSlug, setPrevCartSlug] = useState(slug);
+  if (slug !== prevCartSlug) {
+    setPrevCartSlug(slug);
+    if (slug) setCart(loadCart(slug));
+  }
   const cart = useMemo(() => (storeOffered === true ? storedCart : withoutStoreLines(storedCart)), [storeOffered, storedCart]);
   const [cartOpen, setCartOpen] = useState(false);
   const [storefrontConfig, setStorefrontConfig] = useState<StorefrontConfig | null>(null);
@@ -225,10 +230,6 @@ export default function ProductDetailPage() {
     };
     load();
   }, [slug, productId]);
-
-  useEffect(() => {
-    if (slug) setCart(loadCart(slug));
-  }, [slug]);
 
   // WEDGE-HIDE-STORE part 2: `cart` above never holds a product line unless the store checkout is offered. Only a
   // definite answer that is not `true` drops the product lines from the stored cart; a failed read deletes nothing.

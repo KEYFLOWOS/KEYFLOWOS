@@ -54,17 +54,15 @@ function saveSettings(settings: LocalVoiceSettings) {
 export default function VoiceSettingsPage() {
   const businessId = getStoredBusinessId() ?? "";
   const [settings, setSettings] = useState<LocalVoiceSettings>(loadSettings);
-  const [loaded, setLoaded] = useState(false);
+  const [loadedForBusinessId, setLoadedForBusinessId] = useState<string | null>(null);
+  const loaded = !businessId || loadedForBusinessId === businessId;
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [providers, setProviders] = useState<VoiceProviderResponse[]>([]);
 
   // Load cloud preferences and available providers on mount
   useEffect(() => {
-    if (!businessId) {
-      setLoaded(true);
-      return;
-    }
+    if (!businessId) return;
     let cancelled = false;
     Promise.all([fetchVoicePreferences(businessId), fetchVoiceProviders(businessId)])
       .then(([prefsRes, providersRes]) => {
@@ -74,7 +72,7 @@ export default function VoiceSettingsPage() {
         }
         const prefs = prefsRes.data;
         if (!prefs || prefs.length === 0) {
-          setLoaded(true);
+          setLoadedForBusinessId(businessId);
           return;
         }
         const pref = prefs.find((p) => p.isDefault) ?? prefs[0];
@@ -91,21 +89,22 @@ export default function VoiceSettingsPage() {
           providerVoices.find((v) => v.key === pref.voiceKey)?.key ||
           pref.voiceKey ||
           DEFAULT_VOICES[provider];
-        const speed = typeof pref.speakingRate === "number" ? pref.speakingRate : settings.speed;
-        const muted = typeof cloudSettings.muted === "boolean" ? cloudSettings.muted : settings.muted;
-        const autoSpeak = typeof cloudSettings.autoSpeak === "boolean" ? cloudSettings.autoSpeak : settings.autoSpeak;
-        const next = { ...settings, provider, voice, speed, muted, autoSpeak };
-        setSettings(next);
-        saveSettings(next);
-        setLoaded(true);
+        setSettings((prev) => {
+          const speed = typeof pref.speakingRate === "number" ? pref.speakingRate : prev.speed;
+          const muted = typeof cloudSettings.muted === "boolean" ? cloudSettings.muted : prev.muted;
+          const autoSpeak = typeof cloudSettings.autoSpeak === "boolean" ? cloudSettings.autoSpeak : prev.autoSpeak;
+          const next = { ...prev, provider, voice, speed, muted, autoSpeak };
+          saveSettings(next);
+          return next;
+        });
+        setLoadedForBusinessId(businessId);
       })
       .catch(() => {
-        if (!cancelled) setLoaded(true);
+        if (!cancelled) setLoadedForBusinessId(businessId);
       });
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [businessId]);
 
   useEffect(() => {

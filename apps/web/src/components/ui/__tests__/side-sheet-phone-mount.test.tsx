@@ -30,11 +30,12 @@
  */
 import type { ReactElement } from "react";
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
-import { render, screen, cleanup, act } from "@testing-library/react";
+import { render, screen, cleanup, act, waitFor } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { hydrateRoot, type Root } from "react-dom/client";
 
 import { SideSheet } from "../side-sheet";
+import { consoleErrors } from "@/test/console-errors";
 
 let phone = false;
 /** While true, no screen answers: a server render, where no media query can match. */
@@ -211,7 +212,7 @@ describe("FU-SIDESHEET-MOBILE-OFFSET: the shared SideSheet mounted open on a pho
     const first = seen.find((x) => x.who === "panel" && x.attr === "style")?.value ?? "";
     expect(first, "it slides in from the right").toMatch(/translateX\(100%\)|translate3d\(100%/);
     // ...and comes to rest at x: 0.
-    await vi.waitFor(() => expect(xOffset(panel.style.transform), `the panel's transform is "${panel.style.transform}"`).toBe("none"), {
+    await waitFor(() => expect(xOffset(panel.style.transform), `the panel's transform is "${panel.style.transform}"`).toBe("none"), {
       timeout: 4_000,
       interval: 50,
     });
@@ -226,22 +227,18 @@ describe("FU-SIDESHEET-MOBILE-OFFSET: the shared SideSheet mounted open on a pho
     const host = document.createElement("div");
     host.innerHTML = html;
     document.body.appendChild(host);
-    const errors: string[] = [];
-    const spy = vi.spyOn(console, "error").mockImplementation((...args: unknown[]) => {
-      errors.push(args.map(String).join(" "));
-    });
+    const recoverable: string[] = [];
     let root: Root | undefined;
     try {
       await act(async () => {
         root = hydrateRoot(host, sheet, {
-          onRecoverableError: (e: unknown) => errors.push(`recoverable: ${String(e)}`),
+          onRecoverableError: (e: unknown) => recoverable.push(`recoverable: ${String(e)}`),
         });
       });
-      expect(errors.filter((e) => /hydrat|did not match|server rendered/i.test(e))).toEqual([]);
+      expect([...consoleErrors(), ...recoverable].filter((e) => /hydrat|did not match|server rendered/i.test(e))).toEqual([]);
       const dialog = screen.getByRole("dialog", { name: "Order KF-1042" });
       expect(tokens(dialog.getAttribute("class")).has("items-end"), "after hydration it is the phone's bottom sheet").toBe(true);
     } finally {
-      spy.mockRestore();
       await act(async () => root?.unmount());
     }
   });
@@ -253,7 +250,7 @@ describe("FU-SIDESHEET-MOBILE-OFFSET: the shared SideSheet mounted open on a pho
     const { panel } = await mountRecordingLayouts(sheet, "Order KF-1042");
     expect(panel.style.transform, "it began its slide from the right").toMatch(/translateX\((?!0)/);
     await act(async () => turnScreen(true));
-    await vi.waitFor(
+    await waitFor(
       () => {
         const t = panel.style.transform;
         expect(xOffset(t), `the panel's transform is "${t}"`).toBe("none");

@@ -320,7 +320,7 @@ describe('KeystoreService', () => {
         slug: 'seo-audit',
         categoryId: 'cat1',
         description: 'Comprehensive SEO audit',
-        pricingTiers: [{ name: 'Basic', price: 300 }],
+        pricingTiers: [{ name: 'Basic', price: 300, currency: 'USD', description: 'Basic tier', included: ['Audit'] }],
       };
 
       const result = await service.createListing(mockBusinessId, dto);
@@ -337,7 +337,7 @@ describe('KeystoreService', () => {
         slug: 'seo-audit',
         categoryId: 'cat1',
         description: 'Comprehensive SEO audit',
-        pricingTiers: [{ name: 'Basic', price: 300 }],
+        pricingTiers: [{ name: 'Basic', price: 300, currency: 'USD', description: 'Basic tier', included: ['Audit'] }],
       };
 
       await expect(service.createListing(mockBusinessId, dto))

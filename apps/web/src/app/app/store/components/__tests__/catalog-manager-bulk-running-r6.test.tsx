@@ -74,12 +74,13 @@ describe("COR-R5-3: a bulk run in progress", () => {
     expect(screen.getByRole("button", { name: /^add all$/i })).not.toBeDisabled();
   });
 
-  it("control: Remove all asks once, then runs", () => {
+  it("control: Remove all asks once, then runs", async () => {
     const onDeselectAll = vi.fn();
     mount({ live: ["p_1"], onDeselectAll });
     fireEvent.click(screen.getByRole("button", { name: /^remove all$/i }));
     expect(onDeselectAll).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: /confirm remove all/i }));
+    // P297: the run's end (bulkRunning back to false) lands inside act
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /confirm remove all/i })); });
     expect(onDeselectAll).toHaveBeenCalledTimes(1);
   });
 });

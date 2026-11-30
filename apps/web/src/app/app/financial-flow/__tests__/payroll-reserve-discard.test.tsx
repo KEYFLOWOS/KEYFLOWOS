@@ -66,6 +66,7 @@ vi.mock("@/lib/workspace", async (importOriginal) => ({
 }));
 
 import FinancialFlowPage from "../page";
+import { clickAndSettle, settle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const BIZ = "biz_prd";
 const FIN = `/finance/businesses/${BIZ}`;
@@ -227,22 +228,21 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 3,749\.5\b/));
 
     // Cancel sends nothing.
-    fireEvent.click(await within(line).findByRole("button", { name: /discard/i }));
+    await clickAndSettle(await within(line).findByRole("button", { name: /discard/i }));
     let dialog = await screen.findByRole("dialog", { name: /discard payroll run/i });
     expect(dialog).toHaveTextContent("2026-11-01 to 2026-11-15");
     expect(dialog).toHaveTextContent("TTD 1,250.50");
-    fireEvent.click(within(dialog).getByRole("button", { name: /cancel/i }));
+    await clickAndSettle(within(dialog).getByRole("button", { name: /cancel/i }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: /discard payroll run/i })).not.toBeInTheDocument());
     expect(server.discards()).toHaveLength(0);
 
     const safeReadsBefore = server.reads(`${FIN}/safe-to-spend`);
     const runReadsBefore = server.reads(`${PAY}/runs`);
-    fireEvent.click(within(line).getByRole("button", { name: /discard/i }));
+    await clickAndSettle(within(line).getByRole("button", { name: /discard/i }));
     dialog = await screen.findByRole("dialog", { name: /discard payroll run/i });
     fireEvent.change(within(dialog).getByRole("textbox", { name: /reason/i }), { target: { value: "Created by mistake" } });
     expect(server.discards()).toHaveLength(0);
-    fireEvent.click(within(dialog).getByRole("button", { name: /^discard run$/i }));
-
+    await clickAndSettle(within(dialog).getByRole("button", { name: /^discard run$/i }));
     await waitFor(() => expect(server.discards()).toHaveLength(1));
     expect(server.discards()[0].pathname).toMatch(new RegExp(`${PAY}/runs/run_draft/discard$`));
     expect(server.discards()[0].body).toEqual({ reason: "Created by mistake" });
@@ -260,13 +260,13 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     const server = stubServer({ runs: [DRAFT] });
     render(<FinancialFlowPage />);
     const line = await reserveLine();
-    fireEvent.click(await within(line).findByRole("button", { name: /discard/i }));
+    await clickAndSettle(await within(line).findByRole("button", { name: /discard/i }));
     const dialog = await screen.findByRole("dialog", { name: /discard payroll run/i });
     const confirm = within(dialog).getByRole("button", { name: /^discard run$/i });
     expect(confirm).toBeDisabled();
     fireEvent.change(within(dialog).getByRole("textbox", { name: /reason/i }), { target: { value: "   " } });
     expect(confirm).toBeDisabled();
-    fireEvent.click(confirm);
+    await clickAndSettle(confirm);
     expect(server.discards()).toHaveLength(0);
   });
 
@@ -278,11 +278,10 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     });
     render(<FinancialFlowPage />);
     const line = await reserveLine();
-    fireEvent.click(await within(line).findByRole("button", { name: /discard/i }));
+    await clickAndSettle(await within(line).findByRole("button", { name: /discard/i }));
     const dialog = await screen.findByRole("dialog", { name: /discard payroll run/i });
     fireEvent.change(within(dialog).getByRole("textbox", { name: /reason/i }), { target: { value: "Duplicate" } });
-    fireEvent.click(within(dialog).getByRole("button", { name: /^discard run$/i }));
-
+    await clickAndSettle(within(dialog).getByRole("button", { name: /^discard run$/i }));
     await waitFor(() => expect(server.discards()).toHaveLength(1));
     expect(await screen.findByText(new RegExp(POSTED))).toBeInTheDocument();
     expect(screen.queryByText(/discarded\.|was discarded|has been discarded/i)).not.toBeInTheDocument();
@@ -326,7 +325,7 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     const line = await reserveLine();
     expect(within(line).getByRole("listitem")).toHaveTextContent("TTD 1,250.50");
     // Give my-access time to land, then: no Discard anywhere.
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: inside act
     expect(screen.queryByRole("button", { name: /discard/i })).not.toBeInTheDocument();
   });
 
@@ -334,7 +333,7 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     stubServer({ runs: [DRAFT], modules: { revenue: "none", operations: "admin" }, revenueRefused: true });
     render(<FinancialFlowPage />);
     await screen.findByText(/Some data failed to load/);
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: inside act
     expect(screen.queryByRole("region", { name: /payroll reserve/i })).not.toBeInTheDocument();
     expect(document.body.textContent ?? "").not.toMatch(/1,250\.5/);
     expect(screen.queryByRole("button", { name: /discard/i })).not.toBeInTheDocument();
@@ -345,7 +344,7 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     render(<FinancialFlowPage />);
     const line = await reserveLine();
     expect(within(line).getByRole("listitem")).toHaveTextContent("TTD 1,250.50");
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: inside act
     expect(screen.queryByRole("button", { name: /discard/i })).not.toBeInTheDocument();
   });
 
@@ -353,7 +352,7 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     stubServer({ runs: [PAID] });
     render(<FinancialFlowPage />);
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 5,000\b/));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: inside act
     expect(screen.queryByRole("region", { name: /payroll reserve/i })).not.toBeInTheDocument();
   });
 
@@ -371,12 +370,11 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     });
     render(<FinancialFlowPage />);
     const line = await reserveLine();
-    fireEvent.click(await within(line).findByRole("button", { name: /discard/i }));
+    await clickAndSettle(await within(line).findByRole("button", { name: /discard/i }));
     const dialog = await screen.findByRole("dialog", { name: /discard payroll run/i });
     fireEvent.change(within(dialog).getByRole("textbox", { name: /reason/i }), { target: { value: "Duplicate" } });
     const safeReadsBefore = server.reads(`${FIN}/safe-to-spend`);
-    fireEvent.click(within(dialog).getByRole("button", { name: /^discard run$/i }));
-
+    await clickAndSettle(within(dialog).getByRole("button", { name: /^discard run$/i }));
     expect(await screen.findByText(new RegExp(PAID_SINCE))).toBeInTheDocument();
     expect(paidMeanwhile?.status).toBe("PAID");
     await waitFor(() => expect(server.reads(`${FIN}/safe-to-spend`)).toBeGreaterThan(safeReadsBefore));
@@ -386,10 +384,10 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
   });
 
   async function discardWithReason(line: HTMLElement, name: RegExp, reason: string) {
-    fireEvent.click(await within(line).findByRole("button", { name }));
+    await clickAndSettle(await within(line).findByRole("button", { name }));
     const dialog = await screen.findByRole("dialog", { name: /discard payroll run/i });
     fireEvent.change(within(dialog).getByRole("textbox", { name: /reason/i }), { target: { value: reason } });
-    fireEvent.click(within(dialog).getByRole("button", { name: /^discard run$/i }));
+    await clickAndSettle(within(dialog).getByRole("button", { name: /^discard run$/i }));
   }
 
   it("PRD-11 RED-BEFORE: a failed re-read after a discard keeps the confirmation, says so, and shows no figure", async () => {
@@ -478,7 +476,7 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
 
     selected.businessId = OTHER;
     rerender(<FinancialFlowPage />);
-    await new Promise((r) => setTimeout(r, 100));
+    await settle(100); // P297: inside act
     expect(screen.queryByRole("button", { name: /discard/i })).not.toBeInTheDocument();
   });
 
@@ -488,11 +486,11 @@ describe("V1-65 Money > Overview: the payroll reserve line with Discard (D-144)"
     const server = stubServer({ runs: [DRAFT], forecastFails: true, runsDelays: [0, 0, 400, 400] });
     render(<FinancialFlowPage />);
     const line = await reserveLine();
-    fireEvent.click(await screen.findByRole("button", { name: /^retry$/i }));
+    await clickAndSettle(await screen.findByRole("button", { name: /^retry$/i }));
     await discardWithReason(line, /discard/i, "Created by mistake");
     await waitFor(() => expect(server.discards()).toHaveLength(1));
     // The run is VOID on the server: once every read has landed, no line.
-    await new Promise((r) => setTimeout(r, 800));
+    await settle(800); // P297: inside act
     expect(screen.queryByRole("region", { name: /payroll reserve/i })).not.toBeInTheDocument();
     expect(safeMetric()).toMatch(/TTD 5,000\b/);
   });

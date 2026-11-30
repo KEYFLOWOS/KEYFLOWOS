@@ -96,16 +96,15 @@ class GuardPrismaMock {
   client: any;
 
   constructor() {
-    const self = this;
-    self.client = {
+    this.client = {
       business: {
         // BusinessGuard: findFirst({ where: { id, members: { some: { userId } } } })
         // (owner ruling D-104, W10-OWNER-MEMBERSHIP: a Membership is the one rule).
         findFirst: vi.fn(({ where }: any) => {
-          const biz = self.businesses.find((b) => b.id === where.id);
+          const biz = this.businesses.find((b) => b.id === where.id);
           if (!biz) return Promise.resolve(null);
           const userId = where.members?.some?.userId;
-          const isMember = self.memberships.some((m) => m.businessId === biz.id && m.userId === userId);
+          const isMember = this.memberships.some((m) => m.businessId === biz.id && m.userId === userId);
           return Promise.resolve(isMember ? biz : null);
         }),
         findUnique: vi.fn(() => Promise.resolve(null)),
@@ -115,7 +114,7 @@ class GuardPrismaMock {
         findUnique: vi.fn(({ where }: any) => {
           const c = where.userId_businessId;
           if (!c) return Promise.resolve(null);
-          const match = self.memberships.find((m) => m.userId === c.userId && m.businessId === c.businessId);
+          const match = this.memberships.find((m) => m.userId === c.userId && m.businessId === c.businessId);
           return Promise.resolve(match ? { ...match, permissionScopes: match.permissionScopes ?? null } : null);
         }),
       },
@@ -135,19 +134,19 @@ class RedisMock {
   zsets = new Map<string, Array<{ score: number; member: string }>>();
   pipeline() {
     const ops: Array<() => [null, number]> = [];
-    const self = this;
+    const { zsets } = this;
     const chain = {
       zremrangebyscore(key: string, min: number, max: number) {
         ops.push(() => {
-          const rows = self.zsets.get(key) ?? [];
+          const rows = zsets.get(key) ?? [];
           const kept = rows.filter((r) => r.score < min || r.score > max);
-          self.zsets.set(key, kept);
+          zsets.set(key, kept);
           return [null, rows.length - kept.length];
         });
         return chain;
       },
       zcard(key: string) {
-        ops.push(() => [null, (self.zsets.get(key) ?? []).length]);
+        ops.push(() => [null, (zsets.get(key) ?? []).length]);
         return chain;
       },
       async exec() {

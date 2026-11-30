@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   Zap,
@@ -22,19 +22,22 @@ export function AutopilotRulesWidget({ businessId }: AutopilotRulesWidgetProps) 
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetchAutopilotRules(businessId);
-      if (res.data) setRules(res.data);
-    } catch {
-      toast.error("Failed to load autopilot rules");
-    } finally {
-      setLoading(false);
-    }
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchAutopilotRules(businessId);
+        if (!cancelled && res.data) setRules(res.data);
+      } catch {
+        if (!cancelled) toast.error("Failed to load autopilot rules");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
-
-  useEffect(() => { load(); }, [load]);
 
   const toggle = async (rule: AutopilotRule) => {
     setSavingId(rule.id);

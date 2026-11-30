@@ -27,7 +27,18 @@ const BIZ = 'biz_1';
 
 /** The real compensation service, with its handler map intact. */
 function realCompensation(): KeyCortexCompensationService {
-  return new KeyCortexCompensationService(...(Array.from({ length: 12 }, () => ({})) as never[]));
+  return new KeyCortexCompensationService(
+    {} as never,
+    {} as never,
+    {} as never,
+    {} as never,
+    {} as never,
+    {} as never,
+    {} as never,
+    {} as never,
+    {} as never,
+    {} as never,
+  );
 }
 
 describe('the planner records how each step would be undone', () => {

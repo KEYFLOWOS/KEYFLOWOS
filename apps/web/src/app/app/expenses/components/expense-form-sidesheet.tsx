@@ -341,13 +341,9 @@ export function ExpenseFormSideSheet({
   // R14-2: the date as it was when the field was last left (taken when typing starts, so it is only read while a date
   // is being typed), which Save's status text speaks of then; Save's own block follows the value throughout.
   const [dateAtLeave, setDateAtLeave] = useState<string | null>(null);
-  // R13 (N1): false for the first commit, so the date's live region is mounted empty and a note present at open is
-  // put into it after (a region mounted with its text is not announced).
-  const [regionMounted, setRegionMounted] = useState(false);
-  useEffect(() => {
-    // R13 (N1): the second commit fills the live region the first mounted empty
-    setRegionMounted(true);
-  }, []);
+  // R13 (N1): the date's live region is mounted empty on commit 1 and populated via ref in an effect so a note
+  // present at open is announced by screen readers without triggering a cascading setState re-render.
+  const dateNoteRef = useRef<HTMLParagraphElement | null>(null);
   const [formData, setFormData] = useState(() => {
     if (editingExpense) {
       return {
@@ -727,6 +723,12 @@ export function ExpenseFormSideSheet({
               ? "Choose a date within the next year."
               : `The date could not be read. Choose a date from 1900-01-01 to ${latestDay}.`
           : null;
+  // R13 (N1): populate the live region after the first commit (it mounts empty) so a note present at open is announced.
+  useEffect(() => {
+    if (dateNoteRef.current) {
+      dateNoteRef.current.textContent = dateNote ?? "";
+    }
+  }, [dateNote]);
   const missingRequired = [
     !formData.description.trim() && "Description",
     !formData.amount && "Amount",
@@ -884,9 +886,7 @@ export function ExpenseFormSideSheet({
                   cannot save (a five-digit year). R12-3: the live region is always rendered, empty with no note, so a
                   note put into it is announced (a region mounted with its text is not). R13 (N1): a note there at
                   open is put in after the first commit. */}
-              <p id={dateNoteId} aria-live="polite" className={dateNote ? "mt-1.5 text-xs text-muted-foreground" : undefined}>
-                {regionMounted ? (dateNote ?? "") : ""}
-              </p>
+              <p id={dateNoteId} ref={dateNoteRef} aria-live="polite" className={dateNote ? "mt-1.5 text-xs text-muted-foreground" : undefined} />
             </div>
           </div>
 

@@ -4,7 +4,8 @@
  * processing" under the Pay button.
  *
  * The page is mounted with the real lib/api.ts and lib/client.ts clients; only `fetch`, the Next router hooks and the
- * browser's PaymentRequest (so the Google Pay tile shows) are stubbed.
+ * browser's PaymentRequest are stubbed. P391: the page offers no Google Pay (pay-link-no-google-pay.test.tsx), so the
+ * read is anchored on the invoice and the WiPay tile, with the PaymentRequest stub kept (a browser that can pay).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
@@ -60,8 +61,9 @@ const text = () => (document.body.textContent ?? "").replace(/\s+/g, " ");
 describe("the customer pay page", () => {
   it("says no 'Fast & secure checkout' and no 'Secure payment processing'", async () => {
     render(<PaymentLinkPage />);
-    expect(await screen.findByText("Google Pay")).toBeTruthy(); // the Google Pay tile is offered
-    expect(text()).toContain("INV-3101");
+    expect(await screen.findByText("INV-3101")).toBeTruthy();
+    expect(await screen.findByRole("button", { name: /wipay/i })).toBeTruthy(); // the methods have answered
+    expect(text(), "P391: no Google Pay").not.toMatch(/google\s*pay/i);
     expect(text()).not.toMatch(/Fast & secure checkout/i);
     expect(text()).not.toMatch(/Secure payment processing/i);
   });

@@ -70,7 +70,7 @@ function makePrisma(
           contacts[0] ??
           null,
         ),
-        findMany: vi.fn(async () => contacts),
+        findMany: vi.fn(async (_q: { where: Record<string, unknown>; take?: number }) => contacts),
         update: vi.fn(async ({ where, data }: any) => {
           const c = contacts.find((x) => x.id === where.id);
           if (c) Object.assign(c, data);

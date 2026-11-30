@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Input } from "@keyflow/ui";
 import { toast } from "sonner";
 import { referContact } from "@/lib/client";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 interface ReferContactDialogProps {
   open: boolean;
@@ -28,6 +29,9 @@ export function ReferContactDialog({
   const [phone, setPhone] = useState("");
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const layerRef = useRef<HTMLDivElement>(null);
+
+  useOverlayLayer(open, layerRef, submitting ? undefined : onClose);
 
   if (!open) return null;
 
@@ -62,10 +66,11 @@ export function ReferContactDialog({
 
   return (
     <div
+      ref={layerRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       role="dialog"
       aria-modal="true"
-      onClick={onClose}
+      onClick={submitting ? undefined : onClose}
     >
       <div
         className="w-full max-w-md rounded-xl bg-background border border-border p-5 space-y-4"

@@ -71,6 +71,7 @@ import { ExpenseCategoriesTab } from "../components/expense-categories-tab";
 import { ExpenseFormSideSheet } from "../components/expense-form-sidesheet";
 import { writeFailure } from "../components/expense-utils";
 import ExpensesInboxPage from "../page";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS: Record<string, ExpenseCategory[]> = {
@@ -163,11 +164,11 @@ const WRITES: W[] = [
     mount: () => { render(<ExpenseCategoriesTab businessId="biz_A" categories={CATS.biz_A} isCurrentBusiness={always} addCategory={() => true} removeCategory={() => true} summary={null} budgets={[]} />); },
     go: async () => {
       fireEvent.change(screen.getByPlaceholderText(/category name/i), { target: { value: "Supplies" } });
-      fireEvent.click(screen.getByRole("button", { name: /^add category$/i }));
+      await clickAndSettle(screen.getByRole("button", { name: /^add category$/i }));
     } },
   { name: "categories delete", call: () => client.deleteExpenseCategory,
     mount: () => { render(<ExpenseCategoriesTab businessId="biz_A" categories={CATS.biz_A} isCurrentBusiness={always} addCategory={() => true} removeCategory={() => true} summary={null} budgets={[]} />); },
-    go: async () => { fireEvent.click(screen.getByRole("button", { name: "Delete category Fuel A" })); } },
+    go: async () => { await clickAndSettle(screen.getByRole("button", { name: "Delete category Fuel A" })); } },
   { name: "Pay", call: () => finance.payBill,
     mount: () => {
       client.fetchFinanceAccounts.mockResolvedValue(ok({ items: [] }));
@@ -177,12 +178,12 @@ const WRITES: W[] = [
     go: async () => {
       const pay = await screen.findByRole("button", { name: /^Pay$/ });
       await waitFor(() => expect((pay as HTMLButtonElement).disabled).toBe(false));
-      fireEvent.click(pay);
+      await clickAndSettle(pay);
     } },
   { name: "recurring Cancel", call: () => client.cancelRecurringExpense, mount: () => { render(panelEl()); },
-    go: async () => { fireEvent.click(await screen.findByRole("button", { name: /^Cancel$/i })); } },
+    go: async () => { await clickAndSettle(await screen.findByRole("button", { name: /^Cancel$/i })); } },
   { name: "recurring Run Now", call: () => client.runRecurringExpenseNow, mount: () => { render(panelEl()); },
-    go: async () => { fireEvent.click(await screen.findByRole("button", { name: /Run Now/i })); } },
+    go: async () => { await clickAndSettle(await screen.findByRole("button", { name: /Run Now/i })); } },
 ];
 
 describe("R24-1: a write the server refuses, in the client's real shape ({ data: null, error })", () => {
@@ -227,7 +228,7 @@ describe("R24-1: the sheet's save, in the client's real shapes", () => {
     client.createExpense.mockResolvedValue(noRow());
     const { onSaved } = sheet();
     fill();
-    fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Failed to save expense"));
     expect(toast.success).not.toHaveBeenCalled();
     expect(onSaved).not.toHaveBeenCalled();
@@ -235,7 +236,7 @@ describe("R24-1: the sheet's save, in the client's real shapes", () => {
   it("an update that answers no row is not saved", async () => {
     client.updateExpense.mockResolvedValue(noRow());
     const { onSaved } = sheet({ editingExpense: expense({ status: "PAID" }) });
-    fireEvent.click(screen.getByRole("button", { name: "Update Expense" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Update Expense" }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Failed to save expense"));
     expect(toast.success).not.toHaveBeenCalled();
     expect(onSaved).not.toHaveBeenCalled();
@@ -245,8 +246,8 @@ describe("R24-1: the sheet's save, in the client's real shapes", () => {
     client.createRecurringExpense.mockResolvedValue(noRow());
     sheet();
     fill();
-    fireEvent.click(screen.getByRole("checkbox", { name: /Recurring/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+    await clickAndSettle(screen.getByRole("checkbox", { name: /Recurring/ }));
+    await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("its recurring schedule was not created")));
     expect(toast.success).not.toHaveBeenCalled();
   });
@@ -256,7 +257,7 @@ describe("R24-1: the sheet's save, in the client's real shapes", () => {
     sheet({ initialKind: "bill" });
     fill("A supplier", "300");
     fireEvent.change(screen.getByPlaceholderText(/tag/i), { target: { value: "urgent" } });
-    fireEvent.click(screen.getByRole("button", { name: "Record bill" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Record bill" }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("its tags were not saved") /* R25-7: tags only, so no receipt is named */));
     expect(toast.success).not.toHaveBeenCalled();
   });
@@ -265,7 +266,7 @@ describe("R24-1: the sheet's save, in the client's real shapes", () => {
     drive.uploadToDrive.mockResolvedValue(false);
     sheet({ prefill: withReceipt() });
     fill();
-    fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Expense saved, but its Drive copy was not made"));
   });
   it("a Drive copy that answers false under a silent switch says nothing", async () => {
@@ -274,7 +275,7 @@ describe("R24-1: the sheet's save, in the client's real shapes", () => {
     drive.uploadToDrive.mockReturnValue(copy.promise);
     sheet({ prefill: withReceipt() });
     fill();
-    fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
     await waitFor(() => expect(drive.uploadToDrive).toHaveBeenCalled());
     await settle();
     vi.mocked(toast.success).mockReset();
@@ -335,7 +336,7 @@ describe("R24-1: the sheet's create answering no row under a silent switch", () 
     client.createExpense.mockReturnValue(pending.promise);
     const { onSaved } = sheet();
     fill();
-    fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+    await clickAndSettle(screen.getByRole("button", { name: "Add Expense" }));
     await waitFor(() => expect(client.createExpense).toHaveBeenCalled());
     ws.bid = "biz_B";
     await act(async () => { pending.resolve(noRow()); });
