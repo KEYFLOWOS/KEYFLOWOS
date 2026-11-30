@@ -219,7 +219,10 @@ export default function InvoiceDetailPage() {
         const { data } = await listInvoicePayments(businessId, loadedInvoiceId);
         if (data && mountedRef.current && read === paymentsReadRef.current) setPayments(data.payments);
       } finally {
-        if (mountedRef.current && read === paymentsReadRef.current) setPaymentsLoaded(true);
+        if (mountedRef.current && read === paymentsReadRef.current) {
+          setPaymentsFetching(false);
+          setPaymentsLoaded(true);
+        }
       }
     })();
   }, [activeTab, paymentsLoaded, businessId, loadedInvoiceId]);

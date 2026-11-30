@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -56,6 +56,7 @@ export default function ApprovalsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showCreate, setShowCreate] = useState(false);
   const [creating, setCreating] = useState(false);
+  const reqSeqRef = useRef(0);
 
   const businessId = getStoredBusinessId();
   const queryKey = `${businessId ?? ""}:${filterStatus}`;
@@ -63,43 +64,52 @@ export default function ApprovalsPage() {
 
   const load = useCallback(async () => {
     if (!businessId) return;
+    const seq = ++reqSeqRef.current;
     setReloading(true);
     try {
       const [allRes, pendingRes] = await Promise.all([
         fetchApprovalRequests(businessId, { status: filterStatus || undefined }),
         fetchPendingApprovalsForMe(businessId).catch(() => ({ data: [] })),
       ]);
+      if (seq !== reqSeqRef.current) return;
       if (allRes.data) setRequests(allRes.data.items);
       if (pendingRes.data) setPendingForMe(pendingRes.data);
     } catch (_err) {
-      toast.error("Failed to load approvals");
+      if (seq === reqSeqRef.current) toast.error("Failed to load approvals");
     } finally {
-      setLoadedKey(queryKey);
-      setReloading(false);
+      if (seq === reqSeqRef.current) {
+        setLoadedKey(queryKey);
+        setReloading(false);
+      }
     }
   }, [businessId, filterStatus, queryKey]);
 
   useEffect(() => {
     if (!businessId) return;
     let cancelled = false;
+    const seq = ++reqSeqRef.current;
     (async () => {
       try {
         const [allRes, pendingRes] = await Promise.all([
           fetchApprovalRequests(businessId, { status: filterStatus || undefined }),
           fetchPendingApprovalsForMe(businessId).catch(() => ({ data: [] })),
         ]);
-        if (!cancelled) {
+        if (!cancelled && seq === reqSeqRef.current) {
           if (allRes.data) setRequests(allRes.data.items);
           if (pendingRes.data) setPendingForMe(pendingRes.data);
         }
       } catch (_err) {
-        if (!cancelled) toast.error("Failed to load approvals");
+        if (!cancelled && seq === reqSeqRef.current) toast.error("Failed to load approvals");
       } finally {
-        if (!cancelled) setLoadedKey(queryKey);
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedKey(queryKey);
+          setReloading(false);
+        }
       }
     })();
     return () => {
       cancelled = true;
+      reqSeqRef.current += 1;
     };
   }, [businessId, filterStatus, queryKey]);
 

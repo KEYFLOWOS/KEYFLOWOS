@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -49,6 +49,7 @@ export default function AssetsPage() {
   const [newTag, setNewTag] = useState("");
   const [showUpload, setShowUpload] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const reqSeqRef = useRef(0);
 
   const businessId = getStoredBusinessId();
   const queryKey = `${businessId ?? ""}:${filterType}:${filterFolder}:${searchQuery}`;
@@ -56,6 +57,7 @@ export default function AssetsPage() {
 
   const load = useCallback(async () => {
     if (!businessId) return;
+    const seq = ++reqSeqRef.current;
     setReloading(true);
     try {
       const [assetsRes, foldersRes] = await Promise.all([
@@ -66,19 +68,23 @@ export default function AssetsPage() {
         }),
         fetchAssetFolders(businessId),
       ]);
+      if (seq !== reqSeqRef.current) return;
       if (assetsRes.data) setAssets(assetsRes.data.items);
       if (foldersRes.data) setFolders(foldersRes.data);
     } catch (_err) {
-      toast.error("Failed to load assets");
+      if (seq === reqSeqRef.current) toast.error("Failed to load assets");
     } finally {
-      setLoadedKey(queryKey);
-      setReloading(false);
+      if (seq === reqSeqRef.current) {
+        setLoadedKey(queryKey);
+        setReloading(false);
+      }
     }
   }, [businessId, filterType, filterFolder, searchQuery, queryKey]);
 
   useEffect(() => {
     if (!businessId) return;
     let cancelled = false;
+    const seq = ++reqSeqRef.current;
     (async () => {
       try {
         const [assetsRes, foldersRes] = await Promise.all([
@@ -89,18 +95,22 @@ export default function AssetsPage() {
           }),
           fetchAssetFolders(businessId),
         ]);
-        if (!cancelled) {
+        if (!cancelled && seq === reqSeqRef.current) {
           if (assetsRes.data) setAssets(assetsRes.data.items);
           if (foldersRes.data) setFolders(foldersRes.data);
         }
       } catch (_err) {
-        if (!cancelled) toast.error("Failed to load assets");
+        if (!cancelled && seq === reqSeqRef.current) toast.error("Failed to load assets");
       } finally {
-        if (!cancelled) setLoadedKey(queryKey);
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedKey(queryKey);
+          setReloading(false);
+        }
       }
     })();
     return () => {
       cancelled = true;
+      reqSeqRef.current += 1;
     };
   }, [businessId, filterType, filterFolder, searchQuery, queryKey]);
 

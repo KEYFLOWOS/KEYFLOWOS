@@ -65,62 +65,60 @@ export default function EditInvoicePage() {
   const [notes, setNotes] = useState("");
 
   const mountedRef = useRef(true);
+  const reqSeqRef = useRef(0);
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
 
   const load = useCallback(async () => {
-      setReloading(true);
-      setNotFound(null);
-      setLoadError(null);
+    const seq = ++reqSeqRef.current;
+    setReloading(true);
+    setNotFound(null);
+    setLoadError(null);
+    try {
       const fresh = await refreshWorkspace();
+      if (!mountedRef.current || seq !== reqSeqRef.current) return;
       const id = fresh ?? getStoredBusinessId();
-      if (!id) {
+      if (!id) return;
+      setBusinessId(id);
+      const [contactsRes, productsRes, invoiceRes] = await Promise.all([fetchContacts(id), fetchProducts(id), getInvoice(id, invoiceId)]);
+      if (!mountedRef.current || seq !== reqSeqRef.current) return;
+      setContacts(contactsRes.data?.contacts ?? []);
+      setProducts((productsRes.data ?? []).map(p => p as Product));
+      if (!invoiceRes.data) {
+        if ((invoiceRes as { status?: number }).status === 404) setNotFound(invoiceRes.error ?? "This invoice may have been deleted.");
+        else setLoadError(invoiceRes.error ?? "Please check your connection and try again.");
+      } else {
+        const inv = invoiceRes.data;
+        setBusinessCurrency(inv.currency || "TTD");
+        setContactId(inv.contactId || "");
+        setDueDate(inv.dueDate ? inv.dueDate.split("T")[0] : "");
+        setItems((inv.items ?? []).map(item => ({ id: item.id ?? generateItemId(), productId: item.productId ?? "", description: item.description || "", quantity: String(item.quantity), unitPrice: String(item.unitPrice) })));
+        setTaxRate(inv.taxRate ? String(inv.taxRate) : "");
+        setDiscountType(inv.discountType || "PERCENT");
+        setDiscountValue(inv.discountValue ? String(inv.discountValue) : "");
+        setNotes(inv.notes || "");
+      }
+    } catch {
+      if (mountedRef.current && seq === reqSeqRef.current) toast.error("Failed to load");
+    } finally {
+      if (mountedRef.current && seq === reqSeqRef.current) {
         setLoadedInvoiceId(invoiceId);
         setReloading(false);
-        return;
       }
-      setBusinessId(id);
-      try {
-        const [contactsRes, productsRes, invoiceRes] = await Promise.all([fetchContacts(id), fetchProducts(id), getInvoice(id, invoiceId)]);
-        if (!mountedRef.current) return;
-        setContacts(contactsRes.data?.contacts ?? []);
-        setProducts((productsRes.data ?? []).map(p => p as Product));
-        if (!invoiceRes.data) {
-          if ((invoiceRes as { status?: number }).status === 404) setNotFound(invoiceRes.error ?? "This invoice may have been deleted.");
-          else setLoadError(invoiceRes.error ?? "Please check your connection and try again.");
-        } else {
-          const inv = invoiceRes.data;
-          setBusinessCurrency(inv.currency || "TTD");
-          setContactId(inv.contactId || "");
-          setDueDate(inv.dueDate ? inv.dueDate.split("T")[0] : "");
-          setItems((inv.items ?? []).map(item => ({ id: item.id ?? generateItemId(), productId: item.productId ?? "", description: item.description || "", quantity: String(item.quantity), unitPrice: String(item.unitPrice) })));
-          setTaxRate(inv.taxRate ? String(inv.taxRate) : "");
-          setDiscountType(inv.discountType || "PERCENT");
-          setDiscountValue(inv.discountValue ? String(inv.discountValue) : "");
-          setNotes(inv.notes || "");
-        }
-      } catch { toast.error("Failed to load"); }
-      finally {
-        if (mountedRef.current) {
-          setLoadedInvoiceId(invoiceId);
-          setReloading(false);
-        }
-      }
+    }
   }, [invoiceId]);
 
   useEffect(() => {
     let cancelled = false;
+    const seq = ++reqSeqRef.current;
     (async () => {
-      const fresh = await refreshWorkspace();
-      const id = fresh ?? getStoredBusinessId();
-      if (cancelled || !mountedRef.current) return;
-      if (!id) {
-        setLoadedInvoiceId(invoiceId);
-        return;
-      }
-      setBusinessId(id);
       try {
+        const fresh = await refreshWorkspace();
+        if (cancelled || !mountedRef.current || seq !== reqSeqRef.current) return;
+        const id = fresh ?? getStoredBusinessId();
+        if (!id) return;
+        setBusinessId(id);
         const [contactsRes, productsRes, invoiceRes] = await Promise.all([fetchContacts(id), fetchProducts(id), getInvoice(id, invoiceId)]);
-        if (cancelled || !mountedRef.current) return;
+        if (cancelled || !mountedRef.current || seq !== reqSeqRef.current) return;
         setContacts(contactsRes.data?.contacts ?? []);
         setProducts((productsRes.data ?? []).map(p => p as Product));
         if (!invoiceRes.data) {
@@ -138,13 +136,17 @@ export default function EditInvoicePage() {
           setNotes(inv.notes || "");
         }
       } catch {
-        if (!cancelled) toast.error("Failed to load");
+        if (!cancelled && mountedRef.current && seq === reqSeqRef.current) toast.error("Failed to load");
       } finally {
-        if (!cancelled && mountedRef.current) setLoadedInvoiceId(invoiceId);
+        if (!cancelled && mountedRef.current && seq === reqSeqRef.current) {
+          setLoadedInvoiceId(invoiceId);
+          setReloading(false);
+        }
       }
     })();
     return () => {
       cancelled = true;
+      reqSeqRef.current += 1;
     };
   }, [invoiceId]);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
@@ -183,31 +183,40 @@ export function CrossDomainPanelV2({ businessId }: CrossDomainPanelV2Props) {
   const [reloading, setReloading] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const reqSeqRef = useRef(0);
   const loading = loadedBusinessId !== businessId || reloading;
 
   const load = async () => {
+    const seq = ++reqSeqRef.current;
     setReloading(true);
     setError(null);
-    const [snapshotRes, recommendationsRes, opportunitiesRes] = await Promise.all([
-      getGenomeCrossDomainSnapshot(businessId, { includeOpportunities: true }),
-      getGenomeCrossDomainRankedRecommendations(businessId),
-      getGenomeCrossDomainOpportunities(businessId),
-    ]);
+    try {
+      const [snapshotRes, recommendationsRes, opportunitiesRes] = await Promise.all([
+        getGenomeCrossDomainSnapshot(businessId, { includeOpportunities: true }),
+        getGenomeCrossDomainRankedRecommendations(businessId),
+        getGenomeCrossDomainOpportunities(businessId),
+      ]);
+      if (seq !== reqSeqRef.current) return;
 
-    const snapshot = snapshotRes.error ? null : snapshotRes.data;
-    const recommendations = recommendationsRes.error ? null : recommendationsRes.data;
-    const opportunities = opportunitiesRes.error ? null : opportunitiesRes.data;
+      const snapshot = snapshotRes.error ? null : snapshotRes.data;
+      const recommendations = recommendationsRes.error ? null : recommendationsRes.data;
+      const opportunities = opportunitiesRes.error ? null : opportunitiesRes.data;
 
-    const autonomy = await evaluateAutonomyForBusiness(businessId, recommendations);
+      const autonomy = await evaluateAutonomyForBusiness(businessId, recommendations);
+      if (seq !== reqSeqRef.current) return;
 
-    setData({ snapshot, recommendations, opportunities, autonomy });
+      setData({ snapshot, recommendations, opportunities, autonomy });
 
-    const firstError = snapshotRes.error ?? recommendationsRes.error ?? opportunitiesRes.error;
-    if (firstError) {
-      setError(firstError);
+      const firstError = snapshotRes.error ?? recommendationsRes.error ?? opportunitiesRes.error;
+      if (firstError) {
+        setError(firstError);
+      }
+    } finally {
+      if (seq === reqSeqRef.current) {
+        setLoadedBusinessId(businessId);
+        setReloading(false);
+      }
     }
-    setLoadedBusinessId(businessId);
-    setReloading(false);
   };
 
   const generate = async () => {
@@ -235,29 +244,37 @@ export function CrossDomainPanelV2({ businessId }: CrossDomainPanelV2Props) {
 
   useEffect(() => {
     let cancelled = false;
+    const seq = ++reqSeqRef.current;
     (async () => {
-      const [snapshotRes, recommendationsRes, opportunitiesRes] = await Promise.all([
-        getGenomeCrossDomainSnapshot(businessId, { includeOpportunities: true }),
-        getGenomeCrossDomainRankedRecommendations(businessId),
-        getGenomeCrossDomainOpportunities(businessId),
-      ]);
-      if (cancelled) return;
+      try {
+        const [snapshotRes, recommendationsRes, opportunitiesRes] = await Promise.all([
+          getGenomeCrossDomainSnapshot(businessId, { includeOpportunities: true }),
+          getGenomeCrossDomainRankedRecommendations(businessId),
+          getGenomeCrossDomainOpportunities(businessId),
+        ]);
+        if (cancelled || seq !== reqSeqRef.current) return;
 
-      const snapshot = snapshotRes.error ? null : snapshotRes.data;
-      const recommendations = recommendationsRes.error ? null : recommendationsRes.data;
-      const opportunities = opportunitiesRes.error ? null : opportunitiesRes.data;
+        const snapshot = snapshotRes.error ? null : snapshotRes.data;
+        const recommendations = recommendationsRes.error ? null : recommendationsRes.data;
+        const opportunities = opportunitiesRes.error ? null : opportunitiesRes.data;
 
-      const autonomy = await evaluateAutonomyForBusiness(businessId, recommendations);
-      if (cancelled) return;
+        const autonomy = await evaluateAutonomyForBusiness(businessId, recommendations);
+        if (cancelled || seq !== reqSeqRef.current) return;
 
-      setData({ snapshot, recommendations, opportunities, autonomy });
+        setData({ snapshot, recommendations, opportunities, autonomy });
 
-      const firstError = snapshotRes.error ?? recommendationsRes.error ?? opportunitiesRes.error;
-      setError(firstError ?? null);
-      setLoadedBusinessId(businessId);
+        const firstError = snapshotRes.error ?? recommendationsRes.error ?? opportunitiesRes.error;
+        setError(firstError ?? null);
+      } finally {
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedBusinessId(businessId);
+          setReloading(false);
+        }
+      }
     })();
     return () => {
       cancelled = true;
+      reqSeqRef.current += 1;
     };
   }, [businessId]);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Clock, Plus, Trash2 } from "lucide-react";
 import { apiGet, apiPost, apiDelete } from "@/lib/api";
 
@@ -38,47 +38,57 @@ export function TimeLogWidget({ businessId, refType, refId, accentColor = "#10b9
   const [minutes, setMinutes] = useState("");
   const [costRate, setCostRate] = useState("");
   const [notes, setNotes] = useState("");
+  const reqSeqRef = useRef(0);
   const queryKey = businessId && refId ? `${businessId}:${refType}:${refId}` : null;
   const loading = queryKey !== null && (loadedKey !== queryKey || reloading);
 
   const reload = async () => {
     if (!queryKey) return;
+    const seq = ++reqSeqRef.current;
     setReloading(true);
     try {
       const res = await apiGet<{ entries: TimeCostEntry[] } | TimeCostEntry[]>(
         `/commerce/businesses/${businessId}/time-cost/by-ref/${refType}/${refId}`,
       );
+      if (seq !== reqSeqRef.current) return;
       const data = res.data;
       if (Array.isArray(data)) setEntries(data);
       else if (data && Array.isArray((data as { entries?: TimeCostEntry[] }).entries)) {
         setEntries((data as { entries: TimeCostEntry[] }).entries);
       } else setEntries([]);
     } finally {
-      setLoadedKey(queryKey);
-      setReloading(false);
+      if (seq === reqSeqRef.current) {
+        setLoadedKey(queryKey);
+        setReloading(false);
+      }
     }
   };
 
   useEffect(() => {
     if (!businessId || !refId || !queryKey) return;
     let cancelled = false;
+    const seq = ++reqSeqRef.current;
     (async () => {
       try {
         const res = await apiGet<{ entries: TimeCostEntry[] } | TimeCostEntry[]>(
           `/commerce/businesses/${businessId}/time-cost/by-ref/${refType}/${refId}`,
         );
-        if (cancelled) return;
+        if (cancelled || seq !== reqSeqRef.current) return;
         const data = res.data;
         if (Array.isArray(data)) setEntries(data);
         else if (data && Array.isArray((data as { entries?: TimeCostEntry[] }).entries)) {
           setEntries((data as { entries: TimeCostEntry[] }).entries);
         } else setEntries([]);
       } finally {
-        if (!cancelled) setLoadedKey(queryKey);
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedKey(queryKey);
+          setReloading(false);
+        }
       }
     })();
     return () => {
       cancelled = true;
+      reqSeqRef.current += 1;
     };
   }, [businessId, refId, refType, queryKey]);
 

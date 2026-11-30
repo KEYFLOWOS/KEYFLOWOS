@@ -197,22 +197,27 @@ export default function CommandCenterPage() {
     if (!businessId) return;
     const request = ++todayRequest.current;
     setTodayReloadingFor(businessId);
-    const { data, error, status } = await fetchToday(businessId);
-    // A reply for an older request (another business, or a refresh since) changes nothing: it neither clears the
-    // current business's Today nor raises its alert (repair round 2, item 4).
-    if (request !== todayRequest.current) return;
-    if (data) {
-      setToday({ businessId, data });
-      setTodayFailure(null);
-    } else {
-      // SEC-T4B-2, narrowed in repair round 2: a refusal (401, 403) means this member may no longer see it, so what an
-      // earlier read showed is cleared. A 5xx or no answer keeps the last good read of this same business under the
-      // alert, with Retry.
-      if (status === 401 || status === 403) setToday(null);
-      setTodayFailure({ businessId, message: error || "the server did not answer" });
+    try {
+      const { data, error, status } = await fetchToday(businessId);
+      // A reply for an older request (another business, or a refresh since) changes nothing: it neither clears the
+      // current business's Today nor raises its alert (repair round 2, item 4).
+      if (request !== todayRequest.current) return;
+      if (data) {
+        setToday({ businessId, data });
+        setTodayFailure(null);
+      } else {
+        // SEC-T4B-2, narrowed in repair round 2: a refusal (401, 403) means this member may no longer see it, so what an
+        // earlier read showed is cleared. A 5xx or no answer keeps the last good read of this same business under the
+        // alert, with Retry.
+        if (status === 401 || status === 403) setToday(null);
+        setTodayFailure({ businessId, message: error || "the server did not answer" });
+      }
+    } finally {
+      if (request === todayRequest.current) {
+        setTodayLoadedFor(businessId);
+        setTodayReloadingFor(null);
+      }
     }
-    setTodayLoadedFor(businessId);
-    setTodayReloadingFor(null);
   }, [businessId]);
 
   /** Retry and Refresh read Today again, and the KEY switch too when its read failed (item 6). */
@@ -253,16 +258,22 @@ export default function CommandCenterPage() {
 
     const todayReq = ++todayRequest.current;
     (async () => {
-      const { data, error, status } = await fetchToday(businessId);
-      if (todayReq !== todayRequest.current) return;
-      if (data) {
-        setToday({ businessId, data });
-        setTodayFailure(null);
-      } else {
-        if (status === 401 || status === 403) setToday(null);
-        setTodayFailure({ businessId, message: error || "the server did not answer" });
+      try {
+        const { data, error, status } = await fetchToday(businessId);
+        if (todayReq !== todayRequest.current) return;
+        if (data) {
+          setToday({ businessId, data });
+          setTodayFailure(null);
+        } else {
+          if (status === 401 || status === 403) setToday(null);
+          setTodayFailure({ businessId, message: error || "the server did not answer" });
+        }
+      } finally {
+        if (todayReq === todayRequest.current) {
+          setTodayLoadedFor(businessId);
+          setTodayReloadingFor(null);
+        }
       }
-      setTodayLoadedFor(businessId);
     })();
 
     const queueReq = ++queueRequest.current;
@@ -277,9 +288,17 @@ export default function CommandCenterPage() {
         if (refused) setOps({ businessId, level: refused });
         else if (data) setOps((prev) => (prev && prev.businessId === businessId && prev.level !== "none" ? prev : { businessId, level: "unknown" }));
       } finally {
-        if (queueReq === queueRequest.current) setQueueLoadedFor(businessId);
+        if (queueReq === queueRequest.current) {
+          setQueueLoadedFor(businessId);
+          setQueueLoadingFor(null);
+        }
       }
     })();
+
+    return () => {
+      todayRequest.current += 1;
+      queueRequest.current += 1;
+    };
   }, [businessId]);
 
   const handleComplete = async (id: string) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { AddonPackGate } from "@/components/addon-pack-gate";
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -81,6 +81,7 @@ function ContentOpsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showCreate, setShowCreate] = useState(false);
   const [creating, setCreating] = useState(false);
+  const reqSeqRef = useRef(0);
 
   const businessId = getStoredBusinessId();
   const queryKey = `${businessId ?? ""}:${filterStatus}`;
@@ -88,47 +89,55 @@ function ContentOpsPage() {
 
   const load = useCallback(async () => {
     if (!businessId) return;
+    const seq = ++reqSeqRef.current;
     setReloading(true);
     try {
       const [listRes, pipeRes] = await Promise.all([
         fetchContentRequests(businessId, { status: filterStatus || undefined }),
         fetchContentRequestPipeline(businessId),
       ]);
+      if (seq !== reqSeqRef.current) return;
       if (listRes.error) throw new Error(listRes.error);
       if (pipeRes.error) throw new Error(pipeRes.error);
       setRequests(listRes.data ?? []);
       setPipeline(pipeRes.data?.counts ?? {});
     } catch (_err) {
-      toast.error("Failed to load content requests");
+      if (seq === reqSeqRef.current) toast.error("Failed to load content requests");
     } finally {
-      setLoadedKey(queryKey);
-      setReloading(false);
+      if (seq === reqSeqRef.current) {
+        setLoadedKey(queryKey);
+        setReloading(false);
+      }
     }
   }, [businessId, filterStatus, queryKey]);
 
   useEffect(() => {
     if (!businessId) return;
     let cancelled = false;
+    const seq = ++reqSeqRef.current;
     (async () => {
       try {
         const [listRes, pipeRes] = await Promise.all([
           fetchContentRequests(businessId, { status: filterStatus || undefined }),
           fetchContentRequestPipeline(businessId),
         ]);
+        if (cancelled || seq !== reqSeqRef.current) return;
         if (listRes.error) throw new Error(listRes.error);
         if (pipeRes.error) throw new Error(pipeRes.error);
-        if (!cancelled) {
-          setRequests(listRes.data ?? []);
-          setPipeline(pipeRes.data?.counts ?? {});
-        }
+        setRequests(listRes.data ?? []);
+        setPipeline(pipeRes.data?.counts ?? {});
       } catch (_err) {
-        if (!cancelled) toast.error("Failed to load content requests");
+        if (!cancelled && seq === reqSeqRef.current) toast.error("Failed to load content requests");
       } finally {
-        if (!cancelled) setLoadedKey(queryKey);
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedKey(queryKey);
+          setReloading(false);
+        }
       }
     })();
     return () => {
       cancelled = true;
+      reqSeqRef.current += 1;
     };
   }, [businessId, filterStatus, queryKey]);
 
