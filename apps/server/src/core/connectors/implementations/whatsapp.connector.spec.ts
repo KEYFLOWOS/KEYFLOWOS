@@ -59,7 +59,8 @@ import { encryptToken, isTokenEncrypted } from '../../crypto/token-crypto';
 const BIZ = 'pr196wa_biz';
 const PNID = '170693417358209';
 const META_TOKEN = 'EAAGq7Zx2Lw9Rk4Tn8Vb3Jm6Hc1Yd5Pf0Qs';
-const TWILIO_SID = 'ACgkqzvwxmhnjrtwkyqzvxgmhjtnwrqkyz';
+// Letters q-z only past "AC": no window can occur in a config fingerprint (letters a-p; WAH-FX-01).
+const TWILIO_SID = 'ACqzvwxuysrtwyqzvxurtysxwrqtuvzyqr';
 const TWILIO_TOKEN = 'f3k9q2w8z7x1v6b4n5m0j2r7t9y3u8i1';
 const FROM = '+18685550199';
 const PLATFORM_TOKEN = 'EAAGw4Hs8Jd2Kq6Lz9Xc3Vb7Nm1Pt5Ry0';
