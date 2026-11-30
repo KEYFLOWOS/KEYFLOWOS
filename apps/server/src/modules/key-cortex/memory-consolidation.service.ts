@@ -163,8 +163,8 @@ export class MemoryConsolidationService {
     // W1F-MEMORY-COPIES: the withdrawal of a member's leaked promotion runs first, so no later step that fails (a
     // promotion the database refuses, a conflict write) leaves the leak served for another night.
     const { rows: withdrawn, copies: withdrawnCopies } = await this.withdrawMemberPromotions(businessId);
-    // P439 (D-346, memory Q9 (a)): no age decay. A memory's confidence changes only on evidence (conflict resolution
-    // below, a user's response); age already ranks it lower in retrieval (cognition memory is read newest first).
+    // P439 (D-346, memory Q9 (a)): no age decay. A cognition memory's confidence changes only on evidence (a user's
+    // response, KeyCortexLearningService); age already ranks it lower in retrieval (read newest first; recency-weighted).
     const conflictsResolved = await this.resolveConflicts(businessId);
     const promoted = await this.promoteFacts(businessId);
 
@@ -218,6 +218,8 @@ export class MemoryConsolidationService {
   private async promoteFacts(businessId: string): Promise<number> {
     const highConfidence = await this.prisma.client.cognitionMemory.findMany({
       where: { businessId, userId: null, confidence: { gte: 0.9 }, userResponse: 'accepted' },
+      // P439 R2: newest first, so the cap keeps the latest (with no age decay, old accepted rows stay eligible).
+      orderBy: { createdAt: 'desc' },
       take: 50,
     });
 

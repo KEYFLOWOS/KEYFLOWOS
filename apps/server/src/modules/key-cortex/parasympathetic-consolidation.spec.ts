@@ -58,7 +58,7 @@ function makeService(
   (service as any).run = vi.fn(async (businessId: string) => {
     if (opts.failOn === businessId) throw new Error('boom');
     ran.push(businessId);
-    return { decayed: 1, promoted: 2, conflictsResolved: 0 };
+    return { promoted: 2, conflictsResolved: 0 };
   });
   (service as any).logger = { log: vi.fn(), warn: vi.fn() };
 
@@ -159,7 +159,7 @@ describe('it fails safe', () => {
     await service.scheduledConsolidation(NIGHT);
     (service as any).run = vi.fn(async (id: string) => {
       ran.push(id);
-      return { decayed: 0, promoted: 0, conflictsResolved: 0 };
+      return { promoted: 0, conflictsResolved: 0 };
     });
     await service.scheduledConsolidation(new Date('2026-08-04T07:00:00Z'));
 

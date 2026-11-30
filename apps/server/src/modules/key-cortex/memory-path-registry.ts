@@ -2698,7 +2698,7 @@ export const MEMORY_SERVICE_WRITERS: readonly MemoryServiceWriterEntry[] = [
     stores: ['AiMemory', 'AiMemoryEmbedding', 'CognitionMemory'],
     dataClasses: ['GENERAL', 'PERSONAL', 'MIXED'],
     followUp: 'MEM-CLASS-COLUMNS, MEM-CONSOLIDATION-CHECKPOINT',
-    notes: 'Nightly memory consolidation decaying CognitionMemory, promoting memberless high-confidence facts to AiMemory, and withdrawing leaked member promotions.',
+    notes: 'Nightly memory consolidation (no age decay since P439, D-346): promoting memberless high-confidence facts to AiMemory, and withdrawing leaked member promotions.',
   },
   {
     file: 'modules/key-cortex/key-cortex-document.service.ts',
