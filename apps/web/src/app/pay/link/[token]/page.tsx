@@ -310,6 +310,8 @@ function TokenPaymentPageInner() {
   useEffect(() => {
     if (stripeReturn === "success") {
       let cancelled = false;
+      // P421: the next poll is cleared with the effect, so a customer who left sends no further read.
+      let nextPoll: ReturnType<typeof setTimeout> | undefined;
       const poll = async (attempt = 0) => {
         const res = await getPayLinkStatus(token);
         if (cancelled) return;
@@ -328,10 +330,13 @@ function TokenPaymentPageInner() {
           setTokenGone(true);
           return;
         }
-        if (attempt < 8) setTimeout(() => poll(attempt + 1), 1500);
+        if (attempt < 8) nextPoll = setTimeout(() => poll(attempt + 1), 1500);
       };
       poll();
-      return () => { cancelled = true; };
+      return () => {
+        cancelled = true;
+        clearTimeout(nextPoll);
+      };
     }
     if (stripeReturn === "cancel") {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- transient toast feedback: surface the Stripe-cancel return-URL state into the page error banner once on mount
