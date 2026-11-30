@@ -4,6 +4,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { ReputationService } from './reputation.service';
 import { BusinessMatchingService } from '../ai/business-matching.service';
+import { LISTED_BUSINESS, LIVE_PRODUCT, LIVE_SERVICE } from './community-listing';
 
 export interface TrustSignals {
   reputationScore: number;
@@ -73,15 +74,6 @@ function computeBadgesAndReputation(input: BadgeComputeInput): { badges: Badge[]
 
   return { badges, reputationScore };
 }
-
-/**
- * V1-AR-ACCESS-2 (D-376): a community listing reachable by an account that is
- * not a member of the business shows the business only when it opted in to
- * the public listing and is not deleted, and shows only live catalogue rows.
- */
-const LISTED_BUSINESS = { publicListing: true, deletedAt: null } as const;
-const LIVE_PRODUCT = { isActive: true, deletedAt: null } as const;
-const LIVE_SERVICE = { deletedAt: null } as const;
 
 @Injectable()
 export class CommunityService {

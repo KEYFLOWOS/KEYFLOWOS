@@ -1,6 +1,7 @@
 import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from './ai-usage.service';
+import { LISTED_BUSINESS, LIVE_PRODUCT, LIVE_SERVICE } from '../community/community-listing';
 
 export interface MatchResult {
   businessId: string;
@@ -445,7 +446,8 @@ export class BusinessMatchingService {
 
     const targetIds = rows.map((r) => r.targetBusinessId);
     const targets = await this.prisma.client.business.findMany({
-      where: { id: { in: targetIds }, deletedAt: null },
+      // V1-AR-ACCESS-2 (D-376): a stored match is shown only while its business is listed and live.
+      where: { id: { in: targetIds }, ...LISTED_BUSINESS },
       select: {
         id: true, name: true, slug: true, logoUrl: true,
         headline: true, bio: true, industry: true, skills: true,
@@ -454,12 +456,13 @@ export class BusinessMatchingService {
         preferredProjectTypes: true, budgetFit: true,
         positioningStatement: true, profileCompleteness: true,
         products: {
-          where: { isActive: true },
+          where: { ...LIVE_PRODUCT },
           select: { id: true, name: true, price: true, currency: true, category: true },
           take: 3,
           orderBy: { createdAt: 'desc' },
         },
         services: {
+          where: { ...LIVE_SERVICE },
           select: { id: true, name: true, price: true },
           take: 3,
           orderBy: { createdAt: 'desc' },
@@ -534,7 +537,8 @@ export class BusinessMatchingService {
     const candidates = await this.prisma.client.business.findMany({
       where: {
         id: { notIn: [businessId, ...dismissedIds] },
-        deletedAt: null,
+        // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
+        ...LISTED_BUSINESS,
         profileCompleteness: { gte: 20 },
       },
       select: {
@@ -545,12 +549,13 @@ export class BusinessMatchingService {
         preferredProjectTypes: true, budgetFit: true,
         positioningStatement: true, profileCompleteness: true,
         products: {
-          where: { isActive: true },
+          where: { ...LIVE_PRODUCT },
           select: { id: true, name: true, price: true, currency: true, category: true },
           take: 3,
           orderBy: { createdAt: 'desc' },
         },
         services: {
+          where: { ...LIVE_SERVICE },
           select: { id: true, name: true, price: true },
           take: 3,
           orderBy: { createdAt: 'desc' },
