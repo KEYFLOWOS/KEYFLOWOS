@@ -225,6 +225,8 @@ function installServer() {
       const q = [DRAFT, SENT, ACCEPTED].find((x) => x.id === id)!;
       return jsonResponse(200, { ...q, status: url.pathname.endsWith("/sent") ? "SENT" : "ACCEPTED" });
     }
+    // P297: the contact detail read answers its real shape (no contact on file), not {}, which the client logs as a schema miss
+    if (method === "GET" && /^\/crm\/businesses\/[^/]+\/contacts\/[^/]+$/.test(url.pathname)) return jsonResponse(200, { contact: null, events: [], notes: [], tasks: [] });
     return jsonResponse(200, {});
   }));
   return {
@@ -449,7 +451,8 @@ describe("MOUNT-QUOTES: Sales > Quotes mounts the quotes panel", () => {
     expect(prefill.context).toMatchObject({ type: "quote", recordNumber: "QT-q_sent", businessName: "Acme Bakery", contactName: "Ana Lee", link: PUBLIC_URL, amount: "1,066.00", currency: "TTD" });
     expect(server.of((c) => c.path.endsWith("/quotes/q_sent/public-link"))).toHaveLength(1);
     expect(typeof prefill.send).toBe("function");
-    const result = await prefill.send!({ to: "ana@example.test", subject: "Quote #QT-q_sent from Acme Bakery", htmlBody: "<p>Hi Ana</p>", text: "Hi Ana" });
+    // P297: the composer's send updates the panel's quotes when it answers: run it inside act
+    const result = await act(async () => prefill.send!({ to: "ana@example.test", subject: "Quote #QT-q_sent from Acme Bakery", htmlBody: "<p>Hi Ana</p>", text: "Hi Ana" }));
     expect(result).toEqual({});
     const sends = server.of((c) => c.path.endsWith("/quotes/q_sent/send-email"));
     expect(sends).toHaveLength(1);
@@ -474,7 +477,7 @@ describe("MOUNT-QUOTES: Sales > Quotes mounts the quotes panel", () => {
     expect(prefill.context).toMatchObject({ type: "quote", recordNumber: "QT-q_draft", businessName: "Acme Bakery" });
     expect(prefill.context?.link).toBeFalsy();
     expect(server.of((c) => c.path.endsWith("/public-link"))).toEqual([]);
-    await prefill.send!({ to: "ana@example.test", subject: "s", htmlBody: "<p>See attached</p>", text: "See attached" });
+    await act(async () => { await prefill.send!({ to: "ana@example.test", subject: "s", htmlBody: "<p>See attached</p>", text: "See attached" }); }); // P297: inside act
     expect(server.of((c) => c.path.endsWith("/quotes/q_draft/send-email"))).toHaveLength(1);
     await waitFor(() => expect(holder.quotes[0]!.status).toBe("SENT"));
   });

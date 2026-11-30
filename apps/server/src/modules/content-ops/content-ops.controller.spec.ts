@@ -39,7 +39,7 @@ describe('ContentOpsController', () => {
   const contentRequests = createMockContentRequestService();
   const delivery = createMockDeliveryService();
   const contentInvoice = createMockContentInvoiceService();
-  const controller = new ContentOpsController(contentRequests, delivery, contentInvoice);
+  const controller = new ContentOpsController(contentRequests, delivery, contentInvoice, undefined as never);
 
   it('creates a content request', async () => {
     const result = await controller.create('biz_1', {

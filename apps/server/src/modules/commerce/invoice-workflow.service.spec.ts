@@ -950,8 +950,8 @@ describe('V1-44 InvoiceWorkflowService.reconcileFromCredits (fakes)', () => {
         findFirst: vi.fn(async () => row),
         update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ ...row, ...data })),
       },
-      payment: { findMany: vi.fn(async () => payments) },
-      creditNote: { aggregate: vi.fn(async () => ({ _sum: { amount: applied } })) },
+      payment: { findMany: vi.fn(async (_q: Record<string, unknown>) => payments) },
+      creditNote: { aggregate: vi.fn(async (_q: Record<string, unknown>) => ({ _sum: { amount: applied } })) },
     };
     const $transaction = vi.fn();
     const prisma = { client: { $transaction } };

@@ -133,7 +133,7 @@ describe('AiApprovalsService', () => {
 
       const result = await service.getItem('biz_1', 'ai_1');
 
-      expect(result.id).toBe('ai_1');
+      expect((result as Record<string, unknown>).id).toBe('ai_1');
       expect(result.inputPayload).toEqual({ key: 'value' });
       expect(result.affectedEntities).toEqual([{ id: 'ent_1' }]);
     });

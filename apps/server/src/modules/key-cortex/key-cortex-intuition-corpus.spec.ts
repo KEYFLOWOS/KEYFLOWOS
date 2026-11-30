@@ -65,11 +65,11 @@ const SINCE = new Date('2026-08-01T00:00:00Z');
 
 describe('collectTextCorpus sources', () => {
   let prisma: PrismaStub;
-  let svc: KeyCortexIntuitionService & Internals;
+  let svc: Omit<KeyCortexIntuitionService, keyof Internals> & Internals;
 
   beforeEach(() => {
     prisma = new PrismaStub();
-    svc = makeService(prisma) as KeyCortexIntuitionService & Internals;
+    svc = makeService(prisma) as unknown as Omit<KeyCortexIntuitionService, keyof Internals> & Internals;
   });
 
   it('reads the sources that used to be stubbed out', async () => {

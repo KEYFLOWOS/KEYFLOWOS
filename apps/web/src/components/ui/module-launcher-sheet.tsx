@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export type LauncherTone =
   | "default"
@@ -292,25 +293,23 @@ export function ModuleLauncherSheet({
   subtitle,
   sections,
 }: ModuleLauncherSheetProps) {
+  const layerRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, layerRef, onClose);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [open, onClose]);
+  }, [open]);
 
   const visibleSections = sections.filter((s) => s.items.length > 0);
 
   return (
     <AnimatePresence>
       {open && (
-        <>
+        <div ref={layerRef} className="contents">
           {/* Mobile bottom sheet */}
           <div
             className="fixed inset-0 z-[60] flex items-end md:hidden"
@@ -387,7 +386,7 @@ export function ModuleLauncherSheet({
               <LauncherContent sections={visibleSections} onClose={onClose} />
             </motion.div>
           </div>
-        </>
+        </div>
       )}
     </AnimatePresence>
   );

@@ -496,10 +496,10 @@ beforeAll(async () => {
     return connectorExecute(c);
   });
   const executeBatch = executor.executeBatch.bind(executor);
-  vi.spyOn(executor, 'executeBatch').mockImplementation(async (cmds: any[], opts: any) => {
+  vi.spyOn(executor, 'executeBatch').mockImplementation((async (cmds: any[], opts: any) => {
     batches.push(cmds.map(seen));
     return executeBatch(cmds, opts);
-  });
+  }) as never);
   const rollback = executor.rollback.bind(executor);
   vi.spyOn(executor, 'rollback').mockImplementation(async (result: any) => {
     rollbacks.push(seen(result?.command));

@@ -67,7 +67,12 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/server-tests-typed.spec.mjs scripts/ci/server-tests-typed-r2.spec.mjs scripts/ci/server-tests-typed-r3.spec.mjs scripts/ci/web-types-gaps.spec.mjs scripts/ci/e2e-specs-honesty.spec.mjs scripts/ci/playwright-spec-census.spec.mjs scripts/ci/playwright-spec-census-r2.spec.mjs scripts/ci/playwright-spec-census-r3.spec.mjs scripts/ci/playwright-spec-census-r4.spec.mjs scripts/ci/playwright-spec-census-r5.spec.mjs scripts/ci/playwright-spec-census-r6.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/ci/agent-control-wave.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+
+      - name: Check Playwright spec census
+        run: |
+          node --test scripts/ci/playwright-spec-census.spec.mjs
+          node scripts/ci/playwright-spec-census.mjs
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -97,6 +102,14 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6144
         run: cd apps/server && npx tsc --noEmit
 
+      - name: Type check server tests
+        # P290 (FG-SERVER-TESTS-UNTYPED): gates 100% of server spec/test files
+        # under apps/server/tsconfig.test.json (strictness inherited from tsconfig.json)
+        # via deterministic sharding (scripts/typecheck-server-tests.mjs).
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: pnpm --filter server typecheck:tests --concurrency=2
+
       # apps/web/tsconfig.json lists "next" in compilerOptions.types, which is
       # satisfied by Next's generated next-env.d.ts + .next/types. Both are
       # gitignored, so a fresh checkout has neither and tsc fails with
@@ -109,13 +122,16 @@ jobs:
       # green while generating nothing and the type check failed anyway. Same
       # env pattern as the Build Web job below.
       #
-      # The `test -f` guard exists because of that silent-success behaviour: if
-      # typegen ever fails to emit again, fail here rather than three steps later.
+      # The `test -f` / `.next/types` guards exist because of that silent-success
+      # behaviour: if typegen ever fails to emit either next-env.d.ts or
+      # .next/types/**/*.ts, fail here rather than letting tsc skip route types.
       - name: Generate Next types
         run: |
           pnpm --filter web exec next typegen
           test -f apps/web/next-env.d.ts \
             || { echo "::error::next typegen did not emit next-env.d.ts"; exit 1; }
+          test -d apps/web/.next/types && test -n "$(find apps/web/.next/types -name '*.ts' -print -quit)" \
+            || { echo "::error::next typegen did not emit apps/web/.next/types/*.ts"; exit 1; }
         env:
           NEXT_PUBLIC_API_BASE_URL: ${{ secrets.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001' }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'http://localhost:5000' }}
@@ -215,6 +231,13 @@ jobs:
       # unrun for it.
       - name: Lint server
         run: pnpm --filter server lint --max-warnings 3343
+
+      # P290a-2 (FG-SERVER-TESTS-UNTYPED, D-331): server tests were previously
+      # excluded from ESLint entirely. Lint all src/**/*.spec.ts, src/**/*.test.ts,
+      # and test/**/*.ts with zero errors permitted under a shrink-only warning
+      # ceiling tracked by lint.server_test_max_warnings in scripts/os/ledger-sizes.mjs.
+      - name: Lint server tests
+        run: pnpm --filter server lint:tests --max-warnings 13279
 
       # Web drifted the same way while the step was skipped: 33 errors accumulated
       # against a config that documents the app as fully `any`-free. All 33 are now
@@ -572,32 +595,13 @@ jobs:
           NEXT_PUBLIC_API_BASE_URL: ${{ secrets.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001' }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'http://localhost:5000' }}
 
-  # R0-25-PLAYWRIGHT-R0. The Playwright specs under apps/web/e2e had never run
-  # in CI. This job runs the non-live ones with the API mocked at the network
-  # edge (page.route on http://api.test.local): E2E_NO_SERVER is unset, so
-  # playwright.config.ts starts the web server itself, here the standalone
-  # server (next.config.ts builds `output: "standalone"`, which `next start`
-  # does not serve; R0-15d) on a build made with
-  # NEXT_PUBLIC_API_BASE_URL=http://api.test.local (a dev server compiles each
-  # route on first visit, past the mocked specs' 15 s navigation timeout). The live specs (release0-live, live-journey) need a
-  # real stack and run in e2e-live.yml, by hand.
-  #
-  # THE SPEC LIST IS EXPLICIT: the files green at this head. The other 15 files
-  # are stale and were reported by R0-25, not fixed (outside its scope). With
-  # this job's setup, all 20 files at the R0-25 base gave 43 failed, 29 passed,
-  # 3 skipped:
-  #   - every /app/* spec seeds kf_token=test-token-e2e (e2e/helpers/
-  #     workspace.ts), which is not a JWT, so src/middleware.ts sends the page
-  #     to /auth/login before it renders (calendar-event-drawer,
-  #     connect-business-profile, connect-contacts, connect-forms,
-  #     inventory-xlsx-import; the post-login steps of auth-callback,
-  #     auth-login, auth-signup);
-  #   - business-genesis-legal, business-genesis-market and key-connect-smoke
-  #     throw "ADMIN_JWT_SECRET not set" before the page opens;
-  #   - event-drawer-allday, event-drawer-timed, upload-presigned-put,
-  #     upload-real-surfaces and two auth-signup / auth-login banner cases do
-  #     not find the elements they wait for.
-  # A spec joins this list when it is green here; nothing is skipped silently.
+  # R0-25-PLAYWRIGHT-R0 / P298 / P287 (FG-E2E-NEVER-RUN). Runs all green mocked
+  # Playwright specs (base mocked specs + mocked sweeps) with the API
+  # intercepted at the network edge (page.route on http://api.test.local)
+  # against the production standalone web build (`output: "standalone"`,
+  # E2E_WEB_COMMAND=standalone). Live specs (release0-live, e2e/journeys/*)
+  # run automatically on push to main + nightly schedule in e2e-live.yml.
+  # Every Playwright spec on disk is audited by scripts/ci/playwright-spec-census.mjs.
   e2e-mocked:
     name: E2E (Playwright, mocked API)
     # Pinned: ubuntu-latest moved to 26.04, where Playwright 1.59.1 cannot install its browser
@@ -641,9 +645,19 @@ jobs:
       - name: Run Playwright specs (mocked API)
         run: >-
           cd apps/web && pnpm exec playwright test
+          --project=chromium
           e2e/onboarding-loop-regression.spec.ts
           e2e/auth-helpers.spec.ts
           e2e/public-flows.spec.ts
+          e2e/seed-workspace-session.spec.ts
+          e2e/sweep-bulk-delete-undo.spec.ts
+          e2e/sweep-me-notifications.spec.ts
+          e2e/sweep-public-quote.spec.ts
+          e2e/sweep-push-optin.spec.ts
+          e2e/sweep-sheet-dialog-a11y.spec.ts
+          e2e/sweep-sidesheet-phone.spec.ts
+          e2e/sweep-studio-scope.spec.ts
+          e2e/sweep-wa-inbound-capture.spec.ts
         env:
           # The standalone server (.next/standalone/apps/web/server.js) on 0.0.0.0
           # and E2E_PORT (5000): playwright.config.ts webServerCommand.

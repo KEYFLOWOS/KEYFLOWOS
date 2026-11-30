@@ -67,6 +67,7 @@ vi.mock("@/lib/workspace", () => ({
 import { toast } from "sonner";
 import ExpensesInboxPage from "../page";
 import { useExpensesData } from "../components/use-expenses-data";
+import { settle } from "@/test/settle";
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const REFUSED = { data: null, error: "Insufficient permissions: expenses requires read access (you have none)", status: 403 };
@@ -271,6 +272,9 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     switchTo("biz_B");
     expect(result.current.summary, "A's summary was kept after the switch").toBeNull();
     expect(result.current.summaryRead.kind).toBe("loading");
+    // P297: the switch's other reads land inside act, and A's summary is still not kept
+    await settle();
+    expect(result.current.summary, "once B's other reads answered").toBeNull();
   });
 
   it("shows nothing of the old business while the new one loads", async () => {
@@ -289,6 +293,9 @@ describe("SEC-EXH3-1: a business switch with the Expenses page open", () => {
     // R6-3: and what is shown is B loading: the page's loading status, with the read made for B
     expect(screen.getByRole("status", { name: /loading expenses/i })).toBeTruthy();
     expect(client.fetchExpenses.mock.calls.at(-1)?.[0], "the read in flight is not B's").toBe("biz_B");
+    // P297: the switch's other reads land inside act, and A is still not shown
+    await settle();
+    expect(text(), "once B's other reads answered").not.toMatch(/alpha rent|4,321/i);
   });
 
   it("a late reply for the old business is dropped", async () => {
@@ -535,7 +542,7 @@ async function recurringOpensOnce(held: boolean) {
   expect(screen.queryByRole("dialog"), "the Recurring builder outlived leaving its tab").toBeNull();
   fireEvent.click(screen.getByRole("tab", { name: "Recurring" }));
   await screen.findByText(/no recurring expenses/i, {}, { timeout: 10000 });
-  await new Promise((r) => setTimeout(r, 20));
+  await settle(20); // P297: the wait runs inside act
   expect(screen.queryByRole("dialog")).toBeNull();
 }
 describe("COR MINOR-6: the Recurring builder opens only on a new click", () => {

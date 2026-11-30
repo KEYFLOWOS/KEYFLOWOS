@@ -126,7 +126,7 @@ function makeHarness(opts: HarnessOptions = {}) {
     voidAction: vi.fn(async () => undefined),
   };
   const executed: Array<{ businessId: string; name: string; args: unknown; toolCallId: string | undefined }> = [];
-  const executeTool = vi.fn(async (businessId: string, name: string, args: Record<string, unknown>, toolCallId?: string) => {
+  const executeTool = vi.fn(async (businessId: string, name: string, args: Record<string, unknown>, toolCallId?: string, _opts?: Record<string, unknown>) => {
     executed.push({ businessId, name, args: structuredClone(args), toolCallId });
     return {
       toolCallId: toolCallId ?? `manual_${name}`,

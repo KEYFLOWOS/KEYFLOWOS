@@ -29,7 +29,7 @@ import { AiOversightService } from './ai-oversight.service';
 import { RoleEngineService } from './role-engine.service';
 
 const orchestrator = readFileSync(join(__dirname, 'flow-orchestrator.service.ts'), 'utf8');
-const roleEngine = new RoleEngineService(...([] as never[]));
+const roleEngine = new RoleEngineService(undefined as never, undefined as never, undefined as never);
 
 const SYSTEM_PROMPT = (() => {
   const i = orchestrator.indexOf('const FLOW_SYSTEM_PROMPT = `');
@@ -89,13 +89,15 @@ describe('a role is a hat, not a replacement identity', () => {
 
 describe('role authority caps business authority', () => {
   function makeOversight() {
-    // constructor(prisma, logService, memoryService, roleEngine)
+    // constructor(prisma, logService, memoryService, roleEngine, ...)
     const noop = new Proxy({}, { get: () => vi.fn() });
     const svc = new AiOversightService(
       { client: {} } as never,
       noop as never,
       noop as never,
       roleEngine as never,
+      undefined as never,
+      undefined as never,
     ) as unknown as {
       applyRoleCeiling(s: Record<string, unknown>, r: string): Record<string, number>;
     };

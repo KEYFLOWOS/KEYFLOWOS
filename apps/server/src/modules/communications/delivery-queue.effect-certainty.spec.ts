@@ -208,7 +208,7 @@ describe('Resend effect certainty in DeliveryQueueService', () => {
           isTransient: true,
           errorCode: 'NETWORK_UNKNOWN',
           errorMessage: 'response lost',
-          outcomeCertainty: 'OUTCOME_UNKNOWN',
+          outcomeCertainty: 'OUTCOME_UNKNOWN' as const,
         };
       }),
     });
@@ -280,7 +280,7 @@ describe('Resend effect certainty in DeliveryQueueService', () => {
         isTransient: true,
         errorCode: 'NETWORK_UNKNOWN',
         errorMessage: 'response lost',
-        outcomeCertainty: 'OUTCOME_UNKNOWN',
+        outcomeCertainty: 'OUTCOME_UNKNOWN' as const,
       })),
     });
 

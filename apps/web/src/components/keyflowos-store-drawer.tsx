@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   X,
   Send,
@@ -157,15 +158,7 @@ export function KeyflowOSStoreDrawer({ open, onClose }: KeyflowOSStoreDrawerProp
     }
   }, [open]);
 
-  useEffect(() => {
-    if (open) {
-      const handler = (e: KeyboardEvent) => {
-        if (e.key === "Escape") onClose();
-      };
-      window.addEventListener("keydown", handler);
-      return () => window.removeEventListener("keydown", handler);
-    }
-  }, [open, onClose]);
+  useOverlayLayer(open, drawerRef, onClose);
 
   const handleSubmit = async () => {
     if (!name.trim() || !email.trim() || !category || !description.trim()) {

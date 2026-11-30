@@ -2,6 +2,7 @@
 
 import { DollarSign, TrendingUp, FileText, AlertTriangle, CheckCircle2, Users } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { GeneratedReport } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatCurrency } from "./report-types";
@@ -9,6 +10,7 @@ import { MetricCard, DataTable, NarrativeSection, StatusBadge, ProgressBar, Coll
 import { RevenueProjectionChart } from "./revenue-projection-chart";
 
 export function RevenueView({ report, businessId }: { report: GeneratedReport; businessId?: string | null }) {
+  const router = useRouter();
   const m = report.metrics;
   const c = report.comparison;
   return (
@@ -93,14 +95,14 @@ export function RevenueView({ report, businessId }: { report: GeneratedReport; b
           <DataTable
             headers={["Client", "Revenue"]}
             rows={m.revenue.topClients.map(cl => [cl.name, formatCurrency(cl.total, m.currency)])}
-            onRowClick={(_idx) => { window.location.href = "/app/crm/contacts"; }}
+            onRowClick={(_idx) => { router.push("/app/crm/contacts"); }}
             emptyState={
               <EmptyState
                 icon={Users}
                 title="No client revenue data"
                 description="No paid invoices found for this period."
                 actionLabel="Go to Invoices"
-                onAction={() => { window.location.href = "/app/commerce?tab=invoices"; }}
+                onAction={() => { router.push("/app/commerce?tab=invoices"); }}
                 tip="Revenue is tracked from paid invoices linked to contacts."
               />
             }

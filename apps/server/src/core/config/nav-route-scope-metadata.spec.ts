@@ -892,7 +892,7 @@ describe('FU-NMS-SERVER-METADATA: compiled controller metadata matches every NAV
           ...context,
           getHandler: () => fakeHandler,
           switchToHttp: () => ({ getRequest: () => req }),
-        } as ExecutionContext);
+        } as unknown as ExecutionContext);
       }
     }
 

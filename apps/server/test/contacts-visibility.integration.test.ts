@@ -832,7 +832,7 @@ describe('contact-scoped sibling reads through the real guard path (V1-08)', () 
         { provide: CrmJourneyService, useValue: new CrmJourneyService(prisma) },
         { provide: CrmRevenueService, useValue: new CrmRevenueService(prisma) },
         { provide: CrmNetworkService, useValue: new CrmNetworkService(prisma, timeline, {} as any) },
-        { provide: CrmDataQualityService, useValue: new CrmDataQualityService(prisma, {} as any) },
+        { provide: CrmDataQualityService, useValue: new CrmDataQualityService(prisma, {} as any, undefined as never, undefined as never) },
         { provide: CrmPlaybookService, useValue: new CrmPlaybookService(prisma) },
         { provide: CrmCommunicationService, useValue: new CrmCommunicationService(prisma, { on: () => undefined } as any, timeline, {} as any) },
         { provide: BestChannelService, useValue: new BestChannelService(prisma) },
@@ -1055,7 +1055,7 @@ describe('contact-scoped sibling reads through the real guard path (V1-08)', () 
           for (const marker of [ID.cPrivOwner, ID.cPrivSharedToOwned, SENSITIVE_REL_NOTE, TMP_MID_NOTE, TMP_IN_NOTE]) {
             expect(res.text, `${actor}: ${marker}`).not.toContain(marker);
           }
-          await expectNamesOnlyOpenable(actor, res.req.path, res.text);
+          await expectNamesOnlyOpenable(actor, (res as unknown as { req: { path: string } }).req.path, res.text);
         }
       }
 
@@ -1075,7 +1075,7 @@ describe('contact-scoped sibling reads through the real guard path (V1-08)', () 
         for (const marker of [ID.cTeamUnowned, ID.cPrivOwner, ID.cTeamOwner, SENSITIVE_REL_NOTE, TMP_MID_NOTE, TMP_IN_NOTE]) {
           expect(res.text, `staffOwned: ${marker}`).not.toContain(marker);
         }
-        await expectNamesOnlyOpenable(ID.staffOwned, res.req.path, res.text);
+        await expectNamesOnlyOpenable(ID.staffOwned, (res as unknown as { req: { path: string } }).req.path, res.text);
       }
 
       // The owner opens every contact: nothing is dropped.

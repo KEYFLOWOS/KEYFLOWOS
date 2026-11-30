@@ -58,7 +58,7 @@ function makeExpensesService(opts?: { timezone?: string | null }) {
   };
   const timeline: any = { recordEvent: vi.fn(async () => undefined) };
 
-  const service = new ExpensesService(prisma, events, expensePosting, timeline);
+  const service = new ExpensesService(prisma, events, expensePosting, timeline, undefined as never);
   return { service, prismaClient, txCreate, txUpdate };
 }
 

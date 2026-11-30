@@ -15,7 +15,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
  * R8 (F9): "opened last" is the order the layers' effects ran in. Layers opened in one commit that are not nested in
  * each other are ordered by React's effect order: the one later in the JSX is opened after, so it is on top.
  */
-type Layer = { opened: number; close: () => void };
+type Layer = { opened: number; close: () => void; stopPropagation: () => boolean };
 const layers = new Map<HTMLElement, Layer>();
 let openedCount = 0;
 
@@ -26,6 +26,31 @@ export function isTopmostLayer(el: HTMLElement | null): boolean {
   for (const [other, { opened }] of layers) {
     if (other === el || other.contains(el)) continue; // el is nested in other: el is above it
     if (el.contains(other) || opened > mine) return false;
+  }
+  return true;
+}
+
+/**
+ * P307: Whether `el` is the topmost modal layer (for Tab focus trapping).
+ * Yields to any sibling layer opened after `el` and to any nested modal dialog
+ * (`role="dialog"`, `role="alertdialog"`, or `aria-modal="true"`), while NOT
+ * yielding to a non-modal nested dropdown (such as ContactSelect's listbox).
+ */
+export function isTopmostModalLayer(el: HTMLElement | null): boolean {
+  const mine = el ? layers.get(el)?.opened : undefined;
+  if (!el || mine === undefined) return false;
+  for (const [other, { opened }] of layers) {
+    if (other === el || other.contains(el)) continue;
+    if (el.contains(other)) {
+      const isModal =
+        other.getAttribute("aria-modal") === "true" ||
+        other.getAttribute("role") === "dialog" ||
+        other.getAttribute("role") === "alertdialog" ||
+        other.querySelector('[role="dialog"], [role="alertdialog"], [aria-modal="true"]') !== null;
+      if (isModal) return false;
+      continue;
+    }
+    if (opened > mine) return false;
   }
   return true;
 }
@@ -77,42 +102,68 @@ export function hasOpenLayers(): boolean {
  * layers and ContactSelect's search field do) is left alone; otherwise the topmost layer has it, and it is marked
  * handled (preventDefault) whether or not that layer closes now (a save in flight, closeDisabled).
  */
+const handledEvents = new WeakSet<Event>();
+
 function onKeyDown(e: KeyboardEvent) {
+  if (handledEvents.has(e)) return;
   if (e.key !== "Escape" || isComposingKey(e) || e.defaultPrevented) return;
   for (const [el, layer] of layers) {
     if (!isTopmostLayer(el)) continue;
+    handledEvents.add(e);
     e.preventDefault();
+    if (layer.stopPropagation()) e.stopPropagation();
     layer.close();
     return;
   }
 }
 
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 /**
  * Registers the element in `ref` as an open layer while `open`. `close` (the latest one passed) runs on an Escape it has
  * as the topmost layer; with none, the layer still takes the Escape and does nothing with it.
+ * Passing `{ stopPropagation: true }` also stops Escape from bubbling to window listeners when this layer is topmost
+ * (default `false` preserves P263 R8 BP1 propagation with `defaultPrevented = true`).
  */
-export function useOverlayLayer(open: boolean, ref: { current: HTMLElement | null }, close?: () => void): void {
+export function useOverlayLayer(
+  open: boolean,
+  ref: { current: HTMLElement | null },
+  close?: () => void,
+  options?: { stopPropagation?: boolean },
+): void {
   const closeRef = useRef(close);
-  useLayoutEffect(() => {
+  const stopPropagationRef = useRef(Boolean(options?.stopPropagation));
+  useIsomorphicLayoutEffect(() => {
     closeRef.current = close;
+    stopPropagationRef.current = Boolean(options?.stopPropagation);
   });
   // R8 (F6): the element registered. When the element in `ref` is replaced while the layer is open (a keyed remount),
   // the new element takes the old one's place in the stack, in the same order.
   const registered = useRef<HTMLElement | null>(null);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (!open || !el) return;
     registered.current = el;
-    layers.set(el, { opened: ++openedCount, close: () => closeRef.current?.() });
-    if (layers.size === 1) document.addEventListener("keydown", onKeyDown);
+    layers.set(el, {
+      opened: ++openedCount,
+      close: () => closeRef.current?.(),
+      stopPropagation: () => stopPropagationRef.current,
+    });
+    if (layers.size === 1) {
+      document.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keydown", onKeyDown);
+    }
     return () => {
       const current = registered.current;
       registered.current = null;
       if (current) layers.delete(current);
-      if (layers.size === 0) document.removeEventListener("keydown", onKeyDown);
+      if (layers.size === 0) {
+        document.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keydown", onKeyDown);
+      }
     };
   }, [open, ref]);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const was = registered.current;
     const el = ref.current;
     if (!open || !was || !el || el === was) return;

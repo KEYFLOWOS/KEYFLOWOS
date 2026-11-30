@@ -12,7 +12,7 @@ function createId(prefix: string) {
 describe('KEYInbox Intelligence smoke (B.9)', () => {
   let threadIds: string[] = [];
   let messageIds: string[] = [];
-  let insightIds: string[] = [];
+  const insightIds: string[] = [];
 
   const prisma = { client: db } as unknown as PrismaService;
   const aiUsage = {
