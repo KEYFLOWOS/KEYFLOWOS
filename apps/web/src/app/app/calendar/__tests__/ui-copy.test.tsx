@@ -517,6 +517,24 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     }
   });
 
+  it("UC-04l RED-BEFORE (M153 wave security review, D-303): a refresh whose capacity read fails shows no stale booking-staff count", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }, { id: "s1", name: "Sam", type: "staff" }]);
+    client.updateAiSettings.mockResolvedValue({ data: {}, error: null, status: 200 });
+    teamRead.answer = { data: [{ id: "m1", invitePending: false }], error: null, status: 200 };
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    const chips = () => (document.body.textContent ?? "").replace(/\s+/g, " ");
+    expect(chips()).toMatch(/(?<!\d)1 booking staff/i);
+    client.fetchTeamCapacity.mockResolvedValueOnce({ data: null, error: "Forbidden", status: 403 });
+    await saveAnasCapacity();
+    await waitFor(() => expect(client.fetchTeamCapacity).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Forbidden"));
+    await settle(20);
+    expect(chips(), "a count from a list that was not read this time").not.toMatch(/\d+ booking staff/i);
+    expect(chips()).not.toMatch(/\d+ team members?(?![a-z])/i);
+  });
+
   it("UC-07 RED-BEFORE: with no grants, the tab does not speak of 'tier-4 authority'", async () => {
     setStoredBusinessId(BUSINESS);
     serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
