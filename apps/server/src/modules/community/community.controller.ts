@@ -1,5 +1,5 @@
 // @keyflow:dormant — UI surface gated by featureFlags (KEY-9 cleanup target).
-import { Body, Controller, Delete, Get, Inject, Param, Patch, Post, Query, Req, UseGuards, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Inject, NotFoundException, Param, Patch, Post, Query, Req, UseGuards, ValidationPipe } from '@nestjs/common';
 import { CommunityService } from './community.service';
 import { CreatePostDto, CreateCommentDto } from './dto';
 import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
@@ -14,6 +14,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { LISTED_BUSINESS } from './community-listing';
 
 @HiddenModuleWrites('community', 'content')
 @Controller()
@@ -30,6 +31,20 @@ export class CommunityController {
     @Inject(NetworkAnalyticsService) private readonly analytics: NetworkAnalyticsService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
   ) {}
+
+  /**
+   * V1-AR-ACCESS-2 (D-376, D-377): a per-business community read by id answers
+   * for a listed, non-deleted business, or for the caller's own business; any
+   * other id (deleted, unlisted, unknown) gets the empty list of an unknown one.
+   */
+  private async mayReadProfileOf(businessId: string, req: any): Promise<boolean> {
+    const listed = await this.prisma.client.business.findFirst({
+      where: { id: businessId, ...LISTED_BUSINESS },
+      select: { id: true },
+    });
+    if (listed) return true;
+    return (await this.getRequesterBusinessIds(req)).includes(businessId);
+  }
 
   private async getRequesterBusinessIds(req: any): Promise<string[]> {
     const userId = req?.user?.id;
@@ -257,7 +272,10 @@ export class CommunityController {
 
   @UseGuards(AuthGuard)
   @Get('community/endorsements/:businessId')
-  getEndorsements(@Param('businessId') businessId: string) {
+  async getEndorsements(@Param('businessId') businessId: string, @Req() req: any) {
+    // V1-AR-ACCESS-2 (D-376, D-377): a deleted or unlisted business answers the
+    // empty endorsements an unknown id gets, unless it is the caller's own.
+    if (!(await this.mayReadProfileOf(businessId, req))) return { endorsements: [], topSkills: [], total: 0 };
     return this.community.getEndorsements(businessId);
   }
 
@@ -719,15 +737,18 @@ export class CommunityController {
   @UseGuards(AuthGuard)
   @Get('community/reputation/:businessId')
   getReputation(@Param('businessId') businessId: string) {
-    return this.reputation.getOrCompute(businessId);
+    // V1-AR-ACCESS-2 (D-376, D-377): unknown, deleted and unlisted answer one empty snapshot.
+    return this.reputation.getPublicSnapshot(businessId);
   }
 
   @UseGuards(AuthGuard)
   @Get('community/reviews/:businessId')
-  getReviewsForBusiness(
+  async getReviewsForBusiness(
     @Param('businessId') businessId: string,
     @Query('limit') limit?: string,
+    @Req() req?: any,
   ) {
+    if (!(await this.mayReadProfileOf(businessId, req))) return [];
     return this.reputation.listReviewsForBusiness(businessId, limit ? parseInt(limit, 10) : 20);
   }
 
@@ -918,14 +939,17 @@ export class CommunityController {
 
   @UseGuards(AuthGuard)
   @Get('community/partner-programs/profile/:businessId')
-  listPublicPartnerProgramsForProfile(@Param('businessId') businessId: string) {
+  async listPublicPartnerProgramsForProfile(@Param('businessId') businessId: string, @Req() req: any) {
+    if (!(await this.mayReadProfileOf(businessId, req))) return [];
     return this.partners.listPublicForProfile(businessId);
   }
 
+  // V1-AR-ACCESS-2 (C-3): bound to the caller: a member of either party reads
+  // the program; anyone else reads it only when it is PUBLIC and ACTIVE.
   @UseGuards(AuthGuard)
   @Get('community/partner-programs/:id')
-  getPartnerProgram(@Param('id') id: string) {
-    return this.partners.getById(id);
+  getPartnerProgram(@Param('id') id: string, @Req() req: { user?: { id?: string } }) {
+    return this.partners.getById(id, req?.user?.id ?? null);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
@@ -974,8 +998,11 @@ export class CommunityController {
 
   @UseGuards(AuthGuard)
   @Get('community/resources/:id')
-  getResource(@Param('id') id: string) {
-    return this.resources.getById(id);
+  async getResource(@Param('id') id: string) {
+    // V1-AR-ACCESS-2 (C-4): active resources only; an unknown or inactive id is a 404.
+    const resource = await this.resources.getById(id);
+    if (!resource) throw new NotFoundException('Resource not found');
+    return resource;
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
@@ -1045,7 +1072,8 @@ export class CommunityController {
 
   @UseGuards(AuthGuard)
   @Get('community/activity/business/:businessId')
-  listActivityForBusiness(@Param('businessId') businessId: string) {
+  async listActivityForBusiness(@Param('businessId') businessId: string, @Req() req: any) {
+    if (!(await this.mayReadProfileOf(businessId, req))) return [];
     return this.activity.listForActor(businessId);
   }
 
