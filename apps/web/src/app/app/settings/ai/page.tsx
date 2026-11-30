@@ -189,19 +189,27 @@ function AiSettingsContent() {
     }
   }, []);
 
+  // P309d (set-state-in-effect) shape with SWP-UI-COPY's reads: the team list (pending invites) and whether the capacity
+  // list was read; a late answer after unmount sets nothing.
   useEffect(() => {
     const businessId = getStoredBusinessId();
     if (!businessId) return;
     let cancelled = false;
     void (async () => {
       try {
-        const [settingsRes, skillsRes, grantsRes, capacityRes] = await Promise.all([
+        const [settingsRes, skillsRes, grantsRes, capacityRes, teamRes] = await Promise.all([
           fetchAiSettings(businessId),
           fetchSkills(businessId),
           fetchAuthorityGrants(businessId),
           fetchTeamCapacity(businessId),
+          apiGet<Array<{ id?: unknown; invitePending?: unknown }>>(`/identity/businesses/${encodeURIComponent(businessId)}/team`),
         ]);
         if (cancelled) return;
+        setPendingIds(
+          Array.isArray(teamRes.data)
+            ? new Set(teamRes.data.filter((t) => t?.invitePending === true && typeof t.id === "string").map((t) => t.id as string))
+            : null,
+        );
         if (settingsRes.data) {
           setCapacityHours(settingsRes.data.capacityHours);
           if (skillsRes.data) setSkills(skillsRes.data);
@@ -209,13 +217,16 @@ function AiSettingsContent() {
           if (grantsRes.data) setGrants(grantsRes.data);
           else if (settingsRes.data.authorityGrants) setGrants(settingsRes.data.authorityGrants);
         }
+        setCapacityRead(Boolean(capacityRes.data));
         if (capacityRes.data) setMembers(capacityRes.data);
         else if (settingsRes.error) toast.error(settingsRes.error);
         if (skillsRes.error) toast.error(skillsRes.error);
         if (grantsRes.error) toast.error(grantsRes.error);
         if (capacityRes.error) toast.error(capacityRes.error);
       } catch {
-        if (!cancelled) toast.error("Failed to load AI settings");
+        if (cancelled) return;
+        setCapacityRead(false);
+        toast.error("Failed to load KEY AI settings");
       } finally {
         if (!cancelled) setLoading(false);
       }
