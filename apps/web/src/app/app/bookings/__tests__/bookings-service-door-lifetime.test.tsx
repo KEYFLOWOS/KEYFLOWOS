@@ -143,7 +143,6 @@ describe("the deposit tip's door applies only to the remount it was kept for (SW
       return jsonResponse(404, { message: "Not stubbed" }, "Not Found");
     }));
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

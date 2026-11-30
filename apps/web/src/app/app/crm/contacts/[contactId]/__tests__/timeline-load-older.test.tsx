@@ -31,7 +31,7 @@
  * The page renders for real on the real client; only fetch and the Next router hooks are stubbed.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, within, waitFor } from "@testing-library/react";
 
 const params = vi.hoisted(() => ({ contactId: "c_tlo" }));
 vi.mock("next/navigation", () => ({
@@ -45,6 +45,7 @@ vi.mock("next/navigation", () => ({
 
 import ContactTimelinePage from "../timeline/page";
 import { cursorFor, newestFirst, serveEventsRead, type StubEvent } from "./events-read-stub";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_tlo";
 const C = params.contactId;
@@ -131,7 +132,7 @@ function loadOlder() {
 async function renderTimeline() {
   render(<ContactTimelinePage />);
   await screen.findByRole("heading", { name: "Timeline" });
-  await vi.waitFor(() => expect(screen.queryByText(/loading timeline/i)).not.toBeInTheDocument());
+  await waitFor(() => expect(screen.queryByText(/loading timeline/i)).not.toBeInTheDocument());
 }
 /** The "Item n" words listed, as numbers, newest first. */
 function itemsListed(): number[] {
@@ -141,7 +142,7 @@ async function clickLoadOlder(expectRecords: number) {
   const button = loadOlder();
   expect(button, "a Load older button").not.toBeNull();
   fireEvent.click(button!);
-  await vi.waitFor(() => expect(screen.getByText(new RegExp(`(latest ${expectRecords} records|^\\d+ events?$)`))).toBeInTheDocument());
+  await waitFor(() => expect(screen.getByText(new RegExp(`(latest ${expectRecords} records|^\\d+ events?$)`))).toBeInTheDocument());
 }
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, k) => to - k);
 
@@ -308,13 +309,13 @@ describe("D-284: the Timeline loads older events", () => {
     await renderTimeline();
     const button = loadOlder()!;
     fireEvent.click(button);
-    await vi.waitFor(() => expect(eventsReads()).toHaveLength(2));
-    await vi.waitFor(() => expect(loadOlder()).toBeDisabled());
+    await waitFor(() => expect(eventsReads()).toHaveLength(2));
+    await waitFor(() => expect(loadOlder()).toBeDisabled());
     fireEvent.click(loadOlder()!);
     fireEvent.click(loadOlder()!);
     expect(eventsReads()).toHaveLength(2);
     release!();
-    await vi.waitFor(() => expect(screen.getByText(/^40 items from the latest 40 records$/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^40 items from the latest 40 records$/)).toBeInTheDocument());
     expect(itemsListed()).toEqual(range(5, 44));
     expect(loadOlder()).not.toBeDisabled();
   });
@@ -354,15 +355,15 @@ describe("D-284: the Timeline loads older events", () => {
       return serveEventsRead(url, served);
     });
     const { rerender } = render(<ContactTimelinePage />);
-    await vi.waitFor(() => expect(loadOlder()).not.toBeNull());
+    await waitFor(() => expect(loadOlder()).not.toBeNull());
     fireEvent.click(loadOlder()!);
-    await vi.waitFor(() => expect(release).not.toBeNull());
+    await waitFor(() => expect(release).not.toBeNull());
     params.contactId = OTHER;
     rerender(<ContactTimelinePage />);
     await screen.findByText("Other customer");
     release!();
     // Let the dropped answer settle, then: only the other customer's record.
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: inside act
     expect(screen.getByText("Other customer")).toBeInTheDocument();
     expect(itemsListed()).toEqual([]);
     expect(screen.getByText(/^1 event$/)).toBeInTheDocument();

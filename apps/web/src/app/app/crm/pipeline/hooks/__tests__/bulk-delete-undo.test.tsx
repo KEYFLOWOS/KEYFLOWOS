@@ -50,6 +50,7 @@ import { useContactActions } from "../use-contact-actions";
 import { useDatabaseState } from "../use-database-state";
 import type { Contact, ContactDetail } from "@/lib/client";
 import type { LocalContact } from "@/lib/contacts-db";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_p37_undo";
 const DELETE_PATH = `/crm/businesses/${BIZ}/contacts/bulk`;
@@ -139,7 +140,7 @@ async function pressUndo(times = 1): Promise<void> {
   expect(actions.length, `a toast offers Undo: ${JSON.stringify(toastCalls().map((c) => c.title))}`).toBe(1);
   await act(async () => {
     for (let i = 0; i < times; i += 1) void actions[0].onClick({ preventDefault() {}, defaultPrevented: false });
-    await new Promise((r) => setTimeout(r, 0));
+    await settle(0); // P297: the wait runs inside act
   });
   await act(async () => {
     await new Promise((r) => setTimeout(r, 0));

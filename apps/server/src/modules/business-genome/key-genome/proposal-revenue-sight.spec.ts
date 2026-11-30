@@ -155,7 +155,7 @@ describe('round-4 review repairs (correctness minors 3, 4, 5; security minor 3)'
   });
 
   it('financialProposalsWithProvenance reads the recommendations of a list in one query, in this business only', async () => {
-    const findMany = vi.fn(async () => [{ id: 'rec_fin', domain: 'FINANCIAL', title: 'Raise prices', diagnosis: '' }, { id: 'rec_ops', domain: 'OPERATIONS', title: 'SOPs', diagnosis: '' }]);
+    const findMany = vi.fn(async (_q: { where: Record<string, unknown> }) => [{ id: 'rec_fin', domain: 'FINANCIAL', title: 'Raise prices', diagnosis: '' }, { id: 'rec_ops', domain: 'OPERATIONS', title: 'SOPs', diagnosis: '' }]);
     const prisma = { client: { genomeRecommendation: { findMany, findFirst: vi.fn() } } } as any;
     const rows = [
       { actionType: 'CREATE_TASK', title: 'A', payload: { recommendationId: 'rec_fin' } },

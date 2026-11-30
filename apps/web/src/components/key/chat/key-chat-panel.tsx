@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, PanelLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { useKeyChat } from "./key-chat-store";
 import { useKeyChatActions } from "./use-key-chat-actions";
 import { KeyChatMessages } from "./key-chat-messages";
@@ -18,16 +19,9 @@ interface KeyChatPanelProps {
 export function KeyChatPanel({ className }: KeyChatPanelProps) {
   const { open, setOpen, showHistory, setShowHistory } = useKeyChat();
   const { sendMessage, deepThink, stop, confirmAction } = useKeyChatActions();
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && open) {
-        setOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, setOpen]);
+  useOverlayLayer(open, panelRef, () => setOpen(false));
 
   return (
     <AnimatePresence>
@@ -41,6 +35,7 @@ export function KeyChatPanel({ className }: KeyChatPanelProps) {
             className="fixed inset-0 z-[var(--kf-z-key-panel)] bg-black/30 backdrop-blur-sm"
           />
           <motion.div
+            ref={panelRef}
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}

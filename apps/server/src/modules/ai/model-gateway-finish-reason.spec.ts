@@ -390,7 +390,7 @@ async function runOrchestrator(orchestrator: FlowOrchestratorService, businessId
     undefined,
     'u_fr_1',
   )) {
-    chunks.push(chunk as Record<string, unknown>);
+    chunks.push(chunk as unknown as Record<string, unknown>);
   }
   return chunks;
 }

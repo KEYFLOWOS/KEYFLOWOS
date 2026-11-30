@@ -386,10 +386,13 @@ function PaymentCard({
       layout
       className={`rounded-2xl border ${borderColor} ${bgGlow} backdrop-blur-md bg-[hsl(var(--kf-surface))]/60 overflow-hidden transition-colors`}
     >
+      {/* P297: the header row holds the expand button and, beside it (not inside it), the card's own control
+          (headerRight: a switch is a button, and a button may not contain one) */}
+      <div className="w-full flex items-center hover:bg-[hsl(var(--kf-surface))]/40 transition-colors">
       <button
         type="button"
         onClick={onToggleExpand}
-        className="w-full p-5 flex items-center justify-between cursor-pointer hover:bg-[hsl(var(--kf-surface))]/40 transition-colors"
+        className="flex-1 min-w-0 p-5 flex items-center justify-between cursor-pointer"
       >
         <div className="flex items-center gap-3">
           <div
@@ -423,7 +426,6 @@ function PaymentCard({
             <StatusDot status={status} />
             <span className="text-xs text-[hsl(var(--kf-text-muted))]">{statusLabel}</span>
           </div>
-          {headerRight}
           <motion.div
             animate={{ rotate: expanded ? 180 : 0 }}
             transition={{ duration: 0.2 }}
@@ -432,6 +434,8 @@ function PaymentCard({
           </motion.div>
         </div>
       </button>
+      {headerRight && <div className="shrink-0 pr-5 flex items-center">{headerRight}</div>}
+      </div>
 
       <AnimatePresence initial={false}>
         {expanded && (

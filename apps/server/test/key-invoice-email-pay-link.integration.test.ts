@@ -441,7 +441,7 @@ beforeAll(async () => {
     next();
   });
   app.useGlobalFilters(new GlobalHttpExceptionFilter());
-  app.useGlobalInterceptors(new TenantInterceptor());
+  app.useGlobalInterceptors(new TenantInterceptor(undefined as never));
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
   await app.init();
 

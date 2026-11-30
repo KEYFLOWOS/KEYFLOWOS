@@ -23,6 +23,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
 import { render, screen, cleanup, within } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn(), refresh: vi.fn() }),
@@ -90,7 +91,7 @@ describe("D-282 repair round 2: 127.0.0.1 is a local development origin", () => 
     const push = await pushSection();
     expect(await push.findByText(/not available on a local development server/i)).toBeTruthy();
     expect(push.queryByRole("button")).toBeNull();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(paths.filter((p) => p.includes("/push/"))).toEqual([]);
   });
 

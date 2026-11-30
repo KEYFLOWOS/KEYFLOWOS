@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   X,
   Merge,
@@ -138,14 +139,9 @@ export function MergeContactsModal({ open, left, right, onClose, onMerge, loadPr
 
   const primary = primarySide === "left" ? left : right;
   const duplicate = primarySide === "left" ? right : left;
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && open && !merging) onClose();
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [open, merging, onClose]);
+  useOverlayLayer(open, dialogRef, merging ? undefined : onClose);
 
   useEffect(() => {
     if (!open || !loadPreview) return;
@@ -269,7 +265,7 @@ export function MergeContactsModal({ open, left, right, onClose, onMerge, loadPr
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="merge-title">
+      <div ref={dialogRef} className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="merge-title">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

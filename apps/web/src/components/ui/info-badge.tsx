@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Info, X, BookOpen } from "lucide-react";
 import { dispatchOpenNotes } from "@/components/keyflow/notes-context";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 interface InfoBadgeProps {
   title: string;
@@ -31,6 +32,8 @@ export function InfoBadge({
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLSpanElement>(null);
 
+  useOverlayLayer(open, containerRef, () => setOpen(false));
+
   useEffect(() => {
     if (!open) return;
     const handleClick = (e: MouseEvent) => {
@@ -38,14 +41,9 @@ export function InfoBadge({
         setOpen(false);
       }
     };
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
     document.addEventListener("mousedown", handleClick);
-    document.addEventListener("keydown", handleKey);
     return () => {
       document.removeEventListener("mousedown", handleClick);
-      document.removeEventListener("keydown", handleKey);
     };
   }, [open]);
 

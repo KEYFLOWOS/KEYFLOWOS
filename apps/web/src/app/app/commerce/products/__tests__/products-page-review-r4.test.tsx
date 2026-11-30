@@ -34,6 +34,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import ProductsPage from "../page";
+import { settle } from "@/test/settle";
 
 const USD_BIZ = "biz_r1_usd";
 const TTD_BIZ = "biz_r1_ttd";
@@ -184,7 +185,7 @@ describe("Sales > Products follows a business selected in another tab (storage o
       window.dispatchEvent(new StorageEvent("storage", { key: "kf-products-view", newValue: "grid" }));
       window.dispatchEvent(new StorageEvent("storage", { key: "kf_business_id", newValue: USD_BIZ }));
     });
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(productRequests.length).toBe(reads);
     expect(screen.getByText("Pepper sauce")).toBeInTheDocument();
   });

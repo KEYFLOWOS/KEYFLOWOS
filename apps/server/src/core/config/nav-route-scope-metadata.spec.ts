@@ -91,11 +91,13 @@ interface ParsedRouteCitation {
   raw: string;
 }
 
+type AnyCallable = ((...args: never[]) => unknown) | (abstract new (...args: never[]) => unknown);
+
 interface CompiledRouteRecord {
   controllerName: string;
-  controllerClass: Function;
+  controllerClass: AnyCallable;
   methodName: string;
-  handler: Function;
+  handler: AnyCallable;
   httpMethod: RequestMethod;
   methodPath: string;
   fullPaths: string[];
@@ -289,19 +291,20 @@ function overlapsRoute(aFullPath: string, bFullPath: string): boolean {
 
 function extractCompiledRoutes(mod: Record<string, unknown>): CompiledRouteRecord[] {
   const records: CompiledRouteRecord[] = [];
-  const seenClasses = new Set<Function>();
+  const seenClasses = new Set<AnyCallable>();
 
   for (const [exportName, exported] of Object.entries(mod)) {
     if (typeof exported !== 'function') continue;
-    if (seenClasses.has(exported)) continue;
-    const rawPrefix = Reflect.getMetadata(PATH_METADATA, exported);
+    const exportedFn = exported as AnyCallable;
+    if (seenClasses.has(exportedFn)) continue;
+    const rawPrefix = Reflect.getMetadata(PATH_METADATA, exportedFn);
     if (rawPrefix === undefined) continue;
-    seenClasses.add(exported);
+    seenClasses.add(exportedFn);
 
     const prefixes = Array.isArray(rawPrefix) ? rawPrefix.map(String) : [String(rawPrefix)];
     const classGuards: unknown[] =
-      (Reflect.getMetadata(GUARDS_METADATA, exported) as unknown[] | undefined) ?? [];
-    const classScope = Reflect.getMetadata(MODULE_SCOPE_KEY, exported) as
+      (Reflect.getMetadata(GUARDS_METADATA, exportedFn) as unknown[] | undefined) ?? [];
+    const classScope = Reflect.getMetadata(MODULE_SCOPE_KEY, exportedFn) as
       | ModuleScopeRequirement
       | undefined;
 
@@ -315,7 +318,7 @@ function extractCompiledRoutes(mod: Record<string, unknown>): CompiledRouteRecor
         if (!descriptor || typeof descriptor.value !== 'function') continue;
         seenMethods.add(key);
 
-        const handler = descriptor.value as Function;
+        const handler = descriptor.value as AnyCallable;
         const httpMethod = Reflect.getMetadata(METHOD_METADATA, handler) as
           | RequestMethod
           | undefined;
@@ -343,7 +346,7 @@ function extractCompiledRoutes(mod: Record<string, unknown>): CompiledRouteRecor
         for (const methodPath of methodPaths) {
           records.push({
             controllerName: exported.name || exportName,
-            controllerClass: exported,
+            controllerClass: exportedFn,
             methodName: key,
             handler,
             httpMethod,
@@ -382,7 +385,7 @@ function buildProbePermissionScopes(deniedModules: readonly string[]): Record<Ca
 }
 
 function resolveGuardConstructorArgs(
-  guardCtor: Function,
+  guardCtor: AnyCallable,
   mockPrisma: unknown,
   reflector: Reflector,
 ): { args?: unknown[]; error?: string } {
@@ -439,8 +442,8 @@ function resolveGuardConstructorArgs(
  */
 async function verifyScopeGuardEnforces(
   guardRef: unknown,
-  handler: Function,
-  controllerClass: Function,
+  handler: AnyCallable,
+  controllerClass: AnyCallable,
   requiredModules: readonly string[],
 ): Promise<string | null> {
   if (guardRef === ModuleScopeGuard) return null;
@@ -465,7 +468,7 @@ async function verifyScopeGuardEnforces(
 
   if (typeof guardRef === 'function') {
     guardLabel = guardRef.name || 'AnonymousScopeGuardSubclass';
-    const resolved = resolveGuardConstructorArgs(guardRef, mockPrisma, reflector);
+    const resolved = resolveGuardConstructorArgs(guardRef as AnyCallable, mockPrisma, reflector);
     if (resolved.error) return resolved.error;
     try {
       instance = new (guardRef as new (...args: unknown[]) => ModuleScopeGuard)(
@@ -889,7 +892,7 @@ describe('FU-NMS-SERVER-METADATA: compiled controller metadata matches every NAV
           ...context,
           getHandler: () => fakeHandler,
           switchToHttp: () => ({ getRequest: () => req }),
-        } as ExecutionContext);
+        } as unknown as ExecutionContext);
       }
     }
 

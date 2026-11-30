@@ -1,0 +1,20 @@
+# Example dual-review record required for every `wave/*` PR (P288, D-331, Owner Ruling Option A).
+# Copy to `.agent-control/wave-reviews.yaml` on the wave branch after both independent reviews
+# confirm `reviewed_head`. Only `.agent-control/wave-reviews.yaml` may be edited in non-merge
+# commits after `reviewed_head` (clean merges of `origin/main` are allowed).
+wave_branch: wave/v1-wave-m999
+reviewed_head: "1111111111111111111111111111111111111111"
+control_room_issue: 273
+packets:
+  - P288
+return_comments:
+  - 7257384702
+reviews:
+  - reviewer_id: reviewer-security-001
+    role: security
+    verdict: CONFIRMED
+    reviewed_sha: "1111111111111111111111111111111111111111"
+  - reviewer_id: reviewer-correctness-002
+    role: correctness
+    verdict: CONFIRMED
+    reviewed_sha: "1111111111111111111111111111111111111111"

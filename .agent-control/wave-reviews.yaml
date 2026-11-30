@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-wave-m145"
+reviewed_head: "381ee186278f3dfa36c42a31dc9ae334c04c0da7"
+control_room_issue: 273
+packets:
+  - "P309b"
+return_comments:
+  - 7264994005
+reviews:
+  - reviewer_id: "66d54cfa21fe4ba2b2b2b513c1344c31"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "381ee186278f3dfa36c42a31dc9ae334c04c0da7"
+  - reviewer_id: "20bb833d0fcdf987311a4f6bcb3148d0"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "381ee186278f3dfa36c42a31dc9ae334c04c0da7"

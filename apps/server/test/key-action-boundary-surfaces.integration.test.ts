@@ -104,6 +104,7 @@ describe('P7 — no surface reaches the ticket write around the boundary', () =>
     it('executeToolByName with no context (the old E4 and E11 call shape)', async () => {
       const r = await settle(orchestrator.executeToolByName(ID.bizA, TOOL, { ...ARGS }));
       expect(r.err).toBeInstanceOf(fx.errors.ActionNotClearedError);
+      if (!r.err) throw new Error('expected ActionNotClearedError');
       expect(r.err.code).toBe('UNTRUSTED_TENANT_BINDING');
       await noTickets();
       expect(await fx.actions()).toHaveLength(0);
@@ -112,6 +113,7 @@ describe('P7 — no surface reaches the ticket write around the boundary', () =>
     it('executeToolDirectly with no context (the old E5, E7, E8 and E9 call shape)', async () => {
       const r = await settle(orchestrator.executeToolDirectly(ID.bizA, TOOL, { ...ARGS }));
       expect(r.err).toBeInstanceOf(fx.errors.ActionNotClearedError);
+      if (!r.err) throw new Error('expected ActionNotClearedError');
       expect(r.err.retryable).toBe(false);
       // Refused as a caller nobody can place, not queued for approval: a
       // surface that forgot its context must not write into a tenant.
@@ -209,6 +211,7 @@ describe('P7 — no surface reaches the ticket write around the boundary', () =>
         convo.executeAction(ID.bizA, { action: 'create_ticket', toolName: TOOL, payload: { ...ARGS }, confidence: 0.99, description: '', requiresConfirmation: false }),
       );
       expect(r.err).toBeInstanceOf(fx.errors.ActionNotClearedError);
+      if (!r.err) throw new Error('expected ActionNotClearedError');
       expect(r.err.disposition).toBe('AWAITING_APPROVAL');
       await noTickets();
       expect((await fx.actions(ID.bizA))[0]).toMatchObject({ execution_surface: 'INBOUND_CONVERSATION', requested_by: null, status: 'PENDING' });

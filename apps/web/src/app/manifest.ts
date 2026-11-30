@@ -3,9 +3,9 @@ import { MetadataRoute } from 'next'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/app',
-    name: 'KEYFLOWOS - Business Autopilot',
+    name: 'KEYFLOWOS - Business AI Assistant',
     short_name: 'KEYFLOWOS',
-    description: 'AI-powered business autopilot. Automate bookings, payments, contacts, and daily operations.',
+    description: 'Your business AI assistant, with bookings, payments, contacts and daily operations in one place.',
     start_url: '/app',
     scope: '/',
     display: 'standalone',

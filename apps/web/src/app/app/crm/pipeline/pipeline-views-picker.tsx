@@ -11,6 +11,7 @@ import {
   createContactList,
   type ContactSavedView,
 } from "@/lib/client";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export type PipelineFilterState = Record<string, unknown>;
 
@@ -80,6 +81,15 @@ export function PipelineViewsPicker({
     return () => { cancelled = true; };
   }, [businessId]);
 
+  useOverlayLayer(open && Boolean(businessId), wrapperRef, () => {
+    if (renamingId) {
+      setRenamingId(null);
+    } else {
+      setOpen(false);
+      setShowSaveAs(false);
+    }
+  });
+
   useEffect(() => {
     if (!open) return;
     const onClick = (e: MouseEvent) => {
@@ -88,12 +98,9 @@ export function PipelineViewsPicker({
         setShowSaveAs(false);
       }
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setShowSaveAs(false); } };
     window.addEventListener("mousedown", onClick);
-    window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("mousedown", onClick);
-      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 

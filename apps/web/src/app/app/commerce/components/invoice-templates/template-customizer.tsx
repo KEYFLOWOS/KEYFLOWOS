@@ -28,6 +28,7 @@ import { TEMPLATE_META } from "./template-types";
 import { InvoiceTemplateRenderer } from "./template-renderer";
 import { PreviewFrame } from "./preview-frame";
 import { printFromHtml } from "./print-document";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 type ViewMode = "desktop" | "mobile" | "print";
 const TEMPLATE_IDS: TemplateId[] = ["classic", "modern", "minimal"];
@@ -415,20 +416,10 @@ export function TemplateCustomizer({
     branding.email !== (data.business.email || "") ||
     branding.website !== (data.business.website || "");
 
-  useEffect(() => {
-    if (!open) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (mobileDrawerOpen) {
-          setMobileDrawerOpen(false);
-        } else {
-          onClose();
-        }
-      }
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [open, onClose, mobileDrawerOpen]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, containerRef, onClose);
+  useOverlayLayer(open && mobileDrawerOpen, mobileDrawerRef, () => setMobileDrawerOpen(false));
 
   if (!open) return null;
 
@@ -444,6 +435,10 @@ export function TemplateCustomizer({
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={containerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Template Studio"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -695,6 +690,10 @@ export function TemplateCustomizer({
                   onClick={() => setMobileDrawerOpen(false)}
                 />
                 <motion.div
+                  ref={mobileDrawerRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Customize template"
                   initial={{ x: "100%" }}
                   animate={{ x: 0 }}
                   exit={{ x: "100%" }}

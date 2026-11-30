@@ -15,6 +15,7 @@ import {
   Twitter,
 } from "lucide-react";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 interface ShareLinkModalProps {
   open: boolean;
@@ -97,19 +98,14 @@ export function ShareLinkModal({
     }
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [open, onClose]);
+  const layerRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, layerRef, onClose);
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={layerRef}
           className="fixed inset-0 z-50 flex items-center justify-center px-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

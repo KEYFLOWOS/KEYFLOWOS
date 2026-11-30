@@ -55,11 +55,10 @@ class WebhooksPrismaMock {
   client: any;
 
   constructor() {
-    const self = this;
-    self.client = {
+    this.client = {
       webhook: {
         findMany: vi.fn(({ where, orderBy, select }: any) => {
-          let rows = self.webhooks.filter((w) => w.businessId === where.businessId);
+          let rows = this.webhooks.filter((w) => w.businessId === where.businessId);
           if (orderBy?.createdAt === 'desc') {
             rows = [...rows].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
           }
@@ -69,23 +68,23 @@ class WebhooksPrismaMock {
         }),
         create: vi.fn(({ data }: any) => {
           const item = {
-            id: `wh_${self.webhooks.length + 1}`,
+            id: `wh_${this.webhooks.length + 1}`,
             createdAt: new Date(),
             ...data,
           };
-          self.webhooks.push(item);
+          this.webhooks.push(item);
           return Promise.resolve(item);
         }),
         deleteMany: vi.fn(({ where }: any) => {
-          const before = self.webhooks.length;
-          self.webhooks = self.webhooks.filter(
+          const before = this.webhooks.length;
+          this.webhooks = this.webhooks.filter(
             (w) => !(w.id === where.id && w.businessId === where.businessId),
           );
-          return Promise.resolve({ count: before - self.webhooks.length });
+          return Promise.resolve({ count: before - this.webhooks.length });
         }),
         updateMany: vi.fn(({ where, data }: any) => {
           let count = 0;
-          for (const w of self.webhooks) {
+          for (const w of this.webhooks) {
             if (w.id === where.id && w.businessId === where.businessId) {
               Object.assign(w, data);
               count += 1;
@@ -96,7 +95,7 @@ class WebhooksPrismaMock {
       },
       invoice: {
         findUnique: vi.fn(({ where }: any) =>
-          Promise.resolve(self.invoices.find((i) => i.id === where.id) ?? null),
+          Promise.resolve(this.invoices.find((i) => i.id === where.id) ?? null),
         ),
       },
       marketplaceOrder: {
@@ -104,13 +103,13 @@ class WebhooksPrismaMock {
       },
       payment: {
         findUnique: vi.fn(({ where }: any) =>
-          Promise.resolve(self.payments.find((p) => p.providerPaymentId === where.providerPaymentId) ?? null),
+          Promise.resolve(this.payments.find((p) => p.providerPaymentId === where.providerPaymentId) ?? null),
         ),
       },
       webhookEvent: {
         create: vi.fn(({ data }: any) => {
-          self.webhookEvents.push(data);
-          return Promise.resolve({ id: `we_${self.webhookEvents.length}`, ...data });
+          this.webhookEvents.push(data);
+          return Promise.resolve({ id: `we_${this.webhookEvents.length}`, ...data });
         }),
       },
       // SWEEP-P0-SCOPES (BUG-001): ModuleScopeGuard reads the caller's membership (settings scope);
@@ -118,7 +117,7 @@ class WebhooksPrismaMock {
       membership: {
         findUnique: vi.fn(({ where }: any) => {
           const { userId, businessId } = where?.userId_businessId ?? {};
-          const access = self.businessAccess.find((b) => b.businessId === businessId);
+          const access = this.businessAccess.find((b) => b.businessId === businessId);
           return Promise.resolve(access?.memberIds?.includes(userId) ? { userId, businessId, role: 'OWNER', permissionScopes: null } : null);
         }),
       },
@@ -127,7 +126,7 @@ class WebhooksPrismaMock {
         // owner ruling D-104 (W10-OWNER-MEMBERSHIP), a Membership is the one rule.
         findFirst: vi.fn(({ where }: any) => {
           const id: string = where?.id;
-          const access = self.businessAccess.find((b) => b.businessId === id);
+          const access = this.businessAccess.find((b) => b.businessId === id);
           if (!access) return Promise.resolve(null);
           const userId = where?.members?.some?.userId;
           return Promise.resolve(userId && access.memberIds?.includes(userId) ? { id } : null);

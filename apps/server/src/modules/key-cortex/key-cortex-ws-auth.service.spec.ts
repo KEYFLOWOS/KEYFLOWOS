@@ -463,7 +463,7 @@ describe('ST-2-WS — authenticateSocket applies the HTTP AuthMiddleware local-u
     function gatewayFor(s: Setup) {
       const c = wsService(s);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- collaborators handleConnection never reaches
-      const gateway = new KeyCortexGateway({} as any, {} as any, {} as any, {} as any, c.service);
+      const gateway = new KeyCortexGateway({} as any, {} as any, {} as any, {} as any, c.service, undefined as never);
       return { gateway, ...c };
     }
     function socketFor(token: string, businessId: unknown = 'foreign_biz') {

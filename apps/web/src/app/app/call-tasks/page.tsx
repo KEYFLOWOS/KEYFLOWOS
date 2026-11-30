@@ -98,8 +98,29 @@ function CallTasksPage() {
   }, [businessId, filterStatus]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const today = new Date().toISOString().split("T")[0];
+        const [callsRes, scheduledRes] = await Promise.all([
+          fetchCallLogs(businessId, { status: filterStatus || undefined }),
+          fetchScheduledCalls(businessId, today),
+        ]);
+        if (!cancelled) {
+          if (callsRes.data) setCalls(callsRes.data);
+          if (scheduledRes.data) setScheduled(scheduledRes.data);
+        }
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load call tasks");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, filterStatus]);
 
   const filtered = useMemo(() => {
     if (!searchQuery.trim()) return calls;

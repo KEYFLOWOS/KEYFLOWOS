@@ -18,17 +18,12 @@ import { ListPageSkeleton } from "@/components/ui/skeleton";
 import BookingsInsightsTab from "./bookings-insights-tab";
 
 export default function BookingsInsightsPage() {
-  const [businessId, setBusinessId] = useState<string | null>(null);
+  const [businessId] = useState<string | null>(() => getStoredBusinessId());
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [services, setServices] = useState<Service[]>([]);
   const [stats, setStats] = useState<BookingStats | null>(null);
   const [scheduleHealth, setScheduleHealth] = useState<ScheduleHealth | null>(null);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const bid = getStoredBusinessId();
-    if (bid) setBusinessId(bid);
-  }, []);
 
   useEffect(() => {
     if (!businessId) return;

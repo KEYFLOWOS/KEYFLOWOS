@@ -38,7 +38,26 @@ export default function DeliveryNotesPage() {
     }
   }, [businessId]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchDeliveryNotes(businessId);
+        if (!cancelled) {
+          if (res.data) setNotes(res.data.items ?? []);
+          setError(null);
+        }
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : "Failed to load delivery notes");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleCreate = async () => {
     if (!businessId || !dnNumber.trim() || !invoiceId.trim()) return;

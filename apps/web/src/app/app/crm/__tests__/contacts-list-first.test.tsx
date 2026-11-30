@@ -59,6 +59,7 @@ import { GuideProvider } from "@/contexts/guide-context";
 import { TtsProvider } from "@/components/tts";
 import { KeyChatProvider } from "@/components/key/chat";
 import { GenomeProvider } from "@/contexts/genome-context";
+import { settle, clickAndSettle } from "@/test/settle";
 
 const BIZ = "biz_clf";
 /** Ada has a next action (Contacts requiring action); Ben has none (All contacts). */
@@ -93,7 +94,6 @@ beforeEach(() => {
   window.localStorage.clear();
   window.localStorage.setItem("kf_token", "clf-token");
   window.localStorage.setItem("kf_business_id", BIZ);
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal(
     "fetch",
@@ -103,13 +103,14 @@ beforeEach(() => {
       const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
       if (pathname === "/identity/businesses") return json(200, [{ id: BIZ }]);
       if (pathname === "/identity/me") return json(200, { id: "u_clf", email: "owner@clf.test" });
-      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN] });
+      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN], nextCursor: null, hasMore: false }); // P297: the list read's whole shape
       if (pathname === `/crm/businesses/${BIZ}/next-actions`) return json(200, [CALL_ADA]);
       return json(404, { statusCode: 404, message: `not stubbed: ${pathname}` });
     }),
   );
 });
-afterEach(() => {
+afterEach(async () => {
+  await settle(20);
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -120,6 +121,13 @@ const T = { timeout: 4000 };
 function renderPage(view: "focus" | "list") {
   window.localStorage.setItem("kf_pipeline_view", view);
   return render(<AppProviders><ContactsPage /></AppProviders>);
+}
+
+async function waitForListReady() {
+  const rows = await screen.findAllByRole("option", { name: /byron|baker/i }, T);
+  await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([u]) => String(u).includes("/next-actions"))).toBe(true), T);
+  await settle(50);
+  return rows;
 }
 
 /** Whether `a` comes before `b` in the document. */
@@ -176,7 +184,7 @@ describe("CONTACTS-LIST-FIRST (D-289, C8): the customer list comes first", () =>
     const rows = await screen.findAllByRole("option", { name: /byron|baker/i }, T);
     // Wait until the next actions have been read, so every card that main would draw is drawn.
     await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([u]) => String(u).includes("/next-actions"))).toBe(true), T);
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     const before = movedMarkers().filter(({ el }) => precedes(el, rows[0])).map(({ name }) => name);
     expect(before, "moved cards drawn before the first list row").toEqual([]);
   });
@@ -275,7 +283,7 @@ describe("CONTACTS-LIST-FIRST (D-289, C8): the customer list comes first", () =>
 
   it("CLF-06 RED-BEFORE: the segment chips (every width) and All/Pinned/Recent (phones) fold into the panel; the other rows stay", async () => {
     renderPage("list");
-    await screen.findAllByRole("option", { name: /byron|baker/i }, T);
+    await waitForListReady();
     const segments = document.querySelector<HTMLElement>('[data-walkthrough="crm-segments"]')!;
     const tabs = screen.getByRole("tablist", { name: "Contact list views" });
     expect(segments).toBeTruthy();
@@ -301,10 +309,10 @@ describe("CONTACTS-LIST-FIRST (D-289, C8): the customer list comes first", () =>
 
   it("CLF-07 RED-BEFORE: a filter set inside the closed panel is announced on its toggle", async () => {
     renderPage("list");
-    await screen.findAllByRole("option", { name: /byron|baker/i }, T);
+    await waitForListReady();
     expect(insightsToggle()).toHaveAccessibleName(/^insights and filters$/i);
     fireEvent.click(insightsToggle());
-    fireEvent.click(screen.getByRole("button", { name: /unpaid invoices/i }));
+    await clickAndSettle(screen.getByRole("button", { name: /unpaid invoices/i }), 50);
     fireEvent.click(insightsToggle());
     expect(insightsToggle()).toHaveAttribute("aria-expanded", "false");
     expect(insightsToggle()).toHaveAccessibleName(/^insights and filters \(1 on\)$/i);
@@ -323,7 +331,7 @@ describe("CONTACTS-LIST-FIRST (D-289, C8): the customer list comes first", () =>
 describe("CONTACTS-LIST-FIRST review repair: the closed toggle counts every filter inside the panel", () => {
   async function openPanel() {
     renderPage("list");
-    await screen.findAllByRole("option", { name: /byron|baker/i }, T);
+    await waitForListReady();
     expect(insightsToggle()).toHaveAccessibleName(/^insights and filters$/i);
     fireEvent.click(insightsToggle());
     expect(insightsToggle()).toHaveAttribute("aria-expanded", "true");
@@ -353,7 +361,7 @@ describe("CONTACTS-LIST-FIRST review repair: the closed toggle counts every filt
 
   it("CLF-10 the open toggle carries no count; closed, it sums a smart chip, a segment and the Pinned tab", async () => {
     await openPanel();
-    fireEvent.click(screen.getByRole("button", { name: /unpaid invoices/i }));
+    await clickAndSettle(screen.getByRole("button", { name: /unpaid invoices/i }), 50);
     fireEvent.click(segmentChip());
     fireEvent.click(pinnedTab());
     await waitFor(() => expect(pinnedTab()).toHaveAttribute("aria-selected", "true"), T);

@@ -2,7 +2,7 @@
 
 import { ReadFailureNote } from "./read-failure-note";
 import type { BlockRead } from "./use-expenses-data";
-import React, { useState, useRef, useId, useCallback } from "react";
+import React, { useState, useRef, useId, useCallback, useEffect } from "react";
 import {
   X,
   Upload,
@@ -28,7 +28,7 @@ import {
 } from "@/lib/client";
 import { createBill, type CreateBillBody } from "@/lib/api/finance";
 import { formatCurrency as formatMoney } from "@/lib/currency";
-import { businessCurrency, businessTimeZone, dayInZone, recurringScheduleBody, todayInBusinessZone, useShownBusiness, canStartFor, refusedStart, startRefusal, BUSINESS_CHANGED_ELSEWHERE, writeFailure } from "./expense-utils";
+import { businessCurrency, businessTimeZone, dayInZone, dayInZoneWithin, FIRST_EXPENSE_YEAR, latestExpenseDay, recurringScheduleBody, todayInBusinessZone, useShownBusiness, canStartFor, refusedStart, startRefusal, BUSINESS_CHANGED_ELSEWHERE, writeFailure } from "./expense-utils";
 import { useUpload } from "@/hooks/use-upload";
 import { useDriveUpload } from "@/hooks/use-drive-upload";
 import { API_BASE } from "@/lib/api";
@@ -206,6 +206,68 @@ export const RECEIPT_UNAVAILABLE_NOTE = "This receipt can't be shown here";
 
 export const RECEIPT_STORED_NOTE = "Receipt stored — viewing isn't available yet";
 
+/** A plain calendar date, as a date input holds one (P267 R3-1). */
+const PLAIN_DATE = /^\d{4}-\d{2}-\d{2}$/;
+/**
+ * P267 R4-2: a date the calendar has ("2026-02-30" and "2026-13-01" match PLAIN_DATE but are no day: a date input shows
+ * them as empty). Used both for taking a receipt's date and for whether Date is filled in. R10-3 / R12 (D-338): from
+ * 1900-01-01 to 9999-12-31. R11 (A2): PLAIN_DATE is needed as well as the round trip: the
+ * round trip alone accepts "+010000-01" (an expanded-year ISO date that writes itself back the same).
+ */
+function isCalendarDate(d: string): boolean {
+  if (!PLAIN_DATE.test(d) || Number(d.slice(0, 4)) < FIRST_EXPENSE_YEAR) return false;
+  const at = new Date(`${d}T00:00:00Z`);
+  return !Number.isNaN(at.getTime()) && at.toISOString().slice(0, 10) === d;
+}
+
+/**
+ * P267 R7 / R8: the one strict reading of a date value (a prefill's date, a receipt's issueDate, a saved expense's
+ * date). The whole value must be, exactly (nothing before or after it, no surrounding whitespace):
+ *   YYYY-MM-DD
+ *   optionally followed by a time: "T", "t" or a space, then hh:mm, optionally :ss, and, only after :ss, optionally
+ *   . and 1-9 digits;
+ *   optionally followed (after a time) by a zone: "Z", "z", or +hh:mm / -hh:mm / +hhmm / -hhmm.
+ * The date part must be a calendar day from 1900-01-01 to 9999-12-31 (isCalendarDate; D-338). The time must lie in
+ * 00:00-23:59:59.999999999 (hh <= 23, mm <= 59, ss <= 59: T24:00 and second 60 are refused). A zone's offset must be at most 23:59 (hh <= 23, mm <= 59).
+ * Anything else is null.
+ * A space for the "T" is read like it: a zone-less "2026-11-05 10:00:00" is its written date, and a spaced value with a
+ * zone ("2026-11-05 02:30:00+04:00") is the instant it names, as with a "T" (R9-4).
+ * Returns the written date part (`day`); and, when the value names its zone, the instant it names (`instant`), worked
+ * out here from the parts (UTC from the date and time, less the offset in hours and minutes), so no engine's own
+ * date-string parsing is relied on. The year is set as written (R9-3: Date.UTC alone maps 0-99 to 1900-1999), on a
+ * leap-year base so a 29 February is built as written (R10-1). The value's own offset is whole minutes; a business
+ * zone's offset can be whole seconds (local mean time, before standard time: Monrovia's -0:44:30 until 1972), so the
+ * seconds are kept, as they can change the day (R10-2 / R12: 1960-01-01T00:44:40Z is 1 January there, 00:44:00Z is 31
+ * December). The fraction is checked (1-9 digits) but left out of the instant (R9-2): it never reaches a whole second,
+ * so it never crosses any zone's midnight.
+ */
+/**
+ * P267 R11 / R12 (N3, A7, NIT-1, NIT-2): a stored value as the sheet echoes it: without control or format characters
+ * (\p{Cc}, \p{Cf}: NUL, newlines, bidi controls and marks, zero-width characters) or line and paragraph separators,
+ * which could break or reorder the note's text, and cut to 40 code points (never half a surrogate pair) with "…".
+ */
+function echoed(value: string): string {
+  const plain = Array.from(value.replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, ""));
+  return plain.length > 40 ? `${plain.slice(0, 40).join("")}…` : plain.join("");
+}
+
+const DATE_VALUE = /^(\d{4})-(\d{2})-(\d{2})(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(?:([Zz])|([+-])(\d{2}):?(\d{2}))?)?$/;
+export function readDateValue(value: string): { day: string; instant: Date | null } | null {
+  const m = DATE_VALUE.exec(value);
+  if (!m) return null;
+  const day = `${m[1]}-${m[2]}-${m[3]}`;
+  if (!isCalendarDate(day)) return null;
+  const n = (x: string | undefined) => (x === undefined ? 0 : Number(x));
+  const [hh, mm, ss, zh, zm] = [n(m[4]), n(m[5]), n(m[6]), n(m[10]), n(m[11])];
+  if (hh > 23 || mm > 59 || ss > 59 || zh > 23 || zm > 59) return null;
+  const zoned = m[8] !== undefined || m[9] !== undefined;
+  if (!zoned) return { day, instant: null };
+  const offsetMinutes = m[9] === undefined ? 0 : (m[9] === "-" ? -1 : 1) * (zh * 60 + zm);
+  const at = new Date(Date.UTC(2000, n(m[2]) - 1, n(m[3]), hh, mm, ss));
+  at.setUTCFullYear(n(m[1]));
+  return { day, instant: new Date(at.getTime() - offsetMinutes * 60_000) };
+}
+
 const ACCENT = "rgb(244,63,94)"; // rose-500
 const ACCENT_BG = "rgba(244,63,94,0.15)";
 const ACCENT_BORDER = "rgba(244,63,94,0.3)";
@@ -238,15 +300,63 @@ export function ExpenseFormSideSheet({
   const [currency] = useState(() => businessCurrency(businessId));
   const dueDateId = useId();
   const billToggleId = useId();
+  // P267: each field's label is linked to it, so the field is named by its label (it was unnamed to assistive tech).
+  const descriptionId = useId();
+  const amountId = useId();
+  const dateId = useId();
+  const dateNoteId = useId();
+  const vendorId = useId();
+  const categoryFieldId = useId();
+  // P267 R1-3: the rest of the sheet's fields, linked to their labels the same way
+  const paymentMethodId = useId();
+  const tagsId = useId();
+  const projectFieldId = useId();
+  const clientFieldId = useId();
+  const serviceFieldId = useId();
+  const notesId = useId();
+  const submitHintId = useId();
   const { uploadFile, isUploading: uploading, progress } = useUpload();
   const { uploadToDrive } = useDriveUpload();
   const selectedFileRef = useRef<File | null>(prefill?.receiptFile ?? null);
+  // P267 R11 (A1): a stored date that does not read, as first read on the edit path (null when there is none). The
+  // saved-date note is about it: it is shown while that value is still the one held.
+  // P267 R12-2b: the date input's own "cannot finish this date" state (validity.badInput).
+  const [dateBadInput, setDateBadInput] = useState(false);
+  // P267 R13 (D-340): the latest day an expense may have, today in the business's zone plus one year, inclusive.
+  // R14-3: it is read on each render, so a sheet left open across the business's midnight keeps the earlier day's
+  // ceiling (and its input's max) until it next renders; Save is judged on that same render, so no later date is let
+  // through, and the first render after midnight (any change or keystroke) moves the ceiling on.
+  const latestDay = latestExpenseDay(todayInBusinessZone(new Date(), businessId));
+  // R13: a date value's day when it reads strictly (readDateValue) and is no later than latestDay; otherwise null, so
+  // a date after the ceiling is refused wherever a date comes from, like any other refused value.
+  const allowedDay = (value: string): string | null => {
+    const day = readDateValue(value)?.day;
+    return day !== undefined && day <= latestDay ? day : null;
+  };
+  // R11 (A1) / R13: a saved date the sheet cannot use, as first read (null when there is none or it is usable).
+  const [unreadStoredDate] = useState(() =>
+    editingExpense?.date && allowedDay(editingExpense.date) === null ? editingExpense.date : null);
+  // R13 (M1): true from a typed change until the field is left; a typed date's notes wait for it to be false.
+  const [dateTyping, setDateTyping] = useState(false);
+  // R14-2: the date as it was when the field was last left (taken when typing starts, so it is only read while a date
+  // is being typed), which Save's status text speaks of then; Save's own block follows the value throughout.
+  const [dateAtLeave, setDateAtLeave] = useState<string | null>(null);
+  // R13 (N1): false for the first commit, so the date's live region is mounted empty and a note present at open is
+  // put into it after (a region mounted with its text is not announced).
+  const [regionMounted, setRegionMounted] = useState(false);
+  useEffect(() => {
+    // R13 (N1): the second commit fills the live region the first mounted empty
+    setRegionMounted(true);
+  }, []);
   const [formData, setFormData] = useState(() => {
     if (editingExpense) {
       return {
         description: editingExpense.description,
         amount: String(editingExpense.amount),
-        date: editingExpense.date ? editingExpense.date.split("T")[0] : "",
+        // P267 R8 (item 9): a saved date read the same strict way, as a document date (its written date part); one that
+        // does not read is kept as stored (shown as no date, so Save asks for one), never cut to a plausible day and
+        // never replaced by today.
+        date: editingExpense.date ? (allowedDay(editingExpense.date) ?? editingExpense.date) : "",
         vendor: editingExpense.vendor || "",
         categoryId: editingExpense.categoryId || "",
         notes: editingExpense.notes || "",
@@ -265,17 +375,22 @@ export function ExpenseFormSideSheet({
     }
     // BUG-028: today in Trinidad (the business's zone), not the UTC date (tomorrow after 20:00 in Port of Spain).
     const dateValue = prefill?.date ?? todayInBusinessZone(new Date(), businessId);
+    // P267 R6 / R7: a prefill's date, read strictly (readDateValue). A value with a zone is an instant: the
+    // business's day of it. With no zone, its written date part (the date the owner wrote; the device's zone never
+    // moves it). Anything else starts on today in the business's zone: new Date would read "2026-02-30" as 2026-03-02
+    // and "12/03/2026" as 3 December, plausible days the owner never saw.
     const prefillDay = (value: string): string => {
-      const at = new Date(value);
-      return Number.isNaN(at.getTime()) ? todayInBusinessZone(new Date(), businessId) : dayInZone(at, businessTimeZone(businessId));
+      const read = readDateValue(value);
+      const today = todayInBusinessZone(new Date(), businessId);
+      // R10-3 / R12 / R13: the day (a zoned instant's day in the business's zone) must lie in 1900-01-01..latestDay,
+      // or today.
+      const day = !read ? null : read.instant ? dayInZoneWithin(read.instant, businessTimeZone(businessId)) : read.day;
+      return day !== null && day <= latestDay ? day : today;
     };
     return {
       description: prefill?.description ?? "",
       amount: typeof prefill?.amount === "number" ? String(prefill.amount) : "",
-      date:
-        typeof dateValue === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateValue)
-          ? dateValue
-          : prefillDay(String(dateValue)),
+      date: prefillDay(String(dateValue)),
       vendor: prefill?.vendor ?? "",
       categoryId: "",
       notes: "",
@@ -330,7 +445,12 @@ export function ExpenseFormSideSheet({
   };
 
   const submit = async () => {
-    if (!formData.description.trim() || !formData.amount) return;
+    // P267 R2-1: Date is marked required, so it is required here too (an empty date was saved as today by the server).
+    // R4-1 / R5-1: Save is aria-disabled (not disabled) while a required field is empty, so it stays focusable and
+    // its "Still needed" description is heard. Activating it (a click, or Enter or Space, which a native button turns
+    // into a click) is refused by handleSubmit before it takes the flight; this guard is defence in depth for any
+    // other caller of submit(), unreachable through Save.
+    if (missingRequired.length > 0) return;
     // R16-3: checked before anything is sent. Another tab's switch can reach the stored id before its storage event
     // reaches this tab (so before the page's own check knows): nothing is saved for the business no longer chosen.
     if (refusedStart(businessId, isCurrentBusiness)) return;
@@ -363,7 +483,7 @@ export function ExpenseFormSideSheet({
         const billBody: CreateBillBody = {
           description: payload.description!,
           amount: payload.amount!,
-          date: formData.date || undefined,
+          date: formData.date,
           dueDate: formData.dueDate || undefined,
           vendor: payload.vendor ?? undefined,
           notes: payload.notes ?? undefined,
@@ -471,6 +591,9 @@ export function ExpenseFormSideSheet({
   const submittingRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const handleSubmit = async () => {
+    // P267 R5-1: a press on a blocked Save is refused before it takes the flight, so nothing goes busy for a render
+    // (Close and Cancel would be disabled, P257). submit() keeps its own guard for any other caller.
+    if (missingRequired.length > 0) return;
     if (submittingRef.current) return;
     submittingRef.current = true;
     setSubmitting(true);
@@ -553,7 +676,12 @@ export function ExpenseFormSideSheet({
           description: inv.lineItems?.[0]?.description || prev.description,
           amount: String(inv.total || inv.subtotal || prev.amount),
           vendor: inv.contactName || prev.vendor,
-          date: inv.issueDate ? inv.issueDate.split("T")[0] : prev.date,
+          // P267 R3-1: only a plain date is taken; "12/03/2026" would leave the date input looking empty while held.
+          // P267 R7-4: a receipt's issueDate is a document date: its written date part when the whole value reads
+          // strictly (readDateValue), otherwise the form's date is kept. R8-3: deliberately unlike a prefill, whose zoned
+          // value is an instant (the business's day of it): a receipt's date is the day printed on it.
+          // R13 (D-340): and no later than latestDay
+          date: (typeof inv.issueDate === "string" && allowedDay(inv.issueDate)) || prev.date,
         }));
         toast.success(`Receipt extracted (${Math.round((data.confidence || 0) * 100)}% confidence)`);
       } else {
@@ -572,6 +700,48 @@ export function ExpenseFormSideSheet({
   const selectedCategory = categories.find((c) => c.id === formData.categoryId);
   const hasLinking = projects.length > 0 || contacts.length > 0 || services.length > 0;
   const amountNum = parseFloat(formData.amount || "0");
+  // P267 R2-1/R3-2: the required fields left empty, in the form's order. Date counts as filled only as a calendar day
+  // written YYYY-MM-DD, from 1900-01-01 to latestDay (isCalendarDate, R4-2 / R10-3 / R12; R13, D-340).
+  // R10-4 / R11 / R12 / R13: what the sheet says about a date it cannot use. A stored date that cannot be used, still
+  // held, is named (N2: on the edit path only), at once. A typed date is judged once the field is left (R13, M1: a
+  // date input sends 0002, 0020, 0202 while 2026 is typed): a date the browser holds but cannot finish
+  // (validity.badInput: in Chromium, a fifth year digit restarts the year field) is asked to be finished; a date before
+  // 1900 is told the floor; a calendar day after latestDay, or a year of five or more digits, is told the ceiling (a
+  // date input takes years up to 275760; Chromium keeps the last four digits of a longer one); anything else is told
+  // the range. An empty date says nothing (M1 of R10). Save's block follows the value throughout.
+  const usableDate = isCalendarDate(formData.date) && formData.date <= latestDay;
+  const storedDateHeld = unreadStoredDate !== null && formData.date === unreadStoredDate;
+  const storedDay = storedDateHeld ? readDateValue(unreadStoredDate)?.day : undefined;
+  const dateNote = storedDateHeld
+    ? storedDay !== undefined
+      ? `The saved date "${echoed(unreadStoredDate)}" is more than a year ahead. Choose a date within the next year.`
+      : `The saved date "${echoed(unreadStoredDate)}" could not be read as a day from 1900-01-01 to ${latestDay}. Choose the expense's date to save it.`
+    : dateTyping
+      ? null
+      : dateBadInput
+        ? "Finish the date (day, month and 4-digit year)."
+        : formData.date !== "" && !usableDate
+          ? /^\d{4}-/.test(formData.date) && Number(formData.date.slice(0, 4)) < FIRST_EXPENSE_YEAR
+            ? `Choose a date from ${FIRST_EXPENSE_YEAR} onward.`
+            : isCalendarDate(formData.date) || /^\d{5,}-/.test(formData.date)
+              ? "Choose a date within the next year."
+              : `The date could not be read. Choose a date from 1900-01-01 to ${latestDay}.`
+          : null;
+  const missingRequired = [
+    !formData.description.trim() && "Description",
+    !formData.amount && "Amount",
+    !usableDate && "Date",
+  ].filter((f): f is string => Boolean(f));
+  // R14-2: what Save's polite status says: the same list, but while a date is being typed its Date entry is the one
+  // the date had when the field was last left (a year typed 2, 20, 202 is not announced as missing three times)
+  const usableAtLeave = (d: string) => isCalendarDate(d) && d <= latestDay;
+  const statusMissing = dateTyping && dateAtLeave !== null
+    ? [
+      !formData.description.trim() && "Description",
+      !formData.amount && "Amount",
+      !usableAtLeave(dateAtLeave) && "Date",
+    ].filter((f): f is string => Boolean(f))
+    : missingRequired;
 
   return (
     <>
@@ -601,6 +771,10 @@ export function ExpenseFormSideSheet({
               </span>
             </div>
             <div className="flex items-center gap-2">
+              {/* R4-1: a polite status, always present so that its changes are announced; empty when nothing is missing. */}
+              <span id={submitHintId} role="status" className="text-[10px] text-muted-foreground text-right">
+                {statusMissing.length > 0 ? `Still needed: ${statusMissing.join(", ")}` : ""}
+              </span>
               <button
                 onClick={closeUnlessSaving}
                 disabled={submitting}
@@ -610,9 +784,11 @@ export function ExpenseFormSideSheet({
               </button>
               <button
                 onClick={handleSubmit}
-                disabled={submitting || !formData.description.trim() || !formData.amount}
+                disabled={submitting}
+                aria-disabled={missingRequired.length > 0 || undefined}
+                aria-describedby={statusMissing.length > 0 ? submitHintId : undefined}
                 aria-busy={submitting || undefined}
-                className="px-4 py-2.5 rounded-xl text-xs font-medium transition-colors disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl text-xs font-medium transition-colors disabled:opacity-50 aria-disabled:opacity-50 aria-disabled:cursor-not-allowed"
                 style={{
                   background: ACCENT_BG,
                   color: ACCENT,
@@ -646,10 +822,15 @@ export function ExpenseFormSideSheet({
             </div>
           )}
 
+          {/* P267 R3-2: what the star means, said once (assistive technology reads aria-required instead). */}
+          <p className="text-[10px] text-muted-foreground" aria-hidden="true">* = required</p>
+
           {/* Description */}
           <div>
-            <label className="text-xs text-muted-foreground mb-1.5 block">Description *</label>
+            <label htmlFor={descriptionId} className="text-xs text-muted-foreground mb-1.5 block">Description<span aria-hidden="true"> *</span></label>
             <input
+              id={descriptionId}
+              aria-required="true"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="What was this expense for?"
@@ -660,8 +841,10 @@ export function ExpenseFormSideSheet({
           {/* Amount + Date */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-muted-foreground mb-1.5 block">Amount ({currency}) *</label>
+              <label htmlFor={amountId} className="text-xs text-muted-foreground mb-1.5 block">Amount ({currency})<span aria-hidden="true"> *</span></label>
               <input
+                id={amountId}
+                aria-required="true"
                 type="number"
                 step="0.01"
                 min="0"
@@ -672,21 +855,47 @@ export function ExpenseFormSideSheet({
               />
             </div>
             <div>
-              <label className="text-xs text-muted-foreground mb-1.5 block">Date *</label>
+              <label htmlFor={dateId} className="text-xs text-muted-foreground mb-1.5 block">Date<span aria-hidden="true"> *</span></label>
               <input
+                id={dateId}
+                aria-required="true"
                 type="date"
                 value={formData.date}
-                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                // R12-2b: the browser's own "cannot finish this date" state, read on every input (React's onChange is the
+                // native input event) and when the field is left
+                onChange={(e) => {
+                  if (!dateTyping) setDateAtLeave(formData.date);
+                  setFormData({ ...formData, date: e.target.value });
+                  setDateBadInput(e.currentTarget.validity?.badInput === true);
+                  setDateTyping(true);
+                }}
+                onBlur={(e) => {
+                  setDateBadInput(e.currentTarget.validity?.badInput === true);
+                  setDateTyping(false);
+                }}
+                min="1900-01-01"
+                max={latestDay}
+                aria-invalid={dateNote ? true : undefined}
+                aria-describedby={dateNote ? dateNoteId : undefined}
                 className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-border/40 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-rose-500/40"
               />
+              {/* P267 R10-4 / R11 / R12: a saved date the sheet cannot read is kept as stored (never cut to a plausible
+                  day, never today) and named here, as the input may show it empty (a malformed value) or as a date it
+                  cannot save (a five-digit year). R12-3: the live region is always rendered, empty with no note, so a
+                  note put into it is announced (a region mounted with its text is not). R13 (N1): a note there at
+                  open is put in after the first commit. */}
+              <p id={dateNoteId} aria-live="polite" className={dateNote ? "mt-1.5 text-xs text-muted-foreground" : undefined}>
+                {regionMounted ? (dateNote ?? "") : ""}
+              </p>
             </div>
           </div>
 
           {/* Vendor + Category */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-muted-foreground mb-1.5 block">Vendor</label>
+              <label htmlFor={vendorId} className="text-xs text-muted-foreground mb-1.5 block">Vendor</label>
               <input
+                id={vendorId}
                 value={formData.vendor}
                 onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
                 placeholder="Vendor name"
@@ -694,9 +903,10 @@ export function ExpenseFormSideSheet({
               />
             </div>
             <div>
-              <label className="text-xs text-muted-foreground mb-1.5 block">Category</label>
+              <label htmlFor={categoryFieldId} className="text-xs text-muted-foreground mb-1.5 block">Category</label>
               <div className="relative">
                 <select
+                  id={categoryFieldId}
                   value={formData.categoryId}
                   onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
                   className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-border/40 text-sm text-foreground focus:outline-none focus:border-rose-500/40 appearance-none"
@@ -735,8 +945,9 @@ export function ExpenseFormSideSheet({
               </div>
             ) : (
               <div>
-                <label className="text-xs text-muted-foreground mb-1.5 block">Payment Method</label>
+                <label htmlFor={paymentMethodId} className="text-xs text-muted-foreground mb-1.5 block">Payment Method</label>
                 <select
+                  id={paymentMethodId}
                   value={formData.paymentMethod}
                   onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
                   className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-border/40 text-sm text-foreground focus:outline-none focus:border-rose-500/40 appearance-none"
@@ -751,8 +962,9 @@ export function ExpenseFormSideSheet({
               </div>
             )}
             <div>
-              <label className="text-xs text-muted-foreground mb-1.5 block">Tags</label>
+              <label htmlFor={tagsId} className="text-xs text-muted-foreground mb-1.5 block">Tags</label>
               <input
+                id={tagsId}
                 value={formData.tags}
                 onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
                 placeholder="tag1, tag2, ..."
@@ -771,8 +983,9 @@ export function ExpenseFormSideSheet({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {projects.length > 0 && (
                   <div>
-                    <label className="text-xs text-muted-foreground mb-1 block">Project</label>
+                    <label htmlFor={projectFieldId} className="text-xs text-muted-foreground mb-1 block">Project</label>
                     <select
+                      id={projectFieldId}
                       value={formData.projectId}
                       onChange={(e) => setFormData({ ...formData, projectId: e.target.value })}
                       className="w-full px-2 py-2 rounded-xl bg-white/[0.03] border border-border/40 text-xs text-foreground focus:outline-none focus:border-rose-500/40 appearance-none"
@@ -788,8 +1001,9 @@ export function ExpenseFormSideSheet({
                 )}
                 {contacts.length > 0 && (
                   <div>
-                    <label className="text-xs text-muted-foreground mb-1 block">Client</label>
+                    <label htmlFor={clientFieldId} className="text-xs text-muted-foreground mb-1 block">Client</label>
                     <select
+                      id={clientFieldId}
                       value={formData.contactId}
                       onChange={(e) => setFormData({ ...formData, contactId: e.target.value })}
                       className="w-full px-2 py-2 rounded-xl bg-white/[0.03] border border-border/40 text-xs text-foreground focus:outline-none focus:border-rose-500/40 appearance-none"
@@ -805,8 +1019,9 @@ export function ExpenseFormSideSheet({
                 )}
                 {services.length > 0 && (
                   <div>
-                    <label className="text-xs text-muted-foreground mb-1 block">Service</label>
+                    <label htmlFor={serviceFieldId} className="text-xs text-muted-foreground mb-1 block">Service</label>
                     <select
+                      id={serviceFieldId}
                       value={formData.serviceId}
                       onChange={(e) => setFormData({ ...formData, serviceId: e.target.value })}
                       className="w-full px-2 py-2 rounded-xl bg-white/[0.03] border border-border/40 text-xs text-foreground focus:outline-none focus:border-rose-500/40 appearance-none"
@@ -826,8 +1041,9 @@ export function ExpenseFormSideSheet({
 
           {/* Notes */}
           <div>
-            <label className="text-xs text-muted-foreground mb-1.5 block">Notes</label>
+            <label htmlFor={notesId} className="text-xs text-muted-foreground mb-1.5 block">Notes</label>
             <textarea
+              id={notesId}
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               placeholder="Additional notes..."
@@ -850,6 +1066,7 @@ export function ExpenseFormSideSheet({
             </label>
             {formData.isRecurring && (
               <select
+                aria-label="Recurring frequency"
                 value={formData.recurringFrequency}
                 onChange={(e) => setFormData({ ...formData, recurringFrequency: e.target.value })}
                 className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-border/40 text-xs text-foreground focus:outline-none focus:border-rose-500/40 appearance-none"

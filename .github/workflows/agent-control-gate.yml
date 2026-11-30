@@ -129,6 +129,25 @@ jobs:
             exit 1
           fi
 
+      # P288 (FG-AGENT-CONTROL-WAVE, D-331, Owner Ruling Option A #273 7257301298):
+      # Enforce dual independent CONFIRMED review records on `wave/*` PRs via
+      # `.agent-control/wave-reviews.yaml`, and fail closed on `merge_group`
+      # (resolving the queued PR from `merge_group.head_ref` and judging it
+      # rather than passing silently when `HEAD_REF` is empty).
+      - name: Enforce wave/* dual reviews and fail-closed merge_group
+        shell: bash
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          HEAD_REF: ${{ github.head_ref }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MERGE_GROUP_HEAD_REF: ${{ github.event.merge_group.head_ref }}
+          MERGE_GROUP_HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          MERGE_GROUP_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/verify-agent-control-wave.mjs
+
       # The artifact status below is written by the builder, so it is never the
       # merge decision. The step also requires the distinct #80 ChatGPT grant
       # for this exact PR, packet, branch, semantic head, final head and base,
