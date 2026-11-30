@@ -39,7 +39,23 @@ const MAX_TEXT_FIELD_LENGTH = 5000;
 const MAX_PALETTE_COLORS = 32;
 const HEX_COLOR_RE = /^#[0-9A-Fa-f]{6}$/;
 const DRIVE_FILE_ID_RE = /^[A-Za-z0-9_-]{10,128}$/;
-const CONTROL_OR_SPACE_RE = /[\x00-\x1f\x7f\s]/;
+function hasControlOrSpace(value: string): boolean {
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code <= 32 || code === 127 || /\s/.test(value[i])) {
+      return true;
+    }
+  }
+  return false;
+}
+function stripControlOrSpace(value: string): string {
+  let out = '';
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    out += code <= 32 || code === 127 ? ' ' : value[i];
+  }
+  return out;
+}
 const INVISIBLE_UNICODE_RE = /[\p{Cf}\u034F\uFE00-\uFE0F]/gu;
 const COMBINING_MARKS_RE = /\p{Mn}/gu;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -270,7 +286,7 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
 
 function truncateReflected(value: unknown, max = 64): string {
   if (typeof value !== 'string') return 'invalid';
-  const cleaned = value.replace(CONTROL_OR_SPACE_RE, ' ').trim();
+  const cleaned = stripControlOrSpace(value).replace(/\s+/g, ' ').trim();
   return cleaned.length > max ? `${cleaned.slice(0, max)}...` : cleaned;
 }
 
@@ -611,12 +627,12 @@ export class ConnectorHubService {
     nowMs: number,
     row: Record<string, unknown>,
   ): EvaluatedSingleConnection {
-    let connectionId: string | null = null;
-    let connectionStatus: ConnectorHubConnectionState = 'disconnected';
-    let grantedScopes = new Set<string>();
-    let expiry = { present: false, valid: true, ms: null as number | null };
-    let hasRefreshToken = false;
-    let hasCredential = false;
+    let connectionId: string | null;
+    let connectionStatus: ConnectorHubConnectionState;
+    let grantedScopes: Set<string>;
+    let expiry: { present: boolean; valid: boolean; ms: number | null };
+    let hasRefreshToken: boolean;
+    let hasCredential: boolean;
 
     if (blueprint.storageSource === 'social') {
       connectionId = typeof row.id === 'string' ? row.id : null;
@@ -655,7 +671,7 @@ export class ConnectorHubService {
       (s) => !grantedScopes.has(s),
     );
 
-    let tokenHealth: ConnectorTokenHealth = 'missing';
+    let tokenHealth: ConnectorTokenHealth;
     let minutesRemaining: number | null = null;
     let refreshPriority: ConnectorRefreshPriority = 'none';
 
@@ -981,7 +997,7 @@ export class ConnectorHubService {
 
       // Evaluate LIVE promotion strictly INSIDE the locked transaction (closes TOCTOU)
       if (mode === 'LIVE') {
-        let rows: Array<Record<string, unknown>> = [];
+        let rows: Array<Record<string, unknown>>;
         if (blueprint.storageSource === 'social') {
           const socialClient =
             (tx as unknown as {
@@ -1274,7 +1290,7 @@ export class ConnectorHubService {
     if (input.sourceType === 'google_drive') {
       if (
         typeof input.sourceRef !== 'string' ||
-        CONTROL_OR_SPACE_RE.test(input.sourceRef) ||
+        hasControlOrSpace(input.sourceRef) ||
         !DRIVE_FILE_ID_RE.test(input.sourceRef)
       ) {
         violations.push({
@@ -1287,7 +1303,7 @@ export class ConnectorHubService {
       if (
         typeof input.sourceRef !== 'string' ||
         input.sourceRef.length === 0 ||
-        CONTROL_OR_SPACE_RE.test(input.sourceRef)
+        hasControlOrSpace(input.sourceRef)
       ) {
         violations.push({
           code: 'INVALID_SOURCE_URL',
