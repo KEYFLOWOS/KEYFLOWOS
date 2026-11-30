@@ -73,6 +73,8 @@ describe('C-8: customer referral', () => {
   it('ARB-25 RED-BEFORE: the code is stamped on the contact as a single-key merge, not by rewriting its custom fields', async () => {
     const { svc, contactUpdate, executeRaw } = harness();
     await svc.getReferralForCustomer(OPEN.slug, BUYER);
+    // The stamp runs off the response path (ARB-31): let it settle before reading what it wrote.
+    await new Promise((resolve) => setImmediate(resolve));
     expect(contactUpdate).not.toHaveBeenCalled();
     expect(executeRaw).toHaveBeenCalledTimes(1);
     const [strings, ...values] = executeRaw.mock.calls[0] as unknown as [TemplateStringsArray, ...unknown[]];
@@ -80,5 +82,37 @@ describe('C-8: customer referral', () => {
     expect(sql).toMatch(/jsonb_build_object\(\s*'referralOwnerCode'/);
     expect(values).toContain('contact_buyer');
     expect(JSON.stringify(values)).not.toContain('favourite');
+  });
+
+  it('ARB-31 RED-BEFORE: the answer does not wait for the contact stamp, so a known customer and an unknown email are answered after the same work; a failing stamp is logged, not answered', async () => {
+    const { svc, executeRaw } = harness();
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const prisma = (svc as unknown as { prisma: any }).prisma;
+    prisma.client.contact.findFirst = vi.fn(async ({ where }: any) => {
+      await gate;
+      return where.emailNormalized === BUYER ? { id: 'contact_buyer' } : null;
+    });
+    const pending = Symbol('pending');
+    const raced = await Promise.race([
+      svc.getReferralForCustomer(OPEN.slug, BUYER),
+      new Promise((resolve) => setTimeout(() => resolve(pending), 50)),
+    ]);
+    expect(raced).not.toBe(pending);
+    expect(raced).toEqual(await svc.getReferralForCustomer(OPEN.slug, 'stranger@test.local').catch(() => 'refused'));
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(executeRaw).toHaveBeenCalled();
+
+    // A stamp that fails is caught and logged; the answer is unchanged.
+    const failing = harness();
+    (failing.svc as unknown as { prisma: any }).prisma.client.$executeRaw = vi.fn(async () => {
+      throw new Error('write failed');
+    });
+    const logger = (failing.svc as unknown as { logger: { warn: ReturnType<typeof vi.fn> } }).logger;
+    await expect(failing.svc.getReferralForCustomer(OPEN.slug, BUYER)).resolves.toEqual(raced);
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(logger.warn).toHaveBeenCalled();
   });
 });

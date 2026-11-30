@@ -1,17 +1,15 @@
 /**
  * V1-AR-ACCESS-2 (AR-07, AR-08; owner ruling D-375): the storefront order's
  * public tracking link.
- *   - A new order's tracking token is random and unguessable (crypto
- *     randomBytes, 24 bytes or more); it is not derived from the order id or
- *     from any configuration value. A token already stored keeps working, and
- *     the token stored first wins (setOrderPublicTokenOnce).
+ *   - A new order's tracking token is random (crypto randomBytes, 24 bytes or
+ *     more, base64url). A token already stored keeps working, and the token
+ *     stored first wins (setOrderPublicTokenOnce).
  *   - GET /marketplace/order-status/:token carries the public rate limit.
  *   - It answers an explicit projection: what a customer needs to follow the
  *     order, and nothing else (no payment reference, no metadata, no contact
  *     details, no internal ids, no addresses, no product rows).
  */
 import { describe, it, expect, vi } from 'vitest';
-import { createHash } from 'node:crypto';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { MarketplaceService } from './marketplace.service';
 import { MarketplacePublicController } from './marketplace-public.controller';
@@ -37,23 +35,14 @@ function tokenHarness() {
 }
 
 describe('AR-07 (D-375): the order tracking token is random', () => {
-  it('ARB-05 RED-BEFORE: the minted token is not derivable from the order id and a configuration value, and is at least 24 random bytes', async () => {
-    const previous = process.env.DATABASE_URL;
-    try {
-      for (const configured of [undefined, 'postgres://configured.example/db']) {
-        if (configured === undefined) delete process.env.DATABASE_URL;
-        else process.env.DATABASE_URL = configured;
-        const { svc } = tokenHarness();
-        const token = await svc.getOrderToken(BIZ, ORDER_ID);
-        const derived = createHash('sha256').update(`${ORDER_ID}-${configured || 'salt'}`).digest('hex').slice(0, 32);
-        expect(token).not.toBe(derived);
-        // 24 bytes is 32 base64url characters or 48 hex characters.
-        expect(token.length).toBeGreaterThanOrEqual(32);
-        expect(token).toMatch(/^[A-Za-z0-9_-]+$/);
-      }
-    } finally {
-      if (previous === undefined) delete process.env.DATABASE_URL;
-      else process.env.DATABASE_URL = previous;
+  it('ARB-05 RED-BEFORE: each mint offers a fresh token of at least 32 base64url characters (24 random bytes)', async () => {
+    const { svc, written } = tokenHarness();
+    for (let i = 0; i < 5; i += 1) await svc.getOrderToken(BIZ, ORDER_ID);
+    expect(written).toHaveLength(5);
+    expect(new Set(written).size).toBe(5);
+    for (const token of written) {
+      expect(token.length).toBeGreaterThanOrEqual(32);
+      expect(token).toMatch(/^[A-Za-z0-9_-]+$/);
     }
   });
 
