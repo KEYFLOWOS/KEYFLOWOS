@@ -48,6 +48,7 @@ const MAX_WATCHERS = 200;
 const MAX_MICRO_DRILLS = 1000;
 const MAX_VARIABLES_PER_EQUATION = 50;
 const MAX_SECTIONS_PER_ARTIFACT = 40;
+const MAX_ARTIFACT_CONTENT_BYTES = 65_536; // 64 KB cap per artifact to prevent metaData JSONB bloat
 const MAX_QUESTIONS_PER_DRILL = 30;
 const MAX_FACTS_PER_OBJECTIVE = 100;
 const MAX_BLOCKERS_PER_OBJECTIVE = 50;
@@ -56,15 +57,28 @@ const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const INVISIBLE_FORMAT_RE = /[\p{Cf}\u034F\uFE00-\uFE0F\u2028\u2029\u00AD\u061C\u180E]/u;
 const INVISIBLE_FORMAT_GLOBAL_RE =
   /[\p{Cf}\u034F\uFE00-\uFE0F\u2028\u2029\u00AD\u061C\u180E]/gu;
+const STRICT_ISO_RE =
+  /^(\d{4})-(\d{2})-(\d{2})T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/;
 const INLINE_EMAIL_RE = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
 const INLINE_SSN_RE = /\b\d{3}[-.\s]\d{2}[-.\s]\d{4}\b/g;
 const INLINE_PHONE_RE =
-  /(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?|\b\d{3}[\s.-])\d{3,4}[\s.-]\d{3,4}\b/g;
+  /(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?|\b\d{3}[\s.-])\d{3,4}[\s.-]\d{3,4}\b|\b\d{10}\b/g;
 const INLINE_MRN_RE =
   /\b(?:MRN|PATIENT[\s_-]?ID|MED[\s_-]?REC)\s*[:#-]?\s*[A-Z0-9-]{4,24}\b/gi;
 const INLINE_DOB_RE =
   /\b(?:DOB|DATE\s+OF\s+BIRTH)\s*[:#-]?\s*(?:\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4})\b/gi;
+const LABELED_PERSON_RE =
+  /\b(?:patient|client|clinician|doctor|dr\.?)\s*[:#-]?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2}\b/gi;
 const SHA256_RE = /^[a-f0-9]{64}$/;
+
+const VALID_BUSINESS_ROLES = new Set([
+  'OWNER',
+  'ADMIN',
+  'MANAGER',
+  'STAFF',
+  'VIEWER',
+  'SUPER_ADMIN',
+]);
 
 const VALID_EPISTEMIC_TAGS = new Set<EpistemicTag>([
   'VERIFIED',
@@ -110,7 +124,7 @@ const VALID_CAPABILITY_TIERS = new Set<CapabilityTier>([
 ]);
 
 const ALLOWED_OBJECTIVE_TRANSITIONS: Record<ObjectiveStatus, ReadonlySet<ObjectiveStatus>> = {
-  OPEN: new Set<ObjectiveStatus>(['RESEARCHING', 'VERIFIED', 'CLOSED']),
+  OPEN: new Set<ObjectiveStatus>(['OPEN', 'RESEARCHING', 'VERIFIED', 'CLOSED']),
   RESEARCHING: new Set<ObjectiveStatus>(['RESEARCHING', 'VERIFIED', 'CLOSED']),
   VERIFIED: new Set<ObjectiveStatus>(['VERIFIED', 'AWAITING_APPROVAL', 'CLOSED']),
   AWAITING_APPROVAL: new Set<ObjectiveStatus>(['AWAITING_APPROVAL', 'EXECUTED', 'CLOSED']),
@@ -194,9 +208,10 @@ function requireCleanText(
   field: string,
   minLen: number,
   maxLen: number,
+  allowNewlines = true,
 ): string {
   const value = typeof raw === 'string' ? raw.trim() : '';
-  if (value.length < minLen || value.length > maxLen || hasControlChar(value, true)) {
+  if (value.length < minLen || value.length > maxLen || hasControlChar(value, allowNewlines)) {
     throw new BadRequestException(
       `${field} must be ${minLen}..${maxLen} characters without control characters`,
     );
@@ -234,7 +249,29 @@ function parseIntRange(raw: unknown, field: string, min: number, max: number): n
   return raw;
 }
 
-function scrubInlinePhi(raw: string): string {
+function isValidStrictIso(v: unknown): v is string {
+  if (typeof v !== 'string') return false;
+  const trimmed = v.trim();
+  const m = STRICT_ISO_RE.exec(trimmed);
+  if (!m) return false;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (year < 2000 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) {
+    return false;
+  }
+  const probe = new Date(Date.UTC(year, month - 1, day));
+  if (
+    probe.getUTCFullYear() !== year ||
+    probe.getUTCMonth() !== month - 1 ||
+    probe.getUTCDate() !== day
+  ) {
+    return false;
+  }
+  return Number.isFinite(Date.parse(trimmed));
+}
+
+function scrubInlinePhiLocal(raw: string): string {
   return raw
     .normalize('NFKC')
     .replace(INVISIBLE_FORMAT_GLOBAL_RE, '')
@@ -242,7 +279,8 @@ function scrubInlinePhi(raw: string): string {
     .replace(INLINE_MRN_RE, '[REDACTED_MRN]')
     .replace(INLINE_DOB_RE, '[REDACTED_DOB]')
     .replace(INLINE_SSN_RE, '[REDACTED_SSN]')
-    .replace(INLINE_PHONE_RE, '[REDACTED_PHONE]');
+    .replace(INLINE_PHONE_RE, '[REDACTED_PHONE]')
+    .replace(LABELED_PERSON_RE, '[REDACTED_PERSON]');
 }
 
 function shouldScrubPolicy(policy: HealthcarePrivacyPolicy): boolean {
@@ -256,8 +294,22 @@ function isNonEmptyStr(v: unknown): v is string {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
-function isValidIso(v: unknown): v is string {
-  return typeof v === 'string' && v.trim().length > 0 && Number.isFinite(Date.parse(v));
+function collectStringLeaves(value: unknown, out: string[], depth = 0): void {
+  if (depth > 8 || out.length >= 64) return;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed.length > 0) out.push(trimmed.slice(0, 500));
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) collectStringLeaves(item, out, depth + 1);
+    return;
+  }
+  if (value !== null && typeof value === 'object') {
+    for (const key of Object.keys(value as Record<string, unknown>)) {
+      collectStringLeaves((value as Record<string, unknown>)[key], out, depth + 1);
+    }
+  }
 }
 
 function emptyStore(): DeterministicKeyStore {
@@ -300,11 +352,13 @@ function parseStore(
     );
   }
 
+  const seenObjIds = new Set<string>();
   const objectives: ObjectiveMemoryRecord[] = [];
   for (const o of raw.objectives) {
     if (
       !isPlainRecord(o) ||
       !isNonEmptyStr(o.id) ||
+      seenObjIds.has(o.id) ||
       o.businessId !== expectedBusinessId ||
       !isNonEmptyStr(o.title) ||
       !isNonEmptyStr(o.ownerId) ||
@@ -316,15 +370,17 @@ function parseStore(
       o.openBlockers.length > MAX_BLOCKERS_PER_OBJECTIVE ||
       !o.openBlockers.every((b) => isNonEmptyStr(b)) ||
       (o.approvedBy !== null && !isNonEmptyStr(o.approvedBy)) ||
-      !isValidIso(o.createdAt) ||
+      (o.status === 'EXECUTED' && !isNonEmptyStr(o.approvedBy)) ||
+      !isValidStrictIso(o.createdAt) ||
       !isNonEmptyStr(o.createdBy) ||
-      !isValidIso(o.updatedAt) ||
+      !isValidStrictIso(o.updatedAt) ||
       !isNonEmptyStr(o.updatedBy)
     ) {
       throw new ServiceUnavailableException(
         'Stored deterministicKeyStore.objectives contains a corrupted record',
       );
     }
+    seenObjIds.add(o.id);
     const facts: ObjectiveFactRecord[] = [];
     for (const f of o.verifiedFacts) {
       if (
@@ -332,7 +388,7 @@ function parseStore(
         !isNonEmptyStr(f.statement) ||
         !VALID_EPISTEMIC_TAGS.has(f.epistemicTag as EpistemicTag) ||
         !isNonEmptyStr(f.provenanceRef) ||
-        !isValidIso(f.verifiedAt)
+        !isValidStrictIso(f.verifiedAt)
       ) {
         throw new ServiceUnavailableException(
           'Stored deterministicKeyStore.objectives.verifiedFacts contains a corrupted record',
@@ -362,26 +418,30 @@ function parseStore(
     });
   }
 
+  const seenArtIds = new Set<string>();
   const artifacts: DeliverableArtifactRecord[] = [];
   for (const a of raw.artifacts) {
     if (
       !isPlainRecord(a) ||
       !isNonEmptyStr(a.id) ||
+      seenArtIds.has(a.id) ||
       a.businessId !== expectedBusinessId ||
       !VALID_ARTIFACT_TYPES.has(a.artifactType as DeliverableArtifactType) ||
       !VALID_ARTIFACT_FORMATS.has(a.format as DeliverableFormat) ||
       !isNonEmptyStr(a.title) ||
       typeof a.content !== 'string' ||
+      Buffer.byteLength(a.content, 'utf8') > MAX_ARTIFACT_CONTENT_BYTES ||
       typeof a.sha256Hex !== 'string' ||
       !SHA256_RE.test(a.sha256Hex) ||
       typeof a.phiScrubbed !== 'boolean' ||
-      !isValidIso(a.createdAt) ||
+      !isValidStrictIso(a.createdAt) ||
       !isNonEmptyStr(a.createdBy)
     ) {
       throw new ServiceUnavailableException(
         'Stored deterministicKeyStore.artifacts contains a corrupted record',
       );
     }
+    seenArtIds.add(a.id);
     artifacts.push({
       id: a.id,
       businessId: expectedBusinessId,
@@ -396,24 +456,27 @@ function parseStore(
     });
   }
 
+  const seenWatcherIds = new Set<string>();
   const watchers: ScheduledWatcherRecord[] = [];
   for (const w of raw.watchers) {
     if (
       !isPlainRecord(w) ||
       !isNonEmptyStr(w.id) ||
+      seenWatcherIds.has(w.id) ||
       w.businessId !== expectedBusinessId ||
       !isNonEmptyStr(w.name) ||
       !VALID_WATCHER_CADENCES.has(w.cadence as WatcherCadence) ||
       !VALID_WATCHER_MODES.has(w.mode as WatcherMode) ||
       !isNonEmptyStr(w.targetQuery) ||
       typeof w.active !== 'boolean' ||
-      !isValidIso(w.createdAt) ||
+      !isValidStrictIso(w.createdAt) ||
       !isNonEmptyStr(w.createdBy)
     ) {
       throw new ServiceUnavailableException(
         'Stored deterministicKeyStore.watchers contains a corrupted record',
       );
     }
+    seenWatcherIds.add(w.id);
     watchers.push({
       id: w.id,
       businessId: expectedBusinessId,
@@ -427,39 +490,44 @@ function parseStore(
     });
   }
 
+  const seenDrillIds = new Set<string>();
   const microDrills: MicroDrillRecord[] = [];
   for (const d of raw.microDrills) {
     if (
       !isPlainRecord(d) ||
       !isNonEmptyStr(d.id) ||
+      seenDrillIds.has(d.id) ||
       d.businessId !== expectedBusinessId ||
       !isNonEmptyStr(d.topic) ||
       !isNonEmptyStr(d.traineeId) ||
       typeof d.totalQuestions !== 'number' ||
       !Number.isInteger(d.totalQuestions) ||
       d.totalQuestions < 1 ||
+      d.totalQuestions > MAX_QUESTIONS_PER_DRILL ||
       typeof d.correctCount !== 'number' ||
       !Number.isInteger(d.correctCount) ||
       d.correctCount < 0 ||
       d.correctCount > d.totalQuestions ||
       typeof d.scorePct !== 'number' ||
       !Number.isInteger(d.scorePct) ||
-      d.scorePct < 0 ||
-      d.scorePct > 100 ||
+      d.scorePct !== Math.floor((d.correctCount * 100) / d.totalQuestions) ||
       typeof d.passThresholdPct !== 'number' ||
       !Number.isInteger(d.passThresholdPct) ||
       d.passThresholdPct < 1 ||
       d.passThresholdPct > 100 ||
       typeof d.passed !== 'boolean' ||
+      d.passed !== (d.scorePct >= d.passThresholdPct) ||
       !Array.isArray(d.remediationTopics) ||
+      d.remediationTopics.length > MAX_QUESTIONS_PER_DRILL ||
       !d.remediationTopics.every((t) => isNonEmptyStr(t)) ||
-      !isValidIso(d.scoredAt) ||
+      !isValidStrictIso(d.scoredAt) ||
       !isNonEmptyStr(d.scoredBy)
     ) {
       throw new ServiceUnavailableException(
         'Stored deterministicKeyStore.microDrills contains a corrupted record',
       );
     }
+    seenDrillIds.add(d.id);
     microDrills.push({
       id: d.id,
       businessId: expectedBusinessId,
@@ -480,7 +548,11 @@ function parseStore(
 }
 
 function escapeCsvField(value: string): string {
-  const safe = /^[=+\-@]/.test(value) ? `'${value}` : value;
+  const normalized = value.normalize('NFKC');
+  const lines = normalized.split(/\r?\n/).map((line) => {
+    return /^[\s\t]*[=+\-@|]/.test(line) ? `'${line}` : line;
+  });
+  const safe = lines.join('\n');
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
@@ -502,6 +574,12 @@ export class DeterministicKeyService {
     return nowMs;
   }
 
+  private scrubTextForPolicy(policy: HealthcarePrivacyPolicy, text: string): string {
+    if (!shouldScrubPolicy(policy)) return text;
+    const localScrubbed = scrubInlinePhiLocal(text);
+    return this.healthcarePrivacy.scrubPhiForExecutiveSurface(localScrubbed) as string;
+  }
+
   async evaluateSuccessEquation(
     businessId: string,
     input: EvaluateSuccessEquationInput,
@@ -512,7 +590,7 @@ export class DeterministicKeyService {
     if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
       throw new BadRequestException('Success equation payload must be a JSON object');
     }
-    const outcomeName = requireCleanText(input.outcomeName, 'outcomeName', 3, 200);
+    const outcomeName = requireCleanText(input.outcomeName, 'outcomeName', 3, 200, false);
     const minPassScorePct = parseIntRange(input.minPassScorePct, 'minPassScorePct', 1, 100);
     if (
       !Array.isArray(input.variables) ||
@@ -540,8 +618,10 @@ export class DeterministicKeyService {
     let totalWeightBps = 0;
     let greenWeightBps = 0;
     let hasCriticalUnverified = false;
+    let hasAnyUnverified = false;
     let hasCriticalBreach = false;
-    let hasCriticalDecision = false;
+    let hasAnyBreach = false;
+    let hasAnyDecision = false;
     const evaluated: EvaluatedSuccessVariable[] = [];
 
     for (const v of input.variables) {
@@ -554,12 +634,32 @@ export class DeterministicKeyService {
       }
       seenKeys.add(key);
 
-      const label = requireCleanText(v.label, 'variable.label', 2, 160);
+      const label = requireCleanText(v.label, 'variable.label', 2, 160, false);
       const sourceRef = requireIdentifier(v.sourceRef, 'variable.sourceRef', 120);
       const ownerId = requireIdentifier(v.ownerId, 'variable.ownerId', 120);
       if (!VALID_COMPARATORS.has(v.comparator)) {
         throw new BadRequestException(`Invalid comparator on variable "${key}"`);
       }
+
+      // Unconditionally validate threshold type before checking MISSING/STALE
+      if (v.comparator === 'BOOL_TRUE') {
+        if (v.threshold !== true) {
+          throw new BadRequestException(
+            `variable[${key}] with BOOL_TRUE requires threshold === true`,
+          );
+        }
+      } else if (typeof v.threshold !== 'number' || !Number.isFinite(v.threshold)) {
+        throw new BadRequestException(
+          `variable[${key}] with ${v.comparator} requires a finite numeric threshold`,
+        );
+      }
+
+      if (v.observedAt !== null && v.observedAt !== undefined && !isValidStrictIso(v.observedAt)) {
+        throw new BadRequestException(
+          `variable[${key}].observedAt must be a strict ISO-8601 timestamp with timezone`,
+        );
+      }
+
       const stalenessWindowHours = parseIntRange(
         v.stalenessWindowHours,
         `variable[${key}].stalenessWindowHours`,
@@ -579,15 +679,31 @@ export class DeterministicKeyService {
       let epistemicTag: EpistemicTag;
       let detail: string;
 
-      if (v.observedValue === null || v.observedValue === undefined || v.observedAt === null || v.observedAt === undefined) {
+      if (
+        v.observedValue === null ||
+        v.observedValue === undefined ||
+        v.observedAt === null ||
+        v.observedAt === undefined
+      ) {
         status = 'MISSING';
         epistemicTag = 'UNVERIFIED';
         detail = 'No live observation recorded';
+        hasAnyUnverified = true;
         if (critical) hasCriticalUnverified = true;
       } else {
-        if (typeof v.observedAt !== 'string' || !Number.isFinite(Date.parse(v.observedAt))) {
-          throw new BadRequestException(`variable[${key}].observedAt must be a valid ISO timestamp`);
+        // Validate observedValue type unconditionally once non-null
+        if (v.comparator === 'BOOL_TRUE') {
+          if (typeof v.observedValue !== 'boolean') {
+            throw new BadRequestException(
+              `variable[${key}] with BOOL_TRUE requires boolean observedValue`,
+            );
+          }
+        } else if (typeof v.observedValue !== 'number' || !Number.isFinite(v.observedValue)) {
+          throw new BadRequestException(
+            `variable[${key}] with ${v.comparator} requires finite numeric observedValue`,
+          );
         }
+
         const obsMs = Date.parse(v.observedAt);
         const ageMs = resolvedNow - obsMs;
         if (ageMs < 0 || ageMs > stalenessWindowHours * 3_600_000) {
@@ -597,30 +713,18 @@ export class DeterministicKeyService {
             ageMs < 0
               ? 'Observation timestamp is in the future (untrusted)'
               : `Observation exceeds ${stalenessWindowHours}h staleness window`;
+          hasAnyUnverified = true;
           if (critical) hasCriticalUnverified = true;
         } else {
           let passed: boolean;
           if (v.comparator === 'BOOL_TRUE') {
-            if (typeof v.observedValue !== 'boolean' || typeof v.threshold !== 'boolean') {
-              throw new BadRequestException(
-                `variable[${key}] with BOOL_TRUE requires boolean observedValue and threshold`,
-              );
-            }
             passed = v.observedValue === true;
+          } else if (v.comparator === 'GTE') {
+            passed = (v.observedValue as number) >= (v.threshold as number);
+          } else if (v.comparator === 'LTE') {
+            passed = (v.observedValue as number) <= (v.threshold as number);
           } else {
-            if (
-              typeof v.observedValue !== 'number' ||
-              !Number.isFinite(v.observedValue) ||
-              typeof v.threshold !== 'number' ||
-              !Number.isFinite(v.threshold)
-            ) {
-              throw new BadRequestException(
-                `variable[${key}] with ${v.comparator} requires finite numeric observedValue and threshold`,
-              );
-            }
-            if (v.comparator === 'GTE') passed = v.observedValue >= v.threshold;
-            else if (v.comparator === 'LTE') passed = v.observedValue <= v.threshold;
-            else passed = v.observedValue === v.threshold;
+            passed = v.observedValue === v.threshold;
           }
 
           if (passed) {
@@ -632,10 +736,9 @@ export class DeterministicKeyService {
             status = 'BREACHED';
             epistemicTag = requiresHumanDecision ? 'NEEDS_YOUR_DECISION' : 'VERIFIED';
             detail = 'Live observation breached threshold';
-            if (critical) {
-              if (requiresHumanDecision) hasCriticalDecision = true;
-              else hasCriticalBreach = true;
-            }
+            hasAnyBreach = true;
+            if (requiresHumanDecision) hasAnyDecision = true;
+            else if (critical) hasCriticalBreach = true;
           }
         }
       }
@@ -653,22 +756,33 @@ export class DeterministicKeyService {
       });
     }
 
-    if (totalWeightBps > 10_000) {
-      throw new BadRequestException('Sum of variable weightBps cannot exceed 10000');
+    if (totalWeightBps !== 10_000) {
+      throw new BadRequestException(
+        `Sum of variable weightBps must equal exactly 10000 (received ${totalWeightBps})`,
+      );
     }
-    const scorePct = Math.round((greenWeightBps * 100) / totalWeightBps);
+    // Fail-closed floor (79.5% = 79%, never rounds up to pass 80%)
+    const scorePct = Math.floor((greenWeightBps * 100) / 10_000);
 
     let overallStatus: OutcomeOverallStatus;
     let overallEpistemicTag: EpistemicTag;
-    if (hasCriticalDecision) {
+    if (hasAnyDecision) {
       overallStatus = 'NEEDS_DECISION';
       overallEpistemicTag = 'NEEDS_YOUR_DECISION';
     } else if (hasCriticalUnverified) {
       overallStatus = 'UNVERIFIED';
       overallEpistemicTag = 'UNVERIFIED';
-    } else if (hasCriticalBreach || scorePct < minPassScorePct) {
+    } else if (hasCriticalBreach) {
       overallStatus = 'BREACHED';
       overallEpistemicTag = 'VERIFIED';
+    } else if (scorePct < minPassScorePct) {
+      if (hasAnyUnverified && !hasAnyBreach) {
+        overallStatus = 'UNVERIFIED';
+        overallEpistemicTag = 'UNVERIFIED';
+      } else {
+        overallStatus = 'BREACHED';
+        overallEpistemicTag = hasAnyUnverified ? 'UNVERIFIED' : 'VERIFIED';
+      }
     } else {
       overallStatus = 'GREEN';
       overallEpistemicTag = 'VERIFIED';
@@ -716,7 +830,7 @@ export class DeterministicKeyService {
     if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
       throw new BadRequestException('Objective payload must be a JSON object');
     }
-    const title = requireCleanText(input.title, 'title', 3, 200);
+    const title = requireCleanText(input.title, 'title', 3, 200, false);
     const ownerId = requireIdentifier(input.ownerId, 'ownerId');
     const nextStep = requireCleanText(input.nextStep, 'nextStep', 3, 400);
     const openBlockers: string[] = [];
@@ -748,17 +862,16 @@ export class DeterministicKeyService {
         throw new BadRequestException(`Maximum stored objectives (${MAX_OBJECTIVES}) reached`);
       }
 
-      const scrub = shouldScrubPolicy(policy);
       const nowIso = new Date(resolvedNow).toISOString();
       const record: ObjectiveMemoryRecord = {
         id: `obj_${randomUUID()}`,
         businessId: cleanBusinessId,
-        title: scrub ? scrubInlinePhi(title) : title,
+        title: this.scrubTextForPolicy(policy, title),
         ownerId,
         status: 'OPEN',
-        nextStep: scrub ? scrubInlinePhi(nextStep) : nextStep,
+        nextStep: this.scrubTextForPolicy(policy, nextStep),
         verifiedFacts: [],
-        openBlockers: scrub ? openBlockers.map((b) => scrubInlinePhi(b)) : openBlockers,
+        openBlockers: openBlockers.map((b) => this.scrubTextForPolicy(policy, b)),
         approvedBy: null,
         createdAt: nowIso,
         createdBy: cleanActor,
@@ -805,6 +918,12 @@ export class DeterministicKeyService {
     const nextStep = requireCleanText(input.nextStep, 'nextStep', 3, 400);
     const approvedBy = optionalIdentifier(input.approvedBy, 'approvedBy');
 
+    if (approvedBy !== null && input.status !== 'EXECUTED') {
+      throw new BadRequestException(
+        'approvedBy may only be supplied when transitioning an objective to EXECUTED',
+      );
+    }
+
     const incomingFacts: ObjectiveFactRecord[] = [];
     if (input.newFacts !== undefined) {
       if (!Array.isArray(input.newFacts) || input.newFacts.length > 20) {
@@ -814,15 +933,21 @@ export class DeterministicKeyService {
         if (
           !isPlainRecord(f) ||
           !VALID_EPISTEMIC_TAGS.has(f.epistemicTag as EpistemicTag) ||
-          !isValidIso(f.verifiedAt)
+          !isValidStrictIso(f.verifiedAt)
         ) {
-          throw new BadRequestException('Each newFact must have valid statement, epistemicTag, provenanceRef, and verifiedAt');
+          throw new BadRequestException(
+            'Each newFact must have valid statement, epistemicTag, provenanceRef, and strict ISO verifiedAt',
+          );
+        }
+        const factMs = Date.parse(f.verifiedAt);
+        if (factMs > resolvedNow) {
+          throw new BadRequestException('fact.verifiedAt cannot be in the future');
         }
         incomingFacts.push({
           statement: requireCleanText(f.statement, 'fact.statement', 3, 400),
           epistemicTag: f.epistemicTag as EpistemicTag,
           provenanceRef: requireIdentifier(f.provenanceRef, 'fact.provenanceRef', 160),
-          verifiedAt: new Date(Date.parse(f.verifiedAt)).toISOString(),
+          verifiedAt: new Date(factMs).toISOString(),
         });
       }
     }
@@ -866,14 +991,19 @@ export class DeterministicKeyService {
         );
       }
 
-      const scrub = shouldScrubPolicy(policy);
-      const mergedFacts = [
-        ...current.verifiedFacts,
-        ...incomingFacts.map((f) => ({
-          ...f,
-          statement: scrub ? scrubInlinePhi(f.statement) : f.statement,
-        })),
-      ];
+      // Deduplicate identical (statement, provenanceRef, epistemicTag) facts on retry
+      const factKeys = new Set(
+        current.verifiedFacts.map((f) => `${f.epistemicTag}|${f.provenanceRef}|${f.statement}`),
+      );
+      const mergedFacts: ObjectiveFactRecord[] = [...current.verifiedFacts];
+      for (const f of incomingFacts) {
+        const scrubbedStatement = this.scrubTextForPolicy(policy, f.statement);
+        const dedupKey = `${f.epistemicTag}|${f.provenanceRef}|${scrubbedStatement}`;
+        if (!factKeys.has(dedupKey)) {
+          factKeys.add(dedupKey);
+          mergedFacts.push({ ...f, statement: scrubbedStatement });
+        }
+      }
       if (mergedFacts.length > MAX_FACTS_PER_OBJECTIVE) {
         throw new BadRequestException(
           `Maximum facts per objective (${MAX_FACTS_PER_OBJECTIVE}) exceeded`,
@@ -889,24 +1019,34 @@ export class DeterministicKeyService {
         );
       }
 
-      const finalApprovedBy = approvedBy ?? current.approvedBy;
-      if (input.status === 'EXECUTED' && !finalApprovedBy) {
-        throw new ForbiddenException(
-          'Objective cannot transition to EXECUTED without recorded human approvedBy',
-        );
+      let finalApprovedBy = current.approvedBy;
+      if (input.status === 'EXECUTED') {
+        if (current.approvedBy !== null) {
+          throw new ConflictException('Objective approval is write-once and already recorded');
+        }
+        if (!approvedBy) {
+          throw new ForbiddenException(
+            'Objective cannot transition to EXECUTED without recorded human approvedBy',
+          );
+        }
+        // Segregation of Duties: approver must be distinct from creator and objective owner
+        if (approvedBy === current.createdBy || approvedBy === current.ownerId) {
+          throw new ForbiddenException(
+            'Segregation of duties: approver must be distinct from objective creator and owner',
+          );
+        }
+        finalApprovedBy = approvedBy;
       }
 
       const nowIso = new Date(resolvedNow).toISOString();
       const updated: ObjectiveMemoryRecord = {
         ...current,
         status: input.status,
-        nextStep: scrub ? scrubInlinePhi(nextStep) : nextStep,
+        nextStep: this.scrubTextForPolicy(policy, nextStep),
         verifiedFacts: mergedFacts,
         openBlockers:
           incomingBlockers !== undefined
-            ? scrub
-              ? incomingBlockers.map((b) => scrubInlinePhi(b))
-              : incomingBlockers
+            ? incomingBlockers.map((b) => this.scrubTextForPolicy(policy, b))
             : current.openBlockers,
         approvedBy: finalApprovedBy,
         updatedAt: nowIso,
@@ -951,7 +1091,7 @@ export class DeterministicKeyService {
     if (!VALID_ARTIFACT_FORMATS.has(input.format)) {
       throw new BadRequestException('format is invalid');
     }
-    const rawTitle = requireCleanText(input.title, 'title', 3, 200);
+    const rawTitle = requireCleanText(input.title, 'title', 3, 200, false);
     if (
       !Array.isArray(input.sections) ||
       input.sections.length === 0 ||
@@ -966,8 +1106,8 @@ export class DeterministicKeyService {
         throw new BadRequestException('Each artifact section must be an object');
       }
       return {
-        heading: requireCleanText(s.heading, 'section.heading', 2, 160),
-        body: requireCleanText(s.body, 'section.body', 2, 4000),
+        heading: requireCleanText(s.heading, 'section.heading', 2, 160, false),
+        body: requireCleanText(s.body, 'section.body', 2, 4000, true),
       };
     });
 
@@ -986,35 +1126,42 @@ export class DeterministicKeyService {
       }
 
       const scrub = shouldScrubPolicy(policy);
-      const title = scrub ? scrubInlinePhi(rawTitle) : rawTitle;
+      // Unified scrubbing BEFORE serialization so title, CSV cells, Markdown, and JSON never diverge
+      const title = this.scrubTextForPolicy(policy, rawTitle);
       const sections = cleanSections.map((s) => ({
-        heading: scrub ? scrubInlinePhi(s.heading) : s.heading,
-        body: scrub ? scrubInlinePhi(s.body) : s.body,
+        heading: this.scrubTextForPolicy(policy, s.heading),
+        body: this.scrubTextForPolicy(policy, s.body),
       }));
 
-      let rawContent: string;
+      let content: string;
       if (input.format === 'MARKDOWN') {
-        rawContent = [
+        content = [
           `# ${title}`,
           '',
           ...sections.flatMap((s) => [`## ${s.heading}`, s.body, '']),
         ].join('\n');
       } else if (input.format === 'CSV') {
-        rawContent = [
-          'section_heading,section_body',
-          ...sections.map((s) => `${escapeCsvField(s.heading)},${escapeCsvField(s.body)}`),
+        content = [
+          'artifact_type,artifact_title,section_heading,section_body',
+          ...sections.map(
+            (s) =>
+              `${escapeCsvField(input.artifactType)},${escapeCsvField(title)},${escapeCsvField(s.heading)},${escapeCsvField(s.body)}`,
+          ),
         ].join('\n');
       } else {
-        rawContent = JSON.stringify(
+        content = JSON.stringify(
           { artifactType: input.artifactType, title, sections },
           null,
           2,
         );
       }
 
-      const content = scrub
-        ? (this.healthcarePrivacy.scrubPhiForExecutiveSurface(rawContent) as string)
-        : rawContent;
+      if (Buffer.byteLength(content, 'utf8') > MAX_ARTIFACT_CONTENT_BYTES) {
+        throw new BadRequestException(
+          `Rendered artifact exceeds maximum size of ${MAX_ARTIFACT_CONTENT_BYTES} bytes`,
+        );
+      }
+
       const sha256Hex = createHash('sha256').update(content, 'utf8').digest('hex');
 
       const record: DeliverableArtifactRecord = {
@@ -1060,7 +1207,7 @@ export class DeterministicKeyService {
     if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
       throw new BadRequestException('Scheduled watcher payload must be a JSON object');
     }
-    const name = requireCleanText(input.name, 'name', 3, 160);
+    const rawName = requireCleanText(input.name, 'name', 3, 160, false);
     if (!VALID_WATCHER_CADENCES.has(input.cadence)) {
       throw new BadRequestException('cadence is invalid');
     }
@@ -1102,7 +1249,7 @@ export class DeterministicKeyService {
       const record: ScheduledWatcherRecord = {
         id: `wtc_${randomUUID()}`,
         businessId: cleanBusinessId,
-        name,
+        name: this.scrubTextForPolicy(policy, rawName),
         cadence: input.cadence,
         mode: input.mode,
         targetQuery,
@@ -1144,37 +1291,81 @@ export class DeterministicKeyService {
     }
     const actionType = requireIdentifier(input.actionType, 'actionType', 120);
     const actorId = requireIdentifier(input.actorId, 'actorId');
-    requireIdentifier(input.actorRole, 'actorRole', 60);
+    const actorRole = requireIdentifier(input.actorRole, 'actorRole', 60).toUpperCase();
+    if (!VALID_BUSINESS_ROLES.has(actorRole)) {
+      throw new BadRequestException('actorRole must be a canonical business role');
+    }
     if (!VALID_EPISTEMIC_TAGS.has(input.epistemicStatus)) {
       throw new BadRequestException('epistemicStatus is invalid');
     }
     const promptText = optionalCleanText(input.promptText, 'promptText', 4000);
     const rollbackPlan = optionalCleanText(input.rollbackPlan, 'rollbackPlan', 1000);
 
-    // 1. Clinical & privacy safety gate (blocks autonomous diagnosis, prescribing, prompt injection, kill-switch)
-    if (promptText !== null) {
-      const clinicalSafety = await this.healthcarePrivacy.evaluateClinicalAiSafety(
-        cleanBusinessId,
-        { prompt: promptText },
-      );
-      if (!clinicalSafety.allowed) {
-        return {
-          businessId: cleanBusinessId,
-          requestedTier: input.requestedTier,
-          effectiveMaxTier: 'READ',
-          allowed: false,
-          requiresHumanApproval: true,
-          epistemicTag: 'NEEDS_YOUR_DECISION',
-          clinicalRefusalCode: clinicalSafety.refusalCode,
-          authorityReasons: [
-            clinicalSafety.safeEscalationMessage ??
-              'Action refused by clinical/privacy safety guardrails',
-          ],
-        };
-      }
+    if (input.payload !== undefined && !isPlainRecord(input.payload)) {
+      throw new BadRequestException('payload must be a plain JSON object when provided');
+    }
+    const cleanPayload: Record<string, unknown> = input.payload ?? {};
+
+    // 1. UNCONDITIONAL business existence + fail-closed HealthcarePrivacy & emergency kill-switch check
+    const business = await this.prisma.client.business.findUnique({
+      where: { id: cleanBusinessId },
+      select: { id: true, metaData: true },
+    });
+    if (!business) {
+      throw new NotFoundException(`Business "${cleanBusinessId}" not found`);
+    }
+    const privacyPolicy = this.healthcarePrivacy.readPolicyFromMetaOrFailClosed(
+      cleanBusinessId,
+      business.metaData,
+    );
+    if (
+      privacyPolicy.killSwitch.active &&
+      (privacyPolicy.killSwitch.haltedFlows.length === 0 ||
+        privacyPolicy.killSwitch.haltedFlows.includes('clinical_ai') ||
+        privacyPolicy.killSwitch.haltedFlows.includes('autonomous_outreach'))
+    ) {
+      return {
+        businessId: cleanBusinessId,
+        requestedTier: input.requestedTier,
+        effectiveMaxTier: 'READ',
+        allowed: false,
+        requiresHumanApproval: true,
+        epistemicTag: 'NEEDS_YOUR_DECISION',
+        clinicalRefusalCode: 'KILL_SWITCH_ACTIVE',
+        authorityReasons: [
+          `Halted by active emergency kill-switch: ${privacyPolicy.killSwitch.reason ?? 'emergency hold'}`,
+        ],
+      };
     }
 
-    // 2. Law: Degraded cognition ALWAYS reduces autonomy (UNVERIFIED / NEEDS_YOUR_DECISION capped at DRAFT)
+    // 2. Composite clinical safety & prompt-injection scan across actionType, promptText, rollbackPlan, and payload leaves
+    const scanParts: string[] = [actionType];
+    if (promptText !== null) scanParts.push(promptText);
+    if (rollbackPlan !== null) scanParts.push(rollbackPlan);
+    collectStringLeaves(cleanPayload, scanParts);
+    const compositePrompt = scanParts.join(' | ');
+
+    const clinicalSafety = await this.healthcarePrivacy.evaluateClinicalAiSafety(
+      cleanBusinessId,
+      { prompt: compositePrompt },
+    );
+    if (!clinicalSafety.allowed) {
+      return {
+        businessId: cleanBusinessId,
+        requestedTier: input.requestedTier,
+        effectiveMaxTier: 'READ',
+        allowed: false,
+        requiresHumanApproval: true,
+        epistemicTag: 'NEEDS_YOUR_DECISION',
+        clinicalRefusalCode: clinicalSafety.refusalCode,
+        authorityReasons: [
+          clinicalSafety.safeEscalationMessage ??
+            'Action refused by clinical/privacy safety guardrails',
+        ],
+      };
+    }
+
+    // 3. Law: Degraded cognition ALWAYS reduces autonomy (UNVERIFIED / NEEDS_YOUR_DECISION capped at DRAFT)
     if (input.epistemicStatus !== 'VERIFIED') {
       const allowed = input.requestedTier === 'READ' || input.requestedTier === 'DRAFT';
       return {
@@ -1193,7 +1384,7 @@ export class DeterministicKeyService {
       };
     }
 
-    // 3. Consequential tiers require a rollback plan
+    // 4. Consequential tiers require a rollback plan
     if (
       (input.requestedTier === 'PROPOSE_WITH_ROLLBACK' ||
         input.requestedTier === 'EXECUTE_WITH_APPROVAL') &&
@@ -1213,15 +1404,56 @@ export class DeterministicKeyService {
       };
     }
 
-    // 4. Bind EXECUTE_WITH_APPROVAL to AuthorityMatrixService (spend caps, anti-splitting, dual-founder quorum)
-    if (input.requestedTier === 'EXECUTE_WITH_APPROVAL') {
+    // 5. Bind PROPOSE_WITH_ROLLBACK & EXECUTE_WITH_APPROVAL to AuthorityMatrixService
+    if (
+      input.requestedTier === 'PROPOSE_WITH_ROLLBACK' ||
+      input.requestedTier === 'EXECUTE_WITH_APPROVAL'
+    ) {
       const matrixEval = await this.authorityMatrix.evaluateRequest(cleanBusinessId, {
         requesterId: actorId,
         requestType: actionType,
-        payload: isPlainRecord(input.payload) ? input.payload : {},
+        payload: cleanPayload,
         steps: [],
       });
-      if (!matrixEval.allowed || !matrixEval.autoApproveAllowed) {
+
+      const blockingViolations = matrixEval.violations.filter(
+        (v) => v.code !== 'INSUFFICIENT_DISTINCT_APPROVERS',
+      );
+      const combinedReasons = Array.from(
+        new Set([...blockingViolations.map((v) => v.message), ...matrixEval.reasons]),
+      );
+
+      if (input.requestedTier === 'PROPOSE_WITH_ROLLBACK') {
+        const needsApproval = !matrixEval.autoApproveAllowed || blockingViolations.length > 0;
+        return {
+          businessId: cleanBusinessId,
+          requestedTier: input.requestedTier,
+          effectiveMaxTier: 'PROPOSE_WITH_ROLLBACK',
+          allowed: true,
+          requiresHumanApproval: needsApproval,
+          epistemicTag: needsApproval ? 'NEEDS_YOUR_DECISION' : 'VERIFIED',
+          clinicalRefusalCode: null,
+          authorityReasons: combinedReasons,
+        };
+      }
+
+      // EXECUTE_WITH_APPROVAL: fail-closed when Authority Matrix disabled OR auto-approve disallowed OR violations exist
+      if (!matrixEval.policyEnabled) {
+        return {
+          businessId: cleanBusinessId,
+          requestedTier: input.requestedTier,
+          effectiveMaxTier: 'PROPOSE_WITH_ROLLBACK',
+          allowed: false,
+          requiresHumanApproval: true,
+          epistemicTag: 'NEEDS_YOUR_DECISION',
+          clinicalRefusalCode: null,
+          authorityReasons: [
+            'Authority Matrix is not enabled; EXECUTE_WITH_APPROVAL requires explicit human approval',
+          ],
+        };
+      }
+
+      if (!matrixEval.autoApproveAllowed || blockingViolations.length > 0) {
         return {
           businessId: cleanBusinessId,
           requestedTier: input.requestedTier,
@@ -1231,8 +1463,8 @@ export class DeterministicKeyService {
           epistemicTag: 'NEEDS_YOUR_DECISION',
           clinicalRefusalCode: null,
           authorityReasons:
-            matrixEval.reasons.length > 0
-              ? matrixEval.reasons
+            combinedReasons.length > 0
+              ? combinedReasons
               : ['Authority Matrix requires human approval before execution'],
         };
       }
@@ -1262,7 +1494,7 @@ export class DeterministicKeyService {
     if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
       throw new BadRequestException('Micro-drill payload must be a JSON object');
     }
-    const topic = requireCleanText(input.topic, 'topic', 3, 200);
+    const rawTopic = requireCleanText(input.topic, 'topic', 3, 200, false);
     const traineeId = requireIdentifier(input.traineeId, 'traineeId');
     const passThresholdPct = parseIntRange(input.passThresholdPct, 'passThresholdPct', 1, 100);
     if (
@@ -1277,7 +1509,7 @@ export class DeterministicKeyService {
 
     const seenQids = new Set<string>();
     let correctCount = 0;
-    const remediationSet = new Set<string>();
+    const rawRemediationSet = new Set<string>();
 
     for (const q of input.questions) {
       if (!isPlainRecord(q)) {
@@ -1289,27 +1521,41 @@ export class DeterministicKeyService {
       }
       seenQids.add(qid);
       requireCleanText(q.prompt, `question[${qid}].prompt`, 3, 400);
-      const expected = requireIdentifier(q.expectedAnswerKey, `question[${qid}].expectedAnswerKey`, 64).toUpperCase();
-      const submitted = requireIdentifier(q.submittedAnswerKey, `question[${qid}].submittedAnswerKey`, 64).toUpperCase();
-      const remTopic = requireCleanText(q.remediationTopic, `question[${qid}].remediationTopic`, 2, 160);
+      const expected = requireIdentifier(
+        q.expectedAnswerKey,
+        `question[${qid}].expectedAnswerKey`,
+        64,
+      ).toUpperCase();
+      const submitted = requireIdentifier(
+        q.submittedAnswerKey,
+        `question[${qid}].submittedAnswerKey`,
+        64,
+      ).toUpperCase();
+      const remTopic = requireCleanText(
+        q.remediationTopic,
+        `question[${qid}].remediationTopic`,
+        2,
+        160,
+        false,
+      );
       if (expected === submitted) {
         correctCount += 1;
       } else {
-        remediationSet.add(remTopic);
+        rawRemediationSet.add(remTopic);
       }
     }
 
     const totalQuestions = input.questions.length;
-    const scorePct = Math.round((correctCount * 100) / totalQuestions);
+    // Fail-closed floor (66.67% = 66%, never rounds up to pass 67%)
+    const scorePct = Math.floor((correctCount * 100) / totalQuestions);
     const passed = scorePct >= passThresholdPct;
-    const remediationTopics = Array.from(remediationSet).sort(compareAscii);
 
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, cleanBusinessId);
       if (!business) {
         throw new NotFoundException(`Business "${cleanBusinessId}" not found`);
       }
-      this.healthcarePrivacy.readPolicyFromMetaOrFailClosed(
+      const policy = this.healthcarePrivacy.readPolicyFromMetaOrFailClosed(
         cleanBusinessId,
         business.metaData,
       );
@@ -1320,10 +1566,14 @@ export class DeterministicKeyService {
         );
       }
 
+      const remediationTopics = Array.from(rawRemediationSet)
+        .map((t) => this.scrubTextForPolicy(policy, t))
+        .sort(compareAscii);
+
       const record: MicroDrillRecord = {
         id: `drl_${randomUUID()}`,
         businessId: cleanBusinessId,
-        topic,
+        topic: this.scrubTextForPolicy(policy, rawTopic),
         traineeId,
         totalQuestions,
         correctCount,

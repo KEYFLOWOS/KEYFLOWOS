@@ -30,7 +30,10 @@ import type {
   RegisterScheduledWatcherInput,
 } from './deterministic-key.types';
 
-type PrincipalRequest = ExpressRequest & { user?: { id?: string } };
+type PrincipalRequest = ExpressRequest & {
+  user?: { id?: string; role?: string };
+  businessMembership?: { role?: string };
+};
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -61,6 +64,11 @@ function actorOf(req: PrincipalRequest | undefined): string {
     throw new UnauthorizedException('An authenticated user is required');
   }
   return id.trim();
+}
+
+function actorRoleOf(req: PrincipalRequest | undefined): string {
+  const role = req?.businessMembership?.role ?? req?.user?.role ?? 'STAFF';
+  return typeof role === 'string' && role.trim().length > 0 ? role.trim().toUpperCase() : 'STAFF';
 }
 
 function assertPlainBody(body: unknown, label: string): Record<string, unknown> {
@@ -128,15 +136,24 @@ export class DeterministicKeyController {
     @Request() req: PrincipalRequest,
   ) {
     const actorId = actorOf(req);
-    const payload = assertPlainBody(
-      body,
-      'Objective advance',
-    ) as unknown as AdvanceObjectiveInput;
+    const payload = assertPlainBody(body, 'Objective advance');
+    // Never trust caller-forged third-party approvedBy over HTTP: bind to authenticated principal when EXECUTED
+    const sanitized: AdvanceObjectiveInput = {
+      status: payload.status as AdvanceObjectiveInput['status'],
+      nextStep: payload.nextStep as string,
+      ...(payload.newFacts !== undefined
+        ? { newFacts: payload.newFacts as AdvanceObjectiveInput['newFacts'] }
+        : {}),
+      ...(payload.openBlockers !== undefined
+        ? { openBlockers: payload.openBlockers as string[] }
+        : {}),
+      ...(payload.status === 'EXECUTED' ? { approvedBy: actorId } : {}),
+    };
     const data = await this.service.advanceObjective(
       businessId,
       actorId,
       objectiveId,
-      payload,
+      sanitized,
     );
     return { success: true, data };
   }
@@ -184,10 +201,12 @@ export class DeterministicKeyController {
     @Request() req: PrincipalRequest,
   ) {
     const actorId = actorOf(req);
+    const actorRole = actorRoleOf(req);
     const payload = assertPlainBody(body, 'Capability evaluation');
     const data = await this.service.evaluateCapabilityAction(businessId, {
       ...(payload as unknown as EvaluateCapabilityActionInput),
       actorId,
+      actorRole,
     });
     return { success: true, data };
   }
