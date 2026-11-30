@@ -35,7 +35,11 @@ function isId(s: string) {
 }
 
 /** Pages whose crumb is not their segment's registry label (NAV-A3 NIT-7: the account page is not "Profile"). */
-const PAGE_LABELS: Record<string, string> = { "/app/settings/profile": "My account" };
+const PAGE_LABELS: Record<string, string> = {
+  "/app/settings/profile": "My account",
+  // SWP-UI-COPY: Settings > KEY, named as its tab is, not "Ai" (the route segment).
+  "/app/settings/ai": "KEY AI",
+};
 
 /** NAV-A3 (BUG-123): a segment the registry does not name reads as words ("data-quality" -> "Data quality"). */
 function labelFor(segment: string) {

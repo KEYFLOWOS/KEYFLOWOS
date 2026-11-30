@@ -342,7 +342,7 @@ export const SEMANTIC_TAB_MAP: Record<string, Record<string, string>> = {
   "/app/settings": {
     profile: "Profile",
     connections: "Connections",
-    ai: "AI",
+    ai: "KEY AI",
     compliance: "Compliance",
     developers: "Developers",
     billing: "Billing",

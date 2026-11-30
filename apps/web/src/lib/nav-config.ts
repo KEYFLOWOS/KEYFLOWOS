@@ -283,7 +283,8 @@ export const hubNav: HubNavItem[] = [
       { label: "Plan & billing", href: "/app/settings/billing", icon: CreditCard },
       { label: "Team", href: "/app/settings/team", icon: Users, module: "team" },
       { label: "Org chart", href: "/app/structure", icon: Layers, module: "team" },
-      { label: "AI", href: "/app/settings/ai", icon: Bot, module: "operations" },
+      // SWP-UI-COPY R2 (ruling within D-337): the page's one name.
+      { label: "KEY AI", href: "/app/settings/ai", icon: Bot, module: "operations" },
       { label: "Compliance", href: "/app/settings/compliance", icon: ShieldCheck },
       { label: "Developers", href: "/app/settings/developers", icon: Code },
       { label: "Integrations", href: "/app/key-connect", icon: Activity },

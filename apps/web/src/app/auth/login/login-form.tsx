@@ -94,9 +94,10 @@ async function requestPasswordReset(email: string) {
   }
 }
 
+// P319 (D-330, D-303): what the product does, with no figure, time or user base
 const FEATURES = [
-  { icon: Zap, label: "AI Autopilot", desc: "80-90% operations automated" },
-  { icon: BarChart3, label: "Smart Analytics", desc: "Real-time business intelligence" },
+  { icon: Zap, label: "AI Assistant", desc: "Drafts replies and suggests next steps" },
+  { icon: BarChart3, label: "Smart Analytics", desc: "Revenue, expense and cash-flow reports" },
   { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
@@ -111,8 +112,21 @@ export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const initialBanner = verified
+  // Sweep S5 (D-303): an expired or invalid verification link comes back to this same ?verified=1 with the failure in
+  // the fragment (#error=...&error_code=...); then nothing was verified, so the page says the link did not work (an
+  // unverified sign-in then offers a new link) instead of "Email verified!". The fragment is never sent to the server:
+  // this holds because /auth/login is statically prerendered and LoginForm (useSearchParams, inside page.tsx's
+  // Suspense) renders in the browser only. If the route ever becomes dynamic (headers(), cookies(), a nonce), move this
+  // check into an effect so the server HTML cannot say "Email verified!" for a failed link.
+  const verifyLinkFailed = useMemo(() => {
+    if (!verified || typeof window === "undefined") return false;
+    const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    return fragment.has("error") || fragment.has("error_code");
+  }, [verified]);
+  const [error, setError] = useState<string | null>(
+    verifyLinkFailed ? "That verification link didn't work. It may have expired: sign in to get a new one." : null,
+  );
+  const initialBanner = verified && !verifyLinkFailed
     ? "Email verified! Sign in to continue."
     : resetOk
       ? "Password updated. Sign in with your new password."
@@ -202,7 +216,8 @@ export default function LoginForm() {
         setError("That email and password don't match. Try again.");
         return;
       case "rate_limited":
-        setError("Too many attempts. Wait a few minutes and try again.");
+        // P319 R2: the sign-in throttle windows are 15 minutes (auth-security.service.ts LOGIN_IP, LOGIN_EMAIL).
+        setError("Too many attempts. Wait up to 15 minutes and try again.");
         return;
       case "signin_unavailable":
       case "signup_unavailable":
@@ -228,7 +243,10 @@ export default function LoginForm() {
     setResendNote(null); setResending(true);
     try {
       const res = await identityResendVerification(email.trim());
-      if (res.error) {
+      if (res.status === 429 || res.rawError?.code === "rate_limited") {
+        // P319 R3: the server's 429 says "a few minutes"; this throttle's windows are 60 minutes (auth-security.service.ts RESEND_IP, RESEND_EMAIL).
+        setResendNote("Too many attempts. Wait up to an hour and try again.");
+      } else if (res.error) {
         setResendNote(res.error);
       } else if (res.data?.cooldownRemainingMs && res.data.cooldownRemainingMs > 0) {
         const seconds = Math.ceil(res.data.cooldownRemainingMs / 1000);
@@ -261,10 +279,11 @@ export default function LoginForm() {
           <h2 className="text-4xl xl:text-5xl font-bold leading-tight mb-4">
             <span className="text-[hsl(30_20%_98%)]">Your business,</span>
             <br />
-            <span className="bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] bg-clip-text text-transparent">on autopilot.</span>
+            <span className="bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] bg-clip-text text-transparent">in one place.</span>
           </h2>
           <p className="text-[hsl(30_10%_55%)] text-lg max-w-md mb-10 leading-relaxed">
-            The AI-powered operating system built for Caribbean entrepreneurs. Automate, grow, and scale with confidence.
+            {/* P319 R1 (D-337, D-303): what the product is, with no autopilot claim */}
+            The AI-powered operating system built for Caribbean businesses.
           </p>
 
           <div className="grid grid-cols-2 gap-4 max-w-lg">
@@ -481,7 +500,7 @@ export default function LoginForm() {
           </div>
 
           <p className="text-center text-xs mt-6 text-[hsl(30_10%_25%)]">
-            KeyFlowOS — Your business, on autopilot.
+            KeyFlowOS — Your business, in one place.
           </p>
         </div>
       </div>
