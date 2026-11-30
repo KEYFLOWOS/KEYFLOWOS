@@ -56,33 +56,55 @@ describe('SEC-TOKEN-KEY-ROTATION (CF-012 / IA-015): packages/db versioned key ri
     expect(tokenEncryption.decryptToken(legacyV1)).toBe('tok_before_rotation');
 
     // Inspect + reencryptToken helpers
-    const helpers = tokenEncryption as unknown as {
-      isTokenEncrypted: (v: string | null | undefined) => boolean;
-      inspectTokenKeyVersion: (v: string | null | undefined) => { format: string; keyId: string | null };
-      reencryptToken: (v: string | null | undefined) => string | null;
-    };
-    expect(helpers.isTokenEncrypted(ctK2)).toBe(true);
-    expect(helpers.isTokenEncrypted(legacyV1)).toBe(true);
-    expect(helpers.isTokenEncrypted('plain')).toBe(false);
+    expect(tokenEncryption.isTokenEncrypted(ctK2)).toBe(true);
+    expect(tokenEncryption.isTokenEncrypted(legacyV1)).toBe(true);
+    expect(tokenEncryption.isTokenEncrypted('plain')).toBe(false);
 
-    expect(helpers.inspectTokenKeyVersion(ctK2)).toEqual({ format: 'v2', keyId: 'k2' });
-    expect(helpers.inspectTokenKeyVersion(ctK1)).toEqual({ format: 'v2', keyId: 'k1' });
-    expect(helpers.inspectTokenKeyVersion(legacyV1)).toEqual({ format: 'v1', keyId: null });
-    expect(helpers.inspectTokenKeyVersion('plain')).toEqual({ format: 'plaintext', keyId: null });
+    expect(tokenEncryption.inspectTokenKeyVersion(ctK2)).toEqual({
+      format: 'v2',
+      keyId: 'k2',
+      needsRotation: false,
+    });
+    expect(tokenEncryption.inspectTokenKeyVersion(ctK1)).toEqual({
+      format: 'v2',
+      keyId: 'k1',
+      needsRotation: true,
+    });
+    expect(tokenEncryption.inspectTokenKeyVersion(legacyV1)).toEqual({
+      format: 'v1',
+      keyId: null,
+      needsRotation: true,
+    });
+    expect(tokenEncryption.inspectTokenKeyVersion('plain')).toEqual({
+      format: 'plaintext',
+      keyId: null,
+      needsRotation: true,
+    });
+    expect(tokenEncryption.inspectTokenKeyVersion(null)).toEqual({
+      format: 'plaintext',
+      keyId: null,
+      needsRotation: false,
+    });
 
-    const rotatedFromK1 = helpers.reencryptToken(ctK1)!;
+    const rotatedFromK1 = tokenEncryption.reencryptToken(ctK1)!;
     expect(rotatedFromK1).toMatch(/^enc:v2:k2:/);
     expect(tokenEncryption.decryptToken(rotatedFromK1)).toBe('tok_under_k1');
 
-    const rotatedFromV1 = helpers.reencryptToken(legacyV1)!;
+    const rotatedFromV1 = tokenEncryption.reencryptToken(legacyV1)!;
     expect(rotatedFromV1).toMatch(/^enc:v2:k2:/);
     expect(tokenEncryption.decryptToken(rotatedFromV1)).toBe('tok_before_rotation');
 
     // Already on active kid -> idempotent no-op
-    expect(helpers.reencryptToken(ctK2)).toBe(ctK2);
+    expect(tokenEncryption.reencryptToken(ctK2)).toBe(ctK2);
+
+    // classifyStoredToken + tokenEncryptionKeySource recognize valid key ring
+    expect(tokenEncryption.tokenEncryptionKeySource()).toBe('TOKEN_ENCRYPTION_KEY_RING');
+    expect(tokenEncryption.classifyStoredToken(ctK2)).toBe('current');
+    expect(tokenEncryption.classifyStoredToken(ctK1)).toBe('current');
+    expect(tokenEncryption.classifyStoredToken(legacyV1)).toBe('current');
   });
 
-  it('fails closed on unknown kid, tampered enc:v2: ciphertext, malformed key ring JSON, or missing active kid', () => {
+  it('fails closed on unknown kid, tampered enc:v2: ciphertext, GCM AAD downgrade/relabel, prototype key IDs, partial/malformed ring, and tampered reencryptToken', () => {
     clearEnv();
     const k1Secret = ['ring', 'secret', 'k1', 'neg'].join('-');
     const k2Secret = ['ring', 'secret', 'k2', 'neg'].join('-');
@@ -90,31 +112,61 @@ describe('SEC-TOKEN-KEY-ROTATION (CF-012 / IA-015): packages/db versioned key ri
     process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID = 'k1';
 
     const ctK1 = tokenEncryption.encryptToken('secret_payload')!;
+    const v2Body = ctK1.slice('enc:v2:k1:'.length);
 
-    // Remove k1 from ring -> decrypting enc:v2:k1: must throw naming k1
-    process.env.TOKEN_ENCRYPTION_KEY_RING = JSON.stringify({ k2: k2Secret });
-    process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID = 'k2';
-    expect(() => tokenEncryption.decryptToken(ctK1)).toThrow(/k1/);
-
-    // Restore k1 and flip a byte -> GCM auth tag must throw
+    // GCM AAD domain separation: downgrading enc:v2:k1:<body> -> enc:v1:<body> must FAIL
+    expect(() => tokenEncryption.decryptToken(`enc:v1:${v2Body}`)).toThrow();
+    // Relabeling enc:v2:k1:<body> -> enc:v2:k2:<body> (even with same secret!) must FAIL
+    process.env.TOKEN_ENCRYPTION_KEY_RING = JSON.stringify({ k1: k1Secret, k2: k1Secret });
+    expect(() => tokenEncryption.decryptToken(`enc:v2:k2:${v2Body}`)).toThrow();
     process.env.TOKEN_ENCRYPTION_KEY_RING = JSON.stringify({ k1: k1Secret, k2: k2Secret });
+
+    // Truncated payload (< 32 bytes) must FAIL closed (no truncated GCM tag acceptance)
+    expect(() =>
+      tokenEncryption.decryptToken(`enc:v2:k1:${Buffer.alloc(20).toString('base64')}`),
+    ).toThrow();
+
+    // Tampered ciphertext on active kid must FAIL in reencryptToken too
     const parts = ctK1.split(':');
     const buf = Buffer.from(parts[3], 'base64');
     buf[buf.length - 1] ^= 0xff;
     const tampered = `enc:v2:${parts[2]}:${buf.toString('base64')}`;
     expect(() => tokenEncryption.decryptToken(tampered)).toThrow();
+    expect(() => tokenEncryption.reencryptToken(tampered)).toThrow();
+
+    // Prototype property key IDs must be rejected (never resolved off Object.prototype)
+    expect(() => tokenEncryption.decryptToken(`enc:v2:toString:${v2Body}`)).toThrow(/Malformed enc:v2/i);
+    expect(() => tokenEncryption.decryptToken(`enc:v2:constructor:${v2Body}`)).toThrow(/Malformed enc:v2/i);
+    process.env.TOKEN_ENCRYPTION_KEY_RING = JSON.stringify({ constructor: k1Secret });
+    process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID = 'constructor';
+    expect(() => tokenEncryption.encryptToken('x')).toThrow(/Invalid TOKEN_ENCRYPTION_KEY_RING key id/i);
+
+    // Remove k1 from ring -> decrypting enc:v2:k1: must throw naming k1
+    process.env.TOKEN_ENCRYPTION_KEY_RING = JSON.stringify({ k2: k2Secret });
+    process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID = 'k2';
+    expect(() => tokenEncryption.decryptToken(ctK1)).toThrow(/k1/);
+    expect(tokenEncryption.classifyStoredToken(ctK1)).toBe('undecryptable');
 
     // Missing active kid when ring is set -> fail closed
     delete process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID;
     expect(() => tokenEncryption.encryptToken('x')).toThrow(/TOKEN_ENCRYPTION_ACTIVE_KEY_ID/i);
+    expect(tokenEncryption.tokenEncryptionKeySource()).toBeNull();
 
-    // Malformed ring JSON -> fail closed
+    // Active kid set WITHOUT ring -> fail closed (no silent fallback to enc:v1:)
+    delete process.env.TOKEN_ENCRYPTION_KEY_RING;
+    process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID = 'k2';
+    expect(() => tokenEncryption.encryptToken('x')).toThrow(/without TOKEN_ENCRYPTION_KEY_RING/i);
+    expect(tokenEncryption.tokenEncryptionKeySource()).toBeNull();
+
+    // Malformed ring JSON -> fail closed even if legacy env var is set
+    process.env.CONNECTOR_CREDENTIALS_KEY = k1Secret;
     process.env.TOKEN_ENCRYPTION_KEY_RING = '{not-json';
     process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID = 'k1';
     expect(() => tokenEncryption.encryptToken('x')).toThrow(/TOKEN_ENCRYPTION_KEY_RING/i);
+    expect(tokenEncryption.tokenEncryptionKeySource()).toBeNull();
   });
 
-  it('works seamlessly with IntegrationConnection.authData JSON hooks under enc:v2:<kid>:', async () => {
+  it('works seamlessly with IntegrationConnection.authData JSON hooks under enc:v2:<kid>: and fails closed on malformed enc:v2: JSONB strings', async () => {
     clearEnv();
     process.env.TOKEN_ENCRYPTION_KEY_RING = JSON.stringify({
       k2: ['ring', 'json', 'k2'].join('-'),
@@ -139,5 +191,13 @@ describe('SEC-TOKEN-KEY-ROTATION (CF-012 / IA-015): packages/db versioned key ri
     });
     expect(String(stored)).toMatch(/^enc:v2:k2:/);
     expect(created.authData).toEqual({ apiKey: 'sk_rotated_99' });
+
+    // Malformed enc:v2: string stored in JSONB must fail closed (not return plaintext string)
+    await expect(
+      hooks.findUnique({
+        args: { where: { id: 'ic_corrupt' } },
+        query: async () => ({ id: 'ic_corrupt', authData: 'enc:v2:corrupt' }),
+      }),
+    ).rejects.toThrow(/Malformed enc:v2/i);
   });
 });
