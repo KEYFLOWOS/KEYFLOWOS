@@ -5,7 +5,7 @@ import { Loader2, Mail, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import { sendAccountantExportEmail } from "@/lib/client";
 import { isModuleScopeRefusal } from "@/lib/module-scope-refusal";
-import { isComposingKey, isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
+import { isTopmostLayer, stopComposingEscape, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 /** The controls Tab moves between inside the box. */
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
@@ -36,6 +36,8 @@ export const ACCOUNTANT_SEND_FAILED = "Nothing was sent: the export could not be
 
 /** What the box says when the workspace has no mail sender (R1, review A L2). */
 export const ACCOUNTANT_NO_MAIL_SENDER = "Nothing was sent: email isn't set up for this workspace yet.";
+/** A 503 from the service in front of the API (this route sends none itself). */
+export const ACCOUNTANT_SERVICE_UNAVAILABLE = "Nothing was sent: the email service didn't answer. Try again in a few minutes.";
 
 type SendAnswer = { error?: string | null; status?: number } | null | undefined;
 
@@ -49,9 +51,12 @@ export function accountantSendRefusal(res: SendAnswer): string | null {
   if (!res || !res.error) return null;
   if (isAccountantSaveRefusal(res)) return ACCOUNTANT_SAVE_REFUSED;
   if (isModuleScopeRefusal(res, "revenue")) return "Nothing was sent: sending the accountant export needs access to this business's books.";
-  // R1 (review A, L2): no mail sender (a 400 'Email sender is not configured…', or the 503 when the mailer is down) is
-  // said in plain words; the server's operator text (which names its environment variables) is not shown.
-  if ((res.status === 400 && /email sender is not configured/i.test(res.error)) || res.status === 503) return ACCOUNTANT_NO_MAIL_SENDER;
+  // R1 (review A, L2): no mail sender (the server's 400 'Email sender is not configured…') is said in plain words; the
+  // server's operator text (which names its environment variables) is not shown.
+  if (res.status === 400 && /email sender is not configured/i.test(res.error)) return ACCOUNTANT_NO_MAIL_SENDER;
+  // R2 (sweep S2 review, MINOR): this route answers no sender with a 400 and a mail failure with a 500, so a 503 is the
+  // service in front of it; said as that, with no claimed cause and no server text.
+  if (res.status === 503) return ACCOUNTANT_SERVICE_UNAVAILABLE;
   return `Nothing was sent. ${res.error}`;
 }
 
@@ -105,7 +110,10 @@ export function SendAccountantExportModal({
   };
   const dialogRef = useRef<HTMLDivElement>(null);
   const recipientRef = useRef<HTMLInputElement>(null);
-  useOverlayLayer(true, dialogRef, close);
+  // R2 (sweep S2, P308 census): Escape is the shared overlay stack's, with stopPropagation, so while the box is the
+  // topmost layer the stack marks the Escape handled and stops it before closing the box (synchronously, so the app's
+  // window Escape shortcuts never see it); R1's own capture-phase listener is gone, the census allows none.
+  useOverlayLayer(true, dialogRef, close, { stopPropagation: true });
   useEffect(() => {
     recipientRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
@@ -128,25 +136,8 @@ export function SendAccountantExportModal({
         (e.shiftKey ? last : first).focus();
       }
     };
-    // R1 (review B, MINOR, real input): the box takes its own Escape in the capture phase, before the overlay stack's
-    // listener and before anything can unmount it. With real keyboard input the browser runs a microtask checkpoint
-    // between listeners: when the stack's listener closed the box, React unmounted it and the box's own bubble-phase
-    // stopper was gone before it ran, so the window (the app's Escape shortcuts) saw the Escape. Here, while the box is the
-    // topmost layer, an Escape goes no further (stopPropagation: neither the stack's listener nor any window listener
-    // sees it) and the box closes itself (unless a send is in flight, as the stack would); an Escape that ends an IME
-    // composition goes no further either and closes nothing (the composition's, R1 review A S3).
-    const onEscapeCapture = (e: KeyboardEvent) => {
-      const dialog = dialogRef.current;
-      if (e.key !== "Escape" || !dialog || !isTopmostLayer(dialog)) return;
-      e.stopPropagation();
-      if (isComposingKey(e)) return;
-      e.preventDefault();
-      close();
-    };
-    document.addEventListener("keydown", onEscapeCapture, true);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("keydown", onEscapeCapture, true);
       document.removeEventListener("keydown", onKeyDown);
       if (opener && opener.isConnected) opener.focus();
     };
@@ -204,6 +195,9 @@ export function SendAccountantExportModal({
       <div data-testid="accountant-export-backdrop" className="absolute inset-0 bg-black/50" onClick={close} aria-hidden="true" />
       <div
         ref={dialogRef}
+        // R2: an Escape that ends an IME composition is the composition's: the overlay stack leaves it alone, so the box
+        // stops it here (element-scoped) before the app's window Escape shortcuts see it (R1 review A S3, SR-03).
+        onKeyDown={stopComposingEscape}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
