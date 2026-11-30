@@ -11,6 +11,8 @@ import { StockCountService } from './stock-count.service';
 import { StockCountController } from './stock-count.controller';
 import { SerialWarrantyService } from './serial-warranty.service';
 import { SerialWarrantyController } from './serial-warranty.controller';
+import { DispatchQrService } from './dispatch-qr.service';
+import { DispatchQrController } from './dispatch-qr.controller';
 
 @Module({
   imports: [PrismaModule, AuthModule],
@@ -20,6 +22,7 @@ import { SerialWarrantyController } from './serial-warranty.controller';
     GoodsReceiptController,
     StockCountController,
     SerialWarrantyController,
+    DispatchQrController,
   ],
   providers: [
     DeliveryNoteService,
@@ -27,6 +30,7 @@ import { SerialWarrantyController } from './serial-warranty.controller';
     GoodsReceiptService,
     StockCountService,
     SerialWarrantyService,
+    DispatchQrService,
   ],
   exports: [
     DeliveryNoteService,
@@ -34,6 +38,7 @@ import { SerialWarrantyController } from './serial-warranty.controller';
     GoodsReceiptService,
     StockCountService,
     SerialWarrantyService,
+    DispatchQrService,
   ],
 })
 export class ContinentalOpsModule {}
