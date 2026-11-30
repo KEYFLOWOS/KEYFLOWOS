@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Brain,
@@ -139,6 +139,52 @@ export default function AiSettingsPage() {
   );
 }
 
+/** What one read of Settings > KEY found (S6 R5: the single reader behind the first load and every refresh). */
+type KeySettingsRead =
+  | { ok: false }
+  | {
+      ok: true;
+      /** The memberships whose invite is still pending; null when the team list was not read. */
+      pendingIds: ReadonlySet<string> | null;
+      capacityHours: number | null;
+      skills: Skill[] | null;
+      grants: AuthorityGrant[] | null;
+      /** The capacity list; null when it was not read (no count is shown then). */
+      members: TeamCapacityMember[] | null;
+      errors: string[];
+    };
+
+async function readKeySettings(businessId: string): Promise<KeySettingsRead> {
+  try {
+    const [settingsRes, skillsRes, grantsRes, capacityRes, teamRes] = await Promise.all([
+      fetchAiSettings(businessId),
+      fetchSkills(businessId),
+      fetchAuthorityGrants(businessId),
+      fetchTeamCapacity(businessId),
+      apiGet<Array<{ id?: unknown; invitePending?: unknown }>>(`/identity/businesses/${encodeURIComponent(businessId)}/team`),
+    ]);
+    const settings = settingsRes.data;
+    const errors: string[] = [];
+    if (!capacityRes.data && settingsRes.error) errors.push(settingsRes.error);
+    if (skillsRes.error) errors.push(skillsRes.error);
+    if (grantsRes.error) errors.push(grantsRes.error);
+    if (capacityRes.error) errors.push(capacityRes.error);
+    return {
+      ok: true,
+      pendingIds: Array.isArray(teamRes.data)
+        ? new Set(teamRes.data.filter((t) => t?.invitePending === true && typeof t.id === "string").map((t) => t.id as string))
+        : null,
+      capacityHours: settings ? settings.capacityHours : null,
+      skills: settings ? (skillsRes.data ?? settings.skills ?? null) : null,
+      grants: settings ? (grantsRes.data ?? settings.authorityGrants ?? null) : null,
+      members: capacityRes.data ?? null,
+      errors,
+    };
+  } catch {
+    return { ok: false };
+  }
+}
+
 function AiSettingsContent() {
   const [activeTab, setActiveTab] = useState<TabKey>("capacity");
   const [loading, setLoading] = useState(() => Boolean(getStoredBusinessId()));
@@ -151,90 +197,50 @@ function AiSettingsContent() {
   /** R3 (review B): whether the capacity list was read this time (a count from an empty or stale list is not true). */
   const [capacityRead, setCapacityRead] = useState(false);
 
-  const load = useCallback(async () => {
-    const businessId = getStoredBusinessId();
-    if (!businessId) { setLoading(false); return; }
-    setLoading(true);
-    try {
-      const [settingsRes, skillsRes, grantsRes, capacityRes, teamRes] = await Promise.all([
-        fetchAiSettings(businessId),
-        fetchSkills(businessId),
-        fetchAuthorityGrants(businessId),
-        fetchTeamCapacity(businessId),
-        apiGet<Array<{ id?: unknown; invitePending?: unknown }>>(`/identity/businesses/${encodeURIComponent(businessId)}/team`),
-      ]);
-      setPendingIds(
-        Array.isArray(teamRes.data)
-          ? new Set(teamRes.data.filter((t) => t?.invitePending === true && typeof t.id === "string").map((t) => t.id as string))
-          : null,
-      );
-      if (settingsRes.data) {
-        setCapacityHours(settingsRes.data.capacityHours);
-        if (skillsRes.data) setSkills(skillsRes.data);
-        else if (settingsRes.data.skills) setSkills(settingsRes.data.skills);
-        if (grantsRes.data) setGrants(grantsRes.data);
-        else if (settingsRes.data.authorityGrants) setGrants(settingsRes.data.authorityGrants);
-      }
-      setCapacityRead(Boolean(capacityRes.data));
-      if (capacityRes.data) setMembers(capacityRes.data);
-      else if (settingsRes.error) toast.error(settingsRes.error);
-      if (skillsRes.error) toast.error(skillsRes.error);
-      if (grantsRes.error) toast.error(grantsRes.error);
-      if (capacityRes.error) toast.error(capacityRes.error);
-    } catch {
+  // One reader for the first load and the tabs' refresh (S6 R5: two copies drifted once, when main's P309d rewrote the
+  // effect). Each read takes a ticket; only the newest read, on a mounted page, sets anything.
+  const ticket = useRef(0);
+  const applyRead = useCallback((r: KeySettingsRead) => {
+    if (!r.ok) {
       setCapacityRead(false);
       toast.error("Failed to load KEY AI settings");
-    } finally {
-      setLoading(false);
+      return;
     }
+    setPendingIds(r.pendingIds);
+    if (r.capacityHours !== null) setCapacityHours(r.capacityHours);
+    if (r.skills) setSkills(r.skills);
+    if (r.grants) setGrants(r.grants);
+    setCapacityRead(r.members !== null);
+    if (r.members) setMembers(r.members);
+    r.errors.forEach((e) => toast.error(e));
   }, []);
 
-  // P309d (set-state-in-effect) shape with SWP-UI-COPY's reads: the team list (pending invites) and whether the capacity
-  // list was read; a late answer after unmount sets nothing.
   useEffect(() => {
     const businessId = getStoredBusinessId();
     if (!businessId) return;
-    let cancelled = false;
+    const mine = ++ticket.current;
     void (async () => {
-      try {
-        const [settingsRes, skillsRes, grantsRes, capacityRes, teamRes] = await Promise.all([
-          fetchAiSettings(businessId),
-          fetchSkills(businessId),
-          fetchAuthorityGrants(businessId),
-          fetchTeamCapacity(businessId),
-          apiGet<Array<{ id?: unknown; invitePending?: unknown }>>(`/identity/businesses/${encodeURIComponent(businessId)}/team`),
-        ]);
-        if (cancelled) return;
-        setPendingIds(
-          Array.isArray(teamRes.data)
-            ? new Set(teamRes.data.filter((t) => t?.invitePending === true && typeof t.id === "string").map((t) => t.id as string))
-            : null,
-        );
-        if (settingsRes.data) {
-          setCapacityHours(settingsRes.data.capacityHours);
-          if (skillsRes.data) setSkills(skillsRes.data);
-          else if (settingsRes.data.skills) setSkills(settingsRes.data.skills);
-          if (grantsRes.data) setGrants(grantsRes.data);
-          else if (settingsRes.data.authorityGrants) setGrants(settingsRes.data.authorityGrants);
-        }
-        setCapacityRead(Boolean(capacityRes.data));
-        if (capacityRes.data) setMembers(capacityRes.data);
-        else if (settingsRes.error) toast.error(settingsRes.error);
-        if (skillsRes.error) toast.error(skillsRes.error);
-        if (grantsRes.error) toast.error(grantsRes.error);
-        if (capacityRes.error) toast.error(capacityRes.error);
-      } catch {
-        if (cancelled) return;
-        setCapacityRead(false);
-        toast.error("Failed to load KEY AI settings");
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
+      const r = await readKeySettings(businessId);
+      if (ticket.current !== mine) return;
+      applyRead(r);
+      setLoading(false);
     })();
     return () => {
-      cancelled = true;
+      ticket.current += 1;
     };
-  }, []);
+  }, [applyRead]);
+
+  /** The tabs' onChange: the same reads, with the loading state while they run. */
+  const load = useCallback(async () => {
+    const businessId = getStoredBusinessId();
+    if (!businessId) return;
+    const mine = ++ticket.current;
+    setLoading(true);
+    const r = await readKeySettings(businessId);
+    if (ticket.current !== mine) return;
+    applyRead(r);
+    setLoading(false);
+  }, [applyRead]);
 
   // Only once both the capacity list and the team list (which invites are pending) were read: otherwise a count could
   // include pending invites, or count an empty list.
