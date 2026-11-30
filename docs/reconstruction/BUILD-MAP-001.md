@@ -1372,6 +1372,7 @@ Ruled by the owner on 2026-11-13: "All 41 recommended please", and every decisio
 | D-370 | Redeploy (owner choice D1): deploy as soon as M158 merges, per D-341 (owner, 2026-11-30). | redeploy |
 | D-371 | AC-01 and AC-02 are requested privately from Antigravity (owner choice E) (owner, 2026-11-30). | KEY audit s10 |
 | D-372 | Memory retention table (owner choice F2): drafting waits until after the redeploy. D-353 stays open (owner, 2026-11-30). | memory retention |
+| D-373 | AC-01 and AC-02 (withheld access-control findings from the 2026-10-11 reliability backlog, PR #174) are not recoverable: they were reported to the operator directly and never committed (D-24), and the owner cannot find them. A new read-only access-control re-audit of current `main` replaces them; its findings stay private (D-24) and any confirmed item becomes a packet with a failing test first. Corrects D-371: the source was the operator's 2026-10-11 session, not Antigravity (owner, 2026-11-30). | D-24, AC-01, AC-02 |
 
 D-191 to D-203 were ruled on 2026-11-16 ("All recommended"): the four Team-permission questions from the SWEEP-P0 round-3 rechecks and the nine questions from v1 wave 1. D-195 and D-196 approve the Release 0 amendments recorded for W1F-KEYCHAT-OWNSESSION and W1F-STORE-STRIPE-R0 in the plan's r0_register.
 
