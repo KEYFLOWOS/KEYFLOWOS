@@ -264,8 +264,9 @@ jobs:
   # `base: main`, and continue-on-error on both scanners. Owner ruling D-22
   # (docs/reconstruction/BUILD-MAP-001.md section (g)) makes the secret scan
   # blocking, so nothing in this job, steps or job header, may skip the job or
-  # swallow a failure. D-22 does not name the dependency audit: its result is
-  # recorded on every run but not enforced (see the audit step). The contract
+  # swallow a failure. The dependency audit is blocking too since P317b
+  # (D-331): it is recorded in its own step and enforced in "Enforce security
+  # scan outcomes" (see the audit step). The contract
   # for this job, with its negative controls, is
   # scripts/security/tests/secret-scan-contract.spec.mjs, run below.
   security-scan:
@@ -300,9 +301,10 @@ jobs:
       # Blocking since P317b (FG-CI-DIVERGENCE-AUDIT, D-331), after P302-P305
       # cleared every high and critical advisory (131 high and 17 critical at
       # 0796a728; 0 and 0 at P305d). This step only records: its exit code is a
-      # step output, and the enforcement step turns any non-zero one into an
-      # ::error, a step-summary line and a failed job, and also fails it when
-      # this step did not run or recorded nothing. The accepted cost: the
+      # step output, and the enforcement step turns any non-zero numeric one
+      # into an ::error, a step-summary line and a failed job; it also fails
+      # the job (with an ::error, no summary line) when this step did not
+      # succeed or recorded no usable exit code. The accepted cost: the
       # required pipeline goes red at a fixed head when a new high advisory is
       # published or the registry is unreachable; that is a dependency packet
       # to land, not a gate to relax.
