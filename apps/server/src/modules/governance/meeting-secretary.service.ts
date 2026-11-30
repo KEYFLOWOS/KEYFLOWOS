@@ -62,7 +62,21 @@ const VALID_PARTICIPANT_ROLES = new Set<MeetingParticipantRole>([
 ]);
 const VALID_CHANNELS = new Set(['EMAIL', 'IN_APP', 'WHATSAPP']);
 const GOOGLE_MEET_CODE_RE = /^[a-z]{3}-[a-z]{4}-[a-z]{3}$/;
-const CONTROL_CHAR_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/;
+function hasControlChar(value: string): boolean {
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (
+      (code >= 0 && code <= 8) ||
+      code === 11 ||
+      code === 12 ||
+      (code >= 14 && code <= 31) ||
+      code === 127
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
 const INVISIBLE_UNICODE_RE = /[\p{Cf}\u034F\uFE00-\uFE0F]/gu;
 
 // Bounded linear-time email validator (caller enforces length <= 254 first)
@@ -353,7 +367,7 @@ export class MeetingSecretaryService {
     }
 
     const title = typeof input.title === 'string' ? input.title.trim() : '';
-    if (title.length < 2 || title.length > 200 || CONTROL_CHAR_RE.test(title)) {
+    if (title.length < 2 || title.length > 200 || hasControlChar(title)) {
       throw new BadRequestException(
         'title must be 2..200 characters without control characters',
       );
@@ -412,13 +426,13 @@ export class MeetingSecretaryService {
         const email =
           typeof raw.email === 'string' ? raw.email.trim().toLowerCase() : '';
         const role = raw.role as MeetingParticipantRole;
-        if (name.length < 1 || name.length > 120 || CONTROL_CHAR_RE.test(name)) {
+        if (name.length < 1 || name.length > 120 || hasControlChar(name)) {
           throw new BadRequestException(`participants[${idx}].name is invalid`);
         }
         if (
           email.length === 0 ||
           email.length > 254 ||
-          CONTROL_CHAR_RE.test(email) ||
+          hasControlChar(email) ||
           !EMAIL_RE.test(email)
         ) {
           throw new BadRequestException(`participants[${idx}].email is invalid`);
@@ -529,7 +543,7 @@ export class MeetingSecretaryService {
       if (
         !speakerName ||
         speakerName.length > 120 ||
-        CONTROL_CHAR_RE.test(speakerName)
+        hasControlChar(speakerName)
       ) {
         throw new BadRequestException(`segments[${idx}].speakerName is invalid`);
       }
@@ -553,7 +567,7 @@ export class MeetingSecretaryService {
         );
       }
       const text = typeof seg.text === 'string' ? seg.text.trim() : '';
-      if (!text || text.length > 4000 || CONTROL_CHAR_RE.test(text)) {
+      if (!text || text.length > 4000 || hasControlChar(text)) {
         throw new BadRequestException(
           `segments[${idx}].text must be 1..4000 characters without control characters`,
         );
@@ -955,7 +969,7 @@ export class MeetingSecretaryService {
       let filteredActions: MeetingActionItem[];
       let filteredRisks: MeetingRiskAssessment[];
       let filteredPathways: StrategicPathwayOption[];
-      let internalMattersRedacted = false;
+      let internalMattersRedacted: boolean;
       let executiveSummary: string;
 
       if (isClient) {
