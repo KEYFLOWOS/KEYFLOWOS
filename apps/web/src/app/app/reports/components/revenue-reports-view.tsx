@@ -6,7 +6,6 @@ import {
   TrendingUp, Users, Package, GitBranch, Clock, AlertTriangle, Wallet, RefreshCw, Loader2, FileSpreadsheet, Download,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
 import {
   fetchRevenueReport,
   type RevenueReportPreset,
