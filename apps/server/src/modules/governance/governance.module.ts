@@ -5,11 +5,13 @@ import { GovernanceController } from './governance.controller';
 import { GovernanceService } from './governance.service';
 import { AuthorityMatrixController } from './authority-matrix.controller';
 import { AuthorityMatrixService } from './authority-matrix.service';
+import { HealthcarePrivacyController } from './healthcare-privacy.controller';
+import { HealthcarePrivacyService } from './healthcare-privacy.service';
 
 @Module({
   imports: [PrismaModule, AuthModule],
-  controllers: [GovernanceController, AuthorityMatrixController],
-  providers: [GovernanceService, AuthorityMatrixService],
-  exports: [GovernanceService, AuthorityMatrixService],
+  controllers: [GovernanceController, AuthorityMatrixController, HealthcarePrivacyController],
+  providers: [GovernanceService, AuthorityMatrixService, HealthcarePrivacyService],
+  exports: [GovernanceService, AuthorityMatrixService, HealthcarePrivacyService],
 })
 export class GovernanceModule {}
