@@ -174,40 +174,64 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const [searchResults, setSearchResults] = useState<UniversalSearchResult>(EMPTY);
   const [searching, setSearching] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const [recentItems, setRecentItems] = useState<RecentItem[]>([]);
+  const [recentItems, setRecentItems] = useState<RecentItem[]>(() => (open ? getRecentItems() : []));
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [prevQuery, setPrevQuery] = useState(query);
   const listRef = useRef<HTMLDivElement>(null);
+
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    setSelectedIdx(0);
+    if (open) {
+      setRecentItems(getRecentItems());
+    } else {
+      setQuery("");
+      setPrevQuery("");
+      setSearchResults(EMPTY);
+      setSearching(false);
+    }
+  }
+
+  if (query !== prevQuery) {
+    setPrevQuery(query);
+    setSelectedIdx(0);
+    const trimmed = query.trim();
+    if (!trimmed || trimmed.length < 2 || !getStoredBusinessId()) {
+      setSearchResults(EMPTY);
+      setSearching(false);
+    } else {
+      setSearching(true);
+    }
+  }
 
   useEffect(() => {
     if (open) {
       inputRef.current?.focus();
-      setRecentItems(getRecentItems());
-      setSelectedIdx(0);
-    }
-    if (!open) {
-      setQuery("");
-      setSearchResults(EMPTY);
-      setSelectedIdx(0);
     }
   }, [open]);
 
   useEffect(() => {
     const businessId = getStoredBusinessId();
-    if (!businessId || !query.trim() || query.trim().length < 2) {
-      setSearchResults(EMPTY);
+    const trimmed = query.trim();
+    if (!businessId || trimmed.length < 2) {
       return;
     }
-    setSearching(true);
+    let cancelled = false;
     const timer = setTimeout(async () => {
       try {
-        const res = await universalSearch(businessId, query.trim());
-        setSearchResults(res.data ?? EMPTY);
+        const res = await universalSearch(businessId, trimmed);
+        if (!cancelled) setSearchResults(res.data ?? EMPTY);
       } catch {
-        setSearchResults(EMPTY);
+        if (!cancelled) setSearchResults(EMPTY);
+      } finally {
+        if (!cancelled) setSearching(false);
       }
-      setSearching(false);
     }, 250);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [query]);
 
   const QUICK_ACTIONS: Action[] = useMemo(() => [
@@ -267,7 +291,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     { id: "refresh-data", label: "Refresh Data", hint: "Reload dashboard data", icon: RotateCcw, onSelect: () => {
       window.dispatchEvent(new CustomEvent("kf:refresh"));
     }},
-  ], [router]);
+  ], []);
 
   const filteredUtility = useMemo(() => {
     if (!query) return UTILITY_ACTIONS;
@@ -336,11 +360,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       items.push({ type: "help", id: a.id, onSelect: () => { a.onSelect(); onClose(); } });
     }
     return items;
-  }, [hasSearch, searching, searchResults, filteredRecent, filteredQuick, filteredNav, handleNavigate, onClose]);
-
-  useEffect(() => {
-    setSelectedIdx(0);
-  }, [query]);
+  }, [hasSearch, searching, searchResults, filteredRecent, filteredQuick, filteredNav, filteredUtility, filteredHelp, handleNavigate, onClose]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {

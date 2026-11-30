@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Loader2, CheckCircle2, Circle, ArrowRight, RefreshCw } from "lucide-react";
@@ -843,7 +843,7 @@ function TemplatePickerCard({
 // ------------------------------------------------------------------
 function GenomeCheckCard({
   card,
-  onAdvance,
+  onAdvance: _onAdvance,
 }: {
   card: OnboardingCardData;
   onAdvance?: (step: OnboardingStep) => void;
@@ -885,26 +885,50 @@ function CompletionGateCard({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showGenomeChat, setShowGenomeChat] = useState(false);
+  const reqSeqRef = useRef(0);
 
   const loadState = useCallback(() => {
     if (!businessId) return;
+    const seq = ++reqSeqRef.current;
     setError(null);
     void import("@/lib/api/onboarding-concierge").then(({ fetchOnboardingState }) => {
       fetchOnboardingState(businessId)
         .then(({ data, error: apiError }) => {
+          if (reqSeqRef.current !== seq) return;
           if (apiError) {
             setError(apiError);
             return;
           }
           if (data) setState(data);
         })
-        .catch(() => setError("Could not load onboarding state."));
+        .catch(() => {
+          if (reqSeqRef.current === seq) setError("Could not load onboarding state.");
+        });
     });
   }, [businessId]);
 
   useEffect(() => {
-    loadState();
-  }, [loadState]);
+    if (!businessId) return;
+    const seq = ++reqSeqRef.current;
+    void (async () => {
+      try {
+        const { fetchOnboardingState } = await import("@/lib/api/onboarding-concierge");
+        const { data, error: apiError } = await fetchOnboardingState(businessId);
+        if (reqSeqRef.current !== seq) return;
+        if (apiError) {
+          setError(apiError);
+          return;
+        }
+        setError(null);
+        if (data) setState(data);
+      } catch {
+        if (reqSeqRef.current === seq) setError("Could not load onboarding state.");
+      }
+    })();
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [businessId]);
 
   const handleComplete = async () => {
     if (!businessId) return;

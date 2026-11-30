@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   CheckCircle2,
   XCircle,
@@ -132,10 +132,15 @@ export function ExecutionHistory({ maxEntries = 50, showStats = true, moduleFilt
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedModule, setSelectedModule] = useState<string>(moduleFilter || "");
+  const reqSeqRef = useRef(0);
 
   const loadData = useCallback(async () => {
+    const seq = ++reqSeqRef.current;
     const businessId = getStoredBusinessId();
-    if (!businessId) { setLoading(false); return; }
+    if (!businessId) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const [logsRes, statsRes] = await Promise.all([
@@ -145,16 +150,49 @@ export function ExecutionHistory({ maxEntries = 50, showStats = true, moduleFilt
         }),
         showStats ? fetchAiExecutionStats(businessId) : Promise.resolve({ data: null, error: null }),
       ]);
+      if (reqSeqRef.current !== seq) return;
       if (logsRes.data) setLogs(logsRes.data);
       if (statsRes.data) setStats(statsRes.data);
     } catch {
       /* fail gracefully */
     } finally {
-      setLoading(false);
+      if (reqSeqRef.current === seq) setLoading(false);
     }
   }, [maxEntries, showStats, selectedModule]);
 
-  useEffect(() => { loadData(); }, [loadData]);
+  useEffect(() => {
+    const seq = ++reqSeqRef.current;
+    const businessId = getStoredBusinessId();
+    if (!businessId) {
+      void Promise.resolve().then(() => {
+        if (reqSeqRef.current === seq) setLoading(false);
+      });
+      return () => {
+        reqSeqRef.current += 1;
+      };
+    }
+    void (async () => {
+      try {
+        const [logsRes, statsRes] = await Promise.all([
+          fetchAiExecutionLogs(businessId, {
+            module: selectedModule || undefined,
+            limit: maxEntries,
+          }),
+          showStats ? fetchAiExecutionStats(businessId) : Promise.resolve({ data: null, error: null }),
+        ]);
+        if (reqSeqRef.current !== seq) return;
+        if (logsRes.data) setLogs(logsRes.data);
+        if (statsRes.data) setStats(statsRes.data);
+      } catch {
+        /* fail gracefully */
+      } finally {
+        if (reqSeqRef.current === seq) setLoading(false);
+      }
+    })();
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [maxEntries, showStats, selectedModule]);
 
   const modules = stats?.byModule?.map(m => m.module) ?? Array.from(new Set(logs.map(l => l.module).filter(Boolean))) as string[];
 

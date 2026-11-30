@@ -227,73 +227,100 @@ function applyTemplate(template: EmailTemplate, context?: ComposePrefill["contex
 }
 
 export function ComposeModal({ open, onClose, prefill, onSent }: ComposeModalProps) {
-  const [toEmails, setToEmails] = useState<string[]>([]);
-  const [toInput, setToInput] = useState("");
-  const [subject, setSubject] = useState("");
-  const [body, setBody] = useState("");
-  const [sending, setSending] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
-  const [activeAiTab, setActiveAiTab] = useState<"templates" | "ai" | "tones">("templates");
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiPrompt, setAiPrompt] = useState("");
-  const [subjectSuggestions, setSubjectSuggestions] = useState<string[]>([]);
-  const [subjectLoading, setSubjectLoading] = useState(false);
-  const [contacts, setContacts] = useState<ContactListResponse["contacts"]>([]);
-  const [contactsLoading, setContactsLoading] = useState(false);
-  const [showContacts, setShowContacts] = useState(false);
-  const toInputRef = useRef<HTMLInputElement>(null);
-  const businessId = getStoredBusinessId();
-
-  const isReply = Boolean(prefill?.threadId && prefill?.inReplyTo);
-
-  useEffect(() => {
-    if (!open) return;
+  const computeInitialCompose = (p?: ComposePrefill | null) => {
     const initialTo: string[] = [];
-    if (prefill?.to) {
-      if (Array.isArray(prefill.to)) initialTo.push(...prefill.to.filter(Boolean));
-      else initialTo.push(prefill.to);
+    if (p?.to) {
+      if (Array.isArray(p.to)) initialTo.push(...p.to.filter(Boolean));
+      else initialTo.push(p.to);
     }
-    if (prefill?.toContacts) {
-      prefill.toContacts.forEach((c) => {
+    if (p?.toContacts) {
+      p.toContacts.forEach((c) => {
         if (c.email && !initialTo.includes(c.email)) initialTo.push(c.email);
       });
     }
-    let initialSubject = prefill?.subject ?? "";
-    let initialBody = prefill?.body ?? "";
+    let initialSubject = p?.subject ?? "";
+    let initialBody = p?.body ?? "";
     // Auto-apply template for invoice/quote sends when body is empty; a caller
     // that names no subject gets the template's (it names the business).
-    if (!initialBody.trim() && prefill?.context?.type) {
+    if (!initialBody.trim() && p?.context?.type) {
       const autoTemplate =
-        prefill.context.type === "invoice"
+        p.context.type === "invoice"
           ? TEMPLATES.find((t) => t.key === "invoice_send")
-          : prefill.context.type === "quote"
+          : p.context.type === "quote"
             ? TEMPLATES.find((t) => t.key === "quote_send")
             : undefined;
       if (autoTemplate) {
-        const applied = applyTemplate(autoTemplate, prefill.context);
+        const applied = applyTemplate(autoTemplate, p.context);
         initialBody = applied.body;
         if (!initialSubject.trim()) initialSubject = applied.subject;
       }
     }
-    setToEmails(initialTo);
-    setSubject(initialSubject);
-    setBody(initialBody);
-    setAiPrompt(prefill?.aiPrompt ?? "");
-    setShowPreview(false);
-    setActiveAiTab("templates");
-    setSubjectSuggestions([]);
-  }, [open, prefill]);
+    return {
+      toEmails: initialTo,
+      subject: initialSubject,
+      body: initialBody,
+      aiPrompt: p?.aiPrompt ?? "",
+    };
+  };
+
+  const initialDraft = open ? computeInitialCompose(prefill) : null;
+  const [toEmails, setToEmails] = useState<string[]>(() => initialDraft?.toEmails ?? []);
+  const [toInput, setToInput] = useState("");
+  const [subject, setSubject] = useState(() => initialDraft?.subject ?? "");
+  const [body, setBody] = useState(() => initialDraft?.body ?? "");
+  const [sending, setSending] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  const [activeAiTab, setActiveAiTab] = useState<"templates" | "ai" | "tones">("templates");
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState(() => initialDraft?.aiPrompt ?? "");
+  const [subjectSuggestions, setSubjectSuggestions] = useState<string[]>([]);
+  const [subjectLoading, setSubjectLoading] = useState(false);
+  const [contacts, setContacts] = useState<ContactListResponse["contacts"]>([]);
+  const businessId = getStoredBusinessId();
+  const contactsKey = open && businessId ? businessId : null;
+  const [contactsLoading, setContactsLoading] = useState(() => Boolean(contactsKey));
+  const [showContacts, setShowContacts] = useState(false);
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [prevPrefill, setPrevPrefill] = useState(prefill);
+  const [prevContactsKey, setPrevContactsKey] = useState<string | null>(contactsKey);
+  const toInputRef = useRef<HTMLInputElement>(null);
+
+  const isReply = Boolean(prefill?.threadId && prefill?.inReplyTo);
+
+  if (open !== prevOpen || prefill !== prevPrefill) {
+    setPrevOpen(open);
+    setPrevPrefill(prefill);
+    if (open) {
+      const next = computeInitialCompose(prefill);
+      setToEmails(next.toEmails);
+      setSubject(next.subject);
+      setBody(next.body);
+      setAiPrompt(next.aiPrompt);
+      setShowPreview(false);
+      setActiveAiTab("templates");
+      setSubjectSuggestions([]);
+    }
+  }
+
+  if (contactsKey !== prevContactsKey) {
+    setPrevContactsKey(contactsKey);
+    setContactsLoading(Boolean(contactsKey));
+  }
 
   useEffect(() => {
     if (!open || !businessId) return;
     let cancelled = false;
-    setContactsLoading(true);
-    fetchContacts(businessId, { take: 50 })
-      .then((res) => {
+    void (async () => {
+      try {
+        const res = await fetchContacts(businessId, { take: 50 });
         if (!cancelled && res.data?.contacts) setContacts(res.data.contacts);
-      })
-      .finally(() => setContactsLoading(false));
-    return () => { cancelled = true; };
+      } finally {
+        if (!cancelled) setContactsLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [open, businessId]);
 
   const filteredContacts = useMemo(() => {

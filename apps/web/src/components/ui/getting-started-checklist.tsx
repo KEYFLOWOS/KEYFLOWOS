@@ -59,11 +59,20 @@ export function GettingStartedChecklist({
   const [expanded, setExpanded] = useState(true);
 
   useEffect(() => {
+    let cancelled = false;
     const biz = getStoredBusinessId();
-    if (!biz) { setLoading(false); return; }
-    const load = async () => {
+    if (!biz) {
+      void Promise.resolve().then(() => {
+        if (!cancelled) setLoading(false);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+    void (async () => {
       try {
         const res = await apiGet<SetupStatus>(`/onboarding-concierge/businesses/${biz}/status`);
+        if (cancelled) return;
         const s = res.data;
         setHasServices(!!s?.products);
         setHasContacts(!!s?.contacts);
@@ -72,10 +81,12 @@ export function GettingStartedChecklist({
       } catch {
         // Silently fail — checklist defaults to unchecked
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
+    })();
+    return () => {
+      cancelled = true;
     };
-    load();
   }, []);
 
   const handleDismiss = () => {

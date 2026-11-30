@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -16,6 +16,8 @@ import { scanContactImage } from "@/lib/client";
 import { toast } from "sonner";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
+const emptySubscribe = () => () => {};
+
 interface ContactScanButtonProps {
   businessId?: string;
   onScanSuccess?: () => void;
@@ -23,7 +25,7 @@ interface ContactScanButtonProps {
 
 export function ContactScanButton({ businessId, onScanSuccess }: ContactScanButtonProps) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [image, setImage] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [processing, setProcessing] = useState(false);
@@ -42,8 +44,6 @@ export function ContactScanButton({ businessId, onScanSuccess }: ContactScanButt
     setOpen(false);
     reset();
   }, [reset]);
-
-  useEffect(() => setMounted(true), []);
 
   useOverlayLayer(open && mounted, dialogRef, handleClose);
 

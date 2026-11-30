@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Loader2, Plus, Trophy, XCircle, DollarSign, Calendar, Tag } from "lucide-react";
 import {
   fetchContactDeals,
@@ -32,26 +32,58 @@ function fmtMoney(value: number | null | undefined, currency: string = "TTD") {
 export function DealsTabPanel({ contact, businessId }: Props) {
   const [stages, setStages] = useState<DealStage[]>([]);
   const [deals, setDeals] = useState<Deal[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const reqSeqRef = useRef(0);
+  const fetchKey = businessId ? `${businessId}:${contact.id}` : null;
 
   const reload = useCallback(async () => {
-    if (!businessId) return;
-    setLoading(true);
+    if (!businessId || !fetchKey) return;
+    const seq = ++reqSeqRef.current;
+    setManualLoading(true);
     try {
       const [s, d] = await Promise.all([
         fetchDealStages(businessId),
         fetchContactDeals(contact.id, { status: "ALL" }, businessId),
       ]);
+      if (reqSeqRef.current !== seq) return;
       if (s.data) setStages(s.data);
       if (d.data) setDeals(d.data);
     } finally {
-      setLoading(false);
+      if (reqSeqRef.current === seq) {
+        setLoadedKey(fetchKey);
+        setManualLoading(false);
+      }
     }
-  }, [businessId, contact.id]);
+  }, [businessId, contact.id, fetchKey]);
 
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => {
+    if (!businessId || !fetchKey) return;
+    const seq = ++reqSeqRef.current;
+    void (async () => {
+      try {
+        const [s, d] = await Promise.all([
+          fetchDealStages(businessId),
+          fetchContactDeals(contact.id, { status: "ALL" }, businessId),
+        ]);
+        if (reqSeqRef.current !== seq) return;
+        if (s.data) setStages(s.data);
+        if (d.data) setDeals(d.data);
+      } finally {
+        if (reqSeqRef.current === seq) {
+          setLoadedKey(fetchKey);
+          setManualLoading(false);
+        }
+      }
+    })();
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, contact.id, fetchKey]);
+
+  const loading = Boolean(fetchKey) && (manualLoading || loadedKey !== fetchKey);
 
   const handleMove = async (dealId: string, stageId: string) => {
     if (!businessId) return;

@@ -133,18 +133,21 @@ export function useAppLayout(): AppLayoutState {
   const searchParams = useSearchParams();
 
   const [drawerSurface, setDrawerSurface] = useState<DrawerSurface>(null);
+  const [addMenuOpen, setAddMenuOpen] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-  useEffect(() => {
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setDrawerSurface(null);
-  }, [pathname]);
+    setMobileDrawerOpen(false);
+  }
 
   const isSecondaryActive = useCallback(
     (item: NavItem) => isNavItemActive(item, pathname, searchParams),
     [pathname, searchParams],
   );
 
-  const [addMenuOpen, setAddMenuOpen] = useState(false);
-  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const { setAccent1, setAccent2 } = useThemeColors();
@@ -207,7 +210,6 @@ export function useAppLayout(): AppLayoutState {
   const [kfStoreOpen, setKfStoreOpen] = useState(false);
 
   useEffect(() => {
-    setMobileDrawerOpen(false);
     if (pathname) {
       try {
         const segments = pathname.split("/").filter(Boolean);
@@ -268,7 +270,13 @@ export function useAppLayout(): AppLayoutState {
   }, []);
 
   useEffect(() => {
-    applyCachedUser();
+    let canceled = false;
+    void Promise.resolve().then(() => {
+      if (!canceled) applyCachedUser();
+    });
+    return () => {
+      canceled = true;
+    };
   }, [pathname, applyCachedUser]);
 
   useEffect(() => {
@@ -321,38 +329,39 @@ export function useAppLayout(): AppLayoutState {
   // this one, never on whatever is stored by the time the click lands.
   const notificationsBusinessRef = useRef<string | null>(null);
 
-  const fetchNotifications = useCallback(async () => {
-    const businessId = getStoredBusinessId();
-    if (!businessId) return;
-    const [listRes, countRes] = await Promise.all([
-      apiGet(`/notifications/businesses/${businessId}?unreadOnly=false`),
-      apiGet(`/notifications/businesses/${businessId}/unread-count`),
-    ]);
-    // Switched while this was in flight: these rows belong to the previous business.
-    if (getStoredBusinessId() !== businessId) return;
-    if (listRes.data) setNotifications(listRes.data as AppNotification[]);
-    if (countRes.data) setUnreadCount((countRes.data as { count?: number }).count ?? 0);
-    notificationsBusinessRef.current = businessId;
-  }, []);
-
-  const fetchConnectorAlerts = useCallback(async () => {
-    const businessId = getStoredBusinessId();
-    if (!businessId) return;
-    const res = await apiGet(`/connectors/businesses/${businessId}/needs-attention`);
-    if (getStoredBusinessId() !== businessId) return;
-    if (res.data) {
-      setConnectorAlertCount((res.data as { count?: number }).count ?? 0);
-    }
-  }, []);
-
   useEffect(() => {
     let canceled = false;
-    fetchNotifications();
-    fetchConnectorAlerts();
+
+    const loadNotifications = async () => {
+      const businessId = getStoredBusinessId();
+      if (!businessId) return;
+      const [listRes, countRes] = await Promise.all([
+        apiGet(`/notifications/businesses/${businessId}?unreadOnly=false`),
+        apiGet(`/notifications/businesses/${businessId}/unread-count`),
+      ]);
+      // Switched while this was in flight: these rows belong to the previous business.
+      if (canceled || getStoredBusinessId() !== businessId) return;
+      if (listRes.data) setNotifications(listRes.data as AppNotification[]);
+      if (countRes.data) setUnreadCount((countRes.data as { count?: number }).count ?? 0);
+      notificationsBusinessRef.current = businessId;
+    };
+
+    const loadConnectorAlerts = async () => {
+      const businessId = getStoredBusinessId();
+      if (!businessId) return;
+      const res = await apiGet(`/connectors/businesses/${businessId}/needs-attention`);
+      if (canceled || getStoredBusinessId() !== businessId) return;
+      if (res.data) {
+        setConnectorAlertCount((res.data as { count?: number }).count ?? 0);
+      }
+    };
+
+    void loadNotifications();
+    void loadConnectorAlerts();
     const interval = setInterval(() => {
       if (document.hidden) return; // skip background-tab work
-      fetchNotifications();
-      fetchConnectorAlerts();
+      void loadNotifications();
+      void loadConnectorAlerts();
     }, 30000);
     // A switch: what is on screen describes the previous business, so drop it
     // at once, then load the new business's once its resolution has landed.
@@ -365,8 +374,8 @@ export function useAppLayout(): AppLayoutState {
         .catch(() => null)
         .then(() => {
           if (canceled) return;
-          fetchNotifications();
-          fetchConnectorAlerts();
+          void loadNotifications();
+          void loadConnectorAlerts();
         });
     };
     window.addEventListener(BUSINESS_CHANGED_EVENT, onBusinessChanged);
@@ -375,7 +384,7 @@ export function useAppLayout(): AppLayoutState {
       clearInterval(interval);
       window.removeEventListener(BUSINESS_CHANGED_EVENT, onBusinessChanged);
     };
-  }, [fetchNotifications, fetchConnectorAlerts]);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
