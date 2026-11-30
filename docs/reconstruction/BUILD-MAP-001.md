@@ -1348,6 +1348,11 @@ Ruled by the owner on 2026-11-13: "All 41 recommended please", and every decisio
 | D-346 | Memory confidence no longer decays by age (memory Q9 (a)): a packet stops the nightly age decay in `memory-consolidation.service.ts` and lowers retrieval priority instead, tests first. The cortex "organ" services get a census by proof level, and each is then retired or measured (owner, 2026-11-30, #273 7281834650). | P439, P440 |
 | D-347 | Record hygiene: regenerate `V1-STATUS.md` on full history; land D-325 to D-348 on `main` through a docs wave; update the agent list in `AGENTS.md` (owner, 2026-11-30, #273 7281834650). | docs wave |
 | D-348 | IA-012 with KEY-SEC-1 and KEY-SEC-4, Option 1: the owner gave the private brief to the server lane, which builds IA-012 and closes KEY-SEC-1 and KEY-SEC-4 in one packet; the Claude lane does both reviews against the brief. KEY-SEC-5 is already fixed (V1-14). Details stay private (D-24) (owner, 2026-11-30, #273 7281834650). | IA-012 |
+| D-349 | Voice is hidden in v1 until the IA-012 fixes land (owner, 2026-11-30, "yes to all" in reply to the Claude lane's recommendation). | IA-012 / voice |
+| D-350 | KEY-TOOL-DOMAIN-HIDE moves to the Claude lane once Antigravity acknowledges the handover on #273. Until that ack, Antigravity's checkpoint stands (owner, 2026-11-30, "yes to all"). | KEY-TOOL-DOMAIN-HIDE |
+| D-351 | KEY audit section 9: Q1 (a) and Q2 (a) are ruled as recommended (see D-344, D-345). Q3 to Q16 are accepted as the Claude lane answered them in chat (owner, 2026-11-30, "yes to all"). The audit doc marks no recommendation for those, so each answer must be written into `KEY-AUDIT-2026-11-30.md` section 9 before it counts as a ruling. | KEY audit s9 |
+| D-352 | MCP stays off in production (KEY audit OQ-1) (owner, 2026-11-30, "yes to all"). | MCP / production |
+| D-353 | Memory retention per data class (KEY audit Q13): the Claude lane drafts the retention table, and the owner approves the draft before any retention code lands (owner, 2026-11-30, "yes to all"). | memory retention |
 
 D-191 to D-203 were ruled on 2026-11-16 ("All recommended"): the four Team-permission questions from the SWEEP-P0 round-3 rechecks and the nine questions from v1 wave 1. D-195 and D-196 approve the Release 0 amendments recorded for W1F-KEYCHAT-OWNSESSION and W1F-STORE-STRIPE-R0 in the plan's r0_register.
 
