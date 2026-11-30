@@ -13,6 +13,8 @@ import { RelationshipCrmController } from './relationship-crm.controller';
 import { RelationshipCrmService } from './relationship-crm.service';
 import { BoardPackRegistersController } from './board-pack-registers.controller';
 import { BoardPackRegistersService } from './board-pack-registers.service';
+import { DeterministicKeyController } from './deterministic-key.controller';
+import { DeterministicKeyService } from './deterministic-key.service';
 
 @Module({
   imports: [PrismaModule, AuthModule],
@@ -23,6 +25,7 @@ import { BoardPackRegistersService } from './board-pack-registers.service';
     MeetingSecretaryController,
     RelationshipCrmController,
     BoardPackRegistersController,
+    DeterministicKeyController,
   ],
   providers: [
     GovernanceService,
@@ -31,6 +34,7 @@ import { BoardPackRegistersService } from './board-pack-registers.service';
     MeetingSecretaryService,
     RelationshipCrmService,
     BoardPackRegistersService,
+    DeterministicKeyService,
   ],
   exports: [
     GovernanceService,
@@ -39,6 +43,7 @@ import { BoardPackRegistersService } from './board-pack-registers.service';
     MeetingSecretaryService,
     RelationshipCrmService,
     BoardPackRegistersService,
+    DeterministicKeyService,
   ],
 })
 export class GovernanceModule {}
