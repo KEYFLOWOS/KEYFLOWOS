@@ -54,6 +54,7 @@ export interface ImportSlaOrderRecord {
   createdAt: string;
   createdBy: string;
   updatedAt: string;
+  updatedBy?: string;
 }
 
 export interface EvaluatedImportSlaOrder {

@@ -201,11 +201,11 @@ export class SerialWarrantyController {
   @RateLimit(60, 60_000)
   async getAftercareDueQueue(
     @Param('businessId') businessId: string,
-    @Query('horizonDays') horizonDaysRaw?: string,
+    @Query('horizonDays') horizonDaysRaw?: unknown,
   ) {
     let horizonDays = 30;
     if (horizonDaysRaw !== undefined) {
-      if (!/^\d+$/.test(horizonDaysRaw.trim())) {
+      if (typeof horizonDaysRaw !== 'string' || !/^\d+$/.test(horizonDaysRaw.trim())) {
         throw new BadRequestException('horizonDays must be an integer');
       }
       horizonDays = Number.parseInt(horizonDaysRaw.trim(), 10);

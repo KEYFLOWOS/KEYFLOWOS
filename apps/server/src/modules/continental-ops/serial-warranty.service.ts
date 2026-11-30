@@ -38,6 +38,10 @@ const MIN_WARRANTY_MONTHS = 1;
 const MAX_WARRANTY_MONTHS = 120;
 const MAX_IMPORT_ORDERS = 500;
 const MAX_WARRANTIES = 1000;
+const MAX_CLAIMS_PER_WARRANTY = 50;
+const MAX_CERT_COLLISION_ATTEMPTS = 16;
+const MIN_YEAR_UTC = 2000;
+const MAX_YEAR_UTC = 2100;
 
 const STAGE_SEQUENCE: readonly ImportOrderStage[] = [
   'ORDERED',
@@ -63,14 +67,18 @@ const VALID_EAR_SIDES = new Set<HearingAidEarSide>([
   'BILATERAL',
 ]);
 const VALID_WARRANTY_STATUSES = new Set(['ACTIVE', 'CLAIM_OPEN', 'VOIDED']);
+const VALID_CHECKUP_STATUSES = new Set(['SCHEDULED', 'COMPLETED']);
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function hasControlChar(value: string): boolean {
+function hasControlChar(value: string, allowNewlines = true): boolean {
   for (let i = 0; i < value.length; i += 1) {
     const code = value.charCodeAt(i);
+    if (!allowNewlines && (code === 9 || code === 10 || code === 13)) {
+      return true;
+    }
     if (
       (code >= 0 && code <= 8) ||
       code === 11 ||
@@ -88,6 +96,10 @@ function compareAscii(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+function normalizeIdentifierKey(value: string): string {
+  return value.replace(/\s+/g, '').toLowerCase();
+}
+
 function requireCleanString(
   raw: unknown,
   field: string,
@@ -95,7 +107,7 @@ function requireCleanString(
   maxLen: number,
 ): string {
   const value = typeof raw === 'string' ? raw.trim() : '';
-  if (value.length < minLen || value.length > maxLen || hasControlChar(value)) {
+  if (value.length < minLen || value.length > maxLen || hasControlChar(value, true)) {
     throw new BadRequestException(
       `${field} must be ${minLen}..${maxLen} characters without control characters`,
     );
@@ -103,7 +115,27 @@ function requireCleanString(
   return value;
 }
 
-function optionalCleanString(
+function requireIdentifierString(
+  raw: unknown,
+  field: string,
+  minLen: number,
+  maxLen: number,
+): string {
+  const value = typeof raw === 'string' ? raw.trim() : '';
+  if (
+    value.length < minLen ||
+    value.length > maxLen ||
+    hasControlChar(value, false) ||
+    /\s/.test(value)
+  ) {
+    throw new BadRequestException(
+      `${field} must be ${minLen}..${maxLen} single-token characters without whitespace or control characters`,
+    );
+  }
+  return value;
+}
+
+function optionalIdentifierString(
   raw: unknown,
   field: string,
   maxLen: number,
@@ -114,9 +146,13 @@ function optionalCleanString(
   }
   const value = raw.trim();
   if (value.length === 0) return null;
-  if (value.length > maxLen || hasControlChar(value)) {
+  if (
+    value.length > maxLen ||
+    hasControlChar(value, false) ||
+    /\s/.test(value)
+  ) {
     throw new BadRequestException(
-      `${field} must be <= ${maxLen} characters without control characters`,
+      `${field} must be <= ${maxLen} single-token characters without whitespace or control characters`,
     );
   }
   return value;
@@ -130,7 +166,14 @@ function parseIsoTimestamp(raw: unknown, field: string): Date {
   if (!Number.isFinite(ms)) {
     throw new BadRequestException(`${field} must be a valid ISO timestamp`);
   }
-  return new Date(ms);
+  const d = new Date(ms);
+  const year = d.getUTCFullYear();
+  if (year < MIN_YEAR_UTC || year > MAX_YEAR_UTC) {
+    throw new BadRequestException(
+      `${field} year must be between ${MIN_YEAR_UTC} and ${MAX_YEAR_UTC}`,
+    );
+  }
+  return d;
 }
 
 /**
@@ -187,14 +230,21 @@ function parseStore(rawMeta: unknown): SerialWarrantyStore {
     if (
       !isPlainRecord(order) ||
       typeof order.id !== 'string' ||
+      order.id.length === 0 ||
       typeof order.importOrderRef !== 'string' ||
+      order.importOrderRef.length === 0 ||
       typeof order.stage !== 'string' ||
       !STAGE_INDEX.has(order.stage as ImportOrderStage) ||
       typeof order.slaTargetDays !== 'number' ||
       !Number.isInteger(order.slaTargetDays) ||
       order.slaTargetDays < MIN_SLA_TARGET_DAYS ||
+      order.slaTargetDays > MAX_SLA_TARGET_DAYS ||
       typeof order.orderedAt !== 'string' ||
-      !Number.isFinite(Date.parse(order.orderedAt))
+      !Number.isFinite(Date.parse(order.orderedAt)) ||
+      (order.goodsReceivedAt !== null &&
+        order.goodsReceivedAt !== undefined &&
+        (typeof order.goodsReceivedAt !== 'string' ||
+          !Number.isFinite(Date.parse(order.goodsReceivedAt))))
     ) {
       throw new ServiceUnavailableException(
         'Stored serialWarrantyStore.importOrders contains a corrupted record',
@@ -206,9 +256,17 @@ function parseStore(rawMeta: unknown): SerialWarrantyStore {
     if (
       !isPlainRecord(w) ||
       typeof w.id !== 'string' ||
+      w.id.length === 0 ||
+      typeof w.certificateNumber !== 'string' ||
+      w.certificateNumber.length === 0 ||
       typeof w.serialNumber !== 'string' ||
+      w.serialNumber.length === 0 ||
+      typeof w.assetCategory !== 'string' ||
+      !VALID_CATEGORIES.has(w.assetCategory as SerialAssetCategory) ||
       typeof w.status !== 'string' ||
       !VALID_WARRANTY_STATUSES.has(w.status) ||
+      typeof w.commissionDate !== 'string' ||
+      !Number.isFinite(Date.parse(w.commissionDate)) ||
       typeof w.warrantyExpiresAt !== 'string' ||
       !Number.isFinite(Date.parse(w.warrantyExpiresAt)) ||
       !Array.isArray(w.aftercareSchedule) ||
@@ -217,6 +275,37 @@ function parseStore(rawMeta: unknown): SerialWarrantyStore {
       throw new ServiceUnavailableException(
         'Stored serialWarrantyStore.warranties contains a corrupted record',
       );
+    }
+
+    for (const chk of w.aftercareSchedule) {
+      if (
+        !isPlainRecord(chk) ||
+        typeof chk.checkupId !== 'string' ||
+        chk.checkupId.length === 0 ||
+        typeof chk.label !== 'string' ||
+        typeof chk.status !== 'string' ||
+        !VALID_CHECKUP_STATUSES.has(chk.status) ||
+        typeof chk.dueAt !== 'string' ||
+        !Number.isFinite(Date.parse(chk.dueAt))
+      ) {
+        throw new ServiceUnavailableException(
+          'Stored serialWarrantyStore.warranties contains a corrupted aftercareSchedule entry',
+        );
+      }
+    }
+
+    for (const claim of w.claims) {
+      if (
+        !isPlainRecord(claim) ||
+        typeof claim.claimId !== 'string' ||
+        typeof claim.issueDescription !== 'string' ||
+        typeof claim.filedAt !== 'string' ||
+        !Number.isFinite(Date.parse(claim.filedAt))
+      ) {
+        throw new ServiceUnavailableException(
+          'Stored serialWarrantyStore.warranties contains a corrupted claim entry',
+        );
+      }
     }
   }
 
@@ -231,15 +320,20 @@ function buildAftercareSchedule(
   category: SerialAssetCategory,
   commissionDate: Date,
   warrantyMonths: number,
+  warrantyExpiresAt: Date,
 ): AftercareCheckupItem[] {
   const items: AftercareCheckupItem[] = [];
 
   if (category === 'HEARING_AID') {
-    const day30 = new Date(commissionDate.getTime() + 30 * DAY_MS);
+    // Clamp 30-day follow-up so it never exceeds warrantyExpiresAt on 1-month Feb warranties
+    const day30Ms = Math.min(
+      commissionDate.getTime() + 30 * DAY_MS,
+      warrantyExpiresAt.getTime(),
+    );
     items.push({
       checkupId: 'chk_30d',
       label: '30-day fitting & fine-tuning follow-up',
-      dueAt: day30.toISOString(),
+      dueAt: new Date(day30Ms).toISOString(),
       status: 'SCHEDULED',
       completedAt: null,
       completedBy: null,
@@ -289,6 +383,31 @@ function buildAftercareSchedule(
   return items;
 }
 
+function mintUniqueCertificateNumber(
+  businessId: string,
+  serialNumber: string,
+  commissionDate: Date,
+  existingNumbers: ReadonlySet<string>,
+): string {
+  const year = commissionDate.getUTCFullYear();
+  const baseSeed = `${businessId}:${normalizeIdentifierKey(serialNumber)}:${commissionDate.toISOString()}`;
+  for (let attempt = 0; attempt < MAX_CERT_COLLISION_ATTEMPTS; attempt += 1) {
+    const seed = attempt === 0 ? baseSeed : `${baseSeed}:retry:${attempt}`;
+    const certHash = createHash('sha256')
+      .update(seed)
+      .digest('hex')
+      .slice(0, 8)
+      .toUpperCase();
+    const candidate = `WTY-${year}-${certHash}`;
+    if (!existingNumbers.has(candidate)) {
+      return candidate;
+    }
+  }
+  throw new ConflictException(
+    'Unable to mint a unique warranty certificate number without collision',
+  );
+}
+
 @Injectable()
 export class SerialWarrantyService {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
@@ -302,7 +421,7 @@ export class SerialWarrantyService {
   }
 
   private assertActorId(actorId: string): string {
-    return requireCleanString(actorId, 'actorId', 1, 120);
+    return requireIdentifierString(actorId, 'actorId', 1, 120);
   }
 
   async createImportSlaOrder(
@@ -315,14 +434,14 @@ export class SerialWarrantyService {
       throw new BadRequestException('Import order payload must be a JSON object');
     }
 
-    const importOrderRef = requireCleanString(
+    const importOrderRef = requireIdentifierString(
       input.importOrderRef,
       'importOrderRef',
       2,
       80,
     );
-    const quoteId = requireCleanString(input.quoteId, 'quoteId', 1, 120);
-    const downpaymentReceiptId = requireCleanString(
+    const quoteId = requireIdentifierString(input.quoteId, 'quoteId', 1, 120);
+    const downpaymentReceiptId = requireIdentifierString(
       input.downpaymentReceiptId,
       'downpaymentReceiptId',
       1,
@@ -362,7 +481,7 @@ export class SerialWarrantyService {
       if (!isPlainRecord(raw)) {
         throw new BadRequestException(`items[${idx}] must be an object`);
       }
-      const sku = requireCleanString(raw.sku, `items[${idx}].sku`, 1, 80);
+      const sku = requireIdentifierString(raw.sku, `items[${idx}].sku`, 1, 80);
       const description = requireCleanString(
         raw.description,
         `items[${idx}].description`,
@@ -402,6 +521,7 @@ export class SerialWarrantyService {
       createdAt: nowIso,
       createdBy: cleanActor,
       updatedAt: nowIso,
+      updatedBy: cleanActor,
     };
 
     return this.prisma.client.$transaction(async (tx) => {
@@ -415,10 +535,10 @@ export class SerialWarrantyService {
           `Maximum stored import orders (${MAX_IMPORT_ORDERS}) reached`,
         );
       }
-      const normalizedRef = importOrderRef.toLowerCase();
+      const normalizedRef = normalizeIdentifierKey(importOrderRef);
       if (
         store.importOrders.some(
-          (o) => o.importOrderRef.toLowerCase() === normalizedRef,
+          (o) => normalizeIdentifierKey(o.importOrderRef) === normalizedRef,
         )
       ) {
         throw new ConflictException(
@@ -453,7 +573,7 @@ export class SerialWarrantyService {
     input: AdvanceImportOrderStageInput,
     nowMs?: number,
   ): Promise<ImportSlaOrderRecord> {
-    this.assertActorId(actorId);
+    const cleanActor = this.assertActorId(actorId);
     const resolvedNow = this.resolveNowMs(nowMs);
     if (!isPlainRecord(input)) {
       throw new BadRequestException('Stage transition payload must be an object');
@@ -466,36 +586,17 @@ export class SerialWarrantyService {
     }
 
     const nextStage = input.nextStage;
-    const goodsReceiptId = optionalCleanString(
+    const goodsReceiptId = optionalIdentifierString(
       input.goodsReceiptId,
       'goodsReceiptId',
       120,
     );
-    const invoiceId = optionalCleanString(input.invoiceId, 'invoiceId', 120);
-    const deliveryNoteId = optionalCleanString(
+    const invoiceId = optionalIdentifierString(input.invoiceId, 'invoiceId', 120);
+    const deliveryNoteId = optionalIdentifierString(
       input.deliveryNoteId,
       'deliveryNoteId',
       120,
     );
-
-    if (nextStage === 'GOODS_RECEIVED' && !goodsReceiptId) {
-      throw new BadRequestException(
-        'GOODS_RECEIVED transition requires a non-empty goodsReceiptId',
-      );
-    }
-    if (nextStage === 'INVOICED' && !invoiceId) {
-      throw new BadRequestException(
-        'INVOICED transition requires a non-empty invoiceId',
-      );
-    }
-    if (
-      nextStage === 'DELIVERED_SIGNED' &&
-      (!deliveryNoteId || input.customerSignedConfirmed !== true)
-    ) {
-      throw new BadRequestException(
-        'DELIVERED_SIGNED transition requires deliveryNoteId and customerSignedConfirmed=true',
-      );
-    }
 
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
@@ -522,6 +623,33 @@ export class SerialWarrantyService {
         );
       }
 
+      if (nextStage === 'GOODS_RECEIVED') {
+        if (!goodsReceiptId) {
+          throw new BadRequestException(
+            'GOODS_RECEIVED transition requires a non-empty goodsReceiptId',
+          );
+        }
+        const orderedMs = Date.parse(current.orderedAt);
+        if (resolvedNow < orderedMs) {
+          throw new BadRequestException(
+            'GOODS_RECEIVED timestamp cannot precede orderedAt',
+          );
+        }
+      }
+      if (nextStage === 'INVOICED' && !invoiceId) {
+        throw new BadRequestException(
+          'INVOICED transition requires a non-empty invoiceId',
+        );
+      }
+      if (
+        nextStage === 'DELIVERED_SIGNED' &&
+        (!deliveryNoteId || input.customerSignedConfirmed !== true)
+      ) {
+        throw new BadRequestException(
+          'DELIVERED_SIGNED transition requires deliveryNoteId and customerSignedConfirmed=true',
+        );
+      }
+
       const nowIso = new Date(resolvedNow).toISOString();
       const updated: ImportSlaOrderRecord = {
         ...current,
@@ -542,6 +670,7 @@ export class SerialWarrantyService {
             ? true
             : current.customerSignedConfirmed,
         updatedAt: nowIso,
+        updatedBy: cleanActor,
       };
 
       const nextOrders = [...store.importOrders];
@@ -589,10 +718,14 @@ export class SerialWarrantyService {
         const elapsedMs = Math.max(0, receivedMs - orderedMs);
         const elapsedDays = Math.floor(elapsedMs / DAY_MS);
         const metSla = elapsedMs <= targetMs;
+        // Preserve signed remainingDays (negative when cleared late) for honest SLA reporting
+        const remainingDays = metSla
+          ? Math.max(0, order.slaTargetDays - elapsedDays)
+          : Math.min(-1, order.slaTargetDays - Math.ceil(elapsedMs / DAY_MS));
         return {
           order,
           elapsedDays,
-          remainingDays: Math.max(0, order.slaTargetDays - elapsedDays),
+          remainingDays,
           slaStatus: 'CLEARED',
           metSla,
         };
@@ -600,16 +733,19 @@ export class SerialWarrantyService {
 
       const elapsedMs = Math.max(0, resolvedNow - orderedMs);
       const elapsedDays = Math.floor(elapsedMs / DAY_MS);
-      const remainingDays = order.slaTargetDays - elapsedDays;
       const ratio = elapsedMs / targetMs;
 
       let slaStatus: ImportSlaStatus;
+      let remainingDays: number;
       if (elapsedMs > targetMs) {
         slaStatus = 'BREACHED';
+        remainingDays = Math.min(-1, order.slaTargetDays - Math.ceil(elapsedMs / DAY_MS));
       } else if (ratio > 0.7) {
         slaStatus = 'AT_RISK';
+        remainingDays = order.slaTargetDays - elapsedDays;
       } else {
         slaStatus = 'ON_TRACK';
+        remainingDays = order.slaTargetDays - elapsedDays;
       }
 
       return {
@@ -677,7 +813,7 @@ export class SerialWarrantyService {
       throw new BadRequestException('Warranty registration payload must be an object');
     }
 
-    const serialNumber = requireCleanString(
+    const serialNumber = requireIdentifierString(
       input.serialNumber,
       'serialNumber',
       2,
@@ -702,7 +838,7 @@ export class SerialWarrantyService {
         );
       }
       earSide = input.earSide;
-    } else if (input.earSide !== undefined) {
+    } else if (input.earSide !== undefined && input.earSide !== null) {
       throw new BadRequestException('earSide is only valid for HEARING_AID assets');
     }
 
@@ -713,7 +849,7 @@ export class SerialWarrantyService {
       2,
       160,
     );
-    const deliveryNoteId = requireCleanString(
+    const deliveryNoteId = requireIdentifierString(
       input.deliveryNoteId,
       'deliveryNoteId',
       1,
@@ -744,32 +880,26 @@ export class SerialWarrantyService {
       );
     }
 
-    const customerId = optionalCleanString(input.customerId, 'customerId', 120);
-    const importOrderId = optionalCleanString(
+    const customerId = optionalIdentifierString(input.customerId, 'customerId', 120);
+    const importOrderId = optionalIdentifierString(
       input.importOrderId,
       'importOrderId',
       120,
     );
-    const inputQuoteId = optionalCleanString(input.quoteId, 'quoteId', 120);
-    const inputGoodsReceiptId = optionalCleanString(
+    const inputQuoteId = optionalIdentifierString(input.quoteId, 'quoteId', 120);
+    const inputGoodsReceiptId = optionalIdentifierString(
       input.goodsReceiptId,
       'goodsReceiptId',
       120,
     );
-    const inputInvoiceId = optionalCleanString(input.invoiceId, 'invoiceId', 120);
+    const inputInvoiceId = optionalIdentifierString(input.invoiceId, 'invoiceId', 120);
 
     const warrantyExpiresAt = addUtcMonthsClamped(commissionDate, warrantyMonths);
-    const certHash = createHash('sha256')
-      .update(`${businessId}:${serialNumber.toLowerCase()}:${commissionDate.toISOString()}`)
-      .digest('hex')
-      .slice(0, 8)
-      .toUpperCase();
-    const certificateNumber = `WTY-${commissionDate.getUTCFullYear()}-${certHash}`;
-
     const aftercareSchedule = buildAftercareSchedule(
       assetCategory,
       commissionDate,
       warrantyMonths,
+      warrantyExpiresAt,
     );
 
     return this.prisma.client.$transaction(async (tx) => {
@@ -784,10 +914,10 @@ export class SerialWarrantyService {
         );
       }
 
-      const normalizedSerial = serialNumber.toLowerCase();
+      const normalizedSerial = normalizeIdentifierKey(serialNumber);
       if (
         store.warranties.some(
-          (w) => w.serialNumber.toLowerCase() === normalizedSerial,
+          (w) => normalizeIdentifierKey(w.serialNumber) === normalizedSerial,
         )
       ) {
         throw new ConflictException(
@@ -811,10 +941,44 @@ export class SerialWarrantyService {
             `Linked import order "${importOrderId}" must reach DELIVERED_SIGNED before warranty issuance (current stage: ${linked.stage})`,
           );
         }
-        resolvedQuoteId = resolvedQuoteId ?? linked.quoteId;
-        resolvedGoodsReceiptId = resolvedGoodsReceiptId ?? linked.goodsReceiptId;
-        resolvedInvoiceId = resolvedInvoiceId ?? linked.invoiceId;
+        // Strict chain-of-custody verification against the linked import order
+        if (linked.deliveryNoteId !== deliveryNoteId) {
+          throw new BadRequestException(
+            `deliveryNoteId "${deliveryNoteId}" does not match linked import order deliveryNoteId "${linked.deliveryNoteId}"`,
+          );
+        }
+        if (inputQuoteId !== null && inputQuoteId !== linked.quoteId) {
+          throw new BadRequestException(
+            `quoteId "${inputQuoteId}" conflicts with linked import order quoteId "${linked.quoteId}"`,
+          );
+        }
+        if (
+          inputGoodsReceiptId !== null &&
+          inputGoodsReceiptId !== linked.goodsReceiptId
+        ) {
+          throw new BadRequestException(
+            `goodsReceiptId "${inputGoodsReceiptId}" conflicts with linked import order goodsReceiptId`,
+          );
+        }
+        if (inputInvoiceId !== null && inputInvoiceId !== linked.invoiceId) {
+          throw new BadRequestException(
+            `invoiceId "${inputInvoiceId}" conflicts with linked import order invoiceId`,
+          );
+        }
+        resolvedQuoteId = linked.quoteId;
+        resolvedGoodsReceiptId = linked.goodsReceiptId;
+        resolvedInvoiceId = linked.invoiceId;
       }
+
+      const existingCertNumbers = new Set(
+        store.warranties.map((w) => w.certificateNumber),
+      );
+      const certificateNumber = mintUniqueCertificateNumber(
+        businessId,
+        serialNumber,
+        commissionDate,
+        existingCertNumbers,
+      );
 
       const nowIso = new Date().toISOString();
       const record: SerializedWarrantyRecord = {
@@ -900,6 +1064,18 @@ export class SerialWarrantyService {
       if (current.status === 'VOIDED') {
         throw new ConflictException(
           'Cannot file warranty claim against a VOIDED warranty',
+        );
+      }
+      if (current.claims.length >= MAX_CLAIMS_PER_WARRANTY) {
+        throw new BadRequestException(
+          `Maximum claims per warranty (${MAX_CLAIMS_PER_WARRANTY}) reached`,
+        );
+      }
+
+      const commissionedMs = Date.parse(current.commissionDate);
+      if (resolvedNow < commissionedMs) {
+        throw new BadRequestException(
+          'Cannot file a warranty claim prior to the unit commissionDate',
         );
       }
 
@@ -1110,42 +1286,45 @@ export class SerialWarrantyService {
     const store = parseStore(business.metaData);
     const horizonEndMs = resolvedNow + horizonDays * DAY_MS;
 
-    const items: AftercareDueQueueItem[] = [];
+    const items: Array<{ dueMs: number; item: AftercareDueQueueItem }> = [];
     for (const w of store.warranties) {
       if (w.status === 'VOIDED') continue;
       for (const chk of w.aftercareSchedule) {
         if (chk.status !== 'SCHEDULED') continue;
         const dueMs = Date.parse(chk.dueAt);
-        if (!Number.isFinite(dueMs) || dueMs > horizonEndMs) continue;
+        if (dueMs > horizonEndMs) continue;
         const deltaDays = Math.floor((dueMs - resolvedNow) / DAY_MS);
         items.push({
-          warrantyId: w.id,
-          certificateNumber: w.certificateNumber,
-          serialNumber: w.serialNumber,
-          assetCategory: w.assetCategory,
-          customerName: w.customerName,
-          checkupId: chk.checkupId,
-          label: chk.label,
-          dueAt: chk.dueAt,
-          daysDelta: deltaDays,
-          urgency: dueMs < resolvedNow ? 'OVERDUE' : 'DUE_SOON',
+          dueMs,
+          item: {
+            warrantyId: w.id,
+            certificateNumber: w.certificateNumber,
+            serialNumber: w.serialNumber,
+            assetCategory: w.assetCategory,
+            customerName: w.customerName,
+            checkupId: chk.checkupId,
+            label: chk.label,
+            dueAt: chk.dueAt,
+            daysDelta: deltaDays,
+            urgency: dueMs < resolvedNow ? 'OVERDUE' : 'DUE_SOON',
+          },
         });
       }
     }
 
     items.sort((a, b) => {
-      if (a.urgency !== b.urgency) {
-        return a.urgency === 'OVERDUE' ? -1 : 1;
+      if (a.item.urgency !== b.item.urgency) {
+        return a.item.urgency === 'OVERDUE' ? -1 : 1;
       }
-      const dueCmp = compareAscii(a.dueAt, b.dueAt);
-      if (dueCmp !== 0) return dueCmp;
-      const wCmp = compareAscii(a.warrantyId, b.warrantyId);
+      if (a.dueMs !== b.dueMs) return a.dueMs - b.dueMs;
+      const wCmp = compareAscii(a.item.warrantyId, b.item.warrantyId);
       if (wCmp !== 0) return wCmp;
-      return compareAscii(a.checkupId, b.checkupId);
+      return compareAscii(a.item.checkupId, b.item.checkupId);
     });
 
-    const overdueCount = items.filter((i) => i.urgency === 'OVERDUE').length;
-    const dueSoonCount = items.length - overdueCount;
+    const sortedItems = items.map((x) => x.item);
+    const overdueCount = sortedItems.filter((i) => i.urgency === 'OVERDUE').length;
+    const dueSoonCount = sortedItems.length - overdueCount;
 
     return {
       businessId,
@@ -1154,9 +1333,9 @@ export class SerialWarrantyService {
       summary: {
         overdueCount,
         dueSoonCount,
-        totalDue: items.length,
+        totalDue: sortedItems.length,
       },
-      items,
+      items: sortedItems,
     };
   }
 }
