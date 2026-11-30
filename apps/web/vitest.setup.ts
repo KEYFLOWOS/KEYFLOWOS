@@ -46,3 +46,26 @@ if (!window.ResizeObserver) {
     disconnect() {}
   } as unknown as typeof ResizeObserver;
 }
+
+// jsdom does not implement window.scrollTo (every browser does); without this each call logs "Not implemented" to
+// console.error, which P297's check below would count against the test.
+window.scrollTo = (() => {}) as typeof window.scrollTo;
+
+/**
+ * P297: a test fails on any console.error it did not declare with allowConsoleError (src/test/console-errors.ts),
+ * and on an allowance that matched nothing. Round 2: a call outside a test (module scope, beforeAll or afterAll, a late
+ * timer after a test's check) fails the next test at its start or the file at its end; and console.error, and the
+ * console itself, must still be the recorder's after each test (any spy, assignment, defineProperty or stubbed console
+ * fails it; the recorder is put back). Review B: the three checks are console-errors.ts's checkTestStart, checkTestEnd
+ * and checkFileEnd, run here through the harness (console-errors.test.ts tests them and pins these lines).
+ * console.warn is not recorded (see console-errors.ts).
+ */
+import { beforeEach, afterEach, afterAll, expect as expectState } from "vitest";
+import { installConsoleErrorRecorder, startTest, endTestCheck, endFileCheck } from "./src/test/console-errors-harness";
+installConsoleErrorRecorder();
+// the file under test (kept from the last test, for afterAll)
+let lastFile: string | undefined;
+const testFile = () => (lastFile = expectState.getState().testPath ?? lastFile);
+beforeEach(() => startTest(testFile()));
+afterEach(() => endTestCheck(testFile()));
+afterAll(() => endFileCheck(testFile()));

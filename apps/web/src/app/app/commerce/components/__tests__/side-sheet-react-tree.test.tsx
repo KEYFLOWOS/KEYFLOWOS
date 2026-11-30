@@ -16,6 +16,7 @@ import { hydrateRoot } from "react-dom/client";
 import { AnimatePresence, usePresence } from "framer-motion";
 
 import { SideSheet } from "../side-sheet";
+import { consoleErrors } from "@/test/console-errors";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 const wait = (ms: number) => act(async () => { await new Promise((r) => setTimeout(r, ms)); });
@@ -113,12 +114,12 @@ describe("P263 R4-3: a sheet rendered open on the server hydrates with no error"
     host.innerHTML = html;
     document.body.appendChild(host);
     const recoverable = vi.fn();
-    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     let root: ReturnType<typeof hydrateRoot> | null = null;
     await act(async () => { root = hydrateRoot(host, tree, { onRecoverableError: recoverable }); });
     await wait(30);
     expect(recoverable.mock.calls.map((c) => String(c[0])), "hydration failed").toEqual([]);
-    expect(consoleError.mock.calls.map((c) => String(c[0])).filter((m) => /hydrat/i.test(m)), "a hydration error was logged").toEqual([]);
+    // P297: read from the console.error check's record (no spy silences it; any undeclared error fails the test too)
+    expect(consoleErrors().filter((m) => /hydrat/i.test(m)), "a hydration error was logged").toEqual([]);
     expect(screen.getByLabelText("Description").closest('[role="dialog"]'), "the children are not in the panel").not.toBeNull();
     act(() => root?.unmount());
     host.remove();

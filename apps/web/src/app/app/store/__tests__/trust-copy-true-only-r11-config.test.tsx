@@ -3,7 +3,7 @@
  * config was read, so the store page can tell "nothing hidden" from "not known" (an unread config is emptyStorefront).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { renderHook, waitFor, cleanup } from "@testing-library/react";
+import { renderHook, waitFor, cleanup, act } from "@testing-library/react";
 
 const A = "biz_r11";
 type Res<T> = { data: T | null; error: string | null; status?: number };
@@ -52,7 +52,6 @@ beforeEach(() => {
   client.fetchStoreAnalytics.mockImplementation(async () => ({ data: null, error: "x" }));
   client.backfillStoreLinks.mockImplementation(async () => {});
   api.apiGet.mockImplementation(async () => ({ data: null, error: null }));
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 afterEach(() => {
@@ -70,7 +69,7 @@ describe("R11-1: storefrontConfigRead", () => {
     const { result } = renderHook(() => useStoreData());
     await waitFor(() => expect(result.current.storeGraph).not.toBeNull(), { timeout: 4000 });
     await waitFor(() => expect(client.fetchStorefrontConfig).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 50));
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
     expect(result.current.storefrontConfigRead).toBe(false);
   });
 
@@ -89,10 +88,12 @@ describe("R11-1: storefrontConfigRead", () => {
     const { result } = renderHook(() => useStoreData());
     await waitFor(() => expect(result.current.storefrontConfigRead).toBe(true), { timeout: 4000 });
     ws.businessId = "biz_r11_B";
-    window.dispatchEvent(new CustomEvent("kf:business-changed", { detail: { businessId: ws.businessId } }));
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent("kf:business-changed", { detail: { businessId: ws.businessId } }));
+    });
     await waitFor(() => expect(client.fetchStorefrontConfig).toHaveBeenCalledWith("biz_r11_B"), { timeout: 4000 });
     expect(result.current.storefrontConfigRead).toBe(false);
-    releaseB(ok({}));
+    await act(async () => { releaseB(ok({})); });
     await waitFor(() => expect(result.current.storefrontConfigRead).toBe(true), { timeout: 4000 });
   });
 });
