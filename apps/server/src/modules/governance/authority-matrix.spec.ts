@@ -52,9 +52,11 @@ function makeFakePrisma(policy: AuthorityMatrixPolicy | null, priorRequests: Arr
   const createdRequests: Array<Record<string, unknown>> = [];
   const stepUpdates: Array<Record<string, unknown>> = [];
 
-  const client = {
+  const client: Record<string, any> = {
+    $queryRaw: vi.fn(async () => [{ id: 'biz_med' }]),
     business: {
       findUnique: vi.fn(async () => ({ id: 'biz_med', metaData: savedMeta })),
+      findFirst: vi.fn(async () => ({ id: 'biz_med', metaData: savedMeta })),
       update: vi.fn(async ({ data }: { data: { metaData: Record<string, unknown> } }) => {
         savedMeta = data.metaData;
         return { id: 'biz_med', metaData: savedMeta };
