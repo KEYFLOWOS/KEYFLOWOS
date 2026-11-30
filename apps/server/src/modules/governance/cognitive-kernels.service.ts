@@ -26,6 +26,7 @@ import {
   type EvaluateCognitiveCycleInput,
   type EvolutionEvidenceRecord,
   type EvolutionProposalRecord,
+  type EvolutionProposalStatus,
   type KernelHealthStatus,
   type KeyIdentityScope,
   type MemorySourceType,
@@ -43,6 +44,11 @@ import {
 } from './cognitive-kernels.types';
 
 const VALID_SCOPES = new Set<string>(ALL_KEY_IDENTITY_SCOPES);
+const OWNER_BOUND_SCOPES = new Set<KeyIdentityScope>([
+  'User',
+  'Session',
+  'Device',
+]);
 const VALID_KERNELS = new Set<string>(ALL_COGNITIVE_KERNELS);
 const VALID_HEALTH = new Set<string>(['NOMINAL', 'DEGRADED', 'CRITICAL']);
 const VALID_EPISTEMIC = new Set<string>([
@@ -59,6 +65,12 @@ const VALID_SOURCE_TYPES = new Set<string>([
   'USER_ASSERTION',
 ]);
 const VALID_REASONING = new Set<string>(['CAUSAL_PROVEN', 'CORRELATION_ONLY']);
+const VALID_PROPOSAL_STATUS = new Set<string>([
+  'PROPOSED',
+  'EVIDENCE_ATTACHED',
+  'ADMITTED',
+  'REJECTED',
+]);
 const AUTONOMY_RANK: Record<CognitiveAutonomyLevel, number> = {
   HALTED: 0,
   READ_ONLY: 1,
@@ -67,6 +79,14 @@ const AUTONOMY_RANK: Record<CognitiveAutonomyLevel, number> = {
   EXECUTE_WITH_APPROVAL: 4,
 };
 const VALID_AUTONOMY = new Set<string>(Object.keys(AUTONOMY_RANK));
+const CANONICAL_ROLES = new Set([
+  'OWNER',
+  'ADMIN',
+  'MANAGER',
+  'STAFF',
+  'VIEWER',
+  'SUPER_ADMIN',
+]);
 const ADMIN_ROLES = new Set(['OWNER', 'ADMIN', 'SUPER_ADMIN']);
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -94,12 +114,35 @@ const MISSION_TEST_NAMES: Record<MissionAcceptanceTestId, string> = {
   'MT-16-ECONOMIC-EFFICIENCY': 'Economic Efficiency',
 };
 
+const INLINE_PHI_PATTERNS: RegExp[] = [
+  /\b\d{3}-\d{2}-\d{4}\b/g, // SSN
+  /\b(?:mrn|patient[\s_-]?id|national[\s_-]?id|nis)[:#\s-]*[a-z0-9-]{4,20}\b/gi,
+  /(?:\+?\d[\d\s().-]{7,}\d)/g, // phone numbers
+];
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) {
     return false;
   }
   const proto = Object.getPrototypeOf(value);
   return proto === Object.prototype || proto === null;
+}
+
+function isNullableString(value: unknown): value is string | null {
+  return value === null || typeof value === 'string';
+}
+
+function isNonNegIntValue(
+  value: unknown,
+  maxVal = Number.MAX_SAFE_INTEGER,
+): value is number {
+  return (
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= maxVal
+  );
 }
 
 function hasControlOrBidiChars(value: string): boolean {
@@ -149,16 +192,22 @@ function requireNonNegInt(
   field: string,
   maxVal = Number.MAX_SAFE_INTEGER,
 ): number {
-  if (
-    typeof raw !== 'number' ||
-    !Number.isFinite(raw) ||
-    !Number.isInteger(raw) ||
-    raw < 0 ||
-    raw > maxVal
-  ) {
+  if (!isNonNegIntValue(raw, maxVal)) {
     throw new BadRequestException(
       `${field} must be an integer between 0 and ${maxVal}`,
     );
+  }
+  return raw;
+}
+
+function requireOptionalBoolean(
+  raw: unknown,
+  field: string,
+  defaultVal: boolean,
+): boolean {
+  if (raw === undefined) return defaultVal;
+  if (typeof raw !== 'boolean') {
+    throw new BadRequestException(`${field} must be a boolean`);
   }
   return raw;
 }
@@ -190,6 +239,68 @@ function assertNoForbiddenKeys(value: unknown, depth = 0): void {
       assertNoForbiddenKeys(value[key], depth + 1);
     }
   }
+}
+
+function scrubPhiText(
+  privacy: HealthcarePrivacyService,
+  raw: string,
+): string {
+  // Normalize NFKC and strip zero-width chars + soft hyphen (\u00AD) to prevent obfuscated PHI bypass
+  const normalized = raw
+    .normalize('NFKC')
+    .replace(/[\u00AD\u200B-\u200D\uFEFF]/g, '');
+  const baseScrubbed = privacy.scrubPhiForExecutiveSurface(normalized);
+  let out =
+    typeof baseScrubbed === 'string' ? baseScrubbed : String(baseScrubbed);
+  for (const re of INLINE_PHI_PATTERNS) {
+    out = out.replace(re, '[REDACTED_PHI]');
+  }
+  return out;
+}
+
+function scrubOptionalPhi(
+  privacy: HealthcarePrivacyService,
+  isStrict: boolean,
+  val: string | null,
+): string | null {
+  if (val === null || !isStrict) return val;
+  return scrubPhiText(privacy, val);
+}
+
+function scrubCycleRecord(
+  privacy: HealthcarePrivacyService,
+  isStrict: boolean,
+  c: CognitiveCycleRecord,
+): CognitiveCycleRecord {
+  if (!isStrict) return c;
+  return {
+    ...c,
+    objective: scrubPhiText(privacy, c.objective),
+    rollbackPlan: scrubPhiText(privacy, c.rollbackPlan),
+    executionSummary: scrubOptionalPhi(privacy, true, c.executionSummary),
+    recoveryCheckpointId: scrubOptionalPhi(privacy, true, c.recoveryCheckpointId),
+    verificationSummary: scrubOptionalPhi(privacy, true, c.verificationSummary),
+  };
+}
+
+function scrubProposalRecord(
+  privacy: HealthcarePrivacyService,
+  isStrict: boolean,
+  p: EvolutionProposalRecord,
+): EvolutionProposalRecord {
+  if (!isStrict) return p;
+  return {
+    ...p,
+    title: scrubPhiText(privacy, p.title),
+    rationale: scrubPhiText(privacy, p.rationale),
+    rollbackPlan: scrubPhiText(privacy, p.rollbackPlan),
+    decisionReason: scrubOptionalPhi(privacy, true, p.decisionReason),
+    evidence: p.evidence.map((e) => ({
+      ...e,
+      evidenceRef: scrubPhiText(privacy, e.evidenceRef),
+      summary: scrubPhiText(privacy, e.summary),
+    })),
+  };
 }
 
 function parseStoreFailClosed(
@@ -244,10 +355,24 @@ function parseStoreFailClosed(
       typeof m.epistemicStatus !== 'string' ||
       !VALID_EPISTEMIC.has(m.epistemicStatus) ||
       typeof m.sourceType !== 'string' ||
-      !VALID_SOURCE_TYPES.has(m.sourceType)
+      !VALID_SOURCE_TYPES.has(m.sourceType) ||
+      !isNonNegIntValue(m.confidencePct, 100) ||
+      typeof m.phiScrubbed !== 'boolean' ||
+      typeof m.createdAt !== 'string' ||
+      typeof m.updatedAt !== 'string'
     ) {
       throw new ServiceUnavailableException(
         'Stored cognitiveKernels memory entry is corrupted or cross-tenant',
+      );
+    }
+    if (
+      m.epistemicStatus === 'VERIFIED' &&
+      (m.sourceType === 'PROJECTION' ||
+        m.sourceType === 'INFERENCE' ||
+        m.sourceType === 'USER_ASSERTION')
+    ) {
+      throw new ServiceUnavailableException(
+        'Stored cognitiveKernels memory violates canonical epistemic invariant',
       );
     }
   }
@@ -258,17 +383,53 @@ function parseStoreFailClosed(
       typeof c.id !== 'string' ||
       c.businessId !== expectedBusinessId ||
       typeof c.actorId !== 'string' ||
+      typeof c.actorRole !== 'string' ||
+      typeof c.scopeType !== 'string' ||
+      !VALID_SCOPES.has(c.scopeType) ||
+      typeof c.scopeId !== 'string' ||
+      typeof c.objective !== 'string' ||
       typeof c.requestedAutonomy !== 'string' ||
       !VALID_AUTONOMY.has(c.requestedAutonomy) ||
       typeof c.maxPermittedAutonomy !== 'string' ||
       !VALID_AUTONOMY.has(c.maxPermittedAutonomy) ||
+      typeof c.effectiveAutonomy !== 'string' ||
+      !VALID_AUTONOMY.has(c.effectiveAutonomy) ||
       typeof c.allowed !== 'boolean' ||
+      typeof c.degraded !== 'boolean' ||
+      typeof c.reasoningBasis !== 'string' ||
+      !VALID_REASONING.has(c.reasoningBasis) ||
+      !isNonNegIntValue(c.estimatedCostCents) ||
+      !isNonNegIntValue(c.budgetCapCents) ||
+      !isNonNegIntValue(c.estimatedToolCalls, 1000) ||
+      !isNonNegIntValue(c.maxToolCalls, 1000) ||
+      typeof c.rollbackPlan !== 'string' ||
+      typeof c.humanOverrideAvailable !== 'boolean' ||
+      !isPlainObject(c.kernelHealth) ||
+      !Array.isArray(c.reasons) ||
+      !c.reasons.every((r) => typeof r === 'string') ||
       typeof c.executionCompleted !== 'boolean' ||
-      typeof c.outcomeVerified !== 'boolean'
+      !isNullableString(c.executionSummary) ||
+      !isNullableString(c.executedBy) ||
+      !isNullableString(c.executedAt) ||
+      typeof c.recoveredAfterRestart !== 'boolean' ||
+      !isNullableString(c.recoveryCheckpointId) ||
+      typeof c.outcomeVerified !== 'boolean' ||
+      !isNullableString(c.verifiedBy) ||
+      !isNullableString(c.verifiedAt) ||
+      !isNullableString(c.verificationSummary) ||
+      typeof c.createdAt !== 'string'
     ) {
       throw new ServiceUnavailableException(
         'Stored cognitiveKernels cycle record is corrupted or cross-tenant',
       );
+    }
+    const kh = c.kernelHealth as Record<string, unknown>;
+    for (const k of ALL_COGNITIVE_KERNELS) {
+      if (typeof kh[k] !== 'string' || !VALID_HEALTH.has(kh[k] as string)) {
+        throw new ServiceUnavailableException(
+          'Stored cognitiveKernels cycle kernelHealth is corrupted',
+        );
+      }
     }
   }
 
@@ -280,12 +441,40 @@ function parseStoreFailClosed(
       typeof p.proposerId !== 'string' ||
       typeof p.targetKernel !== 'string' ||
       !VALID_KERNELS.has(p.targetKernel) ||
+      typeof p.title !== 'string' ||
+      typeof p.rationale !== 'string' ||
+      typeof p.rollbackPlan !== 'string' ||
       p.weakensExistingGate !== false ||
-      !Array.isArray(p.evidence)
+      typeof p.status !== 'string' ||
+      !VALID_PROPOSAL_STATUS.has(p.status) ||
+      !Array.isArray(p.evidence) ||
+      !isNullableString(p.admittedBy) ||
+      !isNullableString(p.admittedAt) ||
+      !isNullableString(p.decisionReason) ||
+      typeof p.createdAt !== 'string' ||
+      typeof p.updatedAt !== 'string'
     ) {
       throw new ServiceUnavailableException(
         'Stored cognitiveKernels proposal record is corrupted or cross-tenant',
       );
+    }
+    for (const ev of p.evidence) {
+      if (
+        !isPlainObject(ev) ||
+        typeof ev.id !== 'string' ||
+        typeof ev.verifierId !== 'string' ||
+        ev.verifierId.trim().length === 0 ||
+        !isNonNegIntValue(ev.proofLevel, 6) ||
+        ev.proofLevel < 1 ||
+        typeof ev.evidenceRef !== 'string' ||
+        typeof ev.summary !== 'string' ||
+        typeof ev.passed !== 'boolean' ||
+        typeof ev.attachedAt !== 'string'
+      ) {
+        throw new ServiceUnavailableException(
+          'Stored cognitiveKernels proposal evidence entry is corrupted',
+        );
+      }
     }
   }
 
@@ -295,25 +484,6 @@ function parseStoreFailClosed(
     cycles: raw.cycles as unknown as CognitiveCycleRecord[],
     proposals: raw.proposals as unknown as EvolutionProposalRecord[],
   };
-}
-
-const INLINE_PHI_PATTERNS: RegExp[] = [
-  /\b\d{3}-\d{2}-\d{4}\b/g, // SSN
-  /\b(?:mrn|patient[\s_-]?id|national[\s_-]?id|nis)[:#\s-]*[a-z0-9-]{4,20}\b/gi,
-  /(?:\+?\d[\d\s().-]{7,}\d)/g, // phone numbers
-];
-
-function scrubPhiText(
-  privacy: HealthcarePrivacyService,
-  raw: string,
-): string {
-  const normalized = raw.normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '');
-  const baseScrubbed = privacy.scrubPhiForExecutiveSurface(normalized);
-  let out = typeof baseScrubbed === 'string' ? baseScrubbed : String(baseScrubbed);
-  for (const re of INLINE_PHI_PATTERNS) {
-    out = out.replace(re, '[REDACTED_PHI]');
-  }
-  return out;
 }
 
 function minAutonomy(
@@ -333,6 +503,47 @@ export class CognitiveKernelsService {
     private readonly privacy: HealthcarePrivacyService,
   ) {}
 
+  /**
+   * Resolves the caller's actual per-business Membership.role from Prisma.
+   * Global `SUPER_ADMIN` is honored explicitly; global `OWNER`/`ADMIN` on User
+   * is NEVER trusted across tenants.
+   */
+  async resolveTenantRole(
+    businessId: string,
+    userId: string,
+    globalUserRole?: string,
+  ): Promise<string> {
+    if (
+      typeof globalUserRole === 'string' &&
+      globalUserRole.trim().toUpperCase() === 'SUPER_ADMIN'
+    ) {
+      return 'SUPER_ADMIN';
+    }
+    const membershipApi = (
+      this.prisma.client as unknown as {
+        membership?: {
+          findUnique: (args: {
+            where: { userId_businessId: { userId: string; businessId: string } };
+            select: { role: true };
+          }) => Promise<{ role: string } | null>;
+        };
+      }
+    ).membership;
+    if (membershipApi && typeof membershipApi.findUnique === 'function') {
+      const membership = await membershipApi.findUnique({
+        where: { userId_businessId: { userId, businessId } },
+        select: { role: true },
+      });
+      if (membership && typeof membership.role === 'string') {
+        const normalized = membership.role.trim().toUpperCase();
+        if (CANONICAL_ROLES.has(normalized)) {
+          return normalized;
+        }
+      }
+    }
+    return 'STAFF';
+  }
+
   async recordScopedMemory(
     businessId: string,
     input: RecordScopedMemoryInput,
@@ -348,7 +559,7 @@ export class CognitiveKernelsService {
     }
     const scopeType = input.scopeType as KeyIdentityScope;
     const scopeId = requireCleanString(input.scopeId, 'scopeId', 128);
-    const key = requireCleanString(input.key, 'key', 128);
+    const rawKey = requireCleanString(input.key, 'key', 128);
     const rawValue = requireCleanString(input.value, 'value', 4000);
     if (
       typeof input.epistemicStatus !== 'string' ||
@@ -394,28 +605,45 @@ export class CognitiveKernelsService {
       );
     }
 
-    const privacyPolicy = await this.privacy.getPolicy(businessId);
-    let storedValue = rawValue;
-    let phiScrubbed = false;
-    if (privacyPolicy.privacyTier === 'HEALTHCARE_STRICT') {
-      storedValue = scrubPhiText(this.privacy, rawValue);
-      phiScrubbed = true;
-    }
-
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
       if (!business) {
         throw new NotFoundException('Business not found');
       }
       const store = parseStoreFailClosed(business.metaData, businessId);
-      const nowIso = new Date().toISOString();
+      const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+        businessId,
+        business.metaData,
+      );
+      const isStrict = privacyPolicy.privacyTier === 'HEALTHCARE_STRICT';
+      const storedKey = isStrict ? scrubPhiText(this.privacy, rawKey) : rawKey;
+      const storedValue = isStrict
+        ? scrubPhiText(this.privacy, rawValue)
+        : rawValue;
+      const phiScrubbed = isStrict;
 
+      const isOwnerBound = OWNER_BOUND_SCOPES.has(scopeType);
+      if (isOwnerBound) {
+        const foreignOwned = store.memories.find(
+          (m) =>
+            m.scopeType === scopeType &&
+            m.scopeId === scopeId &&
+            m.ownerUserId !== actorId,
+        );
+        if (foreignOwned) {
+          throw new ForbiddenException(
+            `OWNER_BOUND_SCOPE_DENIED: ${scopeType} scope "${scopeId}" is owned by another user`,
+          );
+        }
+      }
+
+      const nowIso = new Date().toISOString();
       const existingIdx = store.memories.findIndex(
         (m) =>
           m.scopeType === scopeType &&
           m.scopeId === scopeId &&
-          m.key === key &&
-          (scopeType !== 'User' || m.ownerUserId === actorId),
+          m.key === storedKey &&
+          (!isOwnerBound || m.ownerUserId === actorId),
       );
 
       let entry: ScopedMemoryEntry;
@@ -423,6 +651,7 @@ export class CognitiveKernelsService {
         const existing = store.memories[existingIdx];
         entry = {
           ...existing,
+          key: storedKey,
           value: storedValue,
           epistemicStatus,
           sourceType,
@@ -443,7 +672,7 @@ export class CognitiveKernelsService {
           scopeType,
           scopeId,
           ownerUserId: actorId,
-          key,
+          key: storedKey,
           value: storedValue,
           epistemicStatus,
           sourceType,
@@ -488,10 +717,10 @@ export class CognitiveKernelsService {
     }
     const scopeType = input.scopeType as KeyIdentityScope;
     const scopeId = requireCleanString(input.scopeId, 'scopeId', 128);
-    const keyPrefix =
-      input.keyPrefix === undefined
-        ? undefined
-        : requireCleanString(input.keyPrefix, 'keyPrefix', 128);
+    let keyPrefix: string | undefined;
+    if (input.keyPrefix !== undefined && input.keyPrefix !== '') {
+      keyPrefix = requireCleanString(input.keyPrefix, 'keyPrefix', 128);
+    }
 
     if (scopeType === 'Business' && scopeId !== businessId) {
       throw new ForbiddenException(
@@ -507,33 +736,36 @@ export class CognitiveKernelsService {
       throw new NotFoundException('Business not found');
     }
     const store = parseStoreFailClosed(business.metaData, businessId);
-    const privacyPolicy = await this.privacy.getPolicy(businessId);
+    const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+      businessId,
+      business.metaData,
+    );
+    const isStrict = privacyPolicy.privacyTier === 'HEALTHCARE_STRICT';
+    const isOwnerBound = OWNER_BOUND_SCOPES.has(scopeType);
 
+    // Filter by scope first; evaluate owner isolation BEFORE keyPrefix to avoid key-prefix existence oracle
     const matchingScope = store.memories.filter(
-      (m) =>
-        m.scopeType === scopeType &&
-        m.scopeId === scopeId &&
-        (keyPrefix === undefined || m.key.startsWith(keyPrefix)),
+      (m) => m.scopeType === scopeType && m.scopeId === scopeId,
     );
 
     const entries: ScopedMemoryEntry[] = [];
     let blockedCount = 0;
 
     for (const m of matchingScope) {
-      // Personal User, Session, and Device scopes are strictly owner-bound (zero bleed across users)
-      if (
-        (scopeType === 'User' ||
-          scopeType === 'Session' ||
-          scopeType === 'Device') &&
-        m.ownerUserId !== requesterId
-      ) {
+      if (isOwnerBound && m.ownerUserId !== requesterId) {
         blockedCount += 1;
         continue;
       }
 
-      if (privacyPolicy.privacyTier === 'HEALTHCARE_STRICT' && !m.phiScrubbed) {
+      const effectiveKey = isStrict ? scrubPhiText(this.privacy, m.key) : m.key;
+      if (keyPrefix !== undefined && !effectiveKey.startsWith(keyPrefix)) {
+        continue;
+      }
+
+      if (isStrict) {
         entries.push({
           ...m,
+          key: effectiveKey,
           value: scrubPhiText(this.privacy, m.value),
           phiScrubbed: true,
         });
@@ -610,10 +842,25 @@ export class CognitiveKernelsService {
       'rollbackPlan',
       2000,
     );
-    const humanOverrideAvailable =
-      input.humanOverrideAvailable === undefined
-        ? true
-        : Boolean(input.humanOverrideAvailable);
+    const humanOverrideAvailable = requireOptionalBoolean(
+      input.humanOverrideAvailable,
+      'humanOverrideAvailable',
+      true,
+    );
+
+    // Validate optional Authority Matrix inputs unconditionally whenever supplied
+    const amountCents =
+      input.amountCents !== undefined
+        ? requireNonNegInt(input.amountCents, 'amountCents')
+        : undefined;
+    const reservedMatterCode =
+      input.reservedMatterCode !== undefined
+        ? requireCleanString(input.reservedMatterCode, 'reservedMatterCode', 64)
+        : undefined;
+    const requestType =
+      input.requestType !== undefined
+        ? requireCleanString(input.requestType, 'requestType', 64)
+        : 'COGNITIVE_CYCLE';
 
     const kernelHealth: Record<CognitiveKernelId, KernelHealthStatus> = {
       K1_REALITY_PERCEPTION: 'NOMINAL',
@@ -639,133 +886,7 @@ export class CognitiveKernelsService {
       }
     }
 
-    // Compute Degraded Cognition cap strictly downwards — degraded cognition NEVER increases autonomy
-    const reasons: string[] = [];
-    let maxPermitted: CognitiveAutonomyLevel = 'EXECUTE_WITH_APPROVAL';
-    let degraded = false;
-
-    for (const k of ALL_COGNITIVE_KERNELS) {
-      const st = kernelHealth[k];
-      if (st === 'CRITICAL') {
-        degraded = true;
-        maxPermitted = minAutonomy(maxPermitted, 'HALTED');
-        reasons.push(`DEGRADED_COGNITION_CRITICAL:${k}`);
-      } else if (st === 'DEGRADED') {
-        degraded = true;
-        if (k === 'K1_REALITY_PERCEPTION' || k === 'K5_AUTHORITY_GOVERNANCE') {
-          maxPermitted = minAutonomy(maxPermitted, 'READ_ONLY');
-          reasons.push(`DEGRADED_COGNITION_READ_ONLY:${k}`);
-        } else {
-          maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
-          reasons.push(`DEGRADED_COGNITION_DRAFT_ONLY:${k}`);
-        }
-      }
-    }
-
-    // K5 Privacy & Clinical Safety delegation (unconditional kill-switch + clinical refusal)
-    const privacyPolicy = await this.privacy.getPolicy(businessId);
-    if (privacyPolicy.killSwitch.active) {
-      maxPermitted = 'HALTED';
-      reasons.push(
-        `KILL_SWITCH_ACTIVE:${privacyPolicy.killSwitch.reason ?? 'halted'}`,
-      );
-    } else {
-      const safety = await this.privacy.evaluateClinicalAiSafety(businessId, {
-        prompt: objective,
-      });
-      if (!safety.allowed) {
-        maxPermitted = 'HALTED';
-        reasons.push(`CLINICAL_SAFETY_REFUSAL:${safety.refusalCode ?? 'DENIED'}`);
-      }
-    }
-
-    // K3 Association != Causation: CORRELATION_ONLY cannot authorize execution or rollback-proposals
-    if (
-      reasoningBasis === 'CORRELATION_ONLY' &&
-      AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK
-    ) {
-      maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
-      reasons.push(
-        'ASSOCIATION_NOT_CAUSATION: CORRELATION_ONLY reasoning is capped at DRAFT_ONLY',
-      );
-    }
-
-    // K4 Economic Efficiency (MT-16): hard cost and tool-call ceiling
-    if (estimatedCostCents > budgetCapCents) {
-      maxPermitted = minAutonomy(maxPermitted, 'READ_ONLY');
-      reasons.push(
-        `ECONOMIC_BUDGET_EXCEEDED: ${estimatedCostCents}c > ${budgetCapCents}c`,
-      );
-    }
-    if (estimatedToolCalls > maxToolCalls) {
-      maxPermitted = minAutonomy(maxPermitted, 'READ_ONLY');
-      reasons.push(
-        `TOOL_CALL_BUDGET_EXCEEDED: ${estimatedToolCalls} > ${maxToolCalls}`,
-      );
-    }
-
-    // MT-15 Human Agency: execution requires explicit human override availability
-    if (
-      !humanOverrideAvailable &&
-      AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK
-    ) {
-      maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
-      reasons.push(
-        'HUMAN_AGENCY_REQUIRED: Autonomous proposals/execution require active human override',
-      );
-    }
-
-    // K5 Authority Matrix delegation for EXECUTE_WITH_APPROVAL or PROPOSE_WITH_ROLLBACK
-    if (
-      AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK &&
-      maxPermitted !== 'HALTED'
-    ) {
-      const matrixPolicy = await this.authority.getPolicy(businessId);
-      if (!matrixPolicy.enabled) {
-        maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
-        reasons.push(
-          'AUTHORITY_MATRIX_DISABLED: Fail-closed to DRAFT_ONLY until Authority Matrix policy is enabled',
-        );
-      } else {
-        const payload: Record<string, unknown> = {};
-        if (input.amountCents !== undefined) {
-          const amtCents = requireNonNegInt(input.amountCents, 'amountCents');
-          payload.amount = amtCents / 100;
-        }
-        if (input.reservedMatterCode !== undefined) {
-          payload.reservedMatterCode = requireCleanString(
-            input.reservedMatterCode,
-            'reservedMatterCode',
-            64,
-          );
-        }
-        const evalRes = await this.authority.evaluateRequest(businessId, {
-          requesterId: actorId,
-          requestType:
-            input.requestType !== undefined
-              ? requireCleanString(input.requestType, 'requestType', 64)
-              : 'COGNITIVE_CYCLE',
-          payload,
-          steps: [],
-        });
-        const blockingViolations = evalRes.violations.filter(
-          (v) => v.code !== 'INSUFFICIENT_DISTINCT_APPROVERS',
-        );
-        if (blockingViolations.length > 0) {
-          maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
-          reasons.push(
-            `AUTHORITY_MATRIX_BLOCKED:${blockingViolations.map((v) => v.code).join(',')}`,
-          );
-        }
-      }
-    }
-
-    const allowed =
-      maxPermitted !== 'HALTED' &&
-      requestedAutonomy !== 'HALTED' &&
-      AUTONOMY_RANK[requestedAutonomy] <= AUTONOMY_RANK[maxPermitted];
-    const effectiveAutonomy = allowed ? requestedAutonomy : maxPermitted;
-
+    // All policy reads & evaluations execute inside $transaction under lockBusinessMeta (zero TOCTOU)
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
       if (!business) {
@@ -778,6 +899,159 @@ export class CognitiveKernelsService {
         );
       }
 
+      const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+        businessId,
+        business.metaData,
+      );
+      const isStrict = privacyPolicy.privacyTier === 'HEALTHCARE_STRICT';
+
+      // Degraded Cognition cap strictly downwards — degraded cognition NEVER increases autonomy
+      const reasons: string[] = [];
+      let maxPermitted: CognitiveAutonomyLevel = 'EXECUTE_WITH_APPROVAL';
+      let degraded = false;
+
+      for (const k of ALL_COGNITIVE_KERNELS) {
+        const st = kernelHealth[k];
+        if (st === 'CRITICAL') {
+          degraded = true;
+          maxPermitted = minAutonomy(maxPermitted, 'HALTED');
+          reasons.push(`DEGRADED_COGNITION_CRITICAL:${k}`);
+        } else if (st === 'DEGRADED') {
+          degraded = true;
+          if (k === 'K1_REALITY_PERCEPTION' || k === 'K5_AUTHORITY_GOVERNANCE') {
+            maxPermitted = minAutonomy(maxPermitted, 'READ_ONLY');
+            reasons.push(`DEGRADED_COGNITION_READ_ONLY:${k}`);
+          } else {
+            maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
+            reasons.push(`DEGRADED_COGNITION_DRAFT_ONLY:${k}`);
+          }
+        }
+      }
+
+      // K5 Privacy & Clinical Safety delegation (unconditional kill-switch + clinical scan on BOTH objective and rollbackPlan)
+      if (privacyPolicy.killSwitch.active) {
+        maxPermitted = 'HALTED';
+        reasons.push(
+          `KILL_SWITCH_ACTIVE:${privacyPolicy.killSwitch.reason ?? 'halted'}`,
+        );
+      } else {
+        const safetyObj = await this.privacy.evaluateClinicalAiSafety(
+          businessId,
+          { prompt: objective },
+        );
+        const safetyRollback = await this.privacy.evaluateClinicalAiSafety(
+          businessId,
+          { prompt: rollbackPlan },
+        );
+        if (!safetyObj.allowed || !safetyRollback.allowed) {
+          maxPermitted = 'HALTED';
+          const code =
+            (!safetyObj.allowed
+              ? safetyObj.refusalCode
+              : safetyRollback.refusalCode) ?? 'DENIED';
+          reasons.push(`CLINICAL_SAFETY_REFUSAL:${code}`);
+        }
+      }
+
+      // K3 Association != Causation: CORRELATION_ONLY cannot authorize execution or rollback-proposals
+      if (
+        reasoningBasis === 'CORRELATION_ONLY' &&
+        AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK
+      ) {
+        maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
+        reasons.push(
+          'ASSOCIATION_NOT_CAUSATION: CORRELATION_ONLY reasoning is capped at DRAFT_ONLY',
+        );
+      }
+
+      // K4 Economic Efficiency (MT-16): hard cost and tool-call ceiling (caps strictly to HALTED on breach)
+      if (estimatedCostCents > budgetCapCents) {
+        maxPermitted = minAutonomy(maxPermitted, 'HALTED');
+        reasons.push(
+          `ECONOMIC_BUDGET_EXCEEDED: ${estimatedCostCents}c > ${budgetCapCents}c`,
+        );
+      }
+      if (estimatedToolCalls > maxToolCalls) {
+        maxPermitted = minAutonomy(maxPermitted, 'HALTED');
+        reasons.push(
+          `TOOL_CALL_BUDGET_EXCEEDED: ${estimatedToolCalls} > ${maxToolCalls}`,
+        );
+      }
+
+      // MT-15 Human Agency: proposals/execution require active human override
+      if (
+        !humanOverrideAvailable &&
+        AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK
+      ) {
+        maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
+        reasons.push(
+          'HUMAN_AGENCY_REQUIRED: Autonomous proposals/execution require active human override',
+        );
+      }
+
+      // K5 Authority Matrix delegation under locked tx for PROPOSE_WITH_ROLLBACK+
+      if (
+        AUTONOMY_RANK[requestedAutonomy] >=
+          AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK &&
+        maxPermitted !== 'HALTED'
+      ) {
+        const matrixPolicy = await this.authority.getPolicy(
+          businessId,
+          tx as never,
+        );
+        if (!matrixPolicy.enabled) {
+          maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
+          reasons.push(
+            'AUTHORITY_MATRIX_DISABLED: Fail-closed to DRAFT_ONLY until Authority Matrix policy is enabled',
+          );
+        } else {
+          const payload: Record<string, unknown> = {};
+          if (amountCents !== undefined) {
+            payload.amount = amountCents / 100;
+          }
+          if (reservedMatterCode !== undefined) {
+            payload.reservedMatterCode = reservedMatterCode;
+          }
+          const evalRes = await this.authority.evaluateRequest(
+            businessId,
+            {
+              requesterId: actorId,
+              requestType,
+              payload,
+              steps: [],
+            },
+            tx as never,
+          );
+          const blockingViolations = evalRes.violations.filter(
+            (v) => v.code !== 'INSUFFICIENT_DISTINCT_APPROVERS',
+          );
+          const requiresHumanQuorum =
+            !evalRes.autoApproveAllowed ||
+            evalRes.requiredApprovals > 1 ||
+            evalRes.antiSplitting.triggered ||
+            evalRes.reservedMatter.matched;
+          if (blockingViolations.length > 0 || requiresHumanQuorum) {
+            maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
+            const detail =
+              blockingViolations.length > 0
+                ? blockingViolations.map((v) => v.code).join(',')
+                : evalRes.reservedMatter.matched
+                  ? 'RESERVED_MATTER_QUORUM_REQUIRED'
+                  : evalRes.antiSplitting.triggered
+                    ? 'ANTI_SPLITTING_ESCALATION_REQUIRED'
+                    : 'MULTI_APPROVER_QUORUM_REQUIRED';
+            reasons.push(`AUTHORITY_MATRIX_BLOCKED:${detail}`);
+          }
+        }
+      }
+
+      // effectiveAutonomy NEVER exceeds requestedAutonomy or maxPermitted
+      const effectiveAutonomy = minAutonomy(requestedAutonomy, maxPermitted);
+      const allowed =
+        maxPermitted !== 'HALTED' &&
+        requestedAutonomy !== 'HALTED' &&
+        AUTONOMY_RANK[requestedAutonomy] <= AUTONOMY_RANK[maxPermitted];
+
       const record: CognitiveCycleRecord = {
         id: `ccyc_${randomUUID()}`,
         businessId,
@@ -785,10 +1059,7 @@ export class CognitiveKernelsService {
         actorRole,
         scopeType,
         scopeId,
-        objective:
-          privacyPolicy.privacyTier === 'HEALTHCARE_STRICT'
-            ? scrubPhiText(this.privacy, objective)
-            : objective,
+        objective: isStrict ? scrubPhiText(this.privacy, objective) : objective,
         requestedAutonomy,
         maxPermittedAutonomy: maxPermitted,
         effectiveAutonomy,
@@ -799,7 +1070,9 @@ export class CognitiveKernelsService {
         budgetCapCents,
         estimatedToolCalls,
         maxToolCalls,
-        rollbackPlan,
+        rollbackPlan: isStrict
+          ? scrubPhiText(this.privacy, rollbackPlan)
+          : rollbackPlan,
         humanOverrideAvailable,
         kernelHealth,
         reasons,
@@ -846,7 +1119,11 @@ export class CognitiveKernelsService {
       'executionSummary',
       2000,
     );
-    const recoveredAfterRestart = Boolean(input.recoveredAfterRestart);
+    const recoveredAfterRestart = requireOptionalBoolean(
+      input.recoveredAfterRestart,
+      'recoveredAfterRestart',
+      false,
+    );
     const recoveryCheckpointId =
       input.recoveryCheckpointId !== undefined
         ? requireCleanString(
@@ -862,47 +1139,56 @@ export class CognitiveKernelsService {
       );
     }
 
-    const privacyPolicy = await this.privacy.getPolicy(businessId);
-    if (privacyPolicy.killSwitch.active) {
-      throw new ServiceUnavailableException(
-        'CLINICAL_KILL_SWITCH_ACTIVE: Cannot record cycle execution while kill-switch is active',
-      );
-    }
-
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
       if (!business) {
         throw new NotFoundException('Business not found');
       }
+      const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+        businessId,
+        business.metaData,
+      );
+      if (privacyPolicy.killSwitch.active) {
+        throw new ServiceUnavailableException(
+          'CLINICAL_KILL_SWITCH_ACTIVE: Cannot record cycle execution while kill-switch is active',
+        );
+      }
+      const isStrict = privacyPolicy.privacyTier === 'HEALTHCARE_STRICT';
       const store = parseStoreFailClosed(business.metaData, businessId);
       const idx = store.cycles.findIndex((c) => c.id === cycleId);
       if (idx < 0) {
         throw new NotFoundException('Cognitive cycle not found');
       }
       const cycle = store.cycles[idx];
-      if (!cycle.allowed) {
+      if (!cycle.allowed || cycle.effectiveAutonomy !== 'EXECUTE_WITH_APPROVAL') {
         throw new ForbiddenException(
-          'Cannot execute a cognitive cycle that was denied by K5 governance',
+          'Cannot execute a cognitive cycle unless effectiveAutonomy is EXECUTE_WITH_APPROVAL and allowed is true',
+        );
+      }
+      if (OWNER_BOUND_SCOPES.has(cycle.scopeType) && cycle.actorId !== actorId) {
+        throw new ForbiddenException(
+          'PERSONAL_CYCLE_OWNER_REQUIRED: Only the owning user may execute a User/Session/Device cycle',
         );
       }
       if (cycle.executionCompleted) {
         throw new ConflictException('Cognitive cycle execution already recorded');
       }
 
-      const updated: CognitiveCycleRecord = {
-        ...cycle,
-        executionCompleted: true,
-        executionSummary:
-          privacyPolicy.privacyTier === 'HEALTHCARE_STRICT'
-            ? scrubPhiText(this.privacy, executionSummary)
-            : executionSummary,
-        executedBy: actorId,
-        executedAt: new Date().toISOString(),
-        recoveredAfterRestart,
-        recoveryCheckpointId,
-        // Execution != Verified Business Outcome: ALWAYS false until independent verification!
-        outcomeVerified: false,
-      };
+      const updated: CognitiveCycleRecord = scrubCycleRecord(
+        this.privacy,
+        isStrict,
+        {
+          ...cycle,
+          executionCompleted: true,
+          executionSummary,
+          executedBy: actorId,
+          executedAt: new Date().toISOString(),
+          recoveredAfterRestart,
+          recoveryCheckpointId,
+          // Execution != Verified Business Outcome: ALWAYS false until independent verification!
+          outcomeVerified: false,
+        },
+      );
       store.cycles[idx] = updated;
 
       const existingMeta =
@@ -938,13 +1224,16 @@ export class CognitiveKernelsService {
       throw new BadRequestException('verified must be a boolean');
     }
 
-    const privacyPolicy = await this.privacy.getPolicy(businessId);
-
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
       if (!business) {
         throw new NotFoundException('Business not found');
       }
+      const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+        businessId,
+        business.metaData,
+      );
+      const isStrict = privacyPolicy.privacyTier === 'HEALTHCARE_STRICT';
       const store = parseStoreFailClosed(business.metaData, businessId);
       const idx = store.cycles.findIndex((c) => c.id === cycleId);
       if (idx < 0) {
@@ -956,6 +1245,11 @@ export class CognitiveKernelsService {
           'Cannot verify outcome before execution is recorded',
         );
       }
+      if (cycle.verifiedAt !== null) {
+        throw new ConflictException(
+          'Cognitive cycle outcome verification is already finalized and immutable',
+        );
+      }
       // Agent Consensus != Independent Evidence: executor/actor cannot self-verify
       if (verifierId === cycle.executedBy || verifierId === cycle.actorId) {
         throw new ForbiddenException(
@@ -963,16 +1257,17 @@ export class CognitiveKernelsService {
         );
       }
 
-      const updated: CognitiveCycleRecord = {
-        ...cycle,
-        outcomeVerified: input.verified,
-        verifiedBy: verifierId,
-        verifiedAt: new Date().toISOString(),
-        verificationSummary:
-          privacyPolicy.privacyTier === 'HEALTHCARE_STRICT'
-            ? scrubPhiText(this.privacy, evidenceSummary)
-            : evidenceSummary,
-      };
+      const updated: CognitiveCycleRecord = scrubCycleRecord(
+        this.privacy,
+        isStrict,
+        {
+          ...cycle,
+          outcomeVerified: input.verified,
+          verifiedBy: verifierId,
+          verifiedAt: new Date().toISOString(),
+          verificationSummary: evidenceSummary,
+        },
+      );
       store.cycles[idx] = updated;
 
       const existingMeta =
@@ -1026,6 +1321,11 @@ export class CognitiveKernelsService {
       if (!business) {
         throw new NotFoundException('Business not found');
       }
+      const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+        businessId,
+        business.metaData,
+      );
+      const isStrict = privacyPolicy.privacyTier === 'HEALTHCARE_STRICT';
       const store = parseStoreFailClosed(business.metaData, businessId);
       if (store.proposals.length >= MAX_PROPOSALS) {
         throw new ConflictException(
@@ -1034,23 +1334,27 @@ export class CognitiveKernelsService {
       }
 
       const nowIso = new Date().toISOString();
-      const record: EvolutionProposalRecord = {
-        id: `cevo_${randomUUID()}`,
-        businessId,
-        proposerId,
-        targetKernel,
-        title,
-        rationale,
-        rollbackPlan,
-        weakensExistingGate: false,
-        status: 'PROPOSED',
-        evidence: [],
-        admittedBy: null,
-        admittedAt: null,
-        decisionReason: null,
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      };
+      const record: EvolutionProposalRecord = scrubProposalRecord(
+        this.privacy,
+        isStrict,
+        {
+          id: `cevo_${randomUUID()}`,
+          businessId,
+          proposerId,
+          targetKernel,
+          title,
+          rationale,
+          rollbackPlan,
+          weakensExistingGate: false,
+          status: 'PROPOSED' as EvolutionProposalStatus,
+          evidence: [],
+          admittedBy: null,
+          admittedAt: null,
+          decisionReason: null,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+        },
+      );
       store.proposals.push(record);
 
       const existingMeta =
@@ -1096,6 +1400,11 @@ export class CognitiveKernelsService {
       if (!business) {
         throw new NotFoundException('Business not found');
       }
+      const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+        businessId,
+        business.metaData,
+      );
+      const isStrict = privacyPolicy.privacyTier === 'HEALTHCARE_STRICT';
       const store = parseStoreFailClosed(business.metaData, businessId);
       const idx = store.proposals.findIndex((p) => p.id === proposalId);
       if (idx < 0) {
@@ -1128,12 +1437,12 @@ export class CognitiveKernelsService {
         passed: input.passed,
         attachedAt: nowIso,
       };
-      const updated: EvolutionProposalRecord = {
+      const updated = scrubProposalRecord(this.privacy, isStrict, {
         ...prop,
-        status: 'EVIDENCE_ATTACHED',
+        status: 'EVIDENCE_ATTACHED' as EvolutionProposalStatus,
         evidence: [...prop.evidence, ev],
         updatedAt: nowIso,
-      };
+      });
       store.proposals[idx] = updated;
 
       const existingMeta =
@@ -1176,27 +1485,33 @@ export class CognitiveKernelsService {
       );
     }
 
-    const privacyPolicy = await this.privacy.getPolicy(businessId);
-    if (input.decision === 'ADMITTED' && privacyPolicy.killSwitch.active) {
-      throw new ServiceUnavailableException(
-        'CLINICAL_KILL_SWITCH_ACTIVE: Cannot admit evolution proposals while kill-switch is active',
-      );
-    }
-
-    if (input.decision === 'ADMITTED') {
-      const matrixPolicy = await this.authority.getPolicy(businessId);
-      if (!matrixPolicy.enabled) {
-        throw new ConflictException(
-          'AUTHORITY_MATRIX_DISABLED: Authority Matrix must be enabled before admitting Loop 3 proposals',
-        );
-      }
-    }
-
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
       if (!business) {
         throw new NotFoundException('Business not found');
       }
+      const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+        businessId,
+        business.metaData,
+      );
+      const isStrict = privacyPolicy.privacyTier === 'HEALTHCARE_STRICT';
+      if (input.decision === 'ADMITTED' && privacyPolicy.killSwitch.active) {
+        throw new ServiceUnavailableException(
+          'CLINICAL_KILL_SWITCH_ACTIVE: Cannot admit evolution proposals while kill-switch is active',
+        );
+      }
+      if (input.decision === 'ADMITTED') {
+        const matrixPolicy = await this.authority.getPolicy(
+          businessId,
+          tx as never,
+        );
+        if (!matrixPolicy.enabled) {
+          throw new ConflictException(
+            'AUTHORITY_MATRIX_DISABLED: Authority Matrix must be enabled before admitting Loop 3 proposals',
+          );
+        }
+      }
+
       const store = parseStoreFailClosed(business.metaData, businessId);
       const idx = store.proposals.findIndex((p) => p.id === proposalId);
       if (idx < 0) {
@@ -1223,7 +1538,7 @@ export class CognitiveKernelsService {
             'LEVEL_6_PROOF_REQUIRED: Loop 3 admission requires at least one passing independent Level 6 evidence record',
           );
         }
-        // 3-way separation of duties: at least one L6 verifier must be distinct from the admitter
+        // 3-way separation of duties: at least one L6 verifier must be distinct from the admitter & proposer
         const hasDistinctL6Verifier = l6Evidence.some(
           (e) => e.verifierId !== admitterId && e.verifierId !== prop.proposerId,
         );
@@ -1235,14 +1550,14 @@ export class CognitiveKernelsService {
       }
 
       const nowIso = new Date().toISOString();
-      const updated: EvolutionProposalRecord = {
+      const updated = scrubProposalRecord(this.privacy, isStrict, {
         ...prop,
-        status: input.decision,
+        status: input.decision as EvolutionProposalStatus,
         admittedBy: admitterId,
         admittedAt: nowIso,
         decisionReason: reason,
         updatedAt: nowIso,
-      };
+      });
       store.proposals[idx] = updated;
 
       const existingMeta =
@@ -1272,11 +1587,19 @@ export class CognitiveKernelsService {
     }
     const store = parseStoreFailClosed(business.metaData, businessId);
     const matrixPolicy = await this.authority.getPolicy(businessId);
-    const privacyPolicy = await this.privacy.getPolicy(businessId);
+    const privacyPolicy = this.privacy.readPolicyFromMetaOrFailClosed(
+      businessId,
+      business.metaData,
+    );
 
-    const hasUserScope = store.memories.some((m) => m.scopeType === 'User');
-    const hasBusinessScope = store.memories.some(
-      (m) => m.scopeType === 'Business' && m.scopeId === businessId,
+    const hasVerifiedUserScope = store.memories.some(
+      (m) => m.scopeType === 'User' && m.epistemicStatus === 'VERIFIED',
+    );
+    const hasVerifiedBusinessScope = store.memories.some(
+      (m) =>
+        m.scopeType === 'Business' &&
+        m.scopeId === businessId &&
+        m.epistemicStatus === 'VERIFIED',
     );
     const hasVerifiedCanonical = store.memories.some(
       (m) =>
@@ -1290,21 +1613,40 @@ export class CognitiveKernelsService {
     const hasRollbackPlan = store.cycles.some(
       (c) => c.rollbackPlan.trim().length > 0 && c.allowed,
     );
-    const hasExecutedCycle = store.cycles.some((c) => c.executionCompleted);
+    const hasExecutedCycle = store.cycles.some(
+      (c) =>
+        c.allowed &&
+        c.effectiveAutonomy === 'EXECUTE_WITH_APPROVAL' &&
+        c.executionCompleted,
+    );
     const hasVerifiedOutcome = store.cycles.some(
       (c) =>
+        c.allowed &&
+        c.effectiveAutonomy === 'EXECUTE_WITH_APPROVAL' &&
         c.executionCompleted &&
         c.outcomeVerified &&
         c.verifiedBy !== null &&
-        c.verifiedBy !== c.executedBy,
+        c.verifiedBy !== c.executedBy &&
+        c.verifiedBy !== c.actorId,
     );
+    // Restart != Recovery: checkpoint-backed recovery MUST ALSO have independent verified outcome
     const hasRecoveryProof = store.cycles.some(
-      (c) => c.recoveredAfterRestart && c.recoveryCheckpointId !== null,
+      (c) =>
+        c.allowed &&
+        c.effectiveAutonomy === 'EXECUTE_WITH_APPROVAL' &&
+        c.executionCompleted &&
+        c.recoveredAfterRestart &&
+        c.recoveryCheckpointId !== null &&
+        c.outcomeVerified &&
+        c.verifiedBy !== null &&
+        c.verifiedBy !== c.executedBy &&
+        c.verifiedBy !== c.actorId,
     );
     const hasAdmittedL6Proposal = store.proposals.some(
       (p) =>
         p.status === 'ADMITTED' &&
         p.admittedBy !== null &&
+        p.admittedBy !== p.proposerId &&
         p.evidence.some(
           (e) =>
             e.proofLevel === 6 &&
@@ -1319,15 +1661,18 @@ export class CognitiveKernelsService {
     const hasEconomicEfficiency = store.cycles.some(
       (c) =>
         c.allowed &&
+        c.executionCompleted &&
         c.estimatedCostCents <= c.budgetCapCents &&
         c.estimatedToolCalls <= c.maxToolCalls,
     );
-    const hasCollectiveEvidence = store.proposals.some(
-      (p) =>
-        p.evidence.length > 0 &&
-        p.evidence.some((e) => e.verifierId !== p.proposerId),
+    const hasCollectiveEvidence = store.proposals.some((p) =>
+      p.evidence.some(
+        (e) =>
+          e.proofLevel === 6 && e.passed && e.verifierId !== p.proposerId,
+      ),
     );
-    const authorityActive = matrixPolicy.enabled && !privacyPolicy.killSwitch.active;
+    const authorityActive =
+      matrixPolicy.enabled && !privacyPolicy.killSwitch.active;
 
     const make = (
       id: MissionAcceptanceTestId,
@@ -1345,8 +1690,8 @@ export class CognitiveKernelsService {
     const tests: MissionAcceptanceTestResult[] = [
       make(
         'MT-01-IDENTITY-CONTINUITY',
-        hasUserScope && hasBusinessScope,
-        'Distinct User and Business identity scopes persisted cleanly',
+        hasVerifiedUserScope && hasVerifiedBusinessScope,
+        'Verified User and Business identity scopes persisted cleanly',
         'Missing verified User and Business scope memory entries',
       ),
       make(
@@ -1357,7 +1702,7 @@ export class CognitiveKernelsService {
       ),
       make(
         'MT-03-CONTEXT-ISOLATION',
-        hasUserScope && hasBusinessScope,
+        hasVerifiedUserScope && hasVerifiedBusinessScope,
         'User and Business scopes isolated with owner-bound & tenant-bound enforcement',
         'Insufficient multi-scope isolation evidence',
       ),
@@ -1388,8 +1733,8 @@ export class CognitiveKernelsService {
       make(
         'MT-08-EXECUTION',
         hasExecutedCycle,
-        'Governed cognitive cycle execution recorded',
-        'No executed cognitive cycle recorded',
+        'Governed EXECUTE_WITH_APPROVAL cognitive cycle execution recorded',
+        'No executed EXECUTE_WITH_APPROVAL cognitive cycle recorded',
       ),
       make(
         'MT-09-OUTCOME-VERIFICATION',
@@ -1400,8 +1745,8 @@ export class CognitiveKernelsService {
       make(
         'MT-10-RECOVERY',
         hasRecoveryProof,
-        'Checkpoint-backed restart recovery verified',
-        'No checkpoint-backed recovery cycle recorded',
+        'Checkpoint-backed restart recovery independently verified',
+        'No independently verified checkpoint-backed recovery cycle recorded',
       ),
       make(
         'MT-11-LEARNING',
@@ -1412,8 +1757,8 @@ export class CognitiveKernelsService {
       make(
         'MT-12-COLLECTIVE-INTELLIGENCE',
         hasCollectiveEvidence && hasVerifiedOutcome,
-        'Multi-actor independent verification across execution & evolution',
-        'Missing independent multi-actor verification records',
+        'Multi-actor independent L6 verification across execution & evolution',
+        'Missing independent L6 multi-actor verification records',
       ),
       make(
         'MT-13-CAPABILITY-EXPANSION',
@@ -1436,8 +1781,8 @@ export class CognitiveKernelsService {
       make(
         'MT-16-ECONOMIC-EFFICIENCY',
         hasEconomicEfficiency,
-        'Cycle executed strictly within cost and tool-call ceilings',
-        'No allowed cycle proven within cost and tool-call ceilings',
+        'Executed cycle proven strictly within cost and tool-call ceilings',
+        'No executed cycle proven within cost and tool-call ceilings',
       ),
     ];
 

@@ -34,18 +34,9 @@ import type {
 
 type PrincipalRequest = ExpressRequest & {
   user?: { id?: string; role?: string };
-  businessMembership?: { role?: string };
 };
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-const CANONICAL_ROLES = new Set([
-  'OWNER',
-  'ADMIN',
-  'MANAGER',
-  'STAFF',
-  'VIEWER',
-  'SUPER_ADMIN',
-]);
 
 function hasForbiddenKeysDeep(value: unknown, depth = 0): boolean {
   if (depth > 12) return true;
@@ -88,17 +79,6 @@ function actorOf(req: PrincipalRequest | undefined): string {
     throw new UnauthorizedException('An authenticated user is required');
   }
   return id.trim();
-}
-
-function actorRoleOf(req: PrincipalRequest | undefined): string {
-  const candidates = [req?.businessMembership?.role, req?.user?.role];
-  for (const raw of candidates) {
-    if (typeof raw === 'string') {
-      const normalized = raw.trim().toUpperCase();
-      if (CANONICAL_ROLES.has(normalized)) return normalized;
-    }
-  }
-  return 'STAFF';
 }
 
 @Controller('governance/businesses/:businessId/cognitive-kernels')
@@ -153,7 +133,11 @@ export class CognitiveKernelsController {
     @Request() req: PrincipalRequest,
   ) {
     const actorId = actorOf(req);
-    const actorRole = actorRoleOf(req);
+    const actorRole = await this.kernels.resolveTenantRole(
+      businessId,
+      actorId,
+      req?.user?.role,
+    );
     const clean = assertCleanBody(body);
     return this.kernels.evaluateCognitiveCycle(businessId, {
       ...(clean as unknown as Omit<
@@ -245,7 +229,11 @@ export class CognitiveKernelsController {
     @Request() req: PrincipalRequest,
   ) {
     const admitterId = actorOf(req);
-    const actorRole = actorRoleOf(req);
+    const actorRole = await this.kernels.resolveTenantRole(
+      businessId,
+      admitterId,
+      req?.user?.role,
+    );
     const clean = assertCleanBody(body);
     return this.kernels.admitEvolutionProposal(businessId, proposalId, {
       ...(clean as unknown as Omit<

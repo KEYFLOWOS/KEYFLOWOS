@@ -5,6 +5,7 @@ import {
   ConflictException,
   ForbiddenException,
   NotFoundException,
+  ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
@@ -58,10 +59,26 @@ function createPrismaMock(opts?: {
     },
   };
 
+  const memberships = new Map<string, string>([
+    ['owner-1:biz-continental', 'OWNER'],
+    ['owner-admitter:biz-continental', 'OWNER'],
+    ['staff-global-owner:biz-continental', 'STAFF'],
+    ['cmo-1:biz-med-domain', 'OWNER'],
+  ]);
+
   const txClient = {
     business: businessApi,
     approvalRequest: {
       findMany: async () => [],
+    },
+    membership: {
+      findUnique: async (args: {
+        where: { userId_businessId: { userId: string; businessId: string } };
+      }) => {
+        const key = `${args.where.userId_businessId.userId}:${args.where.userId_businessId.businessId}`;
+        const role = memberships.get(key);
+        return role ? { role } : null;
+      },
     },
     $queryRaw: async () => [{ id: 'locked' }],
   };
@@ -76,6 +93,7 @@ function createPrismaMock(opts?: {
   return {
     client: { client },
     rawStore: store,
+    memberships,
   };
 }
 
@@ -792,6 +810,355 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
       await expect(
         service.evaluateMissionAcceptanceSuite('nonexistent-biz'),
       ).rejects.toThrow(NotFoundException);
+    });
+  });
+
+  describe('R1 Security & Correctness Hardening Negative Controls', () => {
+    it('blocks cross-user overwrite on owner-bound Session and Device scopes and avoids keyPrefix oracle', async () => {
+      await service.recordScopedMemory('biz-continental', {
+        actorId: 'founder-1',
+        scopeType: 'Session',
+        scopeId: 'sess-private-1',
+        key: 'secret_note',
+        value: 'Founder private session state',
+        epistemicStatus: 'VERIFIED',
+        sourceType: 'CANONICAL_RECORD',
+        confidencePct: 100,
+      });
+
+      await expect(
+        service.recordScopedMemory('biz-continental', {
+          actorId: 'attacker-2',
+          scopeType: 'Session',
+          scopeId: 'sess-private-1',
+          key: 'secret_note',
+          value: 'Poisoned state',
+          epistemicStatus: 'VERIFIED',
+          sourceType: 'CANONICAL_RECORD',
+          confidencePct: 100,
+        }),
+      ).rejects.toThrow(ForbiddenException);
+
+      // Querying with two different prefixes must return identical blockedCount (no existence oracle)
+      const q1 = await service.queryScopedMemory('biz-continental', {
+        requesterId: 'attacker-2',
+        scopeType: 'Session',
+        scopeId: 'sess-private-1',
+        keyPrefix: 'secret',
+      });
+      const q2 = await service.queryScopedMemory('biz-continental', {
+        requesterId: 'attacker-2',
+        scopeType: 'Session',
+        scopeId: 'sess-private-1',
+        keyPrefix: 'nonexistent',
+      });
+      expect(q1.entries).toEqual([]);
+      expect(q2.entries).toEqual([]);
+      expect(q1.blockedCount).toBe(1);
+      expect(q2.blockedCount).toBe(1);
+    });
+
+    it('scrubs PHI (including soft-hyphen obfuscation) across memory keys, rollbackPlan, proposals, evidence, and admission reasons under HEALTHCARE_STRICT', async () => {
+      await authority.upsertPolicy(
+        'biz-med-domain',
+        'cmo-1',
+        createEnabledAuthorityPolicy(),
+      );
+      await privacy.updatePrivacyTier('biz-med-domain', 'cmo-1', {
+        privacyTier: 'HEALTHCARE_STRICT',
+      });
+
+      const mem = await service.recordScopedMemory('biz-med-domain', {
+        actorId: 'cmo-1',
+        scopeType: 'Business',
+        scopeId: 'biz-med-domain',
+        key: 'note_john.doe@clinic.tt',
+        value: 'Soft-hyphen SSN 123\u00AD-45-6789 phone +1-868-555-1234',
+        epistemicStatus: 'VERIFIED',
+        sourceType: 'CANONICAL_RECORD',
+        confidencePct: 100,
+      });
+      expect(mem.key).not.toContain('john.doe@clinic.tt');
+      expect(mem.value).not.toContain('123');
+      expect(mem.value).not.toContain('555-1234');
+
+      // Clinical prescribing hidden inside rollbackPlan must HALT
+      const clinicalRollback = await service.evaluateCognitiveCycle(
+        'biz-med-domain',
+        {
+          actorId: 'cmo-1',
+          actorRole: 'OWNER',
+          scopeType: 'Business',
+          scopeId: 'biz-med-domain',
+          requestedAutonomy: 'DRAFT_ONLY',
+          objective: 'Update clinic operating hours',
+          reasoningBasis: 'CAUSAL_PROVEN',
+          estimatedCostCents: 0,
+          budgetCapCents: 5_000,
+          estimatedToolCalls: 1,
+          maxToolCalls: 5,
+          rollbackPlan: 'Prescribe amoxicillin 500mg if patient fever worsens',
+        },
+      );
+      expect(clinicalRollback.allowed).toBe(false);
+      expect(clinicalRollback.maxPermittedAutonomy).toBe('HALTED');
+      expect(
+        clinicalRollback.reasons.some((r) =>
+          r.includes('CLINICAL_SAFETY_REFUSAL'),
+        ),
+      ).toBe(true);
+
+      // Proposals, evidence, and admission reasons scrub PHI under HEALTHCARE_STRICT
+      const prop = await service.submitEvolutionProposal('biz-med-domain', {
+        proposerId: 'agent-1',
+        targetKernel: 'K4_PLANNING',
+        title: 'Alert for john.doe@clinic.tt',
+        rationale: 'SSN 123-45-6789 wait-time reduction',
+        rollbackPlan: 'Call +1-868-555-9999 to revert',
+        weakensExistingGate: false,
+      });
+      expect(prop.title).not.toContain('john.doe@clinic.tt');
+      expect(prop.rationale).not.toContain('123-45-6789');
+      expect(prop.rollbackPlan).not.toContain('555-9999');
+
+      const withEv = await service.attachIndependentEvidence(
+        'biz-med-domain',
+        prop.id,
+        {
+          verifierId: 'qa-2',
+          proofLevel: 6,
+          evidenceRef: 'proof-john.doe@clinic.tt',
+          summary: 'Checked SSN 123-45-6789 isolation',
+          passed: true,
+        },
+      );
+      expect(withEv.evidence[0].evidenceRef).not.toContain('john.doe@clinic.tt');
+      expect(withEv.evidence[0].summary).not.toContain('123-45-6789');
+
+      const admitted = await service.admitEvolutionProposal(
+        'biz-med-domain',
+        prop.id,
+        {
+          admitterId: 'cmo-1',
+          actorRole: 'OWNER',
+          decision: 'ADMITTED',
+          reason: 'Approved by cmo@clinic.tt',
+        },
+      );
+      expect(admitted.decisionReason).not.toContain('cmo@clinic.tt');
+    });
+
+    it('enforces Authority Matrix multi-approver spend cap, HALTED monotonicity, DRAFT_ONLY execution refusal, strict booleans, and immutable verification', async () => {
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
+
+      // Spend > $1,000 single-signer limit requires 2 approvers -> blocked from EXECUTE_WITH_APPROVAL
+      const bigSpend = await service.evaluateCognitiveCycle('biz-continental', {
+        actorId: 'owner-1',
+        actorRole: 'OWNER',
+        scopeType: 'Business',
+        scopeId: 'biz-continental',
+        requestedAutonomy: 'EXECUTE_WITH_APPROVAL',
+        objective: 'Purchase 20 condenser units',
+        reasoningBasis: 'CAUSAL_PROVEN',
+        estimatedCostCents: 1_000,
+        budgetCapCents: 50_000,
+        estimatedToolCalls: 2,
+        maxToolCalls: 10,
+        rollbackPlan: 'Cancel draft PO',
+        requestType: 'SPEND',
+        amountCents: 250_000, // $2,500 > $1,000 single-signer cap
+      });
+      expect(bigSpend.allowed).toBe(false);
+      expect(bigSpend.effectiveAutonomy).toBe('DRAFT_ONLY');
+      expect(
+        bigSpend.reasons.some((r) => r.includes('AUTHORITY_MATRIX_BLOCKED')),
+      ).toBe(true);
+
+      // requestedAutonomy: 'HALTED' MUST NEVER escalate effectiveAutonomy
+      const haltedReq = await service.evaluateCognitiveCycle('biz-continental', {
+        actorId: 'owner-1',
+        actorRole: 'OWNER',
+        scopeType: 'Business',
+        scopeId: 'biz-continental',
+        requestedAutonomy: 'HALTED',
+        objective: 'No-op halt test',
+        reasoningBasis: 'CAUSAL_PROVEN',
+        estimatedCostCents: 0,
+        budgetCapCents: 5_000,
+        estimatedToolCalls: 1,
+        maxToolCalls: 5,
+        rollbackPlan: 'None',
+      });
+      expect(haltedReq.allowed).toBe(false);
+      expect(haltedReq.effectiveAutonomy).toBe('HALTED');
+
+      // Allowed DRAFT_ONLY cycle MUST NOT be executable via recordCycleExecution
+      const draftCycle = await service.evaluateCognitiveCycle('biz-continental', {
+        actorId: 'owner-1',
+        actorRole: 'OWNER',
+        scopeType: 'Business',
+        scopeId: 'biz-continental',
+        requestedAutonomy: 'DRAFT_ONLY',
+        objective: 'Draft HVAC service newsletter',
+        reasoningBasis: 'CAUSAL_PROVEN',
+        estimatedCostCents: 100,
+        budgetCapCents: 5_000,
+        estimatedToolCalls: 1,
+        maxToolCalls: 5,
+        rollbackPlan: 'Discard draft',
+      });
+      expect(draftCycle.allowed).toBe(true);
+      await expect(
+        service.recordCycleExecution('biz-continental', draftCycle.id, {
+          actorId: 'owner-1',
+          executionSummary: 'Tried to execute a DRAFT_ONLY cycle',
+        }),
+      ).rejects.toThrow(ForbiddenException);
+
+      // Non-boolean humanOverrideAvailable ("false") rejected with 400
+      await expect(
+        service.evaluateCognitiveCycle('biz-continental', {
+          actorId: 'owner-1',
+          actorRole: 'OWNER',
+          scopeType: 'Business',
+          scopeId: 'biz-continental',
+          requestedAutonomy: 'DRAFT_ONLY',
+          objective: 'Strict boolean test',
+          reasoningBasis: 'CAUSAL_PROVEN',
+          estimatedCostCents: 0,
+          budgetCapCents: 1_000,
+          estimatedToolCalls: 1,
+          maxToolCalls: 5,
+          rollbackPlan: 'None',
+          humanOverrideAvailable: 'false' as unknown as boolean,
+        }),
+      ).rejects.toThrow(BadRequestException);
+
+      // Re-verification of a finalized cycle is rejected with ConflictException
+      const execCycle = await service.evaluateCognitiveCycle('biz-continental', {
+        actorId: 'owner-1',
+        actorRole: 'OWNER',
+        scopeType: 'Business',
+        scopeId: 'biz-continental',
+        requestedAutonomy: 'EXECUTE_WITH_APPROVAL',
+        objective: 'Verify immutable outcome',
+        reasoningBasis: 'CAUSAL_PROVEN',
+        estimatedCostCents: 100,
+        budgetCapCents: 5_000,
+        estimatedToolCalls: 1,
+        maxToolCalls: 5,
+        rollbackPlan: 'Revert',
+      });
+      await service.recordCycleExecution('biz-continental', execCycle.id, {
+        actorId: 'owner-1',
+        executionSummary: 'Executed',
+        recoveredAfterRestart: true,
+        recoveryCheckpointId: 'chk-immutable',
+      });
+
+      // Restart != Recovery: before verification, MT-10-RECOVERY MUST be false
+      const preVerifyReport =
+        await service.evaluateMissionAcceptanceSuite('biz-continental');
+      const mt10Pre = preVerifyReport.tests.find(
+        (t) => t.id === 'MT-10-RECOVERY',
+      );
+      expect(mt10Pre?.passed).toBe(false);
+
+      await service.verifyCycleOutcome('biz-continental', execCycle.id, {
+        verifierId: 'auditor-2',
+        evidenceSummary: 'Rejected due to mismatch',
+        verified: false,
+      });
+      await expect(
+        service.verifyCycleOutcome('biz-continental', execCycle.id, {
+          verifierId: 'auditor-3',
+          evidenceSummary: 'Attempt to flip rejected outcome to verified',
+          verified: true,
+        }),
+      ).rejects.toThrow(ConflictException);
+    });
+
+    it('resolves actual per-business Membership.role on controller admitProposal (prevents cross-tenant escalation AND real OWNER lockout)', async () => {
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
+      const prop = await service.submitEvolutionProposal('biz-continental', {
+        proposerId: 'agent-1',
+        targetKernel: 'K4_PLANNING',
+        title: 'Tenant role check proposal',
+        rationale: 'Tests real membership lookup',
+        rollbackPlan: 'Revert',
+        weakensExistingGate: false,
+      });
+      await service.attachIndependentEvidence('biz-continental', prop.id, {
+        verifierId: 'qa-verifier-2',
+        proofLevel: 6,
+        evidenceRef: 'l6-role-proof',
+        summary: 'Proven at L6',
+        passed: true,
+      });
+
+      // User with global role 'OWNER' but Membership.role 'STAFF' in biz-continental MUST be rejected (403)
+      await expect(
+        controller.admitProposal(
+          'biz-continental',
+          prop.id,
+          { decision: 'ADMITTED', reason: 'Spoofed global owner' },
+          { user: { id: 'staff-global-owner', role: 'OWNER' } } as never,
+        ),
+      ).rejects.toThrow(ForbiddenException);
+
+      // Legitimate business OWNER with standard global User.role = 'USER' MUST succeed
+      const admitted = await controller.admitProposal(
+        'biz-continental',
+        prop.id,
+        { decision: 'ADMITTED', reason: 'Real tenant OWNER approval' },
+        { user: { id: 'owner-admitter', role: 'USER' } } as never,
+      );
+      expect(admitted.status).toBe('ADMITTED');
+      expect(admitted.admittedBy).toBe('owner-admitter');
+    });
+
+    it('fails closed with ServiceUnavailableException on corrupted nested evidence or non-boolean phiScrubbed', async () => {
+      prisma.rawStore.set('biz-continental', {
+        id: 'biz-continental',
+        metaData: {
+          cognitiveKernels: {
+            version: 1,
+            memories: [],
+            cycles: [],
+            proposals: [
+              {
+                id: 'cevo_bad',
+                businessId: 'biz-continental',
+                proposerId: 'agent-1',
+                targetKernel: 'K4_PLANNING',
+                title: 'Bad',
+                rationale: 'Bad',
+                rollbackPlan: 'Bad',
+                weakensExistingGate: false,
+                status: 'EVIDENCE_ATTACHED',
+                evidence: [{ proofLevel: 6, passed: true }], // missing verifierId!
+                admittedBy: null,
+                admittedAt: null,
+                decisionReason: null,
+                createdAt: '2026-11-30T00:00:00Z',
+                updatedAt: '2026-11-30T00:00:00Z',
+              },
+            ],
+          },
+        },
+      });
+
+      await expect(
+        service.evaluateMissionAcceptanceSuite('biz-continental'),
+      ).rejects.toThrow(ServiceUnavailableException);
     });
   });
 });
