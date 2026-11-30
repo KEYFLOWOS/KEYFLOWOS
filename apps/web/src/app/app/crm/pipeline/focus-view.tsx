@@ -139,6 +139,7 @@ export function FocusView({
                 <ContactCard
                   contact={contact}
                   onClick={() => onViewContact(contact.id)}
+                  openOnKey
                 />
               </motion.div>
             ))}
@@ -166,6 +167,7 @@ export function FocusView({
                 <ContactCard
                   contact={contact}
                   onClick={() => onViewContact(contact.id)}
+                  openOnKey
                 />
               </motion.div>
             ))}

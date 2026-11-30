@@ -208,7 +208,8 @@ function ByContactPanel({ report }: { report: RevenueByContactReport }) {
         ])}
         onRowClick={(idx) => {
           const cid = top[idx]?.contactId;
-          if (cid) router.push(`/app/contacts/${cid}`);
+          // P347 R2 (a missed door): the customer's page. It named /app/contacts/<id>, a route that does not exist.
+          if (cid) router.push(`/app/crm/contacts/${encodeURIComponent(cid)}`);
         }}
         emptyText="No paid invoices in this period."
       />

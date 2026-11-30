@@ -201,22 +201,29 @@ export function ContactDetailInfo({
     if (!contact.segment) return;
     router.push(`/app/crm/contacts?segment=${encodeURIComponent(contact.segment)}`);
   };
+  const contactPage = (id: string) => `/app/crm/contacts/${encodeURIComponent(id)}`;
+  /** A related customer: selected in the panel that offers it (the Customers page), else their own page. */
+  const openRelatedContact = (id: string) => {
+    if (onSelectRelatedContact) onSelectRelatedContact(id);
+    else router.push(contactPage(id));
+  };
   const handleReferredByClick = () => {
     if (!referredBy && !referredById) return;
     if (referredById && onSelectRelatedContact) {
       onSelectRelatedContact(referredById);
       return;
     }
+    // FU-CONTACTS-OPEN-DOORS: with no panel to select in, the referrer's own page (nothing reads ?contactId=).
     if (referredById) {
-      router.push(`/app/crm/contacts?contactId=${encodeURIComponent(referredById)}`);
+      router.push(contactPage(referredById));
       return;
     }
     const match = relatedContacts?.find((rc) => {
       const name = `${rc.firstName ?? ""} ${rc.lastName ?? ""}`.trim().toLowerCase();
       return name && name === (referredBy ?? "").toLowerCase();
     });
-    if (match && onSelectRelatedContact) {
-      onSelectRelatedContact(match.id);
+    if (match) {
+      openRelatedContact(match.id);
     } else if (referredBy) {
       router.push(`/app/crm/contacts?search=${encodeURIComponent(referredBy)}`);
     }
@@ -539,7 +546,7 @@ export function ContactDetailInfo({
                     return (
                       <button
                         key={rc.id}
-                        onClick={() => onSelectRelatedContact?.(rc.id)}
+                        onClick={() => openRelatedContact(rc.id)}
                         className="w-full flex items-center gap-2 p-1.5 rounded-md hover:bg-muted/30 transition-colors text-left"
                       >
                         <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-semibold text-muted-foreground shrink-0">
