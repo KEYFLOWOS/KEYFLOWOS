@@ -738,6 +738,9 @@ export class AuthorityMatrixService {
       if (!Number.isInteger(tier.requiredApprovals) || tier.requiredApprovals < 1) {
         throw new BadRequestException(`spendTiers[${idx}].requiredApprovals must be an integer >= 1`);
       }
+      if (tier.requiredApproverIds !== undefined && !Array.isArray(tier.requiredApproverIds)) {
+        throw new BadRequestException(`spendTiers[${idx}].requiredApproverIds must be an array`);
+      }
       const requiredApproverIds = tier.requiredApproverIds ? extractStringArray(tier.requiredApproverIds) : undefined;
       return {
         id: normalizeId(tier.id) ?? `tier-${idx + 1}`,
@@ -788,6 +791,9 @@ export class AuthorityMatrixService {
           `reservedMatters[${idx}].quorumCount must be an integer >= 2 for dual/multi-party reserved matters`,
         );
       }
+      if (matter.requiredApproverIds !== undefined && !Array.isArray(matter.requiredApproverIds)) {
+        throw new BadRequestException(`reservedMatters[${idx}].requiredApproverIds must be an array`);
+      }
       const requiredApproverIds = extractStringArray(matter.requiredApproverIds);
       if (requiredApproverIds.length > 0 && requiredApproverIds.length < matter.quorumCount) {
         throw new BadRequestException(
@@ -835,18 +841,52 @@ export class AuthorityMatrixService {
     businessId: string,
     stored: Partial<AuthorityMatrixPolicy>,
   ): AuthorityMatrixPolicy {
+    const isPlainObj = (v: unknown): v is Record<string, unknown> =>
+      typeof v === 'object' && v !== null && !Array.isArray(v);
+
     if (stored.enabled === false) {
       try {
         const defaults = createDefaultAuthorityMatrixPolicy();
         return this.validatePolicy({
           ...defaults,
           ...stored,
-          antiSplitting: { ...defaults.antiSplitting, ...(stored.antiSplitting ?? {}) },
-          conflictOfInterest: { ...defaults.conflictOfInterest, ...(stored.conflictOfInterest ?? {}) },
+          antiSplitting: isPlainObj(stored.antiSplitting)
+            ? { ...defaults.antiSplitting, ...stored.antiSplitting }
+            : defaults.antiSplitting,
+          conflictOfInterest: isPlainObj(stored.conflictOfInterest)
+            ? { ...defaults.conflictOfInterest, ...stored.conflictOfInterest }
+            : defaults.conflictOfInterest,
         });
       } catch {
         return createDefaultAuthorityMatrixPolicy();
       }
+    }
+
+    if (stored.enabled !== true) {
+      this.logger.error(
+        `Corrupted authorityMatrix policy on business ${businessId} — failing closed: enabled must be boolean`,
+      );
+      throw new ServiceUnavailableException(
+        'Authority Matrix configuration is corrupted; governed approvals are halted fail-closed',
+      );
+    }
+
+    if (stored.antiSplitting !== undefined && !isPlainObj(stored.antiSplitting)) {
+      this.logger.error(
+        `Corrupted authorityMatrix policy on business ${businessId} — failing closed: antiSplitting must be a plain object`,
+      );
+      throw new ServiceUnavailableException(
+        'Authority Matrix configuration is corrupted; governed approvals are halted fail-closed',
+      );
+    }
+
+    if (stored.conflictOfInterest !== undefined && !isPlainObj(stored.conflictOfInterest)) {
+      this.logger.error(
+        `Corrupted authorityMatrix policy on business ${businessId} — failing closed: conflictOfInterest must be a plain object`,
+      );
+      throw new ServiceUnavailableException(
+        'Authority Matrix configuration is corrupted; governed approvals are halted fail-closed',
+      );
     }
 
     try {
@@ -854,8 +894,14 @@ export class AuthorityMatrixService {
       return this.validatePolicy({
         ...defaults,
         ...stored,
-        antiSplitting: { ...defaults.antiSplitting, ...(stored.antiSplitting ?? {}) },
-        conflictOfInterest: { ...defaults.conflictOfInterest, ...(stored.conflictOfInterest ?? {}) },
+        antiSplitting: {
+          ...defaults.antiSplitting,
+          ...(stored.antiSplitting ?? {}),
+        },
+        conflictOfInterest: {
+          ...defaults.conflictOfInterest,
+          ...(stored.conflictOfInterest ?? {}),
+        },
       });
     } catch (err: unknown) {
       this.logger.error(

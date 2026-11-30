@@ -123,6 +123,10 @@ export class ApprovalRequestService {
   }
 
   async createRequest(input: CreateApprovalRequestInput) {
+    const normalizedRequesterId = typeof input.requesterId === 'string' ? input.requesterId.trim() : '';
+    if (!normalizedRequesterId) {
+      throw new BadRequestException('requesterId must be a non-empty string');
+    }
     if (!input.steps || input.steps.length === 0) {
       throw new BadRequestException('At least one approval step is required');
     }
@@ -159,7 +163,7 @@ export class ApprovalRequestService {
         const evaluation = await this.authorityMatrix.evaluateRequest(
           input.businessId,
           {
-            requesterId: input.requesterId,
+            requesterId: normalizedRequesterId,
             requestType: input.requestType,
             payload: effectivePayload ?? undefined,
             steps: sortedSteps,
@@ -200,7 +204,7 @@ export class ApprovalRequestService {
           data: {
             businessId: input.businessId,
             requestType: input.requestType,
-            requesterId: input.requesterId,
+            requesterId: normalizedRequesterId,
             title: input.title,
             description: input.description,
             payload: effectivePayload as any,
@@ -230,7 +234,7 @@ export class ApprovalRequestService {
         data: {
           businessId: input.businessId,
           requestType: input.requestType,
-          requesterId: input.requesterId,
+          requesterId: normalizedRequesterId,
           title: input.title,
           description: input.description,
           payload: effectivePayload as any,
@@ -262,7 +266,7 @@ export class ApprovalRequestService {
 
     this.emitEvent(input.businessId, 'approval.created', request);
 
-    await this.shadowMigrateToProposal(request, input);
+    await this.shadowMigrateToProposal(request, { ...input, requesterId: normalizedRequesterId });
 
     return request;
   }
@@ -366,7 +370,8 @@ export class ApprovalRequestService {
     );
 
     if (!currentStep) throw new BadRequestException('No pending step found');
-    if (currentStep.approverId.trim() !== input.approverId.trim()) {
+    const normalizedApproverId = typeof input.approverId === 'string' ? input.approverId.trim() : '';
+    if (!normalizedApproverId || currentStep.approverId.trim() !== normalizedApproverId) {
       throw new BadRequestException('Only the assigned approver can delegate');
     }
 
@@ -453,6 +458,9 @@ export class ApprovalRequestService {
   }
 
   async getPendingForUser(businessId: string, userId: string) {
+    const normalizedUserId = typeof userId === 'string' ? userId.trim() : '';
+    if (!normalizedUserId) return [];
+
     const requests = await this.prisma.client.approvalRequest.findMany({
       where: {
         businessId,
@@ -460,7 +468,7 @@ export class ApprovalRequestService {
         steps: {
           some: {
             status: { in: ['pending', 'delegated'] },
-            OR: [{ approverId: userId }, { delegatedTo: userId }],
+            OR: [{ approverId: normalizedUserId }, { delegatedTo: normalizedUserId }],
           },
         },
       },
@@ -473,9 +481,13 @@ export class ApprovalRequestService {
       const currentStep = req.steps.find((s) => s.stepOrder === req.currentStep);
       if (!currentStep) return false;
       if (currentStep.status === 'delegated') {
-        return currentStep.delegatedTo === userId;
+        return currentStep.delegatedTo?.trim() === normalizedUserId;
       }
-      return currentStep.status === 'pending' && (currentStep.approverId === userId || currentStep.delegatedTo === userId);
+      return (
+        currentStep.status === 'pending' &&
+        (currentStep.approverId.trim() === normalizedUserId ||
+          currentStep.delegatedTo?.trim() === normalizedUserId)
+      );
     });
   }
 

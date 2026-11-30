@@ -580,5 +580,45 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
       'biz_med',
       expect.objectContaining({ requesterId: 'actor_self' }),
     );
+
+    // 10. R2 fail-closed corruption checks: missing/non-boolean enabled, non-object antiSplitting, non-array requiredApproverIds, and blank/untrimmed requesterId
+    for (const badMeta of [
+      {},
+      { enabled: null },
+      { enabled: true, antiSplitting: [] },
+      { enabled: true, conflictOfInterest: 'bad' },
+      { enabled: true, reservedMatters: [{ code: 'eq', label: 'Eq', quorumCount: 2, requiredApproverIds: 'founder_a' }] },
+    ]) {
+      const badPrisma = {
+        client: {
+          business: {
+            findUnique: vi.fn(async () => ({ id: 'biz_bad', metaData: { authorityMatrix: badMeta } })),
+          },
+        },
+      } as any;
+      const badMatrix = new AuthorityMatrixService(badPrisma, { emit: vi.fn() } as any);
+      await expect(badMatrix.getPolicy('biz_bad')).rejects.toThrow(/corrupted|fail-closed/i);
+    }
+
+    await expect(
+      approvals.createRequest({
+        businessId: 'biz_med',
+        requesterId: '   ',
+        requestType: 'expense',
+        title: 'Blank requester',
+        payload: { amount: 10 },
+        steps: [{ stepOrder: 1, approverId: 'founder_a' }],
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    const trimmedReq: any = await approvals.createRequest({
+      businessId: 'biz_med',
+      requesterId: '  ops_mgr  ',
+      requestType: 'expense',
+      title: 'Trimmed requester',
+      payload: { amount: 10 },
+      steps: [{ stepOrder: 1, approverId: '  founder_a  ' }],
+    });
+    expect(trimmedReq.requesterId).toBe('ops_mgr');
   });
 });
