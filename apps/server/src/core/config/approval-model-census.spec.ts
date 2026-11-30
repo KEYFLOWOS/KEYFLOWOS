@@ -904,4 +904,456 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
     const diffRemoved = evaluateRegistryAgainstWriters(scannedReal.writers, withoutOne);
     expect(diffRemoved.unregistered.some((u) => u.startsWith(writerKey(removed)))).toBe(true);
   });
+
+  // ── IA-012 AST-based boundary & approval-clearer enforcement ───────────────
+  interface BoundaryAuditFile {
+    relPath: string;
+    sourceText: string;
+  }
+
+  function isAdmitGovernedEffectCall(node: ts.CallExpression): boolean {
+    const expr = unwrapExpr(node.expression);
+    if (ts.isIdentifier(expr) && expr.text === 'admitGovernedEffect') return true;
+    if (ts.isPropertyAccessExpression(expr) && expr.name.text === 'admitGovernedEffect') return true;
+    return false;
+  }
+
+  function isInsideAdmitGovernedEffectCallback(node: ts.Node): boolean {
+    let cur: ts.Node | undefined = node;
+    while (cur) {
+      const parent = cur.parent;
+      if (parent && ts.isCallExpression(parent) && isAdmitGovernedEffectCall(parent)) {
+        const cb = parent.arguments[4];
+        if (cb && cur === cb && (ts.isArrowFunction(cb) || ts.isFunctionExpression(cb))) {
+          return true;
+        }
+      }
+      cur = parent;
+    }
+    return false;
+  }
+
+  function enclosingMethodName(node: ts.Node): string {
+    let cur: ts.Node | undefined = node.parent;
+    while (cur) {
+      if (ts.isMethodDeclaration(cur) && cur.name) {
+        return ts.isIdentifier(cur.name) ? cur.name.text : cur.name.getText();
+      }
+      if (ts.isFunctionDeclaration(cur) && cur.name) {
+        return cur.name.text;
+      }
+      if (ts.isVariableDeclaration(cur) && ts.isIdentifier(cur.name) && cur.initializer &&
+          (ts.isArrowFunction(cur.initializer) || ts.isFunctionExpression(cur.initializer))) {
+        return cur.name.text;
+      }
+      cur = cur.parent;
+    }
+    return '<top-level>';
+  }
+
+  function getCallMemberChain(expr: ts.Expression): string[] {
+    const u = unwrapExpr(expr);
+    if (ts.isIdentifier(u)) return [u.text];
+    if (ts.isPropertyAccessExpression(u)) {
+      return [...getCallMemberChain(u.expression), u.name.text];
+    }
+    return [];
+  }
+
+  function objectLiteralPropString(obj: ts.ObjectLiteralExpression, propName: string): string | null {
+    for (const prop of obj.properties) {
+      if (!ts.isPropertyAssignment(prop)) continue;
+      const name = ts.isIdentifier(prop.name)
+        ? prop.name.text
+        : ts.isStringLiteral(prop.name)
+          ? prop.name.text
+          : null;
+      if (name !== propName) continue;
+      const val = unwrapExpr(prop.initializer);
+      if (ts.isStringLiteral(val) || ts.isNoSubstitutionTemplateLiteral(val)) {
+        return val.text;
+      }
+    }
+    return null;
+  }
+
+  function objectLiteralPropNode(obj: ts.ObjectLiteralExpression, propName: string): ts.Expression | null {
+    for (const prop of obj.properties) {
+      if (!ts.isPropertyAssignment(prop)) continue;
+      const name = ts.isIdentifier(prop.name)
+        ? prop.name.text
+        : ts.isStringLiteral(prop.name)
+          ? prop.name.text
+          : null;
+      if (name === propName) return unwrapExpr(prop.initializer);
+    }
+    return null;
+  }
+
+  /**
+   * Builds per-file method call graph for `this.<helper>()` calls so we know which
+   * private helpers are invoked EXCLUSIVELY inside an `admitGovernedEffect(...)`
+   * callback (transitively) vs called unbound from outside.
+   */
+  function buildBoundHelperSet(sf: ts.SourceFile): Set<string> {
+    const calledInside = new Set<string>();
+    const calledOutside = new Set<string>();
+    const callEdges = new Map<string, Set<string>>();
+
+    const visit = (node: ts.Node) => {
+      if (ts.isCallExpression(node)) {
+        const expr = unwrapExpr(node.expression);
+        if (ts.isPropertyAccessExpression(expr) && expr.expression.kind === ts.SyntaxKind.ThisKeyword) {
+          const target = expr.name.text;
+          const caller = enclosingMethodName(node);
+          if (isInsideAdmitGovernedEffectCallback(node)) {
+            calledInside.add(target);
+          } else {
+            const set = callEdges.get(target) ?? new Set<string>();
+            set.add(caller);
+            callEdges.set(target, set);
+            calledOutside.add(target);
+          }
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+
+    // Fixed-point: a helper is strictly boundary-guarded if it is called inside
+    // admitGovernedEffect AND every outside caller is itself strictly boundary-guarded.
+    const bound = new Set<string>();
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const fn of new Set([...calledInside, ...callEdges.keys()])) {
+        if (bound.has(fn)) continue;
+        const outsideCallers = callEdges.get(fn);
+        const hasInside = calledInside.has(fn);
+        if (!hasInside && (!outsideCallers || outsideCallers.size === 0)) continue;
+        const allOutsideBound =
+          !outsideCallers || [...outsideCallers].every((c) => bound.has(c));
+        if ((hasInside || (outsideCallers && outsideCallers.size > 0)) && allOutsideBound) {
+          bound.add(fn);
+          changed = true;
+        }
+      }
+    }
+    void calledOutside;
+    return bound;
+  }
+
+  /**
+   * Dynamic AST scan over ALL server source files (not a fixed list):
+   * detects governed KEY/voice/proactive/intake side-effect calls that execute
+   * outside a real `admitGovernedEffect(...)` callback. Comments and string
+   * literals are ignored by the TypeScript AST.
+   */
+  function auditGovernedEffectBindings(files: readonly BoundaryAuditFile[]): string[] {
+    const violations: string[] = [];
+
+    for (const { relPath, sourceText } of files) {
+      const sf = ts.createSourceFile(relPath, sourceText, ts.ScriptTarget.Latest, true);
+      const boundHelpers = buildBoundHelperSet(sf);
+
+      const isBoundNode = (node: ts.Node): boolean => {
+        if (isInsideAdmitGovernedEffectCallback(node)) return true;
+        const method = enclosingMethodName(node);
+        return boundHelpers.has(method);
+      };
+
+      const recordIfUnbound = (node: ts.Node, label: string) => {
+        if (!isBoundNode(node)) {
+          const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+          violations.push(`${relPath}#${enclosingMethodName(node)}@L${line}: unbound ${label}`);
+        }
+      };
+
+      const visit = (node: ts.Node) => {
+        if (ts.isCallExpression(node)) {
+          const chain = getCallMemberChain(node.expression);
+          const last = chain[chain.length - 1] ?? '';
+          const prev = chain[chain.length - 2] ?? '';
+
+          // 1. Outbound Twilio voice calls anywhere in phone-voice
+          if (relPath.includes('/phone-voice/') && prev === 'calls' && last === 'create') {
+            recordIfUnbound(node, 'twilio calls.create');
+          }
+
+          // 2. Proactive watcher eventBus.publish anywhere in apps/server/src
+          if (prev === 'eventBus' && last === 'publish') {
+            const arg0 = node.arguments[0] ? unwrapExpr(node.arguments[0]) : null;
+            if (arg0 && ts.isObjectLiteralExpression(arg0) && objectLiteralPropString(arg0, 'source') === 'proactive_watcher') {
+              recordIfUnbound(node, 'proactive_watcher eventBus.publish');
+            }
+          }
+
+          // 3. Proactive momentum sweep anywhere in apps/server/src
+          if (prev === 'momentumService' && last === 'runDailySweep') {
+            recordIfUnbound(node, 'momentumService.runDailySweep');
+          }
+
+          // 4. Proactive digest broadcast in key-cortex
+          if (relPath.includes('/key-cortex/') && prev === 'communications' && last === 'sendBroadcast') {
+            recordIfUnbound(node, 'key-cortex communications.sendBroadcast');
+          }
+
+          // 5. Pro-auto monitor tool auto-execution anywhere in apps/server/src
+          if (last === 'autoExecuteToolForMonitoring') {
+            recordIfUnbound(node, 'autoExecuteToolForMonitoring');
+          }
+
+          // 6. Delegation loop executors in delegation-loop.service.ts
+          if (
+            relPath.endsWith('/delegation-loop.service.ts') &&
+            ['runPaymentRecovery', 'runLeadReactivation', 'runPostPurchase', 'runBookingPrep', 'runWeeklyHygiene'].includes(last)
+          ) {
+            recordIfUnbound(node, `delegation loop ${last}`);
+          }
+
+          // 7. Intake plan approval execution claims
+          if (prev === 'driveIntakeFile' && last === 'updateMany') {
+            const arg0 = node.arguments[0] ? unwrapExpr(node.arguments[0]) : null;
+            const dataNode = arg0 && ts.isObjectLiteralExpression(arg0) ? objectLiteralPropNode(arg0, 'data') : null;
+            if (dataNode && ts.isObjectLiteralExpression(dataNode) && objectLiteralPropString(dataNode, 'status') === 'approved') {
+              recordIfUnbound(node, 'driveIntakeFile.updateMany(status=approved)');
+            }
+          }
+          if (prev === 'messageIntake' && last === 'updateMany') {
+            const arg0 = node.arguments[0] ? unwrapExpr(node.arguments[0]) : null;
+            const dataNode = arg0 && ts.isObjectLiteralExpression(arg0) ? objectLiteralPropNode(arg0, 'data') : null;
+            if (dataNode && ts.isObjectLiteralExpression(dataNode) && objectLiteralPropString(dataNode, 'status') === 'approved') {
+              recordIfUnbound(node, 'messageIntake.updateMany(status=approved)');
+            }
+          }
+          if (relPath.endsWith('/ingestion-orchestrator.service.ts') && prev === 'keyInboxActionExecutor' && last === 'execute') {
+            recordIfUnbound(node, 'ingestion keyInboxActionExecutor.execute');
+          }
+
+          // 8. Stale-quote follow-up effect in commerce.controller.ts
+          if (relPath.endsWith('/commerce.controller.ts') && last === 'markQuoteFollowedUp') {
+            recordIfUnbound(node, 'commerce.markQuoteFollowedUp');
+          }
+        }
+        ts.forEachChild(node, visit);
+      };
+      visit(sf);
+    }
+
+    return violations.sort();
+  }
+
+  /**
+   * Dynamic AST scan over ALL server source files (not a fixed list):
+   * every `AiApprovalItem` write that sets `status` to `'approved'` (or a
+   * dynamic status expression that can be `'approved'`) MUST either run inside
+   * `admitGovernedEffect(...)` OR be gated in its method (or all intra-class
+   * callers) by a verified authority check (`membershipApprovalTier`,
+   * `resolveMembershipApprovalTier`, `assertCanResolveApproval`, or
+   * `approvalTierForPosition`). Catches rogue bulk-approvers even when
+   * registered with `effectRunsWithoutApproval: false`.
+   */
+  const VERIFIED_APPROVAL_AUTHORITY_GATES = new Set([
+    'membershipApprovalTier',
+    'resolveMembershipApprovalTier',
+    'assertCanResolveApproval',
+    'approvalTierForPosition',
+  ]);
+
+  const NON_APPROVAL_STATUS_LITERALS = new Set(['pending', 'rejected', 'deferred', 'escalated', 'cancelled']);
+
+  function auditAiApprovalItemClearers(files: readonly BoundaryAuditFile[]): string[] {
+    const violations: string[] = [];
+
+    for (const { relPath, sourceText } of files) {
+      const sf = ts.createSourceFile(relPath, sourceText, ts.ScriptTarget.Latest, true);
+      const boundHelpers = buildBoundHelperSet(sf);
+
+      // Collect per-method authority gate calls and intra-class caller edges
+      const methodsWithGate = new Set<string>();
+      const intraClassCallers = new Map<string, Set<string>>();
+
+      const collectGates = (node: ts.Node) => {
+        if (ts.isCallExpression(node)) {
+          const chain = getCallMemberChain(node.expression);
+          const callee = chain[chain.length - 1] ?? '';
+          const method = enclosingMethodName(node);
+          if (VERIFIED_APPROVAL_AUTHORITY_GATES.has(callee)) {
+            methodsWithGate.add(method);
+          }
+          const expr = unwrapExpr(node.expression);
+          if (ts.isPropertyAccessExpression(expr) && expr.expression.kind === ts.SyntaxKind.ThisKeyword) {
+            const set = intraClassCallers.get(expr.name.text) ?? new Set<string>();
+            set.add(method);
+            intraClassCallers.set(expr.name.text, set);
+          }
+        }
+        ts.forEachChild(node, collectGates);
+      };
+      collectGates(sf);
+
+      const methodHasAuthorityGate = (method: string, seen = new Set<string>()): boolean => {
+        if (methodsWithGate.has(method)) return true;
+        if (boundHelpers.has(method)) return true;
+        if (seen.has(method)) return false;
+        seen.add(method);
+        const callers = intraClassCallers.get(method);
+        if (!callers || callers.size === 0) return false;
+        return [...callers].every((c) => methodHasAuthorityGate(c, seen));
+      };
+
+      const visit = (node: ts.Node) => {
+        if (ts.isCallExpression(node)) {
+          const chain = getCallMemberChain(node.expression);
+          const last = chain[chain.length - 1] ?? '';
+          const prev = chain[chain.length - 2] ?? '';
+
+          // Prisma delegate writes to aiApprovalItem
+          if (prev === 'aiApprovalItem' && ['update', 'updateMany', 'updateManyAndReturn', 'upsert'].includes(last)) {
+            const arg0 = node.arguments[0] ? unwrapExpr(node.arguments[0]) : null;
+            if (arg0 && ts.isObjectLiteralExpression(arg0)) {
+              const dataNode =
+                objectLiteralPropNode(arg0, 'data') ?? objectLiteralPropNode(arg0, 'update');
+              if (dataNode && ts.isObjectLiteralExpression(dataNode)) {
+                const statusNode = objectLiteralPropNode(dataNode, 'status');
+                if (statusNode) {
+                  const lit =
+                    ts.isStringLiteral(statusNode) || ts.isNoSubstitutionTemplateLiteral(statusNode)
+                      ? statusNode.text
+                      : null;
+                  const canApprove = lit === null || !NON_APPROVAL_STATUS_LITERALS.has(lit);
+                  if (canApprove) {
+                    const method = enclosingMethodName(node);
+                    const guarded =
+                      isInsideAdmitGovernedEffectCallback(node) || methodHasAuthorityGate(method);
+                    if (!guarded) {
+                      const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+                      violations.push(
+                        `${relPath}#${method}@L${line}: ungated AiApprovalItem approval write (status=${lit ?? '<dynamic>'})`,
+                      );
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          // Raw SQL updates to ai_approval_items setting status = 'approved'
+          if (['$executeRaw', '$executeRawUnsafe'].includes(last)) {
+            const rawText = node.getText(sf);
+            if (/UPDATE\s+["'`]?ai_approval_items["'`]?[\s\S]*status\s*=\s*['"]approved['"]/i.test(rawText)) {
+              const method = enclosingMethodName(node);
+              const guarded = isInsideAdmitGovernedEffectCallback(node) || methodHasAuthorityGate(method);
+              if (!guarded) {
+                const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+                violations.push(`${relPath}#${method}@L${line}: ungated raw SQL AiApprovalItem approval write`);
+              }
+            }
+          }
+        }
+        ts.forEachChild(node, visit);
+      };
+      visit(sf);
+    }
+
+    return violations.sort();
+  }
+
+  it('IA-012 AST hard-fail: zero KEY approval writers may run without approval, every governed KEY/voice/proactive/intake effect runs inside admitGovernedEffect, and mutants fail', () => {
+    // 1. Mutant A/B/C/D negative controls prove the AST census fails on bypass mutants.
+    const mutantA_CommentOnlyVoice = `
+      class PhoneVoiceController {
+        async outbound(client: any, to: string, from: string, url: string) {
+          // this.actionBoundary.admitGovernedEffect(businessId, 'phone_voice_outbound_call', ...)
+          return client.calls.create({ to, from, url });
+        }
+      }
+    `;
+    expect(
+      auditGovernedEffectBindings([
+        { relPath: 'apps/server/src/modules/phone-voice/phone-voice.controller.ts', sourceText: mutantA_CommentOnlyVoice },
+      ]),
+    ).toEqual([
+      expect.stringContaining('phone-voice.controller.ts#outbound@L5: unbound twilio calls.create'),
+    ]);
+
+    const mutantB_RogueBulkApprover = `
+      class BulkApprovalRogueService {
+        async bulkApproveAll(prisma: any, businessId: string) {
+          await prisma.client.aiApprovalItem.updateMany({
+            where: { businessId, status: 'pending' },
+            data: { status: 'approved', resolvedAt: new Date() },
+          });
+        }
+      }
+    `;
+    expect(
+      auditAiApprovalItemClearers([
+        { relPath: 'apps/server/src/modules/rogue/bulk-approve.service.ts', sourceText: mutantB_RogueBulkApprover },
+      ]),
+    ).toEqual([
+      expect.stringContaining('bulk-approve.service.ts#bulkApproveAll@L4: ungated AiApprovalItem approval write'),
+    ]);
+
+    const mutantC_NewProactiveWatcher = `
+      class RogueProactiveWatcherService {
+        constructor(private readonly eventBus: any) {}
+        async scan(businessId: string) {
+          await this.eventBus.publish({ source: 'proactive_watcher', type: 'proactive.rogue', businessId });
+        }
+      }
+    `;
+    expect(
+      auditGovernedEffectBindings([
+        { relPath: 'apps/server/src/modules/key-cortex/watchers/rogue-watcher.service.ts', sourceText: mutantC_NewProactiveWatcher },
+      ]),
+    ).toEqual([
+      expect.stringContaining('rogue-watcher.service.ts#scan@L5: unbound proactive_watcher eventBus.publish'),
+    ]);
+
+    const mutantD_DeadBoundaryRef = `
+      class ProAutoMonitorService {
+        async escalateInsights(actionBoundary: any, orchestrator: any) {
+          const ref = 'KeyActionBoundaryService.admitGovernedEffect';
+          void ref;
+          await orchestrator.autoExecuteToolForMonitoring('biz-1', 'draft_payment_reminder', {});
+        }
+      }
+    `;
+    expect(
+      auditGovernedEffectBindings([
+        { relPath: 'apps/server/src/modules/ai/pro-auto-monitor.service.ts', sourceText: mutantD_DeadBoundaryRef },
+      ]),
+    ).toEqual([
+      expect.stringContaining('pro-auto-monitor.service.ts#escalateInsights@L6: unbound autoExecuteToolForMonitoring'),
+    ]);
+
+    // 2. Zero KEY approval writers may retain effectRunsWithoutApproval=true
+    //    (human workflow ApprovalRequest/ApprovalStep rows stay honestly flagged until their workflow waits for approval).
+    const keyBypassing = APPROVAL_MODEL_WRITERS.filter(
+      (e) => e.kind !== 'human workflow approval' && e.effectRunsWithoutApproval,
+    ).map((e) => writerKey(e));
+    expect(
+      keyBypassing,
+      'IA-012: every KEY approval writer (KEY approval queue, KEY action proposal, Flow confirmation) must enforce clearance before effect execution',
+    ).toEqual([]);
+
+    // 3. Scan ALL live server source files dynamically (never a fixed file list).
+    const allFiles: BoundaryAuditFile[] = walkServerTsFiles(SERVER_SRC_DIR).map((absPath) => ({
+      relPath: path.relative(REPO_ROOT, absPath).replace(/\\/g, '/'),
+      sourceText: fs.readFileSync(absPath, 'utf8'),
+    }));
+
+    const unboundEffects = auditGovernedEffectBindings(allFiles);
+    expect(
+      unboundEffects,
+      'IA-012: every governed voice/proactive/watcher/momentum/intake/quote-followup effect across apps/server/src must execute inside KeyActionBoundaryService.admitGovernedEffect',
+    ).toEqual([]);
+
+    const ungatedClearers = auditAiApprovalItemClearers(allFiles);
+    expect(
+      ungatedClearers,
+      'IA-012: every AiApprovalItem approval writer across apps/server/src must run inside admitGovernedEffect or an AST-verified approval-tier authority gate',
+    ).toEqual([]);
+  });
 });
