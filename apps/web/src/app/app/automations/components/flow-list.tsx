@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Zap,
@@ -62,8 +62,9 @@ export function FlowList({
   onPlaybooksChange, onWorkflowsChange,
 }: FlowListProps) {
   const [error, setError] = useState<string | null>(null);
-  const [showEditor, setShowEditor] = useState(false);
+  const [showEditor, setShowEditor] = useState(() => Boolean(templateToUse));
   const [editingPlaybook, setEditingPlaybook] = useState<Playbook | null>(null);
+  const [prevTemplateToUse, setPrevTemplateToUse] = useState(templateToUse);
   const [search, setSearch] = useState("");
   const [expandedWf, setExpandedWf] = useState<string | null>(null);
   const [updatingWf, setUpdatingWf] = useState<string | null>(null);
@@ -72,12 +73,13 @@ export function FlowList({
   const [aiGeneratedConfig, setAiGeneratedConfig] = useState<{ name: string; triggerEvent: string; actions: ActionStep[]; conditions: string[] } | null>(null);
   const activeTaskIdRef = useRef<string | null>(null);
 
-  useEffect(() => {
+  if (templateToUse !== prevTemplateToUse) {
+    setPrevTemplateToUse(templateToUse);
     if (templateToUse) {
       setEditingPlaybook(null);
       setShowEditor(true);
     }
-  }, [templateToUse]);
+  }
 
   const unified: UnifiedFlow[] = useMemo(() => [
     ...playbooks.map((p) => ({ kind: "playbook" as const, data: p })),

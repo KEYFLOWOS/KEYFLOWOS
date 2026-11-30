@@ -167,13 +167,16 @@ export const BillingFormModal = React.memo(function BillingFormModal({
   const ThemeIcon = theme.icon;
   const { businessData } = useBusinessPreview();
 
-  const [sections, setSections] = useState({
+  const [sections, setSections] = useState(() => ({
     details: true,
     items: true,
     financials: false,
-    notes: false,
+    // MOUNT-QUOTES (journey D2): the Notes section opens with the sheet when
+    // the notes matter, editing an existing document or one that already has
+    // notes (a duplicate); a new, empty document keeps it collapsed.
+    notes: open && (isEditing || Boolean(notes.trim())),
     template: false,
-  });
+  }));
   const [templates, setTemplates] = useState<Array<{ id: string; name: string; type: string; isDefault: boolean }> | null>(null);
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [savingTemplate, setSavingTemplate] = useState(false);
@@ -181,20 +184,26 @@ export const BillingFormModal = React.memo(function BillingFormModal({
   const [showPreview, setShowPreview] = useState(false);
   const [previewTemplate, setPreviewTemplate] = useState<TemplateId>("classic");
   const [previewView, setPreviewView] = useState<"desktop" | "mobile" | "print">("desktop");
+  const [prevOpen, setPrevOpen] = useState(open);
+
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (!open) {
+      setShowPreview(false);
+      setTemplateRefusal(null);
+    } else if (isEditing || notes.trim()) {
+      setSections((s) => (s.notes ? s : { ...s, notes: true }));
+    }
+  }
+
   const toggle = (key: keyof typeof sections) =>
     setSections((s) => ({ ...s, [key]: !s[key] }));
 
   useEffect(() => {
-    if (!open) {
-      setShowPreview(false);
-      setTemplateRefusal(null);
-      return;
-    }
-    // MOUNT-QUOTES (journey D2): the Notes section opens with the sheet when
-    // the notes matter, editing an existing document or one that already has
-    // notes (a duplicate); a new, empty document keeps it collapsed.
-    if (isEditing || notes.trim()) setSections((s) => (s.notes ? s : { ...s, notes: true }));
+    if (!open) return;
+    let cancelled = false;
     fetchDocumentTemplates(businessId ?? undefined).then((res) => {
+      if (cancelled) return;
       if (res.data) {
         const type = docType === "invoice" ? "invoice" : "quote";
         // FU-BILLING-TEMPLATES-GUARD (P13): an answer may carry no templates list (a partial or older answer; today's
@@ -208,7 +217,9 @@ export const BillingFormModal = React.memo(function BillingFormModal({
         setPreviewTemplate(defaultId as TemplateId);
       }
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- isEditing and notes are read once, when the sheet opens
+    return () => {
+      cancelled = true;
+    };
   }, [open, docType, businessId]);
 
   const [showDiscardDialog, setShowDiscardDialog] = useState(false);

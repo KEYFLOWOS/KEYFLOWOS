@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Shield,
@@ -21,6 +21,9 @@ import { cn } from "@/lib/utils";
 import { adminSignOut, canOpenOwnerConsole } from "@/lib/workspace";
 import { isAdminLoginPath } from "@/lib/admin-session";
 import { toast } from "sonner";
+
+const emptySubscribe = () => () => {};
+const getServerAdminAccess = () => false;
 
 const navItems = [
   { label: "Overview", href: "/admin", icon: Home },
@@ -46,24 +49,18 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
 function GuardedAdminShell({ children, pathname }: { children: ReactNode; pathname: string | null }) {
   const router = useRouter();
-  const [checked, setChecked] = useState(false);
-  const [allowed, setAllowed] = useState(false);
+  const allowed = useSyncExternalStore(emptySubscribe, canOpenOwnerConsole, getServerAdminAccess);
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
     // D-290: the shell opens only on the separate admin sign-in. The app session (Supabase) is never consulted, so a
     // SUPER_ADMIN signed in to the app, whose kf_admin_token cookie outlived the local admin session, is refused.
-    if (canOpenOwnerConsole()) {
-      setAllowed(true);
-    } else {
+    if (!allowed && !signingOut) {
       toast.error("Access denied: sign in to the Owner Console");
       router.replace("/admin/login");
     }
-    setChecked(true);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [allowed, signingOut, router]);
 
-  if (!checked) return null;
   if (!allowed) return null;
 
   return (

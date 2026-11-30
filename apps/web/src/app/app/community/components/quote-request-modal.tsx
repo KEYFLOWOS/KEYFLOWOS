@@ -43,15 +43,24 @@ export function QuoteRequestModal({
   const [showSuggestions, setShowSuggestions] = useState(true);
   const suggestionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    if (!isOpen || !myBusinessId) return;
-    const desc = description.trim();
-    if (desc.length < 15) {
+  const desc = description.trim();
+  const hasEnoughDescription = desc.length >= 15;
+  const canFetchSuggestions = isOpen && Boolean(myBusinessId) && hasEnoughDescription;
+  const [prevCanFetchSuggestions, setPrevCanFetchSuggestions] = useState(canFetchSuggestions);
+  if (canFetchSuggestions !== prevCanFetchSuggestions) {
+    setPrevCanFetchSuggestions(canFetchSuggestions);
+    if (!canFetchSuggestions) {
       setSuggestions([]);
-      return;
+      setLoadingSuggestions(false);
     }
+  }
+
+  useEffect(() => {
+    if (!canFetchSuggestions || !myBusinessId) return;
+    let cancelled = false;
     if (suggestionTimer.current) clearTimeout(suggestionTimer.current);
     suggestionTimer.current = setTimeout(async () => {
+      if (cancelled) return;
       setLoadingSuggestions(true);
       try {
         const res = await fetchProvidersForNeed(myBusinessId, {
@@ -62,16 +71,19 @@ export function QuoteRequestModal({
           timeline: timeline.trim() || undefined,
           limit: 4,
         });
-        if (res.data && Array.isArray(res.data)) {
+        if (!cancelled && res.data && Array.isArray(res.data)) {
           setSuggestions(res.data.filter((s) => s.businessId !== toBusinessId));
         }
       } catch {}
-      setLoadingSuggestions(false);
+      finally {
+        if (!cancelled) setLoadingSuggestions(false);
+      }
     }, 800);
     return () => {
+      cancelled = true;
       if (suggestionTimer.current) clearTimeout(suggestionTimer.current);
     };
-  }, [isOpen, myBusinessId, title, description, budgetMin, budgetMax, timeline, toBusinessId]);
+  }, [canFetchSuggestions, myBusinessId, title, desc, budgetMin, budgetMax, timeline, toBusinessId]);
 
   const handleSubmit = async () => {
     if (!title.trim() || !description.trim()) return;
