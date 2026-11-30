@@ -30,6 +30,13 @@ function actorOf(req: PrincipalRequest | undefined): string {
   return id.trim();
 }
 
+function assertPlainBody(body: unknown, label: string): Record<string, unknown> {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    throw new BadRequestException(`${label} payload must be a JSON object`);
+  }
+  return body as Record<string, unknown>;
+}
+
 @Controller('governance/businesses/:businessId/privacy')
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, RateLimitGuard)
 export class HealthcarePrivacyController {
@@ -52,10 +59,7 @@ export class HealthcarePrivacyController {
     @Body() body: unknown,
     @Request() req: PrincipalRequest,
   ) {
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      throw new BadRequestException('Privacy tier payload must be a JSON object');
-    }
-    const b = body as {
+    const b = assertPlainBody(body, 'Privacy tier') as {
       privacyTier: PrivacyTier;
       stripPhiFromExecutiveAggregates?: boolean;
       blockAutonomousClinicalDiagnosis?: boolean;
@@ -73,10 +77,7 @@ export class HealthcarePrivacyController {
     @Body() body: unknown,
     @Request() req: PrincipalRequest,
   ) {
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      throw new BadRequestException('Consent grant payload must be a JSON object');
-    }
-    const b = body as {
+    const b = assertPlainBody(body, 'Consent grant') as {
       subjectId: string;
       scope: ConsentScope;
       expiresAt?: string | null;
@@ -94,10 +95,8 @@ export class HealthcarePrivacyController {
     @Body() body: unknown,
     @Request() req: PrincipalRequest,
   ) {
-    const reason =
-      body && typeof body === 'object' && !Array.isArray(body)
-        ? String((body as { reason?: unknown }).reason ?? '')
-        : '';
+    const b = assertPlainBody(body, 'Consent revocation');
+    const reason = typeof b.reason === 'string' ? b.reason : '';
     return this.privacy.revokeConsent(businessId, actorOf(req), consentId, reason);
   }
 
@@ -109,15 +108,12 @@ export class HealthcarePrivacyController {
     @Body() body: unknown,
     @Request() req: PrincipalRequest,
   ) {
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      throw new BadRequestException('Kill-switch payload must be a JSON object');
-    }
-    const b = body as { reason?: unknown; flows?: GovernedPrivacyFlow[] };
+    const b = assertPlainBody(body, 'Kill-switch');
     return this.privacy.activateKillSwitch(
       businessId,
       actorOf(req),
       typeof b.reason === 'string' ? b.reason : '',
-      b.flows,
+      b.flows as GovernedPrivacyFlow[] | undefined,
     );
   }
 
@@ -129,10 +125,8 @@ export class HealthcarePrivacyController {
     @Body() body: unknown,
     @Request() req: PrincipalRequest,
   ) {
-    const reason =
-      body && typeof body === 'object' && !Array.isArray(body) && typeof (body as { reason?: unknown }).reason === 'string'
-        ? (body as { reason: string }).reason
-        : '';
+    const b = assertPlainBody(body, 'Kill-switch deactivation');
+    const reason = typeof b.reason === 'string' ? b.reason : '';
     return this.privacy.deactivateKillSwitch(businessId, actorOf(req), reason);
   }
 
@@ -145,13 +139,10 @@ export class HealthcarePrivacyController {
     @Request() req: PrincipalRequest,
   ) {
     actorOf(req);
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      throw new BadRequestException('Safety evaluation payload must be a JSON object');
-    }
-    const b = body as { prompt?: unknown; flow?: GovernedPrivacyFlow };
+    const b = assertPlainBody(body, 'Safety evaluation');
     return this.privacy.evaluateClinicalAiSafety(businessId, {
       prompt: typeof b.prompt === 'string' ? b.prompt : '',
-      flow: b.flow,
+      flow: b.flow as GovernedPrivacyFlow | undefined,
     });
   }
 }

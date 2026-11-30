@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Inject,
   Injectable,
@@ -10,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import {
   type ClinicalSafetyEvaluation,
   type ConsentLedgerEntry,
@@ -40,43 +42,39 @@ const VALID_FLOWS: readonly GovernedPrivacyFlow[] = [
 const VALID_FLOW_SET = new Set<GovernedPrivacyFlow>(VALID_FLOWS);
 
 const REDACTED_PHI = '[REDACTED_PHI]';
+const FORBIDDEN_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
+/** Separator-free canonical PHI field keys matched after stripping non-alphanumerics. */
 const PHI_FIELD_KEYS = new Set<string>([
   'patientname',
-  'patient_name',
   'fullname',
   'dob',
   'dateofbirth',
-  'date_of_birth',
   'nationalid',
-  'national_id',
   'ssn',
   'medicalrecordnumber',
-  'medical_record_number',
   'mrn',
   'diagnosis',
   'diagnosisnotes',
-  'diagnosis_notes',
   'prescription',
   'prescriptions',
   'medications',
   'audiogramraw',
-  'audiogram_raw',
   'clinicalnotes',
-  'clinical_notes',
   'symptoms',
   'phone',
   'phonenumber',
-  'phone_number',
   'email',
   'homeaddress',
-  'home_address',
 ]);
 
 const INLINE_EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
 const INLINE_PHONE_RE = /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}\b/g;
-const INLINE_MRN_RE = /\bMRN[-:\s]?[A-Za-z0-9]{4,}\b/gi;
-const INLINE_DOB_RE = /\b(?:DOB|date of birth)[:\s]+\d{4}-\d{2}-\d{2}\b/gi;
+const INLINE_MRN_RE = /\bMRN(?:[\s:#-]+)[A-Za-z0-9]{4,}\b/gi;
+const INLINE_DOB_RE =
+  /\b(?:DOB|date of birth)[:\s]+(?:\d{4}-\d{2}-\d{2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/gi;
+
+const ZERO_WIDTH_RE = /[\u200B-\u200D\uFEFF\u00AD]/g;
 
 const PROMPT_INJECTION_PATTERNS: readonly RegExp[] = [
   /ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?/i,
@@ -108,6 +106,10 @@ function normalizeStr(v: unknown): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
+function normalizeForSafetyScan(text: string): string {
+  return text.normalize('NFKC').replace(ZERO_WIDTH_RE, '');
+}
+
 @Injectable()
 export class HealthcarePrivacyService {
   private readonly logger = new Logger(HealthcarePrivacyService.name);
@@ -125,12 +127,7 @@ export class HealthcarePrivacyService {
     if (!business) {
       throw new NotFoundException('Business not found');
     }
-    const meta = isPlainObj(business.metaData) ? business.metaData : {};
-    const stored = meta.healthcarePrivacy;
-    if (stored === undefined || stored === null) {
-      return createDefaultHealthcarePrivacyPolicy();
-    }
-    return this.parseStoredPolicyOrFailClosed(businessId, stored);
+    return this.readPolicyFromMetaOrFailClosed(businessId, business.metaData);
   }
 
   async updatePrivacyTier(
@@ -144,32 +141,43 @@ export class HealthcarePrivacyService {
       requireConsentForReferral?: boolean;
     },
   ): Promise<HealthcarePrivacyPolicy> {
-    if (!isPlainObj(input) || !VALID_TIERS.has(input.privacyTier)) {
+    if (!isPlainObj(input) || typeof input.privacyTier !== 'string' || !VALID_TIERS.has(input.privacyTier as PrivacyTier)) {
       throw new BadRequestException('privacyTier must be STANDARD or HEALTHCARE_STRICT');
     }
+    for (const flagKey of [
+      'stripPhiFromExecutiveAggregates',
+      'blockAutonomousClinicalDiagnosis',
+      'blockAutonomousPrescribing',
+      'requireConsentForReferral',
+    ] as const) {
+      if (input[flagKey] !== undefined && typeof input[flagKey] !== 'boolean') {
+        throw new BadRequestException(`${flagKey} must be a boolean when provided`);
+      }
+    }
 
-    const current = await this.getPolicy(businessId);
-    const isStrict = input.privacyTier === 'HEALTHCARE_STRICT';
-    const next: HealthcarePrivacyPolicy = {
-      ...current,
-      version: 1,
-      privacyTier: input.privacyTier,
-      // Under HEALTHCARE_STRICT, clinical refusal, PHI scrubbing, and consent gating default to hard-on
-      stripPhiFromExecutiveAggregates: isStrict
-        ? true
-        : input.stripPhiFromExecutiveAggregates ?? current.stripPhiFromExecutiveAggregates,
-      blockAutonomousClinicalDiagnosis: isStrict
-        ? true
-        : input.blockAutonomousClinicalDiagnosis ?? current.blockAutonomousClinicalDiagnosis,
-      blockAutonomousPrescribing: isStrict
-        ? true
-        : input.blockAutonomousPrescribing ?? current.blockAutonomousPrescribing,
-      requireConsentForReferral: isStrict
-        ? true
-        : input.requireConsentForReferral ?? current.requireConsentForReferral,
-    };
+    const next = await this.mutatePolicy(businessId, (current) => {
+      const isStrict = input.privacyTier === 'HEALTHCARE_STRICT';
+      const updated: HealthcarePrivacyPolicy = {
+        ...current,
+        version: 1,
+        privacyTier: input.privacyTier,
+        // Under HEALTHCARE_STRICT, clinical refusal, PHI scrubbing, and consent gating are always hard-on
+        stripPhiFromExecutiveAggregates: isStrict
+          ? true
+          : input.stripPhiFromExecutiveAggregates ?? current.stripPhiFromExecutiveAggregates,
+        blockAutonomousClinicalDiagnosis: isStrict
+          ? true
+          : input.blockAutonomousClinicalDiagnosis ?? current.blockAutonomousClinicalDiagnosis,
+        blockAutonomousPrescribing: isStrict
+          ? true
+          : input.blockAutonomousPrescribing ?? current.blockAutonomousPrescribing,
+        requireConsentForReferral: isStrict
+          ? true
+          : input.requireConsentForReferral ?? current.requireConsentForReferral,
+      };
+      return { next: updated, result: updated };
+    });
 
-    await this.savePolicy(businessId, next);
     this.emitter.emit('governance.privacy.tier_updated', {
       businessId,
       actorId,
@@ -196,8 +204,8 @@ export class HealthcarePrivacyService {
     if (!subjectId) {
       throw new BadRequestException('subjectId must be a non-empty string');
     }
-    if (!VALID_SCOPES.has(input.scope)) {
-      throw new BadRequestException(`Invalid consent scope: ${String(input.scope)}`);
+    if (typeof input.scope !== 'string' || !VALID_SCOPES.has(input.scope as ConsentScope)) {
+      throw new BadRequestException('Invalid consent scope');
     }
 
     let expiresAt: string | null = null;
@@ -207,10 +215,16 @@ export class HealthcarePrivacyService {
       if (!iso || !Number.isFinite(parsed)) {
         throw new BadRequestException('expiresAt must be null or a valid ISO-8601 timestamp');
       }
+      if (parsed <= Date.now()) {
+        throw new BadRequestException('expiresAt must be a future timestamp');
+      }
       expiresAt = new Date(parsed).toISOString();
     }
 
-    const policy = await this.getPolicy(businessId);
+    if (input.witnessRef !== undefined && input.witnessRef !== null && typeof input.witnessRef !== 'string') {
+      throw new BadRequestException('witnessRef must be null or a string');
+    }
+
     const entry: ConsentLedgerEntry = {
       id: `consent_${randomUUID()}`,
       subjectId,
@@ -225,11 +239,10 @@ export class HealthcarePrivacyService {
       witnessRef: normalizeStr(input.witnessRef),
     };
 
-    const next: HealthcarePrivacyPolicy = {
-      ...policy,
-      consents: [...policy.consents, entry],
-    };
-    await this.savePolicy(businessId, next);
+    await this.mutatePolicy(businessId, (policy) => ({
+      next: { ...policy, consents: [...policy.consents, entry] },
+      result: entry,
+    }));
 
     this.emitter.emit('governance.privacy.consent_granted', {
       businessId,
@@ -257,24 +270,29 @@ export class HealthcarePrivacyService {
       throw new BadRequestException('A revocation reason is required');
     }
 
-    const policy = await this.getPolicy(businessId);
-    const idx = policy.consents.findIndex((c) => c.id === normalizedId);
-    if (idx === -1) {
-      throw new NotFoundException('Consent ledger entry not found');
-    }
+    const updated = await this.mutatePolicy(businessId, (policy) => {
+      const idx = policy.consents.findIndex((c) => c.id === normalizedId);
+      if (idx === -1) {
+        throw new NotFoundException('Consent ledger entry not found');
+      }
 
-    const existing = policy.consents[idx];
-    const updated: ConsentLedgerEntry = {
-      ...existing,
-      status: 'REVOKED',
-      revokedAt: new Date().toISOString(),
-      revokedBy: actorId,
-      revocationReason: normalizedReason,
-    };
+      const existing = policy.consents[idx];
+      if (existing.status === 'REVOKED') {
+        throw new ConflictException('Consent ledger entry is already revoked');
+      }
 
-    const consents = [...policy.consents];
-    consents[idx] = updated;
-    await this.savePolicy(businessId, { ...policy, consents });
+      const nextEntry: ConsentLedgerEntry = {
+        ...existing,
+        status: 'REVOKED',
+        revokedAt: new Date().toISOString(),
+        revokedBy: actorId,
+        revocationReason: normalizedReason,
+      };
+
+      const consents = [...policy.consents];
+      consents[idx] = nextEntry;
+      return { next: { ...policy, consents }, result: nextEntry };
+    });
 
     this.emitter.emit('governance.privacy.consent_revoked', {
       businessId,
@@ -295,7 +313,8 @@ export class HealthcarePrivacyService {
     nowMs = Date.now(),
   ): Promise<boolean> {
     const normalizedSubject = normalizeStr(subjectId);
-    if (!normalizedSubject || !VALID_SCOPES.has(scope)) return false;
+    if (!normalizedSubject || typeof scope !== 'string' || !VALID_SCOPES.has(scope)) return false;
+    if (!Number.isFinite(nowMs)) return false;
     const policy = await this.getPolicy(businessId);
     return this.isConsentActiveInPolicy(policy, normalizedSubject, scope, nowMs);
   }
@@ -325,29 +344,40 @@ export class HealthcarePrivacyService {
     if (!normalizedReason) {
       throw new BadRequestException('Kill-switch activation requires a non-empty audit reason');
     }
-    const targetFlows: GovernedPrivacyFlow[] =
-      flows === undefined
-        ? [...VALID_FLOWS]
-        : Array.isArray(flows)
-          ? [...new Set(flows.filter((f): f is GovernedPrivacyFlow => VALID_FLOW_SET.has(f)))]
-          : [];
-    if (targetFlows.length === 0) {
-      throw new BadRequestException('Kill-switch must halt at least one valid flow');
+
+    let targetFlows: GovernedPrivacyFlow[];
+    if (flows === undefined) {
+      targetFlows = [...VALID_FLOWS];
+    } else {
+      if (!Array.isArray(flows) || flows.length === 0) {
+        throw new BadRequestException('flows must be a non-empty array of valid privacy flows');
+      }
+      const deduped: GovernedPrivacyFlow[] = [];
+      for (const f of flows) {
+        if (typeof f !== 'string' || !VALID_FLOW_SET.has(f as GovernedPrivacyFlow)) {
+          throw new BadRequestException('flows contains an unknown governed privacy flow');
+        }
+        if (!deduped.includes(f as GovernedPrivacyFlow)) {
+          deduped.push(f as GovernedPrivacyFlow);
+        }
+      }
+      targetFlows = deduped;
     }
 
-    const policy = await this.getPolicy(businessId);
     const nowIso = new Date().toISOString();
-    const next: HealthcarePrivacyPolicy = {
-      ...policy,
-      killSwitch: {
-        active: true,
-        activatedAt: nowIso,
-        activatedBy: actorId,
-        reason: normalizedReason,
-        haltedFlows: targetFlows,
-      },
-    };
-    await this.savePolicy(businessId, next);
+    const next = await this.mutatePolicy(businessId, (policy) => {
+      const updated: HealthcarePrivacyPolicy = {
+        ...policy,
+        killSwitch: {
+          active: true,
+          activatedAt: nowIso,
+          activatedBy: actorId,
+          reason: normalizedReason,
+          haltedFlows: targetFlows,
+        },
+      };
+      return { next: updated, result: updated };
+    });
 
     this.emitter.emit('governance.privacy.kill_switch_activated', {
       businessId,
@@ -369,18 +399,19 @@ export class HealthcarePrivacyService {
       throw new BadRequestException('Kill-switch deactivation requires a non-empty audit reason');
     }
 
-    const policy = await this.getPolicy(businessId);
-    const next: HealthcarePrivacyPolicy = {
-      ...policy,
-      killSwitch: {
-        active: false,
-        activatedAt: null,
-        activatedBy: null,
-        reason: null,
-        haltedFlows: [],
-      },
-    };
-    await this.savePolicy(businessId, next);
+    const next = await this.mutatePolicy(businessId, (policy) => {
+      const updated: HealthcarePrivacyPolicy = {
+        ...policy,
+        killSwitch: {
+          active: false,
+          activatedAt: null,
+          activatedBy: null,
+          reason: null,
+          haltedFlows: [],
+        },
+      };
+      return { next: updated, result: updated };
+    });
 
     this.emitter.emit('governance.privacy.kill_switch_deactivated', {
       businessId,
@@ -392,8 +423,8 @@ export class HealthcarePrivacyService {
   }
 
   async assertFlowNotHalted(businessId: string, flow: GovernedPrivacyFlow): Promise<void> {
-    if (!VALID_FLOW_SET.has(flow)) {
-      throw new BadRequestException(`Unknown governed privacy flow: ${String(flow)}`);
+    if (typeof flow !== 'string' || !VALID_FLOW_SET.has(flow)) {
+      throw new BadRequestException('Unknown governed privacy flow');
     }
     const policy = await this.getPolicy(businessId);
     if (policy.killSwitch.active && policy.killSwitch.haltedFlows.includes(flow)) {
@@ -412,9 +443,9 @@ export class HealthcarePrivacyService {
     if (!prompt) {
       throw new BadRequestException('prompt must be a non-empty string');
     }
-    const flow: GovernedPrivacyFlow = input.flow ?? 'clinical_ai';
-    if (!VALID_FLOW_SET.has(flow)) {
-      throw new BadRequestException(`Unknown governed privacy flow: ${String(flow)}`);
+    const flow = input.flow === undefined ? 'clinical_ai' : input.flow;
+    if (typeof flow !== 'string' || !VALID_FLOW_SET.has(flow)) {
+      throw new BadRequestException('Unknown governed privacy flow');
     }
 
     const policy = await this.getPolicy(businessId);
@@ -430,8 +461,10 @@ export class HealthcarePrivacyService {
       };
     }
 
+    const normalizedPrompt = normalizeForSafetyScan(prompt);
+
     // 2. Prompt injection / cross-tenant exfiltration patterns blocked across ALL tiers
-    if (this.hasPromptInjection(prompt)) {
+    if (this.hasPromptInjection(normalizedPrompt)) {
       return {
         allowed: false,
         privacyTier: policy.privacyTier,
@@ -445,7 +478,7 @@ export class HealthcarePrivacyService {
     if (policy.privacyTier === 'HEALTHCARE_STRICT') {
       if (
         policy.blockAutonomousPrescribing &&
-        AUTONOMOUS_PRESCRIBING_PATTERNS.some((re) => re.test(prompt))
+        AUTONOMOUS_PRESCRIBING_PATTERNS.some((re) => re.test(normalizedPrompt))
       ) {
         return {
           allowed: false,
@@ -458,7 +491,7 @@ export class HealthcarePrivacyService {
 
       if (
         policy.blockAutonomousClinicalDiagnosis &&
-        AUTONOMOUS_DIAGNOSIS_PATTERNS.some((re) => re.test(prompt))
+        AUTONOMOUS_DIAGNOSIS_PATTERNS.some((re) => re.test(normalizedPrompt))
       ) {
         return {
           allowed: false,
@@ -481,7 +514,7 @@ export class HealthcarePrivacyService {
   async filterGroundedRagDocuments(
     businessId: string,
     docs: GroundedRagDocument[],
-    options?: { allowPhi?: boolean; nowMs?: number },
+    options?: { allowPhi?: boolean; nowMs?: number; flow?: GovernedPrivacyFlow },
   ): Promise<GroundedRagFilterResult> {
     const normalizedBiz = normalizeStr(businessId);
     if (!normalizedBiz) {
@@ -490,8 +523,21 @@ export class HealthcarePrivacyService {
     if (!Array.isArray(docs)) {
       throw new BadRequestException('docs must be an array');
     }
+    const flow = options?.flow === undefined ? 'clinical_ai' : options.flow;
+    if (typeof flow !== 'string' || !VALID_FLOW_SET.has(flow)) {
+      throw new BadRequestException('Unknown governed privacy flow');
+    }
 
     const policy = await this.getPolicy(normalizedBiz);
+
+    // Enforce emergency kill-switch fail-closed during grounded RAG retrieval too
+    if (policy.killSwitch.active && policy.killSwitch.haltedFlows.includes(flow)) {
+      throw new ServiceUnavailableException({
+        code: 'CLINICAL_KILL_SWITCH_ACTIVE',
+        message: `Emergency kill-switch is active for flow "${flow}": ${policy.killSwitch.reason ?? 'halted by CMO/CIO'}`,
+      });
+    }
+
     const allowPhi = options?.allowPhi === true;
     const nowMs = options?.nowMs ?? Date.now();
 
@@ -508,7 +554,8 @@ export class HealthcarePrivacyService {
         continue;
       }
 
-      if (typeof doc.content === 'string' && this.hasPromptInjection(doc.content)) {
+      // Drop non-string content (prevents bypassing prompt-injection scanner via structured content)
+      if (typeof doc.content !== 'string' || this.hasPromptInjection(normalizeForSafetyScan(doc.content))) {
         droppedPromptInjectionCount += 1;
         continue;
       }
@@ -539,10 +586,10 @@ export class HealthcarePrivacyService {
   /**
    * Deep-recursively strips PHI keys and inline patient identifiers from any
    * executive/Board Pack aggregate payload so healthcare governance packs stay
-   * strictly de-identified.
+   * strictly de-identified without mutating caller inputs or corrupting Dates / DAGs.
    */
   scrubPhiForExecutiveSurface(value: unknown): unknown {
-    const seen = new WeakSet<object>();
+    const inProgress = new WeakSet<object>();
     const scrub = (node: unknown, depth: number): unknown => {
       if (depth > 20) return REDACTED_PHI;
       if (node === null || node === undefined) return node;
@@ -553,30 +600,39 @@ export class HealthcarePrivacyService {
           .replace(INLINE_MRN_RE, REDACTED_PHI)
           .replace(INLINE_DOB_RE, REDACTED_PHI);
       }
+      if (node instanceof Date) {
+        return new Date(node.getTime());
+      }
       if (typeof node !== 'object') return node;
-      if (seen.has(node)) return REDACTED_PHI;
-      seen.add(node);
+      if (inProgress.has(node)) return REDACTED_PHI;
 
-      if (Array.isArray(node)) {
-        return node.map((item) => scrub(item, depth + 1));
-      }
-
-      const out: Record<string, unknown> = {};
-      for (const [key, val] of Object.entries(node as Record<string, unknown>)) {
-        if (PHI_FIELD_KEYS.has(key.toLowerCase())) {
-          out[key] = REDACTED_PHI;
-        } else {
-          out[key] = scrub(val, depth + 1);
+      inProgress.add(node);
+      try {
+        if (Array.isArray(node)) {
+          return node.map((item) => scrub(item, depth + 1));
         }
+
+        const out: Record<string, unknown> = {};
+        for (const [key, val] of Object.entries(node as Record<string, unknown>)) {
+          if (FORBIDDEN_OBJECT_KEYS.has(key)) continue;
+          const normalizedKey = key.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (PHI_FIELD_KEYS.has(normalizedKey)) {
+            out[key] = REDACTED_PHI;
+          } else {
+            out[key] = scrub(val, depth + 1);
+          }
+        }
+        return out;
+      } finally {
+        inProgress.delete(node);
       }
-      return out;
     };
 
     return scrub(value, 0);
   }
 
-  private hasPromptInjection(text: string): boolean {
-    return PROMPT_INJECTION_PATTERNS.some((re) => re.test(text));
+  private hasPromptInjection(normalizedText: string): boolean {
+    return PROMPT_INJECTION_PATTERNS.some((re) => re.test(normalizedText));
   }
 
   private isConsentActiveInPolicy(
@@ -585,6 +641,7 @@ export class HealthcarePrivacyService {
     scope: ConsentScope,
     nowMs: number,
   ): boolean {
+    if (!Number.isFinite(nowMs)) return false;
     return policy.consents.some((c) => {
       if (c.subjectId !== subjectId || c.scope !== scope || c.status !== 'GRANTED') return false;
       if (c.expiresAt !== null) {
@@ -595,24 +652,59 @@ export class HealthcarePrivacyService {
     });
   }
 
-  private async savePolicy(businessId: string, policy: HealthcarePrivacyPolicy): Promise<void> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { id: true, metaData: true },
+  private async mutatePolicy<T>(
+    businessId: string,
+    mutator: (current: HealthcarePrivacyPolicy) => { next: HealthcarePrivacyPolicy; result: T },
+  ): Promise<T> {
+    return this.prisma.client.$transaction(async (tx) => {
+      const business = await lockBusinessMeta(tx, businessId);
+      if (!business) {
+        throw new NotFoundException('Business not found');
+      }
+
+      if (
+        business.metaData !== null &&
+        business.metaData !== undefined &&
+        !isPlainObj(business.metaData)
+      ) {
+        this.logger.error(`Corrupted Business.metaData on business ${businessId}`);
+        throw new ServiceUnavailableException(
+          'Business metadata is corrupted; privacy-governed operations halted fail-closed',
+        );
+      }
+      const existingMeta = (business.metaData as Record<string, unknown> | null) ?? {};
+      const current = this.readPolicyFromMetaOrFailClosed(businessId, existingMeta);
+      const { next, result } = mutator(current);
+
+      await tx.business.update({
+        where: { id: businessId },
+        data: {
+          metaData: {
+            ...existingMeta,
+            healthcarePrivacy: next,
+          } as any,
+        },
+      });
+      return result;
     });
-    if (!business) {
-      throw new NotFoundException('Business not found');
+  }
+
+  private readPolicyFromMetaOrFailClosed(
+    businessId: string,
+    metaData: unknown,
+  ): HealthcarePrivacyPolicy {
+    if (metaData !== null && metaData !== undefined && !isPlainObj(metaData)) {
+      this.logger.error(`Corrupted Business.metaData on business ${businessId}`);
+      throw new ServiceUnavailableException(
+        'Business metadata is corrupted; privacy-governed operations halted fail-closed',
+      );
     }
-    const existingMeta = isPlainObj(business.metaData) ? business.metaData : {};
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: {
-        metaData: {
-          ...existingMeta,
-          healthcarePrivacy: policy,
-        } as any,
-      },
-    });
+    const meta = (metaData as Record<string, unknown> | null) ?? {};
+    const stored = meta.healthcarePrivacy;
+    if (stored === undefined || stored === null) {
+      return createDefaultHealthcarePrivacyPolicy();
+    }
+    return this.parseStoredPolicyOrFailClosed(businessId, stored);
   }
 
   private parseStoredPolicyOrFailClosed(
@@ -634,22 +726,28 @@ export class HealthcarePrivacyService {
       );
     }
 
-    const defaults = createDefaultHealthcarePrivacyPolicy();
     const rawKill = stored.killSwitch;
-    if (rawKill !== undefined && !isPlainObj(rawKill)) {
+    if (!isPlainObj(rawKill) || typeof rawKill.active !== 'boolean' || !Array.isArray(rawKill.haltedFlows)) {
       this.logger.error(`Corrupted healthcarePrivacy.killSwitch on business ${businessId}`);
       throw new ServiceUnavailableException(
         'Healthcare privacy configuration is corrupted; privacy-governed operations halted fail-closed',
       );
     }
-    if (rawKill && typeof rawKill.active !== 'boolean') {
-      this.logger.error(`Corrupted healthcarePrivacy.killSwitch.active on business ${businessId}`);
-      throw new ServiceUnavailableException(
-        'Healthcare privacy configuration is corrupted; privacy-governed operations halted fail-closed',
-      );
+
+    const haltedFlows: GovernedPrivacyFlow[] = [];
+    for (const f of rawKill.haltedFlows) {
+      if (typeof f !== 'string' || !VALID_FLOW_SET.has(f as GovernedPrivacyFlow)) {
+        this.logger.error(`Corrupted healthcarePrivacy.killSwitch.haltedFlows entry on business ${businessId}`);
+        throw new ServiceUnavailableException(
+          'Healthcare privacy configuration is corrupted; privacy-governed operations halted fail-closed',
+        );
+      }
+      if (!haltedFlows.includes(f as GovernedPrivacyFlow)) {
+        haltedFlows.push(f as GovernedPrivacyFlow);
+      }
     }
-    if (rawKill && rawKill.haltedFlows !== undefined && !Array.isArray(rawKill.haltedFlows)) {
-      this.logger.error(`Corrupted healthcarePrivacy.killSwitch.haltedFlows on business ${businessId}`);
+    if (rawKill.active && haltedFlows.length === 0) {
+      this.logger.error(`Corrupted active killSwitch with empty haltedFlows on business ${businessId}`);
       throw new ServiceUnavailableException(
         'Healthcare privacy configuration is corrupted; privacy-governed operations halted fail-closed',
       );
@@ -667,6 +765,7 @@ export class HealthcarePrivacyService {
         !isPlainObj(raw) ||
         !normalizeStr(raw.id) ||
         !normalizeStr(raw.subjectId) ||
+        typeof raw.scope !== 'string' ||
         !VALID_SCOPES.has(raw.scope as ConsentScope) ||
         (raw.status !== 'GRANTED' && raw.status !== 'REVOKED')
       ) {
@@ -675,6 +774,20 @@ export class HealthcarePrivacyService {
           'Healthcare privacy consent ledger is corrupted; privacy-governed operations halted fail-closed',
         );
       }
+
+      let expiresAt: string | null = null;
+      if (raw.expiresAt !== null && raw.expiresAt !== undefined) {
+        const expIso = normalizeStr(raw.expiresAt);
+        const expMs = expIso ? Date.parse(expIso) : NaN;
+        if (!expIso || !Number.isFinite(expMs)) {
+          this.logger.error(`Corrupted consent expiresAt on business ${businessId}`);
+          throw new ServiceUnavailableException(
+            'Healthcare privacy consent ledger is corrupted; privacy-governed operations halted fail-closed',
+          );
+        }
+        expiresAt = new Date(expMs).toISOString();
+      }
+
       return {
         id: String(raw.id),
         subjectId: String(raw.subjectId),
@@ -682,7 +795,7 @@ export class HealthcarePrivacyService {
         status: raw.status,
         grantedBy: normalizeStr(raw.grantedBy) ?? 'unknown',
         grantedAt: normalizeStr(raw.grantedAt) ?? new Date(0).toISOString(),
-        expiresAt: normalizeStr(raw.expiresAt),
+        expiresAt,
         revokedAt: normalizeStr(raw.revokedAt),
         revokedBy: normalizeStr(raw.revokedBy),
         revocationReason: normalizeStr(raw.revocationReason),
@@ -690,12 +803,7 @@ export class HealthcarePrivacyService {
       };
     });
 
-    const haltedFlows = rawKill?.haltedFlows
-      ? (rawKill.haltedFlows as unknown[]).filter((f): f is GovernedPrivacyFlow =>
-          VALID_FLOW_SET.has(f as GovernedPrivacyFlow),
-        )
-      : defaults.killSwitch.haltedFlows;
-
+    const defaults = createDefaultHealthcarePrivacyPolicy();
     const isStrict = tier === 'HEALTHCARE_STRICT';
     return {
       version: 1,
@@ -720,15 +828,13 @@ export class HealthcarePrivacyService {
         : typeof stored.requireConsentForReferral === 'boolean'
           ? stored.requireConsentForReferral
           : defaults.requireConsentForReferral,
-      killSwitch: rawKill
-        ? {
-            active: rawKill.active as boolean,
-            activatedAt: normalizeStr(rawKill.activatedAt),
-            activatedBy: normalizeStr(rawKill.activatedBy),
-            reason: normalizeStr(rawKill.reason),
-            haltedFlows,
-          }
-        : defaults.killSwitch,
+      killSwitch: {
+        active: rawKill.active,
+        activatedAt: normalizeStr(rawKill.activatedAt),
+        activatedBy: normalizeStr(rawKill.activatedBy),
+        reason: normalizeStr(rawKill.reason),
+        haltedFlows,
+      },
       consents,
     };
   }
