@@ -61,6 +61,7 @@ export interface EncryptedColumnTarget {
   column: string;
   table: string;
   dbColumn: string;
+  isJson?: boolean;
 }
 
 export interface ColumnCensusResult {
@@ -173,6 +174,7 @@ export function resolveEncryptedTargets(
         column: `${modelName}.${fieldName}`,
         table,
         dbColumn,
+        ...(dmmfField.type === 'Json' ? { isJson: true } : {}),
       });
     }
   }
@@ -229,19 +231,25 @@ export async function runTokenEncryptionKeyCensus(
         let scanned = 0;
         let lastId: string | null = null;
 
+        const valExpr = target.isJson
+          ? `CASE WHEN jsonb_typeof("${target.dbColumn}") = 'string' THEN "${target.dbColumn}" #>> '{}' ELSE "${target.dbColumn}"::text END`
+          : `"${target.dbColumn}"`;
+        const nonEmptyPred = target.isJson
+          ? `"${target.dbColumn}" IS NOT NULL AND "${target.dbColumn}" <> 'null'::jsonb`
+          : `"${target.dbColumn}" IS NOT NULL AND "${target.dbColumn}" <> ''`;
+
         for (;;) {
-          const rows = (
+          const rows: Array<{ id: string; val: string | null }> =
             lastId === null
               ? await tx.$queryRawUnsafe<Array<{ id: string; val: string | null }>>(
-                  `SELECT id, "${target.dbColumn}" AS val FROM "${target.table}" WHERE "${target.dbColumn}" IS NOT NULL AND "${target.dbColumn}" <> '' ORDER BY id ASC LIMIT $1`,
+                  `SELECT id, ${valExpr} AS val FROM "${target.table}" WHERE ${nonEmptyPred} ORDER BY id ASC LIMIT $1`,
                   pageSize,
                 )
               : await tx.$queryRawUnsafe<Array<{ id: string; val: string | null }>>(
-                  `SELECT id, "${target.dbColumn}" AS val FROM "${target.table}" WHERE "${target.dbColumn}" IS NOT NULL AND "${target.dbColumn}" <> '' AND id > $1 ORDER BY id ASC LIMIT $2`,
+                  `SELECT id, ${valExpr} AS val FROM "${target.table}" WHERE ${nonEmptyPred} AND id > $1 ORDER BY id ASC LIMIT $2`,
                   lastId,
                   pageSize,
-                )
-          );
+                );
 
           for (const row of rows) {
             if (typeof row.val !== 'string' || row.val.length === 0) continue;

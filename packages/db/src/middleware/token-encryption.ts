@@ -3,6 +3,20 @@ import * as crypto from 'crypto';
 
 const ALGORITHM = 'aes-256-gcm';
 const PREFIX = 'enc:v1:';
+const V2_PREFIX = 'enc:v2:';
+const VALID_KEY_ID = /^[A-Za-z0-9_-]{1,32}$/;
+const FORBIDDEN_KEY_IDS = new Set([
+  '__proto__',
+  'constructor',
+  'prototype',
+  'toString',
+  'valueOf',
+  'hasOwnProperty',
+]);
+
+function isValidKeyId(kid: string): boolean {
+  return VALID_KEY_ID.test(kid) && !FORBIDDEN_KEY_IDS.has(kid);
+}
 
 function getCrypto() {
   return crypto;
@@ -17,18 +31,103 @@ const KEY_ENV_CHAIN = [
   'JWT_SECRET',
 ] as const;
 
-export type TokenEncryptionKeyVar = (typeof KEY_ENV_CHAIN)[number];
+export type LegacyTokenEncryptionKeyVar = (typeof KEY_ENV_CHAIN)[number];
+export type TokenEncryptionKeyVar = LegacyTokenEncryptionKeyVar | 'TOKEN_ENCRYPTION_KEY_RING';
+
+export interface TokenKeyVersionInfo {
+  format: 'plaintext' | 'v1' | 'v2';
+  keyId: string | null;
+  needsRotation: boolean;
+}
 
 const DEV_FALLBACK_SECRET = 'dev-only-local-key-not-for-production';
 const CORE_CHAIN_EXTRA_VAR = 'DRIVE_TOKEN_ENCRYPTION_SECRET';
 
+interface ParsedKeyRing {
+  ring: Map<string, string>;
+  activeKeyId: string;
+}
+
 /**
- * Which env var this module's key derivation actually consults right now, or
- * null when none is set (or only blank / the in-repo dev fallback literal is
- * set). Derived from the SAME chain getDerivedKey() uses, so a witness can
- * never name a variable the encryption layer no longer honors.
+ * Parses `TOKEN_ENCRYPTION_KEY_RING` (JSON object `{ "<kid>": "<secret>" }`) and
+ * `TOKEN_ENCRYPTION_ACTIVE_KEY_ID` when configured. Returns `null` when both
+ * are unset/blank (preserving legacy `enc:v1:` mode).
+ * Fails closed on partial config, malformed JSON, empty/invalid/prototype key IDs,
+ * dev-fallback literals, or a missing/unknown active key ID.
  */
-export function tokenEncryptionKeySource(): TokenEncryptionKeyVar | null {
+function parseKeyRing(): ParsedKeyRing | null {
+  const rawRing = process.env.TOKEN_ENCRYPTION_KEY_RING?.trim();
+  const rawActiveKeyId = process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID?.trim();
+  if (!rawRing) {
+    if (rawActiveKeyId) {
+      throw new Error('TOKEN_ENCRYPTION_ACTIVE_KEY_ID is set without TOKEN_ENCRYPTION_KEY_RING');
+    }
+    return null;
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawRing);
+  } catch {
+    throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a JSON object mapping key IDs to secrets');
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a non-empty JSON object');
+  }
+  const ring = new Map<string, string>();
+  for (const [kid, secret] of Object.entries(parsed as Record<string, unknown>)) {
+    if (!isValidKeyId(kid)) {
+      throw new Error(`Invalid TOKEN_ENCRYPTION_KEY_RING key id: ${kid}`);
+    }
+    if (typeof secret !== 'string' || !secret.trim() || secret.trim() === DEV_FALLBACK_SECRET) {
+      throw new Error(`Invalid TOKEN_ENCRYPTION_KEY_RING secret for key id: ${kid}`);
+    }
+    ring.set(kid, secret);
+  }
+  if (ring.size === 0) {
+    throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must contain at least one key');
+  }
+
+  const activeKeyId = rawActiveKeyId ?? '';
+  if (!activeKeyId || !isValidKeyId(activeKeyId) || !ring.has(activeKeyId)) {
+    throw new Error('TOKEN_ENCRYPTION_ACTIVE_KEY_ID must name an entry present in TOKEN_ENCRYPTION_KEY_RING');
+  }
+  return { ring, activeKeyId };
+}
+
+function parseV2Token(value: string): { keyId: string; payload: string } | null {
+  if (!value.startsWith(V2_PREFIX)) return null;
+  const sep = value.indexOf(':', V2_PREFIX.length);
+  if (sep === -1) return null;
+  const keyId = value.slice(V2_PREFIX.length, sep);
+  const payload = value.slice(sep + 1);
+  if (!isValidKeyId(keyId) || !payload) return null;
+  return { keyId, payload };
+}
+
+export function isTokenEncrypted(ciphertext: string | null | undefined): boolean {
+  return Boolean(ciphertext && (ciphertext.startsWith(PREFIX) || parseV2Token(ciphertext) !== null));
+}
+
+export function inspectTokenKeyVersion(value: string | null | undefined): TokenKeyVersionInfo {
+  if (!value) return { format: 'plaintext', keyId: null, needsRotation: false };
+  let activeKeyId: string | null;
+  try {
+    activeKeyId = parseKeyRing()?.activeKeyId ?? null;
+  } catch {
+    activeKeyId = null;
+  }
+  const v2 = parseV2Token(value);
+  if (v2) {
+    return { format: 'v2', keyId: v2.keyId, needsRotation: v2.keyId !== activeKeyId };
+  }
+  if (value.startsWith(PREFIX)) {
+    return { format: 'v1', keyId: null, needsRotation: activeKeyId !== null };
+  }
+  return { format: 'plaintext', keyId: null, needsRotation: true };
+}
+
+function legacyTokenEncryptionKeySource(): LegacyTokenEncryptionKeyVar | null {
   return (
     KEY_ENV_CHAIN.find((k) => {
       const value = process.env[k];
@@ -36,6 +135,24 @@ export function tokenEncryptionKeySource(): TokenEncryptionKeyVar | null {
       return Boolean(trimmed && trimmed !== DEV_FALLBACK_SECRET);
     }) ?? null
   );
+}
+
+/**
+ * Which env var this module's key derivation actually consults right now, or
+ * null when none is set (or only blank / the in-repo dev fallback literal /
+ * malformed key ring is set). Derived from the SAME chain getDerivedKey() and
+ * parseKeyRing() use, so a witness can never name a variable the encryption
+ * layer no longer honors.
+ */
+export function tokenEncryptionKeySource(): TokenEncryptionKeyVar | null {
+  if (process.env.TOKEN_ENCRYPTION_KEY_RING?.trim() || process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID?.trim()) {
+    try {
+      return parseKeyRing() ? 'TOKEN_ENCRYPTION_KEY_RING' : null;
+    } catch {
+      return null;
+    }
+  }
+  return legacyTokenEncryptionKeySource();
 }
 
 // scryptSync is synchronous and deliberately slow; deriving on every token read
@@ -72,7 +189,7 @@ export function isProductionTokenEncryptionEnv(): boolean {
 }
 
 function getDerivedKey(): Buffer {
-  const source = tokenEncryptionKeySource();
+  const source = legacyTokenEncryptionKeySource();
   const secret = source ? process.env[source] : undefined;
   if (!secret) {
     if (isProductionTokenEncryptionEnv()) {
@@ -85,52 +202,120 @@ function getDerivedKey(): Buffer {
   return deriveOnce(secret);
 }
 
-export function encryptToken(plaintext: string | null | undefined): string | null {
-  if (!plaintext) return plaintext ?? null;
-  // Enforce key availability before the idempotent pass-through so a prefixed
-  // value cannot bypass the production key guard and commit to storage.
-  getDerivedKey();
-  if (plaintext.startsWith(PREFIX)) return plaintext;
-  return seal(plaintext);
-}
-
-/** AES-256-GCM with a random IV, in the 'enc:v1:' form. Always encrypts: a prefixed input is sealed like any other. */
-function seal(plaintext: string): string {
-  const { createCipheriv, randomBytes } = getCrypto();
-  const key = getDerivedKey();
-  const iv = randomBytes(16);
-  const cipher = createCipheriv(ALGORITHM, key, iv);
-  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
-  const tag = cipher.getAuthTag();
-  return PREFIX + Buffer.concat([iv, tag, encrypted]).toString('base64');
-}
-
-export function decryptToken(ciphertext: string | null | undefined): string | null {
-  if (!ciphertext) return null;
-  if (!ciphertext.startsWith(PREFIX)) return ciphertext;
+function decryptBufferWithKey(data: Buffer, key: Buffer, aad?: string): string {
+  if (data.length < 32) {
+    const err = new Error('Malformed encrypted token payload') as NodeJS.ErrnoException;
+    err.code = 'ERR_CRYPTO_INVALID_ARG_VALUE';
+    throw err;
+  }
   const { createDecipheriv } = getCrypto();
-  const data = Buffer.from(ciphertext.slice(PREFIX.length), 'base64');
   const iv = data.subarray(0, 16);
   const tag = data.subarray(16, 32);
   const encrypted = data.subarray(32);
-  const key = getDerivedKey();
-  const decipher = createDecipheriv(ALGORITHM, key, iv);
+  const decipher = createDecipheriv(ALGORITHM, key, iv, { authTagLength: 16 });
+  if (aad !== undefined) {
+    decipher.setAAD(Buffer.from(aad, 'utf8'));
+  }
   decipher.setAuthTag(tag);
   const decrypted = Buffer.concat([decipher.update(encrypted), decipher.final()]);
   return decrypted.toString('utf8');
 }
 
-function canDecryptPayload(data: Buffer, secret: string): boolean {
+export function encryptToken(plaintext: string | null | undefined): string | null {
+  if (!plaintext) return plaintext ?? null;
+  // Enforce key availability before the idempotent pass-through so a prefixed
+  // value cannot bypass the production key guard and commit to storage.
+  const keyRing = parseKeyRing();
+  if (!keyRing) getDerivedKey();
+  if (isTokenEncrypted(plaintext)) return plaintext;
+  return seal(plaintext);
+}
+
+/**
+ * AES-256-GCM with a random IV. Always encrypts: a prefixed input is sealed like any other.
+ * Emits `enc:v2:<activeKid>:` (with AAD bound to `enc:v2:<activeKid>`) when
+ * `TOKEN_ENCRYPTION_KEY_RING` is configured, else `enc:v1:`.
+ */
+function seal(plaintext: string): string {
+  const { createCipheriv, randomBytes } = getCrypto();
+  const keyRing = parseKeyRing();
+  const key = keyRing ? deriveOnce(keyRing.ring.get(keyRing.activeKeyId)!) : getDerivedKey();
+  const iv = randomBytes(16);
+  const cipher = createCipheriv(ALGORITHM, key, iv, { authTagLength: 16 });
+  if (keyRing) {
+    cipher.setAAD(Buffer.from(`${V2_PREFIX}${keyRing.activeKeyId}`, 'utf8'));
+  }
+  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  const body = Buffer.concat([iv, tag, encrypted]).toString('base64');
+  return keyRing ? `${V2_PREFIX}${keyRing.activeKeyId}:${body}` : `${PREFIX}${body}`;
+}
+
+export function decryptToken(ciphertext: string | null | undefined): string | null {
+  if (!ciphertext) return null;
+  if (ciphertext.startsWith(V2_PREFIX)) {
+    const parsed = parseV2Token(ciphertext);
+    if (!parsed) throw new Error('Malformed enc:v2 token ciphertext');
+    const keyRing = parseKeyRing();
+    const secret = keyRing?.ring.get(parsed.keyId);
+    if (!secret) {
+      throw new Error(`Unknown token encryption key id: ${parsed.keyId}`);
+    }
+    const data = Buffer.from(parsed.payload, 'base64');
+    return decryptBufferWithKey(data, deriveOnce(secret), `${V2_PREFIX}${parsed.keyId}`);
+  }
+  if (!ciphertext.startsWith(PREFIX)) return ciphertext;
+  const data = Buffer.from(ciphertext.slice(PREFIX.length), 'base64');
+  const keyRing = parseKeyRing();
+  if (keyRing) {
+    // Zero-downtime rotation: try active key, remaining ring keys, then legacy env chain.
+    const candidates: string[] = [
+      keyRing.ring.get(keyRing.activeKeyId)!,
+      ...[...keyRing.ring.entries()]
+        .filter(([kid]) => kid !== keyRing.activeKeyId)
+        .map(([, secret]) => secret),
+    ];
+    const legacySource = legacyTokenEncryptionKeySource();
+    const legacySecret = legacySource ? process.env[legacySource] : undefined;
+    if (legacySecret && !candidates.includes(legacySecret)) {
+      candidates.push(legacySecret);
+    }
+    let lastError: unknown;
+    for (const secret of candidates) {
+      try {
+        return decryptBufferWithKey(data, deriveOnce(secret));
+      } catch (err: unknown) {
+        lastError = err;
+      }
+    }
+    throw lastError;
+  }
+  return decryptBufferWithKey(data, getDerivedKey());
+}
+
+/**
+ * Re-encrypts a plaintext, `enc:v1:`, or older `enc:v2:<oldKid>:` token under the
+ * currently active key. Always verifies authenticity of encrypted inputs first;
+ * returns the input unchanged only when it is already validly encrypted with the
+ * active `enc:v2:<activeKid>:` key.
+ */
+export function reencryptToken(value: string | null | undefined): string | null {
+  if (!value) return value ?? null;
+  const keyRing = parseKeyRing();
+  const plaintext = decryptToken(value);
+  if (plaintext === null) return null;
+  if (keyRing) {
+    const info = inspectTokenKeyVersion(value);
+    if (info.format === 'v2' && info.keyId === keyRing.activeKeyId) {
+      return value;
+    }
+  }
+  return seal(plaintext);
+}
+
+function canDecryptPayload(data: Buffer, secret: string, aad?: string): boolean {
   try {
-    const { createDecipheriv } = getCrypto();
-    const iv = data.subarray(0, 16);
-    const tag = data.subarray(16, 32);
-    const encrypted = data.subarray(32);
-    const key = deriveOnce(secret);
-    const decipher = createDecipheriv(ALGORITHM, key, iv);
-    decipher.setAuthTag(tag);
-    decipher.update(encrypted);
-    decipher.final();
+    decryptBufferWithKey(data, deriveOnce(secret), aad);
     return true;
   } catch {
     return false;
@@ -141,20 +326,45 @@ function canDecryptPayload(data: Buffer, secret: string): boolean {
  * Classifies a stored token column value by which key decrypts it, returning ONLY
  * a label — never a key, secret, or plaintext.
  *
- *   'plaintext'     no enc:v1: prefix
- *   'current'       decrypts under the active packages/db env chain (only when an env var is set)
+ *   'plaintext'     no enc:v1:/enc:v2: prefix
+ *   'current'       decrypts under the active key ring or packages/db env chain
  *   'fallback'      decrypts under the in-repo dev fallback literal (including when no env var is set)
  *   'core-chain'    decrypts under the core/crypto-only DRIVE_TOKEN_ENCRYPTION_SECRET when it differs
  *   'undecryptable' prefixed payload that does not authenticate under any known key
  */
 export function classifyStoredToken(value: string): TokenEncryptionKeyLabel {
+  if (value.startsWith(V2_PREFIX)) {
+    const parsed = parseV2Token(value);
+    if (!parsed) return 'undecryptable';
+    const data = Buffer.from(parsed.payload, 'base64');
+    if (data.length < 32) return 'undecryptable';
+    try {
+      const keyRing = parseKeyRing();
+      const secret = keyRing?.ring.get(parsed.keyId);
+      if (secret && canDecryptPayload(data, secret, `${V2_PREFIX}${parsed.keyId}`)) return 'current';
+    } catch {
+      return 'undecryptable';
+    }
+    return 'undecryptable';
+  }
   if (!value.startsWith(PREFIX)) return 'plaintext';
 
   const data = Buffer.from(value.slice(PREFIX.length), 'base64');
   // Minimum valid payload is 16-byte IV + 16-byte GCM auth tag.
   if (data.length < 32) return 'undecryptable';
 
-  const source = tokenEncryptionKeySource();
+  try {
+    const keyRing = parseKeyRing();
+    if (keyRing) {
+      for (const secret of keyRing.ring.values()) {
+        if (canDecryptPayload(data, secret)) return 'current';
+      }
+    }
+  } catch {
+    // Fall through to legacy env chain classification when key ring is malformed.
+  }
+
+  const source = legacyTokenEncryptionKeySource();
   const activeSecret = source ? process.env[source] : undefined;
   if (activeSecret && activeSecret !== DEV_FALLBACK_SECRET) {
     if (canDecryptPayload(data, activeSecret)) return 'current';
@@ -201,6 +411,7 @@ export const ENCRYPTED_FIELDS = Object.freeze({
   ChannelConnection: Object.freeze(['token', 'refreshToken'] as const),
   Webhook: Object.freeze(['secret'] as const),
   BankConnection: Object.freeze(['accessToken'] as const),
+  IntegrationConnection: Object.freeze(['authData'] as const),
 });
 
 export type EncryptedModel = keyof typeof ENCRYPTED_FIELDS;
@@ -270,6 +481,66 @@ const WEBHOOK_ENCRYPTED_FIELDS = new Set<string>(ENCRYPTED_FIELDS.Webhook);
 const BANK_CONNECTION_ENCRYPTED_FIELDS = new Set<string>(ENCRYPTED_FIELDS.BankConnection);
 
 /**
+ * Fields on IntegrationConnection that should be encrypted at rest.
+ *
+ * SEC-CONNECTOR-TOKEN-ENCRYPTION: `authData` is a JSONB column storing connector
+ * API keys, OAuth tokens, and webhook secrets written by IntegrationHubService
+ * and KeyConnectorService. Sealing the JSON serialization into an `enc:v1:...`
+ * JSON string protects credentials at rest while passing legacy plaintext JSON
+ * objects through untouched on read until migrated.
+ *
+ * Every non-null write seals the value unconditionally (like BankConnection) so
+ * caller-supplied `'enc:v1:...'` strings cannot bypass sealing or corrupt reads.
+ * Prisma null sentinels (`Prisma.JsonNull`, `Prisma.DbNull`, `Prisma.AnyNull`)
+ * pass through untouched.
+ */
+const INTEGRATION_CONNECTION_ENCRYPTED_FIELDS = new Set<string>(ENCRYPTED_FIELDS.IntegrationConnection);
+
+const JSON_ENCRYPTED_MODELS = new Set<EncryptedModel>(['IntegrationConnection']);
+
+function isPrismaNullSentinel(value: unknown): boolean {
+  return value === Prisma.JsonNull || value === Prisma.DbNull || value === Prisma.AnyNull;
+}
+
+function encryptJsonValue(value: unknown): unknown {
+  if (value === null || value === undefined || isPrismaNullSentinel(value)) return value;
+  const serialized = JSON.stringify(value);
+  if (serialized === undefined) return value;
+  return seal(serialized);
+}
+
+function decryptJsonValue(value: unknown): unknown {
+  if (typeof value !== 'string' || (!value.startsWith(PREFIX) && !value.startsWith(V2_PREFIX))) return value;
+  const raw = decryptToken(value);
+  if (typeof raw !== 'string') return raw;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function encryptJsonWith(fields: Set<string>, data: Record<string, unknown>): Record<string, unknown> {
+  const result = { ...data };
+  for (const key of Object.keys(result)) {
+    if (!fields.has(key)) continue;
+    result[key] = encryptJsonValue(result[key]);
+  }
+  return result;
+}
+
+function decryptJsonWith<T>(fields: Set<string>, data: T): T {
+  if (!data || typeof data !== 'object') return data;
+  const result = { ...(data as Record<string, unknown>) };
+  for (const key of Object.keys(result)) {
+    if (fields.has(key)) {
+      result[key] = decryptJsonValue(result[key]);
+    }
+  }
+  return result as T;
+}
+
+/**
  * WHAT IS DELIBERATELY NOT ENCRYPTED HERE, AND WHY IT IS NOT AN OVERSIGHT
  *
  * PortalAccess.token, PaymentLink.token and ContactExportJob.token are all
@@ -328,6 +599,7 @@ const FIELD_SETS: Record<EncryptedModel, Set<string>> = {
   ChannelConnection: CHANNEL_ENCRYPTED_FIELDS,
   Webhook: WEBHOOK_ENCRYPTED_FIELDS,
   BankConnection: BANK_CONNECTION_ENCRYPTED_FIELDS,
+  IntegrationConnection: INTEGRATION_CONNECTION_ENCRYPTED_FIELDS,
 };
 
 /**
@@ -349,8 +621,11 @@ const FIELD_SETS: Record<EncryptedModel, Set<string>> = {
 export function decryptNestedRecord<T>(model: EncryptedModel, record: T): T {
   const fields = FIELD_SETS[model];
   if (!fields) throw new Error(`decryptNestedRecord: ${String(model)} has no encrypted fields in the token-encryption field map`);
-  if (Array.isArray(record)) return record.map((row) => decryptWith(fields, row)) as unknown as T;
-  return decryptWith(fields, record);
+  const decryptRow = JSON_ENCRYPTED_MODELS.has(model)
+    ? <R>(row: R) => decryptJsonWith(fields, row)
+    : <R>(row: R) => decryptWith(fields, row);
+  if (Array.isArray(record)) return record.map((row) => decryptRow(row)) as unknown as T;
+  return decryptRow(record);
 }
 
 function encryptBusinessData(data: Record<string, unknown>): Record<string, unknown> {
@@ -608,6 +883,77 @@ export const tokenEncryptionExtension = Prisma.defineExtension({
         }
         const results = await query(args);
         return results.map((r) => decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, r));
+      },
+    },
+    integrationConnection: {
+      async create({ args, query }) {
+        if (args.data) {
+          args = { ...args, data: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
+        }
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async createMany({ args, query }) {
+        if (args.data) {
+          const data = Array.isArray(args.data)
+            ? args.data.map((d) => encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, d as Record<string, unknown>))
+            : encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>);
+          args = { ...args, data: data as any };
+        }
+        return query(args);
+      },
+      async update({ args, query }) {
+        if (args.data) {
+          args = { ...args, data: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
+        }
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async updateMany({ args, query }) {
+        if (args.data) {
+          args = { ...args, data: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
+        }
+        return query(args);
+      },
+      async upsert({ args, query }) {
+        if (args.create) {
+          args = { ...args, create: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.create as Record<string, unknown>) as any };
+        }
+        if (args.update) {
+          args = { ...args, update: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.update as Record<string, unknown>) as any };
+        }
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async findUnique({ args, query }) {
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async findFirst({ args, query }) {
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async findMany({ args, query }) {
+        const results = await query(args);
+        return results.map((r) => decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, r));
+      },
+      async findUniqueOrThrow({ args, query }) {
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async findFirstOrThrow({ args, query }) {
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async createManyAndReturn({ args, query }) {
+        if (args.data) {
+          const data = Array.isArray(args.data)
+            ? args.data.map((d) => encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, d as Record<string, unknown>))
+            : encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>);
+          args = { ...args, data: data as any };
+        }
+        const results = await query(args);
+        return results.map((r) => decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, r));
+      },
+      async updateManyAndReturn({ args, query }) {
+        if (args.data) {
+          args = { ...args, data: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
+        }
+        const results = await query(args);
+        return results.map((r) => decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, r));
       },
     },
   },
