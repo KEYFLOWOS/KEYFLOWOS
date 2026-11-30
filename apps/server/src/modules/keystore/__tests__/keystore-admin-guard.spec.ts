@@ -70,7 +70,10 @@ describe('SEC-KEYSTORE-ADMIN-GUARD (R27): KeystoreAdminController enforces setti
     const prisma = {
       client: {
         membership: {
-          findFirst: vi.fn(async ({ where }: { where: { userId: string } }) => memberships.get(where.userId) ?? null),
+          findUnique: vi.fn(
+            async ({ where }: { where: { userId_businessId: { userId: string; businessId: string } } }) =>
+              memberships.get(where.userId_businessId.userId) ?? null,
+          ),
         },
         business: {
           findUnique: vi.fn(async () => ({ ownerId: 'u_owner' })),
