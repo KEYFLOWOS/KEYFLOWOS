@@ -13,7 +13,10 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
+// The page reads useRouter since main's callback-page change (a redirect fallback); a stable router, as Next gives one.
+const router = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() }));
 vi.mock("next/navigation", () => ({
+  useRouter: () => router,
   useParams: () => ({ platform: "facebook" }),
   useSearchParams: () => new URLSearchParams("error=access_denied"),
 }));
