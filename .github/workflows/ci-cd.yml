@@ -297,16 +297,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Recorded, not enforced. The packet makes enforcement wait on D-22 when
-      # high advisories exist (they do: 131 high and 17 critical at 0796a728),
-      # and D-22 names the secret scan, not the audit. A blocking audit would
-      # also turn the required pipeline red at a fixed head whenever a new
-      # advisory is published or the registry is unreachable. The exit code is
-      # a step output; the enforcement step reports a non-zero one as a
-      # ::warning and in the step summary, and fails the job if the audit step
-      # itself did not run or recorded nothing. Making the audit blocking takes
-      # a ruling and a remediation packet first, then one line in the
-      # enforcement step (and its contract).
+      # Blocking since P317b (FG-CI-DIVERGENCE-AUDIT, D-331), after P302-P305
+      # cleared every high and critical advisory (131 high and 17 critical at
+      # 0796a728; 0 and 0 at P305d). This step only records: its exit code is a
+      # step output, and the enforcement step turns any non-zero one into an
+      # ::error, a step-summary line and a failed job, and also fails it when
+      # this step did not run or recorded nothing. The accepted cost: the
+      # required pipeline goes red at a fixed head when a new high advisory is
+      # published or the registry is unreachable; that is a dependency packet
+      # to land, not a gate to relax.
       - name: Audit dependencies
         id: dependency_audit
         run: |
@@ -382,7 +381,7 @@ jobs:
 
       # Re-raise and record every scanner's outcome (#114). A skipped scanner
       # does not fail a job by itself; this step does. The audit's own verdict
-      # is recorded here as a ::warning, not enforced (see the audit step).
+      # is enforced here: any non-zero exit fails the job (P317b, D-331).
       - name: Enforce security scan outcomes
         if: always()
         shell: bash
@@ -415,8 +414,9 @@ jobs:
                 status=1
                 ;;
               *)
-                echo "::warning::Security Scan: dependency_audit (pnpm audit --audit-level high) exited $audit_exit: high or critical advisories, or the audit could not complete. Recorded, not enforced: D-22 does not make the audit blocking."
-                echo "Dependency audit (pnpm audit --audit-level high) exited $audit_exit: recorded, not enforced." >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+                echo "::error::Security Scan: dependency_audit (pnpm audit --audit-level high) exited $audit_exit: high or critical advisories, or the audit could not complete. Blocking (P317b, D-331)."
+                echo "Dependency audit (pnpm audit --audit-level high) exited $audit_exit: blocking." >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+                status=1
                 ;;
             esac
           fi

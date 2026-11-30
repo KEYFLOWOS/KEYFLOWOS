@@ -450,7 +450,7 @@ function auditBehaviourProblems(run) {
       const result = runAuditStep(run, exit);
       if (result.args !== 'audit --audit-level high') problems.add(`dependency audit: does not run \`${AUDIT}\``);
       if (result.status !== 0) {
-        problems.add('dependency audit: the step fails with the audit (D-22 does not make the audit blocking; record it)');
+        problems.add('dependency audit: the step itself fails with the audit (it must record the exit code; the enforcement step blocks on it, P317b)');
       }
       if (!new RegExp(`^exit_code=${exit}$`, 'm').test(result.output)) {
         problems.add(`dependency audit: pnpm audit exit ${exit} is not recorded as the exit_code output`);
