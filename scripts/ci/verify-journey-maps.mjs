@@ -70,9 +70,8 @@ export function loadRepoSurfaceIndex(repoRoot = DEFAULT_REPO_ROOT) {
   return { plan, webRoutes, serverModules, prismaModels };
 }
 
-export function validateJourneyArtifacts(surface, manifest, journeyMaps, options = {}) {
+export function validateJourneyArtifacts(surface, manifest, journeyMaps) {
   const errors = [];
-  const requireFullCoverage = options.requireFullCoverage === true;
   const { plan, webRoutes, serverModules, prismaModels } = surface;
 
   const engineById = new Map(plan.engines.map((e) => [e.id, e]));
@@ -99,6 +98,9 @@ export function validateJourneyArtifacts(surface, manifest, journeyMaps, options
       }
       seenEngines.add(m.engineId);
 
+      if (m.name !== canonical.name) {
+        errors.push(`module-manifest engine "${m.engineId}" name "${m.name}" != canonical "${canonical.name}"`);
+      }
       if (m.stage !== canonical.stage) {
         errors.push(`module-manifest engine "${m.engineId}" stage "${m.stage}" != canonical "${canonical.stage}"`);
       }
@@ -144,9 +146,10 @@ export function validateJourneyArtifacts(surface, manifest, journeyMaps, options
     }
   }
 
-  // 2. Validate per-business journey maps
+  // 2. Validate per-business journey maps (unconditional full engine + KPI coverage)
   const seenBusinesses = new Set();
   const seenJourneyIds = new Set();
+  const seenNonHappyPathIds = new Set();
   let journeysChecked = 0;
   let nonHappyPathsChecked = 0;
 
@@ -165,6 +168,9 @@ export function validateJourneyArtifacts(surface, manifest, journeyMaps, options
     }
     seenBusinesses.add(map.businessId);
 
+    if (map.businessName !== biz.name) {
+      errors.push(`Journey map "${map.businessId}" businessName "${map.businessName}" != canonical "${biz.name}"`);
+    }
     if (map.privacyTier !== biz.privacy_tier) {
       errors.push(`Journey map "${map.businessId}" privacyTier "${map.privacyTier}" != canonical "${biz.privacy_tier}"`);
     }
@@ -184,6 +190,9 @@ export function validateJourneyArtifacts(surface, manifest, journeyMaps, options
       if (!j || typeof j !== 'object' || typeof j.id !== 'string' || !j.id.trim()) {
         errors.push(`Journey in "${map.businessId}" missing valid id`);
         continue;
+      }
+      if (typeof j.name !== 'string' || !j.name.trim()) {
+        errors.push(`Journey "${j.id}" missing non-empty name`);
       }
       if (seenJourneyIds.has(j.id)) {
         errors.push(`Duplicate journey id "${j.id}"`);
@@ -226,6 +235,12 @@ export function validateJourneyArtifacts(surface, manifest, journeyMaps, options
           if (step.stepOrder !== idx + 1) {
             errors.push(`Journey "${j.id}" step[${idx}].stepOrder must be ${idx + 1}, got ${step.stepOrder}`);
           }
+          if (typeof step.actor !== 'string' || !step.actor.trim()) {
+            errors.push(`Journey "${j.id}" step ${step.stepOrder} missing non-empty actor`);
+          }
+          if (typeof step.action !== 'string' || !step.action.trim()) {
+            errors.push(`Journey "${j.id}" step ${step.stepOrder} missing non-empty action`);
+          }
           if (!webRoutes.has(step.webRoute)) {
             errors.push(`Journey "${j.id}" step ${step.stepOrder} references orphaned webRoute "${step.webRoute}"`);
           }
@@ -251,21 +266,24 @@ export function validateJourneyArtifacts(surface, manifest, journeyMaps, options
           nonHappyPathsChecked += 1;
           if (!nh || typeof nh.id !== 'string' || !nh.id.trim() || typeof nh.scenario !== 'string' || !nh.scenario.trim() || typeof nh.expectedGuard !== 'string' || !nh.expectedGuard.trim()) {
             errors.push(`Journey "${j.id}" contains an incomplete nonHappyPaths entry`);
+            continue;
           }
+          if (seenNonHappyPathIds.has(nh.id)) {
+            errors.push(`Duplicate nonHappyPaths id "${nh.id}"`);
+          }
+          seenNonHappyPathIds.add(nh.id);
         }
       }
     }
 
-    if (requireFullCoverage) {
-      for (const reqEng of biz.required_engines) {
-        if (!coveredEngines.has(reqEng)) {
-          errors.push(`Business "${map.businessId}" required engine "${reqEng}" is not covered by any journey`);
-        }
+    for (const reqEng of biz.required_engines) {
+      if (!coveredEngines.has(reqEng)) {
+        errors.push(`Business "${map.businessId}" required engine "${reqEng}" is not covered by any journey`);
       }
-      for (const kpi of biz.key_success_variables) {
-        if (!coveredKpis.has(kpi)) {
-          errors.push(`Business "${map.businessId}" success variable "${kpi}" is not covered by any journey`);
-        }
+    }
+    for (const kpi of biz.key_success_variables) {
+      if (!coveredKpis.has(kpi)) {
+        errors.push(`Business "${map.businessId}" success variable "${kpi}" is not covered by any journey`);
       }
     }
   }
@@ -300,7 +318,7 @@ export function verifyJourneyMaps(repoRoot = DEFAULT_REPO_ROOT) {
     .sort();
   const maps = mapFiles.map((f) => JSON.parse(fs.readFileSync(path.join(journeysDir, f), 'utf8')));
 
-  return validateJourneyArtifacts(surface, manifest, maps, { requireFullCoverage: true });
+  return validateJourneyArtifacts(surface, manifest, maps);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {

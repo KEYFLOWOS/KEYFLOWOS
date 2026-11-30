@@ -45,8 +45,8 @@ describe('S3-E12-JOURNEY-COMPILER-GATE: deterministic E2E journey maps & module 
         {
           id: `J-${biz.id.toUpperCase()}-01`,
           name: 'Sample journey',
-          engines: [biz.required_engines[0]],
-          successVariables: [biz.key_success_variables[0]],
+          engines: [...biz.required_engines],
+          successVariables: [...biz.key_success_variables],
           steps: [
             {
               stepOrder: 1,
@@ -59,7 +59,7 @@ describe('S3-E12-JOURNEY-COMPILER-GATE: deterministic E2E journey maps & module 
           ],
           nonHappyPaths: [
             {
-              id: 'NH-01',
+              id: `NH-${biz.id.toUpperCase()}-01`,
               scenario: 'Unauthorized staff denied 403',
               expectedGuard: 'ModuleScopeGuard 403',
             },
@@ -106,5 +106,46 @@ describe('S3-E12-JOURNEY-COMPILER-GATE: deterministic E2E journey maps & module 
     const resMan = validateJourneyArtifacts(surface, shortManifest, baseMaps);
     assert.equal(resMan.ok, false);
     assert.ok(resMan.errors.some((e) => /missing engine/i.test(e)));
+
+    // 6. Spoofed businessName must FAIL
+    const badBizName = structuredClone(baseMaps);
+    badBizName[0].businessName = 'Spoofed Corp';
+    const resName = validateJourneyArtifacts(surface, validManifest, badBizName);
+    assert.equal(resName.ok, false);
+    assert.ok(resName.errors.some((e) => /businessName/i.test(e)));
+
+    // 7. Duplicate nonHappyPaths.id must FAIL
+    const dupNh = structuredClone(baseMaps);
+    dupNh[1].journeys[0].nonHappyPaths[0].id = dupNh[0].journeys[0].nonHappyPaths[0].id;
+    const resDupNh = validateJourneyArtifacts(surface, validManifest, dupNh);
+    assert.equal(resDupNh.ok, false);
+    assert.ok(resDupNh.errors.some((e) => /Duplicate nonHappyPaths id/i.test(e)));
+
+    // 8. Uncovered required engine & uncovered successVariable must FAIL unconditionally
+    const uncoveredMaps = structuredClone(baseMaps);
+    uncoveredMaps[0].journeys[0].engines.pop();
+    uncoveredMaps[0].journeys[0].successVariables.pop();
+    const resUncov = validateJourneyArtifacts(surface, validManifest, uncoveredMaps);
+    assert.equal(resUncov.ok, false);
+    assert.ok(resUncov.errors.some((e) => /required engine .* is not covered/i.test(e)));
+    assert.ok(resUncov.errors.some((e) => /success variable .* is not covered/i.test(e)));
+
+    // 9. Missing beta business map & unknown businessId / engineId must FAIL
+    const missingBiz = structuredClone(baseMaps).slice(1);
+    const resMissingBiz = validateJourneyArtifacts(surface, validManifest, missingBiz);
+    assert.equal(resMissingBiz.ok, false);
+    assert.ok(resMissingBiz.errors.some((e) => /Missing journey map/i.test(e)));
+
+    const unknownBiz = structuredClone(baseMaps);
+    unknownBiz[0].businessId = 'unknown-tenant';
+    const resUnknownBiz = validateJourneyArtifacts(surface, validManifest, unknownBiz);
+    assert.equal(resUnknownBiz.ok, false);
+    assert.ok(resUnknownBiz.errors.some((e) => /unknown businessId/i.test(e)));
+
+    const unknownEngManifest = structuredClone(validManifest);
+    unknownEngManifest.modules[0].engineId = 'E99-UNKNOWN';
+    const resUnknownEng = validateJourneyArtifacts(surface, unknownEngManifest, baseMaps);
+    assert.equal(resUnknownEng.ok, false);
+    assert.ok(resUnknownEng.errors.some((e) => /unknown engineId/i.test(e)));
   });
 });
