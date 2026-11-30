@@ -148,10 +148,13 @@ export function KeyflowOSStoreDrawer({ open, onClose }: KeyflowOSStoreDrawerProp
 
   useEffect(() => {
     if (!open) {
-      setTimeout(() => {
+      // P419: the reset waits for the close animation, and is cleared if the drawer unmounts (or reopens) first; an
+      // uncleared timer fired after a test's environment was torn down and failed the run
+      const reset = setTimeout(() => {
         setStep("browse");
         setError(null);
       }, 300);
+      return () => clearTimeout(reset);
     }
   }, [open]);
 
