@@ -222,11 +222,11 @@ export const SCREENS: Screen[] = [
     await screen.findByText(/Please wait 42s/, undefined, WAIT);
   }, /Resend available in 42s/],
   ["login", () => loginWith("/auth/login"), /Welcome back/],
-  // The banners these two links are for ("Email verified!", "Password updated.") are not shown: the form seeds its
-  // banner state from searchParams on the first render, before the effect that reads the URL (a product bug outside
-  // P319, reported for the board). The page is read as served at each link; the banners' own words are read below.
-  ["login: ?verified=1", () => loginWith("/auth/login?verified=1"), /Welcome back/],
-  ["login: ?reset=1", () => loginWith("/auth/login?reset=1"), /Welcome back/],
+  // The banners these links are for show since main's P309a (the form reads them at render); sweep S5: a verification
+  // link that failed (its error in the fragment) says so instead of "Email verified!" (login-verified-banner-truth).
+  ["login: ?verified=1", () => loginWith("/auth/login?verified=1"), /Email verified! Sign in to continue\./],
+  ["login: ?verified=1, the link expired", () => loginWith("/auth/login?verified=1#error=access_denied&error_code=otp_expired"), /That verification link didn't work/],
+  ["login: ?reset=1", () => loginWith("/auth/login?reset=1"), /Password updated\. Sign in with your new password\./],
   ["login: forgot password", async () => {
     await loginWith("/auth/login");
     await act(async () => { fireEvent.click(screen.getAllByRole("button", { name: /forgot/i })[0]); });
@@ -888,7 +888,7 @@ export function defineCopyCases() {
   });
 
   describe("P319 / R1: the readings, the classes, the named lines and the allow-list", () => {
-    it("the login banners' own words (not shown today: see the ?verified=1 screen) make no claim", () => {
+    it("the login banners' own words make no claim (each is also read on its screen above)", () => {
       const source = fs.readFileSync(join(AUTH, "login", "login-form.tsx"), "utf8");
       const banners = ["Email verified! Sign in to continue.", "Password updated. Sign in with your new password."];
       for (const b of banners) expect(source, `the banner "${b}" is no longer the form's`).toContain(b);

@@ -11,10 +11,14 @@
  */
 export const APPROVED_COPY: string[] = [
   // Sweep S5 (main's P309a, e1a4d55fd, computes login's banner at render instead of in an effect, so these now show,
-  // fixing the bug P319's RETURN recorded): true when shown: ?verified=1 comes from the email-verification link, and
-  // ?reset=1 from a completed password reset.
+  // fixing the bug P319's RETURN recorded). True when shown: "Email verified!" only when the verification link came
+  // back with no error in its fragment (an expired one says so instead, F1); "Password updated." only after
+  // reset-password's successful POST sends ?reset=1.
   "Email verified! Sign in to continue.",
   "Password updated. Sign in with your new password.",
+  // Sweep S5 (F1): what the login page says when the verification link came back with an error (expired or invalid);
+  // true: nothing was verified, and an unverified sign-in shows "Resend verification email".
+  "That verification link didn't work. It may have expired: sign in to get a new one.",
   // P371: the plan line as the "signup: a plan picked on the pricing page" screen shows it (the source builds it from
   // the pricing page's names; its other forms are the template below).
   "Plan picked on the pricing page: Flow, in USD.",
