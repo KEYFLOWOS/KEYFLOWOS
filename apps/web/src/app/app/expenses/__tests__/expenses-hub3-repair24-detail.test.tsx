@@ -9,7 +9,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 import type { Expense } from "@/lib/client";
 
 const blocked = vi.hoisted(() => ({ on: false }));
@@ -52,6 +52,7 @@ vi.mock("@/lib/api/finance", () => finance);
 
 import { toast } from "sonner";
 import ExpenseDetailPage from "../[id]/page";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 function expense(over: Partial<Expense> = {}): Expense {
@@ -103,8 +104,8 @@ const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 30
 
 
 async function openEditAndSave() {
-  fireEvent.click(screen.getByRole("button", { name: /Edit expense/ }));
-  fireEvent.click(await screen.findByRole("button", { name: "Update Expense" }));
+  await clickAndSettle(screen.getByRole("button", { name: /Edit expense/ }));
+  await clickAndSettle(await screen.findByRole("button", { name: "Update Expense" }));
 }
 
 const WORDS = "Request refused by the server";

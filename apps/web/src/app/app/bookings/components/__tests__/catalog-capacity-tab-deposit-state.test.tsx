@@ -80,7 +80,6 @@ function openEditor() {
 describe("Bookings > Setup: the deposit editor's state rules (SWP-SERVICE-DEPOSIT repair round 1)", () => {
   beforeEach(() => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

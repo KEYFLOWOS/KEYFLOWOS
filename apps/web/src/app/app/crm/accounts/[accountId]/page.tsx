@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Building2, Loader2, Sparkles, Users, Briefcase, Activity } from "lucide-react";
@@ -32,28 +32,36 @@ export default function AccountDetailPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       const id = getStoredBusinessId() || (await ensureWorkspace());
-      setBusinessId(id);
+      if (!cancelled) setBusinessId(id);
     })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const reload = useCallback(async () => {
+  useEffect(() => {
     if (!businessId || !accountId) return;
-    setLoading(true);
-    try {
-      const [d, ins] = await Promise.all([
-        fetchAccountDetail(accountId, businessId),
-        fetchAccountInsight(accountId, businessId),
-      ]);
-      if (d.data) setDetail(d.data);
-      if (ins.data) setInsight(ins.data);
-    } finally {
-      setLoading(false);
-    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const [d, ins] = await Promise.all([
+          fetchAccountDetail(accountId, businessId),
+          fetchAccountInsight(accountId, businessId),
+        ]);
+        if (cancelled) return;
+        if (d.data) setDetail(d.data);
+        if (ins.data) setInsight(ins.data);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId, accountId]);
-
-  useEffect(() => { reload(); }, [reload]);
 
   if (loading || !detail) {
     return (

@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   X,
   Sparkles,
@@ -73,10 +74,12 @@ export function KeyflowNotesDrawer(props: LegacyProps = {}) {
   }, [props.open, props.target?.id]);
 
   const open = ctx.open;
+  const dialogRef = useRef<HTMLDivElement>(null);
   const handleClose = () => {
     ctx.closeNotes();
     props.onClose?.();
   };
+  useOverlayLayer(open, dialogRef, handleClose);
 
   const scope = ctx.scope;
   const activeTab = ctx.activeTab;
@@ -99,6 +102,7 @@ export function KeyflowNotesDrawer(props: LegacyProps = {}) {
             onClick={handleClose}
           />
           <motion.div
+            ref={dialogRef}
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}

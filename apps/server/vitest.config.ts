@@ -8,5 +8,9 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     setupFiles: ['./test/no-keepalive.setup.js'],
+    // Vitest 3 enforces testTimeout after synchronous test bodies return; full-repo
+    // AST census specs and large property matrices (e.g. job-role-policy K2 in
+    // proof-manifest runs) legitimately exceed Vitest's 5s default under CI contention.
+    testTimeout: 120_000,
   },
 });

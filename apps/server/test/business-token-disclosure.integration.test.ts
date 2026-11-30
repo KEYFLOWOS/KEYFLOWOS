@@ -47,7 +47,7 @@ beforeAll(async () => {
   db = dbMod.db;
   const { PrismaService } = await import('../src/core/prisma/prisma.service');
   const { IdentityService } = await import('../src/modules/identity/identity.service');
-  identity = new IdentityService(new PrismaService() as any, {} as any);
+  identity = new IdentityService(new PrismaService() as any, {} as any, undefined as never);
 
   await cleanup();
   await db.user.create({ data: { id: ID.userA, email: `${P}a@t.local`, role: 'USER' } });

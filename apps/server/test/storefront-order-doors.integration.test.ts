@@ -247,7 +247,7 @@ import path from 'path';
 import { createHash } from 'crypto';
 import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
-import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, onTestFinished, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, onTestFinished, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -1528,7 +1528,7 @@ describe('W11-STORE-CHECKOUT-METHOD-GATE (F-21): a storefront checkout names onl
   let wipayRequests: Array<{ url: string; body: string }> = [];
   /** The Stripe Checkout Session requests the checkouts made (the same stub answers Stripe's API host). */
   let stripeRequests: Array<{ url: string; body: string; authorization: string | null }> = [];
-  let fetchSpy: ReturnType<typeof vi.spyOn> | undefined;
+  let fetchSpy: MockInstance | undefined;
 
   const usesOf = async (id: string) => (await db.promoCode.findUnique({ where: { id }, select: { currentUses: true } })).currentUses;
   /** Adds provider credentials to a store's settings (its WiPay merchant pair kept). */

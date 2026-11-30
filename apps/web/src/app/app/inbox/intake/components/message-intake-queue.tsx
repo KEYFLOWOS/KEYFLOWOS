@@ -61,7 +61,22 @@ export function MessageIntakeQueue({ businessId }: MessageIntakeQueueProps) {
   };
 
   useEffect(() => {
-    load();
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchMessageIntake(businessId, {
+          status: "reviewing",
+          sourceChannel: filterChannel || undefined,
+          limit: 50,
+        });
+        if (!cancelled && res.data) setItems(res.data.items);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId, filterChannel]);
 
   const handleApprove = async (id: string) => {

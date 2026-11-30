@@ -22,6 +22,7 @@ import { render, screen, waitFor, cleanup, fireEvent } from "@testing-library/re
 import { toast } from "sonner";
 import { GenomeProvider } from "@/contexts/genome-context";
 import type { CommandItem } from "@/lib/api/command";
+import { settle } from "@/test/settle";
 
 const BIZ = "biz_w7wos_detail";
 const ITEM_ID = "ci_w7wos_detail_1";
@@ -163,7 +164,7 @@ describe("W7-WEB-OPS-SCOPE review repairs (D-40, D-96): the command item's detai
 
     fireEvent.click(button("Dismiss"));
     fireEvent.click(button("Approve"));
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(api.actions()).toHaveLength(1);
   }, 30_000);
 

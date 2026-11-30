@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 // framer-motion removed — using CSS animations for lighter auth pages
 import {
@@ -55,7 +55,12 @@ async function signInWithGoogle() {
   storeCodeVerifier(codeVerifier);
   const codeChallenge = await generateCodeChallenge(codeVerifier);
 
-  window.location.href = `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}&code_challenge=${encodeURIComponent(codeChallenge)}&code_challenge_method=S256`;
+  const url = new URL(`${SUPABASE_URL.replace(/\/$/, "")}/auth/v1/authorize`);
+  url.searchParams.set("provider", "google");
+  url.searchParams.set("redirect_to", redirectTo);
+  url.searchParams.set("code_challenge", codeChallenge);
+  url.searchParams.set("code_challenge_method", "S256");
+  window.location.href = url.toString();
 }
 
 /**
@@ -98,11 +103,7 @@ const FEATURES = [
 
 export default function LoginForm() {
   const router = useRouter();
-  const [searchParams, setSearchParams] = useState<URLSearchParams | null>(null);
-
-  useEffect(() => {
-    setSearchParams(new URLSearchParams(window.location.search));
-  }, []);
+  const searchParams = useSearchParams();
 
   const verified = useMemo(() => searchParams?.get("verified") === "1", [searchParams]);
   const resetOk = useMemo(() => searchParams?.get("reset") === "1", [searchParams]);

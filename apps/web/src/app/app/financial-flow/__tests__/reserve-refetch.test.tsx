@@ -45,6 +45,7 @@ vi.mock("@/lib/workspace", async (importOriginal) => ({
 }));
 
 import FinancialFlowPage from "../page";
+import { clickAndSettle, settle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const FIN = "/finance/businesses/biz_rr";
 
@@ -175,11 +176,10 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 1,000\b/));
     const readsBefore = server.safeReads();
 
-    fireEvent.click(screen.getAllByRole("button", { name: /add bucket/i })[0]);
+    await clickAndSettle(screen.getAllByRole("button", { name: /add bucket/i })[0]);
     fireEvent.change(screen.getByPlaceholderText(/Bucket name/), { target: { value: "Tax reserve" } });
     fireEvent.change(screen.getByPlaceholderText("Current amount"), { target: { value: "300" } });
-    fireEvent.click(screen.getByRole("button", { name: /create bucket/i }));
-
+    await clickAndSettle(screen.getByRole("button", { name: /create bucket/i }));
     expect(await screen.findByText("Tax reserve")).toBeInTheDocument();
     // The server now answers 700 (1,000 less the 300 bucket): the page must have asked again and show it.
     await waitFor(() => expect(server.safeReads()).toBeGreaterThan(readsBefore));
@@ -194,8 +194,7 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     const readsBefore = server.safeReads();
 
     const card = (await screen.findByText("Rent reserve")).closest(".kf-card") as HTMLElement;
-    fireEvent.click(card.querySelector("button") as HTMLButtonElement);
-
+    await clickAndSettle(card.querySelector("button") as HTMLButtonElement);
     await waitFor(() => expect(screen.queryByText("Rent reserve")).not.toBeInTheDocument());
     await waitFor(() => expect(server.safeReads()).toBeGreaterThan(readsBefore));
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 1,000\b/));
@@ -211,8 +210,7 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 600\b/));
 
     const card = (await screen.findByText("Rent reserve")).closest(".kf-card") as HTMLElement;
-    fireEvent.click(card.querySelector("button") as HTMLButtonElement);
-
+    await clickAndSettle(card.querySelector("button") as HTMLButtonElement);
     expect(await screen.findByText(new RegExp(REFUSAL))).toBeInTheDocument();
     // The server kept it: so does the page, and the figure is the server's (600), not one the page made up.
     expect(screen.getByText("Rent reserve")).toBeInTheDocument();
@@ -225,10 +223,9 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     render(<FinancialFlowPage />);
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 1,000\b/));
 
-    fireEvent.click(screen.getAllByRole("button", { name: /add bucket/i })[0]);
+    await clickAndSettle(screen.getAllByRole("button", { name: /add bucket/i })[0]);
     fireEvent.change(screen.getByPlaceholderText(/Bucket name/), { target: { value: "Tax reserve" } });
-    fireEvent.click(screen.getByRole("button", { name: /create bucket/i }));
-
+    await clickAndSettle(screen.getByRole("button", { name: /create bucket/i }));
     expect(await screen.findByText(new RegExp(REFUSAL))).toBeInTheDocument();
     expect(safeMetric()).toMatch(/TTD 1,000\b/);
   });
@@ -242,15 +239,15 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     render(<FinancialFlowPage />);
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 500\b/), { timeout: 2_000 });
 
-    fireEvent.click(deleteButtonOf("Bucket A"));
+    await clickAndSettle(deleteButtonOf("Bucket A"));
     await waitFor(() => expect(screen.queryByText("Bucket A")).not.toBeInTheDocument(), { interval: 5 });
-    fireEvent.click(deleteButtonOf("Bucket B"));
+    await clickAndSettle(deleteButtonOf("Bucket B"));
     await waitFor(() => expect(screen.queryByText("Bucket B")).not.toBeInTheDocument(), { interval: 5 });
 
     // Both buckets are gone on the server: 1,000 is the figure, and the page must end on it.
     await waitFor(() => expect(server.safeAnswers).toContain(1_000), { timeout: 2_000 });
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 1,000\b/), { timeout: 2_000 });
-    await later(400);
+    await settle(400); // P297: the delayed answers that land while the test waits land inside act
     expect(safeMetric()).toMatch(/TTD 1,000\b/);
   });
 
@@ -258,14 +255,13 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     const server = stubServer({ readDelayMs: 300 });
     render(<FinancialFlowPage />);
     // The load's reads are in flight (they read 1,000 and no bucket); add a bucket of 300 now.
-    fireEvent.click(screen.getAllByRole("button", { name: /add bucket/i })[0]);
+    await clickAndSettle(screen.getAllByRole("button", { name: /add bucket/i })[0]);
     fireEvent.change(screen.getByPlaceholderText(/Bucket name/), { target: { value: "Tax reserve" } });
     fireEvent.change(screen.getByPlaceholderText("Current amount"), { target: { value: "300" } });
-    fireEvent.click(screen.getByRole("button", { name: /create bucket/i }));
-
+    await clickAndSettle(screen.getByRole("button", { name: /create bucket/i }));
     await waitFor(() => expect(server.safeAnswers).toContain(700), { timeout: 2_000 });
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 700\b/), { timeout: 2_000 });
-    await later(500);
+    await settle(500); // P297: the delayed answers that land while the test waits land inside act
     expect(safeMetric()).toMatch(/TTD 700\b/);
     expect(screen.getByText("Tax reserve")).toBeInTheDocument();
   });
@@ -275,14 +271,13 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     // safe-to-spend read fails.
     stubServer({ forecast: { delayMs: 400, status: 500 }, safeFailsAfter: 1 });
     render(<FinancialFlowPage />);
-    fireEvent.click(screen.getAllByRole("button", { name: /add bucket/i })[0]);
+    await clickAndSettle(screen.getAllByRole("button", { name: /add bucket/i })[0]);
     fireEvent.change(screen.getByPlaceholderText(/Bucket name/), { target: { value: "Tax reserve" } });
     fireEvent.change(screen.getByPlaceholderText("Current amount"), { target: { value: "300" } });
-    await later(50);
-    fireEvent.click(screen.getByRole("button", { name: /create bucket/i }));
-
+    await settle(50); // P297: the delayed answers that land while the test waits land inside act
+    await clickAndSettle(screen.getByRole("button", { name: /create bucket/i }));
     const banner = await screen.findByText(/Some data failed to load/, undefined, { timeout: 2_000 });
-    await later(600);
+    await settle(600); // P297: the delayed answers that land while the test waits land inside act
     expect(banner.textContent).toMatch(/Forecast/);
     expect(banner.textContent).toMatch(/Safe-to-spend/);
     // The figure before the add is not current, and none is invented.
@@ -294,12 +289,12 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     // The load's reserves read answers at 500 ms with no bucket; every later read answers at once.
     stubServer({ reservesDelays: [500] });
     render(<FinancialFlowPage />);
-    fireEvent.click(screen.getAllByRole("button", { name: /add bucket/i })[0]);
+    await clickAndSettle(screen.getAllByRole("button", { name: /add bucket/i })[0]);
     fireEvent.change(screen.getByPlaceholderText(/Bucket name/), { target: { value: "Tax reserve" } });
     fireEvent.change(screen.getByPlaceholderText("Current amount"), { target: { value: "300" } });
-    fireEvent.click(screen.getByRole("button", { name: /create bucket/i }));
+    await clickAndSettle(screen.getByRole("button", { name: /create bucket/i }));
     expect(await screen.findByText("Tax reserve")).toBeInTheDocument();
-    await later(700);
+    await settle(700); // P297: the delayed answers that land while the test waits land inside act
     expect(screen.getByText("Tax reserve")).toBeInTheDocument();
   });
 
@@ -310,11 +305,11 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     const server = stubServer({ buckets: [A, B], safeDelays: [0, 300, 0] });
     render(<FinancialFlowPage />);
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 500\b/));
-    fireEvent.click(deleteButtonOf("Bucket A"));
+    await clickAndSettle(deleteButtonOf("Bucket A"));
     await waitFor(() => expect(screen.queryByText("Bucket A")).not.toBeInTheDocument(), { interval: 5 });
-    fireEvent.click(deleteButtonOf("Bucket B"));
+    await clickAndSettle(deleteButtonOf("Bucket B"));
     await waitFor(() => expect(server.safeAnswers).toEqual([500, 900, 1_000]), { timeout: 2_000 });
-    await later(500);
+    await settle(500); // P297: the delayed answers that land while the test waits land inside act
     expect(safeMetric()).toMatch(/TTD 1,000\b/);
   });
 });

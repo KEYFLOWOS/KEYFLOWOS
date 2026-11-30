@@ -131,7 +131,6 @@ describe("contact detail: not-found, no-access and failure are different states"
     window.localStorage.setItem("kf_token", "token-a");
     window.localStorage.setItem("kf_business_id", MEMBER_BUSINESS);
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -210,7 +209,6 @@ describe("contact detail: the read is bound to the member's business", () => {
     window.localStorage.clear();
     window.localStorage.setItem("kf_token", "token-a");
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

@@ -153,7 +153,7 @@ function makeHarness(opts: HarnessOptions = {}) {
   const stream = async (attachments?: unknown[], history: unknown[] = []) => {
     const chunks: Array<Record<string, unknown>> = [];
     for await (const c of orchestrator.streamChat(BIZ, MEMBER_TEXT, history as never, undefined, undefined, attachments as never, 's_1', OWNER)) {
-      chunks.push(c as Record<string, unknown>);
+      chunks.push(c as unknown as Record<string, unknown>);
     }
     return chunks;
   };

@@ -18,6 +18,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import { BooksReportView } from "../BooksReportView";
 import { fetchLedgerBalanceSheet } from "@/lib/client";
+import { consoleErrors } from "@/test/console-errors";
 
 vi.mock("@/lib/client", () => ({
   fetchLedgerPnl: vi.fn(),
@@ -65,7 +66,6 @@ afterEach(() => {
 describe("Books balance sheet: one sheet per currency, never summed", () => {
   it("BS-CUR-01: the business-currency sheet first, then the USD sheet on its own; every line and total in its own currency", async () => {
     vi.mocked(fetchLedgerBalanceSheet).mockResolvedValue({ data: REPORT, error: null } as never);
-    const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
     render(<BooksReportView businessId="biz_bs" kind="books-balance-sheet" asOf="2026-11-02" />);
 
     const ttd = await screen.findByTestId("balance-sheet-TTD");
@@ -83,7 +83,7 @@ describe("Books balance sheet: one sheet per currency, never summed", () => {
     expect(document.body.textContent ?? "").not.toContain("257");
     // Cash appears once per currency, each with its own key.
     expect(screen.getAllByText("Cash")).toHaveLength(2);
-    expect(errors.mock.calls.filter((args) => args.some((a) => typeof a === "string" && a.includes("same key")))).toEqual([]);
+    expect(consoleErrors().filter((said) => said.includes("same key"))).toEqual([]);
   });
 
   it("BS-CUR-02: a single-currency book shows one sheet and no other-currency section", async () => {

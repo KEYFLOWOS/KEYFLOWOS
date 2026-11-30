@@ -29,9 +29,10 @@ vi.mock("@/lib/client", async (importOriginal) => {
 });
 
 import { BillingFormModal } from "../billing-form-modal";
+import { settle } from "@/test/settle";
 
-function renderSheet(props: { isEditing: boolean; notes: string }) {
-  return render(
+async function renderSheet(props: { isEditing: boolean; notes: string }) {
+  const view = render(
     <BillingFormModal
       open
       onClose={vi.fn()}
@@ -61,6 +62,9 @@ function renderSheet(props: { isEditing: boolean; notes: string }) {
       businessId="biz_v1mq"
     />,
   );
+  // P297: the sheet's templates read lands inside act
+  await settle();
+  return view;
 }
 
 const notesField = () => screen.queryByPlaceholderText(/add notes to this quote/i) as HTMLTextAreaElement | null;
@@ -68,20 +72,20 @@ const notesField = () => screen.queryByPlaceholderText(/add notes to this quote/
 afterEach(cleanup);
 
 describe("MOUNT-QUOTES: the builder's Notes section opens when the notes matter", () => {
-  it("BFN-01 RED-BEFORE: editing a quote with notes shows the notes field with the notes", () => {
-    renderSheet({ isEditing: true, notes: "50% deposit to confirm the date" });
+  it("BFN-01 RED-BEFORE: editing a quote with notes shows the notes field with the notes", async () => {
+    await renderSheet({ isEditing: true, notes: "50% deposit to confirm the date" });
     expect(screen.getByRole("dialog", { name: /edit quote/i })).toBeInTheDocument();
     expect(notesField()).not.toBeNull();
     expect(notesField()!.value).toBe("50% deposit to confirm the date");
   });
 
-  it("BFN-02 RED-BEFORE: a new quote prefilled with notes (a duplicate) shows the notes field", () => {
-    renderSheet({ isEditing: false, notes: "50% deposit to confirm the date" });
+  it("BFN-02 RED-BEFORE: a new quote prefilled with notes (a duplicate) shows the notes field", async () => {
+    await renderSheet({ isEditing: false, notes: "50% deposit to confirm the date" });
     expect(notesField()).not.toBeNull();
   });
 
-  it("BFN-03 control: a new, empty quote keeps Notes collapsed until its header is clicked", () => {
-    renderSheet({ isEditing: false, notes: "" });
+  it("BFN-03 control: a new, empty quote keeps Notes collapsed until its header is clicked", async () => {
+    await renderSheet({ isEditing: false, notes: "" });
     expect(notesField()).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^notes$/i }));
     expect(notesField()).not.toBeNull();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -40,7 +40,8 @@ export default function AssetsPage() {
   const router = useRouter();
   const [assets, setAssets] = useState<Asset[]>([]);
   const [folders, setFolders] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
   const [filterType, setFilterType] = useState<string>("");
   const [filterFolder, setFilterFolder] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
@@ -48,12 +49,16 @@ export default function AssetsPage() {
   const [newTag, setNewTag] = useState("");
   const [showUpload, setShowUpload] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const reqSeqRef = useRef(0);
 
   const businessId = getStoredBusinessId();
+  const queryKey = `${businessId ?? ""}:${filterType}:${filterFolder}:${searchQuery}`;
+  const loading = businessId ? loadedKey !== queryKey || reloading : true;
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    const seq = ++reqSeqRef.current;
+    setReloading(true);
     try {
       const [assetsRes, foldersRes] = await Promise.all([
         fetchAssets(businessId, {
@@ -63,18 +68,51 @@ export default function AssetsPage() {
         }),
         fetchAssetFolders(businessId),
       ]);
+      if (seq !== reqSeqRef.current) return;
       if (assetsRes.data) setAssets(assetsRes.data.items);
       if (foldersRes.data) setFolders(foldersRes.data);
     } catch (_err) {
-      toast.error("Failed to load assets");
+      if (seq === reqSeqRef.current) toast.error("Failed to load assets");
     } finally {
-      setLoading(false);
+      if (seq === reqSeqRef.current) {
+        setLoadedKey(queryKey);
+        setReloading(false);
+      }
     }
-  }, [businessId, filterType, filterFolder, searchQuery]);
+  }, [businessId, filterType, filterFolder, searchQuery, queryKey]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    const seq = ++reqSeqRef.current;
+    (async () => {
+      try {
+        const [assetsRes, foldersRes] = await Promise.all([
+          fetchAssets(businessId, {
+            type: filterType || undefined,
+            folder: filterFolder || undefined,
+            search: searchQuery || undefined,
+          }),
+          fetchAssetFolders(businessId),
+        ]);
+        if (!cancelled && seq === reqSeqRef.current) {
+          if (assetsRes.data) setAssets(assetsRes.data.items);
+          if (foldersRes.data) setFolders(foldersRes.data);
+        }
+      } catch (_err) {
+        if (!cancelled && seq === reqSeqRef.current) toast.error("Failed to load assets");
+      } finally {
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedKey(queryKey);
+          setReloading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, filterType, filterFolder, searchQuery, queryKey]);
 
   const handleDelete = async (id: string) => {
     if (!businessId) return;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   TrendingUp, Users, Package, GitBranch, Clock, AlertTriangle, Wallet, RefreshCw, Loader2, FileSpreadsheet, Download,
 } from "lucide-react";
@@ -58,28 +59,36 @@ export function RevenueReportsView({
   // without the cascading-render that a useEffect→setState would cause.
   const preset = initialPreset ?? internalPreset;
   const [data, setData] = useState<unknown>(null);
-  const [loading, setLoading] = useState(true);
+  const requestKey = `${businessId ?? ""}|${preset}|${startDate ?? ""}|${endDate ?? ""}`;
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const loading = !businessId || loadedKey !== requestKey;
   const [error, setError] = useState<string | null>(null);
   const reqIdRef = useRef(0);
 
-  const load = useCallback(async () => {
+  useEffect(() => {
     if (!businessId) return;
+    let cancelled = false;
     const myReq = ++reqIdRef.current;
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetchRevenueReport(businessId, preset, startDate, endDate);
-      if (reqIdRef.current !== myReq) return;
-      if (res.data) setData(res.data);
-      else setError(res.error || "Failed to load report");
-    } catch (e: unknown) {
-      if (reqIdRef.current === myReq) setError(String(e));
-    } finally {
-      if (reqIdRef.current === myReq) setLoading(false);
-    }
-  }, [businessId, preset, startDate, endDate]);
-
-  useEffect(() => { load(); }, [load]);
+    (async () => {
+      try {
+        const res = await fetchRevenueReport(businessId, preset, startDate, endDate);
+        if (cancelled || reqIdRef.current !== myReq) return;
+        if (res.data) {
+          setData(res.data);
+          setError(null);
+        } else {
+          setError(res.error || "Failed to load report");
+        }
+      } catch (e: unknown) {
+        if (!cancelled && reqIdRef.current === myReq) setError(String(e));
+      } finally {
+        if (!cancelled && reqIdRef.current === myReq) setLoadedKey(requestKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, preset, startDate, endDate, requestKey]);
 
   const handlePreset = (p: RevenueReportPreset) => {
     setInternalPreset(p);

@@ -30,7 +30,7 @@ describe('GET cortex/evolution/decision and GET cortex/awareness pass the reader
   });
 
   it('RED-BEFORE: awareness is read for the reader', async () => {
-    const awareness = { getAwareness: vi.fn(async () => ({ items: [], counts: {}, latestAt: null })) };
+    const awareness = { getAwareness: vi.fn(async (_biz: string, _opts: Record<string, unknown>) => ({ items: [], counts: {}, latestAt: null })) };
     const ctl = controller({}, awareness);
     await ctl.getAwareness('biz_A', undefined, undefined, viewer('none'));
     expect(awareness.getAwareness.mock.calls[0][1]).toMatchObject({ readsRevenue: false });

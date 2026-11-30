@@ -54,6 +54,7 @@ vi.mock("sonner", () => ({ toast: { error: (...a: unknown[]) => toastError(...a)
 const BIZ = "biz_oco";
 
 import { OrdersPanel } from "../orders-panel";
+import { clickAndSettle } from "@/test/settle";
 
 type ApiOrder = Record<string, unknown> & { id: string; orderNumber: string; status: string };
 
@@ -92,7 +93,7 @@ function serveOrders(orders: ApiOrder[]) {
 const completeOffline = () => screen.queryByRole("button", { name: /Complete offline/i });
 
 async function openOrder(orderNumber: string) {
-  fireEvent.click(await screen.findByText(orderNumber));
+  await clickAndSettle(await screen.findByText(orderNumber)); // P297: what the open starts lands inside act
 }
 
 beforeEach(() => {
@@ -124,7 +125,7 @@ describe("store order list: Complete offline on every unpaid cash storefront ord
     const answered = { ...orders[0], status: "CONFIRMED", paymentStatus: "PAID", updatedAt: "2026-11-03T12:00:00.000Z" };
     apiPost.mockResolvedValue({ data: answered, error: null });
     await openOrder("ORD-OCO-1");
-    fireEvent.click(completeOffline()!);
+    await clickAndSettle(completeOffline()!); // P297: the write and the reload land inside act
 
     await waitFor(() => expect(apiPost).toHaveBeenCalledTimes(1));
     const [{ path, body }] = apiPost.mock.calls[0] as [{ path: string; body?: Record<string, unknown> }];
@@ -155,7 +156,7 @@ describe("store order list: Complete offline on every unpaid cash storefront ord
     render(<OrdersPanel />);
     await openOrder("ORD-OCO-1");
 
-    fireEvent.click(completeOffline()!);
+    await clickAndSettle(completeOffline()!); // P297: the write and the reload land inside act
 
     await waitFor(() => expect(toastError).toHaveBeenCalledWith(expect.stringMatching(/revenue requires write access/)));
     expect(completeOffline(), "still unpaid: the action stays").not.toBeNull();
@@ -185,7 +186,7 @@ describe("store order list: Complete offline reaches orders outside the latest p
     expect(searched.some((p) => p.includes("search=OLD-500")), "the search went to the server").toBe(true);
 
     apiPost.mockResolvedValue({ data: { ...older, status: "CONFIRMED", paymentStatus: "PAID" }, error: null });
-    fireEvent.click(completeOffline()!);
+    await clickAndSettle(completeOffline()!); // P297: the write and the reload land inside act
     await waitFor(() => expect(apiPost).toHaveBeenCalledTimes(1));
     expect((apiPost.mock.calls[0] as [{ path: string }])[0].path).toBe(`/site/businesses/${BIZ}/orders/ord_oco_500/complete-offline`);
     await waitFor(() => expect(completeOffline()).toBeNull());
@@ -218,14 +219,17 @@ async function renderOperations(orders: ApiOrder[]) {
       storefrontConfig={{} as never}
       onConfigChange={vi.fn()}
       onSaveConfig={vi.fn(async () => undefined)}
+      onStoreStatusChange={vi.fn(async () => undefined)}
+      statusSaving={false}
+      statusLocked={false}
+      statusUncertain={false}
       configSaving={false}
       onHoursChange={vi.fn()}
       onSaveHours={vi.fn(async () => undefined)}
       hoursSaving={false}
-      onToggleStoreEnabled={vi.fn()}
     />,
   );
-  fireEvent.click(screen.getByRole("button", { name: /Load Orders/i }));
+  await clickAndSettle(screen.getByRole("button", { name: /Load Orders/i })); // P297: the orders read lands inside act
 }
 
 describe("Operations snapshot keeps the marketplace vocabulary's active orders (G6PUB-RC1-2)", () => {

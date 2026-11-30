@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 /**
  * FU-NAV-A1-CODEX-224 review round 1 (correctness nit 1, nit 3): with sells unknown until the settings are ready,
@@ -82,7 +83,7 @@ describe("app shell: the business's settings follow a silently stored business",
     const { useAppLayout } = await import("@/hooks/use-app-layout");
     const { result, unmount } = renderHook(() => useAppLayout());
     await waitFor(() => expect(apiGet).toHaveBeenCalledWith(`/identity/businesses/${BIZ}`, expect.anything()));
-    await new Promise((r) => setTimeout(r, 20));
+    await settle(20); // P297: the wait runs inside act
 
     expect(result.current.visibleHubs.map((h) => h.id)).not.toContain("schedule");
     expect(result.current.bottomBarHubs).toEqual([]);

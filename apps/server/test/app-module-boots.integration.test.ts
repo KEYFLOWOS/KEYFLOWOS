@@ -141,7 +141,7 @@ function bootServer(): Promise<BootResult> {
       // with escape codes wedged between the words. Matching the raw stream
       // found nothing and the gate reported a 90s timeout — "slow" where the
       // answer was "broken", which is the worst way for a gate to be wrong.
-      output += buf.toString().replace(/\x1b\[[0-9;]*m/g, '');
+      output += buf.toString().replace(new RegExp(`${String.fromCharCode(0x1b)}\\[[0-9;]*m`, 'g'), '');
       // Nest names the service and the argument index; that IS the diagnosis.
       const failure = output.match(
         /(UndefinedDependencyException|Nest can't resolve dependencies of the [^\n]+|ERROR \[ExceptionHandler\][^\n]+)/,

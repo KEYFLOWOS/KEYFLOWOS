@@ -306,7 +306,6 @@ describe("/app/crm/contacts/<id> opens the customer (BUG-038, journey C4)", () =
     nav.pathname = "/";
     nav.push = () => undefined;
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {

@@ -34,7 +34,7 @@ function contract(over: Record<string, unknown> = {}) {
 function build(contracts: unknown[]) {
   const emit = vi.fn();
   const prisma = {
-    client: { contract: { findMany: vi.fn(async () => contracts) } },
+    client: { contract: { findMany: vi.fn(async (_q: { where: { status: { in: string[] } } }) => contracts) } },
   };
   const svc = new ContractRenewalSweep(prisma as never, { emit } as never);
   return { svc, emit, prisma };

@@ -30,7 +30,7 @@ describe('KeyCortexToolLoopService: malformed tool arguments never run (RR-TOOL-
 
   const call = (id: string, name: string, args: string) => ({ id, type: 'function', function: { name, arguments: args } });
   const run = (toolCalls: unknown[]) =>
-    service.handleToolCalls({ toolCalls }, [], query, {} as any, { temperature: 0.5 }, 'action_execution', identity);
+    service.handleToolCalls({ toolCalls }, [], query, {} as any, { temperature: 0.5 }, 'action_execution' as never, identity);
 
   beforeEach(() => {
     toolRegistry = {

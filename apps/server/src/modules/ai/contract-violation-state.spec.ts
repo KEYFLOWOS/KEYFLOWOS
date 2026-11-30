@@ -89,7 +89,7 @@ function stubProviders(svc: ModelGatewayService, openai: () => Promise<unknown>,
 
 const circuit = (svc: ModelGatewayService, provider: string) => (svc as any).circuitBreakers.get(provider);
 const health = (svc: ModelGatewayService, provider: string) =>
-  svc.getProviderHealth().find((h) => h.provider === provider)! as Record<string, unknown>;
+  svc.getProviderHealth().find((h) => h.provider === provider)! as unknown as Record<string, unknown>;
 const recorded = () => (mockLLMCostService.recordCost as ReturnType<typeof vi.fn>).mock.calls.map((c) => c[0]);
 
 describe('RR-STRUCTURED-PARSE-INVALID-STATE: contract violations are typed and costed', () => {

@@ -5,6 +5,9 @@ const mockPrismaClient = {
   user: {
     findFirst: vi.fn(),
   },
+  pushSubscription: {
+    deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+  },
 };
 
 const mockPrisma = {

@@ -389,13 +389,11 @@ describe('D-291 RR-ADMIN-API-SIGNIN-KIND — real-DB HTTP integration', () => {
       { method: 'get' as const, path: '/api/admin/auth/me', okStatus: 200 },
       { method: 'post' as const, path: '/api/admin/auth/logout', okStatus: 201 },
     ]) {
-      const plainRes = await request(app.getHttpServer())
-        [r.method](r.path)
+      const plainRes = await request(app.getHttpServer())[r.method](r.path)
         .set('Authorization', `Bearer ${supabaseSuperToken}`);
       expect(plainRes.status, `supabase SUPER_ADMIN ${r.method.toUpperCase()} ${r.path}`).toBe(403);
 
-      const forgedRes = await request(app.getHttpServer())
-        [r.method](`${r.path}${r.path.includes('?') ? '&' : '?'}authKind=admin`)
+      const forgedRes = await request(app.getHttpServer())[r.method](`${r.path}${r.path.includes('?') ? '&' : '?'}authKind=admin`)
         .set('Authorization', `Bearer ${forgedSupabaseSuperToken}`)
         .set('X-Auth-Kind', 'admin')
         .set('X-SignIn-Kind', 'admin');
@@ -405,8 +403,7 @@ describe('D-291 RR-ADMIN-API-SIGNIN-KIND — real-DB HTTP integration', () => {
 
   it('admits a separate admin-login SUPER_ADMIN token (200/201) on every admin, diagnostics, risc, auth-audit, admin-auth, and comingSoon SEO route', async () => {
     for (const r of [...ADMIN_ROUTES, { method: 'get' as const, path: '/api/admin/auth/me', okStatus: 200 }]) {
-      const res = await request(app.getHttpServer())
-        [r.method](r.path)
+      const res = await request(app.getHttpServer())[r.method](r.path)
         .set('Authorization', `Bearer ${adminToken}`);
       expect(res.status, `admin token ${r.method.toUpperCase()} ${r.path}: ${JSON.stringify(res.body)}`).toBe(r.okStatus);
     }
@@ -414,13 +411,11 @@ describe('D-291 RR-ADMIN-API-SIGNIN-KIND — real-DB HTTP integration', () => {
 
   it('refuses non-SUPER_ADMIN callers (regular Supabase USER and DB-demoted admin token) with 403, while /api/admin/auth/me still returns 200 with DB role USER for a demoted admin token', async () => {
     for (const r of ADMIN_ROUTES) {
-      const regRes = await request(app.getHttpServer())
-        [r.method](r.path)
+      const regRes = await request(app.getHttpServer())[r.method](r.path)
         .set('Authorization', `Bearer ${supabaseRegularToken}`);
       expect(regRes.status, `regular USER ${r.method.toUpperCase()} ${r.path}`).toBe(403);
 
-      const demotedRes = await request(app.getHttpServer())
-        [r.method](r.path)
+      const demotedRes = await request(app.getHttpServer())[r.method](r.path)
         .set('Authorization', `Bearer ${demotedAdminToken}`);
       expect(demotedRes.status, `demoted admin token ${r.method.toUpperCase()} ${r.path}`).toBe(403);
     }

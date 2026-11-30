@@ -50,8 +50,19 @@ export function DriveIntakeQueue({ businessId }: DriveIntakeQueueProps) {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchDriveIntake(businessId);
+        if (!cancelled && res.data) setItems(res.data.items);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleSync = async () => {
     setSyncing(true);

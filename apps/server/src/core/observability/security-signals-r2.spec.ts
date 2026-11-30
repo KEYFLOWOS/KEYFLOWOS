@@ -56,7 +56,7 @@ describe('P158 R2 hardening: missing/malformed webhook signatures & edge inputs'
       const req = { headers, rawBody: Buffer.from('{}') } as unknown as Request;
       let caught: unknown;
       try {
-        await ctrl.email(req, {});
+        await ctrl.email(req, {} as never);
       } catch (err) {
         caught = err;
       }

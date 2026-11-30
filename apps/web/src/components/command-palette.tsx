@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   Search,
   ArrowRight,
@@ -359,6 +360,9 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     if (el) el.scrollIntoView({ block: "nearest" });
   }, [selectedIdx]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, dialogRef, onClose);
+
   if (!open) return null;
 
   let itemIdx = -1;
@@ -367,6 +371,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm pt-[12vh]" role="presentation" onClick={onClose}>
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"

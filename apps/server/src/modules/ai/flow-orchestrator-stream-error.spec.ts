@@ -27,7 +27,7 @@ afterEach(() => {
   else process.env.KEY_DISABLED = savedKeyDisabled;
 });
 
-function makeOrchestrator(script: (...args: any[]) => AsyncGenerator<Record<string, unknown>>, overrides: Record<string, unknown> = {}) {
+function makeOrchestrator(script: (...args: any[]) => AsyncGenerator<unknown>, overrides: Record<string, unknown> = {}) {
   const policy = new JobRolePolicyService();
   const roleEngine = new RoleEngineService({} as never, {} as never, {} as never);
   const governance = { evaluate: vi.fn(async () => ({ allowed: false, reason: 'pinned: not reached on error' })) };

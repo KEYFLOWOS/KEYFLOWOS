@@ -293,7 +293,12 @@ describe("CR-2 — the callers hand SupabaseAdminService.signOut the caller's JW
     const auth = { getUserFromToken: vi.fn(async () => ({ id: USER, email: 'cr2@example.com' })) };
     const policy = { validate: vi.fn(async () => undefined) };
     // R0-ID-F5: the reset reads the local User row and the logout marker (this redis, no marker).
-    const passwordPrisma = { client: { user: { findUnique: vi.fn(async () => ({ deletedAt: null, bannedAt: null })) } } };
+    const passwordPrisma = {
+      client: {
+        user: { findUnique: vi.fn(async () => ({ deletedAt: null, bannedAt: null })) },
+        pushSubscription: { deleteMany: vi.fn(async () => ({ count: 0 })) },
+      },
+    };
     const passwordSvc = new IdentityPasswordService(
       supabaseAdmin as never,
       auth as never,
@@ -309,7 +314,7 @@ describe("CR-2 — the callers hand SupabaseAdminService.signOut the caller's JW
       signupSvc as never,
       authSec as never,
       passwordSvc,
-      { client: {} } as never,
+      { client: { pushSubscription: { deleteMany: vi.fn(async () => ({ count: 0 })) } } } as never,
       supabaseAdmin as never,
       redis as never,
     );
@@ -579,7 +584,12 @@ describe('R0-ID-F4 review F4-A — password flows against GoTrue session semanti
       del: vi.fn(async () => 1),
     };
     // R0-ID-F5: the reset reads the local User row and the logout marker (this redis, no marker).
-    const passwordPrisma = { client: { user: { findUnique: vi.fn(async () => ({ deletedAt: null, bannedAt: null })) } } };
+    const passwordPrisma = {
+      client: {
+        user: { findUnique: vi.fn(async () => ({ deletedAt: null, bannedAt: null })) },
+        pushSubscription: { deleteMany: vi.fn(async () => ({ count: 0 })) },
+      },
+    };
     const passwordSvc = new IdentityPasswordService(admin, auth as never, policy as never, passwordPrisma as never, redis as never);
     const unused = {} as never;
     const ctrl = new IdentityController(
@@ -589,7 +599,7 @@ describe('R0-ID-F4 review F4-A — password flows against GoTrue session semanti
       signupSvc as never,
       authSec as never,
       passwordSvc,
-      { client: {} } as never,
+      { client: { pushSubscription: { deleteMany: vi.fn(async () => ({ count: 0 })) } } } as never,
       admin,
       redis as never,
     );
@@ -950,6 +960,9 @@ describe('R0-ID-F4 review F4-C (R0-ID-F7) — a RISC event revokes the sessions 
           order.push('local session deleteMany');
           return { count: 2 };
         }),
+      },
+      pushSubscription: {
+        deleteMany: vi.fn(async () => ({ count: 0 })),
       },
       user: {
         findUnique: vi.fn(async () => ({ ...userRow, metaData: { ...userRow.metaData } })),

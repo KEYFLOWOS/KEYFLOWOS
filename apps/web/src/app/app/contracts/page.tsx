@@ -172,12 +172,6 @@ export default function ContractsPage() {
     if (data) setStats(data);
   }, [businessId]);
 
-  const loadTags = useCallback(async () => {
-    if (!businessId) return;
-    const { data } = await fetchContractTags(businessId);
-    if (data) setTags(data);
-  }, [businessId]);
-
   const loadContracts = useCallback(
     async (cursor?: string) => {
       if (!businessId) return;
@@ -201,16 +195,57 @@ export default function ContractsPage() {
   );
 
   useEffect(() => {
-    loadContracts();
-    loadStats();
-    loadTags();
-  }, [loadContracts, loadStats, loadTags]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      const [statsRes, tagsRes] = await Promise.all([
+        fetchContractStats(businessId),
+        fetchContractTags(businessId),
+      ]);
+      if (cancelled) return;
+      if (statsRes.data) setStats(statsRes.data);
+      if (tagsRes.data) setTags(tagsRes.data);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   useEffect(() => {
-    const timer = setTimeout(() => loadContracts(), 300);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters.search, filters.status, filters.expiringWithinDays]);
+    if (!businessId) return;
+    let cancelled = false;
+    const runFetch = async () => {
+      const { data, error } = await fetchContracts(businessId, {
+        status: filters.status || undefined,
+        search: filters.search || undefined,
+        expiringWithinDays: filters.expiringWithinDays ? Number(filters.expiringWithinDays) : undefined,
+        limit: 25,
+      });
+      if (cancelled) return;
+      if (error) {
+        toast.error(error);
+      } else if (data) {
+        setContracts(data.items);
+        setNextCursor(data.nextCursor);
+      }
+      setLoading(false);
+    };
+
+    if (filters.search) {
+      const timer = setTimeout(() => {
+        void runFetch();
+      }, 300);
+      return () => {
+        cancelled = true;
+        clearTimeout(timer);
+      };
+    }
+
+    void runFetch();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, filters.search, filters.status, filters.expiringWithinDays]);
 
   const openCreate = () => {
     setSelectedContract(null);
@@ -511,10 +546,11 @@ function ContractForm({
   loading: boolean;
 }) {
   const [form, setForm] = useState(() => initializeForm(contract));
-
-  useEffect(() => {
+  const [prevContract, setPrevContract] = useState(contract);
+  if (contract !== prevContract) {
+    setPrevContract(contract);
     setForm(initializeForm(contract));
-  }, [contract]);
+  }
 
   const update = <K extends keyof ContractFormState>(key: K, value: ContractFormState[K]) =>
     setForm((f) => ({ ...f, [key]: value }));

@@ -59,7 +59,7 @@ function orchestratorFor(members: Record<string, Member | null>, superAdmins: st
       bankTransaction: { count: vi.fn(async () => 0) },
     },
   };
-  const post = vi.fn(async () => ({ transactionId: 'tx_1', alreadyPosted: false }));
+  const post = vi.fn(async (_input: Record<string, unknown>) => ({ transactionId: 'tx_1', alreadyPosted: false }));
   const markRunPaid = vi.fn(async () => ({ id: 'run_1', status: 'PAID' }));
   const markInvoicePaid = vi.fn(async () => ({ id: 'inv_1', status: 'PAID' }));
   const autoMatch = vi.fn(async () => ({ scanned: 0, matched: 0, ambiguous: 0 }));

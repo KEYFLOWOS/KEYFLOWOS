@@ -80,7 +80,7 @@ describe('KeyCortexToolLoopService', () => {
       query,
       {} as any,
       { temperature: 0.5 },
-      'action_execution',
+      'action_execution' as never,
       { correlationId: 'c1', sessionId: 's1', commandId: 'cmd1', businessId, userId },
     );
 
@@ -110,7 +110,7 @@ describe('KeyCortexToolLoopService', () => {
       query,
       {} as any,
       { temperature: 0.5 },
-      'action_execution',
+      'action_execution' as never,
       { correlationId: 'c1', sessionId: 's1', commandId: 'cmd1', businessId, userId },
     );
 
@@ -141,7 +141,7 @@ describe('KeyCortexToolLoopService', () => {
       query,
       {} as any,
       { temperature: 0.5 },
-      'action_execution',
+      'action_execution' as never,
       { correlationId: 'c1', sessionId: 's1', commandId: 'cmd1', businessId, userId },
     );
 
@@ -171,7 +171,7 @@ describe('KeyCortexToolLoopService', () => {
       query,
       {} as any,
       { temperature: 0.5 },
-      'action_execution',
+      'action_execution' as never,
       { correlationId: 'c1', sessionId: 's1', commandId: 'cmd1', businessId, userId },
     );
 
@@ -197,7 +197,7 @@ describe('KeyCortexToolLoopService', () => {
       query,
       {} as any,
       { temperature: 0.5 },
-      'action_execution',
+      'action_execution' as never,
       { correlationId: 'c1', sessionId: 's1', commandId: 'cmd1', businessId, userId },
     );
 
