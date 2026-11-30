@@ -164,11 +164,9 @@ describe("P241 R2: the sign-out release never acts on the next member's session 
     // unsubscribe with token-A2 after logout.
     expect(window.localStorage.getItem("kf_token"), "B's access token").toBe("token-B1");
     expect(window.localStorage.getItem("kf_refresh_token"), "B's refresh token").toBe("refresh-B1");
-    // R7: A's own refresh may be asked (it is A's refresh token, and P240 lets it write only for A, so B's pair above
-    // stays B's); what must not happen is any request with B's credentials, or a retry once B is signed in.
-    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")).map((s) => s.body), "a refresh for anyone but A").toEqual(
-      sent.filter((s) => s.path.endsWith("/identity/refresh")).map(() => JSON.stringify({ refreshToken: "refresh-A1" })),
-    );
+    // R7: token-A1 names no member, so sign-out asks no refresh for it (only a member a JWT names is refreshed; the JWT
+    // form of this case, B signing in around A's refresh, is SO7-04). No request carries B's credentials, no retry.
+    expect(sent.filter((s) => s.path.endsWith("/identity/refresh")), "a refresh of an opaque session").toEqual([]);
     expect(sent.filter((s) => /\/identity\/logout$|\/identity\/refresh$|\/push\/unsubscribe$/.test(s.path) && s.auth === "Bearer token-B1"), "a sign-out request with B's token").toEqual([]);
     expect(sent.filter((s) => s.path.endsWith("/push/unsubscribe")).length, "one unsubscribe, no retry").toBe(1);
   });
