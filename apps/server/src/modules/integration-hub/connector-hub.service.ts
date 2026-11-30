@@ -1,3 +1,4 @@
+import { isIP } from 'node:net';
 import {
   BadRequestException,
   Inject,
@@ -8,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
+import { isNonPublicAddress } from '../../core/security/outbound-address';
 import type {
   BrandMediaGuardrails,
   ConnectorExecutionMode,
@@ -33,9 +35,13 @@ const DEFAULT_PROACTIVE_REFRESH_LEAD_MINUTES = 60;
 const URGENT_REFRESH_WINDOW_MINUTES = 15;
 const MIN_REFRESH_LEAD_MINUTES = 5;
 const MAX_REFRESH_LEAD_MINUTES = 1440;
+const MAX_TEXT_FIELD_LENGTH = 5000;
+const MAX_PALETTE_COLORS = 32;
 const HEX_COLOR_RE = /^#[0-9A-Fa-f]{6}$/;
 const DRIVE_FILE_ID_RE = /^[A-Za-z0-9_-]{10,128}$/;
-const ZERO_WIDTH_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD]/g;
+const CONTROL_OR_SPACE_RE = /[\x00-\x1f\x7f\s]/;
+const INVISIBLE_UNICODE_RE = /[\p{Cf}\u034F\uFE00-\uFE0F]/gu;
+const COMBINING_MARKS_RE = /\p{Mn}/gu;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[] = [
@@ -44,7 +50,7 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     name: 'Google Workspace (Gmail & Calendar)',
     category: 'google',
     storageSource: 'integration',
-    requiredEnvVars: ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'],
+    requiredEnvVarGroups: [['GOOGLE_CLIENT_ID'], ['GOOGLE_CLIENT_SECRET']],
     requiredScopes: [
       'https://www.googleapis.com/auth/gmail.send',
       'https://www.googleapis.com/auth/calendar.events',
@@ -59,7 +65,7 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     name: 'Google Drive (Media Bridge)',
     category: 'google',
     storageSource: 'integration',
-    requiredEnvVars: ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'],
+    requiredEnvVarGroups: [['GOOGLE_CLIENT_ID'], ['GOOGLE_CLIENT_SECRET']],
     requiredScopes: ['https://www.googleapis.com/auth/drive.readonly'],
     pkceEnforced: true,
     oauthLaunchPath: '/api/google-drive/auth-url',
@@ -71,7 +77,7 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     name: 'Google Meet (Meeting Secretary Ingestion)',
     category: 'google',
     storageSource: 'integration',
-    requiredEnvVars: ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'],
+    requiredEnvVarGroups: [['GOOGLE_CLIENT_ID'], ['GOOGLE_CLIENT_SECRET']],
     requiredScopes: ['https://www.googleapis.com/auth/calendar.events'],
     pkceEnforced: true,
     oauthLaunchPath: '/api/calendar/google/auth-url',
@@ -84,7 +90,10 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     category: 'social',
     storageSource: 'social',
     socialPlatform: 'INSTAGRAM',
-    requiredEnvVars: ['META_APP_ID', 'META_APP_SECRET'],
+    requiredEnvVarGroups: [
+      ['META_APP_ID', 'FACEBOOK_APP_ID'],
+      ['META_APP_SECRET', 'FACEBOOK_APP_SECRET'],
+    ],
     requiredScopes: [
       'instagram_basic',
       'instagram_content_publish',
@@ -101,7 +110,10 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     category: 'social',
     storageSource: 'social',
     socialPlatform: 'FACEBOOK',
-    requiredEnvVars: ['META_APP_ID', 'META_APP_SECRET'],
+    requiredEnvVarGroups: [
+      ['META_APP_ID', 'FACEBOOK_APP_ID'],
+      ['META_APP_SECRET', 'FACEBOOK_APP_SECRET'],
+    ],
     requiredScopes: [
       'pages_manage_posts',
       'pages_read_engagement',
@@ -118,7 +130,7 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     category: 'social',
     storageSource: 'social',
     socialPlatform: 'TIKTOK',
-    requiredEnvVars: ['TIKTOK_CLIENT_KEY', 'TIKTOK_CLIENT_SECRET'],
+    requiredEnvVarGroups: [['TIKTOK_CLIENT_KEY'], ['TIKTOK_CLIENT_SECRET']],
     requiredScopes: ['user.info.basic', 'video.publish'],
     pkceEnforced: true,
     oauthLaunchPath: '/api/social/oauth/tiktok/start',
@@ -131,7 +143,7 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     category: 'social',
     storageSource: 'social',
     socialPlatform: 'LINKEDIN',
-    requiredEnvVars: ['LINKEDIN_CLIENT_ID', 'LINKEDIN_CLIENT_SECRET'],
+    requiredEnvVarGroups: [['LINKEDIN_CLIENT_ID'], ['LINKEDIN_CLIENT_SECRET']],
     requiredScopes: ['w_member_social', 'r_liteprofile'],
     pkceEnforced: true,
     oauthLaunchPath: '/api/social/oauth/linkedin/start',
@@ -140,10 +152,11 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
   },
   {
     providerKey: 'whatsapp',
+    integrationKeyAliases: ['whatsapp_business'],
     name: 'WhatsApp Business Cloud',
     category: 'communication',
     storageSource: 'integration',
-    requiredEnvVars: ['WHATSAPP_ACCESS_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID'],
+    requiredEnvVarGroups: [['WHATSAPP_ACCESS_TOKEN'], ['WHATSAPP_PHONE_NUMBER_ID']],
     requiredScopes: ['whatsapp_business_messaging'],
     pkceEnforced: false,
     oauthLaunchPath: '/api/whatsapp/connect',
@@ -155,7 +168,7 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     name: 'Shopify Storefront Sync',
     category: 'commerce',
     storageSource: 'integration',
-    requiredEnvVars: ['SHOPIFY_API_KEY', 'SHOPIFY_API_SECRET'],
+    requiredEnvVarGroups: [['SHOPIFY_API_KEY'], ['SHOPIFY_API_SECRET']],
     requiredScopes: ['read_products', 'read_orders'],
     pkceEnforced: false,
     oauthLaunchPath: '/api/shopify/oauth/start',
@@ -167,7 +180,7 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     name: 'Stripe Payments',
     category: 'payment',
     storageSource: 'integration',
-    requiredEnvVars: ['STRIPE_SECRET_KEY'],
+    requiredEnvVarGroups: [['STRIPE_SECRET_KEY']],
     requiredScopes: [],
     pkceEnforced: false,
     oauthLaunchPath: '/api/payments/stripe/connect',
@@ -179,7 +192,7 @@ export const CONNECTOR_PROVIDER_BLUEPRINTS: readonly ConnectorProviderBlueprint[
     name: 'WiPay Caribbean Gateway',
     category: 'payment',
     storageSource: 'integration',
-    requiredEnvVars: ['WIPAY_ACCOUNT_NUMBER', 'WIPAY_API_KEY'],
+    requiredEnvVarGroups: [['WIPAY_ACCOUNT_NUMBER'], ['WIPAY_API_KEY']],
     requiredScopes: [],
     pkceEnforced: false,
     oauthLaunchPath: '/api/payments/wipay/connect',
@@ -205,7 +218,7 @@ const MEDIA_FORMAT_SPECS: Readonly<Record<MediaBridgeTargetFormat, MediaFormatSp
   meta_instagram_reel: {
     allowedMimeTypes: ['video/mp4', 'video/quicktime'],
     maxSizeBytes: 100 * 1024 * 1024,
-    minAspectRatio: 0.5, // ~9:16 (0.5625)
+    minAspectRatio: 0.5,
     maxAspectRatio: 0.65,
     requiresDuration: true,
     maxDurationSeconds: 90,
@@ -213,7 +226,7 @@ const MEDIA_FORMAT_SPECS: Readonly<Record<MediaBridgeTargetFormat, MediaFormatSp
   meta_instagram_carousel: {
     allowedMimeTypes: ['image/jpeg', 'image/png', 'video/mp4'],
     maxSizeBytes: 30 * 1024 * 1024,
-    minAspectRatio: 0.78, // 4:5 (0.8) to 1.91:1
+    minAspectRatio: 0.78,
     maxAspectRatio: 1.95,
     requiresDuration: false,
     maxDurationSeconds: 60,
@@ -255,6 +268,16 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function truncateReflected(value: unknown, max = 64): string {
+  if (typeof value !== 'string') return 'invalid';
+  const cleaned = value.replace(CONTROL_OR_SPACE_RE, ' ').trim();
+  return cleaned.length > max ? `${cleaned.slice(0, max)}...` : cleaned;
+}
+
+function compareAscii(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 function defaultPolicy(): ConnectorHubPolicy {
   return {
     version: 1,
@@ -266,6 +289,22 @@ function defaultPolicy(): ConnectorHubPolicy {
       enforceBrandPalette: false,
     },
   };
+}
+
+function normalizeClaimText(text: string): { spaced: string; compact: string } {
+  const stripped = text
+    .replace(INVISIBLE_UNICODE_RE, '')
+    .normalize('NFKD')
+    .replace(COMBINING_MARKS_RE, '')
+    .normalize('NFKC')
+    .replace(INVISIBLE_UNICODE_RE, '')
+    .toLowerCase();
+  const spaced = stripped
+    .replace(/[^a-z0-9%]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const compact = stripped.replace(/[^a-z0-9%]+/g, '');
+  return { spaced, compact };
 }
 
 function parseStoredPolicy(rawMeta: unknown): ConnectorHubPolicy {
@@ -284,6 +323,21 @@ function parseStoredPolicy(rawMeta: unknown): ConnectorHubPolicy {
   if (!isPlainRecord(raw)) {
     throw new ServiceUnavailableException(
       'Stored connectorHubPolicy is corrupted; refusing fail-open fallback',
+    );
+  }
+  if (raw.version !== 1) {
+    throw new ServiceUnavailableException(
+      'Stored connectorHubPolicy.version is invalid; refusing fail-open fallback',
+    );
+  }
+  if (raw.updatedAt !== undefined && typeof raw.updatedAt !== 'string') {
+    throw new ServiceUnavailableException(
+      'Stored connectorHubPolicy.updatedAt is corrupted',
+    );
+  }
+  if (raw.updatedBy !== undefined && typeof raw.updatedBy !== 'string') {
+    throw new ServiceUnavailableException(
+      'Stored connectorHubPolicy.updatedBy is corrupted',
     );
   }
 
@@ -310,7 +364,7 @@ function parseStoredPolicy(rawMeta: unknown): ConnectorHubPolicy {
     for (const [k, v] of Object.entries(raw.providerModes)) {
       if (FORBIDDEN_KEYS.has(k) || !BLUEPRINT_MAP.has(k)) {
         throw new ServiceUnavailableException(
-          `Stored connectorHubPolicy.providerModes contains unknown provider "${k}"`,
+          `Stored connectorHubPolicy.providerModes contains unknown provider "${truncateReflected(k)}"`,
         );
       }
       if (v !== 'SANDBOX' && v !== 'LIVE') {
@@ -337,7 +391,13 @@ function parseStoredPolicy(rawMeta: unknown): ConnectorHubPolicy {
     if (g.prohibitedClaims !== undefined) {
       if (
         !Array.isArray(g.prohibitedClaims) ||
-        !g.prohibitedClaims.every((c) => typeof c === 'string')
+        g.prohibitedClaims.length > 100 ||
+        !g.prohibitedClaims.every(
+          (c) =>
+            typeof c === 'string' &&
+            normalizeClaimText(c).spaced.length > 0 &&
+            c.length <= 200,
+        )
       ) {
         throw new ServiceUnavailableException(
           'Stored brandMediaGuardrails.prohibitedClaims is corrupted',
@@ -348,6 +408,7 @@ function parseStoredPolicy(rawMeta: unknown): ConnectorHubPolicy {
     if (g.brandPaletteHexes !== undefined) {
       if (
         !Array.isArray(g.brandPaletteHexes) ||
+        g.brandPaletteHexes.length > MAX_PALETTE_COLORS ||
         !g.brandPaletteHexes.every(
           (c) => typeof c === 'string' && HEX_COLOR_RE.test(c),
         )
@@ -376,37 +437,41 @@ function parseStoredPolicy(rawMeta: unknown): ConnectorHubPolicy {
       typeof lead === 'number' ? lead : DEFAULT_PROACTIVE_REFRESH_LEAD_MINUTES,
     providerModes,
     brandMediaGuardrails,
-    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : undefined,
-    updatedBy: typeof raw.updatedBy === 'string' ? raw.updatedBy : undefined,
+    updatedAt: raw.updatedAt,
+    updatedBy: raw.updatedBy,
   };
-}
-
-function normalizeClaimText(text: string): string {
-  return text
-    .normalize('NFKC')
-    .replace(ZERO_WIDTH_RE, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
 }
 
 function parseScopes(raw: unknown): Set<string> {
   const scopes = new Set<string>();
+  const addTokens = (val: string) => {
+    for (const part of val.split(/[\s,]+/)) {
+      const trimmed = part.trim();
+      if (trimmed.length > 0) scopes.add(trimmed);
+    }
+  };
   if (Array.isArray(raw)) {
     for (const item of raw) {
-      if (typeof item === 'string' && item.trim().length > 0) {
-        scopes.add(item.trim());
-      }
+      if (typeof item === 'string') addTokens(item);
     }
     return scopes;
   }
   if (typeof raw === 'string') {
-    for (const part of raw.split(/[\s,]+/)) {
-      const trimmed = part.trim();
-      if (trimmed.length > 0) {
-        scopes.add(trimmed);
+    const trimmed = raw.trim();
+    if (trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          for (const item of parsed) {
+            if (typeof item === 'string') addTokens(item);
+          }
+          return scopes;
+        }
+      } catch {
+        // Fall through to delimiter parsing
       }
     }
+    addTokens(trimmed);
   }
   return scopes;
 }
@@ -448,56 +513,57 @@ function normalizeConnectionStatus(raw: unknown): ConnectorHubConnectionState {
   return 'disconnected';
 }
 
+function hasNonEmptyStringField(
+  obj: Record<string, unknown>,
+  keys: readonly string[],
+): boolean {
+  for (const key of keys) {
+    const val = obj[key];
+    if (typeof val === 'string' && val.trim().length > 0) return true;
+  }
+  return false;
+}
+
 function isBlockedSsrfHost(rawHost: string): boolean {
-  const host = rawHost.trim().toLowerCase().replace(/^\[|\]$/g, '');
-  if (!host) return true;
+  const unbracketed = rawHost.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  if (!unbracketed) return true;
+
+  // Strip trailing DNS root dots (e.g. "localhost.", "metadata.google.internal.")
+  const normalized = unbracketed.replace(/\.+$/, '');
+  if (!normalized) return true;
+
   if (
-    host === 'localhost' ||
-    host.endsWith('.localhost') ||
-    host.endsWith('.local') ||
-    host.endsWith('.internal') ||
-    host.endsWith('.localdomain')
+    normalized === 'localhost' ||
+    normalized.endsWith('.localhost') ||
+    normalized.endsWith('.local') ||
+    normalized.endsWith('.internal') ||
+    normalized.endsWith('.localdomain')
   ) {
     return true;
   }
 
-  // IPv6 loopback, unspecified, ULA (fc00::/7), link-local (fe80::/10), IPv4-mapped (::ffff:)
-  if (host.includes(':')) {
-    if (
-      host === '::1' ||
-      host === '::' ||
-      host.startsWith('fc') ||
-      host.startsWith('fd') ||
-      host.startsWith('fe8') ||
-      host.startsWith('fe9') ||
-      host.startsWith('fea') ||
-      host.startsWith('feb') ||
-      host.startsWith('::ffff:') ||
-      host.startsWith('0:0:0:0:0:ffff:')
-    ) {
-      return true;
-    }
-    return false;
+  // Canonical Node net.BlockList check (IPv4 + IPv6 private/loopback/metadata/NAT64/6to4/Teredo/SIIT/multicast)
+  if (isIP(normalized) !== 0) {
+    return isNonPublicAddress(normalized);
   }
 
-  // Numeric-only integer IPv4 (e.g. 2130706433) or hex/octal IP forms
-  if (/^(0x[0-9a-f]+|\d+)$/i.test(host)) {
+  // Block integer/hex/octal obfuscated IP strings and single-label internal hostnames (e.g. "redis", "db", "metadata")
+  if (/^(0x[0-9a-f]+|\d+)$/i.test(normalized) || !normalized.includes('.')) {
     return true;
   }
 
-  const ipv4Match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
-  if (ipv4Match) {
-    const octets = ipv4Match.slice(1).map((n) => Number.parseInt(n, 10));
-    if (octets.some((o) => Number.isNaN(o) || o > 255)) return true;
-    const [a, b] = octets;
-    if (a === 0 || a === 10 || a === 127 || a >= 224) return true;
-    if (a === 169 && b === 254) return true;
-    if (a === 172 && b >= 16 && b <= 31) return true;
-    if (a === 192 && b === 168) return true;
-    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
-  }
-
   return false;
+}
+
+interface EvaluatedSingleConnection {
+  connectionId: string | null;
+  connectionStatus: ConnectorHubConnectionState;
+  tokenHealth: ConnectorTokenHealth;
+  tokenExpiresAt: string | null;
+  minutesRemaining: number | null;
+  hasRefreshToken: boolean;
+  missingRequiredScopes: string[];
+  refreshPriority: ConnectorRefreshPriority;
 }
 
 @Injectable()
@@ -521,6 +587,13 @@ export class ConnectorHubService {
     return nowMs;
   }
 
+  private assertActorId(actorId: string): string {
+    if (typeof actorId !== 'string' || actorId.trim().length === 0) {
+      throw new BadRequestException('actorId must be a non-empty string');
+    }
+    return actorId.trim();
+  }
+
   async getPolicy(businessId: string): Promise<ConnectorHubPolicy> {
     const business = await this.prisma.client.business.findUnique({
       where: { id: businessId },
@@ -532,58 +605,50 @@ export class ConnectorHubService {
     return parseStoredPolicy(business.metaData);
   }
 
-  private evaluateProviderEntry(
+  private evaluateSingleConnection(
     blueprint: ConnectorProviderBlueprint,
     policy: ConnectorHubPolicy,
     nowMs: number,
-    integrationConn: Record<string, unknown> | undefined,
-    socialConn: Record<string, unknown> | undefined,
-  ): {
-    entry: ConnectorReadinessEntry;
-    connectionId: string | null;
-    minutesRemaining: number | null;
-  } {
-    const missingEnvVars = blueprint.requiredEnvVars.filter((envKey) => {
-      const val = this.env[envKey];
-      return typeof val !== 'string' || val.trim().length === 0;
-    });
-    const envConfigured = missingEnvVars.length === 0;
-    const executionMode: ConnectorExecutionMode =
-      policy.providerModes[blueprint.providerKey] ?? 'SANDBOX';
-
+    row: Record<string, unknown>,
+  ): EvaluatedSingleConnection {
     let connectionId: string | null = null;
     let connectionStatus: ConnectorHubConnectionState = 'disconnected';
     let grantedScopes = new Set<string>();
     let expiry = { present: false, valid: true, ms: null as number | null };
     let hasRefreshToken = false;
-    let hasAccessToken = false;
+    let hasCredential = false;
 
-    if (blueprint.storageSource === 'social' && socialConn) {
-      connectionId = typeof socialConn.id === 'string' ? socialConn.id : null;
-      connectionStatus = normalizeConnectionStatus(socialConn.status);
-      grantedScopes = parseScopes(socialConn.scopes);
-      expiry = parseExpiryMs(socialConn.expiresAt);
+    if (blueprint.storageSource === 'social') {
+      connectionId = typeof row.id === 'string' ? row.id : null;
+      connectionStatus = normalizeConnectionStatus(row.status);
+      grantedScopes = parseScopes(row.scopes);
+      expiry = parseExpiryMs(row.expiresAt);
       hasRefreshToken =
-        typeof socialConn.refreshToken === 'string' &&
-        socialConn.refreshToken.trim().length > 0;
-      hasAccessToken =
-        typeof socialConn.token === 'string' && socialConn.token.trim().length > 0;
-    } else if (blueprint.storageSource === 'integration' && integrationConn) {
-      connectionId =
-        typeof integrationConn.id === 'string' ? integrationConn.id : null;
-      connectionStatus = normalizeConnectionStatus(integrationConn.status);
-      grantedScopes = parseScopes(integrationConn.scopes);
-      const authData = isPlainRecord(integrationConn.authData)
-        ? integrationConn.authData
-        : {};
+        blueprint.supportsRefresh &&
+        typeof row.refreshToken === 'string' &&
+        row.refreshToken.trim().length > 0;
+      hasCredential = typeof row.token === 'string' && row.token.trim().length > 0;
+    } else {
+      connectionId = typeof row.id === 'string' ? row.id : null;
+      connectionStatus = normalizeConnectionStatus(row.status);
+      grantedScopes = parseScopes(row.scopes);
+      const authData = isPlainRecord(row.authData) ? row.authData : {};
       expiry = parseExpiryMs(authData.expiresAt);
       hasRefreshToken =
+        blueprint.supportsRefresh &&
         typeof authData.refreshToken === 'string' &&
         authData.refreshToken.trim().length > 0;
-      hasAccessToken =
-        (typeof authData.accessToken === 'string' &&
-          authData.accessToken.trim().length > 0) ||
-        (typeof authData.apiKey === 'string' && authData.apiKey.trim().length > 0);
+      const hasAuthDataRef =
+        typeof row.authDataRef === 'string' && row.authDataRef.trim().length > 0;
+      hasCredential =
+        hasAuthDataRef ||
+        hasNonEmptyStringField(authData, [
+          'accessToken',
+          'apiKey',
+          'secretKey',
+          'apiToken',
+          'token',
+        ]);
     }
 
     const missingRequiredScopes = blueprint.requiredScopes.filter(
@@ -596,21 +661,39 @@ export class ConnectorHubService {
 
     if (connectionStatus === 'disconnected') {
       tokenHealth = blueprint.supportsRefresh ? 'missing' : 'not_applicable';
+    } else if (!hasCredential) {
+      // Fail-closed: missing or blank credential ALWAYS blocks LIVE promotion
+      tokenHealth = 'missing';
+      refreshPriority = 'reconnect_required';
+    } else if (connectionStatus === 'expired') {
+      tokenHealth = 'expired';
+      refreshPriority =
+        blueprint.supportsRefresh && hasRefreshToken ? 'urgent' : 'reconnect_required';
+    } else if (connectionStatus === 'error') {
+      tokenHealth = 'expired';
+      refreshPriority = 'reconnect_required';
     } else if (!expiry.valid) {
       tokenHealth = 'expired';
       refreshPriority = 'reconnect_required';
     } else if (!blueprint.supportsRefresh && !expiry.present) {
-      tokenHealth = hasAccessToken ? 'valid' : 'not_applicable';
+      tokenHealth = 'valid';
     } else if (expiry.ms !== null) {
-      minutesRemaining = Math.floor((expiry.ms - nowMs) / 60_000);
-      if (expiry.ms <= nowMs) {
+      const remainingMs = expiry.ms - nowMs;
+      minutesRemaining = Math.floor(remainingMs / 60_000);
+      const leadWindowMs = policy.proactiveRefreshLeadMinutes * 60_000;
+      const urgentWindowMs = URGENT_REFRESH_WINDOW_MINUTES * 60_000;
+
+      if (remainingMs <= 0) {
         tokenHealth = 'expired';
-        refreshPriority = 'reconnect_required';
-      } else if (minutesRemaining <= policy.proactiveRefreshLeadMinutes) {
+        refreshPriority =
+          blueprint.supportsRefresh && hasRefreshToken
+            ? 'urgent'
+            : 'reconnect_required';
+      } else if (remainingMs <= leadWindowMs) {
         tokenHealth = 'expiring_soon';
-        if (!hasRefreshToken) {
+        if (!blueprint.supportsRefresh || !hasRefreshToken) {
           refreshPriority = 'reconnect_required';
-        } else if (minutesRemaining <= URGENT_REFRESH_WINDOW_MINUTES) {
+        } else if (remainingMs <= urgentWindowMs) {
           refreshPriority = 'urgent';
         } else {
           refreshPriority = 'scheduled';
@@ -619,10 +702,123 @@ export class ConnectorHubService {
         tokenHealth = 'valid';
       }
     } else {
-      tokenHealth = hasAccessToken ? 'valid' : 'missing';
-      if (tokenHealth === 'missing' && blueprint.supportsRefresh) {
-        refreshPriority = 'reconnect_required';
+      tokenHealth = 'valid';
+    }
+
+    return {
+      connectionId,
+      connectionStatus,
+      tokenHealth,
+      tokenExpiresAt:
+        expiry.valid && expiry.ms !== null
+          ? new Date(expiry.ms).toISOString()
+          : null,
+      minutesRemaining,
+      hasRefreshToken,
+      missingRequiredScopes,
+      refreshPriority,
+    };
+  }
+
+  private evaluateProviderEntries(
+    blueprint: ConnectorProviderBlueprint,
+    policy: ConnectorHubPolicy,
+    nowMs: number,
+    rows: Array<Record<string, unknown>>,
+  ): {
+    entry: ConnectorReadinessEntry;
+    evaluatedRows: EvaluatedSingleConnection[];
+  } {
+    const missingEnvVars: string[] = [];
+    for (const group of blueprint.requiredEnvVarGroups) {
+      const satisfied = group.some((envKey) => {
+        const val = this.env[envKey];
+        return typeof val === 'string' && val.trim().length > 0;
+      });
+      if (!satisfied) {
+        missingEnvVars.push(group[0]);
       }
+    }
+    const envConfigured = missingEnvVars.length === 0;
+    const executionMode: ConnectorExecutionMode =
+      policy.providerModes[blueprint.providerKey] ?? 'SANDBOX';
+
+    const evaluatedRows = rows.map((row) =>
+      this.evaluateSingleConnection(blueprint, policy, nowMs, row),
+    );
+
+    const priorityRank: Record<ConnectorRefreshPriority, number> = {
+      none: 0,
+      scheduled: 1,
+      urgent: 2,
+      reconnect_required: 3,
+    };
+    const healthRank: Record<ConnectorTokenHealth, number> = {
+      not_applicable: 0,
+      valid: 1,
+      expiring_soon: 2,
+      missing: 3,
+      expired: 4,
+    };
+
+    const connectedRows = evaluatedRows.filter(
+      (r) => r.connectionStatus === 'connected',
+    );
+    const activeOrBrokenRows = evaluatedRows.filter(
+      (r) => r.connectionStatus !== 'disconnected',
+    );
+
+    let connectionStatus: ConnectorHubConnectionState = 'disconnected';
+    let tokenHealth: ConnectorTokenHealth = blueprint.supportsRefresh
+      ? 'missing'
+      : 'not_applicable';
+    let tokenExpiresAt: string | null = null;
+    let hasRefreshToken = false;
+    let missingRequiredScopes: string[] = [...blueprint.requiredScopes];
+    let refreshPriority: ConnectorRefreshPriority = 'none';
+
+    if (activeOrBrokenRows.length > 0) {
+      // Fail-closed aggregation across all non-disconnected accounts on this provider
+      const hasError = activeOrBrokenRows.some((r) => r.connectionStatus === 'error');
+      const hasExpired = activeOrBrokenRows.some(
+        (r) => r.connectionStatus === 'expired',
+      );
+      if (hasError) connectionStatus = 'error';
+      else if (hasExpired) connectionStatus = 'expired';
+      else connectionStatus = 'connected';
+
+      // Worst token health & refresh priority across all active/broken accounts
+      tokenHealth = activeOrBrokenRows.reduce<ConnectorTokenHealth>(
+        (worst, cur) =>
+          healthRank[cur.tokenHealth] > healthRank[worst] ? cur.tokenHealth : worst,
+        activeOrBrokenRows[0].tokenHealth,
+      );
+      refreshPriority = activeOrBrokenRows.reduce<ConnectorRefreshPriority>(
+        (worst, cur) =>
+          priorityRank[cur.refreshPriority] > priorityRank[worst]
+            ? cur.refreshPriority
+            : worst,
+        'none',
+      );
+
+      // Earliest expiry across active accounts
+      const sortedExpiries = activeOrBrokenRows
+        .map((r) => r.tokenExpiresAt)
+        .filter((x): x is string => x !== null)
+        .sort(compareAscii);
+      tokenExpiresAt = sortedExpiries[0] ?? null;
+
+      // Refresh token present only if all active accounts hold one
+      hasRefreshToken = activeOrBrokenRows.every((r) => r.hasRefreshToken);
+
+      // Union of missing required scopes across active accounts (fail closed)
+      const missingSet = new Set<string>();
+      for (const r of activeOrBrokenRows) {
+        for (const s of r.missingRequiredScopes) missingSet.add(s);
+      }
+      missingRequiredScopes = blueprint.requiredScopes.filter((s) =>
+        missingSet.has(s),
+      );
     }
 
     const liveBlockReasons: string[] = [];
@@ -631,14 +827,19 @@ export class ConnectorHubService {
         `Missing required server environment configuration: ${missingEnvVars.join(', ')}`,
       );
     }
-    if (connectionStatus !== 'connected') {
+    if (connectionStatus !== 'connected' || connectedRows.length === 0) {
       liveBlockReasons.push(
         `Provider connection is "${connectionStatus}" (must be "connected")`,
       );
     }
     if (tokenHealth === 'expired' || tokenHealth === 'missing') {
       liveBlockReasons.push(
-        `Provider token health is "${tokenHealth}" (valid non-expired token required)`,
+        `Provider token health is "${tokenHealth}" (valid non-expired credential required)`,
+      );
+    }
+    if (refreshPriority === 'reconnect_required') {
+      liveBlockReasons.push(
+        'Provider requires OAuth reconnection before LIVE promotion (missing refresh capability or unhealthy token)',
       );
     }
     if (missingRequiredScopes.length > 0) {
@@ -648,8 +849,7 @@ export class ConnectorHubService {
     }
 
     return {
-      connectionId,
-      minutesRemaining,
+      evaluatedRows,
       entry: {
         providerKey: blueprint.providerKey,
         name: blueprint.name,
@@ -657,14 +857,12 @@ export class ConnectorHubService {
         envConfigured,
         missingEnvVars,
         connectionStatus,
+        connectedAccountCount: connectedRows.length,
         executionMode,
         pkceEnforced: blueprint.pkceEnforced,
         oauthLaunchPath: blueprint.oauthLaunchPath,
         tokenHealth,
-        tokenExpiresAt:
-          expiry.valid && expiry.ms !== null
-            ? new Date(expiry.ms).toISOString()
-            : null,
+        tokenExpiresAt,
         hasRefreshToken,
         missingRequiredScopes,
         refreshPriority,
@@ -672,6 +870,27 @@ export class ConnectorHubService {
         liveBlockReasons,
       },
     };
+  }
+
+  private collectRowsForBlueprint(
+    blueprint: ConnectorProviderBlueprint,
+    integrationRows: Array<Record<string, unknown>>,
+    socialRows: Array<Record<string, unknown>>,
+  ): Array<Record<string, unknown>> {
+    if (blueprint.storageSource === 'social') {
+      const target = blueprint.socialPlatform;
+      if (!target) return [];
+      return socialRows.filter(
+        (r) => typeof r.platform === 'string' && r.platform.toUpperCase() === target,
+      );
+    }
+    const keys = new Set<string>([
+      blueprint.providerKey,
+      ...(blueprint.integrationKeyAliases ?? []),
+    ]);
+    return integrationRows.filter(
+      (r) => typeof r.providerKey === 'string' && keys.has(r.providerKey),
+    );
   }
 
   async getHubReadiness(
@@ -683,34 +902,24 @@ export class ConnectorHubService {
       this.getPolicy(businessId),
       this.prisma.client.integrationConnection.findMany({
         where: { businessId },
+        orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
       }),
       this.prisma.client.socialConnection.findMany({
         where: { businessId },
+        orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
       }),
     ]);
 
-    const integrationByKey = new Map<string, Record<string, unknown>>();
-    for (const row of integrationRows as unknown as Array<Record<string, unknown>>) {
-      if (typeof row.providerKey === 'string') {
-        integrationByKey.set(row.providerKey, row);
-      }
-    }
-
-    const socialByPlatform = new Map<string, Record<string, unknown>>();
-    for (const row of socialRows as unknown as Array<Record<string, unknown>>) {
-      if (typeof row.platform === 'string') {
-        socialByPlatform.set(row.platform.toUpperCase(), row);
-      }
-    }
+    const integrationList = integrationRows as unknown as Array<Record<string, unknown>>;
+    const socialList = socialRows as unknown as Array<Record<string, unknown>>;
 
     const providers: ConnectorReadinessEntry[] = CONNECTOR_PROVIDER_BLUEPRINTS.map(
       (bp) =>
-        this.evaluateProviderEntry(
+        this.evaluateProviderEntries(
           bp,
           policy,
           resolvedNow,
-          integrationByKey.get(bp.providerKey),
-          bp.socialPlatform ? socialByPlatform.get(bp.socialPlatform) : undefined,
+          this.collectRowsForBlueprint(bp, integrationList, socialList),
         ).entry,
     );
 
@@ -741,29 +950,26 @@ export class ConnectorHubService {
     mode: ConnectorExecutionMode,
     nowMs?: number,
   ): Promise<ConnectorHubPolicy> {
+    const cleanActor = this.assertActorId(actorId);
     const resolvedNow = this.resolveNowMs(nowMs);
     if (
       typeof providerKey !== 'string' ||
       FORBIDDEN_KEYS.has(providerKey) ||
       !BLUEPRINT_MAP.has(providerKey)
     ) {
-      throw new BadRequestException(`Unknown connector provider "${String(providerKey)}"`);
+      throw new BadRequestException(
+        `Unknown connector provider "${truncateReflected(providerKey)}"`,
+      );
     }
     if (mode !== 'SANDBOX' && mode !== 'LIVE') {
       throw new BadRequestException('mode must be "SANDBOX" or "LIVE"');
     }
 
     const blueprint = BLUEPRINT_MAP.get(providerKey)!;
-
-    if (mode === 'LIVE') {
-      const readiness = await this.getHubReadiness(businessId, resolvedNow);
-      const entry = readiness.providers.find((p) => p.providerKey === providerKey);
-      if (!entry || !entry.canPromoteToLive) {
-        const reasons = entry?.liveBlockReasons.join('; ') ?? 'Provider readiness failed';
-        throw new BadRequestException(
-          `Cannot promote "${blueprint.providerKey}" to LIVE mode: ${reasons}`,
-        );
-      }
+    if (mode === 'SANDBOX' && !blueprint.sandboxSupported) {
+      throw new BadRequestException(
+        `Provider "${blueprint.providerKey}" does not support SANDBOX mode`,
+      );
     }
 
     return this.prisma.client.$transaction(async (tx) => {
@@ -772,6 +978,46 @@ export class ConnectorHubService {
         throw new NotFoundException(`Business "${businessId}" not found`);
       }
       const existingPolicy = parseStoredPolicy(business.metaData);
+
+      // Evaluate LIVE promotion strictly INSIDE the locked transaction (closes TOCTOU)
+      if (mode === 'LIVE') {
+        let rows: Array<Record<string, unknown>> = [];
+        if (blueprint.storageSource === 'social') {
+          const socialClient =
+            (tx as unknown as {
+              socialConnection?: PrismaService['client']['socialConnection'];
+            }).socialConnection ?? this.prisma.client.socialConnection;
+          const allSocial = (await socialClient.findMany({
+            where: { businessId },
+            orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+          })) as unknown as Array<Record<string, unknown>>;
+          rows = this.collectRowsForBlueprint(blueprint, [], allSocial);
+        } else {
+          const integrationClient =
+            (tx as unknown as {
+              integrationConnection?: PrismaService['client']['integrationConnection'];
+            }).integrationConnection ?? this.prisma.client.integrationConnection;
+          const allIntegration = (await integrationClient.findMany({
+            where: { businessId },
+            orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+          })) as unknown as Array<Record<string, unknown>>;
+          rows = this.collectRowsForBlueprint(blueprint, allIntegration, []);
+        }
+
+        const evaluated = this.evaluateProviderEntries(
+          blueprint,
+          existingPolicy,
+          resolvedNow,
+          rows,
+        ).entry;
+
+        if (!evaluated.canPromoteToLive) {
+          throw new BadRequestException(
+            `Cannot promote "${blueprint.providerKey}" to LIVE mode: ${evaluated.liveBlockReasons.join('; ')}`,
+          );
+        }
+      }
+
       const existingMeta =
         (business.metaData as Record<string, unknown> | null) ?? {};
 
@@ -782,7 +1028,7 @@ export class ConnectorHubService {
           [providerKey]: mode,
         },
         updatedAt: new Date(resolvedNow).toISOString(),
-        updatedBy: actorId,
+        updatedBy: cleanActor,
       };
 
       await tx.business.update({
@@ -803,9 +1049,22 @@ export class ConnectorHubService {
     businessId: string,
     actorId: string,
     input: UpdateBrandMediaGuardrailsInput,
+    nowMs?: number,
   ): Promise<ConnectorHubPolicy> {
+    const cleanActor = this.assertActorId(actorId);
+    const resolvedNow = this.resolveNowMs(nowMs);
     if (!isPlainRecord(input)) {
       throw new BadRequestException('Brand media guardrails payload must be an object');
+    }
+    if (
+      input.proactiveRefreshLeadMinutes === undefined &&
+      input.prohibitedClaims === undefined &&
+      input.brandPaletteHexes === undefined &&
+      input.enforceBrandPalette === undefined
+    ) {
+      throw new BadRequestException(
+        'At least one brand media guardrail field must be provided',
+      );
     }
 
     let cleanedLeadMinutes: number | undefined;
@@ -830,7 +1089,10 @@ export class ConnectorHubService {
         !Array.isArray(input.prohibitedClaims) ||
         input.prohibitedClaims.length > 100 ||
         !input.prohibitedClaims.every(
-          (c) => typeof c === 'string' && c.trim().length > 0 && c.length <= 200,
+          (c) =>
+            typeof c === 'string' &&
+            normalizeClaimText(c).spaced.length > 0 &&
+            c.length <= 200,
         )
       ) {
         throw new BadRequestException(
@@ -844,13 +1106,13 @@ export class ConnectorHubService {
     if (input.brandPaletteHexes !== undefined) {
       if (
         !Array.isArray(input.brandPaletteHexes) ||
-        input.brandPaletteHexes.length > 32 ||
+        input.brandPaletteHexes.length > MAX_PALETTE_COLORS ||
         !input.brandPaletteHexes.every(
           (c) => typeof c === 'string' && HEX_COLOR_RE.test(c.trim()),
         )
       ) {
         throw new BadRequestException(
-          'brandPaletteHexes must be an array of up to 32 valid #RRGGBB hex colors',
+          `brandPaletteHexes must be an array of up to ${MAX_PALETTE_COLORS} valid #RRGGBB hex colors`,
         );
       }
       cleanedPalette = input.brandPaletteHexes.map((c) => c.trim().toUpperCase());
@@ -870,6 +1132,18 @@ export class ConnectorHubService {
         throw new NotFoundException(`Business "${businessId}" not found`);
       }
       const existingPolicy = parseStoredPolicy(business.metaData);
+      const nextPalette =
+        cleanedPalette ?? existingPolicy.brandMediaGuardrails.brandPaletteHexes;
+      const nextEnforcePalette =
+        cleanedEnforcePalette ??
+        existingPolicy.brandMediaGuardrails.enforceBrandPalette;
+
+      if (nextEnforcePalette && nextPalette.length === 0) {
+        throw new BadRequestException(
+          'enforceBrandPalette=true requires at least one valid brandPaletteHexes color',
+        );
+      }
+
       const existingMeta =
         (business.metaData as Record<string, unknown> | null) ?? {};
 
@@ -880,14 +1154,11 @@ export class ConnectorHubService {
         brandMediaGuardrails: {
           prohibitedClaims:
             cleanedClaims ?? existingPolicy.brandMediaGuardrails.prohibitedClaims,
-          brandPaletteHexes:
-            cleanedPalette ?? existingPolicy.brandMediaGuardrails.brandPaletteHexes,
-          enforceBrandPalette:
-            cleanedEnforcePalette ??
-            existingPolicy.brandMediaGuardrails.enforceBrandPalette,
+          brandPaletteHexes: nextPalette,
+          enforceBrandPalette: nextEnforcePalette,
         },
-        updatedAt: new Date().toISOString(),
-        updatedBy: actorId,
+        updatedAt: new Date(resolvedNow).toISOString(),
+        updatedBy: cleanActor,
       };
 
       await tx.business.update({
@@ -913,53 +1184,38 @@ export class ConnectorHubService {
       this.getPolicy(businessId),
       this.prisma.client.integrationConnection.findMany({
         where: { businessId },
+        orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
       }),
       this.prisma.client.socialConnection.findMany({
         where: { businessId },
+        orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
       }),
     ]);
 
-    const integrationByKey = new Map<string, Record<string, unknown>>();
-    for (const row of integrationRows as unknown as Array<Record<string, unknown>>) {
-      if (typeof row.providerKey === 'string') {
-        integrationByKey.set(row.providerKey, row);
-      }
-    }
-
-    const socialByPlatform = new Map<string, Record<string, unknown>>();
-    for (const row of socialRows as unknown as Array<Record<string, unknown>>) {
-      if (typeof row.platform === 'string') {
-        socialByPlatform.set(row.platform.toUpperCase(), row);
-      }
-    }
+    const integrationList = integrationRows as unknown as Array<Record<string, unknown>>;
+    const socialList = socialRows as unknown as Array<Record<string, unknown>>;
 
     const items: ConnectorRefreshPlanItem[] = [];
     for (const bp of CONNECTOR_PROVIDER_BLUEPRINTS) {
-      const evaluated = this.evaluateProviderEntry(
-        bp,
-        policy,
-        resolvedNow,
-        integrationByKey.get(bp.providerKey),
-        bp.socialPlatform ? socialByPlatform.get(bp.socialPlatform) : undefined,
-      );
-      if (
-        evaluated.connectionId &&
-        evaluated.entry.refreshPriority !== 'none'
-      ) {
-        items.push({
-          providerKey: bp.providerKey,
-          connectionId: evaluated.connectionId,
-          storageSource: bp.storageSource,
-          priority: evaluated.entry.refreshPriority,
-          tokenHealth: evaluated.entry.tokenHealth,
-          tokenExpiresAt: evaluated.entry.tokenExpiresAt,
-          minutesRemaining: evaluated.minutesRemaining,
-          hasRefreshToken: evaluated.entry.hasRefreshToken,
-          recommendedAction:
-            evaluated.entry.refreshPriority === 'reconnect_required'
-              ? 'reconnect_oauth'
-              : 'auto_refresh',
-        });
+      const rows = this.collectRowsForBlueprint(bp, integrationList, socialList);
+      const evaluated = this.evaluateProviderEntries(bp, policy, resolvedNow, rows);
+      for (const single of evaluated.evaluatedRows) {
+        if (single.connectionId && single.refreshPriority !== 'none') {
+          items.push({
+            providerKey: bp.providerKey,
+            connectionId: single.connectionId,
+            storageSource: bp.storageSource,
+            priority: single.refreshPriority,
+            tokenHealth: single.tokenHealth,
+            tokenExpiresAt: single.tokenExpiresAt,
+            minutesRemaining: single.minutesRemaining,
+            hasRefreshToken: single.hasRefreshToken,
+            recommendedAction:
+              single.refreshPriority === 'reconnect_required'
+                ? 'reconnect_oauth'
+                : 'auto_refresh',
+          });
+        }
       }
     }
 
@@ -976,7 +1232,9 @@ export class ConnectorHubService {
       const aMin = a.minutesRemaining ?? Number.POSITIVE_INFINITY;
       const bMin = b.minutesRemaining ?? Number.POSITIVE_INFINITY;
       if (aMin !== bMin) return aMin - bMin;
-      return a.providerKey.localeCompare(b.providerKey);
+      const keyCmp = compareAscii(a.providerKey, b.providerKey);
+      if (keyCmp !== 0) return keyCmp;
+      return compareAscii(a.connectionId, b.connectionId);
     });
 
     return {
@@ -1008,7 +1266,7 @@ export class ConnectorHubService {
       violations.push({
         code: 'UNSUPPORTED_FORMAT',
         field: 'targetFormat',
-        message: `Unsupported targetFormat "${typeof input.targetFormat === 'string' ? input.targetFormat : 'invalid'}"`,
+        message: `Unsupported targetFormat "${truncateReflected(input.targetFormat)}"`,
       });
     }
 
@@ -1016,7 +1274,8 @@ export class ConnectorHubService {
     if (input.sourceType === 'google_drive') {
       if (
         typeof input.sourceRef !== 'string' ||
-        !DRIVE_FILE_ID_RE.test(input.sourceRef.trim())
+        CONTROL_OR_SPACE_RE.test(input.sourceRef) ||
+        !DRIVE_FILE_ID_RE.test(input.sourceRef)
       ) {
         violations.push({
           code: 'INVALID_DRIVE_FILE_ID',
@@ -1025,16 +1284,20 @@ export class ConnectorHubService {
         });
       }
     } else if (input.sourceType === 'https_url') {
-      if (typeof input.sourceRef !== 'string' || input.sourceRef.trim().length === 0) {
+      if (
+        typeof input.sourceRef !== 'string' ||
+        input.sourceRef.length === 0 ||
+        CONTROL_OR_SPACE_RE.test(input.sourceRef)
+      ) {
         violations.push({
           code: 'INVALID_SOURCE_URL',
           field: 'sourceRef',
-          message: 'sourceRef must be a non-empty HTTPS URL',
+          message: 'sourceRef must be a non-empty HTTPS URL without whitespace or control characters',
         });
       } else {
         let parsed: URL | null = null;
         try {
-          parsed = new URL(input.sourceRef.trim());
+          parsed = new URL(input.sourceRef);
         } catch {
           violations.push({
             code: 'INVALID_SOURCE_URL',
@@ -1057,11 +1320,18 @@ export class ConnectorHubService {
               message: 'Embedded credentials in sourceRef URLs are forbidden',
             });
           }
+          if (parsed.port !== '' && parsed.port !== '443') {
+            violations.push({
+              code: 'SSRF_BLOCKED_HOST',
+              field: 'sourceRef',
+              message: 'Non-standard ports are forbidden for media bridge URLs (only default HTTPS port 443 allowed)',
+            });
+          }
           if (isBlockedSsrfHost(parsed.hostname)) {
             violations.push({
               code: 'SSRF_BLOCKED_HOST',
               field: 'sourceRef',
-              message: 'Private, loopback, link-local, or internal hosts are forbidden',
+              message: 'Private, loopback, link-local, single-label, or internal hosts are forbidden',
             });
           }
         }
@@ -1092,16 +1362,17 @@ export class ConnectorHubService {
       computedAspectRatio = Number((input.widthPx / input.heightPx).toFixed(4));
     }
 
+    const normalizedMime =
+      typeof input.mimeType === 'string'
+        ? input.mimeType.trim().toLowerCase()
+        : '';
+
     if (spec) {
-      const normalizedMime =
-        typeof input.mimeType === 'string'
-          ? input.mimeType.trim().toLowerCase()
-          : '';
       if (!spec.allowedMimeTypes.includes(normalizedMime)) {
         violations.push({
           code: 'UNSUPPORTED_MIME_TYPE',
           field: 'mimeType',
-          message: `mimeType "${normalizedMime}" is not supported for ${input.targetFormat} (allowed: ${spec.allowedMimeTypes.join(', ')})`,
+          message: `mimeType "${truncateReflected(normalizedMime)}" is not supported for ${input.targetFormat}`,
         });
       }
 
@@ -1130,7 +1401,9 @@ export class ConnectorHubService {
         });
       }
 
-      if (spec.requiresDuration) {
+      const requiresDuration =
+        spec.requiresDuration || normalizedMime.startsWith('video/');
+      if (requiresDuration || input.durationSeconds !== undefined) {
         if (
           typeof input.durationSeconds !== 'number' ||
           !Number.isFinite(input.durationSeconds) ||
@@ -1139,78 +1412,110 @@ export class ConnectorHubService {
           violations.push({
             code: 'DURATION_REQUIRED',
             field: 'durationSeconds',
-            message: `${input.targetFormat} requires a positive durationSeconds`,
+            message: 'durationSeconds must be a positive finite number for video assets or when supplied',
+          });
+        } else if (
+          spec.maxDurationSeconds !== undefined &&
+          input.durationSeconds > spec.maxDurationSeconds
+        ) {
+          violations.push({
+            code: 'DURATION_EXCEEDED',
+            field: 'durationSeconds',
+            message: `durationSeconds ${input.durationSeconds}s exceeds maximum ${spec.maxDurationSeconds}s for ${input.targetFormat}`,
           });
         }
       }
+    }
 
-      if (
-        spec.maxDurationSeconds !== undefined &&
-        typeof input.durationSeconds === 'number' &&
-        Number.isFinite(input.durationSeconds) &&
-        input.durationSeconds > spec.maxDurationSeconds
-      ) {
+    // Brand-locked prohibited claims check (NFKD/NFKC + invisible/combining/punctuation-safe)
+    const textSources: Array<{ field: string; norm: { spaced: string; compact: string } }> = [];
+    for (const [field, rawText] of [
+      ['caption', input.caption],
+      ['overlayText', input.overlayText],
+    ] as const) {
+      if (rawText === undefined) continue;
+      if (typeof rawText !== 'string') {
         violations.push({
-          code: 'DURATION_EXCEEDED',
-          field: 'durationSeconds',
-          message: `durationSeconds ${input.durationSeconds}s exceeds maximum ${spec.maxDurationSeconds}s for ${input.targetFormat}`,
+          code: 'TEXT_LENGTH_EXCEEDED',
+          field,
+          message: `${field} must be a string`,
         });
+        continue;
       }
-    }
-
-    // Brand-locked prohibited claims check (NFKC + zero-width normalized)
-    const textSources: Array<{ field: string; text: string }> = [];
-    if (typeof input.caption === 'string' && input.caption.trim().length > 0) {
-      textSources.push({ field: 'caption', text: normalizeClaimText(input.caption) });
-    }
-    if (
-      typeof input.overlayText === 'string' &&
-      input.overlayText.trim().length > 0
-    ) {
-      textSources.push({
-        field: 'overlayText',
-        text: normalizeClaimText(input.overlayText),
-      });
+      if (rawText.length > MAX_TEXT_FIELD_LENGTH) {
+        violations.push({
+          code: 'TEXT_LENGTH_EXCEEDED',
+          field,
+          message: `${field} exceeds maximum length of ${MAX_TEXT_FIELD_LENGTH} characters`,
+        });
+        continue;
+      }
+      if (rawText.trim().length > 0) {
+        textSources.push({ field, norm: normalizeClaimText(rawText) });
+      }
     }
 
     for (const rawClaim of policy.brandMediaGuardrails.prohibitedClaims) {
-      const normalizedClaim = normalizeClaimText(rawClaim);
-      if (!normalizedClaim) continue;
+      const claimNorm = normalizeClaimText(rawClaim);
+      if (!claimNorm.spaced) continue;
       for (const src of textSources) {
-        if (src.text.includes(normalizedClaim)) {
+        const matched =
+          src.norm.spaced.includes(claimNorm.spaced) ||
+          (claimNorm.compact.length >= 4 &&
+            src.norm.compact.includes(claimNorm.compact));
+        if (matched) {
           violations.push({
             code: 'PROHIBITED_BRAND_CLAIM',
             field: src.field,
-            message: `Creative ${src.field} contains prohibited brand claim "${rawClaim}"`,
+            message: `Creative ${src.field} contains prohibited brand claim "${truncateReflected(rawClaim)}"`,
           });
         }
       }
     }
 
-    // Brand palette enforcement
-    if (
-      policy.brandMediaGuardrails.enforceBrandPalette &&
-      Array.isArray(input.dominantHexColors)
-    ) {
+    // Brand palette enforcement — fail-closed when enforceBrandPalette === true
+    if (policy.brandMediaGuardrails.enforceBrandPalette) {
       const allowedPalette = new Set(
         policy.brandMediaGuardrails.brandPaletteHexes.map((h) => h.toUpperCase()),
       );
-      for (const color of input.dominantHexColors) {
-        if (typeof color !== 'string' || !HEX_COLOR_RE.test(color.trim())) {
-          violations.push({
-            code: 'INVALID_HEX_COLOR',
-            field: 'dominantHexColors',
-            message: 'dominantHexColors entries must be valid #RRGGBB hex codes',
-          });
-        } else if (
-          allowedPalette.size > 0 &&
-          !allowedPalette.has(color.trim().toUpperCase())
-        ) {
-          violations.push({
-            code: 'OFF_PALETTE_COLOR',
-            field: 'dominantHexColors',
-            message: `Color ${color.trim().toUpperCase()} is outside the business brand palette`,
-          });
+      if (allowedPalette.size === 0) {
+        violations.push({
+          code: 'OFF_PALETTE_COLOR',
+          field: 'dominantHexColors',
+          message:
+            'Brand palette enforcement is enabled, but no brandPaletteHexes are configured',
+        });
+      } else if (
+        !Array.isArray(input.dominantHexColors) ||
+        input.dominantHexColors.length === 0
+      ) {
+        violations.push({
+          code: 'OFF_PALETTE_COLOR',
+          field: 'dominantHexColors',
+          message:
+            'dominantHexColors must be a non-empty array when enforceBrandPalette is enabled',
+        });
+      } else if (input.dominantHexColors.length > MAX_PALETTE_COLORS) {
+        violations.push({
+          code: 'INVALID_HEX_COLOR',
+          field: 'dominantHexColors',
+          message: `dominantHexColors exceeds maximum of ${MAX_PALETTE_COLORS} entries`,
+        });
+      } else {
+        for (const color of input.dominantHexColors) {
+          if (typeof color !== 'string' || !HEX_COLOR_RE.test(color.trim())) {
+            violations.push({
+              code: 'INVALID_HEX_COLOR',
+              field: 'dominantHexColors',
+              message: 'dominantHexColors entries must be valid #RRGGBB hex codes',
+            });
+          } else if (!allowedPalette.has(color.trim().toUpperCase())) {
+            violations.push({
+              code: 'OFF_PALETTE_COLOR',
+              field: 'dominantHexColors',
+              message: `Color ${color.trim().toUpperCase()} is outside the business brand palette`,
+            });
+          }
         }
       }
     }
@@ -1218,7 +1523,9 @@ export class ConnectorHubService {
     return {
       valid: violations.length === 0,
       targetFormat:
-        typeof input.targetFormat === 'string' ? input.targetFormat : 'unknown',
+        typeof input.targetFormat === 'string'
+          ? truncateReflected(input.targetFormat)
+          : 'unknown',
       computedAspectRatio,
       violations,
     };

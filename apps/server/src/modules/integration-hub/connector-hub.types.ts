@@ -39,11 +39,13 @@ export type MediaBridgeSourceType = 'google_drive' | 'https_url';
 
 export interface ConnectorProviderBlueprint {
   providerKey: string;
+  integrationKeyAliases?: readonly string[];
   name: string;
   category: 'google' | 'social' | 'communication' | 'commerce' | 'payment';
   storageSource: 'integration' | 'social';
   socialPlatform?: 'FACEBOOK' | 'INSTAGRAM' | 'LINKEDIN' | 'TWITTER' | 'TIKTOK';
-  requiredEnvVars: readonly string[];
+  /** Each entry is an alias group (any non-empty env var in the group satisfies the slot). */
+  requiredEnvVarGroups: readonly (readonly string[])[];
   requiredScopes: readonly string[];
   pkceEnforced: boolean;
   oauthLaunchPath: string;
@@ -58,6 +60,7 @@ export interface ConnectorReadinessEntry {
   envConfigured: boolean;
   missingEnvVars: string[];
   connectionStatus: ConnectorHubConnectionState;
+  connectedAccountCount: number;
   executionMode: ConnectorExecutionMode;
   pkceEnforced: boolean;
   oauthLaunchPath: string;
@@ -150,7 +153,8 @@ export interface MediaBridgeViolation {
     | 'DURATION_EXCEEDED'
     | 'PROHIBITED_BRAND_CLAIM'
     | 'OFF_PALETTE_COLOR'
-    | 'INVALID_HEX_COLOR';
+    | 'INVALID_HEX_COLOR'
+    | 'TEXT_LENGTH_EXCEEDED';
   field: string;
   message: string;
 }

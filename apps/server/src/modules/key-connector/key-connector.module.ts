@@ -4,8 +4,6 @@ import { PrismaModule } from '../../core/prisma/prisma.module';
 
 import { KeyConnectorService } from './key-connector.service';
 import { KeyConnectorController } from './key-connector.controller';
-import { ConnectorHubService } from './connector-hub.service';
-import { ConnectorHubController } from './connector-hub.controller';
 import { ProviderRegistryService } from './providers/provider-registry.service';
 import { HealthCheckService } from './health/health-check.service';
 import { SyncEngineService } from './sync/sync-engine.service';
@@ -39,15 +37,14 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
     // to call back into KeyConnector.
     // forwardRef(() => IntegrationHubModule),
   ],
-  controllers: [KeyConnectorController, ConnectorHubController],
+  controllers: [KeyConnectorController],
   providers: [
     KeyConnectorService,
-    ConnectorHubService,
     ProviderRegistryService,
     HealthCheckService,
     SyncEngineService,
     AiGatewayService,
   ],
-  exports: [KeyConnectorService, ConnectorHubService],
+  exports: [KeyConnectorService],
 })
 export class KeyConnectorModule {}
