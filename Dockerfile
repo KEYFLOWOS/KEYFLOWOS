@@ -72,8 +72,9 @@ ENV NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
 ENV NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
 ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
 ENV NEXT_PUBLIC_LIVEKIT_URL=${NEXT_PUBLIC_LIVEKIT_URL}
-# The server codebase is large; tsc exceeds Node's ~2GB default heap.
-ENV NODE_OPTIONS=--max-old-space-size=4096
+# The server codebase is large; tsc exceeds Node's ~2GB default heap. 6144 matches CI's server builds
+# (DBH-01, scripts/ci/ci-misc-hardening.spec.mjs); 4096 ran out of heap in the 2026-11-30 deploy.
+ENV NODE_OPTIONS=--max-old-space-size=6144
 # Workspace packages first — web imports @keyflow/shared's compiled output,
 # and @keyflow/api imports @keyflow/db's declarations. The runtime stage below
 # copies these dist/ outputs — the server cannot run from source (see below).
