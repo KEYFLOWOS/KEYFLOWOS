@@ -1,9 +1,10 @@
-import { Injectable, Inject, NotFoundException, BadRequestException, ForbiddenException, Logger, forwardRef } from '@nestjs/common';
+import { Injectable, Inject, Optional, NotFoundException, BadRequestException, ForbiddenException, Logger, forwardRef } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { NON_MONEY_APPROVAL_REQUEST_TYPES } from '../key-autonomy/proposal-money-tag';
 import { KeyCortexApprovalOrchestratorService } from '../key-cortex/key-cortex-approval-orchestrator.service';
+import { AuthorityMatrixService } from '../governance/authority-matrix.service';
 
 /**
  * P206 (FU-TODAY-APPROVALS-STAFF, D-298 / D-71 / D-96): lowercase allowlist
@@ -62,8 +63,12 @@ export class ApprovalRequestService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly emitter: EventEmitter2,
+    @Optional()
     @Inject(forwardRef(() => KeyCortexApprovalOrchestratorService))
     private readonly proposalOrchestrator?: KeyCortexApprovalOrchestratorService,
+    @Optional()
+    @Inject(forwardRef(() => AuthorityMatrixService))
+    private readonly authorityMatrix?: AuthorityMatrixService,
   ) {}
 
   /**
@@ -131,7 +136,47 @@ export class ApprovalRequestService {
       seenOrders.add(s.stepOrder);
     }
     const amount = this.extractAmount(input.payload);
-    const canAutoApprove = input.allowAutoApprove !== false;
+    let canAutoApprove = input.allowAutoApprove !== false;
+    let effectivePayload: Record<string, unknown> | null = input.payload ? { ...input.payload } : null;
+
+    if (this.authorityMatrix) {
+      if (effectivePayload && '_authorityAudit' in effectivePayload) {
+        delete effectivePayload._authorityAudit;
+      }
+      const evaluation = await this.authorityMatrix.evaluateRequest(input.businessId, {
+        requesterId: input.requesterId,
+        requestType: input.requestType,
+        payload: effectivePayload ?? undefined,
+        steps: sortedSteps,
+      });
+      if (evaluation.policyEnabled) {
+        if (!evaluation.allowed) {
+          throw new ForbiddenException({
+            message: evaluation.violations.map((v) => v.message).join('; '),
+            code: 'AUTHORITY_MATRIX_VIOLATION',
+            violations: evaluation.violations,
+            antiSplitting: evaluation.antiSplitting,
+            reservedMatter: evaluation.reservedMatter,
+          });
+        }
+        if (!evaluation.autoApproveAllowed) {
+          canAutoApprove = false;
+        }
+        effectivePayload = {
+          ...(effectivePayload ?? {}),
+          _authorityAudit: {
+            evaluatedAt: new Date().toISOString(),
+            requiredApprovals: evaluation.requiredApprovals,
+            autoApproveAllowed: evaluation.autoApproveAllowed,
+            reasons: evaluation.reasons,
+            antiSplitting: evaluation.antiSplitting,
+            reservedMatter: evaluation.reservedMatter,
+            recusedUserIds: evaluation.recusedUserIds,
+          },
+        };
+      }
+    }
+
     if (canAutoApprove && input.threshold !== undefined && amount !== undefined && amount <= input.threshold) {
       const request = await this.prisma.client.approvalRequest.create({
         data: {
@@ -140,7 +185,7 @@ export class ApprovalRequestService {
           requesterId: input.requesterId,
           title: input.title,
           description: input.description,
-          payload: (input.payload ?? null) as any,
+          payload: effectivePayload as any,
           threshold: input.threshold ?? null,
           status: 'approved',
           currentStep: sortedSteps.length,
@@ -172,7 +217,7 @@ export class ApprovalRequestService {
         requesterId: input.requesterId,
         title: input.title,
         description: input.description,
-        payload: (input.payload ?? null) as any,
+        payload: effectivePayload as any,
         threshold: input.threshold ?? null,
         status: 'pending',
         currentStep: initialStepOrder,
@@ -215,6 +260,10 @@ export class ApprovalRequestService {
 
     if (currentStep.approverId !== input.approverId && currentStep.delegatedTo !== input.approverId) {
       throw new BadRequestException('You are not authorized to decide this step');
+    }
+
+    if (this.authorityMatrix) {
+      await this.authorityMatrix.assertStepDecisionAllowed(request, input.approverId);
     }
 
     const nextStep = request.steps.find(
@@ -285,6 +334,10 @@ export class ApprovalRequestService {
     if (!currentStep) throw new BadRequestException('No pending step found');
     if (currentStep.approverId !== input.approverId) {
       throw new BadRequestException('Only the assigned approver can delegate');
+    }
+
+    if (this.authorityMatrix) {
+      await this.authorityMatrix.assertDelegationAllowed(request, currentStep.stepOrder, input.delegatedTo);
     }
 
     await this.prisma.client.approvalStep.update({

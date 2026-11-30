@@ -379,15 +379,15 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
     const proto = AuthorityMatrixController.prototype;
     expect(Reflect.getMetadata(MODULE_SCOPE_KEY, proto.getPolicy)).toEqual({
       module: 'operations',
-      level: 'read',
+      minLevel: 'read',
     });
     expect(Reflect.getMetadata(MODULE_SCOPE_KEY, proto.upsertPolicy)).toEqual({
       module: 'settings',
-      level: 'admin',
+      minLevel: 'admin',
     });
     expect(Reflect.getMetadata(MODULE_SCOPE_KEY, proto.evaluate)).toEqual({
       module: 'operations',
-      level: 'read',
+      minLevel: 'read',
     });
   });
 });
