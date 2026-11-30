@@ -383,7 +383,7 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     ).rejects.toBeInstanceOf(ServiceUnavailableException);
 
     // Lift kill-switch -> start session
-    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+    (state.metaData as { healthcarePrivacy: { killSwitch: { active: boolean } } }).healthcarePrivacy.killSwitch.active =
       false;
     const session = await service.startRecordingSession('biz-1', 'user-1', {
       title: 'Clinical Safety Review',
@@ -397,7 +397,7 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     });
 
     // Re-activate kill-switch -> appendTranscriptSegments halted fail-closed!
-    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+    (state.metaData as { healthcarePrivacy: { killSwitch: { active: boolean } } }).healthcarePrivacy.killSwitch.active =
       true;
     await expect(
       service.appendTranscriptSegments('biz-1', 'user-1', session.id, [
@@ -412,7 +412,7 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     ).rejects.toBeInstanceOf(ServiceUnavailableException);
 
     // Lift kill-switch -> append, re-activate -> digest halted!
-    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+    (state.metaData as { healthcarePrivacy: { killSwitch: { active: boolean } } }).healthcarePrivacy.killSwitch.active =
       false;
     await service.appendTranscriptSegments('biz-1', 'user-1', session.id, [
       {
@@ -424,18 +424,18 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
       },
     ]);
 
-    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+    (state.metaData as { healthcarePrivacy: { killSwitch: { active: boolean } } }).healthcarePrivacy.killSwitch.active =
       true;
     await expect(
       service.digestMeeting('biz-1', 'user-1', session.id),
     ).rejects.toBeInstanceOf(ServiceUnavailableException);
 
     // Lift -> digest; re-activate -> briefings & finalize halted!
-    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+    (state.metaData as { healthcarePrivacy: { killSwitch: { active: boolean } } }).healthcarePrivacy.killSwitch.active =
       false;
     await service.digestMeeting('biz-1', 'user-1', session.id);
 
-    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+    (state.metaData as { healthcarePrivacy: { killSwitch: { active: boolean } } }).healthcarePrivacy.killSwitch.active =
       true;
     await expect(
       service.buildStakeholderBriefings('biz-1', session.id),
@@ -448,7 +448,7 @@ describe('S3-E11 MeetingSecretaryService & MeetingSecretaryController', () => {
     ).rejects.toBeInstanceOf(ServiceUnavailableException);
 
     // Lift -> finalize with allowExternalRecipients=false excludes CLIENT_EXTERNAL
-    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+    (state.metaData as { healthcarePrivacy: { killSwitch: { active: boolean } } }).healthcarePrivacy.killSwitch.active =
       false;
     await expect(
       service.finalizeAndDistribute('biz-1', 'user-admin', session.id, {

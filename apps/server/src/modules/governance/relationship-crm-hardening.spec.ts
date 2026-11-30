@@ -110,7 +110,7 @@ describe('S2-E8 RelationshipCrmService R1 Security & Correctness Hardening', () 
       revocationReason: null,
       witnessRef: null,
     };
-    (state.metaData as Record<string, any>).healthcarePrivacy.consents.push(consent);
+    (state.metaData as { healthcarePrivacy: { consents: Array<Record<string, unknown>> } }).healthcarePrivacy.consents.push(consent);
 
     const created = await service.linkCaregiverRelationship(
       'biz-chs',
@@ -128,7 +128,7 @@ describe('S2-E8 RelationshipCrmService R1 Security & Correctness Hardening', () 
     expect(created.consentVerifiedId).toBe('con_cg_1');
 
     // Revoke consent in HealthcarePrivacy -> listCaregiverLinks dynamically strips clinical/co-decision authority!
-    (state.metaData as Record<string, any>).healthcarePrivacy.consents[0].revokedAt =
+    (state.metaData as { healthcarePrivacy: { consents: Array<{ revokedAt: string | null }> } }).healthcarePrivacy.consents[0].revokedAt =
       '2026-11-30T11:00:00.000Z';
     const listed = await service.listCaregiverLinks('biz-chs', 'pat_1', 'ACTIVE', NOW);
     expect(listed).toHaveLength(1);
@@ -197,7 +197,7 @@ describe('S2-E8 RelationshipCrmService R1 Security & Correctness Hardening', () 
     ).rejects.toBeInstanceOf(ConflictException);
 
     // Revoke consent mid-flight -> advancing to ACCEPTED MUST fail with ForbiddenException!
-    (state.metaData as Record<string, any>).healthcarePrivacy.consents[0].revokedAt =
+    (state.metaData as { healthcarePrivacy: { consents: Array<{ revokedAt: string | null }> } }).healthcarePrivacy.consents[0].revokedAt =
       '2026-11-30T11:30:00.000Z';
     await expect(
       service.updateReferralStatus('biz-med', 'user-1', created.id, 'ACCEPTED', 'Ready', NOW),

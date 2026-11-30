@@ -110,7 +110,7 @@ describe('S2-E8 RelationshipCrmService & RelationshipCrmController', () => {
     ).rejects.toBeInstanceOf(ForbiddenException);
 
     // Grant active caregiver_communication consent -> link succeeds under lockBusinessMeta
-    (state.metaData as Record<string, any>).healthcarePrivacy.consents.push({
+    (state.metaData as { healthcarePrivacy: { consents: Record<string, unknown>[] } }).healthcarePrivacy.consents.push({
       id: 'con_1',
       subjectId: 'pat_1',
       scope: 'caregiver_communication',
@@ -262,7 +262,7 @@ describe('S2-E8 RelationshipCrmService & RelationshipCrmController', () => {
     ).rejects.toBeInstanceOf(ServiceUnavailableException);
 
     // Lift kill-switch -> expired consent still refused with ForbiddenException!
-    (state.metaData as Record<string, any>).healthcarePrivacy.killSwitch.active =
+    (state.metaData as { healthcarePrivacy: { killSwitch: { active: boolean } } }).healthcarePrivacy.killSwitch.active =
       false;
     await expect(
       service.createInterEntityReferral(
@@ -294,7 +294,7 @@ describe('S2-E8 RelationshipCrmService & RelationshipCrmController', () => {
     ).rejects.toBeInstanceOf(BadRequestException);
 
     // Grant active non-expired inter_entity_referral consent -> referral succeeds
-    (state.metaData as Record<string, any>).healthcarePrivacy.consents.push({
+    (state.metaData as { healthcarePrivacy: { consents: Record<string, unknown>[] } }).healthcarePrivacy.consents.push({
       id: 'con_ref_valid',
       subjectId: 'pat_9',
       scope: 'inter_entity_referral',
