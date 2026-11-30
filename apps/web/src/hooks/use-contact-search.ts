@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { fetchContacts } from "@/lib/client";
 
 interface Contact {
@@ -24,71 +24,68 @@ export function useContactSearch({
   initialContacts,
   debounceMs = 300,
 }: UseContactSearchOptions) {
-  const [results, setResults] = useState<Contact[]>(initialContacts ?? []);
+  const [remoteResults, setRemoteResults] = useState<Contact[]>([]);
   const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const mountedRef = useRef(true);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const reqSeqRef = useRef(0);
+
+  const localResults = useMemo(() => {
+    if (!initialContacts) return null;
+    const q = search.toLowerCase().trim();
+    if (!q) return initialContacts;
+    return initialContacts.filter((c) => {
+      const name = [c.firstName, c.lastName].filter(Boolean).join(" ").toLowerCase();
+      const email = (c.email ?? "").toLowerCase();
+      const phone = (c.phone ?? "").toLowerCase();
+      return name.includes(q) || email.includes(q) || phone.includes(q);
+    });
+  }, [initialContacts, search]);
 
   useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
+    if (initialContacts || !businessId) return;
 
-  const doSearch = useCallback(
-    async (query: string) => {
-      if (initialContacts) {
-        const q = query.toLowerCase().trim();
-        if (!q) {
-          setResults(initialContacts);
-          return;
-        }
-        setResults(
-          initialContacts.filter((c) => {
-            const name = [c.firstName, c.lastName].filter(Boolean).join(" ").toLowerCase();
-            const email = (c.email ?? "").toLowerCase();
-            const phone = (c.phone ?? "").toLowerCase();
-            return name.includes(q) || email.includes(q) || phone.includes(q);
-          }),
-        );
-        return;
-      }
-
-      if (!businessId) return;
-
-      setLoading(true);
+    const seq = ++reqSeqRef.current;
+    const run = async () => {
       try {
         const res = await fetchContacts(businessId, {
-          search: query.trim() || undefined,
+          search: search.trim() || undefined,
           take: 20,
         });
-        if (mountedRef.current) {
-          setResults((res.data?.contacts as Contact[]) ?? []);
-        }
+        if (reqSeqRef.current !== seq) return;
+        setRemoteResults((res.data?.contacts as Contact[]) ?? []);
       } catch {
         /* silent */
       } finally {
-        if (mountedRef.current) setLoading(false);
+        if (reqSeqRef.current === seq) {
+          setLoadedBusinessId(businessId);
+          setSearchLoading(false);
+        }
       }
-    },
-    [businessId, initialContacts],
-  );
-
-  useEffect(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => {
-      doSearch(search);
-    }, debounceMs);
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [search, debounceMs, doSearch]);
 
-  useEffect(() => {
-    doSearch("");
-  }, [doSearch]);
+    if (!search.trim()) {
+      void run();
+      return () => {
+        reqSeqRef.current += 1;
+      };
+    }
+
+    const timer = setTimeout(() => {
+      setSearchLoading(true);
+      void run();
+    }, debounceMs);
+
+    return () => {
+      clearTimeout(timer);
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, initialContacts, search, debounceMs]);
+
+  const results = localResults ?? remoteResults;
+  const loading =
+    !initialContacts &&
+    (searchLoading || (Boolean(businessId) && loadedBusinessId !== businessId));
 
   return { results, search, setSearch, loading };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Sparkles, RefreshCw, AlertTriangle, AlertCircle, Zap, Info, ChevronDown, ChevronUp, Brain } from "lucide-react";
 import { fetchProAutoInsights, type ProAutoInsight } from "@/lib/client";
 import { openKey } from "./key-agent";
@@ -30,31 +30,58 @@ const SEVERITY_COLORS: Record<ProAutoInsight["severity"], string> = {
  */
 export function KeyNoticedStream({ businessId, limit = 6 }: KeyNoticedStreamProps) {
   const [insights, setInsights] = useState<ProAutoInsight[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const reqSeqRef = useRef(0);
+  const fetchKey = businessId ? `${businessId}:${limit}` : null;
 
   const load = useCallback(async () => {
-    if (!businessId) return;
-    setLoading(true);
+    if (!businessId || !fetchKey) return;
+    const seq = ++reqSeqRef.current;
+    setManualLoading(true);
     try {
       const res = await fetchProAutoInsights(businessId);
+      if (reqSeqRef.current !== seq) return;
       if (res.data?.insights) setInsights(res.data.insights.slice(0, limit));
     } finally {
-      setLoading(false);
+      if (reqSeqRef.current === seq) {
+        setLoadedKey(fetchKey);
+        setManualLoading(false);
+      }
     }
-  }, [businessId, limit]);
+  }, [businessId, limit, fetchKey]);
 
   useEffect(() => {
-    load();
+    if (businessId && fetchKey) {
+      const seq = ++reqSeqRef.current;
+      void (async () => {
+        try {
+          const res = await fetchProAutoInsights(businessId);
+          if (reqSeqRef.current !== seq) return;
+          if (res.data?.insights) setInsights(res.data.insights.slice(0, limit));
+        } finally {
+          if (reqSeqRef.current === seq) {
+            setLoadedKey(fetchKey);
+            setManualLoading(false);
+          }
+        }
+      })();
+    }
     // Re-load when KEY executes anything that affects state
-    const handler = () => load();
+    const handler = () => {
+      void load();
+    };
     window.addEventListener("kf:ai-activity", handler);
     window.addEventListener("kf:action.executed", handler);
     return () => {
+      reqSeqRef.current += 1;
       window.removeEventListener("kf:ai-activity", handler);
       window.removeEventListener("kf:action.executed", handler);
     };
-  }, [load]);
+  }, [businessId, limit, fetchKey, load]);
+
+  const loading = manualLoading || (Boolean(fetchKey) && loadedKey !== fetchKey);
 
   return (
     <section

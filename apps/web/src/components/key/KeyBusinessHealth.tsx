@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { getApiBase } from "@/lib/api-base";
 import {
@@ -163,37 +163,45 @@ export function KeyBusinessHealth({
   onAskKey,
 }: KeyBusinessHealthProps) {
   const [context, setContext] = useState<BusinessContext | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const fetchKey = businessId || null;
 
   /* ---------------------------------------------------------------- */
   /*  Fetch context                                                     */
   /* ---------------------------------------------------------------- */
-  const fetchContext = useCallback(async () => {
-    if (!businessId) return;
-    setLoading(true);
-    setError(null);
-
-    try {
-      const res = await fetch(
-        `${API_BASE}/api/v1/cortex/context?businessId=${businessId}`,
-        { credentials: "include" }
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as { context?: BusinessContext };
-      setContext(data.context || null);
-    } catch (err) {
-      setError((err as Error).message);
-      // Use mock data
-      setContext(getMockContext());
-    } finally {
-      setLoading(false);
-    }
-  }, [businessId]);
-
   useEffect(() => {
-    void fetchContext();
-  }, [fetchContext]);
+    if (!businessId || !fetchKey) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(
+          `${API_BASE}/api/v1/cortex/context?businessId=${businessId}`,
+          { credentials: "include" }
+        );
+        if (cancelled) return;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as { context?: BusinessContext };
+        if (cancelled) return;
+        setError(null);
+        setContext(data.context || null);
+      } catch (err) {
+        if (cancelled) return;
+        setError((err as Error).message);
+        // Use mock data
+        setContext(getMockContext());
+      } finally {
+        if (!cancelled) {
+          setLoadedKey(fetchKey);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, fetchKey]);
+
+  const loading = Boolean(fetchKey) && loadedKey !== fetchKey;
 
   /* ---------------------------------------------------------------- */
   /*  Health score computation (fallback)                               */

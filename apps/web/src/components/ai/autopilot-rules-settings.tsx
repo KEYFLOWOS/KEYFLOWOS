@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import {
   Zap,
   Loader2,
@@ -43,21 +43,31 @@ export function AutopilotRulesSettings() {
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  useEffect(() => {
+    let cancelled = false;
     const biz = getStoredBusinessId();
-    if (!biz) { setLoading(false); return; }
-    setLoading(true);
-    try {
-      const res = await fetchAutopilotRules(biz);
-      if (res.data) setRules(res.data);
-    } catch {
-      toast.error("Failed to load autopilot rules");
-    } finally {
-      setLoading(false);
+    if (!biz) {
+      void Promise.resolve().then(() => {
+        if (!cancelled) setLoading(false);
+      });
+      return () => {
+        cancelled = true;
+      };
     }
+    void (async () => {
+      try {
+        const res = await fetchAutopilotRules(biz);
+        if (!cancelled && res.data) setRules(res.data);
+      } catch {
+        if (!cancelled) toast.error("Failed to load autopilot rules");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   const toggle = async (rule: AutopilotRule) => {
     const biz = getStoredBusinessId();

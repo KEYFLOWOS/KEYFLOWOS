@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Radar,
@@ -147,17 +147,21 @@ export function KeyAwarenessPanel({
 }: KeyAwarenessPanelProps) {
   const [items, setItems] = useState<AwarenessItem[]>([]);
   const [counts, setCounts] = useState<Record<string, number>>({});
-  const [loading, setLoading] = useState(true);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [filter, setFilter] = useState<AwarenessKind | "all">("all");
+  const reqSeqRef = useRef(0);
   // SWP-KEY-SHELL-SMOKE: these are KEY's background findings; under the server's KEY_DISABLED (and until /identity/me
   // has said KEY is on) the panel neither reads nor renders.
   const { enabled: keyEnabled } = useKeyEnabled();
+  const fetchKey = businessId && keyEnabled ? businessId : null;
 
   const load = useCallback(async () => {
-    if (!businessId || !keyEnabled) return;
-    setLoading(true);
+    if (!businessId || !keyEnabled || !fetchKey) return;
+    const seq = ++reqSeqRef.current;
+    setManualLoading(true);
     setError(null);
     try {
       // The session's bearer token goes with the read (SWP-KEY-SHELL-SMOKE kept scope): without it the API's AuthGuard
@@ -167,22 +171,58 @@ export function KeyAwarenessPanel({
         `${API_BASE}/api/v1/cortex/awareness?businessId=${encodeURIComponent(businessId)}`,
         { headers: { Accept: "application/json", ...getAuthHeaders() } },
       );
+      if (reqSeqRef.current !== seq) return;
       if (!res.ok) throw new Error(`Could not load (HTTP ${res.status})`);
       const data = (await res.json()) as AwarenessResponse;
+      if (reqSeqRef.current !== seq) return;
       setItems(data.items ?? []);
       setCounts(data.counts ?? {});
     } catch (err) {
+      if (reqSeqRef.current !== seq) return;
       // Deliberately no mock fallback — see the note at the top of this file.
       setError((err as Error).message);
       setItems([]);
     } finally {
-      setLoading(false);
+      if (reqSeqRef.current === seq) {
+        setLoadedKey(fetchKey);
+        setManualLoading(false);
+      }
     }
-  }, [businessId, keyEnabled]);
+  }, [businessId, keyEnabled, fetchKey]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!businessId || !keyEnabled || !fetchKey) return;
+    const seq = ++reqSeqRef.current;
+    void (async () => {
+      try {
+        const res = await fetchWithAuthRetry(
+          `${API_BASE}/api/v1/cortex/awareness?businessId=${encodeURIComponent(businessId)}`,
+          { headers: { Accept: "application/json", ...getAuthHeaders() } },
+        );
+        if (reqSeqRef.current !== seq) return;
+        if (!res.ok) throw new Error(`Could not load (HTTP ${res.status})`);
+        const data = (await res.json()) as AwarenessResponse;
+        if (reqSeqRef.current !== seq) return;
+        setError(null);
+        setItems(data.items ?? []);
+        setCounts(data.counts ?? {});
+      } catch (err) {
+        if (reqSeqRef.current !== seq) return;
+        setError((err as Error).message);
+        setItems([]);
+      } finally {
+        if (reqSeqRef.current === seq) {
+          setLoadedKey(fetchKey);
+          setManualLoading(false);
+        }
+      }
+    })();
+    return () => {
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, keyEnabled, fetchKey]);
+
+  const loading = !fetchKey || manualLoading || loadedKey !== fetchKey;
 
   const visible = useMemo(
     () => (filter === "all" ? items : items.filter((i) => i.kind === filter)).slice(0, limit),
