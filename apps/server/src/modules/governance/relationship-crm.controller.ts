@@ -23,6 +23,7 @@ import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { RelationshipCrmService } from './relationship-crm.service';
 import type {
+  CaregiverLinkStatus,
   CreateInterEntityReferralInput,
   InterEntityReferralStatus,
   LinkCaregiverInput,
@@ -30,6 +31,8 @@ import type {
 } from './relationship-crm.types';
 
 type PrincipalRequest = ExpressRequest & { user?: { id?: string } };
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function actorOf(req: PrincipalRequest | undefined): string {
   const id = req?.user?.id;
@@ -43,7 +46,17 @@ function assertPlainBody(body: unknown, label: string): Record<string, unknown> 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     throw new BadRequestException(`${label} payload must be a JSON object`);
   }
-  return body as Record<string, unknown>;
+  const proto = Object.getPrototypeOf(body);
+  if (proto !== Object.prototype && proto !== null) {
+    throw new BadRequestException(`${label} payload must be a plain JSON object`);
+  }
+  const rec = body as Record<string, unknown>;
+  for (const key of Object.keys(rec)) {
+    if (FORBIDDEN_KEYS.has(key)) {
+      throw new BadRequestException(`${label} payload contains a forbidden key`);
+    }
+  }
+  return rec;
 }
 
 /**
@@ -67,6 +80,7 @@ export class RelationshipCrmController {
   async listCaregiverLinks(
     @Param('businessId') businessId: string,
     @Query('primaryContactId') primaryContactId?: unknown,
+    @Query('status') statusRaw?: unknown,
   ) {
     let filterId: string | undefined;
     if (primaryContactId !== undefined) {
@@ -75,7 +89,18 @@ export class RelationshipCrmController {
       }
       filterId = primaryContactId.trim();
     }
-    const data = await this.service.listCaregiverLinks(businessId, filterId);
+    let filterStatus: CaregiverLinkStatus | undefined;
+    if (statusRaw !== undefined) {
+      if (typeof statusRaw !== 'string' || (statusRaw !== 'ACTIVE' && statusRaw !== 'REVOKED')) {
+        throw new BadRequestException('status must be ACTIVE or REVOKED');
+      }
+      filterStatus = statusRaw;
+    }
+    const data = await this.service.listCaregiverLinks(
+      businessId,
+      filterId,
+      filterStatus,
+    );
     return { success: true, data };
   }
 
@@ -108,12 +133,14 @@ export class RelationshipCrmController {
   ) {
     const actorId = actorOf(req);
     const payload = assertPlainBody(body, 'Caregiver revocation');
-    const reason = typeof payload.reason === 'string' ? payload.reason : '';
+    if (typeof payload.reason !== 'string') {
+      throw new BadRequestException('reason must be a string');
+    }
     const data = await this.service.revokeCaregiverRelationship(
       businessId,
       actorId,
       linkId,
-      reason,
+      payload.reason,
     );
     return { success: true, data };
   }
@@ -197,6 +224,13 @@ export class RelationshipCrmController {
     const actorId = actorOf(req);
     const payload = assertPlainBody(body, 'Referral status update');
     const nextStatus = payload.status as InterEntityReferralStatus;
+    if (
+      payload.notes !== undefined &&
+      payload.notes !== null &&
+      typeof payload.notes !== 'string'
+    ) {
+      throw new BadRequestException('notes must be a string');
+    }
     const notes = typeof payload.notes === 'string' ? payload.notes : undefined;
     const data = await this.service.updateReferralStatus(
       businessId,
