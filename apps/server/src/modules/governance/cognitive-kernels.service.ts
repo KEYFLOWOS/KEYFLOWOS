@@ -132,6 +132,10 @@ function isNullableString(value: unknown): value is string | null {
   return value === null || typeof value === 'string';
 }
 
+function isNullableNonEmptyString(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && value.trim().length > 0);
+}
+
 function isNonNegIntValue(
   value: unknown,
   maxVal = Number.MAX_SAFE_INTEGER,
@@ -409,12 +413,12 @@ function parseStoreFailClosed(
       !c.reasons.every((r) => typeof r === 'string') ||
       typeof c.executionCompleted !== 'boolean' ||
       !isNullableString(c.executionSummary) ||
-      !isNullableString(c.executedBy) ||
+      !isNullableNonEmptyString(c.executedBy) ||
       !isNullableString(c.executedAt) ||
       typeof c.recoveredAfterRestart !== 'boolean' ||
-      !isNullableString(c.recoveryCheckpointId) ||
+      !isNullableNonEmptyString(c.recoveryCheckpointId) ||
       typeof c.outcomeVerified !== 'boolean' ||
-      !isNullableString(c.verifiedBy) ||
+      !isNullableNonEmptyString(c.verifiedBy) ||
       !isNullableString(c.verifiedAt) ||
       !isNullableString(c.verificationSummary) ||
       typeof c.createdAt !== 'string'
@@ -448,7 +452,7 @@ function parseStoreFailClosed(
       typeof p.status !== 'string' ||
       !VALID_PROPOSAL_STATUS.has(p.status) ||
       !Array.isArray(p.evidence) ||
-      !isNullableString(p.admittedBy) ||
+      !isNullableNonEmptyString(p.admittedBy) ||
       !isNullableString(p.admittedAt) ||
       !isNullableString(p.decisionReason) ||
       typeof p.createdAt !== 'string' ||
@@ -484,6 +488,37 @@ function parseStoreFailClosed(
     cycles: raw.cycles as unknown as CognitiveCycleRecord[],
     proposals: raw.proposals as unknown as EvolutionProposalRecord[],
   };
+}
+
+function assertOwnerBoundScopeAccess(
+  store: CognitiveKernelsStore,
+  scopeType: KeyIdentityScope,
+  scopeId: string,
+  actorId: string,
+): void {
+  if (!OWNER_BOUND_SCOPES.has(scopeType)) return;
+  const foreignMemory = store.memories.find(
+    (m) =>
+      m.scopeType === scopeType &&
+      m.scopeId === scopeId &&
+      m.ownerUserId !== actorId,
+  );
+  if (foreignMemory) {
+    throw new ForbiddenException(
+      `OWNER_BOUND_SCOPE_DENIED: ${scopeType} scope "${scopeId}" is owned by another user`,
+    );
+  }
+  const foreignCycle = store.cycles.find(
+    (c) =>
+      c.scopeType === scopeType &&
+      c.scopeId === scopeId &&
+      c.actorId !== actorId,
+  );
+  if (foreignCycle) {
+    throw new ForbiddenException(
+      `OWNER_BOUND_SCOPE_DENIED: ${scopeType} scope "${scopeId}" is owned by another user`,
+    );
+  }
 }
 
 function minAutonomy(
@@ -623,19 +658,7 @@ export class CognitiveKernelsService {
       const phiScrubbed = isStrict;
 
       const isOwnerBound = OWNER_BOUND_SCOPES.has(scopeType);
-      if (isOwnerBound) {
-        const foreignOwned = store.memories.find(
-          (m) =>
-            m.scopeType === scopeType &&
-            m.scopeId === scopeId &&
-            m.ownerUserId !== actorId,
-        );
-        if (foreignOwned) {
-          throw new ForbiddenException(
-            `OWNER_BOUND_SCOPE_DENIED: ${scopeType} scope "${scopeId}" is owned by another user`,
-          );
-        }
-      }
+      assertOwnerBoundScopeAccess(store, scopeType, scopeId, actorId);
 
       const nowIso = new Date().toISOString();
       const existingIdx = store.memories.findIndex(
@@ -893,6 +916,7 @@ export class CognitiveKernelsService {
         throw new NotFoundException('Business not found');
       }
       const store = parseStoreFailClosed(business.metaData, businessId);
+      assertOwnerBoundScopeAccess(store, scopeType, scopeId, actorId);
       if (store.cycles.length >= MAX_CYCLES) {
         throw new ConflictException(
           `Cognitive cycle audit cap (${MAX_CYCLES}) reached for business`,
@@ -928,7 +952,7 @@ export class CognitiveKernelsService {
         }
       }
 
-      // K5 Privacy & Clinical Safety delegation (unconditional kill-switch + clinical scan on BOTH objective and rollbackPlan)
+      // K5 Privacy & Clinical Safety delegation using the already-locked privacyPolicy (zero extra pool connections)
       if (privacyPolicy.killSwitch.active) {
         maxPermitted = 'HALTED';
         reasons.push(
@@ -938,10 +962,12 @@ export class CognitiveKernelsService {
         const safetyObj = await this.privacy.evaluateClinicalAiSafety(
           businessId,
           { prompt: objective },
+          privacyPolicy,
         );
         const safetyRollback = await this.privacy.evaluateClinicalAiSafety(
           businessId,
           { prompt: rollbackPlan },
+          privacyPolicy,
         );
         if (!safetyObj.allowed || !safetyRollback.allowed) {
           maxPermitted = 'HALTED';
@@ -953,15 +979,16 @@ export class CognitiveKernelsService {
         }
       }
 
-      // K3 Association != Causation: CORRELATION_ONLY cannot authorize execution or rollback-proposals
-      if (
-        reasoningBasis === 'CORRELATION_ONLY' &&
-        AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK
-      ) {
+      // K3 Association != Causation: CORRELATION_ONLY always caps maxPermitted at DRAFT_ONLY
+      if (reasoningBasis === 'CORRELATION_ONLY') {
         maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
-        reasons.push(
-          'ASSOCIATION_NOT_CAUSATION: CORRELATION_ONLY reasoning is capped at DRAFT_ONLY',
-        );
+        if (
+          AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK
+        ) {
+          reasons.push(
+            'ASSOCIATION_NOT_CAUSATION: CORRELATION_ONLY reasoning is capped at DRAFT_ONLY',
+          );
+        }
       }
 
       // K4 Economic Efficiency (MT-16): hard cost and tool-call ceiling (caps strictly to HALTED on breach)
@@ -978,15 +1005,16 @@ export class CognitiveKernelsService {
         );
       }
 
-      // MT-15 Human Agency: proposals/execution require active human override
-      if (
-        !humanOverrideAvailable &&
-        AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK
-      ) {
+      // MT-15 Human Agency: without human override, maxPermitted is always capped at DRAFT_ONLY
+      if (!humanOverrideAvailable) {
         maxPermitted = minAutonomy(maxPermitted, 'DRAFT_ONLY');
-        reasons.push(
-          'HUMAN_AGENCY_REQUIRED: Autonomous proposals/execution require active human override',
-        );
+        if (
+          AUTONOMY_RANK[requestedAutonomy] >= AUTONOMY_RANK.PROPOSE_WITH_ROLLBACK
+        ) {
+          reasons.push(
+            'HUMAN_AGENCY_REQUIRED: Autonomous proposals/execution require active human override',
+          );
+        }
       }
 
       // K5 Authority Matrix delegation under locked tx for PROPOSE_WITH_ROLLBACK+

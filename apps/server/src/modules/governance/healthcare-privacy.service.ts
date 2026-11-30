@@ -438,6 +438,7 @@ export class HealthcarePrivacyService {
   async evaluateClinicalAiSafety(
     businessId: string,
     input: { prompt: string; flow?: GovernedPrivacyFlow },
+    policyOverride?: HealthcarePrivacyPolicy,
   ): Promise<ClinicalSafetyEvaluation> {
     const prompt = typeof input?.prompt === 'string' ? input.prompt.trim() : '';
     if (!prompt) {
@@ -448,7 +449,7 @@ export class HealthcarePrivacyService {
       throw new BadRequestException('Unknown governed privacy flow');
     }
 
-    const policy = await this.getPolicy(businessId);
+    const policy = policyOverride ?? (await this.getPolicy(businessId));
 
     // 1. Emergency Kill-Switch always takes highest precedence
     if (policy.killSwitch.active && policy.killSwitch.haltedFlows.includes(flow)) {

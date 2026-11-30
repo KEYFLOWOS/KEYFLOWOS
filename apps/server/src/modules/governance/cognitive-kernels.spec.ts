@@ -1160,5 +1160,88 @@ describe('S4-K1K7-COGNITIVE-CONTRACTS-AND-SCOPES (7-Kernel Cognitive Contracts, 
         service.evaluateMissionAcceptanceSuite('biz-continental'),
       ).rejects.toThrow(ServiceUnavailableException);
     });
+
+    it('blocks cross-user cycle hijack on owner-bound scopes AND memory squatting on cycle-established scopes, with zero out-of-tx queries', async () => {
+      await authority.upsertPolicy(
+        'biz-continental',
+        'owner-1',
+        createEnabledAuthorityPolicy(),
+      );
+
+      // 1. Memory established by founder-1 on Session -> attacker-2 cannot evaluate a cycle on that Session
+      await service.recordScopedMemory('biz-continental', {
+        actorId: 'founder-1',
+        scopeType: 'Session',
+        scopeId: 'sess-owner-mem',
+        key: 'ctx',
+        value: 'private',
+        epistemicStatus: 'VERIFIED',
+        sourceType: 'CANONICAL_RECORD',
+        confidencePct: 100,
+      });
+
+      await expect(
+        service.evaluateCognitiveCycle('biz-continental', {
+          actorId: 'attacker-2',
+          actorRole: 'OWNER',
+          scopeType: 'Session',
+          scopeId: 'sess-owner-mem',
+          requestedAutonomy: 'EXECUTE_WITH_APPROVAL',
+          objective: 'Hijack founder session',
+          reasoningBasis: 'CAUSAL_PROVEN',
+          estimatedCostCents: 100,
+          budgetCapCents: 5_000,
+          estimatedToolCalls: 1,
+          maxToolCalls: 5,
+          rollbackPlan: 'None',
+        }),
+      ).rejects.toThrow(ForbiddenException);
+
+      // 2. Cycle established first by founder-1 on Device -> attacker-2 cannot squat memory on that Device
+      let outOfTxReads = 0;
+      const origFindUnique = prisma.client.client.business.findUnique;
+      prisma.client.client.business.findUnique = async (args) => {
+        outOfTxReads += 1;
+        return origFindUnique(args);
+      };
+      try {
+        const devCycle = await service.evaluateCognitiveCycle(
+          'biz-continental',
+          {
+            actorId: 'founder-1',
+            actorRole: 'OWNER',
+            scopeType: 'Device',
+            scopeId: 'dev-founder-iphone',
+            requestedAutonomy: 'DRAFT_ONLY',
+            objective: 'Inspect device sync status',
+            reasoningBasis: 'CORRELATION_ONLY',
+            estimatedCostCents: 0,
+            budgetCapCents: 1_000,
+            estimatedToolCalls: 1,
+            maxToolCalls: 5,
+            rollbackPlan: 'None',
+          },
+        );
+        expect(devCycle.allowed).toBe(true);
+        expect(devCycle.maxPermittedAutonomy).toBe('DRAFT_ONLY');
+        // evaluateCognitiveCycle MUST NOT call root business.findUnique outside lockBusinessMeta
+        expect(outOfTxReads).toBe(0);
+      } finally {
+        prisma.client.client.business.findUnique = origFindUnique;
+      }
+
+      await expect(
+        service.recordScopedMemory('biz-continental', {
+          actorId: 'attacker-2',
+          scopeType: 'Device',
+          scopeId: 'dev-founder-iphone',
+          key: 'squat',
+          value: 'hijacked device',
+          epistemicStatus: 'VERIFIED',
+          sourceType: 'CANONICAL_RECORD',
+          confidencePct: 100,
+        }),
+      ).rejects.toThrow(ForbiddenException);
+    });
   });
 });
