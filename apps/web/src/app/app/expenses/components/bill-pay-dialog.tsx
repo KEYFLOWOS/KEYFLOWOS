@@ -93,8 +93,8 @@ export function BillPayDialog({
   // P263 R6-11: Pay is a layer over the page (and over a sheet open on it): its Escape is its own while it is the
   // topmost layer, and a sheet underneath does not also take it
   const overlayRef = useRef<HTMLDivElement>(null);
-  useOverlayLayer(true, overlayRef, () => { if (!inFlight.current) onCloseRef.current(); });
   const onCloseRef = useRef(onClose);
+  useOverlayLayer(true, overlayRef, () => { if (!inFlight.current) onCloseRef.current(); });
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
