@@ -41,6 +41,7 @@ const client = vi.hoisted(() => ({
   fetchSkills: vi.fn(),
   fetchAuthorityGrants: vi.fn(),
   fetchTeamCapacity: vi.fn(),
+  updateAiSettings: vi.fn(),
 }));
 
 vi.mock("@/lib/client", async (importOriginal) => {
@@ -86,6 +87,7 @@ vi.mock("sonner", () => ({
 }));
 
 import { toast } from "sonner";
+import { settle, clickAndSettle } from "@/test/settle";
 import { setCachedBusiness, setStoredBusinessId } from "@/lib/workspace";
 import { CreateEventDialog } from "../create-event-dialog";
 import AiSettingsPage from "../../settings/ai/page";
@@ -464,6 +466,55 @@ describe("SWP-UI-COPY: Settings > KEY", () => {
     client.fetchTeamCapacity.mockResolvedValue({ data: [], error: null, status: 200 });
     render(<AiSettingsPage />);
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Failed to load KEY AI settings"));
+  });
+
+  async function saveAnasCapacity() {
+    const row = (await screen.findByText("Ana")).closest("tr") as HTMLElement;
+    await clickAndSettle(within(row).getAllByRole("button")[0]);
+    await clickAndSettle(within(row).getAllByRole("button")[1]);
+  }
+
+  it("UC-04j pin (S6 R5, both reviews' NIT): a save refreshes through the same reads, so the count follows the team list", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    client.updateAiSettings.mockResolvedValue({ data: {}, error: null, status: 200 });
+    teamRead.answer = { data: [{ id: "m1", invitePending: false }], error: null, status: 200 };
+    render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    expect((document.body.textContent ?? "").replace(/\s+/g, " ")).toMatch(/(?<!\d)1 team member(?![a-z])/i);
+    // Ana's invite is now pending (as Settings > Team would say): a refresh that skipped the team read would keep "1".
+    teamRead.answer = { data: [{ id: "m1", invitePending: true }], error: null, status: 200 };
+    await saveAnasCapacity();
+    await waitFor(() => expect(client.fetchTeamCapacity).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect((document.body.textContent ?? "").replace(/\s+/g, " ")).toMatch(/(?<!\d)0 team members(?![a-z])/i));
+    await settle(20);
+  });
+
+  it("UC-04k RED-BEFORE (S6 R5, correctness NIT): a refresh that answers after the page unmounts sets nothing", async () => {
+    setStoredBusinessId(BUSINESS);
+    serveSettings([{ id: "m1", name: "Ana", type: "membership" }]);
+    client.updateAiSettings.mockResolvedValue({ data: {}, error: null, status: 200 });
+    const view = render(<AiSettingsPage />);
+    await screen.findByText("Ana");
+    let answer: (v: unknown) => void = () => {};
+    client.fetchTeamCapacity.mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }));
+    await saveAnasCapacity();
+    await waitFor(() => expect(client.fetchTeamCapacity).toHaveBeenCalledTimes(2));
+    const rejections: unknown[] = [];
+    const onRejection = (reason: unknown) => { rejections.push(reason); };
+    process.on("unhandledRejection", onRejection);
+    try {
+      view.unmount();
+      // As after jsdom teardown: the late answer must not reach React's state dispatcher, which reads `window`.
+      vi.stubGlobal("window", undefined);
+      answer({ data: [], error: null, status: 200 });
+      await new Promise((r) => setTimeout(r, 20));
+      vi.unstubAllGlobals();
+      expect(rejections.map(String), "a state update dispatched after unmount").toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+      process.off("unhandledRejection", onRejection);
+    }
   });
 
   it("UC-07 RED-BEFORE: with no grants, the tab does not speak of 'tier-4 authority'", async () => {
