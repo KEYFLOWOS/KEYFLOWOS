@@ -45,10 +45,11 @@
  * Exit status: 0 done, 1 database read/update failure, 2 bad arguments, a stale
  * @keyflow/db build (either mode) or a refused --apply.
  */
-import { db, tokenEncryptionKeySource, ENCRYPTED_FIELDS } from '@keyflow/db';
+import { Prisma } from '@prisma/client';
+import { db, isTokenEncrypted, tokenEncryptionKeySource, ENCRYPTED_FIELDS } from '@keyflow/db';
 
-/** The extension's ciphertext form (packages/db/src/middleware/token-encryption.ts PREFIX). */
-const CIPHER_PREFIX = 'enc:v1:';
+/** The extension's ciphertext prefixes (packages/db/src/middleware/token-encryption.ts). */
+const CIPHER_PREFIXES = ['enc:v1:', 'enc:v2:'] as const;
 
 interface BankConnectionDelegate {
   update(args: { where: { id: string; accessToken: string }; data: { accessToken: string }; select: { id: true } }): Promise<unknown>;
@@ -83,7 +84,8 @@ export type TokenState = 'plaintext' | 'encrypted' | 'none';
 
 export function tokenState(stored: string | null): TokenState {
   if (stored === null || stored === '') return 'none';
-  return stored.startsWith(CIPHER_PREFIX) ? 'encrypted' : 'plaintext';
+  if (isTokenEncrypted(stored) || stored.startsWith('enc:v2:')) return 'encrypted';
+  return 'plaintext';
 }
 
 /** A failure described without the values it carried (Prisma errors can quote the query's arguments). */
@@ -95,13 +97,19 @@ function describeFailure(err: unknown): string {
 
 /**
  * The cipher's own failure, recognised by a positive signal (SEC-V72S-R4-1, COR-V72S-R4-1): Node's AES-GCM
- * authentication failure (a plain Error with that message), or an ERR_CRYPTO_* / ERR_OSSL_* code (a bad IV or tag
- * length). Anything else, a Prisma error or a raw driver or network error, is a failed read.
+ * authentication failure (a plain Error with that message), an ERR_CRYPTO_* / ERR_OSSL_* code (a bad IV or tag
+ * length), or v2 key-ring/malformed-ciphertext rejection. Anything else, a Prisma error or a raw driver or
+ * network error, is a failed read.
  */
 function isDecryptFailure(err: unknown): boolean {
   const e = err as { code?: unknown; message?: unknown };
   if (typeof e?.code === 'string') return /^ERR_(CRYPTO|OSSL)_/.test(e.code);
-  return typeof e?.message === 'string' && e.message === 'Unsupported state or unable to authenticate data';
+  if (typeof e?.message !== 'string') return false;
+  return (
+    e.message === 'Unsupported state or unable to authenticate data' ||
+    e.message === 'Malformed enc:v2 token ciphertext' ||
+    e.message.startsWith('Unknown token encryption key id:')
+  );
 }
 
 const row = (label: string, n: number) => `  ${label.padEnd(24)} ${n}`;
@@ -135,7 +143,13 @@ interface KeyProof {
  * Its limit: a value still stored under a key the API no longer uses (before a rotation) also decrypts with that
  * old key; the newest-first sampling and the printed counts are what make that visible.
  */
-async function proveKey(database: Db, fields: Record<string, readonly string[]>): Promise<KeyProof> {
+function isJsonEncryptedField(model: string, field: string): boolean {
+  const dmmfModel = Prisma.dmmf.datamodel.models.find((m) => m.name === model);
+  const dmmfField = dmmfModel?.fields.find((f) => f.name === field);
+  return dmmfField?.type === 'Json';
+}
+
+export async function proveKey(database: Db, fields: Record<string, readonly string[]>): Promise<KeyProof> {
   const models = Object.keys(fields).sort((a, b) => (a === 'BankConnection' ? -1 : b === 'BankConnection' ? 1 : 0));
   const delegates = database as unknown as Record<string, ProbeDelegate | undefined>;
   const proof: KeyProof = { provenBy: null, decrypted: 0, failed: 0 };
@@ -143,8 +157,13 @@ async function proveKey(database: Db, fields: Record<string, readonly string[]>)
     const delegate = delegates[model[0].toLowerCase() + model.slice(1)];
     if (!delegate) continue;
     for (const field of fields[model]) {
+      const isJson = isJsonEncryptedField(model, field);
       const candidates = await delegate.findMany({
-        where: { [field]: { startsWith: CIPHER_PREFIX } },
+        where: {
+          OR: CIPHER_PREFIXES.map((prefix) => ({
+            [field]: isJson ? { string_starts_with: prefix } : { startsWith: prefix },
+          })),
+        },
         select: { id: true },
         orderBy: { updatedAt: 'desc' },
         take: PROOF_SAMPLE,
@@ -152,7 +171,10 @@ async function proveKey(database: Db, fields: Record<string, readonly string[]>)
       for (const { id } of candidates) {
         try {
           const found = await delegate.findUnique({ where: { id }, select: { id: true, [field]: true } });
-          if (found && typeof found[field] === 'string') {
+          const decryptedOk = isJson
+            ? found !== null && found[field] !== null && found[field] !== undefined
+            : found !== null && typeof found[field] === 'string';
+          if (decryptedOk) {
             proof.decrypted += 1;
             proof.provenBy ??= model;
           }

@@ -46,9 +46,14 @@ function OnboardingChatInner({ step, goToStep }: KeyOnboardingChatViewProps) {
     });
     chat.setActiveSessionId(ONBOARDING_SESSION_ID);
 
-    void selectSession(ONBOARDING_SESSION_ID).finally(() => setRestored(true));
+    // P421: the read can answer after unmount (and, in tests, after jsdom teardown); a late answer sets nothing.
+    let mounted = true;
+    void selectSession(ONBOARDING_SESSION_ID).finally(() => {
+      if (mounted) setRestored(true);
+    });
 
     return () => {
+      mounted = false;
       chat.setCurrentModule(undefined);
       chat.setPageContext(undefined);
       chat.setActiveSessionId(null);

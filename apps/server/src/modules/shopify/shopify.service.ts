@@ -1,7 +1,8 @@
-import { Injectable, Logger, Inject } from '@nestjs/common';
+import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CatalogService } from '../catalog/catalog.service';
+import { ConnectorCredentialsService } from '../../core/connectors/connector-credentials.service';
 import { contactStatusForExternalCustomer, isContactStatus } from '../crm/crm.constants';
 
 export interface ShopifyCredentials {
@@ -82,14 +83,26 @@ export class ShopifyService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
     @Inject(CatalogService) private readonly catalog: CatalogService,
+    @Optional() @Inject(ConnectorCredentialsService) private readonly credentials?: ConnectorCredentialsService,
   ) {}
 
   private async getCredentials(businessId: string): Promise<ShopifyCredentials | null> {
+    if (this.credentials) {
+      const encrypted = await this.credentials.getCredentials(businessId, 'shopify');
+      if (encrypted?.shopDomain && encrypted?.accessToken) {
+        return {
+          shopDomain: encrypted.shopDomain,
+          accessToken: encrypted.accessToken,
+          apiVersion: encrypted.apiVersion ?? this.DEFAULT_API_VERSION,
+        };
+      }
+    }
+
     const status = await this.prisma.client.connectorStatus.findUnique({
       where: { businessId_connectorType: { businessId, connectorType: 'shopify' } },
     });
 
-    if (!status?.metadata) return null;
+    if (!status?.metadata || status.status === 'disconnected') return null;
     const meta = status.metadata as any;
     if (!meta.shopDomain || !meta.accessToken) return null;
 
