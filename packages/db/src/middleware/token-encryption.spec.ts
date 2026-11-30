@@ -334,6 +334,65 @@ describe('SEC-CONNECTOR-TOKEN-ENCRYPTION: IntegrationConnection.authData at-rest
     expect(typeof storedMany[0].authData).toBe('string');
     expect(storedMany[0].authData as string).toMatch(/^enc:v1:/);
     expect(storedMany[1].authData).toBeNull();
+
+    // Exercise upsert, updateMany, createManyAndReturn, updateManyAndReturn, findMany, findUniqueOrThrow, findFirstOrThrow.
+    let upsertedCreate: unknown;
+    let upsertedUpdate: unknown;
+    const upserted = (await hooks!.upsert({
+      args: {
+        where: { id: 'ic_u' },
+        create: { authData: { token: 'up_create' } },
+        update: { authData: { token: 'up_update' } },
+      },
+      query: async (a) => {
+        upsertedCreate = (a.create as Record<string, unknown>).authData;
+        upsertedUpdate = (a.update as Record<string, unknown>).authData;
+        return { id: 'ic_u', authData: upsertedUpdate };
+      },
+    })) as Record<string, unknown>;
+    expect(String(upsertedCreate)).toMatch(/^enc:v1:/);
+    expect(String(upsertedUpdate)).toMatch(/^enc:v1:/);
+    expect(upserted.authData).toEqual({ token: 'up_update' });
+
+    let updatedManyStored: unknown;
+    await hooks!.updateMany({
+      args: { where: { businessId: 'b1' }, data: { authData: { token: 'um_1' } } },
+      query: async (a) => {
+        updatedManyStored = (a.data as Record<string, unknown>).authData;
+        return { count: 1 };
+      },
+    });
+    expect(String(updatedManyStored)).toMatch(/^enc:v1:/);
+
+    const createdRet = (await hooks!.createManyAndReturn({
+      args: { data: [{ authData: { token: 'cmr_1' } }] },
+      query: async (a) => (a.data as Array<Record<string, unknown>>).map((row, idx) => ({ id: `cmr_${idx}`, ...row })),
+    })) as Array<Record<string, unknown>>;
+    expect(createdRet[0].authData).toEqual({ token: 'cmr_1' });
+
+    const updatedRet = (await hooks!.updateManyAndReturn({
+      args: { where: { businessId: 'b1' }, data: { authData: { token: 'umr_1' } } },
+      query: async (a) => [{ id: 'umr_0', authData: (a.data as Record<string, unknown>).authData }],
+    })) as Array<Record<string, unknown>>;
+    expect(updatedRet[0].authData).toEqual({ token: 'umr_1' });
+
+    const manyRows = (await hooks!.findMany({
+      args: {},
+      query: async () => [{ id: 'ic_1', authData: storedValue }],
+    })) as Array<Record<string, unknown>>;
+    expect(manyRows[0].authData).toEqual(secretPayload);
+
+    const uniqueOrThrow = (await hooks!.findUniqueOrThrow({
+      args: { where: { id: 'ic_1' } },
+      query: async () => ({ id: 'ic_1', authData: storedValue }),
+    })) as Record<string, unknown>;
+    expect(uniqueOrThrow.authData).toEqual(secretPayload);
+
+    const firstOrThrow = (await hooks!.findFirstOrThrow({
+      args: { where: { id: 'ic_1' } },
+      query: async () => ({ id: 'ic_1', authData: storedValue }),
+    })) as Record<string, unknown>;
+    expect(firstOrThrow.authData).toEqual(secretPayload);
   });
 
   it('decryptNestedRecord decrypts IntegrationConnection.authData ciphertext back to the original object', () => {
