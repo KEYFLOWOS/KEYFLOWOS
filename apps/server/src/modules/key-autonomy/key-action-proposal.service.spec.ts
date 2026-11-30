@@ -322,7 +322,7 @@ describe('KeyActionProposalService', () => {
       const boundary = moduleRef.get(KeyActionBoundaryService);
       const autonomy = moduleRef.get(AutonomyOrchestratorService);
       const admit = vi.spyOn(boundary, 'admit').mockImplementation(async (_biz, actionId) => {
-        mockClient.rows.find((r) => r.id === actionId).status = 'EXECUTED';
+        mockClient.rows.find((r: { id: string }) => r.id === actionId).status = 'EXECUTED';
         return { actionId, ticket: { id: 't1', title: 'From a plan', status: 'OPEN' }, replayed: false };
       });
 
@@ -341,7 +341,7 @@ describe('KeyActionProposalService', () => {
     it('its approval is control evidence recorded by the boundary, and needs someone to name', async () => {
       const boundary = moduleRef.get(KeyActionBoundaryService);
       const recordEvidence = vi.spyOn(boundary, 'recordEvidence').mockImplementation(async (_biz, actionId) => {
-        const row = mockClient.rows.find((r) => r.id === actionId);
+        const row = mockClient.rows.find((r: { id: string }) => r.id === actionId);
         Object.assign(row, { status: 'APPROVED', approvedBy: 'user_1' });
         return row;
       });

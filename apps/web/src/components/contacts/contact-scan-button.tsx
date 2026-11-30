@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { scanContactImage } from "@/lib/client";
 import { toast } from "sonner";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 interface ContactScanButtonProps {
   businessId?: string;
@@ -29,22 +30,7 @@ export function ContactScanButton({ businessId, onScanSuccess }: ContactScanButt
   const [result, setResult] = useState<string | null>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open]);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const reset = useCallback(() => {
     setImage(null);
@@ -56,6 +42,19 @@ export function ContactScanButton({ businessId, onScanSuccess }: ContactScanButt
     setOpen(false);
     reset();
   }, [reset]);
+
+  useEffect(() => setMounted(true), []);
+
+  useOverlayLayer(open && mounted, dialogRef, handleClose);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
 
   const handleCapture = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -100,6 +99,7 @@ export function ContactScanButton({ businessId, onScanSuccess }: ContactScanButt
         className="fixed inset-0 z-[101] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
       >
         <motion.div
+          ref={dialogRef}
           initial={{ opacity: 0, y: -8, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.98 }}

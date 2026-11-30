@@ -22,6 +22,15 @@ type PrismaTx = Parameters<Parameters<PrismaService['client']['$transaction']>[0
 export const SUBSCRIPTION_OWNER_ONLY = 'SUBSCRIPTION_OWNER_ONLY';
 export const SUBSCRIPTION_OWNER_ONLY_MESSAGE = 'Only the business owner can change the plan.';
 
+/** The answer an owner gets when attempting self-service paid plan activation without verified payment (P312 / D-335). */
+export const SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED = 'SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED';
+export const SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED_MESSAGE =
+  'Paid plan activation requires verified provider payment or platform admin approval.';
+
+function isPaidPlan(plan: PlanDefinition): boolean {
+  return plan.id !== 'FREE' || plan.priceUSD > 0 || plan.priceTTD > 0;
+}
+
 /**
  * Prefix of the text hashed into the advisory lock key, so a business's
  * plan-change lock never shares a key with another advisory lock that hashes
@@ -123,7 +132,9 @@ export class SubscriptionsService {
   }
 
   getPlan(planId: string): PlanDefinition | null {
-    return PLANS[planId] || null;
+    return typeof planId === 'string' && Object.prototype.hasOwnProperty.call(PLANS, planId)
+      ? PLANS[planId]
+      : null;
   }
 
   getFeatureRegistry() {
@@ -162,7 +173,7 @@ export class SubscriptionsService {
       };
     }
 
-    const plan = PLANS[sub.plan] || PLANS.FREE;
+    const plan = this.getPlan(sub.plan) || PLANS.FREE;
     return {
       plan: sub.plan,
       status: sub.status,
@@ -173,7 +184,7 @@ export class SubscriptionsService {
 
   async startTrial(businessId: string, actor: SubscriptionActor | undefined, planId: string, currency: string = 'TTD') {
     const authority = await this.assertPlanChangeAuthority(businessId, actor);
-    const plan = PLANS[planId];
+    const plan = this.getPlan(planId);
     if (!plan) throw new BadRequestException('Invalid plan');
     if (planId === 'FREE') throw new BadRequestException('Free plan does not require a trial');
 
@@ -219,9 +230,10 @@ export class SubscriptionsService {
   }
 
   /**
-   * OPEN POLICY QUESTION (D-33, not decided by R0-08c): like a manual payment,
-   * this activates a paid plan for whatever gateway string the owner sends,
-   * with no payment verified.
+   * Owner ruling D-335 (P312 / FG-SUBSCRIPTION-PAID-ACTIVATE): paid plan
+   * activation requires verified provider payment or platform-admin
+   * (`SUPER_ADMIN`) action. An owner may activate the FREE plan, but cannot
+   * self-activate a paid plan via this endpoint without payment verification.
    */
   async activateSubscription(
     businessId: string,
@@ -232,8 +244,15 @@ export class SubscriptionsService {
     gatewaySubId?: string,
   ) {
     const authority = await this.assertPlanChangeAuthority(businessId, actor);
-    const plan = PLANS[planId];
+    const plan = this.getPlan(planId);
     if (!plan) throw new BadRequestException('Invalid plan');
+
+    if (isPaidPlan(plan) && authority.standing !== 'SUPER_ADMIN') {
+      throw new ForbiddenException({
+        code: SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED,
+        message: SUBSCRIPTION_PAYMENT_VERIFICATION_REQUIRED_MESSAGE,
+      });
+    }
 
     const sub = await this.planChangeTransaction(businessId, async (tx) => {
       const { created, replacedIds } = await this.writeActivation(tx, businessId, plan, planId, currency, gateway, gatewaySubId);
@@ -496,7 +515,7 @@ export class SubscriptionsService {
 
   async createCheckout(businessId: string, actor: SubscriptionActor | undefined, planId: string, currency: string, gateway: string) {
     const authority = await this.assertPlanChangeAuthority(businessId, actor);
-    const plan = PLANS[planId];
+    const plan = this.getPlan(planId);
     if (!plan) throw new BadRequestException('Invalid plan');
     if (planId === 'FREE') throw new BadRequestException('Free plan does not require payment');
     if (!['wipay', 'paypal', 'stripe'].includes(gateway)) throw new BadRequestException('Invalid gateway');
@@ -525,10 +544,13 @@ export class SubscriptionsService {
   }
 
   /**
-   * OPEN POLICY QUESTION (D-33, not decided by R0-08c): the owner's
-   * self-declared payment activates the paid plan and is recorded COMPLETED with
-   * no money moving. Whether manual recording should instead create a PENDING
-   * payment that platform staff confirm is a new owner decision.
+   * Owner ruling D-335 (P312 / FG-SUBSCRIPTION-PAID-ACTIVATE):
+   * - `SUPER_ADMIN` (platform-admin confirmation): activates the paid plan
+   *   (`ACTIVE`) and records the `SubscriptionPayment` as `COMPLETED`.
+   * - `OWNER` self-service / manual payment submission for a paid plan:
+   *   creates a `PENDING` subscription and a `PENDING` payment record without
+   *   cancelling or replacing the business's live subscription, until verified
+   *   by a payment provider or platform admin.
    */
   async recordManualPayment(
     businessId: string,
@@ -540,10 +562,65 @@ export class SubscriptionsService {
     notes?: string,
   ) {
     const authority = await this.assertPlanChangeAuthority(businessId, actor);
-    const plan = PLANS[planId];
+    const plan = this.getPlan(planId);
     if (!plan) throw new BadRequestException('Invalid plan');
+    if (!isPaidPlan(plan)) throw new BadRequestException('Free plan does not require a payment');
 
-    // The activation, its payment and one audit row commit together, under the business's plan-change lock.
+    if (authority.standing !== 'SUPER_ADMIN') {
+      const periodStart = new Date();
+      const periodEnd = new Date(periodStart);
+      periodEnd.setMonth(periodEnd.getMonth() + 1);
+      const price = currency === 'USD' ? plan.priceUSD : plan.priceTTD;
+
+      const pending = await this.planChangeTransaction(businessId, async (tx) => {
+        const created = await tx.subscription.create({
+          data: {
+            businessId,
+            plan: planId,
+            status: 'PENDING',
+            currency,
+            priceMonthly: price,
+            gateway: method,
+            currentPeriodStart: periodStart,
+            currentPeriodEnd: periodEnd,
+          },
+        });
+        const payment = await tx.subscriptionPayment.create({
+          data: {
+            subscriptionId: created.id,
+            businessId,
+            amount: created.priceMonthly,
+            currency,
+            method,
+            status: 'PENDING',
+            reference: reference || null,
+            notes: notes || null,
+            periodStart: created.currentPeriodStart,
+            periodEnd: created.currentPeriodEnd,
+          },
+        });
+        await this.auditPlanChange(tx, businessId, authority, {
+          action: 'subscription_payment_pending',
+          title: `Submitted a manual ${method} payment for the ${planId} plan (pending verification)`,
+          entityId: created.id,
+          meta: {
+            plan: planId,
+            currency,
+            method,
+            amount: created.priceMonthly,
+            paymentId: payment.id,
+            paymentStatus: 'PENDING',
+            subscriptionStatus: 'PENDING',
+          },
+        });
+        return { ...created, paymentId: payment.id, paymentStatus: 'PENDING' as const };
+      });
+
+      this.logger.log(`Recorded PENDING manual ${method} payment for business ${businessId} on ${planId} plan`);
+      return pending;
+    }
+
+    // Platform-admin confirmation: activation, COMPLETED payment, and audit row commit atomically under lock.
     const sub = await this.planChangeTransaction(businessId, async (tx) => {
       const { created, replacedIds } = await this.writeActivation(tx, businessId, plan, planId, currency, method);
       const payment = await tx.subscriptionPayment.create({
@@ -591,7 +668,7 @@ export class SubscriptionsService {
 
   async getBillingDashboard(businessId: string) {
     const subInfo = await this.getActiveSubscription(businessId);
-    const plan = PLANS[subInfo.plan] || PLANS.FREE;
+    const plan = this.getPlan(subInfo.plan) || PLANS.FREE;
     const currency = subInfo.subscription?.currency || 'TTD';
 
     const startOfMonth = new Date();

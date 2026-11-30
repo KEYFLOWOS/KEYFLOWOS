@@ -39,11 +39,13 @@ export default function InsightsPage() {
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [aiQuality, setAiQuality] = useState<AiQualityItem[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (Boolean(businessId) && loadedBusinessId !== businessId);
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setManualLoading(true);
     try {
       const [fRes, aRes, eRes] = await Promise.all([
         apiGet<{ items: FeedbackItem[]; total: number }>(`/analytics/businesses/${businessId}/feedback?limit=20`),
@@ -56,13 +58,35 @@ export default function InsightsPage() {
     } catch (_err) {
       toast.error("Failed to load insights");
     } finally {
-      setLoading(false);
+      setLoadedBusinessId(businessId);
+      setManualLoading(false);
     }
   }, [businessId]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [fRes, aRes, eRes] = await Promise.all([
+          apiGet<{ items: FeedbackItem[]; total: number }>(`/analytics/businesses/${businessId}/feedback?limit=20`),
+          apiGet<{ items: AiQualityItem[]; total: number }>(`/analytics/businesses/${businessId}/ai-quality?limit=20`),
+          apiGet<{ items: EventItem[]; total: number }>(`/analytics/businesses/${businessId}/events?limit=20`),
+        ]);
+        if (cancelled) return;
+        setFeedback(fRes.data?.items ?? []);
+        setAiQuality(aRes.data?.items ?? []);
+        setEvents(eRes.data?.items ?? []);
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load insights");
+      } finally {
+        if (!cancelled) setLoadedBusinessId(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const avgRating =
     feedback.length > 0

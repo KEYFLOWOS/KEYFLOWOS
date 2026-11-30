@@ -393,47 +393,421 @@ else
   #
   # The repository is public, so the check-runs endpoint answers unauthenticated
   # (verified: HTTP 200). curl is on every box that can pull a Docker image.
-  CI_STATE=""
-  CI_API="https://api.github.com/repos/SaCH-PRO/KEYFLOWOS/commits/$GIT_COMMIT/check-runs"
+  # P294 (FG-DEPLOY-GATE): gate on the full workflow verdict job
+  # "CI verdict (gating jobs)" (never "Run Tests", which only covers server
+  # shards), derive the live github.com repository slug from origin (defaulting
+  # to KEYFLOWOS/KEYFLOWOS, rejecting spoofed/malformed URLs), paginate
+  # per_page=100 across all pages (and gh api --paginate fallback), select the
+  # newest check-run by arbitrary-precision numeric id, and fail closed on any
+  # transport, pagination, truncation, or JSON parse error.
+  CI_GATE_NAME="CI verdict (gating jobs)"
+  CI_REPO="KEYFLOWOS/KEYFLOWOS"
+  ORIGIN_URL="$(git remote get-url origin 2>/dev/null || true)"
+  if [ -n "$ORIGIN_URL" ]; then
+    ORIGIN_TMP="${ORIGIN_URL%/}"
+    ORIGIN_TMP="${ORIGIN_TMP%.git}"
+    parse_github_origin() {
+      local LC_ALL=C
+      local tmp="$1" owner name
+      if [[ "$tmp" =~ ^(https://([^/@?#\\[:space:]]+@)?github\.com/|ssh://git@github\.com/|git@github\.com:|git://github\.com/)([A-Za-z0-9._-]+)/([A-Za-z0-9._-]+)$ ]]; then
+        owner="${BASH_REMATCH[3]}"
+        name="${BASH_REMATCH[4]}"
+        if [ "$owner" != "." ] && [ "$owner" != ".." ] && [ "$name" != "." ] && [ "$name" != ".." ]; then
+          CI_REPO="${owner}/${name}"
+        fi
+      fi
+    }
+    parse_github_origin "$ORIGIN_TMP"
+  fi
+
+  # Strict depth-tracking POSIX awk parser for GitHub check-runs JSON responses
+  # (handles minified/pretty JSON, single or concatenated --paginate pages,
+  # properly decodes JSON escapes, tracks both object and array depth so nested
+  # objects/arrays never collide with depth-1 check-run fields, requires top-level
+  # "check_runs": [...], and fails closed on truncated/malformed JSON).
+  # Emits:
+  #   MATCH <id> <status> <conclusion>   (sanitized single-token fields)
+  #   COUNT <total check_runs parsed>
+  #   TOTAL <top-level total_count>      (when present)
+  #   OK                                 (only on structurally complete JSON)
+  parse_check_runs() {
+    TARGET="$1" LC_ALL=C awk '
+      BEGIN {
+        target = ENVIRON["TARGET"];
+        in_str = 0; esc = 0;
+        in_runs_arr = 0; runs_arr_closed = 0; top_objs = 0; obj_runs_closed = 0;
+        top_depth = 0; top_arr_depth = 0;
+        top_key = ""; top_expect_val = 0;
+        depth = 0; arr_depth = 0;
+        cur_key = ""; expecting_val = 0;
+        in_bare = 0; bare_val = ""; str_val = "";
+        obj_id = ""; obj_name = ""; obj_status = ""; obj_conclusion = "";
+        total = 0;
+        saw_total_count = 0; page_total_count = "";
+        parse_err = 0;
+      }
+      function norm_uint(s) {
+        sub(/^0+/, "", s);
+        return (s == "" ? "0" : s);
+      }
+      function uint_gt_awk(a, b) {
+        a = norm_uint(a); b = norm_uint(b);
+        if (length(a) != length(b)) return length(a) > length(b);
+        return a > b;
+      }
+      function commit_field(k, v) {
+        if (k == "id") obj_id = v;
+        else if (k == "name") obj_name = v;
+        else if (k == "status") obj_status = v;
+        else if (k == "conclusion") obj_conclusion = v;
+      }
+      function finish_bare() {
+        if (!in_bare) return;
+        in_bare = 0;
+        if (in_runs_arr) {
+          if (depth == 1 && arr_depth == 0 && expecting_val) {
+            commit_field(cur_key, bare_val);
+            expecting_val = 0;
+            cur_key = "";
+          }
+        } else if (top_depth == 1 && top_arr_depth == 0 && top_expect_val) {
+          if (top_key == "total_count" && bare_val ~ /^[0-9]+$/) {
+            if (!saw_total_count || uint_gt_awk(bare_val, page_total_count)) {
+              page_total_count = norm_uint(bare_val);
+              saw_total_count = 1;
+            }
+          }
+          top_expect_val = 0;
+          top_key = "";
+        }
+        bare_val = "";
+      }
+      {
+        line = $0 "\n";
+        n = length(line);
+        for (i = 1; i <= n; i++) {
+          ch = substr(line, i, 1);
+          if (in_str) {
+            if (esc) {
+              if (ch == "\"" || ch == "\\" || ch == "/") str_val = str_val ch;
+              else if (ch == "b") str_val = str_val "\b";
+              else if (ch == "f") str_val = str_val "\f";
+              else if (ch == "n") str_val = str_val "\n";
+              else if (ch == "r") str_val = str_val "\r";
+              else if (ch == "t") str_val = str_val "\t";
+              else str_val = str_val "\\" ch;
+              esc = 0;
+            } else if (ch == "\\") {
+              esc = 1;
+            } else if (ch == "\"") {
+              in_str = 0;
+              if (!in_runs_arr) {
+                if (top_depth == 1 && top_arr_depth == 0) {
+                  if (top_expect_val) {
+                    top_expect_val = 0;
+                    top_key = "";
+                  } else {
+                    top_key = str_val;
+                  }
+                }
+              } else if (depth == 1 && arr_depth == 0) {
+                if (expecting_val) {
+                  commit_field(cur_key, str_val);
+                  expecting_val = 0;
+                  cur_key = "";
+                } else {
+                  cur_key = str_val;
+                }
+              }
+              str_val = "";
+            } else {
+              str_val = str_val ch;
+            }
+            continue;
+          }
+
+          if (in_bare) {
+            if (ch ~ /[A-Za-z0-9._+-]/) {
+              bare_val = bare_val ch;
+              continue;
+            }
+            finish_bare();
+          }
+
+          if (!in_runs_arr && top_depth == 0 && top_arr_depth == 0) {
+            if (ch == "{") {
+              top_objs++;
+              obj_runs_closed = 0;
+              top_depth = 1;
+              top_key = "";
+              top_expect_val = 0;
+            } else if (ch !~ /[ \t\r\n]/) {
+              parse_err = 1;
+            }
+            continue;
+          }
+
+          if (ch == "\"") {
+            in_str = 1;
+            str_val = "";
+            continue;
+          }
+
+          if (!in_runs_arr) {
+            if (ch == "{") {
+              if (top_depth == 1 && top_arr_depth == 0 && top_expect_val) {
+                top_expect_val = 0;
+                top_key = "";
+              }
+              top_depth++;
+            } else if (ch == "}") {
+              if (top_depth == 1 && top_arr_depth == 0) {
+                if (obj_runs_closed != 1) parse_err = 1;
+                top_expect_val = 0;
+                top_key = "";
+              }
+              top_depth--;
+              if (top_depth < 0) parse_err = 1;
+            } else if (ch == "[") {
+              if (top_depth == 1 && top_arr_depth == 0 && top_expect_val && top_key == "check_runs") {
+                in_runs_arr = 1;
+                top_expect_val = 0;
+                top_key = "";
+                depth = 0;
+                arr_depth = 0;
+              } else {
+                if (top_depth == 1 && top_arr_depth == 0 && top_expect_val) {
+                  top_expect_val = 0;
+                  top_key = "";
+                }
+                top_arr_depth++;
+              }
+            } else if (ch == "]") {
+              top_arr_depth--;
+              if (top_arr_depth < 0) parse_err = 1;
+            } else if (top_depth == 1 && top_arr_depth == 0 && ch == ":") {
+              if (top_key != "") top_expect_val = 1;
+            } else if (top_depth == 1 && top_arr_depth == 0 && ch == ",") {
+              top_expect_val = 0;
+              top_key = "";
+            } else if (top_depth == 1 && top_arr_depth == 0 && top_expect_val && ch ~ /[A-Za-z0-9._+-]/) {
+              in_bare = 1;
+              bare_val = ch;
+            }
+            continue;
+          }
+
+          if (ch == "{") {
+            if (depth == 1 && arr_depth == 0 && expecting_val) {
+              expecting_val = 0;
+              cur_key = "";
+            }
+            depth++;
+            if (depth == 1 && arr_depth == 0) {
+              obj_id = ""; obj_name = ""; obj_status = ""; obj_conclusion = "";
+              cur_key = ""; expecting_val = 0;
+            }
+          } else if (ch == "}") {
+            if (depth == 1 && arr_depth == 0) {
+              total++;
+              if (obj_name == target && obj_id ~ /^[0-9]+$/) {
+                out_status = (obj_status == "" ? "unknown" : (obj_status ~ /^[a-z_]+$/ ? obj_status : "invalid"));
+                out_conc = (obj_conclusion == "" ? "null" : (obj_conclusion ~ /^[a-z_]+$/ ? obj_conclusion : "invalid"));
+                printf "MATCH %s %s %s\n", obj_id, out_status, out_conc;
+              }
+            }
+            depth--;
+            if (depth < 0) parse_err = 1;
+          } else if (ch == "[") {
+            if (depth == 1 && arr_depth == 0 && expecting_val) {
+              expecting_val = 0;
+              cur_key = "";
+            }
+            arr_depth++;
+          } else if (ch == "]") {
+            if (depth == 0 && arr_depth == 0) {
+              in_runs_arr = 0;
+              runs_arr_closed++;
+              obj_runs_closed++;
+            } else {
+              arr_depth--;
+              if (arr_depth < 0) parse_err = 1;
+            }
+          } else if (depth == 1 && arr_depth == 0 && ch == ":") {
+            if (cur_key != "") expecting_val = 1;
+          } else if (depth == 1 && arr_depth == 0 && ch == ",") {
+            expecting_val = 0;
+            cur_key = "";
+          } else if (depth == 1 && arr_depth == 0 && expecting_val && ch ~ /[A-Za-z0-9._+-]/) {
+            in_bare = 1;
+            bare_val = ch;
+          }
+        }
+      }
+      END {
+        finish_bare();
+        if (!parse_err && top_objs >= 1 && runs_arr_closed == top_objs && !in_runs_arr && !in_str && !esc && depth == 0 && arr_depth == 0 && top_depth == 0 && top_arr_depth == 0) {
+          printf "COUNT %d\n", total;
+          if (saw_total_count) printf "TOTAL %s\n", page_total_count;
+          printf "OK\n";
+        } else {
+          printf "ERR\n";
+          exit 1;
+        }
+      }
+    '
+  }
+
+  # Arbitrary-precision unsigned integer comparison (safe on 32-bit and >64-bit ids).
+  uint_gt() {
+    local LC_ALL=C
+    local a="$1" b="$2"
+    a="${a#"${a%%[!0]*}"}"; [ -n "$a" ] || a="0"
+    b="${b#"${b%%[!0]*}"}"; [ -n "$b" ] || b="0"
+    if [ "${#a}" -ne "${#b}" ]; then
+      [ "${#a}" -gt "${#b}" ]
+      return
+    fi
+    [[ "$a" > "$b" ]]
+  }
+
+  BEST_ID=""
+  BEST_STATUS=""
+  BEST_CONCLUSION=""
+  CI_FETCH_OK=0
+  LAST_PAGE_COUNT=0
+  PAGE_TOTAL_COUNT=""
+  PARSED_OK=0
+
+  reset_ci_state() {
+    CI_FETCH_OK=0
+    BEST_ID=""
+    BEST_STATUS=""
+    BEST_CONCLUSION=""
+  }
+
+  accumulate_check_runs() {
+    local parsed_out="$1"
+    local tag rid rstatus rconc
+    LAST_PAGE_COUNT=0
+    PAGE_TOTAL_COUNT=""
+    PARSED_OK=0
+    while IFS=' ' read -r tag rid rstatus rconc; do
+      if [ "$tag" = "COUNT" ]; then
+        LAST_PAGE_COUNT="${rid:-0}"
+      elif [ "$tag" = "TOTAL" ]; then
+        PAGE_TOTAL_COUNT="${rid:-}"
+      elif [ "$tag" = "OK" ]; then
+        PARSED_OK=1
+      elif [ "$tag" = "MATCH" ]; then
+        case "$rid" in
+          ''|*[!0-9]*) continue ;;
+        esac
+        if [ -z "$BEST_ID" ] || uint_gt "$rid" "$BEST_ID"; then
+          BEST_ID="$rid"
+          BEST_STATUS="$rstatus"
+          BEST_CONCLUSION="$rconc"
+        fi
+      fi
+    done <<< "$parsed_out"
+  }
+
   if command -v curl >/dev/null 2>&1; then
-    # No jq either — grep the one field out. Fragile-looking, but the
-    # alternative is another dependency this box does not have.
-    # In the response "conclusion" follows its check-run's "name" about
-    # sixteen comma-fields later, so: split on commas, find the Run Tests
-    # name, take the first conclusion after it. Verified against a real
-    # commit (-> "success") and an all-zero SHA CI has never seen (-> empty,
-    # which refuses rather than guesses).
-    CI_STATE="$(curl -sS -m 20 -H 'Accept: application/vnd.github+json' "$CI_API" 2>/dev/null \
-      | tr ',' '\n' \
-      | grep -A 20 '"name": *"Run Tests"' \
-      | grep -m1 '"conclusion"' \
-      | sed 's/.*"conclusion": *"\([^"]*\)".*/\1/' || true)"
+    CI_FETCH_OK=1
+    PAGE=1
+    MAX_PAGES=10
+    TOTAL_PARSED=0
+    EXPECTED_TOTAL=0
+    while [ "$PAGE" -le "$MAX_PAGES" ]; do
+      CI_API="https://api.github.com/repos/${CI_REPO}/commits/${GIT_COMMIT}/check-runs?per_page=100&page=${PAGE}"
+      if ! PAGE_BODY="$(curl -fsS -m 20 -H 'Accept: application/vnd.github+json' "$CI_API" 2>/dev/null)" || [ -z "$PAGE_BODY" ]; then
+        reset_ci_state
+        break
+      fi
+      if ! PARSED="$(printf '%s' "$PAGE_BODY" | parse_check_runs "$CI_GATE_NAME")"; then
+        reset_ci_state
+        break
+      fi
+      accumulate_check_runs "$PARSED"
+      if [ "$PARSED_OK" -ne 1 ]; then
+        reset_ci_state
+        break
+      fi
+      TOTAL_PARSED=$((TOTAL_PARSED + LAST_PAGE_COUNT))
+      if [ -n "$PAGE_TOTAL_COUNT" ] && uint_gt "$PAGE_TOTAL_COUNT" "$EXPECTED_TOTAL"; then
+        EXPECTED_TOTAL="$PAGE_TOTAL_COUNT"
+      fi
+      if [ "$LAST_PAGE_COUNT" -eq 0 ]; then
+        if uint_gt "$EXPECTED_TOTAL" "$TOTAL_PARSED"; then
+          # Server reported more check-runs in total_count than were delivered.
+          reset_ci_state
+        fi
+        break
+      fi
+      if [ "$LAST_PAGE_COUNT" -lt 100 ] && ! uint_gt "$EXPECTED_TOTAL" "$TOTAL_PARSED"; then
+        break
+      fi
+      if [ "$PAGE" -eq "$MAX_PAGES" ]; then
+        # Fail closed if check-runs exceeded MAX_PAGES so we never miss a newer run.
+        reset_ci_state
+        break
+      fi
+      PAGE=$((PAGE + 1))
+    done
   fi
-  # A 422 body ("No commit found for SHA") is not a conclusion. Anything that
-  # is not a bare word is treated as unreadable, so the refusal message says
-  # "could not read a result" rather than quoting GitHub's error JSON at someone
-  # who is trying to ship.
-  case "$CI_STATE" in
-    *[!a-z_]*) CI_STATE="" ;;
-  esac
 
-  if [ -z "$CI_STATE" ] && command -v gh >/dev/null 2>&1; then
-    CI_STATE="$(gh api "repos/{owner}/{repo}/commits/$GIT_COMMIT/check-runs"         --jq '[.check_runs[] | select(.name == "Run Tests")] | first | .conclusion' 2>/dev/null || true)"
+  if [ "$CI_FETCH_OK" -ne 1 ] && command -v gh >/dev/null 2>&1; then
+    if GH_BODY="$(gh api --paginate "repos/${CI_REPO}/commits/${GIT_COMMIT}/check-runs?per_page=100" 2>/dev/null)" && [ -n "$GH_BODY" ]; then
+      if PARSED="$(printf '%s' "$GH_BODY" | parse_check_runs "$CI_GATE_NAME")"; then
+        accumulate_check_runs "$PARSED"
+        if [ "$PARSED_OK" -eq 1 ] && { [ -z "$PAGE_TOTAL_COUNT" ] || ! uint_gt "$PAGE_TOTAL_COUNT" "$LAST_PAGE_COUNT"; }; then
+          CI_FETCH_OK=1
+        else
+          reset_ci_state
+        fi
+      else
+        reset_ci_state
+      fi
+    else
+      reset_ci_state
+    fi
   fi
 
-  case "$CI_STATE" in
-    success)
-      say "CI: Run Tests passed"
-      ;;
-    ''|null)
-      die "could not read a 'Run Tests' result for ${GIT_COMMIT:0:12}.
+  sanitize_ci_tokens() {
+    local LC_ALL=C
+    case "$BEST_CONCLUSION" in
+      *[!a-z_]*) BEST_CONCLUSION="invalid" ;;
+    esac
+    case "$BEST_STATUS" in
+      *[!a-z_]*) BEST_STATUS="invalid" ;;
+    esac
+  }
+  sanitize_ci_tokens
+
+  if [ "$CI_FETCH_OK" -ne 1 ] || [ -z "$BEST_ID" ]; then
+    die "could not read a '${CI_GATE_NAME}' result for ${GIT_COMMIT:0:12} from ${CI_REPO}.
      Either CI has not finished, it never ran for this commit, or this box
      cannot reach api.github.com. A skipped job reports nothing at all, which is
      indistinguishable from a green one here — so this refuses rather than
      guesses. Wait for CI, or:  DEPLOY_SKIP_CI_CHECK=1 $0 $*"
+  fi
+
+  if [ "$BEST_STATUS" != "completed" ]; then
+    die "CI '${CI_GATE_NAME}' is not completed (status='${BEST_STATUS:-unknown}', conclusion='${BEST_CONCLUSION:-null}') for ${GIT_COMMIT:0:12}.
+     Wait for CI, or deploy deliberately with:  DEPLOY_SKIP_CI_CHECK=1 $0 $*"
+  fi
+
+  case "$BEST_CONCLUSION" in
+    success)
+      say "CI: ${CI_GATE_NAME} passed (id=${BEST_ID})"
+      ;;
+    ''|null)
+      die "could not read a '${CI_GATE_NAME}' conclusion for ${GIT_COMMIT:0:12}.
+     Either CI has not finished or it never reported a conclusion — refusing rather
+     than guessing. Wait for CI, or:  DEPLOY_SKIP_CI_CHECK=1 $0 $*"
       ;;
     *)
-      die "CI 'Run Tests' concluded '$CI_STATE' for ${GIT_COMMIT:0:12}.
+      die "CI '${CI_GATE_NAME}' concluded '${BEST_CONCLUSION}' (id=${BEST_ID}) for ${GIT_COMMIT:0:12}.
      Fix it, or deploy deliberately with:  DEPLOY_SKIP_CI_CHECK=1 $0 $*"
       ;;
   esac

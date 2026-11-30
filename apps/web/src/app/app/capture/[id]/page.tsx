@@ -141,8 +141,23 @@ export default function CaptureDetailPage() {
   }, [id, businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!id || !businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await getCapture(businessId, id);
+        if (res.error) throw new Error(res.error);
+        if (!cancelled) setCapture(res.data ?? null);
+      } catch {
+        if (!cancelled) toast.error("Failed to load capture");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [id, businessId]);
 
   const handleProcess = async () => {
     if (!capture || !businessId) return;

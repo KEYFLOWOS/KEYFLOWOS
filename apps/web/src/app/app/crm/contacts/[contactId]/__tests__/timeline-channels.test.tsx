@@ -66,7 +66,7 @@
  * The page renders for real on the real client; only fetch and the Next router hooks are stubbed.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, within, waitFor } from "@testing-library/react";
 
 const params = vi.hoisted(() => ({ contactId: "c_tch" }));
 vi.mock("next/navigation", () => ({
@@ -156,7 +156,7 @@ async function renderTimeline() {
   render(<ContactTimelinePage />);
   await screen.findByRole("heading", { name: "Timeline" });
   // Loaded: the "Loading timeline..." line is gone.
-  await vi.waitFor(() => expect(screen.queryByText(/loading timeline/i)).not.toBeInTheDocument());
+  await waitFor(() => expect(screen.queryByText(/loading timeline/i)).not.toBeInTheDocument());
 }
 function choose(label: string) {
   fireEvent.click(filterButton(label));

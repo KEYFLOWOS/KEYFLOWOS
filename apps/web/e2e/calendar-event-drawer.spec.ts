@@ -105,8 +105,8 @@ function buildEvents(now: Date) {
 }
 
 interface RecordedRequests {
-  patch: Array<{ url: string; body: any }>;
-  post: Array<{ url: string; body: any }>;
+  patch: Array<{ url: string; body: Record<string, unknown> }>;
+  post: Array<{ url: string; body: Record<string, unknown> }>;
   delete: Array<{ url: string }>;
 }
 

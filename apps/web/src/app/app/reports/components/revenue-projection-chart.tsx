@@ -54,17 +54,27 @@ export function RevenueProjectionChart({
   periodEnd,
   invoiceCount: _invoiceCount,
 }: RevenueProjectionChartProps) {
+  const effectiveBusinessId = propBusinessId ?? getStoredBusinessId();
   const [forecast, setForecast] = useState<CashFlowForecast | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (Boolean(effectiveBusinessId) && loadedBusinessId !== effectiveBusinessId);
   // W11-AI-CASHFLOW-REVENUE (D-57, D-100): the forecast needs revenue read; the server answers 403 otherwise.
   // The chart then keeps its historical series (from its own props) and draws no projection.
   const [denied, setDenied] = useState(false);
   const [granularity, setGranularity] = useState<Granularity>("daily");
 
+  const [prevBusinessId, setPrevBusinessId] = useState(effectiveBusinessId);
+  if (effectiveBusinessId !== prevBusinessId) {
+    setPrevBusinessId(effectiveBusinessId);
+    setForecast(null);
+    setDenied(false);
+  }
+
   const load = useCallback(async () => {
     const bId = propBusinessId ?? getStoredBusinessId();
     if (!bId) return;
-    setLoading(true);
+    setManualLoading(true);
     try {
       const res = await fetchCashFlowForecast(bId, 90);
       if (res.data) {
@@ -76,11 +86,34 @@ export function RevenueProjectionChart({
       }
     } catch {
     } finally {
-      setLoading(false);
+      setLoadedBusinessId(bId);
+      setManualLoading(false);
     }
   }, [propBusinessId]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!effectiveBusinessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetchCashFlowForecast(effectiveBusinessId, 90);
+        if (cancelled) return;
+        if (res.data) {
+          setForecast(res.data);
+          setDenied(false);
+        } else if ((res as { status?: number }).status === 403) {
+          setForecast(null);
+          setDenied(true);
+        }
+      } catch {
+      } finally {
+        if (!cancelled) setLoadedBusinessId(effectiveBusinessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [effectiveBusinessId]);
 
   const { chartData, milestones, confidence } = useMemo(() => {
     if (!forecast && !denied) return { chartData: [] as ChartPoint[], milestones: [] as { label: string; value: number }[], confidence: null, historicalDays: 0 };

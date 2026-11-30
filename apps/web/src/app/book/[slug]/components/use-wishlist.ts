@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 
 const WISHLIST_KEY_PREFIX = "kf_wishlist_";
 
@@ -33,11 +33,12 @@ function saveWishlist(slug: string, items: WishlistItem[]) {
 }
 
 export function useWishlist(slug: string) {
-  const [items, setItems] = useState<WishlistItem[]>([]);
-
-  useEffect(() => {
+  const [items, setItems] = useState<WishlistItem[]>(() => loadWishlist(slug));
+  const [prevSlug, setPrevSlug] = useState(slug);
+  if (slug !== prevSlug) {
+    setPrevSlug(slug);
     setItems(loadWishlist(slug));
-  }, [slug]);
+  }
 
   const toggle = useCallback(
     (item: WishlistItem) => {

@@ -44,6 +44,7 @@ vi.mock("@/lib/workspace", () => ({
 
 import { useExpensesData } from "../components/use-expenses-data";
 import { receiptKind } from "../components/expense-form-sidesheet";
+import { settle } from "@/test/settle";
 
 const ok = <T,>(data: T) => ({ data, error: null });
 function expense(id: string): Expense {
@@ -115,7 +116,7 @@ describe("R8-3: a normal filter change costs exactly one read", () => {
       act(() => result.current.setFilterCategory(filter));
       await waitFor(() => expect(result.current.expenses.map((e) => e.id)).toEqual(rows));
       await waitFor(() => expect(result.current.loading).toBe(false));
-      await new Promise((r) => setTimeout(r, 30));
+      await settle(30); // P297: inside act
       expect(client.fetchExpenses.mock.calls.length - before, `reads for filter '${filter}'`).toBe(1);
     }
   });

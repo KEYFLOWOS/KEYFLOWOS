@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -50,34 +50,68 @@ export default function ApprovalsPage() {
   const [activeTab, setActiveTab] = useState<"manual" | "key">("manual");
   const [requests, setRequests] = useState<ApprovalRequest[]>([]);
   const [pendingForMe, setPendingForMe] = useState<ApprovalRequest[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
   const [filterStatus, setFilterStatus] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
   const [showCreate, setShowCreate] = useState(false);
   const [creating, setCreating] = useState(false);
+  const reqSeqRef = useRef(0);
 
   const businessId = getStoredBusinessId();
+  const queryKey = `${businessId ?? ""}:${filterStatus}`;
+  const loading = businessId ? loadedKey !== queryKey || reloading : true;
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    const seq = ++reqSeqRef.current;
+    setReloading(true);
     try {
       const [allRes, pendingRes] = await Promise.all([
         fetchApprovalRequests(businessId, { status: filterStatus || undefined }),
         fetchPendingApprovalsForMe(businessId).catch(() => ({ data: [] })),
       ]);
+      if (seq !== reqSeqRef.current) return;
       if (allRes.data) setRequests(allRes.data.items);
       if (pendingRes.data) setPendingForMe(pendingRes.data);
     } catch (_err) {
-      toast.error("Failed to load approvals");
+      if (seq === reqSeqRef.current) toast.error("Failed to load approvals");
     } finally {
-      setLoading(false);
+      if (seq === reqSeqRef.current) {
+        setLoadedKey(queryKey);
+        setReloading(false);
+      }
     }
-  }, [businessId, filterStatus]);
+  }, [businessId, filterStatus, queryKey]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    const seq = ++reqSeqRef.current;
+    (async () => {
+      try {
+        const [allRes, pendingRes] = await Promise.all([
+          fetchApprovalRequests(businessId, { status: filterStatus || undefined }),
+          fetchPendingApprovalsForMe(businessId).catch(() => ({ data: [] })),
+        ]);
+        if (!cancelled && seq === reqSeqRef.current) {
+          if (allRes.data) setRequests(allRes.data.items);
+          if (pendingRes.data) setPendingForMe(pendingRes.data);
+        }
+      } catch (_err) {
+        if (!cancelled && seq === reqSeqRef.current) toast.error("Failed to load approvals");
+      } finally {
+        if (!cancelled && seq === reqSeqRef.current) {
+          setLoadedKey(queryKey);
+          setReloading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+      reqSeqRef.current += 1;
+    };
+  }, [businessId, filterStatus, queryKey]);
 
   const filtered = useMemo(() => {
     if (!searchQuery.trim()) return requests;

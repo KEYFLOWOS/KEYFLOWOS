@@ -55,6 +55,7 @@ vi.mock("@/lib/business-settings", async (importOriginal) => ({
 import { NewEntityMenu as NewEntityMenuUnderTest } from "../new-entity-menu";
 import { MobileBottomNavV2 } from "../mobile-bottom-nav-v2";
 import { AppHeader } from "../app-header";
+import { settle } from "@/test/settle";
 
 /** The menu as the header mounts it: with the shell's levels (state.levels). */
 function NewEntityMenu({ onClose }: { onClose: () => void }) {
@@ -182,7 +183,7 @@ describe("WEDGE-WA-INBOUND-CAPTURE: the New menu's From WhatsApp door", () => {
     };
     render(<><NewEntityMenu onClose={onClose} /><Probe /></>);
     expect(fromWhatsApp()).toBeNull();
-    await new Promise((r) => setTimeout(r, 50));
+    await settle(50); // P297: the wait runs inside act
     expect(fromWhatsApp()).toBeNull();
     expect(seen.every((shown) => !shown)).toBe(true);
     expect(myAccessReads()).toEqual([]);
@@ -216,7 +217,7 @@ describe("WEDGE-WA-INBOUND-CAPTURE: the New menu's From WhatsApp door", () => {
       );
       expect(await screen.findByRole("menu")).toBeInTheDocument();
       expect(fromWhatsApp() !== null).toBe(offered);
-      await new Promise((r) => setTimeout(r, 50));
+      await settle(50); // P297: the wait runs inside act
       expect(fromWhatsApp() !== null).toBe(offered);
       expect(myAccessReads()).toEqual([]);
     });

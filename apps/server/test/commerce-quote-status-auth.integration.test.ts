@@ -664,7 +664,7 @@ describe('production tenant wiring: the app TenantInterceptor and the Prisma ten
         return next.handle();
       },
     };
-    prodApp = (await buildCommerceApp([new TenantInterceptor(), ambientProbe])).app;
+    prodApp = (await buildCommerceApp([new TenantInterceptor(undefined as never), ambientProbe])).app;
     // main.ts installs this before the app serves. It is module-global, so afterAll resets it.
     setTenantContextProvider({ getCurrentBusinessId });
 

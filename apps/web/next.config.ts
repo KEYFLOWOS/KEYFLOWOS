@@ -79,6 +79,10 @@ const nextConfig: NextConfig = {
     root: repoRoot,
   },
   allowedDevOrigins: buildAllowedDevOrigins(),
+  // P302 R1 (the ruling: keep it on): Next 16.4's `experimental.agentUpgrade` is left at its default, 'security'.
+  // When `next build` or `next dev` is run by an agent, Next asks npm for advisories on the installed next and stops
+  // with a SecurityFatalError if one is open. That error means "upgrade next" (then move patches/next@<version>.patch
+  // and the pin in src/lib/__tests__/patched-runtime-deps.test.ts with it), not a build fault to switch off (D-331).
   experimental: {
     optimizePackageImports: [
       "lucide-react",
@@ -307,6 +311,16 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ];
+    // P415 (Owner Ruling Option A #273 7257301298): authenticated /app routes
+    // require microphone=(self) for KEY voice input and camera=(self) for
+    // contact/receipt capture; all public routes stay denied via securityHeaders.
+    const appMediaHeaders = [
+      { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=()" },
+    ];
+    const appMediaRules = [
+      { source: "/app", headers: appMediaHeaders },
+      { source: "/app/:path*", headers: appMediaHeaders },
+    ];
 
     // Production: Next.js/Vercel owns Cache-Control for hashed /_next/static
     // assets. Overriding it here produces a Next.js warning and can interfere
@@ -323,6 +337,7 @@ const nextConfig: NextConfig = {
           source: "/(.*)",
           headers: securityHeaders,
         },
+        ...appMediaRules,
       ];
     }
 
@@ -340,6 +355,7 @@ const nextConfig: NextConfig = {
           ...securityHeaders,
         ],
       },
+      ...appMediaRules,
     ];
   },
 };

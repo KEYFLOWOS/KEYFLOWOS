@@ -18,6 +18,7 @@ import { featureFlags as dormantFeatureFlags } from "@/lib/feature-flags";
 import type { ModuleLevels } from "@/lib/nav-config";
 import { useBusinessSettings } from "@/lib/business-settings";
 import { NewFromWhatsAppSheet, mayCaptureFromWhatsApp } from "@/components/whatsapp/new-from-whatsapp";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 type MenuItem = {
   label: string;
@@ -39,6 +40,8 @@ export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void;
   const menuRef = useRef<HTMLDivElement>(null);
   const [focusIdx, setFocusIdx] = useState(-1);
   const [whatsAppOpen, setWhatsAppOpen] = useState(false);
+
+  useOverlayLayer(!whatsAppOpen, menuRef, onClose);
   const businessSettings = useBusinessSettings();
   const sells = businessSettings.status === "ready" ? businessSettings.sells : null;
   const offerWhatsApp = mayCaptureFromWhatsApp(levels);

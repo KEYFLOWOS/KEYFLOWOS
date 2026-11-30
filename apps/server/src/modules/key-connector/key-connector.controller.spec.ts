@@ -64,7 +64,7 @@ describe('KeyConnectorController — guard wiring', () => {
       'connectProvider',
       'disconnectProvider',
     ]) {
-      expect(typeof (controller as Record<string, unknown>)[method]).toBe('function');
+      expect(typeof (controller as unknown as Record<string, unknown>)[method]).toBe('function');
     }
   });
 });

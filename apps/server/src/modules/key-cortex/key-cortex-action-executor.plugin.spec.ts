@@ -30,11 +30,11 @@ class RegistryStub {
 }
 
 class CortexToolRegistryStub {
-  execute = vi.fn(() => Promise.resolve({ success: true, data: { via: 'cortex' } }));
+  execute = vi.fn((..._args: unknown[]) => Promise.resolve({ success: true, data: { via: 'cortex' } }));
 }
 
 class OrchestratorStub {
-  executeToolDirectly = vi.fn(() => Promise.resolve({ via: 'flow' }));
+  executeToolDirectly = vi.fn((..._args: unknown[]) => Promise.resolve({ via: 'flow' }));
 }
 
 /**

@@ -241,7 +241,7 @@ describe('KeyCortexEthicsService', () => {
       expect(hashOf({ blob: Buffer.alloc(100_000) })).toBeNull();
       const rawAb = new ArrayBuffer(8);
       const detachedView = new Uint8Array(rawAb);
-      rawAb.transfer();
+      (rawAb as ArrayBuffer & { transfer(): ArrayBuffer }).transfer();
       expect(typeof hashOf({ ab: rawAb })).toBe('string');
       expect(typeof hashOf({ view: detachedView })).toBe('string');
 
@@ -315,7 +315,7 @@ describe('KeyCortexEthicsService', () => {
       });
       expect(typeof hashOf({ ab: throwingDetachedAb })).toBe('string');
       const nullProtoDetachedAb = new ArrayBuffer(4);
-      nullProtoDetachedAb.transfer();
+      (nullProtoDetachedAb as ArrayBuffer & { transfer(): ArrayBuffer }).transfer();
       Object.setPrototypeOf(nullProtoDetachedAb, null);
       expect(typeof hashOf({ ab: nullProtoDetachedAb })).toBe('string');
 

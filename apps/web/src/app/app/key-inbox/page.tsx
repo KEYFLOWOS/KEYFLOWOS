@@ -114,6 +114,33 @@ function formatDateTime(dateStr?: string | null) {
   return new Date(dateStr).toLocaleString();
 }
 
+function FilterSelect({
+  value,
+  onChange,
+  options,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  options: { value: string; label: string }[];
+  placeholder?: string;
+}) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="px-2.5 py-1.5 kf-radius-md kf-text-caption bg-muted/30 border border-border/20 text-foreground/80 min-w-[110px]"
+    >
+      {placeholder && <option value="">{placeholder}</option>}
+      {options.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 export default function KeyInboxPage() {
   const router = useRouter();
   const businessId = getStoredBusinessId();
@@ -174,7 +201,29 @@ export default function KeyInboxPage() {
   };
 
   useEffect(() => {
-    loadThreads();
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      const { data, error } = await fetchThreads(businessId, {
+        channel: filters.channel || undefined,
+        status: filters.status || undefined,
+        priority: filters.priority || undefined,
+        intent: filters.intent || undefined,
+        urgency: filters.urgency || undefined,
+        sentiment: filters.sentiment || undefined,
+        sendStatus: filters.sendStatus || undefined,
+        search: filters.search || undefined,
+        limit: 50,
+      });
+      if (cancelled) return;
+      if (error) {
+        toast.error(error);
+      } else {
+        setThreads(data ?? []);
+      }
+      setLoading(false);
+    })();
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [businessId, filters.channel, filters.status, filters.priority, filters.intent, filters.urgency, filters.sentiment, filters.sendStatus]);
 
@@ -285,38 +334,55 @@ export default function KeyInboxPage() {
     });
   };
 
+  // P263 R8 (F2): the confirm is held (loading) only while its action is in flight: from the send until the server
+  // answers, whatever the answer, and not through the thread and list reads after it (a confirm opened meanwhile is
+  // live). A due date that is not a date sends nothing and says so.
   const handleConfirmAction = async () => {
     if (!businessId || !selectedThread || !confirmAction) return;
     const { action, index, messageId } = confirmAction;
     const actionKey = `${messageId ?? "thread"}-${index}`;
-    setConfirmLoading(true);
-    setExecutingAction(actionKey);
 
     const payloadOverride: Record<string, unknown> = {};
     if (action.type === "create_task" || action.type === "schedule_followup") {
       if (confirmForm.title.trim()) payloadOverride.title = confirmForm.title.trim();
-      if (confirmForm.dueDate) payloadOverride.dueDate = new Date(confirmForm.dueDate).toISOString();
+      if (confirmForm.dueDate) {
+        const due = new Date(confirmForm.dueDate);
+        if (Number.isNaN(due.getTime())) {
+          toast.error("Enter a valid due date.");
+          return;
+        }
+        payloadOverride.dueDate = due.toISOString();
+      }
     }
     if (action.type === "draft_reply" && confirmForm.content.trim()) {
       payloadOverride.draft = confirmForm.content.trim();
       payloadOverride.content = confirmForm.content.trim();
     }
 
-    const { data, error } = await executeThreadAction(businessId, selectedThread.id, index, messageId, payloadOverride);
+    setConfirmLoading(true);
+    setExecutingAction(actionKey);
+    let answer: Awaited<ReturnType<typeof executeThreadAction>>;
+    try {
+      answer = await executeThreadAction(businessId, selectedThread.id, index, messageId, payloadOverride);
+    } catch {
+      answer = { data: null, error: null };
+    } finally {
+      setConfirmLoading(false);
+      setExecutingAction(null);
+    }
+    const { data, error } = answer;
     if (error || !data) {
       toast.error(error ?? "Action failed");
-    } else {
-      setConfirmAction(null);
-      if (data.redirectUrl) {
-        router.push(data.redirectUrl);
-      } else {
-        toast.success(data.message);
-        await selectThread(selectedThread);
-        await loadThreads();
-      }
+      return;
     }
-    setConfirmLoading(false);
-    setExecutingAction(null);
+    setConfirmAction(null);
+    if (data.redirectUrl) {
+      router.push(data.redirectUrl);
+    } else {
+      toast.success(data.message);
+      await selectThread(selectedThread);
+      await loadThreads();
+    }
   };
 
   const handleExecuteAction = (action: KeyInboxSuggestedAction, index: number, messageId?: string) => {
@@ -329,31 +395,6 @@ export default function KeyInboxPage() {
     const leads = threads.filter((t) => t.aiIntent === "lead_inquiry").length;
     return { total, urgent, leads };
   }, [threads]);
-
-  const FilterSelect = ({
-    value,
-    onChange,
-    options,
-    placeholder,
-  }: {
-    value: string;
-    onChange: (v: string) => void;
-    options: { value: string; label: string }[];
-    placeholder?: string;
-  }) => (
-    <select
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="px-2.5 py-1.5 kf-radius-md kf-text-caption bg-muted/30 border border-border/20 text-foreground/80 min-w-[110px]"
-    >
-      {placeholder && <option value="">{placeholder}</option>}
-      {options.map((o) => (
-        <option key={o.value} value={o.value}>
-          {o.label}
-        </option>
-      ))}
-    </select>
-  );
 
   const ThreadRow = ({ thread }: { thread: KeyInboxThread }) => {
     const { icon: Icon, label, color } = getChannelIcon(thread.channel);

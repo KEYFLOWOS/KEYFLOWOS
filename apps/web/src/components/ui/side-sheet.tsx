@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useCallback, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
 type SheetWidth = "sm" | "md" | "lg" | "2xl";
 
@@ -61,24 +62,17 @@ export function SideSheet({
   footer,
 }: SideSheetProps) {
   const phone = usePhoneSlide();
-
-  const handleEscape = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    },
-    [onClose],
-  );
+  const layerRef = useRef<HTMLDivElement>(null);
+  useOverlayLayer(open, layerRef, onClose);
 
   useEffect(() => {
     if (open) {
-      document.addEventListener("keydown", handleEscape);
       document.body.style.overflow = "hidden";
     }
     return () => {
-      document.removeEventListener("keydown", handleEscape);
       document.body.style.overflow = "";
     };
-  }, [open, handleEscape]);
+  }, [open]);
 
   // Off screen: below the bottom edge on a phone, past the right edge from 640px up. The panel always animates to
   // x: 0 and y: 0, so a slide begun for one layout can never leave the other offset.
@@ -88,6 +82,7 @@ export function SideSheet({
     <AnimatePresence>
       {open && (
         <div
+          ref={layerRef}
           className="fixed inset-0 z-[var(--kf-z-drawer)] flex items-end sm:items-stretch sm:justify-end"
           role="dialog"
           aria-modal="true"

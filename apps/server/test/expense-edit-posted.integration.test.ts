@@ -478,6 +478,7 @@ beforeAll(async () => {
   await db.membership.create({ data: { id: `${ID.bizB}_m`, userId: ID.ownerB, businessId: ID.bizB, role: 'OWNER' } });
   await coa.ensureDefaults(ID.bizB);
   const accountB = await coa.getBySystemKey(ID.bizB, 'EXPENSE_OTHER');
+  if (!accountB) throw new Error('Missing seeded EXPENSE_OTHER COA for bizB');
   foreignAccountId = accountB.id;
   await db.expenseCategory.create({
     data: { id: ID.categoryB, businessId: ID.bizB, name: FOREIGN_CATEGORY_NAME, chartOfAccountId: accountB.id },

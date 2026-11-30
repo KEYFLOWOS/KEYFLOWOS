@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -344,9 +344,32 @@ export default function KeyConnectPage() {
     [businessId, configs],
   );
 
+  const mountedRef = useRef(true);
+  const activeBusinessIdRef = useRef<string | null>(businessId);
+
   useEffect(() => {
-    fetchDashboard();
-  }, [fetchDashboard]);
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    activeBusinessIdRef.current = businessId;
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      const res = await apiGet<DashboardEntry[]>(`/connectors/businesses/${encodeURIComponent(businessId)}/dashboard`);
+      if (cancelled) return;
+      if (res.data) {
+        setEntries(res.data);
+      }
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   useEffect(() => {
     if (!searchParams) return;
@@ -372,10 +395,11 @@ export default function KeyConnectPage() {
     const social = searchParams.get("social");
     const reason = searchParams.get("reason");
     let messageShown = false;
+    let shouldRefresh = false;
 
     if (drive === "success") {
       toast.success("Google Drive connected");
-      fetchDashboard();
+      shouldRefresh = true;
       messageShown = true;
     } else if (drive === "error") {
       toast.error(`Google Drive connection failed: ${reason || "unknown"}`);
@@ -384,7 +408,7 @@ export default function KeyConnectPage() {
 
     if (calendar === "success") {
       toast.success("Google Calendar connected");
-      fetchDashboard();
+      shouldRefresh = true;
       messageShown = true;
     } else if (calendar === "error") {
       toast.error(`Google Calendar connection failed: ${reason || "unknown"}`);
@@ -393,7 +417,7 @@ export default function KeyConnectPage() {
 
     if (google === "connected") {
       toast.success("Google account connected");
-      fetchDashboard();
+      shouldRefresh = true;
       messageShown = true;
     } else if (google === "error") {
       toast.error(`Google connection failed: ${reason || "unknown"}`);
@@ -402,7 +426,7 @@ export default function KeyConnectPage() {
 
     if (social === "success") {
       toast.success("Social account connected");
-      fetchDashboard();
+      shouldRefresh = true;
       messageShown = true;
     } else if (social === "error") {
       toast.error(`Social connection failed: ${reason || "unknown"}`);
@@ -419,7 +443,18 @@ export default function KeyConnectPage() {
       const qs = next.toString();
       router.replace(`/app/key-connect${qs ? `?${qs}` : ""}`, { scroll: false });
     }
-  }, [searchParams, fetchDashboard, router]);
+
+    if (!shouldRefresh || !businessId) return;
+    const targetBusinessId = businessId;
+    (async () => {
+      const res = await apiGet<DashboardEntry[]>(`/connectors/businesses/${encodeURIComponent(targetBusinessId)}/dashboard`);
+      if (!mountedRef.current || activeBusinessIdRef.current !== targetBusinessId) return;
+      if (res.data) {
+        setEntries(res.data);
+      }
+      setLoading(false);
+    })();
+  }, [searchParams, businessId, router]);
 
   const handleConnect = async (entry: DashboardEntry) => {
     if (!businessId) return;

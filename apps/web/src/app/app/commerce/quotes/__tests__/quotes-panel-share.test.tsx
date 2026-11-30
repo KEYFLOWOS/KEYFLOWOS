@@ -118,6 +118,8 @@ function installServer() {
     if (method === "POST" && /\/quotes\/q_ro_[a-z]+\/public-link$/.test(url.pathname)) {
       return jsonResponse(403, { statusCode: 403, message: FORBIDDEN });
     }
+    // P297: the contact detail read answers its real shape (no contact on file), not {}, which the client logs as a schema miss
+    if (method === "GET" && /^\/crm\/businesses\/[^/]+\/contacts\/[^/]+$/.test(url.pathname)) return jsonResponse(200, { contact: null, events: [], notes: [], tasks: [] });
     return jsonResponse(200, {});
   });
   vi.stubGlobal("fetch", fetchMock);

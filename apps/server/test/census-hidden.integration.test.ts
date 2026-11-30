@@ -201,11 +201,14 @@ const EXEMPT: Record<string, string> = {
 };
 
 /**
- * Review repair (COR-HID-2, SEC-HID-3): the member write routes that run AuthGuard alone and name no tenant in their
- * path. ModuleScopeGuard could only read a business the caller names, not the one the handler acts on, so the gate
- * leaves them (their census row stays open).
+ * Review repair (COR-HID-2, SEC-HID-3) + P315: the member write routes that run AuthGuard alone and name no tenant
+ * in their path. ModuleScopeGuard could only read a business the caller names, not the one the handler acts on, so
+ * the gate leaves them (mapped to each route's expected census disposition).
  */
-const NO_TENANT = ['CommunityController.likePost'];
+const NO_TENANT: Record<string, string> = {
+  'CommunityController.likePost': 'open',
+  'CommunityController.recordProfileView': 'exempt-own',
+};
 
 /** Review repair SEC-HID-1: the handler-level rule the class gate cannot see (a check the handler runs first). */
 const CHECKED_FIRST_SETTINGS_ADMIN = [
@@ -258,7 +261,6 @@ const DECLARED_BEFORE: Record<string, string> = {
 
 /** The write handlers no member guard runs: a gate that reads a member's module level has no member there. */
 const NO_MEMBER_GUARD = [
-  'CommunityController.recordProfileView', // OptionalAuthGuard: an anonymous visitor's profile view (census exempt-own)
   'PhoneVoiceController.inbound', // the Twilio voice webhook (signature-verified; public-surface.spec)
   'SocialController.sharedSocialWebhook', // the Meta webhook
   'SocialController.socialWebhook',
@@ -529,7 +531,7 @@ describe('CH-C: the write gate is on every member write handler of the hidden-mo
       for (const h of handlersOf(classes[name]).filter((x) => WRITE_METHODS.has(x.method))) {
         const memberAt = h.guards.findIndex((g) => MEMBER_GUARDS.has(g));
         if (memberAt < 0) { ungated.push(h.key); continue; }
-        if (Object.hasOwn(EXEMPT, h.key) || NO_TENANT.includes(h.key)) {
+        if (Object.hasOwn(EXEMPT, h.key) || Object.hasOwn(NO_TENANT, h.key)) {
           // left to its own rule: no class scope and no ModuleScopeGuard the gate added
           if (h.guards.includes('ModuleScopeGuard') || h.scope) problems.push(`${h.key} is left by the gate but requires ${scopeText(h.scope)} through ${h.guards.join('>')}`);
           left.push(h.key);
@@ -545,7 +547,7 @@ describe('CH-C: the write gate is on every member write handler of the hidden-mo
     }
     expect(problems).toEqual([]);
     expect(ungated.sort()).toEqual(NO_MEMBER_GUARD);
-    expect(left.sort()).toEqual([...Object.keys(EXEMPT), ...NO_TENANT].sort());
+    expect(left.sort()).toEqual([...Object.keys(EXEMPT), ...Object.keys(NO_TENANT)].sort());
     expect(gated).toBe(341);
     // the exemption is a named, reasoned marker on the handler, not an omission
     for (const key of Object.keys(EXEMPT)) {
@@ -568,7 +570,6 @@ describe('CH-C: the write gate is on every member write handler of the hidden-mo
       for (const h of handlersOf(classes[name]).filter((x) => WRITE_METHODS.has(x.method))) {
         const row = rows.get(h.key);
         if (NO_MEMBER_GUARD.includes(h.key)) {
-          if (h.key === 'CommunityController.recordProfileView' && row?.disposition !== 'exempt-own') problems.push(`${h.key} should stay exempt-own`);
           continue;
         }
         if (Object.hasOwn(EXEMPT, h.key)) {
@@ -577,8 +578,9 @@ describe('CH-C: the write gate is on every member write handler of the hidden-mo
           else if (EXEMPT[h.key] === 'exempt-check' && !/check:assertMemberModuleLevel/.test(row.reason)) problems.push(`${h.key}'s row does not name its check`);
           continue;
         }
-        if (NO_TENANT.includes(h.key)) {
-          if (row?.disposition !== 'open') problems.push(`${h.key} is ${row?.disposition ?? 'missing'}, not open (the gate does not reach it)`);
+        if (Object.hasOwn(NO_TENANT, h.key)) {
+          const wantDisp = NO_TENANT[h.key];
+          if (row?.disposition !== wantDisp) problems.push(`${h.key} is ${row?.disposition ?? 'missing'}, not ${wantDisp} (the gate does not reach it)`);
           else if (!/no tenant/.test(row.reason)) problems.push(`${h.key}'s row does not say its path names no tenant`);
           continue;
         }

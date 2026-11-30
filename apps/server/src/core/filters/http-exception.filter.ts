@@ -7,8 +7,88 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
+import { MulterError } from 'multer';
 import { errorRegistry } from '../observability/error-registry';
 import { routePatternOf } from '../interceptors/logging.interceptor';
+
+interface MulterErrorMapping {
+  readonly statusCode: number;
+  readonly error: string;
+  readonly message: string;
+}
+
+const MULTER_CLIENT_ERRORS: Readonly<Record<string, MulterErrorMapping>> = {
+  LIMIT_PART_COUNT: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Too many parts',
+  },
+  LIMIT_FILE_SIZE: {
+    statusCode: HttpStatus.PAYLOAD_TOO_LARGE,
+    error: 'Payload Too Large',
+    message: 'File too large',
+  },
+  LIMIT_FILE_COUNT: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Too many files',
+  },
+  LIMIT_FIELD_KEY: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Field name too long',
+  },
+  LIMIT_FIELD_VALUE: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Field value too long',
+  },
+  LIMIT_FIELD_COUNT: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Too many fields',
+  },
+  LIMIT_UNEXPECTED_FILE: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Unexpected file field',
+  },
+  MISSING_FIELD_NAME: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Field name missing',
+  },
+  LIMIT_FIELD_NESTING: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Field name nesting too deep',
+  },
+  LIMIT_FIELD_ARRAY_INDEX: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Field name array index too large',
+  },
+  INVALID_FIELD_NAME: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'Invalid field name',
+  },
+  STREAM_DESTROYED: {
+    statusCode: HttpStatus.BAD_REQUEST,
+    error: 'Bad Request',
+    message: 'File stream was destroyed',
+  },
+};
+
+function resolveMulterClientError(exception: unknown): MulterErrorMapping | undefined {
+  if (!(exception instanceof MulterError)) {
+    return undefined;
+  }
+  if (!Object.prototype.hasOwnProperty.call(MULTER_CLIENT_ERRORS, exception.code)) {
+    return undefined;
+  }
+  return MULTER_CLIENT_ERRORS[exception.code];
+}
 
 @Catch()
 export class GlobalHttpExceptionFilter implements ExceptionFilter {
@@ -20,6 +100,7 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
     [HttpStatus.FORBIDDEN]: 'FORBIDDEN',
     [HttpStatus.NOT_FOUND]: 'NOT_FOUND',
     [HttpStatus.CONFLICT]: 'CONFLICT',
+    [HttpStatus.PAYLOAD_TOO_LARGE]: 'PAYLOAD_TOO_LARGE',
     [HttpStatus.UNPROCESSABLE_ENTITY]: 'UNPROCESSABLE_ENTITY',
     [HttpStatus.TOO_MANY_REQUESTS]: 'RATE_LIMIT_EXCEEDED',
     [HttpStatus.INTERNAL_SERVER_ERROR]: 'INTERNAL_SERVER_ERROR',
@@ -36,6 +117,8 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
     let error: string;
     let code: string | undefined;
     let details: Record<string, unknown> = {};
+
+    const multerClientError = resolveMulterClientError(exception);
 
     if (exception instanceof HttpException) {
       statusCode = exception.getStatus();
@@ -58,6 +141,10 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
         message = exception.message;
         error = exception.name;
       }
+    } else if (multerClientError) {
+      statusCode = multerClientError.statusCode;
+      message = multerClientError.message;
+      error = multerClientError.error;
     } else {
       statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
       message = 'Internal server error';
@@ -77,6 +164,10 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
       // Labelled by route pattern, so /crm/contacts/:id cannot become one
       // distinct entry per contact id and evict the rest of the history.
       errorRegistry.record('http', `${request.method} ${route}`, exception);
+    }
+
+    if (response.headersSent || response.writableEnded) {
+      return;
     }
 
     if (!code) {

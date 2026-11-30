@@ -81,7 +81,6 @@ beforeEach(() => {
   window.localStorage.clear();
   window.localStorage.setItem("kf_token", "fvo-token");
   window.localStorage.setItem("kf_business_id", BIZ);
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal(
     "fetch",
@@ -91,7 +90,7 @@ beforeEach(() => {
       const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
       if (pathname === "/identity/businesses") return json(200, [{ id: BIZ }]);
       if (pathname === "/identity/me") return json(200, { id: "u_fvo", email: "owner@fvo.test" });
-      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN] });
+      if (pathname === `/crm/businesses/${BIZ}/contacts`) return json(200, { contacts: [ADA, BEN], nextCursor: null, hasMore: false }); // P297: the list read's whole shape
       if (pathname === `/crm/businesses/${BIZ}/next-actions`) return json(200, nextActions);
       return json(404, { statusCode: 404, message: `not stubbed: ${pathname}` });
     }),

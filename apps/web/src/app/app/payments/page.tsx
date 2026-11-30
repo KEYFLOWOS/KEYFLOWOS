@@ -65,14 +65,16 @@ export default function PaymentsPage() {
   const qParam = searchParams.get("q");
   const activeTab: TabKey = TABS.some((t) => t.key === tabParam) ? (tabParam as TabKey) : "transactions";
 
-  const [businessId, setBusinessId] = useState<string | null>(null);
-  useEffect(() => { const bid = getStoredBusinessId(); if (bid) setBusinessId(bid); }, []);
+  const [businessId] = useState<string | null>(() => getStoredBusinessId());
   const [gateways, setGateways] = useState<PaymentsGatewayStatus[]>([]);
   const [transactions, setTransactions] = useState<PaymentsTransaction[]>([]);
   const [links, setLinks] = useState<PaymentsLink[]>([]);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [manualRefreshing, setManualRefreshing] = useState(false);
   const [search, setSearch] = useState(qParam ?? "");
+  const queryKey = `${businessId ?? ""}:${search}`;
+  const [loadedQueryKey, setLoadedQueryKey] = useState<string | null>(null);
+  const refreshing = manualRefreshing || (Boolean(businessId) && !loading && loadedQueryKey !== queryKey);
   const [showLinkModal, setShowLinkModal] = useState(false);
   const [showRefundModal, setShowRefundModal] = useState(false);
   const [selectedTx, setSelectedTx] = useState<PaymentsTransaction | null>(null);
@@ -98,7 +100,7 @@ export default function PaymentsPage() {
 
   const loadAll = useCallback(async () => {
     if (!businessId) return;
-    setRefreshing(true);
+    setManualRefreshing(true);
     try {
       const [g, t, l] = await Promise.all([
         fetchPaymentsGateways(businessId),
@@ -112,14 +114,40 @@ export default function PaymentsPage() {
       setTransactions(t.data ?? []);
       setLinks(l.data ?? []);
     } finally {
-      setRefreshing(false);
+      setLoadedQueryKey(queryKey);
+      setManualRefreshing(false);
       setLoading(false);
     }
-  }, [businessId, search]);
+  }, [businessId, search, queryKey]);
 
   useEffect(() => {
-    loadAll();
-  }, [loadAll]);
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [g, t, l] = await Promise.all([
+          fetchPaymentsGateways(businessId),
+          fetchPaymentsTransactions(businessId, { limit: 50, q: search || undefined }),
+          fetchPaymentsLinks(businessId),
+        ]);
+        if (cancelled) return;
+        if (g.error) toast.error(`Gateways: ${g.error}`);
+        if (t.error) toast.error(`Transactions: ${t.error}`);
+        if (l.error) toast.error(`Payment links: ${l.error}`);
+        setGateways(g.data ?? []);
+        setTransactions(t.data ?? []);
+        setLinks(l.data ?? []);
+      } finally {
+        if (!cancelled) {
+          setLoadedQueryKey(queryKey);
+          setLoading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, search, queryKey]);
 
   // SWP-INV-REFUND-UI review MINOR-5 (repair round 1): the payments recorded by hand are read on their own, not with
   // the gateway activity, so a search keystroke (which reads the activity again) does not read them again.
@@ -131,20 +159,31 @@ export default function PaymentsPage() {
   }, [businessId]);
 
   useEffect(() => {
-    void loadRecorded();
-  }, [loadRecorded]);
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      const r = await fetchBusinessPayments(businessId);
+      if (cancelled) return;
+      setRecorded(r.data ?? []);
+      setRecordedError(r.data ? null : r.error ?? "The payments could not be read");
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const refreshAll = useCallback(() => {
     void loadAll();
     void loadRecorded();
   }, [loadAll, loadRecorded]);
 
-  useEffect(() => {
-    if (txParam && transactions.length) {
-      const found = transactions.find((t) => t.id === txParam);
-      if (found) setSelectedTx(found);
-    }
-  }, [txParam, transactions]);
+  const [prevTxSyncKey, setPrevTxSyncKey] = useState<string | null>(null);
+  const matchedTxFromParam = txParam ? transactions.find((t) => t.id === txParam) ?? null : null;
+  const txSyncKey = matchedTxFromParam ? `${txParam}:${matchedTxFromParam.id}` : null;
+  if (txSyncKey !== prevTxSyncKey) {
+    setPrevTxSyncKey(txSyncKey);
+    if (matchedTxFromParam) setSelectedTx(matchedTxFromParam);
+  }
 
   // SWP-INV-REFUND-UI (BUG-049; refund ruling D-169: whole-payment refunds only). A payment recorded by hand is
   // refunded through POST /commerce/businesses/:id/payments/:paymentId/refund (revenue write; no provider is called).
@@ -362,6 +401,8 @@ export default function PaymentsPage() {
         confirmLabel={refundTarget?.amount != null ? `Refund ${formatCurrency(refundTarget.amount, refundTarget.payment.currency)}` : "Refund"}
         variant="danger"
         busy={refunding || refundTarget?.amount == null}
+        // P263 R7-3: only the refund itself makes Cancel, Escape and the backdrop inert (the amount read can be cancelled)
+        inFlight={refunding}
         onCancel={() => { if (!refundingRef.current) { refundLookupRef.current++; setRefundTarget(null); } }}
         onConfirm={() => void handleRefund()}
       />

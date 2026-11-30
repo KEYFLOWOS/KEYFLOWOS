@@ -425,7 +425,8 @@ describe('V1-63 TOF-KEY-SELF-MODEL D-129: non-owner and unauthenticated callers 
     const res = await getContext(user, businessId);
     expect(res.status, JSON.stringify(res.body)).toBe(403);
     expect(callsSince(from)).toEqual([]);
-    if (buildSpy) expect(buildSpy).not.toHaveBeenCalled();
+    expect(buildSpy, 'operationalSelfModel.build spy must be attached').toBeDefined();
+    expect(buildSpy!).not.toHaveBeenCalled();
     const serialized = JSON.stringify(res.body);
     expect(serialized).not.toContain(ID.goalActive);
     expect(serialized).not.toContain(ID.propHigh1);
@@ -435,7 +436,8 @@ describe('V1-63 TOF-KEY-SELF-MODEL D-129: non-owner and unauthenticated callers 
     const res = await getContext(undefined, ID.bizA);
     expect(res.status, JSON.stringify(res.body)).toBe(401);
     expect(callsSince(from)).toEqual([]);
-    if (buildSpy) expect(buildSpy).not.toHaveBeenCalled();
+    expect(buildSpy, 'operationalSelfModel.build spy must be attached').toBeDefined();
+    expect(buildSpy!).not.toHaveBeenCalled();
   });
 });
 

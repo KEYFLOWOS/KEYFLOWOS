@@ -29,13 +29,17 @@ const fromCents = (cents: number) => cents / 100;
 export default function TrialBalancePage() {
   const businessId = getStoredBusinessId() ?? "";
   const [items, setItems] = useState<TrialBalanceRow[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [manualLoading, setManualLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [asOf, setAsOf] = useState("");
 
+  const queryKey = `${businessId}:${asOf}`;
+  const loading = manualLoading || (Boolean(businessId) && loadedKey !== queryKey);
+
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setManualLoading(true);
     setError(null);
     try {
       const res = await fetchTrialBalance(businessId, asOf || undefined);
@@ -45,13 +49,33 @@ export default function TrialBalancePage() {
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load trial balance");
     } finally {
-      setLoading(false);
+      setLoadedKey(queryKey);
+      setManualLoading(false);
     }
-  }, [businessId, asOf]);
+  }, [businessId, asOf, queryKey]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchTrialBalance(businessId, asOf || undefined);
+        if (cancelled) return;
+        setItems(res.data?.items ?? []);
+        // V1-37b review SEC-V37b-1: a refused read (403, revenue:read required) says so, not an empty table.
+        setError(res.error ?? null);
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load trial balance");
+        }
+      } finally {
+        if (!cancelled) setLoadedKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, asOf, queryKey]);
 
   const rows = useMemo<CurrencyRow[]>(
     () => items.map((r) => {

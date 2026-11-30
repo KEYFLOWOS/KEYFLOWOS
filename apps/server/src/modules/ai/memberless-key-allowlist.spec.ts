@@ -204,7 +204,7 @@ describe('MKA-01: the memberless allowlist is explicit and reviewed', () => {
       expect(NO_MEMBER_LEDGER_WRITE_TOOLS.has(tool), tool).toBe(false);
       const requirement = graphActionRequirement(tool);
       expect(requirement && !('refused' in requirement), `${tool} is mapped`).toBe(true);
-      for (const s of (requirement as { scopes: Array<{ module: string }> }).scopes) {
+      for (const s of (requirement as unknown as { scopes: Array<{ module: string }> }).scopes) {
         expect(['revenue', 'expenses', 'settings', 'team', 'connect', 'ai', 'analytics'], `${tool} ${s.module}`).not.toContain(s.module);
       }
       expect(graphActionModuleScope(tool)?.module, tool).not.toBe('revenue');

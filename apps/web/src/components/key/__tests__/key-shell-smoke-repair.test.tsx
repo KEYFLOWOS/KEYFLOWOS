@@ -144,7 +144,6 @@ beforeEach(async () => {
   genomeGate.answerAfterMs = 20;
   keyOn();
   vi.spyOn(globalThis, "fetch").mockImplementation((input: RequestInfo | URL, init?: RequestInit) => answer(input, init));
-  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 

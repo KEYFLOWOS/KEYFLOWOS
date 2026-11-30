@@ -1,7 +1,7 @@
 // @keyflow:dormant
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -50,16 +50,19 @@ export function ProductEditorModal({
   saving: boolean;
 }) {
   const [activeTab, setActiveTab] = useState<ProductEditorTab>("general");
-  const [variants, setVariants] = useState<VariantInput[]>([]);
-
-  useEffect(() => {
+  const [variants, setVariants] = useState<VariantInput[]>(
+    () => (product.variants as VariantInput[] | undefined) ?? [],
+  );
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [prevProductId, setPrevProductId] = useState(product.id);
+  if (open !== prevOpen || product.id !== prevProductId) {
+    setPrevOpen(open);
+    setPrevProductId(product.id);
     if (open) {
-       
       setActiveTab("general");
       setVariants((product.variants as VariantInput[] | undefined) ?? []);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally re-runs only when the modal opens or the selected product identity changes, to seed the editor. Including `product.variants` would clobber in-progress edits whenever the parent updates the variants array.
-  }, [open, product.id]);
+  }
 
   if (!open) return null;
 

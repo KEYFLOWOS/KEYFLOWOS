@@ -155,6 +155,7 @@ vi.mock("../components/cart-drawer", () => ({
 }));
 
 import PublicBookingPage from "../page";
+import { clickAndSettle } from "@/test/settle";
 
 /** These cases mount the whole storefront page (and the real checkout): under CPU load they can pass 5s. */
 const HEAVY_PAGE_TIMEOUT = 20_000;
@@ -189,7 +190,7 @@ async function toSchedule() {
 async function placeOrder() {
   fireEvent.click(button(/Continue/i));
   fireEvent.click(screen.getByText(/I agree to the terms of service/));
-  fireEvent.click(button(/Place Order/i));
+  await clickAndSettle(button(/Place Order/i)); // P297: the order's writes and their state land inside act
 }
 
 beforeEach(() => {

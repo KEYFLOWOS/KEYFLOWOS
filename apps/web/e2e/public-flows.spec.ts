@@ -2,6 +2,8 @@ import { test, expect, type Route } from "@playwright/test";
 
 const API = "http://api.test.local";
 
+test.skip(process.env.E2E_LIVE === "1", "mocked public flows: runs against http://api.test.local without a live API");
+
 test.describe("Public flows: failure paths recover with CTAs", () => {
   test("/order/[token] not-found offers retry and back-to-store when business is known", async ({ page }) => {
     let calls = 0;

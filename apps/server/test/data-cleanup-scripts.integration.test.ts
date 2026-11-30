@@ -823,19 +823,20 @@ describe('W10-DATA-CLEANUP-SCRIPTS (D-115, SEC-W9TO-1): pre-W9 timeline rows tha
 
     // The rule itself, on the row shapes before and after the backfill.
     const crmAccess = { isOwner: false, isSuperAdmin: false, viewAll: true, editScope: 'any', reassign: false, deleteScope: 'none', level: 'read' } as any;
-    const adminCrmNone = { businessId: ID.bizA, userId: ID.adminCrmNone, readsUnmapped: true, readable: new Set(['revenue', 'ai'] as any), crmAccess };
-    const staffEvery = { ...adminCrmNone, readsUnmapped: false, readable: new Set(['crm', 'revenue', 'ai'] as any) };
+    type ReadableSet = Parameters<typeof canReadActivityRow>[0]['readable'];
+    const adminCrmNone = { businessId: ID.bizA, userId: ID.adminCrmNone, readsUnmapped: true, readable: new Set(['revenue', 'ai']) as unknown as ReadableSet, crmAccess };
+    const staffEvery = { ...adminCrmNone, readsUnmapped: false, readable: new Set(['crm', 'revenue', 'ai']) as unknown as ReadableSet };
     const intake = { module: 'communications', category: 'AI', contactId: null, entityType: 'message_intake', entityId: INTAKE.gone, data: { intentType: 'quote_request', results: [] } };
     const withheldIntake = { ...intake, module: WITHHELD_MODULE, data: { ...intake.data, d115: { withheld: 'source_gone', module: 'communications', category: 'AI' } } };
     expect(canReadActivityRow(adminCrmNone, intake), 'before the backfill: a communications row is read on crm (D-63 (iii))').toBe(false);
     expect(canReadActivityRow(adminCrmNone, withheldIntake), 'after the backfill: the same row, withheld').toBe(false);
     expect(canReadActivityRow(staffEvery, withheldIntake), 'a STAFF member reading crm').toBe(false);
-    expect(canReadActivityRow({ ...adminCrmNone, readable: new Set(['crm', 'revenue', 'ai'] as any) }, withheldIntake), 'an ADMIN reading crm').toBe(true);
+    expect(canReadActivityRow({ ...adminCrmNone, readable: new Set(['crm', 'revenue', 'ai']) as unknown as ReadableSet }, withheldIntake), 'an ADMIN reading crm').toBe(true);
 
     // W11-D118-NAME-MISMATCH-OWNER-ONLY (D-118): a withheld invoice row whose reason is name_mismatch (its title may
     // name a PRIVATE contact) is served to the OWNER and SUPER_ADMIN only (readsOwnerWithheld), not to an ADMIN, even
     // one reading crm and revenue; the same row with reason source_gone stays OWNER and ADMIN (D-115).
-    const adminCrmRead = { ...adminCrmNone, readable: new Set(['crm', 'revenue', 'ai'] as any) };
+    const adminCrmRead = { ...adminCrmNone, readable: new Set(['crm', 'revenue', 'ai']) as unknown as ReadableSet };
     const mismatchInvoice = {
       module: WITHHELD_MODULE, category: 'COMMERCE', contactId: null, entityType: 'invoice', entityId: INV.repointed,
       data: { d115: { withheld: 'name_mismatch', module: 'commerce', category: null } },

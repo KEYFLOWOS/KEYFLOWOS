@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import type { TeamMemberSummary } from "@/lib/client";
 import { Button } from "@keyflow/ui";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import type { CrmSequence } from "@/lib/client";
 import type { BulkAction, ListSummary } from "./hooks/use-database-state";
 import {
@@ -90,8 +91,15 @@ function DatabaseBulkBarInner({
   onSelectAllPages,
 }: DatabaseBulkBarProps) {
   const barRef = useRef<HTMLDivElement>(null);
+  const deleteDialogRef = useRef<HTMLDivElement>(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState("");
+
+  useOverlayLayer(Boolean(activeBulkAction && selectedCount > 0), barRef, () => onSetBulkAction(null));
+  useOverlayLayer(showDeleteConfirm, deleteDialogRef, () => {
+    setShowDeleteConfirm(false);
+    setDeleteConfirmText("");
+  });
 
   useEffect(() => {
     if (!activeBulkAction) return;
@@ -100,23 +108,11 @@ function DatabaseBulkBarInner({
         onSetBulkAction(null);
       }
     };
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (showDeleteConfirm) {
-          setShowDeleteConfirm(false);
-          setDeleteConfirmText("");
-        } else {
-          onSetBulkAction(null);
-        }
-      }
-    };
     document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleEscape);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleEscape);
     };
-  }, [activeBulkAction, onSetBulkAction, showDeleteConfirm]);
+  }, [activeBulkAction, onSetBulkAction]);
 
   const toggleStatusAction = useCallback(() => {
     onSetBulkAction(activeBulkAction === "status" ? null : "status");
@@ -568,7 +564,7 @@ function DatabaseBulkBarInner({
     </AnimatePresence>
 
     {showDeleteConfirm && (
-      <div className="fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="db-bulk-delete-title" aria-describedby="db-bulk-delete-desc">
+      <div ref={deleteDialogRef} className="fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="db-bulk-delete-title" aria-describedby="db-bulk-delete-desc">
         <div
           className="absolute inset-0 bg-background/60 backdrop-blur-sm"
           onClick={() => { setShowDeleteConfirm(false); setDeleteConfirmText(""); }}

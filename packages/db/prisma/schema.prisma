@@ -52,6 +52,7 @@ enum BookingStatus {
 enum SubscriptionStatus {
   ACTIVE
   TRIALING
+  PENDING
   PAST_DUE
   CANCELLED
   EXPIRED
@@ -4794,7 +4795,7 @@ model Subscription {
   business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 
   plan     String             @default("FREE") // FREE, FLOW, KEYFLOW
-  status   SubscriptionStatus @default(ACTIVE) // ACTIVE, TRIALING, PAST_DUE, CANCELLED, EXPIRED
+  status   SubscriptionStatus @default(ACTIVE) // ACTIVE, TRIALING, PENDING, PAST_DUE, CANCELLED, EXPIRED
   currency String             @default("TTD") // TTD or USD
 
   priceMonthly       Float     @default(0) @map("price_monthly")

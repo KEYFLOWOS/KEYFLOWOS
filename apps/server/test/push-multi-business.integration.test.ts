@@ -188,10 +188,10 @@ describe('P242 FU-PUSH-MULTI-BUSINESS (D-319 / Q45)', () => {
 
     const deliveries: Array<{ endpoint: string; title: string }> = [];
     const sendSpy = vi.spyOn(pushService as any, 'sendPushNotification').mockImplementation(
-      async (sub: any, payload: string) => {
+      (async (sub: any, payload: string) => {
         deliveries.push({ endpoint: sub.endpoint, title: JSON.parse(payload).title });
         return { statusCode: 201, headers: {}, body: '' } as any;
-      },
+      }) as never,
     );
 
     try {

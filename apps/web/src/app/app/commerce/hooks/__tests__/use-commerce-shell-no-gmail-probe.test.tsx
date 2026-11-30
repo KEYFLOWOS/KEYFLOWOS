@@ -28,9 +28,13 @@ function installServer() {
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
     const url = new URL(typeof input === "string" ? input : (input as Request).url ?? String(input), "http://localhost");
     paths.push(url.pathname);
+    // P297: each list read answers its real (empty) shape: the contacts list, and the paged products, invoices and
+    // quotes (an array for those was logged as a schema miss)
     const body = url.pathname.endsWith("/contacts")
-      ? { contacts: [] }
-      : url.pathname.endsWith("/quotes")
+      ? { contacts: [], nextCursor: null, hasMore: false }
+      : url.pathname.endsWith("/products") || url.pathname.endsWith("/invoices")
+        ? { data: [], total: 0, page: 1, pageSize: 50, totalPages: 0 }
+        : url.pathname.endsWith("/quotes")
         ? { data: [], total: 0, page: 1, pageSize: 50, totalPages: 0 }
         : url.pathname.startsWith("/identity/businesses/")
           ? { id: "biz_v1mq_shell", currency: "TTD", metaData: {} }

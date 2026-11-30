@@ -920,7 +920,7 @@ follow-up module, except where noted:
 | TimeEntryController | time_tracking | projects | staff log their own time when Projects returns (D-191, D-178) |
 
 Rows left as they were: `GoogleDriveController.getAuthUrl` (a GET; exempt-check, the Google owner rule) and
-`CommunityController.recordProfileView` (exempt-own; OptionalAuthGuard, an anonymous visitor's view).
+`CommunityController.recordProfileView` (exempt-own; P315: AuthGuard, path names no tenant, viewer business derived from session).
 
 ### SWP-CENSUS-HIDDEN review repair (SEC-HID-1..3, COR-HID-1..3)
 
@@ -1414,7 +1414,7 @@ ModuleScopeGuard at class level).
 | `CommunityController.proposePartnerProgram` | POST | `/businesses/:businessId/community/partner-programs` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('community', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write; cross-business community actions (posts, connections, referrals, reviews); community posts are marketing under D-95's trash rule) |
 | `CommunityController.publishResource` | POST | `/businesses/:businessId/community/resources` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('community', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write; cross-business community actions (posts, connections, referrals, reviews); community posts are marketing under D-95's trash rule) |
 | `CommunityController.recordAiSuggestionEvent` | POST | `/businesses/:businessId/community/ai-suggestion-events` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('community', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write; cross-business community actions (posts, connections, referrals, reviews); community posts are marketing under D-95's trash rule) |
-| `CommunityController.recordProfileView` | POST | `/community/profile-views/:viewedBusinessId` | exempt-own | records the caller viewing another business profile (OptionalAuthGuard) |
+| `CommunityController.recordProfileView` | POST | `/community/profile-views/:viewedBusinessId` | exempt-own | P315: authenticated (`AuthGuard`) profile view recording; path names no tenant (`:businessId`), viewer business derived from caller session |
 | `CommunityController.recordResourceDownload` | POST | `/businesses/:businessId/community/resources/:id/download` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('community', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write; cross-business community actions (posts, connections, referrals, reviews); community posts are marketing under D-95's trash rule) |
 | `CommunityController.removeConnection` | DELETE | `/businesses/:businessId/community/connections` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('community', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write; cross-business community actions (posts, connections, referrals, reviews); community posts are marketing under D-95's trash rule) |
 | `CommunityController.removeEndorsement` | DELETE | `/businesses/:businessId/community/endorsements` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('community', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write; cross-business community actions (posts, connections, referrals, reviews); community posts are marketing under D-95's trash rule) |
@@ -2024,6 +2024,12 @@ Every other route is applied (above).
 | `PushNotificationController.sendTest` | POST | `/api/businesses/:businessId/push/test` | exempt-own | the member's own device (SWEEP-P0-FOLLOWUP, census owner question 3, answered by default: the inert `@RequireModuleScope('settings')` is dropped); the routes now act on the caller's own subscriptions only (subscribe stored the device under the user id the body named and unsubscribe removed any endpoint, so a member could take the owner's pushes or remove the owner's device; subscribeOwn / unsubscribeOwn, and the test push goes to the caller's own devices) |
 | `PushNotificationController.subscribe` | POST | `/api/businesses/:businessId/push/subscribe` | exempt-own | the member's own device (SWEEP-P0-FOLLOWUP, census owner question 3, answered by default: the inert `@RequireModuleScope('settings')` is dropped); the routes now act on the caller's own subscriptions only (subscribe stored the device under the user id the body named and unsubscribe removed any endpoint, so a member could take the owner's pushes or remove the owner's device; subscribeOwn / unsubscribeOwn, and the test push goes to the caller's own devices) |
 | `PushNotificationController.unsubscribe` | POST | `/api/businesses/:businessId/push/unsubscribe` | exempt-own | the member's own device (SWEEP-P0-FOLLOWUP, census owner question 3, answered by default: the inert `@RequireModuleScope('settings')` is dropped); the routes now act on the caller's own subscriptions only (subscribe stored the device under the user id the body named and unsubscribe removed any endpoint, so a member could take the owner's pushes or remove the owner's device; subscribeOwn / unsubscribeOwn, and the test push goes to the caller's own devices) |
+
+### PushUserController (`push-notifications/push-notification.controller.ts`)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `PushUserController.unsubscribe` | POST | `/api/push/unsubscribe` | exempt-own | the caller's own device (P390 FG-LOGOUT-RELEASES-PUSH-ROWS): AuthGuard only without BusinessGuard so a signed-in user removed from a stored business can still release their own browser push endpoint via `unsubscribeOwn(callerId, endpoint)` without hitting 403 |
 
 ### RetainerController (`retainers/retainer.controller.ts`)
 

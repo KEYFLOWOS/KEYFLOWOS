@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useCallback, useEffect } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { logError } from "@/lib/logger";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -129,21 +129,25 @@ function CommerceInsightsInner({
   businessId, invoices, quotes, currency, loading: parentLoading,
 }: CommerceInsightsTabProps) {
   const [stats, setStats] = useState<CommerceStats | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
+  const loading = businessId ? loadedBusinessId !== businessId : true;
 
-  const loadData = useCallback(async () => {
+  useEffect(() => {
     if (!businessId) return;
-    setLoading(true);
-    try {
-      const statsRes = await fetchCommerceStats(businessId);
-      if (statsRes.data) setStats(statsRes.data);
-    } catch {
-    } finally {
-      setLoading(false);
-    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const statsRes = await fetchCommerceStats(businessId);
+        if (!cancelled && statsRes.data) setStats(statsRes.data);
+      } catch {
+      } finally {
+        if (!cancelled) setLoadedBusinessId(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
-
-  useEffect(() => { loadData(); }, [loadData]);
 
   if (loading || parentLoading) return <InsightsSkeleton />;
 

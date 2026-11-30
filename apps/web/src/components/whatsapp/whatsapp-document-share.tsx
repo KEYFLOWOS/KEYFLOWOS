@@ -41,6 +41,7 @@ import { toast } from "sonner";
 import { X } from "lucide-react";
 import { Button } from "@keyflow/ui";
 import { buildWhatsAppLink, saveWhatsAppNumber, type WhatsAppShareNumber } from "@/lib/whatsapp";
+import { isComposingKey, isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
 
 export interface WhatsAppDocumentShare {
   /** Where the share may open, read by id at share time (readWhatsAppShareNumber). */
@@ -157,17 +158,22 @@ function WhatsAppNumberConfirm({ reading, what, saving, refusal, refused, onConf
   const titleId = useId();
   const descriptionId = useId();
   const fallbackRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  // A layout effect (FU-WA-ESCAPE-RACE): the listener is on window when the step's DOM is.
-  // The step mounts from a non-event update (the pay link resolved), and a passive effect
-  // runs a scheduler task later, so an Escape in between went to the modal under the step.
+  // Registered in layout phase via overlay-stack (FU-WA-ESCAPE-RACE + P308a): takes Escape only when topmost.
+  useOverlayLayer(true, dialogRef, onClose);
+
   useLayoutEffect(() => {
     const returnTo = typeof document !== "undefined" ? (document.activeElement as HTMLElement | null) : null;
     // The safe choice has the focus: Enter never saves a number the member has not read.
     fallbackRef.current?.focus();
-    // The topmost layer takes its Escape first: window, capture phase, then no further.
+    // COR-WACP-1 + P308a: intercept Escape in capture phase ONLY when this step is the topmost
+    // overlay layer, blocking legacy document/window listeners underneath while yielding to any
+    // layer opened on top of this step.
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || isComposingKey(event) || event.defaultPrevented) return;
+      if (!isTopmostLayer(dialogRef.current)) return;
+      event.preventDefault();
       event.stopPropagation();
       onClose();
     };
@@ -194,6 +200,7 @@ function WhatsAppNumberConfirm({ reading, what, saving, refusal, refused, onConf
     <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-end justify-center sm:items-center">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

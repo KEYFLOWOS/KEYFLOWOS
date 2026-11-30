@@ -36,8 +36,27 @@ export default function CreditNotesPage() {
   }, [businessId]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchCreditNotes(businessId);
+        if (!cancelled && res.data) {
+          setNotes(res.data.items ?? []);
+          setError(null);
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load credit notes");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   const handleCreate = async () => {
     if (!businessId || !invoiceId.trim() || !creditNoteNumber.trim() || !amount) return;
