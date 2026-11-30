@@ -77,3 +77,67 @@ describe('D-376 review round 3: recommendations show opted-in, live businesses o
     expectListedLive(businessFindMany.mock.calls[0][0]);
   });
 });
+
+/**
+ * V1-AR-ACCESS-2 review round 4 (D-376 sweep): need matching
+ * (POST .../community/need-matches, and the post-match notifications built on
+ * it) and the intro draft (POST .../community/intro-draft).
+ */
+describe('D-376 review round 4: need matching and intro drafts', () => {
+  it('ARB-34 RED-BEFORE: need matches (and the post matches built on them) are listed, live businesses with live products and services', async () => {
+    const { svc, businessFindMany } = harness();
+    const need = await svc.matchProvidersForNeed(SOURCE, { description: 'branding website design work' });
+    expect(need.map((r) => r.businessId)).toEqual(['biz_listed']);
+    expectListedLive(businessFindMany.mock.calls[0][0]);
+    const post = await svc.matchProvidersForPost({ fromBusinessId: SOURCE, postId: 'post_1', content: 'branding website design work' });
+    expect(post.map((r) => r.businessId)).toEqual(['biz_listed']);
+  });
+
+  function introHarness(priorMessages: number) {
+    const rows: Record<string, Record<string, unknown>> = {
+      [SOURCE]: { ...profile(SOURCE, true) },
+      biz_listed: profile('biz_listed', true),
+      biz_unlisted: profile('biz_unlisted', false),
+      biz_deleted: profile('biz_deleted', true, new Date()),
+    };
+    const callAi = vi.fn(async () => ({ content: '{"draft":"Hello there","tone":"warm"}' }));
+    const prisma = {
+      client: {
+        business: {
+          findUnique: vi.fn(async ({ where }: any) => rows[where.id] ?? null),
+          findFirst: vi.fn(async ({ where }: any) => {
+            const row = rows[where.id];
+            if (!row) return null;
+            return Object.entries(where).every(([k, v]) => k === 'id' || row[k] === v) ? row : null;
+          }),
+        },
+        businessMessage: { count: vi.fn(async () => priorMessages) },
+      },
+    };
+    const svc = new BusinessMatchingService(prisma as never, { callAi } as never);
+    vi.spyOn(svc, 'recordSuggestionEvent').mockResolvedValue(null);
+    return { svc, callAi };
+  }
+
+  it('ARB-35 RED-BEFORE: an intro draft to an unlisted business with no prior messages, or to a deleted business, answers the 404 of an unknown one and calls no model', async () => {
+    for (const target of ['biz_unlisted', 'biz_deleted', 'biz_unknown']) {
+      const { svc, callAi } = introHarness(0);
+      let status: number | undefined;
+      try {
+        await svc.draftIntroMessage(SOURCE, target);
+      } catch (err) {
+        status = (err as { getStatus?: () => number }).getStatus?.();
+      }
+      expect(status, target).toBe(404);
+      expect(callAi, target).not.toHaveBeenCalled();
+    }
+    // A deleted business stays closed even with prior messages.
+    const { svc } = introHarness(3);
+    await expect(svc.draftIntroMessage(SOURCE, 'biz_deleted')).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('ARB-35b control: a listed business, or an unlisted one the caller has already exchanged messages with, gets a draft', async () => {
+    expect((await introHarness(0).svc.draftIntroMessage(SOURCE, 'biz_listed')).draft).toBe('Hello there');
+    expect((await introHarness(2).svc.draftIntroMessage(SOURCE, 'biz_unlisted')).draft).toBe('Hello there');
+  });
+});
