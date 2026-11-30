@@ -319,6 +319,13 @@ describe("P237 R2 (P280): the status toggle waits for the save in flight", () =>
 /** The store status card's toggle (Pause or Go Live), once the page has loaded. */
 const statusToggle = async () => (await screen.findAllByRole("button", { name: /^(Pause|Go Live)$/ }))[0];
 const statusShown = () => screen.getByText(/^Store Status: /).textContent;
+/**
+ * P436 (a full-suite flake, 2026-11-30): a save is made only once this business's storefront read has landed
+ * (canSaveStorefront; until then it is refused with "still loading"). The status toggle can be on screen before that
+ * read lands, so a test that starts a save by hand waits for it first; otherwise, under load, the save is refused and
+ * the controls are never disabled.
+ */
+const storefrontReadLanded = () => waitFor(() => expect(latest().canSaveStorefront, "the storefront read landed").toBe(true));
 
 describe("P237 R3-1 / R3-2 / R3-6: a status press is one unit, and a failure leaves things as they were", () => {
   // R5 (F2): the store-enabled write comes first, the status label second
@@ -797,6 +804,7 @@ describe("P237 R4 F6 (WEDGE ruling): the page header's publish control is the sa
     client.updateStorefrontConfig.mockImplementation(() => new Promise(() => {}));
     render(<Operations header />);
     await statusToggle();
+    await storefrontReadLanded();
     act(() => { void latest().handleSaveConfig(); });
     const control = within(header()).getByRole("button", { name: "Take Offline" });
     expect(control).toBeDisabled();
@@ -823,6 +831,7 @@ describe("P237 R4 F7: the unit's remaining edges", () => {
     client.updateStorefrontConfig.mockImplementation(() => new Promise(() => {}));
     render(<Operations />);
     const toggle = await statusToggle();
+    await storefrontReadLanded();
     act(() => { void latest().handleSaveConfig(); });
     expect(toggle).toBeDisabled();
     await act(async () => { fireEvent.click(toggle); });

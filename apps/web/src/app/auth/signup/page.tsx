@@ -70,23 +70,46 @@ async function signUpWithGoogle() {
 }
 
 
+// P319 (D-330, D-303): what the product does, with no figure, time or user base
 const FEATURES = [
-  { icon: Zap, label: "AI Autopilot", desc: "80-90% operations automated" },
-  { icon: BarChart3, label: "Smart Analytics", desc: "Real-time business intelligence" },
+  { icon: Zap, label: "AI Assistant", desc: "Drafts replies and suggests next steps" },
+  { icon: BarChart3, label: "Smart Analytics", desc: "Revenue, expense and cash-flow reports" },
   { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
 
+// P319 R3: the server's rule (password-policy.service.ts: 12 or more characters, a letter and a number; reset-password
+// asks the same), so a password reset takes is never refused here. The server's own further checks still decide.
 const PW_RULES = [
-  { label: "12+ chars", test: (p: string) => p.length >= 12 },
-  { label: "Uppercase", test: (p: string) => /[A-Z]/.test(p) },
-  { label: "Lowercase", test: (p: string) => /[a-z]/.test(p) },
-  { label: "Number", test: (p: string) => /[0-9]/.test(p) },
+  { label: "12 or more characters", test: (p: string) => p.length >= 12 },
+  { label: "A letter", test: (p: string) => /[A-Za-z]/.test(p) },
+  { label: "A number", test: (p: string) => /[0-9]/.test(p) },
 ];
+
+/**
+ * SWP-PUBLIC-SITE-MINOR (BUG-076): the plan and currency picked on /pricing, whose "Start Free Trial" links
+ * /auth/signup?plan=<FLOW|KEYFLOW>&currency=<TTD|USD> (pricing/page.tsx). Kept under this key for onboarding's
+ * currency (app/app/onboarding/components/manual-setup-step.tsx reads it), with the email of the sign-up that made it
+ * and only once that sign-up succeeds (P371 R1: on a shared device, onboarding applies it only to that person). Only
+ * what the pricing page offers is read; anything else is no choice.
+ */
+const SIGNUP_CHOICE_KEY = "kf_signup_choice";
+const PRICING_PLANS: Record<string, string> = { FLOW: "Flow", KEYFLOW: "KeyFlow" };
+const PRICING_CURRENCIES: Record<string, string> = { USD: "USD", TTD: "TTD" };
+
+function pricingChoiceOf(query: string): { plan: string; currency: string } | null {
+  const params = new URLSearchParams(query);
+  const plan = params.get("plan") ?? "";
+  const currency = params.get("currency") ?? "";
+  return Object.hasOwn(PRICING_PLANS, plan) && Object.hasOwn(PRICING_CURRENCIES, currency) ? { plan, currency } : null;
+}
 
 export default function AuthSignup() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  // Keyed by the query's text, not the searchParams object (a new one may come with every render).
+  const query = searchParams?.toString() ?? "";
+  const pricingChoice = useMemo(() => pricingChoiceOf(query), [query]);
   const [storedReferralCode] = useState<string | undefined>(() =>
     searchParams?.get("ref") || (typeof window !== "undefined" ? window.localStorage.getItem("kf_referral_code") || undefined : undefined)
   );
@@ -124,6 +147,13 @@ export default function AuthSignup() {
       window.localStorage.setItem("kf_referral_code", referralCode);
     }
   }, [referralCode]);
+
+  useEffect(() => {
+    // Sign-up opened without a choice drops one kept from an earlier visit. A choice is kept only once a sign-up
+    // succeeds (below), never on opening the page.
+    if (typeof window === "undefined") return;
+    if (!pricingChoice) window.localStorage.removeItem(SIGNUP_CHOICE_KEY);
+  }, [pricingChoice]);
 
   useEffect(() => {
     if (!username.trim()) {
@@ -174,10 +204,22 @@ export default function AuthSignup() {
         referralCode,
       });
 
+      if (result.status === 429 || result.rawError?.code === "rate_limited") {
+        // P319 R3: the server's 429 says "a few minutes"; this throttle's windows are 60 minutes (auth-security.service.ts SIGNUP_IP, SIGNUP_EMAIL).
+        setError("Too many attempts. Wait up to an hour and try again.");
+        setLoading(false);
+        return;
+      }
       if (result.error || !result.data) {
         setError(result.error || "Sign up failed.");
         setLoading(false);
         return;
+      }
+
+      // P371 R1: the account exists now: keep the pricing page's choice for this person's onboarding, keyed to the
+      // email they signed up with (onboarding applies it only to a signed-in member with that email).
+      if (pricingChoice) {
+        window.localStorage.setItem(SIGNUP_CHOICE_KEY, JSON.stringify({ ...pricingChoice, email: email.trim().toLowerCase() }));
       }
 
       const data = result.data;
@@ -216,7 +258,10 @@ export default function AuthSignup() {
     setResendNote(null); setResending(true);
     try {
       const res = await identityResendVerification(email.trim());
-      if (res.error) {
+      if (res.status === 429 || res.rawError?.code === "rate_limited") {
+        // P319 R3: the server's 429 says "a few minutes"; this throttle's windows are 60 minutes (auth-security.service.ts RESEND_IP, RESEND_EMAIL).
+        setResendNote({ kind: "error", text: "Too many attempts. Wait up to an hour and try again." });
+      } else if (res.error) {
         setResendNote({ kind: "error", text: res.error });
       } else if (res.data?.cooldownRemainingMs && res.data.cooldownRemainingMs > 0) {
         const seconds = Math.ceil(res.data.cooldownRemainingMs / 1000);
@@ -229,7 +274,7 @@ export default function AuthSignup() {
         setResendCooldownSec(60);
         setResendNote({
           kind: "success",
-          text: "Verification email sent — check your inbox.",
+          text: "Verification email sent. Check your inbox.",
         });
       }
     } catch (err: unknown) {
@@ -262,7 +307,7 @@ export default function AuthSignup() {
             <span className="bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] bg-clip-text text-transparent">your empire.</span>
           </h2>
           <p className="text-[hsl(30_10%_55%)] text-lg max-w-md mb-10 leading-relaxed">
-            Join Caribbean entrepreneurs automating their businesses with AI. Set up takes less than 2 minutes.
+            Bookings, invoices, payments and customers in one place, with a guided setup.
           </p>
 
           <div className="grid grid-cols-2 gap-4 max-w-lg">
@@ -308,6 +353,12 @@ export default function AuthSignup() {
             <p className="text-sm mt-1.5 text-[hsl(30_10%_55%)]">
               {pendingVerification ? "Verify your email to get started" : step === 1 ? "Tell us about yourself" : "Set up your credentials"}
             </p>
+            {pricingChoice && !pendingVerification && (
+              // Said back as picked: the plan is not applied at sign-up (D-303).
+              <p className="text-xs mt-2 text-[hsl(30_10%_65%)]">
+                {`Plan picked on the pricing page: ${PRICING_PLANS[pricingChoice.plan]}, in ${PRICING_CURRENCIES[pricingChoice.currency]}.`}
+              </p>
+            )}
           </div>
 
           {!pendingVerification && (
@@ -605,7 +656,7 @@ export default function AuthSignup() {
           </AnimatePresence>
 
           <p className="text-center text-xs mt-6 text-[hsl(30_10%_25%)]">
-            KeyFlowOS — Your business, on autopilot.
+            KeyFlowOS — Your business, in one place.
           </p>
         </motion.div>
       </div>
