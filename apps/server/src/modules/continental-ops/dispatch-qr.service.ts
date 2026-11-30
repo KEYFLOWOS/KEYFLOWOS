@@ -5,6 +5,7 @@ import {
   Inject,
   Injectable,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { isIP } from 'node:net';
@@ -42,6 +43,14 @@ const MAX_CAMPAIGNS = 200;
 const MAX_JOBS = 2000;
 const MAX_PROOF_PHOTOS_PER_JOB = 10;
 const MAX_RESCHEDULE_ATTEMPTS = 5;
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const INVISIBLE_OR_BIDI_RE = /[\p{Cf}\u034F\uFE00-\uFE0F\u2028\u2029\u00AD\u061C\u180E]/u;
+const STRICT_ISO_TZ_RE =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/;
+const DNS_LABEL_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+const CAMPAIGN_CODE_RE = /^[A-Z0-9][A-Z0-9_-]{1,63}$/;
+const SHA256_RE = /^[a-f0-9]{64}$/;
 
 const ALLOWED_CREW_ROLES = new Set<CrewRole>([
   'TECHNICIAN',
@@ -90,22 +99,71 @@ const RESCHEDULABLE_STATUSES = new Set<DispatchJobStatus>([
   'INCOMPLETE_NEEDS_RESCHEDULE',
 ]);
 
-function stripControlChars(raw: string): string {
-  let out = '';
-  for (let i = 0; i < raw.length; i++) {
-    const code = raw.charCodeAt(i);
-    if ((code >= 0x20 && code !== 0x7f) || code === 0x09) {
-      out += raw[i];
+function hasForbiddenKeysDeep(value: unknown, depth = 0): boolean {
+  if (depth > 12) return true;
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      if (hasForbiddenKeysDeep(item, depth + 1)) return true;
+    }
+    return false;
+  }
+  if (value !== null && typeof value === 'object') {
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null) return true;
+    for (const key of Object.keys(value as Record<string, unknown>)) {
+      if (FORBIDDEN_KEYS.has(key)) return true;
+      if (hasForbiddenKeysDeep((value as Record<string, unknown>)[key], depth + 1)) {
+        return true;
+      }
     }
   }
-  return out;
+  return false;
 }
 
-function sanitizeRequiredText(raw: unknown, label: string, maxLen: number): string {
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return false;
+  }
+  const proto = Object.getPrototypeOf(value);
+  if (proto !== Object.prototype && proto !== null) {
+    return false;
+  }
+  for (const key of Object.keys(value as Record<string, unknown>)) {
+    if (FORBIDDEN_KEYS.has(key)) return false;
+  }
+  return true;
+}
+
+function hasControlOrInvisibleChar(raw: string, allowNewlines: boolean): boolean {
+  if (INVISIBLE_OR_BIDI_RE.test(raw)) return true;
+  for (let i = 0; i < raw.length; i += 1) {
+    const code = raw.charCodeAt(i);
+    if (allowNewlines && (code === 0x0a || code === 0x0d)) {
+      continue;
+    }
+    if (code <= 0x1f || code === 0x7f || (code >= 0x80 && code <= 0x9f)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function sanitizeRequiredText(
+  raw: unknown,
+  label: string,
+  maxLen: number,
+  allowNewlines = false,
+): string {
   if (typeof raw !== 'string') {
     throw new BadRequestException(`${label} must be a non-empty string`);
   }
-  const cleaned = stripControlChars(raw).trim();
+  if (raw.length > maxLen + 64) {
+    throw new BadRequestException(`${label} exceeds maximum length of ${maxLen}`);
+  }
+  if (hasControlOrInvisibleChar(raw, allowNewlines)) {
+    throw new BadRequestException(`${label} contains forbidden control or invisible characters`);
+  }
+  const cleaned = raw.trim();
   if (cleaned.length === 0) {
     throw new BadRequestException(`${label} cannot be blank`);
   }
@@ -115,19 +173,30 @@ function sanitizeRequiredText(raw: unknown, label: string, maxLen: number): stri
   return cleaned;
 }
 
-function sanitizeOptionalText(raw: unknown, label: string, maxLen: number): string | null {
+function sanitizeOptionalText(
+  raw: unknown,
+  label: string,
+  maxLen: number,
+  allowNewlines = false,
+): string | null {
   if (raw === undefined || raw === null || raw === '') return null;
-  return sanitizeRequiredText(raw, label, maxLen);
+  return sanitizeRequiredText(raw, label, maxLen, allowNewlines);
 }
 
 function sanitizeToken(raw: unknown, label: string, maxLen = 64): string {
-  const text = sanitizeRequiredText(raw, label, maxLen).toUpperCase();
-  if (!/^[A-Z0-9][A-Z0-9_-]{1,63}$/.test(text)) {
-    throw new BadRequestException(
-      `${label} must match ^[A-Z0-9][A-Z0-9_-]{1,63}$`,
-    );
+  const text = sanitizeRequiredText(raw, label, maxLen, false).toUpperCase();
+  if (!CAMPAIGN_CODE_RE.test(text)) {
+    throw new BadRequestException(`${label} must match ^[A-Z0-9][A-Z0-9_-]{1,63}$`);
   }
   return text;
+}
+
+function parseStrictBoolean(raw: unknown, label: string, defaultValue: boolean): boolean {
+  if (raw === undefined) return defaultValue;
+  if (typeof raw !== 'boolean') {
+    throw new BadRequestException(`${label} must be a boolean`);
+  }
+  return raw;
 }
 
 function parseIntRange(raw: unknown, label: string, min: number, max: number): number {
@@ -137,36 +206,54 @@ function parseIntRange(raw: unknown, label: string, min: number, max: number): n
   return raw;
 }
 
-function validateServiceDate(raw: unknown, label = 'serviceDate'): string {
-  const s = sanitizeRequiredText(raw, label, 10);
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-  if (!m) {
-    throw new BadRequestException(`${label} must be YYYY-MM-DD`);
+function validateIanaTimezone(raw: unknown): string {
+  const tz = sanitizeRequiredText(raw, 'timezone', 64, false);
+  try {
+    Intl.DateTimeFormat(undefined, { timeZone: tz });
+  } catch {
+    throw new BadRequestException(`timezone "${tz}" is not a valid IANA timezone`);
   }
+  return tz;
+}
+
+function isValidCalendarDateString(s: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return false;
   const year = Number(m[1]);
   const month = Number(m[2]);
   const day = Number(m[3]);
   if (year < 2000 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) {
-    throw new BadRequestException(`${label} is out of valid calendar bounds`);
+    return false;
   }
   const probe = new Date(Date.UTC(year, month - 1, day));
-  if (
-    probe.getUTCFullYear() !== year ||
-    probe.getUTCMonth() !== month - 1 ||
-    probe.getUTCDate() !== day
-  ) {
-    throw new BadRequestException(`${label} is not a real calendar date`);
+  return (
+    probe.getUTCFullYear() === year &&
+    probe.getUTCMonth() === month - 1 &&
+    probe.getUTCDate() === day
+  );
+}
+
+function validateServiceDate(raw: unknown, label = 'serviceDate'): string {
+  const s = sanitizeRequiredText(raw, label, 10, false);
+  if (!isValidCalendarDateString(s)) {
+    throw new BadRequestException(`${label} must be a valid YYYY-MM-DD calendar date (2000..2100)`);
   }
   return s;
 }
 
-function parseClockMinutes(raw: unknown, label: string): { text: string; minutes: number } {
-  const s = sanitizeRequiredText(raw, label, 5);
+function parseClockMinutesStrict(s: string): number | null {
   const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(s);
-  if (!m) {
+  if (!m) return null;
+  return Number(m[1]) * 60 + Number(m[2]);
+}
+
+function parseClockMinutes(raw: unknown, label: string): { text: string; minutes: number } {
+  const s = sanitizeRequiredText(raw, label, 5, false);
+  const minutes = parseClockMinutesStrict(s);
+  if (minutes === null) {
     throw new BadRequestException(`${label} must be 24-hour HH:MM`);
   }
-  return { text: s, minutes: Number(m[1]) * 60 + Number(m[2]) };
+  return { text: s, minutes };
 }
 
 function validateSlotWindow(slotStart: unknown, slotEnd: unknown): {
@@ -194,28 +281,36 @@ function slotsOverlap(
   bStart: string,
   bEnd: string,
 ): boolean {
-  const aS = parseClockMinutes(aStart, 'aStart').minutes;
-  const aE = parseClockMinutes(aEnd, 'aEnd').minutes;
-  const bS = parseClockMinutes(bStart, 'bStart').minutes;
-  const bE = parseClockMinutes(bEnd, 'bEnd').minutes;
+  const aS = parseClockMinutesStrict(aStart);
+  const aE = parseClockMinutesStrict(aEnd);
+  const bS = parseClockMinutesStrict(bStart);
+  const bE = parseClockMinutesStrict(bEnd);
+  if (aS === null || aE === null || bS === null || bE === null) {
+    throw new ServiceUnavailableException('Corrupted job time slot in dispatch store');
+  }
   return aS < bE && bS < aE;
 }
 
-function validateIsoTimestamp(raw: unknown, label: string): string {
-  const s = sanitizeRequiredText(raw, label, 40);
+function isValidStrictIsoTimestamp(s: string): boolean {
+  if (!STRICT_ISO_TZ_RE.test(s)) return false;
   const ms = Date.parse(s);
-  if (!Number.isFinite(ms)) {
-    throw new BadRequestException(`${label} must be a valid ISO-8601 timestamp`);
-  }
+  if (!Number.isFinite(ms)) return false;
   const year = new Date(ms).getUTCFullYear();
-  if (year < 2000 || year > 2100) {
-    throw new BadRequestException(`${label} year must be between 2000 and 2100`);
+  return year >= 2000 && year <= 2100;
+}
+
+function validateIsoTimestamp(raw: unknown, label: string): string {
+  const s = sanitizeRequiredText(raw, label, 40, false);
+  if (!isValidStrictIsoTimestamp(s)) {
+    throw new BadRequestException(
+      `${label} must be a valid ISO-8601 timestamp with timezone (2000..2100)`,
+    );
   }
-  return new Date(ms).toISOString();
+  return new Date(Date.parse(s)).toISOString();
 }
 
 function validateProofPhotoUrl(raw: unknown): string {
-  const cleaned = sanitizeRequiredText(raw, 'proofPhoto.url', 1024);
+  const cleaned = sanitizeRequiredText(raw, 'proofPhoto.url', 1024, false);
   let parsed: URL;
   try {
     parsed = new URL(cleaned);
@@ -247,46 +342,54 @@ function validateProofPhotoUrl(raw: unknown): string {
   }
   if (
     bareHost === 'localhost' ||
+    bareHost.endsWith('.localhost') ||
     bareHost.endsWith('.local') ||
+    bareHost.endsWith('.localdomain') ||
     bareHost.endsWith('.internal') ||
+    bareHost.endsWith('.home.arpa') ||
     !bareHost.includes('.')
   ) {
     throw new BadRequestException('proofPhoto.url host must be a public FQDN');
+  }
+  const labels = bareHost.split('.');
+  if (labels.length < 2 || labels.some((lbl) => !DNS_LABEL_RE.test(lbl))) {
+    throw new BadRequestException('proofPhoto.url host contains invalid DNS labels');
+  }
+  const tld = labels[labels.length - 1];
+  if (tld.length < 2 || /^\d+$/.test(tld)) {
+    throw new BadRequestException('proofPhoto.url host must end with a valid non-numeric TLD');
   }
   return parsed.toString();
 }
 
 function validateSha256Hex(raw: unknown): string {
-  const cleaned = sanitizeRequiredText(raw, 'proofPhoto.sha256Hex', 64).toLowerCase();
-  if (!/^[a-f0-9]{64}$/.test(cleaned)) {
-    throw new BadRequestException('proofPhoto.sha256Hex must be a 64-character lowercase hex SHA-256 digest');
+  const cleaned = sanitizeRequiredText(raw, 'proofPhoto.sha256Hex', 64, false).toLowerCase();
+  if (!SHA256_RE.test(cleaned)) {
+    throw new BadRequestException(
+      'proofPhoto.sha256Hex must be a 64-character lowercase hex SHA-256 digest',
+    );
   }
   return cleaned;
 }
 
 function validateCrmAttribution(raw: unknown): QrCrmAttribution {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+  if (!isPlainRecord(raw)) {
     throw new BadRequestException('crmAttribution must be an object');
   }
-  const rec = raw as Record<string, unknown>;
-  const channel = rec.sourceChannel as QrSourceChannel;
+  const channel = raw.sourceChannel as QrSourceChannel;
   if (!ALLOWED_QR_CHANNELS.has(channel)) {
     throw new BadRequestException('crmAttribution.sourceChannel is invalid');
   }
-  const utmSource = sanitizeRequiredText(rec.utmSource, 'crmAttribution.utmSource', 120);
-  const utmCampaign = sanitizeRequiredText(rec.utmCampaign, 'crmAttribution.utmCampaign', 120);
+  const utmSource = sanitizeRequiredText(raw.utmSource, 'crmAttribution.utmSource', 120);
+  const utmCampaign = sanitizeRequiredText(raw.utmCampaign, 'crmAttribution.utmCampaign', 120);
   const referralPartner = sanitizeOptionalText(
-    rec.referralPartner,
+    raw.referralPartner,
     'crmAttribution.referralPartner',
     160,
   );
   return referralPartner !== null
     ? { sourceChannel: channel, utmSource, utmCampaign, referralPartner }
     : { sourceChannel: channel, utmSource, utmCampaign };
-}
-
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 function makeId(prefix: string): string {
@@ -304,224 +407,294 @@ function emptyStore(): DispatchQrStore {
   };
 }
 
-function parseStore(metaData: unknown): DispatchQrStore {
-  if (!isPlainRecord(metaData)) return emptyStore();
+function isNonEmptyStr(v: unknown): v is string {
+  return typeof v === 'string' && v.trim().length > 0;
+}
+
+function parseStore(metaData: unknown, expectedBusinessId: string): DispatchQrStore {
+  if (metaData === null || metaData === undefined) return emptyStore();
+  if (!isPlainRecord(metaData)) {
+    throw new ServiceUnavailableException(
+      'Business metadata is corrupted; refusing fail-open dispatch store fallback',
+    );
+  }
   const raw = metaData[STORE_KEY];
-  if (!isPlainRecord(raw)) return emptyStore();
+  if (raw === undefined || raw === null) return emptyStore();
+  if (
+    !isPlainRecord(raw) ||
+    hasForbiddenKeysDeep(raw) ||
+    raw.version !== 1 ||
+    !Array.isArray(raw.locations) ||
+    !Array.isArray(raw.crew) ||
+    !Array.isArray(raw.campaigns) ||
+    !Array.isArray(raw.jobs) ||
+    raw.locations.length > MAX_LOCATIONS ||
+    raw.crew.length > MAX_CREW ||
+    raw.campaigns.length > MAX_CAMPAIGNS ||
+    raw.jobs.length > MAX_JOBS ||
+    typeof raw.nextJobSequence !== 'number' ||
+    !Number.isSafeInteger(raw.nextJobSequence) ||
+    raw.nextJobSequence < 1
+  ) {
+    throw new ServiceUnavailableException(
+      'Stored dispatchQrBoard is corrupted; refusing fail-open fallback',
+    );
+  }
 
   const locations: DispatchLocation[] = [];
-  if (Array.isArray(raw.locations)) {
-    for (const item of raw.locations) {
-      if (
-        isPlainRecord(item) &&
-        typeof item.id === 'string' &&
-        typeof item.name === 'string' &&
-        typeof item.address === 'string' &&
-        typeof item.timezone === 'string' &&
-        typeof item.dailyCapacityCap === 'number' &&
-        Number.isInteger(item.dailyCapacityCap) &&
-        item.dailyCapacityCap >= 1 &&
-        typeof item.slotDurationMinutes === 'number' &&
-        Number.isInteger(item.slotDurationMinutes) &&
-        item.slotDurationMinutes >= 15 &&
-        typeof item.active === 'boolean' &&
-        typeof item.createdAt === 'string' &&
-        typeof item.updatedAt === 'string'
-      ) {
-        locations.push({
-          id: item.id,
-          name: item.name,
-          address: item.address,
-          timezone: item.timezone,
-          dailyCapacityCap: item.dailyCapacityCap,
-          slotDurationMinutes: item.slotDurationMinutes,
-          active: item.active,
-          createdAt: item.createdAt,
-          updatedAt: item.updatedAt,
-        });
-      }
+  for (const item of raw.locations) {
+    if (
+      !isPlainRecord(item) ||
+      !isNonEmptyStr(item.id) ||
+      !isNonEmptyStr(item.name) ||
+      !isNonEmptyStr(item.address) ||
+      !isNonEmptyStr(item.timezone) ||
+      typeof item.dailyCapacityCap !== 'number' ||
+      !Number.isInteger(item.dailyCapacityCap) ||
+      item.dailyCapacityCap < 1 ||
+      item.dailyCapacityCap > 500 ||
+      typeof item.slotDurationMinutes !== 'number' ||
+      !Number.isInteger(item.slotDurationMinutes) ||
+      item.slotDurationMinutes < 15 ||
+      item.slotDurationMinutes > 480 ||
+      typeof item.active !== 'boolean' ||
+      !isNonEmptyStr(item.createdAt) ||
+      !isNonEmptyStr(item.updatedAt)
+    ) {
+      throw new ServiceUnavailableException(
+        'Stored dispatchQrBoard.locations contains a corrupted record',
+      );
     }
+    locations.push({
+      id: item.id,
+      name: item.name,
+      address: item.address,
+      timezone: item.timezone,
+      dailyCapacityCap: item.dailyCapacityCap,
+      slotDurationMinutes: item.slotDurationMinutes,
+      active: item.active,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+    });
   }
 
   const crew: DispatchCrewMember[] = [];
-  if (Array.isArray(raw.crew)) {
-    for (const item of raw.crew) {
-      if (
-        isPlainRecord(item) &&
-        typeof item.id === 'string' &&
-        typeof item.name === 'string' &&
-        ALLOWED_CREW_ROLES.has(item.role as CrewRole) &&
-        Array.isArray(item.locationIds) &&
-        item.locationIds.every((lid) => typeof lid === 'string') &&
-        typeof item.maxJobsPerDay === 'number' &&
-        Number.isInteger(item.maxJobsPerDay) &&
-        item.maxJobsPerDay >= 1 &&
-        typeof item.active === 'boolean' &&
-        typeof item.createdAt === 'string' &&
-        typeof item.updatedAt === 'string'
-      ) {
-        crew.push({
-          id: item.id,
-          name: item.name,
-          role: item.role as CrewRole,
-          locationIds: [...(item.locationIds as string[])],
-          maxJobsPerDay: item.maxJobsPerDay,
-          active: item.active,
-          createdAt: item.createdAt,
-          updatedAt: item.updatedAt,
-        });
-      }
+  for (const item of raw.crew) {
+    if (
+      !isPlainRecord(item) ||
+      !isNonEmptyStr(item.id) ||
+      !isNonEmptyStr(item.name) ||
+      !ALLOWED_CREW_ROLES.has(item.role as CrewRole) ||
+      !Array.isArray(item.locationIds) ||
+      item.locationIds.length === 0 ||
+      item.locationIds.length > MAX_LOCATIONS ||
+      !item.locationIds.every((lid) => isNonEmptyStr(lid)) ||
+      typeof item.maxJobsPerDay !== 'number' ||
+      !Number.isInteger(item.maxJobsPerDay) ||
+      item.maxJobsPerDay < 1 ||
+      item.maxJobsPerDay > 50 ||
+      typeof item.active !== 'boolean' ||
+      !isNonEmptyStr(item.createdAt) ||
+      !isNonEmptyStr(item.updatedAt)
+    ) {
+      throw new ServiceUnavailableException(
+        'Stored dispatchQrBoard.crew contains a corrupted record',
+      );
     }
+    crew.push({
+      id: item.id,
+      name: item.name,
+      role: item.role as CrewRole,
+      locationIds: [...(item.locationIds as string[])],
+      maxJobsPerDay: item.maxJobsPerDay,
+      active: item.active,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+    });
   }
 
   const campaigns: QrBookingCampaign[] = [];
-  if (Array.isArray(raw.campaigns)) {
-    for (const item of raw.campaigns) {
-      if (
-        isPlainRecord(item) &&
-        typeof item.id === 'string' &&
-        typeof item.locationId === 'string' &&
-        typeof item.code === 'string' &&
-        typeof item.label === 'string' &&
-        typeof item.serviceType === 'string' &&
-        (item.dailyCapOverride === null ||
-          (typeof item.dailyCapOverride === 'number' && Number.isInteger(item.dailyCapOverride))) &&
-        isPlainRecord(item.crmAttribution) &&
-        ALLOWED_QR_CHANNELS.has(item.crmAttribution.sourceChannel as QrSourceChannel) &&
-        typeof item.crmAttribution.utmSource === 'string' &&
-        typeof item.crmAttribution.utmCampaign === 'string' &&
-        typeof item.active === 'boolean' &&
-        (item.expiresAt === null || typeof item.expiresAt === 'string') &&
-        typeof item.createdAt === 'string' &&
-        typeof item.updatedAt === 'string'
-      ) {
-        const attr: QrCrmAttribution = {
-          sourceChannel: item.crmAttribution.sourceChannel as QrSourceChannel,
-          utmSource: item.crmAttribution.utmSource,
-          utmCampaign: item.crmAttribution.utmCampaign,
-          ...(typeof item.crmAttribution.referralPartner === 'string'
-            ? { referralPartner: item.crmAttribution.referralPartner }
-            : {}),
-        };
-        campaigns.push({
-          id: item.id,
-          locationId: item.locationId,
-          code: item.code,
-          label: item.label,
-          serviceType: item.serviceType,
-          dailyCapOverride: item.dailyCapOverride,
-          crmAttribution: attr,
-          active: item.active,
-          expiresAt: item.expiresAt,
-          createdAt: item.createdAt,
-          updatedAt: item.updatedAt,
-        });
-      }
+  for (const item of raw.campaigns) {
+    if (
+      !isPlainRecord(item) ||
+      !isNonEmptyStr(item.id) ||
+      !isNonEmptyStr(item.locationId) ||
+      !isNonEmptyStr(item.code) ||
+      !CAMPAIGN_CODE_RE.test(item.code) ||
+      !isNonEmptyStr(item.label) ||
+      !isNonEmptyStr(item.serviceType) ||
+      (item.dailyCapOverride !== null &&
+        (typeof item.dailyCapOverride !== 'number' ||
+          !Number.isInteger(item.dailyCapOverride) ||
+          item.dailyCapOverride < 1 ||
+          item.dailyCapOverride > 500)) ||
+      !isPlainRecord(item.crmAttribution) ||
+      !ALLOWED_QR_CHANNELS.has(item.crmAttribution.sourceChannel as QrSourceChannel) ||
+      !isNonEmptyStr(item.crmAttribution.utmSource) ||
+      !isNonEmptyStr(item.crmAttribution.utmCampaign) ||
+      typeof item.active !== 'boolean' ||
+      (item.expiresAt !== null &&
+        (typeof item.expiresAt !== 'string' || !isValidStrictIsoTimestamp(item.expiresAt))) ||
+      !isNonEmptyStr(item.createdAt) ||
+      !isNonEmptyStr(item.updatedAt)
+    ) {
+      throw new ServiceUnavailableException(
+        'Stored dispatchQrBoard.campaigns contains a corrupted record',
+      );
     }
+    const attr: QrCrmAttribution = {
+      sourceChannel: item.crmAttribution.sourceChannel as QrSourceChannel,
+      utmSource: item.crmAttribution.utmSource,
+      utmCampaign: item.crmAttribution.utmCampaign,
+      ...(typeof item.crmAttribution.referralPartner === 'string'
+        ? { referralPartner: item.crmAttribution.referralPartner }
+        : {}),
+    };
+    campaigns.push({
+      id: item.id,
+      locationId: item.locationId,
+      code: item.code,
+      label: item.label,
+      serviceType: item.serviceType,
+      dailyCapOverride: item.dailyCapOverride,
+      crmAttribution: attr,
+      active: item.active,
+      expiresAt: item.expiresAt,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+    });
   }
 
   const jobs: DispatchJob[] = [];
-  if (Array.isArray(raw.jobs)) {
-    for (const item of raw.jobs) {
-      if (
-        isPlainRecord(item) &&
-        typeof item.id === 'string' &&
-        typeof item.jobNumber === 'string' &&
-        typeof item.businessId === 'string' &&
-        typeof item.locationId === 'string' &&
-        (item.crewMemberId === null || typeof item.crewMemberId === 'string') &&
-        typeof item.serviceDate === 'string' &&
-        typeof item.slotStart === 'string' &&
-        typeof item.slotEnd === 'string' &&
-        typeof item.customerName === 'string' &&
-        (item.contactId === null || typeof item.contactId === 'string') &&
-        typeof item.serviceType === 'string' &&
-        (item.source === 'INTERNAL' || item.source === 'QR_BOOKING') &&
-        (item.qrCampaignId === null || typeof item.qrCampaignId === 'string') &&
-        ALLOWED_JOB_STATUSES.has(item.status as DispatchJobStatus) &&
-        Array.isArray(item.proofPhotos) &&
-        typeof item.rescheduleCount === 'number' &&
-        Number.isInteger(item.rescheduleCount) &&
-        typeof item.createdAt === 'string' &&
-        typeof item.updatedAt === 'string'
-      ) {
-        const photos: ProofPhotoEvidence[] = [];
-        for (const p of item.proofPhotos) {
-          if (
-            isPlainRecord(p) &&
-            typeof p.id === 'string' &&
-            typeof p.url === 'string' &&
-            typeof p.caption === 'string' &&
-            typeof p.sha256Hex === 'string' &&
-            typeof p.capturedAt === 'string' &&
-            typeof p.capturedByUserId === 'string'
-          ) {
-            photos.push({
-              id: p.id,
-              url: p.url,
-              caption: p.caption,
-              sha256Hex: p.sha256Hex,
-              capturedAt: p.capturedAt,
-              capturedByUserId: p.capturedByUserId,
-            });
-          }
-        }
-        let attr: QrCrmAttribution | null = null;
-        if (
-          isPlainRecord(item.crmAttribution) &&
-          ALLOWED_QR_CHANNELS.has(item.crmAttribution.sourceChannel as QrSourceChannel) &&
-          typeof item.crmAttribution.utmSource === 'string' &&
-          typeof item.crmAttribution.utmCampaign === 'string'
-        ) {
-          attr = {
-            sourceChannel: item.crmAttribution.sourceChannel as QrSourceChannel,
-            utmSource: item.crmAttribution.utmSource,
-            utmCampaign: item.crmAttribution.utmCampaign,
-            ...(typeof item.crmAttribution.referralPartner === 'string'
-              ? { referralPartner: item.crmAttribution.referralPartner }
-              : {}),
-          };
-        }
-        jobs.push({
-          id: item.id,
-          jobNumber: item.jobNumber,
-          businessId: item.businessId,
-          locationId: item.locationId,
-          crewMemberId: item.crewMemberId,
-          serviceDate: item.serviceDate,
-          slotStart: item.slotStart,
-          slotEnd: item.slotEnd,
-          customerName: item.customerName,
-          contactId: item.contactId,
-          serviceType: item.serviceType,
-          source: item.source,
-          qrCampaignId: item.qrCampaignId,
-          crmAttribution: attr,
-          status: item.status as DispatchJobStatus,
-          proofPhotos: photos,
-          completionNotes: typeof item.completionNotes === 'string' ? item.completionNotes : null,
-          incompleteReason: typeof item.incompleteReason === 'string' ? item.incompleteReason : null,
-          rescheduledToJobId:
-            typeof item.rescheduledToJobId === 'string' ? item.rescheduledToJobId : null,
-          rescheduledFromJobId:
-            typeof item.rescheduledFromJobId === 'string' ? item.rescheduledFromJobId : null,
-          rescheduleCount: item.rescheduleCount,
-          createdAt: item.createdAt,
-          updatedAt: item.updatedAt,
-          completedAt: typeof item.completedAt === 'string' ? item.completedAt : null,
-        });
-      }
+  for (const item of raw.jobs) {
+    const startMin = typeof item === 'object' && item !== null && typeof (item as Record<string, unknown>).slotStart === 'string'
+      ? parseClockMinutesStrict((item as Record<string, unknown>).slotStart as string)
+      : null;
+    const endMin = typeof item === 'object' && item !== null && typeof (item as Record<string, unknown>).slotEnd === 'string'
+      ? parseClockMinutesStrict((item as Record<string, unknown>).slotEnd as string)
+      : null;
+
+    if (
+      !isPlainRecord(item) ||
+      !isNonEmptyStr(item.id) ||
+      !isNonEmptyStr(item.jobNumber) ||
+      item.businessId !== expectedBusinessId ||
+      !isNonEmptyStr(item.locationId) ||
+      (item.crewMemberId !== null && !isNonEmptyStr(item.crewMemberId)) ||
+      typeof item.serviceDate !== 'string' ||
+      !isValidCalendarDateString(item.serviceDate) ||
+      startMin === null ||
+      endMin === null ||
+      endMin <= startMin ||
+      !isNonEmptyStr(item.customerName) ||
+      (item.contactId !== null && !isNonEmptyStr(item.contactId)) ||
+      !isNonEmptyStr(item.serviceType) ||
+      (item.source !== 'INTERNAL' && item.source !== 'QR_BOOKING') ||
+      (item.qrCampaignId !== null && !isNonEmptyStr(item.qrCampaignId)) ||
+      !ALLOWED_JOB_STATUSES.has(item.status as DispatchJobStatus) ||
+      !Array.isArray(item.proofPhotos) ||
+      item.proofPhotos.length > MAX_PROOF_PHOTOS_PER_JOB ||
+      typeof item.rescheduleCount !== 'number' ||
+      !Number.isInteger(item.rescheduleCount) ||
+      item.rescheduleCount < 0 ||
+      item.rescheduleCount > MAX_RESCHEDULE_ATTEMPTS ||
+      (item.completionNotes !== null && typeof item.completionNotes !== 'string') ||
+      (item.incompleteReason !== null && typeof item.incompleteReason !== 'string') ||
+      (item.rescheduledToJobId !== null && !isNonEmptyStr(item.rescheduledToJobId)) ||
+      (item.rescheduledFromJobId !== null && !isNonEmptyStr(item.rescheduledFromJobId)) ||
+      !isNonEmptyStr(item.createdAt) ||
+      !isNonEmptyStr(item.updatedAt) ||
+      (item.completedAt !== null && typeof item.completedAt !== 'string')
+    ) {
+      throw new ServiceUnavailableException(
+        'Stored dispatchQrBoard.jobs contains a corrupted or cross-tenant record',
+      );
     }
+
+    const photos: ProofPhotoEvidence[] = [];
+    for (const p of item.proofPhotos) {
+      if (
+        !isPlainRecord(p) ||
+        !isNonEmptyStr(p.id) ||
+        !isNonEmptyStr(p.url) ||
+        !isNonEmptyStr(p.caption) ||
+        typeof p.sha256Hex !== 'string' ||
+        !SHA256_RE.test(p.sha256Hex) ||
+        !isNonEmptyStr(p.capturedAt) ||
+        !isNonEmptyStr(p.capturedByUserId)
+      ) {
+        throw new ServiceUnavailableException(
+          'Stored dispatchQrBoard.jobs.proofPhotos contains a corrupted record',
+        );
+      }
+      photos.push({
+        id: p.id,
+        url: p.url,
+        caption: p.caption,
+        sha256Hex: p.sha256Hex,
+        capturedAt: p.capturedAt,
+        capturedByUserId: p.capturedByUserId,
+      });
+    }
+
+    let attr: QrCrmAttribution | null = null;
+    if (item.crmAttribution !== null) {
+      if (
+        !isPlainRecord(item.crmAttribution) ||
+        !ALLOWED_QR_CHANNELS.has(item.crmAttribution.sourceChannel as QrSourceChannel) ||
+        !isNonEmptyStr(item.crmAttribution.utmSource) ||
+        !isNonEmptyStr(item.crmAttribution.utmCampaign)
+      ) {
+        throw new ServiceUnavailableException(
+          'Stored dispatchQrBoard.jobs.crmAttribution is corrupted',
+        );
+      }
+      attr = {
+        sourceChannel: item.crmAttribution.sourceChannel as QrSourceChannel,
+        utmSource: item.crmAttribution.utmSource,
+        utmCampaign: item.crmAttribution.utmCampaign,
+        ...(typeof item.crmAttribution.referralPartner === 'string'
+          ? { referralPartner: item.crmAttribution.referralPartner }
+          : {}),
+      };
+    }
+
+    jobs.push({
+      id: item.id,
+      jobNumber: item.jobNumber,
+      businessId: expectedBusinessId,
+      locationId: item.locationId,
+      crewMemberId: item.crewMemberId,
+      serviceDate: item.serviceDate,
+      slotStart: item.slotStart as string,
+      slotEnd: item.slotEnd as string,
+      customerName: item.customerName,
+      contactId: item.contactId,
+      serviceType: item.serviceType,
+      source: item.source,
+      qrCampaignId: item.qrCampaignId,
+      crmAttribution: attr,
+      status: item.status as DispatchJobStatus,
+      proofPhotos: photos,
+      completionNotes: item.completionNotes,
+      incompleteReason: item.incompleteReason,
+      rescheduledToJobId: item.rescheduledToJobId,
+      rescheduledFromJobId: item.rescheduledFromJobId,
+      rescheduleCount: item.rescheduleCount,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+      completedAt: item.completedAt,
+    });
   }
 
-  const nextJobSequence =
-    typeof raw.nextJobSequence === 'number' &&
-    Number.isInteger(raw.nextJobSequence) &&
-    raw.nextJobSequence >= 1
-      ? raw.nextJobSequence
-      : jobs.length + 1;
-
-  return { version: 1, locations, crew, campaigns, jobs, nextJobSequence };
+  return {
+    version: 1,
+    locations,
+    crew,
+    campaigns,
+    jobs,
+    nextJobSequence: raw.nextJobSequence,
+  };
 }
 
 @Injectable()
@@ -530,19 +703,22 @@ export class DispatchQrService {
 
   private async mutateStore<T>(
     businessId: string,
-    mutator: (store: DispatchQrStore) => T,
+    mutator: (store: DispatchQrStore, nowDate: Date, nowIso: string) => T,
   ): Promise<T> {
+    const cleanBusinessId = sanitizeRequiredText(businessId, 'businessId', 120, false);
     return this.prisma.client.$transaction(async (tx) => {
-      const business = await lockBusinessMeta(tx, businessId);
+      const business = await lockBusinessMeta(tx, cleanBusinessId);
       if (!business) {
-        throw new NotFoundException(`Business ${businessId} not found`);
+        throw new NotFoundException(`Business ${cleanBusinessId} not found`);
       }
+      const store = parseStore(business.metaData, cleanBusinessId);
       const existingMeta =
         (business.metaData as Record<string, unknown> | null) ?? {};
-      const store = parseStore(existingMeta);
-      const result = mutator(store);
+      const nowDate = new Date();
+      const nowIso = nowDate.toISOString();
+      const result = mutator(store, nowDate, nowIso);
       await tx.business.update({
-        where: { id: businessId },
+        where: { id: cleanBusinessId },
         data: {
           metaData: {
             ...existingMeta,
@@ -555,24 +731,22 @@ export class DispatchQrService {
   }
 
   private async readStore(businessId: string): Promise<DispatchQrStore> {
+    const cleanBusinessId = sanitizeRequiredText(businessId, 'businessId', 120, false);
     const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
+      where: { id: cleanBusinessId },
       select: { metaData: true },
     });
     if (!business) {
-      throw new NotFoundException(`Business ${businessId} not found`);
+      throw new NotFoundException(`Business ${cleanBusinessId} not found`);
     }
-    return parseStore(business.metaData);
+    return parseStore(business.metaData, cleanBusinessId);
   }
 
-  private assertLocationCapacityAndCrewAvailable(
+  private assertLocationCapacityAvailable(
     store: DispatchQrStore,
     params: {
       location: DispatchLocation;
       serviceDate: string;
-      slotStart: string;
-      slotEnd: string;
-      crewMemberId: string | null;
       excludeJobId?: string;
     },
   ): void {
@@ -588,40 +762,78 @@ export class DispatchQrService {
         `Location "${params.location.name}" has reached its daily capacity cap (${params.location.dailyCapacityCap}) for ${params.serviceDate}`,
       );
     }
+  }
 
-    if (params.crewMemberId !== null) {
-      const crewMember = store.crew.find((c) => c.id === params.crewMemberId);
-      if (!crewMember) {
-        throw new NotFoundException(`Crew member ${params.crewMemberId} not found`);
-      }
-      if (!crewMember.active) {
-        throw new BadRequestException(`Crew member "${crewMember.name}" is inactive`);
-      }
-      if (!crewMember.locationIds.includes(params.location.id)) {
-        throw new BadRequestException(
-          `Crew member "${crewMember.name}" is not eligible for location "${params.location.name}"`,
-        );
-      }
-
-      const crewDayJobs = store.jobs.filter(
-        (j) =>
-          j.id !== params.excludeJobId &&
-          j.crewMemberId === crewMember.id &&
-          j.serviceDate === params.serviceDate &&
-          ACTIVE_CAPACITY_STATUSES.has(j.status),
+  private assertCrewAvailable(
+    store: DispatchQrStore,
+    params: {
+      location: DispatchLocation;
+      serviceDate: string;
+      slotStart: string;
+      slotEnd: string;
+      crewMemberId: string | null;
+      excludeJobId?: string;
+    },
+  ): void {
+    if (params.crewMemberId === null) return;
+    const crewMember = store.crew.find((c) => c.id === params.crewMemberId);
+    if (!crewMember) {
+      throw new NotFoundException(`Crew member ${params.crewMemberId} not found`);
+    }
+    if (!crewMember.active) {
+      throw new BadRequestException(`Crew member "${crewMember.name}" is inactive`);
+    }
+    if (!crewMember.locationIds.includes(params.location.id)) {
+      throw new BadRequestException(
+        `Crew member "${crewMember.name}" is not eligible for location "${params.location.name}"`,
       );
-      if (crewDayJobs.length >= crewMember.maxJobsPerDay) {
+    }
+
+    const crewDayJobs = store.jobs.filter(
+      (j) =>
+        j.id !== params.excludeJobId &&
+        j.crewMemberId === crewMember.id &&
+        j.serviceDate === params.serviceDate &&
+        ACTIVE_CAPACITY_STATUSES.has(j.status),
+    );
+    if (crewDayJobs.length >= crewMember.maxJobsPerDay) {
+      throw new ConflictException(
+        `Crew member "${crewMember.name}" has reached maxJobsPerDay (${crewMember.maxJobsPerDay}) on ${params.serviceDate}`,
+      );
+    }
+    for (const existing of crewDayJobs) {
+      if (slotsOverlap(params.slotStart, params.slotEnd, existing.slotStart, existing.slotEnd)) {
         throw new ConflictException(
-          `Crew member "${crewMember.name}" has reached maxJobsPerDay (${crewMember.maxJobsPerDay}) on ${params.serviceDate}`,
+          `Crew member "${crewMember.name}" already has an overlapping job (${existing.jobNumber}: ${existing.slotStart}-${existing.slotEnd}) on ${params.serviceDate}`,
         );
       }
-      for (const existing of crewDayJobs) {
-        if (slotsOverlap(params.slotStart, params.slotEnd, existing.slotStart, existing.slotEnd)) {
-          throw new ConflictException(
-            `Crew member "${crewMember.name}" already has an overlapping job (${existing.jobNumber}: ${existing.slotStart}-${existing.slotEnd}) on ${params.serviceDate}`,
-          );
-        }
-      }
+    }
+  }
+
+  private assertCampaignDailyCapAvailable(
+    store: DispatchQrStore,
+    params: {
+      campaign: QrBookingCampaign;
+      location: DispatchLocation;
+      serviceDate: string;
+      excludeJobId?: string;
+    },
+  ): void {
+    const effectiveCampaignCap =
+      params.campaign.dailyCapOverride !== null
+        ? Math.min(params.campaign.dailyCapOverride, params.location.dailyCapacityCap)
+        : params.location.dailyCapacityCap;
+    const campaignDayCount = store.jobs.filter(
+      (j) =>
+        j.id !== params.excludeJobId &&
+        j.qrCampaignId === params.campaign.id &&
+        j.serviceDate === params.serviceDate &&
+        ACTIVE_CAPACITY_STATUSES.has(j.status),
+    ).length;
+    if (campaignDayCount >= effectiveCampaignCap) {
+      throw new ConflictException(
+        `QR campaign "${params.campaign.code}" has reached its daily booking cap (${effectiveCampaignCap}) for ${params.serviceDate}`,
+      );
     }
   }
 
@@ -636,9 +848,16 @@ export class DispatchQrService {
     businessId: string,
     input: UpsertLocationInput,
   ): Promise<DispatchLocation> {
+    if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
+      throw new BadRequestException('location payload must be a plain JSON object');
+    }
+    const existingId =
+      input.id === undefined || input.id === null
+        ? null
+        : sanitizeRequiredText(input.id, 'id', 64, false);
     const name = sanitizeRequiredText(input.name, 'name', 120);
     const address = sanitizeRequiredText(input.address, 'address', 240);
-    const timezone = sanitizeRequiredText(input.timezone, 'timezone', 64);
+    const timezone = validateIanaTimezone(input.timezone);
     const dailyCapacityCap = parseIntRange(input.dailyCapacityCap, 'dailyCapacityCap', 1, 500);
     const slotDurationMinutes = parseIntRange(
       input.slotDurationMinutes,
@@ -646,14 +865,13 @@ export class DispatchQrService {
       15,
       480,
     );
-    const active = input.active === undefined ? true : Boolean(input.active);
-    const now = new Date().toISOString();
+    const active = parseStrictBoolean(input.active, 'active', true);
 
-    return this.mutateStore(businessId, (store) => {
-      if (input.id) {
-        const existing = store.locations.find((l) => l.id === input.id);
+    return this.mutateStore(businessId, (store, _nowDate, now) => {
+      if (existingId !== null) {
+        const existing = store.locations.find((l) => l.id === existingId);
         if (!existing) {
-          throw new NotFoundException(`Dispatch location ${input.id} not found`);
+          throw new NotFoundException(`Dispatch location ${existingId} not found`);
         }
         existing.name = name;
         existing.address = address;
@@ -662,6 +880,17 @@ export class DispatchQrService {
         existing.slotDurationMinutes = slotDurationMinutes;
         existing.active = active;
         existing.updatedAt = now;
+        // Clamp any campaigns at this location whose override exceeds the new cap
+        for (const camp of store.campaigns) {
+          if (
+            camp.locationId === existing.id &&
+            camp.dailyCapOverride !== null &&
+            camp.dailyCapOverride > dailyCapacityCap
+          ) {
+            camp.dailyCapOverride = dailyCapacityCap;
+            camp.updatedAt = now;
+          }
+        }
         return { ...existing };
       }
       if (store.locations.length >= MAX_LOCATIONS) {
@@ -687,6 +916,13 @@ export class DispatchQrService {
     businessId: string,
     input: UpsertCrewMemberInput,
   ): Promise<DispatchCrewMember> {
+    if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
+      throw new BadRequestException('crewMember payload must be a plain JSON object');
+    }
+    const existingId =
+      input.id === undefined || input.id === null
+        ? null
+        : sanitizeRequiredText(input.id, 'id', 64, false);
     const name = sanitizeRequiredText(input.name, 'name', 120);
     if (!ALLOWED_CREW_ROLES.has(input.role)) {
       throw new BadRequestException('Invalid crew role');
@@ -694,24 +930,26 @@ export class DispatchQrService {
     if (!Array.isArray(input.locationIds) || input.locationIds.length === 0) {
       throw new BadRequestException('locationIds must contain at least one location ID');
     }
+    if (input.locationIds.length > MAX_LOCATIONS) {
+      throw new BadRequestException(`locationIds cannot exceed ${MAX_LOCATIONS} entries`);
+    }
     const dedupedLocationIds = Array.from(
-      new Set(input.locationIds.map((id) => sanitizeRequiredText(id, 'locationId', 64))),
+      new Set(input.locationIds.map((id) => sanitizeRequiredText(id, 'locationId', 64, false))),
     );
     const maxJobsPerDay = parseIntRange(input.maxJobsPerDay, 'maxJobsPerDay', 1, 50);
-    const active = input.active === undefined ? true : Boolean(input.active);
-    const now = new Date().toISOString();
+    const active = parseStrictBoolean(input.active, 'active', true);
 
-    return this.mutateStore(businessId, (store) => {
+    return this.mutateStore(businessId, (store, _nowDate, now) => {
       const validIds = new Set(store.locations.map((l) => l.id));
       for (const lid of dedupedLocationIds) {
         if (!validIds.has(lid)) {
           throw new BadRequestException(`Unknown dispatch location ${lid}`);
         }
       }
-      if (input.id) {
-        const existing = store.crew.find((c) => c.id === input.id);
+      if (existingId !== null) {
+        const existing = store.crew.find((c) => c.id === existingId);
         if (!existing) {
-          throw new NotFoundException(`Crew member ${input.id} not found`);
+          throw new NotFoundException(`Crew member ${existingId} not found`);
         }
         existing.name = name;
         existing.role = input.role;
@@ -743,12 +981,15 @@ export class DispatchQrService {
     businessId: string,
     input: CreateQrCampaignInput,
   ): Promise<QrBookingCampaign> {
-    const locationId = sanitizeRequiredText(input.locationId, 'locationId', 64);
+    if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
+      throw new BadRequestException('qrCampaign payload must be a plain JSON object');
+    }
+    const locationId = sanitizeRequiredText(input.locationId, 'locationId', 64, false);
     const code = sanitizeToken(input.code, 'code', 64);
     const label = sanitizeRequiredText(input.label, 'label', 140);
     const serviceType = sanitizeRequiredText(input.serviceType, 'serviceType', 80);
     const crmAttribution = validateCrmAttribution(input.crmAttribution);
-    const active = input.active === undefined ? true : Boolean(input.active);
+    const active = parseStrictBoolean(input.active, 'active', true);
     const expiresAt =
       input.expiresAt === undefined || input.expiresAt === null || input.expiresAt === ''
         ? null
@@ -757,9 +998,8 @@ export class DispatchQrService {
       input.dailyCapOverride === undefined || input.dailyCapOverride === null
         ? null
         : parseIntRange(input.dailyCapOverride, 'dailyCapOverride', 1, 500);
-    const now = new Date().toISOString();
 
-    return this.mutateStore(businessId, (store) => {
+    return this.mutateStore(businessId, (store, _nowDate, now) => {
       if (store.campaigns.length >= MAX_CAMPAIGNS) {
         throw new BadRequestException(`Maximum of ${MAX_CAMPAIGNS} QR campaigns reached`);
       }
@@ -797,16 +1037,19 @@ export class DispatchQrService {
     businessId: string,
     input: CreateDispatchJobInput,
   ): Promise<DispatchJob> {
-    const locationId = sanitizeRequiredText(input.locationId, 'locationId', 64);
-    const crewMemberId = sanitizeOptionalText(input.crewMemberId, 'crewMemberId', 64);
+    if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
+      throw new BadRequestException('dispatchJob payload must be a plain JSON object');
+    }
+    const cleanBusinessId = sanitizeRequiredText(businessId, 'businessId', 120, false);
+    const locationId = sanitizeRequiredText(input.locationId, 'locationId', 64, false);
+    const crewMemberId = sanitizeOptionalText(input.crewMemberId, 'crewMemberId', 64, false);
     const serviceDate = validateServiceDate(input.serviceDate);
     const window = validateSlotWindow(input.slotStart, input.slotEnd);
     const customerName = sanitizeRequiredText(input.customerName, 'customerName', 160);
-    const contactId = sanitizeOptionalText(input.contactId, 'contactId', 64);
+    const contactId = sanitizeOptionalText(input.contactId, 'contactId', 64, false);
     const serviceType = sanitizeRequiredText(input.serviceType, 'serviceType', 80);
-    const now = new Date().toISOString();
 
-    return this.mutateStore(businessId, (store) => {
+    return this.mutateStore(cleanBusinessId, (store, _nowDate, now) => {
       if (store.jobs.length >= MAX_JOBS) {
         throw new BadRequestException(`Maximum of ${MAX_JOBS} dispatch jobs reached`);
       }
@@ -814,7 +1057,8 @@ export class DispatchQrService {
       if (!location || !location.active) {
         throw new NotFoundException(`Active dispatch location ${locationId} not found`);
       }
-      this.assertLocationCapacityAndCrewAvailable(store, {
+      this.assertLocationCapacityAvailable(store, { location, serviceDate });
+      this.assertCrewAvailable(store, {
         location,
         serviceDate,
         slotStart: window.slotStart,
@@ -825,7 +1069,7 @@ export class DispatchQrService {
       const job: DispatchJob = {
         id: makeId('job'),
         jobNumber: this.allocateJobNumber(store, serviceDate),
-        businessId,
+        businessId: cleanBusinessId,
         locationId: location.id,
         crewMemberId,
         serviceDate,
@@ -857,16 +1101,18 @@ export class DispatchQrService {
     businessId: string,
     input: SubmitQrBookingInput,
   ): Promise<DispatchJob> {
+    if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
+      throw new BadRequestException('qrBooking payload must be a plain JSON object');
+    }
+    const cleanBusinessId = sanitizeRequiredText(businessId, 'businessId', 120, false);
     const campaignCode = sanitizeToken(input.campaignCode, 'campaignCode', 64);
     const serviceDate = validateServiceDate(input.serviceDate);
     const window = validateSlotWindow(input.slotStart, input.slotEnd);
     const customerName = sanitizeRequiredText(input.customerName, 'customerName', 160);
-    const contactId = sanitizeOptionalText(input.contactId, 'contactId', 64);
-    const crewMemberId = sanitizeOptionalText(input.crewMemberId, 'crewMemberId', 64);
-    const nowDate = new Date();
-    const nowIso = nowDate.toISOString();
+    const contactId = sanitizeOptionalText(input.contactId, 'contactId', 64, false);
+    const crewMemberId = sanitizeOptionalText(input.crewMemberId, 'crewMemberId', 64, false);
 
-    return this.mutateStore(businessId, (store) => {
+    return this.mutateStore(cleanBusinessId, (store, nowDate, nowIso) => {
       if (store.jobs.length >= MAX_JOBS) {
         throw new BadRequestException(`Maximum of ${MAX_JOBS} dispatch jobs reached`);
       }
@@ -877,31 +1123,24 @@ export class DispatchQrService {
       if (!campaign.active) {
         throw new ForbiddenException(`QR booking campaign "${campaignCode}" is inactive`);
       }
-      if (campaign.expiresAt !== null && Date.parse(campaign.expiresAt) <= nowDate.getTime()) {
-        throw new ForbiddenException(`QR booking campaign "${campaignCode}" has expired`);
+      if (campaign.expiresAt !== null) {
+        const expMs = Date.parse(campaign.expiresAt);
+        if (!Number.isFinite(expMs) || expMs <= nowDate.getTime()) {
+          throw new ForbiddenException(`QR booking campaign "${campaignCode}" has expired`);
+        }
       }
       const location = store.locations.find((l) => l.id === campaign.locationId);
       if (!location || !location.active) {
         throw new ForbiddenException('Campaign location is inactive or unavailable');
       }
 
-      const effectiveCampaignCap =
-        campaign.dailyCapOverride !== null
-          ? Math.min(campaign.dailyCapOverride, location.dailyCapacityCap)
-          : location.dailyCapacityCap;
-      const campaignDayCount = store.jobs.filter(
-        (j) =>
-          j.qrCampaignId === campaign.id &&
-          j.serviceDate === serviceDate &&
-          ACTIVE_CAPACITY_STATUSES.has(j.status),
-      ).length;
-      if (campaignDayCount >= effectiveCampaignCap) {
-        throw new ConflictException(
-          `QR campaign "${campaign.code}" has reached its daily booking cap (${effectiveCampaignCap}) for ${serviceDate}`,
-        );
-      }
-
-      this.assertLocationCapacityAndCrewAvailable(store, {
+      this.assertCampaignDailyCapAvailable(store, {
+        campaign,
+        location,
+        serviceDate,
+      });
+      this.assertLocationCapacityAvailable(store, { location, serviceDate });
+      this.assertCrewAvailable(store, {
         location,
         serviceDate,
         slotStart: window.slotStart,
@@ -912,7 +1151,7 @@ export class DispatchQrService {
       const job: DispatchJob = {
         id: makeId('job'),
         jobNumber: this.allocateJobNumber(store, serviceDate),
-        businessId,
+        businessId: cleanBusinessId,
         locationId: location.id,
         crewMemberId,
         serviceDate,
@@ -945,25 +1184,23 @@ export class DispatchQrService {
     jobId: string,
     crewMemberId: string,
   ): Promise<DispatchJob> {
-    const cleanJobId = sanitizeRequiredText(jobId, 'jobId', 64);
-    const cleanCrewId = sanitizeRequiredText(crewMemberId, 'crewMemberId', 64);
-    const now = new Date().toISOString();
+    const cleanJobId = sanitizeRequiredText(jobId, 'jobId', 64, false);
+    const cleanCrewId = sanitizeRequiredText(crewMemberId, 'crewMemberId', 64, false);
 
-    return this.mutateStore(businessId, (store) => {
+    return this.mutateStore(businessId, (store, _nowDate, now) => {
       const job = store.jobs.find((j) => j.id === cleanJobId);
       if (!job) {
         throw new NotFoundException(`Dispatch job ${cleanJobId} not found`);
       }
       if (job.status !== 'SCHEDULED' && job.status !== 'DISPATCHED') {
-        throw new ConflictException(
-          `Cannot assign crew to job in status ${job.status}`,
-        );
+        throw new ConflictException(`Cannot assign crew to job in status ${job.status}`);
       }
       const location = store.locations.find((l) => l.id === job.locationId);
       if (!location || !location.active) {
         throw new BadRequestException('Job location is inactive');
       }
-      this.assertLocationCapacityAndCrewAvailable(store, {
+      // Existing job is already booked at this location; only check crew eligibility, maxJobsPerDay & overlaps
+      this.assertCrewAvailable(store, {
         location,
         serviceDate: job.serviceDate,
         slotStart: job.slotStart,
@@ -984,9 +1221,17 @@ export class DispatchQrService {
     actorUserId: string,
     input: CompleteDispatchJobInput,
   ): Promise<DispatchJob> {
-    const cleanJobId = sanitizeRequiredText(jobId, 'jobId', 64);
-    const cleanActorId = sanitizeRequiredText(actorUserId, 'actorUserId', 128);
-    const completionNotes = sanitizeRequiredText(input.completionNotes, 'completionNotes', 2000);
+    if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
+      throw new BadRequestException('completeJob payload must be a plain JSON object');
+    }
+    const cleanJobId = sanitizeRequiredText(jobId, 'jobId', 64, false);
+    const cleanActorId = sanitizeRequiredText(actorUserId, 'actorUserId', 128, false);
+    const completionNotes = sanitizeRequiredText(
+      input.completionNotes,
+      'completionNotes',
+      2000,
+      true,
+    );
 
     if (!Array.isArray(input.proofPhotos) || input.proofPhotos.length === 0) {
       throw new BadRequestException('At least one proof-of-completion photo is required');
@@ -997,22 +1242,18 @@ export class DispatchQrService {
       );
     }
 
-    const now = new Date().toISOString();
-    const validatedPhotos: ProofPhotoEvidence[] = input.proofPhotos.map((p: ProofPhotoInput) => {
+    const parsedPhotos = input.proofPhotos.map((p: ProofPhotoInput) => {
       if (!isPlainRecord(p)) {
         throw new BadRequestException('Each proofPhoto entry must be an object');
       }
       return {
-        id: makeId('prf'),
         url: validateProofPhotoUrl(p.url),
         caption: sanitizeRequiredText(p.caption, 'proofPhoto.caption', 240),
         sha256Hex: validateSha256Hex(p.sha256Hex),
-        capturedAt: now,
-        capturedByUserId: cleanActorId,
       };
     });
 
-    return this.mutateStore(businessId, (store) => {
+    return this.mutateStore(businessId, (store, _nowDate, now) => {
       const job = store.jobs.find((j) => j.id === cleanJobId);
       if (!job) {
         throw new NotFoundException(`Dispatch job ${cleanJobId} not found`);
@@ -1023,7 +1264,14 @@ export class DispatchQrService {
       if (!job.crewMemberId) {
         throw new BadRequestException('A crew member must be assigned before completing a job');
       }
-      job.proofPhotos = validatedPhotos;
+      job.proofPhotos = parsedPhotos.map((p) => ({
+        id: makeId('prf'),
+        url: p.url,
+        caption: p.caption,
+        sha256Hex: p.sha256Hex,
+        capturedAt: now,
+        capturedByUserId: cleanActorId,
+      }));
       job.completionNotes = completionNotes;
       job.status = 'COMPLETED';
       job.completedAt = now;
@@ -1037,32 +1285,59 @@ export class DispatchQrService {
     jobId: string,
     input: MarkIncompleteAndRescheduleInput,
   ): Promise<{ originalJob: DispatchJob; rescheduledJob: DispatchJob | null }> {
-    const cleanJobId = sanitizeRequiredText(jobId, 'jobId', 64);
-    const incompleteReason = sanitizeRequiredText(input.incompleteReason, 'incompleteReason', 1000);
-    const now = new Date().toISOString();
+    if (!isPlainRecord(input) || hasForbiddenKeysDeep(input)) {
+      throw new BadRequestException('incompleteReschedule payload must be a plain JSON object');
+    }
+    const cleanBusinessId = sanitizeRequiredText(businessId, 'businessId', 120, false);
+    const cleanJobId = sanitizeRequiredText(jobId, 'jobId', 64, false);
+    const incompleteReason = sanitizeRequiredText(
+      input.incompleteReason,
+      'incompleteReason',
+      1000,
+      true,
+    );
 
-    const rescheduleSpec = input.rescheduleSlot
-      ? {
-          newServiceDate: validateServiceDate(input.rescheduleSlot.newServiceDate, 'newServiceDate'),
-          window: validateSlotWindow(
-            input.rescheduleSlot.newSlotStart,
-            input.rescheduleSlot.newSlotEnd,
-          ),
-          newCrewMemberId: sanitizeOptionalText(
-            input.rescheduleSlot.newCrewMemberId,
-            'newCrewMemberId',
-            64,
-          ),
-        }
-      : null;
+    let rescheduleSpec: {
+      newServiceDate: string;
+      window: { slotStart: string; slotEnd: string };
+      crewChange: 'INHERIT' | 'UNASSIGN' | 'ASSIGN';
+      newCrewMemberId: string | null;
+    } | null = null;
 
-    return this.mutateStore(businessId, (store) => {
+    if (input.rescheduleSlot !== undefined && input.rescheduleSlot !== null) {
+      if (!isPlainRecord(input.rescheduleSlot)) {
+        throw new BadRequestException('rescheduleSlot must be a JSON object');
+      }
+      const rawCrew = input.rescheduleSlot.newCrewMemberId;
+      let crewChange: 'INHERIT' | 'UNASSIGN' | 'ASSIGN' = 'INHERIT';
+      let newCrewMemberId: string | null = null;
+      if (rawCrew === null) {
+        crewChange = 'UNASSIGN';
+        newCrewMemberId = null;
+      } else if (rawCrew !== undefined) {
+        crewChange = 'ASSIGN';
+        newCrewMemberId = sanitizeRequiredText(rawCrew, 'newCrewMemberId', 64, false);
+      }
+      rescheduleSpec = {
+        newServiceDate: validateServiceDate(input.rescheduleSlot.newServiceDate, 'newServiceDate'),
+        window: validateSlotWindow(
+          input.rescheduleSlot.newSlotStart,
+          input.rescheduleSlot.newSlotEnd,
+        ),
+        crewChange,
+        newCrewMemberId,
+      };
+    }
+
+    return this.mutateStore(cleanBusinessId, (store, _nowDate, now) => {
       const job = store.jobs.find((j) => j.id === cleanJobId);
       if (!job) {
         throw new NotFoundException(`Dispatch job ${cleanJobId} not found`);
       }
       if (!RESCHEDULABLE_STATUSES.has(job.status)) {
-        throw new ConflictException(`Cannot mark job incomplete/reschedule from status ${job.status}`);
+        throw new ConflictException(
+          `Cannot mark job incomplete/reschedule from status ${job.status}`,
+        );
       }
 
       if (!rescheduleSpec) {
@@ -1087,11 +1362,41 @@ export class DispatchQrService {
       }
 
       const targetCrewId =
-        rescheduleSpec.newCrewMemberId !== null
-          ? rescheduleSpec.newCrewMemberId
-          : job.crewMemberId;
+        rescheduleSpec.crewChange === 'INHERIT'
+          ? job.crewMemberId
+          : rescheduleSpec.crewChange === 'UNASSIGN'
+            ? null
+            : rescheduleSpec.newCrewMemberId;
 
-      this.assertLocationCapacityAndCrewAvailable(store, {
+      if (
+        rescheduleSpec.newServiceDate === job.serviceDate &&
+        rescheduleSpec.window.slotStart === job.slotStart &&
+        rescheduleSpec.window.slotEnd === job.slotEnd &&
+        targetCrewId === job.crewMemberId
+      ) {
+        throw new BadRequestException(
+          'Reschedule target must change date, time window, or assigned crew',
+        );
+      }
+
+      if (job.qrCampaignId !== null) {
+        const campaign = store.campaigns.find((c) => c.id === job.qrCampaignId);
+        if (campaign) {
+          this.assertCampaignDailyCapAvailable(store, {
+            campaign,
+            location,
+            serviceDate: rescheduleSpec.newServiceDate,
+            excludeJobId: job.id,
+          });
+        }
+      }
+
+      this.assertLocationCapacityAvailable(store, {
+        location,
+        serviceDate: rescheduleSpec.newServiceDate,
+        excludeJobId: job.id,
+      });
+      this.assertCrewAvailable(store, {
         location,
         serviceDate: rescheduleSpec.newServiceDate,
         slotStart: rescheduleSpec.window.slotStart,
@@ -1103,7 +1408,7 @@ export class DispatchQrService {
       const successor: DispatchJob = {
         id: makeId('job'),
         jobNumber: this.allocateJobNumber(store, rescheduleSpec.newServiceDate),
-        businessId,
+        businessId: cleanBusinessId,
         locationId: job.locationId,
         crewMemberId: targetCrewId,
         serviceDate: rescheduleSpec.newServiceDate,
@@ -1145,21 +1450,21 @@ export class DispatchQrService {
     serviceDate: string,
     locationId?: string | null,
   ): Promise<DispatchBoardSummary> {
+    const cleanBusinessId = sanitizeRequiredText(businessId, 'businessId', 120, false);
     const cleanDate = validateServiceDate(serviceDate);
-    const cleanLocId = sanitizeOptionalText(locationId, 'locationId', 64);
-    const store = await this.readStore(businessId);
+    const cleanLocId = sanitizeOptionalText(locationId, 'locationId', 64, false);
+    const store = await this.readStore(cleanBusinessId);
 
-    const filteredLocations = cleanLocId
-      ? store.locations.filter((l) => l.id === cleanLocId)
-      : store.locations;
-
-    const dayJobs = store.jobs
-      .filter(
-        (j) =>
-          j.serviceDate === cleanDate &&
-          (cleanLocId === null || j.locationId === cleanLocId),
-      )
+    const allDayJobs = store.jobs.filter((j) => j.serviceDate === cleanDate);
+    const dayJobs = allDayJobs
+      .filter((j) => cleanLocId === null || j.locationId === cleanLocId)
       .sort((a, b) => a.slotStart.localeCompare(b.slotStart) || a.id.localeCompare(b.id));
+
+    const filteredLocations = (
+      cleanLocId ? store.locations.filter((l) => l.id === cleanLocId) : store.locations
+    ).filter(
+      (loc) => loc.active || dayJobs.some((j) => j.locationId === loc.id),
+    );
 
     const locations = filteredLocations.map((loc) => {
       const bookedCount = dayJobs.filter(
@@ -1177,10 +1482,15 @@ export class DispatchQrService {
       };
     });
 
+    // Crew daily workload is global across ALL locations on cleanDate (matching maxJobsPerDay enforcement)
     const crewWorkload = store.crew
-      .filter((c) => cleanLocId === null || c.locationIds.includes(cleanLocId))
+      .filter(
+        (c) =>
+          (cleanLocId === null || c.locationIds.includes(cleanLocId)) &&
+          (c.active || allDayJobs.some((j) => j.crewMemberId === c.id)),
+      )
       .map((c) => {
-        const assignedCount = dayJobs.filter(
+        const assignedCount = allDayJobs.filter(
           (j) => j.crewMemberId === c.id && ACTIVE_CAPACITY_STATUSES.has(j.status),
         ).length;
         return {
@@ -1199,7 +1509,11 @@ export class DispatchQrService {
           j.status === 'INCOMPLETE_NEEDS_RESCHEDULE' &&
           (cleanLocId === null || j.locationId === cleanLocId),
       )
-      .sort((a, b) => a.serviceDate.localeCompare(b.serviceDate) || a.slotStart.localeCompare(b.slotStart));
+      .sort(
+        (a, b) =>
+          a.serviceDate.localeCompare(b.serviceDate) ||
+          a.slotStart.localeCompare(b.slotStart),
+      );
 
     const bySourceChannel: Record<QrSourceChannel, number> = {
       QR_POSTER: 0,
@@ -1208,7 +1522,7 @@ export class DispatchQrService {
       QR_CLINIC_DESK: 0,
       QR_EVENT: 0,
     };
-    const byCampaignCode: Record<string, number> = {};
+    const byCampaignCodeMap = Object.create(null) as Record<string, number>;
     const campaignById = new Map(store.campaigns.map((c) => [c.id, c]));
     let totalQrBookings = 0;
 
@@ -1221,14 +1535,22 @@ export class DispatchQrService {
         if (job.qrCampaignId) {
           const camp = campaignById.get(job.qrCampaignId);
           if (camp) {
-            byCampaignCode[camp.code] = (byCampaignCode[camp.code] ?? 0) + 1;
+            const prev = Object.hasOwn(byCampaignCodeMap, camp.code)
+              ? byCampaignCodeMap[camp.code]
+              : 0;
+            byCampaignCodeMap[camp.code] = prev + 1;
           }
         }
       }
     }
 
+    const byCampaignCode: Record<string, number> = {};
+    for (const key of Object.keys(byCampaignCodeMap)) {
+      byCampaignCode[key] = byCampaignCodeMap[key];
+    }
+
     return {
-      businessId,
+      businessId: cleanBusinessId,
       serviceDate: cleanDate,
       locations,
       crewWorkload,
