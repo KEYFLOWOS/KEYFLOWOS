@@ -1,5 +1,5 @@
 wave_branch: "wave/v1-wave-m153"
-reviewed_head: "265e2fe22464149e305b9b56e961602e855c2e9d"
+reviewed_head: "63035883e3046eed9538b2eea4e630c47381e7b6"
 control_room_issue: 273
 packets:
   - "P339"
@@ -13,8 +13,8 @@ reviews:
   - reviewer_id: "claude-wave-m153-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "265e2fe22464149e305b9b56e961602e855c2e9d"
+    reviewed_sha: "63035883e3046eed9538b2eea4e630c47381e7b6"
   - reviewer_id: "claude-wave-m153-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "265e2fe22464149e305b9b56e961602e855c2e9d"
+    reviewed_sha: "63035883e3046eed9538b2eea4e630c47381e7b6"
