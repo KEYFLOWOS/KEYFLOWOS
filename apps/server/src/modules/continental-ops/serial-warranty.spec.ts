@@ -390,5 +390,178 @@ describe('S2-E1E2 SerialWarrantyService & SerialWarrantyController', () => {
     await expect(
       controller.createImportSlaOrder('biz-1', {}, undefined as never),
     ).rejects.toBeInstanceOf(UnauthorizedException);
+    // Repeated Express query param (?horizonDays=10&horizonDays=20 -> string[]) must return 400 not 500
+    await expect(
+      controller.getAftercareDueQueue('biz-1', ['10', '20']),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('enforces chain-of-custody on linked import orders, calendar clamping, identifier hygiene, chronology, pre-commission/cap claim gates, and deep parseStore corruption checks', async () => {
+    const { prisma } = makeMockPrisma({});
+    const service = new SerialWarrantyService(prisma);
+
+    // Create & advance import order to DELIVERED_SIGNED (with late receipt -> metSla: false, negative remainingDays)
+    const ord = await service.createImportSlaOrder('biz-1', 'user-1', {
+      importOrderRef: 'IMP-CHAIN-1',
+      quoteId: 'qt_c1',
+      downpaymentReceiptId: 'rcpt_c1',
+      supplierName: 'Trane Supply',
+      orderedAtIso: '2026-01-01T12:00:00.000Z',
+      slaTargetDays: 30,
+      items: [{ sku: 'TR-10T', quantity: 1, description: '10-Ton Chiller' }],
+    });
+    await service.advanceImportOrderStage('biz-1', 'user-1', ord.id, {
+      nextStage: 'IN_TRANSIT',
+    });
+    await service.advanceImportOrderStage('biz-1', 'user-1', ord.id, {
+      nextStage: 'CUSTOMS_CLEARED',
+    });
+    // GOODS_RECEIVED timestamp before orderedAt -> rejected
+    await expect(
+      service.advanceImportOrderStage(
+        'biz-1',
+        'user-1',
+        ord.id,
+        { nextStage: 'GOODS_RECEIVED', goodsReceiptId: 'gr_c1' },
+        Date.parse('2025-12-31T00:00:00.000Z'),
+      ),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    // Receive on Day 35 (late!) -> metSla: false, remainingDays < 0
+    await service.advanceImportOrderStage(
+      'biz-1',
+      'user-1',
+      ord.id,
+      { nextStage: 'GOODS_RECEIVED', goodsReceiptId: 'gr_c1' },
+      Date.parse('2026-02-05T12:00:00.000Z'),
+    );
+    const lateBoard = await service.evaluateImportSlaBoard(
+      'biz-1',
+      Date.parse('2026-02-10T12:00:00.000Z'),
+    );
+    expect(lateBoard.orders[0].slaStatus).toBe('CLEARED');
+    expect(lateBoard.orders[0].metSla).toBe(false);
+    expect(lateBoard.orders[0].remainingDays).toBeLessThan(0);
+
+    // Linking warranty before DELIVERED_SIGNED -> rejected
+    await expect(
+      service.registerSerializedWarranty('biz-1', 'user-1', {
+        serialNumber: 'SN-CHAIN-1',
+        assetCategory: 'HVAC_UNIT',
+        modelName: 'Trane 10T',
+        customerName: 'Plaza Mall',
+        importOrderId: ord.id,
+        deliveryNoteId: 'dn_c1',
+        customerSignedConfirmed: true,
+        commissionDateIso: '2026-01-31T12:00:00.000Z',
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    await service.advanceImportOrderStage('biz-1', 'user-1', ord.id, {
+      nextStage: 'INVOICED',
+      invoiceId: 'inv_c1',
+    });
+    await service.advanceImportOrderStage('biz-1', 'user-1', ord.id, {
+      nextStage: 'DELIVERED_SIGNED',
+      deliveryNoteId: 'dn_c1',
+      customerSignedConfirmed: true,
+    });
+
+    // Mismatched deliveryNoteId or quoteId on linked import order -> rejected
+    await expect(
+      service.registerSerializedWarranty('biz-1', 'user-1', {
+        serialNumber: 'SN-CHAIN-1',
+        assetCategory: 'HVAC_UNIT',
+        modelName: 'Trane 10T',
+        customerName: 'Plaza Mall',
+        importOrderId: ord.id,
+        deliveryNoteId: 'dn_WRONG',
+        customerSignedConfirmed: true,
+        commissionDateIso: '2026-01-31T12:00:00.000Z',
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    // Serial with embedded whitespace/newline -> rejected
+    await expect(
+      service.registerSerializedWarranty('biz-1', 'user-1', {
+        serialNumber: 'SN-CHAIN\n1',
+        assetCategory: 'HVAC_UNIT',
+        modelName: 'Trane 10T',
+        customerName: 'Plaza Mall',
+        deliveryNoteId: 'dn_c1',
+        customerSignedConfirmed: true,
+        commissionDateIso: '2026-01-31T12:00:00.000Z',
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    // Valid linked warranty on Jan 31 with warrantyMonths=1 -> clamped to Feb 28 (NOT March 3!) & inherits quote/gr/inv + accepts earSide: null
+    const linkedWarranty = await service.registerSerializedWarranty('biz-1', 'user-1', {
+      serialNumber: 'SN-CHAIN-1',
+      assetCategory: 'HVAC_UNIT',
+      earSide: null as unknown as undefined,
+      modelName: 'Trane 10T',
+      customerName: 'Plaza Mall',
+      importOrderId: ord.id,
+      deliveryNoteId: 'dn_c1',
+      customerSignedConfirmed: true,
+      commissionDateIso: '2026-01-31T12:00:00.000Z',
+      warrantyMonths: 1,
+    });
+    expect(linkedWarranty.quoteId).toBe('qt_c1');
+    expect(linkedWarranty.goodsReceiptId).toBe('gr_c1');
+    expect(linkedWarranty.invoiceId).toBe('inv_c1');
+    expect(linkedWarranty.warrantyExpiresAt.startsWith('2026-02-28')).toBe(true);
+
+    // Pre-commission claim -> rejected
+    await expect(
+      service.fileWarrantyClaim(
+        'biz-1',
+        'user-1',
+        linkedWarranty.id,
+        { issueDescription: 'Pre-commission claim' },
+        Date.parse('2026-01-15T12:00:00.000Z'),
+      ),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    // 1-month Feb HEARING_AID clamps 30d checkup to warrantyExpiresAt (never after expiry!)
+    const febAid = await service.registerSerializedWarranty('biz-1', 'user-1', {
+      serialNumber: 'SN-FEB-AID',
+      assetCategory: 'HEARING_AID',
+      earSide: 'LEFT',
+      modelName: 'Phonak Demo',
+      customerName: 'Trial Patient',
+      deliveryNoteId: 'dn_feb',
+      customerSignedConfirmed: true,
+      commissionDateIso: '2026-02-01T12:00:00.000Z',
+      warrantyMonths: 1,
+    });
+    expect(Date.parse(febAid.aftercareSchedule[0].dueAt)).toBeLessThanOrEqual(
+      Date.parse(febAid.warrantyExpiresAt),
+    );
+
+    // Deep parseStore corruption check on nested aftercareSchedule entry
+    const { prisma: badSchedulePrisma } = makeMockPrisma({
+      serialWarrantyStore: {
+        version: 1,
+        importOrders: [],
+        warranties: [
+          {
+            id: 'wty_bad',
+            certificateNumber: 'WTY-2026-ABCDEF12',
+            serialNumber: 'SN-BAD',
+            assetCategory: 'HVAC_UNIT',
+            status: 'ACTIVE',
+            commissionDate: '2026-01-01T00:00:00.000Z',
+            warrantyExpiresAt: '2028-01-01T00:00:00.000Z',
+            claims: [],
+            aftercareSchedule: [null],
+          },
+        ],
+      },
+    });
+    const badSvc = new SerialWarrantyService(badSchedulePrisma);
+    await expect(badSvc.getAftercareDueQueue('biz-1', 30, BASE_NOW)).rejects.toBeInstanceOf(
+      ServiceUnavailableException,
+    );
   });
 });
