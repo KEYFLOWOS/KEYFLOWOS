@@ -201,6 +201,7 @@ export const ENCRYPTED_FIELDS = Object.freeze({
   ChannelConnection: Object.freeze(['token', 'refreshToken'] as const),
   Webhook: Object.freeze(['secret'] as const),
   BankConnection: Object.freeze(['accessToken'] as const),
+  IntegrationConnection: Object.freeze(['authData'] as const),
 });
 
 export type EncryptedModel = keyof typeof ENCRYPTED_FIELDS;
@@ -270,6 +271,66 @@ const WEBHOOK_ENCRYPTED_FIELDS = new Set<string>(ENCRYPTED_FIELDS.Webhook);
 const BANK_CONNECTION_ENCRYPTED_FIELDS = new Set<string>(ENCRYPTED_FIELDS.BankConnection);
 
 /**
+ * Fields on IntegrationConnection that should be encrypted at rest.
+ *
+ * SEC-CONNECTOR-TOKEN-ENCRYPTION: `authData` is a JSONB column storing connector
+ * API keys, OAuth tokens, and webhook secrets written by IntegrationHubService
+ * and KeyConnectorService. Sealing the JSON serialization into an `enc:v1:...`
+ * JSON string protects credentials at rest while passing legacy plaintext JSON
+ * objects through untouched on read until migrated.
+ *
+ * Every non-null write seals the value unconditionally (like BankConnection) so
+ * caller-supplied `'enc:v1:...'` strings cannot bypass sealing or corrupt reads.
+ * Prisma null sentinels (`Prisma.JsonNull`, `Prisma.DbNull`, `Prisma.AnyNull`)
+ * pass through untouched.
+ */
+const INTEGRATION_CONNECTION_ENCRYPTED_FIELDS = new Set<string>(ENCRYPTED_FIELDS.IntegrationConnection);
+
+const JSON_ENCRYPTED_MODELS = new Set<EncryptedModel>(['IntegrationConnection']);
+
+function isPrismaNullSentinel(value: unknown): boolean {
+  return value === Prisma.JsonNull || value === Prisma.DbNull || value === Prisma.AnyNull;
+}
+
+function encryptJsonValue(value: unknown): unknown {
+  if (value === null || value === undefined || isPrismaNullSentinel(value)) return value;
+  const serialized = JSON.stringify(value);
+  if (serialized === undefined) return value;
+  return seal(serialized);
+}
+
+function decryptJsonValue(value: unknown): unknown {
+  if (typeof value !== 'string' || !value.startsWith(PREFIX)) return value;
+  const raw = decryptToken(value);
+  if (typeof raw !== 'string') return raw;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function encryptJsonWith(fields: Set<string>, data: Record<string, unknown>): Record<string, unknown> {
+  const result = { ...data };
+  for (const key of Object.keys(result)) {
+    if (!fields.has(key)) continue;
+    result[key] = encryptJsonValue(result[key]);
+  }
+  return result;
+}
+
+function decryptJsonWith<T>(fields: Set<string>, data: T): T {
+  if (!data || typeof data !== 'object') return data;
+  const result = { ...(data as Record<string, unknown>) };
+  for (const key of Object.keys(result)) {
+    if (fields.has(key)) {
+      result[key] = decryptJsonValue(result[key]);
+    }
+  }
+  return result as T;
+}
+
+/**
  * WHAT IS DELIBERATELY NOT ENCRYPTED HERE, AND WHY IT IS NOT AN OVERSIGHT
  *
  * PortalAccess.token, PaymentLink.token and ContactExportJob.token are all
@@ -328,6 +389,7 @@ const FIELD_SETS: Record<EncryptedModel, Set<string>> = {
   ChannelConnection: CHANNEL_ENCRYPTED_FIELDS,
   Webhook: WEBHOOK_ENCRYPTED_FIELDS,
   BankConnection: BANK_CONNECTION_ENCRYPTED_FIELDS,
+  IntegrationConnection: INTEGRATION_CONNECTION_ENCRYPTED_FIELDS,
 };
 
 /**
@@ -349,8 +411,11 @@ const FIELD_SETS: Record<EncryptedModel, Set<string>> = {
 export function decryptNestedRecord<T>(model: EncryptedModel, record: T): T {
   const fields = FIELD_SETS[model];
   if (!fields) throw new Error(`decryptNestedRecord: ${String(model)} has no encrypted fields in the token-encryption field map`);
-  if (Array.isArray(record)) return record.map((row) => decryptWith(fields, row)) as unknown as T;
-  return decryptWith(fields, record);
+  const decryptRow = JSON_ENCRYPTED_MODELS.has(model)
+    ? <R>(row: R) => decryptJsonWith(fields, row)
+    : <R>(row: R) => decryptWith(fields, row);
+  if (Array.isArray(record)) return record.map((row) => decryptRow(row)) as unknown as T;
+  return decryptRow(record);
 }
 
 function encryptBusinessData(data: Record<string, unknown>): Record<string, unknown> {
@@ -608,6 +673,77 @@ export const tokenEncryptionExtension = Prisma.defineExtension({
         }
         const results = await query(args);
         return results.map((r) => decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, r));
+      },
+    },
+    integrationConnection: {
+      async create({ args, query }) {
+        if (args.data) {
+          args = { ...args, data: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
+        }
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async createMany({ args, query }) {
+        if (args.data) {
+          const data = Array.isArray(args.data)
+            ? args.data.map((d) => encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, d as Record<string, unknown>))
+            : encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>);
+          args = { ...args, data: data as any };
+        }
+        return query(args);
+      },
+      async update({ args, query }) {
+        if (args.data) {
+          args = { ...args, data: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
+        }
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async updateMany({ args, query }) {
+        if (args.data) {
+          args = { ...args, data: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
+        }
+        return query(args);
+      },
+      async upsert({ args, query }) {
+        if (args.create) {
+          args = { ...args, create: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.create as Record<string, unknown>) as any };
+        }
+        if (args.update) {
+          args = { ...args, update: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.update as Record<string, unknown>) as any };
+        }
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async findUnique({ args, query }) {
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async findFirst({ args, query }) {
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async findMany({ args, query }) {
+        const results = await query(args);
+        return results.map((r) => decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, r));
+      },
+      async findUniqueOrThrow({ args, query }) {
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async findFirstOrThrow({ args, query }) {
+        return decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, await query(args));
+      },
+      async createManyAndReturn({ args, query }) {
+        if (args.data) {
+          const data = Array.isArray(args.data)
+            ? args.data.map((d) => encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, d as Record<string, unknown>))
+            : encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>);
+          args = { ...args, data: data as any };
+        }
+        const results = await query(args);
+        return results.map((r) => decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, r));
+      },
+      async updateManyAndReturn({ args, query }) {
+        if (args.data) {
+          args = { ...args, data: encryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
+        }
+        const results = await query(args);
+        return results.map((r) => decryptJsonWith(INTEGRATION_CONNECTION_ENCRYPTED_FIELDS, r));
       },
     },
   },
