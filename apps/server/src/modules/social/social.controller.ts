@@ -469,26 +469,26 @@ export class SocialController {
     switch (platformUpper) {
       case 'FACEBOOK':
         authUrl = `https://www.facebook.com/v19.0/dialog/oauth?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=pages_show_list,pages_manage_posts,pages_read_engagement,pages_manage_metadata,business_management&response_type=code&auth_type=rerequest&state=${stateToken}`;
-        this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
+        await this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
         break;
       case 'INSTAGRAM':
         authUrl = `https://www.facebook.com/v19.0/dialog/oauth?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=instagram_basic,instagram_content_publish,pages_show_list,pages_read_engagement,business_management&response_type=code&auth_type=rerequest&state=${stateToken}`;
-        this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
+        await this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
         break;
       case 'LINKEDIN':
         authUrl = `https://www.linkedin.com/oauth/v2/authorization?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=w_member_social&response_type=code&state=${stateToken}`;
-        this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
+        await this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
         break;
       case 'TWITTER': {
         const codeVerifier = randomBytes(32).toString('base64url');
         const codeChallenge = createHash('sha256').update(codeVerifier).digest('base64url');
         authUrl = `https://twitter.com/i/oauth2/authorize?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=tweet.write%20tweet.read%20users.read&response_type=code&code_challenge=${codeChallenge}&code_challenge_method=S256&state=${stateToken}`;
-        this.connections.storeOAuthSession(stateToken, { codeVerifier, platform: platformUpper, businessId });
+        await this.connections.storeOAuthSession(stateToken, { codeVerifier, platform: platformUpper, businessId });
         break;
       }
       case 'TIKTOK': {
         authUrl = `https://www.tiktok.com/v2/auth/authorize/?client_key=${creds.clientId}&response_type=code&scope=user.info.basic,video.publish,video.upload&redirect_uri=${encodeURIComponent(redirectUri)}&state=${stateToken}`;
-        this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
+        await this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
         break;
       }
       default:
@@ -513,7 +513,7 @@ export class SocialController {
       throw new BadRequestException('OAuth state parameter is required for CSRF protection');
     }
 
-    const session = this.connections.consumeOAuthSession(body.state);
+    const session = await this.connections.consumeOAuthSession(body.state);
     if (!session) {
       throw new BadRequestException('Invalid or expired OAuth state. Please try connecting again.');
     }
