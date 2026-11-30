@@ -14,7 +14,9 @@
  *                      focus dropped to the page's body)
  *   SR-07  RED-BEFORE  (L2) a workspace with no mail sender is told so in plain words ("Nothing was sent: email isn't
  *                      set up for this workspace yet."), and the server's operator text (RESEND_API_KEY) is not shown
- *   SR-07b pin         (L2) the same for the mailer down (a 503), as the journey reads it (journey-text.ts)
+ *   SR-07b RED-BEFORE  (sweep S2 review MINOR) a 503 is not said to be a missing mail sender: this route answers no
+ *                      sender with a 400 and a mail failure with a 500, so a 503 is the service in front of it; the box
+ *                      says the email service did not answer, and still shows no server text
  *   SR-08  RED-BEFORE  (L3) the box says what it sends in plain words, with no brand: "Sends the accountant export ZIP
  *                      for <start> to <end> as an email attachment." (its description too)
  */
@@ -157,11 +159,13 @@ describe("SEND-TO-ACCOUNTANT R1: one send at a time, said plainly (review A)", (
     expect(vi.mocked(toast.error).mock.calls.map(([m]) => String(m)).join(" ")).not.toMatch(/RESEND_API_KEY|EMAIL_FROM_ADDRESS/);
   });
 
-  it("SR-07b pin: the mailer down (503) is said the same way, with no server text", async () => {
+  it("SR-07b RED-BEFORE: a 503 is not claimed to be a missing mail sender, and shows no server text", async () => {
     sendAccountantExportEmail.mockResolvedValue({ data: null, error: "Service Unavailable: mail provider unreachable (RESEND_API_KEY rate limit)", status: 503 });
     openBox();
     fireEvent.click(sendButton());
-    expect(await screen.findByRole("alert")).toHaveTextContent("Nothing was sent: email isn't set up for this workspace yet.");
+    // At c6b529965: "Nothing was sent: email isn't set up for this workspace yet." (the server sends no 503 here).
+    expect(await screen.findByRole("alert")).toHaveTextContent("Nothing was sent: the email service didn't answer. Try again in a few minutes.");
+    expect(document.body.textContent).not.toMatch(/isn't set up/);
     expect(document.body.textContent).not.toMatch(/RESEND_API_KEY|mail provider unreachable/);
   });
 
