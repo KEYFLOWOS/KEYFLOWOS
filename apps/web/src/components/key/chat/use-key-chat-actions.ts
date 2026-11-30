@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { getStoredBusinessId } from "@/lib/workspace";
 import {
   sendFlowChat,
@@ -22,6 +22,14 @@ export function useKeyChatActions() {
   const { start: startStream, stop: stopStream } = useKeyStream();
   const { think, stop: stopThinking } = useKeyCognition();
   const processingRef = useRef(false);
+  // P433: a session read that answers after the component unmounted sets nothing (it threw after jsdom teardown).
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const chatMode = (chat.chatMode ?? "general") as string;
 
@@ -157,6 +165,7 @@ export function useKeyChatActions() {
     }
 
     const res = await fetchFlowSessions(businessId);
+    if (!mountedRef.current) return;
     if (!res.data || !Array.isArray(res.data)) return;
 
     const sessions: KeyChatSession[] = (res.data as Array<Record<string, unknown>>).map((s) => {
@@ -184,6 +193,7 @@ export function useKeyChatActions() {
       chat.setStatus("loading");
 
       const res = await fetchFlowSessions(businessId);
+      if (!mountedRef.current) return;
       const session = ((res.data as Array<Record<string, unknown>>) ?? []).find((s) => s.id === sessionId);
       if (session && Array.isArray(session.messages as unknown[])) {
         const restored: KeyChatMessage[] = (session.messages as Array<Record<string, unknown>>).map((m, idx: number) => ({
