@@ -22,7 +22,7 @@ function makeMockPrisma(opts: {
   socialConnections?: Array<Record<string, unknown>>;
 } = {}) {
   const state = {
-    metaData: opts.metaData ?? {},
+    metaData: (opts.metaData ?? {}) as unknown,
     integrationConnections: opts.integrationConnections ?? [],
     socialConnections: opts.socialConnections ?? [],
     lockedIds: [] as string[],
