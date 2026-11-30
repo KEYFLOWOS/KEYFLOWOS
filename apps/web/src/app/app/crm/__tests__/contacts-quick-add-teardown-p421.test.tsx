@@ -6,10 +6,12 @@
  * `window`).
  *
  *   CQT-01  RED-BEFORE  ?action=new, unmounted at once: quick add is not asked to open
+ *   CQT-03  RED-BEFORE  (P421 R2, correctness review MINOR-2) under StrictMode's simulated unmount and remount, quick
+ *                       add still opens, once
  *   CQT-02  pin         ?action=new, mounted: quick add is asked to open, once
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import type { ReactNode } from "react";
+import { StrictMode, type ReactNode } from "react";
 import { render, cleanup } from "@testing-library/react";
 
 const nav = vi.hoisted(() => ({
@@ -98,6 +100,12 @@ describe("P421: ?action=new opens quick add only while mounted", () => {
 
   it("CQT-02 pin: mounted, quick add is asked to open once", async () => {
     render(<AppProviders><ContactsPage /></AppProviders>);
+    await settle(30);
+    expect(opened).toBe(1);
+  });
+
+  it("CQT-03 RED-BEFORE: under StrictMode's simulated unmount and remount, quick add still opens once", async () => {
+    render(<StrictMode><AppProviders><ContactsPage /></AppProviders></StrictMode>);
     await settle(30);
     expect(opened).toBe(1);
   });
