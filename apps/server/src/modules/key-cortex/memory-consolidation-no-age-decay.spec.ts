@@ -4,10 +4,14 @@
  *
  * MemoryConsolidationService.run() lowered every CognitionMemory row older than 90 days by 0.1 a night (floor 0.1),
  * whatever its record: a fact that had never been contradicted lost its standing by age alone. D-346 stops that; age
- * already ranks a memory lower in retrieval (KeyCortexLearningService reads cognition memory newest first), and
- * confidence now changes only on evidence (conflict resolution, a user's response).
+ * already ranks a memory lower in retrieval (KeyCortexLearningService reads cognition memory newest first;
+ * UnifiedMemoryRetrievalService weighs recency), and a cognition memory's confidence now changes only on evidence: a
+ * user's response (KeyCortexLearningService).
  *
  *   MCD-01  RED-BEFORE  an old, never-contradicted memory keeps its confidence: run() writes no confidence to it
+ *   MCD-03  RED-BEFORE  (review R1, correctness MINOR) promotion reads its 50 candidates newest first: with no age
+ *                       decay, old accepted rows stay eligible for good, and an unordered take: 50 let the promoted
+ *                       value of a key flip between nights once a business has more than 50
  *   MCD-02  pin         run() still withdraws, resolves conflicts and promotes (the other three steps run)
  */
 import { describe, it, expect, vi } from 'vitest';
@@ -30,6 +34,16 @@ function prismaWith() {
 }
 
 describe('P439: consolidation does not decay confidence by age', () => {
+  it('MCD-03 RED-BEFORE: promotion reads its candidates newest first', async () => {
+    const prisma = prismaWith();
+    await new MemoryConsolidationService(prisma).run('biz_mcd');
+    const promotionRead = prisma.client.cognitionMemory.findMany.mock.calls
+      .map((call: unknown[]) => call[0] as { where?: { confidence?: unknown }; orderBy?: unknown; take?: number })
+      .find((args) => args?.where?.confidence !== undefined && args?.take !== undefined);
+    expect(promotionRead, 'the promotion read').toBeDefined();
+    expect(promotionRead!.orderBy, 'newest first, so the cap keeps the latest').toEqual({ createdAt: 'desc' });
+  });
+
   it('MCD-01 RED-BEFORE: an old, never-contradicted memory keeps its confidence', async () => {
     const prisma = prismaWith();
     const service = new MemoryConsolidationService(prisma);
