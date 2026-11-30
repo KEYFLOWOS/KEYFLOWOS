@@ -53,6 +53,16 @@ const CRM_TABS = ["contacts"];
 export default function ContactsPage() {
   const router = useRouter();
   const googleHandled = useRef(false);
+  // P421: the ?action=new quick-add timer is cleared at unmount only (not when the effect's deps change: the effect
+  // runs once, guarded by googleHandled, so clearing it on a re-run would drop the open). A timer cleared before it
+  // ran re-arms the guard, so a remount (StrictMode's simulated one, or a real one) still opens quick add once.
+  const quickAddTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => {
+    if (quickAddTimer.current === undefined) return;
+    clearTimeout(quickAddTimer.current);
+    quickAddTimer.current = undefined;
+    googleHandled.current = false;
+  }, []);
   const state = useContactsPipeline();
   const { checkLimit } = usePlan();
   const emitEvent = useModuleEmit();
@@ -114,7 +124,10 @@ export default function ContactsPage() {
     } else if (action === "new") {
       googleHandled.current = true;
       if (typeof window !== "undefined") {
-        setTimeout(() => window.dispatchEvent(new Event("kf:open-quick-add-contact")), 0);
+        quickAddTimer.current = setTimeout(() => {
+          quickAddTimer.current = undefined;
+          window.dispatchEvent(new Event("kf:open-quick-add-contact"));
+        }, 0);
       }
       router.replace("/app/crm/contacts");
     }

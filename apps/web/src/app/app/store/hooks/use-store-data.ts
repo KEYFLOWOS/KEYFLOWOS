@@ -190,6 +190,9 @@ export function useStoreData() {
   }, []);
 
   useEffect(() => {
+    // P421: the workspace reads can answer after unmount; once unmounted, nothing is read again or set.
+    let cancelled = false;
+    let retryDelay: ReturnType<typeof setTimeout> | undefined;
     const initWorkspace = async () => {
       const stored = getStoredBusinessId();
       if (stored) {
@@ -197,20 +200,25 @@ export function useStoreData() {
       }
       try {
         const fresh = await refreshWorkspace();
+        if (cancelled) return;
         if (fresh) {
           switchTo(fresh);
           return;
         }
       } catch {}
+      if (cancelled) return;
       if (!stored) {
         try {
-          await new Promise((r) => setTimeout(r, 1000));
+          await new Promise((r) => { retryDelay = setTimeout(r, 1000); });
+          if (cancelled) return;
           const retry = await refreshWorkspace();
+          if (cancelled) return;
           if (retry) {
             switchTo(retry);
             return;
           }
         } catch {}
+        if (cancelled) return;
         const fallback = getStoredBusinessId();
         if (fallback) {
           switchTo(fallback);
@@ -221,6 +229,10 @@ export function useStoreData() {
       }
     };
     void initWorkspace();
+    return () => {
+      cancelled = true;
+      clearTimeout(retryDelay);
+    };
   }, [switchTo]);
 
   useEffect(() => {
