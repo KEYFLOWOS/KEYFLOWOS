@@ -17,6 +17,7 @@
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { renderHook, act, waitFor, cleanup } from "@testing-library/react";
+import { settle } from "@/test/settle";
 import { useContactDetail } from "../use-contact-detail";
 import type { Contact } from "@/lib/client";
 
@@ -95,8 +96,10 @@ describe("the contact side panel reads only what it shows (FU-CONTACT-PANEL-PRUN
     expect(sent).toHaveLength(3);
   });
 
-  it("UCD-03: the hook no longer hands out the retired data or the conversation-context refresh", () => {
+  it("UCD-03: the hook no longer hands out the retired data or the conversation-context refresh", async () => {
     const { result } = renderHook(() => useContactDetail(BIZ, contacts));
+    // P31 R1 (P297d gate): the hook's own reads land inside act before the test ends (they updated it afterwards).
+    await settle(50);
     // At 9449aa63: all five are returned (the panel's ContactDetail accepts them and draws none).
     for (const key of ["healthMetrics", "journeyMilestones", "crossJourney", "conversationContext", "handleRefreshConversationContext"]) {
       expect(result.current, key).not.toHaveProperty(key);
