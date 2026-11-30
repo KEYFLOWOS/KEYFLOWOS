@@ -33,8 +33,11 @@ type Props = {
 export function ReviewsPanel({ businessId, products = [] }: Props) {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [stats, setStats] = useState<ReviewStats | null>(null);
-  const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const queryKey = `${businessId}:${statusFilter}`;
+  const [loadedQueryKey, setLoadedQueryKey] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (Boolean(businessId) && loadedQueryKey !== queryKey);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [replyText, setReplyText] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState<Record<string, boolean>>({});
@@ -46,7 +49,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
   }, [products]);
 
   const loadReviews = useCallback(async () => {
-    setLoading(true);
+    setManualLoading(true);
     try {
       const res = await apiGet<{ reviews: Review[]; stats: ReviewStats }>(
         `/site/businesses/${businessId}/reviews${statusFilter !== "all" ? `?status=${statusFilter}` : ""}`
@@ -57,13 +60,33 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
       }
     } catch {
     } finally {
-      setLoading(false);
+      setLoadedQueryKey(queryKey);
+      setManualLoading(false);
     }
-  }, [businessId, statusFilter]);
+  }, [businessId, statusFilter, queryKey]);
 
   useEffect(() => {
-    if (businessId) loadReviews();
-  }, [businessId, loadReviews]);
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await apiGet<{ reviews: Review[]; stats: ReviewStats }>(
+          `/site/businesses/${businessId}/reviews${statusFilter !== "all" ? `?status=${statusFilter}` : ""}`
+        );
+        if (cancelled) return;
+        if (res.data) {
+          setReviews(res.data.reviews);
+          setStats(res.data.stats);
+        }
+      } catch {
+      } finally {
+        if (!cancelled) setLoadedQueryKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, statusFilter, queryKey]);
 
   const handleModerate = async (reviewId: string, status: string) => {
     setSaving((prev) => ({ ...prev, [reviewId]: true }));

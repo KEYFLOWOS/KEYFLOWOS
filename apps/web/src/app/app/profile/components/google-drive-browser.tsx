@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { apiGet, apiDelete } from "@/lib/api";
 import { toast } from "sonner";
 import {
@@ -131,66 +131,111 @@ function formatSize(bytes?: string) {
 
 export default function GoogleDriveBrowser({ businessId, onSelect, allowedMimeTypes, pickerTitle }: GoogleDriveBrowserProps) {
   const isPicker = !!onSelect;
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
   const [connected, setConnected] = useState(false);
   const [email, setEmail] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedStatusFor, setLoadedStatusFor] = useState<string | null>(null);
+  const loading = loadedStatusFor !== businessId;
   const [files, setFiles] = useState<DriveFile[]>([]);
-  const [filesLoading, setFilesLoading] = useState(false);
+  const [loadedFilesKey, setLoadedFilesKey] = useState<string | null>(null);
+  const [manualFilesLoading, setManualFilesLoading] = useState(false);
   const [nextPageToken, setNextPageToken] = useState<string | undefined>();
   const [searchQuery, setSearchQuery] = useState("");
+  const searchQueryRef = useRef(searchQuery);
   const [mimeFilter, setMimeFilter] = useState("");
+  const filesKey = `${businessId}:${mimeFilter}`;
   const [openFile, setOpenFile] = useState<DriveFile | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [disconnecting, setDisconnecting] = useState(false);
 
-  const checkStatus = useCallback(async () => {
-    setLoading(true);
-    const res = await apiGet<{ connected: boolean; email?: string }>(`/drive/businesses/${businessId}/status`);
-    if (res.data) {
-      setConnected(res.data.connected);
-      setEmail(res.data.email || null);
-    }
-    setLoading(false);
-  }, [businessId]);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setConnected(false);
+    setEmail(null);
+    setFiles([]);
+    setNextPageToken(undefined);
+    setOpenFile(null);
+  }
+
+  const filesLoading =
+    manualFilesLoading || (connected && loadedStatusFor === businessId && loadedFilesKey !== filesKey);
+
+  useEffect(() => {
+    searchQueryRef.current = searchQuery;
+  }, [searchQuery]);
 
   const loadFiles = useCallback(async (append = false, pageToken?: string) => {
-    setFilesLoading(true);
-    const params = new URLSearchParams();
-    if (pageToken) params.set("pageToken", pageToken);
-    if (searchQuery.trim()) params.set("q", searchQuery.trim());
-    if (mimeFilter) params.set("mimeType", mimeFilter);
-    params.set("pageSize", "25");
+    setManualFilesLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (pageToken) params.set("pageToken", pageToken);
+      if (searchQuery.trim()) params.set("q", searchQuery.trim());
+      if (mimeFilter) params.set("mimeType", mimeFilter);
+      params.set("pageSize", "25");
 
-    const res = await apiGet<{ files: DriveFile[]; nextPageToken?: string }>(
-      `/drive/businesses/${businessId}/files?${params.toString()}`
-    );
-    if (res.data) {
-      setFiles(prev => append ? [...prev, ...res.data!.files] : res.data!.files);
-      setNextPageToken(res.data.nextPageToken);
+      const res = await apiGet<{ files: DriveFile[]; nextPageToken?: string }>(
+        `/drive/businesses/${businessId}/files?${params.toString()}`
+      );
+      if (res.data) {
+        setFiles(prev => append ? [...prev, ...res.data!.files] : res.data!.files);
+        setNextPageToken(res.data.nextPageToken);
+      }
+    } finally {
+      setLoadedFilesKey(filesKey);
+      setManualFilesLoading(false);
     }
-    setFilesLoading(false);
-  }, [businessId, searchQuery, mimeFilter]);
-
-   
-  useEffect(() => { checkStatus(); }, [checkStatus]);
-  useEffect(() => {
-     
-    if (connected) loadFiles();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `loadFiles` is intentionally excluded because it changes whenever `searchQuery` updates; we don't want every keystroke in the search box to trigger a fresh fetch here. Search-driven loads are handled by a separate debounced effect; this one only refetches when the user (re)connects or changes the MIME filter.
-  }, [connected, mimeFilter]);
+  }, [businessId, searchQuery, mimeFilter, filesKey]);
 
   useEffect(() => {
+    let cancelled = false;
     const params = new URLSearchParams(window.location.search);
-    if (params.get("drive") === "success") {
-       
-      checkStatus();
+    if (params.get("drive") === "success" || params.get("drive") === "error") {
       window.history.replaceState({}, "", window.location.pathname + "?tab=intelligence");
     }
-    if (params.get("drive") === "error") {
-      window.history.replaceState({}, "", window.location.pathname + "?tab=intelligence");
-    }
-  }, [checkStatus]);
+    void (async () => {
+      try {
+        const res = await apiGet<{ connected: boolean; email?: string }>(`/drive/businesses/${businessId}/status`);
+        if (cancelled) return;
+        if (res.data) {
+          setConnected(res.data.connected);
+          setEmail(res.data.email || null);
+        }
+      } finally {
+        if (!cancelled) setLoadedStatusFor(businessId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
+
+  useEffect(() => {
+    if (!connected || loadedStatusFor !== businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const params = new URLSearchParams();
+        if (searchQueryRef.current.trim()) params.set("q", searchQueryRef.current.trim());
+        if (mimeFilter) params.set("mimeType", mimeFilter);
+        params.set("pageSize", "25");
+
+        const res = await apiGet<{ files: DriveFile[]; nextPageToken?: string }>(
+          `/drive/businesses/${businessId}/files?${params.toString()}`
+        );
+        if (cancelled) return;
+        if (res.data) {
+          setFiles(res.data.files);
+          setNextPageToken(res.data.nextPageToken);
+        }
+      } finally {
+        if (!cancelled) setLoadedFilesKey(filesKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [connected, loadedStatusFor, mimeFilter, businessId, filesKey]);
 
   // W9-GOOGLE-WEB-403 (owner ruling D-99, [V94D-T04]): only the business owner
   // starts or disconnects the business's Google Drive; the server answers anyone

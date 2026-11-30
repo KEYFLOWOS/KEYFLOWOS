@@ -41,14 +41,17 @@ const STATUS_ICON: Record<string, React.ReactNode> = {
 export default function ComplianceSettingsPage() {
   const businessId = getStoredBusinessId();
   const [records, setRecords] = useState<ConsentRecord[]>([]);
-  const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("");
   const [filterChannel, setFilterChannel] = useState<string>("");
+  const queryKey = `${businessId ?? ""}:${filterStatus}:${filterChannel}`;
+  const [loadedQueryKey, setLoadedQueryKey] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
+  const loading = manualLoading || (Boolean(businessId) && loadedQueryKey !== queryKey);
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    setLoading(true);
+    setManualLoading(true);
     try {
       const params = new URLSearchParams();
       if (filterStatus) params.set("status", filterStatus);
@@ -61,13 +64,37 @@ export default function ComplianceSettingsPage() {
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to load consent records");
     } finally {
-      setLoading(false);
+      setLoadedQueryKey(queryKey);
+      setManualLoading(false);
     }
-  }, [businessId, filterStatus, filterChannel]);
+  }, [businessId, filterStatus, filterChannel, queryKey]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const params = new URLSearchParams();
+        if (filterStatus) params.set("status", filterStatus);
+        if (filterChannel) params.set("channel", filterChannel);
+        const res = await apiGet<ConsentRecord[]>(
+          `/api/communications/businesses/${businessId}/consent?${params.toString()}`
+        );
+        if (cancelled) return;
+        if (res.error) throw new Error(res.error);
+        setRecords(res.data ?? []);
+      } catch (err) {
+        if (!cancelled) {
+          toast.error(err instanceof Error ? err.message : "Failed to load consent records");
+        }
+      } finally {
+        if (!cancelled) setLoadedQueryKey(queryKey);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, filterStatus, filterChannel, queryKey]);
 
   const filtered = records.filter((r) => {
     const q = search.trim().toLowerCase();

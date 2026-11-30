@@ -85,7 +85,7 @@ type SectionTab = "governance" | "preferences" | "autopilot" | "queue" | "histor
 
 export default function AiControlCenterPage() {
   const [settings, setSettings] = useState<AiAutonomySettings | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(getStoredBusinessId()));
   const [saving, setSaving] = useState(false);
   const [activeTab, setActiveTab] = useState<SectionTab>("governance");
   const [pendingCount, setPendingCount] = useState(0);
@@ -96,33 +96,37 @@ export default function AiControlCenterPage() {
     actions: { totalToday: number; failedToday: number; successRate: number };
   } | null>(null);
 
-  const load = useCallback(async () => {
+  useEffect(() => {
     const biz = getStoredBusinessId();
-    if (!biz) { setLoading(false); return; }
-    setLoading(true);
-    try {
-      const [govRes, healthRes] = await Promise.all([
-        fetchAiGovernance(biz),
-        fetchAgentHealth(biz),
-      ]);
-      if (govRes.data) setSettings(govRes.data);
-      else if (govRes.error) toast.error(govRes.error);
-      if (healthRes.data) {
-        setHealth({
-          plans: healthRes.data.plans,
-          loops: healthRes.data.loops,
-          approvals: healthRes.data.approvals,
-          actions: healthRes.data.actions,
-        });
+    if (!biz) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [govRes, healthRes] = await Promise.all([
+          fetchAiGovernance(biz),
+          fetchAgentHealth(biz),
+        ]);
+        if (cancelled) return;
+        if (govRes.data) setSettings(govRes.data);
+        else if (govRes.error) toast.error(govRes.error);
+        if (healthRes.data) {
+          setHealth({
+            plans: healthRes.data.plans,
+            loops: healthRes.data.loops,
+            approvals: healthRes.data.approvals,
+            actions: healthRes.data.actions,
+          });
+        }
+      } catch {
+        if (!cancelled) toast.error("Failed to load AI settings");
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-    } catch {
-      toast.error("Failed to load AI settings");
-    } finally {
-      setLoading(false);
-    }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   const handleModeChange = useCallback(async (mode: AiAutonomySettings["mode"]) => {
     const biz = getStoredBusinessId();
