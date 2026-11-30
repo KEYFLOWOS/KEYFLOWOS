@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "businessId": "caribbean-hearing-solutions",
+  "businessName": "Caribbean Hearing Solutions (CHS)",
+  "privacyTier": "HEALTHCARE_STRICT",
+  "journeys": [
+    {
+      "id": "J-CHS-01-QR-INTAKE-AND-CAREGIVER-CONSENT",
+      "name": "Partner-Clinic QR Booking -> Caregiver Link -> Revocable Consent Ledger",
+      "engines": ["E3-FIELD-DISPATCH", "E7-PRIVACY-RBAC-RAG", "E8-RELATIONSHIP-CRM"],
+      "successVariables": ["qr_partner_clinic_booking_conversion", "caregiver_consent_and_privacy_isolation"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "patient_or_caregiver",
+          "action": "Scan partner-clinic QR code and reserve audiology slot within daily capacity cap",
+          "webRoute": "/app/bookings",
+          "serverModule": "bookings",
+          "prismaModels": ["Booking", "CalendarEvent"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "audiologist",
+          "action": "Link caregiver co-decision contact and attribute partner clinic source",
+          "webRoute": "/app/crm/contacts",
+          "serverModule": "crm",
+          "prismaModels": ["Contact", "ContactRelationship"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "audiologist",
+          "action": "Capture revocable clinical & caregiver consent under HEALTHCARE_STRICT privacy tier",
+          "webRoute": "/app/settings/privacy",
+          "serverModule": "governance",
+          "prismaModels": ["Business"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-CHS-01a",
+          "scenario": "Partner clinic daily slot capacity cap is full",
+          "expectedGuard": "Booking capacity guard refuses overbooking and offers waitlist"
+        },
+        {
+          "id": "NH-CHS-01b",
+          "scenario": "Caregiver requests patient summary after patient revoked consent",
+          "expectedGuard": "HealthcarePrivacyService.assertConsentOrThrow returns 403 CONSENT_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "J-CHS-02-DOWNPAYMENT-IMPORT-FITTING-WARRANTY",
+      "name": "Quote -> Deposit -> Import Order (<30d SLA) -> Serialized Fitting -> 2-Year Warranty & Battery Reorder",
+      "engines": ["E1-CHAINED-COMMERCE", "E2-SERIALIZED-WARRANTY", "E8-RELATIONSHIP-CRM"],
+      "successVariables": [
+        "downpayment_to_import_sla_under_30d",
+        "two_year_warranty_servicing_retention",
+        "battery_and_drying_kit_reorder_rate"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "audiologist",
+          "action": "Create hearing-aid quote and record downpayment invoice",
+          "webRoute": "/app/commerce/invoices",
+          "serverModule": "commerce",
+          "prismaModels": ["Quote", "Invoice", "Payment"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "operations",
+          "action": "Issue supplier purchase order and receive serialized device via goods receipt within 30-day SLA",
+          "webRoute": "/app/continental-ops/goods-receipts",
+          "serverModule": "continental-ops",
+          "prismaModels": ["PurchaseOrder", "GoodsReceipt"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "audiologist",
+          "action": "Complete serialized fitting, start 2-year warranty clock, and schedule battery/drying-kit WhatsApp reorder prompts",
+          "webRoute": "/app/whatsapp",
+          "serverModule": "whatsapp",
+          "prismaModels": ["Product", "ChannelConnection"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-CHS-02a",
+          "scenario": "Customs delay pushes import order past 21-day warning threshold",
+          "expectedGuard": "SLA watcher raises proactive alert to operations and drafts patient status update"
+        },
+        {
+          "id": "NH-CHS-02b",
+          "scenario": "Attempt to deliver hearing aid without verified goods receipt or signed delivery note",
+          "expectedGuard": "Fulfillment chain guard blocks unreceived serial dispatch"
+        }
+      ]
+    },
+    {
+      "id": "J-CHS-03-OUTREACH-CONTENT-AND-CONNECTOR-HUB",
+      "name": "1-Click Connector Hub -> Brand-Locked Audiology Awareness Campaign -> QR Attribution",
+      "engines": ["E10-SOCIAL-CREATIVE-CONNECTOR-HUB", "E9-DETERMINISTIC-KEY"],
+      "successVariables": ["qr_partner_clinic_booking_conversion"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "owner",
+          "action": "Connect Meta/Google accounts via encrypted 1-click OAuth PKCE Connector Hub",
+          "webRoute": "/app/key-connect",
+          "serverModule": "integration-hub",
+          "prismaModels": ["IntegrationConnection", "ConnectorStatus"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "marketing",
+          "action": "Generate and schedule brand-locked educational hearing-health carousel",
+          "webRoute": "/app/social",
+          "serverModule": "social",
+          "prismaModels": ["SocialConnection", "Asset"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "owner",
+          "action": "Track verified booking conversion variables in KEY chat without exposing PHI",
+          "webRoute": "/app/key/chat",
+          "serverModule": "key-cortex",
+          "prismaModels": ["AiGoal", "KeyActionProposal"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-CHS-03a",
+          "scenario": "Social post draft accidentally includes identifiable patient name or audiogram",
+          "expectedGuard": "HealthcarePrivacyService PHI scrubber redacts PHI and blocks publication"
+        }
+      ]
+    },
+    {
+      "id": "J-CHS-04-SECRETARY-BOARD-PACK-AND-JOURNEY-GOVERNANCE",
+      "name": "Monthly Clinical Review Meeting -> AI Company Secretary -> De-Identified Board Pack & Compliance Register",
+      "engines": ["E5-BOARD-PACK", "E6-COMPLIANCE-REGISTERS", "E11-MEETING-SECRETARY", "E12-JOURNEY-MAPS-REGISTRY"],
+      "successVariables": ["two_year_warranty_servicing_retention", "caregiver_consent_and_privacy_isolation"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "owner",
+          "action": "Capture consented clinic operations meeting and generate formal secretary minutes & action pathways",
+          "webRoute": "/app/capture",
+          "serverModule": "voice",
+          "prismaModels": ["DocumentInstance", "ApprovalRequest"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "owner",
+          "action": "Generate monthly de-identified management & board pack with zero PHI",
+          "webRoute": "/app/finance/reports",
+          "serverModule": "reports",
+          "prismaModels": ["Invoice", "Expense", "BusinessSnapshot"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "owner",
+          "action": "Audit compliance risks and verified journey coverage across CHS modules",
+          "webRoute": "/app/intelligence/compliance",
+          "serverModule": "governance",
+          "prismaModels": ["BusinessRisk", "BusinessHealthSnapshot"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-CHS-04a",
+          "scenario": "Meeting recording started without explicit meeting_recording consent",
+          "expectedGuard": "Consent gate refuses ingestion and halts transcription"
+        }
+      ]
+    }
+  ]
+}

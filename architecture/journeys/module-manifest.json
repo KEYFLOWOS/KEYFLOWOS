@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0.0",
+  "_about": "Modular plug-in capacity registry mapping all 12 KEYFLOWOS Beta Convergence Engines to verified server modules, Next.js App Router routes, Prisma models, and honest current-vs-target proof levels.",
+  "modules": [
+    {
+      "engineId": "E1-CHAINED-COMMERCE",
+      "name": "Chained Commerce -> Deposit/PO -> Fulfillment -> Collated Pack",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "serverModules": ["commerce", "continental-ops", "procurement", "payments"],
+      "webRoutes": [
+        "/app/commerce/invoices",
+        "/app/continental-ops/goods-receipts",
+        "/app/continental-ops/delivery-notes",
+        "/app/continental-ops/receipts",
+        "/app/procurement"
+      ],
+      "prismaModels": ["Quote", "Invoice", "Payment", "PurchaseOrder", "GoodsReceipt", "DeliveryNote"],
+      "currentProofLevel": 4,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E2-SERIALIZED-WARRANTY",
+      "name": "Serialized Devices, Warranty & Aftercare Lifecycle",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "serverModules": ["catalog", "commerce", "continental-ops", "contracts"],
+      "webRoutes": [
+        "/app/commerce/products",
+        "/app/inventory",
+        "/app/continental-ops/stock-counts",
+        "/app/contracts"
+      ],
+      "prismaModels": ["Product", "ProductVariant", "ProductTierPrice", "StockCount"],
+      "currentProofLevel": 3,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E3-FIELD-DISPATCH",
+      "name": "Multi-Location & Field Dispatch + Mobile Proof",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "serverModules": ["bookings", "calendar", "projects", "evidence"],
+      "webRoutes": [
+        "/app/bookings",
+        "/app/schedule/calendar",
+        "/app/projects",
+        "/app/evidence"
+      ],
+      "prismaModels": ["Booking", "CalendarEvent", "Project", "ProjectTask"],
+      "currentProofLevel": 4,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E4-AUTHORITY-MATRIX",
+      "name": "Authority Matrix, Dual-Consent & Anti-Splitting Controls",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "serverModules": ["governance", "approvals", "expenses"],
+      "webRoutes": [
+        "/app/approvals",
+        "/app/governance-flow",
+        "/app/expenses"
+      ],
+      "prismaModels": ["Business", "ApprovalRequest", "ApprovalStep", "Expense"],
+      "currentProofLevel": 5,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E5-BOARD-PACK",
+      "name": "Automated Management Accounts & Monthly Board Pack",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "serverModules": ["finance", "reports", "analytics"],
+      "webRoutes": [
+        "/app/finance/reports",
+        "/app/finance/reconciliation",
+        "/app/finance/tax",
+        "/app/reports"
+      ],
+      "prismaModels": ["Invoice", "Payment", "Expense", "BusinessSnapshot"],
+      "currentProofLevel": 4,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E6-COMPLIANCE-REGISTERS",
+      "name": "Governance, Quality, Risk, Credentialing & Compliance Registers",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "serverModules": ["governance", "documents", "sop", "security-audit"],
+      "webRoutes": [
+        "/app/governance-flow",
+        "/app/intelligence/compliance",
+        "/app/settings/compliance",
+        "/app/documents"
+      ],
+      "prismaModels": ["BusinessRisk", "DocumentInstance", "BusinessRule"],
+      "currentProofLevel": 4,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E7-PRIVACY-RBAC-RAG",
+      "name": "Privacy-Tiered RBAC, Consent Ledger, AI Safety & Grounded RAG",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "serverModules": ["governance", "identity", "key-cortex"],
+      "webRoutes": [
+        "/app/settings/privacy",
+        "/app/settings/security",
+        "/app/settings/ai-control"
+      ],
+      "prismaModels": ["Business", "ContactForgetRequest", "BusinessConstitutionVersion"],
+      "currentProofLevel": 5,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E8-RELATIONSHIP-CRM",
+      "name": "Relationship CRM (Caregiver/B2B) & Multi-Channel Outreach",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "serverModules": ["crm", "whatsapp", "communications"],
+      "webRoutes": [
+        "/app/crm/contacts",
+        "/app/crm/deals",
+        "/app/whatsapp",
+        "/app/communicate/campaigns"
+      ],
+      "prismaModels": ["Contact", "ContactRelationship", "ContactTag", "ChannelConnection"],
+      "currentProofLevel": 4,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E9-DETERMINISTIC-KEY",
+      "name": "Outcome-Driven Deterministic KEY (Dot-Class Persistent Operator)",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "serverModules": ["key-cortex", "key-autonomy", "blueprint", "business-genome"],
+      "webRoutes": [
+        "/app/key/chat",
+        "/app/key-autonomy",
+        "/app/genome",
+        "/app/goals"
+      ],
+      "prismaModels": ["AiGoal", "KeyActionProposal", "BusinessGenome", "BusinessBlueprint"],
+      "currentProofLevel": 4,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+      "name": "End-to-End Social Media, AI Branded Creative Studio & 1-Click Connector Hub",
+      "stage": "STAGE_2_CORE_BETA_ENGINES",
+      "serverModules": ["social", "content-ops", "assets", "google-drive", "integration-hub"],
+      "webRoutes": [
+        "/app/social",
+        "/app/content-ops",
+        "/app/assets",
+        "/app/key-connect"
+      ],
+      "prismaModels": ["SocialConnection", "IntegrationConnection", "ConnectorStatus", "Asset"],
+      "currentProofLevel": 4,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E11-MEETING-SECRETARY",
+      "name": "Meeting Capture (In-App + Google Meet), AI Company Secretary & Strategic Pathways",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "serverModules": ["voice", "livekit", "calendar", "documents", "key-cortex"],
+      "webRoutes": [
+        "/app/capture",
+        "/app/key/voice-sessions",
+        "/app/documents",
+        "/app/approvals"
+      ],
+      "prismaModels": ["CalendarEvent", "DocumentInstance", "KeyActionProposal", "ApprovalRequest"],
+      "currentProofLevel": 3,
+      "targetProofLevel": 6
+    },
+    {
+      "engineId": "E12-JOURNEY-MAPS-REGISTRY",
+      "name": "Deterministic End-to-End User Journey Maps & Modular Capacity Registry",
+      "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+      "serverModules": ["diagnostics", "structure", "governance"],
+      "webRoutes": [
+        "/app/structure",
+        "/app/control-tower",
+        "/app/command-center"
+      ],
+      "prismaModels": ["Business", "BusinessEvent", "BusinessHealthSnapshot"],
+      "currentProofLevel": 5,
+      "targetProofLevel": 6
+    }
+  ]
+}
