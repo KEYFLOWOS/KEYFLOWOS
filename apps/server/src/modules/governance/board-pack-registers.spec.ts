@@ -382,19 +382,19 @@ describe('S3-E5E6 BoardPackRegistersService & BoardPackRegistersController', () 
     >;
     expect(
       Reflect.getMetadata(MODULE_SCOPE_KEY, proto.listBoardPacks as object),
-    ).toEqual({ module: 'governance', minLevel: 'read' });
+    ).toEqual({ module: 'operations', minLevel: 'read' });
     expect(
       Reflect.getMetadata(MODULE_SCOPE_KEY, proto.generateBoardPack as object),
-    ).toEqual({ module: 'governance', minLevel: 'write' });
+    ).toEqual({ module: 'operations', minLevel: 'write' });
     expect(
       Reflect.getMetadata(MODULE_SCOPE_KEY, proto.getCredentialingAlerts as object),
-    ).toEqual({ module: 'governance', minLevel: 'read' });
+    ).toEqual({ module: 'operations', minLevel: 'read' });
     expect(
       Reflect.getMetadata(MODULE_SCOPE_KEY, proto.recordIncident as object),
-    ).toEqual({ module: 'governance', minLevel: 'write' });
+    ).toEqual({ module: 'operations', minLevel: 'write' });
     expect(
       Reflect.getMetadata(MODULE_SCOPE_KEY, proto.upsertRelease as object),
-    ).toEqual({ module: 'governance', minLevel: 'write' });
+    ).toEqual({ module: 'operations', minLevel: 'write' });
 
     const controller = new BoardPackRegistersController(service);
     await expect(

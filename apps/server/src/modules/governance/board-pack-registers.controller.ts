@@ -70,7 +70,7 @@ export class BoardPackRegistersController {
   ) {}
 
   @Get('packs')
-  @RequireModuleScope('governance', 'read')
+  @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
   async listBoardPacks(@Param('businessId') businessId: string) {
     const data = await this.service.listBoardPacks(businessId);
@@ -78,7 +78,7 @@ export class BoardPackRegistersController {
   }
 
   @Post('packs')
-  @RequireModuleScope('governance', 'write')
+  @RequireModuleScope('operations', 'write')
   @RateLimit(20, 60_000)
   async generateBoardPack(
     @Param('businessId') businessId: string,
@@ -96,7 +96,7 @@ export class BoardPackRegistersController {
   }
 
   @Post('incidents')
-  @RequireModuleScope('governance', 'write')
+  @RequireModuleScope('operations', 'write')
   @RateLimit(30, 60_000)
   async recordIncident(
     @Param('businessId') businessId: string,
@@ -114,7 +114,7 @@ export class BoardPackRegistersController {
   }
 
   @Post('incidents/:incidentId/status')
-  @RequireModuleScope('governance', 'write')
+  @RequireModuleScope('operations', 'write')
   @RateLimit(30, 60_000)
   async updateIncidentStatus(
     @Param('businessId') businessId: string,
@@ -134,7 +134,7 @@ export class BoardPackRegistersController {
   }
 
   @Put('credentials')
-  @RequireModuleScope('governance', 'write')
+  @RequireModuleScope('operations', 'write')
   @RateLimit(30, 60_000)
   async upsertCredential(
     @Param('businessId') businessId: string,
@@ -152,7 +152,7 @@ export class BoardPackRegistersController {
   }
 
   @Get('credentials/alerts')
-  @RequireModuleScope('governance', 'read')
+  @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
   async getCredentialingAlerts(
     @Param('businessId') businessId: string,
@@ -173,7 +173,7 @@ export class BoardPackRegistersController {
   }
 
   @Post('hsse-audits')
-  @RequireModuleScope('governance', 'write')
+  @RequireModuleScope('operations', 'write')
   @RateLimit(30, 60_000)
   async recordHsseAudit(
     @Param('businessId') businessId: string,
@@ -191,7 +191,7 @@ export class BoardPackRegistersController {
   }
 
   @Post('hr-discipline')
-  @RequireModuleScope('governance', 'write')
+  @RequireModuleScope('operations', 'write')
   @RateLimit(30, 60_000)
   async recordHrDiscipline(
     @Param('businessId') businessId: string,
@@ -209,7 +209,7 @@ export class BoardPackRegistersController {
   }
 
   @Put('releases')
-  @RequireModuleScope('governance', 'write')
+  @RequireModuleScope('operations', 'write')
   @RateLimit(30, 60_000)
   async upsertRelease(
     @Param('businessId') businessId: string,

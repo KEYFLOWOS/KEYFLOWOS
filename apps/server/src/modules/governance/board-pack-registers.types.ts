@@ -28,6 +28,7 @@ export interface IncidentCapaRecord {
   createdAt: string;
   createdBy: string;
   updatedAt: string;
+  updatedBy?: string;
   closedAt: string | null;
 }
 
@@ -218,6 +219,7 @@ export interface MonthlyBoardPackSnapshot {
     openIncidentsBySeverity: Record<IncidentSeverity, number>;
     expiredCredentialsCount: number;
     expiringCredentialsCount: number;
+    suspendedCredentialsCount: number;
     clinicalDispatchBlocked: boolean;
     hsseAuditsCount: number;
     hssePassRatePct: number;
