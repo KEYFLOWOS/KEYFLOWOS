@@ -147,5 +147,22 @@ describe('S3-E12-JOURNEY-COMPILER-GATE: deterministic E2E journey maps & module 
     const resUnknownEng = validateJourneyArtifacts(surface, unknownEngManifest, baseMaps);
     assert.equal(resUnknownEng.ok, false);
     assert.ok(resUnknownEng.errors.some((e) => /unknown engineId/i.test(e)));
+
+    // 10. Spoofed engine name and blank journey.name / step.actor / step.action must FAIL
+    const badEngNameManifest = structuredClone(validManifest);
+    badEngNameManifest.modules[0].name = 'Wrong Engine Name';
+    const resEngName = validateJourneyArtifacts(surface, badEngNameManifest, baseMaps);
+    assert.equal(resEngName.ok, false);
+    assert.ok(resEngName.errors.some((e) => /name .* != canonical/i.test(e)));
+
+    const blankFieldsMaps = structuredClone(baseMaps);
+    blankFieldsMaps[0].journeys[0].name = '   ';
+    blankFieldsMaps[0].journeys[0].steps[0].actor = '';
+    blankFieldsMaps[0].journeys[0].steps[0].action = '  ';
+    const resBlanks = validateJourneyArtifacts(surface, validManifest, blankFieldsMaps);
+    assert.equal(resBlanks.ok, false);
+    assert.ok(resBlanks.errors.some((e) => /missing non-empty name/i.test(e)));
+    assert.ok(resBlanks.errors.some((e) => /missing non-empty actor/i.test(e)));
+    assert.ok(resBlanks.errors.some((e) => /missing non-empty action/i.test(e)));
   });
 });
