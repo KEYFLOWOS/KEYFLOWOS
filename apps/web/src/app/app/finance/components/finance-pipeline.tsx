@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useCallback, useEffect } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -139,21 +139,13 @@ export function FinancePipeline({
   onViewRecord,
 }: FinancePipelineProps) {
   const searchParams = useSearchParams();
-  const [view, setViewState] = useState<PipelineView>("all");
-  const [stage, setStage] = useState<StageKey>("all");
-  const [search, setSearch] = useState("");
-  const [sortKey, setSortKey] = useState<string>("date-desc");
-  const [dateRange, setDateRange] = useState<{ from: Date | null; to: Date | null; preset: import("../../commerce/components/date-range-filter").DatePreset }>({ from: null, to: null, preset: "all" });
-
-  const { selectedIds, toggleSelected, selectAll, clearSelection } = useBulkSelection();
-
-  const [localInvoices, setLocalInvoices] = useState<Invoice[]>(invoices);
-  const [localQuotes, setLocalQuotes] = useState<Quote[]>(quotes);
-
-  // Sync with props
-  React.useEffect(() => { setLocalInvoices(invoices); }, [invoices]);
-  React.useEffect(() => { setLocalQuotes(quotes); }, [quotes]);
-
+  const paramView = searchParams.get("view");
+  const parseView = (raw: string | null): PipelineView => {
+    const validViews: PipelineView[] = ["all", "quotes", "invoices", "collections"];
+    return raw && validViews.includes(raw as PipelineView) ? (raw as PipelineView) : "all";
+  };
+  const [view, setViewState] = useState<PipelineView>(() => parseView(paramView));
+  const [prevParamView, setPrevParamView] = useState(paramView);
   // The view follows ?view for as long as the pipeline is mounted, not only on
   // mount (W9-WEB-COMMERCE-NAV, review R0-08b F2). Next keeps the commerce page
   // and this pipeline mounted across a search-param-only navigation, so Money >
@@ -163,11 +155,29 @@ export function FinancePipeline({
   // back through replaceState, which Next feeds into useSearchParams, so
   // following the URL there is a no-op; no valid ?view is the All view, which
   // setView writes as no ?view.
-  const paramView = searchParams.get("view");
-  useEffect(() => {
-    const validViews: PipelineView[] = ["all", "quotes", "invoices", "collections"];
-    setViewState(paramView && validViews.includes(paramView as PipelineView) ? (paramView as PipelineView) : "all");
-  }, [paramView]);
+  if (paramView !== prevParamView) {
+    setPrevParamView(paramView);
+    setViewState(parseView(paramView));
+  }
+  const [stage, setStage] = useState<StageKey>("all");
+  const [search, setSearch] = useState("");
+  const [sortKey, setSortKey] = useState<string>("date-desc");
+  const [dateRange, setDateRange] = useState<{ from: Date | null; to: Date | null; preset: import("../../commerce/components/date-range-filter").DatePreset }>({ from: null, to: null, preset: "all" });
+
+  const { selectedIds, toggleSelected, selectAll, clearSelection } = useBulkSelection();
+
+  const [localInvoices, setLocalInvoices] = useState<Invoice[]>(invoices);
+  const [prevInvoices, setPrevInvoices] = useState<Invoice[]>(invoices);
+  if (invoices !== prevInvoices) {
+    setPrevInvoices(invoices);
+    setLocalInvoices(invoices);
+  }
+  const [localQuotes, setLocalQuotes] = useState<Quote[]>(quotes);
+  const [prevQuotes, setPrevQuotes] = useState<Quote[]>(quotes);
+  if (quotes !== prevQuotes) {
+    setPrevQuotes(quotes);
+    setLocalQuotes(quotes);
+  }
 
   const setView = useCallback((next: PipelineView) => {
     setViewState(next);

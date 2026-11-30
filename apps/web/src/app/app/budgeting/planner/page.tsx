@@ -42,19 +42,14 @@ interface CellData {
 
 export default function BudgetPlannerPage() {
   const router = useRouter();
-  const [businessId, setBusinessId] = useState<string | null>(null);
+  const [businessId] = useState<string | null>(() => getStoredBusinessId());
   const [categories, setCategories] = useState<ExpenseCategory[]>([]);
   const [budgets, setBudgets] = useState<ExpenseBudget[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(businessId));
   const [saving, setSaving] = useState(false);
   const [year, _setYear] = useState(new Date().getFullYear());
   const [edits, setEdits] = useState<Record<string, CellData>>({});
   const [selectedCell, setSelectedCell] = useState<string | null>(null);
-
-  useEffect(() => {
-    const bid = getStoredBusinessId();
-    if (bid) setBusinessId(bid);
-  }, []);
 
   const loadData = useCallback(async () => {
     if (!businessId) { setLoading(false); return; }
@@ -87,8 +82,40 @@ export default function BudgetPlannerPage() {
   }, [businessId, year]);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const catRes = await fetchExpenseCategories(businessId);
+        if (cancelled) return;
+        if (catRes.data) setCategories(catRes.data);
+
+        const allBudgets: ExpenseBudget[] = [];
+        for (let m = 1; m <= 12; m++) {
+          const res = await fetchExpenseBudgets(businessId, m, year);
+          if (cancelled) return;
+          if (res.data) allBudgets.push(...res.data);
+        }
+        setBudgets(allBudgets);
+
+        const initialEdits: Record<string, CellData> = {};
+        allBudgets.forEach((b) => {
+          initialEdits[`${b.categoryId || "none"}-${b.month}`] = {
+            amount: b.amount,
+            locked: false,
+          };
+        });
+        setEdits(initialEdits);
+      } catch {
+        if (!cancelled) toast.error("Failed to load budgets");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, year]);
 
   const gridData = useMemo(() => {
     const cats: ExpenseCategory[] = categories.length > 0 ? categories : [{ id: "none", name: "Uncategorized", color: undefined } as unknown as ExpenseCategory];

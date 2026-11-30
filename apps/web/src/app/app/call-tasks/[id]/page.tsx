@@ -72,8 +72,23 @@ export default function CallTaskDetailPage() {
   }, [businessId, id]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId || !id) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchCallLog(businessId, id);
+        if (res.error) throw new Error(res.error);
+        if (!cancelled) setCall(res.data ?? null);
+      } catch (_err) {
+        if (!cancelled) toast.error("Failed to load call task");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, id]);
 
   const handleComplete = async () => {
     if (!businessId || !call) return;

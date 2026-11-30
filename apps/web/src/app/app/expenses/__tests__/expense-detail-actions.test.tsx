@@ -24,7 +24,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
 import type { Expense } from "@/lib/client";
 
 const BUSINESS = "biz_b7_detail";
@@ -69,6 +69,7 @@ vi.mock("@/lib/api/finance", () => ({
 
 import { toast } from "sonner";
 import ExpenseDetailPage from "../[id]/page";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 function expense(status: string): Expense {
   return {
@@ -90,12 +91,12 @@ function expense(status: string): Expense {
 
 /** EXPENSES-HUB-1 (D-168): Approve opens Pay; Pay pays. */
 async function approveAndPay() {
-  fireEvent.click(screen.getByRole("button", { name: /Approve/ }));
+  await clickAndSettle(screen.getByRole("button", { name: /Approve/ }));
   const dialog = await screen.findByRole("dialog", { name: /pay bill/i });
   expect(payBill).not.toHaveBeenCalled();
   const pay = within(dialog).getByRole("button", { name: /^Pay/ });
   await waitFor(() => expect((pay as HTMLButtonElement).disabled).toBe(false));
-  fireEvent.click(pay);
+  await clickAndSettle(pay);
 }
 
 async function mount(status: string) {
@@ -134,8 +135,7 @@ describe("D-67: Approve pays a BILL and Reject voids it, through the bills doors
 
   it("Reject on a BILL calls voidBill(businessId, id) and never updateExpense", async () => {
     await mount("BILL");
-    fireEvent.click(screen.getByRole("button", { name: /Reject/ }));
-
+    await clickAndSettle(screen.getByRole("button", { name: /Reject/ }));
     await waitFor(() => expect(voidBill).toHaveBeenCalledTimes(1));
     expect(voidBill).toHaveBeenCalledWith(BUSINESS, EXPENSE_ID);
     expect(updateExpense).not.toHaveBeenCalled();
@@ -158,8 +158,7 @@ describe("D-67: Approve pays a BILL and Reject voids it, through the bills doors
   it("an {error} from voidBill shows toast.error with it and no success toast", async () => {
     voidBill.mockResolvedValue({ data: null, error: "Ledger entry is locked by reconciliation", status: 409 });
     await mount("BILL");
-    fireEvent.click(screen.getByRole("button", { name: /Reject/ }));
-
+    await clickAndSettle(screen.getByRole("button", { name: /Reject/ }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Ledger entry is locked by reconciliation"));
     expect(toast.success).not.toHaveBeenCalled();
   });

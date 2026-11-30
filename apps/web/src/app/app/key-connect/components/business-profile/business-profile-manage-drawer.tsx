@@ -193,8 +193,47 @@ export function BusinessProfileManageDrawer({ businessId }: { businessId: string
   }, [businessId, activeLocation, selectedAccountId]);
 
   useEffect(() => {
-    loadAccountsAndLocations();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let cancelled = false;
+    (async () => {
+      const accRes = await apiGet<{ accounts?: BpAccount[] }>(
+        `/connect/businesses/${businessId}/business-profile/accounts`,
+      );
+      if (cancelled) return;
+      if (accRes.error) {
+        setError(accRes.error);
+        setLoading(false);
+        return;
+      }
+      setError(null);
+      const accs = accRes.data?.accounts ?? [];
+      setAccounts(accs);
+      const accountForLoad =
+        selectedAccountId ||
+        accs[0]?.name?.replace(/^accounts\//, "") ||
+        "";
+      if (!selectedAccountId && accountForLoad) {
+        setSelectedAccountId(accountForLoad);
+      }
+
+      const locUrl = accountForLoad
+        ? `/connect/businesses/${businessId}/business-profile/locations?accountId=${encodeURIComponent(accountForLoad)}`
+        : `/connect/businesses/${businessId}/business-profile/locations`;
+      const locRes = await apiGet<{ locations?: BpLocation[] }>(locUrl);
+      if (cancelled) return;
+      if (locRes.error) {
+        setError(locRes.error);
+      } else {
+        const list = locRes.data?.locations ?? [];
+        setLocations(list);
+        if (list.length > 0) {
+          setActiveLocation((prev) => prev || list[0].name);
+        }
+      }
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId, selectedAccountId]);
 
   const loadDetails = useCallback(async () => {
@@ -214,8 +253,26 @@ export function BusinessProfileManageDrawer({ businessId }: { businessId: string
   }, [businessId, activeLocation]);
 
   useEffect(() => {
-    if (activeLocation) loadDetails();
-  }, [activeLocation, loadDetails]);
+    if (!businessId || !activeLocation) return;
+    let cancelled = false;
+    (async () => {
+      const [revRes, postsRes] = await Promise.all([
+        apiGet<{ reviews?: BpReview[] }>(
+          `/connect/businesses/${businessId}/business-profile/reviews?location=${encodeURIComponent(activeLocation)}`,
+        ),
+        apiGet<{ localPosts?: BpPost[] }>(
+          `/connect/businesses/${businessId}/business-profile/posts?location=${encodeURIComponent(activeLocation)}`,
+        ),
+      ]);
+      if (cancelled) return;
+      if (!revRes.error && revRes.data) setReviews(revRes.data.reviews ?? []);
+      if (!postsRes.error && postsRes.data) setPosts(postsRes.data.localPosts ?? []);
+      setRefreshing(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, activeLocation]);
 
   const activeLocationObject = useMemo(
     () => locations.find((l) => l.name === activeLocation),
@@ -308,8 +365,20 @@ export function BusinessProfileManageDrawer({ businessId }: { businessId: string
   }, [businessId]);
 
   useEffect(() => {
-    if (activeTab === "posts") loadScheduled();
-  }, [activeTab, loadScheduled]);
+    if (activeTab !== "posts") return;
+    let cancelled = false;
+    (async () => {
+      const res = await apiGet<ScheduledPost[]>(
+        `/connect/businesses/${businessId}/business-profile/scheduled-posts`,
+      );
+      if (cancelled) return;
+      setScheduledLoading(false);
+      if (!res.error && res.data) setScheduled(res.data);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, businessId]);
 
   const handleCancelScheduled = async (id: string) => {
     const res = await apiDelete(
@@ -338,8 +407,24 @@ export function BusinessProfileManageDrawer({ businessId }: { businessId: string
   );
 
   useEffect(() => {
-    if (activeTab === "insights") loadInsights(30);
-  }, [activeTab, loadInsights]);
+    if (activeTab !== "insights" || !businessId || !activeLocation) return;
+    let cancelled = false;
+    (async () => {
+      const res = await apiGet<InsightsResponse>(
+        `/connect/businesses/${businessId}/business-profile/insights?location=${encodeURIComponent(activeLocation)}&days=30`,
+      );
+      if (cancelled) return;
+      setInsightsLoading(false);
+      if (res.error) setInsightsError(res.error);
+      else if (res.data) {
+        setInsightsError(null);
+        setInsights(res.data);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, businessId, activeLocation]);
 
   const handleAiSuggestReply = async (review: BpReview) => {
     const reviewName = review.name ?? review.reviewId;

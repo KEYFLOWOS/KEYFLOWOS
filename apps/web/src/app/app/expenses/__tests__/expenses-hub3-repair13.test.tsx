@@ -64,6 +64,7 @@ vi.mock("@/lib/workspace", () => ({
 import { toast } from "sonner";
 import ExpensesInboxPage from "../page";
 import RecurringExpensesPanel from "../components/recurring-expenses-panel";
+import { clickAndSettle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const ok = <T,>(data: T) => ({ data, error: null });
 const CATS: Record<string, ExpenseCategory[]> = {
@@ -114,9 +115,9 @@ const noToast = () => {
 
 
 async function openEditAndSave() {
-  fireEvent.click(await screen.findByRole("button", { name: /^Edit$/i }));
+  await clickAndSettle(await screen.findByRole("button", { name: /^Edit$/i }));
   fireEvent.change(await screen.findByPlaceholderText("0.00"), { target: { value: "1200" } });
-  fireEvent.click(screen.getByRole("button", { name: /^Update$/ }));
+  await clickAndSettle(screen.getByRole("button", { name: /^Update$/ }));
 }
 
 type Case = {
@@ -236,8 +237,8 @@ describe("R13-2: the page passes the data hook's check to the recurring panel", 
     const run = deferred<unknown>();
     client.runRecurringExpenseNow.mockReturnValue(run.promise);
     render(<ExpensesInboxPage />);
-    fireEvent.click(await screen.findByRole("tab", { name: "Recurring" }));
-    fireEvent.click(await screen.findByRole("button", { name: /Run Now/i }));
+    await clickAndSettle(await screen.findByRole("tab", { name: "Recurring" }));
+    await clickAndSettle(await screen.findByRole("button", { name: /Run Now/i }));
     await waitFor(() => expect(client.runRecurringExpenseNow).toHaveBeenCalledWith("biz_A", "rec_A1"));
     // One act: the switch is announced (the hook adopts B at once) and A's reply lands before the act ends, so before
     // React commits the switch: the panel's own fallback still shows A; only the hook's check knows.

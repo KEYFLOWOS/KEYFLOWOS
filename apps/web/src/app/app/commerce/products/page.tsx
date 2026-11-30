@@ -108,8 +108,44 @@ function ProductsPageInner() {
   }, [load]);
 
   useEffect(() => {
-    void start();
-  }, [start]);
+    let cancelled = false;
+    (async () => {
+      const id = (await refreshWorkspace().catch(() => null)) ?? getStoredBusinessId();
+      if (cancelled) return;
+      if (!id) {
+        setLoadError("Could not find your workspace. Please sign in again.");
+        setLoading(false);
+        return;
+      }
+      if (currentId.current && currentId.current !== id) return;
+      currentId.current = id;
+      setBusinessId(id);
+
+      const token = ++loadToken.current;
+      setLoadError(null);
+      setCurrencyError(null);
+      const cached = getCachedBusiness();
+      const cachedCurrency = cached?.id === id ? businessCurrencyOf(cached.currency) : null;
+      if (cachedCurrency) setCurrency(cachedCurrency);
+
+      // The list does not wait on the currency read (COR-CAT-7, COR-CAT-9): each lands on its own.
+      void apiGet<{ currency?: string | null }>(`/identity/businesses/${encodeURIComponent(id)}`).then((bizRes) => {
+        if (cancelled || token !== loadToken.current) return;
+        const serverCurrency = businessCurrencyOf(bizRes.data?.currency);
+        if (serverCurrency) setCurrency(serverCurrency);
+        else if (!cachedCurrency) setCurrencyError(bizRes.error ?? "no currency is set");
+      });
+
+      const productsRes = await fetchAllProducts(id);
+      if (cancelled || token !== loadToken.current) return;
+      if (productsRes.error) setLoadError(productsRes.error);
+      else setProducts((productsRes.data ?? []) as Product[]);
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // SEC-CAT-5: another business selected (here or in another part of the app): nothing of the previous one stays.
   useEffect(() => {

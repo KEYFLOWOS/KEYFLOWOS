@@ -143,8 +143,20 @@ export default function FinancialFlowPage() {
   }, [businessId, roleKey]);
 
   useEffect(() => {
-    loadSignals();
-  }, [loadSignals]);
+    if (!businessId || !roleKey) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchRoleFlowQueue(businessId, roleKey);
+        if (!cancelled && res.data) setSignals(res.data.items);
+      } finally {
+        if (!cancelled) setSignalsLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, roleKey]);
 
   const handleSendReminder = async (signal: FlowSignal) => {
     if (!businessId) return;
@@ -171,6 +183,11 @@ export default function FinancialFlowPage() {
   };
 
   const [loadErrors, setLoadErrors] = useState<string[]>([]);
+  const [prevBusinessId, setPrevBusinessId] = useState(businessId);
+  if (businessId !== prevBusinessId) {
+    setPrevBusinessId(businessId);
+    setLoadErrors([]);
+  }
 
   const loadReservingRuns = useCallback(async () => {
     if (!businessId) return;
@@ -294,8 +311,60 @@ export default function FinancialFlowPage() {
   }, [businessId, loadReservingRuns]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    void loadReservingRuns();
+    const safeLoad = ++safeSeq.current;
+    const bucketsLoad = ++bucketsSeq.current;
+    const withTimeout = <T,>(p: Promise<{ data: T | null; error: string | null }>, label: string) =>
+      Promise.race([
+        p,
+        new Promise<{ data: null; error: string }>((resolve) =>
+          setTimeout(() => resolve({ data: null, error: `${label} timed out` }), 12_000),
+        ),
+      ]).then((r) => ({ ...r, label }));
+    (async () => {
+      try {
+        const [ovRes, safeRes, fcRes, bucketRes] = await Promise.all([
+          withTimeout(apiGet<FinancialOverview>(`/finance/businesses/${businessId}/overview`), 'Overview'),
+          withTimeout(apiGet<SafeToSpend>(`/finance/businesses/${businessId}/safe-to-spend`), 'Safe-to-spend'),
+          withTimeout(apiGet<NonNullable<typeof forecast>>(`/finance/businesses/${businessId}/cashflow-forecast?days=90`), 'Forecast'),
+          withTimeout(
+            fetchReserveBuckets(businessId).then(
+              (r) => ({ error: r.error, status: r.status, data: r.error ? null : (r.data?.items ?? []) }) as { error: string | null; status?: number; data: ReserveBucket[] | null },
+            ),
+            'Reserve buckets',
+          ),
+        ]);
+        if (cancelled) return;
+        const failed: string[] = [];
+        if (ovRes.data) setOverview(ovRes.data); else failed.push(ovRes.label);
+        if (safeLoad === safeSeq.current) {
+          if (safeRes.data) setSafe(safeRes.data); else failed.push(safeRes.label);
+        }
+        if (fcRes.data) setForecast(fcRes.data); else failed.push(fcRes.label);
+        if (bucketsLoad === bucketsSeq.current) {
+          const refusal = moduleReadRefusal(bucketRes, "revenue", "the reserve buckets");
+          setBucketsRefusal(refusal);
+          if (bucketRes.data) setBuckets(bucketRes.data);
+          else {
+            setBuckets([]);
+            if (!refusal) failed.push(bucketRes.label);
+          }
+        }
+        if (failed.length > 0) setLoadErrors((prev) => [...prev, ...failed.filter((label) => !prev.includes(label))]);
+      } catch {
+        if (!cancelled) {
+          setLoadErrors((prev) => (prev.includes("financial data") ? prev : [...prev, "financial data"]));
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, loadReservingRuns]);
 
   const currency = overview?.currency ?? "TTD";
 

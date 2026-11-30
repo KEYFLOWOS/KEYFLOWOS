@@ -31,6 +31,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import PaymentLinkPage from "../[token]/page";
 import { formatPrice } from "@/lib/format";
+import { allowConsoleError } from "@/test/console-errors";
 
 const TOKEN = "cv46wabcdefghij0123456789";
 const PAY_PATH = `/commerce/public/invoice-link/${TOKEN}/pay`;
@@ -296,6 +297,8 @@ describe("V1-46b review (CR-V46B-02): the page's payment calls are the token rou
   });
 
   it("W-PL-11: each provider checkout is one POST to the token checkout route naming the gateway and its return URLs, and nothing names the invoice", async () => {
+    // P297: the provider redirect sets window.location.href, which jsdom does not navigate (it logs "Not implemented")
+    allowConsoleError(/^Error: Not implemented: navigation \(except hash changes\)/);
     const base = `${window.location.origin}${window.location.pathname}`;
     const cases: Array<[string, Record<string, string>, Answer]> = [
       ["Pay with Stripe", { gateway: "stripe", successUrl: `${base}?stripe=success`, cancelUrl: `${base}?stripe=cancel` }, [201, { type: "redirect", redirectUrl: "#stripe-session" }]],
@@ -303,7 +306,6 @@ describe("V1-46b review (CR-V46B-02): the page's payment calls are the token rou
       ["Pay with PayPal", { gateway: "paypal" }, [201, { type: "paypal_order", orderId: "ORDER-V46W" }]],
     ];
     // jsdom does not navigate away; a hash-only redirect keeps the page mounted.
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
     for (const [tile, body, answer] of cases) {
       cleanup();
       vi.unstubAllGlobals();

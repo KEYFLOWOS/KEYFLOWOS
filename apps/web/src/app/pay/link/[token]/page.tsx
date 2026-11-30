@@ -489,12 +489,14 @@ function TokenPaymentPageInner() {
       return;
     }
 
-    const returnUrl = encodeURIComponent(window.location.origin + window.location.pathname);
+    const returnUrl = window.location.origin + window.location.pathname;
     const paypalClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "";
     const isLive = paypalClientId.startsWith("A");
     const paypalBase = isLive ? "https://www.paypal.com" : "https://www.sandbox.paypal.com";
-    const approvalUrl = `${paypalBase}/checkoutnow?token=${orderId}&return=${returnUrl}`;
-    window.location.href = approvalUrl;
+    const approvalUrl = new URL("/checkoutnow", paypalBase);
+    approvalUrl.searchParams.set("token", orderId);
+    approvalUrl.searchParams.set("return", returnUrl);
+    window.location.href = approvalUrl.toString();
   }, [invoice, startCheckout]);
 
   const handleStripePay = useCallback(async () => {

@@ -255,12 +255,13 @@ export default function QuotesPanel({
   }, [prefillContactId, prefillItems, prefillToken, prefillQuote, onPrefillApplied]);
   const [quoteSearch, setQuoteSearch] = useState("");
   const [quoteStatusFilter, setQuoteStatusFilter] = useState<string>(initialStatusFilter ?? "ALL");
-
-  useEffect(() => {
+  const [prevInitialStatusFilter, setPrevInitialStatusFilter] = useState(initialStatusFilter);
+  if (initialStatusFilter !== prevInitialStatusFilter) {
+    setPrevInitialStatusFilter(initialStatusFilter);
     if (initialStatusFilter) {
       setQuoteStatusFilter(initialStatusFilter);
     }
-  }, [initialStatusFilter]);
+  }
   const [sortKey, setSortKey] = useState<BillingSortKey>("date-desc");
   const [selectedQuote, setSelectedQuote] = useState<Quote | null>(null);
   // MOUNT-QUOTES (SWP-PIPELINE-DRAWER-TRUTH): the detail reads the quote from
@@ -373,12 +374,9 @@ export default function QuotesPanel({
     toast.success(`Exported ${toExport.length} quote(s)`);
   }, [quotes, selectedIds]);
 
-  const [autoConvertToInvoice, setAutoConvertToInvoice] = useState(false);
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setAutoConvertToInvoice(localStorage.getItem("kf_auto_convert_quote") === "true");
-    }
-  }, []);
+  const [autoConvertToInvoice, setAutoConvertToInvoice] = useState(
+    () => typeof window !== "undefined" && localStorage.getItem("kf_auto_convert_quote") === "true",
+  );
 
   const { addItem: addQuoteItem, removeItem: removeQuoteItem, updateItem: updateQuoteItem, selectProduct: selectProductForQuoteItem } = useLineItemHandlers(
     (updater) => setQuoteForm((f) => ({ ...f, items: updater(f.items) })),

@@ -401,7 +401,19 @@ export default function DocumentDetailPage() {
     setLoading(false);
   }, [instanceId]);
 
-  useEffect(() => { loadDoc(); }, [loadDoc]);
+  useEffect(() => {
+    const bid = getStoredBusinessId();
+    if (!bid) return;
+    let cancelled = false;
+    void (async () => {
+      const res = await apiGet<DocInstance>(`/documents/businesses/${bid}/instances/${instanceId}`);
+      if (cancelled) return;
+      setBusinessId(bid);
+      if (res.data) setDoc(res.data);
+      setLoading(false);
+    })();
+    return () => { cancelled = true; };
+  }, [instanceId]);
 
   useEffect(() => {
     if (!businessId) return;
@@ -495,12 +507,14 @@ export default function DocumentDetailPage() {
     };
   }, []);
 
+  const docId = doc?.id;
+  const docDriveFileId = doc?.driveFileId;
+
   // Poll Drive for remote changes when this document is linked. Skips while
   // the tab is hidden, an auto-sync is running, or the user is editing a
   // section, so we don't overwrite their work or waste API calls.
   useEffect(() => {
-    if (!businessId || !doc?.driveFileId) {
-      setDriveRemote(null);
+    if (!businessId || !docId || !docDriveFileId) {
       return;
     }
     let cancelled = false;
@@ -518,7 +532,7 @@ export default function DocumentDetailPage() {
         remoteModifiedTime: string | null;
         remoteName: string | null;
         error?: string;
-      }>(`/documents/businesses/${businessId}/instances/${doc.id}/drive-status`);
+      }>(`/documents/businesses/${businessId}/instances/${docId}/drive-status`);
       if (cancelled) return;
       if (res.data?.linked) {
         setDriveRemote({
@@ -547,11 +561,13 @@ export default function DocumentDetailPage() {
         document.removeEventListener("visibilitychange", onVisibility);
       }
     };
-  }, [businessId, doc?.id, doc?.driveFileId, editingSection, pullingFromDrive]);
+  }, [businessId, docId, docDriveFileId, editingSection, pullingFromDrive]);
+
+  const driveRemoteConflict = businessId && docDriveFileId ? driveRemote?.conflict : false;
 
   const handlePullFromDrive = useCallback(async () => {
-    if (!businessId || !doc?.driveFileId) return;
-    if (driveRemote?.conflict) {
+    if (!businessId || !docId || !docDriveFileId) return;
+    if (driveRemoteConflict) {
       const confirmed = confirm(
         "Both KeyflowOS and Google Drive have changes since the last sync. Pulling will REPLACE your local edits with the version from Drive. Continue?",
       );
@@ -560,7 +576,7 @@ export default function DocumentDetailPage() {
     setPullingFromDrive(true);
     setStatusMsg(null);
     const res = await apiPostSimple<DocInstance>(
-      `/documents/businesses/${businessId}/instances/${doc.id}/pull-from-drive`,
+      `/documents/businesses/${businessId}/instances/${docId}/pull-from-drive`,
       {},
     );
     if (res.data) {
@@ -572,7 +588,7 @@ export default function DocumentDetailPage() {
       setStatusMsg({ type: "error", message: res.error || "Failed to pull from Drive" });
     }
     setPullingFromDrive(false);
-  }, [businessId, doc?.id, doc?.driveFileId, driveRemote?.conflict]);
+  }, [businessId, docId, docDriveFileId, driveRemoteConflict]);
 
   const handleSaveSection = async (sectionKey: string) => {
     if (!businessId || !doc) return;

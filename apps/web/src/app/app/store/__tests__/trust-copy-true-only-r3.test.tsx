@@ -16,7 +16,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { render, screen, cleanup, fireEvent, renderHook, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, renderHook, waitFor } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
@@ -28,6 +28,7 @@ vi.mock("next/navigation", () => ({
 import { AiContentPanel } from "../components/ai-content-panel";
 import { MerchandisingMode } from "../components/merchandising-mode";
 import { useStoreAiHub } from "../hooks/use-store-ai-hub";
+import { settle } from "@/test/settle";
 
 afterEach(() => cleanup());
 
@@ -40,7 +41,7 @@ async function generateTrustCopy() {
   fireEvent.click(screen.getByText("Trust Copy"));
   await screen.findByText(/Generating Trust Copy/);
   await waitFor(() => expect(screen.queryByText(/Generating Trust Copy/)).toBeNull(), { timeout: 4000 });
-  await act(async () => { await new Promise((r) => setTimeout(r, 50)); }); // the result animates in
+  await settle(50); // P297: the wait runs inside act // the result animates in
 }
 
 async function hubTrust(testimonials: unknown[]) {

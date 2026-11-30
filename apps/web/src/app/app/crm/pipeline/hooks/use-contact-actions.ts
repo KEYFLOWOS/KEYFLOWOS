@@ -95,17 +95,11 @@ export function useContactActions({
   const router = useRouter();
 
   const contactsRef = useRef(contacts);
-  contactsRef.current = contacts;
   const selectedIdsRef = useRef(selectedIds);
-  selectedIdsRef.current = selectedIds;
   const selectedContactIdRef = useRef(selectedContactId);
-  selectedContactIdRef.current = selectedContactId;
   const contactDetailRef = useRef(contactDetail);
-  contactDetailRef.current = contactDetail;
   const loadContactsRef = useRef(loadContacts);
-  loadContactsRef.current = loadContacts;
   const loadFlowDataRef = useRef(loadFlowData);
-  loadFlowDataRef.current = loadFlowData;
 
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingContact, setEditingContact] = useState<ContactFormData | null>(null);
@@ -116,7 +110,16 @@ export function useContactActions({
 
   const [editingContactId, setEditingContactId] = useState<string | null>(null);
   const editingContactIdRef = useRef(editingContactId);
-  editingContactIdRef.current = editingContactId;
+
+  useEffect(() => {
+    contactsRef.current = contacts;
+    selectedIdsRef.current = selectedIds;
+    selectedContactIdRef.current = selectedContactId;
+    contactDetailRef.current = contactDetail;
+    loadContactsRef.current = loadContacts;
+    loadFlowDataRef.current = loadFlowData;
+    editingContactIdRef.current = editingContactId;
+  });
 
   const handleSubmitContact = useCallback(async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | void> => {
     if (!businessId) return;

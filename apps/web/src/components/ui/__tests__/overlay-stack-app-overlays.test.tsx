@@ -43,6 +43,7 @@ vi.mock("framer-motion", () => {
                     "dragElastic",
                     "onDragEnd",
                     "layout",
+                    "layoutId",
                   ].includes(k)
                 ) {
                   clean[k] = v;

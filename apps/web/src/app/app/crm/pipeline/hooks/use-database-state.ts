@@ -294,7 +294,9 @@ export function useDatabaseState({ businessId, contacts, onRefresh, initialSearc
   }>({ open: false, count: 0, onConfirm: () => {} });
 
   const selectedIdsRef = useRef(selectedIds);
-  selectedIdsRef.current = selectedIds;
+  useEffect(() => {
+    selectedIdsRef.current = selectedIds;
+  }, [selectedIds]);
 
   const [serverContacts, setServerContacts] = useState<LocalContact[]>([]);
   const [serverLoading, setServerLoading] = useState(false);
@@ -399,9 +401,11 @@ export function useDatabaseState({ businessId, contacts, onRefresh, initialSearc
   }, [businessId, search, statusFilter, ageGroupFilter, relationshipTypeFilter, priorityFilter, relationshipHealthFilter, bestChannelFilter, bestTimeNowFilter, favoriteFilter, includeArchived, sortField, sortDir, pageSize, nextCursor, serverContacts.length, mapSortFieldToApi, ownedByMe, cacheOwner]);
   // The latest loaders, for a bulk delete's Undo, which runs from a toast after the render that made it.
   const loadServerContactsRef = useRef(loadServerContacts);
-  loadServerContactsRef.current = loadServerContacts;
   const onRefreshRef = useRef(onRefresh);
-  onRefreshRef.current = onRefresh;
+  useEffect(() => {
+    loadServerContactsRef.current = loadServerContacts;
+    onRefreshRef.current = onRefresh;
+  }, [loadServerContacts, onRefresh]);
 
   useEffect(() => {
     if (isMobilePrev.current !== isMobile) {
@@ -417,10 +421,14 @@ export function useDatabaseState({ businessId, contacts, onRefresh, initialSearc
   }, [searchInput]);
 
   useEffect(() => {
-    setPage(1);
-    setNextCursor(null);
-    void loadServerContacts();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      setPage(1);
+      setNextCursor(null);
+      void loadServerContactsRef.current();
+    });
+    return () => { cancelled = true; };
   }, [search, statusFilter, ageGroupFilter, relationshipTypeFilter, priorityFilter, relationshipHealthFilter, bestChannelFilter, bestTimeNowFilter, favoriteFilter, includeArchived, sortField, sortDir, pageSize, businessId, ownedByMe]);
 
   useEffect(() => {
@@ -497,7 +505,9 @@ export function useDatabaseState({ businessId, contacts, onRefresh, initialSearc
   })();
 
   const filteredContactsRef = useRef(filteredContacts);
-  filteredContactsRef.current = filteredContacts;
+  useEffect(() => {
+    filteredContactsRef.current = filteredContacts;
+  }, [filteredContacts]);
 
   const statusCounts = useMemo(() => {
     const counts: Record<string, number> = { ALL: activeContacts.length };
@@ -524,11 +534,14 @@ export function useDatabaseState({ businessId, contacts, onRefresh, initialSearc
     return ALL_COLUMNS.filter((col) => visibleColumns.has(col.key));
   }, [visibleColumns]);
 
-  useEffect(() => {
-    if (allPagesSelected) {
-      setSelectedIds(new Set(filteredContacts.map((c) => c.id)));
-    }
-  }, [allPagesSelected, filteredContacts]);
+  const [prevAllPagesKey, setPrevAllPagesKey] = useState("");
+  const allPagesKey = allPagesSelected ? filteredContacts.map((c) => c.id).join(",") : "";
+  if (allPagesSelected && allPagesKey !== prevAllPagesKey) {
+    setPrevAllPagesKey(allPagesKey);
+    setSelectedIds(new Set(filteredContacts.map((c) => c.id)));
+  } else if (!allPagesSelected && prevAllPagesKey !== "") {
+    setPrevAllPagesKey("");
+  }
 
   const handleSync = useCallback(async () => {
     setSyncing(true);

@@ -111,8 +111,27 @@ export default function CommandItemDetailPage() {
   }, [businessId, id]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!businessId || !id) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetchCommandItem(businessId, id);
+        if (cancelled) return;
+        const refused = operationsLevelFromAnswer(res);
+        if (refused) setOperationsLevel(refused);
+        if (res.data) setItem(res.data);
+        // A refused read is shown as no access below, not as a failed load.
+        else if (!refused) toast.error("Failed to load command item");
+      } catch {
+        if (!cancelled) toast.error("Failed to load command item");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, id]);
 
   const handleAction = async (action: string, fn: () => Promise<{ error: string | null; status?: number }>) => {
     if (actionsDisabledReason) return;

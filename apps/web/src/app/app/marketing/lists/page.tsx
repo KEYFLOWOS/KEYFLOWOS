@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Mail, Users, Send, RefreshCw, Plug, Megaphone, X, Tag, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
@@ -24,6 +25,7 @@ const PROVIDER_LABEL: Record<MarketingProvider, string> = {
 };
 
 export default function MarketingListsPage() {
+  const router = useRouter();
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [connected, setConnected] = useState(false);
@@ -174,7 +176,7 @@ export default function MarketingListsPage() {
             title="Connect a marketing provider"
             description="Link Mailchimp or Klaviyo to push your contacts to lists and trigger campaigns directly from Keyflow."
             actionLabel="Connect provider"
-            onAction={() => { window.location.href = "/app/integrations?category=marketing"; }}
+            onAction={() => { router.push("/app/integrations?category=marketing"); }}
             tip="Available providers: Mailchimp, Klaviyo"
           />
         </SectionCard>

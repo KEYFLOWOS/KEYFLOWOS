@@ -35,6 +35,7 @@ vi.mock("@/lib/workspace", async (importOriginal) => ({
 import { SideSheet } from "../side-sheet";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 import { ContactSelect } from "@/components/contacts/contact-select";
+import { allowConsoleError } from "@/test/console-errors";
 
 let phone = false;
 const listeners = new Set<(e: MediaQueryListEvent) => void>();
@@ -335,7 +336,9 @@ describe("R6-10: a flip commit that a child's error ends leaves no swallowing be
     const remove = window.removeEventListener.bind(window);
     const spyAdd = vi.spyOn(window, "addEventListener").mockImplementation((t: string, l: EventListenerOrEventListenerObject, o?: boolean | AddEventListenerOptions) => { added.push([t, l]); add(t, l, o); });
     const spyRemove = vi.spyOn(window, "removeEventListener").mockImplementation((t: string, l: EventListenerOrEventListenerObject, o?: boolean | EventListenerOptions) => { removed.push([t, l]); remove(t, l, o); });
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    // P297: the child's error is thrown on purpose; React reports it (jsdom's window error, then React's own report),
+    // so exactly that is declared, instead of silencing console.error
+    allowConsoleError(/^Error: child layout effect failed on the phone layout/);
     let blurs = 0;
     const outside = document.createElement("input");
     document.body.append(outside);
