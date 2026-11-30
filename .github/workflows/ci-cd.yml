@@ -657,6 +657,7 @@ jobs:
           e2e/sweep-public-quote.spec.ts
           e2e/sweep-push-optin.spec.ts
           e2e/sweep-sheet-dialog-a11y.spec.ts
+          e2e/sweep-shell-bottom-clearance.spec.ts
           e2e/sweep-sidesheet-phone.spec.ts
           e2e/sweep-studio-scope.spec.ts
           e2e/sweep-public-site.spec.ts

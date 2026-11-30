@@ -19,6 +19,8 @@ import {
   type RecurringExpectedReport,
 } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
+import { useMemberModuleLevels } from "@/hooks/use-app-layout";
+import { canOpenModule } from "@/lib/nav-config";
 import { formatCurrency } from "./report-types";
 import { MetricCard, DataTable, ProgressBar, CollapsibleSection } from "./shared-components";
 
@@ -191,6 +193,8 @@ function BySourcePanel({ report }: { report: RevenueBySourceReport }) {
 
 function ByContactPanel({ report }: { report: RevenueByContactReport }) {
   const router = useRouter();
+  // M155 R2 (D-100): a row is a door to the customer's page only for a member whose levels open crm.
+  const canOpenContact = canOpenModule(useMemberModuleLevels(), "crm");
   const top = report.rows.slice(0, 25);
   return (
     <CollapsibleSection title="Revenue by Contact" defaultOpen persistKey="rev-by-contact">
@@ -206,9 +210,10 @@ function ByContactPanel({ report }: { report: RevenueByContactReport }) {
           formatCurrency(r.avgInvoice, report.currency),
           r.lastPaymentAt ? new Date(r.lastPaymentAt).toLocaleDateString() : "—",
         ])}
-        onRowClick={(idx) => {
+        onRowClick={!canOpenContact ? undefined : (idx) => {
           const cid = top[idx]?.contactId;
-          if (cid) router.push(`/app/contacts/${cid}`);
+          // P347 R2 (a missed door): the customer's page. It named /app/contacts/<id>, a route that does not exist.
+          if (cid) router.push(`/app/crm/contacts/${encodeURIComponent(cid)}`);
         }}
         emptyText="No paid invoices in this period."
       />

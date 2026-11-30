@@ -214,7 +214,7 @@ export function DealsBoardView({ businessId, deals, stages, reasons, onChanged }
                               <div className="text-[10px] text-muted-foreground truncate mt-0.5">{d.companyName}</div>
                             )}
                             {d.contact && (
-                              <Link href={`/app/crm?contactId=${d.contactId}`}
+                              <Link href={`/app/crm/contacts/${encodeURIComponent(d.contact.id)}`}
                                 className="text-[10px] text-[hsl(var(--kf-accent2))] hover:underline truncate block mt-0.5">
                                 {d.contact.displayName || `${d.contact.firstName ?? ""} ${d.contact.lastName ?? ""}`.trim() || d.contact.email}
                               </Link>

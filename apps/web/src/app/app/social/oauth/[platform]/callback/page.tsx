@@ -146,7 +146,7 @@ export default function SocialOAuthCallbackPage() {
   }, [params.platform, searchParams, router]);
 
   return (
-    <div className="h-full flex items-center justify-center bg-background p-4">
+    <div className="min-h-[60dvh] flex items-center justify-center bg-background p-4">
       <div className="max-w-sm w-full text-center space-y-4">
         {status === "processing" && (
           <>
