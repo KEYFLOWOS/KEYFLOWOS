@@ -10,6 +10,7 @@ import { Request, Response } from 'express';
 import { MulterError } from 'multer';
 import { errorRegistry } from '../observability/error-registry';
 import { routePatternOf } from '../interceptors/logging.interceptor';
+import { safeBoundaryRefusalMessage } from '../../modules/key-autonomy/action-boundary/action-envelope';
 
 interface MulterErrorMapping {
   readonly statusCode: number;
@@ -152,7 +153,7 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
     ) {
       const boundaryErr = exception as Error & { code: string; actionId?: string | null; disposition?: string };
       statusCode = HttpStatus.FORBIDDEN;
-      message = boundaryErr.message;
+      message = safeBoundaryRefusalMessage(boundaryErr.code);
       error = 'Forbidden';
       code = boundaryErr.code;
       details = {

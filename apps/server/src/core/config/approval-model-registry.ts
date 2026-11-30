@@ -266,16 +266,14 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     method: 'createRequest',
     kind: 'human workflow approval',
     gatedEffect:
-      'Creates a multi-step human workflow ApprovalRequest (auto-approved if allowAutoApprove && amount <= threshold, else pending + shadow-migrated to KeyActionProposal) and emits approval.created / approval.auto_approved.',
+      'Creates a multi-step human workflow ApprovalRequest (auto-approved if allowAutoApprove && amount <= threshold, else pending + shadow-migrated to KeyActionProposal) and gates ContentRequest approval until resolved.',
     executionSite:
-      'none (event-only: emits approval.created / approval.auto_approved; no server listener executes a gated effect on approval, and ContentRequestService.transitionStatus commits status="approved" before calling createRequest).',
+      'ContentRequestService.onApprovalStepApproved (commits contentRequest.status="approved" only after ApprovalRequest reaches status="approved"; transitionStatus holds status="user_review" while pending).',
     clearerScope:
       'Created via ApprovalController (operations:write or requestType module write; auto-approve only if operations:write), ContentRequestService, or Flow tool; cleared by assigned step approverId/delegatedTo with operations:write.',
     manualPath:
       'POST /businesses/:businessId/approvals to create; POST /businesses/:businessId/approvals/:approvalId/approve|reject|delegate to decide.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'ContentRequestService.transitionStatus updates contentRequest.status to "approved" BEFORE calling ApprovalRequestService.createRequest (and swallows errors), and no downstream listener gates execution on approval.step_approved.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'ApprovalStep',
@@ -285,14 +283,12 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     gatedEffect:
       'Creates ordered ApprovalStep rows nested inside ApprovalRequestService.createRequest (auto-approved when under threshold with allowAutoApprove, else pending).',
     executionSite:
-      'none (event-only step chain; no server listener executes a downstream effect upon step completion).',
+      'ContentRequestService.onApprovalStepApproved (fires once all required ApprovalStep rows are approved and ApprovalRequestService.decideStep transitions the request to status="approved").',
     clearerScope:
       'Each step cleared only by its assigned approverId or delegatedTo via ApprovalController (AuthGuard, BusinessGuard, ModuleScopeGuard operations:write).',
     manualPath:
       'POST /businesses/:businessId/approvals/:approvalId/approve, /reject, or /delegate.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'Steps belong to ApprovalRequest whose callers (e.g. ContentRequestService.transitionStatus) commit state changes without waiting for step approval.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'ApprovalRequest',
@@ -301,7 +297,8 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     kind: 'human workflow approval',
     gatedEffect:
       'Advances ApprovalRequest.currentStep or resolves the request as approved/rejected in the same transaction as deciding the current ApprovalStep, emitting approval.step_approved / approval.step_rejected.',
-    executionSite: 'none (emits EventEmitter2 event only; no downstream executor subscribes to approval.step_approved)',
+    executionSite:
+      'ContentRequestService.onApprovalStepApproved (subscribes to approval.step_approved and commits contentRequest.status="approved" only when status==="approved")',
     clearerScope:
       'AuthGuard + BusinessGuard + ModuleScopeGuard(operations:write) + tenant match (requestInBusiness) + currentStep.approverId or delegatedTo === principal.',
     manualPath:

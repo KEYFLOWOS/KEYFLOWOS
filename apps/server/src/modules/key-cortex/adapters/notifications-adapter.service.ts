@@ -1,7 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Inject, forwardRef } from '@nestjs/common';
 import { ConnectorCommand, ConnectorResult } from '../key-cortex-connector.types';
 import { connectorOk, connectorFail } from '../key-cortex-connector.utils';
 import { NotificationsService } from '../../notifications/notifications.service';
+import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 /**
  * Typed adapter that exposes the notification methods expected by
@@ -10,7 +11,11 @@ import { NotificationsService } from '../../notifications/notifications.service'
  */
 @Injectable()
 export class NotificationsAdapterService {
-  constructor(private readonly notifications: NotificationsService) {}
+  constructor(
+    private readonly notifications: NotificationsService,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
+  ) {}
 
   async sendNotification(input: {
     businessId: string;
@@ -20,13 +25,25 @@ export class NotificationsAdapterService {
     actionUrl?: string;
     priority?: string;
   }) {
-    return this.notifications.create({
-      businessId: input.businessId,
-      type: input.priority?.toUpperCase() ?? 'INFO',
-      title: input.title,
-      body: input.body,
-      data: { actionUrl: input.actionUrl, userId: input.userId },
-    });
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_notification',
+      { kind: input.priority?.toUpperCase() ?? 'INFO', title: input.title },
+      {
+        surface: input.userId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: input.userId ?? null,
+        policyToolName: 'notifications_send',
+      },
+      async () =>
+        this.notifications.create({
+          businessId: input.businessId,
+          type: input.priority?.toUpperCase() ?? 'INFO',
+          title: input.title,
+          body: input.body,
+          data: { actionUrl: input.actionUrl, userId: input.userId },
+        }),
+    );
+    return result;
   }
 
   async createAlert(input: {
@@ -37,13 +54,25 @@ export class NotificationsAdapterService {
     entityType?: string;
     entityId?: string;
   }) {
-    return this.notifications.create({
-      businessId: input.businessId,
-      type: input.severity?.toUpperCase() ?? 'ALERT',
-      title: input.title,
-      body: input.description,
-      data: { entityType: input.entityType, entityId: input.entityId },
-    });
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_notification',
+      { kind: input.severity?.toUpperCase() ?? 'ALERT', title: input.title },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        policyToolName: 'notifications_create_alert',
+      },
+      async () =>
+        this.notifications.create({
+          businessId: input.businessId,
+          type: input.severity?.toUpperCase() ?? 'ALERT',
+          title: input.title,
+          body: input.description,
+          data: { entityType: input.entityType, entityId: input.entityId },
+        }),
+    );
+    return result;
   }
 
   async dismissAlert(input: {
@@ -60,13 +89,26 @@ export class NotificationsAdapterService {
     period?: string;
     sections?: string[];
   }) {
-    return this.notifications.create({
-      businessId: input.businessId,
-      type: 'DIGEST',
-      title: `Digest — ${input.period ?? 'daily'}`,
-      body: (input.sections ?? []).join('\n'),
-      data: { period: input.period, userId: input.userId },
-    });
+    const title = `Digest — ${input.period ?? 'daily'}`;
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_notification',
+      { kind: 'DIGEST', title },
+      {
+        surface: input.userId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: input.userId ?? null,
+        policyToolName: 'notifications_send_digest',
+      },
+      async () =>
+        this.notifications.create({
+          businessId: input.businessId,
+          type: 'DIGEST',
+          title,
+          body: (input.sections ?? []).join('\n'),
+          data: { period: input.period, userId: input.userId },
+        }),
+    );
+    return result;
   }
 
   async updatePreferences(input: {
@@ -92,12 +134,24 @@ export class NotificationsAdapterService {
     body?: string;
     severity?: string;
   }) {
-    return this.notifications.create({
-      businessId: input.businessId,
-      type: input.severity?.toUpperCase() ?? 'BROADCAST',
-      title: input.title,
-      body: input.body,
-    });
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_notification',
+      { kind: input.severity?.toUpperCase() ?? 'BROADCAST', title: input.title },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        policyToolName: 'notifications_broadcast_alert',
+      },
+      async () =>
+        this.notifications.create({
+          businessId: input.businessId,
+          type: input.severity?.toUpperCase() ?? 'BROADCAST',
+          title: input.title,
+          body: input.body,
+        }),
+    );
+    return result;
   }
 
   async getAlerts(input: { businessId: string; acknowledged?: boolean }) {

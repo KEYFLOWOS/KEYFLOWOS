@@ -12,6 +12,7 @@ import { CreditNoteService, RESERVED_CREDIT_NOTE_NUMBER_PREFIX } from '../financ
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
 import type { DocumentExtractionResult } from '../ai/document-intelligence.service';
 import { PaymentEvidenceService } from './payment-evidence.service';
+import { isStageOnlyPendingPaymentPlan } from '../key-autonomy/action-boundary/action-envelope';
 import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 export type DriveIntakeActionType =
@@ -351,12 +352,10 @@ export class DriveIntakeOrchestrator {
     }
 
     const actorId = DriveIntakeOrchestrator.approverActorId(userId);
-    const isPendingPaymentStagingOnly =
-      plan.actions.length > 0 && plan.actions.every((a) => a.type === 'record_payment');
-    const capability =
-      actorId === null && isPendingPaymentStagingOnly
-        ? 'drive_intake_stage_pending_payment'
-        : 'drive_intake_execute_plan';
+    const isPendingPaymentStagingOnly = isStageOnlyPendingPaymentPlan(plan.actions);
+    const capability = isPendingPaymentStagingOnly
+      ? 'drive_intake_stage_pending_payment'
+      : 'drive_intake_execute_plan';
 
     const { result } = await this.actionBoundary.admitGovernedEffect(
       businessId,

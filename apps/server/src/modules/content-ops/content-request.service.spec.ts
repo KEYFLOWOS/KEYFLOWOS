@@ -144,6 +144,15 @@ describe('ContentRequestService', () => {
 
     await svc.reviewContent(created.id, 'approve', 'user_1');
     req = await svc.getById(created.id);
+    expect(req.status).toBe('user_review');
+    await svc.onApprovalStepApproved({
+      id: 'ar_1',
+      businessId: 'biz_1',
+      requestType: 'content_delivery',
+      status: 'approved',
+      payload: { contentRequestId: created.id },
+    });
+    req = await svc.getById(created.id);
     expect(req.status).toBe('approved');
   });
 
@@ -184,6 +193,13 @@ describe('ContentRequestService', () => {
     await svc.submitForReview(created.id, 'writer_1');
     await svc.reviewContent(created.id, 'submit_to_user', 'editor_1');
     await svc.reviewContent(created.id, 'approve', 'user_1');
+    await svc.onApprovalStepApproved({
+      id: 'ar_1',
+      businessId: 'biz_1',
+      requestType: 'content_delivery',
+      status: 'approved',
+      payload: { contentRequestId: created.id },
+    });
     const result = await svc.uploadDeliverables(created.id, ['file_1', 'file_2'], 'folder_1', 'user_1');
 
     expect(result.status).toBe('uploaded_to_drive');
@@ -210,6 +226,13 @@ describe('ContentRequestService', () => {
     await svc.submitForReview(created.id, 'writer_1');
     await svc.reviewContent(created.id, 'submit_to_user', 'editor_1');
     await svc.reviewContent(created.id, 'approve', 'user_1');
+    await svc.onApprovalStepApproved({
+      id: 'ar_1',
+      businessId: 'biz_1',
+      requestType: 'content_delivery',
+      status: 'approved',
+      payload: { contentRequestId: created.id },
+    });
     await svc.uploadDeliverables(created.id, ['file_1'], 'folder_1', 'user_1');
     const result = await svc.deliverRequest(created.id, 'user_1');
 
@@ -238,6 +261,13 @@ describe('ContentRequestService', () => {
     await svc.submitForReview(created.id, 'writer_1');
     await svc.reviewContent(created.id, 'submit_to_user', 'editor_1');
     await svc.reviewContent(created.id, 'approve', 'user_1');
+    await svc.onApprovalStepApproved({
+      id: 'ar_1',
+      businessId: 'biz_1',
+      requestType: 'content_delivery',
+      status: 'approved',
+      payload: { contentRequestId: created.id },
+    });
     await svc.uploadDeliverables(created.id, ['file_1'], 'folder_1', 'user_1');
     const result = await svc.deliverRequest(created.id, 'user_1');
 

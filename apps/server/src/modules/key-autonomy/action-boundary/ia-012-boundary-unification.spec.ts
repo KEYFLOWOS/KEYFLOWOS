@@ -347,13 +347,13 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
     expect(typeof service.proposeLoopRun).toBe('function');
 
     // 1. Propose -> approve via real recordEvidence -> run succeeds
-    const proposed1 = await service.proposeLoopRun!('biz-1', loopState.id, 'usr_owner');
+    const proposed1 = await service.proposeLoopRun!('biz-1', loopState.id, 'usr_requester');
     await realBoundary.recordEvidence('biz-1', proposed1.actionId, 'usr_owner');
     const ran = await service.runLoop('biz-1', loopState.id, proposed1.actionId);
     expect(ran.status).toBe('completed');
 
     // 2. Propose -> approve -> mutate config via updateLoop -> execution refused (ACTION_ARGUMENTS_MISMATCH)
-    const proposed2 = await service.proposeLoopRun!('biz-1', loopState.id, 'usr_owner');
+    const proposed2 = await service.proposeLoopRun!('biz-1', loopState.id, 'usr_requester');
     await realBoundary.recordEvidence('biz-1', proposed2.actionId, 'usr_owner');
     await service.updateLoop('biz-1', loopState.id, { config: { archiveDraftsDays: 1, flagDuplicates: false } });
 

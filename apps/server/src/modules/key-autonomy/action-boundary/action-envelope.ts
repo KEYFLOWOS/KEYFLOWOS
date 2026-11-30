@@ -302,12 +302,72 @@ export const GOVERNED_EFFECT_CAPABILITIES = {
     requiresHumanApproval: false,
     fingerprintFields: ['quoteId'],
   },
+  knowledge_source_approve: {
+    name: 'knowledge_source_approve',
+    version: 1,
+    ownerModule: 'ai',
+    riskTier: 2,
+    requiresHumanApproval: false,
+    fingerprintFields: ['sourceId'],
+  },
+  key_cortex_outbound_message: {
+    name: 'key_cortex_outbound_message',
+    version: 1,
+    ownerModule: 'crm',
+    riskTier: 2,
+    requiresHumanApproval: true,
+    fingerprintFields: ['channel', 'target'],
+  },
+  key_cortex_notification: {
+    name: 'key_cortex_notification',
+    version: 1,
+    ownerModule: 'operations',
+    riskTier: 1,
+    requiresHumanApproval: false,
+    fingerprintFields: ['kind', 'title'],
+  },
 } as const;
 
 export type GovernedEffectCapabilityName = keyof typeof GOVERNED_EFFECT_CAPABILITIES;
 
 export function isGovernedEffectCapability(name: string | null | undefined): name is GovernedEffectCapabilityName {
   return typeof name === 'string' && Object.prototype.hasOwnProperty.call(GOVERNED_EFFECT_CAPABILITIES, name);
+}
+
+/**
+ * Canonical IA-012 (C4) stage-only pending-payment predicate shared across
+ * DriveIntakeOrchestrator and IngestionOrchestrator: true iff `actions` is a
+ * non-empty array whose every element is a `record_payment` action (which only
+ * stages a pending payment record for human verification rather than executing
+ * an irreversible side effect).
+ */
+export function isStageOnlyPendingPaymentPlan(actions: unknown): boolean {
+  if (!Array.isArray(actions) || actions.length === 0) return false;
+  return actions.every(
+    (a) => Boolean(a) && typeof a === 'object' && (a as { type?: unknown }).type === 'record_payment',
+  );
+}
+
+const SAFE_BOUNDARY_REFUSAL_MESSAGES: Readonly<Record<string, string>> = {
+  CAPABILITY_UNKNOWN: 'Action capability is not recognized',
+  UNTRUSTED_TENANT_BINDING: 'Action surface is not permitted',
+  KILL_SWITCH_ACTIVE: 'Automated KEY actions are halted for this business',
+  PRINCIPAL_NOT_AUTHORIZED: 'You are not authorized to perform or approve this action',
+  AUTONOMY_DENIED: 'Action is denied by business autonomy policy',
+  ACTION_NOT_FOUND: 'Governed action proposal was not found',
+  APPROVAL_REQUIRED: 'Explicit approval is required before this action can run',
+  CONTROL_EVIDENCE_REQUIRED: 'Explicit confirmation or approval is required before this action can run',
+  ACTION_ARGUMENTS_MISMATCH: 'Action arguments do not match the approved proposal',
+  CONTROL_EVIDENCE_EXPIRED: 'Approval evidence has expired and must be re-approved',
+  KEY_DISABLED: 'KEY features are disabled on this server',
+};
+
+/**
+ * Fixed, ID-free refusal message for HTTP 403 boundary responses (IA-012 S8).
+ * Never echoes principal IDs, business IDs, or internal diagnostics to callers.
+ */
+export function safeBoundaryRefusalMessage(code: string): string {
+  return SAFE_BOUNDARY_REFUSAL_MESSAGES[code] ?? 'Action is not cleared by the governance boundary';
 }
 
 export interface GovernedEffectEnvelope {
@@ -357,4 +417,5 @@ export function fingerprintGovernedEffectEnvelope(envelope: GovernedEffectEnvelo
     )
     .digest('hex');
 }
+
 

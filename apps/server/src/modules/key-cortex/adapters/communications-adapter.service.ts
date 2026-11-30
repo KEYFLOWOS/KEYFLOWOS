@@ -27,15 +27,48 @@ export class CommunicationsAdapterService {
   ) {}
 
   async sendMessage(input: SendMessageInput) {
-    return this.communications.sendMessage(input);
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_outbound_message',
+      { channel: input.channel, target: input.contactId },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        policyToolName: 'comms_send_message',
+      },
+      async () => this.communications.sendMessage(input),
+    );
+    return result;
   }
 
   async sendWhatsapp(input: Omit<SendMessageInput, 'channel' | 'subject'>) {
-    return this.communications.sendWhatsapp(input);
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_outbound_message',
+      { channel: 'whatsapp', target: input.contactId },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        policyToolName: 'comms_send_whatsapp',
+      },
+      async () => this.communications.sendWhatsapp(input),
+    );
+    return result;
   }
 
   async sendEmail(input: Omit<SendMessageInput, 'channel'>) {
-    return this.communications.sendEmail(input);
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_outbound_message',
+      { channel: 'email', target: input.contactId },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        policyToolName: 'comms_send_email',
+      },
+      async () => this.communications.sendEmail(input),
+    );
+    return result;
   }
 
   async createTemplate(input: CreateTemplateInput) {

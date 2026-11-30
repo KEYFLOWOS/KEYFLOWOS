@@ -560,14 +560,21 @@ beforeAll(async () => {
   }
   // V1-44 review (SEC-V44-1): members of the ACCRUAL tenant below OWNER.
   const { defaultScopesForRole } = await import('../src/core/authority/module-vocabulary');
-  for (const [user, scopes] of [
-    [ID.staff, null],
-    [ID.norev, { ...defaultScopesForRole('STAFF'), revenue: 'none' }],
-    [ID.writer, { ...defaultScopesForRole('STAFF'), revenue: 'write' }],
+  for (const [user, scopes, maxApprovalTier] of [
+    [ID.staff, null, 0],
+    [ID.norev, { ...defaultScopesForRole('STAFF'), revenue: 'none' }, 0],
+    [ID.writer, { ...defaultScopesForRole('STAFF'), revenue: 'write' }, 3],
   ] as const) {
     await db.user.create({ data: { id: user, email: `${P}${user.slice(P.length)}@test.local`, role: 'USER' } });
     await db.membership.create({
-      data: { id: `${user}_m`, userId: user, businessId: ID.biz, role: 'STAFF', ...(scopes ? { permissionScopes: scopes } : {}) },
+      data: {
+        id: `${user}_m`,
+        userId: user,
+        businessId: ID.biz,
+        role: 'STAFF',
+        maxApprovalTier,
+        ...(scopes ? { permissionScopes: scopes } : {}),
+      },
     });
   }
   // V1-44b (D-46): a platform SUPER_ADMIN with no Membership in any tenant.

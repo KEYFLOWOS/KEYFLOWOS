@@ -551,7 +551,20 @@ beforeAll(async () => {
       { provide: ConnectorIntelligenceService, useValue: {} },
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },
-      { provide: AiOversightService, useValue: { resolveApproval: async () => undefined } },
+      {
+        provide: AiOversightService,
+        useValue: {
+          resolveApproval: async () => undefined,
+          evaluate: async () => ({
+            allowed: true,
+            requiresQuickConfirm: false,
+            requiresFormalApproval: false,
+            requiresAdminApproval: false,
+            tier: 1,
+            reason: 'test-tier1-allowed',
+          }),
+        },
+      },
       { provide: CreditNoteService, useValue: {} },
       // W7-DRIVE-INTAKE-SCOPE review repair (PA-18g): the real data-inbox
       // service and ingestion orchestrator; the items seeded here are

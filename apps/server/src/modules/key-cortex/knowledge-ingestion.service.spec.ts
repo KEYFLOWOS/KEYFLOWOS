@@ -22,7 +22,15 @@ function fixture() {
   };
   const prisma = { client: { knowledgeSource } };
   const service = new KnowledgeIngestionService(prisma as never);
-  const controller = new KnowledgeIngestionController(service);
+  const actionBoundary = {
+    admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+      actionId: 'human_test',
+      fingerprint: 'fp',
+      result: await fn(),
+      replayed: false,
+    })),
+  };
+  const controller = new KnowledgeIngestionController(service, actionBoundary as never);
   return { service, controller, knowledgeSource };
 }
 

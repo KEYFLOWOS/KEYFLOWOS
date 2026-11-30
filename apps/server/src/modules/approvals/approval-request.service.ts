@@ -562,6 +562,7 @@ export class ApprovalRequestService {
       requestType: request.requestType,
       status: request.status,
       title: request.title,
+      payload: request.payload,
       ...extra,
     });
   }

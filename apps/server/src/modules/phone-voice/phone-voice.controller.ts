@@ -26,6 +26,7 @@ import { keyDisabled } from '../../core/config/env';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { REDIS_CLIENT } from '../../core/redis/redis.constants';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
+import { safeBoundaryRefusalMessage } from '../key-autonomy/action-boundary/action-envelope';
 import {
   ActionNotClearedError,
   KeyActionBoundaryService,
@@ -39,7 +40,10 @@ const E164_RE = /^\+[1-9]\d{6,14}$/;
 const NANP_E164_RE = /^\+1([2-9]\d{2})\d{7}$/;
 const OUTBOUND_MEMBER_LIMIT = 3;
 const OUTBOUND_BUSINESS_LIMIT = 5;
+const PROPOSE_MEMBER_LIMIT = 10;
+const PROPOSE_BUSINESS_LIMIT = 20;
 const OUTBOUND_WINDOW_MS = 15 * 60 * 1000;
+const ESTABLISHED_CONTACT_AGE_MS = 24 * 60 * 60 * 1000;
 
 /** Premium-rate / toll-fraud / emergency NANP area codes unconditionally refused. */
 const BLOCKED_NANP_NPAS: ReadonlySet<string> = new Set([
@@ -225,7 +229,13 @@ export class PhoneVoiceController {
     dto: { to?: unknown; purpose?: string; businessId?: unknown },
     businessId: string | undefined,
     req?: OutboundRequest,
-  ): Promise<{ trimmedTo: string; businessId: string; principalUserId: string; purpose: string | null }> {
+  ): Promise<{
+    trimmedTo: string;
+    businessId: string;
+    principalUserId: string;
+    purpose: string | null;
+    requiresOwnerApproval: boolean;
+  }> {
     if (keyDisabled()) {
       throw keyDisabledRefusal();
     }
@@ -291,7 +301,7 @@ export class PhoneVoiceController {
           { whatsappNumber: trimmedTo },
         ],
       },
-      select: { id: true, doNotContact: true },
+      select: { id: true, doNotContact: true, createdAt: true, custom: true },
     });
     if (matchingContacts.length === 0) {
       throw new ForbiddenException('Outbound voice calls are restricted to active contacts of this business');
@@ -300,11 +310,28 @@ export class PhoneVoiceController {
       throw new ForbiddenException('Cannot place an outbound voice call to a contact marked do-not-contact');
     }
 
+    // IA-012 S4: a contact created within the last 24h without explicit owner approval
+    // cannot bypass destination controls via crm:write contact creation; require OWNER approval.
+    const nowMs = Date.now();
+    const hasEstablishedContact = matchingContacts.some((c) => {
+      const agedIn =
+        c.createdAt instanceof Date &&
+        Number.isFinite(c.createdAt.getTime()) &&
+        nowMs - c.createdAt.getTime() >= ESTABLISHED_CONTACT_AGE_MS;
+      const ownerVerified =
+        Boolean(c.custom) &&
+        typeof c.custom === 'object' &&
+        !Array.isArray(c.custom) &&
+        (c.custom as Record<string, unknown>).phoneVoiceApprovedByOwner === true;
+      return agedIn || ownerVerified;
+    });
+
     return {
       trimmedTo,
       businessId,
       principalUserId,
       purpose: typeof dto?.purpose === 'string' ? dto.purpose.trim() : null,
+      requiresOwnerApproval: !hasEstablishedContact,
     };
   }
 
@@ -323,6 +350,14 @@ export class PhoneVoiceController {
     @Req() req?: OutboundRequest,
   ) {
     const validated = await this.validateOutboundDestination(dto, businessId, req);
+    await this.enforceOutboundRateLimit(
+      `phone_propose:member:${validated.businessId}:${validated.principalUserId}`,
+      PROPOSE_MEMBER_LIMIT,
+    );
+    await this.enforceOutboundRateLimit(
+      `phone_propose:business:${validated.businessId}`,
+      PROPOSE_BUSINESS_LIMIT,
+    );
     try {
       const prepared = await this.actionBoundary.prepareGovernedEffect(
         validated.businessId,
@@ -337,11 +372,15 @@ export class PhoneVoiceController {
       );
       return {
         ...prepared,
+        requiresOwnerApproval: validated.requiresOwnerApproval,
         approvalEndpoint: `/key-autonomy/businesses/${encodeURIComponent(validated.businessId)}/actions/proposals/${encodeURIComponent(prepared.actionId)}/approve`,
       };
     } catch (err: unknown) {
       if (err instanceof ActionNotClearedError) {
-        throw new ForbiddenException(err.message);
+        throw new ForbiddenException({
+          code: err.code,
+          message: safeBoundaryRefusalMessage(err.code),
+        });
       }
       throw err;
     }
@@ -354,9 +393,10 @@ export class PhoneVoiceController {
    *
    * IA-012: enforces KEY_DISABLED, per-business kill switch, ModuleScopeGuard
    * (crm:write), strict E.164 destination restricted to the business's own
-   * active non-doNotContact contacts & explicit country/NANP allowlist, and
-   * KeyActionBoundaryService clearance. Provider config and atomic rate limits
-   * run in `beforeClaim` so 503/429 refusals never burn the single-use approval.
+   * active non-doNotContact contacts & explicit country/NANP allowlist, owner
+   * approval on newly created contacts, and KeyActionBoundaryService clearance.
+   * Provider config and atomic rate limits run in `beforeClaim` so 503/429
+   * refusals never burn the single-use approval.
    */
   @Post('outbound')
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -381,6 +421,7 @@ export class PhoneVoiceController {
           surface: 'PROPOSAL',
           principalUserId: validated.principalUserId,
           actionId,
+          requireOwnerApprover: validated.requiresOwnerApproval,
           beforeClaim: async () => {
             const sid = process.env.TWILIO_ACCOUNT_SID;
             const token = process.env.TWILIO_AUTH_TOKEN;
@@ -411,7 +452,10 @@ export class PhoneVoiceController {
       return outcome.result;
     } catch (err: unknown) {
       if (err instanceof ActionNotClearedError) {
-        throw new ForbiddenException(err.message);
+        throw new ForbiddenException({
+          code: err.code,
+          message: safeBoundaryRefusalMessage(err.code),
+        });
       }
       throw err;
     }

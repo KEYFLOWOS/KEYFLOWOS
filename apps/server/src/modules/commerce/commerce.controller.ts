@@ -40,6 +40,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { SKIP_BUSINESS_EVENT_KEY, auditOnClaim } from '../business-events/business-event.interceptor';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { BUSINESS_PROFILE_OWNER_ONLY, FinanceSettingsService } from '../finance/finance-settings.service';
+import { safeBoundaryRefusalMessage } from '../key-autonomy/action-boundary/action-envelope';
 import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 /** R0-09g (owner ruling D-11): the refusal a non-owner's document-templates PATCH answers. */
@@ -1208,7 +1209,10 @@ export class CommerceController {
       return result;
     } catch (err) {
       if (err instanceof ActionNotClearedError) {
-        throw new ForbiddenException(err.message);
+        throw new ForbiddenException({
+          code: err.code,
+          message: safeBoundaryRefusalMessage(err.code),
+        });
       }
       throw err;
     }

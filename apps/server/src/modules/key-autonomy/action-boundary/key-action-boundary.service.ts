@@ -573,6 +573,12 @@ export class KeyActionBoundaryService {
           throw new BadRequestException('Stored governed effect fingerprint does not match its envelope');
         }
 
+        if (found.requestedBy && found.requestedBy.trim() === principalUserId.trim()) {
+          throw new ForbiddenException(
+            'Self-approval is not permitted; another authorized approver must approve this action',
+          );
+        }
+
         const giver = await this.readPrincipal(tx, businessId, principalUserId);
         if (giver.basis === 'none' || (giver.basis !== 'super_admin' && giver.approvalTier < descriptor.riskTier)) {
           throw new ForbiddenException(
@@ -1198,6 +1204,7 @@ export class KeyActionBoundaryService {
     ctx: ActionContext & {
       actorOrigin?: 'key_autonomous' | 'human_manual';
       policyToolName?: string;
+      requireOwnerApprover?: boolean;
       beforeClaim?: () => Promise<void>;
     },
     effectFn: () => Promise<T>,
@@ -1232,7 +1239,8 @@ export class KeyActionBoundaryService {
         : null;
 
     // Plain human manual routes: never gated by KEY_DISABLED, globalKillSwitch, or KEY autonomy mode.
-    // Still enforce live active business membership and canonical module write scope.
+    // Still enforce live active business membership, canonical module write scope, and tier-3+ authority
+    // for tier-3+ capabilities (IA-012 S3).
     if (actorOrigin === 'human_manual') {
       if (!principalId) {
         throw new ActionNotClearedError(
@@ -1261,6 +1269,14 @@ export class KeyActionBoundaryService {
           throw new ActionNotClearedError(
             'PRINCIPAL_NOT_AUTHORIZED',
             `Insufficient permissions: ${descriptor.ownerModule} requires write access (you have ${level})`,
+            null,
+            'DENIED',
+          );
+        }
+        if (descriptor.riskTier >= 3 && principal.approvalTier < descriptor.riskTier) {
+          throw new ActionNotClearedError(
+            'PRINCIPAL_NOT_AUTHORIZED',
+            `Tier-${descriptor.riskTier} authority is required for ${capabilityName}`,
             null,
             'DENIED',
           );
@@ -1309,8 +1325,19 @@ export class KeyActionBoundaryService {
       );
     }
 
-    // Evaluate live autonomy policy against the real tool name (when provided) so
-    // tier-1 tools are never misclassified as unknown tier-2 synthetic names.
+    // Capabilities that strictly require a human-approved KeyActionProposal refuse immediately
+    // with APPROVAL_REQUIRED when no actionId is supplied.
+    if (descriptor.requiresHumanApproval && !ctx?.actionId) {
+      throw new ActionNotClearedError(
+        'APPROVAL_REQUIRED',
+        `${capabilityName} requires tier-${descriptor.riskTier} approval clearance through KeyActionBoundaryService`,
+        null,
+        'AWAITING_APPROVAL',
+      );
+    }
+
+    // Evaluate live autonomy policy against the real tool name (when provided).
+    // IA-012 S5/C5: fail closed when AiOversightService cannot be resolved — never fall back.
     const policyTool =
       typeof ctx?.policyToolName === 'string' && ctx.policyToolName.trim().length > 0
         ? ctx.policyToolName.trim()
@@ -1336,7 +1363,7 @@ export class KeyActionBoundaryService {
         autonomy = UNEVALUATED_AUTONOMY;
       }
     } else {
-      autonomy = await this.evaluateFallbackAutonomy(businessId, policyTool, descriptor.ownerModule, descriptor.riskTier);
+      autonomy = UNEVALUATED_AUTONOMY;
     }
 
     if (!autonomy.allowed) {
@@ -1348,9 +1375,10 @@ export class KeyActionBoundaryService {
       );
     }
 
-    // Governed server-issued KeyActionProposal path: verify APPROVED status,
-    // capability + fingerprint match, non-null expiry, controlEvidence, and live
-    // approver authority BEFORE running beforeClaim and atomically claiming APPROVED -> EXECUTED.
+    // Governed server-issued KeyActionProposal path: verify APPROVED status (or bounded
+    // single retry of a FAILED attempt), capability + fingerprint match, non-null expiry,
+    // controlEvidence, and live approver authority BEFORE running beforeClaim and atomically
+    // claiming -> EXECUTED.
     if (ctx?.actionId) {
       const proposal = await this.prisma.client.keyActionProposal.findFirst({
         where: { id: ctx.actionId, businessId },
@@ -1363,7 +1391,23 @@ export class KeyActionBoundaryService {
           'DENIED',
         );
       }
-      if (proposal.status !== 'APPROVED') {
+
+      const priorOutcome =
+        proposal.outcomeEvidence &&
+        typeof proposal.outcomeEvidence === 'object' &&
+        !Array.isArray(proposal.outcomeEvidence)
+          ? (proposal.outcomeEvidence as Record<string, unknown>)
+          : null;
+      const priorAttempts =
+        typeof priorOutcome?.attempts === 'number' && Number.isFinite(priorOutcome.attempts)
+          ? priorOutcome.attempts
+          : proposal.status === 'FAILED'
+            ? 1
+            : 0;
+      const isRetryableFailure =
+        proposal.status === 'FAILED' && priorOutcome?.retryable === true && priorAttempts < 2;
+
+      if (proposal.status !== 'APPROVED' && !isRetryableFailure) {
         throw new ActionNotClearedError(
           'APPROVAL_REQUIRED',
           `Governed action ${ctx.actionId} is ${proposal.status}, not APPROVED`,
@@ -1441,11 +1485,23 @@ export class KeyActionBoundaryService {
           'AWAITING_APPROVAL',
         );
       }
-      const approver = await this.readPrincipal(this.prisma.client, businessId, approverUserId);
+      const { principal: approver, isOwner: approverIsOwner } = await this.readPrincipalWithMembership(
+        this.prisma.client,
+        businessId,
+        approverUserId,
+      );
       if (approver.basis === 'none' || (approver.basis !== 'super_admin' && approver.approvalTier < descriptor.riskTier)) {
         throw new ActionNotClearedError(
           'PRINCIPAL_NOT_AUTHORIZED',
           `Approver ${approverUserId} no longer holds tier ${descriptor.riskTier} authority`,
+          ctx.actionId,
+          'AWAITING_APPROVAL',
+        );
+      }
+      if (ctx?.requireOwnerApprover && approver.basis !== 'super_admin' && !approverIsOwner) {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          'Business owner approval is required for this action',
           ctx.actionId,
           'AWAITING_APPROVAL',
         );
@@ -1458,7 +1514,7 @@ export class KeyActionBoundaryService {
       }
 
       const claimed = await this.prisma.client.keyActionProposal.updateMany({
-        where: { id: proposal.id, businessId, status: 'APPROVED' },
+        where: { id: proposal.id, businessId, status: proposal.status },
         data: { status: 'EXECUTED', executedAt: new Date() },
       });
       if (claimed.count !== 1) {
@@ -1469,8 +1525,30 @@ export class KeyActionBoundaryService {
           'DENIED',
         );
       }
-      const result = await effectFn();
-      return { actionId: proposal.id, fingerprint, result, replayed: false };
+      try {
+        const result = await effectFn();
+        return { actionId: proposal.id, fingerprint, result, replayed: false };
+      } catch (effectErr: unknown) {
+        const attempts = priorAttempts + 1;
+        const retryable = attempts < 2;
+        const errorSummary =
+          effectErr instanceof Error ? effectErr.message.slice(0, 500) : String(effectErr).slice(0, 500);
+        await this.prisma.client.keyActionProposal
+          .updateMany({
+            where: { id: proposal.id, businessId, status: 'EXECUTED' },
+            data: {
+              status: 'FAILED',
+              outcomeEvidence: {
+                failedAt: new Date().toISOString(),
+                error: errorSummary,
+                attempts,
+                retryable,
+              } as unknown as Prisma.InputJsonValue,
+            },
+          })
+          .catch(() => undefined);
+        throw effectErr;
+      }
     }
 
     const autonomousTier1Cleared =
@@ -1501,60 +1579,6 @@ export class KeyActionBoundaryService {
     };
   }
 
-  private async evaluateFallbackAutonomy(
-    businessId: string,
-    toolName: string,
-    _ownerModule: string,
-    riskTier: 1 | 2 | 3 | 4,
-  ): Promise<KeyAutonomyVerdict> {
-    let mode = 'assisted';
-    let maxAutoTier = 1;
-    let blockedTools: string[] = [];
-
-    try {
-      const typed = await this.prisma.client.autopilotSettings.findUnique({
-        where: { businessId },
-      });
-      if (typed) {
-        const level = Number(typed.autonomyLevel);
-        mode = level <= 0 ? 'advisory' : level <= 1 ? 'assisted' : level >= 5 ? 'autopilot' : 'pro_auto';
-        maxAutoTier = Math.max(1, Math.min(4, level));
-        blockedTools = Array.isArray(typed.blockedTools) ? typed.blockedTools : [];
-      }
-    } catch {
-      return UNEVALUATED_AUTONOMY;
-    }
-
-    if (mode === 'restricted' || mode === 'advisory') {
-      return {
-        allowed: false,
-        requiresQuickConfirm: false,
-        requiresFormalApproval: true,
-        requiresAdminApproval: false,
-        tier: riskTier,
-        reason: `AI is in ${mode} mode`,
-      };
-    }
-    if (blockedTools.includes(toolName)) {
-      return {
-        allowed: false,
-        requiresQuickConfirm: false,
-        requiresFormalApproval: true,
-        requiresAdminApproval: false,
-        tier: riskTier,
-        reason: `Tool ${toolName} is blocked by business settings`,
-      };
-    }
-    return {
-      allowed: true,
-      requiresQuickConfirm: riskTier > maxAutoTier && riskTier === 2,
-      requiresFormalApproval: riskTier >= 3,
-      requiresAdminApproval: riskTier >= 4,
-      tier: riskTier,
-      reason: 'Evaluated via AutopilotSettings',
-    };
-  }
-
   private async readPrincipalWithMembership(
     client: Pick<BoundaryTx, 'user' | 'business' | 'membership'>,
     businessId: string,
@@ -1562,6 +1586,7 @@ export class KeyActionBoundaryService {
   ): Promise<{
     principal: PrincipalAuthority;
     membership: { id: string; role: string; maxApprovalTier: number | null; permissionScopes: unknown } | null;
+    isOwner: boolean;
   }> {
     const [user, business, membership] = await Promise.all([
       client.user.findUnique({ where: { id: userId }, select: { role: true, deletedAt: true, bannedAt: true } }),
@@ -1571,9 +1596,11 @@ export class KeyActionBoundaryService {
         select: { id: true, role: true, maxApprovalTier: true, permissionScopes: true },
       }),
     ]);
+    const isOwner = Boolean(business?.ownerId && business.ownerId === userId) || membership?.role === 'OWNER';
     return {
       principal: resolvePrincipalAuthority({ userId, user, business, membership }),
       membership,
+      isOwner,
     };
   }
 

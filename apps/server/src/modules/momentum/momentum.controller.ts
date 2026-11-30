@@ -13,6 +13,7 @@ import {
   visibilityClause,
 } from '../crm/crm-permissions.helper';
 import { contactWhereBase } from '../crm/crm.helpers';
+import { safeBoundaryRefusalMessage } from '../key-autonomy/action-boundary/action-envelope';
 import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 /** The most recommendations GET recommendations answers (its `limit` cap). */
@@ -208,7 +209,10 @@ export class MomentumController {
       return result;
     } catch (err) {
       if (err instanceof ActionNotClearedError) {
-        throw new ForbiddenException(err.message);
+        throw new ForbiddenException({
+          code: err.code,
+          message: safeBoundaryRefusalMessage(err.code),
+        });
       }
       throw err;
     }

@@ -9,6 +9,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { MODULE_SCOPE_KEY, ModuleScopeGuard } from '../../core/auth/module-scope.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { AiOversightService } from '../ai/ai-oversight.service';
 import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { PhoneVoiceController } from './phone-voice.controller';
 
@@ -168,6 +169,19 @@ describe('IA-012 Outbound Phone Voice Governance & Action Boundary (RED -> GREEN
         BusinessGuard,
         ModuleScopeGuard,
         { provide: PrismaService, useValue: prisma },
+        {
+          provide: AiOversightService,
+          useValue: {
+            evaluate: vi.fn(async () => ({
+              allowed: true,
+              requiresQuickConfirm: false,
+              requiresFormalApproval: true,
+              requiresAdminApproval: false,
+              tier: 3,
+              reason: 'test-requires-approval',
+            })),
+          },
+        },
         KeyActionBoundaryService,
       ],
     })
@@ -300,7 +314,7 @@ describe('IA-012 Outbound Phone Voice Governance & Action Boundary (RED -> GREEN
 
   async function proposeAndApprove(to: string, purpose = 'Reminder'): Promise<string> {
     const prevUser = currentUserId;
-    currentUserId = OWNER_USER;
+    currentUserId = STAFF_WRITE_USER;
     const proposed = await postPropose({ to, purpose, businessId: BIZ_A });
     expect(proposed.status, `propose failed: ${JSON.stringify(proposed.body)}`).toBe(201);
     const actionId = proposed.body.actionId as string;
