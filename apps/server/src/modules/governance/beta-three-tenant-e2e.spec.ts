@@ -501,35 +501,39 @@ describe('S4-BETA-3TENANT-ISOLATION-PROOF (3 Parallel Beta Businesses x 7 Real G
     expect(medPack.executiveNotes).not.toContain('987-65-4321');
     expect(medPack.executiveNotes).not.toContain('555-7777');
 
-    // Grounded RAG isolation: ONLY Med Domain non-PHI SOP survives; Continental, CHS, and unconsented PHI are dropped!
-    const ragFiltered = await privacy.filterGroundedRagDocuments(BIZ_MED_DOMAIN, [
-      {
-        id: 'doc-med-sop',
-        businessId: BIZ_MED_DOMAIN,
-        content: 'Follow IPC hand-hygiene protocol.',
-        containsPhi: false,
-      },
-      {
-        id: 'doc-cont-secret',
-        businessId: BIZ_CONTINENTAL,
-        content: 'Wholesale cost margins for Trinidad.',
-        containsPhi: false,
-      },
-      {
-        id: 'doc-chs-patient',
-        businessId: BIZ_CHS,
-        content: 'Audiology threshold notes.',
-        containsPhi: true,
-        subjectId: 'ct-chs-patient-1',
-      },
-      {
-        id: 'doc-med-unconsented-phi',
-        businessId: BIZ_MED_DOMAIN,
-        content: 'Patient lab report without AI consent.',
-        containsPhi: true,
-        subjectId: 'ct-med-patient-1',
-      },
-    ]);
+    // Grounded RAG isolation: with allowPhi=true, ONLY Med Domain non-PHI SOP survives; Continental, CHS, and unconsented PHI are dropped by tenant & consent checks!
+    const ragFiltered = await privacy.filterGroundedRagDocuments(
+      BIZ_MED_DOMAIN,
+      [
+        {
+          id: 'doc-med-sop',
+          businessId: BIZ_MED_DOMAIN,
+          content: 'Follow IPC hand-hygiene protocol.',
+          containsPhi: false,
+        },
+        {
+          id: 'doc-cont-secret',
+          businessId: BIZ_CONTINENTAL,
+          content: 'Wholesale cost margins for Trinidad.',
+          containsPhi: false,
+        },
+        {
+          id: 'doc-chs-patient',
+          businessId: BIZ_CHS,
+          content: 'Audiology threshold notes.',
+          containsPhi: true,
+          subjectId: 'ct-chs-patient-1',
+        },
+        {
+          id: 'doc-med-unconsented-phi',
+          businessId: BIZ_MED_DOMAIN,
+          content: 'Patient lab report without AI consent.',
+          containsPhi: true,
+          subjectId: 'ct-med-patient-1',
+        },
+      ],
+      { allowPhi: true },
+    );
     expect(ragFiltered.allowedDocuments.map((d) => d.id)).toEqual(['doc-med-sop']);
     expect(ragFiltered.droppedCrossTenantCount).toBe(2);
     expect(ragFiltered.droppedPhiWithoutConsentCount).toBe(1);
@@ -580,7 +584,19 @@ describe('S4-BETA-3TENANT-ISOLATION-PROOF (3 Parallel Beta Businesses x 7 Real G
       crm.updateReferralStatus(BIZ_MED_DOMAIN, 'med-cmo', referral.id, 'ACCEPTED'),
     ).rejects.toThrow(ForbiddenException);
 
-    // CHS Caregiver Co-Decision link requires explicit consent under HEALTHCARE_STRICT
+    // CHS Caregiver Co-Decision link MUST fail without explicit consent under HEALTHCARE_STRICT
+    await expect(
+      crm.linkCaregiverRelationship(BIZ_CHS, 'chs-lead', {
+        primaryContactId: 'ct-chs-patient-1',
+        relatedContactId: 'ct-chs-caregiver-1',
+        relationshipType: 'ADULT_CHILD',
+        canCoDecide: true,
+        canReceiveClinicalUpdates: true,
+        canPayInvoices: true,
+      }),
+    ).rejects.toThrow(ForbiddenException);
+
+    // Grant explicit caregiver_communication consent -> link succeeds
     await privacy.grantConsent(BIZ_CHS, 'chs-lead', {
       subjectId: 'ct-chs-patient-1',
       scope: 'caregiver_communication',
@@ -651,7 +667,26 @@ describe('S4-BETA-3TENANT-ISOLATION-PROOF (3 Parallel Beta Businesses x 7 Real G
       }),
     ).rejects.toThrow(ServiceUnavailableException);
 
-    // Meanwhile, Continental HVAC & CHS remain 100% operational (zero blast-radius bleed!)
+    // Meanwhile, BOTH Continental HVAC AND CHS remain 100% operational (zero blast-radius bleed!)
+    const contOperationalCycle = await kernels.evaluateCognitiveCycle(
+      BIZ_CONTINENTAL,
+      {
+        actorId: 'cont-owner',
+        actorRole: 'OWNER',
+        scopeType: 'Business',
+        scopeId: BIZ_CONTINENTAL,
+        requestedAutonomy: 'DRAFT_ONLY',
+        objective: 'Draft HVAC seasonal servicing campaign',
+        reasoningBasis: 'CAUSAL_PROVEN',
+        estimatedCostCents: 0,
+        budgetCapCents: 5_000,
+        estimatedToolCalls: 1,
+        maxToolCalls: 5,
+        rollbackPlan: 'Discard campaign draft',
+      },
+    );
+    expect(contOperationalCycle.allowed).toBe(true);
+
     const chsOperationalCycle = await kernels.evaluateCognitiveCycle(BIZ_CHS, {
       actorId: 'chs-lead',
       actorRole: 'OWNER',
@@ -675,6 +710,12 @@ describe('S4-BETA-3TENANT-ISOLATION-PROOF (3 Parallel Beta Businesses x 7 Real G
     expect(medMeetings).toEqual([]);
     const contReferrals = await crm.listReferrals(BIZ_CONTINENTAL);
     expect(contReferrals).toEqual([]);
+    const chsOwnMemory = await kernels.queryScopedMemory(BIZ_CHS, {
+      requesterId: 'chs-lead',
+      scopeType: 'Business',
+      scopeId: BIZ_CHS,
+    });
+    expect(chsOwnMemory.entries).toEqual([]);
 
     await expect(
       kernels.queryScopedMemory(BIZ_CHS, {
