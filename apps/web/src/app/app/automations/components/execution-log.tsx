@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import { fetchActivityFeed, testRunPlaybook, ActivityItem } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
+import { useMemberModuleLevels } from "@/hooks/use-app-layout";
+import { canOpenModule, type ModuleLevels, type NavModule } from "@/lib/nav-config";
 import { SkeletonList } from "@/components/ui/skeleton";
 
 const TONE_STYLES: Record<string, { icon: typeof Zap; color: string; bg: string; label: string }> = {
@@ -60,22 +62,33 @@ interface ExecutionLogProps {
  * have no per-record page in the app (there is no /app/quotes, and bookings and projects open in their lists), nor has
  * any other kind, so "Open Related Record" is not offered for them rather than leading to a 404.
  */
-const RELATED_RECORD_PAGES: Record<string, (id: string) => string> = {
-  client: (id) => `/app/crm/contacts/${id}`,
-  contact: (id) => `/app/crm/contacts/${id}`,
-  invoice: (id) => `/app/commerce/invoices/${id}`,
-  expense: (id) => `/app/expenses/${id}`,
+const RELATED_RECORD_PAGES: Record<string, { page: (id: string) => string; module: NavModule }> = {
+  client: { page: (id) => `/app/crm/contacts/${id}`, module: "crm" },
+  contact: { page: (id) => `/app/crm/contacts/${id}`, module: "crm" },
+  invoice: { page: (id) => `/app/commerce/invoices/${id}`, module: "revenue" },
+  expense: { page: (id) => `/app/expenses/${id}`, module: "expenses" },
 };
 
-export function relatedRecordHref(entityType: string | undefined, entityId: string | undefined): string | null {
+/**
+ * The page a related record opens, or null when it has none, or (M155 wave review, D-100) when the member's levels
+ * refuse that page's module (the nav's rule: hidden on a known 'none'; unknown levels hide nothing).
+ */
+export function relatedRecordHref(
+  entityType: string | undefined,
+  entityId: string | undefined,
+  levels: ModuleLevels = null,
+): string | null {
   if (!entityId) return null;
   const kind = (entityType ?? "").toLowerCase();
   // Own keys only: a kind named like an Object.prototype member ("constructor") has no page either.
-  return Object.hasOwn(RELATED_RECORD_PAGES, kind) ? RELATED_RECORD_PAGES[kind](encodeURIComponent(entityId)) : null;
+  if (!Object.hasOwn(RELATED_RECORD_PAGES, kind)) return null;
+  const { page, module } = RELATED_RECORD_PAGES[kind];
+  return canOpenModule(levels, module) ? page(encodeURIComponent(entityId)) : null;
 }
 
 export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLogProps) {
   const router = useRouter();
+  const levels = useMemberModuleLevels();
   const [items, setItems] = useState<ActivityItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -424,12 +437,12 @@ export function ExecutionLog({ businessId, onExecutionStatsChange }: ExecutionLo
                             {retryingId === item.id ? "Running..." : "Test Run"}
                           </button>
                         )}
-                        {relatedRecordHref(item.entityType, item.entityId) && (
+                        {relatedRecordHref(item.entityType, item.entityId, levels) && (
                           <button
                             className="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1.5 rounded-lg transition-colors min-h-[32px]"
                             style={{ background: "hsl(var(--kf-accent1) / 0.1)", color: "hsl(var(--kf-accent1))" }}
                             onClick={() => {
-                              const href = relatedRecordHref(item.entityType, item.entityId);
+                              const href = relatedRecordHref(item.entityType, item.entityId, levels);
                               if (href) router.push(href);
                             }}
                           >
