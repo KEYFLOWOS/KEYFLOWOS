@@ -21,7 +21,9 @@ const optionalUrl = z
 
 const RequiredSchema = z.object({
   NEXT_PUBLIC_API_BASE_URL: z
-    .string()
+    // zod 4 words an absent value "Invalid input: expected string, received undefined";
+    // keep zod 3's "Required" for an unset variable (the server's env.ts does the same).
+    .string({ error: (issue) => (issue.input === undefined ? 'Required' : undefined) })
     .trim()
     .min(1, 'is required (e.g. http://localhost:3001 or /__api for same-origin proxy)')
     .refine(

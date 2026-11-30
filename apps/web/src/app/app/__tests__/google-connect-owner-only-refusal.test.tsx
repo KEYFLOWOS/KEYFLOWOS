@@ -314,8 +314,9 @@ describe("W9-GOOGLE-WEB-403 review CR-W9GW403-1 (D-99): the CRM contact import's
 
   it("[V95K-W03] control (W9-GOOGLE-WEB-403 review CR-W9GW403-1; D-99): contact import Google tab, an answer with no consent URL and no server message still shows the generic error and goes nowhere", async () => {
     contactImportServer(() => jsonResponse(200, { notAUrl: true }));
-    // P297: the malformed answer is this case's point, and the client logs its schema miss (declared, and so pinned)
-    allowConsoleError(/^\[apiGet\] \/crm\/businesses\/[^/]+\/google\/auth-url schema validation failed: url: Required$/);
+    // P297: the malformed answer is this case's point, and the client logs its schema miss (declared, and so pinned).
+    // P305d: zod 4's wording for the missing url (zod 3 logged "url: Required").
+    allowConsoleError(/^\[apiGet\] \/crm\/businesses\/[^/]+\/google\/auth-url schema validation failed: url: Invalid input: expected string, received undefined$/);
     const connect = await openContactImportGoogleTab();
 
     fireEvent.click(connect);

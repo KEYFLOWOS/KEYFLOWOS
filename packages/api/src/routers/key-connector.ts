@@ -121,7 +121,7 @@ export const keyConnectorRouter = router({
       z.object({
         providerKey: z.string(),
         displayName: z.string().optional(),
-        settings: z.record(z.unknown()).optional(),
+        settings: z.record(z.string(), z.unknown()).optional(),
       }),
     )
     .mutation(async ({ ctx, input }) => {

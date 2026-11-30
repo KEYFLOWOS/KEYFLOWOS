@@ -117,7 +117,8 @@
       "body-parser@>=2.0.0 <2.4.0": "^2.4.0",
       "multer": "^2.5.0",
       "sharp": "^0.35.6",
-      "@opentelemetry/propagator-jaeger": "^2.12.0"
+      "@opentelemetry/propagator-jaeger": "^2.12.0",
+      "@prisma/config>deepmerge-ts": "^8.0.2"
     }
   },
   "dependencies": {
