@@ -21,7 +21,7 @@ export default function AuthStartPage() {
           Set up account
         </Link>
       </div>
-      <p className="text-xs text-slate-300">New here? Create an account in minutes.</p>
+      <p className="text-xs text-slate-300">New here? Create an account.</p>
     </div>
   );
 }

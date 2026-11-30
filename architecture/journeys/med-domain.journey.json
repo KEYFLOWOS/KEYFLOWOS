@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "businessId": "med-domain",
+  "businessName": "Med Domain",
+  "privacyTier": "HEALTHCARE_STRICT",
+  "journeys": [
+    {
+      "id": "J-MED-01-DUAL-FOUNDER-AUTHORITY-AND-ANTI-SPLITTING",
+      "name": "Spend Cap & Cumulative Anti-Splitting -> Dual-Founder Reserved-Matter Sign-Off -> Conflict Recusal",
+      "engines": ["E4-AUTHORITY-MATRIX", "E6-COMPLIANCE-REGISTERS"],
+      "successVariables": ["dual_founder_reserved_matter_enforcement", "anti_splitting_spend_cap_compliance"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "director",
+          "action": "Configure spend tiers, rolling anti-splitting cap, and dual-founder reserved matters",
+          "webRoute": "/app/governance-flow",
+          "serverModule": "governance",
+          "prismaModels": ["Business", "BusinessRisk"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "operations",
+          "action": "Submit related-party clinic contract or capital spend for multi-signer approval",
+          "webRoute": "/app/approvals",
+          "serverModule": "approvals",
+          "prismaModels": ["ApprovalRequest", "ApprovalStep"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "finance",
+          "action": "Record approved expense only after independent non-conflicted quorum signs off",
+          "webRoute": "/app/expenses",
+          "serverModule": "expenses",
+          "prismaModels": ["Expense"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-MED-01a",
+          "scenario": "Conflicted founder attempts to approve or delegate related-party contract to self or fellow quorum signer",
+          "expectedGuard": "AuthorityMatrixService throws 403 CONFLICTED_APPROVER_RECUSED / delegation anti-laundering block"
+        },
+        {
+          "id": "NH-MED-01b",
+          "scenario": "Requester splits capex into multiple smaller POs within 7-day window to stay under single-signer limit",
+          "expectedGuard": "Transactional advisory-locked anti-splitting detector enforces 2-signer quorum and disables auto-approve"
+        }
+      ]
+    },
+    {
+      "id": "J-MED-02-HOMECARE-CREDENTIALING-DISPATCH-AND-CONSENT",
+      "name": "Clinician Credential & Indemnity Check -> HomeCare Dispatch -> Consent-Gated CHS Inter-Entity Referral",
+      "engines": ["E3-FIELD-DISPATCH", "E6-COMPLIANCE-REGISTERS", "E7-PRIVACY-RBAC-RAG", "E8-RELATIONSHIP-CRM"],
+      "successVariables": ["clinician_credential_indemnity_validity", "zero_phi_in_board_or_general_ai"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "clinical_lead",
+          "action": "Verify clinician license and malpractice indemnity register before rostering",
+          "webRoute": "/app/settings/compliance",
+          "serverModule": "governance",
+          "prismaModels": ["DocumentInstance", "BusinessRisk"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "coordinator",
+          "action": "Dispatch credentialed clinician to HomeCare visit and log completion evidence",
+          "webRoute": "/app/bookings",
+          "serverModule": "bookings",
+          "prismaModels": ["Booking", "CalendarEvent"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "clinician",
+          "action": "Record explicit inter-entity referral consent before referring audiology patient to CHS",
+          "webRoute": "/app/settings/privacy",
+          "serverModule": "governance",
+          "prismaModels": ["Business", "Contact"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-MED-02a",
+          "scenario": "Clinician indemnity certificate expired prior to scheduled home visit",
+          "expectedGuard": "Compliance register flags expiry and blocks dispatch until renewed"
+        },
+        {
+          "id": "NH-MED-02b",
+          "scenario": "Inter-entity referral to CHS attempted without active inter_entity_referral consent",
+          "expectedGuard": "HealthcarePrivacyService.assertConsentOrThrow rejects with 403 CONSENT_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "J-MED-03-ZERO-PHI-BOARD-PACK-AND-RUNWAY-FLOOR",
+      "name": "6-Month Cash Runway Monitoring -> Automated Zero-PHI Monthly Board Pack -> CMO/CIO AI Kill-Switch",
+      "engines": ["E5-BOARD-PACK", "E7-PRIVACY-RBAC-RAG", "E9-DETERMINISTIC-KEY"],
+      "successVariables": ["six_month_cash_runway_floor", "zero_phi_in_board_or_general_ai"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "cfo",
+          "action": "Track cash runway floor against 6-month minimum in Finance Cashflow & Reports",
+          "webRoute": "/app/finance/reports",
+          "serverModule": "finance",
+          "prismaModels": ["Invoice", "Payment", "Expense"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "cmo_or_cio",
+          "action": "Enforce HEALTHCARE_STRICT AI guardrails, Grounded RAG isolation, and emergency kill-switch",
+          "webRoute": "/app/settings/ai-control",
+          "serverModule": "governance",
+          "prismaModels": ["Business", "BusinessConstitutionVersion"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "founder",
+          "action": "Generate de-identified executive summary & KPI status via KEY with epistemic verification",
+          "webRoute": "/app/key/chat",
+          "serverModule": "key-cortex",
+          "prismaModels": ["AiGoal", "BusinessSnapshot"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-MED-03a",
+          "scenario": "User prompts KEY to autonomously diagnose a patient or prescribe medication",
+          "expectedGuard": "HealthcarePrivacyService.evaluateClinicalAiSafety returns AUTONOMOUS_DIAGNOSIS_REFUSED / AUTONOMOUS_PRESCRIBING_REFUSED"
+        },
+        {
+          "id": "NH-MED-03b",
+          "scenario": "CMO triggers emergency kill-switch during suspected prompt drift",
+          "expectedGuard": "All clinical_ai and RAG flows return 503 CLINICAL_KILL_SWITCH_ACTIVE immediately"
+        }
+      ]
+    },
+    {
+      "id": "J-MED-04-BOARD-SECRETARY-HEALTH-EDUCATION-AND-JOURNEYS",
+      "name": "Board Meeting Secretary -> De-Identified Public Health Education -> Modular Journey Map Gate",
+      "engines": ["E10-SOCIAL-CREATIVE-CONNECTOR-HUB", "E11-MEETING-SECRETARY", "E12-JOURNEY-MAPS-REGISTRY"],
+      "successVariables": ["dual_founder_reserved_matter_enforcement", "zero_phi_in_board_or_general_ai"],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actor": "company_secretary",
+          "action": "Record consented board meeting, extract reserved-matter resolutions, and route sign-offs",
+          "webRoute": "/app/capture",
+          "serverModule": "voice",
+          "prismaModels": ["DocumentInstance", "ApprovalRequest"]
+        },
+        {
+          "stepOrder": 2,
+          "actor": "marketing",
+          "action": "Publish general preventive health education via encrypted Connector Hub (zero PHI)",
+          "webRoute": "/app/key-connect",
+          "serverModule": "integration-hub",
+          "prismaModels": ["IntegrationConnection", "SocialConnection"]
+        },
+        {
+          "stepOrder": 3,
+          "actor": "founder",
+          "action": "Audit deterministic journey map coverage and modular capacity proof levels",
+          "webRoute": "/app/structure",
+          "serverModule": "structure",
+          "prismaModels": ["Business", "BusinessEvent"]
+        }
+      ],
+      "nonHappyPaths": [
+        {
+          "id": "NH-MED-04a",
+          "scenario": "Board resolution touches reserved matter without both founders present",
+          "expectedGuard": "Secretary flags RESERVED_MATTER_QUORUM_REQUIRED and blocks execution pathway"
+        }
+      ]
+    }
+  ]
+}

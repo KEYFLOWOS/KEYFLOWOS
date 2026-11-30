@@ -46,8 +46,17 @@ export interface CalendarUrlState {
   conflictsOnly: boolean;
 }
 
+/**
+ * SWP-UI-COPY R3 (review A): the cursor is written as the device's date ("YYYY-MM-DD"), so it is read back as that
+ * date's local midnight. `new Date("2026-12-05")` is UTC midnight, the 4th west of UTC, so Next and Prev did not move.
+ */
 function parseDate(s: string | null): Date {
   if (!s) return new Date();
+  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (day) {
+    const local = new Date(Number(day[1]), Number(day[2]) - 1, Number(day[3]));
+    if (local.getDate() === Number(day[3])) return local;
+  }
   const d = new Date(s);
   return Number.isNaN(d.getTime()) ? new Date() : d;
 }
