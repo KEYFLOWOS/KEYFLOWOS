@@ -979,19 +979,19 @@ export class CommunityService {
   async getThread(businessId: string, otherBusinessId: string) {
     const threadId = this.generateThreadId(businessId, otherBusinessId);
 
-    const [messages, otherBusiness] = await Promise.all([
-      this.prisma.client.businessMessage.findMany({
-        where: { threadId },
-        orderBy: { createdAt: 'asc' },
-        include: {
-          fromBusiness: { select: this.businessSelect },
-        },
-      }),
-      this.prisma.client.business.findUnique({
-        where: { id: otherBusinessId },
-        select: this.businessSelect,
-      }),
-    ]);
+    const messages = await this.prisma.client.businessMessage.findMany({
+      where: { threadId },
+      orderBy: { createdAt: 'asc' },
+      include: {
+        fromBusiness: { select: this.businessSelect },
+      },
+    });
+    // V1-AR-ACCESS-2 (D-376, D-377): the other business is named when a thread
+    // between the two exists, or when it is listed and not deleted; otherwise
+    // the answer is the unknown id's (no messages, otherBusiness null).
+    const otherBusiness = messages.length > 0
+      ? await this.prisma.client.business.findUnique({ where: { id: otherBusinessId }, select: this.businessSelect })
+      : await this.prisma.client.business.findFirst({ where: { id: otherBusinessId, ...LISTED_BUSINESS }, select: this.businessSelect });
 
     await this.prisma.client.businessMessage.updateMany({
       where: { threadId, toBusinessId: businessId, read: false },
