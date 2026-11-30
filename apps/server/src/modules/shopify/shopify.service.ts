@@ -102,7 +102,7 @@ export class ShopifyService {
       where: { businessId_connectorType: { businessId, connectorType: 'shopify' } },
     });
 
-    if (!status?.metadata) return null;
+    if (!status?.metadata || status.status === 'disconnected') return null;
     const meta = status.metadata as any;
     if (!meta.shopDomain || !meta.accessToken) return null;
 

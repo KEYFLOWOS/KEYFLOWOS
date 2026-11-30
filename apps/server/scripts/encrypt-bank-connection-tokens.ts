@@ -45,6 +45,7 @@
  * Exit status: 0 done, 1 database read/update failure, 2 bad arguments, a stale
  * @keyflow/db build (either mode) or a refused --apply.
  */
+import { Prisma } from '@prisma/client';
 import { db, tokenEncryptionKeySource, ENCRYPTED_FIELDS } from '@keyflow/db';
 
 /** The extension's ciphertext form (packages/db/src/middleware/token-encryption.ts PREFIX). */
@@ -135,7 +136,13 @@ interface KeyProof {
  * Its limit: a value still stored under a key the API no longer uses (before a rotation) also decrypts with that
  * old key; the newest-first sampling and the printed counts are what make that visible.
  */
-async function proveKey(database: Db, fields: Record<string, readonly string[]>): Promise<KeyProof> {
+function isJsonEncryptedField(model: string, field: string): boolean {
+  const dmmfModel = Prisma.dmmf.datamodel.models.find((m) => m.name === model);
+  const dmmfField = dmmfModel?.fields.find((f) => f.name === field);
+  return dmmfField?.type === 'Json';
+}
+
+export async function proveKey(database: Db, fields: Record<string, readonly string[]>): Promise<KeyProof> {
   const models = Object.keys(fields).sort((a, b) => (a === 'BankConnection' ? -1 : b === 'BankConnection' ? 1 : 0));
   const delegates = database as unknown as Record<string, ProbeDelegate | undefined>;
   const proof: KeyProof = { provenBy: null, decrypted: 0, failed: 0 };
@@ -143,8 +150,9 @@ async function proveKey(database: Db, fields: Record<string, readonly string[]>)
     const delegate = delegates[model[0].toLowerCase() + model.slice(1)];
     if (!delegate) continue;
     for (const field of fields[model]) {
+      const isJson = isJsonEncryptedField(model, field);
       const candidates = await delegate.findMany({
-        where: { [field]: { startsWith: CIPHER_PREFIX } },
+        where: { [field]: isJson ? { string_starts_with: CIPHER_PREFIX } : { startsWith: CIPHER_PREFIX } },
         select: { id: true },
         orderBy: { updatedAt: 'desc' },
         take: PROOF_SAMPLE,
@@ -152,7 +160,10 @@ async function proveKey(database: Db, fields: Record<string, readonly string[]>)
       for (const { id } of candidates) {
         try {
           const found = await delegate.findUnique({ where: { id }, select: { id: true, [field]: true } });
-          if (found && typeof found[field] === 'string') {
+          const decryptedOk = isJson
+            ? found !== null && found[field] !== null && found[field] !== undefined
+            : found !== null && typeof found[field] === 'string';
+          if (decryptedOk) {
             proof.decrypted += 1;
             proof.provenBy ??= model;
           }

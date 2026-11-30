@@ -128,6 +128,30 @@ describe('SEC-CONNECTOR-TOKEN-ENCRYPTION: Shopify encrypted credentials & guard 
     expect(String(savedMetadata!.encryptedCredentials)).not.toContain('shpat_fresh_secret');
   });
 
+  it('refuses legacy plaintext Shopify credentials when ConnectorStatus is disconnected (OBS-S1A-1)', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const prisma = {
+      client: {
+        connectorStatus: {
+          findUnique: vi.fn(async () => ({
+            status: 'disconnected',
+            metadata: { shopDomain: 'old.myshopify.com', accessToken: 'shpat_old_leak' },
+          })),
+        },
+      },
+    };
+    const service = new (ShopifyService as unknown as new (...args: unknown[]) => ShopifyService)(
+      prisma,
+      { emit: vi.fn() },
+      {},
+      { getCredentials: vi.fn(async () => null) },
+    );
+    const result = await service.testConnection('biz_disc');
+    expect(result).toEqual({ success: false, error: 'Shopify not configured' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('attaches ModuleScopeGuard to every ShopifyController handler that declares @RequireModuleScope', () => {
     const handlers = ['connect', 'syncProducts', 'syncOrders', 'syncCustomers', 'syncAll'] as const;
     for (const method of handlers) {
