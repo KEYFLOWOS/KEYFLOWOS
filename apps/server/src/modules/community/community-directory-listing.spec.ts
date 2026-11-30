@@ -54,12 +54,16 @@ describe('D-376 review round 2: community listings show opted-in, live businesse
     expectLiveCatalogue(args.select);
     expectListedOnly((count.mock.calls[0][0] as any).where);
     // The service-type and price filters match live catalogue rows only.
-    const nested = JSON.stringify(args.where.AND);
-    for (const m of nested.matchAll(/"(products|services)":\{"some":(\{[^}]*\})/g)) {
-      expect(m[2], m[0]).toContain('"deletedAt":null');
+    const relationFilters: Array<[string, any]> = [];
+    for (const clause of args.where.AND ?? []) {
+      for (const branch of clause.OR ?? []) {
+        for (const rel of ['products', 'services']) if (branch[rel]?.some) relationFilters.push([rel, branch[rel].some]);
+      }
     }
-    expect(nested).toContain('"products"');
-    expect(nested).toContain('"services"');
+    expect(relationFilters.map(([rel]) => rel).sort()).toEqual(['products', 'products', 'services', 'services']);
+    for (const [rel, some] of relationFilters) {
+      expect(some, rel).toMatchObject(rel === 'products' ? { isActive: true, deletedAt: null } : { deletedAt: null });
+    }
   });
 
   it('ARB-29 RED-BEFORE: listDirectory lists only listed, live businesses with live products and services', async () => {

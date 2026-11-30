@@ -74,6 +74,15 @@ function computeBadgesAndReputation(input: BadgeComputeInput): { badges: Badge[]
   return { badges, reputationScore };
 }
 
+/**
+ * V1-AR-ACCESS-2 (D-376): a community listing reachable by an account that is
+ * not a member of the business shows the business only when it opted in to
+ * the public listing and is not deleted, and shows only live catalogue rows.
+ */
+const LISTED_BUSINESS = { publicListing: true, deletedAt: null } as const;
+const LIVE_PRODUCT = { isActive: true, deletedAt: null } as const;
+const LIVE_SERVICE = { deletedAt: null } as const;
+
 @Injectable()
 export class CommunityService {
   private readonly logger = new Logger(CommunityService.name);
@@ -422,7 +431,8 @@ export class CommunityService {
     limit?: number;
     sort?: string;
   }) {
-    const where: any = { deletedAt: null };
+    // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
+    const where: any = { ...LISTED_BUSINESS };
     const andClauses: any[] = [];
 
     if (filters.search) {
@@ -449,8 +459,8 @@ export class CommunityService {
     if (filters.serviceType) {
       andClauses.push({
         OR: [
-          { products: { some: { category: { contains: filters.serviceType, mode: 'insensitive' }, isActive: true } } },
-          { services: { some: { name: { contains: filters.serviceType, mode: 'insensitive' } } } },
+          { products: { some: { category: { contains: filters.serviceType, mode: 'insensitive' }, ...LIVE_PRODUCT } } },
+          { services: { some: { name: { contains: filters.serviceType, mode: 'insensitive' }, ...LIVE_SERVICE } } },
           { preferredProjectTypes: { hasSome: [filters.serviceType] } },
         ],
       });
@@ -462,8 +472,8 @@ export class CommunityService {
       if (filters.priceMax !== undefined) priceWhere.price = { ...priceWhere.price, lte: filters.priceMax };
       andClauses.push({
         OR: [
-          { products: { some: { ...priceWhere, isActive: true } } },
-          { services: { some: priceWhere } },
+          { products: { some: { ...priceWhere, ...LIVE_PRODUCT } } },
+          { services: { some: { ...priceWhere, ...LIVE_SERVICE } } },
         ],
       });
     }
@@ -509,12 +519,13 @@ export class CommunityService {
           positioningStatement: true,
           profileCompleteness: true,
           products: {
-            where: { isActive: true },
+            where: { ...LIVE_PRODUCT },
             select: { id: true, name: true, price: true, currency: true, category: true },
             take: 3,
             orderBy: { createdAt: 'desc' },
           },
           services: {
+            where: { ...LIVE_SERVICE },
             select: { id: true, name: true, price: true },
             take: 3,
             orderBy: { createdAt: 'desc' },
@@ -1087,7 +1098,8 @@ export class CommunityService {
   // ==========================================
 
   async listDirectory(filters?: { search?: string; industry?: string; stage?: string; skill?: string; page?: number; limit?: number }) {
-    const where: any = { deletedAt: null };
+    // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
+    const where: any = { ...LISTED_BUSINESS };
     if (filters?.industry) where.industry = filters.industry;
     if (filters?.stage) where.businessStage = filters.stage;
     if (filters?.skill) where.skills = { has: filters.skill };
@@ -1127,12 +1139,13 @@ export class CommunityService {
           positioningStatement: true,
           profileCompleteness: true,
           products: {
-            where: { isActive: true },
+            where: { ...LIVE_PRODUCT },
             select: { id: true, name: true, price: true, currency: true, category: true },
             take: 3,
             orderBy: { createdAt: 'desc' },
           },
           services: {
+            where: { ...LIVE_SERVICE },
             select: { id: true, name: true, price: true },
             take: 3,
             orderBy: { createdAt: 'desc' },
@@ -1338,8 +1351,9 @@ export class CommunityService {
   }
 
   async getTrustSignals(businessId: string): Promise<TrustSignals> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
+    // V1-AR-ACCESS-2 (D-376): an unlisted or deleted business answers the empty signals of an unknown id.
+    const business = await this.prisma.client.business.findFirst({
+      where: { id: businessId, ...LISTED_BUSINESS },
       select: {
         profileCompleteness: true,
         acceptingWork: true,

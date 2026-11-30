@@ -77,28 +77,36 @@ export class CustomerReferralService {
     ]);
 
     if (paidOrders > 0 || completedBookings > 0) {
-      const code = this.codeFor(business.id, normalizedEmail);
-      // Best-effort: stamp the code onto the contact so referral attribution
-      // can credit the original customer when a new lead lands carrying
-      // `?ref=<code>`. One key is merged into the contact's custom fields in a
-      // single statement; the rest of the object is left as stored.
-      try {
-        const contact = await this.prisma.client.contact.findFirst({
-          where: { businessId: business.id, emailNormalized: normalizedEmail },
-          select: { id: true },
-        });
-        if (contact) {
-          await this.prisma.client.$executeRaw`
-            UPDATE contacts
-               SET custom = (CASE WHEN jsonb_typeof(custom) = 'object' THEN custom ELSE '{}'::jsonb END)
-                            || jsonb_build_object('referralOwnerCode', ${code}::text)
-             WHERE id = ${contact.id} AND business_id = ${business.id}`;
-        }
-      } catch (err: unknown) {
-        this.logger.warn(`— minting the code does not depend on the contact write.: ${err instanceof Error ? err.message : err}`);
-      }
+      // Started, not awaited: the answer does not wait for the stamp, so every
+      // request is answered after the same work (review round 2).
+      void this.stampReferralCode(business.id, normalizedEmail);
     }
 
     return { ...CUSTOMER_REFERRAL_ANSWER };
+  }
+
+  /**
+   * Best-effort: stamp the code onto the contact so referral attribution can
+   * credit the original customer when a new lead lands carrying `?ref=<code>`.
+   * One key is merged into the contact's custom fields in a single statement;
+   * the rest of the object is left as stored. Runs off the response path; its
+   * errors are logged, never answered.
+   */
+  private async stampReferralCode(businessId: string, normalizedEmail: string): Promise<void> {
+    try {
+      const code = this.codeFor(businessId, normalizedEmail);
+      const contact = await this.prisma.client.contact.findFirst({
+        where: { businessId, emailNormalized: normalizedEmail },
+        select: { id: true },
+      });
+      if (!contact) return;
+      await this.prisma.client.$executeRaw`
+        UPDATE contacts
+           SET custom = (CASE WHEN jsonb_typeof(custom) = 'object' THEN custom ELSE '{}'::jsonb END)
+                        || jsonb_build_object('referralOwnerCode', ${code}::text)
+         WHERE id = ${contact.id} AND business_id = ${businessId}`;
+    } catch (err: unknown) {
+      this.logger.warn(`Referral code stamp skipped: ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
 }
