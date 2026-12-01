@@ -181,6 +181,30 @@ export class KeyCortexPhoneService {
   // ========================================================================
 
   /**
+   * IA-012 F3: Propose a governed outbound voice call (`phone_voice_outbound_call`).
+   * Produces a fingerprinted PENDING KeyActionProposal that an authorized approver
+   * approves before makeCall executes with its actionId.
+   */
+  async proposeOutboundCall(
+    phoneNumber: string,
+    script: string,
+    businessId: string,
+    principalUserId: string,
+  ) {
+    return this.actionBoundary.prepareGovernedEffect(
+      businessId,
+      'phone_voice_outbound_call',
+      { to: phoneNumber.trim(), purpose: script.slice(0, 200) },
+      {
+        surface: 'PROPOSAL',
+        principalUserId,
+        title: `Outbound voice call to ${phoneNumber.trim()}`,
+        summary: script.slice(0, 200) || 'Outbound voice call',
+      },
+    );
+  }
+
+  /**
    * Initiate an outbound phone call via Twilio.
    * Connects to a Twilio stream for real-time audio and uses
    * AI voice (TTS) for speaking and Whisper (STT) for transcription.

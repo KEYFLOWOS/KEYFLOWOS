@@ -2510,8 +2510,12 @@ model Contact {
   lastName              String?   @map("last_name")
   email                 String?
   emailNormalized       String?   @map("email_normalized")
-  phone                 String?
-  phoneNormalized       String?   @map("phone_normalized")
+  phone                   String?
+  phoneNormalized         String?   @map("phone_normalized")
+  phoneUpdatedAt          DateTime? @map("phone_updated_at")
+  phoneVoiceApprovedAt    DateTime? @map("phone_voice_approved_at")
+  phoneVoiceApprovedBy    String?   @map("phone_voice_approved_by")
+  phoneVoiceApprovedPhone String?   @map("phone_voice_approved_phone")
   status                String    @default("LEAD")
   source                String?
   tags                  String[]  @default([])
@@ -10540,6 +10544,7 @@ model ContentRequest {
   deliveryFileIds       String[]  @map("delivery_file_ids")
   approvalRequired      Boolean   @default(true) @map("approval_required")
   approvedBy            String?   @map("approved_by")
+  approvalRequestId     String?   @map("approval_request_id")
 
   // L4 Manager — workload estimation
   estimatedHours Float? @map("estimated_hours")

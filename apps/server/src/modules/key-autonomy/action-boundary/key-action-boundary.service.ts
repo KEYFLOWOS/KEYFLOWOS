@@ -33,9 +33,11 @@ import {
   buildHelpdeskCreateTicketEnvelope,
   fingerprintEnvelope,
   fingerprintGovernedEffectEnvelope,
+  hasEffectNotApplied,
   isBoundaryCapability,
   isGovernedEffectCapability,
   parseStoredEnvelope,
+  safeEffectFailureSummary,
   type ActionEnvelope,
   type GovernedEffectCapabilityName,
 } from './action-envelope';
@@ -573,28 +575,47 @@ export class KeyActionBoundaryService {
           throw new BadRequestException('Stored governed effect fingerprint does not match its envelope');
         }
 
-        if (found.requestedBy && found.requestedBy.trim() === principalUserId.trim()) {
+        const { principal: giver, isOwner: giverIsOwner } = await this.readPrincipalWithMembership(
+          tx,
+          businessId,
+          principalUserId,
+        );
+        const isSelfApproval = Boolean(
+          found.requestedBy && found.requestedBy.trim() === principalUserId.trim(),
+        );
+        // D-380 Ruling 2: the business owner (and SUPER_ADMIN) may approve their
+        // own request; every other member needs a second authorized person.
+        if (isSelfApproval && !giverIsOwner && giver.basis !== 'super_admin') {
           throw new ForbiddenException(
             'Self-approval is not permitted; another authorized approver must approve this action',
           );
         }
 
-        const giver = await this.readPrincipal(tx, businessId, principalUserId);
         if (giver.basis === 'none' || (giver.basis !== 'super_admin' && giver.approvalTier < descriptor.riskTier)) {
           throw new ForbiddenException(
             `Approving ${descriptor.name} requires tier-${descriptor.riskTier} authority`,
           );
         }
 
-        const settingsRow = await tx.autopilotSettings
-          .findUnique({ where: { businessId }, select: { approvalTimeoutHours: true } })
-          .catch(() => null);
-        const approvalTimeoutHours =
-          typeof settingsRow?.approvalTimeoutHours === 'number' && settingsRow.approvalTimeoutHours > 0
-            ? settingsRow.approvalTimeoutHours
-            : 24;
+        const isStandingApproval = Boolean(
+          (descriptor as { standingApproval?: boolean }).standingApproval,
+        );
         const now = new Date();
-        const expiresAt = new Date(now.getTime() + approvalTimeoutHours * 60 * 60 * 1000);
+        let expiresAt: Date;
+        if (isStandingApproval) {
+          // D-380 Ruling 1: standing approval stays valid until loop settings
+          // (actionFingerprint) change or the approval is revoked.
+          expiresAt = new Date('2099-12-31T23:59:59.000Z');
+        } else {
+          const settingsRow = await tx.autopilotSettings
+            .findUnique({ where: { businessId }, select: { approvalTimeoutHours: true } })
+            .catch(() => null);
+          const approvalTimeoutHours =
+            typeof settingsRow?.approvalTimeoutHours === 'number' && settingsRow.approvalTimeoutHours > 0
+              ? settingsRow.approvalTimeoutHours
+              : 24;
+          expiresAt = new Date(now.getTime() + approvalTimeoutHours * 60 * 60 * 1000);
+        }
         const evidence: ControlEvidence = {
           v: 1,
           kind: 'APPROVAL',
@@ -1507,10 +1528,39 @@ export class KeyActionBoundaryService {
         );
       }
 
+      const isStandingApproval = Boolean(
+        (descriptor as { standingApproval?: boolean }).standingApproval,
+      );
+
       // Run pre-claim checks (rate limits, provider configuration) BEFORE consuming
-      // the single-use APPROVED proposal so 429/503 refusals preserve approval.
+      // the APPROVED proposal so 429/503 refusals preserve approval.
       if (ctx?.beforeClaim) {
         await ctx.beforeClaim();
+      }
+
+      if (isStandingApproval) {
+        if (proposal.status !== 'APPROVED') {
+          throw new ActionNotClearedError(
+            'APPROVAL_REQUIRED',
+            `Standing governed action ${ctx.actionId} is ${proposal.status}, not APPROVED`,
+            ctx.actionId,
+            'AWAITING_APPROVAL',
+          );
+        }
+        const touched = await this.prisma.client.keyActionProposal.updateMany({
+          where: { id: proposal.id, businessId, status: 'APPROVED' },
+          data: { executedAt: new Date() },
+        });
+        if (touched.count !== 1) {
+          throw new ActionNotClearedError(
+            'APPROVAL_REQUIRED',
+            `Standing governed action ${ctx.actionId} is no longer APPROVED`,
+            ctx.actionId,
+            'AWAITING_APPROVAL',
+          );
+        }
+        const result = await effectFn();
+        return { actionId: proposal.id, fingerprint, result, replayed: false };
       }
 
       const claimed = await this.prisma.client.keyActionProposal.updateMany({
@@ -1527,12 +1577,26 @@ export class KeyActionBoundaryService {
       }
       try {
         const result = await effectFn();
+        await this.prisma.client.keyActionProposal
+          .updateMany({
+            where: { id: proposal.id, businessId, status: 'EXECUTED' },
+            data: {
+              outcomeEvidence: {
+                status: 'SUCCEEDED',
+                completedAt: new Date().toISOString(),
+                attempts: priorAttempts + 1,
+                ...(isRetryableFailure ? { recoveredFromRetry: true } : {}),
+              } as unknown as Prisma.InputJsonValue,
+            },
+          })
+          .catch(() => undefined);
         return { actionId: proposal.id, fingerprint, result, replayed: false };
       } catch (effectErr: unknown) {
         const attempts = priorAttempts + 1;
-        const retryable = attempts < 2;
-        const errorSummary =
-          effectErr instanceof Error ? effectErr.message.slice(0, 500) : String(effectErr).slice(0, 500);
+        // IA-012 N1/F5: only permit a bounded retry when the effect explicitly
+        // proved nothing was sent/applied (`effectNotApplied: true`).
+        const retryable = attempts < 2 && hasEffectNotApplied(effectErr);
+        const errorSummary = safeEffectFailureSummary(effectErr);
         await this.prisma.client.keyActionProposal
           .updateMany({
             where: { id: proposal.id, businessId, status: 'EXECUTED' },
@@ -1577,6 +1641,20 @@ export class KeyActionBoundaryService {
       result,
       replayed: false,
     };
+  }
+
+  /**
+   * IA-012 S4-R: live check that `userId` is the business owner (Business.ownerId
+   * or Membership.role === 'OWNER') or an active platform SUPER_ADMIN.
+   */
+  async isBusinessOwnerOrSuperAdmin(businessId: string, userId: string): Promise<boolean> {
+    if (!businessId || !userId) return false;
+    const { principal, isOwner } = await this.readPrincipalWithMembership(
+      this.prisma.client,
+      businessId,
+      userId,
+    );
+    return principal.basis === 'super_admin' || (principal.basis !== 'none' && isOwner);
   }
 
   private async readPrincipalWithMembership(

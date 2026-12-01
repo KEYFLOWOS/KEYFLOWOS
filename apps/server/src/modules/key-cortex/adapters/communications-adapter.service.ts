@@ -26,47 +26,90 @@ export class CommunicationsAdapterService {
     @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
-  async sendMessage(input: SendMessageInput) {
-    const { result } = await this.actionBoundary.admitGovernedEffect(
+  /**
+   * IA-012 F3: Propose a governed outbound message (`key_cortex_outbound_message`).
+   * Creates a fingerprinted PENDING KeyActionProposal that an authorized approver
+   * (or business owner per D-380) approves before sendMessage/sendWhatsapp/sendEmail runs.
+   */
+  async proposeOutboundMessage(input: {
+    businessId: string;
+    channel: 'email' | 'sms' | 'whatsapp';
+    contactId: string;
+    principalUserId: string;
+    summary?: string;
+  }) {
+    return this.actionBoundary.prepareGovernedEffect(
       input.businessId,
       'key_cortex_outbound_message',
       { channel: input.channel, target: input.contactId },
       {
-        surface: 'PRO_AUTO_MONITOR',
-        principalUserId: null,
+        surface: 'PROPOSAL',
+        principalUserId: input.principalUserId,
+        title: `Outbound ${input.channel} message to ${input.contactId}`,
+        summary: input.summary ?? `Outbound ${input.channel} message`,
+      },
+    );
+  }
+
+  async sendMessage(
+    input: SendMessageInput & { actionId?: string | null; principalUserId?: string | null },
+  ) {
+    const { actionId, principalUserId, ...sendInput } = input;
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      sendInput.businessId,
+      'key_cortex_outbound_message',
+      { channel: sendInput.channel, target: sendInput.contactId },
+      {
+        surface: actionId || principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: principalUserId ?? null,
+        actionId: actionId ?? null,
         policyToolName: 'comms_send_message',
       },
-      async () => this.communications.sendMessage(input),
+      async () => this.communications.sendMessage(sendInput),
     );
     return result;
   }
 
-  async sendWhatsapp(input: Omit<SendMessageInput, 'channel' | 'subject'>) {
+  async sendWhatsapp(
+    input: Omit<SendMessageInput, 'channel' | 'subject'> & {
+      actionId?: string | null;
+      principalUserId?: string | null;
+    },
+  ) {
+    const { actionId, principalUserId, ...sendInput } = input;
     const { result } = await this.actionBoundary.admitGovernedEffect(
-      input.businessId,
+      sendInput.businessId,
       'key_cortex_outbound_message',
-      { channel: 'whatsapp', target: input.contactId },
+      { channel: 'whatsapp', target: sendInput.contactId },
       {
-        surface: 'PRO_AUTO_MONITOR',
-        principalUserId: null,
+        surface: actionId || principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: principalUserId ?? null,
+        actionId: actionId ?? null,
         policyToolName: 'comms_send_whatsapp',
       },
-      async () => this.communications.sendWhatsapp(input),
+      async () => this.communications.sendWhatsapp(sendInput),
     );
     return result;
   }
 
-  async sendEmail(input: Omit<SendMessageInput, 'channel'>) {
+  async sendEmail(
+    input: Omit<SendMessageInput, 'channel'> & {
+      actionId?: string | null;
+      principalUserId?: string | null;
+    },
+  ) {
+    const { actionId, principalUserId, ...sendInput } = input;
     const { result } = await this.actionBoundary.admitGovernedEffect(
-      input.businessId,
+      sendInput.businessId,
       'key_cortex_outbound_message',
-      { channel: 'email', target: input.contactId },
+      { channel: 'email', target: sendInput.contactId },
       {
-        surface: 'PRO_AUTO_MONITOR',
-        principalUserId: null,
+        surface: actionId || principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: principalUserId ?? null,
+        actionId: actionId ?? null,
         policyToolName: 'comms_send_email',
       },
-      async () => this.communications.sendEmail(input),
+      async () => this.communications.sendEmail(sendInput),
     );
     return result;
   }
@@ -116,6 +159,12 @@ export class CommunicationsAdapterService {
 
   async execute(command: ConnectorCommand): Promise<ConnectorResult> {
     const start = Date.now();
+    const actionId =
+      typeof command.parameters.actionId === 'string' && command.parameters.actionId.trim().length > 0
+        ? command.parameters.actionId.trim()
+        : null;
+    const principalUserId =
+      typeof command.userId === 'string' && command.userId.trim().length > 0 ? command.userId.trim() : null;
     switch (command.action) {
       case 'send_message': {
         const msg = await this.sendMessage({
@@ -126,6 +175,8 @@ export class CommunicationsAdapterService {
           templateId: command.parameters.templateId as string,
           attachments: command.parameters.attachments as string[],
           scheduledAt: command.parameters.scheduledAt as string,
+          actionId,
+          principalUserId,
         });
         return connectorOk(command, start, msg);
       }
@@ -135,6 +186,8 @@ export class CommunicationsAdapterService {
           contactId: command.parameters.contactId as string,
           body: command.parameters.body as string,
           templateId: command.parameters.templateId as string,
+          actionId,
+          principalUserId,
         });
         return connectorOk(command, start, wa);
       }
@@ -145,6 +198,8 @@ export class CommunicationsAdapterService {
           subject: command.parameters.subject as string,
           body: command.parameters.body as string,
           attachments: command.parameters.attachments as string[],
+          actionId,
+          principalUserId,
         });
         return connectorOk(command, start, email);
       }

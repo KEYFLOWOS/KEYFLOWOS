@@ -123,7 +123,7 @@ function signedInbound(businessId: string, body: Record<string, string>) {
 /** What the inbound webhook tells Twilio: the stream URL and its custom parameters. */
 function inboundTwiml(businessId: string, callSid: string = CALL_1) {
   const res = makeRes();
-  new PhoneVoiceController().inbound(
+  new PhoneVoiceController({} as never, {} as never).inbound(
     businessId,
     signedInbound(businessId, { CallSid: callSid, From: '+15550000001', To: '+15550000002' }),
     res as never,
@@ -305,7 +305,7 @@ describe('the Twilio-verified inbound webhook hands the stream a signed tenant t
   it('positive control: the webhook still refuses an unsigned request and emits no TwiML', () => {
     const res = makeRes();
     const req = { headers: {}, originalUrl: `${INBOUND_PATH}?businessId=${BIZ_A}`, body: { CallSid: CALL_1 } } as never;
-    expect(() => new PhoneVoiceController().inbound(BIZ_A, req, res as never)).toThrow(/signature/i);
+    expect(() => new PhoneVoiceController({} as never, {} as never).inbound(BIZ_A, req, res as never)).toThrow(/signature/i);
     expect(res.sent).toBeNull();
   });
 });

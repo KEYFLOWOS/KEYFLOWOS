@@ -448,7 +448,7 @@ describe('the unauthenticated HTTP surface', () => {
       path.join(SRC, 'modules', 'phone-voice', 'phone-voice.controller.ts'),
       'utf8',
     );
-    expect(surfaceOf(src)).toEqual({ handlers: 3, open: 1 });
+    expect(surfaceOf(src)).toEqual({ handlers: 4, open: 1 });
   });
 
   it('finds the whole surface — this is not vacuous', () => {

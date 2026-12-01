@@ -210,6 +210,7 @@ export interface GovernedEffectDescriptor {
   readonly ownerModule: string;
   readonly riskTier: 1 | 2 | 3 | 4;
   readonly requiresHumanApproval: boolean;
+  readonly standingApproval?: boolean;
   readonly fingerprintFields: readonly string[];
 }
 
@@ -228,6 +229,7 @@ export const GOVERNED_EFFECT_CAPABILITIES = {
     ownerModule: 'automations',
     riskTier: 2,
     requiresHumanApproval: true,
+    standingApproval: true,
     fingerprintFields: ['loopType', 'actionKind', 'targetId', 'configHash'],
   },
   proactive_momentum_sweep: {
@@ -368,6 +370,44 @@ const SAFE_BOUNDARY_REFUSAL_MESSAGES: Readonly<Record<string, string>> = {
  */
 export function safeBoundaryRefusalMessage(code: string): string {
   return SAFE_BOUNDARY_REFUSAL_MESSAGES[code] ?? 'Action is not cleared by the governance boundary';
+}
+
+/**
+ * IA-012 N1/F5 (matching D-263): returns true ONLY when the thrown error (or a
+ * cause in its chain up to depth 5) explicitly carries boolean `effectNotApplied: true`,
+ * proving no external dispatch or partial side effect occurred before throwing.
+ */
+export function hasEffectNotApplied(err: unknown): boolean {
+  let cur: unknown = err;
+  for (let depth = 0; depth < 5 && cur && typeof cur === 'object'; depth++) {
+    if ((cur as { effectNotApplied?: unknown }).effectNotApplied === true) return true;
+    cur = (cur as { cause?: unknown }).cause;
+  }
+  return false;
+}
+
+/** Marks an Error as safe for bounded retry because no external effect was applied. */
+export function markEffectNotApplied<T extends Error>(err: T): T & { effectNotApplied: true } {
+  return Object.assign(err, { effectNotApplied: true as const });
+}
+
+/**
+ * Safe fixed summary persisted to `KeyActionProposal.outcomeEvidence.error`
+ * when a governed effect throws (IA-012 N1/F5). Never persists raw provider
+ * response bodies, URLs, tokens, or stack diagnostics.
+ */
+export function safeEffectFailureSummary(err: unknown): string {
+  if (hasEffectNotApplied(err)) {
+    return 'Governed effect failed prior to external dispatch';
+  }
+  const status =
+    err && typeof err === 'object' && typeof (err as { getStatus?: unknown }).getStatus === 'function'
+      ? Number((err as { getStatus: () => unknown }).getStatus())
+      : null;
+  if (status !== null && Number.isInteger(status) && status >= 400 && status <= 599) {
+    return `Governed effect failed (HTTP ${status})`;
+  }
+  return 'Governed effect execution failed';
 }
 
 export interface GovernedEffectEnvelope {

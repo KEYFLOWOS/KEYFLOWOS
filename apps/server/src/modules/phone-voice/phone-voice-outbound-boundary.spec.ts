@@ -548,4 +548,33 @@ describe('IA-012 Outbound Phone Voice Governance & Action Boundary (RED -> GREEN
     expect(proposals.get(sixthActionId)?.status).toBe('APPROVED');
     expect(twilioRequest).toHaveBeenCalledTimes(5);
   });
+
+  it('S7: enforces per-business propose rate limit (20/window) across distinct members before any individual member hits their 10/window cap', async () => {
+    const members = [OWNER_USER, ADMIN_2_USER, STAFF_WRITE_USER];
+    let totalAccepted = 0;
+    // 7 + 7 + 6 = 20 accepted across 3 distinct members (none hits member cap of 10)
+    const quotas = [7, 7, 6];
+    for (let m = 0; m < members.length; m++) {
+      currentUserId = members[m];
+      for (let i = 0; i < quotas[m]; i++) {
+        const res = await postPropose({
+          to: '+12125551234',
+          purpose: `Propose m${m}-${i}`,
+          businessId: BIZ_A,
+        });
+        expect(res.status, `member ${m} call ${i} failed`).toBe(201);
+        totalAccepted++;
+      }
+    }
+    expect(totalAccepted).toBe(20);
+
+    // 21st proposal by STAFF_WRITE_USER (only their 7th call < 10) hits business cap -> 429
+    currentUserId = STAFF_WRITE_USER;
+    const bizCapped = await postPropose({
+      to: '+12125551234',
+      purpose: 'Propose 21st',
+      businessId: BIZ_A,
+    });
+    expect(bizCapped.status).toBe(429);
+  });
 });

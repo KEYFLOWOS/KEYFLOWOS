@@ -301,7 +301,15 @@ export class PhoneVoiceController {
           { whatsappNumber: trimmedTo },
         ],
       },
-      select: { id: true, doNotContact: true, createdAt: true, custom: true },
+      select: {
+        id: true,
+        doNotContact: true,
+        createdAt: true,
+        phoneUpdatedAt: true,
+        phoneVoiceApprovedAt: true,
+        phoneVoiceApprovedBy: true,
+        phoneVoiceApprovedPhone: true,
+      },
     });
     if (matchingContacts.length === 0) {
       throw new ForbiddenException('Outbound voice calls are restricted to active contacts of this business');
@@ -310,19 +318,23 @@ export class PhoneVoiceController {
       throw new ForbiddenException('Cannot place an outbound voice call to a contact marked do-not-contact');
     }
 
-    // IA-012 S4: a contact created within the last 24h without explicit owner approval
-    // cannot bypass destination controls via crm:write contact creation; require OWNER approval.
+    // IA-012 S4-R: key the 24h established-contact window on when the current
+    // phone number was last set (`phoneUpdatedAt ?? createdAt`) and honor ONLY
+    // server-controlled owner-approval columns written by POST outbound/approve-contact
+    // (never client-writable Contact.custom).
     const nowMs = Date.now();
     const hasEstablishedContact = matchingContacts.some((c) => {
+      const phoneSetAt = c.phoneUpdatedAt instanceof Date ? c.phoneUpdatedAt : c.createdAt;
       const agedIn =
-        c.createdAt instanceof Date &&
-        Number.isFinite(c.createdAt.getTime()) &&
-        nowMs - c.createdAt.getTime() >= ESTABLISHED_CONTACT_AGE_MS;
+        phoneSetAt instanceof Date &&
+        Number.isFinite(phoneSetAt.getTime()) &&
+        nowMs - phoneSetAt.getTime() >= ESTABLISHED_CONTACT_AGE_MS;
       const ownerVerified =
-        Boolean(c.custom) &&
-        typeof c.custom === 'object' &&
-        !Array.isArray(c.custom) &&
-        (c.custom as Record<string, unknown>).phoneVoiceApprovedByOwner === true;
+        c.phoneVoiceApprovedAt instanceof Date &&
+        Number.isFinite(c.phoneVoiceApprovedAt.getTime()) &&
+        typeof c.phoneVoiceApprovedBy === 'string' &&
+        c.phoneVoiceApprovedBy.trim().length > 0 &&
+        (!c.phoneVoiceApprovedPhone || c.phoneVoiceApprovedPhone === trimmedTo);
       return agedIn || ownerVerified;
     });
 
@@ -332,6 +344,86 @@ export class PhoneVoiceController {
       principalUserId,
       purpose: typeof dto?.purpose === 'string' ? dto.purpose.trim() : null,
       requiresOwnerApproval: !hasEstablishedContact,
+    };
+  }
+
+  /**
+   * IA-012 S4-R: owner-only endpoint to mark a contact's current phone number
+   * as verified for outbound voice calls (bypassing the 24h newly-set-phone wait).
+   * Writes server-only columns on Contact; never writable via CRM custom JSON.
+   */
+  @Post('outbound/approve-contact')
+  @UseGuards(AuthGuard, BusinessGuard)
+  async approveOutboundContact(
+    @Body() dto: { contactId?: unknown; phone?: unknown; businessId?: unknown },
+    @GuardedBusinessId() businessId: string | undefined,
+    @Req() req?: OutboundRequest,
+  ) {
+    if (!businessId) throw new BadRequestException('businessId is required');
+    const contactId =
+      typeof dto?.contactId === 'string' && dto.contactId.trim().length > 0 ? dto.contactId.trim() : null;
+    if (!contactId) throw new BadRequestException('contactId is required');
+
+    const principalUserId =
+      typeof req?.user?.id === 'string' && req.user.id.trim().length > 0 ? req.user.id.trim() : null;
+    if (!principalUserId) {
+      throw new ForbiddenException('An authenticated business owner is required');
+    }
+
+    const isOwner = await this.actionBoundary.isBusinessOwnerOrSuperAdmin(businessId, principalUserId);
+    if (!isOwner) {
+      throw new ForbiddenException('Only the business owner may approve a contact for outbound voice calls');
+    }
+
+    const contact = await this.prisma.client.contact.findFirst({
+      where: { id: contactId, businessId, deletedAt: null, archivedAt: null },
+      select: {
+        id: true,
+        phone: true,
+        phoneNormalized: true,
+        secondaryPhone: true,
+        whatsappNumber: true,
+        doNotContact: true,
+      },
+    });
+    if (!contact) {
+      throw new ForbiddenException('Active contact not found in this business');
+    }
+    if (contact.doNotContact) {
+      throw new ForbiddenException('Cannot approve a contact marked do-not-contact');
+    }
+
+    const candidatePhones = [
+      contact.phoneNormalized,
+      contact.phone,
+      contact.secondaryPhone,
+      contact.whatsappNumber,
+    ].filter((p): p is string => typeof p === 'string' && p.trim().length > 0);
+    const requestedPhone =
+      typeof dto?.phone === 'string' && dto.phone.trim().length > 0 ? dto.phone.trim() : null;
+    const approvedPhone = requestedPhone
+      ? candidatePhones.find((p) => p.trim() === requestedPhone) ?? null
+      : candidatePhones[0]?.trim() ?? null;
+    if (!approvedPhone) {
+      throw new BadRequestException('Contact does not have a matching phone number to approve');
+    }
+
+    const approvedAt = new Date();
+    await this.prisma.client.contact.update({
+      where: { id: contact.id },
+      data: {
+        phoneVoiceApprovedAt: approvedAt,
+        phoneVoiceApprovedBy: principalUserId,
+        phoneVoiceApprovedPhone: approvedPhone,
+      },
+    });
+
+    return {
+      contactId: contact.id,
+      businessId,
+      approvedPhone,
+      approvedBy: principalUserId,
+      approvedAt: approvedAt.toISOString(),
     };
   }
 

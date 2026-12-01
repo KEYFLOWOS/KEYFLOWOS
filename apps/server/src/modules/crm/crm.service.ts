@@ -301,6 +301,27 @@ interface AuditContactInput {
   extraReason?: string | null;
 }
 
+/**
+ * IA-012 S4-R: keys reserved for server-only governance columns may never be
+ * accepted from client-supplied `Contact.custom` payloads.
+ */
+const SERVER_ONLY_CONTACT_CUSTOM_KEYS: ReadonlySet<string> = new Set([
+  'phoneVoiceApprovedByOwner',
+]);
+
+function stripServerOnlyContactCustomKeys<T>(custom: T): T {
+  if (!custom || typeof custom !== 'object' || Array.isArray(custom)) {
+    return custom;
+  }
+  const clean: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(custom as Record<string, unknown>)) {
+    if (!SERVER_ONLY_CONTACT_CUSTOM_KEYS.has(k)) {
+      clean[k] = v;
+    }
+  }
+  return clean as T;
+}
+
 @Injectable()
 export class CrmService {
   private readonly logger = new Logger(CrmService.name);
@@ -894,6 +915,7 @@ export class CrmService {
       const country = typedPhone || typedWhatsapp ? await this.businessPhoneCountry(tx, input.businessId) : null;
       const phone = contactPhoneForStorage(typedPhone, country);
       const whatsapp = contactPhoneForStorage(typedWhatsapp, country);
+      const secondaryPhone = normalizeString(input.secondaryPhone);
       phoneNormalized = phoneIdentityKey(phone.value);
       if (phone.e164) {
         // A live contact holding this number under another key (stored before
@@ -901,6 +923,8 @@ export class CrmService {
         const holders = await this.phoneHoldersUnderAnotherKey(tx, input.businessId, phone.e164, country);
         if (holders.length > 0) throw new ContactPhoneHeldError(holders);
       }
+      const sanitizedCustom = stripServerOnlyContactCustomKeys(input.custom ?? {});
+      const hasAnyPhone = Boolean(phone.value || secondaryPhone || whatsapp.value);
       const created = await tx.contact.create({
         data: {
           businessId: input.businessId,
@@ -910,14 +934,15 @@ export class CrmService {
           emailNormalized,
           phone: phone.value,
           phoneNormalized,
+          ...(hasAnyPhone ? { phoneUpdatedAt: new Date() } : {}),
           status: input.status ?? 'LEAD',
           source: input.source ?? 'manual',
           tags,
-          custom: input.custom ?? {},
+          custom: sanitizedCustom,
           sourceDetail: normalizeString(input.sourceDetail),
           displayName: normalizeString(input.displayName),
           secondaryEmail: normalizeString(input.secondaryEmail),
-          secondaryPhone: normalizeString(input.secondaryPhone),
+          secondaryPhone,
           whatsappNumber: whatsapp.value,
           preferredChannel: normalizeString(input.preferredChannel),
           addressLine1: normalizeString(input.addressLine1),
@@ -1315,15 +1340,17 @@ export class CrmService {
     // When `relationshipHealth` is explicitly set via the API, we treat that as
     // a manual override so the daily auto-warn scheduler will preserve it. The
     // override metadata is stamped onto `Contact.custom`.
-    let mergedCustom: any = input.custom ?? undefined;
+    let mergedCustom: any =
+      input.custom !== undefined ? stripServerOnlyContactCustomKeys(input.custom) : undefined;
     if (input.relationshipHealth !== undefined && input.relationshipHealth !== null) {
       const baseCustom =
-        (input.custom as Record<string, unknown>) ??
-        ((await this.prisma.client.contact.findFirst({
-          where: reachableWhere,
-          select: { custom: true },
-        }))?.custom as Record<string, unknown>) ??
-        {};
+        (mergedCustom as Record<string, unknown>) ??
+        stripServerOnlyContactCustomKeys(
+          ((await this.prisma.client.contact.findFirst({
+            where: reachableWhere,
+            select: { custom: true },
+          }))?.custom as Record<string, unknown>) ?? {},
+        );
       mergedCustom = {
         ...baseCustom,
         relationshipHealthOverride: {
@@ -1334,6 +1361,7 @@ export class CrmService {
       };
     }
 
+    const nextSecondaryPhone = trimOptional(input.secondaryPhone);
     const data: Prisma.ContactUpdateInput = {
       firstName: sanitizeOptional(trimOptional(input.firstName)),
       lastName: sanitizeOptional(trimOptional(input.lastName)),
@@ -1346,7 +1374,7 @@ export class CrmService {
       sourceDetail: trimOptional(input.sourceDetail),
       displayName: trimOptional(input.displayName),
       secondaryEmail: trimOptional(input.secondaryEmail),
-      secondaryPhone: trimOptional(input.secondaryPhone),
+      secondaryPhone: nextSecondaryPhone,
       preferredChannel: trimOptional(input.preferredChannel),
       addressLine1: trimOptional(input.addressLine1),
       addressLine2: trimOptional(input.addressLine2),
@@ -1409,6 +1437,7 @@ export class CrmService {
       // and flagged below); a new phone a live contact holds under another key
       // (stored before E.164) is refused as contact_phone_taken before the write.
       const phonesTouched: PhoneFlagField[] = [];
+      let phoneNumberChanged = false;
       let phoneCountry: string | null = null;
       if (typedPhone !== undefined || typedWhatsapp !== undefined) {
         phoneCountry = await this.businessPhoneCountry(tx, input.businessId);
@@ -1434,6 +1463,12 @@ export class CrmService {
           }
         }
         if (writesPhone) {
+          if (
+            nextKey !== existingContact.phoneNormalized &&
+            !(phone.e164 && phoneKeyReadsAs(existingContact.phoneNormalized, phone.e164, phoneCountry))
+          ) {
+            phoneNumberChanged = true;
+          }
           phoneNormalized = nextKey;
           data.phone = phone.value;
           data.phoneNormalized = nextKey;
@@ -1441,8 +1476,23 @@ export class CrmService {
         }
       }
       if (typedWhatsapp !== undefined) {
-        data.whatsappNumber = contactPhoneForStorage(typedWhatsapp, phoneCountry).value;
+        const nextWa = contactPhoneForStorage(typedWhatsapp, phoneCountry).value;
+        if (nextWa !== existingContact.whatsappNumber) {
+          phoneNumberChanged = true;
+        }
+        data.whatsappNumber = nextWa;
         phonesTouched.push('whatsappNumber');
+      }
+      if (nextSecondaryPhone !== undefined && nextSecondaryPhone !== existingContact.secondaryPhone) {
+        phoneNumberChanged = true;
+      }
+      // IA-012 S4-R: changing any phone field resets the 24h established-contact
+      // clock and invalidates any prior server-recorded owner voice approval.
+      if (phoneNumberChanged) {
+        data.phoneUpdatedAt = new Date();
+        data.phoneVoiceApprovedAt = null;
+        data.phoneVoiceApprovedBy = null;
+        data.phoneVoiceApprovedPhone = null;
       }
 
       const updatedContact = await tx.contact.update({

@@ -20,18 +20,24 @@ export class NotificationsAdapterService {
   async sendNotification(input: {
     businessId: string;
     userId?: string;
+    actorUserId?: string | null;
     title: string;
     body?: string;
     actionUrl?: string;
     priority?: string;
   }) {
+    // IA-012 F3: input.userId is the notification recipient, NEVER the acting principal.
+    const actorPrincipal =
+      typeof input.actorUserId === 'string' && input.actorUserId.trim().length > 0
+        ? input.actorUserId.trim()
+        : null;
     const { result } = await this.actionBoundary.admitGovernedEffect(
       input.businessId,
       'key_cortex_notification',
       { kind: input.priority?.toUpperCase() ?? 'INFO', title: input.title },
       {
-        surface: input.userId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
-        principalUserId: input.userId ?? null,
+        surface: actorPrincipal ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: actorPrincipal,
         policyToolName: 'notifications_send',
       },
       async () =>
@@ -86,17 +92,23 @@ export class NotificationsAdapterService {
   async sendDigest(input: {
     businessId: string;
     userId?: string;
+    actorUserId?: string | null;
     period?: string;
     sections?: string[];
   }) {
     const title = `Digest — ${input.period ?? 'daily'}`;
+    // IA-012 F3: input.userId is the digest recipient, NEVER the acting principal.
+    const actorPrincipal =
+      typeof input.actorUserId === 'string' && input.actorUserId.trim().length > 0
+        ? input.actorUserId.trim()
+        : null;
     const { result } = await this.actionBoundary.admitGovernedEffect(
       input.businessId,
       'key_cortex_notification',
       { kind: 'DIGEST', title },
       {
-        surface: input.userId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
-        principalUserId: input.userId ?? null,
+        surface: actorPrincipal ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: actorPrincipal,
         policyToolName: 'notifications_send_digest',
       },
       async () =>
