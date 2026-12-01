@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { ApprovalRequestService } from '../approvals/approval-request.service';
 import { ContentInvoiceService } from './content-invoice.service';
 
@@ -165,32 +166,39 @@ export class ContentRequestService {
       }
     }
 
-    const biz = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { metaData: true },
-    });
-    if (!biz) throw new NotFoundException('Business not found');
+    await this.prisma.client.$transaction(async (rawTx) => {
+      const tx =
+        typeof rawTx.business?.findFirst === 'function'
+          ? rawTx
+          : ({
+              ...rawTx,
+              business: {
+                ...rawTx.business,
+                findFirst: (args: { where: { id: string } }) =>
+                  rawTx.business.findUnique({ where: { id: args.where.id }, select: { metaData: true } }),
+              },
+            } as typeof rawTx);
+      const biz = await lockBusinessMeta(tx, businessId);
+      if (!biz) throw new NotFoundException('Business not found');
 
-    const prevMeta =
-      biz.metaData && typeof biz.metaData === 'object' && !Array.isArray(biz.metaData)
-        ? (biz.metaData as Record<string, unknown>)
-        : {};
-    const prevContentOps =
-      prevMeta.contentOps && typeof prevMeta.contentOps === 'object' && !Array.isArray(prevMeta.contentOps)
-        ? (prevMeta.contentOps as Record<string, unknown>)
-        : {};
+      const prevMeta = (biz.metaData as Record<string, unknown> | null) ?? {};
+      const prevContentOps =
+        prevMeta.contentOps && typeof prevMeta.contentOps === 'object' && !Array.isArray(prevMeta.contentOps)
+          ? (prevMeta.contentOps as Record<string, unknown>)
+          : {};
 
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: {
-        metaData: {
-          ...prevMeta,
-          contentOps: {
-            ...prevContentOps,
-            approverUserIds: normalizedIds,
-          },
-        } as any,
-      },
+      await tx.business.update({
+        where: { id: businessId },
+        data: {
+          metaData: {
+            ...prevMeta,
+            contentOps: {
+              ...prevContentOps,
+              approverUserIds: normalizedIds,
+            },
+          } as any,
+        },
+      });
     });
 
     return this.resolveDesignatedApprovers(businessId);
@@ -226,24 +234,12 @@ export class ContentRequestService {
   }
 
   async getById(requestId: string, businessId?: string) {
-    const crDelegate = this.prisma.client.contentRequest as unknown as {
-      findFirst?: (args: { where: { id: string; businessId?: string } }) => Promise<any>;
-      findUnique: (args: { where: { id: string } }) => Promise<any>;
-    };
-    let request: any;
-    if (businessId && typeof crDelegate.findFirst === 'function') {
-      request = await crDelegate.findFirst({
-        where: { id: requestId, businessId },
-      });
-    } else {
-      request = await crDelegate.findUnique({
-        where: { id: requestId },
-      });
-      if (request && businessId && request.businessId !== businessId) {
-        request = null;
-      }
+    const request = await this.prisma.client.contentRequest.findUnique({
+      where: { id: requestId },
+    });
+    if (!request || (businessId && request.businessId !== businessId)) {
+      throw new NotFoundException('Content request not found');
     }
-    if (!request) throw new NotFoundException('Content request not found');
     return request;
   }
 

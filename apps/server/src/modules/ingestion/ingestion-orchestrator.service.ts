@@ -13,6 +13,12 @@ import { IngestionItemInput } from '../../core/connectors/connector.interface';
 import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { canonicalJson } from '../key-autonomy/action-boundary/action-envelope';
 
+export function computeIngestionPlanHash(proposedActions: unknown): string {
+  return createHash('sha256')
+    .update(canonicalJson(proposedActions ?? null))
+    .digest('hex');
+}
+
 /**
  * Phase 1 adapter strategy:
  * - IngestionOrchestrator is the canonical entry point and writes to IngestionItem.
@@ -155,9 +161,7 @@ export class IngestionOrchestrator {
   }
 
   computePlanHash(proposedActions: unknown): string {
-    return createHash('sha256')
-      .update(canonicalJson(proposedActions ?? null))
-      .digest('hex');
+    return computeIngestionPlanHash(proposedActions);
   }
 
   async execute(itemId: string, userId: string, expectedPlanHash?: string) {

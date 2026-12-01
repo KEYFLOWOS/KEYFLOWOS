@@ -350,13 +350,13 @@ export class ApprovalRequestService {
       include: { steps: true },
     });
 
-    const stepEvent =
-      input.decision === 'approve'
-        ? 'approval.step_approved'
-        : input.decision === 'reject'
-          ? 'approval.step_rejected'
-          : `approval.step_${input.decision}d`;
-    this.emitEvent(request.businessId, stepEvent, updated!);
+    if (input.decision === 'approve') {
+      this.emitEvent(request.businessId, 'approval.step_approved', updated!);
+    } else if (input.decision === 'reject') {
+      this.emitEvent(request.businessId, 'approval.step_rejected', updated!);
+    } else {
+      this.emitEvent(request.businessId, 'approval.step_decided', updated!);
+    }
     return updated;
   }
 

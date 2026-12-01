@@ -1399,15 +1399,22 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     const intake = await seedIntake('staffplan', inv, 30);
     const orch = orchestrator();
     const before = await ledgerCounts(ID.biz);
-    for (const who of [ID.staff, ID.norev, ID.lowTierWriter]) {
+    for (const who of [ID.staff, ID.norev]) {
       // RED-BEFORE (V1-44b head): success:false after the claim, the DRAFT note CN-DRIVE-<intake>-0
       // created and the intake 'error': the owner's approval was then refused 400.
-      // D-385 R3 / R5B-S12: lowTierWriter holds revenue:write but default tier-1 authority (< tier 3)
-      // and is likewise refused 403 before claiming the intake.
       await expect(orch.executePlan(ID.biz, intake, who)).rejects.toMatchObject({ status: 403 });
       expect(await db.creditNote.findMany({ where: { invoiceId: inv } })).toEqual([]);
       expect((await db.driveIntakeFile.findUnique({ where: { id: intake } })).status).toBe('reviewing');
     }
+    // D-385 R3 / R5B-S12: lowTierWriter holds revenue:write but default tier-1 authority (< tier 3)
+    // and is refused by the action boundary (PRINCIPAL_NOT_AUTHORIZED -> HTTP 403) before claiming the intake.
+    await expect(orch.executePlan(ID.biz, intake, ID.lowTierWriter)).rejects.toMatchObject({
+      name: 'ActionNotClearedError',
+      code: 'PRINCIPAL_NOT_AUTHORIZED',
+      disposition: 'DENIED',
+    });
+    expect(await db.creditNote.findMany({ where: { invoiceId: inv } })).toEqual([]);
+    expect((await db.driveIntakeFile.findUnique({ where: { id: intake } })).status).toBe('reviewing');
     expect(await ledgerCounts(ID.biz)).toEqual(before);
 
     const res = await orch.executePlan(ID.biz, intake, ID.owner);
