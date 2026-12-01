@@ -16,7 +16,15 @@
  * Both services must refuse unimplemented execution honestly (success: false /
  * status: 'error') and never fabricate success or placeholder_execution payloads.
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+// The unit run shares one module registry per worker (isolate: false) and shuffles file order
+// (vitest.unit.config.ts, FU-UNIT-MOCK-ISOLATION). Reset the registry before static imports so
+// vi.mock('@keyflow/db') always binds to AiGatewayService and SyncEngineService regardless of
+// which key-connector spec ran earlier in the same worker, and reset after so subsequent specs
+// never inherit this file's mocked @keyflow/db.
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
 
 const {
   integrationConnectionFindFirst,
@@ -103,7 +111,7 @@ describe('P446 — key-connector never reports fake success on unimplemented stu
     expect(JSON.stringify(result)).not.toContain('placeholder_execution');
   });
 
-  it('[P446-STUB-03] RED-BEFORE: AiGatewayService.routeCommand returns success: false and audits status="error" for unimplemented provider routes', async () => {
+  it('[P446-STUB-03] RED-BEFORE: AiGatewayService.routeCommand routes to stripe provider (not crm), returns success: false, and audits status="error"', async () => {
     integrationConnectionFindFirst.mockResolvedValue({
       id: 'conn_stripe_1',
       businessId: 'biz_1',
@@ -111,14 +119,37 @@ describe('P446 — key-connector never reports fake success on unimplemented stu
       status: 'connected',
     });
 
-    const result = await aiGateway.routeCommand('biz_1', 'user_1', 'charge stripe customer');
+    // Must avoid earlier internal-module keywords (e.g. "customer" -> crm) so parseCommand resolves provider='stripe'.
+    const result = await aiGateway.routeCommand('biz_1', 'user_1', 'check stripe balance');
 
+    expect(result.routedTo).toBe('stripe');
+    expect(integrationConnectionFindFirst).toHaveBeenCalledTimes(1);
     expect(result.success).toBe(false);
     expect(result.error).toBeTruthy();
     expect(JSON.stringify(result)).not.toContain('placeholder_execution');
     expect(connectorAuditLogCreate).toHaveBeenCalledTimes(1);
     const auditData = connectorAuditLogCreate.mock.calls[0][0].data;
     expect(auditData.status).toBe('error');
+    expect(auditData.providerKey).toBe('stripe');
+  });
+
+  it('[P446-STUB-05] RED-BEFORE: AiGatewayService.routeCommand catch writes an error audit row and never leaks raw internal exception text', async () => {
+    integrationConnectionFindFirst.mockRejectedValue(
+      new Error('SQLSTATE 42P01: relation "integration_connections" does not exist at prisma/client.ts:88'),
+    );
+
+    const result = await aiGateway.routeCommand('biz_1', 'user_1', 'check stripe balance');
+
+    expect(result.success).toBe(false);
+    expect(result.error).toBeTruthy();
+    expect(result.error).not.toContain('SQLSTATE');
+    expect(result.error).not.toContain('integration_connections');
+    expect(result.error).not.toContain('prisma/client.ts');
+    expect(connectorAuditLogCreate).toHaveBeenCalledTimes(1);
+    const auditData = connectorAuditLogCreate.mock.calls[0][0].data;
+    expect(auditData.status).toBe('error');
+    expect(auditData.businessId).toBe('biz_1');
+    expect(auditData.userId).toBe('user_1');
   });
 
   it('[P446-STUB-04] RED-BEFORE: SyncEngineService.runSync marks unimplemented provider sync as terminal status="error" without stamping lastSyncAt or fabricating success', async () => {

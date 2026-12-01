@@ -31,8 +31,10 @@ import 'reflect-metadata';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as ts from 'typescript';
+import { BadRequestException } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 import { KeyCortexController } from './key-cortex.controller';
+import { KeyCortexFlowStudioService } from './key-cortex-flow-studio.service';
 
 const CORTEX_DIR = __dirname;
 const CONTROLLER_PATH = join(CORTEX_DIR, 'key-cortex.controller.ts');
@@ -43,8 +45,8 @@ const SERVICE_FILE_BY_PROP: Record<string, string> = {
   sandbox: join(CORTEX_DIR, 'key-cortex-sandbox.service.ts'),
   flowStudio: join(CORTEX_DIR, 'key-cortex-flow-studio.service.ts'),
   evolution: join(CORTEX_DIR, 'key-cortex-evolution.service.ts'),
-  phone: join(CORTEX_DIR, 'key-cortex-phone.service.ts'),
-  document: join(CORTEX_DIR, 'key-cortex-document.service.ts'),
+  _phone: join(CORTEX_DIR, 'key-cortex-phone.service.ts'),
+  _document: join(CORTEX_DIR, 'key-cortex-document.service.ts'),
 };
 
 const RETIRED_DEAD_ROUTES: ReadonlyArray<{ handler: string; method: string; path: string }> = [
@@ -255,5 +257,118 @@ describe('P446 (KEY-CORTEX-DEAD-ROUTES, D-342 Phase 1.5) — census & anti-regre
       name: 'Welcome Flow',
       parameterOverrides: { delayMinutes: 5 },
     });
+  });
+
+  it('[P446-06] RED-BEFORE: KeyCortexFlowStudioService.applyTemplate merges bounded parameterOverrides with pinned businessId and rejects prototype keys or oversize maps (400 propagated by controller)', async () => {
+    const upsert = vi.fn().mockResolvedValue({});
+    const emit = vi.fn();
+    const flowStudio = new KeyCortexFlowStudioService(
+      { client: { flowDefinition: { upsert } } } as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      { emit } as never,
+    );
+
+    const templates = flowStudio.getTemplates();
+    expect(templates.length).toBeGreaterThan(0);
+    const tplId = templates[0].id;
+
+    // 1. Valid parameterOverrides merge into cloned nodes while businessId stays pinned to tenant.
+    const created = await flowStudio.applyTemplate(tplId, 'biz_tenant_a', {
+      name: 'Bounded Welcome Flow',
+      parameterOverrides: { delayMinutes: 15, businessId: 'biz_attacker_b' },
+    });
+    expect(created.businessId).toBe('biz_tenant_a');
+    expect(created.nodes.length).toBeGreaterThan(0);
+    for (const node of created.nodes) {
+      expect(node.data.parameters?.delayMinutes).toBe(15);
+      expect(node.data.parameters?.businessId).toBe('biz_tenant_a');
+    }
+    expect(upsert).toHaveBeenCalledTimes(1);
+
+    // 2. Prototype-pollution keys (__proto__, constructor, prototype) are rejected with BadRequestException before persistence.
+    upsert.mockClear();
+    const protoPayload = JSON.parse('{"__proto__":{"polluted":true}}') as Record<string, unknown>;
+    await expect(
+      flowStudio.applyTemplate(tplId, 'biz_tenant_a', { parameterOverrides: protoPayload }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    await expect(
+      flowStudio.applyTemplate(tplId, 'biz_tenant_a', { parameterOverrides: { constructor: 'bad' } }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(upsert).not.toHaveBeenCalled();
+
+    // 3. Excessive key count (> 20) or oversized payload (> 8 KB) is rejected with BadRequestException.
+    const tooManyKeys: Record<string, unknown> = {};
+    for (let i = 0; i < 25; i++) tooManyKeys[`k${i}`] = i;
+    await expect(
+      flowStudio.applyTemplate(tplId, 'biz_tenant_a', { parameterOverrides: tooManyKeys }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    await expect(
+      flowStudio.applyTemplate(tplId, 'biz_tenant_a', { parameterOverrides: { blob: 'x'.repeat(10_000) } }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(upsert).not.toHaveBeenCalled();
+
+    // 4. Controller propagates BadRequestException (400) rather than masking it as 503 ServiceUnavailableException.
+    const args: unknown[] = new Array(23).fill({});
+    args[13] = flowStudio;
+    const controller = new (KeyCortexController as unknown as new (...a: unknown[]) => KeyCortexController)(...args);
+    await expect(
+      controller.flowApplyTemplate({
+        templateId: tplId,
+        businessId: 'biz_tenant_a',
+        name: 'Bad Overrides',
+        parameters: protoPayload,
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('[P446-07] RED-BEFORE: sandboxGenerate and sandboxExplain map typescript/json -> javascript, keep supported languages, and reject unknown languages with 400', async () => {
+    const generate = vi.fn().mockResolvedValue({ code: '1', language: 'javascript' });
+    const explain = vi.fn().mockResolvedValue({ explanation: 'ok' });
+    const args: unknown[] = new Array(23).fill({});
+    args[12] = { generate, explain }; // positional index of sandbox
+    const controller = new (KeyCortexController as unknown as new (...a: unknown[]) => KeyCortexController)(...args);
+
+    await controller.sandboxGenerate({
+      description: 'sum numbers',
+      language: 'typescript',
+      businessId: 'biz_1',
+    });
+    expect(generate).toHaveBeenLastCalledWith('sum numbers', {
+      language: 'javascript',
+      context: undefined,
+      businessId: 'biz_1',
+    });
+
+    await controller.sandboxExplain({
+      code: 'SELECT 1',
+      language: 'sql',
+      businessId: 'biz_1',
+    });
+    expect(explain).toHaveBeenLastCalledWith('SELECT 1', {
+      language: 'sql',
+      businessId: 'biz_1',
+    });
+
+    await controller.sandboxExplain({
+      code: 'console.log(1)',
+      businessId: 'biz_1',
+    });
+    expect(explain).toHaveBeenLastCalledWith('console.log(1)', {
+      language: undefined,
+      businessId: 'biz_1',
+    });
+
+    // Unsupported language must fail closed with 400 BadRequestException instead of silently dropping to undefined.
+    explain.mockClear();
+    await expect(
+      controller.sandboxExplain({
+        code: 'puts 1',
+        language: 'ruby',
+        businessId: 'biz_1',
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(explain).not.toHaveBeenCalled();
   });
 });
