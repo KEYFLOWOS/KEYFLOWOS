@@ -61,11 +61,19 @@
  *     uncommitted row for that business and that seed committed first, the
  *     PATCH answers 200, /complete answers 201 and records its
  *     onboarding_completed row, and the business has one blueprint row.
- *     (2) With the row there and the mirror's UPDATE ordered before
+ *     (2) With the row there and the mirror's write ordered before
  *     /complete's by a lock on that one row, the stored legal disclaimer
- *     acceptance is the one /complete recorded. Both orders are fixed by a
- *     lock on this suite's own fixture row, never a table lock, and each case
- *     asserts that the two server backends were seen waiting where it says;
+ *     acceptance is the one /complete recorded AND the mirror's change (the
+ *     tagline) is still in the blueprint's identity
+ *     (V1-FU-BLUEPRINT-LOST-UPDATE: /complete's write no longer puts back the
+ *     sections it read before the mirror committed). Both orders are fixed by
+ *     a lock on this suite's own fixture row, never a table lock, and each
+ *     case asserts that the two server backends were seen waiting where it
+ *     says. The reverse order (the mirror writing after /complete committed)
+ *     is not forced here: the PATCH waits for /complete's hold on the business
+ *     row, and every step between the mirror's read and its write is one
+ *     /complete runs too. test/blueprint-lost-update.integration.test.ts
+ *     forces it against the real BlueprintService (BLU-02, BLU-06);
  *   - LEDGER: completion writes exactly one demo contact (source 'demo') and
  *     one DRAFT demo invoice, and no FinancialTransaction or LedgerEntry;
  *   - no model-gateway dispatch: no ai_usage_logs row for the business and no
@@ -938,9 +946,14 @@ describe('R0-SEC-04 SEC03-2: concurrent POST /complete from the owner completes 
 // ---------------------------------------------------------------------------
 describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is still mirroring into the blueprint', () => {
   interface Waiter { pid: number; query: string; blockedBy: number[] }
-  /** The statement a blueprint seed waits in, and the one updateBlueprint waits in. */
+  /**
+   * The statement a blueprint seed waits in, and the one updateBlueprint waits
+   * in when another transaction holds the row: the row lock it takes before it
+   * reads the row (V1-FU-BLUEPRINT-LOST-UPDATE; before that it waited in its
+   * UPDATE of the sections, its read already made).
+   */
   const SEED_INSERT = /^INSERT INTO "public"\."business_blueprints"/;
-  const SECTIONS_UPDATE = /^UPDATE "public"\."business_blueprints" SET "identity"/;
+  const BLUEPRINT_WRITE_WAIT = /^SELECT id FROM business_blueprints WHERE business_id = \$1 FOR NO KEY UPDATE/;
   const TX = { timeout: 60_000, maxWait: 20_000 };
 
   /**
@@ -1035,11 +1048,11 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
     expect(actions).toContainEqual([ID.rowner, 'onboarding_completed']);
   });
 
-  // What this case does NOT prove (V1-FU-BLUEPRINT-LOST-UPDATE, open): updateBlueprint reads the row and writes
-  // every section back without a lock. In this order the disclaimer survives but the mirror's own change (the
-  // tagline) is dropped from the blueprint; in the reverse order the disclaimer itself can be dropped. This case
-  // pins only the field named in its title, and will change when that packet lands.
-  it("with the blueprint row there, the mirror's write is ordered before /complete's: the stored legal disclaimer acceptance is the one /complete recorded", async () => {
+  // V1-FU-BLUEPRINT-LOST-UPDATE: both writers' changes are stored. /complete, queued behind the mirror, must not
+  // write back the sections as they were before the mirror committed (that dropped the tagline from the
+  // blueprint while the Business row kept it). The reverse order, in which the disclaimer itself was dropped,
+  // is forced in test/blueprint-lost-update.integration.test.ts (see the header for why not here).
+  it("with the blueprint row there, the mirror's write is ordered before /complete's: the stored legal disclaimer acceptance is the one /complete recorded and the mirror's tagline is still in the blueprint's identity", async () => {
     S.bizT = await bootstrap(ID.towner, ID.bizTName);
     const businessId = S.bizT;
     const first = await call('patch', routes.profile(businessId), T[ID.towner], { name: `${P}bizT Bakery`, currency: 'USD', timezone: 'America/New_York' });
@@ -1062,10 +1075,11 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
 
     // The order is fixed by a row lock on this business's own blueprint row:
     //   1. this test holds the row FOR UPDATE (reads pass, writes to this row wait);
-    //   2. a second PATCH answers; its mirror has read the row and waits in its UPDATE;
-    //   3. /complete has read the row in its transaction and waits in its UPDATE,
-    //      queued behind the mirror's;
-    //   4. the test commits: the mirror's UPDATE runs first, /complete's second.
+    //   2. a second PATCH answers; its mirror waits for the row before it reads it;
+    //   3. /complete, in its transaction, waits for the row too, queued behind
+    //      the mirror;
+    //   4. the test commits: the mirror reads and writes first, then /complete
+    //      reads what the mirror stored and writes second.
     let patched: Resp | undefined;
     let complete: Promise<Resp> | undefined;
     let holderPid = 0;
@@ -1076,16 +1090,16 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
       await holder.$queryRaw`SELECT id FROM business_blueprints WHERE business_id = ${businessId} FOR UPDATE`;
 
       patched = await call('patch', routes.profile(businessId), T[ID.towner], { tagline: `${P}fresh daily` });
-      mirrorWait = await waitForWaiter(holderPid, SECTIONS_UPDATE, [], "the mirror's UPDATE");
+      mirrorWait = await waitForWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [], "the mirror's write");
 
       complete = call('post', routes.complete(businessId), T[ID.towner]);
       complete.catch(() => undefined);
-      completeWait = await waitForWaiter(holderPid, SECTIONS_UPDATE, [mirrorWait.pid], "/complete's UPDATE");
+      completeWait = await waitForWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [mirrorWait.pid], "/complete's write");
     }, TX);
     const completed = await complete!;
 
     // Not vacuous: the mirror waited directly behind this test's row lock, and
-    // /complete's UPDATE was queued behind the mirror's.
+    // /complete's write was queued behind the mirror's.
     expect(mirrorWait!.blockedBy).toContain(holderPid);
     expect(completeWait!.blockedBy).toContain(mirrorWait!.pid);
 
@@ -1098,6 +1112,12 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
     expect(accepted.map((r) => r.userId)).toEqual([ID.towner]);
     expect(accepted[0].meta.disclaimerAcceptedAt).toEqual(expect.any(String));
     expect(await disclaimerAcceptedAt(businessId)).toBe(accepted[0].meta.disclaimerAcceptedAt);
+
+    // The mirror's change is stored where the Business row says it is: in the blueprint's identity too.
+    const blueprint = await db.businessBlueprint.findUnique({ where: { businessId }, select: { identity: true } });
+    const business = await db.business.findUnique({ where: { id: businessId }, select: { tagline: true } });
+    expect({ business: business?.tagline ?? null, blueprint: (blueprint?.identity as { tagline?: string } | null)?.tagline ?? null })
+      .toEqual({ business: `${P}fresh daily`, blueprint: `${P}fresh daily` });
   });
 });
 

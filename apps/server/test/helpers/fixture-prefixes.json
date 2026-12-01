@@ -1805,6 +1805,11 @@
       "prefix": "v92w_",
       "owner": "apps/server/test/blueprint-concurrent-seed.integration.test.ts",
       "packet": "V1-92 (FU-BLUEPRINT-CONCURRENT-SEED)"
+    },
+    {
+      "prefix": "v92x_",
+      "owner": "apps/server/test/blueprint-lost-update.integration.test.ts",
+      "packet": "V1-92 (FU-BLUEPRINT-LOST-UPDATE)"
     }
   ],
   "pendingRenames": [],

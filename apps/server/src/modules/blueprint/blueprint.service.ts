@@ -71,6 +71,14 @@ type PrismaTx = Parameters<Parameters<PrismaService['client']['$transaction']>[0
 const SCHEMA_VERSION = 2;
 
 /**
+ * The transaction updateBlueprint opens for itself when its caller passes
+ * none. It may wait on the business's blueprint row behind another writer's
+ * transaction (a caller's own default lasts up to five seconds), so it is
+ * given longer than the default five to wait, read, merge and write.
+ */
+const BLUEPRINT_WRITE_TX = { maxWait: 5_000, timeout: 15_000 } as const;
+
+/**
  * Original 10 blueprint sections that drive the onboarding completeness
  * guard. Do not change this set without reviewing onboarding gating logic.
  */
@@ -217,14 +225,98 @@ export class BlueprintService {
    * Merge a partial patch into the blueprint, recompute completeness, and
    * persist. Each section is shallow-merged so callers can update a single
    * field without clobbering the rest.
+   *
+   * The read, the merge and the write are one step per business
+   * (V1-FU-BLUEPRINT-LOST-UPDATE). Every section is written back, so a writer
+   * that read the row before another writer committed, and wrote afterwards,
+   * used to put its stale copy of every section over that commit: the profile
+   * PATCH's mirror and onboarding completion dropped each other's change. The
+   * business's blueprint row is now locked first (lockBlueprintRecord) and
+   * read under that lock, inside the caller's transaction when one is passed
+   * and inside a transaction of this call's own otherwise, so a second writer
+   * waits for the first to commit and merges over what it stored.
+   *
+   * A caller must patch only the keys it sets. A whole section copied from an
+   * earlier, unlocked read is merged over the locked row like any patch and
+   * writes that copy's stale values back.
+   *
+   * Lock order: the blueprint row is taken after any lock the caller's
+   * transaction holds on the business row (auto-configure and onboarding
+   * completion take FOR NO KEY UPDATE on it first) and nothing here takes a
+   * business-row lock after it, so two writers cannot wait on each other. A
+   * seed inside this step takes only FOR KEY SHARE on the business row (the
+   * INSERT's foreign-key check), which FOR NO KEY UPDATE does not block.
+   *
+   * The fact scoring runs before the lock: it reads and writes genome_facts on
+   * pooled connections (never on `tx`) and is the slow step, and its result
+   * does not depend on the blueprint row. Only the row lock, the read, the
+   * in-memory merge and scoring, and the one UPDATE run under the lock; the
+   * fact sync, the readiness recomputation and the events follow it (after
+   * the commit when this call owns the transaction).
    */
   async updateBlueprint(
     businessId: string,
     patch: BlueprintPatch,
     tx?: PrismaTx,
   ): Promise<BlueprintData> {
-    const client = tx ?? this.prisma.client;
-    const current = await this.getBlueprintRecord(businessId, tx);
+    const facts = await this.genomeScoring.computeFactScores(businessId);
+
+    const write = (client: PrismaTx) => this.writeSectionsLocked(client, businessId, patch, facts);
+    const { current, updated, genomeResult } = tx
+      ? await write(tx)
+      : await this.prisma.client.$transaction(write, BLUEPRINT_WRITE_TX);
+
+    // Keep the GenomeFact kernel in sync with the blueprint: every write path
+    // (chat tool, onboarding, genome chat) reconciles its changed sections so
+    // facts never starve behind the blueprint. Fire-and-forget — a sync
+    // failure must never fail the blueprint update itself.
+    const patchedColumns = SECTION_KEYS.filter(
+      (key) => patch[key] && typeof patch[key] === 'object',
+    );
+    if (patchedColumns.length > 0) {
+      this.genomeBackfill.backfill(businessId, patchedColumns).catch((err: unknown) => {
+        this.logger.warn(
+          `Genome fact sync failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      });
+    }
+
+    this.emitGenomeUpdated(businessId, 'genome.updated', 'Business Genome updated', {
+      executiveReadinessScore: genomeResult.executiveReadinessScore,
+      genomeIntegrity: genomeResult.genomeIntegrity,
+    });
+
+    // P2-6: keep module and department readiness in sync with the latest DNA.
+    await this.moduleReadiness.computeReadiness(businessId, facts).catch((err: unknown) => {
+      this.logger.warn(`Module readiness recomputation failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
+    });
+    // P2-7: auto-version the constitution when the genome moves by >= 1 point.
+    const previousIntegrity = current.genomeIntegrity ?? 0;
+    if (Math.abs(previousIntegrity - genomeResult.genomeIntegrity) >= 1) {
+      this.events.emit('genome.integrity_changed', {
+        businessId,
+        previousIntegrity,
+        currentIntegrity: genomeResult.genomeIntegrity,
+        genomeStage: genomeResult.genomeStage,
+        executiveReadinessScore: genomeResult.executiveReadinessScore,
+      });
+    }
+
+    return this.serialize(updated);
+  }
+
+  /**
+   * The locked step of updateBlueprint: lock and read the business's row,
+   * merge the patch, score the merged sections and write them, all on `tx`.
+   * Nothing here leaves the transaction or waits on anything but the row.
+   */
+  private async writeSectionsLocked(
+    tx: PrismaTx,
+    businessId: string,
+    patch: BlueprintPatch,
+    facts: GenomeFactData[],
+  ) {
+    const current = await this.lockBlueprintRecord(businessId, tx);
 
     const next: Record<BlueprintSectionKey, Record<string, unknown>> = {
       identity: readObject(current.identity),
@@ -264,8 +356,6 @@ export class BlueprintService {
     const completeness = this.calculateCompleteness(next);
 
     const confidenceScores = this.calculateConfidenceScores(next);
-
-    const facts = await this.genomeScoring.computeFactScores(businessId);
 
     const genomeResult = this.keyGenome.buildIntegrityResult(businessId, next, facts);
 
@@ -311,48 +401,12 @@ export class BlueprintService {
       updateData.readinessScore = Math.max(0, Math.min(100, patch.readinessScore));
     }
 
-    const updated = await client.businessBlueprint.update({
+    const updated = await tx.businessBlueprint.update({
       where: { businessId },
       data: updateData,
     });
 
-    // Keep the GenomeFact kernel in sync with the blueprint: every write path
-    // (chat tool, onboarding, genome chat) reconciles its changed sections so
-    // facts never starve behind the blueprint. Fire-and-forget — a sync
-    // failure must never fail the blueprint update itself.
-    const patchedColumns = SECTION_KEYS.filter(
-      (key) => patch[key] && typeof patch[key] === 'object',
-    );
-    if (patchedColumns.length > 0) {
-      this.genomeBackfill.backfill(businessId, patchedColumns).catch((err: unknown) => {
-        this.logger.warn(
-          `Genome fact sync failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
-        );
-      });
-    }
-
-    this.emitGenomeUpdated(businessId, 'genome.updated', 'Business Genome updated', {
-      executiveReadinessScore: genomeResult.executiveReadinessScore,
-      genomeIntegrity: genomeResult.genomeIntegrity,
-    });
-
-    // P2-6: keep module and department readiness in sync with the latest DNA.
-    await this.moduleReadiness.computeReadiness(businessId, facts).catch((err: unknown) => {
-      this.logger.warn(`Module readiness recomputation failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
-    });
-    // P2-7: auto-version the constitution when the genome moves by >= 1 point.
-    const previousIntegrity = current.genomeIntegrity ?? 0;
-    if (Math.abs(previousIntegrity - genomeResult.genomeIntegrity) >= 1) {
-      this.events.emit('genome.integrity_changed', {
-        businessId,
-        previousIntegrity,
-        currentIntegrity: genomeResult.genomeIntegrity,
-        genomeStage: genomeResult.genomeStage,
-        executiveReadinessScore: genomeResult.executiveReadinessScore,
-      });
-    }
-
-    return this.serialize(updated);
+    return { current, updated, genomeResult };
   }
 
   /**
@@ -1450,13 +1504,27 @@ export class BlueprintService {
 
   // -- internals -----------------------------------------------------------
 
-  private async getBlueprintRecord(businessId: string, tx?: PrismaTx) {
-    const client = tx ?? this.prisma.client;
-    const existing = await client.businessBlueprint.findUnique({
-      where: { businessId },
-    });
-    if (existing) return existing;
-    return this.seedFromBusiness(businessId, tx);
+  /**
+   * The business's blueprint row, locked for the rest of `tx` and read under
+   * that lock (seeded first when the business has none yet).
+   *
+   * The lock is SELECT ... FOR NO KEY UPDATE on the one row keyed by
+   * business_id: the lock the UPDATE that follows takes anyway, taken before
+   * the read instead of after it, as lockBusinessMeta does for
+   * Business.metaData. A concurrent updateBlueprint waits here until this
+   * transaction ends, and its read (a new statement, so a new snapshot at
+   * READ COMMITTED, the isolation every caller uses) then sees what this one
+   * committed. Under REPEATABLE READ or SERIALIZABLE the wait ends in a
+   * serialization failure (40001) instead: such a caller must retry.
+   */
+  private async lockBlueprintRecord(businessId: string, tx: PrismaTx) {
+    const lockRow = () =>
+      tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM business_blueprints WHERE business_id = ${businessId} FOR NO KEY UPDATE`;
+    if ((await lockRow()).length === 0) {
+      await this.seedFromBusiness(businessId, tx);
+      await lockRow();
+    }
+    return tx.businessBlueprint.findUniqueOrThrow({ where: { businessId } });
   }
 
   /**
