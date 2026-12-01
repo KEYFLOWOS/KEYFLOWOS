@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CrmService } from '../crm/crm.service';
@@ -218,6 +218,14 @@ export class PublicEventsService {
    * rows and replayed on first identification.
    */
   async track(input: TrackInput): Promise<{ visitorId: string; contactId: string | null; eventId: string }> {
+    // V1-AR-ACCESS-1 (C-2, D-373): an unauthenticated caller records events only for a business with an open
+    // storefront, the public-surface rule CatalogService.assertPublicStore applies to the public catalogue and
+    // booking routes. Anything else is a 404 before a visitor event, a contact or a timeline row is written.
+    const storefront = await this.prisma.client.business.findFirst({
+      where: { id: input.businessId, deletedAt: null, storeEnabled: true },
+      select: { id: true },
+    });
+    if (!storefront) throw new NotFoundException('Storefront not found');
     const visitorId = input.visitorId?.trim() || PublicEventsService.newVisitorId();
     const data: Prisma.InputJsonValue = (input.data ?? {}) as Prisma.InputJsonValue;
 

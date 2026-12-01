@@ -628,6 +628,9 @@ export class FinanceController {
     const items = await this.taxRates.list(businessId);
     return { items };
   }
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Post('tax-rates')
   async createTaxRate(
     @Param('businessId') businessId: string,
@@ -637,6 +640,9 @@ export class FinanceController {
     await this.ensureAccess(req.user.id, businessId);
     return this.taxRates.create(businessId, body);
   }
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Patch('tax-rates/:id')
   async updateTaxRate(
     @Param('businessId') businessId: string,
@@ -647,6 +653,9 @@ export class FinanceController {
     await this.ensureAccess(req.user.id, businessId);
     return this.taxRates.update(businessId, id, body);
   }
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Delete('tax-rates/:id')
   async deleteTaxRate(
     @Param('businessId') businessId: string,
@@ -1527,6 +1536,9 @@ export class FinanceController {
     return { items };
   }
 
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Post('reserves')
   async createReserve(
     @Param('businessId') businessId: string,
@@ -1537,6 +1549,9 @@ export class FinanceController {
     return this.cashReserve.create(businessId, body);
   }
 
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Patch('reserves/:id')
   async updateReserve(
     @Param('businessId') businessId: string,
@@ -1548,6 +1563,9 @@ export class FinanceController {
     return this.cashReserve.update(businessId, id, body);
   }
 
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Delete('reserves/:id')
   async deleteReserve(
     @Param('businessId') businessId: string,
@@ -1758,6 +1776,10 @@ export class FinanceController {
     return this.bankConnections.update(businessId, id, body);
   }
 
+  // V1-AR-ACCESS-1 (AR-03, D-373): overwrites the provider sync cursor and clears the error state; settings admin
+  // like the other bank-connection writes (SWEEP-P0-FOLLOWUP), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('settings', 'admin')
   @Post('bank-connections/:id/sync')
   async syncBankConnection(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: { cursor?: string }, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1786,12 +1808,18 @@ export class FinanceController {
     return { items };
   }
 
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Post('exchange-rates')
   async createExchangeRate(@Param('businessId') businessId: string, @Body() body: CreateExchangeRateInput, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.exchangeRates.create(businessId, body);
   }
 
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Post('exchange-rates/bulk')
   async bulkCreateExchangeRates(@Param('businessId') businessId: string, @Body() body: { rates: CreateExchangeRateInput[] }, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1809,6 +1837,9 @@ export class FinanceController {
     return this.exchangeRates.getLatest(businessId, fromCurrency, toCurrency);
   }
 
+  // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
   @Delete('exchange-rates/:id')
   async deleteExchangeRate(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
