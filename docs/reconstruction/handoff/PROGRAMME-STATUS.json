@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
   "v1_main_sha": "5547810c5936d66cef627ce723dd6dac3e2d3926",
-  "plan_state": "DRAFT with owner answers: cut on 2026-12-01; the owner answered 33 of 35 questions as recommended on 2026-12-01 (D-381). Still not a directive: no build packet here is released by it.",
+  "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it.",
   "board_included": true
  },
  "sections": [
@@ -45,11 +45,11 @@
    "label": "Phase 7: governance and AI engines, KEY mission acceptance",
    "packets": 120,
    "points": 201,
-   "done": 5,
-   "done_points": 3,
+   "done": 6,
+   "done_points": 3.5,
    "in_progress": 0,
-   "todo": 115,
-   "pct_done_by_points": 1.5
+   "todo": 114,
+   "pct_done_by_points": 1.7
   },
   {
    "key": "phase-8",
@@ -58,22 +58,22 @@
    "points": 236,
    "done": 3,
    "done_points": 1.5,
-   "in_progress": 4,
-   "todo": 117,
+   "in_progress": 5,
+   "todo": 116,
    "pct_done_by_points": 0.6
   }
  ],
  "total": {
   "packets": 1006,
   "points": 1432.5,
-  "done": 422,
-  "done_points": 551,
-  "in_progress": 17,
-  "todo": 567,
+  "done": 423,
+  "done_points": 551.5,
+  "in_progress": 18,
+  "todo": 565,
   "pct_done_by_points": 38.5
  },
  "proven": {
-  "points": 342.5,
+  "points": 343,
   "pct_by_points": 23.9,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
@@ -86,7 +86,7 @@
    607,
    753.5
   ],
-  "decisions_open": 13,
+  "decisions_open": 12,
   "owner_questions": 35
  }
 }

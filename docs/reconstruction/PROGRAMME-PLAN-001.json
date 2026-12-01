@@ -1,7 +1,7 @@
 {
  "_about": {
   "id": "PROGRAMME-PLAN-001",
-  "state": "DRAFT with owner answers: cut on 2026-12-01; the owner answered 33 of 35 questions as recommended on 2026-12-01 (D-381). Still not a directive: no build packet here is released by it.",
+  "state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it.",
   "what": "Every phase after v1 (EXECUTION-PLAN-001 phases 6 to 8; V2-BETA-CONVERGENCE-PLAN stages 1 to 4, the KEY mission acceptance suite and research waves R5 to R11) cut into v1-sized packets, so the programme has one running count. v1 packets stay in V1-PLAN-RECUT.json and follow-up rows on the board; neither is repeated here.",
   "grain": "Sizes as v1: XS 0.5, S 1, M 2, L 3 points. confidence 'provisional' means a decision or design packet must land first; points_range, where given, is the low and high estimate.",
   "status_field": "status is todo, in-progress or done; set done only with the merge commit in 'evidence'. Counts: node scripts/agent-memory/programme-status.mjs.",
@@ -114,8 +114,8 @@
     "owner supplies the two tables in H1-E4-ENFORCEMENT-DESIGN"
    ],
    "recommended": "owner supplies; defaults are not invented",
-   "answer": "open: the owner supplies the two tables (parked)",
-   "ruling": null
+   "answer": "ruled (D-383): the Claude lane drafts starter tables from researched existing approval systems; placeholders until the owner confirms; an unconfirmed policy is not enforced",
+   "ruling": "D-383"
   },
   {
    "id": "H1-Q8",
@@ -159,8 +159,8 @@
     "retire both by a ruling if they were folded into other waves"
    ],
    "recommended": "point to the record; retire only with a ruling",
-   "answer": "ruled: point to the record (still owed by the owner or the server lane); retire only with a further ruling",
-   "ruling": "D-381"
+   "answer": "ruled (D-383): wait for the server lane; retire in writing if no record",
+   "ruling": "D-383"
   },
   {
    "id": "S3-Q1",
@@ -218,8 +218,8 @@
     "(c) drop from the beta"
    ],
    "recommended": "(a)",
-   "answer": "ruled (a): the owner supplies the 15 fields (still owed)",
-   "ruling": "D-381"
+   "answer": "ruled (D-383): the record-disclosure register; drafted by the Claude lane; may be hidden in the beta; low priority",
+   "ruling": "D-383"
   },
   {
    "id": "S3-Q6",
@@ -358,8 +358,8 @@
     "(c) KeyPortal stays (KP-1..35 refreshed), R2/R3 removed"
    ],
    "recommended": "(a) or (b); the current text cannot be cut",
-   "answer": "open: no recommended option; the owner chooses (a) define or (b) remove",
-   "ruling": null
+   "answer": "ruled (D-383): KeyPortal stays and is re-audited against main, the online store carries its capabilities; R2/R3 means everything after v1, with a reconstructed candidate list for the owner to confirm",
+   "ruling": "D-383"
   },
   {
    "id": "OQ-H2-5",
@@ -369,8 +369,8 @@
     "(b) Claude lane drafts from the V2 horizons and the owner edits"
    ],
    "recommended": "(b)",
-   "answer": "ruled (b): the Claude lane drafts the seven maturity stages, the owner edits",
-   "ruling": "D-381"
+   "answer": "ruled (D-383): the Claude lane drafts, the owner edits",
+   "ruling": "D-383"
   },
   {
    "id": "OQ-H3-1",
@@ -6059,7 +6059,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-383"
   },
   {
    "id": "S3-E6-REGISTER-SCHEMA",
@@ -9088,7 +9089,8 @@
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "in-progress",
+   "evidence": "ruled D-383; the KP re-audit and the reconstructed R2/R3 list are in progress"
   },
   {
    "id": "H2-KERNEL-MAP-CANON",
