@@ -881,8 +881,7 @@ export async function fetchInvoices(businessId: string = selectedBusinessId()) {
  * R0-QI-01: the operator detail and edit pages read the tenant-bound route
  * (AuthGuard + BusinessGuard + ModuleScopeGuard revenue:read), never the
  * public bare-id route, whose shareable gate hides DRAFT and VOID and whose
- * shape depends on who is asking. D-379: the customer pay page reads the
- * token route (public/invoice-link/:token/pay); the bare route answers only an operator.
+ * shape depends on who is asking. The public pay page keeps the bare route.
  */
 export async function getInvoice(businessId: string, invoiceId: string): Promise<ApiResult<Invoice>> {
   return apiGetSimple<Invoice>(
