@@ -56,6 +56,9 @@ interface GatewayInfo {
 }
 
 /** What a provider webhook answers. */
+/** The optionally authenticated caller of a bare-id route (req.user, when AuthMiddleware attached one). */
+type BareIdViewer = { id?: string; role?: string } | null | undefined;
+
 type WebhookAck = { ok: true; received?: boolean; processed?: string };
 
 /**
@@ -1110,14 +1113,16 @@ export class PaymentsService {
   }
 
   /**
-   * V1-46b (ST-1): the anonymous bare-id routes (status, gateway list, the
-   * generic checkout's invoice payables) answer like an unknown id once every
-   * link of the invoice is revoked or expired, and (D-374) for an invoice that
-   * never had a link (CommerceService.isBareIdPublicAccessOpen). Unknown and
-   * closed share one 404 body.
+   * D-379 (V1-AR-ACCESS-2a; clarifies D-374): the bare-id routes (status,
+   * gateway list, the generic checkout's invoice payables) answer an
+   * anonymous or non-member caller like an unknown id, whether or not the
+   * invoice has a live payment link; only a viewer who could pass the tenant
+   * routes for the invoice's business gets through
+   * (CommerceService.isBareIdAccessOpen). The customer uses the token routes.
+   * Unknown and closed share one 404 body.
    */
-  private async assertBareIdInvoiceOpen(invoiceId: string): Promise<void> {
-    if (!(await this.commerceService.isBareIdPublicAccessOpen(invoiceId))) {
+  private async assertBareIdInvoiceOpen(invoiceId: string, viewer: BareIdViewer): Promise<void> {
+    if (!(await this.commerceService.isBareIdAccessOpen(invoiceId, viewer))) {
       throw new NotFoundException('Invoice not found');
     }
   }
@@ -1139,10 +1144,11 @@ export class PaymentsService {
   /**
    * V1-46b: the bare-id gateway list (GET invoice/:invoiceId/gateways). It
    * answered a plain Error (500) for an unknown id; unknown and a closed id
-   * now answer one 404 (assertBareIdInvoiceOpen).
+   * now answer one 404 (assertBareIdInvoiceOpen). D-379: closed to every
+   * anonymous or non-member caller; the pay page lists by the token.
    */
-  async getGatewaysForInvoice(invoiceId: string): Promise<GatewayInfo[]> {
-    await this.assertBareIdInvoiceOpen(invoiceId);
+  async getGatewaysForInvoice(invoiceId: string, viewer?: BareIdViewer): Promise<GatewayInfo[]> {
+    await this.assertBareIdInvoiceOpen(invoiceId, viewer);
     const invoice = await this.prisma.client.invoice.findUnique({
       where: { id: invoiceId },
       select: { businessId: true, currency: true },
@@ -3114,11 +3120,12 @@ export class PaymentsService {
    * disclosures (main answered `[]` for either). Non-shareable now answers
    * exactly like unknown.
    *
-   * V1-46b (ST-1): and so does an invoice whose links are all revoked or
-   * expired (assertBareIdInvoiceOpen). The pay page polls the token route
+   * D-379 (clarifies D-374; V1-46b ST-1 before it): and so does any invoice
+   * for an anonymous or non-member caller, live link or not
+   * (assertBareIdInvoiceOpen). The pay page polls the token route
    * (getInvoicePaymentStatusByToken), which serves the same five keys.
    */
-  async getInvoicePaymentStatus(invoiceId: string): Promise<{
+  async getInvoicePaymentStatus(invoiceId: string, viewer?: BareIdViewer): Promise<{
     status: string;
     paid: number;
     remaining: number;
@@ -3126,7 +3133,7 @@ export class PaymentsService {
     lastPaymentAt: Date | null;
     credited?: number;
   }> {
-    await this.assertBareIdInvoiceOpen(invoiceId);
+    await this.assertBareIdInvoiceOpen(invoiceId, viewer);
     return this.invoicePaymentStatus(invoiceId);
   }
 
@@ -4384,22 +4391,39 @@ export class PaymentsService {
    * Unified checkout entry-point for any supported payable.
    * Supports invoices, storefront orders, event tickets (via their linked
    * invoice), and mass-communication campaign invoices.
+   *
+   * D-379 (V1-AR-ACCESS-2a; clarifies D-374): the three payables that reach an
+   * invoice (invoice, mass_comm, event_ticket) are checked out here only by a
+   * viewer who could pass the tenant routes for that business. An anonymous
+   * or non-member caller gets that payable's unknown-id answer before
+   * anything about the row is read back, and no provider is called; the
+   * customer checks out through the invoice's payment-link token
+   * (createCheckoutByToken). The storefront order is not an invoice and keeps
+   * its own gate.
    */
-  async createGenericCheckout(input: {
-    payableType: 'invoice' | 'storefront_order' | 'event_ticket' | 'mass_comm';
-    payableId: string;
-    gateway: 'stripe' | 'paypal' | 'wipay';
-    returnUrl?: string;
-    successUrl?: string;
-    cancelUrl?: string;
-  }): Promise<{ type: 'redirect'; redirectUrl: string } | { type: 'paypal_order'; orderId: string }> {
+  async createGenericCheckout(
+    input: {
+      payableType: 'invoice' | 'storefront_order' | 'event_ticket' | 'mass_comm';
+      payableId: string;
+      gateway: 'stripe' | 'paypal' | 'wipay';
+      returnUrl?: string;
+      successUrl?: string;
+      cancelUrl?: string;
+    },
+    viewer?: BareIdViewer,
+  ): Promise<{ type: 'redirect'; redirectUrl: string } | { type: 'paypal_order'; orderId: string }> {
+    if (input.payableType === 'invoice') {
+      await this.assertBareIdInvoiceOpen(input.payableId, viewer);
+    }
+    if (input.payableType === 'mass_comm' && !(await this.commerceService.isBareIdAccessOpen(input.payableId, viewer))) {
+      // The unknown campaign invoice's answer (resolveMassCommInvoiceId).
+      throw new BadRequestException('Mass-communication invoice not found');
+    }
     if (input.payableType === 'invoice' || input.payableType === 'mass_comm') {
       const invoiceId =
         input.payableType === 'mass_comm'
           ? await this.resolveMassCommInvoiceId(input.payableId)
           : input.payableId;
-      // V1-46b (ST-1): an anonymous bare-id invoice checkout closes with the invoice's links.
-      await this.assertBareIdInvoiceOpen(invoiceId);
       return this.createInvoiceCheckout(
         invoiceId,
         input.gateway,
@@ -4451,11 +4475,15 @@ export class PaymentsService {
         where: { id: input.payableId },
         include: { ticketType: true },
       });
-      if (!attendee) throw new BadRequestException('Event attendee not found');
+      // D-379: a caller who is not an operator of the attendee's business gets the unknown attendee's answer.
+      if (!attendee || !(await this.commerceService.viewerMayReadRevenueOf(attendee.businessId, viewer))) {
+        throw new BadRequestException('Event attendee not found');
+      }
       if (!attendee.paymentId) {
         throw new BadRequestException('Attendee does not have a payable invoice');
       }
-      await this.assertBareIdInvoiceOpen(attendee.paymentId);
+      // The ticket invoice's own tenant must be the viewer's too (no FK ties the two rows).
+      await this.assertBareIdInvoiceOpen(attendee.paymentId, viewer);
       return this.createInvoiceCheckout(
         attendee.paymentId,
         input.gateway,

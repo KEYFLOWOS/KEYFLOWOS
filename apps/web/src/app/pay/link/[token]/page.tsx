@@ -10,8 +10,9 @@
  * the customer was past the first visit. It is now the pay page itself:
  *
  *   - the invoice is read through GET /commerce/public/invoice-link/:token/pay
- *     (the same redacted projection the bare-id read serves; 404 once the
- *     link is deactivated or expired);
+ *     (the redacted public projection; 404 once the link is deactivated or
+ *     expired). D-379: this token read is the only way a customer opens the
+ *     invoice; the invoice id alone opens nothing, live link or not;
  *   - the bank-transfer and cash intents go through POST
  *     /commerce/public/invoice-link/:token/payment-intent;
  *   - provider returns (WiPay, PayPal, Stripe) come back to this URL and

@@ -162,7 +162,7 @@ beforeAll(async () => {
       StoreOrderService,
       PromoCodeService,
       PaymentsService,
-      { provide: CommerceService, useValue: { isBareIdPublicAccessOpen: async () => false } },
+      { provide: CommerceService, useValue: { isBareIdAccessOpen: async () => false } },
       { provide: InvoiceWorkflowService, useValue: noop },
       { provide: InventoryRiskService, useValue: noop },
       { provide: RevenueAttributionService, useValue: noop },
