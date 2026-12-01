@@ -1,10 +1,9 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-11-30 ~23:55 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main
-`6d0fb04f` (M159 merged; M158 merged at `0a5cf2098`). **Production runs `0a5cf2098`, drift-identical** (owner deploy,
-confirmed by deploy-drift run 46537460967). The plan of execution is now `docs/reconstruction/EXECUTION-PLAN-001.md`
-(D-378). Rewrite in place on every merge, packet return or owner ruling; never append. What you remove stays in git
-history and on issues #80 and #273.
+Last written: 2026-12-01 ~07:00 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main
+`d93e2ddf2` (M181 merged). **Production runs `0a5cf2098`, behind main by ten waves: an owner redeploy is due.** The plan of
+execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet return or
+owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
 
 Purpose: everything a fresh session, on any account or tool, needs to carry on the v1 programme without the
 conversation that produced it. Read `docs/development/agent-memory/README.md` first.
@@ -19,22 +18,46 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-11-30 ~23:55 UTC)
+## 0. Current state: the next session starts here (2026-12-01 ~07:00 UTC)
 
 1. **Read `docs/reconstruction/EXECUTION-PLAN-001.md` first** (D-378): the phases and the definition of done.
-2. **Queue (phase 0), one wave at a time (D-272):** M171 #392 (auto-merge on) > M161 #389 > M165 #390 (then the owner
-   redeploys) > M167 #391 > M175 #395 > M177 #396 (stacked on M175; then the owner redeploys) > M173 #393. Before each
-   enqueue: merge main in, keep the wave's own `.agent-control/wave-reviews.yaml` on conflict, self-verify with
-   `scripts/ci/verify-agent-control-wave.mjs`, push, then `gh api -X PUT .../pulls/<n>/ccr/auto_merge -f
-   merge_method=merge`. A wave must fit the merge-queue divergence limit (50 files, 25 commits; no override applies in
-   the queue): split larger waves into stacked waves with byte-identical files (done for V1-AR-ACCESS-2: 2a + 2b).
-3. **Today's packets:** V1-AR-ACCESS-1 (M165), V1-AR-ACCESS-2 split 2a/2b (M175/M177; seven review rounds, rulings
-   D-374 to D-377), V1-KEY-OFF-NAV (M167, D-368), V1-FU-WHATSAPP-SID-FIXTURE (M171, the WAH-R8 false failure),
-   V1-FU-DOCKER-BUILD-HEAP (M173). Private notes: the session scratchpad `key-audit-private/` (never commit).
-4. **Server lane (Antigravity):** IA-012 R3 returned CHANGES_REQUESTED (public items on #273 7287161216; private brief
-   given to the owner); KEY-TOOL-DOMAIN-HIDE moves to the Claude lane after its ack (D-350).
-5. **Next for the Claude lane after the queue:** phase 1 (FG-STATUS-MJS and the claimed-done re-verification), the
-   journey gaps (P247, P278), KEY-TOOL-DOMAIN-HIDE, then phase 3 rows by dependency.
+2. **Merged since the last rewrite:** M171, M161, M179 (V1-FU-MCD-MOCK-ISOLATION), M165 (V1-AR-ACCESS-1), M167
+   (V1-KEY-OFF-NAV), M183 (P438), M185 (V1-FU-COG-CENSUS-WORKER-STALL), M187 (V1-FU-CROSS-SPAWN-ADVISORY), M173, M181
+   (V1-FU-DEPLOY-ON-APPROVAL). The queue is empty.
+3. **Held: M175 #395 and M177 #396 (V1-AR-ACCESS-2a/2b).** CONTRADICTION on D-374 (#273 comment 7301514921): the
+   packet's journey test (step 6 of `release0-journey.integration.test.ts`) expects a bare invoice id to open nothing
+   even when the invoice has a live payment link; the packet's code and its token-gate test (TG-15c) keep the bare id
+   open while a live link exists. Deterministic, not from main. The owner is asked A (code is right) or B (token only;
+   recommended). Do not change either test before the ruling. Also built locally, not pushed: the server-test lint fix
+   for both waves (`wave/v1-wave-m175` `8437d73eb`, `wave/v1-wave-m177` `4f34733fd`; the merged tree was 22 over the
+   shrink-only ceiling 13279). Both need delta reviews, and the review record must move to the new heads.
+   **Lesson: run `node scripts/proof-admission/run-manifests.mjs --only <manifest>` locally before any RETURN that
+   touches a manifest suite; "all checks green" on a head does not mean the proof job ran on it.**
+4. **Owner's machine.** The owner's PC is reachable through a Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS`
+   ("KEYFLOWOS ops (owner PC)", environment `env_01EEJmDXNJZhPzGEiNYc1JRG`): send it tasks with `send_message`, read
+   results with `list_events` (kinds `result`); it asks the owner in its own window before anything that touches the
+   server or credentials. Done through it: D-332 settings checked (all on), Production environment restricted to
+   `main` with the owner as required reviewer and admin bypass off, a deploy-only SSH key on the server (forced
+   command: `ping` and `deploy`), and the four `DEPLOY_*` secrets in the Production environment. The server address
+   is never written on GitHub.
+5. **Deploy by approval (M181) is on main but not usable yet.** One-time bootstrap in `docs/DEPLOY_RUNBOOK.md`
+   ("Deploy by approval"): a normal deploy of main, the server checks under the wrapper's clean environment, then the
+   owner points the key's forced command at `scripts/deploy-by-key.sh`. The first run is done with the owner watching.
+6. **Server lane (Antigravity)** acked the lane split and D-350 (#273 7297056487). IA-012 R4 `abe4d746d`:
+   CHANGES_REQUESTED by both reviews (#273 7298327385; private brief
+   `key-audit-private/IA-012-R5-FIX-BRIEF.md`, given to the owner to pass on); three owner rulings are open (loop
+   approval lifetime, owner self-approval, one-step content approve). P446 `36e047e44`: correctness review
+   CHANGES_REQUESTED (a static count 45 vs 31 in `census-key-b.integration.test.ts`, FIX-commit test edits without a
+   stated reason, one mis-titled test, undeclared scope deferrals); the security review was interrupted and is not
+   finished; the combined verdict is not posted yet. P444 claimed by the server lane.
+7. **Next for the Claude lane:** the D-374 fix once ruled; the P446 verdict; KEY-TOOL-DOMAIN-HIDE (D-350); S2 wave;
+   phase 1 (FG-STATUS-MJS, the claimed-done re-verification); the journey gaps (P247, P278).
+8. **Follow-up rows to add to the board:** `deploy.sh`'s own CI gate should read the workflow run; a preflight that
+   checks the Production environment settings; wrapper log-filing hardening (four low findings); pin
+   `actions/checkout` by commit; two specs that mock `bullmq` without a registry reset; the authority-inventory
+   classifier stops early if its cursor row is deleted (past 500 memberships); a spec that leaves fake timers on
+   breaks later files' hooks (`test/unit.setup.js`); `rest-scope-census.spec.ts` has cases of 13 to 26 s synchronous
+   work (measure in CI against the 60 s worker limit); Dependabot reports 64 moderate and low advisories on main.
 
 ## 1. Standing instructions from the owner
 
@@ -104,18 +127,15 @@ referred to on the board but is not yet a row.
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `6d0fb04f`. Production runs `0a5cf2098`, drift-identical at deploy time (D-370).
+Main is at `d93e2ddf2`. Production runs `0a5cf2098` (behind; owner redeploy due).
 
 | Work | Branch / PR | State | Next action |
 | --- | --- | --- | --- |
-| M171 V1-FU-WHATSAPP-SID-FIXTURE | `wave/v1-wave-m171` #392 | auto-merge on | merges, then M161 |
-| M161 S1 (P240, P241) | `wave/v1-wave-m161` #389 | ready | merge main in, enqueue |
-| M165 V1-AR-ACCESS-1 | `wave/v1-wave-m165` #390 | ready | enqueue; owner redeploys after merge |
-| M167 V1-KEY-OFF-NAV | `wave/v1-wave-m167` #391 | ready | enqueue |
-| M175 / M177 V1-AR-ACCESS-2a / 2b | `wave/v1-wave-m175` #395, `wave/v1-wave-m177` #396 | ready (stacked) | enqueue in order; owner redeploys after M177 |
-| M173 V1-FU-DOCKER-BUILD-HEAP | `wave/v1-wave-m173` #393 | ready | enqueue |
-| S2 (P338, P348) | `pkt/V1-S2-compact` `2458d2032` | its live journeys pass; the journeys job is red on main (phase 1/3) | wave reviews, then a wave |
-| IA-012 (server lane) | `pkt/IA-012-KEY-ACTION-BOUNDARY` | R3 changes requested | server lane fix head, then two re-reviews |
+| M175 / M177 V1-AR-ACCESS-2a / 2b | `wave/v1-wave-m175` #395, `wave/v1-wave-m177` #396 | held: D-374 contradiction; lint fix built locally | owner ruling A or B, fix with a test, run the journey manifest locally, delta reviews, move the review record, enqueue in order; owner redeploys after M177 |
+| S2 (P338, P348) | `pkt/V1-S2-compact` `2458d2032` | its live journeys pass | wave reviews, then a wave |
+| IA-012 (server lane) | `pkt/IA-012-KEY-ACTION-BOUNDARY` `abe4d746d` | R4 changes requested | owner rulings, server lane R5 (two stacked packets), two re-reviews |
+| P446 (server lane) | `pkt/V1-P446-KEY-CORTEX-DEAD-ROUTES` `36e047e44` | correctness changes requested; security review unfinished | finish the security review, post the combined verdict |
+| Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 | `wave/v1-docs-p19` | docs | rulings D-341 to D-378, this file, EXECUTION-PLAN-001 | land on main as a docs wave (D-347) |
 
 How every proof was run (the server proof at an exact head, the web proof, live journeys and sweeps with the API on
