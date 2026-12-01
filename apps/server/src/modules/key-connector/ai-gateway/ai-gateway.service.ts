@@ -49,10 +49,12 @@ export class AiGatewayService {
     const start = Date.now();
     this.logger.debug(`AI command from ${userId}: "${nlCommand}"`);
 
+    let command: AiGatewayCommand | undefined;
+
     try {
       // ── 1. Parse NL into structured command ──
       const parsed = this.parseCommand(nlCommand);
-      const command: AiGatewayCommand = {
+      command = {
         ...parsed,
         businessId,
         userId,
@@ -87,12 +89,19 @@ export class AiGatewayService {
       await this.auditCommand(businessId, userId, command, result.success ? 'success' : 'error');
 
       return result;
-    } catch (error: any) {
+    } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
       this.logger.error(`AI gateway error: ${message}`);
+      const auditTarget: AiGatewayCommand = command ?? {
+        intent: 'unknown',
+        parameters: { originalText: nlCommand },
+        businessId,
+        userId,
+      };
+      await this.auditCommand(businessId, userId, auditTarget, 'error');
       return {
         success: false,
-        error: message,
+        error: 'AI gateway command execution failed',
         executionTimeMs: Date.now() - start,
       };
     }

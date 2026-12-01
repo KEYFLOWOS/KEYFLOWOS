@@ -1553,8 +1553,11 @@ const SANDBOX_LANGUAGES: ReadonlySet<SandboxLanguage> = new Set(['javascript', '
 function toSandboxLanguage(language?: string): SandboxLanguage | undefined {
   if (!language) return undefined;
   if (SANDBOX_LANGUAGES.has(language as SandboxLanguage)) return language as SandboxLanguage;
+  // Backward-compatible mapping for DTO union values ('typescript' | 'json') handled by the JS generator/explainer.
   if (language === 'typescript' || language === 'json') return 'javascript';
-  return undefined;
+  throw new BadRequestException(
+    `Unsupported sandbox language "${language}". Supported: javascript, typescript, json, python, sql, html`,
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -3327,13 +3330,15 @@ export class KeyCortexController {
       throw new BadRequestException('description is required');
     }
 
+    const language = toSandboxLanguage(dto.language);
     try {
       return await this.sandbox.generate(dto.description, {
-        language: toSandboxLanguage(dto.language),
+        language,
         context: dto.context,
         businessId: dto.businessId,
       });
     } catch (err: any) {
+      if (err instanceof HttpException) throw err;
       this.logger.error(`Sandbox generate error: ${err.message}`, err.stack);
       throw new ServiceUnavailableException('Code generation failed');
     }
@@ -3462,12 +3467,14 @@ export class KeyCortexController {
       throw new BadRequestException('code is required');
     }
 
+    const language = toSandboxLanguage(dto.language);
     try {
       return await this.sandbox.explain(dto.code, {
-        language: toSandboxLanguage(dto.language),
+        language,
         businessId: dto.businessId,
       });
     } catch (err: any) {
+      if (err instanceof HttpException) throw err;
       this.logger.error(`Sandbox explain error: ${err.message}`, err.stack);
       throw new ServiceUnavailableException('Code explanation failed');
     }
@@ -3739,6 +3746,7 @@ export class KeyCortexController {
         },
       );
     } catch (err: any) {
+      if (err instanceof HttpException) throw err;
       this.logger.error(`Flow apply template error: ${err.message}`, err.stack);
       throw new ServiceUnavailableException('Template application failed');
     }

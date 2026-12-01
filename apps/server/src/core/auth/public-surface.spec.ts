@@ -367,7 +367,7 @@ describe('the unauthenticated HTTP surface', () => {
       'utf8',
     );
     const s = surfaceOf(src);
-    expect(s.handlers).toBeGreaterThan(40);
+    expect(s.handlers).toBe(52);
     expect(s.open, 'a class-level guard was not detected').toBe(0);
 
     // Negative controls (P315): comments, strings, and OptionalAuthGuard never satisfy AuthGuard.

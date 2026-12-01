@@ -714,12 +714,8 @@ describe('R0-13g: GET cortex flows/templates and flows/nodes are declared before
       const route = at(r.file, r.method, r.path);
       const sibling = at(r.file, r.method, r.sibling);
       expect(route?.handler, `${r.method} ${r.path}`).toBe(r.handler);
-      // P446 (D-342 Phase 1.5) retired dead GET flows/:id (flowGet); if it is ever reintroduced it must sit below both literals.
-      if (sibling) {
-        expect(route!.line, `${r.method} ${r.path} (${r.web}) is declared after ${r.sibling}`).toBeLessThan(sibling.line);
-      } else {
-        expect(sibling, `${r.method} ${r.sibling} retired in P446`).toBeUndefined();
-      }
+      // P446 (D-342 Phase 1.5) retired dead GET flows/:id (flowGet); keep it absent so it cannot shadow literal flows/* routes.
+      expect(sibling, `${r.method} ${r.sibling} was retired in P446 and must remain absent`).toBeUndefined();
     }
   });
 
