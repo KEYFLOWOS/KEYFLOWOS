@@ -21,9 +21,14 @@ function matches(row: Record<string, unknown>, where: Record<string, unknown>): 
   return Object.entries(where).every(([k, v]) => row[k] === v);
 }
 
+type LookupArgs = {
+  where: Record<string, unknown>;
+  select: { products: { where: unknown }; services: { where: unknown } };
+};
+
 function harness() {
-  const calls: any[] = [];
-  const lookup = vi.fn(async (args: any) => {
+  const calls: LookupArgs[] = [];
+  const lookup = vi.fn(async (args: LookupArgs) => {
     calls.push(args);
     const row = businesses.find((b) => matches(b as unknown as Record<string, unknown>, args.where));
     return row ? { ...row, products: [], services: [], _count: {} } : null;

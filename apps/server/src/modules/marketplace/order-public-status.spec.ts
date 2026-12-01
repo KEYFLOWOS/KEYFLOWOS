@@ -144,7 +144,7 @@ describe('AR-08 (D-375): the anonymous order-status route', () => {
     const svc = Object.create(MarketplaceService.prototype) as MarketplaceService;
     (svc as unknown as { prisma: unknown }).prisma = prisma;
 
-    const body = (await svc.getOrderByToken('tok')) as Record<string, any>;
+    const body = await svc.getOrderByToken('tok');
     const text = JSON.stringify(body);
     for (const absent of [
       'paymentRef', 'pi_private_ref', 'metadata', 'customerEmail', 'pat@customer.test', 'customerPhone', 'billingAddress',
@@ -164,6 +164,6 @@ describe('AR-08 (D-375): the anonymous order-status route', () => {
       business: { name: 'Store' },
     });
     expect(body.createdAt).toBeTruthy();
-    expect(body.statusTimeline.map((e: { status: string }) => e.status)).toEqual(['placed', 'shipped']);
+    expect(body.statusTimeline.map((e) => e.status)).toEqual(['placed', 'shipped']);
   });
 });

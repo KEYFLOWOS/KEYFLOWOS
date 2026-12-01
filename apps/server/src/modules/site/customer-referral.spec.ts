@@ -16,10 +16,13 @@ const OPEN = { id: 'biz_open', name: 'Open Store', slug: 'open-store', logoUrl: 
 const CLOSED = { ...OPEN, id: 'biz_closed', slug: 'closed-store', storeEnabled: false };
 const BUYER = 'buyer@test.local';
 
+type ContactWhere = { emailNormalized?: string };
+type PrismaDouble = { client: { contact: { findFirst: unknown }; $executeRaw: unknown } };
+
 function harness() {
   const contactUpdate = vi.fn(async () => ({}));
   const executeRaw = vi.fn(async () => 1);
-  const findBusiness = vi.fn(async ({ where }: any) =>
+  const findBusiness = vi.fn(async ({ where }: { where: { slug?: string; id?: string; storeEnabled?: boolean } }) =>
     [OPEN, CLOSED].find((b) =>
       (where.slug === undefined || b.slug === where.slug) &&
       (where.id === undefined || b.id === where.id) &&
@@ -28,10 +31,10 @@ function harness() {
   const prisma = {
     client: {
       business: { findFirst: findBusiness, findUnique: findBusiness },
-      marketplaceOrder: { count: vi.fn(async ({ where }: any) => (String(where.customerEmail?.equals).toLowerCase() === BUYER ? 2 : 0)) },
+      marketplaceOrder: { count: vi.fn(async ({ where }: { where: { customerEmail?: { equals?: unknown } } }) => (String(where.customerEmail?.equals).toLowerCase() === BUYER ? 2 : 0)) },
       booking: { count: vi.fn(async () => 0) },
       contact: {
-        findFirst: vi.fn(async ({ where }: any) => (where.emailNormalized === BUYER ? { id: 'contact_buyer', custom: { favourite: 'blue' } } : null)),
+        findFirst: vi.fn(async ({ where }: { where: ContactWhere }) => (where.emailNormalized === BUYER ? { id: 'contact_buyer', custom: { favourite: 'blue' } } : null)),
         update: contactUpdate,
       },
       $executeRaw: executeRaw,
@@ -88,8 +91,8 @@ describe('C-8: customer referral', () => {
     const { svc, executeRaw } = harness();
     let release!: () => void;
     const gate = new Promise<void>((resolve) => (release = resolve));
-    const prisma = (svc as unknown as { prisma: any }).prisma;
-    prisma.client.contact.findFirst = vi.fn(async ({ where }: any) => {
+    const prisma = (svc as unknown as { prisma: PrismaDouble }).prisma;
+    prisma.client.contact.findFirst = vi.fn(async ({ where }: { where: ContactWhere }) => {
       await gate;
       return where.emailNormalized === BUYER ? { id: 'contact_buyer' } : null;
     });
@@ -107,7 +110,7 @@ describe('C-8: customer referral', () => {
 
     // A stamp that fails is caught and logged; the answer is unchanged.
     const failing = harness();
-    (failing.svc as unknown as { prisma: any }).prisma.client.$executeRaw = vi.fn(async () => {
+    (failing.svc as unknown as { prisma: PrismaDouble }).prisma.client.$executeRaw = vi.fn(async () => {
       throw new Error('write failed');
     });
     const logger = (failing.svc as unknown as { logger: { warn: ReturnType<typeof vi.fn> } }).logger;

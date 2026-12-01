@@ -12,6 +12,8 @@ import { ROLE_DEFAULT_SCOPES } from '../../core/authority/module-vocabulary';
 
 const BIZ = 'biz_ar05';
 
+type MembershipWhere = { id?: string; userId_businessId?: { userId: string; businessId: string } };
+
 type Row = { id: string; userId: string; businessId: string; role: string; permissionScopes: unknown; maxApprovalTier: number };
 
 function harness(rows: Row[]) {
@@ -21,12 +23,13 @@ function harness(rows: Row[]) {
   const prisma = {
     client: {
       membership: {
-        findUnique: vi.fn(async ({ where }: { where: Record<string, any> }) => {
+        findUnique: vi.fn(async ({ where }: { where: MembershipWhere }) => {
           if (where.id) {
             const row = rows.find((r) => r.id === where.id);
             return row ? { ...row, user: { email: `${row.userId}@test.local` } } : null;
           }
           const k = where.userId_businessId;
+          if (!k) throw new TypeError('membership.findUnique double: neither id nor userId_businessId given');
           return rows.find((r) => r.userId === k.userId && r.businessId === k.businessId) ?? null;
         }),
         delete: membershipDelete,
@@ -37,7 +40,7 @@ function harness(rows: Row[]) {
     },
   };
   const svc = new IdentityService(prisma as never, {} as never, {} as never);
-  vi.spyOn(svc as any, 'logTeamActivity').mockResolvedValue(undefined);
+  vi.spyOn(svc as unknown as { logTeamActivity: (...args: unknown[]) => Promise<void> }, 'logTeamActivity').mockResolvedValue(undefined);
   return { svc, membershipDelete, pushDeleteMany };
 }
 
