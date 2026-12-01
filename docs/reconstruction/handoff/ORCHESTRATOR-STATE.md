@@ -1,6 +1,6 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-01 ~15:10 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main
+Last written: 2026-12-01 ~16:20 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main
 `5547810c` (M177 merged). **Production runs `5547810c` (owner redeploy 2026-12-01 14:39 to 14:49 UTC through the deploy-only key; health check ok; one migration, `20261130000000_business_public_listing`; no drift against main at that time).** The plan of
 execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet return or
 owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -26,8 +26,10 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 2. **Merged since the last rewrite:** M189 #402 (sweep S2: P338, P348), M175 #395 (V1-AR-ACCESS-2a under D-374 and
    D-379), M177 #396 (V1-AR-ACCESS-2b). The queue is empty. The owner redeployed main `5547810c` on 2026-12-01 (reported by the owner's PC session from
    `deploy.sh` and the health endpoint; the cloud session cannot reach production to check it independently).
-   **In review, not queued:** `pkt/V1-FU-BLUEPRINT-CONCURRENT-SEED` `dbac3b66e` (onboarding completion 500 from a
-   concurrent blueprint seed; found by the owner in E2E Live run 46644384702; CONFIRMED x2, test round R1 in progress).
+   **Merged after the redeploy: M191 #403** (V1-FU-BLUEPRINT-CONCURRENT-SEED: onboarding completion 500 from a
+   concurrent blueprint seed; found by the owner in E2E Live run 46644384702), so production is one wave behind main.
+   **In build:** `pkt/V1-FU-BLUEPRINT-LOST-UPDATE` (worktree `bplost`, stacked on M191): `updateBlueprint` reads then
+   writes every section without a lock; two reviews and a wave follow, then ask the owner for one redeploy.
    **Owner rulings D-381 to D-383** answer all 35 programme questions; drafts for the owner are in
    `docs/reconstruction/programme-designs/` (the spend-approval starter is held privately, D-24).
 3. **Owner rulings of 2026-12-01** (#273 7307273192; in BUILD-MAP): D-379, an invoice id alone opens nothing for a

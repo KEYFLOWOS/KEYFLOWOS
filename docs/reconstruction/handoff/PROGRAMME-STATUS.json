@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
-  "v1_main_sha": "5547810c5936d66cef627ce723dd6dac3e2d3926",
+  "v1_main_sha": "4ca5d475b7bf686fc7c6f3f4a8223bceab87bb2e",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it.",
   "board_included": true
  },
