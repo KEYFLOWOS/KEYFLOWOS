@@ -241,7 +241,7 @@ export default function FinanceTaxPage() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 text-primary px-2.5 py-1.5 text-xs font-medium hover:bg-primary/10 transition-colors"
           >
             <Mail className="w-3.5 h-3.5" />
-            Send to accountant
+            Send to my accountant
           </button>
         </div>
       </div>
@@ -481,7 +481,7 @@ function ContributingDrawer({
               title="Email the accountant export ZIP for this period"
             >
               <Mail className="w-3.5 h-3.5" />
-              Send to accountant
+              Send to my accountant
             </button>
             <button type="button" onClick={onClose} className="p-1 rounded hover:bg-card">
               <X className="w-4 h-4" />

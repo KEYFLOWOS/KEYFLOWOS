@@ -147,7 +147,7 @@ describe("FU-IDENTITY-FINANCE-COLUMNS: the screens that show the five read them 
       return undefined;
     });
     render(<ReportsPage />);
-    const trigger = await screen.findByRole("button", { name: /Send to accountant/ });
+    const trigger = await screen.findByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     const box = await openBox(trigger);
     await waitFor(() => expect((within(box).getByPlaceholderText("accountant@firm.com") as HTMLInputElement).value).toBe(ADDRESS));
@@ -159,7 +159,7 @@ describe("FU-IDENTITY-FINANCE-COLUMNS: the screens that show the five read them 
       return undefined;
     });
     render(<TaxPage />);
-    const [trigger] = await screen.findAllByRole("button", { name: /Send to accountant/ });
+    const [trigger] = await screen.findAllByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     const box = await openBox(trigger);
     await waitFor(() => expect((within(box).getByPlaceholderText("accountant@firm.com") as HTMLInputElement).value).toBe(ADDRESS));
