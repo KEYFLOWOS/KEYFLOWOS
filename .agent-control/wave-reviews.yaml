@@ -1,18 +1,16 @@
-wave_branch: "wave/v1-wave-m155"
-reviewed_head: "2f412cf99a632fbfd4f6cc5c5d071bce150b1a9f"
+wave_branch: "wave/v1-wave-m181"
+reviewed_head: "25535c0806d488349e6aac0ffe33a84e8c879359"
 control_room_issue: 273
 packets:
-  - "P347"
-  - "P31"
-  - "P243"
+  - "V1-FU-DEPLOY-ON-APPROVAL"
 return_comments:
-  - 7269990930
+  - 7298967979
 reviews:
-  - reviewer_id: "claude-wave-m155-security"
+  - reviewer_id: "claude-wave-m181-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "2f412cf99a632fbfd4f6cc5c5d071bce150b1a9f"
-  - reviewer_id: "claude-wave-m155-correctness"
+    reviewed_sha: "25535c0806d488349e6aac0ffe33a84e8c879359"
+  - reviewer_id: "claude-wave-m181-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "2f412cf99a632fbfd4f6cc5c5d071bce150b1a9f"
+    reviewed_sha: "25535c0806d488349e6aac0ffe33a84e8c879359"

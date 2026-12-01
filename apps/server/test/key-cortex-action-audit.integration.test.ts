@@ -2412,7 +2412,8 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
   // /businesses/:id/ai/memory and its context block), so the consolidation withdraws them itself: a
   // learning:learned:<functionId> row it wrote (source key_cortex_learning) whose value is what promotion takes from a
   // member's row of that function (its first 500 characters), and from no member-less row, is removed on the next run.
-  // The rows below are what the base's promoteFacts wrote, with sources that have since decayed below the promotion bar.
+  // The rows below are what the base's promoteFacts wrote, with sources that have since fallen below the promotion bar
+  // (P439: no longer by age decay; by a user's response or a direct write).
   it("W11-MEMORY-PROMOTE-SCOPE (review SEC-W11MC-2): a learning:learned:* row an earlier consolidation promoted from a member's cognition row is withdrawn by the next run, also once its source row has decayed below the promotion bar or once only its first 500 characters were promoted, so it stops reaching the other member's memory block; a promoted member-less row (decayed too) and a learning memory a user wrote are kept", async () => {
     const { MemoryConsolidationService } = await import('../src/modules/key-cortex/memory-consolidation.service');
     const OLD = {
@@ -2447,7 +2448,7 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
       await db.cognitionMemory.createMany({
         data: [
           row(ID.owner, 'v19c_mps_old_owner', OLD.OWNER, 0.95),
-          // Decayed since its promotion: no longer eligible, its promoted copy still served.
+          // Fallen below the bar since its promotion: no longer eligible, its promoted copy still served.
           row(ID.member, 'v19c_mps_old_member', OLD.MEMBER, 0.6),
           row(null, 'v19c_mps_old_nobody', OLD.NOBODY, 0.6),
         ],
@@ -2558,7 +2559,7 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
           cognition(ID.member, 'v19c_mps_emb_shared', EMB.MEMBER, 0.95),
           // Eligible for promotion, into the same key as the member's row.
           cognition(null, 'v19c_mps_emb_shared', EMB.SHARED_NOBODY, 1),
-          // Decayed below the bar since its promotion: its promoted row and copy stay.
+          // Fallen below the bar since its promotion: its promoted row and copy stay.
           cognition(null, 'v19c_mps_emb_nobody', EMB.NOBODY, 0.6),
           cognition(ID.owner, 'v19c_mps_emb_race', EMB.RACE, 0.95),
         ],

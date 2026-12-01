@@ -18,6 +18,8 @@ import {
 import type { NavItem, NavSection } from "@/lib/nav-config";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
 import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperationsAccess } from "./operations-nav";
+import { sectionsForKey } from "./key-nav";
+import { useKeyEnabled } from "@/hooks/use-key-enabled";
 
 interface MobileDrawerProps {
   mobileDrawerOpen: boolean;
@@ -36,6 +38,8 @@ interface MobileDrawerProps {
   isAdminUser: boolean;
   setKfStoreOpen: React.Dispatch<React.SetStateAction<boolean>>;
   handleLogout: () => void;
+  /** P241 R3: a sign-out is under way: the button says so and is disabled. */
+  signingOut?: boolean;
 }
 
 function triggerHaptic() {
@@ -157,12 +161,14 @@ export function MobileDrawer({
   isAdminUser,
   setKfStoreOpen,
   handleLogout,
+  signingOut = false,
 }: MobileDrawerProps) {
   const [moreExpanded, setMoreExpanded] = useState(false);
   // W7-WEB-OPS-SCOPE (D-40): no Purchasing entry for a member the server refuses operations; the cockpit stays (D-96).
   const operationsAccess = useOperationsAccess();
   const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
-  const visibleBuildSections = sectionsForOperationsAccess(buildSectionsIn, operationsAccess);
+  const { enabled: keyEnabled } = useKeyEnabled();
+  const visibleBuildSections = sectionsForKey(sectionsForOperationsAccess(buildSectionsIn, operationsAccess), keyEnabled);
   const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
 
   useEffect(() => {
@@ -405,11 +411,13 @@ export function MobileDrawer({
             <ThemeToggle />
           </div>
           <button
-            onClick={handleLogout}
-            className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-muted-foreground hover:text-foreground hover:bg-muted transition-all w-full active:scale-[0.98]"
+            onClick={() => { void handleLogout(); }}
+            disabled={signingOut}
+            aria-busy={signingOut || undefined}
+            className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-muted-foreground hover:text-foreground hover:bg-muted transition-all w-full active:scale-[0.98] disabled:opacity-60 disabled:cursor-wait"
           >
             <LogOut className="w-4 h-4" />
-            Log Out
+            {signingOut ? "Signing out…" : "Log Out"}
           </button>
         </div>
       </motion.div>

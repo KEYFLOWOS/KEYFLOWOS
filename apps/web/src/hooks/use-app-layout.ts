@@ -10,6 +10,8 @@ import {
   clearStoredBusinessId,
   dismissSessionToasts,
   getStoredBusinessId,
+  getStoredToken,
+  refreshAccessToken,
   getCachedUser,
   getUserDisplayName,
   getUserInitials,
@@ -17,8 +19,11 @@ import {
   getCachedBusiness,
   canOpenOwnerConsole,
   BUSINESS_CHANGED_EVENT,
+  ADMIN_SESSION_KEYS,
 } from "@/lib/workspace";
-import { apiGet, apiPatch, apiPost } from "@/lib/api";
+import { apiGet, apiPatch, apiPostOnce, getAuthHeaders } from "@/lib/api";
+import { tokenSubject } from "@/lib/token-subject";
+import { releaseDevicePushOnSignOut } from "@/hooks/use-push-notifications";
 // The nav's reader of what the business sells (BIZ-SETTINGS-WEB). Not the settings page's hook of the same name
 // (app/app/settings/business/use-business-settings.ts).
 import { BUSINESS_SETTINGS_FRESH_MS, actingMemberNow, useBusinessSettings } from "@/lib/business-settings";
@@ -102,6 +107,28 @@ export interface AppLayoutState {
   clearPlanLimit: () => void;
 
   handleLogout: () => void;
+  /** P241 R3: a sign-out is under way (the push release and the logout); its controls say so and are disabled. */
+  signingOut: boolean;
+}
+
+/** P241 R3: how long sign-out waits on the server's logout before it clears the session anyway. */
+export const SIGN_OUT_LOGOUT_TIMEOUT_MS = 5_000;
+
+/** The stored admin token (kf_admin_token, written by /admin/login on its own), or null. */
+function storedAdminToken(): string | null {
+  return typeof window === "undefined" ? null : window.localStorage.getItem(ADMIN_SESSION_KEYS[0]);
+}
+
+/** One refresh of the stored session (refreshAccessToken), given up as failed once `ms` has passed. */
+async function refreshWithin(ms: number): Promise<boolean> {
+  if (ms <= 0) return false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(false), ms); });
+  try {
+    return await Promise.race([refreshAccessToken().catch(() => false), late]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export function useAppLayout(): AppLayoutState {
@@ -419,21 +446,86 @@ export function useAppLayout(): AppLayoutState {
     setUnreadCount(0);
   }, []);
 
+  const [signingOut, setSigningOut] = useState(false);
+  const signingOutRef = useRef(false);
   const handleLogout = useCallback(async () => {
-    // FU-UNDO-TOAST-SIGNOUT (D-283): the member chose to leave, so the session's toasts (a pending Undo among them) go
-    // now, not once the server answers; clearStoredBusinessId below dismisses any raised meanwhile.
-    dismissSessionToasts();
+    // P241 R3 (review A, NIT 4): one sign-out at a time; a second press while one is under way does nothing.
+    if (signingOutRef.current) return;
+    signingOutRef.current = true;
+    setSigningOut(true);
     try {
-      // apiPost takes ONE options object; apiPatch two lines up is positional.
-      // That asymmetry is the whole bug — TS2554, which skipped every downstream
-      // CI job and blocked the deploy.
-      await apiPost({ path: "/identity/logout", body: {} });
-    } catch {
-      // Best-effort server-side revocation. Always clear local state so the
-      // user is not trapped if the API is unreachable.
+      // FU-UNDO-TOAST-SIGNOUT (D-283): the member chose to leave, so the session's toasts (a pending Undo among them) go
+      // now, not once the server answers; clearStoredBusinessId below dismisses any raised meanwhile.
+      dismissSessionToasts();
+      // P241 R3/R4 (security, shared device): the session signing out is the one stored now: its bearer and its member
+      // (the access token's sub). Sign-out waits on the push release, then on the logout, and the stored session can
+      // change meanwhile: this member's own token refreshed (the same member), or another member signed in (another tab).
+      // R5 (review MINOR 1, ruling): a member's sign-out is sent with the member token (kf_token) only, never with an
+      // admin token (getAuthHeaders() prefers kf_admin_token, which /admin/login writes on its own): an admin's bearer
+      // revokes the admin, on every device, and not this member. With no member token, as before (getAuthHeaders()).
+      const startedWith = getStoredToken();
+      const signingOutBearer = startedWith ? `Bearer ${startedWith}` : getAuthHeaders().Authorization;
+      const member = tokenSubject(startedWith);
+      // R5: the admin session there when sign-out began. One that is there at the end and was not then is someone
+      // else's (an admin who signed in meanwhile): the device clear leaves it.
+      const adminAtStart = storedAdminToken();
+      /** Whether the stored session is still the signing-out member's (or none is stored any more). */
+      const stillThisMember = () => {
+        const now = getStoredToken();
+        if (now === null) return true;
+        // R4 (ruling): by the member, not the token string, so a refresh of their own token is still them. A token that
+        // names no member (an opaque one) is theirs only if it is the very token sign-out began with.
+        return member !== null ? tokenSubject(now) === member : now === startedWith;
+      };
+      // FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT (D-319 Q44): the device's push goes with the session, asked while the session is
+      // still valid. Bounded and never throws, so sign-out never waits on it for long; null (nothing to release) is not
+      // awaited, so such a sign-out goes on in the same tick.
+      const pushReleased = releaseDevicePushOnSignOut(getStoredBusinessId());
+      if (pushReleased) await pushReleased;
+      if (signingOutBearer) {
+        // R4 (F3, ruling): the logout is always sent, for this member only: with their current bearer if the stored
+        // session is still theirs (their own token may have been refreshed), else with the bearer sign-out began with.
+        // Once (apiPostOnce: no refresh, no retry, no kf:unauthorized; a 401 is a plain failure) and bounded, so an
+        // unreachable API never traps the member.
+        const current = getStoredToken();
+        const bearer = stillThisMember() && current ? `Bearer ${current}` : signingOutBearer;
+        const aborter = new AbortController();
+        const deadline = Date.now() + SIGN_OUT_LOGOUT_TIMEOUT_MS;
+        const timer = setTimeout(() => aborter.abort(), SIGN_OUT_LOGOUT_TIMEOUT_MS);
+        try {
+          const sent = await apiPostOnce({ path: "/identity/logout", body: {}, authorization: bearer, signal: aborter.signal });
+          // R7 (sweep S1 review, MAJOR): a member whose access token simply expired (a tab hidden for an hour) got a 401
+          // and signed out locally only: the server kept their sessions and push rows. As on main, the logout is sent
+          // again after one refresh, but only while the stored session is still this member's, within the same bound,
+          // and with the refreshed token (the refresh writes only for the same member, P240).
+          // Only for a session whose member the access token names (a JWT's sub): an opaque token refreshed to another
+          // is not provably this member's, and would leave the refreshed session on the device after sign-out.
+          if (sent.status === 401 && member !== null && getStoredToken() !== null && stillThisMember() && !aborter.signal.aborted) {
+            const refreshed = await refreshWithin(deadline - Date.now());
+            const now = getStoredToken();
+            if (refreshed && now && stillThisMember() && !aborter.signal.aborted) {
+              await apiPostOnce({ path: "/identity/logout", body: {}, authorization: `Bearer ${now}`, signal: aborter.signal });
+            }
+          }
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      // R4 (F2): checked again once the logout has answered: a member who signed in meanwhile is not this sign-out's
+      // to clear. Otherwise the device is cleared, whatever the server said (a device with no session too: its
+      // contacts cache and the rest go).
+      if (stillThisMember()) {
+        const adminNow = storedAdminToken();
+        clearStoredBusinessId({ keepAdminSession: adminNow !== null && adminNow !== adminAtStart });
+        // R7 (review NIT): toasts raised during the wait go too; clearStoredBusinessId dismisses them only on the path
+        // that also clears the admin session, so they are dismissed here on both.
+        dismissSessionToasts();
+      }
+      router.push("/auth/login");
+    } finally {
+      signingOutRef.current = false;
+      setSigningOut(false);
     }
-    clearStoredBusinessId();
-    router.push("/auth/login");
   }, [router]);
 
   useOverlayLayer(notifOpen, notifRef, () => setNotifOpen(false));
@@ -492,6 +584,7 @@ export function useAppLayout(): AppLayoutState {
     planLimitHit,
     clearPlanLimit,
     handleLogout,
+    signingOut,
   };
 }
 

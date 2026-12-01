@@ -83,6 +83,8 @@ const TRANSPORTS: Transport[] = [
   { name: "apiPatch", method: "PATCH", call: (p, body) => api.apiPatch(p, body ?? { note: "x" }) },
   { name: "apiPut", method: "PUT", call: (p, body) => api.apiPut(p, body ?? { note: "x" }) },
   { name: "apiDelete", method: "DELETE", call: (p, body) => api.apiDelete(p, body) },
+  // P241 R3 (review A): the sign-out's one-shot POST refuses the same paths.
+  { name: "apiPostOnce", method: "POST", call: (p, body) => api.apiPostOnce({ path: p, body: body ?? { note: "x" }, authorization: "Bearer t" }) },
 ];
 
 /** Paths whose /businesses/ segment or businessId query names no business. */

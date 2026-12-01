@@ -117,20 +117,37 @@ function isStoredWipaySandboxKey(value: unknown): boolean {
   return false;
 }
 
+const OMITTED_PRIVATE_META_KEYS = [
+  'caseStudies',
+  'authorityMatrix',
+  'healthcarePrivacy',
+  'meetingSecretaryStore',
+  'relationshipCrmStore',
+] as const;
+
 /**
  * metaData with its whatsapp entry, payment secrets and SEO connections masked,
- * and `caseStudies` omitted (FU-CASE-STUDY-REVENUE, P139, D-100: case-study
- * snapshots carry `recentRevenue` and are served exclusively via the
- * revenue-scoped `/site/businesses/:businessId/case-studies` endpoints); any
- * other value is returned as it is.
+ * and private server-owned stores omitted (`caseStudies` per FU-CASE-STUDY-REVENUE
+ * P139/D-100; plus `authorityMatrix`, `healthcarePrivacy`, `meetingSecretaryStore`,
+ * and `relationshipCrmStore` which carry scope-gated governance records and
+ * `HEALTHCARE_STRICT`-scrubbed PHI served exclusively via their guarded routes);
+ * any other value is returned as it is.
  */
 function maskMetaData(metaData: unknown): unknown {
   if (metaData === null || typeof metaData !== 'object' || Array.isArray(metaData)) return metaData;
   const has = (key: string) => Object.prototype.hasOwnProperty.call(metaData, key);
-  if (!has('whatsapp') && !has('caseStudies') && !MASKED_SECRET_META_KEYS.some(has)) return metaData;
+  if (
+    !has('whatsapp') &&
+    !OMITTED_PRIVATE_META_KEYS.some(has) &&
+    !MASKED_SECRET_META_KEYS.some(has)
+  ) {
+    return metaData;
+  }
   const meta: Record<string, unknown> = { ...(metaData as Record<string, unknown>) };
-  if (has('caseStudies')) {
-    delete meta.caseStudies;
+  for (const key of OMITTED_PRIVATE_META_KEYS) {
+    if (has(key)) {
+      delete meta[key];
+    }
   }
   if (has('whatsapp')) {
     const whatsapp: MaskedWhatsAppMeta = { configured: Boolean(meta.whatsapp) };
