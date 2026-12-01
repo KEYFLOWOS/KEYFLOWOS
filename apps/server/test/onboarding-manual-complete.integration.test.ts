@@ -1035,6 +1035,10 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
     expect(actions).toContainEqual([ID.rowner, 'onboarding_completed']);
   });
 
+  // What this case does NOT prove (V1-FU-BLUEPRINT-LOST-UPDATE, open): updateBlueprint reads the row and writes
+  // every section back without a lock. In this order the disclaimer survives but the mirror's own change (the
+  // tagline) is dropped from the blueprint; in the reverse order the disclaimer itself can be dropped. This case
+  // pins only the field named in its title, and will change when that packet lands.
   it("with the blueprint row there, the mirror's write is ordered before /complete's: the stored legal disclaimer acceptance is the one /complete recorded", async () => {
     S.bizT = await bootstrap(ID.towner, ID.bizTName);
     const businessId = S.bizT;
