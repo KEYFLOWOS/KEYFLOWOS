@@ -723,8 +723,65 @@ export interface CognitiveRuntimeAuditResult {
   ownerOnlyViolations: string[];
 }
 
-export function auditCognitiveRuntimeEntries(
+/** `file#method::signal`: the identity a registry row and a discovered entry share. */
+function cognitiveEntryKey(entry: {
+  file: string;
+  method: string;
+  signal: CognitiveEntrySignal;
+}): string {
+  return `${entry.file}#${entry.method}::${entry.signal}`;
+}
+
+/** The census scans files in this order, whichever discovery function runs it. */
+function sortedByRelPath(
   filesByRelPath: ReadonlyMap<string, string>,
+): Array<[relPath: string, content: string]> {
+  return [...filesByRelPath.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+/**
+ * The registry-independent half of the audit, and the expensive one: the
+ * TypeScript AST scan of every file. Entries come back in path order, then in
+ * the order the scan found them within a file.
+ */
+export function discoverCognitiveRuntimeEntries(
+  filesByRelPath: ReadonlyMap<string, string>,
+): DiscoveredCognitiveEntry[] {
+  const discovered: DiscoveredCognitiveEntry[] = [];
+  for (const [relPath, content] of sortedByRelPath(filesByRelPath)) {
+    discovered.push(...scanCognitiveRuntimeEntries(content, relPath));
+  }
+  return discovered;
+}
+
+/** Gives the worker's event loop one turn: timers, vitest's RPC, then back. */
+function yieldToEventLoop(): Promise<void> {
+  return new Promise((resolve) => setImmediate(resolve));
+}
+
+/**
+ * discoverCognitiveRuntimeEntries for an input too large to scan in one
+ * stretch: the same files in the same order through the same per-file scan,
+ * with the event loop given a turn after every file. The longest it holds the
+ * loop is the scan of its slowest single file.
+ */
+export async function discoverCognitiveRuntimeEntriesYielding(
+  filesByRelPath: ReadonlyMap<string, string>,
+): Promise<DiscoveredCognitiveEntry[]> {
+  const discovered: DiscoveredCognitiveEntry[] = [];
+  for (const [relPath, content] of sortedByRelPath(filesByRelPath)) {
+    discovered.push(...scanCognitiveRuntimeEntries(content, relPath));
+    await yieldToEventLoop();
+  }
+  return discovered;
+}
+
+/**
+ * The registry half of the audit: cheap, and a pure function of its two
+ * arguments, so one discovery can be audited against any number of registries.
+ */
+export function auditDiscoveredAgainstRegistry(
+  discovered: readonly DiscoveredCognitiveEntry[],
   registry: readonly CognitiveRuntimeEntry[],
 ): CognitiveRuntimeAuditResult {
   const unregistered: DiscoveredCognitiveEntry[] = [];
@@ -735,7 +792,7 @@ export function auditCognitiveRuntimeEntries(
 
   const registeredByKey = new Map<string, CognitiveRuntimeEntry>();
   for (const entry of registry) {
-    const key = `${entry.file}#${entry.method}::${entry.signal}`;
+    const key = cognitiveEntryKey(entry);
     if (registeredByKey.has(key)) {
       duplicateEntries.push(key);
     }
@@ -761,16 +818,11 @@ export function auditCognitiveRuntimeEntries(
   }
 
   const discoveredKeys = new Set<string>();
-  for (const [relPath, content] of [...filesByRelPath.entries()].sort((a, b) =>
-    a[0].localeCompare(b[0]),
-  )) {
-    const found = scanCognitiveRuntimeEntries(content, relPath);
-    for (const item of found) {
-      const key = `${item.file}#${item.method}::${item.signal}`;
-      discoveredKeys.add(key);
-      if (!registeredByKey.has(key)) {
-        unregistered.push(item);
-      }
+  for (const item of discovered) {
+    const key = cognitiveEntryKey(item);
+    discoveredKeys.add(key);
+    if (!registeredByKey.has(key)) {
+      unregistered.push(item);
     }
   }
 
@@ -787,6 +839,14 @@ export function auditCognitiveRuntimeEntries(
     invalidEntries: [...new Set(invalidEntries)].sort(),
     ownerOnlyViolations: ownerOnlyViolations.sort(),
   };
+}
+
+/** Discovery, then the registry comparison, in one synchronous call. */
+export function auditCognitiveRuntimeEntries(
+  filesByRelPath: ReadonlyMap<string, string>,
+  registry: readonly CognitiveRuntimeEntry[],
+): CognitiveRuntimeAuditResult {
+  return auditDiscoveredAgainstRegistry(discoverCognitiveRuntimeEntries(filesByRelPath), registry);
 }
 
 /**
@@ -861,12 +921,20 @@ async function measureLongestEventLoopStall<T>(
 interface FullRepoCensus {
   /** Every non-test source file under apps/server/src, by repo-relative path. */
   sourceMap: ReadonlyMap<string, string>;
+  /** What the one scan of the real source map found. */
+  discovered: readonly DiscoveredCognitiveEntry[];
   /** The real source map audited against the real registry. */
   audit: CognitiveRuntimeAuditResult;
   /** The real source map audited against the registry with its first row removed. */
   truncatedAudit: CognitiveRuntimeAuditResult;
 }
 
+/**
+ * Reads every server source file, scans each once while yielding to the event
+ * loop, and audits that one discovery against both registries. The scan is the
+ * whole cost (about 13 s in the sandbox, about 30 s in CI); the two registry
+ * comparisons after it take well under a millisecond.
+ */
 async function performFullRepoCensus(): Promise<FullRepoCensus> {
   const files = walkSourceFiles(SERVER_SRC_DIR);
   const sourceMap = new Map<string, string>();
@@ -874,12 +942,14 @@ async function performFullRepoCensus(): Promise<FullRepoCensus> {
     const rel = path.relative(REPO_ROOT, fullPath).replace(/\\/g, '/');
     sourceMap.set(rel, fs.readFileSync(fullPath, 'utf8'));
   }
-  const audit = auditCognitiveRuntimeEntries(sourceMap, COGNITIVE_RUNTIME_ENTRIES);
-  const truncatedAudit = auditCognitiveRuntimeEntries(
-    sourceMap,
+  await yieldToEventLoop();
+  const discovered = await discoverCognitiveRuntimeEntriesYielding(sourceMap);
+  const audit = auditDiscoveredAgainstRegistry(discovered, COGNITIVE_RUNTIME_ENTRIES);
+  const truncatedAudit = auditDiscoveredAgainstRegistry(
+    discovered,
     COGNITIVE_RUNTIME_ENTRIES.slice(1),
   );
-  return { sourceMap, audit, truncatedAudit };
+  return { sourceMap, discovered, audit, truncatedAudit };
 }
 
 /**
@@ -893,16 +963,20 @@ function fullRepoCensus(): Promise<StallMeasured<FullRepoCensus>> {
   return fullRepoCensusRun;
 }
 
-describe('RR-COG-RUNTIME-ENTRY-CENSUS: KEY cognitive runtime entry & tool-offering ratchet', () => {
-  it('registers every cognitive runtime entry and model/realtime tool-offering call with zero drift and enforces owner-only on every processConsciously caller (D-208/D-129)', () => {
-    const files = walkSourceFiles(SERVER_SRC_DIR);
-    const sourceMap = new Map<string, string>();
-    for (const fullPath of files) {
-      const rel = path.relative(REPO_ROOT, fullPath).replace(/\\/g, '/');
-      sourceMap.set(rel, fs.readFileSync(fullPath, 'utf8'));
-    }
+/** As long as one test may take (testTimeout in vitest.unit.config.ts). */
+const FULL_REPO_CENSUS_TIMEOUT_MS = 120_000;
 
-    const audit = auditCognitiveRuntimeEntries(sourceMap, COGNITIVE_RUNTIME_ENTRIES);
+describe('RR-COG-RUNTIME-ENTRY-CENSUS: KEY cognitive runtime entry & tool-offering ratchet', () => {
+  // The census runs here, once, so no single case carries its ~30 s CI cost on top
+  // of its own work. A census that throws is reported by each case that awaits it.
+  beforeAll(async () => {
+    await fullRepoCensus().catch(() => undefined);
+  }, FULL_REPO_CENSUS_TIMEOUT_MS);
+
+  it('registers every cognitive runtime entry and model/realtime tool-offering call with zero drift and enforces owner-only on every processConsciously caller (D-208/D-129)', async () => {
+    // One scan of every server source file, yielding as it goes (see
+    // performFullRepoCensus), audited against the real and the truncated registry.
+    const { sourceMap, audit, truncatedAudit } = (await fullRepoCensus()).result;
 
     expect(audit.unregistered).toEqual([]);
     expect(audit.staleEntries).toEqual([]);
@@ -925,10 +999,6 @@ describe('RR-COG-RUNTIME-ENTRY-CENSUS: KEY cognitive runtime entry & tool-offeri
     expect(verifyProcessConsciouslyOwnerGate(consciousnessSrc)).toBe(true);
 
     // Negative control (DoD): deleting any row from the real registry fails the audit
-    const truncatedAudit = auditCognitiveRuntimeEntries(
-      sourceMap,
-      COGNITIVE_RUNTIME_ENTRIES.slice(1),
-    );
     expect(truncatedAudit.unregistered.length).toBeGreaterThanOrEqual(1);
   });
 
@@ -1104,5 +1174,130 @@ describe('RR-COG-RUNTIME-ENTRY-CENSUS: KEY cognitive runtime entry & tool-offeri
         `in one stretch (census took ${Math.round(census.elapsedMs)} ms in all); vitest's worker RPC ` +
         `times out at 60 000 ms, so the census must yield while it scans`,
     ).toBeLessThan(MAX_EVENT_LOOP_STALL_MS);
+  });
+
+  it('EQUIVALENCE: the one-call audit, the split discovery + registry comparison and the yielding discovery agree on synthetic inputs and on the real source map', async () => {
+    // Synthetic inputs: every registry against every file map.
+    const flowChatRow: CognitiveRuntimeEntry = {
+      runtimeId: 'flow-orchestrator',
+      file: 'apps/server/src/modules/sample/registered.service.ts',
+      method: 'ask',
+      signal: 'flow-chat',
+      reachableBy: 'member',
+      toolsOffered: true,
+      authorityPath: 'Flow confirmation boundary',
+      notes: 'Synthetic registered entry with a live call site.',
+    };
+    const staleRow: CognitiveRuntimeEntry = {
+      ...flowChatRow,
+      file: 'apps/server/src/modules/sample/gone.service.ts',
+      notes: 'Synthetic stale entry with no call site left.',
+    };
+    const nonOwnerConsciousRow: CognitiveRuntimeEntry = {
+      runtimeId: 'cortex-consciousness',
+      file: 'apps/server/src/modules/sample/conscious.service.ts',
+      method: 'run',
+      signal: 'processConsciously',
+      reachableBy: 'member',
+      toolsOffered: false,
+      authorityPath: 'none (read-only)',
+      notes: 'short',
+    };
+    const registeredSrc = `import { FlowOrchestratorService } from '../ai/flow-orchestrator.service';
+      export class Registered {
+        constructor(private readonly flow: FlowOrchestratorService) {}
+        async ask() { return this.flow.chat('b', 'hi'); }
+      }`;
+    const consciousSrc = `export class Conscious { async run() { return this.consciousness.processConsciously('q', {} as any); } }`;
+    const toolsSrc = `export class Tools {
+      async one(gw: any) { return gw.complete({ messages: [], toolChoice: 'auto' }); }
+      async two(gw: any, tools: any) { return gw.streamComplete({ messages: [], tools }); }
+    }`;
+    const fileMaps: Array<ReadonlyMap<string, string>> = [
+      new Map(),
+      new Map([['apps/server/src/modules/sample/plain.service.ts', `export const plain = true;`]]),
+      new Map([['apps/server/src/modules/sample/registered.service.ts', registeredSrc]]),
+      // Inserted out of path order: the audit sorts, and the order shows in `unregistered`.
+      new Map([
+        ['apps/server/src/modules/sample/tools.service.ts', toolsSrc],
+        ['apps/server/src/modules/sample/registered.service.ts', registeredSrc],
+        ['apps/server/src/modules/sample/conscious.service.ts', consciousSrc],
+        ['apps/server/src/modules/ai/model-gateway.service.ts', toolsSrc],
+      ]),
+    ];
+    const registries: CognitiveRuntimeEntry[][] = [
+      [],
+      [flowChatRow],
+      [flowChatRow, staleRow],
+      [flowChatRow, flowChatRow, nonOwnerConsciousRow],
+    ];
+
+    let syntheticUnregistered = 0;
+    let syntheticStale = 0;
+    let syntheticFlagged = 0;
+    for (const files of fileMaps) {
+      const discovered = discoverCognitiveRuntimeEntries(files);
+      expect(await discoverCognitiveRuntimeEntriesYielding(files)).toEqual(discovered);
+      for (const registry of registries) {
+        const oneCall = auditCognitiveRuntimeEntries(files, registry);
+        expect(auditDiscoveredAgainstRegistry(discovered, registry)).toEqual(oneCall);
+        syntheticUnregistered += oneCall.unregistered.length;
+        syntheticStale += oneCall.staleEntries.length;
+        syntheticFlagged +=
+          oneCall.duplicateEntries.length +
+          oneCall.invalidEntries.length +
+          oneCall.ownerOnlyViolations.length;
+      }
+    }
+    // The samples reach every field of the result, so the comparisons above compared something.
+    expect(syntheticUnregistered).toBeGreaterThan(0);
+    expect(syntheticStale).toBeGreaterThan(0);
+    expect(syntheticFlagged).toBeGreaterThan(0);
+
+    // The real source map. The one-call audit is synchronous and must not be
+    // handed all of it (that is the stall the guard above forbids), so it gets
+    // every file exactly once in path-ordered chunks of about 256 KB, with the
+    // event loop given a turn between chunks. Against an empty registry its
+    // `unregistered` is everything it discovered, in order.
+    const census = (await fullRepoCensus()).result;
+    const realFiles = [...census.sourceMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    const CHUNK_BYTES = 256 * 1024;
+    const chunks: Array<Map<string, string>> = [];
+    let chunk = new Map<string, string>();
+    let chunkBytes = 0;
+    for (const [relPath, content] of realFiles) {
+      chunk.set(relPath, content);
+      chunkBytes += content.length;
+      if (chunkBytes >= CHUNK_BYTES) {
+        chunks.push(chunk);
+        chunk = new Map();
+        chunkBytes = 0;
+      }
+    }
+    if (chunk.size > 0) chunks.push(chunk);
+    expect(chunks.reduce((n, c) => n + c.size, 0)).toBe(census.sourceMap.size);
+
+    const oneCallDiscovered: DiscoveredCognitiveEntry[] = [];
+    const chunked = await measureLongestEventLoopStall(async () => {
+      for (const chunkFiles of chunks) {
+        const oneCall = auditCognitiveRuntimeEntries(chunkFiles, []);
+        const censusFoundHere = census.discovered.filter((e) => chunkFiles.has(e.file));
+        expect(oneCall).toEqual(auditDiscoveredAgainstRegistry(censusFoundHere, []));
+        oneCallDiscovered.push(...oneCall.unregistered);
+        await yieldToEventLoop();
+      }
+    });
+    expect(chunked.longestStallMs).toBeLessThan(MAX_EVENT_LOOP_STALL_MS);
+
+    // Same entries, same order, as the census's single yielding scan found...
+    expect(oneCallDiscovered.length).toBeGreaterThan(0);
+    expect(oneCallDiscovered).toEqual(census.discovered);
+    // ...so the same audit results against the real and the truncated registry.
+    expect(auditDiscoveredAgainstRegistry(oneCallDiscovered, COGNITIVE_RUNTIME_ENTRIES)).toEqual(
+      census.audit,
+    );
+    expect(
+      auditDiscoveredAgainstRegistry(oneCallDiscovered, COGNITIVE_RUNTIME_ENTRIES.slice(1)),
+    ).toEqual(census.truncatedAudit);
   });
 });
