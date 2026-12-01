@@ -3,7 +3,8 @@
 > # ⛔ SUPERSEDED 2026-08-08 — DO NOT FOLLOW THIS
 >
 > **This runbook deploys to Render. KEYFLOW OS does not run on Render.**
-> Production is a Hetzner VPS at `37.27.27.0` running Docker Compose from
+> Production is the production server (address in the owner's records),
+> a Hetzner VPS running Docker Compose from
 > `/opt/keyflowos`. The Render workspace was deleted on 2026-08-08.
 >
 > **To deploy:** `ssh` to the box, then `./scripts/deploy.sh <git-ref>`.
@@ -59,51 +60,120 @@ The current way to deploy main (V1-FU-DEPLOY-ON-APPROVAL). No terminal and no
 
 1. GitHub → **Actions** → **Deploy production** → **Run workflow**. Leave the
    branch on `main` (any other branch is refused) and press **Run workflow**.
-2. The `preflight` job reads the head of main and checks that
-   `CI verdict (gating jobs)` concluded success on that exact commit. If CI is
-   red, still running or never ran, the run stops here and nothing is deployed.
-   Its summary names the commit.
+   There is nothing to type: the workflow takes no inputs.
+2. The `preflight` job reads the head of main and requires the `ci-cd.yml`
+   run for that exact commit to have finished with `CI verdict (gating jobs)`
+   successful. If CI is red, still running or never ran, the run stops here
+   and nothing is deployed. Its summary names the commit.
 3. The run then waits. Open it, press **Review deployments**, tick
    **Production** and press **Approve and deploy**. Approving deploys the
    commit the preflight named. To cancel, press **Reject**.
-4. The `deploy` job runs `scripts/deploy.sh main` on the server (the same
-   script as the manual path: its own CI gate, `.env.production` preflight,
-   verified backup, rollback tags, build, migrate, health wait). Allow up to
-   an hour; a normal deploy is much shorter.
-5. The `verify` job fails unless production's `/api/healthz` reports the
-   approved commit and `scripts/deploy-drift-check.sh` finds zero drift
-   against it. A green run means production is running what was approved.
+4. The `deploy` job asks the server to deploy that commit. The server runs
+   `scripts/deploy.sh main` (the same script as the manual path: its own CI
+   gate, `.env.production` preflight, verified backup, rollback tags, build,
+   migrate, health wait) and refuses any commit other than the approved one.
+   Allow up to an hour; a normal deploy is much shorter.
+5. The `verify` job prints the commit production's `/api/healthz` reports and
+   fails unless it is the approved commit and `scripts/deploy-drift-check.sh`
+   finds zero drift against it. It runs whenever the deploy request was sent,
+   also when the `deploy` job failed or timed out. A green run means
+   production is running what was approved.
+
+**What must be configured (repository settings, checked by nobody else)**
+
+- Environment `Production`: **Required reviewers** on, with the owner as the
+  required reviewer; **Allow administrators to bypass configured protection
+  rules** off; **Deployment branches** restricted to the branch `main`.
+- No automation holds a token of the reviewer's account. The approval is only
+  a person's decision if only a person can give it; an agent or a script that
+  can act as the reviewer can approve its own deploy.
+- The secrets `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_USER` and
+  `DEPLOY_KNOWN_HOSTS` exist only on that environment, and the repository
+  variable `PROD_BASE_URL` is set.
+
+**While it runs**
+
+- **Do not cancel the `deploy` job after "Check the deploy key" has passed.**
+  The server runs the deploy detached from the connection, so a cancel, a job
+  timeout or a dropped connection does not stop it: the deploy runs to its own
+  end and only the reporting is lost. That is deliberate (a deploy killed in
+  the middle of a migration or a restart is worse than one that finishes),
+  and it means cancelling is not a way to stop a deploy. The `verify` job
+  still reports what production ends up running.
+- Only one run deploys at a time. A run left waiting for approval holds the
+  `deploy-production` concurrency group and a newer run queues behind it:
+  reject or cancel a run you are not going to approve. The server also takes
+  its own lock and refuses a second deploy while one is running.
+- Merge-queue timing: after a merge-queue merge, the head of main has two
+  `ci-cd.yml` runs, the `merge_group` run (finished) and the `push` run (just
+  started). The newest decides, so `preflight` refuses until the push run is
+  green. Wait for CI on main, then run the workflow again.
+- The Actions log is public, so it carries only the step headings of
+  `scripts/deploy.sh`, its `FAILED` line and the result. The full output is
+  on the server, in a file only the deploy user can read: `DEPLOY_LOG_DIR`
+  (default `/var/log/keyflowos-deploy`), one `deploy-<time>-<commit>-<n>.log`
+  per run. The `deploy` step prints the file's name.
 
 **What can go wrong, and what it means**
 
 - *main moved since preflight.* Something merged between the preflight and the
   approval. Nothing was deployed. Run the workflow again and approve the new
-  commit.
+  commit. If it merges in the seconds after that check, the server itself
+  refuses (`FAILED: main is ..., but DEPLOY_EXPECT_SHA asks for ...`), also
+  before the backup and the build.
 - *The server did not answer the key check.* The deploy key, the host key or
   the connection is wrong. Nothing was deployed.
-- *`deploy` is red.* Read the job log: it is the output of `scripts/deploy.sh`,
-  which prints what it did and the rollback commands when it fails.
-- *`verify` is red after a green `deploy`.* Production is not reporting the
-  approved commit. Treat it as a failed deploy and check `/api/healthz`.
-
-Only one run deploys at a time; a second run waits for the first.
+- *refused: a deploy is already running on the server.* Wait for it; `verify`
+  of that run reports the result.
+- *`deploy` is red.* The log shows the last step heading and the `FAILED` or
+  result line; the full output and the rollback commands are in the log file
+  on the server.
+- *`verify` is red.* Production is not reporting the approved commit. Treat
+  it as a failed deploy; the job prints the commit production does report.
 
 **What the workflow is allowed to do on the server**
 
 The workflow (`.github/workflows/deploy-production.yml`) holds a deploy key
 that exists only as secrets of the `Production` environment, which releases
 them only after the required reviewer approves. On the server that key is
-bound to a forced command, so whatever the workflow sends, the server accepts
-exactly two words:
+bound to a forced command, `scripts/deploy-by-key.sh`, so whatever the
+workflow sends, the server accepts exactly two requests:
 
 - `ping` answers `deploy-key-ok` and changes nothing;
-- `deploy` runs `scripts/deploy.sh main` in the deploy checkout.
+- `deploy <commit>` (a full 40-character commit SHA) runs
+  `scripts/deploy.sh main` with `DEPLOY_EXPECT_SHA` set to that commit.
 
-Anything else is refused. The key cannot open a shell, cannot run another
-command and cannot choose a ref: it deploys main or nothing. The workflow
-checks the server's host key against a pinned copy and removes the key file
-when the job ends, whether it passed or failed.
-`scripts/ci/deploy-production-workflow.spec.mjs` pins these properties in CI.
+Anything else is answered `refused`. The key cannot open a shell or run
+another command, and it cannot choose a ref: it deploys main, and the server
+refuses any commit other than the approved one (if main is not exactly that
+commit, `scripts/deploy.sh` stops before the backup, the build and the
+restart). A deploy started this way always goes through the CI gate of
+`scripts/deploy.sh`; `DEPLOY_SKIP_CI_CHECK` is not honoured. The workflow
+checks the server's host key against a pinned copy, reads no ssh
+configuration, and removes the key file when the job ends, whether it passed
+or failed. `scripts/ci/deploy-production-workflow.spec.mjs` and
+`scripts/tests/deploy-by-key.spec.mjs` pin these properties in CI.
+
+**Bootstrap (once), and changing the wrapper later**
+
+The key's line in the deploy user's `authorized_keys` has this shape:
+
+```
+command="/opt/keyflowos/scripts/deploy-by-key.sh",restrict <key type> <public key>
+```
+
+1. The first deploy that brings `scripts/deploy-by-key.sh` to the server is a
+   manual one: `ssh` to the server and run `./scripts/deploy.sh main`.
+2. After it, the owner edits the `authorized_keys` line to the shape above.
+   Until then the key keeps doing what its current line says and the
+   workflow's `deploy` request is refused.
+3. Check from the Actions side by running the workflow up to the ping, or
+   from any machine holding the key: the request `ping` answers
+   `deploy-key-ok`, anything else answers `refused`.
+
+`scripts/deploy-by-key.sh` is part of the checkout it deploys, so a merged
+change to it takes effect with the deploy that ships it. Review changes to it
+as changes to what the deploy key may do.
 
 **The manual path stays valid**
 
@@ -111,6 +181,8 @@ when the job ends, whether it passed or failed.
 file) still works and is the fallback when GitHub Actions is unavailable, when
 a ref other than main must be deployed, or when `DEPLOY_SKIP_CI_CHECK=1` is
 needed on purpose. The approval workflow cannot set that flag.
+`DEPLOY_EXPECT_SHA=<full sha> ./scripts/deploy.sh main` gives a manual deploy
+the same "this commit or nothing" guarantee.
 
 Every command below was rehearsed on 2026-08-03 against a throwaway PostgreSQL
 container built to match production exactly: all 433 tables present,

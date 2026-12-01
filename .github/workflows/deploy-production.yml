@@ -7,26 +7,58 @@ name: Deploy production
 #
 # What each job may do:
 #   preflight  no environment and no secrets. Resolves main's head and refuses
-#              unless "CI verdict (gating jobs)" concluded success on that exact
-#              commit. Its result is what the owner is asked to approve.
+#              unless the ci-cd.yml workflow run for that exact commit (a push
+#              or merge_group run) finished with its "CI verdict (gating jobs)"
+#              job successful. The commit it names is what the owner approves.
 #   deploy     environment Production, so it waits for the required reviewer.
-#              It holds the deploy key and runs no third-party action. The key
-#              is bound on the server to a forced command that accepts two
-#              words: `ping` (answers deploy-key-ok) and `deploy` (runs
-#              scripts/deploy.sh main in the deploy checkout). Anything else is
-#              refused there, so this workflow cannot run a shell command on
-#              the server and cannot choose a ref. scripts/deploy.sh keeps its
-#              own CI gate, env preflight, backup and health wait.
-#   verify     no secrets. Fails unless production reports the approved commit.
+#              It holds the deploy key and runs no action. On the server the
+#              key is bound to a forced command, scripts/deploy-by-key.sh,
+#              which accepts two requests: `ping` (answers deploy-key-ok) and
+#              `deploy <commit>` (runs scripts/deploy.sh main, which refuses
+#              unless main is exactly that commit). Anything else is refused
+#              there. So this workflow cannot run a shell command on the
+#              server, and the server refuses any commit other than the
+#              approved one. scripts/deploy.sh keeps its own CI gate, env
+#              preflight, backup and health wait.
+#   verify     no secrets. Runs whenever the deploy request was sent, also
+#              after a failed or timed-out deploy job. Prints the commit
+#              production reports and fails unless it is the approved one.
 #
-# Never add another trigger: a push, schedule or pull_request trigger would
-# start a production deploy without a person asking for one. Never put
-# `${{ ... }}` inside a `run:` script: values reach the shell through `env:`.
-# scripts/ci/deploy-production-workflow.spec.mjs pins all of this.
+# Preconditions, set in the repository settings and not visible here:
+#   * environment Production: required reviewer on, "allow administrators to
+#     bypass" off, deployment branches restricted to `main`;
+#   * no automation holds a token of the reviewer's account. An approval is
+#     only a person's decision if only a person can give it.
 #
-# Required (already configured): environment Production with a required
-# reviewer and the secrets DEPLOY_SSH_KEY, DEPLOY_HOST, DEPLOY_USER,
-# DEPLOY_KNOWN_HOSTS; repository variable vars.PROD_BASE_URL (serves /api/healthz).
+# Operating notes:
+#   * Do not cancel the deploy job after "Check the deploy key" has passed.
+#     The server runs the deploy detached from the connection, so cancelling
+#     (or a timeout, or a dropped connection) does NOT stop it: it runs to its
+#     own end and only the reporting is lost. The verify job still reports.
+#   * A run left waiting for approval holds the `deploy-production`
+#     concurrency group: a newer run queues behind it. Reject or cancel a run
+#     you will not approve.
+#   * After a merge-queue merge, main's head has two ci-cd.yml runs: the
+#     merge_group run (finished) and the push run (just started). The newest
+#     decides, so preflight refuses until the push run is green. Wait, re-run.
+#   * The Actions log shows only step headings and the result. The full
+#     output is on the server, in a 0600 file under DEPLOY_LOG_DIR (default
+#     /var/log/keyflowos-deploy); the deploy step prints its name.
+#
+# Never add another trigger or an input: a push, schedule or pull_request
+# trigger would start a production deploy without a person asking for one.
+# Never put `${{ ... }}` inside a `run:` script: values reach the shell
+# through `env:`. The deploy job's scripts use a fixed short list of commands.
+# scripts/ci/deploy-production-workflow.spec.mjs pins all of this, and runs
+# the gate, re-check and verify scripts against stand-ins.
+#
+# actions/checkout is pinned by major tag, as every first-party action in this
+# repository's workflows is. It runs only in the verify job, which holds no
+# secret; the deploy job runs no action at all.
+#
+# Required (already configured): the secrets DEPLOY_SSH_KEY, DEPLOY_HOST,
+# DEPLOY_USER, DEPLOY_KNOWN_HOSTS on environment Production; the repository
+# variable vars.PROD_BASE_URL (serves /api/healthz).
 
 on:
   workflow_dispatch:
@@ -37,7 +69,7 @@ concurrency:
 
 permissions:
   contents: read
-  checks: read
+  actions: read
 
 jobs:
   preflight:
@@ -48,12 +80,15 @@ jobs:
       sha: ${{ steps.head.outputs.sha }}
     steps:
       - name: Refuse any ref but main
-        if: github.ref != 'refs/heads/main'
         env:
           RUN_REF: ${{ github.ref }}
         run: |
-          echo "::error title=deploy-production::started from ${RUN_REF}; production deploys run from refs/heads/main only."
-          exit 1
+          set -euo pipefail
+          if [ "$RUN_REF" != "refs/heads/main" ]; then
+            echo "::error title=deploy-production::started from ${RUN_REF}; production deploys run from refs/heads/main only."
+            exit 1
+          fi
+          echo "started from ${RUN_REF}"
 
       - name: Resolve the head of main
         id: head
@@ -62,8 +97,8 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          sha="$(gh api "repos/${REPO}/git/ref/heads/main" --jq '.object.sha')"
-          if ! printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$'; then
+          sha="$(gh api "repos/${REPO}/git/ref/heads/main" | jq -r '.object.sha')"
+          if [ "${#sha}" -ne 40 ] || [ -n "${sha//[0123456789abcdef]/}" ]; then
             echo "::error title=deploy-production::could not resolve the head of main."
             exit 1
           fi
@@ -75,31 +110,52 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           SHA: ${{ steps.head.outputs.sha }}
+          CI_WORKFLOW_FILE: ci-cd.yml
           CI_GATE_NAME: CI verdict (gating jobs)
         run: |
           set -euo pipefail
-          # Every check run on the commit, all pages; the newest run of the
-          # gating check decides (a re-run supersedes the run before it). Only
-          # runs reported by GitHub Actions count. Fails closed: no run, a run
-          # still in progress and any conclusion but success all refuse.
-          rows="$(gh api --paginate "repos/${REPO}/commits/${SHA}/check-runs?per_page=100" \
-            --jq '.check_runs[] | select(.app.slug == "github-actions") | [(.id|tostring), .status, (.conclusion // "none"), .name] | @tsv')"
-          newest="$(printf '%s\n' "$rows" | awk -F '\t' -v name="$CI_GATE_NAME" '$4 == name' | sort -t "$(printf '\t')" -k1,1n | tail -n 1)"
+          # The verdict is read from the ci-cd.yml WORKFLOW RUN for this
+          # commit, not from check runs by name: a check run can be created
+          # with any name by anything holding checks:write, a ci-cd.yml run
+          # cannot. Only push and merge_group runs count (never pull_request
+          # or workflow_dispatch). The newest such run decides, and inside it
+          # the job with the gate's name. Fails closed: no run, a run or job
+          # not completed, and any conclusion but success all refuse.
+          if [ "${#SHA}" -ne 40 ] || [ -n "${SHA//[0123456789abcdef]/}" ]; then
+            echo "::error title=deploy-production::no commit to check."
+            exit 1
+          fi
+          runs="$(gh api --paginate "repos/${REPO}/actions/workflows/${CI_WORKFLOW_FILE}/runs?head_sha=${SHA}&per_page=100" \
+            | jq -r --arg sha "$SHA" --arg path ".github/workflows/${CI_WORKFLOW_FILE}" \
+              '.workflow_runs[] | select(.head_sha == $sha and .path == $path and (.event == "push" or .event == "merge_group")) | [(.id|tostring), .status, .event] | @tsv')"
+          newest="$(printf '%s\n' "$runs" | grep -E $'^[0-9]+\t' | sort -t $'\t' -k1,1n | tail -n 1 || true)"
           if [ -z "$newest" ]; then
-            echo "::error title=deploy-production::no '${CI_GATE_NAME}' check run on ${SHA}. Wait for CI on main to finish, then run this again."
+            echo "::error title=deploy-production::no ${CI_WORKFLOW_FILE} push or merge_group run for ${SHA}. Wait for CI on main, then run this again."
             exit 1
           fi
-          IFS="$(printf '\t')" read -r run_id run_status run_conclusion _ <<<"$newest"
-          echo "${CI_GATE_NAME}: id=${run_id} status=${run_status} conclusion=${run_conclusion}"
-          if [ "$run_status" != "completed" ] || [ "$run_conclusion" != "success" ]; then
-            echo "::error title=deploy-production::'${CI_GATE_NAME}' on ${SHA} is ${run_status}/${run_conclusion}, not completed/success. Nothing was deployed."
+          IFS=$'\t' read -r run_id run_status run_event <<<"$newest"
+          echo "${CI_WORKFLOW_FILE} run ${run_id} (${run_event}): ${run_status}"
+          if [ "$run_status" != "completed" ]; then
+            echo "::error title=deploy-production::${CI_WORKFLOW_FILE} run ${run_id} for ${SHA} is ${run_status}, not completed. Wait for it, then run this again. Nothing was deployed."
             exit 1
           fi
+          jobs="$(gh api --paginate "repos/${REPO}/actions/runs/${run_id}/jobs?filter=latest&per_page=100" \
+            | jq -r --arg name "$CI_GATE_NAME" \
+              '.jobs[] | select(.name == $name) | [.status, (.conclusion // "none")] | @tsv')"
+          if [ -z "$jobs" ]; then
+            echo "::error title=deploy-production::run ${run_id} has no '${CI_GATE_NAME}' job. Nothing was deployed."
+            exit 1
+          fi
+          if [ "$jobs" != $'completed\tsuccess' ]; then
+            echo "::error title=deploy-production::'${CI_GATE_NAME}' in run ${run_id} for ${SHA} did not complete with success. Nothing was deployed."
+            exit 1
+          fi
+          echo "${CI_GATE_NAME}: success (run ${run_id})"
           {
             echo "### Ready to deploy"
             echo ""
-            echo "Commit \`${SHA}\` (head of main). ${CI_GATE_NAME}: success."
-            echo "Approving the Production deployment deploys exactly this commit."
+            echo "Commit \`${SHA}\` (head of main). ${CI_GATE_NAME}: success in ${CI_WORKFLOW_FILE} run ${run_id}."
+            echo "Approving the Production deployment deploys exactly this commit; the server refuses any other."
           } >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
@@ -109,6 +165,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: Production
     timeout-minutes: 60
+    outputs:
+      attempted: ${{ steps.send.outputs.attempted }}
     steps:
       - name: Install the deploy key and host key
         env:
@@ -118,18 +176,16 @@ jobs:
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
+          if [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_USER" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
+            echo "::error title=deploy-production::a deploy secret is not set on the Production environment."
+            exit 1
+          fi
           echo "::add-mask::${DEPLOY_HOST}"
-          for name in DEPLOY_SSH_KEY DEPLOY_HOST DEPLOY_USER DEPLOY_KNOWN_HOSTS; do
-            if [ -z "${!name}" ]; then
-              echo "::error title=deploy-production::secret ${name} is not set on the Production environment."
-              exit 1
-            fi
-          done
           umask 077
-          mkdir -p "$RUNNER_TEMP/deploy-ssh"
-          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/deploy-ssh/id_deploy"
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/deploy-ssh/known_hosts"
-          chmod 600 "$RUNNER_TEMP/deploy-ssh/id_deploy" "$RUNNER_TEMP/deploy-ssh/known_hosts"
+          mkdir -p "$RUNNER_TEMP/deploy-key"
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$RUNNER_TEMP/deploy-key/id_deploy"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > "$RUNNER_TEMP/deploy-key/known_hosts"
+          chmod 600 "$RUNNER_TEMP/deploy-key/id_deploy" "$RUNNER_TEMP/deploy-key/known_hosts"
 
       - name: Check the deploy key (ping)
         env:
@@ -137,16 +193,20 @@ jobs:
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
         run: |
           set -euo pipefail
-          answer="$(ssh -i "$RUNNER_TEMP/deploy-ssh/id_deploy" \
+          answer="$(ssh -F /dev/null -T \
+            -i "$RUNNER_TEMP/deploy-key/id_deploy" \
             -o StrictHostKeyChecking=yes \
-            -o UserKnownHostsFile="$RUNNER_TEMP/deploy-ssh/known_hosts" \
+            -o UserKnownHostsFile="$RUNNER_TEMP/deploy-key/known_hosts" \
+            -o GlobalKnownHostsFile=/dev/null \
             -o IdentitiesOnly=yes \
             -o BatchMode=yes \
+            -o ForwardAgent=no \
+            -o ClearAllForwardings=yes \
             -o ConnectTimeout=20 \
             -o LogLevel=ERROR \
-            "$DEPLOY_USER@$DEPLOY_HOST" ping)"
+            -- "$DEPLOY_USER@$DEPLOY_HOST" ping || true)"
           if [ "$answer" != "deploy-key-ok" ]; then
-            echo "::error title=deploy-production::the server did not answer the key check. Nothing was deployed."
+            echo "::error title=deploy-production::the server did not answer the key check (wrong key, wrong host key, or no connection). Nothing was deployed."
             exit 1
           fi
           echo "deploy key accepted"
@@ -158,37 +218,50 @@ jobs:
           APPROVED_SHA: ${{ needs.preflight.outputs.sha }}
         run: |
           set -euo pipefail
-          now="$(gh api "repos/${REPO}/git/ref/heads/main" --jq '.object.sha')"
+          now="$(gh api "repos/${REPO}/git/ref/heads/main" | jq -r '.object.sha')"
           if [ -z "$APPROVED_SHA" ] || [ "$now" != "$APPROVED_SHA" ]; then
             echo "::error title=deploy-production::main moved since preflight (approved ${APPROVED_SHA:-none}, now ${now:-unknown}). Nothing was deployed. Run the workflow again so the approval names the commit that ships."
             exit 1
           fi
           echo "main is still at ${APPROVED_SHA}"
 
-      - name: Deploy main
+      - name: Deploy the approved commit
+        id: send
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          APPROVED_SHA: ${{ needs.preflight.outputs.sha }}
         run: |
           set -euo pipefail
-          ssh -i "$RUNNER_TEMP/deploy-ssh/id_deploy" \
+          if [ "${#APPROVED_SHA}" -ne 40 ] || [ -n "${APPROVED_SHA//[0123456789abcdef]/}" ]; then
+            echo "::error title=deploy-production::no approved commit to deploy. Nothing was deployed."
+            exit 1
+          fi
+          echo "attempted=true" >> "$GITHUB_OUTPUT"
+          echo "asking the server to deploy ${APPROVED_SHA}; it refuses if main is any other commit"
+          ssh -F /dev/null -T \
+            -i "$RUNNER_TEMP/deploy-key/id_deploy" \
             -o StrictHostKeyChecking=yes \
-            -o UserKnownHostsFile="$RUNNER_TEMP/deploy-ssh/known_hosts" \
+            -o UserKnownHostsFile="$RUNNER_TEMP/deploy-key/known_hosts" \
+            -o GlobalKnownHostsFile=/dev/null \
             -o IdentitiesOnly=yes \
             -o BatchMode=yes \
+            -o ForwardAgent=no \
+            -o ClearAllForwardings=yes \
             -o ConnectTimeout=20 \
+            -o LogLevel=ERROR \
             -o ServerAliveInterval=30 \
             -o ServerAliveCountMax=6 \
-            -o LogLevel=ERROR \
-            "$DEPLOY_USER@$DEPLOY_HOST" deploy
+            -- "$DEPLOY_USER@$DEPLOY_HOST" deploy "$APPROVED_SHA"
 
       - name: Remove the deploy key
         if: always()
-        run: rm -rf "$RUNNER_TEMP/deploy-ssh"
+        run: rm -rf "$RUNNER_TEMP/deploy-key"
 
   verify:
     name: Verify production runs the approved commit
     needs: [preflight, deploy]
+    if: always() && needs.deploy.outputs.attempted == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -200,13 +273,15 @@ jobs:
         env:
           API_BASE: ${{ vars.PROD_BASE_URL }}
           DEPLOYED_SHA: ${{ needs.preflight.outputs.sha }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
         run: |
           set -euo pipefail
+          echo "deploy job result: ${DEPLOY_RESULT:-unknown}"
           if [ -z "${API_BASE}" ]; then
             echo "::error title=deploy-production::vars.PROD_BASE_URL is not set, so the deploy cannot be verified."
             exit 1
           fi
-          if ! printf '%s' "$DEPLOYED_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+          if [ "${#DEPLOYED_SHA}" -ne 40 ] || [ -n "${DEPLOYED_SHA//[0123456789abcdef]/}" ]; then
             echo "::error title=deploy-production::no deployed commit to verify against."
             exit 1
           fi
@@ -228,7 +303,7 @@ jobs:
             echo "attempt ${attempt}/10: production reports '${running:-nothing}', expected ${DEPLOYED_SHA}"
             sleep 15
           done
-          echo "::error title=deploy-production::production reports '${running:-nothing}', not the approved commit ${DEPLOYED_SHA}."
+          echo "::error title=deploy-production::production reports '${running:-nothing}', not the approved commit ${DEPLOYED_SHA} (deploy job result: ${DEPLOY_RESULT:-unknown})."
           exit 1
 
       - name: Zero drift against the deployed commit
