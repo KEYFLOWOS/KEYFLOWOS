@@ -1199,6 +1199,10 @@ export class CrmService {
     if (input.phone && !existing.phone) {
       data.phone = input.phone;
       data.phoneNormalized = phoneIdentityKey(input.phone);
+      data.phoneUpdatedAt = new Date();
+      data.phoneVoiceApprovedAt = null;
+      data.phoneVoiceApprovedBy = null;
+      data.phoneVoiceApprovedPhone = null;
     }
     if (input.companyName && !existing.companyName) data.companyName = sanitize(input.companyName);
     if (input.source && !existing.source) data.source = input.source;
@@ -2322,7 +2326,7 @@ export class CrmService {
           }
         }
       }
-      contactUpdate.custom = mergedCustom;
+      contactUpdate.custom = stripServerOnlyContactCustomKeys(mergedCustom);
 
       // Keep emailNormalized in sync whenever email is copied from duplicate or
       // overridden (FU-MERGE-CONTACTS-UNIQUE, D-221); tracked for 409 mapping.
@@ -2549,6 +2553,17 @@ export class CrmService {
         const rawWa = typeof primaryUpdate.whatsappNumber === 'string' ? primaryUpdate.whatsappNumber.trim() : null;
         primaryUpdate.whatsappNumber = contactPhoneForStorage(rawWa, phoneCountry).value;
         phonesTouched.push('whatsappNumber');
+      }
+      const mergePhoneChanged =
+        ('phone' in primaryUpdate &&
+          (primaryUpdate.phone !== primary.phone || primaryUpdate.phoneNormalized !== primary.phoneNormalized)) ||
+        ('secondaryPhone' in primaryUpdate && primaryUpdate.secondaryPhone !== primary.secondaryPhone) ||
+        ('whatsappNumber' in primaryUpdate && primaryUpdate.whatsappNumber !== primary.whatsappNumber);
+      if (mergePhoneChanged) {
+        primaryUpdate.phoneUpdatedAt = new Date();
+        primaryUpdate.phoneVoiceApprovedAt = null;
+        primaryUpdate.phoneVoiceApprovedBy = null;
+        primaryUpdate.phoneVoiceApprovedPhone = null;
       }
 
       const mergedContact = await tx.contact.update({

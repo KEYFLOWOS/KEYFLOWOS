@@ -123,7 +123,15 @@ export class ContactAuditService {
   diff(
     before: Record<string, unknown> | null | undefined,
     after: Record<string, unknown> | null | undefined,
-    skip: string[] = ['updatedAt', 'createdAt', 'lastInteractionAt'],
+    skip: string[] = [
+      'updatedAt',
+      'createdAt',
+      'lastInteractionAt',
+      'phoneUpdatedAt',
+      'phoneVoiceApprovedAt',
+      'phoneVoiceApprovedBy',
+      'phoneVoiceApprovedPhone',
+    ],
   ): { changed: string[]; before: Record<string, unknown>; after: Record<string, unknown> } {
     const skipSet = new Set(skip);
     const beforeOut: Record<string, unknown> = {};

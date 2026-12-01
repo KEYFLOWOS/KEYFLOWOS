@@ -39,6 +39,9 @@ import {
   KeyCortexBridgeAdapterService,
 } from './adapters';
 
+import { safeBoundaryRefusalMessage } from '../key-autonomy/action-boundary/action-envelope';
+import { ActionNotClearedError } from '../key-autonomy/action-boundary/key-action-boundary.service';
+
 @Injectable()
 export class KeyCortexConnectorService {
   private readonly logger = new Logger(KeyCortexConnectorService.name);
@@ -135,6 +138,11 @@ export class KeyCortexConnectorService {
       }
       return await adapter.execute(command);
     } catch (error: any) {
+      if (error instanceof ActionNotClearedError) {
+        const safeMsg = safeBoundaryRefusalMessage(error.code);
+        this.logger.error(`execute refused [${command.module}.${command.action}]: ${error.code}`);
+        return this.fail(command, start, safeMsg);
+      }
       const msg = error instanceof Error ? error.message : String(error);
       this.logger.error(`execute error [${command.module}.${command.action}]: ${msg}`, (error as Error).stack);
       return this.fail(command, start, msg);

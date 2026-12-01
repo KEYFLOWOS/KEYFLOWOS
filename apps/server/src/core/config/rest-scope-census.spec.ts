@@ -2791,7 +2791,9 @@ describe('REST scope census (SWEEP-P0-SCOPES)', () => {
     // SWEEP-P0-FOLLOWUP WH3-1: an audience send through a channel connection (an EMAIL or WhatsApp account a settings
     // admin binds) is an export of the business's contacts to that account; publish, schedule and KEY's broadcast reach it.
     for (const key of ['CommunicationsController.publishNow', 'CommunicationsController.schedule']) expect(g.reaches.has(key), `${key} reaches the audience export`).toBe(true);
-    expect(g.keyEntries.filter((k) => g.reaches.has(k)), 'KEY comms_send_broadcast reaches the audience export').toContain('CommunicationsAdapterService.execute');
+    // D-384 Ruling 2 (IA-012 R6): KEY outbound broadcasts are pinned OFF in v1, so
+    // CommunicationsAdapterService.execute no longer reaches CommunicationsService.sendBroadcast.
+    expect(g.keyEntries.filter((k) => g.reaches.has(k)), 'D-384 R2: KEY comms_send_broadcast is pinned OFF in v1').not.toContain('CommunicationsAdapterService.execute');
     const problems: string[] = [];
     for (const [door, why] of Object.entries(OUTBOUND_DESTINATIONS)) {
       if (!why.trim()) problems.push(`${door} names no reason`);
@@ -2894,18 +2896,19 @@ describe('REST scope census (SWEEP-P0-SCOPES)', () => {
 
   it('[CEN-11d] (SWEEP-P0-FOLLOWUP repair, COR-1) every call that hands an audience send to the queue (CommunicationsService.sendBroadcast, DeliveryQueueService.publishNow and schedule) names the member who sends, hands its caller\'s input through from a method of the same name, or is a pinned memberless send (the scheduled digest)', () => {
     const calls = audienceSendCalls();
-    // guards the guard: the reader sees the senders the review traced
+    // guards the guard: the reader sees the senders the review traced (D-384 Ruling 2
+    // pinned CommunicationsAdapterService.sendBroadcast OFF for v1 so it no longer hands off to the queue)
     expect(calls.map((c) => c.at)).toEqual(
       expect.arrayContaining([
         'FlowOrchestratorService.executeToolAction',
         'CommunicationsAdapterService.execute',
-        'CommunicationsAdapterService.sendBroadcast',
         'KeyCortexDigestService.sendDigest',
         'CommunicationsService.sendBroadcast',
         'CommunicationsController.publishNow',
         'CommunicationsController.schedule',
       ]),
     );
+    expect(calls.map((c) => c.at)).not.toContain('CommunicationsAdapterService.sendBroadcast');
     const problems: string[] = [];
     for (const c of calls) {
       if (c.namesSender || c.passThrough) continue;

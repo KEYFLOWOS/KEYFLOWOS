@@ -11,13 +11,17 @@ import {
   CreateTemplateInput,
   DeleteTemplateInput,
 } from '../../communications/communications.service';
-import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
+import {
+  ActionNotClearedError,
+  KeyActionBoundaryService,
+} from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 /**
  * Typed adapter that exposes the communications methods expected by
- * KeyCortexConnectorService.  All methods delegate directly to
- * CommunicationsService; this adapter exists only to remove the
- * `(this.communications as any)` cast used by getFullContext.
+ * KeyCortexConnectorService.
+ *
+ * D-384 Ruling 2 (IA-012 R6): all KEY outbound message sends (sendMessage,
+ * sendWhatsapp, sendEmail, sendBroadcast, sendReply) are pinned OFF in v1.
  */
 @Injectable()
 export class CommunicationsAdapterService {
@@ -26,92 +30,43 @@ export class CommunicationsAdapterService {
     @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
-  /**
-   * IA-012 F3: Propose a governed outbound message (`key_cortex_outbound_message`).
-   * Creates a fingerprinted PENDING KeyActionProposal that an authorized approver
-   * (or business owner per D-380) approves before sendMessage/sendWhatsapp/sendEmail runs.
-   */
-  async proposeOutboundMessage(input: {
-    businessId: string;
-    channel: 'email' | 'sms' | 'whatsapp';
-    contactId: string;
-    principalUserId: string;
-    summary?: string;
-  }) {
-    return this.actionBoundary.prepareGovernedEffect(
-      input.businessId,
-      'key_cortex_outbound_message',
-      { channel: input.channel, target: input.contactId },
-      {
-        surface: 'PROPOSAL',
-        principalUserId: input.principalUserId,
-        title: `Outbound ${input.channel} message to ${input.contactId}`,
-        summary: input.summary ?? `Outbound ${input.channel} message`,
-      },
-    );
-  }
-
   async sendMessage(
-    input: SendMessageInput & { actionId?: string | null; principalUserId?: string | null },
-  ) {
-    const { actionId, principalUserId, ...sendInput } = input;
-    const { result } = await this.actionBoundary.admitGovernedEffect(
-      sendInput.businessId,
-      'key_cortex_outbound_message',
-      { channel: sendInput.channel, target: sendInput.contactId },
-      {
-        surface: actionId || principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
-        principalUserId: principalUserId ?? null,
-        actionId: actionId ?? null,
-        policyToolName: 'comms_send_message',
-      },
-      async () => this.communications.sendMessage(sendInput),
+    _input: SendMessageInput & { actionId?: string | null; principalUserId?: string | null },
+  ): Promise<never> {
+    throw new ActionNotClearedError(
+      'AUTONOMY_DENIED',
+      'KEY outbound message sends are disabled in v1',
+      null,
+      'DENIED',
     );
-    return result;
   }
 
   async sendWhatsapp(
-    input: Omit<SendMessageInput, 'channel' | 'subject'> & {
+    _input: Omit<SendMessageInput, 'channel' | 'subject'> & {
       actionId?: string | null;
       principalUserId?: string | null;
     },
-  ) {
-    const { actionId, principalUserId, ...sendInput } = input;
-    const { result } = await this.actionBoundary.admitGovernedEffect(
-      sendInput.businessId,
-      'key_cortex_outbound_message',
-      { channel: 'whatsapp', target: sendInput.contactId },
-      {
-        surface: actionId || principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
-        principalUserId: principalUserId ?? null,
-        actionId: actionId ?? null,
-        policyToolName: 'comms_send_whatsapp',
-      },
-      async () => this.communications.sendWhatsapp(sendInput),
+  ): Promise<never> {
+    throw new ActionNotClearedError(
+      'AUTONOMY_DENIED',
+      'KEY outbound WhatsApp sends are disabled in v1',
+      null,
+      'DENIED',
     );
-    return result;
   }
 
   async sendEmail(
-    input: Omit<SendMessageInput, 'channel'> & {
+    _input: Omit<SendMessageInput, 'channel'> & {
       actionId?: string | null;
       principalUserId?: string | null;
     },
-  ) {
-    const { actionId, principalUserId, ...sendInput } = input;
-    const { result } = await this.actionBoundary.admitGovernedEffect(
-      sendInput.businessId,
-      'key_cortex_outbound_message',
-      { channel: 'email', target: sendInput.contactId },
-      {
-        surface: actionId || principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
-        principalUserId: principalUserId ?? null,
-        actionId: actionId ?? null,
-        policyToolName: 'comms_send_email',
-      },
-      async () => this.communications.sendEmail(sendInput),
+  ): Promise<never> {
+    throw new ActionNotClearedError(
+      'AUTONOMY_DENIED',
+      'KEY outbound email sends are disabled in v1',
+      null,
+      'DENIED',
     );
-    return result;
   }
 
   async createTemplate(input: CreateTemplateInput) {
@@ -122,19 +77,13 @@ export class CommunicationsAdapterService {
     return this.communications.getConversation(input);
   }
 
-  async sendBroadcast(input: SendBroadcastInput) {
-    const { result } = await this.actionBoundary.admitGovernedEffect(
-      input.businessId,
-      'proactive_digest_delivery',
-      { digestType: 'broadcast', periodLabel: input.channel, recipientCount: 1 },
-      {
-        surface: input.sender?.id ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
-        principalUserId: input.sender?.id ?? null,
-        policyToolName: 'comms_send_broadcast',
-      },
-      async () => this.communications.sendBroadcast(input),
+  async sendBroadcast(_input: SendBroadcastInput): Promise<never> {
+    throw new ActionNotClearedError(
+      'AUTONOMY_DENIED',
+      'KEY outbound broadcasts are disabled in v1',
+      null,
+      'DENIED',
     );
-    return result;
   }
 
   async markRead(input: ConversationInput) {
@@ -145,8 +94,13 @@ export class CommunicationsAdapterService {
     return this.communications.archiveConversation(input);
   }
 
-  async sendReply(input: SendReplyInput) {
-    return this.communications.sendReply(input);
+  async sendReply(_input: SendReplyInput): Promise<never> {
+    throw new ActionNotClearedError(
+      'AUTONOMY_DENIED',
+      'KEY outbound replies are disabled in v1',
+      null,
+      'DENIED',
+    );
   }
 
   async deleteTemplate(input: DeleteTemplateInput) {

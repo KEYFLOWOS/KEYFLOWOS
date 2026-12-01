@@ -41,7 +41,7 @@ describe('inbound voice webhook authentication', () => {
   let ctrl: PhoneVoiceController;
 
   beforeEach(() => {
-    ctrl = new PhoneVoiceController();
+    ctrl = new PhoneVoiceController({} as never, {} as never);
     delete process.env.TWILIO_AUTH_TOKEN;
     delete process.env.PHONE_VOICE_ALLOW_UNVERIFIED;
   });

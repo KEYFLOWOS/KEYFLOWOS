@@ -38,6 +38,7 @@ import {
   isGovernedEffectCapability,
   parseStoredEnvelope,
   safeEffectFailureSummary,
+  sanitizeActionNotClearedMessage,
   type ActionEnvelope,
   type GovernedEffectCapabilityName,
 } from './action-envelope';
@@ -171,7 +172,7 @@ export class ActionNotClearedError extends Error {
     readonly disposition: ActionDisposition,
     readonly requirement: ControlRequirement | null = null,
   ) {
-    super(message);
+    super(sanitizeActionNotClearedMessage(code, message));
     this.name = 'ActionNotClearedError';
   }
 }
@@ -575,25 +576,27 @@ export class KeyActionBoundaryService {
           throw new BadRequestException('Stored governed effect fingerprint does not match its envelope');
         }
 
-        const { principal: giver, isOwner: giverIsOwner } = await this.readPrincipalWithMembership(
-          tx,
-          businessId,
-          principalUserId,
-        );
-        const isSelfApproval = Boolean(
-          found.requestedBy && found.requestedBy.trim() === principalUserId.trim(),
-        );
-        // D-380 Ruling 2: the business owner (and SUPER_ADMIN) may approve their
-        // own request; every other member needs a second authorized person.
-        if (isSelfApproval && !giverIsOwner && giver.basis !== 'super_admin') {
+        const {
+          principal: giver,
+          membership: giverMembership,
+          isOwner: giverIsOwner,
+        } = await this.readPrincipalWithMembership(tx, businessId, principalUserId);
+        if (giver.basis === 'none' || !giverMembership || giver.approvalTier < descriptor.riskTier) {
           throw new ForbiddenException(
-            'Self-approval is not permitted; another authorized approver must approve this action',
+            `Approving ${descriptor.name} requires tier-${descriptor.riskTier} authority`,
           );
         }
 
-        if (giver.basis === 'none' || (giver.basis !== 'super_admin' && giver.approvalTier < descriptor.riskTier)) {
+        const isSelfApproval = Boolean(
+          found.requestedBy && found.requestedBy.trim() === principalUserId.trim(),
+        );
+        // D-380 Ruling 2 + D-384 Ruling 1: only a business owner by membership
+        // (Membership.role === 'OWNER') may approve their own request; platform
+        // SUPER_ADMIN without OWNER membership and all other roles need a second
+        // authorized member.
+        if (isSelfApproval && !giverIsOwner) {
           throw new ForbiddenException(
-            `Approving ${descriptor.name} requires tier-${descriptor.riskTier} authority`,
+            'Self-approval is not permitted; another authorized approver must approve this action',
           );
         }
 
@@ -721,19 +724,29 @@ export class KeyActionBoundaryService {
         const now = new Date();
         const reasonCarriesMoney =
           resolution === 'REJECTED' && typeof reason === 'string' && structuralTextCarriesMoney(reason);
-        return tx.keyActionProposal.update({
-          where: { id: actionId },
-          data:
-            resolution === 'REJECTED'
-              ? {
-                  status: 'REJECTED',
-                  rejectedBy: by,
-                  rejectedAt: now,
-                  rejectionReason: reason ?? null,
-                  ...(reasonCarriesMoney ? { carriesMoney: true } : {}),
-                }
-              : { status: 'CANCELLED' },
+        const voidData =
+          resolution === 'REJECTED'
+            ? {
+                status: 'REJECTED',
+                rejectedBy: by,
+                rejectedAt: now,
+                rejectionReason: reason ?? null,
+                ...(reasonCarriesMoney ? { carriesMoney: true } : {}),
+              }
+            : { status: 'CANCELLED' };
+        const updated = await tx.keyActionProposal.updateMany({
+          where: { id: actionId, businessId, status: { in: EXECUTABLE_STATUSES } },
+          data: voidData,
         });
+        if (updated.count !== 1) {
+          throw new ConflictException('This action has already been executed or resolved');
+        }
+        return (
+          (await tx.keyActionProposal.findFirst({ where: { id: actionId, businessId } })) ?? {
+            ...record,
+            ...voidData,
+          }
+        );
       });
     } catch (err: unknown) {
       if (isUniqueViolation(err)) {
@@ -1094,7 +1107,7 @@ export class KeyActionBoundaryService {
     if (profile?.globalKillSwitch) {
       throw new ActionNotClearedError(
         'KILL_SWITCH_ACTIVE',
-        `Business KEY kill switch is active for ${businessId}; ${capabilityName} refused`,
+        `Business KEY kill switch is active; ${capabilityName} refused`,
         null,
         'DENIED',
       );
@@ -1105,11 +1118,16 @@ export class KeyActionBoundaryService {
         ? ctx.principalUserId.trim()
         : null;
     if (principalId) {
-      const principal = await this.readPrincipal(this.prisma.client, businessId, principalId);
-      if (principal.basis === 'none') {
+      const { principal, membership } = await this.readPrincipalWithMembership(
+        this.prisma.client,
+        businessId,
+        principalId,
+      );
+      // D-384 Ruling 1: active business membership is required (no platform SUPER_ADMIN bypass).
+      if (principal.basis === 'none' || !membership) {
         throw new ActionNotClearedError(
           'PRINCIPAL_NOT_AUTHORIZED',
-          `Principal ${principalId} is not an active member of business ${businessId}`,
+          'Principal is not an active member of this business',
           null,
           'DENIED',
         );
@@ -1119,12 +1137,15 @@ export class KeyActionBoundaryService {
     const envelope = buildGovernedEffectEnvelope({ businessId, capability: capabilityName, rawArgs });
     const fingerprint = fingerprintGovernedEffectEnvelope(envelope);
 
+    // R5A-S12: scope PENDING proposal dedupe by requestedBy so one member's
+    // proposal is never reused under another member's identity.
     const existing = await this.prisma.client.keyActionProposal.findFirst({
       where: {
         businessId,
         capabilityName,
         actionFingerprint: fingerprint,
         status: 'PENDING',
+        requestedBy: principalId,
       },
       orderBy: { createdAt: 'desc' },
     });
@@ -1226,6 +1247,7 @@ export class KeyActionBoundaryService {
       actorOrigin?: 'key_autonomous' | 'human_manual';
       policyToolName?: string;
       requireOwnerApprover?: boolean;
+      runKey?: string | null;
       beforeClaim?: () => Promise<void>;
     },
     effectFn: () => Promise<T>,
@@ -1260,8 +1282,8 @@ export class KeyActionBoundaryService {
         : null;
 
     // Plain human manual routes: never gated by KEY_DISABLED, globalKillSwitch, or KEY autonomy mode.
-    // Still enforce live active business membership, canonical module write scope, and tier-3+ authority
-    // for tier-3+ capabilities (IA-012 S3).
+    // Still enforce live active business membership (no SUPER_ADMIN bypass per D-384 R1),
+    // canonical module write scope, and tier-3+ authority for tier-3+ capabilities (IA-012 S3).
     if (actorOrigin === 'human_manual') {
       if (!principalId) {
         throw new ActionNotClearedError(
@@ -1276,32 +1298,30 @@ export class KeyActionBoundaryService {
         businessId,
         principalId,
       );
-      if (principal.basis === 'none') {
+      if (principal.basis === 'none' || !membership) {
         throw new ActionNotClearedError(
           'PRINCIPAL_NOT_AUTHORIZED',
-          `Principal ${principalId} is not an active member of business ${businessId}`,
+          'Principal is not an active member of this business',
           null,
           'DENIED',
         );
       }
-      if (principal.basis !== 'super_admin') {
-        const level = membership ? memberModuleLevel(membership, descriptor.ownerModule) : 'none';
-        if (rankOf(level) < LEVEL_RANK.write) {
-          throw new ActionNotClearedError(
-            'PRINCIPAL_NOT_AUTHORIZED',
-            `Insufficient permissions: ${descriptor.ownerModule} requires write access (you have ${level})`,
-            null,
-            'DENIED',
-          );
-        }
-        if (descriptor.riskTier >= 3 && principal.approvalTier < descriptor.riskTier) {
-          throw new ActionNotClearedError(
-            'PRINCIPAL_NOT_AUTHORIZED',
-            `Tier-${descriptor.riskTier} authority is required for ${capabilityName}`,
-            null,
-            'DENIED',
-          );
-        }
+      const level = memberModuleLevel(membership, descriptor.ownerModule);
+      if (rankOf(level) < LEVEL_RANK.write) {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          `Insufficient permissions: ${descriptor.ownerModule} requires write access (you have ${level})`,
+          null,
+          'DENIED',
+        );
+      }
+      if (descriptor.riskTier >= 3 && principal.approvalTier < descriptor.riskTier) {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          `Tier-${descriptor.riskTier} authority is required for ${capabilityName}`,
+          null,
+          'DENIED',
+        );
       }
       if (ctx?.beforeClaim) {
         await ctx.beforeClaim();
@@ -1327,23 +1347,26 @@ export class KeyActionBoundaryService {
     if (profile?.globalKillSwitch) {
       throw new ActionNotClearedError(
         'KILL_SWITCH_ACTIVE',
-        `Business KEY kill switch is active for ${businessId}; ${capabilityName} refused`,
+        `Business KEY kill switch is active; ${capabilityName} refused`,
         null,
         'DENIED',
       );
     }
 
-    const principal: PrincipalAuthority | null = principalId
-      ? await this.readPrincipal(this.prisma.client, businessId, principalId)
-      : null;
-
-    if (principal && principal.basis === 'none') {
-      throw new ActionNotClearedError(
-        'PRINCIPAL_NOT_AUTHORIZED',
-        `Principal ${principalId} is not an active member of business ${businessId}`,
-        null,
-        'DENIED',
+    if (principalId) {
+      const { principal, membership } = await this.readPrincipalWithMembership(
+        this.prisma.client,
+        businessId,
+        principalId,
       );
+      if (principal.basis === 'none' || !membership) {
+        throw new ActionNotClearedError(
+          'PRINCIPAL_NOT_AUTHORIZED',
+          'Principal is not an active member of this business',
+          null,
+          'DENIED',
+        );
+      }
     }
 
     // Capabilities that strictly require a human-approved KeyActionProposal refuse immediately
@@ -1407,7 +1430,7 @@ export class KeyActionBoundaryService {
       if (!proposal) {
         throw new ActionNotClearedError(
           'ACTION_NOT_FOUND',
-          `Governed action ${ctx.actionId} not found for business ${businessId}`,
+          'Governed action proposal was not found',
           ctx.actionId,
           'DENIED',
         );
@@ -1431,7 +1454,7 @@ export class KeyActionBoundaryService {
       if (proposal.status !== 'APPROVED' && !isRetryableFailure) {
         throw new ActionNotClearedError(
           'APPROVAL_REQUIRED',
-          `Governed action ${ctx.actionId} is ${proposal.status}, not APPROVED`,
+          `Governed action is ${proposal.status}, not APPROVED`,
           ctx.actionId,
           'AWAITING_APPROVAL',
         );
@@ -1439,7 +1462,7 @@ export class KeyActionBoundaryService {
       if (proposal.capabilityName !== capabilityName) {
         throw new ActionNotClearedError(
           'ACTION_ARGUMENTS_MISMATCH',
-          `Governed action ${ctx.actionId} was approved for ${String(proposal.capabilityName ?? '<none>')}, not ${capabilityName}`,
+          `Governed action was approved for ${String(proposal.capabilityName ?? '<none>')}, not ${capabilityName}`,
           ctx.actionId,
           'DENIED',
         );
@@ -1447,7 +1470,7 @@ export class KeyActionBoundaryService {
       if (!proposal.actionFingerprint || proposal.actionFingerprint !== fingerprint) {
         throw new ActionNotClearedError(
           'ACTION_ARGUMENTS_MISMATCH',
-          `Governed action ${ctx.actionId} arguments do not match approved fingerprint`,
+          'Governed action arguments do not match approved fingerprint',
           ctx.actionId,
           'DENIED',
         );
@@ -1455,7 +1478,7 @@ export class KeyActionBoundaryService {
       if (!proposal.evidenceExpiresAt || proposal.evidenceExpiresAt.getTime() <= Date.now()) {
         throw new ActionNotClearedError(
           'CONTROL_EVIDENCE_EXPIRED',
-          `Approval evidence for governed action ${ctx.actionId} is missing an expiry or has expired`,
+          'Approval evidence for governed action is missing an expiry or has expired',
           ctx.actionId,
           'AWAITING_APPROVAL',
         );
@@ -1466,7 +1489,7 @@ export class KeyActionBoundaryService {
         if (!evidence) {
           throw new ActionNotClearedError(
             'ACTION_ARGUMENTS_MISMATCH',
-            `Governed action ${ctx.actionId} carries unreadable controlEvidence`,
+            'Governed action carries unreadable controlEvidence',
             ctx.actionId,
             'DENIED',
           );
@@ -1474,7 +1497,7 @@ export class KeyActionBoundaryService {
         if (evidence.fingerprint !== fingerprint) {
           throw new ActionNotClearedError(
             'ACTION_ARGUMENTS_MISMATCH',
-            `Governed action ${ctx.actionId} controlEvidence fingerprint does not match`,
+            'Governed action controlEvidence fingerprint does not match',
             ctx.actionId,
             'DENIED',
           );
@@ -1483,7 +1506,7 @@ export class KeyActionBoundaryService {
         if (!Number.isFinite(evidenceExp) || evidenceExp <= Date.now()) {
           throw new ActionNotClearedError(
             'CONTROL_EVIDENCE_EXPIRED',
-            `Control evidence for governed action ${ctx.actionId} has expired`,
+            'Control evidence for governed action has expired',
             ctx.actionId,
             'AWAITING_APPROVAL',
           );
@@ -1491,7 +1514,7 @@ export class KeyActionBoundaryService {
         if (descriptor.requiresHumanApproval && evidence.kind !== 'APPROVAL') {
           throw new ActionNotClearedError(
             'APPROVAL_REQUIRED',
-            `Governed action ${ctx.actionId} requires APPROVAL evidence, got ${evidence.kind}`,
+            `Governed action requires APPROVAL evidence, got ${evidence.kind}`,
             ctx.actionId,
             'AWAITING_APPROVAL',
           );
@@ -1501,25 +1524,26 @@ export class KeyActionBoundaryService {
       if (!approverUserId) {
         throw new ActionNotClearedError(
           'PRINCIPAL_NOT_AUTHORIZED',
-          `Governed action ${ctx.actionId} carries no verified approver principal`,
+          'Governed action carries no verified approver principal',
           ctx.actionId,
           'AWAITING_APPROVAL',
         );
       }
-      const { principal: approver, isOwner: approverIsOwner } = await this.readPrincipalWithMembership(
-        this.prisma.client,
-        businessId,
-        approverUserId,
-      );
-      if (approver.basis === 'none' || (approver.basis !== 'super_admin' && approver.approvalTier < descriptor.riskTier)) {
+      const {
+        principal: approver,
+        membership: approverMembership,
+        isOwner: approverIsOwner,
+      } = await this.readPrincipalWithMembership(this.prisma.client, businessId, approverUserId);
+      // D-384 Ruling 1: live active membership + tier >= riskTier required (no SUPER_ADMIN bypass).
+      if (approver.basis === 'none' || !approverMembership || approver.approvalTier < descriptor.riskTier) {
         throw new ActionNotClearedError(
           'PRINCIPAL_NOT_AUTHORIZED',
-          `Approver ${approverUserId} no longer holds tier ${descriptor.riskTier} authority`,
+          `Approver no longer holds tier ${descriptor.riskTier} authority`,
           ctx.actionId,
           'AWAITING_APPROVAL',
         );
       }
-      if (ctx?.requireOwnerApprover && approver.basis !== 'super_admin' && !approverIsOwner) {
+      if (ctx?.requireOwnerApprover && !approverIsOwner) {
         throw new ActionNotClearedError(
           'PRINCIPAL_NOT_AUTHORIZED',
           'Business owner approval is required for this action',
@@ -1542,39 +1566,88 @@ export class KeyActionBoundaryService {
         if (proposal.status !== 'APPROVED') {
           throw new ActionNotClearedError(
             'APPROVAL_REQUIRED',
-            `Standing governed action ${ctx.actionId} is ${proposal.status}, not APPROVED`,
+            `Standing governed action is ${proposal.status}, not APPROVED`,
             ctx.actionId,
             'AWAITING_APPROVAL',
           );
         }
-        const touched = await this.prisma.client.keyActionProposal.updateMany({
-          where: { id: proposal.id, businessId, status: 'APPROVED' },
-          data: { executedAt: new Date() },
-        });
-        if (touched.count !== 1) {
-          throw new ActionNotClearedError(
-            'APPROVAL_REQUIRED',
-            `Standing governed action ${ctx.actionId} is no longer APPROVED`,
-            ctx.actionId,
-            'AWAITING_APPROVAL',
-          );
+        const runKey =
+          typeof ctx?.runKey === 'string' && ctx.runKey.trim().length > 0 ? ctx.runKey.trim() : null;
+        try {
+          await this.prisma.client.$transaction(async (tx) => {
+            if (runKey) {
+              await tx.idempotencyKey.create({
+                data: {
+                  businessId,
+                  idempotencyKey: `standing-run:${proposal.id}:${runKey}`,
+                  status: 'claimed',
+                },
+              });
+            }
+            const touched = await tx.keyActionProposal.updateMany({
+              where: { id: proposal.id, businessId, status: 'APPROVED' },
+              data: { executedAt: new Date() },
+            });
+            if (touched.count !== 1) {
+              throw new ActionNotClearedError(
+                'APPROVAL_REQUIRED',
+                'Standing governed action is no longer APPROVED',
+                ctx.actionId ?? proposal.id,
+                'AWAITING_APPROVAL',
+              );
+            }
+          });
+        } catch (claimErr: unknown) {
+          if (isUniqueViolation(claimErr)) {
+            throw new ActionNotClearedError(
+              'APPROVAL_REQUIRED',
+              'Standing governed action run has already been claimed',
+              ctx.actionId,
+              'DENIED',
+            );
+          }
+          throw claimErr;
         }
         const result = await effectFn();
         return { actionId: proposal.id, fingerprint, result, replayed: false };
       }
 
-      const claimed = await this.prisma.client.keyActionProposal.updateMany({
-        where: { id: proposal.id, businessId, status: proposal.status },
-        data: { status: 'EXECUTED', executedAt: new Date() },
-      });
-      if (claimed.count !== 1) {
-        throw new ActionNotClearedError(
-          'APPROVAL_REQUIRED',
-          `Governed action ${ctx.actionId} has already been consumed`,
-          ctx.actionId,
-          'DENIED',
-        );
+      // R5A-S9: Take the canonical executionClaimKey inside a transaction with the
+      // status transition so voidAction and concurrent workers cannot race or
+      // overwrite an EXECUTED governed proposal.
+      const claimKey = executionClaimKey(proposal.id);
+      try {
+        await this.prisma.client.$transaction(async (tx) => {
+          if (!isRetryableFailure) {
+            await tx.idempotencyKey.create({
+              data: { businessId, idempotencyKey: claimKey, status: 'claimed' },
+            });
+          }
+          const claimed = await tx.keyActionProposal.updateMany({
+            where: { id: proposal.id, businessId, status: proposal.status },
+            data: { status: 'EXECUTED', executedAt: new Date() },
+          });
+          if (claimed.count !== 1) {
+            throw new ActionNotClearedError(
+              'APPROVAL_REQUIRED',
+              'Governed action has already been consumed',
+              ctx.actionId ?? proposal.id,
+              'DENIED',
+            );
+          }
+        });
+      } catch (claimErr: unknown) {
+        if (isUniqueViolation(claimErr)) {
+          throw new ActionNotClearedError(
+            'APPROVAL_REQUIRED',
+            'Governed action has already been consumed',
+            ctx.actionId,
+            'DENIED',
+          );
+        }
+        throw claimErr;
       }
+
       try {
         const result = await effectFn();
         await this.prisma.client.keyActionProposal
@@ -1644,17 +1717,90 @@ export class KeyActionBoundaryService {
   }
 
   /**
-   * IA-012 S4-R: live check that `userId` is the business owner (Business.ownerId
-   * or Membership.role === 'OWNER') or an active platform SUPER_ADMIN.
+   * R5A-S6: Mark all PENDING or APPROVED standing proposals for `(businessId, capabilityName)`
+   * whose envelope `material.targetId === targetId` as `SUPERSEDED`, so a config
+   * oscillation (A -> B -> A) can never resurrect an earlier standing approval.
+   */
+  async voidStandingProposalsForTarget(
+    businessId: string,
+    capabilityName: GovernedEffectCapabilityName,
+    targetId: string,
+    client: Pick<BoundaryTx, 'keyActionProposal'> = this.prisma.client,
+  ): Promise<number> {
+    if (!businessId || !targetId) return 0;
+    const matchesTarget = (envelope: unknown): boolean => {
+      if (!envelope || typeof envelope !== 'object' || Array.isArray(envelope)) return false;
+      const material = (envelope as { material?: unknown }).material;
+      if (!material || typeof material !== 'object' || Array.isArray(material)) return false;
+      return (material as { targetId?: unknown }).targetId === targetId;
+    };
+
+    const delegate = client.keyActionProposal as unknown as {
+      findMany?: (args: Record<string, unknown>) => Promise<Array<{ id: string; actionEnvelope: unknown }>>;
+      findFirst: (args: Record<string, unknown>) => Promise<{ id: string; actionEnvelope: unknown } | null>;
+      updateMany: (args: Record<string, unknown>) => Promise<{ count: number }>;
+    };
+
+    if (typeof delegate.findMany === 'function') {
+      const candidates = await delegate.findMany({
+        where: {
+          businessId,
+          capabilityName,
+          status: { in: EXECUTABLE_STATUSES },
+        },
+        select: { id: true, actionEnvelope: true },
+      });
+      const targetIds = candidates.filter((c) => matchesTarget(c.actionEnvelope)).map((c) => c.id);
+      if (targetIds.length === 0) return 0;
+      const res = await delegate.updateMany({
+        where: {
+          id: { in: targetIds },
+          businessId,
+          capabilityName,
+          status: { in: EXECUTABLE_STATUSES },
+        },
+        data: { status: 'SUPERSEDED' },
+      });
+      return res.count;
+    }
+
+    // Minimal unit-test mock fallback where only findFirst + updateMany exist.
+    let total = 0;
+    for (const status of EXECUTABLE_STATUSES) {
+      for (let i = 0; i < 100; i++) {
+        const candidate = await delegate.findFirst({
+          where: { businessId, capabilityName, status },
+        });
+        if (!candidate || !matchesTarget(candidate.actionEnvelope)) break;
+        const res = await delegate.updateMany({
+          where: {
+            id: candidate.id,
+            businessId,
+            capabilityName,
+            status: { in: EXECUTABLE_STATUSES },
+          },
+          data: { status: 'SUPERSEDED' },
+        });
+        if (res.count === 0) break;
+        total += res.count;
+      }
+    }
+    return total;
+  }
+
+  /**
+   * IA-012 S4-R / D-384 Ruling 1: live check that `userId` holds an active
+   * `Membership.role === 'OWNER'` in `businessId`. Stale `Business.ownerId` and
+   * platform `SUPER_ADMIN` without `OWNER` membership are refused.
    */
   async isBusinessOwnerOrSuperAdmin(businessId: string, userId: string): Promise<boolean> {
     if (!businessId || !userId) return false;
-    const { principal, isOwner } = await this.readPrincipalWithMembership(
+    const { principal, membership, isOwner } = await this.readPrincipalWithMembership(
       this.prisma.client,
       businessId,
       userId,
     );
-    return principal.basis === 'super_admin' || (principal.basis !== 'none' && isOwner);
+    return Boolean(principal.basis !== 'none' && membership && isOwner);
   }
 
   private async readPrincipalWithMembership(
@@ -1674,7 +1820,9 @@ export class KeyActionBoundaryService {
         select: { id: true, role: true, maxApprovalTier: true, permissionScopes: true },
       }),
     ]);
-    const isOwner = Boolean(business?.ownerId && business.ownerId === userId) || membership?.role === 'OWNER';
+    // D-384 Ruling 1 + R5A-S3: business ownership is determined strictly by
+    // Membership.role === 'OWNER', never by stale Business.ownerId.
+    const isOwner = membership?.role === 'OWNER';
     return {
       principal: resolvePrincipalAuthority({ userId, user, business, membership }),
       membership,

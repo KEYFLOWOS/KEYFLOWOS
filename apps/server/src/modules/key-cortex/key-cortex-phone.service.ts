@@ -8,7 +8,10 @@ import {
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
+import {
+  ActionNotClearedError,
+  KeyActionBoundaryService,
+} from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { KeyCortexVoiceService } from './key-cortex-voice.service';
 
 
@@ -181,150 +184,23 @@ export class KeyCortexPhoneService {
   // ========================================================================
 
   /**
-   * IA-012 F3: Propose a governed outbound voice call (`phone_voice_outbound_call`).
-   * Produces a fingerprinted PENDING KeyActionProposal that an authorized approver
-   * approves before makeCall executes with its actionId.
-   */
-  async proposeOutboundCall(
-    phoneNumber: string,
-    script: string,
-    businessId: string,
-    principalUserId: string,
-  ) {
-    return this.actionBoundary.prepareGovernedEffect(
-      businessId,
-      'phone_voice_outbound_call',
-      { to: phoneNumber.trim(), purpose: script.slice(0, 200) },
-      {
-        surface: 'PROPOSAL',
-        principalUserId,
-        title: `Outbound voice call to ${phoneNumber.trim()}`,
-        summary: script.slice(0, 200) || 'Outbound voice call',
-      },
-    );
-  }
-
-  /**
-   * Initiate an outbound phone call via Twilio.
-   * Connects to a Twilio stream for real-time audio and uses
-   * AI voice (TTS) for speaking and Whisper (STT) for transcription.
-   *
-   * @param phoneNumber   The destination phone number (E.164 format)
-   * @param script        The call script or instructions for KEY
-   * @param businessId    Tenant-scoped business identifier
-   * @param actionId      Approved KeyActionProposal ID for phone_voice_outbound_call
-   * @param principalUserId Requesting principal ID
-   * @returns             The call session object
-   * @throws ServiceUnavailableException if Twilio is not configured
+   * D-384 Ruling 2 (IA-012 R6): KEY-initiated outbound phone calls via
+   * KeyCortexPhoneService are pinned OFF in v1. Human-governed outbound voice
+   * calls use POST /api/v1/cortex/phone/outbound/propose -> approve -> /outbound.
    */
   async makeCall(
-    phoneNumber: string,
-    script: string,
-    businessId: string,
-    actionId?: string | null,
-    principalUserId?: string | null,
+    _phoneNumber: string,
+    _script: string,
+    _businessId: string,
+    _actionId?: string | null,
+    _principalUserId?: string | null,
   ): Promise<CallSession> {
-    const { result } = await this.actionBoundary.admitGovernedEffect(
-      businessId,
-      'phone_voice_outbound_call',
-      { to: phoneNumber.trim(), purpose: script.slice(0, 200) },
-      {
-        surface: 'PROPOSAL',
-        principalUserId: principalUserId ?? null,
-        actionId: actionId ?? null,
-        beforeClaim: async () => {
-          const twilio = await this.getTwilioClient();
-          if (!twilio || !this.twilioPhoneNumber) {
-            throw new ServiceUnavailableException(
-              'Twilio is not configured. Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_PHONE_NUMBER.',
-            );
-          }
-        },
-      },
-      async () => {
-        const twilio = await this.getTwilioClient();
-        if (!twilio || !this.twilioPhoneNumber) {
-          throw new ServiceUnavailableException(
-            'Twilio is not configured. Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_PHONE_NUMBER.',
-          );
-        }
-
-        this.logger.log(
-          `Initiating outbound call to ${phoneNumber} for business=${businessId}`,
-        );
-
-        // Create the call session record in Prisma
-        const sessionRecord = await (this.prisma.client as any).keyCallSession.create({
-          data: {
-            businessId,
-            phoneNumber,
-            direction: 'outbound',
-            status: 'initiating',
-            script,
-            transcript: '[]',
-          },
-        });
-
-        // Build the TwiML response URL that will handle the call stream
-        const statusCallbackUrl = `${this.webhookBaseUrl}/api/v1/cortex/phone/callback`;
-
-        try {
-          // Initiate the call via Twilio
-          const call = await twilio.calls.create({
-            to: phoneNumber,
-            from: this.twilioPhoneNumber,
-            twiml: await this.buildOutboundTwiml(sessionRecord.id, script),
-            statusCallback: statusCallbackUrl,
-            statusCallbackEvent: ['initiated', 'ringing', 'answered', 'completed'],
-            statusCallbackMethod: 'POST',
-            record: true,
-            recordingStatusCallback: `${this.webhookBaseUrl}/api/v1/cortex/phone/recording-callback`,
-            recordingStatusCallbackMethod: 'POST',
-          });
-
-          // Update the session with the Twilio Call SID
-          await (this.prisma.client as any).keyCallSession.update({
-            where: { id: sessionRecord.id },
-            data: {
-              callSid: call.sid,
-              status: 'ringing',
-            },
-          });
-
-          const session: CallSession = {
-            id: sessionRecord.id,
-            callSid: call.sid,
-            businessId,
-            phoneNumber,
-            direction: 'outbound',
-            status: 'ringing',
-            script,
-            transcript: [],
-            createdAt: new Date(),
-          };
-
-          this.activeCalls.set(call.sid, session);
-
-          this.logger.log(
-            `Outbound call initiated: callSid=${call.sid}, to=${phoneNumber}`,
-          );
-
-          return session;
-        } catch (error: unknown) {
-          const message = error instanceof Error ? error.message : 'Unknown Twilio error';
-          this.logger.error(`Failed to initiate outbound call: ${message}`);
-
-          // Update the session as failed
-          await (this.prisma.client as any).keyCallSession.update({
-            where: { id: sessionRecord.id },
-            data: { status: 'failed', endedAt: new Date() },
-          });
-
-          throw new ServiceUnavailableException(`Call initiation failed: ${message}`);
-        }
-      },
+    throw new ActionNotClearedError(
+      'AUTONOMY_DENIED',
+      'KEY outbound voice calls are disabled in v1',
+      null,
+      'DENIED',
     );
-    return result;
   }
 
   // ========================================================================

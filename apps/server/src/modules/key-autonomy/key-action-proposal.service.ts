@@ -36,7 +36,6 @@ import { KeyActionPolicyService } from './key-action-policy.service';
 import { v1ToolRefusalReasonForInvocation } from '../ai/v1-tool-allowlist';
 import { KeyActionGenomePolicyService } from './key-action-genome-policy.service';
 import { AutonomyOrchestratorService } from './autonomy-orchestrator.service';
-import { safeBoundaryRefusalMessage } from './action-boundary/action-envelope';
 import { ActionNotClearedError, KeyActionBoundaryService } from './action-boundary/key-action-boundary.service';
 import { resolvePrincipalAuthority, type PrincipalAuthority } from './action-boundary/control-clearance';
 import {
@@ -1281,13 +1280,12 @@ export class KeyActionProposalService {
       await this.boundary.admit(businessId, proposal.id, { executedBy: executedBy ?? null, log: true });
     } catch (err: unknown) {
       if (!(err instanceof ActionNotClearedError)) throw err;
-      const safeMessage = safeBoundaryRefusalMessage(err.code);
       await this.emitLifecycleEvent(businessId, proposal.id, proposal.actionType, 'key.action.failed', 'HIGH', {
         executedBy,
-        failureReason: safeMessage,
+        failureReason: err.message,
         code: err.code,
       });
-      throw new BadRequestException(safeMessage);
+      throw new BadRequestException(err.message);
     }
 
     const executed = await this.get(businessId, proposal.id);

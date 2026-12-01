@@ -156,7 +156,7 @@ import {
   KeyActionBoundaryService,
   type ActionContext,
 } from '../key-autonomy/action-boundary/key-action-boundary.service';
-import { canonicalJson, safeBoundaryRefusalMessage } from '../key-autonomy/action-boundary/action-envelope';
+import { canonicalJson } from '../key-autonomy/action-boundary/action-envelope';
 
 /**
  * W3-D64-COMMERCE-CREATE review (SEC-W3D64-3, CR-D64C-2; owner rulings D-64, D-88): what a
@@ -4469,11 +4469,7 @@ ${triage.standingContext}`;
         if (hasEffectNotApplied(caught)) (wrapped as { effectNotApplied?: boolean }).effectNotApplied = true;
         return wrapped;
       })();
-      const safeErrorMsg =
-        error instanceof ActionNotClearedError
-          ? safeBoundaryRefusalMessage(error.code)
-          : (error as Error).message;
-      const logged = this.executionLog.logToolExecution(businessId, toolName, args, safeErrorMsg, false, durationMs, {
+      const logged = this.executionLog.logToolExecution(businessId, toolName, args, (error as Error).message, false, durationMs, {
         riskTier: tier,
         planId: planContext?.planId,
         planStepId: planContext?.planStepId,
@@ -4492,7 +4488,7 @@ ${triage.standingContext}`;
         family: errorEnvelope.family,
         riskTier: errorEnvelope.riskTier,
         success: false,
-        error: safeErrorMsg,
+        error: (error as Error).message,
         ...(error instanceof ActionNotClearedError
           ? { notCleared: { actionId: error.actionId, disposition: error.disposition, code: error.code } }
           : {}),

@@ -47,6 +47,7 @@ function makeOversight(tier = 3, requiresFormalApproval = true) {
 
 function makeBoundaryFixture(opts?: { tier?: number; requiresFormalApproval?: boolean }) {
   const proposals = new Map<string, Record<string, unknown>>();
+  const idempotencyKeys = new Set<string>();
   let seq = 0;
 
   const membershipLookup = async ({ where }: { where: { userId_businessId: { userId: string; businessId: string } } }) => {
@@ -87,6 +88,19 @@ function makeBoundaryFixture(opts?: { tier?: number; requiresFormalApproval?: bo
       findUnique: vi.fn(async () => ({ autonomyLevel: 4, approvalTimeoutHours: 24, blockedTools: [] })),
     },
     membership: { findUnique: vi.fn(membershipLookup) },
+    idempotencyKey: {
+      create: vi.fn(async ({ data }: { data: { businessId: string; idempotencyKey: string } }) => {
+        const k = `${data.businessId}:${data.idempotencyKey}`;
+        if (idempotencyKeys.has(k)) {
+          const dup = new Error('Unique constraint failed') as Error & { code?: string };
+          dup.code = 'P2002';
+          throw dup;
+        }
+        idempotencyKeys.add(k);
+        return data;
+      }),
+      update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => data),
+    },
     keyActionProposal: {
       findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
         for (const row of proposals.values()) {
@@ -95,6 +109,7 @@ function makeBoundaryFixture(opts?: { tier?: number; requiresFormalApproval?: bo
           if (where.status && typeof where.status === 'string' && row.status !== where.status) continue;
           if (where.capabilityName && row.capabilityName !== where.capabilityName) continue;
           if (where.actionFingerprint && row.actionFingerprint !== where.actionFingerprint) continue;
+          if (where.requestedBy !== undefined && row.requestedBy !== where.requestedBy) continue;
           return row;
         }
         return null;
@@ -149,8 +164,8 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
     vi.restoreAllMocks();
   });
 
-  // ── D-380 Ruling 2: OWNER self-approval allowed; non-owner requires second person ──
-  it('D-380-R2: business OWNER and SUPER_ADMIN may self-approve governed proposals; ADMIN and STAFF self-approval is refused 403', async () => {
+  // ── D-380 Ruling 2 + D-384 Ruling 1: OWNER (by membership) self-approval allowed; non-owner & SUPER_ADMIN without membership refused ──
+  it('D-380-R2 / D-384-R1: business OWNER by membership may self-approve governed proposals; platform SUPER_ADMIN without membership, ADMIN, and STAFF self-approval are refused', async () => {
     const { boundary, proposals } = makeBoundaryFixture();
 
     // 1. OWNER proposes and self-approves -> ALLOWED
@@ -164,15 +179,15 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
     expect(ownerApproved.status).toBe('APPROVED');
     expect(proposals.get(ownerProp.actionId)?.approvedBy).toBe(OWNER_USER);
 
-    // 2. SUPER_ADMIN proposes and self-approves -> ALLOWED
-    const superProp = await boundary.prepareGovernedEffect(
-      BIZ_A,
-      'phone_voice_outbound_call',
-      { to: '+12125551234', purpose: 'Super admin call' },
-      { surface: 'PROPOSAL', principalUserId: SUPER_ADMIN_USER },
-    );
-    const superApproved = await boundary.recordEvidence(BIZ_A, superProp.actionId, SUPER_ADMIN_USER);
-    expect(superApproved.status).toBe('APPROVED');
+    // 2. Platform SUPER_ADMIN without business membership -> REFUSED (D-384 Ruling 1)
+    await expect(
+      boundary.prepareGovernedEffect(
+        BIZ_A,
+        'phone_voice_outbound_call',
+        { to: '+12125551234', purpose: 'Super admin call' },
+        { surface: 'PROPOSAL', principalUserId: SUPER_ADMIN_USER },
+      ),
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'PRINCIPAL_NOT_AUTHORIZED' });
 
     // 3. ADMIN (tier 3, non-owner) self-approval -> REFUSED 403
     const adminProp = await boundary.prepareGovernedEffect(
@@ -606,8 +621,8 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
     }
   });
 
-  // ── F3: KEY outbound sends have a complete propose -> approve -> execute path ──
-  it('F3 (Outbound): CommunicationsAdapterService and KeyCortexPhoneService expose propose paths and execute with an approved actionId', async () => {
+  // ── F3 + D-384 Ruling 2: KEY outbound sends are pinned OFF for v1 ──
+  it('F3 / D-384-R2 (Outbound): CommunicationsAdapterService and KeyCortexPhoneService pin KEY outbound sends OFF in v1 and expose no half-built propose helpers', async () => {
     const { boundary } = makeBoundaryFixture({ tier: 2 });
     const sendMessageSpy = vi.fn(async () => ({ id: 'msg_sent_1', status: 'sent' }));
     const commsAdapter = new CommunicationsAdapterService(
@@ -615,7 +630,8 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
       boundary,
     );
 
-    // Without actionId -> refused APPROVAL_REQUIRED
+    expect((commsAdapter as unknown as Record<string, unknown>).proposeOutboundMessage).toBeUndefined();
+
     await expect(
       commsAdapter.sendMessage({
         businessId: BIZ_A,
@@ -623,44 +639,9 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
         channel: 'email',
         body: 'Hello',
       }),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'APPROVAL_REQUIRED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
     expect(sendMessageSpy).not.toHaveBeenCalled();
 
-    // Propose -> OWNER approve -> Execute with actionId -> SUCCEEDS
-    const proposed = await (
-      commsAdapter as unknown as {
-        proposeOutboundMessage: (input: {
-          businessId: string;
-          channel: 'email' | 'sms' | 'whatsapp';
-          contactId: string;
-          principalUserId: string;
-        }) => Promise<{ actionId: string; status: string }>;
-      }
-    ).proposeOutboundMessage({
-      businessId: BIZ_A,
-      channel: 'email',
-      contactId: 'cnt_1',
-      principalUserId: OWNER_USER,
-    });
-    expect(proposed.actionId).toBeTruthy();
-    await boundary.recordEvidence(BIZ_A, proposed.actionId, OWNER_USER);
-
-    const sent = await (
-      commsAdapter as unknown as {
-        sendMessage: (input: Record<string, unknown>) => Promise<unknown>;
-      }
-    ).sendMessage({
-      businessId: BIZ_A,
-      contactId: 'cnt_1',
-      channel: 'email',
-      body: 'Hello',
-      actionId: proposed.actionId,
-      principalUserId: OWNER_USER,
-    });
-    expect(sent).toEqual({ id: 'msg_sent_1', status: 'sent' });
-    expect(sendMessageSpy).toHaveBeenCalledTimes(1);
-
-    // KeyCortexPhoneService also exposes proposeOutboundCall
     const phoneSvc = new KeyCortexPhoneService(
       {} as never,
       {} as never,
@@ -668,18 +649,10 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
       {} as never,
       boundary,
     );
-    const phoneProp = await (
-      phoneSvc as unknown as {
-        proposeOutboundCall: (
-          phoneNumber: string,
-          script: string,
-          businessId: string,
-          principalUserId: string,
-        ) => Promise<{ actionId: string; capability: string }>;
-      }
-    ).proposeOutboundCall('+12125551234', 'Follow up script', BIZ_A, OWNER_USER);
-    expect(phoneProp.actionId).toBeTruthy();
-    expect(phoneProp.capability).toBe('phone_voice_outbound_call');
+    expect((phoneSvc as unknown as Record<string, unknown>).proposeOutboundCall).toBeUndefined();
+    await expect(
+      phoneSvc.makeCall('+12125551234', 'Follow up script', BIZ_A, null, OWNER_USER),
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
   });
 
   // ── F3: NotificationsAdapterService never passes recipient userId as acting principalUserId ──

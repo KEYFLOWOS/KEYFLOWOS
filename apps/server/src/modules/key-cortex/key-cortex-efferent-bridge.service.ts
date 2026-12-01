@@ -2,7 +2,6 @@ import { Injectable, Logger, OnModuleInit, Inject, Optional } from '@nestjs/comm
 import { ModuleRef } from '@nestjs/core';
 import { FLOW_TOOLS } from '../ai/flow-tool-registry';
 import { FlowOrchestratorService, type KeyDispatchAction } from '../ai/flow-orchestrator.service';
-import { safeBoundaryRefusalMessage } from '../key-autonomy/action-boundary/action-envelope';
 import { ActionNotClearedError } from '../key-autonomy/action-boundary/key-action-boundary.service';
 import {
   KeyCortexToolRegistryService,
@@ -185,7 +184,7 @@ export class KeyCortexEfferentBridgeService implements OnModuleInit {
           success: false,
           notExecuted: true,
           requiresApproval: err.disposition === 'AWAITING_APPROVAL' || err.disposition === 'AWAITING_CONFIRMATION',
-          error: safeBoundaryRefusalMessage(err.code),
+          error: err.message,
           ...(err.actionId ? { data: { proposalId: err.actionId } as KeyCortexToolResult['data'] } : {}),
         };
       }
