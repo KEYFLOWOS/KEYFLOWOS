@@ -1,16 +1,16 @@
-wave_branch: "wave/v1-wave-m183"
-reviewed_head: "59d29c9427b786fbf32e20e61d1d88c16eaba91a"
+wave_branch: "wave/v1-wave-m185"
+reviewed_head: "dab0eca34f5b54b2fc2e7936f97cc625dcb222d1"
 control_room_issue: 273
 packets:
-  - "P438"
+  - "V1-FU-COG-CENSUS-WORKER-STALL"
 return_comments:
-  - 7299203323
+  - 7299901402
 reviews:
-  - reviewer_id: "claude-wave-m183-security"
+  - reviewer_id: "claude-wave-m185-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "59d29c9427b786fbf32e20e61d1d88c16eaba91a"
-  - reviewer_id: "claude-wave-m183-correctness"
+    reviewed_sha: "dab0eca34f5b54b2fc2e7936f97cc625dcb222d1"
+  - reviewer_id: "claude-wave-m185-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "59d29c9427b786fbf32e20e61d1d88c16eaba91a"
+    reviewed_sha: "dab0eca34f5b54b2fc2e7936f97cc625dcb222d1"
