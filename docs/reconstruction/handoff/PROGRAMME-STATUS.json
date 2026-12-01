@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
   "v1_main_sha": "5547810c5936d66cef627ce723dd6dac3e2d3926",
-  "plan_state": "DRAFT: cut on 2026-12-01 at main d26f3470 for owner ratification. Not a directive: no packet here is released by it.",
+  "plan_state": "DRAFT with owner answers: cut on 2026-12-01; the owner answered 33 of 35 questions as recommended on 2026-12-01 (D-381). Still not a directive: no build packet here is released by it.",
   "board_included": true
  },
  "sections": [
@@ -34,47 +34,47 @@
    "label": "Phase 6: H1, security remainder, core engines, the three-business beta",
    "packets": 112,
    "points": 191.5,
-   "done": 0,
-   "done_points": 0,
-   "in_progress": 0,
-   "todo": 112,
-   "pct_done_by_points": 0
+   "done": 4,
+   "done_points": 2,
+   "in_progress": 3,
+   "todo": 105,
+   "pct_done_by_points": 1
   },
   {
    "key": "phase-7",
    "label": "Phase 7: governance and AI engines, KEY mission acceptance",
    "packets": 120,
    "points": 201,
-   "done": 0,
-   "done_points": 0,
+   "done": 5,
+   "done_points": 3,
    "in_progress": 0,
-   "todo": 120,
-   "pct_done_by_points": 0
+   "todo": 115,
+   "pct_done_by_points": 1.5
   },
   {
    "key": "phase-8",
    "label": "Phase 8: H2 kernels, H3 JARVIS and Loop 3, research waves",
    "packets": 124,
    "points": 236,
-   "done": 0,
-   "done_points": 0,
-   "in_progress": 0,
-   "todo": 124,
-   "pct_done_by_points": 0
+   "done": 3,
+   "done_points": 1.5,
+   "in_progress": 4,
+   "todo": 117,
+   "pct_done_by_points": 0.6
   }
  ],
  "total": {
   "packets": 1006,
   "points": 1432.5,
-  "done": 410,
-  "done_points": 544.5,
-  "in_progress": 10,
-  "todo": 586,
-  "pct_done_by_points": 38
+  "done": 422,
+  "done_points": 551,
+  "in_progress": 17,
+  "todo": 567,
+  "pct_done_by_points": 38.5
  },
  "proven": {
-  "points": 336,
-  "pct_by_points": 23.5,
+  "points": 342.5,
+  "pct_by_points": 23.9,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
  "post_v1": {
@@ -86,7 +86,7 @@
    607,
    753.5
   ],
-  "decisions_open": 25,
+  "decisions_open": 13,
   "owner_questions": 35
  }
 }

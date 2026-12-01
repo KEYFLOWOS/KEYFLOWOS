@@ -1,7 +1,7 @@
 {
  "_about": {
   "id": "PROGRAMME-PLAN-001",
-  "state": "DRAFT: cut on 2026-12-01 at main d26f3470 for owner ratification. Not a directive: no packet here is released by it.",
+  "state": "DRAFT with owner answers: cut on 2026-12-01; the owner answered 33 of 35 questions as recommended on 2026-12-01 (D-381). Still not a directive: no build packet here is released by it.",
   "what": "Every phase after v1 (EXECUTION-PLAN-001 phases 6 to 8; V2-BETA-CONVERGENCE-PLAN stages 1 to 4, the KEY mission acceptance suite and research waves R5 to R11) cut into v1-sized packets, so the programme has one running count. v1 packets stay in V1-PLAN-RECUT.json and follow-up rows on the board; neither is repeated here.",
   "grain": "Sizes as v1: XS 0.5, S 1, M 2, L 3 points. confidence 'provisional' means a decision or design packet must land first; points_range, where given, is the low and high estimate.",
   "status_field": "status is todo, in-progress or done; set done only with the merge commit in 'evidence'. Counts: node scripts/agent-memory/programme-status.mjs.",
@@ -45,7 +45,9 @@
     "(b) no healthcare tenant goes live until Stage 3 passes",
     "(c) synthetic dry run only in Stage 2"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q2",
@@ -55,7 +57,9 @@
     "(b) keep JSON with caps for the beta",
     "(c) tables for E1, E2, E3 only"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q3",
@@ -65,7 +69,9 @@
     "(b) same production, beta businesses may count as pilots",
     "(c) separate deployment"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q4",
@@ -74,7 +80,9 @@
     "(a) Facebook, Instagram, Google Business Profile and WhatsApp templates first; TikTok after its audit; no paid ads; AI drafts only",
     "(b) everything in the coarse packet at once"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q5",
@@ -83,7 +91,9 @@
     "(a) filter only for the beta",
     "(b) permission boundary"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q6",
@@ -93,7 +103,9 @@
     "(b) at supplier order; report and notify",
     "(c) either, and block new quotes on breach"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q7",
@@ -101,7 +113,9 @@
    "options": [
     "owner supplies the two tables in H1-E4-ENFORCEMENT-DESIGN"
    ],
-   "recommended": "owner supplies; defaults are not invented"
+   "recommended": "owner supplies; defaults are not invented",
+   "answer": "open: the owner supplies the two tables (parked)",
+   "ruling": null
   },
   {
    "id": "H1-Q8",
@@ -110,7 +124,9 @@
     "(a) name, phone, a reason from a fixed non-clinical list, consent id",
     "(b) free-text clinical reason after E7 only"
    ],
-   "recommended": "(a) now, (b) in phase 7"
+   "recommended": "(a) now, (b) in phase 7",
+   "answer": "ruled as recommended: (a) now, (b) in phase 7",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q9",
@@ -119,7 +135,9 @@
     "(a) A = one branch beside the old system, B = all branches with the old system read-only",
     "(b) other"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q10",
@@ -129,7 +147,9 @@
     "(b) company-wide",
     "(c) blocking"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "H1-Q11",
@@ -138,7 +158,9 @@
     "owner or server lane points to the record",
     "retire both by a ruling if they were folded into other waves"
    ],
-   "recommended": "point to the record; retire only with a ruling"
+   "recommended": "point to the record; retire only with a ruling",
+   "answer": "ruled: point to the record (still owed by the owner or the server lane); retire only with a further ruling",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q1",
@@ -148,7 +170,9 @@
     "(b) a named minimal set from day one",
     "(c) full clinical records"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q2",
@@ -158,7 +182,9 @@
     "(b) each beta business's own adviser",
     "(c) both"
    ],
-   "recommended": "(c)"
+   "recommended": "(c)",
+   "answer": "ruled as recommended: (c)",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q3",
@@ -167,7 +193,9 @@
     "(a) restrict healthcare tenants to providers with an agreement",
     "(b) no model or speech provider for healthcare tenants until agreements exist"
    ],
-   "recommended": "(a), falling back to (b) per provider"
+   "recommended": "(a), falling back to (b) per provider",
+   "answer": "ruled as recommended: (a), falling back to (b) per provider",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q4",
@@ -177,7 +205,9 @@
     "(b) keep the blob",
     "(c) tables for everything"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q5",
@@ -187,7 +217,9 @@
     "(b) it is a disclosure-of-records register",
     "(c) drop from the beta"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled (a): the owner supplies the 15 fields (still owed)",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q6",
@@ -197,7 +229,9 @@
     "(b) staff training drills",
     "(c) defer to Stage 4"
    ],
-   "recommended": "(c), with (a) as the definition"
+   "recommended": "(c), with (a) as the definition",
+   "answer": "ruled as recommended: (c), with (a) as the definition",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q7",
@@ -207,7 +241,9 @@
     "(b) named role-holders for both",
     "(c) two people to lift"
    ],
-   "recommended": "(a) now, (c) for Med Domain"
+   "recommended": "(a) now, (c) for Med Domain",
+   "answer": "ruled as recommended: (a) now, (c) for Med Domain",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q8",
@@ -217,7 +253,9 @@
     "(b) user uploads the Meet recording",
     "(c) defer Meet"
    ],
-   "recommended": "(b) for the beta"
+   "recommended": "(b) for the beta",
+   "answer": "ruled as recommended: (b) for the beta",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q9",
@@ -227,7 +265,9 @@
     "(b) a provider with speaker labels",
     "(c) self-hosted"
    ],
-   "recommended": "(a) first"
+   "recommended": "(a) first",
+   "answer": "ruled as recommended: (a) first",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q10",
@@ -236,7 +276,9 @@
     "(a) lanes propose in the design packet, owner confirms",
     "(b) each business supplies its own"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q11",
@@ -245,7 +287,9 @@
     "(a) CI registry generated from one source",
     "(b) runtime contract"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q12",
@@ -254,7 +298,9 @@
     "(a) accept the proposal as the draft",
     "(b) owner supplies criteria"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "S3-Q13",
@@ -263,7 +309,9 @@
     "(a) lifted once the IA-012 fix head merges",
     "(b) still held pending the private review"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-H2-1",
@@ -273,7 +321,9 @@
     "(b) keep both, share kernel contracts only",
     "(c) decide per pathway after the census"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-H2-2",
@@ -283,7 +333,9 @@
     "(b) any observable decision difference counts",
     "(c) retire everything not on a user-visible path"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-H2-3",
@@ -293,7 +345,9 @@
     "(b) production beta tenants",
     "(c) both, staging first"
    ],
-   "recommended": "(c)"
+   "recommended": "(c)",
+   "answer": "ruled as recommended: (c)",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-H2-4",
@@ -303,7 +357,9 @@
     "(b) remove both from the gate",
     "(c) KeyPortal stays (KP-1..35 refreshed), R2/R3 removed"
    ],
-   "recommended": "(a) or (b); the current text cannot be cut"
+   "recommended": "(a) or (b); the current text cannot be cut",
+   "answer": "open: no recommended option; the owner chooses (a) define or (b) remove",
+   "ruling": null
   },
   {
    "id": "OQ-H2-5",
@@ -312,7 +368,9 @@
     "(a) owner supplies the list",
     "(b) Claude lane drafts from the V2 horizons and the owner edits"
    ],
-   "recommended": "(b)"
+   "recommended": "(b)",
+   "answer": "ruled (b): the Claude lane drafts the seven maturity stages, the owner edits",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-H3-1",
@@ -322,7 +380,9 @@
     "(b) owner only first, shared sign-in, consented read-only bridge",
     "(c) offered to customers"
    ],
-   "recommended": "(a), with the bridge as a later ruling"
+   "recommended": "(a), with the bridge as a later ruling",
+   "answer": "ruled as recommended: (a), with the bridge as a later ruling",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-H3-2",
@@ -332,7 +392,9 @@
     "(b) may merge its own waves under D-239",
     "(c) proposes only, humans or other lanes build"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-RW-1",
@@ -342,7 +404,9 @@
     "(b) defer R10",
     "(c) D-352 covers remote servers only"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-RW-2",
@@ -352,7 +416,9 @@
     "(b) automatic from the start",
     "(c) owner approval per item"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-RW-3",
@@ -361,7 +427,9 @@
     "(a) yes, the wave document dedupes",
     "(b) keep waves as a separate programme"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   },
   {
    "id": "OQ-RW-4",
@@ -371,7 +439,9 @@
     "(b) drop R11 until H2 is done",
     "(c) fold R9 into IA-012 follow-ups"
    ],
-   "recommended": "(a)"
+   "recommended": "(a)",
+   "answer": "ruled as recommended: (a)",
+   "ruling": "D-381"
   }
  ],
  "packets": [
@@ -583,7 +653,8 @@
     "continental-hvac",
     "med-domain"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "H1-FND-ENGINE-STORE-DECISION",
@@ -620,7 +691,8 @@
     "continental-hvac",
     "med-domain"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "H1-FND-ENGINE-ENTITLEMENT-SERVER",
@@ -1180,7 +1252,8 @@
    "beta_businesses": [
     "continental-hvac"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "H1-E1-DAILY-CLOSE-SERVER",
@@ -2276,7 +2349,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "in-progress",
+   "evidence": "owner part ruled (D-381); legal input and whether the two businesses share an owner still open"
   },
   {
    "id": "H1-E8-RELATIONSHIP-SCHEMA",
@@ -2580,7 +2654,8 @@
     "continental-hvac",
     "med-domain"
    ],
-   "status": "todo"
+   "status": "in-progress",
+   "evidence": "scope ruled (D-381); who owns the provider developer apps still open"
   },
   {
    "id": "H1-E10-PROVIDER-APPS-READY",
@@ -3573,7 +3648,8 @@
     "continental-hvac",
     "med-domain"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "H1-BETA-AGREEMENTS",
@@ -4021,7 +4097,8 @@
    "beta_businesses": [
     "continental-hvac"
    ],
-   "status": "todo"
+   "status": "in-progress",
+   "evidence": "stages ruled (D-381); the agreement tolerance still open"
   },
   {
    "id": "H1-BETA-PARALLEL-RUN-REPORT",
@@ -4375,7 +4452,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "S3-HD-CONTROL-MATRIX",
@@ -4931,7 +5009,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "S3-E7-KILL-SWITCH-WIRING",
@@ -6503,7 +6582,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "S3-E9-EPISTEMIC-CONTRACT",
@@ -7194,7 +7274,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "S3-E11-TRANSCRIPTION-SERVER",
@@ -7264,7 +7345,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "S3-E11-MEET-INGEST-SERVER",
@@ -8978,7 +9060,8 @@
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "H2-S4-SCOPE-KEYPORTAL-R2R3",
@@ -9252,7 +9335,8 @@
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "in-progress",
+   "evidence": "criteria ruled (D-381); the minimum effect threshold still to rule"
   },
   {
    "id": "H2-ORGAN-MEASURE-HARNESS",
@@ -10287,7 +10371,8 @@
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "in-progress",
+   "evidence": "both, staging first (D-381); model, cap and signer still open"
   },
   {
    "id": "H2-L6-EVIDENCE-HARNESS",
@@ -10677,7 +10762,8 @@
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "in-progress",
+   "evidence": "owner only, separate sign-in, no business read (D-381); hosting still open"
   },
   {
    "id": "H3-JARVIS-STORE-DESIGN",
@@ -11238,7 +11324,8 @@
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "in-progress",
+   "evidence": "builds and proposes, normal queue (D-381); the Builder KEY plan questions still open"
   },
   {
    "id": "H3-L3-DESIGN-LAND",
@@ -12110,7 +12197,8 @@
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "RW-WEB-KNOWLEDGE-RULING-RECONCILE",
@@ -12138,7 +12226,8 @@
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "done",
+   "evidence": "owner ruling D-381, 2026-12-01 (#273)"
   },
   {
    "id": "RW-R5-RAG-DESIGN",
