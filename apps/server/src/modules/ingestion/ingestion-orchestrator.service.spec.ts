@@ -417,6 +417,7 @@ describe('IngestionOrchestrator.execute on a google_drive item checks the approv
       drive as unknown as DriveIntakeOrchestrator,
       {} as KeyInboxService,
       {} as KeyInboxActionExecutorService,
+      {} as any,
     );
     return { service, prisma, drive };
   }

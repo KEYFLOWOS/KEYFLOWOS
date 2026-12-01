@@ -921,7 +921,7 @@ describe('RR-APPROVAL-MODEL-CENSUS — approval writer registry', () => {
   function isInsideAdmitGovernedEffectCallback(node: ts.Node): boolean {
     let cur: ts.Node | undefined = node;
     while (cur) {
-      const parent = cur.parent;
+      const parent: ts.Node | undefined = cur.parent;
       if (parent && ts.isCallExpression(parent) && isAdmitGovernedEffectCall(parent)) {
         const cb = parent.arguments[4];
         if (cb && cur === cb && (ts.isArrowFunction(cb) || ts.isFunctionExpression(cb))) {

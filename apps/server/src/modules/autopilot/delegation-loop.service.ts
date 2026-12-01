@@ -450,9 +450,10 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
       });
       const expectedFingerprint = fingerprintGovernedEffectEnvelope(envelope);
 
-      // IA-012 C1: scheduled loop runs must carry an unexpired APPROVED proposal
-      // matching this loop's exact configHash. If none exists, disable the loop
-      // cleanly instead of throwing APPROVAL_REQUIRED every 5 minutes without advancing nextRunAt.
+      // IA-012 F1 / D-380 Ruling 1: scheduled loop runs require an unexpired standing
+      // APPROVED proposal matching this loop's exact configHash. If none exists (or
+      // settings changed), NEVER mutate `enabled` — skip execution, advance nextRunAt,
+      // flag the loop in stats, and emit `autopilot.loop.approval_required`.
       const approved = await this.prisma.client.keyActionProposal.findFirst({
         where: {
           businessId: record.businessId,
@@ -466,19 +467,34 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
 
       if (!approved) {
         this.logger.warn(
-          `Disabling scheduled loop ${record.loopType} (${record.id}) for business ${record.businessId}: no matching unexpired APPROVED proposal`,
+          `Skipping scheduled loop ${record.loopType} (${record.id}) for business ${record.businessId}: awaiting approval for current settings (stored enabled flag preserved)`,
         );
+        const prevStats =
+          loop.stats && typeof loop.stats === 'object' && !Array.isArray(loop.stats)
+            ? (loop.stats as Record<string, unknown>)
+            : {};
         await this.prisma.client.delegationLoop
           .update({
             where: { id: record.id },
             data: {
-              enabled: false,
               nextRunAt: new Date(now.getTime() + record.intervalMin * 60_000),
+              stats: {
+                ...prevStats,
+                approvalStatus: 'approval_required',
+                approvalFlaggedAt: now.toISOString(),
+                approvalFlaggedConfigHash: configHash,
+              } as any,
             },
           })
           .catch((err: unknown) =>
-            this.logger.error(`Failed to disable unapproved loop ${record.id}: ${(err as Error).message}`),
+            this.logger.error(`Failed to flag unapproved loop ${record.id}: ${(err as Error).message}`),
           );
+        this.events?.emit('autopilot.loop.approval_required', {
+          businessId: record.businessId,
+          loopId: record.id,
+          loopType: record.loopType,
+          configHash,
+        });
         continue;
       }
 

@@ -8,6 +8,7 @@ import {
   Query,
   UseGuards,
   Request,
+  ForbiddenException,
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -53,6 +54,12 @@ export class ApprovalController {
     @Request() req: PrincipalRequest,
   ) {
     const requesterId = principalOf(req);
+    const normalizedType = typeof body?.requestType === 'string' ? body.requestType.trim().toLowerCase() : '';
+    if (normalizedType === 'content_delivery') {
+      throw new ForbiddenException(
+        'content_delivery approvals are managed exclusively through the content request workflow',
+      );
+    }
     const { canDecide } = await this.approvals.assertMayCreateApprovalRequest(
       businessId,
       requesterId,

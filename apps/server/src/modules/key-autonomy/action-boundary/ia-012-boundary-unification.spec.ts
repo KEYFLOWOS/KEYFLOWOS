@@ -501,7 +501,11 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
           },
         },
       } as never,
-      { emit: vi.fn() } as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
     );
     const realBoundary = new KeyActionBoundaryService(
       {

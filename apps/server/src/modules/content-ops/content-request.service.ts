@@ -159,26 +159,110 @@ export class ContentRequestService {
       );
     }
 
-    // IA-012 (S2/C3): when approval is required, never commit status='approved'
-    // while the ApprovalRequest is still pending. Create the ApprovalRequest first
-    // and transition to 'approved' only when it is auto-approved or once
-    // `approval.step_approved` fires with status='approved'.
+    // IA-012 (S2-R / F2 / D-380 Ruling 3):
+    // 1. When the caller clicking Approve IS the designated approver (`request.requestedBy`),
+    //    the click IS the approval in one step (records/approves the linked ApprovalRequest
+    //    and commits `status='approved'`).
+    // 2. When another member clicks Approve, deduplicate against the ContentRequest's stored
+    //    `approvalRequestId` so repeated clicks never create duplicate ApprovalRequests, and
+    //    wait until THAT exact ApprovalRequest is approved by the designated approver.
     if (newStatus === 'approved' && request.approvalRequired) {
-      const existingApproved =
-        typeof this.prisma.client.approvalRequest?.findFirst === 'function'
+      const normalizedActor = typeof actorId === 'string' ? actorId.trim() : '';
+      const designatedApprover = typeof request.requestedBy === 'string' ? request.requestedBy.trim() : '';
+      const isDesignatedApprover =
+        normalizedActor.length > 0 && designatedApprover.length > 0 && normalizedActor === designatedApprover;
+
+      const storedApprovalId =
+        typeof (request as { approvalRequestId?: unknown }).approvalRequestId === 'string' &&
+        ((request as { approvalRequestId: string }).approvalRequestId.trim().length > 0)
+          ? (request as { approvalRequestId: string }).approvalRequestId.trim()
+          : null;
+
+      if (isDesignatedApprover) {
+        let linkedApprovalId = storedApprovalId;
+        if (linkedApprovalId && typeof this.approvals?.decideStep === 'function') {
+          await this.approvals
+            .decideStep({
+              approvalRequestId: linkedApprovalId,
+              approverId: normalizedActor,
+              decision: 'approve',
+              comment,
+            })
+            .catch(() => undefined);
+        } else if (!linkedApprovalId && typeof this.approvals?.createRequest === 'function') {
+          const approvalReq = await this.approvals.createRequest({
+            businessId: request.businessId,
+            requestType: 'content_delivery',
+            requesterId: normalizedActor,
+            title: `Approve content delivery: ${request.businessGoal}`,
+            description: comment,
+            payload: { contentRequestId: request.id, businessGoal: request.businessGoal },
+            steps: [{ stepOrder: 0, approverId: designatedApprover }],
+          });
+          if (approvalReq?.id) {
+            const createdApprovalId = approvalReq.id;
+            linkedApprovalId = createdApprovalId;
+            await this.prisma.client.contentRequest.update({
+              where: { id: requestId },
+              data: { approvalRequestId: createdApprovalId },
+            });
+            if (approvalReq.status !== 'approved' && typeof this.approvals?.decideStep === 'function') {
+              await this.approvals
+                .decideStep({
+                  approvalRequestId: createdApprovalId,
+                  approverId: normalizedActor,
+                  decision: 'approve',
+                  comment,
+                })
+                .catch(() => undefined);
+            }
+          }
+        }
+
+        const updated = await this.prisma.client.contentRequest.update({
+          where: { id: requestId },
+          data: {
+            status: 'approved',
+            approvedBy: normalizedActor,
+            ...(linkedApprovalId ? { approvalRequestId: linkedApprovalId } : {}),
+          },
+        });
+        this.emitEvent(request.businessId, 'content_request.approved', updated, {
+          actorId: normalizedActor,
+          comment,
+          ...(linkedApprovalId ? { approvalRequestId: linkedApprovalId } : {}),
+        });
+        return updated;
+      }
+
+      // Non-designated approver path: check ONLY the ContentRequest's own stored ApprovalRequest id.
+      const linkedApproval =
+        storedApprovalId && typeof this.prisma.client.approvalRequest?.findFirst === 'function'
           ? await this.prisma.client.approvalRequest
               .findFirst({
                 where: {
+                  id: storedApprovalId,
                   businessId: request.businessId,
                   requestType: 'content_delivery',
-                  status: 'approved',
-                  payload: { path: ['contentRequestId'], equals: request.id },
                 },
+                include: { steps: true },
               })
               .catch(() => null)
           : null;
 
-      if (!existingApproved) {
+      const linkedApprovedByDesignated =
+        linkedApproval?.status === 'approved' &&
+        this.hasDesignatedApproverApproval(linkedApproval, designatedApprover);
+
+      if (!linkedApprovedByDesignated) {
+        if (storedApprovalId && (!linkedApproval || linkedApproval.status === 'pending')) {
+          return {
+            ...request,
+            pendingApprovalRequestId: storedApprovalId,
+            pendingApproverId: designatedApprover || null,
+          };
+        }
+
         const approvalReq = await this.approvals.createRequest({
           businessId: request.businessId,
           requestType: 'content_delivery',
@@ -189,24 +273,55 @@ export class ContentRequestService {
           steps: [{ stepOrder: 0, approverId: request.requestedBy }],
         });
 
+        const nextApprovalId = approvalReq?.id ?? null;
+        if (nextApprovalId) {
+          await this.prisma.client.contentRequest.update({
+            where: { id: requestId },
+            data: { approvalRequestId: nextApprovalId },
+          });
+        }
+
         if (approvalReq?.status !== 'approved') {
           this.emitEvent(request.businessId, 'content_request.approval_requested', request, {
             actorId,
             comment,
-            approvalRequestId: approvalReq?.id,
+            approvalRequestId: nextApprovalId,
           });
-          return { ...request, pendingApprovalRequestId: approvalReq?.id };
+          return {
+            ...request,
+            ...(nextApprovalId ? { approvalRequestId: nextApprovalId } : {}),
+            pendingApprovalRequestId: nextApprovalId,
+            pendingApproverId: designatedApprover || null,
+          };
         }
       }
     }
 
     const updated = await this.prisma.client.contentRequest.update({
       where: { id: requestId },
-      data: { status: newStatus },
+      data: {
+        status: newStatus,
+        ...(newStatus === 'approved' ? { approvedBy: actorId } : {}),
+      },
     });
 
     this.emitEvent(request.businessId, `content_request.${newStatus}`, updated, { actorId, comment });
     return updated;
+  }
+
+  private hasDesignatedApproverApproval(
+    approval: { steps?: Array<{ status?: string; approverId?: string | null; delegatedTo?: string | null }> } | null | undefined,
+    designatedApprover: string,
+  ): boolean {
+    if (!approval || !Array.isArray(approval.steps) || approval.steps.length === 0) {
+      return true;
+    }
+    if (!designatedApprover) return false;
+    return approval.steps.some(
+      (s) =>
+        s.status === 'approved' &&
+        (s.approverId?.trim() === designatedApprover || s.delegatedTo?.trim() === designatedApprover),
+    );
   }
 
   @OnEvent('approval.step_approved')
@@ -216,28 +331,54 @@ export class ContentRequestService {
     businessId?: string;
     requestType?: string;
     status?: string;
+    contentRequestId?: string;
     payload?: Record<string, unknown> | null;
   }): Promise<void> {
     if (!event || event.requestType !== 'content_delivery' || event.status !== 'approved') {
       return;
     }
+    // IA-012 S2-R: mandatory tenant match — never skip check when businessId is absent.
+    const eventBusinessId =
+      typeof event.businessId === 'string' && event.businessId.trim().length > 0
+        ? event.businessId.trim()
+        : null;
+    if (!eventBusinessId) return;
+
+    const arId = event.approvalRequestId ?? event.id;
+    if (!arId) return;
+
+    let approvalRow: {
+      id: string;
+      businessId?: string;
+      status?: string;
+      payload?: unknown;
+      steps?: Array<{ status?: string; approverId?: string | null; delegatedTo?: string | null }>;
+    } | null = null;
+    if (typeof this.prisma.client.approvalRequest?.findFirst === 'function') {
+      approvalRow = await this.prisma.client.approvalRequest
+        .findFirst({
+          where: {
+            id: arId,
+            businessId: eventBusinessId,
+            requestType: 'content_delivery',
+            status: 'approved',
+          },
+          include: { steps: true },
+        })
+        .catch(() => null);
+    }
 
     let contentRequestId =
-      event.payload && typeof event.payload.contentRequestId === 'string'
-        ? event.payload.contentRequestId
-        : null;
-
-    if (!contentRequestId && (event.approvalRequestId || event.id)) {
-      const arId = event.approvalRequestId ?? event.id;
-      const ar =
-        typeof this.prisma.client.approvalRequest?.findFirst === 'function'
-          ? await this.prisma.client.approvalRequest
-              .findFirst({ where: { id: arId, status: 'approved' } })
-              .catch(() => null)
+      typeof event.contentRequestId === 'string' && event.contentRequestId.trim().length > 0
+        ? event.contentRequestId.trim()
+        : event.payload && typeof event.payload.contentRequestId === 'string'
+          ? event.payload.contentRequestId.trim()
           : null;
-      const arPayload = ar?.payload as Record<string, unknown> | null | undefined;
-      if (arPayload && typeof arPayload.contentRequestId === 'string') {
-        contentRequestId = arPayload.contentRequestId;
+
+    if (!contentRequestId && approvalRow?.payload && typeof approvalRow.payload === 'object') {
+      const arPayload = approvalRow.payload as Record<string, unknown>;
+      if (typeof arPayload.contentRequestId === 'string' && arPayload.contentRequestId.trim().length > 0) {
+        contentRequestId = arPayload.contentRequestId.trim();
       }
     }
 
@@ -247,14 +388,23 @@ export class ContentRequestService {
       where: { id: contentRequestId },
     });
     if (!request || request.status !== 'user_review') return;
-    if (event.businessId && request.businessId !== event.businessId) return;
+    if (request.businessId !== eventBusinessId) return;
+
+    // IA-012 S2-R: accept ONLY the exact ApprovalRequest id stored by ContentRequestService.
+    const storedApprovalId = (request as { approvalRequestId?: string | null }).approvalRequestId ?? null;
+    if (!storedApprovalId || storedApprovalId !== arId) return;
+
+    const designatedApprover = typeof request.requestedBy === 'string' ? request.requestedBy.trim() : '';
+    if (approvalRow && !this.hasDesignatedApproverApproval(approvalRow, designatedApprover)) {
+      return;
+    }
 
     const updated = await this.prisma.client.contentRequest.update({
       where: { id: contentRequestId },
-      data: { status: 'approved' },
+      data: { status: 'approved', approvedBy: designatedApprover || undefined },
     });
     this.emitEvent(request.businessId, 'content_request.approved', updated, {
-      approvalRequestId: event.approvalRequestId ?? event.id,
+      approvalRequestId: arId,
     });
   }
 

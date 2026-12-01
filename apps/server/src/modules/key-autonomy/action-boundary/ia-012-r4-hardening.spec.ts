@@ -299,20 +299,20 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       prisma,
       { get: vi.fn(() => makeOversightAllowingTier1()) } as never,
     );
-    const ctrl = new PhoneVoiceController(prisma, realBoundary, null);
+    const ctrl = new PhoneVoiceController(prisma, realBoundary, undefined);
 
     // 1. Staff proposes outbound call to newly created contact; non-owner ADMIN approves -> outbound MUST refuse 403!
     const prop1 = await ctrl.proposeOutbound(
       { to: '+12125558888', purpose: 'Check-in', businessId: 'biz_s4' },
       'biz_s4',
-      { user: { id: 'usr_staff', role: 'USER' } },
+      { user: { id: 'usr_staff', role: 'USER' } } as never,
     );
     await realBoundary.recordEvidence('biz_s4', prop1.actionId, 'usr_admin');
     await expect(
       ctrl.outbound(
         { to: '+12125558888', purpose: 'Check-in', businessId: 'biz_s4', actionId: prop1.actionId },
         'biz_s4',
-        { user: { id: 'usr_staff', role: 'USER' } },
+        { user: { id: 'usr_staff', role: 'USER' } } as never,
       ),
     ).rejects.toThrow(ForbiddenException);
     expect(twilioSpy).not.toHaveBeenCalled();
@@ -321,13 +321,13 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
     const prop2 = await ctrl.proposeOutbound(
       { to: '+12125558888', purpose: 'Owner approved check-in', businessId: 'biz_s4' },
       'biz_s4',
-      { user: { id: 'usr_staff', role: 'USER' } },
+      { user: { id: 'usr_staff', role: 'USER' } } as never,
     );
     await realBoundary.recordEvidence('biz_s4', prop2.actionId, 'usr_owner');
     const placed = await ctrl.outbound(
       { to: '+12125558888', purpose: 'Owner approved check-in', businessId: 'biz_s4', actionId: prop2.actionId },
       'biz_s4',
-      { user: { id: 'usr_staff', role: 'USER' } },
+      { user: { id: 'usr_staff', role: 'USER' } } as never,
     );
     expect(placed.callSid).toBe('CA_s4');
     expect(twilioSpy).toHaveBeenCalledTimes(1);
@@ -450,19 +450,19 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
     } as never;
 
     // 1. PhoneVoiceController.proposeOutbound caps per member (10) -> 11th returns 429
-    const voiceCtrl = new PhoneVoiceController(prisma, boundary, null);
+    const voiceCtrl = new PhoneVoiceController(prisma, boundary, undefined);
     for (let i = 0; i < 10; i++) {
       await voiceCtrl.proposeOutbound(
         { to: '+12125551234', purpose: `P${i}`, businessId: 'biz_rl' },
         'biz_rl',
-        { user: { id: 'usr_m1', role: 'USER' } },
+        { user: { id: 'usr_m1', role: 'USER' } } as never,
       );
     }
     await expect(
       voiceCtrl.proposeOutbound(
         { to: '+12125551234', purpose: 'P10', businessId: 'biz_rl' },
         'biz_rl',
-        { user: { id: 'usr_m1', role: 'USER' } },
+        { user: { id: 'usr_m1', role: 'USER' } } as never,
       ),
     ).rejects.toMatchObject({ status: 429 });
 
@@ -568,7 +568,7 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       { get: vi.fn(() => makeOversightAllowingTier1()) } as never,
     );
 
-    // 1. Transient Twilio error during effectFn -> proposal transitions to FAILED (not stranded EXECUTED)
+    // 1. Pre-dispatch transient error (effectNotApplied=true) -> proposal transitions to FAILED (retryable)
     await expect(
       boundary.admitGovernedEffect(
         'biz_1',
@@ -576,10 +576,10 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
         { to: '+12125551234', purpose: 'Retry test' },
         { surface: 'PROPOSAL', principalUserId: 'usr_staff', actionId: 'prop_s9' },
         async () => {
-          throw new Error('Twilio upstream 502');
+          throw Object.assign(new Error('Twilio pre-dispatch connect refused'), { effectNotApplied: true });
         },
       ),
-    ).rejects.toThrow('Twilio upstream 502');
+    ).rejects.toThrow('Twilio pre-dispatch connect refused');
     expect(proposalRow.status).toBe('FAILED');
 
     // 2. Bounded retry succeeds once and transitions FAILED -> EXECUTED
@@ -730,15 +730,23 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
 
     await svc.processDueLoops();
 
-    // Approved loop ran once & consumed its proposal
-    expect(proposals.get('prop_due_1')?.status).toBe('EXECUTED');
+    // Approved loop ran once & keeps its standing APPROVED proposal (D-380 R1)
+    expect(proposals.get('prop_due_1')?.status).toBe('APPROVED');
     expect(runCreates.filter((r) => r.loopId === 'loop_ok')).toHaveLength(1);
     expect(loopUpdates.some((u) => u.where.id === 'loop_ok' && u.data.nextRunAt instanceof Date)).toBe(true);
 
-    // Unapproved loop did NOT create a failing run and was disabled with nextRunAt cleared/updated
+    // Unapproved loop did NOT create a failing run, preserved enabled=true, advanced nextRunAt, and flagged stats
     expect(runCreates.filter((r) => r.loopId === 'loop_no_approval')).toHaveLength(0);
     expect(
       loopUpdates.some((u) => u.where.id === 'loop_no_approval' && u.data.enabled === false),
+    ).toBe(false);
+    expect(
+      loopUpdates.some(
+        (u) =>
+          u.where.id === 'loop_no_approval' &&
+          u.data.nextRunAt instanceof Date &&
+          (u.data.stats as Record<string, unknown> | undefined)?.approvalStatus === 'approval_required',
+      ),
     ).toBe(true);
   });
 
@@ -914,9 +922,12 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       { execute: execStage } as never,
       realBoundary,
     );
-    const ingStageRes = await ingStageOrch.execute('ing_stage', 'system');
-    expect(ingStageRes.status).toBe('approved');
-    expect(execStage).toHaveBeenCalledTimes(1);
+    // IA-012 F4: KeyInboxActionExecutorService has no record_payment handler;
+    // message items with record_payment must remain in review (APPROVAL_REQUIRED).
+    await expect(ingStageOrch.execute('ing_stage', 'system')).rejects.toMatchObject({
+      code: 'APPROVAL_REQUIRED',
+    });
+    expect(execStage).not.toHaveBeenCalled();
 
     // 2. Non-stage-only plans (send_reply / create_invoice) refuse APPROVAL_REQUIRED identically on BOTH
     const ingRealItem = {

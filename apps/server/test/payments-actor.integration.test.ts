@@ -474,6 +474,7 @@ beforeAll(async () => {
   const { CrmCommunicationService } = await import('../src/modules/crm/crm-communication.service');
   const { TransactionalEmailService } = await import('../src/modules/notifications/transactional-email.service');
   const { AiOversightService } = await import('../src/modules/ai/ai-oversight.service');
+  const { RoleEngineService } = await import('../src/modules/ai/role-engine.service');
   const { CreditNoteService } = await import('../src/modules/finance/credit-note.service');
   // W7-DRIVE-INTAKE-SCOPE review repair SEC-W7DI-1 (PA-18g): the data-inbox
   // approve route over the real DataInboxService and IngestionOrchestrator,
@@ -551,19 +552,14 @@ beforeAll(async () => {
       { provide: ConnectorIntelligenceService, useValue: {} },
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },
+      RoleEngineService,
+      // IA-012 N3: wire the real AiOversightService over PrismaService and RoleEngineService
+      // so system paths exercise real autonomy policy rather than a constant allow stub.
       {
         provide: AiOversightService,
-        useValue: {
-          resolveApproval: async () => undefined,
-          evaluate: async () => ({
-            allowed: true,
-            requiresQuickConfirm: false,
-            requiresFormalApproval: false,
-            requiresAdminApproval: false,
-            tier: 1,
-            reason: 'test-tier1-allowed',
-          }),
-        },
+        useFactory: (p: InstanceType<typeof PrismaService>, re: InstanceType<typeof RoleEngineService>) =>
+          new AiOversightService(p, {} as any, {} as any, re, {} as any, {} as any),
+        inject: [PrismaService, RoleEngineService],
       },
       { provide: CreditNoteService, useValue: {} },
       // W7-DRIVE-INTAKE-SCOPE review repair (PA-18g): the real data-inbox

@@ -10,7 +10,6 @@ import { KeyInboxActionExecutorService, ActionExecutionResult } from '../key-inb
 import { InboxSuggestedAction } from '../key-inbox/key-inbox.types';
 import { normalizeKeyInboxChannel } from '../key-inbox/key-inbox.constants';
 import { IngestionItemInput } from '../../core/connectors/connector.interface';
-import { isStageOnlyPendingPaymentPlan } from '../key-autonomy/action-boundary/action-envelope';
 import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 /**
@@ -191,17 +190,12 @@ export class IngestionOrchestrator {
         const principalUserId =
           userId && userId !== 'system' && userId !== 'user' ? userId.trim() : null;
         const proposedList = Array.isArray(item.proposedActions) ? item.proposedActions : [];
-        const isPendingPaymentStagingOnly = isStageOnlyPendingPaymentPlan(proposedList);
-        const capability = isPendingPaymentStagingOnly
-          ? 'drive_intake_stage_pending_payment'
-          : 'ingestion_message_execute';
-        const envelopeArgs = isPendingPaymentStagingOnly
-          ? { intakeFileId: item.id, actionCount: proposedList.length }
-          : { itemId: item.id, actionCount: proposedList.length };
+        // IA-012 F4: KeyInboxActionExecutorService has no record_payment handler;
+        // message sources must never auto-approve under drive_intake_stage_pending_payment.
         const admitted = await this.actionBoundary.admitGovernedEffect(
           item.businessId,
-          capability,
-          envelopeArgs,
+          'ingestion_message_execute',
+          { itemId: item.id, actionCount: proposedList.length },
           {
             surface: principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
             principalUserId,

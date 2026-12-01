@@ -556,13 +556,23 @@ export class ApprovalRequestService {
     request: any,
     extra?: Record<string, unknown>,
   ) {
+    // IA-012 N2: do not broadcast full request.payload onto the event bus
+    // (AgentTriggerService subscribes via onAny). Emit only safe identifiers.
+    const rawPayload =
+      request?.payload && typeof request.payload === 'object' && !Array.isArray(request.payload)
+        ? (request.payload as Record<string, unknown>)
+        : null;
+    const contentRequestId =
+      typeof rawPayload?.contentRequestId === 'string' && rawPayload.contentRequestId.trim().length > 0
+        ? rawPayload.contentRequestId.trim()
+        : undefined;
     this.emitter.emit(eventType, {
       businessId,
       approvalRequestId: request.id,
       requestType: request.requestType,
       status: request.status,
       title: request.title,
-      payload: request.payload,
+      ...(contentRequestId ? { contentRequestId } : {}),
       ...extra,
     });
   }
