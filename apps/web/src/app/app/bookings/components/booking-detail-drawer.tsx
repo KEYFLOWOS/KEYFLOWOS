@@ -30,6 +30,8 @@ import type { Booking } from "./bookings-types";
 import { STATUS_STYLE, formatTime, formatFullDate, contactName } from "./bookings-types";
 import { formatAmount } from "../../commerce/utils/commerce-utils";
 import Link from "next/link";
+import { useMemberModuleLevels } from "@/hooks/use-app-layout";
+import { canOpenModule } from "@/lib/nav-config";
 import { googleDeepLinks } from "@/lib/google-deep-links";
 import { TimeLogWidget } from "../../commerce/components/time-log-widget";
 import { buildWhatsAppLink, ownBusinessCountry } from "@/lib/whatsapp";
@@ -210,6 +212,8 @@ export default function BookingDetailDrawer({
     (selectedBooking.status === "COMPLETED" || selectedBooking.status === "CONFIRMED");
 
   const compose = useCompose();
+  // M155 wave review (D-100): Open Client only for a member whose levels open the contact's page (crm).
+  const canOpenClient = canOpenModule(useMemberModuleLevels(), "crm");
   const contactPhone = selectedBooking.contact?.phone;
   const contactEmail = selectedBooking.contact?.email;
   const whatsappLink = contactPhone ? buildWhatsAppLink({ to: contactPhone, country: ownBusinessCountry() }) : null;
@@ -284,13 +288,15 @@ export default function BookingDetailDrawer({
                 <User className="w-3 h-3" />
                 Client
               </div>
-              <Link
-                href={`/app/clients?contact=${selectedBooking.contact.id}`}
-                className="flex items-center gap-1 text-[10px] font-medium transition-colors hover:underline"
-                style={{ color: "hsl(var(--kf-accent2))" }}
-              >
-                Open Client <ExternalLink className="w-2.5 h-2.5" />
-              </Link>
+              {canOpenClient && (
+                <Link
+                  href={`/app/crm/contacts/${encodeURIComponent(selectedBooking.contact.id)}`}
+                  className="flex items-center gap-1 text-[10px] font-medium transition-colors hover:underline"
+                  style={{ color: "hsl(var(--kf-accent2))" }}
+                >
+                  Open Client <ExternalLink className="w-2.5 h-2.5" />
+                </Link>
+              )}
             </div>
             <div className="flex items-center gap-3">
               <div

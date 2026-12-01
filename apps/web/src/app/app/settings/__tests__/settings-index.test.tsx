@@ -88,7 +88,8 @@ describe("NAV-A2: /app/settings is the v1 Settings index", () => {
       { name: "Documents & messages", href: "/app/settings/templates" },
       { name: "Notifications", href: "/app/settings/notifications" },
       { name: "Plan & billing", href: "/app/settings/billing" },
-      { name: "KEY", href: "/app/settings/ai" },
+      // SWP-UI-COPY R2 (orchestrator ruling within D-337): the page is "KEY AI" wherever it is linked.
+      { name: "KEY AI", href: "/app/settings/ai" },
       { name: "My account", href: "/app/settings/profile" },
     ]));
   });

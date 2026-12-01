@@ -28,7 +28,9 @@
  *   browser sweep (e2e/sweep-push-optin.spec.ts), which fakes the ServiceWorkerContainer. Nothing in the app sets it.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { apiGet, apiPost } from '@/lib/api';
+import { apiGet, apiPost, apiPostOnce, getAuthHeaders } from '@/lib/api';
+import { ADMIN_SESSION_KEYS, getStoredToken, refreshAccessToken } from '@/lib/workspace';
+import { tokenSubject } from '@/lib/token-subject';
 
 export type PushStatus =
   /** Reading this device's state. */
@@ -80,6 +82,88 @@ const messageOf = (e: unknown, fallback: string) => (e instanceof Error && e.mes
 async function currentSubscription(): Promise<PushSubscription | null> {
   const reg = await navigator.serviceWorker.getRegistration();
   return reg ? reg.pushManager.getSubscription() : null;
+}
+
+/** How long sign-out waits on releasing the device's push before it goes on without it. */
+export const SIGN_OUT_PUSH_TIMEOUT_MS = 3_000;
+
+/**
+ * FU-PUSH-UNSUBSCRIBE-ON-SIGNOUT (owner ruling D-319, question 44): sign-out releases this device's push, so a shared
+ * device stops getting the member's alerts. Called while the session is still valid (before /identity/logout).
+ *
+ * The server first: POST .../push/unsubscribe removes the caller's own rows for the device's endpoint, in every
+ * business (unsubscribeOwn). Only when it removed one is the browser's subscription removed too; when it removed none
+ * (count 0) the subscription is another member's on a shared device, and when the request failed whose it is is not
+ * known, so in both cases it is left alone. Never throws, and never holds sign-out for more than `timeoutMs`.
+ *
+ * Returns null, at once, when there is nothing to release (no business, a browser without push, or no session to send
+ * it with), so a sign-out on such a device goes on in the same tick, as it did before.
+ */
+export function releaseDevicePushOnSignOut(
+  businessId: string | null,
+  timeoutMs: number = SIGN_OUT_PUSH_TIMEOUT_MS,
+): Promise<void> | null {
+  if (!businessId || !pushSupported()) return null;
+  // Review R1 (MINOR, cross-member): the bound stops sign-out waiting, and it also ends the release. A step that
+  // answers after it (or after the session changed, another member now signed in) must not go on: the unsubscribe
+  // would carry the next member's token and remove their row, and the browser's subscription may be theirs by then.
+  // R2 (review B, MAJOR, security): the unsubscribe is sent once, with the Authorization read now, and aborted at the
+  // bound (apiPostOnce: no 401 -> refresh -> retry, no kf:unauthorized). Through apiPost, a 401 answered near or after
+  // the bound refreshed and retried outside these guards: it wrote this member's rotated tokens over the next member's,
+  // or spent the next member's refresh token and removed their row, or signed them out.
+  // R6 (sweep S1 security review, MINOR): the release goes with the member token (kf_token) when one is stored, as the
+  // logout does (R5): getAuthHeaders() prefers kf_admin_token, so with an admin session on the device the unsubscribe
+  // ran as the admin, removed none of this member's rows, and left their subscription. With no member token, as before.
+  const memberToken = getStoredToken();
+  const authorization = memberToken ? `Bearer ${memberToken}` : getAuthHeaders().Authorization;
+  if (!authorization) return null;
+  const aborter = new AbortController();
+  let timedOut = false;
+  // R2: a change of either session the requests can carry (an admin token, else the member's) is another session.
+  // R5 (review MINOR 2): the member's by the member (the access token's sub), not the token string, so a refresh of
+  // their own token during the release is still them; a token that names no member is theirs only if it is the very
+  // token the release began with. The admin token is compared as it is (any change is someone else's sign-in).
+  const adminAtStart = window.localStorage.getItem(ADMIN_SESSION_KEYS[0]);
+  const memberAtStart = getStoredToken();
+  const subAtStart = tokenSubject(memberAtStart);
+  const sameMember = () => {
+    const now = getStoredToken();
+    if (now === null || memberAtStart === null) return now === memberAtStart;
+    return subAtStart !== null ? tokenSubject(now) === subAtStart : now === memberAtStart;
+  };
+  const stillThisSession = () =>
+    !timedOut && window.localStorage.getItem(ADMIN_SESSION_KEYS[0]) === adminAtStart && sameMember();
+  const release = async () => {
+    const sub = await currentSubscription();
+    if (!sub || !stillThisSession()) return;
+    const unsubscribe = (bearer: string) => apiPostOnce<{ count?: unknown }>({
+      path: `/api/businesses/${encodeURIComponent(businessId)}/push/unsubscribe`,
+      body: { endpoint: sub.endpoint },
+      authorization: bearer,
+      signal: aborter.signal,
+    });
+    let { data: removed, error, status } = await unsubscribe(authorization);
+    // R7 (sweep S1 review, MAJOR): a member token that simply expired got a 401, and the device's push stayed. Sent again
+    // after one refresh, only on the member-token path and while the session is still this member's (a refresh of their
+    // own token keeps their sub; it writes only for them, P240), with the refreshed token, inside the same bound.
+    // Only for a member the token names (subAtStart): an opaque token's refresh is not provably the same member.
+    if (status === 401 && memberToken && subAtStart !== null && stillThisSession()) {
+      const refreshed = await refreshAccessToken().catch(() => false);
+      const now = getStoredToken();
+      if (refreshed && now && stillThisSession()) ({ data: removed, error, status } = await unsubscribe(`Bearer ${now}`));
+    }
+    if (error || typeof removed?.count !== 'number' || removed.count < 1 || !stillThisSession()) return;
+    await sub.unsubscribe();
+  };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<void>((resolve) => {
+    timer = setTimeout(() => {
+      timedOut = true;
+      aborter.abort();
+      resolve();
+    }, timeoutMs);
+  });
+  return Promise.race([release().catch(() => undefined), timeout]).finally(() => clearTimeout(timer));
 }
 
 /** An active service worker registration to subscribe with (the app's worker, /sw.js, registered if it is not yet). */

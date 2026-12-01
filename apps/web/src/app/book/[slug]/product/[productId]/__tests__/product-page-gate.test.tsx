@@ -119,7 +119,8 @@ describe("WEDGE-HIDE-STORE part 2: /book/<slug>/product/<id>", () => {
     expect(screen.queryAllByRole("button", { name: ADD })).toHaveLength(0);
     expect(screen.queryByText("Qty:")).toBeNull();
     expect(document.querySelector('[data-buy-bar]')).toBeNull();
-    await new Promise((r) => setTimeout(r, 50));
+    // P437: the wait runs inside act (settle): a bare timer let CartDrawer's update land outside act under load (M153 CI).
+    await settle();
     expect(storedCart().map((c) => c.id)).toEqual([PRODUCT.id, SERVICE_LINE.id]);
 
     storefront = { storefront: {}, storeCheckout: true };

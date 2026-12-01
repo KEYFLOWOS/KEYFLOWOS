@@ -31,7 +31,7 @@ const navItems: Array<{ href: string; label: string; icon: React.ElementType; de
   { href: "/app/settings/developers", label: "Developers", icon: Code2, description: "API & extensions" },
   { href: "/app/settings/ai-control", label: "AI Control", icon: Brain, description: "AI governance" },
   { href: "/app/settings/autonomy", label: "Autonomy", icon: Bot, description: "KEY autonomy & kill switch" },
-  { href: "/app/settings/ai", label: "L4 AI", icon: Zap, description: "Capacity & authority", module: "operations" },
+  { href: "/app/settings/ai", label: "KEY AI", icon: Zap, description: "Team hours, skills & authority", module: "operations" },
   { href: "/app/settings/privacy", label: "Privacy", icon: Shield, description: "GDPR & forget" },
   { href: "/app/settings/compliance", label: "Compliance", icon: FileCheck, description: "Consent & records" },
   { href: "/app/settings/security", label: "Security", icon: ShieldCheck, description: "Audit & checks" },
@@ -91,6 +91,8 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
               key={item.href}
               href={item.href}
               role="tab"
+              // SWP-UI-COPY R2 (review B): named at phone width too, where the text label is hidden (sm:inline).
+              aria-label={item.label}
               aria-selected={isActive}
               className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 shrink-0 ${
                 isActive

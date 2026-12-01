@@ -1,13 +1,21 @@
-import { BadRequestException, Inject, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { timingSafeStringEqual } from '../security/timing-safe-equal';
 import { createHmac, randomBytes } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
+import { RedisService } from '../redis/redis.service';
+import { generatePkcePair, sealPkceVerifier, unsealPkceVerifier } from '../crypto/oauth-pkce';
 import { getCurrentBusinessId } from '../tenant/tenant-context';
 import { ConnectorRegistryService } from './connector-registry.service';
 import { ConnectorActivityService } from './connector-activity.service';
 import type { ConnectorType } from './connector.interface';
 import type { GmailService } from '../../modules/commerce/gmail.service';
+
+const GOOGLE_SUITE_NONCE_PREFIX = 'oauth:nonce:google-suite:';
+
+function isProductionEnv(): boolean {
+  return (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
+}
 
 interface OAuthState {
   businessId: string;
@@ -26,6 +34,8 @@ interface OAuthState {
    * only its own purpose, so a state is good only where it was minted for.
    */
   purpose: 'google-suite';
+  /** R26: AES-256-GCM sealed RFC 7636 PKCE code_verifier. */
+  pkce?: string;
 }
 
 /**
@@ -128,6 +138,7 @@ export class GoogleSuiteService {
     @Inject(ConnectorRegistryService) private readonly registry: ConnectorRegistryService,
     @Inject(ConnectorActivityService) private readonly activity: ConnectorActivityService,
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
+    @Optional() @Inject(RedisService) private readonly redis?: RedisService,
   ) {}
 
   /** The commerce GmailService (owner rule, pending/confirm binding); 503 when absent. */
@@ -158,6 +169,7 @@ export class GoogleSuiteService {
       for (const sc of SERVICE_SCOPES[s]) scopeSet.add(sc);
     }
 
+    const pkce = generatePkcePair();
     const state: OAuthState = {
       businessId,
       services,
@@ -169,6 +181,7 @@ export class GoogleSuiteService {
       nonce: randomBytes(16).toString('hex'),
       exp: Date.now() + 10 * 60 * 1000,
       purpose: 'google-suite',
+      pkce: sealPkceVerifier(pkce.codeVerifier, this.stateSecret),
     };
     const signed = this.signState(state);
 
@@ -180,14 +193,50 @@ export class GoogleSuiteService {
       access_type: 'offline',
       include_granted_scopes: 'true',
       prompt: 'consent',
+      code_challenge: pkce.codeChallenge,
+      code_challenge_method: pkce.codeChallengeMethod,
       state: signed,
     });
     return `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
   }
 
+  private async claimStateNonce(nonce: string, exp: number): Promise<boolean> {
+    const ttlMs = Math.max(1000, exp - Date.now());
+    if (this.redis) {
+      try {
+        return await this.redis.setNx(`${GOOGLE_SUITE_NONCE_PREFIX}${nonce}`, '1', ttlMs);
+      } catch (err: unknown) {
+        this.logger.error(
+          `Failed to claim Google Suite OAuth nonce in Redis: ${err instanceof Error ? err.message : String(err)}`,
+        );
+        if (isProductionEnv()) {
+          throw new ServiceUnavailableException('OAuth state store unavailable');
+        }
+      }
+    } else if (isProductionEnv()) {
+      throw new ServiceUnavailableException('OAuth state store unavailable');
+    }
+    const now = Date.now();
+    for (const [key, expiresAt] of this.acceptedStateNonces) {
+      if (expiresAt < now) this.acceptedStateNonces.delete(key);
+    }
+    if (this.acceptedStateNonces.has(nonce)) return false;
+    this.acceptedStateNonces.set(nonce, exp);
+    return true;
+  }
+
   async handleCallback(code: string, signedState: string) {
     const state = this.verifyState(signedState);
     if (!state) throw new BadRequestException('Invalid or expired OAuth state');
+    const codeVerifier = state.pkce && this.stateSecret ? unsealPkceVerifier(state.pkce, this.stateSecret) : null;
+    if (!codeVerifier) {
+      throw new BadRequestException('Invalid or expired OAuth state');
+    }
+    const claimed = await this.claimStateNonce(state.nonce, state.exp);
+    if (!claimed) {
+      this.logger.warn('Google Suite OAuth state already used');
+      throw new BadRequestException('Invalid or expired OAuth state');
+    }
     // R0-CMF5 review ST-CMF5-3: this public callback can still carry a tenant
     // (a session plus ?businessId=), which the Prisma tenant extension would
     // write over the state's business. The verified state decides the business;
@@ -218,6 +267,7 @@ export class GoogleSuiteService {
         redirect_uri: this.redirectUri,
         grant_type: 'authorization_code',
         code,
+        code_verifier: codeVerifier,
       }),
     });
     if (!tokenRes.ok) {
@@ -540,16 +590,9 @@ export class GoogleSuiteService {
       ) {
         return null;
       }
-      // R0-CMF5 review 2 SEC-CMF5-R1: single use.
+      // R0-CMF5 review 2 SEC-CMF5-R1 + R26: nonce presence verified here; single-use
+      // claiming runs via claimStateNonce() (Redis setNx with non-prod fallback).
       if (typeof state.nonce !== 'string' || state.nonce.length === 0) return null;
-      for (const [nonce, exp] of this.acceptedStateNonces) {
-        if (exp < now) this.acceptedStateNonces.delete(nonce);
-      }
-      if (this.acceptedStateNonces.has(state.nonce)) {
-        this.logger.warn('Google Suite OAuth state already used');
-        return null;
-      }
-      this.acceptedStateNonces.set(state.nonce, state.exp);
       return state as OAuthState;
     } catch {
       return null;

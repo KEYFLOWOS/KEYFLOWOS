@@ -1,7 +1,23 @@
-import { BadRequestException, Inject, Injectable, OnModuleDestroy , Logger} from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger, OnModuleDestroy, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { RedisService } from '../../core/redis/redis.service';
 import { isTokenEncrypted } from '../../core/crypto/token-crypto';
 import { safeInterval } from '../../core/scheduling/safe-interval';
+
+const SOCIAL_OAUTH_STATE_PREFIX = 'oauth:social:state:';
+const SOCIAL_OAUTH_TTL_SECONDS = 10 * 60;
+
+export interface SocialOAuthSession {
+  state: string;
+  codeVerifier?: string;
+  platform: string;
+  businessId: string;
+  createdAt: number;
+}
+
+function isProductionEnv(): boolean {
+  return (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
+}
 
 const ENV_CREDENTIAL_MAP: Record<string, { idKey: string; secretKey: string }> = {
   FACEBOOK: { idKey: 'FACEBOOK_APP_ID', secretKey: 'FACEBOOK_APP_SECRET' },
@@ -27,11 +43,14 @@ export const SOCIAL_CREDENTIAL_CIPHERTEXT = 'SOCIAL_CREDENTIAL_CIPHERTEXT';
 @Injectable()
 export class SocialConnectionsService implements OnModuleDestroy {
   private readonly logger = new Logger(SocialConnectionsService.name);
-  private oauthSessions = new Map<string, { state: string; codeVerifier?: string; platform: string; businessId: string; createdAt: number }>();
+  private oauthSessions = new Map<string, SocialOAuthSession>();
 
   private sessionCleanupInterval: ReturnType<typeof setInterval> | null = null;
 
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Optional() @Inject(RedisService) private readonly redis?: RedisService,
+  ) {
     this.sessionCleanupInterval = safeInterval('SocialConnectionsService', 5 * 60 * 1000, () => this.cleanExpiredSessions(), this.logger);
   }
 
@@ -45,20 +64,55 @@ export class SocialConnectionsService implements OnModuleDestroy {
   private cleanExpiredSessions() {
     const now = Date.now();
     for (const [key, session] of this.oauthSessions) {
-      if (now - session.createdAt > 10 * 60 * 1000) {
+      if (now - session.createdAt > SOCIAL_OAUTH_TTL_SECONDS * 1000) {
         this.oauthSessions.delete(key);
       }
     }
   }
 
-  storeOAuthSession(state: string, data: { codeVerifier?: string; platform: string; businessId: string }) {
-    this.oauthSessions.set(state, { state, ...data, createdAt: Date.now() });
+  async storeOAuthSession(state: string, data: { codeVerifier?: string; platform: string; businessId: string }): Promise<void> {
+    const session: SocialOAuthSession = { state, ...data, createdAt: Date.now() };
+    if (this.redis) {
+      try {
+        await this.redis.setex(`${SOCIAL_OAUTH_STATE_PREFIX}${state}`, SOCIAL_OAUTH_TTL_SECONDS, JSON.stringify(session));
+        return;
+      } catch (err: unknown) {
+        this.logger.error(
+          `Failed to persist social OAuth session in Redis: ${err instanceof Error ? err.message : String(err)}`,
+        );
+        if (isProductionEnv()) {
+          throw new ServiceUnavailableException('OAuth session store unavailable');
+        }
+      }
+    } else if (isProductionEnv()) {
+      throw new ServiceUnavailableException('OAuth session store unavailable');
+    }
+    this.oauthSessions.set(state, session);
   }
 
-  consumeOAuthSession(state: string) {
+  async consumeOAuthSession(state: string): Promise<SocialOAuthSession | null> {
+    if (this.redis) {
+      try {
+        const raw = await this.redis.getDel(`${SOCIAL_OAUTH_STATE_PREFIX}${state}`);
+        if (!raw) return null;
+        return JSON.parse(raw) as SocialOAuthSession;
+      } catch (err: unknown) {
+        this.logger.error(
+          `Failed to consume social OAuth session from Redis: ${err instanceof Error ? err.message : String(err)}`,
+        );
+        if (isProductionEnv()) {
+          throw new ServiceUnavailableException('OAuth session store unavailable');
+        }
+      }
+    } else if (isProductionEnv()) {
+      throw new ServiceUnavailableException('OAuth session store unavailable');
+    }
     const session = this.oauthSessions.get(state);
     if (session) this.oauthSessions.delete(state);
-    return session || null;
+    if (!session || Date.now() - session.createdAt > SOCIAL_OAUTH_TTL_SECONDS * 1000) {
+      return null;
+    }
+    return session;
   }
 
   async listConnections(businessId: string) {

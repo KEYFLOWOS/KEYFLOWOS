@@ -316,7 +316,8 @@ export function chatBodyText(body: string): string {
  * What an accountant-export answer means:
  *   - "sent": POST .../accountant-export/email answered 2xx;
  *   - "no-mail-sender": the same route on a stack with no mail sender (the CI
- *     stack: 400 'Email sender is not configured', or the R0-07 503);
+ *     stack: its documented 400 'Email sender is not configured'; the route
+ *     sends no 503, so a 503 is a service in front of it, "wrong", P348 R3);
  *   - "zip": GET .../accountant-export.zip answered 200, or POST
  *     .../accountant-export answered 2xx (a signed download URL);
  *   - "wrong": anything else (a missing period, a server error).
@@ -327,7 +328,7 @@ export function accountantExportAnswer(path: string, status: number, body: strin
   const ok = status >= 200 && status < 300;
   if (/\/accountant-export\/email$/.test(path)) {
     if (ok) return "sent";
-    if ((status === 400 && /email sender is not configured/i.test(body)) || status === 503) return "no-mail-sender";
+    if (status === 400 && /email sender is not configured/i.test(body)) return "no-mail-sender";
     return "wrong";
   }
   if (/\/accountant-export\.zip$/.test(path)) return status === 200 ? "zip" : "wrong";

@@ -9,11 +9,8 @@ import {
   ContactNote,
   ContactTask,
 } from "@/components/contacts";
-import type { HealthMetrics } from "@/components/contacts/contact-health-score";
-import type { JourneyMilestone } from "@/components/contacts/relationship-timeline";
-import type { ConversationContextData } from "@/components/contacts/conversation-context";
 import type { AiInsight } from "@/components/contacts/ai-copilot";
-import type { ContactInsightSnapshot, CrossJourneyResponse } from "@/lib/client";
+import type { ContactInsightSnapshot } from "@/lib/client";
 
 export interface PipelineDetailPanelProps {
   contact: ContactDetailData | null;
@@ -25,10 +22,6 @@ export interface PipelineDetailPanelProps {
   onRetryDetail?: () => void;
   isPinned: boolean;
   contactName: string;
-  healthMetrics: HealthMetrics | null;
-  journeyMilestones: JourneyMilestone[];
-  crossJourney?: CrossJourneyResponse | null;
-  conversationContext: ConversationContextData | null;
   aiInsight: AiInsight | null;
   aiInsightLoading: boolean;
   insightSnapshot: ContactInsightSnapshot | null;
@@ -48,7 +41,6 @@ export interface PipelineDetailPanelProps {
   onDelete: () => void;
   onLogEvent: (type: string, description?: string) => Promise<void>;
   onGenerateAiInsight: () => Promise<void>;
-  onRefreshConversationContext: () => Promise<void>;
   onClose?: () => void;
   relatedContacts?: Array<{ id: string; firstName?: string | null; lastName?: string | null; email?: string | null; status?: string | null; jobTitle?: string | null }>;
   onSelectRelatedContact?: (contactId: string) => void;
@@ -69,10 +61,6 @@ function PipelineDetailPanelInner({
   customFieldValues,
   isPinned,
   contactName: _contactName,
-  healthMetrics,
-  journeyMilestones,
-  crossJourney,
-  conversationContext,
   aiInsight,
   aiInsightLoading,
   insightSnapshot,
@@ -92,7 +80,6 @@ function PipelineDetailPanelInner({
   onDelete,
   onLogEvent,
   onGenerateAiInsight,
-  onRefreshConversationContext,
   onClose,
   relatedContacts,
   onSelectRelatedContact,
@@ -144,10 +131,6 @@ function PipelineDetailPanelInner({
         onDelete={onDelete}
         onLogEvent={onLogEvent}
         onClose={onClose}
-        healthMetrics={healthMetrics}
-        journeyMilestones={journeyMilestones}
-        crossJourney={crossJourney}
-        conversationContext={conversationContext}
         aiInsight={aiInsight}
         aiInsightLoading={aiInsightLoading}
         insightSnapshot={insightSnapshot}
@@ -155,7 +138,6 @@ function PipelineDetailPanelInner({
         onRecomputeInsight={onRecomputeInsight}
         revenueSummary={revenueSummary ?? null}
         onGenerateAiInsight={onGenerateAiInsight}
-        onRefreshConversationContext={onRefreshConversationContext}
         relatedContacts={relatedContacts}
         onSelectRelatedContact={onSelectRelatedContact}
         invoices={invoices}

@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { db, skipTenantIsolation } from '@keyflow/db';
 import { AuthorityInventoryService } from '../src/core/authority/authority-inventory.service';
+import { sqlLikePrefix } from './helpers/sql-like.js';
 
 /**
  * The classifiers against a real database.
@@ -48,8 +49,8 @@ afterAll(async () => {
   await db.jobRole.deleteMany(skipTenantIsolation({ where: { businessId } }));
   await db.orgUnit.deleteMany(skipTenantIsolation({ where: { businessId } }));
   await db.membership.deleteMany(skipTenantIsolation({ where: { businessId } }));
-  await db.$executeRawUnsafe(`DELETE FROM businesses WHERE name LIKE '${P}%'`);
-  await db.$executeRawUnsafe(`DELETE FROM users WHERE email LIKE '${P}%'`);
+  await db.$executeRawUnsafe(`DELETE FROM businesses WHERE name LIKE ${sqlLikePrefix(P)}`);
+  await db.$executeRawUnsafe(`DELETE FROM users WHERE email LIKE ${sqlLikePrefix(P)}`);
 });
 
 describe('grantor classifier', () => {
@@ -164,12 +165,50 @@ describe('classifiers page past the default take cap', () => {
     // defaultTakeExtension caps unbounded findMany at 1000. This does not seed 1000
     // rows — it asserts the classifier's own paging terminates on an EMPTY page by
     // checking it sees every row across more than one page boundary.
-    const before = (await service.classifyStaleCopies()).length;
-    expect(before).toBeGreaterThan(0);
+    // Scope stability comparison to this suite's own businessId so sibling suites
+    // running concurrently in the shared DB cannot flake the global row count.
+    const beforeMine = (await service.classifyStaleCopies()).filter(
+      (f) => f.businessId === businessId,
+    );
+    expect(beforeMine.length).toBeGreaterThan(0);
+    expect(beforeMine.some((f) => f.membershipId === ownerMembershipId)).toBe(true);
 
     const again = await service.classifyStaleCopies();
-    expect(again.length).toBe(before); // stable, not cursor-drifting
+    const againMine = again.filter((f) => f.businessId === businessId);
+    expect(againMine.map((f) => f.membershipId)).toEqual(
+      beforeMine.map((f) => f.membershipId),
+    ); // stable, not cursor-drifting
     expect(new Set(again.map((f) => f.membershipId)).size).toBe(again.length); // no dupes
+  });
+
+  it('holds its own rows steady while another tenant gains a membership between sweeps', async () => {
+    // The deterministic form of what a parallel suite does in the shared database:
+    // a membership in a DIFFERENT business appears between two sweeps. The sweep is
+    // global by design, so its total moves; nothing about this suite's rows may.
+    const first = await service.classifyStaleCopies();
+    const firstMine = first.filter((f) => f.businessId === businessId);
+    expect(firstMine.length).toBeGreaterThan(0);
+
+    const sibling = await db.user.create({ data: { email: `${P}sibling@test.local`, name: `${P}sibling`, role: 'USER' } });
+    const siblingBiz = await db.business.create({ data: { name: `${P}sibling`, ownerId: sibling.id } });
+    try {
+      const foreign = await db.membership.create(
+        skipTenantIsolation({ data: { userId: sibling.id, businessId: siblingBiz.id, role: 'OWNER' } }),
+      );
+
+      const second = await service.classifyStaleCopies();
+      const secondMine = second.filter((f) => f.businessId === businessId);
+
+      // The other tenant's row is swept (the inventory is not silently tenant-scoped)...
+      expect(first.some((f) => f.membershipId === foreign.id)).toBe(false);
+      expect(second.find((f) => f.membershipId === foreign.id)?.businessId).toBe(siblingBiz.id);
+      // ...and this suite's findings are the same rows, same order, same classes.
+      expect(secondMine).toEqual(firstMine);
+      expect(new Set(second.map((f) => f.membershipId)).size).toBe(second.length);
+    } finally {
+      await db.membership.deleteMany(skipTenantIsolation({ where: { businessId: siblingBiz.id } }));
+      await db.$executeRawUnsafe(`DELETE FROM businesses WHERE id = '${siblingBiz.id}'`);
+    }
   });
 });
 

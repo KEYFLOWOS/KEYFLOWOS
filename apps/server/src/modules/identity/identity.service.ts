@@ -142,8 +142,22 @@ const roleRank = (role: string) => ROLE_RANK[role] ?? 0;
  * FU-CASE-STUDY-REVENUE (P139, D-100): caseStudies is omitted from every
  * Business projection (sanitizeBusiness) and written exclusively by
  * CaseStudyService, so the profile PATCH refuses it as well.
+ *
+ * Wave M158 (S3-E11 + S2-E8, plus M154 S2-E4 + S3-E7): authorityMatrix,
+ * healthcarePrivacy, meetingSecretaryStore, and relationshipCrmStore are
+ * server-owned governance/privacy stores omitted from sanitizeBusiness and
+ * mutated exclusively under lockBusinessMeta through their guarded services.
  */
-export const PROFILE_PATCH_RESERVED_META_KEYS = ['whatsapp', 'ga4', 'gsc', 'caseStudies'] as const;
+export const PROFILE_PATCH_RESERVED_META_KEYS = [
+  'whatsapp',
+  'ga4',
+  'gsc',
+  'caseStudies',
+  'authorityMatrix',
+  'healthcarePrivacy',
+  'meetingSecretaryStore',
+  'relationshipCrmStore',
+] as const;
 
 /** The 400 code updateBusiness answers a metaData bag naming a reserved key with. */
 export const BUSINESS_METADATA_KEY_RESERVED = 'BUSINESS_METADATA_KEY_RESERVED';

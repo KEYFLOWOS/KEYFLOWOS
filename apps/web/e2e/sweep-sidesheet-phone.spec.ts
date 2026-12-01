@@ -102,23 +102,36 @@ function panelOf(dialog: Locator): Locator {
 
 type Box = { x: number; y: number; width: number; height: number };
 
-/** The panel's box once it has stopped moving (two reads 150ms apart agree). */
+/**
+ * How far a box may move between two reads and still count as not moving, and how many such steps in a row (P432).
+ * A spring eases its last pixel by tenths per read and then rests exactly (framer snaps at rest), so "not moving" is
+ * no movement at all, twice running: 0.5 px once let SSB-01 measure a sheet 1 px short of the bottom.
+ */
+const STILL = { tolerance: 0.01, steps: 2 };
+
+/** Whether the last `STILL.steps` steps of `reads` each moved less than `STILL.tolerance` on every side. */
+function isStill(reads: Array<Box | null>): boolean {
+  if (reads.length < STILL.steps + 1) return false;
+  const tail = reads.slice(-(STILL.steps + 1));
+  if (tail.some((b) => !b)) return false;
+  return tail.slice(1).every((now, i) =>
+    (["x", "y", "width", "height"] as const).every((k) => Math.abs(now![k] - tail[i]![k]) < STILL.tolerance),
+  );
+}
+
+/** The panel's box once it has stopped moving (isStill over reads 150ms apart). */
 async function settledBox(panel: Locator): Promise<Box> {
-  let last: Box | null = null;
-  let settled: Box | null = null;
+  const reads: Array<Box | null> = [];
   await expect
     .poll(
       async () => {
-        const now = await panel.boundingBox();
-        const same = !!now && !!last && ["x", "y", "width", "height"].every((k) => Math.abs(now[k as keyof Box] - last![k as keyof Box]) < 0.5);
-        last = now;
-        if (same) settled = now;
-        return same;
+        reads.push(await panel.boundingBox());
+        return isStill(reads);
       },
       { message: "the sheet stops moving", intervals: [150], timeout: 10_000 },
     )
     .toBe(true);
-  return settled as unknown as Box;
+  return reads[reads.length - 1] as Box;
 }
 
 /** The DoD: the panel, its title and its Close button are inside the viewport; nothing scrolls sideways; no hydration error. */
@@ -156,6 +169,20 @@ async function expectOnScreen(page: Page, dialog: Locator, hydration: string[]) 
   expect(sideways.scrollWidth, `no sideways page scroll (${JSON.stringify(sideways)})`).toBeLessThanOrEqual(sideways.clientWidth + 1);
   expect(hydration, "no hydration error").toEqual([]);
 }
+
+/**
+ * SSB-00 (P432, the merge-queue flake of 2026-11-30): a spring's tail is not "still". The sheet slides in on a spring
+ * that eases out over its last pixel, moving under 0.5 px per 150 ms while still short of where it rests, so SSB-01
+ * measured 810.9 for a bottom of 812 at 375x812 and failed. Pure: no browser.
+ */
+test("SSB-00 RED-BEFORE: a sheet still easing its last pixel is not still; one that has stopped is", () => {
+  const at = (y: number): Box => ({ x: 0, y, width: 375, height: 697 });
+  // A spring's tail: 112.0 -> 113.6 -> 114.4 -> 114.8 ... -> 115 (bottom 812), then at rest.
+  const easing = [at(112.0), at(113.6), at(114.4), at(114.8)];
+  expect(isStill(easing), "a box still moving (0.4 px a read) is not still").toBe(false);
+  const resting = [...easing, at(115), at(115), at(115)];
+  expect(isStill(resting), "a box that has stopped is still").toBe(true);
+});
 
 for (const width of [375, 768, 1024, 1440]) {
   test.describe(`at ${width}px`, () => {

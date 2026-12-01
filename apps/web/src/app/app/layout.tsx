@@ -106,6 +106,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
             setUserMenuOpen={layout.setUserMenuOpen}
             userMenuRef={layout.userMenuRef}
             handleLogout={layout.handleLogout}
+            signingOut={layout.signingOut}
             moduleLevels={layout.moduleLevels}
           />
           {/* SWP-REMOVED-MEMBER-NOTICE: a member who lost access to a business is told so, by name, until they dismiss it. */}
@@ -113,7 +114,10 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
           <div className="px-3 md:px-6 pt-1">
             <OriginAwareBreadcrumbs />
           </div>
-          <div data-scroll-root="app" className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 md:p-6 pb-28 md:pb-6">
+          {/* FU-SHELL-BOTTOM-PADDING R2 (review A): below md the bottom navigation is raised by the safe-area inset
+              (mobile-bottom-nav-v2.tsx pads by it), so the page's end clears it by the same inset: 7rem plus
+              env(safe-area-inset-bottom). */}
+          <div data-scroll-root="app" className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 md:p-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-6">
             <PageTransition>{children}</PageTransition>
           </div>
         </main>
@@ -136,6 +140,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         isAdminUser={layout.isAdminUser}
         setKfStoreOpen={layout.setKfStoreOpen}
         handleLogout={layout.handleLogout}
+        signingOut={layout.signingOut}
       />
 
       <MobileBottomNavV2

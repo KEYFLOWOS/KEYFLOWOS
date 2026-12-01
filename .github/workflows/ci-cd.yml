@@ -67,7 +67,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/lint-rules-upgrade.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/server-tests-typed.spec.mjs scripts/ci/server-tests-typed-r2.spec.mjs scripts/ci/server-tests-typed-r3.spec.mjs scripts/ci/web-types-gaps.spec.mjs scripts/ci/e2e-specs-honesty.spec.mjs scripts/ci/playwright-spec-census.spec.mjs scripts/ci/playwright-spec-census-r2.spec.mjs scripts/ci/playwright-spec-census-r3.spec.mjs scripts/ci/playwright-spec-census-r4.spec.mjs scripts/ci/playwright-spec-census-r5.spec.mjs scripts/ci/playwright-spec-census-r6.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/ci/agent-control-wave.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/lint-rules-upgrade.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/server-tests-typed.spec.mjs scripts/ci/server-tests-typed-r2.spec.mjs scripts/ci/server-tests-typed-r3.spec.mjs scripts/ci/web-types-gaps.spec.mjs scripts/ci/e2e-specs-honesty.spec.mjs scripts/ci/playwright-spec-census.spec.mjs scripts/ci/playwright-spec-census-r2.spec.mjs scripts/ci/playwright-spec-census-r3.spec.mjs scripts/ci/playwright-spec-census-r4.spec.mjs scripts/ci/playwright-spec-census-r5.spec.mjs scripts/ci/playwright-spec-census-r6.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/ci/deploy-production-workflow.spec.mjs scripts/ci/agent-control-wave.spec.mjs scripts/ci/v2-beta-convergence-plan.spec.mjs scripts/ci/verify-journey-maps.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Check Playwright spec census
         run: |
@@ -154,9 +154,11 @@ jobs:
       # (DEPLOYED only on status ok, API reachable, new commit). Runs the real
       # script against stand-ins for docker, curl, sleep and free: no network,
       # no docker. Same command as `pnpm test:deploy`; explicit file, no env
-      # (see the step above).
+      # (see the step above). scripts/deploy-by-key.sh, the forced command of
+      # the production deploy key, is run the same way against a stand-in
+      # deploy.sh: two requests accepted, everything else refused.
       - name: Deploy script contract
-        run: node --test scripts/tests/deploy-sh.spec.mjs
+        run: node --test scripts/tests/deploy-sh.spec.mjs scripts/tests/deploy-by-key.spec.mjs
 
   # Lint is a DEBT RATCHET, and nothing depends on it.
   #
@@ -657,9 +659,12 @@ jobs:
           e2e/sweep-public-quote.spec.ts
           e2e/sweep-push-optin.spec.ts
           e2e/sweep-sheet-dialog-a11y.spec.ts
+          e2e/sweep-shell-bottom-clearance.spec.ts
           e2e/sweep-sidesheet-phone.spec.ts
           e2e/sweep-studio-scope.spec.ts
+          e2e/sweep-public-site.spec.ts
           e2e/sweep-wa-inbound-capture.spec.ts
+          e2e/ui-copy.spec.ts
         env:
           # The standalone server (.next/standalone/apps/web/server.js) on 0.0.0.0
           # and E2E_PORT (5000): playwright.config.ts webServerCommand.

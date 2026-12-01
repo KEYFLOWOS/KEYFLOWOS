@@ -1,19 +1,19 @@
-wave_branch: "wave/v1-wave-m151"
-reviewed_head: "16470b0c17f5b0974f3bb54c98c3254774c68d09"
+wave_branch: "wave/v1-wave-m189"
+reviewed_head: "2458d20323f39d490766efe779de2ec354696918"
 control_room_issue: 273
 packets:
-  - "P421"
-  - "P262"
-  - "P270"
+  - "V1-W11-STOREFRONT-PAYPAL-LIST"
+  - "V1-SEND-TO-ACCOUNTANT"
 return_comments:
-  - 7271370286
+  - 7253353674
+  - 7252415446
   - 7269617773
 reviews:
-  - reviewer_id: "claude-wave-m151-security"
+  - reviewer_id: "claude-wave-m189-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "16470b0c17f5b0974f3bb54c98c3254774c68d09"
-  - reviewer_id: "claude-wave-m151-correctness"
+    reviewed_sha: "2458d20323f39d490766efe779de2ec354696918"
+  - reviewer_id: "claude-wave-m189-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "16470b0c17f5b0974f3bb54c98c3254774c68d09"
+    reviewed_sha: "2458d20323f39d490766efe779de2ec354696918"

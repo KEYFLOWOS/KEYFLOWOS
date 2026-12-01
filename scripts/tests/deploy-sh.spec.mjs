@@ -42,6 +42,13 @@
  *   DSH-R*  `deploy.sh <ref>` from a box whose deploy.sh differs from the
  *           ref's: after the checkout the ref's deploy.sh is run (once),
  *           so its preflight and health wait apply on that deploy.
+ *   DSH-E*  DEPLOY_EXPECT_SHA (set by scripts/deploy-by-key.sh to the commit
+ *           the owner approved): a ref, or with no ref the checkout, that is
+ *           not exactly that commit is refused before the checkout, the
+ *           backup, the build and the restart, naming both short SHAs; the
+ *           refusal also holds in the re-run of the ref's own copy started by
+ *           an older deploy.sh that has no such check. Unset or empty, nothing
+ *           changes.
  *   DSH-S*  the script's mirror of the server rules is pinned to the server
  *           source: its built-in placeholder list equals env.ts's Set, its S3
  *           keys equal env.ts's required group, and main.ts still requires
@@ -692,6 +699,107 @@ test('[DSH-R4] a run that is already a re-run never goes on with a copy that is 
     assert.match(result.out, /deploy\.sh/);
     assert.deepEqual(lines(sb, 'docker.log'), [], `docker was called:\n${result.out}`);
     assert.doesNotMatch(result.out, /DEPLOYED/);
+  }));
+
+// ---------------------------------------------------------------------------
+// DSH-E: DEPLOY_EXPECT_SHA, the one commit a run may deploy
+// ---------------------------------------------------------------------------
+//
+// The approval workflow asks the server for one commit: the head of main the
+// owner approved. deploy.sh fetches `main` by name, so without this a main
+// that moved after the approval would ship unapproved code.
+
+const NOT_THE_COMMIT = 'a'.repeat(40);
+
+/** Refused for the commit: exit 1, both short SHAs named, and nothing built, backed up, started or probed. */
+function assertRefusedForCommit(sb, result, { got, want }) {
+  assert.equal(result.code, 1, result.out);
+  assert.match(result.out, /FAILED: [^\n]*DEPLOY_EXPECT_SHA/, result.out);
+  assert.ok(result.out.includes(got.slice(0, 12)), `the commit found (${got.slice(0, 12)}) is not named:\n${result.out}`);
+  assert.ok(result.out.includes(want.slice(0, 12)), `the commit expected (${want.slice(0, 12)}) is not named:\n${result.out}`);
+  assert.deepEqual(lines(sb, 'docker.log'), [], `docker was called before the refusal:\n${result.out}`);
+  assert.deepEqual(lines(sb, 'curl.log'), [], result.out);
+  assert.doesNotMatch(result.out, /DEPLOYED/);
+}
+
+test('[DSH-E1] DEPLOY_EXPECT_SHA equal to the fetched ref deploys it', () =>
+  withBox({ envFile: BASE_ENV, boxScript: REAL_DEPLOY_SH, refScript: REAL_DEPLOY_SH }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const result = await runDeploy(sb, { args: ['next'], relative: true, env: { DEPLOY_EXPECT_SHA: sb.next } });
+    assert.equal(result.code, 0, result.out);
+    assert.match(result.out, new RegExp(`DEPLOYED — /healthz reports ${sb.commit}`));
+    assert.equal(git(sb.root, ['rev-parse', 'HEAD']), sb.next);
+  }));
+
+test('[DSH-E2] a ref that is not DEPLOY_EXPECT_SHA is refused before the checkout, the backup and the build', () =>
+  withBox({ envFile: BASE_ENV, boxScript: REAL_DEPLOY_SH, refScript: REAL_DEPLOY_SH }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const before = git(sb.root, ['rev-parse', 'HEAD']);
+    const result = await runDeploy(sb, { args: ['next'], relative: true, env: { DEPLOY_EXPECT_SHA: before } });
+    assertRefusedForCommit(sb, result, { got: sb.next, want: before });
+    assert.equal(git(sb.root, ['rev-parse', 'HEAD']), before, 'the box checkout must not move when the ref is refused');
+    assert.equal(count(result.out, REEXEC_NOTICE), 0, result.out);
+  }));
+
+test('[DSH-E3] with no ref, a checkout that is not DEPLOY_EXPECT_SHA is refused before the backup and the build', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const head = git(sb.root, ['rev-parse', 'HEAD']);
+    const result = await runDeploy(sb, { env: { DEPLOY_EXPECT_SHA: NOT_THE_COMMIT } });
+    assertRefusedForCommit(sb, result, { got: head, want: NOT_THE_COMMIT });
+    const ok = await runDeploy(sb, { env: { DEPLOY_EXPECT_SHA: head } });
+    assert.equal(ok.code, 0, ok.out);
+    assert.match(ok.out, /DEPLOYED/);
+  }));
+
+/**
+ * What a box copy from before DEPLOY_EXPECT_SHA does with a ref: fetch,
+ * check out, then run the ref's own deploy.sh with no ref (DEPLOY_REEXEC).
+ */
+const OLD_BOX_DEPLOY_SH = `#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "\${BASH_SOURCE[0]}")/.."
+git fetch -q origin "$1"
+git checkout -q -B "$1" FETCH_HEAD
+printf '==> re-running the checked-out copy\\n'
+export DEPLOY_REEXEC=1
+exec bash scripts/deploy.sh
+`;
+
+test('[DSH-E4] the refusal survives the re-run: an older box copy checks the ref out, and the ref\'s own deploy.sh still refuses', () =>
+  withBox({ envFile: BASE_ENV, boxScript: OLD_BOX_DEPLOY_SH, refScript: REAL_DEPLOY_SH }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const result = await runDeploy(sb, { args: ['next'], relative: true, env: { DEPLOY_EXPECT_SHA: NOT_THE_COMMIT } });
+    assert.equal(count(result.out, REEXEC_NOTICE), 1, result.out);
+    assertRefusedForCommit(sb, result, { got: sb.next, want: NOT_THE_COMMIT });
+  }));
+
+test('[DSH-E5] after the re-run, DEPLOY_EXPECT_SHA equal to the ref still deploys', () =>
+  withBox({ envFile: BASE_ENV, boxScript: OLD_BOX_DEPLOY_SH, refScript: REAL_DEPLOY_SH }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const result = await runDeploy(sb, { args: ['next'], relative: true, env: { DEPLOY_EXPECT_SHA: sb.next } });
+    assert.equal(result.code, 0, result.out);
+    assert.match(result.out, new RegExp(`DEPLOYED — /healthz reports ${sb.commit}`));
+  }));
+
+test('[DSH-E6] a DEPLOY_EXPECT_SHA that is not a full lowercase commit SHA is refused, never read as a prefix or a ref', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const head = git(sb.root, ['rev-parse', 'HEAD']);
+    for (const bad of [head.slice(0, 12), head.toUpperCase(), 'HEAD', 'main', `${head} `, `${head}\n`, `${head}x`]) {
+      const result = await runDeploy(sb, { env: { DEPLOY_EXPECT_SHA: bad } });
+      assert.equal(result.code, 1, `${JSON.stringify(bad)}: ${result.out}`);
+      assert.match(result.out, /FAILED: DEPLOY_EXPECT_SHA must be a full 40-character lowercase commit SHA/, result.out);
+      assert.deepEqual(lines(sb, 'docker.log'), [], `docker was called for ${JSON.stringify(bad)}:\n${result.out}`);
+    }
+  }));
+
+test('[DSH-E7] an empty DEPLOY_EXPECT_SHA constrains nothing', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const result = await runDeploy(sb, { env: { DEPLOY_EXPECT_SHA: '' } });
+    assert.equal(result.code, 0, result.out);
+    assert.match(result.out, /DEPLOYED/);
   }));
 
 // ---------------------------------------------------------------------------

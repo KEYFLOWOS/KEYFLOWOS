@@ -142,10 +142,13 @@ async function fetchWithRefresh(url: string, init: RequestInit): Promise<Respons
       // sign in again; the retry is a no-op rather than a fix.
       const headers = buildHeaders(init.headers);
       const { Authorization } = getAuthHeaders();
-      // Unconditional set/delete: refreshAccessToken() only returns true after
-      // writing a token, so the absent case is unreachable today — but keeping
-      // the delete means a future change to that contract degrades to an
-      // unauthenticated retry rather than silently replaying a stale header.
+      // Unconditional set/delete. refreshAccessToken() returns true after writing
+      // a token, and also (P240 R1/R2) when another tab of the same user stored
+      // its rotated pair first, in which case it wrote nothing and the stored
+      // token is that tab's: the retry is re-stamped from storage either way. A
+      // stored token can be absent by then (a sign-out in another tab): the
+      // delete makes that an unauthenticated retry rather than a replay of the
+      // stale header.
       if (Authorization) headers.set("Authorization", Authorization);
       else headers.delete("Authorization");
       res = await fetchWithTimeout(url, { ...init, headers });
@@ -214,6 +217,41 @@ export async function apiPost<T>({ path, body, init }: FetchOptions): Promise<Ap
     warnUnreachable(error);
     const message = error instanceof Error ? error.message : "Network error";
     return { data: null, error: message };
+  }
+}
+
+/**
+ * P241 R2 (review B, MAJOR, security): one POST, sent once with the Authorization it is given (read by the caller when
+ * its work started) and the caller's own AbortSignal. Unlike apiPost there is no 401 -> refresh -> retry, no retry on a
+ * network error or timeout, and no kf:unauthorized or plan-limit event: a 401 is a plain failure. For work that must
+ * act only on the session it began in (the sign-out push release), where a refresh or a retry after the session ended
+ * would read, spend or overwrite the next member's tokens.
+ */
+export async function apiPostOnce<T>({ path, body, authorization, signal }: {
+  path: string;
+  body: unknown;
+  authorization: string;
+  signal?: AbortSignal;
+}): Promise<ApiResponse<T>> {
+  const refused = unsendableRequest(path, body);
+  if (refused) return refused;
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: authorization },
+      body: JSON.stringify(body),
+      signal,
+    });
+    const data: unknown = await res.json().catch(() => null);
+    if (!res.ok) {
+      const message = data && typeof data === "object" && typeof (data as { message?: unknown }).message === "string"
+        ? (data as { message: string }).message
+        : res.statusText || "Request failed";
+      return { data: null, error: message, status: res.status };
+    }
+    return { data: data as T, error: null };
+  } catch (error: unknown) {
+    return { data: null, error: error instanceof Error ? error.message : "Network error" };
   }
 }
 

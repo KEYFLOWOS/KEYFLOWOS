@@ -3,11 +3,37 @@ import { PrismaModule } from '../../core/prisma/prisma.module';
 import { AuthModule } from '../../core/auth/auth.module';
 import { GovernanceController } from './governance.controller';
 import { GovernanceService } from './governance.service';
+import { AuthorityMatrixController } from './authority-matrix.controller';
+import { AuthorityMatrixService } from './authority-matrix.service';
+import { HealthcarePrivacyController } from './healthcare-privacy.controller';
+import { HealthcarePrivacyService } from './healthcare-privacy.service';
+import { MeetingSecretaryController } from './meeting-secretary.controller';
+import { MeetingSecretaryService } from './meeting-secretary.service';
+import { RelationshipCrmController } from './relationship-crm.controller';
+import { RelationshipCrmService } from './relationship-crm.service';
 
 @Module({
   imports: [PrismaModule, AuthModule],
-  controllers: [GovernanceController],
-  providers: [GovernanceService],
-  exports: [GovernanceService],
+  controllers: [
+    GovernanceController,
+    AuthorityMatrixController,
+    HealthcarePrivacyController,
+    MeetingSecretaryController,
+    RelationshipCrmController,
+  ],
+  providers: [
+    GovernanceService,
+    AuthorityMatrixService,
+    HealthcarePrivacyService,
+    MeetingSecretaryService,
+    RelationshipCrmService,
+  ],
+  exports: [
+    GovernanceService,
+    AuthorityMatrixService,
+    HealthcarePrivacyService,
+    MeetingSecretaryService,
+    RelationshipCrmService,
+  ],
 })
 export class GovernanceModule {}
