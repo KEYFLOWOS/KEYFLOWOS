@@ -5,7 +5,7 @@ import { resolve } from 'path';
 config({ path: resolve(process.cwd(), '../../.env') });
 import { NestFactory } from '@nestjs/core';
 import { configureNestApp } from './app-bootstrap';
-import { ensureValidServerEnv, assertNoDevAuthBypass } from './core/config/env';
+import { ensureValidServerEnv, assertNoDevAuthBypass, keyDisabled, keySafeMode } from './core/config/env';
 import { listenWithIpv4Fallback } from './listen-host';
 import { getReleaseVersion } from '@keyflow/shared/release-version';
 import { setTenantContextProvider } from '@keyflow/db';
@@ -86,6 +86,12 @@ async function bootstrap() {
     `[boot] API ready on http://localhost:${port} (host=${host}, commit=${version.short}, env=${process.env.NODE_ENV || 'development'})`,
   );
   console.log(`[boot] Health: GET /healthz  Readiness: GET /readyz`);
+  console.log(`[boot] KEY mode: KEY_DISABLED=${keyDisabled()} KEY_SAFE_MODE=${keySafeMode()}`);
+  if (keySafeMode()) {
+    console.warn(
+      '[WARN] KEY_SAFE_MODE is active — KEY can read and answer, but all non-READ tools, action-boundary executions, and KEY crons are disabled.',
+    );
+  }
 
   // Global uncaught-exception safety net: log and exit cleanly so the
   // process manager (Docker, systemd, PM2) can restart us.

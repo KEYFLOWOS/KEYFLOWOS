@@ -57,6 +57,8 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
 import { isToolAllowedInV1, v1ToolRefusalReason, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist';
+import { createKeyRunBudget, toolCallBudgetRefusal } from './key-run-budget';
+import { PROMPT_CANARY_TOOL_REFUSAL, appendPromptCanary, containsPromptCanary, createPromptCanary, scrubPromptCanary } from './key-prompt-canary';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -2944,8 +2946,18 @@ ${triage.standingContext}`;
     // told. Graded by the thalamus so a greeting pays nothing for it.
     systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server);
 
+    const promptCanary = createPromptCanary();
+    const runBudget = createKeyRunBudget();
+    const guardReply = (text: string): string => {
+      const scrubbed = scrubPromptCanary(text, promptCanary);
+      if (scrubbed.leaked) {
+        this.logger.warn('Flow chat: prompt canary detected in assistant reply; redacted');
+      }
+      return scrubbed.text;
+    };
+
     const messages: GatewayMessage[] = [
-      { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
+      { role: 'system', content: appendPromptCanary(withEvidenceDiscipline(systemPrompt), promptCanary) },
     ];
 
     for (const msg of conversationHistory) {
@@ -3126,7 +3138,7 @@ ${triage.standingContext}`;
 
       if (!assistantMessage.tool_calls || assistantMessage.tool_calls.length === 0) {
         return {
-          reply: assistantMessage.content || 'I wasn\'t sure how to help with that. Could you rephrase?',
+          reply: guardReply(assistantMessage.content || 'I wasn\'t sure how to help with that. Could you rephrase?'),
           usage,
         };
       }
@@ -3152,6 +3164,23 @@ ${triage.standingContext}`;
           this.logger.warn(`Flow chat: tool call ${tc.function.name} refused, arguments were not valid JSON`);
           slots.push(this.refusedToolResult(tc.id, tc.function.name));
           const refused: FlowToolCall = { id: tc.id, name: tc.function.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: toolArgumentsRefusal(tc.function.name) };
+          announcedCalls.push(refused);
+          refusedCalls.push(refused);
+          continue;
+        }
+        if (containsPromptCanary(tc.function.arguments, promptCanary)) {
+          this.logger.warn(`Flow chat: tool call ${tc.function.name} refused, prompt canary detected in tool arguments`);
+          slots.push(this.refusedToolResult(tc.id, tc.function.name, PROMPT_CANARY_TOOL_REFUSAL));
+          const refused: FlowToolCall = { id: tc.id, name: tc.function.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: PROMPT_CANARY_TOOL_REFUSAL };
+          announcedCalls.push(refused);
+          refusedCalls.push(refused);
+          continue;
+        }
+        if (toolCalls.length >= runBudget.maxToolCallsPerResponse) {
+          const budgetRefusal = toolCallBudgetRefusal(runBudget.maxToolCallsPerResponse);
+          this.logger.warn(`Flow chat: tool call ${tc.function.name} refused, ${budgetRefusal}`);
+          slots.push(this.refusedToolResult(tc.id, tc.function.name, budgetRefusal));
+          const refused: FlowToolCall = { id: tc.id, name: tc.function.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: budgetRefusal };
           announcedCalls.push(refused);
           refusedCalls.push(refused);
           continue;
@@ -3240,7 +3269,7 @@ ${triage.standingContext}`;
         });
 
         return {
-          reply: assistantMessage.content || 'I need your quick confirmation before proceeding with this action.',
+          reply: guardReply(assistantMessage.content || 'I need your quick confirmation before proceeding with this action.'),
           toolCalls: announcedCalls,
           ...(refusedOnly.length ? { toolResults: refusedOnly } : {}),
           pendingConfirmations,
@@ -3296,8 +3325,9 @@ ${triage.standingContext}`;
         throw followUpError;
       }
 
-      const finalReply = followUpGateway.content
-        || 'Done! The action was completed successfully.';
+      const finalReply = guardReply(
+        followUpGateway.content || 'Done! The action was completed successfully.',
+      );
 
       const onboardingCard = this.extractOnboardingCard(toolResults);
 
@@ -3470,8 +3500,11 @@ ${triage.standingContext}`;
     // told. Graded by the thalamus so a greeting pays nothing for it.
     systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server);
 
+    const promptCanary = createPromptCanary();
+    const runBudget = createKeyRunBudget();
+
     const messages: GatewayMessage[] = [
-      { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
+      { role: 'system', content: appendPromptCanary(withEvidenceDiscipline(systemPrompt), promptCanary) },
     ];
 
     for (const msg of conversationHistory) {
@@ -3639,6 +3672,11 @@ ${triage.standingContext}`;
 
         if (chunk.type === 'content_delta' && chunk.content) {
           fullContent += chunk.content;
+          const scrubbed = scrubPromptCanary(fullContent, promptCanary);
+          if (scrubbed.leaked) {
+            this.logger.warn('Flow stream chat: prompt canary detected in streamed reply; redacted');
+            fullContent = scrubbed.text;
+          }
           // Yield cumulative content so clients can render with replace
           // semantics (raw provider deltas are fragments).
           yield { type: 'content_delta', content: shown(fullContent) };
@@ -3712,6 +3750,19 @@ ${triage.standingContext}`;
           this.logger.warn(`Flow stream chat: tool call ${acc.name} refused, arguments were not valid JSON`);
           slots.push(this.refusedToolResult(acc.id, acc.name));
           announcedCalls.push({ id: acc.id, name: acc.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: toolArgumentsRefusal(acc.name) });
+          continue;
+        }
+        if (containsPromptCanary(acc.arguments, promptCanary)) {
+          this.logger.warn(`Flow stream chat: tool call ${acc.name} refused, prompt canary detected in tool arguments`);
+          slots.push(this.refusedToolResult(acc.id, acc.name, PROMPT_CANARY_TOOL_REFUSAL));
+          announcedCalls.push({ id: acc.id, name: acc.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: PROMPT_CANARY_TOOL_REFUSAL });
+          continue;
+        }
+        if (toolCalls.length >= runBudget.maxToolCallsPerResponse) {
+          const budgetRefusal = toolCallBudgetRefusal(runBudget.maxToolCallsPerResponse);
+          this.logger.warn(`Flow stream chat: tool call ${acc.name} refused, ${budgetRefusal}`);
+          slots.push(this.refusedToolResult(acc.id, acc.name, budgetRefusal));
+          announcedCalls.push({ id: acc.id, name: acc.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: budgetRefusal });
           continue;
         }
         slots.push(null);
@@ -3881,6 +3932,11 @@ ${triage.standingContext}`;
         for await (const chunk of followUpStream) {
           if (chunk.type === 'content_delta' && chunk.content) {
             followUpContent += chunk.content;
+            const scrubbed = scrubPromptCanary(followUpContent, promptCanary);
+            if (scrubbed.leaked) {
+              this.logger.warn('Flow stream chat: prompt canary detected in follow-up reply; redacted');
+              followUpContent = scrubbed.text;
+            }
             // Cumulative, continuing from the pre-tool text so the client
             // can keep rendering with replace semantics.
             const combined = fullContent ? `${fullContent}\n\n${followUpContent}` : followUpContent;
@@ -3945,12 +4001,13 @@ ${triage.standingContext}`;
   }
 
   /**
-   * RR-TOOL-ARGS-MALFORMED-NEVER-RUN: the tool result of a call refused for
-   * malformed arguments. It is shaped like any failed FlowToolResult (so the
-   * turn's results, the saved session and the follow-up messages carry it), it
-   * names the tool only, and `notExecuted` says that nothing ran.
+   * RR-TOOL-ARGS-MALFORMED-NEVER-RUN: the tool result of a call refused before
+   * execution (malformed arguments, prompt canary guard, or run-budget cap).
+   * It is shaped like any failed FlowToolResult (so the turn's results, the
+   * saved session and the follow-up messages carry it), and `notExecuted` says
+   * that nothing ran.
    */
-  private refusedToolResult(toolCallId: string, toolName: string): FlowToolResult {
+  private refusedToolResult(toolCallId: string, toolName: string, reason?: string): FlowToolResult {
     const tool = getToolByName(toolName);
     return {
       toolCallId,
@@ -3961,7 +4018,7 @@ ${triage.standingContext}`;
       family: tool?.family ?? 'crud',
       riskTier: tool?.riskTier ?? 1,
       success: false,
-      error: toolArgumentsRefusal(toolName),
+      error: reason ?? toolArgumentsRefusal(toolName),
       notExecuted: true,
     };
   }

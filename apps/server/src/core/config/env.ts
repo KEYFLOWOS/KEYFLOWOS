@@ -308,9 +308,25 @@ export function keyDisabled(): boolean {
 }
 
 /**
- * The guard every cortex @Cron handler runs first: KEY is off, or schedulers
- * are switched off (schedulersDisabled(): DISABLE_SCHEDULERS,
- * KF_DISABLE_SCHEDULERS, or NODE_ENV=test without ENABLE_SCHEDULERS_IN_TEST).
+ * Operator-set partial safe mode (P444 / RR-KEY-SAFE-MODE, D-342 Phase 2.7):
+ * KEY_SAFE_MODE. False by default, and ignored when KEY_DISABLED is set
+ * (KEY_DISABLED still turns KEY completely off). When active, KEY keeps
+ * identity, authority checks, audit, READ tools, and chat answers while
+ * refusing every non-READ tool, every action-boundary capability (DENY
+ * SAFE_MODE), and every KEY background cron.
+ */
+export const KEY_SAFE_MODE_REASON = 'KEY is in safe mode: it can read and answer but not act';
+
+export function keySafeMode(): boolean {
+  if (keyDisabled()) return false;
+  return envFlagOn(process.env.KEY_SAFE_MODE);
+}
+
+/**
+ * The guard every cortex @Cron handler runs first: KEY is off, KEY is in safe
+ * mode, or schedulers are switched off (schedulersDisabled():
+ * DISABLE_SCHEDULERS, KF_DISABLE_SCHEDULERS, or NODE_ENV=test without
+ * ENABLE_SCHEDULERS_IN_TEST).
  * V1-24 left NODE_ENV=test out because the cortex specs call these handlers
  * directly; but a spawned test server that does not set DISABLE_SCHEDULERS
  * (app-module-boots spreads the runner's env) then ran every cortex cron
@@ -318,7 +334,7 @@ export function keyDisabled(): boolean {
  * directly opts in with ENABLE_SCHEDULERS_IN_TEST.
  */
 export function keyCronsDisabled(): boolean {
-  return keyDisabled() || schedulersDisabled() || envFlagOn(process.env.KEY_CRONS_DISABLED);
+  return keyDisabled() || keySafeMode() || schedulersDisabled() || envFlagOn(process.env.KEY_CRONS_DISABLED);
 }
 
 /**

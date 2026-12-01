@@ -545,4 +545,23 @@ ANALYTICS_SCHEDULER_DISABLED=1
 INTELLIGENCE_SCANS_DISABLED=1
 ```
 
+---
 
+## Operator Safe Mode (`KEY_SAFE_MODE`, P444 / `RR-KEY-SAFE-MODE`)
+
+When you need KEY to stay available for read-only questions and insights while
+guaranteeing zero writes and zero autonomous background actions (without turning
+KEY completely off via `KEY_DISABLED=1`), set:
+
+```bash
+KEY_SAFE_MODE=1
+```
+
+Behavior while `KEY_SAFE_MODE=1` is set:
+- **Read-only chat and registered `READ` tools** (`isReadOnlyTool(name) === true`) continue to work with full identity, authority, and audit enforcement.
+- **All non-`READ` tools** (writes, unknown tools, MCP tools, and Cortex write tools) are refused with `"KEY is in safe mode: it can read and answer but not act"`.
+- **Action boundary proposals** (`deriveControlRequirement`) return `DENY` (`SAFE_MODE`).
+- **All KEY background crons** (`keyCronsDisabled()`) stop automatically.
+- **`KEY_DISABLED=1` still takes precedence** over `KEY_SAFE_MODE=1` when both are set.
+- Every refused action remains available manually through its normal UI route.
+- Boot logs print `[boot] KEY mode: KEY_DISABLED=... KEY_SAFE_MODE=...` on startup.

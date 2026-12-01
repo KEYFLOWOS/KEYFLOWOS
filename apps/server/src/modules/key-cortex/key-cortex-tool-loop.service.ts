@@ -9,6 +9,15 @@ import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrat
 import { KeyAutonomySafetyService } from '../key-autonomy/key-autonomy-safety.service';
 import { AutonomyLevelService } from '../key-autonomy/autonomy-level.service';
 import { v1ToolRefusalReasonForInvocation } from '../ai/v1-tool-allowlist';
+import { isReadOnlyTool } from '../ai/flow-tool-registry';
+import { keySafeMode, KEY_SAFE_MODE_REASON } from '../../core/config/env';
+import { createKeyRunBudget, toolCallBudgetRefusal } from '../ai/key-run-budget';
+import {
+  PROMPT_CANARY_TOOL_REFUSAL,
+  containsPromptCanary,
+  extractPromptCanaryFromMessages,
+  scrubPromptCanary,
+} from '../ai/key-prompt-canary';
 
 /**
  * Executes the LLM ↔ tool-call loop.
@@ -93,6 +102,10 @@ export class KeyCortexToolLoopService {
       correlationId: turnIdentity?.correlationId,
     };
 
+    const runBudget = createKeyRunBudget();
+    const promptCanary = extractPromptCanaryFromMessages(messages);
+    let admittedCalls = 0;
+
     const toolMessages: GatewayMessage[] = [];
     const executedActions: CortexActionResult[] = [];
 
@@ -115,6 +128,30 @@ export class KeyCortexToolLoopService {
         toolMessages.push(this.buildToolMessage(tc, result));
         continue;
       }
+
+      // P444 prompt canary guard: refuse any tool call whose arguments contain
+      // this turn's system-prompt canary token before governance or execution.
+      if (containsPromptCanary(tc.function?.arguments, promptCanary)) {
+        this.logger.warn(`[handleToolCalls] ${toolName} refused: prompt canary detected in tool arguments`);
+        result = { success: false, error: PROMPT_CANARY_TOOL_REFUSAL, notExecuted: true };
+        executedActions.push(this.buildActionResult(toolName, result));
+        toolMessages.push(this.buildToolMessage(tc, result));
+        continue;
+      }
+
+      // P444 / RR-KEY-RUN-BUDGET: bound the number of tool calls executed from a
+      // single model response; overflow calls are refused visibly and paired with
+      // their tool_call_id so the model and user know why they did not run.
+      if (admittedCalls >= runBudget.maxToolCallsPerResponse) {
+        const refusal = toolCallBudgetRefusal(runBudget.maxToolCallsPerResponse);
+        this.logger.warn(`[handleToolCalls] ${toolName} refused: ${refusal}`);
+        result = { success: false, error: refusal, notExecuted: true };
+        executedActions.push(this.buildActionResult(toolName, result));
+        toolMessages.push(this.buildToolMessage(tc, result));
+        continue;
+      }
+      admittedCalls += 1;
+
       const args: Record<string, unknown> = parsed.args;
 
       // 0. V1 tool allowlist gate (before safety/autonomy approval creation)
@@ -124,6 +161,21 @@ export class KeyCortexToolLoopService {
           success: false,
           error: v1Refusal,
           requiresApproval: false,
+        };
+        executedActions.push(this.buildActionResult(toolName, result));
+        toolMessages.push(this.buildToolMessage(tc, result));
+        continue;
+      }
+
+      // 0b. Operator safe mode gate (P444 / RR-KEY-SAFE-MODE): non-READ tools are
+      // refused before safety, autonomy approval creation, or execution.
+      if (keySafeMode() && !isReadOnlyTool(toolName)) {
+        this.logger.warn(`[handleToolCalls] ${toolName} refused: KEY_SAFE_MODE is active`);
+        result = {
+          success: false,
+          error: KEY_SAFE_MODE_REASON,
+          requiresApproval: false,
+          notExecuted: true,
         };
         executedActions.push(this.buildActionResult(toolName, result));
         toolMessages.push(this.buildToolMessage(tc, result));
@@ -261,8 +313,13 @@ export class KeyCortexToolLoopService {
         responseFormat: { type: 'text' },
       });
 
+      const scrubbed = scrubPromptCanary(finalResult.content ?? '', promptCanary);
+      if (scrubbed.leaked) {
+        this.logger.warn('[handleToolCalls] Prompt canary detected in final model response; redacted');
+      }
+
       return {
-        content: finalResult.content ?? '',
+        content: scrubbed.text,
         actions: executedActions,
       };
     } catch (err: any) {

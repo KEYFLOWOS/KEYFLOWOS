@@ -2,7 +2,8 @@ import { Injectable, Logger, Inject, forwardRef, ForbiddenException, NotFoundExc
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiMemoryService } from './ai-memory.service';
-import { getToolByName } from './flow-tool-registry';
+import { getToolByName, isReadOnlyTool } from './flow-tool-registry';
+import { keySafeMode, KEY_SAFE_MODE_REASON } from '../../core/config/env';
 import { v1ToolRefusalReason, v1ToolRefusalReasonForInvocation } from './v1-tool-allowlist';
 import { RoleEngineService, BusinessRole } from './role-engine.service';
 // W6-LOG-ADDRESSES-AND-DOCS repair (9B-D2, review SEC-W6LOG-1): redactContactDetails
@@ -252,6 +253,10 @@ export class AiOversightService {
     // 'pro_auto') turned an unknown policy into an auto-approval.
     if (businessSettings.degraded) {
       return { ...blocked, reason: 'AI governance settings could not be read — no actions allowed until they can be' };
+    }
+
+    if (keySafeMode() && !isReadOnlyTool(toolName)) {
+      return { ...blocked, reason: KEY_SAFE_MODE_REASON };
     }
 
     const effectiveMode = (mode as AutonomySettings['mode']) || settings.mode;
