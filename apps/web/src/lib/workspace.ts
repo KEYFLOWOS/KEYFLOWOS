@@ -1,5 +1,6 @@
 "use client";
 
+import { tokenSubject } from "./token-subject";
 import { toast } from "sonner";
 import { bootstrapIdentity } from "./client";
 // ./api-base rather than ./api: api.ts imports refreshAccessToken from THIS
@@ -230,8 +231,13 @@ export function getStoredTokenExpiry(): number | null {
   return Number.isNaN(ms) ? null : ms;
 }
 
-let isRefreshing = false;
-let refreshPromise: Promise<boolean> | null = null;
+/**
+ * The refresh in flight, with the refresh token it sent. FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): a caller shares it only
+ * while that token is still the stored one, so a session that started after it (a sign-out, then a sign-in) asks for
+ * its own refresh instead of waiting on the previous session's.
+ */
+let inFlightRefresh: { token: string; promise: Promise<boolean> } | null = null;
+
 
 /**
  * Attempt to refresh the Supabase access token using the stored refresh token.
@@ -242,13 +248,27 @@ export async function refreshAccessToken(): Promise<boolean> {
   if (typeof window === "undefined") return false;
   const refreshToken = getStoredRefreshToken();
   if (!refreshToken) return false;
+  // The user this refresh is for, as the stored access token names them, and that token itself (R3: an opaque token,
+  // or none, names no user, so only the very token the refresh started with identifies its session).
+  const startedWith = getStoredToken();
+  const startedFor = tokenSubject(startedWith);
+  /**
+   * Review R1 (MAJOR) and R2 (MINOR): whether another tab of the same user stored a rotated pair while this refresh was
+   * in flight (the stored refresh token changed, one is still stored, and the stored access token names this refresh's
+   * user). That session goes on: the caller retries with the stored token, whatever this tab's own answer was.
+   */
+  const rotatedBySameUser = () =>
+    getStoredRefreshToken() !== refreshToken && startedFor !== null && getStoredRefreshToken() !== null && tokenSubject(getStoredToken()) === startedFor;
 
-  if (isRefreshing && refreshPromise) {
-    return refreshPromise;
+  if (inFlightRefresh && inFlightRefresh.token === refreshToken) {
+    return inFlightRefresh.promise;
   }
 
-  isRefreshing = true;
-  refreshPromise = (async () => {
+  // Registered before the request starts: a request that fails at once (fetch throwing synchronously) runs the finally
+  // below before this function returns, and must find its own entry there to clear.
+  const entry: { token: string; promise: Promise<boolean> } = { token: refreshToken, promise: Promise.resolve(false) };
+  inFlightRefresh = entry;
+  entry.promise = (async () => {
     try {
       // Goes through our server rather than straight to Supabase. Refresh was
       // the last auth flow that never crossed the backend, so a failed refresh
@@ -261,6 +281,25 @@ export async function refreshAccessToken(): Promise<boolean> {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.accessToken) {
+        // R2 (MINOR): refused (for example, the other tab already spent the token) is not signed out when that tab
+        // stored its pair.
+        return rotatedBySameUser();
+      }
+      // FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): the answer belongs to the session that sent this refresh token. If it is
+      // no longer the stored one, nothing is written: writing it would sign the device back in as the person who left
+      // (a sign-out cleared it), over the account now signed in (another account's sign-in replaced it), or over a
+      // newer pair. Review R1 (MAJOR): another tab of the same user may have refreshed with the same token and stored
+      // its rotated pair first; that session goes on, so the refresh reports true and the caller retries with the
+      // stored token. Only a signed-out device or another user's token reports false.
+      if (getStoredRefreshToken() !== refreshToken) {
+        return rotatedBySameUser();
+      }
+      // R2 (MINOR): the refresh key alone does not name the session: a sign-in that has no refresh token to write
+      // stores another user's access token and leaves the key. The answer is written only over this refresh's user.
+      // R3 (review A, ruling): with no user to read (an opaque or missing access token), the answer is written only over
+      // the very token the refresh started with, byte for byte.
+      const stillThisSession = startedFor !== null ? tokenSubject(getStoredToken()) === startedFor : getStoredToken() === startedWith;
+      if (!stillThisSession) {
         return false;
       }
       setStoredToken(data.accessToken);
@@ -273,14 +312,14 @@ export async function refreshAccessToken(): Promise<boolean> {
       }
       return true;
     } catch {
-      return false;
+      // R2 (MINOR): a request that failed outright, the same.
+      return rotatedBySameUser();
     } finally {
-      isRefreshing = false;
-      refreshPromise = null;
+      if (inFlightRefresh === entry) inFlightRefresh = null;
     }
   })();
 
-  return refreshPromise;
+  return entry.promise;
 }
 
 /**
@@ -394,12 +433,13 @@ function noteRemovedBusiness(stored: string, signedIn: CachedUser | null) {
   raiseRemovedBusinessNotice({ id: stored, name: cached?.id === stored && cached.name ? cached.name : null }, signedIn.id);
 }
 
-export function clearStoredBusinessId() {
+export function clearStoredBusinessId(options: { keepAdminSession?: boolean } = {}) {
   if (typeof window === "undefined") return;
   dismissRemovedBusinessNotice({ silent: true });
   purgeOnboardingTranscripts();
-  // RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind.
-  clearAdminSession();
+  // RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind. P241 R5: except an admin session that is someone
+  // else's (one that signed in at /admin/login while a member's sign-out was under way): the caller says so.
+  if (!options.keepAdminSession) clearAdminSession();
   window.localStorage.removeItem(BUSINESS_ID_KEY);
   window.localStorage.removeItem(TOKEN_KEY);
   window.localStorage.removeItem(REFRESH_TOKEN_KEY);

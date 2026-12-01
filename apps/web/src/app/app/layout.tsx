@@ -106,6 +106,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
             setUserMenuOpen={layout.setUserMenuOpen}
             userMenuRef={layout.userMenuRef}
             handleLogout={layout.handleLogout}
+            signingOut={layout.signingOut}
             moduleLevels={layout.moduleLevels}
           />
           {/* SWP-REMOVED-MEMBER-NOTICE: a member who lost access to a business is told so, by name, until they dismiss it. */}
@@ -139,6 +140,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         isAdminUser={layout.isAdminUser}
         setKfStoreOpen={layout.setKfStoreOpen}
         handleLogout={layout.handleLogout}
+        signingOut={layout.signingOut}
       />
 
       <MobileBottomNavV2

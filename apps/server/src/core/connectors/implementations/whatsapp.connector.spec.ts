@@ -59,7 +59,8 @@ import { encryptToken, isTokenEncrypted } from '../../crypto/token-crypto';
 const BIZ = 'pr196wa_biz';
 const PNID = '170693417358209';
 const META_TOKEN = 'EAAGq7Zx2Lw9Rk4Tn8Vb3Jm6Hc1Yd5Pf0Qs';
-const TWILIO_SID = 'ACgkqzvwxmhnjrtwkyqzvxgmhjtnwrqkyz';
+// Letters q-z only past "AC": no window can occur in a config fingerprint (letters a-p; WAH-FX-01).
+const TWILIO_SID = 'ACqzvwxuysrtwyqzvxurtysxwrqtuvzyqr';
 const TWILIO_TOKEN = 'f3k9q2w8z7x1v6b4n5m0j2r7t9y3u8i1';
 const FROM = '+18685550199';
 const PLATFORM_TOKEN = 'EAAGw4Hs8Jd2Kq6Lz9Xc3Vb7Nm1Pt5Ry0';
@@ -313,6 +314,36 @@ afterEach(() => {
   }
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+});
+
+/**
+ * V1-FU-WHATSAPP-SID-FIXTURE: the status row keeps a config fingerprint written with the letters a-p
+ * (whatsapp.connector.ts configFingerprint), over ciphertext with a random IV, so it changes every run. A canary
+ * window made only of those letters can then turn up in it by chance, and leaks() would report a leak that is not
+ * there (it did, in a merge queue: WAH-R8). No window leaks() looks for may be made only of a-p.
+ *
+ *   WAH-FX-01 RED-BEFORE  no canary window that leaks() checks is made only of the fingerprint's letters
+ */
+describe('V1-FU-WHATSAPP-SID-FIXTURE: the canaries cannot collide with a config fingerprint', () => {
+  it('WAH-FX-01 RED-BEFORE: no canary window that leaks() checks is made only of the letters a-p', () => {
+    const fingerprintOnly = /^[a-p]+$/;
+    const checked: Array<[string, string, number]> = [
+      ['phoneNumberId', PNID, 6],
+      ['platformPhoneNumberId', PLATFORM_PNID, 6],
+      ['accountSid', TWILIO_SID.slice(2), 4],
+      ['authToken', TWILIO_TOKEN, 6],
+      ['accessToken', META_TOKEN, 6],
+      ['platformToken', PLATFORM_TOKEN, 6],
+    ];
+    const collisions: string[] = [];
+    for (const [name, secret, size] of checked) {
+      for (let i = 0; i + size <= secret.length; i++) {
+        const w = secret.slice(i, i + size);
+        if (fingerprintOnly.test(w)) collisions.push(`${name}:${w}`);
+      }
+    }
+    expect(collisions).toEqual([]);
+  });
 });
 
 describe('PR196-WHATSAPP-HEALTH: health reads the business\'s own config', () => {
