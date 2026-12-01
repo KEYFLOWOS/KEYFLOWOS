@@ -1268,6 +1268,10 @@ export class KeyCortexFlowStudioService {
     const template = this.getTemplateById(templateId);
     if (!template) throw new NotFoundException(`Template not found: ${templateId}`);
 
+    const sanitizedOverrides = customizations.parameterOverrides
+      ? this.sanitizeParameterOverrides(customizations.parameterOverrides)
+      : undefined;
+
     this.logger.log(`[Apply Template] template=${templateId} business=${businessId}`);
 
     // Deep clone and customize nodes
@@ -1275,16 +1279,13 @@ export class KeyCortexFlowStudioService {
       const id = `node_${randomUUID().replace(/-/g, '').substring(0, 12)}`;
       const customizedData = { ...n.data };
 
-      // Apply parameter overrides
-      if (customizations.parameterOverrides) {
+      // Apply validated parameter overrides while keeping businessId tenant-pinned
+      if (sanitizedOverrides) {
         customizedData.parameters = {
           ...customizedData.parameters,
-          ...customizations.parameterOverrides,
+          ...sanitizedOverrides,
+          businessId,
         };
-        // Inject businessId into parameters
-        if (customizedData.parameters) {
-          customizedData.parameters.businessId = businessId;
-        }
       }
 
       return {
@@ -1356,6 +1357,47 @@ export class KeyCortexFlowStudioService {
     });
 
     return flow;
+  }
+
+  private sanitizeParameterOverrides(
+    overrides: Record<string, unknown>,
+  ): Record<string, unknown> {
+    if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) {
+      throw new BadRequestException('parameterOverrides must be a plain object');
+    }
+
+    const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+    const MAX_KEYS = 20;
+    const MAX_BYTES = 8_192;
+
+    const ownKeys = Object.getOwnPropertyNames(overrides);
+    if (ownKeys.length > MAX_KEYS) {
+      throw new BadRequestException(`parameterOverrides may contain at most ${MAX_KEYS} keys`);
+    }
+
+    const sanitized: Record<string, unknown> = {};
+    for (const key of ownKeys) {
+      if (FORBIDDEN_KEYS.has(key)) {
+        throw new BadRequestException(`Forbidden parameterOverrides key: ${key}`);
+      }
+      if (key === 'businessId') {
+        // Tenant identity is always pinned by the caller's guarded businessId.
+        continue;
+      }
+      sanitized[key] = overrides[key];
+    }
+
+    let serialized: string;
+    try {
+      serialized = JSON.stringify(sanitized);
+    } catch {
+      throw new BadRequestException('parameterOverrides must be JSON-serializable');
+    }
+    if (serialized.length > MAX_BYTES) {
+      throw new BadRequestException(`parameterOverrides exceeds ${MAX_BYTES} byte limit`);
+    }
+
+    return sanitized;
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
