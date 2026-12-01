@@ -23,10 +23,11 @@ name: Deploy production
 #   verify     no secrets. Runs whenever the deploy request was sent, also
 #              after a failed, cancelled or timed-out deploy job. Prints the
 #              commit production reports and fails unless it is the approved
-#              one. After a deploy job that did not succeed it keeps polling
-#              for up to 45 minutes first, because the detached deploy may
-#              still be finishing; so a deploy that really failed turns
-#              verify red only after that wait (the deploy job is red at once).
+#              one. When the server answered the deploy request (success,
+#              or a definite refusal or failure) it decides within minutes.
+#              When the outcome is unknown (connection lost, timeout, cancel)
+#              it keeps polling for up to 45 minutes first, because the
+#              detached deploy may still be finishing.
 #
 # Preconditions, set in the repository settings and not visible here:
 #   * environment Production: required reviewer on, "allow administrators to
@@ -40,10 +41,11 @@ name: Deploy production
 #     (or a timeout, or a dropped connection) does NOT stop it: it runs to its
 #     own end and only the reporting is lost. The verify job waits for it
 #     (up to 45 minutes) and reports what production ends up running.
-#   * A run left waiting for approval holds the `deploy-production`
-#     concurrency group: a newer run queues behind it, and GitHub keeps only
-#     one queued run per group, so a third dispatch cancels the queued second
-#     one. Reject or cancel a run you will not approve.
+#   * A run holds the `deploy-production` concurrency group until it ends,
+#     waiting for approval and waiting in verify included: a newer run queues
+#     behind it, and GitHub keeps only one queued run per group, so a
+#     third dispatch cancels the queued second one. Reject a run you will
+#     not approve, and cancel the run to deploy again before it has ended.
 #   * After a merge-queue merge, main's head has two ci-cd.yml runs: the
 #     merge_group run (finished) and the push run (just started). The newest
 #     decides, so preflight refuses until the push run is green. Wait, re-run.
@@ -181,6 +183,7 @@ jobs:
     timeout-minutes: 60
     outputs:
       attempted: ${{ steps.send.outputs.attempted }}
+      answered: ${{ steps.send.outputs.answered }}
     steps:
       - name: Install the deploy key and host key
         env:
@@ -253,6 +256,12 @@ jobs:
           fi
           echo "attempted=true" >> "$GITHUB_OUTPUT"
           echo "asking the server to deploy ${APPROVED_SHA}; it refuses if main is any other commit"
+          # The step ends with ssh's exit code. 255 is ssh's own failure (no
+          # connection, or the connection was lost): the outcome is unknown.
+          # Any other code is the server's answer, success or a definite
+          # failure, and is recorded so verify knows not to wait for a deploy
+          # that is not running.
+          rc=0
           ssh -F /dev/null -T \
             -i "$RUNNER_TEMP/deploy-key/id_deploy" \
             -o StrictHostKeyChecking=yes \
@@ -266,7 +275,11 @@ jobs:
             -o LogLevel=ERROR \
             -o ServerAliveInterval=30 \
             -o ServerAliveCountMax=6 \
-            -- "$DEPLOY_USER@$DEPLOY_HOST" deploy "$APPROVED_SHA"
+            -- "$DEPLOY_USER@$DEPLOY_HOST" deploy "$APPROVED_SHA" || rc=$?
+          if [ "$rc" -ne 255 ]; then
+            echo "answered=true" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$rc"
 
       - name: Remove the deploy key
         if: always()
@@ -288,9 +301,10 @@ jobs:
           API_BASE: ${{ vars.PROD_BASE_URL }}
           DEPLOYED_SHA: ${{ needs.preflight.outputs.sha }}
           DEPLOY_RESULT: ${{ needs.deploy.result }}
+          DEPLOY_ANSWERED: ${{ needs.deploy.outputs.answered }}
         run: |
           set -euo pipefail
-          echo "deploy job result: ${DEPLOY_RESULT:-unknown}"
+          echo "deploy job result: ${DEPLOY_RESULT:-unknown}; server answered: ${DEPLOY_ANSWERED:-no}"
           if [ -z "${API_BASE}" ]; then
             echo "::error title=deploy-production::vars.PROD_BASE_URL is not set, so the deploy cannot be verified."
             exit 1
@@ -303,16 +317,17 @@ jobs:
           # (scripts/deploy.sh compares the first 12 characters). Accept a
           # prefix of at least 7 hex characters of the approved commit only.
           #
-          # How long to wait depends on how the deploy job ended. After a
-          # success the server has already waited for health: 10 polls, 15 s
-          # apart. After anything else (a failure, a timeout, a cancel, a
-          # dropped connection) the detached deploy may still be building, so
-          # poll for up to 45 minutes (90 polls, 30 s apart) before deciding.
-          # Either way the first poll that reports the approved commit ends
-          # the wait, and running out of polls fails.
+          # How long to wait depends on whether the server answered the deploy
+          # request. If it did (the deploy finished, or was refused or failed,
+          # and said so) nothing is still running: 10 polls, 15 s apart. If it
+          # did not (the connection was lost, the job timed out or was
+          # cancelled) the detached deploy may still be building, so poll for
+          # up to 45 minutes (90 polls, 30 s apart) before deciding. Either
+          # way the first poll that reports the approved commit ends the
+          # wait, and running out of polls fails.
           attempts=10
           pause=15
-          if [ "${DEPLOY_RESULT:-}" != "success" ]; then
+          if [ "${DEPLOY_ANSWERED:-}" != "true" ]; then
             attempts=90
             pause=30
           fi

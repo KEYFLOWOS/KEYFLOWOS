@@ -76,10 +76,13 @@ The current way to deploy main (V1-FU-DEPLOY-ON-APPROVAL). No terminal and no
 5. The `verify` job prints the commit production's `/api/healthz` reports and
    fails unless it is the approved commit and `scripts/deploy-drift-check.sh`
    finds zero drift against it. It runs whenever the deploy request was sent,
-   also when the `deploy` job failed, was cancelled or timed out. After a
-   `deploy` job that did not succeed it first waits for the server, polling
-   for up to 45 minutes, because the detached deploy may still be finishing.
-   A green run means production is running what was approved.
+   also when the `deploy` job failed, was cancelled or timed out. When the
+   server answered the request (success, or a definite refusal or failure)
+   it decides within a few minutes. When the outcome is unknown (the
+   connection was lost, the job timed out or was cancelled) it first waits
+   for the server, polling for up to 45 minutes, because the detached deploy
+   may still be finishing. A green run means production is running what was
+   approved.
 
 **What must be configured (repository settings, checked by nobody else)**
 
@@ -102,16 +105,17 @@ The current way to deploy main (V1-FU-DEPLOY-ON-APPROVAL). No terminal and no
   the middle of a migration or a restart is worse than one that finishes),
   and it means cancelling is not a way to stop a deploy. The `verify` job
   then waits for the deploy (up to 45 minutes, a poll every 30 seconds) and
-  reports what production ends up running. The other side of that wait: when
-  a deploy really failed, `deploy` is red at once but `verify` turns red only
-  after the 45 minutes, since from outside a failed deploy and one still
-  running look the same.
-- Only one run deploys at a time. A run left waiting for approval holds the
-  `deploy-production` concurrency group and a newer run queues behind it.
-  GitHub keeps only one queued run per group, so a third dispatch cancels the
-  queued second run. Reject or cancel a run you are not going to approve. The
-  server also takes its own lock and refuses a second deploy while one is
-  running.
+  reports what production ends up running. That long wait applies only when
+  the outcome is unknown. When the server answered, also with a refusal or a
+  failed deploy, nothing is still running and `verify` reports and fails
+  within a few minutes.
+- Only one run deploys at a time. A run holds the
+  `deploy-production` concurrency group until it ends, the wait for approval
+  and the wait in `verify` included, and a newer run queues behind it. GitHub
+  keeps only one queued run per group, so a third dispatch cancels the queued
+  second run. Reject a run you are not going to approve; if an earlier run is
+  still waiting in `verify`, cancel the run to deploy again. The server also
+  takes its own lock and refuses a second deploy while one is running.
 - Merge-queue timing: after a merge-queue merge, the head of main has two
   `ci-cd.yml` runs, the `merge_group` run (finished) and the `push` run (just
   started). The newest decides, so `preflight` refuses until the push run is
@@ -121,7 +125,10 @@ The current way to deploy main (V1-FU-DEPLOY-ON-APPROVAL). No terminal and no
   sequences and control characters removed. The full output is on the
   server, in a file only the deploy user can read:
   `/var/log/keyflowos-deploy/deploy-<time>-<commit>-<n>.log`, one per run,
-  the newest 30 kept. The `deploy` step prints the file's name. What the ssh
+  the newest 30 kept. A request the server refused because main was not the
+  requested commit is filed as `refused-<time>-<commit>-<n>.log` instead (the
+  newest 10 kept), so wrong requests cannot push deploy logs out. The
+  `deploy` step prints the file's name. What the ssh
   client itself writes to stderr (a connection error, a host key mismatch)
   does appear in the Actions log.
 - The server is reached on the default ssh port 22. Another port is not
@@ -180,26 +187,36 @@ command="/opt/keyflowos/scripts/deploy-by-key.sh",restrict <key type> <public ke
 
 1. The first deploy that brings `scripts/deploy-by-key.sh` to the server is a
    manual one: `ssh` to the server and run `./scripts/deploy.sh main`.
-2. Check what the wrapper needs, as the deploy user:
+2. Check what the wrapper needs, as the deploy user, in the deploy checkout
+   and under the environment the wrapper gives `scripts/deploy.sh` (an empty
+   one plus a fixed `PATH`; `SAFE_PATH` in `scripts/deploy-by-key.sh` is the
+   one place that list is defined):
 
    ```bash
-   command -v flock setsid nohup getent docker git   # each must print a path
-   tail --version | head -n 1                         # must say GNU coreutils
+   env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin sh -c 'command -v docker git flock setsid nohup tail getent iconv'
+   env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin tail --version | head -n 1
+   env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME="$HOME" docker compose --env-file .env.production -f docker-compose.production.yml config -q
    ```
 
-   It uses `flock`, `setsid`, `nohup`, `getent` and GNU `tail --pid`, and it
-   runs everything with the fixed `PATH`
-   `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`: `docker`
-   and `git` must be in one of those directories.
+   The first must print eight paths, the second must say GNU coreutils (the
+   wrapper uses `flock`, `setsid`, `nohup`, `getent`, `iconv` and GNU
+   `tail --pid`), and the third must print nothing and exit 0. They run under
+   `env -i` because variables supplied only by an interactive shell (a
+   profile, an exported token, a `DOCKER_HOST`) are not present in a
+   key-driven deploy: a compose file that resolves by hand can still fail
+   there, and this shows it before the first approved deploy does.
 3. Create the log directory once, owned by the deploy user:
 
    ```bash
    install -d -m 700 -o <deploy user> /var/log/keyflowos-deploy
    ```
 
-   (The wrapper creates it itself when the deploy user may write to
-   `/var/log`. To keep the logs elsewhere, end the forced command with
-   `--log-dir <absolute directory>`; it cannot be set from the client.)
+   (The wrapper creates it itself, mode 0700, when the deploy user may write
+   to `/var/log`. A directory that already exists is used only if the deploy
+   user owns it and it has mode 0700; the wrapper never changes the mode of
+   an existing directory, it refuses. To keep the logs elsewhere, end the
+   forced command with `--log-dir <absolute directory>`; it cannot be set
+   from the client.)
 4. Check that the server does not kill a user's processes when their last
    session ends, which would defeat the detached deploy:
 

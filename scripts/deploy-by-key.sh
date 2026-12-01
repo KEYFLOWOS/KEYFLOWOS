@@ -33,14 +33,20 @@
 #     refused with a message; it does not queue.
 #   * Starts scripts/deploy.sh main in its own session, detached from the ssh
 #     connection, with ALL of its output going to a 0600 log file on the
-#     server (/var/log/keyflowos-deploy, 0700; the newest 30 runs are kept).
+#     server (/var/log/keyflowos-deploy, 0700). The directory is created
+#     0700 when absent; one that exists is used only if the deploy user owns
+#     it and its mode is 0700, and its mode is never changed. The newest 30
+#     runs are kept. A run that scripts/deploy.sh refused because main was
+#     not the requested commit is filed as refused-*.log instead (newest 10
+#     kept), so requests for wrong commits cannot push real deploy logs out.
 #     If the connection drops, or the workflow job is cancelled or times out,
 #     the deploy still runs to its own end: it is never killed half way
 #     through a build, a migration or a restart.
 #   * Follows that log and sends the client only the step headings (`==> ...`),
-#     the FAILED line and the result line, with escape sequences and control
-#     characters removed. The client is a public Actions log, so the build
-#     output stays on the server and nothing in it can redraw that log.
+#     the FAILED line and the result line, as valid UTF-8 with escape
+#     sequences and control characters (C0 but tab, DEL, C1) removed. The
+#     client is a public Actions log, so the build output stays on the server
+#     and nothing in it can redraw that log.
 #   * Exits with deploy.sh's exit code.
 #
 # Nothing from the caller's environment is trusted. This script sets its own
@@ -70,6 +76,7 @@ set -uo pipefail
 SAFE_PATH='/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 DEFAULT_LOG_DIR='/var/log/keyflowos-deploy'
 KEEP_LOGS=30
+KEEP_REFUSED_LOGS=10
 
 refuse() {
   printf 'refused\n'
@@ -77,15 +84,20 @@ refuse() {
 }
 
 # Reads deploy.sh's output on stdin; prints only what may go to a public log:
-# the lines that are a heading, a failure or a result, after removing escape
-# sequences (OSC, CSI, any other ESC pair) and every control character but tab.
+# the lines that are a heading, a failure or a result. From those it removes
+# escape sequences (OSC, CSI, any other ESC pair), every C0 control character
+# but tab, and DEL; then anything that is not valid UTF-8 (a lone 0x9b, the
+# 8-bit CSI, among it); then the C1 controls U+0080..U+009F, which in valid
+# UTF-8 are exactly the byte pairs C2 80..C2 9F. Without iconv, every byte
+# above 0x7f goes instead.
 public_lines() {
   local LC_ALL=C
   local esc=$'\033' bel=$'\007'
   local osc="${esc}\\][^${bel}${esc}]*(${bel}|${esc}\\\\)?"
   local csi="${esc}\\[[0-?]*[ -/]*[@-~]"
   local pair="${esc}."
-  local line re
+  local line re have_iconv=0
+  command -v iconv >/dev/null 2>&1 && have_iconv=1
   while IFS= read -r line || [ -n "$line" ]; do
     for re in "$osc" "$csi" "$pair"; do
       while [[ "$line" =~ $re ]]; do
@@ -95,32 +107,70 @@ public_lines() {
     line="${line//[$'\001'-$'\010'$'\013'-$'\037'$'\177']/}"
     case "$line" in
       '==> '* | 'FAILED'* | 'DEPLOYED'* | 'NO ANSWER'* | 'MISMATCH'* | 'NOT HEALTHY'*)
-        printf '%s\n' "${line:0:300}"
+        line="${line:0:300}"
+        if [ "$have_iconv" -eq 1 ]; then
+          line="$(printf '%s' "$line" | iconv -c -f UTF-8 -t UTF-8 2>/dev/null)"
+          line="${line//$'\302'[$'\200'-$'\237']/}"
+        else
+          line="${line//[$'\200'-$'\377']/}"
+        fi
+        printf '%s\n' "$line"
         ;;
     esac
   done
 }
 
-# Keeps the newest KEEP_LOGS - 1 run logs (the run about to start makes
-# KEEP_LOGS) and removes older ones with their .pid and .exit files. Names
-# start with a UTC timestamp, so name order is age order.
-prune_logs() {
-  local log_dir="$1" excess i
-  local -a logs=()
-  for i in "$log_dir"/deploy-*.log; do
-    [ -f "$i" ] && logs+=("$i")
+# What the detached run executes, with an empty environment (see the header).
+# Arguments: checkout, log, refused log, pid file, logs to keep, refused logs
+# to keep. It runs scripts/deploy.sh main, then files the log: a run that
+# deploy.sh refused because main was not DEPLOY_EXPECT_SHA (its own FAILED
+# line says so) is renamed to the refused name and counts toward the small
+# refused set; every other run, passed or failed, is a deploy log. Only the
+# set a run belongs to is pruned, after the run, oldest first (names start
+# with a UTC timestamp, so name order is age order). The exit code is written
+# last, next to the log's final name.
+# shellcheck disable=SC2016  # expanded by the bash that runs it
+RUNNER='
+  printf "%s\n" "$$" > "$4"
+  rc=97
+  if cd "$1"; then
+    bash scripts/deploy.sh main 9>&-
+    rc=$?
+  fi
+  printf "\ndeploy-by-key: scripts/deploy.sh main exited %s\n" "$rc"
+  final="$2"
+  set_prefix="${2%/*}/deploy-"
+  keep="$5"
+  if [ "$rc" -ne 0 ] && LC_ALL=C grep -aEq "FAILED: .* is [0-9a-f]{12}, but DEPLOY_EXPECT_SHA asks for [0-9a-f]{12}\." "$2"; then
+    final="$3"
+    set_prefix="${3%/*}/refused-"
+    keep="$6"
+    mv -f -- "$2" "$3"
+  fi
+  rm -f -- "$4"
+  set -- "$set_prefix"*.log
+  while [ "$#" -gt "$keep" ]; do
+    [ "$1" = "$final" ] || rm -f -- "$1" "$1.pid" "$1.exit"
+    shift
   done
-  excess=$((${#logs[@]} - (KEEP_LOGS - 1)))
-  i=0
-  while [ "$i" -lt "$excess" ]; do
-    rm -f -- "${logs[i]}" "${logs[i]}.pid" "${logs[i]}.exit"
-    i=$((i + 1))
-  done
+  printf "%s\n" "$rc" > "$final.exit"
+  exit "$rc"
+'
+
+# The log directory: created 0700 when absent; when it exists it must be a
+# real directory owned by this user with mode 0700. Its mode is never changed:
+# a directory someone else prepared is refused, not taken over.
+log_dir_ok() {
+  local dir="$1"
+  if [ ! -e "$dir" ] && [ ! -L "$dir" ]; then
+    (umask 077 && mkdir -p -- "$dir") || return 1
+  fi
+  [ -d "$dir" ] && [ ! -L "$dir" ] && [ -O "$dir" ] && [ "$(stat -c %a -- "$dir" 2>/dev/null)" = '700' ]
 }
 
 deploy() {
   local sha="$1" log_dir="$2"
-  local root deploy_sh stamp log rc_file pid_file runner tries rc home user
+  local root deploy_sh stamp name log refused_log pid_file runner tries rc home user final
 
   root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || {
     printf 'deploy-by-key: cannot find the deploy checkout. Nothing was started.\n'
@@ -138,8 +188,8 @@ deploy() {
   }
 
   umask 077
-  if ! mkdir -p "$log_dir" || ! chmod 700 "$log_dir" || ! log_dir="$(cd "$log_dir" && pwd -P)"; then
-    printf 'deploy-by-key: cannot prepare the log directory. Nothing was started.\n'
+  if ! log_dir_ok "$log_dir" || ! log_dir="$(cd "$log_dir" && pwd -P)"; then
+    printf 'deploy-by-key: the log directory must be a directory owned by the deploy user with mode 0700 (it is created when absent). Nothing was started.\n'
     return 1
   fi
 
@@ -155,32 +205,20 @@ deploy() {
     return 1
   fi
 
-  prune_logs "$log_dir"
-
   stamp="$(date -u +%Y%m%dT%H%M%SZ)"
-  log="$log_dir/deploy-${stamp}-${sha:0:12}-$$.log"
-  rc_file="$log.exit"
+  name="${stamp}-${sha:0:12}-$$.log"
+  log="$log_dir/deploy-$name"
+  refused_log="$log_dir/refused-$name"
   pid_file="$log.pid"
-  rm -f "$rc_file" "$pid_file"
+  rm -f -- "$log.exit" "$refused_log.exit" "$pid_file"
   : >>"$log"
   chmod 600 "$log"
 
   printf 'deploy-by-key: deploying %s. Full output stays on the server: %s\n' "${sha:0:12}" "$log"
 
-  # An empty environment plus this list; see the header.
-  # shellcheck disable=SC2016  # the inner script is expanded by the inner bash
   env -i PATH="$SAFE_PATH" HOME="$home" USER="$user" LOGNAME="$user" LANG=C.UTF-8 DEPLOY_EXPECT_SHA="$sha" \
-    setsid nohup bash -c '
-    printf "%s\n" "$$" > "$3"
-    rc=97
-    if cd "$1"; then
-      bash scripts/deploy.sh main 9>&-
-      rc=$?
-    fi
-    printf "\ndeploy-by-key: scripts/deploy.sh main exited %s\n" "$rc"
-    printf "%s\n" "$rc" > "$2"
-    exit "$rc"
-  ' deploy-by-key-run "$root" "$rc_file" "$pid_file" </dev/null >>"$log" 2>&1 &
+    setsid nohup bash -c "$RUNNER" deploy-by-key-run "$root" "$log" "$refused_log" "$pid_file" "$KEEP_LOGS" "$KEEP_REFUSED_LOGS" \
+    </dev/null >>"$log" 2>&1 &
   exec 9>&-
 
   # The detached run names itself; wait briefly for that.
@@ -191,31 +229,40 @@ deploy() {
       break
     fi
     runner=''
+    [ -e "$log.exit" ] || [ -e "$refused_log.exit" ] && break
     tries=$((tries + 1))
     sleep 0.1
   done
-  if [ -z "$runner" ]; then
-    printf 'deploy-by-key: the deploy did not start. See %s on the server.\n' "$log"
-    return 1
+  if [ -n "$runner" ]; then
+    # tail follows the open file, so a log renamed at the end is still read.
+    tail -n +1 -s 0.5 --pid="$runner" -f "$log" 2>/dev/null | public_lines
+    while kill -0 "$runner" 2>/dev/null; do
+      sleep 1
+    done
   fi
 
-  tail -n +1 -s 0.5 --pid="$runner" -f "$log" 2>/dev/null | public_lines
-  while kill -0 "$runner" 2>/dev/null; do
-    sleep 1
-  done
-
+  final="$log"
+  [ -e "$refused_log.exit" ] && final="$refused_log"
+  if [ -z "$runner" ]; then
+    # The run was over before it could be followed: show what it wrote.
+    [ -e "$final.exit" ] || {
+      printf 'deploy-by-key: the deploy did not start. See %s on the server.\n' "$log"
+      return 1
+    }
+    public_lines <"$final"
+  fi
   rc=''
-  if [ -r "$rc_file" ]; then
-    IFS= read -r rc <"$rc_file" || true
+  if [ -r "$final.exit" ]; then
+    IFS= read -r rc <"$final.exit" || true
   fi
   if ! [[ "$rc" =~ ^[0-9]{1,3}$ ]]; then
-    printf 'deploy-by-key: RESULT UNKNOWN for %s: the deploy ended without recording an exit code. See %s on the server.\n' "${sha:0:12}" "$log"
+    printf 'deploy-by-key: RESULT UNKNOWN for %s: the deploy ended without recording an exit code. See %s on the server.\n' "${sha:0:12}" "$final"
     return 1
   fi
   if [ "$rc" -eq 0 ]; then
     printf 'deploy-by-key: OK. scripts/deploy.sh main exited 0 for %s.\n' "${sha:0:12}"
   else
-    printf 'deploy-by-key: FAILED. scripts/deploy.sh main exited %s for %s. See %s on the server.\n' "$rc" "${sha:0:12}" "$log"
+    printf 'deploy-by-key: FAILED. scripts/deploy.sh main exited %s for %s. See %s on the server.\n' "$rc" "${sha:0:12}" "$final"
   fi
   return "$rc"
 }
