@@ -42,12 +42,11 @@ const ID = {
   contactA: `${P}contactA`,
 };
 
-import type { PrismaClient } from '@prisma/client';
 import type { PrismaService } from '../src/core/prisma/prisma.service';
 import type { KeyActionBoundaryService } from '../src/modules/key-autonomy/action-boundary/key-action-boundary.service';
 
 describe('IA-012 Packet A R6 — Real-DB Boundary, Concurrency, Trigger, and HTTP Proofs', () => {
-  let db: PrismaClient;
+  let db: typeof import('@keyflow/db').db;
   let prisma: PrismaService;
   let boundary: KeyActionBoundaryService;
   let app: INestApplication;
