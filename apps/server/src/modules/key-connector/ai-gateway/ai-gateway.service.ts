@@ -3,7 +3,6 @@ import { db } from '@keyflow/db';
 import {
   AiGatewayCommand,
   AiGatewayResult,
-  KeyConnectorProviderDef,
 } from '../key-connector.types';
 import { ProviderRegistryService } from '../providers/provider-registry.service';
 
@@ -59,34 +58,35 @@ export class AiGatewayService {
         userId,
       };
 
-      // ── 2. Audit log entry ──
-      await this.auditCommand(businessId, userId, command, 'success');
-
-      // ── 3. Route ──
+      // ── 2. Route ──
+      let result: AiGatewayResult;
       if (command.module) {
-        return await this.executeModuleAction(
+        result = await this.executeModuleAction(
           command.module,
           command.action ?? 'query',
           command.parameters,
           { businessId, userId, start },
         );
-      }
-
-      if (command.provider) {
-        return await this.executeProviderAction(
+      } else if (command.provider) {
+        result = await this.executeProviderAction(
           command.provider,
           command.action ?? 'query',
           command.parameters,
           { businessId, userId, start },
         );
+      } else {
+        // ── Fallback — no route found ──
+        result = {
+          success: false,
+          error: `Could not determine route for command: "${nlCommand}"`,
+          executionTimeMs: Date.now() - start,
+        };
       }
 
-      // ── 4. Fallback — no route found ──
-      return {
-        success: false,
-        error: `Could not determine route for command: "${nlCommand}"`,
-        executionTimeMs: Date.now() - start,
-      };
+      // ── 3. Audit log entry with actual execution outcome ──
+      await this.auditCommand(businessId, userId, command, result.success ? 'success' : 'error');
+
+      return result;
     } catch (error: any) {
       const message = error instanceof Error ? error.message : String(error);
       this.logger.error(`AI gateway error: ${message}`);
@@ -134,30 +134,18 @@ export class AiGatewayService {
       };
     }
 
-    try {
-      // In a full implementation this would dynamically call the
-      // target module's service via the module's public API or a
-      // message bus.  For now we return a structured placeholder that
-      // includes enough metadata for the client to understand what
-      // would have been executed.
-      const result = await this.callModuleService(provider, action, params, context);
-
-      return {
-        success: true,
-        data: result,
-        routedTo: module,
-        executionTimeMs: Date.now() - context.start,
-      };
-    } catch (error: any) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(`Module action ${module}.${action} failed: ${message}`);
-      return {
-        success: false,
-        error: message,
-        routedTo: module,
-        executionTimeMs: Date.now() - context.start,
-      };
-    }
+    // P446 (D-342 Phase 1.5): direct module execution is not wired on the AI
+    // gateway (use KEY Cortex's canonical executor/connector). Never fabricate
+    // success for an unimplemented dispatch.
+    this.logger.warn(
+      `Unimplemented module action ${module}.${action} for business ${context.businessId}`,
+    );
+    return {
+      success: false,
+      error: `Module action "${module}.${action}" is not implemented on the AI gateway`,
+      routedTo: module,
+      executionTimeMs: Date.now() - context.start,
+    };
   }
 
   /**
@@ -197,36 +185,17 @@ export class AiGatewayService {
       };
     }
 
-    try {
-      // In a full implementation this would call the IntegrationHub
-      // service with the stored credentials to execute the provider
-      // action.  Here we return a structured placeholder.
-      const result = await this.callProviderService(
-        providerDef,
-        connection.id,
-        action,
-        params,
-        context,
-      );
-
-      return {
-        success: true,
-        data: result,
-        routedTo: provider,
-        executionTimeMs: Date.now() - context.start,
-      };
-    } catch (error: any) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `Provider action ${provider}.${action} failed: ${message}`,
-      );
-      return {
-        success: false,
-        error: message,
-        routedTo: provider,
-        executionTimeMs: Date.now() - context.start,
-      };
-    }
+    // P446 (D-342 Phase 1.5): external provider execution is not wired to
+    // IntegrationHub on the AI gateway. Never fabricate success.
+    this.logger.warn(
+      `Unimplemented provider action ${provider}.${action} via connection ${connection.id}`,
+    );
+    return {
+      success: false,
+      error: `External provider action "${provider}.${action}" is not implemented on the AI gateway`,
+      routedTo: provider,
+      executionTimeMs: Date.now() - context.start,
+    };
   }
 
   /**
@@ -302,59 +271,6 @@ export class AiGatewayService {
     return {
       intent: 'unknown',
       parameters,
-    };
-  }
-
-  // ═══════════════════════════════════════════════════════════════════════
-  // Execution stubs (would delegate to real services)
-  // ═══════════════════════════════════════════════════════════════════════
-
-  private async callModuleService(
-    provider: KeyConnectorProviderDef,
-    action: string,
-    params: Record<string, unknown>,
-    context: { businessId: string; userId: string },
-  ): Promise<Record<string, unknown>> {
-    this.logger.debug(
-      `callModuleService: ${provider.key}.${action} for business ${context.businessId}`,
-    );
-
-    // Stub: in production this resolves the module service from the
-    // NestJS dependency-injection container or calls it via an
-    // internal message bus.
-    return {
-      module: provider.key,
-      action,
-      params,
-      businessId: context.businessId,
-      executedAt: new Date().toISOString(),
-      status: 'placeholder_execution',
-      note: 'Module service call is a stub — wire to real service in production',
-    };
-  }
-
-  private async callProviderService(
-    provider: KeyConnectorProviderDef,
-    connectionId: string,
-    action: string,
-    params: Record<string, unknown>,
-    context: { businessId: string; userId: string },
-  ): Promise<Record<string, unknown>> {
-    this.logger.debug(
-      `callProviderService: ${provider.key}.${action} via connection ${connectionId}`,
-    );
-
-    // Stub: in production this calls IntegrationHub with the stored
-    // credentials to perform the action against the external API.
-    return {
-      provider: provider.key,
-      action,
-      connectionId,
-      params,
-      businessId: context.businessId,
-      executedAt: new Date().toISOString(),
-      status: 'placeholder_execution',
-      note: 'Provider service call is a stub — wire to IntegrationHub in production',
     };
   }
 

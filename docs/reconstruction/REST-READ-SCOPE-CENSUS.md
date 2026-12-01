@@ -26,11 +26,11 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 ## Summary
 
-- Total `@Get` routes scanned in `apps/server/src`: **1001** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
-- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **925** (plus **6** member `@Sse` routes)
+- Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
+- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
 - Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **596** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **615** (596 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`)
+- Membership-only `@Get` routes (unenforced population): **587** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
@@ -43,7 +43,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 438 |
+| open | 429 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -873,19 +873,12 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyCortexGoalsController.listGoals` | GET | `//api/v1/cortex/goals` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `KeyCortexGoalsController.listTriggerRules` | GET | `//api/v1/cortex/triggers` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 
-### `modules/key-cortex/key-cortex.controller.ts` (28)
+### `modules/key-cortex/key-cortex.controller.ts` (19)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
 | `KeyCortexController.consciousStream` | SSE | `/api/v1/cortex/conscious/stream` | open | follow-up: `ai:read` (KEY cortex conscious SSE stream; per-session ownership enforced via `check:ownSessionId`) |
-| `KeyCortexController.documentGet` | GET | `/api/v1/cortex/documents/:id` | open | follow-up: `operations:read` (KEY cortex phone/document read currently membership-only) |
-| `KeyCortexController.documentList` | GET | `/api/v1/cortex/documents` | open | follow-up: `operations:read` (KEY cortex phone/document read currently membership-only) |
 | `KeyCortexController.evolutionExplainDecision` | GET | `/api/v1/cortex/evolution/decision` | exempt-guard | guard:CortexMemberAuthorityGuard (member authority guard with per-module filtering) |
-| `KeyCortexController.evolutionPatterns` | GET | `/api/v1/cortex/evolution/patterns` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `KeyCortexController.evolutionProfile` | GET | `/api/v1/cortex/evolution/profile` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `KeyCortexController.evolutionReport` | GET | `/api/v1/cortex/evolution/report` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `KeyCortexController.flowGet` | GET | `/api/v1/cortex/flows/:id` | open | follow-up: `automations:read` (KEY cortex flow studio read currently membership-only) |
-| `KeyCortexController.flowList` | GET | `/api/v1/cortex/flows` | open | follow-up: `automations:read` (KEY cortex flow studio read currently membership-only) |
 | `KeyCortexController.flowNodes` | GET | `/api/v1/cortex/flows/nodes` | exempt-system | static flow studio node registry; reads no tenant records |
 | `KeyCortexController.flowTemplates` | GET | `/api/v1/cortex/flows/templates` | exempt-system | static list of flow studio templates; reads no tenant records |
 | `KeyCortexController.getAlerts` | GET | `/api/v1/cortex/alerts` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
@@ -900,8 +893,6 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyCortexController.listSessions` | GET | `/api/v1/cortex/sessions` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `KeyCortexController.listTools` | GET | `/api/v1/cortex/actions/tools` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `KeyCortexController.listVoices` | GET | `/api/v1/cortex/voice/voices` | exempt-system | static list of available voice synthesis voices; reads no tenant records |
-| `KeyCortexController.phoneHistory` | GET | `/api/v1/cortex/phone/history` | open | follow-up: `operations:read` (KEY cortex phone/document read currently membership-only) |
-| `KeyCortexController.phoneStatus` | GET | `/api/v1/cortex/phone/status` | open | follow-up: `operations:read` (KEY cortex phone/document read currently membership-only) |
 | `KeyCortexController.sandboxTemplates` | GET | `/api/v1/cortex/sandbox/templates` | exempt-system | static list of sandbox code templates; reads no tenant records |
 | `KeyCortexController.streamChat` | SSE | `/api/v1/cortex/chat/stream` | open | follow-up: `ai:read` (KEY cortex chat SSE stream; per-session ownership enforced via `check:ownSessionId`) |
 | `KeyCortexController.streamEvents` | SSE | `/api/v1/cortex/stream` | open | follow-up: `ai:read` (KEY cortex SSE event stream; authenticated caller scoped via `check:requestActorId`) |

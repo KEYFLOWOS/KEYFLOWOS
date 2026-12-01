@@ -61,13 +61,16 @@ const HTTP_DECORATORS = ['Get', 'Post', 'Put', 'Patch', 'Delete', 'Sse', 'All'];
  * key-cortex-goals.controller.ts). Each must now take @GuardedBusinessId().
  */
 const QUERY_TENANT_HANDLERS_AT_BASE: Record<string, string[]> = {
+  // P446 (D-342 Phase 1.5) retired 14 dead query-tenant handlers whose
+  // any-typed service calls targeted missing methods (flowList, flowGet,
+  // flowUpdate, flowDelete, flowToggle, phoneHistory, phoneStatus,
+  // documentUpload, documentList, documentGet, documentDelete,
+  // evolutionProfile, evolutionPatterns, evolutionReport).
   'modules/key-cortex/key-cortex.controller.ts': [
     'listSessions', 'streamChat', 'getMessages', 'streamEvents', 'getAutonomyProfile', 'speak', 'listen',
     'listTools', 'getContext', 'getProfitOpportunities', 'analyzeRevenue', 'analyzeChurnRisk', 'analyzePipeline',
     'getMonitors', 'updateMonitor', 'toggleMonitor', 'getAlerts', 'getBusinessReport', 'getRecommendations',
-    'flowList', 'flowGet', 'flowUpdate', 'flowDelete', 'flowExecute', 'flowToggle', 'phoneHistory', 'phoneStatus',
-    'documentUpload', 'documentList', 'documentGet', 'documentDelete', 'evolutionProfile', 'evolutionPatterns',
-    'evolutionReport', 'evolutionExplainDecision', 'consciousStream', 'getAwareness',
+    'flowExecute', 'evolutionExplainDecision', 'consciousStream', 'getAwareness',
   ],
   'modules/key-cortex/key-cortex-goals.controller.ts': ['listGoals', 'getGoal', 'deleteGoal', 'listTriggerRules'],
 };

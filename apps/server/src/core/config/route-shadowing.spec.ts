@@ -708,25 +708,26 @@ describe('R0-13g: GET cortex flows/templates and flows/nodes are declared before
   const at = (file: string, method: string, path: string) =>
     tree.routes.find((r) => r.file === file && r.method === method && r.path === path);
 
-  it('key-cortex.controller.ts has no offender, and each of the two routes reaches its own handler, declared above flows/:id (flowGet), which answered it', () => {
+  it('key-cortex.controller.ts has no offender, and each of the two routes reaches its own handler (flows/:id / flowGet retired in P446 / D-342)', () => {
     expect(tree.offenders.filter((o) => o.route.file === KEY_CORTEX_CONTROLLER).map(describeOffender)).toEqual([]);
     for (const r of R0_13G_ROUTES) {
       const route = at(r.file, r.method, r.path);
       const sibling = at(r.file, r.method, r.sibling);
       expect(route?.handler, `${r.method} ${r.path}`).toBe(r.handler);
-      expect(sibling?.handler, `${r.method} ${r.sibling}`).toBe(r.siblingHandler);
-      expect(route!.line, `${r.method} ${r.path} (${r.web}) is declared after ${r.sibling}`).toBeLessThan(sibling!.line);
+      // P446 (D-342 Phase 1.5) retired dead GET flows/:id (flowGet); if it is ever reintroduced it must sit below both literals.
+      if (sibling) {
+        expect(route!.line, `${r.method} ${r.path} (${r.web}) is declared after ${r.sibling}`).toBeLessThan(sibling.line);
+      } else {
+        expect(sibling, `${r.method} ${r.sibling} retired in P446`).toBeUndefined();
+      }
     }
   });
 
-  it('each handler runs behind every guard of flowGet (AuthGuard and BusinessGuard on the class) and at least its module scope (flowGet has none)', () => {
+  it('each handler runs behind AuthGuard and BusinessGuard on the class (the guards flowGet carried before its P446 retirement)', () => {
     const text = readFileSync(join(SERVER_SRC, KEY_CORTEX_CONTROLLER), 'utf8');
-    const sib = handlerGuards(KEY_CORTEX_CONTROLLER, text, 'KeyCortexController', 'flowGet');
-    expect(sib).toEqual({ guards: ['AuthGuard', 'BusinessGuard'], scope: undefined });
     for (const r of R0_13G_ROUTES) {
       const own = handlerGuards(r.file, text, 'KeyCortexController', r.handler);
       expect(own, r.handler).toBeDefined();
-      expect(own!.guards, r.handler).toEqual(expect.arrayContaining(sib!.guards));
       expect(own!.guards, `${r.handler}: no handler here runs unauthenticated`).toEqual(expect.arrayContaining(['AuthGuard', 'BusinessGuard']));
     }
   });
@@ -739,8 +740,9 @@ describe('R0-13g: GET cortex flows/templates and flows/nodes are declared before
       for (const p of params!) expect(p, r.handler).not.toMatch(/businessId|userId|GuardedBusinessId|CurrentUser|@Body|@Req|@Request|@Headers/);
     }
     // Anti-vacuity: the reader sees a tenant and a principal where they are read.
-    expect(handlerParams(KEY_CORTEX_CONTROLLER, text, 'KeyCortexController', 'flowGet')).toEqual([
+    expect(handlerParams(KEY_CORTEX_CONTROLLER, text, 'KeyCortexController', 'updateMonitor')).toEqual([
       "@Param('id')",
+      '@Body()',
       '@GuardedBusinessId()',
     ]);
     expect(handlerParams(KEY_CORTEX_CONTROLLER, text, 'KeyCortexController', 'listSessions')).toEqual([

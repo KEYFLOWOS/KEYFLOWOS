@@ -21,6 +21,13 @@ import {
  * ───────────────────────────────────────────────────────────────────────
  */
 
+class UnimplementedSyncAdapterError extends Error {
+  constructor(providerKey: string, direction: string) {
+    super(`Sync adapter for provider "${providerKey}" (direction: ${direction}) is not implemented`);
+    this.name = 'UnimplementedSyncAdapterError';
+  }
+}
+
 @Injectable()
 export class SyncEngineService {
   private readonly logger = new Logger(SyncEngineService.name);
@@ -153,10 +160,11 @@ export class SyncEngineService {
       const message = error instanceof Error ? error.message : String(error);
       this.logger.error(`Sync job ${jobId} failed: ${message}`);
 
+      const isNonRetryable = error instanceof UnimplementedSyncAdapterError;
       const currentJob = await db.syncJob.findUnique({ where: { id: jobId } });
       const retries = (currentJob?.meta as Record<string, unknown>)?.retries as number ?? 0;
 
-      if (retries < this.MAX_RETRIES) {
+      if (!isNonRetryable && retries < this.MAX_RETRIES) {
         // Retry
         await db.syncJob.update({
           where: { id: jobId },
@@ -167,7 +175,7 @@ export class SyncEngineService {
           },
         });
       } else {
-        // Final failure
+        // Final failure (or non-retryable unimplemented adapter)
         await db.syncJob.update({
           where: { id: jobId },
           data: {
@@ -177,7 +185,7 @@ export class SyncEngineService {
           },
         });
 
-        // Record the error on the connection
+        // Record the error on the connection without stamping lastSyncAt
         await db.integrationConnection.update({
           where: { id: job.connectionId },
           data: { lastError: message },
@@ -297,7 +305,7 @@ export class SyncEngineService {
 
   private async executeProviderSync(
     providerKey: string,
-    connection: { authData?: Record<string, unknown> | null; providerKey: string; id: string; businessId: string },
+    _connection: { authData?: Record<string, unknown> | null; providerKey: string; id: string; businessId: string },
     direction: string,
   ): Promise<{
     recordsRead: number;
@@ -307,30 +315,12 @@ export class SyncEngineService {
     error?: string;
     meta?: Record<string, unknown>;
   }> {
-    // In a full implementation each provider would have its own sync adapter
-    // registered in a SyncAdapterRegistry and resolved here.  For now we
-    // return a placeholder result that marks the job as successful but
-    // records zero rows — the IntegrationHub / Connect modules fill in
-    // the actual data.
-    this.logger.debug(
-      `executeProviderSync stub for ${providerKey} (direction: ${direction})`,
+    // P446 (D-342 Phase 1.5): no provider sync adapter is registered here yet.
+    // Fail honestly instead of fabricating a zero-record success and stamping lastSyncAt.
+    this.logger.warn(
+      `executeProviderSync: no sync adapter implemented for ${providerKey} (direction: ${direction})`,
     );
-
-    // Simulate some processing time
-    await this.delay(100);
-
-    return {
-      recordsRead: 0,
-      recordsCreated: 0,
-      recordsUpdated: 0,
-      recordsFailed: 0,
-      meta: {
-        providerKey,
-        direction,
-        delegatedTo: 'integration-hub',
-        note: 'Sync adapter not yet implemented — placeholder result',
-      },
-    };
+    throw new UnimplementedSyncAdapterError(providerKey, direction);
   }
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -408,9 +398,5 @@ export class SyncEngineService {
       startedAt: row.startedAt,
       completedAt: row.completedAt ?? undefined,
     };
-  }
-
-  private delay(ms: number): Promise<void> {
-    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }
