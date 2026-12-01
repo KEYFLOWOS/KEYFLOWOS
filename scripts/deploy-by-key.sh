@@ -6,6 +6,10 @@
 #
 #   command="<deploy checkout>/scripts/deploy-by-key.sh",restrict <key type> <public key>
 #
+# It takes no arguments, or exactly `--log-dir <absolute directory>`. Only that
+# authorized_keys line (or a test) can pass arguments: whatever an ssh client
+# sends lands in SSH_ORIGINAL_COMMAND, never on this command line.
+#
 # With that line sshd runs this script whatever the client asked for, and puts
 # what the client asked for in SSH_ORIGINAL_COMMAND. The key is held by
 # .github/workflows/deploy-production.yml and released only after the owner
@@ -29,17 +33,26 @@
 #     refused with a message; it does not queue.
 #   * Starts scripts/deploy.sh main in its own session, detached from the ssh
 #     connection, with ALL of its output going to a 0600 log file on the
-#     server (DEPLOY_LOG_DIR, default /var/log/keyflowos-deploy, 0700). If the
-#     connection drops, or the workflow job is cancelled or times out, the
-#     deploy still runs to its own end: it is never killed half way through a
-#     build, a migration or a restart.
+#     server (/var/log/keyflowos-deploy, 0700; the newest 30 runs are kept).
+#     If the connection drops, or the workflow job is cancelled or times out,
+#     the deploy still runs to its own end: it is never killed half way
+#     through a build, a migration or a restart.
 #   * Follows that log and sends the client only the step headings (`==> ...`),
-#     the FAILED line and the result line. The client is a public Actions log,
-#     so the build output stays on the server.
+#     the FAILED line and the result line, with escape sequences and control
+#     characters removed. The client is a public Actions log, so the build
+#     output stays on the server and nothing in it can redraw that log.
 #   * Exits with deploy.sh's exit code.
 #
-# DEPLOY_SKIP_CI_CHECK and DEPLOY_REEXEC are removed from the environment
-# first: a deploy started with this key always goes through the CI gate.
+# Nothing from the caller's environment is trusted. This script sets its own
+# PATH, and scripts/deploy.sh is started with an empty environment plus a
+# fixed list: PATH, HOME, USER and LOGNAME (from the account database, not
+# from the environment), LANG and DEPLOY_EXPECT_SHA. So DEPLOY_SKIP_CI_CHECK,
+# DEPLOY_BACKUP_DIR, DEPLOY_REEXEC, GIT_* and DOCKER_* never reach it: a
+# deploy started with this key always goes through the CI gate and uses the
+# server's defaults. The log directory is not read from the environment
+# either. (A variable such as BASH_ENV acts before any script can look; that
+# is for sshd to refuse, and it does unless AcceptEnv or
+# PermitUserEnvironment say otherwise.)
 #
 # Bash reads a script as it runs it, and the deploy this script starts checks
 # out a new copy of this very file. So everything lives in main(), and the
@@ -54,19 +67,32 @@
 
 set -uo pipefail
 
+SAFE_PATH='/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+DEFAULT_LOG_DIR='/var/log/keyflowos-deploy'
+KEEP_LOGS=30
+
 refuse() {
   printf 'refused\n'
   return 1
 }
 
-# Reads deploy.sh's output on stdin; prints only what may go to a public log.
+# Reads deploy.sh's output on stdin; prints only what may go to a public log:
+# the lines that are a heading, a failure or a result, after removing escape
+# sequences (OSC, CSI, any other ESC pair) and every control character but tab.
 public_lines() {
-  local line
+  local LC_ALL=C
+  local esc=$'\033' bel=$'\007'
+  local osc="${esc}\\][^${bel}${esc}]*(${bel}|${esc}\\\\)?"
+  local csi="${esc}\\[[0-?]*[ -/]*[@-~]"
+  local pair="${esc}."
+  local line re
   while IFS= read -r line || [ -n "$line" ]; do
-    line="${line//$'\r'/}"
-    while [[ "$line" =~ $'\033'\[[0-9\;]*m ]]; do
-      line="${line/"${BASH_REMATCH[0]}"/}"
+    for re in "$osc" "$csi" "$pair"; do
+      while [[ "$line" =~ $re ]]; do
+        line="${line/"${BASH_REMATCH[0]}"/}"
+      done
     done
+    line="${line//[$'\001'-$'\010'$'\013'-$'\037'$'\177']/}"
     case "$line" in
       '==> '* | 'FAILED'* | 'DEPLOYED'* | 'NO ANSWER'* | 'MISMATCH'* | 'NOT HEALTHY'*)
         printf '%s\n' "${line:0:300}"
@@ -75,9 +101,26 @@ public_lines() {
   done
 }
 
+# Keeps the newest KEEP_LOGS - 1 run logs (the run about to start makes
+# KEEP_LOGS) and removes older ones with their .pid and .exit files. Names
+# start with a UTC timestamp, so name order is age order.
+prune_logs() {
+  local log_dir="$1" excess i
+  local -a logs=()
+  for i in "$log_dir"/deploy-*.log; do
+    [ -f "$i" ] && logs+=("$i")
+  done
+  excess=$((${#logs[@]} - (KEEP_LOGS - 1)))
+  i=0
+  while [ "$i" -lt "$excess" ]; do
+    rm -f -- "${logs[i]}" "${logs[i]}.pid" "${logs[i]}.exit"
+    i=$((i + 1))
+  done
+}
+
 deploy() {
-  local sha="$1"
-  local root deploy_sh log_dir stamp log rc_file pid_file runner tries rc
+  local sha="$1" log_dir="$2"
+  local root deploy_sh stamp log rc_file pid_file runner tries rc home user
 
   root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || {
     printf 'deploy-by-key: cannot find the deploy checkout. Nothing was started.\n'
@@ -89,7 +132,11 @@ deploy() {
     return 1
   fi
 
-  log_dir="${DEPLOY_LOG_DIR:-/var/log/keyflowos-deploy}"
+  user="$(id -un)" && home="$(getent passwd "$user" | cut -d: -f6)" && [ -n "$home" ] || {
+    printf 'deploy-by-key: cannot read the deploy account. Nothing was started.\n'
+    return 1
+  }
+
   umask 077
   if ! mkdir -p "$log_dir" || ! chmod 700 "$log_dir" || ! log_dir="$(cd "$log_dir" && pwd -P)"; then
     printf 'deploy-by-key: cannot prepare the log directory. Nothing was started.\n'
@@ -108,6 +155,8 @@ deploy() {
     return 1
   fi
 
+  prune_logs "$log_dir"
+
   stamp="$(date -u +%Y%m%dT%H%M%SZ)"
   log="$log_dir/deploy-${stamp}-${sha:0:12}-$$.log"
   rc_file="$log.exit"
@@ -118,9 +167,10 @@ deploy() {
 
   printf 'deploy-by-key: deploying %s. Full output stays on the server: %s\n' "${sha:0:12}" "$log"
 
-  unset DEPLOY_SKIP_CI_CHECK DEPLOY_REEXEC
+  # An empty environment plus this list; see the header.
   # shellcheck disable=SC2016  # the inner script is expanded by the inner bash
-  DEPLOY_EXPECT_SHA="$sha" setsid nohup bash -c '
+  env -i PATH="$SAFE_PATH" HOME="$home" USER="$user" LOGNAME="$user" LANG=C.UTF-8 DEPLOY_EXPECT_SHA="$sha" \
+    setsid nohup bash -c '
     printf "%s\n" "$$" > "$3"
     rc=97
     if cd "$1"; then
@@ -173,9 +223,15 @@ deploy() {
 main() {
   local LC_ALL=C
   local request="${SSH_ORIGINAL_COMMAND-}"
+  local log_dir="$DEFAULT_LOG_DIR"
+  PATH="$SAFE_PATH"
+  export PATH
 
-  # A forced command is started with no arguments.
-  if [ "$#" -ne 0 ]; then
+  # A forced command is started with the arguments its authorized_keys line
+  # gives it: none, or --log-dir and an absolute directory.
+  if [ "$#" -eq 2 ] && [ "$1" = '--log-dir' ] && [ "${2:0:1}" = '/' ]; then
+    log_dir="$2"
+  elif [ "$#" -ne 0 ]; then
     refuse
     return
   fi
@@ -184,7 +240,7 @@ main() {
     return 0
   fi
   if [ "${#request}" -eq 47 ] && [[ "$request" =~ ^deploy\ ([0-9a-f]{40})$ ]]; then
-    deploy "${BASH_REMATCH[1]}"
+    deploy "${BASH_REMATCH[1]}" "$log_dir"
     return
   fi
   refuse

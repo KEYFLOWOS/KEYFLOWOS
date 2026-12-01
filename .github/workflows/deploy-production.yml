@@ -21,8 +21,12 @@ name: Deploy production
 #              approved one. scripts/deploy.sh keeps its own CI gate, env
 #              preflight, backup and health wait.
 #   verify     no secrets. Runs whenever the deploy request was sent, also
-#              after a failed or timed-out deploy job. Prints the commit
-#              production reports and fails unless it is the approved one.
+#              after a failed, cancelled or timed-out deploy job. Prints the
+#              commit production reports and fails unless it is the approved
+#              one. After a deploy job that did not succeed it keeps polling
+#              for up to 45 minutes first, because the detached deploy may
+#              still be finishing; so a deploy that really failed turns
+#              verify red only after that wait (the deploy job is red at once).
 #
 # Preconditions, set in the repository settings and not visible here:
 #   * environment Production: required reviewer on, "allow administrators to
@@ -34,16 +38,24 @@ name: Deploy production
 #   * Do not cancel the deploy job after "Check the deploy key" has passed.
 #     The server runs the deploy detached from the connection, so cancelling
 #     (or a timeout, or a dropped connection) does NOT stop it: it runs to its
-#     own end and only the reporting is lost. The verify job still reports.
+#     own end and only the reporting is lost. The verify job waits for it
+#     (up to 45 minutes) and reports what production ends up running.
 #   * A run left waiting for approval holds the `deploy-production`
-#     concurrency group: a newer run queues behind it. Reject or cancel a run
-#     you will not approve.
+#     concurrency group: a newer run queues behind it, and GitHub keeps only
+#     one queued run per group, so a third dispatch cancels the queued second
+#     one. Reject or cancel a run you will not approve.
 #   * After a merge-queue merge, main's head has two ci-cd.yml runs: the
 #     merge_group run (finished) and the push run (just started). The newest
 #     decides, so preflight refuses until the push run is green. Wait, re-run.
 #   * The Actions log shows only step headings and the result. The full
-#     output is on the server, in a 0600 file under DEPLOY_LOG_DIR (default
-#     /var/log/keyflowos-deploy); the deploy step prints its name.
+#     output is on the server, in a 0600 file under /var/log/keyflowos-deploy
+#     (newest 30 runs kept); the deploy step prints its name. Messages the
+#     ssh client itself writes to stderr (a connection or host key error) do
+#     appear in the Actions log.
+#   * The server is reached on the default ssh port (22). Another port is not
+#     supported: there is no secret for it and the ssh arguments are pinned.
+#   * Every job runs on a GitHub-hosted ubuntu-latest runner, never on a
+#     self-hosted one.
 #
 # Never add another trigger or an input: a push, schedule or pull_request
 # trigger would start a production deploy without a person asking for one.
@@ -117,9 +129,11 @@ jobs:
           # The verdict is read from the ci-cd.yml WORKFLOW RUN for this
           # commit, not from check runs by name: a check run can be created
           # with any name by anything holding checks:write, a ci-cd.yml run
-          # cannot. Only push and merge_group runs count (never pull_request
-          # or workflow_dispatch). The newest such run decides, and inside it
-          # the job with the gate's name. Fails closed: no run, a run or job
+          # cannot. Only two kinds of run count: a push run on the branch main,
+          # and a merge_group run of main's merge queue (never pull_request or
+          # workflow_dispatch, never a push of the same commit to another
+          # branch). The newest such run decides, and inside it, in its latest
+          # attempt, the job with the gate's name. Fails closed: no run, a run or job
           # not completed, and any conclusion but success all refuse.
           if [ "${#SHA}" -ne 40 ] || [ -n "${SHA//[0123456789abcdef]/}" ]; then
             echo "::error title=deploy-production::no commit to check."
@@ -127,7 +141,7 @@ jobs:
           fi
           runs="$(gh api --paginate "repos/${REPO}/actions/workflows/${CI_WORKFLOW_FILE}/runs?head_sha=${SHA}&per_page=100" \
             | jq -r --arg sha "$SHA" --arg path ".github/workflows/${CI_WORKFLOW_FILE}" \
-              '.workflow_runs[] | select(.head_sha == $sha and .path == $path and (.event == "push" or .event == "merge_group")) | [(.id|tostring), .status, .event] | @tsv')"
+              '.workflow_runs[] | select(.head_sha == $sha and .path == $path and ((.event == "push" and .head_branch == "main") or (.event == "merge_group" and ((.head_branch // "") | startswith("gh-readonly-queue/main/"))))) | [(.id|tostring), .status, .event] | @tsv')"
           newest="$(printf '%s\n' "$runs" | grep -E $'^[0-9]+\t' | sort -t $'\t' -k1,1n | tail -n 1 || true)"
           if [ -z "$newest" ]; then
             echo "::error title=deploy-production::no ${CI_WORKFLOW_FILE} push or merge_group run for ${SHA}. Wait for CI on main, then run this again."
@@ -263,7 +277,7 @@ jobs:
     needs: [preflight, deploy]
     if: always() && needs.deploy.outputs.attempted == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
         with:
@@ -288,8 +302,24 @@ jobs:
           # /api/healthz reports a prefix of the commit it was built from
           # (scripts/deploy.sh compares the first 12 characters). Accept a
           # prefix of at least 7 hex characters of the approved commit only.
+          #
+          # How long to wait depends on how the deploy job ended. After a
+          # success the server has already waited for health: 10 polls, 15 s
+          # apart. After anything else (a failure, a timeout, a cancel, a
+          # dropped connection) the detached deploy may still be building, so
+          # poll for up to 45 minutes (90 polls, 30 s apart) before deciding.
+          # Either way the first poll that reports the approved commit ends
+          # the wait, and running out of polls fails.
+          attempts=10
+          pause=15
+          if [ "${DEPLOY_RESULT:-}" != "success" ]; then
+            attempts=90
+            pause=30
+          fi
           running=""
-          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+          attempt=0
+          while [ "$attempt" -lt "$attempts" ]; do
+            attempt=$((attempt + 1))
             body="$(curl -sS -m 10 "${API_BASE%/}/api/healthz" 2>/dev/null || true)"
             running="$(printf '%s' "$body" | grep -oE '"commit"[[:space:]]*:[[:space:]]*"[^"]+"' | head -n 1 | cut -d'"' -f4 || true)"
             if printf '%s' "$running" | grep -Eq '^[0-9a-f]{7,40}$'; then
@@ -300,10 +330,10 @@ jobs:
                   ;;
               esac
             fi
-            echo "attempt ${attempt}/10: production reports '${running:-nothing}', expected ${DEPLOYED_SHA}"
-            sleep 15
+            echo "attempt ${attempt}/${attempts}: production reports '${running:-nothing}', expected ${DEPLOYED_SHA}"
+            sleep "$pause"
           done
-          echo "::error title=deploy-production::production reports '${running:-nothing}', not the approved commit ${DEPLOYED_SHA} (deploy job result: ${DEPLOY_RESULT:-unknown})."
+          echo "::error title=deploy-production::after ${attempts} polls production reports '${running:-nothing}', not the approved commit ${DEPLOYED_SHA} (deploy job result: ${DEPLOY_RESULT:-unknown})."
           exit 1
 
       - name: Zero drift against the deployed commit

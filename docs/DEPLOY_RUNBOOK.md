@@ -76,8 +76,10 @@ The current way to deploy main (V1-FU-DEPLOY-ON-APPROVAL). No terminal and no
 5. The `verify` job prints the commit production's `/api/healthz` reports and
    fails unless it is the approved commit and `scripts/deploy-drift-check.sh`
    finds zero drift against it. It runs whenever the deploy request was sent,
-   also when the `deploy` job failed or timed out. A green run means
-   production is running what was approved.
+   also when the `deploy` job failed, was cancelled or timed out. After a
+   `deploy` job that did not succeed it first waits for the server, polling
+   for up to 45 minutes, because the detached deploy may still be finishing.
+   A green run means production is running what was approved.
 
 **What must be configured (repository settings, checked by nobody else)**
 
@@ -99,20 +101,31 @@ The current way to deploy main (V1-FU-DEPLOY-ON-APPROVAL). No terminal and no
   end and only the reporting is lost. That is deliberate (a deploy killed in
   the middle of a migration or a restart is worse than one that finishes),
   and it means cancelling is not a way to stop a deploy. The `verify` job
-  still reports what production ends up running.
+  then waits for the deploy (up to 45 minutes, a poll every 30 seconds) and
+  reports what production ends up running. The other side of that wait: when
+  a deploy really failed, `deploy` is red at once but `verify` turns red only
+  after the 45 minutes, since from outside a failed deploy and one still
+  running look the same.
 - Only one run deploys at a time. A run left waiting for approval holds the
-  `deploy-production` concurrency group and a newer run queues behind it:
-  reject or cancel a run you are not going to approve. The server also takes
-  its own lock and refuses a second deploy while one is running.
+  `deploy-production` concurrency group and a newer run queues behind it.
+  GitHub keeps only one queued run per group, so a third dispatch cancels the
+  queued second run. Reject or cancel a run you are not going to approve. The
+  server also takes its own lock and refuses a second deploy while one is
+  running.
 - Merge-queue timing: after a merge-queue merge, the head of main has two
   `ci-cd.yml` runs, the `merge_group` run (finished) and the `push` run (just
   started). The newest decides, so `preflight` refuses until the push run is
   green. Wait for CI on main, then run the workflow again.
 - The Actions log is public, so it carries only the step headings of
-  `scripts/deploy.sh`, its `FAILED` line and the result. The full output is
-  on the server, in a file only the deploy user can read: `DEPLOY_LOG_DIR`
-  (default `/var/log/keyflowos-deploy`), one `deploy-<time>-<commit>-<n>.log`
-  per run. The `deploy` step prints the file's name.
+  `scripts/deploy.sh`, its `FAILED` line and the result, with escape
+  sequences and control characters removed. The full output is on the
+  server, in a file only the deploy user can read:
+  `/var/log/keyflowos-deploy/deploy-<time>-<commit>-<n>.log`, one per run,
+  the newest 30 kept. The `deploy` step prints the file's name. What the ssh
+  client itself writes to stderr (a connection error, a host key mismatch)
+  does appear in the Actions log.
+- The server is reached on the default ssh port 22. Another port is not
+  supported: there is no secret for one and the ssh arguments are pinned.
 
 **What can go wrong, and what it means**
 
@@ -148,7 +161,10 @@ another command, and it cannot choose a ref: it deploys main, and the server
 refuses any commit other than the approved one (if main is not exactly that
 commit, `scripts/deploy.sh` stops before the backup, the build and the
 restart). A deploy started this way always goes through the CI gate of
-`scripts/deploy.sh`; `DEPLOY_SKIP_CI_CHECK` is not honoured. The workflow
+`scripts/deploy.sh`: the wrapper starts it with an empty environment plus a
+fixed list (`PATH`, `HOME`, `USER`, `LOGNAME`, `LANG`, `DEPLOY_EXPECT_SHA`),
+so `DEPLOY_SKIP_CI_CHECK`, `DEPLOY_BACKUP_DIR` and anything else a caller
+might set do not reach it, and the server's defaults apply. The workflow
 checks the server's host key against a pinned copy, reads no ssh
 configuration, and removes the key file when the job ends, whether it passed
 or failed. `scripts/ci/deploy-production-workflow.spec.mjs` and
@@ -164,10 +180,41 @@ command="/opt/keyflowos/scripts/deploy-by-key.sh",restrict <key type> <public ke
 
 1. The first deploy that brings `scripts/deploy-by-key.sh` to the server is a
    manual one: `ssh` to the server and run `./scripts/deploy.sh main`.
-2. After it, the owner edits the `authorized_keys` line to the shape above.
+2. Check what the wrapper needs, as the deploy user:
+
+   ```bash
+   command -v flock setsid nohup getent docker git   # each must print a path
+   tail --version | head -n 1                         # must say GNU coreutils
+   ```
+
+   It uses `flock`, `setsid`, `nohup`, `getent` and GNU `tail --pid`, and it
+   runs everything with the fixed `PATH`
+   `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`: `docker`
+   and `git` must be in one of those directories.
+3. Create the log directory once, owned by the deploy user:
+
+   ```bash
+   install -d -m 700 -o <deploy user> /var/log/keyflowos-deploy
+   ```
+
+   (The wrapper creates it itself when the deploy user may write to
+   `/var/log`. To keep the logs elsewhere, end the forced command with
+   `--log-dir <absolute directory>`; it cannot be set from the client.)
+4. Check that the server does not kill a user's processes when their last
+   session ends, which would defeat the detached deploy:
+
+   ```bash
+   systemd-analyze cat-config systemd/logind.conf | grep -i KillUserProcesses
+   ```
+
+   No uncommented line, or `KillUserProcesses=no`, is right (it is the
+   default). With `KillUserProcesses=yes` a deploy would die with its ssh
+   connection unless the deploy user is listed in `KillExcludeUsers` (root is
+   by default) or has lingering enabled (`loginctl enable-linger <user>`).
+5. Only then the owner edits the `authorized_keys` line to the shape above.
    Until then the key keeps doing what its current line says and the
    workflow's `deploy` request is refused.
-3. Check from the Actions side by running the workflow up to the ping, or
+6. Check from the Actions side by running the workflow up to the ping, or
    from any machine holding the key: the request `ping` answers
    `deploy-key-ok`, anything else answers `refused`.
 
