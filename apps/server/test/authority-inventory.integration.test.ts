@@ -180,6 +180,36 @@ describe('classifiers page past the default take cap', () => {
     ); // stable, not cursor-drifting
     expect(new Set(again.map((f) => f.membershipId)).size).toBe(again.length); // no dupes
   });
+
+  it('holds its own rows steady while another tenant gains a membership between sweeps', async () => {
+    // The deterministic form of what a parallel suite does in the shared database:
+    // a membership in a DIFFERENT business appears between two sweeps. The sweep is
+    // global by design, so its total moves; nothing about this suite's rows may.
+    const first = await service.classifyStaleCopies();
+    const firstMine = first.filter((f) => f.businessId === businessId);
+    expect(firstMine.length).toBeGreaterThan(0);
+
+    const sibling = await db.user.create({ data: { email: `${P}sibling@test.local`, name: `${P}sibling`, role: 'USER' } });
+    const siblingBiz = await db.business.create({ data: { name: `${P}sibling`, ownerId: sibling.id } });
+    try {
+      const foreign = await db.membership.create(
+        skipTenantIsolation({ data: { userId: sibling.id, businessId: siblingBiz.id, role: 'OWNER' } }),
+      );
+
+      const second = await service.classifyStaleCopies();
+      const secondMine = second.filter((f) => f.businessId === businessId);
+
+      // The other tenant's row is swept (the inventory is not silently tenant-scoped)...
+      expect(first.some((f) => f.membershipId === foreign.id)).toBe(false);
+      expect(second.find((f) => f.membershipId === foreign.id)?.businessId).toBe(siblingBiz.id);
+      // ...and this suite's findings are the same rows, same order, same classes.
+      expect(secondMine).toEqual(firstMine);
+      expect(new Set(second.map((f) => f.membershipId)).size).toBe(second.length);
+    } finally {
+      await db.membership.deleteMany(skipTenantIsolation({ where: { businessId: siblingBiz.id } }));
+      await db.$executeRawUnsafe(`DELETE FROM businesses WHERE id = '${siblingBiz.id}'`);
+    }
+  });
 });
 
 /**
