@@ -1,17 +1,16 @@
-wave_branch: "wave/v1-wave-m161"
-reviewed_head: "b47ffbd20541256bd21834036e47025071578f81"
+wave_branch: "wave/v1-wave-m179"
+reviewed_head: "329e65637fcb11160ba430a4cb9c5513df71a0b7"
 control_room_issue: 273
 packets:
-  - "P240"
-  - "P241"
+  - "V1-FU-MCD-MOCK-ISOLATION"
 return_comments:
-  - 7269137200
+  - 7297681342
 reviews:
-  - reviewer_id: "claude-wave-m161-security"
+  - reviewer_id: "claude-wave-m179-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "b47ffbd20541256bd21834036e47025071578f81"
-  - reviewer_id: "claude-wave-m161-correctness"
+    reviewed_sha: "329e65637fcb11160ba430a4cb9c5513df71a0b7"
+  - reviewer_id: "claude-wave-m179-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "b47ffbd20541256bd21834036e47025071578f81"
+    reviewed_sha: "329e65637fcb11160ba430a4cb9c5513df71a0b7"
