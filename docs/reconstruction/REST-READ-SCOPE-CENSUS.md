@@ -188,14 +188,12 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `AiController.getAgentHealth` | GET | `/ai/businesses/:businessId/ai/health` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getApprovalHistory` | GET | `/ai/businesses/:businessId/ai/approvals/history` | exempt-check | check:listForReader filters AI approval history by the caller's module scopes |
 | `AiController.getAutopilotRules` | GET | `/ai/businesses/:businessId/autopilot-rules` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `AiController.getBilling` | GET | `/ai/businesses/:businessId/ai/billing` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBriefing` | GET | `/ai/businesses/:businessId/briefing` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBudgetStatus` | GET | `/ai/businesses/:businessId/ai/budget-status` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBusinessGraph` | GET | `/ai/businesses/:businessId/ai/graph` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBusinessPlan` | GET | `/ai/businesses/:businessId/ai/business-plan` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBusinessPlanHistory` | GET | `/ai/businesses/:businessId/ai/business-plan/history` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getCapacityAlerts` | GET | `/ai/businesses/:businessId/ai/capacity-alerts` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `AiController.getCredits` | GET | `/ai/businesses/:businessId/ai/credits` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getExecutionLogs` | GET | `/ai/businesses/:businessId/ai/execution-logs` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getExecutionStats` | GET | `/ai/businesses/:businessId/ai/execution-stats` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getGoal` | GET | `/ai/businesses/:businessId/goals/:goalId` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
@@ -212,8 +210,6 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `AiController.getRoutingConfig` | GET | `/ai/businesses/:businessId/ai/routing-config` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getSuggestions` | GET | `/ai/businesses/:businessId/ai/suggestions` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getThread` | GET | `/ai/businesses/:businessId/inbox/:threadId` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `AiController.getUsageHistory` | GET | `/ai/businesses/:businessId/ai/usage/history` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `AiController.getUsageSummary` | GET | `/ai/businesses/:businessId/ai/usage` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getWorkload` | GET | `/ai/businesses/:businessId/ai/workload` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.listGoals` | GET | `/ai/businesses/:businessId/goals` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.listJourneys` | GET | `/ai/businesses/:businessId/journeys` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |

@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, ForbiddenException, HttpException, ServiceUnavailableException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
-import { AI_CREDIT_COSTS, AI_OVERAGE_RATE_TTD, AI_OVERAGE_RATE_USD, isBillableAiFeature } from '../subscriptions/plans';
+import { AI_CREDIT_COSTS, AI_OVERAGE_RATE_TTD, AI_OVERAGE_RATE_USD, getAiPlanEntitlement, isBillableAiFeature } from '../subscriptions/plans';
 import { OutputCategory, ResolvedTemplate, injectQualityDirectives, validateAiOutput, buildQualityDirectiveSuffix } from './ai-quality';
 import { OutputTemplateService } from './output-template.service';
 import { costStatusFor, priceFor, type CostStatus } from './llm-cost.service';
@@ -80,6 +80,18 @@ interface AiCallResult {
   };
 }
 
+export interface AiUsageEntitlementSummary {
+  plan: 'FREE' | 'FLOW' | 'KEYFLOW';
+  monthlyCredits: number;
+  isFairUse: boolean;
+  fairUseSoftCap: number | null;
+  billableCreditsUsed: number;
+  systemCreditsUsed: number;
+  creditsRemaining: number;
+  utilizationPercent: number;
+  status: 'ok' | 'warning' | 'limit_reached';
+}
+
 interface UsageSummary {
   currentPlan: string;
   creditsUsed: number;
@@ -94,6 +106,7 @@ interface UsageSummary {
   periodEnd: Date;
   byFeature: Array<{ feature: string; credits: number; calls: number; cost: number }>;
   budget?: BudgetStatus;
+  entitlement: AiUsageEntitlementSummary;
 }
 
 /**
@@ -520,13 +533,12 @@ export class AiUsageService {
     limit: number;
     remaining: number;
     isUnlimited: boolean;
+    fairUseSoftCap: number | null;
+    fairUseExceeded: boolean;
   }> {
     const sub = await this.subscriptionsService.getActiveSubscription(businessId);
     const limit = sub.limits.aiCreditsPerMonth;
-
-    if (limit === -1) {
-      return { allowed: true, used: 0, limit: -1, remaining: -1, isUnlimited: true };
-    }
+    const planEntitlement = getAiPlanEntitlement(sub.plan);
 
     const startOfMonth = new Date();
     startOfMonth.setDate(1);
@@ -548,7 +560,21 @@ export class AiUsageService {
       _sum: { creditsUsed: true },
     });
 
-    const used = usedAgg._sum.creditsUsed ?? 0;
+    const used = usedAgg?._sum?.creditsUsed ?? 0;
+
+    if (limit === -1) {
+      const fairUseSoftCap = planEntitlement.fairUseSoftCap;
+      return {
+        allowed: true,
+        used,
+        limit: -1,
+        remaining: -1,
+        isUnlimited: true,
+        fairUseSoftCap,
+        fairUseExceeded: fairUseSoftCap !== null ? used >= fairUseSoftCap : false,
+      };
+    }
+
     const remaining = Math.max(0, limit - used);
 
     return {
@@ -557,6 +583,8 @@ export class AiUsageService {
       limit,
       remaining,
       isUnlimited: false,
+      fairUseSoftCap: null,
+      fairUseExceeded: false,
     };
   }
 
@@ -564,14 +592,15 @@ export class AiUsageService {
     const sub = await this.subscriptionsService.getActiveSubscription(businessId);
     const limit = sub.limits.aiCreditsPerMonth;
     const isUnlimited = limit === -1;
+    const planEntitlement = getAiPlanEntitlement(sub.plan);
 
     const now = new Date();
     const periodStart = new Date(now.getFullYear(), now.getMonth(), 1);
     const periodEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
 
-    const [usageAgg, byFeatureRaw, totalCostAgg] = await Promise.all([
+    const [billableAgg, byFeatureRaw, totalAgg] = await Promise.all([
       this.prisma.client.aiUsageLog.aggregate({
-        where: { businessId, createdAt: { gte: periodStart } },
+        where: { businessId, createdAt: { gte: periodStart }, billable: true },
         _sum: { creditsUsed: true, estimatedCost: true },
       }),
       this.prisma.client.aiUsageLog.groupBy({
@@ -582,17 +611,21 @@ export class AiUsageService {
       }),
       this.prisma.client.aiUsageLog.aggregate({
         where: { businessId, createdAt: { gte: periodStart } },
-        _sum: { estimatedCost: true },
+        _sum: { creditsUsed: true, estimatedCost: true },
       }),
     ]);
 
-    const creditsUsed = usageAgg._sum.creditsUsed ?? 0;
-    const totalEstimatedCost = totalCostAgg._sum.estimatedCost ?? 0;
+    const billableCreditsUsed = billableAgg?._sum?.creditsUsed ?? 0;
+    const totalCreditsUsed = totalAgg?._sum?.creditsUsed ?? billableCreditsUsed;
+    const systemCreditsUsed = Math.max(0, totalCreditsUsed - billableCreditsUsed);
+    const creditsUsed = billableCreditsUsed;
+    const totalEstimatedCost = totalAgg?._sum?.estimatedCost ?? 0;
 
     const overageCredits = isUnlimited ? 0 : Math.max(0, creditsUsed - limit);
     const currency = sub.subscription?.currency || 'TTD';
     const overageRate = currency === 'USD' ? AI_OVERAGE_RATE_USD : AI_OVERAGE_RATE_TTD;
     const overageCost = overageCredits * overageRate;
+    const creditsRemaining = isUnlimited ? -1 : Math.max(0, limit - creditsUsed);
 
     const byFeature = byFeatureRaw.map((f) => ({
       feature: f.feature,
@@ -605,14 +638,29 @@ export class AiUsageService {
     try {
       budget = await this.gateway.getBudgetStatus(businessId);
     } catch (err: any) {
-        this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
-      }
+      this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
+    }
+
+    const effectiveCap = isUnlimited ? (planEntitlement.fairUseSoftCap ?? 0) : limit;
+    const utilizationPercent =
+      effectiveCap > 0 ? Math.min(100, Math.round((creditsUsed / effectiveCap) * 100)) : 0;
+    const status: 'ok' | 'warning' | 'limit_reached' = isUnlimited
+      ? (planEntitlement.fairUseSoftCap !== null && creditsUsed >= planEntitlement.fairUseSoftCap
+          ? 'limit_reached'
+          : utilizationPercent >= 80
+            ? 'warning'
+            : 'ok')
+      : (creditsUsed >= limit
+          ? 'limit_reached'
+          : utilizationPercent >= 80
+            ? 'warning'
+            : 'ok');
 
     return {
       currentPlan: sub.plan,
       creditsUsed,
       creditsLimit: limit,
-      creditsRemaining: isUnlimited ? -1 : Math.max(0, limit - creditsUsed),
+      creditsRemaining,
       isUnlimited,
       overageCredits,
       overageCost: Math.round(overageCost * 100) / 100,
@@ -622,6 +670,17 @@ export class AiUsageService {
       periodEnd,
       byFeature,
       budget,
+      entitlement: {
+        plan: planEntitlement.plan,
+        monthlyCredits: limit,
+        isFairUse: planEntitlement.isFairUse,
+        fairUseSoftCap: planEntitlement.fairUseSoftCap,
+        billableCreditsUsed,
+        systemCreditsUsed,
+        creditsRemaining,
+        utilizationPercent,
+        status,
+      },
     };
   }
 
@@ -1324,6 +1383,7 @@ export class AiUsageService {
         where: {
           businessId,
           createdAt: { gte: startOfMonth },
+          billable: true,
         },
         _sum: { creditsUsed: true },
       });

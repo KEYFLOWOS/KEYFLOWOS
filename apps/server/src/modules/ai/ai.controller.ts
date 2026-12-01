@@ -439,13 +439,15 @@ export class AiController {
     return this.advisor.scoreSEO(body);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('ai', 'read')
   @Get('businesses/:businessId/ai/usage')
   async getUsageSummary(@Param('businessId') businessId: string) {
     return this.aiUsage.getUsageSummary(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('ai', 'read')
   @Get('businesses/:businessId/ai/usage/history')
   async getUsageHistory(
     @Param('businessId') businessId: string,
@@ -459,13 +461,15 @@ export class AiController {
     );
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('ai', 'read')
   @Get('businesses/:businessId/ai/credits')
   async getCredits(@Param('businessId') businessId: string) {
     return this.aiUsage.checkCredits(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('ai', 'read')
   @Get('businesses/:businessId/ai/billing')
   async getBilling(@Param('businessId') businessId: string) {
     return this.aiUsage.getBillingSummary(businessId);

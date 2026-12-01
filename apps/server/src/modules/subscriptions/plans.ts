@@ -463,3 +463,57 @@ export const PLANS: Record<string, PlanDefinition> = {
 };
 
 export const TRIAL_DURATION_DAYS = 1;
+
+/**
+ * P443 / KEY-METERING (D-342 Phase 2.4): Typed per-plan AI credit & fair-use
+ * entitlement table. Keeps `monthlyCredits` synchronized with
+ * `PLANS[plan].limits.aiCreditsPerMonth` and declares explicit fair-use soft
+ * caps and monthly spend cap hints per tier.
+ */
+export interface AiPlanEntitlement {
+  readonly plan: 'FREE' | 'FLOW' | 'KEYFLOW';
+  readonly monthlyCredits: number;
+  readonly isFairUse: boolean;
+  readonly fairUseSoftCap: number | null;
+  readonly monthlySpendCapUsd: number;
+  readonly overageAllowed: boolean;
+}
+
+export const AI_PLAN_ENTITLEMENTS: Readonly<Record<'FREE' | 'FLOW' | 'KEYFLOW', AiPlanEntitlement>> = Object.freeze({
+  FREE: Object.freeze({
+    plan: 'FREE',
+    monthlyCredits: PLANS.FREE.limits.aiCreditsPerMonth,
+    isFairUse: false,
+    fairUseSoftCap: null,
+    monthlySpendCapUsd: 2,
+    overageAllowed: false,
+  }),
+  FLOW: Object.freeze({
+    plan: 'FLOW',
+    monthlyCredits: PLANS.FLOW.limits.aiCreditsPerMonth,
+    isFairUse: false,
+    fairUseSoftCap: null,
+    monthlySpendCapUsd: 15,
+    overageAllowed: true,
+  }),
+  KEYFLOW: Object.freeze({
+    plan: 'KEYFLOW',
+    monthlyCredits: PLANS.KEYFLOW.limits.aiCreditsPerMonth,
+    isFairUse: true,
+    fairUseSoftCap: 5000,
+    monthlySpendCapUsd: 50,
+    overageAllowed: true,
+  }),
+});
+
+/**
+ * Resolve the AI entitlement for a plan name (case/whitespace insensitive).
+ * Unknown plan names fail closed to FREE.
+ */
+export function getAiPlanEntitlement(plan: string | null | undefined): AiPlanEntitlement {
+  if (typeof plan !== 'string') return AI_PLAN_ENTITLEMENTS.FREE;
+  const key = plan.trim().toUpperCase();
+  if (key === 'FLOW') return AI_PLAN_ENTITLEMENTS.FLOW;
+  if (key === 'KEYFLOW') return AI_PLAN_ENTITLEMENTS.KEYFLOW;
+  return AI_PLAN_ENTITLEMENTS.FREE;
+}

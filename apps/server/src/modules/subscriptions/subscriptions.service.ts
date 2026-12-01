@@ -703,7 +703,7 @@ export class SubscriptionsService {
         where: { businessId, feature: 'report_narrative', createdAt: { gte: startOfMonth } },
       }),
       this.db.aiUsageLog.aggregate({
-        where: { businessId, createdAt: { gte: startOfMonth } },
+        where: { businessId, createdAt: { gte: startOfMonth }, billable: true },
         _sum: { creditsUsed: true, estimatedCost: true },
       }),
       this.db.aiUsageLog.groupBy({
