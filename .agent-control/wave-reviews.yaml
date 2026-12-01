@@ -1,19 +1,16 @@
-wave_branch: "wave/v1-wave-m189"
-reviewed_head: "2458d20323f39d490766efe779de2ec354696918"
+wave_branch: "wave/v1-wave-m177"
+reviewed_head: "4b387e4208f5c55edb3e5f1fcfabdc931ec782da"
 control_room_issue: 273
 packets:
-  - "V1-W11-STOREFRONT-PAYPAL-LIST"
-  - "V1-SEND-TO-ACCOUNTANT"
+  - "V1-AR-ACCESS-2b"
 return_comments:
-  - 7253353674
-  - 7252415446
-  - 7269617773
+  - 7295572430
 reviews:
-  - reviewer_id: "claude-wave-m189-security"
+  - reviewer_id: "claude-wave-m177-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "2458d20323f39d490766efe779de2ec354696918"
-  - reviewer_id: "claude-wave-m189-correctness"
+    reviewed_sha: "4b387e4208f5c55edb3e5f1fcfabdc931ec782da"
+  - reviewer_id: "claude-wave-m177-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "2458d20323f39d490766efe779de2ec354696918"
+    reviewed_sha: "4b387e4208f5c55edb3e5f1fcfabdc931ec782da"

@@ -1,9 +1,10 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { ReputationService } from './reputation.service';
 import { BusinessMatchingService } from '../ai/business-matching.service';
+import { LISTED_BUSINESS, LIVE_PRODUCT, LIVE_SERVICE } from './community-listing';
 
 export interface TrustSignals {
   reputationScore: number;
@@ -215,7 +216,8 @@ export class CommunityService {
     if (matches.length > 0) {
       const providerIds = matches.map((m) => m.businessId);
       const providers = await this.prisma.client.business.findMany({
-        where: { id: { in: providerIds } },
+        // V1-AR-ACCESS-2 (D-376): only listed, live businesses are stored on the post.
+        where: { id: { in: providerIds }, ...LISTED_BUSINESS },
         select: { id: true, name: true, logoUrl: true, headline: true },
       });
       const byId = new Map(providers.map((p) => [p.id, p]));
@@ -422,7 +424,8 @@ export class CommunityService {
     limit?: number;
     sort?: string;
   }) {
-    const where: any = { deletedAt: null };
+    // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
+    const where: any = { ...LISTED_BUSINESS };
     const andClauses: any[] = [];
 
     if (filters.search) {
@@ -449,8 +452,8 @@ export class CommunityService {
     if (filters.serviceType) {
       andClauses.push({
         OR: [
-          { products: { some: { category: { contains: filters.serviceType, mode: 'insensitive' }, isActive: true } } },
-          { services: { some: { name: { contains: filters.serviceType, mode: 'insensitive' } } } },
+          { products: { some: { category: { contains: filters.serviceType, mode: 'insensitive' }, ...LIVE_PRODUCT } } },
+          { services: { some: { name: { contains: filters.serviceType, mode: 'insensitive' }, ...LIVE_SERVICE } } },
           { preferredProjectTypes: { hasSome: [filters.serviceType] } },
         ],
       });
@@ -462,8 +465,8 @@ export class CommunityService {
       if (filters.priceMax !== undefined) priceWhere.price = { ...priceWhere.price, lte: filters.priceMax };
       andClauses.push({
         OR: [
-          { products: { some: { ...priceWhere, isActive: true } } },
-          { services: { some: priceWhere } },
+          { products: { some: { ...priceWhere, ...LIVE_PRODUCT } } },
+          { services: { some: { ...priceWhere, ...LIVE_SERVICE } } },
         ],
       });
     }
@@ -509,12 +512,13 @@ export class CommunityService {
           positioningStatement: true,
           profileCompleteness: true,
           products: {
-            where: { isActive: true },
+            where: { ...LIVE_PRODUCT },
             select: { id: true, name: true, price: true, currency: true, category: true },
             take: 3,
             orderBy: { createdAt: 'desc' },
           },
           services: {
+            where: { ...LIVE_SERVICE },
             select: { id: true, name: true, price: true },
             take: 3,
             orderBy: { createdAt: 'desc' },
@@ -597,6 +601,7 @@ export class CommunityService {
     aiSuggestionSource?: string;
     aiSuggestionScore?: number;
   }) {
+    await this.assertMayContact(fromBusinessId, input.toBusinessId);
     const request = await this.prisma.client.communityQuoteRequest.create({
       data: {
         fromBusinessId,
@@ -703,6 +708,7 @@ export class CommunityService {
     opportunity: string;
     context?: string;
   }) {
+    await this.assertMayContact(fromBusinessId, input.toBusinessId);
     const referral = await this.prisma.client.communityReferral.create({
       data: {
         fromBusinessId,
@@ -791,6 +797,7 @@ export class CommunityService {
     proposedTerms?: string;
     timeline?: string;
   }) {
+    await this.assertMayContact(fromBusinessId, input.toBusinessId);
     const collab = await this.prisma.client.communityCollaboration.create({
       data: {
         fromBusinessId,
@@ -882,6 +889,7 @@ export class CommunityService {
     aiDraftUsed?: boolean;
     aiSuggestionSource?: string;
   }) {
+    await this.assertMayContact(fromBusinessId, input.toBusinessId);
     const threadId = this.generateThreadId(fromBusinessId, input.toBusinessId);
 
     const message = await this.prisma.client.businessMessage.create({
@@ -971,19 +979,19 @@ export class CommunityService {
   async getThread(businessId: string, otherBusinessId: string) {
     const threadId = this.generateThreadId(businessId, otherBusinessId);
 
-    const [messages, otherBusiness] = await Promise.all([
-      this.prisma.client.businessMessage.findMany({
-        where: { threadId },
-        orderBy: { createdAt: 'asc' },
-        include: {
-          fromBusiness: { select: this.businessSelect },
-        },
-      }),
-      this.prisma.client.business.findUnique({
-        where: { id: otherBusinessId },
-        select: this.businessSelect,
-      }),
-    ]);
+    const messages = await this.prisma.client.businessMessage.findMany({
+      where: { threadId },
+      orderBy: { createdAt: 'asc' },
+      include: {
+        fromBusiness: { select: this.businessSelect },
+      },
+    });
+    // V1-AR-ACCESS-2 (D-376, D-377): the other business is named when a thread
+    // between the two exists, or when it is listed and not deleted; otherwise
+    // the answer is the unknown id's (no messages, otherBusiness null).
+    const otherBusiness = messages.length > 0
+      ? await this.prisma.client.business.findUnique({ where: { id: otherBusinessId }, select: this.businessSelect })
+      : await this.prisma.client.business.findFirst({ where: { id: otherBusinessId, ...LISTED_BUSINESS }, select: this.businessSelect });
 
     await this.prisma.client.businessMessage.updateMany({
       where: { threadId, toBusinessId: businessId, read: false },
@@ -997,7 +1005,48 @@ export class CommunityService {
   // SAVED BUSINESSES / SHORTLIST
   // ==========================================
 
+  /**
+   * V1-AR-ACCESS-2 (D-376): the 404 of an unknown business unless the target
+   * opted in to the public listing and is not deleted. Used where a business
+   * picked by id is saved or followed, which answers its card.
+   */
+  private async assertListedTarget(targetBusinessId: string) {
+    const target = await this.prisma.client.business.findFirst({
+      where: { id: targetBusinessId, ...LISTED_BUSINESS },
+      select: { id: true },
+    });
+    if (!target) throw new NotFoundException('Business not found');
+  }
+
+  /**
+   * V1-AR-ACCESS-2 (owner ruling D-377): community first contact needs a
+   * target that is listed and not deleted, or one that has already contacted
+   * the caller (a message, quote request, referral, collaboration or
+   * collaboration request from the target to the caller). Anything else,
+   * unknown ids included, is one not-found, answered before anything is written.
+   */
+  private async assertMayContact(callerBusinessId: string, targetBusinessId: string) {
+    const target = await this.prisma.client.business.findFirst({
+      where: { id: targetBusinessId, deletedAt: null },
+      select: { id: true, publicListing: true },
+    });
+    if (target?.publicListing) return;
+    if (target) {
+      const inbound = { fromBusinessId: targetBusinessId, toBusinessId: callerBusinessId };
+      const counts = await Promise.all([
+        this.prisma.client.businessMessage.count({ where: inbound }),
+        this.prisma.client.communityQuoteRequest.count({ where: inbound }),
+        this.prisma.client.communityReferral.count({ where: inbound }),
+        this.prisma.client.communityCollaboration.count({ where: inbound }),
+        this.prisma.client.collaborationRequest.count({ where: inbound }),
+      ]);
+      if (counts.some((n) => n > 0)) return;
+    }
+    throw new NotFoundException('Business not found');
+  }
+
   async saveBusiness(businessId: string, savedBusinessId: string, note?: string) {
+    await this.assertListedTarget(savedBusinessId);
     return this.prisma.client.savedBusiness.upsert({
       where: { businessId_savedBusinessId: { businessId, savedBusinessId } },
       create: { businessId, savedBusinessId, note: note ?? null },
@@ -1016,7 +1065,8 @@ export class CommunityService {
 
   async listSavedBusinesses(businessId: string) {
     return this.prisma.client.savedBusiness.findMany({
-      where: { businessId },
+      // V1-AR-ACCESS-2 (D-376): the shortlist shows listed, live businesses only.
+      where: { businessId, savedBusiness: { ...LISTED_BUSINESS } },
       orderBy: { createdAt: 'desc' },
       include: {
         savedBusiness: { select: { ...this.businessSelect, bio: true, city: true, country: true, skills: true } },
@@ -1087,7 +1137,8 @@ export class CommunityService {
   // ==========================================
 
   async listDirectory(filters?: { search?: string; industry?: string; stage?: string; skill?: string; page?: number; limit?: number }) {
-    const where: any = { deletedAt: null };
+    // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
+    const where: any = { ...LISTED_BUSINESS };
     if (filters?.industry) where.industry = filters.industry;
     if (filters?.stage) where.businessStage = filters.stage;
     if (filters?.skill) where.skills = { has: filters.skill };
@@ -1127,12 +1178,13 @@ export class CommunityService {
           positioningStatement: true,
           profileCompleteness: true,
           products: {
-            where: { isActive: true },
+            where: { ...LIVE_PRODUCT },
             select: { id: true, name: true, price: true, currency: true, category: true },
             take: 3,
             orderBy: { createdAt: 'desc' },
           },
           services: {
+            where: { ...LIVE_SERVICE },
             select: { id: true, name: true, price: true },
             take: 3,
             orderBy: { createdAt: 'desc' },
@@ -1188,6 +1240,7 @@ export class CommunityService {
       },
     });
     if (existing) return existing;
+    await this.assertListedTarget(toBusinessId);
 
     return this.prisma.client.networkConnection.create({
       data: { fromBusinessId, toBusinessId, type },
@@ -1207,8 +1260,10 @@ export class CommunityService {
   }
 
   async getConnections(businessId: string, direction: 'from' | 'to' = 'from', type?: string) {
+    // V1-AR-ACCESS-2 (D-376): the businesses the caller follows are shown while
+    // they are listed and live; those that follow the caller are unchanged.
     const where: any = direction === 'from'
-      ? { fromBusinessId: businessId }
+      ? { fromBusinessId: businessId, toBusiness: { ...LISTED_BUSINESS } }
       : { toBusinessId: businessId };
     if (type) where.type = type;
 
@@ -1338,8 +1393,9 @@ export class CommunityService {
   }
 
   async getTrustSignals(businessId: string): Promise<TrustSignals> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
+    // V1-AR-ACCESS-2 (D-376): an unlisted or deleted business answers the empty signals of an unknown id.
+    const business = await this.prisma.client.business.findFirst({
+      where: { id: businessId, ...LISTED_BUSINESS },
       select: {
         profileCompleteness: true,
         acceptingWork: true,
@@ -1551,6 +1607,7 @@ export class CommunityService {
     input: { type?: string; title: string; message?: string; aiSuggestionSource?: string },
   ) {
     if (fromBusinessId === toBusinessId) return { error: 'Cannot send a request to yourself' };
+    await this.assertMayContact(fromBusinessId, toBusinessId);
 
     const existing = await this.prisma.client.collaborationRequest.findFirst({
       where: {

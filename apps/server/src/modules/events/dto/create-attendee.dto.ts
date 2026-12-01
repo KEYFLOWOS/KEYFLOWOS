@@ -41,10 +41,8 @@ export class CreateAttendeeDto {
   @IsIn(ATTENDEE_STATUSES)
   status?: string;
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(255)
-  paymentId?: string;
+  // V1-AR-ACCESS-2 (C-7): paymentId is server-owned (the ticket invoice the
+  // service issues); the request does not carry it.
 
   @IsOptional()
   @IsISO8601()

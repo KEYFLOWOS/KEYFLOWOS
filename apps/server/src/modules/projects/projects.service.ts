@@ -126,6 +126,21 @@ export class ProjectsService {
     if (!goal) throw new NotFoundException('Goal not found');
   }
 
+  /**
+   * V1-AR-ACCESS-2 (C-7): an invoice id written onto a project or a milestone
+   * names an invoice of the same business that is not deleted; anything else is
+   * the 404 of an unknown invoice and nothing is written. null unlinks;
+   * undefined leaves it.
+   */
+  private async assertInvoiceOfBusiness(businessId: string, invoiceId: string | null | undefined) {
+    if (invoiceId === undefined || invoiceId === null) return;
+    const invoice = await this.prisma.client.invoice.findFirst({
+      where: { id: invoiceId, businessId, deletedAt: null },
+      select: { id: true },
+    });
+    if (!invoice) throw new NotFoundException('Invoice not found');
+  }
+
   async createProject(businessId: string, body: {
     name: string;
     description?: string;
@@ -140,6 +155,7 @@ export class ProjectsService {
     goalId?: string;
   }) {
     await this.assertGoalOfBusiness(businessId, body.goalId);
+    await this.assertInvoiceOfBusiness(businessId, body.invoiceId);
     const project = await this.prisma.client.project.create({
       data: {
         businessId,
@@ -187,6 +203,7 @@ export class ProjectsService {
     hourlyRate?: number | null;
   }) {
     await this.assertGoalOfBusiness(businessId, body.goalId);
+    await this.assertInvoiceOfBusiness(businessId, body.invoiceId);
     const data: any = { ...body };
     if (body.dueDate !== undefined) {
       data.dueDate = body.dueDate ? new Date(body.dueDate) : null;
@@ -804,6 +821,7 @@ export class ProjectsService {
       where: { id: milestoneId, project: { id: projectId, businessId } },
     });
     if (!milestone) throw new NotFoundException('Milestone not found');
+    await this.assertInvoiceOfBusiness(businessId, data.invoiceId);
 
     return this.prisma.client.projectMilestone.update({
       where: { id: milestoneId },
@@ -866,6 +884,7 @@ export class ProjectsService {
       where: { id: templateId, businessId },
     });
     if (!template) throw new NotFoundException('Template not found');
+    await this.assertInvoiceOfBusiness(businessId, body.invoiceId);
 
     const taskTitles = Array.isArray(template.taskTitles) ? (template.taskTitles as string[]) : [];
 

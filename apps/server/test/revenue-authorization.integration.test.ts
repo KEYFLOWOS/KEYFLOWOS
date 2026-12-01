@@ -205,6 +205,13 @@ async function clearStatusRouteRateLimit() {
 // is the only one that counts hits within a single test.
 const PUBLIC_INVOICE_ROUTE_KEY_PATTERN = `pub_rate_limit:${RATE_LIMIT_NS}:*:getInvoice:*`;
 
+const GATEWAYS_ROUTE_KEY_PATTERN = `pub_rate_limit:${RATE_LIMIT_NS}:*:getGateways:*`;
+
+async function clearGatewaysRouteRateLimit() {
+  const keys: string[] = await redis.keys(GATEWAYS_ROUTE_KEY_PATTERN);
+  if (keys.length) await redis.del(...keys);
+}
+
 async function clearPublicInvoiceRouteRateLimit() {
   const keys: string[] = await redis.keys(PUBLIC_INVOICE_ROUTE_KEY_PATTERN);
   if (keys.length) await redis.del(...keys);
@@ -364,6 +371,51 @@ function publicInvoice(invoiceId: string) {
 
 function publicStatus(invoiceId: string) {
   return agent().get(`/payments/invoice/${invoiceId}/status`);
+}
+
+// D-379 (V1-AR-ACCESS-2a; clarifies D-374): the invoice id alone opens nothing
+// for an anonymous or non-member caller, live link or not. The customer's
+// reads are keyed by the pay-link token: the public projection (the one the
+// bare-id read used to serve, less the invoice id) and the five status keys.
+// publicInvoice / publicStatus above stay the bare-id routes.
+const TOKEN_ROUTE_KEY_PATTERN = `pub_rate_limit:${RATE_LIMIT_NS}:*ByToken*`;
+
+async function clearTokenRouteRateLimit() {
+  const keys: string[] = await redis.keys(TOKEN_ROUTE_KEY_PATTERN);
+  if (keys.length) await redis.del(...keys);
+}
+
+async function tokenPay(token: string) {
+  await clearTokenRouteRateLimit();
+  return agent().get(`/commerce/public/invoice-link/${token}/pay`);
+}
+
+async function tokenStatus(token: string) {
+  await clearTokenRouteRateLimit();
+  return agent().get(`/payments/public/invoice-link/${token}/status`);
+}
+
+/** The id alone answers `actor` (anonymous when null) exactly like an unknown id on the read, the status poll and the gateway list. */
+async function expectBareIdClosed(invoiceId: string, actor: string | null = null) {
+  const routes: Array<[string, (id: string) => request.Test]> = [
+    ['read', (id) => agent().get(`/commerce/invoices/${id}`)],
+    ['status', (id) => agent().get(`/payments/invoice/${id}/status`)],
+    ['gateways', (id) => agent().get(`/payments/invoice/${id}/gateways`)],
+  ];
+  for (const [label, route] of routes) {
+    await clearStatusRouteRateLimit();
+    await clearPublicInvoiceRouteRateLimit();
+    await clearGatewaysRouteRateLimit();
+    const unknown = await withActor(route(`${P}nope_d379`), actor);
+    const res = await withActor(route(invoiceId), actor);
+    expect(unknown.status, `${label}: unknown id`).toBe(404);
+    expect(res.status, `${label} of ${invoiceId} as ${actor}`).toBe(404);
+    expect(stripVolatile(res.body), `${label} of ${invoiceId} as ${actor}`).toEqual(stripVolatile(unknown.body));
+    expectNoCanary(res.body);
+  }
+  await clearStatusRouteRateLimit();
+  await clearPublicInvoiceRouteRateLimit();
+  await clearGatewaysRouteRateLimit();
 }
 
 beforeAll(async () => {
@@ -746,8 +798,11 @@ describe('List A: pre-fix failures', () => {
 
   describe('G5 — public disclosure', () => {
     it('RA-G5-01: the public invoice view carries no payment rows, no contact email, no private business fields, and no canary', async () => {
-      const res = await publicInvoice(ID.invSent);
+      // D-379: the public view is the link token's; the id alone answers an anonymous caller like an unknown id.
+      await expectBareIdClosed(ID.invSent);
+      const res = await tokenPay(ID.tokSent);
       expect(res.status).toBe(200);
+      expect(res.body).not.toHaveProperty('id');
       expect(res.body.paid).toBe(40);
       expect(res.body.remaining).toBe(60);
       expect(res.body).not.toHaveProperty('payments');
@@ -764,7 +819,7 @@ describe('List A: pre-fix failures', () => {
     });
 
     it('RA-G5-02: PENDING rows never appear publicly and paid excludes PENDING', async () => {
-      const res = await publicInvoice(ID.invSent);
+      const res = await tokenPay(ID.tokSent); // D-379: the public view is read through the link token
       expect(res.status).toBe(200);
       expect(JSON.stringify(res.body)).not.toContain('PENDING');
       expect(res.body.paid).toBe(40);
@@ -788,7 +843,12 @@ describe('List A: pre-fix failures', () => {
 
     it('RA-G5-05: the public status route carries exactly { status, paid, remaining, currency, lastPaymentAt } and no rows', async () => {
       await clearStatusRouteRateLimit();
-      const res = await publicStatus(ID.invSent);
+      // D-379: the public poll is the link token's; the bare-id poll answers an anonymous caller like an unknown id
+      // (expectBareIdClosed, RA-G5-01) and the operator the same five keys.
+      const res = await tokenStatus(ID.tokSent);
+      const asOwner = await withActor(publicStatus(ID.invSent), ID.ownerA);
+      expect(asOwner.status).toBe(200);
+      expect(asOwner.body).toEqual(res.body);
       expect(res.status).toBe(200);
       expect(Object.keys(res.body).sort()).toEqual(['currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
       expect(res.body).toEqual({
@@ -809,9 +869,20 @@ describe('List A: pre-fix failures', () => {
       afterEach(clearStatusRouteRateLimit);
 
       it('answers 200 twenty times and 429 on the twenty-first', async () => {
+        // D-379: the customer's poll is the token route (same limit). The bare-id route keeps its limit too: an
+        // anonymous caller is answered the unknown-id 404 twenty times and 429 on the twenty-first.
+        await clearTokenRouteRateLimit();
+        for (let i = 1; i <= 20; i += 1) {
+          const res = await agent().get(`/payments/public/invoice-link/${ID.tokSent}/status`);
+          expect(res.status, `token request ${i}`).toBe(200);
+        }
+        const tokenBlocked = await agent().get(`/payments/public/invoice-link/${ID.tokSent}/status`);
+        expect(tokenBlocked.status).toBe(429);
+        await clearTokenRouteRateLimit();
+
         for (let i = 1; i <= 20; i += 1) {
           const res = await publicStatus(ID.invSent);
-          expect(res.status, `request ${i}`).toBe(200);
+          expect(res.status, `bare-id request ${i}`).toBe(404);
         }
         const blocked = await publicStatus(ID.invSent);
         expect(blocked.status).toBe(429);
@@ -1095,9 +1166,11 @@ describe('List B: regression controls', () => {
       expect(rows[0].status).toBe('PENDING');
       expect(rows[0].businessId).toBe(ID.bizA);
       expect(await invoiceStatus(copy)).toBe('SENT');
-      const reload = await publicInvoice(copy);
+      // D-379: "still shareable" is the customer's own link still reading it; the id alone opens nothing.
+      const reload = await tokenPay(token);
       expect(reload.status).toBe(200);
-      expect(reload.body).toMatchObject({ id: copy, status: 'SENT' });
+      expect(reload.body).toMatchObject({ businessId: ID.bizA, status: 'SENT' });
+      expect((await publicInvoice(copy)).status).toBe(404);
       // The same intent again is the same intent: still one PENDING row.
       const again = await agent().post(intentPath).send({ method: 'bank_transfer' });
       expect([200, 201]).toContain(again.status);
@@ -1111,11 +1184,13 @@ describe('List B: regression controls', () => {
 // ---------------------------------------------------------------------------
 describe('List C: post-fix acceptance', () => {
   it('PC-01: the public payment page renders from the projection (every field the page reads is present) and gateways answer', async () => {
-    const res = await publicInvoice(ID.invSent);
+    // D-379: the page (/pay/link/[token]) reads the projection and the gateway list through the link token; the
+    // token read carries no invoice id (V1-46b) and the id alone opens neither for an anonymous caller.
+    const res = await tokenPay(ID.tokSent);
     expect(res.status).toBe(200);
+    expect(res.body).not.toHaveProperty('id');
     expect(res.body).toEqual(
       expect.objectContaining({
-        id: ID.invSent,
         businessId: ID.bizA, // pickBusinessId() for the page's PresenceTracker
         invoiceNumber: 'RVA-SENT',
         status: 'SENT',
@@ -1146,8 +1221,9 @@ describe('List C: post-fix acceptance', () => {
     ]);
     expect(res.body.business.name).toBe('RVA Biz A');
 
-    const gateways = await agent().get(`/payments/invoice/${ID.invSent}/gateways`);
+    const gateways = await agent().get(`/payments/public/invoice-link/${ID.tokSent}/gateways`);
     expect(gateways.status).toBe(200);
+    await expectBareIdClosed(ID.invSent);
   });
 
   it('PC-07: authorised mark-paid, send and void still work through the new guard and tenant plumbing', async () => {
@@ -1191,7 +1267,7 @@ describe('List C: post-fix acceptance', () => {
 
   it('PC-10: the public status route still answers the pay page poll with the five keys', async () => {
     await clearStatusRouteRateLimit();
-    const res = await publicStatus(ID.invSent);
+    const res = await tokenStatus(ID.tokSent); // D-379: the pay page polls by the link token
     expect(res.status).toBe(200);
     expect(Object.keys(res.body).sort()).toEqual(['currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
   });
@@ -1328,21 +1404,39 @@ describe('Review repairs: the public status route hides non-shareable invoices (
   });
 
   it('RR-ST3-02: shareable statuses still answer the poll (SENT and PAID)', async () => {
-    const sent = await publicStatus(ID.invSent);
+    // D-379 (V1-AR-ACCESS-2a; clarifies D-374, AR-04): the poll answers through the invoice's payment-link token only;
+    // ID.invSent has a live link from the fixture, ID.invPaid is given one here. The bare-id poll answers the
+    // operator the same and an anonymous caller the unknown-id 404, live link or not.
+    await db.paymentLink.upsert({
+      where: { id: `${P}link_paid_st3` },
+      create: { id: `${P}link_paid_st3`, token: `${P}tok_paid_st3`, invoiceId: ID.invPaid, businessId: ID.bizA, active: true },
+      update: {},
+    });
+    const sent = await tokenStatus(ID.tokSent);
     expect(sent.status).toBe(200);
     expect(sent.body.status).toBe('SENT');
-    const paid = await publicStatus(ID.invPaid);
+    const paid = await tokenStatus(`${P}tok_paid_st3`);
     expect(paid.status).toBe(200);
     expect(paid.body).toEqual({ status: 'PAID', paid: 20, remaining: 0, currency: 'TTD', lastPaymentAt: PAY_P1_CREATED_AT.toISOString() });
+    await clearStatusRouteRateLimit();
+    const paidAsOwner = await withActor(publicStatus(ID.invPaid), ID.ownerA);
+    expect(paidAsOwner.status).toBe(200);
+    expect(paidAsOwner.body).toEqual(paid.body);
+    await expectBareIdClosed(ID.invSent);
+    await expectBareIdClosed(ID.invPaid);
   });
 });
 
 describe('Review repairs: the public invoice route is rate limited (ST-4)', () => {
   it('RR-ST4-01: answers 200 twenty times and 429 on the twenty-first (real guard, real Redis; PROBE-5)', async () => {
+    // D-379: the route answers 200 to the operator only; the limit is per IP, so the anonymous caller on the same
+    // IP is blocked with it (and, before the limit, is answered the unknown-id 404: RR-RCR1-02).
     for (let i = 1; i <= 20; i += 1) {
-      const res = await publicInvoice(ID.invSent);
+      const res = await withActor(publicInvoice(ID.invSent), ID.ownerA);
       expect(res.status, `request ${i}`).toBe(200);
     }
+    const blockedOperator = await withActor(publicInvoice(ID.invSent), ID.ownerA);
+    expect(blockedOperator.status).toBe(429);
     const blocked = await publicInvoice(ID.invSent);
     expect(blocked.status).toBe(429);
     expectNoCanary(blocked.body);
@@ -1368,11 +1462,18 @@ describe('Review repairs: operators keep the full invoice shape on GET /commerce
     }
   });
 
-  it('RR-RCR1-02: a revenue:none member, a member of another tenant, a non-member and an anonymous caller get the projection', async () => {
+  it('RR-RCR1-02 (D-379): a revenue:none member, a member of another tenant, a non-member and an anonymous caller get the unknown-id 404 for an invoice with a live link, on the read, the status poll and the gateway list; the projection is the link token\'s answer', async () => {
+    expect(await db.paymentLink.count({ where: { invoiceId: ID.invSent, businessId: ID.bizA, active: true, expiresAt: null } })).toBeGreaterThan(0);
     for (const actor of [ID.staffNoneA, ID.ownerB, ID.noMember, null]) {
-      const res = await withActor(publicInvoice(ID.invSent), actor);
+      // D-379 (clarifies D-374): it was the projection (200) for all four before; the id alone now opens nothing.
+      await expectBareIdClosed(ID.invSent, actor);
+    }
+    // What they were served by id is what the link token serves: the projection, whoever presents the token.
+    for (const actor of [ID.staffNoneA, ID.ownerB, ID.noMember, null]) {
+      await clearTokenRouteRateLimit();
+      const res = await withActor(agent().get(`/commerce/public/invoice-link/${ID.tokSent}/pay`), actor);
       expect(res.status, String(actor)).toBe(200);
-      for (const key of ['payments', 'contactId']) expect(res.body, `${actor} ${key}`).not.toHaveProperty(key);
+      for (const key of ['payments', 'contactId', 'id']) expect(res.body, `${actor} ${key}`).not.toHaveProperty(key);
       expect(res.body.contact, String(actor)).toEqual({ firstName: 'Rva', lastName: 'Customer' });
       expect(res.body.business, String(actor)).not.toHaveProperty('invoiceTemplate');
       expect(res.body.paid, String(actor)).toBe(40);
@@ -1390,7 +1491,7 @@ describe('Review repairs: operators keep the full invoice shape on GET /commerce
 
 describe('Review repairs: the projection carries the public business profile (RCR-02)', () => {
   it('RR-RCR2-01: address, city, country, website, secondaryColor and the social handles are served; the template choice and bank details are not', async () => {
-    const res = await publicInvoice(ID.invSent);
+    const res = await tokenPay(ID.tokSent); // D-379: the projection is read through the link token
     expect(res.status).toBe(200);
     expect(res.body.business).toEqual(
       expect.objectContaining({
@@ -1421,6 +1522,10 @@ describe('Review repairs: the projection carries the public business profile (RC
 // answers those exactly as before. What it adds is the case none of them
 // covered: an invoice whose every link is revoked or expired is closed on the
 // bare-id public routes, so the id alone no longer outlives the link.
+// D-379 (V1-AR-ACCESS-2a; clarifies D-374) changed those pins: the id alone
+// opens nothing for an anonymous or non-member caller even while a link is
+// live, so the anonymous cases named above now read through the link token
+// (tokenPay / tokenStatus) and assert the bare id closed (expectBareIdClosed).
 // =============================================================================
 describe('V1-46b: the anonymous bare-id branch closes behind revoked links (D-07)', () => {
   it('RA-V46B-01: an invoice whose only link was deactivated, or whose links have all expired, answers the unknown-id 404 on the public view, the status poll and the gateway list; the owner still reads the full shape', async () => {
@@ -1435,8 +1540,8 @@ describe('V1-46b: the anonymous bare-id branch closes behind revoked links (D-07
       ['v46b_expired', { active: true, expiresAt: new Date('2020-01-01T00:00:00.000Z') }],
     ] as const) {
       const copy = await createCopy(tag, { status: 'SENT' });
-      // Open while it has no link (the KF-REVENUE-AUTH-PROJECTION-001 answer, unchanged).
-      expect((await publicInvoice(copy)).status, `${tag}: no link yet`).toBe(200);
+      // D-374 (V1-AR-ACCESS-2, AR-04): closed while it has no link too (token links only); it was open here before.
+      expect((await publicInvoice(copy)).status, `${tag}: no link yet`).toBe(404);
       await db.paymentLink.create({ data: { id: `${P}link_${tag}`, token: `${P}tok_${tag}`, invoiceId: copy, businessId: ID.bizA, ...link } });
 
       const view = await publicInvoice(copy);

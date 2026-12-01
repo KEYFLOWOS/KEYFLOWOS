@@ -8,6 +8,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
@@ -125,13 +126,16 @@ export class EventsController {
     return this.attendeeService.listAttendees(businessId, eventId);
   }
 
+  // V1-AR-ACCESS-2 (C-5): a paid ticket issues an invoice, so the service also
+  // checks the member's revenue write and the plan's invoice limit for it.
   @Post('businesses/:businessId/events/:eventId/attendees')
   createAttendee(
     @Param('businessId') businessId: string,
     @Param('eventId') eventId: string,
     @Body() body: CreateAttendeeDto,
+    @Req() req?: { user?: { id?: string; role?: string } },
   ) {
-    return this.attendeeService.createAttendee(businessId, eventId, body);
+    return this.attendeeService.createAttendee(businessId, eventId, body, req?.user ?? null);
   }
 
   @Patch('businesses/:businessId/events/:eventId/attendees/:attendeeId')
