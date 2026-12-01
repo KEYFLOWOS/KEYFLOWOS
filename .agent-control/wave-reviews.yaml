@@ -1,16 +1,19 @@
-wave_branch: "wave/v1-wave-m181"
-reviewed_head: "25535c0806d488349e6aac0ffe33a84e8c879359"
+wave_branch: "wave/v1-wave-m189"
+reviewed_head: "2458d20323f39d490766efe779de2ec354696918"
 control_room_issue: 273
 packets:
-  - "V1-FU-DEPLOY-ON-APPROVAL"
+  - "V1-W11-STOREFRONT-PAYPAL-LIST"
+  - "V1-SEND-TO-ACCOUNTANT"
 return_comments:
-  - 7298967979
+  - 7253353674
+  - 7252415446
+  - 7269617773
 reviews:
-  - reviewer_id: "claude-wave-m181-security"
+  - reviewer_id: "claude-wave-m189-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "25535c0806d488349e6aac0ffe33a84e8c879359"
-  - reviewer_id: "claude-wave-m181-correctness"
+    reviewed_sha: "2458d20323f39d490766efe779de2ec354696918"
+  - reviewer_id: "claude-wave-m189-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "25535c0806d488349e6aac0ffe33a84e8c879359"
+    reviewed_sha: "2458d20323f39d490766efe779de2ec354696918"
