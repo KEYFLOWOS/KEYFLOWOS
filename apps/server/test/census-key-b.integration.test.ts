@@ -3,14 +3,15 @@
  *
  * Real Postgres + real NestJS HTTP app (`AuthGuard`, `BusinessGuard`,
  * `ModuleScopeGuard`, `CortexMemberAuthorityGuard`, `GlobalHttpExceptionFilter`)
- * across all 5 controllers of the KEY-B REST scope census batch (45 open rows in
- * REST-SCOPE-CENSUS-2026-11-13.md):
+ * across all 5 controllers of the KEY-B REST scope census batch (31 open rows;
+ * 14 dead KeyCortexController write routes retired in P446 / D-342 from the
+ * original 45 in REST-SCOPE-CENSUS-2026-11-13.md):
  *
  *   1. KeyActionProposalController (5 open  -> operations:write)
  *   2. KeyGenomeBridgeController   (1 open  -> ai:write; preserves requireBridgeRevenue)
  *   3. KeyCortexAuditController    (1 open  -> ai:write; method-level)
  *   4. KeyCortexGoalsController    (7 open  -> ai:write per Ruling B2)
- *   5. KeyCortexController         (31 open -> ai:write; method-level, preserving CortexMemberAuthorityGuard on approveAction & chat)
+ *   5. KeyCortexController         (17 open -> ai:write; method-level, preserving CortexMemberAuthorityGuard on approveAction & chat; 14 dead write routes retired in P446)
  *
  * Proves:
  *   - [CKEYB-01] RED-BEFORE KeyActionProposalController: STAFF with `none`, `read`, or wrong module (`ai:write`, `operations:none`)
@@ -25,11 +26,11 @@
  *                is refused 403 naming `ai` on POST /api/v1/cortex/goals with ZERO service calls; STAFF with `ai:write` + `projects:none`,
  *                OWNER, ADMIN succeed (201).
  *   - [CKEYB-05] RED-BEFORE KeyCortexController: STAFF with `none`, `read`, or `ai:none` is refused 403 naming `ai`
- *                on POST /api/v1/cortex/monitors and POST /api/v1/cortex/flows with ZERO service calls;
+ *                on POST /api/v1/cortex/monitors and POST /api/v1/cortex/flows/apply-template with ZERO service calls;
  *                STAFF with `ai:write`, OWNER, ADMIN succeed (201).
  *   - [CKEYB-06] Tenant isolation & auth: cross-tenant OWNER refused 403 with ZERO service calls; unauthenticated refused 401
  *                across all 5 controllers.
- *   - [CKEYB-07] Exhaustive metadata & guard-order verification across all 45 open rows (Ruling B2) and guard preservation
+ *   - [CKEYB-07] Exhaustive metadata & guard-order verification across all 31 open rows (Ruling B2) and guard preservation
  *                on approveAction/chat + non-open write handlers untouched.
  *
  * Fixtures use pre-allocated prefix `v64l_` and are hard-deleted with `sqlLikePrefix(P)`.
@@ -117,27 +118,13 @@ const EXPECTED_OPEN_SCOPES: Array<{
   { controller: 'KeyCortexGoalsController', handler: 'executePlan', module: 'ai', level: 'write' },
   { controller: 'KeyCortexGoalsController', handler: 'updateTriggerRule', module: 'ai', level: 'write' },
 
-  // KeyCortexController (31 -> ai:write)
+  // KeyCortexController (17 -> ai:write; 14 dead flows/phone/documents/evolution write routes retired in P446 / D-342)
   { controller: 'KeyCortexController', handler: 'approveAction', module: 'ai', level: 'write', requiresCortexMember: true },
   { controller: 'KeyCortexController', handler: 'chat', module: 'ai', level: 'write', requiresCortexMember: true },
   { controller: 'KeyCortexController', handler: 'consciousChat', module: 'ai', level: 'write' },
   { controller: 'KeyCortexController', handler: 'createMonitor', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'documentAsk', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'documentCompare', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'documentDelete', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'documentExtract', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'documentUpload', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'evolutionTune', module: 'ai', level: 'write' },
   { controller: 'KeyCortexController', handler: 'flowApplyTemplate', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'flowCreate', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'flowDelete', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'flowGenerate', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'flowToggle', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'flowUpdate', module: 'ai', level: 'write' },
   { controller: 'KeyCortexController', handler: 'listen', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'phoneAnalyze', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'phoneCall', module: 'ai', level: 'write' },
-  { controller: 'KeyCortexController', handler: 'phoneScript', module: 'ai', level: 'write' },
   { controller: 'KeyCortexController', handler: 'recordFeedback', module: 'ai', level: 'write' },
   { controller: 'KeyCortexController', handler: 'rollback', module: 'ai', level: 'write' },
   { controller: 'KeyCortexController', handler: 'sandboxApply', module: 'ai', level: 'write' },
@@ -414,7 +401,7 @@ afterAll(async () => {
   await cleanup();
 });
 
-describe('P109 — SWP-CENSUS-KEY-B (5 controllers / 45 open rows, Ruling B2)', () => {
+describe('P109 — SWP-CENSUS-KEY-B (5 controllers / 31 open rows, Ruling B2; 14 dead KeyCortexController routes retired in P446)', () => {
   it('[CKEYB-01] RED-BEFORE KeyActionProposalController (operations:write): denies none/read/ai-only with 403 and ZERO service calls; admits operations:write, OWNER, ADMIN', async () => {
     const url = `/key-autonomy/businesses/${ID.bizA}/actions/proposals`;
     const body = { sourceType: 'CHAT', actionType: 'SEND_EMAIL', title: 'Follow up lead' };
@@ -521,16 +508,15 @@ describe('P109 — SWP-CENSUS-KEY-B (5 controllers / 45 open rows, Ruling B2)', 
         op: 'createMonitor',
       },
       {
-        label: 'cortex.flowCreate',
-        url: '/api/v1/cortex/flows',
+        label: 'cortex.flowApplyTemplate',
+        url: '/api/v1/cortex/flows/apply-template',
         body: {
           businessId: ID.bizA,
+          templateId: 'tpl_new_lead_welcome',
           name: 'Welcome flow',
-          nodes: [{ id: 'n1', type: 'trigger' }],
-          edges: [],
         },
         service: 'KeyCortexFlowStudioService',
-        op: 'create',
+        op: 'applyTemplate',
       },
     ];
 
@@ -592,8 +578,8 @@ describe('P109 — SWP-CENSUS-KEY-B (5 controllers / 45 open rows, Ruling B2)', 
     }
   });
 
-  it('[CKEYB-07] Exhaustive metadata & guard-order verification across all 45 open KEY-B rows (Ruling B2)', () => {
-    expect(EXPECTED_OPEN_SCOPES).toHaveLength(45);
+  it('[CKEYB-07] Exhaustive metadata & guard-order verification across all 31 open KEY-B rows (Ruling B2; 14 dead routes retired in P446)', () => {
+    expect(EXPECTED_OPEN_SCOPES).toHaveLength(31);
 
     for (const row of EXPECTED_OPEN_SCOPES) {
       const ControllerCls = controllersMap[row.controller];
