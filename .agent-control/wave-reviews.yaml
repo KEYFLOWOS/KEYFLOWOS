@@ -1,16 +1,16 @@
-wave_branch: "wave/v1-wave-m193"
-reviewed_head: "9e8dd2518134920fc840ccadab60f06ba3f540a1"
+wave_branch: "wave/v1-wave-m197"
+reviewed_head: "ca55284587bd43534dad78237a2b437a79a453b8"
 control_room_issue: 273
 packets:
-  - "V1-FU-BLUEPRINT-LOST-UPDATE"
+  - "V1-FU-BARRIER-ACTIVITY-SNAPSHOT"
 return_comments:
-  - 7317827642
+  - 7320721626
 reviews:
-  - reviewer_id: "claude-wave-m193-security"
+  - reviewer_id: "claude-wave-m197-gate-integrity"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "9e8dd2518134920fc840ccadab60f06ba3f540a1"
-  - reviewer_id: "claude-wave-m193-correctness"
+    reviewed_sha: "ca55284587bd43534dad78237a2b437a79a453b8"
+  - reviewer_id: "claude-wave-m197-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "9e8dd2518134920fc840ccadab60f06ba3f540a1"
+    reviewed_sha: "ca55284587bd43534dad78237a2b437a79a453b8"
