@@ -30,8 +30,11 @@ const BUSINESSES: Record<string, { id: string; name: string; publicListing: bool
   biz_thread: { id: 'biz_thread', name: 'Thread', publicListing: false, deletedAt: null },
 };
 
+/** A where clause that names its row by id and may carry further scalar conditions. */
+type ByIdWhere = { id: string; [key: string]: unknown };
+
 function lookup() {
-  return vi.fn(async ({ where }: any) => {
+  return vi.fn(async ({ where }: { where: ByIdWhere }) => {
     const row = BUSINESSES[where.id];
     if (!row) return null;
     return Object.entries(where).every(([k, v]) => k === 'id' || (row as Record<string, unknown>)[k] === v) ? row : null;
@@ -40,7 +43,7 @@ function lookup() {
 
 /** Every per-business list answers rows for any id, as the unfiltered queries do. */
 function prismaWith() {
-  const profileViewCreate = vi.fn(async ({ data }: any) => ({ id: 'view_1', ...data }));
+  const profileViewCreate = vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ id: 'view_1', ...data }));
   return {
     profileViewCreate,
     prisma: {
@@ -48,16 +51,16 @@ function prismaWith() {
         business: {
           findFirst: lookup(),
           findUnique: lookup(),
-          findMany: vi.fn(async ({ where }: any) => (where?.members ? [{ id: ME }] : [])),
+          findMany: vi.fn(async ({ where }: { where?: { members?: unknown } }) => (where?.members ? [{ id: ME }] : [])),
         },
         businessMessage: {
-          findMany: vi.fn(async ({ where }: any) =>
+          findMany: vi.fn(async ({ where }: { where: { threadId?: unknown } }) =>
             String(where.threadId).includes('biz_thread') ? [{ id: 'm1', content: 'hi', fromBusiness: { name: 'Thread' } }] : []),
           updateMany: vi.fn(async () => ({ count: 0 })),
           count: vi.fn(async () => 0),
         },
-        networkActivity: { findMany: vi.fn(async ({ where }: any) => [{ id: 'act_1', actorBusinessId: where.actorBusinessId, actor: { name: 'x' } }]) },
-        communityReview: { findMany: vi.fn(async ({ where }: any) => [{ id: 'rev_1', revieweeBusinessId: where.revieweeBusinessId, reviewer: { name: 'r' } }]) },
+        networkActivity: { findMany: vi.fn(async ({ where }: { where: { actorBusinessId?: unknown } }) => [{ id: 'act_1', actorBusinessId: where.actorBusinessId, actor: { name: 'x' } }]) },
+        communityReview: { findMany: vi.fn(async ({ where }: { where: { revieweeBusinessId?: unknown } }) => [{ id: 'rev_1', revieweeBusinessId: where.revieweeBusinessId, reviewer: { name: 'r' } }]) },
         partnerProgram: { findMany: vi.fn(async () => [{ id: 'pp_1', initiator: { name: 'i' }, partner: { name: 'p' } }]) },
         profileView: { findFirst: vi.fn(async () => null), create: profileViewCreate },
       },
@@ -75,7 +78,7 @@ function controllerWith() {
     partners: new PartnerProgramService(prisma as never, {} as never, {} as never, {} as never),
     analytics: new NetworkAnalyticsService(prisma as never),
   });
-  return { controller: controller as any, profileViewCreate };
+  return { controller, profileViewCreate };
 }
 
 const REQ = { user: { id: 'u_me' } };

@@ -24,9 +24,15 @@ function profile(id: string, publicListing: boolean, deletedAt: Date | null = nu
 
 const BUSINESSES = [profile('biz_listed', true), profile('biz_unlisted', false), profile('biz_deleted', true, new Date())];
 
+type BusinessWhere = { id?: { in?: string[]; notIn?: string[] }; deletedAt?: unknown; publicListing?: boolean };
+type CatalogueSelect = { products: { where: unknown }; services: { where: unknown } };
+type BusinessFindManyArgs = { where: BusinessWhere; select: CatalogueSelect };
+/** A where clause that names its row by id and may carry further scalar conditions. */
+type ByIdWhere = { id: string; [key: string]: unknown };
+
 /** Answers business.findMany the way Postgres would for the scalar keys it is given. */
-function applyWhere(where: Record<string, any>) {
-  return BUSINESSES.filter((b: Record<string, any>) => {
+function applyWhere(where: BusinessWhere) {
+  return BUSINESSES.filter((b) => {
     if (where.id?.in && !where.id.in.includes(b.id)) return false;
     if (where.id?.notIn && where.id.notIn.includes(b.id)) return false;
     if ('deletedAt' in where && where.deletedAt === null && b.deletedAt !== null) return false;
@@ -36,7 +42,7 @@ function applyWhere(where: Record<string, any>) {
 }
 
 function harness() {
-  const businessFindMany = vi.fn(async (args: any) => applyWhere(args.where));
+  const businessFindMany = vi.fn(async (args: BusinessFindManyArgs) => applyWhere(args.where));
   const prisma = {
     client: {
       businessMatch: {
@@ -52,11 +58,11 @@ function harness() {
     },
   };
   const svc = new BusinessMatchingService(prisma as never, {} as never);
-  vi.spyOn(svc as any, 'generateExplanations').mockResolvedValue([]);
+  vi.spyOn(svc as unknown as { generateExplanations: (...args: unknown[]) => Promise<string[]> }, 'generateExplanations').mockResolvedValue([]);
   return { svc, businessFindMany };
 }
 
-function expectListedLive(args: any) {
+function expectListedLive(args: BusinessFindManyArgs) {
   expect(args.where).toMatchObject({ publicListing: true, deletedAt: null });
   expect(args.select.products.where).toMatchObject({ isActive: true, deletedAt: null });
   expect(args.select.services.where).toMatchObject({ deletedAt: null });
@@ -104,8 +110,8 @@ describe('D-376 review round 4: need matching and intro drafts', () => {
     const prisma = {
       client: {
         business: {
-          findUnique: vi.fn(async ({ where }: any) => rows[where.id] ?? null),
-          findFirst: vi.fn(async ({ where }: any) => {
+          findUnique: vi.fn(async ({ where }: { where: ByIdWhere }) => rows[where.id] ?? null),
+          findFirst: vi.fn(async ({ where }: { where: ByIdWhere }) => {
             const row = rows[where.id];
             if (!row) return null;
             return Object.entries(where).every(([k, v]) => k === 'id' || row[k] === v) ? row : null;
@@ -149,7 +155,7 @@ describe('D-377 review round 5: the intro-draft exception counts only contact fr
       biz_unlisted: profile('biz_unlisted', false),
     };
     const callAi = vi.fn(async () => ({ content: '{"draft":"Hello there","tone":"warm"}' }));
-    const count = vi.fn(async ({ where }: any) => {
+    const count = vi.fn(async ({ where }: { where: { OR?: unknown; fromBusinessId?: string; toBusinessId?: string } }) => {
       if (where.OR) return outbound + inboundCount;
       if (where.fromBusinessId === 'biz_unlisted' && where.toBusinessId === SOURCE) return inboundCount;
       if (where.fromBusinessId === SOURCE && where.toBusinessId === 'biz_unlisted') return outbound;
@@ -158,8 +164,8 @@ describe('D-377 review round 5: the intro-draft exception counts only contact fr
     const prisma = {
       client: {
         business: {
-          findUnique: vi.fn(async ({ where }: any) => rows[where.id] ?? null),
-          findFirst: vi.fn(async ({ where }: any) => {
+          findUnique: vi.fn(async ({ where }: { where: ByIdWhere }) => rows[where.id] ?? null),
+          findFirst: vi.fn(async ({ where }: { where: ByIdWhere }) => {
             const row = rows[where.id];
             if (!row) return null;
             return Object.entries(where).every(([k, v]) => k === 'id' || row[k] === v) ? row : null;

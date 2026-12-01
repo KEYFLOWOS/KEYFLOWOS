@@ -16,17 +16,20 @@ const BUSINESSES: Record<string, { id: string; publicListing: boolean; deletedAt
   biz_deleted: { id: 'biz_deleted', publicListing: true, deletedAt: new Date() },
 };
 
+/** A where clause that names its row by id and may carry further scalar conditions. */
+type ByIdWhere = { id: string; [key: string]: unknown };
+
 function controllerWith() {
-  const lookup = vi.fn(async ({ where }: any) => {
+  const lookup = vi.fn(async ({ where }: { where: ByIdWhere }) => {
     const row = BUSINESSES[where.id];
     if (!row) return null;
     return Object.entries(where).every(([k, v]) => k === 'id' || (row as Record<string, unknown>)[k] === v) ? row : null;
   });
   const prisma = {
     client: {
-      business: { findFirst: lookup, findUnique: lookup, findMany: vi.fn(async ({ where }: any) => (where?.members ? [{ id: ME }] : [])) },
+      business: { findFirst: lookup, findUnique: lookup, findMany: vi.fn(async ({ where }: { where?: { members?: unknown } }) => (where?.members ? [{ id: ME }] : [])) },
       endorsement: {
-        findMany: vi.fn(async ({ where }: any) =>
+        findMany: vi.fn(async ({ where }: { where: { toBusinessId: string } }) =>
           BUSINESSES[where.toBusinessId]
             ? [{ id: 'e1', skill: 'branding', toBusinessId: where.toBusinessId, fromBusiness: { id: 'biz_x', name: 'Endorser' } }]
             : []),
@@ -38,7 +41,7 @@ function controllerWith() {
     prisma,
     community: new CommunityService(prisma as never, {} as never, {} as never, {} as never),
   });
-  return controller as any;
+  return controller;
 }
 
 describe('D-376 review round 7: endorsements of a business picked by id', () => {

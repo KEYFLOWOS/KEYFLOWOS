@@ -12,10 +12,14 @@
 import { describe, it, expect, vi } from 'vitest';
 import { CommunityService } from './community.service';
 
+type CatalogueSelect = { products: { where: unknown }; services: { where: unknown } };
+type RelationBranch = Record<string, { some?: unknown } | undefined>;
+type DirectoryArgs = { where: { AND?: Array<{ OR?: RelationBranch[] }> }; select: CatalogueSelect };
+
 function harness(businessRows: Array<Record<string, unknown>> = []) {
   const findMany = vi.fn(async (_args: unknown) => [] as unknown[]);
   const count = vi.fn(async (_args: unknown) => 0);
-  const lookup = vi.fn(async (args: any) =>
+  const lookup = vi.fn(async (args: { where: Record<string, unknown> }) =>
     businessRows.find((b) => Object.entries(args.where).every(([k, v]) => b[k] === v)) ?? null);
   const prisma = {
     client: {
@@ -36,11 +40,11 @@ function harness(businessRows: Array<Record<string, unknown>> = []) {
   return { svc, findMany, count, lookup };
 }
 
-function expectListedOnly(where: any) {
+function expectListedOnly(where: unknown) {
   expect(where).toMatchObject({ publicListing: true, deletedAt: null });
 }
 
-function expectLiveCatalogue(select: any) {
+function expectLiveCatalogue(select: CatalogueSelect) {
   expect(select.products.where).toMatchObject({ isActive: true, deletedAt: null });
   expect(select.services.where).toMatchObject({ deletedAt: null });
 }
@@ -49,15 +53,18 @@ describe('D-376 review round 2: community listings show opted-in, live businesse
   it('ARB-28 RED-BEFORE: searchDirectory lists only listed, live businesses with live products and services, in the list and in its count', async () => {
     const { svc, findMany, count } = harness();
     await svc.searchDirectory({ search: 'x', serviceType: 'design', priceMin: 1, priceMax: 100 } as never);
-    const args = findMany.mock.calls[0][0] as any;
+    const args = findMany.mock.calls[0][0] as DirectoryArgs;
     expectListedOnly(args.where);
     expectLiveCatalogue(args.select);
-    expectListedOnly((count.mock.calls[0][0] as any).where);
+    expectListedOnly((count.mock.calls[0][0] as { where: unknown }).where);
     // The service-type and price filters match live catalogue rows only.
-    const relationFilters: Array<[string, any]> = [];
+    const relationFilters: Array<[string, unknown]> = [];
     for (const clause of args.where.AND ?? []) {
       for (const branch of clause.OR ?? []) {
-        for (const rel of ['products', 'services']) if (branch[rel]?.some) relationFilters.push([rel, branch[rel].some]);
+        for (const rel of ['products', 'services']) {
+          const some = branch[rel]?.some;
+          if (some) relationFilters.push([rel, some]);
+        }
       }
     }
     expect(relationFilters.map(([rel]) => rel).sort()).toEqual(['products', 'products', 'services', 'services']);
@@ -69,10 +76,10 @@ describe('D-376 review round 2: community listings show opted-in, live businesse
   it('ARB-29 RED-BEFORE: listDirectory lists only listed, live businesses with live products and services', async () => {
     const { svc, findMany, count } = harness();
     await svc.listDirectory({});
-    const args = findMany.mock.calls[0][0] as any;
+    const args = findMany.mock.calls[0][0] as DirectoryArgs;
     expectListedOnly(args.where);
     if (args.select?.products) expectLiveCatalogue(args.select);
-    expectListedOnly((count.mock.calls[0][0] as any).where);
+    expectListedOnly((count.mock.calls[0][0] as { where: unknown }).where);
   });
 
   it('ARB-30 RED-BEFORE: trust signals of an unlisted or deleted business are the empty answer of an unknown id', async () => {

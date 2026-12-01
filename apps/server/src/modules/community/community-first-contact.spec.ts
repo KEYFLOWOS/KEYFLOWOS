@@ -11,7 +11,6 @@
  * trust signals do.
  */
 import { describe, it, expect, vi } from 'vitest';
-import { NotFoundException } from '@nestjs/common';
 import { CommunityService } from './community.service';
 import { CommunityController } from './community.controller';
 import { ReputationService } from './reputation.service';
@@ -26,16 +25,19 @@ const BUSINESSES: Record<string, { id: string; publicListing: boolean; deletedAt
 };
 
 /** Inbound contact: only biz_contacted_me has sent the caller something (a quote request). */
-const inbound = (where: any) => (where.fromBusinessId === 'biz_contacted_me' && where.toBusinessId === ME ? 1 : 0);
+type ContactWhere = { fromBusinessId?: string; toBusinessId?: string };
+type ByIdWhere = { id: string; [key: string]: unknown };
+
+const inbound = (where: ContactWhere) => (where.fromBusinessId === 'biz_contacted_me' && where.toBusinessId === ME ? 1 : 0);
 
 function harness() {
   const created: string[] = [];
   const create = (model: string) =>
-    vi.fn(async ({ data }: any) => {
+    vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
       created.push(model);
       return { id: `${model}_1`, ...data, type: data.type ?? 'COLLABORATION', fromBusiness: { name: 'Me' }, toBusiness: { name: 'x' } };
     });
-  const lookup = vi.fn(async ({ where }: any) => {
+  const lookup = vi.fn(async ({ where }: { where: ByIdWhere }) => {
     const row = BUSINESSES[where.id];
     if (!row) return null;
     return Object.entries(where).every(([k, v]) => k === 'id' || (row as Record<string, unknown>)[k] === v) ? row : null;
@@ -46,8 +48,8 @@ function harness() {
       businessMessage: { create: create('message'), count: vi.fn(async () => 0), findFirst: vi.fn(async () => null) },
       communityQuoteRequest: {
         create: create('quote'),
-        count: vi.fn(async ({ where }: any) => inbound(where)),
-        findFirst: vi.fn(async ({ where }: any) => (inbound(where) ? { id: 'q_in' } : null)),
+        count: vi.fn(async ({ where }: { where: ContactWhere }) => inbound(where)),
+        findFirst: vi.fn(async ({ where }: { where: ContactWhere }) => (inbound(where) ? { id: 'q_in' } : null)),
       },
       communityReferral: { create: create('referral'), count: vi.fn(async () => 0), findFirst: vi.fn(async () => null) },
       communityCollaboration: { create: create('collaboration'), count: vi.fn(async () => 0), findFirst: vi.fn(async () => null) },
@@ -121,7 +123,7 @@ describe('D-377 review round 5: the public reputation read', () => {
       referralsConverted: 1, referralsReceived: 1, referralsAccepted: 1, reputationScore: 77, isVerified: false,
       verifiedAt: null, lastCalculatedAt: new Date(),
     };
-    const lookup = vi.fn(async ({ where }: any) => {
+    const lookup = vi.fn(async ({ where }: { where: ByIdWhere }) => {
       const row = BUSINESSES[where.id];
       if (!row) return null;
       return Object.entries(where).every(([k, v]) => k === 'id' || (row as Record<string, unknown>)[k] === v) ? row : null;
@@ -130,7 +132,7 @@ describe('D-377 review round 5: the public reputation read', () => {
       client: {
         business: { findFirst: lookup, findUnique: lookup },
         businessReputation: {
-          findUnique: vi.fn(async ({ where }: any) => (BUSINESSES[where.businessId] ? { ...stored, businessId: where.businessId } : null)),
+          findUnique: vi.fn(async ({ where }: { where: { businessId: string } }) => (BUSINESSES[where.businessId] ? { ...stored, businessId: where.businessId } : null)),
         },
       },
     };
@@ -140,7 +142,7 @@ describe('D-377 review round 5: the public reputation read', () => {
 
     const read = async (id: string) => {
       try {
-        return { value: await (controller as any).getReputation(id) };
+        return { value: await controller.getReputation(id) };
       } catch (err) {
         return { error: (err as Error).message };
       }

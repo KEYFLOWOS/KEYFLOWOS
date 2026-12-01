@@ -33,20 +33,27 @@ const MEMBERSHIPS = [
   { userId: 'u_c', businessId: 'biz_c' },
 ];
 
+type MembershipWhere = { userId: string; businessId: string | { in?: string[] } };
+
+/** The business ids a membership lookup names: one id, or the ids of an `in` list. */
+function businessIds(where: MembershipWhere): string[] {
+  return typeof where.businessId === 'string' ? [where.businessId] : where.businessId.in ?? [];
+}
+
 function partnerHarness() {
   const prisma = {
     client: {
       partnerProgram: {
-        findUnique: vi.fn(async ({ where }: any) => PROGRAMS.find((p) => p.id === where.id) ?? null),
-        findFirst: vi.fn(async ({ where }: any) => PROGRAMS.find((p) => p.id === where.id) ?? null),
+        findUnique: vi.fn(async ({ where }: { where: { id: string } }) => PROGRAMS.find((p) => p.id === where.id) ?? null),
+        findFirst: vi.fn(async ({ where }: { where: { id: string } }) => PROGRAMS.find((p) => p.id === where.id) ?? null),
       },
       membership: {
-        findFirst: vi.fn(async ({ where }: any) => {
-          const ids: string[] = where.businessId?.in ?? [where.businessId];
+        findFirst: vi.fn(async ({ where }: { where: MembershipWhere }) => {
+          const ids = businessIds(where);
           return MEMBERSHIPS.find((m) => m.userId === where.userId && ids.includes(m.businessId)) ?? null;
         }),
-        count: vi.fn(async ({ where }: any) => {
-          const ids: string[] = where.businessId?.in ?? [where.businessId];
+        count: vi.fn(async ({ where }: { where: MembershipWhere }) => {
+          const ids = businessIds(where);
           return MEMBERSHIPS.filter((m) => m.userId === where.userId && ids.includes(m.businessId)).length;
         }),
       },
@@ -72,7 +79,7 @@ describe('C-3: the partner-program read is bound to the caller', () => {
     const controller = Object.create(CommunityController.prototype) as CommunityController;
     (controller as unknown as { partners: unknown }).partners = svc;
     for (const id of ['pp_private', 'pp_proposed']) {
-      expect(await outcome((controller as any).getPartnerProgram(id, { user: { id: 'u_c' } })), id).toBe('not-found');
+      expect(await outcome(controller.getPartnerProgram(id, { user: { id: 'u_c' } })), id).toBe('not-found');
     }
   });
 
@@ -82,10 +89,10 @@ describe('C-3: the partner-program read is bound to the caller', () => {
     (controller as unknown as { partners: unknown }).partners = svc;
     for (const user of ['u_a', 'u_b']) {
       for (const p of PROGRAMS) {
-        expect(await outcome((controller as any).getPartnerProgram(p.id, { user: { id: user } })), `${user} ${p.id}`).toBe('ok');
+        expect(await outcome(controller.getPartnerProgram(p.id, { user: { id: user } })), `${user} ${p.id}`).toBe('ok');
       }
     }
-    expect(await outcome((controller as any).getPartnerProgram('pp_public', { user: { id: 'u_c' } }))).toBe('ok');
+    expect(await outcome(controller.getPartnerProgram('pp_public', { user: { id: 'u_c' } }))).toBe('ok');
   });
 });
 
@@ -101,7 +108,7 @@ const FREE = { ...PAID, id: 'res_free', isFree: true, price: 0, downloadUrl: 'ht
 const INACTIVE = { ...FREE, id: 'res_inactive', isActive: false, downloadUrl: 'https://files.example/inactive' };
 const RESOURCES = [PAID, FREE, INACTIVE];
 
-function rowMatches(row: Record<string, unknown>, where: Record<string, any>): boolean {
+function rowMatches(row: Record<string, unknown>, where: Record<string, unknown>): boolean {
   return Object.entries(where).every(([k, v]) => {
     if (v && typeof v === 'object' && 'not' in v) return row[k] !== v.not;
     if (v && typeof v === 'object') return true;
@@ -109,14 +116,17 @@ function rowMatches(row: Record<string, unknown>, where: Record<string, any>): b
   });
 }
 
+/** What a resource read serves: the only field these tests read is the download URL. */
+type Served = { downloadUrl?: string | null };
+
 function resourceHarness() {
-  const downloadCreate = vi.fn(async ({ data }: any) => ({ id: 'dl_1', ...data }));
+  const downloadCreate = vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ id: 'dl_1', ...data }));
   const prisma = {
     client: {
       product: {
-        findMany: vi.fn(async ({ where }: any) => RESOURCES.filter((r) => rowMatches(r, where)).map((r) => ({ ...r, business: {}, _count: {} }))),
-        count: vi.fn(async ({ where }: any) => RESOURCES.filter((r) => rowMatches(r, where)).length),
-        findFirst: vi.fn(async ({ where }: any) => {
+        findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) => RESOURCES.filter((r) => rowMatches(r, where)).map((r) => ({ ...r, business: {}, _count: {} }))),
+        count: vi.fn(async ({ where }: { where: Record<string, unknown> }) => RESOURCES.filter((r) => rowMatches(r, where)).length),
+        findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
           const r = RESOURCES.find((x) => rowMatches(x, where));
           return r ? { ...r, business: {}, _count: {} } : null;
         }),
@@ -138,8 +148,8 @@ describe('C-4: paid resource content', () => {
   it('ARB-12 RED-BEFORE: the listing serves no downloadUrl for a paid resource, and keeps it for a free one', async () => {
     const { svc } = resourceHarness();
     const { data } = await svc.list({});
-    const paid = data.find((r: any) => r.id === PAID.id) as any;
-    const free = data.find((r: any) => r.id === FREE.id) as any;
+    const paid = data.find((r) => r.id === PAID.id) as Served;
+    const free = data.find((r) => r.id === FREE.id) as Served;
     expect(paid).toBeTruthy();
     expect(paid.downloadUrl ?? null).toBeNull();
     expect(free.downloadUrl).toBe(FREE.downloadUrl);
@@ -147,7 +157,7 @@ describe('C-4: paid resource content', () => {
 
   it('ARB-13 RED-BEFORE: the detail read serves no downloadUrl for a paid resource and answers nothing for an inactive one', async () => {
     const { svc } = resourceHarness();
-    const paid = (await svc.getById(PAID.id)) as any;
+    const paid = (await svc.getById(PAID.id)) as Served;
     expect(paid).toBeTruthy();
     expect(paid.downloadUrl ?? null).toBeNull();
     expect(await outcome(svc.getById(INACTIVE.id))).toBe('not-found');
@@ -155,7 +165,7 @@ describe('C-4: paid resource content', () => {
 
   it('ARB-14 RED-BEFORE: downloading a paid resource of another business is refused and writes no download row', async () => {
     const { svc, downloadCreate } = resourceHarness();
-    let answer: any;
+    let answer: unknown;
     try {
       answer = await svc.recordDownload('biz_buyer', PAID.id);
     } catch (err) {
@@ -175,17 +185,17 @@ describe('C-4: paid resource content', () => {
 
   it('ARB-15b RED-BEFORE: a free resource downloads and records pricePaid 0; the publisher downloads its own paid resource at no charge', async () => {
     const { svc, downloadCreate } = resourceHarness();
-    const free = (await svc.recordDownload('biz_buyer', FREE.id)) as any;
+    const free = (await svc.recordDownload('biz_buyer', FREE.id)) as Served;
     expect(free.downloadUrl).toBe(FREE.downloadUrl);
-    const own = (await svc.recordDownload(PAID.businessId, PAID.id)) as any;
+    const own = (await svc.recordDownload(PAID.businessId, PAID.id)) as Served;
     expect(own.downloadUrl).toBe(PAID.downloadUrl);
     for (const call of downloadCreate.mock.calls) expect(call[0].data.pricePaid).toBe(0);
   });
 
   it('ARB-16 RED-BEFORE: my-downloads serves no downloadUrl for a paid resource of another business', async () => {
     const { svc } = resourceHarness();
-    const rows = (await svc.listMyDownloads('biz_buyer')) as any[];
-    expect(rows.find((r) => r.id === 'dl_old').product.downloadUrl ?? null).toBeNull();
-    expect(rows.find((r) => r.id === 'dl_free').product.downloadUrl).toBe(FREE.downloadUrl);
+    const rows = (await svc.listMyDownloads('biz_buyer')) as Array<{ id: string; product: Served }>;
+    expect(rows.find((r) => r.id === 'dl_old')!.product.downloadUrl ?? null).toBeNull();
+    expect(rows.find((r) => r.id === 'dl_free')!.product.downloadUrl).toBe(FREE.downloadUrl);
   });
 });

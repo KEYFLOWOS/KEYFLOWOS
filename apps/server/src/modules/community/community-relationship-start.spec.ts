@@ -20,25 +20,30 @@ const ROWS: Record<string, { id: string; name: string; logoUrl: null; headline: 
   biz_deleted: { id: 'biz_deleted', name: 'Deleted', logoUrl: null, headline: 'h', publicListing: true, deletedAt: new Date() },
 };
 
-function rowMatches(row: Record<string, unknown>, where: Record<string, any>): boolean {
+function rowMatches(row: Record<string, unknown>, where: Record<string, unknown>): boolean {
   return Object.entries(where).every(([k, v]) => {
-    if (k === 'id' && v && typeof v === 'object' && 'in' in v) return v.in.includes(row.id);
+    if (k === 'id' && v && typeof v === 'object' && 'in' in v) return Array.isArray(v.in) && v.in.includes(row.id);
     return row[k] === v;
   });
 }
 
+/** CommunityService.notifyMatchedProvidersForPost is private: this names it for the one direct call below. */
+type PostMatcher = {
+  notifyMatchedProvidersForPost: (fromBusinessId: string, postId: string, fromBusinessName: string, args: { content: string }) => Promise<void>;
+};
+
 function harness() {
-  const postUpdate = vi.fn(async () => ({}));
-  const savedUpsert = vi.fn(async (args: any) => ({ id: 'saved_1', savedBusiness: ROWS[args.create.savedBusinessId] }));
+  const postUpdate = vi.fn(async (_args: { data: { matchedProviders: { providers: Array<{ businessId: string }> } } }) => ({}));
+  const savedUpsert = vi.fn(async (args: { create: { savedBusinessId: string } }) => ({ id: 'saved_1', savedBusiness: ROWS[args.create.savedBusinessId] }));
   const savedFindMany = vi.fn(async (_args: unknown) => [] as unknown[]);
-  const connectionCreate = vi.fn(async ({ data }: any) => ({ id: 'conn_1', ...data }));
+  const connectionCreate = vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ id: 'conn_1', ...data }));
   const connectionFindMany = vi.fn(async (_args: unknown) => [] as unknown[]);
   const prisma = {
     client: {
       business: {
-        findMany: vi.fn(async ({ where }: any) => Object.values(ROWS).filter((r) => rowMatches(r, where))),
-        findFirst: vi.fn(async ({ where }: any) => Object.values(ROWS).find((r) => rowMatches(r, where)) ?? null),
-        findUnique: vi.fn(async ({ where }: any) => ROWS[where.id] ?? null),
+        findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) => Object.values(ROWS).filter((r) => rowMatches(r, where))),
+        findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) => Object.values(ROWS).find((r) => rowMatches(r, where)) ?? null),
+        findUnique: vi.fn(async ({ where }: { where: { id: string } }) => ROWS[where.id] ?? null),
       },
       communityPost: { update: postUpdate },
       communityNotification: { create: vi.fn(async () => ({})) },
@@ -65,8 +70,8 @@ async function refused(p: Promise<unknown>): Promise<boolean> {
 describe('D-376 review round 4: surfaces that reveal a business picked by id', () => {
   it('ARB-36 RED-BEFORE: the providers stored on a new post are listed, live businesses only', async () => {
     const { svc, postUpdate } = harness();
-    await (svc as any).notifyMatchedProvidersForPost(ME, 'post_1', 'Me', { content: 'need a designer for branding' });
-    const snapshot = (postUpdate.mock.calls[0] as any[])[0].data.matchedProviders;
+    await (svc as unknown as PostMatcher).notifyMatchedProvidersForPost(ME, 'post_1', 'Me', { content: 'need a designer for branding' });
+    const snapshot = postUpdate.mock.calls[0][0].data.matchedProviders;
     expect(snapshot.providers.map((p: { businessId: string }) => p.businessId)).toEqual(['biz_listed']);
   });
 
@@ -79,7 +84,7 @@ describe('D-376 review round 4: surfaces that reveal a business picked by id', (
     await svc.saveBusiness(ME, 'biz_listed');
     expect(savedUpsert).toHaveBeenCalledTimes(1);
     await svc.listSavedBusinesses(ME);
-    expect((savedFindMany.mock.calls[0][0] as any).where).toMatchObject({ businessId: ME, savedBusiness: { publicListing: true, deletedAt: null } });
+    expect((savedFindMany.mock.calls[0][0] as { where: unknown }).where).toMatchObject({ businessId: ME, savedBusiness: { publicListing: true, deletedAt: null } });
   });
 
   it('ARB-38 RED-BEFORE: only a listed, live business can be followed, and the "from" list shows only listed, live ones; the "to" list is unchanged', async () => {
@@ -91,8 +96,8 @@ describe('D-376 review round 4: surfaces that reveal a business picked by id', (
     await svc.createConnection(ME, 'biz_listed');
     expect(connectionCreate).toHaveBeenCalledTimes(1);
     await svc.getConnections(ME, 'from');
-    expect((connectionFindMany.mock.calls[0][0] as any).where).toMatchObject({ fromBusinessId: ME, toBusiness: { publicListing: true, deletedAt: null } });
+    expect((connectionFindMany.mock.calls[0][0] as { where: unknown }).where).toMatchObject({ fromBusinessId: ME, toBusiness: { publicListing: true, deletedAt: null } });
     await svc.getConnections(ME, 'to');
-    expect((connectionFindMany.mock.calls[1][0] as any).where).toEqual({ toBusinessId: ME });
+    expect((connectionFindMany.mock.calls[1][0] as { where: unknown }).where).toEqual({ toBusinessId: ME });
   });
 });
