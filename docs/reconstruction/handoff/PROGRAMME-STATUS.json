@@ -1,0 +1,92 @@
+{
+ "_generated": {
+  "by": "scripts/agent-memory/programme-status.mjs",
+  "v1_main_sha": "d26f3470078d282304892335d3e5c04b2c9f0f54",
+  "plan_state": "DRAFT: cut on 2026-12-01 at main d26f3470 for owner ratification. Not a directive: no packet here is released by it.",
+  "board_included": true
+ },
+ "sections": [
+  {
+   "key": "v1",
+   "label": "v1 (phases 0 to 5): V1-PLAN-RECUT",
+   "packets": 396,
+   "points": 570.5,
+   "done": 291,
+   "done_points": 432,
+   "in_progress": 0,
+   "todo": 105,
+   "pct_done_by_points": 75.7
+  },
+  {
+   "key": "board",
+   "label": "Board follow-up rows outside the v1 plan",
+   "packets": 254,
+   "points": 233.5,
+   "done": 119,
+   "done_points": 112.5,
+   "in_progress": 10,
+   "todo": 125,
+   "pct_done_by_points": 48.2,
+   "unsized": 81
+  },
+  {
+   "key": "phase-6",
+   "label": "Phase 6: H1, security remainder, core engines, the three-business beta",
+   "packets": 112,
+   "points": 191.5,
+   "done": 0,
+   "done_points": 0,
+   "in_progress": 0,
+   "todo": 112,
+   "pct_done_by_points": 0
+  },
+  {
+   "key": "phase-7",
+   "label": "Phase 7: governance and AI engines, KEY mission acceptance",
+   "packets": 120,
+   "points": 201,
+   "done": 0,
+   "done_points": 0,
+   "in_progress": 0,
+   "todo": 120,
+   "pct_done_by_points": 0
+  },
+  {
+   "key": "phase-8",
+   "label": "Phase 8: H2 kernels, H3 JARVIS and Loop 3, research waves",
+   "packets": 124,
+   "points": 236,
+   "done": 0,
+   "done_points": 0,
+   "in_progress": 0,
+   "todo": 124,
+   "pct_done_by_points": 0
+  }
+ ],
+ "total": {
+  "packets": 1006,
+  "points": 1432.5,
+  "done": 410,
+  "done_points": 544.5,
+  "in_progress": 10,
+  "todo": 586,
+  "pct_done_by_points": 38
+ },
+ "proven": {
+  "points": 336,
+  "pct_by_points": 23.5,
+  "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
+ },
+ "post_v1": {
+  "packets": 356,
+  "firm": 201,
+  "provisional": 155,
+  "points_nominal": 628.5,
+  "points_range": [
+   607,
+   753.5
+  ],
+  "decisions_open": 25,
+  "owner_questions": 35
+ }
+}
