@@ -3496,6 +3496,11 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
       undefined, // learning
       undefined, // autonomy orchestrator
       auditedRegistry,
+      undefined, // lifecycle
+      {
+        checkSafety: async () => ({ safe: true, severity: 'low', findings: [] }),
+        checkQuality: async () => ({ acceptable: true, issues: [] }),
+      } as any,
     );
     const dispatched: string[] = [];
     const realAction = chain.executeToolAction;

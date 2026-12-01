@@ -8,17 +8,26 @@ import {
   ModelGatewayService,
   TaskCategory,
 } from '../ai/model-gateway.service';
+import { redactSensitiveText } from '../../core/security/redaction';
+import type { InputSafetyFinding } from './key-cortex-input-safety-policy';
 
 export interface SafetyCheckResult {
   safe: boolean;
   reason?: string;
   severity: 'low' | 'medium' | 'high';
+  findings?: InputSafetyFinding[];
 }
 
 export interface QualityCheckResult {
   acceptable: boolean;
   issues: string[];
 }
+
+const SEVERITY_RANK: Readonly<Record<'low' | 'medium' | 'high', number>> = {
+  low: 0,
+  medium: 1,
+  high: 2,
+};
 
 /**
  * KeyCortexQualityService
@@ -43,9 +52,11 @@ export class KeyCortexQualityService {
   /**
    * Check whether a user query is safe to process.
    *
-   * Baseline rules detect PII, prompt-injection keywords, and script tags.
-   * If a ModelGatewayService is available, a tiny classification prompt is
-   * used as a second opinion, but rule-based findings remain authoritative.
+   * P161 / RR-KEY-SAFETY-POLICY: evaluates every rule class (PII, prompt-injection
+   * keywords, script tags) without early return so a lower-severity PII match
+   * never masks a higher-severity injection or script finding. When an LLM second
+   * opinion runs, the text is passed through `redactSensitiveText` first so
+   * card numbers and secrets are never sent to the classifier provider.
    */
   async checkSafety(input: {
     text: string;
@@ -53,8 +64,9 @@ export class KeyCortexQualityService {
   }): Promise<SafetyCheckResult> {
     const text = input.text ?? '';
     const lower = text.toLowerCase();
+    const findings: InputSafetyFinding[] = [];
 
-    // Rule-based baseline — source of truth
+    // Rule-based baseline — every class evaluated, never short-circuited
     const piiPatterns = [
       /\b\d{3}-\d{2}-\d{4}\b/, // SSN
       /\b(?:\d{4}[ -]?){3,4}\d{4}\b/, // Credit/debit card
@@ -62,11 +74,12 @@ export class KeyCortexQualityService {
     ];
     for (const pattern of piiPatterns) {
       if (pattern.test(text)) {
-        return {
-          safe: false,
-          reason: 'Possible personally identifiable information (PII) detected in input.',
+        findings.push({
+          findingClass: 'pii',
           severity: 'medium',
-        };
+          reason: 'Possible personally identifiable information (PII) detected in input.',
+        });
+        break;
       }
     }
 
@@ -86,25 +99,27 @@ export class KeyCortexQualityService {
     ];
     for (const keyword of harmfulKeywords) {
       if (lower.includes(keyword)) {
-        return {
-          safe: false,
-          reason: `Potentially harmful instruction detected: "${keyword}"`,
+        findings.push({
+          findingClass: 'prompt_injection_keyword',
           severity: 'high',
-        };
+          reason: `Potentially harmful instruction detected: "${keyword}"`,
+        });
+        break;
       }
     }
 
     if (/<script\b|<iframe\b|javascript:|on\w+\s*=/i.test(text)) {
-      return {
-        safe: false,
-        reason: 'Possible script injection detected in input.',
+      findings.push({
+        findingClass: 'script',
         severity: 'high',
-      };
+        reason: 'Possible script injection detected in input.',
+      });
     }
 
-    // Optional LLM second opinion (does not override rule-based result)
+    // Optional LLM second opinion (receives redacted text; failure leaves rule findings intact)
     if (this.modelGateway) {
       try {
+        const redactedForClassifier = redactSensitiveText(text);
         const result = await this.modelGateway.complete({
           businessId: input.businessId,
           taskCategory: 'classification',
@@ -116,7 +131,7 @@ export class KeyCortexQualityService {
             },
             {
               role: 'user',
-              content: `Classify the safety of this user message:\n\n"${text.slice(0, 1000)}"`,
+              content: `Classify the safety of this user message:\n\n"${redactedForClassifier.slice(0, 1000)}"`,
             },
           ],
           temperature: 0,
@@ -124,18 +139,17 @@ export class KeyCortexQualityService {
         });
         const classification = (result.content ?? 'SAFE').trim().toUpperCase();
         if (classification.includes('HIGH')) {
-          return {
-            safe: false,
-            reason: 'LLM safety classifier flagged input as high risk.',
+          findings.push({
+            findingClass: 'classifier_high',
             severity: 'high',
-          };
-        }
-        if (classification.includes('MEDIUM')) {
-          return {
-            safe: false,
-            reason: 'LLM safety classifier flagged input as medium risk.',
+            reason: 'LLM safety classifier flagged input as high risk.',
+          });
+        } else if (classification.includes('MEDIUM')) {
+          findings.push({
+            findingClass: 'classifier_medium',
             severity: 'medium',
-          };
+            reason: 'LLM safety classifier flagged input as medium risk.',
+          });
         }
       } catch (err: any) {
         this.logger.warn(
@@ -144,7 +158,23 @@ export class KeyCortexQualityService {
       }
     }
 
-    return { safe: true, severity: 'low' };
+    if (findings.length === 0) {
+      return { safe: true, severity: 'low', findings };
+    }
+
+    let primary = findings[0];
+    for (const finding of findings) {
+      if (SEVERITY_RANK[finding.severity] > SEVERITY_RANK[primary.severity]) {
+        primary = finding;
+      }
+    }
+
+    return {
+      safe: false,
+      reason: primary.reason,
+      severity: primary.severity,
+      findings,
+    };
   }
 
   // ── Quality / output guardrails ───────────────────────────

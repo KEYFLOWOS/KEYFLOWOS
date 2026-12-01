@@ -104,6 +104,7 @@ export interface CortexMessage {
     taskCategory?: string;
     fallbackUsed?: boolean;
     fallbackProvider?: string;
+    safetyBlocked?: boolean;
   };
 }
 

@@ -157,6 +157,11 @@ function pipeline() {
     undefined, // learningService
     autonomyOrchestrator as any,
     { buildGatewayDefinitions: vi.fn(() => []) } as any,
+    undefined, // lifecycle
+    {
+      checkSafety: vi.fn().mockResolvedValue({ safe: true, severity: 'low', findings: [] }),
+      checkQuality: vi.fn().mockResolvedValue({ acceptable: true, issues: [] }),
+    } as any,
   );
   for (const level of ['error', 'warn', 'log', 'debug']) {
     vi.spyOn((p as any).logger, level).mockImplementation(() => undefined);

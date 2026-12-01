@@ -210,6 +210,13 @@ function batchResult(records: any[], totalCommands = records.length) {
   };
 }
 
+function createDefaultSafeQualityService() {
+  return {
+    checkSafety: vi.fn().mockResolvedValue({ safe: true, severity: 'low', findings: [] }),
+    checkQuality: vi.fn().mockResolvedValue({ acceptable: true, issues: [] }),
+  };
+}
+
 function createPipeline({
   memoryFragments = [],
   router = new AdaptiveRouterService(),
@@ -222,6 +229,7 @@ function createPipeline({
   toolRegistry,
   prisma = mockPrisma,
   memoryRetrieval,
+  qualityService = createDefaultSafeQualityService(),
 }: {
   memoryFragments?: any[];
   router?: AdaptiveRouterService;
@@ -234,6 +242,7 @@ function createPipeline({
   toolRegistry?: any;
   prisma?: any;
   memoryRetrieval?: KeyCortexMemoryRetrievalService;
+  qualityService?: any;
 } = {}) {
   return new KeyCortexQueryPipelineService(
     mockModelGateway as any,
@@ -264,6 +273,8 @@ function createPipeline({
     undefined, // learningService
     autonomyOrchestrator,
     toolRegistry,
+    undefined, // lifecycle
+    qualityService,
   );
 }
 
@@ -1608,6 +1619,9 @@ describe('KeyCortexQueryPipelineService parsed-command autonomy fails closed', (
       undefined,
       undefined,
       orchestrator as any,
+      undefined, // toolRegistry
+      undefined, // lifecycle
+      createDefaultSafeQualityService() as any,
     );
     for (const target of [pipeline, realActions]) {
       for (const level of ['error', 'warn', 'log', 'debug']) {
