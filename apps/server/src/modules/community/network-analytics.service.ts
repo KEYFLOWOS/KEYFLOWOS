@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { LISTED_BUSINESS } from './community-listing';
 
 const businessSelect = {
   id: true, name: true, logoUrl: true, headline: true, industry: true, slug: true,
@@ -9,8 +10,19 @@ const businessSelect = {
 export class NetworkAnalyticsService {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
-  async recordProfileView(viewedBusinessId: string, viewerBusinessId: string | null, source?: string) {
+  /**
+   * V1-AR-ACCESS-2 (D-376, D-377): a view is recorded only for a listed,
+   * non-deleted business (checked first, so no write is attempted for any
+   * other id), and every call answers the same empty body (null), whatever the
+   * target or whether a view was recorded.
+   */
+  async recordProfileView(viewedBusinessId: string, viewerBusinessId: string | null, source?: string): Promise<null> {
     if (viewerBusinessId && viewerBusinessId === viewedBusinessId) return null;
+    const listed = await this.prisma.client.business.findFirst({
+      where: { id: viewedBusinessId, ...LISTED_BUSINESS },
+      select: { id: true },
+    });
+    if (!listed) return null;
 
     if (viewerBusinessId) {
       const recent = await this.prisma.client.profileView.findFirst({
@@ -21,16 +33,17 @@ export class NetworkAnalyticsService {
         },
         orderBy: { createdAt: 'desc' },
       });
-      if (recent) return recent;
+      if (recent) return null;
     }
 
-    return this.prisma.client.profileView.create({
+    await this.prisma.client.profileView.create({
       data: {
         viewerBusinessId: viewerBusinessId ?? null,
         viewedBusinessId,
         source: source ?? null,
       },
     });
+    return null;
   }
 
   async getDashboard(businessId: string, days = 30) {

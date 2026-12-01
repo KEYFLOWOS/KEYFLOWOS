@@ -1,7 +1,7 @@
 import { BadRequestException, Body, Controller, Delete, Get, HttpException, Inject, NotFoundException, Param, Patch, Post, Put, Query, Req, Res, Sse, UnauthorizedException, UploadedFile, UseGuards, UseInterceptors, Logger } from '@nestjs/common';
 import type { Response } from 'express';
 import { FileInterceptor } from '@nestjs/platform-express';
-import type { Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { CrmActionsService } from './crm-actions.service';
 import { CrmCommunicationService, type ConversationChannel, type ConversationDirection } from './crm-communication.service';
 import { ConversationAiService } from './conversation-ai.service';
@@ -237,8 +237,8 @@ export class CrmController {
    * relationships check both of their contacts with contactVisibilityFilter,
    * and the note and task routes keyed by the row's own id go through
    * assertVisibleChildRow. GET tasks?contactId= is gated here too (V1-63
-   * review repair SEC-OB-1 / OB-COR-1). Not gated yet (follow-up): the
-   * conversations/stream SSE route. It returns the
+   * review repair SEC-OB-1 / OB-COR-1), and the conversations/stream SSE route
+   * (V1-AR-ACCESS-1). It returns the
    * member and their CRM access, which the relationship and network reads use
    * to drop the neighbours the member cannot open (review ST-1).
    */
@@ -2367,11 +2367,23 @@ export class CrmController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('crm', 'read')
   @Sse('businesses/:businessId/contacts/:contactId/conversations/stream')
-  conversationStream(
+  async conversationStream(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-  ): Observable<{ data: { type: string; contactId: string; eventId?: string } }> {
-    const { observable } = this.communication.subscribe(businessId, contactId);
-    return observable.asObservable();
+    @Req() req: { user?: { id?: string } },
+  ): Promise<Observable<{ data: { type: string; contactId: string; eventId?: string } }>> {
+    // V1-AR-ACCESS-1 (C-6, D-373): the record-visibility rule every other contact read applies (V1-63), checked
+    // before the stream opens, so a refusal is an ordinary 404 and nothing is subscribed.
+    await this.assertVisibleContact(businessId, contactId, req);
+    // The subscription is created when the client subscribes and its cleanup runs when the client goes away, so a
+    // closed connection no longer leaves its Subject in CrmCommunicationService's stream map.
+    return new Observable<{ data: { type: string; contactId: string; eventId?: string } }>((subscriber) => {
+      const { observable, cleanup } = this.communication.subscribe(businessId, contactId);
+      const inner = observable.subscribe(subscriber);
+      return () => {
+        inner.unsubscribe();
+        cleanup();
+      };
+    });
   }
 }

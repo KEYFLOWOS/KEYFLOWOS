@@ -32,9 +32,10 @@ export type InvoiceStatus =
   | 'FULLY_CREDITED';
 
 /**
- * The statuses an invoice may be shown in to someone who holds only its id or
- * share token: the customer-facing surfaces (`GET /commerce/invoices/:id`, the
- * token pay link, `GET /payments/invoice/:id/status`). Anything else — DRAFT,
+ * The statuses an invoice may be shown in on the share surfaces: the token
+ * pay link for the customer, and the id-based `GET /commerce/invoices/:id`
+ * and `GET /payments/invoice/:id/status`, which since D-379 answer only an
+ * operator (the id alone opens nothing for anyone else). Anything else — DRAFT,
  * VOID, FAILED, PENDING — must answer exactly like an unknown id, because the
  * answer itself (that the id exists, what state it is in, what it is worth) is
  * the disclosure. KF-REVENUE-AUTH-PROJECTION-001 review (ST-3): the status
@@ -54,7 +55,7 @@ export const SHAREABLE_INVOICE_STATUSES: ReadonlyArray<InvoiceStatus> = ['SENT',
  * PARTIALLY_CREDITED, which still owes what its notes leave and stays
  * PARTIALLY_CREDITED once that is paid (D-78). FULLY_CREDITED owes nothing and
  * is not shown (it answers like an unknown id). The commerce share surfaces
- * (the bare-id public view, the token pay page and token view) and the token
+ * (the bare-id operator view, the token pay page and token view) and the token
  * offline intent read this list.
  *
  * W5-CREDIT-AWARE-PAY (V1-44 review CR-V44-1 rest; D-13, D-75, D-78) moved

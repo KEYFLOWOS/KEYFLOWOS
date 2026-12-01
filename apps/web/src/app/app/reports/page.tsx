@@ -302,7 +302,7 @@ export default function ReportsPage() {
             className="inline-flex items-center gap-2 text-sm px-3 min-h-[44px] rounded-xl border border-primary/40 text-primary hover:bg-primary/10 transition-colors disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
-            Send to accountant
+            Send to my accountant
           </button>
           <button
             onClick={() => setShowContactPicker(true)}

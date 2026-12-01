@@ -191,7 +191,16 @@ function intent(invoiceId: string, body: Record<string, unknown>) {
   return agent().post(`/commerce/public/invoice-link/${tokenOf(invoiceId)}/payment-intent`).send(body);
 }
 
+/**
+ * The customer's read of the invoice: the public projection through its live link. D-379 (V1-AR-ACCESS-2a; clarifies
+ * D-374): it was the anonymous bare-id read, which now answers like an unknown id whether or not a link is live.
+ */
 function publicInvoice(invoiceId: string) {
+  return agent().get(`/commerce/public/invoice-link/${tokenOf(invoiceId)}/pay`);
+}
+
+/** The anonymous bare-id read (closed: PI-01). */
+function bareInvoice(invoiceId: string) {
   return agent().get(`/commerce/invoices/${invoiceId}`);
 }
 
@@ -469,7 +478,12 @@ describe('CF-12: an intent never changes the invoice status (R0-22)', () => {
     expect((await invoiceRow(ID.invSent)).status).toBe('SENT');
     const reload = await publicInvoice(ID.invSent);
     expect(reload.status, JSON.stringify(reload.body)).toBe(200);
-    expect(reload.body).toMatchObject({ id: ID.invSent, status: 'SENT', paid: 0, remaining: TOTAL });
+    expect(reload.body).toMatchObject({ businessId: ID.bizA, status: 'SENT', paid: 0, remaining: TOTAL });
+    // D-379: the reload is the link token's; the id alone answers the customer like an unknown id.
+    const bare = await bareInvoice(ID.invSent);
+    const unknown = await bareInvoice(`${P}no_such_invoice`);
+    expect(bare.status).toBe(404);
+    expect(stripVolatile(bare.body)).toEqual(stripVolatile(unknown.body));
 
     const pending = await pendingOf(ID.invSent);
     expect(pending).toHaveLength(1);

@@ -511,13 +511,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `CommunityController.getMyEndorsementsGiven` | GET | `/businesses/:businessId/community/endorsements-given/:targetId` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.getNotifications` | GET | `/businesses/:businessId/community/notifications` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.getOpportunity` | GET | `/community/opportunities/:id` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
-| `CommunityController.getPartnerProgram` | GET | `/community/partner-programs/:id` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
+| `CommunityController.getPartnerProgram` | GET | `/community/partner-programs/:id` | open | follow-up: `content:read` (V1-AR-ACCESS-2, C-3: AuthGuard only, no business in the path; the service returns the program to a member of either party business and to anyone else only when it is PUBLIC and ACTIVE, else 404; no enforced module scope) |
 | `CommunityController.getPost` | GET | `/community/posts/:id` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.getRecentViewers` | GET | `/businesses/:businessId/community/analytics/recent-viewers` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.getRecommendations` | GET | `/businesses/:businessId/community/recommendations` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.getRelationshipInsights` | GET | `/businesses/:businessId/community/relationship-insights` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.getReputation` | GET | `/community/reputation/:businessId` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
-| `CommunityController.getResource` | GET | `/community/resources/:id` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
+| `CommunityController.getResource` | GET | `/community/resources/:id` | open | follow-up: `content:read` (V1-AR-ACCESS-2, C-4: AuthGuard only; active resources only, else 404; a paid resource's downloadUrl is withheld; no enforced module scope) |
 | `CommunityController.getReviewableTransactions` | GET | `/businesses/:businessId/community/reviewable/:otherBusinessId` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.getReviewsByBusiness` | GET | `/businesses/:businessId/community/reviews/given` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.getReviewsForBusiness` | GET | `/community/reviews/:businessId` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
@@ -541,7 +541,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `CommunityController.listPublicPartnerProgramsForProfile` | GET | `/community/partner-programs/profile/:businessId` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.listQuoteRequests` | GET | `/businesses/:businessId/community/quote-requests` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.listReferrals` | GET | `/businesses/:businessId/community/referrals` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
-| `CommunityController.listResources` | GET | `/community/resources` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
+| `CommunityController.listResources` | GET | `/community/resources` | open | follow-up: `content:read` (V1-AR-ACCESS-2, C-4: AuthGuard only; active resources; a paid resource's downloadUrl is withheld; no enforced module scope) |
 | `CommunityController.listSavedBusinesses` | GET | `/businesses/:businessId/community/saved` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.listThreads` | GET | `/businesses/:businessId/community/messages/threads` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunityController.searchDirectory` | GET | `/community/directory` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
