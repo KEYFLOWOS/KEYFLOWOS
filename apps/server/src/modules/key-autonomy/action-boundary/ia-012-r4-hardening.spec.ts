@@ -18,7 +18,7 @@
 import 'reflect-metadata';
 import { createHash } from 'crypto';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { ForbiddenException, HttpException } from '@nestjs/common';
+import { ForbiddenException } from '@nestjs/common';
 import twilio from 'twilio';
 import { ContentRequestService } from '../../content-ops/content-request.service';
 import { DriveIntakeOrchestrator } from '../../commerce/drive-intake-orchestrator.service';
@@ -75,18 +75,43 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       businessGoal: 'Launch campaign',
     });
 
+    let approvalRow: Record<string, unknown> | null = null;
     const prisma = {
       client: {
+        business: {
+          findUnique: vi.fn(async () => ({ id: 'biz_1', metaData: {} })),
+        },
+        membership: {
+          findMany: vi.fn(async ({ where }: { where: { businessId: string; role?: string } }) =>
+            where.businessId === 'biz_1' && where.role === 'OWNER'
+              ? [{ userId: 'usr_owner', role: 'OWNER' }]
+              : [],
+          ),
+        },
         contentRequest: {
           findUnique: vi.fn(async ({ where }: { where: { id: string } }) => store.get(where.id) ?? null),
+          findFirst: vi.fn(async ({ where }: { where: { id: string; businessId?: string } }) => {
+            const r = store.get(where.id);
+            if (!r) return null;
+            if (where.businessId && r.businessId !== where.businessId) return null;
+            return r;
+          }),
           update: vi.fn(async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
             const next = { ...(store.get(where.id) ?? {}), ...data };
             store.set(where.id, next);
             return next;
           }),
+          updateMany: vi.fn(async ({ where, data }: { where: { id: string; businessId?: string; status?: string }; data: Record<string, unknown> }) => {
+            const r = store.get(where.id);
+            if (!r) return { count: 0 };
+            if (where.businessId && r.businessId !== where.businessId) return { count: 0 };
+            if (where.status && r.status !== where.status) return { count: 0 };
+            store.set(where.id, { ...r, ...data });
+            return { count: 1 };
+          }),
         },
         approvalRequest: {
-          findFirst: vi.fn(async () => null),
+          findFirst: vi.fn(async () => approvalRow),
         },
       },
     } as never;
@@ -106,6 +131,14 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
     expect(approvals.createRequest).toHaveBeenCalledTimes(1);
 
     // Once ApprovalRequest reaches status='approved' via approval.step_approved, ContentRequest transitions to approved
+    approvalRow = {
+      id: 'ar_pending_1',
+      businessId: 'biz_1',
+      requestType: 'content_delivery',
+      status: 'approved',
+      payload: { contentRequestId: 'cr_1' },
+      steps: [{ status: 'approved', approverId: 'usr_owner', delegatedTo: null }],
+    };
     expect(typeof svc.onApprovalStepApproved).toBe('function');
     await svc.onApprovalStepApproved!({
       id: 'ar_pending_1',
@@ -218,9 +251,22 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       usr_owner: { role: 'OWNER', tier: 4 },
     };
 
+    const s4IdemKeys = new Set<string>();
     const txClient = {
       $queryRaw: vi.fn(async () => []),
       user: { findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })) },
+      idempotencyKey: {
+        create: vi.fn(async ({ data }: { data: { businessId: string; idempotencyKey: string } }) => {
+          const k = `${data.businessId}:${data.idempotencyKey}`;
+          if (s4IdemKeys.has(k)) {
+            const dup = new Error('Unique constraint failed') as Error & { code?: string };
+            dup.code = 'P2002';
+            throw dup;
+          }
+          s4IdemKeys.add(k);
+          return data;
+        }),
+      },
       business: {
         findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })),
         findUnique: vi.fn(async () => ({
@@ -542,24 +588,41 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       outcomeEvidence: null,
     };
 
+    const s9IdemKeys = new Set<string>();
+    const s9Tx = {
+      businessAutonomyProfile: { findUnique: vi.fn(async () => ({ globalKillSwitch: false })) },
+      user: { findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })) },
+      business: { findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })) },
+      membership: {
+        findUnique: vi.fn(async () => ({ id: 'm_1', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null })),
+      },
+      idempotencyKey: {
+        create: vi.fn(async ({ data }: { data: { businessId: string; idempotencyKey: string } }) => {
+          const k = `${data.businessId}:${data.idempotencyKey}`;
+          if (s9IdemKeys.has(k)) {
+            const dup = new Error('Unique constraint failed') as Error & { code?: string };
+            dup.code = 'P2002';
+            throw dup;
+          }
+          s9IdemKeys.add(k);
+          return data;
+        }),
+      },
+      keyActionProposal: {
+        findFirst: vi.fn(async () => proposalRow),
+        updateMany: vi.fn(async ({ where, data }: { where: { status?: string }; data: Record<string, unknown> }) => {
+          if (!where.status || proposalRow.status === where.status) {
+            proposalRow = { ...proposalRow, ...data };
+            return { count: 1 };
+          }
+          return { count: 0 };
+        }),
+      },
+    };
     const prisma = {
       client: {
-        businessAutonomyProfile: { findUnique: vi.fn(async () => ({ globalKillSwitch: false })) },
-        user: { findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })) },
-        business: { findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })) },
-        membership: {
-          findUnique: vi.fn(async () => ({ id: 'm_1', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null })),
-        },
-        keyActionProposal: {
-          findFirst: vi.fn(async () => proposalRow),
-          updateMany: vi.fn(async ({ where, data }: { where: { status?: string }; data: Record<string, unknown> }) => {
-            if (!where.status || proposalRow.status === where.status) {
-              proposalRow = { ...proposalRow, ...data };
-              return { count: 1 };
-            }
-            return { count: 0 };
-          }),
-        },
+        ...s9Tx,
+        $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(s9Tx)),
       },
     } as never;
 
@@ -619,6 +682,7 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
         canonicalJson({
           loopType: loopApproved.loopType,
           intervalMin: loopApproved.intervalMin,
+          riskTier: loopApproved.riskTier,
           config: loopApproved.config,
         }),
       )
@@ -656,56 +720,60 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
     const loopUpdates: Array<{ where: { id: string }; data: Record<string, unknown> }> = [];
     const runCreates: Array<Record<string, unknown>> = [];
 
+    const c1Tx = {
+      businessAutonomyProfile: { findUnique: vi.fn(async () => ({ globalKillSwitch: false })) },
+      user: { findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })) },
+      business: { findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })) },
+      membership: {
+        findUnique: vi.fn(async () => ({ id: 'm_1', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null })),
+      },
+      delegationLoop: {
+        findMany: vi.fn(async () => [loopApproved, loopUnapproved]),
+        update: vi.fn(async (args: { where: { id: string }; data: Record<string, unknown> }) => {
+          loopUpdates.push(args);
+          return args.data;
+        }),
+      },
+      delegationLoopRun: {
+        create: vi.fn(async (args: { data: Record<string, unknown> }) => {
+          runCreates.push(args.data);
+          return { id: `run_${runCreates.length}` };
+        }),
+        update: vi.fn(async () => ({})),
+        aggregate: vi.fn(async () => ({ _count: 1, _sum: { actionsCreated: 0, itemsMatched: 0 } })),
+      },
+      keyActionProposal: {
+        findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
+          for (const row of proposals.values()) {
+            if (where.id && row.id !== where.id) continue;
+            if (where.businessId && row.businessId !== where.businessId) continue;
+            if (where.status && row.status !== where.status) continue;
+            if (where.capabilityName && row.capabilityName !== where.capabilityName) continue;
+            if (where.actionFingerprint && row.actionFingerprint !== where.actionFingerprint) continue;
+            return row;
+          }
+          return null;
+        }),
+        updateMany: vi.fn(async ({ where, data }: { where: { id: string; status?: string }; data: Record<string, unknown> }) => {
+          const row = proposals.get(where.id);
+          if (row && (!where.status || row.status === where.status)) {
+            proposals.set(where.id, { ...row, ...data });
+            return { count: 1 };
+          }
+          return { count: 0 };
+        }),
+      },
+      invoice: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
+      contact: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
+      quote: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0), updateMany: vi.fn(async () => ({ count: 0 })) },
+      automation: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
+      booking: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
+      autopilotTask: { findFirst: vi.fn(async () => null), create: vi.fn(async () => ({ id: 't1' })), count: vi.fn(async () => 0) },
+    };
     const prisma = {
       client: {
-        businessAutonomyProfile: { findUnique: vi.fn(async () => ({ globalKillSwitch: false })) },
-        user: { findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })) },
-        business: { findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })) },
-        membership: {
-          findUnique: vi.fn(async () => ({ id: 'm_1', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null })),
-        },
-        delegationLoop: {
-          findMany: vi.fn(async () => [loopApproved, loopUnapproved]),
-          update: vi.fn(async (args: { where: { id: string }; data: Record<string, unknown> }) => {
-            loopUpdates.push(args);
-            return args.data;
-          }),
-        },
-        delegationLoopRun: {
-          create: vi.fn(async (args: { data: Record<string, unknown> }) => {
-            runCreates.push(args.data);
-            return { id: `run_${runCreates.length}` };
-          }),
-          update: vi.fn(async () => ({})),
-          aggregate: vi.fn(async () => ({ _count: 1, _sum: { actionsCreated: 0, itemsMatched: 0 } })),
-        },
-        keyActionProposal: {
-          findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
-            for (const row of proposals.values()) {
-              if (where.id && row.id !== where.id) continue;
-              if (where.businessId && row.businessId !== where.businessId) continue;
-              if (where.status && row.status !== where.status) continue;
-              if (where.capabilityName && row.capabilityName !== where.capabilityName) continue;
-              if (where.actionFingerprint && row.actionFingerprint !== where.actionFingerprint) continue;
-              return row;
-            }
-            return null;
-          }),
-          updateMany: vi.fn(async ({ where, data }: { where: { id: string; status?: string }; data: Record<string, unknown> }) => {
-            const row = proposals.get(where.id);
-            if (row && (!where.status || row.status === where.status)) {
-              proposals.set(where.id, { ...row, ...data });
-              return { count: 1 };
-            }
-            return { count: 0 };
-          }),
-        },
-        invoice: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
-        contact: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
-        quote: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0), updateMany: vi.fn(async () => ({ count: 0 })) },
-        automation: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
-        booking: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
-        autopilotTask: { findFirst: vi.fn(async () => null), create: vi.fn(async () => ({ id: 't1' })), count: vi.fn(async () => 0) },
+        ...c1Tx,
+        $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(c1Tx)),
       },
     } as never;
 

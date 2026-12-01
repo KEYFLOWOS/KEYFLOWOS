@@ -431,8 +431,15 @@ beforeAll(async () => {
     return call.result;
   };
   const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
-  const monitorBoundary = new KeyActionBoundaryService(prisma, moduleRef);
-  monitor = new ProAutoMonitorService(prisma, { getSnapshot: async () => ({}) } as any, governance as any, executionLog, monitorFlow, undefined, undefined, monitorBoundary);
+  const monitorOversight = new AiOversightService(prisma, {} as never, {} as never, {} as never, {} as never, {} as never);
+  const monitorBoundary = new KeyActionBoundaryService(
+    prisma,
+    {
+      get: (token: unknown, opts?: unknown) =>
+        token === AiOversightService ? monitorOversight : (moduleRef as { get: (t: unknown, o?: unknown) => unknown }).get(token, opts),
+    } as never,
+  );
+  monitor = new ProAutoMonitorService(prisma, { getSnapshot: async () => ({}) } as never, governance as never, executionLog, monitorFlow, undefined, undefined, monitorBoundary);
 
   // The system plan creators (D-93): the real AgentTriggerService, DefaultTriggersService,
   // JourneyOrchestratorService and MorningBriefingService, with a planner that writes the plan row

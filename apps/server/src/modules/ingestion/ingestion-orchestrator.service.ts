@@ -11,6 +11,7 @@ import { InboxSuggestedAction } from '../key-inbox/key-inbox.types';
 import { normalizeKeyInboxChannel } from '../key-inbox/key-inbox.constants';
 import { IngestionItemInput } from '../../core/connectors/connector.interface';
 import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
+import { canonicalJson } from '../key-autonomy/action-boundary/action-envelope';
 
 /**
  * Phase 1 adapter strategy:
@@ -153,7 +154,13 @@ export class IngestionOrchestrator {
     }
   }
 
-  async execute(itemId: string, userId: string) {
+  computePlanHash(proposedActions: unknown): string {
+    return createHash('sha256')
+      .update(canonicalJson(proposedActions ?? null))
+      .digest('hex');
+  }
+
+  async execute(itemId: string, userId: string, expectedPlanHash?: string) {
     const item = await this.prisma.client.ingestionItem.findUnique({ where: { id: itemId } });
     if (!item) throw new NotFoundException('Ingestion item not found');
     if (item.status === 'approved' || item.status === 'auto_executed') return item;
@@ -163,6 +170,17 @@ export class IngestionOrchestrator {
 
     const plan = item.proposedActions as Record<string, unknown> | null;
     if (!plan) throw new BadRequestException('No action plan found');
+
+    // IA-012 R6 (R5B-S10): if caller supplies the planHash they reviewed, refuse
+    // with 409 ConflictException if the stored proposedActions changed concurrently.
+    if (typeof expectedPlanHash === 'string' && expectedPlanHash.trim().length > 0) {
+      const currentPlanHash = this.computePlanHash(item.proposedActions);
+      if (currentPlanHash !== expectedPlanHash.trim()) {
+        throw new ConflictException(
+          'Ingestion item plan changed since it was reviewed; refresh and review the updated plan before approving',
+        );
+      }
+    }
 
     // W7-DRIVE-INTAKE-SCOPE review repair SEC-W7DI-1 (the R0-02 rule; D-46):
     // a google_drive item's plan is a Drive intake plan (invoices, payments,

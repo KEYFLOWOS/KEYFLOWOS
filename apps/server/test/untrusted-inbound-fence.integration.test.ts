@@ -823,7 +823,14 @@ describe('V1-86 (FU-UNTRUSTED-INBOUND-FENCE): inbound customer messages & storef
       };
       const eventBus = { publish: vi.fn().mockResolvedValue(undefined) };
 
-      const watcher = new SentimentWatcherService(prisma, eventBus as any, modelGateway as any);
+      const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
+      const { AiOversightService } = await import('../src/modules/ai/ai-oversight.service');
+      const watcherOversight = new AiOversightService(prisma, {} as never, {} as never, {} as never, {} as never, {} as never);
+      const watcherBoundary = new KeyActionBoundaryService(
+        prisma,
+        { get: (token: unknown) => (token === AiOversightService ? watcherOversight : null) } as never,
+      );
+      const watcher = new SentimentWatcherService(prisma, eventBus as never, modelGateway as never, watcherBoundary);
       const emitted = await watcher.scan(ID.biz);
 
       expect(emitted).toBeGreaterThanOrEqual(1);

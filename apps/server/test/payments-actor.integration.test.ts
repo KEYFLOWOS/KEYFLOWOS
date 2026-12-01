@@ -552,13 +552,18 @@ beforeAll(async () => {
       { provide: ConnectorIntelligenceService, useValue: {} },
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },
-      RoleEngineService,
+      {
+        provide: RoleEngineService,
+        useFactory: (p: InstanceType<typeof PrismaService>, ev: InstanceType<typeof EventEmitter2>) =>
+          new RoleEngineService(p, {} as never, ev),
+        inject: [PrismaService, EventEmitter2],
+      },
       // IA-012 N3: wire the real AiOversightService over PrismaService and RoleEngineService
       // so system paths exercise real autonomy policy rather than a constant allow stub.
       {
         provide: AiOversightService,
         useFactory: (p: InstanceType<typeof PrismaService>, re: InstanceType<typeof RoleEngineService>) =>
-          new AiOversightService(p, {} as any, {} as any, re, {} as any, {} as any),
+          new AiOversightService(p, {} as never, {} as never, re, {} as never, {} as never),
         inject: [PrismaService, RoleEngineService],
       },
       { provide: CreditNoteService, useValue: {} },
@@ -1720,34 +1725,40 @@ describe('W7-INVOICE-ACTOR-RULES review repairs: every Send and Void door names 
   });
 
   it('PA-16q (SEC-W7IAR-1, D-88): V approves a drive intake whose plan creates an invoice (POST /drive/businesses/:b/intake/:id/approve) -> its invoice_finalized posting names V, never a recorder named in the plan payload; the ingestion auto-execute (approver "system") records null (PA-08); KEY\'s compensation voids (commerce.void_invoice, commerce.create_invoice) name KEY on the reversal and on invoice.void', async () => {
+    // D-385 Ruling 3 (IA-012 R6): approving a Drive intake plan that creates an invoice requires
+    // tier-3 authority (owners and admins by default). V (STAFF, default tier 1) is refused 403
+    // before the claim, leaving the intake reviewing; U (OWNER, tier 4) then approves it and is
+    // named on the invoice_finalized posting (never a recorder named in the plan payload).
     const intakeV = `${P}drive_acc_inv_v`;
     await seedAccrualInvoiceIntake(intakeV);
-    const res = await agent().post(`/drive/businesses/${ID.accBiz}/intake/${intakeV}/approve`).set(HEADER, ID.userV).send({});
+    const deniedV = await agent().post(`/drive/businesses/${ID.accBiz}/intake/${intakeV}/approve`).set(HEADER, ID.userV).send({});
+    expect(deniedV.status, JSON.stringify(deniedV.body)).toBe(403);
+    expect((await db.driveIntakeFile.findUnique({ where: { id: intakeV } }))?.status).toBe('reviewing');
+
+    const res = await agent().post(`/drive/businesses/${ID.accBiz}/intake/${intakeV}/approve`).set(HEADER, ID.userU).send({});
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     expect(res.body.success, JSON.stringify(res.body)).toBe(true);
     const createStep = (results: Array<Record<string, any>>) => results.filter((r) => r.action === 'create_invoice');
     expect(createStep(res.body.results)).toEqual([expect.objectContaining({ action: 'create_invoice', success: true })]);
-    const createdByV = createStep(res.body.results)[0].entityId as string;
-    expect(await db.invoice.findUnique({ where: { id: createdByV } })).toMatchObject({ businessId: ID.accBiz, status: 'SENT' });
-    await expectFinalizedBy(createdByV, ID.userV);
+    const createdByOwner = createStep(res.body.results)[0].entityId as string;
+    expect(await db.invoice.findUnique({ where: { id: createdByOwner } })).toMatchObject({ businessId: ID.accBiz, status: 'SENT' });
+    await expectFinalizedBy(createdByOwner, ID.userU);
 
+    // D-385 Ruling 3 (IA-012): autonomous 'system' execution of a tier-3 create_invoice Drive plan
+    // is refused before claiming the intake (APPROVAL_REQUIRED); no invoice or posting is written.
     const intakeSys = `${P}drive_acc_inv_sys`;
     await seedAccrualInvoiceIntake(intakeSys);
-    const auto = await driveOrchestrator.executePlan(ID.accBiz, intakeSys, 'system');
-    expect(auto.success, JSON.stringify(auto)).toBe(true);
-    expect(createStep(auto.results)).toEqual([expect.objectContaining({ action: 'create_invoice', success: true })]);
-    const createdBySystem = createStep(auto.results)[0].entityId as string;
-    expect(createdBySystem).not.toBe(createdByV);
-    await expectFinalizedBy(createdBySystem, null);
-    const finalizedSys = (await invoiceFinalizedPostings(createdBySystem)).finalized;
-    expect(JSON.stringify(finalizedSys)).not.toContain('"system"');
+    await expect(driveOrchestrator.executePlan(ID.accBiz, intakeSys, 'system')).rejects.toMatchObject({
+      code: 'APPROVAL_REQUIRED',
+    });
+    expect((await db.driveIntakeFile.findUnique({ where: { id: intakeSys } }))?.status).toBe('reviewing');
 
     // KEY's saga compensations, through the real KeyCortexCompensationService over the real CommerceService.
     const { KeyCortexCompensationService } = await import('../src/modules/key-cortex/key-cortex-compensation.service');
     const compensation = new KeyCortexCompensationService({} as any, commerce, {} as any, { client: db } as any);
-    // commerce.create_invoice undoes KEY's create by voiding it (here V's drive invoice).
-    expect(await compensation.compensate('commerce.create_invoice', { businessId: ID.accBiz, output: { id: createdByV } })).toMatchObject({ compensated: true });
-    await expectFinalizedBy(createdByV, ID.userV, KEY_ACTOR);
+    // commerce.create_invoice undoes KEY's create by voiding it (here U's drive invoice).
+    expect(await compensation.compensate('commerce.create_invoice', { businessId: ID.accBiz, output: { id: createdByOwner } })).toMatchObject({ compensated: true });
+    await expectFinalizedBy(createdByOwner, ID.userU, KEY_ACTOR);
     // commerce.void_invoice, on an invoice V issued through the status PATCH.
     expect((await patchAccrualInvoiceAs(ID.userV, ID.accCompVoid, { status: 'SENT' })).status).toBe(200);
     expect(await compensation.compensate('commerce.void_invoice', { businessId: ID.accBiz, parameters: { invoiceId: ID.accCompVoid } })).toMatchObject({ compensated: true });

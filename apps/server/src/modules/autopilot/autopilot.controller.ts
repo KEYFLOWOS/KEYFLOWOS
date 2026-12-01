@@ -348,12 +348,9 @@ Return ONLY valid JSON in this exact format:
         return { success: false, error: `Delegation loop type "${body.recommendedLoopType}" not found` };
       }
 
-      const updated = await this.prisma.client.delegationLoop.update({
-        where: { id: loop.id },
-        data: {
-          config: (body.proposedConfig as any) ?? loop.config,
-          enabled: body.enabled ?? true,
-        },
+      const updated = await this.delegationLoopService.updateLoop(businessId, loop.id, {
+        ...(body.proposedConfig !== undefined ? { config: body.proposedConfig } : {}),
+        enabled: body.enabled ?? true,
       });
 
       return {

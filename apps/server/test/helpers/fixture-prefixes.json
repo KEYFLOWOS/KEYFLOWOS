@@ -1815,6 +1815,11 @@
       "prefix": "v12b_",
       "owner": "apps/server/test/ia-012-packet-a-boundary.integration.test.ts",
       "packet": "V1-12 (IA-012 Packet A R6 action-boundary real-DB proof)"
+    },
+    {
+      "prefix": "v12c_",
+      "owner": "apps/server/test/ia-012-packet-b-governance.integration.test.ts",
+      "packet": "V1-12 (IA-012 Packet B R6 proactive-intake-governance real-DB proof)"
     }
   ],
   "pendingRenames": [],

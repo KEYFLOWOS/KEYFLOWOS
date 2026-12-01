@@ -231,7 +231,7 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
                 { toolName: insight.suggestedTool, category: insight.category },
                 {
                   surface: 'PRO_AUTO_MONITOR',
-                  principalUserId: memberId,
+                  principalUserId: null,
                   policyToolName: insight.suggestedTool,
                 },
                 async () =>

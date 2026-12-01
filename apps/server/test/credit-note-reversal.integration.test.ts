@@ -220,7 +220,8 @@ const ID = {
   ownerF: `${P}ownerF`,
   staff: `${P}staff`, // STAFF, role defaults (revenue:read)
   norev: `${P}norev`, // STAFF, an explicit scope map with revenue:none
-  writer: `${P}writer`, // STAFF, an explicit scope map granting revenue:write
+  writer: `${P}writer`, // STAFF, an explicit scope map granting revenue:write with tier-3 approval authority
+  lowTierWriter: `${P}lowtier_writer`, // STAFF with revenue:write but default tier-1 authority (D-385 R3 / R5B-S12)
   admin: `${P}admin`, // a platform SUPER_ADMIN with no Membership anywhere (D-46)
   biz: `${P}biz`, // ACCRUAL, the tenant under test
   bizCash: `${P}bizCash`, // CASH basis
@@ -564,6 +565,7 @@ beforeAll(async () => {
     [ID.staff, null, 0],
     [ID.norev, { ...defaultScopesForRole('STAFF'), revenue: 'none' }, 0],
     [ID.writer, { ...defaultScopesForRole('STAFF'), revenue: 'write' }, 3],
+    [ID.lowTierWriter, { ...defaultScopesForRole('STAFF'), revenue: 'write' }, 1],
   ] as const) {
     await db.user.create({ data: { id: user, email: `${P}${user.slice(P.length)}@test.local`, role: 'USER' } });
     await db.membership.create({
@@ -1397,9 +1399,11 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     const intake = await seedIntake('staffplan', inv, 30);
     const orch = orchestrator();
     const before = await ledgerCounts(ID.biz);
-    for (const who of [ID.staff, ID.norev]) {
+    for (const who of [ID.staff, ID.norev, ID.lowTierWriter]) {
       // RED-BEFORE (V1-44b head): success:false after the claim, the DRAFT note CN-DRIVE-<intake>-0
       // created and the intake 'error': the owner's approval was then refused 400.
+      // D-385 R3 / R5B-S12: lowTierWriter holds revenue:write but default tier-1 authority (< tier 3)
+      // and is likewise refused 403 before claiming the intake.
       await expect(orch.executePlan(ID.biz, intake, who)).rejects.toMatchObject({ status: 403 });
       expect(await db.creditNote.findMany({ where: { invoiceId: inv } })).toEqual([]);
       expect((await db.driveIntakeFile.findUnique({ where: { id: intake } })).status).toBe('reviewing');

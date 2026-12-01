@@ -83,9 +83,9 @@ export class DataInboxService {
     return this.serializeItem(item);
   }
 
-  async approveItem(businessId: string, itemId: string, userId: string) {
+  async approveItem(businessId: string, itemId: string, userId: string, expectedPlanHash?: string) {
     await this.guardOwnership(businessId, itemId);
-    return this.orchestrator.execute(itemId, userId || 'user');
+    return this.orchestrator.execute(itemId, userId || 'user', expectedPlanHash);
   }
 
   async rejectItem(businessId: string, itemId: string, reason?: string) {
@@ -115,11 +115,13 @@ export class DataInboxService {
   }
 
   private serializeItem(item: Record<string, unknown>) {
+    const proposedActions = item.proposedActions ?? [];
     return {
       ...item,
       attachments: item.attachments ?? [],
       extractedData: item.extractedData ?? {},
-      proposedActions: item.proposedActions ?? [],
+      proposedActions,
+      planHash: this.orchestrator.computePlanHash(item.proposedActions),
       userFeedback: item.userFeedback ?? null,
       executedResults: item.executedResults ?? null,
     };

@@ -35,7 +35,10 @@ import {
   canonicalJson,
   fingerprintGovernedEffectEnvelope,
 } from '../key-autonomy/action-boundary/action-envelope';
-import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
+import {
+  ActionNotClearedError,
+  KeyActionBoundaryService,
+} from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { RetryableConflictException } from '../../core/utils/retryable-conflict';
 
 const MOMENTUM_SWEEP_HOUR = 6;
@@ -250,9 +253,90 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
+  private stripActionId(config: Record<string, unknown> | null | undefined): Record<string, unknown> {
+    const out: Record<string, unknown> = {};
+    if (!config || typeof config !== 'object') return out;
+    for (const [k, v] of Object.entries(config)) {
+      if (k !== 'actionId') out[k] = v;
+    }
+    return out;
+  }
+
+  private buildLoopEnvelopeFingerprint(record: LoopRecord, configHash: string): string {
+    const envelope = buildGovernedEffectEnvelope({
+      businessId: record.businessId,
+      capability: 'proactive_delegation_action',
+      rawArgs: {
+        loopType: record.loopType,
+        actionKind: 'delegation_loop',
+        targetId: record.id,
+        configHash,
+      },
+    });
+    return fingerprintGovernedEffectEnvelope(envelope);
+  }
+
+  async voidLoopApprovals(
+    businessId: string,
+    loopId: string,
+    client?: Parameters<KeyActionBoundaryService['voidStandingProposalsForTarget']>[3],
+  ): Promise<number> {
+    return this.actionBoundary.voidStandingProposalsForTarget(
+      businessId,
+      'proactive_delegation_action',
+      loopId,
+      client,
+    );
+  }
+
+  private async notifyOwnersOnce(
+    businessId: string,
+    payload: { type: string; title: string; body: string; data: Record<string, unknown> },
+  ): Promise<void> {
+    const notificationDelegate = (this.prisma.client as unknown as {
+      notification?: { create?: (args: { data: Record<string, unknown> }) => Promise<unknown> };
+    }).notification;
+    if (typeof notificationDelegate?.create !== 'function') return;
+
+    const membershipDelegate = (this.prisma.client as unknown as {
+      membership?: {
+        findMany?: (args: Record<string, unknown>) => Promise<Array<{ userId: string }>>;
+      };
+    }).membership;
+    const owners =
+      typeof membershipDelegate?.findMany === 'function'
+        ? await membershipDelegate
+            .findMany({
+              where: { businessId, role: 'OWNER' },
+              select: { userId: true },
+            })
+            .catch(() => [] as Array<{ userId: string }>)
+        : [];
+
+    const recipients = owners.length > 0 ? owners.map((o) => o.userId) : [null];
+    for (const ownerUserId of recipients) {
+      await notificationDelegate
+        .create({
+          data: {
+            businessId,
+            type: payload.type,
+            title: payload.title,
+            body: payload.body,
+            data: {
+              ...payload.data,
+              ...(ownerUserId ? { ownerUserId } : {}),
+            },
+          },
+        })
+        .catch((err: unknown) =>
+          this.logger.warn(`Failed to create owner notification for ${businessId}: ${(err as Error).message}`),
+        );
+    }
+  }
+
   async getLoops(businessId: string) {
     await this.ensureLoopsForBusiness(businessId);
-    return this.prisma.client.delegationLoop.findMany({
+    const loops = await this.prisma.client.delegationLoop.findMany({
       where: { businessId },
       orderBy: { createdAt: 'asc' },
       include: {
@@ -261,6 +345,77 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
           take: 1,
         },
       },
+    });
+
+    const now = new Date();
+    const proposalDelegate = (this.prisma.client as unknown as {
+      keyActionProposal?: {
+        findMany?: (args: Record<string, unknown>) => Promise<Array<Record<string, unknown>>>;
+      };
+    }).keyActionProposal;
+    const activeProposals =
+      typeof proposalDelegate?.findMany === 'function'
+        ? await proposalDelegate
+            .findMany({
+              where: {
+                businessId,
+                capabilityName: 'proactive_delegation_action',
+                status: { in: ['PENDING', 'APPROVED'] },
+              },
+              orderBy: { createdAt: 'desc' },
+            })
+            .catch(() => [] as Array<Record<string, unknown>>)
+        : [];
+
+    return loops.map((loop) => {
+      const record: LoopRecord = {
+        id: loop.id,
+        businessId: loop.businessId,
+        loopType: loop.loopType,
+        config: loop.config as Record<string, unknown> | null,
+        intervalMin: loop.intervalMin,
+        riskTier: loop.riskTier,
+      };
+      const configHash = this.computeLoopConfigHash(record);
+      const fingerprint = this.buildLoopEnvelopeFingerprint(record, configHash);
+      const matching = activeProposals.filter((p) => p.actionFingerprint === fingerprint);
+      const approvedProposal = matching.find(
+        (p) =>
+          p.status === 'APPROVED' &&
+          p.evidenceExpiresAt instanceof Date &&
+          p.evidenceExpiresAt.getTime() > now.getTime(),
+      );
+      const pendingProposal = matching.find((p) => p.status === 'PENDING');
+      const stats =
+        loop.stats && typeof loop.stats === 'object' && !Array.isArray(loop.stats)
+          ? (loop.stats as Record<string, unknown>)
+          : {};
+
+      const status =
+        approvedProposal && stats.approvalStatus === 'reconfirm_approver'
+          ? 'reconfirm_approver'
+          : approvedProposal
+            ? 'approved'
+            : pendingProposal
+              ? 'pending'
+              : 'approval_required';
+
+      return {
+        ...loop,
+        approval: {
+          status,
+          flaggedAt: typeof stats.approvalFlaggedAt === 'string' ? stats.approvalFlaggedAt : null,
+          approvedProposalId: typeof approvedProposal?.id === 'string' ? approvedProposal.id : null,
+          pendingProposalId: typeof pendingProposal?.id === 'string' ? pendingProposal.id : null,
+          configHash,
+          whatIsApproved: {
+            loopType: loop.loopType,
+            intervalMin: loop.intervalMin,
+            riskTier: loop.riskTier,
+            config: this.stripActionId(loop.config as Record<string, unknown> | null),
+          },
+        },
+      };
     });
   }
 
@@ -271,18 +426,65 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     if (!loop) throw new NotFoundException('Delegation loop not found');
 
     const data: Record<string, unknown> = {};
+    const settingsChanged =
+      updates.config !== undefined ||
+      typeof updates.intervalMin === 'number' ||
+      typeof updates.enabled === 'boolean';
+
     if (typeof updates.enabled === 'boolean') data.enabled = updates.enabled;
-    if (updates.config) data.config = { ...((loop.config as Record<string, unknown>) || {}), ...updates.config };
+    if (updates.config) {
+      data.config = this.stripActionId({
+        ...this.stripActionId(loop.config as Record<string, unknown> | null),
+        ...updates.config,
+      });
+    }
     if (typeof updates.intervalMin === 'number') data.intervalMin = updates.intervalMin;
 
     if (updates.enabled && !loop.nextRunAt) {
       data.nextRunAt = new Date(Date.now() + 60_000);
     }
 
-    return this.prisma.client.delegationLoop.update({
-      where: { id: loopId },
-      data,
-    });
+    if (settingsChanged) {
+      const prevStats =
+        loop.stats && typeof loop.stats === 'object' && !Array.isArray(loop.stats)
+          ? { ...(loop.stats as Record<string, unknown>) }
+          : {};
+      delete prevStats.approvalStatus;
+      delete prevStats.approvalFlaggedAt;
+      delete prevStats.approvalFlaggedConfigHash;
+      delete prevStats.approvedProposalId;
+      delete prevStats.reconfirmNotifiedProposalId;
+      data.stats = prevStats;
+    }
+
+    type LoopEntity = NonNullable<typeof loop>;
+    const prismaClient = this.prisma.client as unknown as {
+      $transaction?: <T>(fn: (tx: unknown) => Promise<T>) => Promise<T>;
+      delegationLoop: { update: (args: { where: { id: string }; data: Record<string, unknown> }) => Promise<LoopEntity> };
+    };
+
+    const runUpdate = async (tx: typeof prismaClient) => {
+      const updated = await tx.delegationLoop.update({
+        where: { id: loopId },
+        data,
+      });
+      // R5B-S1 / R5B-C3 / R5B-S4: void all PENDING/APPROVED standing proposals for this loop
+      // atomically with the settings/toggle write so A -> B -> A can never resurrect A.
+      if (settingsChanged) {
+        await this.actionBoundary.voidStandingProposalsForTarget(
+          businessId,
+          'proactive_delegation_action',
+          loopId,
+          tx as unknown as Parameters<KeyActionBoundaryService['voidStandingProposalsForTarget']>[3],
+        );
+      }
+      return updated;
+    };
+
+    if (typeof prismaClient.$transaction === 'function') {
+      return prismaClient.$transaction((tx) => runUpdate(tx as typeof prismaClient));
+    }
+    return runUpdate(prismaClient);
   }
 
   async getRunHistory(businessId: string, loopId: string, limit = 20) {
@@ -293,17 +495,14 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
-  private computeLoopConfigHash(loop: Pick<LoopRecord, 'loopType' | 'intervalMin' | 'config'>): string {
-    const rawConfig = (loop.config || {}) as Record<string, unknown>;
-    const normalizedConfig: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(rawConfig)) {
-      if (k !== 'actionId') normalizedConfig[k] = v;
-    }
+  private computeLoopConfigHash(loop: Pick<LoopRecord, 'loopType' | 'intervalMin' | 'riskTier' | 'config'>): string {
+    const normalizedConfig = this.stripActionId(loop.config);
     return createHash('sha256')
       .update(
         canonicalJson({
           loopType: loop.loopType,
           intervalMin: loop.intervalMin,
+          riskTier: loop.riskTier,
           config: normalizedConfig,
         }),
       )
@@ -402,17 +601,81 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     });
     if (!loop) throw new NotFoundException('Delegation loop not found');
 
-    return this.executeLoop(
-      {
-        id: loop.id,
-        businessId: loop.businessId,
-        loopType: loop.loopType,
-        config: loop.config as Record<string, unknown> | null,
-        intervalMin: loop.intervalMin,
-        riskTier: loop.riskTier,
-      },
-      actionId,
-    );
+    await this.enforceProposeRateLimit(`loop_run:${businessId}:${loopId}`, 10);
+
+    const record: LoopRecord = {
+      id: loop.id,
+      businessId: loop.businessId,
+      loopType: loop.loopType,
+      config: loop.config as Record<string, unknown> | null,
+      intervalMin: loop.intervalMin,
+      riskTier: loop.riskTier,
+    };
+    const configHash = this.computeLoopConfigHash(record);
+    const expectedFingerprint = this.buildLoopEnvelopeFingerprint(record, configHash);
+
+    let effectiveActionId =
+      typeof actionId === 'string' && actionId.trim().length > 0 ? actionId.trim() : null;
+
+    if (!effectiveActionId) {
+      const now = new Date();
+      const approved = await this.prisma.client.keyActionProposal.findFirst({
+        where: {
+          businessId,
+          capabilityName: 'proactive_delegation_action',
+          actionFingerprint: expectedFingerprint,
+          status: 'APPROVED',
+          evidenceExpiresAt: { gt: now },
+        },
+        orderBy: { createdAt: 'asc' },
+      });
+      effectiveActionId = approved?.id ?? null;
+    }
+
+    if (!effectiveActionId) {
+      const pending = await this.prisma.client.keyActionProposal
+        .findFirst({
+          where: {
+            businessId,
+            capabilityName: 'proactive_delegation_action',
+            actionFingerprint: expectedFingerprint,
+            status: 'PENDING',
+          },
+          orderBy: { createdAt: 'desc' },
+        })
+        .catch(() => null);
+      throw new ConflictException({
+        code: 'APPROVAL_REQUIRED',
+        message: 'Delegation loop requires approval for its current settings before running',
+        loopId,
+        pendingProposalId: pending?.id ?? null,
+        configHash,
+      });
+    }
+
+    const prevStats =
+      loop.stats && typeof loop.stats === 'object' && !Array.isArray(loop.stats)
+        ? (loop.stats as Record<string, unknown>)
+        : {};
+
+    try {
+      return await this.executeLoop(record, effectiveActionId, { prevStats });
+    } catch (err: unknown) {
+      if (
+        err instanceof ActionNotClearedError &&
+        (err.code === 'APPROVAL_REQUIRED' ||
+          err.code === 'ACTION_ARGUMENTS_MISMATCH' ||
+          err.code === 'CONTROL_EVIDENCE_EXPIRED')
+      ) {
+        throw new ConflictException({
+          code: err.code,
+          message: err.message,
+          loopId,
+          configHash,
+        });
+      }
+      throw err;
+    }
   }
 
   private async processDueLoops() {
@@ -438,22 +701,17 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         riskTier: loop.riskTier,
       };
       const configHash = this.computeLoopConfigHash(record);
-      const envelope = buildGovernedEffectEnvelope({
-        businessId: record.businessId,
-        capability: 'proactive_delegation_action',
-        rawArgs: {
-          loopType: record.loopType,
-          actionKind: 'delegation_loop',
-          targetId: record.id,
-          configHash,
-        },
-      });
-      const expectedFingerprint = fingerprintGovernedEffectEnvelope(envelope);
+      const expectedFingerprint = this.buildLoopEnvelopeFingerprint(record, configHash);
+      const prevStats =
+        loop.stats && typeof loop.stats === 'object' && !Array.isArray(loop.stats)
+          ? (loop.stats as Record<string, unknown>)
+          : {};
 
       // IA-012 F1 / D-380 Ruling 1: scheduled loop runs require an unexpired standing
       // APPROVED proposal matching this loop's exact configHash. If none exists (or
       // settings changed), NEVER mutate `enabled` — skip execution, advance nextRunAt,
-      // flag the loop in stats, and emit `autopilot.loop.approval_required`.
+      // flag the loop in stats, notify the owner ONCE per configHash, and emit
+      // `autopilot.loop.approval_required`.
       const approved = await this.prisma.client.keyActionProposal.findFirst({
         where: {
           businessId: record.businessId,
@@ -469,10 +727,9 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         this.logger.warn(
           `Skipping scheduled loop ${record.loopType} (${record.id}) for business ${record.businessId}: awaiting approval for current settings (stored enabled flag preserved)`,
         );
-        const prevStats =
-          loop.stats && typeof loop.stats === 'object' && !Array.isArray(loop.stats)
-            ? (loop.stats as Record<string, unknown>)
-            : {};
+        const alreadyFlaggedForHash =
+          prevStats.approvalStatus === 'approval_required' &&
+          prevStats.approvalFlaggedConfigHash === configHash;
         await this.prisma.client.delegationLoop
           .update({
             where: { id: record.id },
@@ -481,7 +738,9 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
               stats: {
                 ...prevStats,
                 approvalStatus: 'approval_required',
-                approvalFlaggedAt: now.toISOString(),
+                approvalFlaggedAt: alreadyFlaggedForHash
+                  ? prevStats.approvalFlaggedAt
+                  : now.toISOString(),
                 approvalFlaggedConfigHash: configHash,
               } as any,
             },
@@ -489,6 +748,14 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
           .catch((err: unknown) =>
             this.logger.error(`Failed to flag unapproved loop ${record.id}: ${(err as Error).message}`),
           );
+        if (!alreadyFlaggedForHash) {
+          await this.notifyOwnersOnce(record.businessId, {
+            type: 'autopilot.loop.approval_required',
+            title: `Approval required for "${record.loopType}" loop`,
+            body: `The scheduled "${record.loopType}" delegation loop needs approval for its current settings before it can run.`,
+            data: { loopId: record.id, loopType: record.loopType, configHash },
+          });
+        }
         this.events?.emit('autopilot.loop.approval_required', {
           businessId: record.businessId,
           loopId: record.id,
@@ -498,10 +765,54 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         continue;
       }
 
+      // R5B-S7: deterministic tick key (exact nextRunAt ms) ensures two concurrent workers
+      // reading the same due row execute at most once via KeyActionBoundaryService claim,
+      // while distinct due ticks within the same wall-clock minute never collide.
+      const tickMs = loop.nextRunAt ? new Date(loop.nextRunAt).getTime() : null;
+      const runKey = tickMs !== null && Number.isFinite(tickMs) ? `tick:${tickMs}` : null;
+
       try {
-        await this.executeLoop(record, approved.id);
-      } catch (err: any) {
-        this.logger.error(`Loop ${loop.loopType} failed for business ${loop.businessId}: ${(err as Error).message}`);
+        const outcome = await this.executeLoop(record, approved.id, { runKey, prevStats });
+        // D-385 Ruling 1: standing approval stays valid when approver departed or lost
+        // authority — the loop ran, and we flag + notify the owner ONCE to re-confirm.
+        if (outcome.approverNeedsReconfirmation) {
+          const alreadyNotified =
+            prevStats.approvalStatus === 'reconfirm_approver' &&
+            prevStats.reconfirmNotifiedProposalId === approved.id;
+          if (!alreadyNotified) {
+            await this.notifyOwnersOnce(record.businessId, {
+              type: 'autopilot.loop.reconfirm_approver',
+              title: `Re-confirm standing approval for "${record.loopType}" loop`,
+              body: `The member who approved the "${record.loopType}" delegation loop is no longer authorized. The loop continues running; please re-confirm its standing approval.`,
+              data: {
+                loopId: record.id,
+                loopType: record.loopType,
+                proposalId: approved.id,
+                configHash,
+              },
+            });
+          }
+        }
+      } catch (err: unknown) {
+        if (err instanceof ActionNotClearedError || err instanceof ServiceUnavailableException) {
+          // R5B-C4 / KEY_DISABLED / kill switch / duplicate tick claim: advance nextRunAt
+          // cleanly without leaving the loop stuck or writing failed DelegationLoopRun rows.
+          await this.prisma.client.delegationLoop
+            .update({
+              where: { id: record.id },
+              data: {
+                nextRunAt: new Date(now.getTime() + record.intervalMin * 60_000),
+              },
+            })
+            .catch(() => undefined);
+          this.logger.debug(
+            `Skipped scheduled loop ${loop.loopType} for business ${loop.businessId}: ${err.message}`,
+          );
+          continue;
+        }
+        this.logger.error(
+          `Loop ${loop.loopType} failed for business ${loop.businessId}: ${(err as Error).message}`,
+        );
       }
     }
   }
@@ -564,25 +875,63 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-  async executeLoop(loop: LoopRecord, explicitActionId?: string | null) {
+  async executeLoop(
+    loop: LoopRecord,
+    explicitActionId?: string | null,
+    opts?: { runKey?: string | null; prevStats?: Record<string, unknown> },
+  ): Promise<{
+    runId: string;
+    status: string;
+    itemsMatched: number;
+    actionsCreated: number;
+    approverNeedsReconfirmation?: boolean;
+  }> {
     const startTime = Date.now();
-    const run = await this.prisma.client.delegationLoopRun.create({
-      data: {
-        loopId: loop.id,
-        businessId: loop.businessId,
-        status: 'running',
-      },
-    });
+    const toolName = `delegation_${loop.loopType}`;
+    const v1Refusal = v1ToolRefusalReason(toolName);
+    const decision = v1Refusal
+      ? {
+          allowed: false,
+          requiresQuickConfirm: false,
+          requiresFormalApproval: false,
+          requiresAdminApproval: false,
+          tier: 4 as const,
+          reason: v1Refusal,
+        }
+      : typeof this.governance?.evaluate === 'function'
+        ? await this.governance.evaluate(loop.businessId, toolName)
+        : {
+            allowed: true,
+            requiresQuickConfirm: false,
+            requiresFormalApproval: false,
+            requiresAdminApproval: false,
+            tier: loop.riskTier,
+            reason: 'governed-by-action-boundary',
+          };
 
-    const result: ScanResult = { itemsScanned: 0, itemsMatched: 0, actionsCreated: 0, actionsBlocked: 0, results: [] };
+    const config = this.stripActionId(loop.config);
+    const configHash = this.computeLoopConfigHash(loop);
+    // R5B-S8: config.actionId side door removed — only an explicit actionId is accepted.
+    const actionId =
+      typeof explicitActionId === 'string' && explicitActionId.trim().length > 0
+        ? explicitActionId.trim()
+        : null;
 
-    try {
-      const toolName = `delegation_${loop.loopType}`;
-      const v1Refusal = v1ToolRefusalReason(toolName);
-      const decision = v1Refusal
-        ? { allowed: false, requiresQuickConfirm: false, requiresFormalApproval: false, requiresAdminApproval: false, tier: 4 as const, reason: v1Refusal }
-        : await this.governance.evaluate(loop.businessId, toolName);
-
+    if (!decision.allowed || decision.requiresFormalApproval || decision.requiresAdminApproval) {
+      const run = await this.prisma.client.delegationLoopRun.create({
+        data: {
+          loopId: loop.id,
+          businessId: loop.businessId,
+          status: 'running',
+        },
+      });
+      const result: ScanResult = {
+        itemsScanned: 0,
+        itemsMatched: 0,
+        actionsCreated: 0,
+        actionsBlocked: 0,
+        results: [],
+      };
       this.events.emit('delegation_loop.started', {
         businessId: loop.businessId,
         loopType: loop.loopType,
@@ -590,11 +939,9 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         governanceTier: decision.tier,
         allowed: decision.allowed,
       });
-
       if (!decision.allowed) {
         result.results.push({ blocked: true, reason: decision.reason });
         result.actionsBlocked++;
-
         this.events.emit('delegation_loop.blocked', {
           businessId: loop.businessId,
           loopType: loop.loopType,
@@ -602,68 +949,25 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
           reason: decision.reason,
           tier: decision.tier,
         });
-      } else if (decision.requiresFormalApproval || decision.requiresAdminApproval) {
-        await this.governance.createApprovalItem(loop.businessId, {
-          toolName,
-          title: `Run delegation loop: ${loop.loopType}`,
-          description: `Autopilot wants to run the "${loop.loopType}" delegation loop. ${decision.reason}`,
-          rationale: `Scheduled delegation loop execution (tier ${decision.tier})`,
-          module: 'autopilot',
-        });
+      } else {
+        if (typeof this.governance?.createApprovalItem === 'function') {
+          await this.governance.createApprovalItem(loop.businessId, {
+            toolName,
+            title: `Run delegation loop: ${loop.loopType}`,
+            description: `Autopilot wants to run the "${loop.loopType}" delegation loop. ${decision.reason}`,
+            rationale: `Scheduled delegation loop execution (tier ${decision.tier})`,
+            module: 'autopilot',
+          });
+        }
         result.actionsBlocked++;
         result.results.push({ requiresApproval: true, tier: decision.tier, reason: decision.reason });
-
         this.events.emit('delegation_loop.approval_required', {
           businessId: loop.businessId,
           loopType: loop.loopType,
           runId: run.id,
           tier: decision.tier,
         });
-      } else {
-        const config = (loop.config || {}) as Record<string, unknown>;
-        const requiresConfirm = !!decision.requiresQuickConfirm;
-        const configHash = this.computeLoopConfigHash(loop);
-        const actionId =
-          (typeof explicitActionId === 'string' && explicitActionId.trim().length > 0 ? explicitActionId.trim() : null) ??
-          (typeof config.actionId === 'string' && config.actionId.trim().length > 0 ? config.actionId.trim() : null);
-
-        await this.actionBoundary.admitGovernedEffect(
-          loop.businessId,
-          'proactive_delegation_action',
-          {
-            loopType: loop.loopType,
-            actionKind: 'delegation_loop',
-            targetId: loop.id,
-            configHash,
-          },
-          {
-            surface: 'PRO_AUTO_MONITOR',
-            principalUserId: null,
-            actionId,
-            policyToolName: toolName,
-          },
-          async () => {
-            switch (loop.loopType) {
-              case 'payment_recovery':
-                await this.runPaymentRecovery(loop.businessId, config, result, requiresConfirm);
-                break;
-              case 'lead_reactivation':
-                await this.runLeadReactivation(loop.businessId, config, result, requiresConfirm);
-                break;
-              case 'post_purchase':
-                await this.runPostPurchase(loop.businessId, config, result, requiresConfirm);
-                break;
-              case 'booking_prep':
-                await this.runBookingPrep(loop.businessId, config, result, requiresConfirm);
-                break;
-              case 'weekly_hygiene':
-                await this.runWeeklyHygiene(loop.businessId, config, result);
-                break;
-            }
-          },
-        );
       }
-
       await this.prisma.client.delegationLoopRun.update({
         where: { id: run.id },
         data: {
@@ -676,55 +980,222 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
           results: result.results,
         },
       });
-
-      const nextRunAt = new Date(Date.now() + loop.intervalMin * 60 * 1000);
-      const statsRaw = await this.prisma.client.delegationLoopRun.aggregate({
-        where: { loopId: loop.id, status: 'completed' },
-        _count: true,
-        _sum: { actionsCreated: true, itemsMatched: true },
-      });
-      await this.prisma.client.delegationLoop.update({
-        where: { id: loop.id },
-        data: {
-          lastRunAt: new Date(),
-          nextRunAt,
-          stats: {
-            totalRuns: statsRaw._count,
-            totalActionsCreated: statsRaw._sum.actionsCreated || 0,
-            totalItemsMatched: statsRaw._sum.itemsMatched || 0,
-          },
-        },
-      });
-
-      this.events.emit('delegation_loop.completed', {
-        businessId: loop.businessId,
-        loopType: loop.loopType,
+      return {
         runId: run.id,
+        status: 'completed',
+        itemsMatched: result.itemsMatched,
+        actionsCreated: result.actionsCreated,
+      };
+    }
+
+    const requiresConfirm = !!decision.requiresQuickConfirm;
+    let runId = '';
+    const result: ScanResult = {
+      itemsScanned: 0,
+      itemsMatched: 0,
+      actionsCreated: 0,
+      actionsBlocked: 0,
+      results: [],
+    };
+
+    // Admit through KeyActionBoundaryService BEFORE creating a DelegationLoopRun row,
+    // so KEY_DISABLED, kill switch, unapproved loops, and duplicate tick claims never
+    // leave failed DelegationLoopRun rows behind (R5B-C4 / R5B-C5 / R5B-S7).
+    const admitted = await this.actionBoundary.admitGovernedEffect(
+      loop.businessId,
+      'proactive_delegation_action',
+      {
+        loopType: loop.loopType,
+        actionKind: 'delegation_loop',
+        targetId: loop.id,
+        configHash,
+      },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        actionId,
+        policyToolName: toolName,
+        runKey: opts?.runKey ?? null,
+      },
+      async () => {
+        const run = await this.prisma.client.delegationLoopRun.create({
+          data: {
+            loopId: loop.id,
+            businessId: loop.businessId,
+            status: 'running',
+          },
+        });
+        runId = run.id;
+
+        this.events.emit('delegation_loop.started', {
+          businessId: loop.businessId,
+          loopType: loop.loopType,
+          runId: run.id,
+          governanceTier: decision.tier,
+          allowed: decision.allowed,
+        });
+
+        try {
+          switch (loop.loopType) {
+            case 'payment_recovery':
+              await this.runPaymentRecovery(loop.businessId, config, result, requiresConfirm);
+              break;
+            case 'lead_reactivation':
+              await this.runLeadReactivation(loop.businessId, config, result, requiresConfirm);
+              break;
+            case 'post_purchase':
+              await this.runPostPurchase(loop.businessId, config, result, requiresConfirm);
+              break;
+            case 'booking_prep':
+              await this.runBookingPrep(loop.businessId, config, result, requiresConfirm);
+              break;
+            case 'weekly_hygiene':
+              await this.runWeeklyHygiene(loop.businessId, config, result);
+              break;
+          }
+          return run.id;
+        } catch (err: unknown) {
+          const durationMs = Date.now() - startTime;
+          await this.prisma.client.delegationLoopRun.update({
+            where: { id: run.id },
+            data: {
+              status: 'failed',
+              completedAt: new Date(),
+              error: (err as Error).message,
+            },
+          });
+          if (typeof this.executionLog?.log === 'function') {
+            await this.executionLog
+              .log({
+                businessId: loop.businessId,
+                action: `delegation_loop.${loop.loopType}`,
+                toolName,
+                module: 'autopilot',
+                riskTier: loop.riskTier,
+                mode: 'autonomous',
+                actor: 'system',
+                rationale: `Scheduled delegation loop execution: ${loop.loopType}`,
+                inputSummary: { loopId: loop.id, loopType: loop.loopType },
+                success: false,
+                errorMessage: (err as Error).message,
+                durationMs,
+              })
+              .catch(() => {});
+          }
+          this.events.emit('delegation_loop.failed', {
+            businessId: loop.businessId,
+            loopType: loop.loopType,
+            runId: run.id,
+            error: (err as Error).message,
+          });
+          throw err;
+        }
+      },
+    );
+
+    runId = admitted.result;
+
+    await this.prisma.client.delegationLoopRun.update({
+      where: { id: runId },
+      data: {
+        status: 'completed',
+        completedAt: new Date(),
         itemsScanned: result.itemsScanned,
         itemsMatched: result.itemsMatched,
         actionsCreated: result.actionsCreated,
         actionsBlocked: result.actionsBlocked,
-      });
+        results: result.results,
+      },
+    });
 
-      const durationMs = Date.now() - startTime;
+    const nextRunAt = new Date(Date.now() + loop.intervalMin * 60 * 1000);
+    const runDelegate = this.prisma.client.delegationLoopRun as unknown as {
+      aggregate?: (args: Record<string, unknown>) => Promise<{
+        _count: number;
+        _sum: { actionsCreated: number | null; itemsMatched: number | null };
+      }>;
+    };
+    const statsRaw =
+      typeof runDelegate.aggregate === 'function'
+        ? await runDelegate.aggregate({
+            where: { loopId: loop.id, status: 'completed' },
+            _count: true,
+            _sum: { actionsCreated: true, itemsMatched: true },
+          })
+        : {
+            _count: ((opts?.prevStats?.totalRuns as number) ?? 0) + 1,
+            _sum: {
+              actionsCreated: ((opts?.prevStats?.totalActionsCreated as number) ?? 0) + result.actionsCreated,
+              itemsMatched: ((opts?.prevStats?.totalItemsMatched as number) ?? 0) + result.itemsMatched,
+            },
+          };
 
-      await this.executionLog.log({
-        businessId: loop.businessId,
-        action: `delegation_loop.${loop.loopType}`,
-        toolName: toolName,
-        module: 'autopilot',
-        riskTier: loop.riskTier,
-        mode: 'autonomous',
-        actor: 'system',
-        rationale: `Scheduled delegation loop execution: ${loop.loopType}`,
-        inputSummary: { loopId: loop.id, loopType: loop.loopType, config: loop.config },
-        outputSummary: { runId: run.id, itemsScanned: result.itemsScanned, itemsMatched: result.itemsMatched, actionsCreated: result.actionsCreated, actionsBlocked: result.actionsBlocked },
-        success: true,
-        durationMs,
-      });
+    const nextStats: Record<string, unknown> = {
+      totalRuns: statsRaw._count,
+      totalActionsCreated: statsRaw._sum.actionsCreated || 0,
+      totalItemsMatched: statsRaw._sum.itemsMatched || 0,
+      approvedProposalId: admitted.actionId,
+      ...(admitted.approverNeedsReconfirmation
+        ? {
+            approvalStatus: 'reconfirm_approver',
+            approvalFlaggedAt:
+              typeof opts?.prevStats?.approvalFlaggedAt === 'string' &&
+              opts?.prevStats?.approvalStatus === 'reconfirm_approver'
+                ? opts.prevStats.approvalFlaggedAt
+                : new Date().toISOString(),
+            reconfirmNotifiedProposalId: admitted.actionId,
+          }
+        : {}),
+    };
 
-      if (result.actionsCreated > 0) {
-        this.memory.upsert(loop.businessId, {
+    await this.prisma.client.delegationLoop.update({
+      where: { id: loop.id },
+      data: {
+        lastRunAt: new Date(),
+        nextRunAt,
+        stats: nextStats as any,
+      },
+    });
+
+    this.events.emit('delegation_loop.completed', {
+      businessId: loop.businessId,
+      loopType: loop.loopType,
+      runId,
+      itemsScanned: result.itemsScanned,
+      itemsMatched: result.itemsMatched,
+      actionsCreated: result.actionsCreated,
+      actionsBlocked: result.actionsBlocked,
+    });
+
+    const durationMs = Date.now() - startTime;
+    if (typeof this.executionLog?.log === 'function') {
+      await this.executionLog
+        .log({
+          businessId: loop.businessId,
+          action: `delegation_loop.${loop.loopType}`,
+          toolName,
+          module: 'autopilot',
+          riskTier: loop.riskTier,
+          mode: 'autonomous',
+          actor: 'system',
+          rationale: `Scheduled delegation loop execution: ${loop.loopType}`,
+          inputSummary: { loopId: loop.id, loopType: loop.loopType, config },
+          outputSummary: {
+            runId,
+            itemsScanned: result.itemsScanned,
+            itemsMatched: result.itemsMatched,
+            actionsCreated: result.actionsCreated,
+            actionsBlocked: result.actionsBlocked,
+          },
+          success: true,
+          durationMs,
+        })
+        .catch(() => {});
+    }
+
+    if (result.actionsCreated > 0 && typeof this.memory?.upsert === 'function') {
+      this.memory
+        .upsert(loop.businessId, {
           category: 'patterns',
           key: `delegation_${loop.loopType}_activity`,
           value: `Delegation loop "${loop.loopType}" created ${result.actionsCreated} actions from ${result.itemsMatched} matches on ${new Date().toISOString()}`,
@@ -732,48 +1203,19 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
           source: 'pattern_analysis',
           expiresAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
           moduleScope: modulesFromIdentifiers(loop.loopType, toolName),
-        }).catch(() => {});
-      }
-
-      await this.adaptGovernanceFromHistory(loop.businessId, loop.loopType).catch(() => {});
-
-      return { runId: run.id, status: 'completed', itemsMatched: result.itemsMatched, actionsCreated: result.actionsCreated };
-    } catch (err: any) {
-      const durationMs = Date.now() - startTime;
-
-      await this.prisma.client.delegationLoopRun.update({
-        where: { id: run.id },
-        data: {
-          status: 'failed',
-          completedAt: new Date(),
-          error: (err as Error).message,
-        },
-      });
-
-      await this.executionLog.log({
-        businessId: loop.businessId,
-        action: `delegation_loop.${loop.loopType}`,
-        toolName: `delegation_${loop.loopType}`,
-        module: 'autopilot',
-        riskTier: loop.riskTier,
-        mode: 'autonomous',
-        actor: 'system',
-        rationale: `Scheduled delegation loop execution: ${loop.loopType}`,
-        inputSummary: { loopId: loop.id, loopType: loop.loopType },
-        success: false,
-        errorMessage: (err as Error).message,
-        durationMs,
-      }).catch(() => {});
-
-      this.events.emit('delegation_loop.failed', {
-        businessId: loop.businessId,
-        loopType: loop.loopType,
-        runId: run.id,
-        error: (err as Error).message,
-      });
-
-      throw err;
+        })
+        .catch(() => {});
     }
+
+    await this.adaptGovernanceFromHistory(loop.businessId, loop.loopType).catch(() => {});
+
+    return {
+      runId,
+      status: 'completed',
+      itemsMatched: result.itemsMatched,
+      actionsCreated: result.actionsCreated,
+      ...(admitted.approverNeedsReconfirmation ? { approverNeedsReconfirmation: true } : {}),
+    };
   }
 
   private async runPaymentRecovery(

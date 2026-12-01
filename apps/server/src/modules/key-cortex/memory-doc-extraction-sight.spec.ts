@@ -145,10 +145,11 @@ describe("MEM-DOC-EXTRACTION-SIGHT: the owners' digest keeps the extractions (re
   it('KeyCortexDigestService asks its memory read for document extractions (the digest goes to the business owners)', async () => {
     const retrieveContext = vi.fn(async () => []);
     const service = new KeyCortexDigestService(
-      { getMentalModel: vi.fn(async () => null) } as any,
-      { generateBusinessReport: vi.fn(async () => null) } as any,
-      { retrieveContext } as any,
-      {} as any,
+      { getMentalModel: vi.fn(async () => null) } as never,
+      { generateBusinessReport: vi.fn(async () => null) } as never,
+      { retrieveContext } as never,
+      {} as never,
+      {} as never,
     );
     await service.generateDailyDigest('biz_1');
     expect(retrieveContext).toHaveBeenCalledWith('biz_1', expect.objectContaining({ documentExtractions: true }));

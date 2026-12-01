@@ -7,10 +7,10 @@
  * rows so every KEY role can subscribe.
  */
 
-import { Inject, Injectable, Logger, forwardRef } from '@nestjs/common';
+import { Inject, Injectable, Logger, ServiceUnavailableException, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { KeyCortexEventBusService } from '../key-cortex-event-bus.service';
-import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
+import { ActionNotClearedError, KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 @Injectable()
 export class InvoiceOverdueWatcherService {
@@ -82,9 +82,11 @@ export class InvoiceOverdueWatcherService {
         );
         emitted++;
       } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : String(err);
-        this.logger.debug(`[scan] ${businessId}: invoice overdue emit refused by boundary: ${msg}`);
-        break;
+        if (err instanceof ActionNotClearedError || err instanceof ServiceUnavailableException) {
+          this.logger.debug(`[scan] ${businessId}: invoice overdue emit refused by boundary: ${err.message}`);
+          break;
+        }
+        throw err;
       }
     }
 

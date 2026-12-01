@@ -79,7 +79,7 @@ describe('IngestionOrchestrator', () => {
       {} as DriveIntakeOrchestrator,
       keyInbox as unknown as KeyInboxService,
       keyInboxActionExecutor as unknown as KeyInboxActionExecutorService,
-      actionBoundary as any,
+      actionBoundary as never,
     );
   });
 

@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ForbiddenException, ServiceUnavailableException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, ServiceUnavailableException } from '@nestjs/common';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { MODULE_SCOPE_KEY, ModuleScopeGuard } from '../../../core/auth/module-scope.guard';
 import { AiOversightService } from '../../ai/ai-oversight.service';
@@ -276,13 +276,32 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
           proposals.set(where.id, row);
           return row;
         }),
-        updateMany: vi.fn(async ({ where, data }: { where: { id: string; status: string }; data: Record<string, unknown> }) => {
-          const row = proposals.get(where.id);
-          if (row && row.status === where.status) {
-            proposals.set(where.id, { ...row, ...data });
-            return { count: 1 };
-          }
-          return { count: 0 };
+        updateMany: vi.fn(
+          async ({
+            where,
+            data,
+          }: {
+            where: { id?: string | { in: string[] }; status?: string | { in: string[] } };
+            data: Record<string, unknown>;
+          }) => {
+            let count = 0;
+            for (const [id, row] of proposals.entries()) {
+              if (typeof where.id === 'string' && id !== where.id) continue;
+              if (where.id && typeof where.id === 'object' && Array.isArray(where.id.in) && !where.id.in.includes(id)) continue;
+              if (typeof where.status === 'string' && row.status !== where.status) continue;
+              if (where.status && typeof where.status === 'object' && Array.isArray(where.status.in) && !where.status.in.includes(String(row.status))) continue;
+              proposals.set(id, { ...row, ...data });
+              count++;
+            }
+            return { count };
+          },
+        ),
+      },
+      delegationLoop: {
+        findFirst: vi.fn(async () => ({ ...loopState })),
+        update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
+          if (data.config) loopState.config = data.config as typeof loopState.config;
+          return { ...loopState };
         }),
       },
     };
@@ -292,13 +311,6 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
         ...txClient,
         $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(txClient)),
         businessAutonomyProfile: { findUnique: vi.fn(async () => ({ globalKillSwitch: false })) },
-        delegationLoop: {
-          findFirst: vi.fn(async () => ({ ...loopState })),
-          update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
-            if (data.config) loopState.config = data.config as typeof loopState.config;
-            return { ...loopState };
-          }),
-        },
         delegationLoopRun: {
           create: vi.fn(async () => ({ id: `run_${++seq}` })),
           update: vi.fn(async () => ({})),
@@ -352,14 +364,14 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
     const ran = await service.runLoop('biz-1', loopState.id, proposed1.actionId);
     expect(ran.status).toBe('completed');
 
-    // 2. Propose -> approve -> mutate config via updateLoop -> execution refused (ACTION_ARGUMENTS_MISMATCH)
+    // 2. Propose -> approve -> mutate config via updateLoop -> voids standing approval (SUPERSEDED)
+    //    and runLoop answers clean 409 ConflictException (R5B-S1 / R5B-C5)
     const proposed2 = await service.proposeLoopRun!('biz-1', loopState.id, 'usr_requester');
     await realBoundary.recordEvidence('biz-1', proposed2.actionId, 'usr_owner');
     await service.updateLoop('biz-1', loopState.id, { config: { archiveDraftsDays: 1, flagDuplicates: false } });
+    expect(proposals.get(proposed2.actionId)?.status).toBe('SUPERSEDED');
 
-    await expect(service.runLoop('biz-1', loopState.id, proposed2.actionId)).rejects.toMatchObject({
-      code: 'ACTION_ARGUMENTS_MISMATCH',
-    });
+    await expect(service.runLoop('biz-1', loopState.id, proposed2.actionId)).rejects.toThrow(ConflictException);
   });
 
   it('DelegationLoopService.processMomentumSweeps routes runDailySweep through KeyActionBoundaryService', async () => {
@@ -400,15 +412,31 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
     expect(runDailySweep).not.toHaveBeenCalled();
   });
 
-  it('KeyCortexDigestService.sendDigest never calls communications.sendBroadcast without boundary clearance', async () => {
+  it('KeyCortexDigestService.sendDigest never delivers without boundary clearance and returns {success:false} on refusal (D-385 R4 / R5B-C10)', async () => {
     const sendBroadcast = vi.fn(async () => ({ success: true, contentId: 'bc_1' }));
+    const sendEmail = vi.fn(async () => ({ id: 'mail_1' }));
     const boundary = makeDenyingBoundary();
+    const prisma = {
+      client: {
+        membership: {
+          findMany: vi.fn(async () => [
+            {
+              userId: 'usr_owner',
+              role: 'OWNER',
+              user: { id: 'usr_owner', email: 'owner@biz1.test', deletedAt: null, bannedAt: null },
+            },
+          ]),
+        },
+      },
+    };
     const service = new (KeyCortexDigestService as unknown as new (...args: unknown[]) => KeyCortexDigestService)(
       { getMentalModel: vi.fn(async () => null) },
       { generateBusinessReport: vi.fn(async () => null) },
       { retrieveContext: vi.fn(async () => []) },
       { sendBroadcast },
       boundary,
+      prisma,
+      { sendTransactional: sendEmail },
     );
 
     const digest = {
@@ -421,10 +449,10 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
       opportunities: [],
       actions: [],
     };
-    await expect(
-      (service as unknown as { sendDigest: (...args: unknown[]) => Promise<unknown> }).sendDigest('biz-1', digest, 'email'),
-    ).rejects.toThrow(ActionNotClearedError);
+    const result = await service.sendDigest('biz-1', digest, 'email');
+    expect(result.success).toBe(false);
     expect(boundary.admitGovernedEffect).toHaveBeenCalledTimes(1);
+    expect(sendEmail).not.toHaveBeenCalled();
     expect(sendBroadcast).not.toHaveBeenCalled();
   });
 
@@ -964,35 +992,52 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
     let proposalRow: Record<string, unknown> | null = null;
     let memberExists = true;
 
+    const claimedKeys = new Set<string>();
+    const tx = {
+      businessAutonomyProfile: {
+        findUnique: vi.fn(async () => ({ globalKillSwitch: killSwitch })),
+      },
+      user: {
+        findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })),
+      },
+      business: {
+        findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })),
+      },
+      membership: {
+        findUnique: vi.fn(async () =>
+          memberExists ? { id: 'm_1', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null } : null,
+        ),
+      },
+      idempotencyKey: {
+        create: vi.fn(async ({ data }: { data: { businessId: string; idempotencyKey: string } }) => {
+          const k = `${data.businessId}:${data.idempotencyKey}`;
+          if (claimedKeys.has(k)) {
+            const dup = new Error('Unique constraint failed') as Error & { code?: string };
+            dup.code = 'P2002';
+            throw dup;
+          }
+          claimedKeys.add(k);
+          return data;
+        }),
+      },
+      keyActionProposal: {
+        findFirst: vi.fn(async () => proposalRow),
+        updateMany: vi.fn(async () => {
+          if (proposalRow && proposalRow.status === 'APPROVED') {
+            proposalRow = { ...proposalRow, status: 'EXECUTED' };
+            return { count: 1 };
+          }
+          return { count: 0 };
+        }),
+      },
+      autopilotSettings: {
+        findUnique: vi.fn(async () => ({ autonomyLevel: 1, blockedTools: [] })),
+      },
+    };
     const prisma = {
       client: {
-        businessAutonomyProfile: {
-          findUnique: vi.fn(async () => ({ globalKillSwitch: killSwitch })),
-        },
-        user: {
-          findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })),
-        },
-        business: {
-          findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })),
-        },
-        membership: {
-          findUnique: vi.fn(async () =>
-            memberExists ? { id: 'm_1', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null } : null,
-          ),
-        },
-        keyActionProposal: {
-          findFirst: vi.fn(async () => proposalRow),
-          updateMany: vi.fn(async () => {
-            if (proposalRow && proposalRow.status === 'APPROVED') {
-              proposalRow = { ...proposalRow, status: 'EXECUTED' };
-              return { count: 1 };
-            }
-            return { count: 0 };
-          }),
-        },
-        autopilotSettings: {
-          findUnique: vi.fn(async () => ({ autonomyLevel: 1, blockedTools: [] })),
-        },
+        ...tx,
+        $transaction: vi.fn(async (fn: (t: unknown) => Promise<unknown>) => fn(tx)),
       },
     } as never;
 

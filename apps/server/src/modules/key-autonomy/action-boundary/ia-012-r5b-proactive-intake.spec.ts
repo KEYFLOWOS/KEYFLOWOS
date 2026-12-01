@@ -144,6 +144,7 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
     const loopUpdates: Array<{ where: { id: string }; data: Record<string, unknown> }> = [];
     const events = { emit: vi.fn() };
 
+    const idempotencyKeys = new Set<string>();
     const tx: Record<string, unknown> = {
       $queryRaw: vi.fn(async () => []),
       user: { findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })) },
@@ -154,6 +155,18 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
             ? { id: 'mem_owner', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null }
             : null,
         ),
+      },
+      idempotencyKey: {
+        create: vi.fn(async ({ data }: { data: { businessId: string; idempotencyKey: string } }) => {
+          const k = `${data.businessId}:${data.idempotencyKey}`;
+          if (idempotencyKeys.has(k)) {
+            const err = new Error('Unique constraint failed') as Error & { code?: string };
+            err.code = 'P2002';
+            throw err;
+          }
+          idempotencyKeys.add(k);
+          return data;
+        }),
       },
       businessAutonomyProfile: { findUnique: vi.fn(async () => ({ globalKillSwitch: false })) },
       autopilotSettings: { findUnique: vi.fn(async () => ({ autonomyLevel: 4, approvalTimeoutHours: 24 })) },
@@ -317,12 +330,36 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
 
     const prisma = {
       client: {
+        business: {
+          findUnique: vi.fn(async () => ({ id: BIZ_A, metaData: {} })),
+        },
+        membership: {
+          findMany: vi.fn(async ({ where }: { where: { businessId: string; role?: string } }) =>
+            where.businessId === BIZ_A && where.role === 'OWNER'
+              ? [{ userId: OWNER_USER, role: 'OWNER' }]
+              : [],
+          ),
+        },
         contentRequest: {
           findUnique: vi.fn(async ({ where }: { where: { id: string } }) => contentRows.get(where.id) ?? null),
+          findFirst: vi.fn(async ({ where }: { where: { id: string; businessId?: string } }) => {
+            const r = contentRows.get(where.id);
+            if (!r) return null;
+            if (where.businessId && r.businessId !== where.businessId) return null;
+            return r;
+          }),
           update: vi.fn(async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
             const next = { ...(contentRows.get(where.id) ?? {}), ...data };
             contentRows.set(where.id, next);
             return next;
+          }),
+          updateMany: vi.fn(async ({ where, data }: { where: { id: string; businessId?: string; status?: string }; data: Record<string, unknown> }) => {
+            const r = contentRows.get(where.id);
+            if (!r) return { count: 0 };
+            if (where.businessId && r.businessId !== where.businessId) return { count: 0 };
+            if (where.status && r.status !== where.status) return { count: 0 };
+            contentRows.set(where.id, { ...r, ...data });
+            return { count: 1 };
           }),
         },
         approvalRequest: {
@@ -444,12 +481,36 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
 
     const prisma = {
       client: {
+        business: {
+          findUnique: vi.fn(async () => ({ id: BIZ_A, metaData: {} })),
+        },
+        membership: {
+          findMany: vi.fn(async ({ where }: { where: { businessId: string; role?: string } }) =>
+            where.businessId === BIZ_A && where.role === 'OWNER'
+              ? [{ userId: OWNER_USER, role: 'OWNER' }]
+              : [],
+          ),
+        },
         contentRequest: {
           findUnique: vi.fn(async ({ where }: { where: { id: string } }) => contentRows.get(where.id) ?? null),
+          findFirst: vi.fn(async ({ where }: { where: { id: string; businessId?: string } }) => {
+            const r = contentRows.get(where.id);
+            if (!r) return null;
+            if (where.businessId && r.businessId !== where.businessId) return null;
+            return r;
+          }),
           update: vi.fn(async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
             const next = { ...(contentRows.get(where.id) ?? {}), ...data };
             contentRows.set(where.id, next);
             return next;
+          }),
+          updateMany: vi.fn(async ({ where, data }: { where: { id: string; businessId?: string; status?: string }; data: Record<string, unknown> }) => {
+            const r = contentRows.get(where.id);
+            if (!r) return { count: 0 };
+            if (where.businessId && r.businessId !== where.businessId) return { count: 0 };
+            if (where.status && r.status !== where.status) return { count: 0 };
+            contentRows.set(where.id, { ...r, ...data });
+            return { count: 1 };
           }),
         },
         approvalRequest: {

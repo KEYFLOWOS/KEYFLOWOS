@@ -44,8 +44,14 @@ export class DataInboxController {
     @Param('businessId') businessId: string,
     @Param('itemId') itemId: string,
     @Req() req: Request & { user?: { id?: string } },
+    @Body() body?: { expectedPlanHash?: string },
   ) {
-    return this.service.approveItem(businessId, itemId, req.user?.id ?? 'user');
+    return this.service.approveItem(
+      businessId,
+      itemId,
+      req.user?.id ?? 'user',
+      typeof body?.expectedPlanHash === 'string' ? body.expectedPlanHash : undefined,
+    );
   }
 
   @Post('items/:itemId/reject')

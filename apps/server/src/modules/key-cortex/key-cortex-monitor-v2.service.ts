@@ -279,6 +279,7 @@ export class KeyCortexMonitorV2Service {
     }
 
     const updateData: Record<string, unknown> = {};
+    const settingsChanged = updates.intervalMin !== undefined || updates.config !== undefined;
     if (updates.description) {
       updateData.description = `${updates.description}\n\n[Updated by KEY Cortex]`;
     }
@@ -286,14 +287,41 @@ export class KeyCortexMonitorV2Service {
       updateData.intervalMin = updates.intervalMin;
     }
     if (updates.config) {
-      const currentConfig = (existing.config as Record<string, unknown>) || {};
-      updateData.config = { ...currentConfig, ...updates.config };
+      const currentConfig = { ...((existing.config as Record<string, unknown>) || {}) };
+      delete currentConfig.actionId;
+      const incoming = { ...updates.config };
+      delete incoming.actionId;
+      updateData.config = { ...currentConfig, ...incoming };
+    }
+    if (settingsChanged) {
+      const prevStats =
+        existing.stats && typeof existing.stats === 'object' && !Array.isArray(existing.stats)
+          ? { ...(existing.stats as Record<string, unknown>) }
+          : {};
+      delete prevStats.approvalStatus;
+      delete prevStats.approvalFlaggedAt;
+      delete prevStats.approvalFlaggedConfigHash;
+      delete prevStats.approvedProposalId;
+      delete prevStats.reconfirmNotifiedProposalId;
+      updateData.stats = prevStats;
     }
 
-    const loop = await (this.prisma.client as any).delegationLoop.update({
-      where: { id: monitorId },
-      data: updateData,
-    });
+    const prismaClient = this.prisma.client as any;
+    const runUpdate = async (tx: any) => {
+      const updated = await tx.delegationLoop.update({
+        where: { id: monitorId },
+        data: updateData,
+      });
+      if (settingsChanged && typeof this.delegationLoop?.voidLoopApprovals === 'function') {
+        await this.delegationLoop.voidLoopApprovals(businessId, monitorId, tx);
+      }
+      return updated;
+    };
+
+    const loop =
+      typeof prismaClient.$transaction === 'function'
+        ? await prismaClient.$transaction((tx: any) => runUpdate(tx))
+        : await runUpdate(prismaClient);
 
     this.events.emit('cortex.monitor.updated', {
       businessId,
