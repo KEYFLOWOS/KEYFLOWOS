@@ -482,6 +482,24 @@ describe('OnboardingConciergeService', () => {
       ]);
     });
 
+    // V1-FU-BLUEPRINT-LOST-UPDATE: updateBlueprint merges a section patch over
+    // the row it reads under the row lock. Completion read the blueprint
+    // earlier, without that lock, so it must name only the key it sets: a
+    // whole legalProfile copied from its read would write stale values over
+    // another writer's change to the same section.
+    it('V1-FU-BLUEPRINT-LOST-UPDATE: the disclaimer acceptance is patched as its one key, not as a copy of the legal profile read earlier', async () => {
+      const { service, tx, blueprint } = makeService({
+        business: minimalProfile,
+        blueprint: { ...EMPTY_BLUEPRINT, legalProfile: { country: 'TT', regulatedIndustry: false } },
+      });
+      const updateBlueprint = vi.fn().mockResolvedValue({});
+      (blueprint as unknown as { updateBlueprint: unknown }).updateBlueprint = updateBlueprint;
+      await asUser('user_owner', () => service.markOnboardingComplete('biz_1'));
+      expect(updateBlueprint.mock.calls).toEqual([
+        ['biz_1', { legalProfile: { disclaimerAcceptedAt: expect.any(String) } }, tx],
+      ]);
+    });
+
     // Review ST-R032-2 / R0-SEC-03 SEC03-1: the generic profile PATCH used to
     // bypass /complete by writing onboardingComplete. R0-09-ID-HARDEN closed it
     // (owner-only PATCH, onboardingComplete dropped from UpdateBusinessDto). The

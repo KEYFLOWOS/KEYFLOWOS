@@ -1,16 +1,16 @@
-wave_branch: "wave/v1-wave-m191"
-reviewed_head: "96b23b9f22bc3781daa18bf8e0248f95ace14459"
+wave_branch: "wave/v1-wave-m193"
+reviewed_head: "9e8dd2518134920fc840ccadab60f06ba3f540a1"
 control_room_issue: 273
 packets:
-  - "V1-FU-BLUEPRINT-CONCURRENT-SEED"
+  - "V1-FU-BLUEPRINT-LOST-UPDATE"
 return_comments:
-  - 7315124583
+  - 7317827642
 reviews:
-  - reviewer_id: "claude-wave-m191-security"
+  - reviewer_id: "claude-wave-m193-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "96b23b9f22bc3781daa18bf8e0248f95ace14459"
-  - reviewer_id: "claude-wave-m191-correctness"
+    reviewed_sha: "9e8dd2518134920fc840ccadab60f06ba3f540a1"
+  - reviewer_id: "claude-wave-m193-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "96b23b9f22bc3781daa18bf8e0248f95ace14459"
+    reviewed_sha: "9e8dd2518134920fc840ccadab60f06ba3f540a1"
