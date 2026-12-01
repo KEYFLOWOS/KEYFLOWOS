@@ -1733,88 +1733,74 @@ export class CommerceService {
 
   /**
    * KF-REVENUE-AUTH-PROJECTION-001 review (RCR-01) — `GET /commerce/invoices/:id`
-   * has two readers, not one. The customer pay page is anonymous and gets the
-   * public projection below. The operator app's invoice detail and edit pages
-   * load the same route with the operator's bearer token (client.ts
-   * `getInvoice`), and they read what the projection withholds: the payment
-   * rows behind the Payment Summary, the customer's email for the reminder
-   * composer, and `contactId` for the edit form. Serving them the projection
-   * showed "Paid 0.00" on every part-paid invoice.
+   * serves the operator, and only the operator. The operator app's invoice
+   * pages loaded this route with the operator's bearer token and read what a
+   * public projection withholds: the payment rows behind the Payment Summary,
+   * the customer's email for the reminder composer, and `contactId` for the
+   * edit form.
    *
    * The viewer gets the full operator shape only when they could pass the
    * tenant routes for this invoice's business: SUPER_ADMIN, or a member whose
    * revenue scope is at least `read` — the answer ModuleScopeGuard gives,
-   * evaluated here because this route is public by design and carries neither
-   * guard. Everyone else gets the projection, which is what an anonymous
-   * caller gets; a membership carrying `revenue: none` is anonymous for
-   * revenue purposes (RA-G7-04), and so is a member of another tenant.
+   * evaluated here because this route carries neither guard
+   * (`isBareIdAccessOpen`). A membership carrying `revenue: none` is anonymous
+   * for revenue purposes (RA-G7-04), and so is a member of another tenant.
    *
-   * The shareable gate is the same for both readers: on main the route
-   * answered null for DRAFT/VOID to everyone, and this packet does not widen
-   * what the route serves.
+   * The shareable gate is unchanged: the route answers null for DRAFT/VOID to
+   * everyone.
    *
-   * V1-46b-TOKEN-PAY-COMPLETE (M34, D-07: token links only): the projection
-   * branch also passes the bare-id link gate (`isBareIdPublicAccessOpen`), so
-   * once every link of the invoice is revoked or expired, or (D-374) when it
-   * never had one, the id does not open it: the same null, so the same 404 as
-   * an unknown id. The operator branch is unchanged.
+   * D-379 (V1-AR-ACCESS-2a; clarifies D-374, D-07: token links only): an
+   * anonymous or non-member caller gets null, so the same 404 as an unknown
+   * id, whether or not the invoice has a live payment link. The id alone
+   * opens nothing; the customer reads the invoice through the link's token
+   * (`getPayPageByToken`, which serves the public projection).
    */
   async getInvoiceForViewer(invoiceId: string, viewer?: { id?: string; role?: string } | null) {
-    if (viewer?.id && (await this.viewerMayReadInvoiceAsOperator(invoiceId, viewer.id, viewer.role))) {
-      return this.getInvoiceWithBusiness(invoiceId, true);
-    }
-    const view = await this.getInvoicePublicView(invoiceId);
-    if (!view || !(await this.isBareIdPublicAccessOpen(invoiceId))) return null;
-    return view;
+    if (!(await this.isBareIdAccessOpen(invoiceId, viewer))) return null;
+    return this.getInvoiceWithBusiness(invoiceId, true);
   }
 
   /**
-   * V1-46b-TOKEN-PAY-COMPLETE (M34, review ST-1; D-07: token links only) —
-   * the gate every anonymous bare-id invoice route passes: the public read
-   * (GET /commerce/invoices/:id, non-operator branch), the status poll and
-   * gateway list of payments.controller.ts, and the generic checkout's
-   * invoice payables. The customer pays through the token routes; the id
-   * alone must not outlive the link the business revoked.
+   * D-379 (V1-AR-ACCESS-2a; clarifies D-374, AR-04) — the gate every bare-id
+   * invoice route without a tenant guard passes: the id-based read
+   * (GET /commerce/invoices/:id), the status poll and gateway list of
+   * payments.controller.ts, and the generic checkout's invoice payables.
    *
-   * Open only while the invoice has a live link of its own tenant. Closed
-   * (false) for an unknown invoice, for one whose own-tenant links are ALL
-   * inactive or past their expiry (revoking or letting the link lapse stops
-   * the bare-id routes too, not only the token routes), and, under D-374
-   * (V1-AR-ACCESS-2, AR-04: a customer opens an invoice only through its
-   * payment-link token), for one that never had a link. A link row of another
-   * tenant (M31: no FK ties the two) is not one of this invoice's links in
-   * either direction. A server flow that needs a customer page for an invoice
-   * mints its link the normal way (createPaymentLink / publicInvoiceUrl).
+   * An invoice id alone never opens or pays an invoice for an anonymous or
+   * non-member caller, whether or not the invoice has a live payment link:
+   * only the link's token does, on the token routes
+   * (public/invoice-link/:token/...). So this is open only to a viewer who
+   * could pass the tenant routes for the invoice's business
+   * (`viewerMayReadRevenueOf`), and closed (false) for everyone else, an
+   * unknown invoice included for a non-SUPER_ADMIN. A server flow that needs
+   * a customer page for an invoice mints its link the normal way
+   * (createPaymentLink / publicInvoiceUrl).
    */
-  async isBareIdPublicAccessOpen(invoiceId: string): Promise<boolean> {
+  async isBareIdAccessOpen(invoiceId: string, viewer?: { id?: string; role?: string } | null): Promise<boolean> {
+    if (!viewer?.id) return false;
+    if (viewer.role === 'SUPER_ADMIN') return true;
+    if (typeof invoiceId !== 'string' || invoiceId.length === 0) return false;
     const invoice = await this.prisma.client.invoice.findUnique({
       where: { id: invoiceId },
       select: { businessId: true },
     });
     if (!invoice) return false;
-    const links = await this.prisma.client.paymentLink.findMany({
-      where: { invoiceId, businessId: invoice.businessId },
-      select: { active: true, expiresAt: true },
-    });
-    const now = new Date();
-    return links.some((l) => l.active && (!l.expiresAt || l.expiresAt > now));
+    return this.viewerMayReadRevenueOf(invoice.businessId, viewer);
   }
 
   /**
    * Mirrors ModuleScopeGuard's legacy answer for `revenue >= read` — an
    * explicit scope map, else the role defaults, SUPER_ADMIN unconditionally —
-   * for the one route that cannot carry the guard. It is not a new authority
+   * for the routes that cannot carry the guard. It is not a new authority
    * model: it is the guard's rule, restated once, for the operator reader.
+   * Keyed by the business so a payable that reaches its invoice through
+   * another row (the generic checkout's event ticket) asks the same question.
    */
-  private async viewerMayReadInvoiceAsOperator(invoiceId: string, userId: string, role?: string): Promise<boolean> {
-    if (role === 'SUPER_ADMIN') return true;
-    const invoice = await this.prisma.client.invoice.findUnique({
-      where: { id: invoiceId },
-      select: { businessId: true },
-    });
-    if (!invoice) return false;
+  async viewerMayReadRevenueOf(businessId: string, viewer?: { id?: string; role?: string } | null): Promise<boolean> {
+    if (!viewer?.id) return false;
+    if (viewer.role === 'SUPER_ADMIN') return true;
     const membership = await this.prisma.client.membership.findUnique({
-      where: { userId_businessId: { userId, businessId: invoice.businessId } },
+      where: { userId_businessId: { userId: viewer.id, businessId } },
     });
     if (!membership) return false;
     const scopes: Record<string, string> =
@@ -1890,9 +1876,10 @@ export class CommerceService {
    *
    * V1-46: the bare-id pay page is retired (D-07); the customer pay page at
    * /pay/link/[token] reads this same projection, less the invoice id,
-   * through `getPayPageByToken`. V1-46b: the bare-id route serves it only
-   * while `isBareIdPublicAccessOpen` holds (getInvoiceForViewer), and
-   * widgets/pay/[invoiceId] no longer reads it (retired).
+   * through `getPayPageByToken`. D-379: that token read is its only route;
+   * the bare-id route serves the operator shape to an operator and nothing to
+   * anyone else (getInvoiceForViewer), and widgets/pay/[invoiceId] no longer
+   * reads it (retired).
    */
   async getInvoicePublicView(invoiceId: string) {
     const invoice = await this.prisma.client.invoice.findUnique({
@@ -6027,8 +6014,8 @@ export class CommerceService {
    * has never had a link of its own tenant (publicInvoiceUrl). When every link
    * the invoice has is revoked or past its expiry it answers null: the
    * message goes without a pay button. Minting there would undo the
-   * operator's revocation or expiry with a link that never expires, reopen
-   * the bare-id routes (isBareIdPublicAccessOpen) and mail the new token,
+   * operator's revocation or expiry with a link that never expires and mail
+   * the new token (the bare-id routes stay closed either way: D-379),
    * and an anonymous WiPay failure callback (payment.failed) could trigger
    * it. Only the operator's own send-email, reminder and payment-link routes
    * issue a new link for such an invoice (publicInvoiceUrl).
@@ -6348,8 +6335,8 @@ export class CommerceService {
    * checkouts, the gateway list and the PayPal capture, which are now keyed
    * by the token too (payments.controller.ts, public/invoice-link/:token/...),
    * so no JSON answer of the pay page or its token routes carries the id; the
-   * bare-id routes close behind a revoked link as well
-   * (isBareIdPublicAccessOpen). `businessId` stays: the tenant key is public
+   * bare-id routes open to no anonymous or non-member caller at all
+   * (D-379, isBareIdAccessOpen). `businessId` stays: the tenant key is public
    * and the page's presence tracker reads it.
    *
    * Review SEC-V46B-4: this is not "the customer never learns the id". A

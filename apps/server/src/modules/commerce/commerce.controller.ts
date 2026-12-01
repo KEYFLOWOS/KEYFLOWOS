@@ -1024,11 +1024,12 @@ export class CommerceController {
   }
 
   // G5: the id-based detail route answers 404 for anything not shareable —
-  // the same answer as an unknown id — and otherwise serves the shape the
-  // caller is entitled to: the full operator shape to an operator of the
-  // invoice's business (RCR-01: the operator app's detail and edit pages load
-  // this route with the operator's token), the public projection (no payment
-  // rows, no customer email, no private business fields) to everyone else.
+  // the same answer as an unknown id — and otherwise serves the full operator
+  // shape to an operator of the invoice's business (RCR-01). D-379
+  // (V1-AR-ACCESS-2a; clarifies D-374): everyone else, anonymous or signed
+  // in, gets that same 404 whether or not the invoice has a live payment
+  // link; the customer reads the invoice through the link's token
+  // (public/invoice-link/:token/pay below).
   // Rate limited like the sibling status route (ST-4): this is the richer
   // disclosure surface and the natural id-enumeration target, and the
   // integration harness does not install the global express limiter.
@@ -2331,8 +2332,8 @@ export class CommerceController {
   // Stripe / PayPal / WiPay checkouts and PayPal capture are token routes of
   // payments.controller.ts, and the id-keyed public routes (the bare-id read
   // below, the bare status and gateway list, the generic checkout) answer an
-  // unknown-id 404 once every link of the invoice is revoked or expired
-  // (CommerceService.isBareIdPublicAccessOpen). Two bare routes are retired
+  // anonymous or non-member caller like an unknown id, link or no link
+  // (D-379, CommerceService.isBareIdAccessOpen). Two bare routes are retired
   // and two token routes take their place (the public-surface ledger stays at 11):
   //   GET  payment-links/:token          -> retired. It handed the invoice id to
   //                                         /pay/link/[token], which downgraded
@@ -2340,16 +2341,17 @@ export class CommerceController {
   //   POST invoices/:invoiceId/payment-intent -> retired. Anyone holding the
   //                                         id could record an intent whatever
   //                                         became of the link.
-  // The bare-id public read GET invoices/:invoiceId keeps its redacted
-  // projection (KF-REVENUE-AUTH-PROJECTION-001) only while the invoice has a
-  // live link (D-374, V1-AR-ACCESS-2: a never-linked invoice is closed too);
-  // widgets/pay/[invoiceId] no longer reads it (retired, review ST-2). The
-  // operator app reads the tenant-bound route (R0-QI-01).
+  // The bare-id read GET invoices/:invoiceId serves no public projection any
+  // more (D-379, clarifying D-374: the id alone never opens an invoice for an
+  // anonymous or non-member caller, only the link's token does); it keeps
+  // the operator shape for an operator. widgets/pay/[invoiceId] no longer
+  // reads it (retired, review ST-2). The operator app reads the tenant-bound
+  // route (R0-QI-01).
   // What stands in for a guard on both token routes: the token IS the
   // credential (24 crypto-random bytes, V1-48; unknown, inactive, expired and
   // foreign-tenant links answer one 404) plus the rate limit.
 
-  // The pay page's read: the public projection the bare-id read serves.
+  // The pay page's read: the public projection (getInvoicePublicView), less the invoice id.
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
   @Get('public/invoice-link/:token/pay')

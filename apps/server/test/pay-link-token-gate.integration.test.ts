@@ -48,14 +48,15 @@
  *   POST /payments/invoice/:id/{stripe,wipay,paypal/create-order}, POST /payments/paypal/capture/:orderId
  *                                                          -> V1-46b: retired (the token routes replace them)
  *   GET  /commerce/invoices/:invoiceId, GET /payments/invoice/:id/{status,gateways},
- *   POST /payments/create-checkout (invoice payables), anonymous
- *                                                          -> V1-46b: the unknown-id 404 for an invoice whose
- *                                                             own-tenant links are ALL revoked or expired, and
- *                                                             (D-374, V1-AR-ACCESS-2) for one that never had a
- *                                                             link; an invoice with a live link keeps the
- *                                                             KF-REVENUE-AUTH-PROJECTION-001 answer;
- *                                                             the operator (authenticated, revenue:read) read
- *                                                             and the tenant-bound routes are unchanged
+ *   POST /payments/create-checkout (invoice payables), anonymous or signed in as a non-member
+ *                                                          -> D-379 (V1-AR-ACCESS-2a; clarifies D-374): the
+ *                                                             unknown-id 404 for every invoice, whether its
+ *                                                             links are live, revoked, expired or it never had
+ *                                                             one; only the link's token opens it (the token
+ *                                                             routes above);
+ *                                                             the operator (authenticated, revenue:read) keeps
+ *                                                             these routes, and the tenant-bound routes are
+ *                                                             unchanged
  *   guards                    -> PublicRateLimitGuard only on every token route (the token is the
  *                                credential); the public-surface ledger stays at 11 on both controllers
  *   producers                 -> every customer URL is /public/invoice/<token> (CommerceService
@@ -408,23 +409,27 @@ function tokCapture(token: string, orderId: string, body: Record<string, unknown
     .send(body);
 }
 
-/** The bare-id public read (KF-REVENUE-AUTH-PROJECTION-001), anonymous. */
-function bareProjection(invoiceId: string) {
-  return agent().get(`/commerce/invoices/${encodeURIComponent(invoiceId)}`);
+/** The request as `as` (a user id the harness attaches as req.user), or anonymous. */
+function actedBy<T extends { set(field: string, value: string): T }>(req: T, as?: string): T {
+  return as ? req.set(HEADER, as) : req;
 }
 
-function bareStatus(invoiceId: string) {
-  return agent().get(`/payments/invoice/${encodeURIComponent(invoiceId)}/status`);
+/** The bare-id read: anonymous unless `as` names the caller. */
+function bareProjection(invoiceId: string, as?: string) {
+  return actedBy(agent().get(`/commerce/invoices/${encodeURIComponent(invoiceId)}`), as);
 }
 
-function bareGateways(invoiceId: string) {
-  return agent().get(`/payments/invoice/${encodeURIComponent(invoiceId)}/gateways`);
+function bareStatus(invoiceId: string, as?: string) {
+  return actedBy(agent().get(`/payments/invoice/${encodeURIComponent(invoiceId)}/status`), as);
+}
+
+function bareGateways(invoiceId: string, as?: string) {
+  return actedBy(agent().get(`/payments/invoice/${encodeURIComponent(invoiceId)}/gateways`), as);
 }
 
 /** The generic checkout with an invoice payable keyed by the bare id (the retired widget's call). */
-function bareCheckout(invoiceId: string) {
-  return agent()
-    .post('/payments/create-checkout')
+function bareCheckout(invoiceId: string, as?: string) {
+  return actedBy(agent().post('/payments/create-checkout'), as)
     .send({ payableType: 'invoice', payableId: invoiceId, ...CHECKOUT_BODIES[0] });
 }
 
@@ -473,6 +478,13 @@ async function paymentsOf(invoiceId: string): Promise<any[]> {
 
 async function linksOf(invoiceId: string): Promise<any[]> {
   return db.paymentLink.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+}
+
+/** The invoice's live links: active and not past their expiry (what a token route would accept). */
+async function liveLinksOf(invoiceId: string): Promise<unknown[]> {
+  const now = Date.now();
+  const links: Array<{ active: boolean; expiresAt: Date | null }> = await linksOf(invoiceId);
+  return links.filter((l) => l.active && (!l.expiresAt || new Date(l.expiresAt).getTime() > now));
 }
 
 async function invoiceRow(id: string): Promise<any> {
@@ -849,7 +861,7 @@ describe('fixture sanity (real rows)', () => {
 });
 
 describe('the pay page is keyed by the token (V1-46)', () => {
-  it("TG-01: a live link answers the pay-page projection: the bare-id public read's anonymous answer less the invoice id; no payment rows, bank details or customer email", async () => {
+  it("TG-01: a live link answers the pay-page projection without the invoice id; no payment rows, bank details or customer email; the invoice id alone answers an anonymous caller the unknown-id 404 for that same live-link invoice (D-379)", async () => {
     const res = await payPage(LINK_OF[ID.invLive].token);
     expect(res.status, JSON.stringify(res.body)).toBe(200);
     expect(res.body).toMatchObject({
@@ -866,11 +878,14 @@ describe('the pay page is keyed by the token (V1-46)', () => {
     expect(res.body.items).toHaveLength(1);
     expectNoPaymentRowsOrEmail(res.body);
 
-    const bare = await bareProjection(ID.invLive);
-    expect(bare.status).toBe(200);
-    const { id: bareId, ...bareLessId } = bare.body;
-    expect(bareId).toBe(ID.invLive);
-    expect(res.body).toEqual(bareLessId);
+    // D-379 (clarifies D-374): the projection is the token's answer only. It used to equal the anonymous bare-id
+    // read less the id; the id alone now answers like an unknown one, live link or not.
+    expect(await liveLinksOf(ID.invLive)).toHaveLength(1);
+    expectUnknownAnswer(await bareProjection(ID.invLive), unknownBareRead, 'anonymous bare-id read of a live-link invoice');
+    // The fields the page reads beyond the summary above are still the token's answer.
+    for (const key of ['invoiceNumber', 'subtotal', 'taxAmount', 'items', 'business', 'contact', 'paid', 'remaining', 'businessId']) {
+      expect(res.body, key).toHaveProperty(key);
+    }
   });
 
   it('TG-02: the projection states what has been paid and what remains (40 of 100), and a settled invoice stays readable through its link as PAID with nothing remaining', async () => {
@@ -1006,12 +1021,15 @@ describe('the bare-id pay actions are retired (D-07)', () => {
     expect((await payPage(LINK_OF[ID.invResolver].token)).status).toBe(200);
   });
 
-  it('TG-11: the bare-id public read keeps its redacted projection (KF-REVENUE-AUTH-PROJECTION-001): 200 for a SENT invoice, 404 for a DRAFT one', async () => {
-    const res = await bareProjection(ID.invResolver);
+  it('TG-11 (D-379): the bare-id read serves no public projection: an anonymous caller gets the unknown-id 404 for a SENT invoice with a live link as for a DRAFT one, and the redacted projection (KF-REVENUE-AUTH-PROJECTION-001) is read through the link token', async () => {
+    expect(await liveLinksOf(ID.invResolver)).toHaveLength(1);
+    expectUnknownAnswer(await bareProjection(ID.invResolver), unknownBareRead, 'SENT, live link');
+    expectUnknownAnswer(await bareProjection(ID.invDraft), unknownBareRead, 'DRAFT');
+    const res = await payPage(LINK_OF[ID.invResolver].token);
     expect(res.status, JSON.stringify(res.body)).toBe(200);
-    expect(res.body).toMatchObject({ id: ID.invResolver, status: 'SENT', remaining: TOTAL });
+    expect(res.body).toMatchObject({ status: 'SENT', remaining: TOTAL });
+    expect(res.body).not.toHaveProperty('id');
     expectNoPaymentRowsOrEmail(res.body);
-    expect((await bareProjection(ID.invDraft)).status).toBe(404);
   });
 });
 
@@ -1281,29 +1299,78 @@ describe('revocation holds on the bare-id routes (V1-46b, ST-1)', () => {
     expectUnknownAnswer(asOther, unknownBareRead, 'tenant B owner');
   });
 
-  it('TG-15c (D-374): an invoice with a live link keeps the bare-id projection; one that never had a link answers the unknown-id 404 on the read, the status, the gateway list and the generic checkout (token links only)', async () => {
-    await clearRateLimits();
-    const read = await bareProjection(ID.invResolver);
-    expect(read.status, `${ID.invResolver}: read`).toBe(200);
-    expect(read.body).toMatchObject({ id: ID.invResolver, status: 'SENT', remaining: TOTAL });
-    expectNoPaymentRowsOrEmail(read.body);
-    const status = await bareStatus(ID.invResolver);
-    expect(status.status, `${ID.invResolver}: status`).toBe(200);
-    expect(Object.keys(status.body).sort()).toEqual(['currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
-    expect((await bareGateways(ID.invResolver)).status, `${ID.invResolver}: gateways`).toBe(200);
+  it('TG-15c (D-379, clarifies D-374): the invoice id alone opens nothing for an anonymous caller or a non-member, live link or not: an invoice with a live link and one that never had a link both answer the unknown-id 404 on the read, the status, the gateway list and the generic checkout, no provider is called and nothing is written; the live link token still serves the customer', async () => {
+    expect(await liveLinksOf(ID.invResolver)).toHaveLength(1);
+    expect(await linksOf(ID.invNoLink)).toHaveLength(0);
+    // ownerB is signed in but is no member of tenant A: anonymous for tenant A's revenue.
+    for (const [who, as] of [['anonymous', undefined], ['a non-member', ID.ownerB]] as const) {
+      for (const inv of [ID.invResolver, ID.invNoLink]) {
+        await clearRateLimits();
+        const label = `${who}, ${inv}`;
+        const calls = providerCalls.length;
+        const paypal = paypalCallCount();
+        const before = await paymentsOf(inv);
+        const links = await linksOf(inv);
+        expectUnknownAnswer(await bareProjection(inv, as), unknownBareRead, `${label}: GET /commerce/invoices/:id`);
+        expectUnknownAnswer(await bareStatus(inv, as), unknownBareStatus, `${label}: status`);
+        expectUnknownAnswer(await bareGateways(inv, as), unknownBareGateways, `${label}: gateways`);
+        const checkout = await bareCheckout(inv, as);
+        expectUnknownAnswer(checkout, unknownBareCheckout, `${label}: create-checkout`);
+        expect(checkout.body, label).not.toHaveProperty('redirectUrl');
+        expect(checkout.body, label).not.toHaveProperty('orderId');
+        expect(providerCalls.length, `${label}: no provider request`).toBe(calls);
+        expect(paypalCallCount(), `${label}: no PayPal SDK call`).toBe(paypal);
+        expect(await paymentsOf(inv), label).toEqual(before);
+        expect(await linksOf(inv), `${label}: links unchanged`).toEqual(links);
+        expect((await invoiceRow(inv)).status, label).toBe('SENT');
+      }
+    }
 
-    // D-374 (owner ruling, V1-AR-ACCESS-2, AR-04): a customer opens an invoice only through its payment-link token.
-    // Before it, an invoice that never had a link kept the bare-id projection (KF-REVENUE-AUTH-PROJECTION-001).
+    // The customer is not locked out: the link's token reads, polls and lists the gateways of the same invoice.
+    await clearRateLimits();
+    const token = LINK_OF[ID.invResolver].token;
+    const page = await payPage(token);
+    expect(page.status, JSON.stringify(page.body)).toBe(200);
+    expect(page.body).toMatchObject({ status: 'SENT', remaining: TOTAL });
+    expectNoPaymentRowsOrEmail(page.body);
+    const status = await tokStatus(token);
+    expect(status.status, JSON.stringify(status.body)).toBe(200);
+    expect(Object.keys(status.body).sort()).toEqual(['currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
+    expect((await tokGateways(token)).status).toBe(200);
+  });
+
+  it('TG-15d (D-379): the operator keeps the bare-id routes: the owner of the tenant reads the status (five keys) and the gateway list of a live-link and of a never-linked invoice and starts a generic invoice checkout that names the invoice to the provider; nothing is recorded by the checkout', async () => {
+    for (const inv of [ID.invResolver, ID.invNoLink]) {
+      await clearRateLimits();
+      const read = await bareProjection(inv, ID.ownerA);
+      expect(read.status, `${inv}: read ${JSON.stringify(read.body)}`).toBe(200);
+      expect(read.body).toMatchObject({ id: inv, businessId: ID.bizA, status: 'SENT' });
+      expect(Array.isArray(read.body.payments), inv).toBe(true);
+      const status = await bareStatus(inv, ID.ownerA);
+      expect(status.status, `${inv}: status ${JSON.stringify(status.body)}`).toBe(200);
+      expect(Object.keys(status.body).sort()).toEqual(['currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
+      expect(status.body).toMatchObject({ status: 'SENT', paid: 0, remaining: TOTAL, currency: 'TTD' });
+      const gateways = await bareGateways(inv, ID.ownerA);
+      expect(gateways.status, `${inv}: gateways ${JSON.stringify(gateways.body)}`).toBe(200);
+      expect(gateways.body.map((g: { id: string }) => g.id).sort()).toEqual(['stripe', 'wipay']);
+
+      const before = await paymentsOf(inv);
+      const checkout = await bareCheckout(inv, ID.ownerA);
+      expect(checkout.status, `${inv}: checkout ${JSON.stringify(checkout.body)}`).toBe(201);
+      expect(checkout.body).toEqual({ type: 'redirect', redirectUrl: STRIPE_REDIRECT });
+      const stripeCall = providerCalls.filter((c) => c.url.startsWith('https://api.stripe.com/')).pop()!;
+      expect(new URLSearchParams(stripeCall.body).get('metadata[invoiceId]')).toBe(inv);
+      expect(new URLSearchParams(stripeCall.body).get('metadata[businessId]')).toBe(ID.bizA);
+      expect(await paymentsOf(inv), inv).toEqual(before);
+      expect((await invoiceRow(inv)).status, inv).toBe('SENT');
+    }
+    // The operator's membership is of tenant A only: tenant B's live-link invoice answers the owner of A like an unknown id.
     await clearRateLimits();
     const calls = providerCalls.length;
-    const before = await paymentsOf(ID.invNoLink);
-    expectUnknownAnswer(await bareProjection(ID.invNoLink), unknownBareRead, `${ID.invNoLink}: GET /commerce/invoices/:id`);
-    expectUnknownAnswer(await bareStatus(ID.invNoLink), unknownBareStatus, `${ID.invNoLink}: status`);
-    expectUnknownAnswer(await bareGateways(ID.invNoLink), unknownBareGateways, `${ID.invNoLink}: gateways`);
-    expectUnknownAnswer(await bareCheckout(ID.invNoLink), unknownBareCheckout, `${ID.invNoLink}: create-checkout`);
-    expect(providerCalls.length, 'no provider request').toBe(calls);
-    expect(await paymentsOf(ID.invNoLink)).toEqual(before);
-    expect(await linksOf(ID.invNoLink)).toHaveLength(0);
+    expectUnknownAnswer(await bareStatus(ID.invB, ID.ownerA), unknownBareStatus, 'owner A, tenant B invoice: status');
+    expectUnknownAnswer(await bareGateways(ID.invB, ID.ownerA), unknownBareGateways, 'owner A, tenant B invoice: gateways');
+    expectUnknownAnswer(await bareCheckout(ID.invB, ID.ownerA), unknownBareCheckout, 'owner A, tenant B invoice: create-checkout');
+    expect(providerCalls.length, 'no provider request across the tenant line').toBe(calls);
   });
 
   it('TG-16 (ST-1): the token pay read no longer returns the invoice id, and the status, gateway list, Stripe and PayPal checkouts do not answer it (the WiPay checkout carries it as WiPay\'s order_id: TG-16b)', async () => {
@@ -1364,7 +1431,7 @@ describe('revocation holds on the bare-id routes (V1-46b, ST-1)', () => {
     await clearRateLimits();
     await expectTokenPaymentRoutesRefused(token, 'revoked WiPay link');
     expect(providerCalls.length, 'no provider request').toBe(calls);
-    expect(await commerce.isBareIdPublicAccessOpen(inv)).toBe(false);
+    expect(await liveLinksOf(inv)).toHaveLength(0);
     expect((await linksOf(inv)).map((l) => l.active)).toEqual([false]);
   });
 });
@@ -1698,7 +1765,7 @@ describe('the widget pay page and the producers (V1-46b, ST-2, CR-01)', () => {
     for (const inv of [ID.invAutoRevoked, ID.invAutoExpired]) {
       const linksBefore = await linksOf(inv);
       expect(linksBefore, inv).toHaveLength(1);
-      expect(await commerce.isBareIdPublicAccessOpen(inv), inv).toBe(false);
+      expect(await liveLinksOf(inv), inv).toHaveLength(0);
       expect(await commerce.automatedInvoiceUrl(inv, ID.bizA), inv).toBeNull();
 
       const mail = emailRecorder();
@@ -1716,7 +1783,7 @@ describe('the widget pay page and the producers (V1-46b, ST-2, CR-01)', () => {
         expect(JSON.stringify(m.templateData), `${inv}: ${m.type}`).not.toContain('/public/invoice/');
       }
       expect(await linksOf(inv), `${inv}: links unchanged`).toEqual(linksBefore);
-      expect(await commerce.isBareIdPublicAccessOpen(inv), inv).toBe(false);
+      expect(await liveLinksOf(inv), inv).toHaveLength(0);
       await clearRateLimits();
       expectUnknownAnswer(await bareProjection(inv), unknownBareRead, `${inv}: bare read`);
       expectUnknownAnswer(await bareStatus(inv), unknownBareStatus, `${inv}: bare status`);
@@ -1762,7 +1829,7 @@ describe('the widget pay page and the producers (V1-46b, ST-2, CR-01)', () => {
     const linksBefore = await linksOf(inv);
     const emitFailed = vi.spyOn(payments.wipayConnector, 'emitPaymentFailed');
     try {
-      expect(await commerce.isBareIdPublicAccessOpen(inv)).toBe(false);
+      expect(await liveLinksOf(inv)).toHaveLength(0);
       const res = await agent()
         .get('/payments/wipay/callback')
         .query({ order_id: inv, status: 'failed', transaction_id: `${P}tx_forged_fail`, total: '1.00' });
@@ -1779,7 +1846,7 @@ describe('the widget pay page and the producers (V1-46b, ST-2, CR-01)', () => {
     expect(mail.sent).toHaveLength(0);
     expect(await paymentsOf(inv)).toEqual([]);
     expect(await linksOf(inv), 'no link minted').toEqual(linksBefore);
-    expect(await commerce.isBareIdPublicAccessOpen(inv)).toBe(false);
+    expect(await liveLinksOf(inv)).toHaveLength(0);
     await clearRateLimits();
     expectUnknownAnswer(await bareProjection(inv), unknownBareRead, 'bare read');
     expectUnknownAnswer(await bareStatus(inv), unknownBareStatus, 'bare status');
