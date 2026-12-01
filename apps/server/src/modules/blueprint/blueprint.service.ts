@@ -1472,6 +1472,12 @@ export class BlueprintService {
    * caller's later statements refused. The previous
    * `upsert({ where, create, update: {} })` was not atomic: Prisma sends an
    * upsert with an empty `update` as SELECT then INSERT.
+   *
+   * This holds at READ COMMITTED, the default isolation and the one every
+   * caller that passes `tx` uses today. A REPEATABLE READ or SERIALIZABLE
+   * caller that loses the race can get a serialization failure (40001) from
+   * the INSERT instead, because the winner's row was committed after its
+   * snapshot: such a caller must retry its transaction.
    */
   async seedFromBusiness(businessId: string, tx?: PrismaTx) {
     const client = tx ?? this.prisma.client;
@@ -1603,14 +1609,14 @@ export class BlueprintService {
         riskProfile: riskProfile as unknown as Prisma.InputJsonValue,
         complianceProfile: complianceProfile as unknown as Prisma.InputJsonValue,
         executionRoadmap: executionRoadmap as unknown as Prisma.InputJsonValue,
+        // documentProfile is intentionally left empty on seed; it is populated
+        // by GenesisDocumentPackService once the legal disclaimer is accepted.
         documentProfile: documentProfile as unknown as Prisma.InputJsonValue,
         readinessScore: 0,
         executiveReadinessScore: 0,
         confidenceScores: confidenceScores as unknown as Prisma.InputJsonValue,
         completeness,
       }],
-      // documentProfile is intentionally left empty on seed; it is populated
-      // by GenesisDocumentPackService once the legal disclaimer is accepted.
     });
 
     // Ours, or the row a concurrent seed committed first (left untouched).

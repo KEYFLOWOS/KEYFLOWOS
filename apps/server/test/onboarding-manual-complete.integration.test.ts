@@ -55,11 +55,17 @@
  *     does not run again;
  *   - CONCURRENCY WITH THE PROFILE MIRROR (V1-FU-BLUEPRINT-CONCURRENT-SEED):
  *     the profile PATCH mirrors the changed fields into the blueprint after it
- *     has answered, and /complete reads the blueprint inside its transaction;
- *     on a fresh business both create the one business_blueprints row. With
- *     the mirror's INSERT ordered first by a database lock queue (no timing),
- *     the PATCH answers 200, /complete answers 201 and records its
- *     onboarding_completed row, and the business has one blueprint row;
+ *     has answered, and /complete reads and writes the blueprint inside its
+ *     transaction. (1) On a fresh business both create the one
+ *     business_blueprints row: with both INSERTs held behind a third seed's
+ *     uncommitted row for that business and that seed committed first, the
+ *     PATCH answers 200, /complete answers 201 and records its
+ *     onboarding_completed row, and the business has one blueprint row.
+ *     (2) With the row there and the mirror's UPDATE ordered before
+ *     /complete's by a lock on that one row, the stored legal disclaimer
+ *     acceptance is the one /complete recorded. Both orders are fixed by a
+ *     lock on this suite's own fixture row, never a table lock, and each case
+ *     asserts that the two server backends were seen waiting where it says;
  *   - LEDGER: completion writes exactly one demo contact (source 'demo') and
  *     one DRAFT demo invoice, and no FinancialTransaction or LedgerEntry;
  *   - no model-gateway dispatch: no ai_usage_logs row for the business and no
@@ -158,6 +164,7 @@ const ID = {
   nadmin: `${P}nadmin`, // ADMIN member of bizN with an explicit scope map granting settings:write
   kowner: `${P}kowner`, // owner of bizK, who sends three /complete calls at once (R0-SEC-04 SEC03-2)
   rowner: `${P}rowner`, // owner of bizR, whose /complete seeds the blueprint while the profile PATCH's mirror does
+  towner: `${P}towner`, // owner of bizT, whose /complete writes the blueprint right after the profile PATCH's mirror does
   bizAName: `${P}bizA`,
   bizBName: `${P}bizB`,
   bizXName: `${P}bizX`,
@@ -168,10 +175,11 @@ const ID = {
   bizNName: `${P}bizN`,
   bizKName: `${P}bizK`,
   bizRName: `${P}bizR`,
+  bizTName: `${P}bizT`,
 };
 const ALL_USERS = [
   ID.owner, ID.other, ID.blank, ID.genome, ID.staff, ID.sowner, ID.sadmin, ID.dadmin, ID.sstaff, ID.powner, ID.platform, ID.fowner, ID.fadmin,
-  ID.nowner, ID.nstaff, ID.nadmin, ID.kowner, ID.rowner,
+  ID.nowner, ID.nstaff, ID.nadmin, ID.kowner, ID.rowner, ID.towner,
 ];
 const email = (id: string) => `${id}@k32a.test.local`;
 
@@ -203,7 +211,7 @@ const serverLog: string[] = [];
 
 const T: Record<string, string> = {};
 /** Ids minted by the server, carried from case to case. */
-const S: { bizA?: string; bizB?: string; bizX?: string; bizG?: string; bizS?: string; bizP?: string; bizF?: string; bizN?: string; bizK?: string; bizR?: string; completedAt?: string; demo?: { contactId: string; invoiceId: string; invoiceNumber: string } } = {};
+const S: { bizA?: string; bizB?: string; bizX?: string; bizG?: string; bizS?: string; bizP?: string; bizF?: string; bizN?: string; bizK?: string; bizR?: string; bizT?: string; completedAt?: string; demo?: { contactId: string; invoiceId: string; invoiceNumber: string } } = {};
 /** serverLog offsets around the completion request, for the no-AI log filter. */
 const completionWindow: { from?: number; to?: number } = {};
 /** Verbatim characterization, printed for the packet return. */
@@ -926,82 +934,166 @@ describe('R0-SEC-04 SEC03-2: concurrent POST /complete from the owner completes 
 
 // ---------------------------------------------------------------------------
 // V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete and the profile PATCH's blueprint
-// mirror both create the blueprint row of a fresh business
+// mirror both write the blueprint of one business
 // ---------------------------------------------------------------------------
-describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is still mirroring into a blueprint that does not exist yet', () => {
-  /** Backends of this database blocked by `holderPid`, directly or behind one that is. */
-  async function blockedBehind(holderPid: number): Promise<number> {
-    const rows: Array<{ n: number }> = await db.$queryRaw`
+describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is still mirroring into the blueprint', () => {
+  interface Waiter { pid: number; query: string; blockedBy: number[] }
+  /** The statement a blueprint seed waits in, and the one updateBlueprint waits in. */
+  const SEED_INSERT = /^INSERT INTO "public"\."business_blueprints"/;
+  const SECTIONS_UPDATE = /^UPDATE "public"\."business_blueprints" SET "identity"/;
+  const TX = { timeout: 60_000, maxWait: 20_000 };
+
+  /**
+   * Backends blocked by `holderPid`, directly or behind a backend that is. The
+   * holder below only ever holds a lock on ONE row of this suite's own fixture
+   * (review R1: no table lock), so these are backends waiting on that row and
+   * nothing another suite runs on the shared test database is among them.
+   */
+  async function blockedBehind(holderPid: number): Promise<Waiter[]> {
+    return db.$queryRaw`
       WITH RECURSIVE blocked(pid) AS (
         SELECT a.pid FROM pg_stat_activity a WHERE ${holderPid}::int = ANY(pg_blocking_pids(a.pid))
         UNION
         SELECT a.pid FROM pg_stat_activity a JOIN blocked b ON b.pid = ANY(pg_blocking_pids(a.pid))
       )
-      SELECT count(*)::int AS n FROM blocked`;
-    return rows[0]?.n ?? 0;
+      SELECT a.pid::int AS pid, a.query AS query, pg_blocking_pids(a.pid)::int[] AS "blockedBy"
+        FROM blocked b JOIN pg_stat_activity a ON a.pid = b.pid
+       ORDER BY a.pid`;
   }
 
-  async function waitForBlocked(holderPid: number, expected: number, what: string) {
+  /** Resolves with the first backend behind `holderPid` waiting in `statement` that is not one of `known`. */
+  async function waitForWaiter(holderPid: number, statement: RegExp, known: number[], what: string): Promise<Waiter> {
     const deadline = Date.now() + 20_000;
-    let seen = 0;
+    let seen: Waiter[] = [];
     while (Date.now() < deadline) {
       seen = await blockedBehind(holderPid);
-      if (seen >= expected) return;
+      const found = seen.find((w) => statement.test(w.query) && !known.includes(w.pid));
+      if (found) return found;
       await new Promise((r) => setTimeout(r, 25));
     }
-    throw new Error(`the lock queue did not form (${what}): ${seen} of ${expected} backends waiting`);
+    throw new Error(`the barrier did not form (${what}); waiting now: ${JSON.stringify(seen.map((w) => [w.pid, w.query.slice(0, 70)]))}`);
   }
 
-  it('the PATCH answers 200, /complete answers 201 and records its completion, and the business has one blueprint row', async () => {
+  async function holderPidOf(holder: typeof db): Promise<number> {
+    const rows: Array<{ pid: number }> = await holder.$queryRaw`SELECT pg_backend_pid()::int AS pid`;
+    return rows[0].pid;
+  }
+
+  it('with no blueprint row yet, both seed behind a third seed that commits first: the PATCH answers 200, /complete answers 201 and records its completion, and the business has one blueprint row', async () => {
     S.bizR = await bootstrap(ID.rowner, ID.bizRName);
     const businessId = S.bizR;
     expect(await db.businessBlueprint.count({ where: { businessId } }), 'a fresh business has no blueprint row yet').toBe(0);
 
-    // The order is fixed by Postgres's lock queue on business_blueprints, not by timing:
-    //   1. this test holds SHARE ROW EXCLUSIVE (reads pass, writes wait);
-    //   2. the PATCH answers, and its mirror waits at the INSERT of the blueprint row;
-    //   3. a second test session queues for SHARE, behind the mirror;
-    //   4. /complete waits at its own INSERT, behind that session;
-    //   5. the test commits: the mirror's INSERT commits first, the SHARE session
-    //      passes, and only then does /complete's INSERT run, against a committed row.
-    let patch: Promise<Resp> | undefined;
+    // The real BlueprintService in this process: the seed that wins. Seeding uses nothing but Prisma.
+    const { PrismaService } = await import('../src/core/prisma/prisma.service');
+    const { BlueprintService } = await import('../src/modules/blueprint/blueprint.service');
+    const unreached = <T extends object>(): T =>
+      new Proxy({} as T, { get: (_t, prop) => { throw new Error(`${String(prop)} is not part of seeding a blueprint`); } });
+    const seeder = new BlueprintService(new PrismaService(), unreached(), unreached(), unreached(), unreached(), unreached(), unreached());
+
+    // The order is fixed by one lock on this business's own blueprint key, not by timing:
+    //   1. the winner seeds inside a transaction this test keeps open; its
+    //      uncommitted row holds the unique key of THIS business and nothing else;
+    //   2. the PATCH answers, and its mirror waits in its INSERT behind the winner;
+    //   3. /complete waits in its own INSERT, inside its transaction, behind the winner;
+    //   4. the winner commits: both INSERTs now run against a committed row.
+    let patched: Resp | undefined;
     let complete: Promise<Resp> | undefined;
-    let gate: Promise<unknown> | undefined;
+    let winnerPid = 0;
+    let winnerRowId = '';
+    let mirrorWait: Waiter | undefined;
+    let completeWait: Waiter | undefined;
     const profile = { name: `${P}bizR Bakery`, currency: 'USD', timezone: 'America/New_York' };
-    await db.$transaction(async (holder: typeof db) => {
-      const pid: Array<{ pid: number }> = await holder.$queryRaw`SELECT pg_backend_pid()::int AS pid`;
-      const holderPid = pid[0].pid;
-      await holder.$executeRaw`LOCK TABLE business_blueprints IN SHARE ROW EXCLUSIVE MODE`;
+    await db.$transaction(async (winner: typeof db) => {
+      winnerPid = await holderPidOf(winner);
+      winnerRowId = (await seeder.seedFromBusiness(businessId, winner)).id;
 
-      patch = call('patch', routes.profile(businessId), T[ID.rowner], profile);
-      expect((await patch).status, 'the profile PATCH answers before its mirror has written').toBe(200);
-      await waitForBlocked(holderPid, 1, 'the mirror at its INSERT');
-
-      const shareSession: Promise<unknown> = db.$transaction(async (queued: typeof db) => {
-        await queued.$executeRaw`LOCK TABLE business_blueprints IN SHARE MODE`;
-      }, { timeout: 60_000, maxWait: 20_000 });
-      shareSession.catch(() => undefined);
-      gate = shareSession;
-      await waitForBlocked(holderPid, 2, 'the SHARE session behind the mirror');
+      patched = await call('patch', routes.profile(businessId), T[ID.rowner], profile);
+      mirrorWait = await waitForWaiter(winnerPid, SEED_INSERT, [], "the mirror's INSERT");
 
       complete = call('post', routes.complete(businessId), T[ID.rowner]);
       complete.catch(() => undefined);
-      await waitForBlocked(holderPid, 3, '/complete at its INSERT');
-    }, { timeout: 60_000, maxWait: 20_000 });
-
-    await gate;
-    const patched = await patch!;
+      completeWait = await waitForWaiter(winnerPid, SEED_INSERT, [mirrorWait.pid], "/complete's INSERT");
+    }, TX);
     const completed = await complete!;
-    expect({ patch: patched.status, complete: completed.status, body: completed.body })
+
+    // Not vacuous: two server backends, each waiting in an INSERT into
+    // business_blueprints directly behind the winner's uncommitted row.
+    expect(mirrorWait!.blockedBy).toContain(winnerPid);
+    expect(completeWait!.blockedBy).toContain(winnerPid);
+    expect(completeWait!.pid).not.toBe(mirrorWait!.pid);
+
+    expect({ patch: patched!.status, complete: completed.status, body: completed.body })
       .toMatchObject({ patch: 200, complete: COMPLETE_OK, body: { complete: true } });
     expect(completed.body.alreadyComplete).toBeUndefined();
 
-    expect(await db.businessBlueprint.count({ where: { businessId } })).toBe(1);
+    expect(await db.businessBlueprint.findMany({ where: { businessId }, select: { id: true } })).toEqual([{ id: winnerRowId }]);
     const f = await footprint(businessId);
     expect({ onboardingComplete: f.onboardingComplete, name: f.name }).toEqual({ onboardingComplete: true, name: profile.name });
     expect(f.onboardingCompletedAt).toBeInstanceOf(Date);
     const actions = (await activity(businessId)).map((r: { userId: string; action: string }) => [r.userId, r.action]);
     expect(actions).toContainEqual([ID.rowner, 'onboarding_completed']);
+  });
+
+  it("with the blueprint row there, the mirror's write is ordered before /complete's: the stored legal disclaimer acceptance is the one /complete recorded", async () => {
+    S.bizT = await bootstrap(ID.towner, ID.bizTName);
+    const businessId = S.bizT;
+    const first = await call('patch', routes.profile(businessId), T[ID.towner], { name: `${P}bizT Bakery`, currency: 'USD', timezone: 'America/New_York' });
+    expect(first.status, JSON.stringify(first.body)).toBe(200);
+    // That PATCH's mirror writes the blueprint after it has answered, in three
+    // steps: the sections (with the genome integrity), the fact sync stamp, and,
+    // when the integrity moved by a point, the constitution version. Let all
+    // three finish, so none of them is still to come when the row is locked.
+    let settled = false;
+    for (let i = 0; i < 200 && !settled; i++) {
+      const row = await db.businessBlueprint.findUnique({
+        where: { businessId },
+        select: { lastAnalyzedAt: true, lastGenomeSyncAt: true, genomeIntegrity: true, constitutionGeneratedAt: true },
+      });
+      settled = !!row?.lastAnalyzedAt && !!row.lastGenomeSyncAt && ((row.genomeIntegrity ?? 0) < 1 || !!row.constitutionGeneratedAt);
+      if (!settled) await new Promise((r) => setTimeout(r, 50));
+    }
+    expect(settled, "the first PATCH's mirror wrote the blueprint").toBe(true);
+    expect(await disclaimerAcceptedAt(businessId)).toBeNull();
+
+    // The order is fixed by a row lock on this business's own blueprint row:
+    //   1. this test holds the row FOR UPDATE (reads pass, writes to this row wait);
+    //   2. a second PATCH answers; its mirror has read the row and waits in its UPDATE;
+    //   3. /complete has read the row in its transaction and waits in its UPDATE,
+    //      queued behind the mirror's;
+    //   4. the test commits: the mirror's UPDATE runs first, /complete's second.
+    let patched: Resp | undefined;
+    let complete: Promise<Resp> | undefined;
+    let holderPid = 0;
+    let mirrorWait: Waiter | undefined;
+    let completeWait: Waiter | undefined;
+    await db.$transaction(async (holder: typeof db) => {
+      holderPid = await holderPidOf(holder);
+      await holder.$queryRaw`SELECT id FROM business_blueprints WHERE business_id = ${businessId} FOR UPDATE`;
+
+      patched = await call('patch', routes.profile(businessId), T[ID.towner], { tagline: `${P}fresh daily` });
+      mirrorWait = await waitForWaiter(holderPid, SECTIONS_UPDATE, [], "the mirror's UPDATE");
+
+      complete = call('post', routes.complete(businessId), T[ID.towner]);
+      complete.catch(() => undefined);
+      completeWait = await waitForWaiter(holderPid, SECTIONS_UPDATE, [mirrorWait.pid], "/complete's UPDATE");
+    }, TX);
+    const completed = await complete!;
+
+    // Not vacuous: the mirror waited directly behind this test's row lock, and
+    // /complete's UPDATE was queued behind the mirror's.
+    expect(mirrorWait!.blockedBy).toContain(holderPid);
+    expect(completeWait!.blockedBy).toContain(mirrorWait!.pid);
+
+    expect({ patch: patched!.status, complete: completed.status, body: completed.body })
+      .toMatchObject({ patch: 200, complete: COMPLETE_OK, body: { complete: true } });
+    const accepted = (await db.teamActivityLog.findMany({
+      where: { businessId, action: 'legal_disclaimer_accepted' },
+      select: { userId: true, meta: true },
+    })) as Array<{ userId: string; meta: { disclaimerAcceptedAt?: string } }>;
+    expect(accepted.map((r) => r.userId)).toEqual([ID.towner]);
+    expect(accepted[0].meta.disclaimerAcceptedAt).toEqual(expect.any(String));
+    expect(await disclaimerAcceptedAt(businessId)).toBe(accepted[0].meta.disclaimerAcceptedAt);
   });
 });
 

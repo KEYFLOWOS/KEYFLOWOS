@@ -7,13 +7,22 @@ import { KeyGenomeService } from '../business-genome/key-genome/key-genome.servi
 import type { DnaSectionKey, GenomeStage } from './blueprint.types';
 
 function makeService(row?: Record<string, unknown>, scoringOverrides?: Partial<GenomeScoringService>) {
+  // The one stored row: createMany with skipDuplicates keeps an existing row,
+  // and findUniqueOrThrow rejects when there is none, as the real calls do.
+  let stored: Record<string, unknown> | null = row ?? null;
   const prisma = {
     client: {
       businessBlueprint: {
-        findUnique: vi.fn().mockResolvedValue(row ?? null),
+        findUnique: vi.fn().mockImplementation(() => Promise.resolve(stored)),
         update: vi.fn().mockImplementation(({ data }) => Promise.resolve({ ...row, ...data })),
-        createMany: vi.fn().mockResolvedValue({ count: row ? 0 : 1 }),
-        findUniqueOrThrow: vi.fn().mockResolvedValue(row ?? null),
+        createMany: vi.fn().mockImplementation(({ data }: { data: Array<Record<string, unknown>> }) => {
+          if (stored) return Promise.resolve({ count: 0 });
+          stored = data[0];
+          return Promise.resolve({ count: 1 });
+        }),
+        findUniqueOrThrow: vi.fn().mockImplementation(() =>
+          stored ? Promise.resolve(stored) : Promise.reject(new Error('No BusinessBlueprint found')),
+        ),
       },
       business: {
         findUnique: vi.fn().mockResolvedValue({ id: 'biz_1', name: 'Test Business', metaData: {} }),
