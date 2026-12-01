@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-01 ~07:00 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main
-`d93e2ddf2` (M181 merged). **Production runs `0a5cf2098`, behind main by ten waves: an owner redeploy is due.** The plan of
+Last written: 2026-12-01 ~12:20 UTC by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main
+`5547810c` (M177 merged). **Production runs `0a5cf2098`, behind main by thirteen waves: an owner redeploy is due.** The plan of
 execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet return or
 owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
 
@@ -18,46 +18,57 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-12-01 ~07:00 UTC)
+## 0. Current state: the next session starts here (2026-12-01 ~12:20 UTC)
 
-1. **Read `docs/reconstruction/EXECUTION-PLAN-001.md` first** (D-378): the phases and the definition of done.
-2. **Merged since the last rewrite:** M171, M161, M179 (V1-FU-MCD-MOCK-ISOLATION), M165 (V1-AR-ACCESS-1), M167
-   (V1-KEY-OFF-NAV), M183 (P438), M185 (V1-FU-COG-CENSUS-WORKER-STALL), M187 (V1-FU-CROSS-SPAWN-ADVISORY), M173, M181
-   (V1-FU-DEPLOY-ON-APPROVAL). The queue is empty.
-3. **Held: M175 #395 and M177 #396 (V1-AR-ACCESS-2a/2b).** CONTRADICTION on D-374 (#273 comment 7301514921): the
-   packet's journey test (step 6 of `release0-journey.integration.test.ts`) expects a bare invoice id to open nothing
-   even when the invoice has a live payment link; the packet's code and its token-gate test (TG-15c) keep the bare id
-   open while a live link exists. Deterministic, not from main. The owner is asked A (code is right) or B (token only;
-   recommended). Do not change either test before the ruling. Also built locally, not pushed: the server-test lint fix
-   for both waves (`wave/v1-wave-m175` `8437d73eb`, `wave/v1-wave-m177` `4f34733fd`; the merged tree was 22 over the
-   shrink-only ceiling 13279). Both need delta reviews, and the review record must move to the new heads.
-   **Lesson: run `node scripts/proof-admission/run-manifests.mjs --only <manifest>` locally before any RETURN that
-   touches a manifest suite; "all checks green" on a head does not mean the proof job ran on it.**
-4. **Owner's machine.** The owner's PC is reachable through a Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS`
+1. **Read `docs/reconstruction/EXECUTION-PLAN-001.md` first** (D-378): the phases and the definition of done. The
+   running count for the whole programme is `handoff/PROGRAMME-STATUS.md`
+   (`node scripts/agent-memory/status.mjs && node scripts/agent-memory/programme-status.mjs` after every merge).
+2. **Merged since the last rewrite:** M189 #402 (sweep S2: P338, P348), M175 #395 (V1-AR-ACCESS-2a under D-374 and
+   D-379), M177 #396 (V1-AR-ACCESS-2b). The queue is empty. **Ask the owner for one redeploy now** (nothing touches the
+   server without the owner's yes; D-266, D-341).
+3. **Owner rulings of 2026-12-01** (#273 7307273192; in BUILD-MAP): D-379, an invoice id alone opens nothing for a
+   non-member, live link or not (built in M175: operators keep the id routes, customers use the token routes; no
+   customer page used an id route). D-380, IA-012 approvals: a loop approval lasts until its settings change, the
+   owner may self-approve, a designated approver's click is the approval. **Lesson kept:** run
+   `node scripts/proof-admission/run-manifests.mjs --only <manifest>` locally before any RETURN that touches a
+   manifest suite; and run the whole unit suite, not only the touched folders, when a fix moves lines in a large
+   service file (`flow-tool-registry.ts` cites guards by line number; M175 CI caught a stale one).
+4. **Programme plan (owner request, 2026-12-01).** `docs/reconstruction/PROGRAMME-PLAN-001.json` is a DRAFT for owner
+   ratification: phases 6 to 8 cut into 356 v1-sized packets (201 firm, 155 provisional), each checked against main,
+   with 35 owner questions (also in the session scratch `programme/OWNER-QUESTIONS.md`, sent to the owner). It
+   releases nothing. Count at `5547810c`: 1006 packets, 1432.5 points, 38% claimed done, 23.5% proven. The cut's
+   findings about the merged Stage 2 and 3 engines are on #273 (7309091443) for the server lane to answer.
+5. **Owner's machine.** The owner's PC is reachable through a Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS`
    ("KEYFLOWOS ops (owner PC)", environment `env_01EEJmDXNJZhPzGEiNYc1JRG`): send it tasks with `send_message`, read
    results with `list_events` (kinds `result`); it asks the owner in its own window before anything that touches the
    server or credentials. Done through it: D-332 settings checked (all on), Production environment restricted to
    `main` with the owner as required reviewer and admin bypass off, a deploy-only SSH key on the server (forced
    command: `ping` and `deploy`), and the four `DEPLOY_*` secrets in the Production environment. The server address
    is never written on GitHub.
-5. **Deploy by approval (M181) is on main but not usable yet.** One-time bootstrap in `docs/DEPLOY_RUNBOOK.md`
+6. **Deploy by approval (M181) is on main but not usable yet.** One-time bootstrap in `docs/DEPLOY_RUNBOOK.md`
    ("Deploy by approval"): a normal deploy of main, the server checks under the wrapper's clean environment, then the
    owner points the key's forced command at `scripts/deploy-by-key.sh`. The first run is done with the owner watching.
-6. **Server lane (Antigravity)** acked the lane split and D-350 (#273 7297056487). IA-012 R4 `abe4d746d`:
-   CHANGES_REQUESTED by both reviews (#273 7298327385; private brief
-   `key-audit-private/IA-012-R5-FIX-BRIEF.md`, given to the owner to pass on); three owner rulings are open (loop
-   approval lifetime, owner self-approval, one-step content approve). P446 `36e047e44`: correctness review
-   CHANGES_REQUESTED (a static count 45 vs 31 in `census-key-b.integration.test.ts`, FIX-commit test edits without a
-   stated reason, one mis-titled test, undeclared scope deferrals); the security review was interrupted and is not
-   finished; the combined verdict is not posted yet. P444 claimed by the server lane.
-7. **Next for the Claude lane:** the D-374 fix once ruled; the P446 verdict; KEY-TOOL-DOMAIN-HIDE (D-350); S2 wave;
-   phase 1 (FG-STATUS-MJS, the claimed-done re-verification); the journey gaps (P247, P278).
-8. **Follow-up rows to add to the board:** `deploy.sh`'s own CI gate should read the workflow run; a preflight that
-   checks the Production environment settings; wrapper log-filing hardening (four low findings); pin
+7. **Server lane (Antigravity).** IA-012 R4 `abe4d746d`: CHANGES_REQUESTED (#273 7298327385); its three rulings are
+   given (D-380); the private R5 brief (`key-audit-private/IA-012-R5-FIX-BRIEF.md`) still has to reach the server lane
+   through the owner. P446 `36e047e44`: CHANGES_REQUESTED, combined verdict #273 7303566542 plus addendum 7307273581
+   (an order-dependent new spec). Re-review both when R5 and R2 return.
+8. **Next for the Claude lane:** the redeploy check (drift) once the owner deploys; the owner's answers to the 35
+   programme questions, then firm up the provisional packets; KEY-TOOL-DOMAIN-HIDE (D-350); phase 1 (FG-STATUS-MJS,
+   re-verify the 139 uncertain packets); the journey gaps (P247, P278); bring `BOARD.md` up to date (it is behind
+   main) and add the follow-up rows below; land this docs branch on main (D-347).
+9. **Follow-up rows to add to the board.** From M181 and earlier: `deploy.sh`'s own CI gate should read the workflow
+   run; a preflight that checks the Production environment settings; wrapper log-filing hardening; pin
    `actions/checkout` by commit; two specs that mock `bullmq` without a registry reset; the authority-inventory
-   classifier stops early if its cursor row is deleted (past 500 memberships); a spec that leaves fake timers on
-   breaks later files' hooks (`test/unit.setup.js`); `rest-scope-census.spec.ts` has cases of 13 to 26 s synchronous
-   work (measure in CI against the 60 s worker limit); Dependabot reports 64 moderate and low advisories on main.
+   classifier stops early if its cursor row is deleted; a spec that leaves fake timers on (`test/unit.setup.js`);
+   `rest-scope-census.spec.ts` long synchronous cases; Dependabot's 64 moderate and low advisories. From M189: the
+   moved booking live spec runs four times (drop its own viewport loop); the default payment method can change when a
+   slow gateway read arrives; accountant box focus after a refused send, unclosable while sending, 503 wording; stale
+   spec paths. From M175: two other public routes still tell an existing invoice id from an unknown one without
+   reading or paying anything (details private, D-24); campaign and ticket checkout closed answers pinned at unit level
+   only; operator success on the id routes proven through harness identity only; whether starting a checkout by id
+   should need revenue write (owner question); two web comments and three prose line citations are stale; a dead web
+   checkout helper; the operator id read does not filter soft-deleted invoices. The two live specs M189 moved have
+   not been seen green since the move.
 
 ## 1. Standing instructions from the owner
 
@@ -131,8 +142,6 @@ Main is at `d93e2ddf2`. Production runs `0a5cf2098` (behind; owner redeploy due)
 
 | Work | Branch / PR | State | Next action |
 | --- | --- | --- | --- |
-| M175 / M177 V1-AR-ACCESS-2a / 2b | `wave/v1-wave-m175` #395, `wave/v1-wave-m177` #396 | held: D-374 contradiction; lint fix built locally | owner ruling A or B, fix with a test, run the journey manifest locally, delta reviews, move the review record, enqueue in order; owner redeploys after M177 |
-| S2 (P338, P348) | `pkt/V1-S2-compact` `2458d2032` | its live journeys pass | wave reviews, then a wave |
 | IA-012 (server lane) | `pkt/IA-012-KEY-ACTION-BOUNDARY` `abe4d746d` | R4 changes requested | owner rulings, server lane R5 (two stacked packets), two re-reviews |
 | P446 (server lane) | `pkt/V1-P446-KEY-CORTEX-DEAD-ROUTES` `36e047e44` | correctness changes requested; security review unfinished | finish the security review, post the combined verdict |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |

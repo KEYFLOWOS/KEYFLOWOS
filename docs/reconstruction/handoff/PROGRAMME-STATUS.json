@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
-  "v1_main_sha": "d26f3470078d282304892335d3e5c04b2c9f0f54",
+  "v1_main_sha": "5547810c5936d66cef627ce723dd6dac3e2d3926",
   "plan_state": "DRAFT: cut on 2026-12-01 at main d26f3470 for owner ratification. Not a directive: no packet here is released by it.",
   "board_included": true
  },
