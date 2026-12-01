@@ -789,6 +789,110 @@ export function auditCognitiveRuntimeEntries(
   };
 }
 
+/**
+ * WORKER STALL GUARD (V1-FU-COG-CENSUS-WORKER-STALL).
+ *
+ * The unit suite runs in forked workers that report to the vitest main process
+ * over an RPC with a 60 s timeout. A test body that keeps the worker's event
+ * loop busy for that long makes the pending `onTaskUpdate` call time out, and
+ * the shard goes red with every test passing. The full-repo census did exactly
+ * that in CI: two back-to-back synchronous AST scans of every server source
+ * file, 59.3 s and 60.3 s in two runs.
+ *
+ * So the census is measured while it runs, and the longest time the event loop
+ * went without turning must stay under MAX_EVENT_LOOP_STALL_MS.
+ *
+ * WHY 10 s. Measured on a 4-core sandbox about 2.4x faster than the CI runner:
+ *
+ *   blocking census (two synchronous scans)      ~25 s one stall  (CI: ~60 s)
+ *   one synchronous scan, not yielding           ~13 s one stall  (CI: ~30 s)
+ *   yielding after each file                     ~0.5 s           (CI: ~1.1 s est.)
+ *
+ * A census that yields after each file stalls for as long as its slowest file
+ * takes to scan (flow-orchestrator.service.ts, 474 KB, 0.44 s in the sandbox).
+ * 10 s is about 20x that in the sandbox and about 9x the CI estimate, a sixth
+ * of the real 60 s limit, and below a single non-yielding scan on either
+ * machine. A runner slow enough to spend 10 s on that one file would need over
+ * 120 s (this suite's testTimeout) for the whole census, so the test timeout
+ * fails before this bound can.
+ */
+const MAX_EVENT_LOOP_STALL_MS = 10_000;
+const STALL_HEARTBEAT_MS = 10;
+
+interface StallMeasured<T> {
+  result: T;
+  /** Longest time the event loop went without turning while `run` was in flight. */
+  longestStallMs: number;
+  elapsedMs: number;
+}
+
+/**
+ * Runs `run` beside a 10 ms heartbeat timer and reports the longest gap between
+ * two beats, counting the stretch from the start to the first beat and from the
+ * last beat to the end. A timer can only fire when the event loop turns, so a
+ * gap is a stretch in which nothing else in the worker could run either,
+ * vitest's RPC included. (perf_hooks.monitorEventLoopDelay is not used: on Node
+ * 22 it records nothing for a stall that begins before its first sample.)
+ */
+async function measureLongestEventLoopStall<T>(
+  run: () => T | Promise<T>,
+): Promise<StallMeasured<T>> {
+  // The unit suite shares one module registry per worker (isolate: false). If an
+  // earlier file left fake timers installed, the heartbeat would never beat.
+  vi.useRealTimers();
+  const startedAt = performance.now();
+  let lastBeatAt = startedAt;
+  let longestStallMs = 0;
+  const beat = () => {
+    const now = performance.now();
+    longestStallMs = Math.max(longestStallMs, now - lastBeatAt);
+    lastBeatAt = now;
+  };
+  const heartbeat = setInterval(beat, STALL_HEARTBEAT_MS);
+  try {
+    const result = await run();
+    beat();
+    return { result, longestStallMs, elapsedMs: performance.now() - startedAt };
+  } finally {
+    clearInterval(heartbeat);
+  }
+}
+
+interface FullRepoCensus {
+  /** Every non-test source file under apps/server/src, by repo-relative path. */
+  sourceMap: ReadonlyMap<string, string>;
+  /** The real source map audited against the real registry. */
+  audit: CognitiveRuntimeAuditResult;
+  /** The real source map audited against the registry with its first row removed. */
+  truncatedAudit: CognitiveRuntimeAuditResult;
+}
+
+async function performFullRepoCensus(): Promise<FullRepoCensus> {
+  const files = walkSourceFiles(SERVER_SRC_DIR);
+  const sourceMap = new Map<string, string>();
+  for (const fullPath of files) {
+    const rel = path.relative(REPO_ROOT, fullPath).replace(/\\/g, '/');
+    sourceMap.set(rel, fs.readFileSync(fullPath, 'utf8'));
+  }
+  const audit = auditCognitiveRuntimeEntries(sourceMap, COGNITIVE_RUNTIME_ENTRIES);
+  const truncatedAudit = auditCognitiveRuntimeEntries(
+    sourceMap,
+    COGNITIVE_RUNTIME_ENTRIES.slice(1),
+  );
+  return { sourceMap, audit, truncatedAudit };
+}
+
+/**
+ * The full-repo census, run at most once per worker and measured while it runs.
+ * The measurement is part of the memoised result, so a case that reads it never
+ * measures an already-finished run.
+ */
+let fullRepoCensusRun: Promise<StallMeasured<FullRepoCensus>> | null = null;
+function fullRepoCensus(): Promise<StallMeasured<FullRepoCensus>> {
+  fullRepoCensusRun ??= measureLongestEventLoopStall(performFullRepoCensus);
+  return fullRepoCensusRun;
+}
+
 describe('RR-COG-RUNTIME-ENTRY-CENSUS: KEY cognitive runtime entry & tool-offering ratchet', () => {
   it('registers every cognitive runtime entry and model/realtime tool-offering call with zero drift and enforces owner-only on every processConsciously caller (D-208/D-129)', () => {
     const files = walkSourceFiles(SERVER_SRC_DIR);
@@ -976,5 +1080,29 @@ describe('RR-COG-RUNTIME-ENTRY-CENSUS: KEY cognitive runtime entry & tool-offeri
       }
     `;
     expect(verifyProcessConsciouslyOwnerGate(gateRemovedSrc)).toBe(false);
+  });
+
+  it('WORKER STALL GUARD: the full-repo census scans every server source file without holding the worker event loop past the stall bound', async () => {
+    const census = await fullRepoCensus();
+
+    // The run that was measured is a whole census, not a shortcut.
+    const expectedFiles = walkSourceFiles(SERVER_SRC_DIR).map((fullPath) =>
+      path.relative(REPO_ROOT, fullPath).replace(/\\/g, '/'),
+    );
+    expect(expectedFiles.length).toBeGreaterThan(0);
+    expect([...census.result.sourceMap.keys()].sort()).toEqual([...expectedFiles].sort());
+    expect(census.result.audit.unregistered).toEqual([]);
+    expect(census.result.audit.staleEntries).toEqual([]);
+    expect(census.result.truncatedAudit.unregistered.length).toBeGreaterThanOrEqual(1);
+    // It took real time, so the stall figure describes real work.
+    expect(census.elapsedMs).toBeGreaterThan(0);
+    expect(census.longestStallMs).toBeGreaterThan(0);
+
+    expect(
+      census.longestStallMs,
+      `the full-repo census held the worker event loop for ${Math.round(census.longestStallMs)} ms ` +
+        `in one stretch (census took ${Math.round(census.elapsedMs)} ms in all); vitest's worker RPC ` +
+        `times out at 60 000 ms, so the census must yield while it scans`,
+    ).toBeLessThan(MAX_EVENT_LOOP_STALL_MS);
   });
 });
