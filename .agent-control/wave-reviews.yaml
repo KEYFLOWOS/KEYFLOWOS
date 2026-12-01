@@ -1,16 +1,16 @@
-wave_branch: "wave/v1-wave-m177"
-reviewed_head: "4b387e4208f5c55edb3e5f1fcfabdc931ec782da"
+wave_branch: "wave/v1-wave-m191"
+reviewed_head: "96b23b9f22bc3781daa18bf8e0248f95ace14459"
 control_room_issue: 273
 packets:
-  - "V1-AR-ACCESS-2b"
+  - "V1-FU-BLUEPRINT-CONCURRENT-SEED"
 return_comments:
-  - 7295572430
+  - 7315124583
 reviews:
-  - reviewer_id: "claude-wave-m177-security"
+  - reviewer_id: "claude-wave-m191-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "4b387e4208f5c55edb3e5f1fcfabdc931ec782da"
-  - reviewer_id: "claude-wave-m177-correctness"
+    reviewed_sha: "96b23b9f22bc3781daa18bf8e0248f95ace14459"
+  - reviewer_id: "claude-wave-m191-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "4b387e4208f5c55edb3e5f1fcfabdc931ec782da"
+    reviewed_sha: "96b23b9f22bc3781daa18bf8e0248f95ace14459"
