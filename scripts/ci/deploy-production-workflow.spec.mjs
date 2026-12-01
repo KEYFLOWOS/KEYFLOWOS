@@ -13,8 +13,9 @@
  *   DPA-03  it refuses any ref but refs/heads/main (the refusal is run).
  *   DPA-04  one deploy at a time, never cancelled half way.
  *   DPA-05  read-only token permissions.
- *   DPA-06  exactly three jobs: preflight -> deploy -> verify; `if:` appears
- *           only where the allow-list says.
+ *   DPA-06  exactly three jobs: preflight -> deploy -> verify, each on a
+ *           GitHub-hosted ubuntu-latest runner; `if:` appears only where the
+ *           allow-list says.
  *   DPA-07  environment Production (the owner's approval) is on the deploy job
  *           and on no other.
  *   DPA-08  preflight holds no secret; its env maps are exact; the verdict is
@@ -35,7 +36,9 @@
  *           repository's other workflows pin them.
  *   DPA-17  verify runs whenever the deploy request was sent, fails unless
  *           production reports the approved commit, and runs the existing
- *           drift check with zero tolerance.
+ *           drift check with zero tolerance. After a deploy job that did not
+ *           succeed it waits for the detached deploy: 90 polls 30 s apart
+ *           instead of 10 polls 15 s apart.
  *   DPA-18  public repository: no address literal in the workflow.
  *   DPA-19  the runbook says how the owner runs it, what must be configured,
  *           and carries no address literal.
@@ -356,7 +359,13 @@ exit 1
 const STUB_CURL = `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$STUB_DIR/curl.log"
 [ "\${CURL_STUB_FAIL:-0}" = "1" ] && { printf 'curl: (7) Failed to connect\\n' >&2; exit 7; }
-printf '%s' "\${CURL_STUB_BODY:-}"
+# After CURL_STUB_LATE_AFTER calls, answer CURL_STUB_LATE_BODY instead.
+calls="$(wc -l < "$STUB_DIR/curl.log")"
+if [ -n "\${CURL_STUB_LATE_AFTER:-}" ] && [ "$calls" -gt "$CURL_STUB_LATE_AFTER" ]; then
+  printf '%s' "\${CURL_STUB_LATE_BODY:-}"
+else
+  printf '%s' "\${CURL_STUB_BODY:-}"
+fi
 `;
 const STUB_SLEEP = `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$STUB_DIR/sleep.log"
@@ -417,6 +426,7 @@ function runScript(script, { env = {}, routes = [] } = {}) {
       ghLog: read('gh.log').split('\n').filter(Boolean),
       sshArgv: fs.existsSync(path.join(dir, 'ssh.argv')) ? read('ssh.argv').split('\n').slice(0, -1) : null,
       curlCalls: read('curl.log').split('\n').filter(Boolean).length,
+      sleeps: read('sleep.log').split('\n').filter(Boolean),
       tempFile: (f) => (fs.existsSync(path.join(temp, f)) ? fs.readFileSync(path.join(temp, f), 'utf8') : null),
       tempMode: mode,
       temp,
@@ -435,16 +445,19 @@ const passed = (r, why) => assert.equal(r.code, 0, `${why}: must exit 0\n${r.out
 // --- CI gate fixtures -------------------------------------------------------
 
 const RUNS_ROUTE = `actions/workflows/ci-cd.yml/runs?head_sha=${SHA}`;
-const ciRun = (id, { event = 'push', status = 'completed', head_sha = SHA, file = 'ci-cd.yml' } = {}) => ({
+const QUEUE_BRANCH = `gh-readonly-queue/main/pr-392-${OTHER_SHA}`;
+const ciRun = (id, { event = 'push', status = 'completed', head_sha = SHA, file = 'ci-cd.yml', head_branch = event === 'merge_group' ? QUEUE_BRANCH : 'main' } = {}) => ({
   id,
   event,
   status,
   head_sha,
+  head_branch,
   path: `.github/workflows/${file}`,
   conclusion: status === 'completed' ? 'success' : null,
 });
 const gateJob = (conclusion = 'success', status = 'completed', name = GATE_NAME) => ({ name, status, conclusion: status === 'completed' ? conclusion : null });
-const jobsRoute = (id, jobs) => [`actions/runs/${id}/jobs`, { total_count: jobs.length, jobs }];
+/** Only the latest attempt's jobs are served: a query without filter=latest finds nothing. */
+const jobsRoute = (id, jobs) => [`actions/runs/${id}/jobs?filter=latest`, { total_count: jobs.length, jobs }];
 const runsRoute = (runs) => [RUNS_ROUTE, { total_count: runs.length, workflow_runs: runs }];
 /** What a forger can make: a check run with the gate's name and a success conclusion. */
 const FORGED_CHECK_RUNS = ['check-runs', { total_count: 1, check_runs: [{ id: 99, name: GATE_NAME, status: 'completed', conclusion: 'success', app: { slug: 'github-actions' } }] }];
@@ -472,10 +485,16 @@ const GATE_SCENARIOS = [
   ['a forged same-name check run and no ci-cd.yml run', false, [runsRoute([]), FORGED_CHECK_RUNS]],
   ['a forged check run beside a pull_request run with a green verdict', false, [runsRoute([ciRun(7, { event: 'pull_request' })]), jobsRoute(7, [gateJob()]), FORGED_CHECK_RUNS]],
   ['a workflow_dispatch run with a green verdict', false, [runsRoute([ciRun(7, { event: 'workflow_dispatch' })]), jobsRoute(7, [gateJob()])]],
+  ['a push of the same commit to another branch, with a green verdict', false, [runsRoute([ciRun(7, { head_branch: 'feature/x' })]), jobsRoute(7, [gateJob()])]],
+  ['a push to a branch whose name only starts with main', false, [runsRoute([ciRun(7, { head_branch: 'main-copy' })]), jobsRoute(7, [gateJob()])]],
+  ['a push run with no branch', false, [runsRoute([ciRun(7, { head_branch: null })]), jobsRoute(7, [gateJob()])]],
+  ['a merge_group run of another branch\'s queue', false, [runsRoute([ciRun(7, { event: 'merge_group', head_branch: `gh-readonly-queue/develop/pr-1-${OTHER_SHA}` })]), jobsRoute(7, [gateJob()])]],
+  ['a merge_group run with no branch', false, [runsRoute([ciRun(7, { event: 'merge_group', head_branch: null })]), jobsRoute(7, [gateJob()])]],
+  ['a newer failed push on another branch does not outvote main\'s green run', true, [runsRoute([ciRun(10, { head_branch: 'feature/x' }), ciRun(9)]), jobsRoute(10, [gateJob('failure')]), jobsRoute(9, [gateJob()])]],
   ['a run of another workflow file', false, [runsRoute([ciRun(7, { file: 'other.yml' })]), jobsRoute(7, [gateJob()])]],
   ['a run for another commit', false, [runsRoute([ciRun(7, { head_sha: OTHER_SHA })]), jobsRoute(7, [gateJob()])]],
   ['the runs query fails', false, [[RUNS_ROUTE, null]]],
-  ['the jobs query fails', false, [runsRoute([ciRun(7)]), ['actions/runs/7/jobs', null]]],
+  ['the jobs query fails', false, [runsRoute([ciRun(7)]), ['actions/runs/7/jobs?filter=latest', null]]],
 ];
 
 // ---------------------------------------------------------------------------
@@ -542,6 +561,18 @@ dpa('DPA-06', 'exactly three jobs: preflight -> deploy -> verify; if: only where
     for (const s of asList(j.steps)) {
       assert.equal(s['continue-on-error'], undefined, `no step in '${id}' may continue on error`);
     }
+  }
+  // GitHub-hosted runners only: a self-hosted runner would hold the key on a
+  // machine this repository does not describe.
+  assert.deepEqual(
+    Object.fromEntries(Object.entries(wf.jobs).map(([id, j]) => [id, j['runs-on']])),
+    { preflight: 'ubuntu-latest', deploy: 'ubuntu-latest', verify: 'ubuntu-latest' },
+    'every job runs on ubuntu-latest',
+  );
+  for (const [id, j] of Object.entries(wf.jobs)) {
+    assert.equal(j.container, undefined, `job '${id}' must not run in a container`);
+    assert.equal(j.services, undefined, `job '${id}' must not start services`);
+    assert.equal(j.strategy, undefined, `job '${id}' must not be a matrix`);
   }
   // Job-level conditions, exactly.
   assert.deepEqual(
@@ -729,6 +760,17 @@ dpa('DPA-12', 'the only requests sent over ssh are ping and deploy "$APPROVED_SH
   assert.deepEqual(ok.sshArgv.slice(-4), ['--', 'u@h.example.invalid', 'deploy', SHA], 'the server receives `deploy <sha>`');
   assert.equal(ok.sshArgv.filter((a) => a === '-o').length, 11, 'eleven options reach ssh');
   assert.ok(ok.sshArgv.includes(`UserKnownHostsFile=${ok.temp}/deploy-key/known_hosts`), 'the installed known_hosts file is the one used');
+  // The ssh call decides the step: it is the last logical line of the script,
+  // alone on it (no `|| true`, no `; true`, no `!`, no `&`), and its exit
+  // code is the step's.
+  const logical = runOf(send).replace(/[ \t]*\\\r?\n[ \t]*/g, ' ').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  assert.equal(logical[0], 'set -euo pipefail', 'the deploy step starts with set -euo pipefail');
+  assert.equal(logical[logical.length - 1], SSH_DEPLOY.join(' '), 'the deploy step ends with the ssh call and nothing else on that line');
+  assert.deepEqual(shellCommands(runOf(send)).map((c) => c.argv[0]), ['set', '[', '[', 'echo', 'exit', 'echo', 'echo', 'ssh'], 'the deploy step runs exactly these commands, in this order');
+  for (const rc of [1, 7, 255]) {
+    const failed = runScript(runOf(send), { env: { ...base, APPROVED_SHA: SHA, SSH_STUB_RC: String(rc) } });
+    assert.equal(failed.code, rc, `an ssh exit code of ${rc} must be the step's exit code\n${failed.out}`);
+  }
   for (const bad of ['', 'main', SHA.slice(0, 12), SHA.toUpperCase(), 'g'.repeat(40), `${SHA} x`, `${SHA}\nid`, `id\n${SHA}`, `${SHA};id`, '$(id)']) {
     const r = runScript(runOf(send), { env: { ...base, APPROVED_SHA: bad } });
     refused(r, `approved sha ${JSON.stringify(bad)}`);
@@ -855,15 +897,23 @@ dpa('DPA-17', 'verify runs whenever the deploy was sent, and fails unless produc
   assert.deepEqual(health.env, { API_BASE: '${{ vars.PROD_BASE_URL }}', DEPLOYED_SHA: EXPR.approvedSha, DEPLOY_RESULT: '${{ needs.deploy.result }}' }, 'health step env is exact');
   const run = runOf(health);
   assert.match(run, /^set -euo pipefail$/m);
-  const base = { API_BASE: 'https://prod.example.invalid/', DEPLOYED_SHA: SHA, DEPLOY_RESULT: 'failure' };
+  const base = { API_BASE: 'https://prod.example.invalid/', DEPLOYED_SHA: SHA, DEPLOY_RESULT: 'success' };
   const body = (commit) => JSON.stringify({ status: 'ok', commit, apiReachable: true });
+  const SHORT_POLL = { polls: 10, pause: '15' };
+  const LONG_POLL = { polls: 90, pause: '30' };
+  const minutes = verify['timeout-minutes'];
+  assert.ok(Number.isInteger(minutes) && minutes >= 65 && minutes <= 90, `verify timeout-minutes must fit 90 polls of up to 40 s plus the drift check (got ${minutes})`);
 
-  for (const commit of [SHA.slice(0, 12), SHA.slice(0, 7), SHA]) {
-    const r = runScript(run, { env: { ...base, CURL_STUB_BODY: body(commit) } });
-    passed(r, `production reports ${commit}`);
-    assert.equal(r.curlCalls, 1, 'a match needs one request');
-    assert.match(r.out, new RegExp(`production reports ${commit}`), 'the reported commit is printed');
+  for (const result of ['success', 'failure', 'cancelled']) {
+    for (const commit of [SHA.slice(0, 12), SHA.slice(0, 7), SHA]) {
+      const r = runScript(run, { env: { ...base, DEPLOY_RESULT: result, CURL_STUB_BODY: body(commit) } });
+      passed(r, `production reports ${commit} after a deploy job that ended ${result}`);
+      assert.equal(r.curlCalls, 1, 'a match needs one request');
+      assert.deepEqual(r.sleeps, [], 'and no wait');
+      assert.match(r.out, new RegExp(`production reports ${commit}`), 'the reported commit is printed');
+    }
   }
+  // After a successful deploy job: the short poll.
   for (const [why, stub, reported] of [
     ['another commit', { CURL_STUB_BODY: body(OTHER_SHA.slice(0, 12)) }, OTHER_SHA.slice(0, 12)],
     ['commit unknown', { CURL_STUB_BODY: body('unknown') }, 'unknown'],
@@ -875,10 +925,31 @@ dpa('DPA-17', 'verify runs whenever the deploy was sent, and fails unless produc
   ]) {
     const r = runScript(run, { env: { ...base, ...stub } });
     assert.equal(r.code, 1, `${why}: verify must exit 1\n${r.out}`);
-    assert.equal(r.curlCalls, 10, `${why}: ten attempts, then give up`);
-    assert.ok(r.out.includes(`::error title=deploy-production::production reports '${reported}', not the approved commit ${SHA}`), `${why}: the commit production reports is printed\n${r.out}`);
-    assert.match(r.out, /deploy job result: failure/, 'and so is how the deploy job ended');
+    assert.equal(r.curlCalls, SHORT_POLL.polls, `${why}: ten attempts after a successful deploy job, then give up`);
+    assert.deepEqual([...new Set(r.sleeps)], [SHORT_POLL.pause], `${why}: 15 s apart`);
+    assert.ok(r.out.includes(`production reports '${reported}', not the approved commit ${SHA}`), `${why}: the commit production reports is printed\n${r.out}`);
+    assert.match(r.out, /deploy job result: success/, 'and so is how the deploy job ended');
   }
+  // After a deploy job that did not succeed, the detached deploy may still be
+  // running: wait for it, and still fail if it never arrives.
+  const old = body(OTHER_SHA.slice(0, 12));
+  for (const result of ['failure', 'cancelled', 'skipped', '']) {
+    const never = runScript(run, { env: { ...base, DEPLOY_RESULT: result, CURL_STUB_BODY: old } });
+    assert.equal(never.code, 1, `deploy job '${result}', production never reports the approved commit: verify must exit 1\n${never.out.slice(-400)}`);
+    assert.equal(never.curlCalls, LONG_POLL.polls, `deploy job '${result}': 90 attempts before deciding`);
+    assert.equal(never.sleeps.length, LONG_POLL.polls, 'a wait after every attempt');
+    assert.deepEqual([...new Set(never.sleeps)], [LONG_POLL.pause], `deploy job '${result}': 30 s apart (45 minutes in all)`);
+    assert.ok(never.out.includes(`::error title=deploy-production::after 90 polls production reports '${OTHER_SHA.slice(0, 12)}', not the approved commit ${SHA}`), never.out.slice(-400));
+
+    const late = runScript(run, { env: { ...base, DEPLOY_RESULT: result, CURL_STUB_BODY: old, CURL_STUB_LATE_AFTER: '40', CURL_STUB_LATE_BODY: body(SHA.slice(0, 12)) } });
+    passed(late, `deploy job '${result}', the old commit for 40 polls and then the approved one`);
+    assert.equal(late.curlCalls, 41, 'the wait ends with the first poll that reports the approved commit');
+    assert.match(late.out, new RegExp(`production reports ${SHA.slice(0, 12)}: the approved commit`));
+  }
+  // The same late arrival is too late after a deploy job that succeeded.
+  const tooLate = runScript(run, { env: { ...base, CURL_STUB_BODY: old, CURL_STUB_LATE_AFTER: '40', CURL_STUB_LATE_BODY: body(SHA.slice(0, 12)) } });
+  assert.equal(tooLate.code, 1, 'after a successful deploy job the short poll applies');
+  assert.equal(tooLate.curlCalls, SHORT_POLL.polls);
   for (const [why, env] of [['no base URL', { API_BASE: '' }], ['no approved commit', { DEPLOYED_SHA: '' }], ['a malformed approved commit', { DEPLOYED_SHA: 'main' }]]) {
     const r = runScript(run, { env: { ...base, CURL_STUB_BODY: body(SHA.slice(0, 12)), ...env } });
     assert.equal(r.code, 1, `${why}: verify must fail, not skip\n${r.out}`);
@@ -925,13 +996,24 @@ dpa('DPA-19', 'the runbook documents the approval deploy and carries no address 
   says(/detached/, 'why a cancel does not stop the deploy');
   says(/concurrency/, 'that a pending run holds the concurrency group');
   says(/merge[- ]queue/i, 'the merge-queue timing of the verdict');
-  says(/DEPLOY_LOG_DIR/, 'where the full log is on the server');
+  says(/\/var\/log\/keyflowos-deploy/, 'where the full log is on the server');
+  says(/newest 30/, 'how many run logs are kept');
+  says(/install -d[^\n]*\/var\/log\/keyflowos-deploy/, 'the bootstrap: create the log directory once');
+  says(/`flock`/, 'that the server needs flock');
+  says(/`setsid`/, 'that the server needs setsid');
+  says(/`tail --pid`/, 'that the server needs GNU tail --pid');
+  says(/KillUserProcesses/, 'that KillUserProcesses=yes would defeat the detach, and how to check');
+  says(/third dispatch cancels/, 'that a third dispatch cancels a queued second run');
+  says(/stderr/, 'that ssh\'s own stderr may show in the log');
+  says(/port 22|port \(22\)/, 'that only the default ssh port is supported');
+  says(/45 minutes/, 'how long verify waits for a detached deploy');
+  assert.doesNotMatch(section, /DEPLOY_LOG_DIR/, 'the log directory is not an environment setting');
   says(/authorized_keys/, 'the bootstrap: the owner changes the authorized_keys line');
   says(/first deploy[\s\S]{0,120}manual/i, 'the bootstrap: the first deploy of the wrapper is manual');
   assert.doesNotMatch(runbook, /\b\d{1,3}(?:\.\d{1,3}){3}\b/, `no IPv4 literal anywhere in ${RUNBOOK_REL}`);
   // The workflow header carries the same preconditions and warnings.
   const header = source.slice(0, source.search(/^on:/m));
-  for (const re of [/required reviewer/i, /bypass/, /restricted to `main`/, /token/, /[Dd]o not cancel/, /detached/, /concurrency/, /merge-queue/, /DEPLOY_LOG_DIR/, /scripts\/deploy-by-key\.sh/, /refuses any commit other than the\s+#?\s*approved one/]) {
+  for (const re of [/required reviewer/i, /bypass/, /restricted to `main`/, /token/, /[Dd]o not cancel/, /detached/, /concurrency/, /merge-queue/, /\/var\/log\/keyflowos-deploy/, /45 minutes/, /third dispatch cancels/, /stderr/, /port \(22\)/, /ubuntu-latest/, /scripts\/deploy-by-key\.sh/, /refuses any commit other than the\s+#?\s*approved one/]) {
     assert.match(header, re, `the workflow header must mention ${re}`);
   }
   assert.ok(fs.existsSync(path.join(ROOT, WRAPPER_REL)), `${WRAPPER_REL} must exist`);
@@ -1020,12 +1102,16 @@ const MUTATIONS = [
   ['3g the job output is not the resolved head', (s) => swap(s, '      sha: ${{ steps.head.outputs.sha }}', '      sha: ${{ github.sha }}')],
   // 4. the gate script
   ['4a the gate does not exit on a verdict that is not success', (s) => swap(s, `did not complete with success. Nothing was deployed."\n            exit 1`, `did not complete with success. Nothing was deployed."\n            true`)],
-  ['4b the gate accepts pull_request runs', (s) => swap(s, '(.event == "push" or .event == "merge_group")', '(.event == "push" or .event == "merge_group" or .event == "pull_request")')],
+  ['4b the gate accepts pull_request runs', (s) => swap(s, '(.event == "push" and .head_branch == "main")', '((.event == "push" or .event == "pull_request") and .head_branch == "main")')],
   ['4c the gate accepts a run that has not completed', (s) => swap(s, 'if [ "$run_status" != "completed" ]; then', 'if [ "$run_status" = "never" ]; then')],
   ['4d the gate takes the oldest run', (s) => swap(s, "sort -t $'\\t' -k1,1n | tail -n 1", "sort -t $'\\t' -k1,1n | head -n 1")],
   ['4e the gate does not exit when there is no run', (s) => swap(s, `Wait for CI on main, then run this again."\n            exit 1`, `Wait for CI on main, then run this again."\n            exit 0`)],
   ['4f the gate ignores which commit a run is for', (s) => swap(s, '.head_sha == $sha and ', '')],
   ['4g the gate reads check runs by name', (s) => swap(s, 'actions/workflows/${CI_WORKFLOW_FILE}/runs?head_sha=${SHA}&per_page=100', 'commits/${SHA}/check-runs?per_page=100')],
+  ['4i the gate reads every attempt\'s jobs', (s) => swap(s, 'jobs?filter=latest&per_page=100', 'jobs?per_page=100')],
+  ['4j the gate accepts a push run on any branch', (s) => swap(s, '(.event == "push" and .head_branch == "main")', '(.event == "push")')],
+  ['4k the gate accepts any merge_group run', (s) => swap(s, '(.event == "merge_group" and ((.head_branch // "") | startswith("gh-readonly-queue/main/")))', '(.event == "merge_group")')],
+  ['4l the gate accepts a push to a branch that starts with main', (s) => swap(s, '.head_branch == "main")', '(.head_branch | startswith("main")))')],
   ['4h the gate sorts run ids as text', (s) => swap(s, "sort -t $'\\t' -k1,1n | tail", "sort -t $'\\t' -k1,1 | tail")],
   // 5. the re-check script
   ['5a a moved main does not fail', (s) => swap(s, `approval names the commit that ships."\n            exit 1`, `approval names the commit that ships."\n            exit 0`)],
@@ -1038,6 +1124,11 @@ const MUTATIONS = [
   ['6e the drift result is ignored', (s) => swap(s, '          bash scripts/deploy-drift-check.sh', '          bash scripts/deploy-drift-check.sh || true')],
   ['6f the verify job may fail quietly', (s) => swap(s, '    needs: [preflight, deploy]\n', '    needs: [preflight, deploy]\n    continue-on-error: true\n')],
   ['6g verify compares against another commit', (s) => swap(s, '          DEPLOYED_SHA: ${{ needs.preflight.outputs.sha }}', '          DEPLOYED_SHA: ${{ github.sha }}')],
+  ['6i verify does not wait for a detached deploy', (s) => swap(s, '            attempts=90\n', '            attempts=10\n')],
+  ['6j verify waits only after a failure, not after a cancel or a timeout', (s) => swap(s, 'if [ "${DEPLOY_RESULT:-}" != "success" ]; then', 'if [ "${DEPLOY_RESULT:-}" = "failure" ]; then')],
+  ['6k the verify job times out before the wait ends', (s) => swap(s, '    timeout-minutes: 75\n', '    timeout-minutes: 10\n')],
+  ['6l verify polls faster than it says', (s) => swap(s, '            pause=30\n', '            pause=1\n')],
+  ['6m verify waits long after a successful deploy too', (s) => swap(s, '          attempts=10\n          pause=15\n', '          attempts=90\n          pause=30\n')],
   ['6h verify accepts any commit', (s) => swap(s, '                "$running"*)', '                *)')],
   // 7. the deploy job's commands and ssh options
   ['7a curl in the deploy job', (s) => swap(s, '          echo "deploy key accepted"', '          curl -sS -d @"$RUNNER_TEMP/deploy-key/id_deploy" "$REPO"')],
@@ -1064,6 +1155,18 @@ const MUTATIONS = [
   ['8d deploy with no commit', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, '-- "$DEPLOY_USER@$DEPLOY_HOST" deploy')],
   ['8e the commit is not validated before it is sent', (s) => inStep(s, STEP.send, '[ -n "${APPROVED_SHA//[0123456789abcdef]/}" ]; then', '[ -n "" ]; then')],
   ['8f the commit is validated line by line', (s) => inStep(s, STEP.send, 'if [ "${#APPROVED_SHA}" -ne 40 ] || [ -n "${APPROVED_SHA//[0123456789abcdef]/}" ]; then', `if ! printf '%s' "$APPROVED_SHA" | grep -Eq '^[0-9a-f]{40}$'; then`)],
+  ['8g the deploy ssh call followed by || true', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, `${SSH_DEST_DEPLOY} || true`)],
+  ['8h the deploy ssh call followed by ; true', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, `${SSH_DEST_DEPLOY}; true`)],
+  ['8i the deploy ssh call followed by a new line that succeeds', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, `${SSH_DEST_DEPLOY}\n          true`)],
+  ['8j the deploy ssh call negated', (s) => inStep(s, STEP.send, '          ssh -F /dev/null -T', '          ! ssh -F /dev/null -T')],
+  ['8k the deploy ssh call in the background', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, `${SSH_DEST_DEPLOY} &`)],
+  ['8l the deploy ssh call inside an if', (s) => inStep(s, STEP.send, '          ssh -F /dev/null -T', '          if true; then true; fi || ssh -F /dev/null -T')],
+  ['8m the deploy step without set -e', (s) => inStep(s, STEP.send, '          set -euo pipefail\n', '          set -uo pipefail\n')],
+  // 10. the runners
+  ['10a the deploy job on a self-hosted runner', (s) => swap(s, "    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest", "    if: github.ref == 'refs/heads/main'\n    runs-on: self-hosted")],
+  ['10b the verify job on a self-hosted runner', (s) => swap(s, `    if: ${VERIFY_JOB_IF}\n    runs-on: ubuntu-latest`, `    if: ${VERIFY_JOB_IF}\n    runs-on: [self-hosted, linux]`)],
+  ['10c preflight on a self-hosted runner', (s) => swap(s, '    name: Preflight (main head and CI verdict)\n    runs-on: ubuntu-latest', '    name: Preflight (main head and CI verdict)\n    runs-on: self-hosted')],
+  ['10d the deploy job in a container', (s) => swap(s, '    environment: Production\n', '    environment: Production\n    container: ubuntu:24.04\n')],
   // 9. host, user and key stay where they are
   ['9a the host in the step summary', (s) => swap(s, '          echo "deploy key accepted"', '          echo "$DEPLOY_HOST" >> "$GITHUB_STEP_SUMMARY"')],
   ['9b the host in GITHUB_OUTPUT', (s) => swap(s, '          echo "attempted=true" >> "$GITHUB_OUTPUT"', '          echo "attempted=true" >> "$GITHUB_OUTPUT"\n          echo "host=$DEPLOY_HOST" >> "$GITHUB_OUTPUT"')],
@@ -1125,7 +1228,7 @@ describe('V1-FU-DEPLOY-ON-APPROVAL: deploy-production.yml contract', () => {
   it('[DPA-M] every listed weakening of the workflow fails the contract', () => {
     const { source } = loadWorkflow();
     assert.deepEqual(violations(source), [], 'control: the workflow as written fails no case');
-    assert.ok(MUTATIONS.length >= 60, 'control: the table is not empty');
+    assert.ok(MUTATIONS.length >= 90, 'control: the table is not empty');
     const survived = [];
     for (const [name, mutate] of MUTATIONS) {
       const mutated = mutate(source);

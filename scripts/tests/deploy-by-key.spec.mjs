@@ -11,13 +11,13 @@
  * scratch tree next to a stand-in scripts/deploy.sh that records how it was
  * called, prints headings, noise and a result line, optionally waits for a
  * release file, and exits with a chosen code. SSH_ORIGINAL_COMMAND carries
- * the request, as sshd passes it. DEPLOY_LOG_DIR keeps the log in the scratch
- * directory. No network, no ssh, no docker.
+ * the request, as sshd passes it. `--log-dir <dir>`, the one argument the
+ * forced command line may carry, keeps the log in the scratch directory.
+ * No network, no ssh, no docker.
  *
  *   DBK-P*  `ping` answers deploy-key-ok and starts nothing.
  *   DBK-D*  `deploy <40 hex>` runs scripts/deploy.sh main once, with
- *           DEPLOY_EXPECT_SHA set to that commit and DEPLOY_SKIP_CI_CHECK and
- *           DEPLOY_REEXEC removed; the exit code is deploy.sh's; the client
+ *           DEPLOY_EXPECT_SHA set to that commit; the exit code is deploy.sh's; the client
  *           sees only the step headings, the FAILED line and the result; the
  *           full output is in a 0600 file in a 0700 directory.
  *   DBK-R*  everything else is `refused`, exit 1, with nothing started and
@@ -28,6 +28,15 @@
  *           and does not start; a ping still answers.
  *   DBK-S*  the deploy outlives the connection: with the client gone, it
  *           still runs to its end and records its result.
+ *   DBK-E*  nothing from the caller's environment reaches deploy.sh: it gets
+ *           a fixed PATH, HOME/USER/LOGNAME from the account database, LANG
+ *           and DEPLOY_EXPECT_SHA, and nothing else; the log directory is not
+ *           read from the environment; commands are not looked up on the
+ *           caller's PATH.
+ *   DBK-C*  forwarded lines carry no escape sequence and no control
+ *           character but tab (OSC titles and hyperlinks, CSI, CR, BEL, DEL).
+ *   DBK-K*  the newest 30 run logs are kept; older ones go with their .pid
+ *           and .exit files, and nothing else in the directory is touched.
  *   DBK-F*  the file is shaped so bash never reads a copy replaced under it,
  *           and holds no eval.
  */
@@ -35,7 +44,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,7 +62,9 @@ const NOISE = 'build-noise-that-must-stay-on-the-server';
 const STUB_DEPLOY_SH = `#!/usr/bin/env bash
 STATE="$(cd "$(dirname "\${BASH_SOURCE[0]}")/../.." && pwd)/state"
 printf 'args=%s expect=%s skip=%s reexec=%s cwd=%s\\n' "$*" "\${DEPLOY_EXPECT_SHA-unset}" "\${DEPLOY_SKIP_CI_CHECK-unset}" "\${DEPLOY_REEXEC-unset}" "$PWD" >> "$STATE/calls"
+env > "$STATE/env"
 printf '\\n\\033[1m==> %s\\033[0m\\n' "Preflight"
+[ -e "$STATE/extra-output" ] && cat "$STATE/extra-output"
 printf '${NOISE} POSTGRES_PASSWORD=not-a-real-value\\n'
 printf '  ==> an indented line is not a heading\\n'
 printf '#12 [build 4/9] RUN pnpm install ==> not a heading either\\n'
@@ -89,20 +100,20 @@ function sandbox() {
 }
 
 function envFor(sb, request, extra = {}) {
-  const env = { PATH: process.env.PATH, HOME: sb.dir, DEPLOY_LOG_DIR: sb.logs, ...extra };
+  const env = { PATH: process.env.PATH, HOME: sb.dir, ...extra };
   if (request !== undefined) env.SSH_ORIGINAL_COMMAND = request;
   return env;
 }
 
 /** Runs the wrapper to its end, as sshd would: no arguments, the request in SSH_ORIGINAL_COMMAND. */
-function request(sb, req, { env = {}, args = [], cwd = sb.dir } = {}) {
+function request(sb, req, { env = {}, args = ['--log-dir', sb.logs], cwd = sb.dir } = {}) {
   const r = spawnSync('bash', [sb.wrapper, ...args], { cwd, encoding: 'utf8', env: envFor(sb, req, env), timeout: 60_000 });
   return { code: r.status, signal: r.signal, stdout: r.stdout ?? '', stderr: r.stderr ?? '', out: `${r.stdout ?? ''}${r.stderr ?? ''}` };
 }
 
 /** Starts the wrapper and returns at once; `done` resolves when it ends. */
 function start(sb, req) {
-  const child = spawn('bash', [sb.wrapper], { cwd: sb.dir, env: envFor(sb, req), stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn('bash', [sb.wrapper, '--log-dir', sb.logs], { cwd: sb.dir, env: envFor(sb, req), stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '';
   child.stdout.setEncoding('utf8').on('data', (s) => (out += s));
   child.stderr.setEncoding('utf8').on('data', (s) => (out += s));
@@ -204,11 +215,153 @@ test('[DBK-D3] the exit code is deploy.sh\'s, and its FAILED line (stderr includ
     assert.equal(logFiles(sb).length, 2, 'each deploy has its own log');
   }));
 
-test('[DBK-D4] a deploy by key always goes through the CI gate: DEPLOY_SKIP_CI_CHECK and DEPLOY_REEXEC do not pass', () =>
+const SAFE_PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
+/** What bash itself adds to an empty environment. */
+const BASH_OWN = new Set(['PWD', 'OLDPWD', 'SHLVL', '_']);
+const HOSTILE = 'hostile-value-from-the-caller';
+
+/** The environment the stand-in deploy.sh saw, as a name -> value map. */
+function seenEnv(sb) {
+  const out = {};
+  for (const line of readFileSync(join(sb.state, 'env'), 'utf8').split('\n')) {
+    const at = line.indexOf('=');
+    if (at > 0) out[line.slice(0, at)] = line.slice(at + 1);
+  }
+  return out;
+}
+
+test('[DBK-E1] deploy.sh gets a fixed environment: nothing the caller set reaches it', () =>
   withSandbox((sb) => {
-    const r = request(sb, `deploy ${SHA}`, { env: { DEPLOY_SKIP_CI_CHECK: '1', DEPLOY_REEXEC: '1', DEPLOY_EXPECT_SHA: 'f'.repeat(40) } });
+    const hostileLogs = join(sb.dir, 'hostile-logs');
+    const hostileBin = join(sb.dir, 'hostile-bin');
+    mkdirSync(hostileBin);
+    // If the wrapper looked anything up on the caller's PATH, one of these would run.
+    for (const name of ['flock', 'setsid', 'nohup', 'tail', 'date', 'env', 'id', 'getent', 'cut', 'mkdir', 'chmod', 'rm', 'sleep', 'dirname', 'docker', 'git']) {
+      writeFileSync(join(hostileBin, name), `#!/bin/sh\n: > "${join(sb.dir, 'INJECTED-PATH')}"\nexit 1\n`, { mode: 0o755 });
+    }
+    const r = request(sb, `deploy ${SHA}`, {
+      env: {
+        PATH: `${hostileBin}:${process.env.PATH}`,
+        HOME: `/${HOSTILE}`,
+        USER: HOSTILE,
+        LOGNAME: HOSTILE,
+        LANG: HOSTILE,
+        DEPLOY_SKIP_CI_CHECK: '1',
+        DEPLOY_REEXEC: '1',
+        DEPLOY_EXPECT_SHA: 'f'.repeat(40),
+        DEPLOY_BACKUP_DIR: `/${HOSTILE}`,
+        DEPLOY_LOG_DIR: hostileLogs,
+        GIT_DIR: `/${HOSTILE}`,
+        GIT_SSH_COMMAND: HOSTILE,
+        GIT_CONFIG_GLOBAL: `/${HOSTILE}`,
+        DOCKER_HOST: `tcp://${HOSTILE}:2375`,
+        DOCKER_CONFIG: `/${HOSTILE}`,
+        COMPOSE_FILE: HOSTILE,
+        GH_TOKEN: HOSTILE,
+        SOME_OTHER_VARIABLE: HOSTILE,
+      },
+    });
     assert.equal(r.code, 0, r.out);
-    assert.deepEqual(calls(sb), [`args=main expect=${SHA} skip=unset reexec=unset cwd=${sb.root}`], 'the commit is the requested one, whatever the environment said');
+    assert.ok(!existsSync(join(sb.dir, 'INJECTED-PATH')), 'a command was looked up on the caller\'s PATH');
+    const env = seenEnv(sb);
+    const names = Object.keys(env).filter((n) => !BASH_OWN.has(n)).sort();
+    assert.deepEqual(names, ['DEPLOY_EXPECT_SHA', 'HOME', 'LANG', 'LOGNAME', 'PATH', 'USER'], 'deploy.sh sees exactly the allow-listed variables');
+    assert.equal(env.PATH, SAFE_PATH, 'PATH is the fixed one');
+    assert.equal(env.DEPLOY_EXPECT_SHA, SHA, 'the commit is the requested one, whatever the environment said');
+    assert.equal(env.HOME, userInfo().homedir, 'HOME comes from the account database');
+    assert.equal(env.USER, userInfo().username);
+    assert.equal(env.LOGNAME, userInfo().username);
+    assert.equal(env.LANG, 'C.UTF-8');
+    assert.ok(!JSON.stringify(env).includes(HOSTILE), 'no hostile value reached deploy.sh');
+    assert.deepEqual(calls(sb), [`args=main expect=${SHA} skip=unset reexec=unset cwd=${sb.root}`]);
+    assert.ok(!existsSync(hostileLogs), 'DEPLOY_LOG_DIR from the environment is not used');
+    assert.equal(logFiles(sb).length, 1, 'the log is where the command line said');
+  }));
+
+test('[DBK-E2] the log directory comes from the command line or the built-in default, never from the environment', () => {
+  assert.ok(existsSync(WRAPPER), 'scripts/deploy-by-key.sh must exist');
+  const code = readFileSync(WRAPPER, 'utf8').split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
+  assert.doesNotMatch(code, /DEPLOY_LOG_DIR/, 'DEPLOY_LOG_DIR is not read');
+  assert.match(code, /^DEFAULT_LOG_DIR='\/var\/log\/keyflowos-deploy'$/m, 'the default is a fixed path');
+  assert.match(code, /^SAFE_PATH='\/usr\/local\/sbin:\/usr\/local\/bin:\/usr\/sbin:\/usr\/bin:\/sbin:\/bin'$/m, 'the PATH is a fixed list');
+  assert.match(code, /\benv -i PATH="\$SAFE_PATH" HOME="\$home" USER="\$user" LOGNAME="\$user" LANG=C\.UTF-8 DEPLOY_EXPECT_SHA="\$sha" \\\n\s+setsid nohup bash -c /, 'deploy.sh is started under env -i with the fixed list');
+  assert.doesNotMatch(code, /\$\{?(HOME|USER|LOGNAME)\b/, 'HOME, USER and LOGNAME are never read from the environment');
+});
+
+const ESC = '\u001b';
+const BEL = '\u0007';
+
+test('[DBK-C1] forwarded lines carry no escape sequence and no control character but tab', () =>
+  withSandbox((sb) => {
+    writeFileSync(
+      join(sb.state, 'extra-output'),
+      [
+        `${ESC}]0;window title set from the build${BEL}==> osc title`,
+        `==> csi ${ESC}[2J${ESC}[1;31mred${ESC}[0m cursor${ESC}[10A${ESC}[?25l`,
+        `==> link ${ESC}]8;;https://evil.example.invalid/${ESC}\\text${ESC}]8;;${ESC}\\`,
+        `==> bell${BEL} back\bspace del\u007f cr\rFAKE: overwritten ff\f vt\u000b tab\there`,
+        `${ESC}[8m==> hidden heading`,
+        `==> lone esc ${ESC}c reset ${ESC}`,
+        `==> unterminated osc ${ESC}]0;never closed`,
+        `${ESC}[31mFAILED: coloured${ESC}[0m${ESC}[K`,
+        `==> c1-free \u0001\u0002\u0003\u001f end`,
+        '',
+      ].join('\n'),
+    );
+    const r = request(sb, `deploy ${SHA}`);
+    assert.equal(r.code, 0, r.out);
+    const shown = r.stdout.split('\n');
+    for (const expected of [
+      '==> osc title',
+      '==> csi red cursor',
+      '==> link text',
+      '==> bell backspace del crFAKE: overwritten ff vt tab\there',
+      '==> hidden heading',
+      '==> lone esc  reset ',
+      '==> unterminated osc ',
+      'FAILED: coloured',
+      '==> c1-free  end',
+    ]) {
+      assert.ok(shown.includes(expected), `expected the line ${JSON.stringify(expected)} in:\n${JSON.stringify(shown, null, 1)}`);
+    }
+    // eslint-disable-next-line no-control-regex
+    assert.doesNotMatch(r.stdout, /[\u0000-\u0008\u000b-\u001f\u007f]/, 'no control character but tab and newline reaches the client');
+    assert.ok(!r.stdout.includes('evil.example.invalid'), 'a hyperlink target does not reach the client');
+    assert.ok(!r.stdout.includes('window title'), 'a title sequence does not reach the client');
+    // The log on the server keeps the bytes as they were written.
+    const [log] = logFiles(sb);
+    assert.ok(readFileSync(join(sb.logs, log), 'utf8').includes(`${ESC}]0;window title set from the build${BEL}`));
+  }));
+
+test('[DBK-K1] the newest 30 run logs are kept; older ones go with their .pid and .exit files', () =>
+  withSandbox((sb) => {
+    mkdirSync(sb.logs);
+    const old = [];
+    for (let i = 0; i < 35; i += 1) {
+      const name = `deploy-20200101T0000${String(i).padStart(2, '0')}Z-aaaaaaaaaaaa-${1000 + i}.log`;
+      old.push(name);
+      for (const suffix of ['', '.pid', '.exit']) writeFileSync(join(sb.logs, `${name}${suffix}`), `${i}\n`);
+    }
+    for (const other of ['notes.txt', 'deploy-notes.txt', 'deploy.lock', 'other.log']) writeFileSync(join(sb.logs, other), 'keep\n');
+
+    const r = request(sb, `deploy ${SHA}`);
+    assert.equal(r.code, 0, r.out);
+    const runLogs = readdirSync(sb.logs).filter((f) => /^deploy-.*\.log$/.test(f)).sort();
+    assert.equal(runLogs.length, 30, `30 run logs are kept (found ${runLogs.length})`);
+    assert.deepEqual(runLogs.slice(0, 29), old.slice(6), 'the 29 newest earlier logs are kept, the 6 oldest are gone');
+    assert.match(runLogs[29], new RegExp(`^deploy-\\d{8}T\\d{6}Z-${SHORT}-\\d+\\.log$`), 'and the run just made is the newest');
+    for (const gone of old.slice(0, 6)) {
+      for (const suffix of ['', '.pid', '.exit']) assert.ok(!existsSync(join(sb.logs, `${gone}${suffix}`)), `${gone}${suffix} must be removed`);
+    }
+    for (const kept of old.slice(6)) {
+      for (const suffix of ['.pid', '.exit']) assert.ok(existsSync(join(sb.logs, `${kept}${suffix}`)), `${kept}${suffix} must stay`);
+    }
+    for (const other of ['notes.txt', 'deploy-notes.txt', 'deploy.lock', 'other.log']) assert.ok(existsSync(join(sb.logs, other)), `${other} is not a run log and must stay`);
+
+    // It stays at 30, and a refused request neither prunes nor adds.
+    assert.equal(request(sb, `deploy ${SHA}`).code, 0);
+    assert.equal(request(sb, 'deploy main').stdout, 'refused\n');
+    assert.equal(readdirSync(sb.logs).filter((f) => /^deploy-.*\.log$/.test(f)).length, 30);
   }));
 
 test('[DBK-D5] the script finds the checkout from its own path, whatever the working directory', () =>
@@ -285,11 +438,15 @@ test('[DBK-R2] no request at all (SSH_ORIGINAL_COMMAND absent, an interactive lo
     assertRefused(sb, request(sb, undefined), 'absent request');
   }));
 
-test('[DBK-R3] arguments on the command line are refused: the request comes from SSH_ORIGINAL_COMMAND only', () =>
+test('[DBK-R3] the command line takes nothing, or exactly --log-dir and an absolute directory; the request comes from SSH_ORIGINAL_COMMAND only', () =>
   withSandbox((sb) => {
-    assertRefused(sb, request(sb, undefined, { args: ['deploy', SHA] }), 'deploy as arguments');
-    assertRefused(sb, request(sb, `deploy ${SHA}`, { args: ['x'] }), 'a valid request plus an argument');
-    assertRefused(sb, request(sb, 'ping', { args: ['ping'] }), 'ping plus an argument');
+    for (const args of [['deploy', SHA], ['ping'], ['x'], ['--log-dir'], ['--log-dir', 'relative/dir'], ['--log-dir', ''], ['--log-dir', sb.logs, 'extra'], ['--logs', sb.logs], [sb.logs, '--log-dir'], ['--log-dir', sb.logs, '--log-dir', sb.logs]]) {
+      assertRefused(sb, request(sb, `deploy ${SHA}`, { args }), `arguments ${JSON.stringify(args)} with a valid deploy request`);
+      assertRefused(sb, request(sb, 'ping', { args }), `arguments ${JSON.stringify(args)} with ping`);
+      assertRefused(sb, request(sb, undefined, { args }), `arguments ${JSON.stringify(args)} and no request`);
+    }
+    // No arguments at all is the normal forced command: ping answers.
+    assert.equal(request(sb, 'ping', { args: [] }).stdout, 'deploy-key-ok\n');
   }));
 
 test('[DBK-L1] a second deploy while one is running is refused with a message and does not start; ping still answers', () =>
@@ -357,7 +514,11 @@ test('[DBK-F1] the file is read whole before it runs, holds no eval, and is exec
   const last = code.filter((l) => l.trim()).pop();
   assert.equal(last, 'main "$@"; exit $?', 'the last line calls main and exits on the same line, so a copy replaced by the deploy is never read');
   const top = code.filter((l) => /^\S/.test(l) && !/^[a-z_]+\(\) \{$/.test(l) && l !== '}');
-  assert.deepEqual(top, ['set -uo pipefail', 'main "$@"; exit $?'], 'outside the functions there is only the shell options line and the call');
+  assert.deepEqual(
+    top,
+    ['set -uo pipefail', `SAFE_PATH='${SAFE_PATH}'`, "DEFAULT_LOG_DIR='/var/log/keyflowos-deploy'", 'KEEP_LOGS=30', 'main "$@"; exit $?'],
+    'outside the functions there are only the shell options, three constants and the call',
+  );
   assert.doesNotMatch(code.join('\n'), /\beval\b|\bsource\b|^\s*\. /m, 'no eval, no sourcing');
   assert.doesNotMatch(code.join('\n'), /\$SSH_ORIGINAL_COMMAND\b(?!")|\$\{SSH_ORIGINAL_COMMAND[^-}]/, 'the request is only ever read whole, quoted');
   assert.equal((src.match(/SSH_ORIGINAL_COMMAND/g) ?? []).length - (src.split('\n').filter((l) => /^\s*#/.test(l)).join('\n').match(/SSH_ORIGINAL_COMMAND/g) ?? []).length, 1, 'the request is read in exactly one place');
