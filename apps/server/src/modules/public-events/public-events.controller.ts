@@ -3,7 +3,6 @@ import { Prisma } from '@prisma/client';
 import type { Request, Response } from 'express';
 import { PublicEventsService } from './public-events.service';
 import { PublicRateLimit, PublicRateLimitGuard } from '../../core/guards/public-rate-limit.guard';
-import { isCanonicalContactEventType } from '@keyflow/shared';
 
 const VISITOR_COOKIE = 'kf_vid';
 const COOKIE_MAX_AGE_DAYS = 365;
@@ -28,6 +27,23 @@ function writeVisitorCookie(res: Response, visitorId: string) {
     `${VISITOR_COOKIE}=${encodeURIComponent(visitorId)}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${secure}`,
   );
 }
+
+/**
+ * V1-AR-ACCESS-1 (C-2, D-373): the events an anonymous storefront visitor may
+ * record, exactly the ones the storefront sends (apps/web trackStoreEvent).
+ * Every other canonical contact event (a payment, an invoice, a deal, a
+ * deletion) is the business's own record, written by the server when it
+ * happens, never by an unauthenticated caller. payment.completed is recorded by
+ * StoreOrderService when the payment is confirmed.
+ */
+export const PUBLIC_TRACK_EVENT_TYPES: ReadonlySet<string> = new Set([
+  'storefront.viewed',
+  'product.viewed',
+  'service.viewed',
+  'cart.created',
+  'checkout.started',
+  'storefront.shared',
+]);
 
 type TrackBody = {
   type: string;
@@ -57,8 +73,8 @@ export class PublicEventsController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const type = (body?.type ?? '').trim();
-    if (!type || !isCanonicalContactEventType(type)) {
+    const type = typeof body?.type === 'string' ? body.type.trim() : '';
+    if (!type || !PUBLIC_TRACK_EVENT_TYPES.has(type)) {
       return { tracked: false, reason: 'invalid_type' };
     }
 
@@ -77,10 +93,10 @@ export class PublicEventsController {
       writeVisitorCookie(res, result.visitorId);
     }
 
+    // V1-AR-ACCESS-1 (C-2): the internal contact id is not the visitor's to know.
     return {
       tracked: true,
       visitorId: result.visitorId,
-      contactId: result.contactId,
       eventId: result.eventId,
     };
   }

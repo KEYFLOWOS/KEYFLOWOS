@@ -297,6 +297,28 @@ describe("order confirmation: no subscribe-to-updates promise, no call to a miss
   });
 });
 
+// V1-AR-ACCESS-1 (C-1, D-373): the public order read needs the customer's email (the server answers 404 without
+// one). A store order placed without an email cannot be opened there, so the confirmation offers no "View Order
+// Details" button that would open a 404; an order with an email opens its read with the email.
+describe("order confirmation: the order details link needs the customer's email (V1-AR-ACCESS-1)", () => {
+  it("OCL-01 RED-BEFORE: an order placed without an email offers no 'View Order Details' button", () => {
+    renderOrderConfirmation(null);
+    expect(document.body.textContent, "the order confirmation did not render").toContain("ORD-0001");
+    expect(screen.queryByRole("button", { name: /view order details/i })).toBeNull();
+  });
+
+  it("OCL-02: an order with an email opens the public order read with that email", () => {
+    const open = vi.fn();
+    vi.stubGlobal("open", open);
+    renderOrderConfirmation("buyer@example.test");
+    fireEvent.click(screen.getByRole("button", { name: /view order details/i }));
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(String(open.mock.calls[0][0])).toBe(
+      "http://api.test.local/site/storefront/public/order/ord_honest_1?email=buyer%40example.test",
+    );
+  });
+});
+
 describe("store footer and product page: no unearned badges", () => {
   it("the store page's footer does not say 'Instant Booking'", () => {
     render(<SecurityFooter primaryColor="#f97316" businessName="Pepper Co" />);
