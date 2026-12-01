@@ -12,7 +12,8 @@ function makeService(row?: Record<string, unknown>, scoringOverrides?: Partial<G
       businessBlueprint: {
         findUnique: vi.fn().mockResolvedValue(row ?? null),
         update: vi.fn().mockImplementation(({ data }) => Promise.resolve({ ...row, ...data })),
-        upsert: vi.fn().mockImplementation(({ create }) => Promise.resolve(create)),
+        createMany: vi.fn().mockResolvedValue({ count: row ? 0 : 1 }),
+        findUniqueOrThrow: vi.fn().mockResolvedValue(row ?? null),
       },
       business: {
         findUnique: vi.fn().mockResolvedValue({ id: 'biz_1', name: 'Test Business', metaData: {} }),

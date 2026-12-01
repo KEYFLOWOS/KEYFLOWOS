@@ -1461,7 +1461,17 @@ export class BlueprintService {
 
   /**
    * Build a baseline blueprint by mining the existing Business row + meta.
-   * Idempotent: only runs when no blueprint row exists.
+   * Idempotent: an existing blueprint row is returned as it is, unwritten.
+   *
+   * Safe when several callers seed one business at once, in or out of a
+   * transaction (V1-FU-BLUEPRINT-CONCURRENT-SEED). The row is written by one
+   * INSERT ... ON CONFLICT DO NOTHING (createMany with skipDuplicates) and then
+   * read back, so the caller that loses the race gets the winner's row and no
+   * unique violation is raised. That matters inside `tx`: Postgres aborts a
+   * transaction on any error, so catching the violation there would leave the
+   * caller's later statements refused. The previous
+   * `upsert({ where, create, update: {} })` was not atomic: Prisma sends an
+   * upsert with an empty `update` as SELECT then INSERT.
    */
   async seedFromBusiness(businessId: string, tx?: PrismaTx) {
     const client = tx ?? this.prisma.client;
@@ -1564,9 +1574,9 @@ export class BlueprintService {
     const completeness = this.calculateCompleteness(seed as any);
     const confidenceScores = this.calculateConfidenceScores(seed as any);
 
-    return client.businessBlueprint.upsert({
-      where: { businessId },
-      create: {
+    await client.businessBlueprint.createMany({
+      skipDuplicates: true,
+      data: [{
         businessId,
         schemaVersion: SCHEMA_VERSION,
         identity: identity as unknown as Prisma.InputJsonValue,
@@ -1598,11 +1608,13 @@ export class BlueprintService {
         executiveReadinessScore: 0,
         confidenceScores: confidenceScores as unknown as Prisma.InputJsonValue,
         completeness,
-      },
-      update: {},
+      }],
       // documentProfile is intentionally left empty on seed; it is populated
       // by GenesisDocumentPackService once the legal disclaimer is accepted.
     });
+
+    // Ours, or the row a concurrent seed committed first (left untouched).
+    return client.businessBlueprint.findUniqueOrThrow({ where: { businessId } });
   }
 
   private calculateCompleteness(sections: Record<BlueprintSectionKey, Record<string, unknown>>): number {
