@@ -38,6 +38,14 @@ vi.mock("@/lib/api", () => ({
   apiGet: async () => ({ data: null, error: null }),
   apiPatch: async () => ({ data: null, error: null }),
   apiPost: (...args: unknown[]) => apiPost(...args),
+  // P241 R3: sign-out's logout is sent with apiPostOnce (the session's Authorization read when sign-out began; its own
+  // behaviour is pinned against the real lib/api.ts in use-app-layout-logout-push-r3.test.tsx). Here it is the same
+  // recorded call, so these cases read as before.
+  apiPostOnce: (opts: { path: string; body: unknown }) => apiPost({ path: opts.path, body: opts.body }),
+  getAuthHeaders: () => {
+    const token = window.localStorage.getItem("kf_token");
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  },
 }));
 
 import { useAppLayout } from "@/hooks/use-app-layout";
