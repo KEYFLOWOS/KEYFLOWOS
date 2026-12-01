@@ -7,11 +7,12 @@
  * Emits proactive.negative_sentiment events when negative signals are found.
  */
 
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { ModelGatewayService } from '../../ai/model-gateway.service';
 import { capUntrusted, fenceUntrusted, withUntrustedContentRule, withoutInvisible } from '../../ai/untrusted-content';
 import { KeyCortexEventBusService } from '../key-cortex-event-bus.service';
+import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 export interface SentimentDetectionResult {
   detected: boolean;
@@ -67,7 +68,9 @@ export class SentimentWatcherService {
     private readonly prisma: PrismaService,
     private readonly eventBus: KeyCortexEventBusService,
     @Optional()
-    private readonly modelGateway?: ModelGatewayService,
+    private readonly modelGateway: ModelGatewayService | undefined,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   /**
@@ -86,27 +89,44 @@ export class SentimentWatcherService {
       const detection = await this.detectSentiment(text);
       if (!detection.detected) continue;
 
-      await this.eventBus.publish({
-        source: 'proactive_watcher',
-        type: 'proactive.negative_sentiment',
-        businessId,
-        payload: {
-          messageId: message.id,
-          channel: message.channel,
-          threadId: message.threadId ?? null,
-          contactId: message.contactId ?? null,
-          score: detection.score,
-          keywords: detection.keywords,
-          receivedAt: message.receivedAt ?? message.createdAt,
-        },
-        metadata: {
-          entityType: 'KeyInboxMessage',
-          entityId: message.id,
-          importance: detection.score > 0.8 ? 'high' : 'normal',
-        },
-      });
-
-      emitted++;
+      try {
+        await this.actionBoundary.admitGovernedEffect(
+          businessId,
+          'proactive_watcher_emit',
+          {
+            watcher: 'sentiment',
+            eventType: 'proactive.negative_sentiment',
+            entityId: message.id,
+          },
+          { surface: 'PRO_AUTO_MONITOR', principalUserId: null },
+          async () => {
+            await this.eventBus.publish({
+              source: 'proactive_watcher',
+              type: 'proactive.negative_sentiment',
+              businessId,
+              payload: {
+                messageId: message.id,
+                channel: message.channel,
+                threadId: message.threadId ?? null,
+                contactId: message.contactId ?? null,
+                score: detection.score,
+                keywords: detection.keywords,
+                receivedAt: message.receivedAt ?? message.createdAt,
+              },
+              metadata: {
+                entityType: 'KeyInboxMessage',
+                entityId: message.id,
+                importance: detection.score > 0.8 ? 'high' : 'normal',
+              },
+            });
+          },
+        );
+        emitted++;
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        this.logger.debug(`[scan] ${businessId}: sentiment emit refused by boundary: ${msg}`);
+        break;
+      }
     }
 
     this.logger.debug(

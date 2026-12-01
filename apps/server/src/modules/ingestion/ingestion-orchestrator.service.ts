@@ -1,4 +1,4 @@
-import { Injectable, Inject, Logger, NotFoundException, BadRequestException, ConflictException } from '@nestjs/common';
+import { Injectable, Inject, forwardRef, Logger, NotFoundException, BadRequestException, ConflictException, ForbiddenException, ServiceUnavailableException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { createHash } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -10,6 +10,8 @@ import { KeyInboxActionExecutorService, ActionExecutionResult } from '../key-inb
 import { InboxSuggestedAction } from '../key-inbox/key-inbox.types';
 import { normalizeKeyInboxChannel } from '../key-inbox/key-inbox.constants';
 import { IngestionItemInput } from '../../core/connectors/connector.interface';
+import { isStageOnlyPendingPaymentPlan } from '../key-autonomy/action-boundary/action-envelope';
+import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 /**
  * Phase 1 adapter strategy:
@@ -32,6 +34,7 @@ export class IngestionOrchestrator {
     @Inject(DriveIntakeOrchestrator) private readonly driveOrchestrator: DriveIntakeOrchestrator,
     @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
     @Inject(KeyInboxActionExecutorService) private readonly keyInboxActionExecutor: KeyInboxActionExecutorService,
+    @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   async receive(input: IngestionItemInput, businessId: string) {
@@ -185,10 +188,31 @@ export class IngestionOrchestrator {
           item.proposedActions as unknown as DriveIntakePlan,
         ) as any;
       } else if (this.isMessageSource(item.sourceType)) {
-        results = {
-          handledBy: 'key_inbox',
-          results: await this.executeMessageActions(item, userId),
-        };
+        const principalUserId =
+          userId && userId !== 'system' && userId !== 'user' ? userId.trim() : null;
+        const proposedList = Array.isArray(item.proposedActions) ? item.proposedActions : [];
+        const isPendingPaymentStagingOnly = isStageOnlyPendingPaymentPlan(proposedList);
+        const capability = isPendingPaymentStagingOnly
+          ? 'drive_intake_stage_pending_payment'
+          : 'ingestion_message_execute';
+        const envelopeArgs = isPendingPaymentStagingOnly
+          ? { intakeFileId: item.id, actionCount: proposedList.length }
+          : { itemId: item.id, actionCount: proposedList.length };
+        const admitted = await this.actionBoundary.admitGovernedEffect(
+          item.businessId,
+          capability,
+          envelopeArgs,
+          {
+            surface: principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+            principalUserId,
+            actorOrigin: principalUserId ? 'human_manual' : 'key_autonomous',
+          },
+          async () => ({
+            handledBy: 'key_inbox',
+            results: await this.executeMessageActions(item, userId),
+          }),
+        );
+        results = admitted.result;
       } else {
         throw new BadRequestException(`Unsupported source type for execution: ${item.sourceType}`);
       }
@@ -199,7 +223,14 @@ export class IngestionOrchestrator {
         { status: 'approved', executedResults: results as any, errorMessage: null },
       );
     } catch (err: any) {
-      if (err instanceof ConflictException) throw err;
+      if (
+        err instanceof ConflictException ||
+        err instanceof ActionNotClearedError ||
+        err instanceof ForbiddenException ||
+        err instanceof ServiceUnavailableException
+      ) {
+        throw err;
+      }
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(`Execution failed for ${itemId}: ${message}`);
       return await this.prisma.client.ingestionItem.update({

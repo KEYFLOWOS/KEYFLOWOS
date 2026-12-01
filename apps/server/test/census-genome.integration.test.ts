@@ -329,6 +329,7 @@ beforeAll(async () => {
   const { MomentumController } = await import('../src/modules/momentum/momentum.controller');
   const { ClientMomentumService } = await import('../src/modules/momentum/client-momentum.service');
   const { MomentumAiService } = await import('../src/modules/momentum/momentum-ai.service');
+  const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
 
   MODULE_SCOPE_KEY_VAL = MODULE_SCOPE_KEY;
   controllersMap = {
@@ -389,6 +390,7 @@ beforeAll(async () => {
       { provide: KeyflowVoiceService, useValue: makeRecorder('KeyflowVoiceService') },
       { provide: ClientMomentumService, useValue: makeRecorder('ClientMomentumService') },
       { provide: MomentumAiService, useValue: makeRecorder('MomentumAiService') },
+      KeyActionBoundaryService,
     ],
   })
     .overrideGuard(GenomeGateGuard)

@@ -81,6 +81,14 @@ function makeOrchestrator(plan: DriveIntakePlan) {
     // V1-44b review (SEC-V44b-R2): the approver may apply a credit note (revenue:write).
     assertMemberMayApply: vi.fn().mockResolvedValue(undefined),
   };
+  const actionBoundary = {
+    admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+      actionId: 'test',
+      fingerprint: 'fp',
+      result: await fn(),
+      replayed: false,
+    })),
+  };
   const orchestrator = new DriveIntakeOrchestrator(
     prisma as any,
     crm as any,
@@ -92,6 +100,7 @@ function makeOrchestrator(plan: DriveIntakePlan) {
     creditNotes as any,
     {} as any,
     paymentEvidence as any,
+    actionBoundary as any,
   );
   return { orchestrator, prisma, commerce, paymentEvidence, creditNotes };
 }

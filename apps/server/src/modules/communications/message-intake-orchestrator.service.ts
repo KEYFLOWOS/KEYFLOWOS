@@ -1,4 +1,4 @@
-import { Injectable, Inject, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, Inject, forwardRef, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { InteractionClassifierService, type ClassifiedIntent } from './interaction-classifier.service';
@@ -9,6 +9,7 @@ import { CommandService } from '../command/command.service';
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
 import { AiMessageSenderService } from '../ai/ai-message-sender.service';
 import { TimelineService } from '../timeline/timeline.service';
+import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 export interface InboundMessageEvent {
   businessId: string;
@@ -88,6 +89,7 @@ export class MessageIntakeOrchestrator {
     @Inject(TaskAssignmentService) private readonly taskAssignment: TaskAssignmentService,
     @Inject(AiMessageSenderService) private readonly sender: AiMessageSenderService,
     @Inject(TimelineService) private readonly timeline: TimelineService,
+    @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   /**
@@ -278,6 +280,38 @@ export class MessageIntakeOrchestrator {
 
     const plan = intake.proposedActions as unknown as MessageIntakePlan | null;
     if (!plan) throw new BadRequestException('No action plan found for this intake');
+
+    const principalUserId =
+      userId && userId !== 'system' && userId !== 'user' ? userId.trim() : null;
+
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      businessId,
+      'message_intake_execute_plan',
+      { intakeId, actionCount: plan.actions.length },
+      {
+        surface: principalUserId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId,
+        actorOrigin: principalUserId ? 'human_manual' : 'key_autonomous',
+      },
+      async () => this.runClaimedMessagePlan(businessId, intakeId, userId, intake, plan),
+    );
+    return result;
+  }
+
+  private async runClaimedMessagePlan(
+    businessId: string,
+    intakeId: string,
+    userId: string,
+    intake: { contactId: string | null; intentType: string | null },
+    plan: MessageIntakePlan,
+  ): Promise<{ success: boolean; results: ActionResult[] }> {
+    const claimed = await this.prisma.client.messageIntake.updateMany({
+      where: { id: intakeId, businessId, status: 'reviewing' },
+      data: { status: 'approved' },
+    });
+    if (claimed.count !== 1) {
+      throw new BadRequestException('This message intake is already being executed or has been executed');
+    }
 
     const results: ActionResult[] = [];
     let threadId: string | undefined;

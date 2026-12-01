@@ -25,6 +25,17 @@ function createMockCommunications() {
   };
 }
 
+function createMockActionBoundary() {
+  return {
+    admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+      actionId: 'test',
+      fingerprint: 'fp',
+      result: await fn(),
+      replayed: false,
+    })),
+  };
+}
+
 function createMentalModel(overrides: any = {}) {
   return {
     businessId: 'biz_1',
@@ -97,6 +108,7 @@ describe('KeyCortexDigestService', () => {
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as any,
     );
 
     const digest = await service.generateDailyDigest('biz_1');
@@ -124,6 +136,7 @@ describe('KeyCortexDigestService', () => {
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as any,
     );
 
     const digest = await service.generateWeeklyDigest('biz_1');
@@ -144,6 +157,7 @@ describe('KeyCortexDigestService', () => {
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as any,
     );
 
     const digest = await service.generateDailyDigest('biz_1');
@@ -163,6 +177,7 @@ describe('KeyCortexDigestService', () => {
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as any,
     );
 
     const { digest, result } = await service.deliverDailyDigest('biz_1', 'email');
@@ -192,6 +207,7 @@ describe('KeyCortexDigestService', () => {
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as any,
     );
 
     const { result } = await service.deliverDailyDigest('biz_1');

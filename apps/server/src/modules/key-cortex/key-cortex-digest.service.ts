@@ -6,11 +6,12 @@
  * digest. Digests can be delivered through the CommunicationsService facade.
  */
 
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, forwardRef } from '@nestjs/common';
 import { KeyBiEngineService } from './key-bi-engine.service';
 import { KeyCortexInsightService } from './key-cortex-insight.service';
 import { KeyCortexMemoryRetrievalService } from './key-cortex-memory-retrieval.service';
 import { CommunicationsService } from '../communications/communications.service';
+import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 export interface KeyCortexDigest {
   businessId: string;
@@ -32,6 +33,8 @@ export class KeyCortexDigestService {
     private readonly insightService: KeyCortexInsightService,
     private readonly memoryRetrieval: KeyCortexMemoryRetrievalService,
     private readonly communications: CommunicationsService,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   /**
@@ -187,36 +190,49 @@ export class KeyCortexDigestService {
     return parts.join(' ');
   }
 
-  private async sendDigest(
+  async sendDigest(
     businessId: string,
     digest: KeyCortexDigest,
     channel: 'email' | 'whatsapp' | 'sms',
+    actionId?: string | null,
   ): Promise<{ success: boolean; contentId?: string; error?: string }> {
-    const subject =
-      digest.period === 'daily'
-        ? `Your daily business digest — ${digest.generatedAt.toLocaleDateString()}`
-        : `Your weekly business digest — week of ${digest.generatedAt.toLocaleDateString()}`;
-
     const body = this.formatDigestBody(digest);
 
-    try {
-      const result = await this.communications.sendBroadcast({
-        businessId,
-        segment: 'business_owners',
-        channel,
-        body,
-      });
+    const outcome = await this.actionBoundary.admitGovernedEffect(
+      businessId,
+      'proactive_digest_delivery',
+      {
+        digestType: digest.period,
+        periodLabel: digest.period,
+        recipientCount: 1,
+      },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        actionId: actionId ?? null,
+      },
+      async () => {
+        try {
+          const result = await this.communications.sendBroadcast({
+            businessId,
+            segment: 'business_owners',
+            channel,
+            body,
+          });
 
-      return {
-        success: result.success,
-        contentId: result.contentId,
-        error: result.error,
-      };
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      this.logger.warn(`[sendDigest] failed for ${businessId}: ${msg}`);
-      return { success: false, error: msg };
-    }
+          return {
+            success: result.success,
+            contentId: result.contentId,
+            error: result.error,
+          };
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          this.logger.warn(`[sendDigest] failed for ${businessId}: ${msg}`);
+          return { success: false, error: msg };
+        }
+      },
+    );
+    return outcome.result;
   }
 
   private formatDigestBody(digest: KeyCortexDigest): string {

@@ -129,8 +129,11 @@ beforeAll(async () => {
     const { KnowledgeIngestionService } = await import(
       '../src/modules/key-cortex/knowledge-ingestion.service'
     );
+    const { KeyActionBoundaryService } = await import(
+      '../src/modules/key-autonomy/action-boundary/key-action-boundary.service'
+    );
     controllers.push(KnowledgeIngestionController);
-    extraProviders.push(KnowledgeIngestionService);
+    extraProviders.push(KnowledgeIngestionService, KeyActionBoundaryService);
   }
 
   const moduleRef = await Test.createTestingModule({

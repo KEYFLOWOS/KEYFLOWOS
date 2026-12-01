@@ -484,6 +484,7 @@ beforeAll(async () => {
   const { EntityResolutionService } = await import('../src/core/connectors/entity-resolution.service');
   const { KeyInboxService } = await import('../src/modules/key-inbox/key-inbox.service');
   const { KeyInboxActionExecutorService } = await import('../src/modules/key-inbox/key-inbox-action-executor.service');
+  const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
 
   systemActorId = KEY_SYSTEM_ACTOR_ID;
 
@@ -550,7 +551,20 @@ beforeAll(async () => {
       { provide: ConnectorIntelligenceService, useValue: {} },
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },
-      { provide: AiOversightService, useValue: { resolveApproval: async () => undefined } },
+      {
+        provide: AiOversightService,
+        useValue: {
+          resolveApproval: async () => undefined,
+          evaluate: async () => ({
+            allowed: true,
+            requiresQuickConfirm: false,
+            requiresFormalApproval: false,
+            requiresAdminApproval: false,
+            tier: 1,
+            reason: 'test-tier1-allowed',
+          }),
+        },
+      },
       { provide: CreditNoteService, useValue: {} },
       // W7-DRIVE-INTAKE-SCOPE review repair (PA-18g): the real data-inbox
       // service and ingestion orchestrator; the items seeded here are
@@ -558,6 +572,7 @@ beforeAll(async () => {
       // the Key Inbox (message sources only) are stubs off the boundary.
       DataInboxService,
       IngestionOrchestrator,
+      KeyActionBoundaryService,
       { provide: EntityResolutionService, useValue: {} },
       { provide: KeyInboxService, useValue: {} },
       { provide: KeyInboxActionExecutorService, useValue: {} },
