@@ -359,14 +359,15 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
 
 describe('the unauthenticated HTTP surface', () => {
   it('the parser handles a class-level guard — key-cortex is fully covered', () => {
-    // 72 handlers, one @UseGuards directly under @Controller. If this reads as
-    // open, the class-level guard detection is wrong and every number below is inflated.
+    // 52 live handlers (75 before P446 / D-342 retired 23 dead routes), one @UseGuards
+    // directly under @Controller. If this reads as open, the class-level guard detection
+    // is wrong and every number below is inflated.
     const src = fs.readFileSync(
       path.join(SRC, 'modules', 'key-cortex', 'key-cortex.controller.ts'),
       'utf8',
     );
     const s = surfaceOf(src);
-    expect(s.handlers).toBeGreaterThan(60);
+    expect(s.handlers).toBe(52);
     expect(s.open, 'a class-level guard was not detected').toBe(0);
 
     // Negative controls (P315): comments, strings, and OptionalAuthGuard never satisfy AuthGuard.

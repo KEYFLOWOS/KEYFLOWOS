@@ -1850,26 +1850,12 @@ Every other route is applied (above).
 | `KeyCortexController.createMonitor` | POST | `/api/v1/cortex/monitors` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
 | `KeyCortexController.createSession` | POST | `/api/v1/cortex/sessions` | exempt-own | a KEY session for the caller; its context snapshot carries no money figure without revenue read (W11-CORTEX-SESSION-SNAPSHOT-SCOPE) |
 | `KeyCortexController.deleteSession` | DELETE | `/api/v1/cortex/sessions/:id` | exempt-check | check:requireOwnSession (the caller's own KEY session) |
-| `KeyCortexController.documentAsk` | POST | `/api/v1/cortex/documents/ask` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.documentCompare` | POST | `/api/v1/cortex/documents/compare` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.documentDelete` | DELETE | `/api/v1/cortex/documents/:id` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.documentExtract` | POST | `/api/v1/cortex/documents/extract` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.documentUpload` | POST | `/api/v1/cortex/documents` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.evolutionTune` | POST | `/api/v1/cortex/evolution/tune` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
 | `KeyCortexController.executeBatch` | POST | `/api/v1/cortex/batch` | exempt-guard | guard:CortexMemberAuthorityGuard; check:assertDirectCommands |
 | `KeyCortexController.executeCommand` | POST | `/api/v1/cortex/execute` | exempt-guard | guard:CortexMemberAuthorityGuard; check:assertDirectCommands |
 | `KeyCortexController.flowApplyTemplate` | POST | `/api/v1/cortex/flows/apply-template` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.flowCreate` | POST | `/api/v1/cortex/flows` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.flowDelete` | DELETE | `/api/v1/cortex/flows/:id` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
 | `KeyCortexController.flowExecute` | POST | `/api/v1/cortex/flows/:id/execute` | exempt-guard | guard:CortexMemberAuthorityGuard |
-| `KeyCortexController.flowGenerate` | POST | `/api/v1/cortex/flows/generate` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.flowToggle` | POST | `/api/v1/cortex/flows/:id/toggle` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.flowUpdate` | PUT | `/api/v1/cortex/flows/:id` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
 | `KeyCortexController.generateInsights` | POST | `/api/v1/cortex/insights` | applied | `revenue:read` |
 | `KeyCortexController.listen` | POST | `/api/v1/cortex/voice/listen` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.phoneAnalyze` | POST | `/api/v1/cortex/phone/analyze` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.phoneCall` | POST | `/api/v1/cortex/phone/call` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
-| `KeyCortexController.phoneScript` | POST | `/api/v1/cortex/phone/script` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
 | `KeyCortexController.queryModule` | POST | `/api/v1/cortex/query` | exempt-guard | guard:CortexMemberAuthorityGuard (the member's module scope on the queried module) |
 | `KeyCortexController.recordFeedback` | POST | `/api/v1/cortex/feedback` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
 | `KeyCortexController.rollback` | POST | `/api/v1/cortex/rollback` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |

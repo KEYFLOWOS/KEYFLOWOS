@@ -334,9 +334,9 @@ describe('fixture sanity (real rows)', () => {
     expect(expectedNodes.length).toBeGreaterThan(5);
   });
 
-  it("the guarded sibling GET flows/:id refuses the same callers for a real flow id: 401 with no identity, 403 for B's owner naming A", async () => {
-    expect((await get(`flows/${ID.flowA}`, { query: `businessId=${ID.bizA}` })).status).toBe(401);
-    expect((await get(`flows/${ID.flowA}`, { user: ID.ownerB, query: `businessId=${ID.bizA}` })).status).toBe(403);
+  it('the dead sibling GET flows/:id was retired in P446 (D-342) and answers 404 (cannot shadow flows/templates or flows/nodes)', async () => {
+    expect((await get(`flows/${ID.flowA}`, { query: `businessId=${ID.bizA}` })).status).toBe(404);
+    expect((await get(`flows/${ID.flowA}`, { user: ID.ownerA, query: `businessId=${ID.bizA}` })).status).toBe(404);
   });
 });
 
