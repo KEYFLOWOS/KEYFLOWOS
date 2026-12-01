@@ -948,11 +948,12 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
   interface Waiter { pid: number; query: string; blockedBy: number[] }
   /**
    * The statement a blueprint seed waits in, and the one updateBlueprint waits
-   * in when another transaction holds the row: its UPDATE of the sections (it
-   * has read the row by then), or a lock it takes on the row before it reads it.
+   * in when another transaction holds the row: the row lock it takes before it
+   * reads the row (V1-FU-BLUEPRINT-LOST-UPDATE; before that it waited in its
+   * UPDATE of the sections, its read already made).
    */
   const SEED_INSERT = /^INSERT INTO "public"\."business_blueprints"/;
-  const BLUEPRINT_WRITE_WAIT = /^(UPDATE "public"\."business_blueprints" SET "identity"|SELECT id FROM business_blueprints WHERE business_id = \$1 FOR (NO KEY )?UPDATE)/;
+  const BLUEPRINT_WRITE_WAIT = /^SELECT id FROM business_blueprints WHERE business_id = \$1 FOR NO KEY UPDATE/;
   const TX = { timeout: 60_000, maxWait: 20_000 };
 
   /**
@@ -1074,10 +1075,11 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
 
     // The order is fixed by a row lock on this business's own blueprint row:
     //   1. this test holds the row FOR UPDATE (reads pass, writes to this row wait);
-    //   2. a second PATCH answers; its mirror waits to write the row;
-    //   3. /complete, in its transaction, waits to write the row, queued behind
+    //   2. a second PATCH answers; its mirror waits for the row before it reads it;
+    //   3. /complete, in its transaction, waits for the row too, queued behind
     //      the mirror;
-    //   4. the test commits: the mirror writes first, /complete second.
+    //   4. the test commits: the mirror reads and writes first, then /complete
+    //      reads what the mirror stored and writes second.
     let patched: Resp | undefined;
     let complete: Promise<Resp> | undefined;
     let holderPid = 0;

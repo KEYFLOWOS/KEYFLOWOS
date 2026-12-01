@@ -138,10 +138,11 @@ interface Waiter { pid: number; query: string; blockedBy: number[] }
 
 /**
  * The statement a blueprint writer waits in when another transaction holds
- * the business's blueprint row: its UPDATE of the sections (it has read the
- * row by then), or a lock it takes on the row before it reads it.
+ * the business's blueprint row: the row lock it takes before it reads the
+ * row. A writer seen waiting here has not read the sections yet; before the
+ * fix a writer waited in its UPDATE of the sections, its read already made.
  */
-const BLUEPRINT_WRITE_WAIT = /^(UPDATE "public"\."business_blueprints" SET "identity"|SELECT id FROM business_blueprints WHERE business_id = \$1 FOR (NO KEY )?UPDATE)/;
+const BLUEPRINT_WRITE_WAIT = /^SELECT id FROM business_blueprints WHERE business_id = \$1 FOR NO KEY UPDATE/;
 /** The statement the fact scoring waits in when a genome_facts row is held. */
 const FACT_SCORE_UPDATE = /^UPDATE "public"\."genome_facts" SET/;
 
