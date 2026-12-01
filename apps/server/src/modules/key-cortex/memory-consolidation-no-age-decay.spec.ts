@@ -16,7 +16,18 @@
  *                       what is written: the read is newest first, so the first row per key wins (not the last)
  *   MCD-02  pin         run() still withdraws, resolves conflicts and promotes (the other three steps run)
  */
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterAll } from 'vitest';
+
+// The unit run shares one module registry per worker (isolate: false) and shuffles file order
+// (vitest.unit.config.ts, FU-UNIT-MOCK-ISOLATION). When parasympathetic-consolidation.spec.ts ran first in
+// the same worker, the service imported below was its copy, bound to the real ai-memory.service, and the
+// vi.mock below never applied: MCD-04 then called the real upsert against this file's partial Prisma double.
+// Reset the registry before the imports so the mock binds, and after the last case so the next file does
+// not inherit the mocked copy.
+// Replay (failed MCD-04 before this reset): vitest run -c vitest.unit.config.ts --poolOptions.forks.singleFork
+//   --sequence.seed=3 src/modules/key-cortex/parasympathetic-consolidation.spec.ts <this file>
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
 
 const doors = vi.hoisted(() => ({ upsert: vi.fn(async () => ({})) }));
 vi.mock('../ai/ai-memory.service', async (importOriginal) => ({
