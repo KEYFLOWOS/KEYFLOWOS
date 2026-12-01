@@ -33,10 +33,19 @@
  *           and DEPLOY_EXPECT_SHA, and nothing else; the log directory is not
  *           read from the environment; commands are not looked up on the
  *           caller's PATH.
- *   DBK-C*  forwarded lines carry no escape sequence and no control
- *           character but tab (OSC titles and hyperlinks, CSI, CR, BEL, DEL).
- *   DBK-K*  the newest 30 run logs are kept; older ones go with their .pid
- *           and .exit files, and nothing else in the directory is touched.
+ *   DBK-C*  forwarded lines are valid UTF-8 with no escape sequence and no
+ *           control character but tab: OSC titles and hyperlinks, CSI, CR,
+ *           BEL, DEL, a lone 0x9b and other invalid bytes, and the C1 range
+ *           U+0080..U+009F are removed; an em dash, accented text and emoji
+ *           are not.
+ *   DBK-K*  the newest 30 deploy logs are kept; older ones go with their
+ *           .pid and .exit files, and nothing else in the directory is
+ *           touched. A run deploy.sh refused because main was not the
+ *           requested commit is filed as refused-*.log (newest 10 kept) and
+ *           never evicts a deploy log.
+ *   DBK-G*  the log directory is created 0700 when absent; one that exists
+ *           is used only when it is a real directory, owned by the user,
+ *           mode 0700, and its mode is never changed.
  *   DBK-F*  the file is shaped so bash never reads a copy replaced under it,
  *           and holds no eval.
  */
@@ -68,6 +77,12 @@ printf '\\n\\033[1m==> %s\\033[0m\\n' "Preflight"
 printf '${NOISE} POSTGRES_PASSWORD=not-a-real-value\\n'
 printf '  ==> an indented line is not a heading\\n'
 printf '#12 [build 4/9] RUN pnpm install ==> not a heading either\\n'
+if [ -e "$STATE/refuse-sha" ]; then
+  printf '\\n\\033[1m==> %s\\033[0m\\n' "Fetching main"
+  printf '\\n\\033[31mFAILED: %s\\033[0m\\n' "main is aaaaaaaaaaaa, but DEPLOY_EXPECT_SHA asks for \${DEPLOY_EXPECT_SHA:0:12}.
+     The ref moved since that commit was chosen (or it was never the head of the ref)." >&2
+  exit 1
+fi
 if [ -e "$STATE/hold" ]; then
   : > "$STATE/started"
   while [ ! -e "$STATE/release" ]; do sleep 0.05; done
@@ -106,7 +121,12 @@ function envFor(sb, request, extra = {}) {
 }
 
 /** Runs the wrapper to its end, as sshd would: no arguments, the request in SSH_ORIGINAL_COMMAND. */
-function request(sb, req, { env = {}, args = ['--log-dir', sb.logs], cwd = sb.dir } = {}) {
+function request(sb, req, { env = {}, args = ['--log-dir', sb.logs], cwd = sb.dir, raw = false } = {}) {
+  if (raw) {
+    // Bytes as they are, for the cases that are about bytes.
+    const b = spawnSync('bash', [sb.wrapper, ...args], { cwd, env: envFor(sb, req, env), timeout: 60_000 });
+    return { code: b.status, stdoutBytes: b.stdout, stderrBytes: b.stderr };
+  }
   const r = spawnSync('bash', [sb.wrapper, ...args], { cwd, encoding: 'utf8', env: envFor(sb, req, env), timeout: 60_000 });
   return { code: r.status, signal: r.signal, stdout: r.stdout ?? '', stderr: r.stderr ?? '', out: `${r.stdout ?? ''}${r.stderr ?? ''}` };
 }
@@ -335,7 +355,7 @@ test('[DBK-C1] forwarded lines carry no escape sequence and no control character
 
 test('[DBK-K1] the newest 30 run logs are kept; older ones go with their .pid and .exit files', () =>
   withSandbox((sb) => {
-    mkdirSync(sb.logs);
+    mkdirSync(sb.logs, { mode: 0o700 });
     const old = [];
     for (let i = 0; i < 35; i += 1) {
       const name = `deploy-20200101T0000${String(i).padStart(2, '0')}Z-aaaaaaaaaaaa-${1000 + i}.log`;
@@ -378,6 +398,171 @@ test('[DBK-D6] without scripts/deploy.sh nothing is started', () =>
     assert.equal(r.code, 1, r.out);
     assert.match(r.stdout, /scripts\/deploy\.sh is missing/);
     assert.ok(!existsSync(sb.logs));
+  }));
+
+/** Thirty earlier deploy logs with their exit files, oldest first. */
+function seedDeployLogs(sb, n = 30) {
+  if (!existsSync(sb.logs)) mkdirSync(sb.logs, { mode: 0o700 });
+  const names = [];
+  for (let i = 0; i < n; i += 1) {
+    const name = `deploy-20200101T0000${String(i).padStart(2, '0')}Z-aaaaaaaaaaaa-${1000 + i}.log`;
+    names.push(name);
+    writeFileSync(join(sb.logs, name), `real deploy ${i}\n`);
+    writeFileSync(join(sb.logs, `${name}.exit`), '0\n');
+  }
+  return names;
+}
+const named = (sb, re) => readdirSync(sb.logs).filter((f) => re.test(f)).sort();
+
+test('[DBK-K2] forty requests for a commit that is not main leave the thirty deploy logs alone', () =>
+  withSandbox((sb) => {
+    const real = seedDeployLogs(sb);
+    writeFileSync(join(sb.state, 'refuse-sha'), '');
+    let last;
+    for (let i = 0; i < 40; i += 1) {
+      last = request(sb, `deploy ${SHA}`);
+      assert.equal(last.code, 1, last.out);
+    }
+    assert.equal(calls(sb).length, 40, 'each request reached deploy.sh, which refused it');
+    assert.deepEqual(named(sb, /^deploy-.*\.log$/), real, 'the thirty deploy logs are all still there, and nothing was added to them');
+    for (const name of real) {
+      assert.equal(readFileSync(join(sb.logs, name), 'utf8'), `real deploy ${real.indexOf(name)}\n`, `${name} is untouched`);
+      assert.ok(existsSync(join(sb.logs, `${name}.exit`)), `${name}.exit is still there`);
+    }
+    const refused = named(sb, /^refused-.*\.log$/);
+    assert.equal(refused.length, 10, `the newest 10 refused logs are kept (found ${refused.length})`);
+    for (const name of refused) {
+      assert.match(name, new RegExp(`^refused-\\d{8}T\\d{6}Z-${SHORT}-\\d+\\.log$`));
+      assert.equal(mode(join(sb.logs, name)), '600');
+      assert.equal(readFileSync(join(sb.logs, `${name}.exit`), 'utf8'), '1\n', 'each keeps its exit code');
+      assert.match(readFileSync(join(sb.logs, name), 'utf8'), /DEPLOY_EXPECT_SHA asks for/);
+    }
+    assert.deepEqual(named(sb, /\.(pid|exit)$/).filter((f) => !real.includes(f.replace(/\.exit$/, '')) && !refused.includes(f.replace(/\.exit$/, ''))), [], 'no pid or exit file is left without its log');
+    assert.deepEqual(named(sb, /\.pid$/), [], 'no pid file outlives its run');
+
+    // The client is told why, and where the log ended up.
+    assert.match(last.stdout, new RegExp(`^FAILED: main is aaaaaaaaaaaa, but DEPLOY_EXPECT_SHA asks for ${SHORT}\\.$`, 'm'));
+    const tail = last.stdout.trim().split('\n').pop();
+    assert.ok(tail.startsWith(`deploy-by-key: FAILED. scripts/deploy.sh main exited 1 for ${SHORT}. See ${join(sb.logs, 'refused-')}`), tail);
+    assert.ok(existsSync(tail.replace(/^.*See /, '').replace(/ on the server\.$/, '')), 'the log the client is pointed at exists');
+  }));
+
+test('[DBK-K3] a deploy that fails for any other reason is a deploy log, and a passing one evicts only the oldest deploy log', () =>
+  withSandbox((sb) => {
+    const real = seedDeployLogs(sb);
+    writeFileSync(join(sb.state, 'rc'), '1\n');
+    const failed = request(sb, `deploy ${SHA}`);
+    assert.equal(failed.code, 1, failed.out);
+    assert.deepEqual(named(sb, /^refused-/), [], 'an ordinary failure is not filed as refused');
+    let logs = named(sb, /^deploy-.*\.log$/);
+    assert.equal(logs.length, 30);
+    assert.deepEqual(logs.slice(0, 29), real.slice(1), 'the oldest deploy log made room');
+    assert.ok(!existsSync(join(sb.logs, `${real[0]}.exit`)), 'with its exit file');
+
+    writeFileSync(join(sb.state, 'rc'), '0\n');
+    assert.equal(request(sb, `deploy ${SHA}`).code, 0);
+    logs = named(sb, /^deploy-.*\.log$/);
+    assert.equal(logs.length, 30);
+    assert.deepEqual(logs.slice(0, 28), real.slice(2));
+  }));
+
+test('[DBK-K4] the wrapper recognises a refusal by the line scripts/deploy.sh really prints', () => {
+  assert.ok(existsSync(WRAPPER), 'scripts/deploy-by-key.sh must exist');
+  const deploySh = readFileSync(join(REPO_ROOT, 'scripts', 'deploy.sh'), 'utf8');
+  assert.ok(deploySh.includes('die "$what is ${got:0:12}, but DEPLOY_EXPECT_SHA asks for ${want:0:12}.'), 'control: deploy.sh still words its refusal this way');
+  const wrapper = readFileSync(WRAPPER, 'utf8');
+  assert.ok(wrapper.includes('grep -aEq "FAILED: .* is [0-9a-f]{12}, but DEPLOY_EXPECT_SHA asks for [0-9a-f]{12}\\."'), 'the wrapper looks for exactly that line');
+  assert.match(wrapper, /^KEEP_LOGS=30$/m);
+  assert.match(wrapper, /^KEEP_REFUSED_LOGS=10$/m);
+});
+
+test('[DBK-G1] an absent log directory is created 0700, parents included', () =>
+  withSandbox((sb) => {
+    const dir = join(sb.dir, 'var', 'log', 'deploys');
+    const r = request(sb, `deploy ${SHA}`, { args: ['--log-dir', dir] });
+    assert.equal(r.code, 0, r.out);
+    assert.equal(mode(dir), '700');
+    assert.equal(mode(join(sb.dir, 'var')), '700', 'a parent the wrapper had to create is private too');
+    assert.equal(readdirSync(dir).filter((f) => f.endsWith('.log')).length, 1);
+  }));
+
+test('[DBK-G2] an existing log directory is used only as it should be: owned by the user, mode 0700, never chmod-ed', () =>
+  withSandbox((sb) => {
+    const NOT_USABLE = /^deploy-by-key: the log directory must be a directory owned by the deploy user with mode 0700 \(it is created when absent\)\. Nothing was started\.\n$/;
+    for (const bits of [0o755, 0o750, 0o770, 0o777, 0o711, 0o500]) {
+      const dir = join(sb.dir, `logs-${bits.toString(8)}`);
+      mkdirSync(dir);
+      chmodSync(dir, bits);
+      const r = request(sb, `deploy ${SHA}`, { args: ['--log-dir', dir] });
+      assert.equal(r.code, 1, `mode ${bits.toString(8)}: ${r.out}`);
+      assert.match(r.stdout, NOT_USABLE, `mode ${bits.toString(8)}`);
+      assert.equal(mode(dir), bits.toString(8), `mode ${bits.toString(8)} must be left as it was`);
+      chmodSync(dir, 0o700);
+      assert.deepEqual(readdirSync(dir), [], `mode ${bits.toString(8)}: nothing is written into a refused directory`);
+    }
+    // A symlink to a good directory, and a file, are not directories to use.
+    const good = join(sb.dir, 'good');
+    mkdirSync(good, { mode: 0o700 });
+    const link = join(sb.dir, 'link');
+    spawnSync('ln', ['-s', good, link]);
+    assert.match(request(sb, `deploy ${SHA}`, { args: ['--log-dir', link] }).stdout, NOT_USABLE, 'a symlink');
+    const file = join(sb.dir, 'a-file');
+    writeFileSync(file, '');
+    assert.match(request(sb, `deploy ${SHA}`, { args: ['--log-dir', file] }).stdout, NOT_USABLE, 'a file');
+    assert.deepEqual(calls(sb), [], 'deploy.sh is never started without a usable log directory');
+    assert.deepEqual(readdirSync(good), []);
+
+    // The same directory at 0700 is fine, and stays 0700.
+    const ok = request(sb, `deploy ${SHA}`, { args: ['--log-dir', good] });
+    assert.equal(ok.code, 0, ok.out);
+    assert.equal(mode(good), '700');
+
+    const code = readFileSync(WRAPPER, 'utf8').split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
+    assert.doesNotMatch(code, /chmod\s+(-\S+\s+)*0?7\d\d\b/, 'the wrapper never sets a directory mode');
+    assert.match(code, /\[ -O "\$dir" \]/, 'ownership is checked');
+  }));
+
+test('[DBK-C2] forwarded lines are valid UTF-8 without C1 controls; real text survives', () =>
+  withSandbox((sb) => {
+    const b = (...parts) => Buffer.concat(parts.map((x) => (typeof x === 'string' ? Buffer.from(x, 'utf8') : Buffer.from(x))));
+    writeFileSync(
+      join(sb.state, 'extra-output'),
+      Buffer.concat([
+        b('==> lone csi ', [0x9b], '31mred\n'),
+        b('==> c1 csi ', [0xc2, 0x9b], '31mred\n'),
+        b('==> c1 others ', [0xc2, 0x80], [0xc2, 0x85], [0xc2, 0x90], [0xc2, 0x9d], [0xc2, 0x9f], ' end\n'),
+        b('==> text — café naïve Łódź 日本語 🚀 ok\n'),
+        b('==> nbsp ', [0xc2, 0xa0], 'kept\n'),
+        b('==> invalid ', [0xff], [0xfe], [0xc3], '(x', [0x80], '\n'),
+        b('==> overlong ', [0xc0, 0xaf], ' end\n'),
+        b('==> cut! ', 'é'.repeat(200), '\n'),
+      ]),
+    );
+    const r = request(sb, `deploy ${SHA}`, { raw: true });
+    assert.equal(r.code, 0, r.stdoutBytes.toString('latin1'));
+    let text;
+    assert.doesNotThrow(() => {
+      text = new TextDecoder('utf-8', { fatal: true }).decode(r.stdoutBytes);
+    }, 'what reaches the client must be valid UTF-8');
+    // eslint-disable-next-line no-control-regex
+    assert.doesNotMatch(text, /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/, 'no C0 (but tab, newline), DEL or C1 character reaches the client');
+    const shown = text.split('\n');
+    for (const expected of [
+      '==> lone csi 31mred',
+      '==> c1 csi 31mred',
+      '==> c1 others  end',
+      '==> text — café naïve Łódź 日本語 🚀 ok',
+      '==> nbsp  kept',
+      '==> invalid (x',
+      '==> overlong  end',
+      // 300 bytes at most: the 9-byte prefix, 145 two-byte letters, and the
+      // half letter that the cut leaves is dropped, not sent.
+      `==> cut! ${'é'.repeat(145)}`,
+      `DEPLOYED — /healthz reports ${SHORT}, status ok, API reachable: what we just built.`,
+    ]) {
+      assert.ok(shown.includes(expected), `expected the line ${JSON.stringify(expected)} in:\n${JSON.stringify(shown, null, 1)}`);
+    }
+    assert.equal(r.stderrBytes.length, 0);
   }));
 
 const REFUSED_REQUESTS = [
@@ -516,8 +701,8 @@ test('[DBK-F1] the file is read whole before it runs, holds no eval, and is exec
   const top = code.filter((l) => /^\S/.test(l) && !/^[a-z_]+\(\) \{$/.test(l) && l !== '}');
   assert.deepEqual(
     top,
-    ['set -uo pipefail', `SAFE_PATH='${SAFE_PATH}'`, "DEFAULT_LOG_DIR='/var/log/keyflowos-deploy'", 'KEEP_LOGS=30', 'main "$@"; exit $?'],
-    'outside the functions there are only the shell options, three constants and the call',
+    ['set -uo pipefail', `SAFE_PATH='${SAFE_PATH}'`, "DEFAULT_LOG_DIR='/var/log/keyflowos-deploy'", 'KEEP_LOGS=30', 'KEEP_REFUSED_LOGS=10', "RUNNER='", "'", 'main "$@"; exit $?'],
+    'outside the functions there are only the shell options, the constants (the detached run\'s script among them) and the call',
   );
   assert.doesNotMatch(code.join('\n'), /\beval\b|\bsource\b|^\s*\. /m, 'no eval, no sourcing');
   assert.doesNotMatch(code.join('\n'), /\$SSH_ORIGINAL_COMMAND\b(?!")|\$\{SSH_ORIGINAL_COMMAND[^-}]/, 'the request is only ever read whole, quoted');

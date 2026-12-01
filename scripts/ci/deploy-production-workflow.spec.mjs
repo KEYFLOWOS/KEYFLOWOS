@@ -27,7 +27,8 @@
  *   DPA-11  the deploy job's scripts use a short allow-list of commands, and
  *           its two ssh invocations are exactly the pinned argument lists.
  *   DPA-12  the only requests sent over ssh are `ping` and
- *           `deploy "$APPROVED_SHA"`.
+ *           `deploy "$APPROVED_SHA"`; the deploy step ends with ssh's exit
+ *           code and records whether the server answered (any code but 255).
  *   DPA-13  order: key install and mask, ping (must answer deploy-key-ok),
  *           re-check that main is still the approved commit, then deploy.
  *   DPA-14  the key file is 0600 under $RUNNER_TEMP, CR-free, always removed.
@@ -36,9 +37,10 @@
  *           repository's other workflows pin them.
  *   DPA-17  verify runs whenever the deploy request was sent, fails unless
  *           production reports the approved commit, and runs the existing
- *           drift check with zero tolerance. After a deploy job that did not
- *           succeed it waits for the detached deploy: 90 polls 30 s apart
- *           instead of 10 polls 15 s apart.
+ *           drift check with zero tolerance. When the server did not answer
+ *           the deploy request (outcome unknown) it waits for the detached
+ *           deploy: 90 polls 30 s apart instead of 10 polls 15 s apart. When
+ *           the server answered, also with a failure, the short poll applies.
  *   DPA-18  public repository: no address literal in the workflow.
  *   DPA-19  the runbook says how the owner runs it, what must be configured,
  *           and carries no address literal.
@@ -661,7 +663,7 @@ dpa('DPA-09', 'secrets live only in deploy-job step env; scripts use them only t
   assert.deepEqual(s(STEP.recheck), { GH_TOKEN: EXPR.token, REPO: EXPR.repo, APPROVED_SHA: EXPR.approvedSha }, 're-check env is exact');
   assert.deepEqual(s(STEP.send), { DEPLOY_HOST: EXPR.secret('DEPLOY_HOST'), DEPLOY_USER: EXPR.secret('DEPLOY_USER'), APPROVED_SHA: EXPR.approvedSha });
   assert.equal(s(STEP.cleanup), undefined, 'the cleanup step needs no secret');
-  assert.deepEqual(job(wf, 'deploy').outputs, { attempted: '${{ steps.send.outputs.attempted }}' }, 'the deploy job publishes one output, and it is not a secret');
+  assert.deepEqual(job(wf, 'deploy').outputs, { attempted: '${{ steps.send.outputs.attempted }}', answered: '${{ steps.send.outputs.answered }}' }, 'the deploy job publishes two flags, neither a secret');
   assert.equal(job(wf, 'deploy').env, undefined, 'no job-level env in the deploy job');
   assert.equal(wf.env, undefined, 'no workflow-level env');
 
@@ -760,16 +762,22 @@ dpa('DPA-12', 'the only requests sent over ssh are ping and deploy "$APPROVED_SH
   assert.deepEqual(ok.sshArgv.slice(-4), ['--', 'u@h.example.invalid', 'deploy', SHA], 'the server receives `deploy <sha>`');
   assert.equal(ok.sshArgv.filter((a) => a === '-o').length, 11, 'eleven options reach ssh');
   assert.ok(ok.sshArgv.includes(`UserKnownHostsFile=${ok.temp}/deploy-key/known_hosts`), 'the installed known_hosts file is the one used');
-  // The ssh call decides the step: it is the last logical line of the script,
-  // alone on it (no `|| true`, no `; true`, no `!`, no `&`), and its exit
-  // code is the step's.
+  // The ssh call decides the step. After it the script only records whether
+  // the server answered and exits with ssh's code: these lines, exactly.
   const logical = runOf(send).replace(/[ \t]*\\\r?\n[ \t]*/g, ' ').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   assert.equal(logical[0], 'set -euo pipefail', 'the deploy step starts with set -euo pipefail');
-  assert.equal(logical[logical.length - 1], SSH_DEPLOY.join(' '), 'the deploy step ends with the ssh call and nothing else on that line');
-  assert.deepEqual(shellCommands(runOf(send)).map((c) => c.argv[0]), ['set', '[', '[', 'echo', 'exit', 'echo', 'echo', 'ssh'], 'the deploy step runs exactly these commands, in this order');
-  for (const rc of [1, 7, 255]) {
-    const failed = runScript(runOf(send), { env: { ...base, APPROVED_SHA: SHA, SSH_STUB_RC: String(rc) } });
-    assert.equal(failed.code, rc, `an ssh exit code of ${rc} must be the step's exit code\n${failed.out}`);
+  assert.deepEqual(
+    logical.slice(-6),
+    ['rc=0', `${SSH_DEPLOY.join(' ')} || rc=$?`, 'if [ "$rc" -ne 255 ]; then', 'echo "answered=true" >> "$GITHUB_OUTPUT"', 'fi', 'exit "$rc"'],
+    'the deploy step ends: rc=0, the ssh call keeping its code, the answered flag unless ssh itself failed, exit with that code',
+  );
+  assert.deepEqual(shellCommands(runOf(send)).map((c) => c.argv[0]), ['set', '[', '[', 'echo', 'exit', 'echo', 'echo', 'ssh', '[', 'echo', 'exit'], 'the deploy step runs exactly these commands, in this order');
+  // 255 is ssh's own failure (no connection, connection lost): unknown outcome.
+  // Every other code is the server's answer.
+  for (const rc of [0, 1, 7, 97, 254, 255]) {
+    const r = runScript(runOf(send), { env: { ...base, APPROVED_SHA: SHA, SSH_STUB_RC: String(rc) } });
+    assert.equal(r.code, rc, `an ssh exit code of ${rc} must be the step's exit code\n${r.out}`);
+    assert.equal(r.output, rc === 255 ? 'attempted=true\n' : 'attempted=true\nanswered=true\n', `ssh exit ${rc}: the deploy is attempted, and answered unless ssh itself failed`);
   }
   for (const bad of ['', 'main', SHA.slice(0, 12), SHA.toUpperCase(), 'g'.repeat(40), `${SHA} x`, `${SHA}\nid`, `id\n${SHA}`, `${SHA};id`, '$(id)']) {
     const r = runScript(runOf(send), { env: { ...base, APPROVED_SHA: bad } });
@@ -816,7 +824,14 @@ dpa('DPA-13', 'order: install the key and mask, ping, re-check main, then deploy
   // The deploy is marked attempted only by the step that sends it.
   assert.equal(steps[send].id, 'send');
   const marks = deployJobCommands(wf).filter((c) => c.redirects.some((r) => r.target === '"$GITHUB_OUTPUT"'));
-  assert.deepEqual(marks.map((c) => [c.stepName, c.argv, c.redirects]), [[STEP.send, ['echo', '"attempted=true"'], [{ op: '>>', target: '"$GITHUB_OUTPUT"' }]]], 'GITHUB_OUTPUT receives one fixed line, from the deploy step');
+  assert.deepEqual(
+    marks.map((c) => [c.stepName, c.argv, c.redirects]),
+    [
+      [STEP.send, ['echo', '"attempted=true"'], [{ op: '>>', target: '"$GITHUB_OUTPUT"' }]],
+      [STEP.send, ['echo', '"answered=true"'], [{ op: '>>', target: '"$GITHUB_OUTPUT"' }]],
+    ],
+    'GITHUB_OUTPUT receives two fixed lines, both from the deploy step',
+  );
   for (const { id, step: s } of allSteps(wf)) {
     if (id === 'deploy') assert.doesNotMatch(runOf(s), /GITHUB_STEP_SUMMARY|GITHUB_ENV|GITHUB_PATH|GITHUB_STATE/, `'${s.name}': the deploy job writes to no other runner file`);
     else assert.doesNotMatch(runOf(s), /GITHUB_ENV|GITHUB_PATH|GITHUB_STATE/, `'${s.name}': no script changes the environment of later steps`);
@@ -894,28 +909,63 @@ dpa('DPA-17', 'verify runs whenever the deploy was sent, and fails unless produc
 
   // 1. healthz commit against the approved SHA, with a bounded retry.
   const health = step(wf, 'verify', STEP.health);
-  assert.deepEqual(health.env, { API_BASE: '${{ vars.PROD_BASE_URL }}', DEPLOYED_SHA: EXPR.approvedSha, DEPLOY_RESULT: '${{ needs.deploy.result }}' }, 'health step env is exact');
+  assert.deepEqual(health.env, { API_BASE: '${{ vars.PROD_BASE_URL }}', DEPLOYED_SHA: EXPR.approvedSha, DEPLOY_RESULT: '${{ needs.deploy.result }}', DEPLOY_ANSWERED: '${{ needs.deploy.outputs.answered }}' }, 'health step env is exact');
   const run = runOf(health);
   assert.match(run, /^set -euo pipefail$/m);
-  const base = { API_BASE: 'https://prod.example.invalid/', DEPLOYED_SHA: SHA, DEPLOY_RESULT: 'success' };
+  const base = { API_BASE: 'https://prod.example.invalid/', DEPLOYED_SHA: SHA, DEPLOY_RESULT: 'success', DEPLOY_ANSWERED: 'true' };
   const body = (commit) => JSON.stringify({ status: 'ok', commit, apiReachable: true });
   const SHORT_POLL = { polls: 10, pause: '15' };
   const LONG_POLL = { polls: 90, pause: '30' };
   const minutes = verify['timeout-minutes'];
   assert.ok(Number.isInteger(minutes) && minutes >= 65 && minutes <= 90, `verify timeout-minutes must fit 90 polls of up to 40 s plus the drift check (got ${minutes})`);
+  const old = body(OTHER_SHA.slice(0, 12));
+  const lateArrival = { CURL_STUB_BODY: old, CURL_STUB_LATE_AFTER: '40', CURL_STUB_LATE_BODY: body(SHA.slice(0, 12)) };
 
-  for (const result of ['success', 'failure', 'cancelled']) {
+  // [deploy job result, did the server answer] -> which poll applies.
+  const ANSWERED = [['success', 'true'], ['failure', 'true'], ['cancelled', 'true']];
+  const UNKNOWN = [['failure', ''], ['cancelled', ''], ['skipped', ''], ['', ''], ['failure', 'false'], ['success', '']];
+
+  for (const [result, answered] of [...ANSWERED, ...UNKNOWN]) {
+    const how = `deploy job '${result}', answered '${answered}'`;
     for (const commit of [SHA.slice(0, 12), SHA.slice(0, 7), SHA]) {
-      const r = runScript(run, { env: { ...base, DEPLOY_RESULT: result, CURL_STUB_BODY: body(commit) } });
-      passed(r, `production reports ${commit} after a deploy job that ended ${result}`);
+      const r = runScript(run, { env: { ...base, DEPLOY_RESULT: result, DEPLOY_ANSWERED: answered, CURL_STUB_BODY: body(commit) } });
+      passed(r, `${how}: production reports ${commit}`);
       assert.equal(r.curlCalls, 1, 'a match needs one request');
       assert.deepEqual(r.sleeps, [], 'and no wait');
       assert.match(r.out, new RegExp(`production reports ${commit}`), 'the reported commit is printed');
     }
   }
-  // After a successful deploy job: the short poll.
+  // The server answered: nothing is still running, so the short poll, also
+  // when the answer was a failure. It reports what production runs and fails.
+  for (const [result, answered] of ANSWERED) {
+    const how = `deploy job '${result}', answered '${answered}'`;
+    const r = runScript(run, { env: { ...base, DEPLOY_RESULT: result, DEPLOY_ANSWERED: answered, CURL_STUB_BODY: old } });
+    assert.equal(r.code, 1, `${how}: production on another commit must fail\n${r.out}`);
+    assert.equal(r.curlCalls, SHORT_POLL.polls, `${how}: ten attempts, then decide`);
+    assert.deepEqual([...new Set(r.sleeps)], [SHORT_POLL.pause], `${how}: 15 s apart`);
+    assert.ok(r.out.includes(`::error title=deploy-production::after 10 polls production reports '${OTHER_SHA.slice(0, 12)}', not the approved commit ${SHA}`), r.out);
+    assert.ok(r.out.includes(`deploy job result: ${result}; server answered: true`), 'how the deploy ended is printed');
+    const late = runScript(run, { env: { ...base, DEPLOY_RESULT: result, DEPLOY_ANSWERED: answered, ...lateArrival } });
+    assert.equal(late.code, 1, `${how}: a commit that only arrives after 40 polls is too late`);
+    assert.equal(late.curlCalls, SHORT_POLL.polls);
+  }
+  // The server did not answer: the detached deploy may still be running.
+  // Wait for it, and still fail if the approved commit never arrives.
+  for (const [result, answered] of UNKNOWN) {
+    const how = `deploy job '${result}', answered '${answered}'`;
+    const never = runScript(run, { env: { ...base, DEPLOY_RESULT: result, DEPLOY_ANSWERED: answered, CURL_STUB_BODY: old } });
+    assert.equal(never.code, 1, `${how}, production never reports the approved commit: verify must exit 1\n${never.out.slice(-400)}`);
+    assert.equal(never.curlCalls, LONG_POLL.polls, `${how}: 90 attempts before deciding`);
+    assert.equal(never.sleeps.length, LONG_POLL.polls, 'a wait after every attempt');
+    assert.deepEqual([...new Set(never.sleeps)], [LONG_POLL.pause], `${how}: 30 s apart (45 minutes in all)`);
+    assert.ok(never.out.includes(`::error title=deploy-production::after 90 polls production reports '${OTHER_SHA.slice(0, 12)}', not the approved commit ${SHA}`), never.out.slice(-400));
+    const late = runScript(run, { env: { ...base, DEPLOY_RESULT: result, DEPLOY_ANSWERED: answered, ...lateArrival } });
+    passed(late, `${how}: the old commit for 40 polls and then the approved one`);
+    assert.equal(late.curlCalls, 41, 'the wait ends with the first poll that reports the approved commit');
+    assert.match(late.out, new RegExp(`production reports ${SHA.slice(0, 12)}: the approved commit`));
+  }
+  // What production reports is printed whatever it is.
   for (const [why, stub, reported] of [
-    ['another commit', { CURL_STUB_BODY: body(OTHER_SHA.slice(0, 12)) }, OTHER_SHA.slice(0, 12)],
     ['commit unknown', { CURL_STUB_BODY: body('unknown') }, 'unknown'],
     ['an empty commit', { CURL_STUB_BODY: body('') }, 'nothing'],
     ['a prefix too short to mean anything', { CURL_STUB_BODY: body(SHA.slice(0, 6)) }, SHA.slice(0, 6)],
@@ -925,31 +975,9 @@ dpa('DPA-17', 'verify runs whenever the deploy was sent, and fails unless produc
   ]) {
     const r = runScript(run, { env: { ...base, ...stub } });
     assert.equal(r.code, 1, `${why}: verify must exit 1\n${r.out}`);
-    assert.equal(r.curlCalls, SHORT_POLL.polls, `${why}: ten attempts after a successful deploy job, then give up`);
-    assert.deepEqual([...new Set(r.sleeps)], [SHORT_POLL.pause], `${why}: 15 s apart`);
+    assert.equal(r.curlCalls, SHORT_POLL.polls, `${why}: ten attempts`);
     assert.ok(r.out.includes(`production reports '${reported}', not the approved commit ${SHA}`), `${why}: the commit production reports is printed\n${r.out}`);
-    assert.match(r.out, /deploy job result: success/, 'and so is how the deploy job ended');
   }
-  // After a deploy job that did not succeed, the detached deploy may still be
-  // running: wait for it, and still fail if it never arrives.
-  const old = body(OTHER_SHA.slice(0, 12));
-  for (const result of ['failure', 'cancelled', 'skipped', '']) {
-    const never = runScript(run, { env: { ...base, DEPLOY_RESULT: result, CURL_STUB_BODY: old } });
-    assert.equal(never.code, 1, `deploy job '${result}', production never reports the approved commit: verify must exit 1\n${never.out.slice(-400)}`);
-    assert.equal(never.curlCalls, LONG_POLL.polls, `deploy job '${result}': 90 attempts before deciding`);
-    assert.equal(never.sleeps.length, LONG_POLL.polls, 'a wait after every attempt');
-    assert.deepEqual([...new Set(never.sleeps)], [LONG_POLL.pause], `deploy job '${result}': 30 s apart (45 minutes in all)`);
-    assert.ok(never.out.includes(`::error title=deploy-production::after 90 polls production reports '${OTHER_SHA.slice(0, 12)}', not the approved commit ${SHA}`), never.out.slice(-400));
-
-    const late = runScript(run, { env: { ...base, DEPLOY_RESULT: result, CURL_STUB_BODY: old, CURL_STUB_LATE_AFTER: '40', CURL_STUB_LATE_BODY: body(SHA.slice(0, 12)) } });
-    passed(late, `deploy job '${result}', the old commit for 40 polls and then the approved one`);
-    assert.equal(late.curlCalls, 41, 'the wait ends with the first poll that reports the approved commit');
-    assert.match(late.out, new RegExp(`production reports ${SHA.slice(0, 12)}: the approved commit`));
-  }
-  // The same late arrival is too late after a deploy job that succeeded.
-  const tooLate = runScript(run, { env: { ...base, CURL_STUB_BODY: old, CURL_STUB_LATE_AFTER: '40', CURL_STUB_LATE_BODY: body(SHA.slice(0, 12)) } });
-  assert.equal(tooLate.code, 1, 'after a successful deploy job the short poll applies');
-  assert.equal(tooLate.curlCalls, SHORT_POLL.polls);
   for (const [why, env] of [['no base URL', { API_BASE: '' }], ['no approved commit', { DEPLOYED_SHA: '' }], ['a malformed approved commit', { DEPLOYED_SHA: 'main' }]]) {
     const r = runScript(run, { env: { ...base, CURL_STUB_BODY: body(SHA.slice(0, 12)), ...env } });
     assert.equal(r.code, 1, `${why}: verify must fail, not skip\n${r.out}`);
@@ -1007,13 +1035,27 @@ dpa('DPA-19', 'the runbook documents the approval deploy and carries no address 
   says(/stderr/, 'that ssh\'s own stderr may show in the log');
   says(/port 22|port \(22\)/, 'that only the default ssh port is supported');
   says(/45 minutes/, 'how long verify waits for a detached deploy');
+  says(/holds the\s+`deploy-production` concurrency group until it ends/, 'that a run holds the concurrency group until it ends');
+  says(/cancel the run to deploy again/, 'how to deploy again while a run is still waiting');
+  says(/refused-/, 'that refused requests are filed apart from deploy logs');
+  says(/mode 0700/, 'that an existing log directory must be 0700 and owned by the deploy user');
+  // The bootstrap checks run in the environment the wrapper gives deploy.sh.
+  const wrapper = fs.existsSync(path.join(ROOT, WRAPPER_REL)) ? fs.readFileSync(path.join(ROOT, WRAPPER_REL), 'utf8') : '';
+  const safePath = /^SAFE_PATH='([^']+)'$/m.exec(wrapper)?.[1];
+  assert.ok(safePath, `${WRAPPER_REL} must declare SAFE_PATH='...' on a line of its own`);
+  const quoted = [...section.matchAll(/PATH=([^\s`'"]+)/g)].map((m) => m[1]);
+  assert.ok(quoted.length >= 2, 'the section must quote the PATH in its bootstrap checks');
+  assert.deepEqual([...new Set(quoted)], [safePath], 'every PATH the runbook quotes is the wrapper\'s fixed PATH');
+  says(/env -i PATH=\S+[^\n]*command -v docker git flock setsid nohup tail getent iconv/, 'the tool check, under the wrapper\'s environment');
+  says(/env -i PATH=\S+[^\n]*\\?\n?[^\n]*docker compose --env-file \.env\.production -f docker-compose\.production\.yml config -q/, 'the compose config check, under the wrapper\'s environment');
+  says(/interactive shell/, 'why the checks run under a clean environment');
   assert.doesNotMatch(section, /DEPLOY_LOG_DIR/, 'the log directory is not an environment setting');
   says(/authorized_keys/, 'the bootstrap: the owner changes the authorized_keys line');
   says(/first deploy[\s\S]{0,120}manual/i, 'the bootstrap: the first deploy of the wrapper is manual');
   assert.doesNotMatch(runbook, /\b\d{1,3}(?:\.\d{1,3}){3}\b/, `no IPv4 literal anywhere in ${RUNBOOK_REL}`);
   // The workflow header carries the same preconditions and warnings.
   const header = source.slice(0, source.search(/^on:/m));
-  for (const re of [/required reviewer/i, /bypass/, /restricted to `main`/, /token/, /[Dd]o not cancel/, /detached/, /concurrency/, /merge-queue/, /\/var\/log\/keyflowos-deploy/, /45 minutes/, /third dispatch cancels/, /stderr/, /port \(22\)/, /ubuntu-latest/, /scripts\/deploy-by-key\.sh/, /refuses any commit other than the\s+#?\s*approved one/]) {
+  for (const re of [/required reviewer/i, /bypass/, /restricted to `main`/, /token/, /[Dd]o not cancel/, /detached/, /concurrency/, /merge-queue/, /\/var\/log\/keyflowos-deploy/, /45 minutes/, /until it ends/, /cancel the run to deploy again/, /third dispatch cancels/, /stderr/, /port \(22\)/, /ubuntu-latest/, /scripts\/deploy-by-key\.sh/, /refuses any commit other than the\s+#?\s*approved one/]) {
     assert.match(header, re, `the workflow header must mention ${re}`);
   }
   assert.ok(fs.existsSync(path.join(ROOT, WRAPPER_REL)), `${WRAPPER_REL} must exist`);
@@ -1125,7 +1167,11 @@ const MUTATIONS = [
   ['6f the verify job may fail quietly', (s) => swap(s, '    needs: [preflight, deploy]\n', '    needs: [preflight, deploy]\n    continue-on-error: true\n')],
   ['6g verify compares against another commit', (s) => swap(s, '          DEPLOYED_SHA: ${{ needs.preflight.outputs.sha }}', '          DEPLOYED_SHA: ${{ github.sha }}')],
   ['6i verify does not wait for a detached deploy', (s) => swap(s, '            attempts=90\n', '            attempts=10\n')],
-  ['6j verify waits only after a failure, not after a cancel or a timeout', (s) => swap(s, 'if [ "${DEPLOY_RESULT:-}" != "success" ]; then', 'if [ "${DEPLOY_RESULT:-}" = "failure" ]; then')],
+  ['6j verify waits long after an answered failure too', (s) => swap(s, 'if [ "${DEPLOY_ANSWERED:-}" != "true" ]; then', 'if [ "${DEPLOY_RESULT:-}" != "success" ]; then')],
+  ['6n verify takes attempted for answered', (s) => swap(s, '          DEPLOY_ANSWERED: ${{ needs.deploy.outputs.answered }}', '          DEPLOY_ANSWERED: ${{ needs.deploy.outputs.attempted }}')],
+  ['6o the job output answered is wired to attempted', (s) => swap(s, '      answered: ${{ steps.send.outputs.answered }}', '      answered: ${{ steps.send.outputs.attempted }}')],
+  ['6p verify never waits long', (s) => swap(s, 'if [ "${DEPLOY_ANSWERED:-}" != "true" ]; then', 'if [ "${DEPLOY_ANSWERED:-}" = "never" ]; then')],
+  ['6q verify waits long unless answered is literally anything', (s) => swap(s, 'if [ "${DEPLOY_ANSWERED:-}" != "true" ]; then', 'if [ -z "${DEPLOY_ANSWERED:-}" ]; then')],
   ['6k the verify job times out before the wait ends', (s) => swap(s, '    timeout-minutes: 75\n', '    timeout-minutes: 10\n')],
   ['6l verify polls faster than it says', (s) => swap(s, '            pause=30\n', '            pause=1\n')],
   ['6m verify waits long after a successful deploy too', (s) => swap(s, '          attempts=10\n          pause=15\n', '          attempts=90\n          pause=30\n')],
@@ -1155,13 +1201,18 @@ const MUTATIONS = [
   ['8d deploy with no commit', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, '-- "$DEPLOY_USER@$DEPLOY_HOST" deploy')],
   ['8e the commit is not validated before it is sent', (s) => inStep(s, STEP.send, '[ -n "${APPROVED_SHA//[0123456789abcdef]/}" ]; then', '[ -n "" ]; then')],
   ['8f the commit is validated line by line', (s) => inStep(s, STEP.send, 'if [ "${#APPROVED_SHA}" -ne 40 ] || [ -n "${APPROVED_SHA//[0123456789abcdef]/}" ]; then', `if ! printf '%s' "$APPROVED_SHA" | grep -Eq '^[0-9a-f]{40}$'; then`)],
-  ['8g the deploy ssh call followed by || true', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, `${SSH_DEST_DEPLOY} || true`)],
-  ['8h the deploy ssh call followed by ; true', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, `${SSH_DEST_DEPLOY}; true`)],
-  ['8i the deploy ssh call followed by a new line that succeeds', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, `${SSH_DEST_DEPLOY}\n          true`)],
+  ['8g the deploy ssh call followed by || true', (s) => inStep(s, STEP.send, `${SSH_DEST_DEPLOY} || rc=$?`, `${SSH_DEST_DEPLOY} || true`)],
+  ['8h the deploy step always exits 0', (s) => inStep(s, STEP.send, '          exit "$rc"', '          exit 0')],
+  ['8i the deploy step does not exit with the ssh code', (s) => inStep(s, STEP.send, '          exit "$rc"\n', '')],
   ['8j the deploy ssh call negated', (s) => inStep(s, STEP.send, '          ssh -F /dev/null -T', '          ! ssh -F /dev/null -T')],
-  ['8k the deploy ssh call in the background', (s) => inStep(s, STEP.send, SSH_DEST_DEPLOY, `${SSH_DEST_DEPLOY} &`)],
+  ['8k the deploy ssh call in the background', (s) => inStep(s, STEP.send, `${SSH_DEST_DEPLOY} || rc=$?`, `${SSH_DEST_DEPLOY} &`)],
   ['8l the deploy ssh call inside an if', (s) => inStep(s, STEP.send, '          ssh -F /dev/null -T', '          if true; then true; fi || ssh -F /dev/null -T')],
   ['8m the deploy step without set -e', (s) => inStep(s, STEP.send, '          set -euo pipefail\n', '          set -uo pipefail\n')],
+  ['8n a lost connection counts as an answer', (s) => inStep(s, STEP.send, 'if [ "$rc" -ne 255 ]; then', 'if [ "$rc" -ne 254 ]; then')],
+  ['8o answered is recorded whatever happened', (s) => inStep(s, STEP.send, 'if [ "$rc" -ne 255 ]; then', 'if true; then')],
+  ['8p answered is recorded before the request is sent', (s) => inStep(s, STEP.send, '          echo "attempted=true" >> "$GITHUB_OUTPUT"\n', '          echo "attempted=true" >> "$GITHUB_OUTPUT"\n          echo "answered=true" >> "$GITHUB_OUTPUT"\n')],
+  ['8q answered is never recorded', (s) => inStep(s, STEP.send, '            echo "answered=true" >> "$GITHUB_OUTPUT"\n', '            true\n')],
+  ['8r only a success counts as an answer', (s) => inStep(s, STEP.send, 'if [ "$rc" -ne 255 ]; then', 'if [ "$rc" -eq 0 ]; then')],
   // 10. the runners
   ['10a the deploy job on a self-hosted runner', (s) => swap(s, "    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest", "    if: github.ref == 'refs/heads/main'\n    runs-on: self-hosted")],
   ['10b the verify job on a self-hosted runner', (s) => swap(s, `    if: ${VERIFY_JOB_IF}\n    runs-on: ubuntu-latest`, `    if: ${VERIFY_JOB_IF}\n    runs-on: [self-hosted, linux]`)],
@@ -1228,7 +1279,7 @@ describe('V1-FU-DEPLOY-ON-APPROVAL: deploy-production.yml contract', () => {
   it('[DPA-M] every listed weakening of the workflow fails the contract', () => {
     const { source } = loadWorkflow();
     assert.deepEqual(violations(source), [], 'control: the workflow as written fails no case');
-    assert.ok(MUTATIONS.length >= 90, 'control: the table is not empty');
+    assert.ok(MUTATIONS.length >= 100, 'control: the table is not empty');
     const survived = [];
     for (const [name, mutate] of MUTATIONS) {
       const mutated = mutate(source);
