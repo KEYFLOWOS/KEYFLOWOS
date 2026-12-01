@@ -352,17 +352,25 @@ export function isStageOnlyPendingPaymentPlan(actions: unknown): boolean {
 
 const SAFE_BOUNDARY_REFUSAL_MESSAGES: Readonly<Record<string, string>> = {
   CAPABILITY_UNKNOWN: 'Action capability is not recognized',
+  UNKNOWN_CAPABILITY: 'Action capability is not recognized',
   UNTRUSTED_TENANT_BINDING: 'Action surface is not permitted',
   KILL_SWITCH_ACTIVE: 'Automated KEY actions are halted for this business',
   PRINCIPAL_NOT_AUTHORIZED: 'You are not authorized to perform or approve this action',
   AUTONOMY_DENIED: 'Action is denied by business autonomy policy',
   ACTION_NOT_FOUND: 'Governed action proposal was not found',
+  ACTION_NOT_EXECUTABLE: 'Action is not in an executable state',
+  ACTION_ALREADY_RESOLVED: 'Action has already been executed or resolved',
   APPROVAL_REQUIRED: 'Explicit approval is required before this action can run',
   CONTROL_EVIDENCE_REQUIRED: 'Explicit confirmation or approval is required before this action can run',
   ACTION_ARGUMENTS_MISMATCH: 'Action arguments do not match the approved proposal',
   CONTROL_EVIDENCE_EXPIRED: 'Approval evidence has expired and must be re-approved',
+  ENVELOPE_MUTATED: 'Stored action parameters are invalid',
+  EXECUTION_FAILED: 'Governed action execution failed',
   KEY_DISABLED: 'KEY features are disabled on this server',
 };
+
+const RAW_BOUNDARY_ID_DIAGNOSTIC_RE =
+  /(?:Approver|Principal)\s+\S+|(?:for|of|in)\s+business\s+\S+|active\s+for\s+\S+|\b(?:usr|user|biz|business|mem|org)_[A-Za-z0-9_-]+/i;
 
 /**
  * Fixed, ID-free refusal message for HTTP 403 boundary responses (IA-012 S8).
@@ -370,6 +378,19 @@ const SAFE_BOUNDARY_REFUSAL_MESSAGES: Readonly<Record<string, string>> = {
  */
 export function safeBoundaryRefusalMessage(code: string): string {
   return SAFE_BOUNDARY_REFUSAL_MESSAGES[code] ?? 'Action is not cleared by the governance boundary';
+}
+
+/**
+ * Sanitizes an ActionNotClearedError message at construction (IA-012 R6 S8):
+ * any raw diagnostic carrying internal user/business/member IDs is replaced
+ * with the fixed ID-free refusal message while preserving safe informative
+ * user-facing refusals (e.g. helpdesk proposal IDs and settings notices).
+ */
+export function sanitizeActionNotClearedMessage(code: string, message: string): string {
+  if (!message || RAW_BOUNDARY_ID_DIAGNOSTIC_RE.test(message)) {
+    return safeBoundaryRefusalMessage(code);
+  }
+  return message;
 }
 
 /**
@@ -434,6 +455,13 @@ export function buildGovernedEffectEnvelope(input: {
   for (const field of descriptor.fingerprintFields) {
     const val = input.rawArgs[field];
     material[field] = val === undefined ? null : val;
+  }
+  if (input.capability === 'proactive_delegation_action') {
+    if (typeof material.configHash !== 'string' || material.configHash.trim().length === 0) {
+      throw new ActionEnvelopeError(
+        'proactive_delegation_action requires a non-empty configHash',
+      );
+    }
   }
   return deepFreeze({
     v: 1,

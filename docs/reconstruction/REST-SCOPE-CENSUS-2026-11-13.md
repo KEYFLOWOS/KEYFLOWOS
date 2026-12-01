@@ -2002,6 +2002,8 @@ Every other route is applied (above).
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
 | `PhoneVoiceController.outbound` | POST | `/api/v1/cortex/phone/outbound` | applied | `crm:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('key_voice', 'crm') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: crm write) |
+| `PhoneVoiceController.proposeOutbound` | POST | `/api/v1/cortex/phone/outbound/propose` | applied | `crm:write` (IA-012: ModuleScopeGuard + @RequireModuleScope('crm', 'write') + @HiddenModuleWrites('key_voice', 'crm')) |
+| `PhoneVoiceController.approveOutboundContact` | POST | `/api/v1/cortex/phone/outbound/approve-contact` | applied | `crm:write` (IA-012 S4-R / D-384: ModuleScopeGuard + @RequireModuleScope('crm', 'write') + OWNER membership check) |
 
 ### PortalController (`portal/portal.controller.ts`)
 

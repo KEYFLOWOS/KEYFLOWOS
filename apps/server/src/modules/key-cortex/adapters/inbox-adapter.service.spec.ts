@@ -56,11 +56,11 @@ describe('InboxAdapterService', () => {
     expect(inbox.listThreads).toHaveBeenCalledWith('biz_123', expect.objectContaining({ status: 'OPEN' }));
   });
 
-  it('send_reply delegates to addReply', async () => {
-    (inbox.addReply as ReturnType<typeof vi.fn>).mockResolvedValue({ thread: { id: 't1' } });
-    const result = await service.execute(mkCmd('send_reply', { threadId: 't1', body: 'Hello' }));
-    expect(result.success).toBe(true);
-    expect(inbox.addReply).toHaveBeenCalledWith('biz_123', 't1', 'Hello', undefined, { mode: 'send' });
+  it('send_reply is pinned OFF in v1 per D-384 Ruling 2 and never delegates to addReply', async () => {
+    await expect(
+      service.execute(mkCmd('send_reply', { threadId: 't1', body: 'Hello' })),
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    expect(inbox.addReply).not.toHaveBeenCalled();
   });
 
   it('classify_message analyzes and updates thread', async () => {

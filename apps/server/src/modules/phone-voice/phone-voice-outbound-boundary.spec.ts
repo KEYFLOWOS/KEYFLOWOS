@@ -28,6 +28,7 @@ describe('IA-012 Outbound Phone Voice Governance & Action Boundary (RED -> GREEN
   let allowedCountries: string[] | undefined = ['US', 'TT'];
   let businessCountry: string | null = 'US';
   let proposals = new Map<string, Record<string, unknown>>();
+  let idempotencyKeys = new Set<string>();
   let proposalSeq = 0;
 
   let contacts: Array<{
@@ -107,6 +108,19 @@ describe('IA-012 Outbound Phone Voice Governance & Action Boundary (RED -> GREEN
         findUnique: vi.fn(async () => ({ autonomyLevel: 4, approvalTimeoutHours: 24, blockedTools: [] })),
       },
       membership: { findUnique: vi.fn(membershipLookup) },
+      idempotencyKey: {
+        create: vi.fn(async ({ data }: { data: { businessId: string; idempotencyKey: string } }) => {
+          const k = `${data.businessId}:${data.idempotencyKey}`;
+          if (idempotencyKeys.has(k)) {
+            const dup = new Error('Unique constraint failed') as Error & { code?: string };
+            dup.code = 'P2002';
+            throw dup;
+          }
+          idempotencyKeys.add(k);
+          return data;
+        }),
+        update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => data),
+      },
       contact: {
         findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
           const bizId = where.businessId as string | undefined;
@@ -215,6 +229,7 @@ describe('IA-012 Outbound Phone Voice Governance & Action Boundary (RED -> GREEN
     allowedCountries = ['US', 'TT'];
     businessCountry = 'US';
     proposals = new Map();
+    idempotencyKeys = new Set();
     proposalSeq = 0;
     contacts = [
       {

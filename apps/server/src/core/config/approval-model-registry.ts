@@ -486,9 +486,9 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     executionSite:
       'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts#admit and #admitGovernedEffect (consumes single-use APPROVED proposal after fingerprint, expiry, and live approver authority verification).',
     clearerScope:
-      'Created by boundary prepare/prepareGovernedEffect; cleared via KeyActionBoundaryService.recordEvidence (POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve) by a member with approvalTier >= capability.riskTier or SUPER_ADMIN.',
+      'Created by boundary prepare/prepareGovernedEffect; cleared via KeyActionBoundaryService.recordEvidence (POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve) by an active member with approvalTier >= capability.riskTier (owner by membership may self-approve per D-380/D-384).',
     manualPath:
-      'POST /api/v1/cortex/phone/outbound/propose or POST /autopilot/businesses/:businessId/loops/:loopId/propose, then POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve.',
+      'POST /api/v1/cortex/phone/outbound/propose, then POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve.',
     effectRunsWithoutApproval: false,
   },
   {
@@ -497,13 +497,28 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     method: 'admitGovernedEffect',
     kind: 'KEY action proposal',
     gatedEffect:
-      'Unified boundary gate for KEY, voice, proactive, intake, and operator effects; atomically consumes APPROVED -> EXECUTED KeyActionProposal rows (after pre-claim checks) for approval-gated capabilities and enforces live authority/policy/kill-switch checks before running the effect callback.',
+      'Unified boundary gate for KEY, voice, proactive, intake, and operator effects; claims single-use APPROVED proposals (with executionClaimKey inside a transaction) or per-run standing approvals (with runKey claim) after pre-claim checks and live authority/policy/kill-switch verification.',
     executionSite:
       'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts#admitGovernedEffect (executes effectFn only after clearance succeeds).',
     clearerScope:
-      'For human_manual routes: active membership + canonical ownerModule write scope. For key_autonomous routes: KEY_DISABLED=false, globalKillSwitch=false, trusted surface, live autonomy evaluation against the real tool, and single-use APPROVED KeyActionProposal with live approver tier >= riskTier when requiresHumanApproval is true.',
+      'For human_manual routes: active membership + canonical ownerModule write scope (and tier >= 3 for tier-3+ capabilities). For key_autonomous routes: KEY_DISABLED=false, globalKillSwitch=false, trusted surface, live autonomy evaluation against the real tool, and APPROVED KeyActionProposal with live approver membership & tier >= riskTier when requiresHumanApproval is true (no SUPER_ADMIN bypass per D-384).',
     manualPath:
       'POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve before invoking the governed execution endpoint.',
+    effectRunsWithoutApproval: false,
+  },
+  {
+    model: 'KeyActionProposal',
+    file: 'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts',
+    method: 'voidStandingProposalsForTarget',
+    kind: 'KEY action proposal',
+    gatedEffect:
+      'Marks PENDING and APPROVED standing proposals for a specific (businessId, capabilityName, targetId) as SUPERSEDED when target settings change so reverting settings cannot resurrect an older standing approval (R5A-S6).',
+    executionSite:
+      'none — revocation/superseding write only (prevents future execution under stale standing approvals).',
+    clearerScope:
+      'Invoked server-side within settings mutation transactions for standing-approval targets (e.g. delegation loops).',
+    manualPath:
+      'PATCH /autopilot/businesses/:businessId/loops/:loopId (or settings update route) supersedes prior standing proposals automatically.',
     effectRunsWithoutApproval: false,
   },
 

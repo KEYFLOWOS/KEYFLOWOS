@@ -318,23 +318,22 @@ export class PhoneVoiceController {
       throw new ForbiddenException('Cannot place an outbound voice call to a contact marked do-not-contact');
     }
 
-    // IA-012 S4-R: key the 24h established-contact window on when the current
-    // phone number was last set (`phoneUpdatedAt ?? createdAt`) and honor ONLY
-    // server-controlled owner-approval columns written by POST outbound/approve-contact
-    // (never client-writable Contact.custom).
+    // IA-012 S4-R / R5A-S1 / D-384 R3: key the 24h established-contact window strictly
+    // on `phoneUpdatedAt` (fail closed if unstamped) and honor ONLY server-controlled
+    // owner-approval columns written by POST outbound/approve-contact whose
+    // `phoneVoiceApprovedPhone` matches the dialed E.164 destination exactly.
     const nowMs = Date.now();
     const hasEstablishedContact = matchingContacts.some((c) => {
-      const phoneSetAt = c.phoneUpdatedAt instanceof Date ? c.phoneUpdatedAt : c.createdAt;
       const agedIn =
-        phoneSetAt instanceof Date &&
-        Number.isFinite(phoneSetAt.getTime()) &&
-        nowMs - phoneSetAt.getTime() >= ESTABLISHED_CONTACT_AGE_MS;
+        c.phoneUpdatedAt instanceof Date &&
+        Number.isFinite(c.phoneUpdatedAt.getTime()) &&
+        nowMs - c.phoneUpdatedAt.getTime() >= ESTABLISHED_CONTACT_AGE_MS;
       const ownerVerified =
         c.phoneVoiceApprovedAt instanceof Date &&
         Number.isFinite(c.phoneVoiceApprovedAt.getTime()) &&
         typeof c.phoneVoiceApprovedBy === 'string' &&
         c.phoneVoiceApprovedBy.trim().length > 0 &&
-        (!c.phoneVoiceApprovedPhone || c.phoneVoiceApprovedPhone === trimmedTo);
+        c.phoneVoiceApprovedPhone === trimmedTo;
       return agedIn || ownerVerified;
     });
 
@@ -348,12 +347,13 @@ export class PhoneVoiceController {
   }
 
   /**
-   * IA-012 S4-R: owner-only endpoint to mark a contact's current phone number
-   * as verified for outbound voice calls (bypassing the 24h newly-set-phone wait).
-   * Writes server-only columns on Contact; never writable via CRM custom JSON.
+   * IA-012 S4-R / D-384 R1: owner-only endpoint to mark a contact's current phone
+   * number as verified for outbound voice calls (bypassing the 24h newly-set-phone wait).
+   * Requires Membership.role === 'OWNER' and crm:write scope; writes server-only columns.
    */
   @Post('outbound/approve-contact')
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('crm', 'write')
   async approveOutboundContact(
     @Body() dto: { contactId?: unknown; phone?: unknown; businessId?: unknown },
     @GuardedBusinessId() businessId: string | undefined,

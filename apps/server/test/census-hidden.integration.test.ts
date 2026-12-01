@@ -556,7 +556,7 @@ describe('CH-C: the write gate is on every member write handler of the hidden-mo
     expect(problems).toEqual([]);
     expect(ungated.sort()).toEqual(NO_MEMBER_GUARD);
     expect(left.sort()).toEqual([...Object.keys(EXEMPT), ...Object.keys(NO_TENANT)].sort());
-    expect(gated).toBe(341);
+    expect(gated).toBe(343);
     // the exemption is a named, reasoned marker on the handler, not an omission
     for (const key of Object.keys(EXEMPT)) {
       const [cls, method] = key.split('.');
@@ -604,7 +604,7 @@ describe('CH-C: the write gate is on every member write handler of the hidden-mo
       }
     }
     expect(problems).toEqual([]);
-    expect(applied).toBe(332);
+    expect(applied).toBe(334);
   });
 });
 

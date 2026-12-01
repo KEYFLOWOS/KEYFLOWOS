@@ -4,11 +4,15 @@ import { connectorOk, connectorFail } from '../key-cortex-connector.utils';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { KeyInboxService } from '../../key-inbox/key-inbox.service';
 import { KeyInboxIntelligenceService } from '../../key-inbox/key-inbox-intelligence.service';
+import { ActionNotClearedError } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 /**
  * Typed adapter that exposes the key-inbox methods expected by
  * KeyCortexConnectorService.  Delegates to KeyInboxService where a real
  * implementation exists; otherwise returns a typed placeholder.
+ *
+ * D-384 Ruling 2 (IA-012 R6): KEY outbound inbox replies (`sendReply`) are
+ * pinned OFF in v1.
  */
 @Injectable()
 export class InboxAdapterService {
@@ -32,19 +36,18 @@ export class InboxAdapterService {
     });
   }
 
-  async sendReply(input: {
+  async sendReply(_input: {
     businessId: string;
     threadId: string;
     body: string;
     channel?: string;
     attachments?: string[];
-  }) {
-    return this.inbox.addReply(
-      input.businessId,
-      input.threadId,
-      input.body,
-      input.attachments?.map((url) => ({ url })),
-      { mode: 'send' },
+  }): Promise<never> {
+    throw new ActionNotClearedError(
+      'AUTONOMY_DENIED',
+      'KEY outbound inbox replies are disabled in v1',
+      null,
+      'DENIED',
     );
   }
 
