@@ -1,11 +1,14 @@
 import {
+  Inject,
   Injectable,
   Logger,
   ServiceUnavailableException,
+  forwardRef,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
+import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { KeyCortexVoiceService } from './key-cortex-voice.service';
 
 
@@ -133,6 +136,8 @@ export class KeyCortexPhoneService {
     private readonly gateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
     private readonly voiceService: KeyCortexVoiceService,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
   ) {
     const accountSid = process.env.TWILIO_ACCOUNT_SID;
     const authToken = process.env.TWILIO_AUTH_TOKEN;
@@ -183,6 +188,8 @@ export class KeyCortexPhoneService {
    * @param phoneNumber   The destination phone number (E.164 format)
    * @param script        The call script or instructions for KEY
    * @param businessId    Tenant-scoped business identifier
+   * @param actionId      Approved KeyActionProposal ID for phone_voice_outbound_call
+   * @param principalUserId Requesting principal ID
    * @returns             The call session object
    * @throws ServiceUnavailableException if Twilio is not configured
    */
@@ -190,87 +197,110 @@ export class KeyCortexPhoneService {
     phoneNumber: string,
     script: string,
     businessId: string,
+    actionId?: string | null,
+    principalUserId?: string | null,
   ): Promise<CallSession> {
-    const twilio = await this.getTwilioClient();
-    if (!twilio || !this.twilioPhoneNumber) {
-      throw new ServiceUnavailableException(
-        'Twilio is not configured. Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_PHONE_NUMBER.',
-      );
-    }
-
-    this.logger.log(
-      `Initiating outbound call to ${phoneNumber} for business=${businessId}`,
-    );
-
-    // Create the call session record in Prisma
-    const sessionRecord = await (this.prisma.client as any).keyCallSession.create({
-      data: {
-        businessId,
-        phoneNumber,
-        direction: 'outbound',
-        status: 'initiating',
-        script,
-        transcript: '[]',
-      },
-    });
-
-    // Build the TwiML response URL that will handle the call stream
-    const statusCallbackUrl = `${this.webhookBaseUrl}/api/v1/cortex/phone/callback`;
-
-    try {
-      // Initiate the call via Twilio
-      const call = await twilio.calls.create({
-        to: phoneNumber,
-        from: this.twilioPhoneNumber,
-        twiml: await this.buildOutboundTwiml(sessionRecord.id, script),
-        statusCallback: statusCallbackUrl,
-        statusCallbackEvent: ['initiated', 'ringing', 'answered', 'completed'],
-        statusCallbackMethod: 'POST',
-        record: true,
-        recordingStatusCallback: `${this.webhookBaseUrl}/api/v1/cortex/phone/recording-callback`,
-        recordingStatusCallbackMethod: 'POST',
-      });
-
-      // Update the session with the Twilio Call SID
-      await (this.prisma.client as any).keyCallSession.update({
-        where: { id: sessionRecord.id },
-        data: {
-          callSid: call.sid,
-          status: 'ringing',
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      businessId,
+      'phone_voice_outbound_call',
+      { to: phoneNumber.trim(), purpose: script.slice(0, 200) },
+      {
+        surface: 'PROPOSAL',
+        principalUserId: principalUserId ?? null,
+        actionId: actionId ?? null,
+        beforeClaim: async () => {
+          const twilio = await this.getTwilioClient();
+          if (!twilio || !this.twilioPhoneNumber) {
+            throw new ServiceUnavailableException(
+              'Twilio is not configured. Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_PHONE_NUMBER.',
+            );
+          }
         },
-      });
+      },
+      async () => {
+        const twilio = await this.getTwilioClient();
+        if (!twilio || !this.twilioPhoneNumber) {
+          throw new ServiceUnavailableException(
+            'Twilio is not configured. Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_PHONE_NUMBER.',
+          );
+        }
 
-      const session: CallSession = {
-        id: sessionRecord.id,
-        callSid: call.sid,
-        businessId,
-        phoneNumber,
-        direction: 'outbound',
-        status: 'ringing',
-        script,
-        transcript: [],
-        createdAt: new Date(),
-      };
+        this.logger.log(
+          `Initiating outbound call to ${phoneNumber} for business=${businessId}`,
+        );
 
-      this.activeCalls.set(call.sid, session);
+        // Create the call session record in Prisma
+        const sessionRecord = await (this.prisma.client as any).keyCallSession.create({
+          data: {
+            businessId,
+            phoneNumber,
+            direction: 'outbound',
+            status: 'initiating',
+            script,
+            transcript: '[]',
+          },
+        });
 
-      this.logger.log(
-        `Outbound call initiated: callSid=${call.sid}, to=${phoneNumber}`,
-      );
+        // Build the TwiML response URL that will handle the call stream
+        const statusCallbackUrl = `${this.webhookBaseUrl}/api/v1/cortex/phone/callback`;
 
-      return session;
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : 'Unknown Twilio error';
-      this.logger.error(`Failed to initiate outbound call: ${message}`);
+        try {
+          // Initiate the call via Twilio
+          const call = await twilio.calls.create({
+            to: phoneNumber,
+            from: this.twilioPhoneNumber,
+            twiml: await this.buildOutboundTwiml(sessionRecord.id, script),
+            statusCallback: statusCallbackUrl,
+            statusCallbackEvent: ['initiated', 'ringing', 'answered', 'completed'],
+            statusCallbackMethod: 'POST',
+            record: true,
+            recordingStatusCallback: `${this.webhookBaseUrl}/api/v1/cortex/phone/recording-callback`,
+            recordingStatusCallbackMethod: 'POST',
+          });
 
-      // Update the session as failed
-      await (this.prisma.client as any).keyCallSession.update({
-        where: { id: sessionRecord.id },
-        data: { status: 'failed', endedAt: new Date() },
-      });
+          // Update the session with the Twilio Call SID
+          await (this.prisma.client as any).keyCallSession.update({
+            where: { id: sessionRecord.id },
+            data: {
+              callSid: call.sid,
+              status: 'ringing',
+            },
+          });
 
-      throw new ServiceUnavailableException(`Call initiation failed: ${message}`);
-    }
+          const session: CallSession = {
+            id: sessionRecord.id,
+            callSid: call.sid,
+            businessId,
+            phoneNumber,
+            direction: 'outbound',
+            status: 'ringing',
+            script,
+            transcript: [],
+            createdAt: new Date(),
+          };
+
+          this.activeCalls.set(call.sid, session);
+
+          this.logger.log(
+            `Outbound call initiated: callSid=${call.sid}, to=${phoneNumber}`,
+          );
+
+          return session;
+        } catch (error: unknown) {
+          const message = error instanceof Error ? error.message : 'Unknown Twilio error';
+          this.logger.error(`Failed to initiate outbound call: ${message}`);
+
+          // Update the session as failed
+          await (this.prisma.client as any).keyCallSession.update({
+            where: { id: sessionRecord.id },
+            data: { status: 'failed', endedAt: new Date() },
+          });
+
+          throw new ServiceUnavailableException(`Call initiation failed: ${message}`);
+        }
+      },
+    );
+    return result;
   }
 
   // ========================================================================

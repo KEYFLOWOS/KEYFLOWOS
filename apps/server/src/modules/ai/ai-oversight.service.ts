@@ -10,6 +10,10 @@ import { RoleEngineService, BusinessRole } from './role-engine.service';
 import { ApprovalRoutingService, redactContactDetails } from './approval-routing.service';
 import { JobRolePolicyService, JobRoleEnvelope, approvalTierForPosition } from '../structure/job-role-policy.service';
 import { HOLDER_ACCOUNT, holderMembershipHere, membersByPhone } from '../structure/position-holders';
+import {
+  GOVERNED_EFFECT_CAPABILITIES,
+  isGovernedEffectCapability,
+} from '../key-autonomy/action-boundary/action-envelope';
 import { membershipApprovalTier } from '../../core/authority/approval-tier';
 
 export type RiskTier = 1 | 2 | 3 | 4;
@@ -173,6 +177,9 @@ export class AiOversightService {
         case 'medium': return 2;
         case 'high': return 3;
       }
+    }
+    if (isGovernedEffectCapability(toolName)) {
+      return GOVERNED_EFFECT_CAPABILITIES[toolName].riskTier;
     }
     return 2;
   }
@@ -822,34 +829,16 @@ export class AiOversightService {
 
     let escalated = 0;
     for (const item of stale) {
-      // For tier 1-2 items, auto-resolve as approved if autonomy level >= 3
-      if (item.riskTier <= 2 && settings.autonomyLevel >= 3) {
-        await this.prisma.client.aiApprovalItem.update({
-          where: { id: item.id },
-          data: {
-            status: 'approved',
-            resolvedAt: new Date(),
-            resolution: 'Auto-approved after timeout by autonomy level 3+',
-          },
-        });
-        if (item.planStepId) {
-          await this.prisma.client.aiPlanStep.update({
-            where: { id: item.planStepId },
-            data: { status: 'pending' },
-          });
-        }
-        escalated++;
-      } else {
-        // Otherwise mark as escalated
-        await this.prisma.client.aiApprovalItem.update({
-          where: { id: item.id },
-          data: {
-            status: 'escalated',
-            resolution: `Auto-escalated after ${settings.approvalTimeoutHours} hours without resolution`,
-          },
-        });
-        escalated++;
-      }
+      // IA-012: never auto-approve timed-out approvals without a human clearer.
+      // All overdue pending items escalate for human resolution only.
+      await this.prisma.client.aiApprovalItem.update({
+        where: { id: item.id },
+        data: {
+          status: 'escalated',
+          resolution: `Auto-escalated after ${settings.approvalTimeoutHours} hours without resolution`,
+        },
+      });
+      escalated++;
     }
 
     return escalated;

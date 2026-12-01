@@ -203,3 +203,219 @@ export function fingerprintEnvelope(envelope: ActionEnvelope): string {
     )
     .digest('hex');
 }
+
+export interface GovernedEffectDescriptor {
+  readonly name: GovernedEffectCapabilityName;
+  readonly version: number;
+  readonly ownerModule: string;
+  readonly riskTier: 1 | 2 | 3 | 4;
+  readonly requiresHumanApproval: boolean;
+  readonly fingerprintFields: readonly string[];
+}
+
+export const GOVERNED_EFFECT_CAPABILITIES = {
+  phone_voice_outbound_call: {
+    name: 'phone_voice_outbound_call',
+    version: 1,
+    ownerModule: 'crm',
+    riskTier: 3,
+    requiresHumanApproval: true,
+    fingerprintFields: ['to', 'purpose'],
+  },
+  proactive_delegation_action: {
+    name: 'proactive_delegation_action',
+    version: 1,
+    ownerModule: 'automations',
+    riskTier: 2,
+    requiresHumanApproval: true,
+    fingerprintFields: ['loopType', 'actionKind', 'targetId', 'configHash'],
+  },
+  proactive_momentum_sweep: {
+    name: 'proactive_momentum_sweep',
+    version: 1,
+    ownerModule: 'crm',
+    riskTier: 1,
+    requiresHumanApproval: false,
+    fingerprintFields: ['dateKey'],
+  },
+  proactive_watcher_emit: {
+    name: 'proactive_watcher_emit',
+    version: 1,
+    ownerModule: 'ai',
+    riskTier: 1,
+    requiresHumanApproval: false,
+    fingerprintFields: ['watcher', 'eventType', 'entityId'],
+  },
+  proactive_digest_delivery: {
+    name: 'proactive_digest_delivery',
+    version: 1,
+    ownerModule: 'crm',
+    riskTier: 1,
+    requiresHumanApproval: false,
+    fingerprintFields: ['digestType', 'periodLabel', 'recipientCount'],
+  },
+  pro_auto_monitor_write: {
+    name: 'pro_auto_monitor_write',
+    version: 1,
+    ownerModule: 'ai',
+    riskTier: 1,
+    requiresHumanApproval: false,
+    fingerprintFields: ['toolName', 'category'],
+  },
+  drive_intake_execute_plan: {
+    name: 'drive_intake_execute_plan',
+    version: 1,
+    ownerModule: 'revenue',
+    riskTier: 3,
+    requiresHumanApproval: true,
+    fingerprintFields: ['intakeFileId', 'actionCount'],
+  },
+  drive_intake_stage_pending_payment: {
+    name: 'drive_intake_stage_pending_payment',
+    version: 1,
+    ownerModule: 'revenue',
+    riskTier: 1,
+    requiresHumanApproval: false,
+    fingerprintFields: ['intakeFileId', 'actionCount'],
+  },
+  message_intake_execute_plan: {
+    name: 'message_intake_execute_plan',
+    version: 1,
+    ownerModule: 'crm',
+    riskTier: 2,
+    requiresHumanApproval: true,
+    fingerprintFields: ['intakeId', 'actionCount'],
+  },
+  ingestion_message_execute: {
+    name: 'ingestion_message_execute',
+    version: 1,
+    ownerModule: 'operations',
+    riskTier: 2,
+    requiresHumanApproval: true,
+    fingerprintFields: ['itemId', 'actionCount'],
+  },
+  commerce_quote_followup: {
+    name: 'commerce_quote_followup',
+    version: 1,
+    ownerModule: 'revenue',
+    riskTier: 1,
+    requiresHumanApproval: false,
+    fingerprintFields: ['quoteId'],
+  },
+  knowledge_source_approve: {
+    name: 'knowledge_source_approve',
+    version: 1,
+    ownerModule: 'ai',
+    riskTier: 2,
+    requiresHumanApproval: false,
+    fingerprintFields: ['sourceId'],
+  },
+  key_cortex_outbound_message: {
+    name: 'key_cortex_outbound_message',
+    version: 1,
+    ownerModule: 'crm',
+    riskTier: 2,
+    requiresHumanApproval: true,
+    fingerprintFields: ['channel', 'target'],
+  },
+  key_cortex_notification: {
+    name: 'key_cortex_notification',
+    version: 1,
+    ownerModule: 'operations',
+    riskTier: 1,
+    requiresHumanApproval: false,
+    fingerprintFields: ['kind', 'title'],
+  },
+} as const;
+
+export type GovernedEffectCapabilityName = keyof typeof GOVERNED_EFFECT_CAPABILITIES;
+
+export function isGovernedEffectCapability(name: string | null | undefined): name is GovernedEffectCapabilityName {
+  return typeof name === 'string' && Object.prototype.hasOwnProperty.call(GOVERNED_EFFECT_CAPABILITIES, name);
+}
+
+/**
+ * Canonical IA-012 (C4) stage-only pending-payment predicate shared across
+ * DriveIntakeOrchestrator and IngestionOrchestrator: true iff `actions` is a
+ * non-empty array whose every element is a `record_payment` action (which only
+ * stages a pending payment record for human verification rather than executing
+ * an irreversible side effect).
+ */
+export function isStageOnlyPendingPaymentPlan(actions: unknown): boolean {
+  if (!Array.isArray(actions) || actions.length === 0) return false;
+  return actions.every(
+    (a) => Boolean(a) && typeof a === 'object' && (a as { type?: unknown }).type === 'record_payment',
+  );
+}
+
+const SAFE_BOUNDARY_REFUSAL_MESSAGES: Readonly<Record<string, string>> = {
+  CAPABILITY_UNKNOWN: 'Action capability is not recognized',
+  UNTRUSTED_TENANT_BINDING: 'Action surface is not permitted',
+  KILL_SWITCH_ACTIVE: 'Automated KEY actions are halted for this business',
+  PRINCIPAL_NOT_AUTHORIZED: 'You are not authorized to perform or approve this action',
+  AUTONOMY_DENIED: 'Action is denied by business autonomy policy',
+  ACTION_NOT_FOUND: 'Governed action proposal was not found',
+  APPROVAL_REQUIRED: 'Explicit approval is required before this action can run',
+  CONTROL_EVIDENCE_REQUIRED: 'Explicit confirmation or approval is required before this action can run',
+  ACTION_ARGUMENTS_MISMATCH: 'Action arguments do not match the approved proposal',
+  CONTROL_EVIDENCE_EXPIRED: 'Approval evidence has expired and must be re-approved',
+  KEY_DISABLED: 'KEY features are disabled on this server',
+};
+
+/**
+ * Fixed, ID-free refusal message for HTTP 403 boundary responses (IA-012 S8).
+ * Never echoes principal IDs, business IDs, or internal diagnostics to callers.
+ */
+export function safeBoundaryRefusalMessage(code: string): string {
+  return SAFE_BOUNDARY_REFUSAL_MESSAGES[code] ?? 'Action is not cleared by the governance boundary';
+}
+
+export interface GovernedEffectEnvelope {
+  v: 1;
+  capability: GovernedEffectCapabilityName;
+  capabilityVersion: number;
+  businessId: string;
+  material: Record<string, unknown>;
+}
+
+export function buildGovernedEffectEnvelope(input: {
+  businessId: string;
+  capability: GovernedEffectCapabilityName;
+  rawArgs: Record<string, unknown>;
+}): GovernedEffectEnvelope {
+  if (!input.businessId || typeof input.businessId !== 'string') {
+    throw new ActionEnvelopeError('A governed effect envelope needs a business');
+  }
+  const descriptor = GOVERNED_EFFECT_CAPABILITIES[input.capability];
+  if (!descriptor) {
+    throw new ActionEnvelopeError(`Unknown governed effect capability: ${String(input.capability)}`);
+  }
+  const material: Record<string, unknown> = {};
+  for (const field of descriptor.fingerprintFields) {
+    const val = input.rawArgs[field];
+    material[field] = val === undefined ? null : val;
+  }
+  return deepFreeze({
+    v: 1,
+    capability: input.capability,
+    capabilityVersion: descriptor.version,
+    businessId: input.businessId,
+    material,
+  });
+}
+
+export function fingerprintGovernedEffectEnvelope(envelope: GovernedEffectEnvelope): string {
+  return createHash('sha256')
+    .update(
+      canonicalJson({
+        v: envelope.v,
+        capability: envelope.capability,
+        capabilityVersion: envelope.capabilityVersion,
+        businessId: envelope.businessId,
+        material: envelope.material,
+      }),
+    )
+    .digest('hex');
+}
+
+

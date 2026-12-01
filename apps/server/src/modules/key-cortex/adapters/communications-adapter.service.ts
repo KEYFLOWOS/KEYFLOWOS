@@ -11,6 +11,7 @@ import {
   CreateTemplateInput,
   DeleteTemplateInput,
 } from '../../communications/communications.service';
+import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 /**
  * Typed adapter that exposes the communications methods expected by
@@ -20,18 +21,54 @@ import {
  */
 @Injectable()
 export class CommunicationsAdapterService {
-  constructor(@Inject(forwardRef(() => CommunicationsService)) private readonly communications: CommunicationsService) {}
+  constructor(
+    @Inject(forwardRef(() => CommunicationsService)) private readonly communications: CommunicationsService,
+    @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary: KeyActionBoundaryService,
+  ) {}
 
   async sendMessage(input: SendMessageInput) {
-    return this.communications.sendMessage(input);
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_outbound_message',
+      { channel: input.channel, target: input.contactId },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        policyToolName: 'comms_send_message',
+      },
+      async () => this.communications.sendMessage(input),
+    );
+    return result;
   }
 
   async sendWhatsapp(input: Omit<SendMessageInput, 'channel' | 'subject'>) {
-    return this.communications.sendWhatsapp(input);
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_outbound_message',
+      { channel: 'whatsapp', target: input.contactId },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        policyToolName: 'comms_send_whatsapp',
+      },
+      async () => this.communications.sendWhatsapp(input),
+    );
+    return result;
   }
 
   async sendEmail(input: Omit<SendMessageInput, 'channel'>) {
-    return this.communications.sendEmail(input);
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'key_cortex_outbound_message',
+      { channel: 'email', target: input.contactId },
+      {
+        surface: 'PRO_AUTO_MONITOR',
+        principalUserId: null,
+        policyToolName: 'comms_send_email',
+      },
+      async () => this.communications.sendEmail(input),
+    );
+    return result;
   }
 
   async createTemplate(input: CreateTemplateInput) {
@@ -43,7 +80,18 @@ export class CommunicationsAdapterService {
   }
 
   async sendBroadcast(input: SendBroadcastInput) {
-    return this.communications.sendBroadcast(input);
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      input.businessId,
+      'proactive_digest_delivery',
+      { digestType: 'broadcast', periodLabel: input.channel, recipientCount: 1 },
+      {
+        surface: input.sender?.id ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: input.sender?.id ?? null,
+        policyToolName: 'comms_send_broadcast',
+      },
+      async () => this.communications.sendBroadcast(input),
+    );
+    return result;
   }
 
   async markRead(input: ConversationInput) {

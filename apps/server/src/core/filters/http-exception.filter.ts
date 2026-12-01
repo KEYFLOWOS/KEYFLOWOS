@@ -10,6 +10,7 @@ import { Request, Response } from 'express';
 import { MulterError } from 'multer';
 import { errorRegistry } from '../observability/error-registry';
 import { routePatternOf } from '../interceptors/logging.interceptor';
+import { safeBoundaryRefusalMessage } from '../../modules/key-autonomy/action-boundary/action-envelope';
 
 interface MulterErrorMapping {
   readonly statusCode: number;
@@ -145,6 +146,20 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
       statusCode = multerClientError.statusCode;
       message = multerClientError.message;
       error = multerClientError.error;
+    } else if (
+      exception instanceof Error &&
+      exception.name === 'ActionNotClearedError' &&
+      typeof (exception as { code?: unknown }).code === 'string'
+    ) {
+      const boundaryErr = exception as Error & { code: string; actionId?: string | null; disposition?: string };
+      statusCode = HttpStatus.FORBIDDEN;
+      message = safeBoundaryRefusalMessage(boundaryErr.code);
+      error = 'Forbidden';
+      code = boundaryErr.code;
+      details = {
+        ...(boundaryErr.actionId ? { actionId: boundaryErr.actionId } : {}),
+        ...(boundaryErr.disposition ? { disposition: boundaryErr.disposition } : {}),
+      };
     } else {
       statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
       message = 'Internal server error';

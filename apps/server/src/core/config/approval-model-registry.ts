@@ -125,16 +125,12 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     method: 'escalateStaleApprovals',
     kind: 'KEY approval queue',
     gatedEffect:
-      'Marks overdue pending AiApprovalItems escalated — or auto-approves tier 1–2 items when autonomyLevel >= 3 and resets linked AiPlanStep.status to pending.',
-    executionSite:
-      'apps/server/src/modules/ai/graph-actions.controller.ts#executeAction and apps/server/src/modules/ai/plan-executor.service.ts (can execute auto-approved plan step).',
-    clearerScope:
-      'Automated timeout sweep (no human clearer recorded for tier <= 2 auto-approvals when autonomyLevel >= 3; tier 3–4 marked escalated only).',
+      'Marks overdue pending AiApprovalItems escalated (IA-012 removed timeout auto-approval; stale items never auto-approve or unlock AiPlanStep without a human clearer).',
+    executionSite: 'none (escalation bookkeeping only; executes no gated effect)',
+    clearerScope: 'Automated timeout sweep (marks escalated only; never approves).',
     manualPath:
-      'Human resolution before timeout via POST /ai-approvals/businesses/:businessId/items/:itemId/resolve or POST /ai/businesses/:businessId/ai/approvals/:approvalId/resolve, or lowering autonomyLevel < 3.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'When settings.autonomyLevel >= 3 and item.riskTier <= 2, escalateStaleApprovals auto-marks the AiApprovalItem approved with no human clearer and re-opens linked AiPlanStep to pending after approvalTimeoutHours.',
+      'Human resolution via POST /ai-approvals/businesses/:businessId/items/:itemId/resolve or POST /ai/businesses/:businessId/ai/approvals/:approvalId/resolve.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'AiApprovalItem',
@@ -489,6 +485,36 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     executionSite: 'none (failure bookkeeping after rolled-back admission transaction)',
     clearerScope: 'Internal error handler in KeyActionBoundaryService.admit.',
     manualPath: 'Inspect failure via GET /key-autonomy/businesses/:businessId/actions/proposals/:proposalId.',
+    effectRunsWithoutApproval: false,
+  },
+  {
+    model: 'KeyActionProposal',
+    file: 'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts',
+    method: 'createProposalRow',
+    kind: 'KEY action proposal',
+    gatedEffect:
+      'Single canonical boundary create site invoked by prepare() and prepareGovernedEffect() to persist fingerprinted PENDING KeyActionProposal rows with authoritative carriesMoney.',
+    executionSite:
+      'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts#admit and #admitGovernedEffect (consumes APPROVED proposal after fingerprint, expiry, and live approver authority verification).',
+    clearerScope:
+      'Created by boundary prepare/prepareGovernedEffect; cleared via KeyActionBoundaryService.recordEvidence (POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve) by a member with approvalTier >= capability.riskTier or SUPER_ADMIN.',
+    manualPath:
+      'POST /api/v1/cortex/phone/outbound/propose or POST /autopilot/businesses/:businessId/loops/:loopId/propose, then POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve.',
+    effectRunsWithoutApproval: false,
+  },
+  {
+    model: 'KeyActionProposal',
+    file: 'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts',
+    method: 'admitGovernedEffect',
+    kind: 'KEY action proposal',
+    gatedEffect:
+      'Unified boundary gate for KEY, voice, proactive, intake, and operator effects; consumes APPROVED KeyActionProposal rows (after pre-claim checks) for approval-gated capabilities and enforces live authority/policy/kill-switch checks before running the effect callback.',
+    executionSite:
+      'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts#admitGovernedEffect (executes effectFn only after clearance succeeds).',
+    clearerScope:
+      'For human_manual routes: active membership + canonical ownerModule write scope. For key_autonomous routes: KEY_DISABLED=false, globalKillSwitch=false, trusted surface, live autonomy evaluation against the real tool, and APPROVED KeyActionProposal with live approver tier >= riskTier when requiresHumanApproval is true.',
+    manualPath:
+      'POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve before invoking the governed execution endpoint.',
     effectRunsWithoutApproval: false,
   },
 
