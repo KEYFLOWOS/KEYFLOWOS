@@ -50,6 +50,68 @@
 > Part 1 (local cleanup) is done and remains correct. The rest of this file
 > stays as the procedure for a database that genuinely matches the baseline.
 
+## Deploy by approval
+
+The current way to deploy main (V1-FU-DEPLOY-ON-APPROVAL). No terminal and no
+`ssh` session: the owner starts a workflow and approves it.
+
+**How the owner runs it**
+
+1. GitHub → **Actions** → **Deploy production** → **Run workflow**. Leave the
+   branch on `main` (any other branch is refused) and press **Run workflow**.
+2. The `preflight` job reads the head of main and checks that
+   `CI verdict (gating jobs)` concluded success on that exact commit. If CI is
+   red, still running or never ran, the run stops here and nothing is deployed.
+   Its summary names the commit.
+3. The run then waits. Open it, press **Review deployments**, tick
+   **Production** and press **Approve and deploy**. Approving deploys the
+   commit the preflight named. To cancel, press **Reject**.
+4. The `deploy` job runs `scripts/deploy.sh main` on the server (the same
+   script as the manual path: its own CI gate, `.env.production` preflight,
+   verified backup, rollback tags, build, migrate, health wait). Allow up to
+   an hour; a normal deploy is much shorter.
+5. The `verify` job fails unless production's `/api/healthz` reports the
+   approved commit and `scripts/deploy-drift-check.sh` finds zero drift
+   against it. A green run means production is running what was approved.
+
+**What can go wrong, and what it means**
+
+- *main moved since preflight.* Something merged between the preflight and the
+  approval. Nothing was deployed. Run the workflow again and approve the new
+  commit.
+- *The server did not answer the key check.* The deploy key, the host key or
+  the connection is wrong. Nothing was deployed.
+- *`deploy` is red.* Read the job log: it is the output of `scripts/deploy.sh`,
+  which prints what it did and the rollback commands when it fails.
+- *`verify` is red after a green `deploy`.* Production is not reporting the
+  approved commit. Treat it as a failed deploy and check `/api/healthz`.
+
+Only one run deploys at a time; a second run waits for the first.
+
+**What the workflow is allowed to do on the server**
+
+The workflow (`.github/workflows/deploy-production.yml`) holds a deploy key
+that exists only as secrets of the `Production` environment, which releases
+them only after the required reviewer approves. On the server that key is
+bound to a forced command, so whatever the workflow sends, the server accepts
+exactly two words:
+
+- `ping` answers `deploy-key-ok` and changes nothing;
+- `deploy` runs `scripts/deploy.sh main` in the deploy checkout.
+
+Anything else is refused. The key cannot open a shell, cannot run another
+command and cannot choose a ref: it deploys main or nothing. The workflow
+checks the server's host key against a pinned copy and removes the key file
+when the job ends, whether it passed or failed.
+`scripts/ci/deploy-production-workflow.spec.mjs` pins these properties in CI.
+
+**The manual path stays valid**
+
+`ssh` to the server and `./scripts/deploy.sh <git-ref>` (first block of this
+file) still works and is the fallback when GitHub Actions is unavailable, when
+a ref other than main must be deployed, or when `DEPLOY_SKIP_CI_CHECK=1` is
+needed on purpose. The approval workflow cannot set that flag.
+
 Every command below was rehearsed on 2026-08-03 against a throwaway PostgreSQL
 container built to match production exactly: all 433 tables present,
 `_prisma_migrations` listing the 19 archived migrations, and no `0_baseline`
