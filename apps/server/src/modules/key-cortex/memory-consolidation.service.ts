@@ -75,7 +75,7 @@ export class MemoryConsolidationService {
    * resting hours, so without this a tenant would be consolidated once an hour
    * all night. In-memory is sufficient: a restart at worst repeats one night's
    * consolidation, and every operation here is idempotent by construction —
-   * decay, conflict resolution and promotion all converge.
+   * withdrawal, conflict resolution and promotion all converge.
    */
   private readonly consolidatedOn = new Map<string, string>();
 
@@ -106,9 +106,9 @@ export class MemoryConsolidationService {
    * codebase use server time, so on a UTC host they run mid-evening for a
    * business in Trinidad — which is the opposite of resting.
    *
-   * This makes no model calls. It is database work: decaying stale
-   * low-confidence memories, resolving contradictions, promoting what has held
-   * up. Consolidation during rest is the whole point of the arm.
+   * This makes no model calls. It is database work: withdrawing leaked member
+   * promotions, resolving contradictions, promoting what has held up (no age
+   * decay since P439, D-346). Consolidation during rest is the whole point of the arm.
    */
   @Cron(CronExpression.EVERY_HOUR)
   async scheduledConsolidation(now: Date = new Date()): Promise<void> {
@@ -133,7 +133,7 @@ export class MemoryConsolidationService {
         const result = await this.run(business.id);
         this.consolidatedOn.set(business.id, localDay);
         this.logger.log(
-          `[consolidation] ${business.id}: decayed ${result.decayed}, promoted ${result.promoted}, ` +
+          `[consolidation] ${business.id}: promoted ${result.promoted}, ` +
             `withdrawn ${result.withdrawn} (copies ${result.withdrawnCopies}), resolved ${result.conflictsResolved}`,
         );
       } catch (err: unknown) {
@@ -155,43 +155,24 @@ export class MemoryConsolidationService {
   }
 
   async run(businessId: string): Promise<{
-    decayed: number;
     promoted: number;
     withdrawn: number;
     withdrawnCopies: number;
     conflictsResolved: number;
   }> {
-    const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
-
     // W1F-MEMORY-COPIES: the withdrawal of a member's leaked promotion runs first, so no later step that fails (a
-    // promotion the database refuses, a decay or conflict write) leaves the leak served for another night.
+    // promotion the database refuses, a conflict write) leaves the leak served for another night.
     const { rows: withdrawn, copies: withdrawnCopies } = await this.withdrawMemberPromotions(businessId);
-    const decayed = await this.decayOldMemories(businessId, cutoff);
+    // P439 (D-346, memory Q9 (a)): no age decay. A cognition memory's confidence changes only on evidence (a user's
+    // response, KeyCortexLearningService); age already ranks it lower in retrieval (read newest first; recency-weighted).
     const conflictsResolved = await this.resolveConflicts(businessId);
     const promoted = await this.promoteFacts(businessId);
 
     this.logger.log(
-      `[run][${businessId}] decayed=${decayed} promoted=${promoted} withdrawn=${withdrawn} ` +
+      `[run][${businessId}] promoted=${promoted} withdrawn=${withdrawn} ` +
         `withdrawnCopies=${withdrawnCopies} conflicts=${conflictsResolved}`,
     );
-    return { decayed, promoted, withdrawn, withdrawnCopies, conflictsResolved };
-  }
-
-  private async decayOldMemories(businessId: string, cutoff: Date): Promise<number> {
-    const old = await this.prisma.client.cognitionMemory.findMany({
-      where: { businessId, createdAt: { lt: cutoff }, confidence: { gt: 0.1 } },
-    });
-
-    let count = 0;
-    for (const memory of old) {
-      const newConfidence = Math.max(0.1, memory.confidence - 0.1);
-      await this.prisma.client.cognitionMemory.update({
-        where: { id: memory.id },
-        data: { confidence: newConfidence },
-      });
-      count++;
-    }
-    return count;
+    return { promoted, withdrawn, withdrawnCopies, conflictsResolved };
   }
 
   private async resolveConflicts(businessId: string): Promise<number> {
@@ -237,12 +218,19 @@ export class MemoryConsolidationService {
   private async promoteFacts(businessId: string): Promise<number> {
     const highConfidence = await this.prisma.client.cognitionMemory.findMany({
       where: { businessId, userId: null, confidence: { gte: 0.9 }, userResponse: 'accepted' },
+      // P439 R2/R3: newest first, so the cap keeps the latest rows (with no age decay, old accepted rows stay
+      // eligible), and the first row per key below is the newest one.
+      orderBy: { createdAt: 'desc' },
       take: 50,
     });
 
     let promoted = 0;
+    // P439 R3: one write per key, from its newest row (several rows of one function share a key; the last write won).
+    const keysWritten = new Set<string>();
     for (const memory of highConfidence) {
       const key = promotedKey(memory.functionId);
+      if (keysWritten.has(key)) continue;
+      keysWritten.add(key);
       const value = promotedValue(memory.recommendation);
       const classified = classifyAiMemoryWrite({
         category: PROMOTED_CATEGORY,
@@ -283,7 +271,7 @@ export class MemoryConsolidationService {
    * promotion takes from a member's row of that function (the first 500 characters
    * of its recommendation) and from no member-less row of it: a provable copy of a
    * member's conversation. Whatever the source row's confidence or response is now
-   * (it may have decayed below the bar since); the source row itself is untouched,
+   * (it may have fallen below the bar since); the source row itself is untouched,
    * and stays its member's own memory. Rows promoted from member-less rows, and
    * learning memories anyone else wrote, are kept. W1F-MEMORY-COPIES: run() calls it
    * first, before anything that can fail.
