@@ -49,25 +49,29 @@ interface AppHeaderProps {
   setUserMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
   userMenuRef: React.RefObject<HTMLDivElement | null>;
   handleLogout: () => void;
+  /** P241 R3: a sign-out is under way: the menu's item says so and is disabled. */
+  signingOut?: boolean;
   /** The shell's answer to my-access (useAppLayout's moduleLevels), for the New menu's doors; null when unknown. */
   moduleLevels?: ModuleLevels;
 }
 
 /* ─── Typing placeholder for KEY search ─── */
+// The same list every render (it is the effect's input; at module scope, as the hooks lint asks).
+const KEY_SEARCH_PHRASES = [
+  "Ask KEY anything...",
+  "What should I focus on?",
+  "Why is cash slow?",
+  "Fill my calendar",
+  "Draft a follow-up",
+];
+
 function KEYSearchPlaceholder() {
-  const phrases = [
-    "Ask KEY anything...",
-    "What should I focus on?",
-    "Why is cash slow?",
-    "Fill my calendar",
-    "Draft a follow-up",
-  ];
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const current = phrases[index];
+    const current = KEY_SEARCH_PHRASES[index];
     const speed = isDeleting ? 30 : 80;
     const timer = setTimeout(() => {
       if (!isDeleting) {
@@ -81,7 +85,7 @@ function KEYSearchPlaceholder() {
           setText(text.slice(0, -1));
         } else {
           setIsDeleting(false);
-          setIndex((i) => (i + 1) % phrases.length);
+          setIndex((i) => (i + 1) % KEY_SEARCH_PHRASES.length);
         }
       }
     }, speed);
@@ -114,6 +118,7 @@ export function AppHeader({
   setUserMenuOpen,
   userMenuRef,
   handleLogout,
+  signingOut = false,
   moduleLevels = null,
 }: AppHeaderProps) {
   const [searchFocused, setSearchFocused] = useState(false);
@@ -437,12 +442,15 @@ export function AppHeader({
                 )}
                 <div className="border-t border-border mt-1 pt-1">
                   <button
-                    onClick={() => { setUserMenuOpen(false); handleLogout(); }}
-                    className="flex items-center gap-2.5 px-3 py-2.5 text-xs text-foreground/80 hover:bg-muted transition-colors w-full text-left min-h-[44px]"
+                    // P241 R3: the menu stays open while signing out, so the member sees it under way.
+                    onClick={() => { void handleLogout(); }}
+                    disabled={signingOut}
+                    aria-busy={signingOut || undefined}
+                    className="flex items-center gap-2.5 px-3 py-2.5 text-xs text-foreground/80 hover:bg-muted transition-colors w-full text-left min-h-[44px] disabled:opacity-60 disabled:cursor-wait"
                     role="menuitem"
                   >
                     <LogOut className="w-3.5 h-3.5 text-muted-foreground" />
-                    Log out
+                    {signingOut ? "Signing out…" : "Log out"}
                   </button>
                 </div>
               </motion.div>
