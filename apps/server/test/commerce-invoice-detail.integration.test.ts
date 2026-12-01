@@ -556,9 +556,11 @@ describe('GET /commerce/businesses/:businessId/invoices/:invoiceId through the r
 });
 
 describe('regression control: the public bare-id route and its viewer-aware shape are unchanged', () => {
-  // D-374 (V1-AR-ACCESS-2, AR-04): the bare-id public route opens an invoice only while it has a live payment link
-  // of its own tenant (token links only), so the invoices this control reads are given one. The never-linked case
-  // is pinned at the end of this block.
+  // D-379 (V1-AR-ACCESS-2a; clarifies D-374, AR-04): the bare-id route opens an invoice for its operator only; an
+  // anonymous or revenue:none reader gets the unknown-id 404 whether or not the invoice has a live payment link.
+  // The invoices this block reads are given a live link so that the link is shown not to matter; the never-linked
+  // case is pinned at the end of the block. (The describe title predates the ruling: what is unchanged is the
+  // operator's shape and the shareable gate.)
   beforeAll(async () => {
     for (const invoiceId of [ID.invSent, ID.invPartial]) {
       await db.paymentLink.create({ data: { id: `${invoiceId}_link`, token: `${invoiceId}_tok`, invoiceId, businessId: ID.bizA, active: true } });
@@ -566,10 +568,19 @@ describe('regression control: the public bare-id route and its viewer-aware shap
     await clearPublicInvoiceRouteRateLimit();
   });
 
-  it('anonymous: a SENT invoice is served as the public projection (no payment rows, no customer email, no canary)', async () => {
-    const res = await bareId(null, ID.invSent);
+  it('anonymous (D-379): a SENT invoice with a live link answers the unknown-id 404 by its id; its link token serves the public projection (no payment rows, no customer email, no canary)', async () => {
+    // D-379 (V1-AR-ACCESS-2a; clarifies D-374): the id alone opens nothing for an anonymous caller, live link or not.
+    expect(await db.paymentLink.count({ where: { invoiceId: ID.invSent, businessId: ID.bizA, active: true } })).toBe(1);
+    const unknown = await bareId(null, `${P}no_such_invoice`);
+    const closed = await bareId(null, ID.invSent);
+    expect(closed.status).toBe(404);
+    expect(closed.body?.message).toBe(unknown.body?.message);
+    expectNoCanary(closed.body);
+    await clearPublicInvoiceRouteRateLimit();
+
+    const res = await agent().get(`/commerce/public/invoice-link/${ID.invSent}_tok/pay`);
     expect(res.status).toBe(200);
-    expect(res.body.id).toBe(ID.invSent);
+    expect(res.body).not.toHaveProperty('id');
     expect(res.body).not.toHaveProperty('payments');
     expect(res.body.contact).toEqual({ firstName: 'Cid', lastName: 'Customer' });
     expect(res.body.business).not.toHaveProperty('invoiceTemplate');
@@ -590,16 +601,20 @@ describe('regression control: the public bare-id route and its viewer-aware shap
     }
   });
 
-  it('operator: a shareable invoice on the public route still gets the operator shape (RCR-01), a revenue:none member the projection', async () => {
+  it('operator: a shareable invoice on the bare-id route still gets the operator shape (RCR-01); a revenue:none member gets the unknown-id 404 although the invoice has a live link (D-379)', async () => {
     const operator = await bareId(ID.ownerA, ID.invPartial);
     expect(operator.status).toBe(200);
     expect(operator.body.payments).toHaveLength(2);
     expect(operator.body.contact.email).toBe(`${CANARY}customer@test.local`);
 
+    // D-379: revenue:none is anonymous for revenue purposes; it was the projection (200) before.
+    expect(await db.paymentLink.count({ where: { invoiceId: ID.invPartial, businessId: ID.bizA, active: true } })).toBe(1);
+    const unknown = await bareId(ID.staffNoneA, `${P}no_such_invoice`);
     const none = await bareId(ID.staffNoneA, ID.invPartial);
-    expect(none.status).toBe(200);
+    expect(none.status).toBe(404);
+    expect(none.body?.message).toBe(unknown.body?.message);
     expect(none.body).not.toHaveProperty('payments');
-    expect(none.body.contact).toEqual({ firstName: 'Cid', lastName: 'Customer' });
+    expectNoCanary(none.body);
   });
 
   it('D-374: a shareable invoice that never had a payment link answers 404 on the public route to anonymous and revenue:none readers; the operator still gets the operator shape', async () => {

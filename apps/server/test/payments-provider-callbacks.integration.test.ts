@@ -404,6 +404,20 @@ function agent() {
   return request(app.getHttpServer());
 }
 
+// D-379 (V1-AR-ACCESS-2a; clarifies D-374): the bare-id gateway list and the generic checkout's invoice payable answer
+// an anonymous caller like an unknown id, live link or not. The cases below that exercise the provider rules on
+// those two routes send them as the operator (ID.owner, OWNER of every fixture business), through the identity
+// attachment in beforeAll; the anonymous answer is pinned in PC-08c.
+const HEADER = 'x-v05-user';
+
+function bareGatewaysAsOwner(invoiceId: string) {
+  return agent().get(`/payments/invoice/${encodeURIComponent(invoiceId)}/gateways`).set(HEADER, ID.owner);
+}
+
+function genericInvoiceCheckoutAsOwner(invoiceId: string, body: Record<string, unknown>) {
+  return agent().post('/payments/create-checkout').set(HEADER, ID.owner).send({ payableType: 'invoice', payableId: invoiceId, ...body });
+}
+
 const md5 = (s: string) => createHash('md5').update(s).digest('hex');
 
 /** The hash the base accepted: md5(transaction_id + order_id + total + status), every input public. */
@@ -591,6 +605,15 @@ beforeAll(async () => {
 
   // rawBody: the PayPal webhook reads the raw payload, as in app-bootstrap.
   app = moduleRef.createNestApplication({ rawBody: true });
+  // Identity attachment only (the operator's bare-id calls, D-379). No guard is overridden.
+  app.use(async (req: { headers: Record<string, unknown>; user?: unknown }, _res: unknown, next: () => void) => {
+    const id = req.headers[HEADER];
+    if (typeof id === 'string' && id.startsWith(P)) {
+      const user = await db.user.findUnique({ where: { id }, select: { id: true, email: true, role: true } });
+      if (user) req.user = { id: user.id, email: user.email, role: user.role };
+    }
+    next();
+  });
   app.useGlobalFilters(new GlobalHttpExceptionFilter());
   await app.init();
 
@@ -1251,11 +1274,25 @@ describe('W10-PAYPAL-CURRENCY: PayPal is not offered for a currency PayPal does 
     await withPaypalEnv(async () => {
       const before = paypalCalls();
       await clearRateLimits();
-      const listed = await agent().get(`/payments/invoice/${encodeURIComponent(ID.invTtd)}/gateways`);
+      // D-379: by the id alone an anonymous caller gets the unknown-id 404 on both routes (they answered as below
+      // before), and PayPal is not called; the operator's calls carry the currency rule.
+      for (const id of [ID.invTtd, ID.invUsdOther]) {
+        const anonListed = await agent().get(`/payments/invoice/${encodeURIComponent(id)}/gateways`);
+        const anonCheckout = await agent().post('/payments/create-checkout').send({ payableType: 'invoice', payableId: id, gateway: 'paypal' });
+        const unknownCheckout = await agent().post('/payments/create-checkout').send({ payableType: 'invoice', payableId: `${P}no_such_invoice`, gateway: 'paypal' });
+        expect(anonListed.status, `${id}: ${JSON.stringify(anonListed.body)}`).toBe(404);
+        expect(anonCheckout.status, `${id}: ${JSON.stringify(anonCheckout.body)}`).toBe(404);
+        expect(anonCheckout.body.message, id).toBe(unknownCheckout.body.message);
+        expect(anonCheckout.body, id).not.toHaveProperty('orderId');
+        await clearRateLimits();
+      }
+      expect(paypalCalls(), 'PayPal is never called for an anonymous bare-id checkout').toEqual(before);
+
+      const listed = await bareGatewaysAsOwner(ID.invTtd);
       expect(listed.status, JSON.stringify(listed.body)).toBe(200);
       // At 71a97cb1: PayPal is listed for the TTD invoice.
       expect(ids(listed.body), 'bare-id gateway list').not.toContain('paypal');
-      const checkout = await agent().post('/payments/create-checkout').send({ payableType: 'invoice', payableId: ID.invTtd, gateway: 'paypal' });
+      const checkout = await genericInvoiceCheckoutAsOwner(ID.invTtd, { gateway: 'paypal' });
       expect(checkout.status, JSON.stringify(checkout.body)).toBe(400);
       expect(checkout.body).toMatchObject(paypalRefusal('TTD', 'invoice'));
       expect(paypalCalls(), 'PayPal is never called').toEqual(before);
@@ -1263,9 +1300,9 @@ describe('W10-PAYPAL-CURRENCY: PayPal is not offered for a currency PayPal does 
 
       // Control: the USD invoice.
       await clearRateLimits();
-      const usdListed = await agent().get(`/payments/invoice/${encodeURIComponent(ID.invUsdOther)}/gateways`);
+      const usdListed = await bareGatewaysAsOwner(ID.invUsdOther);
       expect(ids(usdListed.body)).toContain('paypal');
-      const usd = await agent().post('/payments/create-checkout').send({ payableType: 'invoice', payableId: ID.invUsdOther, gateway: 'paypal' });
+      const usd = await genericInvoiceCheckoutAsOwner(ID.invUsdOther, { gateway: 'paypal' });
       expect(usd.status, JSON.stringify(usd.body)).toBe(201);
       expect(usd.body).toMatchObject({ type: 'paypal_order' });
       expect(orderBook.get(usd.body.orderId)).toEqual([expect.objectContaining({ customId: ID.invUsdOther, amount: { currencyCode: 'USD', value: TOTAL.toFixed(2) } })]);
@@ -1669,7 +1706,7 @@ describe('trial-N repair round 2: one WiPay merchant per checkout, TTD only (D-6
     // At 644bb6ad: ['wipay'] for the USD invoice, and a WiPay checkout of 100.00 with no currency (WiPay's default).
     expect(await gatewayIds(invUsd), 'token gateway list').not.toContain('wipay');
     await clearRateLimits();
-    const bare = await agent().get(`/payments/invoice/${encodeURIComponent(invUsd)}/gateways`);
+    const bare = await bareGatewaysAsOwner(invUsd); // D-379: the bare-id list answers the operator
     expect(bare.status, JSON.stringify(bare.body)).toBe(200);
     expect(bare.body.map((g: { id: string }) => g.id), 'bare-id gateway list').not.toContain('wipay');
     const res = await wipayCheckout(invUsd);
@@ -1742,7 +1779,7 @@ describe("W10-WIPAY-KEY: WiPay only with the business's own key (D-105)", () => 
     const byToken = await agent().get(`/payments/public/invoice-link/${encodeURIComponent(tokenOf(inv))}/gateways`);
     expect(byToken.status, JSON.stringify(byToken.body)).toBe(200);
     expect(byToken.body.map((g: { id: string }) => g.id), 'pay-link gateway list').not.toContain('wipay');
-    const bare = await agent().get(`/payments/invoice/${encodeURIComponent(inv)}/gateways`);
+    const bare = await bareGatewaysAsOwner(inv); // D-379: the bare-id list answers the operator
     expect(bare.status, JSON.stringify(bare.body)).toBe(200);
     expect(bare.body.map((g: { id: string }) => g.id), 'bare-id gateway list').not.toContain('wipay');
     // The storefront's list (GET /site/storefront/public/:slug/gateways) is this method for the business.
@@ -1751,7 +1788,7 @@ describe("W10-WIPAY-KEY: WiPay only with the business's own key (D-105)", () => 
     // At 1a9ca4fd: 201 redirects into the platform's account.
     const attempts: Array<[string, () => any]> = [
       ['pay-link checkout', () => agent().post(`/payments/public/invoice-link/${encodeURIComponent(tokenOf(inv))}/checkout`).send({ gateway: 'wipay', returnUrl: RETURN_URL })],
-      ['generic invoice checkout', () => agent().post('/payments/create-checkout').send({ payableType: 'invoice', payableId: inv, gateway: 'wipay', returnUrl: RETURN_URL })],
+      ['generic invoice checkout', () => genericInvoiceCheckoutAsOwner(inv, { gateway: 'wipay', returnUrl: RETURN_URL })],
       ['generic storefront checkout', () => agent().post('/payments/create-checkout').send({ payableType: 'storefront_order', payableId: order, gateway: 'wipay', returnUrl: RETURN_URL })],
     ];
     for (const [label, send] of attempts) {
@@ -1816,7 +1853,7 @@ describe("W10-WIPAY-KEY: WiPay only with the business's own key (D-105)", () => 
       const byToken = await agent().get(`/payments/public/invoice-link/${encodeURIComponent(tokenOf(inv))}/gateways`);
       expect(byToken.status, JSON.stringify(byToken.body)).toBe(200);
       expect(byToken.body.map((g: { id: string }) => g.id), `${setting}: pay-link gateway list`).not.toContain('wipay');
-      const bare = await agent().get(`/payments/invoice/${encodeURIComponent(inv)}/gateways`);
+      const bare = await bareGatewaysAsOwner(inv); // D-379: the bare-id list answers the operator
       expect(bare.status, JSON.stringify(bare.body)).toBe(200);
       expect(bare.body.map((g: { id: string }) => g.id), `${setting}: bare-id gateway list`).not.toContain('wipay');
       expect((await payments.getAvailableGateways(biz, 'TTD')).map((g) => g.id), `${setting}: storefront gateway list`).not.toContain('wipay');
@@ -1825,7 +1862,7 @@ describe("W10-WIPAY-KEY: WiPay only with the business's own key (D-105)", () => 
       // At 332eed5c: 201 checkouts into the account it named, verified by the public key.
       const attempts: Array<[string, () => any]> = [
         ['pay-link checkout', () => agent().post(`/payments/public/invoice-link/${encodeURIComponent(tokenOf(inv))}/checkout`).send({ gateway: 'wipay', returnUrl: RETURN_URL })],
-        ['generic invoice checkout', () => agent().post('/payments/create-checkout').send({ payableType: 'invoice', payableId: inv, gateway: 'wipay', returnUrl: RETURN_URL })],
+        ['generic invoice checkout', () => genericInvoiceCheckoutAsOwner(inv, { gateway: 'wipay', returnUrl: RETURN_URL })],
         ['generic storefront checkout', () => agent().post('/payments/create-checkout').send({ payableType: 'storefront_order', payableId: order, gateway: 'wipay', returnUrl: RETURN_URL })],
       ];
       for (const [label, send] of attempts) {

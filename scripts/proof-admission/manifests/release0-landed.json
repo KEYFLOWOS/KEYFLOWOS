@@ -138,8 +138,8 @@
     "GET /commerce/businesses/:businessId/invoices/:invoiceId through the real guard path DRAFT and VOID open on the tenant route while the public bare-id route still answers 404 for them to the same operator",
     "GET /commerce/businesses/:businessId/invoices/:invoiceId through the real guard path payments are the rows, and paidAmount/remaining are derived from the SUCCESSFUL ones (part-paid, paid, unpaid)",
     "GET /commerce/businesses/:businessId/invoices/:invoiceId through the real guard path denied reads mutate nothing",
-    "regression control: the public bare-id route and its viewer-aware shape are unchanged anonymous: a SENT invoice is served as the public projection (no payment rows, no customer email, no canary)",
+    "regression control: the public bare-id route and its viewer-aware shape are unchanged anonymous (D-379): a SENT invoice with a live link answers the unknown-id 404 by its id; its link token serves the public projection (no payment rows, no customer email, no canary)",
     "regression control: the public bare-id route and its viewer-aware shape are unchanged anonymous: DRAFT and VOID are not shareable (404) on the public route, as before",
-    "regression control: the public bare-id route and its viewer-aware shape are unchanged operator: a shareable invoice on the public route still gets the operator shape (RCR-01), a revenue:none member the projection"
+    "regression control: the public bare-id route and its viewer-aware shape are unchanged operator: a shareable invoice on the bare-id route still gets the operator shape (RCR-01); a revenue:none member gets the unknown-id 404 although the invoice has a live link (D-379)"
   ]
 }
