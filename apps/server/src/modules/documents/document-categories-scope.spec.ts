@@ -44,7 +44,7 @@ describe('C-9: per-business document counts are not public', () => {
 
     const { svc, findMany } = serviceWith();
     await (svc as unknown as { getCategoriesForBusiness: (b: string) => Promise<unknown> }).getCategoriesForBusiness('biz_a');
-    const include = (findMany.mock.calls[0][0] as any).include;
+    const { include } = findMany.mock.calls[0][0] as { include: { documentTypes: { include: { _count: unknown } } } };
     expect(include.documentTypes.include._count).toEqual({
       select: { instances: { where: { businessId: 'biz_a' } } },
     });

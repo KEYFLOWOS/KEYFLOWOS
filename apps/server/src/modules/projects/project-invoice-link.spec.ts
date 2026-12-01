@@ -20,16 +20,16 @@ const INVOICES = [
 
 function harness() {
   const writes = {
-    projectCreate: vi.fn(async ({ data }: any) => ({ id: PROJECT, name: data.name ?? 'p', description: null, contactId: null, status: 'ACTIVE', ...data })),
-    projectUpdate: vi.fn(async ({ data }: any) => ({ id: PROJECT, name: 'p', description: null, contactId: null, status: 'ACTIVE', ...data })),
-    milestoneUpdate: vi.fn(async ({ data }: any) => ({ id: MILESTONE, ...data })),
+    projectCreate: vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ id: PROJECT, name: data.name ?? 'p', description: null, contactId: null, status: 'ACTIVE', ...data })),
+    projectUpdate: vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ id: PROJECT, name: 'p', description: null, contactId: null, status: 'ACTIVE', ...data })),
+    milestoneUpdate: vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ id: MILESTONE, ...data })),
   };
   const prisma = {
     client: {
       invoice: {
-        findFirst: vi.fn(async ({ where }: any) =>
+        findFirst: vi.fn(async ({ where }: { where: { id: string; businessId?: string } }) =>
           INVOICES.find((i) => i.id === where.id && (where.businessId === undefined || i.businessId === where.businessId)) ?? null),
-        findUnique: vi.fn(async ({ where }: any) => INVOICES.find((i) => i.id === where.id) ?? null),
+        findUnique: vi.fn(async ({ where }: { where: { id: string } }) => INVOICES.find((i) => i.id === where.id) ?? null),
       },
       project: { create: writes.projectCreate, update: writes.projectUpdate },
       projectMilestone: {
@@ -73,7 +73,7 @@ describe("C-7: a project's invoice link names an invoice of the same business", 
     const { svc, writes } = harness();
     await svc.updateMilestone(MILESTONE, PROJECT, BIZ, { invoiceId: OWN_INVOICE });
     await svc.updateMilestone(MILESTONE, PROJECT, BIZ, { invoiceId: null });
-    expect(writes.milestoneUpdate.mock.calls.map((c: any[]) => c[0].data.invoiceId)).toEqual([OWN_INVOICE, null]);
+    expect(writes.milestoneUpdate.mock.calls.map((c) => c[0].data.invoiceId)).toEqual([OWN_INVOICE, null]);
     await svc.createProject(BIZ, { name: 'P', invoiceId: OWN_INVOICE });
     expect(writes.projectCreate.mock.calls[0][0].data.invoiceId).toBe(OWN_INVOICE);
   });

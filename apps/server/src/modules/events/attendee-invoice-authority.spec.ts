@@ -29,8 +29,8 @@ const MEMBERS: Record<string, { role: string; permissionScopes: unknown }> = {
 };
 
 function harness(opts: { planAllows?: boolean } = {}) {
-  const attendeeCreate = vi.fn(async ({ data }: any) => ({ id: 'att_1', ...data, ticketType: null }));
-  const attendeeUpdate = vi.fn(async ({ data }: any) => ({ id: 'att_1', ...data }));
+  const attendeeCreate = vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ id: 'att_1', ...data, ticketType: null }));
+  const attendeeUpdate = vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ id: 'att_1', ...data }));
   const slotUpdate = vi.fn(async () => ({}));
   const tx = {
     eventTicketType: {
@@ -54,7 +54,7 @@ function harness(opts: { planAllows?: boolean } = {}) {
         delete: vi.fn(async () => ({})),
       },
       membership: {
-        findUnique: vi.fn(async ({ where }: any) => MEMBERS[where.userId_businessId.userId] ?? null),
+        findUnique: vi.fn(async ({ where }: { where: { userId_businessId: { userId: string } } }) => MEMBERS[where.userId_businessId.userId] ?? null),
       },
       $transaction: vi.fn(async (fn: (t: unknown) => Promise<unknown>) => fn(tx)),
     },
@@ -81,7 +81,7 @@ const DTO = { ticketTypeId: TICKET, email: 'guest@test.local', name: 'Guest One'
 describe('C-5: a paid-ticket attendee issues an invoice only with invoice authority', () => {
   it('ARB-17 RED-BEFORE: a member without revenue write (STAFF defaults) is refused 403 and nothing is written', async () => {
     const h = harness();
-    await expect((h.svc as any).createAttendee(BIZ, EVENT, { ...DTO }, { id: 'u_staff', role: 'USER' })).rejects.toBeInstanceOf(ForbiddenException);
+    await expect(h.svc.createAttendee(BIZ, EVENT, { ...DTO }, { id: 'u_staff', role: 'USER' })).rejects.toBeInstanceOf(ForbiddenException);
     expect(h.slotUpdate).not.toHaveBeenCalled();
     expect(h.attendeeCreate).not.toHaveBeenCalled();
     expect(h.crm.findOrCreateContact).not.toHaveBeenCalled();
@@ -92,7 +92,7 @@ describe('C-5: a paid-ticket attendee issues an invoice only with invoice author
     const h = harness({ planAllows: false });
     let caught: unknown;
     try {
-      await (h.svc as any).createAttendee(BIZ, EVENT, { ...DTO }, { id: 'u_owner', role: 'USER' });
+      await h.svc.createAttendee(BIZ, EVENT, { ...DTO }, { id: 'u_owner', role: 'USER' });
     } catch (err) {
       caught = err;
     }
@@ -106,7 +106,7 @@ describe('C-5: a paid-ticket attendee issues an invoice only with invoice author
   it('ARB-19 RED-BEFORE: with revenue write the invoice is sent with its businessId and given a payment link (D-374)', async () => {
     for (const user of ['u_owner', 'u_staff_rev']) {
       const h = harness();
-      const res = await (h.svc as any).createAttendee(BIZ, EVENT, { ...DTO }, { id: user, role: 'USER' });
+      const res = await h.svc.createAttendee(BIZ, EVENT, { ...DTO }, { id: user, role: 'USER' });
       expect(res.paymentId, user).toBe('inv_ticket');
       expect(h.commerce.updateInvoiceStatus, user).toHaveBeenCalledWith(expect.objectContaining({ invoiceId: 'inv_ticket', status: 'SENT', businessId: BIZ }));
       expect(h.commerce.createPaymentLink, user).toHaveBeenCalledWith('inv_ticket', BIZ);
@@ -115,7 +115,7 @@ describe('C-5: a paid-ticket attendee issues an invoice only with invoice author
 
   it('ARB-19b control: a free registration (no ticket type) needs no revenue authority and issues nothing', async () => {
     const h = harness();
-    const res = await (h.svc as any).createAttendee(BIZ, EVENT, { email: 'free@test.local' }, { id: 'u_staff', role: 'USER' });
+    const res = await h.svc.createAttendee(BIZ, EVENT, { email: 'free@test.local' }, { id: 'u_staff', role: 'USER' });
     expect(res.id).toBe('att_1');
     expect(h.commerce.createInvoice).not.toHaveBeenCalled();
     expect(h.subscriptions.checkLimit).not.toHaveBeenCalled();
