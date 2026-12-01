@@ -175,11 +175,12 @@ function findRetiredDefaults(
 }
 
 describe('model lifecycle catalog census (RR-MODEL-LIFECYCLE-GUARD)', () => {
-  it('extracts models from all four sources — census is not vacuous', () => {
+  it('extracts models from all gateway sources and pins KeyCortexProviderSelectionService to zero hardcoded literals (single selection seam, P441)', () => {
     expect(extractProviderDefaultModels().length).toBeGreaterThanOrEqual(5);
     expect(extractDefaultRoutingTableModels().length).toBeGreaterThanOrEqual(5);
     expect(Object.keys(TOKEN_COST_PER_1K).length).toBeGreaterThanOrEqual(10);
-    expect(extractProviderSelectionModels().length).toBeGreaterThanOrEqual(6);
+    // P441 unified KeyCortexProviderSelectionService onto ModelGatewayService's single seam.
+    expect(extractProviderSelectionModels()).toEqual([]);
   });
 
   it('every routed model id has a catalog entry across PROVIDER_DEFAULT_MODEL, DEFAULT_ROUTING_TABLE, key-cortex-provider-selection, and TOKEN_COST_PER_1K', async () => {
@@ -236,14 +237,14 @@ describe('model lifecycle catalog census (RR-MODEL-LIFECYCLE-GUARD)', () => {
     ];
 
     const fixtureCatalog: CatalogEntry[] = mod!.MODEL_LIFECYCLE_CATALOG.map((entry) =>
-      entry.provider === 'anthropic' && entry.modelId === 'claude-3-5-sonnet-20241022'
-        ? { ...entry, status: 'retired', retiresOn: '2025-10-28' }
+      entry.provider === 'anthropic' && entry.modelId === 'claude-sonnet-5-5'
+        ? { ...entry, status: 'retired', retiresOn: '2027-09-28' }
         : entry,
     );
 
     const retired = findRetiredDefaults(allDefaults, fixtureCatalog);
     expect(retired.length).toBeGreaterThan(0);
-    expect(retired.some((r) => r.includes('anthropic/claude-3-5-sonnet-20241022'))).toBe(true);
+    expect(retired.some((r) => r.includes('anthropic/claude-sonnet-5-5'))).toBe(true);
   });
 
   it('negative control: missing-entry check detects an unlisted (provider, modelId)', async () => {

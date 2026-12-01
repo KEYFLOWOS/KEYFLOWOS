@@ -15,6 +15,7 @@ import {
 export type CortexProvider =
   | 'openai'
   | 'anthropic'
+  | 'google'
   | 'xai'
   | 'kimi'
   | 'native'

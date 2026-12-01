@@ -33,7 +33,7 @@ const TABLE = {
   balanced: {
     analysis: {
       primary: { provider: 'openai', model: 'gpt-4o-mini' },
-      fallbacks: [{ provider: 'anthropic', model: 'claude-3-5-haiku-20241022' }],
+      fallbacks: [{ provider: 'anthropic', model: 'claude-haiku-5-5' }],
     },
     general: {
       primary: { provider: 'openai', model: 'gpt-4o' },
@@ -95,7 +95,7 @@ describe('a choice actually changes where the request goes', () => {
       preferredProvider: 'anthropic',
     });
 
-    expect(strategy.primary.model).toBe('claude-3-5-haiku-20241022');
+    expect(strategy.primary.model).toBe('claude-haiku-5-5');
   });
 
   it('falls back to a known-good model when the chain does not name one', () => {

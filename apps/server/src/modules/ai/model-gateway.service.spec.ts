@@ -76,41 +76,41 @@ describe('ModelGatewayService', () => {
   });
 
   describe('Routing table resolution', () => {
-    it('returns correct strategy for balanced/extraction (gpt-4o-mini primary)', () => {
+    it('returns correct strategy for balanced/extraction (gpt-6-luna primary)', () => {
       const config = service.getRoutingConfig();
       const strategy = config.balanced.extraction;
       expect(strategy.primary.provider).toBe('openai');
-      expect(strategy.primary.model).toBe('gpt-4o-mini');
+      expect(strategy.primary.model).toBe('gpt-6-luna');
       expect(strategy.fallbacks[0].provider).toBe('anthropic');
-      expect(strategy.fallbacks[0].model).toBe('claude-3-5-haiku-20241022');
+      expect(strategy.fallbacks[0].model).toBe('claude-haiku-5-5');
     });
 
-    it('returns correct strategy for balanced/reasoning (gpt-4o primary)', () => {
+    it('returns correct strategy for balanced/reasoning (gpt-6.2-sol primary)', () => {
       const config = service.getRoutingConfig();
       const strategy = config.balanced.reasoning;
       expect(strategy.primary.provider).toBe('openai');
-      expect(strategy.primary.model).toBe('gpt-4o');
+      expect(strategy.primary.model).toBe('gpt-6.2-sol');
       expect(strategy.fallbacks[0].provider).toBe('anthropic');
-      expect(strategy.fallbacks[0].model).toBe('claude-3-5-sonnet-20241022');
+      expect(strategy.fallbacks[0].model).toBe('claude-sonnet-5-5');
     });
 
     it('premium/content-generation prefers anthropic as primary', () => {
       const config = service.getRoutingConfig();
       const strategy = config.premium['content-generation'];
       expect(strategy.primary.provider).toBe('anthropic');
-      expect(strategy.primary.model).toBe('claude-3-5-sonnet-20241022');
+      expect(strategy.primary.model).toBe('claude-sonnet-5-5');
       expect(strategy.fallbacks[0].provider).toBe('openai');
     });
 
-    it('fast mode always uses mini models with xai fallback', () => {
+    it('fast mode always uses fast-tier models with xai fallback', () => {
       const config = service.getRoutingConfig();
       const tasks: TaskCategory[] = ['extraction', 'classification', 'reasoning', 'content-generation', 'summarization', 'tool-calling', 'general'];
       for (const task of tasks) {
         const strategy = config.fast[task];
         expect(strategy.primary.provider).toBe('openai');
-        expect(strategy.primary.model).toBe('gpt-4o-mini');
+        expect(strategy.primary.model).toBe('gpt-6-luna');
         expect(strategy.fallbacks[0].provider).toBe('xai');
-        expect(strategy.fallbacks[0].model).toBe('grok-2-mini');
+        expect(strategy.fallbacks[0].model).toBe('grok-4.3');
       }
     });
 
@@ -690,7 +690,7 @@ describe('ModelGatewayService', () => {
       }));
 
       expect(result.provider).toBe('anthropic');
-      expect(result.model).toBe('claude-3-5-sonnet-20241022');
+      expect(result.model).toBe('claude-sonnet-5-5');
       expect(result.content).toBe('Premium content');
     });
 
@@ -840,7 +840,7 @@ describe('ModelGatewayService', () => {
       const config = service.getRoutingConfig();
       const strategy = config.balanced.creative;
       expect(strategy.primary.provider).toBe('openai');
-      expect(strategy.primary.model).toBe('gpt-4o');
+      expect(strategy.primary.model).toBe('gpt-6.2-sol');
     });
 
     it('routes code tasks to openai in balanced mode', () => {
@@ -859,7 +859,7 @@ describe('ModelGatewayService', () => {
       (service as any).routingTableLoaded = true;
       const decision = await service.route(baseRequest({ taskCategory: 'reasoning' }));
       expect(decision.provider).toBe('openai');
-      expect(decision.model).toBe('gpt-4o');
+      expect(decision.model).toBe('gpt-6.2-sol');
       expect(decision.fallbackUsed).toBe(false);
     });
   });

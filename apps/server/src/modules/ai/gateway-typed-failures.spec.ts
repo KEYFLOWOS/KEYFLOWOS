@@ -145,7 +145,7 @@ describe('RR-GATEWAY-TYPED-FAILURES: provider failures are classified before the
       (service as any).callOpenAi = vi.fn().mockResolvedValue(OK);
       (service as any).callKimi = vi.fn().mockRejectedValue(new Error('callKimi: must not be reached (not configured)'));
 
-      const refusal: any = await service.complete(baseRequest({ providerOverride: 'anthropic', modelOverride: 'claude-3-5-sonnet-20241022' })).then(
+      const refusal: any = await service.complete(baseRequest({ providerOverride: 'anthropic', modelOverride: 'claude-sonnet-5-5' })).then(
         () => { throw new Error('expected the dispatch to be refused: every configured candidate was rate limited'); },
         (e: unknown) => e,
       );

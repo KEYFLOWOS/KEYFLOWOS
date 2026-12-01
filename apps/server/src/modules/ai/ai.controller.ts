@@ -1563,22 +1563,25 @@ export class AiController {
       byokOpenai: prefs.byokOpenai ? '••••••••' : null,
       byokAnthropic: prefs.byokAnthropic ? '••••••••' : null,
       byokXai: prefs.byokXai ? '••••••••' : null,
+      byokKimi: prefs.byokKimi ? '••••••••' : null,
+      byokGoogle: prefs.byokGoogle ? '••••••••' : null,
       budgetCaps: prefs.budgetCaps || null,
     };
   }
 
   /**
    * SWEEP-P0-SCOPES round 2 class repair (CLASS B; finding CW-1): settings admin. The body writes,
-   * replaces and clears the business's BYOK provider keys (byokOpenai, byokAnthropic, byokXai, stored by
-   * ModelGatewayService.updatePreferences in ai_memories settings / ai_preferences), and every AI call
-   * of the business then runs on the stored key: a provider credential binding, the SEC-1 class. It ran
-   * AuthGuard and BusinessGuard only, so a STAFF member with every module none swapped the owner's key
-   * for one of their own (the owner's read answers only '••••••••') and cleared it. The routing mode,
-   * writing style and budget caps it also writes are the same business-wide AI settings.
+   * replaces and clears the business's BYOK provider keys (byokOpenai, byokAnthropic, byokXai,
+   * byokKimi, byokGoogle, stored by ModelGatewayService.updatePreferences in ai_memories settings /
+   * ai_preferences), and every AI call of the business then runs on the stored key: a provider
+   * credential binding, the SEC-1 class. It ran AuthGuard and BusinessGuard only, so a STAFF member
+   * with every module none swapped the owner's key for one of their own (the owner's read answers
+   * only '••••••••') and cleared it. The routing mode, writing style and budget caps it also writes
+   * are the same business-wide AI settings.
    */
   // SWEEP-P0-FOLLOWUP, byokkeys ruling (recommended option; census owner question 14): a body that writes, replaces or
-  // clears a BYOK key (byokOpenai, byokAnthropic, byokXai: the provider account that receives every AI call of the
-  // business, prompts carrying customer and money context) is the owner's (assertBusinessOwnerMember,
+  // clears a BYOK key (byokOpenai, byokAnthropic, byokXai, byokKimi, byokGoogle: the provider account that receives
+  // every AI call of the business, prompts carrying customer and money context) is the owner's (assertBusinessOwnerMember,
   // 403 BYOK_OWNER_ONLY, the whole body refused); settings admins keep the mode, writing style, provider and caps.
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
@@ -1594,10 +1597,18 @@ export class AiController {
       byokOpenai?: string | null;
       byokAnthropic?: string | null;
       byokXai?: string | null;
+      byokKimi?: string | null;
+      byokGoogle?: string | null;
       budgetCaps?: BudgetCaps | null;
     },
   ) {
-    if (body.byokOpenai !== undefined || body.byokAnthropic !== undefined || body.byokXai !== undefined) {
+    if (
+      body.byokOpenai !== undefined ||
+      body.byokAnthropic !== undefined ||
+      body.byokXai !== undefined ||
+      body.byokKimi !== undefined ||
+      body.byokGoogle !== undefined
+    ) {
       await assertBusinessOwnerMember(this.prisma, businessId, req.user, BYOK_OWNER_ONLY);
     }
 
@@ -1609,8 +1620,8 @@ export class AiController {
     if (body.budgetCaps !== undefined && body.budgetCaps !== null) {
       const caps = body.budgetCaps;
       for (const [key, val] of Object.entries(caps)) {
-        if (val !== undefined && val !== null && (typeof val !== 'number' || val < 0)) {
-          throw new BadRequestException(`Budget cap "${key}" must be a non-negative number`);
+        if (val !== undefined && val !== null && (typeof val !== 'number' || !Number.isFinite(val) || val < 0)) {
+          throw new BadRequestException(`Budget cap "${key}" must be a non-negative finite number`);
         }
       }
     }
@@ -1627,6 +1638,8 @@ export class AiController {
     if (body.byokOpenai !== undefined) updates.byokOpenai = body.byokOpenai === null ? '' : body.byokOpenai;
     if (body.byokAnthropic !== undefined) updates.byokAnthropic = body.byokAnthropic === null ? '' : body.byokAnthropic;
     if (body.byokXai !== undefined) updates.byokXai = body.byokXai === null ? '' : body.byokXai;
+    if (body.byokKimi !== undefined) updates.byokKimi = body.byokKimi === null ? '' : body.byokKimi;
+    if (body.byokGoogle !== undefined) updates.byokGoogle = body.byokGoogle === null ? '' : body.byokGoogle;
     if (body.budgetCaps !== undefined) updates.budgetCaps = body.budgetCaps === null ? undefined : body.budgetCaps;
 
     const merged = await this.gateway.updatePreferences(businessId, updates);

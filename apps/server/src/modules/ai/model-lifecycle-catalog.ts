@@ -1,18 +1,15 @@
 import type { AiProvider } from './model-gateway.service';
 
 /**
- * RR-MODEL-LIFECYCLE-GUARD (P124): Owner-maintained model lifecycle catalog.
+ * RR-MODEL-LIFECYCLE-GUARD (P124) & KEY-MODEL-REFRESH (P441, D-342 Phase 2.1):
+ * Verified model lifecycle catalog (checked 2026-12-01 against official provider docs).
  *
  * Every (provider, modelId) referenced across PROVIDER_DEFAULT_MODEL,
- * DEFAULT_ROUTING_TABLE, TOKEN_COST_PER_1K, and KeyCortexProviderSelectionService
- * has an entry here. ModelGatewayService refuses to dispatch any candidate whose
+ * DEFAULT_ROUTING_TABLE, TOKEN_COST_PER_1K, and ModelGatewayService has an
+ * entry here. ModelGatewayService refuses to dispatch any candidate whose
  * status is 'retired', regardless of origin (default routing table, DB-loaded
  * routing table, preferredProvider / PROVIDER_DEFAULT_MODEL, or per-request
  * providerOverride + modelOverride).
- *
- * Pending owner ruling OQ-3, every entry starts as 'unverified' with null
- * verification metadata so no default model is marked retired without explicit
- * owner confirmation against live provider deprecation docs.
  */
 
 export const MODEL_LIFECYCLE_CATALOG_TOKEN = 'MODEL_LIFECYCLE_CATALOG';
@@ -36,48 +33,84 @@ export interface ModelLifecycleEntry {
   readonly checkedBy: string | null;
 }
 
-function unverified(provider: AiProvider, modelId: string): ModelLifecycleEntry {
+const VERIFIED_DATE = '2026-12-01';
+const VERIFIED_BY = 'P441-KEY-MODEL-REFRESH';
+
+function verified(
+  provider: AiProvider,
+  modelId: string,
+  status: Exclude<ModelLifecycleStatus, 'unverified'>,
+  source: string,
+  retiresOn: string | null = null,
+): ModelLifecycleEntry {
   return Object.freeze({
     provider,
     modelId,
-    status: 'unverified',
-    retiresOn: null,
-    source: null,
-    checkedAt: null,
-    checkedBy: null,
+    status,
+    retiresOn,
+    source,
+    checkedAt: VERIFIED_DATE,
+    checkedBy: VERIFIED_BY,
   });
 }
 
+const OPENAI_MODELS_DOC = 'https://developers.openai.com/api/docs/models';
+const OPENAI_DEPRECATIONS_DOC = 'https://developers.openai.com/api/docs/deprecations';
+const ANTHROPIC_MODELS_DOC = 'https://platform.claude.com/docs/en/models/overview';
+const ANTHROPIC_DEPRECATIONS_DOC = 'https://platform.claude.com/docs/en/about-claude/model-deprecations';
+const GOOGLE_MODELS_DOC = 'https://aistudio.google.com/docs/models';
+const GOOGLE_DEPRECATIONS_DOC = 'https://aistudio.google.com/docs/deprecations';
+const XAI_MODELS_DOC = 'https://docs.x.ai/developers/models';
+const KIMI_MODELS_DOC = 'https://platform.kimi.ai/docs/models';
+const SELF_HOSTED_DOC = 'https://github.com/KEYFLOWOS/KEYFLOWOS';
+
 export const MODEL_LIFECYCLE_CATALOG: readonly ModelLifecycleEntry[] = Object.freeze([
-  // OpenAI — chat, embeddings, audio
-  unverified('openai', 'gpt-4o'),
-  unverified('openai', 'gpt-4o-mini'),
-  unverified('openai', 'text-embedding-3-small'),
-  unverified('openai', 'text-embedding-3-large'),
-  unverified('openai', 'gpt-4o-mini-tts'),
-  unverified('openai', 'tts-1'),
-  unverified('openai', 'whisper-1'),
+  // OpenAI — active chat/reasoning, embeddings, audio
+  verified('openai', 'gpt-6.2-astra', 'active', OPENAI_MODELS_DOC),
+  verified('openai', 'gpt-6.2-sol', 'active', OPENAI_MODELS_DOC),
+  verified('openai', 'gpt-6-luna', 'active', OPENAI_MODELS_DOC),
+  verified('openai', 'text-embedding-3-small', 'active', OPENAI_MODELS_DOC),
+  verified('openai', 'text-embedding-3-large', 'active', OPENAI_MODELS_DOC),
+  verified('openai', 'gpt-4o-mini-tts', 'active', OPENAI_MODELS_DOC),
+  verified('openai', 'tts-1', 'active', OPENAI_MODELS_DOC),
+  verified('openai', 'whisper-1', 'active', OPENAI_MODELS_DOC),
+  // OpenAI — deprecated legacy chat (scheduled shutdown 2027-01-14)
+  verified('openai', 'gpt-4o', 'deprecated', OPENAI_DEPRECATIONS_DOC, '2027-01-14'),
+  verified('openai', 'gpt-4o-mini', 'deprecated', OPENAI_DEPRECATIONS_DOC, '2027-01-14'),
 
-  // Anthropic
-  unverified('anthropic', 'claude-3-5-sonnet-20241022'),
-  unverified('anthropic', 'claude-3-5-haiku-20241022'),
+  // Anthropic — active Claude 5.5 family
+  verified('anthropic', 'claude-opus-5-5', 'active', ANTHROPIC_MODELS_DOC),
+  verified('anthropic', 'claude-sonnet-5-5', 'active', ANTHROPIC_MODELS_DOC),
+  verified('anthropic', 'claude-haiku-5-5', 'active', ANTHROPIC_MODELS_DOC),
+  // Anthropic — retired Claude 3.5 snapshots (API returns 404 not_found_error)
+  verified('anthropic', 'claude-3-5-sonnet-20241022', 'retired', ANTHROPIC_DEPRECATIONS_DOC, '2025-10-28'),
+  verified('anthropic', 'claude-3-5-haiku-20241022', 'retired', ANTHROPIC_DEPRECATIONS_DOC, '2026-02-19'),
 
-  // Google (Gemini)
-  unverified('google', 'gemini-2.0-flash'),
-  unverified('google', 'gemini-2.5-pro'),
+  // Google (Gemini) — active Gemini 3.x family
+  verified('google', 'gemini-3.8-flash', 'active', GOOGLE_MODELS_DOC),
+  verified('google', 'gemini-3.5-flash-lite', 'active', GOOGLE_MODELS_DOC),
+  // Google (Gemini) — deprecated Gemini 2.x (auto-routed effective 2026-12-01)
+  verified('google', 'gemini-2.0-flash', 'deprecated', GOOGLE_DEPRECATIONS_DOC, '2026-12-01'),
+  verified('google', 'gemini-2.5-pro', 'deprecated', GOOGLE_DEPRECATIONS_DOC, '2026-12-01'),
 
-  // xAI (Grok)
-  unverified('xai', 'grok-2'),
-  unverified('xai', 'grok-2-mini'),
+  // xAI (Grok) — active Grok 4.x family
+  verified('xai', 'grok-4.7', 'active', XAI_MODELS_DOC),
+  verified('xai', 'grok-4.3', 'active', XAI_MODELS_DOC),
+  // xAI (Grok) — deprecated Grok 2 family
+  verified('xai', 'grok-2', 'deprecated', XAI_MODELS_DOC),
+  verified('xai', 'grok-2-mini', 'deprecated', XAI_MODELS_DOC),
 
-  // Moonshot (Kimi)
-  unverified('kimi', 'moonshot-v1-8k'),
-  unverified('kimi', 'moonshot-v1-32k'),
-  unverified('kimi', 'moonshot-v1-128k'),
+  // Moonshot (Kimi) — active K3 family
+  verified('kimi', 'kimi-k3.1-pro', 'active', KIMI_MODELS_DOC),
+  verified('kimi', 'kimi-k3', 'active', KIMI_MODELS_DOC),
+  // Moonshot (Kimi) — retired legacy moonshot-v1 family
+  verified('kimi', 'moonshot-v1-8k', 'retired', KIMI_MODELS_DOC),
+  verified('kimi', 'moonshot-v1-32k', 'retired', KIMI_MODELS_DOC),
+  verified('kimi', 'moonshot-v1-128k', 'retired', KIMI_MODELS_DOC),
 
-  // Infrastructure / self-hosted routes
-  unverified('native', 'native-llm'),
-  unverified('opensource', 'llama-3.1-70b'),
+  // Infrastructure / operator-managed self-hosted routes
+  verified('native', 'native-llm', 'active', SELF_HOSTED_DOC),
+  verified('opensource', 'llama-3.1-70b', 'active', SELF_HOSTED_DOC),
 ]);
 
 /**
@@ -127,4 +160,21 @@ export function isModelRetired(
   catalog: readonly ModelLifecycleEntry[] = MODEL_LIFECYCLE_CATALOG,
 ): boolean {
   return getModelLifecycleStatus(provider, modelId, catalog) === 'retired';
+}
+
+/**
+ * List all active model IDs registered for a provider in the lifecycle catalog.
+ */
+export function getActiveModelsForProvider(
+  provider: AiProvider,
+  catalog: readonly ModelLifecycleEntry[] = MODEL_LIFECYCLE_CATALOG,
+): string[] {
+  const normalizedProvider = provider.trim().toLowerCase();
+  return catalog
+    .filter(
+      (entry) =>
+        entry.provider.trim().toLowerCase() === normalizedProvider &&
+        entry.status === 'active',
+    )
+    .map((entry) => entry.modelId);
 }

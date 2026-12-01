@@ -49,7 +49,21 @@ export interface RecordCostInput {
  * rejoining the zero bucket. Input-only models have output 0 by nature.
  */
 export const TOKEN_COST_PER_1K: Record<string, { input: number; output: number }> = {
-  // Chat / reasoning: the routing table's primaries and fallbacks.
+  // Active chat / reasoning models (P441 verified 2026-12-01 against official provider pricing).
+  'gpt-6.2-astra': { input: 0.008, output: 0.040 },
+  'gpt-6.2-sol': { input: 0.002, output: 0.010 },
+  'gpt-6-luna': { input: 0.0001, output: 0.0005 },
+  'claude-opus-5-5': { input: 0.004, output: 0.020 },
+  'claude-sonnet-5-5': { input: 0.002, output: 0.010 },
+  'claude-haiku-5-5': { input: 0.0001, output: 0.0005 },
+  'gemini-3.8-flash': { input: 0.00075, output: 0.00375 },
+  'gemini-3.5-flash-lite': { input: 0.0001, output: 0.0004 },
+  'grok-4.7': { input: 0.002, output: 0.010 },
+  'grok-4.3': { input: 0.0005, output: 0.0025 },
+  'kimi-k3.1-pro': { input: 0.002, output: 0.010 },
+  'kimi-k3': { input: 0.003, output: 0.015 },
+
+  // Historical / legacy chat models retained for accurate historical cost reconciliation.
   'gpt-4o': { input: 0.0025, output: 0.010 },
   'gpt-4o-mini': { input: 0.00015, output: 0.0006 },
   'claude-3-5-sonnet-20241022': { input: 0.003, output: 0.015 },

@@ -154,14 +154,14 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
 
   it('[R1-SEC-01] complete() and streamComplete() drop retired padded/mixed-case modelOverride and ignore whitespace-only modelOverride', async () => {
     const catalog = [
-      entry('openai', 'gpt-4o', 'retired'),
-      entry('anthropic', 'claude-3-5-sonnet-20241022', 'active'),
-      entry('kimi', 'moonshot-v1-8k', 'active'),
+      entry('openai', 'gpt-6.2-sol', 'retired'),
+      entry('anthropic', 'claude-sonnet-5-5', 'active'),
+      entry('kimi', 'kimi-k3.1-pro', 'active'),
     ];
     const svc = createService(catalog);
     const { callOpenAi, callAnthropic, streamOpenAi, streamAnthropic } = stubProviders(svc);
 
-    for (const bypassAttempt of [' gpt-4o ', 'GPT-4O']) {
+    for (const bypassAttempt of [' gpt-6.2-sol ', 'GPT-6.2-SOL']) {
       const res = await svc.complete(
         baseRequest({ providerOverride: 'openai', modelOverride: bypassAttempt }),
       );
@@ -186,8 +186,8 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
 
     // Whitespace-only modelOverride is ignored and does not dispatch an empty model id
     const activeCatalog = [
-      entry('openai', 'gpt-4o', 'active'),
-      entry('anthropic', 'claude-3-5-sonnet-20241022', 'active'),
+      entry('openai', 'gpt-6.2-sol', 'active'),
+      entry('anthropic', 'claude-sonnet-5-5', 'active'),
     ];
     const activeSvc = createService(activeCatalog);
     const activeSpies = stubProviders(activeSvc);
@@ -196,7 +196,7 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
       baseRequest({ providerOverride: 'anthropic', modelOverride: '   ' }),
     );
     expect(trimmedRes.provider).toBe('openai');
-    expect(trimmedRes.model).toBe('gpt-4o');
+    expect(trimmedRes.model).toBe('gpt-6.2-sol');
     expect(trimmedRes.fallbackUsed).toBe(false);
     expect(activeSpies.callAnthropic).not.toHaveBeenCalled();
     expect(activeSpies.callOpenAi).toHaveBeenCalledTimes(1);
@@ -204,9 +204,9 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
 
   it('skips a retired non-primary fallback (index > 0) when primary fails, and route() drops retired candidates', async () => {
     const catalog = [
-      entry('openai', 'gpt-4o', 'active'),
-      entry('anthropic', 'claude-3-5-sonnet-20241022', 'retired'),
-      entry('kimi', 'moonshot-v1-8k', 'active'),
+      entry('openai', 'gpt-6.2-sol', 'active'),
+      entry('anthropic', 'claude-sonnet-5-5', 'retired'),
+      entry('kimi', 'kimi-k3.1-pro', 'active'),
     ];
     const svc = createService(catalog);
     const { callOpenAi, callAnthropic, callKimi } = stubProviders(svc);
@@ -218,30 +218,30 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
     expect(callAnthropic).not.toHaveBeenCalled();
     expect(callKimi).toHaveBeenCalledTimes(1);
     expect(res.provider).toBe('kimi');
-    expect(res.model).toBe('moonshot-v1-8k');
+    expect(res.model).toBe('kimi-k3.1-pro');
     expect(res.fallbackUsed).toBe(true);
     expect(res.fallbackProvider).toBe('kimi');
 
     // route() drops retired primary and marks fallbackUsed=true
     const routeCatalog = [
-      entry('openai', 'gpt-4o', 'retired'),
-      entry('anthropic', 'claude-3-5-sonnet-20241022', 'active'),
-      entry('kimi', 'moonshot-v1-8k', 'active'),
+      entry('openai', 'gpt-6.2-sol', 'retired'),
+      entry('anthropic', 'claude-sonnet-5-5', 'active'),
+      entry('kimi', 'kimi-k3.1-pro', 'active'),
     ];
     const routeSvc = createService(routeCatalog);
     stubProviders(routeSvc);
     const decision = await routeSvc.route(baseRequest({ taskCategory: 'general' }));
     expect(decision).toEqual({
       provider: 'anthropic',
-      model: 'claude-3-5-sonnet-20241022',
+      model: 'claude-sonnet-5-5',
       fallbackUsed: true,
     });
 
     // route() refuses with 503 provider_unavailable when every candidate is retired
     const allRetiredSvc = createService([
-      entry('openai', 'gpt-4o', 'retired'),
-      entry('anthropic', 'claude-3-5-sonnet-20241022', 'retired'),
-      entry('kimi', 'moonshot-v1-8k', 'retired'),
+      entry('openai', 'gpt-6.2-sol', 'retired'),
+      entry('anthropic', 'claude-sonnet-5-5', 'retired'),
+      entry('kimi', 'kimi-k3.1-pro', 'retired'),
     ]);
     stubProviders(allRetiredSvc);
     const err = await allRetiredSvc.route(baseRequest({ taskCategory: 'general' })).catch((e) => e);

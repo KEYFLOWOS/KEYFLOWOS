@@ -1,4 +1,13 @@
-import { Injectable, Logger, Inject, Optional, ServiceUnavailableException } from '@nestjs/common';
+import {
+  BadRequestException,
+  HttpException,
+  HttpStatus,
+  Injectable,
+  Logger,
+  Inject,
+  Optional,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'crypto';
 import OpenAI from 'openai';
@@ -21,6 +30,7 @@ import { keyDisabled } from '../../core/config/env';
 import {
   MODEL_LIFECYCLE_CATALOG,
   MODEL_LIFECYCLE_CATALOG_TOKEN,
+  getActiveModelsForProvider,
   isModelRetired,
   type ModelLifecycleEntry,
 } from './model-lifecycle-catalog';
@@ -197,7 +207,10 @@ export interface StreamChunk {
  *
  * A provider that was called and failed is neither: its own error propagates.
  */
-export type AiUnavailableCode = 'provider_not_configured' | 'provider_unavailable';
+export type AiUnavailableCode =
+  | 'provider_not_configured'
+  | 'provider_unavailable'
+  | 'budget_exceeded';
 
 /**
  * V1-24-KEY-KILL-SWITCHES (D-17): the reason a KEY_DISABLED refusal carries
@@ -293,6 +306,7 @@ export interface BudgetCaps {
   monthlyOverall?: number;
   monthlyOpenai?: number;
   monthlyAnthropic?: number;
+  monthlyGoogle?: number;
   monthlyXai?: number;
   monthlyKimi?: number;
 }
@@ -383,12 +397,14 @@ export const SELECTABLE_PROVIDERS: AiProvider[] = ['openai', 'anthropic', 'googl
  */
 const ALL_PROVIDERS: AiProvider[] = [...SELECTABLE_PROVIDERS, 'native', 'opensource'];
 
-const PROVIDER_DEFAULT_MODEL: Partial<Record<AiProvider, string>> = {
-  openai: 'gpt-4o',
-  anthropic: 'claude-3-5-sonnet-20241022',
-  xai: 'grok-2',
-  kimi: 'moonshot-v1-32k',
-  google: 'gemini-2.0-flash',
+export const PROVIDER_DEFAULT_MODEL: Record<AiProvider, string> = {
+  openai: 'gpt-6.2-sol',
+  anthropic: 'claude-sonnet-5-5',
+  xai: 'grok-4.7',
+  kimi: 'kimi-k3.1-pro',
+  google: 'gemini-3.8-flash',
+  native: 'native-llm',
+  opensource: 'llama-3.1-70b',
 };
 
 const DEFAULT_PREFERENCES: AiPreferences = {
@@ -400,266 +416,315 @@ const BUDGET_NEAR_LIMIT_THRESHOLD = 0.85;
 // The price table and priceFor live in llm-cost.service.ts (RR-UNKNOWN-COST-NOT-ZERO):
 // one table, imported above, never a zero for an unknown model.
 
-const DEFAULT_ROUTING_TABLE: Record<AiMode, Record<TaskCategory, ModelStrategy>> = {
+export const DEFAULT_ROUTING_TABLE: Record<AiMode, Record<TaskCategory, ModelStrategy>> = {
   balanced: {
     extraction: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     classification: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     reasoning: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'content-generation': {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     summarization: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'tool-calling': {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     analysis: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'emotion-analysis': {
-      primary: { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
+      primary: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-4o' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'openai', model: 'gpt-6.2-sol' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     creative: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     code: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     forecasting: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     general: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
   },
   premium: {
     extraction: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     classification: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     reasoning: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-astra' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'content-generation': {
-      primary: { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
+      primary: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-4o' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'openai', model: 'gpt-6.2-sol' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     summarization: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'tool-calling': {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     analysis: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'emotion-analysis': {
-      primary: { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
+      primary: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-4o' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'openai', model: 'gpt-6.2-sol' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     creative: {
-      primary: { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
+      primary: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-4o' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'openai', model: 'gpt-6.2-sol' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     code: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-astra' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     forecasting: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-astra' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     general: {
-      primary: { provider: 'openai', model: 'gpt-4o' },
+      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-3-5-sonnet-20241022' },
-        { provider: 'kimi', model: 'moonshot-v1-32k' },
+        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
+        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
   },
   fast: {
     extraction: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     classification: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     reasoning: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     'content-generation': {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     summarization: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     'tool-calling': {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     analysis: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     'emotion-analysis': {
-      primary: { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
+      primary: { provider: 'anthropic', model: 'claude-haiku-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-4o-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'openai', model: 'gpt-6-luna' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     creative: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     code: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     forecasting: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
     general: {
-      primary: { provider: 'openai', model: 'gpt-4o-mini' },
+      primary: { provider: 'openai', model: 'gpt-6-luna' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-2-mini' },
-        { provider: 'kimi', model: 'moonshot-v1-8k' },
+        { provider: 'xai', model: 'grok-4.3' },
+        { provider: 'google', model: 'gemini-3.5-flash-lite' },
       ],
     },
   },
 };
+
+/**
+ * P441 (KEY-MODEL-REFRESH, D-342 Phase 2.1): Single canonical model-selection seam
+ * shared by ModelGatewayService and KeyCortexProviderSelectionService.
+ * Always resolves a non-retired model from DEFAULT_ROUTING_TABLE / PROVIDER_DEFAULT_MODEL.
+ */
+export function resolveCanonicalModelSelection(params: {
+  taskCategory: TaskCategory;
+  aiMode?: AiMode;
+  explicitProvider?: AiProvider;
+  preferredProvider?: AiProvider;
+  catalog?: readonly ModelLifecycleEntry[];
+}): { provider: AiProvider; model: string } {
+  const mode: AiMode =
+    params.aiMode && params.aiMode in DEFAULT_ROUTING_TABLE ? params.aiMode : 'balanced';
+  const strategy = DEFAULT_ROUTING_TABLE[mode][params.taskCategory] ?? DEFAULT_ROUTING_TABLE[mode].general;
+  const catalog = params.catalog ?? MODEL_LIFECYCLE_CATALOG;
+  const chain = [strategy.primary, ...strategy.fallbacks];
+
+  const pickForProvider = (provider: AiProvider): { provider: AiProvider; model: string } => {
+    const fromChain = chain.find(
+      (c) => c.provider === provider && !isModelRetired(c.provider, c.model, catalog),
+    );
+    if (fromChain) return { provider: fromChain.provider, model: fromChain.model };
+    const defaultModel = PROVIDER_DEFAULT_MODEL[provider];
+    if (defaultModel && !isModelRetired(provider, defaultModel, catalog)) {
+      return { provider, model: defaultModel };
+    }
+    return { provider: strategy.primary.provider, model: strategy.primary.model };
+  };
+
+  if (params.explicitProvider && params.explicitProvider in PROVIDER_DEFAULT_MODEL) {
+    return pickForProvider(params.explicitProvider);
+  }
+  if (params.preferredProvider && params.preferredProvider in PROVIDER_DEFAULT_MODEL) {
+    return pickForProvider(params.preferredProvider);
+  }
+
+  const nonRetired = chain.find((c) => !isModelRetired(c.provider, c.model, catalog));
+  return nonRetired ?? { provider: strategy.primary.provider, model: strategy.primary.model };
+}
+
+/**
+ * Anthropic removed sampling parameters (`temperature`, `top_p`, `top_k`) on
+ * Claude 4.7+ / 5.x models (API returns HTTP 400 when non-default temperature is sent).
+ */
+export function anthropicSupportsTemperature(model: string): boolean {
+  return !/^claude-(?:opus|sonnet|haiku|fable|mythos)-(?:4-[789]|5(?:[.-]|$)|[6-9])/i.test(model.trim());
+}
 
 interface ProviderMetrics {
   totalCalls: number;
@@ -885,25 +950,19 @@ export class ModelGatewayService {
       candidates, budgetCaps, spendByProvider, totalSpend,
     );
 
+    if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
+      throw this.budgetExceededRefusal(request.businessId, budgetCaps, totalSpend);
+    }
+
     let lastError: Error | null = null;
     let fallbackUsed = false;
     let fallbackProvider: AiProvider | undefined;
-    let budgetDegraded = false;
     // RR-STRUCTURED-PARSE-INVALID-STATE: every candidate whose answer violated
     // the expected contract. Each was paid for and is costed as 'invalid'; if
     // nothing valid follows, the caller gets them all in one typed 502.
     const violations: ContractViolationAttempt[] = [];
 
-    const effectiveCandidates = budgetFilteredCandidates.length > 0
-      ? budgetFilteredCandidates
-      : candidates;
-
-    if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
-      this.logger.warn(
-        `All providers over budget for business ${request.businessId}, allowing request with degraded routing`,
-      );
-      budgetDegraded = true;
-    }
+    const effectiveCandidates = budgetFilteredCandidates;
 
     for (let i = 0; i < effectiveCandidates.length; i++) {
       const candidate = effectiveCandidates[i];
@@ -912,7 +971,7 @@ export class ModelGatewayService {
         continue;
       }
 
-      if (i > 0 || primaryDroppedAsRetired || (budgetDegraded && candidate !== candidates[0])) {
+      if (i > 0 || primaryDroppedAsRetired || candidate !== candidates[0]) {
         fallbackUsed = true;
         fallbackProvider = candidate.provider;
         this.logger.warn(
@@ -1165,15 +1224,19 @@ export class ModelGatewayService {
       candidates, budgetCaps, spendByProvider, totalSpend,
     );
 
-    const effectiveCandidates = budgetFilteredCandidates.length > 0
-      ? budgetFilteredCandidates
-      : candidates;
-
     if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
-      this.logger.warn(
-        `All providers over budget for streaming business ${request.businessId}, allowing request with degraded routing`,
-      );
+      const refusal = this.budgetExceededRefusal(request.businessId, budgetCaps, totalSpend);
+      yield {
+        type: 'error',
+        error: refusal.message,
+        code: 'budget_exceeded',
+        fallbackUsed: false,
+        fallbackProvider: undefined,
+      };
+      return;
     }
+
+    const effectiveCandidates = budgetFilteredCandidates;
 
     let lastError: Error | null = null;
     let fallbackUsed = false;
@@ -1186,7 +1249,7 @@ export class ModelGatewayService {
         continue;
       }
 
-      if (i > 0 || primaryDroppedAsRetired || (budgetFilteredCandidates.length === 0 && candidate !== candidates[0])) {
+      if (i > 0 || primaryDroppedAsRetired || candidate !== candidates[0]) {
         fallbackUsed = true;
         fallbackProvider = candidate.provider;
         this.logger.warn(
@@ -1433,10 +1496,12 @@ export class ModelGatewayService {
     const body: Record<string, unknown> = {
       model,
       max_tokens: request.maxTokens ?? 500,
-      temperature: request.temperature ?? 0.7,
       messages: mergedMessages,
       stream: true,
     };
+    if (anthropicSupportsTemperature(model)) {
+      body.temperature = request.temperature ?? 0.7;
+    }
 
     if (systemPrompt) {
       body.system = systemPrompt;
@@ -1995,20 +2060,56 @@ export class ModelGatewayService {
     yield { type: 'done' };
   }
 
+  private isFiniteCap(value: unknown): value is number {
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+  }
+
   private hasBudgetCaps(caps?: BudgetCaps): boolean {
     if (!caps) return false;
-    return !!(caps.monthlyOverall || caps.monthlyOpenai || caps.monthlyAnthropic || caps.monthlyXai || caps.monthlyKimi);
+    return (
+      this.isFiniteCap(caps.monthlyOverall) ||
+      this.isFiniteCap(caps.monthlyOpenai) ||
+      this.isFiniteCap(caps.monthlyAnthropic) ||
+      this.isFiniteCap(caps.monthlyGoogle) ||
+      this.isFiniteCap(caps.monthlyXai) ||
+      this.isFiniteCap(caps.monthlyKimi)
+    );
   }
 
   private getProviderBudgetCap(provider: AiProvider, caps?: BudgetCaps): number | undefined {
     if (!caps) return undefined;
+    let raw: unknown;
     switch (provider) {
-      case 'openai': return caps.monthlyOpenai;
-      case 'anthropic': return caps.monthlyAnthropic;
-      case 'xai': return caps.monthlyXai;
-      case 'kimi': return caps.monthlyKimi;
-      default: return undefined;
+      case 'openai': raw = caps.monthlyOpenai; break;
+      case 'anthropic': raw = caps.monthlyAnthropic; break;
+      case 'google': raw = caps.monthlyGoogle; break;
+      case 'xai': raw = caps.monthlyXai; break;
+      case 'kimi': raw = caps.monthlyKimi; break;
+      default: raw = undefined; break;
     }
+    return this.isFiniteCap(raw) ? raw : undefined;
+  }
+
+  private budgetExceededRefusal(
+    businessId: string,
+    budgetCaps?: BudgetCaps,
+    totalSpend?: number,
+  ): HttpException {
+    const capDetail = this.isFiniteCap(budgetCaps?.monthlyOverall)
+      ? ` ($${(totalSpend ?? 0).toFixed(4)} / $${budgetCaps!.monthlyOverall.toFixed(2)})`
+      : '';
+    const message = `Monthly AI spend cap reached for this business${capDetail}`;
+    this.logger.warn(`[budget_exceeded] business=${businessId}: ${message}`);
+    return new HttpException(
+      {
+        statusCode: HttpStatus.TOO_MANY_REQUESTS,
+        code: 'budget_exceeded' as AiUnavailableCode,
+        service: 'ai',
+        message,
+        error: 'Too Many Requests',
+      },
+      HttpStatus.TOO_MANY_REQUESTS,
+    );
   }
 
   private filterCandidatesByBudget(
@@ -2021,7 +2122,11 @@ export class ModelGatewayService {
       return candidates;
     }
 
-    if (budgetCaps.monthlyOverall && totalSpend !== undefined && totalSpend >= budgetCaps.monthlyOverall) {
+    if (
+      this.isFiniteCap(budgetCaps.monthlyOverall) &&
+      totalSpend !== undefined &&
+      totalSpend >= budgetCaps.monthlyOverall
+    ) {
       this.logger.warn(`Overall monthly budget cap ($${budgetCaps.monthlyOverall}) reached. Total spend: $${totalSpend.toFixed(4)}`);
       return [];
     }
@@ -2081,10 +2186,10 @@ export class ModelGatewayService {
     });
     const periodEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
 
-    const overallCap = budgetCaps?.monthlyOverall ?? null;
-    const overallUtilization = overallCap ? (spend.total / overallCap) * 100 : null;
+    const overallCap = this.isFiniteCap(budgetCaps?.monthlyOverall) ? budgetCaps!.monthlyOverall : null;
+    const overallUtilization = overallCap !== null && overallCap > 0 ? (spend.total / overallCap) * 100 : null;
 
-    const byProvider: ProviderBudgetStatus[] = (['openai', 'anthropic', 'xai', 'kimi'] as AiProvider[]).map(provider => {
+    const byProvider: ProviderBudgetStatus[] = SELECTABLE_PROVIDERS.map(provider => {
       const cap = this.getProviderBudgetCap(provider, budgetCaps) ?? null;
       const providerSpend = spend.byProvider[provider] || 0;
       const remaining = cap !== null ? Math.max(0, cap - providerSpend) : null;
@@ -2758,9 +2863,11 @@ export class ModelGatewayService {
     const body: Record<string, unknown> = {
       model,
       max_tokens: request.maxTokens ?? 500,
-      temperature: request.temperature ?? 0.7,
       messages: mergedMessages,
     };
+    if (anthropicSupportsTemperature(model)) {
+      body.temperature = request.temperature ?? 0.7;
+    }
 
     if (systemPrompt) {
       body.system = systemPrompt;
@@ -3305,11 +3412,15 @@ export class ModelGatewayService {
       selectable: boolean;
       available: boolean;
       usingOwnKey: boolean;
+      keySource: 'byok' | 'platform' | 'none';
+      defaultModel: string;
+      catalogModels: string[];
       preferred: boolean;
       reason?: string;
     }>
   > {
     const preferences = await this.getPreferences(businessId);
+    const catalog = this.getLifecycleCatalog();
 
     const byok: Partial<Record<AiProvider, string | undefined>> = {
       openai: preferences.byokOpenai,
@@ -3330,6 +3441,12 @@ export class ModelGatewayService {
     return SELECTABLE_PROVIDERS.map((provider) => {
       const available = this.isProviderAvailable(provider, preferences);
       const usingOwnKey = !!byok[provider];
+      const hasPlatformKey = this.isProviderConfigured(provider, DEFAULT_PREFERENCES);
+      const keySource: 'byok' | 'platform' | 'none' = usingOwnKey
+        ? 'byok'
+        : hasPlatformKey
+          ? 'platform'
+          : 'none';
 
       let reason: string | undefined;
       if (!available) {
@@ -3344,6 +3461,9 @@ export class ModelGatewayService {
         selectable: true,
         available,
         usingOwnKey,
+        keySource,
+        defaultModel: PROVIDER_DEFAULT_MODEL[provider],
+        catalogModels: getActiveModelsForProvider(provider, catalog),
         preferred: preferences.preferredProvider === provider,
         reason,
       };
@@ -3395,11 +3515,22 @@ export class ModelGatewayService {
     return { ...DEFAULT_PREFERENCES };
   }
 
-  private safeDecrypt(value: string): string {
-    if (!value || !value.includes(':')) return value;
+  private safeDecrypt(value: string): string | undefined {
+    if (!value) return undefined;
+    if (!value.includes(':')) return value;
+    const looksEncrypted = /^[0-9a-f]{32}:[0-9a-f]{32}:[0-9a-f]+$/i.test(value);
     try {
-      return this.decryptSecret(value);
+      const decrypted = this.decryptSecret(value);
+      if (looksEncrypted && !decrypted) {
+        this.logger.warn('[gateway] BYOK key failed decryption (empty result); ignoring stored ciphertext');
+        return undefined;
+      }
+      return decrypted || undefined;
     } catch {
+      if (looksEncrypted) {
+        this.logger.warn('[gateway] BYOK key failed decryption (key mismatch or tampered tag); ignoring stored ciphertext');
+        return undefined;
+      }
       return value;
     }
   }
@@ -3413,10 +3544,19 @@ export class ModelGatewayService {
       (updates.byokAnthropic && updates.byokAnthropic !== '') ||
       (updates.byokXai && updates.byokXai !== '') ||
       (updates.byokKimi && updates.byokKimi !== '') ||
+      (updates.byokGoogle && updates.byokGoogle !== '') ||
       (updates.byokNative && updates.byokNative !== '')
     );
     if (hasByokUpdate && !this.byokEncryptionAvailable) {
       throw new Error('BYOK key storage requires BYOK_ENCRYPTION_SECRET to be configured');
+    }
+
+    if (updates.budgetCaps !== undefined && updates.budgetCaps !== null) {
+      for (const [key, val] of Object.entries(updates.budgetCaps)) {
+        if (val !== undefined && val !== null && !this.isFiniteCap(val)) {
+          throw new BadRequestException(`Budget cap "${key}" must be a non-negative finite number`);
+        }
+      }
     }
 
     const current = await this.getPreferences(businessId);
@@ -3552,9 +3692,11 @@ export class ModelGatewayService {
       candidates, budgetCaps, spendByProvider, totalSpend,
     );
 
-    const effectiveCandidates = budgetFilteredCandidates.length > 0
-      ? budgetFilteredCandidates
-      : candidates;
+    if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
+      throw this.budgetExceededRefusal(request.businessId, budgetCaps, totalSpend);
+    }
+
+    const effectiveCandidates = budgetFilteredCandidates;
 
     for (let i = 0; i < effectiveCandidates.length; i++) {
       const candidate = effectiveCandidates[i];
@@ -3562,7 +3704,7 @@ export class ModelGatewayService {
         return {
           provider: candidate.provider,
           model: candidate.model,
-          fallbackUsed: i > 0 || primaryDroppedAsRetired,
+          fallbackUsed: i > 0 || primaryDroppedAsRetired || candidate !== candidates[0],
         };
       }
     }

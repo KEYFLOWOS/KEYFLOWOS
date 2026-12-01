@@ -58,7 +58,7 @@ const OPENAI_COMPAT_PROVIDERS: ProviderSpec[] = [
   },
   {
     provider: 'kimi',
-    model: 'moonshot-v1-32k',
+    model: 'kimi-k3.1-pro',
     expectedUrl: 'https://api.moonshot.cn/v1/chat/completions',
     configureEnv: () => {
       process.env.KIMI_API_KEY = 'test-kimi-key';
