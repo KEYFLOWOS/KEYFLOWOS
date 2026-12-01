@@ -147,28 +147,46 @@ async function waitFor<T>(what: () => string, probe: () => Promise<T | null>): P
   throw new Error(`barrier did not form: ${what()}`);
 }
 
-/** Resolves with the `expected` backends waiting behind `holderPid`. */
-async function waitForBlocked(holderPid: number, expected: number): Promise<Waiter[]> {
-  let seen = 0;
+/**
+ * Resolves with the `expected` backends waiting behind `holderPid`, each seen
+ * in `statement`.
+ *
+ * One sample is not enough to read the statement: `pg_blocking_pids` reads the
+ * live lock table, while `pg_stat_activity.query` comes from the activity
+ * snapshot the sampling statement took a moment earlier. A backend that sent
+ * BEGIN and then its INSERT between the two reads shows as blocked with the
+ * text "BEGIN" (seen in CI, merge-queue run 46708215222). Each poll is a new
+ * statement and so a new snapshot; the barrier has formed only when every
+ * waiter is both blocked and shown in the statement it waits in. A waiter
+ * that never reaches that statement makes the wait throw.
+ */
+async function waitForBlocked(holderPid: number, expected: number, statement: RegExp): Promise<Waiter[]> {
+  let seen: Waiter[] = [];
   return waitFor(
-    () => `${seen} of ${expected} callers blocked behind backend ${holderPid}`,
+    () => `${seen.filter((w) => statement.test(w.query)).length} of ${expected} callers blocked in ${statement} behind backend ${holderPid}; `
+      + `waiting now: ${JSON.stringify(seen.map((w) => [w.pid, w.query.slice(0, 60)]))}`,
     async () => {
-      const waiters = await blockedBehind(holderPid);
-      seen = waiters.length;
-      return seen >= expected ? waiters : null;
+      seen = await blockedBehind(holderPid);
+      const inStatement = seen.filter((w) => statement.test(w.query));
+      return inStatement.length >= expected ? inStatement : null;
     },
   );
 }
 
-/** Resolves once backend `pid` itself is blocked by `holderPid`, with the statement it waits in. */
-async function waitForBackendBlockedBy(pid: number, holderPid: number): Promise<Waiter> {
+/**
+ * Resolves once backend `pid` itself is blocked by `holderPid` and shown in
+ * `statement` (same two-reads rule as waitForBlocked).
+ */
+async function waitForBackendBlockedBy(pid: number, holderPid: number, statement: RegExp): Promise<Waiter> {
+  let last: Waiter | undefined;
   return waitFor(
-    () => `backend ${pid} never waited behind backend ${holderPid}`,
+    () => `backend ${pid} never waited in ${statement} behind backend ${holderPid}; last seen: ${JSON.stringify(last ? [last.blockedBy, last.query.slice(0, 60)] : null)}`,
     async () => {
       const rows = await db.$queryRaw<Waiter[]>`
         SELECT a.pid::int AS pid, a.query AS query, pg_blocking_pids(a.pid)::int[] AS "blockedBy"
           FROM pg_stat_activity a WHERE a.pid = ${pid}::int`;
-      return rows[0]?.blockedBy.includes(holderPid) ? rows[0] : null;
+      last = rows[0];
+      return last?.blockedBy.includes(holderPid) && statement.test(last.query) ? last : null;
     },
   );
 }
@@ -215,11 +233,12 @@ describe('BCS-01: concurrent seeds for one fresh business', () => {
         const holderPid = await backendPid(holder);
         await holder.$queryRaw`SELECT id FROM businesses WHERE id = ${businessId} FOR UPDATE`;
         settled = Promise.allSettled(Array.from({ length: CALLERS }, () => service.seedFromBusiness(businessId)));
-        held = await waitForBlocked(holderPid, CALLERS);
+        held = await waitForBlocked(holderPid, CALLERS, BLUEPRINT_INSERT);
       }, TX_OPTIONS);
       const results = await settled!;
 
-      // Not vacuous: every caller was held inside its INSERT of this business's row.
+      // Not vacuous: all CALLERS were held, each inside its INSERT of this business's row.
+      expect(held, `trial ${trial}: callers held in the INSERT`).toHaveLength(CALLERS);
       expect(held.map((w) => BLUEPRINT_INSERT.test(w.query)), `trial ${trial}: ${JSON.stringify(held.map((w) => w.query.slice(0, 60)))}`)
         .toEqual(Array(CALLERS).fill(true));
 
@@ -278,7 +297,7 @@ describe('BCS-02: a seed that loses the race inside a caller transaction', () =>
       }, TX_OPTIONS);
       loser.catch(() => undefined); // judged below; never an unhandled rejection
 
-      loserWait = await waitForBackendBlockedBy(await loserPid, winnerPid);
+      loserWait = await waitForBackendBlockedBy(await loserPid, winnerPid, BLUEPRINT_INSERT);
     }, TX_OPTIONS);
 
     // Not vacuous: the transactional caller's own backend was waiting, behind
