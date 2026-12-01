@@ -190,15 +190,28 @@ async function waitForNewWaiter(holderPid: number, statement: RegExp, known: num
   );
 }
 
-/** Resolves once backend `pid` itself is blocked, with the statement it waits in and what blocks it. */
-async function waitForBackendBlocked(pid: number, what: string): Promise<Waiter> {
+/**
+ * Resolves once backend `pid` itself is blocked and shown in `statement`, with
+ * what blocks it.
+ *
+ * One sample is not enough to read the statement: `pg_blocking_pids` reads the
+ * live lock table, while `pg_stat_activity.query` comes from the activity
+ * snapshot the sampling statement took a moment earlier, so a backend can show
+ * as blocked with the text of its previous statement (seen in CI on the
+ * sibling suite, merge-queue run 46708215222). Each poll is a new snapshot;
+ * the wait ends only when the backend is both blocked and shown in the
+ * statement it waits in, and throws if that never happens.
+ */
+async function waitForBackendBlocked(pid: number, what: string, statement: RegExp): Promise<Waiter> {
+  let last: Waiter | undefined;
   return waitFor(
-    () => `${what}: backend ${pid} never waited`,
+    () => `${what}: backend ${pid} never waited in ${statement}; last seen: ${JSON.stringify(last ? [last.blockedBy, last.query.slice(0, 70)] : null)}`,
     async () => {
       const rows = await db.$queryRaw<Waiter[]>`
         SELECT a.pid::int AS pid, a.query AS query, pg_blocking_pids(a.pid)::int[] AS "blockedBy"
           FROM pg_stat_activity a WHERE a.pid = ${pid}::int`;
-      return rows[0] && rows[0].blockedBy.length > 0 ? rows[0] : null;
+      last = rows[0];
+      return last && last.blockedBy.length > 0 && statement.test(last.query) ? last : null;
     },
   );
 }
@@ -310,7 +323,7 @@ describe('BLU-01: the profile mirror writes first, then a writer inside a caller
       mirrorWait = await waitForNewWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [], "the mirror's write");
 
       caller = writerInTransaction(businessId, { legalProfile: { disclaimerAcceptedAt: ACCEPTED_AT } });
-      callerWait = await waitForBackendBlocked(await caller.pid, "the caller transaction's write");
+      callerWait = await waitForBackendBlocked(await caller.pid, "the caller transaction's write", BLUEPRINT_WRITE_WAIT);
     });
 
     // Not vacuous: the mirror waited on this business's row behind the test,
@@ -345,7 +358,7 @@ describe('BLU-02: a caller transaction writes and commits first, then the profil
       holder = holderPid;
       caller = writerInTransaction(businessId, { legalProfile: { disclaimerAcceptedAt: ACCEPTED_AT } });
       callerPid = await caller.pid;
-      callerWait = await waitForBackendBlocked(callerPid, "the caller transaction's write");
+      callerWait = await waitForBackendBlocked(callerPid, "the caller transaction's write", BLUEPRINT_WRITE_WAIT);
 
       mirror = service.inferFromOnboarding(businessId, { tagline: 'Fresh daily' });
       mirror.catch(() => undefined);
