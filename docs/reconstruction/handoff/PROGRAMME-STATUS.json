@@ -32,61 +32,61 @@
   {
    "key": "phase-6",
    "label": "Phase 6: H1, security remainder, core engines, the three-business beta",
-   "packets": 112,
-   "points": 191.5,
+   "packets": 133,
+   "points": 219,
    "done": 4,
    "done_points": 2,
    "in_progress": 3,
-   "todo": 105,
-   "pct_done_by_points": 1
+   "todo": 126,
+   "pct_done_by_points": 0.9
   },
   {
    "key": "phase-7",
    "label": "Phase 7: governance and AI engines, KEY mission acceptance",
-   "packets": 120,
-   "points": 201,
+   "packets": 134,
+   "points": 226.5,
    "done": 6,
    "done_points": 3.5,
    "in_progress": 0,
-   "todo": 114,
-   "pct_done_by_points": 1.7
+   "todo": 128,
+   "pct_done_by_points": 1.5
   },
   {
    "key": "phase-8",
    "label": "Phase 8: H2 kernels, H3 JARVIS and Loop 3, research waves",
-   "packets": 124,
-   "points": 236,
+   "packets": 135,
+   "points": 249.5,
    "done": 3,
    "done_points": 1.5,
    "in_progress": 5,
-   "todo": 116,
+   "todo": 127,
    "pct_done_by_points": 0.6
   }
  ],
  "total": {
-  "packets": 1006,
-  "points": 1432.5,
+  "packets": 1052,
+  "points": 1499,
   "done": 423,
   "done_points": 551.5,
   "in_progress": 18,
-  "todo": 565,
-  "pct_done_by_points": 38.5
+  "todo": 611,
+  "pct_done_by_points": 36.8
  },
  "proven": {
   "points": 343,
-  "pct_by_points": 23.9,
+  "pct_by_points": 22.9,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
  "post_v1": {
-  "packets": 356,
-  "firm": 201,
-  "provisional": 155,
-  "points_nominal": 628.5,
+  "packets": 402,
+  "firm": 223,
+  "provisional": 179,
+  "points_nominal": 695,
   "points_range": [
-   607,
-   753.5
+   673.5,
+   820
   ],
-  "decisions_open": 12,
+  "decisions_open": 15,
   "owner_questions": 35
  }
 }

@@ -6,7 +6,8 @@
   "grain": "Sizes as v1: XS 0.5, S 1, M 2, L 3 points. confidence 'provisional' means a decision or design packet must land first; points_range, where given, is the low and high estimate.",
   "status_field": "status is todo, in-progress or done; set done only with the merge commit in 'evidence'. Counts: node scripts/agent-memory/programme-status.mjs.",
   "deduped": "The mission-suite packets cut twice are kept once (KMA-*); the engine-store decision is kept once (H1-FND-ENGINE-STORE-DECISION); H2-ORGAN-CENSUS is board row P440 and is counted here only.",
-  "external_dependencies": "depends_on may name v1 packet ids, board rows (P###), coarse V2 plan ids, IA-012 and KEY-SEC rows."
+  "external_dependencies": "depends_on may name v1 packet ids, board rows (P###), coarse V2 plan ids, IA-012 and KEY-SEC rows.",
+  "keyportal": "46 KP2-* packets added 2026-12-01 from the KeyPortal re-audit (D-383): programme-designs/KEYPORTAL-REAUDIT.md. The 24 R23-* stubs proposed in programme-designs/R2R3-RECONSTRUCTION.md are NOT in this file until the owner confirms them."
  },
  "assumptions": [
   "[h1] Sizes follow the v1 plan: XS 0.5, S 1, M 2, L 3 points.",
@@ -8241,7 +8242,7 @@
   {
    "id": "KMA-00-CRITERIA-SPEC",
    "title": "Executable acceptance criteria for the 16 mission tests",
-   "phase": 7,
+   "phase": 6,
    "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
    "horizon": "H2",
    "parent": "S4-SEVEN-KERNEL-AND-JARVIS",
@@ -8275,12 +8276,13 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "todo",
+   "sequencing_note": "moved to phase 6 (2026-12-01): KMA-MT-07-AUTHORITY is a Stage 2 test and needs the criteria and the harness first"
   },
   {
    "id": "KMA-01-HARNESS",
    "title": "Mission-test harness: one runner, fake-model and live modes, evidence written per test and level",
-   "phase": 7,
+   "phase": 6,
    "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
    "horizon": "H2",
    "parent": "S4-SEVEN-KERNEL-AND-JARVIS",
@@ -8313,7 +8315,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "todo",
+   "sequencing_note": "moved to phase 6 (2026-12-01): KMA-MT-07-AUTHORITY is a Stage 2 test and needs the criteria and the harness first"
   },
   {
    "id": "KMA-MT-01-IDENTITY-CONTINUITY",
@@ -13120,6 +13123,1699 @@
    "confidence": "firm",
    "beta_businesses": [],
    "status": "todo"
+  },
+  {
+   "id": "KP2-IA-DESIGN",
+   "title": "Design: one customer portal per business at the existing /book/<slug> address, with the store as one section",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "design",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P0",
+   "depends_on": [
+    "H2-S4-SCOPE-KEYPORTAL-R2R3",
+    "H1-E3-DISPATCH-BOOKING-DESIGN",
+    "CUSTOMER-PAGE-HONESTY"
+   ],
+   "decisions": [
+    "D-383",
+    "D-18",
+    "D-150",
+    "D-185",
+    "D-300",
+    "D-304",
+    "D-374",
+    "D-375",
+    "D-376",
+    "D-377",
+    "D-379",
+    "D-138",
+    "D-69",
+    "D-106",
+    "D-303",
+    "D-381"
+   ],
+   "existing_state": "partial: the customer surfaces exist but are separate. apps/web/src/app/book/[slug]/page.tsx (1,783 lines: services, products, cart, checkout, promo code, contact, FAQ) is 'the one store page' since CUSTOMER-PAGE-HONESTY (apps/web/src/app/site/[slug]/page.tsx redirects to it). Money pages are token-only: /pay/link/[token], /public/invoice/[token] (D-374, D-379), /order/[token] (D-375), /quote/[token]. The owner side is the 'Your page' hub at /app/store (apps/web/src/lib/nav-config.ts:266). docs/KEYPORTAL_IMPLEMENTATION_PLAN.md asks for a new /portal/[slug] tree and a 308 from /book, but /portal/<token> is already the client-portal link the app mints (apps/web/src/app/app/portal/page.tsx:119) and no web route serves it (BUILD-MAP M38). Config lives in Business.metaData.storefront (apps/server/src/modules/site/site.service.ts:84-140), not a PortalConfig table.",
+   "scope": "One design doc under docs/reconstruction (KEYPORTAL-IA-001.md). It fixes: (1) the address: /book/<slug> stays the portal home and nothing redirects away from it; sections Book, Shop, Events, Offers, Receipts, Contact as sub-paths or anchors under it; /portal/<token> is reserved for the signed-link client account; (2) a link-compatibility table: every address and token already sent to customers and the test that pins it; (3) an access matrix: per section, which server rule gates it (storeEnabled 404, store checkout 403 STORE_CHECKOUT_NOT_OFFERED, token-only invoice, per-business payment keys, currency rules, public rate limits, listed-only directory); (4) where portal settings live (keep metaData.storefront with a validated shape, or a table; cites H1-FND-ENGINE-STORE-DECISION); (5) how the E3 QR campaign page and the branch list plug in; (6) the answers to the six open questions in KEYPORTAL_IMPLEMENTATION_PLAN.md section 9; (7) which KP issues are retired. No code.",
+   "definition_of_done": "RED: no document says where a new customer capability goes, and the KP plan's /portal/[slug] collides with the client-portal token link. GREEN: the doc is reviewed twice (security and correctness), every KP2 build packet cites its section, the link table lists each existing address with a pinning test id from KP2-LINK-COMPAT-PINS, and the rulings it relies on are quoted by number.",
+   "proof_level": "L1",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-1",
+    "KP-2",
+    "KP-6",
+    "KP-16",
+    "KP-31",
+    "KP-35"
+   ]
+  },
+  {
+   "id": "KP2-LINK-COMPAT-PINS",
+   "title": "Pin every customer address and access rule that exists today, before the portal work touches them",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "test",
+   "lane": "both",
+   "size": "M",
+   "priority": "P0",
+   "depends_on": [
+    "KP2-IA-DESIGN",
+    "HARNESS-REMOVAL",
+    "FU-BOOKING-PAGE-PAYMENT-METHOD"
+   ],
+   "decisions": [
+    "D-374",
+    "D-375",
+    "D-379",
+    "D-304",
+    "D-138",
+    "D-69",
+    "D-106",
+    "D-07",
+    "D-331"
+   ],
+   "existing_state": "partial: single pins exist (apps/web/src/app/__tests__/public-links-book-slug.test.tsx, apps/web/src/app/book/[slug]/__tests__/customer-page-honesty.test.tsx, apps/server/test/storefront-checkout-retry.integration.test.ts, pay-link token-gate cases TG-17/TG-18a), but no one suite lists every public address and gate, so a portal change could drop one unnoticed.",
+   "scope": "Tests only. Web: one table-driven spec that renders or requests each address and asserts it still answers as today: /book/<slug>, /book/<slug>/product/<id>, /site/<slug> (307 to /book/<slug>), /order/<token> for an old-format and a new random token, /pay/link/<token>, /public/invoice/<token>, /quote/<token>, /widgets/booking/<slug>, /widgets/cart/<slug>, and the retired /pay/<id>, /widgets/pay/<id>, /public/pay pages. Server (real database): storeEnabled false answers 404 on the storefront payload, services, staff and slots; a business off the store list gets 403 STORE_CHECKOUT_NOT_OFFERED on checkout, gateways and validate-promo before any write; an invoice id without its link token opens nothing; gateways list PayPal or Stripe only with the business's own keys and WiPay only for TTD; each public route answers 429 past its limit. The suite is added to the gating CI job.",
+   "definition_of_done": "RED: the new suite is absent; at least the 429 and old-token cases have no pin today. GREEN: the suite passes on main unchanged (a characterisation), a mutation check per rule fails it (remove each guard once), and it is listed as required for every later KP2 packet.",
+   "proof_level": "L5",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-1",
+    "KP-16"
+   ]
+  },
+  {
+   "id": "KP2-STORE-ENTITLEMENT-DECISION",
+   "title": "Owner ruling: may a beta business take product orders online, and what turns store checkout on for it",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "decision",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P0",
+   "depends_on": [
+    "KP2-IA-DESIGN"
+   ],
+   "decisions": [
+    "D-263",
+    "D-300",
+    "D-304",
+    "D-305",
+    "D-383",
+    "D-381"
+   ],
+   "existing_state": "none: store checkout is offered only to a business on the unfiltered 'store' legacy list (apps/server/src/modules/site/site.service.ts:249; apps/server/src/modules/site/site.controller.ts:277-287), which a business joins by already having store orders (D-305 seeds one for journey G). A new beta business is therefore refused, while D-383 says the store must carry order and pay.",
+   "scope": "One owner question with a recommendation. Recommended: store checkout for a beta business is an owner-enabled switch per business (the H1-FND-ENGINE-ENTITLEMENT-SERVER mechanism), off by default, recorded with who turned it on; D-300 stays the default for everyone else. Alternatives: seed an order (not acceptable: fake data), or keep product orders off the portal in the beta and take them by quote and invoice only.",
+   "definition_of_done": "RED: no ruling says how a beta business gets online ordering. GREEN: a D-number in BUILD-MAP-001.md states the rule per beta business; KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER is confirmed or dropped.",
+   "proof_level": "L1",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-4",
+    "KP-18"
+   ]
+  },
+  {
+   "id": "KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER",
+   "title": "Store checkout is offered to a business the owner has switched it on for, and refused exactly as today for everyone else",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-STORE-ENTITLEMENT-DECISION",
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "KP2-LINK-COMPAT-PINS"
+   ],
+   "decisions": [
+    "D-300",
+    "D-304",
+    "D-138"
+   ],
+   "existing_state": "partial: SiteService.getPublicStorefront computes storeCheckout from the legacy-modules list only and fails closed when that read fails (apps/server/src/modules/site/site.service.ts:181-249); SiteController.assertStoreCheckoutOffered guards checkout, gateways and validate-promo (site.controller.ts:190-340).",
+   "scope": "storeCheckout becomes: on the legacy store list OR the per-business switch is on. One function decides it; the three guarded doors and the public payload read that function. A failed switch read fails closed. No change to payment keys, currency rules or stock rules.",
+   "definition_of_done": "RED: a real-database test with a business that has the switch on and no store order gets 403 on checkout today. GREEN: that business checks out; a business with neither still gets 403 before any write (order, idempotency slot, promo use, stock, contact, payment session all unchanged); a failed switch read gives 403; KP2-LINK-COMPAT-PINS stays green.",
+   "proof_level": "L5",
+   "confidence": "provisional",
+   "beta_businesses": [
+    "continental-hvac",
+    "caribbean-hearing-solutions"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-4",
+    "KP-18"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-SECTIONS-SERVER",
+   "title": "The public storefront answer says which portal sections this business offers, computed on the server, with validated owner settings",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-IA-DESIGN",
+    "KP2-LINK-COMPAT-PINS"
+   ],
+   "decisions": [
+    "D-383",
+    "D-304",
+    "D-185",
+    "D-303"
+   ],
+   "existing_state": "partial: GET /site/storefront/public/:slug returns business, storefront config, services, listed products, shipping zones and storeCheckout (apps/server/src/modules/site/site.service.ts:141-273). The owner's 'sections' setting is an unvalidated array (apps/server/src/modules/site/dto/update-storefront-config.dto.ts:38 'sections?: unknown[]'). Nothing tells the page whether events, offers or a contact route exist, so the web decides alone.",
+   "scope": "Add a 'portal' block to the same answer (no new route): for each of book, shop, events, offers, receipts, contact a boolean 'offered' and the owner's order, computed from real state (bookable services exist; products listed and store checkout offered; events and offers false until their packets land; contact options present) and the owner's on/off setting. Validate the owner's section settings in the DTO against that fixed list (unknown keys and more than the fixed number refused 400). A section the owner turned off is reported not offered and its public reads answer the same not-found as a business without it.",
+   "definition_of_done": "RED: the answer has no portal block; a PUT with sections [{\"x\":1}] is accepted. GREEN: unit and real-database tests: each flag follows its state; an owner-off section is not offered and its read is refused; an invalid setting is 400; the block carries no id, key or setting beyond the flags and order; the existing fields are byte-identical for a business with no setting (compat pin).",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-2",
+    "KP-6",
+    "KP-7",
+    "KP-10",
+    "KP-12"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-HOME-WEB",
+   "title": "The customer page shows the portal sections (Book, Shop, Receipts, Contact) from the server's answer, with the store as one section",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-PORTAL-SECTIONS-SERVER",
+    "KP2-LINK-COMPAT-PINS",
+    "FU-BOOKING-PAGE-PAYMENT-METHOD",
+    "SWP-STORE-PUBLIC-POLISH",
+    "W11-STOREFRONT-PAYPAL-LIST"
+   ],
+   "decisions": [
+    "D-383",
+    "D-303",
+    "D-304",
+    "D-328"
+   ],
+   "existing_state": "partial: apps/web/src/app/book/[slug]/page.tsx renders hero, category nav, catalogue grid, cart, checkout and contact as one long store page (components under book/[slug]/components: business-hero.tsx, category-nav.tsx, catalog-grid.tsx, contact-section.tsx, checkout-flow.tsx). There are no action cards and no section addresses; a service business with no products still gets a store-shaped page.",
+   "scope": "A section bar and action cards at the top of /book/<slug>, built only from the server's portal block: Book a service, Shop, Find my receipt, Contact (Events and Offers appear when their packets report them). Each section has a stable address (/book/<slug>?section=shop or a sub-path, as the design fixes) that opens it directly; the default section is the owner's first. Phone first (375px). Copy says only what is true (D-303). The existing booking and checkout flows are moved, not rewritten; the page is split into section components so no file grows.",
+   "definition_of_done": "RED: a component test for a services-only business finds a Shop section and no section bar. GREEN: tests at 375px: sections match the server block exactly (a not-offered section renders nothing and its address shows the portal home, not an error); deep links open their section; the existing honesty, store-hours, product-gate and checkout tests pass unedited; the e2e-mocked public-flows spec passes.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-2",
+    "KP-3",
+    "KP-4"
+   ]
+  },
+  {
+   "id": "KP2-BOOKING-TOKEN-SERVER",
+   "title": "Every public booking gets an unguessable link token and a customer-safe status read",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [
+    "E3-FIELD-DISPATCH"
+   ],
+   "kernels": [],
+   "kind": "migration",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-IA-DESIGN",
+    "H1-E3-DISPATCH-BOOKING-DESIGN"
+   ],
+   "decisions": [
+    "D-375",
+    "D-374",
+    "D-379",
+    "D-07"
+   ],
+   "existing_state": "partial: the public booking POST returns bookingId and, only when the booking drew up an invoice, the invoice's token link (apps/server/src/modules/bookings/bookings.service.ts:2617-2626). Booking has no token column (packages/db/prisma/schema.prisma:3857-3898) and no public read, so a free or pay-later booking has no page the customer can return to. H1-E3-PUBLIC-QR-BOOKING-SERVER expects 'the booking token' in its answer.",
+   "scope": "Additive migration: Booking.publicToken (unique, random 24 bytes base64url, null for old rows; minted on first customer link request for an old booking by a member with bookings write). The public booking POST returns the token. GET /bookings/public/booking/:token (public rate limit) answers a projection: business name, service, start and end as instants with the business time zone, location text, status, payment state in words, and the invoice's link token when one exists. No ids, no staff rate, no notes, no other customer's data; unknown, deleted-business and store-off all answer the same 404.",
+   "definition_of_done": "RED: real-database test: route absent; a booking without an invoice has nothing to open. GREEN: the token opens only its booking; a guessed or truncated token is 404; the answer matches an allow-list of keys exactly; 429 past the limit; the invoice id never appears; the migration is additive and reversible; the Release 0 journey is unchanged.",
+   "proof_level": "L5",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-16"
+   ]
+  },
+  {
+   "id": "KP2-BOOKING-RECEIPT-WEB",
+   "title": "Booking confirmation page at a link the customer can keep",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-BOOKING-TOKEN-SERVER",
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-303",
+    "D-333"
+   ],
+   "existing_state": "partial: the confirmation is a state of the booking page (apps/web/src/app/book/[slug]/components/order-confirmation.tsx) and is lost on reload; it links the invoice token page when the server sent one.",
+   "scope": "A page for the booking token under the portal (address per KP2-IA-DESIGN) showing what was booked, when, where, its status and what has and has not been paid, with Add to calendar, a link to the invoice and receipt page when there is one, and Contact. The booking flow lands on it after a successful POST and the WhatsApp share text carries it. It never says a payment happened that did not (the P418 lesson).",
+   "definition_of_done": "RED: no page; a reload after booking shows the empty form. GREEN: component tests for confirmed, pending, cancelled, unknown token and offline; an unpaid booking shows no paid wording; e2e-mocked spec at 375px books and reloads onto the same page.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-16"
+   ]
+  },
+  {
+   "id": "KP2-ORDER-RECEIPT-LINK-SERVER",
+   "title": "The order tracking answer carries the receipt link token for a paid order, never the invoice id",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-LINK-COMPAT-PINS"
+   ],
+   "decisions": [
+    "D-375",
+    "D-374",
+    "D-379",
+    "D-77",
+    "D-112"
+   ],
+   "existing_state": "partial: GET /marketplace/order-status/:token answers the customer projection (apps/server/src/modules/marketplace/marketplace.service.ts:2025-2075; marketplace-public.controller.ts). A paid store order has a checkout invoice INV-<orderNumber> through the paid door, and quick sales already return a receipt path (apps/server/src/modules/site/store-order.service.ts:2232-2267), but the tracking answer gives the customer no way to reach the receipt.",
+   "scope": "When the order has a checkout invoice with a live payment link, the projection adds receiptToken (that link's token). Nothing else is added. Old-format tokens keep working.",
+   "definition_of_done": "RED: real-database test: a paid storefront order's tracking answer has no receipt link. GREEN: the token opens /commerce/public/invoice-link/:token/receipt for that order only; an unpaid or refunded order follows the existing receipt rules; the answer's key list is pinned; no invoice id or payment reference appears.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "continental-hvac",
+    "caribbean-hearing-solutions"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-16"
+   ]
+  },
+  {
+   "id": "KP2-RECEIPTS-SECTION-WEB",
+   "title": "Receipts in the portal: the order page and the booking page link the receipt, and 'Find my receipt' explains where the links are",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-ORDER-RECEIPT-LINK-SERVER",
+    "KP2-BOOKING-RECEIPT-WEB",
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-374",
+    "D-379",
+    "D-303"
+   ],
+   "existing_state": "partial: /order/[token] (apps/web/src/app/order/[token]/page.tsx) shows status only; /public/invoice/[token] shows the invoice and its receipt; nothing connects them, and the portal has no receipts entry.",
+   "scope": "The order page shows 'View receipt' when the server sent receiptToken; the Receipts section of the portal says receipts open only from the link the business sent (WhatsApp or email) and offers Contact; it never asks for an invoice number or email to look one up (that would be an id-based door, D-374). Same header and footer on order, booking and invoice pages.",
+   "definition_of_done": "RED: a paid order page has no receipt link. GREEN: component tests: paid order links the token receipt page; unpaid shows none; the Receipts section has no lookup form (a static test refuses an input there); existing order-page tests pass unedited.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-16"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-LOCATIONS-SERVER",
+   "title": "The public answer lists the business's public locations (branches, partner clinics) by name, address and hours",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [
+    "E3-FIELD-DISPATCH"
+   ],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [
+    "H1-E3-DISPATCH-SCHEMA",
+    "KP2-PORTAL-SECTIONS-SERVER"
+   ],
+   "decisions": [
+    "D-381",
+    "D-376"
+   ],
+   "existing_state": "none for the public side: Booking carries orgUnitId (schema.prisma:3872) and location text; the E3 design adds a BusinessLocation table (H1-E3-DISPATCH-BOOKING-DESIGN), and D-381 rules a branch is a filter, not a permission boundary. The public payload has no location list.",
+   "scope": "The portal block gains 'locations': only locations the owner marked public, each with name, address text, phone and opening hours. The slots read accepts a location filter and offers only that location's services and staff. No internal ids beyond an opaque public key per location.",
+   "definition_of_done": "RED: real-database test: a two-branch business answers no locations. GREEN: only public, non-deleted locations appear; a private location never appears and its key is 404 on slots; slots for branch A contain no branch B staff; rate limit unchanged.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [
+    "continental-hvac",
+    "caribbean-hearing-solutions"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-2"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-LOCATIONS-WEB",
+   "title": "Branch picker on the portal: Book and Contact follow the chosen location",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [
+    "E3-FIELD-DISPATCH"
+   ],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-PORTAL-LOCATIONS-SERVER",
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-381"
+   ],
+   "existing_state": "none: contact-section.tsx shows one set of contact options; the booking flow has no location step.",
+   "scope": "When the server lists more than one location, the portal shows a location picker (remembered for the visit, also settable by ?location=), Contact shows that location's details and hours, and Book offers that location's slots. One location: no picker.",
+   "definition_of_done": "RED: a two-location fixture renders one contact block. GREEN: component tests at 375px: picking a location changes Contact and the slots request; a link with ?location= opens on it; an unknown key falls back to the picker.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [
+    "continental-hvac",
+    "caribbean-hearing-solutions"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-2"
+   ]
+  },
+  {
+   "id": "KP2-QR-CAMPAIGN-PORTAL-LINK",
+   "title": "The QR campaign booking page wears the portal header and ends on the booking page",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [
+    "E3-FIELD-DISPATCH"
+   ],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "depends_on": [
+    "H1-E3-PUBLIC-QR-BOOKING-WEB",
+    "KP2-BOOKING-RECEIPT-WEB"
+   ],
+   "decisions": [
+    "D-383"
+   ],
+   "existing_state": "none: H1-E3-PUBLIC-QR-BOOKING-WEB builds a separate public page per campaign code; nothing links it to the business's portal.",
+   "scope": "The campaign page uses the portal's header and footer, links 'See all services' to /book/<slug>, and after a booking sends the visitor to the booking token page. No change to the campaign's cap, code or consent rules.",
+   "definition_of_done": "RED: the campaign confirmation is a dead end. GREEN: e2e-mocked spec: scan address, book, land on the booking page, follow the link to the portal home.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [
+    "caribbean-hearing-solutions"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-2",
+    "KP-16"
+   ]
+  },
+  {
+   "id": "KP2-CONTACT-SOURCE-TAGS",
+   "title": "Contacts created by the portal say which door they came through (booking, order, QR campaign, later event)",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-LINK-COMPAT-PINS"
+   ],
+   "decisions": [
+    "D-383"
+   ],
+   "existing_state": "mostly done: the public booking and the store checkout both create or link a contact (apps/server/src/modules/bookings/bookings.service.ts:2458-2462; apps/server/src/modules/site/store-order.service.ts:985-1015), deduplicated by CrmService.findOrCreateContact, but both write source 'storefront', so a booking contact and an order contact cannot be told apart, and KP-17's KEYPORTAL_BOOKING / KEYPORTAL_ORDER split was never made.",
+   "scope": "Keep source 'storefront' (existing filters depend on it) and set sourceDetail to a fixed vocabulary: portal:book, portal:order, portal:qr:<campaign>, portal:event. An existing contact's first source is never overwritten. The storefront attribution row (RevenueAttribution) is unchanged.",
+   "definition_of_done": "RED: real-database test: a booking contact and an order contact have the same source and detail shape. GREEN: each door writes its detail; a returning customer keeps the first source; the phone is stored as findOrCreateContact normalises it; no cross-business contact is linked (foreign-tenant control).",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-17"
+   ]
+  },
+  {
+   "id": "KP2-HEALTH-INTAKE-BAR-SERVER",
+   "title": "A healthcare business's public booking and intake routes refuse free text and uploads until health data is admitted",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P0",
+   "depends_on": [
+    "KP2-IA-DESIGN",
+    "H1-FND-BETA-SCOPE-DECISION"
+   ],
+   "decisions": [
+    "D-381",
+    "D-360"
+   ],
+   "existing_state": "none: the public booking POST takes notes and the storefront has an intake door with uploads (apps/server/src/modules/site/site.controller.ts:589-627 'storefront/public/:slug/intake'). D-381 lets the two healthcare businesses go live on commercial and operational records only, and no packet stops a patient typing a clinical detail into a public form. The privacy tier exists (apps/server/src/modules/governance/healthcare-privacy.service.ts:27 STANDARD or HEALTHCARE_STRICT).",
+   "scope": "For a business on the HEALTHCARE_STRICT tier, the public booking, intake and qualification routes refuse notes, free-text answers and file uploads (400 with a plain reason) before any write; a reason may be one of a fixed non-clinical list. Other businesses are unchanged. The bar lifts only through the health-data admission switch (S3-HD-ADMISSION-SWITCH).",
+   "definition_of_done": "RED: real-database test: a healthcare-strict business's public booking stores a notes string. GREEN: each of the three routes refuses the fields before any write and stores nothing; a fixed-list reason is accepted; a STANDARD business is byte-identical (compat pin); the QR campaign route, when it lands, is covered by the same guard (a census test lists public write routes and fails on one without it).",
+   "proof_level": "L5",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-2"
+   ]
+  },
+  {
+   "id": "KP2-HEALTH-INTAKE-BAR-WEB",
+   "title": "A healthcare business's customer forms show a fixed list of reasons, with no text box and no upload",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P0",
+   "depends_on": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER"
+   ],
+   "decisions": [
+    "D-381",
+    "D-303"
+   ],
+   "existing_state": "none: the booking form has a notes box and the page has an upload step (apps/web/src/app/book/[slug]/components/asset-intake.tsx, checkout-flow.tsx).",
+   "scope": "When the storefront answer says the business takes no free text, the booking and intake forms render the fixed reason list and omit the notes box and the upload step; a one-line note says the business will ask for details in person.",
+   "definition_of_done": "RED: a component test for a healthcare-strict fixture finds a textarea. GREEN: no textarea or file input renders for that fixture (asserted on the DOM); a standard business still has both; the server refusal, if it ever arrives, is shown plainly.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-2"
+   ]
+  },
+  {
+   "id": "KP2-OWNER-SECTIONS-WEB",
+   "title": "'Your page' lets the owner turn portal sections on and off, order them, and copy a link or QR for each",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-PORTAL-SECTIONS-SERVER",
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-150",
+    "D-383",
+    "D-309",
+    "D-317"
+   ],
+   "existing_state": "partial: /app/store has modes and panels (apps/web/src/app/app/store/components/store-tabs.tsx, section-layout-manager.tsx, appearance-customizer.tsx, merchandising-panel.tsx, store-settings.tsx with the share link, widget-embed-panel.tsx). Sections there are store layout blocks, not the portal's Book, Shop, Events, Offers, Receipts, Contact.",
+   "scope": "A 'Portal sections' panel in Your page: each section with its true state from the server ('Shop: off, online ordering is not switched on for this business'), an on/off for those the business may offer, drag order, the primary action, and Copy link / Show QR per section (the qrcode package is already a web dependency). Saving needs storefront write (the existing PUT). A member without it sees the panel read-only.",
+   "definition_of_done": "RED: no panel; the owner cannot hide Shop on a services business. GREEN: component tests: toggles and order save one PUT with only the sections key; a not-allowed section cannot be turned on and says why; read-only for a member without storefront write; the copied link opens that section (pairs with KP2-PORTAL-HOME-WEB's deep-link test).",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-8",
+    "KP-31",
+    "KP-35"
+   ]
+  },
+  {
+   "id": "KP2-JOURNEY-PORTAL-BETA",
+   "title": "Live journey: a customer books, orders, pays and opens the receipt through the portal, on a synthetic tenant per beta shape",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "test",
+   "lane": "both",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-PORTAL-HOME-WEB",
+    "KP2-BOOKING-RECEIPT-WEB",
+    "KP2-RECEIPTS-SECTION-WEB",
+    "KP2-HEALTH-INTAKE-BAR-WEB",
+    "KP2-OWNER-SECTIONS-WEB",
+    "H1-S2-JOURNEY-CHS",
+    "H1-S2-JOURNEY-CONTINENTAL",
+    "H1-S2-JOURNEY-MEDDOMAIN"
+   ],
+   "decisions": [
+    "D-378",
+    "D-331",
+    "D-345"
+   ],
+   "existing_state": "partial: v1 journeys F (booking) and G (store) cover the customer page for the v1 wedge (apps/web/e2e/journeys); the Stage 2 journeys (H1-S2-JOURNEY-*) cover the engines; none walks the portal as a customer of a beta-shaped business.",
+   "scope": "A Playwright spec in the e2e-live journeys job on seeded synthetic tenants: (a) clinic shape: open the portal, book, land on the booking page, pay the deposit by the token link in the provider sandbox, open the receipt; (b) importer shape with store checkout on: pick a branch, order a stocked product, pay, track the order, open the receipt; (c) healthcare shape: the forms take no free text; a business with Shop off shows no Shop and its checkout answers 403. Both key-disabled and ai-disabled variants.",
+   "definition_of_done": "RED: the spec fails on main (no sections, no booking page). GREEN: it passes live in both variants with no exemption; the old journey F and G specs pass unedited.",
+   "proof_level": "L6",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": [
+    "KP-2",
+    "KP-16",
+    "KP-17",
+    "KP-18"
+   ]
+  },
+  {
+   "id": "KP2-BETA-GATE",
+   "title": "Portal gate for the beta: compat pins, access matrix and the portal journey are green at the head the beta runs",
+   "phase": 6,
+   "phase_reason": "Phase 6: the three beta businesses take bookings and orders on the customer page in the beta, so this must be live before H1-STAGE2-BETA-GATE.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "gate",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-JOURNEY-PORTAL-BETA",
+    "KP2-LINK-COMPAT-PINS",
+    "KP2-CONTACT-SOURCE-TAGS",
+    "KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER",
+    "KP2-PORTAL-LOCATIONS-WEB",
+    "KP2-QR-CAMPAIGN-PORTAL-LINK"
+   ],
+   "decisions": [
+    "D-378",
+    "D-331"
+   ],
+   "existing_state": "none: H1-STAGE2-BETA-GATE and the three H1-BETA-ACCEPT-* gates do not name the customer page.",
+   "scope": "A gate record that the phase 6 KP2 packets are merged, KP2-LINK-COMPAT-PINS and KP2-JOURNEY-PORTAL-BETA are required CI jobs, and each beta business's portal sections match its ruled scope. H1-STAGE2-BETA-GATE takes this row as a dependency in the next plan edit.",
+   "definition_of_done": "RED: the beta gate can pass with the customer page unproven. GREEN: the gate spec fails when either job is missing or not required, and passes at the beta head with the three businesses' section settings recorded.",
+   "proof_level": "L6",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo",
+   "source_kp": []
+  },
+  {
+   "id": "KP2-EVENTS-DECISION",
+   "title": "Owner ruling: public events and tickets (free RSVP, paid tiers, gateways, general admission only, who sees Events)",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "decision",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-IA-DESIGN"
+   ],
+   "decisions": [
+    "D-383",
+    "D-138",
+    "D-69",
+    "D-106",
+    "D-263"
+   ],
+   "existing_state": "none: KEYPORTAL_IMPLEMENTATION_PLAN.md section 9 questions 3 to 5 are unanswered; /app/events is on the NAV-B-HIDE hide list for v1; EventTicketType.currency defaults to USD (packages/db/prisma/schema.prisma:782).",
+   "scope": "One batched question with recommendations: free tickets allowed (an RSVP is a zero-price tier, no invoice); paid tickets use the same gateways and rules as the store (own keys only, WiPay TTD only, PayPal only where supported); general admission only, no seating; ticket currency is the business currency; Events shows only for a business that turned the section on; refunds follow the invoice refund door.",
+   "definition_of_done": "RED: the build packets have open product questions. GREEN: a D-number records each answer and the events packets are confirmed or re-cut.",
+   "proof_level": "L1",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-21",
+    "KP-25"
+   ]
+  },
+  {
+   "id": "KP2-EVENTS-SCHEMA",
+   "title": "Event tables gain what a public sale needs: a link name per event, a registration with a token, a ticket token per attendee",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "migration",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-EVENTS-DECISION"
+   ],
+   "decisions": [
+    "D-375"
+   ],
+   "existing_state": "partial: Event, EventTicketType, EventAttendee, EventCheckIn exist (packages/db/prisma/schema.prisma:750-835) with owner routes (apps/server/src/modules/events/events.controller.ts:42-171). Missing for a public sale: Event has no slug; an attendee is unique per event and email (schema.prisma:816), so one buyer cannot hold two tickets; there is no registration (the purchase) and no unguessable token; the tier currency defaults to USD.",
+   "scope": "Additive migration: Event.slug (unique per business, backfilled from the name with a suffix), EventRegistration (business, event, contact, tier, quantity, totals as Decimal, currency, status, invoice id, random token, idempotency key), EventAttendee.registrationId and EventAttendee.ticketToken (random, unique), and the unique rule relaxed to one row per ticket. EventTicketType.currency default follows the business currency in the service, not the column.",
+   "definition_of_done": "RED: a schema test shows no slug and no registration; two tickets for one email violate the unique rule. GREEN: migration applies and rolls back on a copy with existing events and attendees; existing owner routes and their tests pass; tenant-extension coverage lists the new model; totals are Decimal.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-21"
+   ]
+  },
+  {
+   "id": "KP2-EVENTS-PUBLIC-READ-SERVER",
+   "title": "Public list and detail of a business's published events and their ticket tiers",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-EVENTS-SCHEMA",
+    "KP2-PORTAL-SECTIONS-SERVER"
+   ],
+   "decisions": [
+    "D-376",
+    "D-303"
+   ],
+   "existing_state": "none: every events route sits behind AuthGuard and BusinessGuard (apps/server/src/modules/events/events.controller.ts:31-32); there is no public events read.",
+   "scope": "GET /site/storefront/public/:slug/events and /events/:eventSlug with the public rate limit: only PUBLISHED, upcoming, non-deleted events of a business whose store is on and whose Events section is on; a projection (name, description, times with zone, location text, cover, tiers with price, currency, remaining as 'available / few left / sold out', sale window). No attendee, no counts beyond the banding, no ids beyond slugs and tier keys. The portal block's events flag turns true when at least one such event exists.",
+   "definition_of_done": "RED: routes absent. GREEN: real-database tests: a draft, cancelled, past or other-tenant event never appears; store-off and section-off answer the common 404; key allow-list pinned; 429 past the limit; exact remaining numbers are not exposed.",
+   "proof_level": "L5",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-22",
+    "KP-24"
+   ]
+  },
+  {
+   "id": "KP2-EVENTS-REGISTER-SERVER",
+   "title": "Public registration: choose a tier and quantity, give attendee details, hold the places, get a pay link or a confirmed free ticket",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "L",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-EVENTS-PUBLIC-READ-SERVER",
+    "KP2-CONTACT-SOURCE-TAGS"
+   ],
+   "decisions": [
+    "D-138",
+    "D-69",
+    "D-106",
+    "D-374",
+    "D-379",
+    "D-13"
+   ],
+   "existing_state": "partial: a member can register an attendee; a paid tier mints a SENT invoice with its payment link and needs revenue write (apps/server/src/modules/events/attendee.service.ts:24-150); capacity is claimed in a transaction (claimTicketSlot). No public door, no multi-ticket purchase, no idempotency.",
+   "scope": "POST /site/storefront/public/:slug/events/:eventSlug/register (public rate limit, honeypot, idempotency key in the body as the store checkout does): validates tier, sale window and quantity; in one transaction claims the places, creates the registration and attendees, creates or links the contact; a zero-price tier is confirmed at once; a paid tier draws up one invoice for the registration with its payment-link token and holds the places until a ruled expiry. The answer carries the registration token and, for paid, the pay link token. Money is computed on the server from the tier; the client sends no amount.",
+   "definition_of_done": "RED: route absent. GREEN: real-database tests: capacity+1 concurrent registrations yield exactly capacity; a replay with the same key returns the first answer and claims nothing more; a closed sale window, inactive tier, store-off business and unknown event all refuse before any write; the amount ignores client input; no invoice id is returned; a foreign-tenant tier id is refused.",
+   "proof_level": "L5",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-25",
+    "KP-17"
+   ]
+  },
+  {
+   "id": "KP2-EVENTS-SETTLE-SERVER",
+   "title": "A paid ticket invoice confirms the registration; a refund, void or expiry releases the places",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-EVENTS-REGISTER-SERVER"
+   ],
+   "decisions": [
+    "D-77",
+    "D-112",
+    "D-121",
+    "D-287"
+   ],
+   "existing_state": "partial: the ticket invoice is an ordinary invoice, so the existing pay page and paid door settle it, but nothing tells the registration: EventAttendee.paymentId stores the invoice id and status stays REGISTERED (apps/server/src/modules/events/attendee.service.ts:139-146).",
+   "scope": "A listener on the invoice paid event marks the registration CONFIRMED once, issues ticket tokens, and emits ticket issued. Full refund or void marks it REFUNDED or CANCELLED and gives the places back. A scheduled job releases unpaid holds past the expiry under the cron occurrence lock (RR-CRON-OCCURRENCE-LOCK), never touching a registration whose invoice has a payment.",
+   "definition_of_done": "RED: real-database test: paying the ticket invoice leaves the registration pending and the tier's sold count unchanged on refund. GREEN: paid confirms exactly once under a duplicated event; refund releases exactly the registration's quantity; expiry skips a part-paid invoice; two workers do not double-release.",
+   "proof_level": "L5",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-25",
+    "KP-19"
+   ]
+  },
+  {
+   "id": "KP2-EVENTS-PUBLIC-WEB",
+   "title": "Events section on the portal: list, event page with tiers, registration form, hand-off to the pay link",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-EVENTS-PUBLIC-READ-SERVER",
+    "KP2-EVENTS-REGISTER-SERVER",
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-303",
+    "D-383"
+   ],
+   "existing_state": "none: no public events page exists (apps/web/src/app/book/[slug] has no events route).",
+   "scope": "Under the portal: an Events section listing upcoming events, an event page (times in the business zone, location, tiers with price and availability banding, sold-out and not-yet-on-sale states), a registration form (quantity, a name per attendee, buyer email and phone), then the existing /pay/link/<token> page for paid tiers or the ticket page for free ones. 375px first.",
+   "definition_of_done": "RED: no route. GREEN: component and e2e-mocked specs: list, sold out, sale not open, free flow to ticket, paid flow to the pay link, server refusal shown plainly, offline; no 'confirmed' wording before the server says so.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-24",
+    "KP-25"
+   ]
+  },
+  {
+   "id": "KP2-TICKET-CHECKIN-SERVER",
+   "title": "Ticket read by token for the holder, and check-in by ticket token for a member",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-EVENTS-SETTLE-SERVER"
+   ],
+   "decisions": [
+    "D-375"
+   ],
+   "existing_state": "partial: check-in exists by attendee id for a signed-in member (apps/server/src/modules/events/check-in.service.ts:19-60; events.controller.ts:161-171). There is no ticket token, no holder read and no attendee export.",
+   "scope": "GET public ticket by registration token (rate limited): event, tier, attendee names, status, and each ticket's token for the QR. POST businesses/:b/events/:e/check-in-by-ticket (member with the events write the existing check-in needs): token to attendee, same-business only, idempotent, refuses an unconfirmed or refunded ticket and says why. GET attendees export as CSV for a member, with money columns only for revenue read.",
+   "definition_of_done": "RED: routes absent. GREEN: real-database tests: another business's ticket token is not found; a second scan reports already checked in and writes nothing; an unpaid ticket is refused; the public read returns no email or phone of other attendees; CSV escapes formula characters and withholds money without revenue read.",
+   "proof_level": "L5",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-26"
+   ]
+  },
+  {
+   "id": "KP2-TICKET-PAGE-WEB",
+   "title": "Ticket page with a QR code at the registration link",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-TICKET-CHECKIN-SERVER",
+    "KP2-EVENTS-PUBLIC-WEB"
+   ],
+   "decisions": [
+    "D-303"
+   ],
+   "existing_state": "none: no ticket page; the qrcode package is already a web dependency (apps/web/package.json:42).",
+   "scope": "A page for the registration token under the portal: event, time, place, one QR per ticket (rendered in the browser from the ticket token), status, and the receipt link when paid. Works offline once opened.",
+   "definition_of_done": "RED: no page. GREEN: component tests: confirmed shows QRs; pending shows 'not paid yet' and the pay link, no QR; refunded shows no QR; unknown token is the common not-found.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-26"
+   ]
+  },
+  {
+   "id": "KP2-EVENTS-OWNER-WEB",
+   "title": "Owner side of events inside 'Your page': link name, registrations with filters, scan to check in, export",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "M",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-TICKET-CHECKIN-SERVER",
+    "KP2-OWNER-SECTIONS-WEB",
+    "NAV-B-HIDE"
+   ],
+   "decisions": [
+    "D-150",
+    "D-234"
+   ],
+   "existing_state": "partial: /app/events list, new, detail and edit pages exist (apps/web/src/app/app/events/**) under Marketing in the nav (apps/web/src/lib/nav-config.ts:358) and are on the v1 hide list; they manage tiers and attendees by hand and have no scan, no registration view and no export.",
+   "scope": "Events appears in Your page for a business with the Events section on (the old Marketing entry forwards). Event form gains the link name with a live check; the detail page gains Registrations (filter by status and payment, money columns only with revenue read), Check in (camera scan of the ticket QR or typed code), Export CSV, and Copy link / QR for the public event page.",
+   "definition_of_done": "RED: no scan or registrations view. GREEN: component tests for filters, the scan result states (ok, already in, not paid, not this event), money hidden without revenue read, and the forward from the old address; e2e-mocked check-in at 375px.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-23",
+    "KP-26",
+    "KP-33"
+   ]
+  },
+  {
+   "id": "KP2-OFFERS-SCHEMA-SERVER",
+   "title": "Offers the business chooses to show: a title, picture, target and dates on a promo code, with owner routes and a public read",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "migration",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-IA-DESIGN",
+    "KP2-PORTAL-SECTIONS-SERVER"
+   ],
+   "decisions": [
+    "D-303",
+    "D-304"
+   ],
+   "existing_state": "partial: PromoCode (packages/db/prisma/schema.prisma:6832-6853) holds code, type, value, minimum, uses and dates, with owner CRUD (apps/server/src/modules/site/site.controller.ts:478-520) and validation at store checkout only. A storefront banner lives in the config JSON (apps/web/src/app/book/[slug]/page.tsx:1486-1510). There is no public list of offers and KP-27's PortalPromo table does not exist.",
+   "scope": "Extend PromoCode rather than add a second promo table: title, description, imageUrl, showOnPortal (false by default), targetType (PORTAL, SERVICE, PRODUCT, EVENT, TICKET_TIER) and targetId, featured. Owner routes accept and validate them (target must belong to the business). GET /site/storefront/public/:slug/offers (rate limited) lists only active, in-date, showOnPortal offers with uses left: title, description, picture, target, end date and the code. A code not marked showOnPortal is never listed. The portal block's offers flag follows.",
+   "definition_of_done": "RED: no public offers read. GREEN: real-database tests: a hidden, expired, used-up or other-tenant code never appears; a foreign target id is refused; the migration is additive and existing promo tests pass unedited.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-27"
+   ]
+  },
+  {
+   "id": "KP2-PROMO-ALL-CHECKOUTS-SERVER",
+   "title": "A promo code applies to a booking and to a ticket registration, not only to a store order, through one validation",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-OFFERS-SCHEMA-SERVER",
+    "KP2-EVENTS-REGISTER-SERVER"
+   ],
+   "decisions": [
+    "D-304",
+    "D-13"
+   ],
+   "existing_state": "partial: PromoCodeService validates and StoreOrderService applies a code to a store order with the use counted (apps/server/src/modules/site/promo-code.service.ts; store-order.service.ts calculateOrderTotals); validate-promo is behind the store checkout gate (site.controller.ts:330-356). A booking or ticket cannot take a code.",
+   "scope": "One PromoCodeService entry used by the three doors: checks the target (a SERVICE code does not discount a product), dates, minimum, and counts the use in the same transaction as the booking invoice or registration; the discount is a line on the invoice so the paid door and the ledger see it. The store checkout gate is unchanged: a code for products still needs store checkout; a service or ticket code does not.",
+   "definition_of_done": "RED: real-database test: a booking POST with a valid service code is charged in full. GREEN: the discount appears on the booking and ticket invoices; max uses holds under concurrency; a wrong-target or expired code is refused with a plain reason before any write; store validate-promo behaviour is byte-identical (compat pin).",
+   "proof_level": "L5",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-30",
+    "KP-29"
+   ]
+  },
+  {
+   "id": "KP2-OFFERS-WEB",
+   "title": "Offers on the portal and in 'Your page': cards the customer can claim, and the form the owner fills",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "M",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-OFFERS-SCHEMA-SERVER",
+    "KP2-PROMO-ALL-CHECKOUTS-SERVER",
+    "KP2-PORTAL-HOME-WEB",
+    "KP2-OWNER-SECTIONS-WEB"
+   ],
+   "decisions": [
+    "D-303",
+    "D-328"
+   ],
+   "existing_state": "partial: the owner's promo codes panel (apps/web/src/app/app/store/components/promos-panel.tsx) and the customer's promo code box in the cart exist; there are no offer cards.",
+   "scope": "Customer: an Offers section with cards (featured first), each with its end date and 'Use this offer', which opens the target (service, product, event) with the code carried into the booking, cart or registration form and shown as applied only after the server validates it. Owner: the promo panel gains title, picture, target picker, dates, 'Show on my page' and featured.",
+   "definition_of_done": "RED: no Offers section. GREEN: component tests: expired and hidden offers never render; claiming carries the code to each of the three forms; a refused code shows the server's reason; the owner form cannot pick another business's target; 375px.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-28",
+    "KP-29"
+   ]
+  },
+  {
+   "id": "KP2-OFFER-TRACKING-SERVER",
+   "title": "Count offer views, claims and paid conversions without a new tracking channel",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "depends_on": [
+    "KP2-OFFERS-WEB"
+   ],
+   "decisions": [
+    "D-234"
+   ],
+   "existing_state": "partial: PromoCode.currentUses counts store uses; the storefront event allow-list has five types and none for offers (apps/server/src/modules/site/site.service.ts ALLOWED_EVENT_TYPES); PublicEventsService ingests visitor events (apps/server/src/modules/public-events).",
+   "scope": "Add offer_view and offer_claim to the allowed public event types with the offer's public key; record a conversion when a booking, order or registration that used the code is paid (from the paid door, not from the browser). An owner read returns views, claims and paid conversions per offer; revenue figures need revenue read.",
+   "definition_of_done": "RED: no event type for offers; conversions are not derivable for bookings. GREEN: real-database tests: events for an unknown offer key are dropped; a conversion is written once per paid invoice; the owner read hides money without revenue read; the ingest stays one statement per event.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-30"
+   ]
+  },
+  {
+   "id": "KP2-CLIENT-ACCOUNT-SERVER",
+   "title": "The client-portal link answers the customer's own bookings, orders, invoices and receipts as token links, nothing else",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-BOOKING-TOKEN-SERVER",
+    "KP2-ORDER-RECEIPT-LINK-SERVER",
+    "S3-HD-SUBJECT-RIGHTS"
+   ],
+   "decisions": [
+    "D-374",
+    "D-379",
+    "D-375"
+   ],
+   "existing_state": "partial: PortalAccess (packages/db/prisma/schema.prisma:10801-10822) grants a contact a token with per-area settings; owner routes mint and revoke it (apps/server/src/modules/portal/portal.controller.ts:28-66); GET /portal/validate answers businessId, contactId and settings (portal.controller.ts:84-92); PortalContentService builds the contact's orders, bookings and invoices (portal-content.service.ts) but no route serves it (BUILD-MAP M38).",
+   "scope": "GET /portal/account?token= (rate limited by address and by token): for a live, unexpired, enabled access, the areas its settings allow: bookings (with their booking tokens), orders (tracking tokens), invoices (payment-link tokens, minted when missing), receipts. Projection only: no ids, no other contact, no internal notes. validate stops returning businessId and contactId to the anonymous caller. Access counts are written at most once per window.",
+   "definition_of_done": "RED: real-database test: no content route; validate returns internal ids to anyone holding a token. GREEN: a token sees only its contact's rows in its business (two-tenant, two-contact control); a disabled, expired or revoked token is the common not-found; an area switched off is absent; every item is reachable only by its own token; 429 past the limit.",
+   "proof_level": "L5",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-16",
+    "KP-34"
+   ]
+  },
+  {
+   "id": "KP2-CLIENT-ACCOUNT-WEB",
+   "title": "The /portal/<token> page the app already hands out: 'My account' for a customer",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KP2-CLIENT-ACCOUNT-SERVER",
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-303"
+   ],
+   "existing_state": "none: the app copies `${origin}/portal/${token}` for the owner to send (apps/web/src/app/app/portal/page.tsx:119) and no page exists at that address, so every link sent so far opens a not-found page.",
+   "scope": "apps/web/src/app/portal/[token]/page.tsx: the business header, then the customer's upcoming bookings, orders, unpaid invoices (each opening its own token page) and receipts, with Book again and Contact linking the portal home. No sign-in. A dead link says so and offers Contact.",
+   "definition_of_done": "RED: the address is a 404. GREEN: component tests for each area on and off, empty, expired link and offline; no id appears in the DOM or in a link; e2e-mocked spec at 375px from link to receipt.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-16",
+    "KP-34"
+   ]
+  },
+  {
+   "id": "KP2-JOURNEY-EVENTS-OFFERS",
+   "title": "Live journey: buy a ticket with an offer, get checked in, and see it all in 'My account'",
+   "phase": 7,
+   "phase_reason": "Phase 7: a capability the Stage 2 beta scope does not need (D-381 limits the beta to commercial and operational records); it adds a new public money or personal-data surface, so it follows the beta and rides with the Stage 3 privacy work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "test",
+   "lane": "both",
+   "size": "M",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-EVENTS-PUBLIC-WEB",
+    "KP2-TICKET-PAGE-WEB",
+    "KP2-EVENTS-OWNER-WEB",
+    "KP2-OFFERS-WEB",
+    "KP2-CLIENT-ACCOUNT-WEB",
+    "KP2-OFFER-TRACKING-SERVER"
+   ],
+   "decisions": [
+    "D-378",
+    "D-331"
+   ],
+   "existing_state": "none.",
+   "scope": "A Playwright spec in the e2e-live journeys job on a synthetic tenant: publish an event with a free and a paid tier, show an offer, register through the portal with the offer, pay in the provider sandbox, open the ticket, check in by token as a member, refund and see the place return; the customer's account link lists the ticket invoice and receipt.",
+   "definition_of_done": "RED: fails on main. GREEN: passes live in both variants with no exemption; KP2-LINK-COMPAT-PINS and KP2-JOURNEY-PORTAL-BETA pass unedited.",
+   "proof_level": "L6",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-24",
+    "KP-25",
+    "KP-26",
+    "KP-29",
+    "KP-30"
+   ]
+  },
+  {
+   "id": "KP2-PAYMENT-STATUS-VOCAB",
+   "title": "One typed payment-state vocabulary for bookings, orders and registrations, pinned by a census",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-EVENTS-SETTLE-SERVER"
+   ],
+   "decisions": [
+    "D-13",
+    "D-112"
+   ],
+   "existing_state": "not done: Booking.paymentStatus is a free string documented as UNPAID, DEPOSIT_PAID, PAID (packages/db/prisma/schema.prisma:3879); MarketplaceOrder.paymentStatus is a free string defaulting to UNPAID (schema.prisma:5913); invoices have their own status. KP-19's five-value enum has no DEPOSIT_PAID and no PARTIALLY_REFUNDED (D-121), so it cannot be adopted as written.",
+   "scope": "A shared type and helpers (one module) listing the values each record may hold and the allowed moves; writers use the helpers; a census test fails on a string literal written to a paymentStatus column outside them. No value is renamed and no data is migrated unless a census of production values (owner-run, read-only) shows strays, in which case a separate dry-run script is proposed.",
+   "definition_of_done": "RED: the census lists today's literal writers. GREEN: every writer goes through the helpers; an illegal move is refused in unit tests; the customer pages map each value to its words in one place; existing money suites and Release 0 pass unedited.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-19"
+   ]
+  },
+  {
+   "id": "KP2-TXN-LEDGER-DECISION",
+   "title": "Owner ruling: retire the separate 'portal transaction ledger' in favour of the invoice as the one receipt record",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "decision",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-CLIENT-ACCOUNT-SERVER"
+   ],
+   "decisions": [
+    "D-77",
+    "D-112",
+    "D-127",
+    "D-13"
+   ],
+   "existing_state": "conflict: KP-20 adds a PortalTransaction table with Float amounts and its own receipt number and token. Since v1, every paid booking, order, quick sale and ticket goes through one paid door that writes the invoice, payment and ledger posting (D-77, D-112, D-127), receipts are Receipt rows and token pages on the invoice (packages/db/prisma/schema.prisma:5124; apps/server/src/modules/commerce/commerce.controller.ts:1981), and money is moving to Decimal.",
+   "scope": "Recommend retiring KP-20: the customer's list of transactions is the read built in KP2-CLIENT-ACCOUNT-SERVER over the real records; no second money table. Alternative: a read-only database view for reporting.",
+   "definition_of_done": "RED: KP-20 is still listed as wanted. GREEN: a D-number retires or re-scopes it and docs/keyportal-issues/KP-20 carries a superseded note.",
+   "proof_level": "L1",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-20"
+   ]
+  },
+  {
+   "id": "KP2-CATALOG-SINGLE-READ-WEB",
+   "title": "The customer page reads services and products once, from the storefront answer",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "depends_on": [
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-185"
+   ],
+   "existing_state": "partial: the page reads the storefront answer and then asks three more routes for the same lists (apps/web/src/app/book/[slug]/page.tsx:382 and 428-430: bookings public services, staff, and commerce public products) and merges them in the browser, the duplication KP-14 set out to remove.",
+   "scope": "Services and products come only from GET /site/storefront/public/:slug; staff stays its own read (it is not in the answer). The browser-side merge is deleted.",
+   "definition_of_done": "RED: a test counts four catalogue requests on load. GREEN: two (storefront, staff); the listed-products rule and the product-gate tests pass unedited; a product not added to the store never renders.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-14"
+   ]
+  },
+  {
+   "id": "KP2-CATALOG-LISTING-DEPRECATE-SERVER",
+   "title": "Mark the two older public product listings deprecated and pin that the web no longer calls them",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "depends_on": [
+    "KP2-CATALOG-SINGLE-READ-WEB"
+   ],
+   "decisions": [
+    "D-185",
+    "D-376"
+   ],
+   "existing_state": "not done: two public product routes exist beside the storefront answer (apps/server/src/modules/catalog/catalog.controller.ts:29 and apps/server/src/modules/commerce/commerce.controller.ts:315), both projected and rate limited by V1-23.",
+   "scope": "Add a Deprecation response header and a counted log line to both; a static test fails if apps/web references either path; record a removal date in the API notes. They keep answering (outside callers and the widgets may use them) and keep every existing gate.",
+   "definition_of_done": "RED: no header; the web references one of them. GREEN: header present, static test green, projection and listed-only tests unedited.",
+   "proof_level": "L3",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-15"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-SEO-WEB",
+   "title": "Search and share data for the portal: canonical address, local-business data, per-section titles",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "depends_on": [
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-303",
+    "D-376"
+   ],
+   "existing_state": "partial: generateMetadata sets title, description and share image (apps/web/src/app/book/[slug]/layout.tsx:44-83); structured data is Organization, Product and BreadcrumbList (book/[slug]/components/structured-data.tsx:21-96). No canonical link, no LocalBusiness type with hours and address, no per-section or per-event metadata.",
+   "scope": "Canonical /book/<slug>; LocalBusiness data from the business's real address and hours only (nothing invented, D-303); Event data on event pages; titles per section. Token pages (order, booking, invoice, ticket, account) are noindex and send no referrer.",
+   "definition_of_done": "RED: no canonical; token pages lack noindex. GREEN: metadata tests per route; a business with no address emits no address field; every token page carries noindex and a no-referrer policy.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-5"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-PAUSE-PREVIEW-SERVER",
+   "title": "A paused state for the customer page, and an owner preview link for a page that is not public",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "depends_on": [
+    "KP2-PORTAL-SECTIONS-SERVER"
+   ],
+   "decisions": [
+    "D-304"
+   ],
+   "existing_state": "partial: Business.storeEnabled (packages/db/prisma/schema.prisma:590) is the only switch; off means 404 everywhere (apps/server/src/modules/site/site.service.ts:169). There is no 'paused' answer and no way to see the page before turning it on; the retired builder has a preview token route (apps/web/src/app/site/preview/[token]/page.tsx).",
+   "scope": "Keep storeEnabled as the gate. Add an owner-set pause note (a short text) returned with a 'paused' flag in place of the payload while off, so the page can say 'temporarily unavailable' with contact details the owner chose to keep visible; add a short-lived preview token (storefront write to mint, 30 minutes, one business) that lets the storefront read answer while off. Checkout and booking POSTs stay refused while off, preview or not.",
+   "definition_of_done": "RED: off is an indistinguishable 404 and cannot be previewed. GREEN: real-database tests: paused answers only the note and chosen contact fields; the preview token reads the payload but every POST still 404s; an expired or other-business token is refused; a deleted business is still a plain 404.",
+   "proof_level": "L5",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-9",
+    "KP-10"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-PAUSE-PREVIEW-WEB",
+   "title": "'Temporarily unavailable' page for a paused portal, and Preview from 'Your page'",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "depends_on": [
+    "KP2-PORTAL-PAUSE-PREVIEW-SERVER",
+    "SWP-STORE-PUBLIC-POLISH",
+    "SWP-STORE-FRAME"
+   ],
+   "decisions": [
+    "D-303"
+   ],
+   "existing_state": "partial: SWP-STORE-PUBLIC-POLISH makes an offline store say 'temporarily unavailable' instead of 'Page Not Found'; the in-app preview is an iframe that production headers blank (SWP-STORE-FRAME).",
+   "scope": "The paused page shows the owner's note and kept contact details. Your page gets Preview, which opens the customer page with the preview token and a banner 'Preview: only you can see this'.",
+   "definition_of_done": "RED: no preview of a switched-off page. GREEN: component tests: paused page, preview banner, no checkout or booking button active in preview, expired preview returns to Your page.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-9",
+    "KP-10"
+   ]
+  },
+  {
+   "id": "KP2-OWNER-OVERVIEW-SERVER",
+   "title": "One owner read of portal activity: bookings, orders, registrations and payments for a period, with recent items",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "depends_on": [
+    "KP2-EVENTS-SETTLE-SERVER"
+   ],
+   "decisions": [
+    "D-100",
+    "D-234"
+   ],
+   "existing_state": "partial: PresenceOverviewService (apps/server/src/modules/site/presence/presence-overview.service.ts) and the store order summary (site.controller.ts:398-405) answer parts; nothing counts registrations or joins the three.",
+   "scope": "Extend the existing overview read with counts for the last 30 days per door and the ten latest items (type, when, customer name, status). Money totals and amounts only with revenue read; names only with crm read.",
+   "definition_of_done": "RED: no registrations count; the three are separate reads. GREEN: real-database tests: counts match seeded rows; a member without revenue read gets no money key; other-tenant rows never counted.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-32",
+    "KP-33"
+   ]
+  },
+  {
+   "id": "KP2-OWNER-OVERVIEW-WEB",
+   "title": "'Your page' overview shows portal status, activity and quick actions; customers can be filtered by the door they came through",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "M",
+   "priority": "P3",
+   "depends_on": [
+    "KP2-OWNER-OVERVIEW-SERVER",
+    "KP2-OWNER-SECTIONS-WEB",
+    "SALES-ORDERS-TAB",
+    "KP2-CONTACT-SOURCE-TAGS"
+   ],
+   "decisions": [
+    "D-150",
+    "D-234"
+   ],
+   "existing_state": "partial: overview-mode.tsx, dashboard-kpis.tsx, orders-panel.tsx and customers-panel.tsx exist under apps/web/src/app/app/store/components; /app/presence has bookings and orders pages; there is no single activity view, no tickets view and no source filter.",
+   "scope": "The overview shows whether the page is on, paused or off, the 30-day counts, the latest ten items linking to their records, and quick actions (add service, add product, create event, create offer, share link). The customers panel filters by booking, order, QR campaign or event and exports CSV for a member with crm read. No new nav item: this stays the Your page hub.",
+   "definition_of_done": "RED: no activity feed or source filter. GREEN: component tests for each state, money hidden without revenue read, filter and export; no second 'KeyPortal' entry in nav-config (a static test).",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-31",
+    "KP-32",
+    "KP-33",
+    "KP-34",
+    "KP-35"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-EMBED-WEB",
+   "title": "An embeddable portal widget for the business's own website",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "depends_on": [
+    "SWP-STORE-FRAME",
+    "KP2-PORTAL-HOME-WEB"
+   ],
+   "decisions": [
+    "D-383"
+   ],
+   "existing_state": "partial: /widgets/booking/<slug> and /widgets/cart/<slug> exist (apps/web/src/app/widgets) and SWP-STORE-FRAME sets which routes other sites may frame; the widget embed panel hands out their snippets. There is no widget for the whole portal (a KP post-MVP item).",
+   "scope": "A /widgets/portal/<slug> page that renders the portal sections in the widget frame and reports its height, with the same server gates; the embed panel offers its snippet. Payment still opens the token pay page at the top level, never inside the frame.",
+   "definition_of_done": "RED: no route. GREEN: component test in a frame; the pay step breaks out of the frame; the full /book page still refuses framing by other sites.",
+   "proof_level": "L4",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": [
+    "KP-2"
+   ]
+  },
+  {
+   "id": "KP2-PORTAL-L6-GATE",
+   "title": "Stage 4 evidence for KeyPortal: every portal capability proven live, every old link still working",
+   "phase": 8,
+   "phase_reason": "Phase 8: convergence and clean-up with no beta dependency; the V2 plan places KeyPortal in the Stage 4 gate (V2-BETA-CONVERGENCE-PLAN.json:280).",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": "H2-S4-SCOPE-KEYPORTAL-R2R3",
+   "engines": [],
+   "kernels": [],
+   "kind": "gate",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P2",
+   "depends_on": [
+    "KP2-JOURNEY-PORTAL-BETA",
+    "KP2-JOURNEY-EVENTS-OFFERS",
+    "KP2-PAYMENT-STATUS-VOCAB",
+    "KP2-TXN-LEDGER-DECISION",
+    "KP2-CATALOG-LISTING-DEPRECATE-SERVER",
+    "KP2-PORTAL-SEO-WEB",
+    "KP2-PORTAL-PAUSE-PREVIEW-WEB",
+    "KP2-OWNER-OVERVIEW-WEB",
+    "KP2-PORTAL-EMBED-WEB",
+    "H2-S4-STAGE-GATE"
+   ],
+   "decisions": [
+    "D-383",
+    "D-345",
+    "D-378"
+   ],
+   "existing_state": "none: the Stage 4 gate names KeyPortal with no packet list (V2-BETA-CONVERGENCE-PLAN.json:280); H2-S4-STAGE-GATE checks kernels and mission tests only.",
+   "scope": "A gate record and spec: the seven capabilities of D-383 (book, order, pay, register, buy a tier, claim an offer, get a receipt) each name the live journey step that proves them; KP2-LINK-COMPAT-PINS is green; each KP issue is closed as done, superseded or retired with its evidence. H2-S4-STAGE-GATE reads this record for the KeyPortal term of the gate.",
+   "definition_of_done": "RED: the Stage 4 gate cannot fail on KeyPortal. GREEN: the gate spec fails when any of the seven capabilities lacks a passing live step or any compat pin is red, and passes at the head with the KP table attached.",
+   "proof_level": "L6",
+   "confidence": "provisional",
+   "beta_businesses": [],
+   "status": "todo",
+   "source_kp": []
   }
  ]
 }
