@@ -41,6 +41,8 @@
     "R0-SEC-04 SEC03-1 closure (R0-09 landed): PATCH /identity/businesses/:id cannot finish onboarding (D-11) the owner's PATCH of a profile field still applies (200); an onboardingComplete: true beside it is dropped and the genome gate input stays unset",
     "R0-SEC-04 SEC03-1 closure (R0-09 landed): PATCH /identity/businesses/:id cannot finish onboarding (D-11) on the business the owner completed, no one's {onboardingComplete: false} un-completes it (403 for STAFF and the settings:write ADMIN, dropped for the owner), so /complete does not run again",
     "R0-SEC-04 SEC03-2: concurrent POST /complete from the owner completes once three simultaneous /complete calls: all answer complete, exactly one is not alreadyComplete, and one onboarding_completed row, one disclaimer acceptance and zero demo rows are written (D-157)",
+    "V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is still mirroring into the blueprint with no blueprint row yet, both seed behind a third seed that commits first: the PATCH answers 200, /complete answers 201 and records its completion, and the business has one blueprint row",
+    "V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is still mirroring into the blueprint with the blueprint row there, the mirror's write is ordered before /complete's: the stored legal disclaimer acceptance is the one /complete recorded and the mirror's tagline is still in the blueprint's identity",
     "characterization — the non-AI genome editor path (PATCH /blueprint) after PATCH /blueprint with founder, business and market fields, /complete succeeds and no AI was used"
   ]
 }

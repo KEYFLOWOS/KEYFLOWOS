@@ -1417,16 +1417,11 @@ EXTRACTED: archetype=service_provider`;
       if (blueprint.legalProfile?.disclaimerAcceptedAt) return null;
 
       const disclaimerAcceptedAt = new Date().toISOString();
-      await this.blueprint.updateBlueprint(
-        businessId,
-        {
-          legalProfile: {
-            ...(blueprint.legalProfile || {}),
-            disclaimerAcceptedAt,
-          },
-        },
-        tx,
-      );
+      // Only the key this sets (V1-FU-BLUEPRINT-LOST-UPDATE): updateBlueprint
+      // merges it over the legal profile it reads under the row lock. The
+      // profile read above is unlocked, so copying it into the patch would
+      // write its values over a change another writer committed since.
+      await this.blueprint.updateBlueprint(businessId, { legalProfile: { disclaimerAcceptedAt } }, tx);
       return disclaimerAcceptedAt;
     } catch (err: any) {
       this.logger.warn(`Failed to record legal disclaimer acceptance: ${(err as Error).message}`);
