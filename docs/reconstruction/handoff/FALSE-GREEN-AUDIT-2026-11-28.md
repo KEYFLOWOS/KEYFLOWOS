@@ -1,5 +1,8 @@
 # False-green audit, 2026-11-28 (D-331)
 
+> Status at `dd6fdb05a` (2026-12-02): a dated record. The three FG-SEC findings below are fixed on main (P281 and the follow-up rows); the `it.fails` cases were flipped. Read this file as history, not as open issues.
+
+
 Owner directive D-331: "no false green anywhere". Four independent read-only audits of origin/main `c950dd11`, plus a
 GitHub settings audit (D-332). This file is the record. Each finding below is a board row on `coord/board`, and each
 is launch-track and blocking (D-331 item 4). Rows marked **server** belong to the server lane (D-297). All other rows

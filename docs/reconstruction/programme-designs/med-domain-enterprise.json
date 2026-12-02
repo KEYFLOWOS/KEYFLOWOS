@@ -1010,7 +1010,7 @@
    "engine": "8 Procurement",
    "capability": "Purchase orders",
    "level": "IMPLEMENTED",
-   "evidence": "PurchaseOrder (packages/db/prisma/schema.prisma:6058); any member can create one (ledger FU-L-042).",
+   "evidence": "PurchaseOrder (packages/db/prisma/schema.prisma:6058); module scope missing on create (ledger FU-L-042).",
    "tests": "apps/server/test/marketplace-routing-concurrency, census-marketplace (real DB, scope only)",
    "hidden_in_v1": "procurement",
    "packets": [

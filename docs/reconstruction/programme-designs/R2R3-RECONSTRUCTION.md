@@ -120,7 +120,7 @@ packet), **board** (row), **KP2** (`KEYPORTAL-PACKETS.json`), **ruled** (a rulin
 |---|---|---|---|---|
 | D1 | publicListing settings toggle | `docs/reconstruction/EXECUTION-PLAN-001.md:92`, `:127` | the owner's switch for D-376 | **NOT COVERED** (the board lists it only as an owner decision) |
 | D2 | Referral link email | EXECUTION-PLAN-001.md:92; `apps/server/src/modules/site/customer-referral.service.ts:21` | D-301's emailed link has no template | **NOT COVERED** |
-| D3 | Order-token re-mint | EXECUTION-PLAN-001.md:92 | replace old guessable order tokens on request | **NOT COVERED** |
+| D3 | Order-token re-mint | EXECUTION-PLAN-001.md:92 | replace an older-format order link with a random one on request | **NOT COVERED** |
 | D4 | Deleted storefronts | EXECUTION-PLAN-001.md:92 | a deleted business's public page | **NOT COVERED** |
 | D5 | Five more follow-ups: documents tab scope maps, two SSE routes, shortcut overlay, finance UI for STAFF, fixture-prefix race | EXECUTION-PLAN-001.md:92-93 | from the 2026-11-30 RETURNs | **NOT COVERED** as named rows (the SSE routes may be board P314 and P315) |
 | D6 | "sw.js" item | `V2:356`; PP `H1-S1-SWJS-HARDENING` says no record names it | service worker hardening | Pointer found: `docs/OPEN_GAPS_2026-08-09.md:10-28` (cache names are bumped by hand; still true at `apps/web/public/sw.js:23-28`). Give this to `H1-S1-SWJS-HARDENING`; it also answers D-383 (D) |

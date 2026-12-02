@@ -161,7 +161,7 @@ Rulings applied: D-388 (a configurable profile, never special-cased code), D-392
 
 | Capability | Level | Evidence on main | Tests | Hidden in v1 | Packets |
 |---|---|---|---|---|---|
-| Purchase orders | IMPLEMENTED | PurchaseOrder (packages/db/prisma/schema.prisma:6058); any member can create one (ledger FU-L-042). | apps/server/test/marketplace-routing-concurrency, census-marketplace (real DB, scope only) | procurement | FU-L-042 (todo); FU-L-044 (todo); H1-E4-ENFORCE-PROCUREMENT (todo) |
+| Purchase orders | IMPLEMENTED | PurchaseOrder (packages/db/prisma/schema.prisma:6058); module scope missing on create (ledger FU-L-042). | apps/server/test/marketplace-routing-concurrency, census-marketplace (real DB, scope only) | procurement | FU-L-042 (todo); FU-L-044 (todo); H1-E4-ENFORCE-PROCUREMENT (todo) |
 | Supplier quotes and comparison | ABSENT | ProcurementRequest (packages/db/prisma/schema.prisma:10387) is AI-generated package ideas, not supplier quotes. | - | procurement | MD-PROC-SUPPLIER-QUOTES-SERVER (new) |
 | Approval chains for purchases | DESIGNED | Packet defined; not built. | - | procurement | H1-E4-ENFORCE-PROCUREMENT (todo) |
 | Supplier evaluation | ABSENT | No supplier score. | - | - | MD-PROC-SUPPLIER-QUOTES-SERVER (new) |
