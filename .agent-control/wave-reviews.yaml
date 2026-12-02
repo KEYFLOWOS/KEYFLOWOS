@@ -1,16 +1,17 @@
-wave_branch: "wave/v1-wave-m201"
-reviewed_head: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
+wave_branch: "wave/v1-wave-m205"
+reviewed_head: "61318ce02e76a4929fc1a264d5c3b4db5a2a8ae7"
 control_room_issue: 273
 packets:
-  - "DOCS-P19-LAND"
+  - "V1-FU-M202-FOLLOWUPS"
+  - "V1-BOOKING-CANCEL-TRUTH"
 return_comments:
-  - 7355467877
+  - 7360455153
 reviews:
-  - reviewer_id: "claude-wave-m201-correctness"
+  - reviewer_id: "claude-wave-m205-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
-  - reviewer_id: "claude-wave-m201-public-safety"
+    reviewed_sha: "61318ce02e76a4929fc1a264d5c3b4db5a2a8ae7"
+  - reviewer_id: "claude-wave-m205-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
+    reviewed_sha: "61318ce02e76a4929fc1a264d5c3b4db5a2a8ae7"
