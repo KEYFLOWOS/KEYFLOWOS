@@ -2015,6 +2015,21 @@
     "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
     "recommendation": "KEY-BOUNDARY-V1-CAPABILITY (Claude lane under D-350, M, P1): waits on OQ-RND-I-02; generalises the boundary and adopts one capability the owner names, landing with or before KEY-TOOL-DOMAIN-HIDE, with amended Release 0 titles; fallback (iii), a dormant boundary with retitled cases"
    }
+  },
+  {
+   "id": "FU-L-103",
+   "title": "Web error reporting re-cut (sweep S3, old P323): the web Sentry setup never runs; re-cut from main with replay off and web-side scrubbing, shipped with no DSN until OQ-RND-H-01 is answered",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-H-HYGIENE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-H-HYGIENE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "WEB-ERROR-REPORTING-RECUT (web, S, P2): RED, the web client initialises no error reporting on main; GREEN, initialised behind an absent-DSN no-op with replay off and scrubbing on; DSN set by the owner only after OQ-RND-H-01"
+   }
   }
  ],
  "owner_queue": [
@@ -2680,7 +2695,7 @@
   {
    "id": "OQ-R0-PREFIX",
    "question": "Release 0 live spec builds its test prefix from the millisecond with no worker number, so the phone and desktop workers can collide and fail. Fix by adding the worker index to the prefix (an edit to Release 0 evidence), or run that CI step with one worker?",
-   "default": "edit the prefix to include the worker index, as the journey helpers have done since 2026-11-13; no assertion changes",
+   "default": "Moot: RND-D runs Release 0 with --workers=1 (E2E-LIVE-VISIBLE), so no test-prefix or evidence edit is needed. Close once that packet lands.",
    "blocking": [],
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
    "status": "open"
@@ -2688,7 +2703,7 @@
   {
    "id": "OQ-PRODUCT-TAX",
    "question": "Journey B1 expects a per-product tax setting, but products have no tax field. Add a per-product tax rate (default: the business rate), or drop the expectation from the journey?",
-   "default": "add a per-product tax rate defaulting to the business rate (needed for VAT-exempt items and mixed carts)",
+   "default": "One tax rate per document in v1 (what the server does today); a per-product rate goes to V1+ with the accountant's answer to D-164. Changed 2026-12-02 from the earlier per-product default after RND-E R&D (D-398); RND-E question 1 is this question.",
    "blocking": [],
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
    "status": "open"
