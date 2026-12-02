@@ -21,28 +21,36 @@ Gaps in this record:
 ## 0. Summary
 
 1. **FU-L-025's premise is refuted. Sweep wave S3 has a record, and its work is not on main.**
-   - D-383 (D) says: wait for a pointer to sweep wave S3, and retire it in writing only if there is none
-     (PROGRAMME-PLAN-001 `H1-Q11`).
-   - The pointer is the Claude lane's own sweep plan, #273 7268687162 (2026-11-30). Its wave table reads "S3 deps /
-     monitoring | P323 | 20 files". P378 was held back behind a CONTRADICTION.
+   - D-383 (D) says: wait for **the server lane's** pointer; retire in writing if there is none. PROGRAMME-PLAN-001
+     records the answer to `H1-Q11` as "ruled (D-383): wait for the server lane; retire in writing if no record".
+   - The server lane gave no pointer. The record found is the Claude lane's own sweep plan, #273 7268687162
+     (2026-11-30). Its wave table reads "S3 deps / monitoring | P323 | 20 files". P378 was held back behind a
+     CONTRADICTION.
+   - The conclusion still holds: `H1-Q11`'s recorded answer turns on whether a record exists ("retire in writing if no
+     record"), not on which lane wrote it. A record exists, so S3 is not retired.
    - P323 (FU-WEB-SENTRY-NEVER-INIT: the web's Sentry setup never runs) is `returned` on the board. Its branch
      `pkt/V1-FU-WEB-SENTRY-NEVER-INIT` (`2e43e1c4c`, R5, never reviewed) is not merged and is 502 commits behind main.
      No commit subject on main names P323 or P378. Every other sweep packet (P240, P241, P262, P270, P338, P348, P31,
      P347, P243, P319, P371, P327, P339) has commits on main.
    - Neither P323 nor P378 is in `WORK-LEDGER.json`, `PROGRAMME-PLAN-001.json` or `V1-PLAN-RECUT.json`.
    - So "retire" would drop a launch-track web gap that is still open: on main, `apps/web` has
-     `sentry.*.config.ts` but no `instrumentation.ts`, no `instrumentation-client.ts` and no `withSentryConfig`.
+     `sentry.*.config.ts` but no `instrumentation.ts`, no `instrumentation-client.ts` and no `withSentryConfig`. The
+     server already has a basic scrubber (`core/sentry/sentry.module.ts:15-33`: three headers and two body keys); only
+     the web scrubber is missing from main.
    - The same comment chain answers the other half of `H1-Q11`: the "sw.js" item is "`sw.js` cache busting" in the
-     owner's approval, #273 7267860888. RND-F already folds that into H1-S1-SWJS-HARDENING.
+     owner's approval, #273 7267860888. RND-F already folds that into H1-S1-SWJS-HARDENING, whose `scope` already
+     cites that comment; only its `existing_state` is stale.
    - Recommendation:
      - answer `H1-Q11` in writing inside the plan's own reconcile packet, H1-S1-SWEEP-RECONCILE (no new docs packet);
      - re-cut P323 as a web packet;
-     - fold P378 into RND-F's dependency register (packet 5);
+     - keep P378 as its own ledger row (`rnd.cluster: RND-H-HYGIENE`): RND-F packet 5 does not cover its high runtime
+       advisories;
      - add a guard so a board row can no longer be lost when the ledger replaces the board. BOARD-REFRESH is in flight
        and would do exactly that: by a text match, about 110 open board rows are named nowhere in the ledger or the two
        plans.
 2. **FU-L-059 is confirmed and measured.** The rename touches:
-   - 19 product files with 47 named hits (the census agrees);
+   - 19 product files with 48 matching lines (outside tests, excluding the four service header comments; the census
+     counts 47 hits in 11 entries for this module);
    - 7 test files;
    - a 19-file module directory;
    - 6 REST prefixes carrying 42 handlers (30 of them writes);
@@ -60,10 +68,11 @@ Gaps in this record:
      308 the design proposed, because a cached 308 cannot be moved later and option C may move these pages again;
    - (iii) RFC 9745's `Deprecation` header carries a date (`@<epoch-seconds>`), not `true`;
    - (iv) `scripts/ci/verify-journey-maps.mjs` (gating in `ci-cd.yml`) checks that every `serverModules` and `webRoutes`
-     entry in `architecture/journeys/module-manifest.json` exists on disk, so each packet must update the manifest for
-     what it moves.
-   Two packets (server, then web) and a later alias-removal packet. The census allow-list shrinks 12/48 → 7/36 →
-   4/4 → 2/2 (entries/hits).
+     entry in `architecture/journeys/module-manifest.json`, and each journey step's `serverModule` and `webRoute`,
+     exists on disk, so each packet must update the manifest and the journey steps for what it moves.
+   Two packets (server, then web) and a later alias-removal packet. The census allow-list shrinks 12/48 → 8/36 →
+   4/4 → 2/2 (entries/hits), with the legacy prefix constant beside the middleware in `app-bootstrap.ts` and the key
+   alias in `legacy-modules.service.ts` (two files, so two entries; section 3 lists each).
 
 Verdicts: FU-L-025 refuted as worded (the record exists); the underlying gap (P323 unmerged and untracked) is
 confirmed. FU-L-059 confirmed, with four corrections to the design.
@@ -72,7 +81,7 @@ confirmed. FU-L-059 confirmed, with four corrections to the design.
 
 | Gap | What is wrong (verified) | Verdict | Packet |
 |---|---|---|---|
-| FU-L-025 | `H1-Q11` treats S3 as unrecorded; the record is #273 7268687162 (S3 = P323; P378 held back). P323's branch is unmerged; P323 and P378 are in no ledger or plan. `H1-S1-SWEEP-RECONCILE.existing_state` says "no S3 branch"; `H1-S1-SWJS-HARDENING.existing_state` says no record names the sw.js item. PROGRAMME-PLAN-001 says "Sentry scrubbing exist[s]" (the packet whose `existing_state` cites P407), but the scrubbing is only on P323's branch | Premise refuted; the gap behind it confirmed | Folded into H1-S1-SWEEP-RECONCILE; new `WEB-ERROR-REPORTING-RECUT`; P378 into RND-F #5; guard folded into BOARD-REFRESH |
+| FU-L-025 | `H1-Q11` treats S3 as unrecorded; the record is the Claude lane's own sweep plan, #273 7268687162 (S3 = P323; P378 held back). P323's branch is unmerged; P323 and P378 are in no ledger or plan. `H1-S1-SWEEP-RECONCILE.existing_state` says "no S3 branch"; `H1-S1-SWJS-HARDENING.existing_state` says no record names the sw.js item (its `scope` already cites 7267860888). `H1-BETA-OBSERVABILITY`'s `existing_state` says "Sentry scrubbing exist[s]": the server's scrub covers three headers and two body keys (`sentry.module.ts:15-33`), but the web scrubbing is only on P323's branch | Premise refuted; the gap behind it confirmed | Folded into H1-S1-SWEEP-RECONCILE; new `WEB-ERROR-REPORTING-RECUT`; P378 its own ledger row; guard folded into BOARD-REFRESH |
 | FU-L-059 | The module, its 6 REST prefixes, its key `continental_ops`, its label and 4 web pages are named after a test business (D-388) | Confirmed | `TRADE-OPS-RENAME-SERVER`, `TRADE-OPS-RENAME-WEB`, later `TRADE-OPS-ALIAS-REMOVAL` |
 
 ## 2. Evidence by gap
@@ -98,9 +107,10 @@ confirmed. FU-L-059 confirmed, with four corrections to the design.
     - `PROGRAMME-PLAN-001.json` `H1-Q11` ("Neither has a board row, branch or commit on main");
     - `H1-S1-SWEEP-RECONCILE.existing_state` ("no S3 branch and no S3 commit subject was found on main");
     - `H1-S1-SWJS-HARDENING.existing_state` ("no board row ... names a service worker change"; the record is
-      7267860888);
-    - the `existing_state` beginning "partial: admin-analytics, diagnostics and Sentry scrubbing exist" (scrubbing is
-      not on main).
+      7267860888, which the packet's `scope` already cites, so only `existing_state` is stale);
+    - `H1-BETA-OBSERVABILITY.existing_state`, beginning "partial: admin-analytics, diagnostics and Sentry scrubbing
+      exist": the web scrubbing is only on P323's branch; the server's scrub (`core/sentry/sentry.module.ts:15-33`)
+      covers three headers (`authorization`, `x-api-key`, `cookie`) and two body keys (`password`, `token`).
 - **Root cause.**
   - The sweep's wave grouping lived in one control-room comment, and its packets lived on the board.
   - When the programme moved to PROGRAMME-PLAN-001 and then to the ledger (D-391), board rows were not imported. The
@@ -109,8 +119,10 @@ confirmed. FU-L-059 confirmed, with four corrections to the design.
 - **Prior art inside.**
   - H1-S1-SWEEP-RECONCILE already exists for exactly this (docs, XS, RED: "a script check lists every returned sweep
     branch whose test files are absent from main").
-  - RND-F packet 5 `DEP-ADVISORY-REGISTER` owns advisories on main; P378's branch (`b37b5bc9e`, 502 commits behind) is
-    stale against today's lockfile.
+  - RND-F packet 5 `DEP-ADVISORY-REGISTER` owns an overrides register on main, with no live advisory read; its
+    per-advisory register is for moderate and low findings, and it keeps the high blocking level with the live check
+    left to the watchdog. P378 is about high runtime advisories on `apps/web` paths (board row), which packet 5's RED
+    and GREEN do not mention. P378's branch (`b37b5bc9e`, 502 commits behind) is stale against today's lockfile.
 - **Prior art outside.** Sentry's Next.js manual setup (the instrumentation files are what call `init`):
   <https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/>. Session Replay privacy defaults (mask
   all text):
@@ -122,7 +134,9 @@ confirmed. FU-L-059 confirmed, with four corrections to the design.
 - **Recommendation: (3).**
   - FU-L-025 folds into H1-S1-SWEEP-RECONCILE, whose table names S3 = P323 (P378 held back) and the sw.js record.
   - New packet `WEB-ERROR-REPORTING-RECUT` (section 3).
-  - P378 goes to RND-F #5: its advisories are re-measured on main there.
+  - P378 stays its own ledger row, with `rnd.cluster: RND-H-HYGIENE` and `rnd.state: needed`, rather than a fold into
+    RND-F packet 5, which as written would lose it. The row's work: re-measure P378's high runtime advisories on
+    `apps/web` paths on main, and fix each or register it with an exit.
   - The guard folds into BOARD-REFRESH.
 
 ### 2.2 FU-L-059: rename continental-ops
@@ -131,7 +145,7 @@ confirmed. FU-L-059 confirmed, with four corrections to the design.
 
   | What | Count | Where |
   |---|---|---|
-  | Product files naming it | 19 files, 47 lines | Server 10 (`app.module.ts`, `module.ts`, 6 controllers, 2 comments in `stock-lock-order.ts` and `flow-tool-registry.ts`); web 8 (4 pages, `financial-flow/page.tsx:523-526`, `inventory/page.tsx` comment, `lib/api/continental-ops.ts` with 20 calls, `app-page-routes.ts` 4 rows); shared 1 (`v1-modules.ts:324-327`) |
+  | Product files naming it | 19 files, 48 lines (matching `continental[-_ ]?ops` or "Continental operations" outside tests, excluding the four service header comments) | Server 10 (`app.module.ts`, `module.ts`, 6 controllers, 2 comments in `stock-lock-order.ts` and `flow-tool-registry.ts`); web 8 (4 pages, `financial-flow/page.tsx:523-526`, `inventory/page.tsx` comment, `lib/api/continental-ops.ts` with 20 calls, `app-page-routes.ts` 4 rows); shared 1 (`v1-modules.ts:324-327`) |
   | Test files naming it | 7 files, 23 lines | `rest-scope-census.spec.ts:3007`, `census-hidden.integration.test.ts:156` and `:639`, `sweep-inventory-storefront-scope.integration.test.ts`, `marketplace-routing-concurrency.integration.test.ts`, `v1-module-usage-count.integration.test.ts:426`, `inventory-tools.spec.ts` (comment), `nav-reachability.spec.ts:89-92` |
   | Module directory | 19 files (15 source, 4 specs) | `apps/server/src/modules/continental-ops/` |
   | REST prefixes | 6, carrying 42 handlers (30 writes, 12 reads) | delivery notes 7, dispatch 9, goods receipts 6, receipts 5, serial-warranty 9, stock counts 6. All behind `AuthGuard` and `BusinessGuard`; none public |
@@ -178,18 +192,26 @@ confirmed. FU-L-059 confirmed, with four corrections to the design.
      - Guards, scopes, the hidden-module decorator, every census and the audit label then see one route.
      - New `business_events` rows store the new prefix whichever URL was called. Old rows keep the old one, so a
        `normaliseLegacyRoute` helper is the one place a future reader maps them.
-     - This is the same contract as the design's section 4.1. If the second reader holds that D-394 ruled the array
-       form itself, packet 1 must instead teach the nine route readers array prefixes, RED first.
+     - This is the same contract as the design's section 4.1. D-394 item (13), OQ-HB-13 and OQ-RENAME-CONTINENTAL-OPS
+       rule only "renamed to `trade-ops` with old routes and keys kept as aliases", not the array mechanism, so the
+       middleware is within the ruling.
+     - `req.originalUrl` keeps the old path after the rewrite. Its two readers on main
+       (`phone-voice.controller.ts:157`, `whatsapp.controller.ts:513`) are outside this module.
+     - Packet 2's alias specs must mount `configureNestApp`, as `call-log-list-paging.integration.test.ts` does; a
+       suite that builds the app without it does not see the alias.
   2. **Web redirect.** `{ source: '/app/continental-ops/:path*', destination: '/app/trade-ops/:path*', permanent: false }`.
      This is a 307, as every redirect in the file is: `next.config.ts:116-122` explains that a cached 308 cannot be
      moved, and option C may move these pages again.
   3. **Header value.** `Deprecation` takes an RFC 9651 date (`@1767225600`), not `true`. A `Sunset` date is added when
      the removal packet is scheduled.
   4. **Journey manifest.** `verify-journey-maps.mjs:45-68` collects `apps/server/src/modules/*` and the web app routes
-     from disk and fails on a manifest entry that does not exist. Packet 1 must change `serverModules` (and the two
-     journey files' `serverModule`) in the same commit as the `git mv`. Packet 2 must do the same for `webRoutes`.
+     from disk and fails on a manifest entry that does not exist; `validateJourneyArtifacts` (around :244-249) also
+     checks each journey step's `webRoute` and `serverModule`. Packet 2 must change `serverModules` (and the two
+     journey files' `serverModule`) in the same commit as the `git mv`. Packet 3 must do the same for the manifest's
+     `webRoutes` and for the four `/app/continental-ops/*` step `webRoute`s (`continental-hvac.journey.json:29, :37,
+     :65`; `caribbean-hearing-solutions.journey.json:73`).
   Also, from the hidden-module wiring:
-  - `v1-modules.ts` routes must list both `/app/trade-ops` and `/app/continental-ops` from packet 1 until packet 2's
+  - `v1-modules.ts` routes must list both `/app/trade-ops` and `/app/continental-ops` from packet 2 until packet 3's
     redirect is live, or the old pages lose their hidden-module gating while they still render;
   - `GET .../legacy-modules` answers both keys during the window, through a `MODULE_KEY_ALIASES` read in
     `legacy-modules.service.ts`, so an open tab on the old bundle still sees the module;
@@ -206,23 +228,31 @@ confirmed. FU-L-059 confirmed, with four corrections to the design.
 
 | # | Id | Lane | Size | Gaps | RED (fails on main) | GREEN | Rulings |
 |---|---|---|---|---|---|---|---|
-| — | H1-S1-SWEEP-RECONCILE (plan packet, no new packet) | docs | XS | FU-L-025 | Its own RED (returned sweep branches whose tests are absent from main): lists P323 (and P378) today | Table: S1 to S6 with merge commits; S3 = P323, record 7268687162, open as `WEB-ERROR-REPORTING-RECUT`; P378 to RND-F #5; the sw.js record 7267860888. `H1-Q11` answered with that record (D-383 (D): no retirement, because a record exists). The four `existing_state` texts in 2.1 corrected | D-383, D-378, D-347, D-391 |
-| 1 | `WEB-ERROR-REPORTING-RECUT` (re-cut of P323) | web | S | P323 (via FU-L-025) | P323's tests ported to main: `sentry-init`, `sentry-no-dsn-noop`, `sentry-scrub*` and `sentry-*-envelope`. They fail on main: there is no instrumentation file, `init` is never called, and there is no scrubber. Plus a pin that Replay is off (main's config sets Replay with masking off) | P323's design re-cut on main (`withSentryConfig`, the two instrumentation files, one options module with the bounded scrubber, Replay off); `init` only with a DSN; at most 50 files; two reviews (R5 was never reviewed). P368 rides along if it stays in the write set; P407 stays a row | D-331, D-24, D-395; owner question 1 |
-| 2 | `TRADE-OPS-RENAME-SERVER` | both (server and shared) | M | FU-L-059 | Real HTTP on Postgres: (a) `POST /trade-ops/businesses/:id/receipts` by an owner is 201 (404 on main); (b) the old path still answers, with the same status and body plus `Deprecation` and `Link`; (c) a member without revenue write is 403 on both paths, and the hidden-module write rule holds on both; (d) a write on the old path stores `metadata.route` with the new prefix, and `normaliseLegacyRoute` maps an old row; (e) `legacy-modules` answers `trade_ops` and `continental_ops` for a business with receipts. Census ceilings lowered to 7/36 (fails on main's 12/48) | 19 files `git mv`'d to `modules/trade-ops/`; `TradeOpsModule`; the rewrite middleware and its spec in `app-bootstrap.ts`; key `trade_ops`, label "Trade operations" with the help text from the design; `v1-modules.ts` routes list both page paths; `module-manifest.json` and the journey `serverModule` fields; the server tests repointed; comments reworded in the touched files. The census entries for the module directory, class, `app.module.ts` and label go away, and one exact-file entry is added for the legacy prefix constant | D-388, D-394, D-152, D-331 |
-| 3 | `TRADE-OPS-RENAME-WEB` | web (plus records) | S-M | FU-L-059 | (a) A web unit test: `next.config.ts` redirects `/app/continental-ops/:path*` to `/app/trade-ops/:path*` with `permanent: false` (absent on main); (b) `nav-reachability.spec.ts` lists the four `/app/trade-ops/*` pages; (c) census ceilings 4/4 | Pages moved, `lib/api/trade-ops.ts` on the new prefix, the links and route rows updated, the old route dropped from `v1-modules.ts` (the redirect now covers it), `webRoutes` in the manifest; the architecture YAML edited and the generated files (`inventory.json`, `dependencies.json`, system-map CSVs) regenerated. If that passes 50 files, the generated records go to the next docs wave | D-388, D-394, D-331 |
-| 4 | `TRADE-OPS-ALIAS-REMOVAL` | server | XS | FU-L-059 | The deprecation counter shows zero old-prefix requests for one release (read-only check, owner-run, like D-148's usage count); a spec that the old prefix answers 404 | The rewrite middleware and the key alias removed; the web redirect kept; census 2/2 (the redirect and the QR parameter) | D-394 |
+| — | H1-S1-SWEEP-RECONCILE (plan packet, no new packet) | docs | XS | FU-L-025 | Its own RED (returned sweep branches whose tests are absent from main): lists P323 (and P378) today | Table: S1 to S6 with merge commits; S3 = P323, record 7268687162, open as `WEB-ERROR-REPORTING-RECUT`; P378 as its own ledger row; the sw.js record 7267860888. `H1-Q11` answered with that record (D-383 (D) waits for the server lane's pointer, and none came; the recorded answer, "retire in writing if no record", decides: a record exists, the Claude lane's own, so no retirement). The four `existing_state` texts in 2.1 corrected | D-383, D-378, D-347, D-391 |
+| 1 | `WEB-ERROR-REPORTING-RECUT` (re-cut of P323) | web | S | P323 (via FU-L-025) | P323's tests ported to main: `sentry-init`, `sentry-no-dsn-noop`, `sentry-scrub*` and `sentry-*-envelope`. They fail on main: there is no instrumentation file, `init` is never called, and there is no web scrubber (the server's is unaffected). Plus a pin that Replay is off (main's config sets Replay with masking off) | P323's design re-cut on main (`withSentryConfig`, the two instrumentation files, one options module with the bounded scrubber, Replay off); `init` only with a DSN; at most 50 files; two reviews (R5 was never reviewed). P368 rides along if it stays in the write set; P407 stays a row | D-331, D-24, D-395; owner question 1 |
+| 2 | `TRADE-OPS-RENAME-SERVER` | both (server and shared) | M | FU-L-059 | Real HTTP on Postgres: (a) `POST /trade-ops/businesses/:id/receipts` by an owner is 201 (404 on main); (b) the old path still answers, with the same status and body plus `Deprecation` and `Link`; (c) a member without revenue write is 403 on both paths, and the hidden-module write rule holds on both; (d) a write on the old path stores `metadata.route` with the new prefix, and `normaliseLegacyRoute` maps an old row; (e) `legacy-modules` answers `trade_ops` and `continental_ops` for a business with receipts. Census ceilings lowered to 8/36 (fails on main's 12/48) | 19 files `git mv`'d to `modules/trade-ops/`; `TradeOpsModule`; the rewrite middleware, its legacy prefix constant and its spec in `app-bootstrap.ts`; `MODULE_KEY_ALIASES` in `legacy-modules.service.ts`; key `trade_ops`, label "Trade operations" with the help text from the design; `v1-modules.ts` routes list both page paths; `module-manifest.json` and the journey `serverModule` fields; the rows for the moved routes in the two path-gated census documents, `REST-SCOPE-CENSUS-2026-11-13.md` (17 lines, matched by path in `rest-scope-census.spec.ts`) and `REST-READ-SCOPE-CENSUS.md` (12 lines, exact rows required by `rest-read-scope-census.spec.ts` RCEN-02); the server tests repointed; comments reworded in the touched files. Census entries: removed, the module directory (6), the receipts key (1), the class (1), both `app.module.ts` entries (2 and 2) and the label (1), 6 entries and 13 hits; changed, `v1-modules.ts` 2 → 1 (old route kept, key gone); added, the legacy prefix constant in `app-bootstrap.ts` (1) and `continental_ops` in `MODULE_KEY_ALIASES` in `legacy-modules.service.ts` (1). Result 8 entries, 36 hits: `v1-modules.ts` 1, `lib/api/continental-ops.ts` 20, the page directory 4, `financial-flow/page.tsx` 4, `app-page-routes.ts` 4, the QR parameter 1, the prefix 1, the alias 1 | D-388, D-394, D-152, D-331 |
+| 3 | `TRADE-OPS-RENAME-WEB` | web (plus records) | S-M | FU-L-059 | (a) A web unit test: `next.config.ts` redirects `/app/continental-ops/:path*` to `/app/trade-ops/:path*` with `permanent: false` (absent on main); (b) `nav-reachability.spec.ts` lists the four `/app/trade-ops/*` pages; (c) census ceilings 4/4 | Pages moved, `lib/api/trade-ops.ts` on the new prefix, the links and route rows updated, the old route dropped from `v1-modules.ts` (the redirect now covers it), `webRoutes` in the manifest and the four journey step `webRoute`s (`continental-hvac.journey.json:29, :37, :65`; `caribbean-hearing-solutions.journey.json:73`), in the same commit as the page move; census entries removed: `v1-modules.ts` (1), `lib/api/continental-ops.ts` (20), the page directory (4), `financial-flow/page.tsx` (4) and `app-page-routes.ts` (4); added: the `next.config.ts` redirect (1). Result 4 entries, 4 hits: the QR parameter, the prefix, the alias and the redirect; the architecture YAML edited and the generated files (`inventory.json`, `dependencies.json`, system-map CSVs) regenerated. If that passes 50 files, the generated records go to the next docs wave | D-388, D-394, D-331 |
+| 4 | `TRADE-OPS-ALIAS-REMOVAL` | server | XS | FU-L-059 | The deprecation counter shows zero old-prefix requests for one release (read-only check, owner-run, like D-148's usage count); a spec that the old prefix answers 404 | The rewrite middleware with its prefix constant, and the key alias, removed (entries for the prefix and the alias go); the web redirect kept; census 2/2 (the redirect and the QR parameter) | D-394 |
 
 **Ordering and write sets.**
 - Packets 2 to 4 wait for M202 (#409), which brings the census.
 - They should follow RND-F packet 9 (`TENANT-CENSUS-R5`, FU-L-081), so the census is complete before its ledgers drop.
   Both edit `tenant-hardcode-census.mjs`.
-- Packet 2 then packet 3. Neither overlaps an in-flight branch: no IA-012, KEY or P-series branch in the ledger
-  touches these files. M202 edits `financial-flow/page.tsx`, so packet 3 is cut after it.
+- Packet 2 then packet 3.
+- Packet 2 overlaps in-flight work through the two census documents in its write set: IA-012-A and IA-012-B edit
+  `REST-SCOPE-CENSUS-2026-11-13.md`, and IA-012-B and P443 edit `REST-READ-SCOPE-CENSUS.md`. Whichever lands second
+  re-cuts those rows on main.
+- Packet 2 is ordered after RND-A packet 2 (FU-L-069), which re-scopes the receipts reads
+  (`continental-ops/receipt.controller.ts`) and their read-census rows, a file packet 2 moves. The alternative is to
+  cut both in one wave.
+- M202 and in-flight FU-REMINDER-HONESTY-WEB both edit `financial-flow/page.tsx`, so packet 3 is cut after them.
 - Tell the server lane on #273 before packet 2 moves the server module.
 - The rename lands before NAV-B-HIDE adds any flag for this module.
 - Packet 1 is independent. The owner sets the production DSN after owner question 1, not in the packet.
-- Each packet keeps the shrink-only ledgers moving down, never up: 12/48, then 7/36 after packet 2, 4/4 after packet
-  3, 2/2 after packet 4.
+- Each packet keeps the shrink-only ledgers moving down, never up: 12/48, then 8/36 after packet 2, 4/4 after packet
+  3, 2/2 after packet 4. This sequence assumes the placement above: the prefix constant in `app-bootstrap.ts` and the
+  key alias in `legacy-modules.service.ts`, two files and so two entries. Were both in one file, it would be 7/36 →
+  3/3 → 2/2.
 
 Proof level: real HTTP on Postgres for packet 2; unit for packets 1 and 3 (and the CI `verify-journey-maps` run);
 packet 4's traffic check is read-only and owner-run.
@@ -253,4 +283,18 @@ No owner question is needed for:
 
 ## Second reader (D-398)
 
-Pending.
+Verdict: **REVISE**, 2026-12-02. Applied in this revision:
+- D-383 (D) quoted exactly ("the server lane's pointer"); the record found is the Claude lane's own sweep plan, and
+  the conclusion holds because `H1-Q11`'s answer ("retire in writing if no record") turns on whether a record exists.
+  H1-S1-SWJS-HARDENING's `scope` already cites 7267860888; only its `existing_state` is stale.
+- Only the web scrubber is missing from main; the server scrubs three headers and two body keys
+  (`sentry.module.ts:15-33`). The stale plan packet is named: `H1-BETA-OBSERVABILITY`.
+- P378 is kept as its own ledger row (`rnd.cluster: RND-H-HYGIENE`): RND-F packet 5 does not cover its high runtime
+  advisories.
+- Packet 3 also updates the four journey step `webRoute`s that `verify-journey-maps` checks.
+- The conditional about D-394 ruling the array form is removed: it ruled the rename with aliases, not the mechanism.
+- Census arithmetic fixed to 12/48 → 8/36 → 4/4 → 2/2 (prefix constant and key alias in two files), with each entry
+  and count listed in packets 2 and 3.
+- Packet 2's write set adds `REST-SCOPE-CENSUS-2026-11-13.md` and `REST-READ-SCOPE-CENSUS.md`; it overlaps in-flight
+  IA-012-A, IA-012-B and P443, and is ordered after RND-A packet 2 (receipts read scopes).
+- Product-file count corrected to 48 lines, not 47.

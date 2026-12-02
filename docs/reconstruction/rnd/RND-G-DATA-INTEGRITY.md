@@ -39,24 +39,33 @@ Gaps in this record:
    - the legal acceptance is an ordinary key inside a client-writable section, so the general write paths can set it.
    The guard is a blueprint-writer census in the shape of the `Business.metaData` census
    (`core/prisma/business-meta-writers.spec.ts`, allow-list 0 since W3-D13b), plus a server-owned field list.
-2. **(a) is already claimed.** V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (server lane, claimed, behind IA-012-A) is item A of the
-   server lane's triage (#273 7318786787). No second packet; section 2.1 gives advisory RED and GREEN.
+2. **(a) is already claimed.** V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (server lane, behind IA-012-A) is item A of the server
+   lane's triage. It is claimed in the ledger (#273 7318786787) and is in neither plan file (`V1-PLAN-RECUT.json`,
+   `PROGRAMME-PLAN-001.json`); the same holds for V1-FU-BLUEPRINT-POOL-CONTENTION. No second packet; section 2.1 gives
+   advisory RED and GREEN.
 3. **(b) needs one new server packet**, `BLUEPRINT-SECTION-WRITERS`. It adds a locked read-modify-write form,
    `updateBlueprintWith`, and moves the callers above onto it. It goes after V1-FU-BLUEPRINT-POOL-CONTENTION, which
    rewrites the same function.
-4. **FU-L-023 folds into V1-FU-BLUEPRINT-POOL-CONTENTION.** That packet changes the transaction options and the
-   post-write path the two comments describe. It either makes the 15 s comment true (`SET LOCAL lock_timeout`, as
-   `legacy-modules.service.ts:16-17` already does) or rewrites it. The test-helper half goes with (c).
+4. **FU-L-023 folds into V1-FU-BLUEPRINT-POOL-CONTENTION, if the server lane accepts it.** That packet changes the
+   transaction options and the post-write path the two comments describe. It either makes the 15 s comment true
+   (`SET LOCAL lock_timeout`, as `legacy-modules.service.ts:16-17` already does) or rewrites it. The fold adds scope to
+   a packet another lane holds, so it needs that lane's acceptance on #273. If the lane declines, the two comment
+   fixes go into packet 1, `BLUEPRINT-SECTION-WRITERS`, which follows POOL-CONTENTION and edits the same file. The
+   test-helper half goes with (c).
 5. **(c) is real but narrow, and the class is wide.** The MW-06 sampler records any backend seen once as
    "idle in transaction" and blocking a pooled waiter (`business-meta-writers.integration.test.ts:651-685`). It then
    asserts on everything it recorded (`:756-757`). One stale snapshot row can be recorded and never cleared.
    Seventeen test files write their own lock probes with `pg_blocking_pids`, and there is no shared helper. Packet
-   `TEST-LOCK-PROBE-HELPER` (XS, tests only) adds the helper and moves the sampler onto it, and a shrink-only ratchet
+   `TEST-LOCK-PROBE-HELPER` (XS, tests only) adds the helper and moves the file's two probes onto it. A census confines
+   mixed activity-and-lock statements to the helper, with a measured shrink-only allow-list, and a shrink-only ratchet
    holds the count of hand-written probes.
-6. **G-NEW-1: the autopilot toggle answers with the whole blueprint row.** The response skips the reader projection
-   that D-233 requires (details in 2.2). It is fixed inside `BLUEPRINT-SECTION-WRITERS`, which rewrites that method.
+6. **G-NEW-1: the autopilot toggle answers with the whole blueprint row, and accepts any rule id.** The response skips
+   the reader projection that D-233 requires (details in 2.2), and the rule id is stored as a key with no check against
+   the seven rules. Both are fixed inside `BLUEPRINT-SECTION-WRITERS`, in `autopilot-rules.service.ts`, which that
+   packet rewrites; `ai.controller.ts` is left alone because in-flight P441 and P443 edit it.
    **G-NEW-2: the autopilot toggles persist nothing that is read back or acted on.** That is a truthful-UI gap (the
-   RND-B class), and this record proposes a ledger row instead of fixing it here.
+   RND-B class). This record proposes a ledger row, decided and built together with RND-B packet 3, instead of fixing
+   it here.
 
 Verdicts: (a) confirmed by record, with the specifics private; (b) confirmed (7 unsafe sites); (c) confirmed by reading;
 FU-L-023 confirmed; G-NEW-1 and G-NEW-2 confirmed by reading. None is refuted. Not run here: every race (the RED cases
@@ -66,12 +75,12 @@ below are to be run by the packet).
 
 | Gap | What is wrong (verified) | Verdict | Packet |
 |---|---|---|---|
-| FU-L-022 (a) | The recorded legal-disclaimer acceptance is a key in `legalProfile`, a JSON section the general write paths merge from client input. Only the completion path stamps it server-side and records the actor | Confirmed; detail private (D-24) | V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (claimed) |
+| FU-L-022 (a) | The recorded legal-disclaimer acceptance is an ordinary key in a client-writable blueprint section. Only the completion path stamps it server-side and records the actor | Confirmed; detail private (D-24) | V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (claimed in the ledger; in neither plan file) |
 | FU-L-022 (b) | 7 blueprint writers that bypass or misuse the locked merge, and 1 safe one to pin (section 2.2 table) | Confirmed | `BLUEPRINT-SECTION-WRITERS` (new) |
 | FU-L-022 (c) | MW-06's sampler: activity state from the `pg_stat_activity` snapshot with live `pg_blocking_pids`, recorded on one sighting | Confirmed by reading | `TEST-LOCK-PROBE-HELPER` (new) |
-| FU-L-023 | `blueprint.service.ts:72-77` implies the 15 s transaction limit bounds the lock wait; `:250-253` says the fact scores do not depend on the blueprint row; the test helper `openCallerTransaction` (`blueprint-lost-update.integration.test.ts:421-433`) releases only on the happy path | Confirmed | V1-FU-BLUEPRINT-POOL-CONTENTION (comments); `TEST-LOCK-PROBE-HELPER` (helper) |
-| G-NEW-1 | `PUT /ai/businesses/:id/autopilot-rules/:ruleId` returns the whole `BusinessBlueprint` row (`ai.controller.ts:1924-1934`, `autopilot-rules.service.ts:38-41`). The web expects `{ success }` (`apps/web/src/lib/client.ts:14353-14362`) | Confirmed | `BLUEPRINT-SECTION-WRITERS` |
-| G-NEW-2 | `getRules` hard-codes six of seven rules to `enabled: true` and reads none of the keys `updateRule` writes (`autopilot-rules.service.ts:15-30`); no server code reads those keys | Confirmed | Proposed ledger row, cluster RND-B (not built here) |
+| FU-L-023 | `blueprint.service.ts:72-77` implies the 15 s transaction limit bounds the lock wait; `:250-253` says the fact scores do not depend on the blueprint row; the test helper `openCallerTransaction` (`blueprint-lost-update.integration.test.ts:421-433`) releases only on the happy path | Confirmed | V1-FU-BLUEPRINT-POOL-CONTENTION (comments, if the server lane accepts; else packet 1); `TEST-LOCK-PROBE-HELPER` (helper) |
+| G-NEW-1 | `PUT /ai/businesses/:id/autopilot-rules/:ruleId` returns the whole `BusinessBlueprint` row (`ai.controller.ts:1924-1934`, `autopilot-rules.service.ts:38-41`). The web expects `{ success }` (`apps/web/src/lib/client.ts:14353-14362`). The rule id is stored as a key with no check against the seven rule ids | Confirmed | `BLUEPRINT-SECTION-WRITERS` (fix in the service) |
+| G-NEW-2 | `getRules` hard-codes six of seven rules to `enabled: true` and reads none of the keys `updateRule` writes (`autopilot-rules.service.ts:15-30`); no server code reads those keys | Confirmed | Proposed ledger row, cluster RND-B, decided and built with RND-B packet 3 (not built here) |
 
 ## 2. Evidence by gap
 
@@ -109,8 +118,7 @@ below are to be run by the packet).
       server path.
     - The acceptance path stamps `new Date()` and writes the actor's activity row in the same transaction.
     - The value already stored is never changed.
-    - Who may accept stays as today (any member on the legal page, the owner on completion). The packet changes the
-      ownership of the field, not who may accept.
+    - Who may accept stays as today. The packet changes the ownership of the field, not who may accept.
   - **Rulings:** D-11, D-24, D-331.
 
 ### 2.2 FU-L-022 (b): blueprint writers outside the locked merge
@@ -122,10 +130,10 @@ below are to be run by the packet).
   |---|---|---|---|
   | W1 | `ai/autopilot-rules.service.ts:32-42` | `findUnique` then `update({ aiPreferences: { ...stale, [ruleId]: enabled } })`, no lock, no transaction | Two toggles, or a toggle and any `updateBlueprint` that changes `aiPreferences`, lose one write |
   | W2 | `business-genesis/genesis-document-pack.service.ts:33` read, `:388-415` write | `documentProfile.generatedDocuments` rebuilt from the copy read before generating N documents, then written as a whole section | Two packs, or a pack and another `documentProfile` write, drop document entries |
-  | W3 | `business-genesis/business-genesis.service.ts:450` read, `:483-500` write | `complianceProfile` and `projectionProfile` computed from `afterOnboarding`; `projection-engine.service.ts:27` spreads the old `projectionProfile` into the result | A projection input changed by another writer between the read and the write is overwritten with the old value |
+  | W3 | `business-genesis/business-genesis.service.ts:450` read, `:483-500` write | `complianceProfile` and `projectionProfile` computed from `afterOnboarding`; `projection-engine.service.ts:26` spreads the old `projectionProfile` into the result | A projection input changed by another writer between the read and the write is overwritten with the old value |
   | W4 | `business-genesis.service.ts:525-534` | `executionRoadmap` built from a read, written whole | Overwrites roadmap keys another writer set since the read |
   | W5 | `key-cortex/key-cortex-compensation.service.ts:370-394` | Reverts `section.field` to `previousValue`, unconditionally | Undoes any newer write to that field made after the action being compensated |
-  | W6 | `scripts/backfill-blueprints.ts:150-195` | Operator script: read, merge, `update` of five sections and `completeness`, no lock; scores with its own function | Lost update against live writers; derived columns left inconsistent |
+  | W6 | `scripts/backfill-blueprints.ts:150-195` | Operator script: read, merge, `update` of five sections and `completeness`, no lock; scores with its own function. By default it merges inferred values under the existing keys (`{ ...inferred, ...existing }`, `:147-161`); only `--force` puts them on top | Lost update against live writers; derived columns left inconsistent |
   | W7 | `scripts/backfill-ai-memory-to-blueprint.ts:66-151` | Operator script: writes `sections`, which the model does not have | Cannot run as written; dead |
   | W8 | `genome-integrity-change.listener.ts:45-51`, `key-genome-backfill.service.ts:153-156` | One `update` of non-section columns, no read | Safe (one atomic statement); listed so the census can pin it |
 
@@ -164,7 +172,8 @@ below are to be run by the packet).
     current section, so they need the locked copy.
   - (2) Add `updateBlueprintWith(businessId, (locked) => patch, tx?)`. Its callback runs inside `writeSectionsLocked`
     on the copy read under the lock. Move W1 to W4 onto it, make W5 a compare-and-set, retire W7, and route W6
-    through the service. Add a census.
+    through it as well: a plain `updateBlueprint` patch is spread over the locked copy, so the inferred values would
+    always win and the script's default mode would become `--force`. Add a census.
   - (3) Optimistic concurrency: a version column and retry on conflict. This needs a migration, and it changes every
     caller's error handling.
 - **Recommendation: (2)**, packet `BLUEPRINT-SECTION-WRITERS` in section 3. The callback must be pure: no I/O and no
@@ -178,12 +187,20 @@ below are to be run by the packet).
   ignores the body (`client.ts:14358` types it `{ success: boolean }`). The fix is to return `{ success: true }`.
   The class guard, "no route returns a raw blueprint row", belongs to RND-A's reader-projection census; this record
   names the site for it.
+  A second defect sits in the same method: the rule id is used as a key inside `aiPreferences` with no check against
+  the seven rule ids, and that section holds keys other services read (detail in the private brief, D-24). The fix is
+  an allow-list of the seven ids in `updateRule`. Both fixes go in `autopilot-rules.service.ts`, not in
+  `ai.controller.ts`, because in-flight P441 and P443 both edit the controller.
 - **G-NEW-2 (routed, not built).** `getRules` returns `booking_reminders` from `notifyOnRecommendations` and six rules as
   constant `true` (`autopilot-rules.service.ts:21-29`). `updateRule` writes `aiPreferences[ruleId]`, which nothing
   reads: there is no match for any of the seven rule ids in `apps/server/src` outside this file. The settings screen
   flips its local state (`autopilot-rules-settings.tsx:75-81`), and on reload the toggle is back. This is a control
   that does nothing, the RND-B class. Proposed ledger row: "Autopilot rule toggles: wire each to the automation it
   names, or hide the panel (D-152)", cluster RND-B.
+  RND-B already covers this component and its page: its F5 lists `autopilot-rules-settings.tsx:110` for the
+  "Autopilot" rename (D-337), its F4 targets `settings/ai-control/page.tsx`, and RND-B packet 3
+  (`CLAIM-COPY-TRUE-ONLY`) edits that page. The row is decided and built together with RND-B packet 3, so one packet
+  does not rename a panel that the other hides.
 
 ### 2.3 FU-L-022 (c): a sampler that records one stale sighting
 
@@ -215,7 +232,15 @@ below are to be run by the packet).
   - (1) Fix the one sampler in place.
   - (2) Add `test/helpers/pg-lock-probe.js`, with `waitersBehind`, `waitForWaiter(statement)` and
     `sampleConfirmedHolders` (a holder counts only when two consecutive samples agree on `pid@xact_start` and state).
-    Move MW-06 onto it, and ratchet the number of hand-written probes.
+    Move both of `business-meta-writers`' probes onto it (MW-06's sampler at `:662` and `waitersBehind`, which calls
+    `pg_blocking_pids` at `:255` and `:257`), and ratchet the number of hand-written probes.
+  - Measured for the census allow-list (origin/main `f7341721e`, a parse of template-literal SQL): 7 files hold 10
+    statements that read `pg_stat_activity`'s `state`, `query` or `wait_event*` columns together with
+    `pg_blocking_pids`: `ai-memory-copies-rewrite` (:455), `blueprint-concurrent-seed` (:128, :185),
+    `blueprint-lost-update` (:155, :210), `booking-settlement` (:1540, :1682), `business-meta-writers` (:662),
+    `expense-edit-posted` (:296) and `onboarding-manual-complete` (:966), each `.integration.test.ts`. The two
+    files M197 fixed are among them: a scanner cannot see that they confirm on a second sample, so they stay on the
+    list.
   - (3) Move all 17 now. That is too many files for an XS packet, and they work today.
 - **Recommendation: (2)**, packet `TEST-LOCK-PROBE-HELPER` in section 3.
 
@@ -241,7 +266,9 @@ below are to be run by the packet).
     interactive transaction options
     (<https://www.prisma.io/docs/orm/prisma-client/queries/transactions#interactive-transactions>).
 - **Recommendation.** Fold into V1-FU-BLUEPRINT-POOL-CONTENTION, which rewrites both the transaction options and the
-  post-write path:
+  post-write path. That packet is the server lane's claim (ledger only, #273 7318786787), so the fold needs that
+  lane's acceptance on #273; if it declines, the comment fixes go into packet 1, `BLUEPRINT-SECTION-WRITERS`, which
+  follows POOL-CONTENTION and edits the same file. Either way:
   - either add `SET LOCAL lock_timeout` inside `writeSectionsLocked`, with a RED that a writer behind a held row fails
     within the bound (on main it waits as long as the holder holds), and keep the comment;
   - or reword it to say what happens.
@@ -252,14 +279,20 @@ below are to be run by the packet).
 
 | # | Id | Lane | Size | Gaps | RED (fails on main) | GREEN | Rulings |
 |---|---|---|---|---|---|---|---|
-| — | V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (claimed, no new packet) | server | S | FU-L-022 (a) | Section 2.1 | Section 2.1 | D-11, D-24, D-331 |
-| — | V1-FU-BLUEPRINT-POOL-CONTENTION (claimed, no new packet) | server | M | FU-L-023 comments (and FU-L-027, per RND-C) | Optional: a writer behind a held row fails within the `lock_timeout` bound | The two comments are true at the packet's head | D-331 |
-| 1 | `BLUEPRINT-SECTION-WRITERS` | server | S-M | FU-L-022 (b), G-NEW-1 | Postgres integration, with the lost-update suite's fixture-scoped holder: (a) two `updateRule` calls on different rules, forced to interleave: main keeps one; (b) `updateRule` and a `PATCH /blueprint` that changes another `aiPreferences` key: main drops the PATCH's key; (c) two `persistPackState` calls with different documents: main keeps one list; (d) a projection input committed between `submitAnswers`' read and write: main writes the old input back; (e) a compensation revert after a newer write to that field: main reverts the newer write; (f) the autopilot `PUT` response for a member with AI write and no revenue read carries no blueprint section: main returns the row. Plus the census below, RED on main for W1 to W7 | `updateBlueprintWith` (pure callback on the locked copy, no awaits under the lock). W1 to W4 use it. W5 is compare-and-set (revert only if the field still equals the action's output, else log and skip). W6 goes through `updateBlueprint` per business. W7 is deleted. `updateRule` returns `{ success: true }`. Census green with an empty allow-list | D-331, D-233, D-392 |
-| 2 | `TEST-LOCK-PROBE-HELPER` | server tests; Claude lane, tests only (as V1-FU-BARRIER-ACTIVITY-SNAPSHOT was) | XS | FU-L-022 (c), FU-L-023 helper | (a) A probe census: a statement that reads `pg_stat_activity`'s `state`, `query` or `wait_event*` together with `pg_blocking_pids`, outside `test/helpers/pg-lock-probe.js`, must be confirmed by a second sample before it is recorded. Flags `business-meta-writers.integration.test.ts:661-667` on main. (b) A helper self-test on two recorded samples: a holder seen once is not counted | MW-06 uses `sampleConfirmedHolders`. `openCallerTransaction` finishes in `finally`. Ratchet: 17 files with a hand-written `pg_blocking_pids` probe, shrink-only, 16 after this packet | D-331 (3) |
+| — | V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (claimed in the ledger, #273 7318786787; in neither plan file; no new packet) | server | S | FU-L-022 (a) | Section 2.1 | Section 2.1 | D-11, D-24, D-331 |
+| — | V1-FU-BLUEPRINT-POOL-CONTENTION (claimed in the ledger, #273 7318786787; in neither plan file; no new packet) | server | M | FU-L-023 comments, if the server lane accepts the fold on #273 (and FU-L-027, per RND-C) | Optional: a writer behind a held row fails within the `lock_timeout` bound | The two comments are true at the packet's head | D-331 |
+| 1 | `BLUEPRINT-SECTION-WRITERS` | server | S-M | FU-L-022 (b), G-NEW-1; FU-L-023 comments if the server lane declines the fold | Postgres integration, with the lost-update suite's fixture-scoped holder: (a) two `updateRule` calls on different rules, forced to interleave: main keeps one; (b) `updateRule` and a `PATCH /blueprint` that changes another `aiPreferences` key: main drops the PATCH's key; (c) two `persistPackState` calls with different documents: main keeps one list; (d) a projection input committed between `submitAnswers`' read and write: main writes the old input back; (e) a compensation revert after a newer write to that field: main reverts the newer write; (f) the autopilot `PUT` response for a member with AI write and no revenue read carries no blueprint section: main returns the row; (g) an unknown rule id is refused (400) and stores nothing: main stores it; (h) a default-mode backfill run does not overwrite a key a live writer committed after the script's read: main overwrites it. Plus the census below, RED on main for W1 to W7 | `updateBlueprintWith` (pure callback on the locked copy, no awaits under the lock). W1 to W4 use it. W5 is compare-and-set (revert only if the field still equals the action's output, else log and skip). W6 goes through `updateBlueprintWith` per business (the default mode keeps existing keys, so it needs the locked copy), run inside a Nest application context. W7 is deleted. `updateRule` accepts only the seven rule ids and returns `{ success: true }`; both changes are in `autopilot-rules.service.ts`, and `ai.controller.ts` is not edited (P441, P443). Census green with an empty allow-list | D-331, D-233, D-392 |
+| 2 | `TEST-LOCK-PROBE-HELPER` | server tests; Claude lane, tests only (as V1-FU-BARRIER-ACTIVITY-SNAPSHOT was) | XS | FU-L-022 (c), FU-L-023 helper | (a) A probe census: a statement that reads `pg_stat_activity`'s `state`, `query` or `wait_event*` columns together with `pg_blocking_pids` may appear only in `test/helpers/pg-lock-probe.js`; the sites on main are listed in a shrink-only allow-list (measured in 2.3: 7 files, 10 statements). The census's scanner self-test flags a planted mixed statement outside the helper and the list; with the list lowered to this packet's target, it flags `business-meta-writers.integration.test.ts:662` on main. (b) A helper self-test on two recorded samples: a holder seen once is not counted | MW-06 uses `sampleConfirmedHolders`, and `waitersBehind` moves to the helper, so `business-meta-writers` no longer calls `pg_blocking_pids` itself. `openCallerTransaction` finishes in `finally`. Allow-list 6 files, 9 statements after this packet. Ratchet: 17 files with a hand-written `pg_blocking_pids` probe, shrink-only, 16 after this packet (the count drops only because both probes move) | D-331 (3) |
 
 **Ordering and write sets.**
-- The server lane's chain is IA-012-A, then LEGAL-OWNERSHIP, then POOL-CONTENTION, then V1-E4-POLICY-STATES (ledger,
-  `blocked_by`).
+- The server lane's chain is IA-012-A, then LEGAL-OWNERSHIP, then POOL-CONTENTION, then V1-E4-POLICY-STATES (ledger
+  `in_flight`, `blocked_by`). LEGAL-OWNERSHIP and POOL-CONTENTION exist only as ledger rows: neither id is in
+  `V1-PLAN-RECUT.json` or `PROGRAMME-PLAN-001.json`.
+- The FU-L-023 fold into POOL-CONTENTION waits for the server lane's acceptance on #273. Fallback: packet 1 takes the
+  two comment fixes.
+- Packet 1's G-NEW-1 changes stay in `autopilot-rules.service.ts`. In-flight P441 and P443 edit `ai.controller.ts`,
+  and this packet does not.
+- G-NEW-2's row is cut with RND-B packet 3 (`CLAIM-COPY-TRUE-ONLY`), which edits the same page.
 - Packet 1 edits `blueprint.service.ts`, as both claimed packets do, so it follows POOL-CONTENTION. The lane map
   (D-391) puts it with the server lane. The Claude lane built M191 and M193 on the same files, and can take it if the
   server lane says so on #273.
@@ -276,7 +309,7 @@ Proof level: integration on Postgres for packet 1 (real HTTP for (b) and (f)); u
 |---|---|---|---|
 | Blueprint writes | `core/prisma/blueprint-writers.spec.ts` (1), an AST census on the model of `business-meta-writers.spec.ts` that reads `apps/server/src` **and** `scripts/` | A `businessBlueprint.update/upsert/updateMany/createMany` or raw `UPDATE business_blueprints` writing a section column anywhere but `writeSectionsLocked` and the seed; a non-section write that reads first; an `updateBlueprint`/`updateDnaSection` call site missing from a pinned table that classifies each as `input-keys`, `with-locked-copy` or `compare-and-set`. Shrink-only, registered in `scripts/os/ledger-sizes.mjs` | 5 direct write calls in `src` (1 unsafe, W1; the others are the locked write, the seed and the two single-column updates of W8), 4 in 2 scripts (all outside the lock); 18 service call sites (14 `updateBlueprint`, 4 `updateDnaSection`), 3 stale-copy and 1 unconditional revert |
 | Server-owned fields | `SERVER_OWNED_BLUEPRINT_FIELDS` and its spec (LEGAL-OWNERSHIP) | A client-reachable write path stores a listed field | 1 field, writable through the general paths (private brief) |
-| Lock probes | Probe census and ratchet (2) | An unconfirmed mixed snapshot and live-lock sighting is recorded; a new hand-written probe | 1 unconfirmed sampler; 17 files with own probes |
+| Lock probes | Probe census and ratchet (2) | A statement mixing `pg_stat_activity` state, query or wait columns with `pg_blocking_pids` outside the helper and not on the allow-list; a new hand-written probe | 7 files, 10 mixed statements (on `f7341721e`), 1 of them the unconfirmed sampler; 17 files with own probes |
 
 Each census follows RND-E section 9: a scanner self-test as the RED, a minimum-files-scanned assertion, pinned
 patterns, and shrink-only ledgers.
@@ -290,14 +323,27 @@ patterns, and shrink-only ledgers.
 - a test timeout shorter than its two barrier waits;
 - side effects of a write made inside a caller's transaction firing before that transaction commits.
 They share this cluster's mechanism. Recommended: add them as rows with `rnd.cluster: RND-G-DATA-INTEGRITY` and
-`rnd.state: needed`, so the next pass takes them.
+`rnd.state: needed`, so the next pass takes them. The upsert row and the side-effects row are not blueprint-specific
+(identity, finance seeders, feature flags, templates), so the next pass may move them to another cluster.
 
 ## 5. Owner questions
 
 None. (a) changes who owns the field, not who may accept the disclaimer. (b) and (c) keep behaviour and make it safe.
-G-NEW-2's choice (wire the toggles or hide the panel) goes to RND-B, where D-152 already gives the default: hide what
-v1 does not deliver.
+G-NEW-2's choice (wire the toggles or hide the panel) goes to RND-B, decided together with its packet 3, where D-152
+already gives the default: hide what v1 does not deliver.
 
 ## Second reader (D-398)
 
-Pending.
+Verdict: **REVISE** (small), 2026-12-02. Applied in this revision:
+- W6 goes through `updateBlueprintWith`, not `updateBlueprint`: the script's default mode keeps existing keys and
+  needs the locked copy. Added RED (h) and the Nest application context.
+- G-NEW-1: `updateRule` accepts only the seven rule ids (RED (g)), worded by class; the fix lives in
+  `autopilot-rules.service.ts`, because P441 and P443 edit `ai.controller.ts`.
+- G-NEW-2 is decided and built together with RND-B packet 3 (`CLAIM-COPY-TRUE-ONLY`, F4 and F5, same panel and page).
+- `TEST-LOCK-PROBE-HELPER`: the census is a plain rule (mixed statements only in the helper) with a measured,
+  shrink-only allow-list (7 files, 10 statements); the 17 to 16 ratchet drops only because `waitersBehind` moves too.
+- LEGAL-OWNERSHIP and POOL-CONTENTION are claimed in the ledger's `in_flight` and are in neither plan file. The
+  FU-L-023 fold needs the server lane's agreement on #273, with a fallback into packet 1.
+- D-24: 2.1 names no route, input or payload for the legal field (applied in the previous revision); the summary,
+  inventory, guards and packets were checked to name only the class and file.
+- `projection-engine.service.ts` line corrected to :26.
