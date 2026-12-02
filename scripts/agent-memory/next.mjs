@@ -7,7 +7,7 @@
 //
 //   node scripts/agent-memory/next.mjs            write both files
 //   node scripts/agent-memory/next.mjs --stdout   print the Markdown, write nothing
-//   node scripts/agent-memory/next.mjs --check    validate the ledger only; exit 1 on any error
+//   node scripts/agent-memory/next.mjs --check    validate the ledger (and the plan's external_ids) only; exit 1 on any error
 import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +59,23 @@ export function validateLedger(ledger, { knownIds = new Set() } = {}) {
   return errors;
 }
 
+/**
+ * Rule A5 (HB-PLAN-TRUTH): PROGRAMME-PLAN-001's `external_ids` maps every dependency id that is in neither plan
+ * (wave or board ids, coarse V2 stage ids, IA-012, KEY-SEC rows) to { status: done | open, evidence, what }.
+ * A done id needs evidence (its merge); an open id holds its dependents without being a plan error.
+ */
+export const EXTERNAL_STATUSES = ['done', 'open'];
+export function externalIdErrors(plan) {
+  const errors = [];
+  const planIds = new Set((plan.packets ?? []).map((p) => p.id));
+  for (const [id, rec] of Object.entries(plan.external_ids ?? {})) {
+    if (planIds.has(id)) errors.push(`${id}: is a plan packet, not an external id`);
+    if (!EXTERNAL_STATUSES.includes(rec?.status)) errors.push(`${id}: unknown status "${rec?.status}"`);
+    else if (rec.status === 'done' && !(rec.evidence ?? []).length) errors.push(`${id}: done with no evidence`);
+  }
+  return errors;
+}
+
 /** Ordered actions per party, the owner's queue, and what each lane pulls next when it has room. */
 export function buildNext({ ledger, v1Status, plan }) {
   const lanes = ledger._about?.lane_to_party ?? {};
@@ -92,7 +109,8 @@ export function buildNext({ ledger, v1Status, plan }) {
   for (const it of open) if (['claimed', 'red', 'fix'].includes(it.stage)) active[it.party] = (active[it.party] ?? 0) + 1;
   const v1Done = new Set(v1Status.packets.filter((p) => p.status === 'done').map((p) => p.id));
   const planDone = new Set(plan.packets.filter((p) => p.status === 'done').map((p) => p.id));
-  const done = (id) => v1Done.has(id) || planDone.has(id);
+  const external = plan.external_ids ?? {};
+  const done = (id) => v1Done.has(id) || planDone.has(id) || external[id]?.status === 'done';
   const candidates = [];
   for (const r of v1Status.ready ?? []) {
     candidates.push({ id: r.id, source: 'v1', lane: r.lane, priority: r.priority, k1: TRACK_RANK[r.track] ?? 2, k2: -(r.unblocks ?? 0), k3: r.step ?? 0 });
@@ -106,7 +124,7 @@ export function buildNext({ ledger, v1Status, plan }) {
     }
     if (f.status === 'todo') candidates.push({ id: f.id, source: 'follow-up', lane: f.lane, priority: f.priority, k1: 1, k2: 0, k3: 0, title: f.title });
   }
-  const knownIds = new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id)]);
+  const knownIds = new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id), ...Object.keys(external)]);
   const unresolvable = [];
   for (const p of plan.packets) {
     if (p.status !== 'todo' || p.confidence !== 'firm' || p.kind === 'decision') continue;
@@ -168,7 +186,7 @@ export function renderNextMd(n) {
     L.push('');
   }
   if (n.unresolvable?.length) {
-    L.push('## Plan errors: packets that can never start', '', 'A dependency names an id found in neither plan. Correct the id or record the dependency as done.', '');
+    L.push('## Plan errors: packets that can never start', '', 'A dependency names an id found in neither plan nor PROGRAMME-PLAN-001 `external_ids`. Correct the id or record it there (done with its merge, or open).', '');
     n.unresolvable.forEach((u) => L.push(`- ${u.id}: ${u.unknown_deps.join(', ')}`));
     L.push('');
   }
@@ -184,8 +202,9 @@ function main() {
   const plan = read(PROGRAMME_PLAN_PATH);
   const knownIds = new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id)]);
   const errors = validateLedger(ledger, { knownIds });
+  for (const e of externalIdErrors(plan)) errors.push(`PROGRAMME-PLAN-001.json external_ids: ${e}`);
   if (errors.length) {
-    console.error(`WORK-LEDGER.json: ${errors.length} error(s)\n${errors.map((e) => `- ${e}`).join('\n')}`);
+    console.error(`WORK-LEDGER.json or PROGRAMME-PLAN-001.json: ${errors.length} error(s)\n${errors.map((e) => `- ${e}`).join('\n')}`);
     process.exit(1);
   }
   if (args.includes('--check')) { console.log('WORK-LEDGER.json: valid'); return; }

@@ -3,7 +3,8 @@
   "purpose": "Phase 1 truth (D-391): recorded checks of v1 packets that main counts done only from a commit subject. status.mjs reads this file from the ref it describes: VERIFIED and MOOT drop 'uncertain'; PARTIAL and NOT_FOUND move the packet back to in-progress.",
   "rules": [
    "A verdict is VERIFIED only when the scope and the tests its definition of done names are on main; a commit subject alone never counts.",
-   "Each PARTIAL or NOT_FOUND gets a follow-up in WORK-LEDGER.json naming what is missing."
+   "Each PARTIAL or NOT_FOUND gets a follow-up in WORK-LEDGER.json naming what is missing.",
+   "A reviewed_deviation records a suite edit or an unmet r0_impact that was read and accepted after the merge; it does not change the verdict."
   ]
  },
  "checks": [
@@ -878,7 +879,8 @@
    "checked_on": "2026-12-02",
    "batch": 3,
    "missing": null,
-   "note": "Reviewer look: the DoD says DS-02..DS-06 in flow-orchestrator-dispatch-status.spec.ts stay unchanged, but 24ba3109c edits that file (61 lines) and key-plan-authority.integration.test.ts (11 lines); check that no assertion was weakened. Tests not executed."
+   "note": "Reviewer look: the DoD says DS-02..DS-06 in flow-orchestrator-dispatch-status.spec.ts stay unchanged, but 24ba3109c edits that file (61 lines) and key-plan-authority.integration.test.ts (11 lines); check that no assertion was weakened. Tests not executed.",
+   "reviewed_deviation": "24ba3109c edits no suite a Release 0 manifest binds, but its r0_impact KEEP (\"key-plan-authority ... re-run unchanged\") was not met and the definition of done said DS-02 to DS-06 stay unchanged: DS-02, DS-03 and DS-07 in flow-orchestrator-dispatch-status.spec.ts, three counts in key-plan-authority.integration.test.ts and action-dispatcher.service.spec.ts change. Each old retry assertion is kept for a READ tool and replaced for a WRITE tool by a stricter one (one attempt, OUTCOME_UNKNOWN error); circuit counting unchanged: an intended behaviour change, not a weaker test. The two action-001-negative-controls.json find strings for action-dispatcher.service.ts each occur exactly once at 24ba3109c^, at 24ba3109c and at main 272b228ce. Recorded as a reviewed deviation, no code change (RND-C FU-L-053 d, HB-PLAN-TRUTH, 2026-12-02)."
   },
   {
    "id": "RR-DISPATCH-ATOMIC-CLAIM",
@@ -905,7 +907,8 @@
    "checked_on": "2026-12-02",
    "batch": 3,
    "missing": null,
-   "note": "Reviewer look: R0 says job-role-tool-families.spec.ts (release0-edited-suites) stays green unchanged, but 09d29c4d6 adds 5 exemption entries + command_create_item to it and adds EXTRA_SCOPED_GOVERNED_TOOLS in job-role-policy.service.ts; additive, but an edit to an R0 suite. No separate RED commit. Tests not executed."
+   "note": "Reviewer look: R0 says job-role-tool-families.spec.ts (release0-edited-suites) stays green unchanged, but 09d29c4d6 adds 5 exemption entries + command_create_item to it and adds EXTRA_SCOPED_GOVERNED_TOOLS in job-role-policy.service.ts; additive, but an edit to an R0 suite. No separate RED commit. Tests not executed.",
+   "reviewed_deviation": "09d29c4d6 edits four suites that Release 0 binds (job-role-tool-families.spec.ts, job-role-policy.service.spec.ts, key-cortex/__tests__/key-cortex-query-pipeline.service.spec.ts, test/ops-scope-command-procurement.integration.test.ts), although r0_impact said job-role-tool-families.spec.ts would stay green unchanged. Read from the diffs: additive (expected-list expansions, five reasoned exemptions, command_create_item: write). Recorded as a reviewed deviation, no code change (RND-C FU-L-053 d, HB-PLAN-TRUTH, 2026-12-02)."
   },
   {
    "id": "RR-GOAL-WRITER-CENSUS",
@@ -1266,6 +1269,78 @@
    "batch": "DECIMALS-WEB review",
    "missing": "PDF line quantities (pdf-builder.ts renders none); the Postgres run and proof:release0 re-run not shown",
    "note": "On main under other packets: 2-decimal and int4 DTO rules, whole-units 400 for stock lines, the same checks on quote convert, invoice update, credit note and recurring, KEY tool quantity as number, decimal-quantity.integration.test.ts (17 cases), the amended Release 0 manifest"
+  },
+  {
+   "id": "SWP-KEY-SHELL-SMOKE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "272b228ce",
+   "checked_on": "2026-12-02",
+   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
+   "missing": null,
+   "note": "Compacted packet whose compacted commits touched one side only; the other half landed under a board P-number. Verified from the presence and subject of the server-half tests and commits on main (RND-C-HALF-BUILT section 3, FU-L-078); tests not executed. Server half: apps/server/test/identity-me-key-disabled.integration.test.ts (c27ae257c, P89)."
+  },
+  {
+   "id": "SWP-INV-DETAIL",
+   "verdict": "VERIFIED",
+   "checked_at_main": "272b228ce",
+   "checked_on": "2026-12-02",
+   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
+   "missing": null,
+   "note": "Compacted packet whose compacted commits touched one side only; the other half landed under a board P-number. Verified from the presence and subject of the server-half tests and commits on main (RND-C-HALF-BUILT section 3, FU-L-078); tests not executed. Server half: apps/server/test/invoice-sent-at.integration.test.ts (6af256c17, P45)."
+  },
+  {
+   "id": "EXPENSES-HUB-1",
+   "verdict": "VERIFIED",
+   "checked_at_main": "272b228ce",
+   "checked_on": "2026-12-02",
+   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
+   "missing": null,
+   "note": "Compacted packet whose compacted commits touched one side only; the other half landed under a board P-number. Verified from the presence and subject of the server-half tests and commits on main (RND-C-HALF-BUILT section 3, FU-L-078); tests not executed. Server half: apps/server/test/bill-pay-account.integration.test.ts (d354fc598, P103)."
+  },
+  {
+   "id": "SWP-SERVICE-DEPOSIT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "272b228ce",
+   "checked_on": "2026-12-02",
+   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
+   "missing": null,
+   "note": "Compacted packet whose compacted commits touched one side only; the other half landed under a board P-number. Verified from the presence and subject of the server-half tests and commits on main (RND-C-HALF-BUILT section 3, FU-L-078); tests not executed. Server half: apps/server/test/service-deposit-settings.integration.test.ts (a143cc9fa, P69)."
+  },
+  {
+   "id": "SWP-FIN-OVERVIEW-TRUTH",
+   "verdict": "VERIFIED",
+   "checked_at_main": "272b228ce",
+   "checked_on": "2026-12-02",
+   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
+   "missing": null,
+   "note": "Compacted packet whose compacted commits touched one side only; the other half landed under a board P-number. Verified from the presence and subject of the server-half tests and commits on main (RND-C-HALF-BUILT section 3, FU-L-078); tests not executed. Server half: apps/server/test/finance-overview-truth.integration.test.ts (c71a0e04c, P70)."
+  },
+  {
+   "id": "SWP-FIN-CASH-SOURCES",
+   "verdict": "VERIFIED",
+   "checked_at_main": "272b228ce",
+   "checked_on": "2026-12-02",
+   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
+   "missing": null,
+   "note": "Compacted packet whose compacted commits touched one side only; the other half landed under a board P-number. Verified from the presence and subject of the server-half tests and commits on main (RND-C-HALF-BUILT section 3, FU-L-078); tests not executed. Server half: RED CP-32 to CP-34 in apps/server/test/cash-position.integration.test.ts (0b544c38b) and the fix 519a26545 (P72)."
+  },
+  {
+   "id": "WEDGE-WA-INBOUND-CAPTURE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "272b228ce",
+   "checked_on": "2026-12-02",
+   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
+   "missing": null,
+   "note": "Compacted packet whose compacted commits touched one side only; the other half landed under a board P-number. Verified from the presence and subject of the server-half tests and commits on main (RND-C-HALF-BUILT section 3, FU-L-078); tests not executed. Server half: apps/server/test/wa-inbound-capture.integration.test.ts (d8d3dcd9c, P46)."
+  },
+  {
+   "id": "FU-LEDGER-ZONED-FROM",
+   "verdict": "PARTIAL",
+   "checked_at_main": "272b228ce",
+   "checked_on": "2026-12-02",
+   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
+   "missing": "web half: the definition of done says \"dates in business zone\", but finance/ledger/page.tsx:208-211 formats dates with formatDateSafe, which is toLocaleDateString with no timeZone (lib/date-safe.ts), so dates show in the viewer's zone",
+   "note": "Compacted commits touched the server only. Follow-up: RND-C packet 8 (LEDGER-ZONED-DATES-WEB), which re-records this VERIFIED. status.mjs does not re-derive compacted packets (FU-L-078), so this record does not move the count by itself."
   }
  ]
 }

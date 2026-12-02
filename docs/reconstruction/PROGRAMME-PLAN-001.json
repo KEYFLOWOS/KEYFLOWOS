@@ -6,7 +6,7 @@
   "grain": "Sizes as v1: XS 0.5, S 1, M 2, L 3 points. confidence 'provisional' means a decision or design packet must land first; points_range, where given, is the low and high estimate.",
   "status_field": "status is todo, in-progress or done; set done only with the merge commit in 'evidence'. Counts: node scripts/agent-memory/programme-status.mjs.",
   "deduped": "The mission-suite packets cut twice are kept once (KMA-*); the engine-store decision is kept once (H1-FND-ENGINE-STORE-DECISION); H2-ORGAN-CENSUS is board row P440 and is counted here only.",
-  "external_dependencies": "depends_on may name v1 packet ids, board rows (P###), coarse V2 plan ids, IA-012 and KEY-SEC rows.",
+  "external_dependencies": "depends_on may name v1 packet ids, board rows (P###), coarse V2 plan ids, IA-012 and KEY-SEC rows. Every such id that is in neither plan is listed in external_ids (HB-PLAN-TRUTH, rule A5): done with its merge as evidence, or open with where it is tracked. next.mjs treats a done id as met, an open id as holding its dependents, and any other unknown id as a plan error.",
   "keyportal": "46 KP2-* packets added 2026-12-01 from the KeyPortal re-audit (D-383): programme-designs/KEYPORTAL-REAUDIT.md. The 24 R23-* packets of programme-designs/R2R3-RECONSTRUCTION.md were added 2026-12-02 on the owner's confirmation (D-386).",
   "health_beta": "HEALTH-BETA-V1 (D-393): the MUST set for the two healthcare beta businesses is listed in programme-designs/health-beta-v1.json; its 8 new HB-* packets are in this file.",
   "med_domain": "MED-DOMAIN-ENTERPRISE (D-397): Med Domain readiness on the D-396 ladder; its MD-* packets are in this file (first operating day in phase 6, enterprise scope in phase 7)."
@@ -448,6 +448,206 @@
    "ruling": "D-381"
   }
  ],
+ "external_ids": {
+  "IA-012": {
+   "status": "open",
+   "what": "KEY action boundary: voice and proactive watchers routed through KeyActionBoundaryService (D-348, D-380, D-384, D-385)",
+   "tracked": "WORK-LEDGER.json in_flight IA-012-A and IA-012-B (server lane)"
+  },
+  "KEY-SEC-2": {
+   "status": "open",
+   "what": "KEY security item: contact erasure does not reach KEY memory stores (details private, D-24)",
+   "tracked": "docs/key/KEY-AUDIT-2026-11-30.md section 7; no commit on main names it"
+  },
+  "KEY-SEC-3": {
+   "status": "open",
+   "what": "KEY security item: dead sandbox code still in the tree (details private, D-24)",
+   "tracked": "docs/key/KEY-AUDIT-2026-11-30.md section 7; no commit on main names it"
+  },
+  "P251": {
+   "status": "open",
+   "what": "Board row FU-STORE-CONFIG-SAVE-UNREAD (web, data loss)",
+   "tracked": "BOARD.md on coord/board: open; no commit on main names it"
+  },
+  "P358": {
+   "status": "open",
+   "what": "Board row FU-SCREENS-SURVIVE-UNEXPECTED-DATA (web)",
+   "tracked": "BOARD.md on coord/board: open; no commit on main names it"
+  },
+  "P384": {
+   "status": "open",
+   "what": "Board row FU-REQUIRE-AUTH-STALE-TAB-CROSS-ACCOUNT (web, security/tenancy)",
+   "tracked": "BOARD.md on coord/board: open; no commit on main names it"
+  },
+  "P418": {
+   "status": "open",
+   "what": "Board row FU-BOOKING-CHECKOUT-GATEWAY-TRUTH (web, money)",
+   "tracked": "BOARD.md on coord/board: open; no commit on main names it"
+  },
+  "P444": {
+   "status": "open",
+   "what": "Board row KEY-RUN-BUDGET-SAFE-MODE (server, D-342 Phase 2.7)",
+   "tracked": "WORK-LEDGER.json in_flight P444 (server lane); key-safe-mode.spec.ts not on main"
+  },
+  "P446": {
+   "status": "done",
+   "what": "Board row KEY-CORTEX-DEAD-ROUTES: 23 dead cortex routes retired, fake-success stubs stopped",
+   "evidence": [
+    "dd6fdb05a (PR #405, wave M195, merged 2026-12-01)",
+    "36e047e44, 4cf689f85 fix(key-cortex) P446"
+   ],
+   "note": "BOARD.md on coord/board still says todo; main has the merge."
+  },
+  "S1-A-SEC-CONNECTOR-CRYPTO": {
+   "status": "done",
+   "what": "IntegrationConnection.authData encrypted at rest, with database integration tests",
+   "evidence": [
+    "c61e6811e (PR #378, wave M150, merged 2026-11-30)",
+    "7df3e1a77 test(S1-A), 5cf5dbb44 fix(S1-A)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S1-B-SEC-KEYSTORE-ADMIN-GUARD": {
+   "status": "done",
+   "what": "ModuleScopeGuard and settings:admin on all 11 KeystoreAdminController handlers",
+   "evidence": [
+    "94367fc59 (PR #381, wave M152, merged 2026-11-30)",
+    "471931e4e, 0c33336ad fix(S1-B)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S1-C-SEC-OAUTH-PKCE-REDIS": {
+   "status": "done",
+   "what": "Fail-closed Redis social OAuth state; Google and Microsoft PKCE S256 with Redis nonces",
+   "evidence": [
+    "94367fc59 (PR #381, wave M152, merged 2026-11-30)",
+    "26e53482c RED, 990bcec55 fix(S1-C)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S1-D-SEC-TOKEN-KEY-ROTATION": {
+   "status": "done",
+   "what": "Versioned token key ring (enc:v2) compatible with enc:v1",
+   "evidence": [
+    "c61e6811e (PR #378, wave M150, merged 2026-11-30)",
+    "d39e5f03c fix(S1-D)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S1-E-V2-BETA-CONVERGENCE-PLAN": {
+   "status": "done",
+   "what": "V2-BETA-CONVERGENCE-PLAN.json committed with its referential-integrity spec in ci-cd.yml",
+   "evidence": [
+    "94367fc59 (PR #381, wave M152, merged 2026-11-30)",
+    "71366bea3, bf38a3e41 fix(S1-E)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S2-E10-CONNECTOR-SOCIAL-CREATIVE": {
+   "status": "done",
+   "what": "Early version on main: connector hub, media bridge validator, brand-safe creative",
+   "evidence": [
+    "6ee705203 (PR #385, wave M156, merged 2026-11-30)",
+    "ad72fff96 feat, 3653904be fix(S2-E10)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S2-E1E2-COMMERCE-SERIAL-WARRANTY": {
+   "status": "done",
+   "what": "Early version on main: import SLA tracker, serialized warranty certificates, aftercare clock",
+   "evidence": [
+    "6ee705203 (PR #385, wave M156, merged 2026-11-30)",
+    "7ddd46f38 RED, 0763cf9f0 feat, 4fd3f5d99 fix(S2-E1E2)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S2-E3-DISPATCH-QR-MOBILE": {
+   "status": "done",
+   "what": "Early version on main: dispatch board, proof photos, reschedule loop, QR campaigns",
+   "evidence": [
+    "6ee705203 (PR #385, wave M156, merged 2026-11-30)",
+    "46e0e402f RED, 41bbae618 feat, 9529c0d6b fix(S2-E3)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S2-E4-AUTHORITY-MATRIX-ANTISPLIT": {
+   "status": "done",
+   "what": "Early version on main: authority matrix, anti-splitting caps, reserved matters, recusal",
+   "evidence": [
+    "d408d324d (PR #383, wave M154, merged 2026-11-30)",
+    "7cd347452 RED, 285351902 feat, 227f34856 fix(S2-E4)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S2-E8-RELATIONSHIP-CRM": {
+   "status": "done",
+   "what": "Early version on main: household and caregiver links, B2B tiers, consent-gated referrals",
+   "evidence": [
+    "0a5cf2098 (PR #387, wave M158, merged 2026-11-30)",
+    "04fdb2081 RED, 013c94b28 feat, 0a6d0616f fix(S2-E8)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S3-E7-PRIVACY-RAG-EVALS": {
+   "status": "done",
+   "what": "Early version on main: HEALTHCARE_STRICT tier, consent ledger, clinical AI refusal, tenant-scoped RAG filter, kill switch",
+   "evidence": [
+    "d408d324d (PR #383, wave M154, merged 2026-11-30)",
+    "e5d1b7075 feat, c5b89f019 fix(S3-E7)"
+   ],
+   "note": "Coarse V2-BETA-CONVERGENCE-PLAN packet; this plan uses it as a dependency by its coarse id and does not re-cut it (assumptions [h1]). Its commits prove L3 (unit tests with mocks)."
+  },
+  "S3-E9-DETERMINISTIC-KEY": {
+   "status": "open",
+   "what": "Coarse V2 stage 3 packet (deterministic KEY); no commit on main names it",
+   "tracked": "V2-BETA-CONVERGENCE-PLAN.json packets"
+  },
+  "S4-SEVEN-KERNEL-AND-JARVIS": {
+   "status": "open",
+   "what": "Coarse V2 stage 4 umbrella (seven-kernel KEY, JARVIS, KeyPortal, R2/R3); no commit on main names it",
+   "tracked": "V2-BETA-CONVERGENCE-PLAN.json packets"
+  },
+  "V1-AR-ACCESS-1": {
+   "status": "done",
+   "what": "D-373 re-audit packet: access-control hardening (wave M165)",
+   "evidence": [
+    "64cd54a4c (PR #390, wave M165, merged 2026-12-01)",
+    "44d4feeca fix(V1-AR-ACCESS-1)"
+   ]
+  },
+  "V1-AR-ACCESS-2a": {
+   "status": "done",
+   "what": "D-373 re-audit packet: an invoice id alone opens nothing for a non-member (D-379; wave M175)",
+   "evidence": [
+    "faecf298b (PR #395, wave M175, merged 2026-12-01)",
+    "ef788006f fix(V1-AR-ACCESS-2a)"
+   ]
+  },
+  "V1-AR-ACCESS-2b": {
+   "status": "done",
+   "what": "D-373 re-audit packet: community opt-in listing and first contact (D-376, D-377; wave M177)",
+   "evidence": [
+    "5547810c5 (PR #396, wave M177, merged 2026-12-01)",
+    "1d5835abd fix(V1-AR-ACCESS-2b)"
+   ]
+  },
+  "V1-FU-DEPLOY-ON-APPROVAL": {
+   "status": "done",
+   "what": "Deploy on owner approval, with verify and refused-run handling (wave M181)",
+   "evidence": [
+    "d93e2ddf2 (PR #398, wave M181, merged 2026-12-01)",
+    "6039aa0cb, 25535c080 fix(deploy) (V1-FU-DEPLOY-ON-APPROVAL)"
+   ]
+  },
+  "V1-KEY-OFF-NAV": {
+   "status": "done",
+   "what": "The nav offers KEY only once the server said KEY is on (D-368; wave M167)",
+   "evidence": [
+    "aef795c45 (PR #391, wave M167, merged 2026-12-01)",
+    "ab509b353 RED, b0957ac02 fix(V1-KEY-OFF-NAV)"
+   ]
+  }
+ },
  "packets": [
   {
    "id": "H1-S1-SWEEP-RECONCILE",

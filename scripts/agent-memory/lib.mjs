@@ -28,6 +28,31 @@ export function verificationErrors(verification, planIds) {
   return errors;
 }
 
+/** Rule A4 (HB-PLAN-TRUTH): stderr warning when the verification file is absent at the ref status.mjs reads. */
+export function missingVerificationWarning(ref, sha) {
+  return `warning: ${VERIFICATION_PATH} is absent at ${ref} (${String(sha).slice(0, 8)}): no recorded checks are applied, so a packet a check found PARTIAL or NOT_FOUND still counts done.`;
+}
+
+/**
+ * Rule A4 (HB-PLAN-TRUTH): why status.mjs refuses to write the committed files when the working tree's inputs
+ * (plan, verification file) are not the ones at the ref it reads. `mismatches` comes from git.mjs treeRefMismatches.
+ */
+export function statusInputMismatchError(ref, sha, mismatches) {
+  const at = `${ref} (${String(sha).slice(0, 8)})`;
+  const lines = mismatches.map((m) =>
+    m.atRef === 'absent'
+      ? `- ${m.path} is in the working tree but absent at ${at}`
+      : m.inTree === 'absent'
+        ? `- ${m.path} is at ${at} but absent from the working tree`
+        : `- ${m.path} differs: the working tree's copy is not the one at ${at}`,
+  );
+  return [
+    `status.mjs: refusing to write the status files: the working tree and ${at} disagree on the inputs, so the status would not count what the tree records.`,
+    ...lines,
+    'Fix: commit the change and run with --ref HEAD, or land this branch on main first (D-347). --stdout and --check still work.',
+  ].join('\n');
+}
+
 export function applyVerification(derived, check) {
   if (!check) return derived;
   // A packet with no commit naming it can be found partly built under other packets' commits: a recorded PARTIAL
