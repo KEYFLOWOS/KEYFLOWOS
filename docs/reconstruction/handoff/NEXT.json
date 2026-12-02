@@ -181,6 +181,13 @@
     "default": "(a) unless counsel rules otherwise; it keeps clinical codes out of KEYFLOWOS"
    },
    {
+    "id": "OQ-RND-I-02",
+    "blocks": [
+     "FU-L-102"
+    ],
+    "default": "(i) a separate KEY-BOUNDARY-V1-CAPABILITY packet adopting one capability the owner names, with the Release 0 titles amended to name it (amending D-329's titles verbatim); fallback (iii), a dormant boundary in v1 with retitled cases, if no capability is named"
+   },
+   {
     "id": "OQ-SPEND-BATCH4",
     "blocks": [
      "V1-E4-POLICY-STATES"
@@ -189,6 +196,10 @@
    }
   ],
   "on_default": [
+   "OQ-JRN-01",
+   "OQ-JRN-02",
+   "OQ-JRN-03",
+   "OQ-JRN-04",
    "OQ-MD-01",
    "OQ-MD-02",
    "OQ-MD-03",
@@ -199,7 +210,15 @@
    "OQ-MD-10",
    "OQ-PLAN-AI-COPY",
    "OQ-PRODUCT-TAX",
-   "OQ-R0-PREFIX"
+   "OQ-R0-PREFIX",
+   "OQ-RND-A-02",
+   "OQ-RND-A-03",
+   "OQ-RND-B-01",
+   "OQ-RND-C-01",
+   "OQ-RND-E-02",
+   "OQ-RND-F-01",
+   "OQ-RND-F-02",
+   "OQ-RND-H-01"
   ],
   "no_default": [
    "OQ-HB-03",
@@ -406,50 +425,36 @@
   ]
  },
  "rnd_needed": {
-  "RND-E-MONEY-MATHS": [
-   {
-    "id": "FU-L-082",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-083",
-    "priority": "P2",
-    "state": "needed"
-   }
-  ],
   "RND-G-DATA-INTEGRITY": [
    {
-    "id": "FU-L-022",
-    "priority": "P1",
+    "id": "FU-L-096",
+    "priority": "P2",
     "state": "needed"
    },
    {
-    "id": "FU-L-023",
+    "id": "FU-L-097",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-100",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-098",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-099",
     "priority": "P3",
     "state": "needed"
    }
   ],
   "RND-H-HYGIENE": [
    {
-    "id": "FU-L-059",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-025",
-    "priority": "P3",
-    "state": "needed"
-   }
-  ],
-  "RND-I-KEY-SURFACE": [
-   {
-    "id": "FU-L-028",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-045",
+    "id": "FU-L-093",
     "priority": "P1",
     "state": "needed"
    }
@@ -573,7 +578,7 @@
  ],
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 89,
-  "owner_open": 19
+  "follow_ups_todo": 99,
+  "owner_open": 32
  }
 }

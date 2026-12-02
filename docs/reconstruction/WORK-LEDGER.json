@@ -814,8 +814,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "(a) V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (server, S, P1; claimed in the ledger behind IA-012-A; no new packet; RED and GREEN advisory in RND-G 2.1); (b) BLUEPRINT-SECTION-WRITERS (server, S-M, P1, RND-G packet 1; after V1-FU-BLUEPRINT-POOL-CONTENTION; updateBlueprintWith, compare-and-set revert, blueprint-writer census; carries G-NEW-1 FU-L-094); (c) TEST-LOCK-PROBE-HELPER (server tests, Claude lane, XS, RND-G packet 2; independent)"
    }
   },
   {
@@ -828,8 +829,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Folds into V1-FU-BLUEPRINT-POOL-CONTENTION (server, M; claimed) if the server lane accepts on #273, else into BLUEPRINT-SECTION-WRITERS (server, S-M, RND-G packet 1); P3; the test helper's finally goes to TEST-LOCK-PROBE-HELPER (XS, RND-G packet 2)"
    }
   },
   {
@@ -857,8 +859,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-H-HYGIENE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "Refuted as worded (S3 has a record, #273 7268687162: S3 = P323); folds into H1-S1-SWEEP-RECONCILE (docs, XS, P1 plan packet), which answers H1-Q11 and corrects four existing_state texts; WEB-ERROR-REPORTING-RECUT (web, S, RND-H packet 1, re-cut of P323, ships with no DSN per OQ-RND-H-01) is a new packet; P378 is FU-L-093; the board-import guard folds into BOARD-REFRESH"
    }
   },
   {
@@ -901,8 +904,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-I-KEY-SURFACE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "recommendation": "PLAN-RECONCILE-KEY-SURFACE (docs, XS, P1, RND-I packet 4) first, then KEY-TOOL-DOMAIN-HIDE (Claude lane under D-350, M, P1, packet 1; re-based on main from checkpoint 50053788a; one per-turn KeyToolSight at every executor, the action boundary and the five proposal and plan-step writers) with GUARD-KEY-TOOL-SIGHT (S, P1, packet 3, ratchet); the cortex menu is FU-L-101 and the boundary capability FU-L-102 (OQ-RND-I-02)"
    }
   },
   {
@@ -1154,8 +1158,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-I-KEY-SURFACE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "recommendation": "No packet of its own: folds into KEY-TOOL-DOMAIN-HIDE (Claude lane under D-350, M, P1, RND-I packet 1) as RED (a); RND-A FU-PURCHASE-ORDER-SCOPE adds the two purchase-order KEY scope entries with its own Release 0 note; the web residual closes with NAV-B-HIDE"
    }
   },
   {
@@ -1361,8 +1366,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-H-HYGIENE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "TRADE-OPS-RENAME-SERVER (both, M, P2, RND-H packet 2) then TRADE-OPS-RENAME-WEB (web, S-M, packet 3), later TRADE-OPS-ALIAS-REMOVAL (server, XS, packet 4); after M202 (#409), RND-F TENANT-CENSUS-R5 (FU-L-081) and RND-A packet 2 (FU-L-069); one rewrite middleware instead of an array prefix, 307 redirect, census 12/48 to 8/36 to 4/4 to 2/2"
    }
   },
   {
@@ -1705,9 +1711,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "needed",
-    "record": null,
-    "note": "not covered by RND-E; next R&D pass"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "PRODUCT-STOCK-TRACKED-FIELD (server, S, P1, RND-E packet 9): both product list routes serve a derived stockTracked beside the stored inventoryMode; after RND-E packet 7 and before INVOICE-LINE-PAYLOAD (packet 4), which takes the web half"
    }
   },
   {
@@ -1720,9 +1726,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "needed",
-    "record": null,
-    "note": "not covered by RND-E; next R&D pass"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "DOCUMENT-SAVE-PATH-PINS (web, tests only, XS, P2, RND-E packet 8): pins the eight live save paths; after M202 merges DECIMALS-WEB (#409) and before RND-E packets 2, 4 and 5; its RETURN includes a run against dd6fdb05a"
    }
   },
   {
@@ -1858,6 +1864,156 @@
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "DEP-ADVISORY-REGISTER (gate, S, P2, RND-F packet 5; after V1-FU-TAR-ADVISORY (M203, #410) and M202 (#409)) names its advisory source and covers every tracked lockfile or excludes one with a reason; PIPELINE-WATCHDOG W4 reports highs by source; RND-F owner question 1"
+   }
+  },
+  {
+   "id": "FU-L-093",
+   "title": "P378: high runtime dependency advisories on apps/web paths, held back from sweep wave S3 behind a CONTRADICTION; in no ledger or plan, and its branch is stale against today's lockfile (RND-H 2.1)",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-H-HYGIENE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-H-HYGIENE",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Re-measure P378's high runtime advisories on apps/web paths on main first, then fix each or register it with an exit; kept apart from RND-F DEP-ADVISORY-REGISTER (FU-L-092), whose RED and GREEN do not cover it"
+   }
+  },
+  {
+   "id": "FU-L-094",
+   "title": "Autopilot rule toggle: the response returns blueprint sections a member without revenue read may not see (D-233), and the rule id is not checked against the known rules (RND-G G-NEW-1; detail with the server lane, D-24)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Folded into BLUEPRINT-SECTION-WRITERS (server, S-M, P1, RND-G packet 1; after V1-FU-BLUEPRINT-POOL-CONTENTION): REDs (f) and (g); the service answers { success: true } and accepts only the known rule ids; the fix stays in the service file because P441 and P443 edit the controller"
+   }
+  },
+  {
+   "id": "FU-L-095",
+   "title": "Autopilot rule toggles persist nothing that is read back or acted on: the settings panel resets on reload (RND-G G-NEW-2, truthful-UI class)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Decided and built with RND-B CLAIM-COPY-TRUE-ONLY (web, M, P1, RND-B packet 3; after PLAN-TABLE-WEB), same panel and page: wire each toggle to the automation it names or hide the panel (D-152 default: hide)"
+   }
+  },
+  {
+   "id": "FU-L-096",
+   "title": "13 upsert calls with an empty update in apps/server/src (the select-then-insert shape M191 replaced in the seed; M191 follow-up)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it; not blueprint-specific, so it may move to another cluster"
+   }
+  },
+  {
+   "id": "FU-L-097",
+   "title": "The onboarding completion path catches a blueprint error inside its own transaction (M193 follow-up 5)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+   }
+  },
+  {
+   "id": "FU-L-098",
+   "title": "Blueprint race tests match Prisma's SQL text (M191 and M193 follow-up)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+   }
+  },
+  {
+   "id": "FU-L-099",
+   "title": "A race test's timeout is shorter than its two barrier waits (M191 and M193 follow-up)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+   }
+  },
+  {
+   "id": "FU-L-100",
+   "title": "Side effects of a write made inside a caller's transaction fire before that transaction commits (M193 follow-up)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it; not blueprint-specific, so it may move to another cluster"
+   }
+  },
+  {
+   "id": "FU-L-101",
+   "title": "KEY cortex chat builds its own tool menu (FLOW mirrors plus dotted organ tools) filtered by the unconditional v1 removals only, so it offers tools for modules v1 hides (RND-I I-1)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-I-KEY-SURFACE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-I-KEY-SURFACE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "recommendation": "KEY-CORTEX-TOOL-SIGHT (Claude lane under D-350, S, P1, RND-I packet 2; after KEY-TOOL-DOMAIN-HIDE): the cortex menu and the registry's execute read the same per-business sight; every dotted tool gets a module (twin or named, no second list)"
+   }
+  },
+  {
+   "id": "FU-L-102",
+   "title": "KEY action boundary has no reachable capability in v1 once KEY-TOOL-DOMAIN-HIDE hides its one adopted tool, and the Release 0 titles name that tool (RND-I I-7)",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-I-KEY-SURFACE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-I-KEY-SURFACE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "recommendation": "KEY-BOUNDARY-V1-CAPABILITY (Claude lane under D-350, M, P1): waits on OQ-RND-I-02; generalises the boundary and adopts one capability the owner names, landing with or before KEY-TOOL-DOMAIN-HIDE, with amended Release 0 titles; fallback (iii), a dormant boundary with retitled cases"
    }
   }
  ],
@@ -2543,6 +2699,117 @@
    "default": "hide the AI lines while KEY is off for the business; show them once the owner switches KEY on (honest to what a customer gets today)",
    "blocking": [],
    "source": "PLAN-TABLE-WEB build 2026-12-02",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-I-02",
+   "question": "KEY action boundary under D-329: once KEY-TOOL-DOMAIN-HIDE hides its one adopted capability, the boundary has nothing reachable in v1, and the Release 0 titles name a tool the amended cases no longer run (D-392). Which capability should the boundary adopt in v1?",
+   "default": "(i) a separate KEY-BOUNDARY-V1-CAPABILITY packet adopting one capability the owner names, with the Release 0 titles amended to name it (amending D-329's titles verbatim); fallback (iii), a dormant boundary in v1 with retitled cases, if no capability is named",
+   "options": [
+    "(i) separate packet adopting one owner-named capability, amended Release 0 titles",
+    "(ii) helpdesk read-write for legacy businesses (rejected in the record: no ruling)",
+    "(iii) dormant boundary in v1, cases retitled"
+   ],
+   "blocking": [
+    "FU-L-102"
+   ],
+   "source": "RND-I-KEY-SURFACE (2026-12-02) section 5",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-H-01",
+   "question": "Web error reporting (WEB-ERROR-REPORTING-RECUT) and the processor list: D-394 (OQ-HB-07) allows only providers with a signed data-processing agreement to hold the healthcare tenants' data, and error events can carry request data after scrubbing. Is Sentry on that list?",
+   "default": "ship switched off with no DSN (Replay off, scrubbing on); the owner sets the production DSN only after Sentry is on the DPA list; the same applies to the server's existing DSN; no code waits on the answer",
+   "blocking": [],
+   "source": "RND-H-HYGIENE (2026-12-02) section 5",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-A-02",
+   "question": "Is the price on a single booking or calendar event a money signal under D-100 (a stored price may be discounted or custom; a deposit is billed money)?",
+   "default": "a booking shows its service's public list price to bookings readers; a price that differs from the list price, deposits, amounts paid and every total or income summary need revenue read (D-234: ambiguous fails closed)",
+   "blocking": [],
+   "source": "RND-A-ACCESS-SIGHT (2026-12-02) section 5; census triage, not blocking a P0",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-A-03",
+   "question": "A member without revenue read still sees order items, quantities and public storefront prices, so can estimate an order's gross value. Accept? (record only)",
+   "default": "accept and record as a residual under D-100: fulfilment needs quantities, and the prices are public",
+   "blocking": [],
+   "source": "RND-A-ACCESS-SIGHT (2026-12-02) section 5",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-B-01",
+   "question": "Custom domains (FU-L-075): should v1 build custom domains (host routing and certificate issuance)? Hiding the inputs (CUSTOM-DOMAIN-HIDE) goes ahead either way under D-303 and D-331; this decides only whether a build packet follows",
+   "default": "no: a V1+ packet with its own infrastructure review, stored values kept; if built, that packet also sends null on clear (O14)",
+   "blocking": [],
+   "source": "RND-B-TRUTHFUL-UI (2026-12-02) section 10",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-C-01",
+   "question": "Does D-394 cover the research index's own questions OQ-3, 6, 7, 8 and 9 as recommended (research-recommendations/README.md)? OQ-3 (the model catalog) is the one RR-MODEL-LIFECYCLE-GUARD needs (FU-L-053 (b))",
+   "default": "yes: D-394 rules all five as the index recommended; P441 fills the catalog, and the guard's spec fails while every entry is unverified and a live route uses the model",
+   "blocking": [],
+   "source": "RND-C-HALF-BUILT (2026-12-02) section 10",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-E-02",
+   "question": "Store checkout takes tax after the discount, while invoices take it on the subtotal before the discount (D-164, held for the accountant). Add store checkout to the D-164 question?",
+   "default": "add store checkout to the D-164 question and change neither until it is answered, so one answer settles both",
+   "blocking": [],
+   "source": "RND-E-MONEY-MATHS (2026-12-02) section 10, question 2",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-F-01",
+   "question": "Moderate and low advisories (FU-L-009, FU-L-092): keep the blocking audit at high with a shrink-only register, or block at moderate? And which advisory source counts: pnpm audit, Dependabot, or both?",
+   "default": "keep high as the blocking level; add the register and shrink-only counts (DEP-ADVISORY-REGISTER); fix production-path moderates in the normal flow; audit every tracked lockfile, or delete the sandbox lockfile if it is not a deliverable",
+   "blocking": [],
+   "source": "RND-F-PIPELINE (2026-12-02) section 5, question 1",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-F-02",
+   "question": "The security contact in SECURITY.md (FU-L-076): keep a personal address, or switch to GitHub's private vulnerability reporting?",
+   "default": "switch to private vulnerability reporting: the owner enables it in the repository's security settings and SECURITY.md points there",
+   "blocking": [],
+   "source": "RND-F-PIPELINE (2026-12-02) section 5, question 2",
+   "status": "open"
+  },
+  {
+   "id": "OQ-JRN-01",
+   "question": "Are journey G and L steps launch-blocking (D-263 and D-378 against D-315(2) and D-331(4))? Also confirm moving SWP-STORE-PUBLIC-POLISH and SWP-STORE-FRAME to launch",
+   "default": "D-263 stands: G, K and L steps block launch only where a launch-track packet covers them (G1, G3, G4, G8, G9); G7 and L1 to L7 stay visible as red and ship after launch, except QUICK-SALE-WEB (with SALES-ORDERS-TAB) for the healthcare beta; confirm the two track moves",
+   "blocking": [],
+   "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
+   "status": "open"
+  },
+  {
+   "id": "OQ-JRN-02",
+   "question": "May the merge queue gate on a journey ratchet (no step regressed, every red step listed and owned) before every launch step is green (D-331(3))?",
+   "default": "yes: the check's name says what it proves, the census shows every red step and its owner, and GATE-JOURNEY-RUN still requires all launch steps green",
+   "blocking": [],
+   "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
+   "status": "open"
+  },
+  {
+   "id": "OQ-JRN-03",
+   "question": "What does online checkout offer for a business that never saved Getting paid, and when every method is off?",
+   "default": "keys absent: Cash offered, Bank transfer not (only an explicit false hides Cash); every method off: a booking with no deposit can be placed and the business sends an invoice; an order or a deposit booking cannot be placed and the page says online payment is not yet taken",
+   "blocking": [],
+   "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
+   "status": "open"
+  },
+  {
+   "id": "OQ-JRN-04",
+   "question": "May journey step K4 assert at most one, instead of exactly one, session-list request per open of the KEY drawer (a journey edit under D-368)?",
+   "default": "yes: at most one still catches BUG-043's loop, and since P433 sessions load on mount, so exactly one fails on correct behaviour",
+   "blocking": [],
+   "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
    "status": "open"
   }
  ]
