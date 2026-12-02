@@ -453,21 +453,23 @@
    "since": "2026-12-02"
   },
   {
-   "id": "FU-INVOICE-QTY-DECIMAL",
-   "title": "Invoice form saves 2.5 x 100 as 200: parseInt on quantity (invoices/new/page.tsx:155); non-stock lines keep decimals, stock lines whole units (decimals ruling)",
+   "id": "DECIMALS-WEB-NOW",
+   "title": "DECIMALS-WEB ahead of DECIMALS-SERVER: invoice and quote forms keep 2.5 on non-stock lines (production under-billing: parseInt), whole units with a plain message on stock lines",
    "lane": "web",
    "priority": "P0",
    "party": "claude",
    "stage": "claimed",
    "waiting_on": "claude",
-   "branch": "pkt/V1-FU-INVOICE-QTY-DECIMAL",
+   "branch": "pkt/V1-DECIMALS-WEB",
    "head": null,
    "evidence": [
     "JOURNEYS-RED-ROOT-CAUSE C11; production bug"
    ],
    "blocked_by": [],
-   "aliases": [],
-   "next_action": "hotfix tests-first (worker), then two reviews and the next wave",
+   "aliases": [
+    "DECIMALS-WEB"
+   ],
+   "next_action": "build tests-first (worker); server-side validation stays with DECIMALS-SERVER (quantity is already Float in the schema, so the web fix alone stops the under-billing)",
    "since": "2026-12-02"
   }
  ],

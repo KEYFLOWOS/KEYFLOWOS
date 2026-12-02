@@ -7,10 +7,10 @@
   "claude": {
    "now": [
     {
-     "id": "FU-INVOICE-QTY-DECIMAL",
+     "id": "DECIMALS-WEB-NOW",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "hotfix tests-first (worker), then two reviews and the next wave"
+     "next_action": "build tests-first (worker); server-side validation stays with DECIMALS-SERVER (quantity is already Float in the schema, so the web fix alone stops the under-billing)"
     },
     {
      "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",

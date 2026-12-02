@@ -46,7 +46,7 @@ Starts next when there is room (capacity now 0):
 
 ## Claude lane
 
-1. **FU-INVOICE-QTY-DECIMAL** (P0, claimed): hotfix tests-first (worker), then two reviews and the next wave
+1. **DECIMALS-WEB-NOW** (P0, claimed): build tests-first (worker); server-side validation stays with DECIMALS-SERVER (quantity is already Float in the schema, so the web fix alone stops the under-billing)
 2. **FU-STORE-ORDERS-MONEY-SCOPE-WEB** (P0, claimed): build tests-first (worker), then two reviews and the next Claude wave
 3. **JOURNEYS-GREEN** (P0, claimed): fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict
 4. **BOARD-REFRESH** (P1, ready): generate the board from WORK-LEDGER.json instead of hand edits
