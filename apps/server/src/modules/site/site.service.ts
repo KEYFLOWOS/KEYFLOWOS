@@ -4,6 +4,7 @@ import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { LegacyModulesService } from '../identity/legacy-modules.service';
 import { PUBLIC_PRODUCT_SELECT, PUBLIC_SERVICE_SELECT } from '../catalog/catalog.service';
+import { PUBLIC_SERVICE_BOOKING_INFO_SELECT, publicServiceBookingInfo } from './public-service-booking-info';
 import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { LEVEL_RANK, rankOf } from '../../core/authority/module-vocabulary';
 import { redactSensitiveText } from '../../core/security/redaction';
@@ -163,6 +164,7 @@ export class SiteService {
         storeEnabled: true,
         businessHours: true,
         metaData: true,
+        currency: true,
       },
     });
     if (!business) throw new NotFoundException('Storefront not found');
@@ -180,11 +182,18 @@ export class SiteService {
     // WEDGE-HIDE-STORE-SERVER (P233; D-263, D-300, D-304): storeCheckout is true
     // only when the business is on part 1's unfiltered `store` legacy list
     // (marketplace_orders, quick sales and cancelled orders included).
-    const [services, listings, shippingZones, legacyModules] = await Promise.all([
+    // PUBLIC-BOOKING-SERVICE-INFO (FU-L-063): beside the pinned service rows, each bookable service's staff
+    // ({ id, name }) and the deposit due its booking bills (public-service-booking-info.ts).
+    const [services, serviceInfoRows, listings, shippingZones, legacyModules] = await Promise.all([
       this.prisma.client.service.findMany({
         where: { businessId: business.id, deletedAt: null, sourceProductId: null },
         orderBy: { createdAt: 'desc' },
         select: PUBLIC_SERVICE_SELECT,
+      }),
+      this.prisma.client.service.findMany({
+        where: { businessId: business.id, deletedAt: null, sourceProductId: null },
+        orderBy: { createdAt: 'desc' },
+        select: PUBLIC_SERVICE_BOOKING_INFO_SELECT,
       }),
       this.prisma.client.service.findMany({
         where: { businessId: business.id, deletedAt: null, sourceProductId: { not: null } },
@@ -259,12 +268,13 @@ export class SiteService {
         })
       : [];
 
-    const { metaData: _meta, ...publicBusiness } = business;
+    const { metaData: _meta, currency, ...publicBusiness } = business;
 
     return {
       business: publicBusiness,
       storefront,
       services,
+      serviceBookingInfo: publicServiceBookingInfo(serviceInfoRows, currency),
       products,
       shippingZones,
       completedOrdersCount,
