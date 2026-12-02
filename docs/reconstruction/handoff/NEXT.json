@@ -405,9 +405,125 @@
    }
   ]
  },
+ "unresolvable": [
+  {
+   "id": "H1-BETA-AI-OFF-PROOF",
+   "unknown_deps": [
+    "V1-KEY-OFF-NAV"
+   ]
+  },
+  {
+   "id": "H1-BETA-ROLLBACK-RUNBOOK",
+   "unknown_deps": [
+    "V1-FU-DEPLOY-ON-APPROVAL"
+   ]
+  },
+  {
+   "id": "H1-E10-CONNECT-FLOW-SERVER",
+   "unknown_deps": [
+    "S1-C-SEC-OAUTH-PKCE-REDIS",
+    "S1-A-SEC-CONNECTOR-CRYPTO"
+   ]
+  },
+  {
+   "id": "H1-E4-ANTISPLIT-DB-PROOF",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ]
+  },
+  {
+   "id": "H1-S1-GATE",
+   "unknown_deps": [
+    "S1-A-SEC-CONNECTOR-CRYPTO",
+    "S1-B-SEC-KEYSTORE-ADMIN-GUARD",
+    "S1-C-SEC-OAUTH-PKCE-REDIS",
+    "S1-D-SEC-TOKEN-KEY-ROTATION",
+    "S1-E-V2-BETA-CONVERGENCE-PLAN",
+    "P251",
+    "P358",
+    "P384",
+    "P418",
+    "V1-AR-ACCESS-1",
+    "V1-AR-ACCESS-2a",
+    "V1-AR-ACCESS-2b",
+    "IA-012",
+    "KEY-SEC-2",
+    "KEY-SEC-3",
+    "P446"
+   ]
+  },
+  {
+   "id": "H1-S1-TOKEN-REENCRYPT-JOB",
+   "unknown_deps": [
+    "S1-D-SEC-TOKEN-KEY-ROTATION",
+    "S1-A-SEC-CONNECTOR-CRYPTO"
+   ]
+  },
+  {
+   "id": "H2-K1-AUTHORITY-STORES-DESIGN",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ]
+  },
+  {
+   "id": "H2-KERNEL-MAP-CANON",
+   "unknown_deps": [
+    "S4-SEVEN-KERNEL-AND-JARVIS"
+   ]
+  },
+  {
+   "id": "KMA-MT-07-AUTHORITY",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
+    "IA-012"
+   ]
+  },
+  {
+   "id": "RW-R10-MCP-FABRIC-DESIGN",
+   "unknown_deps": [
+    "S2-E10-CONNECTOR-SOCIAL-CREATIVE"
+   ]
+  },
+  {
+   "id": "RW-R5-RAG-DESIGN",
+   "unknown_deps": [
+    "S3-E7-PRIVACY-RAG-EVALS"
+   ]
+  },
+  {
+   "id": "RW-R8-SKILLS-DESIGN",
+   "unknown_deps": [
+    "S3-E9-DETERMINISTIC-KEY"
+   ]
+  },
+  {
+   "id": "RW-R9-DESIGN",
+   "unknown_deps": [
+    "IA-012"
+   ]
+  },
+  {
+   "id": "S3-E11-RESERVED-MATTER-FLAGS",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ]
+  },
+  {
+   "id": "S3-E5-PACK-SIGNOFF",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ]
+  },
+  {
+   "id": "S3-E6-CREDENTIAL-DISPATCH-BLOCK",
+   "unknown_deps": [
+    "S2-E3-DISPATCH-QR-MOBILE"
+   ]
+  }
+ ],
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 74,
+  "follow_ups_todo": 75,
   "owner_open": 19
  }
 }

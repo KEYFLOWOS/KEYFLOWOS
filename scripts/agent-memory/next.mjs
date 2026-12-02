@@ -97,8 +97,12 @@ export function buildNext({ ledger, v1Status, plan }) {
   for (const f of ledger.follow_ups ?? []) {
     if (f.status === 'todo') candidates.push({ id: f.id, source: 'follow-up', lane: f.lane, priority: f.priority, k1: 1, k2: 0, k3: 0, title: f.title });
   }
+  const knownIds = new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id)]);
+  const unresolvable = [];
   for (const p of plan.packets) {
     if (p.status !== 'todo' || p.confidence !== 'firm' || p.kind === 'decision') continue;
+    const unknown = (p.depends_on ?? []).filter((d) => !knownIds.has(d));
+    if (unknown.length) { unresolvable.push({ id: p.id, unknown_deps: unknown }); continue; }
     if (!(p.depends_on ?? []).every(done)) continue;
     candidates.push({ id: p.id, source: `phase-${p.phase}`, lane: p.lane, priority: p.priority, k1: 2, k2: 0, k3: p.phase });
   }
@@ -121,6 +125,8 @@ export function buildNext({ ledger, v1Status, plan }) {
     owner,
     capacity,
     pull: Object.fromEntries(Object.entries(pull).map(([k, v]) => [k, v.slice(0, 15)])),
+    // Firm packets that can never start: a dependency names an id that is in neither plan (fix the plan).
+    unresolvable: unresolvable.sort(byId),
     counts: { in_flight_open: open.length, follow_ups_todo: (ledger.follow_ups ?? []).filter((f) => f.status === 'todo').length, owner_open: ownerOpen.length },
   };
 }
@@ -143,6 +149,11 @@ export function renderNextMd(n) {
       L.push('', `Starts next when there is room (capacity now ${n.capacity[p] ?? 0}):`);
       n.pull[p].slice(0, 8).forEach((x) => L.push(`- ${x.id} (${x.lane}, ${x.priority}, ${x.source})${x.title ? `: ${x.title}` : ''}`));
     }
+    L.push('');
+  }
+  if (n.unresolvable?.length) {
+    L.push('## Plan errors: packets that can never start', '', 'A dependency names an id found in neither plan. Correct the id or record the dependency as done.', '');
+    n.unresolvable.forEach((u) => L.push(`- ${u.id}: ${u.unknown_deps.join(', ')}`));
     L.push('');
   }
   return L.join('\n');

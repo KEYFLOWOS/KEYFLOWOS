@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1075,
+  "points_remaining": 1092,
   "points_done": 422.5,
-  "pct_done": 28.2
+  "pct_done": 27.9
  },
  "milestones": [
   {
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 22,
+   "in_flight": 23,
    "uncertain_done": 139,
-   "owner_questions_open": 16,
+   "owner_questions_open": 19,
    "window": {
     "earliest": "2026-12-02",
     "latest": "2026-12-02"
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 107,
+   "packets_remaining": 126,
    "packets_done": 3,
-   "points_remaining": 113.5,
+   "points_remaining": 130.5,
    "points_remaining_range": [
-    113.5,
-    113.5
+    130.5,
+    130.5
    ],
    "points_done": 3,
-   "pct_done": 2.6,
+   "pct_done": 2.2,
    "build_weeks": [
-    0.9,
-    2.2
+    1,
+    2.6
    ],
    "beta_weeks": [
     0,
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-14",
-    "latest": "2026-12-31"
+    "earliest": "2026-12-15",
+    "latest": "2027-01-03"
    }
   },
   {
@@ -292,8 +292,8 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-01-26",
-    "latest": "2027-04-04"
+    "earliest": "2027-01-27",
+    "latest": "2027-04-07"
    }
   },
   {
@@ -416,7 +416,7 @@
    ],
    "window": {
     "earliest": "2027-03-14",
-    "latest": "2027-07-15"
+    "latest": "2027-07-18"
    }
   },
   {
@@ -528,8 +528,8 @@
     "KP2-PORTAL-L6-GATE"
    ],
    "window": {
-    "earliest": "2027-03-26",
-    "latest": "2027-09-05"
+    "earliest": "2027-03-27",
+    "latest": "2027-09-08"
    }
   }
  ],

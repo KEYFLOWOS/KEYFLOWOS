@@ -840,3 +840,22 @@ test('VER-03: a recorded VERIFIED check settles a one-side packet as done; PARTI
   assert.equal(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }).status, 'in-progress');
   assert.equal(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }).uncertain, false);
 });
+
+import { verificationErrors } from '../lib.mjs';
+
+test('VER-04: test files do not make a side; packages/ui counts as web', () => {
+  assert.deepEqual(missingSides({ files: ['apps/server/src/a.ts', 'apps/web/src/__tests__/b.test.tsx'] }, [{ files: ['apps/server/src/a.ts'] }]), []);
+  assert.deepEqual(missingSides({ files: ['apps/server/src/a.ts', 'packages/ui/src/c.tsx'] }, [{ files: ['apps/server/src/a.ts'] }]), ['web']);
+});
+
+test('VER-05: a settled one-side packet keeps its origin in the tag and drops missing_sides', () => {
+  const d = { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: ['a'], missing_sides: ['web'] };
+  const v = applyVerification(d, { id: 'X', verdict: 'VERIFIED' });
+  assert.equal(v.derived_from, 'code-commit-one-side+verified');
+  assert.equal(v.missing_sides, undefined);
+});
+
+test('VER-06: duplicate, unknown and badly-ruled checks are errors', () => {
+  const errs = verificationErrors({ checks: [{ id: 'A', verdict: 'VERIFIED' }, { id: 'A', verdict: 'PARTIAL' }, { id: 'Z', verdict: 'VERIFIED' }, { id: 'B', verdict: 'FINE' }] }, new Set(['A', 'B']));
+  assert.deepEqual(errs, ['duplicate check for A', 'check for Z, which is not a plan packet', 'unknown verdict "FINE" for B']);
+});

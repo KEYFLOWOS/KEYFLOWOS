@@ -1170,6 +1170,15 @@
    "priority": "P2",
    "source": "FU-REMINDER-HONESTY-WEB delta review",
    "status": "todo"
+  },
+  {
+   "id": "FU-L-078",
+   "title": "Phase 1 batch 4: check the 8 packets counted done from compacted commits whose write set names web and server but one side looks unbuilt (SWP-KEY-SHELL-SMOKE, SWP-INV-DETAIL, EXPENSES-HUB-1, SWP-SERVICE-DEPOSIT, SWP-FIN-OVERVIEW-TRUTH, SWP-FIN-CASH-SOURCES, WEDGE-WA-INBOUND-CAPTURE, FU-LEDGER-ZONED-FROM) and correct the 5 unmatched V1-* dependency ids in PROGRAMME-PLAN-001 (M201 correctness review)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "M201 correctness review",
+   "status": "todo"
   }
  ],
  "owner_queue": [

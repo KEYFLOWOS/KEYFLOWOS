@@ -231,7 +231,11 @@ function main() {
   const plan = read('docs/reconstruction/PROGRAMME-PLAN-001.json');
   const ledger = read('docs/reconstruction/WORK-LEDGER.json');
   const unlocks = read('docs/reconstruction/ROADMAP-UNLOCKS.json');
-  const log = execFileSync('git', ['log', 'origin/main', '--since=8 weeks ago', '--format=%cs %s'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean);
+  // The window ends at --today and starts eight weeks before it, so the same inputs give the same output on any day.
+  const ti0 = args.indexOf('--today');
+  const end = ti0 >= 0 ? args[ti0 + 1] : execFileSync('git', ['log', '-1', '--format=%cs', 'origin/main'], { cwd: root, encoding: 'utf8' }).trim();
+  const start = new Date(`${end}T00:00:00Z`); start.setUTCDate(start.getUTCDate() - 56);
+  const log = execFileSync('git', ['log', 'origin/main', `--since=${start.toISOString().slice(0, 10)}T00:00:00Z`, `--until=${end}T23:59:59Z`, '--format=%cs %s'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean);
   const sizeById = new Map(v1Status.packets.map((p) => [p.id, p.size]));
   const ti = args.indexOf('--today');
   const today = ti >= 0 ? args[ti + 1] : execFileSync('git', ['log', '-1', '--format=%cs', 'origin/main'], { cwd: root, encoding: 'utf8' }).trim();

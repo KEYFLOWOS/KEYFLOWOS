@@ -3,7 +3,7 @@
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
   "main_sha": "dd6fdb05a5d9d0e79d646f2f9fa2866bafa648bb",
-  "main_commit_date": "2026-12-01T21:45:51+00:00",
+  "main_commit_date": "2026-12-01T21:45:51Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -19,6 +19,8 @@
    "prior-status-file+wave-2b-commit": "done: the prior file said \"wave-2b\" and the wave 2b commit is on main. Certain.",
    "code-commit-subject": "done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
    "code-commit-one-side": "in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.",
+   "code-commit-one-side+verified": "done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.",
+   "code-commit-one-side+partial": "in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.",
    "code-commit-subject+verified": "done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.",
    "code-commit-subject+moot": "done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.",
    "code-commit-subject+partial": "in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.",

@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH } from './lib.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, verificationErrors } from './lib.mjs';
 import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches } from './git.mjs';
 
 export function generate(root, ref, { withBranches = false } = {}) {
@@ -26,6 +26,8 @@ export function generate(root, ref, { withBranches = false } = {}) {
   const branches = withBranches ? unmergedPacketBranches(root, ref) : null;
   const verificationText = tryShow(root, ref, VERIFICATION_PATH);
   const verification = verificationText ? JSON.parse(verificationText) : null;
+  const vErrors = verificationErrors(verification, new Set(plan.packets.map((p) => p.id)));
+  if (vErrors.length) throw new Error(`V1-VERIFICATION.json: ${vErrors.join('; ')}`);
   return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification });
 }
 

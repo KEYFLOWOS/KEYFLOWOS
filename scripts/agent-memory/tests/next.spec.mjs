@@ -87,6 +87,13 @@ test('NX-08: a packet in flight under another name (alias) is not offered again'
   assert.deepEqual(n.pull.antigravity.map((x) => x.id), ['V-B']);
 });
 
+test('NX-09: a firm packet whose dependency is in neither plan is listed as a plan error, not silently dropped', () => {
+  const p = { packets: [...plan.packets, { id: 'G-9', status: 'todo', confidence: 'firm', kind: 'build', lane: 'web', priority: 'P0', phase: 6, depends_on: ['NOWHERE-1'] }] };
+  const n = buildNext({ ledger: ledger(), v1Status, plan: p });
+  assert.deepEqual(n.unresolvable, [{ id: 'G-9', unknown_deps: ['NOWHERE-1'] }]);
+  assert.match(renderNextMd(n), /G-9: NOWHERE-1/);
+});
+
 test('NX-06: the output is deterministic', () => {
   const a = renderNextMd(buildNext({ ledger: ledger(), v1Status, plan }));
   const l = ledger();

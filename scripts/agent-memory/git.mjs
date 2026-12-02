@@ -5,7 +5,7 @@ const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', ma
 
 export const repoRoot = () => git(['rev-parse', '--show-toplevel'], process.cwd()).trim();
 export const revParse = (root, ref) => git(['rev-parse', ref], root).trim();
-export const commitDate = (root, ref) => git(['log', '-1', '--format=%cI', ref], root).trim();
+export const commitDate = (root, ref) => git(['log', '-1', '--format=%cI', ref], root).trim().replace(/[+-]00:00$/, 'Z');
 export const show = (root, ref, path) => git(['show', `${ref}:${path}`], root);
 
 export function tryShow(root, ref, path) {
