@@ -31,6 +31,7 @@ import {
   getCalendarStatus,
   syncBookingToCalendar,
   updateBookingStatus,
+  type BookingCancelInitiator,
   fetchBookingStats,
   fetchScheduleHealth,
   getBusinessById,
@@ -490,9 +491,11 @@ export default function BookingsPage() {
     }
   }
 
-  const handleStatusChange = useCallback(async (bookingId: string, newStatus: string) => {
+  // FU-L-087: a cancel from the drawer names who cancelled (cancelledBy); the server reads one that names nobody as
+  // a customer cancel, which forfeits a paid deposit (D-26, D-65).
+  const handleStatusChange = useCallback(async (bookingId: string, newStatus: string, cancelledBy?: BookingCancelInitiator) => {
     if (!businessId) return;
-    const res = await updateBookingStatus(bookingId, newStatus, businessId);
+    const res = await updateBookingStatus(bookingId, newStatus, businessId, cancelledBy);
     if (res.data) {
       await loadData();
       setSelectedBooking((prev) => (prev?.id === bookingId ? res.data : prev));
@@ -946,6 +949,7 @@ export default function BookingsPage() {
       <AnimatePresence>
         {selectedBooking && (
           <BookingDetailDrawer
+            key={selectedBooking.id}
             selectedBooking={selectedBooking}
             onClose={() => setSelectedBooking(null)}
             onStatusChange={handleStatusChange}
