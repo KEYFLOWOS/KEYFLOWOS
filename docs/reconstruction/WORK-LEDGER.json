@@ -420,13 +420,14 @@
    "evidence": [
     "phase 1",
     "RED aac1bfdfd (9 fail), FIX cae7722d2; pin test to server plans.ts; typecheck 0; lint 12; web suite 7 load timeouts in unrelated files, all pass alone (CI to confirm)",
-    "round 2 RED c125dc752 (14 fail), FIX f39c1429c; 90/90 targeted; typecheck 0; lint 12"
+    "round 2 RED c125dc752 (14 fail), FIX f39c1429c; 90/90 targeted; typecheck 0; lint 12",
+    "delta review CONFIRMED (SPC-03 follows the plan table name in D-161)"
    ],
    "blocked_by": [],
    "aliases": [
     "PLAN-TABLE"
    ],
-   "next_action": "delta review running",
+   "next_action": "ready for the next Claude wave",
    "since": "2026-12-02"
   },
   {
@@ -1660,6 +1661,48 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
+    "state": "needed",
+    "record": null
+   }
+  },
+  {
+   "id": "FU-L-085",
+   "title": "Sign-up and login marketing panels promise 'AI Assistant: drafts replies' and 'Smart Analytics' while KEY is off for v1 (plan-table delta review NOTE-1)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "2026-12-02 reviews and R&D",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "needed",
+    "record": null
+   }
+  },
+  {
+   "id": "FU-L-086",
+   "title": "Billing AI history shows raw internal keys (social_caption, crm_analysis): show readable labels (plan-table delta review NOTE-2)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "2026-12-02 reviews and R&D",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "needed",
+    "record": null
+   }
+  },
+  {
+   "id": "FU-L-087",
+   "title": "Owner cancels from the app forfeit a paid deposit: the web never sends cancelledBy and the server reads it as a customer cancel (RND-D finding; second reader verifying)",
+   "lane": "both",
+   "size": "S",
+   "priority": "P0",
+   "source": "2026-12-02 reviews and R&D",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
     "state": "needed",
     "record": null
    }

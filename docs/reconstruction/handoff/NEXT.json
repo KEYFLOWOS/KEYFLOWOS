@@ -52,7 +52,7 @@
      "id": "PLAN-TABLE-WEB",
      "priority": "P1",
      "stage": "review",
-     "next_action": "delta review running"
+     "next_action": "ready for the next Claude wave"
     },
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
@@ -519,7 +519,17 @@
     "state": "needed"
    },
    {
+    "id": "FU-L-085",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-L-046",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-086",
     "priority": "P3",
     "state": "needed"
    }
@@ -616,6 +626,11 @@
     "id": "FU-L-067",
     "priority": "P0",
     "state": "in-progress"
+   },
+   {
+    "id": "FU-L-087",
+    "priority": "P0",
+    "state": "needed"
    },
    {
     "id": "FU-L-017",
@@ -942,7 +957,7 @@
  ],
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 81,
+  "follow_ups_todo": 84,
   "owner_open": 19
  }
 }
