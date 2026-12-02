@@ -178,8 +178,9 @@ export default function FinancialFlowPage() {
   // the server's gate (SENT, OVERDUE, PARTIALLY_PAID) would send it. A read that does not answer leaves the signal's
   // recorded status; with neither, Remind stays and the server's refusal is said in the queue (COR-HID-1).
   // The reads wait for the member's my-access answer and are skipped when it states no revenue read (the read is
-  // revenue read, D-100: each would be refused). Only items whose recorded status is unknown or remindable are read
-  // (a recorded PAID or VOID cannot become remindable), at most INVOICE_READ_CONCURRENCY at a time.
+  // revenue read, D-100: each would be refused). Every item is read except one recorded VOID, the only terminal status:
+  // a refund reopens a PAID invoice to PARTIALLY_PAID or SENT (D-14, D-102), so a recorded PAID can be remindable again
+  // (FU-L-077). At most INVOICE_READ_CONCURRENCY reads run at a time.
   const [invoiceStatusById, setInvoiceStatusById] = useState<Record<string, string>>({});
   const levelsKnownForBusiness = Boolean(levelsAnswer && levelsAnswer.businessId === businessId);
   const revenueUnreadable = levelsKnownForBusiness && levelsAnswer?.levels?.revenue === "none";
@@ -189,7 +190,7 @@ export default function FinancialFlowPage() {
       new Set(
         signals
           .map((s) => queueInvoiceOf(s))
-          .filter(({ invoiceId, recordedStatus }) => !!invoiceId && (recordedStatus === null || canRemindInvoice(recordedStatus)))
+          .filter(({ invoiceId, recordedStatus }) => !!invoiceId && recordedStatus !== "VOID")
           .map(({ invoiceId }) => invoiceId as string),
       ),
     );

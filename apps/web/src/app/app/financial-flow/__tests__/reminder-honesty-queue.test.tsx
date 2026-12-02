@@ -17,8 +17,10 @@
  *           not cleared, and the queue says it was logged but not emailed
  *   RH-Q07  a reminder answered { delivered: true } clears the item as before, with no "not emailed" message
  *   RH-Q08  a member the server states has no revenue read makes no invoice reads
- *   RH-Q09  an invoice whose recorded status is not remindable (PAID, VOID) is not read; an unknown or remindable one is
+ *   RH-Q09  an invoice whose recorded status is VOID (terminal) is not read; a recorded PAID, an unknown or a
+ *           remindable one is (FU-L-077: a refund reopens PAID, D-14, D-102)
  *   RH-Q10  the invoice reads run at most 6 at a time
+ *   RH-Q11  a signal recorded as PAID whose invoice a refund reopened to SENT offers Remind (FU-L-077, RND-B 0b)
  */
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, cleanup } from "@testing-library/react";
@@ -193,7 +195,7 @@ describe("Financial Flow: AR Clerk Queue offers Remind only for a remindable inv
     expect(invoiceReads()).toEqual([]);
   });
 
-  it("RH-Q09 a recorded PAID or VOID invoice is not read; an unknown or remindable one is", async () => {
+  it("RH-Q09 a recorded VOID invoice is not read; a recorded PAID, an unknown or a remindable one is", async () => {
     access.answer = { modules: { revenue: "read" } };
     await renderQueue([
       signal("sig_p", "Invoice Paid: Invoice inv_p", "invoice.paid", { invoice: { id: "inv_p", status: "PAID" } }),
@@ -203,6 +205,7 @@ describe("Financial Flow: AR Clerk Queue offers Remind only for a remindable inv
     ]);
     await settle(50);
     expect([...invoiceReads()].sort()).toEqual([
+      "/commerce/businesses/biz_rh_1/invoices/inv_p",
       "/commerce/businesses/biz_rh_1/invoices/inv_s",
       "/commerce/businesses/biz_rh_1/invoices/inv_u",
     ]);
@@ -218,5 +221,20 @@ describe("Financial Flow: AR Clerk Queue offers Remind only for a remindable inv
     await settle(100);
     expect(access.maxInFlight).toBeGreaterThan(0);
     expect(access.maxInFlight).toBeLessThanOrEqual(6);
+  });
+
+  it("RH-Q11 a signal recorded as PAID whose invoice a refund reopened to SENT offers Remind (FU-L-077)", async () => {
+    access.answer = { modules: { revenue: "read" } };
+    invoiceStatusById.inv_refunded = "SENT";
+    apiPostMock.mockResolvedValue({ data: { delivered: true, channel: "email" }, error: null });
+    resolveFlowSignalMock.mockResolvedValue({ data: { status: "RESOLVED" }, error: null });
+    await renderQueue([
+      signal("sig_refunded", "Invoice Paid: Invoice inv_refunded", "invoice.paid", { invoice: { id: "inv_refunded", status: "PAID" } }),
+    ]);
+    await waitFor(() => expect(remindButtons()).toHaveLength(1));
+    expect(screen.queryByText(/No reminder: this invoice is PAID/)).toBeNull();
+    expect(apiGetMock).toHaveBeenCalledWith("/commerce/businesses/biz_rh_1/invoices/inv_refunded");
+    await clickAndSettle(remindButtons()[0]);
+    expect(apiPostMock).toHaveBeenCalledWith({ path: "/commerce/businesses/biz_rh_1/invoices/inv_refunded/send-reminder", body: {} });
   });
 });
