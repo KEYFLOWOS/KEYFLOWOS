@@ -33,8 +33,8 @@
     {
      "id": "DOCS-P19-LAND",
      "priority": "P1",
-     "stage": "ready",
-     "next_action": "open the docs wave PR, two reviews, queue"
+     "stage": "review",
+     "next_action": "two reviews of the compacted docs wave, then PR and the merge queue"
     },
     {
      "id": "FU-REMINDER-HONESTY-WEB",
@@ -46,7 +46,7 @@
      "id": "GEN-NO-TENANT-HARDCODE",
      "priority": "P1",
      "stage": "review",
-     "next_action": "delta review running"
+     "next_action": "delta reviews of round 4"
     },
     {
      "id": "PLAN-TABLE-WEB",
@@ -407,7 +407,7 @@
  },
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 72,
+  "follow_ups_todo": 73,
   "owner_open": 19
  }
 }

@@ -238,13 +238,13 @@
    "lane": "docs",
    "priority": "P1",
    "party": "claude",
-   "stage": "ready",
+   "stage": "review",
    "waiting_on": "claude",
-   "branch": "wave/v1-docs-p19",
-   "head": null,
+   "branch": "wave/v1-wave-m201",
+   "head": "d74337f24",
    "evidence": [],
    "blocked_by": [],
-   "next_action": "open the docs wave PR, two reviews, queue",
+   "next_action": "two reviews of the compacted docs wave, then PR and the merge queue",
    "since": "2026-12-02"
   },
   {
@@ -326,7 +326,7 @@
    "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/GEN-NO-TENANT-HARDCODE",
-   "head": "fe7804f37",
+   "head": "72b74eba9",
    "evidence": [
     "RED 83d05d57f",
     "FIX d0ccf2885",
@@ -334,7 +334,7 @@
     "round 2 RED 354de7197, FIX d043cd7f4, doc fe7804f37; census 55/55; script-spec line 366/368 (2 known git-version failures, fixed on the docs branch)"
    ],
    "blocked_by": [],
-   "next_action": "delta review running",
+   "next_action": "delta reviews of round 4",
    "since": "2026-12-02"
   },
   {
@@ -1150,6 +1150,15 @@
    "size": "XS",
    "priority": "P2",
    "source": "PLAN-TABLE-WEB build 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-076",
+   "title": "Scrub the production server address and owner email addresses from tracked files on main (DEPLOYMENT.md, deploy-prod.ps1 (move to an env var), render.yaml, a mockup); git history keeps them (owner told)",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P1",
+   "source": "docs wave m201 preparation",
    "status": "todo"
   }
  ],
