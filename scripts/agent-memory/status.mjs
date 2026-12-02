@@ -28,8 +28,13 @@ export function generate(root, ref, { withBranches = false } = {}) {
   const verification = verificationText ? JSON.parse(verificationText) : null;
   const vErrors = verificationErrors(verification, new Set(plan.packets.map((p) => p.id)));
   if (vErrors.length) throw new Error(`V1-VERIFICATION.json: ${vErrors.join('; ')}`);
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification });
+  // JOURNEY-STEP-CENSUS (G1): the per-step census committed at the ref; never fetched from CI.
+  const censusText = tryShow(root, ref, CENSUS_PATH);
+  const census = censusText ? JSON.parse(censusText) : null;
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census });
 }
+
+import { CENSUS_PATH } from './lib.mjs';
 
 const FLAGS = new Set(['--check', '--stdout', '--with-branches', '--ref']);
 

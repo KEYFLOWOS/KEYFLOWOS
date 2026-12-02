@@ -626,14 +626,16 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null }) {
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null }) {
   const checkById = new Map((verification?.checks ?? []).map((c) => [c.id, c]));
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
   const revertedBy = computeRevertedCommits(commits);
   const evidenceDateById = {};
+  // JOURNEY-STEP-CENSUS (G1): steps the committed census records red, by owning packet.
+  const journeyRedById = redStepsByPacket(census);
   const rows = plan.packets.map((p) => {
-    const d = applyVerification(
+    const verified = applyVerification(
       deriveStatus(p, {
         priorRow: priorById.get(p.id),
         commits,
@@ -643,6 +645,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       }),
       checkById.get(p.id),
     );
+    const d = applyJourneyCensus(verified, journeyRedById.get(p.id));
     if (d.status === 'done') {
       const ev = commitEvidence(p.id, commits, p, revertedBy);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
@@ -662,6 +665,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       uncertain: d.uncertain,
       evidence: d.evidence,
       ...(d.missing_sides ? { missing_sides: d.missing_sides } : {}),
+      ...(d.journey_red ? { journey_red: d.journey_red } : {}),
       depends_on: p.depends_on ?? [],
       title: p.title,
     };
@@ -708,7 +712,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       do_not_edit: 'Generated file. Change the inputs and re-run the script.',
       main_sha: mainSha,
       main_commit_date: mainDate,
-      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
+      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, ...(census ? [CENSUS_PATH] : []), `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
       how_status_is_derived: {
         'compacted-commit': 'done: an un-reverted fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)" touching product code (for non-tests-only packets). Certain.',
         'compacted-tests-only': 'done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.',
@@ -728,6 +732,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file(in-progress)': 'in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.',
         'prior-status-file(wave-2b)': 'in-progress: the prior file said "wave-2b" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.',
         'no-evidence': 'todo: the packet was added to the plan after the prior status file and no un-reverted tree-backed fix or feat commit on main names it (docs and test commits may).',
+        'journey-red': 'in-progress, as the suffix "+journey-red" on any done derivation: the packet owns a journey step that JOURNEY-STEP-CENSUS.json records red at the latest recorded e2e-live run on main (journey_red lists the steps). Certain. G1 of RND-D-V1-JOURNEYS; the census is committed, never fetched.',
       },
       limits: [
         'Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.',
@@ -1258,3 +1263,32 @@ export function writeSetMatch(filePath, files) {
   return { inside, checkable: true };
 }
 
+// JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS guard G1). The census itself is kept by journey-census.mjs.
+export const CENSUS_PATH = 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json';
+
+/**
+ * Status rule (G1, an extension of D-392 rule (1)): packet id -> labels of the census steps it owns that are red
+ * at the latest recorded e2e-live run on main.
+ */
+export function redStepsByPacket(census) {
+  const out = new Map();
+  for (const row of census?.rows ?? []) {
+    if (row.state_on_main !== 'red') continue;
+    for (const o of row.owners ?? []) {
+      if (!out.has(o)) out.set(o, []);
+      out.get(o).push(row.id ?? row.title);
+    }
+  }
+  for (const v of out.values()) v.sort();
+  return out;
+}
+
+/**
+ * A packet is not counted done while a census step it owns is red: done becomes in-progress, tagged
+ * "<derivation>+journey-red", with the red steps listed. Certain: the census records the run that showed it.
+ * Anything not done is left alone.
+ */
+export function applyJourneyCensus(derived, redSteps) {
+  if (derived.status !== 'done' || !redSteps?.length) return derived;
+  return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+journey-red`, uncertain: false, journey_red: [...redSteps] };
+}

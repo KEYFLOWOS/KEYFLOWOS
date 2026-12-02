@@ -91,9 +91,20 @@ test('JSC-04: per-step results from the list reporter lines of a job log; the fa
       'sweep-public-booking-methods.spec.ts|a TTD business: Cash only|desktop|passed',
     ],
   );
+  // In a GitHub job log only the journeys step counts: Release 0 and the harness self-check run in steps of their own.
+  const log = [
+    '2026-12-02T20:18:36Z ##[group]Run cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone',
+    '2026-12-02T20:19:00Z   ✘    1 [phone] › e2e/release0-live.spec.ts:80:5 › Release 0 › the journey (50s)',
+    '2026-12-02T20:19:37Z ##[group]Run cd apps/web && pnpm exec playwright test e2e/journeys/harness-self-check.spec.ts --project=phone',
+    '2026-12-02T20:19:40Z   ✓    1 [phone] › e2e/journeys/harness-self-check.spec.ts:70:3 › journey harness self-check › is raised (1s)',
+    '2026-12-02T20:19:51Z ##[group]Run cd apps/web && pnpm exec playwright test e2e/journeys/ --grep-invert @harness --project=phone --project=desktop',
+    '2026-12-02T20:20:00Z   ✓    1 [phone] › e2e/journeys/a-start-business.spec.ts:166:7 › journey A: start the business › A1 x (2.5s)',
+    '2026-12-02T20:47:10Z ##[group]Run {',
+  ].join('\n');
+  assert.deepEqual(resultsFromListLog(log, 'v').map((r) => r.title), ['A1 x']);
 });
 
-const row = (file, title, extra = {}) => ({ id: parseStepId(title), file, title, tags: [], owners: [], proposed_owners: [], surfaces: [], state_on_main: 'unrecorded', ...extra });
+const row = (file, title, extra = {}) => ({ id: parseStepId(title), file, title, tags: [], owners: [], proposed_owners: [], surfaces: [], state_on_main: 'unrecorded', launch_covered: false, ...extra });
 
 test('JSC-05: recording a run: red anywhere is red, green where it ran, tagged or not-run otherwise', () => {
   const census = {
@@ -147,6 +158,10 @@ test('JSC-06: sync adds a row for a new test, refreshes lines and surfaces, and 
   const added = out.rows.find((r) => r.id === 'B2');
   assert.deepEqual({ owners: added.owners, state: added.state_on_main, tags: added.tags }, { owners: [], state: 'unrecorded', tags: ['@staging'] });
   assert.ok(out.rows.some((r) => r.title === 'a test with no step id' && r.id === null));
+  // With the plan's tracks, sync also refreshes launch_covered.
+  const withTracks = syncCensus(census, scanned, new Map([['CATALOG-1', 'launch'], ['CLAIM-LOOP', 'follow-on']]));
+  assert.equal(withTracks.rows.find((r) => r.id === 'B1').launch_covered, true);
+  assert.equal(withTracks.rows.find((r) => r.id === 'E8a').launch_covered, false);
 });
 
 test('JSC-07: the written file-to-route mapping (rule 3)', () => {
@@ -186,6 +201,10 @@ test('JSC-08: rule 1 and owner errors', () => {
     'rule 1: the row B7 (b-catalog.spec.ts) names a test that does not exist: "B7 gone"',
     "CATALOG-1's definition of done names journey B2, which has no census row",
   ]);
+  const stale = { ...census, rows: [{ ...census.rows[0], owners: ['X'], proposed_owners: [] }] };
+  assert.ok(
+    censusErrors({ census: stale, sources: SRC, plan, routeMap: ROUTE_MAP }).includes('B1 (b-catalog.spec.ts): launch_covered should be true (run: node scripts/agent-memory/journey-census.mjs sync)'),
+  );
 });
 
 test('JSC-09: rules 2, 3 and 4 are ratchets against known_violations', () => {
@@ -198,7 +217,7 @@ test('JSC-09: rules 2, 3 and 4 are ratchets against known_violations', () => {
   const census = {
     rows: [
       row('b-catalog.spec.ts', 'B1 one', { journey: 'B', track: 'launch', state_on_main: 'red', owners: [], surfaces: ['/book/<param>'] }),
-      row('b-catalog.spec.ts', 'B2 two', { journey: 'B', track: 'launch', state_on_main: 'red', owners: ['CATALOG-1'] }),
+      row('b-catalog.spec.ts', 'B2 two', { journey: 'B', track: 'launch', state_on_main: 'red', owners: ['CATALOG-1'], launch_covered: true }),
     ],
   };
   const v = censusViolations({ census, plan, routeMap: ROUTE_MAP });
