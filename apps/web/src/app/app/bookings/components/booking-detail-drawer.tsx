@@ -35,11 +35,16 @@ import { canOpenModule } from "@/lib/nav-config";
 import { googleDeepLinks } from "@/lib/google-deep-links";
 import { TimeLogWidget } from "../../commerce/components/time-log-widget";
 import { buildWhatsAppLink, ownBusinessCountry } from "@/lib/whatsapp";
+import type { BookingCancelInitiator } from "@/lib/client";
 
 interface BookingDetailDrawerProps {
   selectedBooking: Booking;
   onClose: () => void;
-  onStatusChange: (bookingId: string, newStatus: string) => void;
+  /**
+   * A CANCELLED change always names who cancelled (FU-L-087): the server reads a cancel that names nobody as a
+   * customer cancel, which forfeits a paid deposit (D-26, D-65).
+   */
+  onStatusChange: (bookingId: string, newStatus: string, cancelledBy?: BookingCancelInitiator) => void;
   onSyncCalendar: (bookingId: string) => void;
   onReschedule?: (bookingId: string, newStartTime: string) => void;
   onUpdateNotes?: (bookingId: string, notes: string) => void;
@@ -194,6 +199,9 @@ export default function BookingDetailDrawer({
   businessId,
 }: BookingDetailDrawerProps) {
   const [showReschedule, setShowReschedule] = useState(false);
+  // FU-L-087: Cancel asks who cancelled before anything is sent; nothing is chosen for the owner.
+  const [askCancel, setAskCancel] = useState(false);
+  const [cancelledBy, setCancelledBy] = useState<BookingCancelInitiator | null>(null);
   const [editingNotes, setEditingNotes] = useState(false);
   const [notesText, setNotesText] = useState(selectedBooking.notes ?? "");
   const [editingLocation, setEditingLocation] = useState(false);
@@ -633,7 +641,11 @@ export default function BookingDetailDrawer({
                     <CheckCircle2 className="w-3.5 h-3.5" /> Confirm
                   </button>
                   <button
-                    onClick={() => onStatusChange(selectedBooking.id, "CANCELLED")}
+                    onClick={() => {
+                      setCancelledBy(null);
+                      setAskCancel(true);
+                    }}
+                    aria-expanded={askCancel}
                     className="flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-xs font-medium transition-colors"
                     style={{ background: "hsl(var(--kf-error) / 0.1)", borderWidth: 1, borderColor: "hsl(var(--kf-error) / 0.3)", color: "hsl(var(--kf-error))" }}
                   >
@@ -651,7 +663,11 @@ export default function BookingDetailDrawer({
                     <CheckCircle2 className="w-3.5 h-3.5" /> Complete
                   </button>
                   <button
-                    onClick={() => onStatusChange(selectedBooking.id, "CANCELLED")}
+                    onClick={() => {
+                      setCancelledBy(null);
+                      setAskCancel(true);
+                    }}
+                    aria-expanded={askCancel}
                     className="flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-xs font-medium transition-colors"
                     style={{ background: "hsl(var(--kf-error) / 0.1)", borderWidth: 1, borderColor: "hsl(var(--kf-error) / 0.3)", color: "hsl(var(--kf-error))" }}
                   >
@@ -665,6 +681,62 @@ export default function BookingDetailDrawer({
                 </div>
               )}
             </div>
+            {askCancel && (selectedBooking.status === "PENDING" || selectedBooking.status === "CONFIRMED") && (
+              <div className="rounded-xl border border-border/50 p-3 space-y-3">
+                <div
+                  role="radiogroup"
+                  aria-labelledby="booking-cancel-initiator-label"
+                  aria-describedby="booking-cancel-initiator-hint"
+                  className="space-y-2"
+                >
+                  <p id="booking-cancel-initiator-label" className="text-xs font-semibold">
+                    Who cancelled?
+                  </p>
+                  <p id="booking-cancel-initiator-hint" className="text-[11px] text-muted-foreground">
+                    A paid deposit is kept as forfeited only when the customer cancelled.
+                  </p>
+                  {(
+                    [
+                      ["BUSINESS", "The business"],
+                      ["CUSTOMER", "The customer"],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <label key={value} className="flex items-center gap-2 min-h-[44px] text-xs cursor-pointer">
+                      <input
+                        type="radio"
+                        name="booking-cancel-initiator"
+                        value={value}
+                        checked={cancelledBy === value}
+                        onChange={() => setCancelledBy(value)}
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAskCancel(false)}
+                    className="px-3 min-h-[44px] text-xs rounded-lg border border-border/50 hover:bg-muted/50 transition-colors text-muted-foreground"
+                  >
+                    Keep booking
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!cancelledBy}
+                    onClick={() => {
+                      if (!cancelledBy) return;
+                      setAskCancel(false);
+                      onStatusChange(selectedBooking.id, "CANCELLED", cancelledBy);
+                    }}
+                    className="px-3 min-h-[44px] text-xs rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    style={{ background: "hsl(var(--kf-error) / 0.1)", borderWidth: 1, borderColor: "hsl(var(--kf-error) / 0.3)", color: "hsl(var(--kf-error))" }}
+                  >
+                    Confirm cancel
+                  </button>
+                </div>
+              </div>
+            )}
             {canReschedule && onReschedule && (
               <button
                 onClick={() => setShowReschedule(true)}
