@@ -66,7 +66,7 @@ below are to be run by the packet).
 
 | Gap | What is wrong (verified) | Verdict | Packet |
 |---|---|---|---|
-| FU-L-022 (a) | The recorded legal-disclaimer acceptance is a key in `legalProfile`, a JSON section the general write paths merge from client input. The completion path stamps it server-side (`onboarding-concierge.service.ts:1413-1429`) and records the actor (`:1352-1388`); the other paths do neither | Confirmed; detail private (D-24) | V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (claimed) |
+| FU-L-022 (a) | The recorded legal-disclaimer acceptance is a key in `legalProfile`, a JSON section the general write paths merge from client input. Only the completion path stamps it server-side and records the actor | Confirmed; detail private (D-24) | V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (claimed) |
 | FU-L-022 (b) | 7 blueprint writers that bypass or misuse the locked merge, and 1 safe one to pin (section 2.2 table) | Confirmed | `BLUEPRINT-SECTION-WRITERS` (new) |
 | FU-L-022 (c) | MW-06's sampler: activity state from the `pg_stat_activity` snapshot with live `pg_blocking_pids`, recorded on one sighting | Confirmed by reading | `TEST-LOCK-PROBE-HELPER` (new) |
 | FU-L-023 | `blueprint.service.ts:72-77` implies the 15 s transaction limit bounds the lock wait; `:250-253` says the fact scores do not depend on the blueprint row; the test helper `openCallerTransaction` (`blueprint-lost-update.integration.test.ts:421-433`) releases only on the happy path | Confirmed | V1-FU-BLUEPRINT-POOL-CONTENTION (comments); `TEST-LOCK-PROBE-HELPER` (helper) |
@@ -77,15 +77,10 @@ below are to be run by the packet).
 
 ### 2.1 FU-L-022 (a): the legal acceptance is client-writable
 
-- **Evidence.**
-  - `BlueprintService.updateBlueprint` merges any section key it is given (`blueprint.service.ts:349-354`).
-  - `inferFromOnboarding` copies `answers.disclaimerAcceptedAt` into `legalProfile` (`:900-901`).
-  - `business-genesis.service.ts:408-411` records that the legal page sends the acceptance as an ordinary Genesis
-    answer, gated by membership only.
-  - The completion path is the only writer that stamps server time and records who accepted
-    (`onboarding-concierge.service.ts:1413-1429`, `:1352-1388`).
-  - The routes and the exact effect are in the private brief that goes with V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (M193
-    review, follow-up 2: "details go to the server lane privately").
+- **Evidence.** The legal-disclaimer acceptance is stored as an ordinary key inside a blueprint section that general,
+  member-level write paths can update; only the completion path stamps server time and records who accepted. The
+  routes, the inputs and the exact effect are in the private brief that goes with V1-FU-BLUEPRINT-LEGAL-OWNERSHIP
+  (M193 review, follow-up 2: "details go to the server lane privately"), and are not repeated here (D-24).
 - **Root cause.** A legal record is stored as a free key in a section that is otherwise user-editable, and there is no
   list of server-owned fields that the write paths strip or refuse. D-11's owner-only gate was applied by field to the
   Business columns (`assertProfileAnswersOwner`, `business-genesis.service.ts:415-428`, and the proof manifest
@@ -107,9 +102,8 @@ below are to be run by the packet).
   - (3) Move it to its own column or table.
   (2) gives an audit trail with no schema change; (3) is cleaner, but a migration for one field.
 - **Recommendation: (2), inside the claimed packet.** Advisory input for V1-FU-BLUEPRINT-LEGAL-OWNERSHIP:
-  - **RED (Postgres, real HTTP).** For each general write path the brief names, a client-supplied
-    `legalProfile.disclaimerAcceptedAt` (a past date, an empty string, a later date over an existing value) is not
-    stored. On main each case is stored.
+  - **RED (Postgres, real HTTP).** For each general write path the private brief names, a client-supplied value for the
+    acceptance field is not stored; on main it is. The cases are taken from the brief.
   - **GREEN.**
     - One `SERVER_OWNED_BLUEPRINT_FIELDS` list, applied in `updateBlueprint` to every patch that does not come from the
       server path.
