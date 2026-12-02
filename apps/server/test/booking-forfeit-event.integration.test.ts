@@ -323,7 +323,7 @@ beforeAll(async () => {
 
   app = moduleRef.createNestApplication();
   // Identity attachment only. No guard is overridden.
-  app.use(async (req: Request, _res: Response, next: NextFunction) => {
+  app.use(async (req: Request & { user?: { id: string; email: string; role: string } }, _res: Response, next: NextFunction) => {
     const header = req.headers[HEADER];
     const id = typeof header === 'string' ? header : undefined;
     if (id && id.startsWith(P)) {
@@ -384,7 +384,7 @@ describe('FU-L-088 a deposit forfeit no longer fails the cancel after it commits
     const row = await db.booking.findUnique({ where: { id: b.bookingId } });
     expect(row).toMatchObject({ status: 'CANCELLED', paymentStatus: 'DEPOSIT_FORFEITED' });
     // D-26: nothing moves; the deposit stays PAID.
-    expect((await db.invoice.findUnique({ where: { id: b.depositInvoiceId } })).status).toBe('PAID');
+    expect((await db.invoice.findUnique({ where: { id: b.depositInvoiceId } }))?.status).toBe('PAID');
 
     expect(cancelledEmits(b.bookingId), 'booking.cancelled emitted once').toHaveLength(1);
 
@@ -421,7 +421,7 @@ describe('FU-L-087 a business cancel keeps the deposit (the booking drawer sends
 
     const row = await db.booking.findUnique({ where: { id: b.bookingId } });
     expect(row).toMatchObject({ status: 'CANCELLED', paymentStatus: 'DEPOSIT_PAID' });
-    expect((await db.invoice.findUnique({ where: { id: b.depositInvoiceId } })).status).toBe('PAID');
+    expect((await db.invoice.findUnique({ where: { id: b.depositInvoiceId } }))?.status).toBe('PAID');
 
     expect(cancelledEmits(b.bookingId)).toHaveLength(1);
     const rows = await timelineRows(b.contactId, b.bookingId);
