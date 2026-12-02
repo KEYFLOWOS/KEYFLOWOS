@@ -365,11 +365,11 @@ named non-money helper or gives each a reasoned allowlist entry, or the zero rul
 
 | Rule | Check | Fails when | Flags on main today |
 |---|---|---|---|
-| R1 | `(Number.)?parseInt(` with a money or quantity name inside its argument | any hit not in the reasoned allowlist | 15. After packets 2 and 4 and DECIMALS-WEB: 7, all allowlisted |
+| R1 | `(Number.)?parseInt(` with a money or quantity name inside its argument | any hit not in the reasoned allowlist | 15. After packets 2 and 4 and DECIMALS-WEB: 7, all allowlisted. If packet 3 lands first, the other 8 (U1 to U7 and `recurring-panel.tsx:380`) are removable entries naming the packet that removes each |
 | R2 | `(Number.)?parseFloat(` with a money or quantity name | a file's count above its `{count, why}` record, or a new file | 119 |
 | R3 | `Math.round(<expr> * 100) / 100` | a file's count above its `{count, why}` record, a new file, or any hit in the billing write modules after packet 6 | 212 (15 in write paths; independent re-run 213) |
 | R4 | `.toFixed(` whose receiver names money | never (report only) | 276 (independent re-run 232; depends on receiver parsing) |
-| S1 | every `Float` column in `schema.prisma`, frozen as a `model.field` list | a column not in the frozen list; a confidence score or percentage is added with a one-word reason | 333 frozen. A money-name rule gave 139 in the prototype but does not reproduce from the name list above (119) and misses money columns named otherwise, for example `Deal.value`, `Contact.lifetimeValue`, `Contact.averageSpend`, `TimeEntry.hourlyRate`, `Project.hourlyRate`, `StaffMember.hourlyRate`, `Contract.contractValue`, `CustomsDeclaration.declaredValue`, `ShippingZone.perKgRate`, `PromoCode.value`, `PromoCode.minOrderValue`, `GenomeGrowthChannel.monthlyBudget` |
+| S1 | every `Float` column in `schema.prisma`, frozen as a `model.field` list | a `Float` column in neither list. A new non-money column (a confidence score, a percentage) goes in the separate `NON_MONEY_FLOAT` list with a reason; the money list is shrink-only | 333 frozen. A money-name rule gave 139 in the prototype but does not reproduce from the name list above (119) and misses money columns named otherwise, for example `Deal.value`, `Contact.lifetimeValue`, `Contact.averageSpend`, `TimeEntry.hourlyRate`, `Project.hourlyRate`, `StaffMember.hourlyRate`, `Contract.contractValue`, `CustomsDeclaration.declaredValue`, `ShippingZone.perKgRate`, `PromoCode.value`, `PromoCode.minOrderValue`, `GenomeGrowthChannel.monthlyBudget` |
 | S2 | `Float` column whose name is a quantity | a column not in the frozen list | 3 frozen |
 
 The census prototype used for these numbers was run against `origin/main` and the DECIMALS-WEB branch through
