@@ -7,6 +7,12 @@
   "claude": {
    "now": [
     {
+     "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "build tests-first (worker), then two reviews and the next Claude wave"
+    },
+    {
      "id": "BOARD-REFRESH",
      "priority": "P1",
      "stage": "ready",
@@ -182,7 +188,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 1,
   "antigravity": 0
  },
  "pull": {
@@ -266,18 +272,18 @@
     "source": "v1"
    },
    {
-    "id": "FU-L-049",
-    "lane": "web",
-    "priority": "P0",
-    "source": "follow-up",
-    "title": "FU-STORE-ORDERS-MONEY-SCOPE web half: store screens crash for a member without revenue read (order.total.toFixed on a withheld total): guard and show the withheld state (phase 1 batch 3)"
-   },
-   {
     "id": "FU-L-011",
     "lane": "web",
     "priority": "P1",
     "source": "follow-up",
     "title": "Default payment method can change when a slow gateway read arrives"
+   },
+   {
+    "id": "FU-L-013",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
    }
   ],
   "antigravity": [
@@ -378,8 +384,8 @@
   ]
  },
  "counts": {
-  "in_flight_open": 17,
-  "follow_ups_todo": 53,
+  "in_flight_open": 18,
+  "follow_ups_todo": 52,
   "owner_open": 39
  }
 }

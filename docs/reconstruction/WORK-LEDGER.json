@@ -354,6 +354,26 @@
    ],
    "next_action": "state is unclear: last commit 2026-11-26, 1177 commits behind main. Say on #273 whether it was returned and reviewed; then merge main in (or re-cut on main) so it can be reviewed",
    "since": "2026-12-02"
+  },
+  {
+   "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
+   "title": "Store screens: withheld money for members without revenue read (no crash, no inferable totals)",
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-STORE-ORDERS-MONEY-SCOPE-WEB",
+   "head": null,
+   "evidence": [
+    "phase 1 batch 3"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-STORE-ORDERS-MONEY-SCOPE"
+   ],
+   "next_action": "build tests-first (worker), then two reviews and the next Claude wave",
+   "since": "2026-12-02"
   }
  ],
  "follow_ups": [
@@ -796,7 +816,7 @@
    "size": "S",
    "priority": "P0",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "in-progress"
   },
   {
    "id": "FU-L-050",
