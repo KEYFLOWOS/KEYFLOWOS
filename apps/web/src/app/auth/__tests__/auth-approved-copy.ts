@@ -213,7 +213,7 @@ export const APPROVED_TEMPLATES: Array<[string, RegExp]> = [
   ["the resend cooldown button (signup/page.tsx)", /^Resend available in \d+s$/],
   // P371 SWP-PUBLIC-SITE-MINOR (BUG-076): what the visitor picked on /pricing, said back as picked. It promises nothing:
   // the plan is not applied at sign-up.
-  ["the plan picked on the pricing page (signup/page.tsx)", /^Plan picked on the pricing page: (Flow|KeyFlow), in (USD|TTD)\.$/],
+  ["the plan picked on the pricing page (signup/page.tsx)", /^Plan picked on the pricing page: (Flow|KEY Assistant), in (USD|TTD)\.$/],
   // P319 R4: the username's length rule (lib/username-availability.ts USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH).
   ["the username's shortest length (signup/page.tsx)", /^Username must be at least \d+ characters\.$/],
   ["the username's longest length (signup/page.tsx)", /^Username must be no more than \d+ characters\.$/],
