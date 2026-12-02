@@ -40,7 +40,7 @@
      "id": "FU-REMINDER-HONESTY-WEB",
      "priority": "P1",
      "stage": "review",
-     "next_action": "two independent reviews"
+     "next_action": "ready for the next Claude wave (wave reviews at the wave head)"
     },
     {
      "id": "GEN-NO-TENANT-HARDCODE",
@@ -407,7 +407,7 @@
  },
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 73,
+  "follow_ups_todo": 74,
   "owner_open": 19
  }
 }

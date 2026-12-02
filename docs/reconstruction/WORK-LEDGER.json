@@ -387,16 +387,17 @@
    "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-REMINDER-HONESTY-WEB",
-   "head": "6f4ffa11d",
+   "head": "d034c54d3",
    "evidence": [
     "phase 1",
-    "RED 06b3c0421 (7 fail), FIX 6f4ffa11d; typecheck 0; lint 12; web suite 32 load timeouts in untouched files, all pass alone (CI to confirm)"
+    "RED 06b3c0421 (7 fail), FIX 6f4ffa11d; typecheck 0; lint 12; web suite 32 load timeouts in untouched files, all pass alone (CI to confirm)",
+    "round 2 RED 11c4f352b, FIX d034c54d3; delta review CONFIRMED; 54/54 financial-flow+money"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-REMINDER-HONESTY"
    ],
-   "next_action": "two independent reviews",
+   "next_action": "ready for the next Claude wave (wave reviews at the wave head)",
    "since": "2026-12-02"
   },
   {
@@ -1159,6 +1160,15 @@
    "size": "S",
    "priority": "P1",
    "source": "docs wave m201 preparation",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-077",
+   "title": "AR queue skips reading items recorded as PAID, but a refund can make PAID remindable again: skip only VOID and fix the comment (reminder-honesty delta review RD2-1)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "FU-REMINDER-HONESTY-WEB delta review",
    "status": "todo"
   }
  ],
