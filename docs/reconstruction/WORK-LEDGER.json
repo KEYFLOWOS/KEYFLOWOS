@@ -912,6 +912,60 @@
    "priority": "P1",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
    "status": "todo"
+  },
+  {
+   "id": "FU-L-054",
+   "title": "Strip cash, burn and runway figures from command-item mirrors for members without revenue read (D-394, OQ-STATE-01)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "D-394",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-055",
+   "title": "Status-based money figures on the Sales screen withheld without revenue read (D-394, OQ-STATE-03)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "D-394",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-056",
+   "title": "FU-STOCK-ADJUST-AND-SHEETS-FLOOR: adjustInventory and the Google Sheets stock apply respect the D-139 reserved floor and lock; the Excel import movement names its uploader (D-394, OQ-STATE-04)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "D-394",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-057",
+   "title": "Redaction: exempt *Id/_id keys from card matching; add sk_live_, xoxp-, AIza prefixes (D-394, OQ-STATE-25)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "D-394",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-058",
+   "title": "MOUNT-QUOTES follow-ups: repoint the bare ?tab=pipeline buttons; remove FinancePipeline and the unmounted payment-record modal (D-394, OQ-STATE-28, OQ-STATE-30)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "D-394",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-059",
+   "title": "Rename continental-ops to trade-ops (option A of TENANT-NAMED-SURFACES.md), old routes and module key kept as aliases, business_events rows never rewritten (D-394, OQ-HB-13, D-388)",
+   "lane": "both",
+   "size": "M",
+   "priority": "P2",
+   "source": "D-394",
+   "status": "todo"
   }
  ],
  "owner_queue": [
@@ -921,7 +975,8 @@
    "default": "all recommended",
    "blocking": [],
    "source": "walkthrough batch 3",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: all recommended"
   },
   {
    "id": "OQ-SPEND-BATCH4",
@@ -939,7 +994,8 @@
    "default": "rename, keep old links as aliases",
    "blocking": [],
    "source": "D-388",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: rename, keep old links as aliases"
   },
   {
    "id": "OQ-STATE-01",
@@ -947,7 +1003,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: yes: strip cash, burn and runway figures from the command-item mirrors for members without revenue read (packet)"
   },
   {
    "id": "OQ-STATE-02",
@@ -955,7 +1012,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: as applied: W11-RUNWAY-LEDGER-CASH merges with W11-CASH-READERS-LEDGER and W11-RUNWAY-BURN-CURRENCY"
   },
   {
    "id": "OQ-STATE-03",
@@ -963,7 +1021,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: yes: the proposed small follow-up packet"
   },
   {
    "id": "OQ-STATE-04",
@@ -971,7 +1030,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: yes: FU-STOCK-ADJUST-AND-SHEETS-FLOOR (P1); the Excel import movement names its uploader"
   },
   {
    "id": "OQ-STATE-05",
@@ -988,7 +1048,8 @@
    "default": "as built.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: as built."
   },
   {
    "id": "OQ-STATE-07",
@@ -996,7 +1057,8 @@
    "default": "keep refusing.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: keep refusing."
   },
   {
    "id": "OQ-STATE-08",
@@ -1004,7 +1066,8 @@
    "default": "as built, column labelled.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: as built, column labelled."
   },
   {
    "id": "OQ-STATE-09",
@@ -1012,7 +1075,8 @@
    "default": "unchanged.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: unchanged."
   },
   {
    "id": "OQ-STATE-10",
@@ -1020,7 +1084,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: the memory design questions Q1-Q14 on their recommended defaults (D-257)"
   },
   {
    "id": "OQ-STATE-11",
@@ -1028,7 +1093,8 @@
    "default": "tracked, unchanged.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: tracked, unchanged."
   },
   {
    "id": "OQ-STATE-12",
@@ -1036,7 +1102,8 @@
    "default": "refused.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: refused."
   },
   {
    "id": "OQ-STATE-13",
@@ -1044,7 +1111,8 @@
    "default": "h1 stays \"Contacts\", menu says \"Customers\".",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: h1 stays \"Contacts\", menu says \"Customers\"."
   },
   {
    "id": "OQ-STATE-14",
@@ -1052,7 +1120,8 @@
    "default": "yes; the server is the gate.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: yes; the server is the gate."
   },
   {
    "id": "OQ-STATE-15",
@@ -1060,7 +1129,8 @@
    "default": "as recommended.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: as recommended."
   },
   {
    "id": "OQ-STATE-16",
@@ -1068,7 +1138,8 @@
    "default": "money-stripped rows; no storefront gate; counts visible.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: money-stripped rows; no storefront gate; counts visible."
   },
   {
    "id": "OQ-STATE-17",
@@ -1076,7 +1147,8 @@
    "default": "no, as built.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: no, as built."
   },
   {
    "id": "OQ-STATE-18",
@@ -1084,7 +1156,8 @@
    "default": "as built.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: as built."
   },
   {
    "id": "OQ-STATE-19",
@@ -1100,7 +1173,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: as ruled by D-272.2"
   },
   {
    "id": "OQ-STATE-21",
@@ -1108,7 +1182,8 @@
    "default": "yes.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: yes."
   },
   {
    "id": "OQ-STATE-22",
@@ -1116,7 +1191,8 @@
    "default": "accept.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: accept."
   },
   {
    "id": "OQ-STATE-23",
@@ -1124,7 +1200,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: as built: a \"credit balance is too low\" 400 is bad_request and does not open the circuit"
   },
   {
    "id": "OQ-STATE-24",
@@ -1132,7 +1209,8 @@
    "default": "B.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: B."
   },
   {
    "id": "OQ-STATE-25",
@@ -1140,7 +1218,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: yes: exempt *Id and *_id keys from card matching; add the sk_live_, xoxp- and AIza prefixes"
   },
   {
    "id": "OQ-STATE-26",
@@ -1148,7 +1227,8 @@
    "default": "keep as built.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: keep as built."
   },
   {
    "id": "OQ-STATE-27",
@@ -1156,7 +1236,8 @@
    "default": "yes, after 3k lands.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: yes, after 3k lands."
   },
   {
    "id": "OQ-STATE-28",
@@ -1164,7 +1245,8 @@
    "default": "a small follow-up packet repoints them.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: a small follow-up packet repoints them."
   },
   {
    "id": "OQ-STATE-29",
@@ -1172,7 +1254,8 @@
    "default": "keep; no status option deletes.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: keep; no status option deletes."
   },
   {
    "id": "OQ-STATE-30",
@@ -1180,7 +1263,8 @@
    "default": "remove in a follow-up.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: remove in a follow-up."
   },
   {
    "id": "OQ-STATE-31",
@@ -1188,7 +1272,8 @@
    "default": "no; they follow launch.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: no; they follow launch."
   },
   {
    "id": "OQ-STATE-36",
@@ -1196,7 +1281,8 @@
    "default": "ship as ruled; follow-up proposed.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: ship as ruled; follow-up proposed."
   },
   {
    "id": "OQ-STATE-37",
@@ -1204,7 +1290,8 @@
    "default": "Claude lane after M11.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: Claude lane after M11."
   },
   {
    "id": "OQ-STATE-38",
@@ -1212,7 +1299,8 @@
    "default": "keep, it is layering only; say if the full guard is wanted.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: keep, it is layering only; say if the full guard is wanted."
   },
   {
    "id": "OQ-STATE-39",
@@ -1220,7 +1308,8 @@
    "default": "yes, disclosed.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: yes, disclosed."
   },
   {
    "id": "OQ-STATE-50",
@@ -1228,7 +1317,8 @@
    "default": "run it before the production redeploy.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: run it before the production redeploy."
   },
   {
    "id": "OQ-S0-SEC-LANE-MOOT",
@@ -1236,7 +1326,8 @@
    "default": "moot",
    "blocking": [],
    "source": "next.mjs pull list 2026-12-02",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: moot"
   },
   {
    "id": "OQ-HB-01",
@@ -1248,7 +1339,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: (a): same proof level per capability, and CHS is first in rollout order; (b) adds about 60 points of work CHS never uses"
   },
   {
    "id": "OQ-HB-02",
@@ -1283,7 +1375,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: (a)"
   },
   {
    "id": "OQ-HB-05",
@@ -1307,7 +1400,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: (a)"
   },
   {
    "id": "OQ-HB-07",
@@ -1319,7 +1413,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: (a), per S3-Q3"
   },
   {
    "id": "OQ-HB-08",
@@ -1331,7 +1426,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: build the per-business AI switch either way (the production fact is still wanted for priority)"
   },
   {
    "id": "OQ-HB-09",
@@ -1343,7 +1439,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: (a)"
   },
   {
    "id": "OQ-HB-10",
@@ -1388,7 +1485,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-394: (a), per D-388"
   }
  ]
 }

@@ -162,44 +162,7 @@
     "default": null
    }
   ],
-  "on_default": [
-   "OQ-DISCLOSURE-BATCH3",
-   "OQ-HB-01",
-   "OQ-HB-04",
-   "OQ-HB-06",
-   "OQ-HB-07",
-   "OQ-HB-08",
-   "OQ-HB-09",
-   "OQ-HB-13",
-   "OQ-RENAME-CONTINENTAL-OPS",
-   "OQ-S0-SEC-LANE-MOOT",
-   "OQ-STATE-06",
-   "OQ-STATE-07",
-   "OQ-STATE-08",
-   "OQ-STATE-09",
-   "OQ-STATE-11",
-   "OQ-STATE-12",
-   "OQ-STATE-13",
-   "OQ-STATE-14",
-   "OQ-STATE-15",
-   "OQ-STATE-16",
-   "OQ-STATE-17",
-   "OQ-STATE-18",
-   "OQ-STATE-21",
-   "OQ-STATE-22",
-   "OQ-STATE-24",
-   "OQ-STATE-26",
-   "OQ-STATE-27",
-   "OQ-STATE-28",
-   "OQ-STATE-29",
-   "OQ-STATE-30",
-   "OQ-STATE-31",
-   "OQ-STATE-36",
-   "OQ-STATE-37",
-   "OQ-STATE-38",
-   "OQ-STATE-39",
-   "OQ-STATE-50"
-  ],
+  "on_default": [],
   "no_default": [
    "OQ-HB-02",
    "OQ-HB-03",
@@ -207,15 +170,7 @@
    "OQ-HB-10",
    "OQ-HB-11",
    "OQ-HB-12",
-   "OQ-STATE-01",
-   "OQ-STATE-02",
-   "OQ-STATE-03",
-   "OQ-STATE-04",
-   "OQ-STATE-10",
-   "OQ-STATE-19",
-   "OQ-STATE-20",
-   "OQ-STATE-23",
-   "OQ-STATE-25"
+   "OQ-STATE-19"
   ]
  },
  "capacity": {
@@ -416,7 +371,7 @@
  },
  "counts": {
   "in_flight_open": 21,
-  "follow_ups_todo": 50,
-  "owner_open": 52
+  "follow_ups_todo": 56,
+  "owner_open": 8
  }
 }

@@ -34,11 +34,11 @@
    "label": "Phase 6: H1, security remainder, core engines, the three-business beta",
    "packets": 153,
    "points": 240.5,
-   "done": 4,
-   "done_points": 2,
+   "done": 5,
+   "done_points": 2.5,
    "in_progress": 3,
-   "todo": 146,
-   "pct_done_by_points": 0.8
+   "todo": 145,
+   "pct_done_by_points": 1
   },
   {
    "key": "phase-7",
@@ -66,14 +66,14 @@
  "total": {
   "packets": 1090,
   "points": 1542.5,
-  "done": 415,
-  "done_points": 534.5,
+  "done": 416,
+  "done_points": 535,
   "in_progress": 28,
-  "todo": 647,
+  "todo": 646,
   "pct_done_by_points": 34.7
  },
  "proven": {
-  "points": 344,
+  "points": 344.5,
   "pct_by_points": 22.3,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
@@ -86,7 +86,7 @@
    717,
    863.5
   ],
-  "decisions_open": 23,
+  "decisions_open": 22,
   "owner_questions": 35
  }
 }

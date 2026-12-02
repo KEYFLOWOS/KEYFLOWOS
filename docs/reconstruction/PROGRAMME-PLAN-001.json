@@ -4157,13 +4157,13 @@
    "size": "M",
    "priority": "P0",
    "depends_on": [
-    "H1-S2-GATE",
     "H1-BETA-ROLLBACK-RUNBOOK",
     "H1-BETA-AI-OFF-PROOF",
     "H1-BETA-ONBOARDING-PLAYBOOK",
     "H1-BETA-IMPORT-CUSTOMERS-OPEN-ITEMS",
     "H1-BETA-IMPORT-CATALOG-STOCK",
-    "H1-BETA-IMPORT-WEB"
+    "H1-BETA-IMPORT-WEB",
+    "HB-GATE-CHS-DAY1"
    ],
    "decisions": [
     "D-345",
@@ -4287,7 +4287,6 @@
    "size": "M",
    "priority": "P0",
    "depends_on": [
-    "H1-S2-GATE",
     "H1-BETA-ROLLBACK-RUNBOOK",
     "H1-BETA-AI-OFF-PROOF",
     "H1-BETA-ONBOARDING-PLAYBOOK",
@@ -15658,7 +15657,10 @@
    "proof_level": "L3",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "done",
+   "evidence": [
+    "D-394"
+   ]
   },
   {
    "id": "HB-LEGAL-DATA-CLASS-SIGNOFF",

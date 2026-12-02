@@ -203,6 +203,8 @@ Each is an integration test on real Postgres through the HTTP routes, fixture pr
 
 ## 8. Open points for legal review
 
+**Ruled 2026-12-02 (D-394), as recommended, pending counsel's confirmation:** (L1) build the log; counsel confirms which sections of the Data Protection Act are in force. (L2) log every release outside the handling team, consented ones included. (L3) one month to answer. (L4) six years; on erasure a bare entry stays without personal details. (L5) the seven grounds stand; counsel checks the local cases. (L6) the kill switch does not stop releases to the person or under a court order. (L7) keep requester name and contact for six years, readable only by register readers. (L8) entry number, recorded-by and recorded-at are shared envelope columns, not among the 15. (L9) one general form for any business (D-388). (L10) both sides log a referral: a disclosure at the sender, a receipt at the receiver.
+
 - **L1. Local duty.** Does any Trinidad and Tobago rule in force (the Data Protection Act sections proclaimed so far, professional regulations, Ministry of Health policy) require, forbid or shape a disclosure log? Confirm the current proclamation status of the Act.
 - **L2. What must be logged.** This draft logs every release outside the handling team, including those made on the person's own consent. HIPAA would exempt several. Is the wider log acceptable, or does it create a duty to produce it?
 - **L3. Response period.** Which clock applies: one month (GDPR), 60 days (HIPAA), or a local or contractual period? The due date is derived from it.
