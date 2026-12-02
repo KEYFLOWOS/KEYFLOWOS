@@ -50,7 +50,7 @@ Starts next when there is room (capacity now 0):
 2. **FU-STORE-ORDERS-MONEY-SCOPE-WEB** (P0, review): ready for the next Claude wave; RETURN: fulfilment refund form still shows amounts until the marketplace order route follow-up; reasons: fulfil actions return full marketplace rows and the site route drops carrier and tracking for withheld members
 3. **JOURNEYS-GREEN** (P0, claimed): fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict
 4. **BOARD-REFRESH** (P1, ready): generate the board from WORK-LEDGER.json instead of hand edits
-5. **DOCS-P19-LAND** (P1, review): two reviews of the compacted docs wave, then PR and the merge queue
+5. **DOCS-P19-LAND** (P1, queued): auto-merge when CI is green at the exact head
 6. **FU-REMINDER-HONESTY-WEB** (P1, review): ready for the next Claude wave (wave reviews at the wave head)
 7. **GEN-NO-TENANT-HARDCODE** (P1, review): ready for the next Claude wave
 8. **PLAN-TABLE-WEB** (P1, review): delta review running

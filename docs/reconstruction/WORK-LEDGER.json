@@ -239,13 +239,17 @@
    "lane": "docs",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "queued",
    "waiting_on": "claude",
    "branch": "wave/v1-wave-m201",
-   "head": "d74337f24",
-   "evidence": [],
+   "head": "ea34f6b23",
+   "evidence": [
+    "PR #408",
+    "RETURN #273 7355467877",
+    "reviews CONFIRMED x2 at 5e1404f2e"
+   ],
    "blocked_by": [],
-   "next_action": "two reviews of the compacted docs wave, then PR and the merge queue",
+   "next_action": "auto-merge when CI is green at the exact head",
    "since": "2026-12-02"
   },
   {
