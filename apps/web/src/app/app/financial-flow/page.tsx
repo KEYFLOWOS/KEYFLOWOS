@@ -19,6 +19,19 @@ import { moduleReadRefusal, moduleWriteRefusal } from "@/lib/module-access";
 import { discardRun, listRuns, type PayrollRunListItem } from "@/lib/api/payroll";
 import { formatCurrency } from "@/lib/currency";
 import { memberModuleLevelsOf, type ModuleLevels } from "@/lib/nav-config";
+import { canRemindInvoice } from "@/lib/commerce-status";
+
+/**
+ * FU-REMINDER-HONESTY: the invoice a queue item names, and the status the signal recorded for it. The overdue watcher
+ * names payload.invoiceId only; invoice.sent / .overdue / .void / .paid carry payload.invoice with its status then.
+ */
+function queueInvoiceOf(signal: FlowSignal): { invoiceId: string | null; recordedStatus: string | null } {
+  const payload = signal.payload ?? {};
+  const invoice = payload.invoice as { id?: unknown; status?: unknown } | undefined;
+  const id = typeof payload.invoiceId === "string" ? payload.invoiceId : typeof invoice?.id === "string" ? invoice.id : null;
+  const status = typeof invoice?.status === "string" ? invoice.status : null;
+  return { invoiceId: id, recordedStatus: status };
+}
 
 interface FinancialOverview {
   cashBalance: number;
@@ -158,10 +171,49 @@ export default function FinancialFlowPage() {
     };
   }, [businessId, roleKey]);
 
+  // FU-REMINDER-HONESTY: each queued invoice's current status (GET .../invoices/:id), so Remind is offered only where
+  // the server's gate (SENT, OVERDUE, PARTIALLY_PAID) would send it. A read that does not answer leaves the signal's
+  // recorded status; with neither, Remind stays and the server's refusal is said in the queue (COR-HID-1).
+  const [invoiceStatusById, setInvoiceStatusById] = useState<Record<string, string>>({});
+  useEffect(() => {
+    if (!businessId) return;
+    const ids = Array.from(new Set(signals.map((s) => queueInvoiceOf(s).invoiceId).filter((id): id is string => !!id)));
+    if (ids.length === 0) return;
+    let cancelled = false;
+    void Promise.all(
+      ids.map(async (id) => {
+        try {
+          const res = await apiGet<{ status?: unknown }>(
+            `/commerce/businesses/${encodeURIComponent(businessId)}/invoices/${encodeURIComponent(id)}`,
+          );
+          const status = !res.error && typeof res.data?.status === "string" ? res.data.status : null;
+          return [id, status] as const;
+        } catch {
+          return [id, null] as const;
+        }
+      }),
+    ).then((pairs) => {
+      if (cancelled) return;
+      const read: Record<string, string> = {};
+      for (const [id, status] of pairs) if (status) read[id] = status;
+      setInvoiceStatusById(read);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, signals]);
+
+  const reminderStateOf = (signal: FlowSignal): { invoiceId: string | null; canRemind: boolean; status: string | null } => {
+    const { invoiceId, recordedStatus } = queueInvoiceOf(signal);
+    if (!invoiceId) return { invoiceId: null, canRemind: false, status: null };
+    const status = invoiceStatusById[invoiceId] ?? recordedStatus;
+    return { invoiceId, canRemind: status === null || canRemindInvoice(status), status };
+  };
+
   const handleSendReminder = async (signal: FlowSignal) => {
     if (!businessId) return;
-    const invoiceId = signal.payload?.invoiceId as string | undefined;
-    if (!invoiceId) return;
+    const { invoiceId, canRemind } = reminderStateOf(signal);
+    if (!invoiceId || !canRemind) return;
     setActingId(signal.id);
     setQueueError(null);
     try {
@@ -898,7 +950,9 @@ export default function FinancialFlowPage() {
             </div>
           ) : (
             <div className="space-y-2">
-              {signals.map((signal) => (
+              {signals.map((signal) => {
+                const reminder = reminderStateOf(signal);
+                return (
                 <div
                   key={signal.id}
                   className="kf-card p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
@@ -926,21 +980,28 @@ export default function FinancialFlowPage() {
                     >
                       View
                     </button>
-                    <button
-                      onClick={() => handleSendReminder(signal)}
-                      disabled={actingId === signal.id}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[hsl(var(--kf-accent1))] text-white hover:opacity-90 transition-opacity disabled:opacity-50"
-                    >
-                      {actingId === signal.id ? (
-                        <Loader2 className="w-3 h-3 animate-spin" />
-                      ) : (
-                        <Send className="w-3 h-3" />
-                      )}
-                      Remind
-                    </button>
+                    {reminder.invoiceId && reminder.canRemind ? (
+                      <button
+                        onClick={() => handleSendReminder(signal)}
+                        disabled={actingId === signal.id}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[hsl(var(--kf-accent1))] text-white hover:opacity-90 transition-opacity disabled:opacity-50"
+                      >
+                        {actingId === signal.id ? (
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                        ) : (
+                          <Send className="w-3 h-3" />
+                        )}
+                        Remind
+                      </button>
+                    ) : reminder.invoiceId && reminder.status ? (
+                      <span className="text-[10px] text-muted-foreground">
+                        No reminder: this invoice is {reminder.status}. Only sent, overdue or part-paid invoices are reminded.
+                      </span>
+                    ) : null}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
