@@ -20,7 +20,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 ## 0. Current state: the next session starts here (2026-12-02 ~13:15 UTC)
 
-**Start here (D-391): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs`, then read
+**Start here (D-391; loop: scheduled task `trig_01PhJSJn65YApLpraZieHNih`, every two hours into this session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs`, then read
 `docs/reconstruction/handoff/NEXT.md`. Work in flight, follow-ups and owner questions live in
 `docs/reconstruction/WORK-LEDGER.json`; edit the ledger on every state change, never only this file.**
 
@@ -106,8 +106,8 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 - **D-390 (2026-12-02): coordinate every piece of feedback across five places.** This chat, the PC session
   (`session_01TnVBvFZiFvLXoVVSxdintS`), Antigravity (via an owner paste block), #273 (public-safe), and the private
-  Drive sheet `KEYFLOWOS-COORDINATION.md` (file id `1NaAvFcOl1bdV2uZCMOG1e0hZW0YaXMOQ`, unshared; update it with the
-  Drive connector's update_file). Do all five on every verdict, ruling or state change.
+  Drive sheet `KEYFLOWOS-COORDINATION.md` (file id `1NaAvFcOl1bdV2uZCMOG1e0hZW0YaXMOQ`, unshared; private links only. The connector cannot
+  rewrite a file's contents, so a changed private index is a new dated file; live state is NEXT.md). Do all five on every verdict, ruling or state change.
 
 - **D-388 (2026-12-02): the beta businesses are test businesses, not hard-integrated.** Build general capabilities
   that a business like them configures for itself; a named business appears only in fixtures, journeys and evidence.
