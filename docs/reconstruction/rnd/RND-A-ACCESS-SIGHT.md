@@ -123,7 +123,7 @@ fields are money from the schema, stops the class.
   so), `expectedValue` (the amount), `impactScore` (derived from the amount, so a proxy of it) and a fixed currency.
   `command-generator.service.ts` writes invoice and quote totals and expense amounts into `expectedValue` the same
   way (:83 to :157). `command.controller.ts` serves every item to `operations:read` (D-40). `CommandService` applies a
-  contact-visibility filter (D-133) to these reads but no money projection.
+  contact-visibility filter (the V1-08 rule, `contactVisibilityFilter`) to these reads but no money projection.
 - **Root cause.** The command spine was designed as a cross-module mirror; its read rule was decided by the spine's
   own module, and the writers copy money in as text and numbers. W11-RUNWAY-LEDGER-CASH added a separate
   `commandBody` text so other-currency figures stay out, which shows the problem was seen and handled for one detector
