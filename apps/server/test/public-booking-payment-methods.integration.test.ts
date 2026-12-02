@@ -64,6 +64,12 @@
  *                  and an unoffered method for a caller that is not the controller (green at
  *                  24e946e8, pinned), and a method that is not a string (RED at 24e946e8: read as
  *                  no method and booked); nothing written
+ *   GP-01 RED      CHECKOUT-GETTING-PAID (FU-L-061; RED at 1be773a82): Settings > Getting paid with cash off
+ *                  refuses CASH and MANUAL with 400 PAYMENT_METHOD_NOT_OFFERED and writes nothing (they were
+ *                  booked); with bank transfer off, BANK_TRANSFER is refused the same way
+ *   GP-02 RED      BANK_TRANSFER books where bank transfer is set up (it was 400 PAYMENT_METHOD_UNSUPPORTED);
+ *                  CASH books where cash is on; a business that never saved Getting paid still books CASH and
+ *                  MANUAL (owner question OQ-JRN-03, recommended default; PM-02 unchanged)
  *   SV-01 RED      POST services with durationMins in place of duration -> 400 (RED-BEFORE: 500), no row
  *   SV-02 RED      POST services with a zero / negative / string / oversized duration,
  *                  a negative or string price, a blank or missing name, a non-string description or
@@ -120,6 +126,10 @@ const OWN_WIPAY = { wipayApiKey: `${CANARY}wipay_key`, wipayAccountNumber: '4400
 const BUSINESSES: Record<string, { currency: string; meta: Record<string, unknown> | null; storeEnabled?: boolean; noSlug?: boolean; slug?: string }> = {
   ttdBare: { currency: 'TTD', meta: null },
   ttdCashOnly: { currency: 'TTD', meta: { cashEnabled: true } },
+  // CHECKOUT-GETTING-PAID (FU-L-061): Settings > Getting paid with cash off, bank transfer on (with its bank details);
+  // and with every offline method off.
+  ttdBankOnly: { currency: 'TTD', meta: { cashEnabled: false, bankTransferEnabled: true, bankName: 'GP Test Bank', bankAccountNumber: '000111222' } },
+  ttdOfflineOff: { currency: 'TTD', meta: { cashEnabled: false, bankTransferEnabled: false } },
   ttdPaypal: { currency: 'TTD', meta: { ...OWN_PAYPAL } },
   ttdWipay: { currency: 'TTD', meta: { ...OWN_WIPAY } },
   ttdWipayKeyOnly: { currency: 'TTD', meta: { wipayApiKey: OWN_WIPAY.wipayApiKey } },
@@ -706,6 +716,32 @@ describe('V1-64 POST /bookings/public/businesses/:businessId — the payment met
     }
     const booked = await direct('usdAll', 'PAYPAL');
     expect(booked.bookingId).toEqual(expect.any(String));
+  });
+});
+
+// ---------------------------------------------------------------------------
+describe('CHECKOUT-GETTING-PAID POST /bookings/public/businesses/:businessId — Settings > Getting paid decides the offline methods (FU-L-061)', () => {
+  it('GP-01 RED-BEFORE: cash off refuses CASH and MANUAL, and bank transfer off refuses BANK_TRANSFER, with 400 PAYMENT_METHOD_NOT_OFFERED, nothing written', async () => {
+    for (const method of ['CASH', 'MANUAL', ' cash ']) {
+      // At 1be773a82: 201, a PENDING booking although the owner turned cash off.
+      await expectRefused('ttdBankOnly', { paymentMethod: method }, 'PAYMENT_METHOD_NOT_OFFERED');
+      await expectRefused('ttdOfflineOff', { paymentMethod: method }, 'PAYMENT_METHOD_NOT_OFFERED');
+    }
+    await expectRefused('ttdCashOnly', { paymentMethod: 'BANK_TRANSFER' }, 'PAYMENT_METHOD_NOT_OFFERED');
+    await expectRefused('ttdOfflineOff', { paymentMethod: 'BANK_TRANSFER' }, 'PAYMENT_METHOD_NOT_OFFERED');
+    // The refusal is the same without the store's slug (offline methods never needed it).
+    await expectRefused('ttdBankOnly', { paymentMethod: 'CASH', storefrontSlug: undefined }, 'PAYMENT_METHOD_NOT_OFFERED');
+  });
+
+  it('GP-02 RED-BEFORE: BANK_TRANSFER books where bank transfer is set up; CASH where cash is on; never-saved Getting paid still books CASH and MANUAL (OQ-JRN-03)', async () => {
+    // At 1be773a82: 400 PAYMENT_METHOD_UNSUPPORTED.
+    await expectBooked('ttdBankOnly', { paymentMethod: 'BANK_TRANSFER' });
+    await expectBooked('ttdBankOnly', { paymentMethod: 'bank_transfer' });
+    await expectBooked('ttdCashOnly', { paymentMethod: 'CASH' });
+    await expectBooked('ttdBare', { paymentMethod: 'CASH' });
+    await expectBooked('ttdBare', { paymentMethod: 'MANUAL' });
+    // A business that never saved Getting paid has no bank details to show: BANK_TRANSFER is not offered.
+    await expectRefused('ttdBare', { paymentMethod: 'BANK_TRANSFER' }, 'PAYMENT_METHOD_NOT_OFFERED');
   });
 });
 

@@ -250,7 +250,9 @@ beforeAll(async () => {
         storeEnabled: true,
         timezone: 'America/Port_of_Spain',
         businessHours: { mon: { open: '09:00', close: '17:00', closed: false } },
-        metaData: { paymentConfig: { bankTransfer: { enabled: true } } },
+        // CHECKOUT-GETTING-PAID (FU-L-061): Settings > Getting paid's own keys (payments-tab.tsx). The fixture used
+        // metaData.paymentConfig, a key nothing writes; the Today tick no longer reads it.
+        metaData: { bankTransferEnabled: true, bankName: 'TD Test Bank', bankAccountNumber: '000111222' },
       },
     ],
     [
@@ -809,10 +811,20 @@ describe('P79 — V1-65 (TODAY-AGGREGATE, P0): four-block per-member Today read'
   });
 
   it('[TD-08] R1 correctness: PaymentsTab flat metaData.bankTransferEnabled ticks payments step, KEY proposals use /actions/proposals/ endpoints, and hasMore reflects >5 items', async () => {
-    // Update bizFresh with flat PaymentsTab key
+    // CHECKOUT-GETTING-PAID (FU-L-061): the tick reads the shared Getting paid reader, the one the checkout reads.
+    // Bank transfer turned on with no bank details is not a way to pay (the checkout cannot show where to pay), so it
+    // does not tick; with its bank name and account number it does.
     await db.business.update({
       where: { id: ID.bizFresh },
       data: { metaData: { bankTransferEnabled: true } },
+    });
+    const toggleOnly = await getToday(ID.bizFresh, ID.ownerFresh).expect(200);
+    expect((toggleOnly.body.getSetUp.steps as Array<{ key: string; done: boolean }>).find((s) => s.key === 'payments')?.done).toBe(false);
+
+    // Update bizFresh with flat PaymentsTab keys
+    await db.business.update({
+      where: { id: ID.bizFresh },
+      data: { metaData: { bankTransferEnabled: true, bankName: 'TD Test Bank', bankAccountNumber: '000111222' } },
     });
     const freshRes = await getToday(ID.bizFresh, ID.ownerFresh).expect(200);
     const paymentsStep = freshRes.body.getSetUp.steps.find((s: any) => s.key === 'payments');
