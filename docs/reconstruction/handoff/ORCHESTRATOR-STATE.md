@@ -20,8 +20,8 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 ## 0. Current state: the next session starts here (2026-12-02 ~13:15 UTC)
 
-**Start here (D-391; loop: scheduled task `trig_01PhJSJn65YApLpraZieHNih`, every two hours into this session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs`, then read
-`docs/reconstruction/handoff/NEXT.md`. Work in flight, follow-ups and owner questions live in
+**Start here (D-391; loop: scheduled task `trig_01PhJSJn65YApLpraZieHNih`, every two hours into this session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node scripts/agent-memory/roadmap.mjs`, then read
+`docs/reconstruction/handoff/NEXT.md` (what to do now) and `ROADMAP.md` (the whole programme on one timeline). Work in flight, follow-ups and owner questions live in
 `docs/reconstruction/WORK-LEDGER.json`; edit the ledger on every state change, never only this file.**
 
 **Update 2026-12-02 (it supersedes the IA-012 lines below).**

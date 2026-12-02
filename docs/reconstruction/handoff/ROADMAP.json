@@ -1,0 +1,529 @@
+{
+ "_generated": {
+  "by": "scripts/agent-memory/roadmap.mjs",
+  "today": "2026-12-02",
+  "v1_main_sha": "dd6fdb05a5d9d0e79d646f2f9fa2866bafa648bb",
+  "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it."
+ },
+ "speed": {
+  "low": 50.7,
+  "high": 128,
+  "weeks_used": [
+   "2026-W47 (24)",
+   "2026-W48 (128)",
+   "2026-W49 (0)"
+  ],
+  "unit": "points per week, v1 compacted packets on main",
+  "weeks": [
+   {
+    "week": "2026-W47",
+    "points": 24
+   },
+   {
+    "week": "2026-W48",
+    "points": 128
+   }
+  ]
+ },
+ "total": {
+  "points_remaining": 891.5,
+  "points_done": 440,
+  "pct_done": 33
+ },
+ "milestones": [
+  {
+   "id": "M0",
+   "name": "Drain the queue and make the counts honest",
+   "execution_phases": [
+    0,
+    1,
+    2
+   ],
+   "key_stage": null,
+   "packets_remaining": 0,
+   "packets_done": 0,
+   "points_remaining": 0,
+   "points_remaining_range": [
+    0,
+    0
+   ],
+   "points_done": 0,
+   "pct_done": 0,
+   "build_weeks": [
+    0,
+    0
+   ],
+   "beta_weeks": [
+    0,
+    0
+   ],
+   "unlocks": [
+    "Every returned packet is reviewed and either merged or sent back with a brief",
+    "The v1 'done' count rests on checked evidence, not commit subjects (phase 1 truth checks)",
+    "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
+    "Production runs main, deployed by owner approval on GitHub"
+   ],
+   "in_flight": 18,
+   "uncertain_done": 139,
+   "owner_questions_open": 40,
+   "window": {
+    "earliest": "2026-12-02",
+    "latest": "2026-12-02"
+   }
+  },
+  {
+   "id": "M1",
+   "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
+   "execution_phases": [
+    3,
+    4
+   ],
+   "key_stage": 1,
+   "packets_remaining": 54,
+   "packets_done": 288,
+   "points_remaining": 79,
+   "points_remaining_range": [
+    79,
+    79
+   ],
+   "points_done": 429,
+   "pct_done": 84.4,
+   "build_weeks": [
+    0.6,
+    1.6
+   ],
+   "beta_weeks": [
+    0,
+    0
+   ],
+   "unlocks": [
+    "Contacts and customers, with a module list that hides what a business does not use (v1 steps 1, 7)",
+    "Quotes to invoices to payments: pay links, Stripe and PayPal, receipts, credits; Money overview and Getting paid (steps 4 to 6)",
+    "Bookings with deposits; the store with checkout, Sales > Orders, quick sale, stock and inventory (steps 4, 6)",
+    "Today screen and owner loops: what needs doing, accepted quotes, overdue money (step 5)",
+    "Customer pages by private link; tier pricing; per-business settings (step 6)",
+    "Team and permissions: each member sees only what their role allows (D-100 money sight)",
+    "KEY switched fully off for the platform or one business, with nothing left showing (KEY stage 1, Contained)",
+    "The four-part gate passes: journeys A to L, owner test, sweep, release evidence (step 8)"
+   ],
+   "window": {
+    "earliest": "2026-12-06",
+    "latest": "2026-12-13"
+   }
+  },
+  {
+   "id": "M2",
+   "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
+   "execution_phases": [
+    5
+   ],
+   "key_stage": 1,
+   "packets_remaining": 85,
+   "packets_done": 3,
+   "points_remaining": 91,
+   "points_remaining_range": [
+    91,
+    91
+   ],
+   "points_done": 3,
+   "pct_done": 3.2,
+   "build_weeks": [
+    0.7,
+    1.8
+   ],
+   "beta_weeks": [
+    0,
+    0
+   ],
+   "unlocks": [
+    "Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded",
+    "Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite",
+    "Remaining follow-up rows from merged waves closed or retired in writing"
+   ],
+   "window": {
+    "earliest": "2026-12-11",
+    "latest": "2026-12-26"
+   }
+  },
+  {
+   "id": "M3",
+   "name": "Phase 6: the three-business beta on the core engines",
+   "execution_phases": [
+    6
+   ],
+   "key_stage": 2,
+   "packets_remaining": 141,
+   "packets_done": 4,
+   "points_remaining": 229.5,
+   "points_remaining_range": [
+    229.5,
+    229.5
+   ],
+   "points_done": 2,
+   "pct_done": 0.9,
+   "build_weeks": [
+    1.8,
+    4.5
+   ],
+   "beta_weeks": [
+    4,
+    8
+   ],
+   "unlocks": [
+    "Stage 1 security and sweep closed (IA-012 action boundary, KEY-SEC rows, deploy by approval)",
+    "E1 Chained commerce: quote, deposit, order, delivery note, invoice and warranty as one chain with a collated customer pack",
+    "E2 Serialized warranty: serial numbers, warranty register, claims and certificates",
+    "E3 Field dispatch: jobs, crews, schedules, QR dispatch and goods receipts",
+    "E4 Authority matrix: who may approve which spend or action, with draft, confirmed and active policies",
+    "E8 Relationship CRM: consent-gated referrals between businesses",
+    "E10 Connector hub: connectors and sign-in rotation rehearsed",
+    "E12 Journey maps registry: every engine names the routes and models it really uses",
+    "Each business configures these for itself (D-388); the beta businesses are the first users, not special cases",
+    "KEY stage 2, Bounded: every way into KEY goes through one action boundary; KEY still off for beta businesses"
+   ],
+   "engines": [
+    {
+     "id": "E1-CHAINED-COMMERCE",
+     "packets": 39
+    },
+    {
+     "id": "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+     "packets": 37
+    },
+    {
+     "id": "E11-MEETING-SECRETARY",
+     "packets": 1
+    },
+    {
+     "id": "E12-JOURNEY-MAPS-REGISTRY",
+     "packets": 2
+    },
+    {
+     "id": "E2-SERIALIZED-WARRANTY",
+     "packets": 37
+    },
+    {
+     "id": "E3-FIELD-DISPATCH",
+     "packets": 36
+    },
+    {
+     "id": "E4-AUTHORITY-MATRIX",
+     "packets": 33
+    },
+    {
+     "id": "E5-BOARD-PACK",
+     "packets": 1
+    },
+    {
+     "id": "E6-COMPLIANCE-REGISTERS",
+     "packets": 1
+    },
+    {
+     "id": "E7-PRIVACY-RBAC-RAG",
+     "packets": 2
+    },
+    {
+     "id": "E8-RELATIONSHIP-CRM",
+     "packets": 34
+    },
+    {
+     "id": "E9-DETERMINISTIC-KEY",
+     "packets": 1
+    }
+   ],
+   "kernels": [
+    {
+     "id": "K1",
+     "name": "Tenant genesis and identity",
+     "packets": 2
+    },
+    {
+     "id": "K2",
+     "name": "Human authority and organisation",
+     "packets": 1
+    },
+    {
+     "id": "K3",
+     "name": "KEY authority and governance",
+     "packets": 1
+    },
+    {
+     "id": "K4",
+     "name": "Business knowledge",
+     "packets": 1
+    },
+    {
+     "id": "K5",
+     "name": "Capability fabric",
+     "packets": 2
+    },
+    {
+     "id": "K6",
+     "name": "State transitions",
+     "packets": 1
+    },
+    {
+     "id": "K7",
+     "name": "Time, events and workflow",
+     "packets": 2
+    }
+   ],
+   "decisions_open": 5,
+   "provisional": 33,
+   "gates": [
+    "H1-S1-ROTATION-REHEARSAL",
+    "H1-S1-GATE",
+    "H1-E10-PROVIDER-APPS-READY",
+    "H1-E10-SANDBOX-PROOF",
+    "H1-S2-JOURNEY-MAP-TRUTH",
+    "H1-S2-GATE",
+    "H1-BETA-ROLLBACK-RUNBOOK",
+    "H1-BETA-ACCEPT-CHS",
+    "H1-BETA-ACCEPT-CONTINENTAL-A",
+    "H1-BETA-ACCEPT-CONTINENTAL-B",
+    "H1-BETA-ACCEPT-MEDDOMAIN",
+    "H1-STAGE2-BETA-GATE",
+    "KP2-BETA-GATE"
+   ],
+   "window": {
+    "earliest": "2027-01-21",
+    "latest": "2027-03-23"
+   }
+  },
+  {
+   "id": "M4",
+   "name": "Phase 7: governance and AI; KEY switched on for the beta",
+   "execution_phases": [
+    7
+   ],
+   "key_stage": 4,
+   "packets_remaining": 140,
+   "packets_done": 6,
+   "points_remaining": 240,
+   "points_remaining_range": [
+    240,
+    240
+   ],
+   "points_done": 3.5,
+   "pct_done": 1.4,
+   "build_weeks": [
+    1.9,
+    4.7
+   ],
+   "beta_weeks": [
+    4,
+    8
+   ],
+   "unlocks": [
+    "E5 Board pack: meeting packs and resolutions checked against reserved matters",
+    "E6 Compliance registers: HSSE, infection prevention, record disclosures",
+    "E7 Privacy, roles and retrieval: health-data gate, role-based access, KEY answering from a business's own documents",
+    "E9 Deterministic KEY: outcome-driven runs with a capability ladder and per-business ceilings",
+    "E11 Meeting secretary: capture, minutes and actions",
+    "KEY stage 3, Grounded assistant: KEY on with a real model for a beta business; it cites sources and a person confirms every write",
+    "KEY stage 4, Persistent operator: objectives held across sessions, approved actions run exactly once, results checked",
+    "Mission tests MT-02, 03, 04, 06, 08, 09, 15, 16 proven"
+   ],
+   "engines": [
+    {
+     "id": "E11-MEETING-SECRETARY",
+     "packets": 23
+    },
+    {
+     "id": "E12-JOURNEY-MAPS-REGISTRY",
+     "packets": 15
+    },
+    {
+     "id": "E3-FIELD-DISPATCH",
+     "packets": 1
+    },
+    {
+     "id": "E4-AUTHORITY-MATRIX",
+     "packets": 2
+    },
+    {
+     "id": "E5-BOARD-PACK",
+     "packets": 20
+    },
+    {
+     "id": "E6-COMPLIANCE-REGISTERS",
+     "packets": 19
+    },
+    {
+     "id": "E7-PRIVACY-RBAC-RAG",
+     "packets": 36
+    },
+    {
+     "id": "E9-DETERMINISTIC-KEY",
+     "packets": 29
+    }
+   ],
+   "kernels": [
+    {
+     "id": "K1",
+     "name": "Tenant genesis and identity",
+     "packets": 5
+    },
+    {
+     "id": "K2",
+     "name": "Human authority and organisation",
+     "packets": 10
+    },
+    {
+     "id": "K3",
+     "name": "KEY authority and governance",
+     "packets": 5
+    },
+    {
+     "id": "K5",
+     "name": "Capability fabric",
+     "packets": 7
+    },
+    {
+     "id": "K6",
+     "name": "State transitions",
+     "packets": 6
+    },
+    {
+     "id": "K7",
+     "name": "Time, events and workflow",
+     "packets": 2
+    }
+   ],
+   "decisions_open": 8,
+   "provisional": 52,
+   "gates": [
+    "S3-F-PROOF-LEVEL-EVIDENCE",
+    "S3-HD-DATA-CLASS-CENSUS",
+    "S3-HD-ADMISSION-GATE",
+    "S3-E7-REDTEAM-LIVE-RUN",
+    "S3-E5-L6-RUN",
+    "S3-E6-L6-RUN",
+    "S3-E9-BETA-EVAL-GATE",
+    "S3-E11-L6-RUN",
+    "S3-E12-ENDPOINT-GUARD-CHECK",
+    "S3-E12-KEY-TOOL-LINK-CHECK",
+    "S3-E12-NONHAPPY-TEST-BINDING",
+    "S3-GATE-STAGE-3"
+   ],
+   "window": {
+    "earliest": "2027-03-03",
+    "latest": "2027-06-20"
+   }
+  },
+  {
+   "id": "M5",
+   "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
+   "execution_phases": [
+    8
+   ],
+   "key_stage": 7,
+   "packets_remaining": 136,
+   "packets_done": 5,
+   "points_remaining": 252,
+   "points_remaining_range": [
+    230.5,
+    377
+   ],
+   "points_done": 2.5,
+   "pct_done": 1,
+   "build_weeks": [
+    1.8,
+    7.4
+   ],
+   "beta_weeks": [
+    0,
+    0
+   ],
+   "unlocks": [
+    "Kernels K1 to K7 converged: tenant genesis and identity, human authority, KEY authority and governance, business knowledge, capability fabric, state transitions, time and workflow",
+    "KEY stage 5, Converged: one runtime under every pathway (chat, query, reasoning, voice), recovers without duplicating work",
+    "KEY stage 6, Personal KEY: one KEY identity follows a person across devices and businesses, with a separate personal product",
+    "KEY stage 7, Governed self-improvement: KEY proposes changes to itself; humans rule on each",
+    "KeyPortal complete: book, order, pay, register, buy a tier, claim an offer, get a receipt, with every old link working",
+    "Research waves R5 to R11 and the R2/R3 items (D-386) delivered or retired"
+   ],
+   "engines": [
+    {
+     "id": "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+     "packets": 1
+    },
+    {
+     "id": "E12-JOURNEY-MAPS-REGISTRY",
+     "packets": 1
+    },
+    {
+     "id": "E4-AUTHORITY-MATRIX",
+     "packets": 2
+    },
+    {
+     "id": "E7-PRIVACY-RBAC-RAG",
+     "packets": 5
+    },
+    {
+     "id": "E9-DETERMINISTIC-KEY",
+     "packets": 8
+    }
+   ],
+   "kernels": [
+    {
+     "id": "K1",
+     "name": "Tenant genesis and identity",
+     "packets": 39
+    },
+    {
+     "id": "K2",
+     "name": "Human authority and organisation",
+     "packets": 32
+    },
+    {
+     "id": "K3",
+     "name": "KEY authority and governance",
+     "packets": 40
+    },
+    {
+     "id": "K4",
+     "name": "Business knowledge",
+     "packets": 23
+    },
+    {
+     "id": "K5",
+     "name": "Capability fabric",
+     "packets": 33
+    },
+    {
+     "id": "K6",
+     "name": "State transitions",
+     "packets": 31
+    },
+    {
+     "id": "K7",
+     "name": "Time, events and workflow",
+     "packets": 60
+    }
+   ],
+   "decisions_open": 7,
+   "provisional": 94,
+   "gates": [
+    "KMA-99-SUITE-GATE",
+    "H2-CONVERGENCE-ISOLATION-GATE",
+    "H2-L6-PATHWAY-FLOW",
+    "H2-L6-PATHWAY-QUERY-PIPELINE",
+    "H2-L6-PATHWAY-REASONING",
+    "H2-L6-PATHWAY-CONSCIOUSNESS",
+    "H2-L6-PATHWAY-INTENT-PARSER",
+    "H2-L6-PATHWAY-PHONE-VOICE",
+    "H2-S4-STAGE-GATE",
+    "H3-JARVIS-L6-PROOF",
+    "H3-L3-AGENT-CONTROL-RETIRE",
+    "H3-L3-PROPOSAL-ADMISSION-GATE",
+    "KP2-PORTAL-L6-GATE"
+   ],
+   "window": {
+    "earliest": "2027-03-16",
+    "latest": "2027-08-11"
+   }
+  }
+ ],
+ "calendar_assumption": "Delivery time is projected from measured points per week. Time a beta needs in real use cannot be compressed: beta_weeks below are a planning default until the owner sets them."
+}

@@ -1,0 +1,85 @@
+{
+ "_about": {
+  "purpose": "What each milestone of the whole KEYFLOWOS and KEY programme unlocks, in plain words. Hand-written and reviewed; scripts/agent-memory/roadmap.mjs joins it with the plans, the ledger and measured delivery speed to write handoff/ROADMAP.md. Each line names its source so it can be checked.",
+  "sources": [
+   "docs/reconstruction/EXECUTION-PLAN-001.md section 3 (phases 0 to 8)",
+   "docs/reconstruction/V1-PLAN-RECUT.json waves (v1 steps 0 to 8)",
+   "docs/reconstruction/PROGRAMME-PLAN-001.json (stages, engines E1 to E12, kernels K1 to K7)",
+   "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md section 5 (KEY stages 1 to 7, D-387)",
+   "docs/intelligence/12-KERNEL-PROGRAMME.md (kernel names)",
+   "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md (KeyPortal, D-383)"
+  ],
+  "calendar_assumption": "Delivery time is projected from measured points per week. Time a beta needs in real use cannot be compressed: beta_weeks below are a planning default until the owner sets them."
+ },
+ "milestones": [
+  {
+   "id": "M0", "name": "Drain the queue and make the counts honest", "execution_phases": [0, 1, 2], "key_stage": null,
+   "unlocks": [
+    "Every returned packet is reviewed and either merged or sent back with a brief",
+    "The v1 'done' count rests on checked evidence, not commit subjects (phase 1 truth checks)",
+    "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
+    "Production runs main, deployed by owner approval on GitHub"
+   ]
+  },
+  {
+   "id": "M1", "name": "v1 launch: a business runs its day on KEYFLOWOS by hand", "execution_phases": [3, 4], "key_stage": 1,
+   "unlocks": [
+    "Contacts and customers, with a module list that hides what a business does not use (v1 steps 1, 7)",
+    "Quotes to invoices to payments: pay links, Stripe and PayPal, receipts, credits; Money overview and Getting paid (steps 4 to 6)",
+    "Bookings with deposits; the store with checkout, Sales > Orders, quick sale, stock and inventory (steps 4, 6)",
+    "Today screen and owner loops: what needs doing, accepted quotes, overdue money (step 5)",
+    "Customer pages by private link; tier pricing; per-business settings (step 6)",
+    "Team and permissions: each member sees only what their role allows (D-100 money sight)",
+    "KEY switched fully off for the platform or one business, with nothing left showing (KEY stage 1, Contained)",
+    "The four-part gate passes: journeys A to L, owner test, sweep, release evidence (step 8)"
+   ]
+  },
+  {
+   "id": "M2", "name": "v1 follow-on: KEY's internals made safe and honest while it stays off", "execution_phases": [5], "key_stage": 1,
+   "unlocks": [
+    "Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded",
+    "Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite",
+    "Remaining follow-up rows from merged waves closed or retired in writing"
+   ]
+  },
+  {
+   "id": "M3", "name": "Phase 6: the three-business beta on the core engines", "execution_phases": [6], "key_stage": 2, "beta_weeks": [4, 8],
+   "unlocks": [
+    "Stage 1 security and sweep closed (IA-012 action boundary, KEY-SEC rows, deploy by approval)",
+    "E1 Chained commerce: quote, deposit, order, delivery note, invoice and warranty as one chain with a collated customer pack",
+    "E2 Serialized warranty: serial numbers, warranty register, claims and certificates",
+    "E3 Field dispatch: jobs, crews, schedules, QR dispatch and goods receipts",
+    "E4 Authority matrix: who may approve which spend or action, with draft, confirmed and active policies",
+    "E8 Relationship CRM: consent-gated referrals between businesses",
+    "E10 Connector hub: connectors and sign-in rotation rehearsed",
+    "E12 Journey maps registry: every engine names the routes and models it really uses",
+    "Each business configures these for itself (D-388); the beta businesses are the first users, not special cases",
+    "KEY stage 2, Bounded: every way into KEY goes through one action boundary; KEY still off for beta businesses"
+   ]
+  },
+  {
+   "id": "M4", "name": "Phase 7: governance and AI; KEY switched on for the beta", "execution_phases": [7], "key_stage": 4, "beta_weeks": [4, 8],
+   "unlocks": [
+    "E5 Board pack: meeting packs and resolutions checked against reserved matters",
+    "E6 Compliance registers: HSSE, infection prevention, record disclosures",
+    "E7 Privacy, roles and retrieval: health-data gate, role-based access, KEY answering from a business's own documents",
+    "E9 Deterministic KEY: outcome-driven runs with a capability ladder and per-business ceilings",
+    "E11 Meeting secretary: capture, minutes and actions",
+    "KEY stage 3, Grounded assistant: KEY on with a real model for a beta business; it cites sources and a person confirms every write",
+    "KEY stage 4, Persistent operator: objectives held across sessions, approved actions run exactly once, results checked",
+    "Mission tests MT-02, 03, 04, 06, 08, 09, 15, 16 proven"
+   ]
+  },
+  {
+   "id": "M5", "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement", "execution_phases": [8], "key_stage": 7,
+   "unlocks": [
+    "Kernels K1 to K7 converged: tenant genesis and identity, human authority, KEY authority and governance, business knowledge, capability fabric, state transitions, time and workflow",
+    "KEY stage 5, Converged: one runtime under every pathway (chat, query, reasoning, voice), recovers without duplicating work",
+    "KEY stage 6, Personal KEY: one KEY identity follows a person across devices and businesses, with a separate personal product",
+    "KEY stage 7, Governed self-improvement: KEY proposes changes to itself; humans rule on each",
+    "KeyPortal complete: book, order, pay, register, buy a tier, claim an offer, get a receipt, with every old link working",
+    "Research waves R5 to R11 and the R2/R3 items (D-386) delivered or retired"
+   ]
+  }
+ ]
+}
