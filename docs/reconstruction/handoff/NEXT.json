@@ -1,0 +1,529 @@
+{
+ "_generated": {
+  "by": "scripts/agent-memory/next.mjs",
+  "v1_main_sha": "c6c45cc5c667ecdf8b0fbb0681aed513ee3dcf7a"
+ },
+ "actions": {
+  "claude": {
+   "now": [
+    {
+     "id": "DECIMALS-WEB-NOW",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "build tests-first (worker); server-side validation stays with DECIMALS-SERVER (quantity is already Float in the schema, so the web fix alone stops the under-billing)"
+    },
+    {
+     "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
+     "priority": "P0",
+     "stage": "review",
+     "next_action": "two independent reviews"
+    },
+    {
+     "id": "JOURNEYS-GREEN",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict"
+    },
+    {
+     "id": "BOARD-REFRESH",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
+    },
+    {
+     "id": "DOCS-P19-LAND",
+     "priority": "P1",
+     "stage": "review",
+     "next_action": "two reviews of the compacted docs wave, then PR and the merge queue"
+    },
+    {
+     "id": "FU-REMINDER-HONESTY-WEB",
+     "priority": "P1",
+     "stage": "review",
+     "next_action": "ready for the next Claude wave (wave reviews at the wave head)"
+    },
+    {
+     "id": "GEN-NO-TENANT-HARDCODE",
+     "priority": "P1",
+     "stage": "review",
+     "next_action": "delta reviews of round 4"
+    },
+    {
+     "id": "PLAN-TABLE-WEB",
+     "priority": "P1",
+     "stage": "review",
+     "next_action": "two independent reviews"
+    },
+    {
+     "id": "W11-WEB-INVENTORY-REFUSALS",
+     "priority": "P1",
+     "stage": "review",
+     "next_action": "delta review running"
+    }
+   ],
+   "blocked": []
+  },
+  "antigravity": {
+   "now": [
+    {
+     "id": "IA-012-A",
+     "priority": "P0",
+     "stage": "changes_requested",
+     "next_action": "R7 from the private brief (Drive), incl. D-389 pin scope and the KEY_DISABLED test leak"
+    },
+    {
+     "id": "P106-GENOME-SERVER",
+     "priority": "P0",
+     "stage": "returned",
+     "next_action": "state is unclear: last commit 2026-11-26, 1177 commits behind main. Say on #273 whether it was returned and reviewed; then merge main in (or re-cut on main) so it can be reviewed"
+    },
+    {
+     "id": "P161",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "merge main in, push; then two Claude reviews"
+    },
+    {
+     "id": "P441",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "merge main in, push; then two Claude reviews"
+    },
+    {
+     "id": "P443",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "merge main in, push; then two Claude reviews"
+    },
+    {
+     "id": "P444",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "merge main dd6fdb05a in (lockfile), push; then two Claude reviews"
+    }
+   ],
+   "blocked": [
+    {
+     "id": "IA-012-B",
+     "blocked_by": [
+      "IA-012-A"
+     ]
+    },
+    {
+     "id": "V1-E4-POLICY-STATES",
+     "blocked_by": [
+      "V1-FU-BLUEPRINT-POOL-CONTENTION"
+     ]
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+     "blocked_by": [
+      "IA-012-A"
+     ]
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-POOL-CONTENTION",
+     "blocked_by": [
+      "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
+     ]
+    },
+    {
+     "id": "WEB-IA012-APPROVALS",
+     "blocked_by": [
+      "IA-012-B"
+     ]
+    }
+   ]
+  },
+  "owner": {
+   "now": [
+    {
+     "id": "DEPLOY-BY-APPROVAL-BOOTSTRAP",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "owner OKs the bootstrap in the 'KEYFLOWOS ops (owner PC)' window; PC session checks GitHub settings and the server, switches the key's forced command to scripts/deploy-by-key.sh, pings; no deploy"
+    },
+    {
+     "id": "PROD-FACTS-CHECK",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "owner OKs a read-only check in the PC ops session window"
+    }
+   ],
+   "blocked": [
+    {
+     "id": "DEPLOY-dd6fdb05a",
+     "blocked_by": [
+      "DEPLOY-BY-APPROVAL-BOOTSTRAP"
+     ]
+    }
+   ]
+  },
+  "pc": {
+   "now": [],
+   "blocked": []
+  }
+ },
+ "owner": {
+  "blocking": [
+   {
+    "id": "OQ-MD-04",
+    "blocks": [
+     "MD-PAY-WALLET-GATEWAY-DECISION"
+    ],
+    "default": "Record wallet payments by reference from day one (MD-PAY-METHOD-REGISTRY); adapter only if a sandbox exists"
+   },
+   {
+    "id": "OQ-MD-05",
+    "blocks": [
+     "MD-REV-INSURANCE-CLAIMS-DESIGN"
+    ],
+    "default": "(a) unless counsel rules otherwise; it keeps clinical codes out of KEYFLOWOS"
+   },
+   {
+    "id": "OQ-SPEND-BATCH4",
+    "blocks": [
+     "V1-E4-POLICY-STATES"
+    ],
+    "default": null
+   }
+  ],
+  "on_default": [
+   "OQ-MD-01",
+   "OQ-MD-02",
+   "OQ-MD-03",
+   "OQ-MD-06",
+   "OQ-MD-07",
+   "OQ-MD-08",
+   "OQ-MD-09",
+   "OQ-MD-10",
+   "OQ-PLAN-AI-COPY",
+   "OQ-PRODUCT-TAX",
+   "OQ-R0-PREFIX"
+  ],
+  "no_default": [
+   "OQ-HB-03",
+   "OQ-HB-10",
+   "OQ-HB-11",
+   "OQ-HB-12",
+   "OQ-STATE-19"
+  ]
+ },
+ "capacity": {
+  "claude": 1,
+  "antigravity": 0
+ },
+ "pull": {
+  "claude": [
+   {
+    "id": "S0-SEC-LANE-DEPLOY",
+    "lane": "gate",
+    "priority": "P0",
+    "source": "v1"
+   },
+   {
+    "id": "SWEEP-RERUN-S2",
+    "lane": "gate",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-VITEST-DECORATOR-METADATA",
+    "lane": "gate",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+    "lane": "web",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "RR-OWNER-RULINGS-RECORD",
+    "lane": "docs",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "S0-DEPENDABOT-FREEZE",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-ARCH-MAP-REFRESH",
+    "lane": "docs",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-OVERLAY-LAYER-TABLE",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CI-MERGE-QUEUE",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACT-PANEL-PRUNE",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACTS-OPEN-DOORS",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-NMS-SERVER-METADATA",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "TOF-CI-PYTHON-HARVESTER",
+    "lane": "gate",
+    "priority": "P3",
+    "source": "v1"
+   },
+   {
+    "id": "FU-L-061",
+    "lane": "web",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "CHECKOUT-GETTING-PAID: online checkout honours Settings > Getting paid: bank transfer offered when on, cash hidden when off (checkout-flow.tsx:81-114; journeys)"
+   },
+   {
+    "id": "FU-L-063",
+    "lane": "web",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "PUBLIC-BOOKING-SERVICE-INFO: public booking page shows the staff member and the deposit due (journeys F1, F4)"
+   }
+  ],
+  "antigravity": [
+   {
+    "id": "DECIMALS-SERVER",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "KEY-TOOL-DOMAIN-HIDE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-HEALTH-MONEY-SCOPE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-PRESENCE-REVENUE-SCOPE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "TOF-KNOWLEDGE-UPLOAD",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "RR-JOB-TENANT-CONTEXT",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-COA-SEEDER-AND-INPUT",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACTS-AUDIT-FLAKE",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "RR-INDEX-COVERAGE-REPORT",
+    "lane": "server",
+    "priority": "P3",
+    "source": "v1"
+   },
+   {
+    "id": "FU-L-042",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "SWP-CENSUS-MARKETPLACE: two procurement routes lack their module scope (private detail, D-24); refresh stale census rows (phase 1 batch 2); BUG-057 server remainder"
+   },
+   {
+    "id": "FU-L-068",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Two marketplace order routes need the revenue-read projection that the site order routes have (D-100; private detail, D-24)"
+   },
+   {
+    "id": "FU-L-069",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
+   },
+   {
+    "id": "FU-L-014",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
+   }
+  ]
+ },
+ "unresolvable": [
+  {
+   "id": "H1-BETA-AI-OFF-PROOF",
+   "unknown_deps": [
+    "V1-KEY-OFF-NAV"
+   ]
+  },
+  {
+   "id": "H1-BETA-ROLLBACK-RUNBOOK",
+   "unknown_deps": [
+    "V1-FU-DEPLOY-ON-APPROVAL"
+   ]
+  },
+  {
+   "id": "H1-E10-CONNECT-FLOW-SERVER",
+   "unknown_deps": [
+    "S1-C-SEC-OAUTH-PKCE-REDIS",
+    "S1-A-SEC-CONNECTOR-CRYPTO"
+   ]
+  },
+  {
+   "id": "H1-E4-ANTISPLIT-DB-PROOF",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ]
+  },
+  {
+   "id": "H1-S1-GATE",
+   "unknown_deps": [
+    "S1-A-SEC-CONNECTOR-CRYPTO",
+    "S1-B-SEC-KEYSTORE-ADMIN-GUARD",
+    "S1-C-SEC-OAUTH-PKCE-REDIS",
+    "S1-D-SEC-TOKEN-KEY-ROTATION",
+    "S1-E-V2-BETA-CONVERGENCE-PLAN",
+    "P251",
+    "P358",
+    "P384",
+    "P418",
+    "V1-AR-ACCESS-1",
+    "V1-AR-ACCESS-2a",
+    "V1-AR-ACCESS-2b",
+    "IA-012",
+    "KEY-SEC-2",
+    "KEY-SEC-3",
+    "P446"
+   ]
+  },
+  {
+   "id": "H1-S1-TOKEN-REENCRYPT-JOB",
+   "unknown_deps": [
+    "S1-D-SEC-TOKEN-KEY-ROTATION",
+    "S1-A-SEC-CONNECTOR-CRYPTO"
+   ]
+  },
+  {
+   "id": "H2-K1-AUTHORITY-STORES-DESIGN",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ]
+  },
+  {
+   "id": "H2-KERNEL-MAP-CANON",
+   "unknown_deps": [
+    "S4-SEVEN-KERNEL-AND-JARVIS"
+   ]
+  },
+  {
+   "id": "KMA-MT-07-AUTHORITY",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
+    "IA-012"
+   ]
+  },
+  {
+   "id": "RW-R10-MCP-FABRIC-DESIGN",
+   "unknown_deps": [
+    "S2-E10-CONNECTOR-SOCIAL-CREATIVE"
+   ]
+  },
+  {
+   "id": "RW-R5-RAG-DESIGN",
+   "unknown_deps": [
+    "S3-E7-PRIVACY-RAG-EVALS"
+   ]
+  },
+  {
+   "id": "RW-R8-SKILLS-DESIGN",
+   "unknown_deps": [
+    "S3-E9-DETERMINISTIC-KEY"
+   ]
+  },
+  {
+   "id": "RW-R9-DESIGN",
+   "unknown_deps": [
+    "IA-012"
+   ]
+  },
+  {
+   "id": "S3-E11-RESERVED-MATTER-FLAGS",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ]
+  },
+  {
+   "id": "S3-E5-PACK-SIGNOFF",
+   "unknown_deps": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ]
+  },
+  {
+   "id": "S3-E6-CREDENTIAL-DISPATCH-BLOCK",
+   "unknown_deps": [
+    "S2-E3-DISPATCH-QR-MOBILE"
+   ]
+  }
+ ],
+ "counts": {
+  "in_flight_open": 23,
+  "follow_ups_todo": 75,
+  "owner_open": 19
+ }
+}
