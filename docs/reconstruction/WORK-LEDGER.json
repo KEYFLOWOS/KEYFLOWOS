@@ -263,21 +263,6 @@
    "since": "2026-12-02"
   },
   {
-   "id": "GEN-NO-TENANT-HARDCODE",
-   "title": "Census: no product code branches on a named business (D-388)",
-   "lane": "both",
-   "priority": "P1",
-   "party": "claude",
-   "stage": "ready",
-   "waiting_on": "claude",
-   "branch": null,
-   "head": null,
-   "evidence": [],
-   "blocked_by": [],
-   "next_action": "build tests-first",
-   "since": "2026-12-02"
-  },
-  {
    "id": "WEB-IA012-APPROVALS",
    "title": "Web: loop approval state, Propose, toggle warning, content waiting-for-approval, intake expectedPlanHash",
    "lane": "web",
@@ -307,6 +292,56 @@
    "evidence": [],
    "blocked_by": [],
    "next_action": "run the re-verification in batches; flip status only with evidence",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "W11-WEB-INVENTORY-REFUSALS",
+   "title": "Inventory command center: transfer/adjust/PO refusals shown, modal kept; PO tab behind procurement",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-W11-WEB-INVENTORY-REFUSALS",
+   "head": null,
+   "evidence": [],
+   "blocked_by": [],
+   "next_action": "build tests-first (worker), then two reviews and a wave",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "GEN-NO-TENANT-HARDCODE",
+   "title": "Census: no product code branches on a named business (D-388)",
+   "lane": "both",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/GEN-NO-TENANT-HARDCODE",
+   "head": null,
+   "evidence": [],
+   "blocked_by": [],
+   "next_action": "build tests-first (worker), then two reviews and a wave",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "P106-GENOME-SERVER",
+   "title": "FU-GENOME-SURFACES-REVENUE server half (board P106, P0)",
+   "lane": "server",
+   "priority": "P0",
+   "party": "antigravity",
+   "stage": "returned",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-FU-GENOME-SURFACES-REVENUE-SERVER",
+   "head": "53defc2a4",
+   "evidence": [
+    "board P106"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-GENOME-SURFACES-REVENUE"
+   ],
+   "next_action": "state is unclear: last commit 2026-11-26, 1177 commits behind main. Say on #273 whether it was returned and reviewed; then merge main in (or re-cut on main) so it can be reviewed",
    "since": "2026-12-02"
   }
  ],
@@ -886,6 +921,14 @@
    "default": "run it before the production redeploy.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-S0-SEC-LANE-MOOT",
+   "question": "S0-SEC-LANE-DEPLOY (security-only deploy lane during the product hold, D-174) is overtaken: production now runs main. Mark it moot?",
+   "default": "moot",
+   "blocking": [],
+   "source": "next.mjs pull list 2026-12-02",
    "status": "open"
   }
  ]

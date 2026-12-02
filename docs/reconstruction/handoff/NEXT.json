@@ -21,14 +21,20 @@
     {
      "id": "GEN-NO-TENANT-HARDCODE",
      "priority": "P1",
-     "stage": "ready",
-     "next_action": "build tests-first"
+     "stage": "claimed",
+     "next_action": "build tests-first (worker), then two reviews and a wave"
     },
     {
      "id": "PHASE1-TRUTH",
      "priority": "P1",
      "stage": "ready",
      "next_action": "run the re-verification in batches; flip status only with evidence"
+    },
+    {
+     "id": "W11-WEB-INVENTORY-REFUSALS",
+     "priority": "P1",
+     "stage": "claimed",
+     "next_action": "build tests-first (worker), then two reviews and a wave"
     }
    ],
    "blocked": []
@@ -40,6 +46,12 @@
      "priority": "P0",
      "stage": "changes_requested",
      "next_action": "R7 from the private brief (Drive), incl. D-389 pin scope and the KEY_DISABLED test leak"
+    },
+    {
+     "id": "P106-GENOME-SERVER",
+     "priority": "P0",
+     "stage": "returned",
+     "next_action": "state is unclear: last commit 2026-11-26, 1177 commits behind main. Say on #273 whether it was returned and reviewed; then merge main in (or re-cut on main) so it can be reviewed"
     },
     {
      "id": "P161",
@@ -135,6 +147,7 @@
   "on_default": [
    "OQ-DISCLOSURE-BATCH3",
    "OQ-RENAME-CONTINENTAL-OPS",
+   "OQ-S0-SEC-LANE-MOOT",
    "OQ-STATE-05",
    "OQ-STATE-06",
    "OQ-STATE-07",
@@ -176,7 +189,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 0,
   "antigravity": 0
  },
  "pull": {
@@ -185,18 +198,6 @@
     "id": "S0-SEC-LANE-DEPLOY",
     "lane": "gate",
     "priority": "P0",
-    "source": "v1"
-   },
-   {
-    "id": "FU-GENOME-SURFACES-REVENUE",
-    "lane": "both",
-    "priority": "P0",
-    "source": "v1"
-   },
-   {
-    "id": "W11-WEB-INVENTORY-REFUSALS",
-    "lane": "web",
-    "priority": "P1",
     "source": "v1"
    },
    {
@@ -269,6 +270,18 @@
     "id": "SWP-PUBLIC-SITE-MINOR",
     "lane": "web",
     "priority": "P3",
+    "source": "v1"
+   },
+   {
+    "id": "TOF-CI-PYTHON-HARVESTER",
+    "lane": "gate",
+    "priority": "P3",
+    "source": "v1"
+   },
+   {
+    "id": "SWP-STORE-FRAME",
+    "lane": "web",
+    "priority": "P1",
     "source": "v1"
    }
   ],
@@ -370,8 +383,8 @@
   ]
  },
  "counts": {
-  "in_flight_open": 16,
+  "in_flight_open": 18,
   "follow_ups_todo": 29,
-  "owner_open": 39
+  "owner_open": 40
  }
 }
