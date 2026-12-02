@@ -8,14 +8,26 @@
  * tests and evidence, never as a branch in product code.
  *
  * What it holds:
- *   1. No product source (apps/server/src, apps/web/src, packages/<pkg>/src,
- *      minus specs, tests, e2e, fixtures and seed files) names a test business
- *      in a string literal, a template literal or an identifier, unless the
- *      hit is on the ALLOW list with a reason.
+ *   1. No product source names a test business, unless the hit is on the
+ *      ALLOW list with a reason. Product source: apps/<app>/src,
+ *      packages/<pkg>/src, apps/server/scripts, apps/server/api,
+ *      apps/web/next.config.ts, apps/web/sentry.*.config.ts and the .js files
+ *      under apps/web/public; minus spec/test files, __tests__, __fixtures__
+ *      and __mocks__ directories and the two web test-harness directories
+ *      (an excluded file that product code imports is scanned anyway).
+ *      "Names" means: a business name, slug, journey id or test id (with or
+ *      without separators), or the single words `chs` / `continental`, on a
+ *      word boundary or camelCase seam, in a string literal, template text,
+ *      a regex-literal body, an identifier or JSX text. The scanner's header
+ *      lists the known limits (split concatenations, escapes, all-capitals
+ *      seams, a regex after `)`).
  *   2. Comments do not count (they are stripped), but comment mentions are
  *      listed as information, so they stay visible.
- *   3. ALLOW may only shrink: every entry must still match a finding (a stale
- *      entry fails), and the list may not grow past ALLOW_CEILING.
+ *   3. ALLOW may only shrink: every (entry, word) pair must still match a
+ *      finding (a stale word fails); the entry count is pinned by
+ *      ALLOW_CEILING and the allowed-hit count by ALLOWED_HITS_CEILING (both
+ *      shrink-only gate ledgers); the scanned-file count may not fall below
+ *      SCANNED_FLOOR (a grow-only gate ledger).
  *   4. The census runs in ci-cd.yml's lint-and-typecheck job, before install
  *      (node: builtins only).
  *
@@ -429,7 +441,7 @@ describe('(round 2, GNT-D2) single-word tokens and collapsed names are found in 
 describe('(round 2, GNT-D2) ALLOW entries can cover identifiers, and only the kind they name', () => {
   const tree = {
     'apps/server/src/modules/continental-ops/continental-ops.module.ts':
-      "export class ContinentalOpsModule {}\nexport const k = 'continentalopsmodule';\n",
+      "export class ContinentalOpsModule {}\nexport const k = 'ContinentalOpsModule';\n",
   };
   const read = (p) => tree[p];
 
