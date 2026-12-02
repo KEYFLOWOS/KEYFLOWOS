@@ -13,6 +13,12 @@
  *   RH-Q03  a signal recorded as SENT whose invoice is now PAID offers no Remind (the current status wins)
  *   RH-Q04  an OVERDUE invoice offers Remind, and pressing it sends the reminder
  *   RH-Q05  an item that names no invoice offers no Remind
+ *   RH-Q06  a reminder answered 200 { delivered: false } (no email on file) is not taken as sent: the item stays, is
+ *           not cleared, and the queue says it was logged but not emailed
+ *   RH-Q07  a reminder answered { delivered: true } clears the item as before, with no "not emailed" message
+ *   RH-Q08  a member the server states has no revenue read makes no invoice reads
+ *   RH-Q09  an invoice whose recorded status is not remindable (PAID, VOID) is not read; an unknown or remindable one is
+ *   RH-Q10  the invoice reads run at most 6 at a time
  */
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, cleanup } from "@testing-library/react";
@@ -33,11 +39,28 @@ vi.mock("@/lib/workspace", () => ({ getStoredBusinessId: () => "biz_rh_1" }));
 
 const apiPostMock = vi.fn();
 const invoiceStatusById: Record<string, string> = {};
+const access: { answer: unknown; invoiceReadDelayMs: number; inFlight: number; maxInFlight: number } = {
+  answer: null,
+  invoiceReadDelayMs: 0,
+  inFlight: 0,
+  maxInFlight: 0,
+};
+const INVOICE_READ = /^\/commerce\/businesses\/biz_rh_1\/invoices\/([^/?]+)$/;
 const apiGetMock = vi.fn(async (path: string) => {
-  const m = /^\/commerce\/businesses\/biz_rh_1\/invoices\/([^/?]+)$/.exec(path);
-  if (m && invoiceStatusById[m[1]]) return { data: { id: m[1], status: invoiceStatusById[m[1]] }, error: null };
+  if (path === "/identity/businesses/biz_rh_1/my-access") return { data: access.answer, error: null };
+  const m = INVOICE_READ.exec(path);
+  if (m) {
+    access.inFlight += 1;
+    access.maxInFlight = Math.max(access.maxInFlight, access.inFlight);
+    if (access.invoiceReadDelayMs) await new Promise((resolve) => setTimeout(resolve, access.invoiceReadDelayMs));
+    access.inFlight -= 1;
+    if (invoiceStatusById[m[1]]) return { data: { id: m[1], status: invoiceStatusById[m[1]] }, error: null };
+  }
   return { data: null, error: null };
 });
+function invoiceReads(): string[] {
+  return apiGetMock.mock.calls.map((c) => c[0] as string).filter((p) => INVOICE_READ.test(p));
+}
 vi.mock("@/lib/api", () => ({
   apiGet: (path: string) => apiGetMock(path),
   apiPost: (...args: unknown[]) => apiPostMock(...args),
@@ -90,6 +113,7 @@ function remindButtons() {
 beforeEach(() => {
   vi.clearAllMocks();
   for (const k of Object.keys(invoiceStatusById)) delete invoiceStatusById[k];
+  Object.assign(access, { answer: null, invoiceReadDelayMs: 0, inFlight: 0, maxInFlight: 0 });
 });
 afterEach(() => cleanup());
 
@@ -132,5 +156,67 @@ describe("Financial Flow: AR Clerk Queue offers Remind only for a remindable inv
   it("RH-Q05 an item that names no invoice offers no Remind", async () => {
     await renderQueue([signal("sig_none", "Invoice Created", "invoice.created", {})]);
     expect(remindButtons()).toHaveLength(0);
+  });
+
+  it("RH-Q06 a 200 { delivered: false } (no email on file) is not taken as sent: the item stays and says it was not emailed", async () => {
+    invoiceStatusById.inv_noemail = "OVERDUE";
+    apiPostMock.mockResolvedValue({ data: { delivered: false }, error: null });
+    resolveFlowSignalMock.mockResolvedValue({ data: { status: "RESOLVED" }, error: null });
+    await renderQueue([signal("sig_noemail", "Invoice Overdue: Invoice inv_noemail", "invoice.overdue", { invoiceId: "inv_noemail" })]);
+    await clickAndSettle(remindButtons()[0]);
+    expect(apiPostMock).toHaveBeenCalledWith({ path: "/commerce/businesses/biz_rh_1/invoices/inv_noemail/send-reminder", body: {} });
+    // Nothing was emailed: the item is not cleared as handled, and stays in the queue.
+    expect(resolveFlowSignalMock).not.toHaveBeenCalled();
+    expect(screen.getByText("Invoice Overdue: Invoice inv_noemail")).toBeTruthy();
+    expect(screen.getByText(/logged but not emailed/i)).toBeTruthy();
+    expect(screen.getByText(/no email on file/i)).toBeTruthy();
+    expect(screen.queryByText(/reminder was sent/i)).toBeNull();
+  });
+
+  it("RH-Q07 a { delivered: true } reminder clears the item as before, with no 'not emailed' message", async () => {
+    invoiceStatusById.inv_emailed = "OVERDUE";
+    apiPostMock.mockResolvedValue({ data: { delivered: true, channel: "email" }, error: null });
+    resolveFlowSignalMock.mockResolvedValue({ data: { status: "RESOLVED" }, error: null });
+    await renderQueue([signal("sig_emailed", "Invoice Overdue: Invoice inv_emailed", "invoice.overdue", { invoiceId: "inv_emailed" })]);
+    await clickAndSettle(remindButtons()[0]);
+    expect(resolveFlowSignalMock).toHaveBeenCalledWith("biz_rh_1", "sig_emailed");
+    expect(screen.queryByText(/not emailed/i)).toBeNull();
+    expect(screen.queryByText(/could not be cleared/i)).toBeNull();
+  });
+
+  it("RH-Q08 a member the server states has no revenue read makes no invoice reads", async () => {
+    access.answer = { modules: { revenue: "none", operations: "write" } };
+    invoiceStatusById.inv_hidden = "PAID";
+    await renderQueue([signal("sig_hidden", "Invoice Overdue: Invoice inv_hidden", "invoice.overdue", { invoiceId: "inv_hidden" })]);
+    await settle(50);
+    expect(apiGetMock).toHaveBeenCalledWith("/identity/businesses/biz_rh_1/my-access");
+    expect(invoiceReads()).toEqual([]);
+  });
+
+  it("RH-Q09 a recorded PAID or VOID invoice is not read; an unknown or remindable one is", async () => {
+    access.answer = { modules: { revenue: "read" } };
+    await renderQueue([
+      signal("sig_p", "Invoice Paid: Invoice inv_p", "invoice.paid", { invoice: { id: "inv_p", status: "PAID" } }),
+      signal("sig_v", "Invoice Void: Invoice inv_v", "invoice.void", { invoice: { id: "inv_v", status: "VOID" } }),
+      signal("sig_s", "Invoice Sent: Invoice inv_s", "invoice.sent", { invoice: { id: "inv_s", status: "SENT" } }),
+      signal("sig_u", "Invoice Overdue: Invoice inv_u", "invoice.overdue", { invoiceId: "inv_u" }),
+    ]);
+    await settle(50);
+    expect([...invoiceReads()].sort()).toEqual([
+      "/commerce/businesses/biz_rh_1/invoices/inv_s",
+      "/commerce/businesses/biz_rh_1/invoices/inv_u",
+    ]);
+  });
+
+  it("RH-Q10 the invoice reads run at most 6 at a time", async () => {
+    access.invoiceReadDelayMs = 20;
+    const items = Array.from({ length: 15 }, (_, i) =>
+      signal(`sig_c${i}`, `Invoice Overdue: Invoice inv_c${i}`, "invoice.overdue", { invoiceId: `inv_c${i}` }),
+    );
+    await renderQueue(items);
+    await waitFor(() => expect(invoiceReads()).toHaveLength(15));
+    await settle(100);
+    expect(access.maxInFlight).toBeGreaterThan(0);
+    expect(access.maxInFlight).toBeLessThanOrEqual(6);
   });
 });
