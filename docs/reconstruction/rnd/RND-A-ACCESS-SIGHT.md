@@ -17,9 +17,11 @@
 ## 0. The finding in one paragraph
 
 Route-level scope and field-level sight are two different questions, and the repository only has a systematic answer
-to the first. The REST scope censuses decide which module a route needs from the controller the route lives in
-(`marketplace` routes need `storefront`, `command` routes need `operations`). Money does not live in one module: an
-order is storefront data that carries revenue, a command item is operations data that can carry cash and burn, a deal is
+to the first. The REST scope censuses record, for each route, one module scope chosen by hand by the route's controller
+(`marketplace` routes were given `storefront`, `command` routes `operations`), and their specs check only that the
+named scope is a real module, never what fields the route returns. The read census even records the marketplace
+purchase-order list as a `storefront:read` follow-up while its sibling routes enforce `expenses:write`. Money does not
+live in one module: an order is storefront data that carries revenue, a command item is operations data that can carry cash and burn, a deal is
 CRM data that carries sales value. So a member who legitimately reads storefront, operations or CRM data is served money
 fields inside it, unless someone wrote a per-route projection. Those projections exist (W7 to W10 money signals,
 FU-STORE-ORDERS-MONEY-SCOPE, the genome and KEY sight packets), each written for the routes one packet named; the
@@ -42,12 +44,14 @@ fields are money from the schema, stops the class.
   `redactOrderMetadataForFulfilment`). The same family on the marketplace controller also includes the store
   dashboard (`getDashboard`, revenue figures), order cross-links (`getOrderCrossLinks` :450, which says in its own
   comment that "the order, revenue, expenses, project and margin ... stay") and the contact order history (:467,
-  contact visibility only). Who it affects: any member whose scope map gives storefront read but revenue none. The
-  web review SOM-1 shows two screens still read these routes (store overview recent orders and the fulfilment and
-  refund panel), so the amounts are on screen today, not only in devtools.
+  contact visibility only). Who it affects: every member of the business without revenue read, whatever their
+  storefront level (the handlers name no scope). The web review SOM-1 shows two screens still read these routes
+  (store overview recent orders and the fulfilment and refund panel), so the amounts are shown on screen today.
 - **Root cause.** FU-STORE-ORDERS-MONEY-SCOPE projected the routes its packet named (site). The reviews read that
   side; nobody listed every route that reads `marketplaceOrder`. The read census row for these routes says
-  `storefront:read`, which is the right module for the route and the wrong answer for the fields.
+  `storefront:read`, a module chosen by hand for the controller and never checked against the fields returned.
+  Because fulfilment stays open to every member (D-112) and the site routes are also unscoped, the fix is the
+  projection, not a storefront gate.
 - **Prior art inside.** `listOrdersForReader`, `getOrderForReader`, `redactOrderForFulfilment` (one projection, already
   tested in `test/store-orders-money-scope.integration.test.ts`); `readsRevenueFor`
   (`genome-composites-for-reader.ts`); `BlueprintReaderInterceptor` (a response-projection interceptor that projects
@@ -91,9 +95,17 @@ fields are money from the schema, stops the class.
   is and add rows to the ledger (does not stop new ones).
 - **Recommendation:** packet `FU-MONEY-READ-OPEN-ROWS`, option (a). Configuration reads (chart of accounts, tax rates,
   exchange rates) are not performance signals but are only used by money screens: gate them at revenue read or
-  expenses read (whichever the member holds; `assertMemberModuleLevel` takes one module, so the handler checks both).
+  expenses read with `@RequireModuleScope('revenue','read')` plus `@RequireAlternativeModuleScope('expenses','read')`
+  (the existing alternative-scope capability, D-388), not a hand-written check in the handler.
   Subscription billing is the business's own plan spend: gate at `settings:read`, as the census's sibling rows do.
-  The two risk reads that carry no money field (source risk, inventory risk) take `storefront:read`.
+  The four risk reads that carry no money field (source risk and inventory risk, business-wide and per product) take
+  `storefront:read`; the insights overview, which embeds margin cards, takes `revenue:read`. Two rows are not money
+  reads and are re-dispositioned with a stated reason instead of gated: the catalog product lists return whole
+  `Product` rows whose only money fields are the public storefront prices (`price`, `compareAtPrice`; the cost profile
+  is a relation and is not included), and non-revenue screens read them; the subscription limit check
+  (`SubscriptionsController.checkLimit`) is a plan-limit check with no money field. If a cost field is found on either
+  path, it is projected out. The web side: the Profit panel and the AI strategic screens will get 403, so each needs a
+  withheld state (D-392), in this packet or a web companion, rather than a failing panel.
 
 ### FU-L-042 (P0): two purchase-order routes lack their module scope; three census rows are stale
 
@@ -114,7 +126,10 @@ fields are money from the schema, stops the class.
   are the marketplace's purchase-order routes, whose siblings use expenses). (c) Refuse both while the procurement
   module is hidden (the hidden-module refusal belongs to NAV-B-HIDE).
 - **Recommendation:** packet `FU-PURCHASE-ORDER-SCOPE`, option (a), plus the three stale census rows moved to
-  `applied`.
+  `applied`. The web still fetches the purchase-order list in three screens (`inventory/page.tsx` :78,
+  `commerce/components/commerce-inventory-wrapper.tsx` :56, `marketplace/components/inventory-command-center.tsx`
+  :303). Even though they are flag-hidden today, the packet states what each shows once the list is gated: a withheld
+  state for a member without expenses read, not an empty list or an error panel (D-392).
 
 ### FU-L-054 (P1): command items carry money to operations readers
 
@@ -159,9 +174,11 @@ fields are money from the schema, stops the class.
 - **Options.** (a) Withhold deal value and every value aggregate below revenue read (literal D-234). (b) Keep the value
   a rep typed on an open deal, withhold won and lost values and all aggregates (forecast, stage sums, velocity value).
   (c) Leave deals open and fix only the web screen.
-- **Recommendation:** packet `FU-SALES-MONEY-WITHHELD` (server and web), with owner question OQ-RND-A-01 deciding (a)
-  or (b). Default (a): a business that wants its sales roles to see deal values grants them revenue read in role
-  settings (D-388: configured per business, not special-cased).
+- **Recommendation:** packet `FU-SALES-MONEY-WITHHELD` (server and web), option (a). D-234 already decides it (sales
+  values and forecasts need revenue read; ambiguous fails closed), so OQ-RND-A-01 is record-only and does not block
+  the packet. A business that wants its sales roles to see deal values grants them revenue read in role settings
+  (D-388: configured per business, not special-cased). Option (b) would be an owner exception to D-234 and is not
+  built unless the owner asks.
 
 ### FU-L-041 (P1): untagged legacy proposals are still decided by wording
 
@@ -223,8 +240,7 @@ fields are money from the schema, stops the class.
 - **Evidence.** `core/security/redaction.ts`: the identifier exemption ruled by D-394 (OQ-STATE-25) is already on
   main (`IDENTIFIER_KEY` :315, applied in `deepRedact` :342). The provider-key pattern (:249) covers `sk-ant-`,
   `sk-proj-`, `sk-svcacct-`, `sk-admin-`, `xoxb-`, `ghp_`, `github_pat_` and generic `sk-`; it does not cover the three
-  prefixes the ruling adds (the Stripe live secret key prefix, the Slack user token prefix and the Google API key
-  prefix).
+  prefixes the ruling adds (the three provider key prefixes listed in D-394, OQ-STATE-25).
 - **Prior art outside.** GitHub secret scanning's supported patterns
   (https://docs.github.com/en/code-security/secret-scanning/introduction/supported-secret-scanning-patterns) and the
   gitleaks rule set, which use the same prefixes.
@@ -272,21 +288,22 @@ fields are money from the schema, stops the class.
 - **Evidence.** `rest-scope-census.spec.ts` (3,330 lines) and `rest-read-scope-census.spec.ts` (968 lines) each walk and
   parse every server source file with the TypeScript compiler inside synchronous test cases; 44 spec and test files
   call `ts.createSourceFile` and none share a parsed route index.
-- **Recommendation:** the guard packet builds one shared route index (parsed once per test run, cached by file
-  content hash) that the existing two censuses and the new one read. That closes FU-L-008 and keeps a third census
-  from adding a third full parse.
+- **Recommendation:** the guard packet builds one shared route index (parsed once per test run) that the existing two
+  censuses and the new one read. Vitest runs spec files in separate workers, so a module-level shared index would not
+  share a parse across files: the index is cached on disk keyed by file content hash, or built once in `globalSetup`.
+  That closes FU-L-008 and keeps a third census from adding a third full parse.
 
 ## 2. Packets, ordered by risk
 
 | # | Packet | Priority | Lane | Size | Closes | RED (fails on main) | GREEN | Rulings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `FU-MONEY-SIGHT-MARKETPLACE-ORDERS` | P0 | server | M | FU-L-068 (and review SOM-1 server side) | Real-DB integration through HTTP: a member with storefront read and revenue none reads the marketplace order list, one order, the store dashboard and the order cross-links; a deep key walk finds no field from the money registry (section 3) and no payment field. On main the list and detail carry `total`, item prices and payment fields. | Same tests pass; a revenue reader's answers are byte-identical to today's (control case); the site and marketplace reads call one projector. | D-100, D-234, D-112, D-388, D-24 |
-| 2 | `FU-MONEY-READ-OPEN-ROWS` | P0 | server | M | FU-L-069 and the 37 open read-census rows that name `revenue:read` | Real-DB integration through HTTP: a member with revenue none gets 403 from one representative read of each family (insights margin, insights overview, AI strategic forecast, retainers list, receipts list, product cost profile); on main each answers 200 with figures. | Every listed row is `applied` in `REST-READ-SCOPE-CENSUS.md`; the census spec fails if a row naming `revenue:read` is `open`; revenue readers unchanged. | D-100, D-128, D-233, D-234 |
-| 3 | `FU-PURCHASE-ORDER-SCOPE` | P0 | server | S | FU-L-042 (BUG-057 server remainder) | Real-DB integration through HTTP: a member with expenses none lists purchase orders (main 200, expected 403) and creates one (main 201, expected 403); a platform super-admin who is not a member cannot create one. | Both routes gated like their siblings; census rows :1937, :1941, :1951 become `applied`. | D-146, D-46, D-40 (reading recorded), D-24 |
+| 1 | `FU-MONEY-SIGHT-MARKETPLACE-ORDERS` | P0 | server | M | FU-L-068 (and review SOM-1 server side) | Real-DB integration through HTTP: two actors, a member with storefront read and revenue none, and a member with storefront none and revenue none, each read the marketplace order list, one order, the store dashboard and the order cross-links; a deep key walk finds no field from the money registry (section 3) and no payment field. On main the list and detail carry `total`, item prices and payment fields for both. The money registry comes from packet 7; if packet 7 has not landed, the test uses an explicit key list that packet 7 later replaces. | Same tests pass; a revenue reader's answers are byte-identical to today's (control case); the site and marketplace reads call one projector. | D-100, D-234, D-112, D-388, D-24 |
+| 2 | `FU-MONEY-READ-OPEN-ROWS` | P0 | server | M | FU-L-069 and the 37 open read-census rows that name `revenue:read` | Real-DB integration through HTTP: a member with revenue none gets 403 from one representative read of each family (insights margin, insights overview, AI strategic forecast, retainers list, receipts list, product cost profile); on main each answers 200 with figures. | Every listed row leaves `open`: the money reads are `applied` at `revenue:read` (or `settings:read` for the business's own subscription billing); the catalog lists and the subscription limit check are re-dispositioned with a stated reason (public prices / no money field), or projected if a cost field is found on the path; the census spec fails if any `open` row names `revenue:read`; revenue readers unchanged. Configuration reads use `@RequireAlternativeModuleScope`; the Profit panel and AI strategic screens show a withheld state. | D-100, D-128, D-233, D-234, D-388, D-392 |
+| 3 | `FU-PURCHASE-ORDER-SCOPE` | P0 | server | S | FU-L-042 (BUG-057 server remainder) | Real-DB integration through HTTP: a member with expenses none lists purchase orders (main 200, expected 403) and creates one (main 201, expected 403); a platform super-admin who is not a member cannot create one. | Both routes gated like their siblings; census rows :1937, :1941, :1951 become `applied`; the three web screens that fetch the list (inventory page, commerce inventory wrapper, inventory command center) show a withheld state for a member without expenses read. | D-146, D-46, D-40 (reading recorded), D-392, D-24 |
 | 4 | `FU-COMMAND-ITEM-MONEY-SIGHT` | P1 | server | S | FU-L-054 | Real-DB integration through HTTP: after a FIN8 scan and the command generator run on a business with an overdue invoice and a cash-risk detection, a member with operations read and revenue none lists, opens and pages the due list; no money-registry field, no currency amount in title or description. Main serves cash, burn, runway and amounts. | Every command read applies one projector; writers store a money-free text; the projector fails closed when it is absent. | D-100, D-394 (OQ-STATE-01), D-234, D-107, D-40 |
-| 5 | `FU-SALES-MONEY-WITHHELD` | P1 | server + web | S | FU-L-055 | Real-DB integration through HTTP: a member with crm read and revenue none lists deals, opens one, reads forecast and velocity; deal value and value sums absent (per OQ-RND-A-01). Web unit test: the pipeline shows counts and no amounts in the withheld state. | Server projection on the deals reads; web pipeline and Sales screens show the withheld state. | D-100, D-234, D-388; OQ-RND-A-01 |
+| 5 | `FU-SALES-MONEY-WITHHELD` | P1 | server + web | S | FU-L-055 | Real-DB integration through HTTP: a member with crm read and revenue none lists deals, opens one, reads forecast and velocity; deal value and value sums absent (D-234 as written, option (a)). Web unit test: the pipeline shows counts and no amounts in the withheld state. | Server projection on the deals reads; web pipeline and Sales screens show the withheld state. | D-100, D-234, D-388; OQ-RND-A-01 (record only) |
 | 6 | `FU-PROPOSAL-LEGACY-FAIL-CLOSED` | P1 | server | S | FU-L-041 | Real-DB integration: a legacy proposal (`carriesMoney` null) with a non-money action and wording the heuristic does not read as money is withheld from a revenue-none reader; main serves it. | Null is financial; the backfill stamps legacy rows from structure; the old visibility assertion is replaced, and the RETURN names the reversal. | D-226, D-227, D-234, D-238 |
-| 7 | `GUARD-MONEY-SIGHT-CENSUS` | P1 (start in parallel with 1 to 3) | server | M | FU-L-008 and the class | The census spec run on main fails and lists the unaccounted money-bearing routes (section 3). | Every money-bearing member route is gated, projected through a registered projector, or carries a `money-exempt` row with a reason class or ruling; the pending list only shrinks; one shared route index. | D-100, D-234, D-388 |
+| 7 | `GUARD-MONEY-SIGHT-CENSUS` | P1 (start in parallel with 1 to 3) | server | M | FU-L-008 and the class | The census spec run on main fails and lists the unaccounted money-bearing routes (section 3). | Every money-bearing member route is gated, projected through a registered projector, or carries a `money-exempt` row with a reason class or ruling; the pending list only shrinks; one shared route index (disk cache keyed by content hash, or built in `globalSetup`); the money-field registry is a committed file with a drift check; the name rule, expected false-positive classes and known blind spots are published with the census. | D-100, D-234, D-310, D-388 |
 | 8 | `FU-BARE-ID-INVOICE-LIVE` | P1 | server | XS | FU-L-020 | Real-DB integration through HTTP: the owner soft-deletes an invoice, then opens it by bare id (main 200, expected 404) and polls its payment status (expected the same answer as an unknown id). | One check in `isBareIdAccessOpen` covers all three callers. | D-379, D-374, D-95 |
 | 9 | `FU-REDACTION-KEY-PREFIXES` | P1 | server | XS | FU-L-057 | Unit: run-time-assembled strings with each of the three ruled prefixes are replaced by the secret marker; main leaves them. | Pattern extended; linear-time spec still holds. | D-394 (OQ-STATE-25), D-24 |
 | 10 | `FU-CLAIM-LOOP-WEB` | P1 | web | M | FU-L-031 | Web unit tests: Money in lists pending claims with Confirm and "Not yet" for a revenue writer, hides the doors for a revenue reader without write; the pay-link claim copy test. Both absent on main. | As the CLAIM-LOOP write set. | CLAIM-LOOP rulings, D-392 |
@@ -296,8 +313,10 @@ fields are money from the schema, stops the class.
 
 Ordering notes: 1 to 3 are open reads or writes of money or supplier data today. 4 and 5 are the same leak on
 mirrored or adjacent data. 7 should start at once in ratchet mode (section 3), so that 1 to 5 shrink a pinned list
-instead of hunting by hand; it is listed after the P0 fixes only because it does not itself close a leak. Packet 13 is
-the only one whose test is a pin rather than a RED: the code already does what the rulings say.
+instead of hunting by hand; it is listed after the P0 fixes only because it does not itself close a leak. Packet 1's
+RED uses packet 7's money registry, or an explicit key list until that registry lands. Packet 5 is not blocked by an
+owner question: D-234 decides it (section 5). Packet 13 is the only one whose test is a pin rather than a RED: the code
+already does what the rulings say.
 
 ## 3. The guard: a money-sight census
 
@@ -305,16 +324,21 @@ the only one whose test is a pin rather than a RED: the code already does what t
 
 - **What it scans.** Every member route under `apps/server/src` (GET and SSE first; write routes' responses in a
   second phase, as `BlueprintReaderInterceptor` showed write responses can echo withheld fields), read from one shared
-  route index: the controller's and handler's guards, the enforced `@RequireModuleScope`, the handler body, the
+  route index (cached on disk by file content hash, or built once in `globalSetup`, because Vitest runs spec files in
+  separate workers): the controller's and handler's guards, the enforced `@RequireModuleScope`, the handler body, the
   controller's private helpers, and one hop into the service methods it calls (the same reach as the read census's
   secret-read detector, `rest-read-scope-census.spec.ts`).
-- **How it decides a field is money.** From the schema, not from wording. A registry (`money-fields.ts`, generated by
-  the spec from `packages/db/prisma/schema.prisma`) lists every numeric or decimal field whose name is in a money
+- **How it decides a field is money.** From the schema, not from wording. A registry (`money-fields.ts`, a committed
+  file that the spec regenerates in memory from `packages/db/prisma/schema.prisma` and compares, failing on drift; the
+  spec never writes it) lists every numeric or decimal field whose name is in a money
   vocabulary (total, subtotal, amount, price, cost, revenue, margin, balance, fee, tax, discount, paid, owed, profit,
   value, budget, salary, payout, refund, cash, burn, runway, and their camel-case compounds), plus fields annotated
   `/// @money` in the schema for derived signals the names do not show (lead score with invoice terms, payment
   reliability, finance DNA scores: D-100, D-233), minus fields annotated `/// @money-public` (catalogue prices shown on
-  the public storefront). A route is money-bearing when its reach reads a registry model with no `select`, with a
+  the public storefront). The exact name rule is published with the census: a naive rule over the schema matches 108
+  models and 210 numeric fields, against the 68 models measured below, so the stricter rule used must be written down.
+  `/// @money` and `/// @money-public` are a new convention (the schema already uses `///` doc comments; comments do
+  not change migrations). A route is money-bearing when its reach reads a registry model with no `select`, with a
   `select` or `_sum`/`_avg` that names a registry field, or returns an object literal with a registry key. The same
   registry feeds the integration tests' deep key walk (`expectNoMoneyKeys`), so the census and the tests cannot
   disagree about what money is.
@@ -329,13 +353,28 @@ the only one whose test is a pin rather than a RED: the code already does what t
   `total` keys unless they come from a sum over a registry field. Platform-admin routes (`AdminGuard`) are a reason
   class, not a failure. Public catalogue prices are annotated out in the schema, where a reviewer sees the decision.
   Negative controls (as RCEN-04 does): a synthetic route reading a money model whole fails, the same with a fulfilment
-  select passes, a fake projector name fails, a `money-exempt` row with no reason fails, a stale row fails.
+  select passes, a fake projector name fails, a `money-exempt` row with no reason fails, a stale row fails. Expected
+  false-positive classes, each triaged to a reason class or a `select` rather than an ad hoc exception:
+  - counters named with the vocabulary (`totalTokens`, `totalRows`, `totalRecipients`, `totalCustomers`,
+    `paidInvoiceCount`), and pagination `total`/`_count`;
+  - non-currency budgets and hours (`budgetHours`, `estimatedTotalHours`, the token budget in AI usage);
+  - rates and percentages that are configuration (`taxRate`, `defaultTaxRate`, `discountValue` as a percent);
+  - scores and targets of goals (`targetValue`, `baselineValue`, `scoreValue`);
+  - public catalogue prices (`Product.price`, `compareAtPrice`, service prices);
+  - platform-admin cost reads;
+  - CRM reads projected two hops away.
+- **What it cannot see.** A name-based registry also has false negatives: money inside `Json` columns
+  (`PurchaseOrder.items` with `unitPrice`, order `metadata`), money in free text (`CommandItem.title`/`description`,
+  the AI strategic narratives, proposals), aggregates under non-vocabulary keys built in a second-hop service, raw SQL,
+  provider and LLM output, and derived proxies without an annotation (`CommandItem.impactScore`). The census finds
+  money-bearing routes; it cannot prove the absence of money in text, so money-free text needs its own test (as packet 4
+  has).
 - **How it stops the class.** No `open` disposition: a money-bearing route is gated, projected, exempt with a reason,
   or pending with a packet id; the pending count is pinned and may only fall. A new route that serves money with none
   of these fails CI on the pull request that adds it, which is the review step that missed the sibling routes every
   time before.
 
-### What it would flag on main today (measured)
+### What it would flag on main today (first estimate, not reproduced)
 
 A throwaway approximation of the scan above (TypeScript AST over a snapshot of `apps/server/src` at `dd6fdb05a`;
 select-aware; one service hop; projector recognition by the names listed above; not committed) gives:
@@ -352,12 +391,18 @@ select-aware; one service hop; projector recognition by the names listed above; 
 The flagged routes include the families above (marketplace orders, dashboard and cross-links; commerce insights;
 the AI strategic reads; command items; deals and accounts; purchase orders; retainers) and also families no follow-up
 names yet: growth-intelligence journeys and attribution (attributed revenue), customs declarations and shipments
-(declared value, duties, shipping cost), pre-orders (deposits), payroll rates under `operations:read`, project budgets
+(declared value, duties, shipping cost), pre-orders (deposits), payroll rates under `operations:read` (D-310 already
+rules payroll amounts are money under D-100), project budgets
 under `projects:read`, AI usage cost reads, and promo-code values. Some are expected to be exempt after triage
-(platform-admin AI usage, promo values as marketing configuration, booking prices if OQ-RND-A-02 keeps them visible),
+(platform-admin AI usage, promo values as marketing configuration, booking list prices if OQ-RND-A-02 keeps them
+visible),
 and some flags will be false positives of the approximation (CRM routes that do apply `withoutStoredMoney` through a
-second hop). The census packet's first commit is that triage, as `pending`, `money-exempt` or a new follow-up per row;
-130 is the upper bound of work, not a count of confirmed leaks.
+second hop). The census packet's first commit is that triage, as `pending`, `money-exempt` or a new follow-up per row
+(payroll rows cite D-310). 130 is a first, unreproduced estimate, not a count of confirmed leaks and not a bound: the
+approximation's route population (938) differs from the read census's (922: 916 member GETs plus 6 member SSE) on the
+same commit, and a name-based registry also misses money held in JSON columns, free text and derived proxies, so the
+census packet re-measures with the committed scanner and reports both its false-positive triage and its known blind
+spots.
 
 ### Web companions (in `FU-WEB-MONEY-HONESTY`)
 
@@ -381,21 +426,24 @@ second hop). The census packet's first commit is that triage, as `pending`, `mon
 
 ## 5. Owner questions
 
-- **OQ-RND-A-01 (blocks packet 5).** May a member with CRM read but no revenue read see deal values? D-234 names sales
-  values and forecasts as finance; CRM staff commonly work a pipeline by value. **Recommended default:** no; deal value
-  and every value aggregate (forecast, stage sums, velocity value) are withheld below revenue read, and a business that
-  wants its sales roles to see them grants revenue read to those roles in its role settings (D-388).
+- **OQ-RND-A-01 (record only; decided by D-234; does not block packet 5).** May a member with CRM read but no revenue
+  read see deal values? D-234 names "sales volume and values ... forecasts" as needing revenue read and says ambiguous
+  rows fail closed, so this is not a missing decision. Record only: packet 5 applies D-234 as written (option a); a
+  business that wants sales roles to see values grants revenue read (D-388). Option (b) needs an owner exception to
+  D-234 and is not built unless the owner asks.
 - **OQ-RND-A-02 (census triage, not blocking a P0).** Is the price on a single booking or calendar event a money signal
-  under D-100? **Recommended default:** a single booking's price is the service's list price, already public on the
-  booking page, so it stays visible to bookings readers; totals, revenue flags and income summaries across bookings
-  need revenue read.
+  under D-100? A booking's stored price may be a discounted or custom amount rather than the service's public list
+  price, and a deposit is billed money (D-80); D-296 (Front desk: bookings write and CRM read, no revenue) is a
+  practical reason to keep list prices visible. **Recommended default:** a booking shows its service's public list
+  price to bookings readers; a price that differs from the list price, deposits and amounts paid, and every total or
+  income summary need revenue read (D-234: ambiguous fails closed).
 - **OQ-RND-A-03 (record only).** A withheld member still sees order items and quantities (needed for fulfilment) and the
   public storefront prices, so can estimate an order's gross value (review of FU-STORE-ORDERS-MONEY-SCOPE-WEB).
   **Recommended default:** accept and record as a residual under D-100; fulfilment needs quantities, and the prices are
   public.
 
-No other decision is missing: D-100, D-128, D-233, D-234, D-238, D-146, D-181 (with A1), D-379 and D-394 already decide
-the rest.
+No other decision is missing: D-100, D-128, D-233, D-234, D-238, D-146, D-181 (with A1), D-310 (payroll amounts are
+money), D-379 and D-394 already decide the rest.
 
 ## 6. Outside references
 
@@ -411,3 +459,25 @@ the rest.
 - GitHub secret scanning patterns:
   https://docs.github.com/en/code-security/secret-scanning/introduction/supported-secret-scanning-patterns
 - Knip, unused files and exports: https://knip.dev
+
+## Second reader (D-398)
+
+Reviewer verdict: REVISE (small), 2026-12-02. Corrections made in place:
+
+1. Root cause (section 0, FU-L-068): the module scope was chosen by hand per controller and never checked against the
+   fields returned; the purchase-order `storefront:read` row is cited.
+2. FU-L-068: affects every member without revenue read, whatever their storefront level; packet 1's RED adds a second
+   actor with storefront none, and notes its dependency on packet 7's registry.
+3. FU-L-069: four risk routes (source and inventory, business-wide and per product), not two; the overview takes
+   `revenue:read`.
+4. Packet 2's GREEN: the catalog product lists and the subscription limit check are re-dispositioned with a reason, not
+   gated; every row leaves `open`; the web withheld states are named.
+5. Configuration reads use the existing `@RequireAlternativeModuleScope` (D-388), not a hand-written check.
+6. Packet 3: the three web screens that fetch purchase orders show a withheld state once gated (D-392).
+7. Guard: 130 is a first, unreproduced estimate, not a bound (938 against the read census's 922); the name rule, the
+   expected false-positive classes and the blind spots are published; the route index uses a disk cache or
+   `globalSetup`; the money-field registry is a committed file with a drift check.
+8. D-310 cited for payroll rows and in the list of rulings that decide the rest.
+9. OQ-RND-A-01 is record-only under D-234 and packet 5 is unblocked; OQ-RND-A-02's default withholds any price that
+   differs from the list price, and deposits (D-80).
+10. Wording softened per D-24: the on-screen sentence, and the three key prefixes are referred to by ruling only.
