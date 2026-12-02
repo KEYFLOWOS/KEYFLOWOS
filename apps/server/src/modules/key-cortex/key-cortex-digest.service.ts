@@ -212,21 +212,15 @@ export class KeyCortexDigestService {
   }
 
   private async resolveOwnerEmails(businessId: string): Promise<string[]> {
-    const findMany = this.prisma?.client?.membership?.findMany;
-    if (typeof findMany !== 'function') {
-      return [];
-    }
-    const rows = (await findMany({
+    if (!this.prisma) return [];
+    const rows = await this.prisma.client.membership.findMany({
       where: { businessId, role: 'OWNER' },
       select: {
         userId: true,
         role: true,
         user: { select: { id: true, email: true, deletedAt: true, bannedAt: true } },
       },
-    })) as Array<{
-      role?: string;
-      user?: { email?: string | null; deletedAt?: Date | null; bannedAt?: Date | null } | null;
-    }>;
+    });
 
     const seen = new Set<string>();
     const emails: string[] = [];
@@ -295,21 +289,14 @@ export class KeyCortexDigestService {
           actionId: actionId ?? null,
         },
         async () => {
-          const sender = this.systemEmail;
-          const sendFn =
-            typeof sender?.sendTransactional === 'function'
-              ? (args: { to: string; subject: string; html: string; text: string }) =>
-                  sender.sendTransactional!(args)
-              : typeof sender?.send === 'function'
-                ? (args: { to: string; subject: string; html: string; text: string }) =>
-                    sender.send!(args)
-                : null;
-          if (!sendFn) {
+          if (!this.systemEmail) {
             return {
               success: false,
               error: 'System email service unavailable for owner digest delivery',
             };
           }
+          const sendFn = (args: { to: string; subject: string; html: string; text: string }) =>
+            this.systemEmail!.sendTransactional(args);
 
           let lastId: string | undefined;
           let sentCount = 0;

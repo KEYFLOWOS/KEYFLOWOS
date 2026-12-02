@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 import { SentimentWatcherService } from './sentiment-watcher.service';
 
 function createMockPrisma(overrides: any = {}) {
@@ -178,5 +179,39 @@ describe('SentimentWatcherService', () => {
     const count = await service.scanAll();
 
     expect(count).toBe(1);
+  });
+
+  it('emits zero events when the real KeyActionBoundaryService blocks under globalKillSwitch', async () => {
+    const mockPrisma = createMockPrisma({
+      keyInboxMessages: [
+        {
+          id: 'kim_blocked',
+          channel: 'email',
+          contentText: 'terrible experience and refund demanded',
+          direction: 'INBOUND',
+          receivedAt: new Date(),
+          createdAt: new Date(),
+          senderName: 'Alice',
+          senderEmail: 'alice@example.com',
+          threadId: 'th_blocked',
+        },
+      ],
+    });
+    const eventBus = createEventBus();
+    const realBoundary = new KeyActionBoundaryService(
+      {
+        client: {
+          businessAutonomyProfile: { findUnique: vi.fn().mockResolvedValue({ globalKillSwitch: true }) },
+          autopilotSettings: { findUnique: vi.fn().mockResolvedValue({ autonomyLevel: 4, blockedTools: [] }) },
+        },
+      } as never,
+      { get: vi.fn(() => null) } as never,
+    );
+    const service = new SentimentWatcherService(mockPrisma as any, eventBus as any, undefined, realBoundary);
+
+    const count = await service.scan('biz_1');
+
+    expect(count).toBe(0);
+    expect(eventBus.publish).not.toHaveBeenCalled();
   });
 });

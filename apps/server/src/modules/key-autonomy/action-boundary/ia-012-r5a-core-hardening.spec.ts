@@ -114,6 +114,24 @@ function makeBoundaryFixture(opts?: { tier?: number; requiresFormalApproval?: bo
         }
         return null;
       }),
+      findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
+        const out: Array<Record<string, unknown>> = [];
+        for (const row of proposals.values()) {
+          if (where.businessId && row.businessId !== where.businessId) continue;
+          if (where.capabilityName && row.capabilityName !== where.capabilityName) continue;
+          if (where.status && typeof where.status === 'string' && row.status !== where.status) continue;
+          if (
+            where.id &&
+            typeof where.id === 'object' &&
+            typeof (where.id as { not?: string }).not === 'string' &&
+            row.id === (where.id as { not: string }).not
+          ) {
+            continue;
+          }
+          out.push(row);
+        }
+        return out;
+      }),
       create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
         const id = `prop_r5a_${++seq}`;
         const row = { id, createdAt: new Date(), ...data };
@@ -126,13 +144,22 @@ function makeBoundaryFixture(opts?: { tier?: number; requiresFormalApproval?: bo
         return row;
       }),
       updateMany: vi.fn(
-        async ({ where, data }: { where: { id: string; status?: string }; data: Record<string, unknown> }) => {
-          const row = proposals.get(where.id);
-          if (row && (!where.status || row.status === where.status)) {
-            proposals.set(where.id, { ...row, ...data });
-            return { count: 1 };
+        async ({
+          where,
+          data,
+        }: {
+          where: { id?: string | { in?: string[] }; status?: string };
+          data: Record<string, unknown>;
+        }) => {
+          let count = 0;
+          for (const [id, row] of proposals.entries()) {
+            if (typeof where.id === 'string' && id !== where.id) continue;
+            if (where.id && typeof where.id === 'object' && Array.isArray(where.id.in) && !where.id.in.includes(id)) continue;
+            if (where.status && row.status !== where.status) continue;
+            proposals.set(id, { ...row, ...data });
+            count++;
           }
-          return { count: 0 };
+          return { count };
         },
       ),
     },

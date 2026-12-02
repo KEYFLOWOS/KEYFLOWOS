@@ -26,6 +26,16 @@ export const OWNER_ALERTS_OWNER_ONLY = {
 export const WEEKLY_BRIEFING_TYPE = 'financial.weekly_briefing';
 
 /**
+ * IA-012 R7 (R6B-C4 / D-384): autopilot standing-approval governance notices are stored
+ * once per business event and withheld from non-owners (active Membership.role === 'OWNER'
+ * only, zero SUPER_ADMIN bypass).
+ */
+export const OWNER_ONLY_NOTIFICATION_TYPES = [
+  'autopilot.loop.approval_required',
+  'autopilot.loop.reconfirm_approver',
+] as const;
+
+/**
  * W8-REVENUE-ACTIONS-SCOPE (TS-22c, D-63): the stored weekly briefing as a revenue reader is served
  * it, as POST commerce/businesses/:businessId/weekly-briefing answers it: a highlight, concern or open
  * finance action that names a contact the member may not open is dropped, and a summary (the body),
@@ -66,9 +76,17 @@ export class NotificationsController {
     private readonly prisma: PrismaService,
   ) {}
 
-  /** W8-REVENUE-ACTIONS-SCOPE (D-63): the types a member without revenue read is not served. */
-  private withheldTypes(viewer: TimelineViewer): string[] | undefined {
-    return viewer.readable.has('revenue') ? undefined : [WEEKLY_BRIEFING_TYPE];
+  /** W8-REVENUE-ACTIONS-SCOPE (D-63) + IA-012 R7 (R6B-C4): withheld notification types for this viewer. */
+  private async withheldTypes(businessId: string, userId: string, viewer: TimelineViewer): Promise<string[] | undefined> {
+    const excluded: string[] = [];
+    if (!viewer.readable.has('revenue')) {
+      excluded.push(WEEKLY_BRIEFING_TYPE);
+    }
+    const isOwner = await isBusinessOwnerMember(this.prisma.client, businessId, userId);
+    if (!isOwner) {
+      excluded.push(...OWNER_ONLY_NOTIFICATION_TYPES);
+    }
+    return excluded.length > 0 ? excluded : undefined;
   }
 
   /**
@@ -88,9 +106,10 @@ export class NotificationsController {
     @Req() req: { user: { id: string } },
   ) {
     const viewer = await resolveTimelineViewer(this.prisma, businessId, req.user.id);
+    const excludeTypes = await this.withheldTypes(businessId, req.user.id, viewer);
     const rows = await this.notifications.listForBusiness(businessId, {
       unreadOnly: unreadOnly === 'true',
-      excludeTypes: this.withheldTypes(viewer),
+      excludeTypes,
     });
     if (!rows.some((n) => n.type === WEEKLY_BRIEFING_TYPE)) return rows;
     const queued = await this.prisma.client.financeActionItem.findMany({
@@ -105,7 +124,8 @@ export class NotificationsController {
   @Get('businesses/:businessId/unread-count')
   async unreadCount(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     const viewer = await resolveTimelineViewer(this.prisma, businessId, req.user.id);
-    const count = await this.notifications.unreadCount(businessId, { excludeTypes: this.withheldTypes(viewer) });
+    const excludeTypes = await this.withheldTypes(businessId, req.user.id, viewer);
+    const count = await this.notifications.unreadCount(businessId, { excludeTypes });
     return { count };
   }
 
@@ -118,13 +138,15 @@ export class NotificationsController {
   @Patch('businesses/:businessId/:id/read')
   async markRead(@Param('id') id: string, @Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     const viewer = await resolveTimelineViewer(this.prisma, businessId, req.user.id);
-    return this.notifications.markRead(id, businessId, { excludeTypes: this.withheldTypes(viewer) });
+    const excludeTypes = await this.withheldTypes(businessId, req.user.id, viewer);
+    return this.notifications.markRead(id, businessId, { excludeTypes });
   }
 
   @Patch('businesses/:businessId/read-all')
   async markAllRead(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     const viewer = await resolveTimelineViewer(this.prisma, businessId, req.user.id);
-    return this.notifications.markAllRead(businessId, { excludeTypes: this.withheldTypes(viewer) });
+    const excludeTypes = await this.withheldTypes(businessId, req.user.id, viewer);
+    return this.notifications.markAllRead(businessId, { excludeTypes });
   }
 
   // FU-NOTIFICATIONS-PREFS-GUARD (P30): customer-email settings and log belong

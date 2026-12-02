@@ -11,6 +11,7 @@ import {
   NotFoundException,
   ForbiddenException,
 } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { DelegationLoopService } from '../autopilot/delegation-loop.service';
@@ -278,20 +279,32 @@ export class KeyCortexMonitorV2Service {
       );
     }
 
-    const updateData: Record<string, unknown> = {};
-    const settingsChanged = updates.intervalMin !== undefined || updates.config !== undefined;
+    const updateData: Prisma.DelegationLoopUpdateInput = {};
+    const currentConfig: Record<string, unknown> = {
+      ...((existing.config as Record<string, unknown>) || {}),
+    };
+    delete currentConfig.actionId;
+    let nextConfig = currentConfig;
+    if (updates.config) {
+      const incoming = { ...updates.config };
+      delete incoming.actionId;
+      nextConfig = { ...currentConfig, ...incoming };
+    }
+    const intervalChanged =
+      updates.intervalMin !== undefined && updates.intervalMin !== existing.intervalMin;
+    const configChanged =
+      updates.config !== undefined &&
+      JSON.stringify(nextConfig) !== JSON.stringify(currentConfig);
+    const settingsChanged = intervalChanged || configChanged;
+
     if (updates.description) {
       updateData.description = `${updates.description}\n\n[Updated by KEY Cortex]`;
     }
-    if (updates.intervalMin !== undefined) {
+    if (intervalChanged) {
       updateData.intervalMin = updates.intervalMin;
     }
-    if (updates.config) {
-      const currentConfig = { ...((existing.config as Record<string, unknown>) || {}) };
-      delete currentConfig.actionId;
-      const incoming = { ...updates.config };
-      delete incoming.actionId;
-      updateData.config = { ...currentConfig, ...incoming };
+    if (configChanged) {
+      updateData.config = nextConfig as Prisma.InputJsonValue;
     }
     if (settingsChanged) {
       const prevStats =
@@ -303,25 +316,21 @@ export class KeyCortexMonitorV2Service {
       delete prevStats.approvalFlaggedConfigHash;
       delete prevStats.approvedProposalId;
       delete prevStats.reconfirmNotifiedProposalId;
-      updateData.stats = prevStats;
+      delete prevStats.oversightBlockedConfigHash;
+      delete prevStats.oversightBlockedReason;
+      updateData.stats = prevStats as Prisma.InputJsonValue;
     }
 
-    const prismaClient = this.prisma.client as any;
-    const runUpdate = async (tx: any) => {
+    const loop = await this.prisma.client.$transaction(async (tx) => {
       const updated = await tx.delegationLoop.update({
         where: { id: monitorId },
         data: updateData,
       });
-      if (settingsChanged && typeof this.delegationLoop?.voidLoopApprovals === 'function') {
+      if (settingsChanged) {
         await this.delegationLoop.voidLoopApprovals(businessId, monitorId, tx);
       }
       return updated;
-    };
-
-    const loop =
-      typeof prismaClient.$transaction === 'function'
-        ? await prismaClient.$transaction((tx: any) => runUpdate(tx))
-        : await runUpdate(prismaClient);
+    });
 
     this.events.emit('cortex.monitor.updated', {
       businessId,

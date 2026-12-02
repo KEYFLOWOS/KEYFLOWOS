@@ -7,7 +7,7 @@ import { AiOversightService } from '../../ai/ai-oversight.service';
 import { ProAutoMonitorService } from '../../ai/pro-auto-monitor.service';
 import { DelegationLoopService } from '../../autopilot/delegation-loop.service';
 import { CommerceController } from '../../commerce/commerce.controller';
-import { DriveIntakeOrchestrator } from '../../commerce/drive-intake-orchestrator.service';
+import { computeDrivePlanHash, DriveIntakeOrchestrator } from '../../commerce/drive-intake-orchestrator.service';
 import { MessageIntakeController } from '../../communications/message-intake.controller';
 import { MessageIntakeOrchestrator } from '../../communications/message-intake-orchestrator.service';
 import { IngestionOrchestrator } from '../../ingestion/ingestion-orchestrator.service';
@@ -251,6 +251,13 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
       business: { findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })) },
       membership: {
         findUnique: vi.fn(async () => ({ id: 'mem_1', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null })),
+        findMany: vi.fn(async () => [{ userId: 'usr_owner', role: 'OWNER' }]),
+      },
+      notification: {
+        create: vi.fn(async () => ({ id: 'notif_1' })),
+      },
+      idempotencyKey: {
+        create: vi.fn(async () => ({ id: 'idem_dl' })),
       },
       autopilotSettings: { findUnique: vi.fn(async () => ({ autonomyLevel: 4, approvalTimeoutHours: 24, blockedTools: [] })) },
       keyActionProposal: {
@@ -264,6 +271,24 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
             return row;
           }
           return null;
+        }),
+        findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
+          const out: Array<Record<string, unknown>> = [];
+          for (const row of proposals.values()) {
+            if (where.businessId && row.businessId !== where.businessId) continue;
+            if (where.capabilityName && row.capabilityName !== where.capabilityName) continue;
+            if (where.status && typeof where.status === 'string' && row.status !== where.status) continue;
+            if (
+              where.status &&
+              typeof where.status === 'object' &&
+              Array.isArray((where.status as { in?: string[] }).in) &&
+              !(where.status as { in: string[] }).in.includes(String(row.status))
+            ) {
+              continue;
+            }
+            out.push(row);
+          }
+          return out;
         }),
         create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
           const id = `prop_dl_${++seq}`;
@@ -281,13 +306,21 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
             where,
             data,
           }: {
-            where: { id?: string | { in: string[] }; status?: string | { in: string[] } };
+            where: {
+              id?: string | { in?: string[]; not?: string };
+              businessId?: string;
+              capabilityName?: string;
+              status?: string | { in: string[] };
+            };
             data: Record<string, unknown>;
           }) => {
             let count = 0;
             for (const [id, row] of proposals.entries()) {
+              if (where.businessId && row.businessId !== where.businessId) continue;
+              if (where.capabilityName && row.capabilityName !== where.capabilityName) continue;
               if (typeof where.id === 'string' && id !== where.id) continue;
               if (where.id && typeof where.id === 'object' && Array.isArray(where.id.in) && !where.id.in.includes(id)) continue;
+              if (where.id && typeof where.id === 'object' && typeof where.id.not === 'string' && id === where.id.not) continue;
               if (typeof where.status === 'string' && row.status !== where.status) continue;
               if (where.status && typeof where.status === 'object' && Array.isArray(where.status.in) && !where.status.in.includes(String(row.status))) continue;
               proposals.set(id, { ...row, ...data });
@@ -463,6 +496,7 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
       client: {
         businessAutonomyProfile: { findUnique: vi.fn(async () => ({ globalKillSwitch: false })) },
         business: { findUnique: vi.fn(async () => ({ ownerId: 'usr_owner' })) },
+        membership: { findFirst: vi.fn(async () => ({ userId: 'usr_owner' })) },
         invoice: {
           findFirst: vi.fn(async () => ({
             id: 'inv_1',
@@ -564,6 +598,12 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
     const taskAssign = vi.fn(async () => undefined);
     const updateMany = vi.fn(async () => ({ count: 1 }));
     const boundary = makeDenyingBoundary();
+    const drivePlan = {
+      intakeFileId: 'dif_1',
+      documentType: 'invoice',
+      summary: 'Create invoice',
+      actions: [{ type: 'create_invoice', payload: { items: [], currency: 'TTD' } }],
+    };
     const prisma = {
       client: {
         membership: {
@@ -575,12 +615,7 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
             businessId: 'biz-1',
             status: 'reviewing',
             name: 'inv.pdf',
-            proposedActions: {
-              intakeFileId: 'dif_1',
-              documentType: 'invoice',
-              summary: 'Create invoice',
-              actions: [{ type: 'create_invoice', payload: { items: [], currency: 'TTD' } }],
-            },
+            proposedActions: drivePlan,
           })),
           updateMany,
           update: vi.fn(async () => ({})),
@@ -602,7 +637,9 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
       boundary,
     );
 
-    await expect(service.executePlan('biz-1', 'dif_1', 'usr_1')).rejects.toThrow(ActionNotClearedError);
+    await expect(
+      service.executePlan('biz-1', 'dif_1', 'usr_1', undefined, computeDrivePlanHash(drivePlan)),
+    ).rejects.toThrow(ActionNotClearedError);
     expect(boundary.admitGovernedEffect).toHaveBeenCalledTimes(1);
     expect(createInvoice).not.toHaveBeenCalled();
     expect(sendEmail).not.toHaveBeenCalled();
@@ -726,7 +763,9 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
       boundary,
     );
 
-    await expect(service.execute('ing_1', 'usr_1')).rejects.toThrow(ActionNotClearedError);
+    await expect(
+      service.execute('ing_1', 'usr_1', service.computePlanHash(itemRow.proposedActions)),
+    ).rejects.toThrow(ActionNotClearedError);
     expect(boundary.admitGovernedEffect).toHaveBeenCalledTimes(1);
     expect(execAction).not.toHaveBeenCalled();
 
@@ -892,6 +931,12 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
 
     // 2. Human Drive intake approve succeeds with real boundary under KEY_DISABLED + killSwitch + advisory
     const recordPendingPayment = vi.fn(async () => ({ id: 'pay_1' }));
+    const driveReceiptPlan = {
+      intakeFileId: 'dif_1',
+      documentType: 'receipt',
+      summary: 'Record payment',
+      actions: [{ type: 'record_payment', payload: { invoiceId: 'inv_1', amount: 50, method: 'cash' } }],
+    };
     const driveService = new (DriveIntakeOrchestrator as unknown as new (...args: unknown[]) => DriveIntakeOrchestrator)(
       {
         client: {
@@ -902,12 +947,7 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
               businessId: 'biz-1',
               status: 'reviewing',
               name: 'rec.pdf',
-              proposedActions: {
-                intakeFileId: 'dif_1',
-                documentType: 'receipt',
-                summary: 'Record payment',
-                actions: [{ type: 'record_payment', payload: { invoiceId: 'inv_1', amount: 50, method: 'cash' } }],
-              },
+              proposedActions: driveReceiptPlan,
             })),
             updateMany: vi.fn(async () => ({ count: 1 })),
             update: vi.fn(async () => ({})),
@@ -926,7 +966,13 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
       { recordPendingPayment } as never,
       realBoundary,
     );
-    const driveRes = await driveService.executePlan('biz-1', 'dif_1', 'usr_staff');
+    const driveRes = await driveService.executePlan(
+      'biz-1',
+      'dif_1',
+      'usr_staff',
+      undefined,
+      computeDrivePlanHash(driveReceiptPlan),
+    );
     expect(driveRes.success).toBe(true);
     expect(recordPendingPayment).toHaveBeenCalledTimes(1);
 
@@ -1108,7 +1154,15 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
       actionFingerprint: validFingerprint,
       approvedBy: 'usr_owner',
       evidenceExpiresAt: new Date(Date.now() - 10_000),
-      controlEvidence: null,
+      controlEvidence: {
+        v: 1,
+        kind: 'APPROVAL',
+        fingerprint: validFingerprint,
+        principalUserId: 'usr_owner',
+        issuedAt: new Date(Date.now() - 20_000).toISOString(),
+        expiresAt: new Date(Date.now() - 10_000).toISOString(),
+        assumptions: { basis: 'membership', membershipId: 'm_1', approvalTier: 4 },
+      },
     };
     await expect(
       boundary.admitGovernedEffect(
@@ -1129,7 +1183,15 @@ describe('IA-012 Action Boundary Unification — zero side effects without clear
       actionFingerprint: validFingerprint,
       approvedBy: 'usr_owner',
       evidenceExpiresAt: new Date(Date.now() + 60_000),
-      controlEvidence: null,
+      controlEvidence: {
+        v: 1,
+        kind: 'APPROVAL',
+        fingerprint: validFingerprint,
+        principalUserId: 'usr_owner',
+        issuedAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + 60_000).toISOString(),
+        assumptions: { basis: 'membership', membershipId: 'm_1', approvalTier: 4 },
+      },
     };
     await expect(
       boundary.admitGovernedEffect(

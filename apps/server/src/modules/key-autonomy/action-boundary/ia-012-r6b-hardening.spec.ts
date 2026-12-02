@@ -268,6 +268,10 @@ function makeLoopPrismaAndBoundary(opts?: { approverDeparted?: boolean; tier?: n
         if (target) Object.assign(target, data);
         return target ?? data;
       }),
+      aggregate: vi.fn(async () => ({
+        _count: runs.filter((r) => r.status === 'completed').length,
+        _sum: { actionsCreated: 0, itemsMatched: 0 },
+      })),
     },
     invoice: { findMany: vi.fn(async () => []) },
     contact: { findMany: vi.fn(async () => []) },
@@ -290,8 +294,8 @@ function makeLoopPrismaAndBoundary(opts?: { approverDeparted?: boolean; tier?: n
   const loopService = new DelegationLoopService(
     prisma as never,
     oversight as never,
-    {} as never,
-    { logToolExecution: vi.fn(async () => undefined) } as never,
+    { upsert: vi.fn(async () => undefined) } as never,
+    { log: vi.fn(async () => undefined), logToolExecution: vi.fn(async () => undefined) } as never,
     {} as never,
     events as never,
     { logEvent: vi.fn(async () => undefined) } as never,
@@ -504,12 +508,30 @@ describe('IA-012 R6 Packet B — Proactive Loops, Content Ops, Digest, Watchers,
             ? { id: BIZ_A, metaData: { contentOps: { approverUserIds: namedContentApprovers } } }
             : null,
         ),
+        findFirst: vi.fn(async ({ where }: { where: { id: string } }) =>
+          where.id === BIZ_A
+            ? { id: BIZ_A, metaData: { contentOps: { approverUserIds: namedContentApprovers } } }
+            : null,
+        ),
         update: vi.fn(async ({ data }: { data: { metaData?: { contentOps?: { approverUserIds?: string[] } } } }) => {
           namedContentApprovers = data.metaData?.contentOps?.approverUserIds ?? [];
           return { id: BIZ_A, metaData: data.metaData };
         }),
       },
       membership: {
+        findUnique: vi.fn(
+          async ({
+            where,
+          }: {
+            where: { userId_businessId: { userId: string; businessId: string } };
+          }) => {
+            if (where.userId_businessId.businessId !== BIZ_A) return null;
+            if (where.userId_businessId.userId === OWNER_ID) return { role: 'OWNER' };
+            if (where.userId_businessId.userId === NAMED_APPROVER_ID) return { role: 'ADMIN' };
+            if (where.userId_businessId.userId === STAFF_ID) return { role: 'STAFF' };
+            return null;
+          },
+        ),
         findMany: vi.fn(async ({ where }: { where: { businessId: string; role?: string; userId?: { in: string[] } } }) => {
           if (where.businessId !== BIZ_A) return [];
           const all = [
@@ -662,7 +684,7 @@ describe('IA-012 R6 Packet B — Proactive Loops, Content Ops, Digest, Watchers,
       { sendBroadcast: broadcastSpy } as never,
       fx.boundary,
       fx.prisma as never,
-      { send: sendEmailSpy } as never,
+      { sendTransactional: sendEmailSpy } as never,
     );
 
     const sampleDigest = {

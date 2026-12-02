@@ -113,8 +113,14 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
         approvalRequest: {
           findFirst: vi.fn(async () => approvalRow),
         },
+        $queryRaw: vi.fn(async () => [{ id: 'cr_1' }]),
+        $transaction: vi.fn(),
       },
     } as never;
+    const s2Client = (prisma as unknown as { client: Record<string, unknown> }).client;
+    (s2Client.$transaction as ReturnType<typeof vi.fn>).mockImplementation(
+      async (fn: (tx: unknown) => Promise<unknown>) => fn(s2Client),
+    );
     const emitter = { emit: vi.fn() };
     const approvals = {
       createRequest: vi.fn(async () => ({ id: 'ar_pending_1', status: 'pending' })),
@@ -214,8 +220,18 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       realBoundary,
     );
 
+    const { computeDrivePlanHash } = await import('../../commerce/drive-intake-orchestrator.service');
+    const planHashS3 = computeDrivePlanHash({
+      intakeFileId: 'dif_t3',
+      documentType: 'invoice',
+      summary: 'Create invoice',
+      actions: [{ type: 'create_invoice', payload: { items: [], currency: 'TTD' } }],
+    });
+
     // STAFF with revenue:write but tier 0 (< 3) MUST be refused on tier-3 create_invoice plan
-    await expect(orch.executePlan('biz_1', 'dif_t3', 'usr_staff_rev')).rejects.toMatchObject({
+    await expect(
+      orch.executePlan('biz_1', 'dif_t3', 'usr_staff_rev', undefined, planHashS3),
+    ).rejects.toMatchObject({
       code: 'PRINCIPAL_NOT_AUTHORIZED',
     });
     expect(createInvoice).not.toHaveBeenCalled();
@@ -224,7 +240,7 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
     // ADMIN (tier 3) with revenue:write succeeds
     memberRole = 'ADMIN';
     memberTier = 3;
-    const res = await orch.executePlan('biz_1', 'dif_t3', 'usr_admin_rev');
+    const res = await orch.executePlan('biz_1', 'dif_t3', 'usr_admin_rev', undefined, planHashS3);
     expect(res.success).toBe(true);
     expect(createInvoice).toHaveBeenCalledTimes(1);
   });
@@ -584,7 +600,15 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       actionFingerprint: fp,
       approvedBy: 'usr_owner',
       evidenceExpiresAt: new Date(Date.now() + 60_000),
-      controlEvidence: null,
+      controlEvidence: {
+        v: 1,
+        kind: 'APPROVAL',
+        fingerprint: fp,
+        principalUserId: 'usr_owner',
+        issuedAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + 60_000).toISOString(),
+        assumptions: { basis: 'membership', membershipId: 'm_1', approvalTier: 4 },
+      },
       outcomeEvidence: null,
     };
 
@@ -683,6 +707,7 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
           loopType: loopApproved.loopType,
           intervalMin: loopApproved.intervalMin,
           riskTier: loopApproved.riskTier,
+          sendMode: 'auto_execute',
           config: loopApproved.config,
         }),
       )
@@ -712,7 +737,15 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
           actionFingerprint: approvedFp,
           approvedBy: 'usr_owner',
           evidenceExpiresAt: new Date(Date.now() + 3600_000),
-          controlEvidence: null,
+          controlEvidence: {
+            v: 1,
+            kind: 'APPROVAL',
+            fingerprint: approvedFp,
+            principalUserId: 'usr_owner',
+            issuedAt: new Date().toISOString(),
+            expiresAt: new Date(Date.now() + 3600_000).toISOString(),
+            assumptions: { basis: 'membership', membershipId: 'm_1', approvalTier: 4 },
+          },
         },
       ],
     ]);
@@ -726,6 +759,13 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       business: { findFirst: vi.fn(async () => ({ ownerId: 'usr_owner' })) },
       membership: {
         findUnique: vi.fn(async () => ({ id: 'm_1', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null })),
+        findMany: vi.fn(async () => [{ userId: 'usr_owner' }]),
+      },
+      notification: {
+        create: vi.fn(async () => ({ id: 'notif_c1' })),
+      },
+      idempotencyKey: {
+        create: vi.fn(async () => ({ id: 'idem_c1' })),
       },
       delegationLoop: {
         findMany: vi.fn(async () => [loopApproved, loopUnapproved]),
@@ -891,7 +931,8 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
       { execute: execAction } as never,
       realBoundary,
     );
-    await expect(ingOrch.execute('ing_c2', 'usr_staff')).resolves.toMatchObject({ status: 'approved' });
+    const planHashC2 = ingOrch.computePlanHash(ingItem.proposedActions);
+    await expect(ingOrch.execute('ing_c2', 'usr_staff', planHashC2)).resolves.toMatchObject({ status: 'approved' });
     expect(execAction).toHaveBeenCalledTimes(1);
 
     // 3. KnowledgeIngestionController.approveSource
@@ -908,7 +949,7 @@ describe('IA-012 R4 Hardening & Correctness (RED on ea548be9a -> GREEN after R4 
     // Unauthorized principal (read-only on crm & ai) MUST be refused on all three
     scopes = { crm: 'read', ai: 'read' };
     await expect(momentumCtrl.runDailySweep('biz_1', { user: { id: 'usr_staff' } })).rejects.toThrow(ForbiddenException);
-    await expect(ingOrch.execute('ing_c2', 'usr_staff')).rejects.toThrow(ActionNotClearedError);
+    await expect(ingOrch.execute('ing_c2', 'usr_staff', planHashC2)).rejects.toThrow(ActionNotClearedError);
     await expect(
       (knowledgeCtrl.approveSource as (...args: unknown[]) => Promise<unknown>)('biz_1', 'src_1', { user: { id: 'usr_staff' } }),
     ).rejects.toThrow(ForbiddenException);

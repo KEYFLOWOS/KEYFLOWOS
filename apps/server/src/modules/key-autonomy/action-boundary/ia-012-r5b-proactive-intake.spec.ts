@@ -83,6 +83,12 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
         keyActionProposal: {
           findFirst: vi.fn(async () => null),
         },
+        membership: {
+          findMany: vi.fn(async () => [{ userId: OWNER_USER }]),
+        },
+        notification: {
+          create: vi.fn(async () => ({ id: 'notif_1' })),
+        },
       },
     } as never;
 
@@ -93,9 +99,9 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
 
     const svc = new DelegationLoopService(
       prisma,
-      {} as never,
-      {} as never,
-      {} as never,
+      makeOversightAllowingTier1() as never,
+      { upsert: vi.fn(async () => undefined) } as never,
+      { log: vi.fn(async () => 'log_1') } as never,
       {} as never,
       events as never,
       {} as never,
@@ -155,6 +161,10 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
             ? { id: 'mem_owner', role: 'OWNER', maxApprovalTier: 4, permissionScopes: null }
             : null,
         ),
+        findMany: vi.fn(async () => [{ userId: OWNER_USER }]),
+      },
+      notification: {
+        create: vi.fn(async () => ({ id: 'notif_1' })),
       },
       idempotencyKey: {
         create: vi.fn(async ({ data }: { data: { businessId: string; idempotencyKey: string } }) => {
@@ -186,6 +196,10 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
           return row;
         }),
         update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => data),
+        aggregate: vi.fn(async () => ({
+          _count: runCreates.length,
+          _sum: { actionsCreated: 0, itemsMatched: 0 },
+        })),
       },
       keyActionProposal: {
         create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
@@ -194,6 +208,7 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
           proposals.set(id, row);
           return row;
         }),
+        findMany: vi.fn(async () => [...proposals.values()]),
         findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
           for (const p of proposals.values()) {
             if (where.id && p.id !== where.id) continue;
@@ -210,13 +225,23 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
           proposals.set(where.id, row);
           return row;
         }),
-        updateMany: vi.fn(async ({ where, data }: { where: { id: string; status?: string }; data: Record<string, unknown> }) => {
-          const row = proposals.get(where.id);
-          if (row && (!where.status || row.status === where.status)) {
-            proposals.set(where.id, { ...row, ...data });
-            return { count: 1 };
+        updateMany: vi.fn(async ({ where, data }: { where: { id: string | { in?: string[] }; status?: string }; data: Record<string, unknown> }) => {
+          if (typeof where.id === 'string') {
+            const row = proposals.get(where.id);
+            if (row && (!where.status || row.status === where.status)) {
+              proposals.set(where.id, { ...row, ...data });
+              return { count: 1 };
+            }
+            return { count: 0 };
           }
-          return { count: 0 };
+          let count = 0;
+          for (const [id, row] of proposals.entries()) {
+            if (where.id?.in && !where.id.in.includes(id)) continue;
+            if (where.status && row.status !== where.status) continue;
+            proposals.set(id, { ...row, ...data });
+            count++;
+          }
+          return { count };
         }),
       },
       invoice: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
@@ -238,7 +263,7 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
     );
     const svc = new DelegationLoopService(
       prisma,
-      {} as never,
+      makeOversightAllowingTier1() as never,
       { upsert: vi.fn(async () => undefined) } as never,
       { log: vi.fn(async () => 'log_1'), logToolExecution: vi.fn(async () => 'log_1') } as never,
       {} as never,
@@ -374,8 +399,14 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
             return null;
           }),
         },
+        $queryRaw: vi.fn(async () => [{ id: 'cr_gate_1' }]),
+        $transaction: vi.fn(),
       },
     } as never;
+    const r5bClient3 = (prisma as unknown as { client: Record<string, unknown> }).client;
+    (r5bClient3.$transaction as ReturnType<typeof vi.fn>).mockImplementation(
+      async (fn: (tx: unknown) => Promise<unknown>) => fn(r5bClient3),
+    );
 
     const approvals = {
       createRequest: vi.fn(async () => {
@@ -525,8 +556,14 @@ describe('IA-012 R5 Packet B — Proactive Loops, Content Gate, Events, and Inta
             return null;
           }),
         },
+        $queryRaw: vi.fn(async () => [{ id: 'cr_wait' }]),
+        $transaction: vi.fn(),
       },
     } as never;
+    const r5bClient4 = (prisma as unknown as { client: Record<string, unknown> }).client;
+    (r5bClient4.$transaction as ReturnType<typeof vi.fn>).mockImplementation(
+      async (fn: (tx: unknown) => Promise<unknown>) => fn(r5bClient4),
+    );
 
     const approvals = {
       createRequest: vi.fn(async (input: Record<string, unknown>) => {

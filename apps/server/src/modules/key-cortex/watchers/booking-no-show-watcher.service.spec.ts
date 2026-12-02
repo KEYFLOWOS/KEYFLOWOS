@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 import { BookingNoShowWatcherService } from './booking-no-show-watcher.service';
 
 function createMockPrisma(overrides: any = {}) {
@@ -114,5 +115,25 @@ describe('BookingNoShowWatcherService', () => {
     const count = await service.scanAll();
 
     expect(count).toBe(1);
+  });
+
+  it('emits zero events when the real KeyActionBoundaryService blocks under globalKillSwitch', async () => {
+    const mockPrisma = createMockPrisma({ bookings: [createBooking()] });
+    const eventBus = createEventBus();
+    const realBoundary = new KeyActionBoundaryService(
+      {
+        client: {
+          businessAutonomyProfile: { findUnique: vi.fn().mockResolvedValue({ globalKillSwitch: true }) },
+          autopilotSettings: { findUnique: vi.fn().mockResolvedValue({ autonomyLevel: 4, blockedTools: [] }) },
+        },
+      } as never,
+      { get: vi.fn(() => null) } as never,
+    );
+    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any, realBoundary);
+
+    const count = await service.scan('biz_1');
+
+    expect(count).toBe(0);
+    expect(eventBus.publish).not.toHaveBeenCalled();
   });
 });

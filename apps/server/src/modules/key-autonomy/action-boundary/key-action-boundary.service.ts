@@ -634,6 +634,50 @@ export class KeyActionBoundaryService {
           },
         };
 
+        const targetId =
+          typeof (rawEnvelope.material as Record<string, unknown>).targetId === 'string'
+            ? ((rawEnvelope.material as Record<string, unknown>).targetId as string).trim()
+            : null;
+        if (isStandingApproval && targetId) {
+          const priorApproved = await tx.keyActionProposal.findMany({
+            where: {
+              businessId,
+              capabilityName: found.capabilityName,
+              status: 'APPROVED',
+            },
+            select: { id: true, actionEnvelope: true },
+          });
+          const priorTargetIds = priorApproved
+            .filter((row) => {
+              if (row.id === actionId) return false;
+              const envObj =
+                row.actionEnvelope &&
+                typeof row.actionEnvelope === 'object' &&
+                !Array.isArray(row.actionEnvelope)
+                  ? (row.actionEnvelope as { material?: unknown })
+                  : null;
+              const mat =
+                envObj?.material &&
+                typeof envObj.material === 'object' &&
+                !Array.isArray(envObj.material)
+                  ? (envObj.material as { targetId?: unknown })
+                  : null;
+              return mat?.targetId === targetId;
+            })
+            .map((row) => row.id);
+          if (priorTargetIds.length > 0) {
+            await tx.keyActionProposal.updateMany({
+              where: {
+                id: { in: priorTargetIds },
+                businessId,
+                capabilityName: found.capabilityName,
+                status: 'APPROVED',
+              },
+              data: { status: 'SUPERSEDED' },
+            });
+          }
+        }
+
         return tx.keyActionProposal.update({
           where: { id: actionId },
           data: {
@@ -1491,7 +1535,16 @@ export class KeyActionBoundaryService {
         );
       }
       let approverUserId: string | null = proposal.approvedBy ?? null;
-      if (proposal.controlEvidence !== null && proposal.controlEvidence !== undefined) {
+      if (proposal.controlEvidence === null || proposal.controlEvidence === undefined) {
+        if (descriptor.requiresHumanApproval) {
+          throw new ActionNotClearedError(
+            'ACTION_ARGUMENTS_MISMATCH',
+            'Governed action is missing required controlEvidence',
+            ctx.actionId,
+            'DENIED',
+          );
+        }
+      } else {
         const evidence = parseStoredEvidence(proposal.controlEvidence);
         if (!evidence) {
           throw new ActionNotClearedError(
