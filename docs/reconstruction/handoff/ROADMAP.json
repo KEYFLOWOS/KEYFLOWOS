@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 927,
+  "points_remaining": 934,
   "points_done": 422,
-  "pct_done": 31.3
+  "pct_done": 31.1
  },
  "milestones": [
   {
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 18,
+   "in_flight": 20,
    "uncertain_done": 139,
-   "owner_questions_open": 39,
+   "owner_questions_open": 52,
    "window": {
     "earliest": "2026-12-02",
     "latest": "2026-12-02"
@@ -118,12 +118,12 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 103,
+   "packets_remaining": 101,
    "packets_done": 3,
-   "points_remaining": 108.5,
+   "points_remaining": 106.5,
    "points_remaining_range": [
-    108.5,
-    108.5
+    106.5,
+    106.5
    ],
    "points_done": 3,
    "pct_done": 2.7,
@@ -152,18 +152,18 @@
     6
    ],
    "key_stage": 2,
-   "packets_remaining": 141,
+   "packets_remaining": 149,
    "packets_done": 4,
-   "points_remaining": 229.5,
+   "points_remaining": 238.5,
    "points_remaining_range": [
-    229.5,
-    229.5
+    238.5,
+    238.5
    ],
    "points_done": 2,
-   "pct_done": 0.9,
+   "pct_done": 0.8,
    "build_weeks": [
-    1.8,
-    4.5
+    1.9,
+    4.7
    ],
    "beta_weeks": [
     4,
@@ -268,7 +268,7 @@
      "packets": 2
     }
    ],
-   "decisions_open": 5,
+   "decisions_open": 8,
    "provisional": 33,
    "gates": [
     "H1-S1-ROTATION-REHEARSAL",
@@ -283,11 +283,13 @@
     "H1-BETA-ACCEPT-CONTINENTAL-B",
     "H1-BETA-ACCEPT-MEDDOMAIN",
     "H1-STAGE2-BETA-GATE",
-    "KP2-BETA-GATE"
+    "KP2-BETA-GATE",
+    "HB-GATE-CHS-DAY1",
+    "HB-GATE-MED-LIVE"
    ],
    "window": {
-    "earliest": "2027-01-23",
-    "latest": "2027-03-28"
+    "earliest": "2027-01-24",
+    "latest": "2027-03-29"
    }
   },
   {
@@ -407,8 +409,8 @@
     "S3-GATE-STAGE-3"
    ],
    "window": {
-    "earliest": "2027-03-05",
-    "latest": "2027-06-24"
+    "earliest": "2027-03-06",
+    "latest": "2027-06-26"
    }
   },
   {
@@ -521,7 +523,46 @@
    ],
    "window": {
     "earliest": "2027-03-18",
-    "latest": "2027-08-15"
+    "latest": "2027-08-17"
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "id": "MH",
+   "name": "Healthcare beta v1: CHS live, Med Domain dry run then live (HEALTH-BETA-V1, D-393)",
+   "after": "M1",
+   "key_stage": 1,
+   "note": "An overlay: it reuses packets from M2 and M3, so it is not added to the programme total; its window starts after M1.",
+   "packets_remaining": 69,
+   "packets_done": 0,
+   "unknown_ids": [],
+   "points_remaining": 119,
+   "points_remaining_range": [
+    119,
+    119
+   ],
+   "points_done": 0,
+   "pct_done": 0,
+   "build_weeks": [
+    0.9,
+    2.3
+   ],
+   "beta_weeks": [
+    2,
+    4
+   ],
+   "unlocks": [
+    "A device-selling clinic (CHS-like) runs live: appointments with a fixed-reason intake, quotes, deposits, import orders, serial numbers, warranties and certificates, invoices and payment",
+    "Each healthcare business goes live on its own gate, with its data-class register signed by counsel and its providers covered by data-processing agreements",
+    "AI switched off per business, not only for the whole platform",
+    "A home-care business (Med Domain-like) runs a dry run: spend approvals, dispatch of home visits, consent-gated referrals to a partner clinic",
+    "Med Domain with real clients only after the owner and counsel rule (HB-MED-LIVE-DECISION)",
+    "Every capability is general and configured per business (D-388)"
+   ],
+   "window": {
+    "earliest": "2026-12-28",
+    "latest": "2027-01-28"
    }
   }
  ],

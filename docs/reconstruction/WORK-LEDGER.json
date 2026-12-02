@@ -414,6 +414,23 @@
    ],
    "next_action": "build tests-first (worker), then two reviews",
    "since": "2026-12-02"
+  },
+  {
+   "id": "JOURNEYS-GREEN",
+   "title": "Make the live journeys green on main and make them gate CI (72 failed at dd6fdb05a while the CI verdict is green)",
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure"
+   ],
+   "blocked_by": [],
+   "next_action": "root-cause investigation running (local reproduction); then fix packets in order of failures fixed; then make the journey jobs gating",
+   "since": "2026-12-02"
   }
  ],
  "follow_ups": [
@@ -1217,6 +1234,158 @@
    "default": "moot",
    "blocking": [],
    "source": "next.mjs pull list 2026-12-02",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-01",
+   "question": "May a healthcare business go live on its own gate (its MUST set plus the v1 launch gates) instead of waiting for H1-S2-GATE, which needs Continental's engines and the E10 social sandbox?",
+   "default": "(a): same proof level per capability, and CHS is first in rollout order; (b) adds about 60 points of work CHS never uses",
+   "options": [
+    "(a) per-business gate",
+    "(b) keep the all-business Stage 2 gate"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-02",
+   "question": "In which country or countries does each business operate, and which laws bind it? (The disclosure draft found the Trinidad and Tobago Data Protection Act only partly in force.)",
+   "default": null,
+   "options": [
+    "owner supplies"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-03",
+   "question": "Who is the external counsel and who is each business's adviser for the data-class sign-off (S3-Q2 (c)), and by when?",
+   "default": null,
+   "options": [
+    "owner supplies names and a date"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-04",
+   "question": "Med Domain day one: dry run with test customers (as planned), or real clients' home-visit records (name, address, time, service type, no clinical content) if counsel agrees they are operational?",
+   "default": "(a)",
+   "options": [
+    "(a) dry run until counsel rules, then live on operational records",
+    "(b) dry run until the phase 7 health-data admission gate",
+    "(c) live now"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-05",
+   "question": "Do Med Domain and CHS share an owner or founders (related parties)? (open in H1-E8-REFERRAL-DECISION)",
+   "default": null,
+   "options": [
+    "yes",
+    "no"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-06",
+   "question": "May the CHS day-one acceptance drop QR partner-clinic booking, caregiver links and consented reminders to weeks 2 to 4, keeping booking, device sale with serial and warranty, payments and staff roles?",
+   "default": "(a)",
+   "options": [
+    "(a) yes, follow-on wave",
+    "(b) no, all rows on day one (adds about 13 points plus the Track B dispatch board before go-live)"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-07",
+   "question": "Which hosting, database, file storage, email and messaging providers hold the healthcare tenants' data, in which region, and is a DPA signed with each?",
+   "default": "(a), per S3-Q3",
+   "options": [
+    "(a) only providers with a signed DPA",
+    "(b) owner accepts the risk for the beta"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-08",
+   "question": "Does production run with KEY_DISABLED (and AI_DISABLED) today?",
+   "default": "build the per-business switch either way: KEY is switched on per business at Stage 3 (D-387 J4), and a deployment flag cannot keep one business off while another is on",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-09",
+   "question": "Proof-of-completion photos at a client's home for a healthcare business: allowed?",
+   "default": "(a)",
+   "options": [
+    "(a) per-business setting, default off for the strict tier",
+    "(b) allowed"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-10",
+   "question": "CHS operating facts: partner-clinic count, staff by role, payment methods, any insurer or third-party payer billing, warranty terms (2 years for all devices? manufacturer or CHS?), one serial per aid or per pair, suppliers and lead times",
+   "default": null,
+   "options": [
+    "owner and CHS supply"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-11",
+   "question": "Med Domain operating facts: HomeCare V1 services, who pays, clinician types and headcount, the founders who sign reserved matters, and the spend tiers (OQ-SPEND-BATCH4)",
+   "default": null,
+   "options": [
+    "owner and Med Domain supply"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-12",
+   "question": "CHS starting data: what exists (customers, open deposits, warranty register, stock with serials) and in what system or format?",
+   "default": null,
+   "options": [
+    "owner and CHS supply"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-HB-13",
+   "question": "Rename the continental-ops module and route prefix to a general name (OQ-RENAME-CONTINENTAL-OPS)",
+   "default": "(a), per D-388",
+   "options": [
+    "(a) rename, keep old links as aliases",
+    "(b) keep"
+   ],
+   "blocking": [],
+   "source": "HEALTH-BETA-V1 (2026-12-02)",
    "status": "open"
   }
  ]

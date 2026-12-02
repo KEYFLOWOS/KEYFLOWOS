@@ -151,6 +151,29 @@ export function buildRoadmap({ v1Status, plan, ledger, unlocks, weeks, today }) 
     late += m.build_weeks[1] + m.beta_weeks[1];
     m.window = { earliest: addWeeks(today, early), latest: addWeeks(today, late) };
   }
+  // Overlays: a named set of packets (v1 or plan) that crosses milestones, e.g. one business's path to go-live.
+  // Not added to the totals (its packets are already counted); its window starts where its 'after' milestone ends.
+  const overlays = [];
+  const v1ById = new Map(v1.map((p) => [p.id, p]));
+  const planById = new Map(plan.packets.map((p) => [p.id, p]));
+  for (const o of unlocks.overlays ?? []) {
+    const items = o.packet_ids.map((id) => v1ById.get(id) ?? planById.get(id)).filter(Boolean);
+    const unknown = o.packet_ids.filter((id) => !v1ById.has(id) && !planById.has(id));
+    const left = items.filter((p) => p.status !== 'done');
+    const rem = sumPoints(left, true);
+    const fin = sumPoints(items.filter((p) => p.status === 'done'));
+    const anchor = ms.find((m) => m.id === o.after)?.window ?? { earliest: today, latest: today };
+    const bw = sp.low ? [round1(rem.lo / sp.high), round1(rem.hi / sp.low)] : null;
+    const beta = o.beta_weeks ?? [0, 0];
+    overlays.push({
+      id: o.id, name: o.name, after: o.after, key_stage: o.key_stage, note: o.note,
+      packets_remaining: left.length, packets_done: items.length - left.length, unknown_ids: unknown,
+      points_remaining: rem.nominal, points_remaining_range: [rem.lo, rem.hi], points_done: fin.nominal,
+      pct_done: rem.nominal + fin.nominal ? round1((fin.nominal / (rem.nominal + fin.nominal)) * 100) : 0,
+      build_weeks: bw, beta_weeks: beta, unlocks: o.unlocks,
+      window: bw ? { earliest: addWeeks(anchor.earliest, bw[0] + beta[0]), latest: addWeeks(anchor.latest, bw[1] + beta[1]) } : null,
+    });
+  }
   const totalRem = ms.reduce((s, m) => s + m.points_remaining, 0);
   const totalDone = ms.reduce((s, m) => s + m.points_done, 0);
   return {
@@ -158,6 +181,7 @@ export function buildRoadmap({ v1Status, plan, ledger, unlocks, weeks, today }) 
     speed: { ...sp, unit: 'points per week, v1 compacted packets on main', weeks },
     total: { points_remaining: totalRem, points_done: totalDone, pct_done: round1((totalDone / (totalRem + totalDone)) * 100) },
     milestones: ms,
+    overlays,
     calendar_assumption: unlocks._about.calendar_assumption,
   };
 }
@@ -189,6 +213,11 @@ export function renderRoadmapMd(r) {
     if (m.gates?.length) L.push(`Closing gates: ${m.gates.join(', ')}.`);
     if (m.decisions_open != null) L.push(`Decision packets open: ${m.decisions_open}. Provisional packets (re-cut when their design lands): ${m.provisional}.`);
     L.push('');
+  }
+  for (const o of r.overlays ?? []) {
+    L.push(`## Overlay ${o.id}: ${o.name}`, '', `${o.note} Starts after ${o.after}. Packets left: ${o.packets_remaining} (${o.points_remaining} points${o.points_remaining_range[1] !== o.points_remaining ? `, ${o.points_remaining_range[0]}-${o.points_remaining_range[1]}` : ''}), ${o.pct_done}% done. Window: ${o.window ? `${o.window.earliest} to ${o.window.latest}` : '-'}.`, '');
+    if (o.unknown_ids.length) L.push(`Ids not found in either plan: ${o.unknown_ids.join(', ')}.`, '');
+    L.push('What it unlocks:', ...o.unlocks.map((u) => `- ${u}`), '');
   }
   L.push('## Limits', '', '- Speed is measured from v1 packets only; post-v1 packets are larger, need designs first, and more than half are server work done by one lane (Antigravity), so later windows are optimistic: treat the latest date as the planning date.', '- Provisional packets carry a points range; the window uses its ends.', '- Beta weeks are a planning default until the owner sets them.', '');
   return L.join('\n');

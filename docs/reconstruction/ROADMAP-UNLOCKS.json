@@ -13,7 +13,14 @@
  },
  "milestones": [
   {
-   "id": "M0", "name": "Drain the queue and make the counts honest", "execution_phases": [0, 1, 2], "key_stage": null,
+   "id": "M0",
+   "name": "Drain the queue and make the counts honest",
+   "execution_phases": [
+    0,
+    1,
+    2
+   ],
+   "key_stage": null,
    "unlocks": [
     "Every returned packet is reviewed and either merged or sent back with a brief",
     "The v1 'done' count rests on checked evidence, not commit subjects (phase 1 truth checks)",
@@ -22,7 +29,13 @@
    ]
   },
   {
-   "id": "M1", "name": "v1 launch: a business runs its day on KEYFLOWOS by hand", "execution_phases": [3, 4], "key_stage": 1,
+   "id": "M1",
+   "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
+   "execution_phases": [
+    3,
+    4
+   ],
+   "key_stage": 1,
    "unlocks": [
     "Contacts and customers, with a module list that hides what a business does not use (v1 steps 1, 7)",
     "Quotes to invoices to payments: pay links, Stripe and PayPal, receipts, credits; Money overview and Getting paid (steps 4 to 6)",
@@ -35,7 +48,12 @@
    ]
   },
   {
-   "id": "M2", "name": "v1 follow-on: KEY's internals made safe and honest while it stays off", "execution_phases": [5], "key_stage": 1,
+   "id": "M2",
+   "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
+   "execution_phases": [
+    5
+   ],
+   "key_stage": 1,
    "unlocks": [
     "Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded",
     "Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite",
@@ -43,7 +61,16 @@
    ]
   },
   {
-   "id": "M3", "name": "Phase 6: the three-business beta on the core engines", "execution_phases": [6], "key_stage": 2, "beta_weeks": [4, 8],
+   "id": "M3",
+   "name": "Phase 6: the three-business beta on the core engines",
+   "execution_phases": [
+    6
+   ],
+   "key_stage": 2,
+   "beta_weeks": [
+    4,
+    8
+   ],
    "unlocks": [
     "Stage 1 security and sweep closed (IA-012 action boundary, KEY-SEC rows, deploy by approval)",
     "E1 Chained commerce: quote, deposit, order, delivery note, invoice and warranty as one chain with a collated customer pack",
@@ -58,7 +85,16 @@
    ]
   },
   {
-   "id": "M4", "name": "Phase 7: governance and AI; KEY switched on for the beta", "execution_phases": [7], "key_stage": 4, "beta_weeks": [4, 8],
+   "id": "M4",
+   "name": "Phase 7: governance and AI; KEY switched on for the beta",
+   "execution_phases": [
+    7
+   ],
+   "key_stage": 4,
+   "beta_weeks": [
+    4,
+    8
+   ],
    "unlocks": [
     "E5 Board pack: meeting packs and resolutions checked against reserved matters",
     "E6 Compliance registers: HSSE, infection prevention, record disclosures",
@@ -71,7 +107,12 @@
    ]
   },
   {
-   "id": "M5", "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement", "execution_phases": [8], "key_stage": 7,
+   "id": "M5",
+   "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
+   "execution_phases": [
+    8
+   ],
+   "key_stage": 7,
    "unlocks": [
     "Kernels K1 to K7 converged: tenant genesis and identity, human authority, KEY authority and governance, business knowledge, capability fabric, state transitions, time and workflow",
     "KEY stage 5, Converged: one runtime under every pathway (chat, query, reasoning, voice), recovers without duplicating work",
@@ -80,6 +121,98 @@
     "KeyPortal complete: book, order, pay, register, buy a tier, claim an offer, get a receipt, with every old link working",
     "Research waves R5 to R11 and the R2/R3 items (D-386) delivered or retired"
    ]
+  }
+ ],
+ "overlays": [
+  {
+   "id": "MH",
+   "name": "Healthcare beta v1: CHS live, Med Domain dry run then live (HEALTH-BETA-V1, D-393)",
+   "after": "M1",
+   "key_stage": 1,
+   "beta_weeks": [
+    2,
+    4
+   ],
+   "packet_ids": [
+    "HB-GATE-SPLIT-DECISION",
+    "HB-LEGAL-DATA-CLASS-SIGNOFF",
+    "H1-BETA-AGREEMENTS",
+    "S3-HD-SUBPROCESSOR-DECISION",
+    "H1-BETA-IMPORT-DESIGN",
+    "H1-E8-REFERRAL-DECISION",
+    "H1-E4-ENFORCEMENT-DESIGN",
+    "H1-E3-DISPATCH-BOOKING-DESIGN",
+    "GEN-NO-TENANT-HARDCODE",
+    "S3-F-BETA-TENANT-FIXTURES",
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "H1-FND-ENGINE-AUDIT-TRAIL",
+    "HB-BIZ-AI-SWITCH-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB",
+    "HB-BIZ-AI-SWITCH-WEB",
+    "H1-FND-ISOLATION-HARNESS",
+    "S3-E7-INTEGRATION-PROOF",
+    "KP2-HEALTH-INTAKE-BAR-SERVER",
+    "KP2-HEALTH-INTAKE-BAR-WEB",
+    "H1-FND-BETA-ROLES",
+    "H1-E1-IMPORT-ORDER-SCHEMA",
+    "H1-E2-SERIAL-SCHEMA",
+    "H1-E1-DEPOSIT-INVOICE-SERVER",
+    "H1-E2-SERIAL-INVENTORY-SERVER",
+    "H1-E1-IMPORT-ORDER-SERVER",
+    "H1-E2-WARRANTY-SERVER",
+    "H1-E1-IMPORT-BOARD-WEB",
+    "H1-E2-SERIAL-WEB",
+    "H1-E2-WARRANTY-CERT-PDF",
+    "H1-E2-WARRANTY-WEB",
+    "H1-BETA-TENANT-PROVISION",
+    "H1-BETA-AI-OFF-PROOF",
+    "H1-BETA-IMPORT-BATCH-SERVER",
+    "H1-BETA-IMPORT-CATALOG-STOCK",
+    "H1-BETA-IMPORT-CUSTOMERS-OPEN-ITEMS",
+    "H1-BETA-IMPORT-WEB",
+    "H1-BETA-TENANT-EXPORT",
+    "H1-BETA-ROLLBACK-RUNBOOK",
+    "H1-BETA-ONBOARDING-PLAYBOOK",
+    "HB-JOURNEY-CHS-DAY1",
+    "HB-GATE-CHS-DAY1",
+    "H1-BETA-ACCEPT-CHS",
+    "H1-E4-POLICY-SCHEMA",
+    "H1-E4-POLICY-CHANGE-QUORUM",
+    "H1-E4-RELATED-PARTY-REGISTER",
+    "H1-E4-ENFORCE-EXPENSES",
+    "H1-E4-ANTISPLIT-DB-PROOF",
+    "H1-E4-ENFORCE-PROCUREMENT",
+    "H1-E4-KSV-GOVERNANCE-SERVER",
+    "H1-E4-POLICY-WEB",
+    "H1-E4-APPROVALS-WEB",
+    "H1-E3-DISPATCH-SCHEMA",
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "H1-E3-CREW-ACCESS-SERVER",
+    "H1-E3-PROOF-PHOTO-SERVER",
+    "H1-E3-DISPATCH-BOARD-WEB",
+    "H1-E3-CREW-MOBILE-WEB",
+    "H1-E8-RELATIONSHIP-SCHEMA",
+    "H1-E8-REFERRAL-SERVER",
+    "H1-E8-REFERRAL-WEB",
+    "H1-S2-JOURNEY-MEDDOMAIN",
+    "H1-BETA-ACCEPT-MEDDOMAIN",
+    "HB-MED-LIVE-DECISION",
+    "S3-E6-REGISTER-DESIGN",
+    "S3-E6-REGISTER-SCHEMA",
+    "S3-E6-CREDENTIAL-SERVER",
+    "S3-E6-CREDENTIAL-DISPATCH-BLOCK",
+    "S3-E6-CREDENTIAL-WEB",
+    "HB-GATE-MED-LIVE"
+   ],
+   "unlocks": [
+    "A device-selling clinic (CHS-like) runs live: appointments with a fixed-reason intake, quotes, deposits, import orders, serial numbers, warranties and certificates, invoices and payment",
+    "Each healthcare business goes live on its own gate, with its data-class register signed by counsel and its providers covered by data-processing agreements",
+    "AI switched off per business, not only for the whole platform",
+    "A home-care business (Med Domain-like) runs a dry run: spend approvals, dispatch of home visits, consent-gated referrals to a partner clinic",
+    "Med Domain with real clients only after the owner and counsel rule (HB-MED-LIVE-DECISION)",
+    "Every capability is general and configured per business (D-388)"
+   ],
+   "note": "An overlay: it reuses packets from M2 and M3, so it is not added to the programme total; its window starts after M1."
   }
  ]
 }

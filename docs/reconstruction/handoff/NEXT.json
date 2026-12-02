@@ -13,6 +13,12 @@
      "next_action": "build tests-first (worker), then two reviews and the next Claude wave"
     },
     {
+     "id": "JOURNEYS-GREEN",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "root-cause investigation running (local reproduction); then fix packets in order of failures fixed; then make the journey jobs gating"
+    },
+    {
      "id": "BOARD-REFRESH",
      "priority": "P1",
      "stage": "ready",
@@ -158,6 +164,13 @@
   ],
   "on_default": [
    "OQ-DISCLOSURE-BATCH3",
+   "OQ-HB-01",
+   "OQ-HB-04",
+   "OQ-HB-06",
+   "OQ-HB-07",
+   "OQ-HB-08",
+   "OQ-HB-09",
+   "OQ-HB-13",
    "OQ-RENAME-CONTINENTAL-OPS",
    "OQ-S0-SEC-LANE-MOOT",
    "OQ-STATE-06",
@@ -188,6 +201,12 @@
    "OQ-STATE-50"
   ],
   "no_default": [
+   "OQ-HB-02",
+   "OQ-HB-03",
+   "OQ-HB-05",
+   "OQ-HB-10",
+   "OQ-HB-11",
+   "OQ-HB-12",
    "OQ-STATE-01",
    "OQ-STATE-02",
    "OQ-STATE-03",
@@ -396,8 +415,8 @@
   ]
  },
  "counts": {
-  "in_flight_open": 20,
+  "in_flight_open": 21,
   "follow_ups_todo": 50,
-  "owner_open": 39
+  "owner_open": 52
  }
 }
