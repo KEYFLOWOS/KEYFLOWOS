@@ -11,11 +11,11 @@
    "label": "v1 (phases 0 to 5): V1-PLAN-RECUT",
    "packets": 396,
    "points": 570.5,
-   "done": 291,
-   "done_points": 432,
-   "in_progress": 0,
+   "done": 281,
+   "done_points": 414,
+   "in_progress": 10,
    "todo": 105,
-   "pct_done_by_points": 75.7
+   "pct_done_by_points": 72.6
   },
   {
    "key": "board",
@@ -66,11 +66,11 @@
  "total": {
   "packets": 1082,
   "points": 1533.5,
-  "done": 425,
-  "done_points": 552.5,
-  "in_progress": 18,
+  "done": 415,
+  "done_points": 534.5,
+  "in_progress": 28,
   "todo": 639,
-  "pct_done_by_points": 36
+  "pct_done_by_points": 34.9
  },
  "proven": {
   "points": 344,

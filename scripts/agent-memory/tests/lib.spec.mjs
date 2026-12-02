@@ -823,3 +823,20 @@ test('VER-01: a recorded check settles a commit-subject "done", and touches noth
   assert.equal(applyVerification(certain, { id: 'X', verdict: 'PARTIAL' }), certain);
   assert.throws(() => applyVerification(d, { id: 'X', verdict: 'LOOKS_FINE' }), /unknown verdict/);
 });
+
+import { missingSides } from '../lib.mjs';
+
+test('VER-02: a both-sides packet with commits on one side only is reported missing that side', () => {
+  const packet = { files: ['apps/server/src/a.ts', 'apps/web/src/b.tsx', 'docs/x.md'] };
+  assert.deepEqual(missingSides(packet, [{ files: ['apps/server/src/a.ts'] }]), ['web']);
+  assert.deepEqual(missingSides(packet, [{ files: ['apps/server/src/a.ts'] }, { files: ['apps/web/src/b.tsx'] }]), []);
+  assert.deepEqual(missingSides({ files: ['apps/server/src/a.ts'] }, [{ files: ['apps/server/src/a.ts'] }]), []);
+  assert.deepEqual(missingSides({ files: ['packages/db/x.ts', 'apps/web/src/y.tsx'] }, [{ files: [{ path: 'apps/web/src/y.tsx' }] }]), ['server']);
+});
+
+test('VER-03: a recorded VERIFIED check settles a one-side packet as done; PARTIAL keeps it in progress', () => {
+  const d = { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: ['a'], missing_sides: ['web'] };
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'VERIFIED' }).status, 'done');
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }).status, 'in-progress');
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }).uncertain, false);
+});

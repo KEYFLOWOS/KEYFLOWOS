@@ -7,6 +7,7 @@
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
+   "docs/reconstruction/handoff/V1-VERIFICATION.json",
    "git log fa4eb1f3^..main (commits, bodies & changed files)"
   ],
   "how_status_is_derived": {
@@ -17,6 +18,11 @@
    "prior-status-file": "done or todo as V1-STATUS-2026-11-20.json recorded it (\"merged-main\" or \"todo\"). Certain for done; todo means no later evidence was found.",
    "prior-status-file+wave-2b-commit": "done: the prior file said \"wave-2b\" and the wave 2b commit is on main. Certain.",
    "code-commit-subject": "done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
+   "code-commit-one-side": "in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.",
+   "code-commit-subject+verified": "done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.",
+   "code-commit-subject+moot": "done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.",
+   "code-commit-subject+partial": "in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.",
+   "code-commit-subject+not_found": "in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.",
    "unmerged-branch": "in-progress: only with --with-branches (never in the committed file). origin/pkt/V1-<ID> exists in this clone and no done evidence is on main. UNCERTAIN: depends on which branches this clone has fetched; a stale branch also counts.",
    "prior-status-file(in-progress)": "in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.",
    "prior-status-file(wave-2b)": "in-progress: the prior file said \"wave-2b\" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.",
@@ -34,14 +40,14 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 291,
-    "points": 432,
-    "pct_by_points": 75.7
+    "packets": 281,
+    "points": 414,
+    "pct_by_points": 72.6
    },
    "in-progress": {
-    "packets": 0,
-    "points": 0,
-    "pct_by_points": 0
+    "packets": 10,
+    "points": 18,
+    "pct_by_points": 3.2
    },
    "todo": {
     "packets": 105,
@@ -75,20 +81,20 @@
     "total": 149
    },
    "4": {
-    "done": 42,
-    "in-progress": 0,
+    "done": 41,
+    "in-progress": 1,
     "todo": 11,
     "total": 53
    },
    "5": {
-    "done": 69,
-    "in-progress": 0,
+    "done": 63,
+    "in-progress": 6,
     "todo": 23,
     "total": 92
    },
    "6": {
-    "done": 32,
-    "in-progress": 0,
+    "done": 29,
+    "in-progress": 3,
     "todo": 8,
     "total": 40
    },
@@ -113,8 +119,8 @@
     "total": 87
    },
    "launch": {
-    "done": 201,
-    "in-progress": 0,
+    "done": 191,
+    "in-progress": 10,
     "todo": 54,
     "total": 255
    },
@@ -127,9 +133,10 @@
   },
   "by_derivation": {
    "prior-status-file": 60,
-   "code-commit-subject": 139,
+   "code-commit-subject": 129,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
+   "code-commit-one-side": 10,
    "no-evidence": 64,
    "compacted-tests-only": 2
   },
@@ -274,13 +281,15 @@
    "FU-WA-INBOUND-KEY-EXCLUDE",
    "FU-TIMELINE-EVENTS-PAGING"
   ],
-  "todo_with_dependencies_met": 67,
-  "todo_with_dependencies_met_launch": 28,
+  "todo_with_dependencies_met": 65,
+  "todo_with_dependencies_met_launch": 27,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
  },
  "critical_path": {
   "plan_recorded_remaining": [
+   "CLAIM-LOOP",
+   "HARNESS-REMOVAL",
    "NAV-B-HIDE",
    "NAV-B-HIDE-2",
    "NAV-B-LINKS",
@@ -316,7 +325,7 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 28,
+   "unblocks": 32,
    "ready_since": "2026-11-26T04:11:16+00:00",
    "stalled": false
   },
@@ -328,7 +337,7 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 23,
+   "unblocks": 27,
    "ready_since": "2026-11-28T14:38:04+00:00",
    "stalled": false
   },
@@ -381,18 +390,6 @@
    "stalled": false
   },
   {
-   "id": "SWP-PUBLIC-SITE-MINOR",
-   "step": 6,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-11-28T07:30:56+00:00",
-   "stalled": false
-  },
-  {
    "id": "S0-SEC-LANE-DEPLOY",
    "step": 0,
    "priority": "P0",
@@ -429,16 +426,16 @@
    "stalled": false
   },
   {
-   "id": "SWP-STORE-FRAME",
-   "step": 4,
+   "id": "FU-VITEST-DECORATOR-METADATA",
+   "step": 3,
    "priority": "P1",
-   "size": "S",
-   "lane": "web",
-   "track": "follow-on",
+   "size": "M",
+   "lane": "gate",
+   "track": "launch",
    "on_critical_path": false,
-   "unblocks": 3,
-   "ready_since": "2026-11-25T15:17:54+00:00",
-   "stalled": false
+   "unblocks": 2,
+   "ready_since": "2026-11-16T21:50:00Z",
+   "stalled": true
   },
   {
    "id": "RR-ACTION-UNDERSTANDING-SERVER",
@@ -451,18 +448,6 @@
    "unblocks": 2,
    "ready_since": "2026-11-26T22:21:32+00:00",
    "stalled": false
-  },
-  {
-   "id": "FU-VITEST-DECORATOR-METADATA",
-   "step": 3,
-   "priority": "P1",
-   "size": "M",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 1,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
   },
   {
    "id": "FU-ARCH-MAP-REFRESH",
@@ -1122,7 +1107,7 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 28,
+   "unblocks": 32,
    "ready_since": "2026-11-26T04:11:16+00:00",
    "stalled": false
   },
@@ -1134,7 +1119,7 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 23,
+   "unblocks": 27,
    "ready_since": "2026-11-28T14:38:04+00:00",
    "stalled": false
   },
@@ -1187,18 +1172,6 @@
    "stalled": false
   },
   {
-   "id": "SWP-PUBLIC-SITE-MINOR",
-   "step": 6,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-11-28T07:30:56+00:00",
-   "stalled": false
-  },
-  {
    "id": "S0-SEC-LANE-DEPLOY",
    "step": 0,
    "priority": "P0",
@@ -1242,7 +1215,7 @@
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 1,
+   "unblocks": 2,
    "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
   },
@@ -2836,18 +2809,21 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "c184f0cc"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "NAV-A3",
     "W11-OWNER-HELPER-D11"
    ],
    "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "SWP-STORE-FRAME",
@@ -2866,7 +2842,7 @@
     "NAV-A3"
    ],
    "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "SWP-STORE-OPS-WEB",
@@ -3382,11 +3358,14 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "a3204575"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "SWP-INV-PUBLIC-LINK",
@@ -3395,7 +3374,7 @@
     "SWP-INV-REFUND-UI"
    ],
    "title": "Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one tap; the pay page tells the truth",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "READY-TO-SEND",
@@ -3755,11 +3734,14 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "8345e5d2"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "MIGRATION-SET-A",
@@ -3769,7 +3751,7 @@
     "BIZ-SETTINGS-WEB"
    ],
    "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "CUSTOMER-PAGE-HONESTY",
@@ -3837,17 +3819,20 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "f60d7d74"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "TODAY-4BLOCK"
    ],
    "title": "Remove the developer harness and fake-data pages customers and crawlers can reach, and the KF Store drawer",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "W11-INV-SET-MOVEMENT",
@@ -4032,12 +4017,15 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "46b06599",
     "02590bc9"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "QUICK-SALE-SERVER",
@@ -4045,7 +4033,7 @@
     "DEMO-PREVIEW"
    ],
    "title": "One plan and feature table: every advertised limit is enforced or removed; FREE lets a habit form; plan copy without autopilot, unlimited AI or dormant features",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "SWP-PUBLIC-SITE-MINOR",
@@ -4062,7 +4050,7 @@
     "PLAN-TABLE"
    ],
    "title": "Public site: the Pricing choice carries into sign-up; 'View demo' goes to the pricing page",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "SWP-FIN-LEDGER",
@@ -5581,18 +5569,21 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "086193a0",
     "b49cd36f"
    ],
+   "missing_sides": [
+    "web"
+   ],
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
    "title": "Invoice list rows serve a credit-aware remaining amount, so web owed figures can count PARTIALLY_CREDITED",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "FU-CASH-LABEL-SANITISER",
@@ -6088,18 +6079,21 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "4ee0d2ae",
     "6dfb89d6"
    ],
+   "missing_sides": [
+    "web"
+   ],
    "depends_on": [
     "FU-SEND-REMINDER-SERVER-GATE"
    ],
    "title": "Reminders record the real recipient, re-check status at send, and the web never claims a send that failed",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "FU-LEDGER-ZONED-FROM",
@@ -7887,17 +7881,20 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "ca760763"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "FU-SITE-ANALYTICS-REVENUE-SCOPE"
    ],
    "title": "Store order lists and order detail withhold money fields from readers without revenue read",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "FU-ATTACHMENT-PERSIST-SEPARATE",
@@ -7906,18 +7903,21 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "14432bb6",
     "1866e087"
    ],
+   "missing_sides": [
+    "web"
+   ],
    "depends_on": [
     "RR-UNTRUSTED-CONTENT-FENCE"
    ],
    "title": "Chat attachments are saved apart from the member's own text and replayed as their own fenced message",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "MEM-PATTERNS-SIGHT",
@@ -8097,18 +8097,21 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side",
    "uncertain": true,
    "evidence": [
     "434cc93e",
     "09256d6b"
    ],
+   "missing_sides": [
+    "web"
+   ],
    "depends_on": [
     "FU-VITEST-DECORATOR-METADATA"
    ],
    "title": "KEY execute accepts the structured module+action call its handler documents",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "FU-UNIT-MOCK-ISOLATION-2",

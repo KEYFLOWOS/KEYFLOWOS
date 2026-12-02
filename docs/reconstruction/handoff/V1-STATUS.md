@@ -7,8 +7,8 @@ Full rows, evidence and derivation rules: `docs/reconstruction/handoff/V1-STATUS
 
 | Status | Packets | Points | Share of points |
 |---|---|---|---|
-| done | 291 | 432 | 75.7% |
-| in-progress | 0 | 0 | 0% |
+| done | 281 | 414 | 72.6% |
+| in-progress | 10 | 18 | 3.2% |
 | todo | 105 | 138.5 | 24.3% |
 | total | 396 | 570.5 | |
 
@@ -18,16 +18,16 @@ Full rows, evidence and derivation rules: `docs/reconstruction/handoff/V1-STATUS
 | 1 | 12 | 0 | 1 | 13 |
 | 2 | 6 | 0 | 1 | 7 |
 | 3 | 113 | 0 | 36 | 149 |
-| 4 | 42 | 0 | 11 | 53 |
-| 5 | 69 | 0 | 23 | 92 |
-| 6 | 32 | 0 | 8 | 40 |
+| 4 | 41 | 1 | 11 | 53 |
+| 5 | 63 | 6 | 23 | 92 |
+| 6 | 29 | 3 | 8 | 40 |
 | 7 | 16 | 0 | 18 | 34 |
 | 8 | 0 | 0 | 5 | 5 |
 
 | Track (D-263) | Done | In progress | Todo | Total |
 |---|---|---|---|---|
 | none | 87 | 0 | 0 | 87 |
-| launch | 201 | 0 | 54 | 255 |
+| launch | 191 | 10 | 54 | 255 |
 | follow-on | 3 | 0 | 51 | 54 |
 
 ## How each status was derived
@@ -35,13 +35,14 @@ Full rows, evidence and derivation rules: `docs/reconstruction/handoff/V1-STATUS
 | Derivation | Packets |
 |---|---|
 | prior-status-file | 60 |
-| code-commit-subject | 139 |
+| code-commit-subject | 129 |
 | prior-status-file+wave-2b-commit | 28 |
 | compacted-commit | 103 |
+| code-commit-one-side | 10 |
 | no-evidence | 64 |
 | compacted-tests-only | 2 |
 
-Uncertain (139): TOF-STALE-GATES-PKT (counted done, code-commit-subject), TOF-LISTER-FORK-PRS (counted done, code-commit-subject), TOF-WORKER-CURSOR-PROOF (counted done, code-commit-subject), W11-CORTEX-INSIGHT-QUERIES (counted done, code-commit-subject), W11-KEY-TRANSFER-INTEGER (counted done, code-commit-subject), TOF-FINANCE-CANONICAL-TOOLS (counted done, code-commit-subject), W11-OWNER-HELPER-REST (counted done, code-commit-subject), TOF-KEY-SELF-MODEL (counted done, code-commit-subject), KEY-TOOL-ALLOWLIST (counted done, code-commit-subject), KEY-CRONS-FLAGS (counted done, code-commit-subject), SWP-SEC-AUDIT-TRUTH (counted done, code-commit-subject), SWP-PROFILE-TEAMSIZE (counted done, code-commit-subject), SEND-TO-ACCOUNTANT (counted done, code-commit-subject), CATALOG-1 (counted done, code-commit-subject), MIGRATION-SET-A (counted done, code-commit-subject), SWP-STORE-LISTING-SERVER (counted done, code-commit-subject), SWP-STORE-OVERSELL (counted done, code-commit-subject), W11-GENOME-RECS-DOMAIN (counted done, code-commit-subject), W11-PROPOSAL-RESULT-READER-SCOPE (counted done, code-commit-subject), W11-GENOME-RUNWAY (counted done, code-commit-subject), SWP-CENSUS-KEY-A (counted done, code-commit-subject), SWP-CENSUS-KEY-B (counted done, code-commit-subject), SWP-CENSUS-GENOME (counted done, code-commit-subject), W11-RUNWAY-BURN-CURRENCY (counted done, code-commit-subject), TOF-PAYROLL-DISCARD (counted done, code-commit-subject), TODAY-AGGREGATE (counted done, code-commit-subject), DEMO-PREVIEW (counted done, code-commit-subject), CLAIM-LOOP (counted done, code-commit-subject), READY-TO-SEND (counted done, code-commit-subject), OWNER-ALERTS-SERVER (counted done, code-commit-subject), SWP-UI-COPY (counted done, code-commit-subject), VAT-BASICS (counted done, code-commit-subject), W11-STOREFRONT-PAYPAL-LIST (counted done, code-commit-subject), HARNESS-REMOVAL (counted done, code-commit-subject), W11-SHIP-STOCK-DECREMENT (counted done, code-commit-subject), W11-STOREFRONT-ROUTE-DECREMENTED (counted done, code-commit-subject), W11-STOREFRONT-FULFIL-STEPS (counted done, code-commit-subject), W11-PLANTED-STOCK-CENSUS (counted done, code-commit-subject), SWP-INV-SKU-COUNT (counted done, code-commit-subject), QUICK-SALE-SERVER (counted done, code-commit-subject), SWP-CENSUS-MARKETPLACE (counted done, code-commit-subject), PLAN-TABLE (counted done, code-commit-subject), SWP-CENSUS-OPEN-WRITES (counted done, code-commit-subject), W11-CALLS-LIST-PAGING (counted done, code-commit-subject), W11-QUERY-DTO-COERCION (counted done, code-commit-subject), SWP-QUERY-CORS-HEADERS (counted done, code-commit-subject), SWP-READ-SCOPE-CENSUS (counted done, code-commit-subject), SWP-CENSUS-V1-A (counted done, code-commit-subject), SWP-CENSUS-V1-B (counted done, code-commit-subject), TOF-TIER-PRICING-SCHEMA (counted done, code-commit-subject), TOF-TIER-PRICING-ROUTES (counted done, code-commit-subject), NAV-B-LEGACY-SERVER (counted done, code-commit-subject), W11-TRANSIENT-CONFLICT (counted done, code-commit-subject), W11-LOAD-SENSITIVE-TESTS (counted done, code-commit-subject), W11-PAGING-TOTAL-ORDER-B (counted done, code-commit-subject), W11-PAGING-TOTAL-ORDER-C (counted done, code-commit-subject), W1F-ORDER-TRANSITIONS (counted done, code-commit-subject), W1F-SETTLE-NO-STOCK (counted done, code-commit-subject), W1F-STORE-STRIPE-R0 (counted done, code-commit-subject), W1F-STORE-PAYPAL (counted done, code-commit-subject), FU-IDENTITY-FINANCE-COLUMNS (counted done, code-commit-subject), FU-CONTACT-AUDIT-RESIDUAL (counted done, code-commit-subject), FU-MERGE-CONTACTS-UNIQUE (counted done, code-commit-subject), FU-PROVIDER-ERROR-HYGIENE (counted done, code-commit-subject), FU-PHONE-COUNTRY-DUPLICATES (counted done, code-commit-subject), FU-KEY-MEMORY-MONEY-SIGHT (counted done, code-commit-subject), FU-WA-ESCAPE-RACE (counted done, code-commit-subject), OPS-CONSOLE-READONLY (counted done, code-commit-subject), FU-PROPOSAL-REVENUE-SIGHT (counted done, code-commit-subject), FU-PROPOSAL-MONEY-TAG (counted done, code-commit-subject), FU-KEY-INVOICE-EMAIL-PAY-LINK (counted done, code-commit-subject), FU-MARKETPLACE-PAID-PAYMENT-ROW (counted done, code-commit-subject), FU-PENDING-OWED-SERVER (counted done, code-commit-subject), FU-PENDING-OWED-WEB (counted done, code-commit-subject), FU-LIST-CREDIT-AWARE-REMAINING (counted done, code-commit-subject), FU-CASH-LABEL-SANITISER (counted done, code-commit-subject), FU-DOC-FETCH-BODY-CAP (counted done, code-commit-subject), MEM-CENSUS (counted done, code-commit-subject), MEM-EXPIRED-NOT-SERVED (counted done, code-commit-subject), MEM-CLASS-COLUMNS (counted done, code-commit-subject), MEM-CLASS-BACKFILL (counted done, code-commit-subject), MEM-CLASS-READ (counted done, code-commit-subject), MEM-EVAL-SUITE (counted done, code-commit-subject), FU-KEY-OVERDUE-SENT-ONLY (counted done, code-commit-subject), FU-RESEARCH-CORPUS-YAML (counted done, code-commit-subject), FU-CONVERSION-REPS-REVENUE (counted done, code-commit-subject), FU-CASE-STUDY-REVENUE (counted done, code-commit-subject), FU-REMINDER-HONESTY (counted done, code-commit-subject), RR-MODEL-LIFECYCLE-GUARD (counted done, code-commit-subject), RR-UNKNOWN-COST-NOT-ZERO (counted done, code-commit-subject), RR-DIRECT-PROVIDER-CENSUS (counted done, code-commit-subject), RR-CORTEX-TYPED-RESULT (counted done, code-commit-subject), RR-STRUCTURED-PARSE-INVALID-STATE (counted done, code-commit-subject), RR-TOOL-ARGS-MALFORMED-NEVER-RUN (counted done, code-commit-subject), RR-TOOL-EFFECT-CLASS (counted done, code-commit-subject), RR-TOOL-WRITES-SEQUENTIAL (counted done, code-commit-subject), RR-DISPATCH-NO-BLIND-RETRY (counted done, code-commit-subject), RR-DISPATCH-ATOMIC-CLAIM (counted done, code-commit-subject), RR-WEBHOOK-INGRESS-CENSUS (counted done, code-commit-subject), RR-LEGACY-FALLBACK-REMOVE (counted done, code-commit-subject), RR-GOAL-WRITER-CENSUS (counted done, code-commit-subject), RR-ACTION-INTENT-ONE-CLASSIFIER (counted done, code-commit-subject), RR-SELFTUNE-CANDIDATE-ONLY (counted done, code-commit-subject), RR-LEARNING-OUTCOME-SEMANTICS (counted done, code-commit-subject), RR-EVAL-HARNESS-NO-VACUOUS (counted done, code-commit-subject), RR-REFLECTION-HONEST (counted done, code-commit-subject), RR-LANGFUSE-INGESTION-CUTOVER (counted done, code-commit-subject), RR-SLO-AVAILABILITY-LEDGER (counted done, code-commit-subject), RR-CRON-OCCURRENCE-LOCK (counted done, code-commit-subject), RR-DB-CRYPTO-KEY-CENSUS (counted done, code-commit-subject), RR-BUSINESS-EVENT-REDACT (counted done, code-commit-subject), RR-ADMIN-LOGOUT (counted done, code-commit-subject), RR-RETENTION-EXPIRED-EXPORTS (counted done, code-commit-subject), RR-OBJECT-STORAGE-POSTURE-CHECK (counted done, code-commit-subject), RR-CI-REQUIRED-JOBS-AGGREGATE (counted done, code-commit-subject), RR-GATE-LEDGER-MONOTONIC (counted done, code-commit-subject), RR-GATE-LEDGER-CENSUS (counted done, code-commit-subject), RR-HOOK-PACKET-SCOPE (counted done, code-commit-subject), RR-STATUS-STALL-REPORT (counted done, code-commit-subject), RR-PRIVACY-DELETED-CONTACT-GATES (counted done, code-commit-subject), RR-FORGET-CANCEL-KEEPS-PRIOR-DELETE (counted done, code-commit-subject), FU-TIMELINE-CALLERS-SCOPE (counted done, code-commit-subject), FU-UNTRUSTED-INBOUND-FENCE (counted done, code-commit-subject), FU-STORE-ORDERS-MONEY-SCOPE (counted done, code-commit-subject), FU-ATTACHMENT-PERSIST-SEPARATE (counted done, code-commit-subject), FU-FLOW-SAVE-EXECUTED-TOOL-TURN (counted done, code-commit-subject), FU-OPENAI-FINISH-REASON (counted done, code-commit-subject), FU-CONTACTID-WRITER-VALIDATION (counted done, code-commit-subject), FU-TEST-FLAKES-2026-11-23 (counted done, code-commit-subject), FU-CORTEX-EXECUTE-STRUCTURED-DTO (counted done, code-commit-subject), FU-WEB-PAYLINK-STATUS-BUTTONS (counted done, code-commit-subject), SEC-KEY-CUSTOM-LOGIC (counted done, code-commit-subject), FU-OUTBOUND-ATTACHMENT-URL (counted done, code-commit-subject), FU-NOTIFICATIONS-PREFS-GUARD (counted done, code-commit-subject), FU-SEARCH-MONEY-SCOPE (counted done, code-commit-subject), FU-CI-PG-NO-PASSWORD (counted done, code-commit-subject), FU-INVOICE-REMAINING-CREDITS (counted done, code-commit-subject), FU-WA-INBOUND-KEY-EXCLUDE (counted done, code-commit-subject), FU-TIMELINE-EVENTS-PAGING (counted done, code-commit-subject).
+Uncertain (139): TOF-STALE-GATES-PKT (counted done, code-commit-subject), TOF-LISTER-FORK-PRS (counted done, code-commit-subject), TOF-WORKER-CURSOR-PROOF (counted done, code-commit-subject), W11-CORTEX-INSIGHT-QUERIES (counted done, code-commit-subject), W11-KEY-TRANSFER-INTEGER (counted done, code-commit-subject), TOF-FINANCE-CANONICAL-TOOLS (counted done, code-commit-subject), W11-OWNER-HELPER-REST (counted done, code-commit-subject), TOF-KEY-SELF-MODEL (counted done, code-commit-subject), KEY-TOOL-ALLOWLIST (counted done, code-commit-subject), KEY-CRONS-FLAGS (counted done, code-commit-subject), SWP-SEC-AUDIT-TRUTH (counted done, code-commit-subject), SWP-PROFILE-TEAMSIZE (counted done, code-commit-subject), SEND-TO-ACCOUNTANT (counted done, code-commit-subject), CATALOG-1 (counted in-progress, code-commit-one-side), MIGRATION-SET-A (counted done, code-commit-subject), SWP-STORE-LISTING-SERVER (counted done, code-commit-subject), SWP-STORE-OVERSELL (counted done, code-commit-subject), W11-GENOME-RECS-DOMAIN (counted done, code-commit-subject), W11-PROPOSAL-RESULT-READER-SCOPE (counted done, code-commit-subject), W11-GENOME-RUNWAY (counted done, code-commit-subject), SWP-CENSUS-KEY-A (counted done, code-commit-subject), SWP-CENSUS-KEY-B (counted done, code-commit-subject), SWP-CENSUS-GENOME (counted done, code-commit-subject), W11-RUNWAY-BURN-CURRENCY (counted done, code-commit-subject), TOF-PAYROLL-DISCARD (counted done, code-commit-subject), TODAY-AGGREGATE (counted done, code-commit-subject), DEMO-PREVIEW (counted done, code-commit-subject), CLAIM-LOOP (counted in-progress, code-commit-one-side), READY-TO-SEND (counted done, code-commit-subject), OWNER-ALERTS-SERVER (counted done, code-commit-subject), SWP-UI-COPY (counted done, code-commit-subject), VAT-BASICS (counted in-progress, code-commit-one-side), W11-STOREFRONT-PAYPAL-LIST (counted done, code-commit-subject), HARNESS-REMOVAL (counted in-progress, code-commit-one-side), W11-SHIP-STOCK-DECREMENT (counted done, code-commit-subject), W11-STOREFRONT-ROUTE-DECREMENTED (counted done, code-commit-subject), W11-STOREFRONT-FULFIL-STEPS (counted done, code-commit-subject), W11-PLANTED-STOCK-CENSUS (counted done, code-commit-subject), SWP-INV-SKU-COUNT (counted done, code-commit-subject), QUICK-SALE-SERVER (counted done, code-commit-subject), SWP-CENSUS-MARKETPLACE (counted done, code-commit-subject), PLAN-TABLE (counted in-progress, code-commit-one-side), SWP-CENSUS-OPEN-WRITES (counted done, code-commit-subject), W11-CALLS-LIST-PAGING (counted done, code-commit-subject), W11-QUERY-DTO-COERCION (counted done, code-commit-subject), SWP-QUERY-CORS-HEADERS (counted done, code-commit-subject), SWP-READ-SCOPE-CENSUS (counted done, code-commit-subject), SWP-CENSUS-V1-A (counted done, code-commit-subject), SWP-CENSUS-V1-B (counted done, code-commit-subject), TOF-TIER-PRICING-SCHEMA (counted done, code-commit-subject), TOF-TIER-PRICING-ROUTES (counted done, code-commit-subject), NAV-B-LEGACY-SERVER (counted done, code-commit-subject), W11-TRANSIENT-CONFLICT (counted done, code-commit-subject), W11-LOAD-SENSITIVE-TESTS (counted done, code-commit-subject), W11-PAGING-TOTAL-ORDER-B (counted done, code-commit-subject), W11-PAGING-TOTAL-ORDER-C (counted done, code-commit-subject), W1F-ORDER-TRANSITIONS (counted done, code-commit-subject), W1F-SETTLE-NO-STOCK (counted done, code-commit-subject), W1F-STORE-STRIPE-R0 (counted done, code-commit-subject), W1F-STORE-PAYPAL (counted done, code-commit-subject), FU-IDENTITY-FINANCE-COLUMNS (counted done, code-commit-subject), FU-CONTACT-AUDIT-RESIDUAL (counted done, code-commit-subject), FU-MERGE-CONTACTS-UNIQUE (counted done, code-commit-subject), FU-PROVIDER-ERROR-HYGIENE (counted done, code-commit-subject), FU-PHONE-COUNTRY-DUPLICATES (counted done, code-commit-subject), FU-KEY-MEMORY-MONEY-SIGHT (counted done, code-commit-subject), FU-WA-ESCAPE-RACE (counted done, code-commit-subject), OPS-CONSOLE-READONLY (counted done, code-commit-subject), FU-PROPOSAL-REVENUE-SIGHT (counted done, code-commit-subject), FU-PROPOSAL-MONEY-TAG (counted done, code-commit-subject), FU-KEY-INVOICE-EMAIL-PAY-LINK (counted done, code-commit-subject), FU-MARKETPLACE-PAID-PAYMENT-ROW (counted done, code-commit-subject), FU-PENDING-OWED-SERVER (counted done, code-commit-subject), FU-PENDING-OWED-WEB (counted done, code-commit-subject), FU-LIST-CREDIT-AWARE-REMAINING (counted in-progress, code-commit-one-side), FU-CASH-LABEL-SANITISER (counted done, code-commit-subject), FU-DOC-FETCH-BODY-CAP (counted done, code-commit-subject), MEM-CENSUS (counted done, code-commit-subject), MEM-EXPIRED-NOT-SERVED (counted done, code-commit-subject), MEM-CLASS-COLUMNS (counted done, code-commit-subject), MEM-CLASS-BACKFILL (counted done, code-commit-subject), MEM-CLASS-READ (counted done, code-commit-subject), MEM-EVAL-SUITE (counted done, code-commit-subject), FU-KEY-OVERDUE-SENT-ONLY (counted done, code-commit-subject), FU-RESEARCH-CORPUS-YAML (counted done, code-commit-subject), FU-CONVERSION-REPS-REVENUE (counted done, code-commit-subject), FU-CASE-STUDY-REVENUE (counted done, code-commit-subject), FU-REMINDER-HONESTY (counted in-progress, code-commit-one-side), RR-MODEL-LIFECYCLE-GUARD (counted done, code-commit-subject), RR-UNKNOWN-COST-NOT-ZERO (counted done, code-commit-subject), RR-DIRECT-PROVIDER-CENSUS (counted done, code-commit-subject), RR-CORTEX-TYPED-RESULT (counted done, code-commit-subject), RR-STRUCTURED-PARSE-INVALID-STATE (counted done, code-commit-subject), RR-TOOL-ARGS-MALFORMED-NEVER-RUN (counted done, code-commit-subject), RR-TOOL-EFFECT-CLASS (counted done, code-commit-subject), RR-TOOL-WRITES-SEQUENTIAL (counted done, code-commit-subject), RR-DISPATCH-NO-BLIND-RETRY (counted done, code-commit-subject), RR-DISPATCH-ATOMIC-CLAIM (counted done, code-commit-subject), RR-WEBHOOK-INGRESS-CENSUS (counted done, code-commit-subject), RR-LEGACY-FALLBACK-REMOVE (counted done, code-commit-subject), RR-GOAL-WRITER-CENSUS (counted done, code-commit-subject), RR-ACTION-INTENT-ONE-CLASSIFIER (counted done, code-commit-subject), RR-SELFTUNE-CANDIDATE-ONLY (counted done, code-commit-subject), RR-LEARNING-OUTCOME-SEMANTICS (counted done, code-commit-subject), RR-EVAL-HARNESS-NO-VACUOUS (counted done, code-commit-subject), RR-REFLECTION-HONEST (counted done, code-commit-subject), RR-LANGFUSE-INGESTION-CUTOVER (counted done, code-commit-subject), RR-SLO-AVAILABILITY-LEDGER (counted done, code-commit-subject), RR-CRON-OCCURRENCE-LOCK (counted done, code-commit-subject), RR-DB-CRYPTO-KEY-CENSUS (counted done, code-commit-subject), RR-BUSINESS-EVENT-REDACT (counted done, code-commit-subject), RR-ADMIN-LOGOUT (counted done, code-commit-subject), RR-RETENTION-EXPIRED-EXPORTS (counted done, code-commit-subject), RR-OBJECT-STORAGE-POSTURE-CHECK (counted done, code-commit-subject), RR-CI-REQUIRED-JOBS-AGGREGATE (counted done, code-commit-subject), RR-GATE-LEDGER-MONOTONIC (counted done, code-commit-subject), RR-GATE-LEDGER-CENSUS (counted done, code-commit-subject), RR-HOOK-PACKET-SCOPE (counted done, code-commit-subject), RR-STATUS-STALL-REPORT (counted done, code-commit-subject), RR-PRIVACY-DELETED-CONTACT-GATES (counted done, code-commit-subject), RR-FORGET-CANCEL-KEEPS-PRIOR-DELETE (counted done, code-commit-subject), FU-TIMELINE-CALLERS-SCOPE (counted done, code-commit-subject), FU-UNTRUSTED-INBOUND-FENCE (counted done, code-commit-subject), FU-STORE-ORDERS-MONEY-SCOPE (counted in-progress, code-commit-one-side), FU-ATTACHMENT-PERSIST-SEPARATE (counted in-progress, code-commit-one-side), FU-FLOW-SAVE-EXECUTED-TOOL-TURN (counted done, code-commit-subject), FU-OPENAI-FINISH-REASON (counted done, code-commit-subject), FU-CONTACTID-WRITER-VALIDATION (counted done, code-commit-subject), FU-TEST-FLAKES-2026-11-23 (counted done, code-commit-subject), FU-CORTEX-EXECUTE-STRUCTURED-DTO (counted in-progress, code-commit-one-side), FU-WEB-PAYLINK-STATUS-BUTTONS (counted done, code-commit-subject), SEC-KEY-CUSTOM-LOGIC (counted done, code-commit-subject), FU-OUTBOUND-ATTACHMENT-URL (counted done, code-commit-subject), FU-NOTIFICATIONS-PREFS-GUARD (counted done, code-commit-subject), FU-SEARCH-MONEY-SCOPE (counted done, code-commit-subject), FU-CI-PG-NO-PASSWORD (counted done, code-commit-subject), FU-INVOICE-REMAINING-CREDITS (counted done, code-commit-subject), FU-WA-INBOUND-KEY-EXCLUDE (counted done, code-commit-subject), FU-TIMELINE-EVENTS-PAGING (counted done, code-commit-subject).
 
 Certain: compacted-commit and the two prior-status-file rows. Uncertain: code-commit-subject (a fix commit on main names the packet, but not in the "(compacted)" form, so it may be a partial or a repair). no-evidence: added to the plan later, nothing on main names it, counted todo.
 
@@ -49,15 +50,15 @@ Not visible to this file: open wave PRs, unpushed worktrees, child sessions. Tho
 
 ## Remaining critical path
 
-Plan-recorded path (8 of 34 left; computed at the re-cut, so later packets are not on it):
+Plan-recorded path (10 of 34 left; computed at the re-cut, so later packets are not on it):
 
-NAV-B-HIDE > NAV-B-HIDE-2 > NAV-B-LINKS > NAV-B-LINKS-KEY > SWEEP-RERUN-S7 > GATE-JOURNEY-RUN > GATE-STAGING-RUN > GATE-OWNER-TEST
+CLAIM-LOOP > HARNESS-REMOVAL > NAV-B-HIDE > NAV-B-HIDE-2 > NAV-B-LINKS > NAV-B-LINKS-KEY > SWEEP-RERUN-S7 > GATE-JOURNEY-RUN > GATE-STAGING-RUN > GATE-OWNER-TEST
 
 Longest remaining depends_on chain today (21 points):
 
 W11-WEB-INVENTORY-REFUSALS > SWP-CALENDAR-TRUTH > NAV-B-HIDE > NAV-B-HIDE-2 > NAV-B-LINKS > NAV-B-LINKS-KEY > SWEEP-RERUN-S7 > GATE-JOURNEY-RUN > GATE-STAGING-RUN > GATE-OWNER-TEST
 
-## Ready to start, launch track (28; D-263)
+## Ready to start, launch track (27; D-263)
 
 Todo, every dependency done, `"track": "launch"`. Ranked: critical path first, then unblocks most, then priority.
 
@@ -65,35 +66,35 @@ Todo, every dependency done, `"track": "launch"`. Ranked: critical path first, t
 
 | # | Packet | Step | Pri | Size | Lane | Critical | Unblocks |
 |---|---|---|---|---|---|---|---|
-| 1 | TOF-KNOWLEDGE-UPLOAD | 3 | P2 | M | server |  | 28 |
-| 2 | DECIMALS-SERVER | 4 | P1 | M | server |  | 23 |
+| 1 | TOF-KNOWLEDGE-UPLOAD | 3 | P2 | M | server |  | 32 |
+| 2 | DECIMALS-SERVER | 4 | P1 | M | server |  | 27 |
 | 3 | W11-WEB-INVENTORY-REFUSALS | 5 | P1 | S | web |  | 17 |
 | 4 | SWEEP-RERUN-S2 | 2 | P1 | S | gate |  | 10 |
 | 5 | KEY-TOOL-DOMAIN-HIDE | 7 | P1 | M | server |  | 8 |
 | 6 | RR-OWNER-RULINGS-RECORD | 3 | P2 | XS | docs |  | 7 |
-| 7 | SWP-PUBLIC-SITE-MINOR | 6 | P3 | S | web |  | 7 |
-| 8 | S0-SEC-LANE-DEPLOY | 0 | P0 | M | gate |  | 5 |
-| 9 | S0-DEPENDABOT-FREEZE | 0 | P2 | S | gate |  | 5 |
-| 10 | TOF-CI-PYTHON-HARVESTER | 1 | P3 | S | gate |  | 5 |
-| 11 | FU-VITEST-DECORATOR-METADATA | 3 | P1 | M | gate |  | 1 |
-| 12 | FU-ARCH-MAP-REFRESH | 3 | P2 | S | docs |  | 1 |
-| 13 | FU-GENOME-SURFACES-REVENUE | 3 | P0 | M | both |  | 0 |
-| 14 | FU-BOOKING-PAGE-PAYMENT-METHOD | 6 | P1 | M | web |  | 0 |
-| 15 | FU-CORTEX-INSIGHT-CASH-TRUTH | 3 | P1 | M | server |  | 0 |
-| 16 | FU-HEALTH-MONEY-SCOPE | 5 | P1 | S | server |  | 0 |
-| 17 | FU-PRESENCE-REVENUE-SCOPE | 5 | P1 | S | server |  | 0 |
-| 18 | FU-CI-MERGE-QUEUE | 5 | P2 | S | gate |  | 0 |
-| 19 | FU-COA-SEEDER-AND-INPUT | 5 | P2 | S | server |  | 0 |
-| 20 | FU-CONTACT-PANEL-PRUNE | 5 | P2 | S | web |  | 0 |
-| 21 | FU-CONTACTS-AUDIT-FLAKE | 5 | P2 | S | server |  | 0 |
-| 22 | FU-CONTACTS-OPEN-DOORS | 5 | P2 | S | web |  | 0 |
-| 23 | FU-KEY-SEND-INVOICE-PAID-REFUSE | 5 | P2 | S | server |  | 0 |
-| 24 | FU-NMS-SERVER-METADATA | 5 | P2 | S | gate |  | 0 |
-| 25 | FU-OVERLAY-LAYER-TABLE | 3 | P2 | L | web |  | 0 |
+| 7 | S0-SEC-LANE-DEPLOY | 0 | P0 | M | gate |  | 5 |
+| 8 | S0-DEPENDABOT-FREEZE | 0 | P2 | S | gate |  | 5 |
+| 9 | TOF-CI-PYTHON-HARVESTER | 1 | P3 | S | gate |  | 5 |
+| 10 | FU-VITEST-DECORATOR-METADATA | 3 | P1 | M | gate |  | 2 |
+| 11 | FU-ARCH-MAP-REFRESH | 3 | P2 | S | docs |  | 1 |
+| 12 | FU-GENOME-SURFACES-REVENUE | 3 | P0 | M | both |  | 0 |
+| 13 | FU-BOOKING-PAGE-PAYMENT-METHOD | 6 | P1 | M | web |  | 0 |
+| 14 | FU-CORTEX-INSIGHT-CASH-TRUTH | 3 | P1 | M | server |  | 0 |
+| 15 | FU-HEALTH-MONEY-SCOPE | 5 | P1 | S | server |  | 0 |
+| 16 | FU-PRESENCE-REVENUE-SCOPE | 5 | P1 | S | server |  | 0 |
+| 17 | FU-CI-MERGE-QUEUE | 5 | P2 | S | gate |  | 0 |
+| 18 | FU-COA-SEEDER-AND-INPUT | 5 | P2 | S | server |  | 0 |
+| 19 | FU-CONTACT-PANEL-PRUNE | 5 | P2 | S | web |  | 0 |
+| 20 | FU-CONTACTS-AUDIT-FLAKE | 5 | P2 | S | server |  | 0 |
+| 21 | FU-CONTACTS-OPEN-DOORS | 5 | P2 | S | web |  | 0 |
+| 22 | FU-KEY-SEND-INVOICE-PAID-REFUSE | 5 | P2 | S | server |  | 0 |
+| 23 | FU-NMS-SERVER-METADATA | 5 | P2 | S | gate |  | 0 |
+| 24 | FU-OVERLAY-LAYER-TABLE | 3 | P2 | L | web |  | 0 |
+| 25 | RR-JOB-TENANT-CONTEXT | 4 | P2 | M | server |  | 0 |
 
-(3 more in the JSON file, `ready_launch`.)
+(2 more in the JSON file, `ready_launch`.)
 
-Follow-on packets ready (D-263; only on the owner's assignment): 39. All 67 are in the JSON file, `ready`.
+Follow-on packets ready (D-263; only on the owner's assignment): 38. All 65 are in the JSON file, `ready`.
 
 ## Ready but stalled (22; > 14 days, informational)
 
@@ -121,3 +122,16 @@ Informational liveness signal from main alone (no wall clock, no branches, no au
 - RR-KEY-CORTEX-SIZE-RATCHET (follow-on, P3, server, ready_since: 2026-11-16T21:50:00Z)
 - RR-KEY-PROMPT-CANARY (follow-on, P3, server, ready_since: 2026-11-16T21:50:00Z)
 - RR-WEB-CLIENT-RATCHET (follow-on, P3, web, ready_since: 2026-11-16T21:50:00Z)
+
+## In progress (as far as git shows)
+
+- CATALOG-1 (code-commit-one-side: c184f0cc)
+- CLAIM-LOOP (code-commit-one-side: a3204575)
+- VAT-BASICS (code-commit-one-side: 8345e5d2)
+- HARNESS-REMOVAL (code-commit-one-side: f60d7d74)
+- PLAN-TABLE (code-commit-one-side: 46b06599, 02590bc9)
+- FU-LIST-CREDIT-AWARE-REMAINING (code-commit-one-side: 086193a0, b49cd36f)
+- FU-REMINDER-HONESTY (code-commit-one-side: 4ee0d2ae, 6dfb89d6)
+- FU-STORE-ORDERS-MONEY-SCOPE (code-commit-one-side: ca760763)
+- FU-ATTACHMENT-PERSIST-SEPARATE (code-commit-one-side: 14432bb6, 1866e087)
+- FU-CORTEX-EXECUTE-STRUCTURED-DTO (code-commit-one-side: 434cc93e, 09256d6b)

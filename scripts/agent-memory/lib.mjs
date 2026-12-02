@@ -16,10 +16,10 @@ const VERDICTS = new Set(['VERIFIED', 'PARTIAL', 'NOT_FOUND', 'MOOT']);
  * because the work its definition of done names is not all on main. Any other derivation is left alone.
  */
 export function applyVerification(derived, check) {
-  if (!check || derived.derived_from !== 'code-commit-subject') return derived;
+  if (!check || !['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
   if (!VERDICTS.has(check.verdict)) throw new Error(`V1-VERIFICATION: unknown verdict "${check.verdict}" for ${check.id}`);
   const tag = `code-commit-subject+${check.verdict.toLowerCase()}`;
-  if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') return { ...derived, derived_from: tag, uncertain: false };
+  if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') return { ...derived, status: 'done', derived_from: tag, uncertain: false };
   return { ...derived, status: 'in-progress', derived_from: tag, uncertain: false };
 }
 
@@ -357,6 +357,15 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   return { compacted: activeCompacted, code: activeCode, other, testsOnly: activeTestsOnly, reverted };
 }
 
+/** The app sides ('web', 'server') a packet's declared files name but none of these commits touched. */
+export function missingSides(packet, commits) {
+  const side = (f) => (f.startsWith('apps/web/') ? 'web' : f.startsWith('apps/server/') || f.startsWith('packages/') ? 'server' : null);
+  const declared = new Set((packet?.files ?? []).map((f) => side(String(f))).filter(Boolean));
+  if (declared.size < 2) return [];
+  const touched = new Set(commits.flatMap((c) => (c.files ?? []).map((f) => side(typeof f === 'string' ? f : String(f?.path ?? '')))).filter(Boolean));
+  return [...declared].filter((s) => !touched.has(s)).sort();
+}
+
 /** A prior "wave-2b" row counts as merged only when a wave 2b commit is on main. */
 export function wave2bMerged(commits) {
   return commits.some((c) => /^v1 wave 2b\b.*\(#\d+\)$/.test(c.subject) || /^Merge v1 wave 2b\b/.test(c.subject));
@@ -382,6 +391,12 @@ export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches
     return { status: 'done', derived_from: 'prior-status-file+wave-2b-commit', uncertain: false, evidence: [] };
   }
   if (ev.code.length) {
+    // A packet whose write set names both web and server code, but whose commits touched one side only, is not done:
+    // phase 1 found every such packet half built (D-391). A recorded check can still settle it (applyVerification).
+    const missing = missingSides(packet, ev.code);
+    if (missing.length) {
+      return { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: shas(ev.code), missing_sides: missing };
+    }
     // A tree-backed code commit on main names the packet, but not in the "(compacted)" form: likely done, not certain.
     return { status: 'done', derived_from: 'code-commit-subject', uncertain: true, evidence: shas(ev.code) };
   }
@@ -622,6 +637,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       derived_from: d.derived_from,
       uncertain: d.uncertain,
       evidence: d.evidence,
+      ...(d.missing_sides ? { missing_sides: d.missing_sides } : {}),
       depends_on: p.depends_on ?? [],
       title: p.title,
     };
@@ -677,6 +693,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file': 'done or todo as V1-STATUS-2026-11-20.json recorded it ("merged-main" or "todo"). Certain for done; todo means no later evidence was found.',
         'prior-status-file+wave-2b-commit': 'done: the prior file said "wave-2b" and the wave 2b commit is on main. Certain.',
         'code-commit-subject': 'done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.',
+        'code-commit-one-side': 'in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
         'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',

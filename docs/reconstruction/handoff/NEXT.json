@@ -267,22 +267,24 @@
     "source": "v1"
    },
    {
-    "id": "SWP-PUBLIC-SITE-MINOR",
-    "lane": "web",
-    "priority": "P3",
-    "source": "v1"
-   },
-   {
     "id": "TOF-CI-PYTHON-HARVESTER",
     "lane": "gate",
     "priority": "P3",
     "source": "v1"
    },
    {
-    "id": "SWP-STORE-FRAME",
+    "id": "FU-L-011",
     "lane": "web",
     "priority": "P1",
-    "source": "v1"
+    "source": "follow-up",
+    "title": "Default payment method can change when a slow gateway read arrives"
+   },
+   {
+    "id": "FU-L-013",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
    }
   ],
   "antigravity": [

@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 902,
-  "points_done": 440,
-  "pct_done": 32.8
+  "points_remaining": 920,
+  "points_done": 422,
+  "pct_done": 31.4
  },
  "milestones": [
   {
@@ -79,18 +79,18 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 54,
-   "packets_done": 288,
-   "points_remaining": 79,
+   "packets_remaining": 64,
+   "packets_done": 278,
+   "points_remaining": 97,
    "points_remaining_range": [
-    79,
-    79
+    97,
+    97
    ],
-   "points_done": 429,
-   "pct_done": 84.4,
+   "points_done": 411,
+   "pct_done": 80.9,
    "build_weeks": [
-    0.6,
-    1.6
+    0.8,
+    1.9
    ],
    "beta_weeks": [
     0,
@@ -107,8 +107,8 @@
     "The four-part gate passes: journeys A to L, owner test, sweep, release evidence (step 8)"
    ],
    "window": {
-    "earliest": "2026-12-06",
-    "latest": "2026-12-13"
+    "earliest": "2026-12-08",
+    "latest": "2026-12-15"
    }
   },
   {
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-12",
-    "latest": "2026-12-27"
+    "earliest": "2026-12-13",
+    "latest": "2026-12-29"
    }
   },
   {
@@ -286,8 +286,8 @@
     "KP2-BETA-GATE"
    ],
    "window": {
-    "earliest": "2027-01-21",
-    "latest": "2027-03-25"
+    "earliest": "2027-01-23",
+    "latest": "2027-03-27"
    }
   },
   {
@@ -407,8 +407,8 @@
     "S3-GATE-STAGE-3"
    ],
    "window": {
-    "earliest": "2027-03-04",
-    "latest": "2027-06-22"
+    "earliest": "2027-03-05",
+    "latest": "2027-06-24"
    }
   },
   {
@@ -520,8 +520,8 @@
     "KP2-PORTAL-L6-GATE"
    ],
    "window": {
-    "earliest": "2027-03-16",
-    "latest": "2027-08-12"
+    "earliest": "2027-03-18",
+    "latest": "2027-08-15"
    }
   }
  ],
