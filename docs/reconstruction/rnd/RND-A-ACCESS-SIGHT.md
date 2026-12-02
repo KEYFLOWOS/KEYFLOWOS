@@ -99,10 +99,11 @@ fields are money from the schema, stops the class.
   (the existing alternative-scope capability, D-388), not a hand-written check in the handler.
   Subscription billing is the business's own plan spend: gate at `settings:read`, as the census's sibling rows do.
   The four risk reads that carry no money field (source risk and inventory risk, business-wide and per product) take
-  `storefront:read`; the insights overview, which embeds margin cards, takes `revenue:read`. Two rows are not money
-  reads and are re-dispositioned with a stated reason instead of gated: the catalog product lists return whole
-  `Product` rows whose only money fields are the public storefront prices (`price`, `compareAtPrice`; the cost profile
-  is a relation and is not included), and non-revenue screens read them; the subscription limit check
+  `storefront:read`; the insights overview, which embeds margin cards, takes `revenue:read`. Three rows are not
+  money reads and are re-dispositioned with a stated reason instead of gated: the two catalog lists return whole
+  `Product` rows (money fields only the public storefront prices `price` and `compareAtPrice`; the cost profile is a
+  relation and is not included) and whole `Service` rows (the public list `price` and the deposit policy shown on the
+  booking page), and non-revenue screens read them; the subscription limit check
   (`SubscriptionsController.checkLimit`) is a plan-limit check with no money field. If a cost field is found on either
   path, it is projected out. The web side: the Profit panel and the AI strategic screens will get 403, so each needs a
   withheld state (D-392), in this packet or a web companion, rather than a failing panel.
@@ -470,7 +471,7 @@ Reviewer verdict: REVISE (small), 2026-12-02. Corrections made in place:
    actor with storefront none, and notes its dependency on packet 7's registry.
 3. FU-L-069: four risk routes (source and inventory, business-wide and per product), not two; the overview takes
    `revenue:read`.
-4. Packet 2's GREEN: the catalog product lists and the subscription limit check are re-dispositioned with a reason, not
+4. Packet 2's GREEN: the two catalog lists and the subscription limit check are re-dispositioned with a reason, not
    gated; every row leaves `open`; the web withheld states are named.
 5. Configuration reads use the existing `@RequireAlternativeModuleScope` (D-388), not a hand-written check.
 6. Packet 3: the three web screens that fetch purchase orders show a withheld state once gated (D-392).

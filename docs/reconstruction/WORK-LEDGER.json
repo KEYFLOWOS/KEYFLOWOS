@@ -1695,7 +1695,7 @@
   },
   {
    "id": "FU-L-087",
-   "title": "Owner cancels from the app forfeit a paid deposit: the web never sends cancelledBy and the server reads it as a customer cancel (RND-D finding; second reader verifying)",
+   "title": "Owner cancels from the app record a paid deposit as forfeited: the web never sends cancelledBy and the server reads it as a customer cancel. No money moves, but the record is wrong and final (RND-D 2(a), corrected by second reader)",
    "lane": "both",
    "size": "S",
    "priority": "P0",
@@ -1705,6 +1705,20 @@
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "needed",
     "record": null
+   }
+  },
+  {
+   "id": "FU-L-088",
+   "title": "SEC-GJ-2: a deposit-forfeit cancel logs a contact event type the timeline does not accept, so the request fails after the cancel commits; the cancelled event (customer notice, calendar removal, waitlist offer) is skipped. Server fix plus a test against the real CRM service; SWP-CALENDAR-TRUTH depends on it (RND-D 3.3a, BOOKING-FORFEIT-EVENT)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P0",
+   "source": "2026-12-02 RND-D second reader",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "needed",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md"
    }
   }
  ],
