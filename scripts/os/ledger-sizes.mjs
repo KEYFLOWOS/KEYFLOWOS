@@ -111,7 +111,6 @@ export const LEDGERS = [
   { name: 'tenant.named_business_allow', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOW', kind: 'array-elements', direction: 'shrink' },
   { name: 'tenant.named_business_allow_ceiling', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOW_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'tenant.named_business_allowed_hits', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOWED_HITS_CEILING', kind: 'number', direction: 'shrink' },
-  { name: 'tenant.named_business_scan_floor', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'SCANNED_FLOOR', kind: 'number', direction: 'grow' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

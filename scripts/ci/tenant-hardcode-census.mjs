@@ -18,10 +18,13 @@
  *   `matches` and `touchstart` do not match. `hvac`, `hearing`, `domain` and
  *   `med` alone are ordinary words and are not tokens.
  * - Regex-literal bodies are searched after their syntax (`\s`, `[...]`, `.?`,
- *   `*`, groups, `/`) is read as a separator, so `/continental[\s-]*hvac/i`
- *   and `/chs/i` match. String literals and template text are searched that
- *   way too, so a pattern written as a string (`new RegExp('med.?domain')`)
- *   and a name joined by `.` or `/` (`'med.domain.bb'`, `'med/domain'`) match.
+ *   `*`, groups, `/`, and also `,`, `@`, `%`) is read as a separator, so
+ *   `/continental[\s-]*hvac/i` and `/chs/i` match. String literals and
+ *   template text are searched that way too, after one level of JS escaping
+ *   is undone and URL encoding (`%20`) is read as a separator, so a pattern
+ *   written as a string (`new RegExp('med.?domain')`,
+ *   `new RegExp('med\\s+domain')`) and a name joined by `.`, `/`, `,`, `@` or
+ *   `%20` (`'med.domain.bb'`, `'med/domain'`, `'med%20domain'`) match.
  * - Hit text is lower-cased with its whitespace collapsed. A code finding
  *   (identifier or JSX text) carries its trimmed source line as `literal`, so
  *   an ALLOW `literalIncludes` can narrow it.
@@ -32,13 +35,23 @@
  * packages/<pkg>/src, apps/server/scripts, apps/server/api, plus
  * apps/web/next.config.ts, apps/web/sentry.*.config.ts and the .js files
  * under apps/web/public; minus spec/test files, __tests__/__fixtures__/__mocks__
- * directories and the two named web test-harness directories. Any tracked
- * file under apps/ or packages/ with one of those extensions that a scanned
- * file imports (relative or `@/` web path) is scanned too, transitively,
- * whether it is excluded or outside the roots.
+ * directories and the two named web test-harness directories. The spec keeps
+ * its own literal copy of that scope, applies it to `git ls-files apps
+ * packages` and fails if any file it selects is missing from `scannedFiles`,
+ * so the scope cannot be narrowed by editing this file alone (whatever the
+ * edit: the regexes, isProductPath, the queue or the read).
+ * Any tracked file under apps/ or packages/ with one of those extensions that
+ * a scanned file imports is scanned too, transitively, whether it is excluded
+ * or outside the roots. Followed: relative paths, the web `@/` alias and
+ * `@keyflow/<pkg>[/<path>]` workspace imports (`packages/<pkg>/src/<path>`,
+ * then `packages/<pkg>/<path>`; the bare package is its `src/index`), with
+ * TypeScript resolution (`./x.js` reaches `x.ts` or `x.tsx`) and a directory
+ * reaching its `index.{ts,tsx,js,jsx,mjs,cjs,json}`. Not followed: other
+ * package names (third-party code) and tsconfig path aliases other than `@/`.
  *
  * Known limits (accepted; code review covers them): a name split across a
- * concatenation (`'Med ' + 'Domain'`) or written with escapes (`'\x63hs'`);
+ * concatenation (`'Med ' + 'Domain'`) or written with character escapes
+ * (`'\x63hs'`), or split by a regex quantifier or class (`'med{2}domain'`);
  * an all-capitals seam (`CHSPricing`); a regex literal after `)` or `}`, or
  * directly after `<` (read as division, since `</` is a JSX closing tag; its
  * text is then scanned as code, so joined and single-word tokens are still
@@ -73,16 +86,23 @@ const RENAME_PENDING = 'rename pending owner decision (D-388); see docs/reconstr
  * The list may only shrink:
  * - every (entry, word) pair must still match a finding, or the spec fails;
  * - each entry must let through exactly its `count`, so moving a hit from one
- *   entry to another fails even when the total is unchanged;
+ *   entry to another without editing the counts fails, even when the total
+ *   is unchanged;
  * - a directory `path` must be one of the module and page directories the
- *   spec pins, so an entry cannot be widened to cover new files;
+ *   spec pins, so an entry cannot be widened to cover new files, and the
+ *   spec pins the sorted list of every entry's `path`;
  * - ALLOW_CEILING pins the entry count and ALLOWED_HITS_CEILING the sum of
  *   the counts, both registered as shrink-only gate ledgers.
- * What still passes: inside one entry, removing a hit and adding one in
- * another file the same entry already covers (the module or page directory
- * of the same named surface), or adding a word to `hits` while removing an
- * equal number of hits of another word. Both are a visible diff in a
- * rename-pending surface.
+ * Protected by review, not by a ledger (each is a visible diff in a
+ * rename-pending surface, and none can reach a file no entry names):
+ * - inside one entry, removing a hit and adding one in another file the same
+ *   entry already covers (the module or page directory of the named surface);
+ * - inside one entry, adding a word to `hits` while removing an equal number
+ *   of hits of another word;
+ * - moving a hit between entries while editing both counts (their sum, and
+ *   so ALLOWED_HITS_CEILING, is unchanged);
+ * - re-pointing an exact-file entry's `path` to another file and moving its
+ *   hits there (this also edits the pinned path list in the spec).
  * Renaming a surface removes its entry.
  */
 export const ALLOW = [
@@ -173,17 +193,6 @@ export const ALLOW_CEILING = 12;
  * when a hit goes; never raise it without an owner ruling.
  */
 export const ALLOWED_HITS_CEILING = 48;
-
-/**
- * The census must scan at least this many files (a grow-only gate ledger), and
- * the spec keeps it within 5 of the real count. So a scope change that drops
- * more than 5 files fails the spec, and lowering the floor to hide it is a
- * ledger violation. (A change to EXT, ROOTS or EXCLUDE fails the spec on its
- * own: they are pinned there.) Raise it as product code grows; when product
- * files are deleted, lower it in the same PR and give the reason there (the
- * gate-ledger check flags the decrease for review).
- */
-export const SCANNED_FLOOR = 2980;
 
 // ---------------------------------------------------------------------------
 // Tokens
@@ -276,22 +285,43 @@ export function isProductPath(p) {
   return inRoots(p) && !EXCLUDE.some((r) => r.test(p));
 }
 
-const RESOLVE_EXT = ['', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json', '/index.ts', '/index.tsx', '/index.js'];
+const RESOLVE_EXT = [
+  '', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json',
+  '/index.ts', '/index.tsx', '/index.js', '/index.jsx', '/index.mjs', '/index.cjs', '/index.json',
+];
+/** TypeScript resolution: a `.js` or `.jsx` specifier names the `.ts` or `.tsx` source. */
+const TS_FOR_JS = { '.js': ['.ts', '.tsx'], '.jsx': ['.tsx'] };
 
-/** Repo-relative files that `file` imports (relative and `@/` web paths), resolved against `known`. */
+/** Candidate repo-relative bases for an import specifier, or [] when it is not followed. */
+function importBases(file, spec) {
+  if (spec.startsWith('.')) return [path.posix.join(path.posix.dirname(file), spec)];
+  if (spec.startsWith('@/') && file.startsWith('apps/web/')) return [`apps/web/src/${spec.slice(2)}`];
+  const ws = /^@keyflow\/([^/]+)(?:\/(.+))?$/.exec(spec);
+  if (ws) return ws[2] ? [`packages/${ws[1]}/src/${ws[2]}`, `packages/${ws[1]}/${ws[2]}`] : [`packages/${ws[1]}/src/index`];
+  return [];
+}
+
+/** The tracked file a base resolves to (against `known`), or undefined. */
+function resolveImport(base, known) {
+  for (const ext of RESOLVE_EXT) if (known.has(base + ext)) return base + ext;
+  const jsExt = path.posix.extname(base);
+  for (const ts of TS_FOR_JS[jsExt] ?? []) {
+    const p = base.slice(0, -jsExt.length) + ts;
+    if (known.has(p)) return p;
+  }
+  return undefined;
+}
+
+/** Repo-relative files that `file` imports (relative, `@/` web and `@keyflow/*` paths), resolved against `known`. */
 function importsOf(file, src, known) {
   const out = [];
   const re = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|\bimport\s+)(['"])([^'"\n]+)\1/g;
   let m;
   while ((m = re.exec(src))) {
-    const spec = m[2];
-    let base;
-    if (spec.startsWith('.')) base = path.posix.join(path.posix.dirname(file), spec);
-    else if (spec.startsWith('@/') && file.startsWith('apps/web/')) base = `apps/web/src/${spec.slice(2)}`;
-    else continue;
-    for (const ext of RESOLVE_EXT) {
-      if (known.has(base + ext)) {
-        out.push(base + ext);
+    for (const base of importBases(file, m[2])) {
+      const hit = resolveImport(base, known);
+      if (hit) {
+        out.push(hit);
         break;
       }
     }
@@ -533,27 +563,36 @@ function lineAt(src, offset) {
 
 /**
  * Regex syntax read as separators, so a pattern's words can be matched:
- * escapes (`\s`, `\-`), character classes, groups, quantifiers, anchors, `.`
- * and `/` become spaces. Same length, so offsets still hold.
+ * escapes (`\s`, `\-`), character classes, groups, quantifiers, anchors, `.`,
+ * `/`, `,`, `@` and `%` become spaces. Same length, so offsets still hold.
  */
 export function regexWords(body) {
   return body
     .replace(/\\./g, '  ')
     .replace(/\[(?:\\.|[^\]\\])*\]/g, (x) => ' '.repeat(x.length))
-    .replace(/[./?*+(){}|^$:=!<>]/g, ' ');
+    .replace(/[./?*+(){}|^$:=!<>,@%]/g, ' ');
+}
+
+/**
+ * A string or template text (raw source) read as separators: one level of JS
+ * escaping undone (`\\s` read as the regex escape `\s`; the pair becomes
+ * ` \`, so the length holds), URL encoding (`%20`) blanked, then regexWords.
+ */
+export function stringWords(text) {
+  return regexWords(text.replace(/\\\\/g, ' \\').replace(/%[0-9a-f]{2}/gi, '   '));
 }
 
 const clip = (t) => (t.length > 120 ? `${t.slice(0, 117)}...` : t);
 
 /**
- * String matches: the text as written, plus the text read with regex syntax,
- * `.` and `/` as separators (a pattern written as a string, a dotted or
- * slashed name). A second-pass match that overlaps a first-pass one is
- * dropped, so a hit is reported once.
+ * String matches: the text as written, plus the text read through stringWords
+ * (a pattern written as a string, a name joined by `.`, `/`, `,`, `@` or URL
+ * encoding). A second-pass match that overlaps a first-pass one is dropped,
+ * so a hit is reported once.
  */
 function matchString(text, tokens) {
   const first = matchText(text, tokens);
-  const extra = matchText(regexWords(text), tokens).filter(
+  const extra = matchText(stringWords(text), tokens).filter(
     (m) => !first.some((f) => m.index < f.end && m.end > f.index),
   );
   return [...first, ...extra].sort((x, y) => x.index - y.index);
@@ -631,7 +670,8 @@ export function explainViolations(violations) {
  * Run the census over `files` (repo-relative paths) read through `read`.
  * Product files are scanned, plus any file in `files` with a scanned
  * extension that a scanned file imports (followed transitively), whether it is
- * excluded or outside the product roots.
+ * excluded or outside the product roots. `scannedFiles` lists every file read
+ * and scanned; the spec checks it against its own copy of the scope.
  */
 export function runCensus(files, read, tokens, allow = ALLOW) {
   const violations = [];
@@ -642,12 +682,12 @@ export function runCensus(files, read, tokens, allow = ALLOW) {
   const known = new Set(files);
   const queue = files.filter(isProductPath);
   const seen = new Set(queue);
-  let scanned = 0;
+  const scannedFiles = [];
   while (queue.length) {
     const file = queue.shift();
     const src = read(file);
     if (typeof src !== 'string') continue;
-    scanned++;
+    scannedFiles.push(file);
     for (const dep of importsOf(file, src, known)) {
       if (!seen.has(dep) && EXT.test(dep)) {
         seen.add(dep);
@@ -680,7 +720,7 @@ export function runCensus(files, read, tokens, allow = ALLOW) {
       miscounted.push({ path: e.path, kind: e.kind ?? 'string', count: e.count, actual: counts[idx] });
     }
   });
-  return { violations, allowed, comments, stale, miscounted, scanned };
+  return { violations, allowed, comments, stale, miscounted, scanned: scannedFiles.length, scannedFiles };
 }
 
 /** The census over the tracked files of the repository at `root`. */

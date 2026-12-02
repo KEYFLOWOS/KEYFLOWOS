@@ -17,11 +17,15 @@ scans 2,985 product files: `apps/<app>/src` (server, web, voice-agent), `package
 leaves out spec and test files, `__tests__`/`__fixtures__`/`__mocks__` directories and the two web test
 harness directories (`apps/web/src/test/`, `apps/web/src/test-fixtures/`). Only JS, TS and JSON files are
 scanned; `.md`, `.css` and other files are not (none names a business today). Any tracked JS, TS or JSON
-file under `apps/` or `packages/` that product code imports is scanned too, even when it is excluded or
-outside those directories (none is today). It searches string literals, template text, regex-literal
-bodies, identifiers and JSX text for the business names, slugs, journey ids, test ids and the single words
-`chs` and `continental`. Strings are also read with `.`, `/` and regex syntax as separators, so
-`new RegExp('med.?domain')` and `'med.domain.bb'` are found.
+file under `apps/` or `packages/` that product code imports by a relative path, the web `@/` alias or a
+`@keyflow/*` workspace path is scanned too, even when it is excluded or outside those directories (none is
+today). Imports resolve as TypeScript resolves them (`./x.js` reaches `x.ts`, a directory its `index`
+file); third-party packages and other aliases are not followed. It searches string literals, template
+text, regex-literal bodies, identifiers and JSX text for the business names, slugs, journey ids, test ids
+and the single words `chs` and `continental`. Strings are also read with `.`, `/`, `,`, `@`, URL encoding
+(`%20`) and regex syntax as separators, after one level of JS escaping is undone, so
+`new RegExp('med.?domain')`, `new RegExp('med\\s+domain')`, `'med.domain.bb'` and `'med%20domain'` are
+found.
 
 - **Branches on a named business in product code: none.** No product code compares a business name, slug
   or id with a test business, in a string, a regex or an identifier.
@@ -41,16 +45,27 @@ ALLOW can only shrink. Three gate ledgers in `scripts/os/ledger-sizes.mjs` hold 
 `tenant.named_business_allow` (12 entries) and `tenant.named_business_allow_ceiling` (12) pin the entries,
 and `tenant.named_business_allowed_hits` (48) pins the hits the entries let through. Each entry also
 carries the exact count of hits it lets through, and the spec checks every count, so moving a hit from one
-entry to another fails even when the total stays 48. A directory entry may only be one of the two
-named-surface directories (the server module and the web pages under `/app/continental-ops`). A word in an
-entry that no longer matches anything fails the spec. One swap still passes: inside one entry, removing a
-hit and adding one in another file that the same entry already covers. That entry is a rename-pending
-surface, and the change is a visible diff. Each rename below removes its entries and lowers the ledgers.
+entry to another without editing the counts fails, even when the total stays 48. A directory entry may only
+be one of the two named-surface directories (the server module and the web pages under
+`/app/continental-ops`), and the spec pins the sorted list of entry paths. A word in an entry that no
+longer matches anything fails the spec.
 
-The scope cannot be narrowed without a spec change. The spec pins the scanned extensions, the product
-directories and the exclusions regex by regex. `tenant.named_business_scan_floor` (2,980, grow-only) must
-stay within 5 files of the real count (2,985). Deleting product files therefore means lowering the floor in
-the same PR, and the gate-ledger check flags that decrease for review.
+Four moves are protected by review, not by a ledger. Each is a visible diff in a rename-pending surface,
+and none can reach a file that no entry names:
+- inside one entry, removing a hit and adding one in another file that the same entry already covers;
+- inside one entry, adding a word to its hits while removing an equal number of hits of another word (not
+  possible on today's tree, where each word of a multi-word entry occurs once);
+- moving a hit between entries while editing both counts, so that their sum and the ledger are unchanged;
+- re-pointing an exact-file entry to another file and moving its hits there (this also edits the pinned
+  path list in the spec).
+Each rename below removes its entries and lowers the ledgers.
+
+The scope cannot be narrowed by editing the scanner alone. The spec keeps its own literal copy of the
+scanned extensions, the product directories and the exclusions, applies it to `git ls-files apps packages`,
+and fails if any file it selects is not among the files the census scanned. A change to the scanner's
+regexes, its path filter or the way it reads files therefore fails the spec. Narrowing the scope needs an
+edit to the spec itself, which is a CI-gating file and a visible diff. There is no file-count window, so a
+PR that adds or deletes product files needs no change to the census.
 
 ## 2. The surfaces
 

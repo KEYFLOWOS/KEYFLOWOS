@@ -15,14 +15,17 @@
  *      apps/web/sentry.*.config.ts and the .js files under apps/web/public;
  *      minus spec/test files, __tests__, __fixtures__ and __mocks__
  *      directories and the two web test-harness directories. Any tracked
- *      apps/ or packages/ JS/TS/JSON file that product code imports is
- *      scanned too (excluded or outside the roots).
+ *      apps/ or packages/ JS/TS/JSON file that product code imports by a
+ *      relative path, the web `@/` alias or a `@keyflow/*` workspace path
+ *      (with `./x.js` reaching `x.ts`) is scanned too (excluded or outside
+ *      the roots).
  *      "Names" means: a business name, slug, journey id or test id (with or
- *      without separators, including `.` and `/` in strings), or the single
+ *      without separators, including `.`, `/`, `,`, `@`, `%20` and regex
+ *      syntax, doubled escapes included, in strings), or the single
  *      words `chs` / `continental`, on a word boundary or camelCase seam, in
  *      a string literal, template text, a regex-literal body, an identifier
  *      or JSX text. The scanner's header lists the known limits (split
- *      concatenations, escapes, all-capitals seams, a regex after `)`, `}` or
+ *      concatenations, character escapes, all-capitals seams, a regex after `)`, `}` or
  *      `<`, and the unscanned non-JS files such as .md and .css).
  *   2. Comments do not count (they are stripped), but comment mentions are
  *      listed as information, so they stay visible.
@@ -31,12 +34,19 @@
  *      `count` (so a hit cannot move between entries); a directory entry is
  *      one of the two pinned named-surface directories; the entry count is
  *      pinned by ALLOW_CEILING and the sum of counts by ALLOWED_HITS_CEILING
- *      (both shrink-only gate ledgers). Not caught: inside one entry, a hit
- *      removed and another added in a file that entry already covers (see
- *      the ALLOW comment in the scanner).
- *   4. The scope cannot be narrowed silently: EXT, ROOTS and EXCLUDE are
- *      pinned regex by regex below, and SCANNED_FLOOR (a grow-only gate
- *      ledger) must stay within 5 of the real scanned count.
+ *      (both shrink-only gate ledgers); the sorted list of entry paths is
+ *      pinned. Protected by review only (see the ALLOW comment in the
+ *      scanner): inside one entry, a hit moved to a file it already covers or
+ *      one word traded for another; a hit moved between entries with both
+ *      counts edited; an exact-file entry re-pointed (which edits the pinned
+ *      path list here).
+ *   4. The scope cannot be narrowed by editing the scanner alone: this spec
+ *      keeps its own literal copy of EXT, ROOTS and EXCLUDE, applies it to
+ *      `git ls-files apps packages`, and fails if any file it selects is not
+ *      in the census's `scannedFiles`. The scanner's EXT, ROOTS and EXCLUDE
+ *      are also pinned (source and flags). There is no file-count window, so
+ *      adding or deleting product files needs no edit here. Narrowing the
+ *      scope needs an edit to this spec.
  *   5. The census runs in ci-cd.yml's lint-and-typecheck job, before install
  *      (node: builtins only).
  *
@@ -316,7 +326,7 @@ describe('business tokens', () => {
 });
 
 describe('the repository', () => {
-  const result = repoCensus(ROOT);
+  const result = REPO;
 
   it('has no product code that names a test business outside ALLOW', (t) => {
     t.diagnostic(`files scanned: ${result.scanned}`);
@@ -515,9 +525,9 @@ describe('(round 2, GNT-C3/D3) the allow-list is shrink-only per entry and per w
     ]);
   });
 
-  it('the allowed-hit count and the scan floor are pinned as gate ledgers', async () => {
+  // Round 4 (GNT-R3D-1): the scan-floor ledger is gone; the scope is checked exactly in the round-4 block.
+  it('the allowed-hit count is pinned as a gate ledger', async () => {
     assert.equal(typeof census.ALLOWED_HITS_CEILING, 'number');
-    assert.equal(typeof census.SCANNED_FLOOR, 'number');
     const { LEDGERS } = await import('../os/ledger-sizes.mjs');
     const byName = Object.fromEntries(LEDGERS.map((l) => [l.name, l]));
     assert.deepEqual(
@@ -527,18 +537,11 @@ describe('(round 2, GNT-C3/D3) the allow-list is shrink-only per entry and per w
         ),
       { file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOWED_HITS_CEILING', kind: 'number', direction: 'shrink' },
     );
-    assert.deepEqual(
-      byName['tenant.named_business_scan_floor'] &&
-        (({ file, constant, kind, direction }) => ({ file, constant, kind, direction }))(
-          byName['tenant.named_business_scan_floor'],
-        ),
-      { file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'SCANNED_FLOOR', kind: 'number', direction: 'grow' },
-    );
   });
 });
 
 describe('(round 2) the repository against the pinned ledgers', () => {
-  const result = repoCensus(ROOT);
+  const result = REPO;
 
   it('the allowed-hit count equals ALLOWED_HITS_CEILING (a broadened entry moves it)', () => {
     assert.equal(
@@ -546,11 +549,6 @@ describe('(round 2) the repository against the pinned ledgers', () => {
       census.ALLOWED_HITS_CEILING,
       `allowed hits ${result.allowed.length}, ALLOWED_HITS_CEILING ${census.ALLOWED_HITS_CEILING}`,
     );
-  });
-
-  it('the scan covers at least SCANNED_FLOOR files, and the floor is within 50 of the real count', () => {
-    assert.ok(result.scanned >= census.SCANNED_FLOOR, `scanned ${result.scanned} < SCANNED_FLOOR ${census.SCANNED_FLOOR}`);
-    assert.ok(result.scanned - census.SCANNED_FLOOR <= 50, `SCANNED_FLOOR ${census.SCANNED_FLOOR} is loose (scanned ${result.scanned})`);
   });
 
   it('scans the module class name as an allowed identifier, not a violation', () => {
@@ -625,14 +623,7 @@ describe('(round 3, GNT-R2-1) the scan scope is pinned, so narrowing it fails th
     );
   });
 
-  it('SCANNED_FLOOR is within 5 files of the real count', () => {
-    const result = repoCensus(ROOT);
-    assert.ok(result.scanned >= census.SCANNED_FLOOR, `scanned ${result.scanned} < SCANNED_FLOOR ${census.SCANNED_FLOOR}`);
-    assert.ok(
-      result.scanned - census.SCANNED_FLOOR <= 5,
-      `SCANNED_FLOOR ${census.SCANNED_FLOOR} is more than 5 below the ${result.scanned} files scanned: raise it`,
-    );
-  });
+  // Round 4 (GNT-R3D-1): the 5-file window on SCANNED_FLOOR is replaced by the exact scope check in the round-4 block.
 });
 
 describe('(round 3, GNT-R2-2) a string literal is also read with `.` and `/` (and regex syntax) as separators', () => {
@@ -693,9 +684,8 @@ describe('(round 3, GNT-R2-3) each ALLOW entry pins its own hit count', () => {
   });
 
   it('on the repository, every ALLOW entry lets through exactly its count', () => {
-    const result = repoCensus(ROOT);
     assert.deepEqual(
-      result.miscounted?.map((e) => `${e.path} ${e.kind} count ${e.count}, actual ${e.actual}`),
+      REPO.miscounted?.map((e) => `${e.path} ${e.kind} count ${e.count}, actual ${e.actual}`),
       [],
     );
   });
@@ -976,5 +966,67 @@ describe('(round 4, GNT-R3D-4 / GNT-R3-2) the ALLOW comment and the doc name eve
     assert.doesNotMatch(DOC, /cannot be narrowed without a spec change/);
     assert.doesNotMatch(DOC, /within 5 files/);
     assert.doesNotMatch(DOC, /scan_floor/);
+  });
+});
+
+describe('(round 4, FIX guards) controls for the round-4 changes', () => {
+  it("(GNT-R3D-1) the spec's scope copy matches the scanner's pinned regexes, flags included", () => {
+    const shape = (rs) => rs.map((r) => `${r.source}/${r.flags}`);
+    assert.deepEqual(shape([census.EXT]), shape([SPEC_EXT]));
+    assert.deepEqual(shape(census.ROOTS), shape(SPEC_ROOTS));
+    assert.deepEqual(shape(census.EXCLUDE), shape(SPEC_EXCLUDE));
+  });
+
+  it('(GNT-R3D-1) a file whose read fails is not counted as scanned', () => {
+    const tree = { 'apps/server/src/a.ts': 'export const A = 1;\n', 'apps/server/src/b.ts': undefined };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+    assert.deepEqual(r.scannedFiles, ['apps/server/src/a.ts']);
+    assert.equal(r.scanned, 1);
+  });
+
+  it('(GNT-R3D-4) the sorted list of ALLOW paths is pinned', () => {
+    assert.deepEqual(
+      ALLOW.map((e) => `${e.path} ${e.kind ?? 'string'}`).sort(),
+      [
+        'apps/server/src/app.module.ts identifier',
+        'apps/server/src/app.module.ts string',
+        'apps/server/src/modules/continental-ops/ string',
+        'apps/server/src/modules/continental-ops/continental-ops.module.ts identifier',
+        'apps/server/src/modules/continental-ops/receipt.controller.ts string',
+        'apps/web/src/app/app/continental-ops/ string',
+        'apps/web/src/app/app/financial-flow/page.tsx string',
+        'apps/web/src/components/ui/share-link-modal.tsx string',
+        'apps/web/src/lib/api/continental-ops.ts string',
+        'apps/web/src/lib/app-page-routes.ts string',
+        'packages/shared/src/v1-modules.ts string',
+        'packages/shared/src/v1-modules.ts string',
+      ],
+    );
+  });
+
+  it('(GNT-R3D-2 / GNT-R3-3) ordinary strings with escapes, commas, @ and URL encoding are not flagged', () => {
+    const src = [
+      "const a = new RegExp('^\\\\s*domain\\\\s*$');",
+      "const b = 'user@example.com';",
+      "const c = 'a,b,med,records';",
+      "const d = 'https://x.com/?q=hearing%20aid&domain=1';",
+      "const e = '50%';",
+      "const f = 'C:\\\\med\\\\records';",
+    ].join('\n');
+    assert.deepEqual(hitsOf(src).findings, []);
+  });
+
+  it('(GNT-R3D-2) undoing one level of escaping keeps the line of a later hit', () => {
+    const { findings } = hitsOf('const t = `a\\\\s\nb\nmed\\\\sdomain`;');
+    assert.deepEqual(findings.map((f) => `${f.line}:${f.hit}`), ['3:med domain']);
+  });
+
+  it('(GNT-R3D-3) a bare third-party package and an unknown alias are not followed', () => {
+    const tree = {
+      'apps/server/src/a.ts': "import x from 'lodash';\nimport y from '~/b';\nexport const A = [x, y];\n",
+      'apps/server/src/__fixtures__/b.ts': "export default 'med-domain';\n",
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+    assert.deepEqual(r.scannedFiles, ['apps/server/src/a.ts']);
   });
 });
