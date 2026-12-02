@@ -577,3 +577,175 @@ describe('wiring', () => {
     assert.ok(runLine < install, 'the census must run before pnpm install');
   });
 });
+
+// ---------------------------------------------------------------------------
+// Round 3 (delta review GNT-R2-1..7)
+
+const CENSUS_SRC = fs.readFileSync(path.join(ROOT, 'scripts', 'ci', 'tenant-hardcode-census.mjs'), 'utf8');
+const CENSUS_HEADER = CENSUS_SRC.slice(0, CENSUS_SRC.indexOf('*/'));
+
+describe('(round 3, GNT-R2-1) the scan scope is pinned, so narrowing it fails the spec', () => {
+  it('EXT, ROOTS and EXCLUDE are exported and pinned regex by regex', () => {
+    assert.equal(census.EXT?.source, '\\.(ts|tsx|js|jsx|mjs|cjs|json)$', 'EXT changed: a scope change needs review');
+    assert.deepEqual(
+      census.ROOTS?.map((r) => r.source),
+      [
+        '^apps\\/[^/]+\\/src\\/',
+        '^packages\\/[^/]+\\/src\\/',
+        '^apps\\/server\\/scripts\\/',
+        '^apps\\/server\\/api\\/',
+        '^apps\\/web\\/next\\.config\\.ts$',
+        '^apps\\/web\\/sentry\\.[a-z]+\\.config\\.ts$',
+        '^apps\\/web\\/public\\/.+\\.js$',
+      ],
+      'ROOTS changed: a scope change needs review',
+    );
+    assert.deepEqual(
+      census.EXCLUDE?.map((r) => r.source),
+      [
+        '\\.(spec|test)\\.[a-z]+$',
+        '(^|\\/)__(tests|fixtures|mocks)__\\/',
+        '^apps\\/web\\/src\\/test\\/',
+        '^apps\\/web\\/src\\/test-fixtures\\/',
+      ],
+      'EXCLUDE changed: a scope change needs review',
+    );
+  });
+
+  it('SCANNED_FLOOR is within 5 files of the real count', () => {
+    const result = repoCensus(ROOT);
+    assert.ok(result.scanned >= census.SCANNED_FLOOR, `scanned ${result.scanned} < SCANNED_FLOOR ${census.SCANNED_FLOOR}`);
+    assert.ok(
+      result.scanned - census.SCANNED_FLOOR <= 5,
+      `SCANNED_FLOOR ${census.SCANNED_FLOOR} is more than 5 below the ${result.scanned} files scanned: raise it`,
+    );
+  });
+});
+
+describe('(round 3, GNT-R2-2) a string literal is also read with `.` and `/` (and regex syntax) as separators', () => {
+  for (const [src, word] of [
+    ["const re = new RegExp('med.?domain', 'i');", 'med'],
+    ["const re = new RegExp('caribbean.*hearing');", 'caribbean'],
+    ["const host = 'med.domain.bb';", 'med'],
+    ["const k = 'caribbean.hearing';", 'caribbean'],
+    ["const p = 'med/domain';", 'med'],
+    ['const t = `x/med.domain/y`;', 'med'],
+  ]) {
+    it(`flags ${src}`, () => {
+      const { findings } = hitsOf(src);
+      assert.ok(
+        findings.some((f) => f.kind === 'string' && f.hit.includes(word)),
+        `${src} should give a string finding with ${word}; got ${JSON.stringify(findings)}`,
+      );
+    });
+  }
+});
+
+describe('(round 3, GNT-R2-3) each ALLOW entry pins its own hit count', () => {
+  it('runCensus reports an entry whose hit count differs from its count', () => {
+    const tree = {
+      'apps/web/src/lib/routes.ts': "export const a = '/app/continental-ops/a';\nexport const b = '/app/continental-ops/b';\n",
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, [
+      { path: 'apps/web/src/lib/routes.ts', hits: ['continental-ops'], count: 1, reason: 'rename pending owner decision (D-388)' },
+    ]);
+    assert.deepEqual(
+      (r.miscounted ?? []).map((e) => `${e.path} ${e.kind} ${e.count} ${e.actual}`),
+      ['apps/web/src/lib/routes.ts string 1 2'],
+    );
+  });
+
+  it('a one-for-one swap between two entries fails', () => {
+    const tree = {
+      'apps/web/src/lib/a.ts': "export const a = '/app/continental-ops/a';\n",
+      'apps/web/src/lib/b.ts': "export const b = '/app/continental-ops/b';\nexport const c = '/app/continental-ops/c';\n",
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, [
+      { path: 'apps/web/src/lib/a.ts', hits: ['continental-ops'], count: 2, reason: 'rename pending owner decision (D-388)' },
+      { path: 'apps/web/src/lib/b.ts', hits: ['continental-ops'], count: 1, reason: 'rename pending owner decision (D-388)' },
+    ]);
+    assert.equal(r.allowed.length, 3);
+    assert.deepEqual(
+      (r.miscounted ?? []).map((e) => `${e.path} ${e.count} ${e.actual}`),
+      ['apps/web/src/lib/a.ts 2 1', 'apps/web/src/lib/b.ts 1 2'],
+    );
+  });
+
+  it('every ALLOW entry has a count, and the counts add up to ALLOWED_HITS_CEILING', () => {
+    for (const e of ALLOW) assert.ok(Number.isInteger(e.count) && e.count >= 1, `${e.path}: count ${e.count}`);
+    assert.equal(
+      ALLOW.reduce((s, e) => s + (e.count ?? 0), 0),
+      census.ALLOWED_HITS_CEILING,
+    );
+  });
+
+  it('on the repository, every ALLOW entry lets through exactly its count', () => {
+    const result = repoCensus(ROOT);
+    assert.deepEqual(
+      result.miscounted?.map((e) => `${e.path} ${e.kind} count ${e.count}, actual ${e.actual}`),
+      [],
+    );
+  });
+});
+
+describe('(round 3, GNT-R2-4) imports are followed to any tracked apps/ or packages/ file', () => {
+  it('a JSON file outside the roots that product code imports is scanned', () => {
+    const tree = {
+      'apps/server/src/tenants.ts': "import data from '../data/tenants.json';\nexport default data;\n",
+      'apps/server/data/tenants.json': '{ "slug": "med-domain" }\n',
+      'apps/server/data/unused.json': '{ "slug": "med-domain" }\n',
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+    assert.deepEqual(
+      r.violations.map((f) => `${f.file}:${f.line}:${f.hit}`),
+      ['apps/server/data/tenants.json:1:med-domain'],
+    );
+  });
+
+  it('the known limits name the unscanned .md and .css files', () => {
+    assert.match(CENSUS_HEADER, /\.md/);
+    assert.match(CENSUS_HEADER, /\.css/);
+  });
+});
+
+describe('(round 3, GNT-R2-5) every finding kind collapses whitespace in its hit text', () => {
+  it('JSX text over two lines', () => {
+    const { findings } = scanSource(TSX, 'export const P = () => <p>Med\n  Domain</p>;', TOKENS);
+    assert.deepEqual(findings.map((f) => `${f.kind}:${f.hit}`), ['identifier:med domain']);
+  });
+
+  it('a string with several spaces', () => {
+    const { findings } = hitsOf("const n = 'Med   Domain';");
+    assert.deepEqual(findings.map((f) => `${f.kind}:${f.hit}`), ['string:med domain']);
+  });
+});
+
+describe('(round 3, GNT-R2-6) identifier and JSX-text findings carry their source line, so literalIncludes can narrow them', () => {
+  it('the literal of an identifier finding is the trimmed source line', () => {
+    const { findings } = scanSource(TSX, 'const a = 1;\n    <p>Continental breakfast included</p>\n', TOKENS);
+    assert.equal(findings.length, 1, JSON.stringify(findings));
+    assert.equal(findings[0].literal, '<p>Continental breakfast included</p>');
+  });
+
+  it('an identifier entry with literalIncludes allows only that line', () => {
+    const tree = {
+      [TSX]: 'export const P = () => (\n  <div>\n    <p>Continental breakfast included</p>\n    <p>Continental</p>\n  </div>\n);\n',
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, [
+      { path: TSX, kind: 'identifier', hits: ['continental'], literalIncludes: 'Continental breakfast', reason: 'Not a business: a hotel term.' },
+    ]);
+    assert.deepEqual(r.allowed.map((f) => f.line), [3]);
+    assert.deepEqual(r.violations.map((f) => f.line), [4]);
+  });
+
+  it('the failure message says what literalIncludes is matched against', () => {
+    const msg = census.explainViolations([{ file: TSX, line: 4, kind: 'identifier', hit: 'continental', literal: '<p>Continental</p>' }]);
+    assert.match(msg, /source line/);
+  });
+});
+
+describe('(round 3, GNT-R2-7) the known limits name a regex directly after `<`', () => {
+  it('the header says a regex after `<` is read as division', () => {
+    assert.match(CENSUS_HEADER, /after `<`/);
+  });
+});
