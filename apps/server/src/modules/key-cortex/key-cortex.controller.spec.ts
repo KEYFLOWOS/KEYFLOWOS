@@ -286,7 +286,7 @@ describe('R0-09c-KEY-ACTOR-BINDING — every handler acts for the authenticated 
     expect(sessionService.getOrCreateSession.mock.calls.map(([q]: any[]) => q.userId)).toEqual([ME.id, ME.id]);
   });
 
-  it("RED-BEFORE: reasoning, learning and evolution use req.user: POST chat, GET chat/stream, GET stream (never 'key_user'), POST feedback, GET evolution/profile", async () => {
+  it("RED-BEFORE: reasoning and learning use req.user: POST chat, GET chat/stream, GET stream (never 'key_user'), POST feedback (GET evolution/profile retired in P446 / D-342)", async () => {
     await ctl.chat({ text: 'hello', businessId: 'biz_1', userId: OTHER }, ME);
     await drain(await ctl.streamChat('biz_1', 'hello', ME));
     await drain(ctl.streamEvents('biz_1', 'hello', ME));
@@ -295,9 +295,6 @@ describe('R0-09c-KEY-ACTOR-BINDING — every handler acts for the authenticated 
 
     await ctl.recordFeedback({ sessionId: 'sess_1', businessId: 'biz_1', userId: OTHER, userResponse: 'accepted' }, ME);
     expect(learning.recordFeedback.mock.calls[0][0]).toMatchObject({ sessionId: 'sess_1', businessId: 'biz_1', userId: ME.id });
-
-    await ctl.evolutionProfile('biz_1', ME);
-    expect(evolution.getProfile).toHaveBeenCalledWith('biz_1', { userId: ME.id });
   });
 
   it("RED-BEFORE: the actor-bound read and write routes refuse a request with no authenticated user instead of acting for nobody or 'key_user'", async () => {

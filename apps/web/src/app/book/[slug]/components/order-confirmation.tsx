@@ -144,6 +144,11 @@ export function OrderConfirmation({
 }: Props) {
   const steps = isOrder ? orderTimelineSteps : timelineSteps;
   const bookingInvoiceUrl = bookingResults.map((br) => br.invoiceUrl).find(isTokenInvoiceUrl);
+  // V1-AR-ACCESS-1 (C-1): the public order read is keyed by the order id AND the customer's email.
+  const orderLink =
+    orderId && customerEmail
+      ? `${apiBase}/site/storefront/public/order/${encodeURIComponent(orderId)}?email=${encodeURIComponent(customerEmail)}`
+      : null;
 
   if (paymentPending) {
     return (
@@ -500,19 +505,20 @@ export function OrderConfirmation({
             Add to Calendar
           </a>
         )}
-        {(bookingInvoiceUrl || orderId) && (
+        {/* V1-AR-ACCESS-1 (C-1, D-373): the public order read needs the customer's email (404 without it), so an
+            order without one offers no order link; a booking still offers its invoice token page. */}
+        {(bookingInvoiceUrl || orderLink) && (
           <button
             onClick={() => {
-              if (orderId) {
-                const emailParam = customerEmail ? `?email=${encodeURIComponent(customerEmail)}` : "";
-                window.open(`${apiBase}/site/storefront/public/order/${encodeURIComponent(orderId)}${emailParam}`, "_blank");
+              if (orderLink) {
+                window.open(orderLink, "_blank");
               } else if (bookingInvoiceUrl) {
                 // V1-28 (D-07): the customer's token page (payment state and
                 // receipt), never the operator's authenticated receipt (401).
                 window.open(bookingInvoiceUrl, "_blank", "noopener,noreferrer");
               }
             }}
-            aria-label={orderId ? "View order details" : "View invoice and receipt"}
+            aria-label={orderLink ? "View order details" : "View invoice and receipt"}
             className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
             style={{
               backgroundColor: calendarUrl ? "transparent" : primaryColor,
@@ -522,7 +528,7 @@ export function OrderConfirmation({
             }}
           >
             <FileText className="w-4 h-4" />
-            {orderId ? "View Order Details" : "View Invoice & Receipt"}
+            {orderLink ? "View Order Details" : "View Invoice & Receipt"}
           </button>
         )}
 

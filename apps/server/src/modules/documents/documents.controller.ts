@@ -2,6 +2,7 @@
 import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, Inject, Req } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { DocumentsService } from './documents.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
@@ -10,9 +11,19 @@ import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorat
 export class DocumentsController {
   constructor(@Inject(DocumentsService) private documentsService: DocumentsService) {}
 
+  // V1-AR-ACCESS-2 (C-9): the public catalogue takes no business id and carries
+  // no per-business counts; a member reads its business's counts on the
+  // guarded route below.
   @Get('categories')
-  getCategories(@Query('businessId') businessId?: string) {
-    return this.documentsService.getCategories(businessId);
+  getCategories() {
+    return this.documentsService.getCategories();
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('operations', 'read')
+  @Get('businesses/:businessId/categories')
+  getBusinessCategories(@Param('businessId') businessId: string) {
+    return this.documentsService.getCategoriesForBusiness(businessId);
   }
 
   @Get('types')

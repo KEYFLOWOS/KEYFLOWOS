@@ -176,7 +176,7 @@ const serverLog: string[] = [];
 /** Journey state carried from step to step (ids are minted by the server). */
 const S: {
   bizA?: string; bizB?: string; contactId?: string; invoiceId?: string; invoiceNumber?: string;
-  firstPaymentId?: string; settlePaymentId?: string; accountingBasis?: string;
+  firstPaymentId?: string; settlePaymentId?: string; accountingBasis?: string; payToken?: string;
 } = {};
 
 /** Step table printed at the end of the run. */
@@ -605,6 +605,14 @@ describe('step 3 — invoice with line items, issued DRAFT -> SENT', () => {
     expect(listed).toMatchObject({ status: 'SENT', total: 250, invoiceNumber: S.invoiceNumber });
     expect(listed.items).toHaveLength(2);
     note(3, 'issue invoice', 'PATCH /commerce/invoices/:id/status/sent', res.status, `status=SENT sentAt set; listed via GET /commerce/businesses/:bizA/invoices`);
+
+    // D-374 (V1-AR-ACCESS-2, AR-04): the customer opens the invoice through its payment-link token, never by its id,
+    // so the owner gives the issued invoice its link (the operator route the send-email flow also uses).
+    const link = await call(3, 'post', `/commerce/businesses/${S.bizA}/invoices/${S.invoiceId}/payment-link`, { token: OWNER, body: {} });
+    expect(link.status, JSON.stringify(link.body)).toBe(201);
+    expect(typeof link.body.token).toBe('string');
+    S.payToken = link.body.token;
+    note(3, 'payment link', 'POST /commerce/businesses/:bizA/invoices/:id/payment-link', link.status, 'one live link for the customer');
   });
 
   it('AR posting on issue follows the accounting basis (CASH by default: no AR entry until payment)', async () => {
@@ -965,27 +973,45 @@ describe("step 6 — the second tenant's owner is denied on every step-2..5 reso
     }
   });
 
-  it('bare-id public reads answer with the redacted projection for a non-member and for anonymous callers: no payment rows, no payment references, no customer email; the status route carries exactly five keys (KF-REVENUE-AUTH-PROJECTION-001; the pay-link token policy is a separate decision)', async () => {
+  it('bare-id public reads answer the unknown-id 404 to a non-member and to anonymous callers (D-374: token links only); the customer reads the invoice through its payment-link token, with the redacted projection: no payment rows, no payment references, no customer email; the status route carries exactly five keys', async () => {
     requireServer();
-    const asOther = await probeAll(6, OTHER, [
-      ['get', `/commerce/invoices/${S.invoiceId}`],
-      ['get', `/payments/invoice/${S.invoiceId}/status`],
-      ['get', `/payments/invoice/${S.invoiceId}/gateways`],
-    ]);
-    const anon = await probeAll(6, null, [
-      ['get', `/commerce/invoices/${S.invoiceId}`],
-      ['get', `/payments/invoice/${S.invoiceId}/status`],
-      ['get', `/payments/invoice/${S.invoiceId}/gateways`],
-    ]);
-    const all = [...asOther, ...anon];
-    const disclosed = all.map((r) => {
+    expect(S.payToken).toBeTruthy();
+    const unknownId = `${P}no_such_invoice`;
+    const probes = (id: string): Probe[] => [
+      ['get', `/commerce/invoices/${id}`],
+      ['get', `/payments/invoice/${id}/status`],
+      ['get', `/payments/invoice/${id}/gateways`],
+    ];
+    const unknown = await probeAll(6, null, probes(unknownId));
+    const asOther = await probeAll(6, OTHER, probes(S.invoiceId!));
+    const anon = await probeAll(6, null, probes(S.invoiceId!));
+    const bare = [...asOther, ...anon];
+    note(6, 'bare-id public reads (D-374)', 'GET /commerce/invoices/:id, /payments/invoice/:id/status, /gateways', bare.map((r) => r.status).join(','), 'expect all 404, as an unknown id');
+    for (const r of bare) {
+      // D-374 (V1-AR-ACCESS-2, AR-04): the id alone opens nothing; the answer is the unknown id's.
+      expect(r.status, `${r.method} ${r.path} answered ${r.status}`).toBe(404);
+      const same = unknown.find((u) => u.path.replace(unknownId, '') === r.path.replace(S.invoiceId!, ''))!;
+      expect(r.body?.message, `${r.method} ${r.path}`).toBe(same.body?.message);
       const text = JSON.stringify(r.body ?? {});
-      return `${r.status} ${r.method} ${r.path.replace(S.invoiceId!, ':invoiceA')} leaks=${[`${P}ref-001`, 'providerPaymentId', '"payments"', `${P}ada@test.local`].filter((m) => text.includes(m)).join('|') || 'none'}`;
+      for (const secret of [`${P}ref-001`, 'providerPaymentId', '"payments"', `${P}ada@test.local`, String(S.invoiceNumber)]) {
+        expect(text, `${r.path} ${secret}`).not.toContain(secret);
+      }
+    }
+
+    const t = encodeURIComponent(S.payToken!);
+    const customer = await probeAll(6, null, [
+      ['get', `/commerce/public/invoice-link/${t}/pay`],
+      ['get', `/payments/public/invoice-link/${t}/status`],
+      ['get', `/payments/public/invoice-link/${t}/gateways`],
+    ]);
+    const disclosed = customer.map((r) => {
+      const text = JSON.stringify(r.body ?? {});
+      return `${r.status} ${r.method} ${r.path.replace(t, ':token')} leaks=${[`${P}ref-001`, 'providerPaymentId', '"payments"', `${P}ada@test.local`].filter((m) => text.includes(m)).join('|') || 'none'}`;
     });
-    note(6, 'bare-id public reads (redacted projection)', 'GET /commerce/invoices/:id, /payments/invoice/:id/status, /gateways', all.map((r) => r.status).join(','), disclosed.join(' ; '));
-    for (const r of all) {
-      // The invoice is PAID (a shareable status), so the public surface answers 200 by design, with the
-      // redacted projection: no Payment rows or references, no customer email, no business private fields.
+    note(6, 'token reads (redacted projection)', 'GET /commerce/public/invoice-link/:token/pay, /payments/public/invoice-link/:token/status, /gateways', customer.map((r) => r.status).join(','), disclosed.join(' ; '));
+    for (const r of customer) {
+      // The invoice is PAID (a shareable status), so the token reads answer 200 with the redacted projection: no
+      // Payment rows or references, no customer email, no business private fields.
       expect(r.status, `${r.method} ${r.path} answered ${r.status}`).toBe(200);
       const text = JSON.stringify(r.body ?? {});
       expect(text).not.toContain(`${P}ref-001`);
@@ -996,7 +1022,9 @@ describe("step 6 — the second tenant's owner is denied on every step-2..5 reso
         expect(Object.keys(r.body).sort()).toEqual(['currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
         expect(r.body.status).toBe('PAID');
         expect(r.body.remaining).toBe(0);
-      } else if (r.path.endsWith(`/${S.invoiceId}`)) {
+      } else if (r.path.endsWith('/pay')) {
+        // The token read carries no invoice id (V1-46b).
+        expect(r.body.id).toBeUndefined();
         expect(r.body.payments).toBeUndefined();
         expect(r.body.contact?.email).toBeUndefined();
         // The merchant's own public profile (name, address, website, socials) is part of the public invoice by

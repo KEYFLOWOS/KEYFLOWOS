@@ -1,23 +1,38 @@
 import { BadRequestException, Inject, Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { createHash } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { CatalogService } from '../catalog/catalog.service';
 
 /**
  * Customer-facing referral surface (S5).
  *
- * A customer who has a confirmed booking or paid order can mint a
- * personal, shareable referral link. The code is deterministically
- * derived from `(businessId, contact email)` so the same customer
- * always gets the same code — share it twice, attribute either click.
+ * A customer who has a confirmed booking or paid order holds a personal
+ * referral code. The code is deterministically derived from
+ * `(businessId, contact email)` so the same customer always gets the same
+ * code — share it twice, attribute either click.
  *
  * Codes are NOT secrets: they're identifiers that route attribution
  * back to a contact when a new visitor lands with `?ref=<code>`. We
  * never expose contact internals to the public surface.
+ *
+ * V1-AR-ACCESS-2 (C-8): the public route answers one uniform body for any
+ * email, so it states nothing about who is a customer of the store, and it
+ * never carries the code or a link. Delivering the link to the customer's own
+ * address is a follow-up (no email template exists for it yet). The route
+ * serves an open storefront only.
  */
+export const CUSTOMER_REFERRAL_ANSWER = {
+  received: true,
+  message: 'Thank you. Your request has been received.',
+} as const;
+
 @Injectable()
 export class CustomerReferralService {
   private readonly logger = new Logger(CustomerReferralService.name);
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(CatalogService) private readonly catalog: CatalogService,
+  ) {}
 
   private codeFor(businessId: string, email: string): string {
     const norm = `${businessId}:${email.trim().toLowerCase()}`;
@@ -28,17 +43,19 @@ export class CustomerReferralService {
   }
 
   /**
-   * Look up a customer by storefront slug + email and return their
-   * referral metadata. Errors with 404 if no eligible booking/order
-   * exists — only confirmed buyers can refer.
+   * Look up a customer by storefront slug + email. For an eligible customer
+   * (a confirmed booking or a paid order) the referral code is stamped on the
+   * contact; the answer is the same uniform body whatever the outcome.
    */
   async getReferralForCustomer(slug: string, email: string) {
     if (!email || !email.trim()) throw new BadRequestException('Email is required');
     const business = await this.prisma.client.business.findFirst({
       where: { slug, deletedAt: null },
-      select: { id: true, name: true, slug: true, logoUrl: true, primaryColor: true },
+      select: { id: true },
     });
     if (!business) throw new NotFoundException('Storefront not found');
+    // A closed store answers the 404 of an unknown one (CatalogService.assertPublicStore).
+    await this.catalog.assertPublicStore(business.id);
 
     const normalizedEmail = email.trim().toLowerCase();
 
@@ -59,44 +76,37 @@ export class CustomerReferralService {
       }),
     ]);
 
-    if (paidOrders === 0 && completedBookings === 0) {
-      throw new NotFoundException(
-        'We could not find a confirmed booking or paid order for this email. Only verified customers can generate a referral link.',
-      );
+    if (paidOrders > 0 || completedBookings > 0) {
+      // Started, not awaited: the answer does not wait for the stamp, so every
+      // request is answered after the same work (review round 2).
+      void this.stampReferralCode(business.id, normalizedEmail);
     }
 
-    const code = this.codeFor(business.id, normalizedEmail);
+    return { ...CUSTOMER_REFERRAL_ANSWER };
+  }
 
-    // Best-effort: stamp the code onto the contact so referral
-    // attribution can credit the original customer when a new lead
-    // lands carrying `?ref=<code>`.
+  /**
+   * Best-effort: stamp the code onto the contact so referral attribution can
+   * credit the original customer when a new lead lands carrying `?ref=<code>`.
+   * One key is merged into the contact's custom fields in a single statement;
+   * the rest of the object is left as stored. Runs off the response path; its
+   * errors are logged, never answered.
+   */
+  private async stampReferralCode(businessId: string, normalizedEmail: string): Promise<void> {
     try {
+      const code = this.codeFor(businessId, normalizedEmail);
       const contact = await this.prisma.client.contact.findFirst({
-        where: { businessId: business.id, emailNormalized: normalizedEmail },
-        select: { id: true, custom: true },
+        where: { businessId, emailNormalized: normalizedEmail },
+        select: { id: true },
       });
-      if (contact) {
-        const next = { ...(contact.custom as Record<string, unknown> | null ?? {}), referralOwnerCode: code };
-        await this.prisma.client.contact.update({ where: { id: contact.id }, data: { custom: next as never } });
-      }
-    } catch (err: any) {
-        this.logger.warn(`— minting the code does not depend on the contact write.: ${err instanceof Error ? err.message : err}`);
-      }
-
-    return {
-      business: {
-        id: business.id,
-        name: business.name,
-        slug: business.slug,
-        logoUrl: business.logoUrl,
-        primaryColor: business.primaryColor,
-      },
-      code,
-      shareUrl: `/site/${business.slug}?ref=${code}`,
-      stats: {
-        completedBookings,
-        paidOrders,
-      },
-    };
+      if (!contact) return;
+      await this.prisma.client.$executeRaw`
+        UPDATE contacts
+           SET custom = (CASE WHEN jsonb_typeof(custom) = 'object' THEN custom ELSE '{}'::jsonb END)
+                        || jsonb_build_object('referralOwnerCode', ${code}::text)
+         WHERE id = ${contact.id} AND business_id = ${businessId}`;
+    } catch (err: unknown) {
+      this.logger.warn(`Referral code stamp skipped: ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
 }

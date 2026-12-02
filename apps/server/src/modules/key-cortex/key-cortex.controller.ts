@@ -22,7 +22,6 @@ import {
   Controller,
   Post,
   Get,
-  Put,
   Patch,
   Delete,
   Body,
@@ -105,9 +104,10 @@ import { KeyCortexMonitorV2Service } from './key-cortex-monitor-v2.service';
 
 // -- v3 Phase 3 & 4 Services --
 import { KeyCortexSandboxService } from './key-cortex-sandbox.service';
+import type { SandboxLanguage } from './key-cortex-sandbox.types';
 import { KeyCortexFlowStudioService } from './key-cortex-flow-studio.service';
-import type { FlowTemplate, NodeRegistryEntry } from './key-cortex-flow-studio.types';
-import { KeyCortexEvolutionService } from './key-cortex-evolution.service';
+import type { FlowDefinition, FlowTemplate, NodeRegistryEntry } from './key-cortex-flow-studio.types';
+import { KeyCortexEvolutionService, type DecisionExplanation } from './key-cortex-evolution.service';
 import { KeyCortexPhoneService } from './key-cortex-phone.service';
 import { KeyCortexDocumentService } from './key-cortex-document.service';
 
@@ -1548,60 +1548,21 @@ class SandboxExplainDto {
   detail?: 'brief' | 'detailed' | 'line-by-line';
 }
 
+const SANDBOX_LANGUAGES: ReadonlySet<SandboxLanguage> = new Set(['javascript', 'python', 'sql', 'html']);
+
+function toSandboxLanguage(language?: string): SandboxLanguage | undefined {
+  if (!language) return undefined;
+  if (SANDBOX_LANGUAGES.has(language as SandboxLanguage)) return language as SandboxLanguage;
+  // Backward-compatible mapping for DTO union values ('typescript' | 'json') handled by the JS generator/explainer.
+  if (language === 'typescript' || language === 'json') return 'javascript';
+  throw new BadRequestException(
+    `Unsupported sandbox language "${language}". Supported: javascript, typescript, json, python, sql, html`,
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  DTOs  (v3 Flow Studio)                                             */
 /* ------------------------------------------------------------------ */
-
-class FlowGenerateDto {
-  @IsString()
-  description: string;
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsString()
-  trigger?: string;
-  @IsOptional()
-  @IsObject()
-  context?: Record<string, unknown>;
-}
-
-class FlowCreateDto {
-  @IsString()
-  name: string;
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsString()
-  description?: string;
-  @IsArray()
-  nodes: Array<Record<string, unknown>>;
-  @IsArray()
-  edges: Array<Record<string, unknown>>;
-  @IsOptional()
-  @IsObject()
-  trigger?: Record<string, unknown>;
-  @IsOptional()
-  @IsBoolean()
-  isActive?: boolean;
-}
-
-class FlowUpdateDto {
-  @IsOptional()
-  @IsString()
-  name?: string;
-  @IsOptional()
-  @IsString()
-  description?: string;
-  @IsOptional()
-  @IsArray()
-  nodes?: Array<Record<string, unknown>>;
-  @IsOptional()
-  @IsArray()
-  edges?: Array<Record<string, unknown>>;
-  @IsOptional()
-  @IsObject()
-  trigger?: Record<string, unknown>;
-}
 
 class FlowApplyTemplateDto {
   @IsString()
@@ -1613,122 +1574,6 @@ class FlowApplyTemplateDto {
   @IsOptional()
   @IsObject()
   parameters?: Record<string, unknown>;
-}
-
-/* ------------------------------------------------------------------ */
-/*  DTOs  (v3 External Connectors)                                     */
-/* ------------------------------------------------------------------ */
-
-/* ------------------------------------------------------------------ */
-/*  DTOs  (v3 Phone Agent)                                             */
-/* ------------------------------------------------------------------ */
-
-class PhoneCallDto {
-  @IsString()
-  phoneNumber: string;
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsString()
-  script?: string;
-  @IsOptional()
-  @IsObject()
-  context?: Record<string, unknown>;
-  @IsOptional()
-  @IsBoolean()
-  record?: boolean;
-}
-
-class PhoneScriptDto {
-  @IsString()
-  objective: string;
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsIn(['professional', 'friendly', 'urgent', 'casual'])
-  tone?: 'professional' | 'friendly' | 'urgent' | 'casual';
-  @IsOptional()
-  @IsObject()
-  context?: Record<string, unknown>;
-}
-
-class PhoneAnalyzeDto {
-  @IsString()
-  transcript: string;
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsString()
-  objective?: string;
-}
-
-/* ------------------------------------------------------------------ */
-/*  DTOs  (v3 Document Intelligence)                                   */
-/* ------------------------------------------------------------------ */
-
-class DocumentAskDto {
-  @IsString()
-  question: string;
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsArray()
-  documentIds?: string[];
-  @IsOptional()
-  @IsObject()
-  filters?: Record<string, unknown>;
-}
-
-class DocumentExtractDto {
-  @IsString()
-  documentId: string;
-  @IsString()
-  businessId: string;
-  @IsObject()
-  schema: Record<string, unknown>;
-  @IsOptional()
-  @IsString()
-  prompt?: string;
-}
-
-class DocumentCompareDto {
-  @IsString()
-  documentIdA: string;
-  @IsString()
-  documentIdB: string;
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsArray()
-  aspects?: string[];
-}
-
-/* ------------------------------------------------------------------ */
-/*  DTOs  (v3 Self-Evolution)                                          */
-/* ------------------------------------------------------------------ */
-
-class EvolutionTuneDto {
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsIn(['global', 'module', 'user'])
-  scope?: 'global' | 'module' | 'user';
-  @IsOptional()
-  @IsString()
-  targetModule?: string;
-  @IsOptional()
-  @IsBoolean()
-  force?: boolean;
-}
-
-class EvolutionExplainDto {
-  @IsString()
-  decisionId: string;
-  @IsString()
-  businessId: string;
-  @IsOptional()
-  @IsIn(['summary', 'full', 'technical'])
-  detail?: 'summary' | 'full' | 'technical';
 }
 
 /* ------------------------------------------------------------------ */
@@ -1745,15 +1590,16 @@ class EvolutionExplainDto {
  * so a member of A sending the JSON body `{businessId: A}` with `?businessId=B`
  * passed the guard for A and the handler acted on B. Every handler that reads
  * the tenant from the request now takes `@GuardedBusinessId()`, the resolver
- * the guard ran (the R0-34 pattern in key-cortex-audit.controller.ts); the two
- * multipart handlers also go through `multipartTenant`. A handler that reads
- * `dto.businessId` from a whole JSON `@Body()` reads the field the guard
- * resolves first on these paths, so a non-empty string there is the tenant the
- * guard checked, but only because its DTO is a class that validates businessId
- * as a string. A `@Body()` typed `Dto & { businessId }` is emitted as `Object`,
- * which the global ValidationPipe skips, so a non-string businessId (which the
- * guard skips) reached the service raw (review ST-2): PATCH autonomy-profile
- * takes its class DTO and @GuardedBusinessId() now.
+ * the guard ran (the R0-34 pattern in key-cortex-audit.controller.ts); the
+ * multipart handler (`voice/listen`; `documents` retired in P446) also goes
+ * through `multipartTenant`. A handler that reads `dto.businessId` from a whole
+ * JSON `@Body()` reads the field the guard resolves first on these paths, so a
+ * non-empty string there is the tenant the guard checked, but only because its
+ * DTO is a class that validates businessId as a string. A `@Body()` typed
+ * `Dto & { businessId }` is emitted as `Object`, which the global ValidationPipe
+ * skips, so a non-string businessId (which the guard skips) reached the service
+ * raw (review ST-2): PATCH autonomy-profile takes its class DTO and
+ * @GuardedBusinessId() now.
  *
  * Review ST-1: the session services read the Redis entry
  * `cortex:session:<id>` before the database and check no tenant there (the
@@ -1792,12 +1638,12 @@ export class KeyCortexController {
     private readonly insight: KeyCortexInsightService,
     private readonly monitorV2: KeyCortexMonitorV2Service,
 
-    // -- v3 Phase 3 & 4 Services --
-    @Inject(KeyCortexSandboxService) private readonly sandbox: any,
-    @Inject(KeyCortexFlowStudioService) private readonly flowStudio: any,
-    @Inject(KeyCortexEvolutionService) private readonly evolution: any,
-    @Inject(KeyCortexPhoneService) private readonly phone: any,
-    @Inject(KeyCortexDocumentService) private readonly document: any,
+    // -- v3 Phase 3 & 4 Services (P446: strongly typed; _phone/_document slots kept for positional spec constructors) --
+    @Inject(KeyCortexSandboxService) private readonly sandbox: KeyCortexSandboxService,
+    @Inject(KeyCortexFlowStudioService) private readonly flowStudio: KeyCortexFlowStudioService,
+    @Inject(KeyCortexEvolutionService) private readonly evolution: KeyCortexEvolutionService,
+    @Inject(KeyCortexPhoneService) private readonly _phone: KeyCortexPhoneService,
+    @Inject(KeyCortexDocumentService) private readonly _document: KeyCortexDocumentService,
 
     // -- Phase D: Learning & Metacognition --
     private readonly learning: KeyCortexLearningService,
@@ -3484,13 +3330,15 @@ export class KeyCortexController {
       throw new BadRequestException('description is required');
     }
 
+    const language = toSandboxLanguage(dto.language);
     try {
       return await this.sandbox.generate(dto.description, {
-        language: dto.language,
+        language,
         context: dto.context,
         businessId: dto.businessId,
       });
     } catch (err: any) {
+      if (err instanceof HttpException) throw err;
       this.logger.error(`Sandbox generate error: ${err.message}`, err.stack);
       throw new ServiceUnavailableException('Code generation failed');
     }
@@ -3619,13 +3467,14 @@ export class KeyCortexController {
       throw new BadRequestException('code is required');
     }
 
+    const language = toSandboxLanguage(dto.language);
     try {
       return await this.sandbox.explain(dto.code, {
-        language: dto.language,
-        detail: dto.detail ?? 'detailed',
+        language,
         businessId: dto.businessId,
       });
     } catch (err: any) {
+      if (err instanceof HttpException) throw err;
       this.logger.error(`Sandbox explain error: ${err.message}`, err.stack);
       throw new ServiceUnavailableException('Code explanation failed');
     }
@@ -3635,108 +3484,14 @@ export class KeyCortexController {
   /*  v3 -- FLOW STUDIO  (Workflow Management)                          */
   /* ═══════════════════════════════════════════════════════════════════ */
 
-  /**
-   * POST /api/v1/cortex/flows/generate
-   * Generate a flow from a natural language description.
-   */
-  @Post('flows/generate')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async flowGenerate(
-    @Body() dto: FlowGenerateDto,
-  ): Promise<{
-    flow: Record<string, unknown>;
-    nodes: Array<Record<string, unknown>>;
-    edges: Array<Record<string, unknown>>;
-  }> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!dto.description?.trim()) {
-      throw new BadRequestException('description is required');
-    }
-
-    try {
-      return await this.flowStudio.generate(dto.description, {
-        businessId: dto.businessId,
-        trigger: dto.trigger,
-        context: dto.context,
-      });
-    } catch (err: any) {
-      this.logger.error(`Flow generate error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Flow generation failed');
-    }
-  }
-
-  /**
-   * POST /api/v1/cortex/flows
-   * Create a new flow.
-   */
-  @Post('flows')
-  @HttpCode(HttpStatus.CREATED)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async flowCreate(
-    @Body() dto: FlowCreateDto,
-  ): Promise<Record<string, unknown>> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!dto.name?.trim()) {
-      throw new BadRequestException('name is required');
-    }
-    if (!dto.nodes || dto.nodes.length === 0) {
-      throw new BadRequestException('nodes array is required');
-    }
-
-    try {
-      return await this.flowStudio.create(dto.businessId, {
-        name: dto.name,
-        description: dto.description,
-        nodes: dto.nodes,
-        edges: dto.edges,
-        trigger: dto.trigger,
-        isActive: dto.isActive ?? false,
-      });
-    } catch (err: any) {
-      this.logger.error(`Flow create error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Flow creation failed');
-    }
-  }
-
-  /**
-   * GET /api/v1/cortex/flows
-   * List all flows for a business.
-   */
-  @Get('flows')
-  @HttpCode(HttpStatus.OK)
-  async flowList(
-    @GuardedBusinessId() businessId: string,
-    @Query('status') status?: string,
-  ): Promise<{
-    flows: Array<Record<string, unknown>>;
-  }> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.flowStudio.list(businessId, { status });
-    } catch (err: any) {
-      this.logger.error(`Flow list error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Unable to list flows');
-    }
-  }
-
   /*
-   * R0-13g-KEY-FLOWS-ROUTES: GET flows/templates and flows/nodes are declared
-   * before GET flows/:id. Express answers with the first route that matches, so
-   * while they sat below it flowGet answered them as flow 'templates' and
-   * 'nodes' (src/core/config/route-shadowing.spec.ts keeps the order). Both run
-   * behind the class guards, as flowGet does, and read no tenant and no actor:
-   * they answer the flow studio's built-in catalogues, which are the same for
-   * every tenant (test/key-cortex-flows-routes.integration.test.ts).
+   * R0-13g-KEY-FLOWS-ROUTES & P446 (D-342 Phase 1.5): GET flows/templates and
+   * flows/nodes run behind the class guards (AuthGuard, BusinessGuard) and read
+   * no tenant and no actor: they answer the flow studio's built-in catalogues,
+   * which are the same for every tenant (test/key-cortex-flows-routes.integration.test.ts).
+   * The dead CRUD/generate routes (flowGenerate, flowCreate, flowList, flowGet,
+   * flowUpdate, flowDelete, flowToggle) called missing methods on
+   * KeyCortexFlowStudioService and were retired in P446.
    */
 
   /**
@@ -3755,9 +3510,8 @@ export class KeyCortexController {
     if (category !== undefined && typeof category !== 'string') {
       throw new BadRequestException('category must be a single string');
     }
-    const studio: KeyCortexFlowStudioService = this.flowStudio;
     try {
-      const templates = studio.getTemplates();
+      const templates = this.flowStudio.getTemplates();
       const wanted = category?.trim().toLowerCase();
       return { templates: wanted ? templates.filter((t) => t.category.toLowerCase() === wanted) : templates };
     } catch (err: any) {
@@ -3773,85 +3527,11 @@ export class KeyCortexController {
   @Get('flows/nodes')
   @HttpCode(HttpStatus.OK)
   async flowNodes(): Promise<{ nodes: NodeRegistryEntry[] }> {
-    const studio: KeyCortexFlowStudioService = this.flowStudio;
     try {
-      return { nodes: studio.getNodeRegistry() };
+      return { nodes: this.flowStudio.getNodeRegistry() };
     } catch (err: any) {
       this.logger.error(`Flow nodes error: ${err.message}`, err.stack);
       throw new ServiceUnavailableException('Unable to retrieve node registry');
-    }
-  }
-
-  /**
-   * GET /api/v1/cortex/flows/:id
-   * Get a single flow by ID.
-   */
-  @Get('flows/:id')
-  @HttpCode(HttpStatus.OK)
-  async flowGet(
-    @Param('id') flowId: string,
-    @GuardedBusinessId() businessId?: string,
-  ): Promise<Record<string, unknown>> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.flowStudio.get(flowId, businessId);
-    } catch (err: any) {
-      this.logger.error(`Flow get error: ${err.message}`, err.stack);
-      if (err instanceof NotFoundException) throw err;
-      throw new ServiceUnavailableException('Unable to retrieve flow');
-    }
-  }
-
-  /**
-   * PUT /api/v1/cortex/flows/:id
-   * Update an existing flow.
-   */
-  @Put('flows/:id')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async flowUpdate(
-    @Param('id') flowId: string,
-    @Body() dto: FlowUpdateDto,
-    @GuardedBusinessId() businessId?: string,
-  ): Promise<Record<string, unknown>> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.flowStudio.update(flowId, businessId, dto);
-    } catch (err: any) {
-      this.logger.error(`Flow update error: ${err.message}`, err.stack);
-      if (err instanceof NotFoundException) throw err;
-      throw new ServiceUnavailableException('Flow update failed');
-    }
-  }
-
-  /**
-   * DELETE /api/v1/cortex/flows/:id
-   * Delete a flow.
-   */
-  @Delete('flows/:id')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async flowDelete(
-    @Param('id') flowId: string,
-    @GuardedBusinessId() businessId?: string,
-  ): Promise<void> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      await this.flowStudio.delete(flowId, businessId);
-    } catch (err: any) {
-      this.logger.error(`Flow delete error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Flow deletion failed');
     }
   }
 
@@ -3961,7 +3641,7 @@ export class KeyCortexController {
       return refuse(new ServiceUnavailableException(reason), reason);
     }
     const resolve = (engine.resolveParameters as FlowParameterResolver).bind(this.flowStudio);
-    for (const node of (flow.nodes ?? []) as Array<{ id?: unknown; type?: unknown; data?: Record<string, unknown> }>) {
+    for (const node of (flow.nodes ?? []) as unknown as Array<{ id?: unknown; type?: unknown; data?: Record<string, unknown> }>) {
       const effect = cortexFlowNodeEffect(node);
       if (!effect) continue;
       let refusal: string | null = null;
@@ -4036,32 +3716,6 @@ export class KeyCortexController {
   }
 
   /**
-   * POST /api/v1/cortex/flows/:id/toggle
-   * Activate or deactivate a flow.
-   */
-  @Post('flows/:id/toggle')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async flowToggle(
-    @Param('id') flowId: string,
-    @Body() dto: { active: boolean },
-    @GuardedBusinessId() businessId?: string,
-  ): Promise<{ flowId: string; active: boolean }> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      await this.flowStudio.toggle(flowId, businessId, dto.active);
-      return { flowId, active: dto.active };
-    } catch (err: any) {
-      this.logger.error(`Flow toggle error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Flow toggle failed');
-    }
-  }
-
-  /**
    * POST /api/v1/cortex/flows/apply-template
    * Apply a template to create a new flow.
    */
@@ -4071,7 +3725,7 @@ export class KeyCortexController {
   @RequireModuleScope('ai', 'write')
   async flowApplyTemplate(
     @Body() dto: FlowApplyTemplateDto,
-  ): Promise<Record<string, unknown>> {
+  ): Promise<FlowDefinition> {
     if (!dto.businessId) {
       throw new BadRequestException('businessId is required');
     }
@@ -4088,526 +3742,25 @@ export class KeyCortexController {
         dto.businessId,
         {
           name: dto.name,
-          parameters: dto.parameters,
+          parameterOverrides: dto.parameters,
         },
       );
     } catch (err: any) {
+      if (err instanceof HttpException) throw err;
       this.logger.error(`Flow apply template error: ${err.message}`, err.stack);
       throw new ServiceUnavailableException('Template application failed');
     }
   }
 
   /* ═══════════════════════════════════════════════════════════════════ */
-  /*  v3 -- PHONE AGENT  (Voice Calls)                                  */
-  /* ═══════════════════════════════════════════════════════════════════ */
-
-  /**
-   * POST /api/v1/cortex/phone/call
-   * Make a phone call.
-   */
-  @Post('phone/call')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async phoneCall(
-    @Body() dto: PhoneCallDto,
-  ): Promise<{
-    callId: string;
-    status: string;
-    startedAt: string;
-  }> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!dto.phoneNumber?.trim()) {
-      throw new BadRequestException('phoneNumber is required');
-    }
-
-    try {
-      return await this.phone.call(dto.phoneNumber, dto.businessId, {
-        script: dto.script,
-        context: dto.context,
-        record: dto.record ?? false,
-      });
-    } catch (err: any) {
-      this.logger.error(`Phone call error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Failed to initiate call');
-    }
-  }
-
-  /**
-   * GET /api/v1/cortex/phone/history
-   * Get call history.
-   */
-  @Get('phone/history')
-  @HttpCode(HttpStatus.OK)
-  async phoneHistory(
-    @GuardedBusinessId() businessId: string,
-    @Query('limit') limit?: number,
-    @Query('status') status?: string,
-  ): Promise<{
-    calls: Array<Record<string, unknown>>;
-  }> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.phone.getHistory(businessId, {
-        limit: limit ? Number(limit) : 20,
-        status,
-      });
-    } catch (err: any) {
-      this.logger.error(`Phone history error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Unable to retrieve call history');
-    }
-  }
-
-  /**
-   * POST /api/v1/cortex/phone/script
-   * Generate a call script.
-   */
-  @Post('phone/script')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async phoneScript(
-    @Body() dto: PhoneScriptDto,
-  ): Promise<{
-    script: string;
-    talkingPoints: string[];
-    estimatedDuration: number;
-  }> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!dto.objective?.trim()) {
-      throw new BadRequestException('objective is required');
-    }
-
-    try {
-      return await this.phone.generateScript(dto.objective, dto.businessId, {
-        tone: dto.tone ?? 'professional',
-        context: dto.context,
-      });
-    } catch (err: any) {
-      this.logger.error(`Phone script error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Script generation failed');
-    }
-  }
-
-  /**
-   * POST /api/v1/cortex/phone/analyze
-   * Analyze a call transcript.
-   */
-  @Post('phone/analyze')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async phoneAnalyze(
-    @Body() dto: PhoneAnalyzeDto,
-  ): Promise<{
-    sentiment: string;
-    outcomes: Array<Record<string, unknown>>;
-    summary: string;
-    followUps: string[];
-  }> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!dto.transcript?.trim()) {
-      throw new BadRequestException('transcript is required');
-    }
-
-    try {
-      return await this.phone.analyzeTranscript(
-        dto.transcript,
-        dto.businessId,
-        { objective: dto.objective },
-      );
-    } catch (err: any) {
-      this.logger.error(`Phone analyze error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Transcript analysis failed');
-    }
-  }
-
-  /**
-   * GET /api/v1/cortex/phone/status
-   * Get phone service status.
-   */
-  @Get('phone/status')
-  @HttpCode(HttpStatus.OK)
-  async phoneStatus(
-    @GuardedBusinessId() businessId?: string,
-  ): Promise<{
-    available: boolean;
-    provider: string;
-    region: string;
-    capabilities: string[];
-  }> {
-    // BusinessGuard refuses a request naming no tenant; SUPER_ADMIN, whom it admits
-    // without one, is refused here rather than handing the service `undefined`.
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-    try {
-      return await this.phone.getStatus(businessId);
-    } catch (err: any) {
-      this.logger.error(`Phone status error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Unable to retrieve phone status');
-    }
-  }
-
-  /* ═══════════════════════════════════════════════════════════════════ */
-  /*  v3 -- DOCUMENT INTELLIGENCE  (RAG & Extraction)                   */
-  /* ═══════════════════════════════════════════════════════════════════ */
-
-  /**
-   * POST /api/v1/cortex/documents
-   * Upload a document. The tenant is the one BusinessGuard checked (path and
-   * query; see multipartTenant), never a multipart field: this handler used to
-   * prefer `body.businessId`, a field multer parses after the guard ran.
-   */
-  @Post('documents')
-  @HttpCode(HttpStatus.CREATED)
-  @UseInterceptors(FileInterceptor('file'))
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async documentUpload(
-    @UploadedFile() file: Express.Multer.File,
-    @Body() body: { metadata?: Record<string, unknown> },
-    @GuardedBusinessId() resolvedBusinessId?: string,
-    @Req() req?: BusinessGuardedRequest,
-  ): Promise<{
-    documentId: string;
-    status: string;
-    uploadedAt: string;
-  }> {
-    const businessId = multipartTenant(resolvedBusinessId, req);
-    if (!businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!file) {
-      throw new BadRequestException('file is required (field name: file)');
-    }
-
-    try {
-      return await this.document.upload(file.buffer, file.originalname, file.mimetype, businessId, {
-        metadata: body.metadata,
-      });
-    } catch (err: any) {
-      this.logger.error(`Document upload error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Document upload failed');
-    }
-  }
-
-  /**
-   * GET /api/v1/cortex/documents
-   * List documents for a business.
-   */
-  @Get('documents')
-  @HttpCode(HttpStatus.OK)
-  async documentList(
-    @GuardedBusinessId() businessId: string,
-    @Query('type') type?: string,
-    @Query('limit') limit?: number,
-  ): Promise<{
-    documents: Array<Record<string, unknown>>;
-  }> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.document.list(businessId, {
-        type,
-        limit: limit ? Number(limit) : 50,
-      });
-    } catch (err: any) {
-      this.logger.error(`Document list error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Unable to list documents');
-    }
-  }
-
-  /**
-   * GET /api/v1/cortex/documents/:id
-   * Get a single document.
-   */
-  @Get('documents/:id')
-  @HttpCode(HttpStatus.OK)
-  async documentGet(
-    @Param('id') documentId: string,
-    @GuardedBusinessId() businessId?: string,
-  ): Promise<Record<string, unknown>> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.document.get(documentId, businessId);
-    } catch (err: any) {
-      this.logger.error(`Document get error: ${err.message}`, err.stack);
-      if (err instanceof NotFoundException) throw err;
-      throw new ServiceUnavailableException('Unable to retrieve document');
-    }
-  }
-
-  /**
-   * DELETE /api/v1/cortex/documents/:id
-   * Delete a document.
-   */
-  @Delete('documents/:id')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async documentDelete(
-    @Param('id') documentId: string,
-    @GuardedBusinessId() businessId?: string,
-  ): Promise<void> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      await this.document.delete(documentId, businessId);
-    } catch (err: any) {
-      this.logger.error(`Document delete error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Document deletion failed');
-    }
-  }
-
-  /**
-   * POST /api/v1/cortex/documents/ask
-   * Ask a question across documents (RAG).
-   */
-  @Post('documents/ask')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async documentAsk(
-    @Body() dto: DocumentAskDto,
-  ): Promise<{
-    answer: string;
-    sources: Array<{
-      documentId: string;
-      documentName: string;
-      chunks: Array<{ text: string; score: number }>;
-    }>;
-    confidence: number;
-  }> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!dto.question?.trim()) {
-      throw new BadRequestException('question is required');
-    }
-
-    try {
-      return await this.document.ask(dto.question, dto.businessId, {
-        documentIds: dto.documentIds,
-        filters: dto.filters,
-      });
-    } catch (err: any) {
-      this.logger.error(`Document ask error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Document question failed');
-    }
-  }
-
-  /**
-   * POST /api/v1/cortex/documents/extract
-   * Extract structured data from a document.
-   */
-  @Post('documents/extract')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async documentExtract(
-    @Body() dto: DocumentExtractDto,
-  ): Promise<{
-    documentId: string;
-    extracted: Record<string, unknown>;
-    confidence: number;
-  }> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!dto.documentId) {
-      throw new BadRequestException('documentId is required');
-    }
-    if (!dto.schema || Object.keys(dto.schema).length === 0) {
-      throw new BadRequestException('schema is required');
-    }
-
-    try {
-      return await this.document.extract(dto.documentId, dto.businessId, {
-        schema: dto.schema,
-        prompt: dto.prompt,
-      });
-    } catch (err: any) {
-      this.logger.error(`Document extract error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Document extraction failed');
-    }
-  }
-
-  /**
-   * POST /api/v1/cortex/documents/compare
-   * Compare two documents.
-   */
-  @Post('documents/compare')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async documentCompare(
-    @Body() dto: DocumentCompareDto,
-  ): Promise<{
-    similarities: Array<Record<string, unknown>>;
-    differences: Array<Record<string, unknown>>;
-    summary: string;
-  }> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-    if (!dto.documentIdA) {
-      throw new BadRequestException('documentIdA is required');
-    }
-    if (!dto.documentIdB) {
-      throw new BadRequestException('documentIdB is required');
-    }
-
-    try {
-      return await this.document.compare(
-        dto.documentIdA,
-        dto.documentIdB,
-        dto.businessId,
-        { aspects: dto.aspects },
-      );
-    } catch (err: any) {
-      this.logger.error(`Document compare error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Document comparison failed');
-    }
-  }
-
-  /* ═══════════════════════════════════════════════════════════════════ */
   /*  v3 -- SELF-EVOLUTION  (Adaptive Learning & Tuning)                */
   /* ═══════════════════════════════════════════════════════════════════ */
-
-  /**
-   * GET /api/v1/cortex/evolution/profile
-   * Get the authenticated user's preference profile for a business (a
-   * `?userId` naming another member is ignored, R0-09c).
+  /*
+   * P446 (D-342 Phase 1.5): the dead v3 phone/* (5 routes), documents/*
+   * (7 routes), and evolution/{profile,patterns,tune,report} (4 routes)
+   * handlers called missing service methods hidden by `: any` injections and
+   * have been retired. Live Twilio voice routes live in PhoneVoiceController.
    */
-  @Get('evolution/profile')
-  @HttpCode(HttpStatus.OK)
-  async evolutionProfile(
-    @GuardedBusinessId() businessId: string,
-    @CurrentUser() user?: AuthenticatedUser,
-  ): Promise<{
-    profile: Record<string, unknown>;
-    generatedAt: string;
-  }> {
-    const userId = requestActorId(user);
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.evolution.getProfile(businessId, { userId });
-    } catch (err: any) {
-      this.logger.error(`Evolution profile error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Unable to retrieve preference profile');
-    }
-  }
-
-  /**
-   * GET /api/v1/cortex/evolution/patterns
-   * Get detected usage patterns.
-   */
-  @Get('evolution/patterns')
-  @HttpCode(HttpStatus.OK)
-  async evolutionPatterns(
-    @GuardedBusinessId() businessId: string,
-    @Query('module') moduleName?: string,
-    @Query('timeRange') timeRange?: string,
-  ): Promise<{
-    patterns: Array<{
-      type: string;
-      description: string;
-      frequency: number;
-      confidence: number;
-    }>;
-    generatedAt: string;
-  }> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.evolution.getPatterns(businessId, {
-        module: moduleName,
-        timeRange,
-      });
-    } catch (err: any) {
-      this.logger.error(`Evolution patterns error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Unable to retrieve patterns');
-    }
-  }
-
-  /**
-   * POST /api/v1/cortex/evolution/tune
-   * Trigger self-tuning.
-   */
-  @Post('evolution/tune')
-  @HttpCode(HttpStatus.OK)
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('ai', 'write')
-  async evolutionTune(
-    @Body() dto: EvolutionTuneDto,
-  ): Promise<{
-    tuned: boolean;
-    scope: string;
-    adjustments: Array<Record<string, unknown>>;
-    appliedAt: string;
-  }> {
-    if (!dto.businessId) {
-      throw new BadRequestException('businessId is required');
-    }
-
-    try {
-      return await this.evolution.tune(dto.businessId, {
-        scope: dto.scope ?? 'global',
-        targetModule: dto.targetModule,
-        force: dto.force ?? false,
-      });
-    } catch (err: any) {
-      this.logger.error(`Evolution tune error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Self-tuning failed');
-    }
-  }
-
-  /**
-   * GET /api/v1/cortex/evolution/report
-   * Get the learning report.
-   */
-  @Get('evolution/report')
-  @HttpCode(HttpStatus.OK)
-  async evolutionReport(
-    @GuardedBusinessId() businessId: string,
-    @Query('period') period?: string,
-  ): Promise<{
-    report: Record<string, unknown>;
-    generatedAt: string;
-  }> {
-    if (!businessId) {
-      throw new BadRequestException('businessId query parameter is required');
-    }
-
-    try {
-      return await this.evolution.getReport(businessId, { period });
-    } catch (err: any) {
-      this.logger.error(`Evolution report error: ${err.message}`, err.stack);
-      throw new ServiceUnavailableException('Unable to generate learning report');
-    }
-  }
 
   /**
    * GET /api/v1/cortex/evolution/decision
@@ -4622,11 +3775,7 @@ export class KeyCortexController {
     // FU-KEY-GENOME-READS-RESIDUAL (D-235): explained for the reader (a finance or sales decision does not exist for a
     // reader without revenue read).
     @CortexMember() viewer?: CortexMemberAuthority,
-  ): Promise<{
-    explanation: string;
-    factors: Array<{ name: string; weight: number; value: unknown }>;
-    confidence: number;
-  }> {
+  ): Promise<DecisionExplanation> {
     if (!businessId) {
       throw new BadRequestException('businessId query parameter is required');
     }

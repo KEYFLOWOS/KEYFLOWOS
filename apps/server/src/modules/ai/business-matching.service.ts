@@ -1,6 +1,7 @@
-import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from './ai-usage.service';
+import { LISTED_BUSINESS, LIVE_PRODUCT, LIVE_SERVICE } from '../community/community-listing';
 
 export interface MatchResult {
   businessId: string;
@@ -445,7 +446,8 @@ export class BusinessMatchingService {
 
     const targetIds = rows.map((r) => r.targetBusinessId);
     const targets = await this.prisma.client.business.findMany({
-      where: { id: { in: targetIds }, deletedAt: null },
+      // V1-AR-ACCESS-2 (D-376): a stored match is shown only while its business is listed and live.
+      where: { id: { in: targetIds }, ...LISTED_BUSINESS },
       select: {
         id: true, name: true, slug: true, logoUrl: true,
         headline: true, bio: true, industry: true, skills: true,
@@ -454,12 +456,13 @@ export class BusinessMatchingService {
         preferredProjectTypes: true, budgetFit: true,
         positioningStatement: true, profileCompleteness: true,
         products: {
-          where: { isActive: true },
+          where: { ...LIVE_PRODUCT },
           select: { id: true, name: true, price: true, currency: true, category: true },
           take: 3,
           orderBy: { createdAt: 'desc' },
         },
         services: {
+          where: { ...LIVE_SERVICE },
           select: { id: true, name: true, price: true },
           take: 3,
           orderBy: { createdAt: 'desc' },
@@ -534,7 +537,8 @@ export class BusinessMatchingService {
     const candidates = await this.prisma.client.business.findMany({
       where: {
         id: { notIn: [businessId, ...dismissedIds] },
-        deletedAt: null,
+        // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
+        ...LISTED_BUSINESS,
         profileCompleteness: { gte: 20 },
       },
       select: {
@@ -545,12 +549,13 @@ export class BusinessMatchingService {
         preferredProjectTypes: true, budgetFit: true,
         positioningStatement: true, profileCompleteness: true,
         products: {
-          where: { isActive: true },
+          where: { ...LIVE_PRODUCT },
           select: { id: true, name: true, price: true, currency: true, category: true },
           take: 3,
           orderBy: { createdAt: 'desc' },
         },
         services: {
+          where: { ...LIVE_SERVICE },
           select: { id: true, name: true, price: true },
           take: 3,
           orderBy: { createdAt: 'desc' },
@@ -737,13 +742,6 @@ export class BusinessMatchingService {
     const goal = options?.goal ?? 'introduce';
     const source = options?.source ?? 'message_modal';
 
-    void this.recordSuggestionEvent(fromBusinessId, {
-      eventType: 'INTRO_DRAFT_GENERATED',
-      source,
-      targetBusinessId: toBusinessId,
-      metadata: { goal },
-    });
-
     const [from, to] = await Promise.all([
       this.prisma.client.business.findUnique({
         where: { id: fromBusinessId },
@@ -753,19 +751,19 @@ export class BusinessMatchingService {
           preferredProjectTypes: true, positioningStatement: true,
         },
       }),
-      this.prisma.client.business.findUnique({
-        where: { id: toBusinessId },
+      this.prisma.client.business.findFirst({
+        where: { id: toBusinessId, deletedAt: null },
         select: {
           id: true, name: true, industry: true, skills: true, headline: true,
           tagline: true, businessStage: true, city: true, country: true,
           preferredProjectTypes: true, positioningStatement: true,
-          acceptingWork: true, currentCapacity: true,
+          acceptingWork: true, currentCapacity: true, publicListing: true,
         },
       }),
     ]);
 
     if (!from || !to) {
-      throw new Error('Business not found');
+      throw new NotFoundException('Business not found');
     }
 
     let priorInteractions = 0;
@@ -781,6 +779,23 @@ export class BusinessMatchingService {
     } catch (err: any) {
         this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
       }
+    // V1-AR-ACCESS-2 (D-376, D-377): a draft to a business that is not in the
+    // public listing needs a message from that business to the caller;
+    // otherwise the answer is the 404 of an unknown business, and nothing is
+    // recorded or built.
+    if (!to.publicListing) {
+      const inbound = await this.prisma.client.businessMessage.count({
+        where: { fromBusinessId: toBusinessId, toBusinessId: fromBusinessId },
+      });
+      if (inbound === 0) throw new NotFoundException('Business not found');
+    }
+
+    void this.recordSuggestionEvent(fromBusinessId, {
+      eventType: 'INTRO_DRAFT_GENERATED',
+      source,
+      targetBusinessId: toBusinessId,
+      metadata: { goal },
+    });
 
     const sourceSkills = new Set(from.skills.map((s) => s.toLowerCase()));
     const sharedSkills = to.skills.filter((s) => sourceSkills.has(s.toLowerCase())).slice(0, 3);
@@ -872,7 +887,8 @@ export class BusinessMatchingService {
     const candidates = await this.prisma.client.business.findMany({
       where: {
         id: { not: businessId },
-        deletedAt: null,
+        // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
+        ...LISTED_BUSINESS,
         acceptingWork: true,
         profileCompleteness: { gte: 20 },
         ...(orFilters.length > 0 ? { OR: orFilters } : {}),
@@ -884,8 +900,8 @@ export class BusinessMatchingService {
         acceptingWork: true, currentCapacity: true, leadTime: true,
         preferredProjectTypes: true, budgetFit: true,
         positioningStatement: true, profileCompleteness: true,
-        products: { where: { isActive: true }, select: { id: true, name: true, price: true, currency: true, category: true }, take: 3, orderBy: { createdAt: 'desc' } },
-        services: { select: { id: true, name: true, price: true }, take: 3, orderBy: { createdAt: 'desc' } },
+        products: { where: { ...LIVE_PRODUCT }, select: { id: true, name: true, price: true, currency: true, category: true }, take: 3, orderBy: { createdAt: 'desc' } },
+        services: { where: { ...LIVE_SERVICE }, select: { id: true, name: true, price: true }, take: 3, orderBy: { createdAt: 'desc' } },
         _count: { select: { communityPosts: true, cohortMembers: true, networkConnectionsTo: true } },
       },
       take: 50,

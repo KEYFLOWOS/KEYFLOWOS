@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/module-launcher-sheet";
 import type { NavItem, NavSection } from "@/lib/nav-config";
 import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperationsAccess } from "./operations-nav";
+import { sectionsForKey } from "./key-nav";
+import { useKeyEnabled } from "@/hooks/use-key-enabled";
 
 interface MobileBottomNavV2Props {
   pathname: string;
@@ -80,7 +82,8 @@ export function MobileBottomNavV2({
   // W7-WEB-OPS-SCOPE (D-40): the launcher lists no Purchasing entry for a member the server refuses operations.
   const operationsAccess = useOperationsAccess();
   const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
-  const visibleBuildSections = sectionsForOperationsAccess(buildSectionsIn, operationsAccess);
+  const { enabled: keyEnabled } = useKeyEnabled();
+  const visibleBuildSections = sectionsForKey(sectionsForOperationsAccess(buildSectionsIn, operationsAccess), keyEnabled);
   const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
 
   // The module launcher still opens from its gesture and its shortcut (kf:open-module-launcher).

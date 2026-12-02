@@ -53,6 +53,12 @@
 #                             the dump is created 0600 whatever the umask
 #   DEPLOY_REEXEC             set by this script when it re-runs the ref's own
 #                             deploy.sh after a checkout; not for typing
+#   DEPLOY_EXPECT_SHA=<sha>   the full 40-character commit this deploy must be.
+#                             If the fetched ref (or, with no ref, the checkout)
+#                             is any other commit, refuse before the backup, the
+#                             build and the restart. scripts/deploy-by-key.sh
+#                             sets it to the commit the owner approved, so a
+#                             main that moved after the approval is not shipped.
 #
 set -euo pipefail
 
@@ -70,6 +76,23 @@ REF="${1:-}"
 
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 die() { printf '\n\033[31mFAILED: %s\033[0m\n' "$*" >&2; exit 1; }
+
+# DEPLOY_EXPECT_SHA: the one commit this run may deploy (empty: no constraint).
+# Called twice. After the fetch, before the checkout, so a ref that moved is
+# refused with the box's checkout untouched. And once the commit to build is
+# known, which is the call every path reaches: a run with no ref, and the
+# re-run of the ref's own copy (DEPLOY_REEXEC) started by an older copy that
+# has no such check. The variable is inherited across that re-run.
+expect_sha_or_die() {
+  local what="$1" got="$2" want="${DEPLOY_EXPECT_SHA:-}"
+  [ -n "$want" ] || return 0
+  local LC_ALL=C
+  [[ "$want" =~ ^[0-9a-f]{40}$ ]] || die "DEPLOY_EXPECT_SHA must be a full 40-character lowercase commit SHA.
+     Nothing was backed up, built or restarted."
+  [ "$got" = "$want" ] || die "$what is ${got:0:12}, but DEPLOY_EXPECT_SHA asks for ${want:0:12}.
+     The ref moved since that commit was chosen (or it was never the head of the ref).
+     Nothing was backed up, built or restarted. Choose the commit again and re-run."
+}
 
 # --- the API's boot rules, for the .env.production preflight ------------------
 #
@@ -323,6 +346,7 @@ if [ -n "$REF" ]; then
   say "Fetching $REF"
   # By name: this is a single-branch clone, so a bare fetch will not find it.
   git fetch origin "$REF" || die "could not fetch $REF"
+  expect_sha_or_die "$REF" "$(git rev-parse FETCH_HEAD)"
   git checkout -B "$REF" FETCH_HEAD || die "could not check out $REF"
 
   # The checkout wrote the ref's scripts/deploy.sh as a new file, but bash
@@ -348,6 +372,7 @@ fi
 
 GIT_COMMIT="$(git rev-parse HEAD)"
 export GIT_COMMIT
+expect_sha_or_die "this checkout" "$GIT_COMMIT"
 say "Deploying ${GIT_COMMIT:0:12} — $(git log -1 --format=%s)"
 
 # --- .env.production preflight -------------------------------------------------

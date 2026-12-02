@@ -242,7 +242,8 @@ export default function DocumentsTab({ businessId }: DocumentsTabProps) {
         return;
       }
 
-      const catRes = await apiGet<DocumentCategory[]>(`/documents/categories?businessId=${businessId}`);
+      // V1-AR-ACCESS-2 (C-9): the business's own counts come from the member route.
+      const catRes = await apiGet<DocumentCategory[]>(`/documents/businesses/${encodeURIComponent(businessId)}/categories`);
       if (catRes.data) setCategories(catRes.data);
       else if (catRes.error) setLoadError(catRes.error);
 

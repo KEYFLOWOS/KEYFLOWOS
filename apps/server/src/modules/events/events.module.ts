@@ -6,9 +6,10 @@ import { AttendeeService } from './attendee.service';
 import { CheckInService } from './check-in.service';
 import { CommerceModule } from '../commerce/commerce.module';
 import { CrmModule } from '../crm/crm.module';
+import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 
 @Module({
-  imports: [forwardRef(() => CommerceModule), forwardRef(() => CrmModule)],
+  imports: [forwardRef(() => CommerceModule), forwardRef(() => CrmModule), SubscriptionsModule],
   controllers: [EventsController],
   providers: [EventsService, TicketTypeService, AttendeeService, CheckInService],
   exports: [EventsService, TicketTypeService, AttendeeService, CheckInService],

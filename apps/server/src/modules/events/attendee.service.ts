@@ -1,9 +1,13 @@
-import { Injectable, Inject, NotFoundException, BadRequestException, ConflictException } from '@nestjs/common';
+import { Injectable, Inject, NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CreateAttendeeDto } from './dto/create-attendee.dto';
 import { UpdateAttendeeDto } from './dto/update-attendee.dto';
 import { CommerceService } from '../commerce/commerce.service';
 import { CrmService } from '../crm/crm.service';
+import { SubscriptionsService } from '../subscriptions/subscriptions.service';
+import { planLimitDenialException } from '../subscriptions/plan-limit.guard';
+import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
+import { rankOf } from '../../core/authority/module-vocabulary';
 
 type PrismaTx = Parameters<Parameters<PrismaService['client']['$transaction']>[0]>[0];
 
@@ -13,7 +17,24 @@ export class AttendeeService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(CommerceService) private readonly commerce: CommerceService,
     @Inject(CrmService) private readonly crm: CrmService,
+    @Inject(SubscriptionsService) private readonly subscriptions: SubscriptionsService,
   ) {}
+
+  /**
+   * V1-AR-ACCESS-2 (C-5): a paid ticket issues a SENT invoice, so registering
+   * it needs what issuing an invoice needs on the invoice routes: the member's
+   * revenue write (ModuleScopeGuard's rule, read by memberModuleLevel) and the
+   * plan's invoice limit (PlanLimitGuard's refusal). Both are checked before
+   * anything is written.
+   */
+  private async assertMayIssueTicketInvoice(businessId: string, actor: ModuleLevelActor) {
+    const level = await memberModuleLevel(this.prisma, businessId, actor, 'revenue');
+    if (rankOf(level) < rankOf('write')) {
+      throw new ForbiddenException('Registering a paid ticket issues an invoice, which needs revenue write access');
+    }
+    const limit = await this.subscriptions.checkLimit(businessId, 'invoices');
+    if (!limit.allowed) throw planLimitDenialException('invoices', limit);
+  }
 
   private async assertEventOwnership(businessId: string, eventId: string) {
     const event = await this.prisma.client.event.findFirst({
@@ -43,7 +64,7 @@ export class AttendeeService {
     });
   }
 
-  async createAttendee(businessId: string, eventId: string, dto: CreateAttendeeDto) {
+  async createAttendee(businessId: string, eventId: string, dto: CreateAttendeeDto, actor?: ModuleLevelActor) {
     const event = await this.assertEventOwnership(businessId, eventId);
     if (event.status === 'CANCELLED') {
       throw new BadRequestException('Cannot register attendees for a cancelled event');
@@ -52,6 +73,9 @@ export class AttendeeService {
     const ticketType = dto.ticketTypeId
       ? await this.validateTicketType(eventId, dto.ticketTypeId)
       : null;
+    if (ticketType && Number(ticketType.price) > 0) {
+      await this.assertMayIssueTicketInvoice(businessId, actor);
+    }
 
     const attendee = await this.prisma.client.$transaction(async (tx) => {
       if (ticketType) {
@@ -104,7 +128,15 @@ export class AttendeeService {
           notes: `Event ticket for "${event.name}"`,
         });
 
-        await this.commerce.updateInvoiceStatus({ invoiceId: invoice.id, status: 'SENT' });
+        await this.commerce.updateInvoiceStatus({
+          invoiceId: invoice.id,
+          status: 'SENT',
+          businessId,
+          actorId: actor?.id ?? null,
+        });
+        // D-374 (V1-AR-ACCESS-2, AR-04): the customer pays through the invoice's
+        // payment-link token, so the ticket invoice is given its link as it is issued.
+        await this.commerce.createPaymentLink(invoice.id, businessId);
 
         const updated = await this.prisma.client.eventAttendee.update({
           where: { id: attendee.id },
@@ -152,7 +184,6 @@ export class AttendeeService {
         ...(dto.name !== undefined && { name: dto.name }),
         ...(dto.phone !== undefined && { phone: dto.phone }),
         ...(dto.status !== undefined && { status: dto.status }),
-        ...(dto.paymentId !== undefined && { paymentId: dto.paymentId }),
         ...(dto.checkedInAt !== undefined && { checkedInAt: dto.checkedInAt }),
       },
       include: { ticketType: true },

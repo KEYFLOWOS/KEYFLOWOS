@@ -13,17 +13,17 @@ import { PresenceTracker } from "@/app/_lib/PresenceTracker";
 
 const API_BASE = getApiBase();
 
+// V1-AR-ACCESS-2 (D-375): the customer projection GET /marketplace/order-status/:token answers; it carries no
+// internal ids and no customer contact details.
 type OrderData = {
-  id: string;
   orderNumber: string;
   status: string;
-  customerName: string;
+  paymentStatus?: string;
   total: number;
   currency: string;
   createdAt: string;
-  items: { id: string; name: string; quantity: number; unitPrice: number; total: number }[];
+  items: { name: string; quantity: number; unitPrice: number; total: number }[];
   shipments: {
-    id: string;
     carrier?: string;
     trackingNumber?: string;
     status: string;
@@ -257,9 +257,9 @@ export default function OrderStatusPage() {
                 Order Items
               </p>
               <div className="space-y-2">
-                {order.items.map((item) => (
+                {order.items.map((item, i) => (
                   <div
-                    key={item.id}
+                    key={i}
                     className="flex items-center justify-between py-2 px-3 rounded-lg"
                     style={{ background: "#27272a" }}
                   >

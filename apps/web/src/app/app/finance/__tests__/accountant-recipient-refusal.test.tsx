@@ -233,7 +233,7 @@ describe("Reports accountant box (FU-FINANCE-SETTINGS-SCOPE)", () => {
       return reportsRoute(method, pathname);
     });
     render(<ReportsPage />);
-    const trigger = await screen.findByRole("button", { name: /Send to accountant/ });
+    const trigger = await screen.findByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     const box = await sendFromBox(trigger, "me@elsewhere.test");
     await waitFor(() => expect(within(box).getByRole("alert")).toBeInTheDocument());
@@ -259,7 +259,7 @@ describe("Reports accountant box (FU-FINANCE-SETTINGS-SCOPE)", () => {
       return reportsRoute(method, pathname);
     });
     render(<ReportsPage />);
-    const trigger = await screen.findByRole("button", { name: /Send to accountant/ });
+    const trigger = await screen.findByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     const box = await sendFromBox(trigger, "books@firm.test");
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith("Sent to books@firm.test"));
@@ -280,7 +280,7 @@ describe("Reports accountant box (FU-FINANCE-SETTINGS-SCOPE)", () => {
       return reportsRoute(method, pathname);
     });
     render(<ReportsPage />);
-    const trigger = await screen.findByRole("button", { name: /Send to accountant/ });
+    const trigger = await screen.findByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     const box = await sendFromBox(trigger, "me@elsewhere.test");
     await waitFor(() => expect(within(box).getByRole("alert")).toBeInTheDocument());
@@ -308,7 +308,7 @@ describe("Tax accountant box (FU-FINANCE-SETTINGS-SCOPE)", () => {
       return undefined;
     });
     render(<TaxPage />);
-    const [trigger] = await screen.findAllByRole("button", { name: /Send to accountant/ });
+    const [trigger] = await screen.findAllByRole("button", { name: "Send to my accountant" });
     await waitFor(() => expect(trigger).not.toBeDisabled());
     const box = await sendFromBox(trigger, "me@elsewhere.test");
     await waitFor(() => expect(within(box).getByRole("alert")).toBeInTheDocument());
