@@ -129,8 +129,8 @@ describe('scanner: what it must not flag', () => {
     const { findings, comments } = hitsOf(src);
     assert.deepEqual(findings, []);
     assert.deepEqual(
-      comments.map((c) => c.line),
-      [1, 2, 4, 6],
+      comments.map((c) => `${c.line}:${c.hit}`),
+      ['1:continental hvac', '2:med domain', '2:chs', '4:caribbean hearing solutions', '6:med-domain'],
     );
   });
 
