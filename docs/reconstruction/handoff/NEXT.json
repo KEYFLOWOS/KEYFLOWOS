@@ -294,16 +294,18 @@
     "source": "v1"
    },
    {
-    "id": "RR-CHANGE-ORDER-APPROVE-COMMAND",
-    "lane": "both",
-    "priority": "P2",
-    "source": "v1"
+    "id": "FU-L-061",
+    "lane": "web",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "CHECKOUT-GETTING-PAID: online checkout honours Settings > Getting paid: bank transfer offered when on, cash hidden when off (checkout-flow.tsx:81-114; journeys)"
    },
    {
-    "id": "RR-BUNDLE-PROOF-PROFILE",
-    "lane": "docs",
-    "priority": "P3",
-    "source": "v1"
+    "id": "FU-L-063",
+    "lane": "web",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "PUBLIC-BOOKING-SERVICE-INFO: public booking page shows the staff member and the deposit due (journeys F1, F4)"
    }
   ],
   "antigravity": [
@@ -374,109 +376,36 @@
     "source": "v1"
    },
    {
-    "id": "RR-ACTION-UNDERSTANDING-SERVER",
+    "id": "FU-L-042",
     "lane": "server",
-    "priority": "P2",
-    "source": "v1"
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "SWP-CENSUS-MARKETPLACE: two procurement routes lack their module scope (private detail, D-24); refresh stale census rows (phase 1 batch 2); BUG-057 server remainder"
    },
    {
-    "id": "FU-UNIT-GUARD-CI",
+    "id": "FU-L-068",
     "lane": "server",
-    "priority": "P2",
-    "source": "v1"
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Two marketplace order routes need the revenue-read projection that the site order routes have (D-100; private detail, D-24)"
    },
    {
-    "id": "RR-HEALTH-TIGHTENS-CONTROL",
+    "id": "FU-L-069",
     "lane": "server",
-    "priority": "P2",
-    "source": "v1"
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
    },
    {
-    "id": "RR-KEY-FAKE-MODEL-TRAJECTORY",
+    "id": "FU-L-088",
     "lane": "server",
-    "priority": "P2",
-    "source": "v1"
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "SEC-GJ-2: a deposit-forfeit cancel logs a contact event type the timeline does not accept, so the request fails after the cancel commits; the cancelled event (customer notice, calendar removal, waitlist offer) is skipped. Server fix plus a test against the real CRM service; SWP-CALENDAR-TRUTH depends on it (RND-D 3.3a, BOOKING-FORFEIT-EVENT)"
    }
   ]
  },
  "rnd_needed": {
-  "RND-A-ACCESS-SIGHT": [
-   {
-    "id": "FU-L-042",
-    "priority": "P0",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-068",
-    "priority": "P0",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-069",
-    "priority": "P0",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-020",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-031",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-041",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-043",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-054",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-055",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-057",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-060",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-070",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-066",
-    "priority": "P2",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-008",
-    "priority": "P3",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-072",
-    "priority": "P3",
-    "state": "in-progress"
-   }
-  ],
   "RND-B-TRUTHFUL-UI": [
    {
     "id": "FU-L-050",
@@ -606,99 +535,7 @@
     "state": "needed"
    }
   ],
-  "RND-D-V1-JOURNEYS": [
-   {
-    "id": "FU-L-061",
-    "priority": "P0",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-063",
-    "priority": "P0",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-065",
-    "priority": "P0",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-067",
-    "priority": "P0",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-087",
-    "priority": "P0",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-017",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-026",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-029",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-035",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-062",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-004",
-    "priority": "P2",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-010",
-    "priority": "P2",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-015",
-    "priority": "P2",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-019",
-    "priority": "P3",
-    "state": "in-progress"
-   }
-  ],
   "RND-E-MONEY-MATHS": [
-   {
-    "id": "FU-L-079",
-    "priority": "P0",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-032",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-064",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
-    "id": "FU-L-080",
-    "priority": "P1",
-    "state": "in-progress"
-   },
    {
     "id": "FU-L-082",
     "priority": "P1",
@@ -706,11 +543,6 @@
    },
    {
     "id": "FU-L-083",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-084",
     "priority": "P2",
     "state": "needed"
    }
@@ -957,7 +789,7 @@
  ],
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 84,
+  "follow_ups_todo": 85,
   "owner_open": 19
  }
 }

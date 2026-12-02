@@ -541,8 +541,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "CI-ACTIONS-PINNED (gate, S, P2): widened from checkout to every uses: line pinned by SHA with a version comment; census spec in scripts/ci"
    }
   },
   {
@@ -597,8 +598,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "Absorbed into GUARD-MONEY-SIGHT-CENSUS (server, M, P1; start in parallel with packets 1 to 3): one shared route index (disk cache by content hash or globalSetup) read by all three censuses"
    }
   },
   {
@@ -625,8 +627,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "Folded into JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-065 and FU-L-026: drop the viewport loop so the case runs once per project"
    }
   },
   {
@@ -695,8 +698,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "CHECKOUT-BY-ID-HARDENING (server, S, P1) with FU-L-017 and FU-L-019; RED: real-HTTP anonymous and non-member callers get the unknown-id answer on event_ticket and mass_comm, no provider call"
    }
   },
   {
@@ -723,8 +727,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "CHECKOUT-BY-ID-HARDENING (server, S, P1) with FU-L-015 and FU-L-019; RED: a revenue-read-only member gets 403 on invoice and campaign checkout by id (D-382)"
    }
   },
   {
@@ -751,8 +756,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "Folded into CHECKOUT-BY-ID-HARDENING (server + one-file web deletion, S, P1): createCheckout deleted, no-references test"
    }
   },
   {
@@ -765,8 +771,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-BARE-ID-INVOICE-LIVE (server, XS, P1); RED: owner soft-deletes an invoice, the bare-id read answers 200 on main, expected 404; one check in isBareIdAccessOpen"
    }
   },
   {
@@ -849,8 +856,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "Folded into JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-065 and FU-L-010: web-first waits for I3, H9, G5, H8 and the load-run list; fixed-sleep ratchet"
    }
   },
   {
@@ -891,8 +899,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "Closed by JOURNEY-STEP-CENSUS (gate/tooling, S-M, P0): P247's triage becomes the step census; P278's first half is on main and its live /pay/link proof is journey E7/E8"
    }
   },
   {
@@ -919,8 +928,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-CLAIM-LOOP-WEB (web, M, P1); pending claims with Confirm / Not yet on Money in for revenue writers only, plus the pay-link claim copy test"
    }
   },
   {
@@ -933,8 +943,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "TAX-DEFAULT-OFF-WEB (web, S, P1), after RECURRING-PANEL-MONEY and INVOICE-LINE-PAYLOAD: the money part (tax off by default, settings save sends null, 12.5% preset); VAT number display and PDF stay in the VAT-BASICS web remainder"
    }
   },
   {
@@ -975,8 +986,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "HARNESS-REMOVAL web half (web, M, P1) under the packet's existing definition of done; only bare /book is removed, /book/[slug] stays"
    }
   },
   {
@@ -1059,8 +1071,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-PROPOSAL-LEGACY-FAIL-CLOSED (server, S, P1); RED: legacy proposal with carriesMoney null is withheld from a revenue-none reader; backfill stamps legacy rows from structure"
    }
   },
   {
@@ -1073,8 +1086,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-PURCHASE-ORDER-SCOPE (server, S, P0); RED: expenses-none member lists and creates purchase orders; three census rows applied; three web screens show a withheld state"
    }
   },
   {
@@ -1087,8 +1101,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-CONNECTOR-AUTH-RECONCILE (server test + census text, XS, P2, lowered from P1): resolves to reconcile; the test is a pin that passes on main, census reason cites D-181 A1, D-11, D-99"
    }
   },
   {
@@ -1241,8 +1256,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-COMMAND-ITEM-MONEY-SIGHT (server, S, P1); RED: operations-read revenue-none member sees no cash, burn, runway or amounts; one projector on every command read, money-free stored text"
    }
   },
   {
@@ -1255,8 +1271,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-SALES-MONEY-WITHHELD (server + web, S, P1); deal values and sums withheld under D-234 option (a); OQ-RND-A-01 is record only and does not block"
    }
   },
   {
@@ -1283,8 +1300,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-REDACTION-KEY-PREFIXES (server, XS, P1); the identifier exemption is already on main, only the three D-394 key prefixes remain (test strings assembled at run time)"
    }
   },
   {
@@ -1325,8 +1343,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "MONEY-OVERVIEW-OWED (web, S, P1), merged with FU-L-066; Owed to you and You owe tiles from the overview answer; journeys H1, I4"
    }
   },
   {
@@ -1339,8 +1358,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "CHECKOUT-GETTING-PAID (both, refined from web; M, P0): one shared Getting paid reader, server gate refuses an offline method that is off, store readiness fixed; default per OQ-JRN-03; journeys F3, G4"
    }
   },
   {
@@ -1353,8 +1373,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "INVOICE-SHARE-DOORS (web, or both if a paid invoice has no token; S, P1): WhatsApp on the invoice page, receipt link on PAID; journeys E6, E7"
    }
   },
   {
@@ -1367,8 +1388,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "PUBLIC-BOOKING-SERVICE-INFO (both, refined from web; S, P0): staff on the service card, depositDue from computeServiceDeposit; journeys F1, F4"
    }
   },
   {
@@ -1381,8 +1403,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "No RND-E packet until owner question 1 (tax per product; default: one rate per document in v1); the non-maths CATALOG-GAPS parts go ahead (web, P1) using INVOICE-LINE-PAYLOAD's line helper"
    }
   },
   {
@@ -1395,8 +1418,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-026 and FU-L-010; the Release 0 prefix part moves to E2E-LIVE-VISIBLE (--workers=1 on both Release 0 steps), so no owner ruling is needed"
    }
   },
   {
@@ -1409,8 +1433,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "Folded into MONEY-OVERVIEW-OWED (web, S, P1) with FU-L-060: D7 retarget as its second commit, after the tiles exist"
    }
   },
   {
@@ -1423,8 +1448,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "E2E-LIVE-VISIBLE (gate, S, P0), after JOURNEY-STEP-CENSUS: alarm on newly red steps, README fixed; merge-queue ratchet waits on OQ-JRN-02; plain required check once launch steps are green"
    }
   },
   {
@@ -1437,8 +1463,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-MONEY-SIGHT-MARKETPLACE-ORDERS (server, M, P0); RED: storefront-read and storefront-none actors without revenue read see no money fields; uses GUARD-MONEY-SIGHT-CENSUS's registry or an explicit key list"
    }
   },
   {
@@ -1451,8 +1478,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-MONEY-READ-OPEN-ROWS (server, M, P0), merged with the 37 open read-census rows naming revenue:read; four risk routes and the overview take revenue:read; no open rows left"
    }
   },
   {
@@ -1465,8 +1493,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-WEB-MONEY-HONESTY (web, S, P1), merged with FU-L-072; remove the fixed series (customers AOV, budgeting) or draw real history; fixed-series guard in no-fabricated-screens"
    }
   },
   {
@@ -1493,8 +1522,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "Folded into FU-WEB-MONEY-HONESTY (web, S, P1) with FU-L-070: delete the unmounted money components; component reachability census with a ratchet baseline"
    }
   },
   {
@@ -1591,8 +1621,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "RECURRING-SCHEDULE-CONTRACT (server, S) then RECURRING-PANEL-MONEY (web, S), one wave, P0; the panel depends on DECIMALS-WEB (after PLAN-RECONCILE-DECIMALS-SERVER); RED: 2.5 x 100.00 at 12.5% bills 281.25"
    }
   },
   {
@@ -1605,8 +1636,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "in-progress",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "INVOICE-LINE-PAYLOAD (web, S, P1), depends on DECIMALS-WEB: one documentLinePayload helper sends productId on new, edit and invoices-panel lines; an edit keeps the stored productId"
    }
   },
   {
@@ -1661,8 +1693,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "Refuted: PLAN-RECONCILE-DECIMALS-SERVER (docs, XS, goes first) records 'PDF shows 2.5' as met by the web invoice PDF; pdf-builder.ts is the accountant export and was a mistaken write-set entry, not a gap"
    }
   },
   {
@@ -1703,8 +1736,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "SWP-CALENDAR-TRUTH (web, M, raised P2 to P0): the web sends cancelledBy with a who-cancelled choice; depends on BOOKING-FORFEIT-EVENT (else lane both); journeys F6, F7a-e"
    }
   },
   {
@@ -1717,8 +1751,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
-    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "BOOKING-FORFEIT-EVENT (server, XS, P0): add the forfeit type to CONTACT_EVENT_TYPES in packages/shared/src/contact-events.ts; RED: real-CRM integration, customer cancel of a paid-deposit booking answers 200; unblocks SWP-CALENDAR-TRUTH (F7c)"
    }
   }
  ],
