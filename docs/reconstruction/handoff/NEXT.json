@@ -39,8 +39,8 @@
     {
      "id": "FU-REMINDER-HONESTY-WEB",
      "priority": "P1",
-     "stage": "claimed",
-     "next_action": "build tests-first (worker), then two reviews"
+     "stage": "review",
+     "next_action": "two independent reviews"
     },
     {
      "id": "GEN-NO-TENANT-HARDCODE",
@@ -406,7 +406,7 @@
  },
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 67,
+  "follow_ups_todo": 69,
   "owner_open": 18
  }
 }

@@ -384,18 +384,19 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-REMINDER-HONESTY-WEB",
-   "head": null,
+   "head": "6f4ffa11d",
    "evidence": [
-    "phase 1"
+    "phase 1",
+    "RED 06b3c0421 (7 fail), FIX 6f4ffa11d; typecheck 0; lint 12; web suite 32 load timeouts in untouched files, all pass alone (CI to confirm)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-REMINDER-HONESTY"
    ],
-   "next_action": "build tests-first (worker), then two reviews",
+   "next_action": "two independent reviews",
    "since": "2026-12-02"
   },
   {
@@ -1103,6 +1104,24 @@
    "size": "XS",
    "priority": "P1",
    "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-071",
+   "title": "Reminder overclaims left: use-pipeline-actions.ts:336 'Reminder sent' on delivered:false; revenue-actions-tab.tsx:169 'Reminder queued' when only logged; AR queue 'was sent' on delivered:false; composer onSent paths in invoices-panel, invoices/[id], invoices/page (reminder-honesty build)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "FU-REMINDER-HONESTY-WEB build 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-072",
+   "title": "MoneyActionCards is imported nowhere: remove the dead component or mount it (reminder-honesty build)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "FU-REMINDER-HONESTY-WEB build 2026-12-02",
    "status": "todo"
   }
  ],
