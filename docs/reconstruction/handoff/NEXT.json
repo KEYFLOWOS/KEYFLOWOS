@@ -25,10 +25,22 @@
      "next_action": "open the docs wave PR, two reviews, queue"
     },
     {
+     "id": "FU-REMINDER-HONESTY-WEB",
+     "priority": "P1",
+     "stage": "claimed",
+     "next_action": "build tests-first (worker), then two reviews"
+    },
+    {
      "id": "GEN-NO-TENANT-HARDCODE",
      "priority": "P1",
      "stage": "changes_requested",
      "next_action": "round 2 fixes being built (worker); then delta reviews"
+    },
+    {
+     "id": "PLAN-TABLE-WEB",
+     "priority": "P1",
+     "stage": "claimed",
+     "next_action": "build tests-first (worker), then two reviews"
     },
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
@@ -188,7 +200,7 @@
   ]
  },
  "capacity": {
-  "claude": 1,
+  "claude": 0,
   "antigravity": 0
  },
  "pull": {
@@ -384,8 +396,8 @@
   ]
  },
  "counts": {
-  "in_flight_open": 18,
-  "follow_ups_todo": 52,
+  "in_flight_open": 20,
+  "follow_ups_todo": 50,
   "owner_open": 39
  }
 }

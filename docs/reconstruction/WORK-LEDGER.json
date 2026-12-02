@@ -268,7 +268,7 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "ready",
    "waiting_on": "antigravity",
    "branch": null,
    "head": null,
@@ -373,6 +373,46 @@
     "FU-STORE-ORDERS-MONEY-SCOPE"
    ],
    "next_action": "build tests-first (worker), then two reviews and the next Claude wave",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "FU-REMINDER-HONESTY-WEB",
+   "title": "Remind shown only when it can send; 'Reminders sent' only on success",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-REMINDER-HONESTY-WEB",
+   "head": null,
+   "evidence": [
+    "phase 1"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-REMINDER-HONESTY"
+   ],
+   "next_action": "build tests-first (worker), then two reviews",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "PLAN-TABLE-WEB",
+   "title": "Pricing and billing pages say only what the plan table gives (no autopilot, no unlimited AI)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-PLAN-TABLE-WEB",
+   "head": null,
+   "evidence": [
+    "phase 1"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "PLAN-TABLE"
+   ],
+   "next_action": "build tests-first (worker), then two reviews",
    "since": "2026-12-02"
   }
  ],
@@ -699,7 +739,7 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "in-progress"
   },
   {
    "id": "FU-L-037",
@@ -807,7 +847,7 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "in-progress"
   },
   {
    "id": "FU-L-049",
