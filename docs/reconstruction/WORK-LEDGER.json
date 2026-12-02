@@ -405,18 +405,19 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-PLAN-TABLE-WEB",
-   "head": null,
+   "head": "cae7722d2",
    "evidence": [
-    "phase 1"
+    "phase 1",
+    "RED aac1bfdfd (9 fail), FIX cae7722d2; pin test to server plans.ts; typecheck 0; lint 12; web suite 7 load timeouts in unrelated files, all pass alone (CI to confirm)"
    ],
    "blocked_by": [],
    "aliases": [
     "PLAN-TABLE"
    ],
-   "next_action": "build tests-first (worker), then two reviews",
+   "next_action": "two independent reviews",
    "since": "2026-12-02"
   },
   {
@@ -1123,6 +1124,33 @@
    "priority": "P3",
    "source": "FU-REMINDER-HONESTY-WEB build 2026-12-02",
    "status": "todo"
+  },
+  {
+   "id": "FU-L-073",
+   "title": "Upgrade modal and prompt (Automations page) promise priority support, custom branding, white-label, API access, advanced analytics not in the plan table: render from lib/plan-table.ts (plan-table build)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "PLAN-TABLE-WEB build 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-074",
+   "title": "Autopilot promises while KEY is off: directory page 'on autopilot', invite share text 'run my business on autopilot' and '50 AI credits', AI control 'Full Autopilot', Automations 'Autopilot' tab, CRM Autopilot panel (plan-table build; D-384/D-389)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "PLAN-TABLE-WEB build 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-075",
+   "title": "Custom domain panel says custom domains come with the KeyFlow plan; the plan table has none (plan-table build)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "PLAN-TABLE-WEB build 2026-12-02",
+   "status": "todo"
   }
  ],
  "owner_queue": [
@@ -1799,6 +1827,14 @@
    "default": "add a per-product tax rate defaulting to the business rate (needed for VAT-exempt items and mixed carts)",
    "blocking": [],
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "open"
+  },
+  {
+   "id": "OQ-PLAN-AI-COPY",
+   "question": "The plan table still advertises \"50/500 AI credits a month\" and \"KEY assistant (fair-use AI credits)\" (D-161) while KEY is off for v1. Show it on the pricing and billing pages, or hide AI lines until KEY is switched on for that business?",
+   "default": "hide the AI lines while KEY is off for the business; show them once the owner switches KEY on (honest to what a customer gets today)",
+   "blocking": [],
+   "source": "PLAN-TABLE-WEB build 2026-12-02",
    "status": "open"
   }
  ]

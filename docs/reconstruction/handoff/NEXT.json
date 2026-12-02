@@ -51,8 +51,8 @@
     {
      "id": "PLAN-TABLE-WEB",
      "priority": "P1",
-     "stage": "claimed",
-     "next_action": "build tests-first (worker), then two reviews"
+     "stage": "review",
+     "next_action": "two independent reviews"
     },
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
@@ -197,6 +197,7 @@
    "OQ-MD-08",
    "OQ-MD-09",
    "OQ-MD-10",
+   "OQ-PLAN-AI-COPY",
    "OQ-PRODUCT-TAX",
    "OQ-R0-PREFIX"
   ],
@@ -209,7 +210,7 @@
   ]
  },
  "capacity": {
-  "claude": 0,
+  "claude": 1,
   "antigravity": 0
  },
  "pull": {
@@ -406,7 +407,7 @@
  },
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 69,
-  "owner_open": 18
+  "follow_ups_todo": 72,
+  "owner_open": 19
  }
 }
