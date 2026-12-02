@@ -285,7 +285,7 @@
    "lane": "gate",
    "priority": "P1",
    "party": "claude",
-   "stage": "ready",
+   "stage": "done",
    "waiting_on": "claude",
    "branch": null,
    "head": null,
@@ -293,7 +293,7 @@
     "docs/reconstruction/handoff/V1-VERIFICATION.json"
    ],
    "blocked_by": [],
-   "next_action": "batches 1-2 done (70: 61 verified, 9 partial); batch 3 of the remaining 69",
+   "next_action": "complete: all 139 checked (125 verified, 14 partial); gaps are follow-ups",
    "since": "2026-12-02"
   },
   {
@@ -778,6 +778,60 @@
    "size": "XS",
    "priority": "P2",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-048",
+   "title": "FU-REMINDER-HONESTY web half: Remind shown only when canRemind; 'Reminders sent' only on success; web tests (phase 1 batch 3)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 3, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-049",
+   "title": "FU-STORE-ORDERS-MONEY-SCOPE web half: store screens crash for a member without revenue read (order.total.toFixed on a withheld total): guard and show the withheld state (phase 1 batch 3)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "source": "phase 1 batch 3, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-050",
+   "title": "FU-CORTEX-EXECUTE-STRUCTURED-DTO web caller: KeySuggestionCards sends neither command nor module+action and marks executed on failure (phase 1 batch 3)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 3, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-051",
+   "title": "FU-ATTACHMENT-PERSIST-SEPARATE: web attachment chip and the named real-DB test attachment-persist-separate.integration.test.ts (phase 1 batch 3)",
+   "lane": "both",
+   "size": "S",
+   "priority": "P2",
+   "source": "phase 1 batch 3, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-052",
+   "title": "RR-EVAL-HARNESS-NO-VACUOUS: add the two negative-control entries to negative-controls.yaml so proof-mutation reports them killed (phase 1 batch 3)",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "source": "phase 1 batch 3, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-053",
+   "title": "Phase 1 reviewer notes: FU-CONVERSION-REPS-REVENUE revenue shown by default when the option is omitted (fail open); RR-MODEL-LIFECYCLE-GUARD refuses nothing until OQ-3 is answered; FU-TEST-FLAKES cites D-323 which is not in BUILD-MAP; RR-LEGACY-FALLBACK-REMOVE and RR-DISPATCH-NO-BLIND-RETRY edited Release 0 suites (check no assertion weakened) (phase 1 batch 3)",
+   "lane": "both",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 3, V1-VERIFICATION.json",
    "status": "todo"
   }
  ],

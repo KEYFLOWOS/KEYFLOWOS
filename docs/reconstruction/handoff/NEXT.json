@@ -25,12 +25,6 @@
      "next_action": "round 2 fixes being built (worker); then delta reviews"
     },
     {
-     "id": "PHASE1-TRUTH",
-     "priority": "P1",
-     "stage": "ready",
-     "next_action": "batches 1-2 done (70: 61 verified, 9 partial); batch 3 of the remaining 69"
-    },
-    {
      "id": "W11-WEB-INVENTORY-REFUSALS",
      "priority": "P1",
      "stage": "review",
@@ -272,18 +266,18 @@
     "source": "v1"
    },
    {
+    "id": "FU-L-049",
+    "lane": "web",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "FU-STORE-ORDERS-MONEY-SCOPE web half: store screens crash for a member without revenue read (order.total.toFixed on a withheld total): guard and show the withheld state (phase 1 batch 3)"
+   },
+   {
     "id": "FU-L-011",
     "lane": "web",
     "priority": "P1",
     "source": "follow-up",
     "title": "Default payment method can change when a slow gateway read arrives"
-   },
-   {
-    "id": "FU-L-013",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
    }
   ],
   "antigravity": [
@@ -384,8 +378,8 @@
   ]
  },
  "counts": {
-  "in_flight_open": 18,
-  "follow_ups_todo": 47,
+  "in_flight_open": 17,
+  "follow_ups_todo": 53,
   "owner_open": 39
  }
 }
