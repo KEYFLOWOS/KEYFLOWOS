@@ -18,7 +18,24 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
 
-## 0. Current state: the next session starts here (2026-12-01 ~12:20 UTC)
+## 0. Current state: the next session starts here (2026-12-02 ~13:15 UTC)
+
+**Update 2026-12-02 (read this first; it supersedes the IA-012 lines below).**
+- **IA-012 R6** (RETURN #273 7329446826): Packet A `4f8ee5e9f` and Packet B `495dc23f2` both CHANGES_REQUESTED x2 (#273 7346466189).
+  Private R7 briefs: `key-audit-private/IA-012-R7-PACKET-A-FIX-BRIEF.md` and `...-PACKET-B-FIX-BRIEF.md`, both on the
+  owner's Drive (unshared); the owner pastes the links to the server lane. Packet B must be split (84 files vs main):
+  A, then B1 (intake, content, approvals), then B2 (proactive). Web work owed by the Claude lane after B lands is listed
+  in the Packet B brief.
+- **Open owner question:** does D-384 ruling 2 ("KEY outbound sends off for v1") cover KEY's chat tools and inbox reply
+  tool as well as the connector adapters? Recommended: yes, all KEY-originated sends. The server lane holds that item
+  (`R6A-S1`) until the ruling is posted.
+- **Rulings:** D-386 (24 `R23-*` packets enter the programme plan) and D-387 (maturity stages; five `KMS-*` items after a
+  scan of main for existing work). Programme count: 1081 packets, 1532.5 points, 36.1% claimed, 22.4% proven.
+- **Walkthrough with the owner:** batch 3 (disclosure register, ten legal defaults) is asked and waiting; batch 4
+  (15 spend-approval questions) needs facts from the owner.
+- **Redeploy of main `dd6fdb05a`** still waits for the owner to say "Deploy" in the PC session.
+- **Board is stale** (last commit 2026-11-30): P446 shows todo though merged in M195; follow-up rows not yet added.
+- Review queue after IA-012: P444, P161, P443, P441 (server lane must merge main in first).
 
 1. **Read `docs/reconstruction/EXECUTION-PLAN-001.md` first** (D-378): the phases and the definition of done. The
    running count for the whole programme is `handoff/PROGRAMME-STATUS.md`
@@ -154,7 +171,7 @@ Main is at `d93e2ddf2`. Production runs `0a5cf2098` (behind; owner redeploy due)
 
 | Work | Branch / PR | State | Next action |
 | --- | --- | --- | --- |
-| IA-012 (server lane) | `pkt/IA-012-KEY-ACTION-BOUNDARY` `abe4d746d` | R4 changes requested | owner rulings, server lane R5 (two stacked packets), two re-reviews |
+| IA-012 (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `4f8ee5e9f`, `pkt/IA-012-R5B-PROACTIVE-INTAKE-GOVERNANCE` `495dc23f2` | R6 changes requested x2 each (#273 7346466189) | owner ruling on D-384 scope, server lane R7 (A, B1, B2), re-reviews |
 | P446 (server lane) | `pkt/V1-P446-KEY-CORTEX-DEAD-ROUTES` `36e047e44` | correctness changes requested; security review unfinished | finish the security review, post the combined verdict |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 | `wave/v1-docs-p19` | docs | rulings D-341 to D-378, this file, EXECUTION-PLAN-001 | land on main as a docs wave (D-347) |
