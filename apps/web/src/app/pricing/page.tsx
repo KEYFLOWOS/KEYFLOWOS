@@ -4,66 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Zap, Check, ArrowRight, Sparkles } from "lucide-react";
+import { PLAN_TABLE, PLAN_TIERS } from "@/lib/plan-table";
 
-const plans = [
-  {
-    id: "FREE",
-    name: "Free",
-    tagline: "Get started with the essentials",
-    priceTTD: 0,
-    priceUSD: 0,
-    features: [
-      "Up to 50 contacts",
-      "5 invoices per month",
-      "10 bookings per month",
-      "1 staff member",
-      "10 products/services",
-      "Basic CRM",
-      "Public booking page",
-    ],
-  },
-  {
-    id: "FLOW",
-    name: "Flow",
-    tagline: "For growing businesses",
-    priceTTD: 99,
-    priceUSD: 15,
-    popular: true,
-    features: [
-      "Up to 500 contacts",
-      "Unlimited invoices",
-      "100 bookings per month",
-      "5 staff members",
-      "100 products/services",
-      "Quotes & proposals",
-      "5 automations",
-      "Online store",
-      "20 social posts/month",
-      "Custom branding",
-    ],
-  },
-  {
-    id: "KEYFLOW",
-    name: "KeyFlow",
-    tagline: "Full autopilot for your business",
-    priceTTD: 249,
-    priceUSD: 39,
-    features: [
-      "Unlimited contacts",
-      "Unlimited invoices",
-      "Unlimited bookings",
-      "Unlimited staff",
-      "Unlimited products/services",
-      "Unlimited automations",
-      "AI Autopilot & suggestions",
-      "Online store",
-      "Unlimited social posts",
-      "Custom branding",
-      "Priority support",
-      "Advanced analytics",
-    ],
-  },
-];
+/**
+ * PLAN-TABLE (D-160, D-161): the plans come from the one web copy of the server
+ * plan table (lib/plan-table.ts), so this page cannot promise a limit the guard
+ * does not give or a feature that is switched off (KEY is off for v1).
+ */
+const plans = PLAN_TIERS.map((id) => PLAN_TABLE[id]);
 
 export default function PricingPage() {
   const [currency, setCurrency] = useState<"TTD" | "USD">("TTD");

@@ -8,6 +8,7 @@ import { apiGet, apiPost } from "@/lib/api";
 import { fetchAiUsageHistory, type AiUsageHistoryResponse } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { PlanComparison as PlanComparisonGrid } from "./plan-comparison";
+import { PLAN_TABLE, AI_FAIR_USE_LABEL, type PlanTier } from "@/lib/plan-table";
 import {
   Crown,
   Zap,
@@ -125,23 +126,23 @@ const planDetails: Record<string, { icon: typeof Zap; color: string; gradient: s
   KEYFLOW: { icon: Crown, color: "text-amber-400", gradient: "from-amber-500/15 to-orange-500/15", glow: "shadow-amber-500/10", badge: "bg-amber-500/20 text-amber-300" },
 };
 
-const planPricing: Record<string, { ttd: number; usd: number }> = {
-  FREE: { ttd: 0, usd: 0 },
-  FLOW: { ttd: 99, usd: 15 },
-  KEYFLOW: { ttd: 249, usd: 39 },
+/**
+ * PLAN-TABLE (D-160, D-161): names, prices and feature lines of the plans come
+ * from the one web copy of the server plan table (lib/plan-table.ts). KEY is
+ * off for v1, so nothing here promises autopilot, unlimited AI or an AI action;
+ * a KEYFLOW owner's AI allowance reads "Fair use", the plan table's word.
+ */
+const planPrice = (planId: string, currency: "TTD" | "USD"): number => {
+  const plan = PLAN_TABLE[planId as PlanTier];
+  if (!plan) return 0;
+  return currency === "TTD" ? plan.priceTTD : plan.priceUSD;
 };
 
-const planFeatures: Record<string, string[]> = {
-  FREE: ["50 contacts", "5 invoices/month", "10 bookings/month", "50 AI credits/month", "Basic CRM"],
-  FLOW: [
-    "500 contacts", "Unlimited invoices", "100 bookings/month", "500 AI credits/month",
-    "AI business advisor", "Quotes & proposals", "5 automations", "Online store", "Custom branding",
-  ],
-  KEYFLOW: [
-    "Unlimited everything", "Unlimited AI credits", "AI Autopilot",
-    "Priority support", "Advanced analytics", "All AI features",
-  ],
-};
+const planName = (planId: string): string => PLAN_TABLE[planId as PlanTier]?.name ?? planId;
+
+/** A resource's cap as shown: its number, "Fair use" for uncapped KEY credits, or the infinity sign. */
+const limitText = (r: { key: string; limit: number; isUnlimited: boolean }): string =>
+  r.isUnlimited ? (r.key === "ai_credits" ? AI_FAIR_USE_LABEL : "∞") : String(r.limit);
 
 const featureLabels: Record<string, string> = {
   chat: "AI Chat",
@@ -564,7 +565,7 @@ export function BillingTab() {
                     AI Credits
                   </h4>
                   <span className="text-xs px-2 py-0.5 rounded-full bg-background/40 text-muted-foreground">
-                    {dashboard.aiUsage.isUnlimited ? "Unlimited" : `${dashboard.aiUsage.creditsRemaining} remaining`}
+                    {dashboard.aiUsage.isUnlimited ? AI_FAIR_USE_LABEL : `${dashboard.aiUsage.creditsRemaining} remaining`}
                   </span>
                 </div>
 
@@ -577,7 +578,7 @@ export function BillingTab() {
                   </div>
                   {dashboard.aiUsage.isUnlimited && (
                     <span className="text-xs text-violet-400 font-medium flex items-center gap-1">
-                      <Sparkles className="w-3 h-3" /> Unlimited
+                      <Sparkles className="w-3 h-3" /> {AI_FAIR_USE_LABEL}
                     </span>
                   )}
                 </div>
@@ -642,7 +643,7 @@ export function BillingTab() {
                       <div className="flex items-baseline gap-1 mt-1">
                         <span className="text-lg font-bold">{r.current}</span>
                         <span className="text-xs text-muted-foreground">
-                          / {r.isUnlimited ? "∞" : r.limit}
+                          / {limitText(r)}
                         </span>
                       </div>
                       {!r.isUnlimited && r.limit > 0 && (
@@ -692,7 +693,7 @@ export function BillingTab() {
                         return order[p] > order[currentPlan as keyof typeof order];
                       })
                       .map((planId) => {
-                        const price = selectedCurrency === "TTD" ? planPricing[planId].ttd : planPricing[planId].usd;
+                        const price = planPrice(planId, selectedCurrency);
                         const pd = planDetails[planId];
                         const PIcon = pd.icon;
                         const isPopular = planId === "FLOW";
@@ -711,7 +712,7 @@ export function BillingTab() {
                             )}
                             <div className="flex items-center gap-2 mb-2">
                               <PIcon className={`w-5 h-5 ${pd.color}`} />
-                              <span className="font-bold text-lg">{planId}</span>
+                              <span className="font-bold text-lg">{planName(planId)}</span>
                             </div>
                             <div className="mb-3">
                               <span className="text-2xl font-bold">
@@ -723,7 +724,7 @@ export function BillingTab() {
                               </p>
                             </div>
                             <ul className="space-y-1.5 mb-4">
-                              {planFeatures[planId].slice(0, 5).map((f) => (
+                              {PLAN_TABLE[planId].features.map((f) => (
                                 <li key={f} className="flex items-center gap-2 text-xs">
                                   <Check className="w-3 h-3 text-emerald-400 shrink-0" />
                                   <span className="text-muted-foreground">{f}</span>
@@ -814,7 +815,7 @@ export function BillingTab() {
                                 {r.current}
                               </span>
                               <span className="text-xs text-muted-foreground">
-                                {" / "}{r.isUnlimited ? "∞" : r.limit}
+                                {" / "}{limitText(r)}
                               </span>
                               {r.atLimit && (
                                 <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-red-900/30 text-red-300">LIMIT</span>
@@ -869,9 +870,9 @@ export function BillingTab() {
                 >
                   <div className="grid grid-cols-[1fr_70px_70px_70px] text-center text-[10px] font-semibold uppercase tracking-wider bg-muted/20 py-2 px-3 border-b border-border/30">
                     <span className="text-left">Feature</span>
-                    <span className="text-gray-400">Free</span>
-                    <span className="text-orange-400">Flow</span>
-                    <span className="text-amber-400">KeyFlow</span>
+                    <span className="text-gray-400">{planName("FREE")}</span>
+                    <span className="text-orange-400">{planName("FLOW")}</span>
+                    <span className="text-amber-400">{planName("KEYFLOW")}</span>
                   </div>
                   <div className="max-h-80 overflow-y-auto">
                     {dashboard.featureMatrix.map((f, i) => (
@@ -982,9 +983,9 @@ export function BillingTab() {
                   })}
                 </div>
                 <div className="flex items-center justify-center gap-4 mt-3 text-[10px] text-muted-foreground">
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-gray-400" /> Free</span>
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-orange-400" /> Flow</span>
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-400" /> KeyFlow</span>
+                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-gray-400" /> {planName("FREE")}</span>
+                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-orange-400" /> {planName("FLOW")}</span>
+                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-400" /> {planName("KEYFLOW")}</span>
                 </div>
               </motion.div>
             </div>
@@ -1127,7 +1128,7 @@ export function BillingTab() {
                     <p className="text-xs text-muted-foreground">Monthly subscription</p>
                   </div>
                   <p className="text-xl font-bold">
-                    {selectedCurrency === "TTD" ? "TT" : "US"}${planPricing[checkoutPlan]?.[selectedCurrency === "TTD" ? "ttd" : "usd"] || 0}/mo
+                    {selectedCurrency === "TTD" ? "TT" : "US"}${planPrice(checkoutPlan, selectedCurrency)}/mo
                   </p>
                 </div>
               </div>
