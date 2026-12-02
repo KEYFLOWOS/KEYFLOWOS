@@ -509,7 +509,8 @@ function parseIsoDate(raw) {
     normalized = `${m[1]}-${m[2]}-${m[3]}T00:00:00Z`;
   } else {
     const frac = m[7] ? `.${m[7]}` : '';
-    const tz = m[8] ?? 'Z';
+    // UTC is written one way, "Z", whatever form git or the plan used (+00:00, -00:00, +0000).
+    const tz = m[8] === undefined || /^[+-]00:?00$/.test(m[8]) ? 'Z' : m[8];
     const sec = m[6] ?? '00';
     normalized = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${sec}${frac}${tz}`;
   }
