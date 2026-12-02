@@ -40,8 +40,10 @@ export type Order = {
   status: string;
   customerName: string;
   customerEmail?: string;
-  total: number;
-  currency: string;
+  /** FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): absent on an order served without money (no revenue read). */
+  total?: number;
+  /** Absent on an order served without money. */
+  currency?: string;
   items: OrderItem[];
   metadata?: { statusTimeline?: TimelineEntry[] };
   shipments?: { carrier?: string; trackingNumber?: string; trackingUrl?: string }[];
@@ -109,7 +111,7 @@ export function FulfillmentPanel({
   const [cancelReason, setCancelReason] = useState("");
   // FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): an order served without money (no revenue read) has no
   // total to prefill or cap the refund with.
-  const knownTotal = typeof order.total === "number" ? order.total : undefined;
+  const knownTotal = order.total;
   const [refundAmount, setRefundAmount] = useState(knownTotal === undefined ? "" : String(knownTotal));
   const [refundReason, setRefundReason] = useState("");
   const [statusToken, setStatusToken] = useState<string | null>(null);

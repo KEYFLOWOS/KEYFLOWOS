@@ -9,7 +9,7 @@ import {
   updateStoreOrderStatus,
   refundStoreOrder,
   completeStoreOrderOffline,
-  orderMoneyWithheld,
+  orderHasMoney,
   type StoreOrder,
 } from "@/lib/api/store";
 import { canCompleteOffline } from "./fulfillment-panel";
@@ -95,7 +95,7 @@ function statusFromApi(raw: string): OrderStatus {
 }
 
 function fromApi(o: StoreOrder): Order {
-  const moneyWithheld = orderMoneyWithheld(o);
+  const hasMoney = orderHasMoney(o);
   return {
     id: o.id,
     ref: o.orderNumber,
@@ -106,10 +106,10 @@ function fromApi(o: StoreOrder): Order {
       id: i.id,
       name: i.name,
       quantity: i.quantity,
-      total: !moneyWithheld && typeof i.total === "number" ? i.total : null,
+      total: hasMoney && typeof i.total === "number" ? i.total : null,
     })),
-    total: moneyWithheld ? null : (o.total as number),
-    moneyWithheld,
+    total: hasMoney ? o.total : null,
+    moneyWithheld: !hasMoney,
     status: statusFromApi(o.status),
     paymentMethod: o.paymentMethod ?? "—",
     apiStatus: o.status ?? "",

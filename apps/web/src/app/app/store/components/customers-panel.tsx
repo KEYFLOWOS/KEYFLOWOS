@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { getStoredBusinessId } from "@/lib/workspace";
-import { fetchStoreOrders, orderMoneyWithheld, type StoreOrder } from "@/lib/api/store";
+import { fetchStoreOrders, orderHasMoney, orderMoneyWithheld, type StoreOrder } from "@/lib/api/store";
 import { MoneyWithheldNote } from "./money-withheld";
 import {
   Users,
@@ -61,7 +61,7 @@ function groupIntoCustomers(orders: StoreOrder[]): Customer[] {
     const email = (o.customerEmail ?? "").trim().toLowerCase();
     const key = email || `order:${o.id}`;
 
-    const total = orderMoneyWithheld(o) ? null : (o.total as number);
+    const total = orderHasMoney(o) ? o.total : null;
     const entry: CustomerOrder = {
       ref: o.orderNumber,
       date: o.createdAt,

@@ -59,8 +59,17 @@ export interface StoreOrder {
  * Whether the server withheld this order's money from the reader (FU-STORE-ORDERS-MONEY-SCOPE): the
  * row has no `total`. A screen then prints no amount and builds none from the order's parts.
  */
-export function orderMoneyWithheld(order: { total?: unknown }): boolean {
+export function orderMoneyWithheld<T extends { total?: unknown }>(order: T): order is T & { total?: undefined } {
   return typeof order.total !== "number";
+}
+
+/**
+ * The converse of `orderMoneyWithheld`, as the guard a screen reads the total through: TypeScript does
+ * not narrow a non-union type on a guard's false branch, so `orderMoneyWithheld(o) ? … : o.total` would
+ * still type `o.total` as possibly absent.
+ */
+export function orderHasMoney<T extends { total?: unknown }>(order: T): order is T & { total: number } {
+  return !orderMoneyWithheld(order);
 }
 
 export interface StoreOrderPage {

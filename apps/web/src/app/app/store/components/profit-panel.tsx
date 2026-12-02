@@ -248,13 +248,19 @@ export function ProfitPanel() {
         return;
       }
 
-      const [orderRes, marginRes] = await Promise.all([
-        fetchStoreOrders(businessId, { pageSize: 100 }),
-        fetchMarginAnalysis(businessId),
-      ]);
+      const orderRes = await fetchStoreOrders(businessId, { pageSize: 100 });
+      if (cancelled) return;
+      if (orderRes.error) toast.error(orderRes.error);
+
+      // FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): orders served without their money mean the member
+      // has no revenue read; the panel shows no figure then, so the margin report (landed cost) is not
+      // asked for at all.
+      const rows = orderRes.data?.data ?? [];
+      const marginRes = rows.some(orderMoneyWithheld)
+        ? { data: null, error: null }
+        : await fetchMarginAnalysis(businessId);
       if (cancelled) return;
 
-      if (orderRes.error) toast.error(orderRes.error);
       // A missing margin report degrades cost to zero rather than blanking the
       // panel; the "no cost data" notice below is what keeps that honest.
       if (marginRes.error) toast.error(marginRes.error);
@@ -264,7 +270,7 @@ export function ProfitPanel() {
         costs.set(p.productId, p.landedCost);
       }
 
-      setOrders(orderRes.data?.data ?? []);
+      setOrders(rows);
       setCostByProduct(costs);
       setProductsMissingCost(
         Math.max((marginRes.data?.totalProducts ?? 0) - (marginRes.data?.productsWithCostData ?? 0), 0),
