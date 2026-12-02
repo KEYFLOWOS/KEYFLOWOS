@@ -32,24 +32,24 @@
   {
    "key": "phase-6",
    "label": "Phase 6: H1, security remainder, core engines, the three-business beta",
-   "packets": 153,
-   "points": 240.5,
+   "packets": 180,
+   "points": 282.5,
    "done": 5,
    "done_points": 2.5,
    "in_progress": 3,
-   "todo": 145,
-   "pct_done_by_points": 1
+   "todo": 172,
+   "pct_done_by_points": 0.9
   },
   {
    "key": "phase-7",
    "label": "Phase 7: governance and AI engines, KEY mission acceptance",
-   "packets": 146,
-   "points": 243.5,
+   "packets": 191,
+   "points": 336,
    "done": 6,
    "done_points": 3.5,
    "in_progress": 0,
-   "todo": 140,
-   "pct_done_by_points": 1.4
+   "todo": 185,
+   "pct_done_by_points": 1
   },
   {
    "key": "phase-8",
@@ -64,29 +64,29 @@
   }
  ],
  "total": {
-  "packets": 1090,
-  "points": 1542.5,
+  "packets": 1162,
+  "points": 1677,
   "done": 416,
   "done_points": 535,
   "in_progress": 28,
-  "todo": 646,
-  "pct_done_by_points": 34.7
+  "todo": 718,
+  "pct_done_by_points": 31.9
  },
  "proven": {
   "points": 344.5,
-  "pct_by_points": 22.3,
+  "pct_by_points": 20.5,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
  "post_v1": {
-  "packets": 440,
-  "firm": 261,
+  "packets": 512,
+  "firm": 333,
   "provisional": 179,
-  "points_nominal": 738.5,
+  "points_nominal": 873,
   "points_range": [
-   717,
-   863.5
+   851.5,
+   998
   ],
-  "decisions_open": 22,
+  "decisions_open": 23,
   "owner_questions": 35
  }
 }

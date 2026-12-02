@@ -161,6 +161,20 @@
  "owner": {
   "blocking": [
    {
+    "id": "OQ-MD-04",
+    "blocks": [
+     "MD-PAY-WALLET-GATEWAY-DECISION"
+    ],
+    "default": "Record wallet payments by reference from day one (MD-PAY-METHOD-REGISTRY); adapter only if a sandbox exists"
+   },
+   {
+    "id": "OQ-MD-05",
+    "blocks": [
+     "MD-REV-INSURANCE-CLAIMS-DESIGN"
+    ],
+    "default": "(a) unless counsel rules otherwise; it keeps clinical codes out of KEYFLOWOS"
+   },
+   {
     "id": "OQ-SPEND-BATCH4",
     "blocks": [
      "V1-E4-POLICY-STATES"
@@ -168,7 +182,16 @@
     "default": null
    }
   ],
-  "on_default": [],
+  "on_default": [
+   "OQ-MD-01",
+   "OQ-MD-02",
+   "OQ-MD-03",
+   "OQ-MD-06",
+   "OQ-MD-07",
+   "OQ-MD-08",
+   "OQ-MD-09",
+   "OQ-MD-10"
+  ],
   "no_default": [
    "OQ-HB-03",
    "OQ-HB-10",
@@ -376,6 +399,6 @@
  "counts": {
   "in_flight_open": 22,
   "follow_ups_todo": 56,
-  "owner_open": 6
+  "owner_open": 16
  }
 }

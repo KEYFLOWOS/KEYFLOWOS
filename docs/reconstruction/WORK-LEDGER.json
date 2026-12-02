@@ -1519,6 +1519,131 @@
    "source": "private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "answered",
    "answer": "D-396 (fielding form)"
+  },
+  {
+   "id": "OQ-MD-01",
+   "question": "On the first live day, which system books appointments and home visits: KEYFLOWOS, the clinical app, or both?",
+   "default": "(a): keeps day one off the integration critical path; MD-INT-* lands in E1",
+   "options": [
+    "(a) KEYFLOWOS books and dispatches; staff open the encounter in the clinical app by hand until gate 8",
+    "(b) the clinical app books; KEYFLOWOS waits for the integration",
+    "(c) both, double entry"
+   ],
+   "blocking": [],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-02",
+   "question": "Which payer categories must work on the first live day?",
+   "default": "(a): insurers and co-pays need claim rules (OQ-MD-05) and land in E1",
+   "options": [
+    "(a) client self-pay and organisation bill-to (employer, institution) at list or tier price",
+    "(b) also insurers and co-payments",
+    "(c) self-pay only"
+   ],
+   "blocking": [],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-03",
+   "question": "Are services sold as memberships or prepaid packages from day one?",
+   "default": "(a)",
+   "options": [
+    "(a) no, per-visit billing first; plans in E1",
+    "(b) yes"
+   ],
+   "blocking": [],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-04",
+   "question": "Which mobile wallets and other local methods are used, and does any offer a merchant API with a sandbox?",
+   "default": "Record wallet payments by reference from day one (MD-PAY-METHOD-REGISTRY); adapter only if a sandbox exists",
+   "options": [
+    "owner supplies"
+   ],
+   "blocking": [
+    "MD-PAY-WALLET-GATEWAY-DECISION"
+   ],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-05",
+   "question": "Do the insurers Med Domain bills require diagnosis or procedure codes on claims?",
+   "default": "(a) unless counsel rules otherwise; it keeps clinical codes out of KEYFLOWOS",
+   "options": [
+    "(a) yes: the clinical app produces the claim; KEYFLOWOS tracks only the financial claim",
+    "(b) no: KEYFLOWOS can raise the claim"
+   ],
+   "blocking": [
+    "MD-REV-INSURANCE-CLAIMS-DESIGN"
+   ],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-06",
+   "question": "Who holds the safety-officer role, which systems may they suspend, and who lifts a suspension?",
+   "default": "(a), consistent with S3-Q7 (two people to lift); the names go in the private fielding form",
+   "options": [
+    "(a) a named role (for example the clinical lead); may suspend AI, automations, outbound messages, public booking and integrations; both founders lift",
+    "(b) other"
+   ],
+   "blocking": [],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-07",
+   "question": "Is statutory payroll (PAYE, NIS, health surcharge) computed outside KEYFLOWOS, with KEYFLOWOS supplying approved pay inputs only?",
+   "default": "(a): full statutory payroll is a separate programme",
+   "options": [
+    "(a) inputs only",
+    "(b) full payroll in KEYFLOWOS"
+   ],
+   "blocking": [],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-08",
+   "question": "Does Med Domain hold stock (consumables with batches or expiry, equipment) on day one, and where?",
+   "default": "(a) with a manual expiry log; move MD-INV-BATCH-* into month one if the answer is (b)",
+   "options": [
+    "(a) stock tracked without batches in month one; batch, expiry, recall and equipment in E2",
+    "(b) batch and expiry needed before live"
+   ],
+   "blocking": [],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-09",
+   "question": "Recovery targets for gate 12: how much data may be lost (RPO) and how long may the system be down (RTO)?",
+   "default": "(a) for the beta; revisit before the clinic opens",
+   "options": [
+    "(a) RPO 24 hours, RTO 4 hours (matches a daily backup)",
+    "(b) tighter, which needs point-in-time recovery"
+   ],
+   "blocking": [],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-MD-10",
+   "question": "Is the clinic (rooms, walk-in queue) in the first year, or is Med Domain home care only until then?",
+   "default": "(a), per the HomeCare V1 to clinics V5 path in V2-BETA-CONVERGENCE-PLAN",
+   "options": [
+    "(a) home care first; clinic waves in E2",
+    "(b) clinic on day one"
+   ],
+   "blocking": [],
+   "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
   }
  ]
 }

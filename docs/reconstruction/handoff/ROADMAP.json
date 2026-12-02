@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 940.5,
+  "points_remaining": 1075,
   "points_done": 422.5,
-  "pct_done": 31
+  "pct_done": 28.2
  },
  "milestones": [
   {
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 21,
+   "in_flight": 22,
    "uncertain_done": 139,
-   "owner_questions_open": 8,
+   "owner_questions_open": 16,
    "window": {
     "earliest": "2026-12-02",
     "latest": "2026-12-02"
@@ -152,18 +152,18 @@
     6
    ],
    "key_stage": 2,
-   "packets_remaining": 148,
+   "packets_remaining": 175,
    "packets_done": 5,
-   "points_remaining": 238,
+   "points_remaining": 280,
    "points_remaining_range": [
-    238,
-    238
+    280,
+    280
    ],
    "points_done": 2.5,
-   "pct_done": 1,
+   "pct_done": 0.9,
    "build_weeks": [
-    1.9,
-    4.7
+    2.2,
+    5.5
    ],
    "beta_weeks": [
     4,
@@ -285,11 +285,15 @@
     "H1-STAGE2-BETA-GATE",
     "KP2-BETA-GATE",
     "HB-GATE-CHS-DAY1",
-    "HB-GATE-MED-LIVE"
+    "HB-GATE-MED-LIVE",
+    "MD-AUTO-DETERMINISTIC-PROOF",
+    "MD-OPS-BACKUP-RESTORE-DRILL",
+    "MD-OPS-INCIDENT-DRILL",
+    "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-01-24",
-    "latest": "2027-03-30"
+    "earliest": "2027-01-26",
+    "latest": "2027-04-04"
    }
   },
   {
@@ -299,18 +303,18 @@
     7
    ],
    "key_stage": 4,
-   "packets_remaining": 140,
+   "packets_remaining": 185,
    "packets_done": 6,
-   "points_remaining": 240,
+   "points_remaining": 332.5,
    "points_remaining_range": [
-    240,
-    240
+    332.5,
+    332.5
    ],
    "points_done": 3.5,
-   "pct_done": 1.4,
+   "pct_done": 1,
    "build_weeks": [
-    1.9,
-    4.7
+    2.6,
+    6.6
    ],
    "beta_weeks": [
     4,
@@ -392,7 +396,7 @@
      "packets": 2
     }
    ],
-   "decisions_open": 8,
+   "decisions_open": 9,
    "provisional": 52,
    "gates": [
     "S3-F-PROOF-LEVEL-EVIDENCE",
@@ -406,11 +410,13 @@
     "S3-E12-ENDPOINT-GUARD-CHECK",
     "S3-E12-KEY-TOOL-LINK-CHECK",
     "S3-E12-NONHAPPY-TEST-BINDING",
-    "S3-GATE-STAGE-3"
+    "S3-GATE-STAGE-3",
+    "MD-INT-SYNTHETIC-CONTRACT-TEST",
+    "MD-GATE-ENTERPRISE"
    ],
    "window": {
-    "earliest": "2027-03-07",
-    "latest": "2027-06-26"
+    "earliest": "2027-03-14",
+    "latest": "2027-07-15"
    }
   },
   {
@@ -522,8 +528,8 @@
     "KP2-PORTAL-L6-GATE"
    ],
    "window": {
-    "earliest": "2027-03-19",
-    "latest": "2027-08-17"
+    "earliest": "2027-03-26",
+    "latest": "2027-09-05"
    }
   }
  ],
@@ -563,6 +569,44 @@
    "window": {
     "earliest": "2026-12-28",
     "latest": "2027-01-28"
+   }
+  },
+  {
+   "id": "MD",
+   "name": "Med Domain first operating day: dry run, then live on operational records (MED-DOMAIN-ENTERPRISE, D-397)",
+   "after": "M1",
+   "key_stage": 1,
+   "note": "An overlay: it shares packets with the healthcare beta and M3, so it is not added to the programme total. The clinical-app integration and full enterprise scope follow in phase 7.",
+   "packets_remaining": 82,
+   "packets_done": 0,
+   "unknown_ids": [],
+   "points_remaining": 132.5,
+   "points_remaining_range": [
+    132.5,
+    132.5
+   ],
+   "points_done": 0,
+   "pct_done": 0,
+   "build_weeks": [
+    1,
+    2.6
+   ],
+   "beta_weeks": [
+    2,
+    4
+   ],
+   "unlocks": [
+    "Both founders govern with enforceable approvals: reserved matters, spending limits, anti-splitting, no self-approval",
+    "Services from a configurable catalogue are booked, dispatched to credentialed clinicians, completed and billed; an expired credential blocks dispatch",
+    "Client, payer, beneficiary, booking contact and caregiver are separate parties; paying never grants record access",
+    "Local payment methods (cash, card, transfer, pay links, mobile wallets) are configured per business",
+    "Finance reconciles with real payments and expenses; the six-month runway is tracked",
+    "No patient information reaches marketing, AI or another business, including businesses with shared owners",
+    "Everything works with KEY and AI off"
+   ],
+   "window": {
+    "earliest": "2026-12-29",
+    "latest": "2027-01-30"
    }
   }
  ],
