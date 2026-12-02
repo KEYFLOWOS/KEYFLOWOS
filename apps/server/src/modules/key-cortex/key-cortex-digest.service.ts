@@ -6,11 +6,14 @@
  * digest. Digests can be delivered through the CommunicationsService facade.
  */
 
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional, ServiceUnavailableException, forwardRef } from '@nestjs/common';
+import { PrismaService } from '../../core/prisma/prisma.service';
 import { KeyBiEngineService } from './key-bi-engine.service';
 import { KeyCortexInsightService } from './key-cortex-insight.service';
 import { KeyCortexMemoryRetrievalService } from './key-cortex-memory-retrieval.service';
 import { CommunicationsService } from '../communications/communications.service';
+import { ActionNotClearedError, KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
+import { SystemEmailService } from '../notifications/system-email.service';
 
 export interface KeyCortexDigest {
   businessId: string;
@@ -23,6 +26,21 @@ export interface KeyCortexDigest {
   actions: string[];
 }
 
+type DigestEmailSender = {
+  sendTransactional?: (args: {
+    to: string;
+    subject: string;
+    html: string;
+    text?: string;
+  }) => Promise<unknown>;
+  send?: (args: {
+    to: string;
+    subject: string;
+    html: string;
+    text?: string;
+  }) => Promise<unknown>;
+};
+
 @Injectable()
 export class KeyCortexDigestService {
   private readonly logger = new Logger(KeyCortexDigestService.name);
@@ -32,6 +50,12 @@ export class KeyCortexDigestService {
     private readonly insightService: KeyCortexInsightService,
     private readonly memoryRetrieval: KeyCortexMemoryRetrievalService,
     private readonly communications: CommunicationsService,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
+    @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,
+    @Optional()
+    @Inject(forwardRef(() => SystemEmailService))
+    private readonly systemEmail?: SystemEmailService & DigestEmailSender,
   ) {}
 
   /**
@@ -187,35 +211,140 @@ export class KeyCortexDigestService {
     return parts.join(' ');
   }
 
-  private async sendDigest(
+  private async resolveOwnerEmails(businessId: string): Promise<string[]> {
+    const findMany = this.prisma?.client?.membership?.findMany;
+    if (typeof findMany !== 'function') {
+      return [];
+    }
+    const rows = (await findMany({
+      where: { businessId, role: 'OWNER' },
+      select: {
+        userId: true,
+        role: true,
+        user: { select: { id: true, email: true, deletedAt: true, bannedAt: true } },
+      },
+    })) as Array<{
+      role?: string;
+      user?: { email?: string | null; deletedAt?: Date | null; bannedAt?: Date | null } | null;
+    }>;
+
+    const seen = new Set<string>();
+    const emails: string[] = [];
+    for (const row of rows) {
+      if (row.role && row.role !== 'OWNER') continue;
+      const user = row.user;
+      if (!user || user.deletedAt || user.bannedAt) continue;
+      const email = typeof user.email === 'string' ? user.email.trim() : '';
+      if (!email) continue;
+      const lower = email.toLowerCase();
+      if (seen.has(lower)) continue;
+      seen.add(lower);
+      emails.push(email);
+    }
+    return emails;
+  }
+
+  private escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  async sendDigest(
     businessId: string,
     digest: KeyCortexDigest,
     channel: 'email' | 'whatsapp' | 'sms',
+    actionId?: string | null,
   ): Promise<{ success: boolean; contentId?: string; error?: string }> {
-    const subject =
-      digest.period === 'daily'
-        ? `Your daily business digest — ${digest.generatedAt.toLocaleDateString()}`
-        : `Your weekly business digest — week of ${digest.generatedAt.toLocaleDateString()}`;
+    // D-384 Ruling 2 + D-385 Ruling 4 (IA-012 R6 / R5B-S6):
+    // Non-email KEY outbound digests are pinned off for v1. Email digests go strictly to
+    // the business's own active owners resolved from Membership.role === 'OWNER' (never via
+    // CRM contact tag broadcast).
+    if (channel !== 'email') {
+      return {
+        success: false,
+        error: 'KEY outbound digests are restricted to business owner email in v1',
+      };
+    }
+
+    const ownerEmails = await this.resolveOwnerEmails(businessId);
+    if (ownerEmails.length === 0) {
+      return {
+        success: false,
+        error: 'No active business owner email found for digest delivery',
+      };
+    }
 
     const body = this.formatDigestBody(digest);
+    const subject = `KEY ${digest.period === 'daily' ? 'Daily' : 'Weekly'} Business Digest`;
+    const html = `<pre style="font-family:sans-serif;white-space:pre-wrap">${this.escapeHtml(body)}</pre>`;
 
     try {
-      const result = await this.communications.sendBroadcast({
+      const outcome = await this.actionBoundary.admitGovernedEffect(
         businessId,
-        segment: 'business_owners',
-        channel,
-        body,
-      });
+        'proactive_digest_delivery',
+        {
+          digestType: digest.period,
+          periodLabel: digest.period,
+          recipientCount: ownerEmails.length,
+        },
+        {
+          surface: 'PRO_AUTO_MONITOR',
+          principalUserId: null,
+          actionId: actionId ?? null,
+        },
+        async () => {
+          const sender = this.systemEmail;
+          const sendFn =
+            typeof sender?.sendTransactional === 'function'
+              ? (args: { to: string; subject: string; html: string; text: string }) =>
+                  sender.sendTransactional!(args)
+              : typeof sender?.send === 'function'
+                ? (args: { to: string; subject: string; html: string; text: string }) =>
+                    sender.send!(args)
+                : null;
+          if (!sendFn) {
+            return {
+              success: false,
+              error: 'System email service unavailable for owner digest delivery',
+            };
+          }
 
-      return {
-        success: result.success,
-        contentId: result.contentId,
-        error: result.error,
-      };
+          let lastId: string | undefined;
+          let sentCount = 0;
+          let lastError: string | undefined;
+          for (const to of ownerEmails) {
+            try {
+              const res = (await sendFn({ to, subject, html, text: body })) as
+                | { id?: string }
+                | undefined;
+              sentCount++;
+              if (res && typeof res.id === 'string') lastId = res.id;
+            } catch (err: unknown) {
+              const msg = err instanceof Error ? err.message : String(err);
+              this.logger.warn(`[sendDigest] failed for ${businessId}: ${msg}`);
+              lastError = msg;
+            }
+          }
+
+          if (sentCount === 0) {
+            return { success: false, error: lastError ?? 'Owner digest email delivery failed' };
+          }
+          return {
+            success: true,
+            ...(lastId ? { contentId: lastId } : {}),
+            ...(lastError ? { error: lastError } : {}),
+          };
+        },
+      );
+      return outcome.result;
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      this.logger.warn(`[sendDigest] failed for ${businessId}: ${msg}`);
-      return { success: false, error: msg };
+      if (err instanceof ActionNotClearedError || err instanceof ServiceUnavailableException) {
+        this.logger.debug(`[sendDigest] refused by boundary for ${businessId}: ${err.message}`);
+        return { success: false, error: err.message };
+      }
+      throw err;
     }
   }
 

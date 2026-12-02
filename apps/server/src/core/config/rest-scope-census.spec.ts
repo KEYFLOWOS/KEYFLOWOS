@@ -732,10 +732,10 @@ function channelAccountLeaf(leaf: string | null): string | null {
  * comms_send_broadcast (FlowOrchestratorService.executeToolAction) sent no member, so only the binder was checked and
  * KEY reached contacts the same member's HTTP publish leaves out (D-88).
  */
-const MEMBERLESS_AUDIENCE_SENDS: Record<string, string> = {
-  'KeyCortexDigestService.sendDigest':
-    "the scheduled digest: no member starts it; the send still reaches only the contacts the sending account's binder may open (channelRecipients)",
-};
+// D-385 Ruling 4 (IA-012 R6): KeyCortexDigestService.sendDigest no longer calls
+// CommunicationsService.sendBroadcast; owner digests resolve active Membership.role === 'OWNER'
+// emails directly. Zero memberless audience sends remain.
+const MEMBERLESS_AUDIENCE_SENDS: Record<string, string> = {};
 
 interface AudienceSendCall {
   /** The method that makes the call (`Class.method`). */
@@ -2897,18 +2897,19 @@ describe('REST scope census (SWEEP-P0-SCOPES)', () => {
   it('[CEN-11d] (SWEEP-P0-FOLLOWUP repair, COR-1) every call that hands an audience send to the queue (CommunicationsService.sendBroadcast, DeliveryQueueService.publishNow and schedule) names the member who sends, hands its caller\'s input through from a method of the same name, or is a pinned memberless send (the scheduled digest)', () => {
     const calls = audienceSendCalls();
     // guards the guard: the reader sees the senders the review traced (D-384 Ruling 2
-    // pinned CommunicationsAdapterService.sendBroadcast OFF for v1 so it no longer hands off to the queue)
+    // pinned CommunicationsAdapterService.sendBroadcast OFF for v1, and D-385 Ruling 4
+    // moved KeyCortexDigestService.sendDigest to direct owner-membership email delivery)
     expect(calls.map((c) => c.at)).toEqual(
       expect.arrayContaining([
         'FlowOrchestratorService.executeToolAction',
         'CommunicationsAdapterService.execute',
-        'KeyCortexDigestService.sendDigest',
         'CommunicationsService.sendBroadcast',
         'CommunicationsController.publishNow',
         'CommunicationsController.schedule',
       ]),
     );
     expect(calls.map((c) => c.at)).not.toContain('CommunicationsAdapterService.sendBroadcast');
+    expect(calls.map((c) => c.at)).not.toContain('KeyCortexDigestService.sendDigest');
     const problems: string[] = [];
     for (const c of calls) {
       if (c.namesSender || c.passThrough) continue;

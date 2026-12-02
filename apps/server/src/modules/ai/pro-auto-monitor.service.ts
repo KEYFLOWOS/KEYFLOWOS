@@ -11,6 +11,7 @@ import {
   isStructurallyFinancialTool,
 } from '../key-autonomy/proposal-money-tag';
 import { schedulersDisabled } from '../../core/config/env';
+import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 export type InsightSeverity = 'critical' | 'warning' | 'info' | 'opportunity';
 export type InsightCategory =
@@ -79,10 +80,12 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
     @Inject(forwardRef(() => FlowOrchestratorService)) private readonly orchestrator: FlowOrchestratorService,
     @Optional()
     @Inject(KeyCortexApprovalOrchestratorService)
-    private readonly approvalOrchestrator?: KeyCortexApprovalOrchestratorService,
+    private readonly approvalOrchestrator: KeyCortexApprovalOrchestratorService | undefined,
     @Optional()
     @Inject(KeyActionProposalService)
-    private readonly proposalService?: KeyActionProposalService,
+    private readonly proposalService: KeyActionProposalService | undefined,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   onModuleInit() {
@@ -221,12 +224,25 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
           const args = await this.buildAutoExecArgs(businessId, insight);
           if (args) {
             try {
-              const result = await this.orchestrator.autoExecuteToolForMonitoring(
+              const memberId = await monitorMember();
+              const boundaryOutcome = await this.actionBoundary.admitGovernedEffect(
                 businessId,
-                insight.suggestedTool,
-                args,
-                { memberId: await monitorMember() },
+                'pro_auto_monitor_write',
+                { toolName: insight.suggestedTool, category: insight.category },
+                {
+                  surface: 'PRO_AUTO_MONITOR',
+                  principalUserId: null,
+                  policyToolName: insight.suggestedTool,
+                },
+                async () =>
+                  this.orchestrator.autoExecuteToolForMonitoring(
+                    businessId,
+                    insight.suggestedTool!,
+                    args,
+                    { memberId },
+                  ),
               );
+              const result = boundaryOutcome.result;
               if (result.blocked) {
                 this.logger.log(`Tool ${insight.suggestedTool} blocked by governance for ${businessId}, creating approval item`);
               } else if (result.success) {
@@ -242,7 +258,7 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
                 this.logger.warn(`Auto-execution of ${insight.suggestedTool} returned error for ${businessId}: ${result.error}`);
               }
             } catch (err: any) {
-              this.logger.warn(`Auto-execution of ${insight.suggestedTool} failed for ${businessId}: ${(err as Error).message}`);
+              this.logger.warn(`Auto-execution of ${insight.suggestedTool} blocked/failed for ${businessId}: ${(err as Error).message}`);
             }
           }
         } else if (!insight.suggestedTool) {

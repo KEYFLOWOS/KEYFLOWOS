@@ -1,8 +1,9 @@
-import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { Inject, Injectable, forwardRef, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ClientMomentumService } from './client-momentum.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { momentumSchedulerDisabled, schedulersDisabled } from '../../core/config/env';
+import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 const SWEEP_CHECK_INTERVAL_MS = 60 * 1000;
 const TARGET_SWEEP_HOUR = 6;
@@ -16,6 +17,7 @@ export class MomentumSchedulerService implements OnModuleInit, OnModuleDestroy {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(ClientMomentumService) private readonly momentumService: ClientMomentumService,
+    @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   onModuleInit() {
@@ -85,7 +87,13 @@ export class MomentumSchedulerService implements OnModuleInit, OnModuleDestroy {
 
         try {
           this.logger.log(`[MomentumScheduler] Running scheduled sweep for business ${business.id} (tz: ${tz}, local hour: ${localHour})`);
-          const result = await this.momentumService.runDailySweep(business.id);
+          const { result } = await this.actionBoundary.admitGovernedEffect(
+            business.id,
+            'proactive_momentum_sweep',
+            { dateKey },
+            { surface: 'PRO_AUTO_MONITOR', principalUserId: null },
+            async () => this.momentumService.runDailySweep(business.id),
+          );
           this.sweepTracker.set(trackerKey, 'done');
           this.logger.log(`[MomentumScheduler] Sweep complete for ${business.id}: ${result.contactsProcessed} contacts, ${result.recommendationsGenerated} recs, ${result.snapshotsSaved} snapshots`);
         } catch (err: any) {

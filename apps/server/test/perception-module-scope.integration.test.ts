@@ -363,7 +363,12 @@ beforeAll(async () => {
   new EventEmitterFlowBridgeService(events, bus).onModuleInit();
   businessEvents = new BusinessEventService(prisma, events);
   audit = new KeyCortexAuditService(businessEvents);
-  watcher = new InvoiceOverdueWatcherService(prisma, bus);
+  const watcherOversight = new AiOversightService(prisma, {} as never, {} as never, {} as never, {} as never, {} as never);
+  const watcherBoundary = new KeyActionBoundaryService(
+    prisma,
+    { get: (token: unknown) => (token === AiOversightService ? watcherOversight : null) } as never,
+  );
+  watcher = new InvoiceOverdueWatcherService(prisma, bus, watcherBoundary);
   stripe = new StripeConnector(prisma, events, { resolveContact: async () => ({ contactId: null }) } as any);
 
   // The flow orchestrator: the real chat(), streamChat() and buildPerceptionSection over the real memory stores.

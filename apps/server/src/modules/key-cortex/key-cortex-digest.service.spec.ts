@@ -25,6 +25,17 @@ function createMockCommunications() {
   };
 }
 
+function createMockActionBoundary() {
+  return {
+    admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+      actionId: 'test',
+      fingerprint: 'fp',
+      result: await fn(),
+      replayed: false,
+    })),
+  };
+}
+
 function createMentalModel(overrides: any = {}) {
   return {
     businessId: 'biz_1',
@@ -97,6 +108,7 @@ describe('KeyCortexDigestService', () => {
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as never,
     );
 
     const digest = await service.generateDailyDigest('biz_1');
@@ -124,6 +136,7 @@ describe('KeyCortexDigestService', () => {
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as never,
     );
 
     const digest = await service.generateWeeklyDigest('biz_1');
@@ -144,6 +157,7 @@ describe('KeyCortexDigestService', () => {
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as never,
     );
 
     const digest = await service.generateDailyDigest('biz_1');
@@ -152,46 +166,81 @@ describe('KeyCortexDigestService', () => {
     expect(digest.alerts).toEqual([]);
   });
 
-  it('deliverDailyDigest sends via communications facade', async () => {
+  it('deliverDailyDigest sends owner email resolved from Membership.role === OWNER (D-385 R4)', async () => {
     const biEngine = createMockBiEngine({ mentalModel: createMentalModel() });
     const insightService = createMockInsightService({ report: createReport() });
     const memoryRetrieval = createMockMemoryRetrieval();
     const communications = createMockCommunications();
+    const prisma = {
+      client: {
+        membership: {
+          findMany: vi.fn().mockResolvedValue([
+            {
+              userId: 'usr_owner_1',
+              role: 'OWNER',
+              user: { id: 'usr_owner_1', email: 'owner@biz1.test', deletedAt: null, bannedAt: null },
+            },
+          ]),
+        },
+      },
+    };
+    const systemEmail = {
+      sendTransactional: vi.fn().mockResolvedValue({ id: 'email_1' }),
+    };
 
     const service = new KeyCortexDigestService(
       biEngine as any,
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as never,
+      prisma as never,
+      systemEmail as never,
     );
 
     const { digest, result } = await service.deliverDailyDigest('biz_1', 'email');
 
     expect(digest.period).toBe('daily');
     expect(result.success).toBe(true);
-    expect(result.contentId).toBe('content_1');
-    expect(communications.sendBroadcast).toHaveBeenCalledWith(
+    expect(communications.sendBroadcast).not.toHaveBeenCalled();
+    expect(systemEmail.sendTransactional).toHaveBeenCalledWith(
       expect.objectContaining({
-        businessId: 'biz_1',
-        segment: 'business_owners',
-        channel: 'email',
-        body: expect.stringContaining(digest.summary),
+        to: 'owner@biz1.test',
+        text: expect.stringContaining(digest.summary),
       }),
     );
   });
 
-  it('delivery returns success false when communications fails', async () => {
+  it('delivery returns success false when owner email delivery fails', async () => {
     const biEngine = createMockBiEngine({ mentalModel: createMentalModel() });
     const insightService = createMockInsightService({ report: createReport() });
     const memoryRetrieval = createMockMemoryRetrieval();
     const communications = createMockCommunications();
-    communications.sendBroadcast.mockRejectedValue(new Error('No destination'));
+    const prisma = {
+      client: {
+        membership: {
+          findMany: vi.fn().mockResolvedValue([
+            {
+              userId: 'usr_owner_1',
+              role: 'OWNER',
+              user: { id: 'usr_owner_1', email: 'owner@biz1.test', deletedAt: null, bannedAt: null },
+            },
+          ]),
+        },
+      },
+    };
+    const systemEmail = {
+      sendTransactional: vi.fn().mockRejectedValue(new Error('No destination')),
+    };
 
     const service = new KeyCortexDigestService(
       biEngine as any,
       insightService as any,
       memoryRetrieval as any,
       communications as any,
+      createMockActionBoundary() as never,
+      prisma as never,
+      systemEmail as never,
     );
 
     const { result } = await service.deliverDailyDigest('biz_1');

@@ -1820,6 +1820,11 @@
       "prefix": "v12c_",
       "owner": "apps/server/test/ia-012-packet-b1-content-intake.integration.test.ts",
       "packet": "V1-12 (IA-012 Packet B1 R7 content-approvers, content-review, and plan-hash real-DB proof)"
+    },
+    {
+      "prefix": "v12d_",
+      "owner": "apps/server/test/ia-012-packet-b-governance.integration.test.ts",
+      "packet": "V1-12 (IA-012 Packet B2 R7 proactive loops, oversight, re-confirmation, and digest real-DB proof)"
     }
   ],
   "pendingRenames": [],

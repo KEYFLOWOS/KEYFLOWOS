@@ -20,6 +20,17 @@ function createEventBus() {
   };
 }
 
+function createActionBoundary() {
+  return {
+    admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+      actionId: 'test',
+      fingerprint: 'fp',
+      result: await fn(),
+      replayed: false,
+    })),
+  };
+}
+
 function createBooking(overrides: any = {}) {
   return {
     id: 'bk_1',
@@ -43,7 +54,7 @@ describe('BookingNoShowWatcherService', () => {
     const bookings = [createBooking(), createBooking({ id: 'bk_2' })];
     const mockPrisma = createMockPrisma({ bookings });
     const eventBus = createEventBus();
-    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any);
+    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     const count = await service.scan('biz_1');
 
@@ -71,7 +82,7 @@ describe('BookingNoShowWatcherService', () => {
   it('returns 0 when no past confirmed bookings exist', async () => {
     const mockPrisma = createMockPrisma({ bookings: [] });
     const eventBus = createEventBus();
-    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any);
+    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     const count = await service.scan('biz_1');
 
@@ -84,7 +95,7 @@ describe('BookingNoShowWatcherService', () => {
     const bookings = [createBooking()];
     const mockPrisma = createMockPrisma({ businesses, bookings });
     const eventBus = createEventBus();
-    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any);
+    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     const count = await service.scanAll();
 
@@ -98,7 +109,7 @@ describe('BookingNoShowWatcherService', () => {
       .mockResolvedValueOnce([createBooking()])
       .mockRejectedValueOnce(new Error('DB error'));
     const eventBus = createEventBus();
-    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any);
+    const service = new BookingNoShowWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     const count = await service.scanAll();
 

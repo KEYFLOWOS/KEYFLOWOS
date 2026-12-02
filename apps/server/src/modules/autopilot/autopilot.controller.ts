@@ -235,12 +235,23 @@ export class AutopilotController {
     return this.delegationLoopService.updateLoop(businessId, loopId, body);
   }
 
+  @Post('loops/:loopId/propose')
+  @RequireModuleScope('automations', 'write')
+  async proposeLoop(
+    @Param('businessId') businessId: string,
+    @Param('loopId') loopId: string,
+    @Req() req: { user?: { id?: string } },
+  ) {
+    return this.delegationLoopService.proposeLoopRun(businessId, loopId, resolvingUserId(req));
+  }
+
   @Post('loops/:loopId/run')
   async runLoop(
     @Param('businessId') businessId: string,
     @Param('loopId') loopId: string,
+    @Body() body?: { actionId?: string },
   ) {
-    return this.delegationLoopService.runLoop(businessId, loopId);
+    return this.delegationLoopService.runLoop(businessId, loopId, body?.actionId);
   }
 
   @Get('loops/:loopId/runs')
@@ -337,12 +348,9 @@ Return ONLY valid JSON in this exact format:
         return { success: false, error: `Delegation loop type "${body.recommendedLoopType}" not found` };
       }
 
-      const updated = await this.prisma.client.delegationLoop.update({
-        where: { id: loop.id },
-        data: {
-          config: (body.proposedConfig as any) ?? loop.config,
-          enabled: body.enabled ?? true,
-        },
+      const updated = await this.delegationLoopService.updateLoop(businessId, loop.id, {
+        ...(body.proposedConfig !== undefined ? { config: body.proposedConfig } : {}),
+        enabled: body.enabled ?? true,
       });
 
       return {

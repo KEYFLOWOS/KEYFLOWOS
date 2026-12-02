@@ -1252,7 +1252,13 @@ export class KeyActionBoundaryService {
       beforeClaim?: () => Promise<void>;
     },
     effectFn: () => Promise<T>,
-  ): Promise<{ actionId: string; fingerprint: string; result: T; replayed: boolean }> {
+  ): Promise<{
+    actionId: string;
+    fingerprint: string;
+    result: T;
+    replayed: boolean;
+    approverNeedsReconfirmation?: boolean;
+  }> {
     const descriptor = GOVERNED_EFFECT_CAPABILITIES[capabilityName];
     if (!descriptor) {
       throw new ActionNotClearedError(
@@ -1530,19 +1536,34 @@ export class KeyActionBoundaryService {
           'AWAITING_APPROVAL',
         );
       }
+      const isStandingApproval = Boolean(
+        (descriptor as { standingApproval?: boolean }).standingApproval,
+      );
       const {
         principal: approver,
         membership: approverMembership,
         isOwner: approverIsOwner,
       } = await this.readPrincipalWithMembership(this.prisma.client, businessId, approverUserId);
-      // D-384 Ruling 1: live active membership + tier >= riskTier required (no SUPER_ADMIN bypass).
-      if (approver.basis === 'none' || !approverMembership || approver.approvalTier < descriptor.riskTier) {
-        throw new ActionNotClearedError(
-          'PRINCIPAL_NOT_AUTHORIZED',
-          `Approver no longer holds tier ${descriptor.riskTier} authority`,
-          ctx.actionId,
-          'AWAITING_APPROVAL',
-        );
+      const approverStillAuthorized =
+        approver.basis !== 'none' &&
+        Boolean(approverMembership) &&
+        approver.approvalTier >= descriptor.riskTier;
+      let approverNeedsReconfirmation = false;
+
+      // D-384 Ruling 1: single-use approvals require live active membership + tier >= riskTier.
+      // D-385 Ruling 1: a standing approval stays valid when its approver leaves or loses
+      // authority — the loop keeps running and signals the caller to flag & notify the owner once.
+      if (!approverStillAuthorized) {
+        if (isStandingApproval) {
+          approverNeedsReconfirmation = true;
+        } else {
+          throw new ActionNotClearedError(
+            'PRINCIPAL_NOT_AUTHORIZED',
+            `Approver no longer holds tier ${descriptor.riskTier} authority`,
+            ctx.actionId,
+            'AWAITING_APPROVAL',
+          );
+        }
       }
       if (ctx?.requireOwnerApprover && !approverIsOwner) {
         throw new ActionNotClearedError(
@@ -1552,10 +1573,6 @@ export class KeyActionBoundaryService {
           'AWAITING_APPROVAL',
         );
       }
-
-      const isStandingApproval = Boolean(
-        (descriptor as { standingApproval?: boolean }).standingApproval,
-      );
 
       // Run pre-claim checks (rate limits, provider configuration) BEFORE consuming
       // the APPROVED proposal so 429/503 refusals preserve approval.
@@ -1616,7 +1633,13 @@ export class KeyActionBoundaryService {
           throw claimErr;
         }
         const result = await effectFn();
-        return { actionId: proposal.id, fingerprint, result, replayed: false };
+        return {
+          actionId: proposal.id,
+          fingerprint,
+          result,
+          replayed: false,
+          ...(approverNeedsReconfirmation ? { approverNeedsReconfirmation: true } : {}),
+        };
       }
 
       // R5A-S9: Take the canonical executionClaimKey inside a transaction with the

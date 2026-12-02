@@ -7,9 +7,10 @@
  * rows so every KEY role can subscribe.
  */
 
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, ServiceUnavailableException, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { KeyCortexEventBusService } from '../key-cortex-event-bus.service';
+import { ActionNotClearedError, KeyActionBoundaryService } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 @Injectable()
 export class InvoiceOverdueWatcherService {
@@ -18,6 +19,8 @@ export class InvoiceOverdueWatcherService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly eventBus: KeyCortexEventBusService,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   /**
@@ -39,36 +42,58 @@ export class InvoiceOverdueWatcherService {
       orderBy: { dueDate: 'asc' },
     });
 
+    let emitted = 0;
     for (const invoice of invoices) {
       const daysOverdue = invoice.dueDate
         ? Math.floor((now.getTime() - new Date(invoice.dueDate).getTime()) / (1000 * 60 * 60 * 24))
         : 0;
 
-      await this.eventBus.publish({
-        source: 'proactive_watcher',
-        type: 'proactive.invoice_overdue',
-        businessId,
-        payload: {
-          invoiceId: invoice.id,
-          invoiceNumber: invoice.invoiceNumber,
-          dueDate: invoice.dueDate,
-          total: invoice.total,
-          currency: invoice.currency,
-          daysOverdue,
-          contact: invoice.contact,
-        },
-        metadata: {
-          entityType: 'Invoice',
-          entityId: invoice.id,
-          importance: daysOverdue > 30 ? 'critical' : 'high',
-        },
-      });
+      try {
+        await this.actionBoundary.admitGovernedEffect(
+          businessId,
+          'proactive_watcher_emit',
+          {
+            watcher: 'invoice_overdue',
+            eventType: 'proactive.invoice_overdue',
+            entityId: invoice.id,
+          },
+          { surface: 'PRO_AUTO_MONITOR', principalUserId: null },
+          async () => {
+            await this.eventBus.publish({
+              source: 'proactive_watcher',
+              type: 'proactive.invoice_overdue',
+              businessId,
+              payload: {
+                invoiceId: invoice.id,
+                invoiceNumber: invoice.invoiceNumber,
+                dueDate: invoice.dueDate,
+                total: invoice.total,
+                currency: invoice.currency,
+                daysOverdue,
+                contact: invoice.contact,
+              },
+              metadata: {
+                entityType: 'Invoice',
+                entityId: invoice.id,
+                importance: daysOverdue > 30 ? 'critical' : 'high',
+              },
+            });
+          },
+        );
+        emitted++;
+      } catch (err: unknown) {
+        if (err instanceof ActionNotClearedError || err instanceof ServiceUnavailableException) {
+          this.logger.debug(`[scan] ${businessId}: invoice overdue emit refused by boundary: ${err.message}`);
+          break;
+        }
+        throw err;
+      }
     }
 
     this.logger.debug(
-      `[scan] ${businessId}: emitted ${invoices.length} overdue invoice event(s)`,
+      `[scan] ${businessId}: emitted ${emitted} overdue invoice event(s)`,
     );
-    return invoices.length;
+    return emitted;
   }
 
   /**

@@ -20,6 +20,17 @@ function createEventBus() {
   };
 }
 
+function createActionBoundary() {
+  return {
+    admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+      actionId: 'test',
+      fingerprint: 'fp',
+      result: await fn(),
+      replayed: false,
+    })),
+  };
+}
+
 function createInvoice(overrides: any = {}) {
   return {
     id: 'inv_1',
@@ -41,7 +52,7 @@ describe('InvoiceOverdueWatcherService', () => {
     const invoices = [createInvoice(), createInvoice({ id: 'inv_2', total: 300 })];
     const mockPrisma = createMockPrisma({ invoices });
     const eventBus = createEventBus();
-    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any);
+    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     const count = await service.scan('biz_1');
 
@@ -72,7 +83,7 @@ describe('InvoiceOverdueWatcherService', () => {
     ];
     const mockPrisma = createMockPrisma({ invoices });
     const eventBus = createEventBus();
-    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any);
+    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     await service.scan('biz_1');
 
@@ -86,7 +97,7 @@ describe('InvoiceOverdueWatcherService', () => {
   it('returns 0 when no overdue invoices exist', async () => {
     const mockPrisma = createMockPrisma({ invoices: [] });
     const eventBus = createEventBus();
-    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any);
+    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     const count = await service.scan('biz_1');
 
@@ -99,7 +110,7 @@ describe('InvoiceOverdueWatcherService', () => {
     const invoices = [createInvoice()];
     const mockPrisma = createMockPrisma({ businesses, invoices });
     const eventBus = createEventBus();
-    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any);
+    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     const count = await service.scanAll();
 
@@ -116,7 +127,7 @@ describe('InvoiceOverdueWatcherService', () => {
       .mockResolvedValueOnce([createInvoice()])
       .mockRejectedValueOnce(new Error('DB error'));
     const eventBus = createEventBus();
-    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any);
+    const service = new InvoiceOverdueWatcherService(mockPrisma as any, eventBus as any, createActionBoundary() as never);
 
     const count = await service.scanAll();
 
