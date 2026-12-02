@@ -499,8 +499,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEPLOY-GATE-ONE-READER (gate, S, P2, RND-F packet 2): one ci-verdict-for-commit.sh used by the workflow preflight and scripts/deploy.sh; before the next deploy by approval, in order 2, 3, 4; tell the owner"
    }
   },
   {
@@ -513,8 +514,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "SETTINGS-EXPECTED (gate, S, P2, RND-F packet 3; after PIPELINE-WATCHDOG and DEPLOY-GATE-ONE-READER): settings-expected.json for the ruleset and Production environment, offline spec plus a fail-closed deploy preflight read"
    }
   },
   {
@@ -527,8 +529,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEPLOY-WRAPPER-LOG-FILING (gate, XS, P3, RND-F packet 4; after SETTINGS-EXPECTED): one deploy-by-key.spec.mjs case per privately held finding; first real run owner-watched"
    }
   },
   {
@@ -556,8 +559,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "MOCK-RESET-CENSUS (server spec files, Claude lane as a census, XS, P2, RND-F packet 6; independent; tell Antigravity on #273 before it is cut): bare-package vi.mock specs reset modules; the two named specs fixed"
    }
   },
   {
@@ -570,8 +574,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "CURSOR-PAGING-KEYSET (server, M, P2, RND-F packet 10; after M202 (#409)): one keyset pageAllById helper for the 21 internal scans in 11 files; cursor census shrink-only"
    }
   },
   {
@@ -584,8 +589,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "TEST-FAKE-TIMERS-RESET (server, XS, P2, RND-B packet 9; independent): unit.setup afterEach restores real timers when vi.isFakeTimers(); the two specs restore in afterEach; RED pins test order (suite shuffles, isolate false)"
    }
   },
   {
@@ -613,8 +619,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEP-ADVISORY-REGISTER (gate, S, P2, RND-F packet 5; after V1-FU-TAR-ADVISORY (M203, #410) and M202 (#409)): override register with exit conditions and a shrink-only moderate/low register; blocking level per RND-F owner question 1 (default: stay high)"
    }
   },
   {
@@ -642,8 +649,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Folded into RND-D CHECKOUT-GETTING-PAID (both, M, P0): extra RED, no method preselected and Place order disabled until the gateway answers, 'Checking payment options' announced; no new packet"
    }
   },
   {
@@ -656,8 +664,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "ACCOUNTANT-BOX-HONEST (web, XS, P2, RND-B packet 6; independent): no guessed 'email service' cause on 503, focus to Send after a refusal, 30 s bounded wait ending 'couldn't confirm the send' and closable"
    }
   },
   {
@@ -670,8 +679,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Paths: RENAME-AND-ENV-FOLLOWERS (gate, S, P1, RND-F packet 7; after M202 (#409)); green half folded into RND-D JOURNEY-STEP-CENSUS, E2E-LIVE-VISIBLE and JOURNEY-SPEC-RACES"
    }
   },
   {
@@ -684,8 +694,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "PUBLIC-ID-ANSWER-UNIFORM (server, S, P1, RND-C packet 5): table-driven real-HTTP test over every public id-taking handler, same answer for closed and unknown ids; after RND-D CHECKOUT-BY-ID-HARDENING and RND-A FU-BARE-ID-INVOICE-LIVE (merge into the former if the private brief shows the same files)"
    }
   },
   {
@@ -713,8 +724,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Folded into RND-D CHECKOUT-BY-ID-HARDENING (server, S, P1): extra RED, one real-HTTP operator case per bare-id route signed in through the real AuthMiddleware; no new packet"
    }
   },
   {
@@ -742,8 +754,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "RENAME-AND-ENV-FOLLOWERS (gate, S, P3, RND-F packet 7; after M202 (#409)): the two stale D-379 comments fixed and pinned, the three prose citations re-located"
    }
   },
   {
@@ -786,8 +799,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEP-ADVISORY-REGISTER (gate, S, P2, RND-F packet 5; after V1-FU-TAR-ADVISORY (M203, #410) and M202 (#409)): socket.io-adapter moved to 2.5.9 in the lockfile; declared-range fixture check"
    }
   },
   {
@@ -828,8 +842,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Folded into H1-S1-SWJS-HARDENING (web, S, phase 6): cache names stamped from the build commit; its owner widens the write set to the Dockerfile or a build script, otherwise this stays its own XS gate/web packet; P2"
    }
   },
   {
@@ -871,8 +886,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "Owned elsewhere: the server lane's V1-FU-BLUEPRINT-POOL-CONTENTION (claimed, behind V1-FU-BLUEPRINT-LEGAL-OWNERSHIP); no new packet; RND-C section 3 gives advisory RED and GREEN"
    }
   },
   {
@@ -914,8 +930,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "DEMO-SEED-DOOR-REMOVE (both, S, P1, RND-C packet 6): button, client helper, seed-demo route, dead service method and seeder write paths removed (D-157); default KEEP for the Release 0 suite, AMEND only with recorded authority"
    }
   },
   {
@@ -958,8 +975,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "SIGHT-FLAG-REQUIRED (server, S, P1, RND-C packet 3) with FU-L-053 (a): reader-sight flag required at all 16 sites, closed runtime default, four dead callers deleted, as-any casts removed; real-DB GRD-03/04; can share a wave with TOF-SELF-MODEL-OWNER-ONLY"
    }
   },
   {
@@ -972,8 +990,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "TOF-SELF-MODEL-OWNER-ONLY (server, XS, P2, RND-C packet 4): selfModel only for an OWNER member (D-189); the :514 case corrected with D-189 as authority; rebases after IA-012 Packet A if it touches key-cortex.controller.ts"
    }
   },
   {
@@ -1015,8 +1034,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "No packet yet: waits on NAV-B-HIDE (Data Inbox is reachable on main); if it stays visible, write sweep-data-inbox.spec.ts as named under LIVE-SWEEPS-RUN (gate, M), else record the check MOOT; P2"
    }
   },
   {
@@ -1029,8 +1049,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "PUBLIC-EVENTS-SWEEP (web, XS, P2, RND-C packet 13): sweep-public-events.spec.ts as named; after LIVE-SWEEPS-RUN (gate, M, packet 12, after RND-D JOURNEY-STEP-CENSUS and E2E-LIVE-VISIBLE), which runs the live sweeps in CI"
    }
   },
   {
@@ -1043,8 +1064,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "OPS-CONSOLE-WEB (web, M, P2, RND-C packet 14): read-only admin console page with stale and unavailable states, bundle test for no credential, behind the admin sign-in (D-237, D-290/D-291)"
    }
   },
   {
@@ -1057,8 +1079,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "CREDIT-AWARE-OWED-WEB (web, S, P1, RND-C packet 7): OWED_STATUSES includes PARTIALLY_CREDITED and owed sums read the server's remaining; CH-33 asserts web equals the server list"
    }
   },
   {
@@ -1116,8 +1139,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Folded into V1-PLAN-RECUT NAV-B-HIDE-2 (web, L, P1): DoD line, Purchasing menu and layout use useModuleVisible('procurement'); its owner adds apps/web/src/lib/nav-config.ts to the write set"
    }
   },
   {
@@ -1144,8 +1168,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "Fix after M202 merges, RND-B 0c (web, XS, P3; follow-up packet against the merged code, id from the coordinator, runs first after M202 (#409)): adjust uses showRefusal with REFUSAL_TOAST_ID; WEB-INV-01 updated"
    }
   },
   {
@@ -1158,8 +1183,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Already fixed on wave M202 (#409): closes when M202 merges; RENAME-AND-ENV-FOLLOWERS (gate, S, RND-F packet 7(b)) adds the NEXT_PUBLIC env census as its guard; P2"
    }
   },
   {
@@ -1200,8 +1226,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "Delete, not repair: DEAD-FAKE-SUCCESS-DELETE (web, M, P1, RND-B packet 4; after TRUTHFUL-UI-CENSUS and after M202 (#409)): KeySuggestionCards and its export removed (no importer; a KEY card action is off for v1, D-384/D-389); T2 held at 0"
    }
   },
   {
@@ -1214,8 +1241,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "ATTACHMENT-CHIP-AND-DB-PROOF (both, S, P2, RND-C packet 10): attachment chip on a reopened chat (name and type only) and the named real-DB attachment-persist-separate.integration.test.ts"
    }
   },
   {
@@ -1228,8 +1256,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "EVAL-HARNESS-NEGATIVE-CONTROLS (gate, XS spike, P2, RND-C packet 11): a server negative-controls manifest in a job with the workspace installed; if the spike fails, a recorded one-off run and the DoD change go to the owner"
    }
   },
   {
@@ -1242,8 +1271,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "Split: (a) SIGHT-FLAG-REQUIRED (server, S, P1); (c, d) HB-PLAN-TRUTH (docs + gate, S, P1, RND-C packet 1); (b) waits on RND-C owner question 1 (does D-394 cover OQ-3, 6 to 9) and is applied through P441"
    }
   },
   {
@@ -1286,8 +1316,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "STOCK-WRITE-ONE-PATH = FU-STOCK-ADJUST-AND-SHEETS-FLOOR (server, S, P1, RND-F packet 11; after M202 (#409)): adjust and Sheets apply through setInventoryStock's lock and floor, Excel movement names its uploader, stock-write census"
    }
   },
   {
@@ -1315,8 +1346,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "MOUNT-QUOTES-TIDY (web, XS, P2, RND-C packet 9): only the live commerce-hub link repointed to /app/commerce/invoices; dead code (FinancePipeline, PaymentRecordModal, money/components) goes to RND-B DEAD-FAKE-SUCCESS-DELETE after M202 (#409)"
    }
   },
   {
@@ -1508,8 +1540,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "SEND-OUTCOME-WORDS (web, S, P1, RND-B packet 2; after M202 (#409), sequenced with RND-D INVOICE-SHARE-DOORS): one sendOutcome helper; invoice 'Send reminder' doors call the reminder route; Action Queue says 'Follow-up logged'; dead sites go with packet 4"
    }
   },
   {
@@ -1537,8 +1570,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "Already fixed on PLAN-TABLE-WEB round 2 (f39c1429c, upgrade-modal-plan-table.test.tsx), RND-B 0a: closes when that branch merges; no new packet"
    }
   },
   {
@@ -1551,8 +1585,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "CLAIM-COPY-TRUE-ONLY (web, M, P1, RND-B packet 3; after PLAN-TABLE-WEB): no autopilot, Full Autopilot or Do & Tell modes, no '50 AI credits'; confirm-only in step with KMS-BETA-CONFIRM-ONLY-CAP; /directory (F3) and the store drawer close with RND-D HARNESS-REMOVAL web half"
    }
   },
   {
@@ -1565,8 +1600,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "CUSTOM-DOMAIN-HIDE (web, XS, P2, RND-B packet 8; proceeds now under D-303/D-331) unmounts both custom-domain inputs; plan copy in CLAIM-COPY-TRUE-ONLY (packet 3); owner question 1 decides only whether a V1+ build packet follows"
    }
   },
   {
@@ -1579,8 +1615,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "PUBLIC-SAFETY-SCRUB (docs + gate, S, P1, RND-F packet 8; second, after PIPELINE-WATCHDOG): structural census holding no values; scrub on the source docs branch (M201 already scrubs two docs); SECURITY.md per RND-F owner question 2; tell the owner"
    }
   },
   {
@@ -1593,8 +1630,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "Fix after M202 merges, RND-B 0b (web, XS, P2; follow-up packet against the merged code, id from the coordinator, runs first after M202 (#409)): AR queue skips only VOID from the status read; comment says a refund can reopen PAID (D-14, D-102)"
    }
   },
   {
@@ -1607,8 +1645,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "HB-PLAN-TRUTH (docs + gate, S, P1, RND-C packet 1; first): alias map for the 27 unknown dependency ids, status.mjs warns and refuses a mismatched write, 7 VERIFIED and 1 PARTIAL recorded; plus LEDGER-ZONED-DATES-WEB (web, XS, packet 8) for FU-LEDGER-ZONED-FROM"
    }
   },
   {
@@ -1651,8 +1690,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "TENANT-CENSUS-R5 (gate, XS, P3, RND-F packet 9; after M202 (#409)): stringWords unions the raw regexWords pass; importBases resolves package exports maps"
    }
   },
   {
@@ -1666,7 +1706,8 @@
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "needed",
-    "record": null
+    "record": null,
+    "note": "not covered by RND-E; next R&D pass"
    }
   },
   {
@@ -1680,7 +1721,8 @@
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "needed",
-    "record": null
+    "record": null,
+    "note": "not covered by RND-E; next R&D pass"
    }
   },
   {
@@ -1708,8 +1750,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "CLAIM-COPY-TRUE-ONLY (web, M, P1, RND-B packet 3; after PLAN-TABLE-WEB): auth panels drop the AI Assistant line, 'Smart Analytics' becomes 'Reports'; auth-approved-copy.ts and auth-pages-cases.tsx updated (they pinned the defect); follows OQ-PLAN-AI-COPY default"
    }
   },
   {
@@ -1722,8 +1765,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
-    "state": "needed",
-    "record": null
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "AI-USAGE-LABELS (web, XS, P3, RND-B packet 7; after PLAN-TABLE-WEB): aiFeatureLabel(key) in lib/plan-table.ts pinned to AI_CREDIT_COSTS, readable fallback, never the raw key; T6 to 0"
    }
   },
   {
@@ -1754,6 +1798,66 @@
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "BOOKING-FORFEIT-EVENT (server, XS, P0): add the forfeit type to CONTACT_EVENT_TYPES in packages/shared/src/contact-events.ts; RED: real-CRM integration, customer cancel of a paid-deposit booking answers 200; unblocks SWP-CALENDAR-TRUTH (F7c)"
+   }
+  },
+  {
+   "id": "FU-L-089",
+   "title": "PIPE-NEW-1: nothing detects a PR head whose required checks are missing or late (a delayed pull_request event looked like a dropped one for about 17 minutes), and the main-red issue is never closed on a green main",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-F-PIPELINE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "PIPELINE-WATCHDOG (gate, S-M, P1, RND-F packet 1; first): scheduled read-only pipeline-watch rules (late at 15 min, missing at 45, self-clearing), one issue edited in place, same module run read-only by the agent loop; main-red close moves into main-red-alert.yml"
+   }
+  },
+  {
+   "id": "FU-L-090",
+   "title": "Approval detail page: cancelApprovalRequest calls a cancel path no server route serves, so cancelling always fails while the page says it worked (RND-C rule E, live door)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-C-HALF-BUILT",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "CLIENT-PATH-LIVE-DOORS (web, S, P1, RND-C packet 16) with FU-L-090/FU-L-091: point the client at the served approval route after confirming its cancel meaning; RED checks the request path against the controller; the success words go to RND-B DISCARDED-ANSWER-DRAIN-MONEY"
+   }
+  },
+  {
+   "id": "FU-L-091",
+   "title": "Automations: updateCrossModuleWorkflow uses the wrong path prefix (/flow/ instead of /api/flows/), so every workflow save errors (RND-C rule E, live door)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-C-HALF-BUILT",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "CLIENT-PATH-LIVE-DOORS (web, S, P1, RND-C packet 16) with FU-L-090: PATCH the served cross-module-workflows route; RED checks the request path against flow.controller; rule E's pending:16 entries removed"
+   }
+  },
+  {
+   "id": "FU-L-092",
+   "title": "Dependabot alerts are on but read by nobody: 77 open (5 high), 4 of the highs in the sandbox lockfile that pnpm audit never reads; the two advisory sources disagree and no rule names which one counts",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-F-PIPELINE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEP-ADVISORY-REGISTER (gate, S, P2, RND-F packet 5; after V1-FU-TAR-ADVISORY (M203, #410) and M202 (#409)) names its advisory source and covers every tracked lockfile or excludes one with a reason; PIPELINE-WATCHDOG W4 reports highs by source; RND-F owner question 1"
    }
   }
  ],
