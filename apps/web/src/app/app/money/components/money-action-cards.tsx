@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { AlertTriangle, Clock, FileText, TrendingDown, Send, Zap, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { formatCurrency } from "@/lib/currency";
+import { showRefusal } from "@/lib/failure-kit";
 import {
   sendInvoiceReminder,
   sendStaleQuoteFollowUp,
@@ -52,10 +53,23 @@ export function MoneyActionCards({
 
     setLoadingId("overdue");
     try {
-      await Promise.all(
+      // FU-REMINDER-HONESTY: sendInvoiceReminder answers a refusal as { data: null, error } and does not throw, and
+      // delivered: false (no email on file) was logged, not emailed. Only a delivered reminder is said as sent.
+      const answers = await Promise.all(
         overdue.slice(0, 3).map((i) => sendInvoiceReminder(businessId, i.id, {}))
       );
-      toast.success(`Reminders sent to ${Math.min(overdue.length, 3)} clients`);
+      const total = answers.length;
+      const sent = answers.filter((a) => !a.error && a.data?.delivered === true).length;
+      const refused = answers.find((a) => a.error !== null && a.error !== undefined);
+      const notEmailed = answers.filter((a) => !a.error && a.data?.delivered !== true).length;
+      if (sent === total) {
+        toast.success(`Reminders sent to ${total} client${total === 1 ? "" : "s"}`);
+      } else {
+        const parts = [sent === 0 ? "No reminder was sent." : `${sent} of ${total} reminders sent.`];
+        if (notEmailed > 0) parts.push(`${notEmailed} logged but not emailed (no email on file).`);
+        toast.warning(parts.join(" "));
+        if (refused) showRefusal(refused, { what: "send invoice reminders" });
+      }
     } catch {
       toast.error("Failed to send reminders");
     } finally {

@@ -19,6 +19,22 @@ import { moduleReadRefusal, moduleWriteRefusal } from "@/lib/module-access";
 import { discardRun, listRuns, type PayrollRunListItem } from "@/lib/api/payroll";
 import { formatCurrency } from "@/lib/currency";
 import { memberModuleLevelsOf, type ModuleLevels } from "@/lib/nav-config";
+import { canRemindInvoice } from "@/lib/commerce-status";
+
+/** FU-REMINDER-HONESTY (RH-2): how many invoice status reads the AR Clerk Queue runs at once. */
+const INVOICE_READ_CONCURRENCY = 6;
+
+/**
+ * FU-REMINDER-HONESTY: the invoice a queue item names, and the status the signal recorded for it. The overdue watcher
+ * names payload.invoiceId only; invoice.sent / .overdue / .void / .paid carry payload.invoice with its status then.
+ */
+function queueInvoiceOf(signal: FlowSignal): { invoiceId: string | null; recordedStatus: string | null } {
+  const payload = signal.payload ?? {};
+  const invoice = payload.invoice as { id?: unknown; status?: unknown } | undefined;
+  const id = typeof payload.invoiceId === "string" ? payload.invoiceId : typeof invoice?.id === "string" ? invoice.id : null;
+  const status = typeof invoice?.status === "string" ? invoice.status : null;
+  return { invoiceId: id, recordedStatus: status };
+}
 
 interface FinancialOverview {
   cashBalance: number;
@@ -158,24 +174,91 @@ export default function FinancialFlowPage() {
     };
   }, [businessId, roleKey]);
 
+  // FU-REMINDER-HONESTY: each queued invoice's current status (GET .../invoices/:id), so Remind is offered only where
+  // the server's gate (SENT, OVERDUE, PARTIALLY_PAID) would send it. A read that does not answer leaves the signal's
+  // recorded status; with neither, Remind stays and the server's refusal is said in the queue (COR-HID-1).
+  // The reads wait for the member's my-access answer and are skipped when it states no revenue read (the read is
+  // revenue read, D-100: each would be refused). Only items whose recorded status is unknown or remindable are read
+  // (a recorded PAID or VOID cannot become remindable), at most INVOICE_READ_CONCURRENCY at a time.
+  const [invoiceStatusById, setInvoiceStatusById] = useState<Record<string, string>>({});
+  const levelsKnownForBusiness = Boolean(levelsAnswer && levelsAnswer.businessId === businessId);
+  const revenueUnreadable = levelsKnownForBusiness && levelsAnswer?.levels?.revenue === "none";
+  useEffect(() => {
+    if (!businessId || !levelsKnownForBusiness || revenueUnreadable) return;
+    const ids = Array.from(
+      new Set(
+        signals
+          .map((s) => queueInvoiceOf(s))
+          .filter(({ invoiceId, recordedStatus }) => !!invoiceId && (recordedStatus === null || canRemindInvoice(recordedStatus)))
+          .map(({ invoiceId }) => invoiceId as string),
+      ),
+    );
+    if (ids.length === 0) return;
+    let cancelled = false;
+    const readStatus = async (id: string): Promise<string | null> => {
+      try {
+        const res = await apiGet<{ status?: unknown }>(
+          `/commerce/businesses/${encodeURIComponent(businessId)}/invoices/${encodeURIComponent(id)}`,
+        );
+        return !res.error && typeof res.data?.status === "string" ? res.data.status : null;
+      } catch {
+        return null;
+      }
+    };
+    void (async () => {
+      const read: Record<string, string> = {};
+      let next = 0;
+      const worker = async () => {
+        while (!cancelled && next < ids.length) {
+          const id = ids[next++];
+          const status = await readStatus(id);
+          if (status) read[id] = status;
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(INVOICE_READ_CONCURRENCY, ids.length) }, worker));
+      if (!cancelled) setInvoiceStatusById(read);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, signals, levelsKnownForBusiness, revenueUnreadable]);
+
+  const reminderStateOf = (signal: FlowSignal): { invoiceId: string | null; canRemind: boolean; status: string | null } => {
+    const { invoiceId, recordedStatus } = queueInvoiceOf(signal);
+    if (!invoiceId) return { invoiceId: null, canRemind: false, status: null };
+    const status = invoiceStatusById[invoiceId] ?? recordedStatus;
+    return { invoiceId, canRemind: status === null || canRemindInvoice(status), status };
+  };
+
   const handleSendReminder = async (signal: FlowSignal) => {
     if (!businessId) return;
-    const invoiceId = signal.payload?.invoiceId as string | undefined;
-    if (!invoiceId) return;
+    const { invoiceId, canRemind } = reminderStateOf(signal);
+    if (!invoiceId || !canRemind) return;
     setActingId(signal.id);
     setQueueError(null);
     try {
-      const sent = await apiPost({ path: `/commerce/businesses/${businessId}/invoices/${invoiceId}/send-reminder`, body: {} });
+      const sent = await apiPost<{ delivered?: unknown }>({
+        path: `/commerce/businesses/${businessId}/invoices/${invoiceId}/send-reminder`,
+        body: {},
+      });
       const notSent = moduleWriteRefusal(sent, "revenue", "send invoice reminders");
       if (notSent) {
         // Nothing went out: the item stays, and is not cleared.
         setQueueError(notSent);
         return;
       }
+      // A 200 can still mean nothing was emailed: the server logs the reminder but answers { delivered: false } when
+      // the invoice has no email on file. Only delivered: true is a reminder that went out; anything else keeps the
+      // item (it is not handled) and says so, and never says "sent".
+      if (sent.data?.delivered !== true) {
+        setQueueError("Reminder logged but not emailed: this client has no email on file. The item stays in the queue.");
+        return;
+      }
       const cleared = await resolveFlowSignal(businessId, signal.id);
       const notCleared = moduleWriteRefusal(cleared, "revenue", "clear items from this queue");
-      // The reminder went out: say so, so it is not sent again from the item that stays.
-      if (notCleared) setQueueError(`The reminder was sent, but this item could not be cleared. ${notCleared}`);
+      // Reached only when delivered is true: the reminder was emailed. Say so, so it is not sent again from the item
+      // that stays.
+      if (notCleared) setQueueError(`The reminder was sent by email, but this item could not be cleared. ${notCleared}`);
       await loadSignals();
     } finally {
       setActingId(null);
@@ -898,7 +981,9 @@ export default function FinancialFlowPage() {
             </div>
           ) : (
             <div className="space-y-2">
-              {signals.map((signal) => (
+              {signals.map((signal) => {
+                const reminder = reminderStateOf(signal);
+                return (
                 <div
                   key={signal.id}
                   className="kf-card p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
@@ -926,21 +1011,28 @@ export default function FinancialFlowPage() {
                     >
                       View
                     </button>
-                    <button
-                      onClick={() => handleSendReminder(signal)}
-                      disabled={actingId === signal.id}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[hsl(var(--kf-accent1))] text-white hover:opacity-90 transition-opacity disabled:opacity-50"
-                    >
-                      {actingId === signal.id ? (
-                        <Loader2 className="w-3 h-3 animate-spin" />
-                      ) : (
-                        <Send className="w-3 h-3" />
-                      )}
-                      Remind
-                    </button>
+                    {reminder.invoiceId && reminder.canRemind ? (
+                      <button
+                        onClick={() => handleSendReminder(signal)}
+                        disabled={actingId === signal.id}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[hsl(var(--kf-accent1))] text-white hover:opacity-90 transition-opacity disabled:opacity-50"
+                      >
+                        {actingId === signal.id ? (
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                        ) : (
+                          <Send className="w-3 h-3" />
+                        )}
+                        Remind
+                      </button>
+                    ) : reminder.invoiceId && reminder.status ? (
+                      <span className="text-[10px] text-muted-foreground">
+                        No reminder: this invoice is {reminder.status}. Only sent, overdue or part-paid invoices are reminded.
+                      </span>
+                    ) : null}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
