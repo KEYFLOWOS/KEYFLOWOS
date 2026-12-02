@@ -5674,7 +5674,8 @@ const PUBLIC_EVENT_MAP: Record<string, string> = {
   item_view: 'product.viewed',
   add_to_cart: 'cart.created',
   checkout_start: 'checkout.started',
-  checkout_complete: 'payment.completed',
+  // V1-AR-ACCESS-1 (C-2): a payment is recorded by the server when it is confirmed, never sent by the browser;
+  // checkout_complete still reaches presence analytics through trackPresence above.
   service_view: 'service.viewed',
   share: 'storefront.shared',
 };

@@ -1308,7 +1308,9 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
     const answered = await whileRowHeld(second.id, `metadata || '{"publicToken":"${other}"}'::jsonb`, () => market.getOrderToken(ID.biz, second.id));
     expect(answered, 'the token stored first is returned').toBe(other);
     expect(((await db.marketplaceOrder.findUnique({ where: { id: second.id } })).metadata as any).publicToken, 'and stays stored').toBe(other);
-    expect((await market.getOrderByToken(other)).id, 'the link it was given still opens the order').toBe(second.id);
+    // D-375 (V1-AR-ACCESS-2, AR-08): the public read answers a customer projection with no internal ids, so the order
+    // it opens is named by its order number.
+    expect((await market.getOrderByToken(other)).orderNumber, 'the link it was given still opens the order').toBe(second.orderNumber);
 
     // Unchanged: a stored token is returned as it is, and an order of another business is 404.
     expect(await market.getOrderToken(ID.biz, second.id)).toBe(other);

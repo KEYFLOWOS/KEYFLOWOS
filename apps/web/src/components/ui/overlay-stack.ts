@@ -117,6 +117,14 @@ function onKeyDown(e: KeyboardEvent) {
   }
 }
 
+/**
+ * A layer's own onKeyDown for an Escape that ends an IME composition: the stack leaves such an Escape alone (it is the
+ * composition's), so a layer that must keep it from the app's window Escape shortcuts stops it here, element-scoped.
+ */
+export function stopComposingEscape(e: { key: string; nativeEvent: { isComposing?: boolean; keyCode?: number }; stopPropagation: () => void }): void {
+  if (e.key === "Escape" && isComposingKey(e.nativeEvent)) e.stopPropagation();
+}
+
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**

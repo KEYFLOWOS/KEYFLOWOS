@@ -30,7 +30,7 @@
  *   OR-02 RED      operator bare-id read (getInvoiceWithBusiness, OPERATOR_INVOICE_INCLUDE): the
  *                  served rows are A's own
  *   OR-03 RED      payments list (listPayments): B's row is not listed; paidAmount/remaining own
- *   OR-04 RED      customer pay page (getInvoicePublicView, by token and by bare id): paid/remaining
+ *   OR-04 RED      customer pay page (getInvoicePublicView, by token; D-379: not by bare id): paid/remaining
  *                  from A's own rows, so the invoice B "paid" still shows 25 due
  *   OR-05 RED      public payment status (PaymentsService.invoicePaymentStatus, by token and by
  *                  bare id): paid/remaining/lastPaymentAt from A's own rows
@@ -486,11 +486,18 @@ describe('OR-03 payments list (listPayments)', () => {
 });
 
 describe('OR-04 the customer pay page (getInvoicePublicView)', () => {
-  it('by token and by bare id: paid and remaining from A\'s own rows, so the invoice B "paid" is still due', async () => {
+  it('by token: paid and remaining from A\'s own rows, so the invoice B "paid" is still due; the bare id answers an anonymous caller the unknown-id 404 (D-379)', async () => {
+    const unknown = await bareProjection(`${P}no_such_invoice`);
+    expect(unknown.status).toBe(404);
     for (const inv of READ_FIXTURES) {
+      // D-379 (V1-AR-ACCESS-2a; clarifies D-374): the projection is the link token's answer only. It was also read
+      // by bare id here; the id alone now answers like an unknown one although the invoice has a live link.
+      const bare = await bareProjection(inv);
+      expect(bare.status, `${inv} bare id`).toBe(404);
+      expect(bare.body?.message, `${inv} bare id`).toBe(unknown.body?.message);
+      expect(bare.body?.paid, `${inv} bare id`).toBeUndefined();
       for (const [label, call] of [
         ['token', payPage],
-        ['bare id', bareProjection],
       ] as const) {
         const res = await call(inv);
         expect(res.status, `${inv} ${label} ${JSON.stringify(res.body)}`).toBe(200);
@@ -507,13 +514,20 @@ describe('OR-04 the customer pay page (getInvoicePublicView)', () => {
 });
 
 describe('OR-05 the public payment status (PaymentsService.invoicePaymentStatus)', () => {
-  it('by token and by bare id: paid, remaining and lastPaymentAt from A\'s own rows', async () => {
+  it('by token and, for the operator, by bare id: paid, remaining and lastPaymentAt from A\'s own rows; the bare id answers an anonymous caller the unknown-id 404 (D-379)', async () => {
+    const unknown = await bareStatus(`${P}no_such_invoice`);
+    expect(unknown.status).toBe(404);
     for (const inv of READ_FIXTURES) {
       const own = await db.payment.findMany({ where: { invoiceId: inv, businessId: ID.bizA, status: 'SUCCESSFUL' }, orderBy: { createdAt: 'desc' } });
       const lastOwn = own[0]?.createdAt ? new Date(own[0].createdAt).toISOString() : null;
+      // D-379: the anonymous bare-id poll answers like an unknown id (it carried these figures before); the
+      // operator's bare-id poll still runs the same reader.
+      const anon = await bareStatus(inv);
+      expect(anon.status, `${inv} anonymous bare id`).toBe(404);
+      expect(anon.body?.message, `${inv} anonymous bare id`).toBe(unknown.body?.message);
       for (const [label, call] of [
         ['token', tokStatus],
-        ['bare id', bareStatus],
+        ['bare id (operator)', (i: string) => bareStatus(i).set(HEADER, ID.ownerA)],
       ] as const) {
         const res = await call(inv);
         expect(res.status, `${inv} ${label} ${JSON.stringify(res.body)}`).toBe(200);

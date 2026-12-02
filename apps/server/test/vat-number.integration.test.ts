@@ -601,11 +601,12 @@ describe('RED-BEFORE 2: Taxed invoice (taxRate 12.5, taxAmount > 0) exposes busi
     expect(res.body.invoice.business.vatNumber).toBe(VAT);
   });
 
-  it('[V66B-T02] GET /commerce/invoices/:id (anonymous public projection) and GET /commerce/public/invoice-link/:token/pay return business.vatNumber', async () => {
+  it('[V66B-T02] GET /commerce/public/invoice-link/:token/pay (the anonymous public projection) returns business.vatNumber; GET /commerce/invoices/:id answers an anonymous caller 404 (D-379)', async () => {
+    // D-379 (V1-AR-ACCESS-2a; clarifies D-374): the public projection is the link token's answer only; the id alone
+    // answers an anonymous caller like an unknown id although this invoice has a live link.
     const bare = await agent().get(`/commerce/invoices/${taxedInvoiceId}`);
-    expect(bare.status, JSON.stringify(bare.body)).toBe(200);
-    expect(bare.body.taxAmount).toBeGreaterThan(0);
-    expect(bare.body.business.vatNumber).toBe(VAT);
+    expect(bare.status, JSON.stringify(bare.body)).toBe(404);
+    expect(JSON.stringify(bare.body)).not.toContain(VAT);
 
     const payPage = await agent().get(`/commerce/public/invoice-link/${encodeURIComponent(taxedInvoiceToken)}/pay`);
     expect(payPage.status, JSON.stringify(payPage.body)).toBe(200);
@@ -645,11 +646,11 @@ describe('RED-BEFORE 3: Untaxed invoice (taxRate 0, taxAmount 0) on same busines
     expect('vatNumber' in res.body.invoice.business).toBe(false);
   });
 
-  it('[V66B-U02] anonymous invoice projection and token pay-page projection omit business.vatNumber key', async () => {
+  it('[V66B-U02] the token pay-page projection omits business.vatNumber key; the anonymous bare-id read answers 404 (D-379)', async () => {
+    // D-379: the id alone answers an anonymous caller like an unknown id (it was the projection before).
     const bare = await agent().get(`/commerce/invoices/${untaxedInvoiceId}`);
-    expect(bare.status, JSON.stringify(bare.body)).toBe(200);
-    expect(bare.body.taxAmount).toBe(0);
-    expect('vatNumber' in bare.body.business).toBe(false);
+    expect(bare.status, JSON.stringify(bare.body)).toBe(404);
+    expect(bare.body).not.toHaveProperty('business');
 
     const payPage = await agent().get(`/commerce/public/invoice-link/${encodeURIComponent(untaxedInvoiceToken)}/pay`);
     expect(payPage.status, JSON.stringify(payPage.body)).toBe(200);

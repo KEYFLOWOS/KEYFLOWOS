@@ -25,7 +25,7 @@ import {
   statusEditMayTransition,
 } from './fulfillment-routing.service';
 import { ExpensePostingService } from '../finance/expense-posting.service';
-import { appendOrderTimeline, recordOrderRefundedTotal, setOrderPublicTokenOnce, takeBackOrderTimelineStep } from './order-metadata';
+import { appendOrderTimeline, publicOrderTimeline, recordOrderRefundedTotal, setOrderPublicTokenOnce, takeBackOrderTimelineStep } from './order-metadata';
 import { CommerceService } from '../commerce/commerce.service';
 import { balanceOfStoredRows } from '../commerce/invoice-workflow.service';
 import { fromCents, toCents } from '../commerce/money';
@@ -2003,18 +2003,54 @@ export class MarketplaceService {
     };
   }
 
-  private generateOrderToken(orderId: string): string {
-    return createHash('sha256').update(`${orderId}-${process.env.DATABASE_URL || 'salt'}`).digest('hex').slice(0, 32);
+  /**
+   * V1-AR-ACCESS-2 (AR-07, owner ruling D-375): a new order's public tracking
+   * token is 24 random bytes (base64url), unrelated to the order or to any
+   * configuration value. Tokens already stored keep working: getOrderToken
+   * writes one only where none is stored (setOrderPublicTokenOnce).
+   */
+  private generateOrderToken(): string {
+    return randomBytes(24).toString('base64url');
   }
 
+  /**
+   * V1-AR-ACCESS-2 (AR-08, owner ruling D-375): the anonymous order-status read
+   * (GET /marketplace/order-status/:token) answers an explicit projection, what
+   * a customer needs to follow the order: its number, status, payment status,
+   * totals, currency, created date, its items (name, quantity, prices), its
+   * shipments' tracking status, the fulfilment steps of its timeline and the
+   * business's public contact. No payment reference, metadata, customer
+   * contact, address, internal id or product row.
+   */
   async getOrderByToken(token: string) {
-    const orders = await this.prisma.client.marketplaceOrder.findMany({
+    const order = await this.prisma.client.marketplaceOrder.findFirst({
       where: {
         metadata: { path: ['publicToken'], equals: token },
       },
-      include: {
-        items: { include: { product: true } },
-        shipments: true,
+      select: {
+        orderNumber: true,
+        status: true,
+        paymentStatus: true,
+        subtotal: true,
+        shippingFee: true,
+        taxAmount: true,
+        dutyAmount: true,
+        discountAmount: true,
+        total: true,
+        currency: true,
+        createdAt: true,
+        metadata: true,
+        items: { select: { name: true, quantity: true, unitPrice: true, total: true } },
+        shipments: {
+          select: {
+            carrier: true,
+            trackingNumber: true,
+            status: true,
+            estimatedDelivery: true,
+            shippedAt: true,
+            deliveredAt: true,
+          },
+        },
         business: {
           select: {
             name: true,
@@ -2028,20 +2064,45 @@ export class MarketplaceService {
           },
         },
       },
-      take: 1,
     });
+    if (!order) throw new NotFoundException('Order not found');
 
-    if (orders.length > 0) {
-      const order = orders[0];
-      const meta = (order.metadata as Record<string, unknown>) ?? {};
-      return {
-        ...order,
-        statusTimeline: (meta.statusTimeline as unknown[]) ?? [],
-        fulfillmentNotes: (meta.fulfillmentNotes as unknown[]) ?? [],
-      };
-    }
-
-    throw new NotFoundException('Order not found');
+    const { metadata, items, shipments, business, ...fields } = order;
+    return {
+      orderNumber: fields.orderNumber,
+      status: fields.status,
+      paymentStatus: fields.paymentStatus,
+      subtotal: fields.subtotal,
+      shippingFee: fields.shippingFee,
+      taxAmount: fields.taxAmount,
+      dutyAmount: fields.dutyAmount,
+      discountAmount: fields.discountAmount,
+      total: fields.total,
+      currency: fields.currency,
+      createdAt: fields.createdAt,
+      items: (items ?? []).map((i) => ({ name: i.name, quantity: i.quantity, unitPrice: i.unitPrice, total: i.total })),
+      shipments: (shipments ?? []).map((sh) => ({
+        carrier: sh.carrier,
+        trackingNumber: sh.trackingNumber,
+        status: sh.status,
+        estimatedDelivery: sh.estimatedDelivery,
+        shippedAt: sh.shippedAt,
+        deliveredAt: sh.deliveredAt,
+      })),
+      business: business
+        ? {
+            name: business.name,
+            email: business.email,
+            phone: business.phone,
+            whatsapp: business.whatsapp,
+            slug: business.slug,
+            logoUrl: business.logoUrl,
+            primaryColor: business.primaryColor,
+            secondaryColor: business.secondaryColor,
+          }
+        : null,
+      statusTimeline: publicOrderTimeline(metadata),
+    };
   }
 
   /**
@@ -2053,7 +2114,7 @@ export class MarketplaceService {
    * call had just stored and handed out. The token stored first is returned.
    */
   async getOrderToken(businessId: string, orderId: string): Promise<string> {
-    const token = await setOrderPublicTokenOnce(this.prisma.client, businessId, orderId, this.generateOrderToken(orderId));
+    const token = await setOrderPublicTokenOnce(this.prisma.client, businessId, orderId, this.generateOrderToken());
     if (!token) throw new NotFoundException('Order not found');
     return token;
   }

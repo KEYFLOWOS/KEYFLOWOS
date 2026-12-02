@@ -1,17 +1,16 @@
-wave_branch: "wave/v1-wave-m161"
-reviewed_head: "b47ffbd20541256bd21834036e47025071578f81"
+wave_branch: "wave/v1-wave-m195"
+reviewed_head: "4cf689f8515aaaa99acdfba95ebca6f2d218c2c5"
 control_room_issue: 273
 packets:
-  - "P240"
-  - "P241"
+  - "V1-P446-KEY-CORTEX-DEAD-ROUTES"
 return_comments:
-  - 7269137200
+  - 7307928432
 reviews:
-  - reviewer_id: "claude-wave-m161-security"
+  - reviewer_id: "claude-wave-m195-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "b47ffbd20541256bd21834036e47025071578f81"
-  - reviewer_id: "claude-wave-m161-correctness"
+    reviewed_sha: "4cf689f8515aaaa99acdfba95ebca6f2d218c2c5"
+  - reviewer_id: "claude-wave-m195-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "b47ffbd20541256bd21834036e47025071578f81"
+    reviewed_sha: "4cf689f8515aaaa99acdfba95ebca6f2d218c2c5"

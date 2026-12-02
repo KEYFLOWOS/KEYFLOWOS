@@ -106,7 +106,8 @@ afterEach(() => {
 describe("storefront checkout: WiPay only for a TTD cart (D-69, G6PUB-RC1-1)", () => {
   it("CFW-01: a USD cart lists no WiPay, and the default choice places no WiPay order", async () => {
     const onSubmit = toPaymentStep("USD");
-    expect(screen.getByRole("button", { name: /PayPal/ })).toBeInTheDocument();
+    // W11-STOREFRONT-PAYPAL-LIST: PayPal is listed only from the gateway answer, so it is awaited.
+    expect(await screen.findByRole("button", { name: /PayPal/ })).toBeInTheDocument();
     // At c549a12f: WiPay is listed for a USD cart, and it is the default choice.
     expect(wipayOption(), "WiPay is not offered for a USD cart").toBeNull();
 
@@ -144,7 +145,8 @@ describe("storefront checkout: WiPay only where the business can take it (G6PUB-
     serveGateways(["paypal"]);
     const onSubmit = toPaymentStep("TTD");
     await waitFor(() => expect(apiGet).toHaveBeenCalled());
-    expect(screen.getByRole("button", { name: /PayPal/ })).toBeInTheDocument();
+    // W11-STOREFRONT-PAYPAL-LIST: PayPal is listed only from the gateway answer, so it is awaited.
+    expect(await screen.findByRole("button", { name: /PayPal/ })).toBeInTheDocument();
     // At 9f09d6c8: WiPay is listed and is the default (the server then refuses it after writing the order).
     await waitFor(() => expect(wipayOption(), "WiPay is not offered").toBeNull());
 

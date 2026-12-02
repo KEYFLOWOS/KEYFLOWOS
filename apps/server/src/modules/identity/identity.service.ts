@@ -953,9 +953,15 @@ export class IdentityService {
     return withholdBusinessFinanceSettings(answer, await this.readsRevenue(businessId, actor));
   }
 
+  /**
+   * V1-AR-ACCESS-2 (AR-09, owner ruling D-376): the anonymous community profile
+   * answers only for a live business that opted in to the public listing
+   * (Business.publicListing, off by default); any other id is the 404 of an
+   * unknown one. Deleted products and services are never listed.
+   */
   async getBusinessCommunityProfile(businessId: string) {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
+    const business = await this.prisma.client.business.findFirst({
+      where: { id: businessId, publicListing: true, deletedAt: null },
       select: {
         id: true,
         name: true,
@@ -979,12 +985,13 @@ export class IdentityService {
         positioningStatement: true,
         createdAt: true,
         products: {
-          where: { isActive: true },
+          where: { isActive: true, deletedAt: null },
           select: { id: true, name: true, price: true, currency: true, category: true, imageUrl: true, description: true },
           take: 6,
           orderBy: { createdAt: 'desc' },
         },
         services: {
+          where: { deletedAt: null },
           select: { id: true, name: true, price: true, duration: true, description: true },
           take: 6,
           orderBy: { createdAt: 'desc' },
@@ -1350,8 +1357,15 @@ export class IdentityService {
     return { target, reachable };
   }
 
+  /**
+   * V1-AR-ACCESS-2 (AR-05): the team:write removal obeys the same ceiling as the
+   * other team mutators. A bounded requester (not the OWNER, not a SUPER_ADMIN)
+   * removes only a member whose authority does not exceed its own in any
+   * dimension (authorityExcess, as assertMayRewriteAuthority reads it); a peer
+   * or a lesser member may be removed, and so may the requester itself.
+   */
   async removeTeamMember(businessId: string, membershipId: string, requesterId: string) {
-    await this.assertTeamAdmin(businessId, requesterId);
+    const { requester, bounded } = await this.assertTeamAdmin(businessId, requesterId);
     const membership = await this.prisma.client.membership.findUnique({
       where: { id: membershipId },
       include: { user: { select: { email: true } } },
@@ -1361,6 +1375,9 @@ export class IdentityService {
     }
     if (membership.role === 'OWNER') {
       throw new BadRequestException('Cannot remove the owner');
+    }
+    if (bounded && (await this.authorityExcess(membership, requester))) {
+      throw new ForbiddenException('You cannot remove a member whose authority exceeds your own');
     }
     await this.prisma.client.$transaction(async (tx) => {
       await tx.membership.delete({ where: { id: membershipId } });

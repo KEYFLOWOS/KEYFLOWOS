@@ -18,6 +18,7 @@ const SRC_ROOT = join(__dirname, '..');
 const CONNECTOR_PATH = join(SRC_ROOT, 'key-cortex-connector.service.ts');
 const REGISTRY_PATH = join(SRC_ROOT, 'key-cortex-tool-registry.service.ts');
 const ORGANS_DIR = join(SRC_ROOT, 'organs');
+const KEY_CONNECTOR_DIR = join(SRC_ROOT, '..', 'key-connector');
 
 interface Violation {
   file: string;
@@ -58,6 +59,26 @@ function tsFilesIn(dir: string): string[] {
   }
 }
 
+function walkServiceFiles(dir: string): string[] {
+  const found: string[] = [];
+  let entries;
+  try {
+    entries = readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return found;
+  }
+  for (const entry of entries) {
+    if (entry.name === '__tests__') continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      found.push(...walkServiceFiles(full));
+    } else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.spec.ts') && !entry.name.endsWith('.test.ts')) {
+      found.push(full);
+    }
+  }
+  return found;
+}
+
 describe('KEY Cortex stub-detection guard', () => {
   const connectorExecutionPatterns = [
     {
@@ -82,6 +103,21 @@ describe('KEY Cortex stub-detection guard', () => {
     {
       regex: /handler:\s*async?\s*\([^)]*\)\s*=>\s*\{\s*return \{[^}]*status:\s*['"]placeholder/i,
       reason: 'Placeholder tool handler registered in canonical registry.',
+    },
+  ];
+
+  const keyConnectorStubPatterns = [
+    {
+      regex: /placeholder_execution/,
+      reason: 'P446: key-connector must not return placeholder_execution results.',
+    },
+    {
+      regex: /Sync adapter not yet implemented\s*—\s*placeholder result/i,
+      reason: 'P446: SyncEngineService must not return a placeholder result that marks a sync job as successful.',
+    },
+    {
+      regex: /(Module|Provider) service call is a stub/i,
+      reason: 'P446: AiGatewayService must refuse unimplemented calls honestly instead of returning stub payloads.',
     },
   ];
 
@@ -112,5 +148,16 @@ describe('KEY Cortex stub-detection guard', () => {
 
     const allViolations = files.flatMap((f) => scanFile(f, placeholderPatterns));
     expect(allViolations).toEqual([]);
+  });
+
+  it('has no placeholder_execution or unimplemented-sync success stubs in key-connector (P446)', () => {
+    const files = walkServiceFiles(KEY_CONNECTOR_DIR);
+    expect(
+      files.length,
+      `no .ts source files found under ${KEY_CONNECTOR_DIR} — guard would be vacuous`,
+    ).toBeGreaterThan(0);
+
+    const violations = files.flatMap((f) => scanFile(f, keyConnectorStubPatterns));
+    expect(violations).toEqual([]);
   });
 });
