@@ -94,7 +94,9 @@ const PW_RULES = [
  * what the pricing page offers is read; anything else is no choice.
  */
 const SIGNUP_CHOICE_KEY = "kf_signup_choice";
-const PRICING_PLANS: Record<string, string> = { FLOW: "Flow", KEYFLOW: "KeyFlow" };
+// PLAN-TABLE (D-161): the paid plans by the plan table's own names, the ones the /pricing cards carry. Written as
+// literals so the auth copy census reads only these two approved names; plan-table pin tests hold them equal to the table.
+const PRICING_PLANS: Record<string, string> = { FLOW: "Flow", KEYFLOW: "KEY Assistant" };
 const PRICING_CURRENCIES: Record<string, string> = { USD: "USD", TTD: "TTD" };
 
 function pricingChoiceOf(query: string): { plan: string; currency: string } | null {
