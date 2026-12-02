@@ -17,11 +17,20 @@
  *   PBSI-S3  the staff read is the public projection ({ id, name }), live staff only, by name
  *   PBSI-S4  the service rows keep their pinned projection, and the business keeps its keys
  *   PBSI-S5  the rows read are the bookable services only (no listing services, no deleted ones)
+ *   PBSI-S6  (review PBSI-SEC F1) a staff member of another business linked to this business's service is not
+ *            listed, nor is a deleted one: the staff read is scoped to the business
+ *   PBSI-S7  (review PBSI-COR) a service with no linked staff lists the business's live staff ({ id, name }, by
+ *            name): never another business's, never a deleted one. Nothing in the app writes the link, and any
+ *            live staff member may take any service, so this is what journey F1's seeded service shows.
+ *   PBSI-S8  (review PBSI-COR N1) the currency is the one invoices use: normalised, TTD when absent
  */
 import { describe, expect, it, vi } from 'vitest';
 import { SiteService } from './site.service';
 import { PUBLIC_SERVICE_SELECT, PUBLIC_STAFF_SELECT } from '../catalog/catalog.service';
+import { publicBusinessStaffArgs } from './public-service-booking-info';
 import { CommerceService } from '../commerce/commerce.service';
+
+type StoredStaff = { id: string; name: string; businessId?: string; deletedAt?: Date | null };
 
 type ServiceRow = {
   id: string;
@@ -29,20 +38,38 @@ type ServiceRow = {
   depositRequired: boolean;
   depositType: string | null;
   depositValue: number | null;
-  staff: Array<{ id: string; name: string }>;
+  /** The linked staff rows as stored (businessId defaults to this business, deletedAt to null). */
+  staff: StoredStaff[];
 };
 
-type FindManyArgs = { where?: Record<string, unknown>; select?: Record<string, unknown> };
+type FindManyArgs = { where?: Record<string, unknown>; select?: Record<string, unknown>; orderBy?: unknown };
+
+/** A stored row as Prisma answers a read: rows matching every `where` field, then only the selected columns. */
+function answer(rows: Array<Record<string, unknown>>, args: FindManyArgs) {
+  return rows
+    .filter((r) => Object.entries(args.where ?? {}).every(([k, v]) => r[k] === v))
+    .map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => args.select?.[k] === true)));
+}
 
 const BUSINESS_ID = 'biz_pbsi_1';
 
-function harness(rows: ServiceRow[], currency = 'TTD') {
+function harness(rows: ServiceRow[], currency: string | null = 'TTD', businessStaff: StoredStaff[] = []) {
   const serviceFindMany = vi.fn(async (args: FindManyArgs) => {
     const select = args.select ?? {};
-    if ('depositType' in select) return rows;
+    if ('depositType' in select) {
+      // Applies the nested staff read as Prisma does: its where (field equality) and its select.
+      const staffArgs = select.staff as { where?: Record<string, unknown>; select?: Record<string, boolean> } | undefined;
+      return rows.map((r) => ({
+        ...r,
+        staff: answer(r.staff.map((st) => ({ businessId: BUSINESS_ID, deletedAt: null, ...st })), staffArgs ?? {}),
+      }));
+    }
     if ('sourceProductId' in select) return [];
     return rows.map((r) => ({ id: r.id, name: `Service ${r.id}`, description: null, duration: 45, price: r.price }));
   });
+  const staffFindMany = vi.fn(async (args: FindManyArgs) =>
+    answer(businessStaff.map((st) => ({ businessId: BUSINESS_ID, deletedAt: null, ...st })), args),
+  );
   const prisma = {
     client: {
       business: {
@@ -61,6 +88,7 @@ function harness(rows: ServiceRow[], currency = 'TTD') {
         }),
       },
       service: { findMany: serviceFindMany },
+      staffMember: { findMany: staffFindMany },
       shippingZone: { findMany: vi.fn(async () => []) },
       product: { findMany: vi.fn(async () => []) },
     },
@@ -71,7 +99,7 @@ function harness(rows: ServiceRow[], currency = 'TTD') {
     {} as unknown as ConstructorParameters<typeof SiteService>[1],
     legacyModules as unknown as ConstructorParameters<typeof SiteService>[2],
   );
-  return { site, serviceFindMany, prisma };
+  return { site, serviceFindMany, staffFindMany, prisma };
 }
 
 const row = (over: Partial<ServiceRow> & { id: string }): ServiceRow => ({
@@ -89,8 +117,8 @@ type StorefrontWithInfo = {
   business: Record<string, unknown>;
 };
 
-async function read(rows: ServiceRow[], currency?: string) {
-  const h = harness(rows, currency);
+async function read(rows: ServiceRow[], currency?: string | null, businessStaff?: StoredStaff[]) {
+  const h = harness(rows, currency, businessStaff);
   const body = (await h.site.getPublicStorefront('sample-studio')) as unknown as StorefrontWithInfo;
   return { ...h, body };
 }
@@ -127,12 +155,12 @@ describe('PUBLIC-BOOKING-SERVICE-INFO: the public storefront read carries each s
     }
   });
 
-  it('PBSI-S3 the staff read is the public staff projection, live staff only, ordered by name', async () => {
+  it('PBSI-S3 the staff read is the public staff projection, live staff of this business only, ordered by name', async () => {
     const { serviceFindMany } = await read([row({ id: 'svc_cut' })]);
     const infoCall = serviceFindMany.mock.calls.map(([a]) => a).find((a) => a.select && 'depositType' in a.select);
     expect(infoCall, 'a service read selects the deposit terms for the info').toBeDefined();
     expect(infoCall!.select!.staff).toEqual({
-      where: { deletedAt: null },
+      where: { deletedAt: null, businessId: BUSINESS_ID },
       orderBy: { name: 'asc' },
       select: PUBLIC_STAFF_SELECT,
     });
@@ -160,5 +188,53 @@ describe('PUBLIC-BOOKING-SERVICE-INFO: the public storefront read carries each s
     const { serviceFindMany } = await read([row({ id: 'svc_cut' })]);
     const infoCall = serviceFindMany.mock.calls.map(([a]) => a).find((a) => a.select && 'depositType' in a.select);
     expect(infoCall!.where).toEqual({ businessId: BUSINESS_ID, deletedAt: null, sourceProductId: null });
+  });
+
+  it('PBSI-S6 a staff member of another business linked to this service is not listed, nor a deleted one', async () => {
+    const { body } = await read([
+      row({
+        id: 'svc_cut',
+        staff: [
+          { id: 'stf_a', name: 'Stylist One' },
+          { id: 'stf_other', name: 'Other Business Stylist', businessId: 'biz_pbsi_other' },
+          { id: 'stf_gone', name: 'Former Stylist', deletedAt: new Date('2026-01-01T00:00:00Z') },
+        ],
+      }),
+    ]);
+    expect(body.serviceBookingInfo?.[0].staff).toEqual([{ id: 'stf_a', name: 'Stylist One' }]);
+    expect(JSON.stringify(body.serviceBookingInfo)).not.toContain('stf_other');
+  });
+
+  it('PBSI-S7 a service with no linked staff lists the business\'s live staff only; a linked service keeps its own', async () => {
+    const businessStaff: StoredStaff[] = [
+      { id: 'stf_a', name: 'Stylist One' },
+      { id: 'stf_b', name: 'Stylist Two' },
+      { id: 'stf_other', name: 'Other Business Stylist', businessId: 'biz_pbsi_other' },
+      { id: 'stf_gone', name: 'Former Stylist', deletedAt: new Date('2026-01-01T00:00:00Z') },
+    ];
+    const { body, staffFindMany } = await read(
+      [row({ id: 'svc_open' }), row({ id: 'svc_linked', staff: [{ id: 'stf_b', name: 'Stylist Two' }] })],
+      'TTD',
+      businessStaff,
+    );
+    expect(staffFindMany.mock.calls.map(([a]) => a)).toEqual([publicBusinessStaffArgs(BUSINESS_ID)]);
+    expect(publicBusinessStaffArgs(BUSINESS_ID)).toEqual({
+      where: { businessId: BUSINESS_ID, deletedAt: null },
+      orderBy: { name: 'asc' },
+      select: PUBLIC_STAFF_SELECT,
+    });
+    const byId = Object.fromEntries((body.serviceBookingInfo ?? []).map((i) => [i.serviceId, i.staff]));
+    expect(byId.svc_open).toEqual([
+      { id: 'stf_a', name: 'Stylist One' },
+      { id: 'stf_b', name: 'Stylist Two' },
+    ]);
+    expect(byId.svc_linked).toEqual([{ id: 'stf_b', name: 'Stylist Two' }]);
+    expect(JSON.stringify(body.serviceBookingInfo)).not.toMatch(/stf_other|stf_gone/);
+  });
+
+  it('PBSI-S8 the currency is the one invoices use: trimmed, upper-case, TTD when absent', async () => {
+    const deposit = { depositRequired: true, depositType: 'PERCENT', depositValue: 25 };
+    expect((await read([row({ id: 'svc_cut', ...deposit })], ' usd ')).body.serviceBookingInfo?.[0].currency).toBe('USD');
+    expect((await read([row({ id: 'svc_cut', ...deposit })], null)).body.serviceBookingInfo?.[0].currency).toBe('TTD');
   });
 });

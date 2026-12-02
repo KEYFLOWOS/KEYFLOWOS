@@ -4,7 +4,8 @@ import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { LegacyModulesService } from '../identity/legacy-modules.service';
 import { PUBLIC_PRODUCT_SELECT, PUBLIC_SERVICE_SELECT } from '../catalog/catalog.service';
-import { PUBLIC_SERVICE_BOOKING_INFO_SELECT, publicServiceBookingInfo } from './public-service-booking-info';
+import { publicBusinessStaffArgs, publicServiceBookingInfo, publicServiceBookingInfoSelect } from './public-service-booking-info';
+import { normalizeCurrency } from '../finance/posting.service';
 import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { LEVEL_RANK, rankOf } from '../../core/authority/module-vocabulary';
 import { redactSensitiveText } from '../../core/security/redaction';
@@ -183,8 +184,9 @@ export class SiteService {
     // only when the business is on part 1's unfiltered `store` legacy list
     // (marketplace_orders, quick sales and cancelled orders included).
     // PUBLIC-BOOKING-SERVICE-INFO (FU-L-063): beside the pinned service rows, each bookable service's staff
-    // ({ id, name }) and the deposit due its booking bills (public-service-booking-info.ts).
-    const [services, serviceInfoRows, listings, shippingZones, legacyModules] = await Promise.all([
+    // ({ id, name }; the business's live staff when it has none linked) and the deposit due its booking bills
+    // (public-service-booking-info.ts).
+    const [services, serviceInfoRows, businessStaff, listings, shippingZones, legacyModules] = await Promise.all([
       this.prisma.client.service.findMany({
         where: { businessId: business.id, deletedAt: null, sourceProductId: null },
         orderBy: { createdAt: 'desc' },
@@ -193,8 +195,9 @@ export class SiteService {
       this.prisma.client.service.findMany({
         where: { businessId: business.id, deletedAt: null, sourceProductId: null },
         orderBy: { createdAt: 'desc' },
-        select: PUBLIC_SERVICE_BOOKING_INFO_SELECT,
+        select: publicServiceBookingInfoSelect(business.id),
       }),
+      this.prisma.client.staffMember.findMany(publicBusinessStaffArgs(business.id)),
       this.prisma.client.service.findMany({
         where: { businessId: business.id, deletedAt: null, sourceProductId: { not: null } },
         select: { sourceProductId: true },
@@ -274,7 +277,8 @@ export class SiteService {
       business: publicBusiness,
       storefront,
       services,
-      serviceBookingInfo: publicServiceBookingInfo(serviceInfoRows, currency),
+      // The currency invoices are drawn in (CommerceService.documentCurrency), so the two cannot differ.
+      serviceBookingInfo: publicServiceBookingInfo(serviceInfoRows, businessStaff, normalizeCurrency(currency) || 'TTD'),
       products,
       shippingZones,
       completedOrdersCount,
