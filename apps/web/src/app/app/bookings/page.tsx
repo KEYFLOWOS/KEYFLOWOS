@@ -949,6 +949,7 @@ export default function BookingsPage() {
       <AnimatePresence>
         {selectedBooking && (
           <BookingDetailDrawer
+            key={selectedBooking.id}
             selectedBooking={selectedBooking}
             onClose={() => setSelectedBooking(null)}
             onStatusChange={handleStatusChange}

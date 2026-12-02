@@ -697,8 +697,8 @@ export default function BookingDetailDrawer({
                   </p>
                   {(
                     [
-                      ["BUSINESS", "The business"],
-                      ["CUSTOMER", "The customer"],
+                      ["BUSINESS", "The business cancelled"],
+                      ["CUSTOMER", "The customer cancelled"],
                     ] as const
                   ).map(([value, label]) => (
                     <label key={value} className="flex items-center gap-2 min-h-[44px] text-xs cursor-pointer">
