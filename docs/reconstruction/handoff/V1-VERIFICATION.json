@@ -276,6 +276,366 @@
    "batch": 1,
    "missing": null,
    "note": "Tests not executed."
+  },
+  {
+   "id": "HARNESS-REMOVAL",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": "Only the server half is on main (both code commits say \"server half\"). Still present on origin/main: apps/web/src/app/book/page.tsx, public/book/page.tsx, public/social/page.tsx, env-check/page.tsx, app/key/chat/simulator/page.tsx, directory/page.tsx + layout.tsx, components/keyflowos-store-drawer.tsx, and app/app/layout.tsx:15/:162 still imports and mounts KeyflowOSStoreDrawer (BUG-119 not fixed). No static route-manifest test (RED/GREEN on next build manifest) and no no-references test exist.",
+   "note": "ORCHESTRATOR-STATE.md on main (section 0.4) itself says HARNESS-REMOVAL is still todo. /studio is gone (by FU-STUDIO-PAGE-SCOPE), as the scope note expects. Tests not executed."
+  },
+  {
+   "id": "W11-SHIP-STOCK-DECREMENT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Packet case ids renumbered RC-24..28 -> RC-58..62 because RC-24..RC-57 were taken; mapping is in each it() title. Tests not executed."
+  },
+  {
+   "id": "W11-STOREFRONT-ROUTE-DECREMENTED",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "RC ids renumbered (RC-29..32 -> RC-65..68). Tests not executed."
+  },
+  {
+   "id": "W11-STOREFRONT-FULFIL-STEPS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "DoD text names V87-17..19 in storefront-order-doors; the scope CORRECTION moves them to FS-01..03 in a new suite, which is what main has. Tests not executed."
+  },
+  {
+   "id": "W11-PLANTED-STOCK-CENSUS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Docs section is 7 not 3 (other scripts landed first). The DoD names more cases than there are it() blocks (three PSC tests bundle them); depth not audited. Tests not executed."
+  },
+  {
+   "id": "SWP-INV-SKU-COUNT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "QUICK-SALE-SERVER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "SWP-CENSUS-MARKETPLACE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Reviewer: DoD says every row of the controller applied or exempt-guard, but census rows 1937/1941/1951 stay \"deferred\" (to PR195-JOURNAL-SCOPE). updatePurchaseOrder and advance now do carry expenses:write on main (controller :326, :403), so those two rows are stale; createPurchaseOrder (controller :309-313) still has no scope (any member can create a purchase order). Tests not executed."
+  },
+  {
+   "id": "PLAN-TABLE",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": "Web copy not done: apps/web/src/app/pricing/page.tsx still shows FREE \"10 products/services\", KEYFLOW tagline \"Full autopilot for your business\" and \"AI Autopilot & suggestions\" (pricing/page.tsx ~:48/:58); apps/web/src/app/app/settings/business/billing-tab.tsx:141 still lists \"Unlimited AI credits\", \"AI Autopilot\". DoD \"copy test finds no autopilot/unlimited\" is only asserted on the server plan table (PT-06), not on these web pages (both are in the write set). No main commit touches pricing/page.tsx since 0b7d165eb.",
+   "note": "Server half complete; code commit 02590bc90 is titled \"server half\". apps/web/src/app/app/settings/billing/page.tsx not checked in detail. Tests not executed."
+  },
+  {
+   "id": "SWP-CENSUS-OPEN-WRITES",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "W11-CALLS-LIST-PAGING",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "W11-QUERY-DTO-COERCION",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": "Browser e2e named in the DoD, apps/web/e2e/sweep-data-inbox.spec.ts, does not exist on main (41 other e2e/sweep-*.spec.ts do).",
+   "note": "All server code and unit specs are present. The Data Inbox surface is hidden in v1, so the owner may rule the e2e moot, but nobody has recorded that. Tests not executed."
+  },
+  {
+   "id": "SWP-QUERY-CORS-HEADERS",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": "Browser e2e named in the DoD, apps/web/e2e/sweep-public-events.spec.ts, does not exist on main.",
+   "note": "Server change and unit RED/green cases complete; only the e2e leg is missing. Tests not executed."
+  },
+  {
+   "id": "SWP-READ-SCOPE-CENSUS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "SWP-CENSUS-V1-A",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "SWP-CENSUS-V1-B",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Reviewer: the connectorauth ruling lists \"authenticate\" among routes taking settings admin. The census marks ConnectorController.authenticate exempt-check (assertConnectorBindingAuthority, connector.controller.ts:149-154): it lets any member through when door=check and the type is not binding-on-check, and gmail and Google Suite use the owner rules. That looks intended (R0-CMF6-K04), but it is not a plain settings:admin decorator. Packet counted 48 rows; commit says 46 (Approval.create moved to exempt-check by P206). Tests not executed."
+  },
+  {
+   "id": "TOF-TIER-PRICING-SCHEMA",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "The schema/migration half moved to MIGRATION-SET-A, per the shrunk scope. Tests not executed."
+  },
+  {
+   "id": "TOF-TIER-PRICING-ROUTES",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "NAV-B-LEGACY-SERVER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "W11-TRANSIENT-CONFLICT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "W11-LOAD-SENSITIVE-TESTS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "The DoD proof is \"each suite green 3/3 under concurrent load\", a run record that cannot be checked from the tree. Reviewer: confirm the business-meta-writers MW-06 change sizes the test client and not the production pool, and that no assertion was loosened. Tests not executed."
+  },
+  {
+   "id": "W11-PAGING-TOTAL-ORDER-B",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "W11-PAGING-TOTAL-ORDER-C",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "W1F-ORDER-TRANSITIONS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "The write set named storefront.service.ts (new); the real /site writer is site/store-order.service.ts, which is the file changed. Tests not executed."
+  },
+  {
+   "id": "W1F-SETTLE-NO-STOCK",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "W1F-STORE-STRIPE-R0",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "W1F-STORE-PAYPAL",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Scope said to extend storefront-own-payment-keys.integration.test.ts. The server proof went to storefront-checkout-methods.spec.ts, payment-secrets-write-only and adjusted doors/callbacks suites instead. \"Settings admin only\" for the field was not separately checked. Tests not executed."
+  },
+  {
+   "id": "FU-CONTACT-AUDIT-RESIDUAL",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "FU-MERGE-CONTACTS-UNIQUE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "The DoD says \"200\"; the tests assert 201 (POST). Tests not executed."
+  },
+  {
+   "id": "OPS-CONSOLE-READONLY",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": "No web console page: nothing under apps/web/src/app/admin on main references the ops console, and no web test exists. The DoD items \"stale/unavailable states rendered\" and \"no credential in the client bundle (asserted)\" and the web suites are therefore missing. Commit 6ea235c0f is titled \"server half\".",
+   "note": "Server endpoint is present, owner-only and read-only. Tests not executed."
+  },
+  {
+   "id": "FU-PROPOSAL-MONEY-TAG",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Reviewer: the DoD says \"untagged rows fail closed; no wording case decides alone\". On main, rows with carriesMoney null (legacy) still go through the old text heuristic (genome-finance-scope.ts:508-517), and test section 3 asserts a clearly non-financial legacy row is VISIBLE. For untagged rows, wording still decides alone. Also carriesMoney=false is overridden by a structural backstop, which is fail-safe. The \"AI legacy migration\" writer named in the write set was not seen in the diff. Tests not executed."
+  },
+  {
+   "id": "FU-KEY-INVOICE-EMAIL-PAY-LINK",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "The bookings customerInvoiceUrl change has no dedicated case. Tests not executed."
+  },
+  {
+   "id": "FU-MARKETPLACE-PAID-PAYMENT-ROW",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Write set named modules/commerce/commerce-integration.service.ts; the real file is modules/marketplace/. Tests not executed."
+  },
+  {
+   "id": "FU-PENDING-OWED-SERVER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Not every one of the ~30 listed line sites was checked one by one; PO-19 is the guard for that. Tests not executed."
+  },
+  {
+   "id": "FU-PENDING-OWED-WEB",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "invoices-panel.tsx does not import OWED_STATUSES; it uses per-row figures from GET .../payments (invoices-panel.tsx:97-106). The phone 375x812 check is not verifiable from the tree. Tests not executed."
+  },
+  {
+   "id": "FU-LIST-CREDIT-AWARE-REMAINING",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": "Web half missing. apps/web/src/lib/commerce-status.ts:25 OWED_STATUSES still leaves out PARTIALLY_CREDITED. CH-33 (collections-health.test.tsx:598) still pins web = server list LESS PARTIALLY_CREDITED, while the DoD says the exclusion is removed and web = server exactly. No apps/web/src/lib/client.ts change (Invoice type has no credit data). No web proof that the Payments tab, cash-flow card or Sales hero owe 400. All four main commits touch only apps/server.",
+   "note": "Server list/detail 400 case is on main. Tests not executed."
+  },
+  {
+   "id": "FU-CASH-LABEL-SANITISER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "FU-DOC-FETCH-BODY-CAP",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "MEM-CENSUS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Whether the unprojected-path list matches MEM-TEMPORAL-SCOPE..MEM-SALIENCE-SIGHT was not checked row by row (MEM-CEN-06 enforces followUp ownership). Tests not executed."
+  },
+  {
+   "id": "MEM-EXPIRED-NOT-SERVED",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 2,
+   "missing": null,
+   "note": "Tests not executed."
   }
  ]
 }

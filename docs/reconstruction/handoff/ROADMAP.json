@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 891.5,
+  "points_remaining": 902,
   "points_done": 440,
-  "pct_done": 33
+  "pct_done": 32.8
  },
  "milestones": [
   {
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 85,
+   "packets_remaining": 94,
    "packets_done": 3,
-   "points_remaining": 91,
+   "points_remaining": 101.5,
    "points_remaining_range": [
-    91,
-    91
+    101.5,
+    101.5
    ],
    "points_done": 3,
-   "pct_done": 3.2,
+   "pct_done": 2.9,
    "build_weeks": [
-    0.7,
-    1.8
+    0.8,
+    2
    ],
    "beta_weeks": [
     0,
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-11",
-    "latest": "2026-12-26"
+    "earliest": "2026-12-12",
+    "latest": "2026-12-27"
    }
   },
   {
@@ -287,7 +287,7 @@
    ],
    "window": {
     "earliest": "2027-01-21",
-    "latest": "2027-03-23"
+    "latest": "2027-03-25"
    }
   },
   {
@@ -407,8 +407,8 @@
     "S3-GATE-STAGE-3"
    ],
    "window": {
-    "earliest": "2027-03-03",
-    "latest": "2027-06-20"
+    "earliest": "2027-03-04",
+    "latest": "2027-06-22"
    }
   },
   {
@@ -521,7 +521,7 @@
    ],
    "window": {
     "earliest": "2027-03-16",
-    "latest": "2027-08-11"
+    "latest": "2027-08-12"
    }
   }
  ],

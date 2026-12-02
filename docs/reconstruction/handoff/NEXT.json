@@ -28,7 +28,7 @@
      "id": "PHASE1-TRUTH",
      "priority": "P1",
      "stage": "ready",
-     "next_action": "batch 1 done (30: 27 verified, 3 partial); run batch 2 of the remaining 109"
+     "next_action": "batches 1-2 done (70: 61 verified, 9 partial); batch 3 of the remaining 69"
     },
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
@@ -353,6 +353,13 @@
     "source": "v1"
    },
    {
+    "id": "FU-L-042",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "SWP-CENSUS-MARKETPLACE: createPurchaseOrder has no module scope; any member can create a purchase order; refresh stale census rows (phase 1 batch 2)"
+   },
+   {
     "id": "FU-L-014",
     "lane": "server",
     "priority": "P1",
@@ -372,19 +379,12 @@
     "priority": "P1",
     "source": "follow-up",
     "title": "Operator id read does not filter soft-deleted invoices"
-   },
-   {
-    "id": "FU-L-022",
-    "lane": "server",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Disclaimer field server-owned; blueprint unlocked-section writers; business-meta writers snapshot read"
    }
   ]
  },
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 34,
+  "follow_ups_todo": 43,
   "owner_open": 40
  }
 }

@@ -293,7 +293,7 @@
     "docs/reconstruction/handoff/V1-VERIFICATION.json"
    ],
    "blocked_by": [],
-   "next_action": "batch 1 done (30: 27 verified, 3 partial); run batch 2 of the remaining 109",
+   "next_action": "batches 1-2 done (70: 61 verified, 9 partial); batch 3 of the remaining 69",
    "since": "2026-12-02"
   },
   {
@@ -655,6 +655,87 @@
    "size": "XS",
    "priority": "P2",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-035",
+   "title": "HARNESS-REMOVAL web half: remove book, public/book, public/social, env-check, chat simulator, directory pages and the KF Store drawer (BUG-119); route-manifest and no-references tests (phase 1 batch 2)",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-036",
+   "title": "PLAN-TABLE web copy: pricing and billing pages still promise autopilot and unlimited AI; extend the no-autopilot check to web (phase 1 batch 2)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-037",
+   "title": "W11-QUERY-DTO-COERCION: named e2e sweep-data-inbox.spec.ts missing; record moot if Data Inbox stays hidden in v1 (phase 1 batch 2)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-038",
+   "title": "SWP-QUERY-CORS-HEADERS: named e2e sweep-public-events.spec.ts missing (phase 1 batch 2)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-039",
+   "title": "OPS-CONSOLE-READONLY web half: admin console page, stale/unavailable states, no credential in the bundle (phase 1 batch 2)",
+   "lane": "web",
+   "size": "M",
+   "priority": "P2",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-040",
+   "title": "FU-LIST-CREDIT-AWARE-REMAINING web half: OWED_STATUSES includes PARTIALLY_CREDITED; CH-33 updated; web proof (phase 1 batch 2)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-041",
+   "title": "FU-PROPOSAL-MONEY-TAG: untagged legacy rows still decided by wording; definition of done says fail closed (phase 1 batch 2)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-042",
+   "title": "SWP-CENSUS-MARKETPLACE: createPurchaseOrder has no module scope; any member can create a purchase order; refresh stale census rows (phase 1 batch 2)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P0",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-043",
+   "title": "SWP-CENSUS-V1-B: connector authenticate lets any member through on the status-check path; ruling says settings-admin (phase 1 batch 2)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 2, V1-VERIFICATION.json",
    "status": "todo"
   }
  ],
