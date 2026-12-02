@@ -4,7 +4,8 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { getStoredBusinessId } from "@/lib/workspace";
-import { fetchStoreOrders, fetchMarginAnalysis, type StoreOrder } from "@/lib/api/store";
+import { fetchStoreOrders, fetchMarginAnalysis, orderMoneyWithheld, type StoreOrder } from "@/lib/api/store";
+import { MoneyWithheldNote } from "./money-withheld";
 import {
   DollarSign,
   TrendingUp,
@@ -70,7 +71,7 @@ function buildProducts(orders: StoreOrder[], costByProduct: Map<string, number>)
     for (const item of order.items ?? []) {
       const unitCost = costByProduct.get(item.productId) ?? 0;
       const existing = acc.get(item.productId);
-      const revenue = item.total;
+      const revenue = item.total ?? 0;
       const cost = unitCost * item.quantity;
 
       if (existing) {
@@ -102,10 +103,10 @@ function buildProducts(orders: StoreOrder[], costByProduct: Map<string, number>)
 function buildSummary(orders: StoreOrder[], products: ProfitProduct[]): ProfitSummary {
   const counted = orders.filter(isCounted);
 
-  const totalRevenue = counted.reduce((s, o) => s + o.total, 0);
+  const totalRevenue = counted.reduce((s, o) => s + (o.total ?? 0), 0);
   const totalCost = products.reduce((s, p) => s + p.cost, 0);
   const totalDiscounts = counted.reduce((s, o) => s + (o.discountAmount ?? 0), 0);
-  const totalRefunds = orders.filter(isRefunded).reduce((s, o) => s + o.total, 0);
+  const totalRefunds = orders.filter(isRefunded).reduce((s, o) => s + (o.total ?? 0), 0);
   const grossProfit = totalRevenue - totalCost;
 
   return {
@@ -145,8 +146,9 @@ function buildTrend(
       (s, i) => s + (costByProduct.get(i.productId) ?? 0) * i.quantity,
       0,
     );
-    bucket.revenue += order.total;
-    bucket.profit += order.total - cost;
+    const total = order.total ?? 0;
+    bucket.revenue += total;
+    bucket.profit += total - cost;
   }
 
   return [...buckets.values()];
@@ -275,25 +277,42 @@ export function ProfitPanel() {
     };
   }, [businessId]);
 
+  /**
+   * FU-STORE-ORDERS-MONEY-SCOPE (owner rulings D-100, D-234): the server served the orders without
+   * their money (a member without revenue read). Profit is built from order amounts, so nothing is
+   * built at all then: no revenue, cost, profit or margin is computed from the parts that remain.
+   */
+  const moneyWithheld = useMemo(() => orders.some(orderMoneyWithheld), [orders]);
+  const moneyOrders = useMemo(() => (moneyWithheld ? [] : orders), [orders, moneyWithheld]);
+
   const products = useMemo(
-    () => buildProducts(orders, costByProduct).sort((a, b) => b[sortBy] - a[sortBy]),
-    [orders, costByProduct, sortBy],
+    () => buildProducts(moneyOrders, costByProduct).sort((a, b) => b[sortBy] - a[sortBy]),
+    [moneyOrders, costByProduct, sortBy],
   );
 
   const summary = useMemo(
-    () => buildSummary(orders, buildProducts(orders, costByProduct)),
-    [orders, costByProduct],
+    () => buildSummary(moneyOrders, buildProducts(moneyOrders, costByProduct)),
+    [moneyOrders, costByProduct],
   );
 
   const trendData = useMemo(
-    () => buildTrend(orders, costByProduct, trendPeriod === "30d" ? 30 : 90, new Date()),
-    [orders, costByProduct, trendPeriod],
+    () => buildTrend(moneyOrders, costByProduct, trendPeriod === "30d" ? 30 : 90, new Date()),
+    [moneyOrders, costByProduct, trendPeriod],
   );
 
   if (loading) {
     return (
       <div className="rounded-xl p-8 text-center" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
         <p className="text-sm text-muted-foreground">Loading profitability…</p>
+      </div>
+    );
+  }
+
+  if (moneyWithheld) {
+    return (
+      <div className="rounded-xl p-8 text-center" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
+        <p className="text-sm font-medium">Profitability</p>
+        <MoneyWithheldNote className="mt-1" />
       </div>
     );
   }

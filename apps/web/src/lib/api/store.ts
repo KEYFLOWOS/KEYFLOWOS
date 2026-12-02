@@ -13,15 +13,23 @@ import { apiGet, apiPost, apiPatch } from "@/lib/api";
 
 // ── Orders ──────────────────────────────────────────────────────────────────
 
+/**
+ * FU-STORE-ORDERS-MONEY-SCOPE (owner rulings D-100, D-234): for a member without revenue read the
+ * server leaves every money and payment field out of an order row (absent, not null or zero) and each
+ * item keeps only its id, product, name, sku and quantity. The optional fields below are those.
+ */
 export interface StoreOrderItem {
   id: string;
   productId: string;
   name: string;
   sku?: string | null;
   quantity: number;
-  unitPrice: number;
-  total: number;
-  currency: string;
+  /** Absent for a member without revenue read. */
+  unitPrice?: number;
+  /** Absent for a member without revenue read. */
+  total?: number;
+  /** Absent for a member without revenue read. */
+  currency?: string;
 }
 
 export interface StoreOrder {
@@ -31,19 +39,28 @@ export interface StoreOrder {
   customerName: string;
   customerEmail?: string | null;
   customerPhone?: string | null;
-  subtotal: number;
-  shippingFee: number;
-  taxAmount: number;
-  discountAmount: number;
-  total: number;
-  currency: string;
-  paymentStatus: string;
+  /** The money and payment fields below are absent for a member without revenue read (D-100, D-234). */
+  subtotal?: number;
+  shippingFee?: number;
+  taxAmount?: number;
+  discountAmount?: number;
+  total?: number;
+  currency?: string;
+  paymentStatus?: string;
   paymentMethod?: string | null;
   /** STOREFRONT (the public checkout) or STANDARD (a marketplace order). */
   type?: string;
   items: StoreOrderItem[];
   createdAt: string;
   updatedAt: string;
+}
+
+/**
+ * Whether the server withheld this order's money from the reader (FU-STORE-ORDERS-MONEY-SCOPE): the
+ * row has no `total`. A screen then prints no amount and builds none from the order's parts.
+ */
+export function orderMoneyWithheld(order: { total?: unknown }): boolean {
+  return typeof order.total !== "number";
 }
 
 export interface StoreOrderPage {

@@ -107,7 +107,10 @@ export function FulfillmentPanel({
   const [showRefund, setShowRefund] = useState(false);
   const [trackingForm, setTrackingForm] = useState({ carrier: "", trackingNumber: "", trackingUrl: "" });
   const [cancelReason, setCancelReason] = useState("");
-  const [refundAmount, setRefundAmount] = useState(String(order.total));
+  // FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): an order served without money (no revenue read) has no
+  // total to prefill or cap the refund with.
+  const knownTotal = typeof order.total === "number" ? order.total : undefined;
+  const [refundAmount, setRefundAmount] = useState(knownTotal === undefined ? "" : String(knownTotal));
   const [refundReason, setRefundReason] = useState("");
   const [statusToken, setStatusToken] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -417,13 +420,13 @@ export function FulfillmentPanel({
           </p>
           <div>
             <label className="block text-xs font-medium mb-1" style={{ color: "hsl(var(--kf-muted-foreground))" }}>
-              Refund Amount ({order.currency})
+              Refund Amount{order.currency ? ` (${order.currency})` : ""}
             </label>
             <input
               type="number"
               value={refundAmount}
               onChange={(e) => setRefundAmount(e.target.value)}
-              max={order.total}
+              max={knownTotal}
               className="w-full rounded-lg px-3 py-2 text-sm min-h-[44px]"
               style={{
                 background: "hsl(var(--kf-muted) / 0.3)",

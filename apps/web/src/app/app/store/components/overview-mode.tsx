@@ -252,8 +252,9 @@ type CompactOrder = {
   orderNumber: string;
   status: string;
   customerName: string;
-  total: number;
-  currency: string;
+  /** FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): an order served without money has no total or currency. */
+  total?: number;
+  currency?: string;
   createdAt?: string;
 };
 
@@ -315,7 +316,9 @@ function RecentOrdersList({ businessId, onViewAll }: { businessId: string; onVie
               <p className="text-caption font-medium truncate text-foreground">#{order.orderNumber} · {order.customerName}</p>
               <p className="text-caption text-muted-foreground">{order.status.charAt(0) + order.status.slice(1).toLowerCase()}</p>
             </div>
-            <span className="text-caption font-bold flex-shrink-0 text-foreground">{formatPrice(order.total)}</span>
+            {typeof order.total === "number" && (
+              <span className="text-caption font-bold flex-shrink-0 text-foreground">{formatPrice(order.total)}</span>
+            )}
           </div>
         );
       })}
