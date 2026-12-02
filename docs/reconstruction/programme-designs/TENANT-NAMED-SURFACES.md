@@ -15,10 +15,13 @@ scans 2,985 product files: `apps/<app>/src` (server, web, voice-agent), `package
 `apps/server/scripts` (operator scripts run against production), `apps/server/api`,
 `apps/web/next.config.ts`, `apps/web/sentry.*.config.ts` and the `.js` files under `apps/web/public`. It
 leaves out spec and test files, `__tests__`/`__fixtures__`/`__mocks__` directories and the two web test
-harness directories (`apps/web/src/test/`, `apps/web/src/test-fixtures/`). An excluded file that product
-code imports is scanned anyway (none is today). It searches string literals, template text, regex-literal
+harness directories (`apps/web/src/test/`, `apps/web/src/test-fixtures/`). Only JS, TS and JSON files are
+scanned; `.md`, `.css` and other files are not (none names a business today). Any tracked JS, TS or JSON
+file under `apps/` or `packages/` that product code imports is scanned too, even when it is excluded or
+outside those directories (none is today). It searches string literals, template text, regex-literal
 bodies, identifiers and JSX text for the business names, slugs, journey ids, test ids and the single words
-`chs` and `continental`.
+`chs` and `continental`. Strings are also read with `.`, `/` and regex syntax as separators, so
+`new RegExp('med.?domain')` and `'med.domain.bb'` are found.
 
 - **Branches on a named business in product code: none.** No product code compares a business name, slug
   or id with a test business, in a string, a regex or an identifier.
@@ -34,12 +37,20 @@ bodies, identifiers and JSX text for the business names, slugs, journey ids, tes
   continental-ops services name the module. None of them changes behaviour. They could be reworded when
   the module is renamed.
 
-ALLOW can only shrink, and four gate ledgers in `scripts/os/ledger-sizes.mjs` hold it there:
+ALLOW can only shrink. Three gate ledgers in `scripts/os/ledger-sizes.mjs` hold it there:
 `tenant.named_business_allow` (12 entries) and `tenant.named_business_allow_ceiling` (12) pin the entries,
-`tenant.named_business_allowed_hits` (48) pins the hits the entries let through, so a wider path or a new
-word moves a ledger, and `tenant.named_business_scan_floor` (2,950, grow-only) stops the scope from being
-narrowed. A word in an entry that no longer matches anything fails the spec. Each rename below removes its
-entries and lowers the ledgers.
+and `tenant.named_business_allowed_hits` (48) pins the hits the entries let through. Each entry also
+carries the exact count of hits it lets through, and the spec checks every count, so moving a hit from one
+entry to another fails even when the total stays 48. A directory entry may only be one of the two
+named-surface directories (the server module and the web pages under `/app/continental-ops`). A word in an
+entry that no longer matches anything fails the spec. One swap still passes: inside one entry, removing a
+hit and adding one in another file that the same entry already covers. That entry is a rename-pending
+surface, and the change is a visible diff. Each rename below removes its entries and lowers the ledgers.
+
+The scope cannot be narrowed without a spec change. The spec pins the scanned extensions, the product
+directories and the exclusions regex by regex. `tenant.named_business_scan_floor` (2,980, grow-only) must
+stay within 5 files of the real count (2,985). Deleting product files therefore means lowering the floor in
+the same PR, and the gate-ledger check flags that decrease for review.
 
 ## 2. The surfaces
 

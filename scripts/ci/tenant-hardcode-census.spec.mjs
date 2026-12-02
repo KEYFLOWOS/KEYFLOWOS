@@ -9,26 +9,35 @@
  *
  * What it holds:
  *   1. No product source names a test business, unless the hit is on the
- *      ALLOW list with a reason. Product source: apps/<app>/src,
- *      packages/<pkg>/src, apps/server/scripts, apps/server/api,
- *      apps/web/next.config.ts, apps/web/sentry.*.config.ts and the .js files
- *      under apps/web/public; minus spec/test files, __tests__, __fixtures__
- *      and __mocks__ directories and the two web test-harness directories
- *      (an excluded file that product code imports is scanned anyway).
+ *      ALLOW list with a reason. Product source: JS/TS/JSON files under
+ *      apps/<app>/src, packages/<pkg>/src, apps/server/scripts,
+ *      apps/server/api, plus apps/web/next.config.ts,
+ *      apps/web/sentry.*.config.ts and the .js files under apps/web/public;
+ *      minus spec/test files, __tests__, __fixtures__ and __mocks__
+ *      directories and the two web test-harness directories. Any tracked
+ *      apps/ or packages/ JS/TS/JSON file that product code imports is
+ *      scanned too (excluded or outside the roots).
  *      "Names" means: a business name, slug, journey id or test id (with or
- *      without separators), or the single words `chs` / `continental`, on a
- *      word boundary or camelCase seam, in a string literal, template text,
- *      a regex-literal body, an identifier or JSX text. The scanner's header
- *      lists the known limits (split concatenations, escapes, all-capitals
- *      seams, a regex after `)`).
+ *      without separators, including `.` and `/` in strings), or the single
+ *      words `chs` / `continental`, on a word boundary or camelCase seam, in
+ *      a string literal, template text, a regex-literal body, an identifier
+ *      or JSX text. The scanner's header lists the known limits (split
+ *      concatenations, escapes, all-capitals seams, a regex after `)`, `}` or
+ *      `<`, and the unscanned non-JS files such as .md and .css).
  *   2. Comments do not count (they are stripped), but comment mentions are
  *      listed as information, so they stay visible.
  *   3. ALLOW may only shrink: every (entry, word) pair must still match a
- *      finding (a stale word fails); the entry count is pinned by
- *      ALLOW_CEILING and the allowed-hit count by ALLOWED_HITS_CEILING (both
- *      shrink-only gate ledgers); the scanned-file count may not fall below
- *      SCANNED_FLOOR (a grow-only gate ledger).
- *   4. The census runs in ci-cd.yml's lint-and-typecheck job, before install
+ *      finding (a stale word fails); each entry lets through exactly its
+ *      `count` (so a hit cannot move between entries); a directory entry is
+ *      one of the two pinned named-surface directories; the entry count is
+ *      pinned by ALLOW_CEILING and the sum of counts by ALLOWED_HITS_CEILING
+ *      (both shrink-only gate ledgers). Not caught: inside one entry, a hit
+ *      removed and another added in a file that entry already covers (see
+ *      the ALLOW comment in the scanner).
+ *   4. The scope cannot be narrowed silently: EXT, ROOTS and EXCLUDE are
+ *      pinned regex by regex below, and SCANNED_FLOOR (a grow-only gate
+ *      ledger) must stay within 5 of the real scanned count.
+ *   5. The census runs in ci-cd.yml's lint-and-typecheck job, before install
  *      (node: builtins only).
  *
  * The scanner is checked against in-memory sources below (negative and
@@ -741,6 +750,44 @@ describe('(round 3, GNT-R2-6) identifier and JSX-text findings carry their sourc
   it('the failure message says what literalIncludes is matched against', () => {
     const msg = census.explainViolations([{ file: TSX, line: 4, kind: 'identifier', hit: 'continental', literal: '<p>Continental</p>' }]);
     assert.match(msg, /source line/);
+  });
+});
+
+describe('(round 3, FIX guards) controls for the round-3 changes', () => {
+  it('(GNT-R2-2) ordinary dotted and slashed strings are not flagged', () => {
+    const src = [
+      "const a = 'api.domain.com';",
+      "const b = '/med/records';",
+      "const c = 'hearing.aid/v2';",
+      "const d = 'hvac.unit.matches';",
+      "const e = new RegExp('^[a-z]+\\\\.domain$');",
+    ].join('\n');
+    assert.deepEqual(hitsOf(src).findings, []);
+  });
+
+  it('(GNT-R2-2) a name found as written is reported once, not again by the separator pass', () => {
+    const { findings } = hitsOf("const k = 'continental.hvac';");
+    assert.deepEqual(findings.map((f) => `${f.kind}:${f.hit}`), ['string:continental']);
+  });
+
+  it('(GNT-R2-3) a directory ALLOW path is one of the pinned module and page directories', () => {
+    const dirs = ALLOW.filter((e) => e.path.endsWith('/')).map((e) => e.path);
+    for (const d of dirs) {
+      assert.ok(
+        ['apps/server/src/modules/continental-ops/', 'apps/web/src/app/app/continental-ops/'].includes(d),
+        `ALLOW directory path ${d} is not a pinned named-surface directory: list exact files instead`,
+      );
+    }
+  });
+
+  it('(GNT-R2-4) an imported file with an unscanned extension (.css) is not followed', () => {
+    const tree = {
+      'apps/web/src/app/page.tsx': "import './styles.css';\nexport default 1;\n",
+      'apps/web/src/app/styles.css': '[data-biz="med-domain"] { color: red; }\n',
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+    assert.equal(r.scanned, 1);
+    assert.deepEqual(r.violations, []);
   });
 });
 

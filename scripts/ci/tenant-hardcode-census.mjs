@@ -18,25 +18,37 @@
  *   `matches` and `touchstart` do not match. `hvac`, `hearing`, `domain` and
  *   `med` alone are ordinary words and are not tokens.
  * - Regex-literal bodies are searched after their syntax (`\s`, `[...]`, `.?`,
- *   `*`, groups) is read as a separator, so `/continental[\s-]*hvac/i` and
- *   `/chs/i` match.
+ *   `*`, groups, `/`) is read as a separator, so `/continental[\s-]*hvac/i`
+ *   and `/chs/i` match. String literals and template text are searched that
+ *   way too, so a pattern written as a string (`new RegExp('med.?domain')`)
+ *   and a name joined by `.` or `/` (`'med.domain.bb'`, `'med/domain'`) match.
+ * - Hit text is lower-cased with its whitespace collapsed. A code finding
+ *   (identifier or JSX text) carries its trimmed source line as `literal`, so
+ *   an ALLOW `literalIncludes` can narrow it.
  * - Comments are reported as information only.
  *
- * Scope: apps/<app>/src, packages/<pkg>/src, apps/server/scripts,
- * apps/server/api, apps/web/next.config.ts, apps/web/sentry.*.config.ts and
- * the .js files under apps/web/public, minus spec/test files,
- * __tests__/__fixtures__/__mocks__ directories and the two named web
- * test-harness directories. An excluded file that product code imports is
- * scanned anyway.
+ * Scope (EXT, ROOTS and EXCLUDE, each pinned regex by regex in the spec):
+ * .ts/.tsx/.js/.jsx/.mjs/.cjs/.json files under apps/<app>/src,
+ * packages/<pkg>/src, apps/server/scripts, apps/server/api, plus
+ * apps/web/next.config.ts, apps/web/sentry.*.config.ts and the .js files
+ * under apps/web/public; minus spec/test files, __tests__/__fixtures__/__mocks__
+ * directories and the two named web test-harness directories. Any tracked
+ * file under apps/ or packages/ with one of those extensions that a scanned
+ * file imports (relative or `@/` web path) is scanned too, transitively,
+ * whether it is excluded or outside the roots.
  *
  * Known limits (accepted; code review covers them): a name split across a
  * concatenation (`'Med ' + 'Domain'`) or written with escapes (`'\x63hs'`);
- * an all-capitals seam (`CHSPricing`); a regex literal after `)` or `}`
- * (read as division; its text is then scanned as code); an apostrophe in JSX
- * text opens a quote to the end of the line, which is then scanned as a
- * string. A real production business id cannot be listed here (D-24);
- * comparing a business id, slug or name with any literal needs a separate,
- * structural check.
+ * an all-capitals seam (`CHSPricing`); a regex literal after `)` or `}`, or
+ * directly after `<` (read as division, since `</` is a JSX closing tag; its
+ * text is then scanned as code, so joined and single-word tokens are still
+ * caught but a name split by regex syntax is not); an apostrophe in JSX text
+ * opens a quote to the end of the line, which is then scanned as a string.
+ * Files that are not JS/TS/JSON are not scanned: .md/.mdx, .css/.scss,
+ * .yaml, .html and the like (none names a business today, and none is read
+ * at runtime as product logic). A real production business id cannot be
+ * listed here (D-24); comparing a business id, slug or name with any literal
+ * needs a separate, structural check.
  *
  * Usage: node scripts/ci/tenant-hardcode-census.mjs   (prints the census)
  * Gate:  node --test scripts/ci/tenant-hardcode-census.spec.mjs
@@ -54,78 +66,100 @@ const RENAME_PENDING = 'rename pending owner decision (D-388); see docs/reconstr
  * optional `kind` ('string' (the default: string and template text),
  * 'identifier' (code and JSX text) or 'regex'), `hits` (the lower-cased hit
  * words it allows there), optional `literalIncludes` (the literal must also
- * contain this text) and `reason`.
+ * contain this text: the string or template text, the `/regex/`, or for an
+ * identifier the trimmed source line), `count` (the exact number of findings
+ * it lets through) and `reason`.
  *
  * The list may only shrink:
  * - every (entry, word) pair must still match a finding, or the spec fails;
- * - ALLOW_CEILING pins the entry count and ALLOWED_HITS_CEILING the number of
- *   hits the entries let through, both registered as shrink-only gate
- *   ledgers, so a new entry, a new word or a wider path moves a ledger.
+ * - each entry must let through exactly its `count`, so moving a hit from one
+ *   entry to another fails even when the total is unchanged;
+ * - a directory `path` must be one of the module and page directories the
+ *   spec pins, so an entry cannot be widened to cover new files;
+ * - ALLOW_CEILING pins the entry count and ALLOWED_HITS_CEILING the sum of
+ *   the counts, both registered as shrink-only gate ledgers.
+ * What still passes: inside one entry, removing a hit and adding one in
+ * another file the same entry already covers (the module or page directory
+ * of the same named surface), or adding a word to `hits` while removing an
+ * equal number of hits of another word. Both are a visible diff in a
+ * rename-pending surface.
  * Renaming a surface removes its entry.
  */
 export const ALLOW = [
   {
     path: 'apps/server/src/modules/continental-ops/',
     hits: ['continental-ops'],
+    count: 6,
     reason: `Module directory, REST prefix and import paths: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/server/src/modules/continental-ops/receipt.controller.ts',
     hits: ['continental_ops'],
+    count: 1,
     reason: `The continental_ops hidden-module key on ReceiptController: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/server/src/modules/continental-ops/continental-ops.module.ts',
     kind: 'identifier',
     hits: ['continentalopsmodule'],
+    count: 1,
     reason: `The ContinentalOpsModule class: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/server/src/app.module.ts',
     hits: ['continental-ops'],
+    count: 2,
     reason: `Import path of ContinentalOpsModule: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/server/src/app.module.ts',
     kind: 'identifier',
     hits: ['continentalopsmodule'],
+    count: 2,
     reason: `ContinentalOpsModule imported and registered: ${RENAME_PENDING}`,
   },
   {
     path: 'packages/shared/src/v1-modules.ts',
     hits: ['continental_ops', 'continental-ops'],
+    count: 2,
     reason: `Hidden-module key continental_ops and its /app/continental-ops route: ${RENAME_PENDING}`,
   },
   {
     path: 'packages/shared/src/v1-modules.ts',
     hits: ['continental'],
     literalIncludes: 'Continental operations',
+    count: 1,
     reason: `The continental_ops module label: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/web/src/lib/api/continental-ops.ts',
     hits: ['continental-ops'],
+    count: 20,
     reason: `Web API client calling the continental-ops REST prefix: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/web/src/app/app/continental-ops/',
     hits: ['continental-ops'],
+    count: 4,
     reason: `Web pages under /app/continental-ops importing the API client: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/web/src/app/app/financial-flow/page.tsx',
     hits: ['continental-ops'],
+    count: 4,
     reason: `Links to /app/continental-ops pages: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/web/src/lib/app-page-routes.ts',
     hits: ['continental-ops'],
+    count: 4,
     reason: `Route table entries for /app/continental-ops pages: ${RENAME_PENDING}`,
   },
   {
     path: 'apps/web/src/components/ui/share-link-modal.tsx',
     hits: ['chs'],
     literalIncludes: 'chart.googleapis.com/chart?cht=qr&chs=',
+    count: 1,
     reason: 'Not a business: `chs` is the QR chart image-size query parameter of the chart URL.',
   },
 ];
@@ -141,11 +175,15 @@ export const ALLOW_CEILING = 12;
 export const ALLOWED_HITS_CEILING = 48;
 
 /**
- * The census must scan at least this many files (a grow-only gate ledger), so
- * narrowing the scope or adding an exclusion fails. Kept within 50 of the real
- * count; raise it as product code grows.
+ * The census must scan at least this many files (a grow-only gate ledger), and
+ * the spec keeps it within 5 of the real count. So a scope change that drops
+ * more than 5 files fails the spec, and lowering the floor to hide it is a
+ * ledger violation. (A change to EXT, ROOTS or EXCLUDE fails the spec on its
+ * own: they are pinned there.) Raise it as product code grows; when product
+ * files are deleted, lower it in the same PR and give the reason there (the
+ * gate-ledger check flags the decrease for review).
  */
-export const SCANNED_FLOOR = 2950;
+export const SCANNED_FLOOR = 2980;
 
 // ---------------------------------------------------------------------------
 // Tokens
@@ -205,8 +243,8 @@ export function businessTokens(root) {
 // ---------------------------------------------------------------------------
 // Scope
 
-const EXT = /\.(ts|tsx|js|jsx|mjs|cjs|json)$/;
-const ROOTS = [
+export const EXT = /\.(ts|tsx|js|jsx|mjs|cjs|json)$/;
+export const ROOTS = [
   /^apps\/[^/]+\/src\//,
   /^packages\/[^/]+\/src\//,
   /^apps\/server\/scripts\//, // operator scripts run against production
@@ -222,12 +260,14 @@ const ROOTS = [
  * product word for a plumbing business), and runCensus scans any excluded
  * file that product code imports.
  */
-const EXCLUDE = [
+export const EXCLUDE = [
   /\.(spec|test)\.[a-z]+$/,
   /(^|\/)__(tests|fixtures|mocks)__\//,
   /^apps\/web\/src\/test\//, // vitest setup and harness helpers
   /^apps\/web\/src\/test-fixtures\//, // recorded journey responses for tests
 ];
+Object.freeze(ROOTS);
+Object.freeze(EXCLUDE);
 
 const inRoots = (p) => EXT.test(p) && ROOTS.some((r) => r.test(p));
 
@@ -459,9 +499,10 @@ function extend(text, a, b) {
   let e = b;
   while (s > 0 && /[A-Za-z0-9_-]/.test(text[s - 1])) s--;
   while (e < text.length && /[A-Za-z0-9_-]/.test(text[e])) e++;
-  return text.slice(s, e).toLowerCase();
+  return text.slice(s, e).toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+/** Token matches in `text`: `{ index, end, hit }`, non-overlapping, in order. */
 function matchText(text, tokens) {
   const out = [];
   const taken = [];
@@ -478,7 +519,7 @@ function matchText(text, tokens) {
       if (!bounded(text, a, b)) continue;
       if (taken.some(([x, y]) => a < y && b > x)) continue;
       taken.push([a, b]);
-      out.push({ index: a, hit: extend(text, a, b) });
+      out.push({ index: a, end: b, hit: extend(text, a, b) });
     }
   }
   return out.sort((x, y) => x.index - y.index);
@@ -492,24 +533,44 @@ function lineAt(src, offset) {
 
 /**
  * Regex syntax read as separators, so a pattern's words can be matched:
- * escapes (`\s`, `\-`), character classes, groups, quantifiers and anchors
- * become spaces. Same length, so offsets still hold.
+ * escapes (`\s`, `\-`), character classes, groups, quantifiers, anchors, `.`
+ * and `/` become spaces. Same length, so offsets still hold.
  */
 export function regexWords(body) {
   return body
     .replace(/\\./g, '  ')
     .replace(/\[(?:\\.|[^\]\\])*\]/g, (x) => ' '.repeat(x.length))
-    .replace(/[.?*+(){}|^$:=!<>]/g, ' ');
+    .replace(/[./?*+(){}|^$:=!<>]/g, ' ');
 }
 
 const clip = (t) => (t.length > 120 ? `${t.slice(0, 117)}...` : t);
+
+/**
+ * String matches: the text as written, plus the text read with regex syntax,
+ * `.` and `/` as separators (a pattern written as a string, a dotted or
+ * slashed name). A second-pass match that overlaps a first-pass one is
+ * dropped, so a hit is reported once.
+ */
+function matchString(text, tokens) {
+  const first = matchText(text, tokens);
+  const extra = matchText(regexWords(text), tokens).filter(
+    (m) => !first.some((f) => m.index < f.end && m.end > f.index),
+  );
+  return [...first, ...extra].sort((x, y) => x.index - y.index);
+}
+
+function lineText(src, offset) {
+  const s = src.lastIndexOf('\n', offset - 1) + 1;
+  const e = src.indexOf('\n', offset);
+  return src.slice(s, e === -1 ? src.length : e).trim();
+}
 
 /** Scan one source. Returns code findings and (informational) comment mentions. */
 export function scanSource(file, src, tokens) {
   const { literals, regexes, comments, code } = stripToLiterals(src);
   const findings = [];
   for (const lit of literals) {
-    for (const m of matchText(lit.text, tokens)) {
+    for (const m of matchString(lit.text, tokens)) {
       findings.push({ file, line: lineAt(src, lit.offset + m.index), kind: 'string', hit: m.hit, literal: clip(lit.text) });
     }
   }
@@ -519,13 +580,13 @@ export function scanSource(file, src, tokens) {
         file,
         line: lineAt(src, rx.offset + m.index),
         kind: 'regex',
-        hit: m.hit.replace(/\s+/g, ' ').trim(),
+        hit: m.hit,
         literal: clip(`/${rx.text}/`),
       });
     }
   }
   for (const m of matchText(code, tokens)) {
-    findings.push({ file, line: lineAt(src, m.index), kind: 'identifier', hit: m.hit, literal: '' });
+    findings.push({ file, line: lineAt(src, m.index), kind: 'identifier', hit: m.hit, literal: clip(lineText(src, m.index)) });
   }
   findings.sort((a, b) => a.line - b.line);
   const mentions = [];
@@ -558,22 +619,26 @@ export function explainViolations(violations) {
     'fixtures, seed data, journeys, e2e and tests only.',
     'Genuine false positive (an ordinary word or a third-party parameter, such as `chs=` in a chart URL):',
     'add a narrowly scoped entry to ALLOW in scripts/ci/tenant-hardcode-census.mjs: the exact file, the kind',
-    '(string, identifier or regex), the exact hit word, a literalIncludes when the word is common, and a',
-    'reason. Then raise ALLOW_CEILING and ALLOWED_HITS_CEILING to match. Both are shrink-only gate ledgers,',
-    'so the gate-ledger check (scripts/ci/gate-ledger-monotonic.mjs) flags the increase for owner review.',
+    '(string, identifier or regex), the exact hit word, a literalIncludes when the word is common (it is',
+    'matched against the string or template text, the /regex/, or for an identifier or JSX text the trimmed',
+    'source line, as quoted above), the count of hits it lets through, and a reason. Then raise ALLOW_CEILING',
+    'and ALLOWED_HITS_CEILING to match. Both are shrink-only gate ledgers, so the gate-ledger check',
+    '(scripts/ci/gate-ledger-monotonic.mjs) flags the increase for owner review.',
   ].join('\n');
 }
 
 /**
  * Run the census over `files` (repo-relative paths) read through `read`.
- * Product files are scanned, plus any excluded file under a product root that
- * a scanned file imports (followed transitively).
+ * Product files are scanned, plus any file in `files` with a scanned
+ * extension that a scanned file imports (followed transitively), whether it is
+ * excluded or outside the product roots.
  */
 export function runCensus(files, read, tokens, allow = ALLOW) {
   const violations = [];
   const allowed = [];
   const comments = [];
   const used = new Set();
+  const counts = allow.map(() => 0);
   const known = new Set(files);
   const queue = files.filter(isProductPath);
   const seen = new Set(queue);
@@ -584,7 +649,7 @@ export function runCensus(files, read, tokens, allow = ALLOW) {
     if (typeof src !== 'string') continue;
     scanned++;
     for (const dep of importsOf(file, src, known)) {
-      if (!seen.has(dep) && inRoots(dep)) {
+      if (!seen.has(dep) && EXT.test(dep)) {
         seen.add(dep);
         queue.push(dep);
       }
@@ -595,6 +660,7 @@ export function runCensus(files, read, tokens, allow = ALLOW) {
       const idx = allow.findIndex((e) => allowedBy(e, f));
       if (idx >= 0) {
         used.add(`${idx}\0${f.hit}`);
+        counts[idx]++;
         allowed.push({ ...f, reason: allow[idx].reason });
       } else {
         violations.push(f);
@@ -607,7 +673,14 @@ export function runCensus(files, read, tokens, allow = ALLOW) {
       if (!used.has(`${idx}\0${hit}`)) stale.push({ path: e.path, kind: e.kind ?? 'string', hit, reason: e.reason });
     }
   });
-  return { violations, allowed, comments, stale, scanned };
+  // An entry without a count is not checked here; the spec requires one on every ALLOW entry.
+  const miscounted = [];
+  allow.forEach((e, idx) => {
+    if (e.count !== undefined && e.count !== counts[idx]) {
+      miscounted.push({ path: e.path, kind: e.kind ?? 'string', count: e.count, actual: counts[idx] });
+    }
+  });
+  return { violations, allowed, comments, stale, miscounted, scanned };
 }
 
 /** The census over the tracked files of the repository at `root`. */
@@ -638,7 +711,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const f of r.allowed) console.log(`  ${f.file}:${f.line} ${f.kind} "${f.hit}"`);
   console.log(`stale allow entries: ${r.stale.length}`);
   for (const e of r.stale) console.log(`  ${e.path} ${e.kind} ${e.hit}`);
+  console.log(`miscounted allow entries: ${r.miscounted.length}`);
+  for (const e of r.miscounted) console.log(`  ${e.path} ${e.kind} count ${e.count}, actual ${e.actual}`);
   console.log(`comment mentions (information): ${r.comments.length}`);
   for (const c of r.comments) console.log(`  ${c.file}:${c.line} "${c.hit}"`);
-  process.exitCode = r.violations.length || r.stale.length ? 1 : 0;
+  process.exitCode = r.violations.length || r.stale.length || r.miscounted.length ? 1 : 0;
 }
