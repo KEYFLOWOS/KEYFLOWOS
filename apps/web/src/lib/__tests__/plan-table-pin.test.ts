@@ -51,3 +51,17 @@ describe("lib/plan-table.ts carries the server's trial length and overage rate (
     expect(AI_OVERAGE_RATE).toEqual({ TTD: AI_OVERAGE_RATE_TTD, USD: AI_OVERAGE_RATE_USD });
   });
 });
+
+describe("sign-up names the paid plans as the plan table does", () => {
+  it("PT-SIGNUP: the sign-up page's PRICING_PLANS literals equal the plan table's names", async () => {
+    // Sign-up writes the two names as literals so the auth copy census reads only approved copy
+    // (auth-pages-cases R4-1); this pins them to the table so they cannot drift.
+    const { readFileSync } = await import("node:fs");
+    const { resolve } = await import("node:path");
+    const src = readFileSync(resolve(__dirname, "../../app/auth/signup/page.tsx"), "utf8");
+    const m = src.match(/const PRICING_PLANS: Record<string, string> = \{ FLOW: "([^"]+)", KEYFLOW: "([^"]+)" \};/);
+    expect(m, "sign-up declares PRICING_PLANS as two literals").not.toBeNull();
+    expect(m![1]).toBe(PLAN_TABLE.FLOW.name);
+    expect(m![2]).toBe(PLAN_TABLE.KEYFLOW.name);
+  });
+});
