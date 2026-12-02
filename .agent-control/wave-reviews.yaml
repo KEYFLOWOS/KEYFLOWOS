@@ -1,20 +1,16 @@
-wave_branch: "wave/v1-wave-m202"
-reviewed_head: "320cf8b6d8e0b5eab2578d75e5ada005b66b379a"
+wave_branch: "wave/v1-wave-m201"
+reviewed_head: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
 control_room_issue: 273
 packets:
-  - "V1-W11-WEB-INVENTORY-REFUSALS"
-  - "GEN-NO-TENANT-HARDCODE"
-  - "V1-FU-REMINDER-HONESTY-WEB"
-  - "V1-FU-STORE-ORDERS-MONEY-SCOPE-WEB"
-  - "V1-DECIMALS-WEB"
+  - "DOCS-P19-LAND"
 return_comments:
-  - 7355945804
+  - 7355467877
 reviews:
-  - reviewer_id: "claude-wave-m202-correctness"
+  - reviewer_id: "claude-wave-m201-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "320cf8b6d8e0b5eab2578d75e5ada005b66b379a"
-  - reviewer_id: "claude-wave-m202-security"
+    reviewed_sha: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
+  - reviewer_id: "claude-wave-m201-public-safety"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "320cf8b6d8e0b5eab2578d75e5ada005b66b379a"
+    reviewed_sha: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
