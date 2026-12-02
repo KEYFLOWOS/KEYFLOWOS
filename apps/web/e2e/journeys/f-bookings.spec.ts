@@ -601,8 +601,8 @@ test.describe("journey F: take bookings", () => {
     const findings: string[] = [];
     /**
      * Measures a button once it is shown and its panel has finished moving (sheets and steps slide in): its box the same
-     * on two reads in a row, not a fixed 600 ms (JOURNEY-SPEC-RACES: under load the slide outlasted the sleep). Then up
-     * to 5 s for it to be uncovered, and one reading after that is what is recorded.
+     * on two reads in a row, not a fixed 600 ms (JOURNEY-SPEC-RACES: under load the slide outlasted the sleep). The first
+     * reading once it is still is what is recorded: a cover is not given time to leave.
      */
     const measure = async (what: string, locator: Locator) => {
       await expect(locator, what).toBeVisible();
@@ -614,7 +614,6 @@ test.describe("journey F: take bookings", () => {
         return same;
       };
       await expect.poll(still, { message: `${what} stops moving`, intervals: [100, 100, 250], timeout: 10_000 }).toBe(true).catch(() => {});
-      await expect.poll(() => coveredButtonFindings([{ what, locator }]), { timeout: 5_000 }).toEqual([]).catch(() => {});
       findings.push(...(await coveredButtonFindings([{ what, locator }])));
     };
 

@@ -365,9 +365,12 @@ test.describe("journey J: work with my team safely", () => {
     ] as const) {
       await test.step(`${screen} says no access and to ask the owner`, async () => {
         await page.goto(path);
-        // Wait for the refusal before reading the screen, not a fixed 2 s (JOURNEY-SPEC-RACES): under load the read came
-        // before it rendered. A screen that never says so is read after the wait, and the checks below fail on it.
+        // Wait for the refusal, then for the screen's data reads to finish, before the one read (JOURNEY-SPEC-RACES: a
+        // fixed 2 s came before the refusal under load). Network quiet matters to the checks below: a screen that shows
+        // the refusal and then fills in the owner's figures once its fetch lands must fail them. A screen that never
+        // says so is read after the waits, and the checks below fail on it.
         await expect(page.locator("main").first()).toContainText(/no access|ask (the|your) owner/i, { timeout: 15_000 }).catch(() => {});
+        await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
         const text = (await page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ");
         test.info().annotations.push({ type: "refused-screen", description: `${screen}: ${text.slice(0, 400)}` });
         expect.soft(text, `${screen} says 'No access'`).toMatch(/no access/i);

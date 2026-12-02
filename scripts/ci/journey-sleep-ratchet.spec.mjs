@@ -20,15 +20,18 @@
  *   1. `settle(` call sites (the one `function settle(` definition excluded)
  *      equal SETTLE_CALLS_CEILING. More fails; fewer fails too, with the
  *      number to lower the ceiling to, so the ceiling follows every removal.
- *   2. `.waitForTimeout(` calls (the one inside settle's own body excluded)
- *      equal WAIT_FOR_TIMEOUT_CEILING, on the same terms.
+ *   2. `waitForTimeout` calls however written (`.waitForTimeout(`,
+ *      `["waitForTimeout"](`, or a bare `waitForTimeout(`; the one inside
+ *      settle's own body excluded) equal WAIT_FOR_TIMEOUT_CEILING, on the
+ *      same terms.
  *      Both ceilings are shrink-only gate ledgers in scripts/os/ledger-sizes.mjs
  *      (journeys.settle_calls, journeys.wait_for_timeout_calls), so raising
  *      one fails gate-ledger-monotonic against main.
  *      Baselines on main 1be773a82: 88 and 30 (RND-D G3); 82 and 28 after
  *      JOURNEY-SPEC-RACES.
- *   3. No bare `setTimeout(` sleep (`test.setTimeout` and other member calls
- *      are not sleeps).
+ *   3. No `setTimeout(` sleep: bare, or on `globalThis`, `window` or `self`
+ *      (dot or bracket). `test.setTimeout` and other member calls are not
+ *      sleeps.
  *   4. No read that does not retry, in the first argument of `expect(` or
  *      `expect.soft(`: a `.url()` call (use `await expect(page).toHaveURL`)
  *      or an awaited `.count()` (use `toHaveCount` or `expect.poll`).
@@ -37,7 +40,7 @@
  *      case four times (FU-L-010).
  *
  * Known limits (code review covers them): a sleep reached through an alias
- * (`const nap = settle`, a destructured `waitForTimeout`), a read assigned to
+ * (`const nap = settle`, `const w = page.waitForTimeout`), a read assigned to
  * a variable and asserted later, a regex literal with an unbalanced `(` or
  * `,` inside an expect's first argument (it can only widen the argument, so
  * it errs toward a finding).
@@ -65,8 +68,8 @@ export const WAIT_FOR_TIMEOUT_CEILING = 28;
 
 const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
 const SETTLE_CALL_RE = /(?<![\w$.])settle\s*\(/g;
-const WAIT_RE = /\.waitForTimeout\s*\(/g;
-const BARE_TIMEOUT_RE = /(?<![\w$.])setTimeout\s*\(/g;
+const WAIT_RE = /(?:(?<![\w$])waitForTimeout|\[\s*(["'`])waitForTimeout\1\s*\])\s*\(/g;
+const BARE_TIMEOUT_RE = /(?<![\w$.])setTimeout\s*\(|(?<![\w$.])(?:globalThis|window|self)\s*(?:\.\s*setTimeout|\[\s*(["'`])setTimeout\1\s*\])\s*\(/g;
 const EXPECT_RE = /(?<![\w$.])expect(?:\s*\.\s*soft)?\s*\(/g;
 const TEST_USE_RE = /(?<![\w$.])test\s*\.\s*use\s*\(/g;
 
@@ -270,6 +273,20 @@ describe('JOURNEY-SPEC-RACES: planted self-test (a copy of the real folder with 
     assert.ok(found.some((p) => p.startsWith('waitForTimeout( calls outside settle:') && p.includes('above the ceiling')), found.join('\n'));
   });
 
+  it('a waitForTimeout written another way (bracket or bare) fails', () => {
+    for (const call of ['await page["waitForTimeout"](500);', "await page[ 'waitForTimeout' ](500);", 'await waitForTimeout(500);']) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `export async function f(page) { ${call} }\n`));
+      assert.ok(found.some((p) => p.startsWith('waitForTimeout( calls outside settle:') && p.includes('above the ceiling')), `${call}\n${found.join('\n')}`);
+    }
+  });
+
+  it('a setTimeout sleep on globalThis, window or self fails', () => {
+    for (const call of ['globalThis.setTimeout(r, 900)', 'window.setTimeout(r, 900)', 'self["setTimeout"](r, 900)', 'setTimeout(r, 900)']) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `await new Promise((r) => ${call});\n`));
+      assert.deepEqual(added(found), ['planted.spec.ts:1: a bare setTimeout sleep'], call);
+    }
+  });
+
   it('a new read that does not retry fails, naming its file and line', () => {
     const found = plant((tmp) => {
       fs.mkdirSync(path.join(tmp, 'sub'), { recursive: true });
@@ -322,9 +339,21 @@ describe('JOURNEY-SPEC-RACES: the scanner against in-memory sources', () => {
     assert.deepEqual(problems(r, { settle: 2, wait: 1 }), []);
   });
 
-  it('flags a bare setTimeout sleep', () => {
-    const r = scan(memory('await new Promise((r) => setTimeout(r, 500));\n'));
-    assert.deepEqual(r.bareSetTimeout, ['x0.spec.ts:1']);
+  it('flags a bare setTimeout sleep, and one on globalThis, window or self, but not test.setTimeout or another member', () => {
+    const r = scan(memory([
+      'await new Promise((r) => setTimeout(r, 500));',
+      'await new Promise((r) => globalThis.setTimeout(r, 500));',
+      'await new Promise((r) => window [ "setTimeout" ] (r, 500));',
+      'test.setTimeout(60_000);',
+      'clock.setTimeout(1);',
+      'mywindow.setTimeout(1);',
+    ].join('\n')));
+    assert.deepEqual(r.bareSetTimeout, ['x0.spec.ts:1', 'x0.spec.ts:2', 'x0.spec.ts:3']);
+  });
+
+  it('counts waitForTimeout however it is called, but not a longer name', () => {
+    const r = scan(memory('await page.waitForTimeout(1);\nawait page["waitForTimeout"](1);\nawait waitForTimeout(1);\nawait page.waitForTimeoutish(1);\nconst w = { waitForTimeout: 1 };\n'));
+    assert.equal(r.waitForTimeoutCalls, 3);
   });
 
   it('flags expect(page.url()), expect.soft(new URL(x.url()).pathname) and expect(await x.count()), across lines', () => {

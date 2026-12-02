@@ -308,7 +308,7 @@ test.describe("journey C: one customer record", () => {
           await page.keyboard.press("ControlOrMeta+k");
         }
         await expect(paletteInput.first()).toBeVisible({ timeout: 2_000 });
-      }, "Cmd/Ctrl+K opens the palette").toPass({ timeout: 20_000 });
+      }, "Cmd/Ctrl+K opens the palette").toPass({ timeout: 10_000 });
       const search = page.getByPlaceholder(/search/i).filter({ visible: true }).last();
       await expect(search).toBeVisible();
       await search.fill(last);

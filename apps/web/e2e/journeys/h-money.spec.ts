@@ -580,8 +580,10 @@ test.describe("journey H: know my money", () => {
         await main.getByRole("tab", { name, exact: true }).or(main.getByRole("button", { name, exact: true })).filter({ visible: true }).first().click();
         await page.waitForTimeout(1_200);
         visited.push(`${round}:${name}`);
-        await expect.soft(crashed(), `Reports after opening '${name}' (round ${round}; opened: ${visited.join(" > ")})`).toHaveCount(0);
-        if (await crashed().count()) {
+        // One read after the tab's 1.2 s: a crash boundary that clears itself is still a crash (not a retrying toHaveCount).
+        const crashes = await crashed().count();
+        expect.soft(crashes, `Reports after opening '${name}' (round ${round}; opened: ${visited.join(" > ")})`).toBe(0);
+        if (crashes) {
           await page.reload();
           await settle(page, 1_000);
         }
