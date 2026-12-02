@@ -50,6 +50,9 @@ export function validateLedger(ledger, { knownIds = new Set() } = {}) {
     }
     for (const b of it.blocked_by ?? []) if (!seen.has(b) && !knownIds.has(b)) errors.push(`${it.id}: blocked_by unknown id ${b}`);
   }
+  for (const f of ledger.follow_ups ?? []) {
+    if (f.rnd?.state === 'done' && !(f.rnd.record && f.rnd.recommendation)) errors.push(`${f.id}: R&D marked done without a record and a recommendation`);
+  }
   for (const q of ledger.owner_queue ?? []) {
     for (const b of q.blocking ?? []) if (!seen.has(b) && !knownIds.has(b)) errors.push(`${q.id}: blocking unknown id ${b}`);
   }
@@ -94,7 +97,13 @@ export function buildNext({ ledger, v1Status, plan }) {
   for (const r of v1Status.ready ?? []) {
     candidates.push({ id: r.id, source: 'v1', lane: r.lane, priority: r.priority, k1: TRACK_RANK[r.track] ?? 2, k2: -(r.unblocks ?? 0), k3: r.step ?? 0 });
   }
+  // D-398: a follow-up is offered for building only once its R&D is done.
+  const needsRnd = {};
   for (const f of ledger.follow_ups ?? []) {
+    if (f.status === 'todo' && f.rnd && f.rnd.state !== 'done') {
+      (needsRnd[f.rnd.cluster ?? 'unclustered'] ??= []).push({ id: f.id, priority: f.priority, state: f.rnd.state });
+      continue;
+    }
     if (f.status === 'todo') candidates.push({ id: f.id, source: 'follow-up', lane: f.lane, priority: f.priority, k1: 1, k2: 0, k3: 0, title: f.title });
   }
   const knownIds = new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id)]);
@@ -125,6 +134,7 @@ export function buildNext({ ledger, v1Status, plan }) {
     owner,
     capacity,
     pull: Object.fromEntries(Object.entries(pull).map(([k, v]) => [k, v.slice(0, 15)])),
+    rnd_needed: Object.fromEntries(Object.entries(needsRnd).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, v.sort((x, y) => rank(x.priority) - rank(y.priority) || byId(x, y))])),
     // Firm packets that can never start: a dependency names an id that is in neither plan (fix the plan).
     unresolvable: unresolvable.sort(byId),
     counts: { in_flight_open: open.length, follow_ups_todo: (ledger.follow_ups ?? []).filter((f) => f.status === 'todo').length, owner_open: ownerOpen.length },
@@ -149,6 +159,12 @@ export function renderNextMd(n) {
       L.push('', `Starts next when there is room (capacity now ${n.capacity[p] ?? 0}):`);
       n.pull[p].slice(0, 8).forEach((x) => L.push(`- ${x.id} (${x.lane}, ${x.priority}, ${x.source})${x.title ? `: ${x.title}` : ''}`));
     }
+    L.push('');
+  }
+  const rndClusters = Object.entries(n.rnd_needed ?? {});
+  if (rndClusters.length) {
+    L.push('## R&D before building (D-398)', '', 'These gaps are not offered for building until their R&D record is done: root cause, prior art inside and outside the repo, options, a recommendation with a failing test first, and a guard that stops the class coming back.', '');
+    rndClusters.forEach(([c, items]) => L.push(`- **${c}** (${items.length}): ${items.map((x) => `${x.id} ${x.priority}`).join(', ')}`));
     L.push('');
   }
   if (n.unresolvable?.length) {

@@ -66,6 +66,20 @@ Starts next when there is room (capacity now 2):
 - FU-ARCH-MAP-REFRESH (docs, P2, v1)
 - FU-OVERLAY-LAYER-TABLE (web, P2, v1)
 
+## R&D before building (D-398)
+
+These gaps are not offered for building until their R&D record is done: root cause, prior art inside and outside the repo, options, a recommendation with a failing test first, and a guard that stops the class coming back.
+
+- **RND-A-ACCESS-SIGHT** (15): FU-L-042 P0, FU-L-068 P0, FU-L-069 P0, FU-L-020 P1, FU-L-031 P1, FU-L-041 P1, FU-L-043 P1, FU-L-054 P1, FU-L-055 P1, FU-L-057 P1, FU-L-060 P1, FU-L-070 P1, FU-L-066 P2, FU-L-008 P3, FU-L-072 P3
+- **RND-B-TRUTHFUL-UI** (9): FU-L-050 P1, FU-L-071 P1, FU-L-073 P1, FU-L-074 P1, FU-L-007 P2, FU-L-012 P2, FU-L-075 P2, FU-L-077 P2, FU-L-046 P3
+- **RND-C-HALF-BUILT** (14): FU-L-014 P1, FU-L-027 P1, FU-L-030 P1, FU-L-033 P1, FU-L-040 P1, FU-L-053 P1, FU-L-078 P1, FU-L-034 P2, FU-L-037 P2, FU-L-038 P2, FU-L-039 P2, FU-L-051 P2, FU-L-052 P2, FU-L-058 P2
+- **RND-D-V1-JOURNEYS** (13): FU-L-061 P0, FU-L-063 P0, FU-L-065 P0, FU-L-067 P0, FU-L-017 P1, FU-L-026 P1, FU-L-029 P1, FU-L-035 P1, FU-L-062 P1, FU-L-004 P2, FU-L-010 P2, FU-L-015 P2, FU-L-019 P3
+- **RND-E-MONEY-MATHS** (4): FU-L-079 P0, FU-L-032 P1, FU-L-064 P1, FU-L-080 P1
+- **RND-F-PIPELINE** (16): FU-L-011 P1, FU-L-013 P1, FU-L-044 P1, FU-L-056 P1, FU-L-076 P1, FU-L-001 P2, FU-L-002 P2, FU-L-005 P2, FU-L-006 P2, FU-L-009 P2, FU-L-016 P2, FU-L-021 P2, FU-L-024 P2, FU-L-047 P2, FU-L-003 P3, FU-L-018 P3
+- **RND-G-DATA-INTEGRITY** (2): FU-L-022 P1, FU-L-023 P3
+- **RND-H-HYGIENE** (2): FU-L-059 P2, FU-L-025 P3
+- **RND-I-KEY-SURFACE** (2): FU-L-028 P1, FU-L-045 P1
+
 ## Plan errors: packets that can never start
 
 A dependency names an id found in neither plan. Correct the id or record the dependency as done.
