@@ -307,7 +307,7 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-W11-WEB-INVENTORY-REFUSALS",
    "head": "d380cb160",
@@ -316,10 +316,11 @@
     "FIX a6e4efb87",
     "web unit 560 files / 6113 tests pass",
     "design review CONFIRMED (BUG-057 web side only; server, Purchasing menu and KEY tools are separate rows)",
-    "correctness review CHANGES_REQUESTED: NEXT_PUBLIC_FF_PROCUREMENT missing from .env.example breaks env-documented.spec (CI); turbo.json; label a11y"
+    "correctness review CHANGES_REQUESTED: NEXT_PUBLIC_FF_PROCUREMENT missing from .env.example breaks env-documented.spec (CI); turbo.json; label a11y",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as 1dadaa6d8)"
    ],
    "blocked_by": [],
-   "next_action": "delta review running",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
   },
   {
@@ -328,7 +329,7 @@
    "lane": "both",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/GEN-NO-TENANT-HARDCODE",
    "head": "72b74eba9",
@@ -337,10 +338,11 @@
     "FIX d0ccf2885",
     "reviews 2026-12-02: CHANGES_REQUESTED x2 (lexer misses after JSX closing tags; regex bodies and identifiers unscanned; allow-list breadth unpinned)",
     "round 2 RED 354de7197, FIX d043cd7f4, doc fe7804f37; census 55/55; script-spec line 366/368 (2 known git-version failures, fixed on the docs branch)",
-    "round 4 RED b59616a01, FIX 72b74eba9; delta review CONFIRMED (census 102/102, script-spec 413/415 with the 2 known git-version cases, monotonic exit 0)"
+    "round 4 RED b59616a01, FIX 72b74eba9; delta review CONFIRMED (census 102/102, script-spec 413/415 with the 2 known git-version cases, monotonic exit 0)",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as 0c0c6b018)"
    ],
    "blocked_by": [],
-   "next_action": "ready for the next Claude wave",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
   },
   {
@@ -369,20 +371,21 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-STORE-ORDERS-MONEY-SCOPE-WEB",
    "head": "dd6e20b9c",
    "evidence": [
     "phase 1 batch 3",
     "RED 7af3aac66 (5/8 fail: toFixed crash), FIX 67e64e6f5; packet tests 8/8; typecheck 0; lint 12 warnings; web suite 11 load timeouts in unrelated files, all pass alone (CI to confirm)",
-    "round 2 RED 3ae6faa62, FIX dd6e20b9c; delta review CONFIRMED (528/528 store, one timing test passes alone)"
+    "round 2 RED 3ae6faa62, FIX dd6e20b9c; delta review CONFIRMED (528/528 store, one timing test passes alone)",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as 122ec5597)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-STORE-ORDERS-MONEY-SCOPE"
    ],
-   "next_action": "ready for the next Claude wave; RETURN: fulfilment refund form still shows amounts until the marketplace order route follow-up; reasons: fulfil actions return full marketplace rows and the site route drops carrier and tracking for withheld members",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
   },
   {
@@ -391,20 +394,21 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-REMINDER-HONESTY-WEB",
    "head": "d034c54d3",
    "evidence": [
     "phase 1",
     "RED 06b3c0421 (7 fail), FIX 6f4ffa11d; typecheck 0; lint 12; web suite 32 load timeouts in untouched files, all pass alone (CI to confirm)",
-    "round 2 RED 11c4f352b, FIX d034c54d3; delta review CONFIRMED; 54/54 financial-flow+money"
+    "round 2 RED 11c4f352b, FIX d034c54d3; delta review CONFIRMED; 54/54 financial-flow+money",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as a383224d7)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-REMINDER-HONESTY"
    ],
-   "next_action": "ready for the next Claude wave (wave reviews at the wave head)",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
   },
   {
@@ -471,20 +475,86 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-DECIMALS-WEB",
    "head": "7a3a55380",
    "evidence": [
     "JOURNEYS-RED-ROOT-CAUSE C11; production bug",
     "RED d69655f13 (10/11 fail), FIX 7a3a55380; web suite 6105/6106 (1 load timeout, passes alone); typecheck 0; lint 12",
-    "review CONFIRMED: 782/782 targeted; preview equals server cents maths over 20,000 random cases; Release 0 KEEP unchanged"
+    "review CONFIRMED: 782/782 targeted; preview equals server cents maths over 20,000 random cases; Release 0 KEEP unchanged",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as 320cf8b6d)"
    ],
    "blocked_by": [],
    "aliases": [
     "DECIMALS-WEB"
    ],
-   "next_action": "ready for the next Claude wave; RETURN names the 6 write-set deviations and DEC-1 as a known limit",
+   "next_action": "none: merged in wave M202 (PR #409)",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "V1-BOOKING-CANCEL-TRUTH",
+   "title": "Booking cancel truth: the deposit-forfeit cancel logs an accepted contact event (BOOKING-FORFEIT-EVENT) and the web sends who cancelled (SWP-CALENDAR-TRUTH)",
+   "lane": "both",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-BOOKING-CANCEL-TRUTH",
+   "head": null,
+   "evidence": [
+    "RND-D-V1-JOURNEYS sections 3.3a and SWP-CALENDAR-TRUTH; FU-L-087, FU-L-088"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "BOOKING-FORFEIT-EVENT",
+    "SWP-CALENDAR-TRUTH",
+    "FU-L-087",
+    "FU-L-088"
+   ],
+   "next_action": "build tests-first: BOOKING-FORFEIT-EVENT RED then fix, then SWP-CALENDAR-TRUTH",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "V1-FU-M202-FOLLOWUPS",
+   "title": "Wave M202 follow-ups against the merged code: AR queue skips only VOID (FU-L-077); inventory adjust refusal through showRefusal (FU-L-046)",
+   "lane": "web",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-M202-FOLLOWUPS",
+   "head": null,
+   "evidence": [
+    "RND-B-TRUTHFUL-UI 0b and 0c; M202 merged at 272b228ce (PR #409)"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-L-077",
+    "FU-L-046"
+   ],
+   "next_action": "build tests-first: FU-L-077 then FU-L-046",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "HB-PLAN-TRUTH",
+   "title": "RND-C packet 1: status.mjs warns on a missing verification file and refuses a tree/ref mismatch; external_ids resolve every plan dependency; eight compacted packets and two suite deviations recorded; D-322 to D-324 in BUILD-MAP",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "RND-C-HALF-BUILT section 8 packet 1",
+    "RED e4d556684 (7 of 8 fail), FIX 7de94b970 (agent-memory specs pass) on the docs branch, unpushed"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-L-078"
+   ],
+   "next_action": "two reviews, then lands with the docs branch",
    "since": "2026-12-02"
   }
  ],

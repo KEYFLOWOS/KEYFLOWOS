@@ -7,22 +7,16 @@
   "claude": {
    "now": [
     {
-     "id": "DECIMALS-WEB-NOW",
-     "priority": "P0",
-     "stage": "review",
-     "next_action": "ready for the next Claude wave; RETURN names the 6 write-set deviations and DEC-1 as a known limit"
-    },
-    {
-     "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
-     "priority": "P0",
-     "stage": "review",
-     "next_action": "ready for the next Claude wave; RETURN: fulfilment refund form still shows amounts until the marketplace order route follow-up; reasons: fulfil actions return full marketplace rows and the site route drops carrier and tracking for withheld members"
-    },
-    {
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
      "next_action": "fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict"
+    },
+    {
+     "id": "V1-BOOKING-CANCEL-TRUTH",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "build tests-first: BOOKING-FORFEIT-EVENT RED then fix, then SWP-CALENDAR-TRUTH"
     },
     {
      "id": "BOARD-REFRESH",
@@ -37,16 +31,10 @@
      "next_action": "auto-merge when CI is green at the exact head"
     },
     {
-     "id": "FU-REMINDER-HONESTY-WEB",
+     "id": "HB-PLAN-TRUTH",
      "priority": "P1",
-     "stage": "review",
-     "next_action": "ready for the next Claude wave (wave reviews at the wave head)"
-    },
-    {
-     "id": "GEN-NO-TENANT-HARDCODE",
-     "priority": "P1",
-     "stage": "review",
-     "next_action": "ready for the next Claude wave"
+     "stage": "claimed",
+     "next_action": "two reviews, then lands with the docs branch"
     },
     {
      "id": "PLAN-TABLE-WEB",
@@ -55,10 +43,10 @@
      "next_action": "ready for the next Claude wave"
     },
     {
-     "id": "W11-WEB-INVENTORY-REFUSALS",
-     "priority": "P1",
-     "stage": "review",
-     "next_action": "delta review running"
+     "id": "V1-FU-M202-FOLLOWUPS",
+     "priority": "P2",
+     "stage": "claimed",
+     "next_action": "build tests-first: FU-L-077 then FU-L-046"
     }
    ],
    "blocked": []
@@ -229,7 +217,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 0,
   "antigravity": 0
  },
  "pull": {
@@ -238,6 +226,12 @@
     "id": "S0-SEC-LANE-DEPLOY",
     "lane": "gate",
     "priority": "P0",
+    "source": "v1"
+   },
+   {
+    "id": "W11-WEB-INVENTORY-REFUSALS",
+    "lane": "web",
+    "priority": "P1",
     "source": "v1"
    },
    {
@@ -318,13 +312,6 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "CHECKOUT-GETTING-PAID: online checkout honours Settings > Getting paid: bank transfer offered when on, cash hidden when off (checkout-flow.tsx:81-114; journeys)"
-   },
-   {
-    "id": "FU-L-063",
-    "lane": "web",
-    "priority": "P0",
-    "source": "follow-up",
-    "title": "PUBLIC-BOOKING-SERVICE-INFO: public booking page shows the staff member and the deposit due (journeys F1, F4)"
    }
   ],
   "antigravity": [
@@ -416,11 +403,11 @@
     "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
    },
    {
-    "id": "FU-L-088",
+    "id": "FU-L-014",
     "lane": "server",
-    "priority": "P0",
+    "priority": "P1",
     "source": "follow-up",
-    "title": "SEC-GJ-2: a deposit-forfeit cancel logs a contact event type the timeline does not accept, so the request fails after the cancel commits; the cancelled event (customer notice, calendar removal, waitlist offer) is skipped. Server fix plus a test against the real CRM service; SWP-CALENDAR-TRUTH depends on it (RND-D 3.3a, BOOKING-FORFEIT-EVENT)"
+    "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
    }
   ]
  },
@@ -460,124 +447,9 @@
    }
   ]
  },
- "unresolvable": [
-  {
-   "id": "H1-BETA-AI-OFF-PROOF",
-   "unknown_deps": [
-    "V1-KEY-OFF-NAV"
-   ]
-  },
-  {
-   "id": "H1-BETA-ROLLBACK-RUNBOOK",
-   "unknown_deps": [
-    "V1-FU-DEPLOY-ON-APPROVAL"
-   ]
-  },
-  {
-   "id": "H1-E10-CONNECT-FLOW-SERVER",
-   "unknown_deps": [
-    "S1-C-SEC-OAUTH-PKCE-REDIS",
-    "S1-A-SEC-CONNECTOR-CRYPTO"
-   ]
-  },
-  {
-   "id": "H1-E4-ANTISPLIT-DB-PROOF",
-   "unknown_deps": [
-    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
-   ]
-  },
-  {
-   "id": "H1-S1-GATE",
-   "unknown_deps": [
-    "S1-A-SEC-CONNECTOR-CRYPTO",
-    "S1-B-SEC-KEYSTORE-ADMIN-GUARD",
-    "S1-C-SEC-OAUTH-PKCE-REDIS",
-    "S1-D-SEC-TOKEN-KEY-ROTATION",
-    "S1-E-V2-BETA-CONVERGENCE-PLAN",
-    "P251",
-    "P358",
-    "P384",
-    "P418",
-    "V1-AR-ACCESS-1",
-    "V1-AR-ACCESS-2a",
-    "V1-AR-ACCESS-2b",
-    "IA-012",
-    "KEY-SEC-2",
-    "KEY-SEC-3",
-    "P446"
-   ]
-  },
-  {
-   "id": "H1-S1-TOKEN-REENCRYPT-JOB",
-   "unknown_deps": [
-    "S1-D-SEC-TOKEN-KEY-ROTATION",
-    "S1-A-SEC-CONNECTOR-CRYPTO"
-   ]
-  },
-  {
-   "id": "H2-K1-AUTHORITY-STORES-DESIGN",
-   "unknown_deps": [
-    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
-   ]
-  },
-  {
-   "id": "H2-KERNEL-MAP-CANON",
-   "unknown_deps": [
-    "S4-SEVEN-KERNEL-AND-JARVIS"
-   ]
-  },
-  {
-   "id": "KMA-MT-07-AUTHORITY",
-   "unknown_deps": [
-    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
-    "IA-012"
-   ]
-  },
-  {
-   "id": "RW-R10-MCP-FABRIC-DESIGN",
-   "unknown_deps": [
-    "S2-E10-CONNECTOR-SOCIAL-CREATIVE"
-   ]
-  },
-  {
-   "id": "RW-R5-RAG-DESIGN",
-   "unknown_deps": [
-    "S3-E7-PRIVACY-RAG-EVALS"
-   ]
-  },
-  {
-   "id": "RW-R8-SKILLS-DESIGN",
-   "unknown_deps": [
-    "S3-E9-DETERMINISTIC-KEY"
-   ]
-  },
-  {
-   "id": "RW-R9-DESIGN",
-   "unknown_deps": [
-    "IA-012"
-   ]
-  },
-  {
-   "id": "S3-E11-RESERVED-MATTER-FLAGS",
-   "unknown_deps": [
-    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
-   ]
-  },
-  {
-   "id": "S3-E5-PACK-SIGNOFF",
-   "unknown_deps": [
-    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
-   ]
-  },
-  {
-   "id": "S3-E6-CREDENTIAL-DISPATCH-BLOCK",
-   "unknown_deps": [
-    "S2-E3-DISPATCH-QR-MOBILE"
-   ]
-  }
- ],
+ "unresolvable": [],
  "counts": {
-  "in_flight_open": 23,
+  "in_flight_open": 21,
   "follow_ups_todo": 100,
   "owner_open": 32
  }
