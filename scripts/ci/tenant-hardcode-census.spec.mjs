@@ -38,6 +38,7 @@ import {
   stripToLiterals,
   repoCensus,
 } from './tenant-hardcode-census.mjs';
+import * as census from './tenant-hardcode-census.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SELF = 'scripts/ci/tenant-hardcode-census.spec.mjs';
@@ -168,25 +169,66 @@ describe('scope: product code only', () => {
     }
   });
 
-  it('excludes tests, fixtures, e2e, seed data, docs and scripts', () => {
+  it('excludes tests, test harness dirs, e2e, prisma seed scripts, docs and scripts', () => {
     for (const p of [
       'apps/server/src/modules/crm/crm.service.spec.ts',
       'apps/web/src/lib/x.test.tsx',
       'apps/web/src/__tests__/a.tsx',
       'apps/server/test/a.integration.test.ts',
-      'apps/server/src/test/helpers.ts',
+      'apps/web/src/test/settle.ts',
+      'apps/web/src/test-fixtures/release0/journey-responses.json',
       'apps/web/e2e/a.spec.ts',
-      'apps/web/src/e2e/a.ts',
-      'apps/server/src/fixtures/a.ts',
-      'apps/server/src/modules/x/x.fixture.ts',
       'packages/db/prisma/seed.ts',
-      'apps/server/src/modules/ai/capability-map/capability-map.seed.ts',
       'docs/x.ts',
       'scripts/ci/x.mjs',
       'architecture/journeys/continental-hvac.journey.json',
     ]) {
       assert.equal(isProductPath(p), false, p);
     }
+  });
+
+  it('(round 2, GNT-C4/D5) scans product code that runs in production outside apps/{server,web}/src', () => {
+    for (const p of [
+      'apps/voice-agent/src/index.ts',
+      'apps/server/scripts/v1-module-usage-count.ts',
+      'apps/server/api/index.ts',
+      'apps/web/next.config.ts',
+      'apps/web/public/sw.js',
+      'apps/web/public/widgets/v1/loader.js',
+    ]) {
+      assert.equal(isProductPath(p), true, p);
+    }
+  });
+
+  it('(round 2, GNT-D6) a file name or directory name alone does not take product code out of scope', () => {
+    for (const p of [
+      'apps/server/src/modules/ai/capability-map/capability-map.seed.ts',
+      'apps/server/src/modules/x/x.fixture.ts',
+      'apps/server/src/fixtures/a.ts',
+      'apps/server/src/modules/plumbing/fixtures/fixture-catalogue.service.ts',
+      'apps/server/src/test/helpers.ts',
+      'apps/server/src/modules/seeds/seeds.service.ts',
+    ]) {
+      assert.equal(isProductPath(p), true, p);
+    }
+  });
+
+  it('(round 2, GNT-D6) an excluded file that product code imports is scanned', () => {
+    const tree = {
+      'apps/web/src/lib/pricing.ts': "import { SPECIAL } from '../test/special';\nexport const x = SPECIAL;\n",
+      'apps/web/src/test/special.ts': "export const SPECIAL = 'med-domain';\n",
+      'apps/web/src/test/unused.ts': "export const U = 'med-domain';\n",
+      'apps/web/src/app/page.tsx': "import data from '@/test-fixtures/data.json';\nexport default data;\n",
+      'apps/web/src/test-fixtures/data.json': '{ "slug": "caribbean-hearing-solutions" }\n',
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+    assert.deepEqual(
+      r.violations.map((f) => `${f.file}:${f.line}:${f.hit}`).sort(),
+      [
+        'apps/web/src/test-fixtures/data.json:1:caribbean-hearing-solutions',
+        'apps/web/src/test/special.ts:1:med-domain',
+      ],
+    );
   });
 });
 
@@ -259,7 +301,7 @@ describe('the repository', () => {
     assert.deepEqual(
       result.violations.map((f) => `${f.file}:${f.line} ${f.kind} "${f.hit}"`),
       [],
-      'Product code names a test business (D-388). Read the value from the business settings instead; a named business belongs in fixtures, seed data, journeys, e2e and tests only.',
+      census.explainViolations(result.violations),
     );
   });
 
@@ -268,11 +310,11 @@ describe('the repository', () => {
     assert.ok(result.allowed.length > 0);
   });
 
-  it('every ALLOW entry still matches something (the list only shrinks)', () => {
+  it('every word of every ALLOW entry still matches something (the list only shrinks)', () => {
     assert.deepEqual(
-      result.stale.map((e) => `${e.path} ${e.hits.join(',')}`),
+      result.stale.map((e) => `${e.path} ${e.kind} ${e.hit}`),
       [],
-      'Stale ALLOW entry: remove it and lower ALLOW_CEILING.',
+      'Stale ALLOW word: remove the word from the entry (or the entry, when it has no word left), then lower ALLOWED_HITS_CEILING and, for a removed entry, ALLOW_CEILING.',
     );
   });
 
@@ -289,6 +331,226 @@ describe('the repository', () => {
         assert.match(e.reason, /rename pending owner decision \(D-388\)/, e.path);
       }
     }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Round 2 (reviews GNT-C1..C7, GNT-D1..D10)
+
+const TSX = 'apps/web/src/app/app/x/page.tsx';
+
+describe('(round 2, GNT-C1) a JSX closing tag does not hide the rest of the line', () => {
+  for (const [src, hit] of [
+    ["<p>a</p>{b.slug === 'continental-hvac' && <X/>}", 'continental-hvac'],
+    ["<b>x</b>{s === 'chs' ? <A/> : null}", 'chs'],
+    ["<>a</>{x === 'med-domain' && <Y/>}", 'med-domain'],
+    ['<div><span>Hi</span>{isMedDomain && <Z/>}</div>', 'ismeddomain'],
+  ]) {
+    it(`flags ${JSON.stringify(src)}`, () => {
+      const { findings } = scanSource(TSX, src, TOKENS);
+      assert.ok(
+        findings.some((f) => f.hit === hit),
+        `${hit} should be flagged; got ${JSON.stringify(findings)}`,
+      );
+    });
+  }
+
+  it('still reads a real regex literal after `(` or `=`', () => {
+    const { findings } = hitsOf("const r = /'/; const s = (/\"/).test(x) ? 'med domain' : '';");
+    assert.deepEqual(findings.map((f) => f.hit), ['med domain']);
+  });
+});
+
+describe('(round 2, GNT-C2/D1) regex literal bodies are scanned', () => {
+  for (const [src, word] of [
+    ['if (/continental[\\s-]*hvac/i.test(b.name)) go();', 'continental'],
+    ['if (/chs/i.test(b.slug)) go();', 'chs'],
+    ['if (/med.?domain/.test(slug)) go();', 'med'],
+    ["const ok = /continental[- ]hvac/i.test(name);", 'continental'],
+    ['const re = /^(caribbean)\\s+(hearing)/i;', 'caribbean'],
+    ['const re = new RegExp(/biz-chs/);', 'biz-chs'],
+  ]) {
+    it(`flags ${src}`, () => {
+      const { findings } = hitsOf(src);
+      assert.ok(
+        findings.some((f) => f.kind === 'regex' && f.hit.includes(word)),
+        `${src} should give a regex finding with ${word}; got ${JSON.stringify(findings)}`,
+      );
+    });
+  }
+
+  it('does not flag an ordinary regex', () => {
+    const src = [
+      'const a = /^[a-z0-9-]+$/i;',
+      'const b = /matches|touchstart/;',
+      'const c = /\\bdomain\\b/;',
+      'const d = /hvac|hearing/i;',
+    ].join('\n');
+    assert.deepEqual(hitsOf(src).findings, []);
+  });
+});
+
+describe('(round 2, GNT-D2) single-word tokens and collapsed names are found in identifiers and JSX text', () => {
+  for (const [src, file] of [
+    ['if (CHS_ID === id) go();', undefined],
+    ['if (isCHS) go();', undefined],
+    ['if (FLAGS.chsMode) go();', undefined],
+    ['if (biz.isContinental) go();', undefined],
+    ['if (tenant.isMeddomain) go();', undefined],
+    ['const CARIBBEANHEARING_PLAN = 1;', undefined],
+    ['const continentalhvacId = 1;', undefined],
+    ['export const P = () => <p>CHS dispatch</p>;', TSX],
+    ['export const P = () => <h1>Continental</h1>;', TSX],
+  ]) {
+    it(`flags ${src}`, () => {
+      const { findings } = scanSource(file ?? 'apps/server/src/modules/x/x.service.ts', src, TOKENS);
+      assert.ok(
+        findings.some((f) => f.kind === 'identifier'),
+        `${src} should give an identifier finding; got ${JSON.stringify(findings)}`,
+      );
+    });
+  }
+
+  it('does not flag ordinary words that contain a token, or trade words alone', () => {
+    const src = [
+      'const Intercontinental = 1;',
+      'const intercontinentalRate = matches.length;',
+      'el.addEventListener(touchstart, h);',
+      'const domain = searchTerms;',
+      'const hvac = hearingAid;',
+      'const medDosage = HVAC_UNIT;',
+    ].join('\n');
+    assert.deepEqual(hitsOf(src).findings, []);
+    const jsx = 'export const P = () => <p>HVAC service and hearing tests for any domain</p>;';
+    assert.deepEqual(scanSource(TSX, jsx, TOKENS).findings, []);
+  });
+});
+
+describe('(round 2, GNT-D2) ALLOW entries can cover identifiers, and only the kind they name', () => {
+  const tree = {
+    'apps/server/src/modules/continental-ops/continental-ops.module.ts':
+      "export class ContinentalOpsModule {}\nexport const k = 'continentalopsmodule';\n",
+  };
+  const read = (p) => tree[p];
+
+  it('an identifier entry allows the identifier and not the same word in a string', () => {
+    const r = runCensus(Object.keys(tree), read, TOKENS, [
+      {
+        path: 'apps/server/src/modules/continental-ops/continental-ops.module.ts',
+        kind: 'identifier',
+        hits: ['continentalopsmodule'],
+        reason: 'rename pending owner decision (D-388)',
+      },
+    ]);
+    assert.deepEqual(r.allowed.map((f) => `${f.line}:${f.kind}`), ['1:identifier']);
+    assert.deepEqual(r.violations.map((f) => `${f.line}:${f.kind}`), ['2:string']);
+  });
+
+  it('a string entry (the default kind) does not allow an identifier', () => {
+    const r = runCensus(Object.keys(tree), read, TOKENS, [
+      {
+        path: 'apps/server/src/modules/continental-ops/',
+        hits: ['continentalopsmodule'],
+        reason: 'rename pending owner decision (D-388)',
+      },
+    ]);
+    assert.deepEqual(r.violations.map((f) => `${f.line}:${f.kind}`), ['1:identifier']);
+  });
+});
+
+describe('(round 2, GNT-C3/D3) the allow-list is shrink-only per entry and per word', () => {
+  it('reports each unused (entry, word) pair as stale', () => {
+    const tree = {
+      'apps/server/src/modules/continental-ops/a.controller.ts': "@Controller('continental-ops/x')\n",
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, [
+      {
+        path: 'apps/server/src/modules/continental-ops/',
+        hits: ['continental-ops', 'continental_ops'],
+        reason: 'rename pending owner decision (D-388)',
+      },
+    ]);
+    assert.deepEqual(
+      r.stale.map((s) => `${s.path} ${s.hit}`),
+      ['apps/server/src/modules/continental-ops/ continental_ops'],
+    );
+  });
+
+  it('the v1-modules label entry is narrowed to the literal `Continental operations`', () => {
+    const v1 = ALLOW.filter((e) => e.path === 'packages/shared/src/v1-modules.ts' && e.hits.includes('continental'));
+    assert.ok(v1.length >= 1, 'expected a v1-modules entry for the label');
+    for (const e of v1) assert.equal(e.literalIncludes, 'Continental operations', JSON.stringify(e));
+  });
+
+  it('`continental_ops` is allowed only in the two files where it occurs', () => {
+    const paths = ALLOW.filter((e) => e.hits.includes('continental_ops')).map((e) => e.path).sort();
+    assert.deepEqual(paths, [
+      'apps/server/src/modules/continental-ops/receipt.controller.ts',
+      'packages/shared/src/v1-modules.ts',
+    ]);
+  });
+
+  it('the allowed-hit count and the scan floor are pinned as gate ledgers', async () => {
+    assert.equal(typeof census.ALLOWED_HITS_CEILING, 'number');
+    assert.equal(typeof census.SCANNED_FLOOR, 'number');
+    const { LEDGERS } = await import('../os/ledger-sizes.mjs');
+    const byName = Object.fromEntries(LEDGERS.map((l) => [l.name, l]));
+    assert.deepEqual(
+      byName['tenant.named_business_allowed_hits'] &&
+        (({ file, constant, kind, direction }) => ({ file, constant, kind, direction }))(
+          byName['tenant.named_business_allowed_hits'],
+        ),
+      { file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOWED_HITS_CEILING', kind: 'number', direction: 'shrink' },
+    );
+    assert.deepEqual(
+      byName['tenant.named_business_scan_floor'] &&
+        (({ file, constant, kind, direction }) => ({ file, constant, kind, direction }))(
+          byName['tenant.named_business_scan_floor'],
+        ),
+      { file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'SCANNED_FLOOR', kind: 'number', direction: 'grow' },
+    );
+  });
+});
+
+describe('(round 2) the repository against the pinned ledgers', () => {
+  const result = repoCensus(ROOT);
+
+  it('the allowed-hit count equals ALLOWED_HITS_CEILING (a broadened entry moves it)', () => {
+    assert.equal(
+      result.allowed.length,
+      census.ALLOWED_HITS_CEILING,
+      `allowed hits ${result.allowed.length}, ALLOWED_HITS_CEILING ${census.ALLOWED_HITS_CEILING}`,
+    );
+  });
+
+  it('the scan covers at least SCANNED_FLOOR files, and the floor is within 50 of the real count', () => {
+    assert.ok(result.scanned >= census.SCANNED_FLOOR, `scanned ${result.scanned} < SCANNED_FLOOR ${census.SCANNED_FLOOR}`);
+    assert.ok(result.scanned - census.SCANNED_FLOOR <= 50, `SCANNED_FLOOR ${census.SCANNED_FLOOR} is loose (scanned ${result.scanned})`);
+  });
+
+  it('scans the module class name as an allowed identifier, not a violation', () => {
+    assert.ok(
+      result.allowed.some((f) => f.kind === 'identifier' && f.hit === 'continentalopsmodule'),
+      JSON.stringify(result.allowed.filter((f) => f.kind === 'identifier')),
+    );
+  });
+});
+
+describe('(round 2, GNT-D7) the failure message says what to do', () => {
+  it('names each hit and gives the fix and the false-positive route', () => {
+    const msg = census.explainViolations([
+      { file: 'apps/web/src/a.tsx', line: 3, kind: 'identifier', hit: 'ischs', literal: '' },
+      { file: 'apps/server/src/b.ts', line: 9, kind: 'string', hit: 'med-domain', literal: "slug === 'med-domain'" },
+    ]);
+    assert.match(msg, /apps\/web\/src\/a\.tsx:3 identifier "ischs"/);
+    assert.match(msg, /apps\/server\/src\/b\.ts:9 string "med-domain"/);
+    assert.match(msg, /setting/i);
+    assert.match(msg, /false positive/i);
+    assert.match(msg, /ALLOW/);
+    assert.match(msg, /reason/);
+    assert.match(msg, /ALLOW_CEILING/);
+    assert.match(msg, /ALLOWED_HITS_CEILING/);
+    assert.match(msg, /gate-ledger/);
   });
 });
 
