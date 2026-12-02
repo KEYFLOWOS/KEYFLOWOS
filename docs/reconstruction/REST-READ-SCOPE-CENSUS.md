@@ -26,15 +26,15 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 ## Summary
 
-- Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
-- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **330** (plus **1** enforced `@Sse` route)
+- Total `@Get` routes scanned in `apps/server/src`: **993** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
+- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **917** (plus **6** member `@Sse` routes)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **331** (plus **1** enforced `@Sse` route)
 - Membership-only `@Get` routes (unenforced population): **586** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (586 membership-only GET + 5 membership-only SSE + 15 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Total rows pinned in this census: **607** (586 membership-only GET + 5 membership-only SSE + 16 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 10 |
+| applied | 11 |
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -51,6 +51,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
 | `CommerceController.listPaymentClaims` | GET | `/commerce/businesses/:businessId/claims` | applied | `revenue:write` — CLAIM-LOOP: enforced via `@RequireModuleScope('revenue', 'write')` + `ModuleScopeGuard` |
+| `ContentOpsController.getContentApprovers` | GET | `/businesses/:businessId/content-approvers` | applied | `content:read` — IA-012 R7: enforced via `ModuleScopeGuard` + `@RequireModuleScope('content', 'read')` |
 | `EventStreamController.streamEvents` | SSE | `/businesses/:businessId/events/stream` | applied | service-check:canReadStreamEvent — P314 FG-SEC-READ-CENSUS-SECRETS-SSE: per-member SSE reader sight via `readersModuleSight` (`operations:read`, `content:read`, `revenue:read`, `expenses:read`) with fail-closed unknown-event denial |
 | `MessageIntakeController.list` | GET | `/communications/businesses/:businessId/message-intake` | applied | `crm:read` — IA-012: enforced via `ModuleScopeGuard` + `@RequireModuleScope('crm', 'read')` |
 | `ReadyToSendController.listDue` | GET | `/commerce/businesses/:businessId/ready-to-send` | applied | service-check:listDue — READY-TO-SEND: per-member module-scoped ready-to-send queue; overdue invoices require `revenue:read` and tomorrow's bookings require `bookings:read` |

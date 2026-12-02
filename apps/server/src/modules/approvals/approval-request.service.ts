@@ -352,10 +352,8 @@ export class ApprovalRequestService {
 
     if (input.decision === 'approve') {
       this.emitEvent(request.businessId, 'approval.step_approved', updated!);
-    } else if (input.decision === 'reject') {
-      this.emitEvent(request.businessId, 'approval.step_rejected', updated!);
     } else {
-      this.emitEvent(request.businessId, 'approval.step_decided', updated!);
+      this.emitEvent(request.businessId, 'approval.step_rejected', updated!);
     }
     return updated;
   }

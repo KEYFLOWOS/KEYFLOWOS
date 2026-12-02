@@ -106,6 +106,7 @@ function createMockEmitter() {
 function createMockApprovals() {
   return {
     createRequest: vi.fn(async () => ({ id: 'ar_1', status: 'pending' })),
+    decideStep: vi.fn(async () => ({ id: 'ar_1', status: 'approved' })),
   };
 }
 

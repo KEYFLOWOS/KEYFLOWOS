@@ -157,6 +157,7 @@ export const PROFILE_PATCH_RESERVED_META_KEYS = [
   'healthcarePrivacy',
   'meetingSecretaryStore',
   'relationshipCrmStore',
+  'contentOps',
 ] as const;
 
 /** The 400 code updateBusiness answers a metaData bag naming a reserved key with. */

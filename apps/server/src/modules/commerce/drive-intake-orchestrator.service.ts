@@ -1,4 +1,5 @@
 import { Injectable, Inject, forwardRef, Logger, NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
@@ -12,8 +13,14 @@ import { CreditNoteService, RESERVED_CREDIT_NOTE_NUMBER_PREFIX } from '../financ
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
 import type { DocumentExtractionResult } from '../ai/document-intelligence.service';
 import { PaymentEvidenceService } from './payment-evidence.service';
-import { isStageOnlyPendingPaymentPlan } from '../key-autonomy/action-boundary/action-envelope';
+import { canonicalJson, isStageOnlyPendingPaymentPlan } from '../key-autonomy/action-boundary/action-envelope';
 import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
+
+export function computeDrivePlanHash(proposedActions: unknown): string {
+  return createHash('sha256')
+    .update(canonicalJson(proposedActions ?? null))
+    .digest('hex');
+}
 
 export type DriveIntakeActionType =
   | 'create_invoice'
@@ -92,8 +99,10 @@ export class DriveIntakeOrchestrator {
    * the commerce invoice writes answer); below revenue:write, the guard's
    * message. The placeholders that name no person ('system' from the ingestion
    * auto-execute the owner switched on, 'user' from the data-inbox fallback)
-   * are not looked up: PA-18b's auto-execute is unchanged, and a credit step
-   * still refuses them (assertMemberMayApply).
+   * are not looked up here: pending-payment-only staging plans stay on the
+   * tier-1 staging capability (PA-18b), while invoice/credit-note plans are
+   * refused under D-385 Ruling 3 (tier-3 human authority required; a credit step
+   * also refuses them in assertMemberMayApply).
    */
   async assertApproverMayRunPlan(businessId: string, userId: string | null | undefined): Promise<void> {
     const approver = DriveIntakeOrchestrator.approverActorId(userId);
@@ -318,6 +327,7 @@ export class DriveIntakeOrchestrator {
     intakeFileId: string,
     userId: string,
     planOverride?: DriveIntakePlan,
+    expectedPlanHash?: string,
   ): Promise<{ success: boolean; results: ActionResult[] }> {
     // W7-DRIVE-INTAKE-SCOPE review repair SEC-W7DI-1 (D-46): the approver is
     // checked first, before the intake is read or claimed, so a refused
@@ -338,6 +348,20 @@ export class DriveIntakeOrchestrator {
     const plan = planOverride ?? (intake.proposedActions as unknown as DriveIntakePlan | null);
     if (!plan) throw new BadRequestException('No action plan found for this intake file');
 
+    // IA-012 R7 (R6B-S2 / R6B-C12): every human approval must supply expectedPlanHash
+    // matching the reviewed plan (400 if omitted/blank, 409 if the plan changed).
+    const actorId = DriveIntakeOrchestrator.approverActorId(userId);
+    const currentPlanHash = computeDrivePlanHash(plan);
+    const trimmedExpectedHash = typeof expectedPlanHash === 'string' ? expectedPlanHash.trim() : '';
+    if (actorId && !trimmedExpectedHash) {
+      throw new BadRequestException('expectedPlanHash is required to approve a drive intake plan');
+    }
+    if (trimmedExpectedHash && currentPlanHash !== trimmedExpectedHash) {
+      throw new ConflictException(
+        'Drive intake plan changed since it was reviewed; refresh and review the updated plan before approving',
+      );
+    }
+
     // V1-44b review (SEC-V44b-R2): a plan that credits an invoice is approved
     // only by a member who may apply a credit note (revenue:write, the rule
     // CreditNoteService.apply enforces), and that is checked BEFORE the claim.
@@ -348,10 +372,9 @@ export class DriveIntakeOrchestrator {
     // no member and are refused here too. A refused approval writes nothing
     // and leaves the intake 'reviewing'.
     if (plan.actions.some((a) => a.type === 'apply_credit_note')) {
-      await this.creditNotes.assertMemberMayApply(businessId, DriveIntakeOrchestrator.approverActorId(userId));
+      await this.creditNotes.assertMemberMayApply(businessId, actorId);
     }
 
-    const actorId = DriveIntakeOrchestrator.approverActorId(userId);
     const isPendingPaymentStagingOnly = isStageOnlyPendingPaymentPlan(plan.actions);
     const capability = isPendingPaymentStagingOnly
       ? 'drive_intake_stage_pending_payment'

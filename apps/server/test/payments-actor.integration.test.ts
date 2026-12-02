@@ -1724,21 +1724,65 @@ describe('W7-INVOICE-ACTOR-RULES review repairs: every Send and Void door names 
     await expectFinalizedBy(ID.accCortexSend, KEY_ACTOR);
   });
 
-  it('PA-16q (SEC-W7IAR-1, D-88): V approves a drive intake whose plan creates an invoice (POST /drive/businesses/:b/intake/:id/approve) -> its invoice_finalized posting names V, never a recorder named in the plan payload; the ingestion auto-execute (approver "system") records null (PA-08); KEY\'s compensation voids (commerce.void_invoice, commerce.create_invoice) name KEY on the reversal and on invoice.void', async () => {
-    // D-385 Ruling 3 (IA-012 R6): approving a Drive intake plan that creates an invoice requires
+  it('PA-16q (SEC-W7IAR-1, D-88, D-385 R3): tier-1 STAFF V is refused 403 on a drive intake whose plan creates an invoice; tier-3 ADMIN and owner U approve (POST /drive/businesses/:b/intake/:id/approve) -> each invoice_finalized posting names its approver, never a recorder named in the plan payload; system auto-execute is refused APPROVAL_REQUIRED; KEY\'s compensation voids (commerce.void_invoice, commerce.create_invoice) name KEY on the reversal and on invoice.void', async () => {
+    const { computeDrivePlanHash } = await import('../src/modules/commerce/drive-intake-orchestrator.service');
+    const hashOf = async (intakeId: string) => {
+      const row = await db.driveIntakeFile.findUnique({ where: { id: intakeId } });
+      return computeDrivePlanHash(row?.proposedActions);
+    };
+    // D-385 Ruling 3 (IA-012 R6/R7): approving a Drive intake plan that creates an invoice requires
     // tier-3 authority (owners and admins by default). V (STAFF, default tier 1) is refused 403
-    // before the claim, leaving the intake reviewing; U (OWNER, tier 4) then approves it and is
-    // named on the invoice_finalized posting (never a recorder named in the plan payload).
+    // before the claim, leaving the intake reviewing; a non-owner ADMIN (tier 3) and owner U (tier 4)
+    // each approve their intake and are named on the invoice_finalized posting (never a payload recorder).
+    const adminAccId = `${P}userAdminAcc`;
+    await db.user.upsert({
+      where: { id: adminAccId },
+      update: {},
+      create: { id: adminAccId, email: `${adminAccId}@test.local`, role: 'USER' },
+    });
+    await db.membership.upsert({
+      where: { userId_businessId: { userId: adminAccId, businessId: ID.accBiz } },
+      update: { role: 'ADMIN', maxApprovalTier: 3, permissionScopes: { revenue: 'write' } },
+      create: {
+        id: `${P}m_userAdminAcc`,
+        userId: adminAccId,
+        businessId: ID.accBiz,
+        role: 'ADMIN',
+        maxApprovalTier: 3,
+        permissionScopes: { revenue: 'write' },
+      },
+    });
+
     const intakeV = `${P}drive_acc_inv_v`;
     await seedAccrualInvoiceIntake(intakeV);
-    const deniedV = await agent().post(`/drive/businesses/${ID.accBiz}/intake/${intakeV}/approve`).set(HEADER, ID.userV).send({});
+    const hashV = await hashOf(intakeV);
+    const deniedV = await agent()
+      .post(`/drive/businesses/${ID.accBiz}/intake/${intakeV}/approve`)
+      .set(HEADER, ID.userV)
+      .send({ expectedPlanHash: hashV });
     expect(deniedV.status, JSON.stringify(deniedV.body)).toBe(403);
     expect((await db.driveIntakeFile.findUnique({ where: { id: intakeV } }))?.status).toBe('reviewing');
 
-    const res = await agent().post(`/drive/businesses/${ID.accBiz}/intake/${intakeV}/approve`).set(HEADER, ID.userU).send({});
+    // Non-owner tier-3 ADMIN approves a separate invoice intake -> posting names ADMIN (preserves non-owner actor proof)
+    const intakeAdmin = `${P}drive_acc_inv_admin`;
+    await seedAccrualInvoiceIntake(intakeAdmin);
+    const hashAdmin = await hashOf(intakeAdmin);
+    const resAdmin = await agent()
+      .post(`/drive/businesses/${ID.accBiz}/intake/${intakeAdmin}/approve`)
+      .set(HEADER, adminAccId)
+      .send({ expectedPlanHash: hashAdmin });
+    expect(resAdmin.status, JSON.stringify(resAdmin.body)).toBe(201);
+    const createStep = (results: Array<Record<string, any>>) => results.filter((r) => r.action === 'create_invoice');
+    expect(createStep(resAdmin.body.results)).toEqual([expect.objectContaining({ action: 'create_invoice', success: true })]);
+    const createdByAdmin = createStep(resAdmin.body.results)[0].entityId as string;
+    await expectFinalizedBy(createdByAdmin, adminAccId);
+
+    const res = await agent()
+      .post(`/drive/businesses/${ID.accBiz}/intake/${intakeV}/approve`)
+      .set(HEADER, ID.userU)
+      .send({ expectedPlanHash: hashV });
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     expect(res.body.success, JSON.stringify(res.body)).toBe(true);
-    const createStep = (results: Array<Record<string, any>>) => results.filter((r) => r.action === 'create_invoice');
     expect(createStep(res.body.results)).toEqual([expect.objectContaining({ action: 'create_invoice', success: true })]);
     const createdByOwner = createStep(res.body.results)[0].entityId as string;
     expect(await db.invoice.findUnique({ where: { id: createdByOwner } })).toMatchObject({ businessId: ID.accBiz, status: 'SENT' });
@@ -2106,7 +2150,7 @@ describe('R0-CMF2: drive-intake approval names the approver on the payment it re
       amount: 30, method: 'bank_transfer', reference: 'PYA-DRV-1', recordedBy: ID.userU, actorId: ID.userU,
     });
 
-    const res = await agent().post(`/drive/businesses/${ID.biz}/intake/${intakeId}/approve`).set(HEADER, ID.userV).send({});
+    const res = await approveIntakeAs(ID.userV, intakeId);
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     expect(res.body.success, JSON.stringify(res.body)).toBe(true);
     expect(res.body.results).toEqual([expect.objectContaining({ action: 'record_payment', success: true })]);
@@ -2149,8 +2193,11 @@ describe('R0-CMF2: drive-intake approval names the approver on the payment it re
   });
 });
 
-function approveIntakeAs(user: string, intakeId: string) {
-  return agent().post(`/drive/businesses/${ID.biz}/intake/${intakeId}/approve`).set(HEADER, user).send({});
+async function approveIntakeAs(user: string, intakeId: string) {
+  const { computeDrivePlanHash } = await import('../src/modules/commerce/drive-intake-orchestrator.service');
+  const row = await db.driveIntakeFile.findUnique({ where: { id: intakeId } });
+  const expectedPlanHash = computeDrivePlanHash(row?.proposedActions);
+  return agent().post(`/drive/businesses/${ID.biz}/intake/${intakeId}/approve`).set(HEADER, user).send({ expectedPlanHash });
 }
 
 describe('R0-CMF2 review repairs: a drive-intake payment step credits the invoice once (PA-18, SEC-CMF2-2)', () => {
@@ -2323,8 +2370,11 @@ async function seedDriveItem(itemId: string, intakeId: string, plan: Record<stri
   });
 }
 
-function approveItemAs(user: string, itemId: string) {
-  return agent().post(`/data-inbox/businesses/${ID.biz}/items/${itemId}/approve`).set(HEADER, user).send({});
+async function approveItemAs(user: string, itemId: string) {
+  const { computeIngestionPlanHash } = await import('../src/modules/ingestion/ingestion-orchestrator.service');
+  const row = await db.ingestionItem.findUnique({ where: { id: itemId } });
+  const expectedPlanHash = computeIngestionPlanHash(row?.proposedActions);
+  return agent().post(`/data-inbox/businesses/${ID.biz}/items/${itemId}/approve`).set(HEADER, user).send({ expectedPlanHash });
 }
 
 function rejectIntakeAs(user: string, intakeId: string) {

@@ -50,7 +50,7 @@ export class DataInboxController {
       businessId,
       itemId,
       req.user?.id ?? 'user',
-      typeof body?.expectedPlanHash === 'string' ? body.expectedPlanHash : undefined,
+      body?.expectedPlanHash,
     );
   }
 

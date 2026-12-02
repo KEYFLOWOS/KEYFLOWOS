@@ -371,7 +371,8 @@ describe('IngestionOrchestrator', () => {
 
     keyInboxActionExecutor.execute.mockResolvedValue({ success: true, actionType: 'create_task' });
 
-    await service.execute('item_1', 'user_1');
+    const planHash = service.computePlanHash(correctedActions);
+    await service.execute('item_1', 'user_1', planHash);
 
     expect(keyInboxActionExecutor.execute).toHaveBeenCalledWith(
       'biz_1',
@@ -419,7 +420,7 @@ describe('IngestionOrchestrator.execute on a google_drive item checks the approv
       {} as KeyInboxActionExecutorService,
       {} as any,
     );
-    return { service, prisma, drive };
+    return { service, prisma, drive, item };
   }
 
   it('SEC-W7DI-1: an approver refused by assertApproverMayRunPlan gets the 403; the legacy intake is not read or created, no plan runs and the item is not marked error', async () => {
@@ -437,9 +438,61 @@ describe('IngestionOrchestrator.execute on a google_drive item checks the approv
   });
 
   it('SEC-W7DI-1: an approver it admits runs the plan as before, checked before the legacy intake is read', async () => {
-    const { service, prisma, drive } = build(async () => undefined);
-    await service.execute('item_drive', 'user_writer');
-    expect(drive.executePlan).toHaveBeenCalledWith('biz_1', 'intake_1', 'user_writer', expect.objectContaining({ intakeFileId: 'intake_1' }));
+    const { service, prisma, drive, item } = build(async () => undefined);
+    const planHash = service.computePlanHash(item.proposedActions);
+    await service.execute('item_drive', 'user_writer', planHash);
+    expect(drive.executePlan).toHaveBeenCalledWith(
+      'biz_1',
+      'intake_1',
+      'user_writer',
+      expect.objectContaining({ intakeFileId: 'intake_1' }),
+      planHash,
+    );
     expect(drive.assertApproverMayRunPlan.mock.invocationCallOrder[0]).toBeLessThan(prisma.client.driveIntakeFile.findUnique.mock.invocationCallOrder[0]);
+  });
+
+  it('IA-012 R7B1 (R6B-C13): executes through real KeyActionBoundaryService and refuses non-member caller before running message actions', async () => {
+    const { KeyActionBoundaryService } = await import('../key-autonomy/action-boundary/key-action-boundary.service');
+    const actions = [{ type: 'create_task', label: 'Create task', confidence: 0.9 }];
+    const boundaryPrisma = {
+      client: {
+        user: { findUnique: vi.fn().mockResolvedValue({ id: 'user_outsider', role: 'USER', deletedAt: null, bannedAt: null }) },
+        business: { findFirst: vi.fn().mockResolvedValue({ id: 'biz_1', ownerId: 'owner_1', deletedAt: null }) },
+        membership: { findUnique: vi.fn().mockResolvedValue(null) },
+        businessAutonomyProfile: { findUnique: vi.fn().mockResolvedValue({ globalKillSwitch: false }) },
+      },
+    };
+    const realBoundary = new KeyActionBoundaryService(boundaryPrisma as never, { get: vi.fn() } as never);
+    const inboxExecutor = { execute: vi.fn() };
+    const localPrisma = {
+      client: {
+        ingestionItem: {
+          findUnique: vi.fn().mockResolvedValue({
+            id: 'item_outsider',
+            businessId: 'biz_1',
+            sourceType: 'email',
+            status: 'reviewing',
+            proposedActions: actions,
+            extractedData: { _keyInboxThreadId: 't_1', _keyInboxMessageId: 'm_1' },
+          }),
+          update: vi.fn(),
+        },
+      },
+    };
+    const svc = new IngestionOrchestrator(
+      localPrisma as unknown as PrismaService,
+      {} as EntityResolutionService,
+      {} as AiOversightService,
+      {} as DriveIntakeOrchestrator,
+      {} as KeyInboxService,
+      inboxExecutor as unknown as KeyInboxActionExecutorService,
+      realBoundary,
+    );
+    const planHash = svc.computePlanHash(actions);
+    await expect(svc.execute('item_outsider', 'user_outsider', planHash)).rejects.toMatchObject({
+      name: 'ActionNotClearedError',
+      code: 'PRINCIPAL_NOT_AUTHORIZED',
+    });
+    expect(inboxExecutor.execute).not.toHaveBeenCalled();
   });
 });

@@ -1150,14 +1150,21 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     return id;
   }
 
+  async function planHashOf(intakeId: string) {
+    const { computeDrivePlanHash } = await import('../src/modules/commerce/drive-intake-orchestrator.service');
+    const row = await db.driveIntakeFile.findUnique({ where: { id: intakeId } });
+    return computeDrivePlanHash(row?.proposedActions);
+  }
+
   it("CN-19 SEC-V44-3: two concurrent approvals of one Drive-intake plan credit the invoice once; a re-run answers the step's own note (one note, one apply, one REVERSAL)", async () => {
     const inv = await seedInvoice('intake', 'SENT');
     const intake = await seedIntake('race', inv, 50);
+    const planHash = await planHashOf(intake);
     const orch = orchestrator();
 
-    const first = orch.executePlan(ID.biz, intake, ID.writer);
+    const first = orch.executePlan(ID.biz, intake, ID.writer, undefined, planHash);
     await new Promise((r) => setTimeout(r, 5));
-    const second = orch.executePlan(ID.biz, intake, ID.writer);
+    const second = orch.executePlan(ID.biz, intake, ID.writer, undefined, planHash);
     const settled = await Promise.allSettled([first, second]);
     const ok = (s: PromiseSettledResult<any>) => s.status === 'fulfilled' && s.value?.success === true;
     // RED-BEFORE (V1-44 head): both runs read 'reviewing', each created CN-<Date.now()> of 50 and
@@ -1184,7 +1191,7 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     // it at the base): the step answers its own note, applies nothing, posts nothing.
     await db.driveIntakeFile.update({ where: { id: intake }, data: { status: 'reviewing' } });
     const before = await ledgerCounts(ID.biz);
-    const rerun = await orch.executePlan(ID.biz, intake, ID.writer);
+    const rerun = await orch.executePlan(ID.biz, intake, ID.writer, undefined, planHash);
     expect(rerun.success, JSON.stringify(rerun)).toBe(true);
     expect(rerun.results).toEqual([{ action: 'apply_credit_note', success: true, entityId: notes[0].id }]);
     // RED-BEFORE: a second CN-<Date.now()> of 50 created and applied.
@@ -1200,6 +1207,7 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     for (const placeholder of ['system', 'user']) {
       const inv = await seedInvoice(`intake_${placeholder}`, 'SENT');
       const intake = await seedIntake(placeholder, inv, 30);
+      const planHash = await planHashOf(intake);
       const before = await ledgerCounts(ID.biz);
       // V1-44b review (SEC-V44b-R2): refused before the claim (V1-44b head: success:false after
       // the claim, a DRAFT step note left behind and the intake 'error', approvable by no one).
@@ -1210,7 +1218,7 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
       expect((await invoiceRow(inv)).status).toBe('SENT');
       expect((await db.driveIntakeFile.findUnique({ where: { id: intake } })).status, 'the claim is not used up').toBe('reviewing');
       // A member with revenue:write then approves the same plan.
-      const res = await orch.executePlan(ID.biz, intake, ID.writer);
+      const res = await orch.executePlan(ID.biz, intake, ID.writer, undefined, planHash);
       expect(res.success, JSON.stringify(res)).toBe(true);
       const [note] = await db.creditNote.findMany({ where: { invoiceId: inv } });
       expect(note.status).toBe('APPLIED');
@@ -1340,7 +1348,7 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     }
     expect({ notes: await db.creditNote.count({ where: { businessId: ID.biz } }), ledger: await ledgerCounts(ID.biz) }).toEqual(before);
 
-    const res = await orchestrator().executePlan(ID.biz, intake, ID.owner);
+    const res = await orchestrator().executePlan(ID.biz, intake, ID.owner, undefined, await planHashOf(intake));
     expect(res.success, JSON.stringify(res)).toBe(true);
     const notes = await db.creditNote.findMany({ where: { invoiceId: inv } });
     expect(notes.map((n: any) => [n.creditNoteNumber, n.status, Number(n.amount)])).toEqual([[step, 'APPLIED', 30]]);
@@ -1360,7 +1368,7 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     const stale = await creditNotes.create(ID.biz, { invoiceId: invA, creditNoteNumber: `CN-DRIVE-${intakeA}-0`, amount: 80, reason: 'v44a stale' });
     await replan(intakeA, invA, 30);
     const beforeA = await ledgerCounts(ID.biz);
-    const resA = await orch.executePlan(ID.biz, intakeA, ID.writer);
+    const resA = await orch.executePlan(ID.biz, intakeA, ID.writer, undefined, await planHashOf(intakeA));
     // RED-BEFORE (V1-44b head): success:true with the stale note's id; one posting of 80 named v44a_writer.
     expect(resA.success, JSON.stringify(resA)).toBe(false);
     expect(resA.results).toEqual([]);
@@ -1375,10 +1383,10 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     // (b) The plan of 80 ran (APPLIED); the file is re-synced with a corrected 30.
     const invB = await seedInvoice('resync', 'SENT');
     const intakeB = await seedIntake('resync', invB, 80);
-    expect((await orch.executePlan(ID.biz, intakeB, ID.writer)).success).toBe(true);
+    expect((await orch.executePlan(ID.biz, intakeB, ID.writer, undefined, await planHashOf(intakeB))).success).toBe(true);
     await replan(intakeB, invB, 30);
     const beforeB = await ledgerCounts(ID.biz);
-    const resB = await orch.executePlan(ID.biz, intakeB, ID.owner);
+    const resB = await orch.executePlan(ID.biz, intakeB, ID.owner, undefined, await planHashOf(intakeB));
     // RED-BEFORE (V1-44b head): success:true with the old note's id; the 30 credit reported done, nothing credited.
     expect(resB.success, JSON.stringify(resB)).toBe(false);
     expect(resB.results).toEqual([]);
@@ -1388,7 +1396,7 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
 
     // Control: a re-sync that keeps the amount is the same step: answered, nothing posted again.
     await replan(intakeB, invB, 80);
-    const again = await orch.executePlan(ID.biz, intakeB, ID.owner);
+    const again = await orch.executePlan(ID.biz, intakeB, ID.owner, undefined, await planHashOf(intakeB));
     expect(again.success, JSON.stringify(again)).toBe(true);
     expect(await ledgerCounts(ID.biz)).toEqual(beforeB);
     await expectBalanced(ID.biz);
@@ -1397,18 +1405,19 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
   it('CN-26 SEC-V44b-R2: a member who may not apply a credit note (revenue:read, revenue:none) approving a credit plan is refused 403 before the claim; the owner then runs it', async () => {
     const inv = await seedInvoice('staffplan', 'SENT');
     const intake = await seedIntake('staffplan', inv, 30);
+    const planHash = await planHashOf(intake);
     const orch = orchestrator();
     const before = await ledgerCounts(ID.biz);
     for (const who of [ID.staff, ID.norev]) {
       // RED-BEFORE (V1-44b head): success:false after the claim, the DRAFT note CN-DRIVE-<intake>-0
       // created and the intake 'error': the owner's approval was then refused 400.
-      await expect(orch.executePlan(ID.biz, intake, who)).rejects.toMatchObject({ status: 403 });
+      await expect(orch.executePlan(ID.biz, intake, who, undefined, planHash)).rejects.toMatchObject({ status: 403 });
       expect(await db.creditNote.findMany({ where: { invoiceId: inv } })).toEqual([]);
       expect((await db.driveIntakeFile.findUnique({ where: { id: intake } })).status).toBe('reviewing');
     }
     // D-385 R3 / R5B-S12: lowTierWriter holds revenue:write but default tier-1 authority (< tier 3)
     // and is refused by the action boundary (PRINCIPAL_NOT_AUTHORIZED -> HTTP 403) before claiming the intake.
-    await expect(orch.executePlan(ID.biz, intake, ID.lowTierWriter)).rejects.toMatchObject({
+    await expect(orch.executePlan(ID.biz, intake, ID.lowTierWriter, undefined, planHash)).rejects.toMatchObject({
       name: 'ActionNotClearedError',
       code: 'PRINCIPAL_NOT_AUTHORIZED',
       disposition: 'DENIED',
@@ -1417,7 +1426,7 @@ describe('V1-44b: the credit-note routes carry the revenue scope, void names its
     expect((await db.driveIntakeFile.findUnique({ where: { id: intake } })).status).toBe('reviewing');
     expect(await ledgerCounts(ID.biz)).toEqual(before);
 
-    const res = await orch.executePlan(ID.biz, intake, ID.owner);
+    const res = await orch.executePlan(ID.biz, intake, ID.owner, undefined, planHash);
     expect(res.success, JSON.stringify(res)).toBe(true);
     const [note] = await db.creditNote.findMany({ where: { invoiceId: inv } });
     expect([note.status, Number(note.amount)]).toEqual(['APPLIED', 30]);

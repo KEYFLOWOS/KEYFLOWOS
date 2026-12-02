@@ -295,8 +295,14 @@ function fromEvidenceAs(user: string, biz: string, inv: string, filename: string
     .send({ evidenceUrl: `https://evidence.test/${filename}`, evidenceMimeType: 'application/pdf', filename, source: 'upload' });
 }
 
-function approveIntakeAs(user: string, intakeId: string) {
-  return agent().post(`/drive/businesses/${ID.bizA}/intake/${intakeId}/approve`).set(HEADER, user).send({});
+async function approveIntakeAs(user: string, intakeId: string) {
+  const { computeDrivePlanHash } = await import('../src/modules/commerce/drive-intake-orchestrator.service');
+  const row = await db.driveIntakeFile.findUnique({ where: { id: intakeId }, select: { proposedActions: true } });
+  const expectedPlanHash = computeDrivePlanHash(row?.proposedActions);
+  return agent()
+    .post(`/drive/businesses/${ID.bizA}/intake/${intakeId}/approve`)
+    .set(HEADER, user)
+    .send({ expectedPlanHash });
 }
 
 /** The V1-36 balance read contract as the operator route serves it. */

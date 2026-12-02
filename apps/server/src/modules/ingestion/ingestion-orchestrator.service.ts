@@ -175,17 +175,6 @@ export class IngestionOrchestrator {
     const plan = item.proposedActions as Record<string, unknown> | null;
     if (!plan) throw new BadRequestException('No action plan found');
 
-    // IA-012 R6 (R5B-S10): if caller supplies the planHash they reviewed, refuse
-    // with 409 ConflictException if the stored proposedActions changed concurrently.
-    if (typeof expectedPlanHash === 'string' && expectedPlanHash.trim().length > 0) {
-      const currentPlanHash = this.computePlanHash(item.proposedActions);
-      if (currentPlanHash !== expectedPlanHash.trim()) {
-        throw new ConflictException(
-          'Ingestion item plan changed since it was reviewed; refresh and review the updated plan before approving',
-        );
-      }
-    }
-
     // W7-DRIVE-INTAKE-SCOPE review repair SEC-W7DI-1 (the R0-02 rule; D-46):
     // a google_drive item's plan is a Drive intake plan (invoices, payments,
     // credit notes), so the person approving it through the data-inbox route
@@ -198,6 +187,20 @@ export class IngestionOrchestrator {
       await this.driveOrchestrator.assertApproverMayRunPlan(item.businessId, userId);
     }
 
+    // IA-012 R7 (R6B-S2 / R6B-C12): every human approval must supply the planHash
+    // they reviewed; missing/blank answers 400 and mismatch answers 409 ConflictException.
+    const currentPlanHash = this.computePlanHash(item.proposedActions);
+    const trimmedExpectedHash = typeof expectedPlanHash === 'string' ? expectedPlanHash.trim() : '';
+    const isHumanApproval = userId !== 'system';
+    if (isHumanApproval && !trimmedExpectedHash) {
+      throw new BadRequestException('expectedPlanHash is required to approve an ingestion plan');
+    }
+    if (trimmedExpectedHash && currentPlanHash !== trimmedExpectedHash) {
+      throw new ConflictException(
+        'Ingestion item plan changed since it was reviewed; refresh and review the updated plan before approving',
+      );
+    }
+
     try {
       let results: Record<string, unknown> = {};
       if (item.sourceType === 'google_drive') {
@@ -207,7 +210,8 @@ export class IngestionOrchestrator {
           legacy.id,
           userId,
           item.proposedActions as unknown as DriveIntakePlan,
-        ) as any;
+          currentPlanHash,
+        ) as unknown as Record<string, unknown>;
       } else if (this.isMessageSource(item.sourceType)) {
         const principalUserId =
           userId && userId !== 'system' && userId !== 'user' ? userId.trim() : null;

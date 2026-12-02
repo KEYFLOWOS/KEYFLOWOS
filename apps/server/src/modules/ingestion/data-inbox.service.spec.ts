@@ -155,13 +155,13 @@ describe('DataInboxService', () => {
   });
 
   describe('approveItem', () => {
-    it('calls orchestrator.execute and returns result', async () => {
+    it('calls orchestrator.execute with expectedPlanHash and returns result', async () => {
       prisma.client.ingestionItem.findFirst.mockResolvedValue({ id: 'item_1' });
       orchestrator.execute.mockResolvedValue({ ...baseItem, status: 'approved' });
 
-      const result = await service.approveItem('biz_1', 'item_1', 'user_1');
+      const result = await service.approveItem('biz_1', 'item_1', 'user_1', 'plan_hash_1');
 
-      expect(orchestrator.execute).toHaveBeenCalledWith('item_1', 'user_1');
+      expect(orchestrator.execute).toHaveBeenCalledWith('item_1', 'user_1', 'plan_hash_1');
       expect(result.status).toBe('approved');
     });
   });

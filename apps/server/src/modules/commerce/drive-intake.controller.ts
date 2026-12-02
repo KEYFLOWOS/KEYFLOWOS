@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   Get,
   Post,
@@ -14,7 +15,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
 import { ConnectorIntelligenceService } from '../ai/connector-intelligence.service';
-import { DriveIntakeOrchestrator } from './drive-intake-orchestrator.service';
+import { DriveIntakeOrchestrator, computeDrivePlanHash } from './drive-intake-orchestrator.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertGoogleConnectOwner } from '../../core/connectors/google-suite.controller';
 
@@ -67,11 +68,15 @@ export class DriveIntakeController {
     if (status) where.status = status;
     const asked = limit ? parseInt(limit, 10) : NaN;
     const take = Number.isFinite(asked) ? Math.min(Math.max(asked, 1), 100) : 50;
-    const items = await this.prisma.client.driveIntakeFile.findMany({
+    const rows = await this.prisma.client.driveIntakeFile.findMany({
       where,
       orderBy: { modifiedTime: 'desc' },
       take,
     });
+    const items = rows.map((row) => ({
+      ...row,
+      planHash: computeDrivePlanHash(row.proposedActions),
+    }));
     return { items };
   }
 
@@ -88,6 +93,8 @@ export class DriveIntakeController {
    * Review repair SEC-W7DI-1: DriveIntakeOrchestrator.executePlan applies the
    * same rule itself (assertApproverMayRunPlan), so the data-inbox approve
    * route, which runs the same plan, is held to it too.
+   * IA-012 R7 (R6B-S2 / R6B-C12): requires `expectedPlanHash` matching the
+   * stored planHash (400 if omitted/blank, 409 if the plan changed).
    */
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
@@ -96,11 +103,18 @@ export class DriveIntakeController {
     @Param('businessId') businessId: string,
     @Param('intakeFileId') intakeFileId: string,
     @Req() req: AuthenticatedRequest,
+    @Body() body?: { expectedPlanHash?: string },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId);
     const userId = req.user?.id;
     if (!userId) throw new BadRequestException('Authenticated user required');
-    return this.orchestrator.executePlan(businessId, intakeFileId, userId);
+    return this.orchestrator.executePlan(
+      businessId,
+      intakeFileId,
+      userId,
+      undefined,
+      body?.expectedPlanHash,
+    );
   }
 
   /**

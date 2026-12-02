@@ -113,7 +113,7 @@ const NOT_OWNER_ONLY_AS_A_BAG = ['metaData'];
  * case D11-C02), and the WhatsApp sending identity (R0-SEC2b: D-11 names the
  * business's sending identity; WhatsAppService.saveConfig is its writer).
  */
-const OWNER_ONLY_META_KEYS = ['conciergeTemplateId', 'conciergeSetupAt', 'paymentMethodsConfigured', 'paymentRecommendations', 'setupMilestones', 'whatsapp'];
+const OWNER_ONLY_META_KEYS = ['conciergeTemplateId', 'conciergeSetupAt', 'paymentMethodsConfigured', 'paymentRecommendations', 'setupMilestones', 'whatsapp', 'contentOps'];
 /** R0-SEC2b: the metaData.whatsapp writer, the only one (the WhatsApp config route). */
 const WHATSAPP_CONFIG_WRITER = 'modules/whatsapp/whatsapp.service.ts#WhatsAppService.saveConfig';
 /** The marker the reader writes for data it cannot see into. */
@@ -127,7 +127,14 @@ const OPAQUE_META = 'metaData.<opaque>';
 /** The writer that merges the caller's metaData bag (PATCH /identity/businesses/:id, the KEY settings adapter). */
 const PROFILE_PATCH_WRITER = 'modules/identity/identity.service.ts#IdentityService.updateBusiness';
 
-type OwnerEntry = { kind: 'owner'; writes: string[]; guards: string[]; why: string };
+type OwnerEntry = {
+  kind: 'owner';
+  writes: string[];
+  guards: string[];
+  why: string;
+  /** D-384: owner-only guard that strictly forbids a platform SUPER_ADMIN bypass. */
+  noSuperAdminBypass?: boolean;
+};
 type OpenEntry = { kind: 'open'; writes: string[]; why: string };
 /**
  * `storedMetaParam` (R0-SEC2b review SEC2b-R2): the parameter a not-profile
@@ -209,6 +216,13 @@ const OWNER_WRITES: Record<string, Entry> = {
     writes: ['metaData.whatsapp'],
     guards: ['assertConfigOwner'],
     why: 'R0-SEC2 (D-11 sending identity), listed by R0-SEC2b: PATCH /whatsapp/businesses/:businessId/config runs WhatsAppService.assertConfigOwner (isConfigOwner: the SUPER_ADMIN bypass, then isBusinessOwnerMember, an OWNER membership of the route business) before saveConfig, which re-encrypts the credentials and refuses foreign ciphertext and a phoneNumberId another business holds. PATCH /identity/businesses/:id refuses the key (PROFILE_PATCH_RESERVED_META_KEYS, D11W-09).',
+  },
+  'modules/content-ops/content-request.service.ts#ContentRequestService.setContentApprovers': {
+    kind: 'owner',
+    writes: ['metaData.contentOps'],
+    guards: ['assertContentApproverOwner'],
+    noSuperAdminBypass: true,
+    why: 'IA-012 R7 (R6B-C5 / R6B-S7, D-384 / D-385 R2): PUT /businesses/:businessId/content-approvers writes Business.metaData.contentOps under lockBusinessMeta after ContentRequestService.assertContentApproverOwner verifies an active Membership.role === OWNER (no SUPER_ADMIN bypass per D-384). PATCH /identity/businesses/:id refuses metaData.contentOps via PROFILE_PATCH_RESERVED_META_KEYS.',
   },
   'core/connectors/google-suite.service.ts#GoogleSuiteService.handleCallback': {
     kind: 'not-profile',
@@ -802,6 +816,22 @@ function implementsOwnerRule(name: string, fns: Map<string, Fn> = A.fns, depth =
   });
 }
 
+/**
+ * D-384 strict owner-only rule (no platform SUPER_ADMIN bypass):
+ * calls isBusinessOwnerMember, never names Business.ownerId, and never names 'SUPER_ADMIN' on its chain.
+ */
+function implementsStrictOwnerRule(name: string, fns: Map<string, Fn> = A.fns, depth = 0): boolean {
+  const decls = [...fns.values()].filter((f) => f.name === name);
+  if (decls.length === 0 || depth > 4) return false;
+  return decls.every((f) => {
+    if (restatesOwnerArm(f.name, fns)) return false;
+    if (namesLiteral(f, 'SUPER_ADMIN')) return false;
+    const called = calledNames(f);
+    if (called.has(OWNER_HELPER)) return true;
+    return [...called].some((c) => OWNER_CHECK_NAME.test(c) && implementsStrictOwnerRule(c, fns, depth + 1));
+  });
+}
+
 describe('R0-09f D-11 static guard: every write of an owner-only Business field is accounted for and sits behind a named owner check', () => {
   it('[D11W-01] the reader sees the tree: over 400 source files, over 80 Business writes in over 40 files, the UpdateBusinessDto field list (over 40 fields, defaultTaxRate among them) and a call graph', () => {
     expect(A.files.length, 'no source files: the walker is broken').toBeGreaterThan(400);
@@ -933,10 +963,16 @@ describe('R0-09f D-11 static guard: every write of an owner-only Business field 
       assertMixedOwner: false,
     });
 
-    // The tree: every owner check an OWNER_WRITES entry names implements the rule through the helper.
-    const guards = [...new Set(Object.values(OWNER_WRITES).flatMap((e) => (e.kind === 'owner' ? e.guards : [])))].sort();
-    expect(guards).toContain('assertBusinessOwner');
-    expect(guards.filter((g) => !implementsOwnerRule(g)), 'an owner check that is missing, restates Business.ownerId or does not apply the owner rule through isBusinessOwnerMember').toEqual([]);
+    // The tree: every owner check an OWNER_WRITES entry names implements its rule through the helper.
+    const standardGuards = [
+      ...new Set(Object.values(OWNER_WRITES).flatMap((e) => (e.kind === 'owner' && !e.noSuperAdminBypass ? e.guards : []))),
+    ].sort();
+    const strictGuards = [
+      ...new Set(Object.values(OWNER_WRITES).flatMap((e) => (e.kind === 'owner' && e.noSuperAdminBypass ? e.guards : []))),
+    ].sort();
+    expect(standardGuards).toContain('assertBusinessOwner');
+    expect(standardGuards.filter((g) => !implementsOwnerRule(g)), 'an owner check that is missing, restates Business.ownerId or does not apply the owner rule through isBusinessOwnerMember').toEqual([]);
+    expect(strictGuards.filter((g) => !implementsStrictOwnerRule(g)), 'a D-384 strict owner check that is missing, restates Business.ownerId, includes SUPER_ADMIN, or does not call isBusinessOwnerMember').toEqual([]);
   });
 
   it('[D11W-05] no writer is left open (R0-09g closed the last one, setDocumentTemplate), and an entry of kind open is still unguarded (pinned: when one is fixed this fails, and the fix moves its entry to kind owner and removes its it.todo)', () => {

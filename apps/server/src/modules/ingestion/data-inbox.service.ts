@@ -85,10 +85,7 @@ export class DataInboxService {
 
   async approveItem(businessId: string, itemId: string, userId: string, expectedPlanHash?: string) {
     await this.guardOwnership(businessId, itemId);
-    if (expectedPlanHash !== undefined) {
-      return this.orchestrator.execute(itemId, userId || 'user', expectedPlanHash);
-    }
-    return this.orchestrator.execute(itemId, userId || 'user');
+    return this.orchestrator.execute(itemId, userId || 'user', expectedPlanHash);
   }
 
   async rejectItem(businessId: string, itemId: string, reason?: string) {
@@ -119,10 +116,7 @@ export class DataInboxService {
 
   private serializeItem(item: Record<string, unknown>) {
     const proposedActions = item.proposedActions ?? [];
-    const planHash =
-      typeof this.orchestrator?.computePlanHash === 'function'
-        ? this.orchestrator.computePlanHash(item.proposedActions)
-        : computeIngestionPlanHash(item.proposedActions);
+    const planHash = computeIngestionPlanHash(item.proposedActions);
     return {
       ...item,
       attachments: item.attachments ?? [],

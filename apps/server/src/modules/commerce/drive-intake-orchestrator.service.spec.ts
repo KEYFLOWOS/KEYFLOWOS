@@ -36,7 +36,7 @@
  * test/untrusted-payment-inputs.integration.test.ts.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DriveIntakeOrchestrator, type DriveIntakePlan } from './drive-intake-orchestrator.service';
+import { DriveIntakeOrchestrator, computeDrivePlanHash, type DriveIntakePlan } from './drive-intake-orchestrator.service';
 
 const BIZ = 'biz_dio';
 const INTAKE = 'intake_dio';
@@ -102,7 +102,12 @@ function makeOrchestrator(plan: DriveIntakePlan) {
     paymentEvidence as any,
     actionBoundary as never,
   );
-  return { orchestrator, prisma, commerce, paymentEvidence, creditNotes };
+  const origExecute = orchestrator.executePlan.bind(orchestrator);
+  const planHash = computeDrivePlanHash(plan);
+  // Existing DIO-01..DIO-18 unit cases test payment/credit/scope behavior; pass the plan's real hash unless caller supplies one.
+  orchestrator.executePlan = ((b: string, i: string, u: string, override?: DriveIntakePlan, hash?: string) =>
+    origExecute(b, i, u, override, hash ?? computeDrivePlanHash(override ?? plan))) as typeof orchestrator.executePlan;
+  return { orchestrator, prisma, commerce, paymentEvidence, creditNotes, planHash };
 }
 
 function creditPlan(steps: Array<Record<string, unknown>>, extra: DriveIntakePlan['actions'] = []): DriveIntakePlan {
@@ -573,5 +578,63 @@ describe('W7-DRIVE-INTAKE-SCOPE review repairs: executePlan checks the approver 
     });
     expect(prisma.client.driveIntakeFile.update).not.toHaveBeenCalled();
     expect(prisma.client.aiApprovalItem.findFirst).not.toHaveBeenCalled();
+  });
+
+  it('IA-012 R7B1 (R6B-C13): executes through real KeyActionBoundaryService and refuses tier-1 STAFF on create_invoice plan before claiming intake', async () => {
+    const { KeyActionBoundaryService } = await import('../key-autonomy/action-boundary/key-action-boundary.service');
+    const invoicePlan: DriveIntakePlan = {
+      intakeFileId: INTAKE,
+      documentType: 'invoice',
+      summary: 'Real boundary invoice plan',
+      contactId: 'cnt_1',
+      actions: [{ type: 'create_invoice', payload: { items: [{ description: 'Item', quantity: 1, unitPrice: 100 }], currency: 'TTD' } }],
+    };
+    const prisma = {
+      client: {
+        driveIntakeFile: {
+          findFirst: vi.fn().mockResolvedValue({ id: INTAKE, businessId: BIZ, status: 'reviewing', proposedActions: invoicePlan }),
+          updateMany: vi.fn(),
+        },
+        membership: {
+          findUnique: vi.fn().mockResolvedValue({
+            role: 'STAFF',
+            maxApprovalTier: 1,
+            permissionScopes: { revenue: 'write' },
+          }),
+        },
+        user: {
+          findUnique: vi.fn().mockResolvedValue({ id: APPROVER, role: 'USER', deletedAt: null, bannedAt: null }),
+        },
+        business: {
+          findUnique: vi.fn().mockResolvedValue({ id: BIZ, ownerId: 'owner_other', deletedAt: null }),
+          findFirst: vi.fn().mockResolvedValue({ id: BIZ, ownerId: 'owner_other', deletedAt: null }),
+        },
+        businessAutonomyProfile: {
+          findUnique: vi.fn().mockResolvedValue({ globalKillSwitch: false }),
+        },
+      },
+    };
+    const realBoundary = new KeyActionBoundaryService(prisma as never, { get: vi.fn() } as never);
+    const commerce = { createInvoice: vi.fn() };
+    const realOrch = new DriveIntakeOrchestrator(
+      prisma as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      commerce as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      realBoundary,
+    );
+    const hash = computeDrivePlanHash(invoicePlan);
+    await expect(realOrch.executePlan(BIZ, INTAKE, APPROVER, undefined, hash)).rejects.toMatchObject({
+      name: 'ActionNotClearedError',
+      code: 'PRINCIPAL_NOT_AUTHORIZED',
+    });
+    expect(prisma.client.driveIntakeFile.updateMany).not.toHaveBeenCalled();
+    expect(commerce.createInvoice).not.toHaveBeenCalled();
   });
 });

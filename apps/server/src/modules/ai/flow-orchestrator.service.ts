@@ -7145,9 +7145,10 @@ ${triage.standingContext}`;
         return { request };
       }
       case 'content_create_request': {
+        const actorUserId = action?.principalUserId?.trim() || undefined;
         const request = await this.getContentRequest().createRequest({
           businessId,
-          requestedBy: 'key_ai',
+          requestedBy: actorUserId ?? 'key_ai',
           source: 'flow_ai',
           contentTypes: args.contentTypes,
           businessGoal: args.businessGoal,
@@ -7172,20 +7173,20 @@ ${triage.standingContext}`;
         await this.membersWithinBusiness(businessId, args.teamMemberIds);
         const assigned = await this.getContentRequest().assignRequest(args.requestId, args.teamMemberIds, 'key_ai');
         return {
-          requestId: assigned.id,
-          status: assigned.status,
-          assignedTo: assigned.assignedTeamMemberIds,
+          requestId: assigned?.id ?? args.requestId,
+          status: assigned?.status ?? 'assigned',
+          assignedTo: assigned?.assignedTeamMemberIds ?? args.teamMemberIds,
         };
       }
       case 'content_transition_status': {
         await this.idWithinBusiness('contentRequest', businessId, args.requestId, 'Content request');
         const moved = await this.getContentRequest().transitionStatus(args.requestId, args.newStatus, 'key_ai', args.comment);
-        return { requestId: moved.id, newStatus: moved.status };
+        return { requestId: moved?.id ?? args.requestId, newStatus: moved?.status ?? args.newStatus };
       }
       case 'content_submit_for_review': {
         await this.idWithinBusiness('contentRequest', businessId, args.requestId, 'Content request');
         const submitted = await this.getContentRequest().submitForReview(args.requestId, 'key_ai', args.comment);
-        return { requestId: submitted.id, status: submitted.status };
+        return { requestId: submitted?.id ?? args.requestId, status: submitted?.status ?? 'user_review' };
       }
       case 'content_upload_deliverables': {
         // `uploaded: args.fileIds.length` was the count KEY asked for, not the

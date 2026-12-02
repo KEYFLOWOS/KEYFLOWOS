@@ -3,6 +3,7 @@ import {
   Post,
   Get,
   Patch,
+  Put,
   Delete,
   Param,
   Body,
@@ -14,7 +15,7 @@ import {
 import { Request as ExpressRequest } from 'express';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
-import { RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { assertMemberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
@@ -252,5 +253,32 @@ export class ContentOpsController {
   ) {
     await this.contentRequests.getById(requestId, businessId);
     return this.delivery.getDeliveryStatus(requestId);
+  }
+
+  /**
+   * IA-012 R7 (R6B-C5 / R6B-S7, D-385 R2): list designated content approvers
+   * (active OWNERs + owner-named members).
+   */
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  @Get('businesses/:businessId/content-approvers')
+  @RateLimit(60, 60_000)
+  async getContentApprovers(@Param('businessId') businessId: string) {
+    return this.contentRequests.getContentApprovers(businessId);
+  }
+
+  /**
+   * IA-012 R7 (R6B-C5 / R6B-S7, D-385 R2): owner-only designation of content approvers
+   * (writes Business.metaData.contentOps.approverUserIds under lockBusinessMeta;
+   * active Membership.role === 'OWNER' only, no SUPER_ADMIN bypass).
+   */
+  @Put('businesses/:businessId/content-approvers')
+  @RateLimit(20, 60_000)
+  async setContentApprovers(
+    @Param('businessId') businessId: string,
+    @Body() body: { userIds: string[] },
+    @Request() req: ExpressRequest & { user?: { id: string } },
+  ) {
+    return this.contentRequests.setContentApprovers(businessId, req.user?.id ?? '', body?.userIds ?? []);
   }
 }

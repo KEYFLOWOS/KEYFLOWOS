@@ -333,6 +333,20 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     effectRunsWithoutApproval: false,
   },
   {
+    model: 'ApprovalStep',
+    file: 'apps/server/src/modules/content-ops/content-request.service.ts',
+    method: 'transitionStatus',
+    kind: 'human workflow approval',
+    gatedEffect:
+      'Reassigns the active pending/delegated ApprovalStep on a linked content_delivery ApprovalRequest to another active designated approver or owner before calling ApprovalRequestService.decideStep so multi-approver content review never dead-ends.',
+    executionSite:
+      'ContentRequestService.transitionStatus -> ApprovalRequestService.decideStep -> ContentRequestService.onApprovalStepApproved.',
+    clearerScope:
+      'AuthGuard + BusinessGuard + ModuleScopeGuard(content:write) + resolveDesignatedApprovers membership check (active OWNER or owner-designated active member; zero SUPER_ADMIN bypass).',
+    manualPath: 'POST /businesses/:businessId/content-requests/:id/transition.',
+    effectRunsWithoutApproval: false,
+  },
+  {
     model: 'ApprovalRequest',
     file: 'apps/server/src/modules/approvals/approval-request.service.ts',
     method: 'cancelRequest',
