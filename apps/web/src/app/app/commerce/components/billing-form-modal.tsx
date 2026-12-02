@@ -25,7 +25,7 @@ import { toast } from "sonner";
 import { FormDetailsSection } from "./form-sections/form-details-section";
 import { FormLineItemsSection } from "./form-sections/form-line-items-section";
 import { FormTaxDiscountSection } from "./form-sections/form-tax-discount-section";
-import { documentAmountsFromForm, formNumber, lineAmount } from "@/lib/finance/document-amounts";
+import { documentAmountsFromForm, formNumber, lineAmount, lineQuantityErrors, lineTakesWholeUnits } from "@/lib/finance/document-amounts";
 import { FormNotesSection } from "./form-sections/form-notes-section";
 import { FormTemplateSection } from "./form-sections/form-template-section";
 import { useBusinessPreview } from "../hooks/use-business-preview";
@@ -248,6 +248,14 @@ export const BillingFormModal = React.memo(function BillingFormModal({
     [products],
   );
 
+  // DECIMALS-WEB (BUG-008, D-166): part quantities on lines with no stock, whole units on stock-tracked products; a
+  // quantity that cannot be sent is said at its field (the save handlers refuse it with the same rule).
+  const quantityErrors = useMemo(() => lineQuantityErrors(items, products), [items, products]);
+  const wholeUnitLineIds = useMemo(
+    () => new Set(items.filter((i) => lineTakesWholeUnits(i.productId, products)).map((i) => i.id)),
+    [items, products],
+  );
+
   const handleSelectTemplate = useCallback(async (templateId: string) => {
     if (savingTemplate || selectedTemplate === templateId) return;
     setSavingTemplate(true);
@@ -461,6 +469,8 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                   items={items}
                   currency={currency}
                   activeProducts={activeProducts}
+                  quantityErrors={quantityErrors}
+                  wholeUnitLineIds={wholeUnitLineIds}
                   onAddItem={onAddItem}
                   onRemoveItem={onRemoveItem}
                   onUpdateItem={onUpdateItem}

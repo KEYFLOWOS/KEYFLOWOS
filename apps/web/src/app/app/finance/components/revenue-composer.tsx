@@ -18,6 +18,11 @@ import {
   type Quote,
   type Invoice,
 } from "@/lib/client";
+import { firstQuantityError } from "@/lib/finance/document-amounts";
+import type { InvoiceLineItem } from "../../commerce/components/commerce-types";
+
+/** A line the composer sends: it has a description and a price above 0 (other lines are left out of the save). */
+const isSentLine = (item: InvoiceLineItem) => Boolean(item.description) && parseFloat(item.unitPrice) > 0;
 
 interface RevenueComposerProps {
   businessId: string | null;
@@ -137,6 +142,9 @@ export function RevenueComposer({
     if (!businessId) return;
     // BUG-095: a quote is to someone; say so at the client field and send nothing.
     if (!quoteForm.contactId) { setQuoteContactError("Choose a client for this quote."); return; }
+    // DECIMALS-WEB (BUG-008, D-166): a quantity that cannot be sent is said at its field; nothing is sent.
+    const quoteQuantityError = firstQuantityError(quoteForm.items.filter(isSentLine), products);
+    if (quoteQuantityError) { toast.error(quoteQuantityError); return; }
     setSavingQuote(true);
     try {
       // Create new products if needed
@@ -154,10 +162,10 @@ export function RevenueComposer({
       }
 
       const items = quoteForm.items
-        .filter((item) => item.description && parseFloat(item.unitPrice) > 0)
+        .filter(isSentLine)
         .map((item) => ({
           description: item.isNewItem && item.newItemName ? item.newItemName : item.description,
-          quantity: parseInt(item.quantity) || 1,
+          quantity: Number(item.quantity),
           unitPrice: parseFloat(item.unitPrice),
           productId: item.productId && item.productId !== "__NEW__" ? item.productId : undefined,
         }));
@@ -214,12 +222,14 @@ export function RevenueComposer({
     } finally {
       setSavingQuote(false);
     }
-  }, [businessId, quoteForm, editingQuoteId, currency, setQuotes, setProducts, setShowQuoteBuilder, resetQuoteForm]);
+  }, [businessId, quoteForm, editingQuoteId, currency, products, setQuotes, setProducts, setShowQuoteBuilder, resetQuoteForm]);
 
   const handleSaveInvoice = useCallback(async () => {
     if (!businessId) return;
     // The same for an invoice (the server requires its client too).
     if (!invoiceForm.contactId) { setInvoiceContactError("Choose a client for this invoice."); return; }
+    const invoiceQuantityError = firstQuantityError(invoiceForm.items.filter(isSentLine), products);
+    if (invoiceQuantityError) { toast.error(invoiceQuantityError); return; }
     setSavingInvoice(true);
     try {
       for (const item of invoiceForm.items) {
@@ -236,10 +246,10 @@ export function RevenueComposer({
       }
 
       const items = invoiceForm.items
-        .filter((item) => item.description && parseFloat(item.unitPrice) > 0)
+        .filter(isSentLine)
         .map((item) => ({
           description: item.isNewItem && item.newItemName ? item.newItemName : item.description,
-          quantity: parseInt(item.quantity) || 1,
+          quantity: Number(item.quantity),
           unitPrice: parseFloat(item.unitPrice),
           productId: item.productId && item.productId !== "__NEW__" ? item.productId : undefined,
         }));
@@ -297,7 +307,7 @@ export function RevenueComposer({
     } finally {
       setSavingInvoice(false);
     }
-  }, [businessId, invoiceForm, editingInvoiceId, currency, setInvoices, setProducts, setShowInvoiceBuilder, resetInvoiceForm]);
+  }, [businessId, invoiceForm, editingInvoiceId, currency, products, setInvoices, setProducts, setShowInvoiceBuilder, resetInvoiceForm]);
 
   return (
     <>
