@@ -847,7 +847,7 @@
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
    "status": "answered",
-   "answer": "yes: D-392 (owner 2026-12-02, \"end to end deterministic... 100% no fake green\")"
+   "answer": "moot: the agent-memory specs already run in CI (ci-cd.yml script-spec step); recorded in D-392"
   },
   {
    "id": "OQ-STATE-06",
