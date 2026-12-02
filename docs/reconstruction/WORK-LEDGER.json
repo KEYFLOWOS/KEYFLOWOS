@@ -433,6 +433,23 @@
    "blocked_by": [],
    "next_action": "root-cause investigation running (local reproduction); then fix packets in order of failures fixed; then make the journey jobs gating",
    "since": "2026-12-02"
+  },
+  {
+   "id": "PROD-FACTS-CHECK",
+   "title": "Read-only production facts: AI/KEY flags, remote tool servers, bank connections, server location, upload and backup storage",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "pc",
+   "stage": "ready",
+   "waiting_on": "owner",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "fielding G1-G3, F1"
+   ],
+   "blocked_by": [],
+   "next_action": "owner OKs a read-only check in the PC ops session window",
+   "since": "2026-12-02"
   }
  ],
  "follow_ups": [
@@ -1351,7 +1368,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-396 (fielding form)"
   },
   {
    "id": "OQ-HB-03",
@@ -1388,7 +1406,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-396 (fielding form)"
   },
   {
    "id": "OQ-HB-06",
@@ -1451,7 +1470,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
-   "status": "open"
+   "status": "open",
+   "answer": "partly answered in the fielding form (D-396); remaining facts there"
   },
   {
    "id": "OQ-HB-11",
@@ -1462,7 +1482,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
-   "status": "open"
+   "status": "open",
+   "answer": "partly answered in the fielding form (D-396); remaining facts there"
   },
   {
    "id": "OQ-HB-12",
@@ -1496,7 +1517,8 @@
     "HB-LEGAL-DATA-CLASS-SIGNOFF"
    ],
    "source": "private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-396 (fielding form)"
   }
  ]
 }

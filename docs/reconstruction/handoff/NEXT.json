@@ -136,6 +136,12 @@
      "priority": "P0",
      "stage": "claimed",
      "next_action": "owner OKs the bootstrap in the 'KEYFLOWOS ops (owner PC)' window; PC session checks GitHub settings and the server, switches the key's forced command to scripts/deploy-by-key.sh, pings; no deploy"
+    },
+    {
+     "id": "PROD-FACTS-CHECK",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "owner OKs a read-only check in the PC ops session window"
     }
    ],
    "blocked": [
@@ -155,13 +161,6 @@
  "owner": {
   "blocking": [
    {
-    "id": "OQ-HB-NOTES",
-    "blocks": [
-     "HB-LEGAL-DATA-CLASS-SIGNOFF"
-    ],
-    "default": "as recommended in the form"
-   },
-   {
     "id": "OQ-SPEND-BATCH4",
     "blocks": [
      "V1-E4-POLICY-STATES"
@@ -171,9 +170,7 @@
   ],
   "on_default": [],
   "no_default": [
-   "OQ-HB-02",
    "OQ-HB-03",
-   "OQ-HB-05",
    "OQ-HB-10",
    "OQ-HB-11",
    "OQ-HB-12",
@@ -377,8 +374,8 @@
   ]
  },
  "counts": {
-  "in_flight_open": 21,
+  "in_flight_open": 22,
   "follow_ups_todo": 56,
-  "owner_open": 9
+  "owner_open": 6
  }
 }
