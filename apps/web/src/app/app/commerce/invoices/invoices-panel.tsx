@@ -88,6 +88,7 @@ import { TaxSummaryPanel } from "../components/tax-summary-panel";
 import { DunningRulesPanel } from "../components/dunning-rules";
 
 import { formatAmount, getDaysUntilDue } from "../utils/commerce-utils";
+import { firstQuantityError } from "@/lib/finance/document-amounts";
 import { useCommerceSearch } from "../hooks/use-commerce-search";
 import { ownBusinessCountry, readWhatsAppShareNumber } from "@/lib/whatsapp";
 import { useWhatsAppDocumentShare } from "@/components/whatsapp/whatsapp-document-share";
@@ -510,6 +511,12 @@ export default function InvoicesPanel({
       setFormError("At least one item with name/description and price is required");
       return;
     }
+    // DECIMALS-WEB (BUG-008, D-166): the quantity typed is the quantity billed (it was parseInt(quantity) || 1).
+    const quantityError = firstQuantityError(validItems, products);
+    if (quantityError) {
+      setFormError(quantityError);
+      return;
+    }
 
     const itemsToAddToCatalog = validItems.filter(
       (item: InvoiceLineItem) => item.isNewItem && item.addToCatalog
@@ -539,7 +546,7 @@ export default function InvoicesPanel({
       contactId: invoiceForm.contactId || undefined,
       items: validItems.map((item: InvoiceLineItem) => ({
         description: item.isNewItem ? (item.newItemName || item.description) : item.description,
-        quantity: parseInt(item.quantity) || 1,
+        quantity: Number(item.quantity),
         unitPrice: parseFloat(item.unitPrice),
       })),
       dueDate: invoiceForm.dueDate || undefined,
