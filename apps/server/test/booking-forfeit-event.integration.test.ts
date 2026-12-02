@@ -54,6 +54,12 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import type { INestApplication } from '@nestjs/common';
+import type { NextFunction, Request, Response } from 'express';
+import type Redis from 'ioredis';
+import type { CommerceService as CommerceServiceT } from '../src/modules/commerce/commerce.service';
+import type { InvoiceWorkflowService as InvoiceWorkflowServiceT } from '../src/modules/commerce/invoice-workflow.service';
+import type { BookingPaymentStatusListener as BookingPaymentStatusListenerT } from '../src/modules/bookings/booking-payment-status.listener';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL (the
 // shell / CI env wins because dotenv never overrides an existing variable).
@@ -72,17 +78,18 @@ const ID = {
   svcDep: `${P}svcDep`, // 100, FIXED deposit 25
 };
 
-let db: any;
-let app: any;
-let redis: any;
-let commerce: any;
-let workflow: any;
-let paymentStatusListener: any;
+let db: (typeof import('@keyflow/db'))['db'];
+let app: INestApplication;
+let redis: Redis;
+let commerce: CommerceServiceT;
+let workflow: InvoiceWorkflowServiceT;
+let paymentStatusListener: BookingPaymentStatusListenerT;
 
-const emitted: Array<{ name: string; payload: any }> = [];
+type EmittedPayload = { invoice?: { id?: string }; booking?: { id?: string } } & Record<string, unknown>;
+const emitted: Array<{ name: string; payload: EmittedPayload }> = [];
 const eventBus = {
   emit: (name: string, payload: unknown) => {
-    emitted.push({ name, payload });
+    emitted.push({ name, payload: payload as EmittedPayload });
     return true;
   },
   emitAsync: async () => [],
@@ -161,17 +168,20 @@ async function bookWithPaidDeposit(who: string) {
   expect(res.status, `public create: ${JSON.stringify(res.body)}`).toBe(201);
   const { bookingId, depositInvoiceId } = res.body as { bookingId: string; depositInvoiceId?: string };
   expect(depositInvoiceId, 'the service takes a deposit').toBeTruthy();
-  const deposit = await db.invoice.findUnique({ where: { id: depositInvoiceId } });
+  const depositRow = await db.invoice.findUnique({ where: { id: depositInvoiceId } });
+  if (!depositRow) throw new Error('the deposit invoice was not created');
+  const deposit = depositRow;
   expect(money(deposit.total)).toBe(25);
   if (deposit.status === 'DRAFT') await workflow.transition(deposit.id, 'SENT');
   await commerce.recordPayment(deposit.id, ID.biz, { amount: 25, method: 'cash' }, { actorId: ID.owner });
-  expect((await db.invoice.findUnique({ where: { id: deposit.id } })).status).toBe('PAID');
+  expect((await db.invoice.findUnique({ where: { id: deposit.id } }))?.status).toBe('PAID');
   // The invoice.paid the real workflow emitted, handed to the real
   // BookingPaymentStatusListener as the bus would: the booking is DEPOSIT_PAID.
   const paid = emitted.filter((e) => e.name === 'invoice.paid' && e.payload?.invoice?.id === deposit.id);
   expect(paid, 'invoice.paid emitted for the deposit').toHaveLength(1);
-  await paymentStatusListener.onInvoicePaid(paid[0].payload);
+  await paymentStatusListener.onInvoicePaid(paid[0].payload as unknown as Parameters<BookingPaymentStatusListenerT['onInvoicePaid']>[0]);
   const booking = await db.booking.findUnique({ where: { id: bookingId } });
+  if (!booking) throw new Error('the booking was not created');
   expect(booking.paymentStatus).toBe('DEPOSIT_PAID');
   expect(booking.contactId, 'the booking has a contact').toBeTruthy();
   emitted.length = 0;
@@ -188,9 +198,9 @@ function setStatus(bookingId: string, status: string, extra: Record<string, unkn
 
 /** The contact's timeline rows for this booking, by type, as the real CrmTimelineService wrote them. */
 async function timelineRows(contactId: string, bookingId: string) {
-  const rows: any[] = await db.contactEvent.findMany({ where: { businessId: ID.biz, contactId } });
+  const rows = await db.contactEvent.findMany({ where: { businessId: ID.biz, contactId } });
   return rows
-    .filter((r) => (r.data as any)?.bookingId === bookingId)
+    .filter((r) => (r.data as { bookingId?: string } | null)?.bookingId === bookingId)
     .sort((a, b) => String(a.type).localeCompare(String(b.type)));
 }
 
@@ -294,7 +304,7 @@ beforeAll(async () => {
             { write: async () => undefined } as never,
             {} as never,
           );
-          (crm as any).findOrCreateContact = findOrCreateContactOnRows;
+          (crm as unknown as { findOrCreateContact: typeof findOrCreateContactOnRows }).findOrCreateContact = findOrCreateContactOnRows;
           return crm;
         },
         inject: [PrismaService, CrmTimelineService],
@@ -313,7 +323,7 @@ beforeAll(async () => {
 
   app = moduleRef.createNestApplication();
   // Identity attachment only. No guard is overridden.
-  app.use(async (req: any, _res: any, next: any) => {
+  app.use(async (req: Request, _res: Response, next: NextFunction) => {
     const header = req.headers[HEADER];
     const id = typeof header === 'string' ? header : undefined;
     if (id && id.startsWith(P)) {
