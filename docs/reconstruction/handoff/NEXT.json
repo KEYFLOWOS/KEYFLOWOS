@@ -16,7 +16,7 @@
      "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
      "priority": "P0",
      "stage": "review",
-     "next_action": "delta review of round 2 running; disclose in RETURN: the fulfilment refund form still shows amounts until the marketplace order route follow-up lands"
+     "next_action": "ready for the next Claude wave; RETURN: fulfilment refund form still shows amounts until the marketplace order route follow-up; reasons: fulfil actions return full marketplace rows and the site route drops carrier and tracking for withheld members"
     },
     {
      "id": "JOURNEYS-GREEN",
@@ -52,7 +52,7 @@
      "id": "PLAN-TABLE-WEB",
      "priority": "P1",
      "stage": "review",
-     "next_action": "two independent reviews"
+     "next_action": "delta review running"
     },
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
