@@ -122,10 +122,14 @@ jobs:
         run: node scripts/agent-control/validate-dag.mjs
 
   normalize-event:
-    if: github.event_name != 'pull_request' && (github.event_name != 'issue_comment' || github.event.issue.number == 80)
-    # Reconciliation reads #80 (issues), main and source_main ancestry
-    # (contents) and the projected PR (pull-requests). All reads; issues:write
-    # is only for publishing the wake event.
+    # Control-room comments wake this job from the ACTIVE control room, #273
+    # (D-319 / Q69); #80 is archived and read-only (V1-FU-AUTOPILOT-CONTROL-ROOM,
+    # held by scripts/agent-control/tests/control-room-routing.spec.mjs and
+    # ACTIVE_CONTROL_ISSUE in lib/events.mjs).
+    if: github.event_name != 'pull_request' && (github.event_name != 'issue_comment' || github.event.issue.number == 273)
+    # Reconciliation reads the #80 admission ledger (issues), main and
+    # source_main ancestry (contents) and the projected PR (pull-requests). All
+    # reads; issues:write is only for publishing the wake event.
     permissions:
       contents: read
       issues: write
@@ -140,7 +144,42 @@ jobs:
         with:
           node-version: '20.18.1'
 
+      # V1-FU-AUTOPILOT-CONTROL-ROOM: the control-plane proofs fail closed
+      # without PowerShell under CI=true, which every runner sets, so this job
+      # provisions the pinned PowerShell exactly as self-test does. The pin and
+      # these two steps are held by scripts/ci/pwsh-provision.spec.mjs.
+      - name: Provision PowerShell
+        shell: bash
+        env:
+          PWSH_VERSION: '7.6.5'
+          PWSH_DEB_URL: https://packages.microsoft.com/ubuntu/24.04/prod/pool/main/p/powershell/powershell_7.6.5-1.deb_amd64.deb
+          PWSH_DEB_SHA256: dd683d29a5c95ed43e426f4fe1679469d8b89e78ea955455f6238a0b0e6f1a24
+        run: |
+          deb="$RUNNER_TEMP/powershell.deb"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 --retry 3 --output "$deb" "$PWSH_DEB_URL"
+          echo "$PWSH_DEB_SHA256  $deb" | sha256sum --check --strict
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends --allow-downgrades "$deb"
+      - name: Assert PowerShell is provisioned
+        shell: bash
+        env:
+          PWSH_VERSION: '7.6.5'
+        run: |
+          if ! command -v pwsh > /dev/null; then
+            echo "::error::pwsh is not on PATH after provisioning PowerShell $PWSH_VERSION"
+            exit 1
+          fi
+          actual="$(pwsh --version)"
+          if [ "$actual" != "PowerShell $PWSH_VERSION" ]; then
+            echo "::error::pwsh --version reports '$actual', expected 'PowerShell $PWSH_VERSION'"
+            exit 1
+          fi
+          echo "$actual"
+
       - name: Run control-plane proofs
+        env:
+          # PowerShell-backed proofs fail rather than skip when it is missing.
+          KF_REQUIRE_POWERSHELL: '1'
         run: node --test scripts/agent-control/tests/*.spec.mjs
 
       - name: Normalize event
@@ -174,15 +213,16 @@ jobs:
         if: fromJSON(steps.event.outputs.json).actionable == true
         uses: actions/github-script@v7
         env:
-          # D-272.4 (P2): #80 wake-event posting is switched off while keeping
+          # D-272.4 (P2): wake-event posting is switched off while keeping
           # the agent-control modules, workflow structure, and specs intact.
+          # Were it switched on, it posts to the active control room #273.
           AUTOPILOT_POST_WAKE_EVENTS: 'false'
           EVENT_JSON: ${{ steps.event.outputs.json }}
           DECISION_JSON: ${{ steps.decide.outputs.json }}
         with:
           script: |
             if (process.env.AUTOPILOT_POST_WAKE_EVENTS === 'false') {
-              core.info('autopilot #80 wake-event posting disabled (D-272.4)');
+              core.info('autopilot wake-event posting disabled (D-272.4)');
               return;
             }
             const event = JSON.parse(process.env.EVENT_JSON);
@@ -192,7 +232,7 @@ jobs:
             // of this workflow cannot post the same wake event twice. (F3)
             const marker = `<!-- keyflow-autopilot-event:${event.idempotency_key} -->`;
             const existing = await github.paginate(github.rest.issues.listComments, {
-              owner: context.repo.owner, repo: context.repo.repo, issue_number: 80, per_page: 100,
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: 273, per_page: 100,
             });
             if (existing.some((c) => c.body && c.body.includes(marker))) {
               core.info('duplicate event; wake comment already present');
@@ -225,7 +265,7 @@ jobs:
               'derived_reason: ' + JSON.stringify(decision.decision.reason),
               '```',
             ].join('\n');
-            await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: 80, body });
+            await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: 273, body });
 
   exact-head-auto-merge:
     permissions:
