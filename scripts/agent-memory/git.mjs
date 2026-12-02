@@ -10,7 +10,8 @@ export const show = (root, ref, path) => git(['show', `${ref}:${path}`], root);
 
 export function tryShow(root, ref, path) {
   try {
-    return show(root, ref, path);
+    // An absent file is an expected answer here, so git's own error message is not printed.
+    return execFileSync('git', ['show', `${ref}:${path}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
   } catch {
     return null;
   }
