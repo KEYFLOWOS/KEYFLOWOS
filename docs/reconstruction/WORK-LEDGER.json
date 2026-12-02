@@ -289,9 +289,11 @@
    "waiting_on": "claude",
    "branch": null,
    "head": null,
-   "evidence": [],
+   "evidence": [
+    "docs/reconstruction/handoff/V1-VERIFICATION.json"
+   ],
    "blocked_by": [],
-   "next_action": "run the re-verification in batches; flip status only with evidence",
+   "next_action": "batch 1 done (30: 27 verified, 3 partial); run batch 2 of the remaining 109",
    "since": "2026-12-02"
   },
   {
@@ -315,13 +317,16 @@
    "lane": "both",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "returned",
    "waiting_on": "claude",
    "branch": "pkt/GEN-NO-TENANT-HARDCODE",
-   "head": null,
-   "evidence": [],
+   "head": "8301d3d04",
+   "evidence": [
+    "RED 83d05d57f",
+    "FIX d0ccf2885"
+   ],
    "blocked_by": [],
-   "next_action": "build tests-first (worker), then two reviews and a wave",
+   "next_action": "two independent reviews, then the next Claude wave",
    "since": "2026-12-02"
   },
   {
@@ -605,6 +610,51 @@
    "size": "S",
    "priority": "P1",
    "source": "board",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-030",
+   "title": "DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove the door (phase 1 batch 1)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 1, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-031",
+   "title": "CLAIM-LOOP web half: pending-claims list with Confirm / Not yet on Money in, and the pay-link claim copy test (phase 1 batch 1)",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "source": "phase 1 batch 1, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-032",
+   "title": "VAT-BASICS remainder: owner VAT number field and display on public invoice/quote/detail, PDF prints it, 12.5% preset, settings fall back to tax off (phase 1 batch 1)",
+   "lane": "both",
+   "size": "M",
+   "priority": "P1",
+   "source": "phase 1 batch 1, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-033",
+   "title": "W11-GENOME-RECS-DOMAIN: getGenomeIntelligence treats a missing readsRevenue as true (fails open); one caller omits it; real-DB proof for GRD-03/04 (phase 1 batch 1)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "phase 1 batch 1, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-034",
+   "title": "TOF-KEY-SELF-MODEL: a test gives the self-model to a non-member SUPER_ADMIN; the ruling says owner only (D-384) (phase 1 batch 1)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "phase 1 batch 1, V1-VERIFICATION.json",
    "status": "todo"
   }
  ],

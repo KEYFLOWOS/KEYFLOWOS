@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH } from './lib.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH } from './lib.mjs';
 import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches } from './git.mjs';
 
 export function generate(root, ref, { withBranches = false } = {}) {
@@ -24,7 +24,9 @@ export function generate(root, ref, { withBranches = false } = {}) {
   const baseSha = prior ? firstCommitAdding(root, ref, PRIOR_STATUS_PATH) : null;
   const commits = commitsSince(root, baseSha, ref);
   const branches = withBranches ? unmergedPacketBranches(root, ref) : null;
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha });
+  const verificationText = tryShow(root, ref, VERIFICATION_PATH);
+  const verification = verificationText ? JSON.parse(verificationText) : null;
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification });
 }
 
 const FLAGS = new Set(['--check', '--stdout', '--with-branches', '--ref']);

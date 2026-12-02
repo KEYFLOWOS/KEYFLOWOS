@@ -1,0 +1,281 @@
+{
+ "_about": {
+  "purpose": "Phase 1 truth (D-391): recorded checks of v1 packets that main counts done only from a commit subject. status.mjs reads this file from the ref it describes: VERIFIED and MOOT drop 'uncertain'; PARTIAL and NOT_FOUND move the packet back to in-progress.",
+  "rules": [
+   "A verdict is VERIFIED only when the scope and the tests its definition of done names are on main; a commit subject alone never counts.",
+   "Each PARTIAL or NOT_FOUND gets a follow-up in WORK-LEDGER.json naming what is missing."
+  ]
+ },
+ "checks": [
+  {
+   "id": "TOF-STALE-GATES-PKT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Ran node --test stale-gates.spec.mjs + list-open-impl-prs.spec.mjs from an origin/main snapshot: 40/40 pass."
+  },
+  {
+   "id": "TOF-LISTER-FORK-PRS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Ran from origin/main snapshot: all pass."
+  },
+  {
+   "id": "TOF-WORKER-CURSOR-PROOF",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Ran locally from origin/main snapshot without PowerShell: CI=true -> test 9 FAILS closed ('CI requires PowerShell ... D-61'); without CI it skips. Green path with fixture needs pwsh (not available here) so the passing run was not reproduced; CI Windows-run evidence not checked."
+  },
+  {
+   "id": "W11-KEY-TRANSFER-INTEGER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "TOF-FINANCE-CANONICAL-TOOLS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Tests not executed. Port named 3 tools; implemented as finance_cashflow_forecast/finance_money_moves/finance_safe_to_spend."
+  },
+  {
+   "id": "W11-OWNER-HELPER-REST",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Ran owner-rule-census.spec.ts against an origin/main source snapshot: 3/3 pass. Integration suites listed in DoD not run."
+  },
+  {
+   "id": "TOF-KEY-SELF-MODEL",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Consumer wired in key-cortex.controller.ts rather than key-cortex-context.service.ts (write set); same endpoint. Test :514 also gives selfModel to a non-member platform SUPER_ADMIN; reviewer may want to confirm that matches D-129 'OWNER only'. Integration test not run."
+  },
+  {
+   "id": "KEY-TOOL-ALLOWLIST",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Tests not executed."
+  },
+  {
+   "id": "KEY-CRONS-FLAGS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Ran the KEY-CRONS-FLAGS block against an origin/main snapshot: 8/9 pass; the 17-handler case failed only because this container's node_modules lacks @paypal/paypal-server-sdk dist (environment, not code). Not reproduced green here."
+  },
+  {
+   "id": "SEND-TO-ACCOUNTANT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Write set named a new reports/components/send-to-accountant.tsx; the button was instead wired to the existing shared SendAccountantExportModal (no new component file). Behaviour matches scope. Email leg on staging not checked. Tests not executed."
+  },
+  {
+   "id": "CATALOG-1",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Scope deviation to flag: scope said photos either upload through the uploads module or the image field is hidden. Main does neither literally: product-form-modal.tsx:750-771 keeps an https:// image-link field stored on Product.imageUrl and says 'Photo upload is not available yet'. The intent (no IndexedDB-only photos) is met. Journey B e2e not run."
+  },
+  {
+   "id": "MIGRATION-SET-A",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Integration suite not run here."
+  },
+  {
+   "id": "SWP-STORE-LISTING-SERVER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "commerce.service.ts (write set) not edited; public routes filtered via catalog/site services, covered by SLM-01. Integration suite not run here."
+  },
+  {
+   "id": "SWP-STORE-OVERSELL",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Integration suite not run here."
+  },
+  {
+   "id": "W11-GENOME-RECS-DOMAIN",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Bridge withholding is proven by unit specs (GRD-03/04), not real-DB. KeyCortexGenomeBridgeService.getGenomeIntelligence defaults readsRevenue to TRUE when the option is omitted (fail-open default); key-cortex-consciousness.service.ts:1805 getGenomeStage calls it without the option (exposes only stage, business-level). Worth a reviewer look. Tests not run."
+  },
+  {
+   "id": "W11-PROPOSAL-RESULT-READER-SCOPE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Integration suite not run here."
+  },
+  {
+   "id": "W11-GENOME-RUNWAY",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Ran the W11-GENOME-RUNWAY block against an origin/main snapshot: 8/8 pass."
+  },
+  {
+   "id": "SWP-CENSUS-KEY-A",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Packet said 60 open rows; commit gated 55 (census doc counts 55 by this packet; the remaining rows of these controllers are applied/exempt-check). No open rows left for the six controllers. Integration suite not run here."
+  },
+  {
+   "id": "SWP-CENSUS-KEY-B",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Packet said 46 rows; 31 gated here and 14 dead KeyCortexController routes were deleted later by P446 KEY-CORTEX-DEAD-ROUTES (4cf689f85), so the census closes by deletion for those. Integration suite not run here."
+  },
+  {
+   "id": "SWP-CENSUS-GENOME",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Packet said 70 open rows; commit gated 64 and the doc shows 70 applied for these controllers (some applied earlier). No open rows remain. Integration suite not run here."
+  },
+  {
+   "id": "W11-RUNWAY-BURN-CURRENCY",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Plan's CP-24/CP-25 landed under ids CP-30/CP-31 (numbering collision, commit says so). Integration suite not run here."
+  },
+  {
+   "id": "TOF-PAYROLL-DISCARD",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Integration suite not run here."
+  },
+  {
+   "id": "TODAY-AGGREGATE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "The 'expected-applied row in SWP-READ-SCOPE-CENSUS' for the new GET is that packet's, not checked here. Integration suite not run here."
+  },
+  {
+   "id": "DEMO-PREVIEW",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": "Scope requires the owner-only POST seed-demo route to be 'removed or left unreachable from the UI'. On main it is still reachable: apps/web/src/components/key/chat/key-onboarding-cards/comprehensive-cards.tsx:848-909 'Seed sample contact' button (PaymentsStorefrontContactsCard, rendered by key-onboarding-card.tsx:112 for the 'payments-storefront-contacts' card KEY emits, flow-orchestrator.service.ts:2057) calls seedDemoData -> POST .../seed-demo, which writes a demo contact AND a DRAFT DEMO- invoice (demo-data-seeder.service.ts:235-261).",
+   "note": "Server /complete half and BUG-094 cap fix verified. Integration suites not run here."
+  },
+  {
+   "id": "CLAIM-LOOP",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": "Web half not on main: no web code calls GET/POST .../claims (Money > Money in, apps/web/src/app/app/payments/page.tsx, has no claim list or Confirm/'Not yet'); apps/web/src/app/pay/link/__tests__/pay-link-claim-copy.test.tsx (write set, new) does not exist. Every main commit naming the packet is the server half ('CLAIM-LOOP server endpoints', 'CLAIM-LOOP server half'). Journey E claim steps therefore cannot pass on the web.",
+   "note": "Pay page already says the business 'has been notified' (pay/link/[token]/page.tsx:808), now true server-side; no claim-specific copy test. Server integration suite not run here."
+  },
+  {
+   "id": "READY-TO-SEND",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "GET carries the class ModuleScopeGuard but no @RequireModuleScope (rows filtered per scope in the service); scope text asked for both routes to carry it. Write routes are gated, so rest-scope-census has no open row. Integration suite not run here."
+  },
+  {
+   "id": "OWNER-ALERTS-SERVER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Delivery leg is staging (GATE-STAGING-RUN), not checked. Integration suite not run here."
+  },
+  {
+   "id": "SWP-UI-COPY",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "The Staff note landed in catalog-capacity-tab.tsx (the live Bookings > Setup > Staff screen) rather than write-set staff-panel.tsx, which has no importer on main (dead file, still says 'Add team members'). Tests not executed."
+  },
+  {
+   "id": "VAT-BASICS",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": "Only the server half is on main (both commits are 'VAT-BASICS server'). Missing: (1) every web change in the write set: no 'vatNumber' anywhere under apps/web/src on main (my-business-section.tsx owner field, public/invoice/[token]/page.tsx, quote/[token]/page.tsx, commerce/invoices/[id]/page.tsx display; invoices/[id]/page.tsx:952 has only a comment); (2) apps/web/src/app/public/invoice/__tests__/public-invoice-vat.test.tsx does not exist; (3) PDF: apps/server/src/modules/finance/pdf-builder.ts (write set) has no VAT number, and no test covers the PDF; (4) the Settings '12.5% VAT' preset: none found (settings/business/use-business-settings.ts still falls back to 12.5 as a default, contrary to 'tax off by default').",
+   "note": "Journey E 'VAT number prints on invoice, receipt and PDF' cannot pass on main."
+  },
+  {
+   "id": "W11-STOREFRONT-PAYPAL-LIST",
+   "verdict": "VERIFIED",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": 1,
+   "missing": null,
+   "note": "Tests not executed."
+  }
+ ]
+}

@@ -21,14 +21,14 @@
     {
      "id": "GEN-NO-TENANT-HARDCODE",
      "priority": "P1",
-     "stage": "claimed",
-     "next_action": "build tests-first (worker), then two reviews and a wave"
+     "stage": "returned",
+     "next_action": "two independent reviews, then the next Claude wave"
     },
     {
      "id": "PHASE1-TRUTH",
      "priority": "P1",
      "stage": "ready",
-     "next_action": "run the re-verification in batches; flip status only with evidence"
+     "next_action": "batch 1 done (30: 27 verified, 3 partial); run batch 2 of the remaining 109"
     },
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
@@ -189,7 +189,7 @@
   ]
  },
  "capacity": {
-  "claude": 0,
+  "claude": 1,
   "antigravity": 0
  },
  "pull": {
@@ -384,7 +384,7 @@
  },
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 29,
+  "follow_ups_todo": 34,
   "owner_open": 40
  }
 }

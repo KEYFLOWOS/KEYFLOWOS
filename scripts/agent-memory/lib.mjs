@@ -6,6 +6,22 @@ export const PRIOR_STATUS_PATH = 'docs/reconstruction/handoff/V1-STATUS-2026-11-
 export const BUILD_MAP_PATH = 'docs/reconstruction/BUILD-MAP-001.md';
 export const STATUS_JSON_PATH = 'docs/reconstruction/handoff/V1-STATUS.json';
 export const STATUS_MD_PATH = 'docs/reconstruction/handoff/V1-STATUS.md';
+export const VERIFICATION_PATH = 'docs/reconstruction/handoff/V1-VERIFICATION.json';
+
+const VERDICTS = new Set(['VERIFIED', 'PARTIAL', 'NOT_FOUND', 'MOOT']);
+
+/**
+ * Phase 1 truth (D-391): a recorded check of a packet that main counts done only from a commit subject.
+ * VERIFIED and MOOT keep it done and drop "uncertain"; PARTIAL and NOT_FOUND move it back to in-progress,
+ * because the work its definition of done names is not all on main. Any other derivation is left alone.
+ */
+export function applyVerification(derived, check) {
+  if (!check || derived.derived_from !== 'code-commit-subject') return derived;
+  if (!VERDICTS.has(check.verdict)) throw new Error(`V1-VERIFICATION: unknown verdict "${check.verdict}" for ${check.id}`);
+  const tag = `code-commit-subject+${check.verdict.toLowerCase()}`;
+  if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') return { ...derived, derived_from: tag, uncertain: false };
+  return { ...derived, status: 'in-progress', derived_from: tag, uncertain: false };
+}
 
 export const SIZE_POINTS = { XS: 0.5, S: 1, M: 2, L: 3 };
 export const points = (packet) => SIZE_POINTS[packet.size] ?? 0;
@@ -571,24 +587,28 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha }) {
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null }) {
+  const checkById = new Map((verification?.checks ?? []).map((c) => [c.id, c]));
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
   const revertedBy = computeRevertedCommits(commits);
   const evidenceDateById = {};
   const rows = plan.packets.map((p) => {
-    const d = deriveStatus(p, {
-      priorRow: priorById.get(p.id),
-      commits,
-      wave2bOnMain,
-      branches,
-      precomputedReverted: revertedBy,
-    });
+    const d = applyVerification(
+      deriveStatus(p, {
+        priorRow: priorById.get(p.id),
+        commits,
+        wave2bOnMain,
+        branches,
+        precomputedReverted: revertedBy,
+      }),
+      checkById.get(p.id),
+    );
     if (d.status === 'done') {
       const ev = commitEvidence(p.id, commits, p, revertedBy);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
       else if (d.derived_from === 'compacted-tests-only') evidenceDateById[p.id] = newestCommitDate(ev.testsOnly);
-      else if (d.derived_from === 'code-commit-subject') evidenceDateById[p.id] = newestCommitDate(ev.code);
+      else if (d.derived_from.startsWith('code-commit-subject')) evidenceDateById[p.id] = newestCommitDate(ev.code);
       else evidenceDateById[p.id] = null;
     }
     return {
@@ -648,7 +668,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       do_not_edit: 'Generated file. Change the inputs and re-run the script.',
       main_sha: mainSha,
       main_commit_date: mainDate,
-      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
+      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
       how_status_is_derived: {
         'compacted-commit': 'done: an un-reverted fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)" touching product code (for non-tests-only packets). Certain.',
         'compacted-tests-only': 'done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.',
@@ -657,6 +677,10 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file': 'done or todo as V1-STATUS-2026-11-20.json recorded it ("merged-main" or "todo"). Certain for done; todo means no later evidence was found.',
         'prior-status-file+wave-2b-commit': 'done: the prior file said "wave-2b" and the wave 2b commit is on main. Certain.',
         'code-commit-subject': 'done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.',
+        'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
+        'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
+        'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',
+        'code-commit-subject+not_found': 'in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.',
         'unmerged-branch': 'in-progress: only with --with-branches (never in the committed file). origin/pkt/V1-<ID> exists in this clone and no done evidence is on main. UNCERTAIN: depends on which branches this clone has fetched; a stale branch also counts.',
         'prior-status-file(in-progress)': 'in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.',
         'prior-status-file(wave-2b)': 'in-progress: the prior file said "wave-2b" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.',

@@ -809,3 +809,17 @@ test('P299 R1 hardening: fail-closed files, split-predicate, path traversal, dir
 
 
 
+
+import { applyVerification } from '../lib.mjs';
+
+test('VER-01: a recorded check settles a commit-subject "done", and touches nothing else', () => {
+  const d = { status: 'done', derived_from: 'code-commit-subject', uncertain: true, evidence: ['abc'] };
+  assert.deepEqual(applyVerification(d, { id: 'X', verdict: 'VERIFIED' }), { status: 'done', derived_from: 'code-commit-subject+verified', uncertain: false, evidence: ['abc'] });
+  assert.deepEqual(applyVerification(d, { id: 'X', verdict: 'MOOT' }).status, 'done');
+  assert.deepEqual(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }), { status: 'in-progress', derived_from: 'code-commit-subject+partial', uncertain: false, evidence: ['abc'] });
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'NOT_FOUND' }).status, 'in-progress');
+  assert.equal(applyVerification(d, undefined), d);
+  const certain = { status: 'done', derived_from: 'compacted-commit', uncertain: false, evidence: [] };
+  assert.equal(applyVerification(certain, { id: 'X', verdict: 'PARTIAL' }), certain);
+  assert.throws(() => applyVerification(d, { id: 'X', verdict: 'LOOKS_FINE' }), /unknown verdict/);
+});
