@@ -33,9 +33,10 @@ cluster belongs to: every place where money or a quantity is parsed, rounded, su
   the packet todo and `V1-STATUS.md` lists it as ready to start (#2). Because DECIMALS-SERVER is a todo dependency,
   `node scripts/agent-memory/bundle.mjs DECIMALS-WEB` reports DECIMALS-WEB as "NOT READY" (`lib.mjs:1047`). The one
   definition-of-done item P108 does not prove, "PDF shows 2.5", is met by the web invoice PDF (see packet 7).
-- **FU-L-080 covers more pages than the follow-up names.** Three invoice writers send no `productId`: the new page, the
-  edit page and `invoices-panel.tsx` (create). The edit page loads `productId` into state but leaves it out of the save.
-  On those three, the server's whole-units check for stock products cannot run. Invoice update replaces the lines, so
+- **FU-L-080 covers more pages than the follow-up names.** Two live invoice writers send no `productId`: the new page
+  and the edit page. The edit page loads `productId` into state but leaves it out of the save. On those two, the
+  server's whole-units check for stock products cannot run. (`invoices-panel.tsx` does the same, but no route reaches
+  it; see the cross-record reconciliation below.) Invoice update replaces the lines, so
   an edit-page save also drops a stored `productId` (a stock and margin link).
 - **The tax default is on in four forms.** The default is 12.5% in `use-invoice-form.ts`, `use-quote-form.ts`, the
   recurring panel and the settings fallback (`use-business-settings.ts:88,104`). This is against D-165 ("tax off by
@@ -64,10 +65,10 @@ Risk classes used throughout:
 | U1 | `commerce/recurring/recurring-panel.tsx:222` | `parseInt(i.quantity) \|\| 1`: 2.5 becomes 2, 0.5 becomes 1 | Under-billing (dormant behind C1) | Open (FU-L-079) |
 | U2 | `commerce/invoices/new/page.tsx:155` | same | Under-billing (live route) | Fixed on DECIMALS-WEB |
 | U3 | `commerce/invoices/[id]/edit/page.tsx:181` | same | Under-billing | Fixed on DECIMALS-WEB |
-| U4 | `commerce/invoices/invoices-panel.tsx:542` | same | Under-billing | Fixed on DECIMALS-WEB |
+| U4 | (withdrawn) `commerce/invoices/invoices-panel.tsx:542` | same, in a file no route reaches (dead on main, on DECIMALS-WEB and at the M202 head) | none a user can reach | Deleted by RND-B packet 4; not a money path |
 | U5 | `commerce/quotes/quotes-panel.tsx:520` | same | Under-billing | Fixed on DECIMALS-WEB |
 | U6, U7 | `finance/components/revenue-composer.tsx:160, :242` | same (quote, invoice) | Under-billing | Fixed on DECIMALS-WEB |
-| W1 | `invoices/new/page.tsx:155`, `invoices/[id]/edit/page.tsx:181`, `invoices-panel.tsx:540-544` | invoice lines sent without `productId`, so the server's stock whole-units check (`commerce.service.ts:887`) never runs; an edit-page save drops the stored `productId` from existing lines | Wrong amount (part units of stock billed; stock and margin link lost) | Open (FU-L-080); still open on DECIMALS-WEB |
+| W1 | `invoices/new/page.tsx:155`, `invoices/[id]/edit/page.tsx:181` | invoice lines sent without `productId`, so the server's stock whole-units check (`commerce.service.ts:887`) never runs; an edit-page save drops the stored `productId` from existing lines | Wrong amount (part units of stock billed; stock and margin link lost) | Open (FU-L-080); still open on DECIMALS-WEB |
 | W2 | `hooks/use-invoice-form.ts:20,32,51`, `hooks/use-quote-form.ts:20,31,53`, `recurring-panel.tsx:93,119`, `settings/business/use-business-settings.ts:88,104` | the two hooks and the recurring panel seed 12.5 unconditionally (they never read the business rate); the settings fallback shows 12.5 when the rate is null, and its save (`use-business-settings.ts:196-198`) then stores 12.5, which store checkout charges (`store-order.service.ts:728`) | Wrong amount (VAT charged at a rate the business did not set) | Open (FU-L-032 remainder) |
 | C1 | `recurring-panel.tsx:199-226` against `recurring-invoice.controller.ts:150-176` | the body names fields the server does not read and leaves out `amount`, `startDate` and `metadata`. `openEdit` (`:175-190`) hard-codes `items: []` and `taxRate: "0"`. The drawer's line list (`:787-789`) is dead code inside `{false && (...)}` and reads `rec.lineItems`, which the server never returns | Broken write | Open (in FU-L-079) |
 | C2 | `recurring-invoice.service.ts:582-585` | generation uses `taxRate: 0` and no discount; the panel previews both | Wrong amount (preview differs from the bill) | Open (new) |
@@ -141,10 +142,10 @@ full list comes from the census.
 ### FU-L-080: `productId` not sent on invoice lines
 
 - `invoices/new/page.tsx:155` and `invoices/[id]/edit/page.tsx:181` send `{description, quantity, unitPrice}`.
-  `invoices-panel.tsx:540-544` does the same.
+  (`invoices-panel.tsx:540-544` does the same, but it is dead and goes with RND-B packet 4.)
 - Quotes (`quotes-panel.tsx:522`) and the composer (`revenue-composer.tsx:162`) send `productId`.
 - The server's whole-units refusal for stock products is keyed on `item.productId` (`commerce.service.ts:881-888`), so
-  on the three invoice writers a stock product billed at 1.5 is accepted. The DECIMALS-WEB branch blocks part units in
+  on the two live invoice writers a stock product billed at 1.5 is accepted. The DECIMALS-WEB branch blocks part units in
   the form, using the product's `inventoryMode`. The server rule is still bypassed for any caller that leaves out
   `productId`, and the form only knows the explicit `inventoryMode`. The server also treats a product with stock rows as
   tracked.
@@ -305,8 +306,8 @@ full list comes from the census.
 | 1 | `RECURRING-SCHEDULE-CONTRACT` | server | S | FU-L-079 (C1 server side, C2, D10) | Integration (Postgres) has two cases. (a) POST a schedule body as the panel sends it today (`lineItems`, no `amount`) expects 400 with a field message; on main it is a 500. (b) A schedule with `metadata.items` [2.5 x 100.00], `metadata.taxRate` 12.5 and `processRecurringInvoices` expects an invoice total of 281.25; on main it is 250.00 | A class DTO for the recurring create and update bodies: `amount` and `startDate` required, `metadata` typed. `metadata.taxRate`, `discountType` and `discountValue` are validated and applied through `computeDocumentAmounts`, with the same rule and order as invoices (D-164 unchanged). The fallback `amount` is stored via `roundMoney`. The P108 recurring cases still pass |
 | 2 | `RECURRING-PANEL-MONEY` | web | S | FU-L-079 (U1, C1 web side). Depends on packet 1 and on DECIMALS-WEB (`readLineQuantity` exists only on that branch) | Unit: type quantity 2.5 and price 100, then Save. The POST body should have `metadata.items[0].quantity === 2.5`, `productId` on a product line, `amount` equal to `documentAmountsFromForm(...).total`, and `startDate` set. On main the body has `lineItems[0].quantity === 2` and no `amount`. Edit on a saved schedule opens with its saved lines and its saved tax rate; on main `openEdit` opens with no lines and tax 0 | The panel reads and writes `metadata.items`. `openEdit` loads the row's `metadata.items` and tax rate instead of hard-coding `items: []` and `taxRate: "0"`. Quantities come through `readLineQuantity` (field errors, never a silent 1), and the preview through `documentAmountsFromForm`. The drawer's line list is taken out of its `{false && (...)}` block and lists `metadata.items`. RSC-01 is updated, because it asserted the defect |
 | 3 | `MONEY-MATHS-CENSUS` | gate | S | guard for the class. After packet 7 | A scanner self-test, as BA-06 in `balance-arithmetic.spec.ts`: a planted `parseInt(item.quantity)` fixture is found by R1, and a planted new `Float` column fails S1. The census itself is a guard and does not fail on main by design | Built in the shape of `balance-arithmetic.spec.ts` (section 9): R1 is zero outside an allowlist with a reason for each entry (5 integer and stock entries, plus 2 purchase order displays). If packet 3 lands before DECIMALS-WEB and packet 2, the 8 hits they remove (U1 to U7 and `recurring-panel.tsx:380`) are listed as removable entries, each naming the packet that removes it, so the census is green on the day it lands. R2 and R3 are per-file `{count, why}` records that only shrink, not a total ceiling. S1 freezes all 333 `Float` columns as a `model.field` list, and S2 the 3 quantity columns: a new `Float` column fails unless it is listed. A new non-money `Float` column goes in a separate `NON_MONEY_FLOAT` list with a reason, which is not shrink-only; every `Float` column must appear in exactly one of the lists, so the money lists stay shrink-only. R1's allowlist, the R2 and R3 records and the S1 and S2 lists are registered in `scripts/os/ledger-sizes.mjs` with direction `shrink`. The exact regexes are pinned. The spec asserts a minimum number of scanned files and fails if `schema.prisma` is not found. R4 is reported, not failed |
-| 4 | `INVOICE-LINE-PAYLOAD` | web | S | FU-L-080 (W1); prepares FU-L-064. Depends on DECIMALS-WEB (`documentLinePayload` goes into the branch's `document-amounts.ts`) | Unit: on the new page, edit page and invoices panel, choose a tracked product and save. Expect `items[0].productId` to be the product id; on main it is undefined. Edit and save of an invoice whose lines carry a `productId` keeps that `productId`; on main the edit page drops it | One `documentLinePayload(item, products)` in `document-amounts.ts` returns `{description, quantity, unitPrice, productId}` or a field error. The three invoice writers use it (the write set is cut to those three plus the helper; the other document forms adopt it in packets 2 and 5 or later, so the write sets do not overlap). The server refuses 1.5 on that line (already proven in `decimal-quantity.integration.test.ts`) |
-| 5 | `TAX-DEFAULT-OFF-WEB` | web | S | FU-L-032 (W2; the money part). After packets 2 and 4 | Unit: for a business with `defaultTaxRate` null, the invoice panel, quote panel, composer and recurring panel open with tax blank, and save `taxRate` 0; for a business whose rate is 0 or 15, they open with that rate. Settings shows blank, and after a settings save with the tax field untouched, the PATCH body carries `defaultTaxRate: null`. On main all show 12.5 whatever the business rate, and the settings save sends 12.5 | Every form seeds tax from the business rate, or off. The settings save sends null when the field is blank. A visible "12.5% VAT" preset sets it in one click. The VAT number display and PDF stay in the VAT-BASICS remainder as planned |
+| 4 | `INVOICE-LINE-PAYLOAD` | web | S | FU-L-080 (W1); prepares FU-L-064. Depends on DECIMALS-WEB (`documentLinePayload` goes into the branch's `document-amounts.ts`) | Unit: on the new page and the edit page, choose a tracked product and save. Expect `items[0].productId` to be the product id; on main it is undefined. Edit and save of an invoice whose lines carry a `productId` keeps that `productId`; on main the edit page drops it | One `documentLinePayload(item, products)` in `document-amounts.ts` returns `{description, quantity, unitPrice, productId}` or a field error. The invoice writers use it: the new page, the edit page and any live panel (on main the only live panel that writes invoices is the composer, `revenue-composer.tsx`, which already sends `productId`; it adopts the helper in packet 5 or later). The write set is cut to the two pages plus the helper; `invoices-panel.tsx` is not in it, because it is dead on main, on DECIMALS-WEB and at the M202 head. The other document forms adopt the helper in packets 2 and 5 or later, so the write sets do not overlap. The server refuses 1.5 on that line (already proven in `decimal-quantity.integration.test.ts`) |
+| 5 | `TAX-DEFAULT-OFF-WEB` | web | S | FU-L-032 (W2; the money part). After packets 2 and 4 | Unit: for a business with `defaultTaxRate` null, the composer's invoice and quote forms, the quote panel and the recurring panel open with tax blank, and save `taxRate` 0; for a business whose rate is 0 or 15, they open with that rate. Settings shows blank, and after a settings save with the tax field untouched, the PATCH body carries `defaultTaxRate: null`. On main all show 12.5 whatever the business rate, and the settings save sends 12.5 | Every form seeds tax from the business rate, or off. The settings save sends null when the field is blank. A visible "12.5% VAT" preset sets it in one click. The VAT number display and PDF stay in the VAT-BASICS remainder as planned |
 | 6 | `SERVER-CENTS-SWEEP` | server | M | D1 to D9, D11, X1 | Unit specs: store order 1 x 1.16 at 12.5% expects tax 0.15 (main 0.14); promo 10% of 10.05 expects 1.01 (main 1.00); payroll 15 min at 1.14 expects 0.29 (main 0.28); purchase order 1 x 0.1 + 1 x 0.2 stores 0.3 exactly (main stores 0.30000000000000004) | D1 to D9 and D11 use `lineAmount`, `percentOf`, `sumMoney` and `roundMoney`. `MAX_DOCUMENT_AMOUNT` is capped at or below 90,071,992,547,409.91, or `toCents` refuses above 2^53. Non-money rounding in the write modules (for example `hoursWorked` at `payroll.service.ts:276`, percentages) goes through a named non-money helper or a reasoned allowlist entry. The store tax order is left as is until D-164 (owner question 2). R3 inside the billing write modules reaches 0 |
 | 7 | `PLAN-RECONCILE-DECIMALS-SERVER` | docs | XS | status. Goes first | `status.mjs` lists DECIMALS-SERVER as ready while its RED, GREEN and Release 0 amendments are on main (PR #257), and `bundle.mjs DECIMALS-WEB` reports DECIMALS-WEB "NOT READY" because of it | Mark DECIMALS-SERVER done, with P108 as evidence, after a reviewer checks its definition of done against `decimal-quantity.integration.test.ts`. The "PDF shows 2.5" item is recorded as met by the web invoice PDF (`invoices/[id]/page.tsx:1082-1128`, jspdf, prints `String(line.quantity)`); `finance/pdf-builder.ts` is the accountant-export builder and was a mistaken write-set entry, not a gap. The reviewer cites the proof-admission record for the two manifest re-runs (MET). DECIMALS-WEB becomes mergeable on its own reviews |
 
@@ -315,8 +316,8 @@ Ordering:
 - Packets 1 and 2 ship in one wave: the P0, and the server half first so the panel has a contract to meet.
 - Packet 3 can land with baselines at any point after packet 7, and each later packet lowers its numbers.
 - Packets 2, 4 and 5 run one after another, in that order, because their write sets overlap (`recurring-panel.tsx`,
-  the invoice and quote panels, the composer and the form hooks). Packet 4's write set is cut to the three invoice
-  writers plus the helper; if packets 4 and 5 must run in parallel, packet 4 must not touch the recurring panel, the
+  the invoice and quote panels, the composer and the form hooks). Packet 4's write set is cut to the two invoice
+  pages plus the helper; if packets 4 and 5 must run in parallel, packet 4 must not touch the recurring panel, the
   composer or the hooks.
 - Packet 6 is last.
 
@@ -420,3 +421,24 @@ made in place:
 The second reader's delta check accepted all 8 required changes and raised two items, both now fixed in packet 3:
 - D1: the 8 hits DECIMALS-WEB and packet 2 remove are listed as removable allowlist entries if packet 3 lands first.
 - D2: new non-money `Float` columns go in a separate `NON_MONEY_FLOAT` list, so the money lists stay shrink-only.
+
+### Cross-record reconciliation (2026-12-02)
+
+The second readers of RND-B and RND-C agreed one settlement for dead web code across RND-A, RND-B, RND-C and RND-E.
+Changed here:
+- **`invoices-panel.tsx` is dead** on main, on `pkt/V1-DECIMALS-WEB` (`7a3a55380`) and at the wave M202 head
+  (`6d04a0751`). Its only importer is `commerce/billing/billing-panel.tsx`, which nothing imports, because
+  `commerce/billing/page.tsx` redirects to settings. `balance-arithmetic.spec.ts` BA-07 already records it as
+  unreachable.
+- **Dropped from U4, W1 and `INVOICE-LINE-PAYLOAD`'s write set.** U4 is withdrawn as a money path (the file is
+  deleted by RND-B packet 4, the one dead-code deletion packet, after M202 merges). W1 and packet 4 now name the live
+  writers only.
+- **The invoice writers are the new page, the edit page and any live panel.** On main the only live panel that writes
+  invoices is the composer (`revenue-composer.tsx`), which already sends `productId`.
+- **Why.** A test of a file no route reaches proves nothing a user can open (D-331 (3)). M202's DECIMALS-WEB edit to
+  `invoices-panel.tsx` (9 lines) is in the same position: the coordinator merges M202 as reviewed, and the file goes
+  with RND-B packet 4.
+- Packet 5's RED no longer names "the invoice panel": the 12.5 seed reaches users through the composer's invoice form,
+  which shares `use-invoice-form.ts`.
+- The census counts in sections 2.2 and 9 are unchanged: they measure main, where the file still exists. R1's
+  `invoices-panel.tsx` hit leaves the census when RND-B packet 4 deletes the file.

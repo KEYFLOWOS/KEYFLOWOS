@@ -281,8 +281,11 @@ fields are money from the schema, stops the class.
 - **Root cause.** `no-fabricated-screens.spec.ts` catches a whole screen with no data source; it does not catch a
   screen that has a data source and also draws a fixed series. Nothing checks for unreachable components.
 - **Prior art outside.** Knip (https://knip.dev) for unused files and exports.
-- **Recommendation:** packet `FU-WEB-MONEY-HONESTY` (web, S): remove the three fixed series (or draw real history
-  where the server already serves it), delete the unmounted money components, and extend the web guards (section 3).
+- **Recommendation:** packet `FU-WEB-MONEY-HONESTY` (web, S): remove the fixed series (or draw real history where the
+  server already serves it) and extend `no-fabricated-screens.spec.ts` (section 3). The unmounted money components,
+  and every other unreachable web file, are deleted by RND-B packet 4 (DEAD-FAKE-SUCCESS-DELETE), the one dead-code
+  deletion packet; unreachable components are counted by the one web reachability census, RND-C packet 15a's rule D
+  (cross-record reconciliation below).
 
 ### FU-L-008 (P3, absorbed into the guard): the scope census is slow
 
@@ -309,7 +312,7 @@ fields are money from the schema, stops the class.
 | 9 | `FU-REDACTION-KEY-PREFIXES` | P1 | server | XS | FU-L-057 | Unit: run-time-assembled strings with each of the three ruled prefixes are replaced by the secret marker; main leaves them. | Pattern extended; linear-time spec still holds. | D-394 (OQ-STATE-25), D-24 |
 | 10 | `FU-CLAIM-LOOP-WEB` | P1 | web | M | FU-L-031 | Web unit tests: Money in lists pending claims with Confirm and "Not yet" for a revenue writer, hides the doors for a revenue reader without write; the pay-link claim copy test. Both absent on main. | As the CLAIM-LOOP write set. | CLAIM-LOOP rulings, D-392 |
 | 11 | `MONEY-OVERVIEW-OWED` | P1 | web | S | FU-L-060, FU-L-066 | Web unit test on `financial-flow`: "Owed to you" and "You owe" render the overview's `outstandingInvoices` and `billsDue`; journeys H1, I4, then D7 retargeted. | H1, I4, D7 green in the live journey run. | D-57, TODAY-AGGREGATE scope, D-392 |
-| 12 | `FU-WEB-MONEY-HONESTY` | P1 | web | S | FU-L-070, FU-L-072 | Web guard tests (section 3) fail on main naming the customers panel series, the budgeting chart and the unmounted money components. | Fixed series removed or replaced by real data; dead money components deleted; both guards green. | D-392 |
+| 12 | `FU-WEB-MONEY-HONESTY` | P1 | web | S | FU-L-070 (FU-L-072's deletions go to RND-B packet 4) | The extended `no-fabricated-screens.spec.ts` fails on main naming the customers panel series and the budgeting chart. | Fixed series removed or replaced by real data; the guard green. No deletions and no reachability census here: RND-B packet 4 deletes the dead money components and RND-C packet 15a counts unreachable files. Runs after wave M202 (PR #409) merges, because M202 edits `customers-panel.tsx`. | D-392 |
 | 13 | `FU-CONNECTOR-AUTH-RECONCILE` | P2 | server (test, census text) | XS | FU-L-043 | Integration: a member without settings admin starting a non-Google OAuth connector that is not connected is refused (expected to pass on main: a pin, not a RED; recorded as such). | Census reason cites D-181 A1, D-11, D-99. | D-181, D-11, D-99 |
 
 Ordering notes: 1 to 3 are open reads or writes of money or supplier data today. 4 and 5 are the same leak on
@@ -405,13 +408,13 @@ same commit, and a name-based registry also misses money held in JSON columns, f
 census packet re-measures with the committed scanner and reports both its false-positive triage and its known blind
 spots.
 
-### Web companions (in `FU-WEB-MONEY-HONESTY`)
+### Web companion (in `FU-WEB-MONEY-HONESTY`)
 
 - `no-fabricated-screens.spec.ts` gains a second rule: a nav-reachable component may not render a numeric array literal
   of four or more values as a chart or series (allow list for axis ticks and layout constants, each with a reason).
   On main it names the customers panel and the budgeting chart.
-- A reachability census over `apps/web/src/app/**/components` and `components/**` (a real import graph from the
-  TypeScript program, with a ratchet baseline) fails when a new component is imported by nothing.
+- The reachability census this section first proposed is dropped here. The one web reachability census is RND-C
+  packet 15a's rule D, built on `balance-arithmetic.spec.ts` BA-07's walker and following barrels name by name.
 
 ## 4. Options for the general mechanism (why a census and not a data-layer filter)
 
@@ -482,3 +485,21 @@ Reviewer verdict: REVISE (small), 2026-12-02. Corrections made in place:
 9. OQ-RND-A-01 is record-only under D-234 and packet 5 is unblocked; OQ-RND-A-02's default withholds any price that
    differs from the list price, and deposits (D-80).
 10. Wording softened per D-24: the on-screen sentence, and the three key prefixes are referred to by ruling only.
+
+### Cross-record reconciliation (2026-12-02)
+
+The second readers of RND-B and RND-C agreed one settlement for dead web code across RND-A, RND-B, RND-C and RND-E.
+Changed here:
+- **Packet 12 (`FU-WEB-MONEY-HONESTY`)** keeps only its fixed-series fixes (the customers panel series and the
+  budgeting chart, with the `no-fabricated-screens.spec.ts` rule). It drops its deletions: the unmounted money
+  components (all 8 files of `money/components/`, including `money-action-cards.tsx`) go to RND-B packet 4
+  (DEAD-FAKE-SUCCESS-DELETE), the one dead-code deletion packet, which runs after wave M202 (PR #409) merges. The
+  third fixed series, in `components/key/KeyBusinessHealth.tsx`, is in a file nothing imports; it goes to the same
+  deletion if the shared census confirms it unreachable.
+- **Its reachability companion is dropped.** The one web reachability census is RND-C packet 15a's rule D, built on
+  BA-07's existing walker; RND-B packet 1 reuses it. Three censuses over the same graph would disagree.
+- **Packet 12 runs after M202 merges**, because M202 edits `customers-panel.tsx`.
+- **Why.** Three records claimed the same dead files and three planned the same census. `money-action-cards.tsx` is
+  imported by nothing on main or at the M202 head, so it belongs with the other unreachable files in one deletion that
+  keeps the web typecheck passing.
+- Packet 7's shared route index is unchanged; RND-C packet 15b's route rule reads it.
