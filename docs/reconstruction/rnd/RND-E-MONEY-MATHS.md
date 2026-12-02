@@ -535,7 +535,7 @@ applies: `invoices-panel.tsx` and `billing-panel.tsx` are dead, so no test or pa
 
 | # | Id | Lane | Size | Follow-ups | RED | GREEN |
 |---|---|---|---|---|---|---|
-| 8 | `DOCUMENT-SAVE-PATH-PINS` | web (tests only) | XS | FU-L-083 | Web unit, on main `dd6fdb05a`: P2 (edit page loads a stored 2.5, only the notes change, the PATCH carries 2), P4 (composer invoice create sends 2), P5 (quote panel create sends 2), P6 (quote panel edit of a stored 2.5 sends 2) and P7 (a duplicated 2.5 line is created as 2) fail. P8 (extend expiry passes 2.5 and `productId` through) passes on main and is recorded as a pin | All eight paths pinned on the branch base after M202: the quantity sent is the quantity stored or typed, a line's `productId` survives an edit, a stock line with 1.5 sends nothing. No test names `invoices-panel.tsx` or `billing-panel.tsx` |
+| 8 | `DOCUMENT-SAVE-PATH-PINS` | web (tests only) | XS | FU-L-083 | Web unit, on main `dd6fdb05a`: P2 (edit page loads a stored 2.5, only the notes change, the PATCH carries 2), P4 (composer invoice create sends 2), P5 (quote panel create sends 2), P6 (quote panel edit of a stored 2.5 sends 2) and P7 (a duplicated 2.5 line is created as 2) fail. P8 (extend expiry passes 2.5 and `productId` through) passes on main and is recorded as a pin | All eight paths pinned on the branch base after M202: the quantity sent is the quantity stored or typed; on the quote panel (P6, P8) a line's `productId` survives an edit (the invoice edit page's `productId` case is packet 4's RED, since that page still sends none at this base); a stock line with 1.5 sends nothing. No test names `invoices-panel.tsx` or `billing-panel.tsx`. Because these REDs pass at the packet's own base, its RETURN must include the output of the new tests run against a checkout of `dd6fdb05a` (P2, P4, P5, P6, P7 failing; P8 passing), per D-392 |
 | 9 | `PRODUCT-STOCK-TRACKED-FIELD` | server | S | FU-L-082 | Integration (Postgres) through HTTP: `GET commerce/businesses/:b/products` and `GET catalog/businesses/:b/products` for a product with no mode and one own stock row expect `stockTracked: true`; on main the field is absent. Controls: no mode and no stock gives false; an explicit `untracked` with stock gives false; a stock row of another business on the product (D-137) gives false | Both list routes serve `stockTracked` from `isStockTracked` with an own-stock `_count`, in the one query (no extra round trip per product); `inventoryMode` is served as stored. Packet 4 then reads it: web unit, a product `{inventoryMode: null, stockTracked: true}` with 1.5 shows the whole-units field error and sends nothing |
 
 Changes to existing packets:
@@ -558,3 +558,7 @@ Changes to existing packets:
 
 Proof level: unit (web, mocked fetch with the body checked against the server DTO's field list) for packet 8;
 integration on Postgres for packet 9. Rulings: D-13, D-137, D-166, D-388, D-392.
+
+### Addendum review (2026-12-02)
+
+Second reader: REVISE with two changes, both made. Packet 8's GREEN limits the `productId`-survives-edit pin to the quote panel (the invoice edit page's case is packet 4's RED), and packet 8's RETURN must include a recorded run of its new tests against `dd6fdb05a`. Non-blocking: packet 9 also adds `stockTracked` as a typed field in the web product schema. Final verdict: ACCEPT.
