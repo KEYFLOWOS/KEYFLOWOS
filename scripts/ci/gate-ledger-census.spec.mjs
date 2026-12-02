@@ -93,6 +93,8 @@ export const EXEMPT = Object.freeze({
     'Script-spec census EXEMPT map (self-pinned to exact 1 historical session proof in its own spec).',
   'scripts/ci/server-tests-linted.spec.mjs':
     'P290a-2 gate spec verifying lint.server_test_max_warnings registered in ledger-sizes.mjs (not a debt ledger itself).',
+  'scripts/ci/tenant-hardcode-census.spec.mjs':
+    'Gate spec enforcing ALLOW and ALLOW_CEILING (already measured by tenant.named_business_allow and tenant.named_business_allow_ceiling from tenant-hardcode-census.mjs).',
   'scripts/ci/verify-vitest-shards.spec.mjs':
     'Gate spec testing NON_PASSED_ASSERTION_ALLOWLIST (measured by ci.shard_non_passed_allowlist_* from verify-vitest-shards.mjs).',
   'scripts/os/ledger-sizes.mjs':

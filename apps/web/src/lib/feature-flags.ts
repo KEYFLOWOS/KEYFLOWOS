@@ -29,7 +29,10 @@ export type DormantFeatureFlagKey =
   | "compliancePack"
   | "webPresencePack"
   | "salesPack"
-  | "blueprintPostOnboard";
+  | "blueprintPostOnboard"
+  // W11-WEB-INVENTORY-REFUSALS (BUG-057): purchase orders are V1.5 with procurement. Read through
+  // useModuleVisible("procurement") (lib/module-visibility.ts), not directly.
+  | "procurement";
 
 export type FeatureFlagMap = Readonly<Record<DormantFeatureFlagKey, boolean>>;
 
@@ -56,6 +59,7 @@ const RAW_OVERRIDES: Readonly<Record<DormantFeatureFlagKey, string | undefined>>
   webPresencePack: process.env.NEXT_PUBLIC_FF_WEB_PRESENCE_PACK,
   salesPack: process.env.NEXT_PUBLIC_FF_SALES_PACK,
   blueprintPostOnboard: process.env.NEXT_PUBLIC_FF_BLUEPRINT_POST_ONBOARD,
+  procurement: process.env.NEXT_PUBLIC_FF_PROCUREMENT,
 };
 
 function defaultForEnvironment(): boolean {
@@ -90,4 +94,5 @@ export const DORMANT_FEATURE_FLAG_KEYS: ReadonlyArray<DormantFeatureFlagKey> = O
   "webPresencePack",
   "salesPack",
   "blueprintPostOnboard",
+  "procurement",
 ]);

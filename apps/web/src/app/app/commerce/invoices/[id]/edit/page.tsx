@@ -27,7 +27,7 @@ import {
 } from "@/lib/client";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
 import { formatAmount } from "../../../utils/commerce-utils";
-import { documentAmountsFromForm, formNumber, lineAmount } from "@/lib/finance/document-amounts";
+import { documentAmountsFromForm, formNumber, lineAmount, lineQuantityErrors, lineTakesWholeUnits } from "@/lib/finance/document-amounts";
 import { InvoiceLineItem, generateItemId } from "../../../components/commerce-types";
 import { useLineItemHandlers } from "../../../hooks/use-line-item-handlers";
 
@@ -157,6 +157,9 @@ export default function EditInvoicePage() {
     return documentAmountsFromForm({ items, taxRate, discountType, discountValue });
   }, [items, taxRate, discountType, discountValue]);
 
+  // DECIMALS-WEB (BUG-008, D-166): each line's quantity as it will be sent; a line that cannot be sent says why.
+  const quantityErrors = useMemo(() => lineQuantityErrors(items, products), [items, products]);
+
   const selectedContact = contacts.find(c => c.id === contactId);
 
   async function handleSave() {
@@ -166,6 +169,8 @@ export default function EditInvoicePage() {
     if (validItems.length === 0) { setFormError("At least one item required"); return; }
     // SWP-INV-FORM-UX (BUG-090): an invoice is to someone; say so in plain words and send nothing.
     if (!contactId) { setFormError("Choose a client for this invoice."); return; }
+    // DECIMALS-WEB: the quantity typed is the quantity billed (it was parseInt(quantity) || 1: 2.5 hours billed 2).
+    if (validItems.some(item => quantityErrors[item.id])) { setFormError("Check the quantity marked below."); return; }
 
     const toCatalog = validItems.filter(item => item.isNewItem && item.addToCatalog);
     for (const item of toCatalog) {
@@ -178,7 +183,7 @@ export default function EditInvoicePage() {
     try {
       const { data, error } = await updateInvoice({
         businessId, invoiceId, contactId: contactId || undefined,
-        items: validItems.map(item => ({ description: item.isNewItem ? (item.newItemName || item.description) : item.description, quantity: parseInt(item.quantity) || 1, unitPrice: parseFloat(item.unitPrice) })),
+        items: validItems.map(item => ({ description: item.isNewItem ? (item.newItemName || item.description) : item.description, quantity: Number(item.quantity), unitPrice: parseFloat(item.unitPrice) })),
         dueDate: dueDate || null,
         // BUG-019: a cleared rate is sent as 0, so the server removes the tax (undefined kept the old rate).
         taxRate: formNumber(taxRate),
@@ -262,6 +267,8 @@ export default function EditInvoicePage() {
             <div className="p-5 space-y-3">
               {items.map((item) => {
                 const total = lineAmount(formNumber(item.quantity), formNumber(item.unitPrice));
+                const wholeUnits = lineTakesWholeUnits(item.productId, products);
+                const quantityError = quantityErrors[item.id];
                 return (
                   <div key={item.id} className="grid grid-cols-1 sm:grid-cols-[72px_112px_minmax(0,1fr)_40px] gap-x-3 gap-y-2 items-end p-3 rounded-lg bg-muted/20 border border-border/60">
                     <div className="space-y-1 min-w-0 sm:col-span-4">
@@ -275,10 +282,11 @@ export default function EditInvoicePage() {
                         <input type="text" value={item.description} onChange={e => updateItem(item.id, "description", e.target.value)} placeholder="Description" className="flex-1 min-w-0 h-10 px-3 text-sm bg-background border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20" />
                       </div>
                     </div>
-                    <div className="space-y-1"><label className="text-[10px] text-muted-foreground uppercase">Qty</label><input type="number" min="1" value={item.quantity} onChange={e => updateItem(item.id, "quantity", e.target.value)} className="w-full h-10 px-2 text-sm text-center bg-background border border-border rounded-md focus:outline-none" /></div>
+                    <div className="space-y-1"><label className="text-[10px] text-muted-foreground uppercase">Qty</label><input type="number" min={wholeUnits ? "1" : "0.01"} step={wholeUnits ? "1" : "0.01"} value={item.quantity} onChange={e => updateItem(item.id, "quantity", e.target.value)} aria-invalid={quantityError ? true : undefined} aria-describedby={quantityError ? `qty-error-${item.id}` : undefined} className={`w-full h-10 px-2 text-sm text-center bg-background border rounded-md focus:outline-none ${quantityError ? "border-red-500" : "border-border"}`} /></div>
                     <div className="space-y-1"><label className="text-[10px] text-muted-foreground uppercase">Unit Price</label><input type="number" step="0.01" value={item.unitPrice} onChange={e => updateItem(item.id, "unitPrice", e.target.value)} className="w-full h-10 px-2 text-sm text-right bg-background border border-border rounded-md focus:outline-none" /></div>
                     <div className="space-y-1 min-w-0"><label className="block text-right text-[10px] text-muted-foreground uppercase">Total</label><div className="h-10 flex items-center justify-end text-sm font-semibold whitespace-nowrap" data-testid="invoice-line-total">{formatAmount(total, businessCurrency)}</div></div>
                     <div className="flex justify-end"><button onClick={() => removeItem(item.id)} disabled={items.length <= 1} aria-label="Remove line" className="p-2 rounded-md hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors disabled:opacity-30"><Trash2 className="w-4 h-4" /></button></div>
+                    {quantityError && <p id={`qty-error-${item.id}`} className="sm:col-span-4 text-xs text-red-600">{quantityError}</p>}
                   </div>
                 );
               })}
