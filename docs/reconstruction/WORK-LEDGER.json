@@ -366,7 +366,7 @@
    "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-STORE-ORDERS-MONEY-SCOPE-WEB",
-   "head": "67e64e6f5",
+   "head": "dd6e20b9c",
    "evidence": [
     "phase 1 batch 3",
     "RED 7af3aac66 (5/8 fail: toFixed crash), FIX 67e64e6f5; packet tests 8/8; typecheck 0; lint 12 warnings; web suite 11 load timeouts in unrelated files, all pass alone (CI to confirm)"
@@ -375,7 +375,7 @@
    "aliases": [
     "FU-STORE-ORDERS-MONEY-SCOPE"
    ],
-   "next_action": "two independent reviews",
+   "next_action": "delta review of round 2 running; disclose in RETURN: the fulfilment refund form still shows amounts until the marketplace order route follow-up lands",
    "since": "2026-12-02"
   },
   {
@@ -462,18 +462,19 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-DECIMALS-WEB",
-   "head": null,
+   "head": "7a3a55380",
    "evidence": [
-    "JOURNEYS-RED-ROOT-CAUSE C11; production bug"
+    "JOURNEYS-RED-ROOT-CAUSE C11; production bug",
+    "RED d69655f13 (10/11 fail), FIX 7a3a55380; web suite 6105/6106 (1 load timeout, passes alone); typecheck 0; lint 12"
    ],
    "blocked_by": [],
    "aliases": [
     "DECIMALS-WEB"
    ],
-   "next_action": "build tests-first (worker); server-side validation stays with DECIMALS-SERVER (quantity is already Float in the schema, so the web fix alone stops the under-billing)",
+   "next_action": "two independent reviews; check whether DECIMALS-SERVER is already met on main (the worker found server-side 2-decimal and whole-unit rules)",
    "since": "2026-12-02"
   }
  ],
@@ -1178,6 +1179,24 @@
    "size": "S",
    "priority": "P1",
    "source": "M201 correctness review",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-079",
+   "title": "Recurring invoices panel saves parseInt(quantity) || 1 and uses float maths (recurring-panel.tsx:222, :380): same under-billing as DECIMALS-WEB; use the shared quantity check and cents maths",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "source": "DECIMALS-WEB build 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-080",
+   "title": "New and edit invoice pages do not send productId, so the server's whole-units check never runs there; send productId on stock lines",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "DECIMALS-WEB build 2026-12-02",
    "status": "todo"
   }
  ],

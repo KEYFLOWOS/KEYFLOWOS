@@ -9,14 +9,14 @@
     {
      "id": "DECIMALS-WEB-NOW",
      "priority": "P0",
-     "stage": "claimed",
-     "next_action": "build tests-first (worker); server-side validation stays with DECIMALS-SERVER (quantity is already Float in the schema, so the web fix alone stops the under-billing)"
+     "stage": "review",
+     "next_action": "two independent reviews; check whether DECIMALS-SERVER is already met on main (the worker found server-side 2-decimal and whole-unit rules)"
     },
     {
      "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
      "priority": "P0",
      "stage": "review",
-     "next_action": "two independent reviews"
+     "next_action": "delta review of round 2 running; disclose in RETURN: the fulfilment refund form still shows amounts until the marketplace order route follow-up lands"
     },
     {
      "id": "JOURNEYS-GREEN",
@@ -210,7 +210,7 @@
   ]
  },
  "capacity": {
-  "claude": 1,
+  "claude": 2,
   "antigravity": 0
  },
  "pull": {
@@ -523,7 +523,7 @@
  ],
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 75,
+  "follow_ups_todo": 77,
   "owner_open": 19
  }
 }
