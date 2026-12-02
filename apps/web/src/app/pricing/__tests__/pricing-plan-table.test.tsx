@@ -18,7 +18,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import PricingPage from "../page";
-import { PLANS } from "../../../../../server/src/modules/subscriptions/plans";
+import { PLANS, TRIAL_DURATION_DAYS } from "../../../../../server/src/modules/subscriptions/plans";
 import { forbiddenPlanCopyIn } from "@/test/plan-copy";
 
 const ORDER = ["FREE", "FLOW", "KEYFLOW"] as const;
@@ -53,5 +53,31 @@ describe("/pricing renders the server plan table (PLAN-TABLE web)", () => {
   it("[PT-W03] no autopilot, unlimited AI, AI-action or switched-off feature promise while KEY is off for v1", () => {
     const { container } = render(<PricingPage />);
     expect(forbiddenPlanCopyIn(container.textContent ?? "")).toEqual([]);
+  });
+});
+
+/**
+ * Round 2 (review PTW-2, PTW-6). The footer said "All plans include WiPay +
+ * PayPal payment processing for your clients". No plan gives that: every
+ * plan's store is cash and bank transfer (D-160, the FREE line just above it),
+ * WiPay and PayPal are offered only once the business has connected its own
+ * credentials (D-105, D-138, D-197), and PayPal cannot take TTD (D-106). The
+ * plan table says nothing about card payments, so the page says nothing either.
+ * The trial length is the server's TRIAL_DURATION_DAYS, not a typed number.
+ */
+describe("/pricing says nothing the plan table does not (PLAN-TABLE web, round 2)", () => {
+  it("[PT-W14] no line promises WiPay or PayPal card payments on every plan", () => {
+    const { container } = render(<PricingPage />);
+    const text = container.textContent ?? "";
+    expect(text).not.toMatch(/all\s+plans\s+include[^.]*(wipay|paypal)/i);
+    expect(text).not.toMatch(/wipay|paypal/i);
+  });
+
+  it("[PT-W15] the free-trial length shown is the server's TRIAL_DURATION_DAYS, on the header and every paid plan", () => {
+    render(<PricingPage />);
+    const trial = `${TRIAL_DURATION_DAYS}-day free trial`;
+    expect(screen.getByText(new RegExp(`${trial} on all paid plans`))).toBeInTheDocument();
+    const paid = ORDER.filter((id) => PLANS[id].priceTTD > 0).length;
+    expect(screen.getAllByText(trial)).toHaveLength(paid);
   });
 });

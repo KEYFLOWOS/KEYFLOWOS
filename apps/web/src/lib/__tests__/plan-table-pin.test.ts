@@ -8,7 +8,15 @@
  * pages show from it.
  */
 import { describe, it, expect } from "vitest";
-import { PLANS, FEATURE_REGISTRY, FEATURE_CATEGORIES } from "../../../../server/src/modules/subscriptions/plans";
+import {
+  PLANS,
+  FEATURE_REGISTRY,
+  FEATURE_CATEGORIES,
+  TRIAL_DURATION_DAYS,
+  AI_OVERAGE_RATE_TTD,
+  AI_OVERAGE_RATE_USD,
+} from "../../../../server/src/modules/subscriptions/plans";
+import * as planTable from "../plan-table";
 import { PLAN_TABLE, PLAN_TIERS, PLAN_FEATURES, PLAN_FEATURE_CATEGORIES } from "../plan-table";
 
 describe("lib/plan-table.ts is the server plan table (PLAN-TABLE web)", () => {
@@ -27,5 +35,19 @@ describe("lib/plan-table.ts is the server plan table (PLAN-TABLE web)", () => {
     expect(PLAN_FEATURE_CATEGORIES).toEqual(
       Object.fromEntries(Object.entries(FEATURE_CATEGORIES).map(([k, v]) => [k, { label: v.label }])),
     );
+  });
+});
+
+/**
+ * Round 2 (review PTW-4, PTW-6): the trial length the pages show and the AI
+ * overage rate the billing tab's AI History shows are the server's
+ * TRIAL_DURATION_DAYS and AI_OVERAGE_RATE_TTD/USD (what subscriptions.service
+ * and ai-usage.service charge), held once in lib/plan-table.ts.
+ */
+describe("lib/plan-table.ts carries the server's trial length and overage rate (PLAN-TABLE web, round 2)", () => {
+  it("[PT-W16] TRIAL_DAYS and AI_OVERAGE_RATE are the server's", () => {
+    const { TRIAL_DAYS, AI_OVERAGE_RATE } = planTable as Record<string, unknown>;
+    expect(TRIAL_DAYS).toBe(TRIAL_DURATION_DAYS);
+    expect(AI_OVERAGE_RATE).toEqual({ TTD: AI_OVERAGE_RATE_TTD, USD: AI_OVERAGE_RATE_USD });
   });
 });

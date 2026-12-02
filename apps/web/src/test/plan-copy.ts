@@ -29,6 +29,16 @@ export const FORBIDDEN_PLAN_COPY: RegExp[] = [
   /social\s+(posts?|scheduling)/i,
   /advanced\s+analytics/i,
   /10\s+expenses/i,
+  // Round 2 (review PTW-1, PTW-2, PTW-4): the upgrade modal's and the billing
+  // tab's own copy promised these, and no plan gives them. Card payments are
+  // not a plan feature: every plan's store is cash and bank transfer (D-160),
+  // WiPay and PayPal take the business's own credentials (D-105, D-138,
+  // D-197), and PayPal cannot take TTD (D-106).
+  /white[- ]label/i,
+  /api\s+access/i,
+  /advanced\s+automations?/i,
+  /social\s+captions?/i,
+  /all\s+plans\s+include[^.]*(wipay|paypal)/i,
 ];
 
 /** Every forbidden pattern that matches `text`, with the matched words, for a readable failure. */

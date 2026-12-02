@@ -26,6 +26,8 @@ import {
   PLANS,
   FEATURE_REGISTRY,
   FEATURE_CATEGORIES,
+  AI_OVERAGE_RATE_TTD,
+  AI_OVERAGE_RATE_USD,
 } from "../../../../../../../server/src/modules/subscriptions/plans";
 import { forbiddenPlanCopyIn } from "@/test/plan-copy";
 
@@ -192,5 +194,58 @@ describe("billing tab renders the server plan table (PLAN-TABLE web)", () => {
     const usage = container.textContent ?? "";
 
     expect(forbiddenPlanCopyIn(`${overview}\n${features}\n${usage}`)).toEqual([]);
+  });
+});
+
+/**
+ * Round 2 (review PTW-4, PTW-6). The "AI History" sub-tab carried a third
+ * hand-typed copy: a "Credit Costs per Feature" price list of AI actions (AI
+ * Chat, Email Drafts, Social Captions, What-If Simulator, ...) while KEY is
+ * off for v1 and outbound AI actions are pinned off (D-384, D-389), with
+ * "Social Captions" a dormant social feature, and an overage rate typed as
+ * text. The tab now lists no AI action for sale; the overage rate it states
+ * is the server's AI_OVERAGE_RATE_TTD/USD. PT-W17 also pins PT-W04's upgrade
+ * cards to the exact lines of each plan, in order.
+ */
+describe("billing tab AI History and upgrade cards (PLAN-TABLE web, round 2)", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.localStorage.setItem("kf_token", "token-a");
+    window.localStorage.setItem("kf_business_id", BUSINESS);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    window.localStorage.clear();
+  });
+
+  it("[PT-W17] FREE: the upgrade cards show FLOW's lines then KEYFLOW's, exactly and in order", async () => {
+    stubDashboard("FREE");
+    render(<BillingTab />);
+    await screen.findByRole("button", { name: /Compare All Plans/ });
+    const shown = screen.getAllByRole("listitem").map((li) => (li.textContent ?? "").trim());
+    expect(shown).toEqual([...PLANS.FLOW.features, ...PLANS.KEYFLOW.features]);
+  });
+
+  it.each(TIERS)("[PT-W18] %s: AI History sells no AI action, states the server's overage rate, and passes the plan-copy check", async (tier) => {
+    stubDashboard(tier);
+    const { container } = render(<BillingTab />);
+    await screen.findByRole("button", { name: /Compare All Plans/ });
+    fireEvent.click(screen.getByRole("button", { name: /AI History/ }));
+    await screen.findByText(/AI Usage Activity Log/, {}, TAB_SWITCH);
+    const text = container.textContent ?? "";
+
+    expect(text).not.toMatch(/credit costs per feature/i);
+    expect(text).not.toMatch(/\b\d+\s*cr\b/);
+    for (const action of ["AI Chat", "Email Drafts", "Social Captions", "What-If Simulator", "Cash Flow Forecast"]) {
+      expect(text).not.toContain(action);
+    }
+    const ttd = `TT$${AI_OVERAGE_RATE_TTD.toFixed(2)}`;
+    const usd = `US$${AI_OVERAGE_RATE_USD.toFixed(2)}`;
+    expect(screen.getByText(`Overage: ${ttd} / ${usd} per extra credit beyond your plan limit.`)).toBeInTheDocument();
+    expect(forbiddenPlanCopyIn(text)).toEqual([]);
   });
 });
