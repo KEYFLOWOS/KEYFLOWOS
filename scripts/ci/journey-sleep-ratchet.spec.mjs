@@ -25,7 +25,8 @@
  *      Both ceilings are shrink-only gate ledgers in scripts/os/ledger-sizes.mjs
  *      (journeys.settle_calls, journeys.wait_for_timeout_calls), so raising
  *      one fails gate-ledger-monotonic against main.
- *      Baselines on main 1be773a82: 88 and 30 (RND-D G3).
+ *      Baselines on main 1be773a82: 88 and 30 (RND-D G3); 82 and 28 after
+ *      JOURNEY-SPEC-RACES.
  *   3. No bare `setTimeout(` sleep (`test.setTimeout` and other member calls
  *      are not sleeps).
  *   4. No read that does not retry, in the first argument of `expect(` or
@@ -58,9 +59,9 @@ export const JOURNEYS_DIR = 'apps/web/e2e/journeys';
 const HELPERS = 'journey-helpers.ts';
 
 /** `settle(` call sites in the journeys; shrink-only. */
-export const SETTLE_CALLS_CEILING = 88;
+export const SETTLE_CALLS_CEILING = 82;
 /** `.waitForTimeout(` calls in the journeys outside settle's own body; shrink-only. */
-export const WAIT_FOR_TIMEOUT_CEILING = 30;
+export const WAIT_FOR_TIMEOUT_CEILING = 28;
 
 const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
 const SETTLE_CALL_RE = /(?<![\w$.])settle\s*\(/g;

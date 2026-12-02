@@ -218,9 +218,11 @@ const MONEY_ENTRIES = {
 async function openMoney(page: Page, entry: keyof typeof MONEY_ENTRIES): Promise<void> {
   const { name, path, lands } = MONEY_ENTRIES[entry];
   await page.goto("/app/money");
-  await settle(page, 1_000);
   const main = page.locator("main").first();
   const door = main.getByRole("link", { name }).or(main.getByRole("tab", { name })).or(main.getByRole("button", { name })).filter({ visible: true });
+  // Wait for the door before counting it: Money's index links render after the page (JOURNEY-SPEC-RACES; a count read
+  // once after a fixed 1 s sleep missed them under load). A Money with no such door still counts 0 after the wait.
+  await door.first().waitFor({ state: "visible", timeout: 15_000 }).catch(() => {});
   const offered = await door.count();
   expect.soft(offered, `Money offers '${entry}' (NAV-A2: Money is an index of Overview, Money in, Expenses & bills, Reports and Books; /app/money lands on ${new URL(page.url()).pathname})`).toBeGreaterThan(0);
   let how = "opened directly";
@@ -403,7 +405,7 @@ test.describe("journey H: know my money", () => {
 
     await test.step("the receipt control takes a photo (an image input; the camera on a phone)", async () => {
       const upload = sheet.locator('input[type="file"]');
-      expect(await upload.count(), "a receipt control").toBeGreaterThan(0);
+      await expect.poll(() => upload.count(), { message: "a receipt control" }).toBeGreaterThan(0);
       const accept = (await upload.first().getAttribute("accept")) ?? "";
       expect.soft(accept, "the receipt takes images").toMatch(/image/);
       if (testInfo.project.name === "phone") {
@@ -578,7 +580,7 @@ test.describe("journey H: know my money", () => {
         await main.getByRole("tab", { name, exact: true }).or(main.getByRole("button", { name, exact: true })).filter({ visible: true }).first().click();
         await page.waitForTimeout(1_200);
         visited.push(`${round}:${name}`);
-        expect.soft(await crashed().count(), `Reports after opening '${name}' (round ${round}; opened: ${visited.join(" > ")})`).toBe(0);
+        await expect.soft(crashed(), `Reports after opening '${name}' (round ${round}; opened: ${visited.join(" > ")})`).toHaveCount(0);
         if (await crashed().count()) {
           await page.reload();
           await settle(page, 1_000);

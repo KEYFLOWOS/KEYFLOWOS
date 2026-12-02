@@ -410,10 +410,11 @@ test.describe("journey E: invoice and get paid", () => {
 
       await test.step("the invoice list's cards and rows say USD, never TTD", async () => {
         await page.goto("/app/commerce/invoices");
-        await settle(page, 1_500);
-        const text = await page.locator("main").first().innerText();
-        expect.soft(text.match(/\bTTD\b|TT\$/g) ?? [], "TTD on a USD business's invoice list").toEqual([]);
-        expect(text).toMatch(/USD|US\$/);
+        // Web-first, not a read 1.5 s after goto (JOURNEY-SPEC-RACES: under load the list had not loaded yet, then
+        // showed a TTD placeholder before the business's currency arrived). Each check keeps its answer and retries.
+        const main = page.locator("main").first();
+        await expect(main, "the invoice list names USD").toContainText(/USD|US\$/);
+        await expect.soft(main, "TTD on a USD business's invoice list").not.toContainText(/\bTTD\b|TT\$/);
       });
 
       await test.step("the invoice page and the customer's page say USD", async () => {
