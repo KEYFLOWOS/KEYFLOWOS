@@ -15,8 +15,8 @@
     {
      "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
      "priority": "P0",
-     "stage": "claimed",
-     "next_action": "build tests-first (worker), then two reviews and the next Claude wave"
+     "stage": "review",
+     "next_action": "two independent reviews"
     },
     {
      "id": "JOURNEYS-GREEN",
@@ -57,8 +57,8 @@
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
      "priority": "P1",
-     "stage": "changes_requested",
-     "next_action": "round 2 fix worker running"
+     "stage": "review",
+     "next_action": "delta review running"
     }
    ],
    "blocked": []
@@ -382,31 +382,31 @@
     "title": "SWP-CENSUS-MARKETPLACE: createPurchaseOrder has no module scope; any member can create a purchase order; refresh stale census rows (phase 1 batch 2) Also the list route: any member reads every order with supplier contacts and prices (W11 review IWR-D1); BUG-057 server remainder"
    },
    {
+    "id": "FU-L-068",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Marketplace order routes (GET marketplace/businesses/:b/orders and :orderId) return every money field, item prices and shipment costs to any member: apply the same revenue-read projection as the site order routes (D-100) (store money-scope worker)"
+   },
+   {
+    "id": "FU-L-069",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "GET commerce/businesses/:b/insights/margins checks only membership: any member reads landed costs; require revenue read (store money-scope worker)"
+   },
+   {
     "id": "FU-L-014",
     "lane": "server",
     "priority": "P1",
     "source": "follow-up",
     "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
-   },
-   {
-    "id": "FU-L-017",
-    "lane": "server",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "FU-CHECKOUT-BY-ID-WRITE: starting a checkout by id needs revenue write (D-382)"
-   },
-   {
-    "id": "FU-L-020",
-    "lane": "server",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Operator id read does not filter soft-deleted invoices"
    }
   ]
  },
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 64,
+  "follow_ups_todo": 67,
   "owner_open": 18
  }
 }

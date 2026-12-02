@@ -302,10 +302,10 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "changes_requested",
+   "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-W11-WEB-INVENTORY-REFUSALS",
-   "head": "a6e4efb87",
+   "head": "d380cb160",
    "evidence": [
     "RED 8fbed75b4",
     "FIX a6e4efb87",
@@ -314,7 +314,7 @@
     "correctness review CHANGES_REQUESTED: NEXT_PUBLIC_FF_PROCUREMENT missing from .env.example breaks env-documented.spec (CI); turbo.json; label a11y"
    ],
    "blocked_by": [],
-   "next_action": "round 2 fix worker running",
+   "next_action": "delta review running",
    "since": "2026-12-02"
   },
   {
@@ -363,18 +363,19 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-STORE-ORDERS-MONEY-SCOPE-WEB",
-   "head": null,
+   "head": "67e64e6f5",
    "evidence": [
-    "phase 1 batch 3"
+    "phase 1 batch 3",
+    "RED 7af3aac66 (5/8 fail: toFixed crash), FIX 67e64e6f5; packet tests 8/8; typecheck 0; lint 12 warnings; web suite 11 load timeouts in unrelated files, all pass alone (CI to confirm)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-STORE-ORDERS-MONEY-SCOPE"
    ],
-   "next_action": "build tests-first (worker), then two reviews and the next Claude wave",
+   "next_action": "two independent reviews",
    "since": "2026-12-02"
   },
   {
@@ -1075,6 +1076,33 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-068",
+   "title": "Marketplace order routes (GET marketplace/businesses/:b/orders and :orderId) return every money field, item prices and shipment costs to any member: apply the same revenue-read projection as the site order routes (D-100) (store money-scope worker)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P0",
+   "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-069",
+   "title": "GET commerce/businesses/:b/insights/margins checks only membership: any member reads landed costs; require revenue read (store money-scope worker)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P0",
+   "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-070",
+   "title": "Customers AOV Trend chart draws hard-coded history for revenue readers: show real data or remove it (no fake data, D-392)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
    "status": "todo"
   }
  ],
