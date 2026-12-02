@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Zap, Check, ArrowRight, Sparkles } from "lucide-react";
-import { PLAN_TABLE, PLAN_TIERS } from "@/lib/plan-table";
+import { PLAN_TABLE, PLAN_TIERS, TRIAL_DAYS } from "@/lib/plan-table";
 
 /**
  * PLAN-TABLE (D-160, D-161): the plans come from the one web copy of the server
@@ -52,7 +52,7 @@ export default function PricingPage() {
             Simple, transparent pricing
           </h1>
           <p className="text-lg text-gray-400 max-w-xl mx-auto mb-8">
-            Start free. Upgrade when you&apos;re ready. 1-day free trial on all paid plans.
+            Start free. Upgrade when you&apos;re ready. {TRIAL_DAYS}-day free trial on all paid plans.
           </p>
 
           <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/5 border border-white/10">
@@ -120,7 +120,7 @@ export default function PricingPage() {
                     )}
                   </div>
                   {price > 0 && (
-                    <p className="text-xs text-orange-400 mt-1">1-day free trial</p>
+                    <p className="text-xs text-orange-400 mt-1">{`${TRIAL_DAYS}-day free trial`}</p>
                   )}
                 </div>
 
@@ -157,9 +157,11 @@ export default function PricingPage() {
           transition={{ duration: 0.5, delay: 0.6 }}
           className="text-center mt-16"
         >
-          <p className="text-gray-500 text-sm mb-2">
-            All plans include WiPay + PayPal payment processing for your clients
-          </p>
+          {/*
+            No line about card payments: the plan table gives none. Every plan's store takes cash and bank transfer
+            (D-160); WiPay and PayPal work only with the business's own merchant credentials (D-105, D-138, D-197),
+            and PayPal cannot take TTD (D-106).
+          */}
           <p className="text-gray-600 text-xs">
             Prices in {currency === "TTD" ? "Trinidad & Tobago Dollars" : "US Dollars"}. Cancel anytime.
           </p>

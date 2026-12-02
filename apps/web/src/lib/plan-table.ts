@@ -7,12 +7,15 @@
  * file (it is server source, not a workspace package), and the public /pricing
  * page must render without a session or a round trip, so the values are
  * repeated here once and every page that shows a plan renders from this module:
- * /pricing, the billing tab's upgrade cards and its plan comparison grid.
+ * /pricing, the billing tab (upgrade cards, plan comparison grid, AI History's
+ * overage rate), the in-app upgrade modal and prompts, and sign-up's plan line.
  *
- * Do not edit a number or a line here on its own. Change plans.ts first; the
- * web tests pricing-plan-table.test.tsx and billing-tab-plan-table.test.tsx read
- * the server table directly and fail until this copy, and what the pages render
- * from it, says the same thing.
+ * Do not edit a number or a line here on its own. Change plans.ts first.
+ * lib/__tests__/plan-table-pin.test.ts pins every field of this copy to the
+ * server table (PT-W08, PT-W09, PT-W16), and the render tests
+ * (pricing-plan-table, billing-tab-plan-table, upgrade-modal-plan-table,
+ * signup-plan-carry) read the server table directly, so both fail until this
+ * copy, and what the pages render from it, says the same thing.
  */
 
 export type PlanTier = "FREE" | "FLOW" | "KEYFLOW";
@@ -132,3 +135,9 @@ export const PLAN_FEATURES: PlanFeatureRow[] = [
 
 /** What a KEYFLOW owner's AI allowance is called: the plan table's word, not "Unlimited". */
 export const AI_FAIR_USE_LABEL = "Fair use";
+
+/** TRIAL_DURATION_DAYS: the free trial on a paid plan, in days. */
+export const TRIAL_DAYS = 1;
+
+/** AI_OVERAGE_RATE_TTD / AI_OVERAGE_RATE_USD: the charge per AI credit used beyond the plan's allowance. */
+export const AI_OVERAGE_RATE: Record<"TTD" | "USD", number> = { TTD: 2.5, USD: 0.35 };

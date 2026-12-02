@@ -35,6 +35,7 @@ import {
 } from "@/lib/oauth-pkce";
 import { useUsernameAvailability } from "@/hooks/use-username-availability";
 import { checkUsernameAvailability } from "@/lib/username-availability";
+import { PLAN_TABLE } from "@/lib/plan-table";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
@@ -94,7 +95,8 @@ const PW_RULES = [
  * what the pricing page offers is read; anything else is no choice.
  */
 const SIGNUP_CHOICE_KEY = "kf_signup_choice";
-const PRICING_PLANS: Record<string, string> = { FLOW: "Flow", KEYFLOW: "KeyFlow" };
+// PLAN-TABLE (D-161): the paid plans by the plan table's own names, the ones the /pricing cards carry.
+const PRICING_PLANS: Record<string, string> = { FLOW: PLAN_TABLE.FLOW.name, KEYFLOW: PLAN_TABLE.KEYFLOW.name };
 const PRICING_CURRENCIES: Record<string, string> = { USD: "USD", TTD: "TTD" };
 
 function pricingChoiceOf(query: string): { plan: string; currency: string } | null {

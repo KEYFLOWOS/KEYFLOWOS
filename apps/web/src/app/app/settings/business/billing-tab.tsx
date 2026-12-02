@@ -8,7 +8,7 @@ import { apiGet, apiPost } from "@/lib/api";
 import { fetchAiUsageHistory, type AiUsageHistoryResponse } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { PlanComparison as PlanComparisonGrid } from "./plan-comparison";
-import { PLAN_TABLE, AI_FAIR_USE_LABEL, type PlanTier } from "@/lib/plan-table";
+import { PLAN_TABLE, AI_FAIR_USE_LABEL, AI_OVERAGE_RATE, TRIAL_DAYS, type PlanTier } from "@/lib/plan-table";
 import {
   Crown,
   Zap,
@@ -144,6 +144,11 @@ const planName = (planId: string): string => PLAN_TABLE[planId as PlanTier]?.nam
 const limitText = (r: { key: string; limit: number; isUnlimited: boolean }): string =>
   r.isUnlimited ? (r.key === "ai_credits" ? AI_FAIR_USE_LABEL : "∞") : String(r.limit);
 
+/**
+ * Names for AI usage the server has recorded (this month's breakdown, the activity log). Read only for rows that
+ * exist; the tab lists no AI action for sale while KEY is off for v1 (D-384, D-389). Social captions are a dormant
+ * social feature, so a recorded one shows under its raw key.
+ */
 const featureLabels: Record<string, string> = {
   chat: "AI Chat",
   briefing: "Daily Briefing",
@@ -152,7 +157,6 @@ const featureLabels: Record<string, string> = {
   report_narrative: "Report AI Narratives",
   seo_analysis: "SEO Analysis",
   email_draft: "Email Drafts",
-  social_caption: "Social Captions",
 };
 
 const categoryIcons: Record<string, typeof Users> = {
@@ -720,7 +724,7 @@ export function BillingTab() {
                               </span>
                               <span className="text-sm text-muted-foreground">/mo</span>
                               <p className="text-xs text-orange-400 mt-1 flex items-center gap-1">
-                                <Zap className="w-3 h-3" /> 1-day free trial
+                                <Zap className="w-3 h-3" /> {TRIAL_DAYS}-day free trial
                               </p>
                             </div>
                             <ul className="space-y-1.5 mb-4">
@@ -1010,24 +1014,14 @@ export function BillingTab() {
                   )}
                 </div>
 
-                {/* AI Credit Costs Reference */}
-                <div className="mb-4">
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Credit Costs per Feature</p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                    {Object.entries(featureLabels).map(([key, label]) => {
-                      const creditCosts: Record<string, number> = { chat: 1, briefing: 2, forecast: 1, simulation: 3, report_narrative: 2, seo_analysis: 1, email_draft: 1, social_caption: 1 };
-                      return (
-                        <div key={key} className="px-2.5 py-1.5 rounded-lg bg-muted/10 border border-border/20 text-center">
-                          <p className="text-[10px] text-muted-foreground">{label}</p>
-                          <p className="text-xs font-bold mt-0.5">{creditCosts[key] || 1} cr</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <p className="text-[10px] text-muted-foreground mt-2">
-                    Overage: TT$2.50 / US$0.35 per extra credit beyond your plan limit.
-                  </p>
-                </div>
+                {/*
+                  PLAN-TABLE round 2 (review PTW-4): no per-feature credit price list. It sold AI actions while KEY is
+                  off for v1 (D-384, D-389) and was a hand-typed copy of the server's AI_CREDIT_COSTS. The overage
+                  rate is the server's AI_OVERAGE_RATE_TTD/USD, through lib/plan-table.ts.
+                */}
+                <p className="text-[10px] text-muted-foreground mb-4">
+                  {`Overage: TT$${AI_OVERAGE_RATE.TTD.toFixed(2)} / US$${AI_OVERAGE_RATE.USD.toFixed(2)} per extra credit beyond your plan limit.`}
+                </p>
 
                 {/* This month's AI breakdown */}
                 {dashboard.aiUsage.byFeature.length > 0 && (
