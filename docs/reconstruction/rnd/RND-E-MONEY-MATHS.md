@@ -442,3 +442,119 @@ Changed here:
   which shares `use-invoice-form.ts`.
 - The census counts in sections 2.2 and 9 are unchanged: they measure main, where the file still exists. R1's
   `invoices-panel.tsx` hit leaves the census when RND-B packet 4 deletes the file.
+
+## 11. Addendum (2026-12-02): FU-L-082 and FU-L-083
+
+Two follow-ups from the DECIMALS-WEB review (DEC-1, DEC-3) joined the cluster after this record was reviewed. Read
+from `origin/main` at `dd6fdb05a` and `pkt/V1-DECIMALS-WEB` at `7a3a55380`, which merges in wave M202 (PR #409). Line
+numbers are on main unless the branch is named. Read-only: no code was changed. The cross-record reconciliation above
+applies: `invoices-panel.tsx` and `billing-panel.tsx` are dead, so no test or packet below names them.
+
+### 11.1 FU-L-082 (P1, server): the product list serves the stored mode, not the resolved one
+
+- **Evidence.**
+  - The rule is one function on the server: `core/inventory/inventory-mode.ts` :59 to :73 (`resolveInventoryMode`,
+    `isStockTracked`): an explicit mode wins; otherwise a product with the business's own stock rows (`ownStockRows`,
+    D-137) is tracked; otherwise untracked. The document writers apply it: `commerce.service.ts` :856 to :890
+    (`assertDocumentLineItems`) refuses a part quantity on a tracked line, keyed on `productId`.
+  - The list does not serve it: `GET commerce/businesses/:businessId/products` (`commerce.controller.ts` :320 to :333,
+    revenue read) and `GET catalog/businesses/:businessId/products` (`catalog.controller.ts` :34 to :45) both call
+    `CatalogService.listProducts` (`catalog.service.ts` :154 to :168), a `findMany` with no select and no stock count:
+    `inventoryMode` is the stored column, null for every product whose owner never opened its inventory setting.
+  - The forms read only that column: on the branch, `lineTakesWholeUnits` (`lib/finance/document-amounts.ts` :155 to
+    :169) answers `inventoryMode === "tracked"`, and its own comment says the list "carries no stock rows". The forms
+    load the list through `fetchProducts` (`lib/client.ts` :764, `productSchema` passes unknown fields through).
+  - Effect: a product with stock rows and no mode takes 1.5 in every form with no field error. On the two invoice
+    pages the line is sent without `productId` (W1, FU-L-080), so the server cannot refuse it and part units of a
+    stock product are billed. In the composer and the quote panel the line carries `productId`, so the server refuses
+    it after Save with the whole-units message instead of the field error the form shows for an explicit mode.
+  - Who: any business that keeps stock for a product without choosing its mode; on main the product form shows such a
+    product as "Not set" (`products/product-form-modal.tsx` :694 to :704).
+- **Root cause.** The mode rule was centralised as a function on the server ("decided once, for everyone") but not
+  served as data, so a reader outside the server can only read the column the rule exists to interpret. Its census
+  covered the four server readers; the web readers were never listed. Two web files copy the rule from stock rows they
+  fetch separately (`store/components/launch-mode.tsx` :68, `store/storefront-counts.ts` :41) and the branch's new
+  reader does not copy it.
+- **Prior art inside.** `resolveInventoryMode` and `ownStockRows`; `CatalogService.projectAvailability`
+  (`catalog.service.ts` :279 to :295), which already resolves the mode with an own-stock count for the public list.
+- **Prior art outside.** A derived field is served beside the stored one rather than replacing it, so a form that
+  edits the stored value never writes the derived one back (the read model and write model separation; Fowler, "CQRS",
+  https://martinfowler.com/bliki/CQRS.html).
+- **Options.**
+  - (a) Overwrite `inventoryMode` in the list with the resolved mode, as the follow-up's title says. Rejected: the
+    product edit form round-trips the field (`commerce/hooks/use-products.ts` :183 loads it, the modal saves it), so
+    opening and saving a "Not set" product would store an explicit `tracked` the owner never chose.
+  - (b) Serve a derived `stockTracked: boolean` beside the stored `inventoryMode`, computed by `isStockTracked` with
+    the business's own stock count, in `listProducts` (both routes; the packet lists any other product read a line
+    form uses). The forms read `stockTracked`; the product form keeps reading `inventoryMode`.
+  - (c) Leave the list and have each form fetch stock rows (a fourth web copy of the rule).
+- **Recommendation:** option (b), as a new server packet 9, `PRODUCT-STOCK-TRACKED-FIELD`. The web half (one line in
+  `lineTakesWholeUnits`: `p.stockTracked === true || p.inventoryMode === "tracked"`) goes into packet 4, whose helper
+  lives in the same file. The two store copies may switch to the field later; they are not money paths and are not in
+  this packet.
+
+### 11.2 FU-L-083 (P2, web): tests for the live save paths, and an edit page that loads 2.5
+
+- **Which save paths are live.** Checked by import, on main, on the branch and at the M202 head:
+  - `quotes/quotes-panel.tsx` is **live**: `commerce/page.tsx` :47 imports it and :509 mounts it as the Quotes tab of
+    `/app/commerce` (MOUNT-QUOTES). Its other importer, `billing/billing-panel.tsx`, is dead (see the reconciliation).
+  - `finance/components/revenue-composer.tsx` is live: `commerce/page.tsx` :45 and :555.
+  - `invoices-panel.tsx` is dead and is left out, as the follow-up's title predates the reconciliation.
+  - Inside the composer, the invoice-update branch (branch :262) is unreachable: `editingInvoiceId` is set to an id
+    only by the dead `invoices-panel.tsx` (:996, :1101) and its own hook instance; the composer's hook only resets it.
+    Recorded for RND-B packet 4's census (an unreachable branch, not a file); the tests below cover the create branch.
+- **The live paths, and what DECIMALS-WEB's `invoice-form-quantity.test.tsx` already covers:**
+
+  | # | Path (branch lines) | Covered on the branch | Missing |
+  |---|---|---|---|
+  | P1 | New invoice page save (`invoices/new/page.tsx`) | IFQ-01, -02, -04, -05, -06 | none |
+  | P2 | Edit invoice page save (`invoices/[id]/edit/page.tsx`; load :94, :132 `String(item.quantity)`) | IFQ-03: loads 2, types 2.5 | load a stored 2.5, change only the notes, save: the PATCH carries 2.5 (main sends 2 through `parseInt`, :181) |
+  | P3 | Composer quote create (`revenue-composer.tsx` :141 to :199) | IFQ-08a, -08b | none |
+  | P4 | Composer invoice create (`revenue-composer.tsx` :227 to :284) | none | 2.5 sent as 2.5 (main :242 sends 2); a stock line with 1.5 sends nothing |
+  | P5 | Quote panel builder create (`quotes-panel.tsx` :497 to :555) | none (`quotes-panel.spec.tsx` covers bulk actions only) | 2.5 sent as 2.5 (main :520 sends 2) |
+  | P6 | Quote panel edit (`openEditQuote` :588 to :597, save :535) | none | load a stored 2.5, save unchanged: 2.5 and the line's `productId` sent (main sends 2) |
+  | P7 | Quote panel duplicate (`duplicateQuote` :676 to :689, then P5's save) | none | a duplicated 2.5 line is created as 2.5 (main sends 2) |
+  | P8 | Quote panel extend expiry (`handleExtendExpiry` :408 to :420, resends stored lines) | none | 2.5 and `productId` pass through unchanged (a pin: green on main too) |
+
+  The recurring panel is RND-E packet 2's.
+- **Root cause.** DECIMALS-WEB's tests were written per form file it changed, and the review counted the files, not
+  the save calls inside them: a form with three save paths (create, edit, duplicate) got one test or none. The
+  untouched-edit case is the one that loses data silently (an owner edits a note and the quantity is cut), and no test
+  loads a fractional quantity from the server.
+- **Prior art inside.** `invoice-form-quantity.test.tsx` (its `installServer`, `sentItems` and fixtures are reusable);
+  `quotes-panel.spec.tsx` (mounts the real panel with the real client and a stubbed fetch); the composer harness in
+  IFQ-08.
+- **Options.** (a) Fold the tests into packets 4 and 5, which rewrite these save paths. (b) A test-only packet that
+  lands before packets 4 and 5, so their refactors (the shared line helper, the tax default) run against pins that
+  already exist. (c) Leave them to the journeys (too coarse: a journey does not load a stored 2.5).
+- **Recommendation:** option (b), packet 8 `DOCUMENT-SAVE-PATH-PINS`. It touches test files only, so it overlaps no
+  write set. Its RED is recorded against main `dd6fdb05a` (P2, P4, P5, P6 and P7 fail there); at its own base, after
+  M202 merges DECIMALS-WEB, the cases are pins and the RETURN says so (P8 is a pin on both).
+
+### 11.3 Packets
+
+| # | Id | Lane | Size | Follow-ups | RED | GREEN |
+|---|---|---|---|---|---|---|
+| 8 | `DOCUMENT-SAVE-PATH-PINS` | web (tests only) | XS | FU-L-083 | Web unit, on main `dd6fdb05a`: P2 (edit page loads a stored 2.5, only the notes change, the PATCH carries 2), P4 (composer invoice create sends 2), P5 (quote panel create sends 2), P6 (quote panel edit of a stored 2.5 sends 2) and P7 (a duplicated 2.5 line is created as 2) fail. P8 (extend expiry passes 2.5 and `productId` through) passes on main and is recorded as a pin | All eight paths pinned on the branch base after M202: the quantity sent is the quantity stored or typed, a line's `productId` survives an edit, a stock line with 1.5 sends nothing. No test names `invoices-panel.tsx` or `billing-panel.tsx` |
+| 9 | `PRODUCT-STOCK-TRACKED-FIELD` | server | S | FU-L-082 | Integration (Postgres) through HTTP: `GET commerce/businesses/:b/products` and `GET catalog/businesses/:b/products` for a product with no mode and one own stock row expect `stockTracked: true`; on main the field is absent. Controls: no mode and no stock gives false; an explicit `untracked` with stock gives false; a stock row of another business on the product (D-137) gives false | Both list routes serve `stockTracked` from `isStockTracked` with an own-stock `_count`, in the one query (no extra round trip per product); `inventoryMode` is served as stored. Packet 4 then reads it: web unit, a product `{inventoryMode: null, stockTracked: true}` with 1.5 shows the whole-units field error and sends nothing |
+
+Changes to existing packets:
+- **Packet 4 (`INVOICE-LINE-PAYLOAD`)** gains the web half of FU-L-082 (`lineTakesWholeUnits` reads `stockTracked`) and
+  its RED case above. It depends on packet 9 for that case only; the `productId` cases do not wait for it.
+- **Packet 3 (`MONEY-MATHS-CENSUS`)** may report (not fail) web reads that decide stock tracking from `inventoryMode`
+  alone (on the branch: `document-amounts.ts` :168, `launch-mode.tsx` :68, `storefront-counts.ts` :41; the product
+  form's own reads are the owner's setting and are exempt). It becomes a failing rule only if the store copies move to
+  the field.
+
+### 11.4 Place in the ordering
+
+- Packet 7 first, as before.
+- Then wave M202 merges DECIMALS-WEB (PR #409).
+- Packet 8 next, before packets 2, 4 and 5: they rewrite the save paths it pins. It touches tests only, so it can
+  share a wave with packets 1 or 9.
+- Packet 9 after packet 7 and before packet 4 (packet 4's `stockTracked` case reads it). Server lane, so it can run
+  beside packets 1 and 8.
+- Then packets 2, 4 and 5 one after another, as before; packet 6 last.
+
+Proof level: unit (web, mocked fetch with the body checked against the server DTO's field list) for packet 8;
+integration on Postgres for packet 9. Rulings: D-13, D-137, D-166, D-388, D-392.
