@@ -9,16 +9,16 @@ Post-v1 plan: DRAFT with owner answers: cut on 2026-12-01; all 35 questions answ
 |---|---|---|---|---|---|---|
 | v1 (phases 0 to 5): V1-PLAN-RECUT | 396 | 570.5 | 291 | 0 | 105 | 75.7% |
 | Board follow-up rows outside the v1 plan | 254 | 233.5 | 119 | 10 | 125 | 48.2% |
-| Phase 6: H1, security remainder, core engines, the three-business beta | 142 | 228.5 | 4 | 3 | 135 | 0.9% |
-| Phase 7: governance and AI engines, KEY mission acceptance | 144 | 243.5 | 6 | 0 | 138 | 1.4% |
-| Phase 8: H2 kernels, H3 JARVIS and Loop 3, research waves | 140 | 253.5 | 5 | 5 | 130 | 1% |
-| **Whole programme** | 1076 | 1529.5 | 425 | 18 | 633 | 36.1% |
+| Phase 6: H1, security remainder, core engines, the three-business beta | 144 | 230.5 | 4 | 3 | 137 | 0.9% |
+| Phase 7: governance and AI engines, KEY mission acceptance | 146 | 243.5 | 6 | 0 | 140 | 1.4% |
+| Phase 8: H2 kernels, H3 JARVIS and Loop 3, research waves | 141 | 254.5 | 5 | 5 | 131 | 1% |
+| **Whole programme** | 1081 | 1532.5 | 425 | 18 | 638 | 36.1% |
 
-**Claimed done: 36.1% of points. Proven done: 22.5% of points.** Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed.
+**Claimed done: 36.1% of points. Proven done: 22.4% of points.** Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed.
 
 ## Post-v1 packets
 
-426 packets: 247 firm, 179 provisional (a decision or design packet must land first). 725.5 points at nominal size; 704 to 850.5 with the provisional ranges. 17 decision packets open; 35 owner questions listed in the plan file.
+431 packets: 252 firm, 179 provisional (a decision or design packet must land first). 728.5 points at nominal size; 707 to 853.5 with the provisional ranges. 20 decision packets open; 35 owner questions listed in the plan file.
 
 ## Limits
 

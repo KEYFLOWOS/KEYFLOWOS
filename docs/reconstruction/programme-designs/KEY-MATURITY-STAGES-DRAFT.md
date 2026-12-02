@@ -272,6 +272,8 @@ Today: Stage 1 in progress, not signed.
 
 ## 7. Judgement calls for the owner to check
 
+**Ruled 2026-12-02 (D-387): all as proposed below.** J8 is resolved by moving `S3-F-BETA-TENANT-FIXTURES` to phase 6. J9 was checked against main first: 2.7 is already done (P446), the model list and spend cap are board P441, and five items entered the plan as `KMS-*`.
+
 - **J1. The names and the cut are mine.** The owner's seven names were not found. If they exist, they replace these.
 - **J2. Today is placed below Stage 1.** The code does more than Stage 1 describes, but nothing above Stage 1 is proven with a real model, and Stage 1's own gates are not green. Also unverified: whether production sets `KEY_DISABLED` or leaves chat reachable with a provider key.
 - **J3. Per-business stages for 1 to 4, platform-wide for 5 to 7.** This lets the HVAC tenant reach Stage 3 while the two healthcare tenants wait for the health-data gate. The alternative is one stage for the whole product, set by the slowest tenant.

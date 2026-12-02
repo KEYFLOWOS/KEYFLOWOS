@@ -32,61 +32,61 @@
   {
    "key": "phase-6",
    "label": "Phase 6: H1, security remainder, core engines, the three-business beta",
-   "packets": 142,
-   "points": 228.5,
+   "packets": 144,
+   "points": 230.5,
    "done": 4,
    "done_points": 2,
    "in_progress": 3,
-   "todo": 135,
+   "todo": 137,
    "pct_done_by_points": 0.9
   },
   {
    "key": "phase-7",
    "label": "Phase 7: governance and AI engines, KEY mission acceptance",
-   "packets": 144,
+   "packets": 146,
    "points": 243.5,
    "done": 6,
    "done_points": 3.5,
    "in_progress": 0,
-   "todo": 138,
+   "todo": 140,
    "pct_done_by_points": 1.4
   },
   {
    "key": "phase-8",
    "label": "Phase 8: H2 kernels, H3 JARVIS and Loop 3, research waves",
-   "packets": 140,
-   "points": 253.5,
+   "packets": 141,
+   "points": 254.5,
    "done": 5,
    "done_points": 2.5,
    "in_progress": 5,
-   "todo": 130,
+   "todo": 131,
    "pct_done_by_points": 1
   }
  ],
  "total": {
-  "packets": 1076,
-  "points": 1529.5,
+  "packets": 1081,
+  "points": 1532.5,
   "done": 425,
   "done_points": 552.5,
   "in_progress": 18,
-  "todo": 633,
+  "todo": 638,
   "pct_done_by_points": 36.1
  },
  "proven": {
   "points": 344,
-  "pct_by_points": 22.5,
+  "pct_by_points": 22.4,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
  "post_v1": {
-  "packets": 426,
-  "firm": 247,
+  "packets": 431,
+  "firm": 252,
   "provisional": 179,
-  "points_nominal": 725.5,
+  "points_nominal": 728.5,
   "points_range": [
-   704,
-   850.5
+   707,
+   853.5
   ],
-  "decisions_open": 17,
+  "decisions_open": 20,
   "owner_questions": 35
  }
 }

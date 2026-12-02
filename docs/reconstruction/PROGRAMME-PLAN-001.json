@@ -4390,8 +4390,8 @@
   {
    "id": "S3-F-BETA-TENANT-FIXTURES",
    "title": "Three synthetic beta tenants on real Postgres as a shared integration fixture (two HEALTHCARE_STRICT, one STANDARD)",
-   "phase": 7,
-   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "phase": 6,
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
    "horizon": "H1",
    "parent": null,
    "engines": [
@@ -4421,7 +4421,8 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo"
+   "status": "todo",
+   "phase_reason": "Phase 6 (moved from 7 by D-387): KMA-01-HARNESS and KMA-MT-07-AUTHORITY are in phase 6 and need these fixtures, so Stage 2 can close at full proof."
   },
   {
    "id": "S3-HD-SCOPE-DECISION",
@@ -14864,7 +14865,7 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "A CI gate comparing the Prisma schema with the applied migrations on a fresh database, and a parity probe at start-up.",
+   "scope": "A CI gate comparing the Prisma schema with the applied migrations on a fresh database, and a parity probe at start-up. Narrowed (D-387 scan): deploy already runs prisma migrate diff (scripts/post-merge.sh); this packet is the CI check on a fresh database and the start-up probe only. Prisma cannot see the partial contact indexes; the gate must allow for them explicitly.",
    "definition_of_done": "RED: a schema change with no migration passes CI. GREEN: it fails, with the differing table named; main passes.",
    "proof_level": "L3",
    "confidence": "firm",
@@ -14918,7 +14919,7 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "A Settings switch, owner only, for the public listing flag ruled in D-376.",
+   "scope": "A Settings switch, owner only, for the public listing flag ruled in D-376. Widened (D-387 scan): the column and the read side exist (M177) but nothing writes it, so this includes the owner-only server write as well as the switch.",
    "definition_of_done": "Journey test: the owner turns listing off and the business leaves the public directory read; a non-owner cannot change it.",
    "proof_level": "L3",
    "confidence": "firm",
@@ -14999,7 +15000,7 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "A census of public reads by business and one rule: a deleted business answers the same not-found as an unknown one.",
+   "scope": "A census of public reads by business and one rule: a deleted business answers the same not-found as an unknown one. Narrowed (D-387 scan): 13 of 15 slug lookups already filter deleted businesses; this packet is the census plus the gaps it finds (known: site/intake.service.ts).",
    "definition_of_done": "Integration test listing every public route in the census; each answers the common not-found for a deleted business.",
    "proof_level": "L3",
    "confidence": "firm",
@@ -15045,7 +15046,7 @@
    "kernels": [],
    "kind": "build",
    "lane": "server",
-   "size": "M",
+   "size": "S",
    "priority": "P1",
    "depends_on": [],
    "decisions": [
@@ -15053,7 +15054,7 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "Each piece of advice the store shows the owner is traced to the data behind it; advice with no data source is removed or labelled.",
+   "scope": "Each piece of advice the store shows the owner is traced to the data behind it; advice with no data source is removed or labelled. Narrowed (D-387 scan): sample thresholds already exist in storefront-intelligence.service.ts. Start with a re-audit; build only what it finds.",
    "definition_of_done": "A table of every advice item with its data source, and tests that an item with no data is not shown.",
    "proof_level": "L3",
    "confidence": "firm",
@@ -15107,7 +15108,7 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "Stable keys for flow runs, one authority for OVERDUE, a durable delay and a job lease that survive a restart.",
+   "scope": "Stable keys for flow runs, one authority for OVERDUE, a durable delay and a job lease that survive a restart. Narrowed (D-387 scan): cron occurrences and plan-step claims are done. Scope is the Date.now flow-run key, the in-process delay in flow-runner, and a lease on ScheduledAgentJob.",
    "definition_of_done": "Real-database tests: two workers on one occurrence produce one run; a restart during a delay loses nothing.",
    "proof_level": "L3",
    "confidence": "firm",
@@ -15161,7 +15162,7 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "One record per provider event with received, processed and failed states; the legacy Stripe route joins it; replays are safe.",
+   "scope": "One record per provider event with received, processed and failed states; the legacy Stripe route joins it; replays are safe. Narrowed (D-387 scan): reuse the existing WebhookEvent dedup table; add processed and failed states, retry, and the legacy Stripe route.",
    "definition_of_done": "Real-database tests: a replayed event is processed once; a failed event can be retried; the legacy route writes the same record.",
    "proof_level": "L3",
    "confidence": "firm",
@@ -15242,7 +15243,7 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "The vitest 4 upgrade in waves of at most 50 files; board P400 is reference only.",
+   "scope": "The vitest 4 upgrade in waves of at most 50 files; board P400 is reference only. Sequenced after FU-VITEST-DECORATOR-METADATA (D-387 scan); main is on vitest 3.2.x so no critical advisory waits on this.",
    "definition_of_done": "The whole unit and integration suites pass on vitest 4 with no test weakened and no rise in the lint ceiling.",
    "proof_level": "L3",
    "confidence": "firm",
@@ -15269,7 +15270,7 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "Remove the dead billing stack and cockpit redirect stubs; each removal carries reachability proof.",
+   "scope": "Remove the dead billing stack and cockpit redirect stubs; each removal carries reachability proof. Narrowed (D-387 scan): only what remains after HARNESS-REMOVAL and P446 (M195).",
    "definition_of_done": "For each removed surface: no importer, no route, no stored link; the suites and the route census pass.",
    "proof_level": "L3",
    "confidence": "firm",
@@ -15462,8 +15463,142 @@
     "D-383"
    ],
    "existing_state": "not covered by any plan before D-386 (docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md section 3).",
-   "scope": "A design document for the three registers and how KEY reads and writes them.",
+   "scope": "A design document for the three registers and how KEY reads and writes them. Must reference S3-E6-REGISTER-DESIGN so two register kernels are not built (D-387 scan).",
    "definition_of_done": "The design is reviewed and names its build packets.",
+   "proof_level": "L1",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo"
+  },
+  {
+   "id": "KMS-OFF-SWITCH-TABLE",
+   "title": "One table of every way KEY can be switched off, and a check that fails on an unlisted switch",
+   "phase": 6,
+   "phase_reason": "Phase 6: gap named in programme-designs/KEY-MATURITY-STAGES-DRAFT.md section 7 (J9), confirmed by D-387 after a scan of main for existing work.",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": null,
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "depends_on": [],
+   "decisions": [
+    "D-387"
+   ],
+   "existing_state": "see scope: the scan of main at dd6fdb05a found the parts listed there already built.",
+   "scope": "The switches and their tests already exist (KEY_DISABLED, KEY_CRONS_DISABLED, the per-producer flags, DISABLE_SCHEDULERS, the clinical switch; scheduler-kill-switch.spec.ts, identity-me-key-disabled, key-off-nav). This packet adds only the single table and a census spec. It does not re-test switches already pinned. S3-E7-KILL-SWITCH-WIRING and RR-KEY-SAFE-MODE add their rows to it.",
+   "definition_of_done": "RED: a new off switch can be added with no row. GREEN: the census spec fails until the row and its test are named; main passes.",
+   "proof_level": "L3",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo"
+  },
+  {
+   "id": "KMS-BETA-CONFIRM-ONLY-CAP",
+   "title": "KEY never runs a write for a beta business without a person confirming",
+   "phase": 7,
+   "phase_reason": "Phase 7: gap named in programme-designs/KEY-MATURITY-STAGES-DRAFT.md section 7 (J9), confirmed by D-387 after a scan of main for existing work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H1",
+   "parent": null,
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "depends_on": [
+    "S3-E9-CAPABILITY-LADDER"
+   ],
+   "decisions": [
+    "D-387"
+   ],
+   "existing_state": "see scope: the scan of main at dd6fdb05a found the parts listed there already built.",
+   "scope": "A per-business ceiling in the oversight service: for a business marked beta, no tier auto-runs whatever the autonomy level, approved-tools list or maxAutoTier says. Built as the ceiling input of S3-E9-CAPABILITY-LADDER, not a second resolver.",
+   "definition_of_done": "RED: a beta business at autonomy level 4 auto-runs a tier-1 write. GREEN: it is held for confirmation; a non-beta business is unchanged.",
+   "proof_level": "L3",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo"
+  },
+  {
+   "id": "KMS-WATCHER-CEILING-RULING",
+   "title": "Ruling: watchers read and draft only (D-163 narrowed)",
+   "phase": 7,
+   "phase_reason": "Phase 7: gap named in programme-designs/KEY-MATURITY-STAGES-DRAFT.md section 7 (J9), confirmed by D-387 after a scan of main for existing work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H1",
+   "parent": null,
+   "engines": [],
+   "kernels": [],
+   "kind": "decision",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P2",
+   "depends_on": [],
+   "decisions": [
+    "D-387"
+   ],
+   "existing_state": "see scope: the scan of main at dd6fdb05a found the parts listed there already built.",
+   "scope": "Owner ruling that gates S3-E9-WATCHERS, which already holds the build. No build packet here.",
+   "definition_of_done": "Ruling on record.",
+   "proof_level": "L1",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo"
+  },
+  {
+   "id": "KMS-UNATTENDED-CLASSES",
+   "title": "The list of action classes KEY may run unattended",
+   "phase": 8,
+   "phase_reason": "Phase 8: gap named in programme-designs/KEY-MATURITY-STAGES-DRAFT.md section 7 (J9), confirmed by D-387 after a scan of main for existing work.",
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H2",
+   "parent": null,
+   "engines": [],
+   "kernels": [],
+   "kind": "decision",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P2",
+   "depends_on": [
+    "S3-E9-CAPABILITY-LADDER"
+   ],
+   "decisions": [
+    "D-387"
+   ],
+   "existing_state": "see scope: the scan of main at dd6fdb05a found the parts listed there already built.",
+   "scope": "Owner decision plus a small pinned list, using the effect-class vocabulary already in flow-tool-registry and the governed-capability registry from IA-012. Attached to S3-E9-CAPABILITY-LADDER; cut after IA-012 lands.",
+   "definition_of_done": "The list is ruled, pinned in one place, and a test fails when a class outside it auto-runs.",
+   "proof_level": "L1",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo"
+  },
+  {
+   "id": "KMS-VOICE-DISPOSITION-RULING",
+   "title": "Ruling: when phone and realtime voice return, and how they are metered",
+   "phase": 7,
+   "phase_reason": "Phase 7: gap named in programme-designs/KEY-MATURITY-STAGES-DRAFT.md section 7 (J9), confirmed by D-387 after a scan of main for existing work.",
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H1",
+   "parent": null,
+   "engines": [],
+   "kernels": [],
+   "kind": "decision",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P2",
+   "depends_on": [],
+   "decisions": [
+    "D-387"
+   ],
+   "existing_state": "see scope: the scan of main at dd6fdb05a found the parts listed there already built.",
+   "scope": "v1 is ruled (D-349 hidden, D-384 outbound calls off). This is the after-v1 ruling. Metering folds into board P443; the build is H2-L6-PATHWAY-PHONE-VOICE.",
+   "definition_of_done": "Ruling on record.",
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [],
