@@ -3,10 +3,14 @@
  *
  *   1. Census: every job in .github/workflows/*.yml that needs PowerShell
  *      (KF_REQUIRE_POWERSHELL at any level, a `shell: pwsh` step, a step that
- *      runs pwsh) and does not run on Windows provisions the pinned
+ *      runs pwsh, or a step that runs a suite whose PowerShell proofs fail
+ *      closed under CI=true, which every GitHub runner sets: see
+ *      CI_FAIL_CLOSED_SUITES) and does not run on Windows provisions the pinned
  *      PowerShell and asserts it before anything needs it
  *      (scripts/ci/pwsh-provision.mjs). The census cannot pass vacuously: it
- *      must find the two jobs this packet was cut for.
+ *      must find the jobs these packets were cut for (V1-FU-AUTOPILOT-CONTROL-ROOM
+ *      added autopilot#normalize-event, which runs the agent-control suite
+ *      under CI=true without KF_REQUIRE_POWERSHELL).
  *   2. The contract rejects each way found to fall back to the image's pwsh,
  *      or to install something unverified (negative controls on the real
  *      workflow text).
@@ -28,11 +32,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 import { PWSH_PIN, PROVISION_STEP, ASSERT_STEP, linuxPowerShellJobs, provisionProblems, isWindowsJob } from './pwsh-provision.mjs';
+import * as provision from './pwsh-provision.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKFLOWS = path.join(ROOT, '.github', 'workflows');
-/** The jobs this packet was cut for: each sets KF_REQUIRE_POWERSHELL=1 on ubuntu-latest. */
-const EXPECTED = ['agent-control-autopilot.yml#self-test', 'agent-control-worker-proof.yml#portable'];
+/**
+ * The jobs these packets were cut for, on ubuntu-latest: self-test and portable
+ * set KF_REQUIRE_POWERSHELL=1; normalize-event runs the agent-control suite,
+ * whose PowerShell proofs fail closed under CI=true (V1-FU-AUTOPILOT-CONTROL-ROOM).
+ */
+const EXPECTED = ['agent-control-autopilot.yml#normalize-event', 'agent-control-autopilot.yml#self-test', 'agent-control-worker-proof.yml#portable'];
+const AUTOPILOT = 'agent-control-autopilot.yml';
 const WORKER_PROOF = 'agent-control-worker-proof.yml';
 const GITHUB_BASH_ARGS = ['--noprofile', '--norc', '-e', '-o', 'pipefail'];
 
@@ -124,6 +134,10 @@ describe('PowerShell is provisioned on every Linux job that needs it (V1-FU-CI-P
       'shell: pwsh': job('    steps:\n      - shell: pwsh\n        run: Write-Host hi\n'),
       'runs pwsh': job('    steps:\n      - run: pwsh -NoProfile -File x.ps1\n'),
       'a matrix runner': `name: x\non: push\njobs:\n  j:\n    runs-on: \${{ matrix.os }}\n    steps:\n      - run: pwsh -File x.ps1\n`,
+      // CI=true (set on every GitHub runner) makes these suites fail closed without PowerShell.
+      'runs the agent-control suite': job('    steps:\n      - run: node --test scripts/agent-control/tests/*.spec.mjs\n'),
+      'runs one agent-control spec': job('    steps:\n      - name: proofs\n        run: |\n          set -e\n          node --test scripts/agent-control/tests/worker.spec.mjs\n'),
+      'runs the suite with CI set explicitly': job("    env:\n      CI: 'true'\n    steps:\n      - run: node --test scripts/agent-control/tests/events.spec.mjs scripts/ci/x.spec.mjs\n"),
     };
     for (const [how, text] of Object.entries(cases)) {
       const { problems, found } = census({ 'x.yml': text });
@@ -134,6 +148,31 @@ describe('PowerShell is provisioned on every Linux job that needs it (V1-FU-CI-P
     assert.deepEqual(census({ 'x.yml': windows }).found, [], 'a Windows job needs no provisioning');
     const none = job('    steps:\n      - run: node x.mjs\n');
     assert.deepEqual(census({ 'x.yml': none }).found, [], 'a job that never asks for PowerShell needs none');
+    const research = job('    steps:\n      - run: node --test scripts/agent-control/research/tests/*.spec.mjs\n');
+    assert.deepEqual(census({ 'x.yml': research }).found, [], 'the research specs are not the agent-control suite and need no PowerShell');
+    const ciOnly = job("    env:\n      CI: 'true'\n    steps:\n      - run: node x.mjs\n");
+    assert.deepEqual(census({ 'x.yml': ciOnly }).found, [], 'CI=true alone needs PowerShell only for a suite that fails closed on it');
+  });
+
+  it('every suite whose PowerShell proofs fail closed under CI is registered, so the census sees the jobs that run it', () => {
+    assert.ok(Array.isArray(provision.CI_FAIL_CLOSED_SUITES) && provision.CI_FAIL_CLOSED_SUITES.length > 0, 'CI_FAIL_CLOSED_SUITES must be exported');
+    // A source that fails closed on a missing PowerShell (it reads KF_REQUIRE_POWERSHELL or uses the
+    // agent-control PowerShell helper) is a suite a CI job needs PowerShell to run.
+    const tracked = spawnSync('git', ['ls-files', '-z', '--', '*.mjs', '*.js', '*.cjs'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\0').filter(Boolean);
+    const failClosed = tracked.filter((f) => !f.startsWith('scripts/ci/') && !f.includes('node_modules/'))
+      .filter((f) => /KF_REQUIRE_POWERSHELL|helpers\/powershell\.mjs/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+    assert.ok(failClosed.includes('scripts/agent-control/tests/worker.spec.mjs'), JSON.stringify(failClosed));
+    const unregistered = failClosed.filter((f) => !provision.CI_FAIL_CLOSED_SUITES.some((prefix) => f.startsWith(prefix)));
+    assert.deepEqual(unregistered, [], 'register the suite in CI_FAIL_CLOSED_SUITES (scripts/ci/pwsh-provision.mjs)');
+  });
+
+  it('negative control: normalize-event without its provisioning breaks the contract', () => {
+    const texts = realTexts();
+    const job = (t) => t.match(/\n {2}normalize-event:\n[\s\S]*?(?=\n {2}[a-z][\w-]*:\n)/)[0];
+    const mutated = texts[AUTOPILOT].replace(job(texts[AUTOPILOT]), job(texts[AUTOPILOT]).replace(/\n {6}- name: Provision PowerShell\n[\s\S]*?(?=\n {6}- )/, ''));
+    assert.notEqual(mutated, texts[AUTOPILOT], 'the mutation must apply to the real workflow');
+    const { problems } = census({ ...texts, [AUTOPILOT]: mutated });
+    assert.ok(problems.some((m) => /normalize-event: no "Provision PowerShell" step/.test(m)), JSON.stringify(problems));
   });
 });
 
