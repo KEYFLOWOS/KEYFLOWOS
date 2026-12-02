@@ -214,7 +214,7 @@ for (const [file, jobId] of EXPECTED.map((e) => e.split('#'))) {
       const other = runStep(step, sandbox({ pwsh: 'echo "PowerShell 7.4.0"' }));
       assert.notEqual(other.status, 0, other.out);
       assert.match(other.out, /PowerShell 7\.4\.0/);
-      assert.match(other.out, new RegExp(PWSH_PIN.version.replace(/\./g, '\\.')));
+      assert.ok(other.out.includes(PWSH_PIN.version), other.out);
       const missing = runStep(step, sandbox({}));
       assert.notEqual(missing.status, 0, missing.out);
       assert.match(missing.out, /pwsh/);
