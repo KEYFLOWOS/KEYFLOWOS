@@ -45,6 +45,7 @@
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,6 +66,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const SELF = 'scripts/ci/tenant-hardcode-census.spec.mjs';
 
 const TOKENS = businessTokens(ROOT);
+
+/** The census over the real repository, computed once and shared (GNT-R3-1). */
+const REPO = repoCensus(ROOT);
 
 function hitsOf(src, file = 'apps/server/src/modules/x/x.service.ts') {
   return scanSource(file, src, TOKENS);
@@ -794,5 +798,183 @@ describe('(round 3, FIX guards) controls for the round-3 changes', () => {
 describe('(round 3, GNT-R2-7) the known limits name a regex directly after `<`', () => {
   it('the header says a regex after `<` is read as division', () => {
     assert.match(CENSUS_HEADER, /after `<`/);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Round 4 (delta-3 reviews GNT-R3-1..3, GNT-R3D-1..4)
+
+/**
+ * The spec's OWN copy of the scan scope. It is written out here, not imported,
+ * so an edit to the scanner's EXT, ROOTS, EXCLUDE or isProductPath cannot
+ * narrow what this spec expects to be scanned.
+ */
+const SPEC_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|json)$/;
+const SPEC_ROOTS = [
+  /^apps\/[^/]+\/src\//,
+  /^packages\/[^/]+\/src\//,
+  /^apps\/server\/scripts\//,
+  /^apps\/server\/api\//,
+  /^apps\/web\/next\.config\.ts$/,
+  /^apps\/web\/sentry\.[a-z]+\.config\.ts$/,
+  /^apps\/web\/public\/.+\.js$/,
+];
+const SPEC_EXCLUDE = [
+  /\.(spec|test)\.[a-z]+$/,
+  /(^|\/)__(tests|fixtures|mocks)__\//,
+  /^apps\/web\/src\/test\//,
+  /^apps\/web\/src\/test-fixtures\//,
+];
+const specIsProduct = (p) => SPEC_EXT.test(p) && SPEC_ROOTS.some((r) => r.test(p)) && !SPEC_EXCLUDE.some((r) => r.test(p));
+
+function expectedProductFiles() {
+  const out = execFileSync('git', ['ls-files', '-z', 'apps', 'packages'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  return out.split('\0').filter(Boolean).filter(specIsProduct);
+}
+
+describe('(round 4, GNT-R3D-1) the scope check is exact and does not depend on the size of the repository', () => {
+  it('runCensus returns the files it scanned, imported ones included', () => {
+    const tree = {
+      'apps/web/src/lib/a.ts': "import { B } from '../test/b';\nexport const A = B;\n",
+      'apps/web/src/test/b.ts': 'export const B = 1;\n',
+      'apps/web/src/test/c.ts': 'export const C = 1;\n',
+      'apps/server/src/x.ts': 'export const X = 1;\n',
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+    assert.deepEqual(
+      [...(r.scannedFiles ?? [])].sort(),
+      ['apps/server/src/x.ts', 'apps/web/src/lib/a.ts', 'apps/web/src/test/b.ts'],
+    );
+  });
+
+  it("every tracked file the spec's own scope copy selects is scanned", () => {
+    const expected = expectedProductFiles();
+    assert.ok(expected.length > 1000, `expected ${expected.length}`);
+    const scanned = new Set(REPO.scannedFiles ?? []);
+    const missing = expected.filter((p) => !scanned.has(p));
+    assert.deepEqual(missing.slice(0, 20), [], `${missing.length} product file(s) not scanned: the scan scope was narrowed`);
+  });
+
+  it('there is no file-count window: SCANNED_FLOOR and its gate ledger are gone', async () => {
+    assert.equal(census.SCANNED_FLOOR, undefined, 'SCANNED_FLOOR still exported');
+    const { LEDGERS } = await import('../os/ledger-sizes.mjs');
+    assert.equal(
+      LEDGERS.find((l) => l.name === 'tenant.named_business_scan_floor'),
+      undefined,
+      'tenant.named_business_scan_floor still registered',
+    );
+  });
+});
+
+describe('(round 4, GNT-R3D-2) a regex written as a JS string, with its escapes doubled, is caught', () => {
+  for (const src of [
+    "const re = new RegExp('med\\\\sdomain');",
+    "const re = new RegExp('med\\\\s+domain', 'i');",
+    "const re = new RegExp('med\\\\W?domain');",
+    'const re = new RegExp(`caribbean\\\\s*hearing`);',
+  ]) {
+    it(`flags ${src}`, () => {
+      const { findings } = hitsOf(src);
+      assert.ok(
+        findings.some((f) => f.kind === 'string' && /^(med|caribbean)/.test(f.hit)),
+        `${src} should give a string finding; got ${JSON.stringify(findings)}`,
+      );
+    });
+  }
+});
+
+describe('(round 4, GNT-R3-3) `,`, `@` and URL-encoded characters separate a name in a string', () => {
+  for (const src of [
+    "const k = 'med,domain';",
+    "const k = 'med@domain';",
+    "const k = 'med%20domain';",
+    "const k = 'caribbean%2Dhearing';",
+  ]) {
+    it(`flags ${src}`, () => {
+      const { findings } = hitsOf(src);
+      assert.ok(
+        findings.some((f) => f.kind === 'string' && /^(med|caribbean) /.test(f.hit)),
+        `${src} should give a string finding naming the business; got ${JSON.stringify(findings)}`,
+      );
+    });
+  }
+});
+
+describe('(round 4, GNT-R3D-3) imports are resolved the way TypeScript and the workspace resolve them', () => {
+  const cases = [
+    [
+      'a `./x.js` specifier reaches `x.ts`',
+      {
+        'apps/server/src/a.ts': "import { X } from './__fixtures__/x.js';\nexport const A = X;\n",
+        'apps/server/src/__fixtures__/x.ts': "export const X = 'med-domain';\n",
+      },
+      'apps/server/src/__fixtures__/x.ts',
+    ],
+    [
+      'a `./x.js` specifier reaches `x.tsx`',
+      {
+        'apps/web/src/a.tsx': "import { X } from './__fixtures__/x.js';\nexport const A = X;\n",
+        'apps/web/src/__fixtures__/x.tsx': "export const X = 'med-domain';\n",
+      },
+      'apps/web/src/__fixtures__/x.tsx',
+    ],
+    [
+      'a directory reaches `index.jsx`',
+      {
+        'apps/web/src/a.tsx': "import X from './__fixtures__/d';\nexport const A = X;\n",
+        'apps/web/src/__fixtures__/d/index.jsx': "export default 'med-domain';\n",
+      },
+      'apps/web/src/__fixtures__/d/index.jsx',
+    ],
+    [
+      'a directory reaches `index.mjs`',
+      {
+        'apps/server/scripts/a.mjs': "import X from './__fixtures__/d';\nexport const A = X;\n",
+        'apps/server/scripts/__fixtures__/d/index.mjs': "export default 'med-domain';\n",
+      },
+      'apps/server/scripts/__fixtures__/d/index.mjs',
+    ],
+    [
+      'a `@keyflow/<pkg>/<path>` workspace import reaches `packages/<pkg>/src/<path>`',
+      {
+        'apps/server/src/a.ts': "import { H } from '@keyflow/shared/__fixtures__/h';\nexport const A = H;\n",
+        'packages/shared/src/__fixtures__/h.ts': "export const H = 'med-domain';\n",
+      },
+      'packages/shared/src/__fixtures__/h.ts',
+    ],
+  ];
+  for (const [name, tree, target] of cases) {
+    it(name, () => {
+      const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+      assert.deepEqual(
+        r.violations.map((f) => `${f.file}:${f.hit}`),
+        [`${target}:med-domain`],
+      );
+    });
+  }
+});
+
+const ALLOW_COMMENT = CENSUS_SRC.slice(CENSUS_SRC.indexOf('Named surfaces and known false positives'), CENSUS_SRC.indexOf('export const ALLOW ='));
+const DOC = fs.readFileSync(path.join(ROOT, 'docs', 'reconstruction', 'programme-designs', 'TENANT-NAMED-SURFACES.md'), 'utf8');
+
+describe('(round 4, GNT-R3D-4 / GNT-R3-2) the ALLOW comment and the doc name every move that review, not a ledger, protects', () => {
+  for (const [name, text] of [
+    ['the ALLOW comment', ALLOW_COMMENT],
+    ['TENANT-NAMED-SURFACES.md', DOC],
+  ]) {
+    it(`${name} names a hit moved between entries with both counts edited, and a re-pointed exact-file entry`, () => {
+      assert.match(text, /between (two )?entries[^.]*both counts/i);
+      assert.match(text, /re-?point/i);
+    });
+  }
+
+  it('the doc does not claim the scope cannot be narrowed, or a file-count window', () => {
+    assert.doesNotMatch(DOC, /cannot be narrowed without a spec change/);
+    assert.doesNotMatch(DOC, /within 5 files/);
+    assert.doesNotMatch(DOC, /scan_floor/);
   });
 });
