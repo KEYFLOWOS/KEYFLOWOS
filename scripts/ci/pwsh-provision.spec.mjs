@@ -156,7 +156,7 @@ function sandbox(stubs) {
   fs.mkdirSync(temp);
   for (const [name, body] of Object.entries(stubs)) fs.writeFileSync(path.join(bin, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
   // Only the stand-ins and the tools the steps use: the host's own curl, apt-get or pwsh must never be reached.
-  for (const tool of ['sha256sum', 'cat', 'printf', 'echo', 'test', 'tr', 'head']) {
+  for (const tool of ['sha256sum', 'env', 'cat', 'printf', 'echo', 'test', 'tr', 'head']) {
     const real = spawnSync('bash', ['-c', `command -v ${tool}`], { encoding: 'utf8' }).stdout.trim();
     if (real && real.startsWith('/')) fs.symlinkSync(real, path.join(bin, tool));
   }
@@ -172,10 +172,10 @@ function runStep(step, box, extraEnv = {}) {
   return { status: r.status, out: `${r.stdout}${r.stderr}`, calls };
 }
 
-// curl writes PAYLOAD to its --output; sudo runs its command; apt-get records its arguments.
+// curl writes PAYLOAD to its --output; sudo runs its command (VAR=value words included, as sudo does); apt-get records its arguments.
 const STUBS = {
   curl: 'out=""; while [ $# -gt 0 ]; do if [ "$1" = "--output" ] || [ "$1" = "-o" ]; then out="$2"; shift; fi; shift; done\nprintf \'%s\' "$PAYLOAD" > "$out"\necho "curl" >> "$CALLS"',
-  sudo: 'echo "sudo $*" >> "$CALLS"\n"$@"',
+  sudo: 'echo "sudo $*" >> "$CALLS"\nexec env "$@"',
   'apt-get': 'echo "apt-get $*" >> "$CALLS"',
 };
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
