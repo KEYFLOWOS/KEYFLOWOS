@@ -9,9 +9,11 @@ import {
   updateStoreOrderStatus,
   refundStoreOrder,
   completeStoreOrderOffline,
+  orderHasMoney,
   type StoreOrder,
 } from "@/lib/api/store";
 import { canCompleteOffline } from "./fulfillment-panel";
+import { MoneyWithheldNote } from "./money-withheld";
 import {
   Search,
   Filter,
@@ -32,8 +34,8 @@ interface OrderItem {
   id: string;
   name: string;
   quantity: number;
-  unitPrice: number;
-  total: number;
+  /** null when the server withheld the item's price (no revenue read). */
+  total: number | null;
 }
 
 interface Order {
@@ -43,7 +45,12 @@ interface Order {
   customerEmail: string;
   date: string;
   items: OrderItem[];
-  total: number;
+  /**
+   * FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): null, with moneyWithheld set, when the server served
+   * the order without its money and payment fields (a member without revenue read).
+   */
+  total: number | null;
+  moneyWithheld: boolean;
   status: OrderStatus;
   paymentMethod: string;
   /** The stored values the Complete offline rule reads (G6PUB-RC1-2). */
@@ -88,6 +95,7 @@ function statusFromApi(raw: string): OrderStatus {
 }
 
 function fromApi(o: StoreOrder): Order {
+  const hasMoney = orderHasMoney(o);
   return {
     id: o.id,
     ref: o.orderNumber,
@@ -98,10 +106,10 @@ function fromApi(o: StoreOrder): Order {
       id: i.id,
       name: i.name,
       quantity: i.quantity,
-      unitPrice: i.unitPrice,
-      total: i.total,
+      total: hasMoney && typeof i.total === "number" ? i.total : null,
     })),
-    total: o.total,
+    total: hasMoney ? o.total : null,
+    moneyWithheld: !hasMoney,
     status: statusFromApi(o.status),
     paymentMethod: o.paymentMethod ?? "—",
     apiStatus: o.status ?? "",
@@ -169,7 +177,9 @@ function OrderDetailSheet({
           <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Customer</h4>
           <p className="text-sm font-medium">{order.customerName}</p>
           <p className="text-xs text-muted-foreground">{order.customerEmail}</p>
-          <p className="text-xs text-muted-foreground">Payment: {order.paymentMethod}{order.paymentStatus ? ` · ${order.paymentStatus}` : ""}</p>
+          {!order.moneyWithheld && (
+            <p className="text-xs text-muted-foreground">Payment: {order.paymentMethod}{order.paymentStatus ? ` · ${order.paymentStatus}` : ""}</p>
+          )}
         </div>
 
         {/*
@@ -197,14 +207,20 @@ function OrderDetailSheet({
                   <span className="font-medium">{item.name}</span>
                   <span className="text-muted-foreground ml-1">× {item.quantity}</span>
                 </div>
-                <span className="font-semibold">${item.total.toFixed(2)}</span>
+                {item.total != null && <span className="font-semibold">${item.total.toFixed(2)}</span>}
               </div>
             ))}
           </div>
-          <div className="pt-2 flex items-center justify-between font-bold text-sm" style={{ borderTop: "1px solid hsl(var(--kf-border)/0.3)" }}>
-            <span>Total</span>
-            <span>${order.total.toFixed(2)}</span>
-          </div>
+          {order.total == null ? (
+            <div className="pt-2" style={{ borderTop: "1px solid hsl(var(--kf-border)/0.3)" }}>
+              <MoneyWithheldNote />
+            </div>
+          ) : (
+            <div className="pt-2 flex items-center justify-between font-bold text-sm" style={{ borderTop: "1px solid hsl(var(--kf-border)/0.3)" }}>
+              <span>Total</span>
+              <span>${order.total.toFixed(2)}</span>
+            </div>
+          )}
         </div>
 
         <div className="rounded-xl p-4 space-y-3" style={{ background: "hsl(var(--kf-muted)/0.08)", border: "1px solid hsl(var(--kf-border)/0.3)" }}>
@@ -457,6 +473,8 @@ export function OrdersPanel() {
         </motion.div>
       )}
 
+      {orders.some((o) => o.moneyWithheld) && <MoneyWithheldNote />}
+
       <div className="space-y-2">
         {loading ? (
           <div className="rounded-xl p-8 text-center" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
@@ -496,10 +514,12 @@ export function OrdersPanel() {
                   <span>{new Date(order.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                 </div>
               </div>
-              <div className="text-right flex-shrink-0">
-                <p className="text-sm font-bold">${order.total.toFixed(2)}</p>
-                <p className="text-[10px] text-muted-foreground">{order.paymentMethod}</p>
-              </div>
+              {order.total != null && (
+                <div className="text-right flex-shrink-0">
+                  <p className="text-sm font-bold">${order.total.toFixed(2)}</p>
+                  <p className="text-[10px] text-muted-foreground">{order.paymentMethod}</p>
+                </div>
+              )}
               <ChevronRight className="w-4 h-4 text-muted-foreground/30 flex-shrink-0" />
             </motion.button>
           ))
