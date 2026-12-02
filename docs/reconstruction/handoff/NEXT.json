@@ -34,7 +34,7 @@
      "id": "W11-WEB-INVENTORY-REFUSALS",
      "priority": "P1",
      "stage": "review",
-     "next_action": "two independent reviews running"
+     "next_action": "correctness review running; then the next Claude wave"
     }
    ],
    "blocked": []
@@ -148,7 +148,6 @@
    "OQ-DISCLOSURE-BATCH3",
    "OQ-RENAME-CONTINENTAL-OPS",
    "OQ-S0-SEC-LANE-MOOT",
-   "OQ-STATE-05",
    "OQ-STATE-06",
    "OQ-STATE-07",
    "OQ-STATE-08",
@@ -359,7 +358,7 @@
     "lane": "server",
     "priority": "P0",
     "source": "follow-up",
-    "title": "SWP-CENSUS-MARKETPLACE: createPurchaseOrder has no module scope; any member can create a purchase order; refresh stale census rows (phase 1 batch 2)"
+    "title": "SWP-CENSUS-MARKETPLACE: createPurchaseOrder has no module scope; any member can create a purchase order; refresh stale census rows (phase 1 batch 2) Also the list route: any member reads every order with supplier contacts and prices (W11 review IWR-D1); BUG-057 server remainder"
    },
    {
     "id": "FU-L-014",
@@ -386,7 +385,7 @@
  },
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 43,
-  "owner_open": 40
+  "follow_ups_todo": 47,
+  "owner_open": 39
  }
 }

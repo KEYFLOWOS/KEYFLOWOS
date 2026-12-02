@@ -309,10 +309,11 @@
    "evidence": [
     "RED 8fbed75b4",
     "FIX a6e4efb87",
-    "web unit 560 files / 6113 tests pass"
+    "web unit 560 files / 6113 tests pass",
+    "design review CONFIRMED (BUG-057 web side only; server, Purchasing menu and KEY tools are separate rows)"
    ],
    "blocked_by": [],
-   "next_action": "two independent reviews running",
+   "next_action": "correctness review running; then the next Claude wave",
    "since": "2026-12-02"
   },
   {
@@ -727,7 +728,7 @@
   },
   {
    "id": "FU-L-042",
-   "title": "SWP-CENSUS-MARKETPLACE: createPurchaseOrder has no module scope; any member can create a purchase order; refresh stale census rows (phase 1 batch 2)",
+   "title": "SWP-CENSUS-MARKETPLACE: createPurchaseOrder has no module scope; any member can create a purchase order; refresh stale census rows (phase 1 batch 2) Also the list route: any member reads every order with supplier contacts and prices (W11 review IWR-D1); BUG-057 server remainder",
    "lane": "server",
    "size": "S",
    "priority": "P0",
@@ -741,6 +742,42 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-044",
+   "title": "Purchasing (/app/procurement) menu and pages ungated when procurement is hidden: NAV-B-HIDE gates them with the same switch (W11 review IWR-D2)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-045",
+   "title": "KEY purchase-order tools still offered in v1 (KEY-TOOL-DOMAIN-HIDE, W11 review IWR-D3)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P1",
+   "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-046",
+   "title": "Inventory adjust refusal uses the raw toast: move to showRefusal and update WEB-INV-01 (W11 review IWR-D4)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-047",
+   "title": "NEXT_PUBLIC_FF_PROCUREMENT missing from turbo.json web#build.env and .env.example; derive useModuleVisible's key type from V1HiddenModuleKey (W11 review IWR-D6)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
    "status": "todo"
   }
  ],
@@ -809,7 +846,8 @@
    "default": "not until asked.",
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
-   "status": "open"
+   "status": "answered",
+   "answer": "yes: D-392 (owner 2026-12-02, \"end to end deterministic... 100% no fake green\")"
   },
   {
    "id": "OQ-STATE-06",
