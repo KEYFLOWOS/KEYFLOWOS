@@ -19,7 +19,7 @@ Gaps in this record:
 
 1. **Why 72 failures went unnoticed.** `e2e-live.yml` runs on push to main, on a nightly schedule and by hand. It
    never runs on a pull request or in the merge queue. Its job is not in `ci-cd.yml`'s `ci-verdict` `needs:` list
-   (`ci-cd.yml:1019`). `main-red-alert.yml` listens only to the "CI/CD Pipeline" workflow. So a red journey never
+   (`ci-cd.yml:1023-1026`). `main-red-alert.yml` listens only to the "CI/CD Pipeline" workflow. So a red journey never
    blocks a merge and never opens the main-red issue. P287 removed `continue-on-error`, which made the step red, but red
    only after the merge. The journeys README still describes the step as "a RED report ... continues on error" and
    says the workflow runs on "manual dispatch" (`apps/web/e2e/journeys/README.md`, "Running it"), so the documents
@@ -32,7 +32,9 @@ Gaps in this record:
    (c) `status.mjs` counted lane-both packets done from one side (VAT-BASICS, CLAIM-LOOP). D-392 rule (1) already
    addresses (c).
 3. **The track tension resolves mostly in favour of the rulings, with two corrections.** D-263 (2026-11-24)
-   moved journeys G and L to the follow-on track, and D-344 (2026-11-30) confirmed it. GATE-JOURNEY-RUN's definition
+   moved journeys G and L to the follow-on track, and D-378 (2026-11-30, after D-315 and D-331) set the phase order
+   that puts "4 v1 gates" before "5 follow-on" (D-344 only keeps v1 unchanged against the KEY pivot, so it is
+   background here). GATE-JOURNEY-RUN's definition
    of done already limits the launch gate to A to F and H to J, plus the G/K/L steps that launch-track packets cover.
    So journeys G and L do not over-reach: they are follow-on journeys, and their specs stay as they are (D-368: no
    spec relaxed). What over-reaches is the CI step, which runs follow-on steps under the same "required" verdict as
@@ -43,17 +45,27 @@ Gaps in this record:
      `/book/<slug>`, journey F's booking flow.
    - **SWP-STORE-FRAME: move to launch.** `X-Frame-Options: DENY` on every route blanks Your page's preview for every
      business, and blocks the booking widget that D-186 allows other sites to embed.
-   - **QUICK-SALE-WEB and SALES-ORDERS-TAB: keep on follow-on.** D-263 names them, and WEDGE-HIDE-STORE hides them.
-     Nothing in a launch journey needs them.
-4. **One real contradiction needs a ruling.** D-315, D-321 and D-331(4) (2026-11-27/28) make "every journey step in
-   P247", G steps included, launch-blocking and a condition of the redeploy. D-263 and D-344 put G and L after launch.
-   Section 5, OQ-JRN-01.
-5. **A money-correctness defect not in the report's cluster list.** The web never sends `cancelledBy`
-   (`apps/web/src/lib/client.ts:4033-4039`), and the server reads a missing initiator as a customer cancel
-   (`bookings.controller.ts:133`, D-65). So every Cancel the owner presses in the app records a customer cancel and
-   forfeits a paid deposit (`bookings.service.ts:668`), even when the business cancelled. F7e fails on this. Under
-   V1-84 the deposit should stay paid. SWP-CALENDAR-TRUTH should carry the fix (section 3.3) and be raised from P2 to
-   P0.
+   - **QUICK-SALE-WEB and SALES-ORDERS-TAB: keep on follow-on for the v1 wedge.** D-263 names them, and
+     WEDGE-HIDE-STORE hides them. Nothing in a launch journey needs them. They are, however, a healthcare-beta MUST
+     under D-393 and D-385(6) (workflow WF-CHS-03, counter sale from stock), whatever their v1 track (section 3.7).
+4. **One real contradiction needs a ruling.** D-315(2) and D-331(4) (2026-11-27/28) make failures present on main,
+   G steps included (P247 is "launch-track, D-315" and lists G1, G3, G4, G7, G8 and G9), launch-track and blocking.
+   D-263 and D-378 put G and L after launch. D-321's redeploy condition no longer applies: D-341 amended it and D-370
+   ruled to deploy once M158 merges. Section 5, OQ-JRN-01.
+5. **Two booking-record defects not in the report's cluster list.**
+   - The web never sends `cancelledBy` (`apps/web/src/lib/client.ts:4033-4039`), and the server reads a missing
+     initiator as a customer cancel (`bookings.controller.ts:133`, D-65). So a Cancel the owner presses in the app on a
+     booking that holds a paid deposit is recorded as a customer cancel, and the deposit is marked forfeited
+     (`bookings.service.ts:668`), even when the business cancelled. No money moves either way: the deposit invoice
+     stays PAID and no refund, credit note or posting is written (D-26). What is wrong is the record: a final
+     `DEPOSIT_FORFEITED` status where V1-84 wants `DEPOSIT_PAID`. Cancel is offered only from today's strip, so this is
+     limited to cancels of today's bookings that hold a paid deposit; how often it happens in production is not known
+     from the repository. F7e fails on this. SWP-CALENDAR-TRUTH should carry the web fix (section 3.3) and be raised
+     from P2 to P0.
+   - **SEC-GJ-2.** The forfeit path logs a contact event type that is not canonical, so the request answers 400 after
+     the cancel has committed, and the `booking.cancelled` follow-ups (customer notice, calendar sync, waitlist offer)
+     never run. This needs a P0 server packet, BOOKING-FORFEIT-EVENT (section 3.3a), which SWP-CALENDAR-TRUTH depends
+     on: without it F7c cannot go green.
 
 ## 1. The guard for the class (recommended first)
 
@@ -87,9 +99,23 @@ A spec, `scripts/agent-memory/tests/journey-step-census.spec.mjs`, runs in CI wi
 4. a packet in `V1-PLAN-RECUT.json` has no `track`. 87 packets have none today, including GATE-JOURNEYS-A-F,
    GATE-JOURNEYS-G-L and SWP-LAYERS.
 
+Rule 3 needs a written mapping from file path to route (for example `apps/web/src/app/book/[slug]/**` to
+`/book/<slug>`); the packet's definition of done names that mapping and where it lives.
+
 `status.mjs` gets one more rule, as an extension of D-392 rule (1). A packet is not counted done while a census step
-it owns is red at the latest recorded e2e-live run on main. This would have kept SWP-SERVICE-DEPOSIT and CATALOG-1
-(B and F red) and VAT-BASICS and CLAIM-LOOP (E4, H3 red) out of "done".
+it owns is red at the latest recorded e2e-live run on main. The per-step result needs a deterministic source, because
+the journeys step's reporter is `github` plus `list` only (`playwright.config.ts:102`) and no machine-readable
+per-step result is uploaded today:
+
+- the journeys step adds a JSON or JUnit reporter (`--reporter` is allowed by `ALLOWED_PLAYWRIGHT_VALUE_FLAGS`,
+  `scripts/ci/playwright-spec-census.mjs:113-123`) and uploads the report;
+- a script reads that report and writes `state_on_main` (with the run's job id) into the census file, which is
+  committed;
+- `status.mjs` reads only the committed census and never fetches CI itself.
+
+On main at `dd6fdb05a`, this rule would have kept SWP-SERVICE-DEPOSIT and CATALOG-1 (B and F red) and VAT-BASICS and
+CLAIM-LOOP (E4, H3 red) out of "done". (On the docs branch, CATALOG-1, VAT-BASICS and CLAIM-LOOP already read
+`in-progress` through D-392's V1-VERIFICATION.)
 
 This packet also closes **FU-L-029**:
 
@@ -99,21 +125,32 @@ This packet also closes **FU-L-029**:
 
 ### G2. E2E-LIVE-VISIBLE (FU-L-067 refined; lane gate, size S, P0)
 
-- `main-red-alert.yml` also listens to `workflow_run` of "E2E Live (Release 0 journey)" on main. A red push opens or
-  updates the blocking issue, as it does for CI/CD.
+- `main-red-alert.yml` also listens to `workflow_run` of "E2E Live (Release 0 journey)" on main, but it alerts only on
+  newly red steps: it diffs the run's per-step results (G1's report) against the census and opens or updates the
+  blocking issue only when a step the census records as green is red, or when a red step has no owner. It does not read
+  the workflow conclusion: the journeys are red on every push today (65 to 83, report Appendix D), so alerting on the
+  conclusion would keep the issue open and commented on every push and bring back the background noise.
+  `main-red-alert.spec.mjs` ([P289-01]) pins the current trigger and is updated in the same packet.
 - Bring `apps/web/e2e/journeys/README.md` in line with the workflow: the triggers (push to main, nightly, dispatch)
   and the journeys step being required.
-- Release 0 prefix collision (R0-A, part of FU-L-065): add `--workers=1` to the Release 0 step only
-  (`e2e-live.yml:216`). This removes the parallel phone/desktop start without editing `release0-live.spec.ts`, which
-  runs unedited as closedBy evidence. No Release 0 evidence ruling is needed. The cost is about one minute: the step
-  took 49 s on 2 workers in job 143116828265.
+- Release 0 prefix collision (R0-A, part of FU-L-065): add `--workers=1` to both Release 0 steps, in the journeys
+  job (`e2e-live.yml:216`) and in the ai-on job (`e2e-live.yml:411`). This removes the parallel phone/desktop start
+  without editing `release0-live.spec.ts`, which runs unedited as closedBy evidence (`RUN` has no worker index,
+  `release0-live.spec.ts:75`). No Release 0 evidence ruling is needed. `--workers` is allowed by the workflow
+  validator, and `playwright-spec-census-r2.spec.mjs:223` fixes the exact command string in a fixture, so that fixture
+  is updated to match. The cost is about one minute: the step took 49 s on 2 workers in job 143116828265.
 - **The merge gate.** Run the journeys on `merge_group` too, sharded (`--shard`, 4 shards per variant). The full run
   took 31 min on one job at `dd6fdb05a`, and failing tests pad that with timeouts. The check is a ratchet against the
   census, with an honest name: "no journey step regressed". It fails when a step the census records as green is red,
   or when a red step has no open owner. It passes when only steps the census records as red, each owned by an open
   packet, are red. When a red step turns green, the census row must flip in the same PR (`--last-failed` style
   diff), so nothing passes silently. Because the known-red list is an exemption list, D-331(3) needs a ruling first
-  (OQ-JRN-02). Until that ruling, only the first two bullets ship.
+  (OQ-JRN-02). Until that ruling, only the first three bullets ship. The ratchet then also needs:
+  - `--shard` added to the workflow validator's allowlist;
+  - `merge_group` accepted by the trigger checks (`playwright-spec-census.mjs:850-905`);
+  - the check added to the repository ruleset's required checks (D-332);
+  - the sharded run (a 31-minute single job split 4 ways, plus the build) fitting the merge queue's 90-minute check
+    timeout.
 - FU-L-067's original end state is unchanged. Once every launch-covered step is green, the launch journeys become a
   plain required check with no ratchet, and the census rows for follow-on steps stay as the follow-on plan.
 
@@ -128,8 +165,9 @@ Prior art outside the repo:
 
 ### G3. The fixed-sleep ratchet (inside JOURNEY-SPEC-RACES, section 3.2)
 
-A census spec counts `settle(` and `waitForTimeout` calls in `apps/web/e2e/journeys`. The count is 88 today. The spec
-fails when the count rises, and fails on any `expect(page.url())` or `expect(await x.count())` read straight after an
+A census spec counts fixed sleeps in `apps/web/e2e/journeys`, with two baselines on main: 88 `settle(` call sites
+(89 occurrences, less the definition at `journey-helpers.ts:856`) and 30 `waitForTimeout(` calls outside the `settle`
+helper (31 occurrences in all). The spec fails when either count rises, and fails on any `expect(page.url())` or `expect(await x.count())` read straight after an
 action. This follows Playwright's guidance on web-first assertions and against `waitForTimeout`
 (https://playwright.dev/docs/best-practices, https://playwright.dev/docs/test-assertions). The rules match
 `eslint-plugin-playwright`'s `no-wait-for-timeout` and `prefer-web-first-assertions`. That plugin is not a dependency
@@ -143,7 +181,7 @@ on the launch track under D-263.
 | Cluster | Steps (CI fails) | Journey track | Owner (recommended) | Owner's track | Record |
 |---|---|---|---|---|---|
 | C1 quick sale | L1-L7 (13) | follow-on | QUICK-SALE-WEB | follow-on (keep) | here, 3.7 |
-| C2 Schedule drawer | F6, F7a-e (12) | launch | SWP-CALENDAR-TRUTH (scope refined, P2 to P0) | launch | here, 3.3 |
+| C2 Schedule drawer | F6, F7a-e (12) | launch | SWP-CALENDAR-TRUTH (scope refined, P2 to P0), after BOOKING-FORFEIT-EVENT | launch | here, 3.3, 3.3a |
 | C3 store polish | G1, G3, G8 (6) | follow-on journey, launch surface | SWP-STORE-PUBLIC-POLISH (plus G1 stock state) | **follow-on to launch** | here, 3.5 |
 | C4 catalog | B1, B2, B3 (6) | launch | CATALOG-GAPS (FU-L-064) | launch | RND-E-MONEY-MATHS |
 | C5 Money Overview | H1, I4 (4) | launch | MONEY-OVERVIEW-OWED (FU-L-060) | launch | RND-A-ACCESS-SIGHT |
@@ -175,21 +213,25 @@ a launch step whose owner is TODAY-AGGREGATE. The step does not need SALES-ORDER
 - `apps/web/src/app/book/[slug]/components/checkout-flow.tsx:81-85` has a fixed list (WiPay, PayPal, Cash), and
   `:111-114` filters only WiPay and PayPal. Cash is always offered, and Bank transfer never is.
 - Getting paid writes `metaData.cashEnabled` / `bankTransferEnabled` (`settings/business/payments-tab.tsx:502-508,
-  536-542`). The only reader is the Today setup tick (`business-command-center/today.service.ts:207`).
-- The server's method gate accepts CASH unconditionally (`payments/storefront-checkout-methods.ts`,
+  536-542`). The Today setup tick reads them (`business-command-center/today.service.ts:204-218`,
+  `hasConfiguredPaymentMethod`), together with the gateway credentials and `paymentConfig`; that combined read is the
+  right model for the shared reader.
+- The server's method gate accepts CASH and MANUAL unconditionally (`payments/storefront-checkout-methods.ts`,
   `STOREFRONT_CHECKOUT_METHODS`; `bookings.controller.ts:316-330`). Hiding Cash in the web alone would leave a direct
-  POST able to choose it.
-- A second, dead vocabulary exists. `commerce/store-readiness.service.ts:275-277` reads
-  `metaData.paymentConfig.{cash,bankTransfer}.enabled`, which nothing in `apps/web` or `apps/server` writes, so store
-  readiness can never see an offline method.
+  POST able to choose CASH or MANUAL.
+- A second, dead vocabulary exists. `commerce/store-readiness.service.ts:275-277` reads only
+  `metaData.paymentConfig.{wipay,paypal,googlepay,cash,bankTransfer}.enabled`, which nothing in `apps/web` or
+  `apps/server` writes (the only other mention is a test fixture). So store readiness can never see any payment method,
+  online or offline. Its `no-payment` check is a blocker ("Customers cannot pay"), so it fails for every business,
+  including one with WiPay or PayPal set up, and it shows on Your page (the readiness checklist).
 - F3 (launch) and G4 (follow-on) fail on both projects.
 
 **Who it affects.** Customers of every business on the booking page. A bank-transfer-only business cannot be paid by
 bank transfer online, and cash is offered after the owner turned it off.
 
 **Root cause.** W11-STOREFRONT-PAYPAL-LIST scoped "Cash is always offered" as a packet decision; no owner ruling says
-it. No packet owned "Getting paid drives checkout". Three readers of one setting were written separately, one of them
-on a key nobody writes.
+it. No packet owned "Getting paid drives checkout". Several readers of one setting were written separately, one of
+them (store readiness) on a key nobody writes.
 
 **Prior art in the repo.**
 
@@ -212,10 +254,11 @@ Value), and a refusal names the problem in text (3.3.1 Error Identification), ht
 
 1. Web only: read `metaData` from the public business payload in `checkout-flow.tsx`. This is cheap, but the server
    still takes CASH when it is off, and the settings logic is written a fourth time.
-2. Both lanes, one reader. A shared `gettingPaidMethods(metaData)` in `packages/shared` is used by the gateway list
-   (which adds `cash` and `bankTransfer`), by the storefront and booking method gates (BANK_TRANSFER joins the offline
-   methods, and CASH or BANK_TRANSFER is refused when off), by the web checkout, by the Today tick and by store
-   readiness (the dead `paymentConfig` read is replaced).
+2. Both lanes, one reader. A shared `gettingPaidMethods(metaData)` in `packages/shared` covers every method: the
+   gateways (WiPay and PayPal, from their credentials) as well as cash and bank transfer. It is used by the gateway
+   list (which adds `cash` and `bankTransfer`), by the storefront and booking method gates (BANK_TRANSFER joins the
+   offline methods, and CASH, MANUAL or BANK_TRANSFER is refused when its method is off), by the web checkout, by the
+   Today tick and by store readiness (the dead `paymentConfig` read is replaced).
 3. Option 2 plus a stored typed settings table. That belongs to D-381's "engine records move to tables" and is too
    large for this gap.
 
@@ -224,8 +267,10 @@ size **M**, P0, launch.
 
 - RED:
   - a server unit test: the gateway list for a business with `cashEnabled:false, bankTransferEnabled:true` carries
-    `bankTransfer` and not `cash`, and the public checkout with CASH is refused 400 `PAYMENT_METHOD_NOT_OFFERED`
-    before any write;
+    `bankTransfer` and not `cash`, and the public checkout with CASH, or with MANUAL, is refused 400
+    `PAYMENT_METHOD_NOT_OFFERED` before any write;
+  - a server unit test: store readiness for a business with WiPay credentials, or with cash on, does not raise the
+    `no-payment` blocker;
   - a real-DB integration test of the same refusal on the public booking route;
   - web `paymentMethodsFor` tests: bank transfer is offered and shows the bank name and account, and cash is hidden
     when off;
@@ -270,7 +315,7 @@ its best-practices page against `waitForTimeout`.
 - RED: run the journeys under load, either with two runs in parallel or with `stress` (the report's method). I3, H9
   and the local list fail. The ratchet spec fails on a new `settle(` call.
 - GREEN: the same load run shows none of these reads failing. The viewport loop is gone and the case runs once per
-  project. The ratchet sits at or below 88.
+  project. The ratchet sits at or below both baselines (88 `settle(` call sites, 30 other `waitForTimeout(` calls).
 - This does not weaken anything. Each assertion keeps its expected value and gains a retry window, so D-368 ("no
   journey spec is relaxed") holds and no ruling is needed. FU-L-065's "needs owner ruling" is no longer needed,
   because the Release 0 part moves to the workflow (G2).
@@ -286,13 +331,19 @@ its best-practices page against `waitForTimeout`.
 - `BookingDetailDrawer` (`bookings/components/booking-detail-drawer.tsx:625-665`) has Confirm, Complete and Cancel,
   but no No-show and no "who cancelled". It is reached only from `TodayStrip` (`bookings/page.tsx:792, 948`).
 - `updateBookingStatus` in the web sends `{ status }` only (`lib/client.ts:4033-4039`). The server defaults a missing
-  initiator to `'CUSTOMER'` (`bookings.controller.ts:133`, D-65), and a customer cancel forfeits a paid deposit
-  (`bookings.service.ts:668`).
+  initiator to `'CUSTOMER'` (`bookings.controller.ts:133`, D-65), and a customer cancel marks a paid deposit forfeited
+  (`bookings.service.ts:668`). The forfeit (`forfeitPaidDeposit`, `:814-860`, D-26) moves no money: the deposit
+  invoice stays PAID and no refund, credit note or posting is written. It sets `Booking.paymentStatus` to
+  `DEPOSIT_FORFEITED`, which is final ("a forfeit is never re-derived"), where V1-84 wants `DEPOSIT_PAID`. No web
+  screen reads that status, so the owner does not see it, but every later reader, and any refund the owner makes by
+  hand, starts from a wrong record.
+- The same forfeit then answers 400 after the cancel commits (SEC-GJ-2, section 3.3a).
 - F6 and F7a to F7e fail on both projects (12).
 
 **Who it affects.** Every owner. A booking not on today's strip can't be confirmed, completed, cancelled or marked
-no-show from Schedule, and its drawer shows raw ids (BUG-120). Every owner cancel forfeits the customer's paid
-deposit.
+no-show from Schedule, and its drawer shows raw ids (BUG-120). Cancel exists only in `BookingDetailDrawer` (for
+PENDING and CONFIRMED), which opens only from today's strip, so the wrong forfeit record is limited to cancels of
+today's bookings that hold a paid deposit. How often that happens in production cannot be read from the repository.
 
 **Root cause.**
 
@@ -322,7 +373,8 @@ deposit.
 3. Option 2 plus a server change that makes `cancelledBy` required. That would break older callers and reverse D-65,
    so it needs a ruling and is not recommended.
 
-**Recommendation: option 2.** Lane web, size M, **P0**, launch.
+**Recommendation: option 2.** Lane web, size M, **P0**, launch. Depends on BOOKING-FORFEIT-EVENT (section 3.3a);
+if that server fix is not landed first, this packet becomes lane both and carries it.
 
 - RED:
   - a web test: clicking a BOOKING event in `MasterCalendar` scoped to BOOKINGS opens a drawer with the customer's
@@ -334,7 +386,44 @@ deposit.
 - GREEN: those pass, and `e2e/calendar-event-drawer.spec.ts` stays green.
 - Dependency: either land W11-WEB-INVENTORY-REFUSALS first (S, launch, every dependency done), or let whichever lands
   first create `module-visibility.ts`. The dependency should not hold a P0.
-- Turns green: **12**.
+- Turns green: **12**, with BOOKING-FORFEIT-EVENT landed (F7c cannot go green without it).
+
+### 3.3a SEC-GJ-2 BOOKING-FORFEIT-EVENT (new, P0): a deposit forfeit fails the cancel after it commits
+
+**Evidence.**
+
+- `forfeitPaidDeposit` logs a contact event of type `booking.deposit_forfeited` (`bookings.service.ts:855`). That
+  type is not in `CONTACT_EVENT_TYPES` (`packages/shared/src/contact-events.ts:86-100`, `delivery_operations`) and has
+  no legacy alias.
+- `crm-timeline.service.ts:329-340` throws `BadRequestException('Unknown ContactEvent type ...')`, reached through
+  `CrmService.logContactEvent` (`crm.service.ts:3097`).
+- So the booking commits CANCELLED and DEPOSIT_FORFEITED, and then the request answers 400. The `booking.cancelled`
+  emit and timeline row that follow (`bookings.service.ts` around :725-740) never run. Its listeners include the
+  customer notification (`flow.listener.ts:473-477`), the calendar sync (`calendar/listeners/bookings.listener.ts:29`)
+  and the waitlist offer (`booking-waitlist.listener.ts:223`): the customer is not told, the calendar event stays,
+  and the freed slot is not offered.
+- In the web, `handleStatusChange` (`bookings/page.tsx:493-506`) acts only on `res.data`, so the owner sees no banner
+  and the drawer keeps the old status until a reload.
+- The defect is written down only in the journey spec's header (`f-bookings.spec.ts:73-79, 548`). It is not in
+  `WORK-LEDGER.json` or the report. The integration test misses it because it stubs `CrmService`
+  (`booking-settlement.integration.test.ts:202-205, 436`).
+
+**How it combines with 3.3.** Today every web cancel of a booking with a contact and a paid deposit takes the customer
+default and hits the 400. Sending `cancelledBy: BUSINESS` avoids it for business cancels only; a customer cancel
+(F7c) still fails. So SWP-CALENDAR-TRUTH's GREEN cannot be met by a web-only packet.
+
+**Root cause.** A new event type was written at the call site without being added to the canonical list, and the only
+test of the path replaces the CRM service with a stub.
+
+**Recommendation.** Packet BOOKING-FORFEIT-EVENT: lane server, size XS, **P0**, launch. Add the type to
+`CONTACT_EVENT_TYPES`.
+
+- RED: a real-DB integration test against the real `CrmService` (not the stub): a customer cancel of a paid-deposit
+  booking with a contact answers 200, emits `booking.cancelled`, and writes both timeline rows. On main it answers 400
+  after the commit.
+- GREEN: that passes; the existing settlement tests stay green.
+- Ledger: SEC-GJ-2 is to be added to `WORK-LEDGER.json` as a follow-up owned by this packet.
+- Turns green: none alone; it unblocks F7c for SWP-CALENDAR-TRUTH.
 
 ### 3.4 FU-L-063 PUBLIC-BOOKING-SERVICE-INFO (P0)
 
@@ -495,6 +584,14 @@ recommendation.
   confirm button's result announced (4.1.3).
 - Turns green after launch: 15.
 
+**The healthcare beta (D-393).** "Nothing in a launch journey needs them" holds for the v1 wedge, not for the
+owner-ruled healthcare beta. The beta plan's MUST workflow WF-CHS-03 (counter sale of accessories from stock:
+products with stock, quick sale, stock goes down, receipt link; `programme-designs/health-beta-v1.json:282-293`) cites
+`l-quick-sale.spec.ts` L1-L4. So QUICK-SALE-WEB, and SALES-ORDERS-TAB that it depends on (at least for L5), is a
+healthcare-beta MUST under D-393 and D-385(6), whatever its v1 track. The beta plan marks that step `EXISTS-VERIFIED`,
+which is wrong: L1 to L7 fail, and the web screen does not exist. This is flagged to the health-beta plan's owner and
+added to OQ-JRN-01.
+
 ### 3.8 FU-L-062 INVOICE-SHARE-DOORS (P1)
 
 **Evidence.**
@@ -611,9 +708,10 @@ Order: guards first, then launch money and booking truth by failures fixed, then
 | # | Id | Priority | Size | Lane | Track | Fixes | Follow-ups closed |
 |---|---|---|---|---|---|---|---|
 | 1 | JOURNEY-STEP-CENSUS (new; guard G1, status.mjs rule) | P0 | S-M | gate/tooling | launch | 0 (stops the class) | FU-L-029 |
-| 2 | E2E-LIVE-VISIBLE (alarm, README, Release 0 `--workers=1`; merge-queue ratchet after OQ-JRN-02) | P0 | S | gate | launch | R0-A (1) | FU-L-067 (part), FU-L-065 (Release 0 part) |
+| 2 | E2E-LIVE-VISIBLE (alarm on newly red steps against the census, README, `--workers=1` on both Release 0 steps; merge-queue ratchet after OQ-JRN-02) | P0 | S | gate | launch | R0-A (1) | FU-L-067 (part), FU-L-065 (Release 0 part) |
 | 3 | JOURNEY-SPEC-RACES (web-first waits, sleep ratchet, no viewport loop) | P0 | S | web (test) | launch | 3 (I3 x2, H9) + about 11 latent | FU-L-065, FU-L-026, FU-L-010 |
-| 4 | SWP-CALENDAR-TRUTH (refined scope; P2 to P0; sends `cancelledBy`) | P0 | M | web | launch | 12 (F6, F7a-e) | none |
+| 4 | BOOKING-FORFEIT-EVENT (new; SEC-GJ-2; canonical event type, real-CRM test) | P0 | XS | server | launch | 0 (unblocks F7c) | SEC-GJ-2 |
+| 4b | SWP-CALENDAR-TRUTH (refined scope; P2 to P0; sends `cancelledBy`; depends on 4, or lane both) | P0 | M | web | launch | 12 (F6, F7a-e) | none |
 | 5 | CHECKOUT-GETTING-PAID (one shared Getting paid reader; server gate) | P0 | M | **both** | launch | 4 (F3, G4) | FU-L-061 |
 | 6 | PUBLIC-BOOKING-SERVICE-INFO (staff on card; `depositDue` from server) | P0 | S | **both** | launch | 4 (F1, F4) | FU-L-063 |
 | 7 | SWP-STORE-PUBLIC-POLISH (+ in-stock label) | P3 to **P1** | S | web | **follow-on to launch** | 6 (G1, G3, G8) | none |
@@ -624,7 +722,7 @@ Order: guards first, then launch money and booking truth by failures fixed, then
 | 12 | KEY-JOURNEY-K: K3 fix (launch); K4 spec after OQ-JRN-04; K2 with layer packets | P1 / P2 | S | web (+ test) | split | 4 (K2, K3, K4) | none |
 | 13 | CI-ACTIONS-PINNED (all `uses:` by SHA; census spec) | P2 | S | gate | launch | 0 | FU-L-004 |
 | 14 | SALES-ORDERS-TAB (unchanged) | P1 | M | web | follow-on | 2 (G7) | none |
-| 15 | QUICK-SALE-WEB (unchanged; WCAG form checks added to its DoD) | P1 | M | web | follow-on | 13 (L1-L7) | none |
+| 15 | QUICK-SALE-WEB (unchanged; WCAG form checks added to its DoD; healthcare-beta MUST under D-393) | P1 | M | web | follow-on | 13 (L1-L7) | none |
 
 Owned by other clusters or existing packets, needed for the total of 72:
 
@@ -642,14 +740,23 @@ Format per `OWNER-QUESTION-FORMAT.md`: one decision each, with a recommended def
 
 **OQ-JRN-01. Are journey G and L steps launch-blocking?**
 
-D-263 (2026-11-24) and D-344 (2026-11-30) put G and L after launch. D-315, D-321 and D-331(4) (2026-11-27/28) make
-"every journey step in P247", G1, G3, G4, G7, G8 and G9 included, launch-track and a condition of the redeploy.
+D-263 (2026-11-24) puts G and L after launch, and D-378 (2026-11-30) puts "5 follow-on" after "4 v1 gates" in
+EXECUTION-PLAN-001's phase order. D-315(2) makes a finding moved out of a packet a launch-track packet that must land
+before v1 launch, and D-331(4) (2026-11-28) reads in full: "Failures present on main (journeys and specs that fail at
+head and base alike) are defects, launch-track and blocking, not background." P247 on the board is "launch-track,
+D-315" and lists G1, G3, G4, G7, G8 and G9. (D-321's redeploy condition is not part of the question: D-341 amended it
+and D-370 ruled to deploy once M158 merges.)
 
-*Recommended:* D-263 stands, because D-344 reaffirmed it after D-315 and D-331. G, K and L steps are launch-blocking
+A related point for the same decision: under D-393 and D-385(6), quick sale (WF-CHS-03, MUST) is needed for the
+healthcare beta whatever its v1 track, and the beta plan's `EXISTS-VERIFIED` state for that step is wrong (section
+3.7).
+
+*Recommended:* D-263 stands, because D-378 set the phase order after D-315 and D-331. G, K and L steps are launch-blocking
 only where a launch-track packet covers them. That is already GATE-JOURNEY-RUN's definition of done, and after this
 record it includes G1, G3, G4, G8 and G9, through the two packets moved to launch and CHECKOUT-GETTING-PAID. G7 and
-L1 to L7 run, stay visible as red in the census, and ship after launch. Confirm the two track moves (SWP-STORE-
-PUBLIC-POLISH and SWP-STORE-FRAME to launch).
+L1 to L7 run, stay visible as red in the census, and ship after launch, except that QUICK-SALE-WEB (with
+SALES-ORDERS-TAB for L5) is scheduled for the healthcare beta under D-393 and its `EXISTS-VERIFIED` state is
+corrected. Confirm the two track moves (SWP-STORE-PUBLIC-POLISH and SWP-STORE-FRAME to launch).
 
 **OQ-JRN-02. May the merge queue gate on a ratchet?**
 
@@ -686,3 +793,25 @@ Not a question (already ruled or not needed):
 - Product-level tax (B1) is asked in RND-E.
 - FU-L-017 is ruled by D-382.
 - `/widgets/pay` framing follows D-186's wording and the stricter OWASP default.
+
+## Second reader (D-398)
+
+Reviewer verdict: REVISE, 2026-12-02. Corrections made in place:
+
+1. SEC-GJ-2 added as a P0 gap (section 3.3a, packet BOOKING-FORFEIT-EVENT): canonical event type plus a test against
+   the real CRM service; SWP-CALENDAR-TRUTH depends on it, or becomes lane both.
+2. The cancel finding is reworded as a wrong, final `DEPOSIT_FORFEITED` record, not money moved; it is limited to
+   cancels from today's strip, and its production frequency is unknown.
+3. Section 3.1: store readiness can see no payment method at all (its blocker fails for every business); the Today
+   tick also reads the setting; the shared reader covers gateway credentials, and the server gate also refuses MANUAL.
+4. OQ-JRN-01 and summary points 3 and 4: the redeploy clause is dropped (D-341, D-370), D-378 replaces D-344 for the
+   follow-on track, and D-331(4) is quoted in full.
+5. Sections 3.7 and OQ-JRN-01: quick sale is a healthcare-beta MUST (WF-CHS-03, D-393, D-385(6)), and the beta plan's
+   `EXISTS-VERIFIED` state for it is wrong.
+6. G2: the alarm fires only on newly red steps against the census; `--workers=1` goes on both Release 0 steps
+   (`e2e-live.yml:216` and `:411`) with the CI spec fixture updated; the ratchet's needs are listed (shard allowlist,
+   `merge_group`, required check, queue timeout).
+7. G1: `status.mjs` takes per-step results from a JSON or JUnit reporter plus a script that records them in the
+   committed census; it never fetches CI.
+8. G3: the sleep baseline is 88 `settle(` call sites plus 30 `waitForTimeout(` calls, as two baselines.
+9. The `ci-cd.yml` reference is `:1023-1026`, and the "out of done" claim names main at `dd6fdb05a` as its snapshot.
