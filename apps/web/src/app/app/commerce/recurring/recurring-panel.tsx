@@ -41,6 +41,14 @@ import {
   Contact,
 } from "@/lib/client";
 import { ContactSelect } from "@/components/contacts";
+import { apiGet } from "@/lib/api";
+import {
+  documentAmountsFromForm,
+  formNumber,
+  lineQuantityErrors,
+  lineTakesWholeUnits,
+  readLineQuantity,
+} from "@/lib/finance/document-amounts";
 import {
   InvoiceLineItem,
   generateItemId,
@@ -56,6 +64,79 @@ interface RecurringPanelProps {
   products: Product[];
   triggerNew?: number;
   currency?: string;
+}
+
+/** One line of a schedule as the server stores it in `metadata.items` (RecurringScheduleMetadataDto). */
+type ScheduleLine = {
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  productId?: string;
+};
+
+/** A schedule's `metadata` as the server's RecurringScheduleMetadataDto takes it. */
+type ScheduleMetadata = {
+  items: ScheduleLine[];
+  taxRate: number;
+  discountType?: "PERCENT" | "FIXED";
+  discountValue?: number;
+};
+
+/**
+ * RECURRING-SCHEDULE-CONTRACT (FU-L-079): the body POST and PATCH recurring-invoices take (CreateRecurringInvoiceDto /
+ * UpdateRecurringInvoiceDto). The panel used to send `lineItems`, `taxRate`, `discountType`, `discountValue` and
+ * `notes`, none of which the server reads, and no `amount` or `startDate` (a 500 on create).
+ */
+interface SchedulePayload {
+  name: string;
+  contactId: string;
+  frequency: string;
+  description: string | null;
+  amount: number;
+  startDate?: string;
+  nextRunDate: string;
+  endDate: string | null;
+  metadata: ScheduleMetadata;
+}
+
+/** A finite number from a stored JSON value, or null. */
+function storedNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+/** The lines, tax and discount a saved schedule holds in `metadata` (FU-L-079: edit used to open with none). */
+function readScheduleMetadata(metadata: Record<string, unknown> | null | undefined): {
+  items: ScheduleLine[];
+  taxRate: number | null;
+  discountType: "PERCENT" | "FIXED";
+  discountValue: number | null;
+} {
+  const raw = Array.isArray(metadata?.items) ? (metadata!.items as unknown[]) : [];
+  const items: ScheduleLine[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== "object") continue;
+    const line = entry as Record<string, unknown>;
+    const quantity = storedNumber(line.quantity);
+    const unitPrice = storedNumber(line.unitPrice);
+    if (typeof line.description !== "string" || quantity === null || unitPrice === null) continue;
+    items.push({
+      description: line.description,
+      quantity,
+      unitPrice,
+      ...(typeof line.productId === "string" && line.productId ? { productId: line.productId } : {}),
+    });
+  }
+  return {
+    items,
+    taxRate: storedNumber(metadata?.taxRate),
+    discountType: metadata?.discountType === "FIXED" ? "FIXED" : "PERCENT",
+    discountValue: storedNumber(metadata?.discountValue),
+  };
+}
+
+/** A blank schedule line. */
+function blankLine(): InvoiceLineItem {
+  return { id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" };
 }
 
 const FREQUENCIES = [
@@ -83,6 +164,12 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
     loading: false,
   });
 
+  // The tax a new schedule starts with: the business's own rate (Business.defaultTaxRate), or off (blank) when none is
+  // set. It was 12.5 whatever the business's rate (RND-E-MONEY-MATHS; tax off by default, D-165). The same rule
+  // TAX-DEFAULT-OFF-WEB applies to the other document forms.
+  const [businessTaxRate, setBusinessTaxRate] = useState("");
+  // The quantity field error of each line, by line id (readLineQuantity), shown after a Save that stopped on them.
+  const [quantityErrors, setQuantityErrors] = useState<Record<string, string>>({});
   const [form, setForm] = useState({
     name: "",
     contactId: "",
@@ -90,10 +177,10 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
     nextRunDate: "",
     endDate: "",
     notes: "",
-    taxRate: "12.5",
+    taxRate: "",
     discountType: "PERCENT" as "PERCENT" | "FIXED",
     discountValue: "",
-    items: [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }] as InvoiceLineItem[],
+    items: [blankLine()] as InvoiceLineItem[],
   });
 
   useEffect(() => {
@@ -107,8 +194,27 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
     void load();
   }, [businessId]);
 
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    const loadTaxRate = async () => {
+      const res = await apiGet<{ defaultTaxRate?: number | null }>(`/identity/businesses/${encodeURIComponent(businessId)}`);
+      const rate = storedNumber(res.data?.defaultTaxRate);
+      if (cancelled || rate === null) return;
+      const seed = String(rate);
+      setBusinessTaxRate(seed);
+      // A new schedule already open, whose tax nobody has typed yet, takes the business's rate.
+      setForm((f) => (f.taxRate === "" ? { ...f, taxRate: seed } : f));
+    };
+    void loadTaxRate();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
+
   function resetForm() {
     setEditingId(null);
+    setQuantityErrors({});
     setForm({
       name: "",
       contactId: "",
@@ -116,10 +222,10 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
       nextRunDate: "",
       endDate: "",
       notes: "",
-      taxRate: "12.5",
+      taxRate: businessTaxRate,
       discountType: "PERCENT",
       discountValue: "",
-      items: [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }],
+      items: [blankLine()],
     });
   }
 
@@ -135,7 +241,7 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
   function addItem() {
     setForm((f) => ({
       ...f,
-      items: [...f.items, { id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }],
+      items: [...f.items, blankLine()],
     }));
   }
 
@@ -173,7 +279,20 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
   }
 
   function openEdit(rec: RecurringInvoice) {
+    // FU-L-079: the form opens with what the schedule bills: its metadata lines, tax and discount. It used to open
+    // with no lines and tax 0. A schedule with no lines (it bills `amount`, D10) opens as one line of that amount.
+    const saved = readScheduleMetadata(rec.metadata);
+    const items: InvoiceLineItem[] = saved.items.length > 0
+      ? saved.items.map((line) => ({
+          id: generateItemId(),
+          productId: line.productId ?? "",
+          description: line.description,
+          quantity: String(line.quantity),
+          unitPrice: String(line.unitPrice),
+        }))
+      : [{ ...blankLine(), description: rec.description || rec.name, unitPrice: String(rec.amount ?? "") }];
     setEditingId(rec.id);
+    setQuantityErrors({});
     setForm({
       name: rec.name,
       contactId: rec.contactId,
@@ -181,10 +300,10 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
       nextRunDate: rec.nextRunDate ? rec.nextRunDate.split("T")[0] : "",
       endDate: rec.endDate ? rec.endDate.split("T")[0] : "",
       notes: rec.description || "",
-      taxRate: "0",
-      discountType: "PERCENT" as const,
-      discountValue: "",
-      items: [],
+      taxRate: saved.taxRate === null || saved.taxRate === 0 ? "" : String(saved.taxRate),
+      discountType: saved.discountType,
+      discountValue: saved.discountValue === null || saved.discountValue === 0 ? "" : String(saved.discountValue),
+      items,
     });
     setShowBuilder(true);
   }
@@ -192,37 +311,48 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
   async function handleSave() {
     if (!businessId) return;
     setError(null);
-    const validItems = form.items.filter((i) => i.description.trim() && parseFloat(i.unitPrice) > 0);
+    const validItems = form.items.filter((i) => i.description.trim() && formNumber(i.unitPrice) > 0);
     if (!form.name.trim()) { setError("Schedule name is required"); return; }
     if (!form.contactId) { setError("Contact is required"); return; }
     if (validItems.length === 0) { setError("At least one line item is required"); return; }
+    if (!form.nextRunDate) { setError("Next invoice date is required"); return; }
 
-    const payload: {
-      name: string;
-      contactId: string;
-      frequency: typeof form.frequency;
-      nextRunDate?: string;
-      endDate?: string;
-      notes?: string;
-      taxRate: number;
-      discountType?: "PERCENT" | "FIXED";
-      discountValue?: number;
-      lineItems: Array<{ description: string; quantity: number; unitPrice: number; total: number }>;
-    } = {
+    // DECIMALS-WEB (D-166): each quantity is read as typed (2.5 hours stays 2.5) or is a field error; never a silent 1.
+    const errors = lineQuantityErrors(validItems, products);
+    setQuantityErrors(errors);
+    const firstError = validItems.map((i) => errors[i.id]).find((e): e is string => Boolean(e));
+    if (firstError) { setError(firstError); return; }
+
+    const items: ScheduleLine[] = [];
+    for (const i of validItems) {
+      const read = readLineQuantity(i.quantity, lineTakesWholeUnits(i.productId, products));
+      if (!read.ok) { setError(read.error); return; }
+      items.push({
+        description: i.description.trim(),
+        quantity: read.quantity,
+        unitPrice: formNumber(i.unitPrice),
+        ...(i.productId ? { productId: i.productId } : {}),
+      });
+    }
+    const discountValue = formNumber(form.discountValue);
+    const amounts = documentAmountsFromForm({ ...form, items: validItems });
+    const payload: SchedulePayload = {
       name: form.name,
       contactId: form.contactId,
       frequency: form.frequency,
-      nextRunDate: form.nextRunDate || undefined,
-      endDate: form.endDate || undefined,
-      notes: form.notes || undefined,
-      taxRate: parseFloat(form.taxRate) || 0,
-      discountType: form.discountValue ? form.discountType : undefined,
-      discountValue: form.discountValue ? parseFloat(form.discountValue) : undefined,
-      lineItems: validItems.map((i) => {
-        const quantity = parseInt(i.quantity) || 1;
-        const unitPrice = parseFloat(i.unitPrice);
-        return { description: i.description, quantity, unitPrice, total: quantity * unitPrice };
-      }),
+      description: form.notes.trim() || null,
+      // What the schedule bills per run, by the server's rule for the same lines (document-amounts.ts); the server
+      // prices each generated invoice from metadata with the same rule.
+      amount: amounts.total,
+      nextRunDate: form.nextRunDate,
+      endDate: form.endDate || null,
+      metadata: {
+        items,
+        taxRate: formNumber(form.taxRate),
+        ...(discountValue ? { discountType: form.discountType, discountValue } : {}),
+      },
+      // A new schedule starts on its first invoice date; an edit keeps the start it has.
+      ...(editingId ? {} : { startDate: form.nextRunDate }),
     };
 
     if (editingId) {
@@ -376,12 +506,11 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
     toast.success("CSV exported");
   }, [dateFiltered, selectedIds, currency]);
 
-  const totals = useMemo(() => {
-    const subtotal = form.items.reduce((s, i) => s + (parseInt(i.quantity) || 0) * (parseFloat(i.unitPrice) || 0), 0);
-    const tax = (subtotal * (parseFloat(form.taxRate) || 0)) / 100;
-    const disc = form.discountType === "PERCENT" ? (subtotal * (parseFloat(form.discountValue) || 0)) / 100 : parseFloat(form.discountValue) || 0;
-    return { subtotal, tax, discount: disc, total: subtotal + tax - disc };
-  }, [form.items, form.taxRate, form.discountType, form.discountValue]);
+  // The preview is the server's rule for the same fields (documentAmountsFromForm), not float arithmetic on parseInt.
+  const totals = useMemo(
+    () => documentAmountsFromForm({ items: form.items, taxRate: form.taxRate, discountType: form.discountType, discountValue: form.discountValue }),
+    [form.items, form.taxRate, form.discountType, form.discountValue],
+  );
 
   return (
     <motion.div
@@ -510,7 +639,25 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
                   </div>
                   <div className="col-span-4 md:col-span-2">
                     <label className="text-xs text-muted-foreground mb-1 block">Qty</label>
-                    <input className="w-full rounded-lg border border-border bg-background px-2 py-2 text-sm" type="number" min="1" value={item.quantity} onChange={(e) => updateItem(item.id, "quantity", e.target.value)} />
+                    <input
+                      className={`w-full rounded-lg border bg-background px-2 py-2 text-sm ${quantityErrors[item.id] ? "border-red-500/60" : "border-border"}`}
+                      type="number"
+                      min="0"
+                      step={lineTakesWholeUnits(item.productId, products) ? "1" : "0.01"}
+                      value={item.quantity}
+                      aria-invalid={quantityErrors[item.id] ? true : undefined}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        updateItem(item.id, "quantity", value);
+                        setQuantityErrors((prev) => {
+                          if (!(item.id in prev)) return prev;
+                          const next = { ...prev };
+                          delete next[item.id];
+                          return next;
+                        });
+                      }}
+                    />
+                    {quantityErrors[item.id] && <p className="mt-1 text-[11px] text-red-400">{quantityErrors[item.id]}</p>}
                   </div>
                   <div className="col-span-6 md:col-span-2">
                     <label className="text-xs text-muted-foreground mb-1 block">Price ({currency})</label>
@@ -531,7 +678,7 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-3 rounded-xl bg-muted/20 border border-border/40">
             <div>
               <label className="text-xs text-muted-foreground mb-1.5 block">Tax Rate (%)</label>
-              <input type="number" step="0.01" min="0" max="100" className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm" value={form.taxRate} onChange={(e) => setForm((f) => ({ ...f, taxRate: e.target.value }))} placeholder="12.5" />
+              <input type="number" step="0.01" min="0" max="100" className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm" value={form.taxRate} onChange={(e) => setForm((f) => ({ ...f, taxRate: e.target.value }))} placeholder="0" />
             </div>
             <div>
               <label className="text-xs text-muted-foreground mb-1.5 block">Discount Type</label>
@@ -784,15 +931,20 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
                   </div>
                 </div>
 
-                {false && (
-                  <div className="flex flex-wrap gap-2">
-                    {rec.lineItems?.map((item, idx) => (
-                      <span key={idx} className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-muted/30 border border-border/30 text-xs">
-                        {item.description} x{item.quantity} @ {Number(item.unitPrice).toLocaleString()}
-                      </span>
-                    ))}
-                  </div>
-                )}
+                {(() => {
+                  // FU-L-079: the lines the schedule bills (metadata.items); this list sat in a `{false && ...}` block
+                  // and read `lineItems`, which the server never returns.
+                  const lines = readScheduleMetadata(rec.metadata).items;
+                  return lines.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {lines.map((item, idx) => (
+                        <span key={idx} className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-muted/30 border border-border/30 text-xs">
+                          {item.description} x{item.quantity} @ {Number(item.unitPrice).toLocaleString()}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null;
+                })()}
               </div>
             </motion.div>
           ))}
