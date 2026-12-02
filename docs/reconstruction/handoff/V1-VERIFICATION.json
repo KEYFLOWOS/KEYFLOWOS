@@ -1257,6 +1257,15 @@
    "batch": 3,
    "missing": null,
    "note": "Commit 64993f20b is the docs commit that added the plan row, not code. Tests not executed."
+  },
+  {
+   "id": "DECIMALS-SERVER",
+   "verdict": "PARTIAL",
+   "checked_at_main": "dd6fdb05a",
+   "checked_on": "2026-12-02",
+   "batch": "DECIMALS-WEB review",
+   "missing": "PDF line quantities (pdf-builder.ts renders none); the Postgres run and proof:release0 re-run not shown",
+   "note": "On main under other packets: 2-decimal and int4 DTO rules, whole-units 400 for stock lines, the same checks on quote convert, invoice update, credit note and recurring, KEY tool quantity as number, decimal-quantity.integration.test.ts (17 cases), the amended Release 0 manifest"
   }
  ]
 }

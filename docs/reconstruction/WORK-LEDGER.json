@@ -470,13 +470,14 @@
    "head": "7a3a55380",
    "evidence": [
     "JOURNEYS-RED-ROOT-CAUSE C11; production bug",
-    "RED d69655f13 (10/11 fail), FIX 7a3a55380; web suite 6105/6106 (1 load timeout, passes alone); typecheck 0; lint 12"
+    "RED d69655f13 (10/11 fail), FIX 7a3a55380; web suite 6105/6106 (1 load timeout, passes alone); typecheck 0; lint 12",
+    "review CONFIRMED: 782/782 targeted; preview equals server cents maths over 20,000 random cases; Release 0 KEEP unchanged"
    ],
    "blocked_by": [],
    "aliases": [
     "DECIMALS-WEB"
    ],
-   "next_action": "two independent reviews; check whether DECIMALS-SERVER is already met on main (the worker found server-side 2-decimal and whole-unit rules)",
+   "next_action": "ready for the next Claude wave; RETURN names the 6 write-set deviations and DEC-1 as a known limit",
    "since": "2026-12-02"
   }
  ],
@@ -1611,6 +1612,48 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
+    "state": "needed",
+    "record": null
+   }
+  },
+  {
+   "id": "FU-L-082",
+   "title": "Product list returns the raw inventoryMode, so a product with stock rows but no mode is not treated as whole-units by the forms; return the resolved mode (DECIMALS-WEB review DEC-1)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "DECIMALS-WEB review 2026-12-02",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "needed",
+    "record": null
+   }
+  },
+  {
+   "id": "FU-L-083",
+   "title": "Tests for the save paths in invoices-panel, quotes-panel and the composer's invoice save, and an edit page load of 2.5 (DECIMALS-WEB review DEC-3)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "DECIMALS-WEB review 2026-12-02",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "needed",
+    "record": null
+   }
+  },
+  {
+   "id": "FU-L-084",
+   "title": "PDF shows line quantities (pdf-builder.ts renders none), the remaining part of DECIMALS-SERVER",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "DECIMALS-WEB review 2026-12-02",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
     "state": "needed",
     "record": null
    }

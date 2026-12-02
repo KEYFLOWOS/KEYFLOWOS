@@ -10,7 +10,7 @@
      "id": "DECIMALS-WEB-NOW",
      "priority": "P0",
      "stage": "review",
-     "next_action": "two independent reviews; check whether DECIMALS-SERVER is already met on main (the worker found server-side 2-decimal and whole-unit rules)"
+     "next_action": "ready for the next Claude wave; RETURN names the 6 write-set deviations and DEC-1 as a known limit"
     },
     {
      "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
@@ -683,6 +683,21 @@
     "id": "FU-L-080",
     "priority": "P1",
     "state": "in-progress"
+   },
+   {
+    "id": "FU-L-082",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-083",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-084",
+    "priority": "P2",
+    "state": "needed"
    }
   ],
   "RND-F-PIPELINE": [
@@ -927,7 +942,7 @@
  ],
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 78,
+  "follow_ups_todo": 81,
   "owner_open": 19
  }
 }

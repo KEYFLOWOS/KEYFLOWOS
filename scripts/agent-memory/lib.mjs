@@ -29,7 +29,13 @@ export function verificationErrors(verification, planIds) {
 }
 
 export function applyVerification(derived, check) {
-  if (!check || !['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
+  if (!check) return derived;
+  // A packet with no commit naming it can be found partly built under other packets' commits: a recorded PARTIAL
+  // moves it to in-progress. It is never moved to done without a commit naming it.
+  if (derived.status === 'todo' && check.verdict === 'PARTIAL') {
+    return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+partial`, uncertain: false };
+  }
+  if (!['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
   if (!VERDICTS.has(check.verdict)) throw new Error(`V1-VERIFICATION: unknown verdict "${check.verdict}" for ${check.id}`);
   const tag = `${derived.derived_from}+${check.verdict.toLowerCase()}`;
   if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') {
@@ -720,6 +726,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'code-commit-one-side': 'in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.',
         'code-commit-one-side+verified': 'done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.',
         'code-commit-one-side+partial': 'in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.',
+        'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
         'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',
