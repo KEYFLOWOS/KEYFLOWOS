@@ -92,8 +92,7 @@ below are to be run by the packet).
   (M193 review, follow-up 2: "details go to the server lane privately"), and are not repeated here (D-24).
 - **Root cause.** A legal record is stored as a free key in a section that is otherwise user-editable, and there is no
   list of server-owned fields that the write paths strip or refuse. D-11's owner-only gate was applied by field to the
-  Business columns (`assertProfileAnswersOwner`, `business-genesis.service.ts:415-428`, and the proof manifest
-  `scripts/proof-admission/manifests/d11-sibling-writes.json:12`). It explicitly left this key to "any member".
+  Business columns (`assertProfileAnswersOwner`) and does not cover this key.
 - **Prior art inside.**
   - The field-level gate of D-11, above.
   - The write-only secret fields: `BUSINESS_SECRET_FIELDS` and `BUSINESS_META_PAYMENT_SECRET_KEYS`
@@ -188,7 +187,7 @@ below are to be run by the packet).
   The class guard, "no route returns a raw blueprint row", belongs to RND-A's reader-projection census; this record
   names the site for it.
   A second defect sits in the same method: the rule id is used as a key inside `aiPreferences` with no check against
-  the seven rule ids, and that section holds keys other services read (detail in the private brief, D-24). The fix is
+  the seven rule ids, and that section holds keys other services read (the detail goes to the server lane privately, D-24). The fix is
   an allow-list of the seven ids in `updateRule`. Both fixes go in `autopilot-rules.service.ts`, not in
   `ai.controller.ts`, because in-flight P441 and P443 both edit the controller.
 - **G-NEW-2 (routed, not built).** `getRules` returns `booking_reminders` from `notifyOnRecommendations` and six rules as
@@ -347,3 +346,7 @@ Verdict: **REVISE** (small), 2026-12-02. Applied in this revision:
 - D-24: 2.1 names no route, input or payload for the legal field (applied in the previous revision); the summary,
   inventory, guards and packets were checked to name only the class and file.
 - `projection-engine.service.ts` line corrected to :26.
+
+### Delta check (2026-12-02)
+
+The second reader's delta check accepted all six required changes and raised two wording items, both fixed: the 2.1 root cause no longer cites the manifest line or service lines that point at the field (D1, public safety), and the autopilot rule-id detail is said to go to the server lane privately rather than to a brief that does not exist (D2). Final verdict: ACCEPT.
