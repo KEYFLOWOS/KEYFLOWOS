@@ -332,10 +332,11 @@
     "RED 83d05d57f",
     "FIX d0ccf2885",
     "reviews 2026-12-02: CHANGES_REQUESTED x2 (lexer misses after JSX closing tags; regex bodies and identifiers unscanned; allow-list breadth unpinned)",
-    "round 2 RED 354de7197, FIX d043cd7f4, doc fe7804f37; census 55/55; script-spec line 366/368 (2 known git-version failures, fixed on the docs branch)"
+    "round 2 RED 354de7197, FIX d043cd7f4, doc fe7804f37; census 55/55; script-spec line 366/368 (2 known git-version failures, fixed on the docs branch)",
+    "round 4 RED b59616a01, FIX 72b74eba9; delta review CONFIRMED (census 102/102, script-spec 413/415 with the 2 known git-version cases, monotonic exit 0)"
    ],
    "blocked_by": [],
-   "next_action": "delta reviews of round 4",
+   "next_action": "ready for the next Claude wave",
    "since": "2026-12-02"
   },
   {
@@ -1597,6 +1598,20 @@
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "in-progress",
+    "record": null
+   }
+  },
+  {
+   "id": "FU-L-081",
+   "title": "Tenant census: a name joined by a doubled backslash ('med\\\\domain') is missed since the escape-undo step; union the regex-words pass and test it (GNT-R4-1); @keyflow/<pkg> exports-map imports not resolved (GNT-R4-2)",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "source": "GEN-NO-TENANT-HARDCODE delta review 4",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "needed",
     "record": null
    }
   }

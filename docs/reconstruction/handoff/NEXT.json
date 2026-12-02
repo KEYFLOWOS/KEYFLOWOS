@@ -46,7 +46,7 @@
      "id": "GEN-NO-TENANT-HARDCODE",
      "priority": "P1",
      "stage": "review",
-     "next_action": "delta reviews of round 4"
+     "next_action": "ready for the next Claude wave"
     },
     {
      "id": "PLAN-TABLE-WEB",
@@ -765,6 +765,11 @@
     "id": "FU-L-018",
     "priority": "P3",
     "state": "needed"
+   },
+   {
+    "id": "FU-L-081",
+    "priority": "P3",
+    "state": "needed"
    }
   ],
   "RND-G-DATA-INTEGRITY": [
@@ -922,7 +927,7 @@
  ],
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 77,
+  "follow_ups_todo": 78,
   "owner_open": 19
  }
 }
