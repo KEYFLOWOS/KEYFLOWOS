@@ -104,6 +104,10 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 ## 1. Standing instructions from the owner
 
+- **D-398 (2026-12-02): every gap goes through R&D before it is built.** Method: `docs/reconstruction/rnd/README.md`;
+  records per cluster in that folder; `next.mjs` holds follow-ups out of the build lists until their cluster's record is
+  done. Run clusters with P0 gaps first, at most three R&D jobs at once.
+
 - **D-390 (2026-12-02): coordinate every piece of feedback across five places.** This chat, the PC session
   (`session_01TnVBvFZiFvLXoVVSxdintS`), Antigravity (via an owner paste block), #273 (public-safe), and the private
   Drive sheet `KEYFLOWOS-COORDINATION.md` (file id `1NaAvFcOl1bdV2uZCMOG1e0hZW0YaXMOQ`, unshared; private links only. The connector cannot

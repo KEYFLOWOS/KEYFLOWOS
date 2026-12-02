@@ -532,7 +532,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -588,7 +588,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -616,7 +616,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -686,7 +686,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -714,7 +714,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -742,7 +742,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -756,7 +756,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -840,7 +840,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -882,7 +882,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -910,7 +910,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -924,7 +924,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -966,7 +966,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1050,7 +1050,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1064,7 +1064,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1078,7 +1078,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1232,7 +1232,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1246,7 +1246,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1274,7 +1274,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1316,7 +1316,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1330,7 +1330,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1344,7 +1344,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1358,7 +1358,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1372,7 +1372,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1386,7 +1386,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1400,7 +1400,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1414,7 +1414,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1428,7 +1428,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1442,7 +1442,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1456,7 +1456,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1484,7 +1484,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1582,7 +1582,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   },
@@ -1596,7 +1596,7 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
-    "state": "needed",
+    "state": "in-progress",
     "record": null
    }
   }
