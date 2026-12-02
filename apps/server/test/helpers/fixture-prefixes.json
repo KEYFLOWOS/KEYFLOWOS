@@ -1835,6 +1835,11 @@
       "prefix": "v93b_",
       "owner": "apps/server/test/blueprint-legal-ownership.integration.test.ts",
       "packet": "V1-93 (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP)"
+    },
+    {
+      "prefix": "v93d_",
+      "owner": "apps/server/test/blueprint-pool-contention.integration.test.ts",
+      "packet": "V1-93 (V1-FU-BLUEPRINT-POOL-CONTENTION)"
     }
   ],
   "pendingRenames": [],
