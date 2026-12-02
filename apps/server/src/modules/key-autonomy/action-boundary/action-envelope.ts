@@ -312,14 +312,6 @@ export const GOVERNED_EFFECT_CAPABILITIES = {
     requiresHumanApproval: false,
     fingerprintFields: ['sourceId'],
   },
-  key_cortex_outbound_message: {
-    name: 'key_cortex_outbound_message',
-    version: 1,
-    ownerModule: 'crm',
-    riskTier: 2,
-    requiresHumanApproval: true,
-    fingerprintFields: ['channel', 'target'],
-  },
   key_cortex_notification: {
     name: 'key_cortex_notification',
     version: 1,
@@ -357,6 +349,7 @@ const SAFE_BOUNDARY_REFUSAL_MESSAGES: Readonly<Record<string, string>> = {
   KILL_SWITCH_ACTIVE: 'Automated KEY actions are halted for this business',
   PRINCIPAL_NOT_AUTHORIZED: 'You are not authorized to perform or approve this action',
   AUTONOMY_DENIED: 'Action is denied by business autonomy policy',
+  OUTBOUND_PINNED_OFF_V1: 'KEY outbound sends are disabled in v1',
   ACTION_NOT_FOUND: 'Governed action proposal was not found',
   ACTION_NOT_EXECUTABLE: 'Action is not in an executable state',
   ACTION_ALREADY_RESOLVED: 'Action has already been executed or resolved',
@@ -369,8 +362,12 @@ const SAFE_BOUNDARY_REFUSAL_MESSAGES: Readonly<Record<string, string>> = {
   KEY_DISABLED: 'KEY features are disabled on this server',
 };
 
+// IA-012 R7 (R6A-S9 / R6A-C5): match internal entity IDs (prefixed ids, Prisma CUIDs,
+// UUIDs, and business/principal id interpolations) without destroying legitimate ID-free
+// refusal messages such as "Approver no longer holds tier 3 authority" or
+// "Principal is not an active member of this business".
 const RAW_BOUNDARY_ID_DIAGNOSTIC_RE =
-  /(?:Approver|Principal)\s+\S+|(?:for|of|in)\s+business\s+\S+|active\s+for\s+\S+|\b(?:usr|user|biz|business|mem|org)_[A-Za-z0-9_-]+/i;
+  /\b(?:usr|user|biz|business|mem|org)_[A-Za-z0-9_-]+|\bc[a-z0-9]{20,32}\b|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|(?:for|of|in)\s+business\s+(?!settings\b|autonomy\b|policy\b)[A-Za-z0-9_-]{6,}/i;
 
 /**
  * Fixed, ID-free refusal message for HTTP 403 boundary responses (IA-012 S8).
@@ -381,10 +378,10 @@ export function safeBoundaryRefusalMessage(code: string): string {
 }
 
 /**
- * Sanitizes an ActionNotClearedError message at construction (IA-012 R6 S8):
- * any raw diagnostic carrying internal user/business/member IDs is replaced
- * with the fixed ID-free refusal message while preserving safe informative
- * user-facing refusals (e.g. helpdesk proposal IDs and settings notices).
+ * Sanitizes an ActionNotClearedError message at construction (IA-012 R6/R7 S8):
+ * any raw diagnostic carrying internal user/business/member IDs, Prisma CUIDs,
+ * or UUIDs is replaced with the fixed ID-free refusal message while preserving
+ * safe informative user-facing refusals.
  */
 export function sanitizeActionNotClearedMessage(code: string, message: string): string {
   if (!message || RAW_BOUNDARY_ID_DIAGNOSTIC_RE.test(message)) {

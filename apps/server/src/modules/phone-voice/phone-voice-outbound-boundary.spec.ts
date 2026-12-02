@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type INestApplication, ValidationPipe } from '@nestjs/common';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { Test } from '@nestjs/testing';
@@ -217,6 +217,10 @@ describe('IA-012 Outbound Phone Voice Governance & Action Boundary (RED -> GREEN
   afterAll(async () => {
     twilioRequest?.mockRestore();
     await app?.close();
+  });
+
+  afterEach(() => {
+    delete process.env.KEY_DISABLED;
   });
 
   beforeEach(() => {

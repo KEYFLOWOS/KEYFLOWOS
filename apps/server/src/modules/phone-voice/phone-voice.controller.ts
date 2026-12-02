@@ -15,6 +15,7 @@ import {
   ServiceUnavailableException,
   UseGuards,
 } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import type { Request, Response } from 'express';
 import type { Redis } from 'ioredis';
 import twilio from 'twilio';
@@ -370,9 +371,15 @@ export class PhoneVoiceController {
       throw new ForbiddenException('An authenticated business owner is required');
     }
 
-    const isOwner = await this.actionBoundary.isBusinessOwnerOrSuperAdmin(businessId, principalUserId);
+    const isOwner = await this.actionBoundary.isActiveBusinessOwner(businessId, principalUserId);
     if (!isOwner) {
       throw new ForbiddenException('Only the business owner may approve a contact for outbound voice calls');
+    }
+
+    const requestedPhone =
+      typeof dto?.phone === 'string' && dto.phone.trim().length > 0 ? dto.phone.trim() : null;
+    if (!requestedPhone) {
+      throw new BadRequestException('phone is required to approve a contact for outbound voice calls');
     }
 
     const contact = await this.prisma.client.contact.findFirst({
@@ -384,6 +391,9 @@ export class PhoneVoiceController {
         secondaryPhone: true,
         whatsappNumber: true,
         doNotContact: true,
+        phoneVoiceApprovedAt: true,
+        phoneVoiceApprovedBy: true,
+        phoneVoiceApprovedPhone: true,
       },
     });
     if (!contact) {
@@ -399,23 +409,47 @@ export class PhoneVoiceController {
       contact.secondaryPhone,
       contact.whatsappNumber,
     ].filter((p): p is string => typeof p === 'string' && p.trim().length > 0);
-    const requestedPhone =
-      typeof dto?.phone === 'string' && dto.phone.trim().length > 0 ? dto.phone.trim() : null;
-    const approvedPhone = requestedPhone
-      ? candidatePhones.find((p) => p.trim() === requestedPhone) ?? null
-      : candidatePhones[0]?.trim() ?? null;
+    const approvedPhone = candidatePhones.find((p) => p.trim() === requestedPhone) ?? null;
     if (!approvedPhone) {
       throw new BadRequestException('Contact does not have a matching phone number to approve');
     }
 
     const approvedAt = new Date();
-    await this.prisma.client.contact.update({
-      where: { id: contact.id },
-      data: {
-        phoneVoiceApprovedAt: approvedAt,
-        phoneVoiceApprovedBy: principalUserId,
-        phoneVoiceApprovedPhone: approvedPhone,
-      },
+    const contactHash = `sha256:${createHash('sha256').update(`${businessId}:${contact.id}`).digest('hex')}`;
+    await this.prisma.client.$transaction(async (tx) => {
+      await tx.contact.update({
+        where: { id: contact.id },
+        data: {
+          phoneVoiceApprovedAt: approvedAt,
+          phoneVoiceApprovedBy: principalUserId,
+          phoneVoiceApprovedPhone: approvedPhone,
+        },
+      });
+      await tx.contactAuditEntry.create({
+        data: {
+          businessId,
+          contactId: contact.id,
+          contactHash,
+          action: 'updated',
+          entityType: 'contact',
+          entityId: contact.id,
+          actor: { id: principalUserId, type: 'user' } as never,
+          before: {
+            phoneVoiceApprovedAt: contact.phoneVoiceApprovedAt?.toISOString() ?? null,
+            phoneVoiceApprovedBy: contact.phoneVoiceApprovedBy ?? null,
+            phoneVoiceApprovedPhone: contact.phoneVoiceApprovedPhone ?? null,
+          } as never,
+          after: {
+            phoneVoiceApprovedAt: approvedAt.toISOString(),
+            phoneVoiceApprovedBy: principalUserId,
+            phoneVoiceApprovedPhone: approvedPhone,
+          } as never,
+          changedFields: ['phoneVoiceApprovedAt', 'phoneVoiceApprovedBy', 'phoneVoiceApprovedPhone'],
+          reason: 'owner_outbound_voice_phone_approved',
+          ip: null,
+          userAgent: null,
+        },
+      });
     });
 
     return {

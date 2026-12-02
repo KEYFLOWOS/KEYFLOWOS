@@ -238,7 +238,7 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
       BIZ_A,
       'proactive_delegation_action',
       argsV1,
-      { surface: 'PRO_AUTO_MONITOR', principalUserId: null, actionId: prop.actionId },
+      { surface: 'PRO_AUTO_MONITOR', principalUserId: null, actionId: prop.actionId, runKey: 'r5a_tick_1' },
       effectFn,
     );
     expect(run1.result).toEqual({ ran: true });
@@ -249,7 +249,7 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
       BIZ_A,
       'proactive_delegation_action',
       argsV1,
-      { surface: 'PRO_AUTO_MONITOR', principalUserId: null, actionId: prop.actionId },
+      { surface: 'PRO_AUTO_MONITOR', principalUserId: null, actionId: prop.actionId, runKey: 'r5a_tick_2' },
       effectFn,
     );
     expect(run2.result).toEqual({ ran: true });
@@ -261,7 +261,7 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
         BIZ_A,
         'proactive_delegation_action',
         { ...argsV1, configHash: 'cfg_hash_v2' },
-        { surface: 'PRO_AUTO_MONITOR', principalUserId: null, actionId: prop.actionId },
+        { surface: 'PRO_AUTO_MONITOR', principalUserId: null, actionId: prop.actionId, runKey: 'r5a_tick_3' },
         effectFn,
       ),
     ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'ACTION_ARGUMENTS_MISMATCH' });
@@ -543,6 +543,10 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
         return contactRow;
       }),
     };
+    tx.contactAuditEntry = {
+      create: vi.fn(async () => ({ id: 'aud_r5a_1' })),
+    };
+    tx.$transaction = vi.fn(async (fn: (client: unknown) => Promise<unknown>) => fn(tx));
 
     const moduleRef = await Test.createTestingModule({
       controllers: [PhoneVoiceController],
@@ -590,20 +594,20 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
       currentUserId = STAFF_USER;
       const staffApproveContact = await request(app.getHttpServer())
         .post('/api/v1/cortex/phone/outbound/approve-contact')
-        .send({ contactId: 'cnt_edited_old', businessId: BIZ_A });
+        .send({ contactId: 'cnt_edited_old', businessId: BIZ_A, phone: '+12125551234' });
       expect(staffApproveContact.status).toBe(403);
 
       currentUserId = ADMIN_USER;
       const adminApproveContact = await request(app.getHttpServer())
         .post('/api/v1/cortex/phone/outbound/approve-contact')
-        .send({ contactId: 'cnt_edited_old', businessId: BIZ_A });
+        .send({ contactId: 'cnt_edited_old', businessId: BIZ_A, phone: '+12125551234' });
       expect(adminApproveContact.status).toBe(403);
 
       // 3. OWNER calls approve-contact -> 201 and stamps server-only columns
       currentUserId = OWNER_USER;
       const ownerApproveContact = await request(app.getHttpServer())
         .post('/api/v1/cortex/phone/outbound/approve-contact')
-        .send({ contactId: 'cnt_edited_old', businessId: BIZ_A });
+        .send({ contactId: 'cnt_edited_old', businessId: BIZ_A, phone: '+12125551234' });
       expect(ownerApproveContact.status).toBe(201);
       expect(contactRow.phoneVoiceApprovedAt).toBeInstanceOf(Date);
       expect(contactRow.phoneVoiceApprovedBy).toBe(OWNER_USER);

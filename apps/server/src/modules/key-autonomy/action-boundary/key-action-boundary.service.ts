@@ -23,6 +23,7 @@ import {
   structuralTextCarriesMoney,
 } from '../proposal-money-tag';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../../core/authority/module-vocabulary';
+import { resolveMembershipApprovalTier } from '../../../core/authority/approval-tier';
 import { keyDisabled } from '../../../core/config/env';
 import { keyDisabledRefusal } from '../../ai/model-gateway.service';
 import {
@@ -1573,17 +1574,23 @@ export class KeyActionBoundaryService {
         }
         const runKey =
           typeof ctx?.runKey === 'string' && ctx.runKey.trim().length > 0 ? ctx.runKey.trim() : null;
+        if (!runKey) {
+          throw new ActionNotClearedError(
+            'APPROVAL_REQUIRED',
+            'Standing governed action requires a non-empty runKey',
+            ctx?.actionId ?? proposal.id,
+            'AWAITING_APPROVAL',
+          );
+        }
         try {
           await this.prisma.client.$transaction(async (tx) => {
-            if (runKey) {
-              await tx.idempotencyKey.create({
-                data: {
-                  businessId,
-                  idempotencyKey: `standing-run:${proposal.id}:${runKey}`,
-                  status: 'claimed',
-                },
-              });
-            }
+            await tx.idempotencyKey.create({
+              data: {
+                businessId,
+                idempotencyKey: `standing-run:${proposal.id}:${runKey}`,
+                status: 'claimed',
+              },
+            });
             const touched = await tx.keyActionProposal.updateMany({
               where: { id: proposal.id, businessId, status: 'APPROVED' },
               data: { executedAt: new Date() },
@@ -1735,57 +1742,26 @@ export class KeyActionBoundaryService {
       return (material as { targetId?: unknown }).targetId === targetId;
     };
 
-    const delegate = client.keyActionProposal as unknown as {
-      findMany?: (args: Record<string, unknown>) => Promise<Array<{ id: string; actionEnvelope: unknown }>>;
-      findFirst: (args: Record<string, unknown>) => Promise<{ id: string; actionEnvelope: unknown } | null>;
-      updateMany: (args: Record<string, unknown>) => Promise<{ count: number }>;
-    };
-
-    if (typeof delegate.findMany === 'function') {
-      const candidates = await delegate.findMany({
-        where: {
-          businessId,
-          capabilityName,
-          status: { in: EXECUTABLE_STATUSES },
-        },
-        select: { id: true, actionEnvelope: true },
-      });
-      const targetIds = candidates.filter((c) => matchesTarget(c.actionEnvelope)).map((c) => c.id);
-      if (targetIds.length === 0) return 0;
-      const res = await delegate.updateMany({
-        where: {
-          id: { in: targetIds },
-          businessId,
-          capabilityName,
-          status: { in: EXECUTABLE_STATUSES },
-        },
-        data: { status: 'SUPERSEDED' },
-      });
-      return res.count;
-    }
-
-    // Minimal unit-test mock fallback where only findFirst + updateMany exist.
-    let total = 0;
-    for (const status of EXECUTABLE_STATUSES) {
-      for (let i = 0; i < 100; i++) {
-        const candidate = await delegate.findFirst({
-          where: { businessId, capabilityName, status },
-        });
-        if (!candidate || !matchesTarget(candidate.actionEnvelope)) break;
-        const res = await delegate.updateMany({
-          where: {
-            id: candidate.id,
-            businessId,
-            capabilityName,
-            status: { in: EXECUTABLE_STATUSES },
-          },
-          data: { status: 'SUPERSEDED' },
-        });
-        if (res.count === 0) break;
-        total += res.count;
-      }
-    }
-    return total;
+    const candidates = await client.keyActionProposal.findMany({
+      where: {
+        businessId,
+        capabilityName,
+        status: { in: EXECUTABLE_STATUSES },
+      },
+      select: { id: true, actionEnvelope: true },
+    });
+    const targetIds = candidates.filter((c) => matchesTarget(c.actionEnvelope)).map((c) => c.id);
+    if (targetIds.length === 0) return 0;
+    const res = await client.keyActionProposal.updateMany({
+      where: {
+        id: { in: targetIds },
+        businessId,
+        capabilityName,
+        status: { in: EXECUTABLE_STATUSES },
+      },
+      data: { status: 'SUPERSEDED' },
+    });
+    return res.count;
   }
 
   /**
@@ -1793,7 +1769,7 @@ export class KeyActionBoundaryService {
    * `Membership.role === 'OWNER'` in `businessId`. Stale `Business.ownerId` and
    * platform `SUPER_ADMIN` without `OWNER` membership are refused.
    */
-  async isBusinessOwnerOrSuperAdmin(businessId: string, userId: string): Promise<boolean> {
+  async isActiveBusinessOwner(businessId: string, userId: string): Promise<boolean> {
     if (!businessId || !userId) return false;
     const { principal, membership, isOwner } = await this.readPrincipalWithMembership(
       this.prisma.client,
@@ -1803,6 +1779,17 @@ export class KeyActionBoundaryService {
     return Boolean(principal.basis !== 'none' && membership && isOwner);
   }
 
+  /** @deprecated Use `isActiveBusinessOwner` (kept for earlier R6 spec compatibility). */
+  async isBusinessOwnerOrSuperAdmin(businessId: string, userId: string): Promise<boolean> {
+    return this.isActiveBusinessOwner(businessId, userId);
+  }
+
+  /**
+   * D-384 Ruling 1 (R6A-C1 / R6A-S2): on all governed paths, resolve principal
+   * authority strictly from the caller's active Membership in `businessId` —
+   * never grant tier-4 authority from platform `User.role === 'SUPER_ADMIN'`
+   * or ownership from stale `Business.ownerId`.
+   */
   private async readPrincipalWithMembership(
     client: Pick<BoundaryTx, 'user' | 'business' | 'membership'>,
     businessId: string,
@@ -1820,12 +1807,27 @@ export class KeyActionBoundaryService {
         select: { id: true, role: true, maxApprovalTier: true, permissionScopes: true },
       }),
     ]);
-    // D-384 Ruling 1 + R5A-S3: business ownership is determined strictly by
-    // Membership.role === 'OWNER', never by stale Business.ownerId.
-    const isOwner = membership?.role === 'OWNER';
+    const userActive = Boolean(user && !user.deletedAt && !user.bannedAt);
+    const isOwner = Boolean(userActive && business && membership && membership.role === 'OWNER');
+    const principal: PrincipalAuthority =
+      userActive && business && membership
+        ? {
+            userId,
+            basis: 'membership',
+            membershipId: membership.id,
+            membershipRole: membership.role,
+            approvalTier: resolveMembershipApprovalTier(membership).tier,
+          }
+        : {
+            userId,
+            basis: 'none',
+            membershipId: null,
+            membershipRole: null,
+            approvalTier: 0,
+          };
     return {
-      principal: resolvePrincipalAuthority({ userId, user, business, membership }),
-      membership,
+      principal,
+      membership: userActive && business ? membership : null,
       isOwner,
     };
   }
@@ -1837,8 +1839,8 @@ export class KeyActionBoundaryService {
       requirement.kind === 'DENY'
         ? `Not executed: ${requirement.reason}`
         : requirement.kind === 'HUMAN_APPROVAL'
-          ? `Not executed: this ticket has been sent for approval (proposal ${prepared.actionId}). ${requirement.reason}`
-          : `Not executed: this ticket needs confirmation before it is created (action ${prepared.actionId}). ${requirement.reason}`;
+          ? `Not executed: this ticket has been sent for approval. ${requirement.reason}`
+          : `Not executed: this ticket needs confirmation before it is created. ${requirement.reason}`;
     return new ActionNotClearedError(code, message, prepared.actionId, prepared.disposition, requirement);
   }
 

@@ -15,6 +15,7 @@ import {
   KeyCortexToolResult,
 } from '../key-cortex-tool-registry.service';
 import { KeyCortexEventBusService } from '../key-cortex-event-bus.service';
+import { ActionNotClearedError } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 @Injectable()
 export class KeyInboxAdapterService extends KeyOrganAdapter {
@@ -101,18 +102,15 @@ export class KeyInboxAdapterService extends KeyOrganAdapter {
           mode: { type: 'string', enum: ['draft', 'send'] },
           attachments: { type: 'array' },
         },
-        async (ctx, input) => {
-          const result = await this.inbox.addReply(
-            ctx.businessId,
-            input.threadId as string,
-            input.contentText as string,
-            (input.attachments as Record<string, unknown>[]) ?? [],
-            {
-              mode: (input.mode as 'draft' | 'send') ?? 'send',
-              userId: ctx.userId,
-            },
+        async () => {
+          // D-384 Ruling 2 + D-389 (R6A-S1 / R6A-C2): KEY inbox reply tool is
+          // unconditionally pinned OFF for v1 regardless of business autonomy settings.
+          throw new ActionNotClearedError(
+            'AUTONOMY_DENIED',
+            'KEY outbound sends are disabled in v1',
+            null,
+            'DENIED',
           );
-          return { success: true, data: result };
         },
       ),
       this.makeTool(

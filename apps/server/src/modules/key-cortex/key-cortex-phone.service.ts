@@ -870,32 +870,6 @@ Respond ONLY with valid JSON in this exact shape:
   // ========================================================================
 
   /**
-   * Build TwiML for an outbound call.
-   */
-  private async buildOutboundTwiml(sessionId: string, _script: string): Promise<string> {
-    const Twilio = await this.getTwilioModule();
-    if (!Twilio) {
-      throw new ServiceUnavailableException('Twilio SDK is not available.');
-    }
-    const twiml = new Twilio.twiml.VoiceResponse();
-
-    // Connect to the media stream for real-time audio
-    const connect = twiml.connect();
-    connect.stream({
-      url: `${this.webhookBaseUrl}/api/v1/cortex/phone/stream`,
-      track: 'both_tracks',
-    });
-
-    // Fallback: say something if the stream fails
-    twiml.say(
-      { voice: 'Polly.Joanna' },
-      'Hello, this is KEY calling. Let me connect you.',
-    );
-
-    return twiml.toString();
-  }
-
-  /**
    * Generate an AI greeting for incoming calls based on business settings.
    */
   private async generateIncomingGreeting(

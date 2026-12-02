@@ -158,6 +158,9 @@ import {
 } from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { canonicalJson } from '../key-autonomy/action-boundary/action-envelope';
 
+/** D-384 Ruling 2 + D-389 (R6A-S1 / R6A-C2): all KEY-originated outbound sends are pinned OFF for v1. */
+const KEY_OUTBOUND_SENDS_PINNED_OFF_V1 = true;
+
 /**
  * W3-D64-COMMERCE-CREATE review (SEC-W3D64-3, CR-D64C-2; owner rulings D-64, D-88): what a
  * dispatcher call carries beside the action boundary's ActionContext.
@@ -6628,6 +6631,16 @@ ${triage.standingContext}`;
       }
 
       case 'send_message_with_approval': {
+        // D-384 Ruling 2 + D-389 (R6A-S1 / R6A-C2): KEY outbound message sends are
+        // unconditionally pinned OFF for v1 regardless of business autonomy settings.
+        if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1) {
+          throw new ActionNotClearedError(
+            'AUTONOMY_DENIED',
+            'KEY outbound sends are disabled in v1',
+            null,
+            'DENIED',
+          );
+        }
         const contact = await this.prisma.client.contact.findFirst({
           where: { id: args.contactId, businessId, deletedAt: null },
           select: { id: true, firstName: true, lastName: true, email: true },
@@ -8250,6 +8263,16 @@ ${triage.standingContext}`;
         return { id: args.ticketId, deleted: deletion.success };
       }
       case 'comms_send_broadcast': {
+        // D-384 Ruling 2 + D-389 (R6A-S1 / R6A-C2): KEY broadcast sends are
+        // unconditionally pinned OFF for v1 regardless of business autonomy settings.
+        if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1) {
+          throw new ActionNotClearedError(
+            'AUTONOMY_DENIED',
+            'KEY outbound sends are disabled in v1',
+            null,
+            'DENIED',
+          );
+        }
         // SWEEP-P0-FOLLOWUP repair (review COR-1; D-88: KEY acts as the member the command runs for). The broadcast
         // names that member as its sender (contactBindMember: a chat turn's principal, the member a proposal,
         // cortex or custom-logic run is for, a queued plan's member), so it reaches only the contacts both the member
@@ -8268,6 +8291,16 @@ ${triage.standingContext}`;
         return result;
       }
       case 'inbox_reply_thread': {
+        // D-384 Ruling 2 + D-389 (R6A-S1 / R6A-C2): KEY inbox reply sends are
+        // unconditionally pinned OFF for v1 regardless of business autonomy settings.
+        if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1) {
+          throw new ActionNotClearedError(
+            'AUTONOMY_DENIED',
+            'KEY outbound sends are disabled in v1',
+            null,
+            'DENIED',
+          );
+        }
         const result = await this.getKeyInbox().addReply(businessId, args.threadId, args.body, undefined, {
           mode: 'send',
         });

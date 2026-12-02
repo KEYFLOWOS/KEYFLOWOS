@@ -154,6 +154,23 @@ function makeBoundaryFixture(opts?: {
         }
         return null;
       }),
+      findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
+        const out: Record<string, unknown>[] = [];
+        for (const row of proposals.values()) {
+          if (where.businessId && row.businessId !== where.businessId) continue;
+          if (where.capabilityName && row.capabilityName !== where.capabilityName) continue;
+          if (
+            where.status &&
+            typeof where.status === 'object' &&
+            'in' in (where.status as Record<string, unknown>)
+          ) {
+            const allowed = (where.status as { in: string[] }).in;
+            if (!allowed.includes(String(row.status))) continue;
+          }
+          out.push(row);
+        }
+        return out;
+      }),
       create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
         const id = `prop_r6a_${++seq}`;
         const row = { id, createdAt: new Date(), ...data };
@@ -170,12 +187,13 @@ function makeBoundaryFixture(opts?: {
           where,
           data,
         }: {
-          where: { id?: string; businessId?: string; capabilityName?: string; status?: string | { in: string[] } };
+          where: { id?: string | { in: string[] }; businessId?: string; capabilityName?: string; status?: string | { in: string[] } };
           data: Record<string, unknown>;
         }) => {
           let count = 0;
           for (const [id, row] of proposals.entries()) {
-            if (where.id && id !== where.id) continue;
+            if (typeof where.id === 'string' && id !== where.id) continue;
+            if (where.id && typeof where.id === 'object' && Array.isArray(where.id.in) && !where.id.in.includes(id)) continue;
             if (where.businessId && row.businessId !== where.businessId) continue;
             if (where.capabilityName && row.capabilityName !== where.capabilityName) continue;
             if (typeof where.status === 'string' && row.status !== where.status) continue;
@@ -378,13 +396,13 @@ describe('IA-012 R6 Packet A — Hardening, D-384 Rulings, and Mutation Pins', (
     const migSql = fs.readFileSync(
       path.resolve(
         __dirname,
-        '../../../../../../packages/db/prisma/migrations/20261201000000_ia012_r5_governance_columns/migration.sql',
+        '../../../../../../packages/db/prisma/migrations/20261202000000_ia012_r7_contact_phone_trigger/migration.sql',
       ),
       'utf8',
     );
     expect(migSql).toMatch(/CREATE TRIGGER\s+trg_contacts_stamp_phone_updated_at/i);
     expect(migSql).toMatch(/BEFORE INSERT OR UPDATE ON "contacts"/i);
-    expect(migSql).toMatch(/NEW\.phone_updated_at\s*:=\s*NOW\(\)/i);
+    expect(migSql).toMatch(/NEW\.phone_updated_at\s*:=\s*\(NOW\(\)\s+AT\s+TIME\s+ZONE\s+'UTC'\)/i);
     expect(migSql).toMatch(/NEW\.phone_voice_approved_at\s*:=\s*NULL/i);
 
     // 2. CrmService.updateContact on secondaryPhone-only AND whatsappNumber-only changes resets phoneUpdatedAt + clears approval
