@@ -44,6 +44,8 @@ import {
 import { apiGet, apiPost, apiDelete, getAuthHeaders, API_BASE } from "@/lib/api";
 import { toast } from "sonner";
 import { moduleWriteRefusal } from "@/lib/module-access";
+import { showRefusal } from "@/lib/failure-kit";
+import { useModuleVisible } from "@/lib/module-visibility";
 import { saveAs } from "@/lib/download";
 import { EmptyState, usePagination, PaginationBar, formatCurrency, formatDate } from "./marketplace-utils";
 import type {
@@ -212,10 +214,16 @@ export function InventoryCommandCenter({
   onEditWarehouse: (wh: WarehouseDto) => void;
   onDeleteWarehouse: (id: string) => void;
   onAddInventory: () => void;
-  onCreatePO: () => void;
+  /** BUG-057: the create-PO door; it renders only while procurement is visible, and the container passes it only then. */
+  onCreatePO?: () => void;
   onEditPO: (po: PurchaseOrderDto) => void;
   onRefresh: () => void;
 }) {
+  // W11-WEB-INVENTORY-REFUSALS (BUG-057 by removal): purchase orders are V1.5 with procurement. While the module is
+  // hidden (production flags), the Purchase Orders tab and every create-PO door are not rendered.
+  const procurementVisible = useModuleVisible("procurement");
+  const createPO = procurementVisible ? onCreatePO : undefined;
+  const tabs = procurementVisible ? ICC_TABS : ICC_TABS.filter((tab) => tab.key !== "orders");
   const [activeTab, setActiveTab] = useState<ICCTab>("overview");
   const [warehouses, setWarehouses] = useState<WarehouseDto[]>(initialWarehouses);
   const [inventory, setInventory] = useState<InventoryStockDto[]>(initialInventory);
@@ -330,6 +338,9 @@ export function InventoryCommandCenter({
 
   const handleAdjust = async () => {
     if (!adjustTarget) return;
+    // W11-WEB-INVENTORY-REFUSALS (BUG-032): a Manual adjustment needs a note; the modal says so and sends nothing
+    // without one.
+    if (adjustNoteMissing(adjustData)) return;
     setAdjustSaving(true);
     try {
       // SWEEP-P0-SCOPES (BUG-015): adjusting stock needs storefront write; a refused adjustment
@@ -342,6 +353,7 @@ export function InventoryCommandCenter({
       }
       setShowAdjustModal(false);
       setAdjustTarget(null);
+      toast.success("Stock adjusted");
       const res = await apiGet<InventoryStockDto[]>(`${basePath}/inventory`);
       if (res.data) setInventory(res.data);
       const movRes = await apiGet<InventoryMovementDto[]>(`${basePath}/inventory/movements`);
@@ -354,13 +366,15 @@ export function InventoryCommandCenter({
     setTransferSaving(true);
     try {
       // SWEEP-P0-SCOPES (BUG-015): as an adjustment, a refused transfer says why and stays open.
-      const { error } = await apiPost({ path: `${basePath}/inventory/transfer`, body: transferData });
-      if (error) {
-        toast.error(error);
+      // W11-WEB-INVENTORY-REFUSALS (BUG-032): said with the FAILURE-KIT refusal toast (the server's words; for a
+      // missing storefront scope, what the transfer needs and to ask the owner). The form keeps what was entered.
+      const answer = await apiPost({ path: `${basePath}/inventory/transfer`, body: transferData });
+      if (showRefusal(answer, { what: "transfer stock" })) {
         setTransferSaving(false);
         return;
       }
       setShowTransferModal(false);
+      toast.success("Stock transferred");
       const res = await apiGet<InventoryStockDto[]>(`${basePath}/inventory`);
       if (res.data) setInventory(res.data);
       const movRes = await apiGet<InventoryMovementDto[]>(`${basePath}/inventory/movements`);
@@ -576,7 +590,7 @@ export function InventoryCommandCenter({
   return (
     <div className="space-y-4">
       <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide">
-        {ICC_TABS.map(tab => {
+        {tabs.map(tab => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
           return (
@@ -669,10 +683,10 @@ export function InventoryCommandCenter({
             />
           )}
 
-          {activeTab === "orders" && (
+          {activeTab === "orders" && procurementVisible && (
             <PurchaseOrdersTab
               purchaseOrders={purchaseOrders}
-              onCreatePO={onCreatePO}
+              onCreatePO={createPO}
               onEditPO={onEditPO}
               onAdvancePO={handleAdvancePO}
             />
@@ -682,7 +696,7 @@ export function InventoryCommandCenter({
             <AlertsTab
               alertItems={alerts}
               loading={loadingData}
-              onCreatePO={onCreatePO}
+              onCreatePO={createPO}
             />
           )}
 
@@ -1251,7 +1265,7 @@ const PO_STATUS_CONFIG: Record<string, { label: string; color: string }> = {
 
 interface PurchaseOrdersTabProps {
   purchaseOrders: PurchaseOrderDto[];
-  onCreatePO: () => void;
+  onCreatePO?: () => void;
   onEditPO: (po: PurchaseOrderDto) => void;
   onAdvancePO: (poId: string, status: string) => void;
 }
@@ -1268,9 +1282,11 @@ function PurchaseOrdersTab({ purchaseOrders, onCreatePO, onEditPO, onAdvancePO }
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-white/80">Purchase Orders</h3>
-        <button onClick={onCreatePO} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-orange-500/20 text-orange-400 border border-orange-500/30 hover:bg-orange-500/30 transition-colors">
-          <Plus className="w-3.5 h-3.5" /> New PO
-        </button>
+        {onCreatePO && (
+          <button onClick={onCreatePO} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-orange-500/20 text-orange-400 border border-orange-500/30 hover:bg-orange-500/30 transition-colors">
+            <Plus className="w-3.5 h-3.5" /> New PO
+          </button>
+        )}
       </div>
 
       {purchaseOrders.length === 0 ? (
@@ -1333,7 +1349,7 @@ function PurchaseOrdersTab({ purchaseOrders, onCreatePO, onEditPO, onAdvancePO }
 interface AlertsTabProps {
   alertItems: InventoryAlertDto[];
   loading: boolean;
-  onCreatePO: () => void;
+  onCreatePO?: () => void;
 }
 
 function AlertsTab({ alertItems, loading, onCreatePO }: AlertsTabProps) {
@@ -1416,12 +1432,14 @@ function AlertsTab({ alertItems, loading, onCreatePO }: AlertsTabProps) {
                     )}
                   </div>
                 </div>
-                <button
-                  onClick={onCreatePO}
-                  className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-[10px] bg-orange-500/20 text-orange-400 hover:bg-orange-500/30 transition-colors shrink-0"
-                >
-                  <ShoppingBag className="w-3 h-3" /> Create PO
-                </button>
+                {onCreatePO && (
+                  <button
+                    onClick={onCreatePO}
+                    className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-[10px] bg-orange-500/20 text-orange-400 hover:bg-orange-500/30 transition-colors shrink-0"
+                  >
+                    <ShoppingBag className="w-3 h-3" /> Create PO
+                  </button>
+                )}
               </div>
             </motion.div>
           );
@@ -1930,7 +1948,14 @@ interface AdjustModalProps {
   onClose: () => void;
 }
 
+/** BUG-032: a Manual adjustment says why in its note; without one (blank counts as none) it is not sent. */
+function adjustNoteMissing(data: AdjustFormState): boolean {
+  return data.reasonCode === "MANUAL" && data.note.trim() === "";
+}
+
 function AdjustModal({ target, data, setData, saving, productsById, warehousesById, onSave, onClose }: AdjustModalProps) {
+  const noteRequired = data.reasonCode === "MANUAL";
+  const noteMissing = adjustNoteMissing(data);
   const product = target ? (productsById[target.productId] || target.product) : null;
   const warehouse = target ? ((target.warehouseId ? warehousesById[target.warehouseId] : undefined) || target.warehouse) : null;
 
@@ -1996,14 +2021,19 @@ function AdjustModal({ target, data, setData, saving, productsById, warehousesBy
           </div>
 
           <div>
-            <label className="text-[11px] text-muted-foreground block mb-1">Note (optional)</label>
+            <label className="text-[11px] text-muted-foreground block mb-1">{noteRequired ? "Note (required)" : "Note (optional)"}</label>
             <textarea
               value={data.note}
               onChange={e => setData((d) => ({ ...d, note: e.target.value }))}
               placeholder="Additional context for this adjustment..."
               rows={2}
+              required={noteRequired}
+              aria-required={noteRequired}
               className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder:text-muted-foreground focus:outline-none focus:border-orange-500/40 resize-none"
             />
+            {noteMissing && (
+              <p className="text-[10px] text-amber-400 mt-1">A note is required for a manual adjustment: say why the stock changed.</p>
+            )}
           </div>
         </div>
 
@@ -2011,7 +2041,7 @@ function AdjustModal({ target, data, setData, saving, productsById, warehousesBy
           <button onClick={onClose} className="flex-1 py-2 rounded-xl text-xs font-medium border border-white/10 text-muted-foreground hover:text-white hover:bg-white/5 transition-colors">Cancel</button>
           <button
             onClick={onSave}
-            disabled={saving || data.quantityChange === 0}
+            disabled={saving || data.quantityChange === 0 || noteMissing}
             className="flex-1 py-2 rounded-xl text-xs font-medium bg-orange-500/20 text-orange-400 border border-orange-500/30 hover:bg-orange-500/30 transition-colors disabled:opacity-50"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin mx-auto" /> : "Apply Adjustment"}
