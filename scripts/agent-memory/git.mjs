@@ -45,7 +45,8 @@ export function commitsSince(root, base, ref) {
     .map((rec) => {
       const parts = rec.split('\0');
       const sha = (parts[0] ?? '').trim();
-      const date = (parts[1] ?? '').trim() || null;
+      // git writes a UTC date as +00:00; the status files write UTC as Z.
+      const date = (parts[1] ?? '').trim().replace(/[+-]00:00$/, 'Z') || null;
       const rawSubject = parts[2] ?? '';
       const rawBody = parts[3] ?? '';
       const subject = (rawSubject.startsWith('S:') ? rawSubject.slice(2) : rawSubject).trim();

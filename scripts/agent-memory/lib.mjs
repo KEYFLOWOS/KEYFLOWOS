@@ -516,7 +516,8 @@ function parseIsoDate(raw) {
   }
   const ms = Date.parse(normalized);
   if (!Number.isFinite(ms)) return null;
-  const iso = m[4] !== undefined && m[6] !== undefined && m[8] !== undefined && !trimmed.includes(' ') ? trimmed : normalized;
+  const utc = m[8] !== undefined && /^[+-]00:?00$/.test(m[8]);
+  const iso = m[4] !== undefined && m[6] !== undefined && m[8] !== undefined && !utc && !trimmed.includes(' ') ? trimmed : normalized;
   return { ms, iso };
 }
 
