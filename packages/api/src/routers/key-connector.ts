@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { protectedProcedure, router } from "../trpc";
 import { assertBusinessRole } from "../lib/access";
 
@@ -232,29 +233,21 @@ export const keyConnectorRouter = router({
         "ADMIN",
       ]);
 
-      const connection = await ctx.db.integrationConnection.update({
-        where: {
-          businessId_providerKey: {
-            businessId,
-            providerKey: input.providerKey,
-          },
-        },
-        data: { lastSyncAt: new Date() },
-      });
-
       await ctx.db.connectorAuditLog.create({
         data: {
           businessId,
           userId,
           providerKey: input.providerKey,
-          connectionId: connection.id,
           action: "TRIGGER_SYNC",
-          status: "success",
-          details: `Sync triggered for ${input.providerKey}`,
+          status: "error",
+          details: `Sync execution not implemented for ${input.providerKey}`,
         },
       });
 
-      return { success: true, connectionId: connection.id };
+      throw new TRPCError({
+        code: "NOT_IMPLEMENTED",
+        message: "Connector sync execution is not implemented on the tRPC router",
+      });
     }),
 
   /**
@@ -389,31 +382,20 @@ export const keyConnectorRouter = router({
         "ADMIN",
       ]);
 
-      // Placeholder: In production this calls the AiGatewayService
-      // For now, log the attempt and return a structured response
       await ctx.db.connectorAuditLog.create({
         data: {
           businessId,
           userId,
           providerKey: input.providerKey ?? "ai_gateway",
           action: "AI_COMMAND",
-          status: "success",
-          details: `AI command processed: "${input.command}"`,
+          status: "error",
+          details: "AI command execution not implemented on the tRPC router",
         },
       });
 
-      return {
-        success: true,
-        action: "parsed",
-        command: input.command,
-        result: {
-          message: "Command acknowledged. Full AI processing will be available in the next phase.",
-          suggestedActions: [
-            "Connect a provider",
-            "Run a sync job",
-            "Check connection health",
-          ],
-        },
-      };
+      throw new TRPCError({
+        code: "NOT_IMPLEMENTED",
+        message: "Connector AI command execution is not implemented on the tRPC router",
+      });
     }),
 });

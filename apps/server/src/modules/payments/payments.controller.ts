@@ -3,6 +3,9 @@ import type { Request } from 'express';
 import { PaymentsService } from './payments.service';
 import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
 
+/** Public routes: AuthMiddleware attaches req.user when the caller sent a valid token, and nothing otherwise. */
+type OptionalUserRequest = { user?: { id?: string; role?: string } };
+
 /**
  * V1-46b-TOKEN-PAY-COMPLETE (M34, review ST-1; D-07, ruled 2026-10-31: token
  * links only). Every payment route the customer pay page (/pay/link/[token])
@@ -19,9 +22,11 @@ import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-
  * They replace the bare-id per-provider routes (POST invoice/:invoiceId/
  * {stripe, wipay, paypal/create-order} and POST paypal/capture/:orderId with
  * the invoice id in the body), which are retired. The bare-id status, the
- * gateway list and the generic checkout stay (KF-REVENUE-AUTH-PROJECTION-001
- * and release0-journey pin them) and answer an unknown-id 404 once every link
- * of the invoice is revoked or expired. Provider webhooks and the WiPay
+ * gateway list and the generic checkout stay for the operator: under D-379
+ * (V1-AR-ACCESS-2a; clarifies D-374) they answer an anonymous or non-member
+ * caller like an unknown id whether or not the invoice has a live link, and
+ * a viewer who could pass the tenant routes for the invoice's business as
+ * before (the optional req.user AuthMiddleware attaches). Provider webhooks and the WiPay
  * callback are keyed by the provider's own event and are unchanged. What
  * stands in for a guard on the token routes: the token IS the credential
  * (24 crypto-random bytes, V1-48; every refusal is one 404) plus the rate
@@ -38,10 +43,11 @@ export class PaymentsController {
   ) {}
 
   // V1-46b: unknown and closed ids answer one 404 (it was a plain Error, 500, for an unknown id).
+  // D-379: closed to every anonymous or non-member caller; the pay page uses the token route below.
   @PublicRateLimit(20, 60_000)
   @Get('invoice/:invoiceId/gateways')
-  async getGateways(@Param('invoiceId') invoiceId: string) {
-    return this.payments.getGatewaysForInvoice(invoiceId);
+  async getGateways(@Param('invoiceId') invoiceId: string, @Req() req: OptionalUserRequest) {
+    return this.payments.getGatewaysForInvoice(invoiceId, req?.user);
   }
 
   @PublicRateLimit(20, 60_000)
@@ -92,12 +98,12 @@ export class PaymentsController {
   // KF-REVENUE-AUTH-PROJECTION-001 (G5): public and previously unthrottled —
   // without a decorator the class-level guard returns true. Now limited like
   // the sibling gateways route, and the service answers with a projection
-  // instead of raw Payment rows. V1-46b: closed (404) once every link of the
-  // invoice is revoked or expired; the pay page polls the token route below.
+  // instead of raw Payment rows. D-379: closed (the unknown-id 404) to every
+  // anonymous or non-member caller; the pay page polls the token route below.
   @PublicRateLimit(20, 60_000)
   @Get('invoice/:invoiceId/status')
-  async getInvoicePaymentStatus(@Param('invoiceId') invoiceId: string) {
-    return this.payments.getInvoicePaymentStatus(invoiceId);
+  async getInvoicePaymentStatus(@Param('invoiceId') invoiceId: string, @Req() req: OptionalUserRequest) {
+    return this.payments.getInvoicePaymentStatus(invoiceId, req?.user);
   }
 
   @PublicRateLimit(20, 60_000)
@@ -118,8 +124,10 @@ export class PaymentsController {
       successUrl?: string;
       cancelUrl?: string;
     },
+    @Req() req: OptionalUserRequest,
   ) {
-    return this.payments.createGenericCheckout(body);
+    // D-379: the invoice payables are the operator's; the storefront order stays public.
+    return this.payments.createGenericCheckout(body, req?.user);
   }
 
   @PublicRateLimit(60, 60_000)

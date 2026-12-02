@@ -1389,10 +1389,14 @@ type Figures = { paid: number; due: number };
 
 /**
  * What every anonymous public reader of the pay link states for one invoice, through the real routes:
- * the token view (balance.amountPaid / amountDue), the token pay page, the bare-id public read (both
- * getInvoicePublicView: paid / remaining), the token status poll and the bare-id status route (both
- * PaymentsService.invoicePaymentStatus: paid / remaining), and the public receipt (its status, and its
- * amountPaid / amountDue when it answers 200).
+ * the token view (balance.amountPaid / amountDue), the token pay page (getInvoicePublicView: paid /
+ * remaining), the token status poll (PaymentsService.invoicePaymentStatus: paid / remaining), and the
+ * public receipt (its status, and its amountPaid / amountDue when it answers 200).
+ *
+ * D-379 (V1-AR-ACCESS-2a; clarifies D-374): the invoice id alone opens nothing for an anonymous caller,
+ * live link or not. The bare-id read and the bare-id status route were two of these anonymous readers;
+ * both are asserted closed here (404), and the bare-id status route is read as the operator instead
+ * (the same invoicePaymentStatus reader), so its figures stay pinned.
  */
 async function publicFigures(inv: string, token: string) {
   const t = encodeURIComponent(token);
@@ -1400,16 +1404,21 @@ async function publicFigures(inv: string, token: string) {
   const payPage = await agent().get(`/commerce/public/invoice-link/${t}/pay`);
   const bareView = await agent().get(`/commerce/invoices/${inv}`);
   const tokenStatus = await agent().get(`/payments/public/invoice-link/${t}/status`);
-  const bareStatus = await agent().get(`/payments/invoice/${inv}/status`);
+  const anonBareStatus = await agent().get(`/payments/invoice/${inv}/status`);
+  const bareStatus = await agent().get(`/payments/invoice/${inv}/status`).set(HEADER, ID.ownerA);
   const receipt = await agent().get(`/commerce/public/invoice-link/${t}/receipt`);
-  for (const [label, res] of Object.entries({ view, payPage, bareView, tokenStatus, bareStatus })) {
+  for (const [label, res] of Object.entries({ view, payPage, tokenStatus, bareStatus })) {
     expect(res.status, `${inv} ${label}: ${JSON.stringify(res.body)}`).toBe(200);
+  }
+  for (const [label, res] of Object.entries({ bareView, anonBareStatus })) {
+    expect(res.status, `${inv} ${label} (anonymous, D-379): ${JSON.stringify(res.body)}`).toBe(404);
+    expect(res.body, `${inv} ${label}`).not.toHaveProperty('paid');
+    expect(res.body, `${inv} ${label}`).not.toHaveProperty('remaining');
   }
   expect(view.body.ok, JSON.stringify(view.body)).toBe(true);
   const readers: Record<string, Figures> = {
     tokenView: { paid: view.body.balance.amountPaid, due: view.body.balance.amountDue },
     payPage: { paid: payPage.body.paid, due: payPage.body.remaining },
-    bareView: { paid: bareView.body.paid, due: bareView.body.remaining },
     tokenStatus: { paid: tokenStatus.body.paid, due: tokenStatus.body.remaining },
     bareStatus: { paid: bareStatus.body.paid, due: bareStatus.body.remaining },
   };
@@ -1421,11 +1430,11 @@ async function publicFigures(inv: string, token: string) {
 
 /** The same figures from every reader. */
 function everyReader(f: Figures): Record<string, Figures> {
-  return { tokenView: f, payPage: f, bareView: f, tokenStatus: f, bareStatus: f };
+  return { tokenView: f, payPage: f, tokenStatus: f, bareStatus: f };
 }
 
 describe('CR-29b-1 (FOLLOW3-A4-PUBLIC-PAID-NET): every public reader of the pay link states the net received as paid', () => {
-  it('PN-01: 60 + 40 paid, the 40 refunded through POST .../payments/:id/refund -> the token view, the token pay page, the bare-id public read, the token status poll and the bare-id status route state 60 paid, 40 due: the receipt\'s amountPaid and amountDue, balanceOfStoredRows(...).net and the ledger cash net', async () => {
+  it('PN-01: 60 + 40 paid, the 40 refunded through POST .../payments/:id/refund -> the token view, the token pay page, the token status poll and the bare-id status route read by the operator state 60 paid, 40 due (the bare id answers an anonymous caller 404: D-379): the receipt\'s amountPaid and amountDue, balanceOfStoredRows(...).net and the ledger cash net', async () => {
     const inv = ID.invPublicPart;
     const token = await mintLink(inv);
     await seedPartRefund(inv, 'V29A-PN');

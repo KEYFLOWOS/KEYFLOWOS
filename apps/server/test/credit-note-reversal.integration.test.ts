@@ -1992,10 +1992,20 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
   });
 
   const c = () => request(commerceApp.getHttpServer());
-  /** The bare-id public read, anonymous (getInvoiceForViewer's projection branch). */
-  const publicView = (inv: string) => c().get(`/commerce/invoices/${inv}`);
+  /** The bare-id read, anonymous. D-379 (V1-AR-ACCESS-2a; clarifies D-374): the unknown-id 404, live link or not. */
+  const bareView = (inv: string) => c().get(`/commerce/invoices/${inv}`);
   /** The customer pay page's read (/pay/link/[token]). */
   const payPage = (token: string) => c().get(`/commerce/public/invoice-link/${encodeURIComponent(token)}/pay`);
+  /**
+   * The customer's view of an invoice with a live link. It was the anonymous bare-id read (the projection); under
+   * D-379 the id alone answers 404, asserted here each time, and the same projection is read through the link token.
+   */
+  const publicView = async (inv: string, token: string) => {
+    const bare = await bareView(inv);
+    expect(bare.status, `anonymous bare-id read of ${inv}: ${JSON.stringify(bare.body)}`).toBe(404);
+    expect(bare.body, inv).not.toHaveProperty('remaining');
+    return payPage(token);
+  };
   /** The public token view (/public/invoice/[token]): the invoice block plus `balance`. */
   const tokenView = (token: string) => c().get(`/commerce/public/invoice-link/${encodeURIComponent(token)}`);
   const intent = (token: string, body: Record<string, unknown>) =>
@@ -2030,12 +2040,12 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
 
   let A: { inv: string; token: string };
 
-  it("CN-32 RED-BEFORE W4-CREDIT-AWARE-READERS CR-V44-1 (D-13, D-75): a 100 invoice with 20 paid and 30 credited shows 50 due on the bare-id public view, the token pay page and the token view; another business's APPLIED note and payment on it move nothing; W5-CREDIT-AWARE-PAY: the token status poll states the same 50 due and the 30 credited", async () => {
+  it("CN-32 RED-BEFORE W4-CREDIT-AWARE-READERS CR-V44-1 (D-13, D-75): a 100 invoice with 20 paid and 30 credited shows 50 due on the token pay page and the token view (the bare id answers an anonymous caller 404: D-379); another business's APPLIED note and payment on it move nothing; W5-CREDIT-AWARE-PAY: the token status poll states the same 50 due and the 30 credited", async () => {
     A = await seedCreditedWithLink('cr_readers', 20, 30);
     expect((await invoiceRow(A.inv)).status).toBe('PARTIALLY_CREDITED');
 
     // RED-BEFORE (pkt/W4-CREDIT-REFUND-PAIDAT-repair 18014bef): 404, PARTIALLY_CREDITED was not shareable.
-    const view = await publicView(A.inv);
+    const view = await publicView(A.inv, A.token);
     expect(view.status, JSON.stringify(view.body)).toBe(200);
     expect(view.body).toMatchObject({ status: 'PARTIALLY_CREDITED', total: TOTAL, paid: 20, remaining: 50 });
     const page = await payPage(A.token);
@@ -2072,7 +2082,7 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
         invoiceId: A.inv,
       },
     });
-    expect((await publicView(A.inv)).body, 'own-tenant rows only').toMatchObject({ paid: 20, remaining: 50 });
+    expect((await publicView(A.inv, A.token)).body, 'own-tenant rows only').toMatchObject({ paid: 20, remaining: 50 });
     expect((await payPage(A.token)).body).toMatchObject({ paid: 20, remaining: 50 });
     expect((await tokenView(A.token)).body.balance).toEqual({ amountPaid: 20, amountDue: 50, paidAt: null });
 
@@ -2095,7 +2105,7 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
     expect(pending.map((p) => Number(p.amount)), 'capped at the remainder net of credits').toEqual([50]);
     expect((await invoiceRow(A.inv)).status).toBe('PARTIALLY_CREDITED');
     expect(await ledgerCounts(ID.biz), 'an intent posts nothing').toEqual(before);
-    expect((await publicView(A.inv)).body, 'a PENDING intent is not money received').toMatchObject({ paid: 20, remaining: 50 });
+    expect((await publicView(A.inv, A.token)).body, 'a PENDING intent is not money received').toMatchObject({ paid: 20, remaining: 50 });
   });
 
   it('CN-34 RED-BEFORE W4-CREDIT-AWARE-READERS CR-V44-1 (D-78): mark-paid records exactly the 50 the credits leave owing and leaves the invoice PARTIALLY_CREDITED with the receivable at 0; then 0 is due, the intent is 409 and a second mark-paid writes nothing', async () => {
@@ -2121,7 +2131,7 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
     expect(emitted.filter((e) => e.name === 'invoice.paid'), 'no invoice.paid: the invoice is not PAID').toEqual([]);
 
     // Nothing is due any more on any share surface (own-tenant rows: 20 + 50 paid, 30 credited).
-    expect((await publicView(A.inv)).body).toMatchObject({ status: 'PARTIALLY_CREDITED', paid: 70, remaining: 0 });
+    expect((await publicView(A.inv, A.token)).body).toMatchObject({ status: 'PARTIALLY_CREDITED', paid: 70, remaining: 0 });
     expect((await payPage(A.token)).body).toMatchObject({ paid: 70, remaining: 0 });
     expect((await tokenView(A.token)).body.balance).toEqual({ amountPaid: 70, amountDue: 0, paidAt: null });
     const settled = await intent(A.token, { method: 'cash', amount: 5 });
@@ -2152,7 +2162,7 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
     expect(await ledgerCounts(ID.biz), 'no posting').toEqual(before);
     expect(await invoiceRow(F.inv)).toMatchObject({ status: 'FULLY_CREDITED', paidAt: null });
 
-    expect((await publicView(F.inv)).status).toBe(404);
+    expect((await bareView(F.inv)).status).toBe(404);
     expect((await payPage(F.token)).status).toBe(404);
     expect((await tokenView(F.token)).body).toMatchObject({ ok: false });
     expect((await intent(F.token, { method: 'cash', amount: 10 })).status).toBe(404);
@@ -2165,11 +2175,15 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
   it('CN-36 SEC-CAR-1 W4-CREDIT-AWARE-READERS (D-78; ST-PL04-1 / CR-PL04-2): a credit-note void that commits between mark-paid reading a settled PARTIALLY_CREDITED invoice and its reload is answered 409, not 200 for an invoice that owes again; nothing written, and the retry collects what is owed', async () => {
     const { CommerceService } = await import('../src/modules/commerce/commerce.service');
     const inv = await seedInvoice('car1_race', 'SENT');
+    // D-379 (V1-AR-ACCESS-2a; clarifies D-374, AR-04): the customer's view is read through the invoice's live pay link.
+    const link = await createLink(inv);
+    expect(link.status).toBe(201);
+    const token: string = link.body.token;
     expect((await recordPaymentRoute(inv, 70, 'car1_race_pay')).status).toBe(201);
     const note = await createNote(inv, 30);
     expect((await applyNote(note.id)).status).toBe(201);
     expect(await invoiceRow(inv)).toMatchObject({ status: 'PARTIALLY_CREDITED' });
-    expect((await publicView(inv)).body, '70 paid + 30 credited: nothing owing').toMatchObject({ paid: 70, remaining: 0 });
+    expect((await publicView(inv, token)).body, '70 paid + 30 credited: nothing owing').toMatchObject({ paid: 70, remaining: 0 });
 
     // The race, made deterministic: mark-paid's first invoice read (select) sees the settled
     // PARTIALLY_CREDITED row; its reload (the first findUnique carrying `include`) runs only after
@@ -2215,7 +2229,7 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
     expect(JSON.stringify(res.body)).toContain('Invoice is PARTIALLY_PAID, not PAID; reload it and try again');
     expect((await paymentsOf(inv)).map((p) => p.id), 'nothing written').toEqual(paymentsBefore.map((p) => p.id));
     expect(await invoiceRow(inv)).toMatchObject({ status: 'PARTIALLY_PAID', paidAt: null });
-    expect((await publicView(inv)).body).toMatchObject({ status: 'PARTIALLY_PAID', paid: 70, remaining: 30 });
+    expect((await publicView(inv, token)).body).toMatchObject({ status: 'PARTIALLY_PAID', paid: 70, remaining: 30 });
     expect(emitted.filter((e) => e.name === 'invoice.paid'), 'no invoice.paid').toEqual([]);
 
     // Reloaded and asked again, mark-paid collects the 30 the void put back and the invoice is PAID.
@@ -2372,8 +2386,16 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
     const capture = (token: string, orderId: string) =>
       c().post(`/payments/public/invoice-link/${encodeURIComponent(token)}/paypal/capture/${encodeURIComponent(orderId)}`).send({});
     const receipt = (token: string) => c().get(`/commerce/public/invoice-link/${encodeURIComponent(token)}/receipt`);
-    const bareStatus = (inv: string) => c().get(`/payments/invoice/${encodeURIComponent(inv)}/status`);
-    const bareCheckout = (inv: string) => c().post('/payments/create-checkout').send({ payableType: 'invoice', payableId: inv, ...STRIPE_BODY });
+    // D-379: the bare-id status poll and generic checkout answer an anonymous caller like an unknown id; `as` names
+    // the operator (the owner), for whom they are unchanged.
+    const bareStatus = (inv: string, as?: string) => {
+      const req = c().get(`/payments/invoice/${encodeURIComponent(inv)}/status`);
+      return as ? req.set(HEADER, as) : req;
+    };
+    const bareCheckout = (inv: string, as?: string) => {
+      const req = c().post('/payments/create-checkout');
+      return (as ? req.set(HEADER, as) : req).send({ payableType: 'invoice', payableId: inv, ...STRIPE_BODY });
+    };
     const wipayCallback = (inv: string, txn: string, requested: number) =>
       c()
         .get('/payments/wipay/callback')
@@ -2389,7 +2411,7 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
     const stripeAmount = () => new URLSearchParams(lastCall((u) => u.startsWith('https://api.stripe.com/')).body).get('line_items[0][price_data][unit_amount]');
     const wipayTotal = () => new URLSearchParams(lastCall((u) => u.includes('wipayfinancial.com')).body).get('total');
 
-    it("CAP-01 RED-BEFORE W5-CREDIT-AWARE-PAY CR-V44-1 (D-13, D-75): a 100 invoice with 20 paid and 30 credited: the token status poll, the bare-id status poll and the receipt state 50 due and the 30 credited; the gateway list answers; the Stripe, WiPay and PayPal checkouts ask for 50, not 100; another business's note and payment on it move nothing; a checkout records nothing", async () => {
+    it("CAP-01 RED-BEFORE W5-CREDIT-AWARE-PAY CR-V44-1 (D-13, D-75): a 100 invoice with 20 paid and 30 credited: the token status poll, the bare-id status poll read by the operator and the receipt state 50 due and the 30 credited (the bare id answers an anonymous caller 404: D-379); the gateway list answers; the Stripe, WiPay and PayPal checkouts ask for 50, not 100; another business's note and payment on it move nothing; a checkout records nothing", async () => {
       const X = await seedCreditedWithLink('cap_due', 20, 30);
       expect((await invoiceRow(X.inv)).status).toBe('PARTIALLY_CREDITED');
       // W10-PAYPAL-CURRENCY (D-106): PayPal does not support TTD, so the PayPal checkout is shown on the same position
@@ -2410,7 +2432,10 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
       expect(poll.status, JSON.stringify(poll.body)).toBe(200);
       expect(Object.keys(poll.body).sort()).toEqual(['credited', 'currency', 'lastPaymentAt', 'paid', 'remaining', 'status']);
       expect(poll.body).toMatchObject({ status: 'PARTIALLY_CREDITED', paid: 20, remaining: 50, credited: 30, currency: 'TTD' });
-      const bare = await bareStatus(X.inv);
+      const anonBare = await bareStatus(X.inv);
+      expect(anonBare.status, JSON.stringify(anonBare.body)).toBe(404);
+      expect(anonBare.body).not.toHaveProperty('remaining');
+      const bare = await bareStatus(X.inv, ID.owner);
       expect(bare.status, JSON.stringify(bare.body)).toBe(200);
       expect(bare.body).toMatchObject({ status: 'PARTIALLY_CREDITED', paid: 20, remaining: 50, credited: 30 });
       const rc = await receipt(X.token);
@@ -2525,15 +2550,20 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
       expect(stripeAmount()).toBe('6000');
     });
 
-    it('CAP-05 RED-BEFORE W5-CREDIT-AWARE-PAY CR-V44-1: a FULLY_CREDITED invoice stays unpayable: the token routes and the receipt answer 404, the bare-id status poll 404, and the bare-id checkout, which reaches the payable gate, answers 409 with no provider called and nothing written', async () => {
+    it('CAP-05 RED-BEFORE W5-CREDIT-AWARE-PAY CR-V44-1: a FULLY_CREDITED invoice stays unpayable: the token routes and the receipt answer 404, the bare-id status poll 404 (anonymous and operator), and the bare-id checkout by the operator, which reaches the payable gate, answers 409 with no provider called and nothing written (an anonymous bare-id checkout answers the unknown-id 404: D-379)', async () => {
       const F = await seedCreditedWithLink('cap_full', 0, TOTAL);
       expect((await invoiceRow(F.inv)).status).toBe('FULLY_CREDITED');
       const calls = providerCalls.length;
-      for (const res of [await tokenStatus(F.token), await tokenGateways(F.token), await checkout(F.token, STRIPE_BODY), await receipt(F.token), await bareStatus(F.inv)]) {
+      for (const res of [await tokenStatus(F.token), await tokenGateways(F.token), await checkout(F.token, STRIPE_BODY), await receipt(F.token), await bareStatus(F.inv), await bareStatus(F.inv, ID.owner)]) {
         expect(res.status, JSON.stringify(res.body)).toBe(404);
       }
+      // D-379: an anonymous caller does not reach the payable gate by the id; the answer is the unknown id's.
+      const anonBare = await bareCheckout(F.inv);
+      const unknownBare = await bareCheckout(`${P}no_such_invoice`);
+      expect(anonBare.status, JSON.stringify(anonBare.body)).toBe(404);
+      expect(anonBare.body.message).toBe(unknownBare.body.message);
       // Base: 400 'Invoice ... is not in a payable state (FULLY_CREDITED)'.
-      const bare = await bareCheckout(F.inv);
+      const bare = await bareCheckout(F.inv, ID.owner);
       expect(bare.status, JSON.stringify(bare.body)).toBe(409);
       expect(bare.body.message).toBe('Invoice is fully credited; nothing is owed');
       expect(providerCalls.length, 'no provider called').toBe(calls);

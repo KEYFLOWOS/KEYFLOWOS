@@ -1293,6 +1293,11 @@ export class StoreOrderService {
   }
 
   async getPublicOrder(orderId: string, email: string) {
+    // V1-AR-ACCESS-1 (D-373): the route is unauthenticated and keyed by the order id and the customer's email
+    // together; a missing, empty or non-string email answers the same 404 an unknown order does, before any read.
+    if (typeof email !== 'string' || email.trim() === '') {
+      throw new NotFoundException('Order not found');
+    }
     const order = await this.prisma.client.marketplaceOrder.findFirst({
       where: { id: orderId, customerEmail: email },
       include: { items: true },

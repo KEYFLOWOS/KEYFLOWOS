@@ -1189,14 +1189,20 @@ describe('W11-STORE-OWN-PAYMENT-KEYS (D-138): a storefront offers PayPal and Str
     expect(paypalRequests(), 'no PayPal HTTP request').toEqual([]);
   });
 
-  it("OPK-05 (control; the invoice pay link is not changed here): with the platform's PayPal and Stripe in the env and no keys of the business's own, the pay-link gateway list (token route) and the bare-id list still offer both, as built (a deviation recorded for an owner ruling); an invoice's PayPal capture webhook is still verified with the platform's app and recorded once", async () => {
+  it("OPK-05 (control; the invoice pay link is not changed here): with the platform's PayPal and Stripe in the env and no keys of the business's own, the pay-link gateway list (token route) and the bare-id list read by the operator still offer both, as built (a deviation recorded for an owner ruling); an invoice's PayPal capture webhook is still verified with the platform's app and recorded once", async () => {
     setEnv({ ...PLATFORM_PAYPAL, ...PLATFORM_PAYPAL_WEBHOOK, ...PLATFORM_STRIPE });
     await clearRateLimits();
     const byToken = await agent().get(`/payments/public/invoice-link/${encodeURIComponent(PAY_TOKEN)}/gateways`);
     expect(byToken.status, JSON.stringify(byToken.body)).toBe(200);
     expect(byToken.body.map((g: { id: string }) => g.id).sort(), 'the pay-link list (as built)').toEqual(['paypal', 'stripe']);
     await clearRateLimits();
-    const bareId = await agent().get(`/payments/invoice/${encodeURIComponent(ID.invLink)}/gateways`);
+    // D-379 (V1-AR-ACCESS-2a; clarifies D-374): the bare-id list answers an anonymous caller the unknown-id 404 although
+    // the invoice has a live link (it was this same list before); the operator still reads it, as built.
+    const anonBareId = await agent().get(`/payments/invoice/${encodeURIComponent(ID.invLink)}/gateways`);
+    expect(anonBareId.status, JSON.stringify(anonBareId.body)).toBe(404);
+    expect(JSON.stringify(anonBareId.body)).not.toContain('paypal');
+    await clearRateLimits();
+    const bareId = await agent().get(`/payments/invoice/${encodeURIComponent(ID.invLink)}/gateways`).set('x-test-user', ID.owner);
     expect(bareId.status, JSON.stringify(bareId.body)).toBe(200);
     expect(bareId.body.map((g: { id: string }) => g.id).sort(), 'the bare-id list (as built)').toEqual(['paypal', 'stripe']);
 
