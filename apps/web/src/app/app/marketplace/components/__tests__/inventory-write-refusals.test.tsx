@@ -225,8 +225,8 @@ describe("W11-WEB-INVENTORY-REFUSALS: the Manual adjustment note, and saying a w
     await clickAndSettle(screen.getByRole("button", { name: "−" }));
     fireEvent.change(within(modal(ADJUST)).getByRole("combobox"), { target: { value: "MANUAL" } });
 
-    expect(within(modal(ADJUST)).getByText(/note \(required\)/i)).toBeInTheDocument();
-    expect(within(modal(ADJUST)).getByText(/a note is required for a manual adjustment/i)).toBeInTheDocument();
+    const note = within(modal(ADJUST)).getByLabelText(/note \(required\)/i);
+    expect(note).toHaveAccessibleDescription(/a note is required for a manual adjustment/i);
 
     await clickAndSettle(screen.getByRole("button", { name: /apply adjustment/i }));
     expect(api.apiPost).not.toHaveBeenCalled();

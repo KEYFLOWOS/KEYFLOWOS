@@ -8,10 +8,11 @@
  * records in a hidden module (purchase orders, say) still sees them read-only. Callers ask this hook, never the flag
  * map, so that upgrade reaches every door at once.
  */
+import type { V1HiddenModuleKey } from "@keyflow/shared";
 import { isFeatureEnabled } from "./feature-flags";
 
-/** The modules v1 hides behind a flag. */
-export type HiddenModuleKey = "procurement";
+/** The v1 hidden modules (packages/shared v1-modules.ts) that have a build-time flag here so far; NAV-B-HIDE widens it. */
+export type HiddenModuleKey = Extract<V1HiddenModuleKey, "procurement">;
 
 export function useModuleVisible(module: HiddenModuleKey): boolean {
   return isFeatureEnabled(module);

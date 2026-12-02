@@ -1,7 +1,7 @@
 // @keyflow:dormant
 "use client";
 
-import { useState, useEffect, useRef, type Dispatch, type SetStateAction, type RefObject } from "react";
+import { useState, useEffect, useRef, useId, type Dispatch, type SetStateAction, type RefObject } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
@@ -1956,6 +1956,8 @@ function adjustNoteMissing(data: AdjustFormState): boolean {
 function AdjustModal({ target, data, setData, saving, productsById, warehousesById, onSave, onClose }: AdjustModalProps) {
   const noteRequired = data.reasonCode === "MANUAL";
   const noteMissing = adjustNoteMissing(data);
+  const noteId = useId();
+  const noteHintId = `${noteId}-hint`;
   const product = target ? (productsById[target.productId] || target.product) : null;
   const warehouse = target ? ((target.warehouseId ? warehousesById[target.warehouseId] : undefined) || target.warehouse) : null;
 
@@ -2021,18 +2023,20 @@ function AdjustModal({ target, data, setData, saving, productsById, warehousesBy
           </div>
 
           <div>
-            <label className="text-[11px] text-muted-foreground block mb-1">{noteRequired ? "Note (required)" : "Note (optional)"}</label>
+            <label htmlFor={noteId} className="text-[11px] text-muted-foreground block mb-1">{noteRequired ? "Note (required)" : "Note (optional)"}</label>
             <textarea
+              id={noteId}
               value={data.note}
               onChange={e => setData((d) => ({ ...d, note: e.target.value }))}
               placeholder="Additional context for this adjustment..."
               rows={2}
               required={noteRequired}
               aria-required={noteRequired}
+              aria-describedby={noteMissing ? noteHintId : undefined}
               className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder:text-muted-foreground focus:outline-none focus:border-orange-500/40 resize-none"
             />
             {noteMissing && (
-              <p className="text-[10px] text-amber-400 mt-1">A note is required for a manual adjustment: say why the stock changed.</p>
+              <p id={noteHintId} className="text-[10px] text-amber-400 mt-1">A note is required for a manual adjustment: say why the stock changed.</p>
             )}
           </div>
         </div>
