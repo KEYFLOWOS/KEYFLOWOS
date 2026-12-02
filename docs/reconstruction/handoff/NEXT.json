@@ -21,8 +21,8 @@
     {
      "id": "GEN-NO-TENANT-HARDCODE",
      "priority": "P1",
-     "stage": "returned",
-     "next_action": "two independent reviews, then the next Claude wave"
+     "stage": "changes_requested",
+     "next_action": "round 2 fixes being built (worker); then delta reviews"
     },
     {
      "id": "PHASE1-TRUTH",
@@ -33,8 +33,8 @@
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
      "priority": "P1",
-     "stage": "claimed",
-     "next_action": "build tests-first (worker), then two reviews and a wave"
+     "stage": "review",
+     "next_action": "two independent reviews running"
     }
    ],
    "blocked": []
@@ -189,7 +189,7 @@
   ]
  },
  "capacity": {
-  "claude": 1,
+  "claude": 2,
   "antigravity": 0
  },
  "pull": {
