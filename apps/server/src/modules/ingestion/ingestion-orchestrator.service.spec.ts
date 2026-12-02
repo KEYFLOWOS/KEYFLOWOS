@@ -63,6 +63,15 @@ describe('IngestionOrchestrator', () => {
     governance = { createApprovalItem: vi.fn() };
     keyInboxActionExecutor = { execute: vi.fn() };
 
+    const actionBoundary = {
+      admitGovernedEffect: vi.fn(async (_b: string, _c: string, _a: unknown, _ctx: unknown, fn: () => Promise<unknown>) => ({
+        actionId: 'test',
+        fingerprint: 'fp',
+        result: await fn(),
+        replayed: false,
+      })),
+    };
+
     service = new IngestionOrchestrator(
       prisma as unknown as PrismaService,
       entityResolution as unknown as EntityResolutionService,
@@ -70,6 +79,7 @@ describe('IngestionOrchestrator', () => {
       {} as DriveIntakeOrchestrator,
       keyInbox as unknown as KeyInboxService,
       keyInboxActionExecutor as unknown as KeyInboxActionExecutorService,
+      actionBoundary as never,
     );
   });
 
@@ -407,6 +417,7 @@ describe('IngestionOrchestrator.execute on a google_drive item checks the approv
       drive as unknown as DriveIntakeOrchestrator,
       {} as KeyInboxService,
       {} as KeyInboxActionExecutorService,
+      {} as any,
     );
     return { service, prisma, drive };
   }

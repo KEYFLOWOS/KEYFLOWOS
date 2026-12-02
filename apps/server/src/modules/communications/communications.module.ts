@@ -27,9 +27,10 @@ import { KeyInboxModule } from '../key-inbox/key-inbox.module';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 import { StructureModule } from '../structure/structure.module';
 import { WhatsAppModule } from '../whatsapp/whatsapp.module';
+import { KeyAutonomyModule } from '../key-autonomy/key-autonomy.module';
 
 @Module({
-  imports: [forwardRef(() => AiModule), CommandModule, CrmModule, TaskAssignmentModule, TimelineModule, KeyInboxModule, PrismaModule, StructureModule, WhatsAppModule],
+  imports: [forwardRef(() => AiModule), forwardRef(() => KeyAutonomyModule), CommandModule, CrmModule, TaskAssignmentModule, TimelineModule, KeyInboxModule, PrismaModule, StructureModule, WhatsAppModule],
   controllers: [
     CommunicationsController,
     InboundCommunicationsController,

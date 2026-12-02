@@ -1,7 +1,7 @@
 import { Injectable, Inject, NotFoundException, BadRequestException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { IngestionOrchestrator } from './ingestion-orchestrator.service';
+import { IngestionOrchestrator, computeIngestionPlanHash } from './ingestion-orchestrator.service';
 import { ListIngestionItemsQuery } from './dto/ingestion-item.dto';
 
 export interface IngestionItemListResult {
@@ -83,8 +83,11 @@ export class DataInboxService {
     return this.serializeItem(item);
   }
 
-  async approveItem(businessId: string, itemId: string, userId: string) {
+  async approveItem(businessId: string, itemId: string, userId: string, expectedPlanHash?: string) {
     await this.guardOwnership(businessId, itemId);
+    if (expectedPlanHash !== undefined) {
+      return this.orchestrator.execute(itemId, userId || 'user', expectedPlanHash);
+    }
     return this.orchestrator.execute(itemId, userId || 'user');
   }
 
@@ -115,11 +118,17 @@ export class DataInboxService {
   }
 
   private serializeItem(item: Record<string, unknown>) {
+    const proposedActions = item.proposedActions ?? [];
+    const planHash =
+      typeof this.orchestrator?.computePlanHash === 'function'
+        ? this.orchestrator.computePlanHash(item.proposedActions)
+        : computeIngestionPlanHash(item.proposedActions);
     return {
       ...item,
       attachments: item.attachments ?? [],
       extractedData: item.extractedData ?? {},
-      proposedActions: item.proposedActions ?? [],
+      proposedActions,
+      planHash,
       userFeedback: item.userFeedback ?? null,
       executedResults: item.executedResults ?? null,
     };

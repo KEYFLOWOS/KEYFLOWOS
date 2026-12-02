@@ -88,8 +88,11 @@ export class ContentOpsController {
 
   @Get('businesses/:businessId/content-requests/:requestId')
   @RateLimit(60, 60_000)
-  async getById(@Param('requestId') requestId: string) {
-    return this.contentRequests.getById(requestId);
+  async getById(
+    @Param('requestId') requestId: string,
+    @Param('businessId') businessId?: string,
+  ) {
+    return this.contentRequests.getById(requestId, businessId);
   }
 
   @Patch('businesses/:businessId/content-requests/:requestId')
@@ -97,8 +100,10 @@ export class ContentOpsController {
   async update(
     @Param('requestId') requestId: string,
     @Body() body: UpdateContentRequestDto,
+    @Request() req?: ExpressRequest & { user?: { id: string } },
+    @Param('businessId') businessId?: string,
   ) {
-    return this.contentRequests.updateRequest(requestId, body);
+    return this.contentRequests.updateRequest(requestId, body, req?.user?.id, businessId);
   }
 
   @Post('businesses/:businessId/content-requests/:requestId/submit')
@@ -106,8 +111,9 @@ export class ContentOpsController {
   async submit(
     @Param('requestId') requestId: string,
     @Request() req: ExpressRequest & { user?: { id: string } },
+    @Param('businessId') businessId?: string,
   ) {
-    return this.contentRequests.submitRequest(requestId, req.user?.id ?? 'system');
+    return this.contentRequests.submitRequest(requestId, req.user?.id ?? 'system', businessId);
   }
 
   @Post('businesses/:businessId/content-requests/:requestId/assign')
@@ -116,8 +122,9 @@ export class ContentOpsController {
     @Param('requestId') requestId: string,
     @Body() body: { teamMemberIds: string[] },
     @Request() req: ExpressRequest & { user?: { id: string } },
+    @Param('businessId') businessId?: string,
   ) {
-    return this.contentRequests.assignRequest(requestId, body.teamMemberIds, req.user?.id ?? 'system');
+    return this.contentRequests.assignRequest(requestId, body.teamMemberIds, req.user?.id ?? 'system', businessId);
   }
 
   @Post('businesses/:businessId/content-requests/:requestId/start-production')
@@ -125,8 +132,9 @@ export class ContentOpsController {
   async startProduction(
     @Param('requestId') requestId: string,
     @Request() req: ExpressRequest & { user?: { id: string } },
+    @Param('businessId') businessId?: string,
   ) {
-    return this.contentRequests.startProduction(requestId, req.user?.id ?? 'system');
+    return this.contentRequests.startProduction(requestId, req.user?.id ?? 'system', businessId);
   }
 
   @Post('businesses/:businessId/content-requests/:requestId/submit-for-review')
@@ -135,8 +143,9 @@ export class ContentOpsController {
     @Param('requestId') requestId: string,
     @Request() req: ExpressRequest & { user?: { id: string } },
     @Body() body: { comment?: string },
+    @Param('businessId') businessId?: string,
   ) {
-    return this.contentRequests.submitForReview(requestId, req.user?.id ?? 'system', body.comment);
+    return this.contentRequests.submitForReview(requestId, req.user?.id ?? 'system', body.comment, businessId);
   }
 
   @Post('businesses/:businessId/content-requests/:requestId/review')
@@ -145,12 +154,14 @@ export class ContentOpsController {
     @Param('requestId') requestId: string,
     @Body() body: ContentReviewDto,
     @Request() req: ExpressRequest & { user?: { id: string } },
+    @Param('businessId') businessId?: string,
   ) {
     return this.contentRequests.reviewContent(
       requestId,
       body.action,
       req.user?.id ?? 'system',
       body.comment,
+      businessId,
     );
   }
 
@@ -160,8 +171,15 @@ export class ContentOpsController {
     @Param('requestId') requestId: string,
     @Body() body: UploadDeliverablesDto,
     @Request() req: ExpressRequest & { user?: { id: string } },
+    @Param('businessId') businessId?: string,
   ) {
-    return this.contentRequests.uploadDeliverables(requestId, body.fileIds, body.folderId, req.user?.id ?? 'system');
+    return this.contentRequests.uploadDeliverables(
+      requestId,
+      body.fileIds,
+      body.folderId,
+      req.user?.id ?? 'system',
+      businessId,
+    );
   }
 
   @Post('businesses/:businessId/content-requests/:requestId/deliver')
@@ -169,8 +187,9 @@ export class ContentOpsController {
   async deliver(
     @Param('requestId') requestId: string,
     @Request() req: ExpressRequest & { user?: { id: string } },
+    @Param('businessId') businessId?: string,
   ) {
-    return this.contentRequests.deliverRequest(requestId, req.user?.id ?? 'system');
+    return this.contentRequests.deliverRequest(requestId, req.user?.id ?? 'system', businessId);
   }
 
   /**
@@ -196,8 +215,9 @@ export class ContentOpsController {
   async cancel(
     @Param('requestId') requestId: string,
     @Request() req: ExpressRequest & { user?: { id: string } },
+    @Param('businessId') businessId?: string,
   ) {
-    return this.contentRequests.cancelRequest(requestId, req.user?.id ?? 'system');
+    return this.contentRequests.cancelRequest(requestId, req.user?.id ?? 'system', businessId);
   }
 
   // --- Drive integration ---
@@ -209,7 +229,7 @@ export class ContentOpsController {
     @Param('requestId') requestId: string,
     @Body() body: { parentFolderId?: string },
   ) {
-    const request = await this.contentRequests.getById(requestId);
+    const request = await this.contentRequests.getById(requestId, businessId);
     return this.delivery.createFolder(businessId, requestId, request.businessGoal, body.parentFolderId);
   }
 
@@ -220,12 +240,17 @@ export class ContentOpsController {
     @Param('requestId') requestId: string,
     @Body() body: { title: string },
   ) {
+    await this.contentRequests.getById(requestId, businessId);
     return this.delivery.createDoc(businessId, requestId, body.title);
   }
 
   @Get('businesses/:businessId/content-requests/:requestId/delivery-status')
   @RateLimit(60, 60_000)
-  async deliveryStatus(@Param('requestId') requestId: string) {
+  async deliveryStatus(
+    @Param('requestId') requestId: string,
+    @Param('businessId') businessId?: string,
+  ) {
+    await this.contentRequests.getById(requestId, businessId);
     return this.delivery.getDeliveryStatus(requestId);
   }
 }

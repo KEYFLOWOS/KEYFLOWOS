@@ -2,17 +2,25 @@ import {
   BadRequestException,
   Body,
   Controller,
+  ForbiddenException,
   Get,
   Inject,
   Param,
   Post,
   Query,
+  Req,
   UseGuards,
+  forwardRef,
 } from '@nestjs/common';
 import { z } from 'zod';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { safeBoundaryRefusalMessage } from '../key-autonomy/action-boundary/action-envelope';
+import {
+  ActionNotClearedError,
+  KeyActionBoundaryService,
+} from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { KnowledgeIngestionService, MAX_PG_INT32 } from './knowledge-ingestion.service';
 
 export const MAX_SYNC_TEXT_BYTES = 64 * 1024;
@@ -107,6 +115,8 @@ export class KnowledgeIngestionController {
   constructor(
     @Inject(KnowledgeIngestionService)
     private readonly knowledge: KnowledgeIngestionService,
+    @Inject(forwardRef(() => KeyActionBoundaryService))
+    private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   @Post('text')
@@ -154,8 +164,36 @@ export class KnowledgeIngestionController {
   async approveSource(
     @Param('businessId') businessId: string,
     @Param('sourceId') sourceId: string,
+    @Req() req?: { user?: { id?: string } },
   ) {
-    return this.knowledge.approveSource(businessId, sourceId);
+    if (!this.actionBoundary) {
+      throw new ForbiddenException({
+        code: 'PRINCIPAL_NOT_AUTHORIZED',
+        message: safeBoundaryRefusalMessage('PRINCIPAL_NOT_AUTHORIZED'),
+      });
+    }
+    try {
+      const { result } = await this.actionBoundary.admitGovernedEffect(
+        businessId,
+        'knowledge_source_approve',
+        { sourceId },
+        {
+          surface: 'PROPOSAL',
+          principalUserId: req?.user?.id ?? null,
+          actorOrigin: 'human_manual',
+        },
+        async () => this.knowledge.approveSource(businessId, sourceId),
+      );
+      return result;
+    } catch (err: unknown) {
+      if (err instanceof ActionNotClearedError) {
+        throw new ForbiddenException({
+          code: err.code,
+          message: safeBoundaryRefusalMessage(err.code),
+        });
+      }
+      throw err;
+    }
   }
 
   @Get()

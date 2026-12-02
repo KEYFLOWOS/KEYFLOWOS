@@ -10,6 +10,14 @@ function createMockPrisma() {
 
   return {
     client: {
+      business: {
+        findUnique: vi.fn(async ({ where }: { where: { id: string } }) => ({ id: where.id, metaData: {} })),
+      },
+      membership: {
+        findMany: vi.fn(async ({ where }: { where?: { role?: string } }) =>
+          where?.role === 'OWNER' ? [{ userId: 'user_1', role: 'OWNER' }] : [],
+        ),
+      },
       contentRequest: {
         create: vi.fn(async (args: any) => {
           const id = `cr_${++idCounter}`;
@@ -18,6 +26,12 @@ function createMockPrisma() {
           return record;
         }),
         findUnique: vi.fn(async (args: any) => store.contentRequests.get(args.where.id) ?? null),
+        findFirst: vi.fn(async (args: { where: { id: string; businessId?: string } }) => {
+          const r = store.contentRequests.get(args.where.id);
+          if (!r) return null;
+          if (args.where.businessId && r.businessId !== args.where.businessId) return null;
+          return r;
+        }),
         findMany: vi.fn(async (args: any) => {
           const items = Array.from(store.contentRequests.values()).filter((req: any) => {
             if (args.where?.businessId && req.businessId !== args.where.businessId) return false;
@@ -34,6 +48,19 @@ function createMockPrisma() {
           store.contentRequests.set(args.where.id, updated);
           return updated;
         }),
+        updateMany: vi.fn(
+          async (args: {
+            where: { id: string; businessId?: string; status?: string };
+            data: Record<string, unknown>;
+          }) => {
+            const existing = store.contentRequests.get(args.where.id);
+            if (!existing) return { count: 0 };
+            if (args.where.businessId && existing.businessId !== args.where.businessId) return { count: 0 };
+            if (args.where.status && existing.status !== args.where.status) return { count: 0 };
+            store.contentRequests.set(args.where.id, { ...existing, ...args.data, updatedAt: new Date() });
+            return { count: 1 };
+          },
+        ),
         count: vi.fn(async () => store.contentRequests.size),
       },
       contentDeliveryPackage: {

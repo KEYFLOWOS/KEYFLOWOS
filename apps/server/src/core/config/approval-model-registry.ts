@@ -80,14 +80,12 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     gatedEffect:
       'Queues high-risk Flow chat, graph action, plan step, drive/message/ingestion intake, or delegation-loop tool invocations requiring formal/admin approval.',
     executionSite:
-      'apps/server/src/modules/ai/graph-actions.controller.ts#executeAction and apps/server/src/modules/ai/plan-executor.service.ts (plan steps); apps/server/src/modules/commerce/drive-intake-orchestrator.service.ts#executePlan, apps/server/src/modules/communications/message-intake-orchestrator.service.ts#executePlan, and apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts#execute (intake executors — bypass AiApprovalItem gate); chat/delegation callers queue items without an automatic executor unless migrated to KeyActionProposal.',
+      'apps/server/src/modules/ai/graph-actions.controller.ts#executeAction and apps/server/src/modules/ai/plan-executor.service.ts (plan steps); apps/server/src/modules/commerce/drive-intake-orchestrator.service.ts#executePlan, apps/server/src/modules/communications/message-intake-orchestrator.service.ts#executePlan, and apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts#execute (all routed through KeyActionBoundaryService.admitGovernedEffect).',
     clearerScope:
-      'Authenticated member with operations:write + membershipApprovalTier >= item.riskTier (or SUPER_ADMIN) via AiApprovalsController; ai:write + membershipApprovalTier >= item.riskTier (or SUPER_ADMIN) via AiController; resolved OrgAssignment holder with autoApprovalViaReply=true & capped position tier >= item.riskTier via StaffChatBridgeService; or post-hoc resolution by DriveIntakeOrchestrator/MessageIntakeOrchestrator.',
+      'Authenticated member with operations:write + membershipApprovalTier >= item.riskTier (or SUPER_ADMIN) via AiApprovalsController; ai:write + membershipApprovalTier >= item.riskTier (or SUPER_ADMIN) via AiController; resolved OrgAssignment holder with autoApprovalViaReply=true & capped position tier >= item.riskTier via StaffChatBridgeService; or boundary-cleared human operator approval.',
     manualPath:
       'POST /ai-approvals/businesses/:businessId/items/:itemId/resolve, POST /ai-approvals/businesses/:businessId/items/bulk-resolve, POST /ai/businesses/:businessId/ai/approvals/:approvalId/resolve, POST /ai/businesses/:businessId/ai/approvals/batch-resolve, or reply approval via StaffChatBridgeService.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'Three intake executors queue an AiApprovalItem via createApprovalItem but execute all side effects without checking AiApprovalItem.status==="approved": DriveIntakeOrchestrator.executePlan (commits invoices/payments/credit notes/notifications/tasks before resolvePendingApproval), MessageIntakeOrchestrator.executePlan (creates threads, sends email/SMS/WhatsApp replies, tasks/notes via a route without ModuleScopeGuard before resolvePendingApproval), and IngestionOrchestratorService.execute (runs without checking or, for message sources, resolving the AiApprovalItem).',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'AiApprovalItem',
@@ -110,14 +108,12 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     gatedEffect:
       'Marks AiApprovalItem approved/rejected/deferred; when approved with a planStepId, resets AiPlanStep.status to pending so the gated plan step can run.',
     executionSite:
-      'apps/server/src/modules/ai/graph-actions.controller.ts#executeAction and apps/server/src/modules/ai/plan-executor.service.ts (executes unlocked AiPlanStep); also invoked post-hoc AFTER side effects have already committed by DriveIntakeOrchestrator.resolvePendingApproval and MessageIntakeOrchestrator.resolvePendingApproval.',
+      'apps/server/src/modules/ai/graph-actions.controller.ts#executeAction and apps/server/src/modules/ai/plan-executor.service.ts (executes unlocked AiPlanStep); intake orchestrators resolve linked items only inside KeyActionBoundaryService.admitGovernedEffect after live principal/scope verification.',
     clearerScope:
-      'Called by resolveApproval (AiApprovalsController with AuthGuard + BusinessGuard + ModuleScopeGuard(operations:write) + membershipApprovalTier >= riskTier or SUPER_ADMIN; or post-hoc from DriveIntakeOrchestrator/MessageIntakeOrchestrator) and resolveApprovalByAssignment (resolved OrgAssignment with autoApprovalViaReply=true & approvalTierForPosition >= riskTier).',
+      'Called by resolveApproval (AiApprovalsController with AuthGuard + BusinessGuard + ModuleScopeGuard(operations:write) + membershipApprovalTier >= riskTier or SUPER_ADMIN; or boundary-cleared human operator inside DriveIntakeOrchestrator/MessageIntakeOrchestrator) and resolveApprovalByAssignment (resolved OrgAssignment with autoApprovalViaReply=true & approvalTierForPosition >= riskTier).',
     manualPath:
-      'POST /ai-approvals/businesses/:businessId/items/:itemId/resolve, POST /ai-approvals/businesses/:businessId/items/bulk-resolve, reply-based approval via StaffChatBridgeService (WhatsApp/SMS), or post-hoc via intake approve endpoints.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'DriveIntakeOrchestrator.executePlan (POST /drive/businesses/:businessId/intake/:intakeFileId/approve, also reached via POST /data-inbox/businesses/:businessId/items/:itemId/approve) and MessageIntakeOrchestrator.executePlan (POST /communications/businesses/:businessId/message-intake/:intakeId/approve, lacking ModuleScopeGuard) run all mutations first and only invoke resolveApproval -> finalizeResolution afterward.',
+      'POST /ai-approvals/businesses/:businessId/items/:itemId/resolve, POST /ai-approvals/businesses/:businessId/items/bulk-resolve, reply-based approval via StaffChatBridgeService (WhatsApp/SMS), or scoped intake approve endpoints.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'AiApprovalItem',
@@ -197,14 +193,12 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     gatedEffect:
       'Creates a tier-1 Action Queue card (`commerce_send_quote_reminder`) prompting follow-up on a stale sent quote.',
     executionSite:
-      'apps/server/src/modules/commerce/commerce.controller.ts#sendQuoteFollowUp -> CommerceService.markQuoteFollowedUp.',
+      'apps/server/src/modules/commerce/commerce.controller.ts#sendQuoteFollowUp -> KeyActionBoundaryService.admitGovernedEffect(commerce_quote_followup) -> CommerceService.markQuoteFollowedUp.',
     clearerScope:
-      'Either resolved directly via CommerceController.sendQuoteFollowUp (revenue:write), AiApprovalsController (operations:write + tier >= 1), or AiController (ai:write + tier >= 1).',
+      'Either resolved via CommerceController.sendQuoteFollowUp (revenue:write + KeyActionBoundaryService live membership/scope check), AiApprovalsController (operations:write + tier >= 1), or AiController (ai:write + tier >= 1).',
     manualPath:
       'POST /commerce/businesses/:businessId/quotes/:quoteId/follow-up (one-click Action Queue button), POST /ai-approvals/businesses/:businessId/items/:itemId/resolve, or POST /ai/businesses/:businessId/ai/approvals/:approvalId/resolve.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'Stale-quote follow-up executes directly in CommerceController.sendQuoteFollowUp without checking whether an AiApprovalItem was previously approved; the card is advisory only.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'AiApprovalItem',
@@ -212,15 +206,13 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     method: 'sendQuoteFollowUp',
     kind: 'KEY approval queue',
     gatedEffect:
-      'Marks pending `commerce_send_quote_reminder` AiApprovalItems for the quote as approved AFTER executing markQuoteFollowedUp.',
+      'Marks pending `commerce_send_quote_reminder` AiApprovalItems for the quote as approved inside KeyActionBoundaryService.admitGovernedEffect alongside markQuoteFollowedUp.',
     executionSite:
-      'apps/server/src/modules/commerce/commerce.controller.ts#sendQuoteFollowUp (calls this.commerce.markQuoteFollowedUp before updating AiApprovalItem).',
+      'apps/server/src/modules/commerce/commerce.controller.ts#sendQuoteFollowUp (runs inside KeyActionBoundaryService.admitGovernedEffect for commerce_quote_followup).',
     clearerScope:
-      'AuthGuard + BusinessGuard + ModuleScopeGuard(revenue:write) + assertSuperAdminMayWriteRevenue (does not check membershipApprovalTier).',
+      'AuthGuard + BusinessGuard + ModuleScopeGuard(revenue:write) + assertSuperAdminMayWriteRevenue + KeyActionBoundaryService.admitGovernedEffect (live membership and revenue:write verification).',
     manualPath: 'POST /commerce/businesses/:businessId/quotes/:quoteId/follow-up.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'Executes markQuoteFollowedUp first and then marks matching pending AiApprovalItems approved under revenue:write without prior approval or membershipApprovalTier enforcement.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'AiApprovalItem',
@@ -274,16 +266,14 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     method: 'createRequest',
     kind: 'human workflow approval',
     gatedEffect:
-      'Creates a multi-step human workflow ApprovalRequest (auto-approved if allowAutoApprove && amount <= threshold, else pending + shadow-migrated to KeyActionProposal) and emits approval.created / approval.auto_approved.',
+      'Creates a multi-step human workflow ApprovalRequest (auto-approved if allowAutoApprove && amount <= threshold, else pending + shadow-migrated to KeyActionProposal) and gates ContentRequest approval until resolved.',
     executionSite:
-      'none (event-only: emits approval.created / approval.auto_approved; no server listener executes a gated effect on approval, and ContentRequestService.transitionStatus commits status="approved" before calling createRequest).',
+      'ContentRequestService.onApprovalStepApproved (commits contentRequest.status="approved" only after ApprovalRequest reaches status="approved"; transitionStatus holds status="user_review" while pending).',
     clearerScope:
       'Created via ApprovalController (operations:write or requestType module write; auto-approve only if operations:write), ContentRequestService, or Flow tool; cleared by assigned step approverId/delegatedTo with operations:write.',
     manualPath:
       'POST /businesses/:businessId/approvals to create; POST /businesses/:businessId/approvals/:approvalId/approve|reject|delegate to decide.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'ContentRequestService.transitionStatus updates contentRequest.status to "approved" BEFORE calling ApprovalRequestService.createRequest (and swallows errors), and no downstream listener gates execution on approval.step_approved.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'ApprovalStep',
@@ -293,14 +283,12 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     gatedEffect:
       'Creates ordered ApprovalStep rows nested inside ApprovalRequestService.createRequest (auto-approved when under threshold with allowAutoApprove, else pending).',
     executionSite:
-      'none (event-only step chain; no server listener executes a downstream effect upon step completion).',
+      'ContentRequestService.onApprovalStepApproved (fires once all required ApprovalStep rows are approved and ApprovalRequestService.decideStep transitions the request to status="approved").',
     clearerScope:
       'Each step cleared only by its assigned approverId or delegatedTo via ApprovalController (AuthGuard, BusinessGuard, ModuleScopeGuard operations:write).',
     manualPath:
       'POST /businesses/:businessId/approvals/:approvalId/approve, /reject, or /delegate.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'Steps belong to ApprovalRequest whose callers (e.g. ContentRequestService.transitionStatus) commit state changes without waiting for step approval.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'ApprovalRequest',
@@ -309,7 +297,8 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     kind: 'human workflow approval',
     gatedEffect:
       'Advances ApprovalRequest.currentStep or resolves the request as approved/rejected in the same transaction as deciding the current ApprovalStep, emitting approval.step_approved / approval.step_rejected.',
-    executionSite: 'none (emits EventEmitter2 event only; no downstream executor subscribes to approval.step_approved)',
+    executionSite:
+      'ContentRequestService.onApprovalStepApproved (subscribes to approval.step_approved and commits contentRequest.status="approved" only when status==="approved")',
     clearerScope:
       'AuthGuard + BusinessGuard + ModuleScopeGuard(operations:write) + tenant match (requestInBusiness) + currentStep.approverId or delegatedTo === principal.',
     manualPath:
@@ -495,7 +484,7 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     gatedEffect:
       'Single canonical boundary create site invoked by prepare() and prepareGovernedEffect() to persist fingerprinted PENDING KeyActionProposal rows with authoritative carriesMoney.',
     executionSite:
-      'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts#admit and #admitGovernedEffect (consumes APPROVED proposal after fingerprint, expiry, and live approver authority verification).',
+      'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts#admit and #admitGovernedEffect (consumes single-use APPROVED proposal after fingerprint, expiry, and live approver authority verification).',
     clearerScope:
       'Created by boundary prepare/prepareGovernedEffect; cleared via KeyActionBoundaryService.recordEvidence (POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve) by an active member with approvalTier >= capability.riskTier (owner by membership may self-approve per D-380/D-384).',
     manualPath:

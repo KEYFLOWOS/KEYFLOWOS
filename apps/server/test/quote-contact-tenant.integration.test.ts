@@ -299,6 +299,7 @@ beforeAll(async () => {
   const { RevenuePostingService } = await import('../src/modules/finance/revenue-posting.service');
   const { ExpensePostingService } = await import('../src/modules/finance/expense-posting.service');
   const { TimelineService } = await import('../src/modules/timeline/timeline.service');
+  const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
 
   redis = new IORedis(process.env.REDIS_URL ?? 'redis://localhost:6379', { maxRetriesPerRequest: 2, lazyConnect: false });
 
@@ -317,6 +318,7 @@ beforeAll(async () => {
       CommerceService,
       InvoiceWorkflowService,
       InvoiceReceiptBuilderService,
+      KeyActionBoundaryService,
       { provide: RevenuePostingService, useValue: { onPaymentRecorded: async () => undefined, onPaymentRefunded: async () => undefined } },
       { provide: ExpensePostingService, useValue: {} },
       { provide: EventEmitter2, useValue: eventRecorder },

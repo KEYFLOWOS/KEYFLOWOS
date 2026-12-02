@@ -1,4 +1,4 @@
-import { Injectable, Inject, Logger, NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
+import { Injectable, Inject, forwardRef, Logger, NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
@@ -12,6 +12,8 @@ import { CreditNoteService, RESERVED_CREDIT_NOTE_NUMBER_PREFIX } from '../financ
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
 import type { DocumentExtractionResult } from '../ai/document-intelligence.service';
 import { PaymentEvidenceService } from './payment-evidence.service';
+import { isStageOnlyPendingPaymentPlan } from '../key-autonomy/action-boundary/action-envelope';
+import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 
 export type DriveIntakeActionType =
   | 'create_invoice'
@@ -58,6 +60,7 @@ export class DriveIntakeOrchestrator {
     @Inject(CreditNoteService) private readonly creditNotes: CreditNoteService,
     @Inject(TaskAssignmentService) private readonly taskAssignment: TaskAssignmentService,
     @Inject(PaymentEvidenceService) private readonly paymentEvidence: PaymentEvidenceService,
+    @Inject(forwardRef(() => KeyActionBoundaryService)) private readonly actionBoundary: KeyActionBoundaryService,
   ) {}
 
   /**
@@ -348,6 +351,32 @@ export class DriveIntakeOrchestrator {
       await this.creditNotes.assertMemberMayApply(businessId, DriveIntakeOrchestrator.approverActorId(userId));
     }
 
+    const actorId = DriveIntakeOrchestrator.approverActorId(userId);
+    const isPendingPaymentStagingOnly = isStageOnlyPendingPaymentPlan(plan.actions);
+    const capability = isPendingPaymentStagingOnly
+      ? 'drive_intake_stage_pending_payment'
+      : 'drive_intake_execute_plan';
+
+    const { result } = await this.actionBoundary.admitGovernedEffect(
+      businessId,
+      capability,
+      { intakeFileId, actionCount: plan.actions.length },
+      {
+        surface: actorId ? 'PROPOSAL' : 'PRO_AUTO_MONITOR',
+        principalUserId: actorId,
+        actorOrigin: actorId ? 'human_manual' : 'key_autonomous',
+      },
+      async () => this.runClaimedDrivePlan(businessId, intakeFileId, userId, plan),
+    );
+    return result;
+  }
+
+  private async runClaimedDrivePlan(
+    businessId: string,
+    intakeFileId: string,
+    userId: string,
+    plan: DriveIntakePlan,
+  ): Promise<{ success: boolean; results: ActionResult[] }> {
     // V1-44b (V1-44 review SEC-V44-3): the approval is a compare-and-set
     // claim. The status checks above are reads and 'approved' was written only
     // after every step, so two concurrent approvals (two members, a double

@@ -28,13 +28,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 - Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **587** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **330** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **586** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **606** (586 membership-only GET + 5 membership-only SSE + 15 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 9 |
+| applied | 10 |
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -43,7 +43,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 429 |
+| open | 428 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -52,6 +52,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | --- | --- | --- | --- | --- |
 | `CommerceController.listPaymentClaims` | GET | `/commerce/businesses/:businessId/claims` | applied | `revenue:write` — CLAIM-LOOP: enforced via `@RequireModuleScope('revenue', 'write')` + `ModuleScopeGuard` |
 | `EventStreamController.streamEvents` | SSE | `/businesses/:businessId/events/stream` | applied | service-check:canReadStreamEvent — P314 FG-SEC-READ-CENSUS-SECRETS-SSE: per-member SSE reader sight via `readersModuleSight` (`operations:read`, `content:read`, `revenue:read`, `expenses:read`) with fail-closed unknown-event denial |
+| `MessageIntakeController.list` | GET | `/communications/businesses/:businessId/message-intake` | applied | `crm:read` — IA-012: enforced via `ModuleScopeGuard` + `@RequireModuleScope('crm', 'read')` |
 | `ReadyToSendController.listDue` | GET | `/commerce/businesses/:businessId/ready-to-send` | applied | service-check:listDue — READY-TO-SEND: per-member module-scoped ready-to-send queue; overdue invoices require `revenue:read` and tomorrow's bookings require `bookings:read` |
 | `RealtimeController.events` | SSE | `/realtime/businesses/:businessId/events` | applied | service-check:canReadRealtimeEvent — P314 FG-SEC-READ-CENSUS-SECRETS-SSE: per-member SSE reader sight via `readersModuleSight` (`operations:read`, `automations:read`, `revenue:read`, `expenses:read` + `requiredModules`) with fail-closed unknown-event denial |
 | `TodayController.getToday` | GET | `/business-command-center/businesses/:businessId/today` | applied | service-check:getToday — TODAY-AGGREGATE (D-57, D-96): per-member module-scoped Today aggregate; Pulse strictly requires `revenue:read`, overdue invoices require `revenue:read`/`revenue:write`, bookings require `bookings:read` |
@@ -473,12 +474,6 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `CommunicationsController.deliveryEvents` | GET | `/communications/businesses/:businessId/deliveries/:deliveryId/events` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunicationsController.listContent` | GET | `/communications/businesses/:businessId/content` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
 | `CommunicationsController.listDeliveries` | GET | `/communications/businesses/:businessId/deliveries` | open | follow-up: `content:read` (membership-only read; no enforced module scope) |
-
-### `modules/communications/message-intake.controller.ts` (1)
-
-| route | verb | path | disposition | reason |
-| --- | --- | --- | --- | --- |
-| `MessageIntakeController.list` | GET | `/communications/businesses/:businessId/message-intake` | open | follow-up: `operations:read` (membership-only read; no enforced module scope) |
 
 ### `modules/communications/omnichannel.controller.ts` (7)
 

@@ -1,6 +1,16 @@
-import { Injectable, Inject, NotFoundException, BadRequestException, Logger, Optional, forwardRef } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
+import {
+  Injectable,
+  Inject,
+  NotFoundException,
+  BadRequestException,
+  ForbiddenException,
+  Logger,
+  Optional,
+  forwardRef,
+} from '@nestjs/common';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { ApprovalRequestService } from '../approvals/approval-request.service';
 import { ContentInvoiceService } from './content-invoice.service';
 
@@ -47,6 +57,153 @@ export class ContentRequestService {
     @Optional() @Inject(ContentInvoiceService) private readonly contentInvoice?: ContentInvoiceService,
   ) {}
 
+  /**
+   * D-385 Ruling 2 (IA-012 R6): the designated approver of a content request is
+   * an active business OWNER (by Membership.role === 'OWNER') OR an active member
+   * explicitly named by the owner as a content approver in `Business.metaData.contentOps.approverUserIds`.
+   * The request's creator (`requestedBy`) does NOT approve their own content unless
+   * they are in that set.
+   */
+  async resolveDesignatedApprovers(businessId: string): Promise<{
+    approverIds: string[];
+    ownerIds: string[];
+    namedIds: string[];
+  }> {
+    const membershipDelegate = (this.prisma.client as unknown as {
+      membership?: {
+        findMany?: (args: Record<string, unknown>) => Promise<Array<{ userId: string; role?: string }>>;
+      };
+    }).membership;
+    const businessDelegate = (this.prisma.client as unknown as {
+      business?: {
+        findUnique?: (args: Record<string, unknown>) => Promise<{ metaData?: unknown } | null>;
+      };
+    }).business;
+
+    const ownerRows =
+      typeof membershipDelegate?.findMany === 'function'
+        ? await membershipDelegate.findMany({
+            where: { businessId, role: 'OWNER' },
+            select: { userId: true, role: true },
+          })
+        : [];
+    const ownerIds = Array.from(
+      new Set(
+        ownerRows
+          .filter((r) => !r.role || r.role === 'OWNER')
+          .map((r) => (typeof r.userId === 'string' ? r.userId.trim() : ''))
+          .filter((id) => id.length > 0),
+      ),
+    );
+
+    let rawNamedIds: string[] = [];
+    if (typeof businessDelegate?.findUnique === 'function') {
+      const biz = await businessDelegate.findUnique({
+        where: { id: businessId },
+        select: { metaData: true },
+      });
+      const meta =
+        biz?.metaData && typeof biz.metaData === 'object' && !Array.isArray(biz.metaData)
+          ? (biz.metaData as Record<string, unknown>)
+          : null;
+      const contentOps =
+        meta?.contentOps && typeof meta.contentOps === 'object' && !Array.isArray(meta.contentOps)
+          ? (meta.contentOps as Record<string, unknown>)
+          : null;
+      if (Array.isArray(contentOps?.approverUserIds)) {
+        rawNamedIds = Array.from(
+          new Set(
+            contentOps.approverUserIds
+              .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+              .map((v) => v.trim()),
+          ),
+        );
+      }
+    }
+
+    let namedIds: string[] = [];
+    if (rawNamedIds.length > 0 && typeof membershipDelegate?.findMany === 'function') {
+      const memberRows = await membershipDelegate.findMany({
+        where: { businessId, userId: { in: rawNamedIds } },
+        select: { userId: true },
+      });
+      const activeSet = new Set(memberRows.map((m) => m.userId));
+      namedIds = rawNamedIds.filter((id) => activeSet.has(id));
+    }
+
+    const approverIds = Array.from(new Set([...namedIds, ...ownerIds]));
+    return { approverIds, ownerIds, namedIds };
+  }
+
+  async getContentApprovers(businessId: string) {
+    return this.resolveDesignatedApprovers(businessId);
+  }
+
+  async setContentApprovers(businessId: string, actorId: string, userIds: string[]) {
+    const normalizedActor = typeof actorId === 'string' ? actorId.trim() : '';
+    const { ownerIds } = await this.resolveDesignatedApprovers(businessId);
+    if (!normalizedActor || !ownerIds.includes(normalizedActor)) {
+      throw new ForbiddenException('Only a business owner may designate content approvers');
+    }
+
+    const normalizedIds = Array.from(
+      new Set(
+        (Array.isArray(userIds) ? userIds : [])
+          .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+          .map((v) => v.trim()),
+      ),
+    );
+
+    if (normalizedIds.length > 0) {
+      const members = await this.prisma.client.membership.findMany({
+        where: { businessId, userId: { in: normalizedIds } },
+        select: { userId: true },
+      });
+      const validSet = new Set(members.map((m) => m.userId));
+      const invalid = normalizedIds.filter((id) => !validSet.has(id));
+      if (invalid.length > 0) {
+        throw new BadRequestException('Every designated content approver must be an active business member');
+      }
+    }
+
+    await this.prisma.client.$transaction(async (rawTx) => {
+      const tx =
+        typeof rawTx.business?.findFirst === 'function'
+          ? rawTx
+          : ({
+              ...rawTx,
+              business: {
+                ...rawTx.business,
+                findFirst: (args: { where: { id: string } }) =>
+                  rawTx.business.findUnique({ where: { id: args.where.id }, select: { metaData: true } }),
+              },
+            } as typeof rawTx);
+      const biz = await lockBusinessMeta(tx, businessId);
+      if (!biz) throw new NotFoundException('Business not found');
+
+      const prevMeta = (biz.metaData as Record<string, unknown> | null) ?? {};
+      const prevContentOps =
+        prevMeta.contentOps && typeof prevMeta.contentOps === 'object' && !Array.isArray(prevMeta.contentOps)
+          ? (prevMeta.contentOps as Record<string, unknown>)
+          : {};
+
+      await tx.business.update({
+        where: { id: businessId },
+        data: {
+          metaData: {
+            ...prevMeta,
+            contentOps: {
+              ...prevContentOps,
+              approverUserIds: normalizedIds,
+            },
+          } as any,
+        },
+      });
+    });
+
+    return this.resolveDesignatedApprovers(businessId);
+  }
+
   async createRequest(input: CreateContentRequestInput) {
     const request = await this.prisma.client.contentRequest.create({
       data: {
@@ -76,11 +233,13 @@ export class ContentRequestService {
     return request;
   }
 
-  async getById(requestId: string) {
+  async getById(requestId: string, businessId?: string) {
     const request = await this.prisma.client.contentRequest.findUnique({
       where: { id: requestId },
     });
-    if (!request) throw new NotFoundException('Content request not found');
+    if (!request || (businessId && request.businessId !== businessId)) {
+      throw new NotFoundException('Content request not found');
+    }
     return request;
   }
 
@@ -104,21 +263,38 @@ export class ContentRequestService {
     return { items, total, offset: options?.offset ?? 0, limit: options?.limit ?? 50 };
   }
 
-  async updateRequest(requestId: string, data: {
-    contentTypes?: string[];
-    businessGoal?: string;
-    targetAudience?: string;
-    offer?: string;
-    productOrService?: string;
-    branch?: string;
-    tone?: string;
-    dueDate?: string | null;
-    priority?: string;
-    assignedTeamMemberIds?: string[];
-    googleDriveFolderId?: string;
-    approvalRequired?: boolean;
-  }) {
-    const existing = await this.getById(requestId);
+  async updateRequest(
+    requestId: string,
+    data: {
+      contentTypes?: string[];
+      businessGoal?: string;
+      targetAudience?: string;
+      offer?: string;
+      productOrService?: string;
+      branch?: string;
+      tone?: string;
+      dueDate?: string | null;
+      priority?: string;
+      assignedTeamMemberIds?: string[];
+      googleDriveFolderId?: string;
+      approvalRequired?: boolean;
+    },
+    actorId?: string,
+    businessId?: string,
+  ) {
+    const existing = await this.getById(requestId, businessId);
+
+    // R5B-S2 / D-385 R2: only a designated content approver (owner or owner-named approver)
+    // may flip approvalRequired, and only while the request is still in draft.
+    if (data.approvalRequired !== undefined && data.approvalRequired !== existing.approvalRequired) {
+      const normalizedActor = typeof actorId === 'string' ? actorId.trim() : '';
+      const { approverIds } = await this.resolveDesignatedApprovers(existing.businessId);
+      if (existing.status !== 'draft' || !normalizedActor || !approverIds.includes(normalizedActor)) {
+        throw new ForbiddenException(
+          'Only a designated content approver may change approvalRequired while the request is in draft',
+        );
+      }
+    }
 
     const updateData: any = {};
     if (data.contentTypes !== undefined) updateData.contentTypes = data.contentTypes;
@@ -143,13 +319,50 @@ export class ContentRequestService {
     return updated;
   }
 
+  private async commitApprovedCas(
+    requestId: string,
+    businessId: string,
+    approvedBy: string | undefined,
+    linkedApprovalId?: string | null,
+  ): Promise<{ transitioned: boolean; updated: any }> {
+    const data: Record<string, unknown> = {
+      status: 'approved',
+      ...(approvedBy ? { approvedBy } : {}),
+      ...(linkedApprovalId ? { approvalRequestId: linkedApprovalId } : {}),
+    };
+    const crDelegate = this.prisma.client.contentRequest as unknown as {
+      updateMany?: (args: {
+        where: { id: string; businessId: string; status: string };
+        data: Record<string, unknown>;
+      }) => Promise<{ count: number }>;
+      update: (args: { where: { id: string }; data: Record<string, unknown> }) => Promise<any>;
+      findUnique: (args: { where: { id: string } }) => Promise<any>;
+    };
+
+    if (typeof crDelegate.updateMany === 'function') {
+      const cas = await crDelegate.updateMany({
+        where: { id: requestId, businessId, status: 'user_review' },
+        data,
+      });
+      const current = await crDelegate.findUnique({ where: { id: requestId } });
+      return { transitioned: cas.count === 1, updated: current };
+    }
+
+    const updated = await crDelegate.update({
+      where: { id: requestId },
+      data,
+    });
+    return { transitioned: true, updated };
+  }
+
   async transitionStatus(
     requestId: string,
     newStatus: string,
     actorId: string,
     comment?: string,
+    businessId?: string,
   ) {
-    const request = await this.getById(requestId);
+    const request = await this.getById(requestId, businessId);
     const currentStatus = request.status;
 
     const validNext = VALID_TRANSITIONS[currentStatus] ?? [];
@@ -159,38 +372,355 @@ export class ContentRequestService {
       );
     }
 
-    const updated = await this.prisma.client.contentRequest.update({
-      where: { id: requestId },
-      data: { status: newStatus },
-    });
-
-    // If transitioning to approved and approval is required, create an approval request
+    // IA-012 (S2-R / F2 / D-380 Ruling 3 / D-385 Ruling 2):
+    // 1. Designated approvers are active business OWNER(s) + owner-named content approvers
+    //    (NEVER the request creator unless in that set).
+    // 2. When a designated approver clicks Approve, approval commits in one step (no silent
+    //    decideStep catch; CAS updateMany guards against duplicate content_request.approved emits).
+    // 3. When another member clicks Approve, a row-locked transaction deduplicates against
+    //    `approvalRequestId` so concurrent clicks never create duplicate ApprovalRequests.
     if (newStatus === 'approved' && request.approvalRequired) {
-      try {
-        await this.approvals.createRequest({
-          businessId: request.businessId,
+      const normalizedActor = typeof actorId === 'string' ? actorId.trim() : '';
+      const { approverIds } = await this.resolveDesignatedApprovers(request.businessId);
+      const isDesignatedApprover =
+        normalizedActor.length > 0 && approverIds.includes(normalizedActor);
+      const primaryApproverId = approverIds[0] ?? null;
+
+      const storedApprovalId =
+        typeof (request as { approvalRequestId?: unknown }).approvalRequestId === 'string' &&
+        (request as { approvalRequestId: string }).approvalRequestId.trim().length > 0
+          ? (request as { approvalRequestId: string }).approvalRequestId.trim()
+          : null;
+
+      if (isDesignatedApprover) {
+        let linkedApprovalId = storedApprovalId;
+        if (linkedApprovalId && typeof this.approvals?.decideStep === 'function') {
+          await this.approvals.decideStep({
+            approvalRequestId: linkedApprovalId,
+            approverId: normalizedActor,
+            decision: 'approve',
+            comment,
+          });
+        } else if (!linkedApprovalId && typeof this.approvals?.createRequest === 'function') {
+          const approvalReq = await this.approvals.createRequest({
+            businessId: request.businessId,
+            requestType: 'content_delivery',
+            requesterId: normalizedActor,
+            title: `Approve content delivery: ${request.businessGoal}`,
+            description: comment,
+            payload: { contentRequestId: request.id, businessGoal: request.businessGoal },
+            steps: [{ stepOrder: 0, approverId: normalizedActor }],
+          });
+          if (approvalReq?.id) {
+            const createdApprovalId = approvalReq.id;
+            linkedApprovalId = createdApprovalId;
+            await this.prisma.client.contentRequest.update({
+              where: { id: requestId },
+              data: { approvalRequestId: createdApprovalId },
+            });
+            if (approvalReq.status !== 'approved' && typeof this.approvals?.decideStep === 'function') {
+              await this.approvals.decideStep({
+                approvalRequestId: createdApprovalId,
+                approverId: normalizedActor,
+                decision: 'approve',
+                comment,
+              });
+            }
+          }
+        }
+
+        const { transitioned, updated } = await this.commitApprovedCas(
+          requestId,
+          request.businessId,
+          normalizedActor,
+          linkedApprovalId,
+        );
+        if (transitioned && updated) {
+          this.emitEvent(request.businessId, 'content_request.approved', updated, {
+            actorId: normalizedActor,
+            comment,
+            ...(linkedApprovalId ? { approvalRequestId: linkedApprovalId } : {}),
+          });
+        }
+        return updated;
+      }
+
+      // Non-designated member path: lock the ContentRequest row so concurrent approval
+      // requests cannot race and create duplicate ApprovalRequest rows (R5B-S9).
+      const prismaClient = this.prisma.client as unknown as {
+        $transaction?: <T>(fn: (tx: any) => Promise<T>) => Promise<T>;
+        $queryRaw?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>;
+        contentRequest: any;
+        approvalRequest?: any;
+      };
+
+      const runNonDesignatedCheck = async (tx: typeof prismaClient) => {
+        if (typeof tx.$queryRaw === 'function') {
+          await tx.$queryRaw`SELECT id FROM content_requests WHERE id = ${requestId} AND business_id = ${request.businessId} FOR UPDATE`;
+        }
+        const freshReq =
+          typeof tx.contentRequest?.findFirst === 'function'
+            ? await tx.contentRequest.findFirst({
+                where: { id: requestId, businessId: request.businessId },
+              })
+            : await tx.contentRequest.findUnique({ where: { id: requestId } });
+        if (!freshReq) throw new NotFoundException('Content request not found');
+        if (freshReq.status !== 'user_review') {
+          return { alreadyTransitioned: true as const, record: freshReq };
+        }
+
+        const currentStoredApprovalId =
+          typeof freshReq.approvalRequestId === 'string' && freshReq.approvalRequestId.trim().length > 0
+            ? freshReq.approvalRequestId.trim()
+            : null;
+
+        const linkedApproval =
+          currentStoredApprovalId && typeof tx.approvalRequest?.findFirst === 'function'
+            ? await tx.approvalRequest
+                .findFirst({
+                  where: {
+                    id: currentStoredApprovalId,
+                    businessId: freshReq.businessId,
+                    requestType: 'content_delivery',
+                  },
+                  include: { steps: true },
+                })
+                .catch(() => null)
+            : null;
+
+        const linkedApprovedByDesignated =
+          linkedApproval?.status === 'approved' &&
+          this.hasDesignatedApproverApproval(linkedApproval, approverIds);
+
+        if (linkedApprovedByDesignated) {
+          return { alreadyApproved: true as const, record: freshReq };
+        }
+
+        if (currentStoredApprovalId && (!linkedApproval || linkedApproval.status === 'pending')) {
+          return {
+            pending: true as const,
+            record: {
+              ...freshReq,
+              pendingApprovalRequestId: currentStoredApprovalId,
+              pendingApproverId: primaryApproverId,
+            },
+          };
+        }
+
+        if (!primaryApproverId) {
+          throw new ForbiddenException('No designated content approver is configured for this business');
+        }
+
+        const approvalReq = await this.approvals.createRequest({
+          businessId: freshReq.businessId,
           requestType: 'content_delivery',
           requesterId: actorId,
-          title: `Approve content delivery: ${request.businessGoal}`,
+          title: `Approve content delivery: ${freshReq.businessGoal}`,
           description: comment,
-          payload: { contentRequestId: request.id, businessGoal: request.businessGoal },
-          steps: [{ stepOrder: 0, approverId: request.requestedBy }],
+          payload: { contentRequestId: freshReq.id, businessGoal: freshReq.businessGoal },
+          steps: [{ stepOrder: 0, approverId: primaryApproverId }],
         });
-      } catch (err: any) {
-        this.logger.warn(`Failed to create approval request: ${(err as Error).message}`);
+
+        const nextApprovalId = approvalReq?.id ?? null;
+        if (nextApprovalId) {
+          await tx.contentRequest.update({
+            where: { id: requestId },
+            data: { approvalRequestId: nextApprovalId },
+          });
+        }
+
+        if (approvalReq?.status !== 'approved') {
+          return {
+            createdPending: true as const,
+            approvalRequestId: nextApprovalId,
+            record: {
+              ...freshReq,
+              ...(nextApprovalId ? { approvalRequestId: nextApprovalId } : {}),
+              pendingApprovalRequestId: nextApprovalId,
+              pendingApproverId: primaryApproverId,
+            },
+          };
+        }
+
+        return { alreadyApproved: true as const, record: freshReq };
+      };
+
+      const checkOutcome =
+        typeof prismaClient.$transaction === 'function'
+          ? await prismaClient.$transaction((tx) => runNonDesignatedCheck(tx))
+          : await runNonDesignatedCheck(prismaClient);
+
+      if ('alreadyTransitioned' in checkOutcome) {
+        return checkOutcome.record;
       }
+      if ('pending' in checkOutcome) {
+        return checkOutcome.record;
+      }
+      if ('createdPending' in checkOutcome) {
+        this.emitEvent(request.businessId, 'content_request.approval_requested', request, {
+          actorId,
+          comment,
+          approvalRequestId: checkOutcome.approvalRequestId,
+        });
+        return checkOutcome.record;
+      }
+
+      const { transitioned, updated } = await this.commitApprovedCas(
+        requestId,
+        request.businessId,
+        actorId,
+      );
+      if (transitioned && updated) {
+        this.emitEvent(request.businessId, 'content_request.approved', updated, { actorId, comment });
+      }
+      return updated;
     }
+
+    // R5B-S5: leaving user_review to any non-approved state (e.g. in_production, cancelled)
+    // clears any stored approvalRequestId so a stale approval can never replay on a future review.
+    const clearingApprovalLink = currentStatus === 'user_review' && newStatus !== 'approved';
+    const updated = await this.prisma.client.contentRequest.update({
+      where: { id: requestId },
+      data: {
+        status: newStatus,
+        ...(newStatus === 'approved' ? { approvedBy: actorId } : {}),
+        ...(clearingApprovalLink ? { approvalRequestId: null } : {}),
+      },
+    });
 
     this.emitEvent(request.businessId, `content_request.${newStatus}`, updated, { actorId, comment });
     return updated;
   }
 
-  async submitRequest(requestId: string, actorId: string) {
-    return this.transitionStatus(requestId, 'submitted', actorId);
+  private hasDesignatedApproverApproval(
+    approval: { steps?: Array<{ status?: string; approverId?: string | null; delegatedTo?: string | null }> } | null | undefined,
+    designatedApprovers: string[],
+  ): boolean {
+    // R5B-C12: fail closed on null/missing/empty steps (never treat empty steps as approved).
+    if (!approval || !Array.isArray(approval.steps) || approval.steps.length === 0) {
+      return false;
+    }
+    if (!Array.isArray(designatedApprovers) || designatedApprovers.length === 0) {
+      return false;
+    }
+    const allowed = new Set(designatedApprovers);
+    return approval.steps.some(
+      (s) =>
+        s.status === 'approved' &&
+        ((typeof s.approverId === 'string' && allowed.has(s.approverId.trim())) ||
+          (typeof s.delegatedTo === 'string' && allowed.has(s.delegatedTo.trim()))),
+    );
   }
 
-  async assignRequest(requestId: string, teamMemberIds: string[], actorId: string) {
-    const request = await this.getById(requestId);
+  private findApprovingDesignatedActor(
+    approval: { steps?: Array<{ status?: string; approverId?: string | null; delegatedTo?: string | null }> },
+    designatedApprovers: string[],
+  ): string | undefined {
+    const allowed = new Set(designatedApprovers);
+    for (const s of approval.steps ?? []) {
+      if (s.status !== 'approved') continue;
+      if (typeof s.delegatedTo === 'string' && allowed.has(s.delegatedTo.trim())) {
+        return s.delegatedTo.trim();
+      }
+      if (typeof s.approverId === 'string' && allowed.has(s.approverId.trim())) {
+        return s.approverId.trim();
+      }
+    }
+    return undefined;
+  }
+
+  @OnEvent('approval.step_approved')
+  async onApprovalStepApproved(event: {
+    id?: string;
+    approvalRequestId?: string;
+    businessId?: string;
+    requestType?: string;
+    status?: string;
+    contentRequestId?: string;
+    payload?: Record<string, unknown> | null;
+  }): Promise<void> {
+    if (!event || event.requestType !== 'content_delivery' || event.status !== 'approved') {
+      return;
+    }
+    // IA-012 S2-R: mandatory tenant match — never skip check when businessId is absent.
+    const eventBusinessId =
+      typeof event.businessId === 'string' && event.businessId.trim().length > 0
+        ? event.businessId.trim()
+        : null;
+    if (!eventBusinessId) return;
+
+    const arId = event.approvalRequestId ?? event.id;
+    if (!arId) return;
+
+    // R5B-S9 / R5B-C12: fail closed if ApprovalRequest lookup is unavailable or returns null.
+    if (typeof this.prisma.client.approvalRequest?.findFirst !== 'function') {
+      return;
+    }
+    const approvalRow = await this.prisma.client.approvalRequest
+      .findFirst({
+        where: {
+          id: arId,
+          businessId: eventBusinessId,
+          requestType: 'content_delivery',
+          status: 'approved',
+        },
+        include: { steps: true },
+      })
+      .catch(() => null);
+    if (!approvalRow) return;
+
+    let contentRequestId =
+      typeof event.contentRequestId === 'string' && event.contentRequestId.trim().length > 0
+        ? event.contentRequestId.trim()
+        : event.payload && typeof event.payload.contentRequestId === 'string'
+          ? event.payload.contentRequestId.trim()
+          : null;
+
+    if (!contentRequestId && approvalRow.payload && typeof approvalRow.payload === 'object') {
+      const arPayload = approvalRow.payload as Record<string, unknown>;
+      if (typeof arPayload.contentRequestId === 'string' && arPayload.contentRequestId.trim().length > 0) {
+        contentRequestId = arPayload.contentRequestId.trim();
+      }
+    }
+
+    if (!contentRequestId) return;
+
+    const request = await this.prisma.client.contentRequest.findUnique({
+      where: { id: contentRequestId },
+    });
+    if (!request || request.status !== 'user_review') return;
+    if (request.businessId !== eventBusinessId) return;
+
+    // IA-012 S2-R: accept ONLY the exact ApprovalRequest id stored by ContentRequestService.
+    const storedApprovalId = (request as { approvalRequestId?: string | null }).approvalRequestId ?? null;
+    if (!storedApprovalId || storedApprovalId !== arId) return;
+
+    // D-385 Ruling 2 + R5B-C12: verify an active designated approver (owner or owner-named
+    // content approver) approved the step; empty/unverified steps fail closed.
+    const { approverIds } = await this.resolveDesignatedApprovers(eventBusinessId);
+    if (!this.hasDesignatedApproverApproval(approvalRow, approverIds)) {
+      return;
+    }
+
+    const approvingActor = this.findApprovingDesignatedActor(approvalRow, approverIds);
+    const { transitioned, updated } = await this.commitApprovedCas(
+      contentRequestId,
+      eventBusinessId,
+      approvingActor,
+    );
+    if (transitioned && updated) {
+      this.emitEvent(request.businessId, 'content_request.approved', updated, {
+        approvalRequestId: arId,
+      });
+    }
+  }
+
+  async submitRequest(requestId: string, actorId: string, businessId?: string) {
+    return this.transitionStatus(requestId, 'submitted', actorId, undefined, businessId);
+  }
+
+  async assignRequest(requestId: string, teamMemberIds: string[], actorId: string, businessId?: string) {
+    const request = await this.getById(requestId, businessId);
     if (request.status !== 'submitted') {
       throw new BadRequestException('Request must be in submitted status to assign');
     }
@@ -200,15 +730,15 @@ export class ContentRequestService {
       data: { assignedTeamMemberIds: teamMemberIds },
     });
 
-    return this.transitionStatus(requestId, 'assigned', actorId);
+    return this.transitionStatus(requestId, 'assigned', actorId, undefined, businessId);
   }
 
-  async startProduction(requestId: string, actorId: string) {
-    return this.transitionStatus(requestId, 'in_production', actorId);
+  async startProduction(requestId: string, actorId: string, businessId?: string) {
+    return this.transitionStatus(requestId, 'in_production', actorId, undefined, businessId);
   }
 
-  async submitForReview(requestId: string, actorId: string, comment?: string) {
-    return this.transitionStatus(requestId, 'internal_review', actorId, comment);
+  async submitForReview(requestId: string, actorId: string, comment?: string, businessId?: string) {
+    return this.transitionStatus(requestId, 'internal_review', actorId, comment, businessId);
   }
 
   async reviewContent(
@@ -216,28 +746,29 @@ export class ContentRequestService {
     action: 'approve' | 'request_changes' | 'submit_to_user',
     actorId: string,
     comment?: string,
+    businessId?: string,
   ) {
-    const request = await this.getById(requestId);
+    const request = await this.getById(requestId, businessId);
 
     if (action === 'request_changes') {
       if (!['internal_review', 'user_review'].includes(request.status)) {
         throw new BadRequestException('Can only request changes from review states');
       }
-      return this.transitionStatus(requestId, 'in_production', actorId, comment);
+      return this.transitionStatus(requestId, 'in_production', actorId, comment, businessId);
     }
 
     if (action === 'submit_to_user') {
       if (request.status !== 'internal_review') {
         throw new BadRequestException('Can only submit to user from internal_review');
       }
-      return this.transitionStatus(requestId, 'user_review', actorId, comment);
+      return this.transitionStatus(requestId, 'user_review', actorId, comment, businessId);
     }
 
     if (action === 'approve') {
       if (request.status !== 'user_review') {
         throw new BadRequestException('Can only approve from user_review');
       }
-      return this.transitionStatus(requestId, 'approved', actorId, comment);
+      return this.transitionStatus(requestId, 'approved', actorId, comment, businessId);
     }
 
     throw new BadRequestException('Invalid review action');
@@ -248,8 +779,9 @@ export class ContentRequestService {
     fileIds: string[],
     folderId: string,
     actorId: string,
+    businessId?: string,
   ) {
-    const request = await this.getById(requestId);
+    const request = await this.getById(requestId, businessId);
     if (request.status !== 'approved') {
       throw new BadRequestException('Request must be approved before uploading deliverables');
     }
@@ -294,8 +826,8 @@ export class ContentRequestService {
     return updated;
   }
 
-  async deliverRequest(requestId: string, actorId: string) {
-    const request = await this.getById(requestId);
+  async deliverRequest(requestId: string, actorId: string, businessId?: string) {
+    const request = await this.getById(requestId, businessId);
     if (request.status !== 'uploaded_to_drive') {
       throw new BadRequestException('Request must be uploaded to Drive before delivery');
     }
@@ -351,8 +883,8 @@ export class ContentRequestService {
     };
   }
 
-  async cancelRequest(requestId: string, actorId: string) {
-    return this.transitionStatus(requestId, 'cancelled', actorId);
+  async cancelRequest(requestId: string, actorId: string, businessId?: string) {
+    return this.transitionStatus(requestId, 'cancelled', actorId, undefined, businessId);
   }
 
   async getPipeline(businessId: string) {
