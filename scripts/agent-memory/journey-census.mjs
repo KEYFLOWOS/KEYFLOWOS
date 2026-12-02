@@ -20,13 +20,18 @@
 //   3. a follow-on packet writes a file under a route that a launch step drives (surfaces), unless a ruling is cited;
 //   4. a plan packet has no track.
 // Rules 2 to 4 are ratchets: the violations on the committed plan are listed in known_violations, each awaiting
-// the owner decision or plan admission its note names. A new violation fails, and so does a listed one that has
-// gone (the list only shrinks). Also checked: every owner is a plan packet and every proposed owner is not yet one,
+// the owner decision or plan admission its note names. A violation not listed fails, and so does a listed one that
+// has gone. The lists (and rulings.rule3) only shrink: scripts/os/ledger-sizes.mjs registers each as a shrink-only
+// ledger, so gate-ledger-monotonic fails a PR that lengthens one against main. Cited rulings must be D-nnn ids
+// that BUILD-MAP-001.md records as rulings. Each row's state must equal the one its stored results give.
+// record refuses a run with report errors, counts that disagree with the report, a missing ai-disabled or
+// key-disabled report, or a sha that is not a commit on origin/main; and a step stays red until a run shows it
+// passing (a skipped or missing step never clears red). Also checked: every owner is a plan packet and every proposed owner is not yet one,
 // and a packet whose definition of done names "journey <step>" is an owner of that step.
 import { readFileSync, writeFileSync, readdirSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { PLAN_PATH, extractWriteSetPatterns, isTestFilePath, isDocOnlyPath, writeSetMatch } from './lib.mjs';
+import { PLAN_PATH, BUILD_MAP_PATH, extractWriteSetPatterns, isTestFilePath, isDocOnlyPath, writeSetMatch, parseRulings, resolveDecision } from './lib.mjs';
 import {
   CENSUS_PATH,
   ROUTE_MAP_PATH,
@@ -35,11 +40,16 @@ import {
   scanJourneySource,
   resultsFromPlaywrightJson,
   resultsFromListLog,
+  playwrightReportProblems,
+  listLogProblems,
+  runProblems,
+  stateFromResults,
   recordRun,
   syncCensus,
   rowLabel,
   launchCovered,
 } from './journey-census-lib.mjs';
+import { execFileSync } from 'node:child_process';
 import { repoRoot } from './git.mjs';
 
 /**
@@ -87,7 +97,8 @@ export function censusViolations({ census, plan, routeMap }) {
     if (!launchCovered(row, trackById)) rule2.push(`${rowLabel(row)} @ ${row.file}`);
   }
   const launchRows = census.rows.filter((r) => r.track === 'launch');
-  const exempt3 = new Set((census.rulings?.rule3 ?? []).map((x) => x.packet));
+  const r3 = census.rulings?.rule3;
+  const exempt3 = new Set(Array.isArray(r3) ? r3.filter((x) => /^D-\d+$/.test(x?.ruling ?? '')).map((x) => x.packet) : []);
   const rule3 = [];
   for (const p of plan.packets) {
     if (p.track !== 'follow-on' || exempt3.has(p.id)) continue;
@@ -106,7 +117,7 @@ export function censusViolations({ census, plan, routeMap }) {
 }
 
 /** Every census error, as plain sentences. Empty when the census is consistent with the specs, plan and map. */
-export function censusErrors({ census, sources, plan, routeMap }) {
+export function censusErrors({ census, sources, plan, routeMap, rulingIds = null }) {
   const errors = [];
   if (!Array.isArray(census?.rows)) return ['the census has no rows array'];
   const planIds = new Set(plan.packets.map((p) => p.id));
@@ -125,7 +136,28 @@ export function censusErrors({ census, sources, plan, routeMap }) {
       if (planIds.has(o)) errors.push(`${rowLabel(row)} (${row.file}): proposed owner ${o} is a plan packet now: move it to owners`);
     }
     if (row.launch_covered !== launchCovered(row, trackById)) errors.push(`${rowLabel(row)} (${row.file}): launch_covered should be ${launchCovered(row, trackById)} (run: node scripts/agent-memory/journey-census.mjs sync)`);
-    if (row.ruling && !/^D-\d+/.test(row.ruling)) errors.push(`${rowLabel(row)} (${row.file}): ruling "${row.ruling}" is not a ruling id (D-nnn)`);
+    if (row.ruling && !/^D-\d+$/.test(row.ruling)) errors.push(`${rowLabel(row)} (${row.file}): ruling "${row.ruling}" is not a ruling id (D-nnn)`);
+    else if (row.ruling && rulingIds && !rulingIds.has(row.ruling)) errors.push(`${rowLabel(row)} (${row.file}): ruling ${row.ruling} is not a ruling in BUILD-MAP-001.md`);
+    // Gate review F3: the state must be the one its stored results give, so a hand edit cannot turn red green.
+    const fromResults = stateFromResults(row.results, row.tags);
+    const noResults = !Object.keys(row.results ?? {}).length;
+    if (STATES.includes(row.state_on_main) && row.state_on_main !== fromResults && !(noResults && row.state_on_main === 'unrecorded')) {
+      errors.push(`${rowLabel(row)} (${row.file}): state_on_main is "${row.state_on_main}" but its recorded results give "${fromResults}"`);
+    }
+  }
+  // rulings.rule3: each entry is { packet, ruling } naming a plan packet and a ruling (gate review F1, A3).
+  const r3 = census.rulings?.rule3 ?? [];
+  if (!Array.isArray(r3)) errors.push('rulings.rule3 must be an array');
+  else {
+    for (const e of r3) {
+      const ok = e && typeof e === 'object' && Object.keys(e).every((k) => ['packet', 'ruling', 'why'].includes(k));
+      if (!ok || typeof e.packet !== 'string' || !/^D-\d+$/.test(e.ruling ?? '')) {
+        errors.push(`rulings.rule3: ${JSON.stringify(e)} must be { "packet": "<plan id>", "ruling": "D-nnn" } (optional "why")`);
+        continue;
+      }
+      if (!planIds.has(e.packet)) errors.push(`rulings.rule3: ${e.packet} is not a plan packet`);
+      if (rulingIds && !rulingIds.has(e.ruling)) errors.push(`rulings.rule3: ${e.ruling} (for ${e.packet}) is not a ruling in BUILD-MAP-001.md`);
+    }
   }
   // Rule 1: every test has a row, and every row names a test.
   for (const s of scanned) {
@@ -178,6 +210,23 @@ export function measureCensus({ census, plan, routeMap }) {
   };
 }
 
+/** Whether `sha` is a commit on origin/main in this clone (local git; nothing is fetched). */
+function shaOnMain(root, sha) {
+  if (!/^[0-9a-f]{40}$/.test(sha ?? '')) return false;
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', sha, 'origin/main'], { cwd: root, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Ruling ids recorded as rulings (not open questions) in BUILD-MAP-001.md. */
+export function rulingIdsFrom(markdown) {
+  const rulings = parseRulings(markdown);
+  return new Set([...new Set(rulings.map((r) => r.id))].filter((id) => resolveDecision(id, rulings).some((r) => !r.unresolved)));
+}
+
 function readSources(root) {
   const dir = join(root, JOURNEYS_DIR);
   return readdirSync(dir)
@@ -211,17 +260,30 @@ function main() {
       else if (args[i] === '--list-log') opt.listLog = true;
       else throw new Error(`unknown argument ${args[i]}\n${usage}`);
     }
-    if (!opt.run || !/^[0-9a-f]{7,40}$/.test(opt.sha ?? '') || !opt.reports.length) throw new Error(usage);
+    if (!opt.run || !opt.reports.length) throw new Error(usage);
     const jobs = {};
     const results = [];
+    const problems = [];
     for (const spec of opt.reports) {
       const m = spec.match(/^([\w-]+):(\d+):(.+)$/);
       if (!m) throw new Error(`--report wants <variant>:<job id>:<path>, got ${spec}`);
+      if (jobs[m[1]]) problems.push(`two reports for ${m[1]}`);
       jobs[m[1]] = m[2];
       const text = readFileSync(m[3], 'utf8');
-      results.push(...(opt.listLog ? resultsFromListLog(text, m[1]) : resultsFromPlaywrightJson(JSON.parse(text), m[1])));
+      if (opt.listLog) {
+        const rs = resultsFromListLog(text, m[1]);
+        problems.push(...listLogProblems(text, rs, m[1]));
+        results.push(...rs);
+      } else {
+        const report = JSON.parse(text);
+        const rs = resultsFromPlaywrightJson(report, m[1]);
+        problems.push(...playwrightReportProblems(report, rs, m[1]));
+        results.push(...rs);
+      }
     }
-    if (!results.length) throw new Error('no per-step results found in the reports');
+    // Gate review F2: refuse an incomplete run rather than record it.
+    problems.push(...runProblems({ variants: Object.keys(jobs), sha: opt.sha, shaOnMain: shaOnMain(root, opt.sha) }));
+    if (problems.length) throw new Error(`record refused:\n${problems.join('\n')}`);
     const { census: next, unmatched } = recordRun(census, results, {
       run_id: String(opt.run),
       sha: opt.sha,
@@ -241,7 +303,8 @@ function main() {
   const plan = readJson(root, PLAN_PATH);
   const routeMap = readJson(root, ROUTE_MAP_PATH);
   if (cmd === 'check') {
-    const errors = censusErrors({ census, sources: readSources(root), plan, routeMap });
+    const rulingIds = rulingIdsFrom(readFileSync(join(root, BUILD_MAP_PATH), 'utf8'));
+    const errors = censusErrors({ census, sources: readSources(root), plan, routeMap, rulingIds });
     for (const e of errors) console.error(e);
     console.log(errors.length ? `${errors.length} census error(s)` : `census consistent: ${census.rows.length} rows`);
     process.exit(errors.length ? 1 : 0);

@@ -49,6 +49,11 @@ name: E2E Live (Release 0 journey)
 #                                required (P287: no continue-on-error false green)
 # The job summary names each step's verdict. The traces, the API log and the
 # journeys' 3G timing records are uploaded whether the run passes or fails.
+# The journeys step also writes a per-step JSON report (E2E_JSON_REPORT,
+# JOURNEY-STEP-CENSUS), uploaded as journeys-report-<variant>.
+# Artifacts of a public repository are public. The ai-on job's artifacts
+# (journeys-ai-on, journeys-report-ai-on, release0-live-trace-ai-on) can hold
+# real provider output rendered into page text: read them as public.
 
 on:
   push:

@@ -1,10 +1,11 @@
 {
  "_about": [
   "JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS guard G1, closes FU-L-029): one row per test in apps/web/e2e/journeys/*.spec.ts.",
-  "Each row: file:line and title; id (the step id, or null for a test without one); journey letter and its D-263 track; owners (plan packets whose definition of done turns the step green); proposed_owners (packets RND-D-V1-JOURNEYS recommends that the plan does not hold yet); launch_covered (an owner is launch-track); surfaces (routes the step drives: surfaces_auto from its goto() calls, surfaces_extra by hand); state_on_main at recorded_run (green, red, tagged, not-run or unrecorded) with state_jobs, the CI jobs that showed it, and results by variant and project.",
+  "Each row: file:line and title; id (the step id, or null for a test without one); journey letter and its D-263 track; owners (plan packets whose definition of done turns the step green); proposed_owners (packets RND-D-V1-JOURNEYS recommends that the plan does not hold yet); launch_covered (an owner is launch-track); surfaces (routes the step drives: surfaces_auto from its goto() calls, surfaces_extra by hand); state_on_main at recorded_run (green, red, tagged, not-run or unrecorded) with state_jobs, the CI jobs that showed it, results by variant and project, and state_run, the run those results come from. A red step stays red until a recorded run shows it passing; the state must equal the one its results give.",
   "status.mjs reads this file at the ref it reads (never CI): a packet that owns a step recorded red is not counted done (derivation \"+journey-red\").",
   "Tools: node scripts/agent-memory/journey-census.mjs sync | record | check | measure (usage in its header). After a run on main, download the journeys-report-<variant> artifacts and run record; the census spec (scripts/agent-memory/tests/journey-step-census.spec.mjs) runs check in CI.",
-  "Rule 3 reads the file-to-route mapping in JOURNEY-FILE-ROUTES.json."
+  "Rule 3 reads the file-to-route mapping in JOURNEY-FILE-ROUTES.json.",
+  "known_violations.rule2/3/4 and rulings.rule3 are shrink-only ledgers (scripts/os/ledger-sizes.mjs, journeys.census_*): CI fails a PR that lengthens one against main."
  ],
  "recorded_run": {
   "run_id": "46960904766",
@@ -166,7 +167,8 @@
    "surfaces": [
     "/pricing"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "A2",
@@ -192,7 +194,8 @@
     "/auth/login",
     "/auth/signup"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "A3",
@@ -226,7 +229,8 @@
    "surfaces": [
     "/app"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "A4",
@@ -262,7 +266,8 @@
     "/app",
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "A5",
@@ -296,7 +301,8 @@
    "surfaces": [
     "/app"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "A6",
@@ -332,7 +338,8 @@
     "/app/command-center",
     "/pricing"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "A7",
@@ -366,7 +373,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "A8",
@@ -400,7 +408,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "A9",
@@ -434,7 +443,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "AK-01",
@@ -468,7 +478,8 @@
    "surfaces": [
     "/app/reports"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "B1",
@@ -508,7 +519,8 @@
     "/app/commerce",
     "/app/commerce/products"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "B2",
@@ -546,7 +558,8 @@
    "surfaces": [
     "/app/bookings"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "B3",
@@ -586,7 +599,8 @@
     "/app/commerce",
     "/app/commerce/invoices/new"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "B4",
@@ -624,7 +638,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "B5",
@@ -666,7 +681,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "B6",
@@ -706,7 +722,8 @@
     "/app/commerce/invoices/new",
     "/app/commerce/products"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "B7",
@@ -740,7 +757,8 @@
    "surfaces": [
     "/app/templates"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "C1",
@@ -776,7 +794,8 @@
     "/app/command-center",
     "/app/crm/contacts"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "C2",
@@ -810,7 +829,8 @@
    "surfaces": [
     "/app/crm/contacts"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "C3",
@@ -844,7 +864,8 @@
    "surfaces": [
     "/app/crm/contacts"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "C4",
@@ -887,7 +908,8 @@
     "/app/crm/contacts",
     "/app/crm/contacts/<param>"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "C5",
@@ -921,7 +943,8 @@
    "surfaces": [
     "/app/crm/contacts/<param>/overview"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "C6",
@@ -955,7 +978,8 @@
    "surfaces": [
     "/app/crm/contacts/<param>/overview"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "C7",
@@ -991,7 +1015,8 @@
     "/app/crm/contacts",
     "/app/trash"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "C8",
@@ -1027,7 +1052,8 @@
    "surfaces": [
     "/app/crm/contacts"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "C-WA1",
@@ -1063,7 +1089,8 @@
     "/app/command-center",
     "/app/crm/contacts/<param>/notes"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D-WA1",
@@ -1097,7 +1124,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D1",
@@ -1121,7 +1149,8 @@
    "surfaces": [
     "/app/commerce"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D1",
@@ -1155,7 +1184,8 @@
    "surfaces": [
     "/app/commerce"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D2",
@@ -1189,7 +1219,8 @@
    "surfaces": [
     "/app/commerce"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D3",
@@ -1223,7 +1254,8 @@
    "surfaces": [
     "/app/commerce"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D4",
@@ -1257,7 +1289,8 @@
    "surfaces": [
     "/quote/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D5",
@@ -1293,7 +1326,8 @@
     "/app/command-center",
     "/quote/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D6",
@@ -1327,7 +1361,8 @@
    "surfaces": [
     "/app/commerce"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D7",
@@ -1367,7 +1402,8 @@
     "/app/commerce",
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D8",
@@ -1401,7 +1437,8 @@
    "surfaces": [
     "/app/commerce/invoices"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "D9",
@@ -1435,7 +1472,8 @@
    "surfaces": [
     "/app/commerce"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E1",
@@ -1469,7 +1507,8 @@
    "surfaces": [
     "/app/commerce/invoices/new"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E2",
@@ -1506,7 +1545,8 @@
    "surfaces": [
     "/app/commerce/invoices/new"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "E3",
@@ -1546,7 +1586,8 @@
     "/app/commerce/invoices/new",
     "/public/invoice/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E4",
@@ -1586,7 +1627,8 @@
     "/app/settings/business",
     "/public/invoice/<param>"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "E5",
@@ -1620,7 +1662,8 @@
    "surfaces": [
     "/app/commerce/invoices/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E6",
@@ -1656,7 +1699,8 @@
    "surfaces": [
     "/app/commerce/invoices/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E7",
@@ -1692,7 +1736,8 @@
    "surfaces": [
     "/app/commerce/invoices/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E8a",
@@ -1731,7 +1776,8 @@
     "/app/command-center",
     "/pay/link/<param>"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "E8b",
@@ -1770,7 +1816,8 @@
     "/app/command-center",
     "/pay/link/<param>"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "E8c",
@@ -1794,7 +1841,8 @@
    "surfaces": [
     "/pay/link/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E9",
@@ -1818,7 +1866,8 @@
    "surfaces": [
     "/pay/link/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E10",
@@ -1852,7 +1901,8 @@
    "surfaces": [
     "/app/commerce/invoices/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E11",
@@ -1886,7 +1936,8 @@
    "surfaces": [
     "/app/commerce/invoices"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E12",
@@ -1920,7 +1971,8 @@
    "surfaces": [
     "/app/commerce/invoices/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E13",
@@ -1956,7 +2008,8 @@
     "/pay/link/<param>",
     "/public/invoice/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "E14",
@@ -1980,7 +2033,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "F1",
@@ -2018,7 +2072,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "F2",
@@ -2052,7 +2107,8 @@
    "surfaces": [
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "F3",
@@ -2088,7 +2144,8 @@
    "surfaces": [
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "F4",
@@ -2126,7 +2183,8 @@
    "surfaces": [
     "/book/<param>"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "F5",
@@ -2150,7 +2208,8 @@
    "surfaces": [
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "F6",
@@ -2186,7 +2245,8 @@
    "surfaces": [
     "/app/bookings"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "F7a",
@@ -2222,7 +2282,8 @@
    "surfaces": [
     "/app/bookings"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "F7b",
@@ -2258,7 +2319,8 @@
    "surfaces": [
     "/app/bookings"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "F7c",
@@ -2296,7 +2358,8 @@
    "surfaces": [
     "/app/bookings"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "F7d",
@@ -2332,7 +2395,8 @@
    "surfaces": [
     "/app/bookings"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "F7e",
@@ -2368,7 +2432,8 @@
    "surfaces": [
     "/app/bookings"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "F8",
@@ -2392,7 +2457,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "F9",
@@ -2430,7 +2496,8 @@
     "/app/schedule/calendar",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G1",
@@ -2468,7 +2535,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G2",
@@ -2504,7 +2572,8 @@
     "/app/store",
     "/book/<param>/product/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G3",
@@ -2542,7 +2611,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G4",
@@ -2580,7 +2650,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G5",
@@ -2616,7 +2687,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G6",
@@ -2642,7 +2714,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G7",
@@ -2682,7 +2755,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G8",
@@ -2720,7 +2794,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G9",
@@ -2756,7 +2831,8 @@
    "surfaces": [
     "/app/store"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G10",
@@ -2790,7 +2866,8 @@
    "surfaces": [
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "G11",
@@ -2824,7 +2901,8 @@
    "surfaces": [
     "/site/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H1",
@@ -2860,7 +2938,8 @@
    "surfaces": [
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H2",
@@ -2894,7 +2973,8 @@
    "surfaces": [
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H3",
@@ -2930,7 +3010,8 @@
    "surfaces": [
     "/app/money"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "H4",
@@ -2964,7 +3045,8 @@
    "surfaces": [
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H4b",
@@ -2990,7 +3072,8 @@
     "/app/expenses",
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H5",
@@ -3026,7 +3109,8 @@
     "/app/expenses/<param>",
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H6",
@@ -3060,7 +3144,8 @@
    "surfaces": [
     "/app/expenses/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H7a",
@@ -3094,7 +3179,8 @@
    "surfaces": [
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H7b",
@@ -3114,7 +3200,8 @@
    "journey": "H",
    "track": "launch",
    "surfaces": [],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H8",
@@ -3148,7 +3235,8 @@
    "surfaces": [
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H9",
@@ -3184,7 +3272,8 @@
    "surfaces": [
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H9b",
@@ -3204,7 +3293,8 @@
    "journey": "H",
    "track": "launch",
    "surfaces": [],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "H10",
@@ -3240,7 +3330,8 @@
     "/app/expenses/<param>",
     "/app/money"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -3266,7 +3357,8 @@
     "/app",
     "/robots.txt"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -3286,7 +3378,8 @@
    "journey": null,
    "track": null,
    "surfaces": [],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -3310,7 +3403,8 @@
    "surfaces": [
     "/app"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -3334,7 +3428,8 @@
    "surfaces": [
     "/robots.txt"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -3358,7 +3453,8 @@
    "surfaces": [
     "/robots.txt"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -3382,7 +3478,8 @@
    "surfaces": [
     "/robots.txt"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -3406,7 +3503,8 @@
    "surfaces": [
     "/robots.txt"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "I1",
@@ -3440,7 +3538,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "I2",
@@ -3474,7 +3573,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "I2b",
@@ -3499,7 +3599,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "I3",
@@ -3537,7 +3638,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "I3b",
@@ -3561,7 +3663,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "I4",
@@ -3601,7 +3704,8 @@
     "/app/command-center",
     "/app/financial-flow"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "I5",
@@ -3635,7 +3739,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "I6",
@@ -3669,7 +3774,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "I7",
@@ -3703,7 +3809,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J1",
@@ -3737,7 +3844,8 @@
    "surfaces": [
     "/app/settings/team"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J2",
@@ -3771,7 +3879,8 @@
    "surfaces": [
     "/app/settings/team"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J3",
@@ -3805,7 +3914,8 @@
    "surfaces": [
     "/app/settings/team"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J4",
@@ -3839,7 +3949,8 @@
    "surfaces": [
     "/app/settings/team"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J5",
@@ -3873,7 +3984,8 @@
    "surfaces": [
     "/app"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J6",
@@ -3909,7 +4021,8 @@
     "/app/expenses",
     "/app/settings/team"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J7",
@@ -3939,7 +4052,8 @@
    "journey": "J",
    "track": "launch",
    "surfaces": [],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J8",
@@ -3975,7 +4089,8 @@
    "surfaces": [
     "/app/crm/contacts"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "J9",
@@ -4011,7 +4126,8 @@
     "/app/command-center",
     "/app/settings/profile"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "J10",
@@ -4045,7 +4161,8 @@
    "surfaces": [
     "/app/bookings"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "K1",
@@ -4080,7 +4197,8 @@
    "surfaces": [
     "/app/settings"
    ],
-   "launch_covered": true
+   "launch_covered": true,
+   "state_run": "46960904766"
   },
   {
    "id": "K2",
@@ -4117,7 +4235,8 @@
     "/app/command-center",
     "/app/schedule/calendar"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "K2b",
@@ -4157,7 +4276,8 @@
     "/app/expenses",
     "/app/settings/notifications"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "K3",
@@ -4192,7 +4312,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "K4",
@@ -4227,7 +4348,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "K5",
@@ -4251,7 +4373,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "K6",
@@ -4271,7 +4394,8 @@
    "journey": "K",
    "track": "follow-on",
    "surfaces": [],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "K7",
@@ -4295,7 +4419,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "K8",
@@ -4320,7 +4445,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "L1",
@@ -4356,7 +4482,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "L2",
@@ -4392,7 +4519,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "L3",
@@ -4428,7 +4556,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "L4",
@@ -4464,7 +4593,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "L5",
@@ -4505,7 +4635,8 @@
     "/app/commerce",
     "/app/payments"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "L6",
@@ -4541,7 +4672,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": "L7",
@@ -4577,7 +4709,8 @@
    "surfaces": [
     "/app/command-center"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -4615,7 +4748,8 @@
     "/app/command-center",
     "/app/schedule/calendar"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   },
   {
    "id": null,
@@ -4651,7 +4785,8 @@
     "/app/store",
     "/book/<param>"
    ],
-   "launch_covered": false
+   "launch_covered": false,
+   "state_run": "46960904766"
   }
  ]
 }

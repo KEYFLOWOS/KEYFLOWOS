@@ -224,15 +224,87 @@ export function resultsFromListLog(text, variant) {
   return out;
 }
 
+/**
+ * Why a Playwright JSON report must not be recorded (gate review F2): top-level errors (a web server that never
+ * started, a config error), no results, or per-test statuses that disagree with the report's own stats.
+ */
+export function playwrightReportProblems(report, results, label) {
+  const problems = [];
+  const errors = report?.errors ?? [];
+  if (errors.length) problems.push(`${label}: the report has ${errors.length} top-level error(s): ${String(errors[0]?.message ?? JSON.stringify(errors[0])).split('\n')[0]}`);
+  if (!results.length) problems.push(`${label}: the report holds no test results`);
+  const st = report?.stats;
+  if (st && ['expected', 'unexpected', 'flaky', 'skipped'].every((k) => Number.isFinite(st[k]))) {
+    const n = (o) => results.filter((r) => r.outcome === o).length;
+    const want = { passed: st.expected, failed: st.unexpected + st.flaky, skipped: st.skipped };
+    for (const [o, w] of Object.entries(want)) if (n(o) !== w) problems.push(`${label}: ${n(o)} ${o} result(s) read, but the report's stats say ${w}`);
+  } else {
+    problems.push(`${label}: the report has no stats to check the results against`);
+  }
+  return problems;
+}
+
+/**
+ * The same for a job log's list output: the journeys step must have printed its summary ("N passed", "N failed",
+ * ...), the counts read must match it, and nothing may be "interrupted" or "did not run".
+ */
+export function listLogProblems(text, results, label) {
+  const problems = [];
+  const lines = String(text).split('\n');
+  const grouped = lines.some((l) => /##\[group\]Run /.test(l));
+  let inJourneys = !grouped;
+  const summary = {};
+  for (const raw of lines) {
+    if (grouped && /##\[group\]Run /.test(raw)) inJourneys = /playwright test e2e\/journeys\/ /.test(raw);
+    if (!inJourneys || /##\[notice\]/.test(raw)) continue;
+    const m = raw.replace(/\r$/, '').match(/^(?:\S+Z)?\s+(\d+) (failed|passed|skipped|flaky|interrupted|did not run)\b/);
+    if (m) summary[m[2]] = Number(m[1]);
+  }
+  if (!Object.keys(summary).length) problems.push(`${label}: no Playwright summary for the journeys step (the run did not finish)`);
+  for (const k of ['interrupted', 'did not run']) if (summary[k]) problems.push(`${label}: ${summary[k]} test(s) ${k}`);
+  if (!results.length) problems.push(`${label}: no test results in the log`);
+  const n = (o) => results.filter((r) => r.outcome === o).length;
+  if (Object.keys(summary).length) {
+    const want = { passed: summary.passed ?? 0, failed: (summary.failed ?? 0) + (summary.flaky ?? 0), skipped: summary.skipped ?? 0 };
+    for (const [o, w] of Object.entries(want)) if (n(o) !== w) problems.push(`${label}: ${n(o)} ${o} result(s) read, but the summary says ${w}`);
+  }
+  return problems;
+}
+
+/** Whole-run refusals: a missing required variant, or a sha that is not given or not on main. */
+export function runProblems({ variants, sha, shaOnMain }) {
+  const problems = [];
+  for (const v of REQUIRED_VARIANTS) if (!variants.includes(v)) problems.push(`the run has no ${v} report: record both ${REQUIRED_VARIANTS.join(' and ')}`);
+  if (!/^[0-9a-f]{40}$/.test(sha ?? '')) problems.push(`--sha must be the run's full 40-character commit sha, got "${sha ?? ''}"`);
+  else if (!shaOnMain) problems.push(`${sha} is not on main: only a run on main is recorded`);
+  return problems;
+}
+
 /** The row a result belongs to: same file and same title (a template row stores its expanded title). */
 export function rowMatches(row, file, title) {
   return row.file === file && row.title === title;
 }
 
+/** The variants a run must carry to be recorded: the two automatic journeys jobs of e2e-live.yml. */
+export const REQUIRED_VARIANTS = Object.freeze(['ai-disabled', 'key-disabled']);
+
 /**
- * Write one run's results into the census. Each row's state: red when any result failed, green when it passed
- * everywhere it ran, tagged when it was skipped or filtered out and carries a tag, not-run otherwise.
- * `run` is { run_id, sha, jobs: { <variant>: <job id> }, source }. Returns { census, unmatched }.
+ * A row's state from its stored per-variant results: red when any result failed, green when any passed (and none
+ * failed), else tagged (the test carries a tag) or not-run. recordRun writes it and the census check recomputes it,
+ * so a hand edit of state_on_main cannot pass. A row with no results at all may also read "unrecorded".
+ */
+export function stateFromResults(results, tags) {
+  const outcomes = Object.values(results ?? {}).flatMap((v) => Object.values(v ?? {}));
+  if (outcomes.includes('failed')) return 'red';
+  if (outcomes.includes('passed')) return 'green';
+  return (tags ?? []).length ? 'tagged' : 'not-run';
+}
+
+/**
+ * Write one run's results into the census. Each row's state comes from stateFromResults. A row recorded red stays
+ * red (with the results and run that showed it) until a run shows it passing: a step the new run skipped, filtered
+ * out or never reached does not clear red. `run` is { run_id, sha, jobs: { <variant>: <job id> }, source }.
+ * Returns { census, unmatched }.
  */
 export function recordRun(census, results, run) {
   const byRow = new Map();
@@ -255,17 +327,12 @@ export function recordRun(census, results, run) {
       const rank = { failed: 2, skipped: 1, passed: 0 };
       if (!v[r.project] || rank[r.outcome] > rank[v[r.project]]) v[r.project] = r.outcome;
     }
-    const outcomes = rs.map((r) => r.outcome);
-    const state = outcomes.includes('failed')
-      ? 'red'
-      : outcomes.includes('passed')
-        ? 'green'
-        : (row.tags ?? []).length
-          ? 'tagged'
-          : 'not-run';
+    const state = stateFromResults(results_by_variant, row.tags);
+    // Sticky red (gate review F2): only a pass clears it.
+    if (row.state_on_main === 'red' && state !== 'red' && state !== 'green') return { ...row, state_run: row.state_run ?? null };
     const wanted = state === 'red' ? 'failed' : state === 'green' ? 'passed' : null;
     const jobs = [...new Set(rs.filter((r) => wanted && r.outcome === wanted).map((r) => run.jobs?.[r.variant]).filter(Boolean))].map(String).sort();
-    return { ...row, state_on_main: state, state_jobs: jobs, results: results_by_variant };
+    return { ...row, state_on_main: state, state_jobs: jobs, results: results_by_variant, state_run: String(run.run_id) };
   });
   return {
     census: { ...census, recorded_run: { ...run, jobs: run.jobs ?? {} }, rows },
