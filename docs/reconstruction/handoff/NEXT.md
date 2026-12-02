@@ -6,9 +6,9 @@ Open in flight: 16. Follow-ups to do: 29. Owner questions open: 39.
 
 ## Owner
 
-1. **DEPLOY-dd6fdb05a** (P0, ready): owner says Deploy in the PC session; PC session deploys and posts the result on #273
+1. **DEPLOY-BY-APPROVAL-BOOTSTRAP** (P0, claimed): owner OKs the bootstrap in the 'KEYFLOWOS ops (owner PC)' window; PC session checks GitHub settings and the server, switches the key's forced command to scripts/deploy-by-key.sh, pings; no deploy
 
-Blocked: DEPLOY-BY-APPROVAL-BOOTSTRAP (on DEPLOY-dd6fdb05a)
+Blocked: DEPLOY-dd6fdb05a (on DEPLOY-BY-APPROVAL-BOOTSTRAP)
 
 Questions that block work:
 - **OQ-SPEND-BATCH4** blocks V1-E4-POLICY-STATES

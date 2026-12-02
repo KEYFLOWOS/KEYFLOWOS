@@ -200,34 +200,36 @@
   },
   {
    "id": "DEPLOY-dd6fdb05a",
-   "title": "Redeploy production to main dd6fdb05a (five waves incl. ws security fix)",
+   "title": "Redeploy production to main dd6fdb05a: first deploy by approval on GitHub",
    "lane": "gate",
    "priority": "P0",
-   "party": "pc",
-   "stage": "ready",
-   "waiting_on": "owner",
-   "branch": null,
-   "head": null,
-   "evidence": [],
-   "blocked_by": [],
-   "next_action": "owner says Deploy in the PC session; PC session deploys and posts the result on #273",
-   "since": "2026-12-02"
-  },
-  {
-   "id": "DEPLOY-BY-APPROVAL-BOOTSTRAP",
-   "title": "One-time bootstrap of deploy by approval (M181), owner watching",
-   "lane": "gate",
-   "priority": "P1",
-   "party": "pc",
+   "party": "owner",
    "stage": "ready",
    "waiting_on": "owner",
    "branch": null,
    "head": null,
    "evidence": [],
    "blocked_by": [
-    "DEPLOY-dd6fdb05a"
+    "DEPLOY-BY-APPROVAL-BOOTSTRAP"
    ],
-   "next_action": "after the redeploy: owner and PC session run the bootstrap in docs/DEPLOY_RUNBOOK.md",
+   "next_action": "after the bootstrap: owner runs Actions > Deploy production > Run workflow on main, then Review deployments > Approve; Claude lane reads the verify job",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "DEPLOY-BY-APPROVAL-BOOTSTRAP",
+   "title": "One-time bootstrap of deploy by approval (M181), owner watching",
+   "lane": "gate",
+   "priority": "P0",
+   "party": "pc",
+   "stage": "claimed",
+   "waiting_on": "owner",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "owner request 2026-12-02"
+   ],
+   "blocked_by": [],
+   "next_action": "owner OKs the bootstrap in the 'KEYFLOWOS ops (owner PC)' window; PC session checks GitHub settings and the server, switches the key's forced command to scripts/deploy-by-key.sh, pings; no deploy",
    "since": "2026-12-02"
   },
   {

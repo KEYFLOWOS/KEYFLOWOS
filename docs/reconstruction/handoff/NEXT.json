@@ -102,17 +102,17 @@
   "owner": {
    "now": [
     {
-     "id": "DEPLOY-dd6fdb05a",
+     "id": "DEPLOY-BY-APPROVAL-BOOTSTRAP",
      "priority": "P0",
-     "stage": "ready",
-     "next_action": "owner says Deploy in the PC session; PC session deploys and posts the result on #273"
+     "stage": "claimed",
+     "next_action": "owner OKs the bootstrap in the 'KEYFLOWOS ops (owner PC)' window; PC session checks GitHub settings and the server, switches the key's forced command to scripts/deploy-by-key.sh, pings; no deploy"
     }
    ],
    "blocked": [
     {
-     "id": "DEPLOY-BY-APPROVAL-BOOTSTRAP",
+     "id": "DEPLOY-dd6fdb05a",
      "blocked_by": [
-      "DEPLOY-dd6fdb05a"
+      "DEPLOY-BY-APPROVAL-BOOTSTRAP"
      ]
     }
    ]
