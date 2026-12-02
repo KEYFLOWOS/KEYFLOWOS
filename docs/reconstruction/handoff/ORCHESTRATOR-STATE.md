@@ -20,7 +20,11 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 ## 0. Current state: the next session starts here (2026-12-02 ~13:15 UTC)
 
-**Update 2026-12-02 (read this first; it supersedes the IA-012 lines below).**
+**Start here (D-391): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs`, then read
+`docs/reconstruction/handoff/NEXT.md`. Work in flight, follow-ups and owner questions live in
+`docs/reconstruction/WORK-LEDGER.json`; edit the ledger on every state change, never only this file.**
+
+**Update 2026-12-02 (it supersedes the IA-012 lines below).**
 - **IA-012 R6** (RETURN #273 7329446826): Packet A `4f8ee5e9f` and Packet B `495dc23f2` both CHANGES_REQUESTED x2 (#273 7346466189).
   Private R7 briefs: `key-audit-private/IA-012-R7-PACKET-A-FIX-BRIEF.md` and `...-PACKET-B-FIX-BRIEF.md`, both on the
   owner's Drive (unshared); the owner pastes the links to the server lane. Packet B must be split (84 files vs main):

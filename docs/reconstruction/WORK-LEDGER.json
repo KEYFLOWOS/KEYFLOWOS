@@ -1,0 +1,890 @@
+{
+ "_about": {
+  "purpose": "The single source of truth for work in flight, follow-ups and owner questions (D-391). Plans hold what is planned; this file holds what is happening. scripts/agent-memory/next.mjs reads it with V1-STATUS.json and PROGRAMME-PLAN-001.json and writes the deterministic next-action list.",
+  "rules": [
+   "Every state change is a ledger edit in the same commit as its evidence (comment id, commit sha, PR).",
+   "stage: claimed, red, fix, returned, review, changes_requested, queued, merged, deployed, ready, done.",
+   "party is who does the work; waiting_on is who must act next: claude, antigravity, owner or pc.",
+   "A follow-up is promoted to a packet by giving it a plan id; it is never edited away.",
+   "Private detail never goes here (public repo, D-24): opaque ids and links to the owner's Drive only.",
+   "aliases: plan ids the same work carries, so a packet in flight is never offered again as new work."
+  ],
+  "lane_to_party": {
+   "server": "antigravity",
+   "web": "claude",
+   "docs": "claude",
+   "gate": "claude",
+   "both": "claude"
+  },
+  "wip_limits": {
+   "antigravity": 3,
+   "claude": 3
+  }
+ },
+ "in_flight": [
+  {
+   "id": "IA-012-A",
+   "title": "IA-012 Packet A: action boundary core",
+   "lane": "server",
+   "priority": "P0",
+   "party": "antigravity",
+   "stage": "changes_requested",
+   "waiting_on": "antigravity",
+   "branch": "pkt/IA-012-R5A-ACTION-BOUNDARY-CORE",
+   "head": "4f8ee5e9f",
+   "evidence": [
+    "#273 7346466189",
+    "#273 7351290863"
+   ],
+   "blocked_by": [],
+   "next_action": "R7 from the private brief (Drive), incl. D-389 pin scope and the KEY_DISABLED test leak",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "IA-012-B",
+   "title": "IA-012 Packet B: proactive and intake governance",
+   "lane": "server",
+   "priority": "P0",
+   "party": "antigravity",
+   "stage": "changes_requested",
+   "waiting_on": "antigravity",
+   "branch": "pkt/IA-012-R5B-PROACTIVE-INTAKE-GOVERNANCE",
+   "head": "495dc23f2",
+   "evidence": [
+    "#273 7346466189",
+    "#273 7351308603"
+   ],
+   "blocked_by": [
+    "IA-012-A"
+   ],
+   "next_action": "R7 from the private brief: split into B1 and B2 (each <=50 files), lint error, content gate",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "P444",
+   "title": "KEY run budget and safe mode (server)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "returned",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-P444-KEY-RUN-BUDGET-SAFE-MODE",
+   "head": "c7eae772",
+   "evidence": [
+    "#273 7327226741"
+   ],
+   "blocked_by": [],
+   "next_action": "merge main dd6fdb05a in (lockfile), push; then two Claude reviews",
+   "since": "2026-12-02",
+   "aliases": [
+    "RR-KEY-SAFE-MODE",
+    "RR-KEY-RUN-BUDGET"
+   ]
+  },
+  {
+   "id": "P161",
+   "title": "KEY safety policy (server)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "returned",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-P161-RR-KEY-SAFETY-POLICY",
+   "head": "9e0f10a4",
+   "evidence": [
+    "#273 7327226741"
+   ],
+   "blocked_by": [],
+   "next_action": "merge main in, push; then two Claude reviews",
+   "since": "2026-12-02",
+   "aliases": [
+    "RR-KEY-SAFETY-POLICY"
+   ]
+  },
+  {
+   "id": "P443",
+   "title": "KEY metering (server)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "returned",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-P443-KEY-METERING-SERVER",
+   "head": "aa93121e",
+   "evidence": [
+    "#273 7327226741"
+   ],
+   "blocked_by": [],
+   "next_action": "merge main in, push; then two Claude reviews",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "P441",
+   "title": "KEY model refresh (server)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "returned",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-P441-KEY-MODEL-REFRESH-SERVER",
+   "head": "2632a22d",
+   "evidence": [
+    "#273 7327226741"
+   ],
+   "blocked_by": [],
+   "next_action": "merge main in, push; then two Claude reviews",
+   "since": "2026-12-02",
+   "aliases": [
+    "RR-MODEL-SELECTION-ONE-SEAM"
+   ]
+  },
+  {
+   "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+   "title": "Server-owned legal-record field in the blueprint",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "claimed",
+   "waiting_on": "antigravity",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "#273 7318786787"
+   ],
+   "blocked_by": [
+    "IA-012-A"
+   ],
+   "next_action": "build tests-first after IA-012 R7 is returned",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "V1-FU-BLUEPRINT-POOL-CONTENTION",
+   "title": "Blueprint writes and connection-pool contention",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "claimed",
+   "waiting_on": "antigravity",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "#273 7318786787"
+   ],
+   "blocked_by": [
+    "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
+   ],
+   "next_action": "build after LEGAL-OWNERSHIP",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "V1-E4-POLICY-STATES",
+   "title": "Authority policy states draft/confirmed/active (G2, G14, G16)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "claimed",
+   "waiting_on": "antigravity",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "#273 7318786787"
+   ],
+   "blocked_by": [
+    "V1-FU-BLUEPRINT-POOL-CONTENTION"
+   ],
+   "next_action": "build after POOL-CONTENTION",
+   "since": "2026-12-02",
+   "aliases": [
+    "H1-E4-POLICY-SCHEMA"
+   ]
+  },
+  {
+   "id": "DEPLOY-dd6fdb05a",
+   "title": "Redeploy production to main dd6fdb05a (five waves incl. ws security fix)",
+   "lane": "gate",
+   "priority": "P0",
+   "party": "pc",
+   "stage": "ready",
+   "waiting_on": "owner",
+   "branch": null,
+   "head": null,
+   "evidence": [],
+   "blocked_by": [],
+   "next_action": "owner says Deploy in the PC session; PC session deploys and posts the result on #273",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "DEPLOY-BY-APPROVAL-BOOTSTRAP",
+   "title": "One-time bootstrap of deploy by approval (M181), owner watching",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "pc",
+   "stage": "ready",
+   "waiting_on": "owner",
+   "branch": null,
+   "head": null,
+   "evidence": [],
+   "blocked_by": [
+    "DEPLOY-dd6fdb05a"
+   ],
+   "next_action": "after the redeploy: owner and PC session run the bootstrap in docs/DEPLOY_RUNBOOK.md",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "DOCS-P19-LAND",
+   "title": "Land the docs branch wave/v1-docs-p19 on main (D-347)",
+   "lane": "docs",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "ready",
+   "waiting_on": "claude",
+   "branch": "wave/v1-docs-p19",
+   "head": null,
+   "evidence": [],
+   "blocked_by": [],
+   "next_action": "open the docs wave PR, two reviews, queue",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "BOARD-REFRESH",
+   "title": "Bring BOARD.md current (P446 merged; follow-up rows) or generate it from this ledger",
+   "lane": "docs",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "ready",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [],
+   "blocked_by": [],
+   "next_action": "generate the board from WORK-LEDGER.json instead of hand edits",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "GEN-NO-TENANT-HARDCODE",
+   "title": "Census: no product code branches on a named business (D-388)",
+   "lane": "both",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "ready",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [],
+   "blocked_by": [],
+   "next_action": "build tests-first",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "WEB-IA012-APPROVALS",
+   "title": "Web: loop approval state, Propose, toggle warning, content waiting-for-approval, intake expectedPlanHash",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "antigravity",
+   "branch": null,
+   "head": null,
+   "evidence": [],
+   "blocked_by": [
+    "IA-012-B"
+   ],
+   "next_action": "starts when IA-012 B2 and B1 land",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "PHASE1-TRUTH",
+   "title": "Re-verify the v1 packets counted done on uncertain evidence (FG-STATUS-MJS)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "ready",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [],
+   "blocked_by": [],
+   "next_action": "run the re-verification in batches; flip status only with evidence",
+   "since": "2026-12-02"
+  }
+ ],
+ "follow_ups": [
+  {
+   "id": "FU-L-001",
+   "title": "deploy.sh's own CI gate reads the workflow run",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-002",
+   "title": "Preflight that checks the Production environment settings",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-003",
+   "title": "Wrapper log-filing hardening",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-004",
+   "title": "Pin actions/checkout by commit",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-005",
+   "title": "Two specs mock bullmq without a registry reset",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-006",
+   "title": "Authority-inventory classifier stops early if its cursor row is deleted",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-007",
+   "title": "A spec leaves fake timers on (test/unit.setup.js)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-008",
+   "title": "rest-scope-census.spec.ts long synchronous cases",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-009",
+   "title": "Dependabot moderate and low advisories (triage)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "M181",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-010",
+   "title": "Moved booking live spec runs four times (drop its viewport loop)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "M189",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-011",
+   "title": "Default payment method can change when a slow gateway read arrives",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "M189",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-012",
+   "title": "Accountant box: focus after refused send, unclosable while sending, 503 wording",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "M189",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-013",
+   "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "M189",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-014",
+   "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "M175",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-015",
+   "title": "Campaign and ticket checkout closed answers pinned at unit level only",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "M175",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-016",
+   "title": "Operator success on id routes proven through harness identity only",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "M175",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-017",
+   "title": "FU-CHECKOUT-BY-ID-WRITE: starting a checkout by id needs revenue write (D-382)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "D-382",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-018",
+   "title": "Two web comments and three prose line citations stale",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "source": "M175",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-019",
+   "title": "Dead web checkout helper",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "M175",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-020",
+   "title": "Operator id read does not filter soft-deleted invoices",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P1",
+   "source": "M175",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-021",
+   "title": "socket.io-adapter 2.5.9 advisory follow-up",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "source": "M199",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-022",
+   "title": "Disclaimer field server-owned; blueprint unlocked-section writers; business-meta writers snapshot read",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "M193",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-023",
+   "title": "Comment corrections in blueprint.service",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "M193",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-024",
+   "title": "Service-worker cache names bumped by hand (sw.js hardening)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "R2R3 D6",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-025",
+   "title": "Retire sweep S3 in writing",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "source": "S2",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-026",
+   "title": "Journeys job intermittent tests (I3 Today, G5, H8, H9)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "E2E D-368",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-027",
+   "title": "Connection-pool starvation and readiness packet",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "source": "M191/M193",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-028",
+   "title": "KEY-TOOL-DOMAIN-HIDE (D-350)",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "source": "D-350",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-029",
+   "title": "Journey gaps P247, P278",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "board",
+   "status": "todo"
+  }
+ ],
+ "owner_queue": [
+  {
+   "id": "OQ-DISCLOSURE-BATCH3",
+   "question": "Ten disclosure-register defaults (programme-designs/RECORD-DISCLOSURE-REGISTER-DRAFT.md section 8; recommendations given 2026-12-02)",
+   "default": "all recommended",
+   "blocking": [],
+   "source": "walkthrough batch 3",
+   "status": "open"
+  },
+  {
+   "id": "OQ-SPEND-BATCH4",
+   "question": "Spend approval rules: product defaults (recommendations to come) and each beta business's own settings (facts from the owner)",
+   "default": null,
+   "blocking": [
+    "V1-E4-POLICY-STATES"
+   ],
+   "source": "walkthrough batch 4, D-383 A, D-388",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RENAME-CONTINENTAL-OPS",
+   "question": "Rename the continental-ops module and route prefix to a general name, keeping old links (D-388)",
+   "default": "rename, keep old links as aliases",
+   "blocking": [],
+   "source": "D-388",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-01",
+   "question": "FIN8 command-item mirrors show cash, burn and runway to operations readers; D-100 reads as no money signals without revenue read. Proposed packet: strip figures from the mirrors.",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-02",
+   "question": "Runway rollout order. Default applied: W11-RUNWAY-LEDGER-CASH merges with W11-CASH-READERS-LEDGER and W11-RUNWAY-BURN-CURRENCY.",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-03",
+   "question": "Other status-based money figures on the Sales screen (one small follow-up packet proposed).",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-04",
+   "question": "`adjustInventory` and the Google Sheets stock apply bypass the D-139 reserved floor and lock (pre-existing; not cross-tenant). Proposed packet FU-STOCK-ADJUST-AND-SHEETS-FLOOR (P1); the Excel import movement should name its uploader (default: yes).",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-05",
+   "question": "Should the agent-memory tests and `status.mjs --check` run in CI? (Default: not until asked.)",
+   "default": "not until asked.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-06",
+   "question": "A cash shortfall on the command item ranks like zero cash (runway packet deviation). Should a shortfall rank highest? (Default: as built.)",
+   "default": "as built.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-07",
+   "question": "Should the server's own storage host (`S3_PUBLIC_URL`) be exempt from the document-fetch guard when it is private (self-hosted MinIO)? (Default: keep refusing.)",
+   "default": "keep refusing.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-08",
+   "question": "Should a filtered general ledger's running balance start from the account's true opening balance instead of zero? (Default: as built, column labelled.)",
+   "default": "as built, column labelled.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-09",
+   "question": "Should `GET chart-of-accounts` (membership-only; names and codes, seeds defaults on read) require a module scope? (Default: unchanged.)",
+   "default": "unchanged.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-10",
+   "question": "The memory design's own questions Q1-Q14 (`docs/intelligence/research/memory/OPEN-QUESTIONS-FOR-OWNER.md`), on their recommended defaults until ruled (D-257).",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-11",
+   "question": "Should D-258 extend to the mirror doors (RevenueAction FIN_* complete/dismiss, command MONEY items complete/dismiss/ bulk, command generate/auto-scan, signals resolve/dismiss) and refuse a non-member SUPER_ADMIN the intelligence scan? (Default: tracked, unchanged.)",
+   "default": "tracked, unchanged.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-12",
+   "question": "Should a PARTIALLY_CREDITED invoice that still owes be remindable (D-260 counts it as sent; the gate refuses it)? (Default: refused.)",
+   "default": "refused.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-13",
+   "question": "release0-live AMEND: contacts page h1 \"Customers\" (spec ~286, ~475)? (Default: h1 stays \"Contacts\", menu says \"Customers\".)",
+   "default": "h1 stays \"Contacts\", menu says \"Customers\".",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-14",
+   "question": "Should the menu fail open (show every hub) when the my-access read fails? (Default: yes; the server is the gate.)",
+   "default": "yes; the server is the gate.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-15",
+   "question": "The research index's 41 owner questions (`docs/reconstruction/research-recommendations/README.md` section 6 on branch `docs/v1-research-recommendations`): OQ-1 (MCP servers in production) and OQ-4 (bank access tokens in production) decide whether RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT become P0. (Defaults: as recommended.)",
+   "default": "as recommended.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-16",
+   "question": "Store order lists/detail for members without revenue read: money-stripped rows (default), queue-status rows only, or none? Also: should store analytics routes require storefront read, and are checkout_complete counts and confirmed/shipped order counts \"sales volume\" under D-234? (Defaults: money-stripped rows; no storefront gate; counts visible.)",
+   "default": "money-stripped rows; no storefront gate; counts visible.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-17",
+   "question": "Should a failed KEY turn still save the member's question? (Default: no, as built.) Attachment caps 24k per file and 96k per turn, with a visible note to the member when truncated: acceptable? (Default: yes.)",
+   "default": "no, as built.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-18",
+   "question": "Hand-written (MANUAL) timeline notes are visible to every member (\"client paid $12,000\" reaches bookings-only members): treat as revenue-owned? (Default: as built.)",
+   "default": "as built.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-19",
+   "question": "Production facts that set two RR priorities: is MCP_REMOTE_SERVERS set in production (RR-MCP-TENANT-BOUND -> P0)? Are there BankConnection rows with access tokens (RR-BANK-TOKEN-ENCRYPT -> P0)?",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-20",
+   "question": "**Ruled by D-272.2: the AMEND goes ahead only if the before/after shows a tightening; otherwise it holds.** (a) reads as a tightening (a bad email now gets its 400); (b) widens an expected message, so it holds unless the diff shows otherwise. Background: Turning DTO validation on in vitest broke two bound cases whose premise came from unvalidated tests: (a) crm-contact-duplicate \"whitespace- padded email passes the DTO ... 409\" (release0-landed.json): production answers 400 at @IsEmail. Default: restate as 400 (service trim still proven by the next case). (b) key-cortex-tenant-binding \"SUPER_ADMIN naming no tenant is refused\" on GET conscious/stream: still refused, no service called, but the message is the pipe's \"Bad Request\". Default: widen that route's expected message only. The packet also fixed a real production defect: every POST create-event (and ticket types with a sale window) was 400 (@IsISO8601 after @Type(Date)).",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-21",
+   "question": "MEM-SEMANTIC-SIGHT gated the semantic backfill to settings:admin (STAFF were allowed before). Ratify? (Default: yes.)",
+   "default": "yes.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-22",
+   "question": "With sells unknown (first settings read failed, nothing cached), a services business loses Schedule until refocus (FU-NAV-A1-CODEX-224). Differs from the \"unknown hides nothing\" rule for member levels. (Default: accept.)",
+   "default": "accept.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-23",
+   "question": "RR-GATEWAY-TYPED-FAILURES: should an Anthropic 400 \"credit balance is too low\" count as exhausted quota (opens the platform circuit)? (Default as built: bad_request, not counted.)",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-24",
+   "question": "MEM-TEMPORAL-MEMORY-ROUTES-SIGHT (orchestrator chose B): structured temporal memory rows now also apply the money/expense text taint and provenance rule, so a member with a partial module map (e.g. no crm) loses contact summaries and provenance-less pattern summaries; FU-TEMPORAL-FLOW-INBOX-SCOPE's v71w:515 expectation narrowed. Every-module readers and owners unchanged. (Default: B.)",
+   "default": "B.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-25",
+   "question": "RR-REDACTION-BY-CONTENT: ~9.6% of random 15-digit ids (and 17-digit platform ids) pass Luhn and become <card>, now also in KEY tool answers (externalPostId, platformId). Exempt *Id/_id keys from card matching? (Asked the lane to exempt them; confirm.) Also: add sk_live_, xoxp-, AIza prefixes?",
+   "default": null,
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-26",
+   "question": "FU-CORTEX-PATTERNS-SIGHT: KEY goals_create_plan plans as KEY_SYSTEM_ACTOR_ID, so an owner's goal plans lose money patterns (plans are readable business-wide). Plan as the turn's member instead? (Default: keep as built.)",
+   "default": "keep as built.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-27",
+   "question": "Codex on #227: AGENTS.md asks architecture/ maps to be regenerated after architecture changes; CLAUDE.md forbids a programme-map refresh without authority. Approve one reviewed packet FU-ARCH-MAP-REFRESH for waves 3a-3k? (Default: yes, after 3k lands.)",
+   "default": "yes, after 3k lands.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-28",
+   "question": "MOUNT-QUOTES: Money's \"Invoice\" buttons and the hub's \"Invoices & Pipeline\" push a bare `?tab=pipeline`, which now opens Quotes. Repoint them to `/app/commerce/invoices`? (Default: a small follow-up packet repoints them.)",
+   "default": "a small follow-up packet repoints them.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-29",
+   "question": "MOUNT-QUOTES: keep the explicit, confirmed bulk Delete on the Quotes list? (Default: keep; no status option deletes.)",
+   "default": "keep; no status option deletes.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-30",
+   "question": "MOUNT-QUOTES: FinancePipeline and the payment-record modal screen are now mounted by no route. Remove them, or remount the modal? (Default: remove in a follow-up.)",
+   "default": "remove in a follow-up.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-31",
+   "question": "D-264: should the launch wait for the research (D-261) and memory (D-254) packets after all? (Default: no; they follow launch.) And confirm the precedence used in PR #230: where D-263 and D-264 differ on a research or memory packet that fixes KEY, D-263 wins, so KEY correctness fixes are on launch. Seven packets rest on it: RR-INTENT-PARSER-ONE-TOOL-LIST, RR-CORTEX-TYPED-RESULT, RR-LEARNING-OUTCOME-SEMANTICS, RR-REFLECTION-HONEST, FU-FLOW-SAVE-EXECUTED-TOOL-TURN, FU-OPENAI-FINISH-REASON, FU-CORTEX-EXECUTE-STRUCTURED-DTO (the rule and all 17 moves: the plan's `wedge.correction_2026_11_24`). Under the same rule's tiebreak MEM-HONEST-RETRIEVAL, MEM-TEMPORAL-EMBED-DEDUP, MEM-CONSOLIDATION-CHECKPOINT and RR-UNDO-DURABLE stay on follow-on; say if any should be on launch. (Default: as applied.)",
+   "default": "no; they follow launch.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-36",
+   "question": "FU-ME-NOTIFICATIONS-SCOPE (D-276) leaves a settings-none member (front desk) with no menu path to the Notifications page's Push tab, the only place to turn on push for their own device (the push routes are every member's own). Move the push opt-in under My account in a follow-up? (Default: ship as ruled; follow-up proposed.)",
+   "default": "ship as ruled; follow-up proposed.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-37",
+   "question": "Three follow-ups from today's reviews are in the plan as `follow-on` for you to assign or drop: FU-NOTIFICATIONS-PAGE-REFUSED, FU-STUDIO-PAGE-SCOPE, FU-E2E-MOCKED-SESSION-TOKEN. (Default: Claude lane after M11.)",
+   "default": "Claude lane after M11.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-38",
+   "question": "An earlier session's pre-flight (A3) narrowed FU-OVERLAY-LAYER-TABLE's definition of done from \"no z-index literal outside the table\" to \"no position:fixed z-index literal >= 30\" without a ruling (found by M11's security confirmation). Keep the narrowing? (Default: keep, it is layering only; say if the full guard is wanted.) Two more follow-ups are in the plan as `follow-on`: FU-UNDO-TOAST-SIGNOUT, FU-FOCUS-QUEUE-PENDING-DELETE.",
+   "default": "keep, it is layering only; say if the full guard is wanted.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-39",
+   "question": "The runbooks now let a local proof run on Node 22.23.5 (/opt/node22) when the pinned 22.23.4 is absent, provided the proof says so; CI keeps its own pin. Accept? (Default: yes, disclosed.) Also: put FU-REQUIRE-AUTH-REMOUNT (the shell remounts on every navigation) on the launch track? (Recommended: yes.) And SEC-WAW-1: inbound WhatsApp text stays out of KEY's automatic prompts unless the owner asks (default: excluded).",
+   "default": "yes, disclosed.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STATE-50",
+   "question": "**USAGE-COUNT-SCRIPT for SWP-FIN-OVERVIEW-TRUTH.** The plan asks for the count of live businesses with DRAFT or APPROVED payroll runs. That needs production data, so only you can run it. (Default: run it before the production redeploy.)",
+   "default": "run it before the production redeploy.",
+   "blocking": [],
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "status": "open"
+  }
+ ]
+}

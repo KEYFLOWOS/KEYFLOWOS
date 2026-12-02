@@ -1,0 +1,104 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { validateLedger, buildNext, renderNextMd, LEDGER_PATH } from '../next.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+
+const v1Status = {
+  _generated: { main_sha: 'abcdef1234' },
+  packets: [{ id: 'V-DONE', status: 'done' }, { id: 'V-A', status: 'todo' }, { id: 'V-B', status: 'todo' }],
+  ready: [
+    { id: 'V-B', lane: 'server', priority: 'P1', track: 'follow-on', unblocks: 9, step: 3 },
+    { id: 'V-A', lane: 'server', priority: 'P2', track: 'launch', unblocks: 0, step: 4 },
+  ],
+};
+const plan = {
+  packets: [
+    { id: 'G-1', status: 'todo', confidence: 'firm', kind: 'build', lane: 'web', priority: 'P0', phase: 6, depends_on: ['V-DONE'] },
+    { id: 'G-2', status: 'todo', confidence: 'firm', kind: 'build', lane: 'web', priority: 'P0', phase: 6, depends_on: ['V-A'] },
+    { id: 'G-3', status: 'todo', confidence: 'provisional', kind: 'build', lane: 'web', priority: 'P0', phase: 6, depends_on: [] },
+  ],
+};
+const ledger = () => ({
+  _about: { lane_to_party: { server: 'antigravity', web: 'claude' }, wip_limits: { antigravity: 2, claude: 3 } },
+  in_flight: [
+    { id: 'X', priority: 'P1', party: 'antigravity', waiting_on: 'antigravity', stage: 'claimed', next_action: 'build', since: '2026-12-02' },
+    { id: 'Y', priority: 'P0', party: 'antigravity', waiting_on: 'antigravity', stage: 'changes_requested', branch: 'b', head: 'h', evidence: ['#1'], next_action: 'fix', since: '2026-12-02' },
+    { id: 'Z', priority: 'P0', party: 'antigravity', waiting_on: 'antigravity', stage: 'claimed', next_action: 'later', blocked_by: ['Y'], since: '2026-12-01' },
+    { id: 'D', priority: 'P0', party: 'pc', waiting_on: 'owner', stage: 'ready', next_action: 'say Deploy', since: '2026-12-02' },
+  ],
+  follow_ups: [{ id: 'F-1', title: 'a follow-up', lane: 'web', priority: 'P1', status: 'todo' }],
+  owner_queue: [
+    { id: 'Q-B', question: 'blocks', blocking: ['Z'], default: null, status: 'open' },
+    { id: 'Q-D', question: 'has default', blocking: [], default: 'yes', status: 'open' },
+    { id: 'Q-N', question: 'no default', blocking: [], default: null, status: 'open' },
+    { id: 'Q-X', question: 'answered', blocking: [], status: 'answered' },
+  ],
+});
+
+test('NX-01: a valid ledger has no errors; each rule is enforced', () => {
+  assert.deepEqual(validateLedger(ledger()), []);
+  const bad = ledger();
+  bad.in_flight.push({ id: 'X', priority: 'P1', party: 'nobody', waiting_on: 'claude', stage: 'queued', since: 'x' });
+  const errs = validateLedger(bad);
+  assert.ok(errs.includes('duplicate id X'));
+  assert.ok(errs.some((e) => e.includes('unknown party "nobody"')));
+  assert.ok(errs.some((e) => e.includes('stage queued needs branch and head')));
+  assert.ok(errs.some((e) => e.includes('stage queued needs evidence')));
+  assert.ok(errs.some((e) => e.includes('open item with no next_action')));
+});
+
+test('NX-02: blocked_by naming an id nowhere known is an error; a plan id is accepted', () => {
+  const l = ledger();
+  l.in_flight[0].blocked_by = ['NOPE'];
+  assert.ok(validateLedger(l).some((e) => e.includes('blocked_by unknown id NOPE')));
+  l.in_flight[0].blocked_by = ['G-1'];
+  assert.deepEqual(validateLedger(l, { knownIds: new Set(['G-1']) }), []);
+});
+
+test('NX-03: actions are ordered by priority, and blocked work is listed apart', () => {
+  const n = buildNext({ ledger: ledger(), v1Status, plan });
+  assert.deepEqual(n.actions.antigravity.now.map((x) => x.id), ['Y', 'X']);
+  assert.deepEqual(n.actions.antigravity.blocked, [{ id: 'Z', blocked_by: ['Y'] }]);
+  assert.deepEqual(n.actions.owner.now.map((x) => x.id), ['D']);
+});
+
+test('NX-04: owner questions split into blocking, on-default and no-default; answered ones drop out', () => {
+  const n = buildNext({ ledger: ledger(), v1Status, plan });
+  assert.deepEqual(n.owner, { blocking: [{ id: 'Q-B', blocks: ['Z'], default: null }], on_default: ['Q-D'], no_default: ['Q-N'] });
+  assert.equal(n.counts.owner_open, 3);
+});
+
+test('NX-05: pull lists: launch v1 first, then follow-ups, then firm plan packets whose dependencies are done', () => {
+  const n = buildNext({ ledger: ledger(), v1Status, plan });
+  assert.deepEqual(n.pull.antigravity.map((x) => x.id), ['V-A', 'V-B']);
+  assert.deepEqual(n.pull.claude.map((x) => x.id), ['F-1', 'G-1']);
+  assert.equal(n.capacity.antigravity, 0); // two claimed items fill a limit of two; changes_requested is not active build
+  assert.equal(n.capacity.claude, 3);
+});
+
+test('NX-08: a packet in flight under another name (alias) is not offered again', () => {
+  const l = ledger();
+  l.in_flight[0].aliases = ['V-A'];
+  const n = buildNext({ ledger: l, v1Status, plan });
+  assert.deepEqual(n.pull.antigravity.map((x) => x.id), ['V-B']);
+});
+
+test('NX-06: the output is deterministic', () => {
+  const a = renderNextMd(buildNext({ ledger: ledger(), v1Status, plan }));
+  const l = ledger();
+  l.in_flight.reverse();
+  l.owner_queue.reverse();
+  assert.equal(renderNextMd(buildNext({ ledger: l, v1Status, plan })), a);
+});
+
+test('NX-07: the committed ledger is valid against the committed plans', () => {
+  const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+  const v1 = read('docs/reconstruction/handoff/V1-STATUS.json');
+  const pp = read('docs/reconstruction/PROGRAMME-PLAN-001.json');
+  const known = new Set([...v1.packets.map((p) => p.id), ...pp.packets.map((p) => p.id)]);
+  assert.deepEqual(validateLedger(read(LEDGER_PATH), { knownIds: known }), []);
+});

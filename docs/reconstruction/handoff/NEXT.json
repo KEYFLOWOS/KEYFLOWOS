@@ -1,0 +1,377 @@
+{
+ "_generated": {
+  "by": "scripts/agent-memory/next.mjs",
+  "v1_main_sha": "dd6fdb05a5d9d0e79d646f2f9fa2866bafa648bb"
+ },
+ "actions": {
+  "claude": {
+   "now": [
+    {
+     "id": "BOARD-REFRESH",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
+    },
+    {
+     "id": "DOCS-P19-LAND",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "open the docs wave PR, two reviews, queue"
+    },
+    {
+     "id": "GEN-NO-TENANT-HARDCODE",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "build tests-first"
+    },
+    {
+     "id": "PHASE1-TRUTH",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "run the re-verification in batches; flip status only with evidence"
+    }
+   ],
+   "blocked": []
+  },
+  "antigravity": {
+   "now": [
+    {
+     "id": "IA-012-A",
+     "priority": "P0",
+     "stage": "changes_requested",
+     "next_action": "R7 from the private brief (Drive), incl. D-389 pin scope and the KEY_DISABLED test leak"
+    },
+    {
+     "id": "P161",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "merge main in, push; then two Claude reviews"
+    },
+    {
+     "id": "P441",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "merge main in, push; then two Claude reviews"
+    },
+    {
+     "id": "P443",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "merge main in, push; then two Claude reviews"
+    },
+    {
+     "id": "P444",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "merge main dd6fdb05a in (lockfile), push; then two Claude reviews"
+    }
+   ],
+   "blocked": [
+    {
+     "id": "IA-012-B",
+     "blocked_by": [
+      "IA-012-A"
+     ]
+    },
+    {
+     "id": "V1-E4-POLICY-STATES",
+     "blocked_by": [
+      "V1-FU-BLUEPRINT-POOL-CONTENTION"
+     ]
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+     "blocked_by": [
+      "IA-012-A"
+     ]
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-POOL-CONTENTION",
+     "blocked_by": [
+      "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
+     ]
+    },
+    {
+     "id": "WEB-IA012-APPROVALS",
+     "blocked_by": [
+      "IA-012-B"
+     ]
+    }
+   ]
+  },
+  "owner": {
+   "now": [
+    {
+     "id": "DEPLOY-dd6fdb05a",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "owner says Deploy in the PC session; PC session deploys and posts the result on #273"
+    }
+   ],
+   "blocked": [
+    {
+     "id": "DEPLOY-BY-APPROVAL-BOOTSTRAP",
+     "blocked_by": [
+      "DEPLOY-dd6fdb05a"
+     ]
+    }
+   ]
+  },
+  "pc": {
+   "now": [],
+   "blocked": []
+  }
+ },
+ "owner": {
+  "blocking": [
+   {
+    "id": "OQ-SPEND-BATCH4",
+    "blocks": [
+     "V1-E4-POLICY-STATES"
+    ],
+    "default": null
+   }
+  ],
+  "on_default": [
+   "OQ-DISCLOSURE-BATCH3",
+   "OQ-RENAME-CONTINENTAL-OPS",
+   "OQ-STATE-05",
+   "OQ-STATE-06",
+   "OQ-STATE-07",
+   "OQ-STATE-08",
+   "OQ-STATE-09",
+   "OQ-STATE-11",
+   "OQ-STATE-12",
+   "OQ-STATE-13",
+   "OQ-STATE-14",
+   "OQ-STATE-15",
+   "OQ-STATE-16",
+   "OQ-STATE-17",
+   "OQ-STATE-18",
+   "OQ-STATE-21",
+   "OQ-STATE-22",
+   "OQ-STATE-24",
+   "OQ-STATE-26",
+   "OQ-STATE-27",
+   "OQ-STATE-28",
+   "OQ-STATE-29",
+   "OQ-STATE-30",
+   "OQ-STATE-31",
+   "OQ-STATE-36",
+   "OQ-STATE-37",
+   "OQ-STATE-38",
+   "OQ-STATE-39",
+   "OQ-STATE-50"
+  ],
+  "no_default": [
+   "OQ-STATE-01",
+   "OQ-STATE-02",
+   "OQ-STATE-03",
+   "OQ-STATE-04",
+   "OQ-STATE-10",
+   "OQ-STATE-19",
+   "OQ-STATE-20",
+   "OQ-STATE-23",
+   "OQ-STATE-25"
+  ]
+ },
+ "capacity": {
+  "claude": 2,
+  "antigravity": 0
+ },
+ "pull": {
+  "claude": [
+   {
+    "id": "S0-SEC-LANE-DEPLOY",
+    "lane": "gate",
+    "priority": "P0",
+    "source": "v1"
+   },
+   {
+    "id": "FU-GENOME-SURFACES-REVENUE",
+    "lane": "both",
+    "priority": "P0",
+    "source": "v1"
+   },
+   {
+    "id": "W11-WEB-INVENTORY-REFUSALS",
+    "lane": "web",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "SWEEP-RERUN-S2",
+    "lane": "gate",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-VITEST-DECORATOR-METADATA",
+    "lane": "gate",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+    "lane": "web",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "RR-OWNER-RULINGS-RECORD",
+    "lane": "docs",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "S0-DEPENDABOT-FREEZE",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-ARCH-MAP-REFRESH",
+    "lane": "docs",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-OVERLAY-LAYER-TABLE",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CI-MERGE-QUEUE",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACT-PANEL-PRUNE",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACTS-OPEN-DOORS",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-NMS-SERVER-METADATA",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "SWP-PUBLIC-SITE-MINOR",
+    "lane": "web",
+    "priority": "P3",
+    "source": "v1"
+   }
+  ],
+  "antigravity": [
+   {
+    "id": "DECIMALS-SERVER",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "KEY-TOOL-DOMAIN-HIDE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-HEALTH-MONEY-SCOPE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-PRESENCE-REVENUE-SCOPE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "TOF-KNOWLEDGE-UPLOAD",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "RR-JOB-TENANT-CONTEXT",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-COA-SEEDER-AND-INPUT",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACTS-AUDIT-FLAKE",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "RR-INDEX-COVERAGE-REPORT",
+    "lane": "server",
+    "priority": "P3",
+    "source": "v1"
+   },
+   {
+    "id": "FU-L-014",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
+   },
+   {
+    "id": "FU-L-017",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "FU-CHECKOUT-BY-ID-WRITE: starting a checkout by id needs revenue write (D-382)"
+   },
+   {
+    "id": "FU-L-020",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Operator id read does not filter soft-deleted invoices"
+   },
+   {
+    "id": "FU-L-022",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Disclaimer field server-owned; blueprint unlocked-section writers; business-meta writers snapshot read"
+   }
+  ]
+ },
+ "counts": {
+  "in_flight_open": 16,
+  "follow_ups_todo": 29,
+  "owner_open": 39
+ }
+}
