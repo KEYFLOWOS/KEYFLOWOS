@@ -146,6 +146,7 @@ function makeService(overrides: {
   const blueprint = {
     getBlueprint: vi.fn().mockResolvedValue(overrides.blueprint ?? null),
     inferFromOnboarding: vi.fn().mockResolvedValue({}),
+    recordLegalDisclaimerAccepted: vi.fn().mockResolvedValue(null),
     calculateGenomeIntegrity: vi.fn().mockResolvedValue({
       threePillarMinimumMet: overrides.integrity?.threePillarMinimumMet ?? true,
       genomeIntegrity: 75,
@@ -473,31 +474,31 @@ describe('OnboardingConciergeService', () => {
 
     it('ST-R032-1: the legal disclaimer acceptance this completion records is attributed to the actor', async () => {
       const { service, tx, blueprint } = makeService({ business: minimalProfile, blueprint: EMPTY_BLUEPRINT });
-      (blueprint as unknown as { updateBlueprint: unknown }).updateBlueprint = vi.fn().mockResolvedValue({});
+      const acceptedAt = new Date().toISOString();
+      (blueprint as unknown as { recordLegalDisclaimerAccepted: ReturnType<typeof vi.fn> }).recordLegalDisclaimerAccepted =
+        vi.fn().mockResolvedValue(acceptedAt);
       await asUser('user_owner', () => service.markOnboardingComplete('biz_1'));
       const rows = tx.teamActivityLog.create.mock.calls.map((call) => (call[0] as { data: Record<string, unknown> }).data);
       expect(rows).toEqual([
         expect.objectContaining({ action: 'onboarding_completed', userId: 'user_owner' }),
-        expect.objectContaining({ action: 'legal_disclaimer_accepted', userId: 'user_owner', meta: { disclaimerAcceptedAt: expect.any(String) } }),
+        expect.objectContaining({ action: 'legal_disclaimer_accepted', userId: 'user_owner', meta: { disclaimerAcceptedAt: acceptedAt } }),
       ]);
     });
 
-    // V1-FU-BLUEPRINT-LOST-UPDATE: updateBlueprint merges a section patch over
-    // the row it reads under the row lock. Completion read the blueprint
-    // earlier, without that lock, so it must name only the key it sets: a
-    // whole legalProfile copied from its read would write stale values over
-    // another writer's change to the same section.
-    it('V1-FU-BLUEPRINT-LOST-UPDATE: the disclaimer acceptance is patched as its one key, not as a copy of the legal profile read earlier', async () => {
+    // V1-FU-BLUEPRINT-LOST-UPDATE + V1-FU-BLUEPRINT-LEGAL-OWNERSHIP:
+    // completion delegates to the server-owned recordLegalDisclaimerAccepted
+    // method inside its transaction, which locks the blueprint row first and
+    // merges only `legalProfile.disclaimerAcceptedAt` over the locked row.
+    it('V1-FU-BLUEPRINT-LOST-UPDATE: the disclaimer acceptance is recorded through the locked server-owned helper, not as an unlocked copy of legalProfile', async () => {
       const { service, tx, blueprint } = makeService({
         business: minimalProfile,
         blueprint: { ...EMPTY_BLUEPRINT, legalProfile: { country: 'TT', regulatedIndustry: false } },
       });
-      const updateBlueprint = vi.fn().mockResolvedValue({});
-      (blueprint as unknown as { updateBlueprint: unknown }).updateBlueprint = updateBlueprint;
+      const recordLegalDisclaimerAccepted = vi.fn().mockResolvedValue(new Date().toISOString());
+      (blueprint as unknown as { recordLegalDisclaimerAccepted: unknown }).recordLegalDisclaimerAccepted =
+        recordLegalDisclaimerAccepted;
       await asUser('user_owner', () => service.markOnboardingComplete('biz_1'));
-      expect(updateBlueprint.mock.calls).toEqual([
-        ['biz_1', { legalProfile: { disclaimerAcceptedAt: expect.any(String) } }, tx],
-      ]);
+      expect(recordLegalDisclaimerAccepted.mock.calls).toEqual([['biz_1', tx]]);
     });
 
     // Review ST-R032-2 / R0-SEC-03 SEC03-1: the generic profile PATCH used to

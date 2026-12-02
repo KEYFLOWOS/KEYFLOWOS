@@ -242,6 +242,18 @@ function writerInTransaction(businessId: string, patch: Parameters<BlueprintServ
   return { pid, done };
 }
 
+/** Server-owned disclaimer writer inside its caller's $transaction (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP). */
+function disclaimerWriterInTransaction(businessId: string, acceptedAt: string) {
+  let announce: (pid: number) => void = () => undefined;
+  const pid = new Promise<number>((resolve) => { announce = resolve; });
+  const done = db.$transaction(async (tx) => {
+    announce(await backendPid(tx));
+    await service.recordLegalDisclaimerAccepted(businessId, tx, acceptedAt);
+  }, TX_OPTIONS);
+  done.catch(() => undefined);
+  return { pid, done };
+}
+
 const messageOf = (reason: unknown) => (reason instanceof Error ? reason.message : String(reason));
 
 /** The outcome of a writer, as a value a case can assert on. */
@@ -311,7 +323,7 @@ describe('BLU-01: the profile mirror writes first, then a writer inside a caller
     await seededBusiness(businessId);
 
     let mirror: Promise<unknown> | undefined;
-    let caller: ReturnType<typeof writerInTransaction> | undefined;
+    let caller: ReturnType<typeof disclaimerWriterInTransaction> | undefined;
     let mirrorWait: Waiter | undefined;
     let callerWait: Waiter | undefined;
     let holder = 0;
@@ -322,7 +334,7 @@ describe('BLU-01: the profile mirror writes first, then a writer inside a caller
       mirror.catch(() => undefined);
       mirrorWait = await waitForNewWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [], "the mirror's write");
 
-      caller = writerInTransaction(businessId, { legalProfile: { disclaimerAcceptedAt: ACCEPTED_AT } });
+      caller = disclaimerWriterInTransaction(businessId, ACCEPTED_AT);
       callerWait = await waitForBackendBlocked(await caller.pid, "the caller transaction's write", BLUEPRINT_WRITE_WAIT);
     });
 
@@ -349,14 +361,14 @@ describe('BLU-02: a caller transaction writes and commits first, then the profil
     await seededBusiness(businessId);
 
     let mirror: Promise<unknown> | undefined;
-    let caller: ReturnType<typeof writerInTransaction> | undefined;
+    let caller: ReturnType<typeof disclaimerWriterInTransaction> | undefined;
     let mirrorWait: Waiter | undefined;
     let callerWait: Waiter | undefined;
     let callerPid = 0;
     let holder = 0;
     await holdingBlueprintRow(businessId, async (holderPid) => {
       holder = holderPid;
-      caller = writerInTransaction(businessId, { legalProfile: { disclaimerAcceptedAt: ACCEPTED_AT } });
+      caller = disclaimerWriterInTransaction(businessId, ACCEPTED_AT);
       callerPid = await caller.pid;
       callerWait = await waitForBackendBlocked(callerPid, "the caller transaction's write", BLUEPRINT_WRITE_WAIT);
 
@@ -604,7 +616,7 @@ describe('BLU-07: one writer alone stores what it stored before', () => {
     workflowModel: {},
     aiPreferences: {},
     founderProfile: { skills: ['baking'], founderName: 'A. Baker' },
-    legalProfile: { disclaimerAcceptedAt: '2026-11-30T12:00:00.000Z' },
+    legalProfile: {},
     registrationProfile: {},
     taxProfile: {},
     ownershipProfile: {},
@@ -634,18 +646,21 @@ describe('BLU-07: one writer alone stores what it stored before', () => {
     constitutionGeneratedAt: null,
   };
   const PINNED_FIRST_EVENTS = [{ businessId: ID.single, previousIntegrity: 0, currentIntegrity: 22, genomeStage: 'CONCEPT', executiveReadinessScore: 10 }];
+  // V1-FU-BLUEPRINT-LEGAL-OWNERSHIP: updateBlueprint strips server-owned
+  // legalProfile.disclaimerAcceptedAt from FIRST_PATCH, so no spoofed legal
+  // GenomeFact is created on write 1 (16 facts instead of 17; legal DNA stays 0).
   const PINNED_SECOND: Record<string, unknown> = {
     ...PINNED_FIRST,
     identity: { name: `${ID.single} name`, mission: 'Bread for the whole town', tagline: 'Fresh daily', industry: 'Bakery' },
     marketProfile: { marketCategory: 'bakery', targetGeography: 'Trinidad' },
     readinessScore: 55,
     confidenceScores: { brand: 25, goals: 25, identity: 67, financials: 25, taxProfile: 0, constraints: 0, riskProfile: 0, salesSystem: 0, intelligence: 0, legalProfile: 0, aiPreferences: 0, customerModel: 100, marketProfile: 67, workflowModel: 0, founderProfile: 50, operatingModel: 80, documentProfile: 0, marketingSystem: 0, executionRoadmap: 0, operationsSystem: 0, ownershipProfile: 0, complianceProfile: 0, offerArchitecture: 0, projectionProfile: 0, registrationProfile: 0 },
-    genomeIntegrity: 31,
-    genomeDnaScores: { risk: 0, legal: 71, sales: 0, growth: 0, market: 71, vision: 71, founder: 71, business: 71, financial: 14, marketing: 0, operations: 0, technology: 0 },
-    genomeDnaConfidence: { risk: 0, legal: 57, sales: 0, growth: 0, market: 57, vision: 57, founder: 57, business: 57, financial: 14, marketing: 0, operations: 0, technology: 0 },
+    genomeIntegrity: 24,
+    genomeDnaScores: { risk: 0, legal: 0, sales: 0, growth: 0, market: 71, vision: 71, founder: 71, business: 71, financial: 14, marketing: 0, operations: 0, technology: 0 },
+    genomeDnaConfidence: { risk: 0, legal: 0, sales: 0, growth: 0, market: 57, vision: 57, founder: 57, business: 57, financial: 14, marketing: 0, operations: 0, technology: 0 },
     genomeStage: 'VALIDATED_CONCEPT',
-    executiveReadinessScore: 24,
+    executiveReadinessScore: 13,
   };
-  const PINNED_SECOND_EVENTS = [{ businessId: ID.single, previousIntegrity: 22, currentIntegrity: 31, genomeStage: 'VALIDATED_CONCEPT', executiveReadinessScore: 24 }];
-  const PINNED_FACT_COUNT = 17;
+  const PINNED_SECOND_EVENTS = [{ businessId: ID.single, previousIntegrity: 22, currentIntegrity: 24, genomeStage: 'VALIDATED_CONCEPT', executiveReadinessScore: 13 }];
+  const PINNED_FACT_COUNT = 16;
 });

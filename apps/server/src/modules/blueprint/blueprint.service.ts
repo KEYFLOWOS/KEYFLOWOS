@@ -157,6 +157,46 @@ const COMPLETENESS_FIELDS: Record<BlueprintSectionKey, string[]> = {
   documentProfile: ['generatedDocuments'],
 };
 
+/**
+ * Legal-record keys inside `legalProfile` owned exclusively by the server
+ * (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP). Client patches, inference answers, DNA
+ * section writes, AI tools, and saga compensations cannot set, overwrite, or
+ * clear these keys; only onboarding completion writes `disclaimerAcceptedAt`
+ * via `BlueprintService.recordLegalDisclaimerAccepted` after verifying the
+ * business owner as actor.
+ */
+export const SERVER_OWNED_LEGAL_PROFILE_KEYS: ReadonlySet<string> = new Set([
+  'disclaimerAcceptedAt',
+  'disclaimerAcceptedBy',
+  'disclaimerVersion',
+  'termsAcceptedAt',
+  'termsAcceptedBy',
+]);
+
+export function stripServerOwnedBlueprintFields(patch: BlueprintPatch): BlueprintPatch {
+  if (!patch || typeof patch !== 'object' || !patch.legalProfile || typeof patch.legalProfile !== 'object') {
+    return patch;
+  }
+  const rawLegal = patch.legalProfile as Record<string, unknown>;
+  const cleanedLegal: Record<string, unknown> = {};
+  let stripped = false;
+  for (const [key, value] of Object.entries(rawLegal)) {
+    if (SERVER_OWNED_LEGAL_PROFILE_KEYS.has(key)) {
+      stripped = true;
+      continue;
+    }
+    cleanedLegal[key] = value;
+  }
+  if (!stripped) return patch;
+  const nextPatch: BlueprintPatch = { ...patch };
+  if (Object.keys(cleanedLegal).length > 0) {
+    nextPatch.legalProfile = cleanedLegal as Partial<BlueprintLegalProfile>;
+  } else {
+    delete nextPatch.legalProfile;
+  }
+  return nextPatch;
+}
+
 @Injectable()
 export class BlueprintService {
   private readonly logger = new Logger(BlueprintService.name);
@@ -259,13 +299,70 @@ export class BlueprintService {
     patch: BlueprintPatch,
     tx?: PrismaTx,
   ): Promise<BlueprintData> {
+    const sanitizedPatch = stripServerOwnedBlueprintFields(patch);
     const facts = await this.genomeScoring.computeFactScores(businessId);
 
-    const write = (client: PrismaTx) => this.writeSectionsLocked(client, businessId, patch, facts);
+    const write = (client: PrismaTx) => this.writeSectionsLocked(client, businessId, sanitizedPatch, facts);
     const { current, updated, genomeResult } = tx
       ? await write(tx)
       : await this.prisma.client.$transaction(write, BLUEPRINT_WRITE_TX);
 
+    await this.afterBlueprintWrite(businessId, sanitizedPatch, facts, current, genomeResult);
+    return this.serialize(updated);
+  }
+
+  /**
+   * Server-owned legal disclaimer writer (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP).
+   * Called only from onboarding completion inside its transaction after the
+   * business owner is verified as the actor.
+   *
+   * Decides "already accepted" under the blueprint row lock from BOTH the
+   * stored `legalProfile.disclaimerAcceptedAt` field AND an existing
+   * `legal_disclaimer_accepted` `TeamActivityLog` row — never from the
+   * blueprint field alone. Returns the recorded ISO timestamp when this call
+   * wrote it (so the caller inserts the matching `legal_disclaimer_accepted`
+   * activity row in the same transaction), or `null` when both already exist.
+   */
+  async recordLegalDisclaimerAccepted(
+    businessId: string,
+    tx: PrismaTx,
+    acceptedAt?: string,
+  ): Promise<string | null> {
+    const facts = await this.genomeScoring.computeFactScores(businessId);
+    const locked = await this.lockBlueprintRecord(businessId, tx);
+    const existingLegal = readObject(locked.legalProfile);
+    const existingTimestamp =
+      typeof existingLegal.disclaimerAcceptedAt === 'string' && existingLegal.disclaimerAcceptedAt.trim().length > 0
+        ? existingLegal.disclaimerAcceptedAt.trim()
+        : null;
+    const existingActivity = await tx.teamActivityLog.findFirst({
+      where: { businessId, action: 'legal_disclaimer_accepted' },
+      select: { id: true },
+    });
+    if (existingTimestamp && existingActivity) {
+      return null;
+    }
+
+    const disclaimerAcceptedAt = acceptedAt ?? new Date().toISOString();
+    const legalPatch: BlueprintPatch = { legalProfile: { disclaimerAcceptedAt } };
+    const { current, genomeResult } = await this.writeSectionsLocked(
+      tx,
+      businessId,
+      legalPatch,
+      facts,
+      locked,
+    );
+    await this.afterBlueprintWrite(businessId, legalPatch, facts, current, genomeResult);
+    return disclaimerAcceptedAt;
+  }
+
+  private async afterBlueprintWrite(
+    businessId: string,
+    patch: BlueprintPatch,
+    facts: GenomeFactData[],
+    current: Awaited<ReturnType<BlueprintService['lockBlueprintRecord']>>,
+    genomeResult: GenomeIntegrityResult,
+  ) {
     // Keep the GenomeFact kernel in sync with the blueprint: every write path
     // (chat tool, onboarding, genome chat) reconciles its changed sections so
     // facts never starve behind the blueprint. Fire-and-forget — a sync
@@ -301,8 +398,6 @@ export class BlueprintService {
         executiveReadinessScore: genomeResult.executiveReadinessScore,
       });
     }
-
-    return this.serialize(updated);
   }
 
   /**
@@ -315,8 +410,9 @@ export class BlueprintService {
     businessId: string,
     patch: BlueprintPatch,
     facts: GenomeFactData[],
+    lockedRow?: Awaited<ReturnType<BlueprintService['lockBlueprintRecord']>>,
   ) {
-    const current = await this.lockBlueprintRecord(businessId, tx);
+    const current = lockedRow ?? (await this.lockBlueprintRecord(businessId, tx));
 
     const next: Record<BlueprintSectionKey, Record<string, unknown>> = {
       identity: readObject(current.identity),
@@ -788,6 +884,7 @@ export class BlueprintService {
       if (!SECTION_KEYS.includes(section as BlueprintSectionKey)) continue;
       const field = rest.join('.');
       if (!field) continue;
+      if (section === 'legalProfile' && SERVER_OWNED_LEGAL_PROFILE_KEYS.has(field)) continue;
       (patch as Record<string, Record<string, unknown>>)[section] =
         (patch as Record<string, Record<string, unknown>>)[section] || {};
       (patch as Record<string, Record<string, unknown>>)[section][field] = value;
@@ -896,9 +993,6 @@ export class BlueprintService {
     }
     if (typeof answers.entityTypeReason === 'string') {
       legalProfile.entityTypeReason = answers.entityTypeReason;
-    }
-    if (typeof answers.disclaimerAcceptedAt === 'string') {
-      legalProfile.disclaimerAcceptedAt = answers.disclaimerAcceptedAt;
     }
     if (Array.isArray(answers.regulatedIndustryNotes)) {
       legalProfile.regulatedIndustryNotes = answers.regulatedIndustryNotes.filter(

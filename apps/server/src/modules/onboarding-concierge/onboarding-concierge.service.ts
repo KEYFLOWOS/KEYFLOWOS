@@ -1409,22 +1409,19 @@ EXTRACTED: archetype=service_provider`;
     }
   }
 
-  /** Records the disclaimer acceptance; returns its timestamp when this call recorded it, else null. */
-  private async ensureLegalDisclaimerAccepted(businessId: string, tx?: PrismaTx): Promise<string | null> {
+  /**
+   * Records the owner's legal disclaimer acceptance under the blueprint row lock
+   * (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP). Decides "already accepted" from BOTH the
+   * locked blueprint field and a `legal_disclaimer_accepted` activity row; returns
+   * the recorded ISO timestamp when this call wrote it, else null.
+   */
+  private async ensureLegalDisclaimerAccepted(businessId: string, tx: PrismaTx): Promise<string | null> {
     try {
-      const blueprint = await this.blueprint.getBlueprint(businessId, tx).catch(() => null);
-      if (!blueprint) return null;
-      if (blueprint.legalProfile?.disclaimerAcceptedAt) return null;
-
-      const disclaimerAcceptedAt = new Date().toISOString();
-      // Only the key this sets (V1-FU-BLUEPRINT-LOST-UPDATE): updateBlueprint
-      // merges it over the legal profile it reads under the row lock. The
-      // profile read above is unlocked, so copying it into the patch would
-      // write its values over a change another writer committed since.
-      await this.blueprint.updateBlueprint(businessId, { legalProfile: { disclaimerAcceptedAt } }, tx);
-      return disclaimerAcceptedAt;
-    } catch (err: any) {
-      this.logger.warn(`Failed to record legal disclaimer acceptance: ${(err as Error).message}`);
+      return await this.blueprint.recordLegalDisclaimerAccepted(businessId, tx);
+    } catch (err: unknown) {
+      this.logger.warn(
+        `Failed to record legal disclaimer acceptance: ${err instanceof Error ? err.message : String(err)}`,
+      );
       return null;
     }
   }
