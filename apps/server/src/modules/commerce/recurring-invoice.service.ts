@@ -158,7 +158,7 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     const currency = await this.scheduleCurrency(input.businessId, input.currency);
     // P108 (D-166): validate metadata.items quantities, in-tenant products, and stock-tracked whole units;
     // RECURRING-SCHEDULE-CONTRACT (FU-L-079): and metadata's tax and discount, by the invoice rules.
-    const pricing = await this.validateScheduleMetadata(input.businessId, input.metadata);
+    const pricing = await this.validateScheduleMetadata(input.businessId, input.metadata, { write: true });
     const recurringInvoice = await this.prisma.client.recurringInvoice.create({
       data: {
         businessId: input.businessId,
@@ -197,19 +197,22 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
    * computeDocumentAmounts in the invoice order (tax on the subtotal before the
    * discount, D-164 unchanged). The run applies the result: it billed every
    * schedule with tax 0 and no discount, whatever its metadata said. Tax or a
-   * discount with no items is refused: without items the schedule bills its
-   * `amount` as given (D10), so it would be silently dropped.
+   * discount with no items is refused on a write (`write: true`): without
+   * items the schedule bills its `amount` as given (D10), so it would be
+   * silently dropped. The run reads a stored row as before: no items, or a
+   * metadata that is not an object (RecurringScheduleMetadataDto refuses one
+   * over HTTP), bills `amount`.
    *
    * Returns null when the schedule has no items (it bills `amount`).
    */
   private async validateScheduleMetadata(
     businessId: string,
     metadata: unknown,
-    client: Prisma.TransactionClient = this.prisma.client as unknown as Prisma.TransactionClient,
+    options: { write: boolean; client?: Prisma.TransactionClient },
   ): Promise<SchedulePricing | null> {
-    if (metadata === undefined || metadata === null) return null;
-    if (typeof metadata !== 'object' || Array.isArray(metadata)) {
-      throw new BadRequestException('metadata must be an object');
+    const client = options.client ?? (this.prisma.client as unknown as Prisma.TransactionClient);
+    if (metadata === undefined || metadata === null || typeof metadata !== 'object' || Array.isArray(metadata)) {
+      return null;
     }
     const fields = metadata as Record<string, unknown>;
     const taxRate = optionalMetadataNumber(fields.taxRate, 'metadata.taxRate');
@@ -232,7 +235,7 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
 
     const items = fields.items;
     if (items === undefined || items === null || (Array.isArray(items) && items.length === 0)) {
-      if (taxRate || discountValue) throw new BadRequestException(PRICING_WITHOUT_ITEMS);
+      if (options.write && (taxRate || discountValue)) throw new BadRequestException(PRICING_WITHOUT_ITEMS);
       return null;
     }
     if (!Array.isArray(items)) {
@@ -401,7 +404,7 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     if (input.nextRunDate !== undefined) data.nextRunDate = new Date(input.nextRunDate);
     if (input.status !== undefined) data.status = input.status;
     if (input.metadata !== undefined) {
-      data.metadata = storedMetadata(await this.validateScheduleMetadata(input.businessId, input.metadata));
+      data.metadata = storedMetadata(await this.validateScheduleMetadata(input.businessId, input.metadata, { write: true }));
     }
 
     const recurringInvoice = await this.prisma.client.recurringInvoice.update({
@@ -670,11 +673,10 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
           // schedule's tax rate and discount, priced by the invoice rule (it
           // was always taxRate 0, no discount). Without items, `amount` is
           // billed as given (D10), with no tax or discount.
-          const pricing = await this.validateScheduleMetadata(
-            schedule.businessId,
-            schedule.metadata,
-            tx as unknown as Prisma.TransactionClient,
-          );
+          const pricing = await this.validateScheduleMetadata(schedule.businessId, schedule.metadata, {
+            write: false,
+            client: tx as unknown as Prisma.TransactionClient,
+          });
           const computed = pricing ? pricing.amounts : null;
           const subtotal = computed ? computed.subtotal : schedule.amount;
           const total = computed ? computed.total : schedule.amount;
