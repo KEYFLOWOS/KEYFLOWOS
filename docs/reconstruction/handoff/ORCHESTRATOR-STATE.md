@@ -26,9 +26,8 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
   owner's Drive (unshared); the owner pastes the links to the server lane. Packet B must be split (84 files vs main):
   A, then B1 (intake, content, approvals), then B2 (proactive). Web work owed by the Claude lane after B lands is listed
   in the Packet B brief.
-- **Open owner question:** does D-384 ruling 2 ("KEY outbound sends off for v1") cover KEY's chat tools and inbox reply
-  tool as well as the connector adapters? Recommended: yes, all KEY-originated sends. The server lane holds that item
-  (`R6A-S1`) until the ruling is posted.
+- **D-389 (answered 2026-12-02):** D-384 ruling 2 covers every KEY-originated send (chat tools and the inbox reply
+  tool too); person-started sends keep working. `R6A-S1` is released to the server lane.
 - **Rulings:** D-386 (24 `R23-*` packets enter the programme plan) and D-387 (maturity stages; five `KMS-*` items after a
   scan of main for existing work). Programme count: 1082 packets, 1533.5 points, 36.1% claimed, 22.4% proven.
 - **Walkthrough with the owner:** batch 3 (disclosure register, ten legal defaults) is asked and waiting; batch 4
