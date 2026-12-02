@@ -809,3 +809,53 @@ test('P299 R1 hardening: fail-closed files, split-predicate, path traversal, dir
 
 
 
+
+import { applyVerification } from '../lib.mjs';
+
+test('VER-01: a recorded check settles a commit-subject "done", and touches nothing else', () => {
+  const d = { status: 'done', derived_from: 'code-commit-subject', uncertain: true, evidence: ['abc'] };
+  assert.deepEqual(applyVerification(d, { id: 'X', verdict: 'VERIFIED' }), { status: 'done', derived_from: 'code-commit-subject+verified', uncertain: false, evidence: ['abc'] });
+  assert.deepEqual(applyVerification(d, { id: 'X', verdict: 'MOOT' }).status, 'done');
+  assert.deepEqual(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }), { status: 'in-progress', derived_from: 'code-commit-subject+partial', uncertain: false, evidence: ['abc'] });
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'NOT_FOUND' }).status, 'in-progress');
+  assert.equal(applyVerification(d, undefined), d);
+  const certain = { status: 'done', derived_from: 'compacted-commit', uncertain: false, evidence: [] };
+  assert.equal(applyVerification(certain, { id: 'X', verdict: 'PARTIAL' }), certain);
+  assert.throws(() => applyVerification(d, { id: 'X', verdict: 'LOOKS_FINE' }), /unknown verdict/);
+});
+
+import { missingSides } from '../lib.mjs';
+
+test('VER-02: a both-sides packet with commits on one side only is reported missing that side', () => {
+  const packet = { files: ['apps/server/src/a.ts', 'apps/web/src/b.tsx', 'docs/x.md'] };
+  assert.deepEqual(missingSides(packet, [{ files: ['apps/server/src/a.ts'] }]), ['web']);
+  assert.deepEqual(missingSides(packet, [{ files: ['apps/server/src/a.ts'] }, { files: ['apps/web/src/b.tsx'] }]), []);
+  assert.deepEqual(missingSides({ files: ['apps/server/src/a.ts'] }, [{ files: ['apps/server/src/a.ts'] }]), []);
+  assert.deepEqual(missingSides({ files: ['packages/db/x.ts', 'apps/web/src/y.tsx'] }, [{ files: [{ path: 'apps/web/src/y.tsx' }] }]), ['server']);
+});
+
+test('VER-03: a recorded VERIFIED check settles a one-side packet as done; PARTIAL keeps it in progress', () => {
+  const d = { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: ['a'], missing_sides: ['web'] };
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'VERIFIED' }).status, 'done');
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }).status, 'in-progress');
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }).uncertain, false);
+});
+
+import { verificationErrors } from '../lib.mjs';
+
+test('VER-04: test files do not make a side; packages/ui counts as web', () => {
+  assert.deepEqual(missingSides({ files: ['apps/server/src/a.ts', 'apps/web/src/__tests__/b.test.tsx'] }, [{ files: ['apps/server/src/a.ts'] }]), []);
+  assert.deepEqual(missingSides({ files: ['apps/server/src/a.ts', 'packages/ui/src/c.tsx'] }, [{ files: ['apps/server/src/a.ts'] }]), ['web']);
+});
+
+test('VER-05: a settled one-side packet keeps its origin in the tag and drops missing_sides', () => {
+  const d = { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: ['a'], missing_sides: ['web'] };
+  const v = applyVerification(d, { id: 'X', verdict: 'VERIFIED' });
+  assert.equal(v.derived_from, 'code-commit-one-side+verified');
+  assert.equal(v.missing_sides, undefined);
+});
+
+test('VER-06: duplicate, unknown and badly-ruled checks are errors', () => {
+  const errs = verificationErrors({ checks: [{ id: 'A', verdict: 'VERIFIED' }, { id: 'A', verdict: 'PARTIAL' }, { id: 'Z', verdict: 'VERIFIED' }, { id: 'B', verdict: 'FINE' }] }, new Set(['A', 'B']));
+  assert.deepEqual(errs, ['duplicate check for A', 'check for Z, which is not a plan packet', 'unknown verdict "FINE" for B']);
+});

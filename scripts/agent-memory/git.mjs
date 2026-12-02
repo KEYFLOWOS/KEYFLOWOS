@@ -5,12 +5,13 @@ const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', ma
 
 export const repoRoot = () => git(['rev-parse', '--show-toplevel'], process.cwd()).trim();
 export const revParse = (root, ref) => git(['rev-parse', ref], root).trim();
-export const commitDate = (root, ref) => git(['log', '-1', '--format=%cI', ref], root).trim();
+export const commitDate = (root, ref) => git(['log', '-1', '--format=%cI', ref], root).trim().replace(/[+-]00:00$/, 'Z');
 export const show = (root, ref, path) => git(['show', `${ref}:${path}`], root);
 
 export function tryShow(root, ref, path) {
   try {
-    return show(root, ref, path);
+    // An absent file is an expected answer here, so git's own error message is not printed.
+    return execFileSync('git', ['show', `${ref}:${path}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
   } catch {
     return null;
   }
@@ -44,7 +45,8 @@ export function commitsSince(root, base, ref) {
     .map((rec) => {
       const parts = rec.split('\0');
       const sha = (parts[0] ?? '').trim();
-      const date = (parts[1] ?? '').trim() || null;
+      // git writes a UTC date as +00:00; the status files write UTC as Z.
+      const date = (parts[1] ?? '').trim().replace(/[+-]00:00$/, 'Z') || null;
       const rawSubject = parts[2] ?? '';
       const rawBody = parts[3] ?? '';
       const subject = (rawSubject.startsWith('S:') ? rawSubject.slice(2) : rawSubject).trim();

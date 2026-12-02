@@ -6,6 +6,38 @@ export const PRIOR_STATUS_PATH = 'docs/reconstruction/handoff/V1-STATUS-2026-11-
 export const BUILD_MAP_PATH = 'docs/reconstruction/BUILD-MAP-001.md';
 export const STATUS_JSON_PATH = 'docs/reconstruction/handoff/V1-STATUS.json';
 export const STATUS_MD_PATH = 'docs/reconstruction/handoff/V1-STATUS.md';
+export const VERIFICATION_PATH = 'docs/reconstruction/handoff/V1-VERIFICATION.json';
+
+const VERDICTS = new Set(['VERIFIED', 'PARTIAL', 'NOT_FOUND', 'MOOT']);
+
+/**
+ * Phase 1 truth (D-391): a recorded check of a packet that main counts done only from a commit subject.
+ * VERIFIED and MOOT keep it done and drop "uncertain"; PARTIAL and NOT_FOUND move it back to in-progress,
+ * because the work its definition of done names is not all on main. Any other derivation is left alone.
+ */
+/** Errors in a V1-VERIFICATION file: duplicate ids, ids not in the plan, unknown verdicts. */
+export function verificationErrors(verification, planIds) {
+  const errors = [];
+  const seen = new Set();
+  for (const c of verification?.checks ?? []) {
+    if (seen.has(c.id)) errors.push(`duplicate check for ${c.id}`);
+    seen.add(c.id);
+    if (!planIds.has(c.id)) errors.push(`check for ${c.id}, which is not a plan packet`);
+    if (!VERDICTS.has(c.verdict)) errors.push(`unknown verdict "${c.verdict}" for ${c.id}`);
+  }
+  return errors;
+}
+
+export function applyVerification(derived, check) {
+  if (!check || !['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
+  if (!VERDICTS.has(check.verdict)) throw new Error(`V1-VERIFICATION: unknown verdict "${check.verdict}" for ${check.id}`);
+  const tag = `${derived.derived_from}+${check.verdict.toLowerCase()}`;
+  if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') {
+    const { missing_sides: _settled, ...rest } = derived;
+    return { ...rest, status: 'done', derived_from: tag, uncertain: false };
+  }
+  return { ...derived, status: 'in-progress', derived_from: tag, uncertain: false };
+}
 
 export const SIZE_POINTS = { XS: 0.5, S: 1, M: 2, L: 3 };
 export const points = (packet) => SIZE_POINTS[packet.size] ?? 0;
@@ -341,6 +373,21 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   return { compacted: activeCompacted, code: activeCode, other, testsOnly: activeTestsOnly, reverted };
 }
 
+/** The app sides ('web', 'server') a packet's declared files name but none of these commits touched. */
+export function missingSides(packet, commits) {
+  // Test files do not make a side: a packet whose only web files are tests has no web half to build.
+  const side = (f) => {
+    if (isTestFilePath(f)) return null;
+    if (f.startsWith('apps/web/') || f.startsWith('packages/ui/')) return 'web';
+    if (f.startsWith('apps/server/') || f.startsWith('packages/')) return 'server';
+    return null;
+  };
+  const declared = new Set((packet?.files ?? []).map((f) => side(String(f))).filter(Boolean));
+  if (declared.size < 2) return [];
+  const touched = new Set(commits.flatMap((c) => (c.files ?? []).map((f) => side(typeof f === 'string' ? f : String(f?.path ?? '')))).filter(Boolean));
+  return [...declared].filter((s) => !touched.has(s)).sort();
+}
+
 /** A prior "wave-2b" row counts as merged only when a wave 2b commit is on main. */
 export function wave2bMerged(commits) {
   return commits.some((c) => /^v1 wave 2b\b.*\(#\d+\)$/.test(c.subject) || /^Merge v1 wave 2b\b/.test(c.subject));
@@ -366,6 +413,12 @@ export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches
     return { status: 'done', derived_from: 'prior-status-file+wave-2b-commit', uncertain: false, evidence: [] };
   }
   if (ev.code.length) {
+    // A packet whose write set names both web and server code, but whose commits touched one side only, is not done:
+    // phase 1 found most such packets half built (D-391; CATALOG-1 was the exception, settled by its check). A recorded check can still settle it (applyVerification).
+    const missing = missingSides(packet, ev.code);
+    if (missing.length) {
+      return { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: shas(ev.code), missing_sides: missing };
+    }
     // A tree-backed code commit on main names the packet, but not in the "(compacted)" form: likely done, not certain.
     return { status: 'done', derived_from: 'code-commit-subject', uncertain: true, evidence: shas(ev.code) };
   }
@@ -478,13 +531,15 @@ function parseIsoDate(raw) {
     normalized = `${m[1]}-${m[2]}-${m[3]}T00:00:00Z`;
   } else {
     const frac = m[7] ? `.${m[7]}` : '';
-    const tz = m[8] ?? 'Z';
+    // UTC is written one way, "Z", whatever form git or the plan used (+00:00, -00:00, +0000).
+    const tz = m[8] === undefined || /^[+-]00:?00$/.test(m[8]) ? 'Z' : m[8];
     const sec = m[6] ?? '00';
     normalized = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${sec}${frac}${tz}`;
   }
   const ms = Date.parse(normalized);
   if (!Number.isFinite(ms)) return null;
-  const iso = m[4] !== undefined && m[6] !== undefined && m[8] !== undefined && !trimmed.includes(' ') ? trimmed : normalized;
+  const utc = m[8] !== undefined && /^[+-]00:?00$/.test(m[8]);
+  const iso = m[4] !== undefined && m[6] !== undefined && m[8] !== undefined && !utc && !trimmed.includes(' ') ? trimmed : normalized;
   return { ms, iso };
 }
 
@@ -571,24 +626,28 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha }) {
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null }) {
+  const checkById = new Map((verification?.checks ?? []).map((c) => [c.id, c]));
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
   const revertedBy = computeRevertedCommits(commits);
   const evidenceDateById = {};
   const rows = plan.packets.map((p) => {
-    const d = deriveStatus(p, {
-      priorRow: priorById.get(p.id),
-      commits,
-      wave2bOnMain,
-      branches,
-      precomputedReverted: revertedBy,
-    });
+    const d = applyVerification(
+      deriveStatus(p, {
+        priorRow: priorById.get(p.id),
+        commits,
+        wave2bOnMain,
+        branches,
+        precomputedReverted: revertedBy,
+      }),
+      checkById.get(p.id),
+    );
     if (d.status === 'done') {
       const ev = commitEvidence(p.id, commits, p, revertedBy);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
       else if (d.derived_from === 'compacted-tests-only') evidenceDateById[p.id] = newestCommitDate(ev.testsOnly);
-      else if (d.derived_from === 'code-commit-subject') evidenceDateById[p.id] = newestCommitDate(ev.code);
+      else if (d.derived_from.startsWith('code-commit-')) evidenceDateById[p.id] = newestCommitDate(ev.code);
       else evidenceDateById[p.id] = null;
     }
     return {
@@ -602,6 +661,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       derived_from: d.derived_from,
       uncertain: d.uncertain,
       evidence: d.evidence,
+      ...(d.missing_sides ? { missing_sides: d.missing_sides } : {}),
       depends_on: p.depends_on ?? [],
       title: p.title,
     };
@@ -648,7 +708,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       do_not_edit: 'Generated file. Change the inputs and re-run the script.',
       main_sha: mainSha,
       main_commit_date: mainDate,
-      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
+      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
       how_status_is_derived: {
         'compacted-commit': 'done: an un-reverted fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)" touching product code (for non-tests-only packets). Certain.',
         'compacted-tests-only': 'done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.',
@@ -657,6 +717,13 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file': 'done or todo as V1-STATUS-2026-11-20.json recorded it ("merged-main" or "todo"). Certain for done; todo means no later evidence was found.',
         'prior-status-file+wave-2b-commit': 'done: the prior file said "wave-2b" and the wave 2b commit is on main. Certain.',
         'code-commit-subject': 'done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.',
+        'code-commit-one-side': 'in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.',
+        'code-commit-one-side+verified': 'done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.',
+        'code-commit-one-side+partial': 'in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.',
+        'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
+        'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
+        'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',
+        'code-commit-subject+not_found': 'in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.',
         'unmerged-branch': 'in-progress: only with --with-branches (never in the committed file). origin/pkt/V1-<ID> exists in this clone and no done evidence is on main. UNCERTAIN: depends on which branches this clone has fetched; a stale branch also counts.',
         'prior-status-file(in-progress)': 'in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.',
         'prior-status-file(wave-2b)': 'in-progress: the prior file said "wave-2b" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.',
