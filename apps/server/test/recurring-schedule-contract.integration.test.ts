@@ -286,8 +286,9 @@ describe('RECURRING-SCHEDULE-CONTRACT (FU-L-079): the schedule body is validated
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     const row = await db.recurringInvoice.findUniqueOrThrow({ where: { id: String(res.body.id) } });
     expect(row.amount).toBe(256.25);
+    // Stored as validated: the lines' own fields (an empty productId left out), the tax and the discount.
     expect(row.metadata).toEqual({
-      items: [{ description: 'Retainer hours', quantity: 2.5, unitPrice: 100, productId: null }],
+      items: [{ description: 'Retainer hours', quantity: 2.5, unitPrice: 100 }],
       taxRate: 12.5,
       discountType: 'PERCENT',
       discountValue: 10,
