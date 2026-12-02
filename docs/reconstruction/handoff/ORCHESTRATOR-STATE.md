@@ -100,6 +100,11 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 ## 1. Standing instructions from the owner
 
+- **D-390 (2026-12-02): coordinate every piece of feedback across five places.** This chat, the PC session
+  (`session_01TnVBvFZiFvLXoVVSxdintS`), Antigravity (via an owner paste block), #273 (public-safe), and the private
+  Drive sheet `KEYFLOWOS-COORDINATION.md` (file id `1NaAvFcOl1bdV2uZCMOG1e0hZW0YaXMOQ`, unshared; update it with the
+  Drive connector's update_file). Do all five on every verdict, ruling or state change.
+
 - **D-388 (2026-12-02): the beta businesses are test businesses, not hard-integrated.** Build general capabilities
   that a business like them configures for itself; a named business appears only in fixtures, journeys and evidence.
   Apply this to every packet, review and owner question (ask for the product default and the business's own setting
