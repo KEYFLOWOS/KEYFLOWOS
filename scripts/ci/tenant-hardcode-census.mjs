@@ -32,7 +32,7 @@ const RENAME_PENDING = 'rename pending owner decision (D-388); see docs/reconstr
  * The list may only shrink: a stale entry fails the spec, and the length is
  * pinned by ALLOW_CEILING. Renaming a surface removes its entry.
  */
-export const ALLOW = Object.freeze([
+export const ALLOW = [
   {
     path: 'apps/server/src/modules/continental-ops/',
     hits: ['continental-ops', 'continental_ops'],
@@ -74,7 +74,8 @@ export const ALLOW = Object.freeze([
     literalIncludes: 'chart.googleapis.com/chart?cht=qr&chs=',
     reason: 'Not a business: `chs` is the QR chart image-size query parameter of the chart URL.',
   },
-]);
+];
+Object.freeze(ALLOW);
 
 /** Pinned to ALLOW.length. Lower it when an entry goes; never raise it without an owner ruling. */
 export const ALLOW_CEILING = 8;

@@ -107,6 +107,9 @@ export const LEDGERS = [
   { name: 'web.overlay_stack_exempt_r3', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r3.test.ts', constant: 'OVERLAY_STACK_EXEMPT', kind: 'strings', direction: 'shrink' },
   { name: 'web.overlay_stack_close_topmost_r3', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r3.test.ts', constant: 'CLOSE_TOPMOST_ONLY_ALLOWLIST', kind: 'strings', direction: 'shrink' },
   { name: 'web.overlay_stack_global_escape_r3', file: 'apps/web/src/components/ui/__tests__/overlay-stack-census-r3.test.ts', constant: 'GLOBAL_ESCAPE_WITH_STACK_ALLOWLIST', kind: 'strings', direction: 'shrink' },
+  // GEN-NO-TENANT-HARDCODE (D-388): named-business census ALLOW list and its pinned ceiling.
+  { name: 'tenant.named_business_allow', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOW', kind: 'array-elements', direction: 'shrink' },
+  { name: 'tenant.named_business_allow_ceiling', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOW_CEILING', kind: 'number', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
