@@ -35,7 +35,8 @@
   "[h2h3] Each kernel gets a design packet before any migration; migration packets are sized from the crosswalk's list of duplicated services, not from a completed design, so they are provisional.",
   "[h2h3] The six L6 pathway packets follow the six runtime ids of cognitive-runtime-registry.ts; a pathway that a design retires closes its L6 packet as retired.",
   "[h2h3] Loop 3 packets mirror KB-001 to KB-020 of the Builder KEY plan (D-358); SEC-KEY-CUSTOM-LOGIC from that plan is already done (D-272) and is not repeated.",
-  "[h2h3] KeyPortal and the \"R2/R3 scale backlog\" named in the coarse packet are not cut; one decision packet asks what they mean."
+  "[h2h3] KeyPortal and the \"R2/R3 scale backlog\" named in the coarse packet are not cut; one decision packet asks what they mean.",
+  "D-388 (owner, 2026-12-02): the three beta businesses are test businesses and are not hard-integrated. KEYFLOWOS and KEY must support any business that runs like them; every business-specific value is that business's own setting."
  ],
  "open_owner_questions": [
   {
@@ -1120,7 +1121,7 @@
     "D-345"
    ],
    "existing_state": "none: pdfkit is a server dependency and google-drive/generated-document.service.ts builds single documents; nothing collates a chain into one file.",
-   "scope": "A pack builder in continental-ops that renders the five documents from the linked rows into one PDF, refuses when a link is missing, and serves it only to members with the read scope. The download is a signed, expiring link. Customer delivery by WhatsApp or email is a later packet.",
+   "scope": "A pack builder in continental-ops that renders the five documents from the linked rows into one PDF, refuses when a link is missing, and serves it only to members with the read scope. The download is a signed, expiring link. Customer delivery by WhatsApp or email is a later packet. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: request a pack for a completed order: route absent. GREEN: a PDF with five sections whose totals equal the invoice rows (parsed in the test); refused for an incomplete chain and for another tenant; the link expires.",
    "proof_level": "L4",
    "confidence": "firm",
@@ -1153,7 +1154,7 @@
     "D-331"
    ],
    "existing_state": "none: apps/web/src/app/app/continental-ops/ has delivery-notes, goods-receipts, receipts and stock-counts pages and lib/api/continental-ops.ts; there is no index page and no import-order screen. No web file names serial-warranty.",
-   "scope": "New page apps/web/src/app/app/continental-ops/import-orders with list, detail and the stage actions; plain-language refusals from the server shown as they are; usable at 375px. API client functions in lib/api/continental-ops.ts.",
+   "scope": "New page apps/web/src/app/app/continental-ops/import-orders with list, detail and the stage actions; plain-language refusals from the server shown as they are; usable at 375px. API client functions in lib/api/continental-ops.ts. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: page test: the route does not exist. GREEN: unit tests for list, empty, error and refusal states; an e2e-mocked spec at 375px; the screen survives unexpected data (P358 pattern).",
    "proof_level": "L4",
    "confidence": "firm",
@@ -1535,7 +1536,7 @@
     "D-331"
    ],
    "existing_state": "none: no web file references the warranty routes.",
-   "scope": "New pages under continental-ops/warranties; void is offered only to members with the admin scope; customer page shows the customer's units.",
+   "scope": "New pages under continental-ops/warranties; void is offered only to members with the admin scope; customer page shows the customer's units. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: route absent. GREEN: unit tests for each state and refusal; e2e-mocked spec; survives unexpected data.",
    "proof_level": "L4",
    "confidence": "firm",
@@ -1944,7 +1945,7 @@
     "D-40"
    ],
    "existing_state": "early-version: AuthorityMatrixService (apps/server/src/modules/governance/authority-matrix.service.ts, 925 lines, M154) stores one policy per business in metaData and exposes GET, PUT (settings:admin) and POST evaluate. apps/server/src/modules/approvals/approval-request.service.ts calls it on createRequest, on a step decision and on delegation, under an advisory lock. Spend tiers, a rolling anti-splitting window, reserved-matter quorum and self-approval blocking are unit-tested with mocks. Gaps: it applies only when someone files an ApprovalRequest; expenses, purchase orders and payments can still be created without one; the conflicted or related-party user list is read from the request payload (payload.conflictedUserIds), so the requester supplies it; one settings admin can replace the whole policy; no database-level test; no web screen.",
-   "scope": "A design doc listing every money-out and reserved action site in the server (expenses, procurement purchase orders, supplier payments, refunds, payroll, contracts, policy changes, KEY proposals) with the rule each must consult, the refusal wording, and a per-business table of tiers, caps, window and reserved matters for Continental and Med Domain to be filled by the owner. States what stays out of the beta.",
+   "scope": "A design doc listing every money-out and reserved action site in the server (expenses, procurement purchase orders, supplier payments, refunds, payroll, contracts, policy changes, KEY proposals) with the rule each must consult, the refusal wording, and a per-business table of tiers, caps, window and reserved matters for Continental and Med Domain to be filled by the owner. States what stays out of the beta. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: no list of enforcement points. GREEN: the doc is reviewed twice; the owner has supplied the two businesses' tables; the enforcement packets cite it.",
    "proof_level": "L1",
    "confidence": "firm",
@@ -2011,7 +2012,7 @@
     "D-24"
    ],
    "existing_state": "none: PUT governance/businesses/:businessId/authority-matrix replaces the policy on one settings:admin call.",
-   "scope": "A policy change becomes a proposed version that takes effect only after the reserved-matter quorum of the current policy approves it (dual founder for Med Domain). The first policy for a business is set by the owner alone. Loosening and disabling are changes like any other.",
+   "scope": "A policy change becomes a proposed version that takes effect only after the reserved-matter quorum of the current policy approves it (dual founder for Med Domain). The first policy for a business is set by the owner alone. Loosening and disabling are changes like any other. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: one admin raises the cap and immediately approves a request under the new cap: allowed today. GREEN: the new version stays pending until the quorum approves; the proposer's approval alone is not enough; disabling follows the same rule; all on a real database.",
    "proof_level": "L5",
    "confidence": "firm",
@@ -5452,7 +5453,7 @@
     "D-378"
    ],
    "existing_state": "partial: apps/server/src/modules/reports/ledger-reporting.service.ts already gives P&L, cashflow, balance sheet, tax summary, AR and AP ageing, revenue-by and expense-by (routes in reports.controller.ts); report-formatters.ts renders PDF/DOCX; finance has cashflow-forecast, safe-to-spend, cash-reserve and accounting-period services; StockCount and Report models exist. No board-pack model, assembler, sign-off or page exists. ",
-   "scope": "One page per business type: the sections (P&L, VAT, cash runway, AR/AP, stock variance, KPIs, incidents), the existing service each number comes from, definitions that are not yet fixed (runway months, stock variance, the six-month floor for Med Domain), which period state is required (closed AccountingPeriod), who reviews and who approves, and what is excluded for healthcare tenants.",
+   "scope": "One page per business type: the sections (P&L, VAT, cash runway, AR/AP, stock variance, KPIs, incidents), the existing service each number comes from, definitions that are not yet fixed (runway months, stock variance, the six-month floor for Med Domain), which period state is required (closed AccountingPeriod), who reviews and who approves, and what is excluded for healthcare tenants. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: not applicable. GREEN: accepted by two reviews and the owner; open definitions listed as owner questions rather than guessed.",
    "proof_level": "L1",
    "confidence": "firm",
@@ -5631,7 +5632,7 @@
     "D-378"
    ],
    "existing_state": "none: no computation exists. Several sources are Stage 2 engines whose M154/M158 early versions keep state in Business.metaData, so the query depends on how phase 6 finishes them.",
-   "scope": "Implement the source query for: stock_shrinkage_zero, paid_invoice_to_signed_dn_parity, install_completion_photo_rate, wholesale_vs_retail_tier_accuracy, linx_cash_bank_recon_daily. Each has a written definition, a numerator and denominator, and a hand-computed fixture. A variable whose definition needs an owner answer stays SOURCE_MISSING and is listed.",
+   "scope": "Implement the source query for: stock_shrinkage_zero, paid_invoice_to_signed_dn_parity, install_completion_photo_rate, wholesale_vs_retail_tier_accuracy, linx_cash_bank_recon_daily. Each has a written definition, a numerator and denominator, and a hand-computed fixture. A variable whose definition needs an owner answer stays SOURCE_MISSING and is listed. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: integration test on the fixture tenant expects the hand-computed value for each variable; fails (SOURCE_MISSING). GREEN: values match; a negative control (one deliberately wrong row) moves the value as expected; no person-level data in the output.",
    "proof_level": "L5",
    "confidence": "provisional",
@@ -5843,7 +5844,7 @@
     "D-380"
    ],
    "existing_state": "partial: ApprovalRequest / ApprovalStep and apps/server/src/modules/governance/authority-matrix.service.ts exist; no pack approval type. Three approval models exist today (KEY audit gap 10): use the one the approval-model registry names, do not add a fourth.",
-   "scope": "DRAFT to REVIEWED to APPROVED with named approvers; approving is a reserved matter where the business configures it; the generator may not be the sole approver unless the owner; distribution is a list of members who may download, no automatic email.",
+   "scope": "DRAFT to REVIEWED to APPROVED with named approvers; approving is a reserved matter where the business configures it; the generator may not be the sole approver unless the owner; distribution is a list of members who may download, no automatic email. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: integration tests expect self-approval by a non-owner refused, quorum enforced for Med Domain, and an approved pack immutable; fail. GREEN: pass; duplicate approve calls create no duplicate request.",
    "proof_level": "L5",
    "confidence": "firm",
@@ -6362,7 +6363,7 @@
     "D-378"
    ],
    "existing_state": "partial: only a risk register exists: BusinessRisk model, apps/server/src/modules/governance/governance.service.ts (create, list, update, delete, summary), governance.controller.ts and apps/web/src/app/app/governance-flow/page.tsx (111 lines). No incident, corrective-action, credential, HSSE/IPC, HR or release register model or route exists. SopDocument and the sop module exist for procedures.",
-   "scope": "Scheduled inspections from a checklist template, findings that open corrective actions in the incident/CAPA register, completion evidence via the Evidence model. Field lists come from the design; the two healthcare businesses and the HVAC importer need different templates.",
+   "scope": "Scheduled inspections from a checklist template, findings that open corrective actions in the incident/CAPA register, completion evidence via the Evidence model. Field lists come from the design; the two healthcare businesses and the HVAC importer need different templates. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: integration tests expect a failed checklist item to open a corrective action and an overdue inspection to be flagged; fail. GREEN: pass.",
    "proof_level": "L4",
    "confidence": "provisional",
@@ -7485,7 +7486,7 @@
     "D-378"
    ],
    "existing_state": "early-version (M158): apps/server/src/modules/governance/meeting-secretary.service.ts (1,220 lines), .controller.ts (7 routes under governance/meetings), .spec.ts (unit, fake Prisma). It accepts transcript text segments only, digests them with fixed rules (no model), builds minutes, resolutions, risks, pathways and role-scoped briefings as JSON, and stores everything in Business.metaData. Not present: audio capture or upload, transcription, any Google Meet call, PDF/DOCX/Google Docs export, task or approval creation, any web screen. Types include reserved-matter and conflict fields; they are filled from text patterns, not from the business's configured matrix.",
-   "scope": "A resolution touching a configured reserved matter is flagged with the required quorum and whether those present satisfy it; a declared conflict marks the recusal.",
+   "scope": "A resolution touching a configured reserved matter is flagged with the required quorum and whether those present satisfy it; a declared conflict marks the recusal. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: integration test with a Med Domain matrix expects the flag and an unmet-quorum state; fails. GREEN: pass.",
    "proof_level": "L5",
    "confidence": "firm",
@@ -7972,7 +7973,7 @@
     "D-378"
    ],
    "existing_state": "early-version (M154): architecture/journeys/{caribbean-hearing-solutions,continental-hvac,med-domain}.journey.json (4 journeys each, 3 steps each, 1 or 2 non-happy paths), module-manifest.json (12 engines), scripts/ci/verify-journey-maps.mjs (331 lines: web routes, server module folders, Prisma models, engine and KPI coverage) and its spec, listed in .github/workflows/ci-cd.yml. Not present: any endpoint, guard or KEY-tool check, any link from a non-happy path to a test, a heatmap. Each business has four journeys of three steps; the plan asks for every end-to-end journey with non-happy paths.",
-   "scope": "Walk the business from first contact to board pack with the owner's input; add the missing journeys and steps with endpoints, tools and bound tests; steps that depend on an unbuilt engine are marked planned and cap the level.",
+   "scope": "Walk the business from first contact to board pack with the owner's input; add the missing journeys and steps with endpoints, tools and bound tests; steps that depend on an unbuilt engine are marked planned and cap the level. D-388: built as a general capability configured per business; the named beta business is the first user and the test fixture, never a special case in code.",
    "definition_of_done": "RED: the verifier rule \"every success variable is reached by a step with an endpoint\" fails for the current file. GREEN: file passes the extended verifier; the owner confirms the list of journeys for this business.",
    "proof_level": "L3",
    "confidence": "provisional",
@@ -15600,6 +15601,32 @@
    "scope": "v1 is ruled (D-349 hidden, D-384 outbound calls off). This is the after-v1 ruling. Metering folds into board P443; the build is H2-L6-PATHWAY-PHONE-VOICE.",
    "definition_of_done": "Ruling on record.",
    "proof_level": "L1",
+   "confidence": "firm",
+   "beta_businesses": [],
+   "status": "todo"
+  },
+  {
+   "id": "GEN-NO-TENANT-HARDCODE",
+   "title": "Nothing in the product is tied to a named test business",
+   "phase": 6,
+   "phase_reason": "Phase 6: must hold before the three-business beta, so the beta proves the general capability (D-388).",
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": null,
+   "engines": [],
+   "kernels": [],
+   "kind": "build",
+   "lane": "both",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [],
+   "decisions": [
+    "D-388"
+   ],
+   "existing_state": "main has a module and REST prefix named after one business (apps/server/src/modules/continental-ops, routes under continental-ops/) and comments naming the three businesses; no check stops product code from branching on a business name, slug or id.",
+   "scope": "(1) A census spec that fails when product code (not tests, fixtures or seed data) branches on a specific business name, slug or id. (2) A list of surfaces named after a test business (the continental-ops module, its route prefix, its hidden-module key, and any web path) with a rename plan that keeps old links working, for the owner to approve before any route changes. (3) A rule in the packet template: a packet written for one beta business states the general business type it serves and takes its values from that business's settings.",
+   "definition_of_done": "RED: a product file with a branch on a named business passes CI. GREEN: the census fails on it and main passes; the rename list is on record with the owner's answer.",
+   "proof_level": "L3",
    "confidence": "firm",
    "beta_businesses": [],
    "status": "todo"

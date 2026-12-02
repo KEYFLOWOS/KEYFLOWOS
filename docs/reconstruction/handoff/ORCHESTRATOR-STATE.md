@@ -30,7 +30,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
   tool as well as the connector adapters? Recommended: yes, all KEY-originated sends. The server lane holds that item
   (`R6A-S1`) until the ruling is posted.
 - **Rulings:** D-386 (24 `R23-*` packets enter the programme plan) and D-387 (maturity stages; five `KMS-*` items after a
-  scan of main for existing work). Programme count: 1081 packets, 1532.5 points, 36.1% claimed, 22.4% proven.
+  scan of main for existing work). Programme count: 1082 packets, 1533.5 points, 36.1% claimed, 22.4% proven.
 - **Walkthrough with the owner:** batch 3 (disclosure register, ten legal defaults) is asked and waiting; batch 4
   (15 spend-approval questions) needs facts from the owner.
 - **Redeploy of main `dd6fdb05a`** still waits for the owner to say "Deploy" in the PC session.
@@ -100,6 +100,11 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
    not been seen green since the move.
 
 ## 1. Standing instructions from the owner
+
+- **D-388 (2026-12-02): the beta businesses are test businesses, not hard-integrated.** Build general capabilities
+  that a business like them configures for itself; a named business appears only in fixtures, journeys and evidence.
+  Apply this to every packet, review and owner question (ask for the product default and the business's own setting
+  separately). Check: `GEN-NO-TENANT-HARDCODE`.
 
 - **D-274 (2026-11-24): speed up with no compromise, record every operating decision, and do R&D on the best
   strategies.** The adopted rules (full waves, early wave PRs, plan pre-flight, root fixes, live-run hygiene), the
