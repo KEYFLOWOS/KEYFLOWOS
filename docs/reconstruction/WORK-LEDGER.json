@@ -985,7 +985,7 @@
    "blocking": [
     "V1-E4-POLICY-STATES"
    ],
-   "source": "walkthrough batch 4, D-383 A, D-388",
+   "source": "walkthrough batch 4, D-383 A, D-388; asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "open"
   },
   {
@@ -1164,7 +1164,7 @@
    "question": "Production facts that set two RR priorities: is MCP_REMOTE_SERVERS set in production (RR-MCP-TENANT-BOUND -> P0)? Are there BankConnection rows with access tokens (RR-BANK-TOKEN-ENCRYPT -> P0)?",
    "default": null,
    "blocking": [],
-   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02)",
+   "source": "ORCHESTRATOR-STATE section 4 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "open"
   },
   {
@@ -1350,7 +1350,7 @@
     "owner supplies"
    ],
    "blocking": [],
-   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "open"
   },
   {
@@ -1361,7 +1361,7 @@
     "owner supplies names and a date"
    ],
    "blocking": [],
-   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "open"
   },
   {
@@ -1387,7 +1387,7 @@
     "no"
    ],
    "blocking": [],
-   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "open"
   },
   {
@@ -1450,7 +1450,7 @@
     "owner and CHS supply"
    ],
    "blocking": [],
-   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "open"
   },
   {
@@ -1461,7 +1461,7 @@
     "owner and Med Domain supply"
    ],
    "blocking": [],
-   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "open"
   },
   {
@@ -1472,7 +1472,7 @@
     "owner and CHS supply"
    ],
    "blocking": [],
-   "source": "HEALTH-BETA-V1 (2026-12-02)",
+   "source": "HEALTH-BETA-V1 (2026-12-02); asked in the private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
    "status": "open"
   },
   {
@@ -1487,6 +1487,16 @@
    "source": "HEALTH-BETA-V1 (2026-12-02)",
    "status": "answered",
    "answer": "D-394: (a), per D-388"
+  },
+  {
+   "id": "OQ-HB-NOTES",
+   "question": "Note rule for patient and client notes (A2 to A4 in the fielding form): service details only; read by owner and named clinical staff; never sent to AI",
+   "default": "as recommended in the form",
+   "blocking": [
+    "HB-LEGAL-DATA-CLASS-SIGNOFF"
+   ],
+   "source": "private fielding form https://claude.ai/artifact/1Yo3pF5mxTePSuiQYXGXK8",
+   "status": "open"
   }
  ]
 }

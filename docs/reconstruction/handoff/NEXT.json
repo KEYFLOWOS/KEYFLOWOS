@@ -155,6 +155,13 @@
  "owner": {
   "blocking": [
    {
+    "id": "OQ-HB-NOTES",
+    "blocks": [
+     "HB-LEGAL-DATA-CLASS-SIGNOFF"
+    ],
+    "default": "as recommended in the form"
+   },
+   {
     "id": "OQ-SPEND-BATCH4",
     "blocks": [
      "V1-E4-POLICY-STATES"
@@ -372,6 +379,6 @@
  "counts": {
   "in_flight_open": 21,
   "follow_ups_todo": 56,
-  "owner_open": 8
+  "owner_open": 9
  }
 }
