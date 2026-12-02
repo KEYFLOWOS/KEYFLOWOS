@@ -7,6 +7,12 @@
   "claude": {
    "now": [
     {
+     "id": "FU-INVOICE-QTY-DECIMAL",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "hotfix tests-first (worker), then two reviews and the next wave"
+    },
+    {
      "id": "FU-STORE-ORDERS-MONEY-SCOPE-WEB",
      "priority": "P0",
      "stage": "claimed",
@@ -16,7 +22,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "root-cause investigation running (local reproduction); then fix packets in order of failures fixed; then make the journey jobs gating"
+     "next_action": "fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict"
     },
     {
      "id": "BOARD-REFRESH",
@@ -190,7 +196,9 @@
    "OQ-MD-07",
    "OQ-MD-08",
    "OQ-MD-09",
-   "OQ-MD-10"
+   "OQ-MD-10",
+   "OQ-PRODUCT-TAX",
+   "OQ-R0-PREFIX"
   ],
   "no_default": [
    "OQ-HB-03",
@@ -285,18 +293,18 @@
     "source": "v1"
    },
    {
-    "id": "FU-L-011",
+    "id": "FU-L-061",
     "lane": "web",
-    "priority": "P1",
+    "priority": "P0",
     "source": "follow-up",
-    "title": "Default payment method can change when a slow gateway read arrives"
+    "title": "CHECKOUT-GETTING-PAID: online checkout honours Settings > Getting paid: bank transfer offered when on, cash hidden when off (checkout-flow.tsx:81-114; journeys)"
    },
    {
-    "id": "FU-L-013",
+    "id": "FU-L-063",
     "lane": "web",
-    "priority": "P1",
+    "priority": "P0",
     "source": "follow-up",
-    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
+    "title": "PUBLIC-BOOKING-SERVICE-INFO: public booking page shows the staff member and the deposit due (journeys F1, F4)"
    }
   ],
   "antigravity": [
@@ -397,8 +405,8 @@
   ]
  },
  "counts": {
-  "in_flight_open": 22,
-  "follow_ups_todo": 56,
-  "owner_open": 16
+  "in_flight_open": 23,
+  "follow_ups_todo": 64,
+  "owner_open": 18
  }
 }

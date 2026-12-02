@@ -428,10 +428,11 @@
    "branch": null,
    "head": null,
    "evidence": [
-    "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure"
+    "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure",
+    "root cause: docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md (72 = 36 phone + 36 desktop; red on every main push since 2026-11-29; e2e-live.yml is outside the CI verdict)"
    ],
    "blocked_by": [],
-   "next_action": "root-cause investigation running (local reproduction); then fix packets in order of failures fixed; then make the journey jobs gating",
+   "next_action": "fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -449,6 +450,24 @@
    ],
    "blocked_by": [],
    "next_action": "owner OKs a read-only check in the PC ops session window",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "FU-INVOICE-QTY-DECIMAL",
+   "title": "Invoice form saves 2.5 x 100 as 200: parseInt on quantity (invoices/new/page.tsx:155); non-stock lines keep decimals, stock lines whole units (decimals ruling)",
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-INVOICE-QTY-DECIMAL",
+   "head": null,
+   "evidence": [
+    "JOURNEYS-RED-ROOT-CAUSE C11; production bug"
+   ],
+   "blocked_by": [],
+   "aliases": [],
+   "next_action": "hotfix tests-first (worker), then two reviews and the next wave",
    "since": "2026-12-02"
   }
  ],
@@ -982,6 +1001,78 @@
    "size": "M",
    "priority": "P2",
    "source": "D-394",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-060",
+   "title": "MONEY-OVERVIEW-OWED: Money > Overview shows Owed to you and You owe (journeys H1, I4; no packet owned it)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-061",
+   "title": "CHECKOUT-GETTING-PAID: online checkout honours Settings > Getting paid: bank transfer offered when on, cash hidden when off (checkout-flow.tsx:81-114; journeys)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-062",
+   "title": "INVOICE-SHARE-DOORS: WhatsApp share on the invoice page and a receipt link on a paid invoice (journeys)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-063",
+   "title": "PUBLIC-BOOKING-SERVICE-INFO: public booking page shows the staff member and the deposit due (journeys F1, F4)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-064",
+   "title": "CATALOG-GAPS: New service from Schedule; services in the invoice and quote line pickers; product tax field after an owner ruling (journeys B1-B3)",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-065",
+   "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-066",
+   "title": "D7 journey retarget to the post-NAV-A2 Money figures and the Pulse ruling (after MONEY-OVERVIEW-OWED)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "todo"
+  },
+  {
+   "id": "FU-L-067",
+   "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P0",
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
    "status": "todo"
   }
  ],
@@ -1643,6 +1734,22 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
+   "status": "open"
+  },
+  {
+   "id": "OQ-R0-PREFIX",
+   "question": "Release 0 live spec builds its test prefix from the millisecond with no worker number, so the phone and desktop workers can collide and fail. Fix by adding the worker index to the prefix (an edit to Release 0 evidence), or run that CI step with one worker?",
+   "default": "edit the prefix to include the worker index, as the journey helpers have done since 2026-11-13; no assertion changes",
+   "blocking": [],
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
+   "status": "open"
+  },
+  {
+   "id": "OQ-PRODUCT-TAX",
+   "question": "Journey B1 expects a per-product tax setting, but products have no tax field. Add a per-product tax rate (default: the business rate), or drop the expectation from the journey?",
+   "default": "add a per-product tax rate defaulting to the business rate (needed for VAT-exempt items and mixed carts)",
+   "blocking": [],
+   "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
    "status": "open"
   }
  ]
