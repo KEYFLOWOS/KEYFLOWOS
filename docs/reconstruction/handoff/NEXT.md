@@ -48,9 +48,9 @@ Starts next when there is room (capacity now 0):
 3. **BOARD-REFRESH** (P1, ready): generate the board from WORK-LEDGER.json instead of hand edits
 4. **DOCS-P19-LAND** (P1, ready): open the docs wave PR, two reviews, queue
 5. **FU-REMINDER-HONESTY-WEB** (P1, claimed): build tests-first (worker), then two reviews
-6. **GEN-NO-TENANT-HARDCODE** (P1, changes_requested): round 2 fixes being built (worker); then delta reviews
+6. **GEN-NO-TENANT-HARDCODE** (P1, review): delta review running
 7. **PLAN-TABLE-WEB** (P1, claimed): build tests-first (worker), then two reviews
-8. **W11-WEB-INVENTORY-REFUSALS** (P1, review): correctness review running; then the next Claude wave
+8. **W11-WEB-INVENTORY-REFUSALS** (P1, changes_requested): round 2 fix worker running
 
 Starts next when there is room (capacity now 0):
 - S0-SEC-LANE-DEPLOY (gate, P0, v1)

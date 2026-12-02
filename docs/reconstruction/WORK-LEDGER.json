@@ -302,7 +302,7 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "changes_requested",
    "waiting_on": "claude",
    "branch": "pkt/V1-W11-WEB-INVENTORY-REFUSALS",
    "head": "a6e4efb87",
@@ -310,10 +310,11 @@
     "RED 8fbed75b4",
     "FIX a6e4efb87",
     "web unit 560 files / 6113 tests pass",
-    "design review CONFIRMED (BUG-057 web side only; server, Purchasing menu and KEY tools are separate rows)"
+    "design review CONFIRMED (BUG-057 web side only; server, Purchasing menu and KEY tools are separate rows)",
+    "correctness review CHANGES_REQUESTED: NEXT_PUBLIC_FF_PROCUREMENT missing from .env.example breaks env-documented.spec (CI); turbo.json; label a11y"
    ],
    "blocked_by": [],
-   "next_action": "correctness review running; then the next Claude wave",
+   "next_action": "round 2 fix worker running",
    "since": "2026-12-02"
   },
   {
@@ -322,17 +323,18 @@
    "lane": "both",
    "priority": "P1",
    "party": "claude",
-   "stage": "changes_requested",
+   "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/GEN-NO-TENANT-HARDCODE",
-   "head": "8301d3d04",
+   "head": "fe7804f37",
    "evidence": [
     "RED 83d05d57f",
     "FIX d0ccf2885",
-    "reviews 2026-12-02: CHANGES_REQUESTED x2 (lexer misses after JSX closing tags; regex bodies and identifiers unscanned; allow-list breadth unpinned)"
+    "reviews 2026-12-02: CHANGES_REQUESTED x2 (lexer misses after JSX closing tags; regex bodies and identifiers unscanned; allow-list breadth unpinned)",
+    "round 2 RED 354de7197, FIX d043cd7f4, doc fe7804f37; census 55/55; script-spec line 366/368 (2 known git-version failures, fixed on the docs branch)"
    ],
    "blocked_by": [],
-   "next_action": "round 2 fixes being built (worker); then delta reviews",
+   "next_action": "delta review running",
    "since": "2026-12-02"
   },
   {

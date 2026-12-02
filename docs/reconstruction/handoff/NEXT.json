@@ -39,8 +39,8 @@
     {
      "id": "GEN-NO-TENANT-HARDCODE",
      "priority": "P1",
-     "stage": "changes_requested",
-     "next_action": "round 2 fixes being built (worker); then delta reviews"
+     "stage": "review",
+     "next_action": "delta review running"
     },
     {
      "id": "PLAN-TABLE-WEB",
@@ -51,8 +51,8 @@
     {
      "id": "W11-WEB-INVENTORY-REFUSALS",
      "priority": "P1",
-     "stage": "review",
-     "next_action": "correctness review running; then the next Claude wave"
+     "stage": "changes_requested",
+     "next_action": "round 2 fix worker running"
     }
    ],
    "blocked": []
