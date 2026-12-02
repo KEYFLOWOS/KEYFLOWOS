@@ -201,6 +201,9 @@ describe("accountantExportAnswer: the export's answers on the CI stack and on st
     // The CI answer the review observed (env -i, no RESEND key).
     expect(accountantExportAnswer(email, 400, '{"message":"Email sender is not configured. Set RESEND_API_KEY and EMAIL_FROM_ADDRESS to enable accountant emails."}')).toBe("no-mail-sender");
     expect(accountantExportAnswer(email, 400, '{"message":"periodStart and periodEnd body fields are required (YYYY-MM-DD or ISO timestamp)"}')).toBe("wrong");
+    // P348 R3 (sweep S2 security NIT): this route answers no mail sender with its 400 and a mail failure with a 500, and
+    // sends no 503 itself; a 503 (a service in front of it) is not a mail-sender answer, as the box no longer says so.
+    expect(accountantExportAnswer(email, 503, '{"message":"Service Unavailable"}')).toBe("wrong");
     expect(accountantExportAnswer("/finance/businesses/b1/accountant-export.zip", 200, "PK...")).toBe("zip");
     expect(accountantExportAnswer("/finance/businesses/b1/accountant-export.zip", 400, "start and end query params are required (YYYY-MM-DD)")).toBe("wrong");
     expect(accountantExportAnswer("/finance/businesses/b1/accountant-export", 500, "Internal server error")).toBe("wrong");

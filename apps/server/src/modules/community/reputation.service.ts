@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { LISTED_BUSINESS } from './community-listing';
 import { NotificationsService } from '../notifications/notifications.service';
 
 export interface ReputationSnapshot {
@@ -43,6 +44,30 @@ export class ReputationService {
       if (ageMs < 60 * 60 * 1000) return this.toSnapshot(existing);
     }
     return this.recalculate(businessId);
+  }
+
+  /**
+   * V1-AR-ACCESS-2 (D-376, D-377): the public reputation read
+   * (GET community/reputation/:businessId). A business that is unknown,
+   * deleted or not in the public listing answers the same empty snapshot, as
+   * the trust signals do; a listed one answers its own.
+   */
+  async getPublicSnapshot(businessId: string): Promise<ReputationSnapshot> {
+    const listed = await this.prisma.client.business.findFirst({
+      where: { id: businessId, ...LISTED_BUSINESS },
+      select: { id: true },
+    });
+    if (!listed) return ReputationService.emptySnapshot();
+    return this.getOrCompute(businessId);
+  }
+
+  static emptySnapshot(): ReputationSnapshot {
+    return {
+      averageRating: 0, totalReviews: 0, totalCompleted: 0, completedQuotes: 0, completedCollabs: 0,
+      completedReferrals: 0, onTimeRate: 0, responseTimeHours: null, repeatClientRate: 0, referralsSent: 0,
+      referralsConverted: 0, referralsReceived: 0, referralsAccepted: 0, reputationScore: 0, isVerified: false,
+      verifiedAt: null, lastCalculatedAt: null,
+    };
   }
 
   async getSnapshotCached(businessId: string): Promise<ReputationSnapshot | null> {
