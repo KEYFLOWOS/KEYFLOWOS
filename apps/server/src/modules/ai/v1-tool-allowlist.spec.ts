@@ -23,6 +23,10 @@ import { V1_HIDDEN_MODULES } from '@keyflow/shared';
 import { FLOW_TOOLS } from './flow-tool-registry';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { CANONICAL_MODULE_TOOLS, EXTRA_SCOPED_GOVERNED_TOOLS, GOVERNED_UNGRANTED } from '../structure/job-role-policy.service';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 const BIZ = 'biz_v63c_unit';
 const OWNER = 'u_owner_v63c';
@@ -40,6 +44,7 @@ function makeOrchestrator() {
     },
   };
   const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
     prisma,
     logger: quiet,
     governance: { getToolTier: () => 2 },
