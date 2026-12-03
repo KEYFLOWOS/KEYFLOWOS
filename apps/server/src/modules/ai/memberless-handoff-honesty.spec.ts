@@ -369,7 +369,7 @@ describe('KTDH-HANDOFF review S-1: the promise detector stays linear on long run
 
   it('CONTROL: the automated sender is still excused and a person still promises', () => {
     expect(promisesHumanFollowUp('Our system will email you a confirmation.')).toBe(false);
-    expect(promisesHumanFollowUp("Our app'll remind you the day before.")).toBe(false);
+    expect(promisesHumanFollowUp("Our app'll text you a reminder the day before.")).toBe(false);
     expect(promisesHumanFollowUp('Our system will send you a confirmation and our team will call you.')).toBe(true);
     expect(promisesHumanFollowUp('The system admin will call you.')).toBe(true);
   });
