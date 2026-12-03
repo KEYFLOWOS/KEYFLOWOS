@@ -28,8 +28,39 @@ export function verificationErrors(verification, planIds) {
   return errors;
 }
 
+/** Rule A4 (HB-PLAN-TRUTH): stderr warning when the verification file is absent at the ref status.mjs reads. */
+export function missingVerificationWarning(ref, sha) {
+  return `warning: ${VERIFICATION_PATH} is absent at ${ref} (${String(sha).slice(0, 8)}): no recorded checks are applied, so a packet a check found PARTIAL or NOT_FOUND still counts done.`;
+}
+
+/**
+ * Rule A4 (HB-PLAN-TRUTH): why status.mjs refuses to write the committed files when the working tree's inputs
+ * (plan, verification file, journey census) are not the ones at the ref it reads. `mismatches` comes from git.mjs treeRefMismatches.
+ */
+export function statusInputMismatchError(ref, sha, mismatches) {
+  const at = `${ref} (${String(sha).slice(0, 8)})`;
+  const lines = mismatches.map((m) =>
+    m.atRef === 'absent'
+      ? `- ${m.path} is in the working tree but absent at ${at}`
+      : m.inTree === 'absent'
+        ? `- ${m.path} is at ${at} but absent from the working tree`
+        : `- ${m.path} differs: the working tree's copy is not the one at ${at}`,
+  );
+  return [
+    `status.mjs: refusing to write the status files: the working tree and ${at} disagree on the inputs, so the status would not count what the tree records.`,
+    ...lines,
+    'Fix: commit the change and run with --ref HEAD, or land this branch on main first (D-347). --stdout and --check still work.',
+  ].join('\n');
+}
+
 export function applyVerification(derived, check) {
-  if (!check || !['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
+  if (!check) return derived;
+  // A packet with no commit naming it can be found partly built under other packets' commits: a recorded PARTIAL
+  // moves it to in-progress. It is never moved to done without a commit naming it.
+  if (derived.status === 'todo' && check.verdict === 'PARTIAL') {
+    return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+partial`, uncertain: false };
+  }
+  if (!['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
   if (!VERDICTS.has(check.verdict)) throw new Error(`V1-VERIFICATION: unknown verdict "${check.verdict}" for ${check.id}`);
   const tag = `${derived.derived_from}+${check.verdict.toLowerCase()}`;
   if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') {
@@ -626,14 +657,17 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null }) {
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null }) {
   const checkById = new Map((verification?.checks ?? []).map((c) => [c.id, c]));
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
   const revertedBy = computeRevertedCommits(commits);
   const evidenceDateById = {};
+  // JOURNEY-STEP-CENSUS (G1): steps the committed census records red, by owning packet.
+  const journeyRedById = redStepsByPacket(census);
+  const journeyUnprovenById = unprovenStepsByPacket(census);
   const rows = plan.packets.map((p) => {
-    const d = applyVerification(
+    const verified = applyVerification(
       deriveStatus(p, {
         priorRow: priorById.get(p.id),
         commits,
@@ -643,6 +677,10 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       }),
       checkById.get(p.id),
     );
+    const d = applyJourneyCensus(verified, journeyRedById.get(p.id), {
+      unprovenSteps: journeyUnprovenById.get(p.id),
+      staleRun: census ? evidenceAfterRun(verified.evidence, commitsAfterRun) : false,
+    });
     if (d.status === 'done') {
       const ev = commitEvidence(p.id, commits, p, revertedBy);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
@@ -662,6 +700,8 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       uncertain: d.uncertain,
       evidence: d.evidence,
       ...(d.missing_sides ? { missing_sides: d.missing_sides } : {}),
+      ...(d.journey_red ? { journey_red: d.journey_red } : {}),
+      ...(d.journey_unproven ? { journey_unproven: d.journey_unproven } : {}),
       depends_on: p.depends_on ?? [],
       title: p.title,
     };
@@ -708,7 +748,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       do_not_edit: 'Generated file. Change the inputs and re-run the script.',
       main_sha: mainSha,
       main_commit_date: mainDate,
-      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
+      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, ...(census ? [CENSUS_PATH] : []), `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
       how_status_is_derived: {
         'compacted-commit': 'done: an un-reverted fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)" touching product code (for non-tests-only packets). Certain.',
         'compacted-tests-only': 'done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.',
@@ -720,6 +760,9 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'code-commit-one-side': 'in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.',
         'code-commit-one-side+verified': 'done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.',
         'code-commit-one-side+partial': 'in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.',
+        'reverted+partial': 'in-progress: the packet\'s commit was reverted and not re-landed, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
+        'prior-status-file+partial': 'in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
+        'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
         'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',
@@ -728,6 +771,9 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file(in-progress)': 'in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.',
         'prior-status-file(wave-2b)': 'in-progress: the prior file said "wave-2b" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.',
         'no-evidence': 'todo: the packet was added to the plan after the prior status file and no un-reverted tree-backed fix or feat commit on main names it (docs and test commits may).',
+        'journey-red': 'in-progress, as the suffix "+journey-red" on any done derivation: the packet owns a journey step that JOURNEY-STEP-CENSUS.json records red at the latest recorded e2e-live run on main (journey_red lists the steps). Certain. G1 of RND-D-V1-JOURNEYS; the census is committed, never fetched.',
+        'journey-red(stale-run)': 'in-progress, as the suffix "+journey-red(stale-run)": as journey-red, but a commit the done evidence names landed after the recorded run (or the run\'s commit is not in this clone), so the run did not test it. UNCERTAIN: record a newer run on main before fixing code.',
+        'journey-unproven': 'done, as the suffix "+journey-unproven": the packet owns a journey step the census records not-run or unrecorded, so no run shows it green. UNCERTAIN (journey_unproven lists the steps).',
       },
       limits: [
         'Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.',
@@ -1258,3 +1304,66 @@ export function writeSetMatch(filePath, files) {
   return { inside, checkable: true };
 }
 
+// JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS guard G1). The census itself is kept by journey-census.mjs.
+export const CENSUS_PATH = 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json';
+
+/**
+ * Status rule (G1, an extension of D-392 rule (1)): packet id -> labels of the census steps it owns that are red
+ * at the latest recorded e2e-live run on main.
+ */
+export function redStepsByPacket(census) {
+  const out = new Map();
+  for (const row of census?.rows ?? []) {
+    if (row.state_on_main !== 'red') continue;
+    for (const o of row.owners ?? []) {
+      if (!out.has(o)) out.set(o, []);
+      out.get(o).push(row.id ?? row.title);
+    }
+  }
+  for (const v of out.values()) v.sort();
+  return out;
+}
+
+/** Packet id -> labels of the census steps it owns that no recorded run has shown (not-run or unrecorded). */
+export function unprovenStepsByPacket(census) {
+  const out = new Map();
+  for (const row of census?.rows ?? []) {
+    if (row.state_on_main !== 'not-run' && row.state_on_main !== 'unrecorded') continue;
+    for (const o of row.owners ?? []) {
+      if (!out.has(o)) out.set(o, []);
+      out.get(o).push(row.id ?? row.title);
+    }
+  }
+  for (const v of out.values()) v.sort();
+  return out;
+}
+
+/**
+ * Whether a done packet's evidence names a commit the recorded run did not test (correctness review R1).
+ * `commitsAfterRun` is the set of full shas on the ref and not in the run's commit (status.mjs: git rev-list
+ * <run sha>..<ref>), or null when the run's commit is unknown here: then any commit evidence counts as stale.
+ */
+export function evidenceAfterRun(evidence, commitsAfterRun) {
+  const shas = (evidence ?? []).filter((e) => /^[0-9a-f]{7,40}$/.test(e));
+  if (!shas.length) return false;
+  if (!commitsAfterRun) return true;
+  return shas.some((e) => [...commitsAfterRun].some((full) => full.startsWith(e)));
+}
+
+/**
+ * A packet is not counted done while a census step it owns is red: done becomes in-progress, tagged
+ * "<derivation>+journey-red", with the red steps listed. Certain: the census records the run that showed it,
+ * unless the done evidence landed after that run ("+journey-red(stale-run)", uncertain). A done packet that owns
+ * a step no run has shown stays done but uncertain ("+journey-unproven"). Anything not done is left alone.
+ */
+export function applyJourneyCensus(derived, redSteps, { unprovenSteps = null, staleRun = false } = {}) {
+  if (derived.status !== 'done') return derived;
+  if (redSteps?.length) {
+    const tag = staleRun ? 'journey-red(stale-run)' : 'journey-red';
+    return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+${tag}`, uncertain: staleRun, journey_red: [...redSteps] };
+  }
+  if (unprovenSteps?.length) {
+    return { ...derived, derived_from: `${derived.derived_from}+journey-unproven`, uncertain: true, journey_unproven: [...unprovenSteps] };
+  }
+  return derived;
+}

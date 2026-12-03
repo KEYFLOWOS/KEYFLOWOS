@@ -27,6 +27,7 @@ import {
 } from './memory-class-read-projection';
 import { KeyCommandService } from '../ai/key-command.service';
 import { isToolAllowedInV1, v1ToolRefusalReason, v1ToolRefusalReasonForInvocation, V1_TOOL_UNAVAILABLE_MESSAGE } from '../ai/v1-tool-allowlist';
+import { resolveKeyToolSight } from '../ai/key-tool-sight';
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrator.service';
 import { AutonomyLevelService } from '../key-autonomy/autonomy-level.service';
@@ -505,7 +506,8 @@ export class KeyCortexActionsService implements OnModuleInit {
   ): Promise<Array<{ name: string; description: string; params: object }>> {
     this.logger.debug(`Fetching available tools for business ${businessId}`);
     try {
-      const tools = this.keyCortexToolRegistry.listTools().filter((tool) => isToolAllowedInV1(tool.name));
+      const sight = await resolveKeyToolSight(this.prisma, businessId); // KEY-TOOL-DOMAIN-HIDE
+      const tools = this.keyCortexToolRegistry.listTools().filter((tool) => sight.offered(tool.name));
       return tools.map((tool) => ({
         name: tool.name,
         description: tool.description,
@@ -519,10 +521,12 @@ export class KeyCortexActionsService implements OnModuleInit {
   }
 
   async buildToolDefinitions(
-    _businessId: string,
+    businessId: string,
   ): Promise<GatewayToolDefinition[]> {
+    // KEY-TOOL-DOMAIN-HIDE: the business's tool sight, the same answer the Flow menu reads.
+    const sight = await resolveKeyToolSight(this.prisma, businessId);
     return this.keyCortexToolRegistry
-      .buildGatewayDefinitions()
+      .buildGatewayDefinitions(undefined, sight)
       .filter((def) => isToolAllowedInV1(def.function.name));
   }
 

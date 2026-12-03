@@ -94,6 +94,18 @@ test('NX-09: a firm packet whose dependency is in neither plan is listed as a pl
   assert.match(renderNextMd(n), /G-9: NOWHERE-1/);
 });
 
+test('NX-10: a follow-up waits for its R&D (D-398); done R&D needs a record and a recommendation', () => {
+  const l = ledger();
+  l.follow_ups.push({ id: 'F-2', title: 'gap', lane: 'web', priority: 'P0', status: 'todo', rnd: { cluster: 'RND-X', state: 'needed' } });
+  l.follow_ups.push({ id: 'F-3', title: 'gap 3', lane: 'web', priority: 'P1', status: 'todo', rnd: { cluster: 'RND-X', state: 'done', record: 'docs/reconstruction/rnd/RND-X.md', recommendation: 'do y' } });
+  const n = buildNext({ ledger: l, v1Status, plan });
+  assert.deepEqual(n.rnd_needed, { 'RND-X': [{ id: 'F-2', priority: 'P0', state: 'needed' }] });
+  assert.ok(n.pull.claude.some((x) => x.id === 'F-3'));
+  assert.ok(!n.pull.claude.some((x) => x.id === 'F-2'));
+  l.follow_ups[2].rnd.record = null;
+  assert.ok(validateLedger(l).some((e) => e.includes('F-3: R&D marked done without a record')));
+});
+
 test('NX-06: the output is deterministic', () => {
   const a = renderNextMd(buildNext({ ledger: ledger(), v1Status, plan }));
   const l = ledger();

@@ -4,7 +4,7 @@
  *
  * Renders the derived programme-state and the static DAG. programme-state is a
  * projection, not authority: with --verify it is reconciled against the newest
- * #80 authority and repository truth (lib/reconcile.mjs) and every
+ * control-room authority (control-room.json) and repository truth (lib/reconcile.mjs) and every
  * disagreement is shown; the projection shown is then the reviewed checkpoint
  * plus every newer typed authority effect (lib/authority-effects.mjs).
  * Without --verify it is the checkpoint alone, labelled UNVERIFIED.
@@ -98,7 +98,7 @@ export function renderHuman(status) {
   if (!status.reconciliation) {
     lines.push('Reconciliation : UNVERIFIED -- run with --verify; do not act on this projection alone');
   } else if (status.reconciliation.consistent) {
-    lines.push('Reconciliation : CONSISTENT with newest #80 authority and repository truth');
+    lines.push('Reconciliation : CONSISTENT with newest control-room authority and repository truth');
   } else {
     lines.push('Reconciliation : DRIFT -- projection is stale or contradicted; it advances nothing');
     for (const f of status.reconciliation.findings) {

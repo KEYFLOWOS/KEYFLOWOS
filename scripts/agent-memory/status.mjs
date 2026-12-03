@@ -8,11 +8,17 @@
 //   --with-branches --stdout                        also mark packets with an unmerged origin/pkt/V1-* branch in-progress
 //   --ref <ref>                                     read another ref instead of origin/main (in a commit that changes
 //                                                   the plan, use --ref HEAD so the status it carries matches it)
+//
+// Rule A4 (HB-PLAN-TRUTH): a missing V1-VERIFICATION.json at the ref is warned on stderr (it would silently read
+// as "no recorded checks"), and the committed files are not written while the working tree's plan, verification
+// file or journey census differs from the ref's: the status would not count what the tree records. A file absent on
+// both sides is not a difference (the census is absent at refs from before it existed). Line endings are ignored.
+// --stdout and --check are never refused.
 import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, verificationErrors } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches } from './git.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches } from './git.mjs';
 
 export function generate(root, ref, { withBranches = false } = {}) {
   const mainSha = revParse(root, ref);
@@ -25,10 +31,34 @@ export function generate(root, ref, { withBranches = false } = {}) {
   const commits = commitsSince(root, baseSha, ref);
   const branches = withBranches ? unmergedPacketBranches(root, ref) : null;
   const verificationText = tryShow(root, ref, VERIFICATION_PATH);
+  if (verificationText === null) {
+    console.error(missingVerificationWarning(ref, mainSha));
+  }
   const verification = verificationText ? JSON.parse(verificationText) : null;
   const vErrors = verificationErrors(verification, new Set(plan.packets.map((p) => p.id)));
   if (vErrors.length) throw new Error(`V1-VERIFICATION.json: ${vErrors.join('; ')}`);
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification });
+  // JOURNEY-STEP-CENSUS (G1): the per-step census committed at the ref; never fetched from CI.
+  const censusText = tryShow(root, ref, CENSUS_PATH);
+  const census = censusText ? JSON.parse(censusText) : null;
+  const commitsAfterRun = census?.recorded_run?.sha ? revListAfter(root, census.recorded_run.sha, ref) : null;
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun });
+}
+
+// Kept apart from the import block above so it merges cleanly with HB-PLAN-TRUTH's rewrite of those lines.
+import { CENSUS_PATH } from './lib.mjs';
+import { execFileSync } from 'node:child_process';
+
+/**
+ * JOURNEY-STEP-CENSUS: the full shas on `ref` that are not in the recorded run's commit (git rev-list
+ * base..ref), or null when that commit is not in this clone. Local git only.
+ */
+export function revListAfter(root, base, ref) {
+  try {
+    const out = execFileSync('git', ['rev-list', `${base}..${ref}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    return new Set(out.split('\n').filter(Boolean));
+  } catch {
+    return null;
+  }
 }
 
 const FLAGS = new Set(['--check', '--stdout', '--with-branches', '--ref']);
@@ -68,6 +98,11 @@ function main() {
         : `V1-STATUS is STALE for ${ref} (${now}): ${reason}. Run node scripts/agent-memory/status.mjs${ref === 'origin/main' ? '' : ` --ref ${ref}`}`,
     );
     process.exit(current ? 0 : 1);
+  }
+  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH]);
+  if (mismatches.length) {
+    console.error(statusInputMismatchError(ref, status._generated.main_sha, mismatches));
+    process.exit(1);
   }
   writeFileSync(jsonFile, json);
   writeFileSync(mdFile, md);

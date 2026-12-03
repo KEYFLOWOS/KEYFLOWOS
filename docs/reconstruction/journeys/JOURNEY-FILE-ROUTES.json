@@ -1,0 +1,19 @@
+{
+ "_about": [
+  "JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS guard G1, rule 3): the written mapping from a file a packet writes to the routes it serves.",
+  "Read by scripts/agent-memory/journey-census.mjs (routesOfFile). Rule 3: a follow-on packet must not write a file whose route a launch step drives (the census row's surfaces), unless a ruling is cited.",
+  "Order: an entry in `entries` wins (first match, globs as in the plan's write sets). Otherwise a file under app_router.root maps to its Next.js App Router path: route groups `(x)` are dropped, `[x]` reads as a parameter, and the path stops at the first folder in non_route_dirs or starting with `_`. So apps/web/src/app/book/[slug]/components/cart-drawer.tsx serves /book/<param>.",
+  "A route covers a step's surface when it is the same path or a segment above it (a layout): apps/web/src/app/app/layout.tsx serves /app, which every /app/... step drives. `*` covers every route.",
+  "Test files and docs serve no route. Shared code outside app_router.root (apps/web/src/components, apps/web/src/lib, packages/ui) serves no route unless an entry below names it: rule 3 under-reports for shared code until an entry is added. Add one when a packet's write set reaches a launch surface through shared code."
+ ],
+ "app_router": {
+  "root": "apps/web/src/app",
+  "non_route_dirs": ["components", "__tests__", "hooks", "lib", "utils"]
+ },
+ "entries": [
+  { "files": "apps/web/next.config.ts", "routes": ["*"], "why": "headers() (framing, CSP) and redirects apply to every route; SWP-STORE-FRAME's X-Frame-Options change is here" },
+  { "files": "apps/web/src/middleware.ts", "routes": ["*"], "why": "runs before every route" },
+  { "files": "apps/web/src/components/layout/**", "routes": ["/app"], "why": "the signed-in app shell (header, bottom bar, menus) every /app screen renders in" },
+  { "files": "apps/web/src/components/command-palette.tsx", "routes": ["/app"], "why": "Cmd/Ctrl+K on every /app screen (journey C4)" }
+ ]
+}

@@ -38,9 +38,13 @@ function queueInvoiceOf(signal: FlowSignal): { invoiceId: string | null; recorde
 
 interface FinancialOverview {
   cashBalance: number;
+  /** MONEY-OVERVIEW-OWED: what customers owe (the A/R aging's total), the Today Pulse's owedToYou. */
   outstandingInvoices: number;
+  outstandingInvoiceCount?: number;
   overdueInvoices: number;
+  /** MONEY-OVERVIEW-OWED: the unpaid bills, the Today Pulse's youOwe. */
   billsDue: number;
+  billsDueCount?: number;
   taxReserved: number;
   netProfitThisMonth: number;
   currency: string;
@@ -101,6 +105,10 @@ const currencyCode = (code: string | null | undefined) => (typeof code === "stri
 const runPeriod = (run: PayrollRunListItem) => `${String(run.periodStart).slice(0, 10)} to ${String(run.periodEnd).slice(0, 10)}`;
 
 const runStatusLabel = (status: string) => (status === "DRAFT" ? "Draft" : status === "APPROVED" ? "Approved" : status);
+
+/** "1 invoice", "2 bills": the count line under a tile, as the Today Pulse words it; none when the answer has no count. */
+const countLine = (count: number | undefined, noun: string) =>
+  typeof count === "number" && Number.isFinite(count) ? `${count} ${noun}${count === 1 ? "" : "s"}` : undefined;
 
 export default function FinancialFlowPage() {
   const router = useRouter();
@@ -178,8 +186,9 @@ export default function FinancialFlowPage() {
   // the server's gate (SENT, OVERDUE, PARTIALLY_PAID) would send it. A read that does not answer leaves the signal's
   // recorded status; with neither, Remind stays and the server's refusal is said in the queue (COR-HID-1).
   // The reads wait for the member's my-access answer and are skipped when it states no revenue read (the read is
-  // revenue read, D-100: each would be refused). Only items whose recorded status is unknown or remindable are read
-  // (a recorded PAID or VOID cannot become remindable), at most INVOICE_READ_CONCURRENCY at a time.
+  // revenue read, D-100: each would be refused). Every item is read except one recorded VOID, the only terminal status:
+  // a refund reopens a PAID invoice to PARTIALLY_PAID or SENT (D-14, D-102), so a recorded PAID can be remindable again
+  // (FU-L-077). At most INVOICE_READ_CONCURRENCY reads run at a time.
   const [invoiceStatusById, setInvoiceStatusById] = useState<Record<string, string>>({});
   const levelsKnownForBusiness = Boolean(levelsAnswer && levelsAnswer.businessId === businessId);
   const revenueUnreadable = levelsKnownForBusiness && levelsAnswer?.levels?.revenue === "none";
@@ -189,7 +198,7 @@ export default function FinancialFlowPage() {
       new Set(
         signals
           .map((s) => queueInvoiceOf(s))
-          .filter(({ invoiceId, recordedStatus }) => !!invoiceId && (recordedStatus === null || canRemindInvoice(recordedStatus)))
+          .filter(({ invoiceId, recordedStatus }) => !!invoiceId && recordedStatus !== "VOID")
           .map(({ invoiceId }) => invoiceId as string),
       ),
     );
@@ -637,13 +646,34 @@ export default function FinancialFlowPage() {
           {discardNotice}
         </p>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {loading ? (
-          Array.from({ length: 4 }).map((_, i) => <div key={i} className="kf-card-metric animate-pulse h-20" />)
+          Array.from({ length: 6 }).map((_, i) => <div key={i} className="kf-card-metric animate-pulse h-20" />)
         ) : (
           <>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
               <MetricCard label="Cash Balance" value={`${currency} ${(overview?.cashBalance ?? 0).toLocaleString()}`} icon={Wallet} />
+            </motion.div>
+            {/* MONEY-OVERVIEW-OWED (FU-L-060): the overview answer's outstandingInvoices and billsDue, the figures the Today
+                Pulse shows as Owed to you and You owe (today.service.ts loadPulse), so the two screens agree
+                (TODAY-AGGREGATE). With no overview answer (refused without revenue read, D-57, or failed) neither tile
+                shows a figure: never 0. */}
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.025, type: "spring", stiffness: 300, damping: 24 }}>
+              <MetricCard
+                label="Owed to you"
+                value={overview ? `${currency} ${(overview.outstandingInvoices ?? 0).toLocaleString()}` : "—"}
+                sub={overview ? countLine(overview.outstandingInvoiceCount, "invoice") : "Not available"}
+                icon={FileText}
+              />
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.035, type: "spring", stiffness: 300, damping: 24 }}>
+              <MetricCard
+                label="You owe"
+                value={overview ? `${currency} ${(overview.billsDue ?? 0).toLocaleString()}` : "—"}
+                sub={overview ? countLine(overview.billsDueCount, "bill") : "Not available"}
+                icon={Landmark}
+                iconColor="#f59e0b"
+              />
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, type: "spring", stiffness: 300, damping: 24 }}>
               <MetricCard

@@ -2305,6 +2305,29 @@ export class CommerceController {
     return this.commerce.createPaymentLink(invoiceId, businessId, body.expiresInDays);
   }
 
+  // V1-INVOICE-SHARE-DOORS (FU-L-062; RND-D 3.8, journey E7): the receipt link
+  // of a PAID invoice, for the owner to give the customer. payment-link above
+  // refuses PAID (D-256), and a PAID invoice that was never shared has no
+  // link, so the owner had none to give. This answers { token, expiresAt }:
+  // the newest live link, else one made for it. Its /public/invoice/<token>
+  // opens the receipt (GET public/invoice-link/:token/receipt); it takes no
+  // money, as the token pay routes refuse a PAID invoice (only while it stays
+  // PAID: a refund that reopens it makes the link payable for the balance,
+  // like the invoice's older pay link). Any other status is
+  // a 409 (a pay link stays on payment-link). The payment-link route's guards
+  // and scope (revenue:write: it may write a link row), and D-46 first.
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'write')
+  @Post('businesses/:businessId/invoices/:invoiceId/receipt-link')
+  async createReceiptLink(
+    @Param('businessId') businessId: string,
+    @Param('invoiceId') invoiceId: string,
+    @Req() req?: { user?: { id?: string; role?: string } },
+  ) {
+    await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
+    return this.commerce.issueReceiptLink(invoiceId, businessId);
+  }
+
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/payment-links')

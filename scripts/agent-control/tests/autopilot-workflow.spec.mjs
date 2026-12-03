@@ -398,8 +398,8 @@ function strangerReturn(packetId, login = 'someone-else') {
   const body = ['```yaml', 'message_type: RETURN', `packet_id: ${packetId}`, '```'].join('\n');
   return normalizeEvent('issue_comment', {
     action: 'created',
-    issue: { number: 80 },
-    comment: { id: 555, body, user: { login }, html_url: 'https://github.com/o/r/issues/80#issuecomment-555' },
+    issue: { number: 273 },
+    comment: { id: 555, body, user: { login }, html_url: 'https://github.com/o/r/issues/273#issuecomment-555' },
   });
 }
 
@@ -411,7 +411,7 @@ test('wake event: a stranger\'s packet_id carrying a merge marker is not echoed 
   assert.equal(event.packet_id, marker);
   const posted = await runWakeStep(event);
   assert.equal(posted.length, 1);
-  assert.equal(posted[0].issue_number, 80);
+  assert.equal(posted[0].issue_number, 273, 'wake events go to the active control room (V1-FU-AUTOPILOT-CONTROL-ROOM)');
   assert.ok(!posted[0].body.includes('keyflow-autopilot-merge'), posted[0].body);
   assert.match(posted[0].body, /^packet_id: null$/m);
 });
@@ -440,7 +440,7 @@ test('wake event, end to end: a stranger\'s RETURN naming a past merge leaves th
   assert.deepEqual(report.conflicts, []);
 });
 
-test('wake event (D-272.4): under the workflow step shipped env, #80 wake-event posting is switched off', async () => {
+test('wake event (D-272.4): under the workflow step shipped env, wake-event posting is switched off', async () => {
   const workflow = parseYaml(fs.readFileSync(WORKFLOW, 'utf8'));
   const found = (workflow.jobs['normalize-event'].steps || []).find((s) => s.name === 'Publish actionable wake event');
   assert.ok(found, 'normalize-event must have a step named "Publish actionable wake event"');
@@ -458,7 +458,7 @@ test('wake event (D-272.4): under the workflow step shipped env, #80 wake-event 
     paginate: async () => [],
     rest: {
       issues: {
-        listComments: () => { throw new Error('must not list #80 comments when posting is disabled'); },
+        listComments: () => { throw new Error('must not list control-room comments when posting is disabled'); },
         createComment: async (args) => { posted.push(args); return { data: { id: 9001 } }; },
       },
     },
@@ -471,6 +471,6 @@ test('wake event (D-272.4): under the workflow step shipped env, #80 wake-event 
     DECISION_JSON: JSON.stringify({ decision: { action: 'REPORT_DRIFT', reason: 'stub' } }),
   };
   await new AsyncFunction('github', 'context', 'core', 'process', found.with.script)(github, context, core, { env });
-  assert.equal(posted.length, 0, 'shipped workflow must post zero AUTO_EVENT comments to #80');
+  assert.equal(posted.length, 0, 'shipped workflow must post zero AUTO_EVENT comments');
   assert.ok(logged.some((m) => /disabled/i.test(m)), `expected disabled log, got: ${JSON.stringify(logged)}`);
 });

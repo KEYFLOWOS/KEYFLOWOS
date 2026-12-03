@@ -503,3 +503,90 @@ test('CLI load referent: imported by a wrapper with credentials, the CLI evaluat
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// ---------------------------------------------------- the ledger (V1-FU-LEDGER-273)
+// The collector folds every control-room issue: the archived #80 and the active #273.
+
+const onActive = { issue: 273, url: null };
+const ledger = (on80, on273, extra = {}) => ({ comments_by_issue: { 80: [on80], 273: [on273] }, ...extra });
+const readsOf = (r, n) => r.trace.filter((q) => q.method === 'GET' && q.path.startsWith(`/repos/${REPO}/issues/${n}/comments`));
+
+test('ledger CLI: a grant on #273 alone is honoured and both issues are read', () => {
+  const g = grantComment({}, onActive);
+  const r = run(scenario([[]], ledger([], [g])), ['--merge']);
+  assert.equal(r.code, 0, r.stderr || r.stdout);
+  assert.equal(r.out.merge_grant.comment_id, g.id);
+  assert.equal(puts(r).length, 1);
+  assert.equal(readsOf(r, 80).length, 2);
+  assert.equal(readsOf(r, 273).length, 2);
+});
+
+test('ledger CLI: a HOLD on #273 denies the merge, in --grant-only and --merge', () => {
+  // After a #80 grant the newer HOLD supersedes it; before a #273 grant it holds the target.
+  const cases = [
+    ['a #80 grant, then a #273 HOLD', ledger([grantComment()], [holdComment('HOLD', 'KF-X-001', onActive)]), 'merge_grant_superseded'],
+    ['a #273 HOLD, then a #273 grant', { comments_by_issue: { 80: [[]], 273: [[holdComment('HOLD', 'KF-X-001', onActive), grantComment({}, onActive)]] } }, 'merge_grant_target_held'],
+  ];
+  for (const [name, issues, reason] of cases) {
+    for (const mode of ['--grant-only', '--merge']) {
+      const r = run(scenario([[]], issues), [mode]);
+      assert.ok(r.trace, r.stderr);
+      assert.equal(puts(r).length, 0, `${name} ${mode}`);
+      assert.equal(r.code, 3, `${name} ${mode}: ${r.stdout}${r.stderr}`);
+      assert.equal(r.out.eligible, false);
+      assert.equal(r.out.detail.reason, reason, `${name} ${mode}: ${JSON.stringify(r.out)}`);
+    }
+  }
+});
+
+test('ledger CLI: a RESUME on #273 releases a HOLD set on #80, and a later grant on #273 merges', () => {
+  const hold = holdComment('HOLD', 'KF-X-001');
+  const resume = holdComment('RESUME', 'KF-X-001', onActive);
+  const g = grantComment({}, onActive);
+  const r = run(scenario([[]], { comments_by_issue: { 80: [[hold]], 273: [[resume, g]] } }), ['--merge']);
+  assert.equal(r.code, 0, r.stderr || r.stdout);
+  assert.equal(r.out.merge_grant.comment_id, g.id);
+  assert.equal(puts(r).length, 1);
+});
+
+test('ledger CLI: an unreadable #273 is an evaluator error, never an empty #273, and nothing merges', () => {
+  const g = grantComment();
+  for (const mode of ['--grant-only', '--merge']) {
+    const r = run(scenario([[g]], { unreadable_issues: [273] }), [mode]);
+    assert.ok(r.trace, r.stderr);
+    assert.equal(puts(r).length, 0, mode);
+    assert.equal(readsOf(r, 273).length >= 1, true, `${mode} must ask for #273`);
+    assert.equal(r.code, 2, `${mode}: ${r.stdout}${r.stderr}`);
+  }
+});
+
+test('ledger CLI: a ChatGPT review cited on #273 is fetched; one cited on another issue is not', () => {
+  const g = grantComment();
+  const chatgpt = (issue, id) => [
+    '    - provider: chatgpt',
+    '      reviewer: chatgpt',
+    `      reviewed_head: ${HEAD}`,
+    '      outcome: PASS',
+    '      reason: null',
+    '      unresolved_substantive_findings: []',
+    '      dispositioned_findings: []',
+    `      evidence_location: https://github.com/${REPO}/issues/${issue}#issuecomment-${id}`,
+    '',
+  ].join('\n');
+  const s = scenario([[g], [g]], { ret: ret('ACCEPT_FOR_ADMISSION') + chatgpt(273, 5550001) + chatgpt(999, 5550002) });
+  const r = run(s, ['--merge']);
+  assert.ok(r.trace, r.stderr);
+  const fetched = r.trace.filter((q) => q.method === 'GET' && /\/issues\/comments\/\d+$/.test(q.path)).map((q) => q.path);
+  assert.ok(fetched.includes(`/repos/${REPO}/issues/comments/5550001`), `the #273 review is fetched: ${JSON.stringify(fetched)}`);
+  assert.ok(!fetched.includes(`/repos/${REPO}/issues/comments/5550002`), 'a review cited outside the ledger is not fetched');
+});
+
+test('ledger CLI guard: an edited allowlisted comment on #273 still fails the fold closed', () => {
+  const g = grantComment();
+  const edited = { ...grantComment({}, onActive), body: 'prose, edited later', updated_at: '2030-01-01T00:00:00Z' };
+  const r = run(scenario([[g]], ledger([g], [edited])), ['--grant-only']);
+  assert.ok(r.trace, r.stderr);
+  assert.equal(puts(r).length, 0);
+  assert.equal(r.out.eligible, false);
+  assert.equal(r.out.detail.reason, 'merge_grant_authority_unverified', JSON.stringify(r.out));
+});

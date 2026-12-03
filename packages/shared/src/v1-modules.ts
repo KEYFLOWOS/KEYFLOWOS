@@ -96,8 +96,25 @@ export interface V1HiddenModule {
    * keeps (review SEC-V61-3), so a new tool is classified before KEY-TOOL-DOMAIN-HIDE reads this.
    */
   readonly keyTools: readonly string[];
+  /**
+   * What a business that already has rows in the module keeps (KEY-TOOL-DOMAIN-HIDE; RND-I-KEY-SURFACE I-2).
+   * `read` (the default): its read tools, its writes stay withheld. `read-write`: the whole module, as D-263 rules
+   * for the store. Read by `v1ModuleSight`, so no code names a module to decide this.
+   */
+  readonly legacyAccess?: V1LegacyAccess;
+  /**
+   * The business setting that turns the module on for one business (`metaData` key, read through the business's
+   * own settings). Set on a `hide-advanced` module: the Advanced CRM switch (D-150). Read by `v1ModuleSight`.
+   */
+  readonly switch?: V1ModuleSwitch;
   readonly note?: string;
 }
+
+/** What a business with legacy rows in a hidden module keeps (see `V1HiddenModule.legacyAccess`). */
+export type V1LegacyAccess = 'read' | 'read-write';
+
+/** A business setting that turns a hidden module on (see `V1HiddenModule.switch`). */
+export type V1ModuleSwitch = 'advancedCrm';
 
 const HIDE = 'D-152';
 
@@ -108,6 +125,7 @@ export const V1_HIDDEN_MODULES = [
     label: 'Deals board and Companies (Advanced CRM)',
     treatment: 'hide-advanced',
     rulings: [HIDE, 'D-150'],
+    switch: 'advancedCrm',
     routes: ['/app/crm/deals', '/app/crm/accounts'],
     tables: [
       { name: 'deals', table: 'deals', businessColumn: 'business_id', softDeleteColumn: 'deleted_at' },
@@ -343,6 +361,7 @@ export const V1_HIDDEN_MODULES = [
     routes: [],
     tables: [{ name: 'orders', table: 'marketplace_orders', businessColumn: 'business_id' }],
     keyTools: [],
+    legacyAccess: 'read-write',
     note:
       'WEDGE-HIDE-STORE (D-263): a business that has taken a store order or a quick sale (both are marketplace_orders ' +
       'rows; a quick sale\'s number starts QS-) keeps selling online, read and write; any other business is not offered ' +
@@ -888,4 +907,36 @@ export function v1HiddenModuleForPath(path: string): V1HiddenModule | undefined 
     }
   }
   return best?.module;
+}
+
+/**
+ * How much of a hidden module one business sees (KEY-TOOL-DOMAIN-HIDE; RND-I-KEY-SURFACE section 4, D-388):
+ *   - `full`: the module's `switch` is on in the business's own settings, or the business has legacy rows and the
+ *     module's `legacyAccess` is `read-write`;
+ *   - `read`: the business has legacy rows in it (`legacyKeys`, NAV-B-LEGACY-SERVER) and `legacyAccess` is `read`
+ *     (the default);
+ *   - `off`: anything else.
+ * It reads only the entry and the business's own records and settings: no module key and no business is named in
+ * code, so a module added to the list, or a switch added to an entry, is decided the same way.
+ */
+export type V1ModuleSightLevel = 'off' | 'read' | 'full';
+
+export interface V1ModuleSightInput {
+  /** The hidden-module keys the business already has rows in. */
+  readonly legacyKeys: ReadonlySet<string> | readonly string[];
+  /** The business's own settings (`Business.metaData`); only a `switch` key that is exactly `true` turns a module on. */
+  readonly settings?: Readonly<Record<string, unknown>> | null;
+}
+
+export function v1ModuleSight(
+  module: Pick<V1HiddenModule, 'key' | 'legacyAccess' | 'switch'>,
+  input: V1ModuleSightInput,
+): V1ModuleSightLevel {
+  if (module.switch && input.settings && input.settings[module.switch] === true) return 'full';
+  const legacy = input.legacyKeys;
+  const hasLegacy = Array.isArray(legacy)
+    ? (legacy as readonly string[]).includes(module.key)
+    : (legacy as ReadonlySet<string>).has(module.key);
+  if (!hasLegacy) return 'off';
+  return module.legacyAccess === 'read-write' ? 'full' : 'read';
 }

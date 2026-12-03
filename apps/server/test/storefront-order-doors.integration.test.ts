@@ -238,6 +238,16 @@
  *           kept); a closed spelling ('Shipped') is still 400 on both routes
  *           with nothing written (control)
  *
+ * CHECKOUT-GETTING-PAID review repair (CGP correctness CR-1, CR-2; OQ-JRN-03 "every method off", recommended
+ * default):
+ *
+ *   CGP-01  a storefront checkout with no method for a store offering nothing for the cart's currency (cash off,
+ *           bank transfer off, its WiPay pair not taking USD) is refused 400 PAYMENT_METHOD_NOT_OFFERED before the
+ *           order is written: no order, no retry slot, no store_order.created (RED at 9a0f20c5c: 201, an order
+ *           nobody can pay); control: the same store with Cash on takes the no-method order
+ *   CGP-02  a BANK_TRANSFER storefront order is completed offline by the owner: 201, one PAID invoice, as CASH
+ *           (green at 9a0f20c5c on the server, pinned; the web half is CR-1)
+ *
  * Fixtures: prefix `v87c_` (registered in test/helpers/fixture-prefixes.json);
  * hard-deleted by raw SQL (patterns built by sqlLikePrefix) in dependency order
  * in beforeAll and afterAll; no $transaction wrapping.
@@ -2022,4 +2032,52 @@ describe('W11-ORDER-CANCEL-RELEASE review repairs (SEC-W11OCR-1, OCR-COR-1): a s
       events: [],
     });
   }, 60_000);
+});
+
+describe('CHECKOUT-GETTING-PAID review repair: every method off, and bank transfer completed offline (CGP CR-1, CR-2)', () => {
+  /** Sets a business's settings for one test and puts them back after it. */
+  async function withMeta(businessId: string, patch: Record<string, unknown>): Promise<void> {
+    const metaData = (await db.business.findUnique({ where: { id: businessId }, select: { metaData: true } })).metaData;
+    onTestFinished(async () => {
+      await db.business.update({ where: { id: businessId }, data: { metaData: metaData ?? {} } });
+    });
+    await db.business.update({ where: { id: businessId }, data: { metaData: { ...(metaData ?? {}), ...patch } } });
+  }
+
+  it('CGP-01 RED-BEFORE: a no-method checkout of a store offering nothing for the cart is refused 400 PAYMENT_METHOD_NOT_OFFERED before the order is written; control: with Cash on it is an order', async () => {
+    await withMeta(ID.bizUsd, { cashEnabled: false, bankTransferEnabled: false });
+    const before = await counts(ID.bizUsd);
+    seen = [];
+    const body = { items: [{ productId: ID.prodUsd, quantity: QUANTITY }], customer: { name: 'Vee EightySeven', email: CUSTOMER_EMAIL } };
+    for (const extra of [{}, { idempotencyKey: `${P}key_cgp01` }, { idempotencyKey: `${P}key_cgp01` }]) {
+      await clearRateLimits();
+      const res = await checkout(SLUG.usd, { ...body, ...extra });
+      // At 9a0f20c5c: 201, an UNPAID order with no method the customer could pay by.
+      expect(res.status, JSON.stringify(res.body)).toBe(400);
+      expect(res.body.code).toBe('PAYMENT_METHOD_NOT_OFFERED');
+      expect(JSON.stringify(res.body)).not.toContain(WIPAY_KEY);
+    }
+    await settle();
+    expect(await counts(ID.bizUsd), 'no order, no retry slot').toEqual(before);
+    expect(storeEvents(), 'no store_order.created').toEqual([]);
+
+    // Control: Cash on, the same no-method checkout is an order.
+    await db.business.update({ where: { id: ID.bizUsd }, data: { metaData: { wipayApiKey: WIPAY_KEY, wipayAccountNumber: WIPAY_ACCOUNT, cashEnabled: true } } });
+    await clearRateLimits();
+    const placed = await checkout(SLUG.usd, body);
+    expect(placed.status, JSON.stringify(placed.body)).toBe(201);
+    await settle();
+  });
+
+  it('CGP-02: a BANK_TRANSFER storefront order is completed offline by the owner: one PAID invoice, as a CASH order', async () => {
+    await withMeta(ID.bizNoWipay, { cashEnabled: false, bankTransferEnabled: true, bankName: `${P}Bank`, bankAccountNumber: '000111222' });
+    const order = await placeOrder('BANK_TRANSFER', ID.bizNoWipay, ID.prodNoWipay);
+    const stored = await db.marketplaceOrder.findUnique({ where: { id: order.id } });
+    expect(`${stored.paymentMethod}/${stored.paymentStatus}`).toBe('BANK_TRANSFER/UNPAID');
+    const completed = await completeOffline(ID.owner, order.id, ID.bizNoWipay);
+    await settle();
+    expect(completed.status, JSON.stringify(completed.body)).toBe(201);
+    expect(completed.body.paymentStatus).toBe('PAID');
+    await expectOnePaidInvoice(order, ID.bizNoWipay);
+  });
 });

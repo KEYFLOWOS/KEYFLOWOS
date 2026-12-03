@@ -8,7 +8,8 @@
  * READY_TO_MERGE, nothing on the merge path read a grant, and the draft flag
  * was the only thing between an accepted record and the automated merge.
  *
- * Pure: no I/O, no clock. Every consumer gives it the raw issue #80 comments
+ * Pure: no I/O, no clock. Every consumer gives it the raw control-room comments
+ * (every ledger issue: the archived #80 and the active #273)
  * of the target repository and the exact target, and gets the same answer:
  *   - lib/admission.mjs evaluateAdmission() (both snapshots of the merger);
  *   - lib/admission.mjs recheckBeforeMerge(), through the grant it returns;
@@ -88,21 +89,23 @@
  *     blank health is absent, and only a health present and outside
  *     GREEN/YELLOW/RED is rejected. Its comment URL and any body
  *     `repository:` field are not release conditions, as in the fold; the
- *     caller supplies only the target repository's issue #80;
+ *     caller supplies only the target repository's control-room ledger issues;
  *   - a global READY_TO_MERGE projection is not required, and not read.
  *
  * Fail closed: an unobserved, edited, edit-unknown or unordered collection
  * (collectAuthority), an incomplete target, or a grant whose provenance is not
- * the target repository's control issue, never grants.
+ * an issue of the target repository's control-room ledger, never grants. The
+ * ledger (scripts/agent-control/control-room.json, V1-FU-LEDGER-273) lists the
+ * archived #80 and the active #273; the comments given are all of theirs.
  *
  * Limits, stated rather than claimed away: a grant read immediately before a
- * SHA-pinned merge call is not atomic with a later #80 comment; a revocation
+ * SHA-pinned merge call is not atomic with a later control-room comment; a revocation
  * posted in that window is seen only by the next evaluation. Every authority
  * comment comes from one shared account, so the allowlist attests the
  * account, not which agent wrote the words.
  */
 
-import { CONTROL_ISSUE } from './events.mjs';
+import { LEDGER_ISSUES, issueOfCommentUrl, isLedgerIssue } from './control-room.mjs';
 import { collectAuthority, envelopeField } from './control-envelope.mjs';
 import { readEffect } from './authority-effects.mjs';
 
@@ -176,12 +179,18 @@ function mayConcern(entry, t) {
   });
 }
 
-/** Whether the comment is on the target repository's control issue. */
-function onTargetIssue(entry, repository) {
+/**
+ * Whether the comment is on an issue of the target repository's control-room
+ * ledger, and on no other issue or pull request. The REST API form carries no
+ * issue number; it is accepted as before, because the collector reads the
+ * ledger issues and nothing else.
+ */
+function onLedgerIssue(entry, repository, ledger) {
   const url = String(entry.url || '');
-  const browser = `https://github.com/${repository}/issues/${CONTROL_ISSUE}#issuecomment-${entry.comment_id}`;
+  const issue = issueOfCommentUrl(url, repository);
+  const browser = issue !== null && isLedgerIssue(issue, ledger) && url.endsWith(`#issuecomment-${entry.comment_id}`);
   const api = `https://api.github.com/repos/${repository}/issues/comments/${entry.comment_id}`;
-  return url === browser || url === api;
+  return browser || url === api;
 }
 
 const field = (entry, key) => envelopeField(entry.envelope, key);
@@ -261,9 +270,10 @@ function bindingProblems(entry, t) {
 }
 
 /**
- * @param {Array|null} comments raw issue #80 comments of the target repository (REST or gh shape)
+ * @param {Array|null} comments raw comments of every control-room ledger issue of the target repository (REST or gh shape)
  * @param {object} target {repository, pr_number, packet_id, implementation_branch, source_head, pr_head, base_sha}
- * @param {object} [options] {authors} allowlist override, as collectAuthority takes it
+ * @param {object} [options] {authors} allowlist override, as collectAuthority takes it; {ledger} the
+ *   control-room issues a grant may be on (default: control-room.json)
  * @returns {{granted: boolean, reason: string, detail: any, grant: object|null}}
  */
 export function evaluateMergeGrant(comments, target, options = {}) {
@@ -273,7 +283,7 @@ export function evaluateMergeGrant(comments, target, options = {}) {
   const authority = collectAuthority(comments, options.authors ? { authors: options.authors } : {});
   if (!authority.verified) return deny(GRANT_REASONS.AUTHORITY_UNVERIFIED, { code: authority.code, reason: authority.reason });
 
-  // candidates are in #80 order, valid and malformed together.
+  // candidates are in control-room order (created_at, then id), valid and malformed together.
   const ordered = authority.candidates;
   const valid = ordered.filter((e) => e.problems.length === 0);
   const about = valid.filter((e) => concerns(e, t));
@@ -295,7 +305,7 @@ export function evaluateMergeGrant(comments, target, options = {}) {
 
   const binding = bindingProblems(newest, t);
   if (binding.length) return deny(GRANT_REASONS.BINDING_MISMATCH, { message_id: newest.message_id, comment_id: newest.comment_id, problems: binding });
-  if (!onTargetIssue(newest, t.repository)) {
+  if (!onLedgerIssue(newest, t.repository, options.ledger ?? LEDGER_ISSUES)) {
     return deny(GRANT_REASONS.PROVENANCE, { message_id: newest.message_id, comment_id: newest.comment_id, url: newest.url ?? null });
   }
 

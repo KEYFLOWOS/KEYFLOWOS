@@ -4,6 +4,10 @@ import { keyMemberMenuScopes, keyMemberToolScopes } from './plan-step-authority'
 import { assertMayRunGraphAction, graphActionExtraScopes, graphActionRequirement } from './graph-actions.controller';
 import { CANONICAL_MODULE_TOOLS, EXTRA_SCOPED_GOVERNED_TOOLS, GOVERNED_UNGRANTED } from '../structure/job-role-policy.service';
 import { FLOW_TOOLS } from './flow-tool-registry';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 /**
  * PR195-KEY-GATES (review findings SEC-P195BW-3, SEC-P195BW-5, CRR-P195BD-2): a member driving KEY (their own
@@ -116,6 +120,7 @@ function orchestratorFor() {
     listAccounts: vi.fn(async () => [{ id: 'fa_1', name: 'Operating', currentBalance: 12345 }]),
   };
   const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
     prisma,
     logger: quiet,
     governance: { getToolTier: () => 2 },

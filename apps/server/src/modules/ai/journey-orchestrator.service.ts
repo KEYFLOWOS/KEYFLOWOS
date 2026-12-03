@@ -6,6 +6,7 @@ import { AiOversightService } from './ai-oversight.service';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { RoleEngineService, BusinessRole } from './role-engine.service';
 import { getTemplatesForEvent, JourneyTemplate, JourneyStep } from './journey-templates';
+import { resolveKeyToolSight } from './key-tool-sight';
 
 export interface JourneyExecutionResult {
   journeyInstanceId: string;
@@ -61,6 +62,14 @@ export class JourneyOrchestratorService implements OnModuleInit {
     return results;
   }
 
+  /** The business's KEY tool sight (key-tool-sight.ts), read when a journey starts. */
+  private resolveToolSight(businessId: string) {
+    return resolveKeyToolSight(this.prisma, businessId, {
+      onReadFailure: (part, error) =>
+        this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    });
+  }
+
   async executeJourney(
     businessId: string,
     template: JourneyTemplate,
@@ -94,10 +103,14 @@ export class JourneyOrchestratorService implements OnModuleInit {
     const previousResults: Record<string, any>[] = [];
     const stepStates: Array<{ stepIndex: number; status: string; result?: any; error?: string }> = [];
 
+    // KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-5): a step whose tool this business does not see (or a v1 removal)
+    // is skipped here, so no plan step is stored for it.
+    const toolSight = await this.resolveToolSight(businessId);
     for (let i = 0; i < template.steps.length; i++) {
       const step = template.steps[i];
-      const shouldRun = this.shouldExecuteStep(step, boundPayload, previousResults);
-      stepStates.push({ stepIndex: i, status: shouldRun ? 'pending' : 'skipped' });
+      const sightRefusal = toolSight.refusal(step.toolName);
+      const shouldRun = !sightRefusal && this.shouldExecuteStep(step, boundPayload, previousResults);
+      stepStates.push(sightRefusal ? { stepIndex: i, status: 'skipped', error: sightRefusal } : { stepIndex: i, status: shouldRun ? 'pending' : 'skipped' });
       if (!shouldRun) {
         previousResults.push({ skipped: true, stepIndex: i });
       }

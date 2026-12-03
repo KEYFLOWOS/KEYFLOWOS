@@ -43,6 +43,29 @@ import 'reflect-metadata';
 import path from 'path';
 import { config as loadEnv } from 'dotenv';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+
+/*
+ * D-399 (KEY-TOOL-DOMAIN-HIDE). The tools below belong to modules v1 hides (packages/shared/src/v1-modules.ts): a
+ * business with no rows in such a module does not see it, and one that holds its rows sees it read-only, so KEY now
+ * refuses these tools (or their writes) for every business in v1. This suite proves the plan and monitor authority
+ * rules these tools meet, below that sight, so here the business sees those modules whole: the mock replaces only
+ * v1ModuleSight's answer for the modules that hold these tools, and every reader of the sight still resolves it from
+ * the business as it does live. Rows alone would not do it (they give read only). What v1 itself does is
+ * test/key-v1-domain-hide.integration.test.ts's.
+ */
+const d399SeenWhole = vi.hoisted(() => [
+  'call_create_task',
+  'helpdesk_create_ticket',
+]);
+vi.mock('@keyflow/shared', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@keyflow/shared')>();
+  const whole = new Set<string>(actual.V1_HIDDEN_MODULES.filter((m) => m.keyTools.some((t) => d399SeenWhole.includes(t))).map((m) => m.key));
+  return {
+    ...actual,
+    v1ModuleSight: (...args: Parameters<typeof actual.v1ModuleSight>) =>
+      whole.has(args[0].key) ? 'full' : actual.v1ModuleSight(...args),
+  };
+});
 import { ForbiddenException, HttpException, Logger } from '@nestjs/common';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 

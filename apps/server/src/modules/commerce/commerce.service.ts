@@ -18,7 +18,8 @@ import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { CommerceStatsService } from './commerce-stats.service';
 import { CREDITED_STATUSES, InvoiceWorkflowService, InvoiceStatus, appliedCreditsOf, balanceOfStoredRows, computeBalance, creditAwareBalance, isCreditAwareShareableInvoiceStatus, isLegalTransition, ownTenantPayments, roundMoney } from './invoice-workflow.service';
 import { visibleVatNumber } from './invoice-email.types';
-import { computeDocumentAmounts, fromCents, lineAmount, moneyEquals, overpaidMoney, percentOf, remainingMoney, subtractMoney, sumMoney, toCents } from './money';
+import { computeDocumentAmounts, fromCents, lineAmount, moneyEquals, overpaidMoney, remainingMoney, subtractMoney, sumMoney, toCents } from './money';
+import { computeServiceDeposit as computeServiceDepositRule } from './service-deposit';
 import { CatalogService } from '../catalog/catalog.service';
 import { PublicEventsService } from '../public-events/public-events.service';
 import { RevenuePostingService } from '../finance/revenue-posting.service';
@@ -681,21 +682,11 @@ export class CommerceService {
 
   /**
    * Compute the deposit amount for a service using its deposit config.
-   * Returns 0 when deposit is not required or value is invalid.
+   * Returns 0 when deposit is not required or value is invalid. The rule lives in ./service-deposit, which the
+   * public booking page's depositDue reads too (PUBLIC-BOOKING-SERVICE-INFO).
    */
   computeServiceDeposit(service: Pick<Service, 'price'> & { depositRequired?: boolean | null; depositType?: string | null; depositValue?: number | null }): number {
-    if (!service.depositRequired) return 0;
-    const value = service.depositValue ?? 0;
-    if (value <= 0) return 0;
-    if (service.depositType === 'PERCENT') {
-      const pct = Math.min(Math.max(value, 0), 100);
-      // V1-22: exact, rounded to cents (the float form read 10.05 x 10% as 1.00).
-      return percentOf(service.price, pct);
-    }
-    if (service.depositType === 'FIXED') {
-      return Math.min(value, service.price);
-    }
-    return 0;
+    return computeServiceDepositRule(service);
   }
 
   // R0-D3: invalid input is a 400, not a 500. A plain Error here reached the
@@ -6237,6 +6228,42 @@ export class CommerceService {
     return this.prisma.client.paymentLink.create({
       data: { invoiceId, businessId, token: CommerceService.newPaymentLinkToken(), expiresAt: expiresAt ?? null },
     });
+  }
+
+  /**
+   * V1-INVOICE-SHARE-DOORS (FU-L-062; RND-D 3.8, journey E7): the receipt
+   * link of a PAID invoice. The invoice's newest live link is handed out
+   * again (a live legacy cuid token is rotated first, as every hand-out does:
+   * reissueLink); only when it has none is one written, with no expiry. A
+   * link of a PAID invoice is not a pay link: the token pay routes refuse PAID
+   * (recordPublicPaymentIntent 409, the payments gate assertInvoicePayable),
+   * so D-256 holds; the customer's /public/invoice/<token> opens the receipt.
+   * It takes no money only while the invoice stays PAID: a refund that
+   * reopens it (PARTIALLY_PAID, or SENT once all is refunded) makes the same
+   * token payable for the balance, as the invoice's older pay link would be.
+   * Every other status is a 409 naming the status alone (a pay link is
+   * issuePaymentLink's); an unknown, deleted or other tenant's id the 404 of
+   * an unknown one. The answer is the token and its expiry, no row ids.
+   */
+  async issueReceiptLink(invoiceId: string, businessId: string): Promise<{ token: string; expiresAt: Date | null }> {
+    const invoice = await this.prisma.client.invoice.findFirst({
+      where: { id: invoiceId, businessId, deletedAt: null },
+      select: { status: true },
+    });
+    if (!invoice) throw new NotFoundException('Invoice not found');
+    if (invoice.status !== 'PAID') {
+      throw new ConflictException(`A receipt link is only issued for a paid invoice; this invoice is ${invoice.status}`);
+    }
+    const existing = await this.prisma.client.paymentLink.findFirst({
+      where: { invoiceId, businessId, ...CommerceService.liveLinkWhere() },
+      orderBy: { createdAt: 'desc' },
+    });
+    const link = existing
+      ? await this.reissueLink(existing)
+      : await this.prisma.client.paymentLink.create({
+          data: { invoiceId, businessId, token: CommerceService.newPaymentLinkToken(), expiresAt: null },
+        });
+    return { token: link.token, expiresAt: link.expiresAt };
   }
 
   /** A link that may still be handed to a customer: active and not past its expiry. */

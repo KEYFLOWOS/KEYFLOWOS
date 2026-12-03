@@ -1,5 +1,7 @@
 // Thin git readers shared by status.mjs and bundle.mjs. Local git only: no network.
 import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 
@@ -70,4 +72,22 @@ export function unmergedPacketBranches(root, ref) {
 /** Set of every file path in the tree at `ref`. */
 export function treeFiles(root, ref) {
   return new Set(git(['ls-tree', '-r', '--name-only', ref], root).split('\n').filter(Boolean));
+}
+
+/**
+ * Paths whose working-tree copy differs from the copy at `ref`, ignoring CRLF against LF; absent on one side counts
+ * as different, absent on both does not.
+ * Each entry is { path, atRef, inTree }, the last two 'absent' or 'present'.
+ */
+export function treeRefMismatches(root, ref, paths) {
+  const out = [];
+  for (const p of paths) {
+    const atRef = tryShow(root, ref, p);
+    const file = join(root, p);
+    const inTree = existsSync(file) ? readFileSync(file, 'utf8') : null;
+    // A core.autocrlf=true checkout holds CRLF where git stores LF: line endings alone are not a difference.
+    const lf = (t) => (t === null ? null : t.replace(/\r\n/g, '\n'));
+    if (lf(atRef) !== lf(inTree)) out.push({ path: p, atRef: atRef === null ? 'absent' : 'present', inTree: inTree === null ? 'absent' : 'present' });
+  }
+  return out;
 }

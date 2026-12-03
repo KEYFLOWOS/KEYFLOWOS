@@ -1571,15 +1571,21 @@ describe('W11-GOOGLE-STATEMENT-SOURCE-OWNER: setting up and running a bank-state
       expect(statementGmail.searchMessages).not.toHaveBeenCalled();
       expect(statementDrive.listFiles).not.toHaveBeenCalled();
 
-      // Controls: the Pro Auto monitor run for the owner (D-93) sweeps Gmail, the co-owner's chat turn Drive.
+      // Controls: the Pro Auto monitor run for the owner (D-93) and the co-owner's chat turn sweep Gmail.
       const monitor = await flow.executeToolAction(ID.biz, 'reconcile_sweep_statements', { accountId, source: 'gmail' }, { surface: 'PRO_AUTO_MONITOR', onBehalfOfUserId: ID.owner });
       expect(monitor).toEqual({ imported: 0, filesConsidered: 0, skipped: 0, errors: [] });
       expect(statementGmail.searchMessages).toHaveBeenCalledTimes(1);
       expect(statementGmail.searchMessages).toHaveBeenCalledWith(ID.biz, expect.stringContaining(`from:${ID.biz}-bank@test.local`), 25);
-      const coOwner = await flow.executeToolAction(ID.biz, 'reconcile_sweep_statements', { accountId, source: 'drive' }, { surface: 'CHAT', principalUserId: ID.coOwner });
+      const coOwner = await flow.executeToolAction(ID.biz, 'reconcile_sweep_statements', { accountId, source: 'gmail' }, { surface: 'CHAT', principalUserId: ID.coOwner });
       expect(coOwner).toEqual({ imported: 0, filesConsidered: 0, skipped: 0, errors: [] });
-      expect(statementDrive.listFiles).toHaveBeenCalledTimes(1);
-      expect(statementDrive.listFiles).toHaveBeenCalledWith(ID.biz, expect.objectContaining({ folderId: `${ID.biz}-statement-folder` }));
+      expect(statementGmail.searchMessages).toHaveBeenCalledTimes(2);
+      expect(statementGmail.searchMessages).toHaveBeenLastCalledWith(ID.biz, expect.stringContaining(`from:${ID.biz}-bank@test.local`), 25);
+      // D-399 (KEY-TOOL-DOMAIN-HIDE): a Drive sweep is refused on KEY in v1 for every business and member (Drive is
+      // deferred), the owner rule never reached: refused before StatementSourceService is resolved, Drive never read.
+      await expect(
+        flow.executeToolAction(ID.biz, 'reconcile_sweep_statements', { accountId, source: 'drive' }, { surface: 'CHAT', principalUserId: ID.coOwner }),
+      ).rejects.toThrow(/not available in this version/);
+      expect(statementDrive.listFiles).not.toHaveBeenCalled();
       expect(resolved).toEqual([StatementSourceService, StatementSourceService]);
 
       // Reading the source configuration stays a member's (D-132 covers setting up and running a sweep).

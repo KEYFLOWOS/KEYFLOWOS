@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-docs-p23"
+reviewed_head: "cedbe0200dbbccf3d19b828d3abdcd0b60874238"
+control_room_issue: 273
+packets:
+  - "V1-DOCS-P23"
+return_comments:
+  - 7382028470
+reviews:
+  - reviewer_id: "claude-wave-p23-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "cedbe0200dbbccf3d19b828d3abdcd0b60874238"
+  - reviewer_id: "claude-wave-p23-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "cedbe0200dbbccf3d19b828d3abdcd0b60874238"

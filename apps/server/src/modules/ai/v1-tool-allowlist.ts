@@ -16,11 +16,19 @@
  *       3. Owner-only dotted cortex stub tools (`cortex.send_email`,
  *          `cortex.send_message`, `cortex.generate_report` and bare aliases; D-119)
  *   - Hidden-module domain families are classified here via `v1ToolModuleFamily`
- *     but are NOT yet hidden here: `KEY-TOOL-DOMAIN-HIDE` applies per-business
- *     legacy-list gating on top of this classifier so businesses with legacy
- *     records keep their read tools.
+ *     and applied per business by `v1ToolSightRefusal` (KEY-TOOL-DOMAIN-HIDE,
+ *     RND-I-KEY-SURFACE packet 1; D-152, D-150, D-263, D-388): the module's sight
+ *     for the business (`v1ModuleSight` in `packages/shared/src/v1-modules.ts`,
+ *     from its legacy rows and its own settings) decides. `off` refuses every
+ *     tool of the module, `read` keeps the tools the registry declares
+ *     `effectClass: 'READ'`, `full` keeps them all. The per-business answer is
+ *     resolved by `key-tool-sight.ts`; this file stays pure.
+ *   - Argument gates (`v1ToolArgumentRefusalReason`, review SEC-V61-3): a v1
+ *     core tool whose arguments reach a hidden module is refused for those
+ *     arguments.
  */
-import { V1_HIDDEN_MODULES, type V1HiddenModuleKey } from '@keyflow/shared';
+import { V1_HIDDEN_MODULES, type V1HiddenModule, type V1HiddenModuleKey, type V1ModuleSightLevel } from '@keyflow/shared';
+import { getToolByName } from './flow-tool-registry';
 
 export const V1_TOOL_UNAVAILABLE_MESSAGE = 'not available in this version';
 
@@ -181,6 +189,42 @@ const HIDDEN_TOOL_TO_MODULE: ReadonlyMap<string, V1HiddenModuleKey> = (() => {
   return map;
 })();
 
+const HIDDEN_TOOL_TO_MODULE_ENTRY: ReadonlyMap<string, V1HiddenModule> = (() => {
+  const map = new Map<string, V1HiddenModule>();
+  for (const mod of V1_HIDDEN_MODULES as readonly V1HiddenModule[]) {
+    for (const tool of mod.keyTools) {
+      map.set(tool, mod);
+    }
+  }
+  return map;
+})();
+
+/** The hidden module whose `keyTools` list `toolName`, or null (a v1 core tool, a dotted cortex tool, unknown). */
+export function v1HiddenModuleForTool(toolName: string): V1HiddenModule | null {
+  const normalized = typeof toolName === 'string' ? toolName.trim().toLowerCase() : '';
+  if (!normalized) return null;
+  return HIDDEN_TOOL_TO_MODULE_ENTRY.get(normalized) ?? null;
+}
+
+/**
+ * The hidden module whose `tables` hold `table` (a Postgres table name, the Prisma model's @@map), or null. For a v1
+ * core tool that also reads a hidden module's rows (an argument gate or a projection), so the code names the table it
+ * reads and the list says which module that is.
+ */
+export function v1HiddenModuleForTable(table: string): V1HiddenModule | null {
+  for (const mod of V1_HIDDEN_MODULES as readonly V1HiddenModule[]) {
+    if (mod.tables.some((t) => t.table === table)) return mod;
+  }
+  return null;
+}
+
+/** Whether the FLOW registry declares `toolName` a read (`effectClass: 'READ'`, RR-TOOL-EFFECT-CLASS). */
+export function isFlowToolReadOnly(toolName: string): boolean {
+  const normalized = typeof toolName === 'string' ? toolName.trim().toLowerCase() : '';
+  if (!normalized) return false;
+  return getToolByName(normalized)?.effectClass === 'READ';
+}
+
 /**
  * Classifies a FLOW tool into its canonical module family from
  * `packages/shared/src/v1-modules.ts` (`V1_HIDDEN_MODULES` key), `'v1_core'`
@@ -214,6 +258,62 @@ export function v1ToolRefusalReason(toolName: string): string | null {
 /** Whether `toolName` is allowed on the v1 allowlist (not unconditionally disabled). */
 export function isToolAllowedInV1(toolName: string): boolean {
   return v1ToolRefusalReason(toolName) === null;
+}
+
+/**
+ * Argument gates for v1 core tools that can reach a hidden module (USAGE-COUNT-SCRIPT review SEC-V61-3), refused for
+ * every business whatever its sight:
+ *   - `people_assign_task` assigning a `ProjectTask` (a write into `projects`, which keeps no write in v1);
+ *   - `reconcile_connect_statement_source` connecting a Google Drive folder (a non-empty `driveFolderId`; `''`
+ *     disconnects and stays allowed) and `reconcile_sweep_statements` with `source: 'drive'` (Drive is deferred).
+ */
+export function v1ToolArgumentRefusalReason(toolName: string, args?: unknown): string | null {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) return null;
+  const normalized = typeof toolName === 'string' ? toolName.trim().toLowerCase() : '';
+  const obj = args as Record<string, unknown>;
+
+  if (normalized === 'people_assign_task') {
+    const taskType = ownProp(obj, 'taskType');
+    return typeof taskType === 'string' && taskType.trim().toLowerCase() === 'projecttask' ? V1_TOOL_UNAVAILABLE_MESSAGE : null;
+  }
+  if (normalized === 'reconcile_connect_statement_source') {
+    const driveFolderId = ownProp(obj, 'driveFolderId');
+    return driveFolderId !== undefined && driveFolderId !== null && String(driveFolderId).trim() !== ''
+      ? V1_TOOL_UNAVAILABLE_MESSAGE
+      : null;
+  }
+  if (normalized === 'reconcile_sweep_statements') {
+    const source = ownProp(obj, 'source');
+    return typeof source === 'string' && source.trim().toLowerCase() === 'drive' ? V1_TOOL_UNAVAILABLE_MESSAGE : null;
+  }
+  return null;
+}
+
+/** One business's sight of each hidden module (`v1ModuleSight`), as `key-tool-sight.ts` resolves it. */
+export type V1ModuleSightOf = (module: V1HiddenModule) => V1ModuleSightLevel;
+
+/**
+ * KEY-TOOL-DOMAIN-HIDE: why `toolName` (with `args`) is not available to a business whose module sight is `sightOf`,
+ * or null. In order: the unconditional v1 removals, the argument gates, then the tool's hidden module (`off` refuses,
+ * `read` keeps declared reads only, `full` keeps all). A tool in no hidden module (v1 core, or a dotted cortex tool,
+ * which KEY-CORTEX-TOOL-SIGHT classifies) is not refused here.
+ */
+export function v1ToolSightRefusal(toolName: string, sightOf: V1ModuleSightOf, args?: unknown): string | null {
+  const unconditional = v1ToolRefusalReason(toolName);
+  if (unconditional) return unconditional;
+  const argRefusal = v1ToolArgumentRefusalReason(toolName, args);
+  if (argRefusal) return argRefusal;
+  const module = v1HiddenModuleForTool(toolName);
+  if (!module) return null;
+  const level = sightOf(module);
+  if (level === 'full') return null;
+  if (level === 'read' && isFlowToolReadOnly(toolName)) return null;
+  return V1_TOOL_UNAVAILABLE_MESSAGE;
+}
+
+/** Whether `toolName` needs a business's sight to be judged (it belongs to a hidden module). */
+export function v1ToolNeedsSight(toolName: string): boolean {
+  return v1HiddenModuleForTool(toolName) !== null;
 }
 
 const V1_WRAPPER_TOOLS: ReadonlySet<string> = new Set([
@@ -272,9 +372,14 @@ export function v1ToolRefusalReasonForInvocation(
   payload?: unknown,
   maxDepth = 6,
   maxNodes = 24,
+  /**
+   * KEY-TOOL-DOMAIN-HIDE: the per-name check applied to every name the walk finds. Defaults to the unconditional
+   * v1 removals; a proposal or plan-step writer passes its business's sight (`KeyToolSight.refusal`).
+   */
+  nameRefusal: (name: string) => string | null = v1ToolRefusalReason,
 ): string | null {
   if (typeof toolOrActionName === 'string') {
-    const direct = v1ToolRefusalReason(toolOrActionName);
+    const direct = nameRefusal(toolOrActionName);
     if (direct) return direct;
   }
   if (!isTraversableObject(payload)) {
@@ -325,7 +430,7 @@ export function v1ToolRefusalReasonForInvocation(
 
     const toolNameVal = ownProp(obj, 'toolName');
     if (typeof toolNameVal === 'string' && toolNameVal.trim() !== '') {
-      const refusal = v1ToolRefusalReason(toolNameVal);
+      const refusal = nameRefusal(toolNameVal);
       if (refusal) return refusal;
       if (isWrapperToolName(toolNameVal)) {
         nodeInWrapper = true;
@@ -336,7 +441,7 @@ export function v1ToolRefusalReasonForInvocation(
     }
     const actionTypeVal = ownProp(obj, 'actionType');
     if (typeof actionTypeVal === 'string' && actionTypeVal.trim() !== '') {
-      const refusal = v1ToolRefusalReason(actionTypeVal);
+      const refusal = nameRefusal(actionTypeVal);
       if (refusal) return refusal;
       if (isWrapperToolName(actionTypeVal)) {
         nodeInWrapper = true;
@@ -353,7 +458,7 @@ export function v1ToolRefusalReasonForInvocation(
       for (const aliasKey of V1_WRAPPER_ALIAS_TOOL_KEYS) {
         const aliasVal = ownProp(obj, aliasKey);
         if (typeof aliasVal === 'string' && aliasVal.trim() !== '') {
-          const refusal = v1ToolRefusalReason(aliasVal);
+          const refusal = nameRefusal(aliasVal);
           if (refusal) return refusal;
           if (isWrapperToolName(aliasVal)) {
             explicitlyNamesWrapper = true;

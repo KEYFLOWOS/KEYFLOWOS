@@ -81,6 +81,14 @@ export const STATUS_PATCH_CENSUS: readonly StatusPatchCensusEntry[] = [
       'Operator task/command-item workflow label (reversible checklist state with no irreversible money or approval transition).',
   },
   {
+    file: 'apps/server/src/modules/commerce/dto/recurring-invoice.dto.ts',
+    dtoName: 'UpdateRecurringInvoiceDto',
+    fields: ['status'],
+    mode: 'FREE_LABEL',
+    reason:
+      'Live-v1 commerce recurring-invoice schedule PATCH (@RequireModuleScope revenue:write): writes input.status without a transition check (bypassing pause/resume/cancel commands), now limited to RECURRING_STATUSES by the DTO (RECURRING-SCHEDULE-CONTRACT, FU-L-079; it was the inline RecurringInvoiceController.update@Body row); non-OPEN per D-261/D-262 first-slice scope (strictly contracts + change orders OPEN) and flagged for follow-up hardening.',
+  },
+  {
     file: 'apps/server/src/modules/commerce/dto/update-invoice-status.dto.ts',
     dtoName: 'UpdateInvoiceStatusDto',
     fields: ['status'],
@@ -245,14 +253,6 @@ export const STATUS_PATCH_CENSUS: readonly StatusPatchCensusEntry[] = [
     mode: 'FREE_LABEL',
     reason:
       'Live-v1 unified calendar PATCH (@RequireModuleScope bookings:write): CalendarQueryService.patchEvent validates status against CALENDAR_EVENT_STATUSES and projects to source rows (bookings via withBookingSlotLock + assertBookingSlotFree, contact_task, project_task; read-only sources refused).',
-  },
-  {
-    file: 'apps/server/src/modules/commerce/recurring-invoice.controller.ts',
-    dtoName: 'RecurringInvoiceController.update@Body',
-    fields: ['status'],
-    mode: 'FREE_LABEL',
-    reason:
-      'Live-v1 commerce recurring-invoice schedule PATCH (@RequireModuleScope revenue:write): writes input.status unchecked (bypassing pause/resume/cancel commands); non-OPEN per D-261/D-262 first-slice scope (strictly contracts + change orders OPEN) and flagged for follow-up hardening.',
   },
   {
     file: 'apps/server/src/modules/community/community.controller.ts',
