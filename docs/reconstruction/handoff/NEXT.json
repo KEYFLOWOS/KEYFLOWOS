@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "85ef61b8a6865c8ea670ae7c0e4e77b21b93d8f8"
+  "v1_main_sha": "a67fd012c4fbcde3c7d35523ab79441b7fee5816"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "18 steps still red (B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 to L7); next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
+     "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); owner questions OQ-N-01 to OQ-N-05; then add e2e-live to the gating verdict"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
@@ -37,12 +37,6 @@
      "blocked_by": [
       "IA-012-A"
      ]
-    },
-    {
-     "id": "V1-FU-BLUEPRINT-POOL-CONTENTION",
-     "blocked_by": [
-      "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
-     ]
     }
    ]
   },
@@ -64,25 +58,25 @@
      "id": "P441",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count"
+     "next_action": "server lane R3 per #273 7388844706; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "P443",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count"
+     "next_action": "server lane R3 per #273 7388845113; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "P444",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "fix and return for a delta review; the canary part moves to its own packet"
+     "next_action": "server lane R3 per #273 7388845596 (extend the scope or record a follow-up and narrow the runbook wording); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "server lane: merge main and take unused fixture prefixes (POOL-CONTENTION needs the same); route disclaimer acceptance through the one server writer that stamps time and actor; restore the BLU-01, BLU-02 and BLU-07 cases; do not overwrite a stored acceptance time; then Claude-lane delta reviews"
+     "next_action": "server lane R3 per #273 7392015145 (restore the row assertion, or an owner-ruled amendment: OQ-R0-BOUND-SUITE-EDITS); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     }
    ],
    "blocked": [
@@ -90,6 +84,12 @@
      "id": "V1-E4-POLICY-STATES",
      "blocked_by": [
       "V1-FU-BLUEPRINT-POOL-CONTENTION"
+     ]
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-POOL-CONTENTION",
+     "blocked_by": [
+      "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
      ]
     },
     {
@@ -138,6 +138,45 @@
  "owner": {
   "blocking": [
    {
+    "id": "OQ-N-01",
+    "blocks": [
+     "FU-L-064"
+    ],
+    "default": "yes: a Stock number field, shown when the mode is Tracked, written through the existing inventory door after the create"
+   },
+   {
+    "id": "OQ-N-02",
+    "blocks": [
+     "BOOKING-DEPOSIT-ISSUED"
+    ],
+    "default": "yes: issued (SENT) in the public booking path only, under the existing public booking rate limits and with no new notification"
+   },
+   {
+    "id": "OQ-N-03",
+    "blocks": [
+     "QUICK-SALE-WEB"
+    ],
+    "default": "yes: the same seed; the new-business case stays pinned in a web unit test"
+   },
+   {
+    "id": "OQ-N-05",
+    "blocks": [
+     "VAT-BASICS",
+     "BOOKING-DEPOSIT-ISSUED",
+     "SWP-STORE-FRAME"
+    ],
+    "default": "yes for E4, F4 and G9: each named in its commit and covered by both reviews; K3 only if the accepted stream request carries the typed text, named separately"
+   },
+   {
+    "id": "OQ-R0-BOUND-SUITE-EDITS",
+    "blocks": [
+     "P441",
+     "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+     "V1-FU-BLUEPRINT-POOL-CONTENTION"
+    ],
+    "default": "undo each edit or keep the original assertion; no amendment. An additive edit with no assertion change (POOL-CONTENTION) is avoided by changing the code so the suite needs no edit"
+   },
+   {
     "id": "OQ-SPEND-BATCH4",
     "blocks": [
      "V1-E4-POLICY-STATES"
@@ -146,7 +185,10 @@
    }
   ],
   "on_default": [
+   "OQ-AI-SPEND-SCOPE",
+   "OQ-N-04",
    "OQ-PROOF-MUTATED-TIMEOUT",
+   "OQ-SAFE-MODE-WITH-KEY-DISABLED",
    "OQ-STORE-STOCK-COUNT"
   ],
   "no_default": [
@@ -401,6 +443,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-KEY-DIRECT-GATEWAY-METERING",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-KTDH-NESTED-PLAN",
     "priority": "P1",
     "state": "needed"
@@ -550,7 +597,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 123,
-  "owner_open": 8
+  "follow_ups_todo": 125,
+  "owner_open": 16
  }
 }

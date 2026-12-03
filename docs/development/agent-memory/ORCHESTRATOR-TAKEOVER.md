@@ -20,10 +20,11 @@ Run these before posting the ACK. Every one must pass for a full takeover:
 git rev-parse --is-shallow-repository        # false (else: git fetch --unshallow origin main; if a hook blocks it,
                                               # git fetch --depth=10000 origin main, and check again)
 git fetch origin '+refs/heads/coord/board:refs/remotes/origin/coord/board'   # programme-status.mjs reads it
-node -v                                       # equals v$(cat .nvmrc); the setup script installs it under /opt/node-<version>
+export PATH="/opt/node-$(tr -d '[:space:]' < .nvmrc)/bin:$PATH"   # the setup script installs the pinned Node there
+node -v                                       # equals v$(cat .nvmrc)
 pnpm install --frozen-lockfile                # succeeds on that Node; node_modules exists
 test -f .env                                  # the local-only file the setup script writes; Release 0 rejects a run without it
-psql -h localhost -U keyflow -d keyflowos -c "select extname from pg_extension where extname = 'vector'"   # one row
+psql -h localhost -U keyflow -d keyflowos -tAc "select 1 from pg_extension where extname = 'vector'" | grep -q 1   # exit 0
 redis-cli ping                                # PONG
 ```
 
