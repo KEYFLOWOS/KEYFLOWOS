@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-docs-p24"
+reviewed_head: "3f2b45f877e64851670d81f262a909102a6f8c28"
+control_room_issue: 273
+packets:
+  - "V1-DOCS-P24"
+return_comments:
+  - 7385891145
+reviews:
+  - reviewer_id: "claude-wave-p24-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "3f2b45f877e64851670d81f262a909102a6f8c28"
+  - reviewer_id: "claude-wave-p24-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "3f2b45f877e64851670d81f262a909102a6f8c28"
