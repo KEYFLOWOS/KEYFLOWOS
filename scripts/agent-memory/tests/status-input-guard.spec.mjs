@@ -151,10 +151,11 @@ test('SIG-06: a ledger blocked_by naming an external id is known', () => {
   const plan = { packets: [{ id: 'P-1' }], external_ids: { 'EXT-1': { status: 'done', evidence: ['x'] } } };
   const known = nextMod.ledgerKnownIds(v1, plan);
   for (const id of ['V-1', 'P-1', 'EXT-1']) assert.ok(known.has(id), id);
-  const ledger = { _about: { lane_to_party: {} }, in_flight: [], owner_queue: [], follow_ups: [{ id: 'FU-1', status: 'todo', kind: 'fix', lane: 'docs', priority: 'P2', blocked_by: ['EXT-1'] }] };
+  const item = { id: 'IF-1', stage: 'fix', party: 'claude', waiting_on: 'claude', next_action: 'build', blocked_by: ['EXT-1'] };
+  const ledger = { _about: { lane_to_party: {} }, in_flight: [item], owner_queue: [], follow_ups: [] };
   const errs = nextMod.validateLedger(ledger, { knownIds: known });
   assert.ok(!errs.some((e) => e.includes('blocked_by unknown id EXT-1')), errs.join('; '));
-  const errs2 = nextMod.validateLedger({ ...ledger, follow_ups: [{ ...ledger.follow_ups[0], blocked_by: ['NOWHERE-1'] }] }, { knownIds: known });
+  const errs2 = nextMod.validateLedger({ ...ledger, in_flight: [{ ...item, blocked_by: ['NOWHERE-1'] }] }, { knownIds: known });
   assert.ok(errs2.some((e) => e.includes('blocked_by unknown id NOWHERE-1')), 'a truly unknown id is still an error');
 });
 
