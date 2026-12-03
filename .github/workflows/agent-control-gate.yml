@@ -8,7 +8,8 @@ on:
 permissions:
   contents: read
   pull-requests: read
-  # Read-only: the non-draft step reads the #80 merge grant (F9).
+  # Read-only: the non-draft step reads the control-room merge grant (F9; every
+  # issue of scripts/agent-control/control-room.json, V1-FU-LEDGER-273).
   issues: read
 
 jobs:
@@ -42,7 +43,7 @@ jobs:
           #
           # Limit: this job runs on pull_request, so it executes the PR's own
           # copy of this workflow and of scripts/agent-control/. A PR that
-          # edits either can make this check pass without a #80 grant. impl/*
+          # edits either can make this check pass without a control-room grant. impl/*
           # heads are re-checked from base code by the trusted merger; pkt/*
           # heads are not (scripts/agent-control/lib/events.mjs ignores them).
           # For pkt/* this gate is therefore only as strong as the repository
@@ -151,7 +152,7 @@ jobs:
         run: node scripts/ci/verify-agent-control-wave.mjs
 
       # The artifact status below is written by the builder, so it is never the
-      # merge decision. The step also requires the distinct #80 ChatGPT grant
+      # merge decision. The step also requires the distinct control-room ChatGPT grant
       # for this exact PR, packet, branch, semantic head, final head and base,
       # through the predicate the merger uses (lib/merge-grant.mjs; F9). It
       # runs --grant-only, never the full evaluator: that one waits for this

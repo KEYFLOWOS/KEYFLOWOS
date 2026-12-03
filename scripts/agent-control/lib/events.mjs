@@ -18,23 +18,16 @@ import {
   validateEnvelope,
 } from './control-envelope.mjs';
 import { readEffect } from './authority-effects.mjs';
+import { ACTIVE_CONTROL_ISSUE } from './control-room.mjs';
 
 /**
  * The ACTIVE control room (D-319 / Q69): control-room comments wake the
- * autopilot from here, and only from here. Issue #80 is archived and
- * read-only at GitHub's 2,500-comment limit (V1-FU-AUTOPILOT-CONTROL-ROOM).
+ * autopilot from here, and only from here. It is the last entry of the
+ * control-room ledger, scripts/agent-control/control-room.json
+ * (V1-FU-LEDGER-273): readers of authority fold every ledger issue, the
+ * archived #80 included, through lib/control-room.mjs.
  */
-export const ACTIVE_CONTROL_ISSUE = 273;
-
-/**
- * The F9 admission ledger on the archived #80: the ChatGPT merge grants and
- * authority the reconcile fold reads, and the AUTO_MERGE records and their
- * audit. It is not event routing. Moving the ledger to #273 is an owner
- * ruling (it changes which grants exist and would backfill AUTO_MERGE records
- * onto #273), so it stays here until one is made; control-room-routing.spec.mjs
- * lists it as a reviewed #80 reference.
- */
-export const CONTROL_ISSUE = 80;
+export { ACTIVE_CONTROL_ISSUE };
 
 /** Control-room message types that should wake the orchestrator. */
 export const ACTIONABLE_MESSAGE_TYPES = Object.freeze(['RETURN', 'CONTRADICTION', 'MOMENTUM', 'DIRECTIVE', 'REVIEW', 'HOLD', 'RESUME']);
@@ -343,7 +336,6 @@ export default {
   observationKey,
   MUTATION_LOCK,
   ACTIVE_CONTROL_ISSUE,
-  CONTROL_ISSUE,
   ACTIONABLE_MESSAGE_TYPES,
   HOLD_MESSAGE_TYPES,
   HOLD_REFUSALS,

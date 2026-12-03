@@ -37,7 +37,7 @@
  * `duplicates`. Nothing is deleted from the control room.
  */
 
-import { CONTROL_ISSUE } from './events.mjs';
+import { ACTIVE_CONTROL_ISSUE } from './control-room.mjs';
 import { AUTHORIZED_AUTHORS } from './control-envelope.mjs';
 
 export const RECORD_OUTCOMES = Object.freeze({
@@ -165,17 +165,19 @@ export function existingRecordsFor(record, existing) {
 }
 
 /**
- * Record a merge once. `listComments` returns EVERY control-room comment and
+ * Record a merge once. `listComments` returns EVERY control-room comment (every
+ * ledger issue) and
  * `createComment` posts one and returns what was stored; both throw on
  * failure, and so does this. It returns only when the record for this merge
  * is known to exist and no trusted comment contradicts it, or when there was
  * no merge to record. It throws MergeRecordConflict when one does.
  */
-export async function recordMerge(result, { listComments, createComment }) {
+export async function recordMerge(result, { listComments, createComment, issue = ACTIVE_CONTROL_ISSUE }) {
   const record = buildMergeRecord(result);
   if (!record) return { outcome: RECORD_OUTCOMES.NOT_MERGED };
 
-  const identity = { merge_sha: record.merge_sha, pr: record.pr, issue: CONTROL_ISSUE };
+  // `issue` is where createComment posts: the active control room.
+  const identity = { merge_sha: record.merge_sha, pr: record.pr, issue };
   const existing = await listComments();
   if (!Array.isArray(existing)) throw new Error('the control-room comments could not be read as a list');
 

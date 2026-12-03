@@ -22,7 +22,7 @@
  * read, so nothing older is selected in its place.
  *
  * Usage:
- *   node select-directive.mjs --comments-file=<gh issue view --json comments>
+ *   node select-directive.mjs --comments-file=<gh issue view --json comments> [--comments-file=...]
  *        [--cursor-file=<cursor.json>] --authorized-authors=<login,login>
  * Output: {selected, reason, rejected}
  * Exit 0 on a decision (including "nothing to do"); 2 when the input or the
@@ -100,12 +100,24 @@ function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));
 }
 
+/** Every value of a repeated `--name=value` argument, in order. */
+function args(name) {
+  const prefix = `--${name}=`;
+  return process.argv.filter((a) => a.startsWith(prefix)).map((a) => a.slice(prefix.length));
+}
+
 function main() {
-  const commentsFile = arg('comments-file');
-  let comments;
+  // One file per control-room ledger issue (V1-FU-LEDGER-273), folded as one
+  // channel: any file that cannot be read fails the whole selection closed.
+  const commentsFiles = args('comments-file');
+  const comments = [];
   try {
-    comments = readJson(commentsFile).comments;
-    if (!Array.isArray(comments)) throw new Error('no comments array');
+    if (!commentsFiles.length) throw new Error('no comments file');
+    for (const file of commentsFiles) {
+      const list = readJson(file).comments;
+      if (!Array.isArray(list)) throw new Error('no comments array');
+      comments.push(...list);
+    }
   } catch {
     return decision(null, 'comments_unreadable', [], 2);
   }

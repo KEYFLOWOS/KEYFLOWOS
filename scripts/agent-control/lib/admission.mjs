@@ -225,7 +225,8 @@ export function artifactBindingProblems({ pr = {}, active = {}, ret = {} } = {})
  *   semantic_review_live: {copilot: [...], chatgpt: [...]} (lib/semantic-review.mjs)
  *   reviewed_head_lineage: {[sha]: {descends_from_source_head, ancestor_of_pr_head, non_control_files}}
  *   repository: 'owner/name' the PR and its control issue belong to
- *   control_comments: every raw comment of that repository's issue #80
+ *   control_comments: every raw comment of that repository's control-room
+ *     ledger issues (control-room.json: the archived #80 and the active #273)
  *     (lib/merge-grant.mjs); absent means no grant was observed
  */
 export function evaluateAdmission(snapshot) {
