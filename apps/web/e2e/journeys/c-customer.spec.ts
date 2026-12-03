@@ -298,9 +298,17 @@ test.describe("journey C: one customer record", () => {
 
     await test.step("from Cmd/Ctrl+K", async () => {
       await page.goto("/app/command-center");
-      await settle(page, 1_000);
-      await page.keyboard.press("Escape");
-      await page.keyboard.press("ControlOrMeta+k");
+      // The shortcut does nothing until the shell's key handler has mounted, so a press after a fixed 1 s sleep was
+      // lost under load (JOURNEY-SPEC-RACES). Press until the palette (a dialog with a search input) shows; press only
+      // while it does not, so an open palette is never toggled shut.
+      const paletteInput = page.getByRole("dialog").getByPlaceholder(/search/i).filter({ visible: true });
+      await expect(async () => {
+        if (!(await paletteInput.first().isVisible())) {
+          await page.keyboard.press("Escape");
+          await page.keyboard.press("ControlOrMeta+k");
+        }
+        await expect(paletteInput.first()).toBeVisible({ timeout: 2_000 });
+      }, "Cmd/Ctrl+K opens the palette").toPass({ timeout: 10_000 });
       const search = page.getByPlaceholder(/search/i).filter({ visible: true }).last();
       await expect(search).toBeVisible();
       await search.fill(last);
