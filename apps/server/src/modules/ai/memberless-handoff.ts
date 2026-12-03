@@ -130,7 +130,7 @@ const AUTOMATED_NOUN =
  * call you").
  */
 const AUTOMATED_SUBJECT = new RegExp(
-  String.raw`\b(?:our|the|your|an?)\s+${AUTOMATED_NOUN}\s*(?:['’]ll|\s+will|\s+shall|\s+is\s+going\s+to)` +
+  String.raw`\b(?:our|the|your|an?)\s+${AUTOMATED_NOUN}(?:['’]ll|\s+(?:will|shall|is\s+going\s+to))` +
     String.raw`(?:\s+(?:[a-z]+ly|soon|also|then))?(?:\s+be)?\s+[a-z]+(?:\s+(?:back|out))?(?:\s+(?:to\s+|with\s+)?you)?(?:\s+back)?\b`,
   'gi',
 );
