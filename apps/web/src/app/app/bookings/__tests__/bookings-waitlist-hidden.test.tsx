@@ -22,6 +22,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ComponentType, ReactNode } from "react";
 import { createElement } from "react";
 import { render, screen, cleanup, act } from "@testing-library/react";
+import type { ScheduleHealth } from "@/lib/client";
 
 const BIZ = "biz_bwh";
 
@@ -118,7 +119,7 @@ async function renderBookingsPage(env: FlagEnv) {
 const PRODUCTION: FlagEnv = { NODE_ENV: "production", NEXT_PUBLIC_FF_WAITLIST: undefined };
 const PRODUCTION_FLAG_ON: FlagEnv = { NODE_ENV: "production", NEXT_PUBLIC_FF_WAITLIST: "true" };
 
-const HEALTH = {
+const HEALTH: ScheduleHealth = {
   utilizationRate: 40,
   noShowRate: 0,
   noShowTrend: 0,
@@ -167,14 +168,14 @@ describe("SWP-CALENDAR-TRUTH: the waitlist and Send Offer are not on the v1 Book
 
   it("BWH-04 Schedule's hints show an underbooked day without a Send Offer action", async () => {
     const { ScheduleHints } = await vi.importActual<typeof import("../components/schedule-hints")>("../components/schedule-hints");
-    render(createElement(ScheduleHints as ComponentType<Record<string, unknown>>, { scheduleHealth: HEALTH, onRebook: vi.fn() }));
+    render(<ScheduleHints scheduleHealth={HEALTH} onRebook={vi.fn()} />);
     expect(screen.getAllByText(/Monday/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/send offer/i)).toBeNull();
   });
 
   it("BWH-05 the Performance tab shows underbooked days without a Send Offer action", async () => {
     const PerformanceView = (await vi.importActual<typeof import("../components/performance-view")>("../components/performance-view")).default;
-    render(createElement(PerformanceView as ComponentType<Record<string, unknown>>, { bookings: [], services: [], staff: [], stats: null, scheduleHealth: HEALTH }));
+    render(<PerformanceView bookings={[]} services={[]} staff={[]} stats={null} scheduleHealth={HEALTH} />);
     expect(screen.getAllByText(/Monday/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/send offer/i)).toBeNull();
   });

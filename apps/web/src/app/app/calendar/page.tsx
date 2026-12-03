@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarDays, Brain, CheckSquare, Timer, Calendar, Sparkles } from "lucide-react";
+import { CalendarDays, CheckSquare, Timer, Calendar, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { MetricCard } from "@/components/ui/metric-card";
-import { SectionCard } from "@/components/ui/section-card";
 import { MasterCalendar } from "./master-calendar";
-import { TemporalIntelligencePanel } from "./components/temporal-intelligence-panel";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
 import { apiGet } from "@/lib/api";
 
@@ -79,31 +77,16 @@ export default function CalendarPage() {
         </div>
       }
     >
-      <div className="flex flex-col xl:flex-row gap-6">
-        <div className="flex-1 min-w-0">
-          {businessId ? (
-            <MasterCalendar businessId={businessId} />
-          ) : (
-            <div className="flex items-center justify-center h-64">
-              <div className="animate-pulse text-muted-foreground text-sm">Loading calendar...</div>
-            </div>
-          )}
-        </div>
-        <aside className="w-full xl:w-80 shrink-0 space-y-4">
-          <div className="xl:sticky xl:top-4">
-            <SectionCard
-              title="AI Assistant"
-              icon={Brain}
-              compact
-              noPadding
-              className="border-border/40"
-            >
-              <div className="p-3">
-                <TemporalIntelligencePanel />
-              </div>
-            </SectionCard>
+      {/* SWP-CALENDAR-TRUTH (BUG-066): the "temporal intelligence" panel showed made-up statistics on every business,
+          a new one included; it is unmounted and removed. */}
+      <div className="min-w-0">
+        {businessId ? (
+          <MasterCalendar businessId={businessId} />
+        ) : (
+          <div className="flex items-center justify-center h-64">
+            <div className="animate-pulse text-muted-foreground text-sm">Loading calendar...</div>
           </div>
-        </aside>
+        )}
       </div>
     </WorkspaceShell>
   );

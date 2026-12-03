@@ -72,6 +72,7 @@ import { GraphInsightsPanel } from "@/components/ai/graph-insights-panel";
 import { AutomationCoverageIndicator } from "@/components/ai/automation-coverage-indicator";
 import { useGraphIntelligence } from "@/hooks/use-graph-intelligence";
 import { EmptyState } from "@/components/ui/empty-state";
+import { useModuleVisible } from "@/lib/module-visibility";
 
 const TABS: { key: Tab; label: string; icon: React.ElementType; tooltip?: string }[] = [
   { key: "schedule", label: "Schedule", icon: Calendar, tooltip: "View and manage upcoming bookings. Filter by status, date, or service." },
@@ -238,13 +239,18 @@ export default function BookingsPage() {
     notes?: string;
   } | null>(null);
 
+  // SWP-CALENDAR-TRUTH (BUG-121): v1 does not promise the waitlist (D-86, D-152). Its tab, shortcut, hub switch and the
+  // conflict form's "add to waitlist" exist only while the build-time `waitlist` flag is on (off in production).
+  const waitlistVisible = useModuleVisible("waitlist");
+  const tabs = waitlistVisible ? TABS : TABS.filter((t) => t.key !== "waitlist");
+
   const ai = useBookingsAiHub();
   const intelligence = useGraphIntelligence({ businessId, module: "bookings" });
 
   const handleBookingsAiAction = useCallback((actionKey: string) => {
     if (actionKey.startsWith("switch_tab:")) {
       const t = actionKey.replace("switch_tab:", "");
-      if (["schedule", "waitlist", "performance", "catalog"].includes(t)) {
+      if (["schedule", "performance", "catalog"].includes(t) || (t === "waitlist" && waitlistVisible)) {
         setTab(t as Tab);
         moduleEvents.emit("module:tab_changed", "bookings", { tab: t });
       }
@@ -253,7 +259,7 @@ export default function BookingsPage() {
       setStatusFilter(status as StatusFilter);
       setTab("schedule");
     }
-  }, []);
+  }, [waitlistVisible]);
 
   const handleTabChange = useCallback((key: string) => {
     setTab(key as Tab);
@@ -265,7 +271,7 @@ export default function BookingsPage() {
       groupName: "Bookings",
       shortcuts: [
         { key: "1", action: () => handleTabChange("schedule"), description: "Schedule tab" },
-        { key: "2", action: () => handleTabChange("waitlist"), description: "Waitlist tab" },
+        ...(waitlistVisible ? [{ key: "2", action: () => handleTabChange("waitlist"), description: "Waitlist tab" }] : []),
         { key: "3", action: () => handleTabChange("performance"), description: "Performance tab" },
         { key: "4", action: () => handleTabChange("catalog"), description: "Setup tab" },
         { key: "n", action: () => setShowCreateBooking(true), description: "New booking" },
@@ -419,7 +425,7 @@ export default function BookingsPage() {
           lower.includes("outside") ||
           lower.includes("closed") ||
           lower.includes("not available");
-        if (isConflict) {
+        if (isConflict && waitlistVisible) {
           setPendingWaitlistData({
             contactId: data.contactId,
             serviceId: data.serviceId,
@@ -634,7 +640,7 @@ export default function BookingsPage() {
         icon={Calendar}
         title="Bookings"
         subtitle="Schedule, booking health, and capacity"
-        tabs={TABS}
+        tabs={tabs}
         activeTab={tab}
         onTabChange={handleTabChange}
         tabLayoutId="bookings-tab"
@@ -650,7 +656,7 @@ export default function BookingsPage() {
       icon={Calendar}
       title="Bookings"
       subtitle="Schedule, booking health, and capacity"
-      tabs={TABS}
+      tabs={tabs}
       activeTab={tab}
       onTabChange={handleTabChange}
       tabLayoutId="bookings-tab"
@@ -806,9 +812,6 @@ export default function BookingsPage() {
               />
               <ScheduleHints
                 scheduleHealth={scheduleHealth}
-                onSendOffer={(day, count) => {
-                  setBanner({ text: `Preparing offer for ${day} (${count} clients)...`, type: "info" });
-                }}
                 onRebook={(name) => {
                   setBanner({ text: `Opening rebooking for ${name}...`, type: "info" });
                   setShowCreateBooking(true);
@@ -894,7 +897,7 @@ export default function BookingsPage() {
               scheduleHealth={scheduleHealth}
             />
           )}
-          {tab === "waitlist" && businessId && (
+          {tab === "waitlist" && waitlistVisible && businessId && (
             <WaitlistPanel
               businessId={businessId}
               services={services}
@@ -939,7 +942,7 @@ export default function BookingsPage() {
             defaultTime={prefillTime}
             defaultContactId={prefillContactId}
             contactsLoading={loading}
-            showWaitlistOption={!!pendingWaitlistData}
+            showWaitlistOption={waitlistVisible && !!pendingWaitlistData}
             onAddToWaitlist={handleAddToWaitlistFromConflict}
             saving={bookingSaving}
           />
