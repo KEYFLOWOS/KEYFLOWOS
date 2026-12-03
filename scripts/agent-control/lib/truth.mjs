@@ -2,14 +2,15 @@
  * Gather the authority and repository snapshots that lib/reconcile.mjs compares.
  *
  * Every failure becomes `verified: false` with a reason, never an empty-but-
- * verified snapshot: an unreadable #80 must look unverifiable, not "no newer
- * authority". The GitHub CLI is used so a local operator's and a runner's
+ * verified snapshot: an unreadable ledger issue must look unverifiable, not "no newer
+ * authority". Every control-room ledger issue is read (V1-FU-LEDGER-273), and
+ * one unreadable issue makes the whole authority snapshot unverified. The GitHub CLI is used so a local operator's and a runner's
  * existing auth both work (GH_TOKEN / GITHUB_TOKEN on a runner).
  */
 
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { CONTROL_ISSUE } from './events.mjs';
+import { LEDGER_ISSUES, ledgerReadPaths } from './control-room.mjs';
 import { collectAuthority, reconcileProjection } from './reconcile.mjs';
 import { loadDag } from './dag.mjs';
 
@@ -23,14 +24,22 @@ function errorText(error) {
   return String(error?.stderr || error?.message || error).trim().split('\n')[0];
 }
 
-export function fetchComments(repository, run = ghRunner) {
-  try {
-    const pages = JSON.parse(run(['api', '--paginate', '--slurp', `repos/${repository}/issues/${CONTROL_ISSUE}/comments?per_page=100`]));
-    if (!Array.isArray(pages)) return { ok: false, reason: 'issue #80 comment listing was not an array' };
-    return { ok: true, comments: pages.flat() };
-  } catch (error) {
-    return { ok: false, reason: `issue #80 unreadable: ${errorText(error)}` };
+/** Every comment of every ledger issue, oldest issue first; any failure is the whole snapshot's. */
+export function fetchComments(repository, run = ghRunner, ledger = LEDGER_ISSUES) {
+  const comments = [];
+  const paths = ledgerReadPaths(repository, ledger);
+  for (const [i, path] of paths.entries()) {
+    const issue = ledger[i];
+    let pages;
+    try {
+      pages = JSON.parse(run(['api', '--paginate', '--slurp', `${path.slice(1)}?per_page=100`]));
+    } catch (error) {
+      return { ok: false, reason: `issue #${issue} unreadable: ${errorText(error)}` };
+    }
+    if (!Array.isArray(pages) || !pages.every(Array.isArray)) return { ok: false, reason: `issue #${issue} comment listing was not an array` };
+    comments.push(...pages.flat());
   }
+  return { ok: true, comments };
 }
 
 /**
@@ -99,7 +108,7 @@ export function applicationPacketsOf(dag) {
 }
 
 /**
- * What the CLIs call: read #80, fold newer typed authority over the reviewed
+ * What the CLIs call: read the control-room ledger, fold newer typed authority over the reviewed
  * checkpoint, read repository truth for the effective projection, reconcile.
  * The result carries `effective_state`, the projection decide() may use, and
  * the `reduction` that produced it. Nothing is written.

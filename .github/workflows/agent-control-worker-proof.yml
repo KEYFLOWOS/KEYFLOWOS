@@ -64,6 +64,38 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '20.18.1'
+      # V1-FU-CI-PWSH-PROVISION: the runner image is not trusted to ship pwsh
+      # (an ubuntu-26.04 image without it failed 23 proofs on 2026-12-02).
+      # Install the pinned PowerShell, verified by SHA-256 before install, and
+      # fail here, by name, if pwsh is not that version. The pin and these two
+      # steps are held by scripts/ci/pwsh-provision.spec.mjs.
+      - name: Provision PowerShell
+        shell: bash
+        env:
+          PWSH_VERSION: '7.6.5'
+          PWSH_DEB_URL: https://packages.microsoft.com/ubuntu/24.04/prod/pool/main/p/powershell/powershell_7.6.5-1.deb_amd64.deb
+          PWSH_DEB_SHA256: dd683d29a5c95ed43e426f4fe1679469d8b89e78ea955455f6238a0b0e6f1a24
+        run: |
+          deb="$RUNNER_TEMP/powershell.deb"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 --retry 3 --output "$deb" "$PWSH_DEB_URL"
+          echo "$PWSH_DEB_SHA256  $deb" | sha256sum --check --strict
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends --allow-downgrades "$deb"
+      - name: Assert PowerShell is provisioned
+        shell: bash
+        env:
+          PWSH_VERSION: '7.6.5'
+        run: |
+          if ! command -v pwsh > /dev/null; then
+            echo "::error::pwsh is not on PATH after provisioning PowerShell $PWSH_VERSION"
+            exit 1
+          fi
+          actual="$(pwsh --version)"
+          if [ "$actual" != "PowerShell $PWSH_VERSION" ]; then
+            echo "::error::pwsh --version reports '$actual', expected 'PowerShell $PWSH_VERSION'"
+            exit 1
+          fi
+          echo "$actual"
       - name: Portable control-plane proofs
         env:
           KF_REQUIRE_POWERSHELL: '1'

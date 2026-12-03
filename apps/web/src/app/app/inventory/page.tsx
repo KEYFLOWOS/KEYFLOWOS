@@ -33,6 +33,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { apiGet, apiPost, apiPatch, apiDelete } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { useModuleVisible } from "@/lib/module-visibility";
 import { InventoryCommandCenter } from "../marketplace/components/inventory-command-center";
 import type {
   ProductDto,
@@ -57,6 +58,9 @@ export default function InventoryPage() {
   const [inventory, setInventory] = useState<InventoryStockDto[]>([]);
   const [products, setProducts] = useState<ProductDto[]>([]);
   const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrderDto[]>([]);
+  // W11-WEB-INVENTORY-REFUSALS (BUG-057 by removal): purchase orders are V1.5 with procurement. While the module is
+  // hidden (production flags) this page neither reads them nor offers the create-PO door.
+  const procurementVisible = useModuleVisible("procurement");
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is not readable during render on the server, so the id has to arrive in an effect
@@ -75,7 +79,9 @@ export default function InventoryPage() {
       apiGet<WarehouseDto[]>(`${basePath}/warehouses`),
       apiGet<InventoryStockDto[]>(`${basePath}/inventory`),
       apiGet<ApiListResponse<ProductDto> | ProductDto[]>(`${commercePath}/products`),
-      apiGet<ApiListResponse<PurchaseOrderDto> | PurchaseOrderDto[]>(`${basePath}/purchase-orders`),
+      procurementVisible
+        ? apiGet<ApiListResponse<PurchaseOrderDto> | PurchaseOrderDto[]>(`${basePath}/purchase-orders`)
+        : Promise.resolve({ data: undefined, error: null }),
     ]);
 
     const failure = whRes.error ?? invRes.error ?? prodRes.error ?? poRes.error;
@@ -86,7 +92,7 @@ export default function InventoryPage() {
     if (prodRes.data) setProducts(unwrapList(prodRes.data));
     if (poRes.data) setPurchaseOrders(unwrapList(poRes.data));
     setLoading(false);
-  }, [businessId, basePath, commercePath]);
+  }, [businessId, basePath, commercePath, procurementVisible]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- load() sets loading false on its early return, before any await
@@ -198,7 +204,9 @@ export default function InventoryPage() {
       <div>
         <h1 className="text-xl font-bold">Inventory</h1>
         <p className="text-sm text-muted-foreground">
-          Stock levels, adjustments, transfers and purchase orders.
+          {procurementVisible
+            ? "Stock levels, adjustments, transfers and purchase orders."
+            : "Stock levels, adjustments and transfers."}
         </p>
       </div>
 
@@ -213,7 +221,7 @@ export default function InventoryPage() {
         onEditWarehouse={editWarehouse}
         onDeleteWarehouse={deleteWarehouse}
         onAddInventory={addInventory}
-        onCreatePO={createPurchaseOrder}
+        onCreatePO={procurementVisible ? createPurchaseOrder : undefined}
         onEditPO={editPurchaseOrder}
         onRefresh={load}
       />

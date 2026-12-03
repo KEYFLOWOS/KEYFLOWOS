@@ -8,7 +8,7 @@ import { AiMemoryService } from './ai-memory.service';
 import { ParsedIntent } from './intent-parser.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import { getToolByName } from './flow-tool-registry';
-import { isToolAllowedInV1 } from './v1-tool-allowlist';
+import { resolveKeyToolSight, type KeyToolSight } from './key-tool-sight';
 
 /**
  * Trial-N integration review (correctness NEW-2 / V1-31c CRR-1): the stored tool of a step is a
@@ -17,8 +17,10 @@ import { isToolAllowedInV1 } from './v1-tool-allowlist';
  * stored as no tool, the planner's own reasoning, which the execute route answers 400 and the
  * web callers skip, instead of a tool name every execute refuses 403, stopping the run.
  */
-function registryToolName(name: unknown): string | null {
-  return typeof name === 'string' && name.length > 0 && getToolByName(name) && isToolAllowedInV1(name) ? name : null;
+function registryToolName(name: unknown, sight: KeyToolSight): string | null {
+  // KEY-TOOL-DOMAIN-HIDE: and one the business's tool sight offers (the v1 removals included), so a step for a module
+  // the business does not see is stored as no tool, never as an action that would run when approved.
+  return typeof name === 'string' && name.length > 0 && getToolByName(name) && sight.offered(name) ? name : null;
 }
 
 interface RawAiStep {
@@ -128,6 +130,7 @@ RULES:
 Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_null", "module": "crm|commerce|bookings|marketing|content|projects|expenses|automations|null", "action": "verb phrase", "description": "detail", "riskTier": 1-4, "dependsOnOrders": [<order numbers of prerequisite steps, e.g. [1] means depends on step with order=1>], "inputPayload": {} or null, "expectedBenefit": "string" } ] }`;
 
     let steps: PlanStep[];
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId);
 
     try {
       const result = await this.aiUsage.callAi({
@@ -146,7 +149,7 @@ Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_nul
       const rawSteps = Array.isArray(parsed.steps) ? parsed.steps : Array.isArray(parsed) ? parsed : [];
 
       steps = rawSteps.map((s: RawAiStep, idx: number) => {
-        const toolName = registryToolName(s.toolName);
+        const toolName = registryToolName(s.toolName, toolSight);
         const tierFromGov = toolName ? this.governance.getToolTier(toolName) : (s.riskTier || 1);
         const depOrders = Array.isArray(s.dependsOnOrders) ? s.dependsOnOrders
           : Array.isArray(s.dependsOn) ? s.dependsOn : [];
@@ -167,7 +170,7 @@ Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_nul
       this.logger.warn(`Plan generation fallback: ${(err as Error).message}`);
       steps = intent.actionCandidates.map((ac, idx) => ({
         order: idx + 1,
-        toolName: registryToolName(ac.toolName),
+        toolName: registryToolName(ac.toolName, toolSight),
         module: null,
         action: ac.description,
         description: ac.description,

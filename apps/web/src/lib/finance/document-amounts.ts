@@ -137,6 +137,82 @@ export function formNumber(value: string | null | undefined): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+/**
+ * DECIMALS-WEB (BUG-008, decimals ruling D-166): the quantity a form line sends. A line with no product, or with a
+ * product that is not stock-tracked (a service, an untracked product), takes up to 2 decimals (2.5 hours); a
+ * stock-tracked product takes whole units. The server's rule (DocumentLineItemDto, assertValidLineQuantity,
+ * STOCK_TRACKED_WHOLE_UNITS_MESSAGE): a positive number of at most 2 decimals, no larger than int4 max, whole on a
+ * tracked line. A quantity the form cannot send is a field error: nothing is sent, never a silent 1.
+ */
+export const MAX_LINE_QUANTITY = 2_147_483_647;
+export const MAX_LINE_QUANTITY_DECIMALS = 2;
+export const QUANTITY_REQUIRED_MESSAGE = "Enter a quantity, like 1 or 2.5.";
+export const QUANTITY_POSITIVE_MESSAGE = "Enter a quantity above 0.";
+export const QUANTITY_DECIMALS_MESSAGE = "Use at most 2 decimal places for a quantity.";
+export const QUANTITY_TOO_LARGE_MESSAGE = "That quantity is too large.";
+export const STOCK_WHOLE_UNITS_MESSAGE = "This product is counted in stock, so it takes whole units (like 1 or 2).";
+
+/** A product as the line forms read it; `inventoryMode` is passed through from the product list. */
+export interface QuantityProduct {
+  id: string;
+  inventoryMode?: unknown;
+}
+
+/**
+ * True when the line's product is stock-tracked, so it takes whole units. The form knows a product's explicit
+ * inventoryMode only (the product list carries no stock rows); a product with no mode but stock rows is tracked on the
+ * server, which refuses a part quantity for it (STOCK_TRACKED_WHOLE_UNITS_MESSAGE) when the line names the product.
+ */
+export function lineTakesWholeUnits(productId: string | null | undefined, products: ReadonlyArray<QuantityProduct>): boolean {
+  if (!productId) return false;
+  return products.find((p) => p.id === productId)?.inventoryMode === "tracked";
+}
+
+/** The decimal places of a finite number, from its shortest decimal form (the server's decimalPlacesOf). */
+function decimalPlaces(value: number): number {
+  const [coefficient, exponent] = String(value).toLowerCase().split("e");
+  const dot = coefficient!.indexOf(".");
+  const fraction = dot < 0 ? 0 : coefficient!.length - dot - 1;
+  return Math.max(0, fraction - (exponent ? Number(exponent) : 0));
+}
+
+export type LineQuantity = { ok: true; quantity: number } | { ok: false; error: string };
+
+/** A quantity field as the number the line sends, or the plain reason it cannot be sent. */
+export function readLineQuantity(value: string | null | undefined, wholeUnits: boolean): LineQuantity {
+  const text = (value ?? "").trim();
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(text) && !/^-/.test(text)) return { ok: false, error: QUANTITY_REQUIRED_MESSAGE };
+  const quantity = Number(text);
+  if (!Number.isFinite(quantity)) return { ok: false, error: QUANTITY_REQUIRED_MESSAGE };
+  if (quantity <= 0) return { ok: false, error: QUANTITY_POSITIVE_MESSAGE };
+  if (quantity > MAX_LINE_QUANTITY) return { ok: false, error: QUANTITY_TOO_LARGE_MESSAGE };
+  if (decimalPlaces(quantity) > MAX_LINE_QUANTITY_DECIMALS) return { ok: false, error: QUANTITY_DECIMALS_MESSAGE };
+  if (wholeUnits && !Number.isInteger(quantity)) return { ok: false, error: STOCK_WHOLE_UNITS_MESSAGE };
+  return { ok: true, quantity };
+}
+
+/** The field error of each line whose quantity cannot be sent, by line id (none: an empty object). */
+export function lineQuantityErrors(
+  items: ReadonlyArray<{ id: string; productId?: string | null; quantity?: string | number | null }>,
+  products: ReadonlyArray<QuantityProduct>,
+): Record<string, string> {
+  const errors: Record<string, string> = {};
+  for (const item of items) {
+    const read = readLineQuantity(item.quantity == null ? "" : String(item.quantity), lineTakesWholeUnits(item.productId, products));
+    if (!read.ok) errors[item.id] = read.error;
+  }
+  return errors;
+}
+
+/** The first quantity error among the lines a save is about to send, or null when every quantity can be sent. */
+export function firstQuantityError(
+  items: ReadonlyArray<{ id: string; productId?: string | null; quantity?: string | number | null }>,
+  products: ReadonlyArray<QuantityProduct>,
+): string | null {
+  const errors = lineQuantityErrors(items, products);
+  return items.map((item) => errors[item.id]).find((e): e is string => Boolean(e)) ?? null;
+}
+
 export interface DocumentForm {
   items: ReadonlyArray<{ quantity: string; unitPrice: string }>;
   taxRate: string;

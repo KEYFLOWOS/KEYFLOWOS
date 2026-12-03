@@ -1,0 +1,5933 @@
+{
+ "_about": {
+  "id": "MED-DOMAIN-ENTERPRISE",
+  "generated": "2026-12-02",
+  "source_main": "dd6fdb05a",
+  "docs_branch": "wave/v1-docs-p19",
+  "status": "Research draft, read-only. Not a directive; nothing here is released.",
+  "ladder": [
+   "ABSENT",
+   "DESIGNED",
+   "IMPLEMENTED",
+   "INDEPENDENTLY_TESTED",
+   "PRODUCTION_VERIFIED",
+   "OPERATIONALLY_ACCEPTED"
+  ],
+  "rules": [
+   "D-388 configurable profile, never special-cased code",
+   "D-392 no fake green",
+   "D-395 contact details and service-only notes only",
+   "D-396 the clinical app is the system of record; ladder per requirement"
+  ],
+  "level_rule": "IMPLEMENTED = code on main with no test, mocked tests or a JSON-in-metaData store; INDEPENDENTLY_TESTED = a real-database integration test or a live browser journey exists on main (journeys are red at dd6fdb05a, so no browser journey counts yet); PRODUCTION_VERIFIED needs a green live journey on the production head: none qualifies today; DESIGNED = a packet with a definition of done or a ruling exists but no code.",
+  "sizes": "XS 0.5, S 1, M 2, L 3 points; waves sized at ~5 files per S, 10 per M, 15 per L (docs smaller), at most 50.",
+  "summary": {
+   "levels": {
+    "ABSENT": 29,
+    "DESIGNED": 15,
+    "IMPLEMENTED": 55,
+    "INDEPENDENTLY_TESTED": 34,
+    "PRODUCTION_VERIFIED": 0,
+    "OPERATIONALLY_ACCEPTED": 0,
+    "N/A": 9
+   },
+   "requirements": 142,
+   "in_scope": 133,
+   "gates": {
+    "G1": "IMPLEMENTED",
+    "G2": "ABSENT",
+    "G3": "ABSENT",
+    "G4": "IMPLEMENTED",
+    "G5": "ABSENT",
+    "G6": "INDEPENDENTLY_TESTED",
+    "G7": "ABSENT",
+    "G8": "ABSENT",
+    "G9": "ABSENT",
+    "G10": "DESIGNED",
+    "G11": "IMPLEMENTED",
+    "G12": "ABSENT"
+   },
+   "new_packets": 72,
+   "new_points": 134.5,
+   "first_day": {
+    "packets": 82,
+    "points": 132.5,
+    "waves": 17,
+    "new_packets": 27,
+    "new_points": 42,
+    "shared_with_chs": 20,
+    "shared_points": 29.5
+   },
+   "enterprise": {
+    "packets": 72,
+    "points": 140.5,
+    "waves": 16,
+    "new_packets": 45,
+    "new_points": 92.5,
+    "shared_with_chs": 0,
+    "shared_points": 0
+   },
+   "stages": {
+    "D dry run": {
+     "packets": 70,
+     "points": 116.0,
+     "waves": 14
+    },
+    "L live day one": {
+     "packets": 4,
+     "points": 3.5,
+     "waves": 1
+    },
+    "M first month": {
+     "packets": 8,
+     "points": 13,
+     "waves": 2
+    },
+    "E1 money and integration": {
+     "packets": 19,
+     "points": 35.5,
+     "waves": 4
+    },
+    "E2 supply, clinic, field, BI": {
+     "packets": 15,
+     "points": 32,
+     "waves": 4
+    },
+    "E3 people, compliance, governance, service": {
+     "packets": 38,
+     "points": 73,
+     "waves": 8
+    }
+   }
+  }
+ },
+ "requirements": [
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Constitution (governing documents, effective version)",
+   "level": "IMPLEMENTED",
+   "evidence": "Document templates only: genesis pack offers a shareholder agreement (apps/server/src/modules/business-genesis/genesis-document-pack.service.ts:130); BusinessConstitutionVersion (packages/db/prisma/schema.prisma:1938) is the AI genome constitution, not a company constitution. No register of the effective governing document.",
+   "tests": "mocked unit specs only",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-GOV-REGISTER-DESIGN (new)",
+    "MD-GOV-REGISTER-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Board and directors register",
+   "level": "ABSENT",
+   "evidence": "No director or board model in packages/db/prisma/schema.prisma.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-GOV-REGISTER-SERVER (new)",
+    "MD-GOV-REGISTER-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Shareholder register",
+   "level": "ABSENT",
+   "evidence": "No shareholder or holding model; \"shareholder\" appears only in blueprint prose (apps/server/src/modules/blueprint/blueprint.types.ts:202).",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-GOV-REGISTER-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Board meetings, minutes and resolutions",
+   "level": "IMPLEMENTED",
+   "evidence": "Meeting secretary stores meetings and resolutions in Business.metaData JSON (apps/server/src/modules/governance/meeting-secretary.service.ts:116-125,313-320).",
+   "tests": "apps/server/src/modules/governance/meeting-secretary.spec.ts (mocked Prisma)",
+   "hidden_in_v1": "capture/governance",
+   "packets": [
+    "S3-E11-MEETING-SCHEMA (todo, ph7)",
+    "S3-E11-MEETING-CUTOVER (todo)",
+    "S3-E11-RESERVED-MATTER-FLAGS (todo)",
+    "S3-E11-MINUTES-EXPORT (todo)",
+    "S3-E11-MEETINGS-WEB (todo)",
+    "MD-GOV-REGISTER-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Voting on resolutions (recorded votes, pass rule)",
+   "level": "ABSENT",
+   "evidence": "Only a quorum count inside the authority matrix (apps/server/src/modules/governance/authority-matrix.service.ts:415); no vote record.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-GOV-REGISTER-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Delegated powers (who may approve what, by role)",
+   "level": "IMPLEMENTED",
+   "evidence": "Spend tiers in the authority-matrix policy (metaData, apps/server/src/modules/governance/authority-matrix.service.ts:142-173,231-274); DelegationRule/JobRole tables (packages/db/prisma/schema.prisma:2311,2482) govern work and KEY ceilings, not spend.",
+   "tests": "apps/server/src/modules/governance/authority-matrix.spec.ts (mocked); apps/server/test/structure-authority-ceiling.integration.test.ts (real DB, job-role ceilings only)",
+   "hidden_in_v1": "governance, structure",
+   "packets": [
+    "V1-E4-POLICY-STATES (claimed)",
+    "H1-E4-ENFORCEMENT-DESIGN (todo)",
+    "H1-E4-POLICY-SCHEMA (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Approval chains (multi-step approvals, delegate, escalate)",
+   "level": "IMPLEMENTED",
+   "evidence": "ApprovalRequest/ApprovalStep tables (packages/db/prisma/schema.prisma:10613-10661); apps/server/src/modules/approvals/approval-request.service.ts (delegate, escalate :494-506) calls AuthorityMatrixService (:70).",
+   "tests": "apps/server/src/modules/approvals/*.spec.ts (mocked); approval rows touched only by census/tenancy integration tests",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-E4-APPROVALS-WEB (todo)",
+    "H1-E4-ENFORCE-EXPENSES (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Reserved matters need both founders",
+   "level": "IMPLEMENTED",
+   "evidence": "Reserved-matter quorum in policy (apps/server/src/modules/governance/authority-matrix.service.ts:258-274,415); policy is a metaData JSON document; governance is hidden in v1 (packages/shared/src/v1-modules.ts:584).",
+   "tests": "mocked (authority-matrix.spec.ts)",
+   "hidden_in_v1": "governance",
+   "packets": [
+    "H1-E4-POLICY-SCHEMA (todo)",
+    "H1-E4-POLICY-CHANGE-QUORUM (todo)",
+    "H1-E4-ANTISPLIT-DB-PROOF (todo)",
+    "OQ-SPEND-BATCH4 (open)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "TTD spend matrix (500 / 2,500 / 5,000 / both founders)",
+   "level": "IMPLEMENTED",
+   "evidence": "Tier engine exists but is not wired to money-out: expenses record no approval (apps/server/src/modules/expenses/expenses.service.ts has no approval path); values unconfirmed (D-383 A: never enforced unconfirmed).",
+   "tests": "mocked",
+   "hidden_in_v1": "governance",
+   "packets": [
+    "H1-E4-ENFORCE-EXPENSES (todo)",
+    "H1-E4-ENFORCE-PROCUREMENT (todo)",
+    "H1-E4-ENFORCE-OTHER-MONEY-OUT (todo)",
+    "OQ-SPEND-BATCH4 (open)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Rolling 7-day anti-splitting",
+   "level": "IMPLEMENTED",
+   "evidence": "Window and dimensions in apps/server/src/modules/governance/authority-matrix.service.ts:24,35,258-260 (reads up to 2,000 rows from JSON).",
+   "tests": "mocked; no concurrency proof",
+   "hidden_in_v1": "governance",
+   "packets": [
+    "H1-E4-ANTISPLIT-DB-PROOF (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "No self-approval",
+   "level": "IMPLEMENTED",
+   "evidence": "SELF_APPROVAL_BLOCKED in apps/server/src/modules/governance/authority-matrix.service.ts:443-474,568.",
+   "tests": "mocked",
+   "hidden_in_v1": "governance",
+   "packets": [
+    "H1-E4-ENFORCE-EXPENSES (todo)",
+    "H1-E4-ANTISPLIT-DB-PROOF (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Conflict recusal and related-party register",
+   "level": "IMPLEMENTED",
+   "evidence": "Recusal from payload conflictedUserIds (apps/server/src/modules/governance/authority-matrix.service.ts:131-141,437-441); no stored register of related parties.",
+   "tests": "mocked",
+   "hidden_in_v1": "governance",
+   "packets": [
+    "H1-E4-RELATED-PARTY-REGISTER (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Risk register",
+   "level": "IMPLEMENTED",
+   "evidence": "BusinessRisk table (packages/db/prisma/schema.prisma:10873) with CRUD (apps/server/src/modules/governance/governance.controller.ts:16-45).",
+   "tests": "no real-DB test of BusinessRisk",
+   "hidden_in_v1": "governance",
+   "packets": [
+    "S3-E6-RISK-REGISTER-PROOF (todo, ph7)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "Safety officer suspends an unsafe system without a board vote; founders lift",
+   "level": "IMPLEMENTED",
+   "evidence": "Only a clinical AI kill switch in the healthcare-privacy metaData policy (governance/healthcare-privacy.service.ts) and deployment-wide KEY_DISABLED / scheduler kill switches (apps/server/src/core/config/env.ts:238-307), set by the operator, not a business role. No per-business suspend of automations, messaging, public pages or integrations.",
+   "tests": "mocked (healthcare-privacy.spec.ts); scheduler-kill-switch.spec.ts (unit)",
+   "hidden_in_v1": "governance",
+   "packets": [
+    "S3-E7-KILL-SWITCH-AUTHORITY-DECISION (done)",
+    "S3-E7-KILL-SWITCH-WIRING (todo)",
+    "KMS-OFF-SWITCH-TABLE (todo)",
+    "MD-GOV-SAFETY-SUSPEND-SERVER (new)",
+    "MD-GOV-SAFETY-SUSPEND-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "1 Corporate governance",
+   "capability": "KEY limits: no diagnosis, prescribing, self-approval, founder override or medical-record reads",
+   "level": "IMPLEMENTED",
+   "evidence": "evaluateClinicalAiSafety (apps/server/src/modules/governance/healthcare-privacy.service.ts:438) on the metaData policy; not on the real KEY path. Day one runs with AI off (D-381), so KEY is not reachable for the business once the per-business switch exists.",
+   "tests": "mocked",
+   "hidden_in_v1": "governance",
+   "packets": [
+    "HB-BIZ-AI-SWITCH-SERVER (todo)",
+    "S3-E7-CLINICAL-REFUSAL-WIRING (todo)",
+    "H1-E4-ENFORCE-KEY-PROPOSALS (todo)",
+    "KMS-BETA-CONFIRM-ONLY-CAP (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Accounting: chart of accounts, journals, ledger, trial balance",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "apps/server/src/modules/finance/posting.service.ts, finance-coa.service.ts, ledger-balance.service.ts; ChartOfAccount/LedgerEntry (packages/db/prisma/schema.prisma:9865,9955).",
+   "tests": "apps/server/test/ledger-write-door, journal-write-scope, general-ledger-date-range, coa-unique-code, finance-write-tenancy (.integration.test.ts, real Postgres)",
+   "hidden_in_v1": null,
+   "packets": [
+    "FU-COA-SEEDER-AND-INPUT (todo, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Invoices",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Invoice/InvoiceItem (packages/db/prisma/schema.prisma:3608-3687); apps/server/src/modules/commerce/invoice-workflow.service.ts.",
+   "tests": "apps/server/test/commerce-invoice-detail, invoice-transition-concurrency, invoice-issued-amounts (+10 more invoice-* real-DB tests); journey apps/web/e2e/journeys/e-invoice-paid.spec.ts (red on phone at dd6fdb05a)",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-JOURNEY-RUN (todo, v1)",
+    "DECIMALS-SERVER (todo, v1)",
+    "VAT-BASICS (in-progress, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Quotes",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Quote/QuoteItem (packages/db/prisma/schema.prisma:3543-3607); apps/server/src/modules/commerce/quote-workflow.ts.",
+   "tests": "apps/server/test/commerce-quote-status, quote-chain-finish, release0-quote-journey (real DB); journey d-quote-deposit (red)",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-JOURNEY-RUN (todo, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Payments (record, gateway, idempotent webhooks)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Payment (packages/db/prisma/schema.prisma:3688-3712), WebhookEvent dedup (packages/db/prisma/schema.prisma:3718); apps/server/src/modules/payments/payments.service.ts.",
+   "tests": "apps/server/test/commerce-payment-idempotency, public-payment-intent, storefront-paid-event, untrusted-payment-inputs (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-STAGING-RUN (todo, v1)",
+    "CLAIM-LOOP (in-progress, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Refunds and credit notes",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "apps/server/src/modules/finance/credit-note.service.ts; refund doors in payments-ops.",
+   "tests": "apps/server/test/commerce-refund, invoice-refund-balance, refund-gateway-refuse, credit-note-reversal (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-E4-ENFORCE-OTHER-MONEY-OUT (todo) for approval of refunds"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Receivables",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "apps/server/src/modules/finance/receivables.service.ts.",
+   "tests": "apps/server/test/invoice-list-remaining, pending-owed-server, invoice-remaining-credits (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "FU-LIST-CREDIT-AWARE-REMAINING (in-progress, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Payables (bills to pay later)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "apps/server/src/modules/expenses/bills.controller.ts:14; PO payment status posts AP (packages/db/prisma/schema.prisma:6086-6089).",
+   "tests": "apps/server/test/bill-pay-account.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-E4-ENFORCE-PROCUREMENT (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Expenses",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Expense (packages/db/prisma/schema.prisma:4931); apps/server/src/modules/expenses/expenses.service.ts.",
+   "tests": "apps/server/test/expense-currency-cents, expense-edit-posted, expense-void-reversal, recurring-expense-server (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-E4-ENFORCE-EXPENSES (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Budgets",
+   "level": "IMPLEMENTED",
+   "evidence": "ExpenseBudget (packages/db/prisma/schema.prisma:5150); /app/budgeting.",
+   "tests": "no real-DB test of ExpenseBudget",
+   "hidden_in_v1": "budgets",
+   "packets": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER (new) to switch on per business"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Cash position and cash flow",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "apps/server/src/modules/finance/cash-position.service.ts, cashflow-forecast.service.ts.",
+   "tests": "apps/server/test/cash-position.integration.test.ts, finance-overview-truth.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "FU-CORTEX-INSIGHT-CASH-TRUTH (todo, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Forecasting",
+   "level": "IMPLEMENTED",
+   "evidence": "apps/server/src/modules/finance/cashflow-forecast.service.ts:13-45; apps/server/src/modules/commerce/revenue-forecast.service.ts.",
+   "tests": "unit only",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-E5-RUNWAY-STOCK-VARIANCE (todo, ph7)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "6-month cash runway target with alert",
+   "level": "DESIGNED",
+   "evidence": "Runway figure exists (lowRunwayDetail, apps/server/src/modules/finance/finance-overview.service.ts); no owner-set target column yet.",
+   "tests": "runway figure covered by finance-overview-truth (real DB); target not built",
+   "hidden_in_v1": null,
+   "packets": [
+    "RR-MIGRATION-CASH-TARGET (todo, v1)",
+    "RR-CASH-TARGET (todo, v1)",
+    "S3-E5-RUNWAY-STOCK-VARIANCE (todo, ph7)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "2 Finance",
+   "capability": "Bank reconciliation",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "apps/server/src/modules/finance/reconciliation.service.ts, bank-matching.service.ts, bank-rule.service.ts:353; Reconciliation (packages/db/prisma/schema.prisma:10033).",
+   "tests": "apps/server/test/bank-statement-ingest.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-STAGING-RUN (todo, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Memberships (client plans with entitlements)",
+   "level": "ABSENT",
+   "evidence": "Membership (packages/db/prisma/schema.prisma:2208) is team membership. Closest: RetainerAgreement monthly amount + included hours (packages/db/prisma/schema.prisma:10751-10790), hidden in v1.",
+   "tests": "retainers have no tests (census-hidden only counts rows)",
+   "hidden_in_v1": "retainers",
+   "packets": [
+    "MD-REV-PLANS-SERVER (new)",
+    "MD-REV-PLANS-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Service packages (N visits, prepaid, consumed by bookings)",
+   "level": "ABSENT",
+   "evidence": "Product.category may be \"PACKAGE\" (packages/db/prisma/schema.prisma:3475) but nothing tracks units or consumption.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-REV-PLANS-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Contracted rates per payer or account",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Per-contact tier prices: ProductTierPrice (packages/db/prisma/schema.prisma:3525), apps/server/src/modules/commerce/pricing.service.ts. Not per insurer/institution contract.",
+   "tests": "apps/server/test/tier-pricing.integration.test.ts, pricing-service.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-E8-TIER-PRICING-SERVER (todo)",
+    "TOF-TIER-PRICING-WEB (todo, v1)",
+    "MD-REV-INSTITUTION-BILLING-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Insurance billing (claims, remittance)",
+   "level": "ABSENT",
+   "evidence": "No insurer, policy, claim or remittance model in packages/db/prisma/schema.prisma.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-REV-INSURANCE-CLAIMS-DESIGN (new)",
+    "MD-REV-INSURANCE-CLAIMS-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Co-payments (one charge split between client and payer)",
+   "level": "ABSENT",
+   "evidence": "An invoice has one contact; no payer share.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-REV-SPLIT-BILLING-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Institutional and employer billing (consolidated statements)",
+   "level": "ABSENT",
+   "evidence": "Account (companies, packages/db/prisma/schema.prisma:2760) is hidden (advanced_crm); no consolidated statement across beneficiaries.",
+   "tests": "",
+   "hidden_in_v1": "advanced_crm",
+   "packets": [
+    "MD-REV-INSTITUTION-BILLING-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Subscriptions (recurring client billing)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "RecurringInvoice (packages/db/prisma/schema.prisma:5175), apps/server/src/modules/commerce/recurring-invoice.service.ts. (The subscriptions module is KEYFLOWOS plan billing.)",
+   "tests": "apps/server/test/recurring-invoice-run.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-REV-PLANS-SERVER (new) for plan renewals"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Mixed payments: several methods and part payments on one invoice",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Many Payment rows per invoice, each with a method (packages/db/prisma/schema.prisma:3688-3712); PARTIALLY_PAID handling (apps/server/src/modules/commerce/invoice-receipt-builder.service.ts:47-120).",
+   "tests": "apps/server/test/invoice-remaining-credits, invoice-void-net-received (real DB)",
+   "hidden_in_v1": null,
+   "packets": [],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Deposits",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Booking.depositInvoiceId (packages/db/prisma/schema.prisma:3876-3878); service deposit settings.",
+   "tests": "apps/server/test/booking-deposit-currency, service-deposit-settings, booking-settlement (real DB); journey d-quote-deposit (red)",
+   "hidden_in_v1": null,
+   "packets": [],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Distinct parties: payer, patient (client), beneficiary, booking contact, caregiver; paying grants no record access",
+   "level": "ABSENT",
+   "evidence": "Booking and Invoice each carry one contactId (packages/db/prisma/schema.prisma:3863-3866); ContactRelationship (packages/db/prisma/schema.prisma:2875) is generic and hidden; caregiver links live in metaData (apps/server/src/modules/governance/relationship-crm.controller.ts:77-125).",
+   "tests": "",
+   "hidden_in_v1": "crm_network",
+   "packets": [
+    "MD-PARTY-ROLES-DESIGN (new)",
+    "MD-PARTY-ROLES-SERVER (new)",
+    "MD-PARTY-ROLES-WEB (new)",
+    "H1-E8-CAREGIVER-SERVER (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "3 Revenue management",
+   "capability": "Pluggable local payment methods incl. mobile wallets (e.g. WAM)",
+   "level": "IMPLEMENTED",
+   "evidence": "Fixed list STOREFRONT_CHECKOUT_METHODS = CASH, MANUAL, WIPAY, PAYPAL, STRIPE (apps/server/src/modules/payments/storefront-checkout-methods.ts:50); Payment.method is free text (packages/db/prisma/schema.prisma:3694). No per-business method registry, no wallet.",
+   "tests": "apps/server/test/public-booking-payment-methods.integration.test.ts covers the fixed list",
+   "hidden_in_v1": null,
+   "packets": [
+    "FU-BOOKING-PAGE-PAYMENT-METHOD (todo, v1)",
+    "MD-PAY-METHOD-REGISTRY-SERVER (new)",
+    "MD-PAY-METHOD-REGISTRY-WEB (new)",
+    "MD-PAY-WALLET-GATEWAY-DECISION (new)",
+    "MD-PAY-WALLET-ADAPTER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Recruitment (vacancies, applicants, offers)",
+   "level": "ABSENT",
+   "evidence": "No vacancy or applicant model (OpportunityApplication is the community marketplace).",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-HR-RECRUIT-SERVER (new)",
+    "MD-HR-RECRUIT-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Onboarding (access, role, first-day checklist)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Team invites and role presets Staff/Admin/Front desk/Bookkeeper (apps/web/src/app/app/settings/team/page.tsx:122-164); no clinician, coordinator or safety-officer preset; no onboarding checklist.",
+   "tests": "apps/server/test/team-invite-email-case.integration.test.ts (real DB); journey apps/web/e2e/journeys/j-team.spec.ts (red)",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-FND-BETA-ROLES (todo)",
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Employment and engagement contracts",
+   "level": "IMPLEMENTED",
+   "evidence": "Generic Contract register with expiry alerts (packages/db/prisma/schema.prisma:865-990), hidden in v1.",
+   "tests": "apps/server/src/modules/contracts/*.spec.ts (mocked)",
+   "hidden_in_v1": "contracts",
+   "packets": [
+    "S3-E6-HR-REGISTER-SERVER (todo, ph7)",
+    "MD-HR-ENGAGEMENTS-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Credentials (licences, indemnity, training) with expiry",
+   "level": "DESIGNED",
+   "evidence": "No credential model on main; the packets exist with definitions of done.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-E6-REGISTER-DESIGN (todo)",
+    "S3-E6-REGISTER-SCHEMA (todo)",
+    "S3-E6-CREDENTIAL-SERVER (todo)",
+    "S3-E6-CREDENTIAL-EXPIRY-WATCHER (todo)",
+    "S3-E6-CREDENTIAL-DISPATCH-BLOCK (todo)",
+    "S3-E6-CREDENTIAL-WEB (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Payroll inputs (hours, visits, rates per person)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "PayRate/PayrollRun/PayrollItem (packages/db/prisma/schema.prisma:2388-2454), apps/server/src/modules/payroll/payroll.service.ts. No per-visit pay input; statutory payroll not modelled.",
+   "tests": "apps/server/test/payroll-is-money.integration.test.ts (real DB); payroll-mark-paid-authority.spec.ts (mocked)",
+   "hidden_in_v1": "payroll",
+   "packets": [
+    "MD-HR-PAY-INPUTS-SERVER (new)",
+    "H1-E4-ENFORCE-OTHER-MONEY-OUT (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Rostering (shifts, rotas per location/team)",
+   "level": "ABSENT",
+   "evidence": "Only weekly Availability per StaffMember (packages/db/prisma/schema.prisma:3828-3838), proven by apps/server/test/slots-hours-reader / booking-slot-writers (real DB). No shift or roster.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-HR-ROSTER-SERVER (new)",
+    "MD-HR-ROSTER-LEAVE-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Leave",
+   "level": "DESIGNED",
+   "evidence": "No leave model; S3-E6-HR-REGISTER-SERVER names leave records.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-E6-HR-REGISTER-SERVER (todo)",
+    "MD-HR-LEAVE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Performance",
+   "level": "IMPLEMENTED",
+   "evidence": "StaffPerformanceSnapshot (packages/db/prisma/schema.prisma:2455), apps/server/src/modules/staff-performance/staff-performance.service.ts.",
+   "tests": "no tests",
+   "hidden_in_v1": "performance",
+   "packets": [
+    "MD-HR-REVIEWS-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Termination and offboarding (access revoked, records kept)",
+   "level": "IMPLEMENTED",
+   "evidence": "OrgAssignment.endedAt (packages/db/prisma/schema.prisma:2332-2387); member removal. Suspension across all doors is not built.",
+   "tests": "apps/server/test/tenant-membership-boundary.integration.test.ts (removal boundary)",
+   "hidden_in_v1": "structure",
+   "packets": [
+    "R23-MEMBER-SUSPENSION (todo, ph7)",
+    "MD-HR-ENGAGEMENTS-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Worker types: permanent, part-time, contractor, external provider",
+   "level": "ABSENT",
+   "evidence": "Only OrgAssignment.isContactOnly (packages/db/prisma/schema.prisma:2346) and TaskAssignment assignableType \"Contractor\" (packages/db/prisma/schema.prisma:10501); no engagement type, term or pay basis.",
+   "tests": "",
+   "hidden_in_v1": "structure",
+   "packets": [
+    "MD-HR-ENGAGEMENTS-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "4 Human resources",
+   "capability": "Multi-role people",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Several OrgAssignments per member with isPrimary (packages/db/prisma/schema.prisma:2332-2387).",
+   "tests": "apps/server/test/authority-inventory, identity-boundary (real DB, read OrgAssignment)",
+   "hidden_in_v1": "structure",
+   "packets": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "5 Field operations",
+   "capability": "Home-visit dispatch",
+   "level": "IMPLEMENTED",
+   "evidence": "Dispatch board, crew, jobs in Business.metaData (apps/server/src/modules/continental-ops/dispatch-qr.service.ts:414; routes dispatch-qr.controller.ts:93-198); no web screen.",
+   "tests": "apps/server/src/modules/continental-ops/dispatch-qr.spec.ts, beta-ops-three-tenant-e2e.spec.ts (in-memory)",
+   "hidden_in_v1": "continental_ops",
+   "packets": [
+    "H1-E3-DISPATCH-BOOKING-DESIGN (todo)",
+    "H1-E3-DISPATCH-SCHEMA (todo)",
+    "H1-E3-DISPATCH-BOARD-SERVER (todo)",
+    "H1-E3-CREW-ACCESS-SERVER (todo)",
+    "H1-E3-DISPATCH-BOARD-WEB (todo)",
+    "H1-E3-CREW-MOBILE-WEB (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "5 Field operations",
+   "capability": "Territories",
+   "level": "ABSENT",
+   "evidence": "No area or territory model.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-FIELD-TERRITORY-TRAVEL-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "5 Field operations",
+   "capability": "Travel (buffers between visits, mileage inputs)",
+   "level": "ABSENT",
+   "evidence": "Booking stores location and lat/lng (packages/db/prisma/schema.prisma:3880-3882); no travel time or mileage.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-FIELD-TERRITORY-TRAVEL-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "5 Field operations",
+   "capability": "Availability",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Availability (packages/db/prisma/schema.prisma:3828), slot engine in apps/server/src/modules/bookings.",
+   "tests": "apps/server/test/slots-hours-reader, slots-overnight-hours, public-booking-grid, booking-slot-writers (real DB)",
+   "hidden_in_v1": null,
+   "packets": [],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "5 Field operations",
+   "capability": "Equipment allocation to staff and visits",
+   "level": "ABSENT",
+   "evidence": "Asset (packages/db/prisma/schema.prisma:10662) is a media file store; no equipment register.",
+   "tests": "",
+   "hidden_in_v1": "assets",
+   "packets": [
+    "MD-INV-EQUIPMENT-SERVER (new)",
+    "MD-INV-EQUIPMENT-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "5 Field operations",
+   "capability": "Visit confirmation and rescheduling",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "BookingStatus CONFIRMED/COMPLETED/NO_SHOW (packages/db/prisma/schema.prisma:3860); rebook release.",
+   "tests": "apps/server/test/bookings-core, public-booking-rebook-release, booking-concurrency (real DB); journey apps/web/e2e/journeys/f-bookings.spec.ts (red)",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-JOURNEY-RUN (todo, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "5 Field operations",
+   "capability": "Visit completion evidence and reconciliation to billing",
+   "level": "IMPLEMENTED",
+   "evidence": "Dispatch job complete/incomplete in metaData (apps/server/src/modules/continental-ops/dispatch-qr.controller.ts:183-198); Booking.invoiceId link (packages/db/prisma/schema.prisma:3874). No daily visit-to-invoice reconciliation.",
+   "tests": "apps/server/test/booking-settlement.integration.test.ts covers booking -> invoice only",
+   "hidden_in_v1": "continental_ops",
+   "packets": [
+    "H1-E3-PROOF-PHOTO-SERVER (todo)",
+    "MD-FIELD-VISIT-RECONCILE-SERVER (new)",
+    "MD-FIELD-VISIT-RECONCILE-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "6 Clinic operations",
+   "capability": "Locations (clinics, branches)",
+   "level": "IMPLEMENTED",
+   "evidence": "OrgUnit on Booking (packages/db/prisma/schema.prisma:3867-3868); branch is a filter (D-381). Dispatch locations in metaData.",
+   "tests": "no location-specific real-DB test",
+   "hidden_in_v1": "structure",
+   "packets": [
+    "KP2-PORTAL-LOCATIONS-SERVER (todo)",
+    "H1-E3-DISPATCH-SCHEMA (todo)",
+    "MD-CLINIC-RESOURCES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "6 Clinic operations",
+   "capability": "Rooms and bookable resources",
+   "level": "ABSENT",
+   "evidence": "No room or resource model.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-CLINIC-RESOURCES-SERVER (new)",
+    "MD-CLINIC-RESOURCES-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "6 Clinic operations",
+   "capability": "Appointments",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Booking (packages/db/prisma/schema.prisma:3857-3899), apps/server/src/modules/bookings.",
+   "tests": "apps/server/test/bookings-core, booking-concurrency, booking-waitlist (real DB); journey f-bookings (red)",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-JOURNEY-RUN (todo, v1)",
+    "SWP-CALENDAR-TRUTH (todo, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "6 Clinic operations",
+   "capability": "Queues (arrival, check-in, called, done)",
+   "level": "ABSENT",
+   "evidence": "Check-in exists only for events (packages/db/prisma/schema.prisma:822).",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-CLINIC-RESOURCES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "6 Clinic operations",
+   "capability": "Capacity",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Staff slot conflicts and daily capacity hours; no room capacity.",
+   "tests": "apps/server/test/booking-concurrency.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-CLINIC-RESOURCES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "6 Clinic operations",
+   "capability": "Facility and equipment upkeep (maintenance, calibration)",
+   "level": "IMPLEMENTED",
+   "evidence": "FixedAsset register (packages/db/prisma/schema.prisma:10294, apps/server/src/modules/finance/fixed-asset.service.ts) for accounting only; no maintenance schedule.",
+   "tests": "no FixedAsset-specific real-DB test",
+   "hidden_in_v1": "fixed_assets",
+   "packets": [
+    "MD-INV-EQUIPMENT-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "7 Relationships",
+   "capability": "Clients (contact details and service-only notes)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Contact (packages/db/prisma/schema.prisma:2507); notesInternal free text.",
+   "tests": "apps/server/test/contacts-persistence, contacts-visibility, contact-privacy-purge (real DB); journey c-customer (red)",
+   "hidden_in_v1": null,
+   "packets": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER (todo)",
+    "MD-PRIV-NOTES-RULE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "7 Relationships",
+   "capability": "Caregivers (co-decision contacts, revocable consent)",
+   "level": "IMPLEMENTED",
+   "evidence": "metaData store (apps/server/src/modules/governance/relationship-crm.controller.ts:77-125).",
+   "tests": "apps/server/src/modules/governance/relationship-crm.spec.ts (mocked)",
+   "hidden_in_v1": "crm_network",
+   "packets": [
+    "H1-E8-RELATIONSHIP-SCHEMA (todo)",
+    "H1-E8-CAREGIVER-SERVER (todo)",
+    "H1-E8-CAREGIVER-WEB (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "7 Relationships",
+   "capability": "Clinicians (internal and external)",
+   "level": "IMPLEMENTED",
+   "evidence": "StaffMember (packages/db/prisma/schema.prisma:3768) / OrgAssignment; no clinician type or credential link.",
+   "tests": "booking tests use StaffMember",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-FND-BETA-ROLES (todo)",
+    "S3-E6-CREDENTIAL-SERVER (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "7 Relationships",
+   "capability": "Insurers, employers, government schemes, institutions as payer accounts",
+   "level": "ABSENT",
+   "evidence": "Contact.relationshipType is free text (packages/db/prisma/schema.prisma:2507-2560); Account is hidden.",
+   "tests": "",
+   "hidden_in_v1": "advanced_crm",
+   "packets": [
+    "MD-PARTY-ROLES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "7 Relationships",
+   "capability": "Partners",
+   "level": "IMPLEMENTED",
+   "evidence": "Partner links in the relationship-crm metaData store.",
+   "tests": "mocked",
+   "hidden_in_v1": "crm_network",
+   "packets": [
+    "H1-E8-RELATIONSHIP-SCHEMA (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "7 Relationships",
+   "capability": "Suppliers",
+   "level": "IMPLEMENTED",
+   "evidence": "SupplierConnection (packages/db/prisma/schema.prisma:7308); PurchaseOrder.supplierName (packages/db/prisma/schema.prisma:6058-6070).",
+   "tests": "marketplace-routing-concurrency (real DB, store routing only)",
+   "hidden_in_v1": "suppliers",
+   "packets": [
+    "MD-PROC-SUPPLIER-QUOTES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "7 Relationships",
+   "capability": "Consent-gated referrals to a partner business (CHS)",
+   "level": "IMPLEMENTED",
+   "evidence": "Referral stays in the sender metaData; the receiver never sees it (PROGRAMME-PLAN-001.json:2324). ConsentRecord types lack referral (packages/db/prisma/schema.prisma:11391-11408).",
+   "tests": "mocked",
+   "hidden_in_v1": "crm_network",
+   "packets": [
+    "H1-E8-REFERRAL-DECISION (in-progress)",
+    "H1-E8-REFERRAL-SERVER (todo)",
+    "H1-E8-REFERRAL-WEB (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "8 Procurement",
+   "capability": "Purchase orders",
+   "level": "IMPLEMENTED",
+   "evidence": "PurchaseOrder (packages/db/prisma/schema.prisma:6058); module scope missing on create (ledger FU-L-042).",
+   "tests": "apps/server/test/marketplace-routing-concurrency, census-marketplace (real DB, scope only)",
+   "hidden_in_v1": "procurement",
+   "packets": [
+    "FU-L-042 (todo)",
+    "FU-L-044 (todo)",
+    "H1-E4-ENFORCE-PROCUREMENT (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "8 Procurement",
+   "capability": "Supplier quotes and comparison",
+   "level": "ABSENT",
+   "evidence": "ProcurementRequest (packages/db/prisma/schema.prisma:10387) is AI-generated package ideas, not supplier quotes.",
+   "tests": "",
+   "hidden_in_v1": "procurement",
+   "packets": [
+    "MD-PROC-SUPPLIER-QUOTES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "8 Procurement",
+   "capability": "Approval chains for purchases",
+   "level": "DESIGNED",
+   "evidence": "Packet defined; not built.",
+   "tests": "",
+   "hidden_in_v1": "procurement",
+   "packets": [
+    "H1-E4-ENFORCE-PROCUREMENT (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "8 Procurement",
+   "capability": "Supplier evaluation",
+   "level": "ABSENT",
+   "evidence": "No supplier score.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-PROC-SUPPLIER-QUOTES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "8 Procurement",
+   "capability": "Importing (shipments, customs)",
+   "level": "IMPLEMENTED",
+   "evidence": "Shipment, CustomsDeclaration (packages/db/prisma/schema.prisma:5952,5990); import orders in metaData (apps/server/src/modules/continental-ops/serial-warranty.controller.ts:63-199).",
+   "tests": "mocked",
+   "hidden_in_v1": "continental_ops",
+   "packets": [
+    "H1-E1-IMPORT-ORDER-SCHEMA (todo)",
+    "H1-E1-IMPORT-ORDER-SERVER (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "8 Procurement",
+   "capability": "Landed costs",
+   "level": "IMPLEMENTED",
+   "evidence": "Estimate only (apps/server/src/modules/commerce/landed-cost-engine.service.ts:93); not allocated to stock cost.",
+   "tests": "no test",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-PROC-LANDED-COST-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "8 Procurement",
+   "capability": "Delivery (goods receipt against PO)",
+   "level": "IMPLEMENTED",
+   "evidence": "GoodsReceipt (packages/db/prisma/schema.prisma:5075), apps/server/src/modules/continental-ops/goods-receipt.service.ts.",
+   "tests": "no GRN real-DB test of the receipt itself",
+   "hidden_in_v1": "continental_ops",
+   "packets": [
+    "H1-E1-IMPORT-ORDER-SERVER (todo)",
+    "H1-E2-SERIAL-INVENTORY-SERVER (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "9 Inventory",
+   "capability": "Consumables and stock levels by location",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Warehouse/InventoryStock/StockMovement (packages/db/prisma/schema.prisma:5820-5886).",
+   "tests": "apps/server/test/inventory-summary-skus, storefront-oversell, settle-no-stock (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "W11-WEB-INVENTORY-REFUSALS (changes_requested)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "9 Inventory",
+   "capability": "Batch / lot numbers",
+   "level": "ABSENT",
+   "evidence": "No batch column.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INV-BATCH-EXPIRY-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "9 Inventory",
+   "capability": "Expiry dates (FEFO, quarantine)",
+   "level": "ABSENT",
+   "evidence": "No expiry on stock.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INV-BATCH-EXPIRY-SERVER (new)",
+    "MD-INV-BATCH-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "9 Inventory",
+   "capability": "Equipment serial numbers",
+   "level": "IMPLEMENTED",
+   "evidence": "Serials in metaData; no serial column in packages/db/prisma/schema.prisma (apps/server/src/modules/continental-ops/serial-warranty.service.ts:532-555).",
+   "tests": "mocked (serial-warranty.spec.ts)",
+   "hidden_in_v1": "continental_ops",
+   "packets": [
+    "H1-E2-SERIAL-SCHEMA (todo)",
+    "H1-E2-SERIAL-INVENTORY-SERVER (todo)",
+    "MD-INV-EQUIPMENT-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "9 Inventory",
+   "capability": "Warranties",
+   "level": "IMPLEMENTED",
+   "evidence": "Warranty certificates in metaData.",
+   "tests": "mocked",
+   "hidden_in_v1": "continental_ops",
+   "packets": [
+    "H1-E2-WARRANTY-SERVER (todo)",
+    "H1-E2-WARRANTY-WEB (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "9 Inventory",
+   "capability": "Recalls",
+   "level": "ABSENT",
+   "evidence": "No recall model.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INV-RECALL-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "10 Compliance",
+   "capability": "Credential renewals",
+   "level": "DESIGNED",
+   "evidence": "See HR credentials.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-E6-CREDENTIAL-EXPIRY-WATCHER (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "10 Compliance",
+   "capability": "Business insurance and licence policies with renewal dates",
+   "level": "IMPLEMENTED",
+   "evidence": "Only through the generic Contract register with EXPIRY_30/7/1 alerts (packages/db/prisma/schema.prisma:82-94,865-990), hidden; guidance flag hasBusinessInsurance (packages/db/prisma/schema.prisma:6492).",
+   "tests": "mocked",
+   "hidden_in_v1": "contracts",
+   "packets": [
+    "MD-COMP-REGISTER-TYPES (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "10 Compliance",
+   "capability": "Internal policies and SOPs (versioned, acknowledged)",
+   "level": "IMPLEMENTED",
+   "evidence": "SopDocument (packages/db/prisma/schema.prisma:10958), apps/server/src/modules/sop/sop.service.ts:16-27; no web page, no version or acknowledgement.",
+   "tests": "no tests",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-KNOW-SOP-REGISTER-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "10 Compliance",
+   "capability": "Contracts register",
+   "level": "IMPLEMENTED",
+   "evidence": "Contract, ContractVersion, ContractAlert (packages/db/prisma/schema.prisma:865-990), apps/server/src/modules/contracts.",
+   "tests": "apps/server/src/modules/contracts/*.spec.ts (mocked)",
+   "hidden_in_v1": "contracts",
+   "packets": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "10 Compliance",
+   "capability": "Audits (plan, findings, follow-up)",
+   "level": "DESIGNED",
+   "evidence": "Inspection registers designed (S3-E6-HSSE-IPC-SERVER); no audit programme.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-E6-HSSE-IPC-SERVER (todo)",
+    "MD-COMP-AUDIT-PROGRAMME-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "10 Compliance",
+   "capability": "Vendor and data-processing register (subprocessors, hosting locations, DPA, renewal dates)",
+   "level": "DESIGNED",
+   "evidence": "Only a docs decision packet; no product register.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-HD-SUBPROCESSOR-DECISION (todo)",
+    "MD-COMP-VENDOR-REGISTER-RECORD (new)",
+    "MD-COMP-VENDOR-REGISTER-SERVER (new)",
+    "MD-COMP-VENDOR-REGISTER-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "10 Compliance",
+   "capability": "Incidents and corrective actions",
+   "level": "DESIGNED",
+   "evidence": "Packets defined; nothing on main.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-E6-INCIDENT-CAPA-SERVER (todo)",
+    "S3-E6-INCIDENT-CAPA-WEB (todo)",
+    "S3-HD-BREACH-RUNBOOK (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "10 Compliance",
+   "capability": "Data-class register and privacy policy (contact details + service-only notes)",
+   "level": "DESIGNED",
+   "evidence": "D-395 ruled the two classes; no record yet.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "HB-LEGAL-DATA-CLASS-SIGNOFF (todo)",
+    "H1-BETA-AGREEMENTS (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "11 Marketing",
+   "capability": "Website and booking page",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Public storefront /book/<slug>; site page builder hidden.",
+   "tests": "apps/server/test/public-catalog-projection, public-booking-grid (real DB); journey g-sell-online (red)",
+   "hidden_in_v1": "presence_pages",
+   "packets": [
+    "KP2-PORTAL-SECTIONS-SERVER (todo)",
+    "KP2-JOURNEY-PORTAL-BETA (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "11 Marketing",
+   "capability": "Campaigns",
+   "level": "IMPLEMENTED",
+   "evidence": "EmailCampaign, MarketingCampaignPlan (packages/db/prisma/schema.prisma:5215,10977).",
+   "tests": "scope census only",
+   "hidden_in_v1": "marketing",
+   "packets": [
+    "MD-PRIV-MARKETING-FENCE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "11 Marketing",
+   "capability": "Content",
+   "level": "IMPLEMENTED",
+   "evidence": "content-ops module.",
+   "tests": "scope census only",
+   "hidden_in_v1": "content",
+   "packets": [
+    "H1-E10-BRAND-KIT-SERVER (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "11 Marketing",
+   "capability": "Social",
+   "level": "IMPLEMENTED",
+   "evidence": "SocialPost (packages/db/prisma/schema.prisma:3959); connector hub in metaData (apps/server/src/modules/integration-hub/connector-hub.service.ts).",
+   "tests": "apps/server/test/social-disconnect-tenant, social-webhook-tenant (real DB, tenancy)",
+   "hidden_in_v1": "social",
+   "packets": [
+    "H1-E10-CONNECT-FLOW-SERVER (todo)",
+    "H1-E10-PUBLISH-APPROVAL-GATE (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "11 Marketing",
+   "capability": "Public health education with no patient data",
+   "level": "ABSENT",
+   "evidence": "No content or audience guard for a strict-tier business.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-PRIV-MARKETING-FENCE-SERVER (new)",
+    "H1-E10-PUBLISH-APPROVAL-GATE (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "11 Marketing",
+   "capability": "Leads",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "LeadForm/LeadFormSubmission (packages/db/prisma/schema.prisma:5294-5360).",
+   "tests": "apps/server/test/form-webhook-tenancy-attack, census-v1-a (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "KP2-CONTACT-SOURCE-TAGS (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "12 Customer service",
+   "capability": "Enquiries (WhatsApp, web, phone capture)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "WhatsApp inbound capture to contacts; inbox page hidden.",
+   "tests": "apps/server/test/wa-inbound-capture.integration.test.ts (real DB); journey cd-whatsapp-capture (red)",
+   "hidden_in_v1": "inbox",
+   "packets": [
+    "MD-CS-CASES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "12 Customer service",
+   "capability": "Complaints",
+   "level": "IMPLEMENTED",
+   "evidence": "SupportTicket (packages/db/prisma/schema.prisma:4600), apps/server/src/modules/helpdesk/helpdesk.service.ts:20; no complaint type or SLA.",
+   "tests": "helpdesk.service.spec.ts (mocked)",
+   "hidden_in_v1": "helpdesk",
+   "packets": [
+    "MD-CS-CASES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "12 Customer service",
+   "capability": "Service recovery (refund, credit, rebook linked to a case)",
+   "level": "ABSENT",
+   "evidence": "Refund and credit note exist but are not linked to a case.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-CS-CASES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "12 Customer service",
+   "capability": "Follow-ups",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "ContactTask; Ready-to-send rows.",
+   "tests": "apps/server/test/ready-to-send.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "12 Customer service",
+   "capability": "Satisfaction measurement",
+   "level": "ABSENT",
+   "evidence": "Only review requests (apps/server/src/modules/conversion/review-solicitation.service.ts; apps/server/test/review-solicitation-dedupe.integration.test.ts); no satisfaction score.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-CS-CASES-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "13 Project management",
+   "capability": "Projects, tasks and plans",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Project/ProjectTask (packages/db/prisma/schema.prisma:4353-4440).",
+   "tests": "apps/server/test/projects-tasks-plans, projects-budget-assignee-scope (real DB)",
+   "hidden_in_v1": "projects",
+   "packets": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "13 Project management",
+   "capability": "Milestones and deliverables",
+   "level": "IMPLEMENTED",
+   "evidence": "ProjectMilestone/ProjectDeliverable (packages/db/prisma/schema.prisma:10691-10750).",
+   "tests": "unit",
+   "hidden_in_v1": "projects",
+   "packets": [],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "13 Project management",
+   "capability": "Time tracking",
+   "level": "IMPLEMENTED",
+   "evidence": "TimeEntry (packages/db/prisma/schema.prisma:4441).",
+   "tests": "time-tracking specs (mocked)",
+   "hidden_in_v1": "time_tracking",
+   "packets": [
+    "MD-HR-PAY-INPUTS-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "14 Knowledge management",
+   "capability": "SOPs",
+   "level": "IMPLEMENTED",
+   "evidence": "apps/server/src/modules/sop/sop.service.ts (no web page).",
+   "tests": "no tests",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-KNOW-SOP-REGISTER-SERVER (new)",
+    "MD-KNOW-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "14 Knowledge management",
+   "capability": "Manuals and documents",
+   "level": "IMPLEMENTED",
+   "evidence": "DocumentInstance (packages/db/prisma/schema.prisma:7015); business knowledge upload.",
+   "tests": "apps/server/test/knowledge-upload-scope.integration.test.ts (KEY knowledge scope)",
+   "hidden_in_v1": null,
+   "packets": [
+    "TOF-KNOWLEDGE-UPLOAD (todo, v1)",
+    "MD-KNOW-SOP-REGISTER-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "14 Knowledge management",
+   "capability": "Training (courses, completion, expiry)",
+   "level": "IMPLEMENTED",
+   "evidence": "Course/CourseEnrollment (packages/db/prisma/schema.prisma:5421-5468) in the community module.",
+   "tests": "education spec (mocked)",
+   "hidden_in_v1": "community",
+   "packets": [
+    "S3-E6-CREDENTIAL-SERVER (todo) for training records",
+    "MD-KNOW-SOP-REGISTER-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "15 Business intelligence",
+   "capability": "Profitability by service, location, payer",
+   "level": "IMPLEMENTED",
+   "evidence": "Product margins (apps/server/src/modules/commerce/margin-analysis.service.ts), revenue reporting; nothing by payer or visit.",
+   "tests": "finance-overview-truth covers totals only",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-BI-SERVICE-PROFITABILITY-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "15 Business intelligence",
+   "capability": "Utilisation (staff, rooms, field teams)",
+   "level": "IMPLEMENTED",
+   "evidence": "apps/server/src/modules/bookings/booking-optimizer.service.ts:8-67.",
+   "tests": "no test",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-BI-SERVICE-PROFITABILITY-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "15 Business intelligence",
+   "capability": "De-identified executive and board reports",
+   "level": "DESIGNED",
+   "evidence": "Board pack packets defined.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-E5-PACK-CONTRACT-DESIGN (todo)",
+    "S3-E5-PACK-ASSEMBLER (todo)",
+    "S3-E5-ZERO-PHI (todo)",
+    "S3-E5-PACK-RENDER (todo)",
+    "S3-E5-PACK-SIGNOFF (todo)",
+    "S3-E5-PACK-WEB (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "15 Business intelligence",
+   "capability": "Success variables / KPIs per business",
+   "level": "DESIGNED",
+   "evidence": "",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-E5-SUCCESS-VARIABLE-REGISTRY (todo)",
+    "S3-E5-KPI-MED (todo)",
+    "H1-E4-KSV-GOVERNANCE-SERVER (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "16 Automation",
+   "capability": "Deterministic workflows",
+   "level": "IMPLEMENTED",
+   "evidence": "AutomationFlow/FlowRun (packages/db/prisma/schema.prisma:11533-11625) hidden; job runner claims proven.",
+   "tests": "apps/server/test/job-runner-claims, cross-module-job-poller (real DB, infrastructure)",
+   "hidden_in_v1": "automations",
+   "packets": [
+    "MD-AUTO-DETERMINISTIC-PROOF (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "16 Automation",
+   "capability": "Approvals",
+   "level": "IMPLEMENTED",
+   "evidence": "See governance approval chains.",
+   "tests": "mocked",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-E4-APPROVALS-WEB (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "16 Automation",
+   "capability": "Reminders (bookings, invoices)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Reminder honesty, send gate, waitlist expiry.",
+   "tests": "apps/server/test/reminder-honesty, send-reminder-status-gate, booking-waitlist-expiry (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-SCHEDULER-RUN (todo, v1)",
+    "FU-REMINDER-HONESTY (in-progress, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "16 Automation",
+   "capability": "Reconciliation (bank rules, matching)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "apps/server/src/modules/finance/bank-rule.service.ts, bank-matching.service.ts.",
+   "tests": "apps/server/test/bank-statement-ingest (real DB)",
+   "hidden_in_v1": null,
+   "packets": [],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "16 Automation",
+   "capability": "Escalation (time-based to the next approver)",
+   "level": "IMPLEMENTED",
+   "evidence": "Manual escalateRequest (apps/server/src/modules/approvals/approval-request.service.ts:494-506); no timer.",
+   "tests": "mocked",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-AUTO-ESCALATION-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "16 Automation",
+   "capability": "Authorised agent actions",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "KEY action boundary.",
+   "tests": "apps/server/test/key-action-boundary, key-action-proposal-claim (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "IA-012-A (changes_requested)",
+    "H1-E4-ENFORCE-KEY-PROPOSALS (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "16 Automation",
+   "capability": "Critical workflows work with KEY and AI off (per business)",
+   "level": "IMPLEMENTED",
+   "evidence": "KEY_DISABLED is deployment-wide (apps/server/src/core/config/env.ts:290-307; apps/web/src/hooks/use-key-enabled.ts:3-21). Journeys run in ai-disabled and key-disabled jobs but are red at dd6fdb05a.",
+   "tests": "apps/server/test/identity-me-key-disabled.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "HB-BIZ-AI-SWITCH-SERVER (todo)",
+    "HB-BIZ-AI-SWITCH-WEB (todo)",
+    "H1-BETA-AI-OFF-PROOF (todo)",
+    "JOURNEYS-GREEN (claimed)",
+    "MD-AUTO-DETERMINISTIC-PROOF (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "17 Integration management",
+   "capability": "Clinical app contract (system-of-record boundaries, event schema, auth, idempotency, no clinical fields)",
+   "level": "ABSENT",
+   "evidence": "No partner-system contract. Building blocks: ExternalObjectMap (packages/db/prisma/schema.prisma:11154), HMAC outbound webhooks (apps/server/src/modules/webhooks/webhook-dispatcher.service.ts:4) and API keys, both hidden in v1.",
+   "tests": "",
+   "hidden_in_v1": "webhooks, api_keys",
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new)",
+    "MD-INT-CONTRACT-SCHEMA (new)",
+    "MD-INT-INBOUND-SERVER (new)",
+    "MD-INT-OUTBOUND-SERVER (new)",
+    "MD-INT-SYNTHETIC-CONTRACT-TEST (new)",
+    "MD-INT-CREDENTIALS-WEB (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "17 Integration management",
+   "capability": "Payment gateways",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "WiPay, PayPal, Stripe with own keys and verified webhooks.",
+   "tests": "apps/server/test/storefront-own-payment-keys, store-stripe-own-key, commerce-payment-idempotency (real DB); no sandbox run",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-STAGING-RUN (todo, v1)",
+    "MD-PAY-WALLET-ADAPTER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "17 Integration management",
+   "capability": "Calendars",
+   "level": "IMPLEMENTED",
+   "evidence": "Google calendar sync (calendar module, CalendarSyncConflict).",
+   "tests": "apps/server/test/calendar-names-scope (real DB, read scope); provider calls mocked",
+   "hidden_in_v1": null,
+   "packets": [
+    "GATE-STAGING-RUN (todo, v1)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "17 Integration management",
+   "capability": "Communications (email, WhatsApp, SMS)",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Invoice and booking emails, WhatsApp capture.",
+   "tests": "apps/server/test/key-invoice-email-pay-link, document-email-line-totals, wa-inbound-capture (real DB, provider stubbed)",
+   "hidden_in_v1": "whatsapp",
+   "packets": [
+    "GATE-STAGING-RUN (todo, v1)",
+    "H1-E8-OUTREACH-CONSENT-GATE (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Healthcare enterprise profile (configuration, never special-cased code)",
+   "level": "DESIGNED",
+   "evidence": "D-388; GEN-NO-TENANT-HARDCODE in review; entitlement covers six engines, not the v1-hidden modules Med Domain needs.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "GEN-NO-TENANT-HARDCODE (review)",
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER (todo)",
+    "FU-L-059 (todo)",
+    "MD-PROFILE-HEALTH-ENTERPRISE-DESIGN (new)",
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Tenant isolation for strict-tier engines",
+   "level": "INDEPENDENTLY_TESTED",
+   "evidence": "Core routes isolated; engine routes not.",
+   "tests": "apps/server/test/tenant-scope-extension, contact-scoped-tenancy, cross-business-intelligence (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-FND-ISOLATION-HARNESS (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "No clinical free text or uploads at public intake or in staff notes",
+   "level": "IMPLEMENTED",
+   "evidence": "Public booking accepts 1,000-character notes (apps/server/src/modules/bookings/dto/public-create-booking.dto.ts:75-79); intake accepts uploads (apps/server/src/modules/site/site.controller.ts:592). Tier policy exists in metaData only.",
+   "tests": "mocked",
+   "hidden_in_v1": null,
+   "packets": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER (todo)",
+    "KP2-HEALTH-INTAKE-BAR-WEB (todo)",
+    "MD-PRIV-NOTES-RULE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Cross-business fence for businesses with shared owners",
+   "level": "IMPLEMENTED",
+   "evidence": "Cross-business intelligence aggregates every business a member belongs to, with module scopes (cross-business-intelligence.integration.test.ts); no strict-tier exclusion.",
+   "tests": "apps/server/test/cross-business-intelligence.integration.test.ts (real DB)",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-PRIV-CROSS-BUSINESS-FENCE-SERVER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Engine audit trail",
+   "level": "DESIGNED",
+   "evidence": "",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-FND-ENGINE-AUDIT-TRAIL (todo)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Backup",
+   "level": "IMPLEMENTED",
+   "evidence": "deploy.sh takes a verified backup before each deploy (docs/DEPLOY_RUNBOOK.md:73; scripts/deploy/backup.sh).",
+   "tests": "not drilled",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-OPS-BACKUP-RESTORE-DRILL (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Restore (whole platform and one business)",
+   "level": "DESIGNED",
+   "evidence": "Rollback runbook and tenant export are packets.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "H1-BETA-TENANT-EXPORT (todo)",
+    "H1-BETA-ROLLBACK-RUNBOOK (todo)",
+    "MD-OPS-BACKUP-RESTORE-DRILL (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Incident response",
+   "level": "DESIGNED",
+   "evidence": "",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "S3-HD-BREACH-RUNBOOK (todo)",
+    "MD-OPS-INCIDENT-DRILL (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Downtime procedure (work continues on paper, re-entered after)",
+   "level": "ABSENT",
+   "evidence": "",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-OPS-DOWNTIME-PACK (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "0 Cross-cutting (gates 9, 11, 12)",
+   "capability": "Per-requirement readiness ledger (D-396 ladder, machine-checked)",
+   "level": "ABSENT",
+   "evidence": "This document is the first instance; nothing checks it.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-READINESS-LEDGER (new)"
+   ],
+   "scope": "KEYFLOWOS"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Clinical identity (medical record number, demographics beyond contact details)",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Clinical history, diagnoses, problem lists",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Medications and prescribing",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Investigations and results",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Care plans",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Clinical consent (to treatment)",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Encounter and visit clinical notes",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Clinical decision support (KEY never diagnoses or prescribes)",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  },
+  {
+   "engine": "Clinical system of record (the clinical app)",
+   "capability": "Clinical coding for claims (if insurers require diagnosis codes)",
+   "level": "N/A",
+   "evidence": "D-396 (1): the clinical app is the system of record; KEYFLOWOS holds only contact details and service-only notes (D-395) and receives authorised service events.",
+   "tests": "",
+   "hidden_in_v1": null,
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new) names the boundary"
+   ],
+   "scope": "OUT OF KEYFLOWOS SCOPE"
+  }
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "gate": "Both founders govern with enforceable permissions",
+   "level": "IMPLEMENTED",
+   "strongest_part": "IMPLEMENTED",
+   "components": [
+    {
+     "capability": "Reserved matters need both founders",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "TTD spend matrix (500 / 2,500 / 5,000 / both founders)",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Rolling 7-day anti-splitting",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "No self-approval",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Conflict recusal and related-party register",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Safety officer suspends an unsafe system without a board vote; founders lift",
+     "level": "IMPLEMENTED"
+    }
+   ],
+   "state_now": "Authority matrix code exists (metaData, mocked, hidden) but is not wired to expenses or purchases; spend values unconfirmed (OQ-SPEND-BATCH4); no safety-officer suspend.",
+   "to_move_up": "INDEPENDENTLY_TESTED: H1-E4-ANTISPLIT-DB-PROOF and H1-E4-ENFORCE-EXPENSES on a real database, MD-GOV-SAFETY-SUSPEND-SERVER, and MD-JOURNEY-MED-DAY1 green. PRODUCTION_VERIFIED: HB-GATE-MED-LIVE at the production head with confirmed values. OPERATIONALLY_ACCEPTED: MD-OPS-ACCEPTANCE.",
+   "packets": [
+    "V1-E4-POLICY-STATES (claimed)",
+    "H1-E4-POLICY-SCHEMA (todo)",
+    "H1-E4-POLICY-CHANGE-QUORUM (todo)",
+    "H1-E4-RELATED-PARTY-REGISTER (todo)",
+    "H1-E4-ENFORCE-EXPENSES (todo)",
+    "H1-E4-ENFORCE-PROCUREMENT (todo)",
+    "H1-E4-ANTISPLIT-DB-PROOF (todo)",
+    "H1-E4-POLICY-WEB (todo)",
+    "H1-E4-APPROVALS-WEB (todo)",
+    "MD-GOV-SAFETY-SUSPEND-SERVER (new)",
+    "MD-GOV-SAFETY-SUSPEND-WEB (new)",
+    "MD-GOV-REGISTER-SERVER (new)"
+   ]
+  },
+  {
+   "id": "G2",
+   "gate": "All service types configured, booked, delivered and billed",
+   "level": "ABSENT",
+   "strongest_part": "INDEPENDENTLY_TESTED",
+   "components": [
+    {
+     "capability": "Appointments",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Home-visit dispatch",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Visit completion evidence and reconciliation to billing",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Memberships (client plans with entitlements)",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Service packages (N visits, prepaid, consumed by bookings)",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Rooms and bookable resources",
+     "level": "ABSENT"
+    }
+   ],
+   "state_now": "Clinic-style appointments, deposits and invoices are tested on a real database; home visits are JSON-only; memberships, packages and rooms do not exist.",
+   "to_move_up": "First day (home care, self-pay and organisation payers): dispatch on tables + MD-FIELD-VISIT-RECONCILE + MD-JOURNEY-MED-DAY1. Full gate: MD-REV-PLANS-*, MD-CLINIC-RESOURCES-*.",
+   "packets": [
+    "H1-E3-DISPATCH-BOARD-SERVER (todo)",
+    "H1-E3-DISPATCH-BOARD-WEB (todo)",
+    "MD-FIELD-VISIT-RECONCILE-SERVER (new)",
+    "MD-JOURNEY-MED-DAY1 (new)",
+    "MD-REV-PLANS-SERVER (new)",
+    "MD-REV-PLANS-WEB (new)",
+    "MD-CLINIC-RESOURCES-SERVER (new)",
+    "MD-CLINIC-RESOURCES-WEB (new)"
+   ]
+  },
+  {
+   "id": "G3",
+   "gate": "Staff and contractors onboarded, credentialed and compensated",
+   "level": "ABSENT",
+   "strongest_part": "INDEPENDENTLY_TESTED",
+   "components": [
+    {
+     "capability": "Onboarding (access, role, first-day checklist)",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Credentials (licences, indemnity, training) with expiry",
+     "level": "DESIGNED"
+    },
+    {
+     "capability": "Payroll inputs (hours, visits, rates per person)",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Worker types: permanent, part-time, contractor, external provider",
+     "level": "ABSENT"
+    }
+   ],
+   "state_now": "Invites and payroll tables are tested; no credential register, no engagement types, no clinician preset; payroll is hidden in v1.",
+   "to_move_up": "S3-E6 credential chain, H1-FND-BETA-ROLES, MD-PROFILE-HEALTH-ENTERPRISE-SERVER, MD-HR-ENGAGEMENTS-SERVER, MD-HR-PAY-INPUTS-*; journey covers an expired indemnity block.",
+   "packets": [
+    "H1-FND-BETA-ROLES (todo)",
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER (new)",
+    "S3-E6-CREDENTIAL-SERVER (todo)",
+    "S3-E6-CREDENTIAL-DISPATCH-BLOCK (todo)",
+    "S3-E6-CREDENTIAL-WEB (todo)",
+    "MD-HR-ENGAGEMENTS-SERVER (new)",
+    "MD-HR-PAY-INPUTS-SERVER (new)",
+    "MD-HR-PAY-INPUTS-WEB (new)",
+    "MD-HR-ROSTER-SERVER (new)"
+   ]
+  },
+  {
+   "id": "G4",
+   "gate": "Home visits dispatched, rescheduled and reconciled",
+   "level": "IMPLEMENTED",
+   "strongest_part": "INDEPENDENTLY_TESTED",
+   "components": [
+    {
+     "capability": "Home-visit dispatch",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Visit confirmation and rescheduling",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Visit completion evidence and reconciliation to billing",
+     "level": "IMPLEMENTED"
+    }
+   ],
+   "state_now": "Rescheduling of bookings is tested; dispatch and completion are JSON-only and mocked; no reconciliation.",
+   "to_move_up": "H1-E3 dispatch chain on tables, MD-FIELD-VISIT-RECONCILE-*, journey green; then production gate.",
+   "packets": [
+    "H1-E3-DISPATCH-SCHEMA (todo)",
+    "H1-E3-DISPATCH-BOARD-SERVER (todo)",
+    "H1-E3-CREW-ACCESS-SERVER (todo)",
+    "H1-E3-CREW-MOBILE-WEB (todo)",
+    "MD-FIELD-VISIT-RECONCILE-SERVER (new)",
+    "MD-FIELD-VISIT-RECONCILE-WEB (new)",
+    "H1-S2-JOURNEY-MEDDOMAIN (todo)"
+   ]
+  },
+  {
+   "id": "G5",
+   "gate": "All payer categories and mixed payments",
+   "level": "ABSENT",
+   "strongest_part": "INDEPENDENTLY_TESTED",
+   "components": [
+    {
+     "capability": "Distinct parties: payer, patient (client), beneficiary, booking contact, caregiver; paying grants no record access",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Insurance billing (claims, remittance)",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Co-payments (one charge split between client and payer)",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Institutional and employer billing (consolidated statements)",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Mixed payments: several methods and part payments on one invoice",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Pluggable local payment methods incl. mobile wallets (e.g. WAM)",
+     "level": "IMPLEMENTED"
+    }
+   ],
+   "state_now": "Several methods and part payments per invoice are tested; there is no payer distinct from the client, no insurer, co-pay or institutional billing, and no wallet method.",
+   "to_move_up": "First day: MD-PARTY-ROLES-*, MD-PAY-METHOD-REGISTRY-*. Full gate: MD-REV-SPLIT-BILLING, MD-REV-INSURANCE-CLAIMS, MD-REV-INSTITUTION-BILLING, MD-REV-BILLING-WEB, wallet adapter.",
+   "packets": [
+    "MD-PARTY-ROLES-SERVER (new)",
+    "MD-PARTY-ROLES-WEB (new)",
+    "MD-PAY-METHOD-REGISTRY-SERVER (new)",
+    "MD-PAY-METHOD-REGISTRY-WEB (new)",
+    "MD-REV-SPLIT-BILLING-SERVER (new)",
+    "MD-REV-INSURANCE-CLAIMS-SERVER (new)",
+    "MD-REV-INSTITUTION-BILLING-SERVER (new)",
+    "MD-REV-BILLING-WEB (new)",
+    "MD-PAY-WALLET-ADAPTER (new)"
+   ]
+  },
+  {
+   "id": "G6",
+   "gate": "Finance reconciles with real payments and expenses",
+   "level": "INDEPENDENTLY_TESTED",
+   "strongest_part": "INDEPENDENTLY_TESTED",
+   "components": [
+    {
+     "capability": "Accounting: chart of accounts, journals, ledger, trial balance",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Payments (record, gateway, idempotent webhooks)",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Expenses",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Bank reconciliation",
+     "level": "INDEPENDENTLY_TESTED"
+    }
+   ],
+   "state_now": "Ledger, payments, expenses and bank matching have real-database tests; nothing is proven with real money in production, and the money journey (H) is red.",
+   "to_move_up": "PRODUCTION_VERIFIED: GATE-JOURNEY-RUN and GATE-STAGING-RUN green, redeploy by approval, then a reconciled first week on production (HB-GATE-MED-LIVE). Wallet payments reconcile by reference (MD-PAY-METHOD-REGISTRY-SERVER).",
+   "packets": [
+    "GATE-JOURNEY-RUN (todo)",
+    "GATE-STAGING-RUN (todo)",
+    "MD-PAY-METHOD-REGISTRY-SERVER (new)",
+    "MD-FIELD-VISIT-RECONCILE-SERVER (new)",
+    "HB-GATE-MED-LIVE (todo)",
+    "MD-OPS-ACCEPTANCE (new)"
+   ]
+  },
+  {
+   "id": "G7",
+   "gate": "Procurement, inventory and equipment lifecycles",
+   "level": "ABSENT",
+   "strongest_part": "IMPLEMENTED",
+   "components": [
+    {
+     "capability": "Purchase orders",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Supplier quotes and comparison",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Batch / lot numbers",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Expiry dates (FEFO, quarantine)",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Recalls",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Equipment allocation to staff and visits",
+     "level": "ABSENT"
+    }
+   ],
+   "state_now": "Stock levels are tested; POs exist but are hidden and ungated; no batch, expiry, recall or equipment register.",
+   "to_move_up": "Enterprise E2 waves (MD-INV-*, MD-PROC-*), after the CHS-track serial and import-order tables.",
+   "packets": [
+    "H1-E4-ENFORCE-PROCUREMENT (todo)",
+    "MD-PROC-SUPPLIER-QUOTES-SERVER (new)",
+    "MD-PROC-LANDED-COST-SERVER (new)",
+    "MD-INV-BATCH-EXPIRY-SERVER (new)",
+    "MD-INV-RECALL-SERVER (new)",
+    "MD-INV-EQUIPMENT-SERVER (new)",
+    "MD-INV-BATCH-WEB (new)",
+    "MD-INV-EQUIPMENT-WEB (new)",
+    "MD-PROC-WEB (new)"
+   ]
+  },
+  {
+   "id": "G8",
+   "gate": "Clinical app integration passes end-to-end synthetic tests",
+   "level": "ABSENT",
+   "strongest_part": "ABSENT",
+   "components": [
+    {
+     "capability": "Clinical app contract (system-of-record boundaries, event schema, auth, idempotency, no clinical fields)",
+     "level": "ABSENT"
+    }
+   ],
+   "state_now": "No contract, endpoint or simulator.",
+   "to_move_up": "MD-INT-CONTRACT-DESIGN (DESIGNED), MD-INT-* server packets, MD-INT-SYNTHETIC-CONTRACT-TEST in CI (INDEPENDENTLY_TESTED), the same suite on staging, then a live link (PRODUCTION_VERIFIED).",
+   "packets": [
+    "MD-INT-CONTRACT-DESIGN (new)",
+    "MD-INT-CONTRACT-SCHEMA (new)",
+    "MD-INT-INBOUND-SERVER (new)",
+    "MD-INT-OUTBOUND-SERVER (new)",
+    "MD-INT-CREDENTIALS-WEB (new)",
+    "MD-INT-SYNTHETIC-CONTRACT-TEST (new)"
+   ]
+  },
+  {
+   "id": "G9",
+   "gate": "No patient information leaks into marketing, general AI or other businesses",
+   "level": "ABSENT",
+   "strongest_part": "INDEPENDENTLY_TESTED",
+   "components": [
+    {
+     "capability": "Distinct parties: payer, patient (client), beneficiary, booking contact, caregiver; paying grants no record access",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "No clinical free text or uploads at public intake or in staff notes",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Cross-business fence for businesses with shared owners",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Critical workflows work with KEY and AI off (per business)",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Public health education with no patient data",
+     "level": "ABSENT"
+    },
+    {
+     "capability": "Tenant isolation for strict-tier engines",
+     "level": "INDEPENDENTLY_TESTED"
+    }
+   ],
+   "state_now": "Core tenant isolation is tested; public intake takes free text and uploads; AI can only be switched off for the whole deployment; cross-business reads include strict-tier data; nothing fences marketing.",
+   "to_move_up": "First day: intake bar, notes rule, per-business AI switch, cross-business fence, isolation harness, marketing module kept off by the profile. Full gate: MD-PRIV-MARKETING-FENCE-SERVER before marketing is on.",
+   "packets": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER (todo)",
+    "KP2-HEALTH-INTAKE-BAR-WEB (todo)",
+    "MD-PRIV-NOTES-RULE-SERVER (new)",
+    "HB-BIZ-AI-SWITCH-SERVER (todo)",
+    "HB-BIZ-AI-SWITCH-WEB (todo)",
+    "H1-BETA-AI-OFF-PROOF (todo)",
+    "MD-PRIV-CROSS-BUSINESS-FENCE-SERVER (new)",
+    "H1-FND-ISOLATION-HARNESS (todo)",
+    "MD-PARTY-ROLES-SERVER (new)",
+    "MD-PRIV-MARKETING-FENCE-SERVER (new)"
+   ]
+  },
+  {
+   "id": "G10",
+   "gate": "Vendor agreements, privacy policies and compliance registers complete",
+   "level": "DESIGNED",
+   "strongest_part": "IMPLEMENTED",
+   "components": [
+    {
+     "capability": "Vendor and data-processing register (subprocessors, hosting locations, DPA, renewal dates)",
+     "level": "DESIGNED"
+    },
+    {
+     "capability": "Data-class register and privacy policy (contact details + service-only notes)",
+     "level": "DESIGNED"
+    },
+    {
+     "capability": "Incidents and corrective actions",
+     "level": "DESIGNED"
+    },
+    {
+     "capability": "Business insurance and licence policies with renewal dates",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Audits (plan, findings, follow-up)",
+     "level": "DESIGNED"
+    }
+   ],
+   "state_now": "Only generic contracts with expiry alerts (hidden, mocked); the vendor register, data-class register, incidents and audits exist only as packets.",
+   "to_move_up": "First day: HB-LEGAL-DATA-CLASS-SIGNOFF, H1-BETA-AGREEMENTS, MD-COMP-VENDOR-REGISTER-RECORD (records, DESIGNED), then the vendor register in product in month one. Full gate: incident/CAPA, register types, audit programme, SOP register.",
+   "packets": [
+    "HB-LEGAL-DATA-CLASS-SIGNOFF (todo)",
+    "H1-BETA-AGREEMENTS (todo)",
+    "S3-HD-SUBPROCESSOR-DECISION (todo)",
+    "MD-COMP-VENDOR-REGISTER-RECORD (new)",
+    "MD-COMP-VENDOR-REGISTER-SERVER (new)",
+    "MD-COMP-VENDOR-REGISTER-WEB (new)",
+    "S3-E6-INCIDENT-CAPA-SERVER (todo)",
+    "MD-COMP-REGISTER-TYPES (new)",
+    "MD-COMP-AUDIT-PROGRAMME-SERVER (new)",
+    "MD-KNOW-SOP-REGISTER-SERVER (new)"
+   ]
+  },
+  {
+   "id": "G11",
+   "gate": "Critical workflows work with KEY and AI disabled",
+   "level": "IMPLEMENTED",
+   "strongest_part": "INDEPENDENTLY_TESTED",
+   "components": [
+    {
+     "capability": "Critical workflows work with KEY and AI off (per business)",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Reminders (bookings, invoices)",
+     "level": "INDEPENDENTLY_TESTED"
+    },
+    {
+     "capability": "Reconciliation (bank rules, matching)",
+     "level": "INDEPENDENTLY_TESTED"
+    }
+   ],
+   "state_now": "Deployment-wide switches exist and journeys run under ai-disabled and key-disabled, but those runs are red (72 failures at dd6fdb05a); there is no per-business switch.",
+   "to_move_up": "JOURNEYS-GREEN, HB-BIZ-AI-SWITCH-*, H1-BETA-AI-OFF-PROOF, MD-AUTO-DETERMINISTIC-PROOF (INDEPENDENTLY_TESTED); production gate (PRODUCTION_VERIFIED).",
+   "packets": [
+    "JOURNEYS-GREEN (claimed)",
+    "GATE-SCHEDULER-RUN (todo)",
+    "HB-BIZ-AI-SWITCH-SERVER (todo)",
+    "HB-BIZ-AI-SWITCH-WEB (todo)",
+    "H1-BETA-AI-OFF-PROOF (todo)",
+    "MD-AUTO-DETERMINISTIC-PROOF (new)"
+   ]
+  },
+  {
+   "id": "G12",
+   "gate": "Backup, restore, incident response and downtime procedures tested",
+   "level": "ABSENT",
+   "strongest_part": "IMPLEMENTED",
+   "components": [
+    {
+     "capability": "Backup",
+     "level": "IMPLEMENTED"
+    },
+    {
+     "capability": "Restore (whole platform and one business)",
+     "level": "DESIGNED"
+    },
+    {
+     "capability": "Incident response",
+     "level": "DESIGNED"
+    },
+    {
+     "capability": "Downtime procedure (work continues on paper, re-entered after)",
+     "level": "ABSENT"
+    }
+   ],
+   "state_now": "deploy.sh takes a verified backup; no restore drill, incident drill or downtime procedure.",
+   "to_move_up": "MD-OPS-BACKUP-RESTORE-DRILL, MD-OPS-INCIDENT-DRILL, MD-OPS-DOWNTIME-PACK, H1-BETA-ROLLBACK-RUNBOOK; each drill done on the production procedure counts as PRODUCTION_VERIFIED.",
+   "packets": [
+    "H1-BETA-TENANT-EXPORT (todo)",
+    "H1-BETA-ROLLBACK-RUNBOOK (todo)",
+    "MD-OPS-BACKUP-RESTORE-DRILL (new)",
+    "MD-OPS-INCIDENT-DRILL (new)",
+    "MD-OPS-DOWNTIME-PACK (new)",
+    "S3-HD-BREACH-RUNBOOK (todo)",
+    "MD-GOV-SAFETY-SUSPEND-SERVER (new)"
+   ]
+  }
+ ],
+ "new_packets": [
+  {
+   "id": "MD-PROFILE-HEALTH-ENTERPRISE-DESIGN",
+   "title": "Design the healthcare enterprise profile: one configuration bundle (privacy tier, AI off, intake bar, engines and v1-hidden modules on, role presets, register types, draft approval policy) applied to any business by settings",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "GEN-NO-TENANT-HARDCODE",
+    "H1-FND-BETA-SCOPE-DECISION"
+   ],
+   "extends": [
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "H1-BETA-TENANT-PROVISION"
+   ],
+   "definition_of_done": {
+    "RED": "No document says which switches, roles and registers make a business a strict-tier healthcare enterprise.",
+    "GREEN": "A profile spec lists every setting with its default and who may change it; it names v1-hidden module keys from packages/shared/src/v1-modules.ts; no business name appears in it."
+   },
+   "proof_level": "DESIGNED (ruling or record on #273)",
+   "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G11"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
+   "title": "Apply the healthcare enterprise profile per business, including turning on selected v1-hidden modules (governance, structure, payroll, contracts, procurement) for that business only",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-DESIGN",
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "NAV-B-HIDE"
+   ],
+   "extends": [
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: business A (profile applied) and business B (plain v1) both get 404 on /governance routes; A has no clinician preset.",
+    "GREEN": "A gets governance, structure and payroll routes and the clinician, coordinator, safety-officer and finance presets; B still gets the v1 hide answer; applying the profile is audited and idempotent; a census test fails if product code branches on a business id or slug."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G1",
+    "G3"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-PRIV-NOTES-RULE-SERVER",
+   "title": "Strict tier: staff-side notes on contacts, bookings and visits hold service details only (length cap, no uploads on service records, readers limited to owner-named roles, never sent to AI)",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER",
+    "HB-LEGAL-DATA-CLASS-SIGNOFF"
+   ],
+   "extends": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a staff member saves a 3,000-character booking note and attaches a PDF to a visit for a strict-tier business; both succeed; a front-desk role reads the note.",
+    "GREEN": "Over-length notes and attachments are refused with a plain reason; only the roles the owner names read notes; the AI context builder census shows notes excluded for the tier; a standard-tier business is unchanged."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G9"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-PRIV-CROSS-BUSINESS-FENCE-SERVER",
+   "title": "Businesses with shared owners: no record or aggregate of a strict-tier business crosses to another business except through the consented referral",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-FND-ISOLATION-HARNESS",
+    "S3-E7-INTEGRATION-PROOF"
+   ],
+   "extends": [
+    "H1-FND-ISOLATION-HARNESS"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: an owner of a strict-tier and a standard business calls cross-business intelligence, contact search and KEY memory; strict-tier rows and counts appear.",
+    "GREEN": "Strict-tier businesses are excluded from every cross-business read (intelligence, search, memory, genome benchmarks); the only crossing is a referral with an active consent; isolation harness covers it."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G9"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-READINESS-LEDGER",
+   "title": "Machine-checked readiness ledger: one row per requirement on the D-396 ladder with evidence links; status tooling refuses a level above IMPLEMENTED without a real-DB test or journey id, and above INDEPENDENTLY_TESTED without a production run id",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "depends_on": [],
+   "extends": [
+    "V1-VERIFICATION (status.mjs)"
+   ],
+   "definition_of_done": {
+    "RED": "A requirement can be written as PRODUCTION_VERIFIED with no run id and nothing fails.",
+    "GREEN": "med-domain-enterprise.json is checked in CI by a spec: unknown packet ids, missing evidence for a level, or a level above the proof fail; the generated table is the one in this document."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (spec in CI)",
+   "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-GOV-SAFETY-SUSPEND-SERVER",
+   "title": "A designated safety-officer role can suspend a named system for one business at once (AI, an automation, outbound messages, the public booking page, an integration) without a board vote; lifting needs the quorum the policy names",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "HB-BIZ-AI-SWITCH-SERVER",
+    "H1-E4-POLICY-SCHEMA",
+    "KMS-OFF-SWITCH-TABLE"
+   ],
+   "extends": [
+    "S3-E7-KILL-SWITCH-WIRING",
+    "KMS-OFF-SWITCH-TABLE"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: the safety officer suspends outbound messages; a booking reminder still sends; one founder lifts the suspension alone.",
+    "GREEN": "Suspension takes effect on the next call (reminder not sent, public page answers temporarily unavailable, AI refused); lifting needs every signer the policy names and never the suspender alone; both are in the engine audit trail; other businesses unaffected."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G1",
+    "G12"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-GOV-SAFETY-SUSPEND-WEB",
+   "title": "Safety switch screen: what is suspended, by whom, why, and the lift request with its signers",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-GOV-SAFETY-SUSPEND-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screen; the safety officer cannot suspend from the app.",
+    "GREEN": "Browser journey: the safety officer suspends at 375px, a founder sees the banner and requests lift, the second founder approves, the banner clears."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G1"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-GOV-REGISTER-DESIGN",
+   "title": "Design: corporate registers on the register kernel: governing documents (versions), directors, shareholders and holdings, resolutions with recorded votes and pass rules, linked to reserved matters",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "S3-E6-REGISTER-DESIGN",
+    "H1-E4-ENFORCEMENT-DESIGN"
+   ],
+   "extends": [
+    "S3-E6-REGISTER-DESIGN",
+    "S3-E11-RESERVED-MATTER-FLAGS"
+   ],
+   "definition_of_done": {
+    "RED": "No design for shareholder, director or resolution records.",
+    "GREEN": "Design names tables, pass rules (simple, unanimous, reserved), and how a passed resolution changes the authority policy."
+   },
+   "proof_level": "DESIGNED (ruling or record on #273)",
+   "gates": [
+    "G1"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-GOV-REGISTER-SERVER",
+   "title": "Corporate registers on tables: governing-document versions, directors, shareholder register, resolutions and votes; a reserved-matter resolution passes only with every required vote",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "MD-GOV-REGISTER-DESIGN",
+    "S3-E6-REGISTER-SCHEMA",
+    "H1-E4-POLICY-SCHEMA",
+    "H1-FND-ENGINE-AUDIT-TRAIL"
+   ],
+   "extends": [
+    "S3-E6-REGISTER-SCHEMA"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a reserved-matter resolution with one of two founders voting yes is recorded as passed.",
+    "GREEN": "It stays open until both vote yes; a conflicted director is recused from the vote; holdings sum to issued shares; every row is append-only with revisions."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G1"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-GOV-REGISTER-WEB",
+   "title": "Registers and resolutions screens: governing documents, directors, shareholders, resolutions with vote status",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-GOV-REGISTER-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey: propose a reserved-matter resolution, both founders vote at 375px, the resolution shows passed with dates."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G1"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-PARTY-ROLES-DESIGN",
+   "title": "Design: party roles on a service (client receiving care, booking contact, payer or payers, beneficiary, caregiver) and organisation payers (insurer, government scheme, employer, institution); what each role may see; paying never grants record access",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "HB-LEGAL-DATA-CLASS-SIGNOFF",
+    "H1-E3-DISPATCH-BOOKING-DESIGN",
+    "H1-E8-REFERRAL-DECISION"
+   ],
+   "extends": [
+    "H1-E8-RELATIONSHIP-SCHEMA"
+   ],
+   "definition_of_done": {
+    "RED": "Booking and invoice have one contact; no rule says what a payer may see.",
+    "GREEN": "A design with the role table, the read matrix per role, and the mapping onto Booking, Invoice and dispatch jobs; reviewed against D-395/D-396."
+   },
+   "proof_level": "DESIGNED (ruling or record on #273)",
+   "gates": [
+    "G2",
+    "G5",
+    "G9"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-PARTY-ROLES-SERVER",
+   "title": "Party roles on tables: a booking or visit records client, booking contact and payer separately; organisation payer accounts by type; invoices bill the payer; portal and receipt links show each role only its own part",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "MD-PARTY-ROLES-DESIGN",
+    "H1-E8-RELATIONSHIP-SCHEMA",
+    "H1-FND-ISOLATION-HARNESS"
+   ],
+   "extends": [
+    "H1-E8-RELATIONSHIP-SCHEMA",
+    "KP2-BOOKING-TOKEN-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: an employer pays for a client visit; the employer contact opens the receipt link and sees the visit notes and the client phone.",
+    "GREEN": "Booking stores client, booking contact and payer; the invoice is addressed to the payer; the payer link shows amount, service name and date only; the caregiver sees what the client consented to; reports group by payer type."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G2",
+    "G5",
+    "G9"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-PARTY-ROLES-WEB",
+   "title": "Booking, visit and invoice forms take client, booking contact and payer; customer page shows roles",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-PARTY-ROLES-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "Forms take one customer.",
+    "GREEN": "Browser journey: book for a client with a different booking contact and an employer payer; the invoice goes to the employer."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G2",
+    "G5"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-PAY-METHOD-REGISTRY-SERVER",
+   "title": "Per-business payment-method registry: cash, card, bank transfer, mobile wallet (for example WAM) and gateways, each with label, kind, settlement account, fee rule and channels; manual wallet payments recorded with a reference and posted to the configured account",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "FU-BOOKING-PAGE-PAYMENT-METHOD"
+   ],
+   "extends": [
+    "FU-BOOKING-PAGE-PAYMENT-METHOD",
+    "FU-L-011"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a business adds a mobile wallet method; booking and invoice payment refuse it (not in the fixed list).",
+    "GREEN": "The registry drives storefront, booking and invoice payment choices; a wallet payment with a reference posts to the wallet clearing account and appears in reconciliation by reference; a duplicate reference is refused; the fixed list remains the default."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G5",
+    "G6"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-PAY-METHOD-REGISTRY-WEB",
+   "title": "Settings > Payment methods, and the method picker on record payment, booking and checkout",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-PAY-METHOD-REGISTRY-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No way to add a method.",
+    "GREEN": "Browser journey: add a wallet method, record a part payment by wallet and the rest by cash on one invoice."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G5"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-PAY-WALLET-GATEWAY-DECISION",
+   "title": "Owner input: which local wallets have a merchant API and sandbox, and whether to build an adapter",
+   "lane": "docs",
+   "size": "XS",
+   "points": 0.5,
+   "depends_on": [
+    "MD-PAY-METHOD-REGISTRY-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "Unknown.",
+    "GREEN": "Ruling on #273 names providers and sandbox access, or records manual-only."
+   },
+   "proof_level": "DESIGNED (ruling or record on #273)",
+   "gates": [
+    "G5"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-PAY-WALLET-ADAPTER",
+   "title": "Mobile wallet gateway adapter behind the payment provider interface (sandbox only until the staging run)",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-PAY-WALLET-GATEWAY-DECISION",
+    "R23-WEBHOOK-LIFECYCLE"
+   ],
+   "extends": [
+    "payments provider interface"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test with a stubbed provider: a wallet callback is not verified and is applied twice.",
+    "GREEN": "Signed callbacks verified with the business own key, applied once (WebhookEvent dedup), refunds mapped; sandbox run recorded under GATE-STAGING-RUN."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G5"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-REV-PLANS-SERVER",
+   "title": "Memberships and service packages as entitlements: a plan grants units of service types over a period; bookings consume units; prepaid units held as deferred revenue; renewal by recurring invoice (generalises retainers)",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "MD-PARTY-ROLES-SERVER",
+    "S3-F-BETA-TENANT-FIXTURES"
+   ],
+   "extends": [
+    "RetainerAgreement (retainers module)",
+    "RecurringInvoice"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a 10-visit package is sold; an 11th visit books with no charge and revenue is recognised at sale.",
+    "GREEN": "The 11th visit is refused or billed per the plan rule; each consumed unit releases deferred revenue; cancellation within the window returns the unit; renewal raises the recurring invoice."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G2",
+    "G5"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-REV-PLANS-WEB",
+   "title": "Plans and packages screens; units left on the customer page and at booking",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-REV-PLANS-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey: sell a package, book against it, see units left."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G2"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-REV-SPLIT-BILLING-SERVER",
+   "title": "Co-payment: one service charge split into a client share and a payer share as linked invoices, each settled, written off or disputed on its own",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "MD-PARTY-ROLES-SERVER"
+   ],
+   "extends": [
+    "Invoice",
+    "CreditNote"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a visit with a 20 percent co-pay produces one invoice for the full amount to the client.",
+    "GREEN": "Two linked invoices that sum to the charge; ledger balanced; a payer short-payment leaves the client share untouched; reports show each share."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G5"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-REV-INSURANCE-CLAIMS-DESIGN",
+   "title": "Design and counsel input: financial claim lifecycle with no clinical content (member number, pre-authorisation reference, submitted, accepted, part-paid, rejected, remittance); clinical codes, if required, come from the clinical app",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-PARTY-ROLES-DESIGN",
+    "MD-INT-CONTRACT-DESIGN",
+    "HB-LEGAL-DATA-CLASS-SIGNOFF"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No design; unclear whether claims need clinical codes.",
+    "GREEN": "Design plus a ruling on which claim fields KEYFLOWOS may hold."
+   },
+   "proof_level": "DESIGNED (ruling or record on #273)",
+   "gates": [
+    "G5",
+    "G8"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-REV-INSURANCE-CLAIMS-SERVER",
+   "title": "Insurance claims on tables: claim per payer share, status machine, remittance matching, ageing",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "MD-REV-INSURANCE-CLAIMS-DESIGN",
+    "MD-REV-SPLIT-BILLING-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "Real-DB test: a remittance for two claims is applied to one.",
+    "GREEN": "Remittance lines match claims by reference; part-payment and rejection post correctly; any field outside the ruled list is refused."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G5"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-REV-INSTITUTION-BILLING-SERVER",
+   "title": "Institutional and employer billing: contracted rates per payer account; periodic consolidated statement listing services by service reference and beneficiary name only",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-PARTY-ROLES-SERVER",
+    "H1-E8-TIER-PRICING-SERVER"
+   ],
+   "extends": [
+    "H1-E8-TIER-PRICING-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a month of employer-paid visits produces separate invoices at list price.",
+    "GREEN": "One statement per period at contracted rates; each line traceable to a visit; no notes on the statement."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G5"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-REV-BILLING-WEB",
+   "title": "Payer shares, claims and statements screens",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-REV-SPLIT-BILLING-SERVER",
+    "MD-REV-INSTITUTION-BILLING-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey: co-pay visit billed in two shares; month-end employer statement issued."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G5"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-FIELD-VISIT-RECONCILE-SERVER",
+   "title": "Every dispatched visit closes as completed, no-show or cancelled and reconciles to an invoice line, a plan unit or a recorded no-charge reason; daily exceptions list",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "MD-PARTY-ROLES-SERVER"
+   ],
+   "extends": [
+    "H1-E3-DISPATCH-BOARD-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a completed visit with no invoice and no reason is not reported anywhere.",
+    "GREEN": "It appears on the exceptions list until billed or given a reason by a permitted role; counts match between dispatch, bookings and invoices for the day."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G4",
+    "G6"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-FIELD-VISIT-RECONCILE-WEB",
+   "title": "Visit exceptions view on the dispatch board",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-FIELD-VISIT-RECONCILE-SERVER",
+    "H1-E3-DISPATCH-BOARD-WEB"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No view.",
+    "GREEN": "Browser journey: an unbilled completed visit appears and clears once invoiced."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G4"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-FIELD-TERRITORY-TRAVEL-SERVER",
+   "title": "Territories per field team, travel buffer between visits, mileage claim inputs",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "Real-DB test: two visits 40 minutes apart by road book back to back.",
+    "GREEN": "Dispatch refuses or warns per the business rule; mileage inputs flow to pay inputs."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G4"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-HR-ENGAGEMENTS-SERVER",
+   "title": "Engagement on each position: permanent, part-time, fixed-term, contractor or external provider, with start and end, pay basis (salary, hourly, per visit) and offboarding that revokes access in the same step",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
+    "R23-MEMBER-SUSPENSION"
+   ],
+   "extends": [
+    "OrgAssignment (structure)",
+    "S3-E6-HR-REGISTER-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: an ended contractor still signs in and sees jobs.",
+    "GREEN": "Ending an engagement refuses the member everywhere and keeps records; a person holds several engagements; pay basis feeds pay inputs."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G3"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-HR-PAY-INPUTS-SERVER",
+   "title": "Pay inputs per period: hours, completed visits and rates per person and engagement, approved through the authority matrix, exported for the external payroll",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-HR-ENGAGEMENTS-SERVER",
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "H1-E4-ENFORCE-OTHER-MONEY-OUT"
+   ],
+   "extends": [
+    "PayrollRun (payroll module)",
+    "TimeEntry"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a contractor with 12 completed visits at a per-visit rate shows zero in the period.",
+    "GREEN": "Inputs equal completed visits x rate plus approved hours; a change after approval needs re-approval; export is idempotent per period; the approver is never the payee."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G3"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-HR-PAY-INPUTS-WEB",
+   "title": "Engagements on the team page, and the pay inputs review and approval screen",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-HR-PAY-INPUTS-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screen.",
+    "GREEN": "Browser journey: approve a period, export, and see the period locked."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G3"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-HR-LEAVE-SERVER",
+   "title": "Leave: requests, approval by the configured approver (never self), balances by engagement policy, approved leave blocks availability and dispatch",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-HR-ENGAGEMENTS-SERVER",
+    "S3-E6-REGISTER-SCHEMA"
+   ],
+   "extends": [
+    "S3-E6-HR-REGISTER-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a clinician on approved leave is dispatched.",
+    "GREEN": "Dispatch and booking refuse the clinician for the leave dates; self-approval refused."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G3"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-HR-ROSTER-SERVER",
+   "title": "Rosters: shifts per location and field team built on availability; conflicts with leave, bookings and credential validity",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "MD-HR-LEAVE-SERVER",
+    "S3-E6-CREDENTIAL-DISPATCH-BLOCK"
+   ],
+   "extends": [
+    "Availability"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a roster places a clinician with an expired licence on a shift.",
+    "GREEN": "Refused with the credential reason; overlaps refused; published roster drives availability."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G3"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-HR-ROSTER-LEAVE-WEB",
+   "title": "Roster and leave screens",
+   "lane": "web",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "MD-HR-ROSTER-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey: request leave, approve, roster refuses the date."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G3"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-HR-RECRUIT-SERVER",
+   "title": "Recruitment: vacancies, applicants (minimum data, retention period), offer to engagement",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No model.",
+    "GREEN": "Accepted offer creates the engagement and onboarding checklist; rejected applicants purged after the retention period."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G3"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-HR-RECRUIT-WEB",
+   "title": "Recruitment screens",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-HR-RECRUIT-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey: vacancy to engagement."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G3"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-HR-REVIEWS-SERVER",
+   "title": "Performance reviews on the existing staff performance snapshot: review cycles, objectives, sign-off",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "extends": [
+    "StaffPerformanceSnapshot"
+   ],
+   "definition_of_done": {
+    "RED": "No review record.",
+    "GREEN": "Real-DB test: review signed by reviewer and reviewee; reviewer cannot be the reviewee."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G3"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-CLINIC-RESOURCES-SERVER",
+   "title": "Rooms and bookable resources per location with capacity; an appointment can need staff and a room; arrival queue (arrived, called, done) with no clinical content",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "H1-E3-DISPATCH-BOOKING-DESIGN",
+    "KP2-PORTAL-LOCATIONS-SERVER"
+   ],
+   "extends": [
+    "Booking",
+    "OrgUnit"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: two appointments book the same room at the same time.",
+    "GREEN": "Second refused under concurrency; queue states per location; room utilisation readable."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G2"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-CLINIC-RESOURCES-WEB",
+   "title": "Rooms setup and the clinic day view with the arrival queue",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-CLINIC-RESOURCES-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey: check in, call, complete."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G2"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INV-BATCH-EXPIRY-SERVER",
+   "title": "Batch and expiry on stock: captured at goods receipt, first-expiry-first-out issue, expiry watcher, quarantine",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "H1-E2-SERIAL-SCHEMA",
+    "H1-FND-ISOLATION-HARNESS"
+   ],
+   "extends": [
+    "H1-E2-SERIAL-SCHEMA",
+    "InventoryStock"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: an expired batch is issued to a visit.",
+    "GREEN": "Expired and quarantined batches cannot be issued; issue picks the earliest expiry; watcher raises a Needs-you item ahead of expiry."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G7"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INV-RECALL-SERVER",
+   "title": "Recall: by product and batch or serial, find on-hand stock and units issued (by service reference), quarantine, contact list (contact details only), close-out",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-INV-BATCH-EXPIRY-SERVER",
+    "H1-E2-SERIAL-INVENTORY-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "Real-DB test: a recalled batch can still be issued.",
+    "GREEN": "Recall quarantines all stock of the batch, lists issued units and their clients contact details, and closes only when each unit is resolved."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G7"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INV-BATCH-WEB",
+   "title": "Batch, expiry and recall screens",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-INV-RECALL-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey: receive with batch, expiry warning, raise recall."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G7"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INV-EQUIPMENT-SERVER",
+   "title": "Equipment register: serial, model, holder or location, status, warranty, maintenance and calibration due; check-out to staff or visit and check-in",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "H1-E2-SERIAL-INVENTORY-SERVER"
+   ],
+   "extends": [
+    "H1-E2-SERIAL-SCHEMA",
+    "FixedAsset"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: equipment overdue for calibration is checked out to a visit.",
+    "GREEN": "Refused with the reason; history per serial; maintenance due raises a Needs-you item."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G7",
+    "G4"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INV-EQUIPMENT-WEB",
+   "title": "Equipment register and check-out screens (phone)",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-INV-EQUIPMENT-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey at 375px: check out, check in, see due maintenance."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G7"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-PROC-SUPPLIER-QUOTES-SERVER",
+   "title": "Supplier quotes and evaluation: request quotes, compare, choose one into a PO; supplier score from goods receipts (on time, complete, price variance)",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-E4-ENFORCE-PROCUREMENT",
+    "H1-E1-IMPORT-ORDER-SCHEMA"
+   ],
+   "extends": [
+    "PurchaseOrder",
+    "SupplierConnection"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a PO above the tier is raised from a quote with no approval.",
+    "GREEN": "PO from a quote passes the matrix; supplier score updates on each receipt."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G7"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-PROC-LANDED-COST-SERVER",
+   "title": "Actual landed cost: freight, duty and brokerage allocated across receipt lines into stock cost",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-E1-IMPORT-ORDER-SERVER"
+   ],
+   "extends": [
+    "landed-cost-engine.service.ts"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: stock cost after receipt equals supplier price only.",
+    "GREEN": "Allocated cost per unit equals price plus allocated charges; ledger balanced."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G7",
+    "G6"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-PROC-WEB",
+   "title": "Quotes, supplier score and landed-cost screens",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-PROC-SUPPLIER-QUOTES-SERVER",
+    "MD-PROC-LANDED-COST-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screens.",
+    "GREEN": "Browser journey: quote to PO to receipt with landed cost."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G7"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-COMP-VENDOR-REGISTER-RECORD",
+   "title": "Record of every provider that holds the business data: service, data classes, subprocessors, hosting country, DPA date, renewal date (document on #273, content private)",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "S3-HD-SUBPROCESSOR-DECISION",
+    "HB-LEGAL-DATA-CLASS-SIGNOFF"
+   ],
+   "extends": [
+    "S3-HD-SUBPROCESSOR-DECISION"
+   ],
+   "definition_of_done": {
+    "RED": "No record.",
+    "GREEN": "Every provider used in production for the business is listed with a signed DPA or switched off; signer and date on #273."
+   },
+   "proof_level": "DESIGNED (ruling or record on #273)",
+   "gates": [
+    "G10"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-COMP-VENDOR-REGISTER-SERVER",
+   "title": "Vendor and data-processing register on the register kernel, with renewal watcher; a connector cannot be switched on for a strict-tier business whose vendor has no signed DPA",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "S3-E6-REGISTER-SCHEMA",
+    "MD-COMP-VENDOR-REGISTER-RECORD"
+   ],
+   "extends": [
+    "S3-E6-REGISTER-SCHEMA"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a strict-tier business connects a provider with no DPA row.",
+    "GREEN": "Refused with the reason; renewal 30 days out raises a Needs-you item; export of the register for the adviser."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G10"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-COMP-VENDOR-REGISTER-WEB",
+   "title": "Vendor register screen",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-COMP-VENDOR-REGISTER-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screen.",
+    "GREEN": "Browser journey: add vendor, DPA date, see renewal."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G10"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-COMP-REGISTER-TYPES",
+   "title": "Register types configured per business on the kernel: business insurance policies, facility licences, regulatory registrations, with renewal alerts",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "S3-E6-REGISTER-SCHEMA"
+   ],
+   "extends": [
+    "S3-E6-REGISTER-SCHEMA",
+    "Contract expiry alerts"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: an insurance policy expiring in 7 days raises nothing.",
+    "GREEN": "Alert raised at the configured lead times; no business-specific code."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G10"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-COMP-AUDIT-PROGRAMME-SERVER",
+   "title": "Audit programme: planned internal audits, findings, each finding to a corrective action",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "S3-E6-INCIDENT-CAPA-SERVER"
+   ],
+   "extends": [
+    "S3-E6-INCIDENT-CAPA-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "No audit record.",
+    "GREEN": "Real-DB test: a finding cannot close until its corrective action is verified."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G10"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-KNOW-SOP-REGISTER-SERVER",
+   "title": "Policies, SOPs and manuals as versioned documents with owner, review date and staff acknowledgement; training completion linked to credentials",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "S3-E6-REGISTER-SCHEMA",
+    "S3-E6-CREDENTIAL-SERVER"
+   ],
+   "extends": [
+    "SopDocument (sop module)"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a new SOP version keeps old acknowledgements valid.",
+    "GREEN": "New version needs re-acknowledgement; overdue review raises a Needs-you item."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G10"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-KNOW-WEB",
+   "title": "Policies and SOPs screens with acknowledgement",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-KNOW-SOP-REGISTER-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screen.",
+    "GREEN": "Browser journey: publish, acknowledge at 375px."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G10"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-CS-CASES-SERVER",
+   "title": "Customer cases on the support ticket model: enquiry, complaint, recovery (linked refund, credit or rebook), follow-up, SLA, satisfaction score with no free text for the strict tier",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER",
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER"
+   ],
+   "extends": [
+    "SupportTicket (helpdesk module)"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a complaint with a refund has no link between them.",
+    "GREEN": "Recovery actions are linked and visible on the case; SLA breach raises a Needs-you item; satisfaction stored as a score only."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G2"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-CS-CASES-WEB",
+   "title": "Cases screens",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-CS-CASES-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screen.",
+    "GREEN": "Browser journey: complaint to recovery to satisfaction."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G2"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-PRIV-MARKETING-FENCE-SERVER",
+   "title": "Strict tier: marketing audiences, campaigns, social posts and education content cannot draw on service records (bookings, visits, referrals, notes); audiences only from recorded marketing consent",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-E8-OUTREACH-CONSENT-GATE"
+   ],
+   "extends": [
+    "H1-E8-OUTREACH-CONSENT-GATE",
+    "H1-E10-PUBLISH-APPROVAL-GATE",
+    "S3-E7-EXEC-SURFACE-SCRUB"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: an audience \"clients who had a home visit\" is built and sent.",
+    "GREEN": "Refused for the tier; audience limited to marketing consent; a content check refuses person-level data in a post."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G9"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-BI-SERVICE-PROFITABILITY-SERVER",
+   "title": "Profitability by service type, location, payer type and engagement; utilisation of staff, rooms and field teams; aggregate only",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-PARTY-ROLES-SERVER",
+    "MD-FIELD-VISIT-RECONCILE-SERVER",
+    "S3-E5-SUCCESS-VARIABLE-REGISTRY"
+   ],
+   "extends": [
+    "margin-analysis.service.ts",
+    "booking-optimizer.service.ts"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test on fixtures: totals by payer type do not equal the ledger.",
+    "GREEN": "Totals reconcile to the ledger for the period; no person-level rows in the output."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G6"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-BI-WEB",
+   "title": "Profitability and utilisation views",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-BI-SERVICE-PROFITABILITY-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No view.",
+    "GREEN": "Browser journey: founder reads the month view."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G6"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-AUTO-ESCALATION-SERVER",
+   "title": "Time-based escalation of approvals and cases to the next approver per policy (never the requester), on the scheduler",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "H1-E4-POLICY-SCHEMA",
+    "GATE-SCHEDULER-RUN"
+   ],
+   "extends": [
+    "approval-request.service.ts escalateRequest"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test with a controlled clock: a pending approval sits 5 days.",
+    "GREEN": "Escalates at the configured time once; respects the scheduler kill switch."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G1"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-AUTO-DETERMINISTIC-PROOF",
+   "title": "Critical workflows run with AI and KEY off for one business while another has them on: reminders, approvals, reconciliation, credential expiry, dispatch",
+   "lane": "gate",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-BETA-AI-OFF-PROOF",
+    "GATE-SCHEDULER-RUN",
+    "S3-E6-CREDENTIAL-EXPIRY-WATCHER"
+   ],
+   "extends": [
+    "H1-BETA-AI-OFF-PROOF",
+    "GATE-SCHEDULER-RUN"
+   ],
+   "definition_of_done": {
+    "RED": "Run lacks one of the workflows or a model call is seen for the AI-off business.",
+    "GREEN": "Each workflow completes on the scheduler-enabled run with zero model calls for the AI-off business; evidence on #273."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (scheduler run + journey)",
+   "gates": [
+    "G11"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-INT-CONTRACT-DESIGN",
+   "title": "Clinical app contract: system-of-record table per field; event types (service requested, availability, appointment booked/rescheduled/cancelled, visit completed with no clinical content, billing item, de-identified performance); JSON schemas with a forbidden-field list from the data-class register; per-business credentials, signed requests with timestamp, key rotation; idempotency keys, ordering, retries, dead letters; opaque cross-references",
+   "lane": "docs",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "HB-LEGAL-DATA-CLASS-SIGNOFF",
+    "MD-PARTY-ROLES-DESIGN"
+   ],
+   "extends": [
+    "ExternalObjectMap",
+    "webhook-dispatcher.service.ts"
+   ],
+   "definition_of_done": {
+    "RED": "No contract; nothing stops a partner sending a diagnosis.",
+    "GREEN": "Design reviewed by both agents and the clinical app owner; every field has an owner system; forbidden list generated, not typed by hand."
+   },
+   "proof_level": "DESIGNED (ruling or record on #273)",
+   "gates": [
+    "G8",
+    "G9"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-INT-CONTRACT-SCHEMA",
+   "title": "Versioned event schemas in the shared package with deny-unknown-fields and the forbidden clinical field guard",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-INT-CONTRACT-DESIGN"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "Unit: a payload with a diagnosis field validates.",
+    "GREEN": "Refused; schema version required; spec pins the forbidden list to the data-class register."
+   },
+   "proof_level": "IMPLEMENTED (unit) feeding MD-INT-SYNTHETIC-CONTRACT-TEST",
+   "gates": [
+    "G8",
+    "G9"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INT-INBOUND-SERVER",
+   "title": "Signed inbound endpoint per business for a registered partner system: signature and replay window, idempotency per partner and event id, mapping through ExternalObjectMap to bookings, visits and billing items, audited",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "depends_on": [
+    "MD-INT-CONTRACT-SCHEMA",
+    "MD-PARTY-ROLES-SERVER",
+    "H1-E3-DISPATCH-BOARD-SERVER"
+   ],
+   "extends": [
+    "ExternalObjectMap",
+    "IntegrationConnection"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: the same event sent twice creates two bookings; a business A key posts into business B.",
+    "GREEN": "Applied once; cross-business refused; out-of-order update handled by version; every event audited."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G8"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INT-OUTBOUND-SERVER",
+   "title": "Outbound events to the partner system (appointment booked/changed, visit dispatched/completed status, invoice paid) via the signed webhook dispatcher with retries; no clinical fields",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-INT-CONTRACT-SCHEMA"
+   ],
+   "extends": [
+    "webhook-dispatcher.service.ts (webhooks module, hidden in v1)"
+   ],
+   "definition_of_done": {
+    "RED": "Real-DB test: a failed delivery is lost.",
+    "GREEN": "Retried with backoff to a dead-letter list; signature verifiable; payload passes the schema."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G8"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INT-CREDENTIALS-WEB",
+   "title": "Settings > Integrations: register the partner system, rotate keys, see deliveries and dead letters",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-INT-INBOUND-SERVER",
+    "MD-INT-OUTBOUND-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "No screen.",
+    "GREEN": "Browser journey: rotate key; old key refused after the overlap."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G8"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-INT-SYNTHETIC-CONTRACT-TEST",
+   "title": "Synthetic clinical-app simulator runs the whole contract in CI on a real database: book, reschedule, complete, bill, replay, out-of-order, forbidden field, wrong business, key rotation",
+   "lane": "gate",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-INT-INBOUND-SERVER",
+    "MD-INT-OUTBOUND-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "Simulator run fails at the first missing behaviour.",
+    "GREEN": "All scenarios pass in CI at the merge head; the same suite runs against staging before any live link."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G8"
+   ],
+   "part": "enterprise"
+  },
+  {
+   "id": "MD-OPS-BACKUP-RESTORE-DRILL",
+   "title": "Restore drill: restore the production backup into an isolated environment, check row counts and checksums per business, restore one business from its export; record RPO and RTO",
+   "lane": "gate",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-BETA-TENANT-EXPORT",
+    "MIGRATION-SET-B"
+   ],
+   "extends": [
+    "H1-BETA-ROLLBACK-RUNBOOK"
+   ],
+   "definition_of_done": {
+    "RED": "No restore has been performed.",
+    "GREEN": "Drill evidence on #273 with times against the ruled targets; one-business restore leaves other businesses untouched."
+   },
+   "proof_level": "PRODUCTION_VERIFIED (drill on the production backup)",
+   "gates": [
+    "G12"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-OPS-DOWNTIME-PACK",
+   "title": "Downtime procedure: printable day sheet (next 48 hours of bookings and visits, contact details only), manual receipt log, idempotent re-entry after restoration, and a drill",
+   "lane": "both",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "MD-FIELD-VISIT-RECONCILE-SERVER",
+    "H1-BETA-IMPORT-BATCH-SERVER"
+   ],
+   "extends": [
+    "H1-BETA-IMPORT-BATCH-SERVER"
+   ],
+   "definition_of_done": {
+    "RED": "No procedure; nothing to work from if the app is down.",
+    "GREEN": "Day sheet export by a permitted role only; re-entry of paper receipts is idempotent; drill recorded."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (real-database integration test)",
+   "gates": [
+    "G12"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-OPS-INCIDENT-DRILL",
+   "title": "Incident response for the business and the platform: runbook, roles (safety officer, founders, operator), breach notification path pending counsel, and a tabletop drill using the safety suspend",
+   "lane": "gate",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "S3-HD-BREACH-RUNBOOK",
+    "MD-GOV-SAFETY-SUSPEND-SERVER"
+   ],
+   "extends": [
+    "S3-HD-BREACH-RUNBOOK"
+   ],
+   "definition_of_done": {
+    "RED": "No drill.",
+    "GREEN": "Tabletop on staging: suspend, investigate, notify, lift; timings and gaps recorded on #273."
+   },
+   "proof_level": "PRODUCTION_VERIFIED (drill on the production procedure)",
+   "gates": [
+    "G12"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-JOURNEY-MED-DAY1",
+   "title": "Extend the home-care journey with the day-one money path: profile applied, staff with credential, booking with distinct client, booking contact and payer, dispatch, completion, invoice to payer, wallet and cash part payments, reconciliation, AI off",
+   "lane": "both",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "H1-S2-JOURNEY-MEDDOMAIN",
+    "MD-PARTY-ROLES-WEB",
+    "MD-PAY-METHOD-REGISTRY-WEB",
+    "MD-FIELD-VISIT-RECONCILE-WEB",
+    "S3-E6-CREDENTIAL-WEB",
+    "MD-GOV-SAFETY-SUSPEND-WEB"
+   ],
+   "extends": [
+    "H1-S2-JOURNEY-MEDDOMAIN"
+   ],
+   "definition_of_done": {
+    "RED": "The e2e-live spec fails at the first missing screen (an assertion, not a crash).",
+    "GREEN": "Passes at 375px and 1440px under ai-disabled and key-disabled at the merge head; non-happy paths: expired indemnity blocks dispatch, self-approval refused, payer link shows no notes, wallet reference reused refused, second business denied."
+   },
+   "proof_level": "INDEPENDENTLY_TESTED (live browser journey at 375px and 1440px, ai-disabled and key-disabled, at the merge head)",
+   "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G9",
+    "G11"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-OPS-ACCEPTANCE",
+   "title": "Operational acceptance after two weeks live: founders sign each first-day requirement row as OPERATIONALLY_ACCEPTED or list what is missing",
+   "lane": "gate",
+   "size": "S",
+   "points": 1,
+   "depends_on": [
+    "HB-GATE-MED-LIVE",
+    "MD-HR-PAY-INPUTS-WEB",
+    "MD-COMP-VENDOR-REGISTER-WEB"
+   ],
+   "extends": [
+    "H1-BETA-ACCEPT-MEDDOMAIN"
+   ],
+   "definition_of_done": {
+    "RED": "No acceptance record.",
+    "GREEN": "Signed acceptance per row on #273 (content private); every rejected row becomes a packet."
+   },
+   "proof_level": "OPERATIONALLY_ACCEPTED (signed by the business after live use)",
+   "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G9",
+    "G10",
+    "G11",
+    "G12"
+   ],
+   "part": "first_day"
+  },
+  {
+   "id": "MD-GATE-ENTERPRISE",
+   "title": "Enterprise gate: the twelve gates at PRODUCTION_VERIFIED with live journeys, and founders acceptance of each",
+   "lane": "gate",
+   "size": "M",
+   "points": 2,
+   "depends_on": [
+    "MD-INT-SYNTHETIC-CONTRACT-TEST",
+    "MD-REV-BILLING-WEB",
+    "MD-INV-BATCH-WEB",
+    "MD-INV-EQUIPMENT-WEB",
+    "MD-HR-ROSTER-LEAVE-WEB",
+    "MD-COMP-AUDIT-PROGRAMME-SERVER",
+    "MD-PRIV-MARKETING-FENCE-SERVER"
+   ],
+   "extends": [],
+   "definition_of_done": {
+    "RED": "A gate row lacks production evidence.",
+    "GREEN": "Every gate row has a merge commit, green gating run at the exact head, production drift-identical, and a signed acceptance."
+   },
+   "proof_level": "OPERATIONALLY_ACCEPTED (signed by the business after live use)",
+   "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12"
+   ],
+   "part": "enterprise"
+  }
+ ],
+ "plan": {
+  "outside_dependencies": {
+   "H1-BETA-ACCEPT-CHS": [
+    "H1-BETA-ACCEPT-MEDDOMAIN"
+   ],
+   "H1-E1-IMPORT-ORDER-SCHEMA": [
+    "MD-PROC-SUPPLIER-QUOTES-SERVER"
+   ],
+   "H1-E1-IMPORT-ORDER-SERVER": [
+    "MD-PROC-LANDED-COST-SERVER"
+   ],
+   "H1-E2-SERIAL-INVENTORY-SERVER": [
+    "MD-INV-EQUIPMENT-SERVER",
+    "MD-INV-RECALL-SERVER"
+   ],
+   "H1-E2-SERIAL-SCHEMA": [
+    "MD-INV-BATCH-EXPIRY-SERVER"
+   ],
+   "H1-FND-METADATA-RETIRE": [
+    "H1-BETA-TENANT-EXPORT"
+   ],
+   "KP2-IA-DESIGN": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER"
+   ],
+   "KP2-PORTAL-LOCATIONS-SERVER": [
+    "MD-CLINIC-RESOURCES-SERVER"
+   ],
+   "S2-E3-DISPATCH-QR-MOBILE": [
+    "H1-E3-DISPATCH-SCHEMA",
+    "S3-E6-CREDENTIAL-DISPATCH-BLOCK"
+   ],
+   "S2-E4-AUTHORITY-MATRIX-ANTISPLIT": [
+    "H1-E4-ANTISPLIT-DB-PROOF",
+    "H1-E4-POLICY-SCHEMA",
+    "S3-E11-RESERVED-MATTER-FLAGS",
+    "S3-E5-KPI-MED",
+    "S3-E5-PACK-SIGNOFF"
+   ],
+   "S2-E8-RELATIONSHIP-CRM": [
+    "H1-E8-RELATIONSHIP-SCHEMA"
+   ],
+   "S3-HD-CONTROL-MATRIX": [
+    "S3-HD-BREACH-RUNBOOK"
+   ],
+   "V1-FU-DEPLOY-ON-APPROVAL": [
+    "H1-BETA-ROLLBACK-RUNBOOK"
+   ],
+   "V1-KEY-OFF-NAV": [
+    "H1-BETA-AI-OFF-PROOF"
+   ]
+  },
+  "prerequisites_not_counted": [
+   "JOURNEYS-GREEN (claimed, WORK-LEDGER in flight)",
+   "GATE-JOURNEY-RUN (todo, V1-PLAN-RECUT)",
+   "GATE-SCHEDULER-RUN (todo, V1-PLAN-RECUT)",
+   "GATE-STAGING-RUN (todo, V1-PLAN-RECUT)",
+   "MIGRATION-SET-B (todo, V1-PLAN-RECUT)",
+   "DEPLOY-BY-APPROVAL-BOOTSTRAP (claimed, WORK-LEDGER in flight)",
+   "NAV-B-HIDE (todo, V1-PLAN-RECUT)",
+   "FU-BOOKING-PAGE-PAYMENT-METHOD (todo, V1-PLAN-RECUT)",
+   "RR-MIGRATION-CASH-TARGET (todo, V1-PLAN-RECUT)",
+   "RR-CASH-TARGET (todo, V1-PLAN-RECUT)",
+   "V1-E4-POLICY-STATES (claimed, WORK-LEDGER in flight)",
+   "H1-BETA-IMPORT-DESIGN (todo, PROGRAMME-PLAN-001 phase 6)",
+   "H1-BETA-IMPORT-BATCH-SERVER (todo, PROGRAMME-PLAN-001 phase 6)"
+  ],
+  "first_day": [
+   {
+    "wave": "MD-W0a",
+    "stage": "D dry run",
+    "est_files": 20,
+    "points": 8.5,
+    "packets": [
+     {
+      "id": "HB-LEGAL-DATA-CLASS-SIGNOFF",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "H1-BETA-AGREEMENTS",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "S3-HD-SUBPROCESSOR-DECISION",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "H1-E8-REFERRAL-DECISION",
+      "size": "XS",
+      "points": 0.5,
+      "lane": "docs",
+      "status": "in-progress",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-ENFORCEMENT-DESIGN",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E3-DISPATCH-BOOKING-DESIGN",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E6-REGISTER-DESIGN",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-READINESS-LEDGER",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "GEN-NO-TENANT-HARDCODE",
+      "size": "S",
+      "points": 1,
+      "lane": "both",
+      "status": "review",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     }
+    ],
+    "note": "Decisions and designs, plus GEN-NO-TENANT-HARDCODE (in review) to close first; S3-HD-SUBPROCESSOR-DECISION and S3-E6-REGISTER-DESIGN pulled from phase 7."
+   },
+   {
+    "wave": "MD-W0b",
+    "stage": "D dry run",
+    "est_files": 9,
+    "points": 5,
+    "packets": [
+     {
+      "id": "MD-PROFILE-HEALTH-ENTERPRISE-DESIGN",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PARTY-ROLES-DESIGN",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-INT-CONTRACT-DESIGN",
+      "size": "M",
+      "points": 2,
+      "lane": "docs",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-COMP-VENDOR-REGISTER-RECORD",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Designs that need W0a rulings."
+   },
+   {
+    "wave": "MD-W1",
+    "stage": "D dry run",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "S3-F-BETA-TENANT-FIXTURES",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "H1-FND-ENGINE-AUDIT-TRAIL",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "HB-BIZ-AI-SWITCH-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     }
+    ],
+    "note": "HB-W1 less GEN-NO-TENANT-HARDCODE (shared with the CHS track)."
+   },
+   {
+    "wave": "MD-W2",
+    "stage": "D dry run",
+    "est_files": 38,
+    "points": 7.5,
+    "packets": [
+     {
+      "id": "H1-FND-ENGINE-ENTITLEMENT-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "HB-BIZ-AI-SWITCH-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "H1-FND-ISOLATION-HARNESS",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "S3-E7-INTEGRATION-PROOF",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "KP2-HEALTH-INTAKE-BAR-SERVER",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "KP2-HEALTH-INTAKE-BAR-WEB",
+      "size": "XS",
+      "points": 0.5,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     }
+    ],
+    "note": "Same as HB-W2 (shared)."
+   },
+   {
+    "wave": "MD-W3",
+    "stage": "D dry run",
+    "est_files": 50,
+    "points": 10,
+    "packets": [
+     {
+      "id": "H1-FND-BETA-ROLES",
+      "size": "M",
+      "points": 2,
+      "lane": "both",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-POLICY-SCHEMA",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PRIV-CROSS-BUSINESS-FENCE-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PRIV-NOTES-RULE-SERVER",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "KMS-OFF-SWITCH-TABLE",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Profile, policy tables and the two privacy fences."
+   },
+   {
+    "wave": "MD-W4",
+    "stage": "D dry run",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "H1-E4-POLICY-CHANGE-QUORUM",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-RELATED-PARTY-REGISTER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-ENFORCE-EXPENSES",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-ANTISPLIT-DB-PROOF",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Governance enforcement (HB-W8a/b)."
+   },
+   {
+    "wave": "MD-W5",
+    "stage": "D dry run",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "H1-E4-ENFORCE-PROCUREMENT",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-KSV-GOVERNANCE-SERVER",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-GOV-SAFETY-SUSPEND-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E8-RELATIONSHIP-SCHEMA",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PAY-METHOD-REGISTRY-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-W6",
+    "stage": "D dry run",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "MD-PARTY-ROLES-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-POLICY-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-APPROVALS-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-GOV-SAFETY-SUSPEND-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PAY-METHOD-REGISTRY-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-W7",
+    "stage": "D dry run",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "H1-E3-DISPATCH-SCHEMA",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E3-DISPATCH-BOARD-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E3-CREW-ACCESS-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E3-PROOF-PHOTO-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Same as HB-W10."
+   },
+   {
+    "wave": "MD-W8",
+    "stage": "D dry run",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "H1-E3-DISPATCH-BOARD-WEB",
+      "size": "L",
+      "points": 3,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E3-CREW-MOBILE-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PARTY-ROLES-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-FIELD-VISIT-RECONCILE-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-W9",
+    "stage": "D dry run",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "H1-E8-REFERRAL-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E8-REFERRAL-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-FIELD-VISIT-RECONCILE-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E6-REGISTER-SCHEMA",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "The referral inbox is also the partner clinic inbox."
+   },
+   {
+    "wave": "MD-W10",
+    "stage": "D dry run",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "S3-E6-CREDENTIAL-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E6-CREDENTIAL-DISPATCH-BLOCK",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E6-CREDENTIAL-EXPIRY-WATCHER",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E6-CREDENTIAL-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-BETA-TENANT-PROVISION",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     }
+    ],
+    "note": "Credentials move from HB Track C into the dry run, so the dry run proves the indemnity block."
+   },
+   {
+    "wave": "MD-W11",
+    "stage": "D dry run",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "H1-BETA-AI-OFF-PROOF",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "H1-BETA-TENANT-EXPORT",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "H1-S2-JOURNEY-MEDDOMAIN",
+      "size": "M",
+      "points": 2,
+      "lane": "both",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-JOURNEY-MED-DAY1",
+      "size": "M",
+      "points": 2,
+      "lane": "both",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-AUTO-DETERMINISTIC-PROOF",
+      "size": "M",
+      "points": 2,
+      "lane": "gate",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-W12",
+    "stage": "D dry run",
+    "est_files": 37,
+    "points": 8,
+    "packets": [
+     {
+      "id": "H1-BETA-ROLLBACK-RUNBOOK",
+      "size": "M",
+      "points": 2,
+      "lane": "gate",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "H1-BETA-ONBOARDING-PLAYBOOK",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": true
+     },
+     {
+      "id": "MD-OPS-BACKUP-RESTORE-DRILL",
+      "size": "M",
+      "points": 2,
+      "lane": "gate",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-OPS-DOWNTIME-PACK",
+      "size": "S",
+      "points": 1,
+      "lane": "both",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-BETA-ACCEPT-MEDDOMAIN",
+      "size": "M",
+      "points": 2,
+      "lane": "gate",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Dry-run acceptance: staff and test customers only."
+   },
+   {
+    "wave": "MD-W13",
+    "stage": "L live day one",
+    "est_files": 13,
+    "points": 3.5,
+    "packets": [
+     {
+      "id": "HB-MED-LIVE-DECISION",
+      "size": "XS",
+      "points": 0.5,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-HD-BREACH-RUNBOOK",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-OPS-INCIDENT-DRILL",
+      "size": "S",
+      "points": 1,
+      "lane": "gate",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "HB-GATE-MED-LIVE",
+      "size": "S",
+      "points": 1,
+      "lane": "gate",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Live on operational records once counsel rules (D-394 04). Rewire S3-HD-BREACH-RUNBOOK off S3-HD-CONTROL-MATRIX for a business holding no clinical data."
+   },
+   {
+    "wave": "MD-W14",
+    "stage": "M first month",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "R23-MEMBER-SUSPENSION",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-HR-ENGAGEMENTS-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E4-ENFORCE-OTHER-MONEY-OUT",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-COMP-VENDOR-REGISTER-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-COMP-VENDOR-REGISTER-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Before the first pay period closes."
+   },
+   {
+    "wave": "MD-W15",
+    "stage": "M first month",
+    "est_files": 20,
+    "points": 4,
+    "packets": [
+     {
+      "id": "MD-HR-PAY-INPUTS-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-HR-PAY-INPUTS-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-OPS-ACCEPTANCE",
+      "size": "S",
+      "points": 1,
+      "lane": "gate",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Ends with operational acceptance."
+   }
+  ],
+  "enterprise": [
+   {
+    "wave": "MD-E1",
+    "stage": "E1 money and integration",
+    "est_files": 43,
+    "points": 9.5,
+    "packets": [
+     {
+      "id": "MD-INT-CONTRACT-SCHEMA",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-INT-INBOUND-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-INT-OUTBOUND-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PAY-WALLET-GATEWAY-DECISION",
+      "size": "XS",
+      "points": 0.5,
+      "lane": "docs",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-REV-INSURANCE-CLAIMS-DESIGN",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E8-TIER-PRICING-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-E2",
+    "stage": "E1 money and integration",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "MD-INT-CREDENTIALS-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-INT-SYNTHETIC-CONTRACT-TEST",
+      "size": "M",
+      "points": 2,
+      "lane": "gate",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-REV-PLANS-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-REV-INSTITUTION-BILLING-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Gate 8 evidence."
+   },
+   {
+    "wave": "MD-E3",
+    "stage": "E1 money and integration",
+    "est_files": 50,
+    "points": 10,
+    "packets": [
+     {
+      "id": "MD-REV-PLANS-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-REV-SPLIT-BILLING-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E8-TIER-WEB",
+      "size": "S",
+      "points": 1,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "R23-WEBHOOK-LIFECYCLE",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PAY-WALLET-ADAPTER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-E4",
+    "stage": "E1 money and integration",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "MD-REV-INSURANCE-CLAIMS-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-REV-BILLING-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-AUTO-ESCALATION-SERVER",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E8-CAREGIVER-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Gate 5 evidence."
+   },
+   {
+    "wave": "MD-E5",
+    "stage": "E2 supply, clinic, field, BI",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "MD-INV-BATCH-EXPIRY-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-INV-EQUIPMENT-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PROC-SUPPLIER-QUOTES-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Needs the CHS-track serial and import-order tables (H1-E2-SERIAL-*, H1-E1-IMPORT-ORDER-*)."
+   },
+   {
+    "wave": "MD-E6",
+    "stage": "E2 supply, clinic, field, BI",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "MD-INV-RECALL-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PROC-LANDED-COST-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-CLINIC-RESOURCES-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-FIELD-TERRITORY-TRAVEL-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-E7",
+    "stage": "E2 supply, clinic, field, BI",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "MD-INV-BATCH-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-INV-EQUIPMENT-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PROC-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-CLINIC-RESOURCES-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Gate 7 evidence."
+   },
+   {
+    "wave": "MD-E8",
+    "stage": "E2 supply, clinic, field, BI",
+    "est_files": 32,
+    "points": 7,
+    "packets": [
+     {
+      "id": "S3-E5-PACK-CONTRACT-DESIGN",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E5-SUCCESS-VARIABLE-REGISTRY",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-BI-SERVICE-PROFITABILITY-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-BI-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-E9",
+    "stage": "E3 people, compliance, governance, service",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "MD-HR-LEAVE-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-HR-ROSTER-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-HR-REVIEWS-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-HR-RECRUIT-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-E10",
+    "stage": "E3 people, compliance, governance, service",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "MD-HR-ROSTER-LEAVE-WEB",
+      "size": "L",
+      "points": 3,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-HR-RECRUIT-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E6-HR-REGISTER-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-COMP-REGISTER-TYPES",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E6-RISK-REGISTER-PROOF",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-E11",
+    "stage": "E3 people, compliance, governance, service",
+    "est_files": 50,
+    "points": 10,
+    "packets": [
+     {
+      "id": "S3-E6-INCIDENT-CAPA-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E6-INCIDENT-CAPA-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-COMP-AUDIT-PROGRAMME-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-KNOW-SOP-REGISTER-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-KNOW-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Gate 10 evidence."
+   },
+   {
+    "wave": "MD-E12",
+    "stage": "E3 people, compliance, governance, service",
+    "est_files": 47,
+    "points": 10,
+    "packets": [
+     {
+      "id": "MD-GOV-REGISTER-DESIGN",
+      "size": "S",
+      "points": 1,
+      "lane": "docs",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-GOV-REGISTER-SERVER",
+      "size": "L",
+      "points": 3,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-GOV-REGISTER-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-CS-CASES-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-CS-CASES-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "wave": "MD-E13",
+    "stage": "E3 people, compliance, governance, service",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "S3-E11-INTEGRATION-PROOF",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E11-MEETING-SCHEMA",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E11-MEETING-CUTOVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E11-RESERVED-MATTER-FLAGS",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E11-MINUTES-EXPORT",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Meetings on tables without recording or AI digestion; S3-E11-MEETINGS-WEB needs the recorder chain, so minutes are read through MD-GOV-REGISTER-WEB until then."
+   },
+   {
+    "wave": "MD-E14",
+    "stage": "E3 people, compliance, governance, service",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "S3-E5-PACK-SCHEMA",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E5-PACK-ASSEMBLER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E5-RUNWAY-STOCK-VARIANCE",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-HD-DATA-CLASS-CENSUS",
+      "size": "M",
+      "points": 2,
+      "lane": "gate",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E5-KPI-MED",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "S3-HD-DATA-CLASS-CENSUS is pulled in because S3-E5-ZERO-PHI needs it."
+   },
+   {
+    "wave": "MD-E15",
+    "stage": "E3 people, compliance, governance, service",
+    "est_files": 45,
+    "points": 9,
+    "packets": [
+     {
+      "id": "S3-E5-ZERO-PHI",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E5-INCIDENT-SECTION",
+      "size": "S",
+      "points": 1,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E5-PACK-RENDER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E5-PACK-SIGNOFF",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "S3-E5-PACK-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 7",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "De-identified board pack."
+   },
+   {
+    "wave": "MD-E16",
+    "stage": "E3 people, compliance, governance, service",
+    "est_files": 40,
+    "points": 8,
+    "packets": [
+     {
+      "id": "H1-E8-CAREGIVER-WEB",
+      "size": "M",
+      "points": 2,
+      "lane": "web",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "H1-E8-OUTREACH-CONSENT-GATE",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "todo",
+      "source": "PROGRAMME-PLAN-001 phase 6",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-PRIV-MARKETING-FENCE-SERVER",
+      "size": "M",
+      "points": 2,
+      "lane": "server",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     },
+     {
+      "id": "MD-GATE-ENTERPRISE",
+      "size": "M",
+      "points": 2,
+      "lane": "gate",
+      "status": "new",
+      "source": "MD (this plan)",
+      "shared_with_chs_track": false
+     }
+    ],
+    "note": "Marketing turns on for the business only after the fence; social connectors also need the H1-E10 chain."
+   }
+  ]
+ },
+ "owner_questions": [
+  {
+   "id": "OQ-MD-01",
+   "question": "On the first live day, which system books appointments and home visits: KEYFLOWOS, the clinical app, or both?",
+   "options": [
+    "(a) KEYFLOWOS books and dispatches; staff open the encounter in the clinical app by hand until gate 8",
+    "(b) the clinical app books; KEYFLOWOS waits for the integration",
+    "(c) both, double entry"
+   ],
+   "recommended": "(a): keeps day one off the integration critical path; MD-INT-* lands in E1",
+   "blocks": [
+    "MD-INT-CONTRACT-DESIGN scope",
+    "plan placement of MD-INT-*"
+   ]
+  },
+  {
+   "id": "OQ-MD-02",
+   "question": "Which payer categories must work on the first live day?",
+   "options": [
+    "(a) client self-pay and organisation bill-to (employer, institution) at list or tier price",
+    "(b) also insurers and co-payments",
+    "(c) self-pay only"
+   ],
+   "recommended": "(a): insurers and co-pays need claim rules (OQ-MD-05) and land in E1",
+   "blocks": [
+    "MD-PARTY-ROLES-SERVER scope",
+    "placement of MD-REV-*"
+   ]
+  },
+  {
+   "id": "OQ-MD-03",
+   "question": "Are services sold as memberships or prepaid packages from day one?",
+   "options": [
+    "(a) no, per-visit billing first; plans in E1",
+    "(b) yes"
+   ],
+   "recommended": "(a)",
+   "blocks": [
+    "placement of MD-REV-PLANS-*"
+   ]
+  },
+  {
+   "id": "OQ-MD-04",
+   "question": "Which mobile wallets and other local methods are used, and does any offer a merchant API with a sandbox?",
+   "options": [
+    "owner supplies"
+   ],
+   "recommended": "Record wallet payments by reference from day one (MD-PAY-METHOD-REGISTRY); adapter only if a sandbox exists",
+   "blocks": [
+    "MD-PAY-WALLET-GATEWAY-DECISION"
+   ]
+  },
+  {
+   "id": "OQ-MD-05",
+   "question": "Do the insurers Med Domain bills require diagnosis or procedure codes on claims?",
+   "options": [
+    "(a) yes: the clinical app produces the claim; KEYFLOWOS tracks only the financial claim",
+    "(b) no: KEYFLOWOS can raise the claim"
+   ],
+   "recommended": "(a) unless counsel rules otherwise; it keeps clinical codes out of KEYFLOWOS",
+   "blocks": [
+    "MD-REV-INSURANCE-CLAIMS-DESIGN"
+   ]
+  },
+  {
+   "id": "OQ-MD-06",
+   "question": "Who holds the safety-officer role, which systems may they suspend, and who lifts a suspension?",
+   "options": [
+    "(a) a named role (for example the clinical lead); may suspend AI, automations, outbound messages, public booking and integrations; both founders lift",
+    "(b) other"
+   ],
+   "recommended": "(a), consistent with S3-Q7 (two people to lift); the names go in the private fielding form",
+   "blocks": [
+    "MD-GOV-SAFETY-SUSPEND-SERVER defaults"
+   ]
+  },
+  {
+   "id": "OQ-MD-07",
+   "question": "Is statutory payroll (PAYE, NIS, health surcharge) computed outside KEYFLOWOS, with KEYFLOWOS supplying approved pay inputs only?",
+   "options": [
+    "(a) inputs only",
+    "(b) full payroll in KEYFLOWOS"
+   ],
+   "recommended": "(a): full statutory payroll is a separate programme",
+   "blocks": [
+    "MD-HR-PAY-INPUTS-SERVER scope"
+   ]
+  },
+  {
+   "id": "OQ-MD-08",
+   "question": "Does Med Domain hold stock (consumables with batches or expiry, equipment) on day one, and where?",
+   "options": [
+    "(a) stock tracked without batches in month one; batch, expiry, recall and equipment in E2",
+    "(b) batch and expiry needed before live"
+   ],
+   "recommended": "(a) with a manual expiry log; move MD-INV-BATCH-* into month one if the answer is (b)",
+   "blocks": [
+    "placement of MD-INV-*"
+   ]
+  },
+  {
+   "id": "OQ-MD-09",
+   "question": "Recovery targets for gate 12: how much data may be lost (RPO) and how long may the system be down (RTO)?",
+   "options": [
+    "(a) RPO 24 hours, RTO 4 hours (matches a daily backup)",
+    "(b) tighter, which needs point-in-time recovery"
+   ],
+   "recommended": "(a) for the beta; revisit before the clinic opens",
+   "blocks": [
+    "MD-OPS-BACKUP-RESTORE-DRILL pass mark"
+   ]
+  },
+  {
+   "id": "OQ-MD-10",
+   "question": "Is the clinic (rooms, walk-in queue) in the first year, or is Med Domain home care only until then?",
+   "options": [
+    "(a) home care first; clinic waves in E2",
+    "(b) clinic on day one"
+   ],
+   "recommended": "(a), per the HomeCare V1 to clinics V5 path in V2-BETA-CONVERGENCE-PLAN",
+   "blocks": [
+    "placement of MD-CLINIC-RESOURCES-*"
+   ]
+  }
+ ],
+ "owner_questions_still_open_elsewhere": [
+  "OQ-SPEND-BATCH4 (spend values; founders agreement pending)",
+  "OQ-HB-03 (counsel and adviser, still to be appointed per D-396)",
+  "OQ-HB-11 (Med Domain operating facts, partly answered by D-396)"
+ ]
+}

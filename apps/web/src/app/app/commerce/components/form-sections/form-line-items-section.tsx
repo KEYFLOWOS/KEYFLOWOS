@@ -29,6 +29,10 @@ interface FormLineItemsSectionProps {
   items: LineItem[];
   currency: string;
   activeProducts: Product[];
+  /** DECIMALS-WEB (D-166): each line's quantity error, by line id, said under its Qty field. */
+  quantityErrors?: Record<string, string>;
+  /** DECIMALS-WEB (D-166): the lines of a stock-tracked product, which take whole units (others take 0.01 steps). */
+  wholeUnitLineIds?: ReadonlySet<string>;
   onAddItem: () => void;
   onRemoveItem: (id: string) => void;
   onUpdateItem: (id: string, field: keyof InvoiceLineItem, value: string | boolean) => void;
@@ -42,6 +46,8 @@ export function FormLineItemsSection({
   items,
   currency,
   activeProducts,
+  quantityErrors = {},
+  wholeUnitLineIds,
   onAddItem,
   onRemoveItem,
   onUpdateItem,
@@ -100,10 +106,13 @@ export function FormLineItemsSection({
                   <label className="text-[11px] text-muted-foreground">Qty</label>
                   <input
                     type="number"
-                    min="1"
+                    min={wholeUnitLineIds?.has(lineItem.id) ? "1" : "0.01"}
+                    step={wholeUnitLineIds?.has(lineItem.id) ? "1" : "0.01"}
                     value={lineItem.quantity ?? ""}
                     onChange={(e) => onUpdateItem(lineItem.id, "quantity", e.target.value)}
-                    className="kf-input w-full text-sm text-center"
+                    aria-invalid={quantityErrors[lineItem.id] ? true : undefined}
+                    aria-describedby={quantityErrors[lineItem.id] ? `builder-qty-error-${lineItem.id}` : undefined}
+                    className={`kf-input w-full text-sm text-center${quantityErrors[lineItem.id] ? " border-red-500" : ""}`}
                   />
                 </div>
 
@@ -120,6 +129,12 @@ export function FormLineItemsSection({
                   />
                 </div>
               </div>
+
+              {quantityErrors[lineItem.id] && (
+                <p id={`builder-qty-error-${lineItem.id}`} className="text-xs text-red-500">
+                  {quantityErrors[lineItem.id]}
+                </p>
+              )}
 
               {lineItem.isNewItem && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-border/20">

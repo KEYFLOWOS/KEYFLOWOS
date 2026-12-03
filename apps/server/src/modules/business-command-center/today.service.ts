@@ -17,6 +17,7 @@ import { CommerceService } from '../commerce/commerce.service';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
 import { appliedCreditsOf, balanceOfStoredRows, creditAwareBalance } from '../commerce/invoice-workflow.service';
 import { roundMoney } from '../commerce/money';
+import { readGettingPaid } from '@keyflow/shared';
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import type {
   TodayAcceptedQuoteItem,
@@ -184,10 +185,6 @@ function parseMetaData(raw: unknown): Record<string, unknown> {
   return {};
 }
 
-function nonBlankString(v: unknown): boolean {
-  return typeof v === 'string' && v.trim().length > 0;
-}
-
 function hasConfiguredBusinessHours(raw: unknown): boolean {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false;
   const entries = Object.values(raw as Record<string, unknown>);
@@ -201,20 +198,17 @@ function hasConfiguredBusinessHours(raw: unknown): boolean {
   });
 }
 
-function hasConfiguredPaymentMethod(meta: Record<string, unknown>): boolean {
+/**
+ * The Get set up "payments" tick. CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1): Settings > Getting paid read by
+ * the one shared reader (@keyflow/shared readGettingPaid) the checkout, the booking and order gates and store
+ * readiness read, so the tick means what a customer can pay with: a gateway's own complete credentials (D-105,
+ * D-138), cash turned on, or bank transfer with its bank details. It no longer reads `metaData.paymentConfig` (nothing
+ * writes it) or its own credential rules. The onboarding concierge's `paymentMethodsConfigured` acknowledgement is
+ * kept as before: it records that the owner finished that onboarding step.
+ */
+export function hasConfiguredPaymentMethod(meta: Record<string, unknown>): boolean {
   if (meta.paymentMethodsConfigured === true) return true;
-  // Flat keys written by `/app/settings/business?tab=payments` (`PaymentsTab`)
-  if (meta.bankTransferEnabled === true || meta.cashEnabled === true) return true;
-  if (nonBlankString(meta.wipayAccountNumber) && nonBlankString(meta.wipayApiKey)) return true;
-  if (nonBlankString(meta.paypalClientId) && nonBlankString(meta.paypalClientSecret)) return true;
-  if (nonBlankString(meta.stripePublishableKey) && nonBlankString(meta.stripeSecretKey)) return true;
-
-  const paymentConfig = parseMetaData(meta.paymentConfig);
-  const providers = ['wipay', 'paypal', 'stripe', 'googlepay', 'cash', 'bankTransfer'];
-  return providers.some((key) => {
-    const cfg = paymentConfig[key];
-    return Boolean(cfg && typeof cfg === 'object' && (cfg as { enabled?: unknown }).enabled === true);
-  });
+  return readGettingPaid(meta).configured;
 }
 
 @Injectable()

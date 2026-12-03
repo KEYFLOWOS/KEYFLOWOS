@@ -18,7 +18,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
-import { runManifest } from '../agent-control/proof-mutation.mjs';
+import { runManifest, labelOf } from '../agent-control/proof-mutation.mjs';
 
 export const REPORT_SCHEMA = 'worker-proof-shard/1';
 
@@ -59,8 +59,9 @@ export function runShard({ manifestText, shard, shards, commit, manifestBlob, ru
   const wanted = new Set(assigned);
   const controls = manifest.negative_controls.filter((c) => wanted.has(c.id));
   const summary = runner({ ...manifest, negative_controls: controls }, { repoRoot, ref });
-  const results = (summary?.results || []).map((r) => ({ id: r.id, ok: r.ok === true, detail: r.detail ?? null }));
-  const report = { schema: REPORT_SCHEMA, shard, shards, commit, manifest_blob: manifestBlob, assigned, results };
+  // verdict: LIVE, VACUOUS or HARNESS (a control the runner could not judge); only ok counts (RND-L).
+  const results = (summary?.results || []).map((r) => ({ id: r.id, ok: r.ok === true, verdict: labelOf(r).trim(), detail: r.detail ?? null }));
+  const report = { schema: REPORT_SCHEMA, shard, shards, commit, manifest_blob: manifestBlob, assigned, results, harness_warnings: summary?.harness_warnings || [] };
   const reported = results.map((r) => r.id);
   const ok = reported.length === assigned.length && reported.every((id, i) => id === assigned[i]) && results.every((r) => r.ok);
   return { report, ok };
@@ -97,7 +98,7 @@ function main(argv) {
   const { report, ok } = runShard({ manifestText: text, shard, shards, commit, manifestBlob: blob, repoRoot: process.cwd(), ref: commit });
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   fs.writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`);
-  for (const r of report.results) process.stdout.write(`${r.ok ? 'LIVE   ' : 'VACUOUS'}  ${r.id}  ${r.detail}\n`);
+  for (const r of report.results) process.stdout.write(`${r.verdict.padEnd(7)}  ${r.id}  ${r.detail}\n`);
   const live = report.results.filter((r) => r.ok).length;
   process.stdout.write(`\nshard ${shard}/${shards} at ${commit}: ${live}/${report.assigned.length} negative controls are live (${report.results.length} reported)\n`);
   return ok ? 0 : 1;

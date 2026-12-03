@@ -14,10 +14,71 @@ import {
   MAX_DOCUMENT_AMOUNT,
   STOCK_TRACKED_WHOLE_UNITS_MESSAGE,
 } from './dto/document-line-item.dto';
-import { computeDocumentAmounts, lineAmount } from './money';
+import { computeDocumentAmounts, lineAmount, roundMoney, type DocumentAmounts } from './money';
 
 /** lastError of a schedule whose contact belongs to another business (V1-12 review ST-12-3). */
 const CONTACT_OUTSIDE_BUSINESS = "the schedule's contact does not belong to its business; not billed";
+
+/** A schedule line after validation (P108, D-166). */
+interface ScheduleLine {
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  productId: string | null;
+}
+
+/**
+ * RECURRING-SCHEDULE-CONTRACT (FU-L-079): what a schedule's `metadata` bills, validated. Each generated invoice is
+ * priced from it with the invoice rule (computeDocumentAmounts: tax on the subtotal before the discount, D-164).
+ */
+interface SchedulePricing {
+  items: ScheduleLine[];
+  taxRate: number | null;
+  discountType: 'PERCENT' | 'FIXED' | null;
+  discountValue: number | null;
+  amounts: DocumentAmounts;
+}
+
+/** Why tax or a discount was sent with no lines to apply it to. */
+const PRICING_WITHOUT_ITEMS = 'metadata.taxRate and the discount apply to metadata.items: send the items, or leave them out';
+
+/**
+ * A schedule's tax or discount the invoice rules refuse (RECURRING-SCHEDULE-CONTRACT review A3). A 400 on a write;
+ * at run time the schedule is paused with the reason (pauseRefusedSchedule), as a D-13 currency refusal is, so it is
+ * not retried and refused every run.
+ */
+class SchedulePricingRefusal extends BadRequestException {}
+
+/** An optional finite number of `metadata`, or a refusal naming the field. */
+function optionalMetadataNumber(value: unknown, field: string): number | null {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    throw new SchedulePricingRefusal(`${field} must be a number`);
+  }
+  return value;
+}
+
+/** True when `metadata` holds no lines (absent, null or empty `items`): the schedule bills its `amount` (D10). */
+function hasNoItems(fields: Record<string, unknown>): boolean {
+  const items = fields.items;
+  return items === undefined || items === null || (Array.isArray(items) && items.length === 0);
+}
+
+/** What a schedule stores as `metadata`: the validated lines and pricing, nothing else (null when there are none). */
+function storedMetadata(pricing: SchedulePricing | null): Prisma.InputJsonValue | typeof Prisma.DbNull {
+  if (!pricing) return Prisma.DbNull;
+  return {
+    items: pricing.items.map((it) => ({
+      description: it.description,
+      quantity: it.quantity,
+      unitPrice: it.unitPrice,
+      ...(it.productId ? { productId: it.productId } : {}),
+    })),
+    ...(pricing.taxRate !== null ? { taxRate: pricing.taxRate } : {}),
+    ...(pricing.discountType !== null ? { discountType: pricing.discountType } : {}),
+    ...(pricing.discountValue !== null ? { discountValue: pricing.discountValue } : {}),
+  };
+}
 
 /**
  * V1-37d-LEGACY-CURRENCY-PAYMENTS (D-13: one currency per business, documents
@@ -93,7 +154,8 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     startDate: Date | string;
     endDate?: Date | string | null;
     nextRunDate: Date | string;
-    metadata?: Record<string, unknown> | null;
+    /** RECURRING-SCHEDULE-CONTRACT: RecurringScheduleMetadataDto over HTTP; validated by validateScheduleMetadata. */
+    metadata?: object | null;
     /**
      * W3-D46-CREATE-AND-RECURRING (owner ruling D-64; FOLLOW3-D6 review
      * SEC-D6-2): the member the HTTP route acts for. The contact must be one
@@ -107,8 +169,9 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     // V1-37d (D-13): the business currency unless one is named (it was the
     // literal 'TTD'); a named one is upper-cased and held to D-13.
     const currency = await this.scheduleCurrency(input.businessId, input.currency);
-    // P108 (D-166): validate metadata.items quantities, in-tenant products, and stock-tracked whole units.
-    await this.validateMetadataItems(input.businessId, input.metadata);
+    // P108 (D-166): validate metadata.items quantities, in-tenant products, and stock-tracked whole units;
+    // RECURRING-SCHEDULE-CONTRACT (FU-L-079): and metadata's tax and discount, by the invoice rules.
+    const pricing = await this.validateScheduleMetadata(input.businessId, input.metadata, { write: true });
     const recurringInvoice = await this.prisma.client.recurringInvoice.create({
       data: {
         businessId: input.businessId,
@@ -116,13 +179,15 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
         name: input.name,
         description: input.description ?? null,
         frequency: input.frequency,
-        amount: input.amount,
+        // RECURRING-SCHEDULE-CONTRACT (D-13): the amount a schedule without items bills is stored in cents. With
+        // items it is the total they bill (review A1): the figure the list shows cannot drift from the bill.
+        amount: pricing ? pricing.amounts.total : roundMoney(input.amount),
         currency,
         startDate: new Date(input.startDate),
         endDate: input.endDate ? new Date(input.endDate) : null,
         nextRunDate: new Date(input.nextRunDate),
         status: 'ACTIVE',
-        metadata: input.metadata ? (input.metadata as any) : null,
+        metadata: storedMetadata(pricing),
       },
       include: { contact: true },
     });
@@ -138,23 +203,65 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
    * and non-empty. Enforces valid quantities (<= 2 decimals), non-negative
    * finite unitPrice, in-tenant productId (404), and whole units for
    * stock-tracked products via the canonical `isStockTracked` + `ownStockRows`.
+   *
+   * RECURRING-SCHEDULE-CONTRACT (FU-L-079): and `metadata.taxRate`,
+   * `discountType` and `discountValue`, by the invoice rules
+   * (CommerceService.validateTaxAndDiscount and assertInvoiceAmounts, private
+   * there; restated here with the same messages), priced by
+   * computeDocumentAmounts in the invoice order (tax on the subtotal before the
+   * discount, D-164 unchanged). The run applies the result: it billed every
+   * schedule with tax 0 and no discount, whatever its metadata said. Tax or a
+   * discount with no items is refused on a write (`write: true`): without
+   * items the schedule bills its `amount` as given (D10), so it would be
+   * silently dropped. The run reads a stored row as before: no items, or a
+   * metadata that is not an object (RecurringScheduleMetadataDto refuses one
+   * over HTTP), bills `amount`.
+   *
+   * Returns null when the schedule has no items (it bills `amount`).
    */
-  private async validateMetadataItems(
+  private async validateScheduleMetadata(
     businessId: string,
-    metadata: Record<string, unknown> | null | undefined,
-    client: Prisma.TransactionClient = this.prisma.client as unknown as Prisma.TransactionClient,
-  ): Promise<Array<{ description: string; quantity: number; unitPrice: number; productId: string | null }> | null> {
-    if (!metadata || typeof metadata !== 'object' || !('items' in metadata) || metadata.items === undefined || metadata.items === null) {
+    metadata: unknown,
+    options: { write: boolean; client?: Prisma.TransactionClient },
+  ): Promise<SchedulePricing | null> {
+    const client = options.client ?? (this.prisma.client as unknown as Prisma.TransactionClient);
+    if (metadata === undefined || metadata === null || typeof metadata !== 'object' || Array.isArray(metadata)) {
       return null;
     }
-    if (!Array.isArray(metadata.items)) {
+    const fields = metadata as Record<string, unknown>;
+    // Review A1: the run reads a stored row with no lines as main did, whatever its tax or discount holds: it bills
+    // `amount`. Those fields are checked only on a write, or when there are lines they price.
+    if (!options.write && hasNoItems(fields)) return null;
+    const taxRate = optionalMetadataNumber(fields.taxRate, 'metadata.taxRate');
+    const discountValue = optionalMetadataNumber(fields.discountValue, 'metadata.discountValue');
+    const rawDiscountType = fields.discountType ?? null;
+    if (rawDiscountType !== null && rawDiscountType !== 'PERCENT' && rawDiscountType !== 'FIXED') {
+      throw new SchedulePricingRefusal('metadata.discountType must be one of the following values: PERCENT, FIXED');
+    }
+    const discountType: 'PERCENT' | 'FIXED' | null = rawDiscountType;
+    // CommerceService.validateTaxAndDiscount's rule and wording (R0-D3).
+    if (taxRate !== null && (taxRate < 0 || taxRate > 100)) {
+      throw new SchedulePricingRefusal('Tax rate must be between 0 and 100');
+    }
+    if (discountValue !== null) {
+      if (discountValue < 0) throw new SchedulePricingRefusal('Discount value must be non-negative');
+      if (discountType === 'PERCENT' && discountValue > 100) {
+        throw new SchedulePricingRefusal('Percentage discount cannot exceed 100%');
+      }
+    }
+
+    const items = fields.items;
+    if (hasNoItems(fields)) {
+      if (taxRate || discountValue) throw new BadRequestException(PRICING_WITHOUT_ITEMS);
+      return null;
+    }
+    if (!Array.isArray(items)) {
       throw new BadRequestException('metadata.items must be an array');
     }
-    if (metadata.items.length === 0) return null;
 
-    const normalized: Array<{ description: string; quantity: number; unitPrice: number; productId: string | null }> = [];
-    for (let i = 0; i < metadata.items.length; i++) {
-      const raw = metadata.items[i] as Record<string, unknown> | null | undefined;
+    const normalized: ScheduleLine[] = [];
+    for (let i = 0; i < items.length; i++) {
+      const raw = items[i] as Record<string, unknown> | null | undefined;
       if (!raw || typeof raw !== 'object') {
         throw new BadRequestException(`metadata.items.${i} must be an object`);
       }
@@ -195,18 +302,24 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     }
 
     // R1-SEC-02: bound the computed subtotal/total against the numeric(18,4)
-    // ledger limit (MAX_DOCUMENT_AMOUNT), matching CommerceService.assertInvoiceAmounts.
-    const computed = computeDocumentAmounts({
+    // ledger limit (MAX_DOCUMENT_AMOUNT), and a FIXED discount by the
+    // subtotal, matching CommerceService.assertInvoiceAmounts.
+    const amounts = computeDocumentAmounts({
       lines: normalized.map((it) => lineAmount(it.quantity, it.unitPrice)),
-      taxRate: 0,
+      taxRate,
+      discountType,
+      discountValue,
     });
-    for (const amount of [computed.subtotal, computed.total]) {
+    for (const amount of [amounts.subtotal, amounts.total]) {
       if (!Number.isFinite(amount) || amount > MAX_DOCUMENT_AMOUNT) {
         throw new BadRequestException(`Invoice amount cannot exceed ${MAX_DOCUMENT_AMOUNT}`);
       }
     }
+    if (discountType === 'FIXED' && discountValue !== null && discountValue > amounts.subtotal) {
+      throw new SchedulePricingRefusal('Fixed discount cannot exceed the subtotal');
+    }
 
-    return normalized;
+    return { items: normalized, taxRate, discountType, discountValue, amounts };
   }
 
   /**
@@ -288,7 +401,8 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     endDate?: Date | string | null;
     nextRunDate?: Date | string;
     status?: string;
-    metadata?: Record<string, unknown> | null;
+    /** RECURRING-SCHEDULE-CONTRACT: RecurringScheduleMetadataDto over HTTP; validated by validateScheduleMetadata. */
+    metadata?: object | null;
   }) {
     const existing = await this.prisma.client.recurringInvoice.findFirst({
       where: { id: input.id, businessId: input.businessId, deletedAt: null },
@@ -299,7 +413,7 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     if (input.name !== undefined) data.name = input.name;
     if (input.description !== undefined) data.description = input.description;
     if (input.frequency !== undefined) data.frequency = input.frequency;
-    if (input.amount !== undefined) data.amount = input.amount;
+    if (input.amount !== undefined) data.amount = roundMoney(input.amount);
     // V1-37d (D-13): a named currency is held to the create rule, before any write.
     if (input.currency !== undefined) data.currency = await this.scheduleCurrency(input.businessId, input.currency);
     if (input.startDate !== undefined) data.startDate = new Date(input.startDate);
@@ -307,8 +421,20 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     if (input.nextRunDate !== undefined) data.nextRunDate = new Date(input.nextRunDate);
     if (input.status !== undefined) data.status = input.status;
     if (input.metadata !== undefined) {
-      await this.validateMetadataItems(input.businessId, input.metadata);
-      data.metadata = input.metadata ? (input.metadata as any) : null;
+      const pricing = await this.validateScheduleMetadata(input.businessId, input.metadata, { write: true });
+      data.metadata = storedMetadata(pricing);
+      // Review A1: a schedule with items stores the total they bill as its amount.
+      if (pricing) data.amount = pricing.amounts.total;
+    } else if (input.amount !== undefined) {
+      // Review A1: an amount sent alone does not override what the stored items bill. A stored row the rules refuse
+      // keeps the amount as sent (the run pauses it with the reason).
+      const stored = await this.validateScheduleMetadata(input.businessId, existing.metadata, { write: false }).catch(
+        (err: unknown) => {
+          if (err instanceof BadRequestException || err instanceof NotFoundException) return null;
+          throw err;
+        },
+      );
+      if (stored) data.amount = stored.amounts.total;
     }
 
     const recurringInvoice = await this.prisma.client.recurringInvoice.update({
@@ -486,6 +612,16 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
           await this.pauseRefusedSchedule(recurring, refusal, now);
           continue;
         }
+        // RECURRING-SCHEDULE-CONTRACT review A3: a stored schedule whose lines carry a tax or discount the invoice
+        // rules refuse is paused with the reason, the same way, compared on the metadata the scan read; editing
+        // its metadata and resuming it bills the period that was due.
+        const pricing = await this.pricingRefusal(recurring);
+        if (pricing) {
+          await this.pauseRefusedSchedule(recurring, pricing, now, {
+            metadata: { equals: recurring.metadata as Prisma.InputJsonValue },
+          });
+          continue;
+        }
 
         this.events.emit('recurring_invoice.due', {
           recurringInvoice: recurring,
@@ -573,21 +709,19 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
           // stock-tracked whole-unit refusal) and preserve fractional quantities,
           // unitPrices, productIds, and exact cent totals; otherwise keep the
           // existing 1-line fallback.
-          const metadataItems = await this.validateMetadataItems(
-            schedule.businessId,
-            schedule.metadata as Record<string, unknown> | null,
-            tx as unknown as Prisma.TransactionClient,
-          );
-          const computed = metadataItems
-            ? computeDocumentAmounts({
-                lines: metadataItems.map((it) => lineAmount(it.quantity, it.unitPrice)),
-                taxRate: 0,
-              })
-            : null;
+          // RECURRING-SCHEDULE-CONTRACT (FU-L-079): the invoice carries the
+          // schedule's tax rate and discount, priced by the invoice rule (it
+          // was always taxRate 0, no discount). Without items, `amount` is
+          // billed as given (D10), with no tax or discount.
+          const pricing = await this.validateScheduleMetadata(schedule.businessId, schedule.metadata, {
+            write: false,
+            client: tx as unknown as Prisma.TransactionClient,
+          });
+          const computed = pricing ? pricing.amounts : null;
           const subtotal = computed ? computed.subtotal : schedule.amount;
           const total = computed ? computed.total : schedule.amount;
-          const invoiceItemsCreate = metadataItems && computed
-            ? metadataItems.map((it, idx) => ({
+          const invoiceItemsCreate = pricing && computed
+            ? pricing.items.map((it, idx) => ({
                 description: it.description,
                 quantity: it.quantity,
                 unitPrice: it.unitPrice,
@@ -611,11 +745,11 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
               status: 'DRAFT',
               issueDate: new Date(),
               subtotal,
-              taxRate: 0,
-              taxAmount: 0,
-              discountType: null,
-              discountValue: null,
-              discountAmount: 0,
+              taxRate: pricing?.taxRate ?? 0,
+              taxAmount: computed ? computed.taxAmount : 0,
+              discountType: pricing?.discountType ?? null,
+              discountValue: pricing?.discountValue ?? null,
+              discountAmount: computed ? computed.discountAmount : 0,
               total,
               currency,
               notes: schedule.description,
@@ -697,6 +831,21 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
    * currency (D-13), or null when it may. The business is read only for a
    * currency outside D-13: no currency, TTD and USD are always billable.
    */
+  /**
+   * RECURRING-SCHEDULE-CONTRACT review A3: why the scanned schedule's tax or discount may not price its lines
+   * (SchedulePricingRefusal), or null. Any other refusal (a line, a product, whole units) is left to the run, which
+   * records it as a failure as before (P108).
+   */
+  private async pricingRefusal(schedule: { businessId: string; metadata: Prisma.JsonValue | null }): Promise<string | null> {
+    if (!schedule.metadata || typeof schedule.metadata !== 'object' || Array.isArray(schedule.metadata)) return null;
+    try {
+      await this.validateScheduleMetadata(schedule.businessId, schedule.metadata, { write: false });
+      return null;
+    } catch (err: unknown) {
+      return err instanceof SchedulePricingRefusal ? `${err.message}; not billed` : null;
+    }
+  }
+
   private async d13Refusal(schedule: { businessId: string; currency: string | null }): Promise<string | null> {
     const code = normalizeCurrency(schedule.currency);
     if (!code || D13_CURRENCIES.includes(code)) return null;
@@ -719,10 +868,11 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     recurring: { id: string; businessId: string; currency: string; contact?: { businessId: string } | null },
     reason: string,
     now: Date,
+    alsoMatch: Prisma.RecurringInvoiceWhereInput = {},
   ): Promise<void> {
     this.logger.warn(`Recurring invoice ${recurring.id} paused: ${reason}`);
     const paused = await this.prisma.client.recurringInvoice.updateMany({
-      where: { id: recurring.id, status: 'ACTIVE', deletedAt: null, currency: recurring.currency },
+      where: { id: recurring.id, status: 'ACTIVE', deletedAt: null, currency: recurring.currency, ...alsoMatch },
       data: {
         status: 'PAUSED',
         failureCount: { increment: 1 },

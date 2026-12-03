@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-wave-m220"
+reviewed_head: "0e5bb0ce5e82084ee5c4f3b3fd3a23681428f8cc"
+control_room_issue: 273
+packets:
+  - "V1-FU-LEDGER-273"
+return_comments:
+  - 7374860759
+reviews:
+  - reviewer_id: "claude-wave-m220-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "0e5bb0ce5e82084ee5c4f3b3fd3a23681428f8cc"
+  - reviewer_id: "claude-wave-m220-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "0e5bb0ce5e82084ee5c4f3b3fd3a23681428f8cc"

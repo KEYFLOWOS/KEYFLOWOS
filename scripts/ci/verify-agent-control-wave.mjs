@@ -2,8 +2,10 @@
 /**
  * P288 (FG-AGENT-CONTROL-WAVE, D-331, Owner Ruling Option A #273 7257301298):
  *
- * Enforces dual independent review records on `wave/*` PRs via
- * `.agent-control/wave-reviews.yaml`, AND enforces fail-closed evaluation on
+ * Enforces dual independent review records on `wave/*` PRs via the branch's
+ * own record `.agent-control/waves/<name>.yaml` (FU-PIPE-WAVE-RECORD-PER-FILE,
+ * RND-J; the shared `.agent-control/wave-reviews.yaml` is a transition path
+ * only), AND enforces fail-closed evaluation on
  * `merge_group` events across every PR in a merge-queue batch (never passing
  * silently when `github.head_ref` is empty, never trusting working-tree reads,
  * and enforcing the F9 #80 ChatGPT grant on `impl/*`/`pkt/*` PRs in `merge_group`).
@@ -19,10 +21,24 @@ import { parseYaml } from '../agent-control/lib/yaml.mjs';
 const FULL_SHA_RE = /^[0-9a-f]{40}$/;
 const ZERO_SHA = '0'.repeat(40);
 const STRICT_POS_INT_RE = /^[1-9][0-9]*$/;
-export const WAVE_REVIEWS_REL = '.agent-control/wave-reviews.yaml';
+/**
+ * FU-PIPE-WAVE-RECORD-PER-FILE (RND-J): each `wave/<name>` branch keeps its
+ * review record in its own file, so queued waves never conflict on it.
+ */
+export const WAVE_RECORDS_DIR = '.agent-control/waves/';
+/**
+ * Transition only: the shared record every wave used to rewrite (one merge
+ * dequeued every other queued wave). Accepted only when the branch has no
+ * per-branch record AND changed this file itself. Removal: when no open
+ * `wave/*` PR changes it, delete the file from main, set
+ * LEGACY_WAVE_RECORD_ACCEPTED to false, then delete the fallback (RND-J s.8).
+ */
+export const LEGACY_WAVE_REVIEWS_REL = '.agent-control/wave-reviews.yaml';
+export const LEGACY_WAVE_RECORD_ACCEPTED = true;
+const WAVE_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const WAVE_NAME_MAX = 200;
 const ACTIVE_PACKET_REL = '.agent-control/active-packet.yaml';
 const CLAUDE_RETURN_REL = '.agent-control/claude-return.yaml';
-const ALLOWED_CONTROL_FILES = new Set([WAVE_REVIEWS_REL]);
 const PACKET_CONTROL_PREFIX = '.agent-control/';
 
 export function isValidSha(value) {
@@ -49,6 +65,32 @@ function requireExactString(value) {
 
 function sanitizeAnnotation(message) {
   return String(message).replace(/[\r\n]+/g, ' ');
+}
+
+/**
+ * The review record path for a wave branch: `wave/<name>` maps to
+ * `.agent-control/waves/<name>.yaml`. Returns `null` (callers fail closed) for
+ * anything that is not an exact `wave/<name>` with a single safe path segment.
+ */
+export function waveRecordPathForBranch(branch) {
+  const exact = requireExactString(branch);
+  if (!exact || !exact.startsWith('wave/')) return null;
+  const name = exact.slice('wave/'.length);
+  if (
+    name.length === 0 ||
+    name.length > WAVE_NAME_MAX ||
+    !WAVE_NAME_RE.test(name) ||
+    name.includes('..') ||
+    name.endsWith('.lock')
+  ) {
+    return null;
+  }
+  return `${WAVE_RECORDS_DIR}${name}.yaml`;
+}
+
+/** True for any wave review record path: the legacy shared file or anything under `.agent-control/waves/`. */
+export function isWaveRecordPath(relPath) {
+  return typeof relPath === 'string' && (relPath === LEGACY_WAVE_REVIEWS_REL || relPath.startsWith(WAVE_RECORDS_DIR));
 }
 
 /**
@@ -166,9 +208,12 @@ export function createGitAdapter(cwd = process.cwd()) {
     reviewedHead,
     targetSha,
     baseSha,
-    allowPredicate = (p) => ALLOWED_CONTROL_FILES.has(p),
+    allowPredicate,
     rejectIfOnBase = true,
   }) {
+    if (typeof allowPredicate !== 'function') {
+      return { ok: false, reason: 'LINEAGE_ALLOW_PREDICATE_MISSING: the allowed post-review paths must be given' };
+    }
     if (!isValidSha(reviewedHead) || !isValidSha(targetSha) || !isValidSha(baseSha)) {
       return { ok: false, reason: 'LINEAGE_INVALID_SHA: reviewedHead, targetSha, and baseSha must be valid 40-char SHAs' };
     }
@@ -334,20 +379,69 @@ export function createGitAdapter(cwd = process.cwd()) {
     return { ok: true, merges };
   }
 
+  /**
+   * The paths a PR changes: `git merge-base base head` to `head` (what the PR
+   * would bring to base), without rename pairing so a rename lists both paths.
+   * Fails closed on a missing or ambiguous merge base.
+   */
+  function listChangedPaths(baseSha, headSha) {
+    if (!isValidSha(baseSha) || !isValidSha(headSha)) {
+      return { ok: false, reason: 'CHANGED_PATHS_INVALID_SHA: base and head must be valid 40-char SHAs' };
+    }
+    let bases;
+    try {
+      bases = gitExec(cwd, ['merge-base', '--all', baseSha, headSha]).trim().split('\n').filter(Boolean);
+    } catch (err) {
+      return {
+        ok: false,
+        reason: `CHANGED_PATHS_NO_MERGE_BASE: ${baseSha} and ${headSha} (${err instanceof Error ? err.message : String(err)})`,
+      };
+    }
+    if (bases.length !== 1 || !isValidSha(bases[0])) {
+      return {
+        ok: false,
+        reason: `CHANGED_PATHS_AMBIGUOUS_MERGE_BASE: ${bases.length} merge bases for ${baseSha} and ${headSha}`,
+      };
+    }
+    try {
+      const raw = gitExec(cwd, [
+        '-c',
+        'core.quotepath=false',
+        'diff-tree',
+        '-r',
+        '--no-renames',
+        '--name-only',
+        '-z',
+        bases[0],
+        headSha,
+      ]);
+      return { ok: true, mergeBase: bases[0], paths: parseNullDelimitedPaths(raw) };
+    } catch (err) {
+      return {
+        ok: false,
+        reason: `CHANGED_PATHS_DIFF_FAILED: ${err instanceof Error ? err.message : String(err)}`,
+      };
+    }
+  }
+
   return {
     isAncestor,
     readBlobAtCommit,
     verifyFirstParentTail,
     listMergeGroupCommits,
+    listChangedPaths,
   };
 }
 
 /**
- * Validate `.agent-control/wave-reviews.yaml` contents, branch binding,
- * dual distinct independent `CONFIRMED` reviewer records (distinct IDs & roles),
- * and commit lineage against `headSha` & `baseSha`.
+ * Validate a wave review record's contents, branch binding, dual distinct
+ * independent `CONFIRMED` reviewer records (distinct IDs & roles), and commit
+ * lineage against `headSha` & `baseSha`. `recordPath` is where the record was
+ * read: the branch's own `.agent-control/waves/<name>.yaml`, or (transition)
+ * the legacy shared file. It is the only path a commit after `reviewed_head`
+ * may edit.
  */
-export function validateWaveReviewRecord({ yamlText, expectedBranch, headSha, baseSha, git }) {
+export function validateWaveReviewRecord({ yamlText, expectedBranch, headSha, baseSha, git, recordPath }) {
   if (!isValidSha(headSha) || !isValidSha(baseSha)) {
     return {
       ok: false,
@@ -361,8 +455,19 @@ export function validateWaveReviewRecord({ yamlText, expectedBranch, headSha, ba
       reason: `WAVE_EXPECTED_BRANCH_INVALID: expected non-empty wave/<name>, got "${String(expectedBranch)}"`,
     };
   }
+  const ownRecordPath = waveRecordPathForBranch(exactExpected);
+  const recordPathOk =
+    typeof recordPath === 'string' &&
+    ((ownRecordPath !== null && recordPath === ownRecordPath) ||
+      (LEGACY_WAVE_RECORD_ACCEPTED && recordPath === LEGACY_WAVE_REVIEWS_REL));
+  if (!recordPathOk) {
+    return {
+      ok: false,
+      reason: `WAVE_RECORD_PATH_INVALID: record path "${String(recordPath)}" is neither ${String(ownRecordPath)} nor the legacy ${LEGACY_WAVE_REVIEWS_REL}`,
+    };
+  }
   if (typeof yamlText !== 'string' || yamlText.trim() === '') {
-    return { ok: false, reason: `WAVE_REVIEWS_MISSING: ${WAVE_REVIEWS_REL} is missing or empty` };
+    return { ok: false, reason: `WAVE_REVIEWS_MISSING: ${recordPath} is missing or empty` };
   }
 
   let doc;
@@ -494,7 +599,7 @@ export function validateWaveReviewRecord({ yamlText, expectedBranch, headSha, ba
     reviewedHead,
     targetSha: headSha,
     baseSha,
-    allowPredicate: (f) => ALLOWED_CONTROL_FILES.has(f),
+    allowPredicate: (f) => f === recordPath,
     rejectIfOnBase: true,
   });
   if (!lineage.ok) {
@@ -505,6 +610,7 @@ export function validateWaveReviewRecord({ yamlText, expectedBranch, headSha, ba
     ok: true,
     mode: 'wave',
     waveBranch,
+    recordPath,
     reviewedHead,
     reviewers: [...seenReviewers],
     roles: [...seenRoles],
@@ -666,6 +772,100 @@ function validatePacketPrInMergeGroup({ pr, git, runPacketGrantCheck, token, rep
 }
 
 /**
+ * Find, scope-check and validate the review record of one `wave/*` PR.
+ *
+ * - The record is the branch's own `.agent-control/waves/<name>.yaml`; the
+ *   legacy shared file is used only when that is absent and the branch itself
+ *   changed the legacy file (transition).
+ * - In the PR's own change set (merge base to head) the only record path the
+ *   wave may add, change or delete is the one it uses, and it must be in that
+ *   change set: a record inherited from base is never accepted.
+ */
+export function resolveAndValidateWaveRecord({ branch, headSha, baseSha, git }) {
+  const ownPath = waveRecordPathForBranch(branch);
+  if (!ownPath) {
+    return {
+      ok: false,
+      reason: `WAVE_BRANCH_NAME_UNSUPPORTED: "${String(branch)}" must be wave/<name> with <name> matching ${WAVE_NAME_RE} (no "..", no ".lock")`,
+    };
+  }
+  const changed = git.listChangedPaths(baseSha, headSha);
+  if (!changed.ok) {
+    return { ok: false, reason: `WAVE_CHANGED_PATHS_FAILED: ${changed.reason}` };
+  }
+  const touchedRecords = changed.paths.filter(isWaveRecordPath);
+  const otherWaveRecords = touchedRecords.filter((p) => p !== ownPath && p !== LEGACY_WAVE_REVIEWS_REL);
+  if (otherWaveRecords.length > 0) {
+    return {
+      ok: false,
+      reason: `WAVE_FOREIGN_RECORD_EDITED: ${branch} may change only its own record ${ownPath}, but changes: ${otherWaveRecords.join(', ')}`,
+    };
+  }
+
+  let recordPath;
+  let blob = git.readBlobAtCommit(headSha, ownPath);
+  if (blob.ok) {
+    recordPath = ownPath;
+  } else if (!String(blob.reason).startsWith('BLOB_MISSING')) {
+    return { ok: false, reason: `WAVE_REVIEWS_READ_FAILED: ${blob.reason}` };
+  } else if (LEGACY_WAVE_RECORD_ACCEPTED && touchedRecords.includes(LEGACY_WAVE_REVIEWS_REL)) {
+    recordPath = LEGACY_WAVE_REVIEWS_REL;
+    blob = git.readBlobAtCommit(headSha, recordPath);
+    if (!blob.ok) {
+      return { ok: false, reason: `WAVE_REVIEWS_READ_FAILED: ${blob.reason}` };
+    }
+  } else {
+    return {
+      ok: false,
+      reason: `WAVE_RECORD_MISSING: ${blob.reason}; and this branch wrote no legacy ${LEGACY_WAVE_REVIEWS_REL}`,
+    };
+  }
+
+  const foreign = touchedRecords.filter((p) => p !== recordPath);
+  if (foreign.length > 0) {
+    return {
+      ok: false,
+      reason: `WAVE_FOREIGN_RECORD_EDITED: ${branch} may change only its own record ${recordPath}, but changes: ${foreign.join(', ')}`,
+    };
+  }
+  if (!touchedRecords.includes(recordPath)) {
+    return {
+      ok: false,
+      reason: `WAVE_RECORD_NOT_AUTHORED_ON_BRANCH: ${recordPath} at ${headSha} is inherited from base, not written by ${branch}`,
+    };
+  }
+
+  return validateWaveReviewRecord({
+    yamlText: blob.content,
+    expectedBranch: branch,
+    headSha,
+    baseSha,
+    git,
+    recordPath,
+  });
+}
+
+/**
+ * A PR that is not `wave/*` may not add, change or delete any wave review
+ * record under `.agent-control/waves/`, so no PR can plant a record for a
+ * future wave branch on base.
+ */
+export function checkNonWaveRecordScope({ branch, headSha, baseSha, git }) {
+  const changed = git.listChangedPaths(baseSha, headSha);
+  if (!changed.ok) {
+    return { ok: false, reason: `NON_WAVE_CHANGED_PATHS_FAILED: ${changed.reason}` };
+  }
+  const touched = changed.paths.filter((p) => p.startsWith(WAVE_RECORDS_DIR));
+  if (touched.length > 0) {
+    return {
+      ok: false,
+      reason: `NON_WAVE_RECORD_EDITED: ${String(branch)} is not a wave branch and may not change ${touched.join(', ')}`,
+    };
+  }
+  return { ok: true };
+}
+
+/**
  * Evaluate `pull_request` or `merge_group` fail-closed.
  */
 export async function evaluateGateEvent({
@@ -694,21 +894,15 @@ export async function evaluateGateEvent({
         reason: `PR_SHAS_INVALID: PR_HEAD_SHA="${String(headSha)}" and PR_BASE_SHA="${String(baseSha)}" must be valid 40-char SHAs`,
       };
     }
+    if (branch.startsWith('wave/')) {
+      return resolveAndValidateWaveRecord({ branch, headSha, baseSha, git });
+    }
+    const scope = checkNonWaveRecordScope({ branch, headSha, baseSha, git });
+    if (!scope.ok) {
+      return scope;
+    }
     if (branch.startsWith('impl/') || branch.startsWith('pkt/')) {
       return { ok: true, mode: 'packet', branch, note: 'Delegated to packet admission steps' };
-    }
-    if (branch.startsWith('wave/')) {
-      const blob = git.readBlobAtCommit(headSha, WAVE_REVIEWS_REL);
-      if (!blob.ok) {
-        return { ok: false, reason: `WAVE_REVIEWS_READ_FAILED: ${blob.reason}` };
-      }
-      return validateWaveReviewRecord({
-        yamlText: blob.content,
-        expectedBranch: branch,
-        headSha,
-        baseSha,
-        git,
-      });
     }
     return { ok: true, mode: 'non-wave', branch, note: 'Non-packet, non-wave pull request' };
   }
@@ -792,13 +986,8 @@ export async function evaluateGateEvent({
       }
 
       if (resolvedBranch.startsWith('wave/')) {
-        const blob = git.readBlobAtCommit(resolvedSha, WAVE_REVIEWS_REL);
-        if (!blob.ok) {
-          return { ok: false, reason: `MERGE_GROUP_WAVE_REVIEWS_READ_FAILED (PR #${pr.number}): ${blob.reason}` };
-        }
-        const waveRes = validateWaveReviewRecord({
-          yamlText: blob.content,
-          expectedBranch: resolvedBranch,
+        const waveRes = resolveAndValidateWaveRecord({
+          branch: resolvedBranch,
           headSha: resolvedSha,
           baseSha: mergeGroupBaseSha,
           git,
@@ -807,7 +996,18 @@ export async function evaluateGateEvent({
           return { ok: false, reason: `PR #${pr.number} (${resolvedBranch}): ${waveRes.reason}` };
         }
         evaluatedPrs.push({ ...waveRes, prNumber: pr.number, resolvedSha });
-      } else if (resolvedBranch.startsWith('impl/') || resolvedBranch.startsWith('pkt/')) {
+        continue;
+      }
+      const scope = checkNonWaveRecordScope({
+        branch: resolvedBranch,
+        headSha: resolvedSha,
+        baseSha: mergeGroupBaseSha,
+        git,
+      });
+      if (!scope.ok) {
+        return { ok: false, reason: `PR #${pr.number} (${resolvedBranch}): ${scope.reason}` };
+      }
+      if (resolvedBranch.startsWith('impl/') || resolvedBranch.startsWith('pkt/')) {
         const pktRes = validatePacketPrInMergeGroup({
           pr,
           git,

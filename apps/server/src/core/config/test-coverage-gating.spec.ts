@@ -31,6 +31,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as ts from 'typescript';
+import { trackedTestFiles } from '../../../test/helpers/tracked-test-files.js';
 
 const SERVER = path.resolve(__dirname, '..', '..', '..');
 const REPO = path.resolve(SERVER, '..', '..');
@@ -207,21 +208,12 @@ describe('CI runs every test that exists', () => {
 
     expect(scopedConfigs.length, 'expected scoped vitest.*.config.ts files').toBeGreaterThanOrEqual(4);
 
-    const allTestFiles: string[] = [];
-    const walk = (dir: string) => {
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) {
-          if (['node_modules', 'dist', 'coverage'].includes(entry.name)) continue;
-          walk(full);
-        } else if (/\.(spec|test)\.[cm]?[jt]sx?$/.test(entry.name)) {
-          allTestFiles.push(path.relative(SERVER, full).split(path.sep).join('/'));
-        }
-      }
-    };
-    walk(path.join(SERVER, 'src'));
-    walk(path.join(SERVER, 'test'));
-    allTestFiles.sort();
+    // FU-K12-P41-PROBE-RACE (RND-K-K12-P41-PROBE-RACE): judge the files CI runs,
+    // the git index (tracked and staged), as scripts/ci/verify-vitest-shards.mjs
+    // does. A directory walk also saw the untracked probe the K12-P41 negative
+    // control holds in apps/server/test while it runs in a concurrent worker.
+    // The lister fails closed outside git; the floor below catches an empty list.
+    const allTestFiles = trackedTestFiles(SERVER, ['src', 'test']);
 
     expect(allTestFiles.length, 'must discover server test files').toBeGreaterThan(500);
 

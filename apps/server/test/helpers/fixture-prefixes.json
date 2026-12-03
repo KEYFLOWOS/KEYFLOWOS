@@ -1792,6 +1792,11 @@
       "packet": "V1-63 (KEY-TOOL-ALLOWLIST)"
     },
     {
+      "prefix": "v67c_",
+      "owner": "apps/server/test/key-v1-domain-hide.integration.test.ts",
+      "packet": "V1-67 (KEY-TOOL-DOMAIN-HIDE)"
+    },
+    {
       "prefix": "v92u_",
       "owner": "apps/server/test/cross-business-intelligence.integration.test.ts",
       "packet": "V1-92 (P313 FG-SEC-CROSS-BIZ-REV-ALS)"
@@ -1810,6 +1815,21 @@
       "prefix": "v92x_",
       "owner": "apps/server/test/blueprint-lost-update.integration.test.ts",
       "packet": "V1-92 (FU-BLUEPRINT-LOST-UPDATE)"
+    },
+    {
+      "prefix": "v92y_",
+      "owner": "apps/server/test/recurring-schedule-contract.integration.test.ts",
+      "packet": "V1-92 (RECURRING-SCHEDULE-CONTRACT, FU-L-079)"
+    },
+    {
+      "prefix": "v92z_",
+      "owner": "apps/server/test/booking-forfeit-event.integration.test.ts",
+      "packet": "V1-92 (FU-L-088 BOOKING-FORFEIT-EVENT, SEC-GJ-2)"
+    },
+    {
+      "prefix": "v92e_",
+      "owner": "apps/server/test/invoice-receipt-link.integration.test.ts",
+      "packet": "V1-92 (V1-INVOICE-SHARE-DOORS, FU-L-062, journey E7 receipt link)"
     }
   ],
   "pendingRenames": [],

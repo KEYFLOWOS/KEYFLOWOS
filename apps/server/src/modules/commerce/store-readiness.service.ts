@@ -1,6 +1,7 @@
 import { ConflictException, Injectable, Logger, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CatalogService } from '../catalog/catalog.service';
+import { readGettingPaid } from '@keyflow/shared';
 
 export interface StoreGraphMapping {
   productId: string;
@@ -272,9 +273,12 @@ export class StoreReadinessService {
     const deliveryConfig = meta.deliveryConfig ?? {};
     const hasDeliveryMethod = Object.values(deliveryConfig).some((m: any) => m?.enabled);
 
-    const paymentConfig = meta.paymentConfig ?? {};
-    const hasPaymentMethod = !!(paymentConfig.wipay?.enabled || paymentConfig.paypal?.enabled
-      || paymentConfig.googlepay?.enabled || paymentConfig.cash?.enabled || paymentConfig.bankTransfer?.enabled);
+    // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1): Settings > Getting paid, read by the one shared reader the
+    // checkout and the Today tick read. This read `metaData.paymentConfig`, a key nothing writes, so the blocker
+    // failed for every business, one with WiPay, PayPal, cash or bank transfer set up included. Set up means a
+    // gateway's own complete credentials, cash turned on, or bank transfer with its bank details; the checkout's
+    // default Cash for a business that never saved Getting paid (OQ-JRN-03) is not a set-up.
+    const hasPaymentMethod = readGettingPaid(business?.metaData).configured;
 
     const hasBranding = !!business?.primaryColor;
     const hasDescription = !!(hero.subheadline && hero.subheadline.trim().length > 10);

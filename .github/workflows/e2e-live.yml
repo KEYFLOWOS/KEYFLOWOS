@@ -49,6 +49,11 @@ name: E2E Live (Release 0 journey)
 #                                required (P287: no continue-on-error false green)
 # The job summary names each step's verdict. The traces, the API log and the
 # journeys' 3G timing records are uploaded whether the run passes or fails.
+# The journeys step also writes a per-step JSON report (E2E_JSON_REPORT,
+# JOURNEY-STEP-CENSUS), uploaded as journeys-report-<variant>.
+# Artifacts of a public repository are public. The ai-on job's artifacts
+# (journeys-ai-on, journeys-report-ai-on, release0-live-trace-ai-on) can hold
+# real provider output rendered into page text: read them as public.
 
 on:
   push:
@@ -254,6 +259,9 @@ jobs:
           E2E_LIVE: '1'
           E2E_WEB_COMMAND: standalone
           E2E_BASE_URL: http://127.0.0.1:5000
+          # JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS G1): per-step results as a
+          # Playwright JSON report, for scripts/agent-memory/journey-census.mjs.
+          E2E_JSON_REPORT: test-results/journeys-report.json
 
       - name: Report the verdicts
         if: always()
@@ -280,6 +288,17 @@ jobs:
             apps/web/test-results/journeys/
             ${{ runner.temp }}/api.log
           retention-days: 14
+          if-no-files-found: warn
+
+      # The per-step report on its own (small), so recording a run into the
+      # census does not need the traces artifact.
+      - name: Upload the journeys' per-step report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: journeys-report-${{ matrix.variant }}
+          path: apps/web/test-results/journeys-report.json
+          retention-days: 30
           if-no-files-found: warn
 
   # The ai-on variant: staging authority only (see the header). Strictly manual
@@ -441,6 +460,9 @@ jobs:
           E2E_LIVE: '1'
           E2E_WEB_COMMAND: standalone
           E2E_BASE_URL: http://127.0.0.1:5000
+          # JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS G1): per-step results as a
+          # Playwright JSON report, for scripts/agent-memory/journey-census.mjs.
+          E2E_JSON_REPORT: test-results/journeys-report.json
 
       - name: Report the verdicts
         if: always()
@@ -467,4 +489,15 @@ jobs:
             apps/web/test-results/journeys/
             ${{ runner.temp }}/api.log
           retention-days: 14
+          if-no-files-found: warn
+
+      # The per-step report on its own (small), so recording a run into the
+      # census does not need the traces artifact.
+      - name: Upload the journeys' per-step report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: journeys-report-ai-on
+          path: apps/web/test-results/journeys-report.json
+          retention-days: 30
           if-no-files-found: warn

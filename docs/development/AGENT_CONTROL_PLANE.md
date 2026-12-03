@@ -18,7 +18,7 @@ ChatGPT programme command center
   |
   | DIRECTIVE / REVIEW
   v
-GitHub Agent Control Room (#80)
+GitHub Agent Control Room (active #273; ledger: scripts/agent-control/control-room.json)
   |
   v
 Claude Code local worker
@@ -65,6 +65,26 @@ Every Claude-owned implementation branch must maintain:
 `claude-return.yaml` is written/updated by Claude.
 
 Claude must not edit directive-owned fields to widen scope.
+
+## Wave review records
+
+A `wave/<name>` PR carries its dual-review record (P288, D-331) in its own file,
+`.agent-control/waves/<name>.yaml` (`<name>` is one path segment of `[A-Za-z0-9._-]`, starting with a letter or
+digit, without `..` or a `.lock` suffix). The Agent Control Gate step "Enforce wave/* dual reviews and fail-closed
+merge_group" (`scripts/ci/verify-agent-control-wave.mjs`) reads it at the PR head sha (on `merge_group`, at each
+batched PR's head, with the path taken from that PR's `head.ref`) and fails closed when:
+
+- the record is missing, a symlink, or names another branch in `wave_branch`;
+- the record is not in the PR's own change set (merge base to head), i.e. it was inherited from main;
+- the PR adds, changes or deletes any other wave's record, or the old shared `.agent-control/wave-reviews.yaml`;
+- a non-merge commit after `reviewed_head` edits any file but the record, or a merge of base is not a clean merge;
+- a PR that is not `wave/*` changes anything under `.agent-control/waves/`.
+
+One file per branch is what lets queued waves merge without conflicting on the record
+(FU-PIPE-WAVE-RECORD-PER-FILE, `docs/reconstruction/rnd/RND-J-WAVE-RECORD-PER-FILE.md`). The shared
+`.agent-control/wave-reviews.yaml` is a transition path: it is accepted only when the branch has no per-branch record
+and wrote the shared file itself, and it is removed (file and fallback, `LEGACY_WAVE_RECORD_ACCEPTED`) once no open wave
+PR changes it.
 
 ## Ownership boundary
 
@@ -279,8 +299,9 @@ A packet PR is merge-eligible only when:
   workflow's latest run means GitHub is about to create a run the list may not
   show yet;
 - no unresolved contradiction or unexplained defer/drop remains;
-- a distinct ChatGPT merge grant for this exact target is current on issue #80
-  (see "The merge grant"). Everything above is necessary, and none of it is
+- a distinct ChatGPT merge grant for this exact target is current in the
+  control room (any issue of the ledger; see "The merge grant" and "The
+  control-room ledger"). Everything above is necessary, and none of it is
   the decision to merge.
 
 ### Each required gate is bound to its workflow file
@@ -335,7 +356,39 @@ evaluator calls it last, in both snapshots, and so does the non-draft gate
 step. It reads control fields only through `lib/control-envelope.mjs` and the
 effect only through `readEffect()`. Neither changes.
 
-A grant is a valid authority message on the target repository's issue #80 that:
+### The control-room ledger
+
+V1-FU-LEDGER-273 (`docs/reconstruction/rnd/RND-L-LEDGER-273.md`). The control
+room rolled over from #80 (at GitHub's 2,500-comment cap) to #273 (D-319 /
+Q69). `scripts/agent-control/control-room.json` lists every control-room issue,
+oldest first (`{"ledger": [80, 273]}`), and is the only place a control-room
+number is defined (`lib/control-room.mjs`; the local worker reads the same file):
+
+- **Readers fold every listed issue**, one complete listing per issue: the
+  merge evaluator and gate step (`auto-merge-admitted.mjs`), the reconcile fold
+  (`lib/truth.mjs`), the AUTO_MERGE recorder and audit, and the local worker's
+  directive selection. Authority is ordered across issues exactly as within one
+  (`created_at`, then comment id), so a HOLD or RESUME on #273 acts on a grant
+  or HOLD on #80. **Any issue that cannot be read makes the whole snapshot
+  unverified**, never empty.
+- **Grant provenance** accepts a comment on a listed issue of the target
+  repository and nothing else; a ChatGPT review cited on a listed issue is
+  fetched, one cited elsewhere is not.
+- **Writers post to the last listed issue only** (AUTO_MERGE records, the
+  worker's MOMENTUM); a record already on any listed issue is not posted again.
+- The edit rule is unchanged: an edited allowlisted comment on **any** listed
+  issue fails every authority read closed, so control-room comments are never
+  edited (owner question OQ-RND-L273-01, default kept).
+- Workflow literals (`github.event.issue.number == 273`) cannot read the file;
+  `tests/control-room-routing.spec.mjs` pins them to the active issue and fails
+  on any script that binds a control-room number itself.
+- A rollover appends the successor's number to the file; no reader or writer
+  changes (`tests/control-room.spec.mjs` simulates `[80, 273, 4000]`).
+- The worker's machine lock stays keyed by the issue it serves (the active
+  one). During an upgrade, stop the old worker before starting the new one: an
+  old worker serving #80 and a new one serving #273 would hold different locks.
+
+A grant is a valid authority message on a control-room ledger issue of the target repository that:
 
 - is a `REVIEW` from an allowlisted account, in an unedited, completely
   observed and orderable collection (`collectAuthority()`; any edit to an
@@ -568,7 +621,7 @@ READY_TO_MERGE after #87 and #89 had merged.
 | Store | Role | Establishes |
 |---|---|---|
 | repository, PR and CI evidence | **implementation truth** | what actually exists: merged or open PRs, branches, main, exact-head CI |
-| newest valid ChatGPT `DIRECTIVE` / `REVIEW` / `HOLD` / `RESUME` on issue #80 | **execution authority** | what may happen now. #80 is append-only; its history is the authority record |
+| newest valid ChatGPT `DIRECTIVE` / `REVIEW` / `HOLD` / `RESUME` in the control room (every ledger issue: #80, #273) | **execution authority** | what may happen now. The control room is append-only; its history is the authority record |
 | `.agent-control/programme-state.yaml` | **derived machine projection** | a summary of the two above that may be stale; it may accelerate a decision, never override one |
 | `docs/intelligence/` (in main since the 2026-11-13 tie-off, D-141; formerly branch `docs/keyflow-intelligence-foundation`) | durable intent and checkpoint history, now a dated historical record | packet topology, admitted evidence, durable checkpoints as of their dates; the current plan is `docs/reconstruction/BUILD-MAP-001.md` |
 | `.agent-control/active-packet.yaml`, `.agent-control/claude-return.yaml` | per-packet PR admission artifacts | this packet's scope, proof and review status |

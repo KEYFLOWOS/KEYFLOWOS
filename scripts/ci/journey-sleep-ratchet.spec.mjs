@@ -1,0 +1,403 @@
+/**
+ * Journey fixed-sleep ratchet (packet JOURNEY-SPEC-RACES, FU-L-065 with
+ * FU-L-026 and FU-L-010; RND-D-V1-JOURNEYS section 1 G3 and section 3.2).
+ *
+ * The live journeys (apps/web/e2e/journeys) were written against a quiet
+ * machine: a fixed sleep (`settle(page, ms)`, which is `networkidle` plus
+ * `page.waitForTimeout(ms)`, or a bare `waitForTimeout`) followed by a read
+ * that does not retry. Under CI's two workers that read loses the race: I3
+ * read `page.url()` before the link had landed, and `openMoney` counted
+ * Money's doors once before they rendered (JOURNEYS-RED-ROOT-CAUSE-2026-12-02,
+ * cluster C-RACE). Nothing forbade the pattern. Playwright's guidance is
+ * web-first assertions (`toHaveURL`, `toHaveCount`, `expect.poll`) and no
+ * `waitForTimeout` (https://playwright.dev/docs/best-practices); these rules
+ * match eslint-plugin-playwright's `no-wait-for-timeout` and
+ * `prefer-web-first-assertions`, which is not a dependency of the repo, so
+ * this census keeps to the repo's `scripts/ci/*.spec.mjs` ratchet style.
+ *
+ * What it holds, over every .ts file under apps/web/e2e/journeys (comments
+ * stripped):
+ *   1. `settle(` call sites (the one `function settle(` definition excluded)
+ *      equal SETTLE_CALLS_CEILING. More fails; fewer fails too, with the
+ *      number to lower the ceiling to, so the ceiling follows every removal.
+ *   2. `waitForTimeout` calls however written (`.waitForTimeout(`,
+ *      `["waitForTimeout"](`, or a bare `waitForTimeout(`; the one inside
+ *      settle's own body excluded) equal WAIT_FOR_TIMEOUT_CEILING, on the
+ *      same terms.
+ *      Both ceilings are shrink-only gate ledgers in scripts/os/ledger-sizes.mjs
+ *      (journeys.settle_calls, journeys.wait_for_timeout_calls), so raising
+ *      one fails gate-ledger-monotonic against main.
+ *      Baselines on main 1be773a82: 88 and 30 (RND-D G3); 82 and 28 after
+ *      JOURNEY-SPEC-RACES.
+ *   3. No `setTimeout(` sleep: bare, or on `globalThis`, `window` or `self`
+ *      (dot or bracket). `test.setTimeout` and other member calls are not
+ *      sleeps.
+ *   4. No read that does not retry, in the first argument of `expect(` or
+ *      `expect.soft(`: a `.url()` call (use `await expect(page).toHaveURL`)
+ *      or an awaited `.count()` (use `toHaveCount` or `expect.poll`).
+ *   5. No `viewport` in a journeys `test.use(...)`: the phone and desktop
+ *      projects set the viewport, and a spec that loops over its own runs each
+ *      case four times (FU-L-010).
+ *
+ * Known limits (code review covers them): a sleep reached through an alias
+ * (`const nap = settle`, `const w = page.waitForTimeout`), a read assigned to
+ * a variable and asserted later, a regex literal with an unbalanced `(` or
+ * `,` inside an expect's first argument (it can only widen the argument, so
+ * it errs toward a finding).
+ *
+ * The scanner is checked against in-memory sources and against a planted copy
+ * of the real folder below, so the ratchet cannot pass vacuously. node:
+ * builtins only; it runs in ci-cd.yml's lint-and-typecheck job before install.
+ */
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { stripComments } from '../os/lib.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const JOURNEYS_DIR = 'apps/web/e2e/journeys';
+const HELPERS = 'journey-helpers.ts';
+
+/** `settle(` call sites in the journeys; shrink-only. */
+export const SETTLE_CALLS_CEILING = 82;
+/** `.waitForTimeout(` calls in the journeys outside settle's own body; shrink-only. */
+export const WAIT_FOR_TIMEOUT_CEILING = 28;
+
+const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
+const SETTLE_CALL_RE = /(?<![\w$.])settle\s*\(/g;
+const WAIT_RE = /(?:(?<![\w$])waitForTimeout|\[\s*(["'`])waitForTimeout\1\s*\])\s*\(/g;
+const BARE_TIMEOUT_RE = /(?<![\w$.])setTimeout\s*\(|(?<![\w$.])(?:globalThis|window|self)\s*(?:\.\s*setTimeout|\[\s*(["'`])setTimeout\1\s*\])\s*\(/g;
+const EXPECT_RE = /(?<![\w$.])expect(?:\s*\.\s*soft)?\s*\(/g;
+const TEST_USE_RE = /(?<![\w$.])test\s*\.\s*use\s*\(/g;
+
+function lineOf(src, index) {
+  let line = 1;
+  for (let i = 0; i < index; i++) if (src[i] === '\n') line++;
+  return line;
+}
+
+/**
+ * From `open` (the index just after an opening `(`), the text of the first
+ * argument (to a depth-0 `,` or the matching `)`) or, with `whole`, of every
+ * argument. Strings and template literals are skipped as units.
+ */
+function argumentText(src, open, whole = false) {
+  let depth = 0;
+  let i = open;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "'" || c === '"' || c === '`') {
+      const q = c;
+      i++;
+      while (i < src.length && src[i] !== q) i += src[i] === '\\' ? 2 : 1;
+      i++;
+      continue;
+    }
+    if (c === '(' || c === '[' || c === '{') depth++;
+    else if (c === ')' || c === ']' || c === '}') {
+      if (depth === 0) return src.slice(open, i);
+      depth--;
+    } else if (c === ',' && depth === 0 && !whole) return src.slice(open, i);
+    i++;
+  }
+  return src.slice(open);
+}
+
+/** [start, end) of settle's body in `src`, or null when `src` does not define settle. */
+function settleBody(src) {
+  SETTLE_DEF_RE.lastIndex = 0;
+  const def = SETTLE_DEF_RE.exec(src);
+  if (!def) return null;
+  const params = argumentText(src, def.index + def[0].length, true);
+  const brace = src.indexOf('{', def.index + def[0].length + params.length);
+  if (brace < 0) return null;
+  let depth = 0;
+  for (let i = brace; i < src.length; i++) {
+    if (src[i] === '{') depth++;
+    else if (src[i] === '}' && --depth === 0) return [brace, i + 1];
+  }
+  return null;
+}
+
+/**
+ * The census of `files` ({ rel, src } with `rel` relative to the journeys
+ * folder). Pure: the planted and in-memory controls below call it directly.
+ */
+export function scan(files) {
+  const out = {
+    files: files.length,
+    settleCalls: 0,
+    settleDefinitions: [],
+    waitForTimeoutCalls: 0,
+    sleepsInSettle: 0,
+    bareSetTimeout: [],
+    unretriedReads: [],
+    viewportUses: [],
+  };
+  for (const { rel, src: raw } of files) {
+    const src = stripComments(raw);
+    SETTLE_DEF_RE.lastIndex = 0;
+    const defs = [...src.matchAll(SETTLE_DEF_RE)];
+    for (const d of defs) out.settleDefinitions.push(`${rel}:${lineOf(src, d.index)}`);
+    out.settleCalls += [...src.matchAll(SETTLE_CALL_RE)].length - defs.length;
+
+    const body = settleBody(src);
+    for (const m of src.matchAll(WAIT_RE)) {
+      if (body && m.index >= body[0] && m.index < body[1]) out.sleepsInSettle++;
+      else out.waitForTimeoutCalls++;
+    }
+    for (const m of src.matchAll(BARE_TIMEOUT_RE)) out.bareSetTimeout.push(`${rel}:${lineOf(src, m.index)}`);
+
+    for (const m of src.matchAll(EXPECT_RE)) {
+      const first = argumentText(src, m.index + m[0].length);
+      const what = /\.url\s*\(\s*\)/.test(first)
+        ? 'a .url() read (use await expect(page).toHaveURL)'
+        : /\bawait\b[\s\S]*\.count\s*\(\s*\)/.test(first)
+          ? 'an awaited .count() read (use toHaveCount or expect.poll)'
+          : null;
+      if (what) out.unretriedReads.push(`${rel}:${lineOf(src, m.index)}: ${what}: expect(${first.replace(/\s+/g, ' ').trim()})`);
+    }
+    for (const m of src.matchAll(TEST_USE_RE)) {
+      if (/\bviewport\b/.test(argumentText(src, m.index + m[0].length, true))) out.viewportUses.push(`${rel}:${lineOf(src, m.index)}`);
+    }
+  }
+  return out;
+}
+
+/** What is wrong with a census against the ceilings (empty when nothing is). */
+export function problems(result, ceilings = { settle: SETTLE_CALLS_CEILING, wait: WAIT_FOR_TIMEOUT_CEILING }) {
+  const out = [];
+  if (result.settleDefinitions.length !== 1) {
+    out.push(`expected exactly one settle definition (in ${HELPERS}), found ${JSON.stringify(result.settleDefinitions)}: the census cannot tell the helper from its calls`);
+  }
+  if (result.sleepsInSettle > 1) out.push(`settle's own body has ${result.sleepsInSettle} waitForTimeout calls; expected at most 1`);
+  const pair = [
+    ['settle( call sites', result.settleCalls, ceilings.settle, 'SETTLE_CALLS_CEILING'],
+    ['waitForTimeout( calls outside settle', result.waitForTimeoutCalls, ceilings.wait, 'WAIT_FOR_TIMEOUT_CEILING'],
+  ];
+  for (const [what, n, ceiling, name] of pair) {
+    if (n > ceiling) out.push(`${what}: ${n}, above the ceiling ${ceiling}. Wait on a condition instead (toBeVisible, toHaveURL, toHaveCount, expect.poll, locator.waitFor)`);
+    else if (n < ceiling) out.push(`${what}: ${n}, below the ceiling ${ceiling}. Lower ${name} to ${n} (the ceiling only shrinks)`);
+  }
+  for (const at of result.bareSetTimeout) out.push(`${at}: a bare setTimeout sleep`);
+  for (const r of result.unretriedReads) out.push(`${r}`);
+  for (const at of result.viewportUses) out.push(`${at}: test.use sets a viewport; the phone and desktop projects own it (FU-L-010)`);
+  return out;
+}
+
+/** Every .ts file under `dir`, as { rel, src }, sorted by path. */
+export function readJourneys(dir = path.join(ROOT, JOURNEYS_DIR)) {
+  const files = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.isFile() && e.name.endsWith('.ts')) files.push({ rel: path.relative(dir, p).split(path.sep).join('/'), src: fs.readFileSync(p, 'utf8') });
+    }
+  };
+  walk(dir);
+  return files.sort((a, b) => a.rel.localeCompare(b.rel));
+}
+
+const HELPER_SRC = [
+  'export async function settle(page: Page, ms = 3_000): Promise<void> {',
+  '  await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});',
+  '  await page.waitForTimeout(ms);',
+  '}',
+].join('\n');
+const memory = (...specs) => [{ rel: HELPERS, src: HELPER_SRC }, ...specs.map((src, i) => ({ rel: `x${i}.spec.ts`, src }))];
+
+describe('JOURNEY-SPEC-RACES: the journeys against the fixed-sleep ratchet', () => {
+  const files = readJourneys();
+  const result = scan(files);
+
+  it('reads the real journeys folder (not vacuous)', () => {
+    assert.ok(result.files >= 15, `expected at least 15 .ts files under ${JOURNEYS_DIR}, found ${result.files}`);
+    assert.deepEqual(result.settleDefinitions, [`${HELPERS}:${result.settleDefinitions[0]?.split(':')[1]}`]);
+    assert.equal(result.sleepsInSettle, 1, "settle's own waitForTimeout is found (and excluded)");
+    assert.ok(result.settleCalls > 0 && result.waitForTimeoutCalls > 0);
+  });
+
+  it('holds every rule', () => {
+    const found = problems(result);
+    assert.deepEqual(found, [], `\n${found.join('\n')}\n`);
+  });
+
+  it('both ceilings are registered as shrink-only gate ledgers', async () => {
+    const { LEDGERS } = await import('../os/ledger-sizes.mjs');
+    const pick = (name) => {
+      const l = LEDGERS.find((x) => x.name === name);
+      return l && { file: l.file, constant: l.constant, kind: l.kind, direction: l.direction };
+    };
+    assert.deepEqual(pick('journeys.settle_calls'), { file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'SETTLE_CALLS_CEILING', kind: 'number', direction: 'shrink' });
+    assert.deepEqual(pick('journeys.wait_for_timeout_calls'), { file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'WAIT_FOR_TIMEOUT_CEILING', kind: 'number', direction: 'shrink' });
+  });
+
+  it('runs in ci-cd.yml before pnpm install', () => {
+    const ci = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci-cd.yml'), 'utf8').split(/\r?\n/);
+    const run = ci.findIndex((l) => !/^\s*#/.test(l) && /^\s*(-\s+)?run:\s*node\s+--test\b.*\bscripts\/ci\/journey-sleep-ratchet\.spec\.mjs\b/.test(l));
+    const install = ci.findIndex((l) => /^\s*(-\s+)?run:\s*pnpm install\b/.test(l));
+    assert.ok(run >= 0, 'a node --test run line in ci-cd.yml names scripts/ci/journey-sleep-ratchet.spec.mjs');
+    assert.ok(install >= 0 && run < install, 'it runs before pnpm install');
+  });
+});
+
+describe('JOURNEY-SPEC-RACES: planted self-test (a copy of the real folder with one sleep added)', () => {
+  const plant = (edit) => {
+    const tmp = fs.mkdtempSync(path.join(tmpdir(), 'kf-journey-sleeps-'));
+    try {
+      for (const { rel, src } of readJourneys()) {
+        const p = path.join(tmp, rel);
+        fs.mkdirSync(path.dirname(p), { recursive: true });
+        fs.writeFileSync(p, src);
+      }
+      edit(tmp);
+      return problems(scan(readJourneys(tmp)));
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  };
+  const base = problems(scan(readJourneys()));
+  const added = (found) => found.filter((p) => !base.includes(p));
+
+  it('a new settle( call fails', () => {
+    const found = plant((tmp) => fs.appendFileSync(path.join(tmp, 'planted.spec.ts'), 'export async function f(page) { await settle(page, 500); }\n'));
+    assert.ok(found.some((p) => p.startsWith('settle( call sites:') && p.includes('above the ceiling')), found.join('\n'));
+  });
+
+  it('a new waitForTimeout( call fails', () => {
+    const found = plant((tmp) => fs.appendFileSync(path.join(tmp, 'planted.spec.ts'), 'export async function f(page) { await page.waitForTimeout(500); }\n'));
+    assert.ok(found.some((p) => p.startsWith('waitForTimeout( calls outside settle:') && p.includes('above the ceiling')), found.join('\n'));
+  });
+
+  it('a waitForTimeout written another way (bracket or bare) fails', () => {
+    for (const call of ['await page["waitForTimeout"](500);', "await page[ 'waitForTimeout' ](500);", 'await waitForTimeout(500);']) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `export async function f(page) { ${call} }\n`));
+      assert.ok(found.some((p) => p.startsWith('waitForTimeout( calls outside settle:') && p.includes('above the ceiling')), `${call}\n${found.join('\n')}`);
+    }
+  });
+
+  it('a setTimeout sleep on globalThis, window or self fails', () => {
+    for (const call of ['globalThis.setTimeout(r, 900)', 'window.setTimeout(r, 900)', 'self["setTimeout"](r, 900)', 'setTimeout(r, 900)']) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `await new Promise((r) => ${call});\n`));
+      assert.deepEqual(added(found), ['planted.spec.ts:1: a bare setTimeout sleep'], call);
+    }
+  });
+
+  it('a new read that does not retry fails, naming its file and line', () => {
+    const found = plant((tmp) => {
+      fs.mkdirSync(path.join(tmp, 'sub'), { recursive: true });
+      fs.writeFileSync(path.join(tmp, 'sub', 'planted.spec.ts'), '\n\nexpect(page.url()).toMatch(/x/);\n');
+    });
+    assert.deepEqual(added(found), ['sub/planted.spec.ts:3: a .url() read (use await expect(page).toHaveURL): expect(page.url())']);
+  });
+
+  it('a viewport loop in a journeys spec fails', () => {
+    const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), 'for (const viewport of [{ width: 375, height: 812 }]) {\n  test.use({ viewport });\n}\n'));
+    assert.deepEqual(added(found), ['planted.spec.ts:2: test.use sets a viewport; the phone and desktop projects own it (FU-L-010)']);
+  });
+
+  it('removing one settle( call fails until the ceiling is lowered to match', () => {
+    const real = scan(readJourneys());
+    const found = plant((tmp) => {
+      const victim = readJourneys(tmp).find((f) => f.rel !== HELPERS && /(?<![\w$.])settle\s*\(/.test(stripComments(f.src)));
+      const p = path.join(tmp, victim.rel);
+      fs.writeFileSync(p, victim.src.replace(/(?<![\w$.])settle(\s*\()/, 'void$1'));
+    });
+    assert.ok(
+      found.some((p) => p.startsWith(`settle( call sites: ${real.settleCalls - 1}, below the ceiling`) && p.includes(`Lower SETTLE_CALLS_CEILING to ${real.settleCalls - 1}`)),
+      found.join('\n'),
+    );
+  });
+});
+
+describe('JOURNEY-SPEC-RACES: the scanner against in-memory sources', () => {
+  it('counts settle( calls, not the definition; and waitForTimeout outside settle only', () => {
+    const r = scan(memory('await settle(page);\nawait settle(page, 1_000);\nawait page.waitForTimeout(500);\n'));
+    assert.equal(r.settleCalls, 2);
+    assert.deepEqual(r.settleDefinitions, [`${HELPERS}:1`]);
+    assert.equal(r.sleepsInSettle, 1);
+    assert.equal(r.waitForTimeoutCalls, 1);
+  });
+
+  it('does not count commented-out sleeps, member calls named settle, or test.setTimeout', () => {
+    const r = scan(memory('// await settle(page);\n/* page.waitForTimeout(9) */\npromise.settle(x);\ntest.setTimeout(60_000);\nconst unsettle = (x) => x; unsettle(1);\n'));
+    assert.equal(r.settleCalls, 0);
+    assert.equal(r.waitForTimeoutCalls, 0);
+    assert.deepEqual(r.bareSetTimeout, []);
+  });
+
+  it('fails above a ceiling and below it, naming the number to lower it to', () => {
+    const r = scan(memory('await settle(page);\nawait settle(page);\nawait page.waitForTimeout(1);\n'));
+    assert.deepEqual(problems(r, { settle: 1, wait: 1 }).map((p) => p.split('.')[0]), ['settle( call sites: 2, above the ceiling 1']);
+    const low = problems(r, { settle: 3, wait: 1 });
+    assert.equal(low.length, 1);
+    assert.match(low[0], /below the ceiling 3\. Lower SETTLE_CALLS_CEILING to 2/);
+    assert.deepEqual(problems(r, { settle: 2, wait: 1 }), []);
+  });
+
+  it('flags a bare setTimeout sleep, and one on globalThis, window or self, but not test.setTimeout or another member', () => {
+    const r = scan(memory([
+      'await new Promise((r) => setTimeout(r, 500));',
+      'await new Promise((r) => globalThis.setTimeout(r, 500));',
+      'await new Promise((r) => window [ "setTimeout" ] (r, 500));',
+      'test.setTimeout(60_000);',
+      'clock.setTimeout(1);',
+      'mywindow.setTimeout(1);',
+    ].join('\n')));
+    assert.deepEqual(r.bareSetTimeout, ['x0.spec.ts:1', 'x0.spec.ts:2', 'x0.spec.ts:3']);
+  });
+
+  it('counts waitForTimeout however it is called, but not a longer name', () => {
+    const r = scan(memory('await page.waitForTimeout(1);\nawait page["waitForTimeout"](1);\nawait waitForTimeout(1);\nawait page.waitForTimeoutish(1);\nconst w = { waitForTimeout: 1 };\n'));
+    assert.equal(r.waitForTimeoutCalls, 3);
+  });
+
+  it('flags expect(page.url()), expect.soft(new URL(x.url()).pathname) and expect(await x.count()), across lines', () => {
+    const r = scan(memory([
+      'expect(page.url(), "a, b (c)").toMatch(/x/);',
+      'expect.soft(new URL(shop.url()).pathname, "m").toBe("/a");',
+      'expect(await door.count(), `the door, ${a}`).toBeGreaterThan(0);',
+      'expect.soft(',
+      '  await main.getByRole("heading", { name: "x" }).count(),',
+      '  "m",',
+      ').toBe(0);',
+    ].join('\n')));
+    assert.deepEqual(r.unretriedReads.map((x) => x.split(': ')[0]), ['x0.spec.ts:1', 'x0.spec.ts:2', 'x0.spec.ts:3', 'x0.spec.ts:4']);
+  });
+
+  it('does not flag web-first assertions, polls, or a url/count outside the first argument', () => {
+    const r = scan(memory([
+      'await expect(page, "m").toHaveURL(/x/);',
+      'await expect(door).toHaveCount(0);',
+      'await expect.poll(() => door.count()).toBeGreaterThan(0);',
+      'expect(offered, `lands on ${new URL(page.url()).pathname}`).toBe(1);',
+      'expect(rows.length, `of ${await rows.count()}`).toBe(2);',
+      'const n = await door.count();',
+      'expect(lands.test(at)).toBe(true);',
+    ].join('\n')));
+    assert.deepEqual(r.unretriedReads, []);
+  });
+
+  it('flags a viewport in test.use, and not other test.use options', () => {
+    const r = scan(memory([
+      'test.use({ tenantOptions: { sells: "products" } });',
+      'for (const viewport of [{ width: 1, height: 2 }]) {',
+      '  test.use({',
+      '    ...(viewport.width < 600 ? { viewport, isMobile: true } : { viewport }),',
+      '  });',
+      '}',
+    ].join('\n')));
+    assert.deepEqual(r.viewportUses, ['x0.spec.ts:3']);
+  });
+
+  it('fails closed when settle is not defined exactly once', () => {
+    const none = scan([{ rel: 'a.spec.ts', src: 'await settle(page);\n' }]);
+    assert.match(problems(none, { settle: 1, wait: 0 })[0], /exactly one settle definition/);
+    const two = scan(memory(HELPER_SRC));
+    assert.match(problems(two, { settle: 0, wait: 0 })[0], /exactly one settle definition/);
+  });
+});

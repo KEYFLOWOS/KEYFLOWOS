@@ -132,6 +132,8 @@ const GUARDED: Record<string, 'invoice' | 'quote'> = {
   retryPayment: 'invoice',
   resendReceipt: 'invoice',
   createPaymentLink: 'invoice',
+  // V1-INVOICE-SHARE-DOORS (FU-L-062, RND-D 3.8): the receipt link of a paid invoice may write a link row.
+  createReceiptLink: 'invoice',
   deactivatePaymentLink: 'invoice',
   // CLAIM-LOOP (V1-65, P76, D-46): confirming or dismissing a customer payment claim mutates payment/invoice state.
   confirmPaymentClaim: 'invoice',

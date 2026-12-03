@@ -20,6 +20,14 @@
  * without running. Creating and removing a full worktree per control was 89% of
  * the Windows worker proof's hour.
  *
+ * Process ownership and verdicts (V1-FU-PROOF-HARNESS-WIN-EBUSY, RND-L): each proof runs under proof-supervisor.mjs,
+ * which ends the proof's whole process tree when it is stopped (and, on POSIX, after it exits), so nothing a proof
+ * started holds or writes the worktree once its run is over. Every result carries a verdict: LIVE, VACUOUS (the
+ * proof still passes with the defect, the defect cannot be restored, or the proof fails on the clean tree by itself)
+ * or HARNESS (the worktree could not be made or reset, or the proof was stopped on the clean tree). Only LIVE passes.
+ * A temp dir that cannot be deleted (EBUSY on Windows) is retried with back-off and, if it stays, reported as a
+ * harness warning naming it: it never decides a verdict.
+ *
  * Usage:
  *   node scripts/agent-control/proof-mutation.mjs --manifest <path> [--ref HEAD] [--json]
  */
@@ -27,8 +35,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { parseYaml } from './lib/yaml.mjs';
 
 function arg(name, fallback = null) {
@@ -70,9 +79,82 @@ const samePath = (a, b) => {
   }
 };
 
-/** A proof, run in its worktree. It inherits no git location variable: git in the proof finds the worktree. */
-function runShell(command, cwd, timeout) {
-  return spawnSync(command, { shell: true, cwd, env: gitEnv(), encoding: 'utf8', timeout: timeout || 900_000, maxBuffer: 32 * 1024 * 1024 });
+const SUPERVISOR = fileURLToPath(new URL('./proof-supervisor.mjs', import.meta.url));
+/** How long past its own timeout a proof's supervisor may take to end the tree before the runner stops it too. */
+const SUPERVISOR_BACKSTOP_MS = 120_000;
+
+/**
+ * A proof, run in its worktree under proof-supervisor.mjs, which owns its process tree: when the proof is stopped,
+ * every process it started is ended before this returns (spawnSync's own timeout ends only the shell, RND-L). It
+ * inherits no git location variable: git in the proof finds the worktree. Returns { status, stdout, stderr, stopped },
+ * `stopped` null for a proof that ran to its end, else { reason: 'timeout' | 'signal' | 'error' | 'supervisor', ... }.
+ */
+export function runProof(command, cwd, timeout) {
+  const limit = timeout || 900_000;
+  const nonce = `KF-PROOF-SUPERVISOR-${randomBytes(16).toString('hex')}`;
+  // The job goes over stdin, never the environment the proof inherits.
+  const run = spawnSync(process.execPath, [SUPERVISOR], {
+    cwd,
+    env: gitEnv(),
+    input: JSON.stringify({ command, timeout: limit, nonce }),
+    encoding: 'utf8',
+    timeout: limit + SUPERVISOR_BACKSTOP_MS,
+    maxBuffer: 32 * 1024 * 1024,
+    windowsHide: true,
+  });
+  let stderr = run.stderr || '';
+  let stopped = null;
+  const marker = `${nonce} STOPPED `;
+  const at = stderr.lastIndexOf(`\n${marker}`);
+  // The supervisor exits 1 whenever it writes the marker; with any other status the line is not its own.
+  if (at >= 0 && run.status === 1) {
+    const end = stderr.indexOf('\n', at + 1);
+    const line = stderr.slice(at + 1, end < 0 ? undefined : end);
+    try {
+      stopped = JSON.parse(line.slice(marker.length));
+    } catch {
+      stopped = { reason: 'signal', signal: 'unknown' };
+    }
+    stderr = stderr.slice(0, at) + (end < 0 ? '' : stderr.slice(end + 1));
+  }
+  if (!stopped && (run.error || run.signal)) stopped = { reason: 'supervisor', code: run.error?.code || null, signal: run.signal || null };
+  return { status: run.status, stdout: run.stdout || '', stderr, stopped };
+}
+
+/** What stopped a proof, in words. */
+function describeStop(stopped) {
+  if (stopped.reason === 'timeout') return `timed out after ${stopped.timeout_ms} ms (its process tree was ended)`;
+  if (stopped.reason === 'signal') return `was ended by ${stopped.signal}`;
+  if (stopped.reason === 'error') return `could not be started (${stopped.code || stopped.message})`;
+  return `did not finish: its supervisor was stopped (${stopped.code || stopped.signal || 'unknown'})`;
+}
+
+/** Errors a delete can meet while another process still holds the path (Windows) and that are worth a retry. */
+const TRANSIENT_DELETE_ERRORS = new Set(['EBUSY', 'EPERM', 'ENOTEMPTY', 'EACCES', 'EMFILE', 'ENFILE']);
+/**
+ * The waits before each retry of a delete: doubling, 6.2 s in all. Each attempt also runs rmSync's own retries (3, at
+ * 100/200/300 ms), so a path that stays stuck costs about 10 s before it is reported.
+ */
+const DELETE_WAITS_MS = [200, 400, 800, 1600, 3200];
+const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+/**
+ * Deletes `dir` (recursively; absent is fine), retrying a transient error with back-off. `rm` and `sleep` are seams for
+ * tests. Returns { ok: true, attempts } or { ok: false, attempts, code, detail } with the directory named in `detail`.
+ */
+export function removeDir(dir, { rm = fs.rmSync, sleep = sleepSync, waits = DELETE_WAITS_MS } = {}) {
+  for (let attempts = 1; ; attempts += 1) {
+    try {
+      rm(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+      return { ok: true, attempts };
+    } catch (error) {
+      const code = error?.code || null;
+      if (!TRANSIENT_DELETE_ERRORS.has(code) || attempts > waits.length) {
+        return { ok: false, attempts, code, detail: `could not delete ${dir} (${attempts} attempt${attempts === 1 ? '' : 's'}): ${error?.message || error}` };
+      }
+      sleep(waits[attempts - 1]);
+    }
+  }
 }
 
 export function applyMutation(root, mutation) {
@@ -227,9 +309,10 @@ function dotGitOf(dir) {
  *    tracked file and then forges its stat back is not seen (main's fresh worktree per control was);
  *  - a checkout that does not round-trip (a smudge filter with no matching clean) may be reported not pristine where a
  *    fresh worktree would have run the proof: the control fails, it is never run on a wrong tree;
- *  - a process a proof starts and leaves running after the proof itself exits normally can still write into the next
- *    control's tree; a proof that is stopped (timeout, signal) is handled below (runManifest). No proof in
- *    negative-controls.yaml starts a detached process;
+ *  - on Windows, a process a proof starts and leaves running after the proof itself exits normally can still write
+ *    into the next control's tree (on POSIX the supervisor ends the proof's process group after it exits); a proof
+ *    that is stopped (timeout, signal) has its whole tree ended by the supervisor, and the next control also gets a
+ *    new worktree (runManifest). No proof in negative-controls.yaml starts a detached process;
  *  - on a case-insensitive filesystem (Windows), a case-only rename of a tracked file keeps its stat, so the reset
  *    keeps the new spelling; no manifest proof renames a file;
  *  - an untracked .gitattributes a proof leaves is applied to the files read-tree rewrites (clean runs after it): the
@@ -377,30 +460,68 @@ function ownAdminDir(repoRoot, dir) {
 /**
  * Removes a worktree, locked or not (`--force` twice). One a proof broke (its .git rewritten) cannot be removed by git:
  * its directory is deleted and then its own record in the repository, and nothing else (no repository-wide
- * `git worktree prune`, which would drop other worktrees' records too: review A5). A delete that fails (EBUSY or
- * EPERM on Windows, for a file another process holds) is reported, never thrown, so the run still ends with its
- * summary. Returns { ok: true } or { ok: false, detail }.
+ * `git worktree prune`, which would drop other worktrees' records too: review A5). A delete that meets EBUSY, EPERM,
+ * ENOTEMPTY, EACCES, EMFILE or ENFILE (Windows, while another process holds a path) is retried with back-off
+ * (removeDir, TRANSIENT_DELETE_ERRORS); one that still fails
+ * is reported, never thrown, so the run still ends with its summary. `rm` and `options.sleep` are seams for tests.
+ * Returns { ok: true } or { ok: false, dir, code, attempts, detail }.
  */
-export function removeWorktree(repoRoot, dir, rm = fs.rmSync) {
+export function removeWorktree(repoRoot, dir, rm = fs.rmSync, options = {}) {
   if (!dir) return { ok: true };
   const removed = git(repoRoot, 'worktree', 'remove', '--force', '--force', dir);
   if (removed.status === 0) return { ok: true };
   const admin = ownAdminDir(repoRoot, dir);
-  try {
-    rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-    if (admin) rm(admin, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-  } catch (error) {
-    return { ok: false, detail: `could not delete ${dir}: ${error.message}` };
+  for (const target of admin ? [dir, admin] : [dir]) {
+    const gone = removeDir(target, { rm, sleep: options.sleep });
+    if (!gone.ok) return { ok: false, dir: target, code: gone.code, attempts: gone.attempts, detail: gone.detail };
   }
   return { ok: true };
 }
 
+/** The label a result is printed with: only a live control is LIVE; a harness event is never VACUOUS. */
+export function labelOf(result) {
+  if (result?.ok === true) return 'LIVE   ';
+  return result?.verdict === 'HARNESS' ? 'HARNESS' : 'VACUOUS';
+}
+
+/**
+ * Runs every control of `manifest`. Options: repoRoot, ref; and, as seams for tests, rm and sleep (the delete and its
+ * back-off wait) and log (where harness warnings are written; stderr by default). Returns
+ * { total, live, vacuous (every control not live), harness_errors (controls with verdict HARNESS),
+ *   harness_warnings ([{ dir, code, attempts, detail }]: temp dirs that could not be deleted), results }.
+ */
 export function runManifest(manifest, options = {}) {
   const repoRoot = options.repoRoot || process.cwd();
   const ref = options.ref || 'HEAD';
+  const log = options.log || ((line) => process.stderr.write(line));
   const results = [];
+  const warnings = [];
   const controls = manifest.negative_controls || [];
-  if (controls.length === 0) return { total: 0, live: 0, vacuous: 0, results };
+  const summarize = () => ({
+    total: results.length,
+    live: results.filter((r) => r.ok).length,
+    vacuous: results.filter((r) => !r.ok).length,
+    harness_errors: results.filter((r) => r.verdict === 'HARNESS').length,
+    harness_warnings: warnings,
+    results,
+  });
+  if (controls.length === 0) return summarize();
+
+  // A worktree that cannot be deleted is a warning about this machine's temp dir, never a control's verdict: the next
+  // control always gets a new one (addWorktree's own mkdtemp).
+  const discard = (dir) => {
+    const removed = removeWorktree(repoRoot, dir, options.rm, { sleep: options.sleep });
+    if (removed.ok) return;
+    warnings.push({ dir: removed.dir || dir, code: removed.code || null, attempts: removed.attempts || 1, detail: removed.detail });
+    log(`proof-mutation: HARNESS WARNING: ${removed.detail}; a temp dir is left behind, and no verdict depends on it\n`);
+  };
+  // A tree kill that failed (taskkill on Windows): the supervisor fell back to ending the shell alone, so processes may
+  // be left in the worktree. A warning, like a delete that failed; the stopped proof is already HARNESS or stale.
+  const killWarning = (entry, run) => {
+    if (!run.stopped?.kill_error) return;
+    warnings.push({ dir: worktree.dir, code: 'KILL_FAILED', attempts: 1, detail: `${entry.id}: ${run.stopped.kill_error}` });
+    log(`proof-mutation: HARNESS WARNING: ${entry.id}: ${run.stopped.kill_error}\n`);
+  };
 
   // The ref is resolved once, in the repository (never inside the worktree, where a proof's own commit would move
   // HEAD): every control starts from this exact commit.
@@ -408,14 +529,13 @@ export function runManifest(manifest, options = {}) {
   const commit = resolved.status === 0 ? resolved.stdout.trim() : null;
   let worktree = commit ? addWorktree(repoRoot, commit) : { dir: null, detail: `cannot resolve ${ref}` };
   if (!worktree.dir) {
-    for (const entry of controls) results.push({ id: entry.id, ok: false, stage: 'worktree', detail: worktree.detail });
-    return { total: results.length, live: 0, vacuous: results.length, results };
+    for (const entry of controls) results.push({ id: entry.id, ok: false, verdict: 'HARNESS', stage: 'worktree', detail: `HARNESS: ${worktree.detail}` });
+    return summarize();
   }
 
-  // A proof that timed out or was killed may leave processes that keep writing where it ran: the next control then
-  // runs in a new worktree at a new path, out of their reach (spawnSync's timeout kills the shell, not its children).
+  // A proof that was stopped has had its process tree ended by its supervisor; the next control still runs in a new
+  // worktree at a new path, as a second line.
   let stale = null;
-  const outlived = (run) => Boolean(run.error || run.signal);
 
   try {
     for (const entry of controls) {
@@ -424,39 +544,70 @@ export function runManifest(manifest, options = {}) {
       if (!pristine.ok) {
         // Whatever the last proof left, the next control gets what the per-control design gave it: a fresh worktree
         // at the commit, checked the same way. Only if that too cannot be made pristine does this control fail.
-        const removed = removeWorktree(repoRoot, worktree.dir);
-        if (!removed.ok) process.stderr.write(`proof-mutation: ${removed.detail}\n`);
+        discard(worktree.dir);
         worktree = addWorktree(repoRoot, commit);
         pristine = worktree.dir ? resetToPristine(worktree, commit) : { ok: false, detail: worktree.detail };
       }
       if (!pristine.ok) {
         // Never run a control on a tree that is not exactly the commit: its verdict would prove nothing.
-        results.push({ id: entry.id, ok: false, stage: 'reset', detail: pristine.detail });
+        results.push({ id: entry.id, ok: false, verdict: 'HARNESS', stage: 'reset', detail: `HARNESS: ${pristine.detail}` });
         if (!worktree.dir) break;
         continue;
       }
 
-      // 1. Baseline: the proof must pass before the defect is restored.
-      const baseline = runShell(entry.proof_command, worktree.dir, entry.timeout_ms);
+      // 0. The timeout must be a positive integer (absent: the default). Anything else is the manifest's error, not a
+      // verdict, and the proof is not run.
+      if (entry.timeout_ms !== undefined && entry.timeout_ms !== null && !(Number.isInteger(entry.timeout_ms) && entry.timeout_ms > 0)) {
+        results.push({
+          id: entry.id,
+          claim: entry.claim || null,
+          ok: false,
+          verdict: 'HARNESS',
+          stage: 'manifest',
+          detail: `HARNESS: timeout_ms must be a positive integer (milliseconds), got ${JSON.stringify(entry.timeout_ms)}; the proof was not run`,
+        });
+        continue;
+      }
+
+      // 1. Baseline: the proof must pass before the defect is restored. A proof that was stopped here says nothing
+      // about the control: a harness event, not live, and the mutated run is not started.
+      const baseline = runProof(entry.proof_command, worktree.dir, entry.timeout_ms);
+      killWarning(entry, baseline);
+      if (baseline.stopped) {
+        stale = `the last proof was stopped (${baseline.stopped.reason})`;
+        results.push({
+          id: entry.id,
+          claim: entry.claim || null,
+          ok: false,
+          verdict: 'HARNESS',
+          stage: 'baseline-stopped',
+          baseline_passed: false,
+          detail: `HARNESS: the proof ${describeStop(baseline.stopped)} on the clean tree, so this control has no verdict`,
+        });
+        continue;
+      }
       const baselinePassed = baseline.status === 0;
-      if (outlived(baseline)) stale = `the last proof was stopped (${baseline.signal || baseline.error?.code || 'error'})`;
 
       // 2. Restore the defect.
       const mutated = applyMutation(worktree.dir, entry.mutation);
       if (!mutated.ok) {
-        results.push({ id: entry.id, ok: false, stage: 'mutation', detail: mutated.reason, baseline_passed: baselinePassed });
+        results.push({ id: entry.id, ok: false, verdict: 'VACUOUS', stage: 'mutation', detail: mutated.reason, baseline_passed: baselinePassed });
         continue;
       }
 
-      // 3. The proof must now fail. If it still passes, it never tested the claim.
-      const after = runShell(entry.proof_command, worktree.dir, entry.timeout_ms);
+      // 3. The proof must now fail. If it still passes, it never tested the claim. (A proof stopped here counts as
+      // failing, as it always has: RND-L section 7.)
+      const after = runProof(entry.proof_command, worktree.dir, entry.timeout_ms);
+      killWarning(entry, after);
       const failedAsRequired = after.status !== 0;
-      if (outlived(after)) stale = `the last proof was stopped (${after.signal || after.error?.code || 'error'})`;
+      if (after.stopped) stale = `the last proof was stopped (${after.stopped.reason})`;
 
+      const ok = baselinePassed && failedAsRequired;
       results.push({
         id: entry.id,
         claim: entry.claim || null,
-        ok: baselinePassed && failedAsRequired,
+        ok,
+        verdict: ok ? 'LIVE' : 'VACUOUS',
         baseline_passed: baselinePassed,
         failed_when_defect_restored: failedAsRequired,
         detail: baselinePassed
@@ -467,19 +618,13 @@ export function runManifest(manifest, options = {}) {
       });
     }
   } finally {
-    const removed = removeWorktree(repoRoot, worktree.dir);
-    if (!removed.ok) process.stderr.write(`proof-mutation: ${removed.detail}\n`);
+    discard(worktree.dir);
   }
 
   // Controls never reached (the worktree could not be recreated) are reported, never silently dropped.
-  for (const entry of controls.slice(results.length)) results.push({ id: entry.id, ok: false, stage: 'worktree', detail: 'no worktree' });
+  for (const entry of controls.slice(results.length)) results.push({ id: entry.id, ok: false, verdict: 'HARNESS', stage: 'worktree', detail: 'HARNESS: no worktree' });
 
-  return {
-    total: results.length,
-    live: results.filter((r) => r.ok).length,
-    vacuous: results.filter((r) => !r.ok).length,
-    results,
-  };
+  return summarize();
 }
 
 const invokedDirectly = process.argv[1] && process.argv[1].endsWith('proof-mutation.mjs');
@@ -496,11 +641,13 @@ if (invokedDirectly) {
     process.stdout.write(JSON.stringify(summary, null, 2) + '\n');
   } else {
     for (const r of summary.results) {
-      process.stdout.write(`${r.ok ? 'LIVE   ' : 'VACUOUS'}  ${r.id}  ${r.detail}\n`);
+      process.stdout.write(`${labelOf(r)}  ${r.id}  ${r.detail}\n`);
     }
     process.stdout.write(`\n${summary.live}/${summary.total} negative controls are live\n`);
+    if (summary.harness_errors) process.stdout.write(`${summary.harness_errors} control(s) have no verdict (HARNESS): not live\n`);
+    if (summary.harness_warnings.length) process.stdout.write(`${summary.harness_warnings.length} temp dir(s) could not be deleted (HARNESS WARNING, see stderr); no verdict depends on them\n`);
   }
   process.exit(summary.vacuous === 0 ? 0 : 1);
 }
 
-export default { runManifest, applyMutation };
+export default { runManifest, applyMutation, labelOf };

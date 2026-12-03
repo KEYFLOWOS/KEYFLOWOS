@@ -10,7 +10,7 @@ committed, and nothing here can weaken an existing gate.
 # Programme status: packets, active packet, agents, next dependency-safe work
 node scripts/agent-control/status.mjs
 
-# Same, reconciled against newest #80 authority and repository truth (reads via gh)
+# Same, reconciled against newest control-room authority and repository truth (reads via gh)
 node scripts/agent-control/status.mjs --verify
 
 # Same, machine readable
@@ -284,7 +284,7 @@ The operator can always:
 
 `hold` and `unresolved_contradictions` both outrank every mechanical rule in
 the orchestrator, so either is a hard stop. A projection edit is only
-consulted while it reconciles with the newest #80 authority. To freeze
+consulted while it reconciles with the newest control-room authority. To freeze
 advancement durably, post a ChatGPT hold on #80 and re-derive the projection
 from it. Any newer authority message already stops advancement until that
 re-derivation.
