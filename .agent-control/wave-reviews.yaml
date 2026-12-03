@@ -1,16 +1,16 @@
-wave_branch: "wave/v1-wave-m201"
-reviewed_head: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
+wave_branch: "wave/v1-wave-m211"
+reviewed_head: "0c4115d25194eedfbf99419c348fdb494a1def2f"
 control_room_issue: 273
 packets:
-  - "DOCS-P19-LAND"
+  - "V1-CHECKOUT-GETTING-PAID"
 return_comments:
-  - 7355467877
+  - 7363809164
 reviews:
-  - reviewer_id: "claude-wave-m201-correctness"
+  - reviewer_id: "claude-wave-m211-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
-  - reviewer_id: "claude-wave-m201-public-safety"
+    reviewed_sha: "0c4115d25194eedfbf99419c348fdb494a1def2f"
+  - reviewer_id: "claude-wave-m211-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "5e1404f2eece03e6356a021124e88e31bc2a93a6"
+    reviewed_sha: "0c4115d25194eedfbf99419c348fdb494a1def2f"
