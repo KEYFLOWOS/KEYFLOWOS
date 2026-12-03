@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
-  "v1_main_sha": "dd6fdb05a5d9d0e79d646f2f9fa2866bafa648bb",
+  "v1_main_sha": "f81540a4d112ab588559669fe1d519d937f59ed4",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it.",
   "board_included": true
  },
@@ -11,11 +11,11 @@
    "label": "v1 (phases 0 to 5): V1-PLAN-RECUT",
    "packets": 396,
    "points": 570.5,
-   "done": 281,
-   "done_points": 414,
-   "in_progress": 10,
-   "todo": 105,
-   "pct_done_by_points": 72.6
+   "done": 276,
+   "done_points": 406,
+   "in_progress": 19,
+   "todo": 101,
+   "pct_done_by_points": 71.2
   },
   {
    "key": "board",
@@ -66,15 +66,15 @@
  "total": {
   "packets": 1162,
   "points": 1677,
-  "done": 416,
-  "done_points": 535,
-  "in_progress": 28,
-  "todo": 718,
-  "pct_done_by_points": 31.9
+  "done": 411,
+  "done_points": 527,
+  "in_progress": 37,
+  "todo": 714,
+  "pct_done_by_points": 31.4
  },
  "proven": {
-  "points": 344.5,
-  "pct_by_points": 20.5,
+  "points": 524,
+  "pct_by_points": 31.2,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
  "post_v1": {
