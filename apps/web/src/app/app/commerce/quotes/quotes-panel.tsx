@@ -54,6 +54,7 @@ import {
 } from "@/lib/client";
 
 import { formatAmount } from "../utils/commerce-utils";
+import { firstQuantityError } from "@/lib/finance/document-amounts";
 import { useCommerceSearch } from "../hooks/use-commerce-search";
 import type { ReactNode } from "react";
 import { DateRangeFilter, filterByDateRange, DEFAULT_DATE_RANGE } from "../components/date-range-filter";
@@ -497,6 +498,13 @@ export default function QuotesPanel({
     if (!businessId) return;
     // SWP-QUOTE-COMPOSER-CONTACT (BUG-095): a quote is to someone; say so at the client field and send nothing.
     if (!quoteForm.contactId) { setQuoteContactError("Choose a client for this quote."); return; }
+    // DECIMALS-WEB (BUG-008, D-166): the quantity typed is the quantity quoted (it was parseInt(quantity) || 1); one
+    // that cannot be sent is said at its field and nothing is sent.
+    const quantityError = firstQuantityError(
+      quoteForm.items.filter((item: InvoiceLineItem) => item.description && parseFloat(item.unitPrice) > 0),
+      products,
+    );
+    if (quantityError) { toast.error(quantityError); return; }
 
     for (const item of quoteForm.items) {
       if (item.isNewItem && item.addToCatalog && item.newItemName) {
@@ -517,7 +525,7 @@ export default function QuotesPanel({
       .filter((item: InvoiceLineItem) => item.description && parseFloat(item.unitPrice) > 0)
       .map((item: InvoiceLineItem) => ({
         description: item.isNewItem && item.newItemName ? item.newItemName : item.description,
-        quantity: parseInt(item.quantity) || 1,
+        quantity: Number(item.quantity),
         unitPrice: parseFloat(item.unitPrice),
         productId: item.productId && item.productId !== "__NEW__" ? item.productId : undefined,
       }));

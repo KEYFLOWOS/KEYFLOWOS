@@ -505,7 +505,10 @@ export function PaymentsTab() {
           bankRoutingNumber: str("bankRoutingNumber"),
           bankBranch: str("bankBranch"),
           bankInstructions: str("bankInstructions"),
-          cashEnabled: bool("cashEnabled"),
+          // CHECKOUT-GETTING-PAID review repair (CGP CR-3; OQ-JRN-03, recommended default): Cash as checkout reads it
+          // (@keyflow/shared readGettingPaid): on unless explicitly turned off, so a business that never saved Getting
+          // paid sees the Cash its customers are offered, and its first Save does not silently turn it off.
+          cashEnabled: meta.cashEnabled !== false,
         });
         setBusinessAddress(res.data.address || str("address"));
         setBusinessCurrency(typeof res.data.currency === "string" ? res.data.currency.trim().toUpperCase() : "");

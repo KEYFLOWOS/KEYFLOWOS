@@ -33,7 +33,8 @@ import { KeyCortexCompensationService } from './key-cortex-compensation.service'
 import { KeyCortexLearningService } from './key-cortex-learning.service';
 import { KeyCortexAuditService } from './key-cortex-audit.service';
 import { KeyCortexEventBusService } from './key-cortex-event-bus.service';
-import { isToolAllowedInV1, v1ToolRefusalReasonForInvocation } from '../ai/v1-tool-allowlist';
+import { isToolAllowedInV1 } from '../ai/v1-tool-allowlist';
+import { keyToolSightInvocationRefusal, type KeyToolSight } from '../ai/key-tool-sight';
 import { GatewayToolDefinition } from './key-cortex.types';
 
 export interface KeyCortexToolContext {
@@ -480,7 +481,9 @@ export class KeyCortexToolRegistryService {
     ctx: KeyCortexToolContext,
     input: Record<string, unknown> = {},
   ): Promise<KeyCortexToolResult> {
-    const v1Refusal = v1ToolRefusalReasonForInvocation(name, input);
+    // KEY-TOOL-DOMAIN-HIDE: the v1 removals and this business's tool sight for the FLOW tools this registry mirrors
+    // (a dotted organ tool has no module yet: KEY-CORTEX-TOOL-SIGHT classifies those).
+    const v1Refusal = await keyToolSightInvocationRefusal(this.prisma, ctx.businessId, name, input);
     if (v1Refusal) {
       return { success: false, error: v1Refusal };
     }
@@ -771,8 +774,12 @@ export class KeyCortexToolRegistryService {
   // AI Gateway Tool Definitions
   // ========================================================================
 
-  buildGatewayDefinitions(filter?: { module?: string; tags?: string[] }): GatewayToolDefinition[] {
-    const tools = this.listTools(filter).filter((t) => isToolAllowedInV1(t.name));
+  /**
+   * The KEY cortex menu. With a business's tool sight (KEY-TOOL-DOMAIN-HIDE), the FLOW tools it does not offer are
+   * left out; without one, only the unconditional v1 removals are (callers that build a menu for a business pass it).
+   */
+  buildGatewayDefinitions(filter?: { module?: string; tags?: string[] }, sight?: KeyToolSight | null): GatewayToolDefinition[] {
+    const tools = this.listTools(filter).filter((t) => (sight ? sight.offered(t.name) : isToolAllowedInV1(t.name)));
     return tools.map((t) => ({
       type: 'function',
       function: {

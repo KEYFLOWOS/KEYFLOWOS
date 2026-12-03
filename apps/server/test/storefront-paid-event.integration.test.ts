@@ -3469,10 +3469,16 @@ describe('V1-18 storefront paid-event integrity (real database, real event bus)'
       await expectOnePaidInvoice(order);
     }
 
-    // The web caller: the store fulfillment panel's Complete offline action posts to this route, offered for CASH / MANUAL.
+    // The web caller: the store fulfillment panel's Complete offline action posts to this route, offered for the
+    // offline methods the server completes (CASH / MANUAL, and BANK_TRANSFER since CHECKOUT-GETTING-PAID CR-1). The
+    // panel and StoreOrderService read the one shared list, so the pin holds the panel to that list and the list to
+    // its exact members.
     const panel = fs.readFileSync(path.resolve(__dirname, '../../web/src/app/app/store/components/fulfillment-panel.tsx'), 'utf8');
     expect(panel).toContain('path: `/site/businesses/${businessId}/orders/${order.id}/complete-offline`');
-    expect(panel).toMatch(/OFFLINE_PAYMENT_METHODS = new Set\(\["CASH", "MANUAL"\]\)/);
+    expect(panel).toContain('import { OFFLINE_CHECKOUT_METHODS } from "@keyflow/shared";');
+    expect(panel).toMatch(/OFFLINE_PAYMENT_METHODS: ReadonlySet<string> = new Set\(OFFLINE_CHECKOUT_METHODS\)/);
+    const shared = fs.readFileSync(path.resolve(__dirname, '../../../packages/shared/src/getting-paid.ts'), 'utf8');
+    expect(shared).toMatch(/OFFLINE_CHECKOUT_METHODS: readonly string\[\] = Object\.freeze\(\['CASH', 'MANUAL', 'BANK_TRANSFER'\]\)/);
     expect(fs.existsSync(path.resolve(__dirname, '../../web/src/app/app/store/components/__tests__/fulfillment-panel-complete-offline.test.tsx'))).toBe(true);
   });
 

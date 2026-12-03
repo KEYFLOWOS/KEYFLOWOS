@@ -4,7 +4,8 @@ import { useState, useMemo, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { getStoredBusinessId } from "@/lib/workspace";
-import { fetchStoreOrders, type StoreOrder } from "@/lib/api/store";
+import { fetchStoreOrders, orderHasMoney, orderMoneyWithheld, type StoreOrder } from "@/lib/api/store";
+import { MoneyWithheldNote } from "./money-withheld";
 import {
   Users,
   Search,
@@ -21,7 +22,8 @@ import { StatusBadge } from "@/components/ui/status-badge";
 interface CustomerOrder {
   ref: string;
   date: string;
-  total: number;
+  /** null when the server withheld the order's money (no revenue read). */
+  total: number | null;
   status: string;
   items: string[];
 }
@@ -31,7 +33,8 @@ interface Customer {
   name: string;
   email: string;
   totalOrders: number;
-  totalSpent: number;
+  /** null when any of the customer's orders came without its money: never a partial sum. */
+  totalSpent: number | null;
   lastOrderDate: string;
   isRepeat: boolean;
   orders: CustomerOrder[];
@@ -58,10 +61,11 @@ function groupIntoCustomers(orders: StoreOrder[]): Customer[] {
     const email = (o.customerEmail ?? "").trim().toLowerCase();
     const key = email || `order:${o.id}`;
 
+    const total = orderHasMoney(o) ? o.total : null;
     const entry: CustomerOrder = {
       ref: o.orderNumber,
       date: o.createdAt,
-      total: o.total,
+      total,
       status: (o.status ?? "").toLowerCase(),
       items: (o.items ?? []).map((i) => i.name),
     };
@@ -69,7 +73,7 @@ function groupIntoCustomers(orders: StoreOrder[]): Customer[] {
     const existing = byEmail.get(key);
     if (existing) {
       existing.totalOrders += 1;
-      existing.totalSpent += o.total;
+      existing.totalSpent = existing.totalSpent == null || total == null ? null : existing.totalSpent + total;
       existing.orders.push(entry);
       if (o.createdAt > existing.lastOrderDate) existing.lastOrderDate = o.createdAt;
       existing.isRepeat = existing.totalOrders > 1;
@@ -81,7 +85,7 @@ function groupIntoCustomers(orders: StoreOrder[]): Customer[] {
       name: o.customerName,
       email: o.customerEmail ?? "",
       totalOrders: 1,
-      totalSpent: o.total,
+      totalSpent: total,
       lastOrderDate: o.createdAt,
       isRepeat: false,
       orders: [entry],
@@ -113,6 +117,11 @@ export function CustomersPanel() {
   const [sortBy, setSortBy] = useState<"spent" | "orders" | "recent">("spent");
 
   const [customers, setCustomers] = useState<Customer[]>([]);
+  /**
+   * FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): the server served the orders without money (a member
+   * without revenue read). No spend, no average order value and no ranking by spend are shown then.
+   */
+  const [moneyWithheld, setMoneyWithheld] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const businessId = getStoredBusinessId() ?? "";
@@ -124,7 +133,9 @@ export function CustomersPanel() {
     }
     const { data, error } = await fetchStoreOrders(businessId, { pageSize: 100 });
     if (error) toast.error(error);
-    setCustomers(groupIntoCustomers(data?.data ?? []));
+    const rows = data?.data ?? [];
+    setMoneyWithheld(rows.some(orderMoneyWithheld));
+    setCustomers(groupIntoCustomers(rows));
     setLoading(false);
   }, [businessId]);
 
@@ -135,7 +146,10 @@ export function CustomersPanel() {
 
   const repeatCount = customers.filter((c) => c.isRepeat).length;
   const newCount = customers.length - repeatCount;
-  const avgOrderValue = customers.reduce((s, c) => s + c.totalSpent, 0) / Math.max(customers.reduce((s, c) => s + c.totalOrders, 0), 1);
+  const avgOrderValue = moneyWithheld
+    ? null
+    : customers.reduce((s, c) => s + (c.totalSpent ?? 0), 0) / Math.max(customers.reduce((s, c) => s + c.totalOrders, 0), 1);
+  const effectiveSort = moneyWithheld && sortBy === "spent" ? "recent" : sortBy;
 
   const filtered = useMemo(() => {
     let result = customers;
@@ -144,11 +158,11 @@ export function CustomersPanel() {
       result = result.filter((c) => c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q));
     }
     return [...result].sort((a, b) => {
-      if (sortBy === "spent") return b.totalSpent - a.totalSpent;
-      if (sortBy === "orders") return b.totalOrders - a.totalOrders;
+      if (effectiveSort === "spent") return (b.totalSpent ?? 0) - (a.totalSpent ?? 0);
+      if (effectiveSort === "orders") return b.totalOrders - a.totalOrders;
       return new Date(b.lastOrderDate).getTime() - new Date(a.lastOrderDate).getTime();
     });
-  }, [customers, search, sortBy]);
+  }, [customers, search, effectiveSort]);
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
@@ -156,8 +170,12 @@ export function CustomersPanel() {
         <StatCard label="Total Customers" value={customers.length} icon={Users} color="var(--kf-accent1)" />
         <StatCard label="Repeat Buyers" value={repeatCount} icon={UserCheck} color="var(--kf-success)" />
         <StatCard label="New Customers" value={newCount} icon={UserPlus} color="var(--kf-info)" />
-        <StatCard label="Avg Order Value" value={`$${avgOrderValue.toFixed(2)}`} icon={ShoppingBag} color="var(--kf-warning)" />
+        {avgOrderValue != null && (
+          <StatCard label="Avg Order Value" value={`$${avgOrderValue.toFixed(2)}`} icon={ShoppingBag} color="var(--kf-warning)" />
+        )}
       </div>
+
+      {moneyWithheld && <MoneyWithheldNote />}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div className="rounded-xl p-4" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
@@ -177,6 +195,7 @@ export function CustomersPanel() {
           </p>
         </div>
 
+        {avgOrderValue != null && (
         <div className="rounded-xl p-4" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
           <h4 className="text-xs font-semibold mb-3">AOV Trend</h4>
           <div className="flex items-end gap-px h-12">
@@ -192,13 +211,16 @@ export function CustomersPanel() {
             <span className="text-[9px] text-muted-foreground">Now</span>
           </div>
         </div>
+        )}
       </div>
 
+      {!moneyWithheld && (
       <div className="rounded-xl p-4" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
         <h4 className="text-xs font-semibold mb-3">Top Customers by Spend</h4>
         <div className="space-y-2">
-          {[...customers].sort((a, b) => b.totalSpent - a.totalSpent).slice(0, 5).map((c, idx) => {
-            const topSpend = customers.reduce((max, cu) => Math.max(max, cu.totalSpent), 1);
+          {[...customers].sort((a, b) => (b.totalSpent ?? 0) - (a.totalSpent ?? 0)).slice(0, 5).map((c, idx) => {
+            const topSpend = customers.reduce((max, cu) => Math.max(max, cu.totalSpent ?? 0), 1);
+            const spent = c.totalSpent ?? 0;
             return (
               <div key={c.id} className="flex items-center gap-3">
                 <span className="text-[10px] text-muted-foreground w-4 text-right">{idx + 1}</span>
@@ -211,15 +233,16 @@ export function CustomersPanel() {
                     {c.isRepeat && <Star className="w-2.5 h-2.5 flex-shrink-0" style={{ color: "hsl(var(--kf-success))" }} />}
                   </div>
                   <div className="h-1.5 rounded-full mt-1 overflow-hidden" style={{ background: "hsl(var(--kf-muted)/0.12)" }}>
-                    <div className="h-full rounded-full" style={{ width: `${(c.totalSpent / topSpend) * 100}%`, background: "hsl(var(--kf-accent1)/0.6)" }} />
+                    <div className="h-full rounded-full" style={{ width: `${(spent / topSpend) * 100}%`, background: "hsl(var(--kf-accent1)/0.6)" }} />
                   </div>
                 </div>
-                <span className="text-xs font-bold flex-shrink-0">${c.totalSpent.toFixed(2)}</span>
+                <span className="text-xs font-bold flex-shrink-0">${spent.toFixed(2)}</span>
               </div>
             );
           })}
         </div>
       </div>
+      )}
 
       <div className="flex items-center gap-2 flex-wrap">
         <div className="relative flex-1 min-w-[200px]">
@@ -234,15 +257,15 @@ export function CustomersPanel() {
           />
         </div>
         <div className="flex items-center gap-1">
-          {(["spent", "orders", "recent"] as const).map((key) => (
+          {(moneyWithheld ? (["orders", "recent"] as const) : (["spent", "orders", "recent"] as const)).map((key) => (
             <button
               key={key}
               onClick={() => setSortBy(key)}
-              aria-pressed={sortBy === key}
+              aria-pressed={effectiveSort === key}
               className="px-2.5 py-2 rounded-lg text-[10px] font-medium transition-colors min-h-[36px]"
               style={{
-                background: sortBy === key ? "hsl(var(--kf-accent1)/0.1)" : "transparent",
-                color: sortBy === key ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-muted-foreground))",
+                background: effectiveSort === key ? "hsl(var(--kf-accent1)/0.1)" : "transparent",
+                color: effectiveSort === key ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-muted-foreground))",
               }}
             >
               {key === "spent" ? "Top Spenders" : key === "orders" ? "Most Orders" : "Recent"}
@@ -289,7 +312,7 @@ export function CustomersPanel() {
                           <Star className="w-2.5 h-2.5" />Repeat
                         </span>
                       )}
-                      {idx === 0 && sortBy === "spent" && (
+                      {idx === 0 && effectiveSort === "spent" && (
                         <Crown className="w-3.5 h-3.5" style={{ color: "hsl(var(--kf-warning))" }} />
                       )}
                     </div>
@@ -298,7 +321,7 @@ export function CustomersPanel() {
                     </div>
                   </div>
                   <div className="text-right flex-shrink-0 mr-2">
-                    <p className="text-sm font-bold">${customer.totalSpent.toFixed(2)}</p>
+                    {customer.totalSpent != null && <p className="text-sm font-bold">${customer.totalSpent.toFixed(2)}</p>}
                     <p className="text-[10px] text-muted-foreground">{customer.totalOrders} order{customer.totalOrders !== 1 ? "s" : ""}</p>
                   </div>
                   {isExpanded ? <ChevronUp className="w-4 h-4 text-muted-foreground flex-shrink-0" /> : <ChevronDown className="w-4 h-4 text-muted-foreground flex-shrink-0" />}
@@ -325,7 +348,7 @@ export function CustomersPanel() {
                               <p className="text-[10px] text-muted-foreground mt-0.5">{order.items.join(", ")}</p>
                             </div>
                             <div className="text-right">
-                              <p className="text-xs font-semibold">${order.total.toFixed(2)}</p>
+                              {order.total != null && <p className="text-xs font-semibold">${order.total.toFixed(2)}</p>}
                               <p className="text-[10px] text-muted-foreground">{new Date(order.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</p>
                             </div>
                           </div>

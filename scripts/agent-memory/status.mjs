@@ -36,7 +36,28 @@ export function generate(root, ref, { withBranches = false } = {}) {
   const verification = verificationText ? JSON.parse(verificationText) : null;
   const vErrors = verificationErrors(verification, new Set(plan.packets.map((p) => p.id)));
   if (vErrors.length) throw new Error(`V1-VERIFICATION.json: ${vErrors.join('; ')}`);
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification });
+  // JOURNEY-STEP-CENSUS (G1): the per-step census committed at the ref; never fetched from CI.
+  const censusText = tryShow(root, ref, CENSUS_PATH);
+  const census = censusText ? JSON.parse(censusText) : null;
+  const commitsAfterRun = census?.recorded_run?.sha ? revListAfter(root, census.recorded_run.sha, ref) : null;
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun });
+}
+
+// Kept apart from the import block above so it merges cleanly with HB-PLAN-TRUTH's rewrite of those lines.
+import { CENSUS_PATH } from './lib.mjs';
+import { execFileSync } from 'node:child_process';
+
+/**
+ * JOURNEY-STEP-CENSUS: the full shas on `ref` that are not in the recorded run's commit (git rev-list
+ * base..ref), or null when that commit is not in this clone. Local git only.
+ */
+export function revListAfter(root, base, ref) {
+  try {
+    const out = execFileSync('git', ['rev-list', `${base}..${ref}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    return new Set(out.split('\n').filter(Boolean));
+  } catch {
+    return null;
+  }
 }
 
 const FLAGS = new Set(['--check', '--stdout', '--with-branches', '--ref']);

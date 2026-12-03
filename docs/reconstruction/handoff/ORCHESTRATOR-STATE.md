@@ -199,3 +199,8 @@ this machine and this week.
   last report, then use fresh reviewers); the server build needs an 8 GB heap; when main moves while a wave PR waits,
   merge main in (a push cancels the old CI run, whose verdict then fails closed); after any docs merge, grep for
   conflict markers before committing (`git grep -n '^<<<<<<< '`): one slipped into this file on 2026-11-26.
+- Lessons from 2026-12-01 (M175 to M199): before a RETURN, run the whole unit suite (not only the touched folders;
+  `flow-tool-registry.ts` cites guards by line number), `typecheck:tests`, the touched integration suites and
+  `node scripts/proof-admission/run-manifests.mjs --only <manifest>` for any manifest suite it touches; a concurrency
+  test must not read lock state and statement text from one sample; a new advisory can fail every head, so check
+  `pnpm audit --audit-level high` when the Security Scan goes red.

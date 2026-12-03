@@ -4,6 +4,7 @@ import { JOURNEY_TEMPLATES, getJourneyTemplate } from './journey-templates';
 import { FLOW_TOOLS } from './flow-tool-registry';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { JourneyOrchestratorService } from './journey-orchestrator.service';
+import { keyToolSightOf } from './key-tool-sight';
 
 function makeValidator(): {
   validateToolInput: (toolName: string, args: Record<string, any>) => void;
@@ -126,6 +127,8 @@ describe('FU-JOURNEY-TEMPLATES-SCHEMA: every JOURNEY_TEMPLATES step matches its 
       {} as never,
       {} as never,
     );
+    // KEY-TOOL-DOMAIN-HIDE: this case is about the payload, not the business's tool sight; the business sees every module.
+    Object.assign(svc, { resolveToolSight: async (businessId: string) => keyToolSightOf(businessId, () => 'full') });
 
     const weekly = getJourneyTemplate('weekly-hygiene')!;
 

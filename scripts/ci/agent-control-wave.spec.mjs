@@ -169,162 +169,168 @@ describe('P288 (FG-AGENT-CONTROL-WAVE): workflow contract & fail-closed enforcem
   it('P288-5: validateWaveReviewRecord enforces exact binding, distinct reviewers & roles, strict ints, and fail-closed SHAs', async () => {
     const mod = await import('./verify-agent-control-wave.mjs');
     const okGit = { verifyFirstParentTail: () => ({ ok: true }) };
+    // FU-PIPE-WAVE-RECORD-PER-FILE: every assertion below runs once per record
+    // location (the per-branch file and the legacy transition file), so each
+    // negative case still fails for its own reason, not for a missing recordPath.
+    for (const recordPath of ['.agent-control/waves/v1-wave-m133.yaml', '.agent-control/wave-reviews.yaml']) {
+      const check = (args) => mod.validateWaveReviewRecord({ recordPath, ...args });
 
-    const good = mod.validateWaveReviewRecord({
-      yamlText: validWaveYaml(),
-      expectedBranch: 'wave/v1-wave-m133',
-      headSha: SHA_B,
-      baseSha: SHA_C,
-      git: okGit,
-    });
-    assert.equal(good.ok, true, `expected valid record to pass, got: ${JSON.stringify(good)}`);
+      const good = check({
+        yamlText: validWaveYaml(),
+        expectedBranch: 'wave/v1-wave-m133',
+        headSha: SHA_B,
+        baseSha: SHA_C,
+        git: okGit,
+      });
+      assert.equal(good.ok, true, `expected valid record to pass, got: ${JSON.stringify(good)}`);
 
-    // Missing/zero headSha or baseSha fails closed (R1-SEC-04)
-    for (const [h, b] of [
-      ['', SHA_C],
-      [SHA_B, ''],
-      ['0'.repeat(40), SHA_C],
-      [SHA_B, '0'.repeat(40)],
-    ]) {
+      // Missing/zero headSha or baseSha fails closed (R1-SEC-04)
+      for (const [h, b] of [
+        ['', SHA_C],
+        [SHA_B, ''],
+        ['0'.repeat(40), SHA_C],
+        [SHA_B, '0'.repeat(40)],
+      ]) {
+        assert.equal(
+          check({ yamlText: validWaveYaml(), expectedBranch: 'wave/v1-wave-m133', headSha: h, baseSha: b, git: okGit }).ok,
+          false,
+        );
+      }
+
+      // Empty suffix "wave/" rejected (R1-SEC-05)
       assert.equal(
-        mod.validateWaveReviewRecord({ yamlText: validWaveYaml(), expectedBranch: 'wave/v1-wave-m133', headSha: h, baseSha: b, git: okGit }).ok,
+        check({
+          yamlText: validWaveYaml({ wave_branch: 'wave/' }),
+          expectedBranch: 'wave/',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+
+      // Padded whitespace on identity fields rejected (R1-SEC-05)
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({ wave_branch: ' wave/v1-wave-m133 ' }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+
+      // Boolean coercion for control_room_issue / return_comments rejected (R1-SEC-05)
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({ control_room_issue: true }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({ return_comments: [true] }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+
+      // Duplicate reviewer_id rejected
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({
+            reviews: [
+              { reviewer_id: 'same-rev', role: 'security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
+              { reviewer_id: 'same-rev', role: 'correctness', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
+            ],
+          }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+
+      // Duplicate role rejected (R1-SEC-05)
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({
+            reviews: [
+              { reviewer_id: 'rev-1', role: 'security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
+              { reviewer_id: 'rev-2', role: 'Security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
+            ],
+          }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+
+      // Duplicate packets / return_comments rejected
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({ packets: ['P288', 'P288'] }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({ return_comments: [123, 123] }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+
+      // Non-CONFIRMED verdict / stale reviewed_sha / short SHA rejected
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({
+            reviews: [
+              { reviewer_id: 'rev-1', role: 'security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
+              { reviewer_id: 'rev-2', role: 'correctness', verdict: 'REPAIR', reviewed_sha: SHA_A },
+            ],
+          }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
+        false,
+      );
+      assert.equal(
+        check({
+          yamlText: validWaveYaml({
+            reviews: [
+              { reviewer_id: 'rev-1', role: 'security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
+              { reviewer_id: 'rev-2', role: 'correctness', verdict: 'CONFIRMED', reviewed_sha: SHA_D },
+            ],
+          }),
+          expectedBranch: 'wave/v1-wave-m133',
+          headSha: SHA_B,
+          baseSha: SHA_C,
+          git: okGit,
+        }).ok,
         false,
       );
     }
-
-    // Empty suffix "wave/" rejected (R1-SEC-05)
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({ wave_branch: 'wave/' }),
-        expectedBranch: 'wave/',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-
-    // Padded whitespace on identity fields rejected (R1-SEC-05)
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({ wave_branch: ' wave/v1-wave-m133 ' }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-
-    // Boolean coercion for control_room_issue / return_comments rejected (R1-SEC-05)
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({ control_room_issue: true }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({ return_comments: [true] }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-
-    // Duplicate reviewer_id rejected
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({
-          reviews: [
-            { reviewer_id: 'same-rev', role: 'security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
-            { reviewer_id: 'same-rev', role: 'correctness', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
-          ],
-        }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-
-    // Duplicate role rejected (R1-SEC-05)
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({
-          reviews: [
-            { reviewer_id: 'rev-1', role: 'security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
-            { reviewer_id: 'rev-2', role: 'Security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
-          ],
-        }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-
-    // Duplicate packets / return_comments rejected
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({ packets: ['P288', 'P288'] }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({ return_comments: [123, 123] }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-
-    // Non-CONFIRMED verdict / stale reviewed_sha / short SHA rejected
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({
-          reviews: [
-            { reviewer_id: 'rev-1', role: 'security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
-            { reviewer_id: 'rev-2', role: 'correctness', verdict: 'REPAIR', reviewed_sha: SHA_A },
-          ],
-        }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
-    assert.equal(
-      mod.validateWaveReviewRecord({
-        yamlText: validWaveYaml({
-          reviews: [
-            { reviewer_id: 'rev-1', role: 'security', verdict: 'CONFIRMED', reviewed_sha: SHA_A },
-            { reviewer_id: 'rev-2', role: 'correctness', verdict: 'CONFIRMED', reviewed_sha: SHA_D },
-          ],
-        }),
-        expectedBranch: 'wave/v1-wave-m133',
-        headSha: SHA_B,
-        baseSha: SHA_C,
-        git: okGit,
-      }).ok,
-      false,
-    );
   });
 
   it('P288-6: real-git tests prove clean main merge passes while side-branch merge, reverse merge, conflict/--ours/--theirs, evil revert, symlink, and base-replay all fail closed', async () => {
@@ -627,5 +633,375 @@ describe('P288 (FG-AGENT-CONTROL-WAVE): workflow contract & fail-closed enforcem
     } finally {
       repo.cleanup();
     }
+  });
+});
+
+/**
+ * FU-PIPE-WAVE-RECORD-PER-FILE (RND-J, D-398): each `wave/<name>` branch keeps
+ * its review record in its own file `.agent-control/waves/<name>.yaml`, so two
+ * queued waves never conflict on a shared record. A wave may touch only its own
+ * record, the record must be written on the branch itself, and no non-wave PR
+ * may touch `.agent-control/waves/`. The legacy shared file is accepted only as
+ * a transition path, and only when the branch itself wrote it.
+ */
+const LEGACY_REL = '.agent-control/wave-reviews.yaml';
+const recordFor = (name) => `.agent-control/waves/${name}.yaml`;
+
+function recordYaml(branch, reviewedHead) {
+  return validWaveYaml({
+    wave_branch: branch,
+    reviewed_head: reviewedHead,
+    reviews: [
+      { reviewer_id: 'rev-1', role: 'security', verdict: 'CONFIRMED', reviewed_sha: reviewedHead },
+      { reviewer_id: 'rev-2', role: 'correctness', verdict: 'CONFIRMED', reviewed_sha: reviewedHead },
+    ],
+  });
+}
+
+/** Cut `wave/<name>` from `from`, add one code file (the reviewed head), return its sha. */
+function reviewedWave(repo, name, from, extra = {}) {
+  repo.g('checkout', '-q', '-b', `wave/${name}`, from);
+  repo.write(`src/${name}.txt`, `${name} reviewed code\n`);
+  for (const [rel, content] of Object.entries(extra)) repo.write(rel, content);
+  return repo.commit(`${name}: reviewed code`);
+}
+
+function prEvent(mod, repo, branch, headSha, baseSha) {
+  return mod.evaluateGateEvent({
+    eventName: 'pull_request',
+    headRef: branch,
+    headSha,
+    baseSha,
+    git: mod.createGitAdapter(repo.dir),
+  });
+}
+
+describe('FU-PIPE-WAVE-RECORD-PER-FILE: one review record per wave branch', () => {
+  it('WRPF-1: wave/<name> maps to .agent-control/waves/<name>.yaml and unsafe names fail closed', async () => {
+    const mod = await import('./verify-agent-control-wave.mjs');
+    assert.equal(mod.waveRecordPathForBranch('wave/v1-wave-m209'), '.agent-control/waves/v1-wave-m209.yaml');
+    assert.equal(mod.waveRecordPathForBranch('wave/v1-docs-p19'), '.agent-control/waves/v1-docs-p19.yaml');
+    assert.equal(mod.waveRecordPathForBranch('wave/v1.2_x'), '.agent-control/waves/v1.2_x.yaml');
+    for (const bad of [
+      'wave/', 'wave/a/b', 'wave/.hidden', 'wave/a..b', 'wave/x.lock', 'wave/-x', 'wave/a b',
+      ' wave/x', 'wave/x ', 'pkt/x', 'impl/x', 'main', '', null, undefined, 42,
+    ]) {
+      assert.equal(mod.waveRecordPathForBranch(bad), null, `must refuse ${JSON.stringify(bad)}`);
+    }
+    assert.equal(mod.isWaveRecordPath(LEGACY_REL), true);
+    assert.equal(mod.isWaveRecordPath('.agent-control/waves/v1-x.yaml'), true);
+    assert.equal(mod.isWaveRecordPath('.agent-control/waves/nested/odd.txt'), true);
+    assert.equal(mod.isWaveRecordPath('.agent-control/wave-reviews.example.yaml'), false);
+    assert.equal(mod.isWaveRecordPath('.agent-control/active-packet.yaml'), false);
+    assert.equal(mod.isWaveRecordPath('docs/waves/x.yaml'), false);
+  });
+
+  it('WRPF-2: validateWaveReviewRecord requires recordPath to be the branch own record (or the legacy file) and allows only that path after reviewed_head', async () => {
+    const mod = await import('./verify-agent-control-wave.mjs');
+    let seenPredicate = null;
+    const spyGit = {
+      verifyFirstParentTail: ({ allowPredicate }) => {
+        seenPredicate = allowPredicate;
+        return { ok: true };
+      },
+    };
+    const base = { yamlText: validWaveYaml(), expectedBranch: 'wave/v1-wave-m133', headSha: SHA_B, baseSha: SHA_C, git: spyGit };
+
+    const own = mod.validateWaveReviewRecord({ ...base, recordPath: recordFor('v1-wave-m133') });
+    assert.equal(own.ok, true, JSON.stringify(own));
+    assert.equal(own.recordPath, recordFor('v1-wave-m133'));
+    assert.equal(seenPredicate(recordFor('v1-wave-m133')), true);
+    assert.equal(seenPredicate(LEGACY_REL), false, 'a per-branch wave may not edit the legacy file after review');
+    assert.equal(seenPredicate(recordFor('v1-wave-m134')), false, 'nor another wave record');
+    assert.equal(seenPredicate('src/x.ts'), false);
+
+    const legacy = mod.validateWaveReviewRecord({ ...base, recordPath: LEGACY_REL });
+    assert.equal(legacy.ok, true, JSON.stringify(legacy));
+    assert.equal(seenPredicate(LEGACY_REL), true);
+    assert.equal(seenPredicate(recordFor('v1-wave-m133')), false);
+
+    for (const bad of [undefined, '', recordFor('v1-wave-m134'), '.agent-control/waves/v1-wave-m133.yml', 'README.md']) {
+      const res = mod.validateWaveReviewRecord({ ...base, recordPath: bad });
+      assert.equal(res.ok, false, `recordPath ${JSON.stringify(bad)} must fail`);
+      assert.match(res.reason, /WAVE_RECORD_PATH_INVALID/);
+    }
+  });
+
+  it('WRPF-3: pull_request on real git: own record passes; foreign, missing, planted, misnamed, legacy-touching, symlinked and post-review code edits fail', async () => {
+    const mod = await import('./verify-agent-control-wave.mjs');
+    const repo = makeTempRepo();
+    try {
+      // Own record in a record-only commit after reviewed_head -> PASS.
+      const aReviewed = reviewedWave(repo, 'v1-a', repo.baseSha);
+      repo.write(recordFor('v1-a'), recordYaml('wave/v1-a', aReviewed));
+      const aHead = repo.commit('record v1-a');
+      const pass = await prEvent(mod, repo, 'wave/v1-a', aHead, repo.baseSha);
+      assert.equal(pass.ok, true, JSON.stringify(pass));
+      assert.equal(pass.recordPath, recordFor('v1-a'));
+
+      // Re-recording (own record only) after review -> PASS.
+      repo.write(recordFor('v1-a'), recordYaml('wave/v1-a', aReviewed).replace('7257384702', '7257384703'));
+      const aRerecord = repo.commit('re-record v1-a');
+      const passRe = await prEvent(mod, repo, 'wave/v1-a', aRerecord, repo.baseSha);
+      assert.equal(passRe.ok, true, JSON.stringify(passRe));
+
+      // Code edit after review -> FAIL (unchanged P288 rule, now with the per-branch path).
+      repo.write('src/v1-a.txt', 'tampered\n');
+      const aTamper = repo.commit('tamper after review');
+      const tamper = await prEvent(mod, repo, 'wave/v1-a', aTamper, repo.baseSha);
+      assert.equal(tamper.ok, false);
+      assert.match(tamper.reason, /WAVE_POST_REVIEW_CODE_EDITED/);
+
+      // Another wave's record written after reviewed_head -> FAIL.
+      repo.g('checkout', '-q', '-b', 'wave/v1-b', aHead);
+      repo.g('branch', '-q', '-D', 'wave/v1-a');
+      repo.write(recordFor('v1-other'), recordYaml('wave/v1-other', aReviewed));
+      const foreignTail = repo.commit('plant other record after review');
+      const fTail = await prEvent(mod, repo, 'wave/v1-a', foreignTail, repo.baseSha);
+      assert.equal(fTail.ok, false);
+      assert.match(fTail.reason, /WAVE_FOREIGN_RECORD_EDITED/);
+
+      // Another wave's record inside the reviewed range -> FAIL.
+      const cReviewed = reviewedWave(repo, 'v1-c', repo.baseSha, { [recordFor('v1-future')]: 'planted: true\n' });
+      repo.write(recordFor('v1-c'), recordYaml('wave/v1-c', cReviewed));
+      const cHead = repo.commit('record v1-c');
+      const fRange = await prEvent(mod, repo, 'wave/v1-c', cHead, repo.baseSha);
+      assert.equal(fRange.ok, false);
+      assert.match(fRange.reason, /WAVE_FOREIGN_RECORD_EDITED/);
+
+      // Per-branch wave that also rewrites the legacy shared file -> FAIL (the conflict class).
+      const dReviewed = reviewedWave(repo, 'v1-d', repo.baseSha);
+      repo.write(recordFor('v1-d'), recordYaml('wave/v1-d', dReviewed));
+      repo.write(LEGACY_REL, recordYaml('wave/v1-d', dReviewed));
+      const dHead = repo.commit('record v1-d in both places');
+      const dRes = await prEvent(mod, repo, 'wave/v1-d', dHead, repo.baseSha);
+      assert.equal(dRes.ok, false);
+      assert.match(dRes.reason, /WAVE_FOREIGN_RECORD_EDITED/);
+
+      // Missing record -> FAIL.
+      const eReviewed = reviewedWave(repo, 'v1-e', repo.baseSha);
+      const missing = await prEvent(mod, repo, 'wave/v1-e', eReviewed, repo.baseSha);
+      assert.equal(missing.ok, false);
+      assert.match(missing.reason, /WAVE_RECORD_MISSING/);
+      assert.match(missing.reason, /BLOB_MISSING/);
+
+      // Record in the branch's own file but naming another branch -> FAIL.
+      const gReviewed = reviewedWave(repo, 'v1-g', repo.baseSha);
+      repo.write(recordFor('v1-g'), recordYaml('wave/v1-a', gReviewed));
+      const gHead = repo.commit('misnamed record');
+      const misnamed = await prEvent(mod, repo, 'wave/v1-g', gHead, repo.baseSha);
+      assert.equal(misnamed.ok, false);
+      assert.match(misnamed.reason, /WAVE_BRANCH_MISMATCH/);
+
+      // Symlinked own record -> FAIL.
+      reviewedWave(repo, 'v1-h', repo.baseSha);
+      fs.mkdirSync(path.join(repo.dir, '.agent-control', 'waves'), { recursive: true });
+      fs.symlinkSync('../../README.md', path.join(repo.dir, recordFor('v1-h')));
+      const hHead = repo.commit('symlinked record');
+      const sym = await prEvent(mod, repo, 'wave/v1-h', hHead, repo.baseSha);
+      assert.equal(sym.ok, false);
+      assert.match(sym.reason, /BLOB_UNSAFE_MODE/);
+
+      // Record planted on main for a future branch, inherited through a clean merge of main -> FAIL.
+      repo.g('checkout', '-q', '-b', 'side-unreviewed', repo.baseSha);
+      repo.write('src/backdoor.txt', 'unreviewed\n');
+      const unreviewed = repo.commit('unreviewed code');
+      repo.g('checkout', '-q', 'main');
+      repo.write(recordFor('v1-future2'), recordYaml('wave/v1-future2', unreviewed));
+      const mainPlanted = repo.commit('chore: plant a record for a future wave');
+      repo.g('checkout', '-q', '-b', 'wave/v1-future2', unreviewed);
+      repo.g('merge', '-q', '--no-edit', 'main');
+      const plantedHead = repo.g('rev-parse', 'HEAD');
+      const planted = await prEvent(mod, repo, 'wave/v1-future2', plantedHead, mainPlanted);
+      assert.equal(planted.ok, false);
+      assert.match(planted.reason, /WAVE_RECORD_NOT_AUTHORED_ON_BRANCH/);
+
+      // Unsupported wave branch name -> FAIL before any record is read.
+      const nested = await prEvent(mod, repo, 'wave/a/b', aHead, repo.baseSha);
+      assert.equal(nested.ok, false);
+      assert.match(nested.reason, /WAVE_BRANCH_NAME_UNSUPPORTED/);
+    } finally {
+      repo.cleanup();
+    }
+  });
+
+  it('WRPF-4: two per-branch waves merge one after the other without conflict, while two legacy-file waves conflict', async () => {
+    const mod = await import('./verify-agent-control-wave.mjs');
+    const repo = makeTempRepo();
+    try {
+      const heads = {};
+      for (const name of ['v1-p', 'v1-q']) {
+        const reviewed = reviewedWave(repo, name, repo.baseSha);
+        repo.write(recordFor(name), recordYaml(`wave/${name}`, reviewed));
+        heads[name] = repo.commit(`record ${name}`);
+      }
+      repo.g('checkout', '-q', 'main');
+      repo.g('merge', '-q', '--no-ff', '--no-edit', heads['v1-p']);
+      const mainAfterP = repo.g('rev-parse', 'HEAD');
+
+      // q still merges into the new main with no conflict (merge-tree exits 0).
+      const tree = repo.g('merge-tree', '--write-tree', mainAfterP, heads['v1-q']);
+      assert.match(tree, /^[0-9a-f]{40}$/);
+      // ...and passes the gate against the new base, before and after merging main.
+      const qBefore = await prEvent(mod, repo, 'wave/v1-q', heads['v1-q'], mainAfterP);
+      assert.equal(qBefore.ok, true, JSON.stringify(qBefore));
+      repo.g('checkout', '-q', 'wave/v1-q');
+      repo.g('merge', '-q', '--no-edit', 'main');
+      const qMerged = repo.g('rev-parse', 'HEAD');
+      const qAfter = await prEvent(mod, repo, 'wave/v1-q', qMerged, mainAfterP);
+      assert.equal(qAfter.ok, true, JSON.stringify(qAfter));
+
+      // Root cause reproduced: the same two waves on the legacy shared file conflict.
+      const legacyHeads = {};
+      for (const name of ['v1-lp', 'v1-lq']) {
+        const reviewed = reviewedWave(repo, name, repo.baseSha);
+        repo.write(LEGACY_REL, recordYaml(`wave/${name}`, reviewed));
+        legacyHeads[name] = repo.commit(`legacy record ${name}`);
+      }
+      repo.g('checkout', '-q', 'main');
+      repo.g('merge', '-q', '--no-ff', '--no-edit', legacyHeads['v1-lp']);
+      const mainAfterLp = repo.g('rev-parse', 'HEAD');
+      assert.throws(
+        () => repo.g('merge-tree', '--write-tree', '--name-only', mainAfterLp, legacyHeads['v1-lq']),
+        (err) => String(err.stdout).includes(LEGACY_REL),
+      );
+    } finally {
+      repo.cleanup();
+    }
+  });
+
+  it('WRPF-5: merge_group finds each PR record from its head.ref and fails closed on missing, foreign, or non-wave record edits', async () => {
+    const mod = await import('./verify-agent-control-wave.mjs');
+    const repo = makeTempRepo();
+    try {
+      const git = mod.createGitAdapter(repo.dir);
+      const heads = {};
+      for (const name of ['v1-m1', 'v1-m2']) {
+        const reviewed = reviewedWave(repo, name, repo.baseSha);
+        repo.write(recordFor(name), recordYaml(`wave/${name}`, reviewed));
+        heads[name] = repo.commit(`record ${name}`);
+      }
+      heads['v1-m3'] = reviewedWave(repo, 'v1-m3', repo.baseSha); // no record
+      // v1-m4 carries v1-m1's record (copied), not its own.
+      reviewedWave(repo, 'v1-m4', repo.baseSha);
+      repo.write(recordFor('v1-m1'), recordYaml('wave/v1-m1', heads['v1-m1']));
+      heads['v1-m4'] = repo.commit('copy another wave record');
+      repo.g('checkout', '-q', '-b', 'chore/rec', repo.baseSha);
+      repo.write(recordFor('v1-m9'), 'planted: true\n');
+      heads['chore/rec'] = repo.commit('chore touching waves/');
+
+      const pr = (number, ref, sha) => ({ number, state: 'open', draft: false, head: { ref, sha }, base: { sha: repo.baseSha } });
+      const prs = {
+        [heads['v1-m1']]: pr(1, 'wave/v1-m1', heads['v1-m1']),
+        [heads['v1-m2']]: pr(2, 'wave/v1-m2', heads['v1-m2']),
+        [heads['v1-m3']]: pr(3, 'wave/v1-m3', heads['v1-m3']),
+        [heads['v1-m4']]: pr(4, 'wave/v1-m4', heads['v1-m4']),
+        [heads['chore/rec']]: pr(5, 'chore/rec', heads['chore/rec']),
+      };
+      const batch = async (first, tip) => {
+        repo.g('checkout', '-q', '--detach', repo.baseSha);
+        repo.g('merge', '-q', '--no-ff', '--no-edit', first);
+        repo.g('merge', '-q', '--no-ff', '--no-edit', tip);
+        const mgHead = repo.g('rev-parse', 'HEAD');
+        return mod.evaluateGateEvent({
+          eventName: 'merge_group',
+          mergeGroupHeadRef: `refs/heads/gh-readonly-queue/main/pr-${prs[tip].number}-${mgHead.slice(0, 8)}`,
+          mergeGroupHeadSha: mgHead,
+          mergeGroupBaseSha: repo.baseSha,
+          repo: 'KEYFLOWOS/KEYFLOWOS',
+          token: 'tok',
+          git,
+          fetchPr: async ({ prNumber }) => Object.values(prs).find((p) => p.number === prNumber),
+          fetchPrsForCommit: async ({ commitSha }) => [prs[commitSha]],
+        });
+      };
+
+      const ok = await batch(heads['v1-m1'], heads['v1-m2']);
+      assert.equal(ok.ok, true, JSON.stringify(ok));
+      assert.deepEqual(ok.evaluatedPrs.map((p) => p.recordPath), [recordFor('v1-m1'), recordFor('v1-m2')]);
+
+      const missing = await batch(heads['v1-m1'], heads['v1-m3']);
+      assert.equal(missing.ok, false);
+      assert.match(missing.reason, /PR #3 .*WAVE_RECORD_MISSING/);
+
+      const foreign = await batch(heads['v1-m2'], heads['v1-m4']);
+      assert.equal(foreign.ok, false);
+      assert.match(foreign.reason, /PR #4 .*WAVE_FOREIGN_RECORD_EDITED/);
+
+      const nonWave = await batch(heads['v1-m1'], heads['chore/rec']);
+      assert.equal(nonWave.ok, false);
+      assert.match(nonWave.reason, /PR #5 .*NON_WAVE_RECORD_EDITED/);
+    } finally {
+      repo.cleanup();
+    }
+  });
+
+  it('WRPF-6: pull_request non-wave branches (chore/*, pkt/*, impl/*) may not touch .agent-control/waves/', async () => {
+    const mod = await import('./verify-agent-control-wave.mjs');
+    const repo = makeTempRepo();
+    try {
+      for (const branch of ['chore/x', 'pkt/V1-X', 'impl/kf-x']) {
+        repo.g('checkout', '-q', '-b', branch, repo.baseSha);
+        repo.write('docs/x.md', `${branch}\n`);
+        const clean = repo.commit(`${branch} clean`);
+        const okRes = await prEvent(mod, repo, branch, clean, repo.baseSha);
+        assert.equal(okRes.ok, true, `${branch} without record edits must pass: ${JSON.stringify(okRes)}`);
+        repo.write(recordFor('v1-any'), 'planted: true\n');
+        const dirty = repo.commit(`${branch} touches waves/`);
+        const bad = await prEvent(mod, repo, branch, dirty, repo.baseSha);
+        assert.equal(bad.ok, false, `${branch} touching waves/ must fail`);
+        assert.match(bad.reason, /NON_WAVE_RECORD_EDITED/);
+      }
+    } finally {
+      repo.cleanup();
+    }
+  });
+
+  it('WRPF-7: transition: a legacy-file wave passes only when the branch itself wrote the legacy record', async () => {
+    const mod = await import('./verify-agent-control-wave.mjs');
+    const repo = makeTempRepo();
+    try {
+      const reviewed = reviewedWave(repo, 'v1-legacy', repo.baseSha);
+      repo.write(LEGACY_REL, recordYaml('wave/v1-legacy', reviewed));
+      const head = repo.commit('legacy record');
+      const pass = await prEvent(mod, repo, 'wave/v1-legacy', head, repo.baseSha);
+      assert.equal(pass.ok, true, JSON.stringify(pass));
+      assert.equal(pass.recordPath, LEGACY_REL);
+
+      // A legacy-mode wave may not touch a per-branch record either.
+      repo.write(recordFor('v1-other'), 'planted: true\n');
+      const dirty = repo.commit('legacy wave touches waves/');
+      const dirtyRes = await prEvent(mod, repo, 'wave/v1-legacy', dirty, repo.baseSha);
+      assert.equal(dirtyRes.ok, false);
+      assert.match(dirtyRes.reason, /WAVE_FOREIGN_RECORD_EDITED/);
+
+      // Legacy record planted on main by a non-wave PR for a future branch, then inherited -> FAIL.
+      repo.g('checkout', '-q', '-b', 'side-unreviewed', repo.baseSha);
+      repo.write('src/backdoor.txt', 'unreviewed\n');
+      const unreviewed = repo.commit('unreviewed code');
+      repo.g('checkout', '-q', 'main');
+      repo.write(LEGACY_REL, recordYaml('wave/v1-heir', unreviewed));
+      const mainPlanted = repo.commit('chore: plant legacy record');
+      repo.g('checkout', '-q', '-b', 'wave/v1-heir', unreviewed);
+      repo.g('merge', '-q', '--no-edit', 'main');
+      const heirHead = repo.g('rev-parse', 'HEAD');
+      const heir = await prEvent(mod, repo, 'wave/v1-heir', heirHead, mainPlanted);
+      assert.equal(heir.ok, false);
+      assert.match(heir.reason, /WAVE_RECORD_MISSING/);
+    } finally {
+      repo.cleanup();
+    }
+  });
+});
+
+describe('FU-PIPE-WAVE-RECORD-PER-FILE: docs name the per-branch record', () => {
+  it('WRPF-8: the template, the .agent-control README, the runbook and the control plane all point at .agent-control/waves/<name>.yaml', () => {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.match(read('.agent-control/wave-reviews.example.yaml'), /\.agent-control\/waves\/<name>\.yaml/);
+    assert.match(read('.agent-control/README.md'), /waves\/<name>\.yaml/);
+    assert.match(read('docs/development/agent-memory/WAVE-RUNBOOK.md'), /\.agent-control\/waves\/<name>\.yaml/);
+    assert.match(read('docs/development/AGENT_CONTROL_PLANE.md'), /\.agent-control\/waves\/<name>\.yaml/);
+    // The template itself must stay outside waves/ (no PR but a wave's own may touch that directory).
+    assert.equal(fs.existsSync(path.join(ROOT, '.agent-control', 'waves', 'wave-reviews.example.yaml')), false);
   });
 });

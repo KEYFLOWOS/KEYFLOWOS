@@ -19,6 +19,21 @@ import {
 } from './control-envelope.mjs';
 import { readEffect } from './authority-effects.mjs';
 
+/**
+ * The ACTIVE control room (D-319 / Q69): control-room comments wake the
+ * autopilot from here, and only from here. Issue #80 is archived and
+ * read-only at GitHub's 2,500-comment limit (V1-FU-AUTOPILOT-CONTROL-ROOM).
+ */
+export const ACTIVE_CONTROL_ISSUE = 273;
+
+/**
+ * The F9 admission ledger on the archived #80: the ChatGPT merge grants and
+ * authority the reconcile fold reads, and the AUTO_MERGE records and their
+ * audit. It is not event routing. Moving the ledger to #273 is an owner
+ * ruling (it changes which grants exist and would backfill AUTO_MERGE records
+ * onto #273), so it stays here until one is made; control-room-routing.spec.mjs
+ * lists it as a reviewed #80 reference.
+ */
 export const CONTROL_ISSUE = 80;
 
 /** Control-room message types that should wake the orchestrator. */
@@ -141,7 +156,7 @@ export function normalizeEvent(eventName, payload = {}, options = {}) {
   const now = options.now || new Date().toISOString();
 
   if (eventName === 'issue_comment') {
-    if (payload.issue?.number !== CONTROL_ISSUE) return ignored('IGNORE', 'issue_comment', 'not the control issue');
+    if (payload.issue?.number !== ACTIVE_CONTROL_ISSUE) return ignored('IGNORE', 'issue_comment', 'not the control issue');
     const comment = payload.comment || {};
     const env = parseEnvelope(comment.body || '');
     const msg = messageFields(env);
@@ -327,6 +342,7 @@ export default {
   mutationLockKey,
   observationKey,
   MUTATION_LOCK,
+  ACTIVE_CONTROL_ISSUE,
   CONTROL_ISSUE,
   ACTIONABLE_MESSAGE_TYPES,
   HOLD_MESSAGE_TYPES,

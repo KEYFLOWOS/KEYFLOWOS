@@ -165,7 +165,7 @@ test.describe("journeys C and D: New > From WhatsApp", () => {
       const quote = page.getByRole("dialog", { name: /new quote/i });
       await expect(quote).toBeVisible({ timeout: 30_000 });
       await expect(quote.getByText(`Dev ${last}`).first(), "the captured customer is chosen").toBeVisible();
-      expect(new URL(page.url()).searchParams.get("contactId"), "the one-shot id has left the URL").toBeNull();
+      await expect(page, "the one-shot id has left the URL").toHaveURL((u) => u.searchParams.get("contactId") === null);
     });
 
     await test.step("3 of the catalog item: the quote created is the captured customer's", async () => {

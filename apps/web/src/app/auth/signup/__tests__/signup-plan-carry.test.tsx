@@ -40,6 +40,7 @@ vi.mock("next/navigation", () => ({
 import AuthSignup from "../page";
 import PricingPage from "../../../pricing/page";
 import { signUpThrough } from "./signup-flow";
+import { PLANS } from "../../../../../../server/src/modules/subscriptions/plans";
 
 const KEY = "kf_signup_choice";
 const LINE = /^Plan picked on the pricing page: /;
@@ -82,7 +83,8 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the plan and currency picked on /pric
 
   it("SPC-03 RED-BEFORE: ?plan=KEYFLOW&currency=TTD is said, and kept once the sign-up succeeds", async () => {
     const flow = await signUpThrough("plan=KEYFLOW&currency=TTD", "grace@example.test", setQuery);
-    expect(screen.getByText("Plan picked on the pricing page: KeyFlow, in TTD.")).toBeInTheDocument();
+    // PLAN-TABLE round 2 (review PTW-3): the KEYFLOW tier is "KEY Assistant" (D-161), the name /pricing gives it.
+    expect(screen.getByText("Plan picked on the pricing page: KEY Assistant, in TTD.")).toBeInTheDocument();
     await flow.submit();
     expect(kept()).toEqual({ plan: "KEYFLOW", currency: "TTD", email: "grace@example.test" });
   });
@@ -145,5 +147,17 @@ describe("SWP-PUBLIC-SITE-MINOR (BUG-076): the plan and currency picked on /pric
     await flow.submit();
     expect(screen.getByText("Check your inbox")).toBeInTheDocument();
     expect(screen.queryByText(LINE)).toBeNull();
+  });
+});
+
+/**
+ * PLAN-TABLE round 2 (review PTW-3, D-161): the sign-up page names the plan
+ * picked on /pricing with the plan table's own name, the one the pricing card
+ * the visitor just clicked carries, not a hand-typed one ("KeyFlow").
+ */
+describe("PLAN-TABLE web: sign-up names the picked plan as the plan table does", () => {
+  it.each(["FLOW", "KEYFLOW"] as const)("SPC-10 RED-BEFORE: ?plan=%s is said with the plan table's name", async (plan) => {
+    openSignup(`plan=${plan}&currency=TTD`);
+    expect(await screen.findByText(`Plan picked on the pricing page: ${PLANS[plan].name}, in TTD.`)).toBeInTheDocument();
   });
 });

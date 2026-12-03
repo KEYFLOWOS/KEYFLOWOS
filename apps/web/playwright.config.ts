@@ -1,4 +1,4 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig, devices, type ReporterDescription } from "@playwright/test";
 import {
   JOURNEYS_DIR,
   JOURNEY_TEST_MATCH,
@@ -26,6 +26,18 @@ const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
  * --project=phone --project=desktop.
  */
 const LIVE = process.env.E2E_LIVE === "1";
+
+/**
+ * JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS G1): with E2E_JSON_REPORT set (the
+ * e2e-live journeys step sets it), the run also writes a Playwright JSON
+ * report there: the per-step results that
+ * scripts/agent-memory/journey-census.mjs records into the committed census.
+ * The github and list reporters are unchanged.
+ */
+const JSON_REPORT = process.env.E2E_JSON_REPORT?.trim() || undefined;
+const REPORTERS: ReporterDescription[] = process.env.CI ? [["github"], ["list"]] : [["list"]];
+if (JSON_REPORT) REPORTERS.push(["json", { outputFile: JSON_REPORT }]);
+
 const API_URL = process.env.E2E_API_URL ?? "http://localhost:3001";
 
 /**
@@ -99,7 +111,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: process.env.CI ? [["github"], ["list"]] : [["list"]],
+  reporter: REPORTERS,
   use: {
     baseURL: BASE_URL,
     // The live run keeps its trace whether it passes or fails: it is the
