@@ -10,7 +10,13 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { tenantBindingOf, type ExecutionSurface } from '../key-autonomy/action-boundary/control-clearance';
 import type { KeyToolSight } from '../ai/key-tool-sight';
-import { contactRouteText, memberlessHandoffOffered, readBusinessContactRoute } from '../ai/memberless-handoff';
+import {
+  MEMBERLESS_HANDOFF_TOOL,
+  memberlessHandoffOffered,
+  phoneNoHandoffNextStep,
+  readBusinessContactRoute,
+} from '../ai/memberless-handoff';
+import { isBoundaryCapability } from '../key-autonomy/action-boundary/action-envelope';
 
 const STREAM_PATH = '/api/v1/cortex/phone/stream';
 
@@ -186,18 +192,18 @@ interface CallContext {
   /** KEY-TOOL-DOMAIN-HIDE: the business's tool sight, resolved once for the call and carried into dispatch. */
   toolSight?: KeyToolSight;
   /**
-   * KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01): set when the sight refuses the hand-off. Nothing a human will see is
-   * recorded from this call, so the model is told to give the caller this (the business's own contact route)
-   * instead of promising a call-back.
+   * KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01): set when this call cannot hand off (the sight or the boundary refuses
+   * the hand-off). Nothing a human will see is recorded from this call, so the model is told this sentence (the
+   * business's own contact route, or that no one can be notified) instead of promising a call-back.
    */
-  noHandoffRoute?: string;
+  noHandoffNext?: string;
 }
 
 /** What one call's realtime session is opened with, and what the call context carries for dispatch. */
 interface ReceptionistSession {
   instructions: string;
   tools: RealtimeToolDef[];
-  ctx: Pick<CallContext, 'toolSight' | 'noHandoffRoute'>;
+  ctx: Pick<CallContext, 'toolSight' | 'noHandoffNext'>;
 }
 
 /**
@@ -390,28 +396,35 @@ export class PhoneVoiceService implements OnModuleInit {
 
   /**
    * KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01; memberless-handoff.ts): the menu and the instructions are built from
-   * the business's tool sight, so neither names a tool the sight refuses. Without the hand-off the receptionist
-   * takes no message as a ticket and promises no call-back; it gives the business's own contact route.
+   * the business's tool sight and from what the action boundary admits on this surface, so neither names a tool
+   * that cannot run here. The hand-off is possible only when the sight admits helpdesk_create_ticket AND the
+   * boundary admits it on PHONE_STREAM (it refuses every capability on an untrusted-tenant surface; on main too, so
+   * main's "take a message as a support ticket" and "the team will call back" were already untrue). Without the
+   * hand-off the receptionist takes no message as a ticket and promises no call-back; it gives the business's own
+   * contact route, or with none says no one can be notified from this call.
    */
   private async receptionistSession(businessId: string): Promise<ReceptionistSession> {
     const toolSight = await this.flow.toolSightFor(businessId);
-    const handoff = memberlessHandoffOffered(toolSight);
-    const noHandoffRoute = handoff ? undefined : contactRouteText(await readBusinessContactRoute(this.prisma, businessId));
+    const boundaryAdmitsHandoff = !(isBoundaryCapability(MEMBERLESS_HANDOFF_TOOL) && tenantBindingOf(PHONE_SURFACE) === 'untrusted');
+    const handoff = memberlessHandoffOffered(toolSight) && boundaryAdmitsHandoff;
+    const noHandoffNext = handoff ? undefined : phoneNoHandoffNextStep(await readBusinessContactRoute(this.prisma, businessId));
     return {
-      instructions: await this.buildInstructions(businessId, noHandoffRoute),
-      tools: RECEPTIONIST_TOOLS.filter((tool) => toolSight.offered(tool.name)),
-      ctx: { toolSight, noHandoffRoute },
+      instructions: await this.buildInstructions(businessId, noHandoffNext),
+      tools: RECEPTIONIST_TOOLS.filter(
+        (tool) => toolSight.offered(tool.name) && (tool.name !== MEMBERLESS_HANDOFF_TOOL || handoff),
+      ),
+      ctx: { toolSight, noHandoffNext },
     };
   }
 
   /** What the model is told to say when nothing was done: a call-back only when a hand-off is possible. */
-  private static nothingDoneNext(ctx: Pick<CallContext, 'noHandoffRoute'>, withHandoff: string): string {
-    return ctx.noHandoffRoute === undefined
+  private static nothingDoneNext(ctx: Pick<CallContext, 'noHandoffNext'>, withHandoff: string): string {
+    return ctx.noHandoffNext === undefined
       ? withHandoff
-      : `Do not say the team will call back: no one is notified from this call. Tell the caller to ${ctx.noHandoffRoute}.`;
+      : `Do not say the team will call back: no one is notified from this call. ${ctx.noHandoffNext}`;
   }
 
-  private async buildInstructions(businessId: string, noHandoffRoute?: string): Promise<string> {
+  private async buildInstructions(businessId: string, noHandoffNext?: string): Promise<string> {
     let businessName = 'the business';
     let extra = '';
     try {
@@ -431,14 +444,14 @@ export class PhoneVoiceService implements OnModuleInit {
     return [
       `You are KEY, the friendly AI receptionist for ${businessName}.${extra}`,
       'You are on a live phone call: keep replies SHORT (1-2 sentences), natural, and warm — this is spoken conversation, not text.',
-      ...(noHandoffRoute === undefined
+      ...(noHandoffNext === undefined
         ? [
             'Answer questions about the business, offer to book appointments (check conflicts first, then book), or take a detailed message as a support ticket.',
             'If you cannot help with something, say you will have the team call back.',
           ]
         : [
             'Answer questions about the business or offer to book appointments (check conflicts first, then book).',
-            `If you cannot help with something, tell the caller to ${noHandoffRoute}. No one is notified from this call, so never say the team will call back.`,
+            `If you cannot help with something, never say the team will call back: no one is notified from this call. ${noHandoffNext}`,
           ]),
       'Never make up business facts you do not know. Ask the caller to repeat if audio is unclear.',
     ].join(' ');

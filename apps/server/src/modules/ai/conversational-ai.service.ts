@@ -22,7 +22,7 @@ import {
   memberlessHandoffOffered,
   memberlessKeyToolNamesFor,
   noHandoffReply,
-  promisesHumanFollowUp,
+  withoutFollowUpPromises,
   readBusinessContactRoute,
   type BusinessContactRoute,
 } from './memberless-handoff';
@@ -226,12 +226,12 @@ export class ConversationalAIService {
   }
 
   /**
-   * The reply the customer sees. With no hand-off nothing a human will see is recorded, so a reply that promises a
-   * follow-up is replaced by one that gives the business's own contact route.
+   * The reply the customer sees. With no hand-off nothing a human will see is recorded, so each sentence that
+   * promises a follow-up is removed, the rest of the reply kept, and the business's own contact route appended. A
+   * reply that promises nothing (a booking confirmation, "follow up with us at ...") is left exactly as written.
    */
   private honestReply(reply: string, turn: InboundTurnSight): string {
-    if (turn.handoff || !promisesHumanFollowUp(reply)) return reply;
-    return noHandoffReply(turn.contactRoute ?? {});
+    return turn.handoff ? reply : withoutFollowUpPromises(reply, turn.contactRoute);
   }
 
   private async analyzeMessage(
@@ -271,10 +271,13 @@ export class ConversationalAIService {
     // KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01): the tools the model may name are the allowlist as this business's
     // sight offers it, and the hand-off (its rule and its example) only when the sight admits it.
     const toolNames = memberlessKeyToolNamesFor(turn.toolSight);
-    const route = contactRouteText(turn.contactRoute ?? {});
+    const route = contactRouteText(turn.contactRoute);
+    const forAPerson = route
+      ? `tell them to ${route}`
+      : "tell them you can't pass the conversation on from here and suggest another of the business's channels";
     const handoffRule = turn.handoff
       ? ''
-      : `\n8. No one on the team is notified from this conversation. Never say that the team, a person or anyone will get back to, call, contact or follow up with the customer. When the customer needs a person, tell them to ${route}.`;
+      : `\n8. No one on the team is notified from this conversation. Never say that the team, a person or anyone will get back to, call, contact or follow up with the customer. When the customer needs a person, ${forAPerson}.`;
     const exampleAction = turn.handoff
       ? `{ "action": "hand_off", "toolName": "${MEMBERLESS_HANDOFF_TOOL}", "description": "...", "payload": { "title": "..." }, "confidence": 0.9, "requiresConfirmation": false }`
       : toolNames.includes('crm_create_contact')
@@ -484,7 +487,7 @@ SERVICES: ${services.map((s) => `${s.name} (${s.price})`).join(', ')}`;
     // KEY-TOOL-DOMAIN-HIDE (OQ-RND-I-01): with no hand-off, the fallback gives the contact route, not a promise.
     const reply = turn.handoff
       ? `Thank you for reaching out. We've received your message and will respond shortly.\n\n— ${ctx.channel} AI Assistant`
-      : `${noHandoffReply(turn.contactRoute ?? {})}\n\n— ${ctx.channel} AI Assistant`;
+      : `${noHandoffReply(turn.contactRoute)}\n\n— ${ctx.channel} AI Assistant`;
     return {
       reply,
       sentiment: 'neutral',
