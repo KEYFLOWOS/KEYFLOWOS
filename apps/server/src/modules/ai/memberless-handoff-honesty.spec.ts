@@ -106,6 +106,10 @@ const HONEST = [
   "I've passed the date to the calendar.",
   'Expect a reply from our automated system within a minute.',
   "You'll hear from our booking system by SMS confirmation.",
+  // Part F (F2): an automated sender's own clause stays honest once only its subject, verb and "you" are set aside.
+  'Our system will email you a confirmation shortly.',
+  'Our automated system is going to call you back to confirm.',
+  'The booking app will text you a reminder the day before.',
 ];
 
 /** Promises of a follow-up nobody will be told to make. Removed, the rest of the reply kept, the route appended. */
@@ -150,6 +154,16 @@ const PROMISES = [
   'Our app team will call you.',
   'Someone will call you about the booking app.',
   'The system admin will call you back.',
+  // Part F (F2): a person's promise in the same sentence as an automated sender's clause.
+  'Our system will send you a confirmation and our team will call you to confirm the time.',
+  'Our booking system will email you and our manager will call you.',
+  'The booking app will text you a link, then someone will call you.',
+  'Our system will log this and a member of staff will get back to you.',
+  "The app will notify you, and we'll call you back.",
+  'Our system will text you; the team will call you.',
+  // Part F (F2): the automated noun must end the noun phrase ("our app support team" is people).
+  'Expect a call from our app support team.',
+  'Expect a call from the system administrator.',
 ];
 
 /** What is appended for ROUTE. */
@@ -197,6 +211,13 @@ const EXACT: Array<[string, string]> = [
   ["Visit us at No. 12 Main St. We'll call you back.", `Visit us at No. 12 Main St.\n\n${NEXT}`],
   ["We close at 5 p.m. We'll call you back tomorrow.", `We close at 5 p.m.\n\n${NEXT}`],
   ["Prices start at $40.\nWe'll call you back.\nThanks for your patience.", `Prices start at $40.\nThanks for your patience.\n\n${NEXT}`],
+  // Part F (F3): a CRLF reply keeps its line ending on the edited line and around the route.
+  ["Hi,\r\nThanks! We'll call you back.\r\nAna", `Hi,\r\nThanks!\r\nAna\r\n\r\n${NEXT}`],
+  // Part F (F2): the person's promise after an automated sender's clause goes; the reply's other lines stay.
+  [
+    'Booked for Tuesday at 3pm.\nOur system will send you a confirmation and our team will call you to confirm the time.',
+    `Booked for Tuesday at 3pm.\n\n${NEXT}`,
+  ],
 ];
 
 describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no hand-off the business cannot take', () => {
