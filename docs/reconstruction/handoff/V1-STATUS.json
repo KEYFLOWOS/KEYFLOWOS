@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "7d857607ee344c3f9d91392d0c68d8a4d230633a",
-  "main_commit_date": "2026-12-03T14:01:42Z",
+  "main_sha": "763a9db15d6ae4274bf5de9c1ace4e6ac1937ab9",
+  "main_commit_date": "2026-12-03T12:54:27-04:00",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -49,14 +49,14 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 276,
-    "points": 406,
-    "pct_by_points": 71.2
+    "packets": 280,
+    "points": 413,
+    "pct_by_points": 72.4
    },
    "in-progress": {
-    "packets": 21,
-    "points": 35,
-    "pct_by_points": 6.1
+    "packets": 17,
+    "points": 28,
+    "pct_by_points": 4.9
    },
    "todo": {
     "packets": 99,
@@ -90,20 +90,20 @@
     "total": 149
    },
    "4": {
-    "done": 40,
-    "in-progress": 4,
+    "done": 41,
+    "in-progress": 3,
     "todo": 9,
     "total": 53
    },
    "5": {
-    "done": 62,
-    "in-progress": 9,
+    "done": 64,
+    "in-progress": 7,
     "todo": 21,
     "total": 92
    },
    "6": {
-    "done": 27,
-    "in-progress": 6,
+    "done": 28,
+    "in-progress": 5,
     "todo": 7,
     "total": 40
    },
@@ -128,31 +128,29 @@
     "total": 87
    },
    "launch": {
-    "done": 186,
-    "in-progress": 20,
+    "done": 189,
+    "in-progress": 17,
     "todo": 49,
     "total": 255
    },
    "follow-on": {
-    "done": 3,
-    "in-progress": 1,
+    "done": 4,
+    "in-progress": 0,
     "todo": 50,
     "total": 54
    }
   },
   "by_derivation": {
    "prior-status-file": 54,
-   "code-commit-subject+verified": 123,
+   "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 102,
-   "code-commit-subject+journey-red(stale-run)": 3,
+   "code-commit-subject": 5,
    "code-commit-one-side+verified+journey-red": 1,
    "prior-status-file+partial": 1,
    "compacted-commit+journey-red": 1,
-   "code-commit-subject+verified+journey-red": 1,
    "code-commit-subject+partial": 5,
    "code-commit-one-side+partial": 9,
-   "code-commit-subject": 2,
    "no-evidence": 64,
    "compacted-tests-only": 2
   },
@@ -163,15 +161,14 @@
    "SWP-STORE-PUBLIC-POLISH",
    "KEY-TOOL-DOMAIN-HIDE"
   ],
-  "todo_with_dependencies_met": 60,
-  "todo_with_dependencies_met_launch": 25,
+  "todo_with_dependencies_met": 62,
+  "todo_with_dependencies_met_launch": 27,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
  },
  "critical_path": {
   "plan_recorded_remaining": [
    "CLAIM-LOOP",
-   "TODAY-AGGREGATE",
    "DEMO-PREVIEW",
    "HARNESS-REMOVAL",
    "NAV-B-HIDE",
@@ -187,7 +184,7 @@
   "longest_remaining_depends_on_chain": {
    "weight": 20,
    "chain": [
-    "SWP-CALENDAR-TRUTH",
+    "HARNESS-REMOVAL",
     "NAV-B-HIDE",
     "NAV-B-HIDE-2",
     "NAV-B-LINKS",
@@ -208,7 +205,7 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 33,
+   "unblocks": 30,
    "ready_since": "2026-11-26T04:11:16Z",
    "stalled": false
   },
@@ -222,6 +219,30 @@
    "on_critical_path": false,
    "unblocks": 10,
    "ready_since": null,
+   "stalled": false
+  },
+  {
+   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "step": 5,
+   "priority": "P3",
+   "size": "S",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 10,
+   "ready_since": "2026-12-03T09:10:37Z",
+   "stalled": false
+  },
+  {
+   "id": "KEY-PASTE-BOX",
+   "step": 5,
+   "priority": "P1",
+   "size": "M",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 9,
+   "ready_since": "2026-12-02T19:09:04Z",
    "stalled": false
   },
   {
@@ -930,7 +951,7 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 33,
+   "unblocks": 30,
    "ready_since": "2026-11-26T04:11:16Z",
    "stalled": false
   },
@@ -944,6 +965,30 @@
    "on_critical_path": false,
    "unblocks": 10,
    "ready_since": null,
+   "stalled": false
+  },
+  {
+   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "step": 5,
+   "priority": "P3",
+   "size": "S",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 10,
+   "ready_since": "2026-12-03T09:10:37Z",
+   "stalled": false
+  },
+  {
+   "id": "KEY-PASTE-BOX",
+   "step": 5,
+   "priority": "P1",
+   "size": "M",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 9,
+   "ready_since": "2026-12-02T19:09:04Z",
    "stalled": false
   },
   {
@@ -2474,21 +2519,18 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+journey-red(stale-run)",
+   "status": "done",
+   "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
     "320cf8b6"
-   ],
-   "journey_red": [
-    "E2"
    ],
    "depends_on": [
     "SWP-INV-REFUND-UI",
     "DECIMALS-SERVER"
    ],
    "title": "Invoice and quote forms accept part quantities (2 decimals) on non-stock lines and say plainly that stock lines take whole units",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "NAV-A2",
@@ -3125,15 +3167,11 @@
    "size": "L",
    "lane": "server",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+verified+journey-red",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "75161a8c"
-   ],
-   "journey_red": [
-    "I3",
-    "I4"
    ],
    "depends_on": [
     "SWP-FIN-CASH-SOURCES",
@@ -3142,7 +3180,7 @@
     "CLAIM-LOOP"
    ],
    "title": "One server read for Today: Needs you, Today's list, Pulse and Get set up, filtered per member (D-96) with Pulse gated on revenue:read (D-57)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "DEMO-PREVIEW",
@@ -3162,7 +3200,7 @@
     "W11-OWNER-HELPER-REST"
    ],
    "title": "Onboarding stops seeding a demo contact and DRAFT invoice; the checklist shows a sample as a preview instead",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "CLAIM-LOOP",
@@ -3289,7 +3327,7 @@
     "DECIMALS-WEB"
    ],
    "title": "KEY where the work is: 'Paste the customer's message' on New quote, New invoice and New booking; 'Draft reminder' on overdue rows; every form still works with KEY off",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWP-CONTACT-DETAIL",
@@ -3419,25 +3457,17 @@
    "size": "M",
    "lane": "web",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+journey-red(stale-run)",
+   "status": "done",
+   "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
     "59525b07"
-   ],
-   "journey_red": [
-    "F6",
-    "F7a",
-    "F7b",
-    "F7c",
-    "F7d",
-    "F7e"
    ],
    "depends_on": [
     "W11-WEB-INVENTORY-REFUSALS"
    ],
    "title": "Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "W11-WEB-ACTION-DETAIL-WRAP",
@@ -3454,7 +3484,7 @@
     "SWP-CALENDAR-TRUTH"
    ],
    "title": "Let the LOW_RUNWAY action detail wrap at phone width in the Money ActionList",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWP-SHELL-MINOR",
@@ -3627,23 +3657,18 @@
    "size": "S",
    "lane": "web",
    "track": "follow-on",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+journey-red(stale-run)",
+   "status": "done",
+   "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
     "796d9e58",
     "66bd85f2"
    ],
-   "journey_red": [
-    "G1",
-    "G3",
-    "G8"
-   ],
    "depends_on": [
     "W11-STOREFRONT-PAYPAL-LIST"
    ],
    "title": "Public store: readable cart, quantity capped at stock, offline store says temporarily unavailable",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "HARNESS-REMOVAL",
