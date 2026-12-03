@@ -1825,6 +1825,11 @@
       "prefix": "v92z_",
       "owner": "apps/server/test/booking-forfeit-event.integration.test.ts",
       "packet": "V1-92 (FU-L-088 BOOKING-FORFEIT-EVENT, SEC-GJ-2)"
+    },
+    {
+      "prefix": "v92e_",
+      "owner": "apps/server/test/invoice-receipt-link.integration.test.ts",
+      "packet": "V1-92 (V1-INVOICE-SHARE-DOORS, FU-L-062, journey E7 receipt link)"
     }
   ],
   "pendingRenames": [],

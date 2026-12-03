@@ -10,6 +10,11 @@
  * the server's token link (the one Copy payment link copies), the chat opens for the WhatsApp number the business saved
  * on the customer, and a phone-only customer gets the one-time confirm step (FU-WA-CONTACT-PHONE, D-153, D-221).
  *
+ * Journey E7 (RND-D 3.8, lane both): a PAID invoice offers the customer its receipt link, 'Copy receipt link' and
+ * 'Share receipt via WhatsApp' (the same share), on PAID only. The token comes from POST .../receipt-link (the
+ * invoice's newest live link, else one made for it; the server refuses every other status), so /public/invoice/<token>
+ * opens the receipt. Copy payment link and the pay share stay hidden on PAID (D-256).
+ *
  * The page is mounted as the route renders it with its data doors (@/lib/client) stubbed. Cases tagged RED-BEFORE
  * fail on the packet's base (5fb7c68ed); CONTROL cases pass on both.
  */
@@ -20,6 +25,7 @@ import type { Invoice } from "@/lib/client";
 
 const getInvoice = vi.hoisted(() => vi.fn());
 const createInvoicePaymentLink = vi.hoisted(() => vi.fn());
+const createInvoiceReceiptLink = vi.hoisted(() => vi.fn());
 const fetchContactDetail = vi.hoisted(() => vi.fn());
 
 vi.mock("sonner", () => ({
@@ -51,6 +57,7 @@ vi.mock("@/lib/client", async (importOriginal) => {
     getInvoiceTimeline: async () => ({ data: { entries: [] }, error: null }),
     listInvoicePayments: async () => ({ data: { payments: [], paidAmount: 0, remaining: 300, invoiceTotal: 300 }, error: null }),
     createInvoicePaymentLink: (...args: unknown[]) => createInvoicePaymentLink(...args),
+    createInvoiceReceiptLink: (...args: unknown[]) => createInvoiceReceiptLink(...args),
     fetchContactDetail: (...args: unknown[]) => fetchContactDetail(...args),
   };
 });
@@ -61,6 +68,7 @@ import InvoiceDetailPage from "../[id]/page";
 const BIZ = "biz_isd";
 const INV = "inv_isd";
 const TOKEN = "tok_isd_0123456789abcdef";
+const RECEIPT_TOKEN = "tok_isd_receipt_0123456789";
 const PAYABLE = ["SENT", "OVERDUE", "PARTIALLY_PAID", "PARTIALLY_CREDITED"] as const;
 const NON_PAYABLE = ["DRAFT", "PENDING", "PAID", "VOID", "FAILED", "FULLY_CREDITED"] as const;
 
@@ -102,17 +110,26 @@ function sidebarActions(): HTMLElement {
   return screen.getByRole("heading", { name: "Actions", level: 3 }).parentElement as HTMLElement;
 }
 
+/** The pay share (the invoice's pay link); the receipt share is its own door (E7). */
 function whatsAppDoors(scope: Pick<typeof screen, "queryAllByRole"> = screen) {
-  return scope.queryAllByRole("button", { name: /whatsapp/i });
+  return scope.queryAllByRole("button", { name: /^share via whatsapp$/i });
+}
+
+function receiptDoors(scope: Pick<typeof screen, "queryAllByRole"> = screen) {
+  return {
+    copy: scope.queryAllByRole("button", { name: /^copy receipt link$/i }),
+    whatsApp: scope.queryAllByRole("button", { name: /^share receipt via whatsapp$/i }),
+  };
 }
 
 let windowOpen: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
-  for (const fn of [getInvoice, createInvoicePaymentLink, fetchContactDetail]) fn.mockReset();
+  for (const fn of [getInvoice, createInvoicePaymentLink, createInvoiceReceiptLink, fetchContactDetail]) fn.mockReset();
   vi.mocked(toast.error).mockReset();
   vi.mocked(toast.success).mockReset();
   createInvoicePaymentLink.mockResolvedValue({ data: { id: "pl_1", token: TOKEN, expiresAt: null }, error: null });
+  createInvoiceReceiptLink.mockResolvedValue({ data: { token: RECEIPT_TOKEN, expiresAt: null }, error: null });
   fetchContactDetail.mockResolvedValue(customer({ whatsappNumber: "+18687550145" }));
   windowOpen = vi.fn(() => null);
   window.open = windowOpen as unknown as typeof window.open;
@@ -197,6 +214,77 @@ describe("V1-INVOICE-SHARE-DOORS (journey E6): WhatsApp on the invoice page, und
 
     fireEvent.click(within(sidebarActions()).getByRole("button", { name: /whatsapp/i }));
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    expect(windowOpen).not.toHaveBeenCalled();
+  });
+});
+
+describe("V1-INVOICE-SHARE-DOORS (journey E7): a PAID invoice offers the customer its receipt link", () => {
+  it("RED-BEFORE: a PAID invoice offers Copy receipt link and Share receipt via WhatsApp (sidebar and More menu), and no pay door (D-256)", async () => {
+    await mountDetail("PAID");
+    const sidebar = sidebarActions();
+    // RED-BEFORE: no customer link at all on a PAID invoice.
+    expect(receiptDoors(within(sidebar)).copy).toHaveLength(1);
+    expect(receiptDoors(within(sidebar)).whatsApp).toHaveLength(1);
+    expect(receiptDoors().copy).toHaveLength(2);
+    expect(receiptDoors().whatsApp).toHaveLength(2);
+    // The receipt doors come first in the sidebar, Copy before WhatsApp (journey E7 takes the first match).
+    const names = within(sidebar).getAllByRole("button").map((b) => b.textContent?.trim());
+    expect(names.indexOf("Copy receipt link")).toBeLessThan(names.indexOf("Share receipt via WhatsApp"));
+    expect(screen.queryAllByRole("button", { name: /copy payment link/i })).toHaveLength(0);
+    expect(whatsAppDoors()).toHaveLength(0);
+    expect(createInvoiceReceiptLink).not.toHaveBeenCalled();
+  });
+
+  it("PIN: the receipt doors are on PAID only", async () => {
+    for (const status of [...PAYABLE, ...NON_PAYABLE.filter((s) => s !== "PAID")]) {
+      await mountDetail(status);
+      expect(receiptDoors().copy, `${status}: no Copy receipt link`).toHaveLength(0);
+      expect(receiptDoors().whatsApp, `${status}: no Share receipt via WhatsApp`).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("RED-BEFORE: Copy receipt link copies /public/invoice/<token> from the receipt-link route, never the pay-link route", async () => {
+    const writeText = vi.fn(async (_text: string) => {});
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    await mountDetail("PAID");
+
+    fireEvent.click(within(sidebarActions()).getByRole("button", { name: /^copy receipt link$/i }));
+
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+    expect(writeText.mock.calls[0]![0]).toBe(`${window.location.origin}/public/invoice/${RECEIPT_TOKEN}`);
+    expect(createInvoiceReceiptLink).toHaveBeenCalledWith(BIZ, INV);
+    expect(createInvoicePaymentLink).not.toHaveBeenCalled();
+  });
+
+  it("RED-BEFORE: Share receipt via WhatsApp opens the chat with the saved number and the receipt link, through the same share", async () => {
+    await mountDetail("PAID");
+
+    fireEvent.click(within(sidebarActions()).getByRole("button", { name: /^share receipt via whatsapp$/i }));
+
+    await waitFor(() => expect(windowOpen).toHaveBeenCalledTimes(1));
+    const target = new URL(windowOpen.mock.calls[0]![0] as string);
+    expect(target.host).toBe("wa.me");
+    expect(target.pathname).toBe("/18687550145");
+    const text = target.searchParams.get("text") ?? "";
+    expect(text).toContain(`${window.location.origin}/public/invoice/${RECEIPT_TOKEN}`);
+    expect(text).toMatch(/receipt/i);
+    expect(text).toContain("INV-ISD");
+    expect(fetchContactDetail).toHaveBeenCalledWith("ct_rena", BIZ);
+    expect(createInvoicePaymentLink).not.toHaveBeenCalled();
+  });
+
+  it("RED-BEFORE: a receipt link the server refuses copies nothing, opens nothing, and says so", async () => {
+    const writeText = vi.fn(async (_text: string) => {});
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    createInvoiceReceiptLink.mockResolvedValue({ data: null, error: "A receipt link is only issued for a paid invoice; this invoice is SENT" });
+    await mountDetail("PAID");
+
+    fireEvent.click(within(sidebarActions()).getByRole("button", { name: /^copy receipt link$/i }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
+    fireEvent.click(within(sidebarActions()).getByRole("button", { name: /^share receipt via whatsapp$/i }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(2));
+    expect(writeText).not.toHaveBeenCalled();
     expect(windowOpen).not.toHaveBeenCalled();
   });
 });
