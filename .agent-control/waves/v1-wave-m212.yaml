@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-wave-m212"
+reviewed_head: "1e3100ccb1661b0dcb33fa11847b5ea4e3175543"
+control_room_issue: 273
+packets:
+  - "V1-FU-PIPE-WAVE-RECORD-PER-FILE"
+return_comments:
+  - 7364501273
+reviews:
+  - reviewer_id: "claude-wave-m212-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "1e3100ccb1661b0dcb33fa11847b5ea4e3175543"
+  - reviewer_id: "claude-wave-m212-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "1e3100ccb1661b0dcb33fa11847b5ea4e3175543"
