@@ -2,12 +2,13 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "c6c45cc5c667ecdf8b0fbb0681aed513ee3dcf7a",
-  "main_commit_date": "2026-12-02T18:48:56Z",
+  "main_sha": "f81540a4d112ab588559669fe1d519d937f59ed4",
+  "main_commit_date": "2026-12-03T08:02:13Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
    "docs/reconstruction/handoff/V1-VERIFICATION.json",
+   "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
    "git log fa4eb1f3^..main (commits, bodies & changed files)"
   ],
   "how_status_is_derived": {
@@ -21,6 +22,7 @@
    "code-commit-one-side": "in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.",
    "code-commit-one-side+verified": "done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.",
    "code-commit-one-side+partial": "in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.",
+   "no-evidence+partial": "in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.",
    "code-commit-subject+verified": "done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.",
    "code-commit-subject+moot": "done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.",
    "code-commit-subject+partial": "in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.",
@@ -28,7 +30,10 @@
    "unmerged-branch": "in-progress: only with --with-branches (never in the committed file). origin/pkt/V1-<ID> exists in this clone and no done evidence is on main. UNCERTAIN: depends on which branches this clone has fetched; a stale branch also counts.",
    "prior-status-file(in-progress)": "in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.",
    "prior-status-file(wave-2b)": "in-progress: the prior file said \"wave-2b\" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.",
-   "no-evidence": "todo: the packet was added to the plan after the prior status file and no un-reverted tree-backed fix or feat commit on main names it (docs and test commits may)."
+   "no-evidence": "todo: the packet was added to the plan after the prior status file and no un-reverted tree-backed fix or feat commit on main names it (docs and test commits may).",
+   "journey-red": "in-progress, as the suffix \"+journey-red\" on any done derivation: the packet owns a journey step that JOURNEY-STEP-CENSUS.json records red at the latest recorded e2e-live run on main (journey_red lists the steps). Certain. G1 of RND-D-V1-JOURNEYS; the census is committed, never fetched.",
+   "journey-red(stale-run)": "in-progress, as the suffix \"+journey-red(stale-run)\": as journey-red, but a commit the done evidence names landed after the recorded run (or the run's commit is not in this clone), so the run did not test it. UNCERTAIN: record a newer run on main before fixing code.",
+   "journey-unproven": "done, as the suffix \"+journey-unproven\": the packet owns a journey step the census records not-run or unrecorded, so no run shows it green. UNCERTAIN (journey_unproven lists the steps)."
   },
   "limits": [
    "Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.",
@@ -42,19 +47,19 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 277,
-    "points": 411,
-    "pct_by_points": 72
+    "packets": 276,
+    "points": 406,
+    "pct_by_points": 71.2
    },
    "in-progress": {
-    "packets": 14,
-    "points": 21,
-    "pct_by_points": 3.7
+    "packets": 19,
+    "points": 32,
+    "pct_by_points": 5.6
    },
    "todo": {
-    "packets": 105,
-    "points": 138.5,
-    "pct_by_points": 24.3
+    "packets": 101,
+    "points": 132.5,
+    "pct_by_points": 23.2
    }
   },
   "by_step": {
@@ -83,15 +88,15 @@
     "total": 149
    },
    "4": {
-    "done": 42,
-    "in-progress": 0,
-    "todo": 11,
+    "done": 40,
+    "in-progress": 4,
+    "todo": 9,
     "total": 53
    },
    "5": {
     "done": 62,
-    "in-progress": 7,
-    "todo": 23,
+    "in-progress": 8,
+    "todo": 22,
     "total": 92
    },
    "6": {
@@ -101,9 +106,9 @@
     "total": 40
    },
    "7": {
-    "done": 15,
+    "done": 16,
     "in-progress": 1,
-    "todo": 18,
+    "todo": 17,
     "total": 34
    },
    "8": {
@@ -121,9 +126,9 @@
     "total": 87
    },
    "launch": {
-    "done": 187,
-    "in-progress": 14,
-    "todo": 54,
+    "done": 186,
+    "in-progress": 19,
+    "todo": 50,
     "total": 255
    },
    "follow-on": {
@@ -134,25 +139,35 @@
    }
   },
   "by_derivation": {
-   "prior-status-file": 60,
-   "code-commit-subject+verified": 124,
+   "prior-status-file": 56,
+   "code-commit-subject+verified": 123,
    "prior-status-file+wave-2b-commit": 28,
-   "compacted-commit": 103,
-   "code-commit-one-side+verified": 1,
+   "compacted-commit": 102,
+   "code-commit-subject+journey-red(stale-run)": 1,
+   "code-commit-one-side+verified+journey-red": 1,
+   "prior-status-file+partial": 1,
+   "compacted-commit+journey-red": 1,
+   "code-commit-subject+verified+journey-red": 1,
    "code-commit-subject+partial": 5,
    "code-commit-one-side+partial": 9,
+   "code-commit-subject": 2,
    "no-evidence": 64,
    "compacted-tests-only": 2
   },
-  "uncertain": [],
-  "todo_with_dependencies_met": 64,
-  "todo_with_dependencies_met_launch": 27,
+  "uncertain": [
+   "DECIMALS-WEB",
+   "W11-WEB-INVENTORY-REFUSALS",
+   "KEY-TOOL-DOMAIN-HIDE"
+  ],
+  "todo_with_dependencies_met": 62,
+  "todo_with_dependencies_met_launch": 26,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
  },
  "critical_path": {
   "plan_recorded_remaining": [
    "CLAIM-LOOP",
+   "TODAY-AGGREGATE",
    "DEMO-PREVIEW",
    "HARNESS-REMOVAL",
    "NAV-B-HIDE",
@@ -166,9 +181,8 @@
   ],
   "plan_recorded_total": 34,
   "longest_remaining_depends_on_chain": {
-   "weight": 21,
+   "weight": 20,
    "chain": [
-    "W11-WEB-INVENTORY-REFUSALS",
     "SWP-CALENDAR-TRUTH",
     "NAV-B-HIDE",
     "NAV-B-HIDE-2",
@@ -195,27 +209,15 @@
    "stalled": false
   },
   {
-   "id": "DECIMALS-SERVER",
-   "step": 4,
-   "priority": "P1",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 28,
-   "ready_since": "2026-11-28T14:38:04Z",
-   "stalled": false
-  },
-  {
-   "id": "W11-WEB-INVENTORY-REFUSALS",
+   "id": "SWP-CALENDAR-TRUTH",
    "step": 5,
-   "priority": "P1",
-   "size": "S",
+   "priority": "P2",
+   "size": "M",
    "lane": "web",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 17,
-   "ready_since": null,
+   "unblocks": 16,
+   "ready_since": "2026-12-02T19:09:03Z",
    "stalled": false
   },
   {
@@ -228,18 +230,6 @@
    "on_critical_path": false,
    "unblocks": 10,
    "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "KEY-TOOL-DOMAIN-HIDE",
-   "step": 7,
-   "priority": "P1",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 8,
-   "ready_since": "2026-11-28T14:38:04Z",
    "stalled": false
   },
   {
@@ -288,18 +278,6 @@
    "on_critical_path": false,
    "unblocks": 5,
    "ready_since": "2026-11-28T05:45:15Z",
-   "stalled": false
-  },
-  {
-   "id": "SWP-STORE-FRAME",
-   "step": 4,
-   "priority": "P1",
-   "size": "S",
-   "lane": "web",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 3,
-   "ready_since": "2026-11-25T15:17:54Z",
    "stalled": false
   },
   {
@@ -577,6 +555,18 @@
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
+  },
+  {
+   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
+   "step": 7,
+   "priority": "P2",
+   "size": "S",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-12-02T23:06:49Z",
+   "stalled": false
   },
   {
    "id": "RR-JOB-TENANT-CONTEXT",
@@ -965,27 +955,15 @@
    "stalled": false
   },
   {
-   "id": "DECIMALS-SERVER",
-   "step": 4,
-   "priority": "P1",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 28,
-   "ready_since": "2026-11-28T14:38:04Z",
-   "stalled": false
-  },
-  {
-   "id": "W11-WEB-INVENTORY-REFUSALS",
+   "id": "SWP-CALENDAR-TRUTH",
    "step": 5,
-   "priority": "P1",
-   "size": "S",
+   "priority": "P2",
+   "size": "M",
    "lane": "web",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 17,
-   "ready_since": null,
+   "unblocks": 16,
+   "ready_since": "2026-12-02T19:09:03Z",
    "stalled": false
   },
   {
@@ -998,18 +976,6 @@
    "on_critical_path": false,
    "unblocks": 10,
    "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "KEY-TOOL-DOMAIN-HIDE",
-   "step": 7,
-   "priority": "P1",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 8,
-   "ready_since": "2026-11-28T14:38:04Z",
    "stalled": false
   },
   {
@@ -1238,6 +1204,18 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": null,
+   "stalled": false
+  },
+  {
+   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
+   "step": 7,
+   "priority": "P2",
+   "size": "S",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-12-02T23:06:49Z",
    "stalled": false
   },
   {
@@ -2528,10 +2506,15 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+journey-red(stale-run)",
+   "uncertain": true,
+   "evidence": [
+    "320cf8b6"
+   ],
+   "journey_red": [
+    "E2"
+   ],
    "depends_on": [
     "SWP-INV-REFUND-UI",
     "DECIMALS-SERVER"
@@ -2662,18 +2645,22 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-one-side+verified",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+verified+journey-red",
    "uncertain": false,
    "evidence": [
     "c184f0cc"
+   ],
+   "journey_red": [
+    "B1",
+    "B3"
    ],
    "depends_on": [
     "NAV-A3",
     "W11-OWNER-HELPER-D11"
    ],
    "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "SWP-STORE-FRAME",
@@ -2692,7 +2679,7 @@
     "NAV-A3"
    ],
    "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "SWP-STORE-OPS-WEB",
@@ -2794,8 +2781,8 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "in-progress",
+   "derived_from": "prior-status-file+partial",
    "uncertain": false,
    "evidence": [],
    "depends_on": [
@@ -2871,17 +2858,21 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "compacted-commit",
+   "status": "in-progress",
+   "derived_from": "compacted-commit+journey-red",
    "uncertain": false,
    "evidence": [
     "6f3d2f9f"
+   ],
+   "journey_red": [
+    "B2",
+    "F4"
    ],
    "depends_on": [
     "SWP-STORE-OVERSELL"
    ],
    "title": "Services can require a deposit (fields persisted and edited); the deposit tip links to the editor",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "W11-GENOME-RECS-DOMAIN",
@@ -3166,11 +3157,15 @@
    "size": "L",
    "lane": "server",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject+verified",
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+verified+journey-red",
    "uncertain": false,
    "evidence": [
     "75161a8c"
+   ],
+   "journey_red": [
+    "I3",
+    "I4"
    ],
    "depends_on": [
     "SWP-FIN-CASH-SOURCES",
@@ -3179,7 +3174,7 @@
     "CLAIM-LOOP"
    ],
    "title": "One server read for Today: Needs you, Today's list, Pulse and Get set up, filtered per member (D-96) with Pulse gated on revenue:read (D-57)",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "DEMO-PREVIEW",
@@ -3199,7 +3194,7 @@
     "W11-OWNER-HELPER-REST"
    ],
    "title": "Onboarding stops seeding a demo contact and DRAFT invoice; the checklist shows a sample as a preview instead",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "CLAIM-LOOP",
@@ -3436,16 +3431,18 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "1dadaa6d"
+   ],
    "depends_on": [
     "SWP-UI-COPY",
     "FAILURE-KIT"
    ],
    "title": "Inventory command center: transfer refusals pinned; the Manual adjustment note is required and said so",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-CALENDAR-TRUTH",
@@ -3462,7 +3459,7 @@
     "W11-WEB-INVENTORY-REFUSALS"
    ],
    "title": "Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "W11-WEB-ACTION-DETAIL-WRAP",
@@ -4208,16 +4205,18 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "8941c65d"
+   ],
    "depends_on": [
     "KEY-TOOL-ALLOWLIST",
     "NAV-B-LEGACY-SERVER"
    ],
    "title": "KEY withholds hidden-module tool families per business, after the usage count, from the shared module list",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "NAV-B-HIDE",
@@ -6556,7 +6555,7 @@
     "KEY-TOOL-DOMAIN-HIDE"
    ],
    "title": "IntentParser offers the model the same per-business v1 tool set as chat, derived from FLOW_TOOLS, not a hand-written list",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "RR-LEGACY-TOOLS-CLASSIFY",
@@ -7606,6 +7605,7 @@
    "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
+    "81cd9318",
     "01273920",
     "7c5339ab"
    ],

@@ -859,3 +859,10 @@ test('VER-06: duplicate, unknown and badly-ruled checks are errors', () => {
   const errs = verificationErrors({ checks: [{ id: 'A', verdict: 'VERIFIED' }, { id: 'A', verdict: 'PARTIAL' }, { id: 'Z', verdict: 'VERIFIED' }, { id: 'B', verdict: 'FINE' }] }, new Set(['A', 'B']));
   assert.deepEqual(errs, ['duplicate check for A', 'check for Z, which is not a plan packet', 'unknown verdict "FINE" for B']);
 });
+
+test('VER-07: a todo packet found partly built moves to in-progress, never to done', () => {
+  const d = { status: 'todo', derived_from: 'no-evidence', uncertain: false, evidence: [] };
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }).status, 'in-progress');
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'PARTIAL' }).derived_from, 'no-evidence+partial');
+  assert.equal(applyVerification(d, { id: 'X', verdict: 'VERIFIED' }).status, 'todo');
+});

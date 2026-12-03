@@ -8,11 +8,16 @@
 //   --with-branches --stdout                        also mark packets with an unmerged origin/pkt/V1-* branch in-progress
 //   --ref <ref>                                     read another ref instead of origin/main (in a commit that changes
 //                                                   the plan, use --ref HEAD so the status it carries matches it)
+//
+// Rule A4 (HB-PLAN-TRUTH): a missing V1-VERIFICATION.json at the ref is warned on stderr (it would silently read
+// as "no recorded checks"), and the committed files are not written while the working tree's plan or verification
+// file differs from the ref's: the status would not count the verdicts the tree records. --stdout and --check are
+// never refused.
 import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, verificationErrors } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches } from './git.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches } from './git.mjs';
 
 export function generate(root, ref, { withBranches = false } = {}) {
   const mainSha = revParse(root, ref);
@@ -25,6 +30,9 @@ export function generate(root, ref, { withBranches = false } = {}) {
   const commits = commitsSince(root, baseSha, ref);
   const branches = withBranches ? unmergedPacketBranches(root, ref) : null;
   const verificationText = tryShow(root, ref, VERIFICATION_PATH);
+  if (verificationText === null) {
+    console.error(missingVerificationWarning(ref, mainSha));
+  }
   const verification = verificationText ? JSON.parse(verificationText) : null;
   const vErrors = verificationErrors(verification, new Set(plan.packets.map((p) => p.id)));
   if (vErrors.length) throw new Error(`V1-VERIFICATION.json: ${vErrors.join('; ')}`);
@@ -89,6 +97,11 @@ function main() {
         : `V1-STATUS is STALE for ${ref} (${now}): ${reason}. Run node scripts/agent-memory/status.mjs${ref === 'origin/main' ? '' : ` --ref ${ref}`}`,
     );
     process.exit(current ? 0 : 1);
+  }
+  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH]);
+  if (mismatches.length) {
+    console.error(statusInputMismatchError(ref, status._generated.main_sha, mismatches));
+    process.exit(1);
   }
   writeFileSync(jsonFile, json);
   writeFileSync(mdFile, md);

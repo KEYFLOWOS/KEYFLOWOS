@@ -28,8 +28,39 @@ export function verificationErrors(verification, planIds) {
   return errors;
 }
 
+/** Rule A4 (HB-PLAN-TRUTH): stderr warning when the verification file is absent at the ref status.mjs reads. */
+export function missingVerificationWarning(ref, sha) {
+  return `warning: ${VERIFICATION_PATH} is absent at ${ref} (${String(sha).slice(0, 8)}): no recorded checks are applied, so a packet a check found PARTIAL or NOT_FOUND still counts done.`;
+}
+
+/**
+ * Rule A4 (HB-PLAN-TRUTH): why status.mjs refuses to write the committed files when the working tree's inputs
+ * (plan, verification file) are not the ones at the ref it reads. `mismatches` comes from git.mjs treeRefMismatches.
+ */
+export function statusInputMismatchError(ref, sha, mismatches) {
+  const at = `${ref} (${String(sha).slice(0, 8)})`;
+  const lines = mismatches.map((m) =>
+    m.atRef === 'absent'
+      ? `- ${m.path} is in the working tree but absent at ${at}`
+      : m.inTree === 'absent'
+        ? `- ${m.path} is at ${at} but absent from the working tree`
+        : `- ${m.path} differs: the working tree's copy is not the one at ${at}`,
+  );
+  return [
+    `status.mjs: refusing to write the status files: the working tree and ${at} disagree on the inputs, so the status would not count what the tree records.`,
+    ...lines,
+    'Fix: commit the change and run with --ref HEAD, or land this branch on main first (D-347). --stdout and --check still work.',
+  ].join('\n');
+}
+
 export function applyVerification(derived, check) {
-  if (!check || !['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
+  if (!check) return derived;
+  // A packet with no commit naming it can be found partly built under other packets' commits: a recorded PARTIAL
+  // moves it to in-progress. It is never moved to done without a commit naming it.
+  if (derived.status === 'todo' && check.verdict === 'PARTIAL') {
+    return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+partial`, uncertain: false };
+  }
+  if (!['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
   if (!VERDICTS.has(check.verdict)) throw new Error(`V1-VERIFICATION: unknown verdict "${check.verdict}" for ${check.id}`);
   const tag = `${derived.derived_from}+${check.verdict.toLowerCase()}`;
   if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') {
@@ -729,6 +760,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'code-commit-one-side': 'in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.',
         'code-commit-one-side+verified': 'done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.',
         'code-commit-one-side+partial': 'in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.',
+        'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
         'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',

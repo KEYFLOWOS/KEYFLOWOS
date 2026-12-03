@@ -7,7 +7,8 @@
    "party is who does the work; waiting_on is who must act next: claude, antigravity, owner or pc.",
    "A follow-up is promoted to a packet by giving it a plan id; it is never edited away.",
    "Private detail never goes here (public repo, D-24): opaque ids and links to the owner's Drive only.",
-   "aliases: plan ids the same work carries, so a packet in flight is never offered again as new work."
+   "aliases: plan ids the same work carries, so a packet in flight is never offered again as new work.",
+   "rnd: every follow-up and every gap passes the R&D loop (D-398) before it is built: rnd.state is needed, in-progress or done; done needs rnd.record (a file under docs/reconstruction/rnd/) and rnd.recommendation. next.mjs never offers a follow-up for building until its R&D is done; it lists the clusters that need R&D instead."
   ],
   "lane_to_party": {
    "server": "antigravity",
@@ -17,7 +18,7 @@
    "both": "claude"
   },
   "wip_limits": {
-   "antigravity": 3,
+   "antigravity": 6,
    "claude": 3
   }
  },
@@ -66,15 +67,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
+   "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P444-KEY-RUN-BUDGET-SAFE-MODE",
    "head": "c7eae772",
    "evidence": [
-    "#273 7327226741"
+    "#273 7327226741",
+    "CHANGES REQUESTED (#273 7363553508)"
    ],
    "blocked_by": [],
-   "next_action": "merge main dd6fdb05a in (lockfile), push; then two Claude reviews",
+   "next_action": "fix and return for a delta review; the canary part moves to its own packet",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFE-MODE",
@@ -87,15 +89,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
+   "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P161-RR-KEY-SAFETY-POLICY",
    "head": "9e0f10a4",
    "evidence": [
-    "#273 7327226741"
+    "#273 7327226741",
+    "accepted by both reviewers with one change before the wave (#273 7363553508)"
    ],
    "blocked_by": [],
-   "next_action": "merge main in, push; then two Claude reviews",
+   "next_action": "fix the one change, then it enters a server wave (merge main first; P444 touches the same Cortex pipeline)",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFETY-POLICY"
@@ -107,15 +110,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
+   "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P443-KEY-METERING-SERVER",
    "head": "aa93121e",
    "evidence": [
-    "#273 7327226741"
+    "#273 7327226741",
+    "CHANGES REQUESTED (#273 7363650830); OQ-P443-PLAN-CAPS ruled D-400"
    ],
    "blocked_by": [],
-   "next_action": "merge main in, push; then two Claude reviews",
+   "next_action": "fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count",
    "since": "2026-12-02"
   },
   {
@@ -124,15 +128,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
+   "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P441-KEY-MODEL-REFRESH-SERVER",
    "head": "2632a22d",
    "evidence": [
-    "#273 7327226741"
+    "#273 7327226741",
+    "CHANGES REQUESTED (#273 7363650830); OQ-P441-MODEL-LIST ruled D-400"
    ],
    "blocked_by": [],
-   "next_action": "merge main in, push; then two Claude reviews",
+   "next_action": "fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count",
    "since": "2026-12-02",
    "aliases": [
     "RR-MODEL-SELECTION-ONE-SEAM"
@@ -238,13 +243,17 @@
    "lane": "docs",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "queued",
    "waiting_on": "claude",
    "branch": "wave/v1-wave-m201",
-   "head": "d74337f24",
-   "evidence": [],
+   "head": "ea34f6b23",
+   "evidence": [
+    "PR #408",
+    "RETURN #273 7355467877",
+    "reviews CONFIRMED x2 at 5e1404f2e"
+   ],
    "blocked_by": [],
-   "next_action": "two reviews of the compacted docs wave, then PR and the merge queue",
+   "next_action": "auto-merge when CI is green at the exact head",
    "since": "2026-12-02"
   },
   {
@@ -302,7 +311,7 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-W11-WEB-INVENTORY-REFUSALS",
    "head": "d380cb160",
@@ -311,10 +320,11 @@
     "FIX a6e4efb87",
     "web unit 560 files / 6113 tests pass",
     "design review CONFIRMED (BUG-057 web side only; server, Purchasing menu and KEY tools are separate rows)",
-    "correctness review CHANGES_REQUESTED: NEXT_PUBLIC_FF_PROCUREMENT missing from .env.example breaks env-documented.spec (CI); turbo.json; label a11y"
+    "correctness review CHANGES_REQUESTED: NEXT_PUBLIC_FF_PROCUREMENT missing from .env.example breaks env-documented.spec (CI); turbo.json; label a11y",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as 1dadaa6d8)"
    ],
    "blocked_by": [],
-   "next_action": "delta review running",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
   },
   {
@@ -323,7 +333,7 @@
    "lane": "both",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/GEN-NO-TENANT-HARDCODE",
    "head": "72b74eba9",
@@ -331,10 +341,12 @@
     "RED 83d05d57f",
     "FIX d0ccf2885",
     "reviews 2026-12-02: CHANGES_REQUESTED x2 (lexer misses after JSX closing tags; regex bodies and identifiers unscanned; allow-list breadth unpinned)",
-    "round 2 RED 354de7197, FIX d043cd7f4, doc fe7804f37; census 55/55; script-spec line 366/368 (2 known git-version failures, fixed on the docs branch)"
+    "round 2 RED 354de7197, FIX d043cd7f4, doc fe7804f37; census 55/55; script-spec line 366/368 (2 known git-version failures, fixed on the docs branch)",
+    "round 4 RED b59616a01, FIX 72b74eba9; delta review CONFIRMED (census 102/102, script-spec 413/415 with the 2 known git-version cases, monotonic exit 0)",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as 0c0c6b018)"
    ],
    "blocked_by": [],
-   "next_action": "delta reviews of round 4",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
   },
   {
@@ -363,19 +375,21 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-STORE-ORDERS-MONEY-SCOPE-WEB",
-   "head": "67e64e6f5",
+   "head": "dd6e20b9c",
    "evidence": [
     "phase 1 batch 3",
-    "RED 7af3aac66 (5/8 fail: toFixed crash), FIX 67e64e6f5; packet tests 8/8; typecheck 0; lint 12 warnings; web suite 11 load timeouts in unrelated files, all pass alone (CI to confirm)"
+    "RED 7af3aac66 (5/8 fail: toFixed crash), FIX 67e64e6f5; packet tests 8/8; typecheck 0; lint 12 warnings; web suite 11 load timeouts in unrelated files, all pass alone (CI to confirm)",
+    "round 2 RED 3ae6faa62, FIX dd6e20b9c; delta review CONFIRMED (528/528 store, one timing test passes alone)",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as 122ec5597)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-STORE-ORDERS-MONEY-SCOPE"
    ],
-   "next_action": "two independent reviews",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
   },
   {
@@ -384,20 +398,21 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-REMINDER-HONESTY-WEB",
    "head": "d034c54d3",
    "evidence": [
     "phase 1",
     "RED 06b3c0421 (7 fail), FIX 6f4ffa11d; typecheck 0; lint 12; web suite 32 load timeouts in untouched files, all pass alone (CI to confirm)",
-    "round 2 RED 11c4f352b, FIX d034c54d3; delta review CONFIRMED; 54/54 financial-flow+money"
+    "round 2 RED 11c4f352b, FIX d034c54d3; delta review CONFIRMED; 54/54 financial-flow+money",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as a383224d7)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-REMINDER-HONESTY"
    ],
-   "next_action": "ready for the next Claude wave (wave reviews at the wave head)",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
   },
   {
@@ -406,19 +421,22 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-PLAN-TABLE-WEB",
-   "head": "cae7722d2",
+   "head": "f39c1429c",
    "evidence": [
     "phase 1",
-    "RED aac1bfdfd (9 fail), FIX cae7722d2; pin test to server plans.ts; typecheck 0; lint 12; web suite 7 load timeouts in unrelated files, all pass alone (CI to confirm)"
+    "RED aac1bfdfd (9 fail), FIX cae7722d2; pin test to server plans.ts; typecheck 0; lint 12; web suite 7 load timeouts in unrelated files, all pass alone (CI to confirm)",
+    "round 2 RED c125dc752 (14 fail), FIX f39c1429c; 90/90 targeted; typecheck 0; lint 12",
+    "delta review CONFIRMED (SPC-03 follows the plan table name in D-161)",
+    "merged in wave M204, PR #411, merge 35f547a9f"
    ],
    "blocked_by": [],
    "aliases": [
     "PLAN-TABLE"
    ],
-   "next_action": "two independent reviews",
+   "next_action": "none: merged in wave M204 (PR #411)",
    "since": "2026-12-02"
   },
   {
@@ -462,19 +480,314 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-DECIMALS-WEB",
-   "head": null,
+   "head": "7a3a55380",
    "evidence": [
-    "JOURNEYS-RED-ROOT-CAUSE C11; production bug"
+    "JOURNEYS-RED-ROOT-CAUSE C11; production bug",
+    "RED d69655f13 (10/11 fail), FIX 7a3a55380; web suite 6105/6106 (1 load timeout, passes alone); typecheck 0; lint 12",
+    "review CONFIRMED: 782/782 targeted; preview equals server cents maths over 20,000 random cases; Release 0 KEEP unchanged",
+    "merged in wave M202, PR #409, merge 272b228ce (squashed as 320cf8b6d)"
    ],
    "blocked_by": [],
    "aliases": [
     "DECIMALS-WEB"
    ],
-   "next_action": "build tests-first (worker); server-side validation stays with DECIMALS-SERVER (quantity is already Float in the schema, so the web fix alone stops the under-billing)",
+   "next_action": "none: merged in wave M202 (PR #409)",
    "since": "2026-12-02"
+  },
+  {
+   "id": "V1-BOOKING-CANCEL-TRUTH",
+   "title": "Booking cancel truth: the deposit-forfeit cancel logs an accepted contact event (BOOKING-FORFEIT-EVENT) and the web sends who cancelled (SWP-CALENDAR-TRUTH)",
+   "lane": "both",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-BOOKING-CANCEL-TRUTH",
+   "head": "7b9d14a90",
+   "evidence": [
+    "RND-D-V1-JOURNEYS sections 3.3a and SWP-CALENDAR-TRUTH; FU-L-087, FU-L-088",
+    "merged in wave M205, PR #412, merge 4fc37c7ed (squashed from 7b9d14a90 as 61318ce02)"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "BOOKING-FORFEIT-EVENT",
+    "SWP-CALENDAR-TRUTH",
+    "FU-L-087",
+    "FU-L-088"
+   ],
+   "next_action": "none: merged in wave M205 (PR #412)",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "V1-FU-M202-FOLLOWUPS",
+   "title": "Wave M202 follow-ups against the merged code: AR queue skips only VOID (FU-L-077); inventory adjust refusal through showRefusal (FU-L-046)",
+   "lane": "web",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-M202-FOLLOWUPS",
+   "head": "240b5df8e",
+   "evidence": [
+    "RND-B-TRUTHFUL-UI 0b and 0c; M202 merged at 272b228ce (PR #409)",
+    "merged in wave M205, PR #412, merge 4fc37c7ed (squashed from 240b5df8e as 28ec2fdb6)"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-L-077",
+    "FU-L-046"
+   ],
+   "next_action": "none: merged in wave M205 (PR #412)",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "HB-PLAN-TRUTH",
+   "title": "RND-C packet 1: status.mjs warns on a missing verification file and refuses a tree/ref mismatch; external_ids resolve every plan dependency; eight compacted packets and two suite deviations recorded; D-322 to D-324 in BUILD-MAP",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "RND-C-HALF-BUILT section 8 packet 1",
+    "RED e4d556684 (7 of 8 fail), FIX 7de94b970 (agent-memory specs pass) on the docs branch, unpushed"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-L-078"
+   ],
+   "next_action": "two reviews, then lands with the docs branch",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "V1-FU-TAR-ADVISORY",
+   "title": "tar raised to 8.x; the lockfile resolves no tar below 8.0.2",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m203",
+   "head": "f7341721e",
+   "evidence": [
+    "merged in wave M203, PR #410, merge f7341721e"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M203 (PR #410)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-FU-CI-PWSH-PROVISION",
+   "title": "Linux CI jobs provision pinned PowerShell",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m206",
+   "head": "a88c14ec6",
+   "evidence": [
+    "merged in wave M206, PR #413, merge a88c14ec6"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M206 (PR #413)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-JOURNEY-SPEC-RACES",
+   "title": "Live journeys wait on conditions, not fixed sleeps; one run per project",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m207",
+   "head": "5f56d0dda",
+   "evidence": [
+    "merged in wave M207, PR #414, merge 5f56d0dda"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M207 (PR #414)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-JOURNEY-STEP-CENSUS",
+   "title": "Journey step census and its status rule",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m208",
+   "head": "c78eb1ee8",
+   "evidence": [
+    "merged in wave M208, PR #415, merge c78eb1ee8"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M208 (PR #415)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-PUBLIC-BOOKING-SERVICE-INFO",
+   "title": "Public booking service card names its staff; deposit due comes from the server (FU-L-063)",
+   "lane": "both",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m209",
+   "head": "0e8662a20",
+   "evidence": [
+    "merged in wave M209, PR #416, merge 0e8662a20"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M209 (PR #416)",
+   "since": "2026-12-03",
+   "aliases": [
+    "PUBLIC-BOOKING-SERVICE-INFO",
+    "FU-L-063"
+   ]
+  },
+  {
+   "id": "V1-RECURRING-INVOICES-FIX",
+   "title": "Recurring schedule contract and panel money (FU-L-079)",
+   "lane": "both",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m210",
+   "head": "9ccf96263",
+   "evidence": [
+    "merged in wave M210, PR #417, merge 9ccf96263"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M210 (PR #417)",
+   "since": "2026-12-03",
+   "aliases": [
+    "FU-L-079"
+   ]
+  },
+  {
+   "id": "V1-CHECKOUT-GETTING-PAID",
+   "title": "Online checkout honours Settings > Getting paid (FU-L-061)",
+   "lane": "both",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m211",
+   "head": "eddc0d59e",
+   "evidence": [
+    "merged in wave M211, PR #418, merge eddc0d59e"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M211 (PR #418)",
+   "since": "2026-12-03",
+   "aliases": [
+    "CHECKOUT-GETTING-PAID",
+    "FU-L-061"
+   ]
+  },
+  {
+   "id": "V1-FU-PIPE-WAVE-RECORD-PER-FILE",
+   "title": "Each wave branch keeps its own review record file (RND-J)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m212",
+   "head": "1e7df3915",
+   "evidence": [
+    "merged in wave M212, PR #419, merge 1e7df3915"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M212 (PR #419)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-FU-K12-P41-PROBE-RACE",
+   "title": "Coverage census reads tracked files; writer census guard (RND-K)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-K12-P41-PROBE-RACE",
+   "head": "6efb58229",
+   "evidence": [
+    "RETURN #273 comment 7364911601; correctness and gates CONFIRMED at 6efb58229",
+    "merged in wave M213, PR #420, merge b96ff65f5"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M213 (PR #420)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-FU-PROOF-HARNESS-WIN-EBUSY",
+   "title": "Proof supervisor kills the process tree on timeout; cleanup failures are harness warnings (RND-L)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-PROOF-HARNESS-WIN-EBUSY",
+   "head": "f4b0b221d",
+   "evidence": [
+    "RETURN #273 comment 7366538293; correctness and security CONFIRMED at f4b0b221d",
+    "merged in wave M214, PR #421, merge aa3140b6b"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M214 (PR #421)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-FU-AUTOPILOT-CONTROL-ROOM",
+   "title": "Autopilot events route to #273; normalize-event provisions pwsh (APCR)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-AUTOPILOT-CONTROL-ROOM",
+   "head": "d3cfc89ed",
+   "evidence": [
+    "RETURN #273 comment 7367849998; correctness and security CONFIRMED at d3cfc89ed",
+    "merged in wave M215, PR #422, merge 7b7512c64"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M215 (PR #422)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-KEY-TOOL-DOMAIN-HIDE",
+   "title": "KEY tools follow the business module sight; memberless hand-off honesty (KTDH, D-399 option a)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-KEY-TOOL-DOMAIN-HIDE-R2",
+   "head": "b5d746d91",
+   "evidence": [
+    "RETURN #273 comments 7368143630, 7368949522, 7369412045; correctness and security CONFIRMED at b5d746d91",
+    "merged in wave M216, PR #423, merge f88ee700d"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M216 (PR #423)",
+   "since": "2026-12-03",
+   "aliases": [
+    "KEY-TOOL-DOMAIN-HIDE",
+    "KTDH",
+    "FU-L-028",
+    "FU-L-045"
+   ]
   }
  ],
  "follow_ups": [
@@ -485,7 +798,13 @@
    "size": "S",
    "priority": "P2",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEPLOY-GATE-ONE-READER (gate, S, P2, RND-F packet 2): one ci-verdict-for-commit.sh used by the workflow preflight and scripts/deploy.sh; before the next deploy by approval, in order 2, 3, 4; tell the owner"
+   }
   },
   {
    "id": "FU-L-002",
@@ -494,7 +813,13 @@
    "size": "S",
    "priority": "P2",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "SETTINGS-EXPECTED (gate, S, P2, RND-F packet 3; after PIPELINE-WATCHDOG and DEPLOY-GATE-ONE-READER): settings-expected.json for the ruleset and Production environment, offline spec plus a fail-closed deploy preflight read"
+   }
   },
   {
    "id": "FU-L-003",
@@ -503,7 +828,13 @@
    "size": "XS",
    "priority": "P3",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEPLOY-WRAPPER-LOG-FILING (gate, XS, P3, RND-F packet 4; after SETTINGS-EXPECTED): one deploy-by-key.spec.mjs case per privately held finding; first real run owner-watched"
+   }
   },
   {
    "id": "FU-L-004",
@@ -512,7 +843,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "CI-ACTIONS-PINNED (gate, S, P2): widened from checkout to every uses: line pinned by SHA with a version comment; census spec in scripts/ci"
+   }
   },
   {
    "id": "FU-L-005",
@@ -521,7 +858,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "MOCK-RESET-CENSUS (server spec files, Claude lane as a census, XS, P2, RND-F packet 6; independent; tell Antigravity on #273 before it is cut): bare-package vi.mock specs reset modules; the two named specs fixed"
+   }
   },
   {
    "id": "FU-L-006",
@@ -530,7 +873,13 @@
    "size": "S",
    "priority": "P2",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "CURSOR-PAGING-KEYSET (server, M, P2, RND-F packet 10; after M202 (#409)): one keyset pageAllById helper for the 21 internal scans in 11 files; cursor census shrink-only"
+   }
   },
   {
    "id": "FU-L-007",
@@ -539,7 +888,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "TEST-FAKE-TIMERS-RESET (server, XS, P2, RND-B packet 9; independent): unit.setup afterEach restores real timers when vi.isFakeTimers(); the two specs restore in afterEach; RED pins test order (suite shuffles, isolate false)"
+   }
   },
   {
    "id": "FU-L-008",
@@ -548,7 +903,13 @@
    "size": "XS",
    "priority": "P3",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "Absorbed into GUARD-MONEY-SIGHT-CENSUS (server, M, P1; start in parallel with packets 1 to 3): one shared route index (disk cache by content hash or globalSetup) read by all three censuses"
+   }
   },
   {
    "id": "FU-L-009",
@@ -557,7 +918,13 @@
    "size": "S",
    "priority": "P2",
    "source": "M181",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEP-ADVISORY-REGISTER (gate, S, P2, RND-F packet 5; after V1-FU-TAR-ADVISORY (M203, #410) and M202 (#409)): override register with exit conditions and a shrink-only moderate/low register; blocking level per RND-F owner question 1 (default: stay high)"
+   }
   },
   {
    "id": "FU-L-010",
@@ -566,7 +933,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "M189",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "Folded into JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-065 and FU-L-026: drop the viewport loop so the case runs once per project"
+   }
   },
   {
    "id": "FU-L-011",
@@ -575,7 +948,13 @@
    "size": "S",
    "priority": "P1",
    "source": "M189",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Folded into RND-D CHECKOUT-GETTING-PAID (both, M, P0): extra RED, no method preselected and Place order disabled until the gateway answers, 'Checking payment options' announced; no new packet"
+   }
   },
   {
    "id": "FU-L-012",
@@ -584,7 +963,13 @@
    "size": "S",
    "priority": "P2",
    "source": "M189",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "ACCOUNTANT-BOX-HONEST (web, XS, P2, RND-B packet 6; independent): no guessed 'email service' cause on 503, focus to Send after a refusal, 30 s bounded wait ending 'couldn't confirm the send' and closable"
+   }
   },
   {
    "id": "FU-L-013",
@@ -593,7 +978,13 @@
    "size": "S",
    "priority": "P1",
    "source": "M189",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Paths: RENAME-AND-ENV-FOLLOWERS (gate, S, P1, RND-F packet 7; after M202 (#409)); green half folded into RND-D JOURNEY-STEP-CENSUS, E2E-LIVE-VISIBLE and JOURNEY-SPEC-RACES"
+   }
   },
   {
    "id": "FU-L-014",
@@ -602,7 +993,13 @@
    "size": "S",
    "priority": "P1",
    "source": "M175",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "PUBLIC-ID-ANSWER-UNIFORM (server, S, P1, RND-C packet 5): table-driven real-HTTP test over every public id-taking handler, same answer for closed and unknown ids; after RND-D CHECKOUT-BY-ID-HARDENING and RND-A FU-BARE-ID-INVOICE-LIVE (merge into the former if the private brief shows the same files)"
+   }
   },
   {
    "id": "FU-L-015",
@@ -611,7 +1008,13 @@
    "size": "S",
    "priority": "P2",
    "source": "M175",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "CHECKOUT-BY-ID-HARDENING (server, S, P1) with FU-L-017 and FU-L-019; RED: real-HTTP anonymous and non-member callers get the unknown-id answer on event_ticket and mass_comm, no provider call"
+   }
   },
   {
    "id": "FU-L-016",
@@ -620,7 +1023,13 @@
    "size": "S",
    "priority": "P2",
    "source": "M175",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Folded into RND-D CHECKOUT-BY-ID-HARDENING (server, S, P1): extra RED, one real-HTTP operator case per bare-id route signed in through the real AuthMiddleware; no new packet"
+   }
   },
   {
    "id": "FU-L-017",
@@ -629,7 +1038,13 @@
    "size": "S",
    "priority": "P1",
    "source": "D-382",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "CHECKOUT-BY-ID-HARDENING (server, S, P1) with FU-L-015 and FU-L-019; RED: a revenue-read-only member gets 403 on invoice and campaign checkout by id (D-382)"
+   }
   },
   {
    "id": "FU-L-018",
@@ -638,7 +1053,13 @@
    "size": "XS",
    "priority": "P3",
    "source": "M175",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "RENAME-AND-ENV-FOLLOWERS (gate, S, P3, RND-F packet 7; after M202 (#409)): the two stale D-379 comments fixed and pinned, the three prose citations re-located"
+   }
   },
   {
    "id": "FU-L-019",
@@ -647,7 +1068,13 @@
    "size": "XS",
    "priority": "P3",
    "source": "M175",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "Folded into CHECKOUT-BY-ID-HARDENING (server + one-file web deletion, S, P1): createCheckout deleted, no-references test"
+   }
   },
   {
    "id": "FU-L-020",
@@ -656,7 +1083,13 @@
    "size": "XS",
    "priority": "P1",
    "source": "M175",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-BARE-ID-INVOICE-LIVE (server, XS, P1); RED: owner soft-deletes an invoice, the bare-id read answers 200 on main, expected 404; one check in isBareIdAccessOpen"
+   }
   },
   {
    "id": "FU-L-021",
@@ -665,7 +1098,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "M199",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEP-ADVISORY-REGISTER (gate, S, P2, RND-F packet 5; after V1-FU-TAR-ADVISORY (M203, #410) and M202 (#409)): socket.io-adapter moved to 2.5.9 in the lockfile; declared-range fixture check"
+   }
   },
   {
    "id": "FU-L-022",
@@ -674,7 +1113,13 @@
    "size": "S",
    "priority": "P1",
    "source": "M193",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "(a) V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (server, S, P1; claimed in the ledger behind IA-012-A; no new packet; RED and GREEN advisory in RND-G 2.1); (b) BLUEPRINT-SECTION-WRITERS (server, S-M, P1, RND-G packet 1; after V1-FU-BLUEPRINT-POOL-CONTENTION; updateBlueprintWith, compare-and-set revert, blueprint-writer census; carries G-NEW-1 FU-L-094); (c) TEST-LOCK-PROBE-HELPER (server tests, Claude lane, XS, RND-G packet 2; independent)"
+   }
   },
   {
    "id": "FU-L-023",
@@ -683,7 +1128,13 @@
    "size": "XS",
    "priority": "P3",
    "source": "M193",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Folds into V1-FU-BLUEPRINT-POOL-CONTENTION (server, M; claimed) if the server lane accepts on #273, else into BLUEPRINT-SECTION-WRITERS (server, S-M, RND-G packet 1); P3; the test helper's finally goes to TEST-LOCK-PROBE-HELPER (XS, RND-G packet 2)"
+   }
   },
   {
    "id": "FU-L-024",
@@ -692,7 +1143,13 @@
    "size": "S",
    "priority": "P2",
    "source": "R2R3 D6",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Folded into H1-S1-SWJS-HARDENING (web, S, phase 6): cache names stamped from the build commit; its owner widens the write set to the Dockerfile or a build script, otherwise this stays its own XS gate/web packet; P2"
+   }
   },
   {
    "id": "FU-L-025",
@@ -701,7 +1158,13 @@
    "size": "XS",
    "priority": "P3",
    "source": "S2",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-H-HYGIENE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "Refuted as worded (S3 has a record, #273 7268687162: S3 = P323); folds into H1-S1-SWEEP-RECONCILE (docs, XS, P1 plan packet), which answers H1-Q11 and corrects four existing_state texts; WEB-ERROR-REPORTING-RECUT (web, S, RND-H packet 1, re-cut of P323, ships with no DSN per OQ-RND-H-01) is a new packet; P378 is FU-L-093; the board-import guard folds into BOARD-REFRESH"
+   }
   },
   {
    "id": "FU-L-026",
@@ -710,7 +1173,13 @@
    "size": "S",
    "priority": "P1",
    "source": "E2E D-368",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "Folded into JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-065 and FU-L-010: web-first waits for I3, H9, G5, H8 and the load-run list; fixed-sleep ratchet"
+   }
   },
   {
    "id": "FU-L-027",
@@ -719,7 +1188,13 @@
    "size": "M",
    "priority": "P1",
    "source": "M191/M193",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "Owned elsewhere: the server lane's V1-FU-BLUEPRINT-POOL-CONTENTION (claimed, behind V1-FU-BLUEPRINT-LEGAL-OWNERSHIP); no new packet; RND-C section 3 gives advisory RED and GREEN"
+   }
   },
   {
    "id": "FU-L-028",
@@ -728,7 +1203,16 @@
    "size": "M",
    "priority": "P1",
    "source": "D-350",
-   "status": "todo"
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-I-KEY-SURFACE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "recommendation": "PLAN-RECONCILE-KEY-SURFACE (docs, XS, P1, RND-I packet 4) first, then KEY-TOOL-DOMAIN-HIDE (Claude lane under D-350, M, P1, packet 1; re-based on main from checkpoint 50053788a; one per-turn KeyToolSight at every executor, the action boundary and the five proposal and plan-step writers) with GUARD-KEY-TOOL-SIGHT (S, P1, packet 3, ratchet); the cortex menu is FU-L-101 and the boundary capability FU-L-102 (OQ-RND-I-02)"
+   },
+   "evidence": [
+    "merged in wave M216, PR #423, merge f88ee700d (V1-KEY-TOOL-DOMAIN-HIDE; RED 8565eabe5)"
+   ]
   },
   {
    "id": "FU-L-029",
@@ -737,7 +1221,13 @@
    "size": "S",
    "priority": "P1",
    "source": "board",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "Closed by JOURNEY-STEP-CENSUS (gate/tooling, S-M, P0): P247's triage becomes the step census; P278's first half is on main and its live /pay/link proof is journey E7/E8"
+   }
   },
   {
    "id": "FU-L-030",
@@ -746,7 +1236,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "DEMO-SEED-DOOR-REMOVE (both, S, P1, RND-C packet 6): button, client helper, seed-demo route, dead service method and seeder write paths removed (D-157); default KEEP for the Release 0 suite, AMEND only with recorded authority"
+   }
   },
   {
    "id": "FU-L-031",
@@ -755,7 +1251,13 @@
    "size": "M",
    "priority": "P1",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-CLAIM-LOOP-WEB (web, M, P1); pending claims with Confirm / Not yet on Money in for revenue writers only, plus the pay-link claim copy test"
+   }
   },
   {
    "id": "FU-L-032",
@@ -764,7 +1266,13 @@
    "size": "M",
    "priority": "P1",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "TAX-DEFAULT-OFF-WEB (web, S, P1), after RECURRING-PANEL-MONEY and INVOICE-LINE-PAYLOAD: the money part (tax off by default, settings save sends null, 12.5% preset); VAT number display and PDF stay in the VAT-BASICS web remainder"
+   }
   },
   {
    "id": "FU-L-033",
@@ -773,7 +1281,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "SIGHT-FLAG-REQUIRED (server, S, P1, RND-C packet 3) with FU-L-053 (a): reader-sight flag required at all 16 sites, closed runtime default, four dead callers deleted, as-any casts removed; real-DB GRD-03/04; can share a wave with TOF-SELF-MODEL-OWNER-ONLY"
+   }
   },
   {
    "id": "FU-L-034",
@@ -782,7 +1296,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "TOF-SELF-MODEL-OWNER-ONLY (server, XS, P2, RND-C packet 4): selfModel only for an OWNER member (D-189); the :514 case corrected with D-189 as authority; rebases after IA-012 Packet A if it touches key-cortex.controller.ts"
+   }
   },
   {
    "id": "FU-L-035",
@@ -791,7 +1311,13 @@
    "size": "M",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "HARNESS-REMOVAL web half (web, M, P1) under the packet's existing definition of done; only bare /book is removed, /book/[slug] stays"
+   }
   },
   {
    "id": "FU-L-036",
@@ -800,7 +1326,12 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "in-progress"
+   "status": "in-progress",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "n/a (already in progress before D-398)",
+    "record": null
+   }
   },
   {
    "id": "FU-L-037",
@@ -809,7 +1340,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "No packet yet: waits on NAV-B-HIDE (Data Inbox is reachable on main); if it stays visible, write sweep-data-inbox.spec.ts as named under LIVE-SWEEPS-RUN (gate, M), else record the check MOOT; P2"
+   }
   },
   {
    "id": "FU-L-038",
@@ -818,7 +1355,13 @@
    "size": "S",
    "priority": "P2",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "PUBLIC-EVENTS-SWEEP (web, XS, P2, RND-C packet 13): sweep-public-events.spec.ts as named; after LIVE-SWEEPS-RUN (gate, M, packet 12, after RND-D JOURNEY-STEP-CENSUS and E2E-LIVE-VISIBLE), which runs the live sweeps in CI"
+   }
   },
   {
    "id": "FU-L-039",
@@ -827,7 +1370,13 @@
    "size": "M",
    "priority": "P2",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "OPS-CONSOLE-WEB (web, M, P2, RND-C packet 14): read-only admin console page with stale and unavailable states, bundle test for no credential, behind the admin sign-in (D-237, D-290/D-291)"
+   }
   },
   {
    "id": "FU-L-040",
@@ -836,7 +1385,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "CREDIT-AWARE-OWED-WEB (web, S, P1, RND-C packet 7): OWED_STATUSES includes PARTIALLY_CREDITED and owed sums read the server's remaining; CH-33 asserts web equals the server list"
+   }
   },
   {
    "id": "FU-L-041",
@@ -845,7 +1400,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-PROPOSAL-LEGACY-FAIL-CLOSED (server, S, P1); RED: legacy proposal with carriesMoney null is withheld from a revenue-none reader; backfill stamps legacy rows from structure"
+   }
   },
   {
    "id": "FU-L-042",
@@ -854,7 +1415,13 @@
    "size": "S",
    "priority": "P0",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-PURCHASE-ORDER-SCOPE (server, S, P0); RED: expenses-none member lists and creates purchase orders; three census rows applied; three web screens show a withheld state"
+   }
   },
   {
    "id": "FU-L-043",
@@ -863,7 +1430,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-CONNECTOR-AUTH-RECONCILE (server test + census text, XS, P2, lowered from P1): resolves to reconcile; the test is a pin that passes on main, census reason cites D-181 A1, D-11, D-99"
+   }
   },
   {
    "id": "FU-L-044",
@@ -872,7 +1445,13 @@
    "size": "S",
    "priority": "P1",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Folded into V1-PLAN-RECUT NAV-B-HIDE-2 (web, L, P1): DoD line, Purchasing menu and layout use useModuleVisible('procurement'); its owner adds apps/web/src/lib/nav-config.ts to the write set"
+   }
   },
   {
    "id": "FU-L-045",
@@ -881,7 +1460,16 @@
    "size": "XS",
    "priority": "P1",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo"
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-I-KEY-SURFACE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "recommendation": "No packet of its own: folds into KEY-TOOL-DOMAIN-HIDE (Claude lane under D-350, M, P1, RND-I packet 1) as RED (a); RND-A FU-PURCHASE-ORDER-SCOPE adds the two purchase-order KEY scope entries with its own Release 0 note; the web residual closes with NAV-B-HIDE"
+   },
+   "evidence": [
+    "merged in wave M216, PR #423, merge f88ee700d (V1-KEY-TOOL-DOMAIN-HIDE; RED 8565eabe5)"
+   ]
   },
   {
    "id": "FU-L-046",
@@ -890,7 +1478,16 @@
    "size": "XS",
    "priority": "P3",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo"
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "Fix after M202 merges, RND-B 0c (web, XS, P3; follow-up packet against the merged code, id from the coordinator, runs first after M202 (#409)): adjust uses showRefusal with REFUSAL_TOAST_ID; WEB-INV-01 updated"
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-FU-M202-FOLLOWUPS, squashed as 28ec2fdb6)"
+   ]
   },
   {
    "id": "FU-L-047",
@@ -899,7 +1496,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "Already fixed on wave M202 (#409): closes when M202 merges; RENAME-AND-ENV-FOLLOWERS (gate, S, RND-F packet 7(b)) adds the NEXT_PUBLIC env census as its guard; P2"
+   }
   },
   {
    "id": "FU-L-048",
@@ -908,7 +1511,12 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "in-progress"
+   "status": "in-progress",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "n/a (already in progress before D-398)",
+    "record": null
+   }
   },
   {
    "id": "FU-L-049",
@@ -917,7 +1525,12 @@
    "size": "S",
    "priority": "P0",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "in-progress"
+   "status": "in-progress",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "n/a (already in progress before D-398)",
+    "record": null
+   }
   },
   {
    "id": "FU-L-050",
@@ -926,7 +1539,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "Delete, not repair: DEAD-FAKE-SUCCESS-DELETE (web, M, P1, RND-B packet 4; after TRUTHFUL-UI-CENSUS and after M202 (#409)): KeySuggestionCards and its export removed (no importer; a KEY card action is off for v1, D-384/D-389); T2 held at 0"
+   }
   },
   {
    "id": "FU-L-051",
@@ -935,7 +1554,13 @@
    "size": "S",
    "priority": "P2",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "ATTACHMENT-CHIP-AND-DB-PROOF (both, S, P2, RND-C packet 10): attachment chip on a reopened chat (name and type only) and the named real-DB attachment-persist-separate.integration.test.ts"
+   }
   },
   {
    "id": "FU-L-052",
@@ -944,7 +1569,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "EVAL-HARNESS-NEGATIVE-CONTROLS (gate, XS spike, P2, RND-C packet 11): a server negative-controls manifest in a job with the workspace installed; if the spike fails, a recorded one-off run and the DoD change go to the owner"
+   }
   },
   {
    "id": "FU-L-053",
@@ -953,7 +1584,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "Split: (a) SIGHT-FLAG-REQUIRED (server, S, P1); (c, d) HB-PLAN-TRUTH (docs + gate, S, P1, RND-C packet 1); (b) waits on RND-C owner question 1 (does D-394 cover OQ-3, 6 to 9) and is applied through P441"
+   }
   },
   {
    "id": "FU-L-054",
@@ -962,7 +1599,13 @@
    "size": "S",
    "priority": "P1",
    "source": "D-394",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-COMMAND-ITEM-MONEY-SIGHT (server, S, P1); RED: operations-read revenue-none member sees no cash, burn, runway or amounts; one projector on every command read, money-free stored text"
+   }
   },
   {
    "id": "FU-L-055",
@@ -971,7 +1614,13 @@
    "size": "S",
    "priority": "P1",
    "source": "D-394",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-SALES-MONEY-WITHHELD (server + web, S, P1); deal values and sums withheld under D-234 option (a); OQ-RND-A-01 is record only and does not block"
+   }
   },
   {
    "id": "FU-L-056",
@@ -980,7 +1629,13 @@
    "size": "S",
    "priority": "P1",
    "source": "D-394",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "STOCK-WRITE-ONE-PATH = FU-STOCK-ADJUST-AND-SHEETS-FLOOR (server, S, P1, RND-F packet 11; after M202 (#409)): adjust and Sheets apply through setInventoryStock's lock and floor, Excel movement names its uploader, stock-write census"
+   }
   },
   {
    "id": "FU-L-057",
@@ -989,7 +1644,13 @@
    "size": "S",
    "priority": "P1",
    "source": "D-394",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-REDACTION-KEY-PREFIXES (server, XS, P1); the identifier exemption is already on main, only the three D-394 key prefixes remain (test strings assembled at run time)"
+   }
   },
   {
    "id": "FU-L-058",
@@ -998,7 +1659,13 @@
    "size": "S",
    "priority": "P2",
    "source": "D-394",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "MOUNT-QUOTES-TIDY (web, XS, P2, RND-C packet 9): only the live commerce-hub link repointed to /app/commerce/invoices; dead code (FinancePipeline, PaymentRecordModal, money/components) goes to RND-B DEAD-FAKE-SUCCESS-DELETE after M202 (#409)"
+   }
   },
   {
    "id": "FU-L-059",
@@ -1007,7 +1674,13 @@
    "size": "M",
    "priority": "P2",
    "source": "D-394",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-H-HYGIENE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "TRADE-OPS-RENAME-SERVER (both, M, P2, RND-H packet 2) then TRADE-OPS-RENAME-WEB (web, S-M, packet 3), later TRADE-OPS-ALIAS-REMOVAL (server, XS, packet 4); after M202 (#409), RND-F TENANT-CENSUS-R5 (FU-L-081) and RND-A packet 2 (FU-L-069); one rewrite middleware instead of an array prefix, 307 redirect, census 12/48 to 8/36 to 4/4 to 2/2"
+   }
   },
   {
    "id": "FU-L-060",
@@ -1016,7 +1689,13 @@
    "size": "S",
    "priority": "P1",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "MONEY-OVERVIEW-OWED (web, S, P1), merged with FU-L-066; Owed to you and You owe tiles from the overview answer; journeys H1, I4"
+   }
   },
   {
    "id": "FU-L-061",
@@ -1025,7 +1704,16 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo"
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "CHECKOUT-GETTING-PAID (both, refined from web; M, P0): one shared Getting paid reader, server gate refuses an offline method that is off, store readiness fixed; default per OQ-JRN-03; journeys F3, G4"
+   },
+   "evidence": [
+    "merged in wave M211, PR #418, merge eddc0d59e (V1-CHECKOUT-GETTING-PAID; fix 9a0f20c5c)"
+   ]
   },
   {
    "id": "FU-L-062",
@@ -1034,7 +1722,13 @@
    "size": "S",
    "priority": "P1",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "INVOICE-SHARE-DOORS (web, or both if a paid invoice has no token; S, P1): WhatsApp on the invoice page, receipt link on PAID; journeys E6, E7"
+   }
   },
   {
    "id": "FU-L-063",
@@ -1043,7 +1737,16 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo"
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "PUBLIC-BOOKING-SERVICE-INFO (both, refined from web; S, P0): staff on the service card, depositDue from computeServiceDeposit; journeys F1, F4"
+   },
+   "evidence": [
+    "merged in wave M209, PR #416, merge 0e8662a20 (V1-PUBLIC-BOOKING-SERVICE-INFO, 801597ebd)"
+   ]
   },
   {
    "id": "FU-L-064",
@@ -1052,7 +1755,13 @@
    "size": "M",
    "priority": "P1",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "No RND-E packet until owner question 1 (tax per product; default: one rate per document in v1); the non-maths CATALOG-GAPS parts go ahead (web, P1) using INVOICE-LINE-PAYLOAD's line helper"
+   }
   },
   {
    "id": "FU-L-065",
@@ -1061,7 +1770,13 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-026 and FU-L-010; the Release 0 prefix part moves to E2E-LIVE-VISIBLE (--workers=1 on both Release 0 steps), so no owner ruling is needed"
+   }
   },
   {
    "id": "FU-L-066",
@@ -1070,7 +1785,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "Folded into MONEY-OVERVIEW-OWED (web, S, P1) with FU-L-060: D7 retarget as its second commit, after the tiles exist"
+   }
   },
   {
    "id": "FU-L-067",
@@ -1079,7 +1800,13 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "E2E-LIVE-VISIBLE (gate, S, P0), after JOURNEY-STEP-CENSUS: alarm on newly red steps, README fixed; merge-queue ratchet waits on OQ-JRN-02; plain required check once launch steps are green"
+   }
   },
   {
    "id": "FU-L-068",
@@ -1088,7 +1815,13 @@
    "size": "S",
    "priority": "P0",
    "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-MONEY-SIGHT-MARKETPLACE-ORDERS (server, M, P0); RED: storefront-read and storefront-none actors without revenue read see no money fields; uses GUARD-MONEY-SIGHT-CENSUS's registry or an explicit key list"
+   }
   },
   {
    "id": "FU-L-069",
@@ -1097,7 +1830,13 @@
    "size": "XS",
    "priority": "P0",
    "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-MONEY-READ-OPEN-ROWS (server, M, P0), merged with the 37 open read-census rows naming revenue:read; four risk routes and the overview take revenue:read; no open rows left"
+   }
   },
   {
    "id": "FU-L-070",
@@ -1106,7 +1845,13 @@
    "size": "XS",
    "priority": "P1",
    "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "FU-WEB-MONEY-HONESTY (web, S, P1), merged with FU-L-072; remove the fixed series (customers AOV, budgeting) or draw real history; fixed-series guard in no-fabricated-screens"
+   }
   },
   {
    "id": "FU-L-071",
@@ -1115,7 +1860,13 @@
    "size": "S",
    "priority": "P1",
    "source": "FU-REMINDER-HONESTY-WEB build 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "SEND-OUTCOME-WORDS (web, S, P1, RND-B packet 2; after M202 (#409), sequenced with RND-D INVOICE-SHARE-DOORS): one sendOutcome helper; invoice 'Send reminder' doors call the reminder route; Action Queue says 'Follow-up logged'; dead sites go with packet 4"
+   }
   },
   {
    "id": "FU-L-072",
@@ -1124,7 +1875,13 @@
    "size": "XS",
    "priority": "P3",
    "source": "FU-REMINDER-HONESTY-WEB build 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-A-ACCESS-SIGHT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "recommendation": "Folded into FU-WEB-MONEY-HONESTY (web, S, P1) with FU-L-070: delete the unmounted money components; component reachability census with a ratchet baseline"
+   }
   },
   {
    "id": "FU-L-073",
@@ -1133,7 +1890,13 @@
    "size": "S",
    "priority": "P1",
    "source": "PLAN-TABLE-WEB build 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "Already fixed on PLAN-TABLE-WEB round 2 (f39c1429c, upgrade-modal-plan-table.test.tsx), RND-B 0a: closes when that branch merges; no new packet"
+   }
   },
   {
    "id": "FU-L-074",
@@ -1142,7 +1905,13 @@
    "size": "S",
    "priority": "P1",
    "source": "PLAN-TABLE-WEB build 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "CLAIM-COPY-TRUE-ONLY (web, M, P1, RND-B packet 3; after PLAN-TABLE-WEB): no autopilot, Full Autopilot or Do & Tell modes, no '50 AI credits'; confirm-only in step with KMS-BETA-CONFIRM-ONLY-CAP; /directory (F3) and the store drawer close with RND-D HARNESS-REMOVAL web half"
+   }
   },
   {
    "id": "FU-L-075",
@@ -1151,7 +1920,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "PLAN-TABLE-WEB build 2026-12-02",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "CUSTOM-DOMAIN-HIDE (web, XS, P2, RND-B packet 8; proceeds now under D-303/D-331) unmounts both custom-domain inputs; plan copy in CLAIM-COPY-TRUE-ONLY (packet 3); owner question 1 decides only whether a V1+ build packet follows"
+   }
   },
   {
    "id": "FU-L-076",
@@ -1160,7 +1935,13 @@
    "size": "S",
    "priority": "P1",
    "source": "docs wave m201 preparation",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "PUBLIC-SAFETY-SCRUB (docs + gate, S, P1, RND-F packet 8; second, after PIPELINE-WATCHDOG): structural census holding no values; scrub on the source docs branch (M201 already scrubs two docs); SECURITY.md per RND-F owner question 2; tell the owner"
+   }
   },
   {
    "id": "FU-L-077",
@@ -1169,7 +1950,16 @@
    "size": "XS",
    "priority": "P2",
    "source": "FU-REMINDER-HONESTY-WEB delta review",
-   "status": "todo"
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "Fix after M202 merges, RND-B 0b (web, XS, P2; follow-up packet against the merged code, id from the coordinator, runs first after M202 (#409)): AR queue skips only VOID from the status read; comment says a refund can reopen PAID (D-14, D-102)"
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-FU-M202-FOLLOWUPS, squashed as 28ec2fdb6)"
+   ]
   },
   {
    "id": "FU-L-078",
@@ -1178,7 +1968,619 @@
    "size": "S",
    "priority": "P1",
    "source": "M201 correctness review",
-   "status": "todo"
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "HB-PLAN-TRUTH (docs + gate, S, P1, RND-C packet 1; first): alias map for the 27 unknown dependency ids, status.mjs warns and refuses a mismatched write, 7 VERIFIED and 1 PARTIAL recorded; plus LEDGER-ZONED-DATES-WEB (web, XS, packet 8) for FU-LEDGER-ZONED-FROM"
+   }
+  },
+  {
+   "id": "FU-L-079",
+   "title": "Recurring invoices panel saves parseInt(quantity) || 1 and uses float maths (recurring-panel.tsx:222, :380): same under-billing as DECIMALS-WEB; use the shared quantity check and cents maths",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "source": "DECIMALS-WEB build 2026-12-02",
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "RECURRING-SCHEDULE-CONTRACT (server, S) then RECURRING-PANEL-MONEY (web, S), one wave, P0; the panel depends on DECIMALS-WEB (after PLAN-RECONCILE-DECIMALS-SERVER); RED: 2.5 x 100.00 at 12.5% bills 281.25"
+   },
+   "evidence": [
+    "merged in wave M210, PR #417, merge 9ccf96263 (V1-RECURRING-INVOICES-FIX)"
+   ]
+  },
+  {
+   "id": "FU-L-080",
+   "title": "New and edit invoice pages do not send productId, so the server's whole-units check never runs there; send productId on stock lines",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "DECIMALS-WEB build 2026-12-02",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "INVOICE-LINE-PAYLOAD (web, S, P1), depends on DECIMALS-WEB: one documentLinePayload helper sends productId on new, edit and invoices-panel lines; an edit keeps the stored productId"
+   }
+  },
+  {
+   "id": "FU-L-081",
+   "title": "Tenant census: a name joined by a doubled backslash ('med\\\\domain') is missed since the escape-undo step; union the regex-words pass and test it (GNT-R4-1); @keyflow/<pkg> exports-map imports not resolved (GNT-R4-2)",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "source": "GEN-NO-TENANT-HARDCODE delta review 4",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "TENANT-CENSUS-R5 (gate, XS, P3, RND-F packet 9; after M202 (#409)): stringWords unions the raw regexWords pass; importBases resolves package exports maps"
+   }
+  },
+  {
+   "id": "FU-L-082",
+   "title": "Product list returns the raw inventoryMode, so a product with stock rows but no mode is not treated as whole-units by the forms; return the resolved mode (DECIMALS-WEB review DEC-1)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "DECIMALS-WEB review 2026-12-02",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "PRODUCT-STOCK-TRACKED-FIELD (server, S, P1, RND-E packet 9): both product list routes serve a derived stockTracked beside the stored inventoryMode; after RND-E packet 7 and before INVOICE-LINE-PAYLOAD (packet 4), which takes the web half"
+   }
+  },
+  {
+   "id": "FU-L-083",
+   "title": "Tests for the save paths in invoices-panel, quotes-panel and the composer's invoice save, and an edit page load of 2.5 (DECIMALS-WEB review DEC-3)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "DECIMALS-WEB review 2026-12-02",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "DOCUMENT-SAVE-PATH-PINS (web, tests only, XS, P2, RND-E packet 8): pins the eight live save paths; after M202 merges DECIMALS-WEB (#409) and before RND-E packets 2, 4 and 5; its RETURN includes a run against dd6fdb05a"
+   }
+  },
+  {
+   "id": "FU-L-084",
+   "title": "PDF shows line quantities (pdf-builder.ts renders none), the remaining part of DECIMALS-SERVER",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "DECIMALS-WEB review 2026-12-02",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-E-MONEY-MATHS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "recommendation": "Refuted: PLAN-RECONCILE-DECIMALS-SERVER (docs, XS, goes first) records 'PDF shows 2.5' as met by the web invoice PDF; pdf-builder.ts is the accountant export and was a mistaken write-set entry, not a gap"
+   }
+  },
+  {
+   "id": "FU-L-085",
+   "title": "Sign-up and login marketing panels promise 'AI Assistant: drafts replies' and 'Smart Analytics' while KEY is off for v1 (plan-table delta review NOTE-1)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "2026-12-02 reviews and R&D",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "CLAIM-COPY-TRUE-ONLY (web, M, P1, RND-B packet 3; after PLAN-TABLE-WEB): auth panels drop the AI Assistant line, 'Smart Analytics' becomes 'Reports'; auth-approved-copy.ts and auth-pages-cases.tsx updated (they pinned the defect); follows OQ-PLAN-AI-COPY default"
+   }
+  },
+  {
+   "id": "FU-L-086",
+   "title": "Billing AI history shows raw internal keys (social_caption, crm_analysis): show readable labels (plan-table delta review NOTE-2)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "2026-12-02 reviews and R&D",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "recommendation": "AI-USAGE-LABELS (web, XS, P3, RND-B packet 7; after PLAN-TABLE-WEB): aiFeatureLabel(key) in lib/plan-table.ts pinned to AI_CREDIT_COSTS, readable fallback, never the raw key; T6 to 0"
+   }
+  },
+  {
+   "id": "FU-L-087",
+   "title": "Owner cancels from the app record a paid deposit as forfeited: the web never sends cancelledBy and the server reads it as a customer cancel. No money moves, but the record is wrong and final (RND-D 2(a), corrected by second reader)",
+   "lane": "both",
+   "size": "S",
+   "priority": "P0",
+   "source": "2026-12-02 reviews and R&D",
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "SWP-CALENDAR-TRUTH (web, M, raised P2 to P0): the web sends cancelledBy with a who-cancelled choice; depends on BOOKING-FORFEIT-EVENT (else lane both); journeys F6, F7a-e"
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-BOOKING-CANCEL-TRUTH, squashed as 61318ce02)"
+   ]
+  },
+  {
+   "id": "FU-L-088",
+   "title": "SEC-GJ-2: a deposit-forfeit cancel logs a contact event type the timeline does not accept, so the request fails after the cancel commits; the cancelled event (customer notice, calendar removal, waitlist offer) is skipped. Server fix plus a test against the real CRM service; SWP-CALENDAR-TRUTH depends on it (RND-D 3.3a, BOOKING-FORFEIT-EVENT)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P0",
+   "source": "2026-12-02 RND-D second reader",
+   "status": "done",
+   "rnd": {
+    "cluster": "RND-D-V1-JOURNEYS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "recommendation": "BOOKING-FORFEIT-EVENT (server, XS, P0): add the forfeit type to CONTACT_EVENT_TYPES in packages/shared/src/contact-events.ts; RED: real-CRM integration, customer cancel of a paid-deposit booking answers 200; unblocks SWP-CALENDAR-TRUTH (F7c)"
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-BOOKING-CANCEL-TRUTH, squashed as 61318ce02)"
+   ]
+  },
+  {
+   "id": "FU-L-089",
+   "title": "PIPE-NEW-1: nothing detects a PR head whose required checks are missing or late (a delayed pull_request event looked like a dropped one for about 17 minutes), and the main-red issue is never closed on a green main",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-F-PIPELINE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "PIPELINE-WATCHDOG (gate, S-M, P1, RND-F packet 1; first): scheduled read-only pipeline-watch rules (late at 15 min, missing at 45, self-clearing), one issue edited in place, same module run read-only by the agent loop; main-red close moves into main-red-alert.yml"
+   }
+  },
+  {
+   "id": "FU-L-090",
+   "title": "Approval detail page: cancelApprovalRequest calls a cancel path no server route serves, so cancelling always fails while the page says it worked (RND-C rule E, live door)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-C-HALF-BUILT",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "CLIENT-PATH-LIVE-DOORS (web, S, P1, RND-C packet 16) with FU-L-090/FU-L-091: point the client at the served approval route after confirming its cancel meaning; RED checks the request path against the controller; the success words go to RND-B DISCARDED-ANSWER-DRAIN-MONEY"
+   }
+  },
+  {
+   "id": "FU-L-091",
+   "title": "Automations: updateCrossModuleWorkflow uses the wrong path prefix (/flow/ instead of /api/flows/), so every workflow save errors (RND-C rule E, live door)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-C-HALF-BUILT",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-C-HALF-BUILT",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "recommendation": "CLIENT-PATH-LIVE-DOORS (web, S, P1, RND-C packet 16) with FU-L-090: PATCH the served cross-module-workflows route; RED checks the request path against flow.controller; rule E's pending:16 entries removed"
+   }
+  },
+  {
+   "id": "FU-L-092",
+   "title": "Dependabot alerts are on but read by nobody: 77 open (5 high), 4 of the highs in the sandbox lockfile that pnpm audit never reads; the two advisory sources disagree and no rule names which one counts",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-F-PIPELINE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-F-PIPELINE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+    "recommendation": "DEP-ADVISORY-REGISTER (gate, S, P2, RND-F packet 5; after V1-FU-TAR-ADVISORY (M203, #410) and M202 (#409)) names its advisory source and covers every tracked lockfile or excludes one with a reason; PIPELINE-WATCHDOG W4 reports highs by source; RND-F owner question 1"
+   }
+  },
+  {
+   "id": "FU-L-093",
+   "title": "P378: high runtime dependency advisories on apps/web paths, held back from sweep wave S3 behind a CONTRADICTION; in no ledger or plan, and its branch is stale against today's lockfile (RND-H 2.1)",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-H-HYGIENE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-H-HYGIENE",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Re-measure P378's high runtime advisories on apps/web paths on main first, then fix each or register it with an exit; kept apart from RND-F DEP-ADVISORY-REGISTER (FU-L-092), whose RED and GREEN do not cover it"
+   }
+  },
+  {
+   "id": "FU-L-094",
+   "title": "Autopilot rule toggle: the response returns blueprint sections a member without revenue read may not see (D-233), and the rule id is not checked against the known rules (RND-G G-NEW-1; detail with the server lane, D-24)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Folded into BLUEPRINT-SECTION-WRITERS (server, S-M, P1, RND-G packet 1; after V1-FU-BLUEPRINT-POOL-CONTENTION): REDs (f) and (g); the service answers { success: true } and accepts only the known rule ids; the fix stays in the service file because P441 and P443 edit the controller"
+   }
+  },
+  {
+   "id": "FU-L-095",
+   "title": "Autopilot rule toggles persist nothing that is read back or acted on: the settings panel resets on reload (RND-G G-NEW-2, truthful-UI class)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-B-TRUTHFUL-UI",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Decided and built with RND-B CLAIM-COPY-TRUE-ONLY (web, M, P1, RND-B packet 3; after PLAN-TABLE-WEB), same panel and page: wire each toggle to the automation it names or hide the panel (D-152 default: hide)"
+   }
+  },
+  {
+   "id": "FU-L-096",
+   "title": "13 upsert calls with an empty update in apps/server/src (the select-then-insert shape M191 replaced in the seed; M191 follow-up)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it; not blueprint-specific, so it may move to another cluster"
+   }
+  },
+  {
+   "id": "FU-L-097",
+   "title": "The onboarding completion path catches a blueprint error inside its own transaction (M193 follow-up 5)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+   }
+  },
+  {
+   "id": "FU-L-098",
+   "title": "Blueprint race tests match Prisma's SQL text (M191 and M193 follow-up)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+   }
+  },
+  {
+   "id": "FU-L-099",
+   "title": "A race test's timeout is shorter than its two barrier waits (M191 and M193 follow-up)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+   }
+  },
+  {
+   "id": "FU-L-100",
+   "title": "Side effects of a write made inside a caller's transaction fire before that transaction commits (M193 follow-up)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-G-DATA-INTEGRITY",
+    "state": "needed",
+    "record": null,
+    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it; not blueprint-specific, so it may move to another cluster"
+   }
+  },
+  {
+   "id": "FU-L-101",
+   "title": "KEY cortex chat builds its own tool menu (FLOW mirrors plus dotted organ tools) filtered by the unconditional v1 removals only, so it offers tools for modules v1 hides (RND-I I-1)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-I-KEY-SURFACE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-I-KEY-SURFACE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "recommendation": "KEY-CORTEX-TOOL-SIGHT (Claude lane under D-350, S, P1, RND-I packet 2; after KEY-TOOL-DOMAIN-HIDE): the cortex menu and the registry's execute read the same per-business sight; every dotted tool gets a module (twin or named, no second list)"
+   }
+  },
+  {
+   "id": "FU-L-102",
+   "title": "KEY action boundary has no reachable capability in v1 once KEY-TOOL-DOMAIN-HIDE hides its one adopted tool, and the Release 0 titles name that tool (RND-I I-7)",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "source": "2026-12-02 R&D RND-I-KEY-SURFACE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-I-KEY-SURFACE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "recommendation": "KEY-BOUNDARY-V1-CAPABILITY (Claude lane under D-350, M, P1): waits on OQ-RND-I-02; generalises the boundary and adopts one capability the owner names, landing with or before KEY-TOOL-DOMAIN-HIDE, with amended Release 0 titles; fallback (iii), a dormant boundary with retitled cases"
+   },
+   "note": "D-399 answers OQ-RND-I-02 with fallback (iii): a dormant boundary in v1 with the cases retitled"
+  },
+  {
+   "id": "FU-L-103",
+   "title": "Web error reporting re-cut (sweep S3, old P323): the web Sentry setup never runs; re-cut from main with replay off and web-side scrubbing, shipped with no DSN until OQ-RND-H-01 is answered",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "2026-12-02 R&D RND-H-HYGIENE",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-H-HYGIENE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "WEB-ERROR-REPORTING-RECUT (web, S, P2): RED, the web client initialises no error reporting on main; GREEN, initialised behind an absent-DSN no-op with replay off and scrubbing on; DSN set by the owner only after OQ-RND-H-01"
+   }
+  },
+  {
+   "id": "FU-KTDH-READ-FAMILY",
+   "title": "Read-family KEY tools lose reads for hidden modules, and the legacy inbox bridge is dormant even for businesses with inbox rows: needs an effect-class decision (KTDH Part A F2)",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-NESTED-PLAN",
+   "title": "GUARD-KEY-TOOL-SIGHT K7 must also cover nested aiPlan.create({ steps: { create } }) writers (morning briefing, workflow templates) (KTDH Part A F4)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-CENSUS",
+   "title": "KEY tool sight census: the flow-orchestrator path and the three communications auto-reply templates",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KEY-CORTEX-TOOL-SIGHT",
+   "title": "KEY cortex connector commands skip the module sight",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-STOREFRONT",
+   "title": "Check the storefront KEY tools against D-263",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-PHONE-SIGHT-AGE",
+   "title": "A carried phone sight has no maximum age (no impact today: no switchable write tool is on the phone menu)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-DETECTOR-RESIDUALS",
+   "title": "Hand-off promise detector residuals: non-English promises and the phrasings listed in memberless-handoff.ts; S-4 optional bound on the automated-sender lookahead; guard honestReply against non-string model output (fails safe today)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "V1-FU-LEDGER-273",
+   "title": "Move the ledger fold and the exact-head merge-grant readers from #80 to #273 (HOLD, RESUME and grants posted on #273 are not read yet); keep #80 as read-only history (APCR F1, D-399)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "V1-FU-AUTOPILOT-CONTROL-ROOM return (#273 comment 7367849998), wave M215",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-APCR-PWSH-DETECT",
+   "title": "CI pwsh detection is text-based and would miss indirect runners such as npm test or a bare node --test; no workflow uses one today (APCR F2, nit)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-AUTOPILOT-CONTROL-ROOM return (#273 comment 7367849998), wave M215",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
+   "title": "booking-slot-writers tRPC lock-wait case hit the 5000 ms default once in a queue run (shard 1/4); timing margin. A second timeout is treated as a real defect and goes to R&D, not a re-run",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "#273 comment 7370260558 (PR #412 queue run)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-WORKER-LOCK-HANG",
+   "title": "The worker-lock proof that hung for its 300 s timeout (the cause of the Windows EBUSY)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-SUPERVISOR-HARNESS",
+   "title": "A proof supervisor failure (exit 2, or spawn E2BIG) is labelled VACUOUS when it should be HARNESS",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-TIMEOUT-BOUND",
+   "title": "Add an upper bound on a proof manifest timeout_ms",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-EXIT1-MARKER-TEST",
+   "title": "Give the proof supervisor exit-1 marker check its own test",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-TASKKILL-FALLBACK-TEST",
+   "title": "Add a test for the Windows taskkill fallback in the proof supervisor",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "V1-FU-K12-P41-CLONE",
+   "title": "K12-P41 writes its probe into a temporary shared clone of HEAD instead of apps/server/test (Release 0 edit approved by D-400); runs proof:release0 itself (D-265) and removes the writer-census allowlist entry in the same commit",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "D-400, RND-K-K12-P41-PROBE-RACE section 8",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-K12-CENSUS-LIMITS",
+   "title": "Writer census residuals: destructuring or ||= reassignment, resolve() judged by its first argument, order-dependent assignment cycles; two false positives (an object key, a helper whose body mentions __dirname)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-K12-P41-PROBE-RACE return (#273 comment 7364911601), wave M213",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
   }
  ],
  "owner_queue": [
@@ -1727,7 +3129,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a): keeps day one off the integration critical path; MD-INT-* lands in E1"
   },
   {
    "id": "OQ-MD-02",
@@ -1740,7 +3143,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a): insurers and co-pays need claim rules (OQ-MD-05) and land in E1"
   },
   {
    "id": "OQ-MD-03",
@@ -1752,7 +3156,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a)"
   },
   {
    "id": "OQ-MD-04",
@@ -1765,7 +3170,8 @@
     "MD-PAY-WALLET-GATEWAY-DECISION"
    ],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: Record wallet payments by reference from day one (MD-PAY-METHOD-REGISTRY); adapter only if a sandbox exists"
   },
   {
    "id": "OQ-MD-05",
@@ -1779,7 +3185,8 @@
     "MD-REV-INSURANCE-CLAIMS-DESIGN"
    ],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a) unless counsel rules otherwise; it keeps clinical codes out of KEYFLOWOS"
   },
   {
    "id": "OQ-MD-06",
@@ -1791,7 +3198,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a), consistent with S3-Q7 (two people to lift); the names go in the private fielding form"
   },
   {
    "id": "OQ-MD-07",
@@ -1803,7 +3211,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a): full statutory payroll is a separate programme"
   },
   {
    "id": "OQ-MD-08",
@@ -1815,7 +3224,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a) with a manual expiry log; move MD-INV-BATCH-* into month one if the answer is (b)"
   },
   {
    "id": "OQ-MD-09",
@@ -1827,7 +3237,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a) for the beta; revisit before the clinic opens"
   },
   {
    "id": "OQ-MD-10",
@@ -1839,23 +3250,26 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a), per the HomeCare V1 to clinics V5 path in V2-BETA-CONVERGENCE-PLAN"
   },
   {
    "id": "OQ-R0-PREFIX",
    "question": "Release 0 live spec builds its test prefix from the millisecond with no worker number, so the phone and desktop workers can collide and fail. Fix by adding the worker index to the prefix (an edit to Release 0 evidence), or run that CI step with one worker?",
-   "default": "edit the prefix to include the worker index, as the journey helpers have done since 2026-11-13; no assertion changes",
+   "default": "Moot: RND-D runs Release 0 with --workers=1 (E2E-LIVE-VISIBLE), so no test-prefix or evidence edit is needed. Close once that packet lands.",
    "blocking": [],
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: Moot: RND-D runs Release 0 with --workers=1 (E2E-LIVE-VISIBLE), so no test-prefix or evidence edit is needed. Close once that packet lands."
   },
   {
    "id": "OQ-PRODUCT-TAX",
    "question": "Journey B1 expects a per-product tax setting, but products have no tax field. Add a per-product tax rate (default: the business rate), or drop the expectation from the journey?",
-   "default": "add a per-product tax rate defaulting to the business rate (needed for VAT-exempt items and mixed carts)",
+   "default": "One tax rate per document in v1 (what the server does today); a per-product rate goes to V1+ with the accountant's answer to D-164. Changed 2026-12-02 from the earlier per-product default after RND-E R&D (D-398); RND-E question 1 is this question.",
    "blocking": [],
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: One tax rate per document in v1 (what the server does today); a per-product rate goes to V1+ with the accountant's answer to D-164. Changed 2026-12-02 from the earlier per-product default after RND-E R&D (D-398); RND-E question 1 is this question."
   },
   {
    "id": "OQ-PLAN-AI-COPY",
@@ -1863,6 +3277,175 @@
    "default": "hide the AI lines while KEY is off for the business; show them once the owner switches KEY on (honest to what a customer gets today)",
    "blocking": [],
    "source": "PLAN-TABLE-WEB build 2026-12-02",
+   "status": "answered",
+   "answer": "D-399: hide the AI lines while KEY is off for the business; show them once the owner switches KEY on (honest to what a customer gets today)"
+  },
+  {
+   "id": "OQ-RND-I-02",
+   "question": "KEY action boundary under D-329: once KEY-TOOL-DOMAIN-HIDE hides its one adopted capability, the boundary has nothing reachable in v1, and the Release 0 titles name a tool the amended cases no longer run (D-392). Which capability should the boundary adopt in v1?",
+   "default": "(i) a separate KEY-BOUNDARY-V1-CAPABILITY packet adopting one capability the owner names, with the Release 0 titles amended to name it (amending D-329's titles verbatim); fallback (iii), a dormant boundary in v1 with retitled cases, if no capability is named",
+   "options": [
+    "(i) separate packet adopting one owner-named capability, amended Release 0 titles",
+    "(ii) helpdesk read-write for legacy businesses (rejected in the record: no ruling)",
+    "(iii) dormant boundary in v1, cases retitled"
+   ],
+   "blocking": [
+    "FU-L-102"
+   ],
+   "source": "RND-I-KEY-SURFACE (2026-12-02) section 5",
+   "status": "answered",
+   "answer": "D-399 (#273 7363242131 item 2): fallback (iii), a dormant KEY action boundary in v1 with the Release 0 cases retitled; no capability is named yet, so KEY-BOUNDARY-V1-CAPABILITY opens when the owner names one"
+  },
+  {
+   "id": "OQ-RND-H-01",
+   "question": "Web error reporting (WEB-ERROR-REPORTING-RECUT) and the processor list: D-394 (OQ-HB-07) allows only providers with a signed data-processing agreement to hold the healthcare tenants' data, and error events can carry request data after scrubbing. Is Sentry on that list?",
+   "default": "ship switched off with no DSN (Replay off, scrubbing on); the owner sets the production DSN only after Sentry is on the DPA list; the same applies to the server's existing DSN; no code waits on the answer",
+   "blocking": [],
+   "source": "RND-H-HYGIENE (2026-12-02) section 5",
+   "status": "answered",
+   "answer": "D-399: ship switched off with no DSN (Replay off, scrubbing on); the owner sets the production DSN only after Sentry is on the DPA list; the same applies to the server's existing DSN; no code waits on the answer"
+  },
+  {
+   "id": "OQ-RND-A-02",
+   "question": "Is the price on a single booking or calendar event a money signal under D-100 (a stored price may be discounted or custom; a deposit is billed money)?",
+   "default": "a booking shows its service's public list price to bookings readers; a price that differs from the list price, deposits, amounts paid and every total or income summary need revenue read (D-234: ambiguous fails closed)",
+   "blocking": [],
+   "source": "RND-A-ACCESS-SIGHT (2026-12-02) section 5; census triage, not blocking a P0",
+   "status": "answered",
+   "answer": "D-399: a booking shows its service's public list price to bookings readers; a price that differs from the list price, deposits, amounts paid and every total or income summary need revenue read (D-234: ambiguous fails closed)"
+  },
+  {
+   "id": "OQ-RND-A-03",
+   "question": "A member without revenue read still sees order items, quantities and public storefront prices, so can estimate an order's gross value. Accept? (record only)",
+   "default": "accept and record as a residual under D-100: fulfilment needs quantities, and the prices are public",
+   "blocking": [],
+   "source": "RND-A-ACCESS-SIGHT (2026-12-02) section 5",
+   "status": "answered",
+   "answer": "D-399: accept and record as a residual under D-100: fulfilment needs quantities, and the prices are public"
+  },
+  {
+   "id": "OQ-RND-B-01",
+   "question": "Custom domains (FU-L-075): should v1 build custom domains (host routing and certificate issuance)? Hiding the inputs (CUSTOM-DOMAIN-HIDE) goes ahead either way under D-303 and D-331; this decides only whether a build packet follows",
+   "default": "no: a V1+ packet with its own infrastructure review, stored values kept; if built, that packet also sends null on clear (O14)",
+   "blocking": [],
+   "source": "RND-B-TRUTHFUL-UI (2026-12-02) section 10",
+   "status": "answered",
+   "answer": "D-399: no: a V1+ packet with its own infrastructure review, stored values kept; if built, that packet also sends null on clear (O14)"
+  },
+  {
+   "id": "OQ-RND-C-01",
+   "question": "Does D-394 cover the research index's own questions OQ-3, 6, 7, 8 and 9 as recommended (research-recommendations/README.md)? OQ-3 (the model catalog) is the one RR-MODEL-LIFECYCLE-GUARD needs (FU-L-053 (b))",
+   "default": "yes: D-394 rules all five as the index recommended; P441 fills the catalog, and the guard's spec fails while every entry is unverified and a live route uses the model",
+   "blocking": [],
+   "source": "RND-C-HALF-BUILT (2026-12-02) section 10",
+   "status": "answered",
+   "answer": "D-399: yes: D-394 rules all five as the index recommended; P441 fills the catalog, and the guard's spec fails while every entry is unverified and a live route uses the model"
+  },
+  {
+   "id": "OQ-RND-E-02",
+   "question": "Store checkout takes tax after the discount, while invoices take it on the subtotal before the discount (D-164, held for the accountant). Add store checkout to the D-164 question?",
+   "default": "add store checkout to the D-164 question and change neither until it is answered, so one answer settles both",
+   "blocking": [],
+   "source": "RND-E-MONEY-MATHS (2026-12-02) section 10, question 2",
+   "status": "answered",
+   "answer": "D-399: add store checkout to the D-164 question and change neither until it is answered, so one answer settles both"
+  },
+  {
+   "id": "OQ-RND-F-01",
+   "question": "Moderate and low advisories (FU-L-009, FU-L-092): keep the blocking audit at high with a shrink-only register, or block at moderate? And which advisory source counts: pnpm audit, Dependabot, or both?",
+   "default": "keep high as the blocking level; add the register and shrink-only counts (DEP-ADVISORY-REGISTER); fix production-path moderates in the normal flow; audit every tracked lockfile, or delete the sandbox lockfile if it is not a deliverable",
+   "blocking": [],
+   "source": "RND-F-PIPELINE (2026-12-02) section 5, question 1",
+   "status": "answered",
+   "answer": "D-399: keep high as the blocking level; add the register and shrink-only counts (DEP-ADVISORY-REGISTER); fix production-path moderates in the normal flow; audit every tracked lockfile, or delete the sandbox lockfile if it is not a deliverable"
+  },
+  {
+   "id": "OQ-RND-F-02",
+   "question": "The security contact in SECURITY.md (FU-L-076): keep a personal address, or switch to GitHub's private vulnerability reporting?",
+   "default": "switch to private vulnerability reporting: the owner enables it in the repository's security settings and SECURITY.md points there",
+   "blocking": [],
+   "source": "RND-F-PIPELINE (2026-12-02) section 5, question 2",
+   "status": "answered",
+   "answer": "D-399: switch to private vulnerability reporting: the owner enables it in the repository's security settings and SECURITY.md points there"
+  },
+  {
+   "id": "OQ-JRN-01",
+   "question": "Are journey G and L steps launch-blocking (D-263 and D-378 against D-315(2) and D-331(4))? Also confirm moving SWP-STORE-PUBLIC-POLISH and SWP-STORE-FRAME to launch",
+   "default": "D-263 stands: G, K and L steps block launch only where a launch-track packet covers them (G1, G3, G4, G8, G9); G7 and L1 to L7 stay visible as red and ship after launch, except QUICK-SALE-WEB (with SALES-ORDERS-TAB) for the healthcare beta; confirm the two track moves",
+   "blocking": [],
+   "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
+   "status": "answered",
+   "answer": "D-399: D-263 stands: G, K and L steps block launch only where a launch-track packet covers them (G1, G3, G4, G8, G9); G7 and L1 to L7 stay visible as red and ship after launch, except QUICK-SALE-WEB (with SALES-ORDERS-TAB) for the healthcare beta; confirm the two track moves"
+  },
+  {
+   "id": "OQ-JRN-02",
+   "question": "May the merge queue gate on a journey ratchet (no step regressed, every red step listed and owned) before every launch step is green (D-331(3))?",
+   "default": "yes: the check's name says what it proves, the census shows every red step and its owner, and GATE-JOURNEY-RUN still requires all launch steps green",
+   "blocking": [],
+   "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
+   "status": "answered",
+   "answer": "D-399: yes: the check's name says what it proves, the census shows every red step and its owner, and GATE-JOURNEY-RUN still requires all launch steps green"
+  },
+  {
+   "id": "OQ-JRN-03",
+   "question": "What does online checkout offer for a business that never saved Getting paid, and when every method is off?",
+   "default": "keys absent: Cash offered, Bank transfer not (only an explicit false hides Cash); every method off: a booking with no deposit can be placed and the business sends an invoice; an order or a deposit booking cannot be placed and the page says online payment is not yet taken",
+   "blocking": [],
+   "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
+   "status": "answered",
+   "answer": "D-399: keys absent: Cash offered, Bank transfer not (only an explicit false hides Cash); every method off: a booking with no deposit can be placed and the business sends an invoice; an order or a deposit booking cannot be placed and the page says online payment is not yet taken"
+  },
+  {
+   "id": "OQ-JRN-04",
+   "question": "May journey step K4 assert at most one, instead of exactly one, session-list request per open of the KEY drawer (a journey edit under D-368)?",
+   "default": "yes: at most one still catches BUG-043's loop, and since P433 sessions load on mount, so exactly one fails on correct behaviour",
+   "blocking": [],
+   "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
+   "status": "answered",
+   "answer": "D-399: yes: at most one still catches BUG-043's loop, and since P433 sessions load on mount, so exactly one fails on correct behaviour"
+  },
+  {
+   "id": "OQ-P443-PLAN-CAPS",
+   "question": "P443 KEY metering: what numeric KEY spend cap does each plan carry?",
+   "default": "no numeric caps per plan; caps are set by the business only until the owner names figures; the KEYFLOW fair-use cap stays display-only",
+   "blocking": [],
+   "source": "P443 return (#273 comment 7363650830)",
+   "status": "answered",
+   "answer": "D-400: no numeric caps per plan; business-set caps only until the owner names figures; the fair-use cap stays display-only"
+  },
+  {
+   "id": "OQ-P441-MODEL-LIST",
+   "question": "P441 model refresh: confirm the non-Anthropic model ids and prices",
+   "default": "only entries with dated evidence ship as defaults; every other entry is listed but is not a default",
+   "blocking": [],
+   "source": "P441 return (#273 comment 7363650830)",
+   "status": "answered",
+   "answer": "D-400: only entries with dated evidence ship as defaults"
+  },
+  {
+   "id": "OQ-K12-P41-CLONE",
+   "question": "May the Release 0 bound proof-admission.spec.ts be edited so K12-P41 writes its probe into a temporary shared clone instead of apps/server/test, keeping its title, assertions and meaning?",
+   "default": "yes, as a separate small packet that runs proof:release0 itself (D-265) and removes the writer-census allowlist entry in the same commit",
+   "blocking": [],
+   "source": "RND-K-K12-P41-PROBE-RACE section 8",
+   "status": "answered",
+   "answer": "D-400: yes, as a separate small packet (V1-FU-K12-P41-CLONE)"
+  },
+  {
+   "id": "OQ-KTDH-CRM-E2E",
+   "question": "KTDH option (a) needs an amendment to the Release 0 bound crm.e2e.test.ts (contacts-audit-actor manifest). Approve?",
+   "default": "approve, only inside the KTDH packet, with the reason in the commit and both reviews covering it",
+   "blocking": [],
+   "source": "KTDH build under D-399 option (a) (CONTRADICTION #273 7362039634); the crm.e2e ask went to the owner in session and has no separate #273 comment; ruled in the D-400 relay (#273 7364572658); landed per RETURN #273 7368143630",
+   "status": "answered",
+   "answer": "D-400: approved; landed in the KTDH packet at ba0864525 and merged in wave M216 (PR #423)"
+  },
+  {
+   "id": "OQ-PROOF-MUTATED-TIMEOUT",
+   "question": "A proof that passes on the clean tree but is stopped by its timeout once the defect is restored is still counted LIVE. Should a stopped mutated run count as HARNESS instead?",
+   "default": "treat a stopped mutated run as HARNESS unless the manifest declares that a timeout is the expected failure (the deadlock control)",
+   "blocking": [],
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), RND-L",
    "status": "open"
   }
  ]
