@@ -361,8 +361,14 @@ fs.writeFileSync(WINDOWS_HIDDEN_GIT_RULE, [
   "const writeFileSync = fs.writeFileSync;",
   "fs.writeFileSync = function (file, data, options) { const flag = typeof options === 'object' && options ? options.flag : undefined; if (refuse(file, flag)) throw eperm(file); return writeFileSync.call(this, file, data, options); };",
   "require('module').syncBuiltinESMExports();",
+  "if (process.env.KF_PM_PRELOAD_MARK) fs.appendFileSync(process.env.KF_PM_PRELOAD_MARK, `${process.pid}\\n`);",
   '',
 ].join('\n'));
+/**
+ * NODE_OPTIONS reads a double-quoted value with backslash escapes, so a Windows path (C:\\Users\\...) would lose its
+ * backslashes and the preload would not be found. Forward slashes work on every platform.
+ */
+const PRELOAD_OPTION = `--require "${WINDOWS_HIDDEN_GIT_RULE.split(path.sep).join('/')}"`;
 
 /**
  * Runs [first, plain, plain] at `ref` under the hidden-.git rule, with every proof logging where it ran. Returns all
@@ -372,9 +378,12 @@ function afterBreaking(first, dir, ref, env = {}) {
   const logDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pm-log-'));
   made.push(logDir);
   const log = path.join(logDir, 'where.txt');
-  const summary = withEnv({ KF_PM_LOG: log, KF_PM_REF: ref, NODE_OPTIONS: `--require "${WINDOWS_HIDDEN_GIT_RULE}"`, ...env }, () =>
+  const mark = path.join(logDir, 'preload.txt');
+  const summary = withEnv({ KF_PM_LOG: log, KF_PM_REF: ref, KF_PM_PRELOAD_MARK: mark, NODE_OPTIONS: PRELOAD_OPTION, ...env }, () =>
     runner.runManifest({ negative_controls: [first, control('second'), control('third')] }, { repoRoot: dir, ref, log: () => {} }),
   );
+  assert.ok(fs.existsSync(mark) && fs.readFileSync(mark, 'utf8').trim().length > 0,
+    `the hidden-.git preload loaded in the proofs (${PRELOAD_OPTION}); without it these tests would not apply the Windows rule`);
   const places = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').filter(Boolean) : [];
   return { results: summary.results, places };
 }
