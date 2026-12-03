@@ -36,6 +36,10 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import type { INestApplication } from '@nestjs/common';
+import type { NextFunction, Request, Response } from 'express';
+import type IORedis from 'ioredis';
+import type { InvoiceStatus } from '@prisma/client';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -57,9 +61,9 @@ const ID = {
 const NOT_PAID = ['DRAFT', 'PENDING', 'SENT', 'OVERDUE', 'PARTIALLY_PAID', 'PARTIALLY_CREDITED', 'VOID', 'FAILED', 'FULLY_CREDITED'] as const;
 const TOKEN = /^[A-Za-z0-9_-]{32,}$/;
 
-let db: any;
-let app: any;
-let redis: any;
+let db: typeof import('@keyflow/db').db;
+let app: INestApplication;
+let redis: IORedis;
 
 const eventStub = {
   emit: () => true,
@@ -106,7 +110,7 @@ function payLink(biz: string, inv: string, as: string = ID.ownerA) {
 
 let seq = 0;
 /** Seeds one invoice of `biz` in `status` directly; a PAID one carries the cash payment that paid it. */
-async function seedInvoice(biz: string, contact: string, status: string) {
+async function seedInvoice(biz: string, contact: string, status: InvoiceStatus) {
   seq += 1;
   const id = `${P}inv_${biz === ID.bizA ? 'a' : 'b'}_${status.toLowerCase()}_${seq}`;
   await db.invoice.create({
@@ -220,7 +224,7 @@ beforeAll(async () => {
 
   app = moduleRef.createNestApplication();
   // Identity attachment only. No guard is overridden.
-  app.use(async (req: any, _res: any, next: any) => {
+  app.use(async (req: Request & { user?: { id: string; email: string; role: unknown } }, _res: Response, next: NextFunction) => {
     const header = req.headers[HEADER];
     const id = typeof header === 'string' ? header : undefined;
     if (id && id.startsWith(P)) {
@@ -274,7 +278,7 @@ describe('POST receipt-link: the receipt link of a paid invoice (V1-INVOICE-SHAR
     expect(res.body.token).toMatch(TOKEN);
     expect(res.body.expiresAt).toBeNull();
     const links = await linksOf(inv);
-    expect(links.map((l: any) => [l.token, l.active, l.expiresAt, l.businessId])).toEqual([[res.body.token, true, null, ID.bizA]]);
+    expect(links.map((l) => [l.token, l.active, l.expiresAt, l.businessId])).toEqual([[res.body.token, true, null, ID.bizA]]);
 
     const again = await receiptLink(ID.bizA, inv);
     expect(again.status).toBe(201);
