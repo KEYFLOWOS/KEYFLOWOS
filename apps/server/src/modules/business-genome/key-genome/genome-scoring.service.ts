@@ -158,31 +158,38 @@ export class GenomeScoringService {
     return { ...scores, riskPenalty, overall };
   }
 
-  async computeFactScores(businessId: string): Promise<GenomeFactData[]> {
-    const rows = await this.prisma.client.genomeFact.findMany({
+  async computeFactScores(
+    businessId: string,
+    tx?: Pick<PrismaService['client'], 'genomeFact' | 'genomeEvidence'>,
+  ): Promise<GenomeFactData[]> {
+    const client = tx ?? this.prisma.client;
+    const rows = await client.genomeFact.findMany({
       where: { businessId },
     });
 
-    const facts = await Promise.all(
-      rows.map(async (row) => {
-        const summary = await this.evidenceService.evidenceSummary(businessId, row.id);
-        const fact: GenomeFactData = this.rowToDomain(row);
-        const score = this.scoreFact(fact, summary.averageStrength);
+    // Run sequentially on the single caller transaction or one pooled slot at
+    // a time (V1-FU-BLUEPRINT-POOL-CONTENTION): avoids fanning out N parallel
+    // queries onto the shared connection pool and prevents caller-tx pool
+    // self-deadlock.
+    const facts: GenomeFactData[] = [];
+    for (const row of rows) {
+      const summary = await this.evidenceService.evidenceSummary(businessId, row.id, tx);
+      const fact: GenomeFactData = this.rowToDomain(row);
+      const score = this.scoreFact(fact, summary.averageStrength);
 
-        await this.prisma.client.genomeFact.update({
-          where: { id: row.id },
-          data: {
-            completenessScore: score.completeness,
-            qualityScore: score.quality,
-            confidenceScore: score.confidence,
-            freshnessScore: score.freshness,
-            operationalReadinessScore: score.operationalReadiness,
-          },
-        });
+      await client.genomeFact.update({
+        where: { id: row.id },
+        data: {
+          completenessScore: score.completeness,
+          qualityScore: score.quality,
+          confidenceScore: score.confidence,
+          freshnessScore: score.freshness,
+          operationalReadinessScore: score.operationalReadiness,
+        },
+      });
 
-        return { ...fact, score };
-      }),
-    );
+      facts.push({ ...fact, score });
+    }
 
     return facts;
   }

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../../core/prisma/prisma.module';
+import { BusinessWriteRateLimitGuard } from '../../core/guards/business-write-rate-limit.guard';
 import { TemporalFlowModule } from '../temporal-flow/temporal-flow.module';
 import { KeyGenomeModule } from '../business-genome/key-genome/key-genome.module';
 import { BlueprintController } from './blueprint.controller';
@@ -9,7 +10,7 @@ import { BlueprintService } from './blueprint.service';
 @Module({
   imports: [PrismaModule, TemporalFlowModule, KeyGenomeModule],
   controllers: [BlueprintController],
-  providers: [BlueprintService, BlueprintReaderInterceptor],
+  providers: [BlueprintService, BlueprintReaderInterceptor, BusinessWriteRateLimitGuard],
   exports: [BlueprintService],
 })
 export class BlueprintModule {}

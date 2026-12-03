@@ -63,17 +63,23 @@ function toMissingFact(req: GenomeFactRequirement): MissingGenomeFact {
   };
 }
 
+type GenomeModuleReadinessTx = Pick<PrismaService['client'], 'genomeFact' | 'genomeModuleReadiness'>;
+
 @Injectable()
 export class GenomeModuleReadinessService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async computeReadiness(businessId: string, facts?: GenomeFactData[]): Promise<ModuleReadinessData[]> {
-    const sourceFacts = facts ?? (await this.loadFacts(businessId));
+  async computeReadiness(
+    businessId: string,
+    facts?: GenomeFactData[],
+    tx?: GenomeModuleReadinessTx,
+  ): Promise<ModuleReadinessData[]> {
+    const sourceFacts = facts ?? (await this.loadFacts(businessId, tx));
     const results: ModuleReadinessData[] = [];
 
     for (const module of KEY_GENOME_MODULE_NAMES) {
       const readiness = this.computeModuleReadiness(businessId, module, sourceFacts);
-      await this.persistReadiness(readiness);
+      await this.persistReadiness(readiness, tx);
       results.push(readiness);
     }
 
@@ -159,8 +165,9 @@ export class GenomeModuleReadinessService {
     };
   }
 
-  private async persistReadiness(data: ModuleReadinessData): Promise<void> {
-    await this.prisma.client.genomeModuleReadiness.upsert({
+  private async persistReadiness(data: ModuleReadinessData, tx?: GenomeModuleReadinessTx): Promise<void> {
+    const client = tx ?? this.prisma.client;
+    await client.genomeModuleReadiness.upsert({
       where: { businessId_module: { businessId: data.businessId, module: data.module } },
       update: {
         readinessScore: data.readinessScore,
@@ -189,8 +196,9 @@ export class GenomeModuleReadinessService {
     });
   }
 
-  private async loadFacts(businessId: string): Promise<GenomeFactData[]> {
-    const rows = await this.prisma.client.genomeFact.findMany({ where: { businessId } });
+  private async loadFacts(businessId: string, tx?: GenomeModuleReadinessTx): Promise<GenomeFactData[]> {
+    const client = tx ?? this.prisma.client;
+    const rows = await client.genomeFact.findMany({ where: { businessId } });
     return rows.map((row) => this.factRowToDomain(row));
   }
 

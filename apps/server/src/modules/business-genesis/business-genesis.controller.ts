@@ -12,6 +12,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { GenomeGateGuard } from '../../core/auth/genome-gate.guard';
+import { BusinessWriteRateLimit, BusinessWriteRateLimitGuard } from '../../core/guards/business-write-rate-limit.guard';
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { BusinessGenesisService } from './business-genesis.service';
 import { GenesisMarketStrategyService } from './genesis-market-strategy.service';
@@ -53,6 +54,8 @@ export class BusinessGenesisController {
    * answers (the blueprint, the legal disclaimer acceptance) stay open to any
    * member.
    */
+  @UseGuards(BusinessWriteRateLimitGuard)
+  @BusinessWriteRateLimit(30, 60_000)
   @Post('answers')
   async submitAnswers(
     @Param('businessId') businessId: string,

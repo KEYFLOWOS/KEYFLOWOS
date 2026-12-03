@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { BusinessWriteRateLimitGuard } from '../../core/guards/business-write-rate-limit.guard';
 import { IdentityController } from './identity.controller';
 import { IdentityService } from './identity.service';
 import { IdentitySignupService } from './identity-signup.service';
@@ -16,7 +17,7 @@ import { PrismaModule } from '../../core/prisma/prisma.module';
 @Module({
   imports: [AiModule, NotificationsModule, BlueprintModule, PrismaModule],
   controllers: [IdentityController],
-  providers: [IdentityPasswordService, IdentityService, IdentitySignupService, BusinessContextService, AuthSecurityService, PasswordPolicyService, FoundingMembershipService, LegacyModulesService],
+  providers: [BusinessWriteRateLimitGuard, IdentityPasswordService, IdentityService, IdentitySignupService, BusinessContextService, AuthSecurityService, PasswordPolicyService, FoundingMembershipService, LegacyModulesService],
   exports: [IdentityService, IdentitySignupService, BusinessContextService, AuthSecurityService, PasswordPolicyService, FoundingMembershipService, LegacyModulesService],
 })
 export class IdentityModule {}

@@ -89,8 +89,10 @@ export class GenomeEvidenceService {
   async evidenceSummary(
     businessId: string,
     factId: string,
+    tx?: Pick<PrismaService['client'], 'genomeEvidence'>,
   ): Promise<{ count: number; averageStrength: number; latestEvidenceAt: string | null }> {
-    const aggregations = await this.prisma.client.genomeEvidence.aggregate({
+    const client = tx ?? this.prisma.client;
+    const aggregations = await client.genomeEvidence.aggregate({
       where: { businessId, factId },
       _avg: { evidenceStrength: true },
       _count: { id: true },

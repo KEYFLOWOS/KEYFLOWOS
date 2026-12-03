@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -73,10 +73,28 @@ const SCHEMA_VERSION = 2;
 /**
  * The transaction updateBlueprint opens for itself when its caller passes
  * none. It may wait on the business's blueprint row behind another writer's
- * transaction (a caller's own default lasts up to five seconds), so it is
- * given longer than the default five to wait, read, merge and write.
+ * transaction, bounded by `BLUEPRINT_LOCK_TIMEOUT_SETTING` so a contended
+ * row lock returns 503 quickly and releases the pooled connection.
  */
 const BLUEPRINT_WRITE_TX = { maxWait: 5_000, timeout: 15_000 } as const;
+
+/**
+ * Transaction-local Postgres lock_timeout applied before acquiring
+ * `FOR NO KEY UPDATE` on `business_blueprints` (V1-FU-BLUEPRINT-POOL-CONTENTION).
+ */
+const BLUEPRINT_LOCK_TIMEOUT_SETTING = '3000ms';
+
+function isPostgresLockTimeoutError(err: unknown): boolean {
+  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2010') {
+    const meta = err.meta as { code?: string; message?: string } | undefined;
+    if (meta?.code === '55P03') return true;
+    if (typeof meta?.message === 'string' && /lock timeout/i.test(meta.message)) return true;
+  }
+  const pgCode = (err as { code?: unknown } | null)?.code;
+  if (pgCode === '55P03') return true;
+  const msg = err instanceof Error ? err.message : String(err);
+  return /canceling statement due to lock timeout|55P03/i.test(msg);
+}
 
 /**
  * Original 10 blueprint sections that drive the onboarding completeness
@@ -315,12 +333,13 @@ export class BlueprintService {
    * seed inside this step takes only FOR KEY SHARE on the business row (the
    * INSERT's foreign-key check), which FOR NO KEY UPDATE does not block.
    *
-   * The fact scoring runs before the lock: it reads and writes genome_facts on
-   * pooled connections (never on `tx`) and is the slow step, and its result
-   * does not depend on the blueprint row. Only the row lock, the read, the
-   * in-memory merge and scoring, and the one UPDATE run under the lock; the
-   * fact sync, the readiness recomputation and the events follow it (after
-   * the commit when this call owns the transaction).
+   * Pool discipline (V1-FU-BLUEPRINT-POOL-CONTENTION): when a caller passes
+   * `tx`, fact scoring and module readiness run on that same `tx` (and
+   * fire-and-forget fact backfill is deferred via `setImmediate`) so a caller
+   * transaction holding a pooled connection never demands a second connection
+   * from the shared pool. When this call owns the transaction (`tx` omitted),
+   * fact scoring runs before opening the write transaction and readiness runs
+   * after it commits, keeping the row lock narrow.
    */
   async updateBlueprint(
     businessId: string,
@@ -328,14 +347,14 @@ export class BlueprintService {
     tx?: PrismaTx,
   ): Promise<BlueprintData> {
     const sanitizedPatch = stripServerOwnedBlueprintFields(patch);
-    const facts = await this.genomeScoring.computeFactScores(businessId);
+    const facts = await this.genomeScoring.computeFactScores(businessId, tx);
 
     const write = (client: PrismaTx) => this.writeSectionsLocked(client, businessId, sanitizedPatch, facts);
     const { current, updated, genomeResult } = tx
       ? await write(tx)
       : await this.prisma.client.$transaction(write, BLUEPRINT_WRITE_TX);
 
-    await this.afterBlueprintWrite(businessId, sanitizedPatch, facts, current, genomeResult);
+    await this.afterBlueprintWrite(businessId, sanitizedPatch, facts, current, genomeResult, tx);
     return this.serialize(updated);
   }
 
@@ -368,7 +387,7 @@ export class BlueprintService {
   ): Promise<RecordLegalDisclaimerResult> {
     const { actorId, tx, deferAfterCommit = false } = options;
     const activityTitle = options.activityTitle ?? 'Accepted the legal disclaimer';
-    const facts = await this.genomeScoring.computeFactScores(businessId);
+    const facts = await this.genomeScoring.computeFactScores(businessId, tx);
 
     const runInTx = async (client: PrismaTx): Promise<{
       disclaimerAcceptedAt: string;
@@ -466,6 +485,7 @@ export class BlueprintService {
             facts,
             outcome.afterCommitArgs!.current,
             outcome.afterCommitArgs!.genomeResult,
+            deferAfterCommit ? undefined : tx,
           )
       : undefined;
 
@@ -487,20 +507,30 @@ export class BlueprintService {
     facts: GenomeFactData[],
     current: Awaited<ReturnType<BlueprintService['lockBlueprintRecord']>>,
     genomeResult: GenomeIntegrityResult,
+    tx?: PrismaTx,
   ) {
     // Keep the GenomeFact kernel in sync with the blueprint: every write path
     // (chat tool, onboarding, genome chat) reconciles its changed sections so
     // facts never starve behind the blueprint. Fire-and-forget — a sync
-    // failure must never fail the blueprint update itself.
+    // failure must never fail the blueprint update itself. When running inside
+    // a caller transaction, schedule backfill via setImmediate so it does not
+    // grab a second pooled connection before `tx` finishes.
     const patchedColumns = SECTION_KEYS.filter(
       (key) => patch[key] && typeof patch[key] === 'object',
     );
     if (patchedColumns.length > 0) {
-      this.genomeBackfill.backfill(businessId, patchedColumns).catch((err: unknown) => {
-        this.logger.warn(
-          `Genome fact sync failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
-        );
-      });
+      const triggerBackfill = () => {
+        this.genomeBackfill.backfill(businessId, patchedColumns).catch((err: unknown) => {
+          this.logger.warn(
+            `Genome fact sync failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
+          );
+        });
+      };
+      if (tx) {
+        setImmediate(triggerBackfill);
+      } else {
+        triggerBackfill();
+      }
     }
 
     this.emitGenomeUpdated(businessId, 'genome.updated', 'Business Genome updated', {
@@ -509,7 +539,7 @@ export class BlueprintService {
     });
 
     // P2-6: keep module and department readiness in sync with the latest DNA.
-    await this.moduleReadiness.computeReadiness(businessId, facts).catch((err: unknown) => {
+    await this.moduleReadiness.computeReadiness(businessId, facts, tx).catch((err: unknown) => {
       this.logger.warn(`Module readiness recomputation failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
     });
     // P2-7: auto-version the constitution when the genome moves by >= 1 point.
@@ -1737,8 +1767,17 @@ export class BlueprintService {
    * serialization failure (40001) instead: such a caller must retry.
    */
   private async lockBlueprintRecord(businessId: string, tx: PrismaTx) {
-    const lockRow = () =>
-      tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM business_blueprints WHERE business_id = ${businessId} FOR NO KEY UPDATE`;
+    await tx.$queryRaw`SELECT set_config('lock_timeout', ${BLUEPRINT_LOCK_TIMEOUT_SETTING}, true)`;
+    const lockRow = async () => {
+      try {
+        return await tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM business_blueprints WHERE business_id = ${businessId} FOR NO KEY UPDATE`;
+      } catch (err: unknown) {
+        if (isPostgresLockTimeoutError(err)) {
+          throw new ServiceUnavailableException('Blueprint is busy; please retry shortly.');
+        }
+        throw err;
+      }
+    };
     if ((await lockRow()).length === 0) {
       await this.seedFromBusiness(businessId, tx);
       await lockRow();

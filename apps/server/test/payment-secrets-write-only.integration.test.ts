@@ -125,6 +125,10 @@ async function cleanup() {
 
 /** Put a business's metaData back to the seeded payment configuration (raw SQL: no writer under test runs). */
 async function reset(businessId: string, meta: Record<string, unknown> = { ...SECRET, ...PUBLIC_META }) {
+  const { clearBusinessWriteRateLimitBuckets } = await import(
+    '../src/core/guards/business-write-rate-limit.guard'
+  );
+  clearBusinessWriteRateLimitBuckets(businessId);
   await db.$executeRawUnsafe('UPDATE businesses SET meta_data = $2::jsonb WHERE id = $1', businessId, JSON.stringify(meta));
 }
 

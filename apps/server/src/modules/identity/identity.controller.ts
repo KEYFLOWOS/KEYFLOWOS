@@ -39,6 +39,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { AdminGuard } from '../../core/auth/admin.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { BusinessWriteRateLimit, BusinessWriteRateLimitGuard } from '../../core/guards/business-write-rate-limit.guard';
 import { memberModuleLevels } from '../../core/auth/member-module-level';
 import { SupabaseAdminService } from '../../core/auth/supabase-admin.service';
 import {
@@ -993,7 +994,8 @@ export class IdentityController {
    * of UpdateBusinessDto and the service no longer writes it: completion goes
    * through the onboarding concierge's gated path.
    */
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, BusinessWriteRateLimitGuard)
+  @BusinessWriteRateLimit(30, 60_000)
   @Patch('businesses/:businessId')
   async updateBusiness(
     @Param('businessId') businessId: string,

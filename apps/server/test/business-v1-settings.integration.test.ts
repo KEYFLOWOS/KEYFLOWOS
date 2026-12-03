@@ -188,6 +188,10 @@ async function storedMeta(id: string): Promise<Record<string, any>> {
 
 /** Put bizA back: the profile columns the tests touch and its metaData. */
 async function resetBizA(meta: Record<string, unknown> = OTHER_META) {
+  const { clearBusinessWriteRateLimitBuckets } = await import(
+    '../src/core/guards/business-write-rate-limit.guard'
+  );
+  clearBusinessWriteRateLimitBuckets(ID.bizA);
   await db.business.update({
     where: { id: ID.bizA },
     data: { name: `${P}bizA-name`, tagline: null, currency: 'TTD', timezone: 'America/Port_of_Spain', metaData: meta },

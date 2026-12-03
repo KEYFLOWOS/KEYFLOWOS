@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { BusinessWriteRateLimitGuard } from '../../core/guards/business-write-rate-limit.guard';
 import { BlueprintModule } from '../blueprint/blueprint.module';
 import { AiModule } from '../ai/ai.module';
 import { DocumentsModule } from '../documents/documents.module';
@@ -24,6 +25,7 @@ import { GenomeChatService } from './genome-chat.service';
   imports: [BlueprintModule, AiModule, DocumentsModule, GovernanceModule, KeyGenomeModule],
   controllers: [BusinessGenesisController, GenomeChatController],
   providers: [
+    BusinessWriteRateLimitGuard,
     BusinessGenesisService,
     GenesisProjectionService,
     GenesisReadinessScorer,

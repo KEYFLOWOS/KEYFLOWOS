@@ -3,6 +3,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { GenomeGateGuard } from '../../core/auth/genome-gate.guard';
+import { BusinessWriteRateLimit, BusinessWriteRateLimitGuard } from '../../core/guards/business-write-rate-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
   blueprintForReader,
@@ -39,6 +40,8 @@ export class BlueprintController {
   }
 
   @RequireModuleScope('settings', 'write')
+  @UseGuards(BusinessWriteRateLimitGuard)
+  @BusinessWriteRateLimit(30, 60_000)
   @UseInterceptors(BlueprintReaderInterceptor)
   @Patch()
   async update(
@@ -49,6 +52,8 @@ export class BlueprintController {
   }
 
   @RequireModuleScope('settings', 'write')
+  @UseGuards(BusinessWriteRateLimitGuard)
+  @BusinessWriteRateLimit(30, 60_000)
   @UseInterceptors(BlueprintReaderInterceptor)
   @Post('infer/onboarding')
   async inferFromOnboarding(
@@ -59,6 +64,8 @@ export class BlueprintController {
   }
 
   @RequireModuleScope('settings', 'write')
+  @UseGuards(BusinessWriteRateLimitGuard)
+  @BusinessWriteRateLimit(30, 60_000)
   @UseInterceptors(BlueprintReaderInterceptor)
   @Post('infer/events')
   async inferFromEvents(@Param('businessId') businessId: string) {
@@ -147,9 +154,10 @@ export class BlueprintController {
   }
 
   @RequireModuleScope('settings', 'write')
+  @UseGuards(GenomeGateGuard, BusinessWriteRateLimitGuard)
+  @BusinessWriteRateLimit(30, 60_000)
   @UseInterceptors(BlueprintReaderInterceptor)
   @Patch('genome/dna/:section')
-  @UseGuards(GenomeGateGuard)
   async updateDnaSection(
     @Param('businessId') businessId: string,
     @Param('section') section: DnaSectionKey,
