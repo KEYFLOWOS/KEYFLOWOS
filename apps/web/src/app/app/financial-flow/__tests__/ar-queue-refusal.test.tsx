@@ -90,7 +90,7 @@ describe("Financial Flow: AR Clerk Queue says a refusal (SWP-CENSUS-HIDDEN revie
   });
 
   it("AR-02 a reminder sent and a clear refused: the page says the reminder went out and why the item stays, so it is not sent twice", async () => {
-    apiPostMock.mockResolvedValue({ data: { sent: true }, error: null });
+    apiPostMock.mockResolvedValue({ data: { delivered: true, channel: "email" }, error: null });
     resolveFlowSignalMock.mockResolvedValue({ data: null, error: REVENUE_READ, status: 403 });
     await pressRemind();
     const alert = await screen.findByRole("alert");
@@ -101,7 +101,7 @@ describe("Financial Flow: AR Clerk Queue says a refusal (SWP-CENSUS-HIDDEN revie
   });
 
   it("AR-03 both answered: the item is cleared and the queue reloaded, and nothing is said", async () => {
-    apiPostMock.mockResolvedValue({ data: { sent: true }, error: null });
+    apiPostMock.mockResolvedValue({ data: { delivered: true, channel: "email" }, error: null });
     resolveFlowSignalMock.mockResolvedValue({ data: { ...SIGNAL, status: "RESOLVED" }, error: null });
     await pressRemind();
     await waitFor(() => expect(fetchRoleFlowQueueMock).toHaveBeenCalledTimes(2));

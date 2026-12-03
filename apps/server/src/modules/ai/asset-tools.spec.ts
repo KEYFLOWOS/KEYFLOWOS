@@ -28,6 +28,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { getToolByName } from './flow-tool-registry';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 const MINE = 'biz_mine';
 const THEIRS = 'biz_theirs';
@@ -65,6 +69,7 @@ let svc: FlowOrchestratorService;
 function build(ownerBusinessId: string) {
   assets = makeAssetStub(ownerBusinessId);
   svc = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
     moduleRef: { get: () => assets },
   }) as FlowOrchestratorService;
 }

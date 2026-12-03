@@ -1,0 +1,18 @@
+wave_branch: "wave/v1-docs-p19"
+reviewed_head: "da02604b6b20c14d7717cf669a0bb74beb7d3a8e"
+control_room_issue: 273
+packets:
+  - "HB-PLAN-TRUTH"
+  - "V1-DOCS-P19"
+return_comments:
+  - 7371713283
+  - 7371834765
+reviews:
+  - reviewer_id: "claude-wave-docs-p19-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "da02604b6b20c14d7717cf669a0bb74beb7d3a8e"
+  - reviewer_id: "claude-wave-docs-p19-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "da02604b6b20c14d7717cf669a0bb74beb7d3a8e"

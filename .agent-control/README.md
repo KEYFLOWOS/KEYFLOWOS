@@ -32,3 +32,15 @@ See "Canonical state authority" in `docs/development/AGENT_CONTROL_PLANE.md`.
 
 `.worker/` holds local worker runtime state (lock, log, processed-directive
 cursor) and is git-ignored.
+
+## Wave review records (`waves/`)
+
+Each `wave/<name>` PR carries its dual-review record (P288, D-331) in its own file,
+`waves/<name>.yaml`, written in one commit after both reviews accept `reviewed_head`
+(template: `wave-reviews.example.yaml`). One file per branch means queued waves never conflict on
+the record (FU-PIPE-WAVE-RECORD-PER-FILE, `docs/reconstruction/rnd/RND-J-WAVE-RECORD-PER-FILE.md`).
+`scripts/ci/verify-agent-control-wave.mjs` enforces that a wave changes only its own record, that
+the record was written on the branch, and that no non-wave PR changes anything under `waves/`.
+
+`wave-reviews.yaml` is the old shared record. It is accepted only for waves opened before the
+change that wrote it themselves, and is deleted once no open wave PR uses it.

@@ -11,8 +11,20 @@ import { KeyCortexToolRegistryService, type KeyCortexToolDefinition } from './ke
  * AutonomyOrchestratorService before a proposal executes: under 30% success
  * over five uses the tool is blocked. A surface that can only ever file
  * proposals would drive the score to zero and block the approvals it filed.
+ *
+ * D-399 (KEY-TOOL-DOMAIN-HIDE, option (a)). The cases ran on
+ * helpdesk_create_ticket, which v1 hides from every business (a business with no
+ * helpdesk rows does not see the module; one with rows sees it read-only), so the
+ * registry now refuses it before the handler runs and the cases stopped reaching
+ * the scoring they are about. The scoring rule reads only the handler's answer,
+ * never the tool's name, so the cases are re-pointed to crm_add_task, a v1 tool
+ * every business sees (V1_KEY_TOOLS), with the same handler answers and the same
+ * assertions. The first case also asserts the handler ran, so none of them can
+ * pass on a refusal that never reached it.
  */
-describe('KeyCortexToolRegistryService — a handler that did not execute', () => {
+const TOOL = 'crm_add_task';
+
+describe('KeyCortexToolRegistryService — a handler that did not execute (D-399: on crm_add_task, a v1 tool)', () => {
   let registry: KeyCortexToolRegistryService;
   let upsert: ReturnType<typeof vi.fn>;
   let safety: { check: ReturnType<typeof vi.fn>; recordExecution: ReturnType<typeof vi.fn> };
@@ -21,9 +33,9 @@ describe('KeyCortexToolRegistryService — a handler that did not execute', () =
   let learning: { recordOutcome: ReturnType<typeof vi.fn> };
 
   const tool = (handler: KeyCortexToolDefinition['handler']): KeyCortexToolDefinition => ({
-    name: 'helpdesk_create_ticket',
+    name: TOOL,
     module: 'crud',
-    description: 'Create a support ticket',
+    description: 'Add a task',
     parameters: { type: 'object', properties: { title: { type: 'string' } }, required: ['title'] },
     riskTier: 2,
     requiresApproval: false,
@@ -59,16 +71,18 @@ describe('KeyCortexToolRegistryService — a handler that did not execute', () =
 
   it('a "sent for approval" answer is returned as it is and scored as nothing', async () => {
     const answer = { success: false, notExecuted: true, requiresApproval: true, error: 'Not executed: sent for approval', data: { proposalId: 'p1' } };
-    registry.register(tool(vi.fn().mockResolvedValue(answer)));
+    const handler = vi.fn().mockResolvedValue(answer);
+    registry.register(tool(handler));
 
-    const result = await registry.execute('helpdesk_create_ticket', ctx, { title: 'x' });
+    const result = await registry.execute(TOOL, ctx, { title: 'x' });
     await settleBackgroundWrites();
 
+    expect(handler).toHaveBeenCalledTimes(1);
     expect(result).toEqual(answer);
     // Not a failure of the tool.
     expect(upsert).not.toHaveBeenCalled();
     expect(learning.recordOutcome).not.toHaveBeenCalled();
-    expect(registry.getToolScore('helpdesk_create_ticket').totalUses).toBe(0);
+    expect(registry.getToolScore(TOOL).totalUses).toBe(0);
     // Not an execution against the daily limits.
     expect(safety.recordExecution).not.toHaveBeenCalled();
     // Not the outcome of the idempotency key: a retry must reach the handler again.
@@ -80,20 +94,24 @@ describe('KeyCortexToolRegistryService — a handler that did not execute', () =
   });
 
   it('a refusal is scored as nothing either', async () => {
-    registry.register(tool(vi.fn().mockResolvedValue({ success: false, notExecuted: true, requiresApproval: false, error: 'Not executed: blocked' })));
+    const handler = vi.fn().mockResolvedValue({ success: false, notExecuted: true, requiresApproval: false, error: 'Not executed: blocked' });
+    registry.register(tool(handler));
 
-    await registry.execute('helpdesk_create_ticket', ctx, { title: 'x' });
+    await registry.execute(TOOL, ctx, { title: 'x' });
     await settleBackgroundWrites();
 
+    expect(handler).toHaveBeenCalledTimes(1);
     expect(upsert).not.toHaveBeenCalled();
-    expect(registry.getToolScore('helpdesk_create_ticket').totalUses).toBe(0);
+    expect(registry.getToolScore(TOOL).totalUses).toBe(0);
   });
 
   it('five refusals do not make a failing tool of it', async () => {
-    registry.register(tool(vi.fn().mockResolvedValue({ success: false, notExecuted: true, requiresApproval: true, error: 'sent for approval' })));
-    for (let i = 0; i < 5; i++) await registry.execute('helpdesk_create_ticket', { ...ctx, idempotencyKey: undefined, sagaId: undefined }, { title: 'x' });
+    const handler = vi.fn().mockResolvedValue({ success: false, notExecuted: true, requiresApproval: true, error: 'sent for approval' });
+    registry.register(tool(handler));
+    for (let i = 0; i < 5; i++) await registry.execute(TOOL, { ...ctx, idempotencyKey: undefined, sagaId: undefined }, { title: 'x' });
     await settleBackgroundWrites();
 
+    expect(handler).toHaveBeenCalledTimes(5);
     expect(upsert).not.toHaveBeenCalled();
   });
 
@@ -102,17 +120,17 @@ describe('KeyCortexToolRegistryService — a handler that did not execute', () =
   it('a real failure is still scored as a failure', async () => {
     registry.register(tool(vi.fn().mockResolvedValue({ success: false, error: 'database is down' })));
 
-    await registry.execute('helpdesk_create_ticket', ctx, { title: 'x' });
+    await registry.execute(TOOL, ctx, { title: 'x' });
     await settleBackgroundWrites();
 
     expect(upsert).toHaveBeenCalledTimes(1);
-    expect(upsert.mock.calls[0][0].create).toMatchObject({ toolName: 'helpdesk_create_ticket', successCount: 0, failureCount: 1 });
+    expect(upsert.mock.calls[0][0].create).toMatchObject({ toolName: TOOL, successCount: 0, failureCount: 1 });
   });
 
   it('a failure that only says it needs approval is still scored: the marker is notExecuted', async () => {
     registry.register(tool(vi.fn().mockResolvedValue({ success: false, requiresApproval: true, error: 'handler-level refusal' })));
 
-    await registry.execute('helpdesk_create_ticket', ctx, { title: 'x' });
+    await registry.execute(TOOL, ctx, { title: 'x' });
     await settleBackgroundWrites();
 
     expect(upsert).toHaveBeenCalledTimes(1);
@@ -121,7 +139,7 @@ describe('KeyCortexToolRegistryService — a handler that did not execute', () =
   it('a success is still scored as a success, even if it carries the marker', async () => {
     registry.register(tool(vi.fn().mockResolvedValue({ success: true, notExecuted: true, data: { id: 't1' } })));
 
-    await registry.execute('helpdesk_create_ticket', ctx, { title: 'x' });
+    await registry.execute(TOOL, ctx, { title: 'x' });
     await settleBackgroundWrites();
 
     expect(upsert).toHaveBeenCalledTimes(1);

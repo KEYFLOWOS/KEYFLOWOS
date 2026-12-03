@@ -17,6 +17,7 @@ import {
 import { formatPrice } from "@/lib/format";
 import { ShareButtons } from "./share-buttons";
 import type { CartItem, PaymentMethod } from "./types";
+import type { GettingPaidBankDetails } from "@keyflow/shared";
 import Image from "next/image";
 
 type Props = {
@@ -47,6 +48,11 @@ type Props = {
   orderTotal?: number;
   orderCurrency?: string;
   paymentMethod?: PaymentMethod;
+  /**
+   * CHECKOUT-GETTING-PAID (FU-L-061): the bank details Settings > Getting paid saved, shown with the order or booking
+   * reference when the customer chose Bank transfer (null when bank transfer is not offered).
+   */
+  bankTransfer?: GettingPaidBankDetails | null;
   orderNumber?: string | null;
   orderId?: string | null;
   estimatedDelivery?: string | null;
@@ -107,6 +113,7 @@ const paymentMethodLabels: Record<string, string> = {
   wipay: "WiPay (Card)",
   paypal: "PayPal",
   cash: "Cash / Manual",
+  bank_transfer: "Bank transfer",
 };
 
 /** Only the customer's token page is opened: an http(s) or same-site /public/invoice/<token> URL. */
@@ -130,6 +137,7 @@ export function OrderConfirmation({
   orderTotal,
   orderCurrency,
   paymentMethod,
+  bankTransfer = null,
   orderNumber,
   orderId,
   estimatedDelivery,
@@ -421,6 +429,11 @@ export function OrderConfirmation({
         </div>
       )}
 
+      {!paymentMethod && !isOrder && bookingResults.length > 0 && (
+        // CHECKOUT-GETTING-PAID (OQ-JRN-03, every method off): a booking placed with no method; the business invoices.
+        <p className="text-xs text-gray-500 text-center">No payment was taken: the business will send you an invoice.</p>
+      )}
+
       {(paymentMethod || estimatedDelivery) && (
         <div
           className="rounded-2xl border border-gray-200 overflow-hidden text-left"
@@ -434,6 +447,26 @@ export function OrderConfirmation({
               <div className="flex justify-between text-sm">
                 <span className="text-gray-400">Payment</span>
                 <span className="text-gray-600 font-medium">{paymentMethodLabels[paymentMethod] || paymentMethod}</span>
+              </div>
+            )}
+            {paymentMethod === "bank_transfer" && bankTransfer && (
+              <div className="rounded-xl border border-gray-200 px-3 py-2.5 text-xs text-gray-600 space-y-1">
+                <p className="text-gray-500">Pay by bank transfer to:</p>
+                <div className="flex justify-between gap-3"><span className="text-gray-400">Bank</span><span>{bankTransfer.bankName}</span></div>
+                <div className="flex justify-between gap-3"><span className="text-gray-400">Account</span><span className="font-mono">{bankTransfer.bankAccountNumber}</span></div>
+                {bankTransfer.bankRoutingNumber && (
+                  <div className="flex justify-between gap-3"><span className="text-gray-400">Routing</span><span className="font-mono">{bankTransfer.bankRoutingNumber}</span></div>
+                )}
+                {bankTransfer.bankBranch && (
+                  <div className="flex justify-between gap-3"><span className="text-gray-400">Branch</span><span>{bankTransfer.bankBranch}</span></div>
+                )}
+                {bankTransfer.bankInstructions && <p className="text-gray-500">{bankTransfer.bankInstructions}</p>}
+                {(orderNumber || bookingResults[0]?.bookingId) && (
+                  <div className="flex justify-between gap-3">
+                    <span className="text-gray-400">Reference</span>
+                    <span className="font-mono">{orderNumber || bookingResults[0]?.bookingId}</span>
+                  </div>
+                )}
               </div>
             )}
             {estimatedDelivery && (

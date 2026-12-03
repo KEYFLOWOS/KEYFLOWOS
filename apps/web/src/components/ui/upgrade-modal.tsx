@@ -5,44 +5,23 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles, Crown, Zap, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
+import { PLAN_TABLE, type PlanCopy, type PlanTier } from "@/lib/plan-table";
 
-const PLAN_INFO: Record<string, { name: string; priceTTD: number; priceUSD: number; icon: typeof Zap; color: string; features: string[] }> = {
-  FREE: {
-    name: "Free",
-    priceTTD: 0,
-    priceUSD: 0,
-    icon: Zap,
-    color: "--kf-info",
-    features: [],
-  },
-  FLOW: {
-    name: "Flow",
-    priceTTD: 99,
-    priceUSD: 15,
-    icon: Sparkles,
-    color: "--kf-accent1",
-    features: [
-      "Unlimited invoices & quotes",
-      "Advanced automations",
-      "Priority support",
-      "Custom branding",
-    ],
-  },
-  KEYFLOW: {
-    name: "KeyFlow",
-    priceTTD: 249,
-    priceUSD: 39,
-    icon: Crown,
-    color: "--kf-accent2",
-    features: [
-      "Everything in Flow",
-      "Unlimited team members",
-      "Advanced analytics",
-      "White-label options",
-      "API access",
-    ],
-  },
+/**
+ * PLAN-TABLE (D-160, D-161): the plan's name, prices and feature lines come from the one web copy of the server plan
+ * table (lib/plan-table.ts), so the modal cannot sell a feature no plan gives. Only the icon and colour live here.
+ */
+const PLAN_STYLE: Record<PlanTier, { icon: typeof Zap; color: string }> = {
+  FREE: { icon: Zap, color: "--kf-info" },
+  FLOW: { icon: Sparkles, color: "--kf-accent1" },
+  KEYFLOW: { icon: Crown, color: "--kf-accent2" },
 };
+
+/** The plan a prompt asks for, from the plan table; a plan it does not name is FLOW. */
+export function upgradePlanInfo(requiredPlan: string | undefined): PlanCopy & { icon: typeof Zap; color: string } {
+  const id: PlanTier = requiredPlan && Object.hasOwn(PLAN_TABLE, requiredPlan) ? (requiredPlan as PlanTier) : "FLOW";
+  return { ...PLAN_TABLE[id], ...PLAN_STYLE[id] };
+}
 
 interface UpgradeModalProps {
   open: boolean;
@@ -63,7 +42,7 @@ export function UpgradeModal({
   currentUsage,
   limit,
 }: UpgradeModalProps) {
-  const plan = PLAN_INFO[requiredPlan] || PLAN_INFO.FLOW;
+  const plan = upgradePlanInfo(requiredPlan);
   const PlanIcon = plan.icon;
   const layerRef = useRef<HTMLDivElement>(null);
   useOverlayLayer(open, layerRef, onClose);
@@ -137,14 +116,14 @@ export function UpgradeModal({
 
             {plan.features.length > 0 && (
               <div className="px-5 pb-4">
-                <div className="rounded-xl border border-border/40 bg-muted/10 p-3 space-y-1.5">
+                <ul className="rounded-xl border border-border/40 bg-muted/10 p-3 space-y-1.5 max-h-52 overflow-y-auto">
                   {plan.features.map((f) => (
-                    <div key={f} className="flex items-center gap-2 text-xs">
+                    <li key={f} className="flex items-center gap-2 text-xs">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: `hsl(var(${plan.color}))` }} />
                       <span>{f}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             )}
 

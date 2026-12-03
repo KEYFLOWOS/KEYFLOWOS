@@ -1,4 +1,31 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterAll, vi } from 'vitest';
+
+/*
+ * D-399 (KEY-TOOL-DOMAIN-HIDE, option (a); OQ-RND-I-02 fallback (iii)). The KEY action boundary's only adopted
+ * capability is helpdesk_create_ticket, and v1 hides it from every business: a business with no helpdesk rows does
+ * not see the module, and one that holds them sees it read-only. So in v1 the boundary is dormant. The cases of
+ * "EXECUTE_TOOL wrapper identity" prove the boundary's machinery, which KEY-BOUNDARY-V1-CAPABILITY will adopt a
+ * capability for; they run with the list answering that the business sees the helpdesk module whole (`seesHelpdesk`),
+ * and the cases under "D-399: in v1 the boundary is dormant" run with the list's real answer and prove what v1 does.
+ * The switch replaces only `v1ModuleSight`'s answer for the module that holds the capability: every reader of the
+ * sight (the proposal writer, its executor and the boundary) still resolves it from the business as it does live.
+ * FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts runs isolate:false): the registry is reset so the mock reaches the
+ * services imported below, and reset again after the last test.
+ */
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
+const helpdeskSight = vi.hoisted(() => ({ seesHelpdesk: true }));
+vi.mock('@keyflow/shared', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@keyflow/shared')>();
+  const capabilityModule = actual.V1_HIDDEN_MODULES.find((m) => (m.keyTools as readonly string[]).includes('helpdesk_create_ticket'))?.key;
+  return {
+    ...actual,
+    v1ModuleSight: (...args: Parameters<typeof actual.v1ModuleSight>) =>
+      helpdeskSight.seesHelpdesk && args[0].key === capabilityModule ? 'full' : actual.v1ModuleSight(...args),
+  };
+});
+
+import { ForbiddenException } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { KeyActionProposalService } from './key-action-proposal.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -20,7 +47,8 @@ function createMockClient() {
   const client: any = {
     rows,
     user: { findUnique: vi.fn(async () => ({ role: 'USER', deletedAt: null, bannedAt: null })) },
-    business: { findFirst: vi.fn(async () => ({ ownerId: 'user_1' })) },
+    // findUnique: the business's settings, read by the KEY tool sight (D-399 cases); none set.
+    business: { findFirst: vi.fn(async () => ({ ownerId: 'user_1' })), findUnique: vi.fn(async () => ({ metaData: null })) },
     membership: {
       findUnique: vi.fn(async () => ({ id: 'm_1', role: 'OWNER', maxApprovalTier: 0, permissionScopes: null })),
     },
@@ -63,6 +91,7 @@ describe('KeyActionProposalService', () => {
   let moduleRef: TestingModule;
 
   beforeEach(async () => {
+    helpdeskSight.seesHelpdesk = true;
     mockClient = createMockClient();
 
     moduleRef = await Test.createTestingModule({
@@ -300,7 +329,7 @@ describe('KeyActionProposalService', () => {
   // proved here is the routing: which identity is evaluated, and that an
   // adopted capability never reaches the unguarded EXECUTING write or the
   // executor plugin.
-  describe('EXECUTE_TOOL wrapper identity', () => {
+  describe('EXECUTE_TOOL wrapper identity (D-399: boundary dormant in v1; its machinery with the helpdesk module seen)', () => {
     const wrapper = (toolName: string, inputPayload: Record<string, unknown>) => ({
       sourceType: 'AI_PLAN' as const,
       title: 'Plan step',
@@ -369,6 +398,45 @@ describe('KeyActionProposalService', () => {
       expect(admit).not.toHaveBeenCalled();
       expect(executor.execute).toHaveBeenCalledTimes(1);
       expect(executed.status).toBe('EXECUTED');
+    });
+  });
+
+  describe('D-399: in v1 the boundary is dormant', () => {
+    const wrapper = (toolName: string, inputPayload: Record<string, unknown>) => ({
+      sourceType: 'AI_PLAN' as const,
+      title: 'Plan step',
+      actionType: 'EXECUTE_TOOL' as const,
+      payload: { toolName, inputPayload },
+    });
+
+    it('a proposal for helpdesk_create_ticket is refused when created: nothing is stored, sealed or prepared', async () => {
+      helpdeskSight.seesHelpdesk = false;
+      const boundary = moduleRef.get(KeyActionBoundaryService);
+      const prepare = vi.spyOn(boundary, 'prepare');
+
+      const created = service.create('biz_1', wrapper('helpdesk_create_ticket', { title: 'From a plan' }));
+      await expect(created).rejects.toBeInstanceOf(ForbiddenException);
+      await expect(created).rejects.toThrow('not available in this version');
+
+      expect(mockClient.keyActionProposal.create).not.toHaveBeenCalled();
+      expect(mockClient.rows).toHaveLength(0);
+      expect(prepare).not.toHaveBeenCalled();
+    });
+
+    it('a helpdesk proposal stored and approved before the module left sight is refused at execution, and the boundary never admits it', async () => {
+      const boundary = moduleRef.get(KeyActionBoundaryService);
+      const autonomy = moduleRef.get(AutonomyOrchestratorService);
+      const admit = vi.spyOn(boundary, 'admit');
+      const created = await service.create('biz_1', wrapper('helpdesk_create_ticket', { title: 'From a plan' }));
+      mockClient.rows[0].status = 'APPROVED';
+
+      helpdeskSight.seesHelpdesk = false;
+      await expect(service.execute('biz_1', created.id, 'user_1', true, true)).rejects.toThrow('not available in this version');
+
+      expect(admit).not.toHaveBeenCalled();
+      expect(executor.execute).not.toHaveBeenCalled();
+      expect(autonomy.evaluateAction).not.toHaveBeenCalled();
+      expect(mockClient.rows[0].status).toBe('APPROVED');
     });
   });
 });

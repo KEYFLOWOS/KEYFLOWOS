@@ -299,10 +299,13 @@ describe('W11-STORE-CHECKOUT-METHOD-GATE: the methods a storefront checkout may 
     }
   });
 
-  it('SCM-02 (W11-STORE-CHECKOUT-METHOD-GATE, F-21): a storefront checkout may name CASH, MANUAL, WIPAY, PAYPAL or STRIPE, and the list cannot be changed at runtime', () => {
-    expect([...STOREFRONT_CHECKOUT_METHODS]).toEqual(['CASH', 'MANUAL', 'WIPAY', 'PAYPAL', 'STRIPE']);
+  // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1): BANK_TRANSFER joins the offline methods (D-18: no provider
+  // session); whether a business offers CASH, MANUAL or BANK_TRANSFER is Settings > Getting paid's
+  // (getting-paid-checkout.spec.ts).
+  it('SCM-02 (W11-STORE-CHECKOUT-METHOD-GATE, F-21; CHECKOUT-GETTING-PAID): a storefront checkout may name CASH, MANUAL, BANK_TRANSFER, WIPAY, PAYPAL or STRIPE, and the list cannot be changed at runtime', () => {
+    expect([...STOREFRONT_CHECKOUT_METHODS]).toEqual(['CASH', 'MANUAL', 'BANK_TRANSFER', 'WIPAY', 'PAYPAL', 'STRIPE']);
     expect(Object.isFrozen(STOREFRONT_CHECKOUT_METHODS)).toBe(true);
-    for (const method of ['CARD', 'BITCOIN', 'BANK_TRANSFER']) {
+    for (const method of ['CARD', 'BITCOIN', 'BANK']) {
       expect(STOREFRONT_CHECKOUT_METHODS.includes(method), method).toBe(false);
     }
   });

@@ -10,8 +10,31 @@
  * checks the invariant behind "UNKNOWN is impossible": tickets, executed
  * actions and completed claims are the same set, and no claim is left open.
  */
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildBoundaryFixture, deferred, settle, sleep } from './helpers/key-action-boundary.fixture';
+
+/*
+ * D-399 (KEY-TOOL-DOMAIN-HIDE, option (a); OQ-RND-I-02 fallback (iii)). The boundary's only adopted capability is
+ * helpdesk_create_ticket, and v1 hides it from every business: a business with no helpdesk rows does not see the
+ * module, and one that holds them sees it read-only (packages/shared/src/v1-modules.ts, read by v1ModuleSight). So in
+ * v1 the boundary is dormant, until KEY-BOUNDARY-V1-CAPABILITY adopts a capability the owner names. Every case of
+ * KF-EXEC-ACTION-001 below proves the boundary's machinery, so it runs with the list answering that the business sees
+ * the helpdesk module whole (`helpdeskSight.seesHelpdesk`, on by default): the switch replaces only v1ModuleSight's
+ * answer for the module that holds the capability, and every reader of the sight (the proposal writer and its
+ * executor, the orchestrator's executor, the cortex registry and the boundary's prepare and admit) still resolves it
+ * from the real database as it does live. The cases titled "D-399: in v1 the boundary is dormant" turn the switch off
+ * and prove what v1 does with the list's real answer.
+ */
+const helpdeskSight = vi.hoisted(() => ({ seesHelpdesk: true }));
+vi.mock('@keyflow/shared', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@keyflow/shared')>();
+  const capabilityModule = actual.V1_HIDDEN_MODULES.find((m) => (m.keyTools as readonly string[]).includes('helpdesk_create_ticket'))?.key;
+  return {
+    ...actual,
+    v1ModuleSight: (...args: Parameters<typeof actual.v1ModuleSight>) =>
+      helpdeskSight.seesHelpdesk && args[0].key === capabilityModule ? 'full' : actual.v1ModuleSight(...args),
+  };
+});
 
 type BoundaryFixture = Awaited<ReturnType<typeof buildBoundaryFixture>>;
 
@@ -30,6 +53,7 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
+  helpdeskSight.seesHelpdesk = true;
   await fx.reset();
 });
 
@@ -69,7 +93,7 @@ async function expectRefused(p: Promise<unknown>, code: string) {
 }
 
 // ---------------------------------------------------------------------------
-describe('P1 — capability identity: a wrapper never substitutes for the capability', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P1 — capability identity: a wrapper never substitutes for the capability', () => {
   const wrapper = () => ({
     sourceType: 'AI_PLAN' as const,
     title: 'Plan step: open a ticket',
@@ -147,7 +171,7 @@ describe('P1 — capability identity: a wrapper never substitutes for the capabi
 });
 
 // ---------------------------------------------------------------------------
-describe('P2 — mutated parameters invalidate prior control evidence', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence', () => {
   const FULL = { title: 'Original', description: 'As approved', contactId: undefined as string | undefined, priority: 'LOW', source: 'EMAIL' };
 
   // One case per material field. The evidence was given for the original
@@ -207,7 +231,7 @@ describe('P2 — mutated parameters invalidate prior control evidence', () => {
 });
 
 // ---------------------------------------------------------------------------
-describe('control evidence is server-issued and bound to the action and the principal', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: control evidence is server-issued and bound to the action and the principal', () => {
   it('the requester confirms their own action, and it executes', async () => {
     const actionId = await prepareForStaff();
     const before = Date.now();
@@ -287,7 +311,7 @@ describe('control evidence is server-issued and bound to the action and the prin
 });
 
 // ---------------------------------------------------------------------------
-describe('P4 — revocation or demotion before claim admission yields zero tickets', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets', () => {
   it('the approver’s Membership is hard-deleted after they approved', async () => {
     const actionId = await proposeAndApprove();
     await fx.db.$executeRawUnsafe(`DELETE FROM memberships WHERE id = '${ID.mAdmin}'`);
@@ -513,7 +537,7 @@ describe('P4 — revocation or demotion before claim admission yields zero ticke
 });
 
 // ---------------------------------------------------------------------------
-describe('P5 — tightened policy or reduced autonomy forces reevaluation or rejection', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P5 — tightened policy or reduced autonomy forces reevaluation or rejection', () => {
   it('autonomy that would have cleared the action is reduced before admission', async () => {
     await fx.setAutonomy(4);
     const prepared = await fx.boundary.prepare(ID.bizA, TOOL, { title: 'Auto' }, chat(ID.staff));
@@ -583,7 +607,7 @@ describe('P5 — tightened policy or reduced autonomy forces reevaluation or rej
 });
 
 // ---------------------------------------------------------------------------
-describe('P6 — concurrent N-way execution gives exactly one claim and one ticket', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P6 — concurrent N-way execution gives exactly one claim and one ticket', () => {
   const N = 12;
 
   it(`${N} concurrent admissions of one cleared action`, async () => {
@@ -672,7 +696,7 @@ describe('P6 — concurrent N-way execution gives exactly one claim and one tick
 });
 
 // ---------------------------------------------------------------------------
-describe('P8 — successful outcome evidence names the actual SupportTicket', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P8 — successful outcome evidence names the actual SupportTicket', () => {
   it('the ticket, the action record and the claim agree, and the ticket is the envelope', async () => {
     const args = { title: '  Invoice is wrong  ', description: 'Line 3', contactId: ID.contactA, priority: 'HIGH', source: 'EMAIL', status: 'CLOSED' };
     const actionId = await proposeAndApprove(args);
@@ -736,7 +760,7 @@ describe('P8 — successful outcome evidence names the actual SupportTicket', ()
 });
 
 // ---------------------------------------------------------------------------
-describe('P10 — the principal chain is preserved', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P10 — the principal chain is preserved', () => {
   it('approved proposal from a principalless surface', async () => {
     const actionId = await proposeAndApprove();
     await fx.boundary.admit(ID.bizA, actionId, { executedBy: ID.owner });
@@ -793,7 +817,7 @@ describe('P10 — the principal chain is preserved', () => {
 });
 
 // ---------------------------------------------------------------------------
-describe('P9 — failure is explicit; a rollback before commit is retryable and never duplicates', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P9 — failure is explicit; a rollback before commit is retryable and never duplicates', () => {
   it('a crash after the ticket insert and before the commit leaves nothing, and the retry makes one ticket', async () => {
     const actionId = await proposeAndApprove();
     const real = fx.helpdesk;
@@ -911,7 +935,7 @@ describe('P9 — failure is explicit; a rollback before commit is retryable and 
 });
 
 // ---------------------------------------------------------------------------
-describe('Q1/Q4 — surfaces with no trusted principal cannot execute', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute', () => {
   const PRINCIPALLESS = ['INBOUND_CONVERSATION', 'PLAN_QUEUE', 'CORTEX_BRIDGE', 'CUSTOM_LOGIC', 'PRO_AUTO_MONITOR'] as const;
 
   it.each(PRINCIPALLESS)('%s files a human proposal and creates no ticket, at any autonomy level', async (surface) => {
@@ -972,7 +996,7 @@ describe('Q1/Q4 — surfaces with no trusted principal cannot execute', () => {
 });
 
 // ---------------------------------------------------------------------------
-describe('a plan step is one action, however often and from wherever the step is run', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: a plan step is one action, however often and from wherever the step is run', () => {
   const STEP = { title: 'Open a ticket for the plan' };
   const queue = (planStepId = 'step_1') => ({ surface: 'PLAN_QUEUE' as const, planId: 'plan_1', planStepId });
 
@@ -1073,7 +1097,7 @@ describe('a plan step is one action, however often and from wherever the step is
 });
 
 // ---------------------------------------------------------------------------
-describe('the supplementary execution log is written once per execution', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: the supplementary execution log is written once per execution', () => {
   const logged = () => fx.executionLog.logToolExecution.mock.calls;
 
   it('the confirm path writes it, because it no longer passes through executeTool', async () => {
@@ -1120,7 +1144,7 @@ describe('the supplementary execution log is written once per execution', () => 
 });
 
 // ---------------------------------------------------------------------------
-describe('tenant binding of an action', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: tenant binding of an action', () => {
   it('an action of one business cannot be confirmed, executed or voided through another', async () => {
     const actionId = await prepareForStaff();
 
@@ -1148,5 +1172,75 @@ describe('tenant binding of an action', () => {
       throw e;
     }), 'ACTION_ALREADY_RESOLVED');
     expect(await fx.tickets(ID.bizA)).toHaveLength(0);
+  });
+});
+
+// ---------------------------------------------------------------------------
+describe('D-399: in v1 the boundary is dormant', () => {
+  // The list's real answer for every case here: no business sees helpdesk_create_ticket in v1.
+  beforeEach(() => {
+    helpdeskSight.seesHelpdesk = false;
+  });
+
+  it('a business with no helpdesk rows: prepare is refused NOT_AVAILABLE_IN_VERSION and records nothing', async () => {
+    const err = await expectRefused(fx.boundary.prepare(ID.bizA, TOOL, { title: 'Printer is on fire' }, chat(ID.staff)), 'NOT_AVAILABLE_IN_VERSION');
+    expect(err.actionId ?? null).toBeNull();
+    await expectRefused(
+      fx.boundary.prepare(ID.bizA, TOOL, { title: 'Call back the customer' }, { surface: 'INBOUND_CONVERSATION' }),
+      'NOT_AVAILABLE_IN_VERSION',
+    );
+    expect(await fx.actions(ID.bizA)).toHaveLength(0);
+    expect(await fx.claims()).toHaveLength(0);
+    expect(await fx.tickets()).toHaveLength(0);
+  });
+
+  it('a business with no helpdesk rows: a wrapper proposal for the tool is refused when created, and nothing is stored', async () => {
+    await expect(
+      fx.proposals.create(ID.bizA, {
+        sourceType: 'AI_PLAN',
+        title: 'Plan step: open a ticket',
+        actionType: 'EXECUTE_TOOL',
+        payload: { toolName: TOOL, inputPayload: { title: 'From a plan' } },
+      }),
+    ).rejects.toThrow(/not available in this version/);
+    expect(await fx.actions(ID.bizA)).toHaveLength(0);
+    expect(fx.autonomyOrchestrator.evaluateAction).not.toHaveBeenCalled();
+  });
+
+  it('an action recorded and approved while the module was seen is refused at admission: BLOCKED, no claim, no ticket', async () => {
+    helpdeskSight.seesHelpdesk = true;
+    const actionId = await proposeAndApprove();
+    helpdeskSight.seesHelpdesk = false;
+
+    await expectRefused(fx.boundary.admit(ID.bizA, actionId, { executedBy: ID.admin }), 'NOT_AVAILABLE_IN_VERSION');
+    expect((await fx.action(actionId)).status).toBe('BLOCKED');
+    expect(await fx.claims()).toHaveLength(0);
+    expect(await fx.tickets()).toHaveLength(0);
+    expect(fx.events.emitted.filter((e) => e.name === 'supportTicket.created')).toHaveLength(0);
+  });
+
+  it('a business that holds helpdesk rows sees the module read-only: prepare is still refused and records nothing', async () => {
+    // Its own business and owner, outside this file's prefix, so its ticket is not one of the actions' tickets
+    // the after-each invariant counts. Removed in finally.
+    const rows = { owner: 'kd399rows_owner', biz: 'kd399rows_biz', ticket: 'kd399rows_ticket' };
+    try {
+      await fx.db.user.create({ data: { id: rows.owner, email: `${rows.owner}@test.local`, role: 'USER' } });
+      await fx.db.business.create({ data: { id: rows.biz, name: 'Boundary with helpdesk rows', ownerId: rows.owner } });
+      await fx.db.membership.create({ data: { id: `${rows.biz}_m`, userId: rows.owner, businessId: rows.biz, role: 'OWNER' } });
+      await fx.db.supportTicket.create({ data: { id: rows.ticket, businessId: rows.biz, title: 'An existing ticket' } });
+
+      await expectRefused(
+        fx.boundary.prepare(rows.biz, TOOL, { title: 'Another' }, chat(rows.owner)),
+        'NOT_AVAILABLE_IN_VERSION',
+      );
+      expect(await fx.actions(rows.biz)).toHaveLength(0);
+      expect(await fx.tickets(rows.biz)).toHaveLength(1);
+    } finally {
+      await fx.db.$executeRawUnsafe(`DELETE FROM key_action_proposals WHERE business_id = '${rows.biz}'`);
+      await fx.db.$executeRawUnsafe(`DELETE FROM support_tickets WHERE business_id = '${rows.biz}'`);
+      await fx.db.$executeRawUnsafe(`DELETE FROM memberships WHERE business_id = '${rows.biz}'`);
+      await fx.db.$executeRawUnsafe(`DELETE FROM businesses WHERE id = '${rows.biz}'`);
+      await fx.db.$executeRawUnsafe(`DELETE FROM users WHERE id = '${rows.owner}'`);
+    }
   });
 });

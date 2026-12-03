@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-docs-p22"
+reviewed_head: "da46b2e9bbc95906571b6095602f1175da7ba04f"
+control_room_issue: 273
+packets:
+  - "V1-DOCS-P22"
+return_comments:
+  - 7380354646
+reviews:
+  - reviewer_id: "claude-wave-p22-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "da46b2e9bbc95906571b6095602f1175da7ba04f"
+  - reviewer_id: "claude-wave-p22-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "da46b2e9bbc95906571b6095602f1175da7ba04f"

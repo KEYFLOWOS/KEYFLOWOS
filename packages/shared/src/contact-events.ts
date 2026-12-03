@@ -93,6 +93,11 @@ export const CONTACT_EVENT_TYPES_BY_CATEGORY = {
     'booking.status.followup',
     // PR196-WAITLIST-EXPIRY (D-86): a waitlisted contact was offered a held slot.
     'booking.waitlist_offered',
+    // FU-L-088 BOOKING-FORFEIT-EVENT (SEC-GJ-2, D-26): a customer cancel kept a
+    // paid deposit. forfeitPaidDeposit logged this type without it being
+    // canonical, so the timeline write refused it with 400 after the cancel
+    // committed and the booking.cancelled follow-ups never ran.
+    'booking.deposit_forfeited',
     'store_order.created',
     'store_order.paid',
     'store_order.shipped',
@@ -287,6 +292,7 @@ export const CONTACT_EVENT_LABELS: Record<ContactEventType, string> = {
   'booking.rescheduled': 'Booking rescheduled',
   'booking.status.followup': 'Booking follow-up',
   'booking.waitlist_offered': 'Waitlist slot offered',
+  'booking.deposit_forfeited': 'Booking deposit forfeited',
   'store_order.created': 'Order placed',
   'store_order.paid': 'Order paid',
   'store_order.shipped': 'Order shipped',

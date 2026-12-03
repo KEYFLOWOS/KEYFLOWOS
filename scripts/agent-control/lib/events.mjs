@@ -18,8 +18,16 @@ import {
   validateEnvelope,
 } from './control-envelope.mjs';
 import { readEffect } from './authority-effects.mjs';
+import { ACTIVE_CONTROL_ISSUE } from './control-room.mjs';
 
-export const CONTROL_ISSUE = 80;
+/**
+ * The ACTIVE control room (D-319 / Q69): control-room comments wake the
+ * autopilot from here, and only from here. It is the last entry of the
+ * control-room ledger, scripts/agent-control/control-room.json
+ * (V1-FU-LEDGER-273): readers of authority fold every ledger issue, the
+ * archived #80 included, through lib/control-room.mjs.
+ */
+export { ACTIVE_CONTROL_ISSUE };
 
 /** Control-room message types that should wake the orchestrator. */
 export const ACTIONABLE_MESSAGE_TYPES = Object.freeze(['RETURN', 'CONTRADICTION', 'MOMENTUM', 'DIRECTIVE', 'REVIEW', 'HOLD', 'RESUME']);
@@ -141,7 +149,7 @@ export function normalizeEvent(eventName, payload = {}, options = {}) {
   const now = options.now || new Date().toISOString();
 
   if (eventName === 'issue_comment') {
-    if (payload.issue?.number !== CONTROL_ISSUE) return ignored('IGNORE', 'issue_comment', 'not the control issue');
+    if (payload.issue?.number !== ACTIVE_CONTROL_ISSUE) return ignored('IGNORE', 'issue_comment', 'not the control issue');
     const comment = payload.comment || {};
     const env = parseEnvelope(comment.body || '');
     const msg = messageFields(env);
@@ -327,7 +335,7 @@ export default {
   mutationLockKey,
   observationKey,
   MUTATION_LOCK,
-  CONTROL_ISSUE,
+  ACTIVE_CONTROL_ISSUE,
   ACTIONABLE_MESSAGE_TYPES,
   HOLD_MESSAGE_TYPES,
   HOLD_REFUSALS,

@@ -12,6 +12,7 @@ import { CaseStudyService } from './case-study.service';
 import { PaymentsService } from '../payments/payments.service';
 import {
   STOREFRONT_CHECKOUT_METHODS,
+  isOfflineCheckoutMethod,
   normalizeStorefrontMethod,
   storefrontMethodUnsupported,
 } from '../payments/storefront-checkout-methods';
@@ -232,8 +233,9 @@ export class SiteController {
       referralCode: body.referralCode ? sanitize(body.referralCode, 100) ?? undefined : undefined,
     };
 
-    // CASH, MANUAL and no method start no provider session (D-18).
-    const startPayment = paymentMethod && paymentMethod !== 'CASH' && paymentMethod !== 'MANUAL'
+    // CASH, MANUAL, BANK_TRANSFER and no method start no provider session (D-18; CHECKOUT-GETTING-PAID adds
+    // BANK_TRANSFER, whose order the business completes when the transfer arrives).
+    const startPayment = paymentMethod && !isOfflineCheckoutMethod(paymentMethod)
       ? (order: { id: string; total: number; currency: string }) =>
           this.paymentsService.createStorePayment({
             orderId: order.id,

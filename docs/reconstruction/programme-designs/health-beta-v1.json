@@ -1,0 +1,2406 @@
+{
+ "_about": {
+  "id": "HEALTH-BETA-V1",
+  "generated": "2026-12-02",
+  "source_main": "origin/main dd6fdb05a",
+  "docs_branch": "wave/v1-docs-p19 (a8e0d35e1)",
+  "status": "research draft, not a directive; nothing here is released",
+  "states": {
+   "EXISTS-VERIFIED": "code on main plus a real-database integration test (and a journey spec where one exists); NOT live-proven: the journeys job fails at dd6fdb05a",
+   "EXISTS-UNPROVEN": "code on main, tests use mocked Prisma or an in-memory Map, or no test, or the module is hidden in v1",
+   "PLANNED": "a packet exists in the plans",
+   "GAP": "nothing on main"
+  },
+  "points": {
+   "XS": 0.5,
+   "S": 1,
+   "M": 2,
+   "L": 3
+  },
+  "summary": {
+   "must_chs_and_shared": 65.0,
+   "must_med_dry_run": 44.5,
+   "must_med_live": 9.5,
+   "must_total": 119.0,
+   "should_total": 29.0,
+   "must_count": 69,
+   "new_count": 8
+  }
+ },
+ "businesses": [
+  {
+   "id": "caribbean-hearing-solutions",
+   "name": "Caribbean Hearing Solutions (CHS)",
+   "general_type": "audiology clinic that sells and services imported serialised devices through a partner-clinic network",
+   "privacy_tier": "HEALTHCARE_STRICT",
+   "rollout_order": 1,
+   "facts": [
+    {
+     "fact": "Audiology, hearing aid provision, fitting, servicing and partner-clinic network",
+     "src": "docs/reconstruction/V2-BETA-CONVERGENCE-PLAN.json:148-149"
+    },
+    {
+     "fact": "Rollout order 1 (first beta business); privacy tier HEALTHCARE_STRICT",
+     "src": "V2-BETA-CONVERGENCE-PLAN.json:150-151; architecture/journeys/caribbean-hearing-solutions.journey.json:5"
+    },
+    {
+     "fact": "Patients or caregivers scan a partner-clinic QR code and reserve an audiology slot within a daily capacity cap",
+     "src": "caribbean-hearing-solutions.journey.json:15-16,40-41"
+    },
+    {
+     "fact": "Audiologist links a caregiver co-decision contact and records the partner-clinic source; revocable clinical and caregiver consent",
+     "src": "caribbean-hearing-solutions.journey.json:23-32"
+    },
+    {
+     "fact": "Money flow: hearing-aid quote, downpayment (deposit) invoice, supplier purchase order, goods receipt of a serialised device within a 30-day SLA (21-day warning), signed delivery note, final invoice",
+     "src": "caribbean-hearing-solutions.journey.json:63-72,88-94"
+    },
+    {
+     "fact": "Products: hearing aids (serialised), batteries and drying kits (reorder prompts); 2-year warranty with servicing",
+     "src": "caribbean-hearing-solutions.journey.json:80; V2-BETA-CONVERGENCE-PLAN.json:165-171"
+    },
+    {
+     "fact": "Success variables: deposit-to-import under 30 days, 2-year warranty servicing retention, battery/drying-kit reorder rate, QR partner-clinic booking conversion, caregiver consent and privacy isolation",
+     "src": "V2-BETA-CONVERGENCE-PLAN.json:165-171"
+    },
+    {
+     "fact": "30-day import clock starts at deposit payment; a breach is reported and notified, not blocked",
+     "src": "docs/reconstruction/PROGRAMME-PLAN-001.json:101 (H1-Q6, ruled D-381)"
+    },
+    {
+     "fact": "Receives referrals from Med Domain (name, phone, reason from a fixed non-clinical list, consent id; free-text clinical reason only after E7 in phase 7)",
+     "src": "docs/reconstruction/PROGRAMME-PLAN-001.json:123 (H1-Q8, ruled D-381)"
+    },
+    {
+     "fact": "Go-live acceptance script: QR booking at one partner clinic, one device order deposit to warranty, one caregiver link, reminders with consent, import totals signed, success variables read after two weeks",
+     "src": "docs/reconstruction/PROGRAMME-PLAN-001.json:4139 (H1-BETA-ACCEPT-CHS)"
+    },
+    {
+     "fact": "Staff roles named: audiologist, operations, marketing, owner",
+     "src": "caribbean-hearing-solutions.journey.json:15-163 (actor fields)"
+    }
+   ],
+   "unknown": [
+    "Country or countries of operation and the laws that bind it",
+    "Number of partner clinics and locations",
+    "Staff headcount per role",
+    "Payment methods in use and whether any third-party payer or insurer is billed",
+    "Hearing-aid suppliers, import route and lead times",
+    "Warranty terms (manufacturer vs CHS, 2 years for all devices?) and whether a pair is one sale with two serials",
+    "Existing system and data to import (customers, open deposits, warranty register, stock with serials)",
+    "Whether it shares an owner with Med Domain"
+   ]
+  },
+  {
+   "id": "med-domain",
+   "name": "Med Domain",
+   "general_type": "home-care and clinic group run by two founders with governance controls and a referral partner",
+   "privacy_tier": "HEALTHCARE_STRICT",
+   "rollout_order": 3,
+   "facts": [
+    {
+     "fact": "Integrated healthcare and digital health: HomeCare V1 growing to clinics, lab and group (V5)",
+     "src": "V2-BETA-CONVERGENCE-PLAN.json:120-122"
+    },
+    {
+     "fact": "Rollout order 3; privacy tier HEALTHCARE_STRICT",
+     "src": "V2-BETA-CONVERGENCE-PLAN.json:123-124; architecture/journeys/med-domain.journey.json:5"
+    },
+    {
+     "fact": "Spend tiers, a rolling anti-splitting cap (7-day window) and dual-founder reserved matters; conflicted founder recusal on related-party clinic contracts",
+     "src": "med-domain.journey.json:15-46"
+    },
+    {
+     "fact": "Clinical lead verifies clinician licence and malpractice indemnity before rostering; expired indemnity blocks dispatch",
+     "src": "med-domain.journey.json:59-60,84-85"
+    },
+    {
+     "fact": "Coordinator dispatches credentialed clinicians to HomeCare visits and logs completion evidence",
+     "src": "med-domain.journey.json:67-68"
+    },
+    {
+     "fact": "Clinician records explicit inter-entity referral consent before referring an audiology patient to CHS",
+     "src": "med-domain.journey.json:75-76,89-90"
+    },
+    {
+     "fact": "CFO tracks a 6-month cash runway floor; zero-PHI monthly board pack; CMO/CIO AI kill switch (two people to lift for Med Domain)",
+     "src": "med-domain.journey.json:103-112; docs/reconstruction/PROGRAMME-PLAN-001.json:239 (S3-Q7)"
+    },
+    {
+     "fact": "Success variables: dual-founder reserved-matter enforcement, anti-splitting spend-cap compliance, clinician credential/indemnity validity, zero PHI in board or general AI, six-month cash runway floor",
+     "src": "V2-BETA-CONVERGENCE-PLAN.json:139-145"
+    },
+    {
+     "fact": "Stage 2 acceptance is a governance and dispatch DRY RUN with staff and test customers only (no patient data) until phase 7 opens the health-data path",
+     "src": "docs/reconstruction/PROGRAMME-PLAN-001.json:4269 (H1-BETA-ACCEPT-MEDDOMAIN)"
+    },
+    {
+     "fact": "Spend approval starter table to be drafted by the Claude lane with placeholder numbers; never enforced unconfirmed",
+     "src": "docs/reconstruction/BUILD-MAP-001.md:1385 (D-383 A); WORK-LEDGER owner_queue OQ-SPEND-BATCH4"
+    },
+    {
+     "fact": "Staff roles named: director/founders, operations, finance/CFO, clinical lead, coordinator, clinician, CMO/CIO, company secretary, marketing",
+     "src": "med-domain.journey.json:15-163 (actor fields)"
+    }
+   ],
+   "unknown": [
+    "Country or countries of operation and the laws that bind it",
+    "HomeCare V1 service list and who pays (private pay, insurer, employer)",
+    "Clinician types and headcount",
+    "The spend tiers, cap, window, reserved matters and signers (OQ-SPEND-BATCH4)",
+    "Whether a home-visit appointment record (name, address, time, service type) may be held as an operational record before the health-data gate",
+    "Whether the two founders are also owners of CHS (related party)"
+   ]
+  }
+ ],
+ "workflows": [
+  {
+   "id": "WF-CHS-01",
+   "business": "caribbean-hearing-solutions",
+   "title": "Patient books an audiology appointment (public page or partner-clinic QR)",
+   "origin": "repo (J-CHS-01; H1-BETA-ACCEPT-CHS)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Service with price, duration, staff (audiologist) and optional deposit is set up",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "schema.prisma:3793-3817 Service.depositRequired; e2e journeys/b-catalog.spec.ts B2 (FAILS phone at dd6fdb05a); sweep-service-deposit.spec.ts",
+     "packet": "v1 GATE-JOURNEY-RUN"
+    },
+    {
+     "step": "Patient books on /book/<slug>; slots only from the server; staff assigned",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "test/bookings-core.integration.test.ts, public-booking-grid.integration.test.ts, booking-concurrency.integration.test.ts; e2e f-bookings.spec.ts F1-F7 (FAIL phone at dd6fdb05a, CI at main dd6fdb05a: 'Journeys and Release 0 (ai-disabled)' and '(key-disabled)' = failure (run 46780421514, job 143116828265); server shards, type check, build = success)",
+     "packet": "v1 GATE-JOURNEY-RUN"
+    },
+    {
+     "step": "Public booking and intake refuse free text and uploads for a HEALTHCARE_STRICT business (fixed non-clinical reason list)",
+     "state": "GAP",
+     "evidence": "public-create-booking.dto.ts:75-79 accepts notes (1000 chars); site.controller.ts:592 storefront/public/:slug/intake takes uploads",
+     "packet": "KP2-HEALTH-INTAKE-BAR-SERVER, KP2-HEALTH-INTAKE-BAR-WEB (phase 6, todo)"
+    },
+    {
+     "step": "Optional booking deposit taken and netted on completion",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "schema.prisma:3877-3880 Booking.depositInvoiceId/paymentStatus; booking-deposit-currency.integration.test.ts, booking-settlement.integration.test.ts; f-bookings F4, F7b (FAIL phone)",
+     "packet": "v1 GATE-JOURNEY-RUN"
+    },
+    {
+     "step": "Partner-clinic locations with a daily capacity cap and a printable QR per campaign",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "continental-ops/dispatch-qr.controller.ts (qr-campaigns, qr-bookings) on Business.metaData JSON, unit spec with mocks; module hidden v1-modules.ts:324-337; no web",
+     "packet": "H1-E3-PUBLIC-QR-BOOKING-SERVER/-WEB (phase 6, todo; SHOULD)"
+    },
+    {
+     "step": "Appointment reminder sent on a transactional basis",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "Booking.reminderSentAt schema.prisma:3887; journey F reminder leg is @scheduler (GATE-SCHEDULER-RUN todo)",
+     "packet": "GATE-SCHEDULER-RUN (v1)"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-VERIFIED": 3,
+    "GAP": 1,
+    "EXISTS-UNPROVEN": 2
+   }
+  },
+  {
+   "id": "WF-CHS-02",
+   "business": "caribbean-hearing-solutions",
+   "title": "Sell an imported, serialised hearing aid: quote, deposit, supplier order, receive serial, fit and deliver, final invoice, 2-year warranty",
+   "origin": "repo (J-CHS-02; H1-BETA-ACCEPT-CHS)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Quote with catalog lines; customer accepts by tokenised link",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "commerce-public-quote.e2e.test.ts, commerce-quote-status.integration.test.ts; e2e d-quote-deposit.spec.ts D1-D6",
+     "packet": "v1 GATE-JOURNEY-RUN"
+    },
+    {
+     "step": "Downpayment invoice issued and paid (part payment)",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "payments-manual.integration.test.ts, money-totals-partial-payments.integration.test.ts; d-quote-deposit D7 and e-invoice-paid E7 FAIL phone at dd6fdb05a",
+     "packet": "v1 GATE-JOURNEY-RUN"
+    },
+    {
+     "step": "A goods quote can REQUIRE a deposit and the order starts only when paid",
+     "state": "GAP",
+     "evidence": "no quote-level deposit rule; only Service.depositRequired (schema.prisma:3815)",
+     "packet": "H1-E1-DEPOSIT-INVOICE-SERVER (phase 6, todo)"
+    },
+    {
+     "step": "Import order linked to the real quote, deposit, PO, goods receipt, invoice and delivery note, with 30-day clock from deposit",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "serial-warranty.controller.ts:63-89 import-sla on Business.metaData JSON (serial-warranty.spec.ts:22-35 mocked Prisma); D-381 H1-Q2 requires tables before the beta",
+     "packet": "H1-E1-IMPORT-ORDER-SCHEMA, H1-E1-IMPORT-ORDER-SERVER, H1-E1-IMPORT-BOARD-WEB (phase 6, todo)"
+    },
+    {
+     "step": "Supplier purchase order issued",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "PurchaseOrder schema.prisma:6058; procurement module hidden in v1 (v1-modules.ts:639-655); ops-scope-command-procurement.integration.test.ts covers scope only",
+     "packet": "H1-FND-ENGINE-ENTITLEMENT-SERVER/-WEB (per-business unhide)"
+    },
+    {
+     "step": "Goods receipt captures each unit's serial; one unit cannot be sold twice",
+     "state": "GAP",
+     "evidence": "GoodsReceipt.items / DeliveryNote.items are JSON (schema.prisma:5045,5075); no serial column anywhere in schema.prisma; continental_ops hidden v1-modules.ts:324",
+     "packet": "H1-E2-SERIAL-SCHEMA, H1-E2-SERIAL-INVENTORY-SERVER, H1-E2-SERIAL-WEB (phase 6, todo)"
+    },
+    {
+     "step": "Signed delivery note assigns the serial to the patient",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "continental-ops/delivery-note.service.ts (161 lines), no real-DB test found under apps/server/test; hidden module",
+     "packet": "H1-E2-SERIAL-INVENTORY-SERVER"
+    },
+    {
+     "step": "Final invoice for the balance; paid by cash/bank/card; receipt link",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "payments-*.integration.test.ts; invoice-remaining-credits.integration.test.ts; e-invoice-paid E6/E7 FAIL phone",
+     "packet": "v1 GATE-JOURNEY-RUN"
+    },
+    {
+     "step": "Warranty certificate issued only from a signed delivery of a real unit; 2-year clock; claims and void",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "serial-warranty.controller.ts:109-178 warranties/claims/void on metaData JSON, mocked spec; no web",
+     "packet": "H1-E2-WARRANTY-SERVER, H1-E2-WARRANTY-CERT-PDF, H1-E2-WARRANTY-WEB (phase 6, todo)"
+    },
+    {
+     "step": "Import order nearing 30 days raises a warning (report, not block)",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "status computed on read in serial-warranty.service.ts (plan existing_state, docs/reconstruction/PROGRAMME-PLAN-001.json H1-E1-IMPORT-ORDER-SCHEMA)",
+     "packet": "H1-E1-SLA-WATCHER (SHOULD)"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-VERIFIED": 3,
+    "GAP": 2,
+    "EXISTS-UNPROVEN": 5
+   }
+  },
+  {
+   "id": "WF-CHS-03",
+   "business": "caribbean-hearing-solutions",
+   "title": "Counter sale of accessories (batteries, drying kits) from stock",
+   "origin": "PROPOSED (repo names the products: journey.json:80)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Products with stock; quick sale; stock goes down; receipt link",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "inventory-summary-skus.integration.test.ts; e2e l-quick-sale.spec.ts L1-L4 (FAIL phone at dd6fdb05a); store/quick sale hidden unless legacy (v1-modules.ts:339-352, D-263)",
+     "packet": "v1 GATE-JOURNEY-RUN; KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER (per-business switch, D-385 (6))"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-VERIFIED": 1
+   }
+  },
+  {
+   "id": "WF-CHS-04",
+   "business": "caribbean-hearing-solutions",
+   "title": "Aftercare: warranty check-ups and battery/drying-kit reorder reminders, only with recorded consent",
+   "origin": "repo (J-CHS-02 step 3)",
+   "must": false,
+   "steps": [
+    {
+     "step": "Aftercare clock raises due visits",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "serial-warranty.controller.ts:155,199 checkups/aftercare-due on metaData JSON",
+     "packet": "H1-E2-AFTERCARE-TRIGGERS, H1-E2-AFTERCARE-WEB (SHOULD)"
+    },
+    {
+     "step": "Reminder goes out only on recorded consent for the person and channel",
+     "state": "GAP",
+     "evidence": "ConsentRecord exists (schema.prisma:11391-11406, communications/consent.service.ts) but no engine reminder path checks it",
+     "packet": "H1-E8-OUTREACH-CONSENT-GATE (SHOULD)"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-UNPROVEN": 1,
+    "GAP": 1
+   }
+  },
+  {
+   "id": "WF-CHS-05",
+   "business": "caribbean-hearing-solutions",
+   "title": "Caregiver co-decision link with revocable consent",
+   "origin": "repo (J-CHS-01 step 2-3)",
+   "must": false,
+   "steps": [
+    {
+     "step": "Link a caregiver contact to a patient; revoke",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "relationship-crm.controller.ts:77-125 caregivers on metaData JSON (relationship-crm.spec.ts:28-40 mocked); ContactRelationship table hidden (crm_network, v1-modules.ts:143-150)",
+     "packet": "H1-E8-RELATIONSHIP-SCHEMA, H1-E8-CAREGIVER-SERVER, H1-E8-CAREGIVER-WEB (SHOULD for day one; in plan's CHS acceptance script)"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-UNPROVEN": 1
+   }
+  },
+  {
+   "id": "WF-SHARED-REFERRAL",
+   "business": "med-domain -> caribbean-hearing-solutions",
+   "title": "Consented referral from one partner business to another (Med Domain to CHS)",
+   "origin": "repo (J-MED-02 step 3; H1-Q8)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Ruling on fields, consent wording, partner agreement, shared owner",
+     "state": "PLANNED",
+     "evidence": "owner part ruled D-381 (H1-Q8 (a)); legal input and shared-owner question open",
+     "packet": "H1-E8-REFERRAL-DECISION (phase 6, in-progress)"
+    },
+    {
+     "step": "Two businesses agree to be referral partners (both owners accept)",
+     "state": "GAP",
+     "evidence": "referral names targetBusinessId inside the sender's JSON only; nothing checks agreement (docs/reconstruction/PROGRAMME-PLAN-001.json:2324 existing_state)",
+     "packet": "H1-E8-REFERRAL-SERVER"
+    },
+    {
+     "step": "Sender records consent and sends name, phone, fixed reason, consent id; refused without consent",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "relationship-crm.controller.ts:189-215 referrals; assertConsentOrThrow in healthcare-privacy.service.ts; JSON store; mocked tests",
+     "packet": "H1-E8-RELATIONSHIP-SCHEMA, H1-E8-REFERRAL-SERVER"
+    },
+    {
+     "step": "Receiver sees the referral in its own inbox; accept/decline; retention on decline",
+     "state": "GAP",
+     "evidence": "receiving business never sees it (docs/reconstruction/PROGRAMME-PLAN-001.json:2324)",
+     "packet": "H1-E8-REFERRAL-SERVER, H1-E8-REFERRAL-WEB"
+    },
+    {
+     "step": "The disclosure is logged (who sent what to whom, on what basis)",
+     "state": "PLANNED",
+     "evidence": "programme-designs/RECORD-DISCLOSURE-REGISTER-DRAFT.md:215 (L10 open); OQ-DISCLOSURE-BATCH3 open",
+     "packet": "S3-E6-RELEASE-REGISTER-SERVER (phase 7; SHOULD)"
+    }
+   ],
+   "state_counts": {
+    "PLANNED": 2,
+    "GAP": 2,
+    "EXISTS-UNPROVEN": 1
+   }
+  },
+  {
+   "id": "WF-MED-01",
+   "business": "med-domain",
+   "title": "Spend approval: tiers, anti-splitting cap, dual-founder reserved matters, conflicted-founder recusal",
+   "origin": "repo (J-MED-01)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Owner sets the business's spend policy (tiers, cap, window, reserved matters, signers)",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "governance/authority-matrix.service.ts (925 lines) on Business.metaData (lines 142-172); authority-matrix.spec.ts mocked (36 vi.fn); governance hidden v1-modules.ts:584-590",
+     "packet": "H1-E4-ENFORCEMENT-DESIGN, H1-E4-POLICY-SCHEMA, H1-E4-POLICY-CHANGE-QUORUM, H1-E4-POLICY-WEB; owner facts OQ-SPEND-BATCH4"
+    },
+    {
+     "step": "Expense or PO above the member's limit cannot be approved or paid without the matrix",
+     "state": "GAP",
+     "evidence": "matrix not enforced on expenses/procurement (docs/reconstruction/PROGRAMME-PLAN-001.json H1-E4-ENFORCE-EXPENSES existing_state)",
+     "packet": "H1-E4-ENFORCE-EXPENSES, H1-E4-ENFORCE-PROCUREMENT"
+    },
+    {
+     "step": "Split purchases within the window caught under concurrency on a real database",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "anti-splitting in authority-matrix.service.ts, mocked tests only",
+     "packet": "H1-E4-ANTISPLIT-DB-PROOF"
+    },
+    {
+     "step": "Conflicted founder recused using a register kept by the business",
+     "state": "GAP",
+     "evidence": "recusal uses request-supplied lists",
+     "packet": "H1-E4-RELATED-PARTY-REGISTER"
+    },
+    {
+     "step": "Approvals screen shows rule, signers needed, recusals, anti-split reason",
+     "state": "GAP",
+     "evidence": "",
+     "packet": "H1-E4-APPROVALS-WEB"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-UNPROVEN": 2,
+    "GAP": 3
+   }
+  },
+  {
+   "id": "WF-MED-02",
+   "business": "med-domain",
+   "title": "Home visit: book, assign a credentialed clinician, clinician completes on phone (no clinical notes)",
+   "origin": "repo (J-MED-02 steps 1-2)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Book a home-visit service for a client at an address",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "Booking.location/locationLatLng schema.prisma:3883-3885; bookings-core.integration.test.ts; f-bookings FAIL phone",
+     "packet": "v1 GATE-JOURNEY-RUN"
+    },
+    {
+     "step": "Dispatch board: assign clinician, capacity enforced under concurrency",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "dispatch-qr.controller.ts jobs/assign/complete on metaData JSON (1566-line service), mocked; hidden; no web",
+     "packet": "H1-E3-DISPATCH-BOOKING-DESIGN, H1-E3-DISPATCH-SCHEMA, H1-E3-DISPATCH-BOARD-SERVER, H1-E3-DISPATCH-BOARD-WEB"
+    },
+    {
+     "step": "Clinician sees and completes only their own jobs on a phone",
+     "state": "GAP",
+     "evidence": "no crew role or screen",
+     "packet": "H1-E3-CREW-ACCESS-SERVER, H1-E3-CREW-MOBILE-WEB, H1-FND-BETA-ROLES"
+    },
+    {
+     "step": "Clinician with expired or unverified licence/indemnity cannot be rostered",
+     "state": "GAP",
+     "evidence": "no credential register (only meeting-secretary.service.ts mentions indemnity)",
+     "packet": "S3-E6-REGISTER-SCHEMA, S3-E6-CREDENTIAL-SERVER, S3-E6-CREDENTIAL-DISPATCH-BLOCK (phase 7; MUST before real patients)"
+    },
+    {
+     "step": "Real patient data admitted (names/addresses of patients receiving care)",
+     "state": "PLANNED",
+     "evidence": "H1-BETA-ACCEPT-MEDDOMAIN runs dry run with test customers only until phase 7 (docs/reconstruction/PROGRAMME-PLAN-001.json:4269)",
+     "packet": "S3-HD-ADMISSION-GATE (phase 7) or owner+counsel ruling HB-MED-LIVE-DECISION"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-VERIFIED": 1,
+    "EXISTS-UNPROVEN": 1,
+    "GAP": 2,
+    "PLANNED": 1
+   }
+  },
+  {
+   "id": "WF-MED-03",
+   "business": "med-domain",
+   "title": "Invoice home-care services and get paid; know cash runway",
+   "origin": "PROPOSED (repo: J-MED-03 step 1)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Invoice from a completed booking; record payments",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "booking-settlement.integration.test.ts; payments-*.integration.test.ts; f-bookings F7a FAIL phone",
+     "packet": "v1 GATE-JOURNEY-RUN"
+    },
+    {
+     "step": "Money overview / runway against a 6-month floor",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "Money overview journey H1 FAILS phone; runway floor not configurable (board pack S3-E5 phase 7)",
+     "packet": "S3-E5-* (phase 7; SHOULD)"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-VERIFIED": 1,
+    "EXISTS-UNPROVEN": 1
+   }
+  },
+  {
+   "id": "WF-BOTH-01",
+   "business": "both",
+   "title": "Staff on least privilege (front desk, audiologist/clinician, coordinator, bookkeeper, founder)",
+   "origin": "repo (H1-FND-BETA-ROLES) + PROPOSED role list",
+   "must": true,
+   "steps": [
+    {
+     "step": "Invite staff with module-scoped presets (Staff, Admin, Front desk, Bookkeeper)",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "apps/web/src/app/app/settings/team/page.tsx:122-164; team-invite-email-case.integration.test.ts, tenant-membership-boundary.integration.test.ts; e2e j-team.spec.ts (not in the failing list)",
+     "packet": "v1"
+    },
+    {
+     "step": "Presets for clinician/audiologist/coordinator/founder with allow and refuse cases per engine",
+     "state": "GAP",
+     "evidence": "no preset for a field clinician who completes jobs without seeing prices (docs/reconstruction/PROGRAMME-PLAN-001.json:892)",
+     "packet": "H1-FND-BETA-ROLES"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-VERIFIED": 1,
+    "GAP": 1
+   }
+  },
+  {
+   "id": "WF-BOTH-02",
+   "business": "both",
+   "title": "Protect patient data: tier, AI off, isolation, audit, export/erase, no clinical data",
+   "origin": "repo (D-360, D-381, S3-Q1..Q3)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Business set to HEALTHCARE_STRICT tier, proven on real Postgres through HTTP",
+     "state": "EXISTS-UNPROVEN",
+     "evidence": "healthcare-privacy.service.ts:27,144-164 tier in Business.metaData; healthcare-privacy.spec.ts:21-29 mocked; governance hidden",
+     "packet": "S3-E7-INTEGRATION-PROOF (phase 7 -> pull to 6)"
+    },
+    {
+     "step": "AI and KEY off for this business while other businesses keep it on (same production, D-381 H1-Q3)",
+     "state": "GAP",
+     "evidence": "KEY_DISABLED is deployment-wide (core/config/env.ts:296-307; web use-key-enabled.ts:3-21 'The switch is the deployment's'); BusinessAutonomyProfile.globalKillSwitch (schema.prisma:7617) stops only autonomous execution; H1-BETA-AI-OFF-PROOF depends on V1-KEY-OFF-NAV, which is the deployment-wide nav door",
+     "packet": "HB-BIZ-AI-SWITCH-SERVER, HB-BIZ-AI-SWITCH-WEB (new), H1-BETA-AI-OFF-PROOF"
+    },
+    {
+     "step": "Tenant isolation on every engine route on a real database",
+     "state": "EXISTS-VERIFIED (core) / GAP (engines)",
+     "evidence": "tenant-scope-extension.integration.test.ts, tenant-membership-boundary.integration.test.ts; engine routes: beta-ops-three-tenant-e2e.spec.ts:16-31 uses an in-memory Map",
+     "packet": "S3-F-BETA-TENANT-FIXTURES, H1-FND-ISOLATION-HARNESS"
+    },
+    {
+     "step": "Append-only audit of engine writes",
+     "state": "GAP",
+     "evidence": "contact audit exists (contact-audit-durable.integration.test.ts); engines write JSON with no audit",
+     "packet": "H1-FND-ENGINE-AUDIT-TRAIL"
+    },
+    {
+     "step": "Person's data export and erasure (non-clinical)",
+     "state": "EXISTS-VERIFIED",
+     "evidence": "contact-export-retention.integration.test.ts, forget-cancel-prior-delete.integration.test.ts, contact-privacy-purge.integration.test.ts",
+     "packet": "S3-HD-SUBJECT-RIGHTS for Stage 3 stores (phase 7)"
+    },
+    {
+     "step": "Whole-business export for exit/rollback",
+     "state": "GAP",
+     "evidence": "only contacts and accountant export",
+     "packet": "H1-BETA-TENANT-EXPORT"
+    },
+    {
+     "step": "No clinical notes, audiograms, diagnoses accepted anywhere until admitted",
+     "state": "GAP",
+     "evidence": "no admission state; public intake takes free text",
+     "packet": "KP2-HEALTH-INTAKE-BAR-* (day one), S3-HD-ADMISSION-SWITCH (phase 7)"
+    },
+    {
+     "step": "Read-access log for health-classed records",
+     "state": "PLANNED",
+     "evidence": "",
+     "packet": "S3-HD-ACCESS-LOG (phase 7; not needed while no health data is admitted)"
+    },
+    {
+     "step": "Data-class sign-off by counsel and the business's adviser; DPAs with sub-processors",
+     "state": "GAP",
+     "evidence": "D-381 (H1-Q1 (a)) requires legal sign-off on the data classes; no packet tracks it for Stage 2; S3-HD-SUBPROCESSOR-DECISION is phase 7",
+     "packet": "HB-LEGAL-DATA-CLASS-SIGNOFF (new), S3-HD-SUBPROCESSOR-DECISION (pull to 6), H1-BETA-AGREEMENTS"
+    }
+   ],
+   "state_counts": {
+    "EXISTS-UNPROVEN": 1,
+    "GAP": 5,
+    "EXISTS-VERIFIED": 2,
+    "PLANNED": 1
+   }
+  },
+  {
+   "id": "WF-BOTH-03",
+   "business": "both",
+   "title": "Go live: provision, import starting data, run on production, roll back if needed",
+   "origin": "repo (H1-BETA-*)",
+   "must": true,
+   "steps": [
+    {
+     "step": "Provision the business with its engines, roles and tier in one step",
+     "state": "GAP",
+     "evidence": "onboarding-concierge sets up from templates; nothing sets engines, roles and tier together",
+     "packet": "H1-BETA-TENANT-PROVISION"
+    },
+    {
+     "step": "Import customers (with consent status), products, stock with serials, open deposits, warranty register; dry run and undo",
+     "state": "GAP",
+     "evidence": "contact import exists; nothing else",
+     "packet": "H1-BETA-IMPORT-DESIGN, -BATCH-SERVER, -CATALOG-STOCK, -CUSTOMERS-OPEN-ITEMS, -IMPORT-WEB"
+    },
+    {
+     "step": "Production runs main with the v1 launch gates green",
+     "state": "GAP",
+     "evidence": "CI at main dd6fdb05a: 'Journeys and Release 0 (ai-disabled)' and '(key-disabled)' = failure (run 46780421514, job 143116828265); server shards, type check, build = success; production is a commit behind main and redeploy waits on DEPLOY-BY-APPROVAL-BOOTSTRAP (handoff/NEXT.md); GATE-JOURNEY-RUN, GATE-STAGING-RUN, GATE-OWNER-TEST todo (V1-STATUS)",
+     "packet": "v1 GATE-JOURNEY-RUN, GATE-STAGING-RUN, MIGRATION-SET-B, V1-FU-DEPLOY-ON-APPROVAL"
+    },
+    {
+     "step": "Rehearsed rollback per business",
+     "state": "GAP",
+     "evidence": "docs/DEPLOY_RUNBOOK.md has no per-tenant rollback",
+     "packet": "H1-BETA-ROLLBACK-RUNBOOK"
+    }
+   ],
+   "state_counts": {
+    "GAP": 4
+   }
+  }
+ ],
+ "gates": [
+  {
+   "id": "G-D360",
+   "rule": "D-360 (BUILD-MAP-001.md:1362): health or biometric data only under the strict tier with the consent ledger; HIPAA, GDPR and medico-legal checks pass before any such build ships",
+   "state": "not met: no control matrix, no admission switch, no legal review (S3-HD-* all todo, phase 7)",
+   "blocks_day_one": false,
+   "why": "D-381 limits day one to commercial and operational records; blocks clinical records, audiograms, diagnoses and KEY for healthcare tenants",
+   "packets": [
+    "S3-HD-CONTROL-MATRIX",
+    "S3-HD-DATA-CLASS-CENSUS",
+    "S3-HD-ADMISSION-SWITCH",
+    "S3-HD-LEGAL-REVIEW",
+    "S3-HD-ADMISSION-GATE"
+   ]
+  },
+  {
+   "id": "G-DATA-CLASSES",
+   "rule": "D-381 / H1-Q1 (a) (PROGRAMME-PLAN-001.json:43): healthcare businesses go live on commercial and operational records only, AI off, legal sign-off on the data classes",
+   "state": "ruled; the legal sign-off has no packet and no record",
+   "blocks_day_one": true,
+   "packets": [
+    "HB-LEGAL-DATA-CLASS-SIGNOFF (new)"
+   ]
+  },
+  {
+   "id": "G-NO-CLINICAL-INTAKE",
+   "rule": "S3-Q1 (a) (PROGRAMME-PLAN-001.json:168): operational data only until the admission gate passes",
+   "state": "not enforced: public booking takes 1000-char notes (public-create-booking.dto.ts:75-79); intake route takes uploads (site.controller.ts:592)",
+   "blocks_day_one": true,
+   "packets": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER",
+    "KP2-HEALTH-INTAKE-BAR-WEB",
+    "H1-BETA-IMPORT-CUSTOMERS-OPEN-ITEMS (refuses clinical columns)"
+   ]
+  },
+  {
+   "id": "G-AI-OFF",
+   "rule": "D-381 AI off for healthcare; D-387 J4 beta starts with KEY off; KEY for a healthcare tenant only after S3-HD-ADMISSION-GATE (KEY-MATURITY-STAGES-DRAFT.md:125); D-384/D-389 KEY outbound sends off for v1",
+   "state": "only a deployment-wide switch exists (env.ts:296-307; use-key-enabled.ts:3-21); same production as AI-on businesses (H1-Q3 a)",
+   "blocks_day_one": true,
+   "packets": [
+    "HB-BIZ-AI-SWITCH-SERVER (new)",
+    "HB-BIZ-AI-SWITCH-WEB (new)",
+    "H1-BETA-AI-OFF-PROOF"
+   ]
+  },
+  {
+   "id": "G-SIGNERS",
+   "rule": "S3-Q2 (c) (PROGRAMME-PLAN-001.json:180): sign-off by external counsel engaged by the owner AND each business's adviser",
+   "state": "names and dates unknown",
+   "blocks_day_one": true,
+   "packets": [
+    "HB-LEGAL-DATA-CLASS-SIGNOFF",
+    "S3-HD-LEGAL-REVIEW (phase 7)"
+   ]
+  },
+  {
+   "id": "G-SUBPROCESSORS",
+   "rule": "S3-Q3 (PROGRAMME-PLAN-001.json:192): healthcare tenants use only providers with a signed agreement, falling back to no model or speech provider",
+   "state": "no inventory (S3-HD-SUBPROCESSOR-DECISION todo, phase 7)",
+   "blocks_day_one": true,
+   "why": "patient names, phones and appointment records are personal data held in the database, storage and email providers from day one",
+   "packets": [
+    "S3-HD-SUBPROCESSOR-DECISION (pull to phase 6)"
+   ]
+  },
+  {
+   "id": "G-AGREEMENTS",
+   "rule": "H1-BETA-AGREEMENTS (PROGRAMME-PLAN-001.json:3657): beta terms, DPA, breach duty, retention and exit, consent texts pinned by a copy test",
+   "state": "none in the repository",
+   "blocks_day_one": true,
+   "packets": [
+    "H1-BETA-AGREEMENTS"
+   ]
+  },
+  {
+   "id": "G-TABLES",
+   "rule": "H1-Q2 (a), D-381: engine records move to tables before the beta; S3-Q4 (a): ledgers and records in tables, policy and switches may stay in the blob",
+   "state": "every engine (serial-warranty, dispatch, authority matrix, relationship CRM, privacy consents) stores one JSON document in Business.metaData",
+   "blocks_day_one": true,
+   "packets": [
+    "H1-E1-IMPORT-ORDER-SCHEMA",
+    "H1-E2-SERIAL-SCHEMA",
+    "H1-E3-DISPATCH-SCHEMA",
+    "H1-E4-POLICY-SCHEMA",
+    "H1-E8-RELATIONSHIP-SCHEMA"
+   ]
+  },
+  {
+   "id": "G-NO-HARDCODE",
+   "rule": "D-388 (BUILD-MAP-001.md:1390): general capabilities configured per business; no product branch on a named business",
+   "state": "GEN-NO-TENANT-HARDCODE changes_requested (head 8301d3d04); continental-ops module and route prefix named after a test business (OQ-RENAME-CONTINENTAL-OPS open)",
+   "blocks_day_one": true,
+   "packets": [
+    "GEN-NO-TENANT-HARDCODE"
+   ]
+  },
+  {
+   "id": "G-ENTITLEMENT",
+   "rule": "H1-Q3 (a): same production, per-business engine switch, beta counted apart from the ten pilots; D-152 hides procurement, continental_ops, governance, whatsapp, crm_network in v1 (v1-modules.ts)",
+   "state": "no per-business engine switch",
+   "blocks_day_one": true,
+   "packets": [
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ]
+  },
+  {
+   "id": "G-V1-LAUNCH",
+   "rule": "D-378 definition of done; D-368 journeys gate stays red until fixed; v1 gates GATE-JOURNEY-RUN, GATE-STAGING-RUN, GATE-OWNER-TEST",
+   "state": "journeys job FAILS at main dd6fdb05a (B1-B3, D7, E2/E4/E6/E7, F1-F7, G, H1/H3, I3/I4, K3/K4, L1-L4 and Release 0 on phone); production a commit behind main; deploy bootstrap pending",
+   "blocks_day_one": true,
+   "packets": [
+    "GATE-JOURNEY-RUN",
+    "GATE-STAGING-RUN",
+    "MIGRATION-SET-B",
+    "V1-FU-DEPLOY-ON-APPROVAL",
+    "DEPLOY-BY-APPROVAL-BOOTSTRAP"
+   ]
+  },
+  {
+   "id": "G-KILL-SWITCH",
+   "rule": "S3-Q7 (PROGRAMME-PLAN-001.json:239): any settings admin activates, owner or clinical lead lifts; two people to lift for Med Domain",
+   "state": "ruled; wiring S3-E7-KILL-SWITCH-WIRING phase 7",
+   "blocks_day_one": false,
+   "why": "AI is off for both businesses on day one",
+   "packets": [
+    "S3-E7-KILL-SWITCH-WIRING",
+    "S3-E7-PRIVACY-SETTINGS-WEB"
+   ]
+  },
+  {
+   "id": "G-DISCLOSURE-REGISTER",
+   "rule": "D-383 (C): the record-disclosure register; drafted; may stay hidden in the beta; low priority",
+   "state": "draft at programme-designs/RECORD-DISCLOSURE-REGISTER-DRAFT.md; OQ-DISCLOSURE-BATCH3 open; L10 (who logs a referral) open",
+   "blocks_day_one": false,
+   "packets": [
+    "S3-E6-RELEASE-REGISTER-SERVER"
+   ]
+  },
+  {
+   "id": "G-MED-DRY-RUN",
+   "rule": "H1-BETA-ACCEPT-MEDDOMAIN (PROGRAMME-PLAN-001.json:4269): Med Domain reaches a dry run (L5) only, test customers, until phase 7",
+   "state": "planned",
+   "blocks_day_one": true,
+   "why": "blocks Med Domain serving real patients unless HB-MED-LIVE-DECISION rules otherwise",
+   "packets": [
+    "HB-MED-LIVE-DECISION",
+    "S3-HD-ADMISSION-GATE"
+   ]
+  },
+  {
+   "id": "G-STAGE2-COUPLING",
+   "rule": "H1-BETA-ACCEPT-CHS depends on H1-S2-GATE (all six engines for three businesses, E10 social sandbox, H1-S1-GATE)",
+   "state": "process gate; makes CHS wait on Continental and social media work it does not use",
+   "blocks_day_one": true,
+   "packets": [
+    "HB-GATE-SPLIT-DECISION (new)"
+   ]
+  }
+ ],
+ "packets": [
+  {
+   "id": "HB-GATE-SPLIT-DECISION",
+   "new": true,
+   "title": "Owner ruling: a healthcare business goes live on its own gate (its MUST packets + v1 launch gates), not on the all-business H1-S2-GATE",
+   "lane": "docs",
+   "size": "XS",
+   "points": 0.5,
+   "phase_now": "new (phase 6)",
+   "depends_on": [],
+   "definition_of_done": "RED: H1-BETA-ACCEPT-CHS depends on H1-S2-GATE, which waits on Continental's daily close, E10 social sandbox and H1-S1-GATE. GREEN: a D-number states the per-business gate and PROGRAMME-PLAN-001 depends_on for H1-BETA-ACCEPT-CHS / -MEDDOMAIN are rewired to HB-GATE-CHS-DAY1 / the Med Domain set.",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W0"
+  },
+  {
+   "id": "HB-LEGAL-DATA-CLASS-SIGNOFF",
+   "new": true,
+   "title": "Per-business data-class register for a strict-tier business (which personal and operational fields it may hold before health data is admitted), signed by external counsel and the business's adviser",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "new (phase 6)",
+   "depends_on": [
+    "H1-FND-BETA-SCOPE-DECISION"
+   ],
+   "definition_of_done": "RED: D-381 (H1-Q1 a) needs 'legal sign-off on the data classes' and no record exists. GREEN: a register per business (field list, lawful basis, retention, who may read) with signer and date recorded on #273 (content private); the intake bar's fixed reason list and the import refusal list are generated from it and a test pins them.",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W0"
+  },
+  {
+   "id": "H1-BETA-AGREEMENTS",
+   "new": false,
+   "title": "Beta agreement, data-processing terms, breach duty, consent wording",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-BETA-SCOPE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W0"
+  },
+  {
+   "id": "S3-HD-SUBPROCESSOR-DECISION",
+   "new": false,
+   "title": "Sub-processor inventory and signed DPAs (database, storage, email, SMS/WhatsApp) for a strict-tier tenant",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "7 todo -> pull to 6",
+   "depends_on": [
+    "S3-HD-SCOPE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json; pulled forward because patient contact and appointment records are personal (arguably health-related) data from day one",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W0"
+  },
+  {
+   "id": "H1-BETA-IMPORT-DESIGN",
+   "new": false,
+   "title": "Each business's starting data and how it is brought in",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-BETA-SCOPE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W0"
+  },
+  {
+   "id": "H1-E8-REFERRAL-DECISION",
+   "new": false,
+   "title": "Referral fields, consent wording, partner agreement, shared owner",
+   "lane": "docs",
+   "size": "XS",
+   "points": 0.5,
+   "phase_now": "6 in-progress",
+   "depends_on": [
+    "H1-FND-BETA-SCOPE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W0"
+  },
+  {
+   "id": "H1-E4-ENFORCEMENT-DESIGN",
+   "new": false,
+   "title": "Which actions pass the authority matrix; each business's caps and reserved matters (owner facts)",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W0"
+  },
+  {
+   "id": "H1-E3-DISPATCH-BOOKING-DESIGN",
+   "new": false,
+   "title": "How dispatch jobs, locations and crew relate to Booking, StaffMember, CalendarEvent",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-STORE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W0"
+  },
+  {
+   "id": "GEN-NO-TENANT-HARDCODE",
+   "new": false,
+   "title": "No product code branches on a named test business",
+   "lane": "both",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 in flight (changes_requested, head 8301d3d04)",
+   "depends_on": [],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W1"
+  },
+  {
+   "id": "S3-F-BETA-TENANT-FIXTURES",
+   "new": false,
+   "title": "Synthetic tenants on real Postgres (two HEALTHCARE_STRICT, one STANDARD)",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W1"
+  },
+  {
+   "id": "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+   "new": false,
+   "title": "Per-business engine switch on the server",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-STORE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W1"
+  },
+  {
+   "id": "H1-FND-ENGINE-AUDIT-TRAIL",
+   "new": false,
+   "title": "Append-only record of every engine write",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-STORE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W1"
+  },
+  {
+   "id": "HB-BIZ-AI-SWITCH-SERVER",
+   "new": true,
+   "title": "Per-business AI switch: a business set to AI off gets no model, speech or embedding call on any route or job, enforced at the model gateway seam that KEY_DISABLED uses; a strict-tier business defaults to off",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "new (phase 6)",
+   "depends_on": [
+    "S3-F-BETA-TENANT-FIXTURES"
+   ],
+   "definition_of_done": "RED: real-DB test with a canary model client: business A (AI off) triggers a KEY chat, an inbox summary and a scheduled job; a model call is made (today only the deployment-wide KEY_DISABLED stops it, env.ts:296-307). GREEN: zero calls for A while business B (AI on) in the same process still gets answers; the model-gateway census (KEY_DISABLED_NOT_COVERED) also lists the per-business check; turning it on needs the owner and is audited; a strict-tier business is created with it off.",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W1"
+  },
+  {
+   "id": "H1-FND-ENGINE-ENTITLEMENT-WEB",
+   "new": false,
+   "title": "Web offers an engine's doors only when the server says it is on",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W2"
+  },
+  {
+   "id": "HB-BIZ-AI-SWITCH-WEB",
+   "new": true,
+   "title": "The web reads the per-business AI switch: no KEY or AI door renders for an AI-off business, fail closed",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "phase_now": "new (phase 6)",
+   "depends_on": [
+    "HB-BIZ-AI-SWITCH-SERVER"
+   ],
+   "definition_of_done": "RED: unit + e2e-live: an AI-off business on an AI-on deployment shows the KEY bubble (use-key-enabled.ts reads only the deployment flag). GREEN: no KEY door at 375px and desktop for the AI-off business; the AI-on business still sees it; Settings shows who switched it and when.",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W2"
+  },
+  {
+   "id": "H1-FND-ISOLATION-HARNESS",
+   "new": false,
+   "title": "Three-tenant isolation on a real database for every engine route",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W2"
+  },
+  {
+   "id": "S3-E7-INTEGRATION-PROOF",
+   "new": false,
+   "title": "Privacy tier, consent ledger and kill switch proven on real Postgres through HTTP",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "7 todo -> pull to 6",
+   "depends_on": [
+    "S3-F-BETA-TENANT-FIXTURES"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json; pulled forward because the intake bar and the AI default read the tier",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W2"
+  },
+  {
+   "id": "KP2-HEALTH-INTAKE-BAR-SERVER",
+   "new": false,
+   "title": "Strict-tier public booking and intake refuse free text and uploads before any write",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-BETA-SCOPE-DECISION",
+    "HB-LEGAL-DATA-CLASS-SIGNOFF"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W2",
+   "note": "Proposed rewire: drop KP2-IA-DESIGN from depends_on (the bar does not need the portal design) and add HB-LEGAL-DATA-CLASS-SIGNOFF (source of the fixed reason list)."
+  },
+  {
+   "id": "KP2-HEALTH-INTAKE-BAR-WEB",
+   "new": false,
+   "title": "Strict-tier customer forms show a fixed reason list, no text box, no upload",
+   "lane": "web",
+   "size": "XS",
+   "points": 0.5,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "KP2-HEALTH-INTAKE-BAR-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W2"
+  },
+  {
+   "id": "H1-FND-BETA-ROLES",
+   "new": false,
+   "title": "Role presets: front desk, audiologist/clinician (completes jobs, no prices), coordinator, bookkeeper, founder",
+   "lane": "both",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-BETA-SCOPE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W3"
+  },
+  {
+   "id": "H1-E1-IMPORT-ORDER-SCHEMA",
+   "new": false,
+   "title": "Import order tables linked to real quote, deposit, PO, GRN, invoice, DN",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-STORE-DECISION",
+    "S2-E1E2-COMMERCE-SERIAL-WARRANTY"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W3"
+  },
+  {
+   "id": "H1-E2-SERIAL-SCHEMA",
+   "new": false,
+   "title": "Tables for serialised units, warranty certificates, claims, aftercare visits",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-STORE-DECISION",
+    "S2-E1E2-COMMERCE-SERIAL-WARRANTY"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W3"
+  },
+  {
+   "id": "H1-E1-DEPOSIT-INVOICE-SERVER",
+   "new": false,
+   "title": "A goods quote can require a downpayment invoice; the order starts when paid",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E1-IMPORT-ORDER-SCHEMA"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W3"
+  },
+  {
+   "id": "H1-E2-SERIAL-INVENTORY-SERVER",
+   "new": false,
+   "title": "Serials captured at goods receipt, assigned at delivery; one unit never sold twice",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E2-SERIAL-SCHEMA",
+    "H1-FND-ISOLATION-HARNESS",
+    "H1-FND-ENGINE-AUDIT-TRAIL"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W4"
+  },
+  {
+   "id": "H1-E1-IMPORT-ORDER-SERVER",
+   "new": false,
+   "title": "Import order service on tables: each stage needs its real same-business record",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E1-IMPORT-ORDER-SCHEMA",
+    "H1-E1-DEPOSIT-INVOICE-SERVER",
+    "H1-FND-ISOLATION-HARNESS",
+    "H1-FND-ENGINE-AUDIT-TRAIL"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W4"
+  },
+  {
+   "id": "H1-E2-WARRANTY-SERVER",
+   "new": false,
+   "title": "Warranty certificates on tables, only from a signed delivery of a real unit",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E2-SERIAL-INVENTORY-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W4"
+  },
+  {
+   "id": "H1-E1-IMPORT-BOARD-WEB",
+   "new": false,
+   "title": "Import orders board: create from a quote, days left, advance a stage",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E1-IMPORT-ORDER-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W5"
+  },
+  {
+   "id": "H1-E2-SERIAL-WEB",
+   "new": false,
+   "title": "Serial capture on goods receipt and delivery note; serial lookup",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E2-SERIAL-INVENTORY-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W5"
+  },
+  {
+   "id": "H1-E2-WARRANTY-CERT-PDF",
+   "new": false,
+   "title": "Warranty certificate PDF",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E2-WARRANTY-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W5"
+  },
+  {
+   "id": "H1-E2-WARRANTY-WEB",
+   "new": false,
+   "title": "Warranty register: list, issue, claim, void, certificate download",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E2-WARRANTY-SERVER",
+    "H1-E2-WARRANTY-CERT-PDF",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W5"
+  },
+  {
+   "id": "H1-BETA-TENANT-PROVISION",
+   "new": false,
+   "title": "Provision a beta business: engines, roles, tier, AI switch together",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "H1-FND-BETA-ROLES",
+    "H1-BETA-ENV-DECISION",
+    "HB-BIZ-AI-SWITCH-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W6a"
+  },
+  {
+   "id": "H1-BETA-AI-OFF-PROOF",
+   "new": false,
+   "title": "Real-DB canary proof that an AI-off tenant sends nothing to a model",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-BETA-TENANT-PROVISION",
+    "HB-BIZ-AI-SWITCH-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W6a",
+   "note": "Proposed rewire: depend on HB-BIZ-AI-SWITCH-SERVER instead of V1-KEY-OFF-NAV (a deployment-wide nav door, not a per-business switch)."
+  },
+  {
+   "id": "H1-BETA-IMPORT-BATCH-SERVER",
+   "new": false,
+   "title": "Import batches with dry run and undo",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-BETA-IMPORT-DESIGN"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W6b"
+  },
+  {
+   "id": "H1-BETA-IMPORT-CATALOG-STOCK",
+   "new": false,
+   "title": "Import products, opening stock by location, serial units",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-BETA-IMPORT-BATCH-SERVER",
+    "H1-E2-SERIAL-INVENTORY-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W6b"
+  },
+  {
+   "id": "H1-BETA-IMPORT-CUSTOMERS-OPEN-ITEMS",
+   "new": false,
+   "title": "Import customers with consent status, open invoices and deposits, warranty register; refuse clinical columns",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-BETA-IMPORT-BATCH-SERVER",
+    "H1-E2-WARRANTY-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W6b",
+   "note": "Proposed rewire: H1-E8-TIER-PRICING-SERVER (a wholesale-tier need) becomes optional, so a business without tiers is not held behind it."
+  },
+  {
+   "id": "H1-BETA-IMPORT-WEB",
+   "new": false,
+   "title": "Import screens: upload, preview, confirm, undo",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-BETA-IMPORT-BATCH-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W6b"
+  },
+  {
+   "id": "H1-BETA-TENANT-EXPORT",
+   "new": false,
+   "title": "Full export of a business's data, engines included",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-AUDIT-TRAIL"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W7",
+   "note": "Proposed rewire: export the engines the business has on, instead of waiting for H1-FND-METADATA-RETIRE (which waits on every engine of all three businesses)."
+  },
+  {
+   "id": "H1-BETA-ROLLBACK-RUNBOOK",
+   "new": false,
+   "title": "Rollback per business and for the platform, rehearsed",
+   "lane": "gate",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-BETA-TENANT-EXPORT",
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "MIGRATION-SET-B",
+    "V1-FU-DEPLOY-ON-APPROVAL"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W7"
+  },
+  {
+   "id": "H1-BETA-ONBOARDING-PLAYBOOK",
+   "new": false,
+   "title": "Onboarding playbook and support process",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-BETA-AGREEMENTS",
+    "H1-BETA-TENANT-PROVISION",
+    "H1-BETA-IMPORT-DESIGN"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "both",
+   "wave": "HB-W7"
+  },
+  {
+   "id": "HB-JOURNEY-CHS-DAY1",
+   "new": true,
+   "title": "Live journey for a strict-tier device seller on a synthetic tenant: book with a fixed reason, quote, required deposit, import order, serial received, signed delivery, final invoice paid, warranty certificate; staff presets; AI off",
+   "lane": "both",
+   "size": "M",
+   "points": 2,
+   "phase_now": "new (phase 6)",
+   "depends_on": [
+    "KP2-HEALTH-INTAKE-BAR-WEB",
+    "H1-E1-IMPORT-BOARD-WEB",
+    "H1-E2-SERIAL-WEB",
+    "H1-E2-WARRANTY-WEB",
+    "H1-FND-BETA-ROLES",
+    "HB-BIZ-AI-SWITCH-WEB",
+    "GATE-JOURNEY-RUN"
+   ],
+   "definition_of_done": "RED: the Playwright spec in the e2e-live gating job fails at the first missing screen (assertion, not crash). GREEN: passes at 375px and 1440px under ai-disabled and key-disabled at the exact merge head, with the non-happy paths: a notes field refused, a serial delivered twice refused, delivery without goods receipt refused, a front-desk member refused prices on a job screen, a second tenant denied. Splits the MUST scope out of H1-S2-JOURNEY-CHS, which keeps QR, caregiver and aftercare.",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W7"
+  },
+  {
+   "id": "HB-GATE-CHS-DAY1",
+   "new": true,
+   "title": "Per-business go-live gate for the first strict-tier business",
+   "lane": "gate",
+   "size": "S",
+   "points": 1,
+   "phase_now": "new (phase 6)",
+   "depends_on": [
+    "HB-GATE-SPLIT-DECISION",
+    "HB-JOURNEY-CHS-DAY1",
+    "H1-BETA-AI-OFF-PROOF",
+    "H1-FND-ISOLATION-HARNESS",
+    "S3-E7-INTEGRATION-PROOF",
+    "HB-LEGAL-DATA-CLASS-SIGNOFF",
+    "S3-HD-SUBPROCESSOR-DECISION",
+    "H1-BETA-AGREEMENTS",
+    "GEN-NO-TENANT-HARDCODE",
+    "GATE-STAGING-RUN"
+   ],
+   "definition_of_done": "RED: any listed row lacks evidence at the head production runs. GREEN: every row has a merge commit, a green gating run at that exact head, and production drift-identical to it; recorded on #273.",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W7"
+  },
+  {
+   "id": "H1-BETA-ACCEPT-CHS",
+   "new": false,
+   "title": "Acceptance and go-live on production with CHS staff and data in the ruled data classes",
+   "lane": "gate",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "HB-GATE-CHS-DAY1",
+    "H1-BETA-ROLLBACK-RUNBOOK",
+    "H1-BETA-AI-OFF-PROOF",
+    "H1-BETA-ONBOARDING-PLAYBOOK",
+    "H1-BETA-IMPORT-CUSTOMERS-OPEN-ITEMS",
+    "H1-BETA-IMPORT-CATALOG-STOCK",
+    "H1-BETA-IMPORT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "CHS",
+   "wave": "HB-W7",
+   "note": "Proposed rewire: H1-S2-GATE -> HB-GATE-CHS-DAY1; acceptance-script rows for QR booking, caregiver link and reminders move to week 2-4 (owner question OQ-HB-06)."
+  },
+  {
+   "id": "H1-E4-POLICY-SCHEMA",
+   "new": false,
+   "title": "Versioned authority policy and append-only decision log in tables",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-STORE-DECISION",
+    "H1-E4-ENFORCEMENT-DESIGN",
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W8a"
+  },
+  {
+   "id": "H1-E4-POLICY-CHANGE-QUORUM",
+   "new": false,
+   "title": "Changing the policy needs the approvals the policy requires",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-POLICY-SCHEMA"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W8a"
+  },
+  {
+   "id": "H1-E4-RELATED-PARTY-REGISTER",
+   "new": false,
+   "title": "Related-party and conflict register used for recusal",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-POLICY-SCHEMA"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W8a"
+  },
+  {
+   "id": "H1-E4-ENFORCE-EXPENSES",
+   "new": false,
+   "title": "Expenses over the member's limit cannot be approved or paid without the matrix",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-ENFORCEMENT-DESIGN",
+    "H1-E4-POLICY-SCHEMA"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W8b"
+  },
+  {
+   "id": "H1-E4-ANTISPLIT-DB-PROOF",
+   "new": false,
+   "title": "Anti-splitting and quorum proven on a real database under concurrency",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
+    "H1-FND-ISOLATION-HARNESS"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W8b"
+  },
+  {
+   "id": "H1-E4-ENFORCE-PROCUREMENT",
+   "new": false,
+   "title": "Purchase orders and supplier payments pass the matrix",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-ENFORCE-EXPENSES"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W9"
+  },
+  {
+   "id": "H1-E4-KSV-GOVERNANCE-SERVER",
+   "new": false,
+   "title": "Measured reserved-matter enforcement and spend-cap compliance",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-POLICY-SCHEMA",
+    "H1-E4-ENFORCE-PROCUREMENT"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W9"
+  },
+  {
+   "id": "H1-E4-POLICY-WEB",
+   "new": false,
+   "title": "Authority matrix settings screen",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-POLICY-CHANGE-QUORUM",
+    "H1-E4-RELATED-PARTY-REGISTER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W9"
+  },
+  {
+   "id": "H1-E4-APPROVALS-WEB",
+   "new": false,
+   "title": "Approvals show the rule, signers needed, recusals, anti-split reason",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-ENFORCE-EXPENSES",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W9"
+  },
+  {
+   "id": "H1-E3-DISPATCH-SCHEMA",
+   "new": false,
+   "title": "Dispatch tables: locations, crew assignments, jobs, QR campaigns, proof photos",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-DISPATCH-BOOKING-DESIGN",
+    "S2-E3-DISPATCH-QR-MOBILE"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W10"
+  },
+  {
+   "id": "H1-E3-DISPATCH-BOARD-SERVER",
+   "new": false,
+   "title": "Dispatch board on tables: slots, workload, capacity under concurrency",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-DISPATCH-SCHEMA",
+    "H1-FND-ISOLATION-HARNESS",
+    "H1-FND-ENGINE-AUDIT-TRAIL"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W10"
+  },
+  {
+   "id": "H1-E3-CREW-ACCESS-SERVER",
+   "new": false,
+   "title": "A crew member (clinician) sees and completes only their own jobs",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "H1-FND-BETA-ROLES"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W10"
+  },
+  {
+   "id": "H1-E3-PROOF-PHOTO-SERVER",
+   "new": false,
+   "title": "Proof-of-completion photos to private storage, server-hashed",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W10",
+   "note": "For a strict-tier business proof photos should be a per-business setting, default off (photos in a patient's home are health-adjacent); owner question OQ-HB-09."
+  },
+  {
+   "id": "H1-E3-DISPATCH-BOARD-WEB",
+   "new": false,
+   "title": "Dispatch board for the coordinator: by location and day, create and assign",
+   "lane": "web",
+   "size": "L",
+   "points": 3,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W11"
+  },
+  {
+   "id": "H1-E3-CREW-MOBILE-WEB",
+   "new": false,
+   "title": "Crew phone screens: my jobs, complete, could-not-complete and reschedule",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-CREW-ACCESS-SERVER",
+    "H1-E3-PROOF-PHOTO-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W11"
+  },
+  {
+   "id": "H1-E8-RELATIONSHIP-SCHEMA",
+   "new": false,
+   "title": "Tables for caregiver links, partner links and inter-entity referrals",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-STORE-DECISION",
+    "S2-E8-RELATIONSHIP-CRM"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W12"
+  },
+  {
+   "id": "H1-E8-REFERRAL-SERVER",
+   "new": false,
+   "title": "Consent-gated referral between two partner businesses with a receiving inbox",
+   "lane": "server",
+   "size": "L",
+   "points": 3,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E8-REFERRAL-DECISION",
+    "H1-E8-RELATIONSHIP-SCHEMA",
+    "H1-FND-ISOLATION-HARNESS",
+    "H1-FND-ENGINE-AUDIT-TRAIL"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W12"
+  },
+  {
+   "id": "H1-E8-REFERRAL-WEB",
+   "new": false,
+   "title": "Partner links, referral outbox and inbox",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E8-REFERRAL-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W12"
+  },
+  {
+   "id": "H1-S2-JOURNEY-MEDDOMAIN",
+   "new": false,
+   "title": "Live journey: home-visit dispatch, reserved matter, split purchase caught, consented referral received",
+   "lane": "both",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-CREW-MOBILE-WEB",
+    "H1-E4-POLICY-WEB",
+    "H1-E4-APPROVALS-WEB",
+    "H1-E8-REFERRAL-WEB",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB",
+    "GATE-JOURNEY-RUN"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W13"
+  },
+  {
+   "id": "H1-BETA-ACCEPT-MEDDOMAIN",
+   "new": false,
+   "title": "Acceptance: Med Domain governance and dispatch dry run (L5)",
+   "lane": "gate",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-S2-JOURNEY-MEDDOMAIN",
+    "H1-BETA-ROLLBACK-RUNBOOK",
+    "H1-BETA-AI-OFF-PROOF",
+    "H1-BETA-ONBOARDING-PLAYBOOK",
+    "H1-E4-KSV-GOVERNANCE-SERVER",
+    "H1-BETA-ACCEPT-CHS"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W13",
+   "note": "Proposed rewire: H1-S2-GATE -> the Med Domain set above (HB-GATE-SPLIT-DECISION)."
+  },
+  {
+   "id": "HB-MED-LIVE-DECISION",
+   "new": true,
+   "title": "Owner + counsel ruling: may a strict-tier home-care business hold real clients' home-visit records (name, address, time, service type, no clinical content) before the health-data admission gate?",
+   "lane": "docs",
+   "size": "XS",
+   "points": 0.5,
+   "phase_now": "new (phase 6/7 boundary)",
+   "depends_on": [
+    "HB-LEGAL-DATA-CLASS-SIGNOFF"
+   ],
+   "definition_of_done": "RED: H1-BETA-ACCEPT-MEDDOMAIN allows only test customers until phase 7. GREEN: a D-number says yes (with the field list) or no (then S3-HD-ADMISSION-GATE is the path); the build packets cite it.",
+   "must": true,
+   "track": "MED-LIVE",
+   "wave": "HB-W14"
+  },
+  {
+   "id": "S3-E6-REGISTER-DESIGN",
+   "new": false,
+   "title": "One register kernel (credentialing first)",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-STORE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED-LIVE",
+   "wave": "HB-W14"
+  },
+  {
+   "id": "S3-E6-REGISTER-SCHEMA",
+   "new": false,
+   "title": "Register tables with append-only revisions",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "S3-E6-REGISTER-DESIGN"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED-LIVE",
+   "wave": "HB-W14"
+  },
+  {
+   "id": "S3-E6-CREDENTIAL-SERVER",
+   "new": false,
+   "title": "Credentialing register: licences, indemnity, training with expiry",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "S3-E6-REGISTER-SCHEMA"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED-LIVE",
+   "wave": "HB-W14"
+  },
+  {
+   "id": "S3-E6-CREDENTIAL-DISPATCH-BLOCK",
+   "new": false,
+   "title": "Expired or unverified required credential cannot be rostered or dispatched",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "S3-E6-CREDENTIAL-SERVER",
+    "S2-E3-DISPATCH-QR-MOBILE"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED-LIVE",
+   "wave": "HB-W14"
+  },
+  {
+   "id": "S3-E6-CREDENTIAL-WEB",
+   "new": false,
+   "title": "Credentialing screens",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "S3-E6-CREDENTIAL-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED-LIVE",
+   "wave": "HB-W14"
+  },
+  {
+   "id": "HB-GATE-MED-LIVE",
+   "new": true,
+   "title": "Per-business go-live gate for a strict-tier home-care business with real clients",
+   "lane": "gate",
+   "size": "S",
+   "points": 1,
+   "phase_now": "new",
+   "depends_on": [
+    "HB-MED-LIVE-DECISION",
+    "H1-BETA-ACCEPT-MEDDOMAIN",
+    "S3-E6-CREDENTIAL-DISPATCH-BLOCK",
+    "S3-E6-CREDENTIAL-WEB"
+   ],
+   "definition_of_done": "RED: Med Domain runs only test customers. GREEN: with HB-MED-LIVE-DECISION = yes, every row proven at the production head and the founders' go recorded on #273; with = no, this gate also depends on S3-HD-ADMISSION-GATE.",
+   "must": true,
+   "track": "MED-LIVE",
+   "wave": "HB-W14"
+  },
+  {
+   "id": "H1-E3-PUBLIC-QR-BOOKING-SERVER",
+   "new": false,
+   "title": "Partner-clinic QR booking within a daily cap (CHS growth; cheap once the dispatch board exists)",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E3-PUBLIC-QR-BOOKING-WEB",
+   "new": false,
+   "title": "Public QR booking page and printable QR",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-PUBLIC-QR-BOOKING-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "KP2-QR-CAMPAIGN-PORTAL-LINK",
+   "new": false,
+   "title": "QR page wears the portal header",
+   "lane": "web",
+   "size": "XS",
+   "points": 0.5,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-PUBLIC-QR-BOOKING-WEB",
+    "KP2-BOOKING-RECEIPT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E8-CAREGIVER-SERVER",
+   "new": false,
+   "title": "Caregiver co-decision links with revocable consent",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E8-RELATIONSHIP-SCHEMA",
+    "H1-FND-ISOLATION-HARNESS",
+    "H1-FND-ENGINE-AUDIT-TRAIL"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E8-CAREGIVER-WEB",
+   "new": false,
+   "title": "Caregiver links on the customer page",
+   "lane": "web",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E8-CAREGIVER-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E8-OUTREACH-CONSENT-GATE",
+   "new": false,
+   "title": "Engine reminders go out only on recorded consent",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E8-CAREGIVER-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E2-AFTERCARE-TRIGGERS",
+   "new": false,
+   "title": "Aftercare clock: due visits and consumable reorder reminders",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E2-WARRANTY-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E2-AFTERCARE-WEB",
+   "new": false,
+   "title": "Aftercare due queue",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E2-AFTERCARE-TRIGGERS",
+    "H1-E2-WARRANTY-WEB"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E1-SLA-WATCHER",
+   "new": false,
+   "title": "Warn before an import order passes 30 days (report, not block, H1-Q6)",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E1-IMPORT-ORDER-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E1-COLLATED-PACK-PDF",
+   "new": false,
+   "title": "Collated customer pack PDF",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E1-IMPORT-ORDER-SERVER",
+    "H1-E2-WARRANTY-CERT-PDF"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E1-CHAIN-LINKS-WEB",
+   "new": false,
+   "title": "Documents link along the chain",
+   "lane": "web",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E1-IMPORT-BOARD-WEB",
+    "H1-E1-COLLATED-PACK-PDF"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E1-KSV-COMMERCE-SERVER",
+   "new": false,
+   "title": "Measured commerce success variables (deposit-to-import)",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E1-IMPORT-ORDER-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER",
+   "new": false,
+   "title": "Per-business switch to take product orders online (D-385 (6))",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "KP2-STORE-ENTITLEMENT-DECISION",
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "KP2-LINK-COMPAT-PINS"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-BETA-OBSERVABILITY",
+   "new": false,
+   "title": "Per-business health view: errors, failed jobs, refused actions",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-FND-ENGINE-AUDIT-TRAIL",
+    "H1-BETA-TENANT-PROVISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E4-ENFORCE-OTHER-MONEY-OUT",
+   "new": false,
+   "title": "Refunds, payroll and other money-out pass the matrix",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-ENFORCE-PROCUREMENT"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "S3-HD-BREACH-RUNBOOK",
+   "new": false,
+   "title": "Breach runbook (pull forward: personal data is held from day one)",
+   "lane": "docs",
+   "size": "S",
+   "points": 1,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "S3-HD-CONTROL-MATRIX"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "S3-HD-RETENTION-DECISION",
+   "new": false,
+   "title": "Retention periods",
+   "lane": "docs",
+   "size": "XS",
+   "points": 0.5,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "S3-HD-SCOPE-DECISION"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "S3-E6-RELEASE-REGISTER-SERVER",
+   "new": false,
+   "title": "Record-disclosure register (D-383 C: may stay hidden; logs referrals as disclosures)",
+   "lane": "both",
+   "size": "M",
+   "points": 2,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "S3-E6-RELEASE-REGISTER-DECISION",
+    "S3-E6-REGISTER-SCHEMA"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "S3-E6-CREDENTIAL-EXPIRY-WATCHER",
+   "new": false,
+   "title": "Needs-you item ahead of credential expiry",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "7 todo",
+   "depends_on": [
+    "S3-E6-CREDENTIAL-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  }
+ ],
+ "owner_questions": [
+  {
+   "id": "OQ-HB-01",
+   "question": "May a healthcare business go live on its own gate (its MUST set plus the v1 launch gates) instead of waiting for H1-S2-GATE, which needs Continental's engines and the E10 social sandbox?",
+   "options": [
+    "(a) per-business gate",
+    "(b) keep the all-business Stage 2 gate"
+   ],
+   "recommended": "(a): same proof level per capability, and CHS is first in rollout order; (b) adds about 60 points of work CHS never uses"
+  },
+  {
+   "id": "OQ-HB-02",
+   "question": "In which country or countries does each business operate, and which laws bind it? (The disclosure draft found the Trinidad and Tobago Data Protection Act only partly in force.)",
+   "options": [
+    "owner supplies"
+   ],
+   "recommended": null,
+   "note": "fact only the owner has; no default"
+  },
+  {
+   "id": "OQ-HB-03",
+   "question": "Who is the external counsel and who is each business's adviser for the data-class sign-off (S3-Q2 (c)), and by when?",
+   "options": [
+    "owner supplies names and a date"
+   ],
+   "recommended": null
+  },
+  {
+   "id": "OQ-HB-04",
+   "question": "Med Domain day one: dry run with test customers (as planned), or real clients' home-visit records (name, address, time, service type, no clinical content) if counsel agrees they are operational?",
+   "options": [
+    "(a) dry run until counsel rules, then live on operational records",
+    "(b) dry run until the phase 7 health-data admission gate",
+    "(c) live now"
+   ],
+   "recommended": "(a)"
+  },
+  {
+   "id": "OQ-HB-05",
+   "question": "Do Med Domain and CHS share an owner or founders (related parties)? (open in H1-E8-REFERRAL-DECISION)",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "recommended": null,
+   "note": "changes the partner-agreement rule and the related-party register"
+  },
+  {
+   "id": "OQ-HB-06",
+   "question": "May the CHS day-one acceptance drop QR partner-clinic booking, caregiver links and consented reminders to weeks 2 to 4, keeping booking, device sale with serial and warranty, payments and staff roles?",
+   "options": [
+    "(a) yes, follow-on wave",
+    "(b) no, all rows on day one (adds about 13 points plus the Track B dispatch board before go-live)"
+   ],
+   "recommended": "(a)"
+  },
+  {
+   "id": "OQ-HB-07",
+   "question": "Which hosting, database, file storage, email and messaging providers hold the healthcare tenants' data, in which region, and is a DPA signed with each?",
+   "options": [
+    "(a) only providers with a signed DPA",
+    "(b) owner accepts the risk for the beta"
+   ],
+   "recommended": "(a), per S3-Q3"
+  },
+  {
+   "id": "OQ-HB-08",
+   "question": "Does production run with KEY_DISABLED (and AI_DISABLED) today?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "recommended": "build the per-business switch either way: KEY is switched on per business at Stage 3 (D-387 J4), and a deployment flag cannot keep one business off while another is on"
+  },
+  {
+   "id": "OQ-HB-09",
+   "question": "Proof-of-completion photos at a client's home for a healthcare business: allowed?",
+   "options": [
+    "(a) per-business setting, default off for the strict tier",
+    "(b) allowed"
+   ],
+   "recommended": "(a)"
+  },
+  {
+   "id": "OQ-HB-10",
+   "question": "CHS operating facts: partner-clinic count, staff by role, payment methods, any insurer or third-party payer billing, warranty terms (2 years for all devices? manufacturer or CHS?), one serial per aid or per pair, suppliers and lead times",
+   "options": [
+    "owner and CHS supply"
+   ],
+   "recommended": null
+  },
+  {
+   "id": "OQ-HB-11",
+   "question": "Med Domain operating facts: HomeCare V1 services, who pays, clinician types and headcount, the founders who sign reserved matters, and the spend tiers (OQ-SPEND-BATCH4)",
+   "options": [
+    "owner and Med Domain supply"
+   ],
+   "recommended": null
+  },
+  {
+   "id": "OQ-HB-12",
+   "question": "CHS starting data: what exists (customers, open deposits, warranty register, stock with serials) and in what system or format?",
+   "options": [
+    "owner and CHS supply"
+   ],
+   "recommended": null,
+   "note": "feeds H1-BETA-IMPORT-DESIGN"
+  },
+  {
+   "id": "OQ-HB-13",
+   "question": "Rename the continental-ops module and route prefix to a general name (OQ-RENAME-CONTINENTAL-OPS)",
+   "options": [
+    "(a) rename, keep old links as aliases",
+    "(b) keep"
+   ],
+   "recommended": "(a), per D-388"
+  }
+ ]
+}

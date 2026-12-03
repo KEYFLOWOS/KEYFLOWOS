@@ -36,7 +36,8 @@ function ownWorkerCode(world) {
   const dir = path.join(world.tmp, 'worker-code');
   fs.mkdirSync(dir);
   for (const entry of fs.readdirSync(SOURCE, { withFileTypes: true })) {
-    if (entry.isFile() && /\.(ps1|mjs)$/.test(entry.name)) fs.copyFileSync(path.join(SOURCE, entry.name), path.join(dir, entry.name));
+    // .json: the control-room ledger (control-room.json) the worker reads at start.
+    if (entry.isFile() && /\.(ps1|mjs|json)$/.test(entry.name)) fs.copyFileSync(path.join(SOURCE, entry.name), path.join(dir, entry.name));
   }
   fs.cpSync(path.join(SOURCE, 'lib'), path.join(dir, 'lib'), { recursive: true });
   world.workerPath = path.join(dir, 'claude-worker.ps1');

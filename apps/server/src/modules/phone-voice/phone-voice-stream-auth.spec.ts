@@ -51,6 +51,26 @@ import { PhoneVoiceService } from './phone-voice.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { keyToolSightFrom, keyToolSightOf, type KeyToolSight } from '../ai/key-tool-sight';
+
+/*
+ * KEY-TOOL-DOMAIN-HIDE (review KTDH-correctness Part C, item 4): the action boundary refuses the phone hand-off on
+ * PHONE_STREAM, an untrusted-tenant surface. The KTDH-HANDOFF control below runs the stream as if that surface were
+ * trusted, so only tenantBindingOf's answer for PHONE_STREAM is switched, and only while the flag is on.
+ * FU-UNIT-MOCK-ISOLATION (vitest.unit.config.ts runs isolate:false): the registry is reset so the mock reaches the
+ * service imported above, and reset again after the last test.
+ */
+vi.hoisted(() => vi.resetModules());
+afterAll(() => vi.resetModules());
+const phoneBinding = vi.hoisted(() => ({ trusted: false }));
+vi.mock('../key-autonomy/action-boundary/control-clearance', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../key-autonomy/action-boundary/control-clearance')>();
+  return {
+    ...actual,
+    tenantBindingOf: (surface: Parameters<typeof actual.tenantBindingOf>[0]) =>
+      phoneBinding.trusted && surface === 'PHONE_STREAM' ? 'trusted' : actual.tenantBindingOf(surface),
+  };
+});
 
 const STREAM_PATH = '/api/v1/cortex/phone/stream';
 const INBOUND_PATH = '/api/v1/cortex/phone/inbound';
@@ -86,6 +106,14 @@ let svc: PhoneVoiceService;
 let sessions: Opened[];
 let openSession: ReturnType<typeof vi.fn>;
 let executeToolByName: ReturnType<typeof vi.fn>;
+// KEY-TOOL-DOMAIN-HIDE (D-399): the receptionist's menu is built from the business's tool sight, resolved for the
+// token tenant. The tenant-binding cases give a sight that sees the helpdesk module whole (no v1 business does); the
+// KTDH-HANDOFF cases below set the sight and the business row's contact route themselves.
+let toolSightFor: ReturnType<typeof vi.fn>;
+const seesHelpdesk = (businessId: string) => keyToolSightOf(businessId, (m) => (m.key === 'helpdesk' ? 'full' : 'off'));
+let sightFor: (businessId: string) => KeyToolSight = seesHelpdesk;
+const ROUTE = { phone: '+1 868 555 0100', email: 'hello@v14.test', website: null };
+let businessRoute: Record<string, string | null> = ROUTE;
 let blueprintLookup: ReturnType<typeof vi.fn>;
 let transcriptWrite: ReturnType<typeof vi.fn>;
 const clients: WebSocket[] = [];
@@ -193,16 +221,18 @@ beforeAll(async () => {
     return { sendAudio: vi.fn(), close: vi.fn() };
   });
   executeToolByName = vi.fn(async () => ({ ok: true }));
+  toolSightFor = vi.fn(async (businessId: string) => sightFor(businessId));
   blueprintLookup = vi.fn(async () => null);
   transcriptWrite = vi.fn(async () => ({ count: 1 }));
 
   svc = new PhoneVoiceService(
     { httpAdapter: { getHttpServer: () => server } } as never,
     { openSession } as never,
-    { executeToolByName } as never,
+    { executeToolByName, toolSightFor } as never,
     {
       client: {
         businessBlueprint: { findUnique: blueprintLookup },
+        business: { findUnique: vi.fn(async () => businessRoute) },
         keyCallSession: { updateMany: transcriptWrite },
       },
     } as never,
@@ -224,6 +254,10 @@ beforeEach(() => {
   sessions.length = 0;
   openSession.mockClear();
   executeToolByName.mockClear();
+  toolSightFor.mockClear();
+  sightFor = seesHelpdesk;
+  businessRoute = ROUTE;
+  phoneBinding.trusted = false;
   blueprintLookup.mockClear();
   transcriptWrite.mockClear();
 });
@@ -340,6 +374,7 @@ describe('the media stream binds its tenant from the token only', () => {
     expect(await closedWithin(closed, 100)).toBeNull();
     expect(blueprintLookup).toHaveBeenCalledTimes(1);
     expect(blueprintLookup.mock.calls[0][0].where).toEqual({ businessId: BIZ_A });
+    expect(toolSightFor.mock.calls).toEqual([[BIZ_A]]);
 
     await sessions[0].events.onFunctionCall('calendar_check_conflicts', 'fc_1', '{"start":"2026-03-01T10:00:00Z","end":"2026-03-01T11:00:00Z"}');
     expect(executeToolByName).toHaveBeenCalledTimes(1);
@@ -438,6 +473,7 @@ describe('tools on the phone stream', () => {
     await events.onFunctionCall('helpdesk_create_ticket', 'fc_t', '{"title":"Leaking tap"}');
     expect(executeToolByName).toHaveBeenCalledWith(BIZ_A, 'helpdesk_create_ticket', { title: 'Leaking tap' }, {
       surface: 'PHONE_STREAM',
+      toolSight: expect.objectContaining({ businessId: BIZ_A }),
     });
   });
 
@@ -453,6 +489,77 @@ describe('tools on the phone stream', () => {
     const out = (await events.onFunctionCall('helpdesk_create_ticket', 'fc_bad', '{"title":')) as { error?: string };
     expect(out.error).toMatch(/nothing was done/i);
     expect(executeToolByName).not.toHaveBeenCalled();
+  });
+});
+
+// ------------------------------------------------------- what the receptionist offers and promises
+
+/**
+ * KTDH-HANDOFF (D-399, OQ-RND-I-01 default; review KTDH-correctness F3 and Part C). The receptionist's hand-off is
+ * helpdesk_create_ticket. It is possible only when the business's tool sight admits it (no v1 business: it is in a
+ * module v1 hides, and rows give read-only) AND the action boundary admits it on PHONE_STREAM (it does not: an
+ * untrusted-tenant surface, on main too). Otherwise the menu does not carry it, the instructions neither offer to
+ * take a message as a ticket nor promise a call-back, and a refusal tells the model to give the business's own
+ * contact route; with none on the business row, that no one can be notified from this call. Driven through the
+ * public stream: the instructions and tools the realtime session is opened with, and what onFunctionCall answers.
+ */
+describe('KTDH-HANDOFF: the phone receptionist offers and promises only what the sight and the boundary admit', () => {
+  async function opened() {
+    await placeCall({});
+    await vi.waitFor(() => expect(openSession).toHaveBeenCalledTimes(1));
+    return sessions[0];
+  }
+  const toolNames = (s: Opened) => (s.tools as Array<{ name: string }>).map((t) => t.name);
+  const BOOK = JSON.stringify({ contactName: 'Ada', contactPhone: '+15550000001', start: '2026-03-01T10:00:00Z' });
+
+  const NO_HANDOFF: Array<[string, (b: string) => KeyToolSight]> = [
+    ['a business with no helpdesk rows', (b) => keyToolSightFrom(b, [], {})],
+    ['a business that holds helpdesk rows (read-only in v1)', (b) => keyToolSightFrom(b, ['helpdesk'], {})],
+    ['a business that sees helpdesk whole, on a surface the boundary does not trust', seesHelpdesk],
+  ];
+
+  for (const [label, sight] of NO_HANDOFF) {
+    it(`RED-BEFORE: for ${label}, the menu and the instructions carry no hand-off and no call-back; they give the contact route`, async () => {
+      sightFor = sight;
+      const s = await opened();
+      expect(toolNames(s)).toEqual(['calendar_check_conflicts', 'bookings_create_booking']);
+      expect(s.instructions).not.toContain('helpdesk_create_ticket');
+      expect(s.instructions).not.toMatch(/support ticket|take a detailed message/i);
+      expect(s.instructions).not.toMatch(/say you will have the team call back/i);
+      expect(s.instructions).toContain(ROUTE.phone);
+      expect(toolSightFor.mock.calls).toEqual([[BIZ_A]]);
+    });
+
+    it(`RED-BEFORE: for ${label}, a refused booking tells the model to give the contact route, not a call-back`, async () => {
+      sightFor = sight;
+      const s = await opened();
+      const out = (await s.events.onFunctionCall('bookings_create_booking', 'fc_book', BOOK)) as { error?: string };
+      expect(executeToolByName).not.toHaveBeenCalled();
+      expect(out.error).toMatch(/nothing was done/i);
+      expect(out.error).not.toMatch(/Tell the caller the team will call them back/);
+      expect(out.error).toContain(ROUTE.phone);
+    });
+  }
+
+  it("RED-BEFORE: with no phone, email or website on the business row, the caller is told no one can be notified from this call, not to phone the business", async () => {
+    sightFor = (b) => keyToolSightFrom(b, [], {});
+    businessRoute = { phone: null, email: null, website: null };
+    const s = await opened();
+    expect(s.instructions).not.toMatch(/say you will have the team call back/i);
+    expect(s.instructions).not.toMatch(/usual phone|\bcall (?:null|undefined)\b/i);
+    expect(s.instructions).toMatch(/no one can be notified from this call/i);
+    expect(s.instructions).toMatch(/try again later/i);
+    const out = (await s.events.onFunctionCall('bookings_create_booking', 'fc_book', BOOK)) as { error?: string };
+    expect(out.error).not.toMatch(/Tell the caller the team will call them back/);
+    expect(out.error).toMatch(/no one can be notified from this call/i);
+  });
+
+  it('CONTROL: a business that sees helpdesk whole, on a surface the boundary trusts, keeps the hand-off on the menu and the instructions as before', async () => {
+    phoneBinding.trusted = true;
+    const s = await opened();
+    expect(toolNames(s)).toEqual(['calendar_check_conflicts', 'bookings_create_booking', 'helpdesk_create_ticket']);
+    expect(s.instructions).toMatch(/or take a detailed message as a support ticket\./);
+    expect(s.instructions).toMatch(/If you cannot help with something, say you will have the team call back\./);
   });
 });
 

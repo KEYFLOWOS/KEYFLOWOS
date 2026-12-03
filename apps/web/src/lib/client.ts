@@ -2664,6 +2664,21 @@ export async function createInvoicePaymentLink(
   });
 }
 
+/**
+ * V1-INVOICE-SHARE-DOORS (FU-L-062; RND-D 3.8, journey E7): the receipt link of a PAID invoice (POST
+ * .../receipt-link): the invoice's newest live link, else one made for it. Its /public/invoice/<token> opens the
+ * receipt and takes no money. The server refuses any other status (409): a pay link is createInvoicePaymentLink's.
+ */
+export async function createInvoiceReceiptLink(
+  businessId: string,
+  invoiceId: string,
+): Promise<ApiResult<{ token: string; expiresAt: string | null }>> {
+  return apiPost({
+    path: `/commerce/businesses/${encodeURIComponent(businessId)}/invoices/${encodeURIComponent(invoiceId)}/receipt-link`,
+    body: {},
+  });
+}
+
 export async function sendInvoiceEmail(
   businessId: string,
   invoiceId: string,
@@ -4030,11 +4045,22 @@ export async function fetchGoogleCalendarEvents(
   );
 }
 
-export async function updateBookingStatus(bookingId: string, status: string, businessId?: string) {
+/**
+ * Who cancelled a booking (V1-84, D-65). Only a CUSTOMER cancel forfeits a paid deposit (D-26); the server reads a
+ * cancel that names no initiator as a customer cancel, so the booking drawer always sends one (FU-L-087).
+ */
+export type BookingCancelInitiator = "CUSTOMER" | "BUSINESS";
+
+export async function updateBookingStatus(
+  bookingId: string,
+  status: string,
+  businessId?: string,
+  cancelledBy?: BookingCancelInitiator,
+) {
   const bid = businessId ?? selectedBusinessId();
   return apiPost<Booking>({
     path: `/bookings/businesses/${encodeURIComponent(bid)}/bookings/${encodeURIComponent(bookingId)}/status`,
-    body: { status },
+    body: cancelledBy ? { status, cancelledBy } : { status },
   });
 }
 
@@ -6152,12 +6178,16 @@ export interface RecurringInvoice {
   status: string;
   lastGeneratedAt?: string | null;
   generatedCount: number;
+  /**
+   * RECURRING-SCHEDULE-CONTRACT (FU-L-079): what each generated invoice is built from, as the server's
+   * RecurringScheduleMetadataDto takes it: `items` ({description, quantity, unitPrice, productId?}), `taxRate`,
+   * `discountType`, `discountValue`. Read through the recurring panel's readScheduleMetadata.
+   */
   metadata?: Record<string, unknown> | null;
   contactId: string;
   contact?: { id: string; firstName?: string; lastName?: string; email?: string };
   createdAt: string;
   updatedAt: string;
-  lineItems?: Array<{ description: string; quantity: number; unitPrice: number; total: number }>;
   lastError?: string | null;
   lastFailureAt?: string | null;
 }

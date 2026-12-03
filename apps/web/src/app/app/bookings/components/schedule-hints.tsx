@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   ChevronDown,
   ChevronUp,
-  Send,
   RotateCw,
   X,
   Sparkles,
@@ -19,7 +18,6 @@ import type { ScheduleHealth } from "@/lib/client";
 
 interface ScheduleHintsProps {
   scheduleHealth: ScheduleHealth | null;
-  onSendOffer?: (dayOfWeek: string, clientCount: number) => void;
   onRebook?: (contactName: string) => void;
 }
 
@@ -35,7 +33,7 @@ interface ActionItem {
   meta?: string;
 }
 
-export function ScheduleHints({ scheduleHealth, onSendOffer, onRebook }: ScheduleHintsProps) {
+export function ScheduleHints({ scheduleHealth, onRebook }: ScheduleHintsProps) {
   const [dismissed, setDismissed] = useState<Set<string>>(new Set());
   const [expanded, setExpanded] = useState(true);
 
@@ -59,9 +57,9 @@ export function ScheduleHints({ scheduleHealth, onSendOffer, onRebook }: Schedul
         title: `${p.dayOfWeek} — ${p.emptySlots} open slot${p.emptySlots !== 1 ? "s" : ""}`,
         detail: p.suggestion,
         urgency: p.emptySlots >= 4 ? "high" : p.emptySlots >= 2 ? "medium" : "low",
-        ctaLabel: "Send Offer",
-        ctaIcon: Send,
-        onAction: () => onSendOffer?.(p.dayOfWeek, p.targetClientCount),
+        // SWP-CALENDAR-TRUTH (BUG-121): no Send Offer: a waitlist offer has no customer accept link in v1 (D-86).
+        ctaLabel: "",
+        ctaIcon: CalendarPlus,
         meta: `${p.targetClientCount} client${p.targetClientCount !== 1 ? "s" : ""}`,
       });
     });
@@ -95,7 +93,7 @@ export function ScheduleHints({ scheduleHealth, onSendOffer, onRebook }: Schedul
     });
 
     return items;
-  }, [scheduleHealth, onSendOffer, onRebook]);
+  }, [scheduleHealth, onRebook]);
 
   const visibleActions = actions.filter((a) => !dismissed.has(a.id));
   if (visibleActions.length === 0 && !scheduleHealth) return null;
