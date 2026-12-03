@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "85ef61b8a6865c8ea670ae7c0e4e77b21b93d8f8"
+  "v1_main_sha": "1e25f78e81812989870cccbb6c1e58e761a2463a"
  },
  "actions": {
   "claude": {
@@ -64,19 +64,19 @@
      "id": "P441",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count"
+     "next_action": "server lane R3 per #273 7388844706; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "P443",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count"
+     "next_action": "server lane R3 per #273 7388845113; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "P444",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "fix and return for a delta review; the canary part moves to its own packet"
+     "next_action": "server lane R3 per #273 7388845596 (extend the scope or record a follow-up and narrow the runbook wording); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
@@ -401,6 +401,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-KEY-DIRECT-GATEWAY-METERING",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-KTDH-NESTED-PLAN",
     "priority": "P1",
     "state": "needed"
@@ -550,7 +555,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 123,
+  "follow_ups_todo": 124,
   "owner_open": 8
  }
 }

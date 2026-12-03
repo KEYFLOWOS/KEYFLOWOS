@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-03",
-  "v1_main_sha": "85ef61b8a6865c8ea670ae7c0e4e77b21b93d8f8",
+  "v1_main_sha": "1e25f78e81812989870cccbb6c1e58e761a2463a",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it."
  },
  "speed": {
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1141.5,
+  "points_remaining": 1143.5,
   "points_done": 421.5,
-  "pct_done": 27
+  "pct_done": 26.9
  },
  "milestones": [
   {
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 173,
+   "packets_remaining": 174,
    "packets_done": 4,
-   "points_remaining": 178,
+   "points_remaining": 180,
    "points_remaining_range": [
-    178,
-    178
+    180,
+    180
    ],
    "points_done": 4,
    "pct_done": 2.2,
    "build_weeks": [
     1.4,
-    3.5
+    3.6
    ],
    "beta_weeks": [
     0,
@@ -293,7 +293,7 @@
    ],
    "window": {
     "earliest": "2027-01-31",
-    "latest": "2027-04-15"
+    "latest": "2027-04-16"
    }
   },
   {
@@ -416,7 +416,7 @@
    ],
    "window": {
     "earliest": "2027-03-18",
-    "latest": "2027-07-26"
+    "latest": "2027-07-27"
    }
   },
   {
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-03-31",
-    "latest": "2027-09-16"
+    "latest": "2027-09-17"
    }
   }
  ],

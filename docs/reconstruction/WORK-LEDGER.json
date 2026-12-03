@@ -75,13 +75,14 @@
    "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P444-KEY-RUN-BUDGET-SAFE-MODE",
-   "head": "c7eae772",
+   "head": "001a3d2f9",
    "evidence": [
     "#273 7327226741",
-    "CHANGES REQUESTED (#273 7363553508)"
+    "CHANGES REQUESTED (#273 7363553508)",
+    "R2 RETURN #273 7388239880 at 001a3d2f9; reviews by reading (read, not run) #273 7388845596: correctness ACCEPT with minors, security CHANGES_REQUESTED (safe mode does not cover goal and plan creation; the runbook claims more than is enforced)"
    ],
    "blocked_by": [],
-   "next_action": "fix and return for a delta review; the canary part moves to its own packet",
+   "next_action": "server lane R3 per #273 7388845596 (extend the scope or record a follow-up and narrow the runbook wording); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFE-MODE",
@@ -118,13 +119,14 @@
    "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P443-KEY-METERING-SERVER",
-   "head": "aa93121e",
+   "head": "daffcc988",
    "evidence": [
     "#273 7327226741",
-    "CHANGES REQUESTED (#273 7363650830); OQ-P443-PLAN-CAPS ruled D-400"
+    "CHANGES REQUESTED (#273 7363650830); OQ-P443-PLAN-CAPS ruled D-400",
+    "R2 RETURN #273 7387561718 at daffcc988; reviews by reading (read, not run) #273 7388845113: CHANGES_REQUESTED in both lenses (the chat route turns credit and rate refusals into 503; a stream stopped early writes no usage row)"
    ],
    "blocked_by": [],
-   "next_action": "fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count",
+   "next_action": "server lane R3 per #273 7388845113; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02"
   },
   {
@@ -136,13 +138,14 @@
    "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P441-KEY-MODEL-REFRESH-SERVER",
-   "head": "2632a22d",
+   "head": "379835f27",
    "evidence": [
     "#273 7327226741",
-    "CHANGES REQUESTED (#273 7363650830); OQ-P441-MODEL-LIST ruled D-400"
+    "CHANGES REQUESTED (#273 7363650830); OQ-P441-MODEL-LIST ruled D-400",
+    "R2 RETURN #273 7387236632 at 379835f27; reviews by reading (read, not run) #273 7388844706: CHANGES_REQUESTED in both lenses (D-400 evidence for three default models; a Release 0 bound suite edited with no ruling cited; a failed preferences read cached as no preferences)"
    ],
    "blocked_by": [],
-   "next_action": "fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count",
+   "next_action": "server lane R3 per #273 7388844706; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02",
    "aliases": [
     "RR-MODEL-SELECTION-ONE-SEAM"
@@ -2998,6 +3001,19 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-M-GENOME-SURFACES-REVENUE",
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KEY-DIRECT-GATEWAY-METERING",
+   "title": "Meter the services that still call the model gateway directly (17 named in P443 R2 RETURN #273 7387561718, plus the tool-loop follow-up calls); gateway spend caps already count them",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "source": "P443 R2",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
     "state": "needed"
    }
   }
