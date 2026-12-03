@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Lock, Sparkles, Crown, ArrowRight, X, Zap, AlertTriangle } from "lucide-react";
+import { Lock, ArrowRight, X, AlertTriangle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { PlanLimitState } from "@/hooks/use-plan";
-import { UpgradeModal } from "@/components/ui/upgrade-modal";
+import { UpgradeModal, upgradePlanInfo } from "@/components/ui/upgrade-modal";
 
 type PromptVariant = "inline" | "banner" | "card" | "compact";
 
@@ -22,12 +22,6 @@ interface UpgradePromptProps {
   onUpgrade?: () => void;
 }
 
-const PLAN_INFO: Record<string, { name: string; priceTTD: number; priceUSD: number; icon: typeof Zap; color: string }> = {
-  FREE: { name: "Free", priceTTD: 0, priceUSD: 0, icon: Zap, color: "--kf-info" },
-  FLOW: { name: "Flow", priceTTD: 99, priceUSD: 15, icon: Sparkles, color: "--kf-accent1" },
-  KEYFLOW: { name: "KeyFlow", priceTTD: 249, priceUSD: 39, icon: Crown, color: "--kf-accent2" },
-};
-
 export function UpgradePrompt({
   feature,
   description,
@@ -42,7 +36,8 @@ export function UpgradePrompt({
 }: UpgradePromptProps) {
   const [dismissed, setDismissed] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const plan = PLAN_INFO[requiredPlan] || PLAN_INFO.FLOW;
+  // PLAN-TABLE (D-160, D-161): name and prices from lib/plan-table.ts, through the modal's lookup.
+  const plan = upgradePlanInfo(requiredPlan);
   const PlanIcon = plan.icon;
   const isNearLimit = currentUsage !== undefined && limit !== undefined && limit > 0;
   const usagePercent = isNearLimit ? Math.round((currentUsage / limit) * 100) : 0;

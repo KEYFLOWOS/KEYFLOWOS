@@ -14,6 +14,7 @@ import {
   Check,
 } from "lucide-react";
 import { apiPost, apiGet } from "@/lib/api";
+import { OFFLINE_CHECKOUT_METHODS } from "@keyflow/shared";
 
 export type OrderItem = {
   id: string;
@@ -40,8 +41,10 @@ export type Order = {
   status: string;
   customerName: string;
   customerEmail?: string;
-  total: number;
-  currency: string;
+  /** FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): absent on an order served without money (no revenue read). */
+  total?: number;
+  /** Absent on an order served without money. */
+  currency?: string;
   items: OrderItem[];
   metadata?: { statusTimeline?: TimelineEntry[] };
   shipments?: { carrier?: string; trackingNumber?: string; trackingUrl?: string }[];
@@ -51,11 +54,16 @@ export type Order = {
   paymentMethod?: string | null;
 };
 
-/** The payment methods a storefront order is paid in person with (the server's OFFLINE_PAYMENT_METHODS). */
-const OFFLINE_PAYMENT_METHODS = new Set(["CASH", "MANUAL"]);
+/**
+ * The payment methods a storefront order is paid outside a provider with: CASH, MANUAL and BANK_TRANSFER, the one list
+ * the server completes offline by (@keyflow/shared OFFLINE_CHECKOUT_METHODS; StoreOrderService.completeOfflineOrder).
+ * CHECKOUT-GETTING-PAID review repair (CGP CR-1): it was a copy of CASH and MANUAL, so a bank-transfer order had no
+ * Complete offline action and Operations did not list it as awaiting payment.
+ */
+const OFFLINE_PAYMENT_METHODS: ReadonlySet<string> = new Set(OFFLINE_CHECKOUT_METHODS);
 
 /**
- * Trial-N repair round 2 (CR-V18-3, V1-33): a CASH or MANUAL storefront order
+ * Trial-N repair round 2 (CR-V18-3, V1-33): a CASH, MANUAL or BANK_TRANSFER storefront order
  * is paid only through POST /site/businesses/:businessId/orders/:orderId/
  * complete-offline, which records its invoice, payment and posting (revenue
  * write, a member). The marketplace mark_paid route refuses a storefront
@@ -107,7 +115,10 @@ export function FulfillmentPanel({
   const [showRefund, setShowRefund] = useState(false);
   const [trackingForm, setTrackingForm] = useState({ carrier: "", trackingNumber: "", trackingUrl: "" });
   const [cancelReason, setCancelReason] = useState("");
-  const [refundAmount, setRefundAmount] = useState(String(order.total));
+  // FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): an order served without money (no revenue read) has no
+  // total to prefill or cap the refund with.
+  const knownTotal = order.total;
+  const [refundAmount, setRefundAmount] = useState(knownTotal === undefined ? "" : String(knownTotal));
   const [refundReason, setRefundReason] = useState("");
   const [statusToken, setStatusToken] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -417,13 +428,13 @@ export function FulfillmentPanel({
           </p>
           <div>
             <label className="block text-xs font-medium mb-1" style={{ color: "hsl(var(--kf-muted-foreground))" }}>
-              Refund Amount ({order.currency})
+              Refund Amount{order.currency ? ` (${order.currency})` : ""}
             </label>
             <input
               type="number"
               value={refundAmount}
               onChange={(e) => setRefundAmount(e.target.value)}
-              max={order.total}
+              max={knownTotal}
               className="w-full rounded-lg px-3 py-2 text-sm min-h-[44px]"
               style={{
                 background: "hsl(var(--kf-muted) / 0.3)",

@@ -35,6 +35,10 @@ import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { FLOW_TOOLS, getToolByName } from './flow-tool-registry';
 import { RetainerService } from '../retainers/retainer.service';
 import type { PrismaService } from '../../core/prisma/prisma.service';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 const BIZ = 'biz_retainer_spec';
 
@@ -81,6 +85,7 @@ const writeCount = () =>
 beforeEach(() => {
   retainers = makeRetainerStub();
   svc = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
     moduleRef: { get: () => retainers },
   }) as FlowOrchestratorService;
 });

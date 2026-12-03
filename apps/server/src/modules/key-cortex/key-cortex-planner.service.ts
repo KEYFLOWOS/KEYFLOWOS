@@ -3,6 +3,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import type { Prisma } from '@prisma/client';
 import { PlannerService } from '../ai/planner.service';
+import { resolveKeyToolSight } from '../ai/key-tool-sight';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { ParsedIntent } from '../ai/intent-parser.service';
 import {
@@ -417,7 +418,15 @@ export class KeyCortexPlannerService {
       expectedBenefit: `Recover from failure: ${s.errorMessage ?? 'unknown'}`,
     }));
 
+    // KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-5): a recovery step names a tool; one this business does not see (or a
+    // v1 removal) is not stored.
+    const toolSight = await resolveKeyToolSight(this.prisma, plan.businessId);
     for (const step of recoverySteps) {
+      const sightRefusal = toolSight.refusal(step.action, step.parameters);
+      if (sightRefusal) {
+        this.logger.log(`Recovery step ${step.action} not added to plan ${planId}: ${sightRefusal}`);
+        continue;
+      }
       await this.prisma.client.aiPlanStep.create({
         data: {
           planId,

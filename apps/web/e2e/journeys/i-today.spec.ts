@@ -350,7 +350,8 @@ test.describe("journey I: know what to do today", () => {
       else if (await button.count()) await button.first().click();
       else await today.getByText(invoice.invoiceNumber).first().click();
       await expect(page.getByText(invoice.invoiceNumber).first(), "the invoice opens").toBeVisible();
-      expect(page.url(), "the invoice's page or sheet").toMatch(new RegExp(`${escapeRe(invoice.id)}|invoice`, "i"));
+      // Web-first: the link lands 219 ms (phone) to 3.9 s (desktop) after the click (JOURNEY-SPEC-RACES).
+      await expect(page, "the invoice's page or sheet").toHaveURL(new RegExp(`${escapeRe(invoice.id)}|invoice`, "i"));
     });
   });
 
@@ -482,7 +483,7 @@ test.describe("journey I: know what to do today", () => {
     });
     await test.step("no invoice and no money for a member without revenue read", async () => {
       expect.soft(text.includes(invoice.invoiceNumber), `the invoice ${invoice.invoiceNumber} on a front-desk Today`).toBe(false);
-      expect.soft(await main.getByRole("heading", { name: BLOCKS[2] }).count(), "a Pulse block for a member without revenue read").toBe(0);
+      await expect.soft(main.getByRole("heading", { name: BLOCKS[2] }), "a Pulse block for a member without revenue read").toHaveCount(0);
       expect.soft(text, "money figures on a front-desk Today").not.toMatch(/\b(TTD|TT\$|USD)\s?[\d,]+\.\d{2}/);
     });
   });

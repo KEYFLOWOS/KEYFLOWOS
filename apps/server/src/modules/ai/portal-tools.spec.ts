@@ -29,6 +29,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { FLOW_TOOLS, getToolByName } from './flow-tool-registry';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 const BIZ = 'biz_portal_spec';
 const SECRET = 'tok_this_must_never_surface';
@@ -80,6 +84,7 @@ function run(tool: string, args: Record<string, unknown>) {
 beforeEach(() => {
   portal = makePortalStub();
   svc = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
     moduleRef: { get: () => portal },
   }) as FlowOrchestratorService;
 });

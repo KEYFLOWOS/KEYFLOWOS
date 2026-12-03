@@ -574,7 +574,8 @@ describe('D-92 (review CR-D92-1): KEY Cortex and KEY update_status_with_confirma
     }
     // The tool's real handler, over the real CrmService (getCrm resolves it from the module ref in the app).
     const executeToolAction = (FlowOrchestratorService.prototype as any).executeToolAction as (...args: unknown[]) => Promise<any>;
-    const self = { getCrm: () => crmService };
+    // The real service's other methods (KTDH's v1SightRefusal among them) come from its prototype, as in the app.
+    const self = Object.assign(Object.create(FlowOrchestratorService.prototype), { getCrm: () => crmService });
     const ids = ROWS_KB.map((r) => r.id);
     await expect(
       executeToolAction.call(self, ID.bizB, 'update_status_with_confirmation', { entityType: 'contact', ids, newStatus: 'ACTIVE' }),

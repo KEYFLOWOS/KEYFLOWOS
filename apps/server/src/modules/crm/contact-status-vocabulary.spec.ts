@@ -380,14 +380,16 @@ describe('Contact.status vocabulary (CF-49)', () => {
   it("D-92 (review CR-D92-1): KEY's update_status_with_confirmation hands CrmService.bulkUpdateContacts only a ContactStatus: DORMANT and CUSTOMER in any case as CLIENT, a canonical status in any case as itself, and refuses ACTIVE, INACTIVE, an unknown or a blank status writing nothing", { timeout: 60_000 }, async () => {
     const { FlowOrchestratorService } = await import('../ai/flow-orchestrator.service');
     const written: Array<{ contactIds: string[]; status?: string }> = [];
-    const self = {
+    // KEY-TOOL-DOMAIN-HIDE (D-399): built on the orchestrator's prototype so the dispatcher's own sight check runs;
+    // update_status_with_confirmation is a v1 core tool and needs no read.
+    const self = Object.assign(Object.create(FlowOrchestratorService.prototype), {
       getCrm: () => ({
         bulkUpdateContacts: async (input: { contactIds: string[]; status?: string }) => {
           written.push({ contactIds: input.contactIds, status: input.status });
           return { updated: input.contactIds.length };
         },
       }),
-    };
+    });
     const executeToolAction = (FlowOrchestratorService.prototype as any).executeToolAction as (...args: unknown[]) => Promise<any>;
     const run = (newStatus: unknown) =>
       executeToolAction.call(self, 'biz', 'update_status_with_confirmation', { entityType: 'contact', ids: ['c1', 'c2'], newStatus });

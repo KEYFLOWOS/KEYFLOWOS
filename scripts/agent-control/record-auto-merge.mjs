@@ -13,9 +13,13 @@
  *               malformed). The true record is posted if it was missing, and
  *               the run still fails: the disagreement needs a person.
  * stdout carries one JSON object describing which of these happened.
+ *
+ * Every control-room ledger issue (control-room.json) is read for an existing
+ * record, so a merge recorded on the archived #80 is not recorded again; a new
+ * record is posted to the active issue, the last ledger entry, only.
  */
 
-import { CONTROL_ISSUE } from './lib/events.mjs';
+import { readLedgerComments, ledgerWritePath, ACTIVE_CONTROL_ISSUE } from './lib/control-room.mjs';
 import { recordMerge, RECORD_OUTCOMES, MergeRecordConflict } from './lib/merge-record.mjs';
 
 const token = process.env.GITHUB_TOKEN;
@@ -57,25 +61,28 @@ async function api(path, init = {}) {
   return res.json();
 }
 
-/** Every page: a truncated list would miss an existing record and post a second. */
-async function listComments() {
+/** Every page of one issue: a truncated list would miss an existing record and post a second. */
+async function listIssue(path) {
   const items = [];
   for (let page = 1; ; page += 1) {
-    const batch = await api(`/repos/${repo}/issues/${CONTROL_ISSUE}/comments?per_page=100&page=${page}`);
+    const batch = await api(`${path}?per_page=100&page=${page}`);
     if (!Array.isArray(batch)) throw new Error(`page ${page} of the control-room comments is not a list`);
     items.push(...batch);
     if (batch.length < 100) return items;
   }
 }
 
+/** Every ledger issue, or an error: a record on any of them is the record. */
+const listComments = () => readLedgerComments(listIssue, repo);
+
 const createComment = (body) =>
-  api(`/repos/${repo}/issues/${CONTROL_ISSUE}/comments`, {
+  api(ledgerWritePath(repo), {
     method: 'POST',
     body: JSON.stringify({ body }),
     headers: { 'Content-Type': 'application/json' },
   });
 
-recordMerge(result, { listComments, createComment })
+recordMerge(result, { listComments, createComment, issue: ACTIVE_CONTROL_ISSUE })
   .then((record) => {
     process.stdout.write(JSON.stringify(record) + '\n');
     process.exit(record.outcome === RECORD_OUTCOMES.NOT_MERGED ? 3 : 0);

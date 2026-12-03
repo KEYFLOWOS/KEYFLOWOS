@@ -87,8 +87,9 @@ async function fillLines(lines: Array<[string, string, string]>) {
   for (let i = 0; i < lines.length; i++) {
     if (i > 0) fireEvent.click(screen.getByRole("button", { name: /add item/i }));
     const desc = screen.getAllByPlaceholderText("Item description")[i]!;
-    const qty = screen.getAllByRole("spinbutton").filter((el) => el.getAttribute("min") === "1")[i]!;
-    const price = (Array.from(document.querySelectorAll('input[type="number"][step="0.01"]')) as HTMLInputElement[])[i]!;
+    // DECIMALS-WEB: found by their labels (a part-quantity field now takes step 0.01, as the price does).
+    const qty = screen.getAllByText("Qty", { selector: "label" })[i]!.parentElement!.querySelector("input") as HTMLInputElement;
+    const price = screen.getAllByText("Unit Price", { selector: "label" })[i]!.parentElement!.querySelector("input") as HTMLInputElement;
     fireEvent.change(desc, { target: { value: lines[i]![0] } });
     fireEvent.change(qty, { target: { value: lines[i]![1] } });
     fireEvent.change(price, { target: { value: lines[i]![2] } });

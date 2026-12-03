@@ -145,7 +145,10 @@ beforeAll(async () => {
 
   await db.business.createMany({
     data: [
-      { id: ID.bizA, name: 'V88P Business A', ownerId: ID.ownerA, currency: 'TTD' },
+      // D-399 (KEY-TOOL-DOMAIN-HIDE): the deals_create case proposes a tool of the Advanced CRM module, which v1 offers
+      // only to a business that turned the Advanced CRM switch on (D-150); business A has (its own setting, read
+      // live through the KEY tool sight), so the proposal is stored and judged for money as before.
+      { id: ID.bizA, name: 'V88P Business A', ownerId: ID.ownerA, currency: 'TTD', metaData: { advancedCrm: true } },
       { id: ID.bizB, name: 'V88P Business B', ownerId: ID.ownerB, currency: 'USD' },
     ],
   });

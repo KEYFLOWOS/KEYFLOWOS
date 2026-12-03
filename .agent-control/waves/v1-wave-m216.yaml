@@ -1,0 +1,18 @@
+wave_branch: "wave/v1-wave-m216"
+reviewed_head: "b5d746d91d9fc7c2d566d94390b437ac1c1e9d1f"
+control_room_issue: 273
+packets:
+  - "V1-KEY-TOOL-DOMAIN-HIDE"
+return_comments:
+  - 7368143630
+  - 7368949522
+  - 7369412045
+reviews:
+  - reviewer_id: "claude-wave-m216-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "b5d746d91d9fc7c2d566d94390b437ac1c1e9d1f"
+  - reviewer_id: "claude-wave-m216-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "b5d746d91d9fc7c2d566d94390b437ac1c1e9d1f"

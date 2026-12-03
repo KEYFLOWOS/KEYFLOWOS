@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 import { BadRequestException } from '@nestjs/common';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 /**
  * FU-KEY-CONTACT-NAME (P17(d)):
@@ -16,7 +20,7 @@ function makeFlow(overrides: {
   createBooking?: ReturnType<typeof vi.fn>;
   addToWaitlist?: ReturnType<typeof vi.fn>;
 }) {
-  const flow = Object.create(FlowOrchestratorService.prototype) as Record<string, unknown>;
+  const flow = Object.create(FlowOrchestratorService.prototype) as Record<string, unknown>; Object.assign(flow, { resolveToolSight: seesEveryModule });
   flow.prisma = {
     client: {
       contact: {

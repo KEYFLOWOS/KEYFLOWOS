@@ -547,9 +547,13 @@ describe('P235 FU-PAYROLL-IS-MONEY (D-310 / D-100 / D-140): fail-closed redactio
     const generateRun = vi.fn(async () => ({ id: 'run_2', totalGross: 4100, itemCount: 2 }));
     const approveRun = vi.fn(async () => ({ id: 'run_1', status: 'APPROVED', totalGross: null }));
 
+    // KEY-TOOL-DOMAIN-HIDE (D-399): payroll is a hidden module in v1. This business has payroll history, so its sight
+    // (built as the real one is, from the legacy list) offers the payroll reads; the payroll writes stay removed.
+    const { keyToolSightFrom } = await import('../ai/key-tool-sight');
     const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
       prisma,
       getPayroll: () => ({ listRates, listRuns, getRun, setRate, generateRun, approveRun }),
+      resolveToolSight: async (businessId: string) => keyToolSightFrom(businessId, ['payroll'], {}),
     });
 
     for (const action of [

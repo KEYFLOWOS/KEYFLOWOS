@@ -365,7 +365,12 @@ test.describe("journey J: work with my team safely", () => {
     ] as const) {
       await test.step(`${screen} says no access and to ask the owner`, async () => {
         await page.goto(path);
-        await settle(page, 2_000);
+        // Wait for the refusal, then for the screen's data reads to finish, before the one read (JOURNEY-SPEC-RACES: a
+        // fixed 2 s came before the refusal under load). Network quiet matters to the checks below: a screen that shows
+        // the refusal and then fills in the owner's figures once its fetch lands must fail them. A screen that never
+        // says so is read after the waits, and the checks below fail on it.
+        await expect(page.locator("main").first()).toContainText(/no access|ask (the|your) owner/i, { timeout: 15_000 }).catch(() => {});
+        await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
         const text = (await page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ");
         test.info().annotations.push({ type: "refused-screen", description: `${screen}: ${text.slice(0, 400)}` });
         expect.soft(text, `${screen} says 'No access'`).toMatch(/no access/i);
@@ -443,7 +448,7 @@ test.describe("journey J: work with my team safely", () => {
       test.info().annotations.push({ type: "removed", description: `${page.url()} ${text.slice(0, 300)}` });
       expect.soft(text, "a lasting notice that they were removed (BUG-117: a brief toast, then their own empty workspace)").toMatch(/no longer have access|you were removed|removed you|access (was|has been) removed/i);
       expect.soft(text, "the notice names the business").toContain(owner.businessName);
-      expect.soft(new URL(page.url()).pathname, "never onboarding for that reason").not.toMatch(/\/app\/onboarding/);
+      await expect.soft(page, "never onboarding for that reason").not.toHaveURL((u) => /\/app\/onboarding/.test(u.pathname));
     });
   });
 
@@ -473,7 +478,7 @@ test.describe("journey J: work with my team safely", () => {
       await expect(mine().first(), "the account menu offers My account").toBeVisible();
       await mine().first().click();
       await settle(page, 1_500);
-      expect.soft(new URL(page.url()).pathname, "My account is not the business profile (BUG-118: /app/profile)").not.toBe("/app/profile");
+      await expect.soft(page, "My account is not the business profile (BUG-118: /app/profile)").not.toHaveURL((u) => u.pathname === "/app/profile");
       const text = (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
       expect.soft(text, "it shows the member's own email").toContain(staff.email);
       expect.soft(text, "it is not the business's profile").not.toMatch(/business (profile|intelligence)|genome/i);
@@ -482,7 +487,7 @@ test.describe("journey J: work with my team safely", () => {
     await test.step("Settings' account page is the same account page", async () => {
       await page.goto("/app/settings/profile");
       await settle(page, 1_500);
-      expect.soft(new URL(page.url()).pathname, "/app/settings/profile stays the account page (BUG-118: it replaces itself with /app/profile)").not.toBe("/app/profile");
+      await expect.soft(page, "/app/settings/profile stays the account page (BUG-118: it replaces itself with /app/profile)").not.toHaveURL((u) => u.pathname === "/app/profile");
     });
   });
 
@@ -491,16 +496,19 @@ test.describe("journey J: work with my team safely", () => {
     const staffName = `Shanice ${stamp()}`;
     await api(request, owner, "POST", `/bookings/businesses/${owner.businessId}/staff`, { name: staffName });
     await page.goto("/app/bookings");
-    await settle(page, 1_500);
-    // Schedule > Staff: a Staff tab, or the one inside Setup.
+    const main = page.locator("main").first();
+    // Schedule > Staff: a Staff tab, or the one inside Setup. Each door is waited for (with the staff member as the other
+    // way the screen can answer), not counted once after a fixed sleep (JOURNEY-SPEC-RACES).
+    const doorTo = (tab: RegExp) => page.getByRole("tab", { name: tab }).or(page.getByRole("button", { name: tab })).or(page.getByRole("link", { name: tab })).filter({ visible: true });
+    const listed = main.getByText(staffName);
+    await doorTo(/^setup$/i).or(doorTo(/^staff/i)).or(listed).first().waitFor({ state: "visible", timeout: 15_000 }).catch(() => {});
     for (const tab of [/^setup$/i, /^staff/i]) {
-      const door = page.getByRole("tab", { name: tab }).or(page.getByRole("button", { name: tab })).or(page.getByRole("link", { name: tab })).filter({ visible: true });
+      const door = doorTo(tab);
       if (await door.count()) {
         await door.first().click();
-        await settle(page, 1_000);
+        await doorTo(/^staff/i).or(listed).first().waitFor({ state: "visible", timeout: 15_000 }).catch(() => {});
       }
     }
-    const main = page.locator("main").first();
     await expect(main.getByText(staffName).first(), "Schedule's Staff screen lists the booking staff member").toBeVisible();
     const text = (await main.innerText()).replace(/\s+/g, " ");
     test.info().annotations.push({ type: "staff-screen", description: text.slice(0, 600) });

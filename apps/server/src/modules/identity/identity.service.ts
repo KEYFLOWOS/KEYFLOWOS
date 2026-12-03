@@ -18,6 +18,7 @@ import {
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import { DefaultTriggersService } from '../ai/default-triggers.service';
+import { publicGettingPaid } from '@keyflow/shared';
 import { BUSINESS_META_PAYMENT_SECRET_KEYS, sanitizeBusiness } from '../../core/security/sanitize-business';
 import { isWipayPublicSandboxKey } from '../../core/connectors/implementations/wipay-merchant';
 import { computeProfileCompleteness, computeTieredCompleteness, COMPLETENESS_TIERS, PROGRESSIVE_DEEPENING_PROMPTS } from './profile-completeness.constants';
@@ -425,13 +426,30 @@ export class IdentityService {
     return sanitizeBusiness(business);
   }
 
+  /**
+   * The public business read by slug (GET identity/businesses/slug/:slug, the booking page's).
+   *
+   * CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1; D-388): with `gettingPaid`, what Settings > Getting paid
+   * offers a customer outside a provider (publicGettingPaid): whether cash is taken, and the bank details to pay into
+   * when bank transfer is (the details the business saved for its customers, as its pay link shows them). No gateway
+   * credential or gateway flag: which gateways a store takes stays with its storefront gateway list, per amount. Only
+   * the slug read carries it: the by-id read (getPublicBusinessById) is unchanged. (Review SEC-CGP-1: the public
+   * booking route, by business id, still refuses an offline method Getting paid does not offer, and a deposit booking
+   * when nothing is offered, so it answers those booleans, never the bank details; the by-id read already returns the
+   * slug, whose read publishes them.)
+   *
+   * Review SEC-CGP-2: a closed store (storeEnabled false) publishes no bank details: nothing can be bought or booked
+   * there, so its bank name and account number stay unpublished until it opens.
+   */
   async getPublicBusiness(slug: string) {
     const business = await this.prisma.client.business.findFirst({
       where: { slug, deletedAt: null },
-      select: IdentityService.PUBLIC_BUSINESS_FIELDS,
+      select: { ...IdentityService.PUBLIC_BUSINESS_FIELDS, metaData: true },
     });
     if (!business) throw new NotFoundException('Business not found');
-    return business;
+    const { metaData, ...fields } = business;
+    const gettingPaid = publicGettingPaid(metaData);
+    return { ...fields, gettingPaid: fields.storeEnabled === false ? { ...gettingPaid, bankTransfer: null } : gettingPaid };
   }
 
   async getPublicBusinessById(businessId: string) {

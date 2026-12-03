@@ -17,6 +17,7 @@ import {
 } from '../commerce/invoice-workflow.service';
 import { RevenuePostingService } from '../finance/revenue-posting.service';
 import { normalizeCurrency } from '../finance/posting.service';
+import { readGettingPaid } from '@keyflow/shared';
 import { fromCents, subtractMoney, toCents } from '../commerce/money';
 import { WiPayConnector } from '../../core/connectors/implementations/wipay.connector';
 import {
@@ -1269,6 +1270,18 @@ export class PaymentsService {
         name: 'Stripe',
         currencies: ['USD', 'EUR', 'GBP', 'CAD', 'AUD'],
       });
+    }
+
+    // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1; D-18): the storefront's list also says which offline
+    // methods Settings > Getting paid offers (readGettingPaid, the reading the checkout and booking gates refuse by):
+    // Cash unless the owner turned it off (owner question OQ-JRN-03, recommended default) and Bank transfer when it is
+    // on with its bank details. Ids and names only: the bank details are on the public business read. The invoice pay
+    // link's list is unchanged (it shows its own offline methods).
+    if (storefront) {
+      const gettingPaid = readGettingPaid(meta);
+      const payable = normalizeCurrency(currency);
+      if (gettingPaid.cash) gateways.push({ id: 'cash', name: 'Cash', currencies: [payable] });
+      if (gettingPaid.bankTransfer) gateways.push({ id: 'bankTransfer', name: 'Bank transfer', currencies: [payable] });
     }
 
     return gateways;
