@@ -38,10 +38,11 @@
     "#273 7351290863",
     "RETURN R7 #273 7355559444 (RED 4a9fa1d0, FIX 5f87e114c; based on dd6fdb05a, 478 commits behind main on 2026-12-03)",
     "R7 reviews CHANGES_REQUESTED (correctness and security), #273 7378854844; D-401 #273 7380141272",
-    "R8 RETURN #273 7385790229 at 33c1a2f75 (RED e40208668; merged main 7d857607e); reviews by reading (read, not run) #273 7394957405: CHANGES_REQUESTED in both lenses; every R8 fix item verified in code; required R8A-C1, R8A-S1, R8A-S2 (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md, handed to the owner in chat on 2026-12-03) and R8A-R0 (Release 0 proofs break at this head: three files)"
+    "R8 RETURN #273 7385790229 at 33c1a2f75 (RED e40208668; merged main 7d857607e); reviews by reading (read, not run) #273 7394957405: CHANGES_REQUESTED in both lenses; every R8 fix item verified in code; required R8A-C1, R8A-S1, R8A-S2 (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md, handed to the owner in chat on 2026-12-03) and R8A-R0 (Release 0 proofs break at this head: three files)",
+    "D-402 (1) and (9): only case TG-18c is amended (assert the refusal and that nothing is sent); the other two bound-suite edits are undone; the one human-called route stays unpinned with a follow-up; social publishing and sequence enrolment are pinned when KEY starts them"
    ],
    "blocked_by": [],
-   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; needs OQ-R0-BOUND-SUITE-EDITS and OQ-IA012-R8-SCOPE; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02"
   },
   {
@@ -80,10 +81,11 @@
    "evidence": [
     "#273 7327226741",
     "CHANGES REQUESTED (#273 7363553508)",
-    "R2 RETURN #273 7388239880 at 001a3d2f9; reviews by reading (read, not run) #273 7388845596: correctness ACCEPT with minors, security CHANGES_REQUESTED (safe mode does not cover goal and plan creation; the runbook claims more than is enforced)"
+    "R2 RETURN #273 7388239880 at 001a3d2f9; reviews by reading (read, not run) #273 7388845596: correctness ACCEPT with minors, security CHANGES_REQUESTED (safe mode does not cover goal and plan creation; the runbook claims more than is enforced)",
+    "D-402 (3): safe mode applies whether or not KEY is disabled"
    ],
    "blocked_by": [],
-   "next_action": "server lane R3 per #273 7388845596 (extend the scope or record a follow-up and narrow the runbook wording); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R3 per #273 7388845596 and D-402 (3) (extend the scope or record a follow-up and narrow the runbook wording); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFE-MODE",
@@ -125,10 +127,11 @@
    "evidence": [
     "#273 7327226741",
     "CHANGES REQUESTED (#273 7363650830); OQ-P443-PLAN-CAPS ruled D-400",
-    "R2 RETURN #273 7387561718 at daffcc988; reviews by reading (read, not run) #273 7388845113: CHANGES_REQUESTED in both lenses (the chat route turns credit and rate refusals into 503; a stream stopped early writes no usage row)"
+    "R2 RETURN #273 7387561718 at daffcc988; reviews by reading (read, not run) #273 7388845113: CHANGES_REQUESTED in both lenses (the chat route turns credit and rate refusals into 503; a stream stopped early writes no usage row)",
+    "D-402 (2): AI spend amounts, caps and the provider split need revenue read; ai read sees only a within-budget or over-budget state"
    ],
    "blocked_by": [],
-   "next_action": "server lane R3 per #273 7388845113; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R3 per #273 7388845113 and D-402 (2) (budget status fails closed); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02"
   },
   {
@@ -144,10 +147,11 @@
    "evidence": [
     "#273 7327226741",
     "CHANGES REQUESTED (#273 7363650830); OQ-P441-MODEL-LIST ruled D-400",
-    "R2 RETURN #273 7387236632 at 379835f27; reviews by reading (read, not run) #273 7388844706: CHANGES_REQUESTED in both lenses (D-400 evidence for three default models; a Release 0 bound suite edited with no ruling cited; a failed preferences read cached as no preferences)"
+    "R2 RETURN #273 7387236632 at 379835f27; reviews by reading (read, not run) #273 7388844706: CHANGES_REQUESTED in both lenses (D-400 evidence for three default models; a Release 0 bound suite edited with no ruling cited; a failed preferences read cached as no preferences)",
+    "D-402 (1): no Release 0 amendment; the edit to model-gateway.service.spec.ts is undone or the original assertions kept"
    ],
    "blocked_by": [],
-   "next_action": "server lane R3 per #273 7388844706; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R3 per #273 7388844706 and D-402 (1); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02",
    "aliases": [
     "RR-MODEL-SELECTION-ONE-SEAM"
@@ -167,10 +171,11 @@
     "#273 7318786787",
     "RETURN #273 7362028797 (RED 959060832, FIX b4b9fa960; based on main 35f547a9f)",
     "reviews CHANGES_REQUESTED (correctness and security), #273 7377283717",
-    "R2 RETURN #273 7388737776 and addendum 7388976018 at 1efeab052; reviews by reading (read, not run) #273 7392015145: CHANGES_REQUESTED in both lenses on one blocker (a required case of a Release 0 bound suite, onboarding-concierge.service.spec.ts ST-R032-1, lost its activity-row assertion with no amendment cited); every round-1 item closed"
+    "R2 RETURN #273 7388737776 and addendum 7388976018 at 1efeab052; reviews by reading (read, not run) #273 7392015145: CHANGES_REQUESTED in both lenses on one blocker (a required case of a Release 0 bound suite, onboarding-concierge.service.spec.ts ST-R032-1, lost its activity-row assertion with no amendment cited); every round-1 item closed",
+    "D-402 (1): no Release 0 amendment; restore the ST-R032-1 row assertion"
    ],
    "blocked_by": [],
-   "next_action": "server lane R3 per #273 7392015145 (restore the row assertion, or an owner-ruled amendment: OQ-R0-BOUND-SUITE-EDITS); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R3 per #273 7392015145 (restore the row assertion: D-402 (1) allows no amendment); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02"
   },
   {
@@ -186,7 +191,8 @@
    "evidence": [
     "#273 7318786787",
     "RETURN #273 7363084655 (RED 2d159f25c, FIX ad71e3ff2; stacked on LEGAL-OWNERSHIP b4b9fa960)",
-    "RETURN #273 7389025303 at 7e2234fcd (stacked on LEGAL-OWNERSHIP 1efeab052); first reviews, by reading (read, not run) #273 7392015547: CHANGES_REQUESTED in both lenses (a Release 0 bound suite edited with no amendment; the write limiter charged before the owner check and shared by members; readiness error swallowed on the caller transaction; scoring sequential inside the caller transaction)"
+    "RETURN #273 7389025303 at 7e2234fcd (stacked on LEGAL-OWNERSHIP 1efeab052); first reviews, by reading (read, not run) #273 7392015547: CHANGES_REQUESTED in both lenses (a Release 0 bound suite edited with no amendment; the write limiter charged before the owner check and shared by members; readiness error swallowed on the caller transaction; scoring sequential inside the caller transaction)",
+    "D-402 (1): no Release 0 amendment; change the limiter so payment-secrets-write-only.integration.test.ts needs no edit"
    ],
    "blocked_by": [
     "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
@@ -468,10 +474,11 @@
     "SWP-CALENDAR-TRUTH merged in wave M218 (PR #427); SWP-STORE-PUBLIC-POLISH merged in wave M219 (PR #428); QUICK-SALE-WEB waits on CATALOG-1 -> SWP-STORE-FRAME -> SWP-STORE-OPS-WEB -> SALES-ORDERS-TAB (CONTRADICTION #273 7372750796)",
     "MONEY-OVERVIEW-OWED merged in wave M221 (PR #431); INVOICE-SHARE-DOORS merged in wave M222 (PR #432)",
     "live run on main 816b520ce (e2e-live run 47137947922, jobs 144365138266 ai-disabled and 144365139231 key-disabled, 2026-12-03): 62 failed tests (33 ai-disabled, 29 key-disabled), down from 72 at dd6fdb05a; census 92 green, 24 tagged, 18 red (was 37 red at f7341721e); 19 steps red to green: D7 E2 E6 E7 F1 F3 F6 F7a F7b F7c F7d F7e G1 G3 G4 G8 H1 I3 I4; still red: B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 L2 L3 L4 L5 L6 L7",
-    "R&D record docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md (2026-12-03, traced not run): the 18 red steps are 12 not built (B2 B3 E4 G7 H3 L1 to L7), 3 built differently from the spec (B1 G9 K2), 3 spec defects (F4 K3 K4); no cascade, none red by design; CATALOG-1 server and web are on main and the branch pkt/V1-CATALOG-1-WEB holds nothing main lacks"
+    "R&D record docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md (2026-12-03, traced not run): the 18 red steps are 12 not built (B2 B3 E4 G7 H3 L1 to L7), 3 built differently from the spec (B1 G9 K2), 3 spec defects (F4 K3 K4); no cascade, none red by design; CATALOG-1 server and web are on main and the branch pkt/V1-CATALOG-1-WEB holds nothing main lacks",
+    "D-402 (4) to (8) answer OQ-N-01 to OQ-N-05 with the recommended answers of RND-N section 8"
    ],
    "blocked_by": [],
-   "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); owner questions OQ-N-01 to OQ-N-05; then add e2e-live to the gating verdict",
+   "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); the owner answers of D-402 (4) to (8) apply; then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -3049,6 +3056,19 @@
     "cluster": null,
     "state": "not_needed"
    }
+  },
+  {
+   "id": "FU-IA012-HUMAN-ROUTE-UNPINNED",
+   "title": "The one human-called route of OQ-IA012-R8-SCOPE part 1 stays unpinned by D-402 (9)(i); check that a person, not KEY, always starts it, and pin it if KEY can reach it (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "D-402",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
   }
  ],
  "owner_queue": [
@@ -3946,7 +3966,8 @@
     "IA-012-A"
    ],
    "source": "#273 7388844706, 7392015145, 7392015547, 7394957405",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   },
   {
    "id": "OQ-AI-SPEND-SCOPE",
@@ -3954,7 +3975,8 @@
    "default": "fail closed until ruled (D-100, D-234): revenue read for amounts, caps and the provider split; ai read sees only a within-budget or over-budget state",
    "blocking": [],
    "source": "#273 7388845113",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   },
   {
    "id": "OQ-SAFE-MODE-WITH-KEY-DISABLED",
@@ -3962,7 +3984,8 @@
    "default": "yes: safe mode applies regardless of KEY being disabled",
    "blocking": [],
    "source": "#273 7388845596",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   },
   {
    "id": "OQ-N-01",
@@ -3972,7 +3995,8 @@
     "FU-L-064"
    ],
    "source": "RND-N section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   },
   {
    "id": "OQ-N-02",
@@ -3982,7 +4006,8 @@
     "BOOKING-DEPOSIT-ISSUED"
    ],
    "source": "RND-N section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   },
   {
    "id": "OQ-N-03",
@@ -3992,7 +4017,8 @@
     "QUICK-SALE-WEB"
    ],
    "source": "RND-N section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   },
   {
    "id": "OQ-N-04",
@@ -4000,7 +4026,8 @@
    "default": "no: KEY opens from the header and the shortcut (D-150, D-263); follow-on track, not launch-blocking",
    "blocking": [],
    "source": "RND-N section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   },
   {
    "id": "OQ-N-05",
@@ -4012,7 +4039,8 @@
     "SWP-STORE-FRAME"
    ],
    "source": "RND-N section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   },
   {
    "id": "OQ-IA012-R8-SCOPE",
@@ -4022,7 +4050,8 @@
     "IA-012-A"
    ],
    "source": "#273 7394957405",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
   }
  ]
 }
