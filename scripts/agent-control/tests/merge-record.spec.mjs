@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import {
-  buildMergeRecord, recordMerge, recordProblems, mergeMarker, RECORD_OUTCOMES, MergeRecordConflict,
+  buildMergeRecord, recordMerge, recordProblems, mergeMarker, RECORD_OUTCOMES, MergeRecordConflict, issueOfComment,
 } from '../lib/merge-record.mjs';
 
 const CLI = 'scripts/agent-control/record-auto-merge.mjs';
@@ -321,7 +321,8 @@ async function fakeGitHub({ comments = [], active = [], failListPage = null, fai
       if (req.method === 'GET') {
         const page = Number(url.searchParams.get('page'));
         if (failListPage === page || failIssue === Number(issue)) return send(502, { message: 'Bad Gateway' });
-        return send(200, byIssue[issue].slice((page - 1) * 100, page * 100));
+        // As the REST API does, every listed comment names its issue.
+        return send(200, byIssue[issue].slice((page - 1) * 100, page * 100).map((c) => ({ issue_url: `https://api.github.com/repos/o/r/issues/${issue}`, ...c })));
       }
       if (createStatus !== 201) return send(createStatus, { message: 'Resource not accessible by integration' });
       const stored = { id: 7000 + state.comments.length, body: echo ? JSON.parse(raw).body : 'stored something else', user: BOT, html_url: `https://github.com/o/r/issues/${issue}#issuecomment-${7000 + state.comments.length}` };
@@ -411,6 +412,7 @@ test('cli ledger: a merge already recorded on the archived #80 is not posted aga
     assert.equal(r.status, 0, r.stderr);
     assert.equal(r.json.outcome, 'already_recorded');
     assert.equal(r.json.comment_id, 77);
+    assert.equal(r.json.issue, 80, 'the record is reported on the issue it was found on');
     assert.equal(gh.posts().length, 0);
     assert.ok(gh.requests.some((q) => q.method === 'GET' && q.path === '/repos/o/r/issues/273/comments'), 'the active issue is read too');
   } finally { await gh.close(); }
@@ -423,6 +425,7 @@ test('cli ledger: a merge recorded on #273 is found there and not posted again',
     assert.equal(r.status, 0, r.stderr);
     assert.equal(r.json.outcome, 'already_recorded');
     assert.equal(r.json.comment_id, 88);
+    assert.equal(r.json.issue, 273);
     assert.equal(gh.posts().length, 0);
   } finally { await gh.close(); }
 });
@@ -533,4 +536,13 @@ test('cli: input that is not a usable evaluator result fails with status 2 and s
     assert.match(elsewhere.stderr, /loopback/);
     assert.equal(gh.posts().length, 0);
   } finally { await gh.close(); }
+});
+
+test('issueOfComment: the issue comes from issue_url, else html_url, else null', () => {
+  assert.equal(issueOfComment({ issue_url: 'https://api.github.com/repos/o/r/issues/80' }), 80);
+  assert.equal(issueOfComment({ html_url: 'https://github.com/o/r/issues/273#issuecomment-5' }), 273);
+  assert.equal(issueOfComment({ issue_url: 'https://api.github.com/repos/o/r/issues/80', html_url: 'https://github.com/o/r/issues/273#issuecomment-5' }), 80);
+  assert.equal(issueOfComment({ html_url: 'https://example.invalid/c/9001' }), null);
+  assert.equal(issueOfComment({ html_url: 'https://github.com/o/r/issues/0273#issuecomment-5' }), null);
+  assert.equal(issueOfComment({}), null);
 });

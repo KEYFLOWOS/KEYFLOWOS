@@ -204,4 +204,7 @@ scratch directory. **Control-room rollover (D-319 / Q69):** when the active cont
 the retiring issue (never editing control-room comments: an edit fails every authority read closed), append the successor
 to `scripts/agent-control/control-room.json` (the ledger every authority reader folds; V1-FU-LEDGER-273), and update
 `CLAUDE.md`, `AGENTS.md`, `docs/development/agent-memory/*`, `scripts/agent-memory/lib.mjs`
-(and `scripts/agent-memory/tests/lib.spec.mjs`), and `BOARD.md` in the next wave.
+(and `scripts/agent-memory/tests/lib.spec.mjs`), and `BOARD.md` in the next wave; the same PR updates the
+workflow literals `scripts/agent-control/tests/control-room-routing.spec.mjs` flags. Stop the local worker before that
+PR merges and restart it from the merged main (it reads `control-room.json` only at start and keys its machine lock by
+the active issue).

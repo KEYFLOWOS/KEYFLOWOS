@@ -125,3 +125,65 @@ test('worker ledger: an explicit -IssueNumber reads that issue alone', opts, () 
   assert.match(r.out, /DRY RUN: would invoke claude for CG-DIRECTIVE-LEDGER-ONLY-081/, r.out);
   assert.deepEqual([...new Set(r.views)], ['81']);
 });
+
+/**
+ * A private copy of the worker code with `ledgerText` as its control-room.json
+ * (null: no ledger file at all), run for one -Status. The worker reads the
+ * ledger beside itself at start, before any network, so -Status is enough.
+ */
+function startWithLedger(ledgerText) {
+  assert.ok(PS, 'PowerShell is required for the worker ledger proofs');
+  const source = path.resolve('scripts/agent-control');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-worker-ledger-file-'));
+  try {
+    const code = path.join(root, 'worker-code');
+    fs.mkdirSync(code);
+    for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+      if (entry.isFile() && /\.(ps1|mjs|json)$/.test(entry.name) && entry.name !== 'control-room.json') {
+        fs.copyFileSync(path.join(source, entry.name), path.join(code, entry.name));
+      }
+    }
+    fs.cpSync(path.join(source, 'lib'), path.join(code, 'lib'), { recursive: true });
+    if (ledgerText !== null) fs.writeFileSync(path.join(code, 'control-room.json'), ledgerText, 'utf8');
+    const repo = path.join(root, 'repo');
+    fs.mkdirSync(path.join(repo, '.agent-control', '.worker'), { recursive: true });
+    const run = spawnSync(PS, [
+      '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(code, 'claude-worker.ps1'),
+      '-Status', '-RepoRoot', repo, '-LockRoot', path.join(root, 'locks'),
+      '-GhPath', path.resolve(STUB_GH), '-ClaudePath', path.resolve(STUB_CLAUDE),
+    ], { encoding: 'utf8', timeout: 180000 });
+    return { status: run.status, out: `${run.stdout}\n${run.stderr}` };
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
+test('worker ledger: a worker without control-room.json beside it refuses to start (worker_code_missing)', opts, () => {
+  const r = startWithLedger(null);
+  assert.notEqual(r.status, 0, r.out);
+  assert.match(r.out, /worker_code_missing: the control-room ledger/, r.out);
+  assert.doesNotMatch(r.out, /machine\s+:/, r.out);
+});
+
+test('worker ledger: the worker parses control-room.json as strictly as lib/control-room.mjs', opts, () => {
+  // Positive control: a well-formed ledger starts and serves its last entry.
+  const ok = startWithLedger('{"ledger":[80,273]}');
+  assert.equal(ok.status, 0, ok.out);
+  assert.match(ok.out, /issue 273\b/, ok.out);
+  for (const [label, text, reason] of [
+    ['a fraction', '{"ledger":[80,273.6]}', /entry 1 is not a positive issue number/],
+    ['a string', '{"ledger":[80,"273"]}', /entry 1 is not a positive issue number/],
+    ['a boolean', '{"ledger":[true]}', /entry 0 is not a positive issue number/],
+    ['zero', '{"ledger":[0,273]}', /entry 0 is not a positive issue number/],
+    ['a negative', '{"ledger":[-80,273]}', /entry 0 is not a positive issue number/],
+    ['a repeat', '{"ledger":[273,273]}', /oldest first, without repeats/],
+    ['out of order', '{"ledger":[273,80]}', /oldest first, without repeats/],
+    ['an empty list', '{"ledger":[]}', /lists no control-room issue/],
+    ['no list', '{}', /lists no control-room issue/],
+  ]) {
+    const r = startWithLedger(text);
+    assert.notEqual(r.status, 0, `${label}: ${r.out}`);
+    assert.match(r.out, reason, `${label}: ${r.out}`);
+    assert.doesNotMatch(r.out, /machine\s+:/, `${label}: ${r.out}`);
+  }
+});

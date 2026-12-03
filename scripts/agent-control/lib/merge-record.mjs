@@ -165,6 +165,18 @@ export function existingRecordsFor(record, existing) {
 }
 
 /**
+ * The control-room issue a stored comment sits on, from the REST `issue_url`
+ * (.../issues/N) or else the browser `html_url` (.../issues/N#issuecomment-M);
+ * null when neither names one.
+ */
+export function issueOfComment(c) {
+  const api = String(c?.issue_url ?? '').match(/\/issues\/([1-9]\d*)$/);
+  if (api) return Number(api[1]);
+  const web = String(c?.html_url ?? '').match(/\/issues\/([1-9]\d*)#issuecomment-\d+$/);
+  return web ? Number(web[1]) : null;
+}
+
+/**
  * Record a merge once. `listComments` returns EVERY control-room comment (every
  * ledger issue) and
  * `createComment` posts one and returns what was stored; both throw on
@@ -211,10 +223,13 @@ export async function recordMerge(result, { listComments, createComment, issue =
     });
   }
 
-  const out = { outcome, ...identity, comment_id: stored.id ?? null, url: stored.html_url ?? null };
+  // The issue the record was found on (any ledger issue) or posted to (the
+  // active one), not a constant: an old record on #80 is reported as #80.
+  const recordIssue = outcome === RECORD_OUTCOMES.RECORDED ? issue : issueOfComment(stored);
+  const out = { outcome, ...identity, issue: recordIssue, comment_id: stored.id ?? null, url: stored.html_url ?? null };
   // More than one correct record: harmless, but said rather than hidden.
   if (records.length > 1) out.duplicates = records.slice(1).map((c) => c.id ?? null);
   return out;
 }
 
-export default { RECORD_OUTCOMES, RECORD_AUTHORS, mergeMarker, buildMergeRecord, recordProblems, recordMerge, MergeRecordConflict };
+export default { RECORD_OUTCOMES, RECORD_AUTHORS, mergeMarker, buildMergeRecord, recordProblems, recordMerge, MergeRecordConflict, issueOfComment };

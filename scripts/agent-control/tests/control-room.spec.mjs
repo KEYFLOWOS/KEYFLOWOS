@@ -104,8 +104,11 @@ test('rollover: readers list every issue and writers post to the newest only', a
     'https://github.com/o/r/pull/273#issuecomment-1',
     'https://github.com/x/r/issues/273#issuecomment-1',
     'https://github.com/o/r/issues/273',
+    // A leading zero is not the issue's canonical URL (I2): refused, not read as #273.
+    'https://github.com/o/r/issues/0273#issuecomment-1',
     null,
   ]) assert.equal(m.onLedgerIssue(url, 'o/r', ROLLED), false, String(url));
+  assert.equal(m.issueOfCommentUrl('https://github.com/o/r/issues/0273#issuecomment-1', 'o/r'), null);
 });
 
 test('rollover: readLedgerComments folds every issue and fails whole on any failure', async () => {

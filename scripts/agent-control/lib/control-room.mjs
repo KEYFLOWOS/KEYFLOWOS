@@ -1,5 +1,5 @@
 /**
- * The control-room ledger (V1-FU-LEDGER-273; docs/reconstruction/rnd/RND-L-LEDGER-273.md).
+ * The control-room ledger (V1-FU-LEDGER-273).
  *
  * scripts/agent-control/control-room.json lists every control-room issue,
  * oldest first. It is the only place a control-room issue number is defined:
@@ -52,7 +52,7 @@ const escape = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The issue number of a browser comment URL on `repository`, or null. */
 export function issueOfCommentUrl(url, repository) {
-  const m = String(url ?? '').match(new RegExp(`^https://github\\.com/${escape(repository)}/issues/(\\d+)#issuecomment-\\d+$`));
+  const m = String(url ?? '').match(new RegExp(`^https://github\\.com/${escape(repository)}/issues/([1-9]\\d*)#issuecomment-\\d+$`));
   return m ? Number(m[1]) : null;
 }
 

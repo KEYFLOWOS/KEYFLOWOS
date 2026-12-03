@@ -192,7 +192,7 @@ jobs:
           grant="$(node scripts/agent-control/auto-merge-admitted.mjs --grant-only)" || grant_status=$?
           echo "$grant"
           if [ "$grant_status" -ne 0 ]; then
-            echo "::error::Non-draft packet PR requires a valid, current #80 ChatGPT merge grant for this exact PR, packet, branch, semantic head, head and base (exit $grant_status)"
+            echo "::error::Non-draft packet PR requires a valid, current ChatGPT merge grant on a control-room issue (control-room.json) for this exact PR, packet, branch, semantic head, head and base (exit $grant_status)"
             exit 1
           fi
 

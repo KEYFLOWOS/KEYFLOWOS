@@ -4,7 +4,7 @@
  *
  * Reads the derived programme-state (the reviewed checkpoint), folds newer
  * typed #80 authority over it (lib/authority-effects.mjs), reconciles the
- * effective projection against the newest #80 authority and repository truth,
+ * effective projection against the newest control-room authority and repository truth,
  * normalizes the incoming event, applies the
  * journal for replay safety, and prints the single next legal control action.
  * If the projection cannot be shown consistent the action is REPORT_DRIFT.

@@ -161,12 +161,21 @@ if ($IssueNumber -gt 0) {
     throw "worker_code_missing: the control-room ledger $ledgerFile is not beside the worker; start it from a checkout of admitted main"
   }
   $ledgerDoc = Get-Content -Path $ledgerFile -Raw | ConvertFrom-Json
-  $LedgerIssues = @($ledgerDoc.ledger | ForEach-Object { [int]$_ })
-  if ($LedgerIssues.Count -eq 0) { throw 'control-room.json lists no control-room issue' }
-  for ($i = 0; $i -lt $LedgerIssues.Count; $i++) {
-    if ($LedgerIssues[$i] -le 0 -or ($i -gt 0 -and $LedgerIssues[$i] -le $LedgerIssues[$i - 1])) {
+  # As strict as lib/control-room.mjs parseLedger: every entry must already be a
+  # JSON integer. No string, fraction or boolean is coerced ([int]'273' or
+  # [int]273.6 would silently become an issue number).
+  $rawLedger = @($ledgerDoc.ledger)
+  if ($null -eq $ledgerDoc.ledger -or $rawLedger.Count -eq 0) { throw 'control-room.json lists no control-room issue' }
+  $LedgerIssues = @()
+  for ($i = 0; $i -lt $rawLedger.Count; $i++) {
+    $entry = $rawLedger[$i]
+    if (-not ($entry -is [int] -or $entry -is [long]) -or $entry -le 0) {
+      throw "control-room.json entry $i is not a positive issue number"
+    }
+    if ($i -gt 0 -and $entry -le $LedgerIssues[$i - 1]) {
       throw 'control-room.json must list positive issue numbers, oldest first, without repeats'
     }
+    $LedgerIssues += [int]$entry
   }
   $IssueNumber = $LedgerIssues[-1]
 }
