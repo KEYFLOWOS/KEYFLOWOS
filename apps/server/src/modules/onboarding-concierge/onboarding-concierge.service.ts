@@ -1283,13 +1283,25 @@ EXTRACTED: archetype=service_provider`;
       // D-157 (DEMO-PREVIEW): onboarding completion writes zero demo rows into
       // the live workspace. Explicit POST .../seed-demo remains available.
       await this.awardSetupMilestone(businessId, 'onboardingComplete', tx);
-      const disclaimerAcceptedAt = await this.ensureLegalDisclaimerAccepted(businessId, tx);
-      await this.recordCompletionActivity(tx, businessId, actorId, null, disclaimerAcceptedAt);
+      const disclaimer = await this.blueprint.recordLegalDisclaimerAccepted(businessId, {
+        actorId,
+        tx,
+        activityTitle: 'Accepted the legal disclaimer on completing onboarding',
+        deferAfterCommit: true,
+      });
+      await this.recordCompletionActivity(tx, businessId, actorId, null);
 
-      return { demoData: null };
+      return { demoData: null, afterDisclaimerCommit: disclaimer?.runAfterCommit };
     });
 
     if (!completion) return { complete: true, alreadyComplete: true };
+    if (completion.afterDisclaimerCommit) {
+      await completion.afterDisclaimerCommit().catch((err: unknown) => {
+        this.logger.warn(
+          `Post-commit blueprint side effects failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      });
+    }
     return { complete: true, demoData: null, genomeRecommendation };
   }
 
@@ -1345,16 +1357,15 @@ EXTRACTED: archetype=service_provider`;
   }
 
   /**
-   * Who completed onboarding, and who the recorded legal disclaimer acceptance
-   * belongs to. Written in the completion transaction: no completion commits
-   * without its actor row.
+   * Who completed onboarding. Written in the completion transaction: no
+   * completion commits without its actor row (legal_disclaimer_accepted is
+   * written atomically by BlueprintService.recordLegalDisclaimerAccepted).
    */
   private async recordCompletionActivity(
     tx: PrismaTx,
     businessId: string,
     actorId: string,
     demoData: DemoSeedResult | null | undefined,
-    disclaimerAcceptedAt: string | null,
   ) {
     await tx.teamActivityLog.create({
       data: {
@@ -1372,20 +1383,6 @@ EXTRACTED: archetype=service_provider`;
         },
       },
     });
-    if (disclaimerAcceptedAt) {
-      await tx.teamActivityLog.create({
-        data: {
-          businessId,
-          userId: actorId,
-          module: 'settings',
-          action: 'legal_disclaimer_accepted',
-          entityType: 'business',
-          entityId: businessId,
-          title: 'Accepted the legal disclaimer on completing onboarding',
-          meta: { disclaimerAcceptedAt },
-        },
-      });
-    }
   }
 
   /**
@@ -1404,23 +1401,6 @@ EXTRACTED: archetype=service_provider`;
     } catch (err: unknown) {
       this.logger.warn(
         `Genome recommendation unavailable for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
-      );
-      return null;
-    }
-  }
-
-  /**
-   * Records the owner's legal disclaimer acceptance under the blueprint row lock
-   * (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP). Decides "already accepted" from BOTH the
-   * locked blueprint field and a `legal_disclaimer_accepted` activity row; returns
-   * the recorded ISO timestamp when this call wrote it, else null.
-   */
-  private async ensureLegalDisclaimerAccepted(businessId: string, tx: PrismaTx): Promise<string | null> {
-    try {
-      return await this.blueprint.recordLegalDisclaimerAccepted(businessId, tx);
-    } catch (err: unknown) {
-      this.logger.warn(
-        `Failed to record legal disclaimer acceptance: ${err instanceof Error ? err.message : String(err)}`,
       );
       return null;
     }

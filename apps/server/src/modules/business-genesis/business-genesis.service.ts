@@ -1,7 +1,8 @@
 import { Inject, Injectable, BadRequestException, ForbiddenException, Logger, Optional } from '@nestjs/common';
-import { BlueprintService } from '../blueprint/blueprint.service';
+import { BlueprintService, SERVER_OWNED_LEGAL_PROFILE_KEYS } from '../blueprint/blueprint.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
+import { getTenantContext } from '../../core/tenant/tenant-context';
 import type {
   BlueprintData,
   BlueprintLegalProfile,
@@ -407,7 +408,10 @@ Use null or omit fields when unknown. Keep the summary concrete and actionable.`
    * Answers that carry none of them keep the BusinessGuard rule (any member):
    * they live in business_blueprints, not on the Business row — the legal
    * disclaimer acceptance ({"legalProfile.disclaimerAcceptedAt": ...}, sent by
-   * the legal page and the onboarding document pack) and the other blueprint
+   * the legal page and the onboarding document pack; client-supplied timestamps
+   * and actor fields are stripped and routed through the server-owned writer
+   * BlueprintService.recordLegalDisclaimerAccepted, which stamps server time
+   * and writes the authenticated actor's activity row) and the other blueprint
    * answers.
    *
    * The owner test is isProfileOwner.
@@ -443,11 +447,38 @@ Use null or omit fields when unknown. Keep the summary concrete and actionable.`
     return isBusinessOwnerMember(this.prisma.client, businessId, actor.id);
   }
 
+  private hasLegalDisclaimerAcceptance(answers: Record<string, unknown>): boolean {
+    const raw = answers['legalProfile.disclaimerAcceptedAt'] ?? answers.disclaimerAcceptedAt;
+    if (typeof raw === 'string') return raw.trim().length > 0;
+    return raw === true;
+  }
+
   async submitAnswers(
     businessId: string,
     answers: Record<string, unknown>,
+    actorId?: string,
   ): Promise<GenesisProgress> {
     const afterOnboarding = await this.blueprint.inferFromOnboarding(businessId, answers);
+
+    // V1-FU-BLUEPRINT-LEGAL-OWNERSHIP: inferFromOnboarding strips all client-supplied
+    // server-owned legal-record keys. When a member accepts the legal disclaimer via
+    // Genesis answers, route it through the single server writer so the server stamps
+    // its own timestamp and writes the authenticated actor's activity row atomically.
+    const resolvedActorId = actorId ?? getTenantContext()?.userId;
+    if (
+      this.hasLegalDisclaimerAcceptance(answers) &&
+      resolvedActorId &&
+      typeof this.blueprint.recordLegalDisclaimerAccepted === 'function'
+    ) {
+      const recorded = await this.blueprint.recordLegalDisclaimerAccepted(businessId, {
+        actorId: resolvedActorId,
+        activityTitle: 'Accepted the legal disclaimer',
+      });
+      afterOnboarding.legalProfile = {
+        ...afterOnboarding.legalProfile,
+        disclaimerAcceptedAt: recorded.disclaimerAcceptedAt,
+      };
+    }
 
     // Sync top-level business fields so setup status and storefront work immediately.
     // Owner-only (D-11): the controller runs assertProfileAnswersOwner first.
@@ -572,6 +603,9 @@ Use null or omit fields when unknown. Keep the summary concrete and actionable.`
       if (!mapping) continue;
 
       const { section, domain, field, value } = mapping;
+      if (section === 'legalProfile' && SERVER_OWNED_LEGAL_PROFILE_KEYS.has(field)) {
+        continue;
+      }
       const confidence = this.scoreAnswerConfidence(rawValue, answers);
       const verified = rawValue && typeof rawValue === 'object' && (rawValue as Record<string, unknown>).confirmed === true;
 

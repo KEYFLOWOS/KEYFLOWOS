@@ -161,9 +161,10 @@ const COMPLETENESS_FIELDS: Record<BlueprintSectionKey, string[]> = {
  * Legal-record keys inside `legalProfile` owned exclusively by the server
  * (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP). Client patches, inference answers, DNA
  * section writes, AI tools, and saga compensations cannot set, overwrite, or
- * clear these keys; only onboarding completion writes `disclaimerAcceptedAt`
- * via `BlueprintService.recordLegalDisclaimerAccepted` after verifying the
- * business owner as actor.
+ * clear these keys; only `BlueprintService.recordLegalDisclaimerAccepted`
+ * writes `disclaimerAcceptedAt` (stamping server time and recording the
+ * authenticated actor's `legal_disclaimer_accepted` activity row atomically),
+ * invoked by onboarding completion and by the Genesis answers disclaimer path.
  */
 export const SERVER_OWNED_LEGAL_PROFILE_KEYS: ReadonlySet<string> = new Set([
   'disclaimerAcceptedAt',
@@ -172,6 +173,33 @@ export const SERVER_OWNED_LEGAL_PROFILE_KEYS: ReadonlySet<string> = new Set([
   'termsAcceptedAt',
   'termsAcceptedBy',
 ]);
+
+export interface RecordLegalDisclaimerOptions {
+  /** Authenticated actor id recorded on the `legal_disclaimer_accepted` TeamActivityLog row. */
+  actorId: string;
+  /** Caller's open Prisma transaction; when omitted, opens its own transaction. */
+  tx?: PrismaTx;
+  /** Human-readable title for the activity row. */
+  activityTitle?: string;
+  /**
+   * When true (caller owns `tx`), do not run post-commit side effects
+   * (`afterBlueprintWrite`) inside the open transaction; return a
+   * `runAfterCommit` callback for the caller to invoke after `$transaction`
+   * commits.
+   */
+  deferAfterCommit?: boolean;
+}
+
+export interface RecordLegalDisclaimerResult {
+  /** The effective stored `legalProfile.disclaimerAcceptedAt` timestamp (never overwritten). */
+  disclaimerAcceptedAt: string;
+  /** Whether this call wrote a `legal_disclaimer_accepted` activity row. */
+  activityRecorded: boolean;
+  /** Whether this call wrote `legalProfile.disclaimerAcceptedAt` to `business_blueprints`. */
+  blueprintUpdated: boolean;
+  /** Deferred post-commit side effects when `deferAfterCommit` is true. */
+  runAfterCommit?: () => Promise<void>;
+}
 
 export function stripServerOwnedBlueprintFields(patch: BlueprintPatch): BlueprintPatch {
   if (!patch || typeof patch !== 'object' || !patch.legalProfile || typeof patch.legalProfile !== 'object') {
@@ -313,47 +341,144 @@ export class BlueprintService {
 
   /**
    * Server-owned legal disclaimer writer (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP).
-   * Called only from onboarding completion inside its transaction after the
-   * business owner is verified as the actor.
+   * Single server write path used by both onboarding completion and the Genesis
+   * answers disclaimer acceptance path.
    *
-   * Decides "already accepted" under the blueprint row lock from BOTH the
-   * stored `legalProfile.disclaimerAcceptedAt` field AND an existing
-   * `legal_disclaimer_accepted` `TeamActivityLog` row — never from the
-   * blueprint field alone. Returns the recorded ISO timestamp when this call
-   * wrote it (so the caller inserts the matching `legal_disclaimer_accepted`
-   * activity row in the same transaction), or `null` when both already exist.
+   * Under the blueprint row lock (`lockBlueprintRecord`):
+   *   - If BOTH `legalProfile.disclaimerAcceptedAt` and a
+   *     `legal_disclaimer_accepted` `TeamActivityLog` row already exist, this
+   *     call is a no-op (never overwrites, never duplicates).
+   *   - If `legalProfile.disclaimerAcceptedAt` is already stored without a
+   *     matching activity row (legacy pre-fix drift), the stored timestamp is
+   *     preserved verbatim (RND-G: never overwritten) and only the missing
+   *     activity row is added.
+   *   - Otherwise, stamps `new Date().toISOString()` on the server (never
+   *     trusting any client-supplied timestamp), merges only
+   *     `legalProfile.disclaimerAcceptedAt` under the row lock, and writes the
+   *     authenticated actor's `legal_disclaimer_accepted` activity row in the
+   *     same transaction.
+   *
+   * When `deferAfterCommit` is true (caller owns `tx`), genome backfill and
+   * events are returned as `runAfterCommit` instead of firing inside the open
+   * transaction.
    */
   async recordLegalDisclaimerAccepted(
     businessId: string,
-    tx: PrismaTx,
-    acceptedAt?: string,
-  ): Promise<string | null> {
+    options: RecordLegalDisclaimerOptions,
+  ): Promise<RecordLegalDisclaimerResult> {
+    const { actorId, tx, deferAfterCommit = false } = options;
+    const activityTitle = options.activityTitle ?? 'Accepted the legal disclaimer';
     const facts = await this.genomeScoring.computeFactScores(businessId);
-    const locked = await this.lockBlueprintRecord(businessId, tx);
-    const existingLegal = readObject(locked.legalProfile);
-    const existingTimestamp =
-      typeof existingLegal.disclaimerAcceptedAt === 'string' && existingLegal.disclaimerAcceptedAt.trim().length > 0
-        ? existingLegal.disclaimerAcceptedAt.trim()
-        : null;
-    const existingActivity = await tx.teamActivityLog.findFirst({
-      where: { businessId, action: 'legal_disclaimer_accepted' },
-      select: { id: true },
-    });
-    if (existingTimestamp && existingActivity) {
-      return null;
+
+    const runInTx = async (client: PrismaTx): Promise<{
+      disclaimerAcceptedAt: string;
+      activityRecorded: boolean;
+      blueprintUpdated: boolean;
+      afterCommitArgs?: {
+        legalPatch: BlueprintPatch;
+        current: Awaited<ReturnType<BlueprintService['lockBlueprintRecord']>>;
+        genomeResult: GenomeIntegrityResult;
+      };
+    }> => {
+      const locked = await this.lockBlueprintRecord(businessId, client);
+      const existingLegal = readObject(locked.legalProfile);
+      const existingTimestamp =
+        typeof existingLegal.disclaimerAcceptedAt === 'string' && existingLegal.disclaimerAcceptedAt.trim().length > 0
+          ? existingLegal.disclaimerAcceptedAt.trim()
+          : null;
+      const existingActivity = await client.teamActivityLog.findFirst({
+        where: { businessId, action: 'legal_disclaimer_accepted' },
+        select: { id: true },
+      });
+
+      if (existingTimestamp && existingActivity) {
+        return {
+          disclaimerAcceptedAt: existingTimestamp,
+          activityRecorded: false,
+          blueprintUpdated: false,
+        };
+      }
+
+      if (existingTimestamp) {
+        await client.teamActivityLog.create({
+          data: {
+            businessId,
+            userId: actorId,
+            module: 'settings',
+            action: 'legal_disclaimer_accepted',
+            entityType: 'business',
+            entityId: businessId,
+            title: activityTitle,
+            meta: { disclaimerAcceptedAt: existingTimestamp },
+          },
+        });
+        return {
+          disclaimerAcceptedAt: existingTimestamp,
+          activityRecorded: true,
+          blueprintUpdated: false,
+        };
+      }
+
+      const disclaimerAcceptedAt = new Date().toISOString();
+      const legalPatch: BlueprintPatch = { legalProfile: { disclaimerAcceptedAt } };
+      const { current, genomeResult } = await this.writeSectionsLocked(
+        client,
+        businessId,
+        legalPatch,
+        facts,
+        locked,
+      );
+
+      let activityRecorded = false;
+      if (!existingActivity) {
+        await client.teamActivityLog.create({
+          data: {
+            businessId,
+            userId: actorId,
+            module: 'settings',
+            action: 'legal_disclaimer_accepted',
+            entityType: 'business',
+            entityId: businessId,
+            title: activityTitle,
+            meta: { disclaimerAcceptedAt },
+          },
+        });
+        activityRecorded = true;
+      }
+
+      return {
+        disclaimerAcceptedAt,
+        activityRecorded,
+        blueprintUpdated: true,
+        afterCommitArgs: { legalPatch, current, genomeResult },
+      };
+    };
+
+    const outcome = tx
+      ? await runInTx(tx)
+      : await this.prisma.client.$transaction(runInTx, BLUEPRINT_WRITE_TX);
+
+    const runAfterCommit = outcome.afterCommitArgs
+      ? () =>
+          this.afterBlueprintWrite(
+            businessId,
+            outcome.afterCommitArgs!.legalPatch,
+            facts,
+            outcome.afterCommitArgs!.current,
+            outcome.afterCommitArgs!.genomeResult,
+          )
+      : undefined;
+
+    if (runAfterCommit && !deferAfterCommit) {
+      await runAfterCommit();
     }
 
-    const disclaimerAcceptedAt = acceptedAt ?? new Date().toISOString();
-    const legalPatch: BlueprintPatch = { legalProfile: { disclaimerAcceptedAt } };
-    const { current, genomeResult } = await this.writeSectionsLocked(
-      tx,
-      businessId,
-      legalPatch,
-      facts,
-      locked,
-    );
-    await this.afterBlueprintWrite(businessId, legalPatch, facts, current, genomeResult);
-    return disclaimerAcceptedAt;
+    return {
+      disclaimerAcceptedAt: outcome.disclaimerAcceptedAt,
+      activityRecorded: outcome.activityRecorded,
+      blueprintUpdated: outcome.blueprintUpdated,
+      ...(deferAfterCommit && runAfterCommit ? { runAfterCommit } : {}),
+    };
   }
 
   private async afterBlueprintWrite(

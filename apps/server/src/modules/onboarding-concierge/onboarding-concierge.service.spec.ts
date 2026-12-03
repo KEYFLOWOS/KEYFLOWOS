@@ -146,7 +146,11 @@ function makeService(overrides: {
   const blueprint = {
     getBlueprint: vi.fn().mockResolvedValue(overrides.blueprint ?? null),
     inferFromOnboarding: vi.fn().mockResolvedValue({}),
-    recordLegalDisclaimerAccepted: vi.fn().mockResolvedValue(null),
+    recordLegalDisclaimerAccepted: vi.fn().mockResolvedValue({
+      disclaimerAcceptedAt: '2026-11-01T00:00:00.000Z',
+      activityRecorded: false,
+      blueprintUpdated: false,
+    }),
     calculateGenomeIntegrity: vi.fn().mockResolvedValue({
       threePillarMinimumMet: overrides.integrity?.threePillarMinimumMet ?? true,
       genomeIntegrity: 75,
@@ -475,30 +479,58 @@ describe('OnboardingConciergeService', () => {
     it('ST-R032-1: the legal disclaimer acceptance this completion records is attributed to the actor', async () => {
       const { service, tx, blueprint } = makeService({ business: minimalProfile, blueprint: EMPTY_BLUEPRINT });
       const acceptedAt = new Date().toISOString();
+      const recordLegalDisclaimerAccepted = vi.fn().mockResolvedValue({
+        disclaimerAcceptedAt: acceptedAt,
+        activityRecorded: true,
+        blueprintUpdated: true,
+      });
       (blueprint as unknown as { recordLegalDisclaimerAccepted: ReturnType<typeof vi.fn> }).recordLegalDisclaimerAccepted =
-        vi.fn().mockResolvedValue(acceptedAt);
+        recordLegalDisclaimerAccepted;
       await asUser('user_owner', () => service.markOnboardingComplete('biz_1'));
+      expect(recordLegalDisclaimerAccepted).toHaveBeenCalledWith('biz_1', {
+        actorId: 'user_owner',
+        tx,
+        activityTitle: 'Accepted the legal disclaimer on completing onboarding',
+        deferAfterCommit: true,
+      });
       const rows = tx.teamActivityLog.create.mock.calls.map((call) => (call[0] as { data: Record<string, unknown> }).data);
       expect(rows).toEqual([
         expect.objectContaining({ action: 'onboarding_completed', userId: 'user_owner' }),
-        expect.objectContaining({ action: 'legal_disclaimer_accepted', userId: 'user_owner', meta: { disclaimerAcceptedAt: acceptedAt } }),
       ]);
     });
 
     // V1-FU-BLUEPRINT-LOST-UPDATE + V1-FU-BLUEPRINT-LEGAL-OWNERSHIP:
     // completion delegates to the server-owned recordLegalDisclaimerAccepted
-    // method inside its transaction, which locks the blueprint row first and
-    // merges only `legalProfile.disclaimerAcceptedAt` over the locked row.
+    // method inside its transaction, which locks the blueprint row first,
+    // writes the legal_disclaimer_accepted activity row atomically, and defers
+    // genome backfill/events until after the completion transaction commits.
     it('V1-FU-BLUEPRINT-LOST-UPDATE: the disclaimer acceptance is recorded through the locked server-owned helper, not as an unlocked copy of legalProfile', async () => {
       const { service, tx, blueprint } = makeService({
         business: minimalProfile,
         blueprint: { ...EMPTY_BLUEPRINT, legalProfile: { country: 'TT', regulatedIndustry: false } },
       });
-      const recordLegalDisclaimerAccepted = vi.fn().mockResolvedValue(new Date().toISOString());
+      const runAfterCommit = vi.fn().mockResolvedValue(undefined);
+      const recordLegalDisclaimerAccepted = vi.fn().mockResolvedValue({
+        disclaimerAcceptedAt: new Date().toISOString(),
+        activityRecorded: true,
+        blueprintUpdated: true,
+        runAfterCommit,
+      });
       (blueprint as unknown as { recordLegalDisclaimerAccepted: unknown }).recordLegalDisclaimerAccepted =
         recordLegalDisclaimerAccepted;
       await asUser('user_owner', () => service.markOnboardingComplete('biz_1'));
-      expect(recordLegalDisclaimerAccepted.mock.calls).toEqual([['biz_1', tx]]);
+      expect(recordLegalDisclaimerAccepted.mock.calls).toEqual([
+        [
+          'biz_1',
+          {
+            actorId: 'user_owner',
+            tx,
+            activityTitle: 'Accepted the legal disclaimer on completing onboarding',
+            deferAfterCommit: true,
+          },
+        ],
+      ]);
+      expect(runAfterCommit).toHaveBeenCalledTimes(1);
     });
 
     // Review ST-R032-2 / R0-SEC-03 SEC03-1: the generic profile PATCH used to

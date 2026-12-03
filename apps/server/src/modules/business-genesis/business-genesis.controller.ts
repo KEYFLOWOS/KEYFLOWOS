@@ -61,7 +61,7 @@ export class BusinessGenesisController {
   ) {
     const answers = body.answers || {};
     await this.genesis.assertProfileAnswersOwner(businessId, answers, user);
-    return this.genesis.submitAnswers(businessId, answers);
+    return this.genesis.submitAnswers(businessId, answers, user?.id);
   }
 
   @Get('readiness')
