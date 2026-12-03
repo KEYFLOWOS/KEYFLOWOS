@@ -13,12 +13,6 @@
      "next_action": "fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict"
     },
     {
-     "id": "V1-BOOKING-CANCEL-TRUTH",
-     "priority": "P0",
-     "stage": "claimed",
-     "next_action": "build tests-first: BOOKING-FORFEIT-EVENT RED then fix, then SWP-CALENDAR-TRUTH"
-    },
-    {
      "id": "BOARD-REFRESH",
      "priority": "P1",
      "stage": "ready",
@@ -35,18 +29,6 @@
      "priority": "P1",
      "stage": "claimed",
      "next_action": "two reviews, then lands with the docs branch"
-    },
-    {
-     "id": "PLAN-TABLE-WEB",
-     "priority": "P1",
-     "stage": "review",
-     "next_action": "ready for the next Claude wave"
-    },
-    {
-     "id": "V1-FU-M202-FOLLOWUPS",
-     "priority": "P2",
-     "stage": "claimed",
-     "next_action": "build tests-first: FU-L-077 then FU-L-046"
     }
    ],
    "blocked": []
@@ -68,26 +50,26 @@
     {
      "id": "P161",
      "priority": "P1",
-     "stage": "returned",
-     "next_action": "merge main in, push; then two Claude reviews"
+     "stage": "changes_requested",
+     "next_action": "fix the one change, then it enters a server wave (merge main first; P444 touches the same Cortex pipeline)"
     },
     {
      "id": "P441",
      "priority": "P1",
-     "stage": "returned",
-     "next_action": "merge main in, push; then two Claude reviews"
+     "stage": "changes_requested",
+     "next_action": "fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count"
     },
     {
      "id": "P443",
      "priority": "P1",
-     "stage": "returned",
-     "next_action": "merge main in, push; then two Claude reviews"
+     "stage": "changes_requested",
+     "next_action": "fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count"
     },
     {
      "id": "P444",
      "priority": "P1",
-     "stage": "returned",
-     "next_action": "merge main dd6fdb05a in (lockfile), push; then two Claude reviews"
+     "stage": "changes_requested",
+     "next_action": "fix and return for a delta review; the canary part moves to its own packet"
     }
    ],
    "blocked": [
@@ -155,27 +137,6 @@
  "owner": {
   "blocking": [
    {
-    "id": "OQ-MD-04",
-    "blocks": [
-     "MD-PAY-WALLET-GATEWAY-DECISION"
-    ],
-    "default": "Record wallet payments by reference from day one (MD-PAY-METHOD-REGISTRY); adapter only if a sandbox exists"
-   },
-   {
-    "id": "OQ-MD-05",
-    "blocks": [
-     "MD-REV-INSURANCE-CLAIMS-DESIGN"
-    ],
-    "default": "(a) unless counsel rules otherwise; it keeps clinical codes out of KEYFLOWOS"
-   },
-   {
-    "id": "OQ-RND-I-02",
-    "blocks": [
-     "FU-L-102"
-    ],
-    "default": "(i) a separate KEY-BOUNDARY-V1-CAPABILITY packet adopting one capability the owner names, with the Release 0 titles amended to name it (amending D-329's titles verbatim); fallback (iii), a dormant boundary in v1 with retitled cases, if no capability is named"
-   },
-   {
     "id": "OQ-SPEND-BATCH4",
     "blocks": [
      "V1-E4-POLICY-STATES"
@@ -184,29 +145,7 @@
    }
   ],
   "on_default": [
-   "OQ-JRN-01",
-   "OQ-JRN-02",
-   "OQ-JRN-03",
-   "OQ-JRN-04",
-   "OQ-MD-01",
-   "OQ-MD-02",
-   "OQ-MD-03",
-   "OQ-MD-06",
-   "OQ-MD-07",
-   "OQ-MD-08",
-   "OQ-MD-09",
-   "OQ-MD-10",
-   "OQ-PLAN-AI-COPY",
-   "OQ-PRODUCT-TAX",
-   "OQ-R0-PREFIX",
-   "OQ-RND-A-02",
-   "OQ-RND-A-03",
-   "OQ-RND-B-01",
-   "OQ-RND-C-01",
-   "OQ-RND-E-02",
-   "OQ-RND-F-01",
-   "OQ-RND-F-02",
-   "OQ-RND-H-01"
+   "OQ-PROOF-MUTATED-TIMEOUT"
   ],
   "no_default": [
    "OQ-HB-03",
@@ -217,8 +156,8 @@
   ]
  },
  "capacity": {
-  "claude": 0,
-  "antigravity": 0
+  "claude": 1,
+  "antigravity": 3
  },
  "pull": {
   "claude": [
@@ -403,11 +342,11 @@
     "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
    },
    {
-    "id": "FU-L-014",
+    "id": "FU-L-088",
     "lane": "server",
-    "priority": "P1",
+    "priority": "P0",
     "source": "follow-up",
-    "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
+    "title": "SEC-GJ-2: a deposit-forfeit cancel logs a contact event type the timeline does not accept, so the request fails after the cancel commits; the cancelled event (customer notice, calendar removal, waitlist offer) is skipped. Server fix plus a test against the real CRM service; SWP-CALENDAR-TRUTH depends on it (RND-D 3.3a, BOOKING-FORFEIT-EVENT)"
    }
   ]
  },
@@ -445,12 +384,99 @@
     "priority": "P1",
     "state": "needed"
    }
+  ],
+  "unclustered": [
+   {
+    "id": "FU-KEY-CORTEX-TOOL-SIGHT",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-NESTED-PLAN",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-READ-FAMILY",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "V1-FU-LEDGER-273",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-SUPERVISOR-HARNESS",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-WORKER-LOCK-HANG",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-CENSUS",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-STOREFRONT",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "V1-FU-K12-P41-CLONE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-APCR-PWSH-DETECT",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-EXIT1-MARKER-TEST",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-TASKKILL-FALLBACK-TEST",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-TIMEOUT-BOUND",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-K12-CENSUS-LIMITS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-DETECTOR-RESIDUALS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-PHONE-SIGHT-AGE",
+    "priority": "P3",
+    "state": "needed"
+   }
   ]
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 21,
-  "follow_ups_todo": 100,
-  "owner_open": 32
+  "in_flight_open": 18,
+  "follow_ups_todo": 117,
+  "owner_open": 7
  }
 }
