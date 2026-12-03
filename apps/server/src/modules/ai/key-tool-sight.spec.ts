@@ -25,6 +25,7 @@ import {
 } from './key-tool-sight';
 import { v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist';
 import { getToolByName } from './flow-tool-registry';
+import type { PrismaService } from '../../core/prisma/prisma.service';
 
 const synthetic = (extra: Partial<V1HiddenModule>): V1HiddenModule => ({
   key: 'synthetic_module',
@@ -47,7 +48,7 @@ function prismaDouble(metaData: Record<string, unknown> | Error = {}) {
         }),
       },
     },
-  } as any;
+  } as unknown as PrismaService;
 }
 
 afterEach(() => {

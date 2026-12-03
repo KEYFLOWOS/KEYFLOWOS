@@ -22,14 +22,38 @@ import 'reflect-metadata';
 import { describe, expect, it, vi } from 'vitest';
 import { ForbiddenException } from '@nestjs/common';
 import { V1_HIDDEN_MODULES } from '@keyflow/shared';
-import { FlowOrchestratorService } from './flow-orchestrator.service';
+import { FlowOrchestratorService, type KeyDispatchAction } from './flow-orchestrator.service';
+import type { getOpenAiToolDefinitions } from './flow-tool-registry';
+import type { BusinessRole } from './role-engine.service';
+import type { KeyToolSight } from './key-tool-sight';
+import type { JobRoleEnvelope } from '../structure/job-role-policy.service';
+import type { PrismaService } from '../../core/prisma/prisma.service';
 import { LegacyModulesService } from '../identity/legacy-modules.service';
 import { MarketplaceService } from '../marketplace/marketplace.service';
 import { CrmDealsService } from '../crm/crm-deals.service';
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import { KeyActionPolicyService } from '../key-autonomy/key-action-policy.service';
-import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
+import { KeyActionBoundaryService, type ActionContext } from '../key-autonomy/action-boundary/key-action-boundary.service';
+import type { CreateKeyActionProposalInput } from '../key-autonomy/key-action-proposal.types';
 import { CapabilityContractService } from '../capabilities/capability-contract.service';
+
+/** The FlowOrchestratorService internals this spec drives (private on the class; same signatures). */
+interface OrchestratorInternals {
+  selectToolsForRequest(
+    businessId: string,
+    crew: readonly BusinessRole[],
+    contextText: string,
+    envelope?: JobRoleEnvelope,
+    principalUserId?: string | null,
+    givenSight?: KeyToolSight | null,
+  ): Promise<ReturnType<typeof getOpenAiToolDefinitions>>;
+  executeToolAction(businessId: string, toolName: string, args: Record<string, unknown>, action?: KeyDispatchAction): Promise<unknown>;
+}
+
+/** The KeyActionProposalService internal this spec stubs (private on the class). */
+interface ProposalServiceInternals {
+  emitLifecycleEvent: (...args: unknown[]) => Promise<void>;
+}
 
 const quiet = { log() {}, warn() {}, error() {}, debug() {}, verbose() {} };
 
@@ -98,9 +122,9 @@ function harness(businesses: Record<string, BusinessFixture>) {
     executionLog: { logToolExecution: vi.fn(async () => 'log_1'), log: vi.fn(async () => undefined) },
     businessGraph: { invalidateCache: vi.fn() },
     attributeExecutionLog: vi.fn(async () => undefined),
-  }) as FlowOrchestratorService;
+  }) as unknown as OrchestratorInternals;
   const menu = async (businessId: string, member: string, text: string): Promise<string[]> => {
-    const defs = await (orchestrator as any).selectToolsForRequest(businessId, [], text, undefined, member);
+    const defs = await orchestrator.selectToolsForRequest(businessId, [], text, undefined, member);
     return defs.map((d: { function: { name: string } }) => d.function.name);
   };
   return { orchestrator, menu, marketplace, deals, getLegacyModules, prisma };
@@ -116,7 +140,7 @@ describe('KEY-TOOL-DOMAIN-HIDE: the business tool sight at the Flow menu, the ex
     expect(offered).toContain('crm_list_contacts');
 
     await expect(
-      (orchestrator as any).executeToolAction(
+      orchestrator.executeToolAction(
         'biz_clean',
         'inventory_create_purchase_order',
         { supplierName: 'Acme Supplies', items: [{ description: 'Paper', quantity: 1, unitPrice: 10 }] },
@@ -135,18 +159,18 @@ describe('KEY-TOOL-DOMAIN-HIDE: the business tool sight at the Flow menu, the ex
     expect(offered).not.toContain('inventory_advance_purchase_order');
 
     await expect(
-      (orchestrator as any).executeToolAction('biz_po', 'inventory_create_purchase_order', { supplierName: 'Acme', items: [] }, { surface: 'CHAT', principalUserId: 'owner' }),
+      orchestrator.executeToolAction('biz_po', 'inventory_create_purchase_order', { supplierName: 'Acme', items: [] }, { surface: 'CHAT', principalUserId: 'owner' }),
     ).rejects.toThrow(/not available in this version/);
     expect(marketplace.createPurchaseOrder).not.toHaveBeenCalled();
 
-    const listed = await (orchestrator as any).executeToolAction('biz_po', 'inventory_list_purchase_orders', {}, { surface: 'CHAT', principalUserId: 'owner' });
+    const listed = await orchestrator.executeToolAction('biz_po', 'inventory_list_purchase_orders', {}, { surface: 'CHAT', principalUserId: 'owner' });
     expect(listed).toEqual({ purchaseOrders: [{ id: 'po_1' }], total: 1 });
   });
 
   it('[KTDH-03] RED-BEFORE (c): a proposal for projects_create_task on a business with no projects is refused at creation and nothing is stored; a v1 core proposal is still stored', async () => {
     const getLegacyModules = vi.fn(async () => [] as string[]);
     const create = vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ ...data, id: 'prop_1', createdAt: new Date(), updatedAt: new Date() }));
-    const client: any = {
+    const client = {
       business: { findUnique: vi.fn(async () => ({ metaData: {} })) },
       keyActionProposal: { create },
       $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) =>
@@ -156,19 +180,19 @@ describe('KEY-TOOL-DOMAIN-HIDE: the business tool sight at the Flow menu, the ex
         }),
       ),
     };
-    const prisma = { client } as any;
-    const boundary = new KeyActionBoundaryService(prisma, { get: () => new CapabilityContractService() } as any);
+    const prisma = { client } as unknown as PrismaService;
+    const boundary = new KeyActionBoundaryService(prisma, { get: () => new CapabilityContractService() } as never);
     const service = new KeyActionProposalService(
       prisma,
-      {} as any,
-      { emit: vi.fn() } as any,
+      {} as never,
+      { emit: vi.fn() } as never,
       new KeyActionPolicyService(),
-      {} as any,
-      {} as any,
-      {} as any,
+      {} as never,
+      {} as never,
+      {} as never,
       boundary,
     );
-    (service as any).emitLifecycleEvent = vi.fn(async () => undefined);
+    (service as unknown as ProposalServiceInternals).emitLifecycleEvent = vi.fn(async () => undefined);
 
     await expect(
       service.create('biz_no_projects', {
@@ -177,7 +201,7 @@ describe('KEY-TOOL-DOMAIN-HIDE: the business tool sight at the Flow menu, the ex
         toolName: 'projects_create_task',
         title: 'Add a task to the launch project',
         payload: { toolName: 'projects_create_task', inputPayload: { projectId: 'p1', title: 'Launch' } },
-      } as any),
+      } as unknown as CreateKeyActionProposalInput),
     ).rejects.toThrow(/not available in this version/);
     expect(create).not.toHaveBeenCalled();
 
@@ -187,14 +211,14 @@ describe('KEY-TOOL-DOMAIN-HIDE: the business tool sight at the Flow menu, the ex
       toolName: 'crm_add_task',
       title: 'Call the customer back',
       payload: { toolName: 'crm_add_task', inputPayload: { contactId: 'c1', title: 'Call back' } },
-    } as any);
+    } as unknown as CreateKeyActionProposalInput);
     expect(stored.id).toBe('prop_1');
     expect(create).toHaveBeenCalledTimes(1);
   });
 
   it('[KTDH-04] RED-BEFORE (b, prepare): the action boundary records no helpdesk action for a business with no helpdesk rows', async () => {
     const create = vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({ ...data, id: 'action_1', status: 'PENDING' }));
-    const client: any = {
+    const client = {
       business: { findUnique: vi.fn(async () => ({ metaData: {} })), findFirst: vi.fn(async () => ({ ownerId: 'owner' })) },
       keyActionProposal: { create, findFirst: vi.fn(async () => null), update: vi.fn() },
       membership: { findUnique: vi.fn(async () => ({ role: 'OWNER', permissionScopes: null, maxApprovalTier: 4 })) },
@@ -203,16 +227,16 @@ describe('KEY-TOOL-DOMAIN-HIDE: the business tool sight at the Flow menu, the ex
     const capabilities = new CapabilityContractService();
     const legacy = { getLegacyModules: vi.fn(async () => [] as string[]) };
     const oversight = { evaluate: vi.fn(async () => ({ allowed: true, requiresQuickConfirm: false, requiresFormalApproval: true, requiresAdminApproval: false, tier: 2, reason: 'approval' })) };
-    const boundary = new KeyActionBoundaryService({ client } as any, {
+    const boundary = new KeyActionBoundaryService({ client } as unknown as PrismaService, {
       get(token: unknown) {
         if (token === CapabilityContractService) return capabilities;
         if (token === LegacyModulesService) return legacy;
         return oversight;
       },
-    } as any);
+    } as never);
 
     await expect(
-      boundary.prepare('biz_no_helpdesk', 'helpdesk_create_ticket', { title: 'Printer broken' }, { surface: 'CHAT', principalUserId: 'owner' } as any),
+      boundary.prepare('biz_no_helpdesk', 'helpdesk_create_ticket', { title: 'Printer broken' }, { surface: 'CHAT', principalUserId: 'owner' } as ActionContext),
     ).rejects.toMatchObject({ code: 'NOT_AVAILABLE_IN_VERSION', disposition: 'DENIED' });
     expect(create).not.toHaveBeenCalled();
     expect(legacy.getLegacyModules).toHaveBeenCalledWith('biz_no_helpdesk');
@@ -229,7 +253,7 @@ describe('KEY-TOOL-DOMAIN-HIDE: the business tool sight at the Flow menu, the ex
     expect(offered).toContain('commerce_list_invoices');
 
     await expect(
-      (orchestrator as any).executeToolAction('biz_unreadable', 'deals_list', {}, { surface: 'CHAT', principalUserId: 'owner' }),
+      orchestrator.executeToolAction('biz_unreadable', 'deals_list', {}, { surface: 'CHAT', principalUserId: 'owner' }),
     ).rejects.toThrow(/not available in this version/);
     expect(deals.listDeals).not.toHaveBeenCalled();
   });
@@ -246,7 +270,7 @@ describe('KEY-TOOL-DOMAIN-HIDE: the business tool sight at the Flow menu, the ex
     const off = await menu('biz_switch_off', 'owner', 'deals pipeline create a deal');
     expect(off.filter((name) => name.startsWith('deals_'))).toEqual([]);
 
-    await (orchestrator as any).executeToolAction('biz_switch_on', 'deals_create', { title: 'New deal', value: 10 }, { surface: 'CHAT', principalUserId: 'owner' });
+    await orchestrator.executeToolAction('biz_switch_on', 'deals_create', { title: 'New deal', value: 10 }, { surface: 'CHAT', principalUserId: 'owner' });
     expect(deals.createDeal).toHaveBeenCalledTimes(1);
   });
 });

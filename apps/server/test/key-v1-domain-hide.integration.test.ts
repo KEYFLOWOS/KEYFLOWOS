@@ -38,6 +38,29 @@ import { config as loadEnv } from 'dotenv';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { V1_HIDDEN_MODULES } from '@keyflow/shared';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+// Types only (erased): every module is still loaded by the dynamic imports below, after the env is loaded.
+import type { PrismaService } from '../src/core/prisma/prisma.service';
+import type { LegacyModulesService } from '../src/modules/identity/legacy-modules.service';
+import type { StructureService } from '../src/modules/structure/structure.service';
+import type { FlowOrchestratorService as FlowOrchestratorServiceType } from '../src/modules/ai/flow-orchestrator.service';
+import type { getOpenAiToolDefinitions } from '../src/modules/ai/flow-tool-registry';
+import type { BusinessRole } from '../src/modules/ai/role-engine.service';
+import type { KeyToolSight } from '../src/modules/ai/key-tool-sight';
+import type { JobRoleEnvelope } from '../src/modules/structure/job-role-policy.service';
+import type { ActionNotClearedError as ActionNotClearedErrorClass, KeyActionBoundaryService } from '../src/modules/key-autonomy/action-boundary/key-action-boundary.service';
+import type { KeyActionProposalService } from '../src/modules/key-autonomy/key-action-proposal.service';
+
+/** The FlowOrchestratorService surface this test drives: three public entry points and one private method (same signature). */
+type OrchestratorInternals = Pick<FlowOrchestratorServiceType, 'executeToolDirect' | 'executeToolByName' | 'autoExecuteToolForMonitoring'> & {
+  selectToolsForRequest(
+    businessId: string,
+    crew: readonly BusinessRole[],
+    contextText: string,
+    envelope?: JobRoleEnvelope,
+    principalUserId?: string | null,
+    givenSight?: KeyToolSight | null,
+  ): Promise<ReturnType<typeof getOpenAiToolDefinitions>>;
+};
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 180_000 });
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -77,11 +100,11 @@ const ID = {
 const PROCUREMENT_TOOLS: readonly string[] = V1_HIDDEN_MODULES.find((m) => m.key === 'procurement')!.keyTools;
 const ALL_HIDDEN_TOOLS = new Set<string>(V1_HIDDEN_MODULES.flatMap((m) => [...m.keyTools]));
 
-let db: any;
-let prisma: any;
-let legacyModules: any;
-let structureService: any;
-let orchestrator: any;
+let db: (typeof import('@keyflow/db'))['db'];
+let prisma: PrismaService;
+let legacyModules: LegacyModulesService;
+let structureService: StructureService;
+let orchestrator: OrchestratorInternals;
 let providers: Map<unknown, unknown>;
 let LegacyModulesServiceToken: unknown;
 let projectsMock: { addTask: ReturnType<typeof vi.fn>; updateTask: ReturnType<typeof vi.fn> };
@@ -125,13 +148,13 @@ async function cleanupAll() {
   }
 }
 
-function buildOrchestrator(FlowOrchestratorService: any, oversight: unknown, moduleProviders: Map<unknown, unknown>) {
+function buildOrchestrator(FlowOrchestratorService: typeof FlowOrchestratorServiceType, oversight: unknown, moduleProviders: Map<unknown, unknown>): OrchestratorInternals {
   return Object.assign(Object.create(FlowOrchestratorService.prototype), {
     logger: quiet,
     prisma,
     moduleRef: {
       get(token: unknown) {
-        if (!moduleProviders.has(token)) throw new Error(`No provider for ${String((token as any)?.name ?? token)}`);
+        if (!moduleProviders.has(token)) throw new Error(`No provider for ${String((token as { name?: string })?.name ?? token)}`);
         return moduleProviders.get(token);
       },
     },
@@ -146,7 +169,7 @@ function buildOrchestrator(FlowOrchestratorService: any, oversight: unknown, mod
   });
 }
 
-let FlowOrchestratorServiceClass: any;
+let FlowOrchestratorServiceClass: typeof FlowOrchestratorServiceType;
 let oversightInstance: unknown;
 
 beforeAll(async () => {
@@ -170,7 +193,7 @@ beforeAll(async () => {
   prisma = new PrismaService();
   legacyModules = new LegacyModulesService(prisma);
   structureService = new StructureService(prisma);
-  oversightInstance = new AiOversightService(prisma, {} as any, {} as any, {} as any, {} as any, {} as any);
+  oversightInstance = new AiOversightService(prisma, {} as never, {} as never, {} as never, {} as never, {} as never);
 
   projectsMock = {
     addTask: vi.fn(async () => ({ id: `${P}created_ptask` })),
@@ -306,7 +329,7 @@ beforeEach(() => {
 
 async function offeredToolNames(businessId: string, contextText = '', member: string = ID.owner, via = orchestrator): Promise<string[]> {
   const defs = await via.selectToolsForRequest(businessId, [], contextText, undefined, member);
-  return defs.map((d: any) => d.function.name);
+  return defs.map((d: { function: { name: string } }) => d.function.name);
 }
 
 const direct = (businessId: string, tool: string, args: Record<string, unknown> = {}, member: string = ID.owner, via = orchestrator) =>
@@ -427,7 +450,7 @@ describe('KEY-TOOL-DOMAIN-HIDE (V1-67) — real Postgres, real LegacyModulesServ
     expect(await legacyModules.getLegacyModules(ID.bizStructure)).toEqual(['structure']);
     const legacyPeople = await direct(ID.bizStructure, 'people_list');
     expect(legacyPeople.success).toBe(true);
-    expect(legacyPeople.result.people.find((p: any) => p.jobRole)).toMatchObject({ jobRole: 'PrincipalStructureArchitect', orgUnit: 'SecretStructureDivision' });
+    expect(legacyPeople.result.people.find((p: { jobRole?: unknown }) => p.jobRole)).toMatchObject({ jobRole: 'PrincipalStructureArchitect', orgUnit: 'SecretStructureDivision' });
 
     const listPeopleSpy = vi.spyOn(structureService, 'listPeople');
     const cleanPeople = await direct(ID.bizClean, 'people_list');
@@ -497,9 +520,9 @@ describe('KEY-TOOL-DOMAIN-HIDE (V1-67) — proposals and the KEY action boundary
   const TOOL = 'helpdesk_create_ticket';
   const ADMIN = `${P}admin`;
   const M_ADMIN = `${P}m_admin`;
-  let boundary: any;
-  let proposals: any;
-  let ActionNotClearedError: any;
+  let boundary: KeyActionBoundaryService;
+  let proposals: KeyActionProposalService;
+  let ActionNotClearedError: typeof ActionNotClearedErrorClass;
 
   beforeAll(async () => {
     const { EventEmitter2 } = await import('@nestjs/event-emitter');
@@ -517,27 +540,27 @@ describe('KEY-TOOL-DOMAIN-HIDE (V1-67) — proposals and the KEY action boundary
     const temporal = { emit: vi.fn(async () => undefined) };
     const registry = new Map<unknown, unknown>([
       [CapabilityContractService, new CapabilityContractService()],
-      [AiOversightService, new AiOversightService(prisma, {} as any, {} as any, {} as any, {} as any, {} as any)],
+      [AiOversightService, new AiOversightService(prisma, {} as never, {} as never, {} as never, {} as never, {} as never)],
       [HelpdeskService, new HelpdeskService(prisma, emitter)],
       [TemporalFlowService, temporal],
       [AiExecutionLogService, { logToolExecution: vi.fn(async () => 'log_1') }],
     ]);
     const moduleRef = {
       get(token: unknown) {
-        if (!registry.has(token)) throw new Error(`no provider for ${String((token as any)?.name ?? token)}`);
+        if (!registry.has(token)) throw new Error(`no provider for ${String((token as { name?: string })?.name ?? token)}`);
         return registry.get(token);
       },
     };
-    boundary = new boundaryMod.KeyActionBoundaryService(prisma, moduleRef as any);
+    boundary = new boundaryMod.KeyActionBoundaryService(prisma, moduleRef as never);
     registry.set(boundaryMod.KeyActionBoundaryService, boundary);
     proposals = new KeyActionProposalService(
       prisma,
-      temporal as any,
+      temporal as never,
       emitter,
       new KeyActionPolicyService(),
-      { execute: vi.fn(async () => { throw new Error('the executor plugin must not run for a capability the boundary has adopted'); }) } as any,
-      { evaluateExecution: vi.fn(async () => ({ allowed: true, requiresExtraConfirmation: false, message: '', blockedReasons: [], missingFacts: [] })) } as any,
-      { evaluateAction: vi.fn(async () => ({ allowed: true, requiresApproval: false, reason: 'ok', ruleTrace: [] })) } as any,
+      { execute: vi.fn(async () => { throw new Error('the executor plugin must not run for a capability the boundary has adopted'); }) } as never,
+      { evaluateExecution: vi.fn(async () => ({ allowed: true, requiresExtraConfirmation: false, message: '', blockedReasons: [], missingFacts: [] })) } as never,
+      { evaluateAction: vi.fn(async () => ({ allowed: true, requiresApproval: false, reason: 'ok', ruleTrace: [] })) } as never,
       boundary,
     );
 
@@ -585,7 +608,7 @@ describe('KEY-TOOL-DOMAIN-HIDE (V1-67) — proposals and the KEY action boundary
     expect((refused as { code: string }).code).toBe('NOT_AVAILABLE_IN_VERSION');
     expect(await db.supportTicket.count({ where: { businessId: ID.bizClean } })).toBe(0);
     expect(await db.idempotencyKey.count({ where: { businessId: ID.bizClean } })).toBe(0);
-    expect((await db.keyActionProposal.findUnique({ where: { id: row.id } })).status).toBe('BLOCKED');
+    expect((await db.keyActionProposal.findUnique({ where: { id: row.id } }))!.status).toBe('BLOCKED');
   });
 
   it('[V67C-09] RED-BEFORE (c): a proposal for projects_create_task on a business with no projects is refused at creation; a v1 core proposal is stored', async () => {
