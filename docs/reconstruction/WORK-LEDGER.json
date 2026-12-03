@@ -29,16 +29,17 @@
    "lane": "server",
    "priority": "P0",
    "party": "antigravity",
-   "stage": "changes_requested",
-   "waiting_on": "antigravity",
+   "stage": "returned",
+   "waiting_on": "claude",
    "branch": "pkt/IA-012-R5A-ACTION-BOUNDARY-CORE",
-   "head": "4f8ee5e9f",
+   "head": "5f87e114c",
    "evidence": [
     "#273 7346466189",
-    "#273 7351290863"
+    "#273 7351290863",
+    "RETURN R7 #273 7355559444 (RED 4a9fa1d0, FIX 5f87e114c; based on dd6fdb05a, 478 commits behind main on 2026-12-03)"
    ],
    "blocked_by": [],
-   "next_action": "R7 from the private brief (Drive), incl. D-389 pin scope and the KEY_DISABLED test leak",
+   "next_action": "Claude lane: two reviews of R7 at 5f87e114c against the private brief; the server lane merges main in before the wave",
    "since": "2026-12-02"
   },
   {
@@ -47,18 +48,20 @@
    "lane": "server",
    "priority": "P0",
    "party": "antigravity",
-   "stage": "changes_requested",
-   "waiting_on": "antigravity",
+   "stage": "returned",
+   "waiting_on": "claude",
    "branch": "pkt/IA-012-R5B-PROACTIVE-INTAKE-GOVERNANCE",
-   "head": "495dc23f2",
+   "head": "32e8977c5",
    "evidence": [
     "#273 7346466189",
-    "#273 7351308603"
+    "#273 7351308603",
+    "RETURN B1 R7 #273 7359139891 (pkt/IA-012-R7B1-CONTENT-INTAKE-APPROVALS, head 402d05e22, stacked on A 5f87e114c)",
+    "RETURN B2 R7 #273 7361540615 (pkt/IA-012-R7B2-PROACTIVE-LOOPS-DIGEST, head 32e8977c5, stacked on B1 402d05e22)"
    ],
    "blocked_by": [
     "IA-012-A"
    ],
-   "next_action": "R7 from the private brief: split into B1 and B2 (each <=50 files), lint error, content gate",
+   "next_action": "Claude lane: two reviews each of B1 (402d05e22) and B2 (32e8977c5) after A; stacked, so they enter waves after A",
    "since": "2026-12-02"
   },
   {
@@ -149,17 +152,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "claimed",
-   "waiting_on": "antigravity",
-   "branch": null,
-   "head": null,
+   "stage": "returned",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+   "head": "b4b9fa960",
    "evidence": [
-    "#273 7318786787"
+    "#273 7318786787",
+    "RETURN #273 7362028797 (RED 959060832, FIX b4b9fa960; based on main 35f547a9f)"
    ],
-   "blocked_by": [
-    "IA-012-A"
-   ],
-   "next_action": "build tests-first after IA-012 R7 is returned",
+   "blocked_by": [],
+   "next_action": "Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)",
    "since": "2026-12-02"
   },
   {
@@ -168,17 +170,18 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "claimed",
-   "waiting_on": "antigravity",
-   "branch": null,
-   "head": null,
+   "stage": "returned",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-BLUEPRINT-POOL-CONTENTION",
+   "head": "ad71e3ff2",
    "evidence": [
-    "#273 7318786787"
+    "#273 7318786787",
+    "RETURN #273 7363084655 (RED 2d159f25c, FIX ad71e3ff2; stacked on LEGAL-OWNERSHIP b4b9fa960)"
    ],
    "blocked_by": [
     "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
    ],
-   "next_action": "build after LEGAL-OWNERSHIP",
+   "next_action": "Claude lane: two reviews at ad71e3ff2 after LEGAL-OWNERSHIP",
    "since": "2026-12-02"
   },
   {
@@ -355,18 +358,20 @@
    "lane": "server",
    "priority": "P0",
    "party": "antigravity",
-   "stage": "returned",
-   "waiting_on": "antigravity",
+   "stage": "merged",
+   "waiting_on": "claude",
    "branch": "pkt/V1-FU-GENOME-SURFACES-REVENUE-SERVER",
    "head": "53defc2a4",
    "evidence": [
-    "board P106"
+    "board P106",
+    "STATUS #273 7361563870: merged in wave M31, PR #256, merge 0c1f46240 (2026-11-26)",
+    "checked 2026-12-03: 7312c406, 0ee9b7c18 and 0c1f46240 are on main; the branch tip 53defc2a4 is the same R2 fix as main 0ee9b7c18 (git cherry: patch-equivalent)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-GENOME-SURFACES-REVENUE"
    ],
-   "next_action": "state is unclear: last commit 2026-11-26, 1177 commits behind main. Say on #273 whether it was returned and reviewed; then merge main in (or re-cut on main) so it can be reviewed",
+   "next_action": "none: merged in wave M31 (PR #256)",
    "since": "2026-12-02"
   },
   {
@@ -455,7 +460,7 @@
     "SWP-CALENDAR-TRUTH merged in wave M218 (PR #427); SWP-STORE-PUBLIC-POLISH merged in wave M219 (PR #428); QUICK-SALE-WEB waits on CATALOG-1 -> SWP-STORE-FRAME -> SWP-STORE-OPS-WEB -> SALES-ORDERS-TAB (CONTRADICTION #273 7372750796)"
    ],
    "blocked_by": [],
-   "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict",
+   "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -805,7 +810,7 @@
    "evidence": [
     "PR #425 correctness review (findings 3 and two lows) and gates review (low)",
     "RED ca6bfd650 (5 of 7 fail), FIX c1c083eb7 (93 of 93 agent-memory specs pass)",
-    "correctness and security CONFIRMED at c1c083eb7",
+    "correctness and security CONFIRMED at the wave head f787081da (packet head c1c083eb7)",
     "merged in wave M217, PR #426, merge f2e8e79d7"
    ],
    "blocked_by": [],
@@ -826,12 +831,10 @@
    "head": "fe6397227",
    "evidence": [
     "RETURN #273 comment 7374583432; correctness and security CONFIRMED at fe6397227 (delta after the .env.example and turbo.json flag fix)",
-    "merged in wave M218, PR #427, merge d1ba13137"
+    "merged in wave M218, PR #427, merge d1ba13137",
+    "plan id SWP-CALENDAR-TRUTH; its \"who cancelled\" half landed earlier with V1-BOOKING-CANCEL-TRUTH (M205), which carries the alias"
    ],
-   "next_action": "none: merged in wave M218 (PR #427)",
-   "aliases": [
-    "SWP-CALENDAR-TRUTH"
-   ]
+   "next_action": "none: merged in wave M218 (PR #427)"
   },
   {
    "lane": "web",
@@ -853,6 +856,23 @@
    "aliases": [
     "SWP-STORE-PUBLIC-POLISH"
    ]
+  },
+  {
+   "id": "OWNER-WORKER-RESTART",
+   "title": "Restart the local Claude worker from updated main after the control-room ledger change (M220)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "owner",
+   "stage": "ready",
+   "waiting_on": "owner",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "V1-FU-LEDGER-273 merged in wave M220, PR #429; a running worker keeps the old reader until restarted (PR #429 reviews M1 and L1)"
+   ],
+   "blocked_by": [],
+   "next_action": "only if the worker is installed: Stop-ScheduledTask KEYFLOWOS-Claude-Worker, git pull on main, Start-ScheduledTask KEYFLOWOS-Claude-Worker",
+   "since": "2026-12-03"
   }
  ],
  "follow_ups": [

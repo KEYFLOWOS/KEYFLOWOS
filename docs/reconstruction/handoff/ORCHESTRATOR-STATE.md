@@ -35,20 +35,24 @@ only this file.**
    (V1-FU-PROOF-HARNESS-WIN-EBUSY), M215 #422 (V1-FU-AUTOPILOT-CONTROL-ROOM, "APCR"), M216 #423
    (V1-KEY-TOOL-DOMAIN-HIDE, "KTDH", D-399 option (a)), docs wave P19 #425 (D-322 to D-324, D-398 to D-400, the R&D
    records, the ledger, HB-PLAN-TRUTH), M217 #426 (V1-FU-STATUS-INPUT-GUARD), M218 #427 (V1-SWP-CALENDAR-TRUTH),
-   M219 #428 (V1-SWP-STORE-PUBLIC-POLISH) and M220 #429 (V1-FU-LEDGER-273). Each wave has its review record in
-   `.agent-control/waves/` and its RETURN on #273. Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs
+   M219 #428 (V1-SWP-STORE-PUBLIC-POLISH) and M220 #429 (V1-FU-LEDGER-273). From M212 on, each wave has its review
+   record in `.agent-control/waves/` (M205 is in `wave-reviews.yaml`); every wave has its RETURN on #273. Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs
    `.env.example` and turbo `web#build.env` (env-documented.spec); web lint refuses a synchronous setState inside an
    effect; pwsh on the CI runner colours and wraps a thrown message, so tests compare the words, not the layout.
 2. **Control room after M220:** the ledger fold, merge grants and the local worker read every issue in
    `scripts/agent-control/control-room.json` (`[80, 273]`); #80 is read-only history. The owner restarts the local
-   worker from updated main (stop, pull, start); `FU-WORKER-LOCK-ROLLOVER` makes later rollovers safe.
-3. **Antigravity (server lane), WIP limit 6 (D-399):** P161, P444, P443 and P441 are reviewed and owe fixes (#273
-   7363553508 and 7363650830; P443 and P441 fix on the D-400 basis). IA-012 Packet A owes R7 (private brief on the
-   owner's Drive); Packet B waits on A. P106 needs its state said on #273 and main merged in.
-4. **Next for the Claude lane:** JOURNEYS-GREEN in failure order: the CATALOG-1 chain (`pkt/V1-CATALOG-1-SERVER` and
+   worker from updated main (ledger row `OWNER-WORKER-RESTART`); `FU-WORKER-LOCK-ROLLOVER` makes later rollovers safe.
+3. **Antigravity (server lane), WIP limit 6 (D-399): five RETURNs wait on Claude lane reviews.** IA-012 Packet A R7
+   (`5f87e114c`, #273 7355559444), B1 R7 (`402d05e22`, 7359139891) and B2 R7 (`32e8977c5`, 7361540615), stacked in
+   that order and 478 commits behind main; V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (`b4b9fa960`, 7362028797) and
+   V1-FU-BLUEPRINT-POOL-CONTENTION (`ad71e3ff2`, stacked on it, 7363084655). P161, P444, P443 and P441 still owe
+   fixes (#273 7363553508 and 7363650830; P443 and P441 on the D-400 basis). P106's server half was merged in M31
+   (#256, 7361563870).
+4. **Next for the Claude lane:** two reviews of each of the five server RETURNs above (IA-012 A against the private
+   brief on the owner's Drive); JOURNEYS-GREEN in failure order: the CATALOG-1 chain (`pkt/V1-CATALOG-1-SERVER` and
    `-WEB` exist; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and QUICK-SALE-WEB, which cannot start
    before them, #273 7372750796), MONEY-OVERVIEW-OWED, INVOICE-SHARE-DOORS, KEY-JOURNEY-K (check each with
-   `bundle.mjs`); delta reviews of P161, P444, P443 and P441 as they return; the review follow-ups from M217 to M220
+   `bundle.mjs`; MONEY-OVERVIEW-OWED and INVOICE-SHARE-DOORS are being built); delta reviews of P161, P444, P443 and P441 as they return; the review follow-ups from M217 to M220
    (`FU-STATUS-LEGEND-ONE-SIDE`, `FU-CAL-*`, `FU-STORE-DETAIL-STEPPER-CAP`, `FU-WORKER-LOCK-ROLLOVER`,
    `FU-L273-NITS`, `FU-BOOKINGS-LIST-SCOPE` for the server lane), each through R&D first (D-398).
 5. **Owner's machine:** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
@@ -137,8 +141,9 @@ Main is at `5fb7c68ed`. The ledger holds every row; this table is the summary.
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
 | P161, P444, P443, P441 (server lane) | `pkt/V1-P161-*`, `pkt/V1-P444-*`, `pkt/V1-P443-*`, `pkt/V1-P441-*` | changes requested (P161 one change) | server lane fixes and posts RETURNs; Claude lane delta reviews |
-| IA-012 (server lane) | `pkt/IA-012-R5A-*` `4f8ee5e9f`, `pkt/IA-012-R5B-*` `495dc23f2` | changes requested | R7 for A, then B1 and B2 |
-| JOURNEYS-GREEN (Claude lane) | per fix packet | CAL and SPP merged (M218, M219) | the CATALOG-1 chain next |
+| IA-012 (server lane) | `pkt/IA-012-R5A-*` `5f87e114c`, `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews A, then B1 and B2 |
+| Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `b4b9fa960`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `ad71e3ff2` | returned | Claude lane reviews, in that order |
+| JOURNEYS-GREEN (Claude lane) | per fix packet | SWP-CALENDAR-TRUTH and SWP-STORE-PUBLIC-POLISH merged (M218, M219); both stay in-progress in V1-STATUS until a live journey run on main covers them | MONEY-OVERVIEW-OWED and INVOICE-SHARE-DOORS building; then the CATALOG-1 chain |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
 How every proof was run is in `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md`.

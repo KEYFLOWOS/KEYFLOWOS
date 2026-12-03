@@ -8,6 +8,7 @@ Open in flight: 16. Follow-ups to do: 116. Owner questions open: 8.
 
 1. **DEPLOY-BY-APPROVAL-BOOTSTRAP** (P0, claimed): owner OKs the bootstrap in the 'KEYFLOWOS ops (owner PC)' window; PC session checks GitHub settings and the server, switches the key's forced command to scripts/deploy-by-key.sh, pings; no deploy
 2. **PROD-FACTS-CHECK** (P1, ready): owner OKs a read-only check in the PC ops session window
+3. **OWNER-WORKER-RESTART** (P1, ready): only if the worker is installed: Stop-ScheduledTask KEYFLOWOS-Claude-Worker, git pull on main, Start-ScheduledTask KEYFLOWOS-Claude-Worker
 
 Blocked: DEPLOY-dd6fdb05a (on DEPLOY-BY-APPROVAL-BOOTSTRAP)
 
@@ -23,16 +24,14 @@ Nothing waiting.
 
 ## Antigravity (server lane)
 
-1. **IA-012-A** (P0, changes_requested): R7 from the private brief (Drive), incl. D-389 pin scope and the KEY_DISABLED test leak
-2. **P106-GENOME-SERVER** (P0, returned): state is unclear: last commit 2026-11-26, 1177 commits behind main. Say on #273 whether it was returned and reviewed; then merge main in (or re-cut on main) so it can be reviewed
-3. **P161** (P1, changes_requested): fix the one change, then it enters a server wave (merge main first; P444 touches the same Cortex pipeline)
-4. **P441** (P1, changes_requested): fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count
-5. **P443** (P1, changes_requested): fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count
-6. **P444** (P1, changes_requested): fix and return for a delta review; the canary part moves to its own packet
+1. **P161** (P1, changes_requested): fix the one change, then it enters a server wave (merge main first; P444 touches the same Cortex pipeline)
+2. **P441** (P1, changes_requested): fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count
+3. **P443** (P1, changes_requested): fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count
+4. **P444** (P1, changes_requested): fix and return for a delta review; the canary part moves to its own packet
 
-Blocked: IA-012-B (on IA-012-A); V1-E4-POLICY-STATES (on V1-FU-BLUEPRINT-POOL-CONTENTION); V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (on IA-012-A); V1-FU-BLUEPRINT-POOL-CONTENTION (on V1-FU-BLUEPRINT-LEGAL-OWNERSHIP); WEB-IA012-APPROVALS (on IA-012-B)
+Blocked: V1-E4-POLICY-STATES (on V1-FU-BLUEPRINT-POOL-CONTENTION); WEB-IA012-APPROVALS (on IA-012-B)
 
-Starts next when there is room (capacity now 3):
+Starts next when there is room (capacity now 5):
 - FU-CORTEX-INSIGHT-CASH-TRUTH (server, P1, v1)
 - FU-HEALTH-MONEY-SCOPE (server, P1, v1)
 - FU-PRESENCE-REVENUE-SCOPE (server, P1, v1)
@@ -44,18 +43,22 @@ Starts next when there is room (capacity now 3):
 
 ## Claude lane
 
-1. **JOURNEYS-GREEN** (P0, claimed): next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict
-2. **BOARD-REFRESH** (P1, ready): generate the board from WORK-LEDGER.json instead of hand edits
+1. **IA-012-A** (P0, returned): Claude lane: two reviews of R7 at 5f87e114c against the private brief; the server lane merges main in before the wave
+2. **JOURNEYS-GREEN** (P0, claimed): next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict
+3. **BOARD-REFRESH** (P1, ready): generate the board from WORK-LEDGER.json instead of hand edits
+4. **V1-FU-BLUEPRINT-LEGAL-OWNERSHIP** (P1, returned): Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)
+
+Blocked: IA-012-B (on IA-012-A); V1-FU-BLUEPRINT-POOL-CONTENTION (on V1-FU-BLUEPRINT-LEGAL-OWNERSHIP)
 
 Starts next when there is room (capacity now 2):
 - S0-SEC-LANE-DEPLOY (gate, P0, v1)
+- FU-GENOME-SURFACES-REVENUE (both, P0, v1)
 - SWEEP-RERUN-S2 (gate, P1, v1)
 - FU-VITEST-DECORATOR-METADATA (gate, P1, v1)
 - FU-BOOKING-PAGE-PAYMENT-METHOD (web, P1, v1)
 - RR-OWNER-RULINGS-RECORD (docs, P2, v1)
 - S0-DEPENDABOT-FREEZE (gate, P2, v1)
 - FU-ARCH-MAP-REFRESH (docs, P2, v1)
-- FU-OVERLAY-LAYER-TABLE (web, P2, v1)
 
 ## R&D before building (D-398)
 
