@@ -84,7 +84,7 @@ const OPENAI_COMPAT_PROVIDERS: ProviderSpec[] = [
   },
   {
     provider: 'google',
-    model: 'gemini-2.0-flash',
+    model: 'gemini-2.5-flash',
     expectedUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
     configureEnv: () => {
       process.env.GOOGLE_API_KEY = 'test-google-key';

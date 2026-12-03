@@ -1607,7 +1607,8 @@ export class AiController {
       body.byokAnthropic !== undefined ||
       body.byokXai !== undefined ||
       body.byokKimi !== undefined ||
-      body.byokGoogle !== undefined
+      body.byokGoogle !== undefined ||
+      body.budgetCaps !== undefined
     ) {
       await assertBusinessOwnerMember(this.prisma, businessId, req.user, BYOK_OWNER_ONLY);
     }

@@ -477,7 +477,7 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
 
         for (const { provider, model } of [
           { provider: 'google' as const, model: 'gemini-2.5-flash' },
-          { provider: 'kimi' as const, model: 'moonshot-v1-8k' },
+          { provider: 'kimi' as const, model: 'kimi-k3.1-pro' },
         ]) {
           await gateway.complete({
             businessId: 'biz_1',

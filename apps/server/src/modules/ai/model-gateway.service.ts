@@ -8,6 +8,7 @@ import {
   Optional,
   ServiceUnavailableException,
 } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'crypto';
 import OpenAI from 'openai';
@@ -210,7 +211,8 @@ export interface StreamChunk {
 export type AiUnavailableCode =
   | 'provider_not_configured'
   | 'provider_unavailable'
-  | 'budget_exceeded';
+  | 'budget_exceeded'
+  | 'byok_key_unreadable';
 
 /**
  * V1-24-KEY-KILL-SWITCHES (D-17): the reason a KEY_DISABLED refusal carries
@@ -302,6 +304,14 @@ export interface ModelStrategy {
   fallbacks: Array<{ provider: AiProvider; model: string }>;
 }
 
+/**
+ * Monthly USD spend caps set by the business owner.
+ *
+ * Semantics:
+ *   - `undefined` / omitted: no cap for that scope.
+ *   - `0` ($0 cap): "block everything" — spend (`>= 0`) immediately meets the
+ *     cap and every call in that scope is refused with `budget_exceeded`.
+ */
 export interface BudgetCaps {
   monthlyOverall?: number;
   monthlyOpenai?: number;
@@ -350,6 +360,12 @@ export interface AiPreferences {
   byokKimi?: string;
   byokGoogle?: string;
   byokNative?: string;
+  /**
+   * In-memory metadata (never persisted): providers whose stored BYOK
+   * ciphertext failed decryption. Dispatch to any listed provider fails closed
+   * with `byok_key_unreadable` instead of silently falling back to the platform key.
+   */
+  byokDecryptFailedProviders?: AiProvider[];
   budgetCaps?: BudgetCaps;
 }
 
@@ -397,14 +413,11 @@ export const SELECTABLE_PROVIDERS: AiProvider[] = ['openai', 'anthropic', 'googl
  */
 const ALL_PROVIDERS: AiProvider[] = [...SELECTABLE_PROVIDERS, 'native', 'opensource'];
 
-export const PROVIDER_DEFAULT_MODEL: Record<AiProvider, string> = {
-  openai: 'gpt-6.2-sol',
+export const PROVIDER_DEFAULT_MODEL: Partial<Record<AiProvider, string>> = {
+  openai: 'gpt-4o',
   anthropic: 'claude-sonnet-5-5',
-  xai: 'grok-4.7',
-  kimi: 'kimi-k3.1-pro',
-  google: 'gemini-3.8-flash',
-  native: 'native-llm',
-  opensource: 'llama-3.1-70b',
+  xai: 'grok-2',
+  google: 'gemini-2.5-flash',
 };
 
 const DEFAULT_PREFERENCES: AiPreferences = {
@@ -415,308 +428,246 @@ const BUDGET_NEAR_LIMIT_THRESHOLD = 0.85;
 
 // The price table and priceFor live in llm-cost.service.ts (RR-UNKNOWN-COST-NOT-ZERO):
 // one table, imported above, never a zero for an unknown model.
-
+// D-400 (OQ-P441-MODEL-LIST): only entries with dated evidence / existing documented
+// non-retired models ship as defaults here; unverified candidates stay listed in
+// MODEL_LIFECYCLE_CATALOG and TOKEN_COST_PER_1K without becoming defaults.
 export const DEFAULT_ROUTING_TABLE: Record<AiMode, Record<TaskCategory, ModelStrategy>> = {
   balanced: {
     extraction: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-haiku-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     classification: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-haiku-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     reasoning: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'content-generation': {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     summarization: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-haiku-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'tool-calling': {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     analysis: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-haiku-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'emotion-analysis': {
       primary: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-6.2-sol' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
+        { provider: 'openai', model: 'gpt-4o' },
       ],
     },
     creative: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     code: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     forecasting: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     general: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
+        { provider: 'google', model: 'gemini-2.5-flash' },
       ],
     },
   },
   premium: {
     extraction: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     classification: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     reasoning: {
-      primary: { provider: 'openai', model: 'gpt-6.2-astra' },
+      primary: { provider: 'anthropic', model: 'claude-opus-5-5' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
+        { provider: 'openai', model: 'gpt-4o' },
       ],
     },
     'content-generation': {
       primary: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-6.2-sol' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
+        { provider: 'openai', model: 'gpt-4o' },
       ],
     },
     summarization: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'tool-calling': {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     analysis: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
     'emotion-analysis': {
       primary: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-6.2-sol' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
+        { provider: 'openai', model: 'gpt-4o' },
       ],
     },
     creative: {
       primary: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-6.2-sol' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
+        { provider: 'openai', model: 'gpt-4o' },
       ],
     },
     code: {
-      primary: { provider: 'openai', model: 'gpt-6.2-astra' },
+      primary: { provider: 'anthropic', model: 'claude-opus-5-5' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
+        { provider: 'openai', model: 'gpt-4o' },
       ],
     },
     forecasting: {
-      primary: { provider: 'openai', model: 'gpt-6.2-astra' },
+      primary: { provider: 'anthropic', model: 'claude-opus-5-5' },
       fallbacks: [
-        { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
+        { provider: 'openai', model: 'gpt-4o' },
       ],
     },
     general: {
-      primary: { provider: 'openai', model: 'gpt-6.2-sol' },
+      primary: { provider: 'openai', model: 'gpt-4o' },
       fallbacks: [
         { provider: 'anthropic', model: 'claude-sonnet-5-5' },
-        { provider: 'kimi', model: 'kimi-k3.1-pro' },
       ],
     },
   },
   fast: {
     extraction: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     classification: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     reasoning: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     'content-generation': {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     summarization: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     'tool-calling': {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     analysis: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     'emotion-analysis': {
       primary: { provider: 'anthropic', model: 'claude-haiku-5-5' },
       fallbacks: [
-        { provider: 'openai', model: 'gpt-6-luna' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'openai', model: 'gpt-4o-mini' },
+        { provider: 'xai', model: 'grok-2-mini' },
       ],
     },
     creative: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     code: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     forecasting: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
     general: {
-      primary: { provider: 'openai', model: 'gpt-6-luna' },
+      primary: { provider: 'openai', model: 'gpt-4o-mini' },
       fallbacks: [
-        { provider: 'xai', model: 'grok-4.3' },
-        { provider: 'google', model: 'gemini-3.5-flash-lite' },
+        { provider: 'xai', model: 'grok-2-mini' },
+        { provider: 'anthropic', model: 'claude-haiku-5-5' },
       ],
     },
   },
 };
-
-/**
- * P441 (KEY-MODEL-REFRESH, D-342 Phase 2.1): Single canonical model-selection seam
- * shared by ModelGatewayService and KeyCortexProviderSelectionService.
- * Always resolves a non-retired model from DEFAULT_ROUTING_TABLE / PROVIDER_DEFAULT_MODEL.
- */
-export function resolveCanonicalModelSelection(params: {
-  taskCategory: TaskCategory;
-  aiMode?: AiMode;
-  explicitProvider?: AiProvider;
-  preferredProvider?: AiProvider;
-  catalog?: readonly ModelLifecycleEntry[];
-}): { provider: AiProvider; model: string } {
-  const mode: AiMode =
-    params.aiMode && params.aiMode in DEFAULT_ROUTING_TABLE ? params.aiMode : 'balanced';
-  const strategy = DEFAULT_ROUTING_TABLE[mode][params.taskCategory] ?? DEFAULT_ROUTING_TABLE[mode].general;
-  const catalog = params.catalog ?? MODEL_LIFECYCLE_CATALOG;
-  const chain = [strategy.primary, ...strategy.fallbacks];
-
-  const pickForProvider = (provider: AiProvider): { provider: AiProvider; model: string } => {
-    const fromChain = chain.find(
-      (c) => c.provider === provider && !isModelRetired(c.provider, c.model, catalog),
-    );
-    if (fromChain) return { provider: fromChain.provider, model: fromChain.model };
-    const defaultModel = PROVIDER_DEFAULT_MODEL[provider];
-    if (defaultModel && !isModelRetired(provider, defaultModel, catalog)) {
-      return { provider, model: defaultModel };
-    }
-    return { provider: strategy.primary.provider, model: strategy.primary.model };
-  };
-
-  if (params.explicitProvider && params.explicitProvider in PROVIDER_DEFAULT_MODEL) {
-    return pickForProvider(params.explicitProvider);
-  }
-  if (params.preferredProvider && params.preferredProvider in PROVIDER_DEFAULT_MODEL) {
-    return pickForProvider(params.preferredProvider);
-  }
-
-  const nonRetired = chain.find((c) => !isModelRetired(c.provider, c.model, catalog));
-  return nonRetired ?? { provider: strategy.primary.provider, model: strategy.primary.model };
-}
 
 /**
  * Anthropic removed sampling parameters (`temperature`, `top_p`, `top_k`) on
@@ -759,7 +710,10 @@ export class ModelGatewayService {
    * dropped on success and when its cooldown expires; the map is capped.
    */
   private readonly byokCircuitBreakers = new Map<string, CircuitBreakerState>();
-  private readonly preferencesCache = new Map<string, { data: AiPreferences; expiresAt: number }>();
+  private readonly preferencesCache = new Map<
+    string,
+    { data: AiPreferences; rawByok: Record<string, string>; expiresAt: number }
+  >();
   private readonly encryptionKey: Buffer;
   private readonly byokEncryptionAvailable: boolean;
   private routingTable: Record<AiMode, Record<TaskCategory, ModelStrategy>>;
@@ -781,6 +735,7 @@ export class ModelGatewayService {
     private readonly llmCost: LLMCostService,
     private readonly langfuse: LangfuseService,
     @Optional() @Inject(MODEL_LIFECYCLE_CATALOG_TOKEN) lifecycleCatalog?: readonly ModelLifecycleEntry[],
+    @Optional() @Inject(EventEmitter2) private readonly eventEmitter?: EventEmitter2,
   ) {
     this.lifecycleCatalog = lifecycleCatalog ?? MODEL_LIFECYCLE_CATALOG;
     // A MISSING KEY MUST NOT TAKE THE WHOLE SERVER DOWN.
@@ -966,6 +921,10 @@ export class ModelGatewayService {
 
     for (let i = 0; i < effectiveCandidates.length; i++) {
       const candidate = effectiveCandidates[i];
+
+      if (preferences.byokDecryptFailedProviders?.includes(candidate.provider)) {
+        throw this.byokKeyUnreadableRefusal(request.businessId, candidate.provider);
+      }
 
       if (!this.isProviderAvailable(candidate.provider, preferences)) {
         continue;
@@ -1244,6 +1203,18 @@ export class ModelGatewayService {
 
     for (let i = 0; i < effectiveCandidates.length; i++) {
       const candidate = effectiveCandidates[i];
+
+      if (preferences.byokDecryptFailedProviders?.includes(candidate.provider)) {
+        const refusal = this.byokKeyUnreadableRefusal(request.businessId, candidate.provider);
+        yield {
+          type: 'error',
+          error: refusal.message,
+          code: 'byok_key_unreadable',
+          fallbackUsed: false,
+          fallbackProvider: undefined,
+        };
+        return;
+      }
 
       if (!this.isProviderAvailable(candidate.provider, preferences)) {
         continue;
@@ -2098,8 +2069,13 @@ export class ModelGatewayService {
     const capDetail = this.isFiniteCap(budgetCaps?.monthlyOverall)
       ? ` ($${(totalSpend ?? 0).toFixed(4)} / $${budgetCaps!.monthlyOverall.toFixed(2)})`
       : '';
-    const message = `Monthly AI spend cap reached for this business${capDetail}`;
-    this.logger.warn(`[budget_exceeded] business=${businessId}: ${message}`);
+    this.logger.warn(
+      `[budget_exceeded] business=${businessId}: Monthly AI spend cap reached${capDetail}`,
+    );
+    // Keep dollar totals out of the client-facing refusal message so callers
+    // lacking ai:read cannot infer business-wide AI spend.
+    const message =
+      'Monthly AI spend cap reached for this business. Contact the business owner to review AI spend limits.';
     return new HttpException(
       {
         statusCode: HttpStatus.TOO_MANY_REQUESTS,
@@ -2109,6 +2085,34 @@ export class ModelGatewayService {
         error: 'Too Many Requests',
       },
       HttpStatus.TOO_MANY_REQUESTS,
+    );
+  }
+
+  private byokKeyUnreadableRefusal(businessId: string, provider: AiProvider): HttpException {
+    const message =
+      `Stored API key for provider "${provider}" cannot be decrypted. ` +
+      'Please ask the business owner to re-enter the key in AI settings.';
+    this.logger.error(`[byok_key_unreadable] business=${businessId} provider=${provider}`);
+    try {
+      this.eventEmitter?.emit('ai.byok.decrypt_failed', {
+        businessId,
+        provider,
+        code: 'byok_key_unreadable',
+        occurredAt: new Date().toISOString(),
+      });
+    } catch {
+      /* non-fatal event emit */
+    }
+    return new HttpException(
+      {
+        statusCode: HttpStatus.SERVICE_UNAVAILABLE,
+        code: 'byok_key_unreadable' as AiUnavailableCode,
+        service: 'ai',
+        provider,
+        message,
+        error: 'Service Unavailable',
+      },
+      HttpStatus.SERVICE_UNAVAILABLE,
     );
   }
 
@@ -2150,25 +2154,62 @@ export class ModelGatewayService {
     startOfMonth.setDate(1);
     startOfMonth.setHours(0, 0, 0, 0);
 
-    const [totalAgg, byProviderRaw] = await Promise.all([
-      this.prisma.client.aiUsageLog.aggregate({
-        where: { businessId, createdAt: { gte: startOfMonth } },
-        _sum: { estimatedCost: true },
-      }),
-      (this.prisma.client.aiUsageLog.groupBy as any)({
-        by: ['provider'],
-        where: { businessId, createdAt: { gte: startOfMonth } },
-        _sum: { estimatedCost: true },
-      }),
+    const client = this.prisma.client as unknown as {
+      aiUsageLog?: {
+        aggregate: (args: unknown) => Promise<{ _sum?: { estimatedCost?: number | null } }>;
+        groupBy: (args: unknown) => Promise<Array<{ provider: string; _sum?: { estimatedCost?: number | null } }>>;
+      };
+      lLMProviderCost?: {
+        aggregate: (args: unknown) => Promise<{ _sum?: { totalCost?: number | null } }>;
+        groupBy: (args: unknown) => Promise<Array<{ provider: string; _sum?: { totalCost?: number | null } }>>;
+      };
+    };
+
+    const [usageTotalAgg, usageByProviderRaw, costTotalAgg, costByProviderRaw] = await Promise.all([
+      client.aiUsageLog?.aggregate
+        ? client.aiUsageLog.aggregate({
+            where: { businessId, createdAt: { gte: startOfMonth } },
+            _sum: { estimatedCost: true },
+          })
+        : Promise.resolve({ _sum: { estimatedCost: 0 } }),
+      client.aiUsageLog?.groupBy
+        ? client.aiUsageLog.groupBy({
+            by: ['provider'],
+            where: { businessId, createdAt: { gte: startOfMonth } },
+            _sum: { estimatedCost: true },
+          })
+        : Promise.resolve([]),
+      client.lLMProviderCost?.aggregate
+        ? client.lLMProviderCost.aggregate({
+            where: { businessId, createdAt: { gte: startOfMonth } },
+            _sum: { totalCost: true },
+          })
+        : Promise.resolve({ _sum: { totalCost: 0 } }),
+      client.lLMProviderCost?.groupBy
+        ? client.lLMProviderCost.groupBy({
+            by: ['provider'],
+            where: { businessId, createdAt: { gte: startOfMonth } },
+            _sum: { totalCost: true },
+          })
+        : Promise.resolve([]),
     ]);
 
     const byProvider: Record<string, number> = {};
-    for (const row of byProviderRaw as any[]) {
-      byProvider[row.provider] = row._sum?.estimatedCost ?? 0;
+    for (const row of usageByProviderRaw ?? []) {
+      const val = row._sum?.estimatedCost ?? 0;
+      byProvider[row.provider] = Math.max(byProvider[row.provider] ?? 0, val);
+    }
+    for (const row of costByProviderRaw ?? []) {
+      const val = row._sum?.totalCost ?? 0;
+      byProvider[row.provider] = Math.max(byProvider[row.provider] ?? 0, val);
     }
 
+    const usageTotal = usageTotalAgg?._sum?.estimatedCost ?? 0;
+    const costTotal = costTotalAgg?._sum?.totalCost ?? 0;
+    const providerSum = Object.values(byProvider).reduce((acc, v) => acc + v, 0);
+
     return {
-      total: totalAgg._sum.estimatedCost ?? 0,
+      total: Math.max(usageTotal, costTotal, providerSum),
       byProvider,
     };
   }
@@ -3413,7 +3454,7 @@ export class ModelGatewayService {
       available: boolean;
       usingOwnKey: boolean;
       keySource: 'byok' | 'platform' | 'none';
-      defaultModel: string;
+      defaultModel: string | null;
       catalogModels: string[];
       preferred: boolean;
       reason?: string;
@@ -3439,8 +3480,9 @@ export class ModelGatewayService {
     };
 
     return SELECTABLE_PROVIDERS.map((provider) => {
-      const available = this.isProviderAvailable(provider, preferences);
-      const usingOwnKey = !!byok[provider];
+      const decryptFailed = !!preferences.byokDecryptFailedProviders?.includes(provider);
+      const available = !decryptFailed && this.isProviderAvailable(provider, preferences);
+      const usingOwnKey = !!byok[provider] || decryptFailed;
       const hasPlatformKey = this.isProviderConfigured(provider, DEFAULT_PREFERENCES);
       const keySource: 'byok' | 'platform' | 'none' = usingOwnKey
         ? 'byok'
@@ -3449,11 +3491,24 @@ export class ModelGatewayService {
           : 'none';
 
       let reason: string | undefined;
-      if (!available) {
+      if (decryptFailed) {
+        reason = 'Stored API key cannot be decrypted — business owner must re-enter the key';
+      } else if (!available) {
         reason = this.isCircuitOpen(provider, preferences)
           ? 'Temporarily unavailable after repeated failures'
           : 'No API key configured';
       }
+
+      const activeModels = getActiveModelsForProvider(provider, catalog);
+      const listedModels =
+        activeModels.length > 0
+          ? activeModels
+          : catalog
+              .filter(
+                (entry) =>
+                  entry.provider.trim().toLowerCase() === provider && entry.status !== 'retired',
+              )
+              .map((entry) => entry.modelId);
 
       return {
         provider,
@@ -3462,20 +3517,15 @@ export class ModelGatewayService {
         available,
         usingOwnKey,
         keySource,
-        defaultModel: PROVIDER_DEFAULT_MODEL[provider],
-        catalogModels: getActiveModelsForProvider(provider, catalog),
+        defaultModel: PROVIDER_DEFAULT_MODEL[provider] ?? null,
+        catalogModels: listedModels,
         preferred: preferences.preferredProvider === provider,
         reason,
       };
     });
   }
 
-  async getPreferences(businessId: string): Promise<AiPreferences> {
-    const cached = this.preferencesCache.get(businessId);
-    if (cached && cached.expiresAt > Date.now()) {
-      return cached.data;
-    }
-
+  private async readRawPreferencesRecord(businessId: string): Promise<Record<string, unknown> | null> {
     try {
       const memory = await this.prisma.client.aiMemory.findUnique({
         where: {
@@ -3486,52 +3536,89 @@ export class ModelGatewayService {
           },
         },
       });
-
       if (memory?.value) {
         const parsed = JSON.parse(memory.value);
-        const prefs: AiPreferences = { ...DEFAULT_PREFERENCES, ...parsed };
-
-        if (prefs.byokOpenai) prefs.byokOpenai = this.safeDecrypt(prefs.byokOpenai);
-        if (prefs.byokAnthropic) prefs.byokAnthropic = this.safeDecrypt(prefs.byokAnthropic);
-        if (prefs.byokXai) prefs.byokXai = this.safeDecrypt(prefs.byokXai);
-        if (prefs.byokKimi) prefs.byokKimi = this.safeDecrypt(prefs.byokKimi);
-        if (prefs.byokGoogle) prefs.byokGoogle = this.safeDecrypt(prefs.byokGoogle);
-        if (prefs.byokNative) prefs.byokNative = this.safeDecrypt(prefs.byokNative);
-
-        this.preferencesCache.set(businessId, {
-          data: prefs,
-          expiresAt: Date.now() + ModelGatewayService.PREFERENCES_TTL_MS,
-        });
-        return prefs;
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          return parsed as Record<string, unknown>;
+        }
       }
     } catch {
       /* intentionally empty */
     }
+    return null;
+  }
+
+  async getPreferences(businessId: string): Promise<AiPreferences> {
+    const cached = this.preferencesCache.get(businessId);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.data;
+    }
+
+    const parsed = await this.readRawPreferencesRecord(businessId);
+    if (parsed) {
+      const prefs: AiPreferences = { ...DEFAULT_PREFERENCES, ...(parsed as Partial<AiPreferences>) };
+      const failedProviders: AiProvider[] = [];
+      const rawByok: Record<string, string> = {};
+
+      const byokFields: ReadonlyArray<{
+        field: 'byokOpenai' | 'byokAnthropic' | 'byokXai' | 'byokKimi' | 'byokGoogle' | 'byokNative';
+        provider: AiProvider;
+      }> = [
+        { field: 'byokOpenai', provider: 'openai' },
+        { field: 'byokAnthropic', provider: 'anthropic' },
+        { field: 'byokXai', provider: 'xai' },
+        { field: 'byokKimi', provider: 'kimi' },
+        { field: 'byokGoogle', provider: 'google' },
+        { field: 'byokNative', provider: 'native' },
+      ];
+
+      for (const { field, provider } of byokFields) {
+        const raw = prefs[field];
+        if (typeof raw === 'string' && raw.length > 0) {
+          rawByok[field] = raw;
+          const outcome = this.safeDecryptWithStatus(raw);
+          prefs[field] = outcome.value;
+          if (outcome.failed) {
+            failedProviders.push(provider);
+          }
+        }
+      }
+
+      prefs.byokDecryptFailedProviders = failedProviders.length > 0 ? failedProviders : undefined;
+
+      this.preferencesCache.set(businessId, {
+        data: prefs,
+        rawByok,
+        expiresAt: Date.now() + ModelGatewayService.PREFERENCES_TTL_MS,
+      });
+      return prefs;
+    }
 
     this.preferencesCache.set(businessId, {
       data: DEFAULT_PREFERENCES,
+      rawByok: {},
       expiresAt: Date.now() + ModelGatewayService.PREFERENCES_TTL_MS,
     });
     return { ...DEFAULT_PREFERENCES };
   }
 
-  private safeDecrypt(value: string): string | undefined {
-    if (!value) return undefined;
-    if (!value.includes(':')) return value;
+  private safeDecryptWithStatus(value: string): { value: string | undefined; failed: boolean } {
+    if (!value) return { value: undefined, failed: false };
+    if (!value.includes(':')) return { value, failed: false };
     const looksEncrypted = /^[0-9a-f]{32}:[0-9a-f]{32}:[0-9a-f]+$/i.test(value);
     try {
       const decrypted = this.decryptSecret(value);
       if (looksEncrypted && !decrypted) {
-        this.logger.warn('[gateway] BYOK key failed decryption (empty result); ignoring stored ciphertext');
-        return undefined;
+        this.logger.warn('[gateway] BYOK key failed decryption (empty result); failing closed for provider');
+        return { value: undefined, failed: true };
       }
-      return decrypted || undefined;
+      return { value: decrypted || undefined, failed: false };
     } catch {
       if (looksEncrypted) {
-        this.logger.warn('[gateway] BYOK key failed decryption (key mismatch or tampered tag); ignoring stored ciphertext');
-        return undefined;
+        this.logger.warn('[gateway] BYOK key failed decryption (key mismatch or tampered tag); failing closed for provider');
+        return { value: undefined, failed: true };
       }
-      return value;
+      return { value, failed: false };
     }
   }
 
@@ -3560,14 +3647,24 @@ export class ModelGatewayService {
     }
 
     const current = await this.getPreferences(businessId);
-    const merged = { ...current, ...updates };
+    const rawExisting = this.preferencesCache.get(businessId)?.rawByok ?? {};
+    const merged: AiPreferences = { ...current, ...updates };
+    delete merged.byokDecryptFailedProviders;
 
-    if (merged.byokOpenai === '') merged.byokOpenai = undefined;
-    if (merged.byokAnthropic === '') merged.byokAnthropic = undefined;
-    if (merged.byokXai === '') merged.byokXai = undefined;
-    if (merged.byokKimi === '') merged.byokKimi = undefined;
-    if (merged.byokGoogle === '') merged.byokGoogle = undefined;
-    if (merged.byokNative === '') merged.byokNative = undefined;
+    const byokFieldNames = [
+      'byokOpenai',
+      'byokAnthropic',
+      'byokXai',
+      'byokKimi',
+      'byokGoogle',
+      'byokNative',
+    ] as const;
+
+    for (const field of byokFieldNames) {
+      if (merged[field] === '') {
+        merged[field] = undefined;
+      }
+    }
 
     const validModes: AiMode[] = ['balanced', 'premium', 'fast'];
     if (!validModes.includes(merged.aiMode)) {
@@ -3589,13 +3686,27 @@ export class ModelGatewayService {
       merged.preferredProvider = undefined;
     }
 
-    const toStore = { ...merged };
-    if (toStore.byokOpenai) toStore.byokOpenai = this.encryptSecret(toStore.byokOpenai);
-    if (toStore.byokAnthropic) toStore.byokAnthropic = this.encryptSecret(toStore.byokAnthropic);
-    if (toStore.byokXai) toStore.byokXai = this.encryptSecret(toStore.byokXai);
-    if (toStore.byokKimi) toStore.byokKimi = this.encryptSecret(toStore.byokKimi);
-    if (toStore.byokGoogle) toStore.byokGoogle = this.encryptSecret(toStore.byokGoogle);
-    if (toStore.byokNative) toStore.byokNative = this.encryptSecret(toStore.byokNative);
+    const toStore: Record<string, unknown> = { ...merged };
+    delete toStore.byokDecryptFailedProviders;
+
+    // Preserve raw stored BYOK ciphertexts verbatim when a caller does not
+    // explicitly update or clear that key, so an unrelated settings save after
+    // a failed decrypt can never erase the owner's stored key.
+    for (const field of byokFieldNames) {
+      const incoming = updates[field];
+      if (incoming === undefined) {
+        const preservedRaw = rawExisting[field];
+        if (typeof preservedRaw === 'string' && preservedRaw.length > 0) {
+          toStore[field] = preservedRaw;
+        } else {
+          delete toStore[field];
+        }
+      } else if (incoming === '') {
+        delete toStore[field];
+      } else {
+        toStore[field] = this.encryptSecret(incoming);
+      }
+    }
 
     await this.prisma.client.aiMemory.upsert({
       where: {

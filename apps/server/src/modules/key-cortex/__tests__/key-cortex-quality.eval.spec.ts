@@ -19,7 +19,6 @@ import { KeyCortexPromptContextService } from '../key-cortex-prompt-context.serv
 import { KeyCortexToolLoopService } from '../key-cortex-tool-loop.service';
 import { KeyCortexActionDetectionService } from '../key-cortex-action-detection.service';
 import { KeyCortexLegacyInsightService } from '../key-cortex-legacy-insight.service';
-import { KeyCortexProviderSelectionService } from '../key-cortex-provider-selection.service';
 import { KeyCortexStructuredOutputService } from '../key-cortex-structured-output.service';
 import { KeyCortexMoodDetectionService } from '../key-cortex-mood-detection.service';
 import { KeyCortexSuggestionService } from '../key-cortex-suggestion.service';
@@ -145,7 +144,6 @@ function createEvalService(mocks: ReturnType<typeof createMocks>) {
   const structuredOutputService = new KeyCortexStructuredOutputService();
   const moodDetectionService = new KeyCortexMoodDetectionService();
   const actionDetectionService = new KeyCortexActionDetectionService();
-  const providerSelectionService = new KeyCortexProviderSelectionService();
   const systemPromptService = new KeyCortexSystemPromptService(
     mocks.personalityService as any,
   );
@@ -204,7 +202,6 @@ function createEvalService(mocks: ReturnType<typeof createMocks>) {
     toolLoopService,
     actionDetectionService,
     legacyInsightService,
-    providerSelectionService,
     structuredOutputService,
     moodDetectionService,
     suggestionService,

@@ -69,6 +69,7 @@ export const TOKEN_COST_PER_1K: Record<string, { input: number; output: number }
   'claude-3-5-sonnet-20241022': { input: 0.003, output: 0.015 },
   'claude-3-5-haiku-20241022': { input: 0.0008, output: 0.004 },
   'gemini-2.0-flash': { input: 0.0001, output: 0.0004 },
+  'gemini-2.5-flash': { input: 0.0003, output: 0.0025 },
   'gemini-2.5-pro': { input: 0.00125, output: 0.010 },
   'grok-2': { input: 0.005, output: 0.015 },
   'grok-2-mini': { input: 0.001, output: 0.005 },

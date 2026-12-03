@@ -76,20 +76,20 @@ describe('ModelGatewayService', () => {
   });
 
   describe('Routing table resolution', () => {
-    it('returns correct strategy for balanced/extraction (gpt-6-luna primary)', () => {
+    it('returns correct strategy for balanced/extraction (gpt-4o-mini primary)', () => {
       const config = service.getRoutingConfig();
       const strategy = config.balanced.extraction;
       expect(strategy.primary.provider).toBe('openai');
-      expect(strategy.primary.model).toBe('gpt-6-luna');
+      expect(strategy.primary.model).toBe('gpt-4o-mini');
       expect(strategy.fallbacks[0].provider).toBe('anthropic');
       expect(strategy.fallbacks[0].model).toBe('claude-haiku-5-5');
     });
 
-    it('returns correct strategy for balanced/reasoning (gpt-6.2-sol primary)', () => {
+    it('returns correct strategy for balanced/reasoning (gpt-4o primary)', () => {
       const config = service.getRoutingConfig();
       const strategy = config.balanced.reasoning;
       expect(strategy.primary.provider).toBe('openai');
-      expect(strategy.primary.model).toBe('gpt-6.2-sol');
+      expect(strategy.primary.model).toBe('gpt-4o');
       expect(strategy.fallbacks[0].provider).toBe('anthropic');
       expect(strategy.fallbacks[0].model).toBe('claude-sonnet-5-5');
     });
@@ -108,9 +108,9 @@ describe('ModelGatewayService', () => {
       for (const task of tasks) {
         const strategy = config.fast[task];
         expect(strategy.primary.provider).toBe('openai');
-        expect(strategy.primary.model).toBe('gpt-6-luna');
+        expect(strategy.primary.model).toBe('gpt-4o-mini');
         expect(strategy.fallbacks[0].provider).toBe('xai');
-        expect(strategy.fallbacks[0].model).toBe('grok-4.3');
+        expect(strategy.fallbacks[0].model).toBe('grok-2-mini');
       }
     });
 
@@ -840,7 +840,7 @@ describe('ModelGatewayService', () => {
       const config = service.getRoutingConfig();
       const strategy = config.balanced.creative;
       expect(strategy.primary.provider).toBe('openai');
-      expect(strategy.primary.model).toBe('gpt-6.2-sol');
+      expect(strategy.primary.model).toBe('gpt-4o');
     });
 
     it('routes code tasks to openai in balanced mode', () => {
@@ -859,7 +859,7 @@ describe('ModelGatewayService', () => {
       (service as any).routingTableLoaded = true;
       const decision = await service.route(baseRequest({ taskCategory: 'reasoning' }));
       expect(decision.provider).toBe('openai');
-      expect(decision.model).toBe('gpt-6.2-sol');
+      expect(decision.model).toBe('gpt-4o');
       expect(decision.fallbackUsed).toBe(false);
     });
   });

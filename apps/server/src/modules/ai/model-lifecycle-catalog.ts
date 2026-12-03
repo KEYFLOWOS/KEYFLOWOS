@@ -54,31 +54,40 @@ function verified(
   });
 }
 
+function unverified(provider: AiProvider, modelId: string): ModelLifecycleEntry {
+  return Object.freeze({
+    provider,
+    modelId,
+    status: 'unverified',
+    retiresOn: null,
+    source: null,
+    checkedAt: null,
+    checkedBy: null,
+  });
+}
+
 const OPENAI_MODELS_DOC = 'https://developers.openai.com/api/docs/models';
 const OPENAI_DEPRECATIONS_DOC = 'https://developers.openai.com/api/docs/deprecations';
 const ANTHROPIC_MODELS_DOC = 'https://platform.claude.com/docs/en/models/overview';
 const ANTHROPIC_DEPRECATIONS_DOC = 'https://platform.claude.com/docs/en/about-claude/model-deprecations';
-const GOOGLE_MODELS_DOC = 'https://aistudio.google.com/docs/models';
 const GOOGLE_DEPRECATIONS_DOC = 'https://aistudio.google.com/docs/deprecations';
-const XAI_MODELS_DOC = 'https://docs.x.ai/developers/models';
 const KIMI_MODELS_DOC = 'https://platform.kimi.ai/docs/models';
-const SELF_HOSTED_DOC = 'https://github.com/KEYFLOWOS/KEYFLOWOS';
 
 export const MODEL_LIFECYCLE_CATALOG: readonly ModelLifecycleEntry[] = Object.freeze([
-  // OpenAI — active chat/reasoning, embeddings, audio
-  verified('openai', 'gpt-6.2-astra', 'active', OPENAI_MODELS_DOC),
-  verified('openai', 'gpt-6.2-sol', 'active', OPENAI_MODELS_DOC),
-  verified('openai', 'gpt-6-luna', 'active', OPENAI_MODELS_DOC),
+  // OpenAI — listed unverified candidates (D-400: listed, not defaults until dated evidence)
+  unverified('openai', 'gpt-6.2-astra'),
+  unverified('openai', 'gpt-6.2-sol'),
+  unverified('openai', 'gpt-6-luna'),
+  // OpenAI — documented embeddings, audio, and legacy chat (scheduled shutdown 2027-01-14)
   verified('openai', 'text-embedding-3-small', 'active', OPENAI_MODELS_DOC),
   verified('openai', 'text-embedding-3-large', 'active', OPENAI_MODELS_DOC),
   verified('openai', 'gpt-4o-mini-tts', 'active', OPENAI_MODELS_DOC),
   verified('openai', 'tts-1', 'active', OPENAI_MODELS_DOC),
   verified('openai', 'whisper-1', 'active', OPENAI_MODELS_DOC),
-  // OpenAI — deprecated legacy chat (scheduled shutdown 2027-01-14)
   verified('openai', 'gpt-4o', 'deprecated', OPENAI_DEPRECATIONS_DOC, '2027-01-14'),
   verified('openai', 'gpt-4o-mini', 'deprecated', OPENAI_DEPRECATIONS_DOC, '2027-01-14'),
 
-  // Anthropic — active Claude 5.5 family
+  // Anthropic — verified Claude 5.5 family (dated evidence confirmed)
   verified('anthropic', 'claude-opus-5-5', 'active', ANTHROPIC_MODELS_DOC),
   verified('anthropic', 'claude-sonnet-5-5', 'active', ANTHROPIC_MODELS_DOC),
   verified('anthropic', 'claude-haiku-5-5', 'active', ANTHROPIC_MODELS_DOC),
@@ -86,31 +95,30 @@ export const MODEL_LIFECYCLE_CATALOG: readonly ModelLifecycleEntry[] = Object.fr
   verified('anthropic', 'claude-3-5-sonnet-20241022', 'retired', ANTHROPIC_DEPRECATIONS_DOC, '2025-10-28'),
   verified('anthropic', 'claude-3-5-haiku-20241022', 'retired', ANTHROPIC_DEPRECATIONS_DOC, '2026-02-19'),
 
-  // Google (Gemini) — active Gemini 3.x family
-  verified('google', 'gemini-3.8-flash', 'active', GOOGLE_MODELS_DOC),
-  verified('google', 'gemini-3.5-flash-lite', 'active', GOOGLE_MODELS_DOC),
-  // Google (Gemini) — deprecated Gemini 2.x (auto-routed effective 2026-12-01)
-  verified('google', 'gemini-2.0-flash', 'deprecated', GOOGLE_DEPRECATIONS_DOC, '2026-12-01'),
-  verified('google', 'gemini-2.5-pro', 'deprecated', GOOGLE_DEPRECATIONS_DOC, '2026-12-01'),
+  // Google (Gemini) — listed unverified candidates (D-400: listed, not defaults)
+  unverified('google', 'gemini-3.8-flash'),
+  unverified('google', 'gemini-3.5-flash-lite'),
+  unverified('google', 'gemini-2.5-flash'),
+  // Google (Gemini) — retired Gemini 2.x (2026-12-01 retirement date has passed)
+  verified('google', 'gemini-2.0-flash', 'retired', GOOGLE_DEPRECATIONS_DOC, '2026-12-01'),
+  verified('google', 'gemini-2.5-pro', 'retired', GOOGLE_DEPRECATIONS_DOC, '2026-12-01'),
 
-  // xAI (Grok) — active Grok 4.x family
-  verified('xai', 'grok-4.7', 'active', XAI_MODELS_DOC),
-  verified('xai', 'grok-4.3', 'active', XAI_MODELS_DOC),
-  // xAI (Grok) — deprecated Grok 2 family
-  verified('xai', 'grok-2', 'deprecated', XAI_MODELS_DOC),
-  verified('xai', 'grok-2-mini', 'deprecated', XAI_MODELS_DOC),
+  // xAI (Grok) — listed unverified entries (D-400: listed, not defaults)
+  unverified('xai', 'grok-4.7'),
+  unverified('xai', 'grok-4.3'),
+  unverified('xai', 'grok-2'),
+  unverified('xai', 'grok-2-mini'),
 
-  // Moonshot (Kimi) — active K3 family
-  verified('kimi', 'kimi-k3.1-pro', 'active', KIMI_MODELS_DOC),
-  verified('kimi', 'kimi-k3', 'active', KIMI_MODELS_DOC),
-  // Moonshot (Kimi) — retired legacy moonshot-v1 family
+  // Moonshot (Kimi) — listed unverified K3 candidates (D-400) & retired legacy moonshot-v1 family
+  unverified('kimi', 'kimi-k3.1-pro'),
+  unverified('kimi', 'kimi-k3'),
   verified('kimi', 'moonshot-v1-8k', 'retired', KIMI_MODELS_DOC),
   verified('kimi', 'moonshot-v1-32k', 'retired', KIMI_MODELS_DOC),
   verified('kimi', 'moonshot-v1-128k', 'retired', KIMI_MODELS_DOC),
 
-  // Infrastructure / operator-managed self-hosted routes
-  verified('native', 'native-llm', 'active', SELF_HOSTED_DOC),
-  verified('opensource', 'llama-3.1-70b', 'active', SELF_HOSTED_DOC),
+  // Infrastructure / operator-managed self-hosted routes (D-400: listed as unverified, not defaults)
+  unverified('native', 'native-llm'),
+  unverified('opensource', 'llama-3.1-70b'),
 ]);
 
 /**

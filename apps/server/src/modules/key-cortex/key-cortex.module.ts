@@ -122,7 +122,6 @@ import { KeyCortexPromptContextService } from './key-cortex-prompt-context.servi
 import { KeyCortexToolLoopService } from './key-cortex-tool-loop.service';
 import { KeyCortexActionDetectionService } from './key-cortex-action-detection.service';
 import { KeyCortexLegacyInsightService } from './key-cortex-legacy-insight.service';
-import { KeyCortexProviderSelectionService } from './key-cortex-provider-selection.service';
 import { KeyCortexStructuredOutputService } from './key-cortex-structured-output.service';
 import { KeyCortexExpertiseLensService } from './key-cortex-expertise-lens.service';
 import { KeyCortexEthicsService } from './key-cortex-ethics.service';
@@ -327,7 +326,6 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeyCortexToolLoopService,
     KeyCortexActionDetectionService,
     KeyCortexLegacyInsightService,
-    KeyCortexProviderSelectionService,
     KeyCortexStructuredOutputService,
     KeyCortexMoodDetectionService,
     KeyCortexExpertiseLensService,
@@ -578,7 +576,6 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeyCortexToolLoopService,
     KeyCortexActionDetectionService,
     KeyCortexLegacyInsightService,
-    KeyCortexProviderSelectionService,
     KeyCortexStructuredOutputService,
     KeyCortexMoodDetectionService,
     KeyCortexExpertiseLensService,

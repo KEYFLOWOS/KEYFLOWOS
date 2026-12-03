@@ -73,6 +73,7 @@ function stubProviders(svc: ModelGatewayService) {
   const spies = {
     callOpenAi: vi.fn(async () => ({ ...OK, content: 'openai' })),
     callAnthropic: vi.fn(async () => ({ ...OK, content: 'anthropic' })),
+    callGoogle: vi.fn(async () => ({ ...OK, content: 'google' })),
     callKimi: vi.fn(async () => ({ ...OK, content: 'kimi' })),
     streamOpenAi: vi.fn(async function* (): AsyncGenerator<StreamChunk> {
       yield { type: 'content_delta', content: 'openai-stream' };
@@ -81,6 +82,11 @@ function stubProviders(svc: ModelGatewayService) {
     }),
     streamAnthropic: vi.fn(async function* (): AsyncGenerator<StreamChunk> {
       yield { type: 'content_delta', content: 'anthropic-stream' };
+      yield { type: 'usage', usage: OK.usage };
+      yield { type: 'done' };
+    }),
+    streamGoogle: vi.fn(async function* (): AsyncGenerator<StreamChunk> {
+      yield { type: 'content_delta', content: 'google-stream' };
       yield { type: 'usage', usage: OK.usage };
       yield { type: 'done' };
     }),
@@ -154,14 +160,14 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
 
   it('[R1-SEC-01] complete() and streamComplete() drop retired padded/mixed-case modelOverride and ignore whitespace-only modelOverride', async () => {
     const catalog = [
-      entry('openai', 'gpt-6.2-sol', 'retired'),
+      entry('openai', 'gpt-4o', 'retired'),
       entry('anthropic', 'claude-sonnet-5-5', 'active'),
-      entry('kimi', 'kimi-k3.1-pro', 'active'),
+      entry('google', 'gemini-2.5-flash', 'active'),
     ];
     const svc = createService(catalog);
     const { callOpenAi, callAnthropic, streamOpenAi, streamAnthropic } = stubProviders(svc);
 
-    for (const bypassAttempt of [' gpt-6.2-sol ', 'GPT-6.2-SOL']) {
+    for (const bypassAttempt of [' gpt-4o ', 'GPT-4O']) {
       const res = await svc.complete(
         baseRequest({ providerOverride: 'openai', modelOverride: bypassAttempt }),
       );
@@ -186,7 +192,7 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
 
     // Whitespace-only modelOverride is ignored and does not dispatch an empty model id
     const activeCatalog = [
-      entry('openai', 'gpt-6.2-sol', 'active'),
+      entry('openai', 'gpt-4o', 'active'),
       entry('anthropic', 'claude-sonnet-5-5', 'active'),
     ];
     const activeSvc = createService(activeCatalog);
@@ -196,7 +202,7 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
       baseRequest({ providerOverride: 'anthropic', modelOverride: '   ' }),
     );
     expect(trimmedRes.provider).toBe('openai');
-    expect(trimmedRes.model).toBe('gpt-6.2-sol');
+    expect(trimmedRes.model).toBe('gpt-4o');
     expect(trimmedRes.fallbackUsed).toBe(false);
     expect(activeSpies.callAnthropic).not.toHaveBeenCalled();
     expect(activeSpies.callOpenAi).toHaveBeenCalledTimes(1);
@@ -204,29 +210,29 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
 
   it('skips a retired non-primary fallback (index > 0) when primary fails, and route() drops retired candidates', async () => {
     const catalog = [
-      entry('openai', 'gpt-6.2-sol', 'active'),
+      entry('openai', 'gpt-4o', 'active'),
       entry('anthropic', 'claude-sonnet-5-5', 'retired'),
-      entry('kimi', 'kimi-k3.1-pro', 'active'),
+      entry('google', 'gemini-2.5-flash', 'active'),
     ];
     const svc = createService(catalog);
-    const { callOpenAi, callAnthropic, callKimi } = stubProviders(svc);
+    const { callOpenAi, callAnthropic, callGoogle } = stubProviders(svc);
     callOpenAi.mockRejectedValue(new Error('Invalid API key'));
 
     const res = await svc.complete(baseRequest({ taskCategory: 'general' }));
 
     expect(callOpenAi).toHaveBeenCalledTimes(1);
     expect(callAnthropic).not.toHaveBeenCalled();
-    expect(callKimi).toHaveBeenCalledTimes(1);
-    expect(res.provider).toBe('kimi');
-    expect(res.model).toBe('kimi-k3.1-pro');
+    expect(callGoogle).toHaveBeenCalledTimes(1);
+    expect(res.provider).toBe('google');
+    expect(res.model).toBe('gemini-2.5-flash');
     expect(res.fallbackUsed).toBe(true);
-    expect(res.fallbackProvider).toBe('kimi');
+    expect(res.fallbackProvider).toBe('google');
 
     // route() drops retired primary and marks fallbackUsed=true
     const routeCatalog = [
-      entry('openai', 'gpt-6.2-sol', 'retired'),
+      entry('openai', 'gpt-4o', 'retired'),
       entry('anthropic', 'claude-sonnet-5-5', 'active'),
-      entry('kimi', 'kimi-k3.1-pro', 'active'),
+      entry('google', 'gemini-2.5-flash', 'active'),
     ];
     const routeSvc = createService(routeCatalog);
     stubProviders(routeSvc);
@@ -239,9 +245,9 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
 
     // route() refuses with 503 provider_unavailable when every candidate is retired
     const allRetiredSvc = createService([
-      entry('openai', 'gpt-6.2-sol', 'retired'),
+      entry('openai', 'gpt-4o', 'retired'),
       entry('anthropic', 'claude-sonnet-5-5', 'retired'),
-      entry('kimi', 'kimi-k3.1-pro', 'retired'),
+      entry('google', 'gemini-2.5-flash', 'retired'),
     ]);
     stubProviders(allRetiredSvc);
     const err = await allRetiredSvc.route(baseRequest({ taskCategory: 'general' })).catch((e) => e);

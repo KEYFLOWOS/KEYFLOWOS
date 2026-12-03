@@ -6,7 +6,6 @@ import { KeyCortexPromptContextService } from '../key-cortex-prompt-context.serv
 import { KeyCortexToolLoopService } from '../key-cortex-tool-loop.service';
 import { KeyCortexActionDetectionService } from '../key-cortex-action-detection.service';
 import { KeyCortexLegacyInsightService } from '../key-cortex-legacy-insight.service';
-import { KeyCortexProviderSelectionService } from '../key-cortex-provider-selection.service';
 import { KeyCortexStructuredOutputService } from '../key-cortex-structured-output.service';
 import { KeyCortexMoodDetectionService } from '../key-cortex-mood-detection.service';
 import { KeyCortexSuggestionService } from '../key-cortex-suggestion.service';
@@ -80,7 +79,6 @@ const promptContextService = new KeyCortexPromptContextService(
 const structuredOutputService = new KeyCortexStructuredOutputService();
 const moodDetectionService = new KeyCortexMoodDetectionService();
 const actionDetectionService = new KeyCortexActionDetectionService();
-const providerSelectionService = new KeyCortexProviderSelectionService();
 const systemPromptService = new KeyCortexSystemPromptService(
   mockPersonalityService as any,
 );
@@ -138,7 +136,6 @@ function createService(): KeyCortexReasoningService {
     toolLoopService,
     actionDetectionService,
     legacyInsightService,
-    providerSelectionService,
     structuredOutputService,
     moodDetectionService,
     suggestionService,
@@ -163,7 +160,6 @@ function createServiceWithRouter(): KeyCortexReasoningService {
     toolLoopService,
     actionDetectionService,
     legacyInsightService,
-    providerSelectionService,
     structuredOutputService,
     moodDetectionService,
     suggestionService,
@@ -212,14 +208,5 @@ describe('KeyCortexReasoningService — public API delegation', () => {
   it('detectMood delegates to mood detection service', () => {
     expect(service.detectMood('URGENT: system is down')).toBe('urgent');
     expect(service.detectMood('hello')).toBe('casual');
-  });
-
-  it('selectProvider delegates to provider selection service', async () => {
-    const result = await service.selectProvider(
-      { text: 'Hello', businessId: 'b', userId: 'u' } as any,
-      {} as any,
-    );
-    expect(result.provider).toBeDefined();
-    expect(result.model).toBeDefined();
   });
 });

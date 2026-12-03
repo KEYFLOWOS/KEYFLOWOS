@@ -18,7 +18,7 @@
  *      catalogModels, and keySource without leaking key material).
  */
 import 'reflect-metadata';
-import { readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { BadRequestException, ForbiddenException, HttpException, HttpStatus } from '@nestjs/common';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -30,13 +30,13 @@ import {
 import { TOKEN_COST_PER_1K, costStatusFor, LLMCostService } from './llm-cost.service';
 import {
   ModelGatewayService,
+  PROVIDER_DEFAULT_MODEL,
   SELECTABLE_PROVIDERS,
   type AiProvider,
   type GatewayRequest,
   type StreamChunk,
 } from './model-gateway.service';
 import { LangfuseService } from './langfuse.service';
-import { KeyCortexProviderSelectionService } from '../key-cortex/key-cortex-provider-selection.service';
 import { AiController } from './ai.controller';
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}/;
@@ -97,7 +97,7 @@ function baseRequest(overrides: Partial<GatewayRequest> = {}): GatewayRequest {
   };
 }
 
-describe('P441 (KEY-MODEL-REFRESH, server half, D-342 Phase 2.1)', () => {
+describe('P441 (KEY-MODEL-REFRESH, server half, D-342 Phase 2.1 + D-400)', () => {
   let savedEnv: NodeJS.ProcessEnv;
 
   beforeEach(() => {
@@ -110,9 +110,9 @@ describe('P441 (KEY-MODEL-REFRESH, server half, D-342 Phase 2.1)', () => {
     vi.restoreAllMocks();
   });
 
-  // ── Pillar 1: Verified current model catalogue ─────────────────────────────
+  // ── Pillar 1: Verified current model catalogue (D-400) ────────────────────
 
-  it('[P441-CAT-01] RED-BEFORE: every routed default model is verified active (>= 2026-12-01, https source, priced) and legacy retired models are marked retired', () => {
+  it('[P441-CAT-01] D-400: every routed default model is non-retired and priced, Anthropic 5.5 entries have dated verification, unverified new models stay unverified and out of defaults, and past-retirement models are retired', () => {
     const { gateway } = createGateway();
     const routing = gateway.getRoutingConfig();
 
@@ -129,44 +129,61 @@ describe('P441 (KEY-MODEL-REFRESH, server half, D-342 Phase 2.1)', () => {
     for (const { provider, model } of defaultPairs.values()) {
       const entry = getModelLifecycleEntry(provider, model);
       expect(entry, `missing catalog entry for ${provider}/${model}`).toBeDefined();
-      expect(entry!.status, `${provider}/${model} must be verified active`).toBe('active');
-      expect(entry!.source, `${provider}/${model} must record official docs URL`).toMatch(HTTPS_URL_RE);
-      expect(entry!.checkedAt, `${provider}/${model} must record verified checkedAt`).toMatch(ISO_DATE_RE);
-      expect(entry!.checkedAt! >= '2026-12-01', `${provider}/${model} checkedAt stale: ${entry!.checkedAt}`).toBe(true);
-      expect(entry!.checkedBy, `${provider}/${model} must record checkedBy`).toBeTruthy();
+      expect(entry!.status, `${provider}/${model} must not be retired`).not.toBe('retired');
       expect(costStatusFor(model), `${provider}/${model} must have explicit TOKEN_COST_PER_1K price`).toBe('priced');
     }
 
-    // Legacy retired models must be explicitly retired (blocked by guard) while keeping historical prices.
+    // Verified Anthropic Claude 5.5 models carry dated source verification.
+    for (const model of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5']) {
+      const entry = getModelLifecycleEntry('anthropic', model);
+      expect(entry?.status).toBe('active');
+      expect(entry?.source).toMatch(HTTPS_URL_RE);
+      expect(entry?.checkedAt).toMatch(ISO_DATE_RE);
+      expect(entry!.checkedAt! >= '2026-12-01').toBe(true);
+      expect(entry?.checkedBy).toBeTruthy();
+    }
+
+    // Unverified new model IDs must stay 'unverified' (checkedAt: null) and absent from defaults (D-400).
+    const unverifiedNew: Array<[AiProvider, string]> = [
+      ['openai', 'gpt-6.2-astra'],
+      ['openai', 'gpt-6.2-sol'],
+      ['openai', 'gpt-6-luna'],
+      ['google', 'gemini-3.8-flash'],
+      ['google', 'gemini-3.5-flash-lite'],
+      ['xai', 'grok-4.7'],
+      ['xai', 'grok-4.3'],
+      ['kimi', 'kimi-k3.1-pro'],
+      ['kimi', 'kimi-k3'],
+    ];
+    for (const [provider, model] of unverifiedNew) {
+      const entry = getModelLifecycleEntry(provider, model);
+      expect(entry?.status, `${provider}/${model} must remain unverified until dated provider docs exist`).toBe('unverified');
+      expect(entry?.checkedAt).toBeNull();
+      expect(defaultPairs.has(`${provider}:${model}`), `unverified ${provider}/${model} must not be a default`).toBe(false);
+      expect(PROVIDER_DEFAULT_MODEL[provider]).not.toBe(model);
+    }
+
+    // Past-retirement legacy models must be explicitly retired (blocked by guard) while keeping historical prices.
     const retiredLegacy: Array<[AiProvider, string]> = [
       ['anthropic', 'claude-3-5-sonnet-20241022'],
       ['anthropic', 'claude-3-5-haiku-20241022'],
       ['kimi', 'moonshot-v1-8k'],
       ['kimi', 'moonshot-v1-32k'],
       ['kimi', 'moonshot-v1-128k'],
+      ['google', 'gemini-2.0-flash'],
+      ['google', 'gemini-2.5-pro'],
     ];
     for (const [provider, model] of retiredLegacy) {
       expect(isModelRetired(provider, model), `${provider}/${model} must be retired`).toBe(true);
       expect(Object.hasOwn(TOKEN_COST_PER_1K, model), `historical pricing kept for ${model}`).toBe(true);
+      expect(defaultPairs.has(`${provider}:${model}`)).toBe(false);
     }
 
-    // Legacy deprecated models must be marked deprecated (never unverified) and absent from default routing.
-    const deprecatedLegacy: Array<[AiProvider, string]> = [
-      ['openai', 'gpt-4o'],
-      ['openai', 'gpt-4o-mini'],
-      ['google', 'gemini-2.0-flash'],
-      ['google', 'gemini-2.5-pro'],
-      ['xai', 'grok-2'],
-      ['xai', 'grok-2-mini'],
-    ];
-    for (const [provider, model] of deprecatedLegacy) {
-      const entry = getModelLifecycleEntry(provider, model);
-      expect(entry?.status, `${provider}/${model} must be deprecated`).toBe('deprecated');
-      expect(defaultPairs.has(`${provider}:${model}`), `deprecated ${provider}/${model} must not remain in defaults`).toBe(false);
+    // Every entry stamped 'active' must have dated evidence (non-null source + checkedAt).
+    for (const entry of MODEL_LIFECYCLE_CATALOG.filter((e) => e.status === 'active')) {
+      expect(entry.source).toMatch(HTTPS_URL_RE);
+      expect(entry.checkedAt).toMatch(ISO_DATE_RE);
     }
-
-    // Zero entries left in 'unverified' limbo.
-    expect(MODEL_LIFECYCLE_CATALOG.filter((e) => e.status === 'unverified')).toEqual([]);
   });
 
   it('[P441-CAT-02] RED-BEFORE: Anthropic Claude 4.7+/5.x calls omit removed temperature parameter on both complete and stream paths', async () => {
@@ -205,40 +222,42 @@ describe('P441 (KEY-MODEL-REFRESH, server half, D-342 Phase 2.1)', () => {
 
   // ── Pillar 2: One canonical model-selection seam ───────────────────────────
 
-  it('[P441-SEAM-01] RED-BEFORE: KeyCortexProviderSelectionService holds zero hardcoded model literals and delegates to the single ModelGatewayService selection seam', async () => {
-    const src = readFileSync(
-      join(__dirname, '../key-cortex/key-cortex-provider-selection.service.ts'),
-      'utf8',
+  it('[P441-SEAM-01] dead KeyCortexProviderSelectionService is deleted and ModelGatewayService.route() is the single canonical selection seam', async () => {
+    const deadServicePath = join(
+      __dirname,
+      '../key-cortex/key-cortex-provider-selection.service.ts',
     );
-    expect(src).not.toMatch(/gpt-4o|claude-3-5|moonshot-v1|grok-2/);
+    expect(existsSync(deadServicePath)).toBe(false);
 
-    const selector = new KeyCortexProviderSelectionService();
-    const reasoningPick = await selector.selectProvider(
-      { text: 'Analyze and compare Q4 margins', businessId: 'biz_1', userId: 'u_1' } as never,
-      { aiMode: 'balanced' },
+    const { gateway, mockPrismaClient } = createGateway();
+
+    const reasoningPick = await gateway.route(baseRequest({ taskCategory: 'reasoning' }));
+    expect(isModelRetired(reasoningPick.provider, reasoningPick.model)).toBe(false);
+    expect(getModelLifecycleEntry(reasoningPick.provider, reasoningPick.model)).toBeDefined();
+
+    mockPrismaClient.aiMemory.findUnique.mockResolvedValueOnce({
+      value: JSON.stringify({ aiMode: 'fast' }),
+    });
+    const fastPick = await gateway.route(
+      baseRequest({ businessId: 'biz_fast_seam', taskCategory: 'classification' }),
     );
-    expect(getModelLifecycleEntry(reasoningPick.provider, reasoningPick.model)?.status).toBe('active');
+    expect(isModelRetired(fastPick.provider, fastPick.model)).toBe(false);
 
-    const fastPick = await selector.selectProvider(
-      { text: 'hi', businessId: 'biz_1', userId: 'u_1', stream: false } as never,
-      { aiMode: 'fast' },
-    );
-    expect(getModelLifecycleEntry(fastPick.provider, fastPick.model)?.status).toBe('active');
-
-    const explicitPick = await selector.selectProvider(
-      { text: 'hello', businessId: 'biz_1', userId: 'u_1', provider: 'anthropic' } as never,
-      { aiMode: 'balanced' },
+    const explicitPick = await gateway.route(
+      baseRequest({ providerOverride: 'anthropic', modelOverride: 'claude-sonnet-5-5' }),
     );
     expect(explicitPick.provider).toBe('anthropic');
+    expect(explicitPick.model).toBe('claude-sonnet-5-5');
     expect(getModelLifecycleEntry('anthropic', explicitPick.model)?.status).toBe('active');
-    expect(isModelRetired('anthropic', explicitPick.model)).toBe(false);
 
-    const preferredPick = await selector.selectProvider(
-      { text: 'Draft an email to our VIP clients', businessId: 'biz_1', userId: 'u_1' } as never,
-      { aiMode: 'balanced', preferredProvider: 'google' },
+    mockPrismaClient.aiMemory.findUnique.mockResolvedValueOnce({
+      value: JSON.stringify({ aiMode: 'balanced', preferredProvider: 'google' }),
+    });
+    const preferredPick = await gateway.route(
+      baseRequest({ businessId: 'biz_google_seam', taskCategory: 'content-generation' }),
     );
     expect(preferredPick.provider).toBe('google');
-    expect(getModelLifecycleEntry('google', preferredPick.model)?.status).toBe('active');
+    expect(isModelRetired('google', preferredPick.model)).toBe(false);
   });
 
   // ── Pillar 3: Hard per-business spend cap enforcement ──────────────────────
