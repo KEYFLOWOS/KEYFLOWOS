@@ -153,8 +153,10 @@ test('a merged PR the audit cannot identify, or an unreadable control room, is a
 
 // ------------------------------------------------- the CLI, over real HTTP
 
-async function fakeGitHub({ prs = [], comments = [], failClosedPage = null, failCommentsPage = null, failPr = null, createStatus = 201 } = {}) {
-  const state = { comments: [...comments], requests: [] };
+async function fakeGitHub({ prs = [], comments = [], active = [], failClosedPage = null, failCommentsPage = null, failIssue = null, failPr = null, createStatus = 201 } = {}) {
+  // The ledger: #80 holds `comments`, #273 holds `active` (V1-FU-LEDGER-273).
+  const byIssue = { 80: [...comments], 273: [...active] };
+  const state = { byIssue, requests: [], get comments() { return [...byIssue[80], ...byIssue[273]]; } };
   const byNumber = new Map(prs.map((p) => [p.number, p]));
   const server = http.createServer((req, res) => {
     let raw = '';
@@ -176,14 +178,15 @@ async function fakeGitHub({ prs = [], comments = [], failClosedPage = null, fail
         if (failPr === Number(single[1])) return send(500, { message: 'Server Error' });
         return send(200, byNumber.get(Number(single[1])));
       }
-      if (url.pathname !== '/repos/o/r/issues/80/comments') return send(404, { message: 'Not Found' });
+      const issue = url.pathname.match(/^\/repos\/o\/r\/issues\/(80|273)\/comments$/)?.[1];
+      if (!issue) return send(404, { message: 'Not Found' });
       if (req.method === 'GET') {
-        if (failCommentsPage === page) return send(502, { message: 'Bad Gateway' });
-        return send(200, state.comments.slice((page - 1) * 100, page * 100));
+        if (failCommentsPage === page || failIssue === Number(issue)) return send(502, { message: 'Bad Gateway' });
+        return send(200, byIssue[issue].slice((page - 1) * 100, page * 100));
       }
       if (createStatus !== 201) return send(createStatus, { message: 'Resource not accessible by integration' });
-      const stored = { id: 7000 + state.comments.length, body: JSON.parse(raw).body, user: BOT, html_url: 'https://example.invalid/c' };
-      state.comments.push(stored);
+      const stored = { id: 7000 + state.comments.length, body: JSON.parse(raw).body, user: BOT, html_url: `https://github.com/o/r/issues/${issue}#issuecomment-${7000 + state.comments.length}` };
+      byIssue[issue].push(stored);
       return send(201, stored);
     });
   });
@@ -224,6 +227,39 @@ test('cli: every autopilot merge recorded is exit 0, and the audit only reads', 
     assert.equal(r.json.audited, 1);
     assert.ok(gh.requests.every((q) => q.method === 'GET'));
     assert.match(r.stderr, /audited 1 autopilot merge\(s\) among 2 merged implementation PR\(s\): 1 recorded, 0 missing, 0 in conflict/);
+  } finally { await gh.close(); }
+});
+
+// ------------------------------------------------- the ledger (V1-FU-LEDGER-273)
+
+test('cli ledger: records on #80 and on #273 both count; the audit is clean', async () => {
+  const a = mergedPr(159);
+  const b = mergedPr(161);
+  const gh = await fakeGitHub({ prs: [a, b], comments: [recordComment(a, 900)], active: [recordComment(b, 901)] });
+  try {
+    const r = await cli(gh);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.equal(r.json.outcome, 'clean');
+    assert.equal(r.json.audited, 2);
+  } finally { await gh.close(); }
+});
+
+test('cli ledger: --reconcile posts a missing record to the active issue #273 only', async () => {
+  const gh = await fakeGitHub({ prs: [mergedPr(159), mergedPr(161)], comments: [recordComment(mergedPr(159), 900)] });
+  try {
+    const r = await cli(gh, ['--reconcile']);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.deepEqual(gh.posts().map((q) => q.path), ['/repos/o/r/issues/273/comments']);
+    assert.equal(gh.byIssue[80].length, 1);
+  } finally { await gh.close(); }
+});
+
+test('cli ledger: an unreadable #273 is exit 2, never a clean or missing verdict', async () => {
+  const gh = await fakeGitHub({ prs: [mergedPr(161)], comments: [recordComment(mergedPr(161), 900)], failIssue: 273 });
+  try {
+    const r = await cli(gh, ['--reconcile']);
+    assert.equal(r.status, 2, r.stdout + r.stderr);
+    assert.equal(gh.posts().length, 0);
   } finally { await gh.close(); }
 });
 

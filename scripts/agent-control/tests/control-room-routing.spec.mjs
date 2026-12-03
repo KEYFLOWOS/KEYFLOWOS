@@ -13,16 +13,16 @@
  *      on it and ignores #80.
  *   2. Every workflow: an `github.event.issue.number == N` filter and an
  *      `issue_number: N` literal (github-script) name the active control room.
- *   3. Every script outside tests and fixtures: no code binds issue 80 except
- *      the reviewed ledger references in LEDGER_80 below, each of which must
- *      still exist (the list cannot go stale and hide a new reference).
+ *   3. The ledger (V1-FU-LEDGER-273): scripts/agent-control/control-room.json
+ *      lists every control-room issue, oldest first, and is the only place a
+ *      control-room number is defined. Its last entry is the active issue.
+ *      Readers fold every listed issue; writers post to the last. No live
+ *      script binds a ledger issue number itself, and every workflow literal
+ *      (Actions cannot read the file) equals the active issue.
  *
- * LEDGER_80 is not routing. The F9 admission ledger (ChatGPT merge grants,
- * the authority fold reconcile reads, AUTO_MERGE records and their audit)
- * lives on #80 and only there; moving it is an owner ruling, not a CI fix.
- * The local Claude worker (claude-worker.ps1) polls #80 by default and
- * dispatches Claude on ChatGPT DIRECTIVEs; retargeting it would start that
- * dispatch on #273, which is also an owner ruling.
+ * This replaces the reviewed LEDGER_80 exceptions (the F9 admission ledger and
+ * the local worker reading #80 only): those references now read the ledger,
+ * so the exception list is empty and the census is stricter.
  *
  * Run: node --test scripts/agent-control/tests/control-room-routing.spec.mjs
  */
@@ -39,11 +39,7 @@ const ARCHIVED = 80;
 const WORKFLOWS = '.github/workflows';
 const AUTOPILOT = `${WORKFLOWS}/agent-control-autopilot.yml`;
 
-/** The reviewed #80 references that are the admission ledger or the local worker, not event routing. */
-const LEDGER_80 = Object.freeze([
-  { file: 'scripts/agent-control/lib/events.mjs', line: 'export const CONTROL_ISSUE = 80;' },
-  { file: 'scripts/agent-control/claude-worker.ps1', line: '[int]$IssueNumber = 80,' },
-]);
+const LEDGER_FILE = 'scripts/agent-control/control-room.json';
 
 const lf = (t) => t.replace(/\r\n/g, '\n');
 const read = (f) => lf(fs.readFileSync(f, 'utf8'));
@@ -114,16 +110,38 @@ test('every workflow routes issue events and github-script issue calls to the ac
   assert.deepEqual(wrong, [], 'a workflow still routes control-room events to the archived #80');
 });
 
-test('no live script binds issue #80 except the reviewed admission-ledger references', () => {
+test('the ledger file parses, is strictly increasing, and its last entry is the active issue', () => {
+  const doc = JSON.parse(read(LEDGER_FILE));
+  assert.ok(Array.isArray(doc.ledger) && doc.ledger.length > 0, 'a non-empty ledger');
+  for (const n of doc.ledger) assert.ok(Number.isSafeInteger(n) && n > 0, `issue ${n} is a positive integer`);
+  for (let i = 1; i < doc.ledger.length; i += 1) assert.ok(doc.ledger[i] > doc.ledger[i - 1], 'oldest first, no repeats');
+  assert.deepEqual(doc.ledger.slice(0, 2), [ARCHIVED, ACTIVE], 'the archived #80, then #273');
+  assert.equal(doc.ledger.at(-1), ACTIVE);
+  assert.equal(doc.ledger.at(-1), events.ACTIVE_CONTROL_ISSUE, 'events.mjs reads the active issue from the ledger');
+});
+
+test('events.mjs exports no CONTROL_ISSUE: the archived-only constant is gone', () => {
+  assert.equal('CONTROL_ISSUE' in events, false);
+  assert.equal('CONTROL_ISSUE' in events.default, false);
+});
+
+test('no live script binds a control-room issue number; it reads the ledger', () => {
+  const ledger = JSON.parse(read(LEDGER_FILE)).ledger;
   const found = [];
   for (const file of liveScripts()) {
-    for (const b of bindings(read(file))) if (b.n === ARCHIVED) found.push({ file, line: b.line });
+    if (file.startsWith(`${WORKFLOWS}/`)) continue;
+    for (const b of bindings(read(file))) if (ledger.includes(b.n)) found.push(`${file}:${b.at}: ${b.line}`);
   }
-  const unexpected = found.filter((f) => !LEDGER_80.some((l) => l.file === f.file && l.line === f.line));
-  assert.deepEqual(unexpected, [], 'a script routes to the archived #80; route it to #273, or obtain a ruling and list it in LEDGER_80');
-  for (const l of LEDGER_80) {
-    assert.ok(found.some((f) => f.file === l.file && f.line === l.line), `stale LEDGER_80 entry: ${l.file}: ${l.line}`);
-  }
+  assert.deepEqual(found, [], 'a script binds a control-room issue; read scripts/agent-control/control-room.json instead');
+});
+
+test('every workflow control-room literal is the active issue, the last ledger entry', () => {
+  const ledger = JSON.parse(read(LEDGER_FILE)).ledger;
+  const literals = [];
+  for (const file of workflowFiles()) for (const b of bindings(read(file))) if (ledger.includes(b.n)) literals.push({ file, ...b });
+  assert.ok(literals.length > 0, 'the census sees the workflow literals (not vacuous)');
+  const stale = literals.filter((b) => b.n !== ledger.at(-1)).map((b) => `${b.file}:${b.at}: ${b.line}`);
+  assert.deepEqual(stale, [], 'a workflow literal names a control-room issue other than the active one; update it with the ledger');
 });
 
 test('negative controls: the scan finds each way of routing to #80', () => {

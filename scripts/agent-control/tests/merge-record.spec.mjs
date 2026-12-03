@@ -301,9 +301,14 @@ test('a post that is refused, or not confirmed, is an error and never "recorded"
 
 // ------------------------------------------------- the CLI, over real HTTP
 
-/** A stand-in for the two GitHub endpoints the recorder uses. */
-async function fakeGitHub({ comments = [], failListPage = null, createStatus = 201, echo = true } = {}) {
-  const state = { comments: [...comments], requests: [] };
+/**
+ * A stand-in for the two GitHub endpoints the recorder uses. The control-room
+ * ledger is #80 (archived, holding `comments`) and #273 (active, holding
+ * `active`); `comments` reads them in that order (V1-FU-LEDGER-273).
+ */
+async function fakeGitHub({ comments = [], active = [], failListPage = null, failIssue = null, createStatus = 201, echo = true } = {}) {
+  const byIssue = { 80: [...comments], 273: [...active] };
+  const state = { byIssue, requests: [], get comments() { return [...byIssue[80], ...byIssue[273]]; } };
   const server = http.createServer((req, res) => {
     let raw = '';
     req.on('data', (d) => { raw += d; });
@@ -311,15 +316,16 @@ async function fakeGitHub({ comments = [], failListPage = null, createStatus = 2
       const url = new URL(req.url, 'http://x');
       state.requests.push({ method: req.method, path: url.pathname, page: url.searchParams.get('page'), auth: req.headers.authorization });
       const send = (status, body) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
-      if (url.pathname !== '/repos/o/r/issues/80/comments') return send(404, { message: 'Not Found' });
+      const issue = url.pathname.match(/^\/repos\/o\/r\/issues\/(80|273)\/comments$/)?.[1];
+      if (!issue) return send(404, { message: 'Not Found' });
       if (req.method === 'GET') {
         const page = Number(url.searchParams.get('page'));
-        if (failListPage === page) return send(502, { message: 'Bad Gateway' });
-        return send(200, state.comments.slice((page - 1) * 100, page * 100));
+        if (failListPage === page || failIssue === Number(issue)) return send(502, { message: 'Bad Gateway' });
+        return send(200, byIssue[issue].slice((page - 1) * 100, page * 100));
       }
       if (createStatus !== 201) return send(createStatus, { message: 'Resource not accessible by integration' });
-      const stored = { id: 7000 + state.comments.length, body: echo ? JSON.parse(raw).body : 'stored something else', user: BOT, html_url: 'https://example.invalid/c' };
-      state.comments.push(stored);
+      const stored = { id: 7000 + state.comments.length, body: echo ? JSON.parse(raw).body : 'stored something else', user: BOT, html_url: `https://github.com/o/r/issues/${issue}#issuecomment-${7000 + state.comments.length}` };
+      byIssue[issue].push(stored);
       return send(201, stored);
     });
   });
@@ -378,9 +384,58 @@ test('cli: an existing record beyond the first page of comments is found, not du
     assert.equal(r.status, 0, r.stderr);
     assert.equal(r.json.outcome, 'already_recorded');
     assert.equal(r.json.comment_id, 231);
-    assert.deepEqual(gh.requests.filter((q) => q.method === 'GET').map((q) => q.page), ['1', '2', '3']);
+    assert.deepEqual(gh.requests.filter((q) => q.method === 'GET' && q.path === '/repos/o/r/issues/80/comments').map((q) => q.page), ['1', '2', '3']);
     assert.equal(gh.posts().length, 0);
   } finally { await gh.close(); }
+});
+
+// ------------------------------------------------- the ledger (V1-FU-LEDGER-273)
+
+test('cli ledger: with no record anywhere, the record is posted once, to the active issue #273', async () => {
+  const gh = await fakeGitHub({ comments: filler(3) });
+  try {
+    const r = await cli(gh, MERGED_JSON);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.json.outcome, 'recorded');
+    assert.deepEqual(gh.posts().map((q) => q.path), ['/repos/o/r/issues/273/comments']);
+    assert.equal(gh.byIssue[80].length, 3, 'nothing is written to the archived issue');
+    assert.equal(gh.byIssue[273].length, 1);
+    assert.equal(r.json.issue, 273);
+  } finally { await gh.close(); }
+});
+
+test('cli ledger: a merge already recorded on the archived #80 is not posted again', async () => {
+  const gh = await fakeGitHub({ comments: [...filler(2), { id: 77, body: RECORD.body, user: BOT }] });
+  try {
+    const r = await cli(gh, MERGED_JSON);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.json.outcome, 'already_recorded');
+    assert.equal(r.json.comment_id, 77);
+    assert.equal(gh.posts().length, 0);
+    assert.ok(gh.requests.some((q) => q.method === 'GET' && q.path === '/repos/o/r/issues/273/comments'), 'the active issue is read too');
+  } finally { await gh.close(); }
+});
+
+test('cli ledger: a merge recorded on #273 is found there and not posted again', async () => {
+  const gh = await fakeGitHub({ active: [{ id: 88, body: RECORD.body, user: BOT }] });
+  try {
+    const r = await cli(gh, MERGED_JSON);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.json.outcome, 'already_recorded');
+    assert.equal(r.json.comment_id, 88);
+    assert.equal(gh.posts().length, 0);
+  } finally { await gh.close(); }
+});
+
+test('cli ledger: an unreadable ledger issue is status 2 and nothing is posted blind', async () => {
+  for (const failIssue of [80, 273]) {
+    const gh = await fakeGitHub({ failIssue });
+    try {
+      const r = await cli(gh, MERGED_JSON);
+      assert.equal(r.status, 2, `issue #${failIssue}: ${r.stdout}${r.stderr}`);
+      assert.equal(gh.posts().length, 0);
+    } finally { await gh.close(); }
+  }
 });
 
 test('cli: a contradictory trusted record exits 4, says why, and posts the true record exactly once', async () => {
