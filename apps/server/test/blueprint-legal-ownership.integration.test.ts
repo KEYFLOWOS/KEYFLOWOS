@@ -5,26 +5,36 @@
  *   - BLO-I1: A settings:write member sending PATCH /blueprint/businesses/:id with
  *     legalProfile.disclaimerAcceptedAt stores ordinary legalProfile fields while
  *     leaving legalProfile.disclaimerAcceptedAt unset in Postgres.
- *   - BLO-I2: POST /blueprint/businesses/:id/infer/onboarding and
- *     POST /business-genesis/businesses/:id/answers carrying disclaimerAcceptedAt
- *     or "legalProfile.disclaimerAcceptedAt" strip the server-owned field.
- *   - BLO-I3: After a settings:write member attempts those spoofed writes, owner
+ *   - BLO-I2: POST /blueprint/businesses/:id/infer/onboarding strips
+ *     disclaimerAcceptedAt and "legalProfile.disclaimerAcceptedAt";
+ *     POST /business-genesis/businesses/:id/answers strips client-supplied
+ *     timestamp/actor values AND routes acceptance through the single server
+ *     writer, stamping server time and recording the authenticated actor's
+ *     legal_disclaimer_accepted activity row.
+ *   - BLO-I3: After a settings:write member attempts a spoofed PATCH, owner
  *     completion via POST /onboarding-concierge/businesses/:id/complete still
  *     records a server-generated disclaimerAcceptedAt AND a matching
  *     legal_disclaimer_accepted TeamActivityLog row attributed to the owner.
- *   - BLO-I4: Even when legalProfile.disclaimerAcceptedAt is pre-populated in
+ *   - BLO-I4: When legalProfile.disclaimerAcceptedAt is pre-populated in
  *     Postgres with NO legal_disclaimer_accepted activity row (pre-fix drift),
- *     owner completion does NOT return early — it records the owner's acceptance
- *     and activity row; conversely, when BOTH the field AND activity row already
- *     exist, completion does not duplicate the activity row.
+ *     owner completion PRESERVES the stored timestamp verbatim (RND-G: never
+ *     overwrites stored value) and adds ONLY the missing activity row;
+ *     conversely, when BOTH already exist, completion neither overwrites nor
+ *     duplicates the activity row.
+ *   - BLO-I5: Accepting the disclaimer via POST /business-genesis/businesses/:id/answers
+ *     before onboarding completion (or on an already-completed business lacking an
+ *     acceptance) stamps server time, attributes the authenticated member, lifts
+ *     legal readiness, unblocks GenesisDocumentPackService.generatePack, and is
+ *     never overwritten or duplicated by repeat genesis calls or onboarding completion.
  *
- * Fixtures: prefix `v92y_` (registered in test/helpers/fixture-prefixes.json),
+ * Fixtures: prefix `v93b_` (registered in test/helpers/fixture-prefixes.json;
+ * updated from `v92y_` in R2 per review #273#7377283717 after main claimed `v92y_`),
  * hard-deleted by raw SQL in beforeAll and afterAll.
  */
 import 'reflect-metadata';
 import path from 'path';
 import { config as loadEnv } from 'dotenv';
-import { type INestApplication } from '@nestjs/common';
+import { ForbiddenException, type INestApplication } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
@@ -35,7 +45,7 @@ vi.setConfig({ testTimeout: 30_000, hookTimeout: 120_000 });
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
-const P = 'v92y_';
+const P = 'v93b_';
 const ID = {
   owner: `${P}owner`,
   settingsWriter: `${P}writer`,
@@ -44,11 +54,14 @@ const ID = {
   bizComplete: `${P}bizComplete`,
   bizDrift: `${P}bizDrift`,
   bizAlready: `${P}bizAlready`,
+  bizGenesisPre: `${P}bizGenPre`,
+  bizDoneNoDisc: `${P}bizDoneNoD`,
 };
 
 describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', () => {
   let db: typeof import('@keyflow/db').db;
   let app: INestApplication;
+  let documentPackService: import('../src/modules/business-genesis/genesis-document-pack.service').GenesisDocumentPackService;
   let currentUser: { id: string; role: string } = { id: ID.owner, role: 'USER' };
   let runWithTenant: typeof import('../src/core/tenant/tenant-context').runWithTenant;
 
@@ -72,7 +85,10 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
     }
   }
 
-  async function createTestBusiness(id: string) {
+  async function createTestBusiness(
+    id: string,
+    overrides: { onboardingComplete?: boolean; onboardingCompletedAt?: Date | null } = {},
+  ) {
     await db.business.create({
       data: {
         id,
@@ -82,8 +98,8 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
         currency: 'TTD',
         timezone: 'America/Port_of_Spain',
         country: 'TT',
-        onboardingComplete: false,
-        onboardingCompletedAt: null,
+        onboardingComplete: overrides.onboardingComplete ?? false,
+        onboardingCompletedAt: overrides.onboardingCompletedAt ?? null,
       },
     });
     await db.membership.createMany({
@@ -153,6 +169,8 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
     const { GenesisMarketStrategyService } = await import(
       '../src/modules/business-genesis/genesis-market-strategy.service'
     );
+    const { DocumentsService } = await import('../src/modules/documents/documents.service');
+    const { GovernanceService } = await import('../src/modules/governance/governance.service');
     const { OnboardingConciergeController } = await import(
       '../src/modules/onboarding-concierge/onboarding-concierge.controller'
     );
@@ -177,9 +195,20 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
       ],
     });
 
-    for (const bizId of [ID.bizPatch, ID.bizInfer, ID.bizComplete, ID.bizDrift, ID.bizAlready]) {
+    for (const bizId of [
+      ID.bizPatch,
+      ID.bizInfer,
+      ID.bizComplete,
+      ID.bizDrift,
+      ID.bizAlready,
+      ID.bizGenesisPre,
+    ]) {
       await createTestBusiness(bizId);
     }
+    await createTestBusiness(ID.bizDoneNoDisc, {
+      onboardingComplete: true,
+      onboardingCompletedAt: new Date('2026-10-01T00:00:00.000Z'),
+    });
 
     const prismaWrapper = { client: db };
     const moduleRef = await Test.createTestingModule({
@@ -217,10 +246,23 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
         { provide: GenomeModuleReadinessService, useValue: { computeReadiness: vi.fn(async () => undefined) } },
         { provide: KeyGenomeBackfillService, useValue: { backfill: vi.fn(async () => undefined) } },
         { provide: ModelGatewayService, useValue: {} },
+        {
+          provide: DocumentsService,
+          useValue: {
+            generateDocument: vi.fn(async (_bizId: string, opts: { documentTypeSlug: string; title: string }) => ({
+              id: `${P}doc_${opts.documentTypeSlug}`,
+              title: opts.title,
+              documentTypeSlug: opts.documentTypeSlug,
+              status: 'DRAFT',
+              createdAt: new Date(),
+            })),
+          },
+        },
+        { provide: GovernanceService, useValue: { recordDecision: vi.fn(async () => undefined) } },
         GenesisProjectionService,
         GenesisReadinessScorer,
         { provide: GenesisActionPlanBuilder, useValue: { build: vi.fn(() => ({})) } },
-        { provide: GenesisDocumentPackService, useValue: { generatePack: vi.fn(), getPack: vi.fn() } },
+        GenesisDocumentPackService,
         { provide: GenesisRiskRegisterService, useValue: { generateRisks: vi.fn() } },
         { provide: GenesisMarketStrategyService, useValue: {} },
         { provide: AiUsageService, useValue: {} },
@@ -245,6 +287,7 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
       })
       .compile();
 
+    documentPackService = moduleRef.get(GenesisDocumentPackService);
     app = moduleRef.createNestApplication();
     app.use(
       (
@@ -288,7 +331,7 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
     expect(legal.disclaimerAcceptedBy).toBeUndefined();
   });
 
-  it('BLO-I2: infer/onboarding and business-genesis/answers strip disclaimerAcceptedAt and legalProfile.disclaimerAcceptedAt', async () => {
+  it('BLO-I2: infer/onboarding strips disclaimerAcceptedAt; business-genesis/answers strips spoofed timestamp/actor and records server-stamped acceptance + activity row', async () => {
     currentUser = { id: ID.settingsWriter, role: 'USER' };
 
     const inferRes = await request(app.getHttpServer())
@@ -302,6 +345,11 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
       });
     expect(inferRes.status).toBe(201);
 
+    const afterInfer = await db.businessBlueprint.findUniqueOrThrow({ where: { businessId: ID.bizInfer } });
+    const legalAfterInfer = afterInfer.legalProfile as Record<string, unknown>;
+    expect(legalAfterInfer.hasPhysicalLocation).toBe(true);
+    expect(legalAfterInfer.disclaimerAcceptedAt).toBeUndefined();
+
     const genesisRes = await request(app.getHttpServer())
       .post(`/business-genesis/businesses/${ID.bizInfer}/answers`)
       .send({
@@ -309,6 +357,7 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
           regulatedIndustry: false,
           disclaimerAcceptedAt: '2020-04-04T00:00:00.000Z',
           'legalProfile.disclaimerAcceptedAt': '2020-05-05T00:00:00.000Z',
+          'legalProfile.disclaimerAcceptedBy': 'usr_spoofed',
         },
       });
     expect(genesisRes.status).toBe(201);
@@ -317,7 +366,17 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
     const legal = row.legalProfile as Record<string, unknown>;
     expect(legal.hasPhysicalLocation).toBe(true);
     expect(legal.regulatedIndustry).toBe(false);
-    expect(legal.disclaimerAcceptedAt).toBeUndefined();
+    expect(typeof legal.disclaimerAcceptedAt).toBe('string');
+    expect(legal.disclaimerAcceptedAt).not.toBe('2020-04-04T00:00:00.000Z');
+    expect(legal.disclaimerAcceptedAt).not.toBe('2020-05-05T00:00:00.000Z');
+    expect(legal.disclaimerAcceptedBy).toBeUndefined();
+
+    const logs = await db.teamActivityLog.findMany({
+      where: { businessId: ID.bizInfer, action: 'legal_disclaimer_accepted' },
+    });
+    expect(logs).toHaveLength(1);
+    expect(logs[0].userId).toBe(ID.settingsWriter);
+    expect(logs[0].meta).toMatchObject({ disclaimerAcceptedAt: legal.disclaimerAcceptedAt });
   });
 
   it('BLO-I3: owner onboarding completion after a settings:write spoof attempt still records disclaimerAcceptedAt and owner legal_disclaimer_accepted activity row', async () => {
@@ -347,13 +406,14 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
     expect(logs[0].meta).toMatchObject({ disclaimerAcceptedAt: acceptedAt });
   });
 
-  it('BLO-I4: pre-existing blueprint disclaimerAcceptedAt without a legal_disclaimer_accepted activity row does NOT block owner completion from recording acceptance, whereas having both skips duplication', async () => {
-    // Seed blueprint with a legacy/spoofed disclaimerAcceptedAt directly in Postgres and NO activity row
+  it('BLO-I4: pre-existing blueprint disclaimerAcceptedAt without a legal_disclaimer_accepted activity row preserves the stored timestamp verbatim and adds only the missing activity row, whereas having both skips duplication', async () => {
+    // Seed blueprint with an existing disclaimerAcceptedAt in Postgres and NO activity row
+    const legacyTimestamp = '2018-06-01T00:00:00.000Z';
     await db.businessBlueprint.create({
       data: {
         id: `${P}bp_drift`,
         businessId: ID.bizDrift,
-        legalProfile: { disclaimerAcceptedAt: '2018-06-01T00:00:00.000Z', country: 'TT' },
+        legalProfile: { disclaimerAcceptedAt: legacyTimestamp, country: 'TT' },
       },
     });
 
@@ -365,8 +425,8 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
 
     const driftRow = await db.businessBlueprint.findUniqueOrThrow({ where: { businessId: ID.bizDrift } });
     const driftAccepted = (driftRow.legalProfile as Record<string, unknown>).disclaimerAcceptedAt;
-    expect(typeof driftAccepted).toBe('string');
-    expect(driftAccepted).not.toBe('2018-06-01T00:00:00.000Z');
+    // RND-G: stored acceptance timestamp is never overwritten; only the missing activity row is backfilled
+    expect(driftAccepted).toBe(legacyTimestamp);
     expect((driftRow.legalProfile as Record<string, unknown>).country).toBe('TT');
 
     const driftLogs = await db.teamActivityLog.findMany({
@@ -374,7 +434,7 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
     });
     expect(driftLogs).toHaveLength(1);
     expect(driftLogs[0].userId).toBe(ID.owner);
-    expect(driftLogs[0].meta).toMatchObject({ disclaimerAcceptedAt: driftAccepted });
+    expect(driftLogs[0].meta).toMatchObject({ disclaimerAcceptedAt: legacyTimestamp });
 
     // Contrast: bizAlready has BOTH the field AND a legal_disclaimer_accepted activity row
     const existingTimestamp = '2026-11-01T10:00:00.000Z';
@@ -410,5 +470,87 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
       where: { businessId: ID.bizAlready, action: 'legal_disclaimer_accepted' },
     });
     expect(alreadyLogs).toHaveLength(1);
+  });
+
+  it('BLO-I5: genesis answers acceptance works before onboarding completion and on already-completed businesses, unblocks document pack, lifts legal readiness, and is preserved without duplication', async () => {
+    // 1. Before acceptance: document pack refuses with ForbiddenException
+    await expect(documentPackService.generatePack(ID.bizGenesisPre)).rejects.toThrow(ForbiddenException);
+
+    // 2. Member accepts disclaimer on the genesis answers route before onboarding completion
+    currentUser = { id: ID.settingsWriter, role: 'USER' };
+    const preAcceptRes = await request(app.getHttpServer())
+      .post(`/business-genesis/businesses/${ID.bizGenesisPre}/answers`)
+      .send({
+        answers: {
+          'legalProfile.disclaimerAcceptedAt': '2019-07-07T00:00:00.000Z',
+        },
+      });
+    expect(preAcceptRes.status).toBe(201);
+    const body = preAcceptRes.body as {
+      blueprint: { legalProfile?: { disclaimerAcceptedAt?: string } };
+      readiness: { legal: number };
+    };
+    const recordedAt = body.blueprint.legalProfile?.disclaimerAcceptedAt;
+    expect(typeof recordedAt).toBe('string');
+    expect(recordedAt).not.toBe('2019-07-07T00:00:00.000Z');
+    expect(body.readiness.legal).toBeGreaterThan(0);
+
+    // 3. Document pack now passes the disclaimer check before onboarding completion
+    await expect(documentPackService.generatePack(ID.bizGenesisPre)).resolves.toMatchObject({
+      generated: expect.any(Array),
+      missing: expect.any(Array),
+    });
+
+    // 4. Repeat genesis acceptance with a different client timestamp preserves stored value & does not duplicate activity
+    const repeatRes = await request(app.getHttpServer())
+      .post(`/business-genesis/businesses/${ID.bizGenesisPre}/answers`)
+      .send({
+        answers: {
+          'legalProfile.disclaimerAcceptedAt': '2021-01-01T00:00:00.000Z',
+        },
+      });
+    expect(repeatRes.status).toBe(201);
+
+    // 5. Subsequent owner onboarding completion preserves the genesis timestamp & does not duplicate activity
+    currentUser = { id: ID.owner, role: 'USER' };
+    const completeRes = await request(app.getHttpServer())
+      .post(`/onboarding-concierge/businesses/${ID.bizGenesisPre}/complete`)
+      .send({});
+    expect(completeRes.status).toBe(201);
+
+    const preRow = await db.businessBlueprint.findUniqueOrThrow({ where: { businessId: ID.bizGenesisPre } });
+    expect((preRow.legalProfile as Record<string, unknown>).disclaimerAcceptedAt).toBe(recordedAt);
+    const preLogs = await db.teamActivityLog.findMany({
+      where: { businessId: ID.bizGenesisPre, action: 'legal_disclaimer_accepted' },
+    });
+    expect(preLogs).toHaveLength(1);
+    expect(preLogs[0].userId).toBe(ID.settingsWriter);
+    expect(preLogs[0].meta).toMatchObject({ disclaimerAcceptedAt: recordedAt });
+
+    // 6. Business already completed without a recorded acceptance: document pack refuses until genesis answers accepts
+    await expect(documentPackService.generatePack(ID.bizDoneNoDisc)).rejects.toThrow(ForbiddenException);
+    currentUser = { id: ID.settingsWriter, role: 'USER' };
+    const postDoneRes = await request(app.getHttpServer())
+      .post(`/business-genesis/businesses/${ID.bizDoneNoDisc}/answers`)
+      .send({
+        answers: {
+          'legalProfile.disclaimerAcceptedAt': '2018-01-01T00:00:00.000Z',
+        },
+      });
+    expect(postDoneRes.status).toBe(201);
+    const doneRow = await db.businessBlueprint.findUniqueOrThrow({ where: { businessId: ID.bizDoneNoDisc } });
+    const doneAcceptedAt = (doneRow.legalProfile as Record<string, unknown>).disclaimerAcceptedAt;
+    expect(typeof doneAcceptedAt).toBe('string');
+    expect(doneAcceptedAt).not.toBe('2018-01-01T00:00:00.000Z');
+    await expect(documentPackService.generatePack(ID.bizDoneNoDisc)).resolves.toMatchObject({
+      generated: expect.any(Array),
+      missing: expect.any(Array),
+    });
+    const doneLogs = await db.teamActivityLog.findMany({
+      where: { businessId: ID.bizDoneNoDisc, action: 'legal_disclaimer_accepted' },
+    });
+    expect(doneLogs).toHaveLength(1);
+    expect(doneLogs[0].userId).toBe(ID.settingsWriter);
+    expect(doneLogs[0].meta).toMatchObject({ disclaimerAcceptedAt: doneAcceptedAt });
   });
 });

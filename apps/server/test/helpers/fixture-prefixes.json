@@ -1832,9 +1832,9 @@
       "packet": "V1-92 (V1-INVOICE-SHARE-DOORS, FU-L-062, journey E7 receipt link)"
     },
     {
-      "prefix": "v93a_",
+      "prefix": "v93b_",
       "owner": "apps/server/test/blueprint-legal-ownership.integration.test.ts",
-      "packet": "V1-92 (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP)"
+      "packet": "V1-93 (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP)"
     }
   ],
   "pendingRenames": [],

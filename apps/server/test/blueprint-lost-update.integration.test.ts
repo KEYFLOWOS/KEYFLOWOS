@@ -86,6 +86,8 @@ const ID = {
   owner: `${P}owner`,
   mirrorFirst: `${P}mirror1st`,
   callerFirst: `${P}caller1st`,
+  disclaimerMirrorFirst: `${P}discMir1st`,
+  disclaimerCallerFirst: `${P}discCal1st`,
   sameSection: `${P}samesec`,
   openTx: `${P}opentx`,
   rolledBack: `${P}rollback`,
@@ -243,13 +245,26 @@ function writerInTransaction(businessId: string, patch: Parameters<BlueprintServ
 }
 
 /** Server-owned disclaimer writer inside its caller's $transaction (V1-FU-BLUEPRINT-LEGAL-OWNERSHIP). */
-function disclaimerWriterInTransaction(businessId: string, acceptedAt: string) {
+function disclaimerWriterInTransaction(businessId: string, actorId = ID.owner) {
   let announce: (pid: number) => void = () => undefined;
   const pid = new Promise<number>((resolve) => { announce = resolve; });
-  const done = db.$transaction(async (tx) => {
-    announce(await backendPid(tx));
-    await service.recordLegalDisclaimerAccepted(businessId, tx, acceptedAt);
-  }, TX_OPTIONS);
+  const done = (async () => {
+    const record = service.recordLegalDisclaimerAccepted as unknown as (
+      bizId: string,
+      options: { actorId: string; tx?: unknown; deferAfterCommit?: boolean },
+    ) => Promise<{
+      disclaimerAcceptedAt: string;
+      activityRecorded: boolean;
+      blueprintUpdated: boolean;
+      runAfterCommit?: () => Promise<void>;
+    }>;
+    const res = await db.$transaction(async (tx) => {
+      announce(await backendPid(tx));
+      return record.call(service, businessId, { actorId, tx, deferAfterCommit: true });
+    }, TX_OPTIONS);
+    if (res?.runAfterCommit) await res.runAfterCommit();
+    return res;
+  })();
   done.catch(() => undefined);
   return { pid, done };
 }
@@ -318,12 +333,12 @@ afterAll(async () => {
 });
 
 describe('BLU-01: the profile mirror writes first, then a writer inside a caller transaction', () => {
-  it("both are stored: the mirror's tagline in identity and the caller's legal disclaimer acceptance", async () => {
+  it("both are stored: the mirror's tagline in identity and the caller's legalProfile patch via updateBlueprint(tx)", async () => {
     const businessId = ID.mirrorFirst;
     await seededBusiness(businessId);
 
     let mirror: Promise<unknown> | undefined;
-    let caller: ReturnType<typeof disclaimerWriterInTransaction> | undefined;
+    let caller: ReturnType<typeof writerInTransaction> | undefined;
     let mirrorWait: Waiter | undefined;
     let callerWait: Waiter | undefined;
     let holder = 0;
@@ -334,7 +349,7 @@ describe('BLU-01: the profile mirror writes first, then a writer inside a caller
       mirror.catch(() => undefined);
       mirrorWait = await waitForNewWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [], "the mirror's write");
 
-      caller = disclaimerWriterInTransaction(businessId, ACCEPTED_AT);
+      caller = writerInTransaction(businessId, { legalProfile: { hasPhysicalLocation: true } });
       callerWait = await waitForBackendBlocked(await caller.pid, "the caller transaction's write", BLUEPRINT_WRITE_WAIT);
     });
 
@@ -349,26 +364,26 @@ describe('BLU-01: the profile mirror writes first, then a writer inside a caller
     const row = await stored(businessId);
     expect({ identity: row.identity, legalProfile: row.legalProfile }).toEqual({
       identity: { name: `${businessId} name`, tagline: 'Fresh daily' },
-      legalProfile: { disclaimerAcceptedAt: ACCEPTED_AT },
+      legalProfile: { hasPhysicalLocation: true },
     });
     await expectDerivedColumnsMatchSections(businessId);
   });
 });
 
 describe('BLU-02: a caller transaction writes and commits first, then the profile mirror', () => {
-  it("both are stored: the recorded legal disclaimer acceptance survives the mirror's write", async () => {
+  it("both are stored: the caller's legalProfile patch via updateBlueprint(tx) survives the mirror's write", async () => {
     const businessId = ID.callerFirst;
     await seededBusiness(businessId);
 
     let mirror: Promise<unknown> | undefined;
-    let caller: ReturnType<typeof disclaimerWriterInTransaction> | undefined;
+    let caller: ReturnType<typeof writerInTransaction> | undefined;
     let mirrorWait: Waiter | undefined;
     let callerWait: Waiter | undefined;
     let callerPid = 0;
     let holder = 0;
     await holdingBlueprintRow(businessId, async (holderPid) => {
       holder = holderPid;
-      caller = disclaimerWriterInTransaction(businessId, ACCEPTED_AT);
+      caller = writerInTransaction(businessId, { legalProfile: { hasPhysicalLocation: true } });
       callerPid = await caller.pid;
       callerWait = await waitForBackendBlocked(callerPid, "the caller transaction's write", BLUEPRINT_WRITE_WAIT);
 
@@ -386,7 +401,83 @@ describe('BLU-02: a caller transaction writes and commits first, then the profil
     const row = await stored(businessId);
     expect({ identity: row.identity, legalProfile: row.legalProfile }).toEqual({
       identity: { name: `${businessId} name`, tagline: 'Fresh daily' },
-      legalProfile: { disclaimerAcceptedAt: ACCEPTED_AT },
+      legalProfile: { hasPhysicalLocation: true },
+    });
+    await expectDerivedColumnsMatchSections(businessId);
+  });
+});
+
+describe('BLU-08: profile mirror writes first, then server-owned recordLegalDisclaimerAccepted inside a caller transaction', () => {
+  it("both are stored: the mirror's tagline and the server-stamped disclaimer acceptance + activity row", async () => {
+    const businessId = ID.disclaimerMirrorFirst;
+    await seededBusiness(businessId);
+
+    let mirror: Promise<unknown> | undefined;
+    let caller: ReturnType<typeof disclaimerWriterInTransaction> | undefined;
+    let mirrorWait: Waiter | undefined;
+    let callerWait: Waiter | undefined;
+    let holder = 0;
+    await holdingBlueprintRow(businessId, async (holderPid) => {
+      holder = holderPid;
+      mirror = service.inferFromOnboarding(businessId, { tagline: 'Fresh daily' });
+      mirror.catch(() => undefined);
+      mirrorWait = await waitForNewWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [], "the mirror's write");
+
+      caller = disclaimerWriterInTransaction(businessId);
+      callerWait = await waitForBackendBlocked(await caller.pid, "the disclaimer transaction's write", BLUEPRINT_WRITE_WAIT);
+    });
+
+    expect(mirrorWait!.blockedBy).toContain(holder);
+    expect(callerWait!.blockedBy).toContain(mirrorWait!.pid);
+    expect([await outcome(mirror!), await outcome(caller!.done)]).toEqual(['written', 'written']);
+
+    const recorded = await caller!.done;
+    const row = await stored(businessId);
+    expect({ identity: row.identity, legalProfile: row.legalProfile }).toEqual({
+      identity: { name: `${businessId} name`, tagline: 'Fresh daily' },
+      legalProfile: { disclaimerAcceptedAt: recorded.disclaimerAcceptedAt },
+    });
+    const logs = await db.teamActivityLog.findMany({
+      where: { businessId, action: 'legal_disclaimer_accepted' },
+    });
+    expect(logs).toHaveLength(1);
+    expect(logs[0].userId).toBe(ID.owner);
+    expect(logs[0].meta).toMatchObject({ disclaimerAcceptedAt: recorded.disclaimerAcceptedAt });
+    await expectDerivedColumnsMatchSections(businessId);
+  });
+});
+
+describe('BLU-09: server-owned recordLegalDisclaimerAccepted commits first, then the profile mirror', () => {
+  it("both are stored: the server-stamped disclaimer acceptance survives the mirror's write", async () => {
+    const businessId = ID.disclaimerCallerFirst;
+    await seededBusiness(businessId);
+
+    let mirror: Promise<unknown> | undefined;
+    let caller: ReturnType<typeof disclaimerWriterInTransaction> | undefined;
+    let mirrorWait: Waiter | undefined;
+    let callerWait: Waiter | undefined;
+    let callerPid = 0;
+    let holder = 0;
+    await holdingBlueprintRow(businessId, async (holderPid) => {
+      holder = holderPid;
+      caller = disclaimerWriterInTransaction(businessId);
+      callerPid = await caller.pid;
+      callerWait = await waitForBackendBlocked(callerPid, "the disclaimer transaction's write", BLUEPRINT_WRITE_WAIT);
+
+      mirror = service.inferFromOnboarding(businessId, { tagline: 'Fresh daily' });
+      mirror.catch(() => undefined);
+      mirrorWait = await waitForNewWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [callerPid], "the mirror's write");
+    });
+
+    expect(callerWait!.blockedBy).toContain(holder);
+    expect(mirrorWait!.blockedBy).toContain(callerPid);
+    expect([await outcome(caller!.done), await outcome(mirror!)]).toEqual(['written', 'written']);
+
+    const recorded = await caller!.done;
+    const row = await stored(businessId);
+    expect({ identity: row.identity, legalProfile: row.legalProfile }).toEqual({
+      identity: { name: `${businessId} name`, tagline: 'Fresh daily' },
+      legalProfile: { disclaimerAcceptedAt: recorded.disclaimerAcceptedAt },
     });
     await expectDerivedColumnsMatchSections(businessId);
   });
@@ -558,7 +649,7 @@ describe('BLU-07: one writer alone stores what it stored before', () => {
     goals: { northStar: 'Weekly repeat orders' },
     customerModel: { segments: ['offices'], painPoints: ['late delivery'] },
     founderProfile: { founderName: 'A. Baker', skills: ['baking'] },
-    legalProfile: { disclaimerAcceptedAt: ACCEPTED_AT },
+    legalProfile: { hasPhysicalLocation: true },
     readinessScore: 140,
   };
   const SECOND_PATCH = {
@@ -616,7 +707,7 @@ describe('BLU-07: one writer alone stores what it stored before', () => {
     workflowModel: {},
     aiPreferences: {},
     founderProfile: { skills: ['baking'], founderName: 'A. Baker' },
-    legalProfile: {},
+    legalProfile: { hasPhysicalLocation: true },
     registrationProfile: {},
     taxProfile: {},
     ownershipProfile: {},
@@ -646,21 +737,18 @@ describe('BLU-07: one writer alone stores what it stored before', () => {
     constitutionGeneratedAt: null,
   };
   const PINNED_FIRST_EVENTS = [{ businessId: ID.single, previousIntegrity: 0, currentIntegrity: 22, genomeStage: 'CONCEPT', executiveReadinessScore: 10 }];
-  // V1-FU-BLUEPRINT-LEGAL-OWNERSHIP: updateBlueprint strips server-owned
-  // legalProfile.disclaimerAcceptedAt from FIRST_PATCH, so no spoofed legal
-  // GenomeFact is created on write 1 (16 facts instead of 17; legal DNA stays 0).
   const PINNED_SECOND: Record<string, unknown> = {
     ...PINNED_FIRST,
     identity: { name: `${ID.single} name`, mission: 'Bread for the whole town', tagline: 'Fresh daily', industry: 'Bakery' },
     marketProfile: { marketCategory: 'bakery', targetGeography: 'Trinidad' },
     readinessScore: 55,
     confidenceScores: { brand: 25, goals: 25, identity: 67, financials: 25, taxProfile: 0, constraints: 0, riskProfile: 0, salesSystem: 0, intelligence: 0, legalProfile: 0, aiPreferences: 0, customerModel: 100, marketProfile: 67, workflowModel: 0, founderProfile: 50, operatingModel: 80, documentProfile: 0, marketingSystem: 0, executionRoadmap: 0, operationsSystem: 0, ownershipProfile: 0, complianceProfile: 0, offerArchitecture: 0, projectionProfile: 0, registrationProfile: 0 },
-    genomeIntegrity: 24,
-    genomeDnaScores: { risk: 0, legal: 0, sales: 0, growth: 0, market: 71, vision: 71, founder: 71, business: 71, financial: 14, marketing: 0, operations: 0, technology: 0 },
-    genomeDnaConfidence: { risk: 0, legal: 0, sales: 0, growth: 0, market: 57, vision: 57, founder: 57, business: 57, financial: 14, marketing: 0, operations: 0, technology: 0 },
+    genomeIntegrity: 31,
+    genomeDnaScores: { risk: 0, legal: 71, sales: 0, growth: 0, market: 71, vision: 71, founder: 71, business: 71, financial: 14, marketing: 0, operations: 0, technology: 0 },
+    genomeDnaConfidence: { risk: 0, legal: 57, sales: 0, growth: 0, market: 57, vision: 57, founder: 57, business: 57, financial: 14, marketing: 0, operations: 0, technology: 0 },
     genomeStage: 'VALIDATED_CONCEPT',
-    executiveReadinessScore: 13,
+    executiveReadinessScore: 24,
   };
-  const PINNED_SECOND_EVENTS = [{ businessId: ID.single, previousIntegrity: 22, currentIntegrity: 24, genomeStage: 'VALIDATED_CONCEPT', executiveReadinessScore: 13 }];
-  const PINNED_FACT_COUNT = 16;
+  const PINNED_SECOND_EVENTS = [{ businessId: ID.single, previousIntegrity: 22, currentIntegrity: 31, genomeStage: 'VALIDATED_CONCEPT', executiveReadinessScore: 24 }];
+  const PINNED_FACT_COUNT = 17;
 });
