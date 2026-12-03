@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "5dc0b30f566b59ffe607741aae9a5465e33f80ac"
+  "v1_main_sha": "e2da341654d9e09a71394ee96938cdaf90ae737f"
  },
  "actions": {
   "claude": {
