@@ -16,7 +16,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { ConversationalAIService } from './conversational-ai.service';
 import { keyToolSightFrom, keyToolSightOf, type KeyToolSight } from './key-tool-sight';
-import { promisesHumanFollowUp } from './memberless-handoff';
+import { inboundNoHandoffNextStep, promisesHumanFollowUp, withoutFollowUpPromises } from './memberless-handoff';
 
 const BIZ = 'biz_handoff';
 const HANDOFF = 'helpdesk_create_ticket';
@@ -356,7 +356,7 @@ describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no
   });
 });
 
-describe('KTDH-HANDOFF review S-1, S-2: the promise detector stays linear on long runs of whitespace', () => {
+describe('KTDH-HANDOFF review S-1, S-2, S-3: the promise detector and the edit stay linear on long runs of whitespace', () => {
   it('RED-BEFORE: a 50k-character whitespace run after an automated sender is read in well under a second', () => {
     const gap = ' '.repeat(50_000);
     const started = performance.now();
@@ -381,6 +381,15 @@ describe('KTDH-HANDOFF review S-1, S-2: the promise detector stays linear on lon
     expect(promisesHumanFollowUp('I will ask the team to contact you.')).toBe(true);
     expect(promisesHumanFollowUp("I've let the team know.")).toBe(true);
     expect(promisesHumanFollowUp("We've let our front desk staff know.")).toBe(true);
+  });
+
+  it('RED-BEFORE (S-3): an edited reply drops a long run of leading blank lines in linear time', () => {
+    const reply = `${'\n'.repeat(200_000)}Thanks for your message. We'll call you back.`;
+    const started = performance.now();
+    const out = withoutFollowUpPromises(reply, null);
+    const elapsed = performance.now() - started;
+    expect(out).toBe(`Thanks for your message.\n\n${inboundNoHandoffNextStep(null)}`);
+    expect(elapsed, `edit took ${elapsed.toFixed(0)} ms`).toBeLessThan(1000);
   });
 
   it('CONTROL: the automated sender is still excused and a person still promises', () => {
