@@ -83,47 +83,133 @@ export function phoneNoHandoffNextStep(route: BusinessContactRoute | null | unde
 }
 
 // ------------------------------------------------------------------------------------------- follow-up promises
+//
+// A backstop: prompt rule 8 tells the model no one is notified and gives it the route. English only: a promise in
+// another language ("Te contactaremos pronto", "Nous vous rappellerons") is not detected (a recorded residual of
+// KEY-TOOL-DOMAIN-HIDE; Caribbean businesses will see Spanish).
 
 /** Who would make the follow-up: we, I, someone, or a person or role of the business ("our manager", "a member of the team"). */
 const SUBJECT =
   String.raw`(?:we|i|someone|somebody|one of us|(?:the|our|a|an)\s+(?:[a-z'’-]+\s+){0,3}?` +
-  String.raw`(?:team|staff|manager|owner|technician|agent|representative|rep|member|colleague|specialist|person|human|expert|engineer|advisor|adviser))` +
+  String.raw`(?:team|staff|manager|owner|technician|agent|representative|rep|member|colleague|specialist|person|human|expert|engineer|advisor|adviser|receptionist|clinic|office|shop|store|salon|spa))` +
   String.raw`(?:\s+(?:from|of|on|at)\s+(?:the|our)\s+[a-z'’-]+)?`;
-/** A future: will, shall, 'll, going to. */
+/** A future: will, shall, 'll, going to; and the progressive "will be". */
 const FUTURE = String.raw`(?:['’]ll|\s+will|\s+shall|\s+(?:is|are|am)\s+going\s+to|['’](?:re|m)\s+going\s+to)`;
 /** An optional adverb between ("will promptly", "will soon", "will be sure to"). */
 const ADVERB = String.raw`(?:\s+(?:[a-z]+ly|soon|also|then|personally|be\s+sure\s+to))?`;
-/** A contact the customer would be waiting for. Not "see", "have", "send" or "email": scheduling and receipts. */
-const CONTACT =
-  String.raw`\s+(?:contact|call|ring|phone|reach|respond|reply|get\s+back|follow(?:\s|-)?up|be\s+in\s+touch|get\s+in\s+touch|pass|forward|escalate|hand)\b`;
+/** A contact verb whose object is the customer: "call you", "call you back", "get back to you". */
+const TO_YOU =
+  String.raw`(?:contact(?:ing)?|call(?:ing)?|ring(?:ing)?|phon(?:e|ing)|text(?:ing)?|messag(?:e|ing)|e-?mail(?:ing)?|whatsapp(?:ing)?|reach(?:ing)?\s+out\s+to|get(?:ting)?\s+back\s+to|com(?:e|ing)\s+back\s+to|respond(?:ing)?\s+to|reply(?:ing)?\s+to|follow(?:ing)?(?:\s|-)?up\s+with|be\s+in\s+touch\s+with|get\s+in\s+touch\s+with)\s+you\b` +
+  String.raw`|(?:call|ring|phone|get|come|write|text|message)\s+(?:you\s+)?back\b` +
+  String.raw`|let\s+you\s+know\b|keep\s+you\s+(?:posted|updated|informed)\b`;
+/** A follow-up with no object, which is only one when nothing but the customer could be its object. */
+const BARE =
+  String.raw`(?:respond|reply|revert|be\s+in\s+touch|get\s+in\s+touch|(?:be\s+)?reach(?:ing)?\s+out|follow(?:\s|-)?up)\b(?!\s+(?:to|with)\s+(?!you\b))`;
+/** The customer's message or request, passed on: "your message", "this", "it". */
+const THEIR_MESSAGE =
+  String.raw`(?:(?:your|the)\s+(?:message|request|question|enquiry|inquiry|details|issue|case|complaint|query)|this|it)`;
+/** An automated sender is not a person following up. */
+const AUTOMATED = /\b(?:automated|automatic(?:ally)?|system|bot|app)\b/i;
 
 const FOLLOW_UP_PROMISES: readonly RegExp[] = [
-  // "We'll contact you", "Our manager will call you", "Someone from the team is going to follow up".
-  new RegExp(String.raw`\b${SUBJECT}${FUTURE}${ADVERB}${CONTACT}`, 'i'),
+  // "We'll contact you", "Our manager will call you", "Someone from the team is going to follow up", "We'll be reaching out".
+  new RegExp(String.raw`\b${SUBJECT}${FUTURE}${ADVERB}(?:\s+be)?\s+(?:${TO_YOU}|${BARE})`, 'i'),
+  // Any subject or name that will call, contact or message the customer: "The clinic will contact you", "Dr. Smith will call you back".
+  new RegExp(String.raw`(?:['’]ll|\bwill|\bshall|\bgoing\s+to)${ADVERB}(?:\s+be)?\s+(?:${TO_YOU})`, 'i'),
+  // Delegation: "I'll have someone call you", "I'll ask the team to contact you".
+  new RegExp(String.raw`\b(?:i|we)(?:['’]ll|\s+will)\s+(?:have|get|ask)\s+[^.!?]{1,40}?\s+(?:to\s+)?(?:${TO_YOU})`, 'i'),
   // "You'll hear back from us", "You will get a call".
-  /\byou(?:['’]ll|\s+will|\s+should|['’]re\s+going\s+to)\s+(?:hear\s+(?:back|from)|get\s+(?:a\s+)?(?:call|reply|response|callback))\b/i,
+  /\byou(?:['’]ll|\s+will|\s+should|['’]re\s+going\s+to)\s+(?:hear\s+back|hear\s+from\s+(?:us|me|the\s+team|our\s+team|someone)|get\s+(?:a\s+)?(?:call|callback))\b/i,
   // "Expect a call from us".
-  /\bexpect\s+(?:a|an|our)\s+(?:call|reply|response|callback)\b/i,
-  // "I've passed your message to the team", "We have escalated this to our support staff", "I've notified the team".
-  /\b(?:i|we)(?:['’]ve|\s+have)\s+(?:(?:passed|forwarded|escalated|handed|referred|flagged)\b[^.!?]{0,80}?\b(?:to|with)\s+(?:the|our|a|an|someone|somebody)\b|notified\s+(?:the|our)\b)/i,
+  /\bexpect\s+(?:a|an|our)\s+(?:call|callback|reply|response)\b/i,
+  // "I've passed your message to the team", "We have escalated this to our support staff", "We'll pass this on".
+  new RegExp(String.raw`\b(?:i|we)(?:['’]ve|\s+have)\s+(?:passed|forwarded|escalated|handed|referred|flagged)\s+${THEIR_MESSAGE}\b[^.!?]{0,60}?\b(?:to|with|on)\b`, 'i'),
+  new RegExp(String.raw`\b(?:i|we)(?:['’]ll|\s+will)${ADVERB}\s+(?:pass|forward|escalate|hand|refer|flag)\s+${THEIR_MESSAGE}\b[^.!?]{0,60}?\b(?:to|with|on)\b`, 'i'),
+  // "I've let the team know", "I've notified the team".
+  /\b(?:i|we)(?:['’]ve|\s+have)\s+(?:let\s+(?:the|our)\s+[a-z'’ -]{1,30}?\s+know|notified\s+(?:the|our))\b/i,
+  // The passive: "Your request has been forwarded to our team", "The team has been notified".
+  new RegExp(String.raw`\b${THEIR_MESSAGE}\s+(?:has|have|was)\s+been\s+(?:forwarded|passed(?:\s+on)?|escalated|handed\s+over|sent\s+to)\b`, 'i'),
+  /\b(?:the|our)\s+(?:[a-z'’-]+\s+)?(?:team|staff|manager|owner)\s+(?:has|have)\s+been\s+(?:notified|informed|alerted)\b/i,
   // "We've received your message and will respond shortly".
   /\band\s+(?:will|['’]ll)\s+(?:respond|reply|get\s+back|be\s+in\s+touch|follow(?:\s|-)?up|call|contact)\b/i,
 ];
 
 /** Whether one sentence promises that a person will follow up. */
 export function promisesHumanFollowUp(sentence: string | null | undefined): boolean {
-  return typeof sentence === 'string' && FOLLOW_UP_PROMISES.some((p) => p.test(sentence));
+  if (typeof sentence !== 'string' || AUTOMATED.test(sentence)) return false;
+  return FOLLOW_UP_PROMISES.some((p) => p.test(sentence));
+}
+
+/** Abbreviations a sentence does not end at: "approx. 3 p.m.", "e.g. by Friday", "Dr. Smith", "No. 5". */
+const ABBREVIATION_BEFORE = /(?:\b(?:approx|a\.m|p\.m|e\.g|i\.e|etc|vs|Dr|Mr|Mrs|Ms|St|Jr|Sr|Prof)|(?:^|[\s(])[A-Z])\.$/;
+
+/**
+ * The reply as sentences, joined back byte for byte: a break after `.`, `!` or `?` followed by whitespace (not
+ * after an abbreviation, nor after "No." before a number), and before each line break.
+ */
+function sentencesOf(reply: string): string[] {
+  const pieces: string[] = [];
+  let start = 0;
+  for (let i = 0; i < reply.length; i++) {
+    const ch = reply[i];
+    let breakAt = -1;
+    if (ch === '\n' && i > start) breakAt = i;
+    else if ((ch === '.' || ch === '!' || ch === '?') && /\s/.test(reply[i + 1] ?? '') && reply[i + 1] !== '\n') {
+      const head = reply.slice(start, i + 1);
+      const abbreviated = ABBREVIATION_BEFORE.test(head) || (/\bNo\.$/.test(head) && /^\s+\d/.test(reply.slice(i + 1)));
+      if (!abbreviated) breakAt = i + 1;
+    }
+    if (breakAt > start) {
+      pieces.push(reply.slice(start, breakAt));
+      start = breakAt;
+    }
+  }
+  if (start < reply.length) pieces.push(reply.slice(start));
+  return pieces;
+}
+
+/** A closing line: "Best,", "Sunny Spa Team", "— Sales Key". Short, and not a sentence. */
+const SIGN_OFF_LINE = /^\s*(?:[—–-]\s*)?[^\n.!?]{1,40}$/;
+/** A dash sign-off at the end of the last line: "… — Sales Key". */
+const INLINE_SIGN_OFF = /\s+[—–]\s*[^\n.!?—–]{1,40}$/;
+
+/** Splits kept text into its body and a trailing sign-off (separator included), if it has one. */
+function bodyAndSignOff(text: string): { body: string; signOff: string } {
+  const lines = text.split('\n');
+  let k = lines.length;
+  while (k > 1 && (lines[k - 1].trim() === '' || SIGN_OFF_LINE.test(lines[k - 1]))) k--;
+  // A sign-off block follows a line break and leaves a body; blank lines alone are not one.
+  if (k < lines.length && k > 0 && lines.slice(k).some((l) => l.trim() !== '')) {
+    const body = lines.slice(0, k).join('\n');
+    return { body: body.trimEnd(), signOff: text.slice(body.trimEnd().length) };
+  }
+  const inline = INLINE_SIGN_OFF.exec(text);
+  if (inline) return { body: text.slice(0, inline.index), signOff: text.slice(inline.index) };
+  return { body: text, signOff: '' };
 }
 
 /**
- * A reply with no follow-up promise: each sentence that promises one is removed, the rest is kept as written and
- * the contact route is appended. A reply that promises nothing is returned unchanged.
+ * A reply with no follow-up promise: each sentence that promises one is removed, the rest is kept as written, and
+ * the contact route is added as its own sentence before any sign-off. A reply that promises nothing is unchanged.
  */
 export function withoutFollowUpPromises(reply: string, route: BusinessContactRoute | null | undefined): string {
-  // Split after sentence punctuation followed by whitespace, and before a line break; joining the pieces gives the
-  // reply back byte for byte.
-  const pieces = reply.split(/(?<=[.!?])(?=\s)|(?=\n)/);
+  const pieces = sentencesOf(reply);
   if (!pieces.some((piece) => promisesHumanFollowUp(piece))) return reply;
-  const kept = pieces.filter((piece) => !promisesHumanFollowUp(piece)).join('').trim();
-  return kept ? `${kept} ${inboundNoHandoffNextStep(route)}` : noHandoffReply(route);
+  const kept: string[] = [];
+  let dropped = false;
+  for (const piece of pieces) {
+    if (promisesHumanFollowUp(piece)) {
+      dropped = true;
+      continue;
+    }
+    // Never keep a fragment that starts mid-sentence after a removed promise.
+    if (dropped && /^[ \t]*[a-z]/.test(piece)) continue;
+    dropped = false;
+    kept.push(piece);
+  }
+  const { body, signOff } = bodyAndSignOff(kept.join('').trim());
+  const text = body.trim();
+  const next = inboundNoHandoffNextStep(route);
+  const sentence = !text ? `Thank you for your message. ${next}` : /[.!?]$/.test(text) ? `${text} ${next}` : `${text}. ${next}`;
+  return `${sentence}${signOff}`;
 }

@@ -144,6 +144,7 @@ const PROMISES = [
   'Your request has been forwarded to our team.',
   'The team has been notified.',
   "I've let the team know.",
+  "We'll pass your message to the team.",
 ];
 
 /** What is appended for ROUTE. */
