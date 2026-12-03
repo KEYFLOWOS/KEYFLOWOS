@@ -18,7 +18,7 @@
    "both": "claude"
   },
   "wip_limits": {
-   "antigravity": 3,
+   "antigravity": 6,
    "claude": 3
   }
  },
@@ -67,15 +67,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
+   "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P444-KEY-RUN-BUDGET-SAFE-MODE",
    "head": "c7eae772",
    "evidence": [
-    "#273 7327226741"
+    "#273 7327226741",
+    "CHANGES REQUESTED (#273 7363553508)"
    ],
    "blocked_by": [],
-   "next_action": "merge main dd6fdb05a in (lockfile), push; then two Claude reviews",
+   "next_action": "fix and return for a delta review; the canary part moves to its own packet",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFE-MODE",
@@ -88,15 +89,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
+   "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P161-RR-KEY-SAFETY-POLICY",
    "head": "9e0f10a4",
    "evidence": [
-    "#273 7327226741"
+    "#273 7327226741",
+    "accepted by both reviewers with one change before the wave (#273 7363553508)"
    ],
    "blocked_by": [],
-   "next_action": "merge main in, push; then two Claude reviews",
+   "next_action": "fix the one change, then it enters a server wave (merge main first; P444 touches the same Cortex pipeline)",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFETY-POLICY"
@@ -108,15 +110,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
+   "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P443-KEY-METERING-SERVER",
    "head": "aa93121e",
    "evidence": [
-    "#273 7327226741"
+    "#273 7327226741",
+    "CHANGES REQUESTED (#273 7363650830); OQ-P443-PLAN-CAPS ruled D-400"
    ],
    "blocked_by": [],
-   "next_action": "merge main in, push; then two Claude reviews",
+   "next_action": "fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count",
    "since": "2026-12-02"
   },
   {
@@ -125,15 +128,16 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
+   "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/V1-P441-KEY-MODEL-REFRESH-SERVER",
    "head": "2632a22d",
    "evidence": [
-    "#273 7327226741"
+    "#273 7327226741",
+    "CHANGES REQUESTED (#273 7363650830); OQ-P441-MODEL-LIST ruled D-400"
    ],
    "blocked_by": [],
-   "next_action": "merge main in, push; then two Claude reviews",
+   "next_action": "fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count",
    "since": "2026-12-02",
    "aliases": [
     "RR-MODEL-SELECTION-ONE-SEAM"
@@ -417,7 +421,7 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-PLAN-TABLE-WEB",
    "head": "f39c1429c",
@@ -425,13 +429,14 @@
     "phase 1",
     "RED aac1bfdfd (9 fail), FIX cae7722d2; pin test to server plans.ts; typecheck 0; lint 12; web suite 7 load timeouts in unrelated files, all pass alone (CI to confirm)",
     "round 2 RED c125dc752 (14 fail), FIX f39c1429c; 90/90 targeted; typecheck 0; lint 12",
-    "delta review CONFIRMED (SPC-03 follows the plan table name in D-161)"
+    "delta review CONFIRMED (SPC-03 follows the plan table name in D-161)",
+    "merged in wave M204, PR #411, merge 35f547a9f"
    ],
    "blocked_by": [],
    "aliases": [
     "PLAN-TABLE"
    ],
-   "next_action": "ready for the next Claude wave",
+   "next_action": "none: merged in wave M204 (PR #411)",
    "since": "2026-12-02"
   },
   {
@@ -498,12 +503,13 @@
    "lane": "both",
    "priority": "P0",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-BOOKING-CANCEL-TRUTH",
-   "head": null,
+   "head": "7b9d14a90",
    "evidence": [
-    "RND-D-V1-JOURNEYS sections 3.3a and SWP-CALENDAR-TRUTH; FU-L-087, FU-L-088"
+    "RND-D-V1-JOURNEYS sections 3.3a and SWP-CALENDAR-TRUTH; FU-L-087, FU-L-088",
+    "merged in wave M205, PR #412, merge 4fc37c7ed (squashed from 7b9d14a90 as 61318ce02)"
    ],
    "blocked_by": [],
    "aliases": [
@@ -512,7 +518,7 @@
     "FU-L-087",
     "FU-L-088"
    ],
-   "next_action": "build tests-first: BOOKING-FORFEIT-EVENT RED then fix, then SWP-CALENDAR-TRUTH",
+   "next_action": "none: merged in wave M205 (PR #412)",
    "since": "2026-12-02"
   },
   {
@@ -521,19 +527,20 @@
    "lane": "web",
    "priority": "P2",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-M202-FOLLOWUPS",
-   "head": null,
+   "head": "240b5df8e",
    "evidence": [
-    "RND-B-TRUTHFUL-UI 0b and 0c; M202 merged at 272b228ce (PR #409)"
+    "RND-B-TRUTHFUL-UI 0b and 0c; M202 merged at 272b228ce (PR #409)",
+    "merged in wave M205, PR #412, merge 4fc37c7ed (squashed from 240b5df8e as 28ec2fdb6)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-L-077",
     "FU-L-046"
    ],
-   "next_action": "build tests-first: FU-L-077 then FU-L-046",
+   "next_action": "none: merged in wave M205 (PR #412)",
    "since": "2026-12-02"
   },
   {
@@ -556,6 +563,231 @@
    ],
    "next_action": "two reviews, then lands with the docs branch",
    "since": "2026-12-02"
+  },
+  {
+   "id": "V1-FU-TAR-ADVISORY",
+   "title": "tar raised to 8.x; the lockfile resolves no tar below 8.0.2",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m203",
+   "head": "f7341721e",
+   "evidence": [
+    "merged in wave M203, PR #410, merge f7341721e"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M203 (PR #410)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-FU-CI-PWSH-PROVISION",
+   "title": "Linux CI jobs provision pinned PowerShell",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m206",
+   "head": "a88c14ec6",
+   "evidence": [
+    "merged in wave M206, PR #413, merge a88c14ec6"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M206 (PR #413)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-JOURNEY-SPEC-RACES",
+   "title": "Live journeys wait on conditions, not fixed sleeps; one run per project",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m207",
+   "head": "5f56d0dda",
+   "evidence": [
+    "merged in wave M207, PR #414, merge 5f56d0dda"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M207 (PR #414)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-JOURNEY-STEP-CENSUS",
+   "title": "Journey step census and its status rule",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m208",
+   "head": "c78eb1ee8",
+   "evidence": [
+    "merged in wave M208, PR #415, merge c78eb1ee8"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M208 (PR #415)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-PUBLIC-BOOKING-SERVICE-INFO",
+   "title": "Public booking service card names its staff; deposit due comes from the server (FU-L-063)",
+   "lane": "both",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m209",
+   "head": "0e8662a20",
+   "evidence": [
+    "merged in wave M209, PR #416, merge 0e8662a20"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M209 (PR #416)",
+   "since": "2026-12-03",
+   "aliases": [
+    "PUBLIC-BOOKING-SERVICE-INFO",
+    "FU-L-063"
+   ]
+  },
+  {
+   "id": "V1-RECURRING-INVOICES-FIX",
+   "title": "Recurring schedule contract and panel money (FU-L-079)",
+   "lane": "both",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m210",
+   "head": "9ccf96263",
+   "evidence": [
+    "merged in wave M210, PR #417, merge 9ccf96263"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M210 (PR #417)",
+   "since": "2026-12-03",
+   "aliases": [
+    "FU-L-079"
+   ]
+  },
+  {
+   "id": "V1-CHECKOUT-GETTING-PAID",
+   "title": "Online checkout honours Settings > Getting paid (FU-L-061)",
+   "lane": "both",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m211",
+   "head": "eddc0d59e",
+   "evidence": [
+    "merged in wave M211, PR #418, merge eddc0d59e"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M211 (PR #418)",
+   "since": "2026-12-03",
+   "aliases": [
+    "CHECKOUT-GETTING-PAID",
+    "FU-L-061"
+   ]
+  },
+  {
+   "id": "V1-FU-PIPE-WAVE-RECORD-PER-FILE",
+   "title": "Each wave branch keeps its own review record file (RND-J)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-wave-m212",
+   "head": "1e7df3915",
+   "evidence": [
+    "merged in wave M212, PR #419, merge 1e7df3915"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M212 (PR #419)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-FU-K12-P41-PROBE-RACE",
+   "title": "Coverage census reads tracked files; writer census guard (RND-K)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-K12-P41-PROBE-RACE",
+   "head": "6efb58229",
+   "evidence": [
+    "RETURN #273 comment 7364911601; correctness and gates CONFIRMED at 6efb58229",
+    "merged in wave M213, PR #420, merge b96ff65f5"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M213 (PR #420)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-FU-PROOF-HARNESS-WIN-EBUSY",
+   "title": "Proof supervisor kills the process tree on timeout; cleanup failures are harness warnings (RND-L)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-PROOF-HARNESS-WIN-EBUSY",
+   "head": "f4b0b221d",
+   "evidence": [
+    "RETURN #273 comment 7366538293; correctness and security CONFIRMED at f4b0b221d",
+    "merged in wave M214, PR #421, merge aa3140b6b"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M214 (PR #421)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-FU-AUTOPILOT-CONTROL-ROOM",
+   "title": "Autopilot events route to #273; normalize-event provisions pwsh (APCR)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-AUTOPILOT-CONTROL-ROOM",
+   "head": "d3cfc89ed",
+   "evidence": [
+    "RETURN #273 comment 7367849998; correctness and security CONFIRMED at d3cfc89ed",
+    "merged in wave M215, PR #422, merge 7b7512c64"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M215 (PR #422)",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-KEY-TOOL-DOMAIN-HIDE",
+   "title": "KEY tools follow the business module sight; memberless hand-off honesty (KTDH, D-399 option a)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-KEY-TOOL-DOMAIN-HIDE-R2",
+   "head": "b5d746d91",
+   "evidence": [
+    "RETURN #273 comments 7368143630, 7368949522, 7369412045; correctness and security CONFIRMED at b5d746d91",
+    "merged in wave M216, PR #423, merge f88ee700d"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged in wave M216 (PR #423)",
+   "since": "2026-12-03",
+   "aliases": [
+    "KEY-TOOL-DOMAIN-HIDE",
+    "KTDH",
+    "FU-L-028",
+    "FU-L-045"
+   ]
   }
  ],
  "follow_ups": [
@@ -971,13 +1203,16 @@
    "size": "M",
    "priority": "P1",
    "source": "D-350",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-I-KEY-SURFACE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
     "recommendation": "PLAN-RECONCILE-KEY-SURFACE (docs, XS, P1, RND-I packet 4) first, then KEY-TOOL-DOMAIN-HIDE (Claude lane under D-350, M, P1, packet 1; re-based on main from checkpoint 50053788a; one per-turn KeyToolSight at every executor, the action boundary and the five proposal and plan-step writers) with GUARD-KEY-TOOL-SIGHT (S, P1, packet 3, ratchet); the cortex menu is FU-L-101 and the boundary capability FU-L-102 (OQ-RND-I-02)"
-   }
+   },
+   "evidence": [
+    "merged in wave M216, PR #423, merge f88ee700d (V1-KEY-TOOL-DOMAIN-HIDE; RED 8565eabe5)"
+   ]
   },
   {
    "id": "FU-L-029",
@@ -1225,13 +1460,16 @@
    "size": "XS",
    "priority": "P1",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-I-KEY-SURFACE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
     "recommendation": "No packet of its own: folds into KEY-TOOL-DOMAIN-HIDE (Claude lane under D-350, M, P1, RND-I packet 1) as RED (a); RND-A FU-PURCHASE-ORDER-SCOPE adds the two purchase-order KEY scope entries with its own Release 0 note; the web residual closes with NAV-B-HIDE"
-   }
+   },
+   "evidence": [
+    "merged in wave M216, PR #423, merge f88ee700d (V1-KEY-TOOL-DOMAIN-HIDE; RED 8565eabe5)"
+   ]
   },
   {
    "id": "FU-L-046",
@@ -1240,13 +1478,16 @@
    "size": "XS",
    "priority": "P3",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "Fix after M202 merges, RND-B 0c (web, XS, P3; follow-up packet against the merged code, id from the coordinator, runs first after M202 (#409)): adjust uses showRefusal with REFUSAL_TOAST_ID; WEB-INV-01 updated"
-   }
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-FU-M202-FOLLOWUPS, squashed as 28ec2fdb6)"
+   ]
   },
   {
    "id": "FU-L-047",
@@ -1463,13 +1704,16 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "CHECKOUT-GETTING-PAID (both, refined from web; M, P0): one shared Getting paid reader, server gate refuses an offline method that is off, store readiness fixed; default per OQ-JRN-03; journeys F3, G4"
-   }
+   },
+   "evidence": [
+    "merged in wave M211, PR #418, merge eddc0d59e (V1-CHECKOUT-GETTING-PAID; fix 9a0f20c5c)"
+   ]
   },
   {
    "id": "FU-L-062",
@@ -1493,13 +1737,16 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "PUBLIC-BOOKING-SERVICE-INFO (both, refined from web; S, P0): staff on the service card, depositDue from computeServiceDeposit; journeys F1, F4"
-   }
+   },
+   "evidence": [
+    "merged in wave M209, PR #416, merge 0e8662a20 (V1-PUBLIC-BOOKING-SERVICE-INFO, 801597ebd)"
+   ]
   },
   {
    "id": "FU-L-064",
@@ -1703,13 +1950,16 @@
    "size": "XS",
    "priority": "P2",
    "source": "FU-REMINDER-HONESTY-WEB delta review",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "Fix after M202 merges, RND-B 0b (web, XS, P2; follow-up packet against the merged code, id from the coordinator, runs first after M202 (#409)): AR queue skips only VOID from the status read; comment says a refund can reopen PAID (D-14, D-102)"
-   }
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-FU-M202-FOLLOWUPS, squashed as 28ec2fdb6)"
+   ]
   },
   {
    "id": "FU-L-078",
@@ -1733,13 +1983,16 @@
    "size": "S",
    "priority": "P0",
    "source": "DECIMALS-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
     "recommendation": "RECURRING-SCHEDULE-CONTRACT (server, S) then RECURRING-PANEL-MONEY (web, S), one wave, P0; the panel depends on DECIMALS-WEB (after PLAN-RECONCILE-DECIMALS-SERVER); RED: 2.5 x 100.00 at 12.5% bills 281.25"
-   }
+   },
+   "evidence": [
+    "merged in wave M210, PR #417, merge 9ccf96263 (V1-RECURRING-INVOICES-FIX)"
+   ]
   },
   {
    "id": "FU-L-080",
@@ -1853,13 +2106,16 @@
    "size": "S",
    "priority": "P0",
    "source": "2026-12-02 reviews and R&D",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "SWP-CALENDAR-TRUTH (web, M, raised P2 to P0): the web sends cancelledBy with a who-cancelled choice; depends on BOOKING-FORFEIT-EVENT (else lane both); journeys F6, F7a-e"
-   }
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-BOOKING-CANCEL-TRUTH, squashed as 61318ce02)"
+   ]
   },
   {
    "id": "FU-L-088",
@@ -1868,13 +2124,16 @@
    "size": "XS",
    "priority": "P0",
    "source": "2026-12-02 RND-D second reader",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "BOOKING-FORFEIT-EVENT (server, XS, P0): add the forfeit type to CONTACT_EVENT_TYPES in packages/shared/src/contact-events.ts; RED: real-CRM integration, customer cancel of a paid-deposit booking answers 200; unblocks SWP-CALENDAR-TRUTH (F7c)"
-   }
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-BOOKING-CANCEL-TRUTH, squashed as 61318ce02)"
+   ]
   },
   {
    "id": "FU-L-089",
@@ -2084,7 +2343,8 @@
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
     "recommendation": "KEY-BOUNDARY-V1-CAPABILITY (Claude lane under D-350, M, P1): waits on OQ-RND-I-02; generalises the boundary and adopts one capability the owner names, landing with or before KEY-TOOL-DOMAIN-HIDE, with amended Release 0 titles; fallback (iii), a dormant boundary with retitled cases"
-   }
+   },
+   "note": "D-399 answers OQ-RND-I-02 with fallback (iii): a dormant boundary in v1 with the cases retitled"
   },
   {
    "id": "FU-L-103",
@@ -2099,6 +2359,227 @@
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
     "recommendation": "WEB-ERROR-REPORTING-RECUT (web, S, P2): RED, the web client initialises no error reporting on main; GREEN, initialised behind an absent-DSN no-op with replay off and scrubbing on; DSN set by the owner only after OQ-RND-H-01"
+   }
+  },
+  {
+   "id": "FU-KTDH-READ-FAMILY",
+   "title": "Read-family KEY tools lose reads for hidden modules, and the legacy inbox bridge is dormant even for businesses with inbox rows: needs an effect-class decision (KTDH Part A F2)",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-NESTED-PLAN",
+   "title": "GUARD-KEY-TOOL-SIGHT K7 must also cover nested aiPlan.create({ steps: { create } }) writers (morning briefing, workflow templates) (KTDH Part A F4)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-CENSUS",
+   "title": "KEY tool sight census: the flow-orchestrator path and the three communications auto-reply templates",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KEY-CORTEX-TOOL-SIGHT",
+   "title": "KEY cortex connector commands skip the module sight",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-STOREFRONT",
+   "title": "Check the storefront KEY tools against D-263",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-PHONE-SIGHT-AGE",
+   "title": "A carried phone sight has no maximum age (no impact today: no switchable write tool is on the phone menu)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-KTDH-DETECTOR-RESIDUALS",
+   "title": "Hand-off promise detector residuals: non-English promises and the phrasings listed in memberless-handoff.ts; S-4 optional bound on the automated-sender lookahead; guard honestReply against non-string model output (fails safe today)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "KTDH return (#273 comment 7368143630), wave M216",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "V1-FU-LEDGER-273",
+   "title": "Move the ledger fold and the exact-head merge-grant readers from #80 to #273 (HOLD, RESUME and grants posted on #273 are not read yet); keep #80 as read-only history (APCR F1, D-399)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "V1-FU-AUTOPILOT-CONTROL-ROOM return (#273 comment 7367849998), wave M215",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-APCR-PWSH-DETECT",
+   "title": "CI pwsh detection is text-based and would miss indirect runners such as npm test or a bare node --test; no workflow uses one today (APCR F2, nit)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-AUTOPILOT-CONTROL-ROOM return (#273 comment 7367849998), wave M215",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
+   "title": "booking-slot-writers tRPC lock-wait case hit the 5000 ms default once in a queue run (shard 1/4); timing margin. A second timeout is treated as a real defect and goes to R&D, not a re-run",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "#273 comment 7370260558 (PR #412 queue run)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-WORKER-LOCK-HANG",
+   "title": "The worker-lock proof that hung for its 300 s timeout (the cause of the Windows EBUSY)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-SUPERVISOR-HARNESS",
+   "title": "A proof supervisor failure (exit 2, or spawn E2BIG) is labelled VACUOUS when it should be HARNESS",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-TIMEOUT-BOUND",
+   "title": "Add an upper bound on a proof manifest timeout_ms",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-EXIT1-MARKER-TEST",
+   "title": "Give the proof supervisor exit-1 marker check its own test",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EBUSY-TASKKILL-FALLBACK-TEST",
+   "title": "Add a test for the Windows taskkill fallback in the proof supervisor",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "V1-FU-K12-P41-CLONE",
+   "title": "K12-P41 writes its probe into a temporary shared clone of HEAD instead of apps/server/test (Release 0 edit approved by D-400); runs proof:release0 itself (D-265) and removes the writer-census allowlist entry in the same commit",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "D-400, RND-K-K12-P41-PROBE-RACE section 8",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-K12-CENSUS-LIMITS",
+   "title": "Writer census residuals: destructuring or ||= reassignment, resolve() judged by its first argument, order-dependent assignment cycles; two false positives (an object key, a helper whose body mentions __dirname)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-FU-K12-P41-PROBE-RACE return (#273 comment 7364911601), wave M213",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
    }
   }
  ],
@@ -2648,7 +3129,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a): keeps day one off the integration critical path; MD-INT-* lands in E1"
   },
   {
    "id": "OQ-MD-02",
@@ -2661,7 +3143,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a): insurers and co-pays need claim rules (OQ-MD-05) and land in E1"
   },
   {
    "id": "OQ-MD-03",
@@ -2673,7 +3156,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a)"
   },
   {
    "id": "OQ-MD-04",
@@ -2686,7 +3170,8 @@
     "MD-PAY-WALLET-GATEWAY-DECISION"
    ],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: Record wallet payments by reference from day one (MD-PAY-METHOD-REGISTRY); adapter only if a sandbox exists"
   },
   {
    "id": "OQ-MD-05",
@@ -2700,7 +3185,8 @@
     "MD-REV-INSURANCE-CLAIMS-DESIGN"
    ],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a) unless counsel rules otherwise; it keeps clinical codes out of KEYFLOWOS"
   },
   {
    "id": "OQ-MD-06",
@@ -2712,7 +3198,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a), consistent with S3-Q7 (two people to lift); the names go in the private fielding form"
   },
   {
    "id": "OQ-MD-07",
@@ -2724,7 +3211,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a): full statutory payroll is a separate programme"
   },
   {
    "id": "OQ-MD-08",
@@ -2736,7 +3224,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a) with a manual expiry log; move MD-INV-BATCH-* into month one if the answer is (b)"
   },
   {
    "id": "OQ-MD-09",
@@ -2748,7 +3237,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a) for the beta; revisit before the clinic opens"
   },
   {
    "id": "OQ-MD-10",
@@ -2760,7 +3250,8 @@
    ],
    "blocking": [],
    "source": "MED-DOMAIN-ENTERPRISE (2026-12-02); in the fielding form",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: (a), per the HomeCare V1 to clinics V5 path in V2-BETA-CONVERGENCE-PLAN"
   },
   {
    "id": "OQ-R0-PREFIX",
@@ -2768,7 +3259,8 @@
    "default": "Moot: RND-D runs Release 0 with --workers=1 (E2E-LIVE-VISIBLE), so no test-prefix or evidence edit is needed. Close once that packet lands.",
    "blocking": [],
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: Moot: RND-D runs Release 0 with --workers=1 (E2E-LIVE-VISIBLE), so no test-prefix or evidence edit is needed. Close once that packet lands."
   },
   {
    "id": "OQ-PRODUCT-TAX",
@@ -2776,7 +3268,8 @@
    "default": "One tax rate per document in v1 (what the server does today); a per-product rate goes to V1+ with the accountant's answer to D-164. Changed 2026-12-02 from the earlier per-product default after RND-E R&D (D-398); RND-E question 1 is this question.",
    "blocking": [],
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: One tax rate per document in v1 (what the server does today); a per-product rate goes to V1+ with the accountant's answer to D-164. Changed 2026-12-02 from the earlier per-product default after RND-E R&D (D-398); RND-E question 1 is this question."
   },
   {
    "id": "OQ-PLAN-AI-COPY",
@@ -2784,7 +3277,8 @@
    "default": "hide the AI lines while KEY is off for the business; show them once the owner switches KEY on (honest to what a customer gets today)",
    "blocking": [],
    "source": "PLAN-TABLE-WEB build 2026-12-02",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: hide the AI lines while KEY is off for the business; show them once the owner switches KEY on (honest to what a customer gets today)"
   },
   {
    "id": "OQ-RND-I-02",
@@ -2799,7 +3293,8 @@
     "FU-L-102"
    ],
    "source": "RND-I-KEY-SURFACE (2026-12-02) section 5",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399 (#273 7363242131 item 2): fallback (iii), a dormant KEY action boundary in v1 with the Release 0 cases retitled; no capability is named yet, so KEY-BOUNDARY-V1-CAPABILITY opens when the owner names one"
   },
   {
    "id": "OQ-RND-H-01",
@@ -2807,7 +3302,8 @@
    "default": "ship switched off with no DSN (Replay off, scrubbing on); the owner sets the production DSN only after Sentry is on the DPA list; the same applies to the server's existing DSN; no code waits on the answer",
    "blocking": [],
    "source": "RND-H-HYGIENE (2026-12-02) section 5",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: ship switched off with no DSN (Replay off, scrubbing on); the owner sets the production DSN only after Sentry is on the DPA list; the same applies to the server's existing DSN; no code waits on the answer"
   },
   {
    "id": "OQ-RND-A-02",
@@ -2815,7 +3311,8 @@
    "default": "a booking shows its service's public list price to bookings readers; a price that differs from the list price, deposits, amounts paid and every total or income summary need revenue read (D-234: ambiguous fails closed)",
    "blocking": [],
    "source": "RND-A-ACCESS-SIGHT (2026-12-02) section 5; census triage, not blocking a P0",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: a booking shows its service's public list price to bookings readers; a price that differs from the list price, deposits, amounts paid and every total or income summary need revenue read (D-234: ambiguous fails closed)"
   },
   {
    "id": "OQ-RND-A-03",
@@ -2823,7 +3320,8 @@
    "default": "accept and record as a residual under D-100: fulfilment needs quantities, and the prices are public",
    "blocking": [],
    "source": "RND-A-ACCESS-SIGHT (2026-12-02) section 5",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: accept and record as a residual under D-100: fulfilment needs quantities, and the prices are public"
   },
   {
    "id": "OQ-RND-B-01",
@@ -2831,7 +3329,8 @@
    "default": "no: a V1+ packet with its own infrastructure review, stored values kept; if built, that packet also sends null on clear (O14)",
    "blocking": [],
    "source": "RND-B-TRUTHFUL-UI (2026-12-02) section 10",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: no: a V1+ packet with its own infrastructure review, stored values kept; if built, that packet also sends null on clear (O14)"
   },
   {
    "id": "OQ-RND-C-01",
@@ -2839,7 +3338,8 @@
    "default": "yes: D-394 rules all five as the index recommended; P441 fills the catalog, and the guard's spec fails while every entry is unverified and a live route uses the model",
    "blocking": [],
    "source": "RND-C-HALF-BUILT (2026-12-02) section 10",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: yes: D-394 rules all five as the index recommended; P441 fills the catalog, and the guard's spec fails while every entry is unverified and a live route uses the model"
   },
   {
    "id": "OQ-RND-E-02",
@@ -2847,7 +3347,8 @@
    "default": "add store checkout to the D-164 question and change neither until it is answered, so one answer settles both",
    "blocking": [],
    "source": "RND-E-MONEY-MATHS (2026-12-02) section 10, question 2",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: add store checkout to the D-164 question and change neither until it is answered, so one answer settles both"
   },
   {
    "id": "OQ-RND-F-01",
@@ -2855,7 +3356,8 @@
    "default": "keep high as the blocking level; add the register and shrink-only counts (DEP-ADVISORY-REGISTER); fix production-path moderates in the normal flow; audit every tracked lockfile, or delete the sandbox lockfile if it is not a deliverable",
    "blocking": [],
    "source": "RND-F-PIPELINE (2026-12-02) section 5, question 1",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: keep high as the blocking level; add the register and shrink-only counts (DEP-ADVISORY-REGISTER); fix production-path moderates in the normal flow; audit every tracked lockfile, or delete the sandbox lockfile if it is not a deliverable"
   },
   {
    "id": "OQ-RND-F-02",
@@ -2863,7 +3365,8 @@
    "default": "switch to private vulnerability reporting: the owner enables it in the repository's security settings and SECURITY.md points there",
    "blocking": [],
    "source": "RND-F-PIPELINE (2026-12-02) section 5, question 2",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: switch to private vulnerability reporting: the owner enables it in the repository's security settings and SECURITY.md points there"
   },
   {
    "id": "OQ-JRN-01",
@@ -2871,7 +3374,8 @@
    "default": "D-263 stands: G, K and L steps block launch only where a launch-track packet covers them (G1, G3, G4, G8, G9); G7 and L1 to L7 stay visible as red and ship after launch, except QUICK-SALE-WEB (with SALES-ORDERS-TAB) for the healthcare beta; confirm the two track moves",
    "blocking": [],
    "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: D-263 stands: G, K and L steps block launch only where a launch-track packet covers them (G1, G3, G4, G8, G9); G7 and L1 to L7 stay visible as red and ship after launch, except QUICK-SALE-WEB (with SALES-ORDERS-TAB) for the healthcare beta; confirm the two track moves"
   },
   {
    "id": "OQ-JRN-02",
@@ -2879,7 +3383,8 @@
    "default": "yes: the check's name says what it proves, the census shows every red step and its owner, and GATE-JOURNEY-RUN still requires all launch steps green",
    "blocking": [],
    "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: yes: the check's name says what it proves, the census shows every red step and its owner, and GATE-JOURNEY-RUN still requires all launch steps green"
   },
   {
    "id": "OQ-JRN-03",
@@ -2887,7 +3392,8 @@
    "default": "keys absent: Cash offered, Bank transfer not (only an explicit false hides Cash); every method off: a booking with no deposit can be placed and the business sends an invoice; an order or a deposit booking cannot be placed and the page says online payment is not yet taken",
    "blocking": [],
    "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-399: keys absent: Cash offered, Bank transfer not (only an explicit false hides Cash); every method off: a booking with no deposit can be placed and the business sends an invoice; an order or a deposit booking cannot be placed and the page says online payment is not yet taken"
   },
   {
    "id": "OQ-JRN-04",
@@ -2895,6 +3401,51 @@
    "default": "yes: at most one still catches BUG-043's loop, and since P433 sessions load on mount, so exactly one fails on correct behaviour",
    "blocking": [],
    "source": "RND-D-V1-JOURNEYS (2026-12-02) section 5",
+   "status": "answered",
+   "answer": "D-399: yes: at most one still catches BUG-043's loop, and since P433 sessions load on mount, so exactly one fails on correct behaviour"
+  },
+  {
+   "id": "OQ-P443-PLAN-CAPS",
+   "question": "P443 KEY metering: what numeric KEY spend cap does each plan carry?",
+   "default": "no numeric caps per plan; caps are set by the business only until the owner names figures; the KEYFLOW fair-use cap stays display-only",
+   "blocking": [],
+   "source": "P443 return (#273 comment 7363650830)",
+   "status": "answered",
+   "answer": "D-400: no numeric caps per plan; business-set caps only until the owner names figures; the fair-use cap stays display-only"
+  },
+  {
+   "id": "OQ-P441-MODEL-LIST",
+   "question": "P441 model refresh: confirm the non-Anthropic model ids and prices",
+   "default": "only entries with dated evidence ship as defaults; every other entry is listed but is not a default",
+   "blocking": [],
+   "source": "P441 return (#273 comment 7363650830)",
+   "status": "answered",
+   "answer": "D-400: only entries with dated evidence ship as defaults"
+  },
+  {
+   "id": "OQ-K12-P41-CLONE",
+   "question": "May the Release 0 bound proof-admission.spec.ts be edited so K12-P41 writes its probe into a temporary shared clone instead of apps/server/test, keeping its title, assertions and meaning?",
+   "default": "yes, as a separate small packet that runs proof:release0 itself (D-265) and removes the writer-census allowlist entry in the same commit",
+   "blocking": [],
+   "source": "RND-K-K12-P41-PROBE-RACE section 8",
+   "status": "answered",
+   "answer": "D-400: yes, as a separate small packet (V1-FU-K12-P41-CLONE)"
+  },
+  {
+   "id": "OQ-KTDH-CRM-E2E",
+   "question": "KTDH option (a) needs an amendment to the Release 0 bound crm.e2e.test.ts (contacts-audit-actor manifest). Approve?",
+   "default": "approve, only inside the KTDH packet, with the reason in the commit and both reviews covering it",
+   "blocking": [],
+   "source": "KTDH build under D-399 option (a) (CONTRADICTION #273 7362039634); the crm.e2e ask went to the owner in session and has no separate #273 comment; ruled in the D-400 relay (#273 7364572658); landed per RETURN #273 7368143630",
+   "status": "answered",
+   "answer": "D-400: approved; landed in the KTDH packet at ba0864525 and merged in wave M216 (PR #423)"
+  },
+  {
+   "id": "OQ-PROOF-MUTATED-TIMEOUT",
+   "question": "A proof that passes on the clean tree but is stopped by its timeout once the defect is restored is still counted LIVE. Should a stopped mutated run count as HARNESS instead?",
+   "default": "treat a stopped mutated run as HARNESS unless the manifest declares that a timeout is the expected failure (the deadlock control)",
+   "blocking": [],
+   "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), RND-L",
    "status": "open"
   }
  ]
