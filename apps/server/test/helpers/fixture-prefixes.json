@@ -1815,6 +1815,11 @@
       "prefix": "v92x_",
       "owner": "apps/server/test/blueprint-lost-update.integration.test.ts",
       "packet": "V1-92 (FU-BLUEPRINT-LOST-UPDATE)"
+    },
+    {
+      "prefix": "v92y_",
+      "owner": "apps/server/test/recurring-schedule-contract.integration.test.ts",
+      "packet": "V1-92 (RECURRING-SCHEDULE-CONTRACT, FU-L-079)"
     }
   ],
   "pendingRenames": [],

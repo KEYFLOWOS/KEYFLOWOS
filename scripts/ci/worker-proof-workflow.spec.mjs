@@ -8,7 +8,11 @@
  *
  *   1. The workflow keeps its name, file, triggers (pull_request,
  *      merge_group: no path or branch filter) and gains a nightly schedule.
- *   2. "Portable proof (ubuntu)" is unchanged: no condition, no needs.
+ *   2. "Portable proof (ubuntu)" is unchanged: no condition, no needs. It
+ *      installs the pinned PowerShell and asserts `pwsh --version` before its
+ *      suite runs with KF_REQUIRE_POWERSHELL=1: it may not assume the runner
+ *      image ships pwsh (V1-FU-CI-PWSH-PROVISION; the contract of the two
+ *      steps is scripts/ci/pwsh-provision.mjs).
  *   3. The input gate always runs (no condition, no needs), on a full clone
  *      at the head, proves its own logic first, and decides from the event's
  *      base and head. Nothing in the workflow can tell it to skip the gate at
@@ -33,6 +37,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 import { REQUIRED_WORKFLOWS, REQUIRED_WORKFLOW_FILES } from '../agent-control/lib/events.mjs';
+import { provisionProblems } from './pwsh-provision.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -103,6 +108,7 @@ export function workflowProblems(text) {
     if (portable.if !== undefined || portable.needs !== undefined) p('portable must run unconditionally, needing nothing');
     const suite = steps(portable).find((s) => runOf(s) === 'node --test scripts/agent-control/tests/*.spec.mjs');
     if (!suite || String(suite.env?.KF_REQUIRE_POWERSHELL) !== '1') p('portable must run the control-plane suite with KF_REQUIRE_POWERSHELL=1');
+    for (const problem of provisionProblems(portable, 'portable', doc)) p(problem);
     if (!steps(portable).some((s) => runOf(s) === 'node scripts/agent-control/validate-dag.mjs')) p('portable must validate the programme DAG');
     const co = steps(portable).find(isCheckout);
     if (co?.with?.ref !== HEAD_EXPR) p('portable must check out the event head');
@@ -230,6 +236,8 @@ describe('agent-control-worker-proof.yml contract (D-279)', () => {
       ['the suites lose the PowerShell requirement', (t) => t.replace(/(\n {2}suites:[\s\S]*?KF_REQUIRE_POWERSHELL: )'1'/, "$1'0'"), /KF_REQUIRE_POWERSHELL/],
       ['a leg checks out the event head instead of the gated head', (t) => t.replace(/(\n {2}suites:[\s\S]*?ref: )\$\{\{ needs\.gate\.outputs\.sha \}\}/, `$1${HEAD_EXPR}`), /gate resolved/],
       ['an unknown job appears', (t) => `${t.trimEnd()}\n\n  extra:\n    runs-on: windows-latest\n    steps:\n      - run: echo hi\n`, /not in the contract/],
+      ['the portable job relies on the image\'s pwsh', (t) => t.replace(/\n {6}- name: Provision PowerShell\n[\s\S]*?(?=\n {6}- )/, ''), /portable: no "Provision PowerShell" step/],
+      ['the portable suite loses the PowerShell requirement', (t) => t.replace(/(\n {2}portable:[\s\S]*?KF_REQUIRE_POWERSHELL: )'1'/, "$1'0'"), /portable must run the control-plane suite with KF_REQUIRE_POWERSHELL=1/],
       ['the portable job gets a condition', (t) => t.replace('name: Portable proof (ubuntu)', "name: Portable proof (ubuntu)\n    if: github.event_name == 'schedule'"), /portable must run unconditionally/],
     ];
     for (const [what, mutate, expected] of mutations) {
