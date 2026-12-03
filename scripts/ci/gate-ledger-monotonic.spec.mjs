@@ -67,7 +67,13 @@ function makeFixtureFiles(overrides = {}) {
       files[rel] = entries.map((e) => `${e.header}\n| --- |\n| stub |\n`).join('\n');
     } else if (entries.every((e) => e.kind === 'json-array')) {
       const obj = {};
-      for (const e of entries) obj[e.property] = [];
+      for (const e of entries) {
+        // A dotted property is a nested path (ledger-sizes.mjs countJsonArray).
+        const keys = e.property.split('.');
+        let node = obj;
+        for (const k of keys.slice(0, -1)) node = node[k] ??= {};
+        node[keys.at(-1)] = [];
+      }
       files[rel] = `${JSON.stringify(obj, null, 2)}\n`;
     } else {
       const seen = new Set();
