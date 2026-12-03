@@ -355,3 +355,22 @@ describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no
     expect(toolSightFor).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('KTDH-HANDOFF review S-1: the promise detector stays linear on long runs of whitespace', () => {
+  it('RED-BEFORE: a 50k-character whitespace run after an automated sender is read in well under a second', () => {
+    const gap = ' '.repeat(50_000);
+    const started = performance.now();
+    expect(promisesHumanFollowUp(`Our system${gap}x`)).toBe(false);
+    expect(promisesHumanFollowUp(`The booking app${gap}\t${gap}x`)).toBe(false);
+    const elapsed = performance.now() - started;
+    // Linear matching takes milliseconds here; the quadratic form took seconds.
+    expect(elapsed, `detector took ${elapsed.toFixed(0)} ms`).toBeLessThan(1000);
+  });
+
+  it('CONTROL: the automated sender is still excused and a person still promises', () => {
+    expect(promisesHumanFollowUp('Our system will email you a confirmation.')).toBe(false);
+    expect(promisesHumanFollowUp("Our app'll remind you the day before.")).toBe(false);
+    expect(promisesHumanFollowUp('Our system will send you a confirmation and our team will call you.')).toBe(true);
+    expect(promisesHumanFollowUp('The system admin will call you.')).toBe(true);
+  });
+});
