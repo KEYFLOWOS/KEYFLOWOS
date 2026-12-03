@@ -90,6 +90,38 @@ async function openCartWithStocked(): Promise<HTMLElement> {
   return screen.findByRole("dialog", { name: /shopping cart/i });
 }
 
+/**
+ * The text of each catalog card naming `name`, found the way live journey G1 finds it (g-sell-online.spec.ts
+ * `cardTexts`): from the element whose own text is the name, up to the nearest ancestor that also holds a button or
+ * a picture. A stock state drawn outside that block (an overlay on the card's outer frame) is not on the card for G1.
+ */
+const cardTexts = (name: string): string[] => {
+  const root = document.querySelector("main") ?? document.body;
+  const named = Array.from(root.querySelectorAll("*")).filter(
+    (el) => el.children.length === 0 && (el.textContent ?? "").replace(/\s+/g, " ").trim() === name && !el.closest("[role=dialog]"),
+  );
+  return named.map((el) => {
+    let card: Element = el;
+    for (let up = 0; up < 10 && card.parentElement; up++) {
+      card = card.parentElement;
+      if (card.querySelector("button, img, [role=img]")) break;
+    }
+    return (card.textContent ?? "").replace(/\s+/g, " ").trim();
+  });
+};
+
+/** A cart line as the page stores it, with the stock fields it had when it was put in the cart. */
+const storedLine = (over: Record<string, unknown>) => ({ ...STOCKED, itemType: "product", requiresBooking: false, duration: null, ...over });
+
+/** The card's own + (on the catalog, not in the cart drawer) for the only product on the page. */
+const cardPlus = (): HTMLButtonElement => {
+  const plus = Array.from(document.querySelectorAll("main button svg.lucide-plus"))
+    .map((i) => i.closest("button") as HTMLButtonElement)
+    .find((b) => b && !b.closest("[role=dialog]") && /^\s*$/.test(b.textContent ?? ""));
+  if (!plus) throw new Error("no + on the product card");
+  return plus;
+};
+
 const plusIn = (root: HTMLElement): HTMLButtonElement => {
   const icon = root.querySelector("button svg.lucide-plus");
   const button = icon?.closest("button");
@@ -160,10 +192,59 @@ describe("SWP-STORE-PUBLIC-POLISH: the public store tells the truth", () => {
     }
   });
 
-  it("SPP-07 an in-stock product's card says it is in stock (G1)", async () => {
+  it("SPP-07 an in-stock product's card says it is in stock, inside the card as G1 reads it (G1)", async () => {
     products = [STOCKED];
     render(<PublicBookingPage />);
     await screen.findAllByText(STOCKED.name, { exact: true });
-    expect(screen.getAllByText(/^in stock$|^\d+ in stock$/i).length).toBeGreaterThan(0);
+    const cards = cardTexts(STOCKED.name);
+    expect(cards.length, `cards naming '${STOCKED.name}': ${JSON.stringify(cards)}`).toBeGreaterThan(0);
+    expect(cards.some((c) => /in stock|\bavailable\b|\b\d+\s+(?:left|in stock)\b/i.test(c)), `stock state on the card: ${JSON.stringify(cards)}`).toBe(true);
+  });
+
+  it("SPP-08 a low-stock product's card says how many are left, inside the card as G1 reads it", async () => {
+    const low = { ...STOCKED, id: "prod_sspp_low", name: "Pepper sauce", availableQuantity: 2, stockStatus: "low" };
+    products = [low];
+    render(<PublicBookingPage />);
+    await screen.findAllByText(low.name, { exact: true });
+    const cards = cardTexts(low.name);
+    expect(cards.some((c) => /only 2 left/i.test(c)), `'Only 2 left' on the card: ${JSON.stringify(cards)}`).toBe(true);
+  });
+
+  it("SPP-09 a cart line put in before a restock follows the fresh stock: + reaches the new stock (F2)", async () => {
+    products = [{ ...STOCKED, availableQuantity: 6 }];
+    window.localStorage.setItem(CART_KEY, JSON.stringify([storedLine({ availableQuantity: 3, quantity: 3 })]));
+    render(<PublicBookingPage />);
+    await screen.findAllByText(STOCKED.name, { exact: true });
+    fireEvent.click(await screen.findByRole("button", { name: /open cart/i }));
+    const dialog = await screen.findByRole("dialog", { name: /shopping cart/i });
+    await waitFor(() => expect(plusIn(dialog).disabled, "+ is open after the restock").toBe(false));
+    for (let i = 0; i < 6; i++) {
+      const plus = plusIn(dialog);
+      if (plus.disabled) break;
+      fireEvent.click(plus);
+    }
+    await waitFor(() => expect(storedCart()[0]?.quantity).toBe(6));
+    expect(plusIn(dialog).disabled, "+ stops at the new stock").toBe(true);
+  });
+
+  it("SPP-10 a cart line put in before the stock fell follows the fresh stock: + is closed at the new stock (F2)", async () => {
+    products = [{ ...STOCKED, availableQuantity: 2, stockStatus: "low" }];
+    window.localStorage.setItem(CART_KEY, JSON.stringify([storedLine({ availableQuantity: 10, quantity: 2 })]));
+    render(<PublicBookingPage />);
+    await screen.findAllByText(STOCKED.name, { exact: true });
+    fireEvent.click(await screen.findByRole("button", { name: /open cart/i }));
+    const dialog = await screen.findByRole("dialog", { name: /shopping cart/i });
+    await waitFor(() => expect(plusIn(dialog).disabled, "+ is closed at the fresh stock").toBe(true));
+    fireEvent.click(plusIn(dialog));
+    await act(() => new Promise<void>((r) => setTimeout(r, 50)));
+    expect(storedCart()[0]?.quantity).toBe(2);
+  });
+
+  it("SPP-11 the card's own + is disabled when the cart holds the whole stock (F4)", async () => {
+    products = [STOCKED];
+    window.localStorage.setItem(CART_KEY, JSON.stringify([storedLine({ quantity: 3 })]));
+    render(<PublicBookingPage />);
+    await screen.findAllByText(STOCKED.name, { exact: true });
+    await waitFor(() => expect(cardPlus().disabled, "the card's + is disabled at the stock").toBe(true));
   });
 });
