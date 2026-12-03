@@ -295,10 +295,10 @@ describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no
         const out = (await svc.handleInboundMessage({ ...inbound })).reply;
         expect(out).toBe(expected);
         // Regression guards: no punctuation glued to a greeting, sign-off or list header, and every input line that
-        // holds no promise is in the reply unchanged.
+        // holds no promise is in the reply unchanged (compared without its line ending, "\n" or "\r\n").
         expect(out).not.toMatch(/,\.|:\./);
-        const outLines = out.split('\n');
-        for (const line of reply.split('\n')) {
+        const outLines = out.split(/\r?\n/);
+        for (const line of reply.split(/\r?\n/)) {
           if (!promisesHumanFollowUp(line)) expect(outLines, `kept as written: ${JSON.stringify(line)}`).toContain(line);
         }
       });

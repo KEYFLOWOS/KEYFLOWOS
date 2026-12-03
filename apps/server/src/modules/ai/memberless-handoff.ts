@@ -95,7 +95,9 @@ export function phoneNoHandoffNextStep(route: BusinessContactRoute | null | unde
 //     "Someone will be with you shortly", "A human will take over", "Expect to hear from us", "We'll call."
 //   - Editing (fail-safe: a promise is never kept, but text beside one can go with it): a sentence with no end
 //     punctuation before a promise ("Thanks 🙂 We'll call you back"), an inline "— Name" after one, a sentence ending
-//     at a single capital ("Pick A. Then we'll call you back"), and a lone "P.S." left when its promise is removed.
+//     at a single capital ("Pick A. Then we'll call you back"), a lone "P.S." left when its promise is removed, and
+//     a bullet marker that belongs to a promise sentence ("- We'll call you back. Prices vary." keeps "Prices vary."
+//     without its "- "); only a whitespace indent is restored, and trailing spaces on an edited line are trimmed.
 
 /** Who would make the follow-up: we, I, someone, or a person or role of the business ("our manager", "a member of the team"). */
 const SUBJECT =
@@ -117,13 +119,22 @@ const BARE =
 /** The customer's message or request, passed on: "your message", "this", "it". */
 const THEIR_MESSAGE =
   String.raw`(?:(?:your|the)\s+(?:message|request|question|enquiry|inquiry|details|issue|case|complaint|query)|this|it)`;
+/** An automated sender's noun, when it ends the noun phrase: "our app" is automated, "our app support team" is people. */
+const AUTOMATED_NOUN =
+  String.raw`(?:automated\s+|automatic\s+|booking\s+|reminder\s+)?(?:system|bot|app|reminder)\b` +
+  String.raw`(?!\s+(?:support|team|staff|admin\w*|administrator|engineer|manager|developer|person|people|desk)s?\b)`;
 /**
- * An automated sender is not a person following up, when it is the subject ("Our system will email you"); the word
- * elsewhere does not excuse a person's promise ("Our app team will call you", "The system admin will call you").
+ * An automated sender's own clause is not a person following up ("Our system will email you"). Only its subject,
+ * future, verb and "you" are set aside, so a person's promise later in the sentence is still read ("Our system will
+ * send you a confirmation and our team will call you"); the word elsewhere excuses nothing ("The system admin will
+ * call you").
  */
-const AUTOMATED_SUBJECT =
-  /\b(?:our|the|your|an?)\s+(?:automated\s+|automatic\s+|booking\s+|reminder\s+)?(?:system|bot|app|reminder)\s*(?:['’]ll|\s+will|\s+shall|\s+is\s+going\s+to)\b[^.!?]*/gi;
-const FROM_AUTOMATED = String.raw`[^.!?]*\bfrom\s+(?:our|the|an?)\s+(?:automated\s+|automatic\s+|booking\s+)?(?:system|bot|app)\b`;
+const AUTOMATED_SUBJECT = new RegExp(
+  String.raw`\b(?:our|the|your|an?)\s+${AUTOMATED_NOUN}\s*(?:['’]ll|\s+will|\s+shall|\s+is\s+going\s+to)` +
+    String.raw`(?:\s+(?:[a-z]+ly|soon|also|then))?(?:\s+be)?\s+[a-z]+(?:\s+(?:back|out))?(?:\s+(?:to\s+|with\s+)?you)?(?:\s+back)?\b`,
+  'gi',
+);
+const FROM_AUTOMATED = String.raw`[^.!?]*\bfrom\s+(?:our|the|an?)\s+${AUTOMATED_NOUN}`;
 
 const FOLLOW_UP_PROMISES: readonly RegExp[] = [
   // "We'll contact you", "Our manager will call you", "Someone from the team is going to follow up", "We'll be reaching out".
@@ -173,7 +184,6 @@ function sentencesOf(line: string): string[] {
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
     if ((ch !== '.' && ch !== '!' && ch !== '?') || !/\s/.test(line[i + 1] ?? '')) continue;
-    if (/[.!?]/.test(line[i + 1] ?? '')) continue;
     const rest = line.slice(i + 1);
     if (/^\s+[\p{Ll}\d]/u.test(rest)) continue;
     const head = line.slice(start, i + 1);
@@ -193,13 +203,15 @@ function sentencesOf(line: string): string[] {
  * reply that promises nothing is unchanged.
  */
 export function withoutFollowUpPromises(reply: string, route: BusinessContactRoute | null | undefined): string {
+  const eol = reply.includes('\r\n') ? '\r\n' : '\n';
   const lines = reply.split('\n');
   const edited = lines.map((line) => {
     const pieces = sentencesOf(line);
     if (!pieces.some((piece) => promisesHumanFollowUp(piece))) return line;
     const indent = /^\s*/.exec(line)?.[0] ?? '';
+    const cr = line.endsWith('\r') ? '\r' : '';
     const kept = pieces.filter((piece) => !promisesHumanFollowUp(piece)).join('').trim();
-    return kept ? `${indent}${kept}` : null;
+    return kept ? `${indent}${kept}${cr}` : null;
   });
   if (edited.every((line, i) => line === lines[i])) return reply;
 
@@ -217,5 +229,5 @@ export function withoutFollowUpPromises(reply: string, route: BusinessContactRou
   while (out.length > 0 && out[0].trim() === '') out.shift();
   const text = out.join('\n').trimEnd();
   const next = inboundNoHandoffNextStep(route);
-  return text ? `${text}\n\n${next}` : next;
+  return text ? `${text}${eol}${eol}${next}` : next;
 }
