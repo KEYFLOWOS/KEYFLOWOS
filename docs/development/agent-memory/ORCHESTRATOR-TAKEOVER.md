@@ -8,6 +8,35 @@ everything you are doing can be handed over to another claude account").
 Rule: nothing needed to continue lives only in a session, a container, a scratch directory or a scheduled task. If
 you find something that does, move it into the ledger, `ORCHESTRATOR-STATE.md` or this file in the next docs wave.
 
+## 0. Before the ACK: check that the session can run proofs
+
+Cloud environments belong to an account. A new account starts in a bare one unless the owner creates the
+`keyflowos` environment first (`SECOND-ACCOUNT-SETUP.md` section 2: package managers allowed, the setup script). The
+takeover of 2026-12-03 skipped this and found out two hours later that it could not run a test.
+
+Run these before posting the ACK. Every one must pass for a full takeover:
+
+```bash
+git rev-parse --is-shallow-repository        # false (else: git fetch --unshallow origin main; if a hook blocks it,
+                                              # git fetch --depth=10000 origin main, and check again)
+git fetch origin '+refs/heads/coord/board:refs/remotes/origin/coord/board'   # programme-status.mjs reads it
+node -v                                       # equals v$(cat .nvmrc); the setup script installs it under /opt/node-<version>
+pnpm install --frozen-lockfile                # succeeds on that Node; node_modules exists
+test -f .env                                  # the local-only file the setup script writes; Release 0 rejects a run without it
+psql -h localhost -U keyflow -d keyflowos -c "select extname from pg_extension where extname = 'vector'"   # one row
+redis-cli ping                                # PONG
+```
+
+If Postgres or Redis is only down (a container restart stops both), start them as `SECOND-ACCOUNT-SETUP.md` says
+(`service postgresql start; redis-cli ping || redis-server --bind 127.0.0.1 --daemonize yes`) and check again: that is
+not a failed check. If a check still fails, do not work around it. Tell the owner which, and say in the ACK that the
+session holds the lane for R&D, reviews by reading (each marked "read, not run"), records and docs waves only.
+In such a session the only merges are docs-only waves. A code packet or code wave is not merged on reviews marked
+"read, not run" plus CI: it waits until a session that passes every check has run `WAVE-RUNBOOK.md` section 2 at the
+wave head, and no gate there or in section 5 is relaxed.
+Keep the resume point table in `ORCHESTRATOR-STATE.md` section 0 true, so the next session that can run proofs
+starts from it.
+
 ## 1. What carries over and where it lives
 
 | What | Where | Carries over to a new account? |
@@ -30,12 +59,13 @@ you find something that does, move it into the ledger, `ORCHESTRATOR-STATE.md` o
 ## 2. First message for the new session
 
 ```
-You are taking over the Claude lane (orchestrator) of the KEYFLOWOS v1 programme (repo KEYFLOWOS/KEYFLOWOS). Read
+You are taking over the Claude lane (orchestrator) of the KEYFLOWOS v1 programme (repo KEYFLOWOS/KEYFLOWOS). First
+run the checks in docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 0 and tell me the result. Read
 CLAUDE.md, then docs/development/agent-memory/README.md, docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md and
 docs/reconstruction/handoff/ORCHESTRATOR-STATE.md on origin/main, then the comments on issue #273 since the
 "Last written" date in ORCHESTRATOR-STATE.md. Run node scripts/agent-memory/status.mjs, next.mjs and roadmap.mjs and
 read NEXT.md. Post an ACK on #273 that names this session as the Claude lane from now on and names the session it
-takes over from. Follow ORCHESTRATOR-TAKEOVER.md section 3 before you create the loop or merge anything (one
+takes over from. Start from the resume point table in ORCHESTRATOR-STATE.md section 0. Follow ORCHESTRATOR-TAKEOVER.md section 3 before you create the loop or merge anything (one
 orchestrator at a time), then continue from NEXT.md. The repo is public: never post exploit detail,
 the server address, personal emails or secrets on GitHub.
 ```

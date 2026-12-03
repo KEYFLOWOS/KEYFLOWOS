@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "763a9db15d6ae4274bf5de9c1ace4e6ac1937ab9"
+  "v1_main_sha": "85ef61b8a6865c8ea670ae7c0e4e77b21b93d8f8"
  },
  "actions": {
   "claude": {
@@ -387,6 +387,13 @@
     "state": "needed"
    }
   ],
+  "RND-M-GENOME-SURFACES-REVENUE": [
+   {
+    "id": "FU-AUDIT-DECISIONS-ADMIN-SCOPE",
+    "priority": "P1",
+    "state": "needed"
+   }
+  ],
   "unclustered": [
    {
     "id": "FU-KEY-CORTEX-TOOL-SIGHT",
@@ -543,7 +550,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 122,
+  "follow_ups_todo": 123,
   "owner_open": 8
  }
 }
