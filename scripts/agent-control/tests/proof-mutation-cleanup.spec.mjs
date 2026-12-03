@@ -9,6 +9,8 @@
  * deleted, so the Windows EBUSY is simulated through the injected `rm`; the real tree kill is proven by these same
  * specs on windows-latest (the "Windows proof suites" leg runs scripts/agent-control/tests/*.spec.mjs).
  *
+ *   PMC-00  fixture  the corrupt mode really breaks a worktree's .git on this platform (on windows-latest it did not:
+ *                its .git is hidden, so writeFileSync failed with EPERM, the baseline failed and PMC-04/05 saw VACUOUS)
  *   PMC-01  RED  a proof that times out on the clean tree with a child holding the worktree: when runManifest returns
  *                the child is dead, the control is HARNESS at stage 'baseline-stopped', not live, and its mutated run
  *                never started
@@ -102,7 +104,10 @@ const git = (cwd, ...args) => {
  * logs "<mode> <cwd>" to KF_PMC_LOG. Modes:
  *   hold     start a child that keeps the worktree as its working directory, then never exit (a hung node --test)
  *   leave    start a child that outlives the proof, then exit as usual
- *   corrupt  break the worktree's .git after judging, so the runner must delete the worktree itself
+ *   corrupt  break the worktree's .git after judging, so the runner must delete the worktree itself. Git for Windows
+ *            creates a worktree's .git file hidden (core.hideDotFiles), and Windows refuses to open an existing
+ *            hidden file for CREATE_ALWAYS, so fs.writeFileSync('.git') fails there with EPERM: the file is rewritten
+ *            in place ('r+', truncate) instead, and the proof exits 3 if .git did not change (PMC-00)
  */
 function fixtureRepo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pmc-fixture-'));
@@ -132,7 +137,13 @@ function fixtureRepo() {
       "    const end = Date.now() + 5000;",
       "    while (!fs.readdirSync(process.env.KF_PMC_PIDS).some((f) => f === 'leave-' + process.pid) && Date.now() < end) {}",
       "  }",
-      "  if (mode === 'corrupt') fs.writeFileSync('.git', 'gitdir: /nonexistent/broken\\n');",
+      "  if (mode === 'corrupt') {",
+      "    const fd = fs.openSync('.git', 'r+');",
+      "    fs.ftruncateSync(fd, 0);",
+      "    fs.writeSync(fd, 'gitdir: /nonexistent/broken\\n', 0);",
+      "    fs.closeSync(fd);",
+      "    if (!fs.readFileSync('.git', 'utf8').includes('/nonexistent/broken')) process.exit(3);",
+      "  }",
       "  process.exit(ok ? 0 : 1);",
       "}",
       '',
@@ -178,6 +189,20 @@ function newLog() {
 }
 
 const busyError = (code, target) => Object.assign(new Error(`${code}: resource busy or locked, rmdir '${target}'`), { code });
+
+test('PMC-00 fixture: on this platform the corrupt mode really breaks a worktree\'s .git and exits 0 on the clean tree', () => {
+  const { dir, ref } = fixtureRepo();
+  const wtParent = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pmc-wt-'));
+  made.push(wtParent);
+  const wt = path.join(wtParent, 'wt');
+  git(dir, 'worktree', 'add', '-q', '--detach', wt, ref);
+  const before = fs.readFileSync(path.join(wt, '.git'), 'utf8');
+  const r = spawnSync(process.execPath, ['proof.mjs', 'corrupt'], { cwd: wt, encoding: 'utf8', env: { ...process.env, KF_PMC_LOG: '', KF_PMC_PIDS: pidDir } });
+  assert.equal(r.status, 0, `the corrupt proof passes on the clean tree: ${r.stdout}${r.stderr}`);
+  const after = fs.readFileSync(path.join(wt, '.git'), 'utf8');
+  assert.notEqual(after, before);
+  assert.equal(after, 'gitdir: /nonexistent/broken\n');
+});
 
 test('PMC-01 RED: a proof stopped on the clean tree is a harness event, its process tree is gone, and its mutated run never starts', () => {
   const { dir, ref } = fixtureRepo();
@@ -299,7 +324,7 @@ test('PMC-04 RED: a delete that is busy for a moment is retried, and every verdi
       { repoRoot: dir, ref, rm: busy.rm, sleep: () => {}, log: (line) => warnings.push(line) },
     ),
   );
-  assert.ok(busy.failures.length >= 2, 'the busy delete was reached (the broken worktree is deleted by the runner)');
+  assert.ok(busy.failures.length >= 2, `the busy delete was reached (the broken worktree is deleted by the runner): ${JSON.stringify(summary.results)}`);
   assert.deepEqual(summary.results.map((r) => [r.id, r.verdict, r.ok]), [['corrupt', 'LIVE', true], ['second', 'LIVE', true], ['third', 'LIVE', true]]);
   assert.deepEqual(summary.harness_warnings, []);
   assert.deepEqual(warnings, []);
@@ -318,7 +343,7 @@ test('PMC-05 RED: a delete that stays busy is a harness warning naming the direc
     ),
   );
   for (const stuck of new Set(busy.failures)) made.push(stuck);
-  assert.deepEqual(summary.results.map((r) => [r.id, r.verdict, r.ok]), [['corrupt', 'LIVE', true], ['second', 'LIVE', true], ['vacuous', 'VACUOUS', false]]);
+  assert.deepEqual(summary.results.map((r) => [r.id, r.verdict, r.ok]), [['corrupt', 'LIVE', true], ['second', 'LIVE', true], ['vacuous', 'VACUOUS', false]], JSON.stringify(summary.results));
   assert.equal(summary.live, 2);
   assert.equal(summary.vacuous, 1, 'not-live count: only the vacuous control');
 

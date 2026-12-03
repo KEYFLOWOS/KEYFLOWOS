@@ -175,6 +175,15 @@ Added after the reviews of `55e9c2e8c` (correctness CHANGES_REQUESTED, gates CON
   not reported stopped.
 - `worker-proof-shards.spec.mjs`: the report carries `verdict` and `harness_warnings`, and a HARNESS result is not ok.
 
+On `windows-latest` (wave #421, job 143984073415, at `6a131a7b3`) PMC-01, 02, 03, 06 and 08 passed and PMC-04 and 05
+failed: the fixture's `corrupt` control was VACUOUS there and its worktree was never deleted. Cause, in the fixture,
+not the harness: Git for Windows creates a worktree's `.git` file hidden (`core.hideDotFiles`), and Windows refuses
+`CREATE_ALWAYS` on an existing hidden file, so the proof's `fs.writeFileSync('.git', ...)` threw EPERM, the baseline
+failed and `.git` stayed intact. The fixture now rewrites `.git` in place (`r+`, truncate) and exits 3 if it did not
+change; PMC-00 checks on each platform that the corrupt mode really breaks `.git`. The same `writeFileSync('.git')`
+in `proof-mutation.spec.mjs` (PM-09, PM-11, PM-23, PM-27) most likely does nothing on Windows either; those tests
+assert only the controls after it, so they pass there without exercising a broken worktree. Not changed here.
+
 ## 7. Limits
 
 - Windows has no process group the runner can use after the shell has exited normally: a proof that exits 0 and
