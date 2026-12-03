@@ -314,8 +314,42 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
       ].join('\n'),
       [2],
     ],
+    // Review K12RACE-delta-correctness findings 1 and 3.
+    [
+      'mkdtempSync(join(__dirname, prefix)) is in the checkout',
+      "writeFileSync(join(mkdtempSync(join(__dirname, 'zz-')), 'p.spec.ts'), 'x');",
+      [1],
+    ],
+    [
+      'a ternary with one tmpdir() branch and one checkout branch counts as checkout',
+      "writeFileSync(join(process.env.CI ? tmpdir() : __dirname, 'zz.spec.ts'), 'x');",
+      [1],
+    ],
+    [
+      'a function-scoped var used outside its block',
+      [
+        'function f() {',
+        "  if (true) { var p = join(__dirname, 'zz.spec.ts'); }",
+        "  writeFileSync(p, 'x');",
+        '}',
+      ].join('\n'),
+      [3],
+    ],
   ])('the writer census: %s', (_shape, source, lines) => {
     expect(writersIn('x.spec.ts', source)).toEqual(lines);
+  });
+
+  // Review K12RACE-delta-correctness finding 2: a variable reassigned from itself
+  // (`p = join(p, ...)`) was resolved once per path through its values: exponential.
+  it('the writer census resolves 20 self-reassignments of one variable in well under a second', () => {
+    const source = [
+      "let p = join(__dirname, 'a');",
+      ...Array.from({ length: 20 }, (_, i) => `p = join(p, 'seg${i}');`),
+      "writeFileSync(p, 'x');",
+    ].join('\n');
+    const started = performance.now();
+    expect(writersIn('x.spec.ts', source)).toEqual([22]);
+    expect(performance.now() - started).toBeLessThan(1000);
   });
 
   // Review K12RACE-correctness finding 2 and K12RACE-delta-gates finding 4: keyed
