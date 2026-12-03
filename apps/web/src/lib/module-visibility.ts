@@ -12,7 +12,7 @@ import type { V1HiddenModuleKey } from "@keyflow/shared";
 import { isFeatureEnabled } from "./feature-flags";
 
 /** The v1 hidden modules (packages/shared v1-modules.ts) that have a build-time flag here so far; NAV-B-HIDE widens it. */
-export type HiddenModuleKey = Extract<V1HiddenModuleKey, "procurement">;
+export type HiddenModuleKey = Extract<V1HiddenModuleKey, "procurement" | "waitlist">;
 
 export function useModuleVisible(module: HiddenModuleKey): boolean {
   return isFeatureEnabled(module);

@@ -382,13 +382,8 @@ export default function PerformanceView({
                       </span>
                     </div>
                     <p className="text-[10px] text-muted-foreground line-clamp-2">{p.suggestion}</p>
+                    {/* SWP-CALENDAR-TRUTH (BUG-121): no Send Offer: a waitlist offer has no customer accept link in v1 (D-86). */}
                     <div className="flex items-center gap-2">
-                      <button
-                        className="text-[9px] px-1.5 py-0.5 rounded-md font-medium transition-colors hover:opacity-80"
-                        style={{ background: "hsl(var(--kf-accent1) / 0.1)", color: "hsl(var(--kf-accent1))" }}
-                      >
-                        Send Offer
-                      </button>
                       <span className="text-[9px] text-muted-foreground">{p.targetClientCount} clients</span>
                     </div>
                   </div>
