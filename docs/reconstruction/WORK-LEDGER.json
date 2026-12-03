@@ -3953,7 +3953,7 @@
    "question": "Does the product form take stock at create (journey B1)? Today it sends the owner to Inventory.",
    "default": "yes: a Stock number field, shown when the mode is Tracked, written through the existing inventory door after the create",
    "blocking": [
-    "CATALOG-GAPS"
+    "FU-L-064"
    ],
    "source": "RND-N section 8",
    "status": "open"
