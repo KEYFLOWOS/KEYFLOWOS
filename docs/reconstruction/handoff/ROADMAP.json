@@ -26,7 +26,7 @@
   ]
  },
  "total": {
-  "points_remaining": 1146.5,
+  "points_remaining": 1145.5,
   "points_done": 414.5,
   "pct_done": 26.6
  },
@@ -63,7 +63,7 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 18,
+   "in_flight": 19,
    "uncertain_done": 5,
    "owner_questions_open": 8,
    "window": {
@@ -118,12 +118,12 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 173,
+   "packets_remaining": 172,
    "packets_done": 3,
-   "points_remaining": 177,
+   "points_remaining": 176,
    "points_remaining_range": [
-    177,
-    177
+    176,
+    176
    ],
    "points_done": 3,
    "pct_done": 1.7,

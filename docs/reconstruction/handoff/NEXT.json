@@ -25,6 +25,12 @@
      "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
     },
     {
+     "id": "CLAUDE-LANE-LOOP",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "one orchestrator at a time: disable the old loop or get the owner to confirm the old session is stopped; then create the loop (every two hours, D-391) and check its last run each tick"
+    },
+    {
      "id": "V1-INVOICE-SHARE-DOORS",
      "priority": "P1",
      "stage": "queued",
@@ -391,11 +397,6 @@
   ],
   "unclustered": [
    {
-    "id": "FU-AUTONOMOUS-LOOP-RECREATE",
-    "priority": "P1",
-    "state": "not_needed"
-   },
-   {
     "id": "FU-KEY-CORTEX-TOOL-SIGHT",
     "priority": "P1",
     "state": "needed"
@@ -549,8 +550,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 18,
-  "follow_ups_todo": 122,
+  "in_flight_open": 19,
+  "follow_ups_todo": 121,
   "owner_open": 8
  }
 }

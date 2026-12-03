@@ -26,7 +26,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 **Taking over from another account or session: read `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` first.**
 
 **Start here (D-391; the loop is a scheduled task bound to one session and must be recreated by whoever holds the
-Claude lane: ledger row `FU-AUTONOMOUS-LOOP-RECREATE`; the old one, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
+Claude lane: ledger row `CLAUDE-LANE-LOOP`; the old one, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
 scripts/agent-memory/roadmap.mjs`, then read `NEXT.md` and `ROADMAP.md`. Edit the ledger on every state change, never
 only this file.**
 

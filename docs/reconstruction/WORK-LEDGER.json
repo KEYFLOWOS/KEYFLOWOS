@@ -944,6 +944,26 @@
    ],
    "next_action": "PR #432 in the merge queue; then a live journey run on main covers E6 and E7",
    "since": "2026-12-03"
+  },
+  {
+   "id": "CLAUDE-LANE-LOOP",
+   "title": "Recreate the D-391 autonomous loop in whichever session holds the Claude lane (the old scheduled task is bound to one session and its runs failed with access denied on 2026-12-03)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "ready",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "handoff check 2026-12-03; procedure: docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 3"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-AUTONOMOUS-LOOP-RECREATE"
+   ],
+   "next_action": "one orchestrator at a time: disable the old loop or get the owner to confirm the old session is stopped; then create the loop (every two hours, D-391) and check its last run each tick",
+   "since": "2026-12-03"
   }
  ],
  "follow_ups": [
@@ -2943,19 +2963,6 @@
    "lane": "both",
    "priority": "P3",
    "source": "PR #432 correctness ISD-C5, ISD-C6; security ISD-S6"
-  },
-  {
-   "size": "S",
-   "status": "todo",
-   "rnd": {
-    "cluster": null,
-    "state": "not_needed"
-   },
-   "id": "FU-AUTONOMOUS-LOOP-RECREATE",
-   "title": "The D-391 scheduled loop is bound to one session and its runs fail with access denied (2026-12-03): recreate it per ORCHESTRATOR-TAKEOVER.md section 3 in whichever session holds the Claude lane, and check its last run each tick",
-   "lane": "gate",
-   "priority": "P1",
-   "source": "handoff check 2026-12-03"
   }
  ],
  "owner_queue": [
