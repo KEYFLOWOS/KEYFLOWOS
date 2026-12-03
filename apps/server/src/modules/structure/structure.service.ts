@@ -195,8 +195,14 @@ export class StructureService {
    *                      configuration and not something a model should be
    *                      reasoning about or repeating.
    */
-  async listPeople(businessId: string, opts: { search?: string; limit?: number } = {}) {
+  async listPeople(
+    businessId: string,
+    // KEY-TOOL-DOMAIN-HIDE (review SEC-V61-3): false leaves out the org structure (job role, unit, reporting line),
+    // which is a hidden module's rows; the KEY people_list tool passes the business's sight of that module.
+    opts: { search?: string; limit?: number; includeStructure?: boolean } = {},
+  ) {
     const limit = Math.min(Math.max(opts.limit ?? 50, 1), 200);
+    const includeStructure = opts.includeStructure !== false;
 
     const [memberships, staff] = await Promise.all([
       this.prisma.client.membership.findMany({
@@ -215,7 +221,9 @@ export class StructureService {
             // its own proof that the assignment belongs here.
             where: { businessId, endedAt: null },
             orderBy: { isPrimary: 'desc' },
-            take: 1,
+            // No assignment is read at all when the structure is left out, so every field below is null and the
+            // search cannot match on it.
+            take: includeStructure ? 1 : 0,
             select: {
               orgUnit: { select: { name: true, type: true } },
               jobRole: { select: { name: true, level: true } },

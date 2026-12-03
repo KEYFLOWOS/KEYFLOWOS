@@ -1792,6 +1792,11 @@
       "packet": "V1-63 (KEY-TOOL-ALLOWLIST)"
     },
     {
+      "prefix": "v67c_",
+      "owner": "apps/server/test/key-v1-domain-hide.integration.test.ts",
+      "packet": "V1-67 (KEY-TOOL-DOMAIN-HIDE)"
+    },
+    {
       "prefix": "v92u_",
       "owner": "apps/server/test/cross-business-intelligence.integration.test.ts",
       "packet": "V1-92 (P313 FG-SEC-CROSS-BIZ-REV-ALS)"

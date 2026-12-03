@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "packageId": "KF-EXEC-ACTION-001",
-  "description": "Negative controls for the KEY action boundary (helpdesk_create_ticket). Each restores one defect and names the tests that must then fail. Run with scripts/proof-admission/negative-controls.mjs against a migrated local database.",
+  "description": "Negative controls for the KEY action boundary (helpdesk_create_ticket). Each restores one defect and names the tests that must then fail. Run with scripts/proof-admission/negative-controls.mjs against a migrated local database. Titles amended under D-399 (KEY-TOOL-DOMAIN-HIDE, option (a); OQ-RND-I-02 fallback (iii)): the boundary is dormant in v1, and its cases prove its machinery with the helpdesk module seen.",
   "proofs": {
     "unit": {
       "cwd": "apps/server",
@@ -66,10 +66,10 @@
       },
       "mustFail": {
         "unit": [
-          "KeyActionProposalService EXECUTE_TOOL wrapper identity it is evaluated as helpdesk_create_ticket and executed by the boundary alone"
+          "KeyActionProposalService EXECUTE_TOOL wrapper identity (D-399: boundary dormant in v1; its machinery with the helpdesk module seen) it is evaluated as helpdesk_create_ticket and executed by the boundary alone"
         ],
         "core": [
-          "P1 — capability identity: a wrapper never substitutes for the capability it is governed as helpdesk_create_ticket, never as key_autonomy.EXECUTE_TOOL"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P1 — capability identity: a wrapper never substitutes for the capability it is governed as helpdesk_create_ticket, never as key_autonomy.EXECUTE_TOOL"
         ]
       }
     },
@@ -84,11 +84,11 @@
       },
       "mustFail": {
         "unit": [
-          "KeyActionProposalService EXECUTE_TOOL wrapper identity a proposal for helpdesk_create_ticket is sealed with the capability, not the wrapper"
+          "KeyActionProposalService EXECUTE_TOOL wrapper identity (D-399: boundary dormant in v1; its machinery with the helpdesk module seen) a proposal for helpdesk_create_ticket is sealed with the capability, not the wrapper"
         ],
         "core": [
-          "P1 — capability identity: a wrapper never substitutes for the capability an EXECUTE_TOOL proposal for the tool is sealed as helpdesk_create_ticket",
-          "P1 — capability identity: a wrapper never substitutes for the capability it is governed as helpdesk_create_ticket, never as key_autonomy.EXECUTE_TOOL"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P1 — capability identity: a wrapper never substitutes for the capability an EXECUTE_TOOL proposal for the tool is sealed as helpdesk_create_ticket",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P1 — capability identity: a wrapper never substitutes for the capability it is governed as helpdesk_create_ticket, never as key_autonomy.EXECUTE_TOOL"
         ]
       }
     },
@@ -103,10 +103,10 @@
       },
       "mustFail": {
         "unit": [
-          "KeyActionProposalService EXECUTE_TOOL wrapper identity it is evaluated as helpdesk_create_ticket and executed by the boundary alone"
+          "KeyActionProposalService EXECUTE_TOOL wrapper identity (D-399: boundary dormant in v1; its machinery with the helpdesk module seen) it is evaluated as helpdesk_create_ticket and executed by the boundary alone"
         ],
         "core": [
-          "P1 — capability identity: a wrapper never substitutes for the capability it is governed as helpdesk_create_ticket, never as key_autonomy.EXECUTE_TOOL"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P1 — capability identity: a wrapper never substitutes for the capability it is governed as helpdesk_create_ticket, never as key_autonomy.EXECUTE_TOOL"
         ]
       }
     },
@@ -121,11 +121,11 @@
       },
       "mustFail": {
         "unit": [
-          "KeyActionProposalService EXECUTE_TOOL wrapper identity its approval is control evidence recorded by the boundary, and needs someone to name"
+          "KeyActionProposalService EXECUTE_TOOL wrapper identity (D-399: boundary dormant in v1; its machinery with the helpdesk module seen) its approval is control evidence recorded by the boundary, and needs someone to name"
         ],
         "core": [
-          "P1 — capability identity: a wrapper never substitutes for the capability an approval with nobody to name is refused",
-          "P1 — capability identity: a wrapper never substitutes for the capability it is governed as helpdesk_create_ticket, never as key_autonomy.EXECUTE_TOOL"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P1 — capability identity: a wrapper never substitutes for the capability an approval with nobody to name is refused",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P1 — capability identity: a wrapper never substitutes for the capability it is governed as helpdesk_create_ticket, never as key_autonomy.EXECUTE_TOOL"
         ]
       }
     },
@@ -144,7 +144,7 @@
           "fingerprint names every material field of the envelope"
         ],
         "core": [
-          "P2 — mutated parameters invalidate prior control evidence evidence for the original priority does not clear a changed one"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence evidence for the original priority does not clear a changed one"
         ]
       }
     },
@@ -162,11 +162,11 @@
           "computeClearance evidence for other parameters does not clear these"
         ],
         "core": [
-          "P2 — mutated parameters invalidate prior control evidence evidence for the original title does not clear a changed one",
-          "P2 — mutated parameters invalidate prior control evidence evidence for the original description does not clear a changed one",
-          "P2 — mutated parameters invalidate prior control evidence evidence for the original contactId does not clear a changed one",
-          "P2 — mutated parameters invalidate prior control evidence evidence for the original priority does not clear a changed one",
-          "P2 — mutated parameters invalidate prior control evidence evidence for the original source does not clear a changed one"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence evidence for the original title does not clear a changed one",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence evidence for the original description does not clear a changed one",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence evidence for the original contactId does not clear a changed one",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence evidence for the original priority does not clear a changed one",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence evidence for the original source does not clear a changed one"
         ]
       }
     },
@@ -184,7 +184,7 @@
           "computeClearance a changed envelope is refused before anything else, even when no control is required"
         ],
         "core": [
-          "P2 — mutated parameters invalidate prior control evidence an envelope changed under an unchanged fingerprint is refused outright"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence an envelope changed under an unchanged fingerprint is refused outright"
         ]
       }
     },
@@ -199,10 +199,10 @@
       },
       "mustFail": {
         "core": [
-          "P2 — mutated parameters invalidate prior control evidence arguments presented with an action id must be the ones recorded for it"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P2 — mutated parameters invalidate prior control evidence arguments presented with an action id must be the ones recorded for it"
         ],
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E8 — the executor plugin admits a proposal by its id against its sealed envelope, or not at all"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E8 — the executor plugin admits a proposal by its id against its sealed envelope, or not at all"
         ]
       }
     },
@@ -217,9 +217,9 @@
       },
       "mustFail": {
         "surfaces": [
-          "P3 — a client-resubmitted confirmation cannot execute a resubmitted tool name and arguments execute nothing and never reach the executor",
-          "P3 — a client-resubmitted confirmation cannot execute even an owner’s resubmission executes nothing",
-          "P3 — a client-resubmitted confirmation cannot execute the confirm route with the old body (a tool name and arguments, no id) executes nothing"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P3 — a client-resubmitted confirmation cannot execute a resubmitted tool name and arguments execute nothing and never reach the executor",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P3 — a client-resubmitted confirmation cannot execute even an owner’s resubmission executes nothing",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P3 — a client-resubmitted confirmation cannot execute the confirm route with the old body (a tool name and arguments, no id) executes nothing"
         ]
       }
     },
@@ -237,10 +237,10 @@
           "evidenceKindFor someone else clears a confirmation only as an approver at the capability tier"
         ],
         "core": [
-          "control evidence is server-issued and bound to the action and the principal another staff member cannot confirm it for them"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: control evidence is server-issued and bound to the action and the principal another staff member cannot confirm it for them"
         ],
         "surfaces": [
-          "P3 — a client-resubmitted confirmation cannot execute someone else’s confirmation id does not confirm for them"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P3 — a client-resubmitted confirmation cannot execute someone else’s confirmation id does not confirm for them"
         ]
       }
     },
@@ -255,7 +255,7 @@
       },
       "mustFail": {
         "core": [
-          "tenant binding of an action \"No, cancel\" voids only the caller’s own action"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: tenant binding of an action \"No, cancel\" voids only the caller’s own action"
         ]
       }
     },
@@ -270,11 +270,11 @@
       },
       "mustFail": {
         "core": [
-          "P4 — revocation or demotion before claim admission yields zero tickets the approver’s Membership is hard-deleted after they approved",
-          "P4 — revocation or demotion before claim admission yields zero tickets the approver is demoted from ADMIN to STAFF after they approved",
-          "P4 — revocation or demotion before claim admission yields zero tickets the approver’s tier is lowered below the capability tier after they approved",
-          "P4 — revocation or demotion before claim admission yields zero tickets SUPER_ADMIN may approve without a Membership, and loses that with the role",
-          "P4 — revocation or demotion before claim admission yields zero tickets a revocation still in flight makes admission wait, and is observed once it commits"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets the approver’s Membership is hard-deleted after they approved",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets the approver is demoted from ADMIN to STAFF after they approved",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets the approver’s tier is lowered below the capability tier after they approved",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets SUPER_ADMIN may approve without a Membership, and loses that with the role",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets a revocation still in flight makes admission wait, and is observed once it commits"
         ]
       }
     },
@@ -289,8 +289,8 @@
       },
       "mustFail": {
         "core": [
-          "P4 — revocation or demotion before claim admission yields zero tickets a revocation still in flight makes admission wait, and is observed once it commits",
-          "P4 — revocation or demotion before claim admission yields zero tickets a revocation that starts during admission waits for the claim to commit"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets a revocation still in flight makes admission wait, and is observed once it commits",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets a revocation that starts during admission waits for the claim to commit"
         ]
       }
     },
@@ -305,7 +305,7 @@
       },
       "mustFail": {
         "core": [
-          "P4 — revocation or demotion before claim admission yields zero tickets the requester is banned after KEY autonomy would have cleared their action"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets the requester is banned after KEY autonomy would have cleared their action"
         ]
       }
     },
@@ -324,7 +324,7 @@
           "resolvePrincipalAuthority a banned user has no authority"
         ],
         "core": [
-          "P4 — revocation or demotion before claim admission yields zero tickets the requester is banned after KEY autonomy would have cleared their action"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets the requester is banned after KEY autonomy would have cleared their action"
         ]
       }
     },
@@ -342,7 +342,7 @@
           "resolvePrincipalAuthority the owner with no Membership row has no authority (D-104): basis none, tier 0, no membership"
         ],
         "core": [
-          "P4 — revocation or demotion before claim admission yields zero tickets the owner with no Membership row is refused at the boundary (D-104): prepare answers DENY PRINCIPAL_NOT_AUTHORIZED, nothing can be confirmed, and no ticket is created"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets the owner with no Membership row is refused at the boundary (D-104): prepare answers DENY PRINCIPAL_NOT_AUTHORIZED, nothing can be confirmed, and no ticket is created"
         ]
       }
     },
@@ -360,9 +360,9 @@
           "evidenceKindFor an approval needs the tier"
         ],
         "core": [
-          "Q1/Q4 — surfaces with no trusted principal cannot execute INBOUND_CONVERSATION files a human proposal and creates no ticket, at any autonomy level",
-          "Q1/Q4 — surfaces with no trusted principal cannot execute PLAN_QUEUE files a human proposal and creates no ticket, at any autonomy level",
-          "P4 — revocation or demotion before claim admission yields zero tickets a STAFF member below the capability tier cannot approve a proposal nobody requested: approval needs the capability tier"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute INBOUND_CONVERSATION files a human proposal and creates no ticket, at any autonomy level",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute PLAN_QUEUE files a human proposal and creates no ticket, at any autonomy level",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P4 — revocation or demotion before claim admission yields zero tickets a STAFF member below the capability tier cannot approve a proposal nobody requested: approval needs the capability tier"
         ]
       }
     },
@@ -377,10 +377,10 @@
       },
       "mustFail": {
         "core": [
-          "P5 — tightened policy or reduced autonomy forces reevaluation or rejection autonomy that would have cleared the action is reduced before admission",
-          "P5 — tightened policy or reduced autonomy forces reevaluation or rejection the tool is blocked after the requester confirmed",
-          "P5 — tightened policy or reduced autonomy forces reevaluation or rejection the business is put in advisory mode after an approval",
-          "P5 — tightened policy or reduced autonomy forces reevaluation or rejection a policy store that cannot be read is a refusal, not a default"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P5 — tightened policy or reduced autonomy forces reevaluation or rejection autonomy that would have cleared the action is reduced before admission",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P5 — tightened policy or reduced autonomy forces reevaluation or rejection the tool is blocked after the requester confirmed",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P5 — tightened policy or reduced autonomy forces reevaluation or rejection the business is put in advisory mode after an approval",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P5 — tightened policy or reduced autonomy forces reevaluation or rejection a policy store that cannot be read is a refusal, not a default"
         ]
       }
     },
@@ -395,7 +395,7 @@
       },
       "mustFail": {
         "core": [
-          "P6 — concurrent N-way execution gives exactly one claim and one ticket 12 concurrent admissions of one cleared action"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P6 — concurrent N-way execution gives exactly one claim and one ticket 12 concurrent admissions of one cleared action"
         ]
       }
     },
@@ -410,12 +410,12 @@
       },
       "mustFail": {
         "core": [
-          "control evidence is server-issued and bound to the action and the principal an approval status with no evidence behind it is not clearance",
-          "control evidence is server-issued and bound to the action and the principal a bare boolean in the evidence column is not evidence",
-          "control evidence is server-issued and bound to the action and the principal an approval flag in the evidence column is not evidence"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: control evidence is server-issued and bound to the action and the principal an approval status with no evidence behind it is not clearance",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: control evidence is server-issued and bound to the action and the principal a bare boolean in the evidence column is not evidence",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: control evidence is server-issued and bound to the action and the principal an approval flag in the evidence column is not evidence"
         ],
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E8 — KeyActionProposalService.execute never reaches the plugin for this capability"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E8 — KeyActionProposalService.execute never reaches the plugin for this capability"
         ]
       }
     },
@@ -435,7 +435,7 @@
           "computeClearance evidence with an unreadable expiry is expired"
         ],
         "core": [
-          "control evidence is server-issued and bound to the action and the principal expired evidence clears nothing, and the action goes back to waiting"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: control evidence is server-issued and bound to the action and the principal expired evidence clears nothing, and the action goes back to waiting"
         ]
       }
     },
@@ -454,18 +454,18 @@
           "deriveControlRequirement with no trusted principal on PLAN_QUEUE, KEY autonomy cannot clear it: a human at the capability tier must"
         ],
         "core": [
-          "Q1/Q4 — surfaces with no trusted principal cannot execute INBOUND_CONVERSATION files a human proposal and creates no ticket, at any autonomy level",
-          "Q1/Q4 — surfaces with no trusted principal cannot execute PLAN_QUEUE files a human proposal and creates no ticket, at any autonomy level",
-          "Q1/Q4 — surfaces with no trusted principal cannot execute CORTEX_BRIDGE files a human proposal and creates no ticket, at any autonomy level",
-          "Q1/Q4 — surfaces with no trusted principal cannot execute CUSTOM_LOGIC files a human proposal and creates no ticket, at any autonomy level",
-          "Q1/Q4 — surfaces with no trusted principal cannot execute PRO_AUTO_MONITOR files a human proposal and creates no ticket, at any autonomy level"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute INBOUND_CONVERSATION files a human proposal and creates no ticket, at any autonomy level",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute PLAN_QUEUE files a human proposal and creates no ticket, at any autonomy level",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute CORTEX_BRIDGE files a human proposal and creates no ticket, at any autonomy level",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute CUSTOM_LOGIC files a human proposal and creates no ticket, at any autonomy level",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute PRO_AUTO_MONITOR files a human proposal and creates no ticket, at any autonomy level"
         ],
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them autoExecuteToolForMonitoring, which overrides the oversight mode",
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them execute_custom_logic’s inner executor",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E5 — ConversationalAIService: a confident model does not stand in for a person",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — ActionDispatcherService: one proposal, no retries, no ticket",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E9 — KeyCortexEfferentBridgeService: a context user id is not a principal"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them autoExecuteToolForMonitoring, which overrides the oversight mode",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them execute_custom_logic’s inner executor",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E5 — ConversationalAIService: a confident model does not stand in for a person",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — ActionDispatcherService: one proposal, no retries, no ticket",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E9 — KeyCortexEfferentBridgeService: a context user id is not a principal"
         ]
       }
     },
@@ -484,11 +484,11 @@
           "deriveControlRequirement PHONE_STREAM is denied before policy or principal is considered, whatever they say"
         ],
         "core": [
-          "Q1/Q4 — surfaces with no trusted principal cannot execute PHONE_STREAM is refused and writes nothing, not even a proposal",
-          "Q1/Q4 — surfaces with no trusted principal cannot execute PHONE_STREAM claiming a principal is refused and writes nothing, not even a proposal"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute PHONE_STREAM is refused and writes nothing, not even a proposal",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute PHONE_STREAM claiming a principal is refused and writes nothing, not even a proposal"
         ],
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E4 — PhoneVoiceService tells the model nothing was done, and nothing was"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E4 — PhoneVoiceService tells the model nothing was done, and nothing was"
         ]
       }
     },
@@ -506,13 +506,13 @@
           "deriveControlRequirement UNDECLARED is denied before policy or principal is considered, whatever they say"
         ],
         "core": [
-          "Q1/Q4 — surfaces with no trusted principal cannot execute a caller that declares no surface is refused and writes nothing, not even a proposal",
-          "Q1/Q4 — surfaces with no trusted principal cannot execute a caller with a made-up surface is refused and writes nothing, not even a proposal"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute a caller that declares no surface is refused and writes nothing, not even a proposal",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: Q1/Q4 — surfaces with no trusted principal cannot execute a caller with a made-up surface is refused and writes nothing, not even a proposal"
         ],
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolByName with no context (the old E4 and E11 call shape)",
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolDirectly with no context (the old E5, E7, E8 and E9 call shape)",
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolDirect with no context (the old E10 call shape)"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolByName with no context (the old E4 and E11 call shape)",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolDirectly with no context (the old E5, E7, E8 and E9 call shape)",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolDirect with no context (the old E10 call shape)"
         ]
       }
     },
@@ -531,17 +531,17 @@
           "surface inventory: who can write a SupportTicket HelpdeskService.createTicket, the manual operation, is called only by the human route"
         ],
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolByName with no context (the old E4 and E11 call shape)",
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolDirectly with no context (the old E5, E7, E8 and E9 call shape)",
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolDirect with no context (the old E10 call shape)",
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them autoExecuteToolForMonitoring, which overrides the oversight mode",
-          "P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them execute_custom_logic’s inner executor",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E4 — PhoneVoiceService tells the model nothing was done, and nothing was",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E5 — ConversationalAIService: a confident model does not stand in for a person",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — ActionDispatcherService: one proposal, no retries, no ticket",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E9 — KeyCortexEfferentBridgeService: a context user id is not a principal",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E10 — GraphActionsController: an authenticated caller is asked to confirm; quick-confirm is no longer ignored",
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E6 — executePlan: plan approval is not a confirmation of the action"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolByName with no context (the old E4 and E11 call shape)",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolDirectly with no context (the old E5, E7, E8 and E9 call shape)",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them executeToolDirect with no context (the old E10 call shape)",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them autoExecuteToolForMonitoring, which overrides the oversight mode",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the orchestrator’s executor entries, called the way each surface used to call them execute_custom_logic’s inner executor",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E4 — PhoneVoiceService tells the model nothing was done, and nothing was",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E5 — ConversationalAIService: a confident model does not stand in for a person",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — ActionDispatcherService: one proposal, no retries, no ticket",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E9 — KeyCortexEfferentBridgeService: a context user id is not a principal",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E10 — GraphActionsController: an authenticated caller is asked to confirm; quick-confirm is no longer ignored",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E6 — executePlan: plan approval is not a confirmation of the action"
         ]
       }
     },
@@ -556,7 +556,7 @@
       },
       "mustFail": {
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — ActionDispatcherService: one proposal, no retries, no ticket"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — ActionDispatcherService: one proposal, no retries, no ticket"
         ]
       }
     },
@@ -571,7 +571,7 @@
       },
       "mustFail": {
         "core": [
-          "P8 — successful outcome evidence names the actual SupportTicket the ticket, the action record and the claim agree, and the ticket is the envelope"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P8 — successful outcome evidence names the actual SupportTicket the ticket, the action record and the claim agree, and the ticket is the envelope"
         ]
       }
     },
@@ -586,7 +586,7 @@
       },
       "mustFail": {
         "core": [
-          "P9 — failure is explicit; a rollback before commit is retryable and never duplicates a domain failure is recorded as FAILED, with the reason, and is not retried into a ticket"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P9 — failure is explicit; a rollback before commit is retryable and never duplicates a domain failure is recorded as FAILED, with the reason, and is not retried into a ticket"
         ]
       }
     },
@@ -601,7 +601,7 @@
       },
       "mustFail": {
         "core": [
-          "P9 — failure is explicit; a rollback before commit is retryable and never duplicates a crash after the ticket insert and before the commit leaves nothing, and the retry makes one ticket"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P9 — failure is explicit; a rollback before commit is retryable and never duplicates a crash after the ticket insert and before the commit leaves nothing, and the retry makes one ticket"
         ]
       }
     },
@@ -616,8 +616,8 @@
       },
       "mustFail": {
         "core": [
-          "P9 — failure is explicit; a rollback before commit is retryable and never duplicates a domain failure is recorded as FAILED, with the reason, and is not retried into a ticket",
-          "P9 — failure is explicit; a rollback before commit is retryable and never duplicates a write the database rejects is a FAILED outcome, and the claim does not survive it"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P9 — failure is explicit; a rollback before commit is retryable and never duplicates a domain failure is recorded as FAILED, with the reason, and is not retried into a ticket",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P9 — failure is explicit; a rollback before commit is retryable and never duplicates a write the database rejects is a FAILED outcome, and the claim does not survive it"
         ]
       }
     },
@@ -632,9 +632,9 @@
       },
       "mustFail": {
         "core": [
-          "P10 — the principal chain is preserved approved proposal from a principalless surface",
-          "P10 — the principal chain is preserved requester-confirmed action from chat",
-          "P10 — the principal chain is preserved action cleared by KEY autonomy for a trusted requester: nobody approved it, and it says so"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P10 — the principal chain is preserved approved proposal from a principalless surface",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P10 — the principal chain is preserved requester-confirmed action from chat",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P10 — the principal chain is preserved action cleared by KEY autonomy for a trusted requester: nobody approved it, and it says so"
         ]
       }
     },
@@ -649,12 +649,12 @@
       },
       "mustFail": {
         "core": [
-          "a plan step is one action, however often and from wherever the step is run the step run again after its proposal was approved executes the approved action",
-          "a plan step is one action, however often and from wherever the step is run a step whose proposal the plan executor created is found by the queue run that follows its approval",
-          "a plan step is one action, however often and from wherever the step is run the step run again after it executed is given the same ticket and creates nothing"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: a plan step is one action, however often and from wherever the step is run the step run again after its proposal was approved executes the approved action",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: a plan step is one action, however often and from wherever the step is run a step whose proposal the plan executor created is found by the queue run that follows its approval",
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: a plan step is one action, however often and from wherever the step is run the step run again after it executed is given the same ticket and creates nothing"
         ],
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — the approved step, run again by the dispatcher, executes once"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — the approved step, run again by the dispatcher, executes once"
         ]
       }
     },
@@ -669,7 +669,7 @@
       },
       "mustFail": {
         "core": [
-          "a plan step is one action, however often and from wherever the step is run outside a plan step, an approved action is never picked up by a look-alike request"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: a plan step is one action, however often and from wherever the step is run outside a plan step, an approved action is never picked up by a look-alike request"
         ]
       }
     },
@@ -684,9 +684,9 @@
       },
       "mustFail": {
         "unit": [
-          "KeyCortexToolRegistryService — a handler that did not execute a \"sent for approval\" answer is returned as it is and scored as nothing",
-          "KeyCortexToolRegistryService — a handler that did not execute a refusal is scored as nothing either",
-          "KeyCortexToolRegistryService — a handler that did not execute five refusals do not make a failing tool of it"
+          "KeyCortexToolRegistryService — a handler that did not execute (D-399: on crm_add_task, a v1 tool) a \"sent for approval\" answer is returned as it is and scored as nothing",
+          "KeyCortexToolRegistryService — a handler that did not execute (D-399: on crm_add_task, a v1 tool) a refusal is scored as nothing either",
+          "KeyCortexToolRegistryService — a handler that did not execute (D-399: on crm_add_task, a v1 tool) five refusals do not make a failing tool of it"
         ]
       }
     },
@@ -701,7 +701,7 @@
       },
       "mustFail": {
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E9 — KeyCortexEfferentBridgeService: a context user id is not a principal"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E9 — KeyCortexEfferentBridgeService: a context user id is not a principal"
         ]
       }
     },
@@ -716,7 +716,7 @@
       },
       "mustFail": {
         "surfaces": [
-          "P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — proposals filed by the dispatcher never open the tool’s circuit breaker"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary the classes that own each surface E7 — proposals filed by the dispatcher never open the tool’s circuit breaker"
         ]
       }
     },
@@ -746,7 +746,7 @@
       },
       "mustFail": {
         "core": [
-          "the supplementary execution log is written once per execution the confirm path writes it, because it no longer passes through executeTool"
+          "D-399, dormant in v1, its machinery with the helpdesk module seen: the supplementary execution log is written once per execution the confirm path writes it, because it no longer passes through executeTool"
         ]
       }
     }

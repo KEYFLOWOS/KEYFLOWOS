@@ -1,4 +1,6 @@
-import { Injectable, Logger, Inject } from '@nestjs/common';
+import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
+import { PrismaService } from '../../core/prisma/prisma.service';
+import { resolveKeyToolSight } from './key-tool-sight';
 import { BusinessGraphService } from './business-graph.service';
 import { AiMemoryService } from './ai-memory.service';
 import { ModelGatewayService, GatewayMessage } from './model-gateway.service';
@@ -137,9 +139,15 @@ export class IntentParserService {
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
     @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    // Appended (specs construct this positionally). Without it the sight is the fail-closed one: no hidden-module tool.
+    @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,
   ) {}
 
   async parse(businessId: string, userInput: string): Promise<ParsedIntent> {
+    // KEY-TOOL-DOMAIN-HIDE: the planner prompt lists only the tools this business's sight offers, and a candidate the
+    // model names outside it is dropped (the same answer the Flow and cortex menus read).
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId);
+    const availableTools = AVAILABLE_TOOLS.filter((name) => toolSight.offered(name));
     const snapshot = await this.businessGraph.getSnapshot(businessId);
     const contextString = this.businessGraph.buildContextString(snapshot);
 
@@ -152,7 +160,7 @@ BUSINESS CONTEXT:
 ${contextString}${memorySection}
 
 AVAILABLE TOOLS:
-${AVAILABLE_TOOLS.join(', ')}
+${availableTools.join(', ')}
 
 RISK TIERS:
 - Tier 1: Safe read/organize actions (search, list, create drafts, tag, add notes/tasks)
@@ -195,7 +203,7 @@ Parse the user's input and call parse_intent with the structured result. Be spec
         scope: parsed.scope || [],
         modules: parsed.modules || [],
         missingInfo: parsed.missingInfo || [],
-        actionCandidates: (parsed.actionCandidates || []).map((ac: any) => ({
+        actionCandidates: (parsed.actionCandidates || []).filter((ac: { toolName?: unknown } | null) => toolSight.offered(typeof ac?.toolName === 'string' ? ac.toolName : '')).map((ac: any) => ({
           toolName: ac.toolName,
           description: ac.description,
           confidence: typeof ac.confidence === 'number' ? ac.confidence : 0.5,

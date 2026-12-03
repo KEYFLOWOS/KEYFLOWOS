@@ -18,6 +18,29 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildBoundaryFixture, settle } from './helpers/key-action-boundary.fixture';
 
+/*
+ * D-399 (KEY-TOOL-DOMAIN-HIDE, option (a); OQ-RND-I-02 fallback (iii)). The boundary's only adopted capability is
+ * helpdesk_create_ticket, and v1 hides it from every business: a business with no helpdesk rows does not see the
+ * module, and one that holds them sees it read-only (packages/shared/src/v1-modules.ts, read by v1ModuleSight). So in
+ * v1 the boundary is dormant, until KEY-BOUNDARY-V1-CAPABILITY adopts a capability the owner names. Every case of
+ * KF-EXEC-ACTION-001 below proves the boundary's machinery, so it runs with the list answering that the business sees
+ * the helpdesk module whole (`helpdeskSight.seesHelpdesk`, on by default): the switch replaces only v1ModuleSight's
+ * answer for the module that holds the capability, and every reader of the sight (the proposal writer and its
+ * executor, the orchestrator's executor, the cortex registry and the boundary's prepare and admit) still resolves it
+ * from the real database as it does live. The cases titled "D-399: in v1 the boundary is dormant" turn the switch off
+ * and prove what v1 does with the list's real answer.
+ */
+const helpdeskSight = vi.hoisted(() => ({ seesHelpdesk: true }));
+vi.mock('@keyflow/shared', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@keyflow/shared')>();
+  const capabilityModule = actual.V1_HIDDEN_MODULES.find((m) => (m.keyTools as readonly string[]).includes('helpdesk_create_ticket'))?.key;
+  return {
+    ...actual,
+    v1ModuleSight: (...args: Parameters<typeof actual.v1ModuleSight>) =>
+      helpdeskSight.seesHelpdesk && args[0].key === capabilityModule ? 'full' : actual.v1ModuleSight(...args),
+  };
+});
+
 type BoundaryFixture = Awaited<ReturnType<typeof buildBoundaryFixture>>;
 
 const TOOL = 'helpdesk_create_ticket';
@@ -84,6 +107,7 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
+  helpdeskSight.seesHelpdesk = true;
   await fx.reset();
   fx.provide(FlowOrchestratorService, orchestrator);
   await fx.setAutonomy(4, { approvedTools: [TOOL] });
@@ -99,7 +123,7 @@ const ARGS = { title: 'Take a message', description: 'Caller wants a call back' 
 const noTickets = async () => expect(await fx.tickets()).toHaveLength(0);
 
 // ---------------------------------------------------------------------------
-describe('P7 — no surface reaches the ticket write around the boundary', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P7 — no surface reaches the ticket write around the boundary', () => {
   describe('the orchestrator’s executor entries, called the way each surface used to call them', () => {
     it('executeToolByName with no context (the old E4 and E11 call shape)', async () => {
       const r = await settle(orchestrator.executeToolByName(ID.bizA, TOOL, { ...ARGS }));
@@ -492,7 +516,7 @@ describe('P7 — no surface reaches the ticket write around the boundary', () =>
 });
 
 // ---------------------------------------------------------------------------
-describe('P3 — a client-resubmitted confirmation cannot execute', () => {
+describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P3 — a client-resubmitted confirmation cannot execute', () => {
   const chatConfirm = (pending: Record<string, unknown>, userId?: string) =>
     orchestrator.chat(ID.bizA, 'Yes, proceed.', [], { toolCallId: 'call_1', confirmed: true, ...pending }, undefined, undefined, undefined, undefined, userId);
 
@@ -611,5 +635,36 @@ describe('P3 — a client-resubmitted confirmation cannot execute', () => {
       expect(response.reply).toMatch(/was not executed/);
       await noTickets();
     });
+  });
+});
+
+// ---------------------------------------------------------------------------
+describe('D-399: in v1 the boundary is dormant', () => {
+  it('a business with no helpdesk rows: every executor entry refuses the tool before the boundary, and nothing is written', async () => {
+    helpdeskSight.seesHelpdesk = false;
+    const prepare = vi.spyOn(fx.boundary, 'prepare');
+    const admit = vi.spyOn(fx.boundary, 'admit');
+
+    for (const action of [
+      { surface: 'CHAT', principalUserId: ID.staff },
+      { surface: 'MEMBER_CHAT', principalUserId: ID.owner },
+      { surface: 'INBOUND_CONVERSATION' },
+    ]) {
+      await expect(orchestrator.executeToolByName(ID.bizA, TOOL, { ...ARGS }, action)).rejects.toThrow(/not available in this version/i);
+    }
+    const direct = await orchestrator.executeToolDirect(ID.bizA, TOOL, { ...ARGS }, undefined, undefined, {
+      surface: 'CHAT',
+      principalUserId: ID.staff,
+    });
+    expect(direct.success).toBe(false);
+    expect(String(direct.error ?? '')).toMatch(/not available in this version/i);
+    const autoMon = await orchestrator.autoExecuteToolForMonitoring(ID.bizA, TOOL, { ...ARGS }, { memberId: ID.owner });
+    expect(autoMon.success).toBe(false);
+    expect(String(autoMon.error ?? '')).toMatch(/not available in this version/i);
+
+    expect(prepare).not.toHaveBeenCalled();
+    expect(admit).not.toHaveBeenCalled();
+    await noTickets();
+    expect(await fx.actions(ID.bizA)).toHaveLength(0);
   });
 });

@@ -38,9 +38,26 @@ import {
 import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { RoleEngineService } from './role-engine.service';
 import { KeyInboxAdapterService } from '../key-cortex/organs/key-inbox-adapter.service';
+import { keyToolSightFrom, keyToolSightOf, type KeyToolSight } from './key-tool-sight';
+import { v1HiddenModuleForTool, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist';
 
 const BIZ = 'biz_1';
 const BRIDGED = Object.keys(CORTEX_TOOL_BRIDGE);
+
+/*
+ * D-399 (KEY-TOOL-DOMAIN-HIDE, option (a); OQ-RND-I-02 fallback (iii)). Every bridged tool belongs to one hidden v1
+ * module (read from the list, never named here). A business with no rows in it does not see the module; a business
+ * that holds its rows sees it read-only, and no bridged tool is a READ tool (flow-tool-registry's effectClass), so in
+ * v1 the bridge is dormant for every business. The cases below that prove the bridge's machinery (dispatch under the
+ * dotted name, the arguments, the business, the pre-approval, the failures, the audit member) therefore run for a
+ * business that sees that module whole, as a test sight (the same seam this packet gives every handler spec), and the
+ * case "D-399: in v1 the bridge is dormant" proves what v1 does: with no rows and with rows, every bridged tool is
+ * refused and the registry is never reached.
+ */
+const BRIDGE_MODULES = new Set(BRIDGED.map((name) => v1HiddenModuleForTool(name)?.key));
+/** A business that sees the bridged module whole (D-399: no v1 business does; this proves the machinery). */
+const seesTheBridgedModule = async (businessId: string): Promise<KeyToolSight> =>
+  keyToolSightOf(businessId, (module) => (BRIDGE_MODULES.has(module.key) ? 'full' : 'off'));
 
 describe('the bridged name is one a provider will accept', () => {
   it('exposes no dotted name to the model', () => {
@@ -176,7 +193,17 @@ describe('the organ tool it points at actually exists', () => {
   });
 });
 
-function makeOrchestrator(opts: { hasTool?: boolean; result?: any; registryMissing?: boolean } = {}) {
+/** The dispatcher's private entry, as the D-399 cases call it (no `any`). */
+type ToolActionRunner = { executeToolAction(businessId: string, tool: string, args: Record<string, unknown>): Promise<unknown> };
+
+function makeOrchestrator(
+  opts: {
+    hasTool?: boolean;
+    result?: any;
+    registryMissing?: boolean;
+    sight?: (businessId: string) => Promise<KeyToolSight>;
+  } = {},
+) {
   const execute = vi.fn(async (..._args: unknown[]) => opts.result ?? { success: true, data: { threads: [] } });
   const registry = {
     hasTool: vi.fn(() => opts.hasTool ?? true),
@@ -184,6 +211,7 @@ function makeOrchestrator(opts: { hasTool?: boolean; result?: any; registryMissi
   };
 
   const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: opts.sight ?? seesTheBridgedModule,
     moduleRef: {
       get: vi.fn(() => {
         if (opts.registryMissing) throw new Error('not found');
@@ -195,7 +223,7 @@ function makeOrchestrator(opts: { hasTool?: boolean; result?: any; registryMissi
   return { orchestrator, execute, registry };
 }
 
-describe('execution reaches the organ that owns the tool', () => {
+describe('D-399, the bridge machinery, for a business that sees its module: execution reaches the organ that owns the tool', () => {
   it('dispatches to the cortex registry under the DOTTED name', async () => {
     const { orchestrator, execute } = makeOrchestrator();
 
@@ -259,7 +287,7 @@ describe('execution reaches the organ that owns the tool', () => {
   });
 });
 
-describe('it fails loudly rather than answering wrongly', () => {
+describe('D-399, the bridge machinery, for a business that sees its module: it fails loudly rather than answering wrongly', () => {
   it('errors when no organ registered the name', async () => {
     // The dangerous alternative is returning {} — which renders as "your inbox
     // is empty". A wrong answer about an empty inbox is worse than an error,
@@ -300,7 +328,7 @@ describe('it fails loudly rather than answering wrongly', () => {
   });
 });
 
-describe('W11-BRIDGED-ORGAN-AUDIT-MEMBER (review SEC-W9KCA-3, SEC-W9KCA-4): who the registry is told the call is for', () => {
+describe('D-399, the bridge machinery, for a business that sees its module: W11-BRIDGED-ORGAN-AUDIT-MEMBER (review SEC-W9KCA-3, SEC-W9KCA-4): who the registry is told the call is for', () => {
   // A surface with no principal runs the call for a member (contactBindMember): that member is the
   // registry's audit-only actor (ctx.auditUserId, named on the CortexActionLog row alone), never its
   // acting user (ctx.userId: the organ handler's caller and the ledger's human actor).
@@ -346,4 +374,35 @@ describe('W11-BRIDGED-ORGAN-AUDIT-MEMBER (review SEC-W9KCA-3, SEC-W9KCA-4): who 
     expect(ctx).not.toHaveProperty('userId');
     expect(ctx).not.toHaveProperty('auditUserId');
   });
+});
+
+describe('D-399: in v1 the bridge is dormant', () => {
+  // The real answer, built from what the business's records say (keyToolSightFrom): no rows in the bridged module,
+  // and rows in it. Neither reaches the registry with any bridged tool.
+  const [bridgedModule] = [...BRIDGE_MODULES];
+
+  it('the bridged tools all belong to one hidden module, and none of them is a READ tool', () => {
+    expect(BRIDGE_MODULES.size).toBe(1);
+    expect(bridgedModule).toBeTruthy();
+    for (const name of BRIDGED) expect(getToolByName(name)!.effectClass, name).not.toBe('READ');
+  });
+
+  for (const [label, legacyKeys] of [
+    ['a business with no rows in the module', [] as string[]],
+    ['a business that holds the module\'s rows (read-only in v1)', [bridgedModule as string]],
+  ] as const) {
+    it(`${label} is refused every bridged tool, and the registry is never reached`, async () => {
+      for (const name of BRIDGED) {
+        const { orchestrator, execute, registry } = makeOrchestrator({
+          sight: async (businessId) => keyToolSightFrom(businessId, legacyKeys, {}),
+        });
+        await expect(
+          (orchestrator as unknown as ToolActionRunner).executeToolAction(BIZ, name, { threadId: 'th_1' }),
+          name,
+        ).rejects.toThrow(V1_TOOL_UNAVAILABLE_MESSAGE);
+        expect(execute, `${name} reached the registry`).not.toHaveBeenCalled();
+        expect(registry.hasTool, `${name} reached the bridge`).not.toHaveBeenCalled();
+      }
+    });
+  }
 });
