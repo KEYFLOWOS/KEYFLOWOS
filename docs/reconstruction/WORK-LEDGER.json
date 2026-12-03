@@ -50,13 +50,14 @@
    "party": "antigravity",
    "stage": "returned",
    "waiting_on": "claude",
-   "branch": "pkt/IA-012-R5B-PROACTIVE-INTAKE-GOVERNANCE",
+   "branch": "pkt/IA-012-R7B2-PROACTIVE-LOOPS-DIGEST",
    "head": "32e8977c5",
    "evidence": [
     "#273 7346466189",
     "#273 7351308603",
     "RETURN B1 R7 #273 7359139891 (pkt/IA-012-R7B1-CONTENT-INTAKE-APPROVALS, head 402d05e22, stacked on A 5f87e114c)",
-    "RETURN B2 R7 #273 7361540615 (pkt/IA-012-R7B2-PROACTIVE-LOOPS-DIGEST, head 32e8977c5, stacked on B1 402d05e22)"
+    "RETURN B2 R7 #273 7361540615 (pkt/IA-012-R7B2-PROACTIVE-LOOPS-DIGEST, head 32e8977c5, stacked on B1 402d05e22)",
+    "R5B branch pkt/IA-012-R5B-PROACTIVE-INTAKE-GOVERNANCE (495dc23f2) is superseded by the R7 split into B1 and B2"
    ],
    "blocked_by": [
     "IA-012-A"
@@ -368,9 +369,7 @@
     "checked 2026-12-03: 7312c406, 0ee9b7c18 and 0c1f46240 are on main; the branch tip 53defc2a4 is the same R2 fix as main 0ee9b7c18 (git cherry: patch-equivalent)"
    ],
    "blocked_by": [],
-   "aliases": [
-    "FU-GENOME-SURFACES-REVENUE"
-   ],
+   "aliases": [],
    "next_action": "none: merged in wave M31 (PR #256)",
    "since": "2026-12-02"
   },
@@ -872,6 +871,70 @@
    ],
    "blocked_by": [],
    "next_action": "only if the worker is installed: Stop-ScheduledTask KEYFLOWOS-Claude-Worker, git pull on main, Start-ScheduledTask KEYFLOWOS-Claude-Worker",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-GENOME-SURFACES-REVENUE",
+   "title": "FU-GENOME-SURFACES-REVENUE after its server half: what remains (web withheld state, any open review findings)",
+   "lane": "both",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "ready",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "server half merged in wave M31, PR #256 (row P106-GENOME-SERVER)",
+    "an older branch pkt/V1-FU-GENOME-SURFACES-REVENUE (tip aa1b5544c, 2026-11-23) holds 35 commits not on main, ending in a RED commit for round-3 review findings"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-GENOME-SURFACES-REVENUE"
+   ],
+   "next_action": "R&D first (D-398): compare the old branch with main, list what of the scope is not on main, then build only that; do not rebuild the server half",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-MONEY-OVERVIEW-OWED",
+   "title": "Money > Overview shows Owed to you and You owe from the Pulse readers; journey D7 retargeted (FU-L-060, FU-L-066; JOURNEYS-GREEN, 6 journey failures)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "red",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-MONEY-OVERVIEW-OWED",
+   "head": null,
+   "evidence": [
+    "R&D RND-A-ACCESS-SIGHT (FU-L-060, FU-L-066)"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "MONEY-OVERVIEW-OWED",
+    "FU-L-060",
+    "FU-L-066"
+   ],
+   "next_action": "build tests-first, then two reviews",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "V1-INVOICE-SHARE-DOORS",
+   "title": "WhatsApp share on the issued invoice page; receipt link on a paid invoice (FU-L-062; JOURNEYS-GREEN, 4 journey failures)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "red",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-INVOICE-SHARE-DOORS",
+   "head": null,
+   "evidence": [
+    "R&D RND-D-V1-JOURNEYS section 3.8"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "INVOICE-SHARE-DOORS",
+    "FU-L-062"
+   ],
+   "next_action": "build tests-first, then two reviews",
    "since": "2026-12-03"
   }
  ],

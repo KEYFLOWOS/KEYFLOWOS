@@ -19,6 +19,12 @@
      "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
     },
     {
+     "id": "V1-GENOME-SURFACES-REVENUE",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "R&D first (D-398): compare the old branch with main, list what of the scope is not on main, then build only that; do not rebuild the server half"
+    },
+    {
      "id": "BOARD-REFRESH",
      "priority": "P1",
      "stage": "ready",
@@ -29,6 +35,18 @@
      "priority": "P1",
      "stage": "returned",
      "next_action": "Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)"
+    },
+    {
+     "id": "V1-INVOICE-SHARE-DOORS",
+     "priority": "P1",
+     "stage": "red",
+     "next_action": "build tests-first, then two reviews"
+    },
+    {
+     "id": "V1-MONEY-OVERVIEW-OWED",
+     "priority": "P1",
+     "stage": "red",
+     "next_action": "build tests-first, then two reviews"
     }
    ],
    "blocked": [
@@ -146,7 +164,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 0,
   "antigravity": 5
  },
  "pull": {
@@ -154,12 +172,6 @@
    {
     "id": "S0-SEC-LANE-DEPLOY",
     "lane": "gate",
-    "priority": "P0",
-    "source": "v1"
-   },
-   {
-    "id": "FU-GENOME-SURFACES-REVENUE",
-    "lane": "both",
     "priority": "P0",
     "source": "v1"
    },
@@ -241,6 +253,13 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)"
+   },
+   {
+    "id": "FU-L-067",
+    "lane": "gate",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
    }
   ],
   "antigravity": [
@@ -506,7 +525,7 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 16,
+  "in_flight_open": 19,
   "follow_ups_todo": 116,
   "owner_open": 8
  }
