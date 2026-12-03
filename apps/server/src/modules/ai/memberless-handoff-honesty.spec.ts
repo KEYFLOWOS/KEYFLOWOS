@@ -356,7 +356,7 @@ describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no
   });
 });
 
-describe('KTDH-HANDOFF review S-1: the promise detector stays linear on long runs of whitespace', () => {
+describe('KTDH-HANDOFF review S-1, S-2: the promise detector stays linear on long runs of whitespace', () => {
   it('RED-BEFORE: a 50k-character whitespace run after an automated sender is read in well under a second', () => {
     const gap = ' '.repeat(50_000);
     const started = performance.now();
@@ -365,6 +365,22 @@ describe('KTDH-HANDOFF review S-1: the promise detector stays linear on long run
     const elapsed = performance.now() - started;
     // Linear matching takes milliseconds here; the quadratic form took seconds.
     expect(elapsed, `detector took ${elapsed.toFixed(0)} ms`).toBeLessThan(1000);
+  });
+
+  it('RED-BEFORE (S-2): the delegation and "let … know" readers stay linear on a long whitespace run', () => {
+    const gap = ' '.repeat(20_000);
+    const started = performance.now();
+    expect(promisesHumanFollowUp(`I will have${gap}x`)).toBe(false);
+    expect(promisesHumanFollowUp(`We've let the${gap}x`)).toBe(false);
+    const elapsed = performance.now() - started;
+    expect(elapsed, `detector took ${elapsed.toFixed(0)} ms`).toBeLessThan(1000);
+  });
+
+  it('CONTROL (S-2): delegation and "let … know" are still read as promises', () => {
+    expect(promisesHumanFollowUp("I'll have someone call you back.")).toBe(true);
+    expect(promisesHumanFollowUp('I will ask the team to contact you.')).toBe(true);
+    expect(promisesHumanFollowUp("I've let the team know.")).toBe(true);
+    expect(promisesHumanFollowUp("We've let our front desk staff know.")).toBe(true);
   });
 
   it('CONTROL: the automated sender is still excused and a person still promises', () => {
