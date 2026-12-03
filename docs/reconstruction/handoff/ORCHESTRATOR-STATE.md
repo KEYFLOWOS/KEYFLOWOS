@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-03 (with docs wave P26) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
-a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `1e25f78e8`
-(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, P23 #434, P24 #435 and P25 #436, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-03 (with docs wave P27) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
+a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `fdc579761`
+(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, P23 #434, P24 #435, P25 #436 and P26 #437, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -39,8 +39,8 @@ first message in `ORCHESTRATOR-TAKEOVER.md` section 2 (it runs the checks of sec
 | Order | Waiting for a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
 | 1 | Ready to build: V1-GENOME-SURFACES-REVENUE, the web half | web | `docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md` section 6.1; the patch source is `origin/pkt/V1-FU-GENOME-SURFACES-REVENUE` (`aa1b5544c`) | section 9 of the record lists what to run first |
-| 2 | Ready to build: JOURNEYS-GREEN, the 18 steps still red, as nine packets in order (CATALOG-GAPS, BOOKING-DEPOSIT-ISSUED, CLAIM-LOOP web then VAT-BASICS web (both NOT READY in the plan until DECIMALS-SERVER closes or a plan note is recorded), SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, QUICK-SALE-WEB, KEY-JOURNEY-K); three wait for an owner answer (OQ-N-01, OQ-N-02, OQ-N-03) | web, two with a server half | `docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md` section 6; its "Not verified" list says what to run first | re-run the step locally before its RED commit |
-| 3 | Proof owed: reviews that were read and not run in this session: P441 R2 (#273 7388844706), P443 R2 (7388845113), P444 R2 (7388845596), V1-FU-BLUEPRINT-LEGAL-OWNERSHIP R2 (7392015145), V1-FU-BLUEPRINT-POOL-CONTENTION (7392015547), all sent back for changes on 2026-12-03; their packets do not merge before this | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
+| 2 | Ready to build: JOURNEYS-GREEN, the 18 steps still red, as nine packets in order (CATALOG-GAPS, BOOKING-DEPOSIT-ISSUED, CLAIM-LOOP web then VAT-BASICS web (both NOT READY in the plan until DECIMALS-SERVER closes or a plan note is recorded), SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, QUICK-SALE-WEB, KEY-JOURNEY-K); three wait for an owner answer (OQ-N-01, OQ-N-02, OQ-N-03), and OQ-N-05 gates the spec repairs of E4, F4, G9 and K3 | web, two with a server half | `docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md` section 6; its "Not verified" list says what to run first | re-run the step locally before its RED commit |
+| 3 | Proof owed: reviews that were read and not run in this session: P441 R2 (#273 7388844706), P443 R2 (7388845113), P444 R2 (7388845596), V1-FU-BLUEPRINT-LEGAL-OWNERSHIP R2 (7392015145), V1-FU-BLUEPRINT-POOL-CONTENTION (7392015547), IA-012 A R8 (7394957405), all sent back for changes on 2026-12-03; and P161 (7394957090), accepted by reading and owed its proof run before any wave; their packets do not merge before this | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
 
 For the server lane (Antigravity): FU-GENOME-EVOLUTION-SURFACES (P0), record section 6.2. Whoever holds the lane
 keeps this table true in every docs wave: a row leaves when its packet returns, a row enters when an R&D record is
@@ -76,15 +76,16 @@ only this file.**
 2. **Control room after M220:** the ledger fold, merge grants and the local worker read every issue in
    `scripts/agent-control/control-room.json` (`[80, 273]`); #80 is read-only history. The owner restarts the local
    worker from updated main (ledger row `OWNER-WORKER-RESTART`); `FU-WORKER-LOCK-ROLLOVER` makes later rollovers safe.
-3. **Antigravity (server lane), WIP limit 6 (D-399).** IA-012 Packet A R7 (`5f87e114c`) got CHANGES_REQUESTED from
-   both reviews (#273 7378854844); round 8 is built from the private brief `IA-012-R8-PACKET-A-FIX-BRIEF.md` on the
-   owner's Drive, to the scope of D-401 (#273 7380141272); the owner relays it to Antigravity. B1 R7 (`402d05e22`,
+3. **Antigravity (server lane), WIP limit 6 (D-399).** IA-012 Packet A R8 (`33c1a2f75`, RETURN 7385790229) was sent back on
+   2026-12-03 by reviews read and not run (#273 7394957405); round 9 is built from the private brief
+   `IA-012-R9-PACKET-A-FIX-BRIEF.md`, written by the Claude lane and handed to the owner in chat (the owner saves it to
+   the Drive and relays it to Antigravity), to the scope of D-401 (#273 7380141272). B1 R7 (`402d05e22`,
    7359139891) and B2 R7 (`32e8977c5`, 7361540615) wait for reviews against the private brief
    `IA-012-R7-PACKET-B-FIX-BRIEF.md`; A does not merge without B. V1-FU-BLUEPRINT-LEGAL-OWNERSHIP got
    R2 (`1efeab052`) and POOL-CONTENTION (`7e2234fcd`) returned on 2026-12-03 and were sent back by reviews read and not
-   run (#273 7392015145, 7392015547). P441, P443 and P444 returned R2 on 2026-12-03 and were sent back by reviews read and not run (#273 7388844706, 7388845113, 7388845596); P161 still owes fixes (#273 7363553508).
-4. **Next for the Claude lane (builds wait for the resume point above):** reviews of IA-012 B1 and B2 after A R8 returns (the ledger blocks B on A); delta reviews as the server lane returns
-   (IA-012 A R8, P161, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
+   run (#273 7392015145, 7392015547). P441, P443 and P444 returned R2 on 2026-12-03 and were sent back by reviews read and not run (#273 7388844706, 7388845113, 7388845596); P161 (`4d6758585`) was accepted by reading (#273 7394957090) and waits for its proof run.
+4. **Next for the Claude lane (builds wait for the resume point above):** reviews of IA-012 B1 and B2, now due since A R8 has returned (without the private B brief this account reviews them afresh by reading, as it did for A; ask the owner to paste `IA-012-R7-PACKET-B-FIX-BRIEF.md`); delta reviews as the server lane returns
+   (IA-012 A R9, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
    (RND-N: CATALOG-1 server and web are on main and `pkt/V1-CATALOG-1-WEB` holds nothing main lacks; nine packets in
    order, section 6; build waits for the resume point);
    V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); R&D for follow-up FU-AUDIT-DECISIONS-ADMIN-SCOPE (the four audit routes at
@@ -173,13 +174,13 @@ None. Everything to D-401 is on main (docs wave P22, #433).
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `1e25f78e8`. The ledger holds every row; this table is the summary.
+Main is at `fdc579761`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
 | P441, P443, P444 (server lane) | `pkt/V1-P441-*` `379835f27`, `pkt/V1-P443-*` `daffcc988`, `pkt/V1-P444-*` `001a3d2f9` | R2 returned and sent back 2026-12-03 (reviews read, not run) | server lane R3 per #273 7388844706, 7388845113, 7388845596; then two reviews and the proof run |
-| P161 (server lane) | `pkt/V1-P161-*` | changes requested (one change, #273 7363553508) | server lane fixes and posts a RETURN; Claude lane delta review |
-| IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `5f87e114c` | changes requested (R7) | server lane R8 per the private brief and D-401; then two reviews |
+| P161 (server lane) | `pkt/V1-P161-*` `4d6758585` | accepted by reading 2026-12-03 (#273 7394957090) | proof run at the head in a session that can run tests, then a server wave; overlaps P443 in the Cortex query pipeline |
+| IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `33c1a2f75` | R8 returned and sent back 2026-12-03 (reviews read, not run; #273 7394957405) | server lane R9 per the private brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` (written by the Claude lane, handed to the owner in chat); OQ-R0-BOUND-SUITE-EDITS, OQ-IA012-R8-SCOPE |
 | IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
 | Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `1efeab052`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `7e2234fcd` | both sent back 2026-12-03 (reviews read, not run; #273 7392015145, 7392015547) | server lane R3 of LEGAL-OWNERSHIP (one blocker, OQ-R0-BOUND-SUITE-EDITS), then POOL-CONTENTION R2; then two reviews and the proof run |
 | JOURNEYS-GREEN (Claude lane) | per fix packet | M218, M219, M221, M222 merged and green on main (run 47137947922); 18 steps still red; R&D done (RND-N) | build the nine packets of RND-N section 6 in a session that can run tests; OQ-N-01 to OQ-N-05 |
@@ -197,11 +198,15 @@ a default took it. Open on 2026-12-03:
   advisers), OQ-HB-10, OQ-HB-11, OQ-HB-12 (operating facts and starting data), OQ-STATE-19 (two production settings),
   OQ-SPEND-BATCH4 (spend-approval facts; blocks V1-E4-POLICY-STATES).
 - **Answered 2026-12-03:** OQ-IA012-D389-SCOPE (D-401).
-- **New on 2026-12-03, open, each with a recommended default that does not apply until the owner answers:**
+- **New on 2026-12-03, open, each with a recommended default.** Rule until the owner answers: a default that
+  restricts (OQ-AI-SPEND-SCOPE, OQ-SAFE-MODE-WITH-KEY-DISABLED, OQ-R0-BOUND-SUITE-EDITS) holds now, and a returning
+  packet is reviewed against it; a default that permits or adds something (OQ-N-01 to OQ-N-05) waits. `NEXT.md` counts
+  them as "on their default until ruled", which is exact only for the restrictive ones.
   OQ-R0-BOUND-SUITE-EDITS (three returned packets edit a Release 0 bound suite; blocks P441, LEGAL-OWNERSHIP and
   POOL-CONTENTION), OQ-AI-SPEND-SCOPE, OQ-SAFE-MODE-WITH-KEY-DISABLED, and from RND-N: OQ-N-01 (stock at product
   create; blocks B1), OQ-N-02 (issue the deposit invoice on a public booking; blocks F4), OQ-N-03 (seed journey L;
-  blocks L1 to L7), OQ-N-04 (KEY in the More menu), OQ-N-05 (spec corrections ride with their packets).
+  blocks L1 to L7), OQ-N-04 (KEY in the More menu), OQ-N-05 (spec corrections ride with their packets),
+  OQ-IA012-R8-SCOPE (two scope questions; blocks IA-012 A). OQ-R0-BOUND-SUITE-EDITS now covers four packets.
 - **OQ-STORE-STOCK-COUNT** (from M219): the store cart names the exact stock count at the cap, also for
   well-stocked products. Recommended: show the number only for low stock, as the product grid does.
 - **OQ-PROOF-MUTATED-TIMEOUT** (from M214): a proof stopped by its timeout once the defect is restored still counts
@@ -239,6 +244,9 @@ this machine and this week.
 - The v1 packet list with status, for the owner: https://claude.ai/artifact/Mndtokmke47nFSMcsYhHiC (published 2026-12-03 by the second
   account from V1-STATUS.json and WORK-LEDGER.json; the first account's page, 3jRzGxzXvPXtVZeRoJuraK, is no longer updated). A page is
   private to the account that made it: a later account publishes its own and replaces this link.
+- Gather #273 from the time of the previous tick's gather, not from the time that tick ended. On 2026-12-03 two
+  RETURNs (IA-012 A R8 at 16:59Z, P161 at 17:14Z) arrived while a tick was working, and the next tick read comments
+  only from 17:40Z, so both waited six hours. Each tick writes its gather time in its PROGRESS note; the next reads from there.
 - The status scripts read main's whole history. In a shallow clone `status.mjs` reports a wrong count without an error (21 done, not
   276, at depth 1 on 2026-12-03): run `git rev-parse --is-shallow-repository` first and fetch main in full if it prints `true`.
   `programme-status.mjs` reads `origin/coord/board:BOARD.md` and drops the whole board section without an error when that ref is
