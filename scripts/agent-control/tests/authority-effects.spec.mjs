@@ -2081,16 +2081,18 @@ test('CLI end to end: orchestrate decides on the effective projection, and a hol
 });
 
 /**
- * The autopilot's two steps for one delivered #80 comment, as the workflow runs
- * them: normalize-event.mjs on the event payload, then orchestrate.mjs on the
- * same payload with #80 read from a snapshot that contains the comment.
+ * The autopilot's two steps for one delivered control-room comment, as the
+ * workflow runs them: normalize-event.mjs on the event payload (delivered from
+ * the active control room #273, V1-FU-AUTOPILOT-CONTROL-ROOM), then
+ * orchestrate.mjs on the same payload with the authority ledger read from a
+ * snapshot that contains the comment.
  */
 function wake(comment, snapshot, extraEnv = {}, action = 'created') {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-wake-'));
   try {
     const eventFile = path.join(dir, 'event.json');
     const truthFile = path.join(dir, 'truth.json');
-    fs.writeFileSync(eventFile, JSON.stringify({ action, issue: { number: 80 }, comment }));
+    fs.writeFileSync(eventFile, JSON.stringify({ action, issue: { number: 273 }, comment }));
     fs.writeFileSync(truthFile, JSON.stringify(snapshot));
     const env = { ...process.env, ...extraEnv, GITHUB_EVENT_NAME: 'issue_comment', GITHUB_EVENT_PATH: eventFile };
     delete env.GITHUB_RUN_ID;
