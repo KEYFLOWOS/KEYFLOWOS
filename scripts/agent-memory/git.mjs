@@ -75,7 +75,8 @@ export function treeFiles(root, ref) {
 }
 
 /**
- * Paths whose working-tree copy differs from the copy at `ref`; absent on one side counts as different.
+ * Paths whose working-tree copy differs from the copy at `ref`, ignoring CRLF against LF; absent on one side counts
+ * as different, absent on both does not.
  * Each entry is { path, atRef, inTree }, the last two 'absent' or 'present'.
  */
 export function treeRefMismatches(root, ref, paths) {
@@ -84,7 +85,9 @@ export function treeRefMismatches(root, ref, paths) {
     const atRef = tryShow(root, ref, p);
     const file = join(root, p);
     const inTree = existsSync(file) ? readFileSync(file, 'utf8') : null;
-    if (atRef !== inTree) out.push({ path: p, atRef: atRef === null ? 'absent' : 'present', inTree: inTree === null ? 'absent' : 'present' });
+    // A core.autocrlf=true checkout holds CRLF where git stores LF: line endings alone are not a difference.
+    const lf = (t) => (t === null ? null : t.replace(/\r\n/g, '\n'));
+    if (lf(atRef) !== lf(inTree)) out.push({ path: p, atRef: atRef === null ? 'absent' : 'present', inTree: inTree === null ? 'absent' : 'present' });
   }
   return out;
 }

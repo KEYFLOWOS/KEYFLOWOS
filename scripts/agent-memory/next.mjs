@@ -27,6 +27,14 @@ const TRACK_RANK = { launch: 0, 'follow-on': 1 };
 const rank = (p) => PRIORITY_RANK[p] ?? 9;
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
+/**
+ * Ids a ledger item's blocked_by may name besides other ledger items: v1 packets, PROGRAMME-PLAN-001 packets and the
+ * plan's external_ids (dependencies tracked outside both plans, Rule A5).
+ */
+export function ledgerKnownIds(v1Status, plan) {
+  return new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id), ...Object.keys(plan.external_ids ?? {})]);
+}
+
 /** Every rule the ledger must satisfy. Returns a list of error strings; empty means valid. */
 export function validateLedger(ledger, { knownIds = new Set() } = {}) {
   const errors = [];
@@ -200,7 +208,7 @@ function main() {
   const ledger = read(LEDGER_PATH);
   const v1Status = read(V1_STATUS_PATH);
   const plan = read(PROGRAMME_PLAN_PATH);
-  const knownIds = new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id)]);
+  const knownIds = ledgerKnownIds(v1Status, plan);
   const errors = validateLedger(ledger, { knownIds });
   for (const e of externalIdErrors(plan)) errors.push(`PROGRAMME-PLAN-001.json external_ids: ${e}`);
   if (errors.length) {
