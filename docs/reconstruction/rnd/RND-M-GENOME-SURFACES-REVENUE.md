@@ -34,8 +34,9 @@ builder must run first.
 
 ### 1.1 Packet 1, FU-KEY-ACTION-GENOME-PROJECTION: on main
 
-`git diff 67d0b5e32 b4b6bcf00` over the packet's five files is empty: main's compacted commits equal the branch at
-the packet's last commit. `V1-STATUS.json` says `done`, evidence `b4b6bcf0`. Nothing to do.
+The packet touched seven files. `git diff 67d0b5e32 b4b6bcf00` is empty over five of them: main's compacted commits
+equal the branch at the packet's last commit. The other two, `temporal-flow.service.ts` and `fixture-prefixes.json`,
+differ only through later work on main; the packet's own hunks are identical. `V1-STATUS.json` says `done`, evidence `b4b6bcf0`. Nothing to do.
 
 ### 1.2 Packet 2, FU-GENOME-EVOLUTION-SURFACES: not on main, not tracked
 
@@ -51,7 +52,7 @@ the packet's last commit. `V1-STATUS.json` says `done`, evidence `b4b6bcf0`. Not
 | GES-02, 02b, 12 | create, approve, reject, edit of a financial proposal need revenue write (D-128) | **No.** `settings:write` only (`:42-98`). |
 | GES-03 | approve answers without the genome integrity result | **No.** `genome-evolution.service.ts:140-171` returns `{ proposal, genome }` whole. |
 | GES-04 | generate-from-temporal-flow makes and answers only non-financial proposals | **Partial.** The reader reaches the temporal analysis (`:56-64`, service `:86-100`). No `moneySections: false`, no filter on the answer. |
-| GES-05, 06 | command centre items, executive brief and mode briefs quote only non-financial proposals | **Partial.** Filtered by section name only: `business-command-center.service.ts:349-351`, `business-intelligence.service.ts:50-52`, `key-executive-mode.service.ts:303`. A proposal in a served section whose reason or patch states money passes. The branch used `isFinancialGenomeEvolution`, which also reads the text and patch. |
+| GES-05, 06 | command centre items, executive brief and mode briefs quote only non-financial proposals | **Partial.** Filtered by section name only: `business-command-center.service.ts:349-351`, `business-intelligence.service.ts:50-52`, `key-executive-mode.service.ts:303`. The filter is narrower than the branch's. The branch used `isFinancialGenomeEvolution`, which also reads the text and patch. |
 | GES-06b | mode briefs drop the sales candidate made from paid invoices | **Yes**, by section: `key-executive-mode.service.ts:261`. |
 | GES-07 | `audit/decisions`: money verdicts withheld, rule-trace metadata and confidence left out, totals count what is served | **No.** `key-cortex-audit.controller.ts:141-155` returns the 50 latest rows whole. |
 | GES-08, 08b | timeline `genome.updated` and constitution rows lose composite scores and the "from 52% to 57%" summary | **No.** `withoutCompositeScores` and `carriesCompositeScores` do not exist on main. |
@@ -61,8 +62,8 @@ the packet's last commit. `V1-STATUS.json` says `done`, evidence `b4b6bcf0`. Not
 | GER-01, 02 | brief export and `run_comprehensive_analysis` pass their reader | **Yes.** `genome-document-pack.controller.ts:33-41`, `intelligence-adapter.service.ts:115-120`. |
 
 - **Web reach.** `evolution-proposals-panel.tsx:57` reads the list and prints the reason (`:211`) and the patch as
-  JSON (`:225`). GES-01 is a live leak in the profile genome tab, not only an API one.
-- **Stale on main.** `git diff 67d0b5e32 1c3567096 | git apply --check` fails on ten files. Since the merge-base
+  JSON (`:225`). The profile genome tab renders this list, so GES-01 is not API-only.
+- **Stale on main.** `git diff 67d0b5e32 1c3567096 | git apply --check` fails on 15 files. Since the merge-base
   main changed `temporal-flow.service.ts` (+773/-45), `key-genome.controller.ts` (+106/-19), the evolution controller
   and service, and the audit controller. Main also moved one rule: the `business` DNA score is now withheld
   (`genome-finance-scope.ts:731-734` allow-list; `blueprint.controller.ts:118-131` returns `business: null`). The
@@ -214,6 +215,13 @@ or KEY chat: broken pages or a false `0%`. Through section 1.2, the same member 
   `proof:release0` itself** (D-265): it changes `key-cortex-audit.controller.ts`, whose spec and integration test are
   bound by `cortex-audit-tenant.json`. Do not edit either bound suite. If a bound case fails, stop and post
   CONTRADICTION.
+- **Also in the definition of done.** Classify each of the 16 `calculateGenomeIntegrity` call sites, including the
+  three that section 9 leaves untraced, as internal or reaching a response; the census of section 7.2 records the
+  result. Decide the governance summary's "Genome overall" for a reader without revenue read (section 9) and pin it
+  with a test.
+- **Not closed by this packet.** It projects `audit/decisions` by revenue scope only. `REST-READ-SCOPE-CENSUS.md:863`
+  also asks for an admin scope on that route. That row stays open and keeps its own packet id; the builder must not
+  mark it closed.
 - **Rulings:** D-100, D-128, D-233, D-234, D-238, D-265, D-398.
 
 ### 6.3 The old branch, and the order
@@ -276,5 +284,5 @@ None. The rulings cover the scope. FU-GENOME-EVOLUTION-SURFACES enters the plan 
 - Whether the Release 0 cases of `cortex-audit-tenant.json` still pass once `audit/decisions` is projected.
 - Whether the governance summary's recomputed "Genome overall" for a non-revenue reader
   (`key-genome-governance.service.ts:131,220-233`) should be `null` like the other composites. It is computed from
-  served sections only, but it differs from the P106 contract. Left for the 6.2 review.
+  served sections only, but it differs from the P106 contract. Section 6.2 makes this a definition-of-done item.
 - GES-04 and GES-09 are "partial" from reading the handlers. The exact failing assertions need the RED run.
