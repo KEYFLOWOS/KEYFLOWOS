@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "9999e883f722016b52f4d8c1c40cc0a581c3c68f"
+  "v1_main_sha": "7d857607ee344c3f9d91392d0c68d8a4d230633a"
  },
  "actions": {
   "claude": {
@@ -23,18 +23,6 @@
      "priority": "P1",
      "stage": "ready",
      "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
-    },
-    {
-     "id": "CLAUDE-LANE-LOOP",
-     "priority": "P1",
-     "stage": "ready",
-     "next_action": "one orchestrator at a time: disable the old loop or get the owner to confirm the old session is stopped; then create the loop (every two hours, D-391) and check its last run each tick"
-    },
-    {
-     "id": "V1-INVOICE-SHARE-DOORS",
-     "priority": "P1",
-     "stage": "queued",
-     "next_action": "PR #432 in the merge queue; then a live journey run on main covers E6 and E7"
     }
    ],
    "blocked": [
@@ -550,7 +538,7 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 19,
+  "in_flight_open": 17,
   "follow_ups_todo": 121,
   "owner_open": 8
  }
