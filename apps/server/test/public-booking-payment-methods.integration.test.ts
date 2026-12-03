@@ -70,6 +70,11 @@
  *   GP-02 RED      BANK_TRANSFER books where bank transfer is set up (it was 400 PAYMENT_METHOD_UNSUPPORTED);
  *                  CASH books where cash is on; a business that never saved Getting paid still books CASH and
  *                  MANUAL (owner question OQ-JRN-03, recommended default; PM-02 unchanged)
+ *   GP-03 RED      review CGP CR-2 (RED at 9a0f20c5c; OQ-JRN-03 "every method off", recommended default): with
+ *                  every method off, a booking with no method of a service that needs a deposit is 400
+ *                  PAYMENT_METHOD_NOT_OFFERED and writes nothing (no booking, contact or deposit invoice); the same
+ *                  business books a service with no deposit, and a business offering Cash (never saved) books the
+ *                  deposit service, with no method
  *   SV-01 RED      POST services with durationMins in place of duration -> 400 (RED-BEFORE: 500), no row
  *   SV-02 RED      POST services with a zero / negative / string / oversized duration,
  *                  a negative or string price, a blank or missing name, a non-string description or
@@ -745,6 +750,21 @@ describe('CHECKOUT-GETTING-PAID POST /bookings/public/businesses/:businessId —
     await expectBooked('ttdBare', { paymentMethod: 'MANUAL' });
     // A business that never saved Getting paid has no bank details to show: BANK_TRANSFER is not offered.
     await expectRefused('ttdBare', { paymentMethod: 'BANK_TRANSFER' }, 'PAYMENT_METHOD_NOT_OFFERED');
+  });
+
+  it('GP-03 RED-BEFORE (review CGP CR-2): every method off, a no-method booking of a service needing a deposit is refused, nothing written; no deposit, or Cash offered, still books', async () => {
+    const depositSvc = (b: Biz) => `${P}svc_deposit_${String(b)}`;
+    for (const b of ['ttdOfflineOff', 'ttdBare'] as Biz[]) {
+      await db.service.create({
+        data: { id: depositSvc(b), businessId: bizId(b), name: `V64G Deposit ${String(b)}`, duration: 60, price: 100, depositRequired: true, depositType: 'FIXED', depositValue: 25 },
+      });
+    }
+    // At 9a0f20c5c: 201, a booking and a DEPOSIT invoice nobody can pay (no method offered).
+    const res = await expectRefused('ttdOfflineOff', { serviceId: depositSvc('ttdOfflineOff') }, 'PAYMENT_METHOD_NOT_OFFERED');
+    expect(JSON.stringify(res.body)).not.toMatch(/bankName|cashEnabled/);
+    // Controls: the same business books its service with no deposit; a business offering Cash books the deposit.
+    await expectBooked('ttdOfflineOff', {});
+    await expectBooked('ttdBare', { serviceId: depositSvc('ttdBare') });
   });
 });
 

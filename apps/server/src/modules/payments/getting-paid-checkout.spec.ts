@@ -30,6 +30,16 @@
  *          cannot settle (no webhook id, D-138), bank transfer without bank details, or the unwritten paymentConfig
  *   GP-08  parity: the shared reader's gateway readings equal the server's own credential readers (resolveWipayMerchant,
  *          storePaypalCredentials, storeStripeCredentials) for every row of a settings table
+ *
+ * Review repair (CGP correctness CR-1, CR-2; OQ-JRN-03 "every method off", recommended default):
+ *   GP-09  every method off: the public storefront checkout with no method is refused 400 PAYMENT_METHOD_NOT_OFFERED
+ *          before any write; with Cash (also the never-saved default), Bank transfer, or a gateway that takes the
+ *          order's currency, a no-method order still passes the gate
+ *   GP-10  every method off: a public booking of a service that needs a deposit is refused 400
+ *          PAYMENT_METHOD_NOT_OFFERED before any write; a service with no deposit, or a deposit with a method offered,
+ *          still books
+ *   GP-11  a BANK_TRANSFER storefront order is completed offline (completeOfflineOrder takes it, as CASH and MANUAL);
+ *          the refusal for a provider-settled order names bank transfer
  */
 import 'reflect-metadata';
 import { BadRequestException } from '@nestjs/common';
@@ -40,6 +50,7 @@ import { PAYMENT_METHOD_NOT_OFFERED, STOREFRONT_CHECKOUT_METHODS, storePaypalCre
 import { resolveWipayMerchant, wipayMerchantComplete } from '../../core/connectors/implementations/wipay-merchant';
 import { StoreOrderService } from '../site/store-order.service';
 import { BookingsService } from '../bookings/bookings.service';
+import { CommerceService } from '../commerce/commerce.service';
 import { StoreReadinessService } from '../commerce/store-readiness.service';
 import { hasConfiguredPaymentMethod } from '../business-command-center/today.service';
 
@@ -92,7 +103,7 @@ function storeOrderFor(meta: unknown) {
     promo: null,
     shipping: null,
   } as never);
-  const place = (paymentMethod: string) =>
+  const place = (paymentMethod: string | undefined) =>
     svc.createOrder({
       businessId: 'gp_biz',
       cartItems: [{ productId: 'gp_product', quantity: 1 }],
@@ -126,6 +137,58 @@ function bookingsFor(meta: unknown) {
       storefrontSlug: 'gp-store',
     });
   return { book, later };
+}
+
+/**
+ * A BookingsService over one open business whose settings are `meta` and one bookable service (`service`); the first
+ * step past the payment and deposit gates (assertOwnedRefs) and every write are spies.
+ */
+function depositBookingFor(meta: unknown, service: { price: number; depositRequired: boolean; depositType: string | null; depositValue: number | null }) {
+  const later = vi.fn(async () => {
+    throw new Error('wrote');
+  });
+  const client = {
+    business: { findFirstOrThrow: vi.fn(async () => ({ id: 'gp_biz', slug: 'gp-store', currency: 'TTD', storeEnabled: true, metaData: meta })) },
+    service: { findFirstOrThrow: vi.fn(async () => ({ id: 'gp_service', businessId: 'gp_biz', duration: 60, bufferMins: 0, leadTimeMins: 0, ...service })) },
+    contact: { create: later, findFirst: later, upsert: later },
+    booking: { create: later },
+    invoice: { create: later },
+    $transaction: later,
+  };
+  const commerce = { computeServiceDeposit: CommerceService.prototype.computeServiceDeposit };
+  const svc = new BookingsService({ client } as never, { emit: vi.fn() } as never, {} as never, commerce as never, {} as never, {} as never, {} as never, {} as never, {} as never);
+  const pastGates = vi.fn(async () => {
+    throw new Error('past the payment gates');
+  });
+  vi.spyOn(svc as unknown as { assertOwnedRefs: () => Promise<void> }, 'assertOwnedRefs').mockImplementation(pastGates);
+  const book = (paymentMethod?: string) =>
+    svc.publicCreateBooking({
+      businessId: 'gp_biz',
+      serviceId: 'gp_service',
+      startTime: new Date('2027-01-05T14:00:00.000Z'),
+      contact: { firstName: 'GP', email: 'gp@test.local' },
+      paymentMethod,
+      storefrontSlug: 'gp-store',
+    });
+  return { book, later, pastGates };
+}
+
+/** A StoreOrderService holding one unpaid STOREFRONT order paid by `paymentMethod`; the completion's writes are spies. */
+function offlineCompletionFor(paymentMethod: string) {
+  const write = vi.fn(async () => {
+    throw new Error('completing');
+  });
+  const order = { id: 'gp_order', businessId: 'gp_biz', type: 'STOREFRONT', paymentMethod, paymentStatus: 'UNPAID', status: 'PENDING', total: 30, currency: 'TTD', metadata: {} };
+  const client = {
+    marketplaceOrder: { findFirst: vi.fn(async () => order), findUnique: vi.fn(async () => order), update: write, updateMany: write },
+    invoice: { create: write, findFirst: write },
+    $transaction: write,
+  };
+  const svc = new StoreOrderService({ client } as never, { emit: vi.fn() } as never, {} as never, {} as never, {} as never, {} as never, {} as never, {} as never, {} as never, {} as never);
+  const internals = svc as unknown as { assertMemberMayRecordPayments: () => Promise<void>; completeCheckout: () => Promise<unknown> };
+  vi.spyOn(internals, 'assertMemberMayRecordPayments').mockResolvedValue(undefined);
+  vi.spyOn(internals, 'completeCheckout').mockImplementation(write);
+  return { complete: () => svc.completeOfflineOrder('gp_order', 'gp_biz', 'gp_actor'), write };
 }
 
 describe('CHECKOUT-GETTING-PAID: Settings > Getting paid drives checkout (FU-L-061)', () => {
@@ -286,5 +349,69 @@ describe('CHECKOUT-GETTING-PAID: Settings > Getting paid drives checkout (FU-L-0
       expect(read.paypal, `paypal ${label}`).toBe(storePaypalCredentials(meta) !== null);
       expect(read.stripe, `stripe ${label}`).toBe(storeStripeCredentials(meta) !== null);
     }
+  });
+  it('GP-09: every method off, the public storefront checkout with no method is refused 400 PAYMENT_METHOD_NOT_OFFERED, before any write', async () => {
+    for (const meta of [ALL_OFF, { ...ALL_OFF, bankTransferEnabled: true }, { ...ALL_OFF, paypalClientId: 'a', paypalClientSecret: 'b', paypalWebhookId: 'c' }]) {
+      const { place, writes } = storeOrderFor(meta);
+      const body = await refusal(() => place(undefined));
+      // At 9a0f20c5c: the order was written with no method (here: the first write spy throws 'wrote'). PayPal does not
+      // take this TTD order (D-106), and bank transfer with no bank details is not offered.
+      expect(body?.code, `${JSON.stringify(meta)}: ${body?.message}`).toBe(PAYMENT_METHOD_NOT_OFFERED);
+      expect(writes.transaction).not.toHaveBeenCalled();
+      expect(writes.create).not.toHaveBeenCalled();
+    }
+  });
+
+  it('GP-09 control: a no-method order passes the gate with Cash (also never saved), Bank transfer, or a gateway taking the currency', async () => {
+    for (const meta of [{}, null, CASH_ON_BANK_OFF, CASH_OFF_BANK_ON, { ...ALL_OFF, ...OWN_WIPAY }, { ...ALL_OFF, stripePublishableKey: 'a', stripeSecretKey: 'b', stripeWebhookSecret: 'c' }]) {
+      const { place } = storeOrderFor(meta);
+      const body = await refusal(() => place(undefined));
+      expect(body?.code, `${JSON.stringify(meta)}: ${body?.message}`).not.toBe(PAYMENT_METHOD_NOT_OFFERED);
+    }
+  });
+
+  it('GP-10: every method off, a public booking of a service needing a deposit is refused 400 PAYMENT_METHOD_NOT_OFFERED, before any write', async () => {
+    for (const service of [
+      { price: 100, depositRequired: true, depositType: 'FIXED', depositValue: 25 },
+      { price: 100, depositRequired: true, depositType: 'PERCENT', depositValue: 50 },
+    ]) {
+      const { book, later, pastGates } = depositBookingFor(ALL_OFF, service);
+      const body = await refusal(() => book(undefined));
+      // At 9a0f20c5c: the booking went on (here: the step past the gates), and a deposit invoice was drawn up.
+      expect(body?.code, `${JSON.stringify(service)}: ${body?.message}`).toBe(PAYMENT_METHOD_NOT_OFFERED);
+      expect(pastGates).not.toHaveBeenCalled();
+      expect(later).not.toHaveBeenCalled();
+    }
+  });
+
+  it('GP-10 control: a booking with no deposit still books with every method off; a deposit booking books when a method is offered', async () => {
+    for (const [meta, service, method] of [
+      [ALL_OFF, { price: 100, depositRequired: false, depositType: null, depositValue: null }, undefined],
+      [ALL_OFF, { price: 0, depositRequired: true, depositType: 'FIXED', depositValue: 25 }, undefined],
+      [ALL_OFF, { price: 100, depositRequired: true, depositType: 'FIXED', depositValue: 0 }, undefined],
+      [{}, { price: 100, depositRequired: true, depositType: 'FIXED', depositValue: 25 }, undefined],
+      [CASH_OFF_BANK_ON, { price: 100, depositRequired: true, depositType: 'FIXED', depositValue: 25 }, 'BANK_TRANSFER'],
+      [{ ...ALL_OFF, ...OWN_WIPAY }, { price: 100, depositRequired: true, depositType: 'FIXED', depositValue: 25 }, undefined],
+    ] as const) {
+      const { book, pastGates } = depositBookingFor(meta, service);
+      const body = await refusal(() => book(method));
+      const label = `${JSON.stringify(meta)} ${JSON.stringify(service)} ${method ?? 'no method'}`;
+      expect(body?.code, `${label}: ${body?.message}`).not.toBe(PAYMENT_METHOD_NOT_OFFERED);
+      expect(pastGates, `${label} passes the payment gates`).toHaveBeenCalled();
+    }
+  });
+
+  it('GP-11: a BANK_TRANSFER storefront order is completed offline, as CASH and MANUAL; a provider order is refused, naming bank transfer', async () => {
+    for (const method of ['BANK_TRANSFER', 'CASH', 'MANUAL']) {
+      const { complete, write } = offlineCompletionFor(method);
+      const body = await refusal(complete);
+      // Past the method check the completion reaches its write (the spy throws 'completing', not a 400).
+      expect(body?.message ?? '', method).not.toMatch(/completed offline/);
+      expect(write, `${method} reaches the completion`).toHaveBeenCalled();
+    }
+    const provider = await refusal(offlineCompletionFor('WIPAY').complete);
+    expect(provider?.message ?? '').toMatch(/completed offline/);
+    // At 9a0f20c5c: "Only a storefront order paid in cash or manually is completed offline".
+    expect(provider?.message ?? '').toMatch(/bank transfer/i);
   });
 });
