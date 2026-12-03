@@ -459,6 +459,35 @@ function PublicBookingPageInner() {
     loadBusiness();
   }, [slug, readStorefront]);
 
+  // SWP-STORE-PUBLIC-POLISH (BUG-103, review F2): a cart line keeps the stock fields it had when it was put in the
+  // cart (or when the cart was stored). When the products load, each product line takes the fresh stock fields of its
+  // product, so the cart's + follows a restock or a fall. Quantities are never changed here: a line above the fresh
+  // stock stays as it is and can only be lowered (updateQuantity). Products no longer listed leave their line alone.
+  useEffect(() => {
+    if (products.length === 0) return;
+    const byId = new Map(products.map((p) => [p.id, p]));
+    setCart((prev) => {
+      let changed = false;
+      const next = prev.map((line) => {
+        if (line.itemType === "service") return line;
+        const fresh = byId.get(line.id);
+        if (!fresh) return line;
+        if (
+          line.availableQuantity === fresh.availableQuantity &&
+          line.stockStatus === fresh.stockStatus &&
+          line.purchasable === fresh.purchasable
+        ) {
+          return line;
+        }
+        changed = true;
+        return { ...line, availableQuantity: fresh.availableQuantity, stockStatus: fresh.stockStatus, purchasable: fresh.purchasable };
+      });
+      if (!changed) return prev;
+      saveCart(slug, next);
+      return next;
+    });
+  }, [products, slug]);
+
   // WEDGE-HIDE-STORE part 2: `cart` above is what the page shows and checks out; it never holds a product line
   // unless the store checkout is offered. Only a definite answer that is not `true` (storeOffered === false) drops
   // the product lines from the stored cart. While the answer is out, or its read failed, the stored cart is left

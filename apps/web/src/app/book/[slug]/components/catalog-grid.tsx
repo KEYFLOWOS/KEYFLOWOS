@@ -27,6 +27,7 @@ import { getThemeStyles, getTabClasses, getButtonStyles, getItemAccent, type The
 import type { StorefrontConfig } from "@/lib/client";
 import { Heart } from "lucide-react";
 import { StarRatingDisplay } from "./review-display";
+import { maxCartQuantity } from "./cart-drawer";
 import Image from "next/image";
 
 type Props = {
@@ -178,6 +179,13 @@ export function CatalogGrid({
     highest_rated: "Highest Rated",
   };
 
+  /** SWP-STORE-PUBLIC-POLISH (F4): the card's + is closed once the cart holds all the counted stock. */
+  function atStockCap(item: CatalogItem): boolean {
+    const quantity = cartItems?.find((c) => c.id === item.id && c.itemType === item.itemType)?.quantity ?? 0;
+    const cap = maxCartQuantity(item);
+    return Number.isFinite(cap) && quantity >= cap;
+  }
+
   function renderGridCard(item: CatalogItem) {
     const inCart = isInCart(item.id, item.itemType);
     const badge = typeBadge(item.itemType, primaryColor, secondaryColor, accentColor);
@@ -319,6 +327,18 @@ export function CatalogGrid({
             >
               {badge.label}
             </span>
+            {/* SWP-STORE-PUBLIC-POLISH (G1): the stock state sits in the card's own content block, beside its type,
+                where a reader of the card (and journey G1) finds it; an overlay on the outer frame is not on the card. */}
+            {item.stockStatus === "low" && typeof item.availableQuantity === "number" && item.availableQuantity > 0 && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold bg-amber-100 text-amber-800">
+                Only {item.availableQuantity} left
+              </span>
+            )}
+            {item.itemType === "product" && item.stockStatus === "available" && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+                In stock
+              </span>
+            )}
           </div>
 
           <div className="space-y-1">
@@ -378,7 +398,9 @@ export function CatalogGrid({
                   </span>
                   <button
                     onClick={() => onUpdateQuantity ? onUpdateQuantity(item.id, item.itemType, 1) : addToCart(item)}
-                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90`}
+                    disabled={atStockCap(item)}
+                    aria-label={`Increase quantity of ${item.name}`}
+                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed`}
                   >
                     <Plus className="w-3 h-3 text-emerald-400" />
                   </button>
@@ -416,17 +438,6 @@ export function CatalogGrid({
         {item.stockStatus === "backorder" && (
           <span className="absolute top-2.5 left-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/90 text-white shadow-md z-10">
             Backorder
-          </span>
-        )}
-        {item.stockStatus === "low" && typeof item.availableQuantity === "number" && item.availableQuantity > 0 && (
-          <span className="absolute bottom-2.5 left-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 shadow-sm z-10">
-            Only {item.availableQuantity} left
-          </span>
-        )}
-        {/* SWP-STORE-PUBLIC-POLISH (G1): an in-stock product says so, not only a sold-out one. */}
-        {item.itemType === "product" && item.stockStatus === "available" && (
-          <span className="absolute bottom-2.5 left-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 shadow-sm z-10">
-            In stock
           </span>
         )}
       </div>
@@ -556,7 +567,9 @@ export function CatalogGrid({
                   </span>
                   <button
                     onClick={() => onUpdateQuantity ? onUpdateQuantity(item.id, item.itemType, 1) : addToCart(item)}
-                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90`}
+                    disabled={atStockCap(item)}
+                    aria-label={`Increase quantity of ${item.name}`}
+                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed`}
                   >
                     <Plus className="w-3 h-3 text-emerald-400" />
                   </button>
