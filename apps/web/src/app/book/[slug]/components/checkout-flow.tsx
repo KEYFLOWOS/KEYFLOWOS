@@ -111,6 +111,22 @@ export function nothingOfferedNotice(hasOrderLines: boolean, hasDepositDue: bool
 }
 
 /**
+ * The Payment step's Place Order rule for the payment method: the gateway answer is in, and either a method is chosen
+ * or every method is off and the cart can still be placed with none (nothingOfferedNotice: a booking with no deposit).
+ */
+export function paymentMethodReady(state: {
+  pending: boolean;
+  selectedPayment: PaymentMethod | null;
+  nothingOffered: boolean;
+  hasOrderLines: boolean;
+  hasDepositDue: boolean;
+}): boolean {
+  if (state.pending) return false;
+  if (state.selectedPayment !== null) return true;
+  return state.nothingOffered && nothingOfferedNotice(state.hasOrderLines, state.hasDepositDue).placeable;
+}
+
+/**
  * The payment methods this checkout offers, in order: WiPay, PayPal, Bank transfer, Cash.
  *
  * D-69 (trial-N recheck G6PUB-RC1-1): WiPay takes TTD only, until its currency
@@ -329,7 +345,6 @@ export function CheckoutFlow({
    */
   const nothingOffered = !paymentOptionsPending && offeredPaymentMethods.length === 0;
   const hasOrderLines = cart.some((c) => !c.requiresBooking);
-  const paymentReady = !paymentOptionsPending && (selectedPayment !== null || (nothingOffered && !hasOrderLines));
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [showRefundPolicy, setShowRefundPolicy] = useState(false);
 
@@ -455,7 +470,7 @@ export function CheckoutFlow({
     return [...byCurrency.entries()].map(([currency, minor]) => ({ currency, label: formatDepositDue(minor, currency) }));
   })();
   // M211 merge (MERGE-1): every method off and a deposit due: the server refuses the booking (CGP CR-2), so the page
-  // says so before Place Order and does not offer it as placeable.
+  // says so before Place Order (the summary notice here) and paymentMethodReady keeps Place Order disabled.
   const hasDepositDue = depositDueLines.length > 0;
   const depositBlocked = nothingOffered && !hasOrderLines && hasDepositDue;
 
@@ -479,7 +494,13 @@ export function CheckoutFlow({
     }
     if (stepKey === "payment") {
       // A refused order forgets the rows' times (COR-2): it is placed again only once each row has a fresh one.
-      return termsAccepted && allRowsScheduled && paymentReady && !depositBlocked;
+      return termsAccepted && allRowsScheduled && paymentMethodReady({
+        pending: paymentOptionsPending,
+        selectedPayment,
+        nothingOffered,
+        hasOrderLines,
+        hasDepositDue,
+      });
     }
     return true;
   })();
