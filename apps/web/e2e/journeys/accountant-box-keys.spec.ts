@@ -33,6 +33,6 @@ test.describe("the accountant box keeps its Escape from the window under real ke
     await expect(dialog, "Escape closes the box").toBeHidden();
     // At b1cc59b6: 1 (the box was unmounted before its own listener could keep the Escape from the window).
     expect(await page.evaluate(() => (window as unknown as { __escapesAtWindow: number }).__escapesAtWindow), "Escapes the window saw").toBe(0);
-    expect(page.url(), "nothing behind the box acted on the Escape").toBe(before);
+    await expect(page, "nothing behind the box acted on the Escape").toHaveURL(before);
   });
 });
