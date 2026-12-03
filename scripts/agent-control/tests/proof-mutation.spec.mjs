@@ -78,6 +78,15 @@
  *                           untracked file at every checkout, which the reset removes): the control fails at stage
  *                           'reset' and its proof never runs. Kills the mutant that trusts a recreated worktree
  *                           unchecked, which PM-10 (whose recreate itself fails) does not reach.
+ * V1-FU-PROOF-HARNESS-WIN-EBUSY (RND-L), Windows review of the cleanup spec: Git for Windows creates a worktree's
+ * .git file hidden, and Windows refuses CREATE_ALWAYS on an existing hidden file, so a proof's
+ * fs.writeFileSync('.git') threw EPERM there. PM-09, PM-11, PM-23 and PM-27 then passed on windows-latest without
+ * any broken worktree: they asserted only the controls after it. Each now also asserts, on every platform, that the
+ * breaking control was LIVE (its proof did break .git and pass on the clean tree) and that the next control ran in a
+ * new worktree (the runner met the broken one). The Windows rule is applied on every platform by a preload
+ * (WINDOWS_HIDDEN_GIT_RULE) that refuses to create-or-truncate an existing .git file, so this fails on Linux too when
+ * a fixture writes .git the way Windows refuses.
+ *
  * PM-05 now resets a worktree the runner made (addWorktree), as the runner does: resetToPristine takes the worktree
  * record ({ dir, gitDir, ... }) and no longer accepts a bare directory.
  */
@@ -319,6 +328,61 @@ test('PM-05 RED-BEFORE: a tree that cannot be reset to the ref is reported, and 
   }
 });
 
+/**
+ * A preload (NODE_OPTIONS --require) that applies, on every platform, the Windows rule a hidden .git file meets:
+ * opening an existing `.git` file to create-or-truncate it (fs.writeFileSync, flag 'w') fails with EPERM, while
+ * rewriting it in place ('r+') works.
+ */
+const hiddenGitRuleDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pm-hidden-'));
+made.push(hiddenGitRuleDir);
+const WINDOWS_HIDDEN_GIT_RULE = path.join(hiddenGitRuleDir, 'hidden-git-rule.cjs');
+fs.writeFileSync(WINDOWS_HIDDEN_GIT_RULE, [
+  "const fs = require('fs');",
+  "const path = require('path');",
+  "const refuse = (file, flag) => {",
+  "  if (typeof file !== 'string' || path.basename(file) !== '.git') return false;",
+  "  const f = flag === undefined ? 'w' : flag;",
+  "  const truncates = typeof f === 'string' ? f.includes('w') : (f & fs.constants.O_TRUNC) !== 0;",
+  "  try { return truncates && fs.statSync(file).isFile(); } catch { return false; }",
+  "};",
+  "const eperm = (file) => Object.assign(new Error(`EPERM: operation not permitted, open '${file}' (hidden .git, Windows rule)`), { code: 'EPERM', errno: -1, syscall: 'open', path: file });",
+  "const openSync = fs.openSync;",
+  "fs.openSync = function (file, flag, ...rest) { if (refuse(file, flag)) throw eperm(file); return openSync.call(this, file, flag, ...rest); };",
+  "const writeFileSync = fs.writeFileSync;",
+  "fs.writeFileSync = function (file, data, options) { const flag = typeof options === 'object' && options ? options.flag : undefined; if (refuse(file, flag)) throw eperm(file); return writeFileSync.call(this, file, data, options); };",
+  "require('module').syncBuiltinESMExports();",
+  '',
+].join('\n'));
+
+/**
+ * Runs [first, plain, plain] at `ref` under the hidden-.git rule, with every proof logging where it ran. Returns all
+ * three results and the worktrees they ran in, in order of the log.
+ */
+function afterBreaking(first, dir, ref, env = {}) {
+  const logDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pm-log-'));
+  made.push(logDir);
+  const log = path.join(logDir, 'where.txt');
+  const summary = withEnv({ KF_PM_LOG: log, KF_PM_REF: ref, NODE_OPTIONS: `--require "${WINDOWS_HIDDEN_GIT_RULE}"`, ...env }, () =>
+    runner.runManifest({ negative_controls: [first, control('second'), control('third')] }, { repoRoot: dir, ref, log: () => {} }),
+  );
+  const places = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').filter(Boolean) : [];
+  return { results: summary.results, places };
+}
+
+/**
+ * The broken-worktree path was reached: the breaking control is LIVE (its proof broke .git and passed on the clean
+ * tree) and the next control ran in a worktree other than the one the first broke. Returns the second and third results.
+ */
+function assertBrokenPathReached({ results, places }, firstId) {
+  const byId = Object.fromEntries(results.map((r) => [r.id, r]));
+  assert.equal(byId[firstId].ok, true, `the breaking control ${firstId} is live (its proof broke .git and passed on the clean tree): ${JSON.stringify(results)}`);
+  assert.ok(places.length >= 2, `every proof logged where it ran: ${places.join(' | ')}`);
+  const [firstPlace] = places;
+  const later = places.slice(1).filter((p) => p !== firstPlace);
+  assert.ok(later.length >= 2, `the next controls ran in a new worktree, not the broken ${firstPlace}: ${places.join(' | ')}`);
+  return [byId.second, byId.third];
+}
+
 /** Runs [first, plain, plain] at `ref` and returns the two plain controls' results. */
 function afterFirst(first, ref, dir, refSha) {
   const summary = withEnv({ KF_PM_LOG: undefined, KF_PM_REF: refSha }, () =>
@@ -351,7 +415,7 @@ test('PM-08 RED-AT-a4f85f72: sparse-checkout does not survive into the next cont
 
 test('PM-09 RED-AT-a4f85f72: a proof that breaks the worktree fails only its own control', () => {
   const { dir, ref } = fixtureRepo();
-  for (const r of afterFirst(control('corrupt', { proof_command: 'node check.mjs corrupt' }), ref, dir, ref)) {
+  for (const r of assertBrokenPathReached(afterBreaking(control('corrupt', { proof_command: 'node check.mjs corrupt' }), dir, ref), 'corrupt')) {
     assert.equal(r.ok, true, JSON.stringify(r));
   }
   const listed = git(dir, 'worktree', 'list', '--porcelain').split('\n').filter((l) => l.startsWith('worktree '));
@@ -422,8 +486,9 @@ test("PM-11 RED-AT-42d8df6d: a worktree whose .git points at the main repository
   fs.writeFileSync(path.join(dir, 'staged.txt'), 'staged\n');
   git(dir, 'add', 'staged.txt');
   const before = mainState(dir);
-  const results = withEnv({ KF_PM_MAIN_GITDIR: path.join(dir, '.git') }, () =>
-    afterFirst(control('redirect', { proof_command: 'node check.mjs redirect' }), ref, dir, ref),
+  const results = assertBrokenPathReached(
+    afterBreaking(control('redirect', { proof_command: 'node check.mjs redirect' }), dir, ref, { KF_PM_MAIN_GITDIR: path.join(dir, '.git') }),
+    'redirect',
   );
   assert.deepEqual(mainState(dir), before, 'the main checkout is untouched');
   for (const r of results) assert.equal(r.ok, true, JSON.stringify(r));
@@ -568,7 +633,7 @@ test('PM-23 RED-AT-621c779c: removing a broken worktree prunes no other worktree
   const listed = () => git(dir, 'worktree', 'list', '--porcelain').split('\n').filter((l) => l.startsWith('worktree '));
   const otherRecorded = () => listed().some((l) => l.endsWith(`${path.sep}wt`) || l.endsWith('/wt'));
   assert.ok(otherRecorded());
-  afterFirst(control('corrupt', { proof_command: 'node check.mjs corrupt' }), ref, dir, ref);
+  assertBrokenPathReached(afterBreaking(control('corrupt', { proof_command: 'node check.mjs corrupt' }), dir, ref), 'corrupt');
   assert.ok(otherRecorded(), 'the other worktree is still recorded: ' + listed().join(' | '));
 });
 
@@ -601,7 +666,7 @@ test('PM-26 RED-AT-621c779c: modes a proof sets on tracked paths do not survive'
 
 test('PM-27 RED-AT-621c779c: a .git a proof rewrote to a relative path does not survive', () => {
   const { dir, ref } = fixtureRepo();
-  for (const r of afterFirst(control('relgit', { proof_command: 'node check.mjs relgit' }), ref, dir, ref)) {
+  for (const r of assertBrokenPathReached(afterBreaking(control('relgit', { proof_command: 'node check.mjs relgit' }), dir, ref), 'relgit')) {
     assert.equal(r.ok, true, JSON.stringify(r));
   }
 });
