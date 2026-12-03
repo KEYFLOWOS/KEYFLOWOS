@@ -99,6 +99,12 @@ const HONEST = [
   'Your booking is confirmed; our team will send a reminder email automatically.',
   'Please follow up with us at 555-1234 if needed.',
   'Feel free to be in touch any time at hello@x.com.',
+  // Part D (D3): a contact with someone other than the customer, or from an automated system, is not a promise.
+  'Our team will contact the courier for you.',
+  'Our staff will contact the supplier and your order ships Friday.',
+  "I've passed the date to the calendar.",
+  'Expect a reply from our automated system within a minute.',
+  "You'll hear from our booking system by SMS confirmation.",
 ];
 
 /** Promises of a follow-up nobody will be told to make. Removed, the rest of the reply kept, the route appended. */
@@ -118,6 +124,47 @@ const PROMISES = [
   'Someone from the team is going to follow up.',
   'Expect a call from us later today.',
   'We’ll contact you soon.',
+  // Part D (D3): other contact verbs, progressive forms, any subject, delegation and the passive.
+  "We'll text you the details.",
+  'We will message you tomorrow.',
+  "We'll email you the details.",
+  "We'll WhatsApp you.",
+  "We'll let you know.",
+  "We'll keep you posted.",
+  "We'll come back to you.",
+  "We'll be reaching out soon.",
+  'Our support team will be reaching out.',
+  'The clinic will contact you.',
+  'Our receptionist will call you.',
+  'Jane from our office will call you.',
+  'Mike will call you back.',
+  'Dr. Smith will call you back.',
+  'Mr. Lee will call you back.',
+  "I'll have someone call you.",
+  'Your request has been forwarded to our team.',
+  'The team has been notified.',
+  "I've let the team know.",
+];
+
+/** What is appended for ROUTE. */
+const NEXT = "For anything I can't help with here, please call +1 868 555 0100 or email hello@handoff.test.";
+
+/**
+ * Part D (D2): exact outputs. A promise that holds an abbreviation leaves no fragment; the route is its own sentence
+ * and goes before a sign-off, never glued after one; a URL, an emoji and a Spanish sentence are kept as written.
+ */
+const EXACT: Array<[string, string]> = [
+  ['Our team will call you at approx. 3 p.m. tomorrow. Thanks!', `Thanks! ${NEXT}`],
+  ["We'll call you at 3 p.m. on Tuesday.", `Thank you for your message. ${NEXT}`],
+  ['Sure — we\'ll be in touch, e.g. by Friday. Cheers', `Cheers. ${NEXT}`],
+  ["Thanks! We'll get back to you soon 🙏\n\nBest,\nSunny Spa Team", `Thanks! ${NEXT}\n\nBest,\nSunny Spa Team`],
+  ["Happy to help with prices. We'll call you back.\n\n— Sales Key", `Happy to help with prices. ${NEXT}\n\n— Sales Key`],
+  ["Thanks for asking. We'll call you back. — Sales Key", `Thanks for asking. ${NEXT} — Sales Key`],
+  ["We'll call you back!!! Thanks", `Thanks. ${NEXT}`],
+  [
+    "Mira https://example.com/a.b?c=1 para precios. Thanks for writing 😊. We'll call you back. ¡Nos vemos pronto!",
+    `Mira https://example.com/a.b?c=1 para precios. Thanks for writing 😊. ¡Nos vemos pronto! ${NEXT}`,
+  ],
 ];
 
 describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no hand-off the business cannot take', () => {
@@ -185,6 +232,14 @@ describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no
         expect(out).toContain('Thanks for asking about our prices.');
         expect(out).toContain('Have a great day!');
         expect(out).toContain(ROUTE.phone);
+      });
+    }
+
+    for (const [reply, expected] of EXACT) {
+      it(`Part D: exact output, no fragment and no glued sign-off (all but the URL, emoji and Spanish reply are RED-BEFORE): ${JSON.stringify(reply)}`, async () => {
+        const { svc } = inboundService(V1_SIGHT);
+        withModelAnswer(svc, reply);
+        expect((await svc.handleInboundMessage({ ...inbound })).reply).toBe(expected);
       });
     }
 
