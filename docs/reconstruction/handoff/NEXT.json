@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "6b4877b7d46d7de09a601828bdcfca6b1a6364b1"
+  "v1_main_sha": "5dc0b30f566b59ffe607741aae9a5465e33f80ac"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); owner questions OQ-N-01 to OQ-N-05; then add e2e-live to the gating verdict"
+     "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); the owner answers of D-402 (4) to (8) apply; then add e2e-live to the gating verdict"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
@@ -52,31 +52,31 @@
      "id": "IA-012-A",
      "priority": "P0",
      "stage": "changes_requested",
-     "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; needs OQ-R0-BOUND-SUITE-EDITS and OQ-IA012-R8-SCOPE; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
+     "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "P441",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "server lane R3 per #273 7388844706; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
+     "next_action": "server lane R3 per #273 7388844706 and D-402 (1); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "P443",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "server lane R3 per #273 7388845113; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
+     "next_action": "server lane R3 per #273 7388845113 and D-402 (2) (budget status fails closed); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "P444",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "server lane R3 per #273 7388845596 (extend the scope or record a follow-up and narrow the runbook wording); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
+     "next_action": "server lane R3 per #273 7388845596 and D-402 (3) (extend the scope or record a follow-up and narrow the runbook wording); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     },
     {
      "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "server lane R3 per #273 7392015145 (restore the row assertion, or an owner-ruled amendment: OQ-R0-BOUND-SUITE-EDITS); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
+     "next_action": "server lane R3 per #273 7392015145 (restore the row assertion: D-402 (1) allows no amendment); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
     }
    ],
    "blocked": [
@@ -138,53 +138,6 @@
  "owner": {
   "blocking": [
    {
-    "id": "OQ-IA012-R8-SCOPE",
-    "blocks": [
-     "IA-012-A"
-    ],
-    "default": "(1) no: leave it unpinned and record a follow-up (this half waits for the owner; R9 is not accepted on it before the answer); (2) yes: pin them when KEY starts them (this half holds now)"
-   },
-   {
-    "id": "OQ-N-01",
-    "blocks": [
-     "FU-L-064"
-    ],
-    "default": "yes: a Stock number field, shown when the mode is Tracked, written through the existing inventory door after the create"
-   },
-   {
-    "id": "OQ-N-02",
-    "blocks": [
-     "BOOKING-DEPOSIT-ISSUED"
-    ],
-    "default": "yes: issued (SENT) in the public booking path only, under the existing public booking rate limits and with no new notification"
-   },
-   {
-    "id": "OQ-N-03",
-    "blocks": [
-     "QUICK-SALE-WEB"
-    ],
-    "default": "yes: the same seed; the new-business case stays pinned in a web unit test"
-   },
-   {
-    "id": "OQ-N-05",
-    "blocks": [
-     "VAT-BASICS",
-     "BOOKING-DEPOSIT-ISSUED",
-     "SWP-STORE-FRAME"
-    ],
-    "default": "yes for E4, F4 and G9: each named in its commit and covered by both reviews; K3 only if the accepted stream request carries the typed text, named separately"
-   },
-   {
-    "id": "OQ-R0-BOUND-SUITE-EDITS",
-    "blocks": [
-     "P441",
-     "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
-     "V1-FU-BLUEPRINT-POOL-CONTENTION",
-     "IA-012-A"
-    ],
-    "default": "undo each edit or keep the original assertion; no amendment, with one exception to rule on: IA-012 A case TG-18c only, which the ruled pin (D-401) makes impossible as written. Until ruled, TG-18c stays as written and the other two IA-012 A edits are undone; an amended TG-18c must assert the refusal and that nothing is sent, and is reviewed like code. An additive edit with no assertion change (POOL-CONTENTION) is avoided by changing the code so the suite needs no edit"
-   },
-   {
     "id": "OQ-SPEND-BATCH4",
     "blocks": [
      "V1-E4-POLICY-STATES"
@@ -193,10 +146,7 @@
    }
   ],
   "on_default": [
-   "OQ-AI-SPEND-SCOPE",
-   "OQ-N-04",
    "OQ-PROOF-MUTATED-TIMEOUT",
-   "OQ-SAFE-MODE-WITH-KEY-DISABLED",
    "OQ-STORE-STOCK-COUNT"
   ],
   "no_default": [
@@ -446,6 +396,11 @@
   ],
   "unclustered": [
    {
+    "id": "FU-IA012-HUMAN-ROUTE-UNPINNED",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-KEY-CORTEX-TOOL-SIGHT",
     "priority": "P1",
     "state": "needed"
@@ -610,7 +565,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 126,
-  "owner_open": 17
+  "follow_ups_todo": 127,
+  "owner_open": 8
  }
 }
