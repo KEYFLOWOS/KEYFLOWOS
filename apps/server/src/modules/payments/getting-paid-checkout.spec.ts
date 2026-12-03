@@ -40,6 +40,7 @@
  *          still books
  *   GP-11  a BANK_TRANSFER storefront order is completed offline (completeOfflineOrder takes it, as CASH and MANUAL);
  *          the refusal for a provider-settled order names bank transfer
+ *   GP-12  review SEC-CGP-2: the public slug read of a closed store publishes no bank details (an open store's does)
  */
 import 'reflect-metadata';
 import { BadRequestException } from '@nestjs/common';
@@ -51,6 +52,7 @@ import { resolveWipayMerchant, wipayMerchantComplete } from '../../core/connecto
 import { StoreOrderService } from '../site/store-order.service';
 import { BookingsService } from '../bookings/bookings.service';
 import { CommerceService } from '../commerce/commerce.service';
+import { IdentityService } from '../identity/identity.service';
 import { StoreReadinessService } from '../commerce/store-readiness.service';
 import { hasConfiguredPaymentMethod } from '../business-command-center/today.service';
 
@@ -413,5 +415,18 @@ describe('CHECKOUT-GETTING-PAID: Settings > Getting paid drives checkout (FU-L-0
     expect(provider?.message ?? '').toMatch(/completed offline/);
     // At 9a0f20c5c: "Only a storefront order paid in cash or manually is completed offline".
     expect(provider?.message ?? '').toMatch(/bank transfer/i);
+  });
+  it('GP-12 (review SEC-CGP-2): the public slug read of a closed store publishes no bank details; an open store\'s does', async () => {
+    const readFor = (storeEnabled: boolean) => {
+      const client = { business: { findFirst: vi.fn(async () => ({ id: 'gp_biz', name: 'GP', slug: 'gp-store', storeEnabled, metaData: CASH_OFF_BANK_ON })) } };
+      return new IdentityService({ client } as never, {} as never, {} as never).getPublicBusiness('gp-store');
+    };
+    const open = await readFor(true);
+    expect(open.gettingPaid.bankTransfer?.bankAccountNumber).toBe(BANK.bankAccountNumber);
+    const closed = await readFor(false);
+    // At 9a0f20c5c: the closed store's bank name and account number were published.
+    expect(closed.gettingPaid.bankTransfer).toBeNull();
+    expect(JSON.stringify(closed)).not.toContain(BANK.bankAccountNumber);
+    expect(JSON.stringify(closed)).not.toContain(BANK.bankName);
   });
 });

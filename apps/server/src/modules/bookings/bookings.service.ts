@@ -43,8 +43,10 @@ import { MAX_PUBLIC_RELEASE_BOOKING_IDS } from './dto/public-create-booking.dto'
 import {
   PAYMENT_METHOD_NOT_OFFERED,
   STOREFRONT_CHECKOUT_METHODS,
+  anyCheckoutMethodOffered,
   isOfflineCheckoutMethod,
   normalizeStorefrontMethod,
+  nothingOfferedRefusal,
   offlineMethodRefusal,
   storePaypalCredentials,
   storeStripeCredentials,
@@ -2131,6 +2133,24 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
+   * CHECKOUT-GETTING-PAID review repair (CGP CR-2; owner question OQ-JRN-03, recommended default): every method off, a
+   * booking with a deposit cannot be placed. A service that needs a deposit (as publicCreateBooking draws its DEPOSIT
+   * invoice: a price above 0 and computeServiceDeposit above 0) at a business offering no way to pay in its own currency
+   * (anyCheckoutMethodOffered: the storefront gateway list's reading) is refused with 400 PAYMENT_METHOD_NOT_OFFERED,
+   * called before anything is written: no contact, storefront event, deposit invoice or booking. A booking with no
+   * deposit still books with no method, and the business sends its invoice. A named method passed its own gate
+   * (assertPublicPaymentMethodOffered), so something is offered.
+   */
+  private assertDepositPayable(
+    business: { metaData?: unknown; currency?: string | null },
+    service: Parameters<CommerceService['computeServiceDeposit']>[0],
+  ): void {
+    if (service.price > 0 && this.commerce.computeServiceDeposit(service) > 0 && !anyCheckoutMethodOffered(business.metaData, business.currency ?? null)) {
+      throw new BadRequestException(nothingOfferedRefusal('deposit booking'));
+    }
+  }
+
+  /**
    * V1-92 / P228 (FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK): deduplicate and bound
    * candidate prior booking IDs passed by a public checkout retry/rebook.
    */
@@ -2430,6 +2450,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     if (!service) {
       throw new NotFoundException('Service not found');
     }
+    this.assertDepositPayable(business, service); // CGP CR-2 (OQ-JRN-03): before anything is written
     await this.assertOwnedRefs(input);
 
     const start = new Date(input.startTime.getTime());

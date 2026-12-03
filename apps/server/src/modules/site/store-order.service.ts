@@ -40,8 +40,10 @@ import {
 import { appendOrderTimeline, recordOrderRefundedTotal, setOrderMetadataKeyOnce } from '../marketplace/order-metadata';
 import { OFFLINE_CHECKOUT_METHODS } from '@keyflow/shared';
 import {
+  anyCheckoutMethodOffered,
   isOfflineCheckoutMethod,
   normalizeStorefrontMethod,
+  nothingOfferedRefusal,
   offlineMethodRefusal,
   storePaypalCredentials,
   storeStripeCredentials,
@@ -815,6 +817,21 @@ export class StoreOrderService {
       });
       const refused = offlineMethodRefusal(business?.metaData, method);
       if (refused) throw new BadRequestException(refused);
+    }
+
+    // CHECKOUT-GETTING-PAID review repair (CGP CR-2; owner question OQ-JRN-03, recommended default): every method
+    // off, an order cannot be placed. A checkout naming no method for a business offering nothing for this order's
+    // currency (anyCheckoutMethodOffered: the storefront gateway list's reading) is refused here, before the order,
+    // its retry slot or its promo use is written. The web never sends it (checkout-flow.tsx); a direct POST did, and
+    // its order could not be paid. A named method is checked by its own rule (above and below).
+    if (method === null) {
+      const business = await this.prisma.client.business.findUnique({
+        where: { id: input.businessId },
+        select: { metaData: true },
+      });
+      if (!anyCheckoutMethodOffered(business?.metaData, totals.currency)) {
+        throw new BadRequestException(nothingOfferedRefusal('order'));
+      }
     }
 
     if (method === 'WIPAY' || method === 'PAYPAL' || method === 'STRIPE') {
@@ -1614,7 +1631,7 @@ export class StoreOrderService {
     const method = (order.paymentMethod ?? '').toUpperCase();
     if (order.type !== 'STOREFRONT' || !OFFLINE_PAYMENT_METHODS.has(method)) {
       throw new BadRequestException(
-        'Only a storefront order paid in cash or manually is completed offline; this order is settled by its payment provider',
+        'Only a storefront order paid in cash, manually or by bank transfer is completed offline; this order is settled by its payment provider',
       );
     }
     if (isClosedStorefrontOrder(order)) {

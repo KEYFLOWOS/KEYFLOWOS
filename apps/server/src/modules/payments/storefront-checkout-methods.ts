@@ -5,6 +5,8 @@
  * storefront's gateway list (PaymentsService.getStorefrontGateways, what GET
  * /site/storefront/public/:slug/gateways answers) offers for the business and
  * the order's currency. Anything else is refused before the order is written.
+ * CHECKOUT-GETTING-PAID: the offline methods (CASH, MANUAL, BANK_TRANSFER) only where Settings > Getting paid offers
+ * them, and no method only where something is offered (anyCheckoutMethodOffered; OQ-JRN-03 "every method off").
  *
  * At fb00af1c the checkout passed the method raw: createOrder compared it
  * upper-cased but untrimmed, and createStorePayment matched it exactly, so
@@ -47,6 +49,8 @@
  */
 
 import { OFFLINE_CHECKOUT_METHODS, offlineMethodOffered, readGettingPaid } from '@keyflow/shared';
+import { wipayTakesCurrency } from '../../core/connectors/implementations/wipay-merchant';
+import { paypalTakesCurrency } from './paypal-currency';
 
 /**
  * The methods a storefront checkout may name (normalised). CASH, MANUAL and BANK_TRANSFER start no provider session
@@ -73,6 +77,40 @@ export function offlineMethodRefusal(meta: unknown, method: string | null): { co
   if (method === null || !isOfflineCheckoutMethod(method)) return null;
   if (offlineMethodOffered(readGettingPaid(meta), method)) return null;
   return { code: PAYMENT_METHOD_NOT_OFFERED, message: `${OFFLINE_METHOD_NAMES[method] ?? method} is not offered by this business: choose another payment method` };
+}
+
+/**
+ * CHECKOUT-GETTING-PAID review repair (CGP CR-2; owner question OQ-JRN-03, recommended default "every method off"):
+ * whether this business offers a customer any way to pay an amount in `currency`, read as the storefront gateway list
+ * reads it (PaymentsService.listGateways, surface 'storefront'): Cash (unless turned off) or Bank transfer (on, with
+ * its bank details) from Settings > Getting paid, WiPay with the business's own pair for a TTD amount (D-105, D-69),
+ * PayPal with its own complete set in a currency PayPal supports (D-138, D-106), Stripe with its own complete set
+ * (D-138). One reading (@keyflow/shared readGettingPaid, which GP-08 keeps in step with the server's own readers).
+ */
+export function anyCheckoutMethodOffered(meta: unknown, currency: string | null | undefined): boolean {
+  const gettingPaid = readGettingPaid(meta);
+  return (
+    gettingPaid.cash ||
+    gettingPaid.bankTransfer ||
+    (gettingPaid.wipay && wipayTakesCurrency(currency)) ||
+    (gettingPaid.paypal && paypalTakesCurrency(currency)) ||
+    gettingPaid.stripe
+  );
+}
+
+/**
+ * The 400 body refusing an order, or a booking that needs a deposit, when every method is off (anyCheckoutMethodOffered
+ * false): OQ-JRN-03's "an order, or a booking with a deposit, cannot be placed". Code PAYMENT_METHOD_NOT_OFFERED, as
+ * the other method refusals; the message names no setting value.
+ */
+export function nothingOfferedRefusal(what: 'order' | 'deposit booking'): { code: string; message: string } {
+  return {
+    code: PAYMENT_METHOD_NOT_OFFERED,
+    message:
+      what === 'order'
+        ? 'This business is not taking payment online yet: contact the business to place this order'
+        : 'This service needs a deposit and this business is not taking payment online yet: contact the business to book it',
+  };
 }
 
 /** The code of the 400 refusing a method outside STOREFRONT_CHECKOUT_METHODS. */

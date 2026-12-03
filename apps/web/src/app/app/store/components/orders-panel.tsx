@@ -183,8 +183,9 @@ function OrderDetailSheet({
         </div>
 
         {/*
-          Trial-N recheck G6PUB-RC1-2 (V1-33): every unpaid CASH or MANUAL
-          storefront order in this list can be completed offline. The server
+          Trial-N recheck G6PUB-RC1-2 (V1-33): every unpaid CASH, MANUAL or
+          BANK_TRANSFER (CHECKOUT-GETTING-PAID) storefront order in this list
+          can be completed offline. The server
           records its invoice, payment and posting, with the signed-in member
           (revenue write) as the recorder.
         */}
