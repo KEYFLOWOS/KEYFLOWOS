@@ -340,7 +340,7 @@ describe('POST receipt-link: the receipt link of a paid invoice (V1-INVOICE-SHAR
     const viewRes = await agent().get(`/commerce/public/invoice-link/${token}`);
     expect(viewRes.body.ok).toBe(true);
     expect(viewRes.body.invoice.status).toBe('PAID');
-    expect(Number(viewRes.body.balance.remaining)).toBe(0);
+    expect(Number(viewRes.body.balance.amountDue)).toBe(0);
 
     const paymentsBefore = await db.payment.count({ where: { invoiceId: inv } });
     const intent = await agent().post(`/commerce/public/invoice-link/${token}/payment-intent`).send({ method: 'bank_transfer', amount: 50 });
