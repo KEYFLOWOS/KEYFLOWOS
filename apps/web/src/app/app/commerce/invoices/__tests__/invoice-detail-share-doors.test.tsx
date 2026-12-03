@@ -102,7 +102,7 @@ function sidebarActions(): HTMLElement {
   return screen.getByRole("heading", { name: "Actions", level: 3 }).parentElement as HTMLElement;
 }
 
-function whatsAppDoors(scope: HTMLElement | typeof screen = screen) {
+function whatsAppDoors(scope: Pick<typeof screen, "queryAllByRole"> = screen) {
   return scope.queryAllByRole("button", { name: /whatsapp/i });
 }
 
@@ -129,7 +129,7 @@ describe("V1-INVOICE-SHARE-DOORS (journey E6): WhatsApp on the invoice page, und
     const sidebar = sidebarActions();
     expect(within(sidebar).getByRole("button", { name: /copy payment link/i })).toBeInTheDocument();
     // RED-BEFORE: none (WhatsApp was only in the list, the panel and its mobile sheet).
-    expect(whatsAppDoors(within(sidebar) as unknown as typeof screen)).toHaveLength(1);
+    expect(whatsAppDoors(within(sidebar))).toHaveLength(1);
     // The More menu carries both doors too, as it carries Copy payment link.
     expect(whatsAppDoors()).toHaveLength(2);
     expect(screen.getAllByRole("button", { name: /copy payment link/i })).toHaveLength(2);
@@ -152,7 +152,7 @@ describe("V1-INVOICE-SHARE-DOORS (journey E6): WhatsApp on the invoice page, und
   });
 
   it("RED-BEFORE: WhatsApp opens a chat with the customer's saved WhatsApp number and the invoice's token link (the one Copy payment link copies)", async () => {
-    const writeText = vi.fn(async () => {});
+    const writeText = vi.fn(async (_text: string) => {});
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     await mountDetail("SENT");
     const sidebar = sidebarActions();
