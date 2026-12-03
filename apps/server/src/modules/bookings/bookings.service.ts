@@ -43,7 +43,9 @@ import { MAX_PUBLIC_RELEASE_BOOKING_IDS } from './dto/public-create-booking.dto'
 import {
   PAYMENT_METHOD_NOT_OFFERED,
   STOREFRONT_CHECKOUT_METHODS,
+  isOfflineCheckoutMethod,
   normalizeStorefrontMethod,
+  offlineMethodRefusal,
   storePaypalCredentials,
   storeStripeCredentials,
   storefrontMethodUnsupported,
@@ -2044,7 +2046,9 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
    * checked: it is not stored on the booking and starts no provider session.
    *
    * The storefront checkout-method rule (storefront-checkout-methods.ts): no
-   * method, CASH and MANUAL start no provider and are always taken; WIPAY,
+   * method is always taken; CASH, MANUAL and BANK_TRANSFER start no provider
+   * and are taken where Settings > Getting paid offers them
+   * (CHECKOUT-GETTING-PAID); WIPAY,
    * PAYPAL and STRIPE only where the storefront gateway list offers them for
    * this business in its own currency (PaymentsService.getStorefrontGateways
    * with no payable currency, what GET /site/storefront/public/:slug/gateways
@@ -2087,7 +2091,17 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       throw new BadRequestException('paymentMethod must be a string');
     }
     const method = normalizeStorefrontMethod(rawMethod);
-    if (method === null || method === 'CASH' || method === 'MANUAL') return;
+    if (method === null) return;
+    // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1; D-18, D-388): CASH and MANUAL only where Settings >
+    // Getting paid offers cash, BANK_TRANSFER only where it offers bank transfer (offlineMethodRefusal, the reading
+    // the storefront gateway list and the store checkout share). They need no slug: the public business read already
+    // publishes what Getting paid offers. A business that never saved Getting paid is offered cash (owner question
+    // OQ-JRN-03, recommended default). At 1be773a82 CASH and MANUAL were taken from anyone.
+    if (isOfflineCheckoutMethod(method)) {
+      const refused = offlineMethodRefusal(business.metaData, method);
+      if (refused) throw new BadRequestException(refused);
+      return;
+    }
     if (!STOREFRONT_CHECKOUT_METHODS.includes(method)) {
       throw new BadRequestException(storefrontMethodUnsupported(rawMethod as string));
     }

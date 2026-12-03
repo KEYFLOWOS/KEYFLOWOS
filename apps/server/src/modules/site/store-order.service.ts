@@ -38,8 +38,11 @@ import {
   statusEditMayTransition,
 } from '../marketplace/fulfillment-routing.service';
 import { appendOrderTimeline, recordOrderRefundedTotal, setOrderMetadataKeyOnce } from '../marketplace/order-metadata';
+import { OFFLINE_CHECKOUT_METHODS } from '@keyflow/shared';
 import {
+  isOfflineCheckoutMethod,
   normalizeStorefrontMethod,
+  offlineMethodRefusal,
   storePaypalCredentials,
   storeStripeCredentials,
   storefrontMethodNotOffered,
@@ -161,8 +164,11 @@ export class CheckoutInFlightException extends ConflictException {
   }
 }
 
-/** V1-33: storefront orders paid outside a provider, completed by an operator. */
-const OFFLINE_PAYMENT_METHODS = new Set(['CASH', 'MANUAL']);
+/**
+ * V1-33: storefront orders paid outside a provider, completed by an operator. CHECKOUT-GETTING-PAID (FU-L-061): bank
+ * transfer is one (D-18; @keyflow/shared OFFLINE_CHECKOUT_METHODS), recorded the same way once the money arrives.
+ */
+const OFFLINE_PAYMENT_METHODS = new Set(OFFLINE_CHECKOUT_METHODS);
 
 /**
  * V1-33 review (V33-CR-3): order statuses that are fulfilment progress past
@@ -795,6 +801,20 @@ export class StoreOrderService {
     // 400 body as createStorePayment's (paypalCurrencyRefusal).
     if (method === 'PAYPAL' && !paypalTakesCurrency(totals.currency)) {
       throw new BadRequestException(paypalCurrencyRefusal(totals.currency, 'order'));
+    }
+
+    // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1; D-18, D-388): CASH and MANUAL only where Settings >
+    // Getting paid offers cash, BANK_TRANSFER only where it offers bank transfer (offlineMethodRefusal, the shared
+    // reading the storefront gateway list lists them by). They were taken from anyone, whatever the owner set.
+    // Refused here, before the order, its retry slot or its promo use is written. A business that never saved
+    // Getting paid is offered cash (owner question OQ-JRN-03, recommended default).
+    if (isOfflineCheckoutMethod(method)) {
+      const business = await this.prisma.client.business.findUnique({
+        where: { id: input.businessId },
+        select: { metaData: true },
+      });
+      const refused = offlineMethodRefusal(business?.metaData, method);
+      if (refused) throw new BadRequestException(refused);
     }
 
     if (method === 'WIPAY' || method === 'PAYPAL' || method === 'STRIPE') {

@@ -46,8 +46,34 @@
  * an owner ruling.
  */
 
-/** The methods a storefront checkout may name (normalised). CASH and MANUAL start no provider session (D-18). */
-export const STOREFRONT_CHECKOUT_METHODS: readonly string[] = Object.freeze(['CASH', 'MANUAL', 'WIPAY', 'PAYPAL', 'STRIPE']);
+import { OFFLINE_CHECKOUT_METHODS, offlineMethodOffered, readGettingPaid } from '@keyflow/shared';
+
+/**
+ * The methods a storefront checkout may name (normalised). CASH, MANUAL and BANK_TRANSFER start no provider session
+ * (D-18). CHECKOUT-GETTING-PAID (FU-L-061): BANK_TRANSFER joins the offline methods, and whether a business offers an
+ * offline method is Settings > Getting paid's (offlineMethodRefusal below).
+ */
+export const STOREFRONT_CHECKOUT_METHODS: readonly string[] = Object.freeze(['CASH', 'MANUAL', 'BANK_TRANSFER', 'WIPAY', 'PAYPAL', 'STRIPE']);
+
+/** Whether a normalised checkout method is paid outside a provider (D-18): CASH, MANUAL or BANK_TRANSFER. */
+export function isOfflineCheckoutMethod(method: string | null): boolean {
+  return method !== null && OFFLINE_CHECKOUT_METHODS.includes(method);
+}
+
+const OFFLINE_METHOD_NAMES: Record<string, string> = { CASH: 'Cash', MANUAL: 'Cash / manual payment', BANK_TRANSFER: 'Bank transfer' };
+
+/**
+ * CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1; D-18, D-388): the 400 body refusing an offline method (CASH,
+ * MANUAL, BANK_TRANSFER) this business's Settings > Getting paid does not offer, or null when it is offered or the
+ * method is not an offline one. One reading (@keyflow/shared readGettingPaid) for the storefront checkout, the public
+ * booking and the gateway list. A business that never saved Getting paid is offered Cash (owner question OQ-JRN-03,
+ * recommended default). The body names the method only: no setting value.
+ */
+export function offlineMethodRefusal(meta: unknown, method: string | null): { code: string; message: string } | null {
+  if (method === null || !isOfflineCheckoutMethod(method)) return null;
+  if (offlineMethodOffered(readGettingPaid(meta), method)) return null;
+  return { code: PAYMENT_METHOD_NOT_OFFERED, message: `${OFFLINE_METHOD_NAMES[method] ?? method} is not offered by this business: choose another payment method` };
+}
 
 /** The code of the 400 refusing a method outside STOREFRONT_CHECKOUT_METHODS. */
 export const PAYMENT_METHOD_UNSUPPORTED = 'PAYMENT_METHOD_UNSUPPORTED';

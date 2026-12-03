@@ -31,14 +31,16 @@
  *   CFP-05  while the list is pending (never answers), failed ({data:null,
  *           error}) or rejected (apiGet throws: the hook's .catch), a USD cart
  *           and a TTD cart list no PayPal, PayPal is never the default, and
- *           placing the order sends 'cash'
+ *           placing the order sends 'cash' (CHECKOUT-GETTING-PAID, FU-L-011:
+ *           while pending, Place Order waits and nothing is sent)
  *   CFP-06  PayPal chosen from a USD list that carries it, then the cart's
  *           currency becomes TTD and the new list leaves PayPal out: PayPal is
  *           no longer listed and the order is not sent to PayPal (the guard
  *           that a chosen method the cart is no longer offered is never sent)
  *   CFP-07  the same, while the TTD list is still pending: the USD answer is
- *           not reused for the TTD cart, so PayPal is not listed and the order
- *           is sent as cash (the answer is kept by the slug and currency asked)
+ *           not reused for the TTD cart, so PayPal is not listed and nothing is
+ *           sent while it is pending (CHECKOUT-GETTING-PAID, FU-L-011; it was
+ *           sent as cash) (the answer is kept by the slug and currency asked)
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import React from "react";
@@ -224,6 +226,16 @@ describe("storefront checkout: PayPal only where the server lists it (W10-PAYPAL
     expect(wipayOption()).toBeNull();
     expect(screen.getByRole("button", { name: /Cash \/ Manual Payment/ })).toBeInTheDocument();
 
+    if (state === "pending") {
+      // CHECKOUT-GETTING-PAID (FU-L-011, folded from RND-F-PIPELINE): while the answer is pending nothing is
+      // preselected and Place Order waits, so nothing is sent (it sent the silent default, cash).
+      fireEvent.click(screen.getByText(/I agree to the terms of service/));
+      const place = screen.getByRole("button", { name: /Place Order/i }) as HTMLButtonElement;
+      expect(place.disabled).toBe(true);
+      fireEvent.click(place);
+      expect(onSubmit).not.toHaveBeenCalled();
+      return;
+    }
     expect(await placeOrder(onSubmit), "the order is sent as cash").toBe("cash");
   });
 
@@ -296,6 +308,12 @@ describe("storefront checkout: PayPal only where the server lists it (W10-PAYPAL
     await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     expect(paypalOption(), "the USD answer is not reused while the TTD list is pending").toBeNull();
 
-    expect(await placeOrder(onSubmit), "the chosen PayPal is not sent while the TTD list is pending").toBe("cash");
+    // CHECKOUT-GETTING-PAID (FU-L-011): while the TTD list is pending Place Order waits: neither the chosen PayPal nor
+    // a silent default is sent (it sent cash).
+    fireEvent.click(screen.getByText(/I agree to the terms of service/));
+    const place = screen.getByRole("button", { name: /Place Order/i }) as HTMLButtonElement;
+    expect(place.disabled).toBe(true);
+    fireEvent.click(place);
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 });

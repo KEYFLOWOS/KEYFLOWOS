@@ -666,7 +666,10 @@ describe('V1-64 POST /bookings/public/businesses/:businessId — the payment met
   it('PM-16 RED-BEFORE (review SEC2-BPG-1): the slug is compared as sent, not as the request sanitiser rewrites it', async () => {
     // Its own link, with the '--' the sanitiser strips: the gateway list offers PayPal and Stripe, and both book.
     const listed: string[] = (await payments.getStorefrontGateways(bizId('usdDashes'))).map((g: { id: string }) => g.id);
-    expect(listed.sort()).toEqual(['paypal', 'stripe']);
+    // CHECKOUT-GETTING-PAID: the list also carries the offline methods Getting paid offers (Cash, by the OQ-JRN-03
+    // default for a business that never saved it); the providers are exactly PayPal and Stripe.
+    expect(listed.filter((id) => id !== 'cash' && id !== 'bankTransfer').sort()).toEqual(['paypal', 'stripe']);
+    expect(listed).toContain('cash');
     await expectBooked('usdDashes', { paymentMethod: 'PAYPAL' });
     await expectBooked('usdDashes', { paymentMethod: 'STRIPE' });
 

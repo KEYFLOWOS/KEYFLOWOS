@@ -60,7 +60,9 @@ function serveGateways(ids: string[]) {
   });
 }
 
-beforeEach(() => apiGet.mockReset());
+beforeEach(() => {
+  apiGet.mockReset();
+});
 afterEach(() => {
   cleanup();
   try { window.localStorage.clear(); } catch { /* best-effort */ }
