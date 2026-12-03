@@ -469,7 +469,7 @@
     "R&D record docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md (2026-12-03, traced not run): the 18 red steps are 12 not built (B2 B3 E4 G7 H3 L1 to L7), 3 built differently from the spec (B1 G9 K2), 3 spec defects (F4 K3 K4); no cascade, none red by design; CATALOG-1 server and web are on main and the branch pkt/V1-CATALOG-1-WEB holds nothing main lacks"
    ],
    "blocked_by": [],
-   "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), VAT-BASICS web (E4), CLAIM-LOOP web (H3), SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); owner questions OQ-N-01 to OQ-N-05; then add e2e-live to the gating verdict",
+   "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); owner questions OQ-N-01 to OQ-N-05; then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -1942,7 +1942,7 @@
   {
    "id": "FU-L-064",
    "title": "CATALOG-GAPS: New service from Schedule; services in the invoice and quote line pickers; product tax field after an owner ruling (journeys B1-B3)",
-   "lane": "web",
+   "lane": "both",
    "size": "M",
    "priority": "P1",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
@@ -3935,7 +3935,7 @@
   {
    "id": "OQ-AI-SPEND-SCOPE",
    "question": "Budget status shows AI spend, caps and the per-provider split to any member with ai read (P443 R2). No ruling classes AI provider spend as money, but the billing dashboard carries the same figure and is tagged for revenue read. Which scope?",
-   "default": "keep ai read",
+   "default": "fail closed until ruled (D-100, D-234): revenue read for amounts, caps and the provider split; ai read sees only a within-budget or over-budget state",
    "blocking": [],
    "source": "#273 7388845113",
    "status": "open"
@@ -3961,7 +3961,7 @@
   {
    "id": "OQ-N-02",
    "question": "Is a deposit invoice issued when the customer books on the public page? Today it is a draft that takes no payment.",
-   "default": "yes: issued (SENT) in the public booking path only",
+   "default": "yes: issued (SENT) in the public booking path only, under the existing public booking rate limits and with no new notification",
    "blocking": [
     "BOOKING-DEPOSIT-ISSUED"
    ],
@@ -3981,7 +3981,7 @@
   {
    "id": "OQ-N-04",
    "question": "K2: does the More menu keep its KEY section on desktop?",
-   "default": "no: KEY opens from the header and the shortcut only (D-150, D-263); follow-on track, not launch-blocking",
+   "default": "no: KEY opens from the header and the shortcut (D-150, D-263); follow-on track, not launch-blocking",
    "blocking": [],
    "source": "RND-N section 8",
    "status": "open"
@@ -3989,8 +3989,12 @@
   {
    "id": "OQ-N-05",
    "question": "May the journey spec corrections of RND-N (E4 opens the profile page; F4 scopes two locators and ticks the terms box; K3 also accepts the Deep think stream request; G9 scopes its door locator) ride with their packets without a ruling each? None changes an expected value.",
-   "default": "yes: each named in its commit and covered by both reviews",
-   "blocking": [],
+   "default": "yes for E4, F4 and G9: each named in its commit and covered by both reviews; K3 only if the accepted stream request carries the typed text, named separately",
+   "blocking": [
+    "VAT-BASICS",
+    "BOOKING-DEPOSIT-ISSUED",
+    "SWP-STORE-FRAME"
+   ],
    "source": "RND-N section 8",
    "status": "open"
   }

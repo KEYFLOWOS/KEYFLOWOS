@@ -29,7 +29,8 @@ every line number below holds for both commits. Spec paths are under `apps/web/e
   SALES-ORDERS-TAB, QUICK-SALE-WEB (section 2).
 - **Nothing is red by design.** No step should be tagged instead of fixed (section 3.5).
 - **Recommendation.** Nine packets in section 6. Seven reuse plan or ledger ids. One new id: BOOKING-DEPOSIT-ISSUED.
-  Five owner questions in section 8; three of them block a step from going green.
+  Five owner questions in section 8; four of them block a step from going green (OQ-N-01 to OQ-N-04), and OQ-N-05
+  covers the spec corrections that E4, F4, K3 and G9 need.
 
 ## 1. Evidence: the 18 steps
 
@@ -40,7 +41,7 @@ Class: NB = feature not built; DIFF = built but different from the spec; SPEC = 
 |---|---|---|---|---|---|
 | B1 product: name, price, tax, SKU, stock | both | `b-catalog.spec.ts:255`: waits 20 s for a field labelled Tax | `commerce/products/product-form-modal.tsx` labels are Name :503, Price :601, SKU :636, Inventory mode :689. No tax field, no stock field (:727-731 sends the owner to Inventory). Tax: the app is right, D-399 answers OQ-PRODUCT-TAX with one rate per document in v1. Stock (`:258`): no ruling. | DIFF | CATALOG-GAPS |
 | B2 service from Schedule | both | `b-catalog.spec.ts:347`: "Schedule > Services offers New service" | `bookings/components/catalog-capacity-tab.tsx:1055-1070`: the Services header has only a "Manage in Store" link. `bookings/page.tsx:849` "Add Service" only switches tab. No service form in Schedule. Server: `site/public-service-booking-info.ts:14` says nothing writes the service-to-staff link. | NB | CATALOG-GAPS |
-| B3 each item once in the pickers | both | `b-catalog.spec.ts:425` and `:436`: the service counts 0 in the invoice and quote pickers | `commerce/invoices/new/page.tsx:105, 253-255` and `commerce/components/line-items-editor.tsx:95-101` build options from products only. Services are another table. Products pass. | NB | CATALOG-GAPS |
+| B3 each item once in the pickers | both | `b-catalog.spec.ts:425` and `:436`: the service counts 0 in the invoice and quote pickers | `commerce/invoices/new/page.tsx:105, 253-255` and, for the quote sheet, `form-sections/form-line-items-section.tsx:84-90` build options from products only. Services are another table. Products pass. | NB | CATALOG-GAPS |
 | E4 VAT number on invoice, receipt, PDF | both | `e-invoice-paid.spec.ts:446`: "Business profile has a VAT number field" | No `vatNumber` anywhere under `apps/web/src`. Server half is there (`identity/dto/update-business.dto.ts:167-170`, `commerce.service.ts:1948-1986`). The PDF is built in the web (`commerce/invoices/[id]/page.tsx:591`). Also: the spec opens `/app/settings/business` (`:444`), which is Getting paid (`lib/nav-config.ts:281`, `settings/business/page.tsx:61`); Business profile is `/app/profile` (`nav-config.ts:279`). | NB | VAT-BASICS (web half) |
 | F4 deposit can be taken | phone | `f-bookings.spec.ts:397`: `getByText(/deposit/i).first()` is hidden | The locator resolves to the page `<title>`. The fixture's business name carries the step title ("...optional_deposit..."), and `book/[slug]/page.tsx:601` puts the business name in `document.title`. The deposit line itself is rendered (`checkout-flow.tsx:675-676, 1236-1238`). | SPEC | BOOKING-DEPOSIT-ISSUED |
 | F4 (same step) | desktop | `f-bookings.spec.ts:400-401`: Place Order stays disabled | The spec never ticks the terms box. `checkout-flow.tsx:497` needs `termsAccepted`; the box is at `:1380-1387`. Journey G's helper ticks it (`g-sell-online.spec.ts:394-395`); F4 does not. | SPEC | BOOKING-DEPOSIT-ISSUED |
@@ -173,8 +174,8 @@ Outside the repo:
 
 | Option | What | Cost | Risk |
 |---|---|---|---|
-| A. Follow the ledger's order | The chain first (15 failures), then CATALOG-GAPS, K, VAT, claims. | Starts blocked: SWP-STORE-FRAME is NOT READY while B1 and B3 are red. | The five launch steps (B1 to B3, E4, F4, H3) wait behind follow-on work. F4's DRAFT defect is not owned at all. |
-| **B. Launch steps first, then the chain** | CATALOG-GAPS, BOOKING-DEPOSIT-ISSUED, VAT-BASICS web and CLAIM-LOOP web in parallel; then SWP-STORE-FRAME to QUICK-SALE-WEB; KEY-JOURNEY-K beside them. | Nine packets. Four can run at once (different files). | Needs owner answers for B1 stock, the F4 status and the L seed before those three go green. |
+| A. Follow the ledger's order | The chain first (15 failures), then CATALOG-GAPS, K, VAT, claims. | Starts blocked: SWP-STORE-FRAME is NOT READY while B1 and B3 are red. | The six launch steps (B1 to B3, E4, F4, H3) wait behind follow-on work. F4's DRAFT defect is not owned at all. |
+| **B. Launch steps first, then the chain** | CATALOG-GAPS, BOOKING-DEPOSIT-ISSUED and CLAIM-LOOP web in parallel, VAT-BASICS web after CLAIM-LOOP; then SWP-STORE-FRAME to QUICK-SALE-WEB; KEY-JOURNEY-K beside them. | Nine packets. Four can run at once (different files). | Needs owner answers for B1 stock, the F4 status and the L seed before those three go green. |
 | C. Tag or relax the follow-on steps | Tag G7, G9, K, L; build only the launch six. | Smallest. | Breaks D-368 and the census rules. Hides the healthcare beta's MUST (D-393). Rejected. |
 
 Option B also unblocks the chain by itself: CATALOG-GAPS turns B1 and B3 green, so CATALOG-1 reads `done`.
@@ -188,15 +189,21 @@ Each packet: RED first on main, then GREEN. Proof per D-265 at the wave head. No
 |---|---|---|---|---|---|---|
 | 1 | CATALOG-GAPS (FU-L-064; the plan must admit it) | both (ledger says web) | M | launch | OQ-N-01 for B1's stock | B1, B2, B3 |
 | 2 | BOOKING-DEPOSIT-ISSUED (new) | both (server, journey spec) | S | launch | OQ-N-02 | F4 |
-| 3 | VAT-BASICS, web half | web | S | launch | none | E4 |
-| 4 | CLAIM-LOOP, web half | web | M | launch | none | H3 |
+| 3 | CLAIM-LOOP, web half | web | M | launch | plan dependency DECIMALS-SERVER is in progress: see the note below | H3 |
+| 4 | VAT-BASICS, web half | web | S | launch | 3 (the plan makes VAT-BASICS depend on CLAIM-LOOP) | E4 |
 | 5 | SWP-STORE-FRAME | web | S | launch (D-399; plan field to change) | packet 1 merged, or the CATALOG-1 dependency dropped | G9 |
 | 6 | SWP-STORE-OPS-WEB | web | S | follow-on | 5 | none alone |
 | 7 | SALES-ORDERS-TAB | web | M | follow-on | 6 | G7 |
 | 8 | QUICK-SALE-WEB | web | M | follow-on (healthcare-beta MUST, D-393) | 7, OQ-N-03 | L1 to L7 |
 | 9 | KEY-JOURNEY-K (RND-D 3.10; the plan must admit it) | web and test | S | K3 launch, rest follow-on | OQ-N-04 for K2 | K2, K3, K4 |
 
-Packets 1 to 4 and 9 share no file and can run in parallel. 5 to 8 are a chain. All 18 steps are covered.
+Packets 1, 2, 3 and 9 share no file and can run in parallel. 4 follows 3. 5 to 8 are a chain. All 18 steps are covered.
+
+Plan dependencies (`V1-PLAN-RECUT.json`), checked with `bundle.mjs`: CLAIM-LOOP and VAT-BASICS both print NOT READY
+today. CLAIM-LOOP depends on DECIMALS-SERVER, which is in progress; VAT-BASICS depends on CLAIM-LOOP. The web halves
+recommended here read and write through server routes that are already on main (section 1, H3 and E4 rows), so the
+builder must either wait for DECIMALS-SERVER to close, or ask the orchestrator to record why the web half does not need
+it (a plan note, not a silent skip). Until one of the two is done, packets 3 and 4 are not ready to build.
 
 1. **CATALOG-GAPS.** RED: a web test finds no "New service" button on Schedule > Services and no service option in
    the new-invoice and new-quote pickers; a real-DB integration test that a service saved with staff ids stores the
@@ -217,6 +224,9 @@ Packets 1 to 4 and 9 share no file and can run in parallel. 5 to 8 are a chain. 
    bank-transfer claim is listed with its amount, Confirm and "Not yet". GREEN: those pass, Confirm records the
    payment once (the claim id is the idempotency key), H3 passes.
 5. **SWP-STORE-FRAME.** RED and GREEN as the plan and RND-D 3.6 give them, plus: G9 passes on desktop ai-disabled.
+   The header stays a security control. GREEN means the narrow change of the plan and nothing wider: `/book/*` may be
+   framed by the same origin only; only the two widget routes may be framed by other sites (D-186); every other route
+   keeps `DENY`; payment steps open at top level; the header test asserts that `/app/*` still sends `DENY`.
    If the KF Store drawer still takes the click, scope the door locator at `:799` to `main` (OQ-N-05), or land
    FU-L-035 (HARNESS-REMOVAL web half) first; it removes the drawer.
 6. **SWP-STORE-OPS-WEB.** As planned. It gives the orders panel its number, customer and currency for packet 7.
@@ -249,18 +259,20 @@ F4 (OQ-N-02), L1 to L7 (OQ-N-03), K2 (OQ-N-04).
 door after the create. The alternative is a journey edit that sets stock in Inventory.
 
 **OQ-N-02. Is a deposit invoice issued when the customer books on the public page?** Today it is a DRAFT that takes no
-payment, and the customer is handed its link. *Recommended:* yes, issued (SENT) in the public booking path only.
+payment, and the customer is handed its link. *Recommended:* yes, issued (SENT) in the public booking path only, under the existing public booking rate limits and
+with no new notification.
 
 **OQ-N-03. May journey L's business be seeded with one earlier sale, as D-305 allowed for journey G?** Without it the
 store gate (D-263) hides Quick sale from L's new business. *Recommended:* yes, the same `seedPastSale`; the new-business
 case stays pinned in a web unit test.
 
 **OQ-N-04. K2: does the More menu keep its "KEY" section on desktop?** *Recommended:* no. KEY opens from the header and
-Ctrl+J only (D-150, D-263); KEY's own screens are reached from inside the drawer. Follow-on track, not launch-blocking.
+Ctrl+J (D-150 names seven hubs without KEY; D-263 says KEY stays reachable from the header, it does not say only); KEY's own screens are reached from inside the drawer. Follow-on track, not launch-blocking.
 
 **OQ-N-05. May these spec corrections ride with their packets without a ruling each?** None changes an expected value:
 E4 opens `/app/profile`; F4 scopes its two text locators and ticks the terms box; K3's detector also accepts the Deep
-think stream request that carries the text; G9's door locator is scoped to `main`. *Recommended:* yes, each named in
+think stream request, and only when that request carries the typed text (this widens a detector, so it is named
+separately in its commit); G9's door locator is scoped to `main`. *Recommended:* yes, each named in
 its commit and covered by both reviews (D-368 is about relaxing; these do not).
 
 Already ruled, not asked: B1's tax lines (D-399, OQ-PRODUCT-TAX), K4 "at most one" (D-399, OQ-JRN-04), SWP-STORE-FRAME
