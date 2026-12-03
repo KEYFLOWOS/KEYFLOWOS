@@ -246,11 +246,11 @@
     "source": "v1"
    },
    {
-    "id": "FU-L-061",
+    "id": "FU-L-065",
     "lane": "web",
     "priority": "P0",
     "source": "follow-up",
-    "title": "CHECKOUT-GETTING-PAID: online checkout honours Settings > Getting paid: bank transfer offered when on, cash hidden when off (checkout-flow.tsx:81-114; journeys)"
+    "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)"
    }
   ],
   "antigravity": [
@@ -342,11 +342,11 @@
     "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
    },
    {
-    "id": "FU-L-088",
+    "id": "FU-L-014",
     "lane": "server",
-    "priority": "P0",
+    "priority": "P1",
     "source": "follow-up",
-    "title": "SEC-GJ-2: a deposit-forfeit cancel logs a contact event type the timeline does not accept, so the request fails after the cancel commits; the cancelled event (customer notice, calendar removal, waitlist offer) is skipped. Server fix plus a test against the real CRM service; SWP-CALENDAR-TRUTH depends on it (RND-D 3.3a, BOOKING-FORFEIT-EVENT)"
+    "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
    }
   ]
  },
@@ -476,7 +476,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 117,
+  "follow_ups_todo": 108,
   "owner_open": 7
  }
 }

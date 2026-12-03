@@ -509,7 +509,7 @@
    "head": "7b9d14a90",
    "evidence": [
     "RND-D-V1-JOURNEYS sections 3.3a and SWP-CALENDAR-TRUTH; FU-L-087, FU-L-088",
-    "merged in wave M205, PR #412, merge 4fc37c7ed (squashed from 7b9d14a90)"
+    "merged in wave M205, PR #412, merge 4fc37c7ed (squashed from 7b9d14a90 as 61318ce02)"
    ],
    "blocked_by": [],
    "aliases": [
@@ -738,7 +738,7 @@
    "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-PROOF-HARNESS-WIN-EBUSY",
-   "head": "6a131a7b3",
+   "head": "f4b0b221d",
    "evidence": [
     "RETURN #273 comment 7366538293; correctness and security CONFIRMED at f4b0b221d",
     "merged in wave M214, PR #421, merge aa3140b6b"
@@ -1203,13 +1203,16 @@
    "size": "M",
    "priority": "P1",
    "source": "D-350",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-I-KEY-SURFACE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
     "recommendation": "PLAN-RECONCILE-KEY-SURFACE (docs, XS, P1, RND-I packet 4) first, then KEY-TOOL-DOMAIN-HIDE (Claude lane under D-350, M, P1, packet 1; re-based on main from checkpoint 50053788a; one per-turn KeyToolSight at every executor, the action boundary and the five proposal and plan-step writers) with GUARD-KEY-TOOL-SIGHT (S, P1, packet 3, ratchet); the cortex menu is FU-L-101 and the boundary capability FU-L-102 (OQ-RND-I-02)"
-   }
+   },
+   "evidence": [
+    "merged in wave M216, PR #423, merge f88ee700d (V1-KEY-TOOL-DOMAIN-HIDE; RED 8565eabe5)"
+   ]
   },
   {
    "id": "FU-L-029",
@@ -1457,13 +1460,16 @@
    "size": "XS",
    "priority": "P1",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-I-KEY-SURFACE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
     "recommendation": "No packet of its own: folds into KEY-TOOL-DOMAIN-HIDE (Claude lane under D-350, M, P1, RND-I packet 1) as RED (a); RND-A FU-PURCHASE-ORDER-SCOPE adds the two purchase-order KEY scope entries with its own Release 0 note; the web residual closes with NAV-B-HIDE"
-   }
+   },
+   "evidence": [
+    "merged in wave M216, PR #423, merge f88ee700d (V1-KEY-TOOL-DOMAIN-HIDE; RED 8565eabe5)"
+   ]
   },
   {
    "id": "FU-L-046",
@@ -1472,13 +1478,16 @@
    "size": "XS",
    "priority": "P3",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "Fix after M202 merges, RND-B 0c (web, XS, P3; follow-up packet against the merged code, id from the coordinator, runs first after M202 (#409)): adjust uses showRefusal with REFUSAL_TOAST_ID; WEB-INV-01 updated"
-   }
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-FU-M202-FOLLOWUPS, squashed as 28ec2fdb6)"
+   ]
   },
   {
    "id": "FU-L-047",
@@ -1695,13 +1704,16 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "CHECKOUT-GETTING-PAID (both, refined from web; M, P0): one shared Getting paid reader, server gate refuses an offline method that is off, store readiness fixed; default per OQ-JRN-03; journeys F3, G4"
-   }
+   },
+   "evidence": [
+    "merged in wave M211, PR #418, merge eddc0d59e (V1-CHECKOUT-GETTING-PAID; fix 9a0f20c5c)"
+   ]
   },
   {
    "id": "FU-L-062",
@@ -1725,13 +1737,16 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "PUBLIC-BOOKING-SERVICE-INFO (both, refined from web; S, P0): staff on the service card, depositDue from computeServiceDeposit; journeys F1, F4"
-   }
+   },
+   "evidence": [
+    "merged in wave M209, PR #416, merge 0e8662a20 (V1-PUBLIC-BOOKING-SERVICE-INFO, 801597ebd)"
+   ]
   },
   {
    "id": "FU-L-064",
@@ -1935,13 +1950,16 @@
    "size": "XS",
    "priority": "P2",
    "source": "FU-REMINDER-HONESTY-WEB delta review",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "Fix after M202 merges, RND-B 0b (web, XS, P2; follow-up packet against the merged code, id from the coordinator, runs first after M202 (#409)): AR queue skips only VOID from the status read; comment says a refund can reopen PAID (D-14, D-102)"
-   }
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-FU-M202-FOLLOWUPS, squashed as 28ec2fdb6)"
+   ]
   },
   {
    "id": "FU-L-078",
@@ -1965,13 +1983,16 @@
    "size": "S",
    "priority": "P0",
    "source": "DECIMALS-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
     "recommendation": "RECURRING-SCHEDULE-CONTRACT (server, S) then RECURRING-PANEL-MONEY (web, S), one wave, P0; the panel depends on DECIMALS-WEB (after PLAN-RECONCILE-DECIMALS-SERVER); RED: 2.5 x 100.00 at 12.5% bills 281.25"
-   }
+   },
+   "evidence": [
+    "merged in wave M210, PR #417, merge 9ccf96263 (V1-RECURRING-INVOICES-FIX)"
+   ]
   },
   {
    "id": "FU-L-080",
@@ -2085,13 +2106,16 @@
    "size": "S",
    "priority": "P0",
    "source": "2026-12-02 reviews and R&D",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "SWP-CALENDAR-TRUTH (web, M, raised P2 to P0): the web sends cancelledBy with a who-cancelled choice; depends on BOOKING-FORFEIT-EVENT (else lane both); journeys F6, F7a-e"
-   }
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-BOOKING-CANCEL-TRUTH, squashed as 61318ce02)"
+   ]
   },
   {
    "id": "FU-L-088",
@@ -2100,13 +2124,16 @@
    "size": "XS",
    "priority": "P0",
    "source": "2026-12-02 RND-D second reader",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "BOOKING-FORFEIT-EVENT (server, XS, P0): add the forfeit type to CONTACT_EVENT_TYPES in packages/shared/src/contact-events.ts; RED: real-CRM integration, customer cancel of a paid-deposit booking answers 200; unblocks SWP-CALENDAR-TRUTH (F7c)"
-   }
+   },
+   "evidence": [
+    "merged in wave M205, PR #412, merge 4fc37c7ed (V1-BOOKING-CANCEL-TRUTH, squashed as 61318ce02)"
+   ]
   },
   {
    "id": "FU-L-089",
@@ -3267,7 +3294,7 @@
    ],
    "source": "RND-I-KEY-SURFACE (2026-12-02) section 5",
    "status": "answered",
-   "answer": "D-399: fallback (iii), a dormant KEY action boundary in v1 with the Release 0 cases retitled; no capability is named, so no KEY-BOUNDARY-V1-CAPABILITY packet"
+   "answer": "D-399 (#273 7363242131 item 2): fallback (iii), a dormant KEY action boundary in v1 with the Release 0 cases retitled; no capability is named yet, so KEY-BOUNDARY-V1-CAPABILITY opens when the owner names one"
   },
   {
    "id": "OQ-RND-H-01",
@@ -3276,7 +3303,7 @@
    "blocking": [],
    "source": "RND-H-HYGIENE (2026-12-02) section 5",
    "status": "answered",
-   "answer": "D-399: ship with no DSN (Replay off, scrubbing on); the owner sets a production DSN only once Sentry is on the DPA list"
+   "answer": "D-399: ship switched off with no DSN (Replay off, scrubbing on); the owner sets the production DSN only after Sentry is on the DPA list; the same applies to the server's existing DSN; no code waits on the answer"
   },
   {
    "id": "OQ-RND-A-02",
@@ -3409,7 +3436,7 @@
    "question": "KTDH option (a) needs an amendment to the Release 0 bound crm.e2e.test.ts (contacts-audit-actor manifest). Approve?",
    "default": "approve, only inside the KTDH packet, with the reason in the commit and both reviews covering it",
    "blocking": [],
-   "source": "KTDH build (#273 comment 7364572658)",
+   "source": "KTDH build under D-399 option (a) (CONTRADICTION #273 7362039634); the crm.e2e ask went to the owner in session and has no separate #273 comment; ruled in the D-400 relay (#273 7364572658); landed per RETURN #273 7368143630",
    "status": "answered",
    "answer": "D-400: approved; landed in the KTDH packet at ba0864525 and merged in wave M216 (PR #423)"
   },

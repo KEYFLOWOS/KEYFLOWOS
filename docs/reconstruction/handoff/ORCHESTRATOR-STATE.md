@@ -23,7 +23,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 ## 0. Current state: the next session starts here (2026-12-03)
 
-**Start here (D-391): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
+**Start here (D-391; loop: scheduled task `trig_01PhJSJn65YApLpraZieHNih`, every two hours into this session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
 scripts/agent-memory/roadmap.mjs`, then read `NEXT.md` and `ROADMAP.md`. Edit the ledger on every state change, never
 only this file.**
 
@@ -44,12 +44,16 @@ only this file.**
    in `scripts/agent-memory/` (lib, next, status and their specs) and the generated handoff files, so it needs a
    reviewed reconcile before it lands (D-347). Until then `status.mjs` refuses to write from this tree (its
    HB-PLAN-TRUTH guard) and `V1-STATUS`/`NEXT` read main `dd6fdb05`: treat NEXT.md's "starts next" lists as stale
-   where a packet is already merged (for example KEY-TOOL-DOMAIN-HIDE, W11-WEB-INVENTORY-REFUSALS).
+   where a packet is already merged (for example KEY-TOOL-DOMAIN-HIDE, W11-WEB-INVENTORY-REFUSALS). Follow-ups whose
+   packets merged are marked `done` in the ledger with the merge as evidence, so NEXT does not offer them again.
 4. **Next for the Claude lane:** land this docs branch (reconcile with main, two reviews of the agent-memory code, then
    a docs wave); `V1-FU-LEDGER-273` (APCR F1: the ledger fold and the merge-grant readers move to #273, D-399);
    re-review P161, P444, P443 and P441 as they return; JOURNEYS-GREEN; the follow-ups from M213 to M216 (in the
    ledger, each needing R&D under D-398 first).
-5. **Owner:** the deploy-by-approval bootstrap and the redeploy, the read-only production facts check, and the
+5. **Owner's machine:** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
+   environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
+   the owner before anything that touches the server or credentials. The server address is never written on GitHub.
+6. **Owner:** the deploy-by-approval bootstrap and the redeploy, the read-only production facts check, and the
    questions in section 4.
 
 ## 1. Standing instructions from the owner
