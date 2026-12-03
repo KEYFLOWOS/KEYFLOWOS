@@ -2990,7 +2990,7 @@
   },
   {
    "id": "FU-AUDIT-DECISIONS-ADMIN-SCOPE",
-   "title": "The audit decisions route needs the admin scope its census row asks for (REST-READ-SCOPE-CENSUS.md:863); RND-M section 6.2 projects it by revenue scope only and leaves this open",
+   "title": "The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861-864); RND-M section 6.2 projects the decisions route by revenue scope only and leaves all four open",
    "lane": "server",
    "size": "S",
    "priority": "P1",

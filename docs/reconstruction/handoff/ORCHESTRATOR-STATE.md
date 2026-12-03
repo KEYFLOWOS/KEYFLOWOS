@@ -29,15 +29,18 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 **Resume point (owner, 2026-12-03: "always have a point of reference", so that work starts from it without a gap).**
 The session that holds the lane now (`session_017o9EBdXaznxECRGVsz38y9`) cannot run product tests, type checks or live
 journeys: its cloud environment has no installed dependencies and refuses installs. It does R&D, reviews by reading
-(marked "read, not run"), records, docs waves and merges proven by CI. The owner is creating the `keyflowos`
+(marked "read, not run"), records and docs waves.
+In such a session the only merges are docs-only waves. A code packet or code wave is not merged on reviews marked
+"read, not run" plus CI: it waits until a session that passes every check has run `WAVE-RUNBOOK.md` section 2 at the
+wave head, and no gate there or in section 5 is relaxed. The owner is creating the `keyflowos`
 environment (`SECOND-ACCOUNT-SETUP.md` section 2) and will start a session in it. That session takes over with the
 first message in `ORCHESTRATOR-TAKEOVER.md` section 2 (it runs the checks of section 0 there first), and starts here:
 
-| Order | Ready to build | Lane | Start from | First command |
+| Order | Waiting for a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
-| 1 | V1-GENOME-SURFACES-REVENUE, the web half | web | `docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md` section 6.1; the patch source is `origin/pkt/V1-FU-GENOME-SURFACES-REVENUE` (`aa1b5544c`) | section 9 of the record lists what to run first |
-| 2 | JOURNEYS-GREEN: the 18 steps still red (B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 to L7) | web | `JOURNEY-STEP-CENSUS.json` (run 47137947922 on `816b520ce`); `RND-D-V1-JOURNEYS.md`; the CATALOG-1 chain first (item 4 below) | `node scripts/agent-memory/bundle.mjs CATALOG-1` |
-| 3 | Reviews that were read and not run in this session | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
+| 1 | Ready to build: V1-GENOME-SURFACES-REVENUE, the web half | web | `docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md` section 6.1; the patch source is `origin/pkt/V1-FU-GENOME-SURFACES-REVENUE` (`aa1b5544c`) | section 9 of the record lists what to run first |
+| 2 | R&D first, then build: JOURNEYS-GREEN, the 18 steps still red (B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 to L7); the R&D on what `pkt/V1-CATALOG-1-WEB` still holds can be done in any session | web | `JOURNEY-STEP-CENSUS.json` (run 47137947922 on `816b520ce`); `RND-D-V1-JOURNEYS.md`; the CATALOG-1 chain first (item 4 below) | `node scripts/agent-memory/bundle.mjs CATALOG-1` |
+| 3 | Proof owed: reviews that were read and not run in this session (none yet); their packets do not merge before this | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
 
 For the server lane (Antigravity): FU-GENOME-EVOLUTION-SURFACES (P0), record section 6.2. Whoever holds the lane
 keeps this table true in every docs wave: a row leaves when its packet returns, a row enters when an R&D record is
@@ -85,8 +88,8 @@ only this file.**
    (`pkt/V1-CATALOG-1-SERVER` is fully in main; `pkt/V1-CATALOG-1-WEB` is 34 commits ahead and far behind, from
    2026-11-26, so it needs R&D on what is left before a rebuild; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and
    QUICK-SALE-WEB, #273 7372750796), CATALOG-GAPS, KEY-JOURNEY-K (check each with `bundle.mjs`);
-   V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); an owner for the admin-scope row at
-   `REST-READ-SCOPE-CENSUS.md:863`, which RND-M section 6.2 leaves open; the review follow-ups in the ledger, each through R&D first (D-398).
+   V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); R&D for follow-up FU-AUDIT-DECISIONS-ADMIN-SCOPE (the four audit routes at
+   `REST-READ-SCOPE-CENSUS.md:861-864`, which RND-M section 6.2 leaves open); the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine (not reachable from the second account; the owner relays, or uses a session of their own account):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
    the owner before anything that touches the server or credentials. The server address is never written on GitHub.

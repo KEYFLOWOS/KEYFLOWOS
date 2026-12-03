@@ -14,19 +14,28 @@ Cloud environments belong to an account. A new account starts in a bare one unle
 `keyflowos` environment first (`SECOND-ACCOUNT-SETUP.md` section 2: package managers allowed, the setup script). The
 takeover of 2026-12-03 skipped this and found out two hours later that it could not run a test.
 
-Run these before posting the ACK. All four must pass for a full takeover:
+Run these before posting the ACK. Every one must pass for a full takeover:
 
 ```bash
-git rev-parse --is-shallow-repository        # false (else: git fetch --depth=6000 origin main, until it is)
-pnpm install --frozen-lockfile                # succeeds; node_modules exists
-psql -h localhost -U keyflow -d keyflowos -c "select 1"   # the local database of the setup script
+git rev-parse --is-shallow-repository        # false (else: git fetch --unshallow origin main; if a hook blocks it,
+                                              # git fetch --depth=10000 origin main, and check again)
+git fetch origin '+refs/heads/coord/board:refs/remotes/origin/coord/board'   # programme-status.mjs reads it
+node -v                                       # equals v$(cat .nvmrc); the setup script installs it under /opt/node-<version>
+pnpm install --frozen-lockfile                # succeeds on that Node; node_modules exists
+test -f .env                                  # the local-only file the setup script writes; Release 0 rejects a run without it
+psql -h localhost -U keyflow -d keyflowos -c "select extname from pg_extension where extname = 'vector'"   # one row
 redis-cli ping                                # PONG
 ```
 
-If one fails, do not work around it. Tell the owner which, and say in the ACK that the session holds the lane for
-R&D, reviews by reading (each marked "read, not run"), records, docs waves and merges proven by CI only. Keep the
-resume point table in `ORCHESTRATOR-STATE.md` section 0 true, so the next session that can run proofs starts from
-it.
+If Postgres or Redis is only down (a container restart stops both), start them as `SECOND-ACCOUNT-SETUP.md` says
+(`service postgresql start; redis-cli ping || redis-server --bind 127.0.0.1 --daemonize yes`) and check again: that is
+not a failed check. If a check still fails, do not work around it. Tell the owner which, and say in the ACK that the
+session holds the lane for R&D, reviews by reading (each marked "read, not run"), records and docs waves only.
+In such a session the only merges are docs-only waves. A code packet or code wave is not merged on reviews marked
+"read, not run" plus CI: it waits until a session that passes every check has run `WAVE-RUNBOOK.md` section 2 at the
+wave head, and no gate there or in section 5 is relaxed.
+Keep the resume point table in `ORCHESTRATOR-STATE.md` section 0 true, so the next session that can run proofs
+starts from it.
 
 ## 1. What carries over and where it lives
 
@@ -51,7 +60,7 @@ it.
 
 ```
 You are taking over the Claude lane (orchestrator) of the KEYFLOWOS v1 programme (repo KEYFLOWOS/KEYFLOWOS). First
-run the four checks in docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 0 and tell me the result. Read
+run the checks in docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 0 and tell me the result. Read
 CLAUDE.md, then docs/development/agent-memory/README.md, docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md and
 docs/reconstruction/handoff/ORCHESTRATOR-STATE.md on origin/main, then the comments on issue #273 since the
 "Last written" date in ORCHESTRATOR-STATE.md. Run node scripts/agent-memory/status.mjs, next.mjs and roadmap.mjs and
