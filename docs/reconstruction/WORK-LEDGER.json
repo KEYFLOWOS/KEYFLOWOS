@@ -29,17 +29,18 @@
    "lane": "server",
    "priority": "P0",
    "party": "antigravity",
-   "stage": "returned",
-   "waiting_on": "claude",
+   "stage": "changes_requested",
+   "waiting_on": "antigravity",
    "branch": "pkt/IA-012-R5A-ACTION-BOUNDARY-CORE",
    "head": "5f87e114c",
    "evidence": [
     "#273 7346466189",
     "#273 7351290863",
-    "RETURN R7 #273 7355559444 (RED 4a9fa1d0, FIX 5f87e114c; based on dd6fdb05a, 478 commits behind main on 2026-12-03)"
+    "RETURN R7 #273 7355559444 (RED 4a9fa1d0, FIX 5f87e114c; based on dd6fdb05a, 478 commits behind main on 2026-12-03)",
+    "R7 reviews CHANGES_REQUESTED (correctness and security), #273 7378854844; D-401 #273 7380141272"
    ],
    "blocked_by": [],
-   "next_action": "Claude lane: two reviews of R7 at 5f87e114c against the private brief; the server lane merges main in before the wave",
+   "next_action": "server lane: R8 per the private brief IA-012-R8-PACKET-A-FIX-BRIEF.md on the owner's Drive and #273 7378854844 (scope per D-401); tests first; merge main (2 conflicts); then two Claude-lane reviews",
    "since": "2026-12-02"
   },
   {
@@ -153,16 +154,17 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
-   "waiting_on": "claude",
+   "stage": "changes_requested",
+   "waiting_on": "antigravity",
    "branch": "pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
    "head": "b4b9fa960",
    "evidence": [
     "#273 7318786787",
-    "RETURN #273 7362028797 (RED 959060832, FIX b4b9fa960; based on main 35f547a9f)"
+    "RETURN #273 7362028797 (RED 959060832, FIX b4b9fa960; based on main 35f547a9f)",
+    "reviews CHANGES_REQUESTED (correctness and security), #273 7377283717"
    ],
    "blocked_by": [],
-   "next_action": "Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)",
+   "next_action": "server lane: merge main and take unused fixture prefixes (POOL-CONTENTION needs the same); route disclaimer acceptance through the one server writer that stamps time and actor; restore the BLU-01, BLU-02 and BLU-07 cases; do not overwrite a stored acceptance time; then Claude-lane delta reviews",
    "since": "2026-12-02"
   },
   {
@@ -456,10 +458,11 @@
    "evidence": [
     "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure",
     "root cause: docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md (72 = 36 phone + 36 desktop; red on every main push since 2026-11-29; e2e-live.yml is outside the CI verdict)",
-    "SWP-CALENDAR-TRUTH merged in wave M218 (PR #427); SWP-STORE-PUBLIC-POLISH merged in wave M219 (PR #428); QUICK-SALE-WEB waits on CATALOG-1 -> SWP-STORE-FRAME -> SWP-STORE-OPS-WEB -> SALES-ORDERS-TAB (CONTRADICTION #273 7372750796)"
+    "SWP-CALENDAR-TRUTH merged in wave M218 (PR #427); SWP-STORE-PUBLIC-POLISH merged in wave M219 (PR #428); QUICK-SALE-WEB waits on CATALOG-1 -> SWP-STORE-FRAME -> SWP-STORE-OPS-WEB -> SALES-ORDERS-TAB (CONTRADICTION #273 7372750796)",
+    "MONEY-OVERVIEW-OWED merged in wave M221 (PR #431); INVOICE-SHARE-DOORS in wave M222 (PR #432)"
    ],
    "blocked_by": [],
-   "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
+   "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -900,12 +903,14 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "red",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-MONEY-OVERVIEW-OWED",
-   "head": null,
+   "head": "9c6306ad0",
    "evidence": [
-    "R&D RND-A-ACCESS-SIGHT (FU-L-060, FU-L-066)"
+    "R&D RND-A-ACCESS-SIGHT (FU-L-060, FU-L-066)",
+    "RED 56bc5a9b9, FIX fa2739e3f, D7 8a9178801, review M1 9c6306ad0; RETURN #273 7377559892; reviews ACCEPT (both, with deltas)",
+    "merged in wave M221, PR #431, merge 9999e883f"
    ],
    "blocked_by": [],
    "aliases": [
@@ -913,28 +918,51 @@
     "FU-L-060",
     "FU-L-066"
    ],
-   "next_action": "build tests-first, then two reviews",
+   "next_action": "live journey run on main covers H1, I4 and D7 (D7 stays red for a cause outside the packet if the Pulse shows owed 400)",
    "since": "2026-12-03"
   },
   {
    "id": "V1-INVOICE-SHARE-DOORS",
    "title": "WhatsApp share on the issued invoice page; receipt link on a paid invoice (FU-L-062; JOURNEYS-GREEN, 4 journey failures)",
-   "lane": "web",
+   "lane": "both",
    "priority": "P1",
    "party": "claude",
-   "stage": "red",
+   "stage": "queued",
    "waiting_on": "claude",
    "branch": "pkt/V1-INVOICE-SHARE-DOORS",
-   "head": null,
+   "head": "ec4d6395f",
    "evidence": [
-    "R&D RND-D-V1-JOURNEYS section 3.8"
+    "R&D RND-D-V1-JOURNEYS section 3.8",
+    "E6 RED 36d6e0c10, FIX 19cc0fa0e; E7 RED 8f4c5fb9c, FIX 14408ca14 (deviation: lane web -> both per RND-D 3.8); follow-ups 3f3ece4c0, test-lint typing ec4d6395f",
+    "RETURN #273 7379397196; reviews ACCEPT (both, with two deltas); wave M222, PR #432",
+    "final reviewed head ec4d6395f: both reviews CONFIRMED in .agent-control/waves/v1-wave-m222.yaml"
    ],
    "blocked_by": [],
    "aliases": [
     "INVOICE-SHARE-DOORS",
     "FU-L-062"
    ],
-   "next_action": "build tests-first, then two reviews",
+   "next_action": "PR #432 in the merge queue; then a live journey run on main covers E6 and E7",
+   "since": "2026-12-03"
+  },
+  {
+   "id": "CLAUDE-LANE-LOOP",
+   "title": "Recreate the D-391 autonomous loop in whichever session holds the Claude lane (the old scheduled task is bound to one session and its runs failed with access denied on 2026-12-03)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "ready",
+   "waiting_on": "claude",
+   "branch": null,
+   "head": null,
+   "evidence": [
+    "handoff check 2026-12-03; procedure: docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 3"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "FU-AUTONOMOUS-LOOP-RECREATE"
+   ],
+   "next_action": "one orchestrator at a time: disable the old loop or get the owner to confirm the old session is stopped; then create the loop (every two hours, D-391) and check its last run each tick",
    "since": "2026-12-03"
   }
  ],
@@ -2870,6 +2898,71 @@
    "lane": "gate",
    "priority": "P3",
    "source": "PR #429 correctness review L3 and nits, security review L2 and I1"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-MONEY-TILES-REFUSED-ZERO",
+   "title": "Money > Overview: Cash Balance, Overdue and Net Profit still show \"TTD 0\" on a refused or failed read (older than M221); show \"—\" as the new tiles do; the journeys reader would then take a later label's figure (m2)",
+   "lane": "web",
+   "priority": "P2",
+   "source": "PR #431 correctness review m1, m2; security review low"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-D7-CENSUS-AND-PROFIT-LABEL",
+   "title": "D7 census row still lists /app/money and line 513 (refreshed on the next census record); PROFIT label regex should accept a curly apostrophe",
+   "lane": "web",
+   "priority": "P3",
+   "source": "PR #431 correctness review m3, delta nit"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-RECEIPT-LINK-RACE",
+   "title": "Two simultaneous first receipt-link calls on a never-shared paid invoice write two live tokens (neither can pay; the payment-link route has the same shape): lock or disable the doors while in flight",
+   "lane": "both",
+   "priority": "P3",
+   "source": "PR #432 correctness ISD-C1, security ISD-S4"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-PAYLINK-TOKEN-HASH",
+   "title": "Pay-link and receipt-link tokens are stored in plain text; consider storing a hash (owner call)",
+   "lane": "server",
+   "priority": "P3",
+   "source": "PR #432 security ISD-S1"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-D256-CITATION",
+   "title": "Invoice pay-link and receipt-link code, client and tests cite D-256 for \"no pay link on a paid invoice\"; D-256 is the PENDING-counts-as-owed ruling: cite the right ruling; also the providers comment in invoice-receipt-link.integration.test.ts and the RND-D 3.8 deviation note (the route writes a non-payable row)",
+   "lane": "both",
+   "priority": "P3",
+   "source": "PR #432 correctness ISD-C5, ISD-C6; security ISD-S6"
   }
  ],
  "owner_queue": [
@@ -3744,6 +3837,17 @@
    "blocking": [],
    "source": "PR #428 security review (low)",
    "status": "open"
+  },
+  {
+   "id": "OQ-IA012-D389-SCOPE",
+   "question": "Does D-389 cover KEY campaign and invoice sends, and is a super admin with no membership on the helpdesk path a recorded platform override?",
+   "default": "(a) yes, pinned off when KEY starts them; (b) yes, recorded override; a super admin with a membership takes its tier",
+   "blocking": [
+    "IA-012-A"
+   ],
+   "source": "#273 7378854844",
+   "status": "answered",
+   "answer": "D-401 (owner \"Approved\", 2026-12-03; #273 7380141272)"
   }
  ]
 }

@@ -1,22 +1,16 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "5fb7c68edecd1c83783df3f93aacb7e24e6bd741"
+  "v1_main_sha": "9999e883f722016b52f4d8c1c40cc0a581c3c68f"
  },
  "actions": {
   "claude": {
    "now": [
     {
-     "id": "IA-012-A",
-     "priority": "P0",
-     "stage": "returned",
-     "next_action": "Claude lane: two reviews of R7 at 5f87e114c against the private brief; the server lane merges main in before the wave"
-    },
-    {
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
+     "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
@@ -31,22 +25,16 @@
      "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
     },
     {
-     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+     "id": "CLAUDE-LANE-LOOP",
      "priority": "P1",
-     "stage": "returned",
-     "next_action": "Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)"
+     "stage": "ready",
+     "next_action": "one orchestrator at a time: disable the old loop or get the owner to confirm the old session is stopped; then create the loop (every two hours, D-391) and check its last run each tick"
     },
     {
      "id": "V1-INVOICE-SHARE-DOORS",
      "priority": "P1",
-     "stage": "red",
-     "next_action": "build tests-first, then two reviews"
-    },
-    {
-     "id": "V1-MONEY-OVERVIEW-OWED",
-     "priority": "P1",
-     "stage": "red",
-     "next_action": "build tests-first, then two reviews"
+     "stage": "queued",
+     "next_action": "PR #432 in the merge queue; then a live journey run on main covers E6 and E7"
     }
    ],
    "blocked": [
@@ -66,6 +54,12 @@
   },
   "antigravity": {
    "now": [
+    {
+     "id": "IA-012-A",
+     "priority": "P0",
+     "stage": "changes_requested",
+     "next_action": "server lane: R8 per the private brief IA-012-R8-PACKET-A-FIX-BRIEF.md on the owner's Drive and #273 7378854844 (scope per D-401); tests first; merge main (2 conflicts); then two Claude-lane reviews"
+    },
     {
      "id": "P161",
      "priority": "P1",
@@ -89,6 +83,12 @@
      "priority": "P1",
      "stage": "changes_requested",
      "next_action": "fix and return for a delta review; the canary part moves to its own packet"
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "server lane: merge main and take unused fixture prefixes (POOL-CONTENTION needs the same); route disclaimer acceptance through the one server writer that stamps time and actor; restore the BLU-01, BLU-02 and BLU-07 cases; do not overwrite a stored acceptance time; then Claude-lane delta reviews"
     }
    ],
    "blocked": [
@@ -164,7 +164,7 @@
   ]
  },
  "capacity": {
-  "claude": 0,
+  "claude": 2,
   "antigravity": 5
  },
  "pull": {
@@ -442,6 +442,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-MONEY-TILES-REFUSED-ZERO",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
     "priority": "P2",
     "state": "needed"
@@ -473,6 +478,16 @@
    },
    {
     "id": "FU-CAL-DRAWER-ONE-BOOKING",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-D256-CITATION",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-D7-CENSUS-AND-PROFIT-LABEL",
     "priority": "P3",
     "state": "needed"
    },
@@ -512,7 +527,17 @@
     "state": "needed"
    },
    {
+    "id": "FU-PAYLINK-TOKEN-HASH",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-PLAN-EXTERNAL-ID-EVIDENCE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-RECEIPT-LINK-RACE",
     "priority": "P3",
     "state": "needed"
    },
@@ -526,7 +551,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 19,
-  "follow_ups_todo": 116,
+  "follow_ups_todo": 121,
   "owner_open": 8
  }
 }

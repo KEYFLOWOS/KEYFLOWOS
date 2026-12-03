@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-03 by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `5fb7c68ed`
-(waves M203 to M220, PRs #410 to #429, and docs wave P19, PR #425, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-03 (after M221) by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `9999e883f`
+(waves M203 to M221, PRs #410 to #431, and docs waves P19 #425 and P21 #430, merged; M222 #432 in the merge queue). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -23,7 +23,10 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 ## 0. Current state: the next session starts here (2026-12-03)
 
-**Start here (D-391; loop: scheduled task `trig_01PhJSJn65YApLpraZieHNih`, every two hours into this session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
+**Taking over from another account or session: read `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` first.**
+
+**Start here (D-391; the loop is a scheduled task bound to one session and must be recreated by whoever holds the
+Claude lane: ledger row `CLAUDE-LANE-LOOP`; the old one, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
 scripts/agent-memory/roadmap.mjs`, then read `NEXT.md` and `ROADMAP.md`. Edit the ledger on every state change, never
 only this file.**
 
@@ -35,29 +38,30 @@ only this file.**
    (V1-FU-PROOF-HARNESS-WIN-EBUSY), M215 #422 (V1-FU-AUTOPILOT-CONTROL-ROOM, "APCR"), M216 #423
    (V1-KEY-TOOL-DOMAIN-HIDE, "KTDH", D-399 option (a)), docs wave P19 #425 (D-322 to D-324, D-398 to D-400, the R&D
    records, the ledger, HB-PLAN-TRUTH), M217 #426 (V1-FU-STATUS-INPUT-GUARD), M218 #427 (V1-SWP-CALENDAR-TRUTH),
-   M219 #428 (V1-SWP-STORE-PUBLIC-POLISH) and M220 #429 (V1-FU-LEDGER-273). M212 and M214 on have their review
+   M219 #428 (V1-SWP-STORE-PUBLIC-POLISH), M220 #429 (V1-FU-LEDGER-273), docs wave P21 #430 and M221 #431
+   (V1-MONEY-OVERVIEW-OWED). M222 #432 (V1-INVOICE-SHARE-DOORS, lane both per RND-D 3.8) is in the merge queue. M212 and M214 on have their review
    records in `.agent-control/waves/`, M205 in `wave-reviews.yaml`; every wave has its RETURN on #273.
    Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs `.env.example` and turbo `web#build.env`
    (env-documented.spec); web lint refuses a synchronous setState inside an effect; pwsh on the CI runner colours and
-   wraps a thrown message, so tests compare the words, not the layout.
+   wraps a thrown message, so tests compare the words, not the layout. From M221 and M222: a new server test file
+   with `any` bindings can push test lint over its warning cap (type them, never raise the cap); when the reviewed
+   head moves, rebuild the wave from the new head (the gate wants it on the first-parent chain).
 2. **Control room after M220:** the ledger fold, merge grants and the local worker read every issue in
    `scripts/agent-control/control-room.json` (`[80, 273]`); #80 is read-only history. The owner restarts the local
    worker from updated main (ledger row `OWNER-WORKER-RESTART`); `FU-WORKER-LOCK-ROLLOVER` makes later rollovers safe.
-3. **Antigravity (server lane), WIP limit 6 (D-399): five RETURNs wait on Claude lane reviews.** IA-012 Packet A R7
-   (`5f87e114c`, #273 7355559444), B1 R7 (`402d05e22`, 7359139891) and B2 R7 (`32e8977c5`, 7361540615), stacked in
-   that order and 478 commits behind main; V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (`b4b9fa960`, 7362028797) and
-   V1-FU-BLUEPRINT-POOL-CONTENTION (`ad71e3ff2`, stacked on it, 7363084655). P161, P444, P443 and P441 still owe
-   fixes (#273 7363553508 and 7363650830; P443 and P441 on the D-400 basis). P106's server half was merged in M31
-   (#256, 7361563870).
-4. **Next for the Claude lane:** two reviews of each of the five server RETURNs above (IA-012 A against the private
-   brief on the owner's Drive); JOURNEYS-GREEN in failure order: the CATALOG-1 chain (`pkt/V1-CATALOG-1-SERVER` and
-   `-WEB` exist; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and QUICK-SALE-WEB, which cannot start
-   before them, #273 7372750796), MONEY-OVERVIEW-OWED, INVOICE-SHARE-DOORS, KEY-JOURNEY-K (check each with
-   `bundle.mjs`; V1-MONEY-OVERVIEW-OWED and V1-INVOICE-SHARE-DOORS are in the ledger at stage red);
-   V1-GENOME-SURFACES-REVENUE (R&D first: its server half is on main, an older branch holds round-3 work);
-   delta reviews of P161, P444, P443 and P441 as they return; the review follow-ups from M217 to M220
-   (`FU-STATUS-LEGEND-ONE-SIDE`, `FU-CAL-*`, `FU-STORE-DETAIL-STEPPER-CAP`, `FU-WORKER-LOCK-ROLLOVER`,
-   `FU-L273-NITS`, `FU-BOOKINGS-LIST-SCOPE` for the server lane), each through R&D first (D-398).
+3. **Antigravity (server lane), WIP limit 6 (D-399).** IA-012 Packet A R7 (`5f87e114c`) got CHANGES_REQUESTED from
+   both reviews (#273 7378854844); round 8 is built from the private brief `IA-012-R8-PACKET-A-FIX-BRIEF.md` on the
+   owner's Drive, to the scope of D-401 (#273 7380141272); the owner relays it to Antigravity. B1 R7 (`402d05e22`,
+   7359139891) and B2 R7 (`32e8977c5`, 7361540615) wait for reviews against the private brief
+   `IA-012-R7-PACKET-B-FIX-BRIEF.md`; A does not merge without B. V1-FU-BLUEPRINT-LEGAL-OWNERSHIP got
+   CHANGES_REQUESTED (#273 7377283717) and waits on the server lane; POOL-CONTENTION (`ad71e3ff2`) is reviewed after
+   it (fix: fixture prefixes, the one server writer for acceptance, BLU-01/02/07 coverage). P161, P444, P443 and P441 still owe fixes (#273 7363553508 and 7363650830).
+4. **Next for the Claude lane:** reviews of IA-012 B1 and B2 after A R8 returns (the ledger blocks B on A); delta reviews as the server lane returns
+   (IA-012 A R8, LEGAL-OWNERSHIP, P161, P444, P443, P441); JOURNEYS-GREEN in failure order: the CATALOG-1 chain
+   (`pkt/V1-CATALOG-1-SERVER` is fully in main; `pkt/V1-CATALOG-1-WEB` is 34 commits ahead and far behind, from
+   2026-11-26, so it needs R&D on what is left before a rebuild; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and
+   QUICK-SALE-WEB, #273 7372750796), CATALOG-GAPS, KEY-JOURNEY-K (check each with `bundle.mjs`);
+   V1-GENOME-SURFACES-REVENUE (R&D first); the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine:** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
    the owner before anything that touches the server or credentials. The server address is never written on GitHub.
@@ -135,18 +139,20 @@ only this file.**
 
 ## 2. Rulings not yet on main
 
-None. Everything to D-400 is on main (D-398 to D-400 landed with docs wave P19, #425).
+None once docs wave P22 merges: it carries D-401 (OQ-IA012-D389-SCOPE). Everything to D-400 is on main.
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `5fb7c68ed`. The ledger holds every row; this table is the summary.
+Main is at `9999e883f`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
 | P161, P444, P443, P441 (server lane) | `pkt/V1-P161-*`, `pkt/V1-P444-*`, `pkt/V1-P443-*`, `pkt/V1-P441-*` | changes requested (P161 one change) | server lane fixes and posts RETURNs; Claude lane delta reviews |
-| IA-012 (server lane) | `pkt/IA-012-R5A-*` `5f87e114c`, `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews A, then B1 and B2 |
-| Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `b4b9fa960`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `ad71e3ff2` | returned | Claude lane reviews, in that order |
-| JOURNEYS-GREEN (Claude lane) | per fix packet | M218 and M219 merged; in-progress in V1-STATUS until a live run covers them | the two fix packets at stage red; then the CATALOG-1 chain |
+| IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `5f87e114c` | changes requested (R7) | server lane R8 per the private brief and D-401; then two reviews |
+| IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
+| Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `b4b9fa960`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `ad71e3ff2` | changes requested / waiting | server lane fixes LEGAL-OWNERSHIP; then reviews in that order |
+| V1-INVOICE-SHARE-DOORS | `wave/v1-wave-m222` (PR #432) | in the merge queue | after merge: ledger stage merged |
+| JOURNEYS-GREEN (Claude lane) | per fix packet | M218, M219, M221 merged, M222 queued; in progress in V1-STATUS until a live run covers them | the CATALOG-1 chain |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
 How every proof was run is in `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md`.
@@ -158,7 +164,8 @@ a default took it. Open on 2026-12-03:
 - **With no default (facts only the owner has, asked in the private fielding form):** OQ-HB-03 (counsel and
   advisers), OQ-HB-10, OQ-HB-11, OQ-HB-12 (operating facts and starting data), OQ-STATE-19 (two production settings),
   OQ-SPEND-BATCH4 (spend-approval facts; blocks V1-E4-POLICY-STATES).
-- **OQ-STORE-STOCK-COUNT** (new, from M219): the store cart names the exact stock count at the cap, also for
+- **Answered 2026-12-03:** OQ-IA012-D389-SCOPE (D-401).
+- **OQ-STORE-STOCK-COUNT** (from M219): the store cart names the exact stock count at the cap, also for
   well-stocked products. Recommended: show the number only for low stock, as the product grid does.
 - **OQ-PROOF-MUTATED-TIMEOUT** (from M214): a proof stopped by its timeout once the defect is restored still counts
   LIVE. Recommended: treat it as HARNESS unless the manifest declares the timeout as the expected failure.
