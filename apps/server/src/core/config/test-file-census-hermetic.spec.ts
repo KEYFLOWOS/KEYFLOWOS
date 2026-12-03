@@ -236,33 +236,121 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
       ].join('\n'),
       [],
     ],
+    // Review K12RACE-delta-gates finding 1 (blocking): "temp" is decided by the
+    // AST, never by the words mkdtemp/tmpdir() appearing in a name, string or comment.
+    [
+      'mkdtemp made INSIDE the checkout is not temp',
+      [
+        "const d = mkdtempSync(join(__dirname, '..', 'test', 'zz-'));",
+        "writeFileSync(join(d, 'p.spec.ts'), 'x');",
+      ].join('\n'),
+      [2],
+    ],
+    [
+      'a file name containing mkdtemp is not temp',
+      "writeFileSync(join(__dirname, 'mkdtemp-probe.spec.ts'), 'x');",
+      [1],
+    ],
+    [
+      'a comment naming tmpdir() is not temp',
+      "writeFileSync(join(__dirname, /* not tmpdir() */ 'zz.spec.ts'), 'x');",
+      [1],
+    ],
+    [
+      'a variable named mkdtempRoot is not temp',
+      [
+        "const mkdtempRoot = join(__dirname, '..');",
+        "writeFileSync(join(mkdtempRoot, 'zz.spec.ts'), 'x');",
+      ].join('\n'),
+      [2],
+    ],
+    [
+      'mkdtempSync(join(tmpdir(), ...)) stays exempt',
+      [
+        "const d = mkdtempSync(join(tmpdir(), 'x-'));",
+        "writeFileSync(join(d, 'p.spec.ts'), 'x');",
+      ].join('\n'),
+      [],
+    ],
+    ['os.tmpdir() stays exempt', "writeFileSync(join(os.tmpdir(), 'x.json'), '{}');", []],
+    // Finding 2: more checkout roots and fs aliases.
+    ['__filename', "writeFileSync(join(dirname(__filename), 'zz.spec.ts'), 'x');", [1]],
+    [
+      'a zero-argument resolve() is the cwd',
+      "writeFileSync(join(resolve(), 'test', 'zz.spec.ts'), 'x');",
+      [1],
+    ],
+    [
+      'process.env.INIT_CWD',
+      "writeFileSync(join(process.env.INIT_CWD ?? '.', 'test', 'zz.spec.ts'), 'x');",
+      [1],
+    ],
+    [
+      'new URL(..., import.meta.url)',
+      "writeFileSync(new URL('./zz.spec.ts', import.meta.url), 'x');",
+      [1],
+    ],
+    [
+      'a conditional root',
+      [
+        "const base = process.env.CI ? '/tmp' : __dirname;",
+        "writeFileSync(join(base, 'zz.spec.ts'), 'x');",
+      ].join('\n'),
+      [2],
+    ],
+    [
+      "require('node:fs') under another name",
+      [
+        "const nodeFs = require('node:fs');",
+        "nodeFs.writeFile(join(__dirname, 'zz.spec.ts'), 'x', () => {});",
+      ].join('\n'),
+      [2],
+    ],
+    [
+      "a destructured, renamed require('node:fs/promises')",
+      [
+        "const { writeFile: put } = require('node:fs/promises');",
+        "await put(join(__dirname, 'zz.spec.ts'), 'x');",
+      ].join('\n'),
+      [2],
+    ],
   ])('the writer census: %s', (_shape, source, lines) => {
     expect(writersIn('x.spec.ts', source)).toEqual(lines);
   });
 
-  // Review K12RACE-correctness finding 2: keyed by file AND number of writes, so a
-  // second write added to the bound proof-admission.spec.ts is caught.
-  it('the allowlist is keyed by file and write count: a new, an extra, a missing and a stale writer are all named', () => {
+  // Review K12RACE-correctness finding 2 and K12RACE-delta-gates finding 4: keyed
+  // by file AND the target of each write, so a second write, or a different write
+  // swapped in for the allowed one, in the bound proof-admission.spec.ts is caught.
+  it('the allowlist is keyed by file and write targets: a new, an extra, a swapped, a missing and a stale writer are all named', () => {
     const allowed = {
-      'a.spec.ts': { writes: 1, why: 'x' },
-      'stale.spec.ts': { writes: 1, why: 'x' },
+      'a.spec.ts': { targets: ['probe'], why: 'x' },
+      'swap.spec.ts': { targets: ['probe'], why: 'x' },
+      'stale.spec.ts': { targets: ['probe'], why: 'x' },
     };
     expect(
       allowlistProblems(
         [
-          { file: 'a.spec.ts', lines: [3, 9] },
-          { file: 'new.spec.ts', lines: [4] },
+          {
+            file: 'a.spec.ts',
+            writes: [
+              { line: 3, target: 'probe' },
+              { line: 9, target: 'join(__dirname, "b")' },
+            ],
+          },
+          { file: 'new.spec.ts', writes: [{ line: 4, target: "'x'" }] },
+          { file: 'swap.spec.ts', writes: [{ line: 5, target: 'elsewhere' }] },
         ],
         allowed,
       ),
     ).toEqual([
-      'a.spec.ts: 2 write(s) into the checkout (lines 3, 9), allowlisted 1',
-      'new.spec.ts: 1 write(s) into the checkout (lines 4), allowlisted 0',
-      'stale.spec.ts: 0 write(s) into the checkout (lines none), allowlisted 1',
+      'a.spec.ts: writes into the checkout [probe (line 3), join(__dirname, "b") (line 9)], allowlisted [probe]',
+      "new.spec.ts: writes into the checkout ['x' (line 4)], allowlisted []",
+      'stale.spec.ts: writes into the checkout [], allowlisted [probe]',
+      'swap.spec.ts: writes into the checkout [elsewhere (line 5)], allowlisted [probe]',
     ]);
     expect(
-      allowlistProblems([{ file: 'a.spec.ts', lines: [3] }], {
-        'a.spec.ts': { writes: 1, why: 'x' },
+      allowlistProblems([{ file: 'a.spec.ts', writes: [{ line: 3, target: 'probe' }] }], {
+        'a.spec.ts': { targets: ['probe'], why: 'x' },
       }),
     ).toEqual([]);
   });
