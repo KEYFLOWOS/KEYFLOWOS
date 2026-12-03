@@ -11,8 +11,8 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
  * page /book/<slug>, and the Payment step lists PayPal. The checkout listed PayPal until the server's gateway list
  * (GET /site/storefront/public/:slug/gateways?currency=) answered, and whenever that read failed.
  *
- * Live only (E2E_LIVE=1; README in e2e/journeys), at 1440x900 and 375x812. Nothing is mocked: the real API answers
- * every call, including the gateway read. The customer's browser only delays that read (page.route holds it, then
+ * Live only (E2E_LIVE=1; README in e2e/journeys), once in each of the phone (375x812) and desktop (1440x900)
+ * projects. Nothing is mocked: the real API answers every call, including the gateway read. The customer's browser only delays that read (page.route holds it, then
  * route.continue() sends it to the API unchanged and the API's own answer comes back), so the step is read both while
  * the answer is pending and after it has arrived. In both, the Payment step offers cash only.
  */
@@ -126,86 +126,83 @@ async function paymentChoices(page: Page): Promise<string[]> {
   return offeredPaymentMethods(choices.join("\n"));
 }
 
-for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
-  test.describe(`BUG-037: the public page's Payment step offers only what the business can take (${viewport.width}x${viewport.height})`, () => {
-    test.use({
-      tenantOptions: { sells: "products", currency: "TTD" },
-      ...(viewport.width < 600 ? { viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport }),
+test.describe("BUG-037: the public page's Payment step offers only what the business can take", () => {
+  // Once per project: the phone (375x812) and desktop (1440x900) projects set the viewport (FU-L-010; the loop over
+  // both viewports here, inside a folder both projects run, ran the case four times).
+  test.use({ tenantOptions: { sells: "products", currency: "TTD" } });
+
+  test("a TTD business with no PayPal and no WiPay: Cash only, while the gateway answer is pending and after it arrives", async ({ page, request, owner, browser }) => {
+    test.setTimeout(4 * 60_000);
+    const name = `Doubles box ${stamp()}`;
+    const slug = `${RUN.replace(/_/g, "-")}-pay-${test.info().project.name}-${stamp()}`.toLowerCase().replace(/[^a-z0-9-]/g, "-");
+
+    await test.step("the business already sells, has a store, and puts one product on it", async () => {
+      await seedPastSale(request, owner);
+      await api(request, owner, "PATCH", `/identity/businesses/${owner.businessId}`, { slug, storeEnabled: true });
+      await api(request, owner, "POST", `/commerce/businesses/${owner.businessId}/products`, { name, price: 25, currency: "TTD", category: "PRODUCT" });
+      await addToStore(page, name);
     });
 
-    test("a TTD business with no PayPal and no WiPay: Cash only, while the gateway answer is pending and after it arrives", async ({ page, request, owner, browser }) => {
-      test.setTimeout(4 * 60_000);
-      const name = `Doubles box ${stamp()}`;
-      const slug = `${RUN.replace(/_/g, "-")}-pay${viewport.width}-${stamp()}`.toLowerCase().replace(/[^a-z0-9-]/g, "-");
+    await test.step("the server's gateway list for a TTD cart carries neither PayPal nor WiPay", async () => {
+      const res = await request.get(`${API_URL}/site/storefront/public/${slug}/gateways?currency=TTD`);
+      expect(res.status(), await res.text()).toBe(200);
+      const ids = ((await res.json()) as Array<{ id: string }>).map((g) => g.id);
+      expect(ids, "the business has no PayPal or WiPay of its own (D-138)").not.toContain("paypal");
+      expect(ids).not.toContain("wipay");
+    });
 
-      await test.step("the business already sells, has a store, and puts one product on it", async () => {
-        await seedPastSale(request, owner);
-        await api(request, owner, "PATCH", `/identity/businesses/${owner.businessId}`, { slug, storeEnabled: true });
-        await api(request, owner, "POST", `/commerce/businesses/${owner.businessId}/products`, { name, price: 25, currency: "TTD", category: "PRODUCT" });
-        await addToStore(page, name);
-      });
+    const customer = await anonymousContext(browser, { who: "customer" });
+    const shop = await customer.newPage();
+    const gatewayRead = (url: string) => url.startsWith(`${API_URL}/site/storefront/public/${slug}/gateways`);
+    // The store page's trust bar reads the same list (cartCurrency, which is the business's TTD before the cart has
+    // an item), and the web's apiGet shares a read still in flight, so a read held before the checkout opens would be
+    // joined by the checkout instead of the checkout sending its own. Reads before the checkout opens therefore go
+    // straight to the API, and the trust bar's TTD read is answered before holding starts; only reads sent once the
+    // checkout opens (which mounts CheckoutFlow in place of the store page) are held, then sent to the API unchanged.
+    // A held read the browser gave up on (its 30 s timeout) gets no answer, so the answered-reads check below fails.
+    let holding = false;
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    let asked = 0;
+    let sent = 0;
+    await shop.route(`${API_URL}/site/storefront/public/${slug}/gateways*`, async (route) => {
+      if (!holding) return route.continue();
+      asked += 1;
+      await held;
+      // In Chromium, continuing a read the browser has already aborted (its 30 s timeout) does not throw, so such a
+      // read is counted here too; it gets no answer, and the answered-reads check below is what fails on it.
+      await route.continue();
+      sent += 1;
+    });
 
-      await test.step("the server's gateway list for a TTD cart carries neither PayPal nor WiPay", async () => {
-        const res = await request.get(`${API_URL}/site/storefront/public/${slug}/gateways?currency=TTD`);
-        expect(res.status(), await res.text()).toBe(200);
-        const ids = ((await res.json()) as Array<{ id: string }>).map((g) => g.id);
-        expect(ids, "the business has no PayPal or WiPay of its own (D-138)").not.toContain("paypal");
-        expect(ids).not.toContain("wipay");
-      });
+    await test.step("while the gateway answer is pending, the Payment step offers cash only", async () => {
+      // The trust bar's TTD read, sent on page load; registered before the page opens so its answer is not missed
+      // (none when the page shows no trust bar, and then nothing on the page reads the list before the checkout).
+      const trustBarRead = shop.waitForResponse((r) => gatewayRead(r.url()) && r.url().includes("currency=TTD"), { timeout: 15_000 }).catch(() => null);
+      await shop.goto(`/book/${slug}`);
+      await settle(shop, 1_000);
+      await trustBarRead;
+      await putInCart(shop, name);
+      // The trust bar's read was answered above, and adding a TTD item leaves its currency (TTD) unchanged, so no read
+      // of the list is in flight when holding starts; were one still in flight, the checkout would join it, nothing
+      // would be held, and the poll below would fail.
+      await settle(shop, 500);
+      holding = true;
+      await toPaymentStep(shop);
+      await expect.poll(() => asked, { message: "the checkout's own gateway read is sent and held" }).toBeGreaterThan(0);
+      // At df9b2b47: ["cash", "paypal"], with PayPal the default.
+      expect(await paymentChoices(shop)).toEqual(["cash"]);
+    });
 
-      const customer = await anonymousContext(browser, { who: "customer" });
-      const shop = await customer.newPage();
-      const gatewayRead = (url: string) => url.startsWith(`${API_URL}/site/storefront/public/${slug}/gateways`);
-      // The store page's trust bar reads the same list (cartCurrency, which is the business's TTD before the cart has
-      // an item), and the web's apiGet shares a read still in flight, so a read held before the checkout opens would be
-      // joined by the checkout instead of the checkout sending its own. Reads before the checkout opens therefore go
-      // straight to the API, and the trust bar's TTD read is answered before holding starts; only reads sent once the
-      // checkout opens (which mounts CheckoutFlow in place of the store page) are held, then sent to the API unchanged.
-      // A held read the browser gave up on (its 30 s timeout) gets no answer, so the answered-reads check below fails.
-      let holding = false;
-      let release: () => void = () => undefined;
-      const held = new Promise<void>((resolve) => { release = resolve; });
-      let asked = 0;
-      let sent = 0;
-      await shop.route(`${API_URL}/site/storefront/public/${slug}/gateways*`, async (route) => {
-        if (!holding) return route.continue();
-        asked += 1;
-        await held;
-        // In Chromium, continuing a read the browser has already aborted (its 30 s timeout) does not throw, so such a
-        // read is counted here too; it gets no answer, and the answered-reads check below is what fails on it.
-        await route.continue();
-        sent += 1;
-      });
-
-      await test.step("while the gateway answer is pending, the Payment step offers cash only", async () => {
-        // The trust bar's TTD read, sent on page load; registered before the page opens so its answer is not missed
-        // (none when the page shows no trust bar, and then nothing on the page reads the list before the checkout).
-        const trustBarRead = shop.waitForResponse((r) => gatewayRead(r.url()) && r.url().includes("currency=TTD"), { timeout: 15_000 }).catch(() => null);
-        await shop.goto(`/book/${slug}`);
-        await settle(shop, 1_000);
-        await trustBarRead;
-        await putInCart(shop, name);
-        // The trust bar's read was answered above, and adding a TTD item leaves its currency (TTD) unchanged, so no read
-        // of the list is in flight when holding starts; were one still in flight, the checkout would join it, nothing
-        // would be held, and the poll below would fail.
-        await settle(shop, 500);
-        holding = true;
-        await toPaymentStep(shop);
-        await expect.poll(() => asked, { message: "the checkout's own gateway read is sent and held" }).toBeGreaterThan(0);
-        // At df9b2b47: ["cash", "paypal"], with PayPal the default.
-        expect(await paymentChoices(shop)).toEqual(["cash"]);
-      });
-
-      await test.step("once the answer arrives, the Payment step still offers cash only", async () => {
-        const answers: number[] = [];
-        shop.on("response", (r) => { if (gatewayRead(r.url())) answers.push(r.status()); });
-        release();
-        await expect.poll(() => sent, { message: "every held read is sent to the API" }).toBe(asked);
-        await expect.poll(() => answers.length, { message: "the API answers every held read" }).toBeGreaterThanOrEqual(asked);
-        expect(answers.every((status) => status === 200), JSON.stringify(answers)).toBe(true);
-        await settle(shop, 500);
-        expect(await paymentChoices(shop)).toEqual(["cash"]);
-      });
+    await test.step("once the answer arrives, the Payment step still offers cash only", async () => {
+      const answers: number[] = [];
+      shop.on("response", (r) => { if (gatewayRead(r.url())) answers.push(r.status()); });
+      release();
+      await expect.poll(() => sent, { message: "every held read is sent to the API" }).toBe(asked);
+      await expect.poll(() => answers.length, { message: "the API answers every held read" }).toBeGreaterThanOrEqual(asked);
+      expect(answers.every((status) => status === 200), JSON.stringify(answers)).toBe(true);
+      await settle(shop, 500);
+      expect(await paymentChoices(shop)).toEqual(["cash"]);
     });
   });
-}
+});
