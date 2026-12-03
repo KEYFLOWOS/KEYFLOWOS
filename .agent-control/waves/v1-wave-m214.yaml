@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-wave-m214"
+reviewed_head: "f4b0b221d55f45eb2b2944bf17c8a8e8de6434bb"
+control_room_issue: 273
+packets:
+  - "V1-FU-PROOF-HARNESS-WIN-EBUSY"
+return_comments:
+  - 7366538293
+reviews:
+  - reviewer_id: "claude-wave-m214-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "f4b0b221d55f45eb2b2944bf17c8a8e8de6434bb"
+  - reviewer_id: "claude-wave-m214-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "f4b0b221d55f45eb2b2944bf17c8a8e8de6434bb"

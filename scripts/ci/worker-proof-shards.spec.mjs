@@ -124,6 +124,23 @@ describe('worker proof shards: one shard', () => {
     assert.equal(run([live('NC-1'), live('NC-3'), live('NC-3')]).ok, false, 'doubled');
   });
 
+  it('carries each verdict and the harness warnings into the report, and a HARNESS result is not ok (RND-L)', async () => {
+    const { runShard } = await shardMod();
+    const warning = { dir: 'kf-proof-x', code: 'EBUSY', attempts: 6, detail: 'could not delete kf-proof-x' };
+    const runner = () => ({
+      results: [
+        { id: 'NC-1', ok: true, verdict: 'LIVE', detail: 'live' },
+        { id: 'NC-3', ok: false, verdict: 'HARNESS', stage: 'baseline-stopped', detail: 'HARNESS: stopped' },
+        { id: 'NC-5', ok: false, verdict: 'VACUOUS', detail: 'VACUOUS' },
+      ],
+      harness_warnings: [warning],
+    });
+    const { report, ok } = runShard({ manifestText, shard: 1, shards: 2, commit: H, manifestBlob: BLOB, runner });
+    assert.equal(ok, false);
+    assert.deepEqual(report.results.map((r) => [r.id, r.ok, r.verdict]), [['NC-1', true, 'LIVE'], ['NC-3', false, 'HARNESS'], ['NC-5', false, 'VACUOUS']]);
+    assert.deepEqual(report.harness_warnings, [warning]);
+  });
+
   it('refuses a shard number outside 1..shards', async () => {
     const { runShard } = await shardMod();
     for (const shard of [0, 3, -1, 1.5]) {
