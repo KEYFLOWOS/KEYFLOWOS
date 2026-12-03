@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
 Last written: 2026-12-03 (with docs wave P28) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
-a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `fdc579761`
-(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, P23 #434, P24 #435, P25 #436 and P26 #437, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `84f5fd171`
+(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, P23 #434, P24 #435, P25 #436, P26 #437 and P27 #438, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -174,7 +174,7 @@ None once docs wave P28 merges: it carries D-402 (#273 7395303509). Everything t
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `fdc579761`. The ledger holds every row; this table is the summary.
+Main is at `84f5fd171`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
