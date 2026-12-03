@@ -9,6 +9,8 @@
  *   CGP-M2  every method off and a deposit due: the summary shows the deposit and the deposit notice, not the
  *           invoice notice
  *   CGP-M3  every method off and no deposit: no deposit notice
+ *   CGP-M4  paymentMethodReady (the Payment step's Place Order rule the component uses): every method off, a bookings
+ *           cart with a deposit is not ready; with no deposit it is; an order is not; a chosen method is; pending is not
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import React from "react";
@@ -21,7 +23,7 @@ vi.mock("@/lib/api", () => ({
   apiPatch: vi.fn(),
 }));
 
-import { CheckoutFlow, nothingOfferedNotice } from "../checkout-flow";
+import { CheckoutFlow, nothingOfferedNotice, paymentMethodReady } from "../checkout-flow";
 import type { Business, CartItem, ServiceBookingInfo } from "../types";
 
 const DEPOSIT_TEXT = "This service needs a deposit and this business is not taking payment online yet: contact the business to book it.";
@@ -104,5 +106,14 @@ describe("M211 merge: a deposit booking when every payment method is off", () =>
   it("CGP-M3 every method off with no deposit: no deposit notice", async () => {
     await renderCheckout([{ serviceId: "svc_cut", staff: [], depositDue: 0, currency: "TTD" }]);
     expect(screen.queryByText(DEPOSIT_TEXT)).toBeNull();
+  });
+
+  it("CGP-M4 paymentMethodReady: every method off blocks a deposit booking and an order, and lets a no-deposit booking through", () => {
+    const off = { pending: false, selectedPayment: null, nothingOffered: true };
+    expect(paymentMethodReady({ ...off, hasOrderLines: false, hasDepositDue: true }), "deposit booking, nothing offered").toBe(false);
+    expect(paymentMethodReady({ ...off, hasOrderLines: false, hasDepositDue: false }), "no-deposit booking, invoiced").toBe(true);
+    expect(paymentMethodReady({ ...off, hasOrderLines: true, hasDepositDue: false }), "order, nothing offered").toBe(false);
+    expect(paymentMethodReady({ pending: false, selectedPayment: "cash", nothingOffered: false, hasOrderLines: true, hasDepositDue: true }), "a method chosen").toBe(true);
+    expect(paymentMethodReady({ pending: true, selectedPayment: null, nothingOffered: false, hasOrderLines: false, hasDepositDue: false }), "pending").toBe(false);
   });
 });
