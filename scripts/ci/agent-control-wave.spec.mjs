@@ -794,14 +794,13 @@ describe('FU-PIPE-WAVE-RECORD-PER-FILE: one review record per wave branch', () =
       assert.match(misnamed.reason, /WAVE_BRANCH_MISMATCH/);
 
       // Symlinked own record -> FAIL.
-      const hReviewed = reviewedWave(repo, 'v1-h', repo.baseSha);
+      reviewedWave(repo, 'v1-h', repo.baseSha);
       fs.mkdirSync(path.join(repo.dir, '.agent-control', 'waves'), { recursive: true });
       fs.symlinkSync('../../README.md', path.join(repo.dir, recordFor('v1-h')));
       const hHead = repo.commit('symlinked record');
       const sym = await prEvent(mod, repo, 'wave/v1-h', hHead, repo.baseSha);
       assert.equal(sym.ok, false);
       assert.match(sym.reason, /BLOB_UNSAFE_MODE/);
-      void hReviewed;
 
       // Record planted on main for a future branch, inherited through a clean merge of main -> FAIL.
       repo.g('checkout', '-q', '-b', 'side-unreviewed', repo.baseSha);
@@ -992,5 +991,17 @@ describe('FU-PIPE-WAVE-RECORD-PER-FILE: one review record per wave branch', () =
     } finally {
       repo.cleanup();
     }
+  });
+});
+
+describe('FU-PIPE-WAVE-RECORD-PER-FILE: docs name the per-branch record', () => {
+  it('WRPF-8: the template, the .agent-control README, the runbook and the control plane all point at .agent-control/waves/<name>.yaml', () => {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.match(read('.agent-control/wave-reviews.example.yaml'), /\.agent-control\/waves\/<name>\.yaml/);
+    assert.match(read('.agent-control/README.md'), /waves\/<name>\.yaml/);
+    assert.match(read('docs/development/agent-memory/WAVE-RUNBOOK.md'), /\.agent-control\/waves\/<name>\.yaml/);
+    assert.match(read('docs/development/AGENT_CONTROL_PLANE.md'), /\.agent-control\/waves\/<name>\.yaml/);
+    // The template itself must stay outside waves/ (no PR but a wave's own may touch that directory).
+    assert.equal(fs.existsSync(path.join(ROOT, '.agent-control', 'waves', 'wave-reviews.example.yaml')), false);
   });
 });

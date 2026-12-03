@@ -127,18 +127,24 @@ Rules the verifier enforces after the change:
 RED tests (added first to `scripts/ci/agent-control-wave.spec.mjs`, all fail on main because the per-branch path
 does not exist):
 
-- WRPF-1: the branch-to-path mapping and its refusals.
-- WRPF-2: `pull_request` on real git: own record after `reviewed_head` passes; a foreign record in the reviewed
-  range fails; a foreign record after `reviewed_head` fails; a missing record fails; a record planted on main fails
-  as not authored; a per-branch wave touching the legacy file fails; a symlinked own record fails; a record naming
-  another branch fails; a code edit after review still fails.
-- WRPF-3: two waves each with their own record: after the first merges into main the second still merges with no
-  conflict, while the same two waves on the legacy file conflict (the root cause, reproduced).
-- WRPF-4: `merge_group` batches: two per-branch waves pass; a wave without its own record behind a wave with one
-  fails; a non-wave PR editing `waves/` fails.
-- WRPF-5: non-wave `pull_request` (`chore/*`, `pkt/*`) touching `.agent-control/waves/` fails.
-- WRPF-6: transition: a legacy-mode wave that wrote `.agent-control/wave-reviews.yaml` itself passes; one that only
-  inherited it from main fails.
+- WRPF-1: the branch-to-path mapping and its refusals; which paths count as review records.
+- WRPF-2: `validateWaveReviewRecord` refuses any `recordPath` that is not the branch's own record or the legacy file,
+  and the only path allowed after `reviewed_head` is that `recordPath`.
+- WRPF-3: `pull_request` on real git: own record after `reviewed_head` passes, and re-recording it passes; a code edit
+  after review fails; a foreign record after `reviewed_head` or inside the reviewed range fails; a per-branch wave that
+  also rewrites the legacy file fails; a missing record fails; a record naming another branch fails; a symlinked own
+  record fails; a record planted on main for a future branch and inherited by a clean merge fails as not authored; a
+  nested wave branch name fails.
+- WRPF-4: two waves each with their own record: after the first merges into main, the second still merges with no
+  conflict and passes the gate before and after merging main; the same two waves on the legacy file conflict (the
+  root cause, reproduced).
+- WRPF-5: `merge_group` batches: two per-branch waves pass, each with the record of its own `head.ref`; a wave
+  without its own record, a wave carrying another wave's record, and a non-wave PR editing `waves/` each fail.
+- WRPF-6: `pull_request` non-wave branches (`chore/*`, `pkt/*`, `impl/*`) touching `.agent-control/waves/` fail.
+- WRPF-7: transition: a legacy-file wave that wrote the legacy file itself passes; one that also touches `waves/`
+  fails; one that only inherited a planted legacy record from main fails (this case passes on main today).
+- WRPF-8: the template, `.agent-control/README.md`, `WAVE-RUNBOOK.md` and `AGENT_CONTROL_PLANE.md` name the
+  per-branch path, and the template stays outside `waves/`.
 
 GREEN: all of the above pass and P288-1..7 pass with assertions of equal or greater strength.
 
@@ -163,8 +169,10 @@ shared dependencies, not per-branch cells.
 - **Removal.** When no open `wave/*` PR changes `.agent-control/wave-reviews.yaml` (check: for each open wave PR,
   `gh api repos/KEYFLOWOS/KEYFLOWOS/pulls/<n>/files --jq '.[].filename'` does not list it), a follow-up
   (FU-PIPE-WAVE-RECORD-LEGACY-REMOVAL) deletes the legacy file from main, sets `LEGACY_WAVE_RECORD_ACCEPTED` to
-  `false` and then removes the fallback branch, and flips WRPF-6's pass case to expect `WAVE_RECORD_MISSING`. The
+  `false` and then removes the fallback branch, and flips WRPF-7's pass case to expect `WAVE_RECORD_MISSING`. The
   legacy file is not deleted in this packet, because deleting it would give every open wave a modify/delete conflict.
+- **Existing tests:** P288-1..4, 6 and 7 are unchanged. P288-5 now runs each of its assertions twice, once per
+  record location, with `recordPath` passed explicitly, so every negative case still fails for its own reason.
 - **Pre-existing limit, unchanged:** on `pull_request` the gate runs the PR's own copy of the verifier (the
   workflow's own comment says so for the packet steps). Rules 2 to 5 bind honest branches and the merge queue run;
   they are not a defence against a PR that edits the verifier, which is what review and CODEOWNERS are for.
