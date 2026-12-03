@@ -313,6 +313,9 @@ beforeAll(async () => {
     data: { id: ID.po1, businessId: ID.bizPo, poNumber: `${P}PO-0001`, supplierName: `${P}Supplier`, items: [] },
   });
   await db.contact.create({
+    data: { id: `${P}contact_adv`, businessId: ID.bizAdvCrm, firstName: 'Adv', lastName: 'Contact', email: `${P}adv@test.local`, status: 'CLIENT' },
+  });
+  await db.contact.create({
     data: { id: ID.contact1, businessId: ID.bizClean, firstName: 'Ada', lastName: 'Lovelace', email: `${P}ada@test.local`, status: 'CLIENT' },
   });
 }, 180_000);
@@ -418,7 +421,7 @@ describe('KEY-TOOL-DOMAIN-HIDE (V1-67) — real Postgres, real LegacyModulesServ
     const offeredOn = await offeredToolNames(ID.bizAdvCrm, 'deals pipeline stages forecast create update');
     for (const tool of ['deals_list', 'deals_list_stages', 'deals_create', 'deals_update']) expect(offeredOn).toContain(tool);
 
-    const onWrite = await direct(ID.bizAdvCrm, 'deals_create', { title: 'Allowed deal', value: 250 });
+    const onWrite = await direct(ID.bizAdvCrm, 'deals_create', { title: 'Allowed deal', value: 250, contactId: `${P}contact_adv` });
     expect(String(onWrite.error ?? '')).not.toMatch(/not available in this version/i);
     expect(dealsMock.createDeal).toHaveBeenCalledTimes(1);
   });
@@ -500,6 +503,9 @@ describe('KEY-TOOL-DOMAIN-HIDE (V1-67) — real Postgres, real LegacyModulesServ
     const failingProviders = new Map(providers);
     failingProviders.set(LegacyModulesServiceToken, { getLegacyModules: vi.fn(async () => { throw new Error('canceling statement due to statement timeout'); }) });
     const failing = buildOrchestrator(FlowOrchestratorServiceClass, oversightInstance, failingProviders);
+    // Earlier cases cached these businesses' legacy lists on this database client; drop them so the failing read is reached.
+    const { invalidateKeyToolSight } = await import('../src/modules/ai/key-tool-sight');
+    for (const bizId of [ID.bizLegacyDeals, ID.bizAdvCrm]) invalidateKeyToolSight(bizId);
 
     // bizLegacyDeals has the rows; bizAdvCrm has the switch. Neither opens anything when the read fails.
     for (const bizId of [ID.bizLegacyDeals, ID.bizAdvCrm]) {
