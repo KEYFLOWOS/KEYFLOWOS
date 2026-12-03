@@ -118,6 +118,65 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
     );
     expect(found).toEqual([5, 7]);
   });
+
+  // Review K12RACE-correctness finding 1: every shape below writes into the checkout.
+  // A spec's __dirname is inside src/ or test/, and a relative path is relative to
+  // the cwd (apps/server), so any target rooted there counts unless it goes through
+  // tmpdir()/mkdtemp.
+  it.each([
+    ['__dirname with no src/test segment', "writeFileSync(join(__dirname, 'zz.spec.ts'), 'x');", [1]],
+    ['..-relative segment from __dirname', "writeFileSync(resolve(__dirname, '../../../test/zz.spec.ts'), 'x');", [1]],
+    ['cwd-relative literal path', "writeFileSync('../../../test/zz.spec.ts', 'x');", [1]],
+    ['cwd-relative template literal', 'writeFileSync(`test/zz-${process.pid}.spec.ts`, "x");', [1]],
+    ['process.cwd() root', "writeFileSync(join(process.cwd(), 'out.json'), '{}');", [1]],
+    [
+      'template literal from a root variable',
+      ["const S = join(__dirname, '..');", 'writeFileSync(`${S}/test/zz.spec.ts`, "x");'].join('\n'),
+      [2],
+    ],
+    ['createWriteStream', "const w = createWriteStream(join(__dirname, 'zz.log'));", [1]],
+    ['openSync with a write flag', "openSync(join(__dirname, 'zz.spec.ts'), 'w');", [1]],
+    ['fs.promises.open with an append flag', "await fs.promises.open(join(__dirname, 'zz.log'), 'a+');", [1]],
+    ['appendFileSync', "appendFileSync(join(__dirname, 'zz.log'), 'x');", [1]],
+    ['copyFileSync target', "copyFileSync(join(tmpdir(), 'a'), join(__dirname, 'b.spec.ts'));", [1]],
+    ['cpSync target', "cpSync(join(tmpdir(), 'a'), join(__dirname, 'c'), { recursive: true });", [1]],
+    ['renameSync target', "renameSync(join(tmpdir(), 'a'), join(__dirname, 'r.spec.ts'));", [1]],
+    ['mkdirSync', "mkdirSync(join(__dirname, 'd'), { recursive: true });", [1]],
+    ['openSync read-only is not a write', "openSync(join(__dirname, 'x.json'), 'r');", []],
+    ['copy FROM the checkout INTO a temp dir is not a write into it', "copyFileSync(join(__dirname, 'a'), join(mkdtempSync(join(tmpdir(), 'k-')), 'a'));", []],
+    [
+      'a parameter shadows a root variable of the same name',
+      ["const dir = join(__dirname, '..');", "function f(dir: string) { writeFileSync(join(dir, 'x'), 'y'); }"].join('\n'),
+      [],
+    ],
+    [
+      'a temp dir variable',
+      ["const out = mkdtempSync(join(tmpdir(), 'x-'));", "writeFileSync(join(out, 'a'), 'b');"].join('\n'),
+      [],
+    ],
+  ])('the writer census: %s', (_shape, source, lines) => {
+    expect(writersIn('x.spec.ts', source)).toEqual(lines);
+  });
+
+  // Review K12RACE-correctness finding 2: keyed by file AND number of writes, so a
+  // second write added to the bound proof-admission.spec.ts is caught.
+  it('the allowlist is keyed by file and write count: a new, an extra, a missing and a stale writer are all named', () => {
+    const allowed = { 'a.spec.ts': { writes: 1, why: 'x' }, 'stale.spec.ts': { writes: 1, why: 'x' } };
+    expect(
+      allowlistProblems(
+        [
+          { file: 'a.spec.ts', lines: [3, 9] },
+          { file: 'new.spec.ts', lines: [4] },
+        ],
+        allowed,
+      ),
+    ).toEqual([
+      'a.spec.ts: 2 write(s) into the checkout (lines 3, 9), allowlisted 1',
+      'new.spec.ts: 1 write(s) into the checkout (lines 4), allowlisted 0',
+      'stale.spec.ts: 0 write(s) into the checkout (lines none), allowlisted 1',
+    ]);
+    expect(allowlistProblems([{ file: 'a.spec.ts', lines: [3] }], { 'a.spec.ts': { writes: 1, why: 'x' } })).toEqual([]);
+  });
 });
 
 // ---- writer census ---------------------------------------------------------
