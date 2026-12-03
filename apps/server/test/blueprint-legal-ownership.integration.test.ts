@@ -67,6 +67,10 @@ describe('V1-FU-BLUEPRINT-LEGAL-OWNERSHIP — real-Postgres HTTP & DB proofs', (
 
   async function cleanup() {
     const statements = [
+      `DELETE FROM document_sections WHERE instance_id IN (SELECT id FROM document_instances WHERE business_id LIKE ${sqlLikePrefix(P)})`,
+      `DELETE FROM document_versions WHERE instance_id IN (SELECT id FROM document_instances WHERE business_id LIKE ${sqlLikePrefix(P)})`,
+      `DELETE FROM document_instances WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+      `DELETE FROM business_profile_versions WHERE business_id LIKE ${sqlLikePrefix(P)}`,
       `DELETE FROM team_activity_logs WHERE business_id LIKE ${sqlLikePrefix(P)}`,
       `DELETE FROM genome_evidence WHERE fact_id IN (SELECT id FROM genome_facts WHERE business_id LIKE ${sqlLikePrefix(P)})`,
       `DELETE FROM genome_facts WHERE business_id LIKE ${sqlLikePrefix(P)}`,
