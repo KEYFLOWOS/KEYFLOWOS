@@ -10,9 +10,10 @@
 //                                                   the plan, use --ref HEAD so the status it carries matches it)
 //
 // Rule A4 (HB-PLAN-TRUTH): a missing V1-VERIFICATION.json at the ref is warned on stderr (it would silently read
-// as "no recorded checks"), and the committed files are not written while the working tree's plan or verification
-// file differs from the ref's: the status would not count the verdicts the tree records. --stdout and --check are
-// never refused.
+// as "no recorded checks"), and the committed files are not written while the working tree's plan, verification
+// file or journey census differs from the ref's: the status would not count what the tree records. A file absent on
+// both sides is not a difference (the census is absent at refs from before it existed). Line endings are ignored.
+// --stdout and --check are never refused.
 import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -98,7 +99,7 @@ function main() {
     );
     process.exit(current ? 0 : 1);
   }
-  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH]);
+  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH]);
   if (mismatches.length) {
     console.error(statusInputMismatchError(ref, status._generated.main_sha, mismatches));
     process.exit(1);

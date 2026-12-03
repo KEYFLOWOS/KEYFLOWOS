@@ -243,18 +243,18 @@
    "lane": "docs",
    "priority": "P1",
    "party": "claude",
-   "stage": "queued",
+   "stage": "merged",
    "waiting_on": "claude",
-   "branch": "wave/v1-wave-m201",
-   "head": "ea34f6b23",
+   "branch": "wave/v1-docs-p19",
+   "head": "addd0ecff",
    "evidence": [
-    "PR #408",
-    "RETURN #273 7355467877",
-    "reviews CONFIRMED x2 at 5e1404f2e"
+    "PR #408 (superseded by the reconcile)",
+    "PR #425, merge 7ecbb2f6f",
+    "RETURN #273 7371834765; correctness and security CONFIRMED at da02604b6"
    ],
    "blocked_by": [],
-   "next_action": "auto-merge when CI is green at the exact head",
-   "since": "2026-12-02"
+   "next_action": "none: merged (PR #425)",
+   "since": "2026-12-03"
   },
   {
    "id": "BOARD-REFRESH",
@@ -549,20 +549,22 @@
    "lane": "gate",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "merged",
    "waiting_on": "claude",
-   "branch": null,
-   "head": null,
+   "branch": "wave/v1-docs-p19",
+   "head": "7de94b970",
    "evidence": [
     "RND-C-HALF-BUILT section 8 packet 1",
-    "RED e4d556684 (7 of 8 fail), FIX 7de94b970 (agent-memory specs pass) on the docs branch, unpushed"
+    "RED e4d556684 (7 of 8 fail), FIX 7de94b970 (agent-memory specs pass)",
+    "reviewed with docs wave P19: correctness and security CONFIRMED at da02604b6",
+    "merged in PR #425, merge 7ecbb2f6f"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-L-078"
    ],
-   "next_action": "two reviews, then lands with the docs branch",
-   "since": "2026-12-02"
+   "next_action": "none: merged (PR #425)",
+   "since": "2026-12-03"
   },
   {
    "id": "V1-FU-TAR-ADVISORY",
@@ -788,6 +790,24 @@
     "FU-L-028",
     "FU-L-045"
    ]
+  },
+  {
+   "id": "V1-FU-STATUS-INPUT-GUARD",
+   "title": "status.mjs input guard covers the journey census; legend covers every *+partial reason; next.mjs knows external_ids; CRLF-safe tree/ref compare (PR #425 review follow-ups 1-4)",
+   "lane": "gate",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "review",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-STATUS-INPUT-GUARD",
+   "head": "c1c083eb7",
+   "evidence": [
+    "PR #425 correctness review (findings 3 and two lows) and gates review (low)",
+    "RED ca6bfd650 (5 of 7 fail), FIX c1c083eb7 (93 of 93 agent-memory specs pass)"
+   ],
+   "blocked_by": [],
+   "next_action": "two reviews, then wave M217",
+   "since": "2026-12-03"
   }
  ],
  "follow_ups": [
@@ -2580,6 +2600,35 @@
    "rnd": {
     "cluster": null,
     "state": "needed"
+   }
+  },
+  {
+   "id": "FU-PLAN-EXTERNAL-ID-EVIDENCE",
+   "title": "external_ids entries marked done in PROGRAMME-PLAN-001.json cite evidence that nothing checks is on main; a wrong sha would unblock dependents",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "PR #425 gates review (low), RETURN #273 7371834765",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-RNDF-STALE-RAW-NOTE",
+   "title": "RND-F-PIPELINE said the docs branch tip still held raw values; no longer true after #425",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P3",
+   "source": "PR #425 gates review (info)",
+   "status": "done",
+   "evidence": [
+    "corrected in docs wave P20 (RND-F-PIPELINE.md:432)"
+   ],
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
    }
   }
  ],

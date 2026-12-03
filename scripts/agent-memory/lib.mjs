@@ -35,7 +35,7 @@ export function missingVerificationWarning(ref, sha) {
 
 /**
  * Rule A4 (HB-PLAN-TRUTH): why status.mjs refuses to write the committed files when the working tree's inputs
- * (plan, verification file) are not the ones at the ref it reads. `mismatches` comes from git.mjs treeRefMismatches.
+ * (plan, verification file, journey census) are not the ones at the ref it reads. `mismatches` comes from git.mjs treeRefMismatches.
  */
 export function statusInputMismatchError(ref, sha, mismatches) {
   const at = `${ref} (${String(sha).slice(0, 8)})`;
@@ -760,6 +760,8 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'code-commit-one-side': 'in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.',
         'code-commit-one-side+verified': 'done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.',
         'code-commit-one-side+partial': 'in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.',
+        'reverted+partial': 'in-progress: the packet\'s commit was reverted and not re-landed, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
+        'prior-status-file+partial': 'in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
         'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
         'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
