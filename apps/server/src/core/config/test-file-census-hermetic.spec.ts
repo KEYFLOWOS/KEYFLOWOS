@@ -13,11 +13,28 @@
  *     staged), the same set scripts/ci/verify-vitest-shards.mjs checks. A file
  *     that exists on disk only while another spec runs is not in it. It fails
  *     closed outside a git checkout.
- *  2. A census of specs that write into the real checkout's src/ or test/. The
- *     list must equal a reviewed allowlist, so a new writer is a decision, and
+ *  2. A census of specs that write into the real checkout. A write target
+ *     rooted at __dirname, import.meta, process.cwd() or a relative path (the
+ *     cwd is apps/server), directly or through variables, template literals or
+ *     `..` hops, counts unless it goes through tmpdir()/mkdtemp. The writers
+ *     found must equal a reviewed allowlist by file AND number of writes, so a
+ *     new writer, or a second write in an allowed file, is a decision; and
  *     removing the K12-P41 write (owner question OQ-K12-P41-CLONE) must also
- *     remove its entry. Static only: a write made by a child process or inside
- *     a helper module is not seen.
+ *     remove its entry.
+ *
+ * LIMITS of the writer census (it is static, one file at a time). It does not see:
+ *   - a write made by a child process (spawn/exec of `cp`, `tee`, a script, a
+ *     nested vitest or proof runner);
+ *   - a write made inside a helper module the spec imports (only spec/test
+ *     files are parsed), or through a function that receives the path as an
+ *     argument (a parameter is not followed back to its callers);
+ *   - a path built by a function other than join/resolve whose text does not
+ *     name a root (e.g. a custom pathFor() helper), a path held in an object
+ *     property, or an fs function reached through an unrecognised alias
+ *     (a re-exported or destructured `const { writeFile } = fs`);
+ *   - a file descriptor written after an open the census judged read-only.
+ * The index-based coverage census (guarantee 1) does not depend on this guard:
+ * it is immune to any transient writer, however it writes.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -32,6 +49,17 @@ const HELPER = join(SERVER, 'test', 'helpers', 'tracked-test-files.js');
 type TrackedTestFiles = (serverRoot: string, roots: readonly string[]) => string[];
 const loadLister = async (): Promise<TrackedTestFiles> =>
   ((await import(HELPER)) as { trackedTestFiles: TrackedTestFiles }).trackedTestFiles;
+
+/**
+ * Specs allowed to write into the checkout, with the number of writes the census
+ * finds in each. Change an entry in the same commit that changes the writes.
+ */
+const ALLOWED_CHECKOUT_WRITERS: Record<string, { writes: number; why: string }> = {
+  'src/core/config/proof-admission.spec.ts': {
+    writes: 1,
+    why: '[K12-P41] probe in apps/server/test (Release 0 bound); root fix needs owner ruling OQ-K12-P41-CLONE (RND-K-K12-P41-PROBE-RACE)',
+  },
+};
 
 const scratch: string[] = [];
 afterAll(() => {
@@ -85,21 +113,21 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
   });
 
   it('test-coverage-gating.spec.ts builds its file list from the git index, not from a directory walk', () => {
-    const src = readFileSync(join(SERVER, 'src', 'core', 'config', 'test-coverage-gating.spec.ts'), 'utf8');
-    expect(src).toMatch(/import \{ trackedTestFiles \} from '\.\.\/\.\.\/\.\.\/test\/helpers\/tracked-test-files\.js'/);
+    const src = readFileSync(
+      join(SERVER, 'src', 'core', 'config', 'test-coverage-gating.spec.ts'),
+      'utf8',
+    );
+    expect(src).toMatch(
+      /import \{ trackedTestFiles \} from '\.\.\/\.\.\/\.\.\/test\/helpers\/tracked-test-files\.js'/,
+    );
     expect(src).toMatch(/trackedTestFiles\(SERVER, \['src', 'test'\]\)/);
     expect(src, 'the census must not walk apps/server/{src,test} on disk').not.toMatch(
       /walk\(path\.join\(SERVER, '(?:src|test)'\)\)/,
     );
   });
 
-  it('the specs that write into the real checkout’s src/ or test/ are exactly the reviewed allowlist', () => {
-    // file -> why it is allowed. Remove an entry in the same commit that removes the write.
-    const ALLOWED: Record<string, string> = {
-      'src/core/config/proof-admission.spec.ts':
-        'K12-P41 probe (Release 0 bound); root fix needs owner ruling OQ-K12-P41-CLONE, RND-K-K12-P41-PROBE-RACE',
-    };
-    expect(writersIntoCheckout().map((w) => w.file)).toEqual(Object.keys(ALLOWED).sort());
+  it('the specs that write into the real checkout are exactly the reviewed allowlist, by file and number of writes', () => {
+    expect(allowlistProblems(writersIntoCheckout(), ALLOWED_CHECKOUT_WRITERS)).toEqual([]);
   });
 
   it('the writer census sees a write through a variable, and ignores a write into a temporary directory', () => {
@@ -124,34 +152,88 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
   // the cwd (apps/server), so any target rooted there counts unless it goes through
   // tmpdir()/mkdtemp.
   it.each([
-    ['__dirname with no src/test segment', "writeFileSync(join(__dirname, 'zz.spec.ts'), 'x');", [1]],
-    ['..-relative segment from __dirname', "writeFileSync(resolve(__dirname, '../../../test/zz.spec.ts'), 'x');", [1]],
+    [
+      '__dirname with no src/test segment',
+      "writeFileSync(join(__dirname, 'zz.spec.ts'), 'x');",
+      [1],
+    ],
+    [
+      '..-relative segment from __dirname',
+      "writeFileSync(resolve(__dirname, '../../../test/zz.spec.ts'), 'x');",
+      [1],
+    ],
     ['cwd-relative literal path', "writeFileSync('../../../test/zz.spec.ts', 'x');", [1]],
     ['cwd-relative template literal', 'writeFileSync(`test/zz-${process.pid}.spec.ts`, "x");', [1]],
     ['process.cwd() root', "writeFileSync(join(process.cwd(), 'out.json'), '{}');", [1]],
     [
       'template literal from a root variable',
-      ["const S = join(__dirname, '..');", 'writeFileSync(`${S}/test/zz.spec.ts`, "x");'].join('\n'),
+      ["const S = join(__dirname, '..');", 'writeFileSync(`${S}/test/zz.spec.ts`, "x");'].join(
+        '\n',
+      ),
       [2],
     ],
     ['createWriteStream', "const w = createWriteStream(join(__dirname, 'zz.log'));", [1]],
     ['openSync with a write flag', "openSync(join(__dirname, 'zz.spec.ts'), 'w');", [1]],
-    ['fs.promises.open with an append flag', "await fs.promises.open(join(__dirname, 'zz.log'), 'a+');", [1]],
+    [
+      'fs.promises.open with an append flag',
+      "await fs.promises.open(join(__dirname, 'zz.log'), 'a+');",
+      [1],
+    ],
     ['appendFileSync', "appendFileSync(join(__dirname, 'zz.log'), 'x');", [1]],
-    ['copyFileSync target', "copyFileSync(join(tmpdir(), 'a'), join(__dirname, 'b.spec.ts'));", [1]],
-    ['cpSync target', "cpSync(join(tmpdir(), 'a'), join(__dirname, 'c'), { recursive: true });", [1]],
+    [
+      'copyFileSync target',
+      "copyFileSync(join(tmpdir(), 'a'), join(__dirname, 'b.spec.ts'));",
+      [1],
+    ],
+    [
+      'cpSync target',
+      "cpSync(join(tmpdir(), 'a'), join(__dirname, 'c'), { recursive: true });",
+      [1],
+    ],
     ['renameSync target', "renameSync(join(tmpdir(), 'a'), join(__dirname, 'r.spec.ts'));", [1]],
     ['mkdirSync', "mkdirSync(join(__dirname, 'd'), { recursive: true });", [1]],
+    [
+      'an aliased async import from fs/promises',
+      [
+        "import { writeFile as put } from 'node:fs/promises';",
+        "await put(join(__dirname, 'zz.spec.ts'), 'x');",
+      ].join('\n'),
+      [2],
+    ],
+    [
+      'a namespace import',
+      [
+        "import * as nodeFs from 'node:fs';",
+        "nodeFs.mkdirSync(join(__dirname, 'd'));",
+        "await nodeFs.promises.mkdir(join(__dirname, 'e'));",
+      ].join('\n'),
+      [2, 3],
+    ],
+    [
+      'a local function named like an async fs call is not fs',
+      "const link = (u: string) => u;\nlink('relative/url');",
+      [],
+    ],
     ['openSync read-only is not a write', "openSync(join(__dirname, 'x.json'), 'r');", []],
-    ['copy FROM the checkout INTO a temp dir is not a write into it', "copyFileSync(join(__dirname, 'a'), join(mkdtempSync(join(tmpdir(), 'k-')), 'a'));", []],
+    [
+      'copy FROM the checkout INTO a temp dir is not a write into it',
+      "copyFileSync(join(__dirname, 'a'), join(mkdtempSync(join(tmpdir(), 'k-')), 'a'));",
+      [],
+    ],
     [
       'a parameter shadows a root variable of the same name',
-      ["const dir = join(__dirname, '..');", "function f(dir: string) { writeFileSync(join(dir, 'x'), 'y'); }"].join('\n'),
+      [
+        "const dir = join(__dirname, '..');",
+        "function f(dir: string) { writeFileSync(join(dir, 'x'), 'y'); }",
+      ].join('\n'),
       [],
     ],
     [
       'a temp dir variable',
-      ["const out = mkdtempSync(join(tmpdir(), 'x-'));", "writeFileSync(join(out, 'a'), 'b');"].join('\n'),
+      [
+        "const out = mkdtempSync(join(tmpdir(), 'x-'));",
+        "writeFileSync(join(out, 'a'), 'b');",
+      ].join('\n'),
       [],
     ],
   ])('the writer census: %s', (_shape, source, lines) => {
@@ -161,7 +243,10 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
   // Review K12RACE-correctness finding 2: keyed by file AND number of writes, so a
   // second write added to the bound proof-admission.spec.ts is caught.
   it('the allowlist is keyed by file and write count: a new, an extra, a missing and a stale writer are all named', () => {
-    const allowed = { 'a.spec.ts': { writes: 1, why: 'x' }, 'stale.spec.ts': { writes: 1, why: 'x' } };
+    const allowed = {
+      'a.spec.ts': { writes: 1, why: 'x' },
+      'stale.spec.ts': { writes: 1, why: 'x' },
+    };
     expect(
       allowlistProblems(
         [
@@ -175,77 +260,221 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
       'new.spec.ts: 1 write(s) into the checkout (lines 4), allowlisted 0',
       'stale.spec.ts: 0 write(s) into the checkout (lines none), allowlisted 1',
     ]);
-    expect(allowlistProblems([{ file: 'a.spec.ts', lines: [3] }], { 'a.spec.ts': { writes: 1, why: 'x' } })).toEqual([]);
+    expect(
+      allowlistProblems([{ file: 'a.spec.ts', lines: [3] }], {
+        'a.spec.ts': { writes: 1, why: 'x' },
+      }),
+    ).toEqual([]);
   });
 });
 
 // ---- writer census ---------------------------------------------------------
+//
+// A write target is classified by where its path is rooted:
+//   - 'temp'     : it goes through tmpdir() or mkdtemp (allowed);
+//   - 'checkout' : __dirname, import.meta, process.cwd(), a relative path (the
+//                  cwd is apps/server), or a variable resolving to one of these;
+//   - 'other'    : an absolute literal, a parameter, a property, anything else.
+// Identifiers resolve through their innermost enclosing declaration, so a
+// parameter shadows an outer root variable of the same name.
 
+/** fs functions that create or change a file: name -> index of the target argument. */
 const WRITE_TARGET_ARG: Record<string, number> = {
   writeFileSync: 0,
-  appendFileSync: 0,
-  mkdirSync: 0,
   writeFile: 0,
+  appendFileSync: 0,
   appendFile: 0,
+  createWriteStream: 0,
+  truncateSync: 0,
+  truncate: 0,
+  mkdirSync: 0,
   mkdir: 0,
   copyFileSync: 1,
-  renameSync: 1,
-  cpSync: 1,
-  symlinkSync: 1,
-  linkSync: 1,
   copyFile: 1,
+  renameSync: 1,
   rename: 1,
+  cpSync: 1,
   cp: 1,
+  symlinkSync: 1,
   symlink: 1,
+  linkSync: 1,
+  link: 1,
 };
-const WRITE_NAME = new RegExp(`\\b(?:${Object.keys(WRITE_TARGET_ARG).join('|')})\\b`);
-const CHECKOUT_ROOT =/__dirname|process\.cwd\(\)|import\.meta\.(?:url|dirname)/;
+/** open/openSync write only with a flags argument that is not read-only. */
+const OPEN = new Set(['open', 'openSync']);
+const WRITE_NAME = new RegExp(`\\b(?:${[...Object.keys(WRITE_TARGET_ARG), ...OPEN].join('|')})\\b`);
+const CHECKOUT_ROOT = /__dirname|process\.cwd\(\)|import\.meta\b/;
 const TEMP = /mkdtemp|tmpdir\(\)/;
-const SOURCE_SEGMENT = /['"`](?:apps\/server\/)?(?:src|test)(?:\/[^'"`]*)?['"`]/;
+const PATH_BUILDERS = new Set(['join', 'resolve']);
 
-const mentions = (names: Set<string>, text: string) =>
-  [...names].some((n) => new RegExp(`\\b${n.replace(/[$]/g, '\\$')}\\b`).test(text));
+type Rooted = 'temp' | 'checkout' | 'other';
 
-/** 1-based lines of fs writes whose target resolves into the checkout's src/ or test/. */
+const calleeName = (call: ts.CallExpression): string | null =>
+  ts.isIdentifier(call.expression)
+    ? call.expression.text
+    : ts.isPropertyAccessExpression(call.expression)
+      ? call.expression.name.text
+      : null;
+
+const FS_MODULES = new Set(['fs', 'node:fs', 'fs/promises', 'node:fs/promises']);
+
+/**
+ * The fs function a call invokes, or null. A *Sync name or createWriteStream is
+ * taken by name alone. The async names (writeFile, mkdir, link, open, ...) are
+ * common words, so they count only when the call is visibly fs: a binding
+ * imported from an fs module (aliases followed), or a member of an fs namespace
+ * import or of `<x>.promises`.
+ */
+function fsCallName(
+  call: ts.CallExpression,
+  fsImports: Map<string, string>,
+  fsNamespaces: Set<string>,
+): string | null {
+  const name = calleeName(call);
+  if (name === null) return null;
+  if (ts.isIdentifier(call.expression)) {
+    const original = fsImports.get(name);
+    if (original) return original;
+    return name.endsWith('Sync') || name === 'createWriteStream' ? name : null;
+  }
+  if (name.endsWith('Sync') || name === 'createWriteStream') return name;
+  const receiver = (call.expression as ts.PropertyAccessExpression).expression;
+  const r = receiver.getText();
+  return fsNamespaces.has(r) || /(?:^|\.)promises$/.test(r) ? name : null;
+}
+
+const isScope = (n: ts.Node) =>
+  ts.isSourceFile(n) ||
+  ts.isBlock(n) ||
+  ts.isFunctionLike(n) ||
+  ts.isForStatement(n) ||
+  ts.isCaseBlock(n);
+
+/** 1-based lines of fs writes whose target is rooted in the checkout. */
 function writersIn(fileName: string, source: string): number[] {
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.ES2022, true);
-  const decls: Array<[string, string]> = [];
-  const writes: Array<[string, number]> = [];
+
+  // name -> declarations: the scope node that owns each, and the values it is given.
+  const decls = new Map<string, Array<{ scope: ts.Node; values: ts.Expression[] }>>();
+  const scopeOf = (n: ts.Node): ts.Node => {
+    let p = n.parent;
+    while (p && !isScope(p)) p = p.parent;
+    return p ?? sf;
+  };
+  const declare = (name: ts.BindingName, scope: ts.Node, value?: ts.Expression) => {
+    if (ts.isIdentifier(name)) {
+      const list = decls.get(name.text) ?? [];
+      list.push({ scope, values: value ? [value] : [] });
+      decls.set(name.text, list);
+    } else {
+      for (const el of name.elements) if (!ts.isOmittedExpression(el)) declare(el.name, scope);
+    }
+  };
+  const resolveDecl = (id: ts.Identifier) => {
+    const list = decls.get(id.text);
+    if (!list) return undefined;
+    for (let s: ts.Node | undefined = scopeOf(id); s; s = s.parent) {
+      const hit = list.find((d) => d.scope === s);
+      if (hit) return hit;
+      if (ts.isSourceFile(s)) break;
+    }
+    return undefined;
+  };
+
+  const fsImports = new Map<string, string>(); // local name -> fs export name
+  const fsNamespaces = new Set<string>(['fs', 'fsp']);
+  for (const st of sf.statements) {
+    if (!ts.isImportDeclaration(st) || !ts.isStringLiteral(st.moduleSpecifier)) continue;
+    if (!FS_MODULES.has(st.moduleSpecifier.text) || !st.importClause) continue;
+    const { name, namedBindings } = st.importClause;
+    if (name) fsNamespaces.add(name.text);
+    if (namedBindings && ts.isNamespaceImport(namedBindings))
+      fsNamespaces.add(namedBindings.name.text);
+    if (namedBindings && ts.isNamedImports(namedBindings)) {
+      for (const el of namedBindings.elements)
+        fsImports.set(el.name.text, (el.propertyName ?? el.name).text);
+    }
+  }
+
+  const writes: Array<[ts.Expression, number]> = [];
+  const assignments: Array<[ts.Identifier, ts.Expression]> = [];
   const visit = (node: ts.Node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
-      decls.push([node.name.text, node.initializer.getText(sf)]);
+    if (ts.isVariableDeclaration(node)) declare(node.name, scopeOf(node), node.initializer);
+    if (ts.isParameter(node)) declare(node.name, node.parent, undefined);
+    if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      ts.isIdentifier(node.left)
+    ) {
+      assignments.push([node.left, node.right]);
     }
     if (ts.isCallExpression(node)) {
-      const callee = node.expression;
-      const name = ts.isIdentifier(callee)
-        ? callee.text
-        : ts.isPropertyAccessExpression(callee)
-          ? callee.name.text
-          : null;
+      const name = fsCallName(node, fsImports, fsNamespaces);
+      const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
       const at = name === null ? undefined : WRITE_TARGET_ARG[name];
-      const target = at === undefined ? undefined : node.arguments[at];
-      if (target) {
-        writes.push([target.getText(sf), sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1]);
+      if (at !== undefined && node.arguments[at]) writes.push([node.arguments[at], line]);
+      if (name !== null && OPEN.has(name) && node.arguments.length >= 2) {
+        const flags = node.arguments[1];
+        const readOnly =
+          (ts.isStringLiteral(flags) || ts.isNoSubstitutionTemplateLiteral(flags)) &&
+          !/[wa+]/.test(flags.text);
+        if (!readOnly) writes.push([node.arguments[0], line]);
       }
     }
     ts.forEachChild(node, visit);
   };
   visit(sf);
+  for (const [id, value] of assignments) resolveDecl(id)?.values.push(value);
 
-  const roots = new Set(decls.filter(([, init]) => CHECKOUT_ROOT.test(init) && !TEMP.test(init)).map(([n]) => n));
-  const intoSource = new Set<string>();
-  const reachesSource = (text: string) =>
-    ((CHECKOUT_ROOT.test(text) || mentions(roots, text)) && SOURCE_SEGMENT.test(text)) || mentions(intoSource, text);
-  for (let changed = true; changed; ) {
-    changed = false;
-    for (const [name, init] of decls) {
-      if (!intoSource.has(name) && !TEMP.test(init) && reachesSource(init)) {
-        intoSource.add(name);
-        changed = true;
-      }
+  const seen = new Set<ts.Node>();
+  const fromLiteral = (text: string): Rooted => (text.startsWith('/') ? 'other' : 'checkout');
+  const classify = (e: ts.Expression): Rooted => {
+    const text = e.getText(sf);
+    if (TEMP.test(text)) return 'temp';
+    if (ts.isParenthesizedExpression(e) || ts.isAsExpression(e) || ts.isNonNullExpression(e)) {
+      return classify(e.expression);
     }
-  }
-  return writes.filter(([target]) => reachesSource(target)).map(([, line]) => line);
+    if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return fromLiteral(e.text);
+    if (ts.isTemplateExpression(e)) {
+      return e.head.text ? fromLiteral(e.head.text) : classify(e.templateSpans[0].expression);
+    }
+    if (ts.isIdentifier(e)) {
+      if (e.text === '__dirname') return 'checkout';
+      const d = resolveDecl(e);
+      if (!d || seen.has(e)) return 'other';
+      seen.add(e);
+      const kinds = d.values.map(classify);
+      seen.delete(e);
+      return kinds.includes('checkout') ? 'checkout' : kinds.includes('temp') ? 'temp' : 'other';
+    }
+    if (ts.isCallExpression(e)) {
+      const name = calleeName(e);
+      if (name !== null && PATH_BUILDERS.has(name) && e.arguments[0])
+        return classify(e.arguments[0]);
+    }
+    return CHECKOUT_ROOT.test(text) ? 'checkout' : 'other';
+  };
+
+  return writes.filter(([target]) => classify(target) === 'checkout').map(([, line]) => line);
+}
+
+type Allowlist = typeof ALLOWED_CHECKOUT_WRITERS;
+
+/** Every difference between the writers found and the allowlist, by file and number of writes. */
+function allowlistProblems(
+  found: Array<{ file: string; lines: number[] }>,
+  allowed: Allowlist,
+): string[] {
+  const byFile = new Map(found.map((w) => [w.file, w.lines]));
+  return [...new Set([...byFile.keys(), ...Object.keys(allowed)])].sort().flatMap((file) => {
+    const lines = byFile.get(file) ?? [];
+    const expected = allowed[file]?.writes ?? 0;
+    return lines.length === expected
+      ? []
+      : [
+          `${file}: ${lines.length} write(s) into the checkout (lines ${lines.join(', ') || 'none'}), allowlisted ${expected}`,
+        ];
+  });
 }
 
 function writersIntoCheckout(): Array<{ file: string; lines: number[] }> {

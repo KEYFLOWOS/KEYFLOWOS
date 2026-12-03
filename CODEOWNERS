@@ -16,3 +16,8 @@
 
 # CI/CD
 /.github/workflows/ @SaCH-PRO
+
+# Test-census guards (FU-K12-P41-PROBE-RACE): changes to their allowlists are owner decisions
+/apps/server/src/core/config/test-coverage-gating.spec.ts @SaCH-PRO
+/apps/server/src/core/config/test-file-census-hermetic.spec.ts @SaCH-PRO
+/apps/server/test/helpers/tracked-test-files.js @SaCH-PRO

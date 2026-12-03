@@ -138,15 +138,24 @@ staged yet, which the proof runner already reports.
 ## 7. Guard
 
 1. **Writer census** (in the same new spec). It parses every server spec and test file with the TypeScript AST and
-   lists each `fs` write (`writeFileSync`, `appendFileSync`, `mkdirSync`, `copyFileSync`, `renameSync`, `cpSync`,
-   `symlinkSync` and their async forms) whose target resolves from the real checkout into `src` or `test`. "Resolves
-   from the real checkout" means a value built from `__dirname`, `process.cwd()` or `import.meta`, joined with a
-   `'src'` or `'test'` segment, followed through variables. The list must equal a reviewed allowlist. Today that list
-   has one entry: `proof-admission.spec.ts` (K12-P41), marked with this record and the owner question below. A new
-   writer fails the census. So does removing the K12-P41 write (option A) without deleting the entry, which keeps the
-   ratchet honest both ways.
-   - **Limits, stated:** it is a static check. A write made by a spawned child process, or inside a helper module
-     outside the spec, is not seen.
+   lists each fs write whose target is rooted in the checkout. The writes it looks for: `writeFile`, `appendFile`,
+   `createWriteStream`, `truncate`, `mkdir`, the targets of `copyFile`, `cp`, `rename`, `symlink` and `link`, and
+   `open`/`openSync` with a flag that is not read-only. `*Sync` names are taken by name; the async names count only
+   when imported from an fs module (aliases followed) or called on an fs namespace or `.promises`. "Rooted in the
+   checkout" means `__dirname`, `import.meta`, `process.cwd()` or a relative path (the cwd is `apps/server`), directly
+   or through variables (scope-aware, so a parameter shadows an outer root), template literals and `..` hops, unless
+   the path goes through `tmpdir()`/`mkdtemp`. The findings must equal a reviewed allowlist **by file and number of
+   writes**. Today that is `proof-admission.spec.ts`, 1 write (K12-P41, line 679), marked with this record and the
+   owner question below. A new writer fails the census, and so does a second write added to the bound file. So does
+   removing the K12-P41 write (option A) without deleting the entry, which keeps the ratchet honest both ways.
+   (Strengthened after review K12RACE-correctness finding 1 and 2.)
+   - **Limits, stated** (also in the spec header): it is static and reads one file at a time. It does not see:
+     - writes made by a child process (`spawn`/`exec` of `cp`, `tee`, a script, a nested vitest or proof runner);
+     - writes inside a helper module the spec imports, or through a function that receives the path as a parameter;
+     - paths built by a helper other than `join`/`resolve` that do not name a root, or held in an object property;
+     - fs functions reached through an alias it does not recognise (`const { writeFile } = fs`, a re-export).
+
+     The index-based census (guard 2) does not depend on it.
 2. **Index as the source of truth.** The census that failed now cannot see a file that is not in git, whoever writes
    it.
 3. **Residual risk, not fixed here.** Until option A lands, the other walkers can still hit ENOENT if the probe is
