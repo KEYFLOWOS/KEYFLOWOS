@@ -1,5 +1,5 @@
 wave_branch: "wave/v1-wave-m205"
-reviewed_head: "d3e4cf02432f1225e8fd1aa8b4b20304be9cbeee"
+reviewed_head: "96dc72b8eea298bb013d4e8d1690854ea721e1c2"
 control_room_issue: 273
 packets:
   - "V1-FU-M202-FOLLOWUPS"
@@ -11,8 +11,8 @@ reviews:
   - reviewer_id: "claude-wave-m205-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "d3e4cf02432f1225e8fd1aa8b4b20304be9cbeee"
+    reviewed_sha: "96dc72b8eea298bb013d4e8d1690854ea721e1c2"
   - reviewer_id: "claude-wave-m205-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "d3e4cf02432f1225e8fd1aa8b4b20304be9cbeee"
+    reviewed_sha: "96dc72b8eea298bb013d4e8d1690854ea721e1c2"
