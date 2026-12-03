@@ -1,0 +1,26 @@
+import { test, expect } from "./journey-helpers";
+
+async function openStore(page: Page, slug: string): Promise<void> {
+  await page.goto(`/book/${slug}?tab=store`);
+}
+
+test.describe("journey Z: a sample", () => {
+  test("B1 Sales > Products > New creates a product", async ({ page }) => {
+    await page.goto("/app/commerce/products");
+    await openStore(page, "x");
+  });
+
+  test("B2 a staging-only leg", { tag: "@staging" }, async ({ request }) => {
+    await request.get("/api/ignored");
+  });
+
+  for (const answer of ["Confirm", "Not yet"] as const) {
+    test(`E8${answer === "Confirm" ? "a" : "b"} the customer says paid; ${answer}`, async ({ page }) => {
+      await page.goto(`/app/crm/contacts/${"id"}/overview`);
+    });
+  }
+
+  test("a test with no step id", { tag: ["@ai-on", "@scheduler"] }, async ({ page }) => {
+    await page.goto("/app");
+  });
+});
