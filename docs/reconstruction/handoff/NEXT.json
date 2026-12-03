@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "f81540a4d112ab588559669fe1d519d937f59ed4"
+  "v1_main_sha": "7ecbb2f6faeff3f39bc92e830c7d00f9dcb29222"
  },
  "actions": {
   "claude": {
@@ -19,16 +19,10 @@
      "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
     },
     {
-     "id": "DOCS-P19-LAND",
-     "priority": "P1",
-     "stage": "queued",
-     "next_action": "auto-merge when CI is green at the exact head"
-    },
-    {
-     "id": "HB-PLAN-TRUTH",
-     "priority": "P1",
-     "stage": "claimed",
-     "next_action": "two reviews, then lands with the docs branch"
+     "id": "V1-FU-STATUS-INPUT-GUARD",
+     "priority": "P2",
+     "stage": "red",
+     "next_action": "RED then fix, two reviews, wave"
     }
    ],
    "blocked": []
@@ -471,13 +465,18 @@
     "id": "FU-KTDH-PHONE-SIGHT-AGE",
     "priority": "P3",
     "state": "needed"
+   },
+   {
+    "id": "FU-PLAN-EXTERNAL-ID-EVIDENCE",
+    "priority": "P3",
+    "state": "needed"
    }
   ]
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 18,
-  "follow_ups_todo": 108,
+  "in_flight_open": 17,
+  "follow_ups_todo": 109,
   "owner_open": 7
  }
 }

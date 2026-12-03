@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-03 by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `4fc37c7ed`
-(waves M203 to M216 merged, PRs #410 to #423). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-03 by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `7ecbb2f6f`
+(waves M203 to M216, PRs #410 to #423, and docs wave P19, PR #425, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -27,29 +27,31 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 scripts/agent-memory/roadmap.mjs`, then read `NEXT.md` and `ROADMAP.md`. Edit the ledger on every state change, never
 only this file.**
 
-1. **No Claude wave is in flight.** Merged on 2026-12-02/03: M203 #410 (V1-FU-TAR-ADVISORY), M204 #411
+1. **Merged on 2026-12-02/03:** M203 #410 (V1-FU-TAR-ADVISORY), M204 #411
    (V1-PLAN-TABLE-WEB), M205 #412 (V1-BOOKING-CANCEL-TRUTH, V1-FU-M202-FOLLOWUPS), M206 #413
    (V1-FU-CI-PWSH-PROVISION), M207 #414 (V1-JOURNEY-SPEC-RACES), M208 #415 (V1-JOURNEY-STEP-CENSUS), M209 #416
    (V1-PUBLIC-BOOKING-SERVICE-INFO), M210 #417 (V1-RECURRING-INVOICES-FIX), M211 #418 (V1-CHECKOUT-GETTING-PAID),
    M212 #419 (V1-FU-PIPE-WAVE-RECORD-PER-FILE), M213 #420 (V1-FU-K12-P41-PROBE-RACE), M214 #421
-   (V1-FU-PROOF-HARNESS-WIN-EBUSY), M215 #422 (V1-FU-AUTOPILOT-CONTROL-ROOM, "APCR") and M216 #423
-   (V1-KEY-TOOL-DOMAIN-HIDE, "KTDH", D-399 option (a)). Each has its review record in `.agent-control/waves/` or
-   `wave-reviews.yaml` and its RETURN on #273. #412's queue run failed once on a lock-wait timeout and passed on one
-   re-run after main was merged in; a second timeout is a real defect for R&D (`FU-SLOT-LOCK-WAIT-TIMEOUT`).
+   (V1-FU-PROOF-HARNESS-WIN-EBUSY), M215 #422 (V1-FU-AUTOPILOT-CONTROL-ROOM, "APCR"), M216 #423
+   (V1-KEY-TOOL-DOMAIN-HIDE, "KTDH", D-399 option (a)) and docs wave P19 #425. P19 carried D-322 to D-324 and D-398 to
+   D-400, the R&D records, the ledger and HB-PLAN-TRUTH, reconciled with main; the D-148 row is main's. Each wave
+   has its review record in `.agent-control/waves/` or `wave-reviews.yaml` and its RETURN on #273. #412's queue run
+   failed once on a lock-wait timeout and passed on one re-run after main was merged in; a second timeout is a
+   real defect for R&D (`FU-SLOT-LOCK-WAIT-TIMEOUT`).
 2. **Antigravity (server lane), WIP limit 6 (D-399):** P161, P444, P443 and P441 are reviewed and owe fixes (#273
    7363553508 and 7363650830; P443 and P441 fix on the D-400 basis). IA-012 Packet A owes R7 (private brief on the
    owner's Drive); Packet B waits on A. P106 needs its state said on #273 and main merged in.
-3. **This docs branch (`wave/v1-docs-p19`)** holds D-398 to D-400, the R&D records (`docs/reconstruction/rnd/`), the
-   ledger and the HB-PLAN-TRUTH fix to `status.mjs` (two reviews owed). It is behind main: merging main in conflicts
-   in `scripts/agent-memory/` (lib, next, status and their specs) and the generated handoff files, so it needs a
-   reviewed reconcile before it lands (D-347). Until then `status.mjs` refuses to write from this tree (its
-   HB-PLAN-TRUTH guard) and `V1-STATUS`/`NEXT` read main `dd6fdb05`: treat NEXT.md's "starts next" lists as stale
-   where a packet is already merged (for example KEY-TOOL-DOMAIN-HIDE, W11-WEB-INVENTORY-REFUSALS). Follow-ups whose
-   packets merged are marked `done` in the ledger with the merge as evidence, so NEXT does not offer them again.
-4. **Next for the Claude lane:** land this docs branch (reconcile with main, two reviews of the agent-memory code, then
-   a docs wave); `V1-FU-LEDGER-273` (APCR F1: the ledger fold and the merge-grant readers move to #273, D-399);
-   re-review P161, P444, P443 and P441 as they return; JOURNEYS-GREEN; the follow-ups from M213 to M216 (in the
-   ledger, each needing R&D under D-398 first).
+3. **In flight (Claude):** `V1-FU-STATUS-INPUT-GUARD` on `pkt/V1-FU-STATUS-INPUT-GUARD` covers the #425 review
+   follow-ups:
+   - the HB-PLAN-TRUTH guard also compares the journey census;
+   - the legend explains every `*+partial` reason;
+   - `next.mjs` treats the plan's `external_ids` as known;
+   - the tree/ref compare is CRLF-safe.
+   After it: `FU-PLAN-EXTERNAL-ID-EVIDENCE`, a check that external ids marked done cite commits on main.
+4. **Next for the Claude lane:** `V1-FU-LEDGER-273` (APCR F1: the ledger fold and the merge-grant readers move to
+   #273, D-399); re-review P161, P444, P443 and P441 as they return; JOURNEYS-GREEN (CATALOG-1, SWP-SERVICE-DEPOSIT
+   and TODAY-AGGREGATE went back from done because their journey tests fail); the follow-ups from M213 to M216, each
+   needing R&D under D-398 first.
 5. **Owner's machine:** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
    the owner before anything that touches the server or credentials. The server address is never written on GitHub.
