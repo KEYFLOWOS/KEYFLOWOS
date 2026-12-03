@@ -1,47 +1,49 @@
 /**
- * KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01 default; review KTDH-correctness F3): a memberless, customer-facing turn
- * promises no human follow-up it cannot make.
+ * KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01 default; review KTDH-correctness F3 and Part C): an inbound,
+ * customer-facing conversation promises no human follow-up it cannot make.
  *
  * In v1 `helpdesk_create_ticket`, the memberless hand-off, is in a module v1 hides: a business with no helpdesk rows
  * does not see it, and one with rows sees it read-only, so the write is refused before anything is recorded (on
- * main an inbound hand-off left a pending proposal a human could see). The R&D record's default: where a memberless
- * surface's instructions promise a hand-off the business cannot take, the assistant gives the business's own contact
- * route instead of saying a human will follow up. So, for a business whose sight refuses the hand-off:
- *   - the inbound conversation (ConversationalAIService) prompt names no tool the sight refuses and says no one is
- *     notified, the customer-facing reply carries no follow-up promise and gives the contact route, and a hand-off
- *     the model still names is not run;
- *   - the phone receptionist's menu and instructions are built from the same sight: no helpdesk tool, no
- *     "take a message as a support ticket", no "the team will call back", and the contact route instead.
- * A business that sees the helpdesk module whole (the test seam; no v1 business does) hands off as before.
+ * main an inbound hand-off left a pending proposal a human could see). The R&D record's default: the assistant gives
+ * the business's own contact route instead of saying a human will follow up. So, for a business whose sight refuses
+ * the hand-off, the ConversationalAIService prompt names no tool the sight refuses and says no one is notified; a
+ * sentence of the reply that promises a follow-up is removed and the contact route appended, the rest of the reply
+ * kept (an honest reply, such as a booking confirmation, is left alone); and a hand-off the model still names is not
+ * run. A business that sees the helpdesk module whole (the test seam; no v1 business does) hands off as before.
+ *
+ * The phone receptionist's half is in phone-voice/phone-voice-stream-auth.spec.ts (through the public stream).
  */
 import { describe, it, expect, vi } from 'vitest';
 import { ConversationalAIService } from './conversational-ai.service';
 import { keyToolSightFrom, keyToolSightOf, type KeyToolSight } from './key-tool-sight';
-import { PhoneVoiceService } from '../phone-voice/phone-voice.service';
 
 const BIZ = 'biz_handoff';
 const HANDOFF = 'helpdesk_create_ticket';
 const ROUTE = { phone: '+1 868 555 0100', email: 'hello@handoff.test', website: null };
+const NO_ROUTE = { phone: null, email: null, website: null };
 const quiet = { log: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() };
 
-/** A follow-up a human would have to make: what a turn with no hand-off must not say. */
-const FOLLOW_UP_PROMISE = /get back to you|respond shortly|call (?:you|them) back|follow(?:\s|-)?up with|be in touch|will contact you/i;
+/** The base fallback's promise, and any "the team will get back to you" a model writes. */
+const FOLLOW_UP_PROMISE = /get back to you|respond shortly|call (?:you|them) back|be in touch|will contact you/i;
 
 const NO_HELPDESK_SIGHTS: Array<[string, KeyToolSight]> = [
   ['a business with no helpdesk rows', keyToolSightFrom(BIZ, [], {})],
   ['a business that holds helpdesk rows (read-only in v1)', keyToolSightFrom(BIZ, ['helpdesk'], {})],
 ];
+const V1_SIGHT = NO_HELPDESK_SIGHTS[0][1];
 const SEES_HELPDESK = keyToolSightOf(BIZ, (m) => (m.key === 'helpdesk' ? 'full' : 'off'));
 
-function inboundService(sight: KeyToolSight, modelContent: string) {
+type ModelAction = { action: string; toolName: string; description: string; payload: Record<string, unknown>; confidence: number; requiresConfirmation: boolean };
+const HAND_OFF: ModelAction = { action: 'hand_off', toolName: HANDOFF, description: 'needs a person', payload: { title: 'Needs a person' }, confidence: 0.95, requiresConfirmation: false };
+
+function inboundService(sight: KeyToolSight, route: Record<string, string | null> = ROUTE) {
   const prompts: string[] = [];
   const executeToolDirectly = vi.fn(async () => ({ ok: true }));
   const toolSightFor = vi.fn(async () => sight);
-  const findUnique = vi.fn(async () => ROUTE);
   const svc = Object.assign(Object.create(ConversationalAIService.prototype), {
     logger: quiet,
     MAX_HISTORY: 10,
-    prisma: { client: { business: { findUnique }, whatsAppMessage: { findMany: vi.fn(async () => []) } } },
+    prisma: { client: { business: { findUnique: vi.fn(async () => route) }, whatsAppMessage: { findMany: vi.fn(async () => []) } } },
     events: { emit: vi.fn() },
     flowOrchestrator: { toolSightFor, executeToolDirectly },
     roleEngine: {
@@ -59,10 +61,11 @@ function inboundService(sight: KeyToolSight, modelContent: string) {
     },
     calendarIntel: { findAlternativeSlots: vi.fn(async () => []) },
     aiUsage: {
+      // The model's answer does not parse, so unless a case sets one, the fallback reply is what is sent and stored.
       trackAndComplete: vi.fn(
         async (_b: string, _u: unknown, _k: string, req: { messages: Array<{ role: string; content: string }> }) => {
           prompts.push(req.messages[0].content);
-          return { content: modelContent };
+          return { content: 'not json' };
         },
       ),
     },
@@ -73,31 +76,55 @@ function inboundService(sight: KeyToolSight, modelContent: string) {
   return { svc, prompts, executeToolDirectly, toolSightFor };
 }
 
-const inbound = { businessId: BIZ, channel: 'whatsapp' as const, from: '+18685550199', messageBody: 'I need a person please', messageId: 'm_1' };
-
-/** The model names the hand-off and promises a follow-up; what analyzeMessage would hand back if it parsed that. */
-function withModelHandOff(svc: ConversationalAIService) {
+/**
+ * The model's answer, as analyzeMessage would hand it back if it parsed (its JSON extraction cannot match an
+ * object today): the real analyzeMessage still runs first, so the prompt is the real one.
+ */
+function withModelAnswer(svc: ConversationalAIService, reply: string, actions: ModelAction[] = []) {
   const real = (ConversationalAIService.prototype as unknown as { analyzeMessage: (...a: unknown[]) => Promise<unknown> }).analyzeMessage;
   Object.assign(svc, {
     analyzeMessage: async function (this: unknown, ...args: unknown[]) {
       await real.apply(this, args);
-      return {
-        reply: 'Our team will get back to you shortly.',
-        sentiment: 'neutral',
-        intent: 'general',
-        extractedData: {},
-        actions: [{ action: 'hand_off', toolName: HANDOFF, description: 'needs a person', payload: { title: 'Needs a person' }, confidence: 0.95, requiresConfirmation: false }],
-      };
+      return { reply, sentiment: 'neutral', intent: 'general', extractedData: {}, actions };
     },
   });
 }
 
+const inbound = { businessId: BIZ, channel: 'whatsapp' as const, from: '+18685550199', messageBody: 'I need a person please', messageId: 'm_1' };
+
+/** Honest replies: no follow-up a person would have to make. Left exactly as the model wrote them. */
+const HONEST = [
+  'Our team will see you on Tuesday at 3pm.',
+  'The staff will have your table ready at 7.',
+  'Your booking is confirmed; our team will send a reminder email automatically.',
+  'Please follow up with us at 555-1234 if needed.',
+  'Feel free to be in touch any time at hello@x.com.',
+];
+
+/** Promises of a follow-up nobody will be told to make. Removed, the rest of the reply kept, the route appended. */
+const PROMISES = [
+  'Our team will get back to you shortly.',
+  "We'll contact you soon.",
+  "We'll reach out tomorrow.",
+  "We'll get in touch shortly.",
+  "We'll ring you back.",
+  'We will respond within one business day.',
+  "You'll hear back from us within 24 hours.",
+  'Our manager will call you.',
+  'A technician will call you.',
+  'The owner will reply.',
+  "I've passed your message to the team.",
+  "I've escalated this to our support staff.",
+  'Someone from the team is going to follow up.',
+  'Expect a call from us later today.',
+  'We’ll contact you soon.',
+];
+
 describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no hand-off the business cannot take', () => {
   for (const [label, sight] of NO_HELPDESK_SIGHTS) {
     it(`RED-BEFORE: for ${label}, the prompt names no tool the sight refuses, says no one is notified and gives the contact route`, async () => {
-      const { svc, prompts, toolSightFor } = inboundService(sight, 'not json');
+      const { svc, prompts, toolSightFor } = inboundService(sight);
       await svc.handleInboundMessage({ ...inbound });
-      expect(toolSightFor).toHaveBeenCalledWith(BIZ);
       expect(prompts).toHaveLength(1);
       expect(prompts[0]).not.toContain(HANDOFF);
       expect(prompts[0]).not.toMatch(/hand_off/);
@@ -105,43 +132,86 @@ describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no
       expect(prompts[0]).toMatch(/no one on the team is notified/i);
       expect(prompts[0]).toContain(ROUTE.phone);
       expect(prompts[0]).toContain(ROUTE.email);
+      expect(toolSightFor).toHaveBeenCalledWith(BIZ);
     });
 
-    it(`RED-BEFORE: for ${label}, the reply the customer sees promises no follow-up and gives the contact route`, async () => {
-      // The model's answer does not parse, so the fallback reply is what is sent and stored.
-      const { svc } = inboundService(sight, 'not json');
+    it(`RED-BEFORE: for ${label}, the fallback reply the customer sees promises no follow-up and gives the contact route`, async () => {
+      const { svc } = inboundService(sight);
       const out = await svc.handleInboundMessage({ ...inbound });
       expect(out.reply).not.toMatch(FOLLOW_UP_PROMISE);
       expect(out.reply).toContain(ROUTE.phone);
-      // And a parsed reply that promises one is replaced, as is generateReply's.
-      const parsed = inboundService(sight, 'not json');
-      withModelHandOff(parsed.svc);
-      const promised = await parsed.svc.handleInboundMessage({ ...inbound });
-      expect(promised.reply).not.toMatch(FOLLOW_UP_PROMISE);
-      expect(promised.reply).toContain(ROUTE.email);
-      const replyOnly = inboundService(sight, 'not json');
-      expect(await replyOnly.svc.generateReply({ ...inbound })).not.toMatch(FOLLOW_UP_PROMISE);
+      const replyOnly = inboundService(sight);
+      const generated = await replyOnly.svc.generateReply({ ...inbound });
+      expect(generated).not.toMatch(FOLLOW_UP_PROMISE);
+      expect(generated).toContain(ROUTE.email);
     });
 
     it(`RED-BEFORE: for ${label}, a hand-off the model still names is not run and is left for a human`, async () => {
-      const { svc, executeToolDirectly } = inboundService(sight, 'not json');
-      withModelHandOff(svc);
+      const { svc, executeToolDirectly } = inboundService(sight);
+      withModelAnswer(svc, 'Thanks, noted.', [HAND_OFF]);
       const out = await svc.handleInboundMessage({ ...inbound });
       expect(executeToolDirectly).not.toHaveBeenCalled();
       expect(out.actions).toEqual([expect.objectContaining({ toolName: HANDOFF, requiresConfirmation: true })]);
     });
   }
 
-  it('CONTROL: a business that sees the helpdesk module hands off as before: named in the prompt, run on the inbound surface, its reply unchanged', async () => {
-    const plain = inboundService(SEES_HELPDESK, 'not json');
+  it('RED-BEFORE: for a business whose row holds no phone, email or website, the prompt and the reply point to its other channels, not to a follow-up', async () => {
+    const { svc, prompts } = inboundService(V1_SIGHT, NO_ROUTE);
+    const out = await svc.handleInboundMessage({ ...inbound });
+    expect(prompts[0]).toMatch(/no one on the team is notified/i);
+    expect(prompts[0]).toMatch(/another of the business's channels/i);
+    expect(prompts[0]).not.toMatch(/\b(?:call|email|visit) (?:null|undefined)\b/);
+    expect(out.reply).not.toMatch(FOLLOW_UP_PROMISE);
+    expect(out.reply).toMatch(/another of our channels/i);
+    expect(out.reply).not.toMatch(/usual phone/i);
+  });
+
+  describe('the reply, sentence by sentence (v1: no business can take the hand-off)', () => {
+    for (const sentence of HONEST) {
+      it(`CONTROL: an honest reply is left exactly as written: "${sentence}"`, async () => {
+        const { svc } = inboundService(V1_SIGHT);
+        const reply = `Thanks for your message. ${sentence}`;
+        withModelAnswer(svc, reply);
+        expect((await svc.handleInboundMessage({ ...inbound })).reply).toBe(reply);
+      });
+    }
+
+    for (const sentence of PROMISES) {
+      it(`RED-BEFORE: the promising sentence is removed, the rest kept and the contact route appended: "${sentence}"`, async () => {
+        const { svc } = inboundService(V1_SIGHT);
+        withModelAnswer(svc, `Thanks for asking about our prices. ${sentence} Have a great day!`);
+        const out = (await svc.handleInboundMessage({ ...inbound })).reply;
+        expect(out).not.toContain(sentence);
+        expect(out).toContain('Thanks for asking about our prices.');
+        expect(out).toContain('Have a great day!');
+        expect(out).toContain(ROUTE.phone);
+      });
+    }
+
+    it('RED-BEFORE: a reply that is nothing but a promise becomes the contact route; with no route, the other channels', async () => {
+      const { svc } = inboundService(V1_SIGHT);
+      withModelAnswer(svc, "We'll get back to you soon.");
+      const out = (await svc.handleInboundMessage({ ...inbound })).reply;
+      expect(out).not.toMatch(FOLLOW_UP_PROMISE);
+      expect(out).toContain(ROUTE.email);
+      const bare = inboundService(V1_SIGHT, NO_ROUTE);
+      withModelAnswer(bare.svc, "We'll get back to you soon.");
+      const none = (await bare.svc.handleInboundMessage({ ...inbound })).reply;
+      expect(none).not.toMatch(FOLLOW_UP_PROMISE);
+      expect(none).toMatch(/another of our channels/i);
+    });
+  });
+
+  it('CONTROL: a business that sees the helpdesk module hands off as before: named in the prompt, run on the inbound surface, its replies unchanged', async () => {
+    const plain = inboundService(SEES_HELPDESK);
     const fallback = await plain.svc.handleInboundMessage({ ...inbound });
     expect(plain.prompts[0]).toContain(HANDOFF);
     expect(plain.prompts[0]).toMatch(/hand_off/);
     expect(plain.prompts[0]).not.toMatch(/no one on the team is notified/i);
     expect(fallback.reply).toMatch(/will respond shortly/);
 
-    const { svc, executeToolDirectly } = inboundService(SEES_HELPDESK, 'not json');
-    withModelHandOff(svc);
+    const { svc, executeToolDirectly } = inboundService(SEES_HELPDESK);
+    withModelAnswer(svc, 'Our team will get back to you shortly.', [HAND_OFF]);
     const out = await svc.handleInboundMessage({ ...inbound });
     expect(executeToolDirectly).toHaveBeenCalledTimes(1);
     expect(executeToolDirectly).toHaveBeenCalledWith(
@@ -149,76 +219,23 @@ describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no
       HANDOFF,
       { title: 'Needs a person' },
       undefined,
-      expect.objectContaining({ surface: 'INBOUND_CONVERSATION', toolSight: SEES_HELPDESK }),
+      expect.objectContaining({ surface: 'INBOUND_CONVERSATION' }),
     );
     expect(out.actions[0].requiresConfirmation).toBe(false);
     expect(out.reply).toBe('Our team will get back to you shortly.');
   });
-});
 
-type ReceptionistSession = { instructions: string; tools: Array<{ name: string }> };
-type VoiceGate = (b: string, n: string, a: Record<string, unknown>, c: unknown) => Promise<unknown>;
-
-function phoneService(sight: KeyToolSight) {
-  const toolSightFor = vi.fn(async () => sight);
-  const executeToolByName = vi.fn(async () => ({ ok: true }));
-  const svc = Object.assign(Object.create(PhoneVoiceService.prototype), {
-    logger: quiet,
-    flow: { toolSightFor, executeToolByName },
-    prisma: {
-      client: {
-        businessBlueprint: { findUnique: vi.fn(async () => ({ identity: { name: 'Handoff Dental' }, operatingModel: {} })) },
-        business: { findUnique: vi.fn(async () => ROUTE) },
-      },
-    },
-  }) as PhoneVoiceService;
-  const session = () =>
-    (svc as unknown as { receptionistSession: (b: string) => Promise<ReceptionistSession & { ctx: Record<string, unknown> }> }).receptionistSession(BIZ);
-  return { svc, session, toolSightFor, executeToolByName };
-}
-
-describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): the phone receptionist offers and promises only what the sight admits', () => {
-  for (const [label, sight] of NO_HELPDESK_SIGHTS) {
-    it(`RED-BEFORE: for ${label}, the menu and the instructions name no hand-off and promise no call-back; they give the contact route`, async () => {
-      const { session, toolSightFor } = phoneService(sight);
-      const s = await session();
-      expect(toolSightFor).toHaveBeenCalledWith(BIZ);
-      expect(s.tools.map((t) => t.name)).toEqual(['calendar_check_conflicts', 'bookings_create_booking']);
-      expect(s.instructions).not.toContain(HANDOFF);
-      expect(s.instructions).not.toMatch(/support ticket|take a detailed message/i);
-      expect(s.instructions).not.toMatch(/will have the team call back/i);
-      expect(s.instructions).toContain(ROUTE.phone);
-      expect(s.instructions).toMatch(/Handoff Dental/);
-    });
-
-    it(`RED-BEFORE: for ${label}, a refused booking tells the model to give the contact route, not a call-back`, async () => {
-      const { svc, session, executeToolByName } = phoneService(sight);
-      const s = await session();
-      const out = (await (svc as unknown as { dispatchVoiceTool: VoiceGate }).dispatchVoiceTool(
-        BIZ,
-        'bookings_create_booking',
-        { contactName: 'Ada', start: '2026-03-01T10:00:00Z' },
-        { callSid: 'CA_1', ...s.ctx },
-      )) as { error?: string };
-      expect(executeToolByName).not.toHaveBeenCalled();
-      expect(out.error).toMatch(/nothing was done/i);
-      expect(out.error).not.toMatch(FOLLOW_UP_PROMISE);
-      expect(out.error).toContain(ROUTE.phone);
-    });
-  }
-
-  it('CONTROL: a business that sees the helpdesk module keeps the hand-off on the menu and the instructions as before', async () => {
-    const { svc, session } = phoneService(SEES_HELPDESK);
-    const s = await session();
-    expect(s.tools.map((t) => t.name)).toEqual(['calendar_check_conflicts', 'bookings_create_booking', HANDOFF]);
-    expect(s.instructions).toMatch(/take a detailed message as a support ticket/);
-    expect(s.instructions).toMatch(/If you cannot help with something, say you will have the team call back\./);
-    const out = (await (svc as unknown as { dispatchVoiceTool: VoiceGate }).dispatchVoiceTool(
+  it('RED-BEFORE (the seam): the hand-off is dispatched with the sight the turn resolved, read once', async () => {
+    const { svc, executeToolDirectly, toolSightFor } = inboundService(SEES_HELPDESK);
+    withModelAnswer(svc, 'Thanks, noted.', [HAND_OFF]);
+    await svc.handleInboundMessage({ ...inbound });
+    expect(executeToolDirectly).toHaveBeenCalledWith(
       BIZ,
-      'bookings_create_booking',
-      { contactName: 'Ada', start: '2026-03-01T10:00:00Z' },
-      { callSid: 'CA_1', ...s.ctx },
-    )) as { error?: string };
-    expect(out.error).toMatch(/Tell the caller the team will call them back to arrange a time\./);
+      HANDOFF,
+      { title: 'Needs a person' },
+      undefined,
+      expect.objectContaining({ surface: 'INBOUND_CONVERSATION', toolSight: SEES_HELPDESK }),
+    );
+    expect(toolSightFor).toHaveBeenCalledTimes(1);
   });
 });
