@@ -226,8 +226,8 @@ export function withoutFollowUpPromises(reply: string, route: BusinessContactRou
     const before = out.length === 0 || out[out.length - 1].trim() === '';
     if (before && i + 1 < edited.length && edited[i + 1] !== null && edited[i + 1]!.trim() === '') i++;
   }
-  while (out.length > 0 && out[0].trim() === '') out.shift();
-  const text = out.join('\n').trimEnd();
+  const first = out.findIndex((line) => line.trim() !== '');
+  const text = (first < 0 ? [] : out.slice(first)).join('\n').trimEnd();
   const next = inboundNoHandoffNextStep(route);
   return text ? `${text}${eol}${eol}${next}` : next;
 }
