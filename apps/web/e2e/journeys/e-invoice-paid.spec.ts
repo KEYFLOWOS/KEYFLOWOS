@@ -410,10 +410,15 @@ test.describe("journey E: invoice and get paid", () => {
 
       await test.step("the invoice list's cards and rows say USD, never TTD", async () => {
         await page.goto("/app/commerce/invoices");
-        await settle(page, 1_500);
-        const text = await page.locator("main").first().innerText();
+        // Read once the list has loaded, not 1.5 s after goto (JOURNEY-SPEC-RACES: under load the list had not loaded
+        // yet). Loaded means the seeded invoice's row is shown and the list's reads are done; then one read, so a TTD
+        // card or a TTD placeholder still on the loaded list fails (a retrying negative would absorb it).
+        const main = page.locator("main").first();
+        await expect(main.getByText(invoice!.invoiceNumber).first(), "the invoice list shows the new invoice").toBeVisible();
+        await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
+        const text = await main.innerText();
         expect.soft(text.match(/\bTTD\b|TT\$/g) ?? [], "TTD on a USD business's invoice list").toEqual([]);
-        expect(text).toMatch(/USD|US\$/);
+        expect(text, "the invoice list names USD").toMatch(/USD|US\$/);
       });
 
       await test.step("the invoice page and the customer's page say USD", async () => {
