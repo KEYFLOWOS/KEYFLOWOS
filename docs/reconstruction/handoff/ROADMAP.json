@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-03",
-  "v1_main_sha": "cbed414a7edad7230500be201e472679ada60d86",
+  "v1_main_sha": "a67fd012c4fbcde3c7d35523ab79441b7fee5816",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it."
  },
  "speed": {

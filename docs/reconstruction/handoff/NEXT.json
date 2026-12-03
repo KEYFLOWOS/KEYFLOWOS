@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "cbed414a7edad7230500be201e472679ada60d86"
+  "v1_main_sha": "a67fd012c4fbcde3c7d35523ab79441b7fee5816"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), VAT-BASICS web (E4), CLAIM-LOOP web (H3), SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); owner questions OQ-N-01 to OQ-N-05; then add e2e-live to the gating verdict"
+     "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); owner questions OQ-N-01 to OQ-N-05; then add e2e-live to the gating verdict"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
@@ -149,7 +149,7 @@
     "blocks": [
      "BOOKING-DEPOSIT-ISSUED"
     ],
-    "default": "yes: issued (SENT) in the public booking path only"
+    "default": "yes: issued (SENT) in the public booking path only, under the existing public booking rate limits and with no new notification"
    },
    {
     "id": "OQ-N-03",
@@ -157,6 +157,15 @@
      "QUICK-SALE-WEB"
     ],
     "default": "yes: the same seed; the new-business case stays pinned in a web unit test"
+   },
+   {
+    "id": "OQ-N-05",
+    "blocks": [
+     "VAT-BASICS",
+     "BOOKING-DEPOSIT-ISSUED",
+     "SWP-STORE-FRAME"
+    ],
+    "default": "yes for E4, F4 and G9: each named in its commit and covered by both reviews; K3 only if the accepted stream request carries the typed text, named separately"
    },
    {
     "id": "OQ-R0-BOUND-SUITE-EDITS",
@@ -178,7 +187,6 @@
   "on_default": [
    "OQ-AI-SPEND-SCOPE",
    "OQ-N-04",
-   "OQ-N-05",
    "OQ-PROOF-MUTATED-TIMEOUT",
    "OQ-SAFE-MODE-WITH-KEY-DISABLED",
    "OQ-STORE-STOCK-COUNT"
