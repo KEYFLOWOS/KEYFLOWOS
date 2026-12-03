@@ -141,7 +141,7 @@ function orderItemsOf(raw: unknown): CartItem[] {
 
 /** SWP-BOOKING-SLOTS (round 5): a restored record's payment method, only one the storefront offers. */
 function paymentMethodOf(raw: unknown): PaymentMethod | undefined {
-  return raw === "wipay" || raw === "paypal" || raw === "cash" ? raw : undefined;
+  return raw === "wipay" || raw === "paypal" || raw === "bank_transfer" || raw === "cash" ? raw : undefined;
 }
 
 /** The bookings a pending checkout record keeps: never a token link (SEC-W9WCN-1). */
@@ -874,12 +874,17 @@ function PublicBookingPageInner() {
     lastName: string;
     email: string;
     phone: string;
-    paymentMethod: PaymentMethod;
+    paymentMethod: PaymentMethod | null;
     deliveryAddress: DeliveryAddress | null;
     shippingZoneId: string | null;
     termsAccepted: boolean;
   }) => {
     if (!business) return;
+    // CHECKOUT-GETTING-PAID (OQ-JRN-03, recommended default): with every method off an order cannot be placed (the
+    // checkout keeps Place Order disabled; this is the guard behind it). A booking can, with no method.
+    if (data.paymentMethod === null && cart.some((c) => !c.requiresBooking)) {
+      throw new Error("This business is not taking online payment yet.");
+    }
 
     // SWP-BOOKING-SLOTS (SEC-M2): every service row books the instant the public slots route offered. A row without
     // one is refused before anything is booked, never read as a wall time on the visitor's clock.
@@ -934,6 +939,11 @@ function PublicBookingPageInner() {
               location: trimmedLocation,
               locationPlaceId: trimmedLocation ? bd.locationPlaceId ?? undefined : undefined,
               locationLatLng: trimmedLocation ? bd.locationLatLng ?? undefined : undefined,
+              // CHECKOUT-GETTING-PAID (FU-L-061): an offline method the customer chose (Cash or Bank transfer) is
+              // sent, so the server checks it against Settings > Getting paid (400 PAYMENT_METHOD_NOT_OFFERED when
+              // the business does not take it). A provider method is not sent here, as before: the booking's
+              // invoice pay link takes that payment (D-244).
+              paymentMethod: data.paymentMethod === "cash" ? "CASH" : data.paymentMethod === "bank_transfer" ? "BANK_TRANSFER" : undefined,
             },
           });
 
@@ -987,8 +997,11 @@ function PublicBookingPageInner() {
       const paymentMethodMap: Record<PaymentMethod, string> = {
         wipay: "WIPAY",
         paypal: "PAYPAL",
+        bank_transfer: "BANK_TRANSFER",
         cash: "CASH",
       };
+      // Guarded above: an order always names a method.
+      const orderMethod: PaymentMethod = data.paymentMethod ?? "cash";
 
       const orderPayload = {
         items: nonBookingItems.map((c) => ({ productId: c.id, quantity: c.quantity })),
@@ -1004,19 +1017,19 @@ function PublicBookingPageInner() {
               address: data.deliveryAddress,
             }
           : undefined,
-        paymentMethod: paymentMethodMap[data.paymentMethod],
+        paymentMethod: paymentMethodMap[orderMethod],
         returnUrl: typeof window !== "undefined" ? window.location.href : undefined,
       };
 
       storeOrder = await submitStoreOrder(orderPayload);
-      const handled = handleStoreOrderResult(storeOrder, bookingRefs, data.paymentMethod, data.shippingZoneId, orderPayload, computedServiceDetails, reuseKey);
+      const handled = handleStoreOrderResult(storeOrder, bookingRefs, orderMethod, data.shippingZoneId, orderPayload, computedServiceDetails, reuseKey);
       if (handled) return;
       // The order is placed: the next checkout gets its own key.
       checkoutKeyring.reset();
     } else {
       setConfirmedOrderItems([...cart]);
       setConfirmedOrderTotal(cartTotal);
-      setConfirmedPaymentMethod(data.paymentMethod);
+      setConfirmedPaymentMethod(data.paymentMethod ?? undefined);
       setConfirmedOrderNumber(null);
       setConfirmedOrderId(null);
       setConfirmedEstimatedDelivery(null);
@@ -1190,6 +1203,7 @@ function PublicBookingPageInner() {
           orderTotal={confirmedOrderTotal}
           orderCurrency={cartCurrency}
           paymentMethod={confirmedPaymentMethod}
+          bankTransfer={business?.gettingPaid?.bankTransfer ?? null}
           orderNumber={confirmedOrderNumber}
           orderId={confirmedOrderId}
           estimatedDelivery={confirmedEstimatedDelivery}

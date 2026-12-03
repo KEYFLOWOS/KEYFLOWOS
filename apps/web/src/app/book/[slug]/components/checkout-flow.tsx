@@ -46,6 +46,7 @@ import {
   saveCheckoutDetails,
 } from "./utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { PublicGettingPaid } from "@keyflow/shared";
 import { formatDepositDue, serviceBookingInfoById } from "./service-booking-info";
 
 type Props = {
@@ -68,7 +69,8 @@ type Props = {
     lastName: string;
     email: string;
     phone: string;
-    paymentMethod: PaymentMethod;
+    /** Null only when nothing is offered and none is needed (a booking with every method off, OQ-JRN-03). */
+    paymentMethod: PaymentMethod | null;
     deliveryAddress: DeliveryAddress | null;
     shippingZoneId: string | null;
     termsAccepted: boolean;
@@ -85,13 +87,48 @@ type Props = {
   serviceBookingInfo?: ServiceBookingInfo[];
 };
 
-const paymentMethods: { id: PaymentMethod; name: string; description: string; icon: typeof CreditCard }[] = [
+type OfferedPaymentMethod = { id: PaymentMethod; name: string; description: string; icon: typeof CreditCard };
+
+const GATEWAY_METHODS: OfferedPaymentMethod[] = [
   { id: "wipay", name: "WiPay", description: "Pay with credit/debit card via WiPay", icon: CreditCard },
   { id: "paypal", name: "PayPal", description: "Pay with your PayPal account", icon: CreditCard },
-  { id: "cash", name: "Cash / Manual Payment", description: "Pay in person or arrange payment with the business", icon: CreditCard },
 ];
+const CASH_METHOD: OfferedPaymentMethod = { id: "cash", name: "Cash / Manual Payment", description: "Pay in person or arrange payment with the business", icon: CreditCard };
 
 /**
+ * OQ-JRN-03 (every method off): what the Payment step says, and whether the cart can be placed with no method. An order
+ * cannot be placed; a booking whose service needs a deposit cannot either (the server refuses it, CGP CR-2; the text
+ * is the server's own); a booking with no deposit is placed and the business sends its invoice (D-244).
+ */
+export function nothingOfferedNotice(hasOrderLines: boolean, hasDepositDue: boolean): { text: string; placeable: boolean } {
+  if (hasOrderLines) {
+    return { text: "This business is not taking online payment yet. Contact the business to place this order.", placeable: false };
+  }
+  if (hasDepositDue) {
+    return { text: "This service needs a deposit and this business is not taking payment online yet: contact the business to book it.", placeable: false };
+  }
+  return { text: "No payment is taken now: the business will send you an invoice for this booking.", placeable: true };
+}
+
+/**
+ * The Payment step's Place Order rule for the payment method: the gateway answer is in, and either a method is chosen
+ * or every method is off and the cart can still be placed with none (nothingOfferedNotice: a booking with no deposit).
+ */
+export function paymentMethodReady(state: {
+  pending: boolean;
+  selectedPayment: PaymentMethod | null;
+  nothingOffered: boolean;
+  hasOrderLines: boolean;
+  hasDepositDue: boolean;
+}): boolean {
+  if (state.pending) return false;
+  if (state.selectedPayment !== null) return true;
+  return state.nothingOffered && nothingOfferedNotice(state.hasOrderLines, state.hasDepositDue).placeable;
+}
+
+/**
+ * The payment methods this checkout offers, in order: WiPay, PayPal, Bank transfer, Cash.
+ *
  * D-69 (trial-N recheck G6PUB-RC1-1): WiPay takes TTD only, until its currency
  * parameter is verified from its docs. The server refuses a WiPay checkout of
  * any other currency (400), so WiPay is offered only for a TTD cart.
@@ -102,23 +139,36 @@ const paymentMethods: { id: PaymentMethod; name: string; description: string; ic
  * answers, or when it cannot, WiPay is not offered, so it is never the silent
  * default of a checkout the server would refuse.
  *
- * W10-PAYPAL-CURRENCY review (PPC-REV-02; owner ruling D-106): PayPal is not
- * offered once that answer leaves it out (a currency PayPal does not support,
- * such as TTD, or a store with no PayPal configured); it was listed for every
- * cart, as the default of a TTD cart with no WiPay.
- *
+ * W10-PAYPAL-CURRENCY review (PPC-REV-02; owner ruling D-106) and
  * W11-STOREFRONT-PAYPAL-LIST (F-21, sweep BUG-037; D-106, D-138): PayPal, like
- * WiPay, is offered only from the server's answer. Until it answers, or when it
- * cannot, PayPal is not listed and is never the default (it was, for a non-TTD
- * cart, so a store with no PayPal of its own offered a method that cannot pay).
- * Once the answer carries PayPal it is listed, and becomes the default of a
- * customer who has not chosen yet; a customer who chose cash stays on cash.
- * Cash is always offered.
+ * WiPay, is offered only from the server's answer.
+ *
+ * CHECKOUT-GETTING-PAID (FU-L-061, RND-D-V1-JOURNEYS section 3.1; D-18, D-388): Cash and Bank transfer follow
+ * Settings > Getting paid, as the public business read answers it (Business.gettingPaid, @keyflow/shared
+ * publicGettingPaid), so they are known before the gateway answer. "Cash is always offered" was a packet decision no
+ * ruling made: Cash is offered unless the owner turned it off, and for a business that never saved Getting paid (owner
+ * question OQ-JRN-03, recommended default); Bank transfer is offered when it is on with its bank details, which the
+ * option shows. The server refuses a method Getting paid does not offer (400 PAYMENT_METHOD_NOT_OFFERED).
  */
-function paymentMethodsFor(currency: string, gateways: StorefrontGateways | null) {
+export function paymentMethodsFor(
+  currency: string,
+  gateways: StorefrontGateways | null,
+  gettingPaid: PublicGettingPaid | null | undefined,
+): OfferedPaymentMethod[] {
   const takesWipay = gateways?.wipay === true && (currency ?? "").trim().toUpperCase() === "TTD";
   const takesPaypal = gateways?.paypal === true;
-  return paymentMethods.filter((pm) => (pm.id !== "wipay" || takesWipay) && (pm.id !== "paypal" || takesPaypal));
+  const methods = GATEWAY_METHODS.filter((pm) => (pm.id !== "wipay" || takesWipay) && (pm.id !== "paypal" || takesPaypal));
+  const bank = gettingPaid?.bankTransfer ?? null;
+  if (bank) {
+    methods.push({
+      id: "bank_transfer",
+      name: "Bank transfer",
+      description: `Pay into ${bank.bankName}, account ${bank.bankAccountNumber}`,
+      icon: CreditCard,
+    });
+  }
+  if (gettingPaid?.cash !== false) methods.push(CASH_METHOD);
+  return methods;
 }
 
 /** SWP-BOOKING-SLOTS: what a schedule row asks the public slots route: the service, date and staff member chosen. */
@@ -188,10 +238,11 @@ export function useSlotAnswers(businessId: string, timeZone: string | null | und
 export type StorefrontGateways = { wipay: boolean; paypal: boolean };
 
 /**
- * The storefront's gateway list for this currency, as the server answers it:
- * null until it does, or when it cannot (a failed read, or no list).
+ * The storefront's gateway list for this currency, as the server answers it, and whether it has answered:
+ * `settled` is false while the read for this slug and currency is pending; `gateways` is null until it answers, or
+ * when it cannot (a failed read, or no list).
  */
-export function useStorefrontGateways(slug: string, currency: string): StorefrontGateways | null {
+export function useStorefrontGatewayAnswer(slug: string, currency: string): { settled: boolean; gateways: StorefrontGateways | null } {
   const code = (currency ?? "").trim().toUpperCase();
   const key = `${slug}|${code}`;
   const [answer, setAnswer] = useState<{ key: string; gateways: StorefrontGateways | null } | null>(null);
@@ -212,7 +263,17 @@ export function useStorefrontGateways(slug: string, currency: string): Storefron
       cancelled = true;
     };
   }, [slug, code, key]);
-  return answer?.key === key ? answer.gateways : null;
+  // A page with no slug never reads the list: nothing to wait for.
+  if (!slug) return { settled: true, gateways: null };
+  return answer?.key === key ? { settled: true, gateways: answer.gateways } : { settled: false, gateways: null };
+}
+
+/**
+ * The storefront's gateway list for this currency, as the server answers it:
+ * null until it does, or when it cannot (a failed read, or no list).
+ */
+export function useStorefrontGateways(slug: string, currency: string): StorefrontGateways | null {
+  return useStorefrontGatewayAnswer(slug, currency).gateways;
 }
 
 export function CheckoutFlow({
@@ -253,15 +314,37 @@ export function CheckoutFlow({
   });
 
   const [selectedShippingZone, setSelectedShippingZone] = useState<string | null>(null);
-  const storefrontGateways = useStorefrontGateways(business.slug, cartCurrency);
-  const offeredPaymentMethods = paymentMethodsFor(cartCurrency, storefrontGateways);
-  // Null until the customer picks one: the first offered method is the default, re-read once the server answers.
+  const gatewayAnswer = useStorefrontGatewayAnswer(business.slug, cartCurrency);
+  const storefrontGateways = gatewayAnswer.gateways;
+  const offeredPaymentMethods = paymentMethodsFor(cartCurrency, storefrontGateways, business.gettingPaid);
+  /**
+   * FU-L-011 (RND-F-PIPELINE, folded into CHECKOUT-GETTING-PAID; WCAG 2.2 3.2.2, 4.1.3): while the gateway answer is
+   * pending no method is selected, "Checking payment options" is announced and Place Order waits. The answer selects
+   * the first offered method once (the effect below records it as the selection), so a later answer never changes a
+   * selection the customer has seen. It was "the first offered", recomputed when the answer arrived: Cash, then PayPal.
+   */
+  const paymentOptionsPending = !gatewayAnswer.settled;
   const [chosenPayment, setSelectedPayment] = useState<PaymentMethod | null>(null);
+  const firstOfferedId = offeredPaymentMethods[0]?.id ?? null;
+  useEffect(() => {
+    if (paymentOptionsPending || chosenPayment !== null || firstOfferedId === null) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- records the default once the payment options are known (FU-L-011)
+    setSelectedPayment(firstOfferedId);
+  }, [paymentOptionsPending, chosenPayment, firstOfferedId]);
   // A method this cart is not offered (WiPay for a non-TTD cart, or for a business without WiPay; PayPal unless the
-  // server's list carries it, D-106, D-138: not while the list is pending or failed) is never the one sent.
-  const selectedPayment: PaymentMethod = chosenPayment && offeredPaymentMethods.some((pm) => pm.id === chosenPayment)
+  // server's list carries it, D-106, D-138: not while the list is pending or failed; Cash or Bank transfer unless
+  // Getting paid offers it) is never the one sent.
+  const selectedPayment: PaymentMethod | null = chosenPayment && offeredPaymentMethods.some((pm) => pm.id === chosenPayment)
     ? chosenPayment
-    : offeredPaymentMethods[0].id;
+    : paymentOptionsPending
+      ? null
+      : firstOfferedId;
+  /**
+   * OQ-JRN-03 (recommended default), every method off: an order cannot be placed (the business is not taking online
+   * payment yet); a booking can, with no method, and the business sends its invoice (D-244's pay link).
+   */
+  const nothingOffered = !paymentOptionsPending && offeredPaymentMethods.length === 0;
+  const hasOrderLines = cart.some((c) => !c.requiresBooking);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [showRefundPolicy, setShowRefundPolicy] = useState(false);
 
@@ -386,6 +469,10 @@ export function CheckoutFlow({
     }
     return [...byCurrency.entries()].map(([currency, minor]) => ({ currency, label: formatDepositDue(minor, currency) }));
   })();
+  // M211 merge (MERGE-1): every method off and a deposit due: the server refuses the booking (CGP CR-2), so the page
+  // says so before Place Order (the summary notice here) and paymentMethodReady keeps Place Order disabled.
+  const hasDepositDue = depositDueLines.length > 0;
+  const depositBlocked = nothingOffered && !hasOrderLines && hasDepositDue;
 
   const canProceedStep = (() => {
     const stepKey = checkoutSteps[checkoutStep]?.key;
@@ -407,7 +494,13 @@ export function CheckoutFlow({
     }
     if (stepKey === "payment") {
       // A refused order forgets the rows' times (COR-2): it is placed again only once each row has a fresh one.
-      return termsAccepted && allRowsScheduled;
+      return termsAccepted && allRowsScheduled && paymentMethodReady({
+        pending: paymentOptionsPending,
+        selectedPayment,
+        nothingOffered,
+        hasOrderLines,
+        hasDepositDue,
+      });
     }
     return true;
   })();
@@ -582,6 +675,9 @@ export function CheckoutFlow({
               {depositDueLines.map((d) => (
                 <p key={d.currency} className="text-[11px] text-gray-600 tabular-nums">Deposit due now: {d.label}</p>
               ))}
+              {depositBlocked && (
+                <p className="text-[11px] text-gray-600">{nothingOfferedNotice(false, true).text}</p>
+              )}
             </div>
           </div>
         )}
@@ -1191,17 +1287,26 @@ export function CheckoutFlow({
                 style={{ background: "linear-gradient(135deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.01) 100%)" }}
               >
                 <div className="px-5 py-3 border-b border-gray-200">
-                  <div className="text-[10px] uppercase tracking-widest text-gray-400 font-medium flex items-center gap-1.5">
+                  <div id="checkout-payment-method-label" className="text-[10px] uppercase tracking-widest text-gray-400 font-medium flex items-center gap-1.5">
                     <CreditCard className="w-3 h-3" /> Payment Method
                   </div>
                 </div>
-                <div className="p-5 space-y-2">
+                <div className="p-5 space-y-2" role="group" aria-labelledby="checkout-payment-method-label">
+                  {paymentOptionsPending && (
+                    <p role="status" aria-live="polite" className="flex items-center gap-2 text-xs text-gray-500">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> Checking payment options…
+                    </p>
+                  )}
+                  {nothingOffered && (
+                    <p className="text-xs text-gray-600">{nothingOfferedNotice(hasOrderLines, hasDepositDue).text}</p>
+                  )}
                   {offeredPaymentMethods.map((pm) => {
                     const isSelected = selectedPayment === pm.id;
                     return (
                       <button
                         key={pm.id}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => setSelectedPayment(pm.id)}
                         className="w-full flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-all duration-200 min-h-[44px]"
                         style={{
@@ -1228,6 +1333,20 @@ export function CheckoutFlow({
                       </button>
                     );
                   })}
+                  {selectedPayment === "bank_transfer" && business.gettingPaid?.bankTransfer && (
+                    <dl className="rounded-xl border border-gray-200 px-4 py-3 text-xs text-gray-600 space-y-1">
+                      <div className="flex justify-between gap-3"><dt className="text-gray-400">Bank</dt><dd>{business.gettingPaid.bankTransfer.bankName}</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-gray-400">Account</dt><dd className="font-mono">{business.gettingPaid.bankTransfer.bankAccountNumber}</dd></div>
+                      {business.gettingPaid.bankTransfer.bankRoutingNumber && (
+                        <div className="flex justify-between gap-3"><dt className="text-gray-400">Routing</dt><dd className="font-mono">{business.gettingPaid.bankTransfer.bankRoutingNumber}</dd></div>
+                      )}
+                      {business.gettingPaid.bankTransfer.bankBranch && (
+                        <div className="flex justify-between gap-3"><dt className="text-gray-400">Branch</dt><dd>{business.gettingPaid.bankTransfer.bankBranch}</dd></div>
+                      )}
+                      {business.gettingPaid.bankTransfer.bankInstructions && <p className="text-gray-500">{business.gettingPaid.bankTransfer.bankInstructions}</p>}
+                      <p className="text-gray-500">Use your order or booking reference, shown once you place it.</p>
+                    </dl>
+                  )}
                 </div>
               </div>
 

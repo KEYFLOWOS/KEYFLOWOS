@@ -38,8 +38,13 @@ import {
   statusEditMayTransition,
 } from '../marketplace/fulfillment-routing.service';
 import { appendOrderTimeline, recordOrderRefundedTotal, setOrderMetadataKeyOnce } from '../marketplace/order-metadata';
+import { OFFLINE_CHECKOUT_METHODS } from '@keyflow/shared';
 import {
+  anyCheckoutMethodOffered,
+  isOfflineCheckoutMethod,
   normalizeStorefrontMethod,
+  nothingOfferedRefusal,
+  offlineMethodRefusal,
   storePaypalCredentials,
   storeStripeCredentials,
   storefrontMethodNotOffered,
@@ -161,8 +166,11 @@ export class CheckoutInFlightException extends ConflictException {
   }
 }
 
-/** V1-33: storefront orders paid outside a provider, completed by an operator. */
-const OFFLINE_PAYMENT_METHODS = new Set(['CASH', 'MANUAL']);
+/**
+ * V1-33: storefront orders paid outside a provider, completed by an operator. CHECKOUT-GETTING-PAID (FU-L-061): bank
+ * transfer is one (D-18; @keyflow/shared OFFLINE_CHECKOUT_METHODS), recorded the same way once the money arrives.
+ */
+const OFFLINE_PAYMENT_METHODS = new Set(OFFLINE_CHECKOUT_METHODS);
 
 /**
  * V1-33 review (V33-CR-3): order statuses that are fulfilment progress past
@@ -795,6 +803,35 @@ export class StoreOrderService {
     // 400 body as createStorePayment's (paypalCurrencyRefusal).
     if (method === 'PAYPAL' && !paypalTakesCurrency(totals.currency)) {
       throw new BadRequestException(paypalCurrencyRefusal(totals.currency, 'order'));
+    }
+
+    // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1; D-18, D-388): CASH and MANUAL only where Settings >
+    // Getting paid offers cash, BANK_TRANSFER only where it offers bank transfer (offlineMethodRefusal, the shared
+    // reading the storefront gateway list lists them by). They were taken from anyone, whatever the owner set.
+    // Refused here, before the order, its retry slot or its promo use is written. A business that never saved
+    // Getting paid is offered cash (owner question OQ-JRN-03, recommended default).
+    if (isOfflineCheckoutMethod(method)) {
+      const business = await this.prisma.client.business.findUnique({
+        where: { id: input.businessId },
+        select: { metaData: true },
+      });
+      const refused = offlineMethodRefusal(business?.metaData, method);
+      if (refused) throw new BadRequestException(refused);
+    }
+
+    // CHECKOUT-GETTING-PAID review repair (CGP CR-2; owner question OQ-JRN-03, recommended default): every method
+    // off, an order cannot be placed. A checkout naming no method for a business offering nothing for this order's
+    // currency (anyCheckoutMethodOffered: the storefront gateway list's reading) is refused here, before the order,
+    // its retry slot or its promo use is written. The web never sends it (checkout-flow.tsx); a direct POST did, and
+    // its order could not be paid. A named method is checked by its own rule (above and below).
+    if (method === null) {
+      const business = await this.prisma.client.business.findUnique({
+        where: { id: input.businessId },
+        select: { metaData: true },
+      });
+      if (!anyCheckoutMethodOffered(business?.metaData, totals.currency)) {
+        throw new BadRequestException(nothingOfferedRefusal('order'));
+      }
     }
 
     if (method === 'WIPAY' || method === 'PAYPAL' || method === 'STRIPE') {
@@ -1594,7 +1631,7 @@ export class StoreOrderService {
     const method = (order.paymentMethod ?? '').toUpperCase();
     if (order.type !== 'STOREFRONT' || !OFFLINE_PAYMENT_METHODS.has(method)) {
       throw new BadRequestException(
-        'Only a storefront order paid in cash or manually is completed offline; this order is settled by its payment provider',
+        'Only a storefront order paid in cash, manually or by bank transfer is completed offline; this order is settled by its payment provider',
       );
     }
     if (isClosedStorefrontOrder(order)) {
