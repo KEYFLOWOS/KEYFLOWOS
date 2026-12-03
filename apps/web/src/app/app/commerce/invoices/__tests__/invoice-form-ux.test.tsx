@@ -90,8 +90,9 @@ function installServer(opts: { missing?: boolean; failing?: number[] } = {}) {
 async function fillFirstLine(description: string, qty: string, price: string) {
   const desc = await screen.findByPlaceholderText("Item description");
   fireEvent.change(desc, { target: { value: description } });
-  const qtyInput = screen.getAllByRole("spinbutton").filter((el) => el.getAttribute("min") === "1")[0]!;
-  const priceInput = (Array.from(document.querySelectorAll('input[type="number"][step="0.01"]')) as HTMLInputElement[])[0]!;
+  // DECIMALS-WEB: found by their labels (a part-quantity field now takes step 0.01, as the price does).
+  const qtyInput = screen.getAllByText("Qty", { selector: "label" })[0]!.parentElement!.querySelector("input") as HTMLInputElement;
+  const priceInput = screen.getAllByText("Unit Price", { selector: "label" })[0]!.parentElement!.querySelector("input") as HTMLInputElement;
   fireEvent.change(qtyInput, { target: { value: qty } });
   fireEvent.change(priceInput, { target: { value: price } });
 }

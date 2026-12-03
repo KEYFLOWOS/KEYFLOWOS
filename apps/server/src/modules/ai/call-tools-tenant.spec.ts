@@ -18,6 +18,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { CallLogService } from '../call-tasks/call-log.service';
 import { CallScriptService } from '../call-tasks/call-script.service';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 const MINE = 'biz_mine';
 const THEIRS = 'biz_theirs';
@@ -89,6 +93,7 @@ beforeEach(() => {
   const callLogs = new CallLogService(prisma as any, emitter as any);
   const callScripts = new CallScriptService(prisma as any, gateway as any);
   svc = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
     moduleRef: {
       get: (token: unknown) => (token === CallLogService ? callLogs : token === CallScriptService ? callScripts : undefined),
     },

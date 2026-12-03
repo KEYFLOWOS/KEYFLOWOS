@@ -599,10 +599,21 @@ test.describe("journey F: take bookings", () => {
     test.setTimeout(6 * 60_000);
     const b = await seedBookable(request, owner, "f9");
     const findings: string[] = [];
-    /** Measures a button once it is shown and its panel has finished moving (sheets and steps slide in). */
+    /**
+     * Measures a button once it is shown and its panel has finished moving (sheets and steps slide in): its box the same
+     * on two reads in a row, not a fixed 600 ms (JOURNEY-SPEC-RACES: under load the slide outlasted the sleep). The first
+     * reading once it is still is what is recorded: a cover is not given time to leave.
+     */
     const measure = async (what: string, locator: Locator) => {
       await expect(locator, what).toBeVisible();
-      await locator.page().waitForTimeout(600);
+      let last = "";
+      const still = async () => {
+        const now = JSON.stringify(await locator.boundingBox());
+        const same = now === last;
+        last = now;
+        return same;
+      };
+      await expect.poll(still, { message: `${what} stops moving`, intervals: [100, 100, 250], timeout: 10_000 }).toBe(true).catch(() => {});
       findings.push(...(await coveredButtonFindings([{ what, locator }])));
     };
 
@@ -644,8 +655,7 @@ test.describe("journey F: take bookings", () => {
       await page.getByRole("button", { name: /^create$/i }).filter({ visible: true }).first().click();
       const sheet = page.getByRole("dialog", { name: "New event" });
       await expect(sheet).toBeVisible();
-      await page.waitForTimeout(800);
-      findings.push(...(await coveredButtonFindings([{ what: "the New event sheet's Create", locator: sheet.getByRole("button", { name: /^create$/i }) }])));
+      await measure("the New event sheet's Create", sheet.getByRole("button", { name: /^create$/i }));
     });
 
     expect(findings, "covered primary buttons in journey F").toEqual([]);

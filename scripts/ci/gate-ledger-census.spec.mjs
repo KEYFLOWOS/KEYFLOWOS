@@ -75,6 +75,10 @@ export const EXEMPT = Object.freeze({
     'Test error-message string constant named CEILING ("You cannot grant more authority than your own"), not a numeric ceiling.',
   'apps/web/src/app/app/settings/team/page.tsx':
     'UI error-matching regex CEILING_REFUSAL for authority-ceiling refusal copy, not a gate debt ledger.',
+  'scripts/agent-memory/journey-census.mjs':
+    'JOURNEY-STEP-CENSUS tool enforcing known_violations and rulings.rule3 in docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json (already measured by journeys.census_* in ledger-sizes.mjs).',
+  'scripts/agent-memory/tests/journey-step-census.spec.mjs':
+    'Gate spec verifying journeys.census_* registered in ledger-sizes.mjs and enforced by gate-ledger-monotonic (not a debt ledger itself).',
   'scripts/ci/ci-misc-hardening.spec.mjs':
     'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
   'scripts/ci/gate-ledger-census.spec.mjs':
@@ -93,6 +97,8 @@ export const EXEMPT = Object.freeze({
     'Script-spec census EXEMPT map (self-pinned to exact 1 historical session proof in its own spec).',
   'scripts/ci/server-tests-linted.spec.mjs':
     'P290a-2 gate spec verifying lint.server_test_max_warnings registered in ledger-sizes.mjs (not a debt ledger itself).',
+  'scripts/ci/tenant-hardcode-census.spec.mjs':
+    'Gate spec enforcing ALLOW and ALLOW_CEILING (already measured by tenant.named_business_allow and tenant.named_business_allow_ceiling from tenant-hardcode-census.mjs).',
   'scripts/ci/verify-vitest-shards.spec.mjs':
     'Gate spec testing NON_PASSED_ASSERTION_ALLOWLIST (measured by ci.shard_non_passed_allowlist_* from verify-vitest-shards.mjs).',
   'scripts/os/ledger-sizes.mjs':

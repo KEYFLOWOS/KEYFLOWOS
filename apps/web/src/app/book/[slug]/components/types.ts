@@ -1,3 +1,5 @@
+import type { PublicGettingPaid } from "@keyflow/shared";
+
 export type DayHours = { open: string; close: string; closed: boolean };
 export type BusinessHours = Record<string, DayHours>;
 
@@ -25,6 +27,12 @@ export type Business = {
   /** Business.country (served by the public slug read): reads the business's local WhatsApp number. */
   country?: string | null;
   refundPolicy?: string | null;
+  /**
+   * CHECKOUT-GETTING-PAID (FU-L-061): what Settings > Getting paid offers outside a provider, as the public slug read
+   * answers it (@keyflow/shared publicGettingPaid). Absent (an older server, or the by-id read) reads as nothing saved:
+   * Cash is offered and Bank transfer is not (owner question OQ-JRN-03, recommended default).
+   */
+  gettingPaid?: PublicGettingPaid | null;
 };
 
 export type Service = {
@@ -40,6 +48,18 @@ export type Service = {
 export type Staff = {
   id: string;
   name: string;
+};
+
+/**
+ * PUBLIC-BOOKING-SERVICE-INFO (FU-L-063): what the public storefront read (`serviceBookingInfo`) says of a bookable
+ * service: the staff who perform it and the deposit its booking bills, computed by the server. `depositDue` is in
+ * minor units of `currency`; 0 means no deposit. The page never computes a deposit of its own.
+ */
+export type ServiceBookingInfo = {
+  serviceId: string;
+  staff: Staff[];
+  depositDue: number;
+  currency: string;
 };
 
 export type CommerceProduct = {
@@ -122,7 +142,7 @@ export type DeliveryAddress = {
   country: string;
 };
 
-export type PaymentMethod = "wipay" | "paypal" | "cash";
+export type PaymentMethod = "wipay" | "paypal" | "bank_transfer" | "cash";
 
 export type CheckoutCustomerInfo = {
   firstName: string;

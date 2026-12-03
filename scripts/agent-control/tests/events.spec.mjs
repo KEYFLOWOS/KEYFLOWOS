@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { normalizeEvent, mutationLockKey, observationKey, MUTATION_LOCK, parseControlMessage, readField } from '../lib/events.mjs';
+import { normalizeEvent, mutationLockKey, observationKey, MUTATION_LOCK, parseControlMessage, readField, ACTIVE_CONTROL_ISSUE } from '../lib/events.mjs';
 import { parseYaml } from '../lib/yaml.mjs';
 
 const WORKFLOW = '.github/workflows/agent-control-autopilot.yml';
@@ -12,7 +12,7 @@ function mutatingJobs(workflow) {
 }
 
 const comment = (body, id = 5001) => ({
-  issue: { number: 80 },
+  issue: { number: ACTIVE_CONTROL_ISSUE },
   action: 'created',
   comment: { id, body, html_url: 'https://example/x', user: { login: 'SaCH-PRO' } },
 });
@@ -101,7 +101,7 @@ test('a merged PR without a merge commit is malformed, not actionable', () => {
 });
 
 test('a comment with no id is malformed rather than silently keyed', () => {
-  const e = normalizeEvent('issue_comment', { issue: { number: 80 }, comment: { body: 'message_type: RETURN' } });
+  const e = normalizeEvent('issue_comment', { issue: { number: ACTIVE_CONTROL_ISSUE }, comment: { body: 'message_type: RETURN' } });
   assert.equal(e.kind, 'MALFORMED');
   assert.equal(e.idempotency_key, null);
 });
@@ -207,7 +207,7 @@ const POSTED_AT = '2026-10-04T17:00:00Z';
 
 /** An issue_comment payload as GitHub delivers a created comment: timestamps included. */
 const posted = (body, overrides = {}) => ({
-  issue: { number: 80 },
+  issue: { number: ACTIVE_CONTROL_ISSUE },
   action: 'created',
   comment: { id: 7001, body, html_url: 'https://example/h', user: { login: 'SaCH-PRO' }, created_at: POSTED_AT, updated_at: POSTED_AT },
   ...overrides,

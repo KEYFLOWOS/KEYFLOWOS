@@ -1,9 +1,9 @@
 /**
- * CONTROL-ENVELOPE — the one parser for issue #80 control messages.
+ * CONTROL-ENVELOPE — the one parser for control-room (control-room.json) control messages.
  * (KF-META-CONTROL-PARSER-001; contract: option T in
  * CG-REVIEW-META-CONTROL-PARSER-DECISION-001)
  *
- * Every consumer reads #80 through this module: event normalization
+ * Every consumer reads the control room through this module: event normalization
  * (events.mjs), source precedence (reconcile.mjs), the successor activation
  * evaluator (platform-dag.mjs) and the local worker's selector
  * (select-directive.mjs, wrapped by select-directive.ps1). None of them reads
@@ -134,7 +134,7 @@ function decodeValue(rest) {
 }
 
 /**
- * Parse the top-level fields of a #80 comment body.
+ * Parse the top-level fields of a control-room comment body.
  *
  * @returns {{fields: object, values: object, keys: string[], blocks: string[], problems: string[]}}
  *   fields  key -> value; null when absent-valued or repeated
@@ -312,7 +312,7 @@ function unverified(code, reason, extra = {}) {
 }
 
 /**
- * Reduce raw issue #80 comments to the ordered authority record.
+ * Reduce raw control-room comments (every ledger issue) to the ordered authority record.
  *
  * Fails closed (verified: false) when the comments were not observed, when any
  * comment from an allowlisted account is edited or its edit state is unknown
@@ -330,7 +330,7 @@ function unverified(code, reason, extra = {}) {
  */
 export function collectAuthority(comments, options = {}) {
   if (!Array.isArray(comments)) {
-    return unverified(AUTHORITY_FAILURES.UNVERIFIABLE, 'issue #80 comments were not observed');
+    return unverified(AUTHORITY_FAILURES.UNVERIFIABLE, 'control-room comments were not observed');
   }
   const authors = (options.authors || AUTHORIZED_AUTHORS).map((a) => String(a).toLowerCase());
   const candidates = [];

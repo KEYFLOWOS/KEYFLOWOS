@@ -21,7 +21,8 @@
  *   CFW-04  a TTD cart of a business with no WiPay merchant pair lists no WiPay,
  *           and the default choice places no WiPay order
  *   CFW-05  while the answer is pending, or when it fails, WiPay is not offered
- *           and is never the silent default
+ *           and is never the silent default (CHECKOUT-GETTING-PAID, FU-L-011:
+ *           while it is pending, Place Order waits and nothing is sent)
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import React from "react";
@@ -160,7 +161,7 @@ describe("storefront checkout: WiPay only where the business can take it (G6PUB-
   it.each([
     ["pending", () => apiGet.mockImplementation(() => new Promise(() => undefined))],
     ["failed", () => apiGet.mockResolvedValue({ data: null, error: "Network error" })],
-  ])("CFW-05: while the gateway answer is %s, WiPay is not offered and is never the default", async (_label, arrange) => {
+  ])("CFW-05: while the gateway answer is %s, WiPay is not offered and is never the default", async (label, arrange) => {
     arrange();
     const onSubmit = toPaymentStep("TTD");
     await waitFor(() => expect(apiGet).toHaveBeenCalled());
@@ -168,6 +169,15 @@ describe("storefront checkout: WiPay only where the business can take it (G6PUB-
     expect(wipayOption()).toBeNull();
 
     fireEvent.click(screen.getByText(/I agree to the terms of service/));
+    if (label === "pending") {
+      // CHECKOUT-GETTING-PAID (FU-L-011, folded from RND-F-PIPELINE): while the answer is pending Place Order waits,
+      // so nothing is sent at all (it sent the silent default, cash).
+      const place = screen.getByRole("button", { name: /Place Order/i }) as HTMLButtonElement;
+      expect(place.disabled).toBe(true);
+      fireEvent.click(place);
+      expect(onSubmit).not.toHaveBeenCalled();
+      return;
+    }
     fireEvent.click(screen.getByRole("button", { name: /Place Order/i }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     const [data] = onSubmit.mock.calls[0] as unknown as [{ paymentMethod: string }];

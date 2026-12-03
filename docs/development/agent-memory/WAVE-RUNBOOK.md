@@ -45,6 +45,7 @@ git diff $PKT HEAD -- <the packet's files>   # must print nothing
   no commit on main has a manifest that disagrees with its tree.
 - `apps/server/test/helpers/fixture-prefixes.json`: when two packets both add rows, the result is the union.
 - `.agent-control/*` stays at main's copy in a wave PR: `git checkout origin/main -- .agent-control` before pushing.
+  The one exception is the wave's own review record `.agent-control/waves/<name>.yaml` (section 4).
 - The helper that does this is `scripts/agent-memory/compact.sh <pkt-branch> <PACKET-ID> <scope> [hold-regex]`
   (run from a clean wave worktree; `hold-regex` names Release 0 evidence edits that must ride the fix commit).
 - When `compact.sh` stops on a conflict in `fixture-prefixes.json` (two packets appended rows at the same place), run
@@ -126,6 +127,15 @@ Issue(s), Changes, Testing, Screenshots / Notes, Checklist) and fill them:
 - Notes: Release 0 evidence edits and their ruling; anything outside a write set; open owner questions.
 
 Scan before every push for secret shapes, provider key formats, password literals and `user:pass@` URLs.
+
+**The review record.** When both reviews accept the wave head, add one commit that creates only
+`.agent-control/waves/<name>.yaml` for branch `wave/<name>` (template `.agent-control/wave-reviews.example.yaml`;
+`reviewed_head` and every `reviewed_sha` are that head). Re-recording after a repair edits only that file. The Agent
+Control Gate (`scripts/ci/verify-agent-control-wave.mjs`) fails the PR if the record is missing, if it was inherited
+from main rather than written on the branch, or if the branch adds, changes or deletes any other wave's record or the
+old shared `.agent-control/wave-reviews.yaml`. One file per branch is why one wave's merge no longer dequeues the
+others (FU-PIPE-WAVE-RECORD-PER-FILE, `docs/reconstruction/rnd/RND-J-WAVE-RECORD-PER-FILE.md`). Waves opened before
+that change keep their shared-file record until they merge; do not start a new wave on the shared file.
 
 ## 5. Merge conditions (D-239, D-240)
 

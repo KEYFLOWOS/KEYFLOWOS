@@ -20,12 +20,14 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { formatPrice } from "@/lib/format";
-import type { CatalogItem, FilterTab, SortOption, ReviewAggregate } from "./types";
+import type { CatalogItem, FilterTab, SortOption, ReviewAggregate, ServiceBookingInfo } from "./types";
+import { formatDepositDue, serviceBookingInfoById } from "./service-booking-info";
 import { typeBadge } from "./utils";
 import { getThemeStyles, getTabClasses, getButtonStyles, getItemAccent, type ThemeKey } from "@/lib/storefront-themes";
 import type { StorefrontConfig } from "@/lib/client";
 import { Heart } from "lucide-react";
 import { StarRatingDisplay } from "./review-display";
+import { maxCartQuantity } from "./cart-drawer";
 import Image from "next/image";
 
 type Props = {
@@ -45,6 +47,8 @@ type Props = {
   reviewAggregates?: Record<string, ReviewAggregate>;
   isWishlisted?: (itemId: string) => boolean;
   onToggleWishlist?: (item: CatalogItem) => void;
+  /** PUBLIC-BOOKING-SERVICE-INFO: the server's staff and deposit due per bookable service (storefront read). */
+  serviceBookingInfo?: ServiceBookingInfo[];
 };
 
 const catalogBadgeConfig: Record<string, { label: string; icon: typeof Star; gradient: string }> = {
@@ -78,6 +82,7 @@ export function CatalogGrid({
   reviewAggregates,
   isWishlisted,
   onToggleWishlist,
+  serviceBookingInfo,
 }: Props) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
@@ -92,6 +97,31 @@ export function CatalogGrid({
   const showDuration = config?.appearance?.showDuration ?? true;
   const ts = getThemeStyles(theme, primaryColor, secondaryColor, accentColor);
   const btnStyles = getButtonStyles(ts, primaryColor);
+  const infoByService = useMemo(() => serviceBookingInfoById(serviceBookingInfo), [serviceBookingInfo]);
+
+  /**
+   * PUBLIC-BOOKING-SERVICE-INFO (FU-L-063; journeys F1, F4): a service card names the staff who perform it and the
+   * deposit due when booking, both as the server gives them. Nothing without the server's info; the deposit follows
+   * the business's showPrices setting like the price beside it.
+   */
+  function renderServiceInfo(item: CatalogItem) {
+    if (item.itemType !== "service") return null;
+    const info = infoByService[item.sourceServiceId ?? item.id];
+    if (!info) return null;
+    const staffNames = info.staff.map((s) => s.name).filter((n) => n.trim().length > 0);
+    const showDeposit = showPrices && info.depositDue > 0;
+    if (staffNames.length === 0 && !showDeposit) return null;
+    return (
+      <div className={`${ts.descSize} space-y-0.5`}>
+        {staffNames.length > 0 && <p className="text-gray-600 line-clamp-1">With {staffNames.join(", ")}</p>}
+        {showDeposit && (
+          <p className="text-gray-700 font-medium tabular-nums">
+            Deposit due now: {formatDepositDue(info.depositDue, info.currency)}
+          </p>
+        )}
+      </div>
+    );
+  }
 
   const hasServices = catalogItems.some((i) => i.itemType === "service");
   const hasProducts = catalogItems.some((i) => i.itemType === "product");
@@ -148,6 +178,13 @@ export function CatalogGrid({
     duration: "Duration",
     highest_rated: "Highest Rated",
   };
+
+  /** SWP-STORE-PUBLIC-POLISH (F4): the card's + is closed once the cart holds all the counted stock. */
+  function atStockCap(item: CatalogItem): boolean {
+    const quantity = cartItems?.find((c) => c.id === item.id && c.itemType === item.itemType)?.quantity ?? 0;
+    const cap = maxCartQuantity(item);
+    return Number.isFinite(cap) && quantity >= cap;
+  }
 
   function renderGridCard(item: CatalogItem) {
     const inCart = isInCart(item.id, item.itemType);
@@ -290,6 +327,18 @@ export function CatalogGrid({
             >
               {badge.label}
             </span>
+            {/* SWP-STORE-PUBLIC-POLISH (G1): the stock state sits in the card's own content block, beside its type,
+                where a reader of the card (and journey G1) finds it; an overlay on the outer frame is not on the card. */}
+            {item.stockStatus === "low" && typeof item.availableQuantity === "number" && item.availableQuantity > 0 && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold bg-amber-100 text-amber-800">
+                Only {item.availableQuantity} left
+              </span>
+            )}
+            {item.itemType === "product" && item.stockStatus === "available" && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+                In stock
+              </span>
+            )}
           </div>
 
           <div className="space-y-1">
@@ -311,6 +360,8 @@ export function CatalogGrid({
               {item.description}
             </p>
           )}
+
+          {renderServiceInfo(item)}
 
           {reviewAgg && reviewAgg.reviewCount > 0 && (
             <div className="hidden sm:block">
@@ -347,7 +398,9 @@ export function CatalogGrid({
                   </span>
                   <button
                     onClick={() => onUpdateQuantity ? onUpdateQuantity(item.id, item.itemType, 1) : addToCart(item)}
-                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90`}
+                    disabled={atStockCap(item)}
+                    aria-label={`Increase quantity of ${item.name}`}
+                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed`}
                   >
                     <Plus className="w-3 h-3 text-emerald-400" />
                   </button>
@@ -385,11 +438,6 @@ export function CatalogGrid({
         {item.stockStatus === "backorder" && (
           <span className="absolute top-2.5 left-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/90 text-white shadow-md z-10">
             Backorder
-          </span>
-        )}
-        {item.stockStatus === "low" && typeof item.availableQuantity === "number" && item.availableQuantity > 0 && (
-          <span className="absolute bottom-2.5 left-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 shadow-sm z-10">
-            Only {item.availableQuantity} left
           </span>
         )}
       </div>
@@ -486,6 +534,7 @@ export function CatalogGrid({
           {item.description && (
             <p className={`${ts.descSize} text-gray-600/80 line-clamp-2 leading-relaxed ${ts.bodyWeight}`}>{item.description}</p>
           )}
+          {renderServiceInfo(item)}
           {reviewAgg && reviewAgg.reviewCount > 0 && (
             <StarRatingDisplay rating={reviewAgg.averageRating} count={reviewAgg.reviewCount} />
           )}
@@ -518,7 +567,9 @@ export function CatalogGrid({
                   </span>
                   <button
                     onClick={() => onUpdateQuantity ? onUpdateQuantity(item.id, item.itemType, 1) : addToCart(item)}
-                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90`}
+                    disabled={atStockCap(item)}
+                    aria-label={`Increase quantity of ${item.name}`}
+                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed`}
                   >
                     <Plus className="w-3 h-3 text-emerald-400" />
                   </button>
@@ -544,6 +595,7 @@ export function CatalogGrid({
               )
             )}
             {(item.stockStatus === "out_of_stock" || item.stockStatus === "backorder" ||
+              (item.itemType === "product" && item.stockStatus === "available") ||
               (item.stockStatus === "low" && typeof item.availableQuantity === "number" && item.availableQuantity > 0)) && (
               <span
                 className={`ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${
@@ -551,6 +603,8 @@ export function CatalogGrid({
                     ? "bg-red-100 text-red-700"
                     : item.stockStatus === "backorder"
                     ? "bg-amber-100 text-amber-800"
+                    : item.stockStatus === "available"
+                    ? "bg-emerald-100 text-emerald-800"
                     : "bg-amber-50 text-amber-700"
                 }`}
               >
@@ -558,6 +612,8 @@ export function CatalogGrid({
                   ? "Out of Stock"
                   : item.stockStatus === "backorder"
                   ? "Backorder"
+                  : item.stockStatus === "available"
+                  ? "In stock"
                   : `Only ${item.availableQuantity} left`}
               </span>
             )}

@@ -1,0 +1,4785 @@
+{
+ "_about": [
+  "JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS guard G1, closes FU-L-029): one row per test in apps/web/e2e/journeys/*.spec.ts.",
+  "Each row: file:line and title; id (the step id, or null for a test without one); journey letter and its D-263 track; owners (plan packets whose definition of done turns the step green); proposed_owners (packets RND-D-V1-JOURNEYS recommends that the plan does not hold yet); launch_covered (an owner is launch-track); surfaces (routes the step drives: surfaces_auto from its goto() calls, surfaces_extra by hand); state_on_main at recorded_run (green, red, tagged, not-run or unrecorded) with state_jobs, the CI jobs that showed it, results by variant and project, and state_run, the run those results come from. A red step stays red until a recorded run shows it passing; the state must equal the one its results give.",
+  "status.mjs reads this file at the ref it reads (never CI): a packet that owns a step recorded red is not counted done (derivation \"+journey-red\").",
+  "Tools: node scripts/agent-memory/journey-census.mjs sync | record | check | measure (usage in its header). After a run on main, download the journeys-report-<variant> artifacts and run record; the census spec (scripts/agent-memory/tests/journey-step-census.spec.mjs) runs check in CI.",
+  "Rule 3 reads the file-to-route mapping in JOURNEY-FILE-ROUTES.json.",
+  "known_violations.rule2/3/4 and rulings.rule3 are shrink-only ledgers (scripts/os/ledger-sizes.mjs, journeys.census_*): CI fails a PR that lengthens one against main."
+ ],
+ "recorded_run": {
+  "run_id": "47137947922",
+  "sha": "816b520ce878054216add4ed26630cec83201437",
+  "jobs": {
+   "ai-disabled": "144365138266",
+   "key-disabled": "144365139231"
+  },
+  "source": "list-reporter lines in the job logs"
+ },
+ "known_violations_note": {
+  "rule2": "Red launch steps whose only owners are packets RND-D-V1-JOURNEYS proposes and the plan does not hold yet (see each row's proposed_owners): D7-RETARGET (FU-L-066), INVOICE-SHARE-DOORS (FU-L-062), PUBLIC-BOOKING-SERVICE-INFO (FU-L-063), CHECKOUT-GETTING-PAID (FU-L-061), MONEY-OVERVIEW-OWED (FU-L-060). Each leaves this list when the plan admits its owner, or a ruling is cited on the row.",
+  "rule3": "Follow-on packets whose write set reaches a route a launch step drives. SWP-STORE-PUBLIC-POLISH and SWP-STORE-FRAME await OQ-JRN-01 (RND-D-V1-JOURNEYS recommends moving both to launch); QUICK-SALE-WEB (the + New menu in the app shell), SALES-ORDERS-TAB (/app/commerce) and SWP-STORE-OPS-WEB (/app/store) are found by this census and need the same decision. Each leaves this list on a track change or a ruling in rulings.rule3.",
+  "rule4": "Plan packets with no track (87 of 396 at the census's first commit). Each leaves this list when the plan gives it a track; a new packet without one fails the spec."
+ },
+ "known_violations": {
+  "rule2": [],
+  "rule3": [
+   "QUICK-SALE-WEB -> apps/web/src/components/layout/new-entity-menu.tsx",
+   "SALES-ORDERS-TAB -> apps/web/src/app/app/commerce/page.tsx",
+   "SWP-STORE-FRAME -> apps/web/next.config.ts",
+   "SWP-STORE-OPS-WEB -> apps/web/src/app/app/store/components/fulfillment-panel.tsx",
+   "SWP-STORE-OPS-WEB -> apps/web/src/app/app/store/components/operations-mode.tsx",
+   "SWP-STORE-OPS-WEB -> apps/web/src/app/app/store/components/orders-panel.tsx",
+   "SWP-STORE-OPS-WEB -> apps/web/src/app/app/store/components/store-types.ts",
+   "SWP-STORE-PUBLIC-POLISH -> apps/web/src/app/book/[slug]/components/cart-drawer.tsx",
+   "SWP-STORE-PUBLIC-POLISH -> apps/web/src/app/book/[slug]/page.tsx"
+  ],
+  "rule4": [
+   "BIZ-SETTINGS-ADMIN-DOOR",
+   "BIZ-SETTINGS-SERVER",
+   "BIZ-SETTINGS-WEB",
+   "FAILURE-KIT",
+   "FIX-CONTACT-PARAMS",
+   "FU-CONTRACT-FETCH-OUTBOUND-GUARD",
+   "FU-DATAQUALITY-MASS-ASSIGN",
+   "FU-DELIVERY-TOKEN-DECRYPT",
+   "FU-FINANCE-INTEL-DOORS",
+   "FU-FINANCE-SETTINGS-PATCH",
+   "FU-FINANCE-SETTINGS-SCOPE",
+   "FU-GENOME-REVENUE-CLASSIFIER",
+   "FU-IDENTITY-FINANCE-COLUMNS",
+   "FU-KEY-ACTION-GENOME-PROJECTION",
+   "FU-KEY-CHAT-GENOME-MONEY-SIGHT",
+   "FU-KEY-EVENT-COLUMNS",
+   "FU-KEY-MEMORY-MONEY-SIGHT",
+   "FU-MEMORY-COPIES-REWRITE",
+   "FU-PAY-LINK-STATUS-GATE",
+   "FU-PHONE-COUNTRY-DUPLICATES",
+   "FU-PROPOSAL-REVENUE-SIGHT",
+   "FU-PROVIDER-ERROR-HYGIENE",
+   "FU-SEED-SUPERADMIN-PLACEHOLDER",
+   "FU-SEND-REMINDER-SERVER-GATE",
+   "FU-SITE-ANALYTICS-REVENUE-SCOPE",
+   "FU-TEMPORAL-FLOW-INBOX-SCOPE",
+   "FU-UNIT-MOCK-ISOLATION",
+   "FU-WA-CONTACT-PHONE",
+   "FU-WA-ESCAPE-RACE",
+   "GATE-HARNESS",
+   "GATE-JOURNEYS-A-F",
+   "GATE-JOURNEYS-G-L",
+   "MARKETING-REDIRECT-GATE",
+   "MEM-DOC-EXTRACTION-SIGHT",
+   "MEM-SALIENCE-SIGHT",
+   "MEM-SEMANTIC-SIGHT",
+   "MEM-TEMPORAL-SCOPE",
+   "NAV-A1",
+   "PR210-PAYPAL-STORE-REFUND",
+   "RR-BANK-TOKEN-ENCRYPT",
+   "RR-ERASURE-BUSINESS-EVENTS",
+   "RR-GATEWAY-TYPED-FAILURES",
+   "RR-MCP-TENANT-BOUND",
+   "RR-SCRIPT-SPECS-IN-CI",
+   "RR-STREAM-ERROR-NO-EFFECTS",
+   "RR-UNTRUSTED-CONTENT-FENCE",
+   "S0-LAND-INFLIGHT",
+   "S1-RULINGS-RECORD",
+   "SWEEP-P0-FOLLOWUP",
+   "SWP-BOOKING-PAYMENT-GATE",
+   "SWP-CENSUS-HIDDEN",
+   "SWP-COA-UNIQUE-CODE",
+   "SWP-CRM-SEARCH",
+   "SWP-FIN-LEDGER",
+   "SWP-INV-MONEY-TOTALS",
+   "SWP-LAYERS",
+   "SWP-ORDERBY-SINGLE-KEY",
+   "SWP-PROFILE-TEAMSIZE",
+   "SWP-SEC-AUDIT-TRUTH",
+   "SWP-TEAM-INVITE-SERVER",
+   "TOF-CONTACT-AUDIT-AWAIT",
+   "TOF-CONTACT-AUDIT-CREATE",
+   "TOF-GRAPH-SCOPE-ARRAY",
+   "TOF-WEBSITE-ENRICHMENT",
+   "USAGE-COUNT-SCRIPT",
+   "W11-CASH-READERS-LEDGER",
+   "W11-CHECKOUT-PAIR-SCOPE",
+   "W11-CORTEX-INSIGHT-QUERIES",
+   "W11-CORTEX-SESSION-SNAPSHOT-SCOPE",
+   "W11-DISPATCH-REFUSAL-FINAL",
+   "W11-FLOW-PERCEPTION-SCOPE",
+   "W11-INV-SET-MOVEMENT",
+   "W11-KEY-CHAT-SESSION-BIND",
+   "W11-MEMORY-PROMOTE-SCOPE",
+   "W11-ORDER-CANCEL-RELEASE",
+   "W11-OWNER-HELPER-D11",
+   "W11-OWNER-MAP-UNMAPPED-TOOLS",
+   "W11-PROVIDER-OUTAGE-503",
+   "W11-PROVIDER-OUTAGE-CONNECT",
+   "W11-RUNWAY-LEDGER-CASH",
+   "W11-STORE-OWN-PAYMENT-KEYS",
+   "W1F-KEY-EVIDENCE-WRITE",
+   "W1F-KEYCHAT-OWNSESSION",
+   "W1F-MEMORY-COPIES",
+   "W1F-PERCEPTION-MODULE-SCOPE",
+   "WA-E164-SERVER",
+   "WA-HELPER"
+  ]
+ },
+ "rulings": {
+  "rule3": []
+ },
+ "rows": [
+  {
+   "id": "A1",
+   "file": "a-start-business.spec.ts",
+   "line": 166,
+   "title": "A1 'Start free' on /pricing carries the plan and currency into /auth/signup",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/pricing"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/pricing"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "A2",
+   "file": "a-start-business.spec.ts",
+   "line": 194,
+   "title": "A2 sign-up, email verification and password reset work against the staging Supabase",
+   "tags": [
+    "@staging"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/auth/login",
+    "/auth/signup"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/auth/login",
+    "/auth/signup"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "A3",
+   "file": "a-start-business.spec.ts",
+   "line": 250,
+   "title": "A3 onboarding opens with the manual form at the top: name, currency (TTD or USD), timezone, what you sell; no scrolling, no KEY card above it",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/app"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "A4",
+   "file": "a-start-business.spec.ts",
+   "line": 324,
+   "title": "A4 the 'what you sell' answer is saved on the business and sets the hubs and the bottom bar on every device",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app",
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/app",
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "A5",
+   "file": "a-start-business.spec.ts",
+   "line": 377,
+   "title": "A5 Finish setup lands on Today, with the business name and the Get set up checklist",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/app"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "A6",
+   "file": "a-start-business.spec.ts",
+   "line": 391,
+   "title": "A6 each Get set up step opens its real page and is ticked only when the thing exists",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/pricing"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/pricing"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "A7",
+   "file": "a-start-business.spec.ts",
+   "line": 448,
+   "title": "A7 nothing is seeded into the books at onboarding; the sample is a preview",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "A8",
+   "file": "a-start-business.spec.ts",
+   "line": 470,
+   "title": "A8 day one shows no percentage, no risk count, no red badge and no 'you owe 0'",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "A9",
+   "file": "a-start-business.spec.ts",
+   "line": 508,
+   "title": "A9 no KEY drawer opens by itself",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "A",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "AK-01",
+   "file": "accountant-box-keys.spec.ts",
+   "line": 16,
+   "title": "AK-01: a real Escape closes the box, and the window never sees it",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/reports"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/reports"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "B1",
+   "file": "b-catalog.spec.ts",
+   "line": 233,
+   "title": "B1 Sales > Products > New creates a product (name, price in the business currency, tax, SKU, stock); edit and archive work; a photo shows on another device",
+   "tags": [],
+   "owners": [
+    "CATALOG-1"
+   ],
+   "proposed_owners": [
+    "CATALOG-GAPS"
+   ],
+   "surfaces_auto": [
+    "/app/commerce",
+    "/app/commerce/products"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "B",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce",
+    "/app/commerce/products"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "B2",
+   "file": "b-catalog.spec.ts",
+   "line": 338,
+   "title": "B2 Schedule > Services > New creates a service with name, price, duration, staff and an optional deposit",
+   "tags": [],
+   "owners": [
+    "SWP-SERVICE-DEPOSIT"
+   ],
+   "proposed_owners": [
+    "CATALOG-GAPS"
+   ],
+   "surfaces_auto": [
+    "/app/bookings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "B",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "B3",
+   "file": "b-catalog.spec.ts",
+   "line": 412,
+   "title": "B3 each product and service appears exactly once in the invoice and the quote line picker",
+   "tags": [],
+   "owners": [
+    "CATALOG-1"
+   ],
+   "proposed_owners": [
+    "CATALOG-GAPS"
+   ],
+   "surfaces_auto": [
+    "/app/commerce",
+    "/app/commerce/invoices/new"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "B",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce",
+    "/app/commerce/invoices/new"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "B4",
+   "file": "b-catalog.spec.ts",
+   "line": 440,
+   "title": "B4 'Add to store' lists a product exactly once on /book/<slug>; 'Remove from store' takes it off",
+   "tags": [],
+   "owners": [
+    "CATALOG-1"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "B",
+   "track": "launch",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "B5",
+   "file": "b-catalog.spec.ts",
+   "line": 484,
+   "title": "B5 an edit shows everywhere after one reload (line picker, store page)",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce",
+    "/app/commerce/invoices/new",
+    "/app/commerce/products",
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "B",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce",
+    "/app/commerce/invoices/new",
+    "/app/commerce/products",
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "B6",
+   "file": "b-catalog.spec.ts",
+   "line": 520,
+   "title": "B6 archiving hides the item from new documents only",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce",
+    "/app/commerce/invoices/<param>",
+    "/app/commerce/invoices/new",
+    "/app/commerce/products"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "B",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce",
+    "/app/commerce/invoices/<param>",
+    "/app/commerce/invoices/new",
+    "/app/commerce/products"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "B7",
+   "file": "b-catalog.spec.ts",
+   "line": 556,
+   "title": "B7 applying a business template twice adds nothing the second time",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/templates"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "B",
+   "track": "launch",
+   "surfaces": [
+    "/app/templates"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C1",
+   "file": "c-customer.spec.ts",
+   "line": 167,
+   "title": "C1 add a customer, quick or full, from Customers and from the header New menu; no banner blocks either door",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/app/crm/contacts"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/app/crm/contacts"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C2",
+   "file": "c-customer.spec.ts",
+   "line": 220,
+   "title": "C2 the phone number is stored in E.164 with the business's country (+1 868)",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C3",
+   "file": "c-customer.spec.ts",
+   "line": 244,
+   "title": "C3 a refusal (duplicate phone, or no access) keeps the form open and says why",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C4",
+   "file": "c-customer.spec.ts",
+   "line": 278,
+   "title": "C4 every link to a customer opens /app/crm/contacts/<id>: the list, Cmd/Ctrl+K, Today and documents",
+   "tags": [],
+   "owners": [
+    "FU-C4-FOCUS-OPEN",
+    "FU-C4-CMDK-SEARCH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/app/commerce/invoices/<param>",
+    "/app/crm/contacts",
+    "/app/crm/contacts/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/app/commerce/invoices/<param>",
+    "/app/crm/contacts",
+    "/app/crm/contacts/<param>"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C5",
+   "file": "c-customer.spec.ts",
+   "line": 334,
+   "title": "C5 the detail page shows only this customer's quotes, invoices, payments, bookings, notes and tasks",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts/<param>/overview"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts/<param>/overview"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C6",
+   "file": "c-customer.spec.ts",
+   "line": 407,
+   "title": "C6 labels are plain on a customer's pages: no event codes, raw ids or stored values",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts/<param>/overview"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts/<param>/overview"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C7",
+   "file": "c-customer.spec.ts",
+   "line": 459,
+   "title": "C7 CSV import, tags, trash and undo work",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts",
+    "/app/trash"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts",
+    "/app/trash"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C8",
+   "file": "c-customer.spec.ts",
+   "line": 586,
+   "title": "C8 the customer list is the first thing on screen",
+   "tags": [],
+   "owners": [
+    "CONTACTS-LIST-FIRST"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "C-WA1",
+   "file": "cd-whatsapp-capture.spec.ts",
+   "line": 94,
+   "title": "C-WA1 a pasted WhatsApp message lands on the customer's timeline, found or created by E.164",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/app/crm/contacts/<param>/notes"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/app/crm/contacts/<param>/notes"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D-WA1",
+   "file": "cd-whatsapp-capture.spec.ts",
+   "line": 142,
+   "title": "D-WA1 a customer captured from WhatsApp is quoted: New quote opens with them chosen",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D1",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 307,
+   "title": "D1 KEY on: a pasted WhatsApp message drafts the quote lines from the real catalog",
+   "tags": [
+    "@ai-on"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D1",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 320,
+   "title": "D1 KEY off: the manual New quote form builds the same quote from the catalog",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D2",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 360,
+   "title": "D2 edit a draft quote",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D3",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 379,
+   "title": "D3 'WhatsApp' opens the customer's own number with the /quote/<token> link; 'Copy link' works; no Gmail needed",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D4",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 417,
+   "title": "D4 the customer's quote page shows the business name and logo, the lines, subtotal, discount, tax and total",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/quote/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/quote/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D5",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 448,
+   "title": "D5 the customer accepts naming the terms version; the owner sees the acceptance on Today",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/quote/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/quote/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D6",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 479,
+   "title": "D6 Convert on the accepted quote creates an invoice carrying the lines, tax, discount and notes",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D7",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 513,
+   "title": "D7 a deposit counts in Owed and Revenue on Today, Sales and Money",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "D7-RETARGET"
+   ],
+   "surfaces_auto": [],
+   "surfaces_extra": [
+    "/app/commerce",
+    "/app/command-center",
+    "/app/money"
+   ],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/app/commerce",
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D8",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 541,
+   "title": "D8 a part-paid invoice offers Record balance and Remind",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "D9",
+   "file": "d-quote-deposit.spec.ts",
+   "line": 553,
+   "title": "D9 bulk Void never deletes a quote",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "D",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E1",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 327,
+   "title": "E1 the preview total equals the saved total for every mix of discount and tax",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices/new"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices/new"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E2",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 358,
+   "title": "E2 quantities follow the decimals ruling: 2.5 on a non-stock line is kept; a stock line takes whole units",
+   "tags": [],
+   "owners": [
+    "DECIMALS-WEB",
+    "DECIMALS-SERVER"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices/new"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices/new"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E3",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 397,
+   "title": "E3 amounts show in the business currency everywhere",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices",
+    "/app/commerce/invoices/<param>",
+    "/app/commerce/invoices/new",
+    "/public/invoice/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices",
+    "/app/commerce/invoices/<param>",
+    "/app/commerce/invoices/new",
+    "/public/invoice/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E4",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 435,
+   "title": "E4 the VAT number prints on the invoice, the receipt and the PDF whenever tax is charged",
+   "tags": [],
+   "owners": [
+    "VAT-BASICS"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices/<param>",
+    "/app/settings/business",
+    "/public/invoice/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices/<param>",
+    "/app/settings/business",
+    "/public/invoice/<param>"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E5",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 482,
+   "title": "E5 a draft cannot be shared",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E6",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 503,
+   "title": "E6 once issued, 'WhatsApp' and 'Copy link' share /public/invoice/<token>",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "INVOICE-SHARE-DOORS"
+   ],
+   "surfaces_auto": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E7",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 531,
+   "title": "E7 the owner records a part payment in cash and the balance by bank transfer; the customer gets a receipt link",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "INVOICE-SHARE-DOORS"
+   ],
+   "surfaces_auto": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E8a",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 566,
+   "title": "E8a the customer says 'I've paid by bank transfer'; Needs you shows it; Confirm records the payment in one tap",
+   "template": true,
+   "tags": [],
+   "owners": [
+    "CLAIM-LOOP"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/pay/link/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/pay/link/<param>"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E8b",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 566,
+   "title": "E8b the customer says 'I've paid by bank transfer'; Needs you shows it; 'Not yet' leaves the invoice open",
+   "template": true,
+   "tags": [],
+   "owners": [
+    "CLAIM-LOOP"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/pay/link/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/pay/link/<param>"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E8c",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 611,
+   "title": "E8c the owner is alerted of a bank-transfer claim (push, else email)",
+   "tags": [
+    "@staging"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/pay/link/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/pay/link/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E9",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 634,
+   "title": "E9 the customer pays on /pay/link with WiPay (sandbox); the invoice is paid, the customer gets a receipt and the owner is alerted",
+   "tags": [
+    "@staging"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/pay/link/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/pay/link/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E10",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 663,
+   "title": "E10 refund a manual payment (the whole payment)",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E11",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 682,
+   "title": "E11 Duplicate keeps the client, tax, discount and notes",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E12",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 707,
+   "title": "E12 'Download PDF' gives a one-invoice A4 document",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/commerce/invoices/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E13",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 722,
+   "title": "E13 a voided invoice's link says it is voided",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/pay/link/<param>",
+    "/public/invoice/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/pay/link/<param>",
+    "/public/invoice/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "E14",
+   "file": "e-invoice-paid.spec.ts",
+   "line": 737,
+   "title": "E14 the overdue job puts an unpaid invoice in Today's 'ready to send'; email only with Gmail",
+   "tags": [
+    "@scheduler"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "E",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F1",
+   "file": "f-bookings.spec.ts",
+   "line": 280,
+   "title": "F1 /book/<slug> lists the bookable services with staff and prices; the owner shares the slug, not the id",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "PUBLIC-BOOKING-SERVICE-INFO"
+   ],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F2",
+   "file": "f-bookings.spec.ts",
+   "line": 315,
+   "title": "F2 the time picker offers exactly the free slots the server lists",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F3",
+   "file": "f-bookings.spec.ts",
+   "line": 334,
+   "title": "F3 only the payment methods enabled in Settings > Getting paid are offered; no PayPal for TTD without its own keys",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "CHECKOUT-GETTING-PAID"
+   ],
+   "surfaces_auto": [
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F4",
+   "file": "f-bookings.spec.ts",
+   "line": 375,
+   "title": "F4 an optional deposit can be taken",
+   "tags": [],
+   "owners": [
+    "SWP-SERVICE-DEPOSIT"
+   ],
+   "proposed_owners": [
+    "PUBLIC-BOOKING-SERVICE-INFO"
+   ],
+   "surfaces_auto": [
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/book/<param>"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F5",
+   "file": "f-bookings.spec.ts",
+   "line": 415,
+   "title": "F5 the owner gets a push alert, or an email as fallback, within a minute",
+   "tags": [
+    "@staging"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F6",
+   "file": "f-bookings.spec.ts",
+   "line": 436,
+   "title": "F6 the booking shows in Schedule with the customer's and the staff member's names",
+   "tags": [],
+   "owners": [
+    "SWP-CALENDAR-TRUTH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/bookings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F7a",
+   "file": "f-bookings.spec.ts",
+   "line": 503,
+   "title": "F7a the owner confirms a booking, then completes it: the invoice bills the price",
+   "tags": [],
+   "owners": [
+    "SWP-CALENDAR-TRUTH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/bookings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F7b",
+   "file": "f-bookings.spec.ts",
+   "line": 523,
+   "title": "F7b completing a booking whose deposit was paid bills the price less the deposit",
+   "tags": [],
+   "owners": [
+    "SWP-CALENDAR-TRUTH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/bookings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F7c",
+   "file": "f-bookings.spec.ts",
+   "line": 542,
+   "title": "F7c the customer cancelled a booking whose deposit was paid: the owner records it and the deposit is forfeit",
+   "tags": [],
+   "owners": [
+    "SWP-CALENDAR-TRUTH"
+   ],
+   "proposed_owners": [
+    "BOOKING-FORFEIT-EVENT"
+   ],
+   "surfaces_auto": [
+    "/app/bookings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F7d",
+   "file": "f-bookings.spec.ts",
+   "line": 561,
+   "title": "F7d the owner marks a no-show",
+   "tags": [],
+   "owners": [
+    "SWP-CALENDAR-TRUTH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/bookings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F7e",
+   "file": "f-bookings.spec.ts",
+   "line": 569,
+   "title": "F7e the business cancels a booking whose deposit was paid: the deposit is not forfeit",
+   "tags": [],
+   "owners": [
+    "SWP-CALENDAR-TRUTH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/bookings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F8",
+   "file": "f-bookings.spec.ts",
+   "line": 587,
+   "title": "F8 tomorrow's booking appears in Today's 'ready to send' reminders",
+   "tags": [
+    "@scheduler"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "F9",
+   "file": "f-bookings.spec.ts",
+   "line": 598,
+   "title": "F9 no primary button is covered at any point (customer checkout, the owner's booking and calendar)",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/bookings",
+    "/app/schedule/calendar",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings",
+    "/app/schedule/calendar",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G1",
+   "file": "g-sell-online.spec.ts",
+   "line": 442,
+   "title": "G1 the store shows each listed product once, with its stock state",
+   "tags": [],
+   "owners": [
+    "SWP-STORE-PUBLIC-POLISH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G2",
+   "file": "g-sell-online.spec.ts",
+   "line": 470,
+   "title": "G2 the product page renders from the storefront payload and calls no missing route",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>/product/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>/product/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G3",
+   "file": "g-sell-online.spec.ts",
+   "line": 499,
+   "title": "G3 the cart stops at the stock, and checkout refuses an oversell in plain words",
+   "tags": [],
+   "owners": [
+    "SWP-STORE-PUBLIC-POLISH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G4",
+   "file": "g-sell-online.spec.ts",
+   "line": 611,
+   "title": "G4 only the payment methods Settings > Getting paid enables are offered at checkout",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "CHECKOUT-GETTING-PAID"
+   ],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G5",
+   "file": "g-sell-online.spec.ts",
+   "line": 650,
+   "title": "G5 a paid order has an invoice, a payment and ledger postings, including COGS",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G6",
+   "file": "g-sell-online.spec.ts",
+   "line": 706,
+   "title": "G6 the owner is alerted of a paid order (push, else email)",
+   "tags": [
+    "@staging"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G7",
+   "file": "g-sell-online.spec.ts",
+   "line": 724,
+   "title": "G7 the order shows in Sales > Orders with its number, customer, items and total in the business currency",
+   "tags": [],
+   "owners": [
+    "SALES-ORDERS-TAB"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/commerce",
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/commerce",
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G8",
+   "file": "g-sell-online.spec.ts",
+   "line": 755,
+   "title": "G8 an offline store says 'temporarily unavailable'",
+   "tags": [],
+   "owners": [
+    "SWP-STORE-PUBLIC-POLISH"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G9",
+   "file": "g-sell-online.spec.ts",
+   "line": 786,
+   "title": "G9 the in-app preview and the /widgets/* embeds render; the full booking page frames only inside the app",
+   "tags": [],
+   "owners": [
+    "SWP-STORE-FRAME"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/store"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G10",
+   "file": "g-sell-online.spec.ts",
+   "line": 890,
+   "title": "G10 no unearned badge on the store page",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "G11",
+   "file": "g-sell-online.spec.ts",
+   "line": 903,
+   "title": "G11 /site/<slug> redirects to /book/<slug>, also for a business that published a page in the old builder",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/site/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "G",
+   "track": "follow-on",
+   "surfaces": [
+    "/site/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H1",
+   "file": "h-money.spec.ts",
+   "line": 279,
+   "title": "H1 Money > Overview shows cash, owed to you, you owe, this month's profit and safe-to-spend, each equal to the ledger",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "MONEY-OVERVIEW-OWED"
+   ],
+   "surfaces_auto": [
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H2",
+   "file": "h-money.spec.ts",
+   "line": 312,
+   "title": "H2 the cash forecast on Money > Overview opens on the ledger's cash",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H3",
+   "file": "h-money.spec.ts",
+   "line": 329,
+   "title": "H3 Money in lists payments by method, refunds and pending bank-transfer claims",
+   "tags": [],
+   "owners": [
+    "CLAIM-LOOP"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/money"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H4",
+   "file": "h-money.spec.ts",
+   "line": 373,
+   "title": "H4 add an expense: a category from a list, the date today in Trinidad, a receipt photo from the camera",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H4b",
+   "file": "h-money.spec.ts",
+   "line": 428,
+   "title": "H4b the receipt photo uploads and shows on another device",
+   "tags": [
+    "@staging"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/expenses",
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/expenses",
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H5",
+   "file": "h-money.spec.ts",
+   "line": 449,
+   "title": "H5 record a bill to pay later, then pay it choosing the account and the method",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/expenses/<param>",
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/expenses/<param>",
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H6",
+   "file": "h-money.spec.ts",
+   "line": 496,
+   "title": "H6 void a posted expense, with a confirm step",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/expenses/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/expenses/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H7a",
+   "file": "h-money.spec.ts",
+   "line": 520,
+   "title": "H7a marking an expense recurring creates its schedule",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H7b",
+   "file": "h-money.spec.ts",
+   "line": 538,
+   "title": "H7b scheduler run: a recurring expense generates on schedule",
+   "tags": [
+    "@scheduler"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H8",
+   "file": "h-money.spec.ts",
+   "line": 561,
+   "title": "H8 report tabs switch without crashing",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H9",
+   "file": "h-money.spec.ts",
+   "line": 591,
+   "title": "H9 'Send to my accountant' asks for the accountant's email and produces the export ZIP",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "JOURNEY-SPEC-RACES"
+   ],
+   "surfaces_auto": [
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H9b",
+   "file": "h-money.spec.ts",
+   "line": 657,
+   "title": "H9b the accountant receives the export by email",
+   "tags": [
+    "@staging"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "H10",
+   "file": "h-money.spec.ts",
+   "line": 677,
+   "title": "H10 no invented figures on the Money screens",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/expenses/<param>",
+    "/app/money"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/expenses/<param>",
+    "/app/money"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "harness-self-check.spec.ts",
+   "line": 70,
+   "title": "a customer's context starts with no session: no cookie, no stored token, and /app sends it to sign-in",
+   "tags": [
+    "@harness"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app",
+    "/robots.txt"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/app",
+    "/robots.txt"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "harness-self-check.spec.ts",
+   "line": 85,
+   "title": "a bare browser.newContext() or browser.newPage() is refused in a journey: it would start signed in as the owner, unwatched",
+   "tags": [
+    "@harness"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "harness-self-check.spec.ts",
+   "line": 91,
+   "title": "a member is a member of the owner's business: module scopes refuse them, not tenancy, and their browser opens the owner's business",
+   "tags": [
+    "@harness"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/app"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "harness-self-check.spec.ts",
+   "line": 142,
+   "title": "are each raised against the context that made them",
+   "tags": [
+    "@harness"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/robots.txt"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/robots.txt"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "harness-self-check.spec.ts",
+   "line": 160,
+   "title": "is raised",
+   "tags": [
+    "@harness"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/robots.txt"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/robots.txt"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "harness-self-check.spec.ts",
+   "line": 178,
+   "title": "is raised, though the API refused it with a 403",
+   "tags": [
+    "@harness"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/robots.txt"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/robots.txt"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "harness-self-check.spec.ts",
+   "line": 187,
+   "title": "an allowance the spec declares (allowBusinessNamed) lets a leg name another business on purpose, and is recorded",
+   "tags": [
+    "@harness"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/robots.txt"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/robots.txt"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I1",
+   "file": "i-today.spec.ts",
+   "line": 230,
+   "title": "I1 Today has exactly 4 blocks, served by one server read",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I2",
+   "file": "i-today.spec.ts",
+   "line": 259,
+   "title": "I2 Needs you lists approvals and bank-transfer claims, each with its inline actions",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I2b",
+   "file": "i-today.spec.ts",
+   "line": 295,
+   "title": "I2b Needs you lists a proposal KEY made on its own",
+   "tags": [
+    "@ai-on",
+    "@scheduler"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I3",
+   "file": "i-today.spec.ts",
+   "line": 315,
+   "title": "I3 the Today block lists today's bookings, due invoices, tasks and orders, each one tap from its action",
+   "tags": [],
+   "owners": [
+    "TODAY-AGGREGATE"
+   ],
+   "proposed_owners": [
+    "JOURNEY-SPEC-RACES"
+   ],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I3b",
+   "file": "i-today.spec.ts",
+   "line": 357,
+   "title": "I3b overdue invoices and 'ready to send' reminders show in Today, each one tap from WhatsApp",
+   "tags": [
+    "@scheduler"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I4",
+   "file": "i-today.spec.ts",
+   "line": 380,
+   "title": "I4 Pulse equals Money > Overview",
+   "tags": [],
+   "owners": [
+    "TODAY-AGGREGATE"
+   ],
+   "proposed_owners": [
+    "MONEY-OVERVIEW-OWED"
+   ],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/app/financial-flow"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/app/financial-flow"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I5",
+   "file": "i-today.spec.ts",
+   "line": 439,
+   "title": "I5 no metaphor labels or invented statistics on a fresh business's Today",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I6",
+   "file": "i-today.spec.ts",
+   "line": 453,
+   "title": "I6 a staff member sees only tiles for their modules, and no Pulse without revenue read",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "I7",
+   "file": "i-today.spec.ts",
+   "line": 490,
+   "title": "I7 Today's load at 375px on throttled 3G (tracked against the 3 s budget, not pass/fail)",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "I",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J1",
+   "file": "j-team.spec.ts",
+   "line": 231,
+   "title": "J1 the owner invites by email, case-insensitive: the same address in other letters is refused",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/settings/team"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app/settings/team"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J2",
+   "file": "j-team.spec.ts",
+   "line": 268,
+   "title": "J2 the invite offers the role presets Admin, Front desk and Bookkeeper; each grants its own scope set; scopes are optional",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/settings/team"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app/settings/team"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J3",
+   "file": "j-team.spec.ts",
+   "line": 298,
+   "title": "J3 the role control resets after each invite",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/settings/team"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app/settings/team"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J4",
+   "file": "j-team.spec.ts",
+   "line": 317,
+   "title": "J4 a pending invite looks pending and is not counted as a member",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/settings/team"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app/settings/team"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J5",
+   "file": "j-team.spec.ts",
+   "line": 335,
+   "title": "J5 a staff member's menu shows only the hubs they may open",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J6",
+   "file": "j-team.spec.ts",
+   "line": 349,
+   "title": "J6 a refused screen says 'No access, ask the owner', never zeros",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [],
+   "surfaces_extra": [
+    "/app/expenses",
+    "/app/settings/team"
+   ],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app/expenses",
+    "/app/settings/team"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J7",
+   "file": "j-team.spec.ts",
+   "line": 380,
+   "title": "J7 staff cannot read webhook secrets or API keys, nor write stock or projects outside their scope",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J8",
+   "file": "j-team.spec.ts",
+   "line": 425,
+   "title": "J8 a removed member is told they were removed",
+   "tags": [],
+   "owners": [
+    "SWP-REMOVED-MEMBER-NOTICE"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J9",
+   "file": "j-team.spec.ts",
+   "line": 450,
+   "title": "J9 'My account' is the member's own account, separate from Business profile",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/app/settings/profile"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app/command-center",
+    "/app/settings/profile"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "J10",
+   "file": "j-team.spec.ts",
+   "line": 489,
+   "title": "J10 the Staff screen in Schedule says booking staff are not app logins",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/bookings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "J",
+   "track": "launch",
+   "surfaces": [
+    "/app/bookings"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K1",
+   "file": "k-key.spec.ts",
+   "line": 194,
+   "title": "K1 KEY-off: no KEY UI on any v1 screen, and Ctrl+J opens nothing",
+   "tags": [],
+   "owners": [
+    "SWP-KEY-SHELL-SMOKE"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/settings"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "skipped",
+     "desktop": "skipped"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/settings"
+   ],
+   "launch_covered": true,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K2",
+   "file": "k-key.spec.ts",
+   "line": 248,
+   "title": "K2 KEY opens only from the header button (phones too) or Ctrl+J, never by itself, and never covers a button",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "KEY-JOURNEY-K"
+   ],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/app/schedule/calendar"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "skipped",
+     "desktop": "skipped"
+    }
+   },
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center",
+    "/app/schedule/calendar"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K2b",
+   "file": "k-key.spec.ts",
+   "line": 295,
+   "title": "K2b Space presses the focused control (a button, a tab, a switch); on the page it is still push-to-talk",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/app/crm/contacts",
+    "/app/expenses",
+    "/app/settings/notifications"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center",
+    "/app/crm/contacts",
+    "/app/expenses",
+    "/app/settings/notifications"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K3",
+   "file": "k-key.spec.ts",
+   "line": 380,
+   "title": "K3 Send, Deep think and Enter all send the message",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "KEY-JOURNEY-K"
+   ],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "skipped",
+     "desktop": "skipped"
+    }
+   },
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K4",
+   "file": "k-key.spec.ts",
+   "line": 410,
+   "title": "K4 one session-list request per open of the drawer",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [
+    "KEY-JOURNEY-K"
+   ],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "skipped",
+     "desktop": "skipped"
+    }
+   },
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K5",
+   "file": "k-key.spec.ts",
+   "line": 432,
+   "title": "K5 KEY answers who owes me, what's on today and how this month went, from the business's own data and within scopes",
+   "tags": [
+    "@ai-on"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K6",
+   "file": "k-key.spec.ts",
+   "line": 510,
+   "title": "K6 the paste-message box on New quote, New invoice and New booking drafts from the real catalog",
+   "tags": [
+    "@ai-on"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K7",
+   "file": "k-key.spec.ts",
+   "line": 533,
+   "title": "K7 a write asked for in chat shows a draft card with Confirm and Edit in the chat; Confirm makes it",
+   "tags": [
+    "@ai-on"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "K8",
+   "file": "k-key.spec.ts",
+   "line": 549,
+   "title": "K8 a proposal KEY makes on its own appears in Needs you",
+   "tags": [
+    "@ai-on",
+    "@scheduler"
+   ],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "tagged",
+   "state_jobs": [],
+   "results": {},
+   "journey": "K",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "L1",
+   "file": "l-quick-sale.spec.ts",
+   "line": 189,
+   "title": "L1 + New > Quick sale: pick items and quantities, take cash or a bank transfer; a customer is optional",
+   "tags": [],
+   "owners": [
+    "QUICK-SALE-WEB"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "L",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "L2",
+   "file": "l-quick-sale.spec.ts",
+   "line": 225,
+   "title": "L2 the sale completes in one confirm",
+   "tags": [],
+   "owners": [
+    "QUICK-SALE-WEB"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "L",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "L3",
+   "file": "l-quick-sale.spec.ts",
+   "line": 235,
+   "title": "L3 stock goes down, and the ledger posts the sale and its COGS",
+   "tags": [],
+   "owners": [
+    "QUICK-SALE-WEB"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "L",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "L4",
+   "file": "l-quick-sale.spec.ts",
+   "line": 259,
+   "title": "L4 the receipt link can be shared by WhatsApp or shown as a QR code, and the customer can open it",
+   "tags": [],
+   "owners": [
+    "QUICK-SALE-WEB"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "L",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "L5",
+   "file": "l-quick-sale.spec.ts",
+   "line": 307,
+   "title": "L5 the sale appears in Sales > Orders and in Money > Money in",
+   "tags": [],
+   "owners": [
+    "QUICK-SALE-WEB",
+    "SALES-ORDERS-TAB"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center",
+    "/app/commerce",
+    "/app/payments"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "L",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center",
+    "/app/commerce",
+    "/app/payments"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "L6",
+   "file": "l-quick-sale.spec.ts",
+   "line": 332,
+   "title": "L6 a quick sale does not count toward the invoice cap (the plan table)",
+   "tags": [],
+   "owners": [
+    "QUICK-SALE-WEB"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "failed"
+    }
+   },
+   "journey": "L",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": "L7",
+   "file": "l-quick-sale.spec.ts",
+   "line": 343,
+   "title": "L7 the quick sale works at 375px",
+   "tags": [],
+   "owners": [
+    "QUICK-SALE-WEB"
+   ],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/command-center"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "red",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "failed",
+     "desktop": "skipped"
+    },
+    "key-disabled": {
+     "phone": "failed",
+     "desktop": "skipped"
+    }
+   },
+   "journey": "L",
+   "track": "follow-on",
+   "surfaces": [
+    "/app/command-center"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "smoke.spec.ts",
+   "line": 34,
+   "title": "a fresh owner opens Today; no KEY UI under KEY_DISABLED; nothing covers a primary button",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app",
+    "/app/command-center",
+    "/app/schedule/calendar"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/app",
+    "/app/command-center",
+    "/app/schedule/calendar"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  },
+  {
+   "id": null,
+   "file": "sweep-public-booking-methods.spec.ts",
+   "line": 136,
+   "title": "a TTD business with no PayPal and no WiPay: Cash only, while the gateway answer is pending and after it arrives",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "green",
+   "state_jobs": [
+    "144365138266",
+    "144365139231"
+   ],
+   "results": {
+    "ai-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    },
+    "key-disabled": {
+     "phone": "passed",
+     "desktop": "passed"
+    }
+   },
+   "journey": "F",
+   "track": "launch",
+   "surfaces": [
+    "/app/store",
+    "/book/<param>"
+   ],
+   "launch_covered": false,
+   "state_run": "47137947922"
+  }
+ ]
+}

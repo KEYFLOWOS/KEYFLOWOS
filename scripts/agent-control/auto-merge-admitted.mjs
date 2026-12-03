@@ -12,8 +12,8 @@
  *
  * KF-META-AI-REVIEW-FAILOVER-001 adds:
  *   - the provider-neutral independent semantic review, checked against live
- *     evidence: the PR's Copilot bot reviews and the #80 ChatGPT REVIEW
- *     comments the record cites;
+ *     evidence: the PR's Copilot bot reviews and the control-room ChatGPT
+ *     REVIEW comments the record cites;
  *   - the PR timeline, so a transition that owes a re-run blocks admission
  *     until that run exists and is green;
  *   - with --merge, a second full snapshot immediately before the merge call.
@@ -21,7 +21,8 @@
  *     and base (PR 103 was merged while a newly triggered gate run was pending).
  *
  * KF-META-MERGE-AUTHORITY-001 (F9) adds:
- *   - every snapshot reads all of this repository's issue #80 comments, and
+ *   - every snapshot reads all comments of every control-room ledger issue
+ *     (control-room.json: the archived #80 and the active #273), and
  *     nothing is eligible without a distinct, valid, current ChatGPT grant
  *     for this exact PR, packet, branch, semantic head, final head and base
  *     (lib/merge-grant.mjs). The recheck also requires the same grant;
@@ -43,7 +44,7 @@
 
 import { parseYaml } from './lib/yaml.mjs';
 import { evaluateAdmission, evaluateGrantGate, recheckBeforeMerge, toWorkflowRunSnapshot } from './lib/admission.mjs';
-import { CONTROL_ISSUE } from './lib/events.mjs';
+import { readLedgerComments, onLedgerIssue } from './lib/control-room.mjs';
 import { copilotReviewEvidence, chatgptReviewEvidence } from './lib/semantic-review.mjs';
 
 const token = process.env.GITHUB_TOKEN;
@@ -55,7 +56,7 @@ const grantOnly = process.argv.includes('--grant-only');
 // Every load of this module is a run, whatever name it is started or imported
 // by (a symlink, a bin shim, a wrapper): without credentials it exits 2, never
 // 0, because callers read exit 0 as a verdict (agent-control-gate.yml reads it
-// as the #80 grant). Nothing is exported; tests import the lib modules.
+// as the control-room grant). Nothing is exported; tests import the lib modules.
 if (wantMerge && grantOnly) {
   process.stderr.write('--merge and --grant-only are exclusive\n');
   process.exit(2);
@@ -108,13 +109,16 @@ async function readControlFile(ref, file) {
   }
 }
 
-/** The #80 comments a semantic_review record cites. Other locations are not fetched. */
+/**
+ * The control-room comments a semantic_review record cites, on any issue of
+ * the control-room ledger (control-room.json). Other locations are not fetched.
+ */
 async function chatgptEvidence(ret) {
   const reviews = Array.isArray(ret?.semantic_review?.reviews) ? ret.semantic_review.reviews : [];
-  const own = new RegExp(`^https://github\\.com/${repo.replace(/\./g, '\\.')}/issues/${CONTROL_ISSUE}#issuecomment-(\\d+)$`);
   const evidence = [];
   for (const entry of reviews) {
-    const m = String(entry?.evidence_location || '').match(own);
+    const location = String(entry?.evidence_location || '');
+    const m = onLedgerIssue(location, repo) ? location.match(/#issuecomment-(\d+)$/) : null;
     if (String(entry?.provider || '').toLowerCase() !== 'chatgpt' || !m) continue;
     try {
       evidence.push(chatgptReviewEvidence(await api(`/repos/${repo}/issues/comments/${m[1]}`)));
@@ -153,8 +157,12 @@ async function reviewedHeadLineage(ret, headSha) {
   return lineage;
 }
 
-/** Every comment on this repository's control issue; the grant is read from nowhere else. */
-const controlComments = () => apiAll(`/repos/${repo}/issues/${CONTROL_ISSUE}/comments`);
+/**
+ * Every comment on every control-room ledger issue of this repository, one
+ * listing per issue; the grant is read from nowhere else, and an issue that
+ * cannot be read fails the snapshot rather than reading as empty.
+ */
+const controlComments = () => readLedgerComments(apiAll, repo);
 
 const prIdentity = (pr) => ({
   number: pr.number,

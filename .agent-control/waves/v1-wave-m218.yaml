@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-wave-m218"
+reviewed_head: "fe639722794ccc70ab05b7425a043eb7978173a6"
+control_room_issue: 273
+packets:
+  - "SWP-CALENDAR-TRUTH"
+return_comments:
+  - 7374583432
+reviews:
+  - reviewer_id: "claude-wave-m218-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "fe639722794ccc70ab05b7425a043eb7978173a6"
+  - reviewer_id: "claude-wave-m218-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "fe639722794ccc70ab05b7425a043eb7978173a6"

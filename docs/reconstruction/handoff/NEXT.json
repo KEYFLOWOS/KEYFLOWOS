@@ -1,0 +1,549 @@
+{
+ "_generated": {
+  "by": "scripts/agent-memory/next.mjs",
+  "v1_main_sha": "763a9db15d6ae4274bf5de9c1ace4e6ac1937ab9"
+ },
+ "actions": {
+  "claude": {
+   "now": [
+    {
+     "id": "JOURNEYS-GREEN",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "18 steps still red (B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 to L7); next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
+    },
+    {
+     "id": "V1-GENOME-SURFACES-REVENUE",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "build the web half as RND-M section 6.1 (port the old branch web diff by patch, tests first, plus the surfaces it missed); needs a session that can run the web tests, type check and lint (this cloud session has no node_modules and cannot install)"
+    },
+    {
+     "id": "BOARD-REFRESH",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
+    },
+    {
+     "id": "CLAUDE-LANE-LOOP",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
+    }
+   ],
+   "blocked": [
+    {
+     "id": "IA-012-B",
+     "blocked_by": [
+      "IA-012-A"
+     ]
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-POOL-CONTENTION",
+     "blocked_by": [
+      "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
+     ]
+    }
+   ]
+  },
+  "antigravity": {
+   "now": [
+    {
+     "id": "IA-012-A",
+     "priority": "P0",
+     "stage": "changes_requested",
+     "next_action": "server lane: R8 per the private brief IA-012-R8-PACKET-A-FIX-BRIEF.md on the owner's Drive and #273 7378854844 (scope per D-401); tests first; merge main (2 conflicts); then two Claude-lane reviews"
+    },
+    {
+     "id": "P161",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "fix the one change, then it enters a server wave (merge main first; P444 touches the same Cortex pipeline)"
+    },
+    {
+     "id": "P441",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count"
+    },
+    {
+     "id": "P443",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count"
+    },
+    {
+     "id": "P444",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "fix and return for a delta review; the canary part moves to its own packet"
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "server lane: merge main and take unused fixture prefixes (POOL-CONTENTION needs the same); route disclaimer acceptance through the one server writer that stamps time and actor; restore the BLU-01, BLU-02 and BLU-07 cases; do not overwrite a stored acceptance time; then Claude-lane delta reviews"
+    }
+   ],
+   "blocked": [
+    {
+     "id": "V1-E4-POLICY-STATES",
+     "blocked_by": [
+      "V1-FU-BLUEPRINT-POOL-CONTENTION"
+     ]
+    },
+    {
+     "id": "WEB-IA012-APPROVALS",
+     "blocked_by": [
+      "IA-012-B"
+     ]
+    }
+   ]
+  },
+  "owner": {
+   "now": [
+    {
+     "id": "DEPLOY-BY-APPROVAL-BOOTSTRAP",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "owner OKs the bootstrap in the 'KEYFLOWOS ops (owner PC)' window; PC session checks GitHub settings and the server, switches the key's forced command to scripts/deploy-by-key.sh, pings; no deploy"
+    },
+    {
+     "id": "PROD-FACTS-CHECK",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "owner OKs a read-only check in the PC ops session window"
+    },
+    {
+     "id": "OWNER-WORKER-RESTART",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "only if the worker is installed: Stop-ScheduledTask KEYFLOWOS-Claude-Worker, git pull on main, Start-ScheduledTask KEYFLOWOS-Claude-Worker"
+    }
+   ],
+   "blocked": [
+    {
+     "id": "DEPLOY-dd6fdb05a",
+     "blocked_by": [
+      "DEPLOY-BY-APPROVAL-BOOTSTRAP"
+     ]
+    }
+   ]
+  },
+  "pc": {
+   "now": [],
+   "blocked": []
+  }
+ },
+ "owner": {
+  "blocking": [
+   {
+    "id": "OQ-SPEND-BATCH4",
+    "blocks": [
+     "V1-E4-POLICY-STATES"
+    ],
+    "default": null
+   }
+  ],
+  "on_default": [
+   "OQ-PROOF-MUTATED-TIMEOUT",
+   "OQ-STORE-STOCK-COUNT"
+  ],
+  "no_default": [
+   "OQ-HB-03",
+   "OQ-HB-10",
+   "OQ-HB-11",
+   "OQ-HB-12",
+   "OQ-STATE-19"
+  ]
+ },
+ "capacity": {
+  "claude": 2,
+  "antigravity": 5
+ },
+ "pull": {
+  "claude": [
+   {
+    "id": "S0-SEC-LANE-DEPLOY",
+    "lane": "gate",
+    "priority": "P0",
+    "source": "v1"
+   },
+   {
+    "id": "SWEEP-RERUN-S2",
+    "lane": "gate",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "KEY-PASTE-BOX",
+    "lane": "web",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-VITEST-DECORATOR-METADATA",
+    "lane": "gate",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+    "lane": "web",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "RR-OWNER-RULINGS-RECORD",
+    "lane": "docs",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "S0-DEPENDABOT-FREEZE",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-ARCH-MAP-REFRESH",
+    "lane": "docs",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-OVERLAY-LAYER-TABLE",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CI-MERGE-QUEUE",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACT-PANEL-PRUNE",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACTS-OPEN-DOORS",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-NMS-SERVER-METADATA",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "W11-WEB-ACTION-DETAIL-WRAP",
+    "lane": "web",
+    "priority": "P3",
+    "source": "v1"
+   },
+   {
+    "id": "TOF-CI-PYTHON-HARVESTER",
+    "lane": "gate",
+    "priority": "P3",
+    "source": "v1"
+   }
+  ],
+  "antigravity": [
+   {
+    "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-HEALTH-MONEY-SCOPE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "FU-PRESENCE-REVENUE-SCOPE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
+    "id": "TOF-KNOWLEDGE-UPLOAD",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "RR-JOB-TENANT-CONTEXT",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-COA-SEEDER-AND-INPUT",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-CONTACTS-AUDIT-FLAKE",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "RR-INDEX-COVERAGE-REPORT",
+    "lane": "server",
+    "priority": "P3",
+    "source": "v1"
+   },
+   {
+    "id": "FU-GENOME-EVOLUTION-SURFACES",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Genome evolution, constitution, document-pack, gate-refusal and audit-decision surfaces projected by revenue scope (returned 2026-11-23 inside pkt/V1-FU-GENOME-SURFACES-REVENUE, never merged, never tracked)"
+   },
+   {
+    "id": "FU-L-042",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "SWP-CENSUS-MARKETPLACE: two procurement routes lack their module scope (private detail, D-24); refresh stale census rows (phase 1 batch 2); BUG-057 server remainder"
+   },
+   {
+    "id": "FU-L-068",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Two marketplace order routes need the revenue-read projection that the site order routes have (D-100; private detail, D-24)"
+   },
+   {
+    "id": "FU-L-069",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
+   },
+   {
+    "id": "FU-L-014",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
+   }
+  ]
+ },
+ "rnd_needed": {
+  "RND-G-DATA-INTEGRITY": [
+   {
+    "id": "FU-L-096",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-097",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-100",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-098",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L-099",
+    "priority": "P3",
+    "state": "needed"
+   }
+  ],
+  "RND-H-HYGIENE": [
+   {
+    "id": "FU-L-093",
+    "priority": "P1",
+    "state": "needed"
+   }
+  ],
+  "unclustered": [
+   {
+    "id": "FU-KEY-CORTEX-TOOL-SIGHT",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-NESTED-PLAN",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-READ-FAMILY",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-BOOKINGS-LIST-SCOPE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CAL-DRAWER-REFRESH",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-SUPERVISOR-HARNESS",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-WORKER-LOCK-HANG",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-CENSUS",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-STOREFRONT",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-MONEY-TILES-REFUSED-ZERO",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-STORE-DETAIL-STEPPER-CAP",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WORKER-LOCK-ROLLOVER",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "V1-FU-K12-P41-CLONE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-APCR-PWSH-DETECT",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CAL-CANCEL-QUESTION",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CAL-DRAWER-ONE-BOOKING",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-D256-CITATION",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-D7-CENSUS-AND-PROFIT-LABEL",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-EXIT1-MARKER-TEST",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-TASKKILL-FALLBACK-TEST",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-EBUSY-TIMEOUT-BOUND",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-K12-CENSUS-LIMITS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-DETECTOR-RESIDUALS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KTDH-PHONE-SIGHT-AGE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-L273-NITS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-PAYLINK-TOKEN-HASH",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-PLAN-EXTERNAL-ID-EVIDENCE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-RECEIPT-LINK-RACE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-STATUS-LEGEND-ONE-SIDE",
+    "priority": "P3",
+    "state": "needed"
+   }
+  ]
+ },
+ "unresolvable": [],
+ "counts": {
+  "in_flight_open": 18,
+  "follow_ups_todo": 122,
+  "owner_open": 8
+ }
+}

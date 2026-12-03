@@ -65,7 +65,7 @@ Every one is empty except:
 
 | Table | Rows | What |
 |---|---|---|
-| `businesses` | 3 | all owner-created workspaces (`sachdookie@gmail.com`, `sachdookie.pro@gmail.com`), Dec 2025 – Jan 2026 |
+| `businesses` | 3 | all owner-created workspaces (the owner's two accounts), Dec 2025 – Jan 2026 |
 | `memberships` | 2 | matching |
 | `users` | 2 | matching |
 

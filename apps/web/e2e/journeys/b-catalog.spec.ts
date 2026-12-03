@@ -170,7 +170,7 @@ async function rowAction(page: Page, row: Locator, name: RegExp): Promise<Locato
   const direct = row.getByRole("button", { name }).or(row.getByRole("link", { name })).filter({ visible: true });
   if (await direct.count()) return direct.first();
   const menu = row.getByRole("button", { name: /more|actions|options|menu/i }).filter({ visible: true });
-  expect(await menu.count(), `the row offers '${name.source}' or a More / Actions menu`).toBeGreaterThan(0);
+  await expect.poll(() => menu.count(), { message: `the row offers '${name.source}' or a More / Actions menu` }).toBeGreaterThan(0);
   await menu.first().click();
   const item = page.getByRole("menuitem", { name }).or(page.getByRole("button", { name })).filter({ visible: true });
   await expect(item.first(), `'${name.source}' in the row's menu`).toBeVisible();

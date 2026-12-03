@@ -919,7 +919,7 @@ test.describe("journey G: sell online", () => {
       const res = await shop.goto(`/site/${slug}`);
       await settle(shop, 500);
       test.info().annotations.push({ type: "site-redirect", description: `${res?.status()} ${shop.url()}` });
-      expect(new URL(shop.url()).pathname, "/site/<slug> ends on /book/<slug>").toBe(`/book/${slug}`);
+      await expect(shop, "/site/<slug> ends on /book/<slug>").toHaveURL((u) => u.pathname === `/book/${slug}`);
     });
   });
 });

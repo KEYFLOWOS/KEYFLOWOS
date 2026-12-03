@@ -384,7 +384,9 @@ export function LaunchMode({
               hasTestimonials={_hasTestimonials}
               hasFaq={hasFaq}
               hasPolicies={hasPolicies}
-              hasPaymentMethods={_activeDeliveryMethodsCount > 0}
+              // CHECKOUT-GETTING-PAID (FU-L-061): store readiness's no-payment check, which reads Settings > Getting
+              // paid through the shared reader. It read the count of active delivery methods.
+              hasPaymentMethods={readiness?.items?.some((i) => i.id === "no-payment" && i.resolved) ?? false}
               hasBookingCta={hasBookingCta}
               mobileVerified={false}
             />

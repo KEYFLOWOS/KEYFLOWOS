@@ -23,6 +23,18 @@ import { typeBadge, calculateDiscount } from "./utils";
 import Image from "next/image";
 import { useServedOverHttps } from "./trust-bar";
 
+/**
+ * SWP-STORE-PUBLIC-POLISH (BUG-103): the most of an item the cart may hold. A product whose stock is counted
+ * (available or low, with a number) stops at that number; untracked and backorder products, services and packages
+ * are not capped here. The server refuses an oversell either way (SWP-STORE-OVERSELL); this keeps the screen honest.
+ */
+export function maxCartQuantity(item: Pick<CartItem, "itemType" | "stockStatus" | "availableQuantity">): number {
+  if (item.itemType !== "product") return Number.POSITIVE_INFINITY;
+  if (item.stockStatus !== "available" && item.stockStatus !== "low") return Number.POSITIVE_INFINITY;
+  if (typeof item.availableQuantity !== "number" || !Number.isFinite(item.availableQuantity)) return Number.POSITIVE_INFINITY;
+  return Math.max(0, Math.floor(item.availableQuantity));
+}
+
 type Props = {
   cart: CartItem[];
   cartOpen: boolean;
@@ -188,7 +200,7 @@ export function CartDrawer({
                   <ShoppingCart className="w-4.5 h-4.5" style={{ color: primaryColor }} />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-base text-foreground">Your Cart</h3>
+                  <h3 className="font-semibold text-base text-gray-900">Your Cart</h3>
                   <p className="text-[11px] text-muted-foreground">
                     {cartCount} {cartCount === 1 ? "item" : "items"}
                   </p>
@@ -211,7 +223,7 @@ export function CartDrawer({
                   <ShoppingBag className="w-8 h-8" style={{ color: primaryColor, opacity: 0.5 }} />
                 </div>
                 <div>
-                  <h4 className="text-base font-medium text-foreground/70">Your cart is empty</h4>
+                  <h4 className="text-base font-medium text-gray-700">Your cart is empty</h4>
                   <p className="text-xs text-muted-foreground mt-1">Browse our products and services to get started</p>
                 </div>
                 <button
@@ -290,7 +302,7 @@ export function CartDrawer({
                           }}
                           onKeyDown={(e) => { if (e.key === "Enter") handleApplyPromo(); }}
                           placeholder="Promo code"
-                          className="flex-1 rounded-xl border border-border/50 bg-background/50 px-3 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/40 focus:outline-none transition-all duration-200"
+                          className="flex-1 rounded-xl border border-border/50 bg-background/50 px-3 py-2.5 text-xs text-gray-900 placeholder:text-muted-foreground/40 focus:outline-none transition-all duration-200"
                           style={{ borderColor: promoError ? "rgba(239,68,68,0.4)" : undefined }}
                         />
                         <button
@@ -311,7 +323,7 @@ export function CartDrawer({
                   <div className="space-y-1.5">
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-muted-foreground">Subtotal ({cartCount} {cartCount === 1 ? "item" : "items"})</span>
-                      <span className="text-foreground/70">{formatPrice(cartTotal, cartCurrency)}</span>
+                      <span className="text-gray-700">{formatPrice(cartTotal, cartCurrency)}</span>
                     </div>
                     {discount > 0 && (
                       <div className="flex justify-between items-center text-sm">
@@ -332,7 +344,7 @@ export function CartDrawer({
                       </div>
                     )}
                     <div className="flex justify-between items-center pt-1.5 border-t border-border/50">
-                      <span className="text-base font-semibold text-foreground/80">Total</span>
+                      <span className="text-base font-semibold text-gray-800">Total</span>
                       <span className="text-xl font-bold tabular-nums" style={{ color: primaryColor }}>
                         {formatPrice(orderTotal, cartCurrency)}
                       </span>
@@ -402,6 +414,8 @@ export function CartDrawer({
     const badge = typeBadge(item.itemType, primaryColor, secondaryColor, accentColor);
     const key = `${item.id}_${item.itemType}`;
     const isRemoving = removingItem === key;
+    const cap = maxCartQuantity(item);
+    const atStock = Number.isFinite(cap) && item.quantity >= cap;
     return (
       <div
         key={key}
@@ -441,7 +455,7 @@ export function CartDrawer({
                 <AlertTriangle className="w-3 h-3 text-amber-400/80" />
               )}
             </div>
-            <h4 className="text-sm font-medium text-foreground truncate leading-tight">
+            <h4 className="text-sm font-medium text-gray-900 truncate leading-tight">
               {item.name}
             </h4>
             <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -465,19 +479,25 @@ export function CartDrawer({
             <div className="flex items-center gap-1">
               <button
                 onClick={() => onUpdateQuantity(item.id, item.itemType, -1)}
+                aria-label={`Decrease quantity of ${item.name}`}
                 className="w-8 h-8 min-h-[44px] min-w-[44px] rounded-lg bg-muted hover:bg-muted/80 flex items-center justify-center transition-all duration-200 active:scale-90"
               >
                 <Minus className="w-3 h-3 text-muted-foreground" />
               </button>
-              <span className="text-sm font-semibold w-8 text-center text-foreground tabular-nums">
+              <span className="text-sm font-semibold w-8 text-center text-gray-900 tabular-nums">
                 {item.quantity}
               </span>
               <button
                 onClick={() => onUpdateQuantity(item.id, item.itemType, 1)}
-                className="w-8 h-8 min-h-[44px] min-w-[44px] rounded-lg bg-muted hover:bg-muted/80 flex items-center justify-center transition-all duration-200 active:scale-90"
+                disabled={atStock}
+                aria-label={`Increase quantity of ${item.name}`}
+                className="w-8 h-8 min-h-[44px] min-w-[44px] rounded-lg bg-muted hover:bg-muted/80 flex items-center justify-center transition-all duration-200 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Plus className="w-3 h-3 text-muted-foreground" />
               </button>
+              {atStock && (
+                <span className="ml-1 text-[11px] text-amber-700">Only {cap} in stock</span>
+              )}
             </div>
           )}
           <span className="text-sm font-bold tabular-nums" style={{ color: primaryColor }}>

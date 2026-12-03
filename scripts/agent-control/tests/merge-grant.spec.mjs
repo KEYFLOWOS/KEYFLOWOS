@@ -130,6 +130,42 @@ test('NC provenance: a grant whose URL is not on the target repository control i
   assert.equal(verdict([grantComment({ repository: REPO })]).granted, true);
 });
 
+// ---------------------------------------------------- the ledger (V1-FU-LEDGER-273)
+// The browser URL carries the issue; the API `url` does not, so these clear it.
+
+test('ledger: a grant on the active control-room issue #273 is honoured', () => {
+  const v = verdict([grantComment({}, { issue: 273, url: null })]);
+  assert.equal(v.reason, GRANT_REASONS.GRANTED);
+  assert.equal(v.granted, true);
+});
+
+test('ledger guard: a grant on an issue outside the ledger is refused', () => {
+  assert.equal(reasonOf([grantComment({}, { issue: 999, url: null })]), GRANT_REASONS.PROVENANCE);
+  assert.equal(reasonOf([grantComment({}, { issue: 2730, url: null })]), GRANT_REASONS.PROVENANCE);
+  assert.equal(reasonOf([grantComment({}, { url: null, html_url: `https://github.com/${REPO}/pull/273#issuecomment-1` })]), GRANT_REASONS.PROVENANCE);
+});
+
+test('ledger: a HOLD on #273 holds the target against a later grant on #273', () => {
+  const v = verdict([holdComment('HOLD', 'KF-X-001', { issue: 273, url: null }), grantComment({}, { issue: 273, url: null })]);
+  assert.equal(v.granted, false);
+  assert.equal(v.reason, GRANT_REASONS.HOLD_ACTIVE);
+});
+
+test('ledger: a HOLD on #273 after a grant on #80 supersedes the grant', () => {
+  const v = verdict([grantComment({}, { url: null }), holdComment('HOLD', 'KF-X-001', { issue: 273, url: null })]);
+  assert.equal(v.granted, false);
+  assert.equal(v.reason, GRANT_REASONS.SUPERSEDED);
+});
+
+test('ledger: an injected ledger is the provenance set, exactly', () => {
+  const at = (issue) => grantComment({}, { issue, url: null });
+  const rolled = { ledger: [80, 273, 4000] };
+  assert.equal(evaluateMergeGrant([at(4000)], target(), rolled).reason, GRANT_REASONS.GRANTED);
+  assert.equal(evaluateMergeGrant([at(80)], target(), rolled).reason, GRANT_REASONS.GRANTED);
+  assert.equal(evaluateMergeGrant([at(4001)], target(), rolled).reason, GRANT_REASONS.PROVENANCE);
+  assert.equal(evaluateMergeGrant([at(4000)], target(), { ledger: [80, 273] }).reason, GRANT_REASONS.PROVENANCE);
+});
+
 // --------------------------------------------------------------------------- binding
 
 test('NC binding: a grant for another repository, PR, packet, branch, semantic head, final head or base never grants', () => {

@@ -80,7 +80,8 @@ function installServer(answers: Array<() => Promise<Response>>) {
 async function fillOneLine() {
   const description = await screen.findByPlaceholderText("Item description");
   fireEvent.change(description, { target: { value: "Consultation" } });
-  const price = document.querySelector('input[step="0.01"]') as HTMLInputElement;
+  // DECIMALS-WEB: the price found by its label (a part-quantity field now takes step 0.01 too).
+  const price = screen.getAllByText("Unit Price", { selector: "label" })[0]!.parentElement!.querySelector("input") as HTMLInputElement;
   fireEvent.change(price, { target: { value: "100" } });
   const client = screen.getByRole("option", { name: "Select a client..." }).closest("select") as HTMLSelectElement;
   fireEvent.change(client, { target: { value: "ct_v45b" } });
