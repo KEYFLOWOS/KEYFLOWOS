@@ -13,6 +13,7 @@ import { FONT_PAIRINGS } from "../../app/store/components/store-types";
 import type {
   Business,
   Service,
+  ServiceBookingInfo,
   Staff,
   CommerceProduct,
   CatalogItem,
@@ -24,6 +25,7 @@ import type {
   ShippingZone,
   StoreOrderResponse,
 } from "./components/types";
+import { serviceBookingInfoById } from "./components/service-booking-info";
 import { loadCart, saveCart, loadPromoCode, savePromoCode, bookingReuseKey } from "./components/utils";
 import { BusinessHero } from "./components/business-hero";
 import { todaysHoursLabel } from "./components/store-hours";
@@ -159,6 +161,8 @@ function PublicBookingPageInner() {
   const [business, setBusiness] = useState<Business | null>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [staff, setStaff] = useState<Staff[]>([]);
+  // PUBLIC-BOOKING-SERVICE-INFO (FU-L-063): each bookable service's staff and deposit due, from the storefront read.
+  const [serviceBookingInfo, setServiceBookingInfo] = useState<ServiceBookingInfo[]>([]);
   const [products, setProducts] = useState<CommerceProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -379,11 +383,12 @@ function PublicBookingPageInner() {
   // The storefront read: its settings, and whether the store checkout is offered. Used by the first load and by Try
   // again after a failed read.
   const readStorefront = useCallback(async () => {
-    const sfRes = await apiGet<{ storefront?: StorefrontConfig; storefrontConfig?: StorefrontConfig; shippingZones?: ShippingZone[]; completedOrdersCount?: number }>(`/site/storefront/public/${encodeURIComponent(slug)}`);
+    const sfRes = await apiGet<{ storefront?: StorefrontConfig; storefrontConfig?: StorefrontConfig; shippingZones?: ShippingZone[]; completedOrdersCount?: number; serviceBookingInfo?: unknown }>(`/site/storefront/public/${encodeURIComponent(slug)}`);
     if (sfRes.data?.storefront) setStorefrontConfig(sfRes.data.storefront);
     else if (sfRes.data?.storefrontConfig) setStorefrontConfig(sfRes.data.storefrontConfig);
     if (sfRes.data?.shippingZones) setShippingZones(sfRes.data.shippingZones);
     if (typeof sfRes.data?.completedOrdersCount === 'number') setCompletedOrdersCount(sfRes.data.completedOrdersCount);
+    if (sfRes.data) setServiceBookingInfo(Object.values(serviceBookingInfoById(sfRes.data.serviceBookingInfo)));
     if (sfRes.error) {
       setStoreCheckFailed(true);
       return;
@@ -1245,6 +1250,7 @@ function PublicBookingPageInner() {
           business={business!}
           cart={cart}
           staff={staff}
+          serviceBookingInfo={serviceBookingInfo}
           primaryColor={primaryColor}
           secondaryColor={secondaryColor}
           accentColor={accentColor}
@@ -1390,6 +1396,7 @@ function PublicBookingPageInner() {
               onItemClick={handleItemClick}
               config={storefrontConfig}
               reviewAggregates={reviewAggregates}
+              serviceBookingInfo={serviceBookingInfo}
               isWishlisted={wishlist.isWishlisted}
               onToggleWishlist={(item) =>
                 wishlist.toggle({
