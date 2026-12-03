@@ -152,10 +152,20 @@ function startWithLedger(ledgerText) {
       '-Status', '-RepoRoot', repo, '-LockRoot', path.join(root, 'locks'),
       '-GhPath', path.resolve(STUB_GH), '-ClaudePath', path.resolve(STUB_CLAUDE),
     ], { encoding: 'utf8', timeout: 180000 });
-    return { status: run.status, out: `${run.stdout}\n${run.stderr}` };
+    return { status: run.status, out: plainText(`${run.stdout}\n${run.stderr}`) };
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+}
+
+// pwsh renders a thrown error for the terminal: on a CI runner it adds ANSI colour codes and wraps the
+// message across "| "-prefixed lines, so the same refusal reads "oldest first,\n     | without repeats" there
+// and on one line elsewhere. Compare the words the worker wrote, not the console layout.
+function plainText(out) {
+  return out
+    .replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '')
+    .replace(/\r?\n[ \t]*\|[ \t]*/g, ' ')
+    .replace(/[ \t]+/g, ' ');
 }
 
 test('worker ledger: a worker without control-room.json beside it refuses to start (worker_code_missing)', opts, () => {
