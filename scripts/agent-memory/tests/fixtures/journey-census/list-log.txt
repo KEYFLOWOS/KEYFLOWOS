@@ -1,0 +1,6 @@
+2026-12-02T20:19:57.2022787Z   ✓    1 [phone] › e2e/journeys/a-start-business.spec.ts:166:7 › journey A: start the business › A1 'Start free' on /pricing carries the plan (2.5s)
+2026-12-02T20:20:07.6158833Z   ✓    3 [phone] › e2e/journeys/a-start-business.spec.ts:324:9 › journey A: start the business › onboarding, driven in the browser › A4 the answer is saved (1.2m)
+2026-12-02T20:20:08.0000000Z   -    4 [phone] › e2e/journeys/a-start-business.spec.ts:194:7 › journey A: start the business › A2 sign-up against staging
+2026-12-02T20:20:51.7724626Z   ✘   11 [desktop] › e2e/journeys/b-catalog.spec.ts:338:7 › journey B: set up what I sell › B2 Schedule > Services > New creates a service (20.4s)
+2026-12-02T20:47:10.7684835Z     [phone] › e2e/journeys/b-catalog.spec.ts:233:7 › journey B: set up what I sell › B1 this summary line is not a result 
+  ✓  222 [desktop] › e2e/journeys/sweep-public-booking-methods.spec.ts:136:9 › BUG-037: the public page's Payment step (375x812) › a TTD business: Cash only (18.8s)
