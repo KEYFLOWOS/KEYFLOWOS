@@ -133,7 +133,7 @@ shards and their aggregate are unchanged), D-398 (this record).
    `ok: true` for every control. The CLI and the shard script print the verdict, so a harness event no longer reads
    VACUOUS.
 3. **Retry the delete with back-off.** `removeDir` retries `EBUSY`, `EPERM`, `ENOTEMPTY`, `EACCES`, `EMFILE` and
-   `ENFILE` five times with doubling waits (200 ms to 1.6 s, about 3 s, on top of `rmSync`'s own short retries);
+   `ENFILE` five times with doubling waits (200 ms to 3.2 s, about 6 s, on top of `rmSync`'s own short retries);
    any other error fails at once. `removeWorktree` uses it on its fallback path and reports
    `{ ok: false, code, attempts, detail }` naming the directory.
 4. **A cleanup failure never changes a verdict.** It goes to the summary's `harness_warnings`
