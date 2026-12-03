@@ -527,14 +527,17 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     const OWED = /owed to you|\bowed\b|outstanding/i;
     const IN = /money in|revenue|received|collected/i;
     const CASH = /\bcash(?: balance| on hand)?\b/i;
+    // The Pulse says "This month's profit", Money > Overview "Net Profit (MTD)": payments received less expenses.
+    const PROFIT = /this month's profit|net profit/i;
     // FU-L-066 (C15): Money is read on Money > Overview, not the /app/money index NAV-A2 made of it; Today is read on
     // its Pulse. Neither carries a revenue figure (the Pulse ruling: cash, owed to you, you owe, this month's profit,
-    // safe to spend; the Overview equals it), so there the 400 deposit is read as the cash it brought in: the tenant
-    // is fresh, so the deposit is all its cash. Sales still shows owed and revenue / money in.
+    // safe to spend; the Overview equals it), so there the 400 deposit is read as the cash it brought in and as this
+    // month's profit (payments received less expenses): the tenant is fresh, with no expenses, so both are 400 and the
+    // profit figure carries the revenue claim. Sales still shows owed and revenue / money in.
     const SCREENS = [
       { where: "Sales", path: "/app/commerce", region: null, figures: { owed: [OWED, 600], "revenue / money in": [IN, 400] } },
-      { where: "Today (Pulse)", path: "/app/command-center", region: /^pulse$/i, figures: { owed: [OWED, 600], "cash in": [CASH, 400] } },
-      { where: "Money > Overview", path: "/app/financial-flow", region: null, figures: { owed: [OWED, 600], "cash in": [CASH, 400] } },
+      { where: "Today (Pulse)", path: "/app/command-center", region: /^pulse$/i, figures: { owed: [OWED, 600], "cash in": [CASH, 400], "profit (revenue)": [PROFIT, 400] } },
+      { where: "Money > Overview", path: "/app/financial-flow", region: null, figures: { owed: [OWED, 600], "cash in": [CASH, 400], "profit (revenue)": [PROFIT, 400] } },
     ] as const;
 
     for (const { where, path, region, figures } of SCREENS) {
