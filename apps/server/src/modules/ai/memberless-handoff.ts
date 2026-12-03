@@ -142,7 +142,7 @@ const FOLLOW_UP_PROMISES: readonly RegExp[] = [
   // Any subject or name that will call, contact or message the customer: "The clinic will contact you", "Dr. Smith will call you back".
   new RegExp(String.raw`(?:['’]ll|\bwill|\bshall|\bgoing\s+to)${ADVERB}(?:\s+be)?\s+(?:${TO_YOU})`, 'i'),
   // Delegation: "I'll have someone call you", "I'll ask the team to contact you".
-  new RegExp(String.raw`\b(?:i|we)(?:['’]ll|\s+will)\s+(?:have|get|ask)\s+[^.!?]{1,40}?\s+(?:to\s+)?(?:${TO_YOU})`, 'i'),
+  new RegExp(String.raw`\b(?:i|we)(?:['’]ll|\s+will)\s+(?:have|get|ask)\s+(?=\S)[^.!?]{1,40}?\s+(?:to\s+)?(?:${TO_YOU})`, 'i'),
   // "You'll hear back from us", "You will get a call".
   /\byou(?:['’]ll|\s+will|\s+should|['’]re\s+going\s+to)\s+(?:hear\s+back|hear\s+from\s+(?:us|me|the\s+team|our\s+team|someone)|get\s+(?:a\s+)?(?:call|callback))\b/i,
   // "Expect a call from us".
@@ -151,7 +151,7 @@ const FOLLOW_UP_PROMISES: readonly RegExp[] = [
   new RegExp(String.raw`\b(?:i|we)(?:['’]ve|\s+have)\s+(?:passed|forwarded|escalated|handed|referred|flagged)\s+${THEIR_MESSAGE}\b[^.!?]{0,60}?\b(?:to|with|on)\b`, 'i'),
   new RegExp(String.raw`\b(?:i|we)(?:['’]ll|\s+will)${ADVERB}\s+(?:pass|forward|escalate|hand|refer|flag)\s+${THEIR_MESSAGE}\b[^.!?]{0,60}?\b(?:to|with|on)\b`, 'i'),
   // "I've let the team know", "I've notified the team".
-  /\b(?:i|we)(?:['’]ve|\s+have)\s+(?:let\s+(?:the|our)\s+[a-z'’ -]{1,30}?\s+know|notified\s+(?:the|our))\b/i,
+  /\b(?:i|we)(?:['’]ve|\s+have)\s+(?:let\s+(?:the|our)\s+(?=\S)[a-z'’ -]{1,30}?\s+know|notified\s+(?:the|our))\b/i,
   // The passive: "Your request has been forwarded to our team", "The team has been notified".
   new RegExp(String.raw`\b${THEIR_MESSAGE}\s+(?:has|have|was)\s+been\s+(?:forwarded|passed(?:\s+on)?|escalated|handed\s+over|sent\s+to)\b`, 'i'),
   /\b(?:the|our)\s+(?:[a-z'’-]+\s+)?(?:team|staff|manager|owner)\s+(?:has|have)\s+been\s+(?:notified|informed|alerted)\b/i,
