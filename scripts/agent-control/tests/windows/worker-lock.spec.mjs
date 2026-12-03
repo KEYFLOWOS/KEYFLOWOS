@@ -36,7 +36,7 @@ import {
 
 // The worker's machine-lock name for its default repository and issue. Stated
 // here, not read from the worker: the runbook tells an operator this name.
-const MACHINE_LOCK = 'worker-sach-pro_keyflowos-issue-80.lock';
+const MACHINE_LOCK = 'worker-sach-pro_keyflowos-issue-273.lock';
 
 const machineLock = (world) => path.join(world.lockRoot, MACHINE_LOCK);
 const repoLock = (world) => path.join(world.root, '.agent-control', '.worker', 'worker.lock');
@@ -51,7 +51,7 @@ const errors = (out) => out.split(/\r?\n/).filter((l) => l.includes('[ERROR]'));
 function writeLock(file, pid, processStartedAt, root) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify({
-    pid, process_started_at: processStartedAt, started_at: new Date().toISOString(), repo_root: root, repo: 'SaCH-PRO/KEYFLOWOS', issue: 80,
+    pid, process_started_at: processStartedAt, started_at: new Date().toISOString(), repo_root: root, repo: 'SaCH-PRO/KEYFLOWOS', issue: 273,
   }));
 }
 
@@ -95,7 +95,7 @@ test('two checkouts, one issue: the second worker refuses to start and names the
     assert.equal(invocations(b).length, 0, 'the second worker must not wake claude');
     const said = errors(r.out);
     assert.equal(said.length, 1, `one ERROR, not ${said.length}:\n${r.out}`);
-    assert.match(said[0], /another worker already serves SaCH-PRO\/KEYFLOWOS issue 80 on this machine/);
+    assert.match(said[0], /another worker already serves SaCH-PRO\/KEYFLOWOS issue 273 on this machine/);
     assert.ok(said[0].includes(`pid ${first.pid},`), `the ERROR does not name the owner's pid ${first.pid}: ${said[0]}`);
     assert.ok(said[0].toLowerCase().includes(`repo root ${a.root.toLowerCase()},`), `the ERROR does not name the owner's repo root: ${said[0]}`);
     assert.match(said[0], /started \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\)/, 'the ERROR names when the owner started');
@@ -105,7 +105,7 @@ test('two checkouts, one issue: the second worker refuses to start and names the
 
     const status = worker(b, '-Status');
     assert.equal(status.status, 0, status.out);
-    assert.match(status.out, /machine\s+: held by pid \d+ \(repo root .+, started \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\) -- SaCH-PRO\/KEYFLOWOS issue 80/);
+    assert.match(status.out, /machine\s+: held by pid \d+ \(repo root .+, started \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\) -- SaCH-PRO\/KEYFLOWOS issue 273/);
     assert.ok(status.out.includes(`held by pid ${first.pid} `), `-Status does not show the owner:\n${status.out}`);
     assert.ok(status.out.toLowerCase().includes(`repo root ${a.root.toLowerCase()},`), `-Status does not show the owner's repo root:\n${status.out}`);
   } finally {
@@ -283,7 +283,7 @@ test('four workers started at once from four checkouts: exactly one serves the i
     assert.equal(serving.length, 1, `${serving.length} workers serve one issue`);
     for (const c of refused) {
       assert.equal(c.child.exitCode, 1);
-      assert.match(logOf(c.world), /another worker already serves SaCH-PRO\/KEYFLOWOS issue 80 on this machine/);
+      assert.match(logOf(c.world), /another worker already serves SaCH-PRO\/KEYFLOWOS issue 273 on this machine/);
     }
     assert.equal(readLock(machineLock(worlds[0])).pid, serving[0].child.pid, 'the lock names the worker that is running');
   } finally {

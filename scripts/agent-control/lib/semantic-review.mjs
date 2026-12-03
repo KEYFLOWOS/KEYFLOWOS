@@ -32,7 +32,7 @@
  *         outcome: PASS
  *         reason: null
  *         unresolved_substantive_findings: []
- *         evidence_location: <issue #80 REVIEW comment URL>
+ *         evidence_location: <REVIEW comment URL on a control-room issue (control-room.json)>
  *
  * The record alone proves nothing, because anyone can write a file. Each
  * entry must match live evidence that the admission path fetches:
@@ -48,7 +48,7 @@
  *     explicitly, with at least as many entries as the live review reports
  *     findings, and a finding count that cannot be read fails closed rather
  *     than counting as zero.
- *   - chatgpt: the #80 comment at evidence_location. It must be an unedited
+ *   - chatgpt: the control-room comment at evidence_location. It must be an unedited
  *     AUTHORITY-profile REVIEW from sender chatgpt by an authorized author,
  *     whose one-line reviewed_head, semantic_review_outcome and
  *     unresolved_substantive_findings fields agree with the entry.
@@ -179,7 +179,7 @@ export function copilotReviewEvidence(review) {
 }
 
 /**
- * One live ChatGPT review from an issue #80 comment, REST or `gh` shape.
+ * One live ChatGPT review from a control-room issue (control-room.json) comment, REST or `gh` shape.
  * `valid` is false, with the problems listed, unless the comment could carry
  * review authority at all.
  */

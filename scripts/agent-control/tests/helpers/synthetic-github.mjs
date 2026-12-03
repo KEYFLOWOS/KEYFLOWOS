@@ -10,6 +10,14 @@
  *   A file, not an environment value: Linux caps one environment string at
  *   128 KiB, and a paginated #80 scenario is larger.
  * KF_SYNTHETIC_TRACE   file the request trace is written to on exit
+ *
+ * The control-room ledger (V1-FU-LEDGER-273) is served per issue:
+ *   comments_by_snapshot      issue #80, one list per PR snapshot (the archived issue);
+ *   comments_by_issue         { "<n>": [list per snapshot] }, replacing the above for every issue it names;
+ *   unreadable_issues         [n]: that issue's comment list answers 500;
+ *   comments_by_id            { "<id>": REST comment } for GET /issues/comments/<id>.
+ * With no comments_by_issue entry, the active #273 is served empty, as it is
+ * before anyone posts authority there. Any other issue throws.
  */
 import fs from 'node:fs';
 
@@ -64,10 +72,20 @@ globalThis.fetch = async (url, init = {}) => {
   if (method === 'GET' && path === '/actions/runs') return ok({ workflow_runs: scenario.runs });
   if (method === 'GET' && path === `/pulls/${scenario.pr.number}/reviews`) return ok(page(scenario.reviews, u.search));
   if (method === 'GET' && path === `/issues/${scenario.pr.number}/events`) return ok(page(scenario.events, u.search));
-  if (method === 'GET' && path === '/issues/80/comments') {
-    const comments = scenario.comments_by_snapshot[Math.min(Math.max(snapshot, 0), scenario.comments_by_snapshot.length - 1)];
+  const issueList = method === 'GET' && path.match(/^\/issues\/(\d+)\/comments$/);
+  if (issueList) {
+    const n = issueList[1];
+    if ((scenario.unreadable_issues || []).map(String).includes(n)) {
+      return { ok: false, status: 500, statusText: 'Internal Server Error', json: async () => ({}), text: async () => 'synthetic outage' };
+    }
+    const snapshots = scenario.comments_by_issue?.[n] ?? (n === '80' ? scenario.comments_by_snapshot : n === '273' ? [[]] : null);
+    if (!snapshots) throw new Error(`synthetic fixture rejected unexpected ${method} ${u.pathname}; no network access`);
+    const comments = snapshots[Math.min(Math.max(snapshot, 0), snapshots.length - 1)];
     return ok(page(comments, u.search));
   }
+  const single = method === 'GET' && path.match(/^\/issues\/comments\/(\d+)$/);
+  if (single && scenario.comments_by_id && Object.hasOwn(scenario.comments_by_id, single[1])) return ok(scenario.comments_by_id[single[1]]);
+  if (single) return missing();
   if (method === 'PUT' && path === `/pulls/${scenario.pr.number}/merge`) {
     request.body = JSON.parse(init.body);
     return ok({ merged: true, sha: 'e'.repeat(40), message: 'SYNTHETIC: answered in-process; no merge was sent' });

@@ -3325,12 +3325,12 @@ negative_controls:
 
   - id: NC-F9-PROVENANCE-NOT-CHECKED
     claim: >
-      A grant is read only from the target repository's control issue; a
-      comment whose URL is elsewhere is not one.
+      A grant is read only from the target repository's control-room ledger
+      issues; a comment whose URL is elsewhere is not one.
     mutation:
       file: scripts/agent-control/lib/merge-grant.mjs
       find: |-
-          if (!onTargetIssue(newest, t.repository)) {
+          if (!onLedgerIssue(newest, t.repository, options.ledger ?? LEDGER_ISSUES)) {
       replace: |-
           if (false) {
     proof_command: node --test --test-name-pattern="NC provenance" scripts/agent-control/tests/merge-grant.spec.mjs
@@ -3364,13 +3364,13 @@ negative_controls:
 
   - id: NC-F9-CLI-NO-GRANT-INPUT
     claim: >
-      The real CLI hands the #80 comments it collected to the evaluator; an
+      The real CLI hands the control-room comments it collected to the evaluator; an
       evaluator given none must not merge, so a collector that drops them is
       caught by the referent and the gate check alike.
     mutation:
       file: scripts/agent-control/auto-merge-admitted.mjs
       find: |-
-          const controlComments = () => apiAll(`/repos/${repo}/issues/${CONTROL_ISSUE}/comments`);
+          const controlComments = () => readLedgerComments(apiAll, repo);
       replace: |-
           const controlComments = async () => [];
     proof_command: node --test --test-name-pattern="CLI referent" scripts/agent-control/tests/merge-cli.spec.mjs
@@ -4226,3 +4226,83 @@ negative_controls:
       replace: "name: Check divergence vs main (PR)\n    continue-on-error: true"
     proof_command: node --test --test-name-pattern="NC captured failure" scripts/agent-control/tests/workflow-integrity.spec.mjs
     timeout_ms: 120000
+
+  # ---- V1-FU-LEDGER-273: the control-room ledger (scripts/agent-control/control-room.json)
+
+  - id: NC-LEDGER-READS-ONE-ISSUE
+    claim: >
+      Readers of authority fold every control-room ledger issue; reading only
+      the archived #80 misses a grant, HOLD or RESUME on #273.
+    mutation:
+      file: scripts/agent-control/lib/control-room.mjs
+      find: |-
+          export const ledgerReadPaths = (repository, ledger = LEDGER_ISSUES) => ledger.map(
+      replace: |-
+          export const ledgerReadPaths = (repository, ledger = LEDGER_ISSUES) => [ledger[0]].map(
+    proof_command: node --test --test-name-pattern="ledger" scripts/agent-control/tests/merge-cli.spec.mjs scripts/agent-control/tests/merge-record-audit.spec.mjs scripts/agent-control/tests/control-room.spec.mjs
+    timeout_ms: 240000
+
+  - id: NC-LEDGER-WRITES-ARCHIVED
+    claim: >
+      Writers post to the active control room, the last ledger entry, never to
+      the archived #80.
+    mutation:
+      file: scripts/agent-control/lib/control-room.mjs
+      find: |-
+          `/repos/${repository}/issues/${activeIssue(ledger)}/comments`;
+      replace: |-
+          `/repos/${repository}/issues/${ledger[0]}/comments`;
+    proof_command: node --test --test-name-pattern="ledger" scripts/agent-control/tests/merge-record.spec.mjs scripts/agent-control/tests/merge-record-audit.spec.mjs
+    timeout_ms: 180000
+
+  - id: NC-LEDGER-PARTIAL-READ
+    claim: >
+      An unreadable ledger issue fails the whole read; skipping it would read
+      as "nothing there" and let a merge or a record go ahead blind.
+    mutation:
+      file: scripts/agent-control/lib/control-room.mjs
+      find: |-
+          const listing = await read(path);
+      replace: |-
+          let listing; try { listing = await read(path); } catch { continue; }
+    proof_command: node --test --test-name-pattern="unreadable|readLedgerComments" scripts/agent-control/tests/merge-cli.spec.mjs scripts/agent-control/tests/merge-record.spec.mjs scripts/agent-control/tests/control-room.spec.mjs
+    timeout_ms: 240000
+
+  - id: NC-LEDGER-TRUTH-PARTIAL-READ
+    claim: >
+      The reconcile fold treats an unreadable ledger issue as an unverified
+      authority snapshot, never as an issue with no comments.
+    mutation:
+      file: scripts/agent-control/lib/truth.mjs
+      find: |-
+          return { ok: false, reason: `issue #${issue} unreadable: ${errorText(error)}` };
+      replace: |-
+          continue;
+    proof_command: node --test --test-name-pattern="truth" scripts/agent-control/tests/control-room.spec.mjs
+    timeout_ms: 120000
+
+  - id: NC-PROVENANCE-ANY-ISSUE
+    claim: >
+      Grant provenance is exactly the ledger: a grant on another issue or a
+      pull request of the repository is not one.
+    mutation:
+      file: scripts/agent-control/lib/merge-grant.mjs
+      find: |-
+          const browser = issue !== null && isLedgerIssue(issue, ledger) && url.endsWith(
+      replace: |-
+          const browser = issue !== null && url.endsWith(
+    proof_command: node --test --test-name-pattern="ledger" scripts/agent-control/tests/merge-grant.spec.mjs
+    timeout_ms: 120000
+
+  - id: NC-WORKER-LEDGER-PARTIAL-READ
+    claim: >
+      The local worker stops its tick when any ledger issue cannot be read;
+      selecting over the rest could wake Claude past a HOLD it never saw.
+    mutation:
+      file: scripts/agent-control/claude-worker.ps1
+      find: |-
+          if ($view.code -ne 0) { throw "could not read the control issue $($LedgerIssues[$i])" }
+      replace: |-
+          if ($view.code -ne 0) { continue }
+    proof_command: node --test --test-name-pattern="unreadable ledger issue" scripts/agent-control/tests/worker-ledger.spec.mjs
+    timeout_ms: 240000

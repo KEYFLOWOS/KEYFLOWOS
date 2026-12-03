@@ -1,11 +1,14 @@
 <#
 .SYNOPSIS
-  KEYFLOWOS local Claude worker. Watches control-room issue #80 and wakes
+  KEYFLOWOS local Claude worker. Watches the control room (every issue of the
+  ledger in control-room.json: the archived #80 and the active #273) and wakes
   Claude Code non-interactively for an unprocessed DIRECTIVE or REVIEW.
 
 .DESCRIPTION
   Removes the human from the relay role. The worker:
-    - polls issue #80 through the already-authenticated `gh` CLI;
+    - polls every control-room ledger issue through the already-authenticated
+      `gh` CLI, and selects over all of them in one fold; any issue it cannot
+      read stops the tick (V1-FU-LEDGER-273);
     - selects the newest AUTHORIZED DIRECTIVE / REVIEW (select-directive.ps1:
       sender exactly `chatgpt` AND a comment author in the allowlist);
     - skips it if its message_id is already in the durable cursor file;
@@ -64,7 +67,8 @@
   Defaults: 15 and 30. Overridable so the bound can be proved in seconds.
 
 .PARAMETER LockRoot
-  Where the machine lock lives: one file per repository and control issue,
+  Where the machine lock lives: one file per repository and served (active)
+  control issue,
   shared by every checkout a worker is started from under the same Windows
   user. Default: %LOCALAPPDATA%\KEYFLOWOS\locks, which is per Windows user
   (the user's temp directory when LOCALAPPDATA is unset). Workers run as
@@ -96,7 +100,7 @@ param(
   [string]$InstallLocation,
   [int]$IntervalSeconds = 120,
   [string]$Repo = 'SaCH-PRO/KEYFLOWOS',
-  [int]$IssueNumber = 80,
+  [int]$IssueNumber = 0,
   [string]$RepoRoot,
   [string]$AuthorizedAuthors = 'SaCH-PRO',
   [string]$WorktreeRoot,
@@ -144,6 +148,37 @@ $MaxTotalAttempts = 5
 $WorktreePathBudget = 240
 # Below this a shortened name no longer identifies its directive.
 $MinWorktreeNameLength = 16
+
+# The control-room ledger (control-room.json, V1-FU-LEDGER-273): every listed
+# issue is read and folded; the last is the active issue this worker serves,
+# posts to and keys its machine lock by. An explicit -IssueNumber reads and
+# serves that issue alone (a test channel).
+if ($IssueNumber -gt 0) {
+  $LedgerIssues = @($IssueNumber)
+} else {
+  $ledgerFile = Join-Path $PSScriptRoot 'control-room.json'
+  if (-not (Test-Path -LiteralPath $ledgerFile -PathType Leaf)) {
+    throw "worker_code_missing: the control-room ledger $ledgerFile is not beside the worker; start it from a checkout of admitted main"
+  }
+  $ledgerDoc = Get-Content -Path $ledgerFile -Raw | ConvertFrom-Json
+  # As strict as lib/control-room.mjs parseLedger: every entry must already be a
+  # JSON integer. No string, fraction or boolean is coerced ([int]'273' or
+  # [int]273.6 would silently become an issue number).
+  $rawLedger = @($ledgerDoc.ledger)
+  if ($null -eq $ledgerDoc.ledger -or $rawLedger.Count -eq 0) { throw 'control-room.json lists no control-room issue' }
+  $LedgerIssues = @()
+  for ($i = 0; $i -lt $rawLedger.Count; $i++) {
+    $entry = $rawLedger[$i]
+    if (-not ($entry -is [int] -or $entry -is [long]) -or $entry -le 0) {
+      throw "control-room.json entry $i is not a positive issue number"
+    }
+    if ($i -gt 0 -and $entry -le $LedgerIssues[$i - 1]) {
+      throw 'control-room.json must list positive issue numbers, oldest first, without repeats'
+    }
+    $LedgerIssues += [int]$entry
+  }
+  $IssueNumber = $LedgerIssues[-1]
+}
 
 if (-not $RepoRoot) {
   # Nested Join-Path: Windows PowerShell 5.1 accepts only -Path and -ChildPath.
@@ -379,7 +414,8 @@ function Send-HoldEscalation {
   # Idempotent across a lost ledger write: the marker on the channel is the
   # durable proof the escalation was already made.
   $marker = "<!-- keyflow-worker-held:$($Entry.message_id) -->"
-  if ((Test-Path $CommentsFile) -and ((Get-Content -Path $CommentsFile -Raw) -like "*$marker*")) {
+  $seen = @(@(Get-ChannelFiles) | Where-Object { (Test-Path $_) -and ((Get-Content -Path $_ -Raw) -like "*$marker*") })
+  if ($seen.Count) {
     $Entry.escalation_posted = $true
     Set-AttemptEntry -Entry $Entry
     return
@@ -617,12 +653,23 @@ function Invoke-SubScript {
 # --- control channel ------------------------------------------------------
 # Selection is the command-authority boundary and lives in select-directive.ps1
 # so the rule is proved against fixture comments with exactly this code.
-function Get-PendingDirective {
-  $view = Invoke-Native $GhPath @('issue', 'view', "$IssueNumber", '--repo', $Repo, '--json', 'comments')
-  if ($view.code -ne 0) { throw 'could not read the control issue' }
-  Set-Content -Path $CommentsFile -Value ($view.out -join "`n") -Encoding utf8
+# One comments file per ledger issue: the active issue's is $CommentsFile.
+function Get-ChannelFiles {
+  foreach ($n in $LedgerIssues) {
+    if ($n -eq $IssueNumber) { $CommentsFile } else { Join-Path $StateDir ('comments-{0}.json' -f $n) }
+  }
+}
 
-  $run = Invoke-SubScript 'select-directive.ps1' @('-CommentsFile', $CommentsFile, '-CursorFile', $CursorFile, '-AuthorizedAuthors', $AuthorizedAuthors)
+function Get-PendingDirective {
+  # Every ledger issue, or no selection: a partial channel could miss a newer HOLD.
+  $files = @(Get-ChannelFiles)
+  for ($i = 0; $i -lt $LedgerIssues.Count; $i++) {
+    $view = Invoke-Native $GhPath @('issue', 'view', "$($LedgerIssues[$i])", '--repo', $Repo, '--json', 'comments')
+    if ($view.code -ne 0) { throw "could not read the control issue $($LedgerIssues[$i])" }
+    Set-Content -Path $files[$i] -Value ($view.out -join "`n") -Encoding utf8
+  }
+
+  $run = Invoke-SubScript 'select-directive.ps1' @('-CommentsFile', ($files -join [System.IO.Path]::PathSeparator), '-CursorFile', $CursorFile, '-AuthorizedAuthors', $AuthorizedAuthors)
   $selection = $run.parsed
   # A decision always carries a reason. Anything else is not the selector
   # speaking, and is reported as what it was rather than as a JSON error.
@@ -843,7 +890,8 @@ function Invoke-ClaudeForDirective {
   $prompt = @"
 You are the KEYFLOWOS bounded implementation worker, woken by the local control worker.
 
-An unprocessed ChatGPT control message is on GitHub issue ${IssueNumber}:
+An unprocessed ChatGPT control message is in the control room ($($Directive.url));
+the active control-room issue is GitHub issue ${IssueNumber}:
   message_id: $($Directive.message_id)
   message_type: $($Directive.message_type)
   packet_id: $($Directive.packet_id)
@@ -860,7 +908,8 @@ is checked out elsewhere, stay detached and push with
 Follow the control-plane protocol exactly:
   1. Read CLAUDE.md, AGENTS.md, docs/development/EXECUTION_CONTROL_STANDARD.md and
      docs/development/AGENT_CONTROL_PLANE.md.
-  2. Read issue $IssueNumber with: gh issue view $IssueNumber --repo $Repo --comments
+  2. Read the message at its URL above, and the active issue $IssueNumber with:
+     gh issue view $IssueNumber --repo $Repo --comments
   3. Re-resolve current main and validate it against the directive source_main.
   4. Process message $($Directive.message_id) under the control-plane protocol.
   5. Communicate ACK / PROGRESS / MOMENTUM / CONTRADICTION / RETURN on issue $IssueNumber using gh.
