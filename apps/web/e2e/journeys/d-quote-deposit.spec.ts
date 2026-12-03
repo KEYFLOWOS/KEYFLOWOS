@@ -28,6 +28,12 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
  *   D5  The customer accepts, naming the terms version, and the owner sees the acceptance on Today.
  *   D6  Convert on the accepted quote creates an invoice carrying the lines, tax, discount and notes.
  *   D7  A deposit counts in Owed and Revenue on Today, Sales and Money.
+ *       Sales (/app/commerce) shows owed and revenue / money in. Today's Pulse
+ *       and Money > Overview (/app/financial-flow) show the five figures
+ *       TODAY-AGGREGATE rules (cash, owed to you, you owe, this month's
+ *       profit, safe to spend), with no revenue figure: there the deposit is
+ *       read as owed to you and as the cash it brought in (a fresh tenant's
+ *       only money; FU-L-066, JOURNEYS-RED-ROOT-CAUSE-2026-12-02 C15).
  *   D8  A part-paid invoice offers Record balance and Remind.
  *   D9  Bulk Void never deletes.
  *
@@ -514,26 +520,40 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     test.setTimeout(5 * 60_000);
     const customer = await seedCustomer(request, owner);
     await seedPartPaidInvoice(request, owner, customer.id, 1000, 400);
-    const read = async (path: string) => {
-      await page.goto(path);
-      await settle(page, 2_000);
-      await page.keyboard.press("Escape");
-      return (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
-    };
+    const fold = (text: string) => text.replace(/\s+/g, " ");
 
-    // The labels each screen may use for the two figures (TODAY-AGGREGATE's Pulse says 'owed to you';
-    // Sales and Money say Owed / Outstanding and Revenue / Money in).
+    // The labels each screen may use (TODAY-AGGREGATE's Pulse and Money > Overview say 'Owed to you' and 'Cash';
+    // Sales says Owed / Outstanding and Revenue / Money in).
     const OWED = /owed to you|\bowed\b|outstanding/i;
     const IN = /money in|revenue|received|collected/i;
-    for (const [where, path] of [
-      ["Sales", "/app/commerce"],
-      ["Today", "/app/command-center"],
-      ["Money", "/app/money"],
-    ] as const) {
-      await test.step(`${where}: owed 600, revenue 400`, async () => {
-        const text = await read(path);
-        expect.soft(amountAfter(text, OWED), `${where}: owed`).toBe(600);
-        expect.soft(amountAfter(text, IN), `${where}: revenue / money in`).toBe(400);
+    const CASH = /\bcash(?: balance| on hand)?\b/i;
+    // FU-L-066 (C15): Money is read on Money > Overview, not the /app/money index NAV-A2 made of it; Today is read on
+    // its Pulse. Neither carries a revenue figure (the Pulse ruling: cash, owed to you, you owe, this month's profit,
+    // safe to spend; the Overview equals it), so there the 400 deposit is read as the cash it brought in: the tenant
+    // is fresh, so the deposit is all its cash. Sales still shows owed and revenue / money in.
+    const SCREENS = [
+      { where: "Sales", path: "/app/commerce", region: null, figures: { owed: [OWED, 600], "revenue / money in": [IN, 400] } },
+      { where: "Today (Pulse)", path: "/app/command-center", region: /^pulse$/i, figures: { owed: [OWED, 600], "cash in": [CASH, 400] } },
+      { where: "Money > Overview", path: "/app/financial-flow", region: null, figures: { owed: [OWED, 600], "cash in": [CASH, 400] } },
+    ] as const;
+
+    for (const { where, path, region, figures } of SCREENS) {
+      await test.step(`${where}: ${Object.entries(figures).map(([name, [, want]]) => `${name} ${want}`).join(", ")}`, async () => {
+        await page.goto(path);
+        await settle(page, 2_000);
+        await page.keyboard.press("Escape");
+        const main = page.locator("main").first();
+        const scope = region ? main.getByRole("region", { name: region }).first() : main;
+        // The figures load after the page: read once the owed figure is shown (or 15 s have passed).
+        await expect
+          .poll(async () => amountAfter(fold(await scope.innerText()), OWED), { timeout: 15_000 })
+          .not.toBeNull()
+          .catch(() => {});
+        const text = fold(await scope.innerText());
+        test.info().annotations.push({ type: "d7-screen", description: `${where} (${path}): ${text.slice(0, 600)}` });
+        for (const [name, [label, want]] of Object.entries(figures)) {
+          expect.soft(amountAfter(text, label), `${where}: ${name}`).toBe(want);
+        }
       });
     }
   });
