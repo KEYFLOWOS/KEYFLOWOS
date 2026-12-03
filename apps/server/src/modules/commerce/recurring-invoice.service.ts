@@ -42,13 +42,26 @@ interface SchedulePricing {
 /** Why tax or a discount was sent with no lines to apply it to. */
 const PRICING_WITHOUT_ITEMS = 'metadata.taxRate and the discount apply to metadata.items: send the items, or leave them out';
 
-/** An optional finite number of `metadata`, or a 400 naming the field. */
+/**
+ * A schedule's tax or discount the invoice rules refuse (RECURRING-SCHEDULE-CONTRACT review A3). A 400 on a write;
+ * at run time the schedule is paused with the reason (pauseRefusedSchedule), as a D-13 currency refusal is, so it is
+ * not retried and refused every run.
+ */
+class SchedulePricingRefusal extends BadRequestException {}
+
+/** An optional finite number of `metadata`, or a refusal naming the field. */
 function optionalMetadataNumber(value: unknown, field: string): number | null {
   if (value === undefined || value === null) return null;
   if (typeof value !== 'number' || !Number.isFinite(value)) {
-    throw new BadRequestException(`${field} must be a number`);
+    throw new SchedulePricingRefusal(`${field} must be a number`);
   }
   return value;
+}
+
+/** True when `metadata` holds no lines (absent, null or empty `items`): the schedule bills its `amount` (D10). */
+function hasNoItems(fields: Record<string, unknown>): boolean {
+  const items = fields.items;
+  return items === undefined || items === null || (Array.isArray(items) && items.length === 0);
 }
 
 /** What a schedule stores as `metadata`: the validated lines and pricing, nothing else (null when there are none). */
@@ -166,8 +179,9 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
         name: input.name,
         description: input.description ?? null,
         frequency: input.frequency,
-        // RECURRING-SCHEDULE-CONTRACT (D-13): the amount a schedule without items bills is stored in cents.
-        amount: roundMoney(input.amount),
+        // RECURRING-SCHEDULE-CONTRACT (D-13): the amount a schedule without items bills is stored in cents. With
+        // items it is the total they bill (review A1): the figure the list shows cannot drift from the bill.
+        amount: pricing ? pricing.amounts.total : roundMoney(input.amount),
         currency,
         startDate: new Date(input.startDate),
         endDate: input.endDate ? new Date(input.endDate) : null,
@@ -215,27 +229,30 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
       return null;
     }
     const fields = metadata as Record<string, unknown>;
+    // Review A1: the run reads a stored row with no lines as main did, whatever its tax or discount holds: it bills
+    // `amount`. Those fields are checked only on a write, or when there are lines they price.
+    if (!options.write && hasNoItems(fields)) return null;
     const taxRate = optionalMetadataNumber(fields.taxRate, 'metadata.taxRate');
     const discountValue = optionalMetadataNumber(fields.discountValue, 'metadata.discountValue');
     const rawDiscountType = fields.discountType ?? null;
     if (rawDiscountType !== null && rawDiscountType !== 'PERCENT' && rawDiscountType !== 'FIXED') {
-      throw new BadRequestException('metadata.discountType must be one of the following values: PERCENT, FIXED');
+      throw new SchedulePricingRefusal('metadata.discountType must be one of the following values: PERCENT, FIXED');
     }
     const discountType: 'PERCENT' | 'FIXED' | null = rawDiscountType;
     // CommerceService.validateTaxAndDiscount's rule and wording (R0-D3).
     if (taxRate !== null && (taxRate < 0 || taxRate > 100)) {
-      throw new BadRequestException('Tax rate must be between 0 and 100');
+      throw new SchedulePricingRefusal('Tax rate must be between 0 and 100');
     }
     if (discountValue !== null) {
-      if (discountValue < 0) throw new BadRequestException('Discount value must be non-negative');
+      if (discountValue < 0) throw new SchedulePricingRefusal('Discount value must be non-negative');
       if (discountType === 'PERCENT' && discountValue > 100) {
-        throw new BadRequestException('Percentage discount cannot exceed 100%');
+        throw new SchedulePricingRefusal('Percentage discount cannot exceed 100%');
       }
     }
 
     const items = fields.items;
-    if (items === undefined || items === null || (Array.isArray(items) && items.length === 0)) {
-      if (options.write && (taxRate || discountValue)) throw new BadRequestException(PRICING_WITHOUT_ITEMS);
+    if (hasNoItems(fields)) {
+      if (taxRate || discountValue) throw new BadRequestException(PRICING_WITHOUT_ITEMS);
       return null;
     }
     if (!Array.isArray(items)) {
@@ -299,7 +316,7 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
       }
     }
     if (discountType === 'FIXED' && discountValue !== null && discountValue > amounts.subtotal) {
-      throw new BadRequestException('Fixed discount cannot exceed the subtotal');
+      throw new SchedulePricingRefusal('Fixed discount cannot exceed the subtotal');
     }
 
     return { items: normalized, taxRate, discountType, discountValue, amounts };
@@ -404,7 +421,20 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     if (input.nextRunDate !== undefined) data.nextRunDate = new Date(input.nextRunDate);
     if (input.status !== undefined) data.status = input.status;
     if (input.metadata !== undefined) {
-      data.metadata = storedMetadata(await this.validateScheduleMetadata(input.businessId, input.metadata, { write: true }));
+      const pricing = await this.validateScheduleMetadata(input.businessId, input.metadata, { write: true });
+      data.metadata = storedMetadata(pricing);
+      // Review A1: a schedule with items stores the total they bill as its amount.
+      if (pricing) data.amount = pricing.amounts.total;
+    } else if (input.amount !== undefined) {
+      // Review A1: an amount sent alone does not override what the stored items bill. A stored row the rules refuse
+      // keeps the amount as sent (the run pauses it with the reason).
+      const stored = await this.validateScheduleMetadata(input.businessId, existing.metadata, { write: false }).catch(
+        (err: unknown) => {
+          if (err instanceof BadRequestException || err instanceof NotFoundException) return null;
+          throw err;
+        },
+      );
+      if (stored) data.amount = stored.amounts.total;
     }
 
     const recurringInvoice = await this.prisma.client.recurringInvoice.update({
@@ -580,6 +610,16 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
         const refusal = await this.d13Refusal(recurring);
         if (refusal) {
           await this.pauseRefusedSchedule(recurring, refusal, now);
+          continue;
+        }
+        // RECURRING-SCHEDULE-CONTRACT review A3: a stored schedule whose lines carry a tax or discount the invoice
+        // rules refuse is paused with the reason, the same way, compared on the metadata the scan read; editing
+        // its metadata and resuming it bills the period that was due.
+        const pricing = await this.pricingRefusal(recurring);
+        if (pricing) {
+          await this.pauseRefusedSchedule(recurring, pricing, now, {
+            metadata: { equals: recurring.metadata as Prisma.InputJsonValue },
+          });
           continue;
         }
 
@@ -791,6 +831,21 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
    * currency (D-13), or null when it may. The business is read only for a
    * currency outside D-13: no currency, TTD and USD are always billable.
    */
+  /**
+   * RECURRING-SCHEDULE-CONTRACT review A3: why the scanned schedule's tax or discount may not price its lines
+   * (SchedulePricingRefusal), or null. Any other refusal (a line, a product, whole units) is left to the run, which
+   * records it as a failure as before (P108).
+   */
+  private async pricingRefusal(schedule: { businessId: string; metadata: Prisma.JsonValue | null }): Promise<string | null> {
+    if (!schedule.metadata || typeof schedule.metadata !== 'object' || Array.isArray(schedule.metadata)) return null;
+    try {
+      await this.validateScheduleMetadata(schedule.businessId, schedule.metadata, { write: false });
+      return null;
+    } catch (err: unknown) {
+      return err instanceof SchedulePricingRefusal ? `${err.message}; not billed` : null;
+    }
+  }
+
   private async d13Refusal(schedule: { businessId: string; currency: string | null }): Promise<string | null> {
     const code = normalizeCurrency(schedule.currency);
     if (!code || D13_CURRENCIES.includes(code)) return null;
@@ -813,10 +868,11 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     recurring: { id: string; businessId: string; currency: string; contact?: { businessId: string } | null },
     reason: string,
     now: Date,
+    alsoMatch: Prisma.RecurringInvoiceWhereInput = {},
   ): Promise<void> {
     this.logger.warn(`Recurring invoice ${recurring.id} paused: ${reason}`);
     const paused = await this.prisma.client.recurringInvoice.updateMany({
-      where: { id: recurring.id, status: 'ACTIVE', deletedAt: null, currency: recurring.currency },
+      where: { id: recurring.id, status: 'ACTIVE', deletedAt: null, currency: recurring.currency, ...alsoMatch },
       data: {
         status: 'PAUSED',
         failureCount: { increment: 1 },

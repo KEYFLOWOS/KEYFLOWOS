@@ -15,6 +15,8 @@
  *   RPM-04  RED-BEFORE  quantities go through readLineQuantity: a stock line with 1.5 and a blank quantity are field
  *                       errors and nothing is sent (never a silent 1)
  *   RPM-05  RED-BEFORE  tax seeds from the business's own rate (15), and is off (blank, sent as 0) when none is set
+ *   RPM-06  review A2   Edit on a schedule saved with tax 0, the business rate (15) arriving after Edit opened: the tax
+ *                       stays blank and Update sends taxRate 0
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
@@ -79,7 +81,7 @@ type Call = { method: string; path: string; body: Record<string, unknown> | null
 type SentItem = { description: string; quantity: number; unitPrice: number; productId?: string };
 type SentMetadata = { items: SentItem[]; taxRate?: number; discountType?: string; discountValue?: number };
 
-function installServer(opts: { schedules?: unknown[]; defaultTaxRate?: number | null } = {}) {
+function installServer(opts: { schedules?: unknown[]; defaultTaxRate?: number | null; businessReply?: Promise<void> } = {}) {
   const calls: Call[] = [];
   vi.stubGlobal(
     "fetch",
@@ -88,6 +90,7 @@ function installServer(opts: { schedules?: unknown[]; defaultTaxRate?: number | 
       const method = (init?.method ?? "GET").toUpperCase();
       calls.push({ method, path: url.pathname, body: typeof init?.body === "string" ? (JSON.parse(init.body) as Record<string, unknown>) : null });
       if (url.pathname === `/identity/businesses/${BIZ}`) {
+        if (opts.businessReply) await opts.businessReply;
         return json(200, { id: BIZ, name: "Acme", currency: "TTD", defaultTaxRate: opts.defaultTaxRate ?? null });
       }
       if (url.pathname === `/commerce/businesses/${BIZ}/recurring-invoices`) {
@@ -224,6 +227,27 @@ describe("RECURRING-PANEL-MONEY (FU-L-079): the schedule form sends and reads th
     await settle(30);
     expect(screen.getAllByText(/Enter a quantity, like 1 or 2\.5\./).length).toBeGreaterThan(0);
     expect(server.writes("POST")).toHaveLength(0);
+  }, 20_000);
+
+  it("RPM-06 Edit on a schedule saved with tax 0 keeps tax 0 when the business rate arrives after it opened", async () => {
+    let answerBusiness!: () => void;
+    const businessReply = new Promise<void>((resolve) => { answerBusiness = resolve; });
+    const untaxed = { ...SAVED, amount: 250, metadata: { items: SAVED.metadata.items, taxRate: 0 } };
+    const server = installServer({ schedules: [untaxed], defaultTaxRate: 15, businessReply });
+    render(<RecurringPanel businessId={BIZ} contacts={[]} products={PRODUCTS} currency="TTD" />);
+    fireEvent.click(await screen.findByTitle("Edit", {}, { timeout: 5_000 }));
+    await settle(20);
+    expect(taxInput().value).toBe("");
+    answerBusiness();
+    await settle(30);
+    expect(server.calls.some((c) => c.path === `/identity/businesses/${BIZ}`)).toBe(true);
+    expect(taxInput().value).toBe("");
+    fireEvent.click(screen.getByRole("button", { name: /update schedule/i }));
+    await settle(30);
+    const patches = server.writes("PATCH");
+    expect(patches, JSON.stringify(server.calls)).toHaveLength(1);
+    expect((patches[0]!.body!.metadata as SentMetadata).taxRate).toBe(0);
+    expect(patches[0]!.body!.amount).toBe(250);
   }, 20_000);
 
   it("RPM-05 tax seeds from the business's own rate, and is off when none is set", async () => {

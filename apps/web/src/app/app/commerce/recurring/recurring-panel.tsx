@@ -178,6 +178,9 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
     endDate: "",
     notes: "",
     taxRate: "",
+    // Review A2: the business rate seeds the tax of a new schedule only, until someone types in it. An edited schedule
+    // keeps the tax it was saved with (a blank there is a saved 0, never a field to fill).
+    seedTax: true,
     discountType: "PERCENT" as "PERCENT" | "FIXED",
     discountValue: "",
     items: [blankLine()] as InvoiceLineItem[],
@@ -203,8 +206,8 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
       if (cancelled || rate === null) return;
       const seed = String(rate);
       setBusinessTaxRate(seed);
-      // A new schedule already open, whose tax nobody has typed yet, takes the business's rate.
-      setForm((f) => (f.taxRate === "" ? { ...f, taxRate: seed } : f));
+      // A new schedule already open, whose tax nobody has typed yet, takes the business's rate; an edit does not.
+      setForm((f) => (f.seedTax && f.taxRate === "" ? { ...f, taxRate: seed } : f));
     };
     void loadTaxRate();
     return () => {
@@ -223,6 +226,7 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
       endDate: "",
       notes: "",
       taxRate: businessTaxRate,
+      seedTax: true,
       discountType: "PERCENT",
       discountValue: "",
       items: [blankLine()],
@@ -301,6 +305,7 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
       endDate: rec.endDate ? rec.endDate.split("T")[0] : "",
       notes: rec.description || "",
       taxRate: saved.taxRate === null || saved.taxRate === 0 ? "" : String(saved.taxRate),
+      seedTax: false,
       discountType: saved.discountType,
       discountValue: saved.discountValue === null || saved.discountValue === 0 ? "" : String(saved.discountValue),
       items,
@@ -678,7 +683,7 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-3 rounded-xl bg-muted/20 border border-border/40">
             <div>
               <label className="text-xs text-muted-foreground mb-1.5 block">Tax Rate (%)</label>
-              <input type="number" step="0.01" min="0" max="100" className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm" value={form.taxRate} onChange={(e) => setForm((f) => ({ ...f, taxRate: e.target.value }))} placeholder="0" />
+              <input type="number" step="0.01" min="0" max="100" className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm" value={form.taxRate} onChange={(e) => setForm((f) => ({ ...f, taxRate: e.target.value, seedTax: false }))} placeholder="0" />
             </div>
             <div>
               <label className="text-xs text-muted-foreground mb-1.5 block">Discount Type</label>

@@ -14,8 +14,16 @@
  *           rule (D-164 unchanged): 2.5 x 100.00 at 12.5% less 10% bills 256.25.
  *   RSC-S04 metadata.taxRate and discounts are held to the invoice ranges: 400 with the invoice wording, nothing
  *           written, on create and on update.
- *   RSC-S05 the stored `amount` is rounded to cents (roundMoney): 281.254 is stored as 281.25.
+ *   RSC-S05 the stored `amount` of a schedule without items is rounded to cents (roundMoney): 150.004 is stored as 150.
  *   RSC-S06 a create with every field the contract names answers 201 and stores metadata as typed (no `lineItems`).
+ *
+ * Review repairs (RECUR-correctness A1/A2, RECUR-security A1/A3):
+ *   RSC-S07 a stored row with no items bills `amount` at run time whatever its tax or discount holds
+ *           ({taxRate: "12.5"}, {taxRate: 150}, {discountType: "percent"}), as on main.
+ *   RSC-S08 with items, the stored `amount` is the total they bill: a stated 999 is stored as 281.25, a PATCH of
+ *           `amount` alone keeps it, a PATCH of metadata re-prices it.
+ *   RSC-S09 a stored row with items whose tax the invoice rules refuse is paused with the reason on its run, billed
+ *           nothing, and not refused again on the next run.
  *
  * Wiring: RecurringInvoiceController over the real RecurringInvoiceService, InvoiceWorkflowService, posting chain
  * and the global ValidationPipe options production uses. The runner's due-schedule scan is scoped to this suite's
@@ -296,11 +304,30 @@ describe('RECURRING-SCHEDULE-CONTRACT (FU-L-079): the schedule body is validated
     expect(res.body).not.toHaveProperty('lineItems');
   });
 
-  it('RSC-S05 the stored amount is rounded to cents', async () => {
-    const res = await postSchedule(scheduleBody('rounded', { amount: 281.254 }));
+  it('RSC-S05 the stored amount of a schedule without items is rounded to cents', async () => {
+    const res = await postSchedule(scheduleBody('rounded', { amount: 150.004, metadata: undefined }));
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     const row = await db.recurringInvoice.findUniqueOrThrow({ where: { id: String(res.body.id) } });
-    expect(row.amount).toBe(281.25);
+    expect(row.amount).toBe(150);
+    expect(row.metadata).toBeNull();
+  });
+
+  it('RSC-S08 with items, the stored amount is the total they bill, not the amount stated', async () => {
+    const res = await postSchedule(scheduleBody('itemsamount', { amount: 999 }));
+    expect(res.status, JSON.stringify(res.body)).toBe(201);
+    const id = String(res.body.id);
+    expect((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount).toBe(281.25);
+
+    const amountOnly = await patchSchedule(id, { amount: 5 });
+    expect(amountOnly.status, JSON.stringify(amountOnly.body)).toBe(200);
+    expect((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount).toBe(281.25);
+
+    const repriced = await patchSchedule(id, {
+      amount: 5,
+      metadata: { items: [{ description: 'Retainer hours', quantity: 3, unitPrice: 100 }], taxRate: 12.5 },
+    });
+    expect(repriced.status, JSON.stringify(repriced.body)).toBe(200);
+    expect((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount).toBe(337.5);
   });
 });
 
@@ -353,6 +380,68 @@ describe('RECURRING-SCHEDULE-CONTRACT (FU-L-079): a schedule bills its tax and d
     expect(invoice.discountValue).toBe(10);
     expect(invoice.discountAmount).toBe(25);
     expect(invoice.total).toBe(256.25);
+  });
+
+  it.each([
+    ['a string tax rate', { taxRate: '12.5' }],
+    ['a tax rate over 100', { taxRate: 150 }],
+    ['a lower-case discount type', { discountType: 'percent' }],
+  ])('RSC-S07 a stored row with no items and %s bills its amount, as on main', async (label, metadata) => {
+    const id = `${P}rec_legacy_${label.replace(/[^a-z0-9]+/gi, '_')}`;
+    await db.recurringInvoice.create({
+      data: {
+        id,
+        businessId: ID.biz,
+        contactId: ID.contact,
+        name: `V92Y legacy ${label}`,
+        frequency: 'MONTHLY',
+        amount: 150,
+        currency: 'TTD',
+        startDate: new Date('2026-01-01T00:00:00Z'),
+        nextRunDate: new Date(Date.now() - 60_000),
+        status: 'ACTIVE',
+        metadata,
+      },
+    });
+    const invoice = await billedInvoice(id);
+    expect(invoice.total).toBe(150);
+    expect(invoice.taxRate).toBe(0);
+    expect(invoice.taxAmount).toBe(0);
+    expect(invoice.discountAmount).toBe(0);
+    expect(invoice.items).toHaveLength(1);
+  });
+
+  it('RSC-S09 a stored row with items and a refused tax rate is paused with the reason, billed nothing, refused once', async () => {
+    const id = `${P}rec_badtax`;
+    await db.recurringInvoice.create({
+      data: {
+        id,
+        businessId: ID.biz,
+        contactId: ID.contact,
+        name: 'V92Y refused tax',
+        frequency: 'MONTHLY',
+        amount: 250,
+        currency: 'TTD',
+        startDate: new Date('2026-01-01T00:00:00Z'),
+        nextRunDate: new Date(Date.now() - 60_000),
+        status: 'ACTIVE',
+        metadata: { items: [{ description: 'Retainer hours', quantity: 2.5, unitPrice: 100 }], taxRate: 150 },
+      },
+    });
+    const first = await runner.processRecurringInvoices();
+    expect(first.find((r) => r.recurringId === id)).toBeUndefined();
+    expect(await db.invoice.count({ where: { recurringInvoiceId: id } })).toBe(0);
+    const paused = await db.recurringInvoice.findUniqueOrThrow({ where: { id } });
+    expect(paused.status).toBe('PAUSED');
+    expect(paused.failureCount).toBe(1);
+    expect(paused.lastError).toBe('Tax rate must be between 0 and 100; not billed');
+    expect(paused.generatedCount).toBe(0);
+
+    await runner.processRecurringInvoices();
+    const after = await db.recurringInvoice.findUniqueOrThrow({ where: { id } });
+    expect(after.failureCount).toBe(1);
+    expect(after.status).toBe('PAUSED');
+    expect(await db.invoice.count({ where: { recurringInvoiceId: id } })).toBe(0);
   });
 
   it('RSC-S04 tax and discount are held to the invoice ranges on create and update, nothing written', async () => {
