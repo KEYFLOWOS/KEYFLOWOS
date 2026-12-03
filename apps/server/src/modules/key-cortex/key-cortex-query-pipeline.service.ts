@@ -1,10 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import {
+  ForbiddenException,
+  HttpException,
   Injectable,
   Logger,
   Inject,
   Optional,
   ServiceUnavailableException,
+  forwardRef,
 } from '@nestjs/common';
 import {
   ModelGatewayService,
@@ -12,6 +15,7 @@ import {
   GatewayToolDefinition,
   TaskCategory,
 } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import { AiMemoryService } from '../ai/ai-memory.service';
 import { SemanticMemoryService } from '../ai/semantic-memory.service';
 import { v1ToolRefusalReason } from '../ai/v1-tool-allowlist';
@@ -204,6 +208,9 @@ export class KeyCortexQueryPipelineService {
     @Optional()
     @Inject(KeyCortexExpertiseLensService)
     private readonly expertiseLens?: KeyCortexExpertiseLensService,
+    @Optional()
+    @Inject(forwardRef(() => AiUsageService))
+    private readonly aiUsage?: AiUsageService,
   ) {
     this.MAX_CONTEXT_TOKENS = parseInt(
       process.env.KEY_CORTEX_MAX_CONTEXT_TOKENS ?? '8000',
@@ -652,20 +659,33 @@ export class KeyCortexQueryPipelineService {
         Math.min(2, baseTemperature + toneInfo.temperatureAdjustment),
       );
 
-      const completionResult = await this.modelGateway.complete({
-        businessId: query.businessId,
+      const tools = routeDecision.includeActions
+        ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
+           ((await this.actionsService.buildToolDefinitions(
+             query.businessId,
+           )) as unknown as GatewayToolDefinition[]))
+        : undefined;
+
+      const completionRequest = {
         taskCategory,
         messages,
         temperature: effectiveTemperature,
         maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
-        tools: routeDecision.includeActions
-          ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
-             ((await this.actionsService.buildToolDefinitions(
-               query.businessId,
-             )) as unknown as GatewayToolDefinition[]))
-          : undefined,
-        responseFormat: { type: 'text' },
-      });
+        tools,
+        responseFormat: { type: 'text' as const },
+      };
+
+      const completionResult = this.aiUsage
+        ? await this.aiUsage.trackAndComplete(
+            query.businessId,
+            query.userId,
+            'chat',
+            completionRequest,
+          )
+        : await this.modelGateway.complete({
+            businessId: query.businessId,
+            ...completionRequest,
+          });
 
       // W10-CORTEX-CHAT-SCOPE review SEC-W10CCS-R1 (D-71, D-57): the model's tool calls run only as far
       // as the member may run them (memberToolLoop).
@@ -1122,6 +1142,13 @@ export class KeyCortexQueryPipelineService {
           : undefined,
       } as CortexResponse;
     } catch (error: any) {
+      if (
+        error instanceof ForbiddenException ||
+        (error instanceof HttpException && error.getStatus() === 429)
+      ) {
+        throw error;
+      }
+
       this.logger.error(
         `[processQuery][${correlationId}] Failed: ${error instanceof Error ? error.message : String(error)}`,
         error instanceof Error ? error.stack : undefined,
@@ -1373,19 +1400,32 @@ export class KeyCortexQueryPipelineService {
       let fallbackUsed = false;
       let fallbackProvider: string | undefined;
 
-      const stream = this.modelGateway.streamComplete({
-        businessId: query.businessId,
+      const streamTools = routeDecision.includeActions
+        ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
+           ((await this.actionsService.buildToolDefinitions(
+             query.businessId,
+           )) as unknown as GatewayToolDefinition[]))
+        : undefined;
+
+      const streamRequest = {
         taskCategory,
         messages,
         temperature: effectiveTemperature,
         maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
-        tools: routeDecision.includeActions
-          ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
-             ((await this.actionsService.buildToolDefinitions(
-               query.businessId,
-             )) as unknown as GatewayToolDefinition[]))
-          : undefined,
-      });
+        tools: streamTools,
+      };
+
+      const stream = this.aiUsage
+        ? this.aiUsage.trackAndStream(
+            query.businessId,
+            query.userId,
+            'chat',
+            streamRequest,
+          )
+        : this.modelGateway.streamComplete({
+            businessId: query.businessId,
+            ...streamRequest,
+          });
 
       const toolCallBuffers = new Map<
         number,

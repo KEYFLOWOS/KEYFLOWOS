@@ -684,7 +684,7 @@ export class SubscriptionsService {
       staffCount, productCount, automationCount,
       socialPostCount, emailCampaignCount, leadFormCount,
       expenseCount, webhookCount, listingCount,
-      warehouseCount, reportCount, aiUsageAgg, aiByFeature,
+      warehouseCount, reportCount, aiUsageAgg, aiTotalCostAgg, aiByFeature,
     ] = await Promise.all([
       this.db.contact.count({ where: { businessId, deletedAt: null } }),
       this.countMonthlyBillableInvoices(businessId, startOfMonth),
@@ -706,6 +706,10 @@ export class SubscriptionsService {
         where: { businessId, createdAt: { gte: startOfMonth }, billable: true },
         _sum: { creditsUsed: true, estimatedCost: true },
       }),
+      this.db.aiUsageLog.aggregate({
+        where: { businessId, createdAt: { gte: startOfMonth } },
+        _sum: { estimatedCost: true },
+      }),
       this.db.aiUsageLog.groupBy({
         by: ['feature'],
         where: { businessId, createdAt: { gte: startOfMonth } },
@@ -715,7 +719,7 @@ export class SubscriptionsService {
     ]);
 
     const aiCreditsUsed = aiUsageAgg._sum.creditsUsed ?? 0;
-    const aiCostEstimate = aiUsageAgg._sum.estimatedCost ?? 0;
+    const aiCostEstimate = aiTotalCostAgg._sum.estimatedCost ?? aiUsageAgg._sum.estimatedCost ?? 0;
     const aiLimit = plan.limits.aiCreditsPerMonth;
     const isAiUnlimited = aiLimit === -1;
     const overageCredits = isAiUnlimited ? 0 : Math.max(0, aiCreditsUsed - aiLimit);

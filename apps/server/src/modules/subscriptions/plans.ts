@@ -465,18 +465,18 @@ export const PLANS: Record<string, PlanDefinition> = {
 export const TRIAL_DURATION_DAYS = 1;
 
 /**
- * P443 / KEY-METERING (D-342 Phase 2.4): Typed per-plan AI credit & fair-use
- * entitlement table. Keeps `monthlyCredits` synchronized with
- * `PLANS[plan].limits.aiCreditsPerMonth` and declares explicit fair-use soft
- * caps and monthly spend cap hints per tier.
+ * P443 / KEY-METERING (D-342 Phase 2.4, D-400): Typed per-plan AI credit &
+ * fair-use entitlement table. Keeps `monthlyCredits` synchronized with
+ * `PLANS[plan].limits.aiCreditsPerMonth`. Per D-400 (`OQ-P443-PLAN-CAPS`),
+ * no numeric per-plan spend caps ship here (spend caps are business-set only
+ * via `ModelGatewayService`), and KEYFLOW's fair-use threshold is display-only.
  */
 export interface AiPlanEntitlement {
   readonly plan: 'FREE' | 'FLOW' | 'KEYFLOW';
   readonly monthlyCredits: number;
   readonly isFairUse: boolean;
+  /** Display-only fair-use soft threshold for KEYFLOW (D-400); never blocks calls. */
   readonly fairUseSoftCap: number | null;
-  readonly monthlySpendCapUsd: number;
-  readonly overageAllowed: boolean;
 }
 
 export const AI_PLAN_ENTITLEMENTS: Readonly<Record<'FREE' | 'FLOW' | 'KEYFLOW', AiPlanEntitlement>> = Object.freeze({
@@ -485,24 +485,18 @@ export const AI_PLAN_ENTITLEMENTS: Readonly<Record<'FREE' | 'FLOW' | 'KEYFLOW', 
     monthlyCredits: PLANS.FREE.limits.aiCreditsPerMonth,
     isFairUse: false,
     fairUseSoftCap: null,
-    monthlySpendCapUsd: 2,
-    overageAllowed: false,
   }),
   FLOW: Object.freeze({
     plan: 'FLOW',
     monthlyCredits: PLANS.FLOW.limits.aiCreditsPerMonth,
     isFairUse: false,
     fairUseSoftCap: null,
-    monthlySpendCapUsd: 15,
-    overageAllowed: true,
   }),
   KEYFLOW: Object.freeze({
     plan: 'KEYFLOW',
     monthlyCredits: PLANS.KEYFLOW.limits.aiCreditsPerMonth,
     isFairUse: true,
     fairUseSoftCap: 5000,
-    monthlySpendCapUsd: 50,
-    overageAllowed: true,
   }),
 });
 

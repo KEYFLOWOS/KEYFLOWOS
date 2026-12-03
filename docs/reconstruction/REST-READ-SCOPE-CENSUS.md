@@ -28,9 +28,9 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 - Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **587** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **334** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **582** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **601** (582 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342; 5 AiController metering/budget routes gated behind `ai:read` in P443)
 
 | Disposition | Count |
 | --- | ---: |
@@ -43,7 +43,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 429 |
+| open | 424 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -175,7 +175,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `AiUsageAdminController.platformAlerts` | GET | `/api/admin/ai-usage/platform-alerts` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 | `AiUsageAdminController.platformSummary` | GET | `/api/admin/ai-usage/platform-summary` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 
-### `modules/ai/ai.controller.ts` (55)
+### `modules/ai/ai.controller.ts` (50)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
@@ -189,7 +189,6 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `AiController.getApprovalHistory` | GET | `/ai/businesses/:businessId/ai/approvals/history` | exempt-check | check:listForReader filters AI approval history by the caller's module scopes |
 | `AiController.getAutopilotRules` | GET | `/ai/businesses/:businessId/autopilot-rules` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBriefing` | GET | `/ai/businesses/:businessId/briefing` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `AiController.getBudgetStatus` | GET | `/ai/businesses/:businessId/ai/budget-status` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBusinessGraph` | GET | `/ai/businesses/:businessId/ai/graph` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBusinessPlan` | GET | `/ai/businesses/:businessId/ai/business-plan` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.getBusinessPlanHistory` | GET | `/ai/businesses/:businessId/ai/business-plan/history` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |

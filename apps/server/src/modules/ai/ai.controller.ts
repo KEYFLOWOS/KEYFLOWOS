@@ -1643,7 +1643,8 @@ export class AiController {
     };
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('ai', 'read')
   @Get('businesses/:businessId/ai/budget-status')
   async getBudgetStatus(@Param('businessId') businessId: string) {
     return this.gateway.getBudgetStatus(businessId);

@@ -644,12 +644,13 @@ export class AiUsageService {
     const effectiveCap = isUnlimited ? (planEntitlement.fairUseSoftCap ?? 0) : limit;
     const utilizationPercent =
       effectiveCap > 0 ? Math.min(100, Math.round((creditsUsed / effectiveCap) * 100)) : 0;
+    // D-400: KEYFLOW fair-use cap is display-only and calls still succeed (`allowed: true`),
+    // so never report 'limit_reached' on unlimited/fair-use plans — surface 'warning' instead.
     const status: 'ok' | 'warning' | 'limit_reached' = isUnlimited
-      ? (planEntitlement.fairUseSoftCap !== null && creditsUsed >= planEntitlement.fairUseSoftCap
-          ? 'limit_reached'
-          : utilizationPercent >= 80
-            ? 'warning'
-            : 'ok')
+      ? (planEntitlement.fairUseSoftCap !== null &&
+          (creditsUsed >= planEntitlement.fairUseSoftCap || utilizationPercent >= 80)
+          ? 'warning'
+          : 'ok')
       : (creditsUsed >= limit
           ? 'limit_reached'
           : utilizationPercent >= 80
