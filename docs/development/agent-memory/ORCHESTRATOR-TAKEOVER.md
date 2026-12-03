@@ -8,6 +8,26 @@ everything you are doing can be handed over to another claude account").
 Rule: nothing needed to continue lives only in a session, a container, a scratch directory or a scheduled task. If
 you find something that does, move it into the ledger, `ORCHESTRATOR-STATE.md` or this file in the next docs wave.
 
+## 0. Before the ACK: check that the session can run proofs
+
+Cloud environments belong to an account. A new account starts in a bare one unless the owner creates the
+`keyflowos` environment first (`SECOND-ACCOUNT-SETUP.md` section 2: package managers allowed, the setup script). The
+takeover of 2026-12-03 skipped this and found out two hours later that it could not run a test.
+
+Run these before posting the ACK. All four must pass for a full takeover:
+
+```bash
+git rev-parse --is-shallow-repository        # false (else: git fetch --depth=6000 origin main, until it is)
+pnpm install --frozen-lockfile                # succeeds; node_modules exists
+psql -h localhost -U keyflow -d keyflowos -c "select 1"   # the local database of the setup script
+redis-cli ping                                # PONG
+```
+
+If one fails, do not work around it. Tell the owner which, and say in the ACK that the session holds the lane for
+R&D, reviews by reading (each marked "read, not run"), records, docs waves and merges proven by CI only. Keep the
+resume point table in `ORCHESTRATOR-STATE.md` section 0 true, so the next session that can run proofs starts from
+it.
+
 ## 1. What carries over and where it lives
 
 | What | Where | Carries over to a new account? |
@@ -30,12 +50,13 @@ you find something that does, move it into the ledger, `ORCHESTRATOR-STATE.md` o
 ## 2. First message for the new session
 
 ```
-You are taking over the Claude lane (orchestrator) of the KEYFLOWOS v1 programme (repo KEYFLOWOS/KEYFLOWOS). Read
+You are taking over the Claude lane (orchestrator) of the KEYFLOWOS v1 programme (repo KEYFLOWOS/KEYFLOWOS). First
+run the four checks in docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 0 and tell me the result. Read
 CLAUDE.md, then docs/development/agent-memory/README.md, docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md and
 docs/reconstruction/handoff/ORCHESTRATOR-STATE.md on origin/main, then the comments on issue #273 since the
 "Last written" date in ORCHESTRATOR-STATE.md. Run node scripts/agent-memory/status.mjs, next.mjs and roadmap.mjs and
 read NEXT.md. Post an ACK on #273 that names this session as the Claude lane from now on and names the session it
-takes over from. Follow ORCHESTRATOR-TAKEOVER.md section 3 before you create the loop or merge anything (one
+takes over from. Start from the resume point table in ORCHESTRATOR-STATE.md section 0. Follow ORCHESTRATOR-TAKEOVER.md section 3 before you create the loop or merge anything (one
 orchestrator at a time), then continue from NEXT.md. The repo is public: never post exploit detail,
 the server address, personal emails or secrets on GitHub.
 ```

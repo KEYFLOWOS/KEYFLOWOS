@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-03 (after M222 and docs wave P22; takeover) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
-a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `7d857607e`
-(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430 and P22 #433, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-03 (after docs wave P24) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
+a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `85ef61b8a`
+(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, P23 #434 and P24 #435, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -26,9 +26,26 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 **Taking over from another account or session: read `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` first.**
 
+**Resume point (owner, 2026-12-03: "always have a point of reference", so that work starts from it without a gap).**
+The session that holds the lane now (`session_017o9EBdXaznxECRGVsz38y9`) cannot run product tests, type checks or live
+journeys: its cloud environment has no installed dependencies and refuses installs. It does R&D, reviews by reading
+(marked "read, not run"), records, docs waves and merges proven by CI. The owner is creating the `keyflowos`
+environment (`SECOND-ACCOUNT-SETUP.md` section 2) and will start a session in it. That session takes over with the
+first message in `ORCHESTRATOR-TAKEOVER.md` section 2 (it runs the checks of section 0 there first), and starts here:
+
+| Order | Ready to build | Lane | Start from | First command |
+| --- | --- | --- | --- | --- |
+| 1 | V1-GENOME-SURFACES-REVENUE, the web half | web | `docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md` section 6.1; the patch source is `origin/pkt/V1-FU-GENOME-SURFACES-REVENUE` (`aa1b5544c`) | section 9 of the record lists what to run first |
+| 2 | JOURNEYS-GREEN: the 18 steps still red (B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 to L7) | web | `JOURNEY-STEP-CENSUS.json` (run 47137947922 on `816b520ce`); `RND-D-V1-JOURNEYS.md`; the CATALOG-1 chain first (item 4 below) | `node scripts/agent-memory/bundle.mjs CATALOG-1` |
+| 3 | Reviews that were read and not run in this session | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
+
+For the server lane (Antigravity): FU-GENOME-EVOLUTION-SURFACES (P0), record section 6.2. Whoever holds the lane
+keeps this table true in every docs wave: a row leaves when its packet returns, a row enters when an R&D record is
+accepted or a read-only review is posted.
+
 **Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
 row `CLAUDE-LANE-LOOP`. Since the takeover it is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
-`session_017o9EBdXaznxECRGVsz38y9`, every two hours, first tick `trig_01NDhvkTm37pTYK4wMw4vP4Z` at 2026-12-03T16:42Z: each tick first schedules
+`session_017o9EBdXaznxECRGVsz38y9`, every two hours since 2026-12-03T16:42Z (each tick is a new task id; find the pending one by name): each tick first schedules
 the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
 writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
 belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
@@ -45,7 +62,8 @@ only this file.**
    records, the ledger, HB-PLAN-TRUTH), M217 #426 (V1-FU-STATUS-INPUT-GUARD), M218 #427 (V1-SWP-CALENDAR-TRUTH),
    M219 #428 (V1-SWP-STORE-PUBLIC-POLISH), M220 #429 (V1-FU-LEDGER-273), docs wave P21 #430 and M221 #431
    (V1-MONEY-OVERVIEW-OWED), M222 #432 (V1-INVOICE-SHARE-DOORS, lane both per RND-D 3.8, merge `0a3d18c30`) and docs wave P22 #433
-   (the takeover guide, D-401, merge `7d857607e`). M212 and M214 on have their review
+   (the takeover guide, D-401, merge `7d857607e`), docs wave P23 #434 (the takeover records, merge `816b520ce`) and docs wave P24 #435
+   (live run 47137947922 in the step census: 19 steps red to green, v1 done 276 to 280; RND-M; merge `85ef61b8a`). M212 and M214 on have their review
    records in `.agent-control/waves/`, M205 in `wave-reviews.yaml`; every wave has its RETURN on #273.
    Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs `.env.example` and turbo `web#build.env`
    (env-documented.spec); web lint refuses a synchronous setState inside an effect; pwsh on the CI runner colours and
@@ -62,12 +80,13 @@ only this file.**
    `IA-012-R7-PACKET-B-FIX-BRIEF.md`; A does not merge without B. V1-FU-BLUEPRINT-LEGAL-OWNERSHIP got
    CHANGES_REQUESTED (#273 7377283717) and waits on the server lane; POOL-CONTENTION (`ad71e3ff2`) is reviewed after
    it (fix: fixture prefixes, the one server writer for acceptance, BLU-01/02/07 coverage). P161, P444, P443 and P441 still owe fixes (#273 7363553508 and 7363650830).
-4. **Next for the Claude lane:** reviews of IA-012 B1 and B2 after A R8 returns (the ledger blocks B on A); delta reviews as the server lane returns
+4. **Next for the Claude lane (builds wait for the resume point above):** reviews of IA-012 B1 and B2 after A R8 returns (the ledger blocks B on A); delta reviews as the server lane returns
    (IA-012 A R8, LEGAL-OWNERSHIP, P161, P444, P443, P441); JOURNEYS-GREEN in failure order: the CATALOG-1 chain
    (`pkt/V1-CATALOG-1-SERVER` is fully in main; `pkt/V1-CATALOG-1-WEB` is 34 commits ahead and far behind, from
    2026-11-26, so it needs R&D on what is left before a rebuild; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and
    QUICK-SALE-WEB, #273 7372750796), CATALOG-GAPS, KEY-JOURNEY-K (check each with `bundle.mjs`);
-   V1-GENOME-SURFACES-REVENUE (R&D first); the review follow-ups in the ledger, each through R&D first (D-398).
+   V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); an owner for the admin-scope row at
+   `REST-READ-SCOPE-CENSUS.md:863`, which RND-M section 6.2 leaves open; the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine (not reachable from the second account; the owner relays, or uses a session of their own account):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
    the owner before anything that touches the server or credentials. The server address is never written on GitHub.
@@ -140,6 +159,9 @@ only this file.**
 - Agent memory layer (D-253, "Both, in parallel"): Track 1 is `docs/development/agent-memory/` and
   `scripts/agent-memory/` (docs and scripts only); Track 2 is a separate research session.
 - KEY's memory system is built inside v1 once the owner approves the Track 2 design (D-254).
+- Keep a recorded point of reference at all times (owner, 2026-12-03: "keep going and always have a point of
+  reference", so that when a blocked step is unblocked the work starts from it without a gap): the resume point table
+  in section 0. Blocked work is never parked silently; it gets a row with where to start and what to run first.
 - Everything needed to continue must be pushed to GitHub (owner, 2026-11-22: "ensure every step of the way our work
   is accessible so that it can be continued by another account or software").
 
@@ -149,7 +171,7 @@ None. Everything to D-401 is on main (docs wave P22, #433).
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `7d857607e`. The ledger holds every row; this table is the summary.
+Main is at `85ef61b8a`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
@@ -157,7 +179,9 @@ Main is at `7d857607e`. The ledger holds every row; this table is the summary.
 | IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `5f87e114c` | changes requested (R7) | server lane R8 per the private brief and D-401; then two reviews |
 | IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
 | Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `b4b9fa960`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `ad71e3ff2` | changes requested / waiting | server lane fixes LEGAL-OWNERSHIP; then reviews in that order |
-| JOURNEYS-GREEN (Claude lane) | per fix packet | M218, M219, M221, M222 merged; in progress in V1-STATUS until a live run covers them | a live journey run on main (E6, E7, H1, I4, D7), then the CATALOG-1 chain |
+| JOURNEYS-GREEN (Claude lane) | per fix packet | M218, M219, M221, M222 merged and green on main (run 47137947922); 18 steps still red | the CATALOG-1 chain: R&D on what `pkt/V1-CATALOG-1-WEB` still holds, then build in a session that can run tests |
+| V1-GENOME-SURFACES-REVENUE (Claude lane, web) | none yet; reference `pkt/V1-FU-GENOME-SURFACES-REVENUE` `aa1b5544c` | R&D done (RND-M) | build per RND-M 6.1 in a session that can run tests |
+| FU-GENOME-EVOLUTION-SURFACES (server lane, P0) | none yet | follow-up, R&D done (RND-M 6.2) | the owner relays it to Antigravity; then two reviews |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
 How every proof was run is in `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md`.

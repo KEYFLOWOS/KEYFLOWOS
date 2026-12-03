@@ -890,7 +890,8 @@
    "evidence": [
     "server half merged in wave M31, PR #256 (row P106-GENOME-SERVER)",
     "an older branch pkt/V1-FU-GENOME-SURFACES-REVENUE (tip aa1b5544c, 2026-11-23) holds 35 commits not on main, ending in a RED commit for round-3 review findings",
-    "R&D record docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md (2026-12-03, traced not run): FU-KEY-ACTION-GENOME-PROJECTION is on main; the server half is on main, rewritten (M31); the web half is not on main and the branch web diff applies to main apart from two deleted v2 components; FU-GENOME-EVOLUTION-SURFACES (server) is not on main and was not tracked: follow-up FU-GENOME-EVOLUTION-SURFACES"
+    "R&D record docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md (2026-12-03, traced not run): FU-KEY-ACTION-GENOME-PROJECTION is on main; the server half is on main, rewritten (M31); the web half is not on main and the branch web diff applies to main apart from two deleted v2 components; FU-GENOME-EVOLUTION-SURFACES (server) is not on main and was not tracked: follow-up FU-GENOME-EVOLUTION-SURFACES",
+    "RND-M accepted in docs wave P24 (PR #435, merge 85ef61b8a); resume point row 1 in ORCHESTRATOR-STATE.md section 0"
    ],
    "blocked_by": [],
    "aliases": [
@@ -963,7 +964,8 @@
    "evidence": [
     "handoff check 2026-12-03; procedure: docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 3",
     "takeover 2026-12-03: ACK #273 7381762189 by session_017o9EBdXaznxECRGVsz38y9 (takes over from session_01TnVBvFAnsdkiqtdcH2kV3W); owner confirmation relayed on #273 7381800451 and repeated in the new session (\"Old session is done\")",
-    "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick first schedules the next, unless one is already pending"
+    "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick first schedules the next, unless one is already pending",
+    "ticks ran 2026-12-03T16:42Z (docs wave P24, PR #435); each tick is a new task id, found by name"
    ],
    "blocked_by": [],
    "aliases": [
@@ -2984,6 +2986,19 @@
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md",
     "recommendation": "FU-GENOME-EVOLUTION-SURFACES (server, M, P0, RND-M section 6.2): re-port by hand from 80d38762c..1c3567096, integration test first; the packet runs proof:release0 itself (it changes a controller bound by a Release 0 manifest)"
+   }
+  },
+  {
+   "id": "FU-AUDIT-DECISIONS-ADMIN-SCOPE",
+   "title": "The audit decisions route needs the admin scope its census row asks for (REST-READ-SCOPE-CENSUS.md:863); RND-M section 6.2 projects it by revenue scope only and leaves this open",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "P24 security confirmation review",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-M-GENOME-SURFACES-REVENUE",
+    "state": "needed"
    }
   }
  ],
