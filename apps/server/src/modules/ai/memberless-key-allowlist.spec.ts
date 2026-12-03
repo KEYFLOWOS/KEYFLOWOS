@@ -8,6 +8,10 @@ import { NO_MEMBER_LEDGER_WRITE_TOOLS, graphActionModuleScope, graphActionReadsC
 import { ChatwootService } from '../chatwoot/chatwoot.service';
 import { BusinessGraphService } from './business-graph.service';
 import { ConflictException } from '@nestjs/common';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 /**
  * PR195-KEY-GATES (review findings SEC-P195BW-1 blocker, SEC-P195BW-2 major): a KEY turn that names no
@@ -100,6 +104,7 @@ function orchestratorFor(members: Record<string, Member | null> = { owner: { rol
     createContract: vi.fn(async () => ({ id: 'ctr_1' })),
   };
   const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
     prisma,
     logger: quiet,
     governance: { getToolTier: () => 2 },

@@ -29,6 +29,10 @@ import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { FLOW_TOOLS } from './flow-tool-registry';
 import { StructureService } from '../structure/structure.service';
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 const BIZ = 'biz_1';
 const PEOPLE_TOOLS = FLOW_TOOLS.filter((t) => t.name.startsWith('people_'));
@@ -49,6 +53,7 @@ describe('the tools exist as more than a registry entry', () => {
     // a missing case reaches `default:` and throws 'Unknown tool'.
     const calls: string[] = [];
     const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
       getStructure: () => ({
         listPeople: async () => (calls.push('listPeople'), { people: [], total: 0 }),
         getOrgTree: async () => (calls.push('getOrgTree'), []),
@@ -86,6 +91,7 @@ describe('the tools exist as more than a registry entry', () => {
     // would then be obeyed, so the tool must always pass it.
     const assign = vi.fn(async (_input: Record<string, unknown>) => ({ id: 'as_1' }));
     const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
       getTaskAssignment: () => ({ assign }),
     });
 

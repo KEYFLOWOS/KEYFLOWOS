@@ -33,7 +33,7 @@ import {
 import { TemporalFlowService } from '../temporal-flow/temporal-flow.service';
 import { KeyActionExecutorService } from './key-action-executor.service';
 import { KeyActionPolicyService } from './key-action-policy.service';
-import { v1ToolRefusalReasonForInvocation } from '../ai/v1-tool-allowlist';
+import { keyToolSightInvocationRefusal } from '../ai/key-tool-sight';
 import { KeyActionGenomePolicyService } from './key-action-genome-policy.service';
 import { AutonomyOrchestratorService } from './autonomy-orchestrator.service';
 import { ActionNotClearedError, KeyActionBoundaryService } from './action-boundary/key-action-boundary.service';
@@ -543,7 +543,9 @@ export class KeyActionProposalService {
     input: CreateKeyActionProposalInput,
     userId?: string,
   ): Promise<KeyActionProposalData> {
-    const v1Refusal = v1ToolRefusalReasonForInvocation(input.toolName ?? input.actionType, input);
+    // KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-5): the v1 removals and this business's tool sight, checked before
+    // anything is stored, so a proposal for a module the business does not see is never shown or approved.
+    const v1Refusal = await keyToolSightInvocationRefusal(this.prisma, businessId, input.toolName ?? input.actionType, input);
     if (v1Refusal) {
       throw new ForbiddenException(v1Refusal);
     }
@@ -918,7 +920,7 @@ export class KeyActionProposalService {
       throw new NotFoundException(`Action ${proposal.actionType} is not executable`);
     }
 
-    const v1Refusal = v1ToolRefusalReasonForInvocation(proposal.toolName ?? proposal.actionType, proposal);
+    const v1Refusal = await keyToolSightInvocationRefusal(this.prisma, businessId, proposal.toolName ?? proposal.actionType, proposal);
     if (v1Refusal) {
       throw new ForbiddenException(v1Refusal);
     }

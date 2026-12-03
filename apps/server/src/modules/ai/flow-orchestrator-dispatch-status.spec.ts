@@ -47,6 +47,10 @@ import { ContractsService } from '../contracts/contracts.service';
 import { DocumentIntelligenceService } from './document-intelligence.service';
 import { ContractClauseService, DocumentHostUnavailableError } from '../contracts/contract-clause.service';
 import { providerUnavailable } from '../../core/connectors/provider-failure';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 /** The class ProjectsService.updateTask throws for a stale write (W11-DISPATCH-REFUSAL-FINAL, D-134). */
 const retryableConflict = async () => (await import('../../core/utils/retryable-conflict')).RetryableConflictException;
@@ -62,7 +66,7 @@ const quiet = { log: () => undefined, warn: () => undefined, error: () => undefi
  */
 function makeFlow(fails: (call: number, businessId: string) => Error | null, ok: unknown = { id: 'w10ds_ok' }) {
   let calls = 0;
-  const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService;
+  const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService; Object.assign(flow, { resolveToolSight: seesEveryModule });
   Object.assign(flow, {
     logger: quiet,
     governance: { getToolTier: () => 1 },
@@ -390,7 +394,7 @@ describe('FlowOrchestratorService.executeToolDirectly hands the plan queue a ref
     /** The real executeToolAction case over a ContractClauseService that answers as the real one does for the host's status. */
     const makeClauseFlow = (hostStatus: (call: number, businessId: string) => number) => {
       let calls = 0;
-      const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService;
+      const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService; Object.assign(flow, { resolveToolSight: seesEveryModule });
       Object.assign(flow, {
         logger: quiet,
         governance: { getToolTier: () => 1 },
@@ -496,7 +500,7 @@ describe('FlowOrchestratorService.executeToolDirectly hands the plan queue a ref
         trackAndComplete: async () => ({ content: '{"clauses":[{"label":"Parties","present":true}]}' }),
       };
       const service = new ContractClauseService(prisma as never, { get: () => collaborators } as never);
-      const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService;
+      const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService; Object.assign(flow, { resolveToolSight: seesEveryModule });
       Object.assign(flow, {
         logger: quiet,
         governance: { getToolTier: () => 1 },
@@ -595,7 +599,7 @@ describe('FlowOrchestratorService.executeToolDirectly hands the plan queue a ref
       const contracts = new ContractsService(prisma as never, docIntel, { emit: () => true } as never);
       // What is written once the model has read a contract is not this case's subject.
       (contracts as unknown as { applyExtractionResult: unknown }).applyExtractionResult = async () => undefined;
-      const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService;
+      const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService; Object.assign(flow, { resolveToolSight: seesEveryModule });
       Object.assign(flow, {
         logger: quiet,
         governance: { getToolTier: () => 1 },
@@ -675,7 +679,7 @@ describe('FlowOrchestratorService.executeToolDirectly hands the plan queue a ref
       );
       (docIntel as unknown as { logger: unknown }).logger = quiet;
       const contracts = new ContractsService(prisma as never, docIntel, { emit: () => true } as never);
-      const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService;
+      const flow = Object.create(FlowOrchestratorService.prototype) as FlowOrchestratorService; Object.assign(flow, { resolveToolSight: seesEveryModule });
       Object.assign(flow, {
         logger: quiet,
         governance: { getToolTier: () => 1 },

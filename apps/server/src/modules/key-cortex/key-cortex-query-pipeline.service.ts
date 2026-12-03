@@ -15,6 +15,7 @@ import {
 import { AiMemoryService } from '../ai/ai-memory.service';
 import { SemanticMemoryService } from '../ai/semantic-memory.service';
 import { v1ToolRefusalReason } from '../ai/v1-tool-allowlist';
+import { resolveKeyToolSight } from '../ai/key-tool-sight';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
 import {
@@ -658,7 +659,7 @@ export class KeyCortexQueryPipelineService {
         temperature: effectiveTemperature,
         maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
         tools: routeDecision.includeActions
-          ? (this.toolRegistry?.buildGatewayDefinitions() ??
+          ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
              ((await this.actionsService.buildToolDefinitions(
                query.businessId,
              )) as unknown as GatewayToolDefinition[]))
@@ -1379,7 +1380,7 @@ export class KeyCortexQueryPipelineService {
         temperature: effectiveTemperature,
         maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
         tools: routeDecision.includeActions
-          ? (this.toolRegistry?.buildGatewayDefinitions() ??
+          ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
              ((await this.actionsService.buildToolDefinitions(
                query.businessId,
              )) as unknown as GatewayToolDefinition[]))

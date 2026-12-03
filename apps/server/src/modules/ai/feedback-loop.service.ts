@@ -8,6 +8,7 @@ import { AiExecutionLogService } from './ai-execution-log.service';
 import { PlannerService } from './planner.service';
 import { AiOversightService } from './ai-oversight.service';
 import { AiUsageService } from './ai-usage.service';
+import { keyToolSightRefusal } from './key-tool-sight';
 
 export interface FeedbackContext {
   businessId: string;
@@ -103,8 +104,18 @@ export class FeedbackLoopService {
     const currentStep = plan.steps.find((s) => s.id === ctx.planStepId);
     if (!currentStep) return;
 
+    // KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-5): a suggested step for a tool this business does not see (or a v1
+    // removal) is not stored, so it is never shown, approved or run.
+    const suggestedTool = analysis.suggestedNextStep?.toolName;
+    const suggestionRefused = suggestedTool
+      ? await keyToolSightRefusal(this.prisma, plan.businessId, suggestedTool, analysis.suggestedNextStep?.inputPayload)
+      : null;
+    if (suggestionRefused) {
+      this.logger.log(`Suggested step ${suggestedTool} not added to plan ${ctx.planId}: ${suggestionRefused}`);
+    }
+
     // If a next step is suggested, insert it after the current step
-    if (analysis.suggestedNextStep) {
+    if (analysis.suggestedNextStep && !suggestionRefused) {
       const maxOrder = Math.max(...plan.steps.map((s) => s.order), 0);
       await this.prisma.client.aiPlanStep.create({
         data: {
