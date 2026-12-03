@@ -2664,6 +2664,21 @@ export async function createInvoicePaymentLink(
   });
 }
 
+/**
+ * V1-INVOICE-SHARE-DOORS (FU-L-062; RND-D 3.8, journey E7): the receipt link of a PAID invoice (POST
+ * .../receipt-link): the invoice's newest live link, else one made for it. Its /public/invoice/<token> opens the
+ * receipt and takes no money. The server refuses any other status (409): a pay link is createInvoicePaymentLink's.
+ */
+export async function createInvoiceReceiptLink(
+  businessId: string,
+  invoiceId: string,
+): Promise<ApiResult<{ token: string; expiresAt: string | null }>> {
+  return apiPost({
+    path: `/commerce/businesses/${encodeURIComponent(businessId)}/invoices/${encodeURIComponent(invoiceId)}/receipt-link`,
+    body: {},
+  });
+}
+
 export async function sendInvoiceEmail(
   businessId: string,
   invoiceId: string,
