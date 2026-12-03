@@ -22,7 +22,7 @@ The window assumes the milestones run one after another at the measured speed. L
 
 Execution phases 0, 1, 2. KEY maturity stage reached: none.
 
-In flight: 17. v1 packets counted done on unchecked evidence: 5. Owner questions open: 8.
+In flight: 18. v1 packets counted done on unchecked evidence: 5. Owner questions open: 8.
 
 What it unlocks:
 - Every returned packet is reviewed and either merged or sent back with a brief

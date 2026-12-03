@@ -63,7 +63,7 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 17,
+   "in_flight": 18,
    "uncertain_done": 5,
    "owner_questions_open": 8,
    "window": {

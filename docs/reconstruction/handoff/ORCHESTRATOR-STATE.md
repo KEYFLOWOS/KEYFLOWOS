@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
 Last written: 2026-12-03 (after M222 and docs wave P22; takeover) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
-a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189, owner confirmation 7381800451). Main `7d857607e`
+a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `7d857607e`
 (waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430 and P22 #433, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
@@ -28,8 +28,8 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 **Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
 row `CLAUDE-LANE-LOOP`. Since the takeover it is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
-`session_017o9EBdXaznxECRGVsz38y9`, every two hours, first tick `trig_01NDhvkTm37pTYK4wMw4vP4Z` at 2026-12-03T16:42Z: each tick schedules
-the next before it does anything else, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
+`session_017o9EBdXaznxECRGVsz38y9`, every two hours, first tick `trig_01NDhvkTm37pTYK4wMw4vP4Z` at 2026-12-03T16:42Z: each tick first schedules
+the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
 writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
 belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
 scripts/agent-memory/roadmap.mjs`, then read `NEXT.md` and `ROADMAP.md`. Edit the ledger on every state change, never
@@ -209,6 +209,9 @@ this machine and this week.
   private to the account that made it: a later account publishes its own and replaces this link.
 - The status scripts read main's whole history. In a shallow clone `status.mjs` reports a wrong count without an error (21 done, not
   276, at depth 1 on 2026-12-03): run `git rev-parse --is-shallow-repository` first and fetch main in full if it prints `true`.
+  `programme-status.mjs` reads `origin/coord/board:BOARD.md` and drops the whole board section without an error when that ref is
+  missing (254 rows on 2026-12-03): run `git fetch origin '+refs/heads/coord/board:refs/remotes/origin/coord/board'` first and check
+  that `board_included` is still true.
 - Private briefs on the owner's Drive and the private fielding form are not readable from the second account: the owner pastes the
   brief or the answers into the chat (never on #273).
 

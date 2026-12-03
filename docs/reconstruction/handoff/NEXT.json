@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
+     "next_action": "first a live journey run on main to cover the merged fixes (E6, E7 from M222; H1, I4, D7 from M221); then the next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
@@ -23,6 +23,12 @@
      "priority": "P1",
      "stage": "ready",
      "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
+    },
+    {
+     "id": "CLAUDE-LANE-LOOP",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
     }
    ],
    "blocked": [
@@ -538,7 +544,7 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 17,
+  "in_flight_open": 18,
   "follow_ups_todo": 121,
   "owner_open": 8
  }

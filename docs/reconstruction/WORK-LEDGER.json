@@ -462,7 +462,7 @@
     "MONEY-OVERVIEW-OWED merged in wave M221 (PR #431); INVOICE-SHARE-DOORS merged in wave M222 (PR #432)"
    ],
    "blocked_by": [],
-   "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
+   "next_action": "first a live journey run on main to cover the merged fixes (E6, E7 from M222; H1, I4, D7 from M221); then the next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -948,24 +948,24 @@
   },
   {
    "id": "CLAUDE-LANE-LOOP",
-   "title": "Recreate the D-391 autonomous loop in whichever session holds the Claude lane (the old scheduled task is bound to one session and its runs failed with access denied on 2026-12-03)",
+   "title": "Keep the D-391 autonomous loop alive in whichever session holds the Claude lane (recreated 2026-12-03 as a chain of one-shot tasks; the old hourly task failed with access denied)",
    "lane": "gate",
    "priority": "P1",
    "party": "claude",
-   "stage": "done",
+   "stage": "ready",
    "waiting_on": "claude",
    "branch": null,
    "head": null,
    "evidence": [
     "handoff check 2026-12-03; procedure: docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 3",
     "takeover 2026-12-03: ACK #273 7381762189 by session_017o9EBdXaznxECRGVsz38y9 (takes over from session_01TnVBvFAnsdkiqtdcH2kV3W); owner confirmation relayed on #273 7381800451 and repeated in the new session (\"Old session is done\")",
-    "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick schedules the next before doing anything else"
+    "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick first schedules the next, unless one is already pending"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-AUTONOMOUS-LOOP-RECREATE"
    ],
-   "next_action": "every tick: confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)",
+   "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)",
    "since": "2026-12-03"
   }
  ],
