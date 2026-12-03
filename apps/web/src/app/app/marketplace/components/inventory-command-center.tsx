@@ -345,9 +345,10 @@ export function InventoryCommandCenter({
     try {
       // SWEEP-P0-SCOPES (BUG-015): adjusting stock needs storefront write; a refused adjustment
       // says why and keeps the modal open (it closed as if applied).
-      const { error } = await apiPost({ path: `${basePath}/inventory/adjust`, body: { stockId: adjustTarget.id, ...adjustData } });
-      if (error) {
-        toast.error(error);
+      // FU-L-046 (W11 review IWR-D4): said with the FAILURE-KIT refusal toast, as a transfer is (the server's words;
+      // for a missing storefront scope, what the adjustment needs and to ask the owner).
+      const answer = await apiPost({ path: `${basePath}/inventory/adjust`, body: { stockId: adjustTarget.id, ...adjustData } });
+      if (showRefusal(answer, { what: "adjust stock" })) {
         setAdjustSaving(false);
         return;
       }

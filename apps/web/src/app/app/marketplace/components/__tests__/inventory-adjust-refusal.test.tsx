@@ -29,6 +29,7 @@ vi.mock("@/lib/api", () => api);
 vi.mock("@/lib/download", () => ({ saveAs: vi.fn() }));
 
 import { InventoryCommandCenter } from "../inventory-command-center";
+import { REFUSAL_TOAST_ID } from "@/lib/failure-kit";
 import { clickAndSettle, settle } from "@/test/settle"; // P297: a click and what its handler awaits, inside act
 
 const WAREHOUSE = { id: "wh_1", name: "Main", type: "STORAGE", isActive: true } as never;
@@ -74,12 +75,19 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe("inventory command centre: refused stock adjustment", () => {
-  it("[WEB-INV-01] a refused adjustment shows the server's refusal and keeps the modal open", async () => {
+  // FU-L-046 (RND-B 0c, W11 review IWR-D4): the refusal is the FAILURE-KIT toast, as for a transfer: the server's
+  // words with what the adjustment needs, the one refusal id, and for a missing scope "Ask the owner for access."
+  it("[WEB-INV-01] a refused adjustment shows the FAILURE-KIT refusal toast and keeps the modal open", async () => {
     api.apiPost.mockResolvedValue({ data: null, error: REFUSAL, status: 403 });
     renderCentre();
     await settle(); // P297: the first tab\'s load lands inside act
     await openAdjustAndApply();
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(REFUSAL));
+    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    const [message, options] = toast.error.mock.calls[0];
+    expect(message).toContain("adjust stock");
+    expect(message).toContain("storefront write");
+    expect(message).toContain(REFUSAL);
+    expect(options).toEqual(expect.objectContaining({ id: REFUSAL_TOAST_ID, description: "Ask the owner for access." }));
     expect(screen.getByText("Stock Adjustment")).toBeInTheDocument();
     expect(toast.success).not.toHaveBeenCalled();
   });

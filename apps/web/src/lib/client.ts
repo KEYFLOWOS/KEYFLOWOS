@@ -4030,11 +4030,22 @@ export async function fetchGoogleCalendarEvents(
   );
 }
 
-export async function updateBookingStatus(bookingId: string, status: string, businessId?: string) {
+/**
+ * Who cancelled a booking (V1-84, D-65). Only a CUSTOMER cancel forfeits a paid deposit (D-26); the server reads a
+ * cancel that names no initiator as a customer cancel, so the booking drawer always sends one (FU-L-087).
+ */
+export type BookingCancelInitiator = "CUSTOMER" | "BUSINESS";
+
+export async function updateBookingStatus(
+  bookingId: string,
+  status: string,
+  businessId?: string,
+  cancelledBy?: BookingCancelInitiator,
+) {
   const bid = businessId ?? selectedBusinessId();
   return apiPost<Booking>({
     path: `/bookings/businesses/${encodeURIComponent(bid)}/bookings/${encodeURIComponent(bookingId)}/status`,
-    body: { status },
+    body: cancelledBy ? { status, cancelledBy } : { status },
   });
 }
 
