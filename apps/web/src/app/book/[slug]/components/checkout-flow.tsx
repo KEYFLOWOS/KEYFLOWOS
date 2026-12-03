@@ -28,6 +28,7 @@ import type {
   Staff,
   Business,
   ServiceBookingData,
+  ServiceBookingInfo,
   PromoCode,
   DeliveryAddress,
   PaymentMethod,
@@ -46,6 +47,7 @@ import {
 } from "./utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import type { PublicGettingPaid } from "@keyflow/shared";
+import { formatDepositDue, serviceBookingInfoById } from "./service-booking-info";
 
 type Props = {
   business: Business;
@@ -78,6 +80,11 @@ type Props = {
    * (SEC-W9WCN-1), null when none are kept. Their slots are offered and kept only while the whole key still matches.
    */
   heldReuseKey?: string | null;
+  /**
+   * PUBLIC-BOOKING-SERVICE-INFO (FU-L-063; journey F4): the server's deposit due per bookable service (the public
+   * storefront read's serviceBookingInfo), shown before Place Order. Absent: no deposit line.
+   */
+  serviceBookingInfo?: ServiceBookingInfo[];
 };
 
 type OfferedPaymentMethod = { id: PaymentMethod; name: string; description: string; icon: typeof CreditCard };
@@ -254,6 +261,7 @@ export function CheckoutFlow({
   onUpdateQuantity: _onUpdateQuantity,
   onSubmit,
   heldReuseKey = null,
+  serviceBookingInfo,
 }: Props) {
   const [checkoutStep, setCheckoutStep] = useState(0);
   const [serviceBookings, setServiceBookings] = useState<Record<string, ServiceBookingData>>({});
@@ -417,6 +425,20 @@ export function CheckoutFlow({
     return activeZone.baseFee;
   })();
   const orderTotal = cartTotal - discount + estimatedTax + shippingFee;
+
+  // PUBLIC-BOOKING-SERVICE-INFO (FU-L-063; journey F4): the deposit due now, the server's depositDue (minor units)
+  // of each service booking in the cart (one booking per unit, as handleCheckoutSubmit places them), by currency.
+  // The page computes no deposit itself: a service the server gave no info for adds nothing.
+  const depositDueLines = (() => {
+    const infoByService = serviceBookingInfoById(serviceBookingInfo);
+    const byCurrency = new Map<string, number>();
+    for (const si of serviceItemsInCart) {
+      const info = infoByService[si.sourceServiceId || si.id];
+      if (!info || info.depositDue <= 0) continue;
+      byCurrency.set(info.currency, (byCurrency.get(info.currency) ?? 0) + info.depositDue * si.quantity);
+    }
+    return [...byCurrency.entries()].map(([currency, minor]) => ({ currency, label: formatDepositDue(minor, currency) }));
+  })();
 
   const canProceedStep = (() => {
     const stepKey = checkoutSteps[checkoutStep]?.key;
@@ -610,6 +632,9 @@ export function CheckoutFlow({
               {estimatedTax > 0 && (
                 <p className="text-[9px] text-gray-900/25">incl. {effectiveTaxRate}% tax</p>
               )}
+              {depositDueLines.map((d) => (
+                <p key={d.currency} className="text-[11px] text-gray-600 tabular-nums">Deposit due now: {d.label}</p>
+              ))}
             </div>
           </div>
         )}
@@ -1165,6 +1190,12 @@ export function CheckoutFlow({
                       <span className="text-base font-semibold" style={{ color: primaryColor }}>Total</span>
                       <span className="text-xl font-bold tabular-nums" style={{ color: primaryColor }}>{formatPrice(orderTotal, cartCurrency)}</span>
                     </div>
+                    {depositDueLines.map((d) => (
+                      <div key={d.currency} className="flex justify-between text-sm">
+                        <span className="text-gray-600">Deposit due now</span>
+                        <span className="text-gray-900 font-medium tabular-nums">{d.label}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
