@@ -19,9 +19,10 @@
  *             `KeyCortexToolRegistry.execute()`, `KeyCortexActionsService.executeAction()`, and
  *             `KeyCortexActionsService.executeActions()` with `'not available in this version'`
  *             and zero proposals/enqueue calls.
- *   [V63C-04] CONTROL: Hidden-module read tools (`projects_list` — domain hiding belongs to
- *             `KEY-TOOL-DOMAIN-HIDE`) and core v1 tools (`crm_list_contacts`) remain offered
- *             and executable for an OWNER against real Postgres.
+ *   [V63C-04] CONTROL: Hidden-module read tools (`projects_list`, for a business that holds
+ *             projects rows: D-399, KEY-TOOL-DOMAIN-HIDE keeps a legacy module's reads) and core
+ *             v1 tools (`crm_list_contacts`) remain offered and executable for an OWNER against
+ *             real Postgres.
  *
  * FIXTURES: prefix `v63c_` (test/helpers/fixture-prefixes.json), cleaned in beforeAll and afterAll.
  */
@@ -40,6 +41,7 @@ const ID = {
   bizA: `${P}bizA`,
   mOwner: `${P}m_owner`,
   contact1: `${P}contact_1`,
+  project1: `${P}project_1`,
 };
 
 async function settle<T>(promise: Promise<T>): Promise<{ value?: T; err?: any }> {
@@ -77,6 +79,7 @@ async function cleanupAll() {
     `DELETE FROM payroll_items WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM payroll_runs WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM pay_rates WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM projects WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM contacts WHERE id LIKE ${sqlLikePrefix(P)} OR business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM memberships WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM businesses WHERE id LIKE ${sqlLikePrefix(P)}`,
@@ -133,6 +136,9 @@ beforeAll(async () => {
   await db.user.create({ data: { id: ID.owner, email: `${P}owner@test.local`, role: 'USER' } });
   await db.business.create({ data: { id: ID.bizA, name: 'V63C Biz', ownerId: ID.owner } });
   await db.membership.create({ data: { id: ID.mOwner, userId: ID.owner, businessId: ID.bizA, role: 'OWNER' } });
+  // D-399 (KEY-TOOL-DOMAIN-HIDE): projects is a module v1 hides; a business that holds its rows keeps its read tools,
+  // so [V63C-04]'s projects_list control runs for a business with a project (one with none is not offered it).
+  await db.project.create({ data: { id: ID.project1, businessId: ID.bizA, name: 'V63C project' } });
   await db.contact.create({
     data: {
       id: ID.contact1,
@@ -409,7 +415,7 @@ describe('KEY-TOOL-ALLOWLIST (V1-63, D-318 Option 1): real-DB runtime refusal & 
     expect(commandEnqueue).not.toHaveBeenCalled();
   });
 
-  it('[V63C-04] CONTROL: projects_list (deferred to KEY-TOOL-DOMAIN-HIDE) and crm_list_contacts remain offered and crm_list_contacts executes cleanly', async () => {
+  it('[V63C-04] CONTROL: projects_list (D-399: for a business that holds projects rows) and crm_list_contacts remain offered and crm_list_contacts executes cleanly', async () => {
     const menu = await orchestrator.selectToolsForRequest(
       ID.bizA,
       [],
