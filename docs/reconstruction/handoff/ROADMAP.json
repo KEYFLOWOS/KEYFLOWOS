@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-03",
-  "v1_main_sha": "7ecbb2f6faeff3f39bc92e830c7d00f9dcb29222",
+  "v1_main_sha": "5fb7c68edecd1c83783df3f93aacb7e24e6bd741",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it."
  },
  "speed": {
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1133.5,
+  "points_remaining": 1140.5,
   "points_done": 414.5,
-  "pct_done": 26.8
+  "pct_done": 26.7
  },
  "milestones": [
   {
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 17,
-   "uncertain_done": 3,
-   "owner_questions_open": 7,
+   "in_flight": 16,
+   "uncertain_done": 5,
+   "owner_questions_open": 8,
    "window": {
     "earliest": "2026-12-03",
     "latest": "2026-12-03"
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 160,
+   "packets_remaining": 167,
    "packets_done": 3,
-   "points_remaining": 164,
+   "points_remaining": 171,
    "points_remaining_range": [
-    164,
-    164
+    171,
+    171
    ],
    "points_done": 3,
-   "pct_done": 1.8,
+   "pct_done": 1.7,
    "build_weeks": [
     1.3,
-    3.2
+    3.4
    ],
    "beta_weeks": [
     0,
@@ -142,7 +142,7 @@
    ],
    "window": {
     "earliest": "2026-12-18",
-    "latest": "2027-01-09"
+    "latest": "2027-01-11"
    }
   },
   {
@@ -293,7 +293,7 @@
    ],
    "window": {
     "earliest": "2027-01-30",
-    "latest": "2027-04-14"
+    "latest": "2027-04-15"
    }
   },
   {
@@ -416,7 +416,7 @@
    ],
    "window": {
     "earliest": "2027-03-17",
-    "latest": "2027-07-25"
+    "latest": "2027-07-26"
    }
   },
   {
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-03-30",
-    "latest": "2027-09-15"
+    "latest": "2027-09-16"
    }
   }
  ],

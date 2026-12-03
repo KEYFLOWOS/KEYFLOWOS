@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-03 by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `7ecbb2f6f`
-(waves M203 to M216, PRs #410 to #423, and docs wave P19, PR #425, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-03 by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `5fb7c68ed`
+(waves M203 to M220, PRs #410 to #429, and docs wave P19, PR #425, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -33,25 +33,24 @@ only this file.**
    (V1-PUBLIC-BOOKING-SERVICE-INFO), M210 #417 (V1-RECURRING-INVOICES-FIX), M211 #418 (V1-CHECKOUT-GETTING-PAID),
    M212 #419 (V1-FU-PIPE-WAVE-RECORD-PER-FILE), M213 #420 (V1-FU-K12-P41-PROBE-RACE), M214 #421
    (V1-FU-PROOF-HARNESS-WIN-EBUSY), M215 #422 (V1-FU-AUTOPILOT-CONTROL-ROOM, "APCR"), M216 #423
-   (V1-KEY-TOOL-DOMAIN-HIDE, "KTDH", D-399 option (a)) and docs wave P19 #425. P19 carried D-322 to D-324 and D-398 to
-   D-400, the R&D records, the ledger and HB-PLAN-TRUTH, reconciled with main; the D-148 row is main's. Each wave
-   has its review record in `.agent-control/waves/` or `wave-reviews.yaml` and its RETURN on #273. #412's queue run
-   failed once on a lock-wait timeout and passed on one re-run after main was merged in; a second timeout is a
-   real defect for R&D (`FU-SLOT-LOCK-WAIT-TIMEOUT`).
-2. **Antigravity (server lane), WIP limit 6 (D-399):** P161, P444, P443 and P441 are reviewed and owe fixes (#273
+   (V1-KEY-TOOL-DOMAIN-HIDE, "KTDH", D-399 option (a)), docs wave P19 #425 (D-322 to D-324, D-398 to D-400, the R&D
+   records, the ledger, HB-PLAN-TRUTH), M217 #426 (V1-FU-STATUS-INPUT-GUARD), M218 #427 (V1-SWP-CALENDAR-TRUTH),
+   M219 #428 (V1-SWP-STORE-PUBLIC-POLISH) and M220 #429 (V1-FU-LEDGER-273). Each wave has its review record in
+   `.agent-control/waves/` and its RETURN on #273. Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs
+   `.env.example` and turbo `web#build.env` (env-documented.spec); web lint refuses a synchronous setState inside an
+   effect; pwsh on the CI runner colours and wraps a thrown message, so tests compare the words, not the layout.
+2. **Control room after M220:** the ledger fold, merge grants and the local worker read every issue in
+   `scripts/agent-control/control-room.json` (`[80, 273]`); #80 is read-only history. The owner restarts the local
+   worker from updated main (stop, pull, start); `FU-WORKER-LOCK-ROLLOVER` makes later rollovers safe.
+3. **Antigravity (server lane), WIP limit 6 (D-399):** P161, P444, P443 and P441 are reviewed and owe fixes (#273
    7363553508 and 7363650830; P443 and P441 fix on the D-400 basis). IA-012 Packet A owes R7 (private brief on the
    owner's Drive); Packet B waits on A. P106 needs its state said on #273 and main merged in.
-3. **In flight (Claude):** `V1-FU-STATUS-INPUT-GUARD` on `pkt/V1-FU-STATUS-INPUT-GUARD` covers the #425 review
-   follow-ups:
-   - the HB-PLAN-TRUTH guard also compares the journey census;
-   - the legend explains every `*+partial` reason;
-   - `next.mjs` treats the plan's `external_ids` as known;
-   - the tree/ref compare is CRLF-safe.
-   After it: `FU-PLAN-EXTERNAL-ID-EVIDENCE`, a check that external ids marked done cite commits on main.
-4. **Next for the Claude lane:** `V1-FU-LEDGER-273` (APCR F1: the ledger fold and the merge-grant readers move to
-   #273, D-399); re-review P161, P444, P443 and P441 as they return; JOURNEYS-GREEN (CATALOG-1, SWP-SERVICE-DEPOSIT
-   and TODAY-AGGREGATE went back from done because their journey tests fail); the follow-ups from M213 to M216, each
-   needing R&D under D-398 first.
+4. **Next for the Claude lane:** JOURNEYS-GREEN in failure order: the CATALOG-1 chain (`pkt/V1-CATALOG-1-SERVER` and
+   `-WEB` exist; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and QUICK-SALE-WEB, which cannot start
+   before them, #273 7372750796), MONEY-OVERVIEW-OWED, INVOICE-SHARE-DOORS, KEY-JOURNEY-K (check each with
+   `bundle.mjs`); delta reviews of P161, P444, P443 and P441 as they return; the review follow-ups from M217 to M220
+   (`FU-STATUS-LEGEND-ONE-SIDE`, `FU-CAL-*`, `FU-STORE-DETAIL-STEPPER-CAP`, `FU-WORKER-LOCK-ROLLOVER`,
+   `FU-L273-NITS`, `FU-BOOKINGS-LIST-SCOPE` for the server lane), each through R&D first (D-398).
 5. **Owner's machine:** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
    the owner before anything that touches the server or credentials. The server address is never written on GitHub.
@@ -61,8 +60,8 @@ only this file.**
 ## 1. Standing instructions from the owner
 
 - **D-399 (2026-12-03): use Antigravity to do more work.** Its WIP limit is 6 (`_about.wip_limits`). Merge admission
-  (HOLD, RESUME, exact-head grants) is on #273; readers still folding #80 move under `V1-FU-LEDGER-273`. Open owner
-  questions take their defaults unless they have none.
+  (HOLD, RESUME, exact-head grants) is on #273, and since M220 every reader folds the issues in
+  `scripts/agent-control/control-room.json`. Open owner questions take their defaults unless they have none.
 
 - **D-398 (2026-12-02): every gap goes through R&D before it is built.** Method: `docs/reconstruction/rnd/README.md`;
   records per cluster in that folder; `next.mjs` holds follow-ups out of the build lists until their cluster's record is
@@ -129,19 +128,17 @@ only this file.**
 
 ## 2. Rulings not yet on main
 
-D-398 (gap R&D loop), D-399 and D-400 (2026-12-03, "All recommended") are in BUILD-MAP-001's ruling log and the ledger
-on `wave/v1-docs-p19` only; they reach main when this docs branch lands. Everything to D-397 is on main. D-400 was
-relayed on #273 (7364572658).
+None. Everything to D-400 is on main (D-398 to D-400 landed with docs wave P19, #425).
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `4fc37c7ed`. The ledger holds every row; this table is the summary.
+Main is at `5fb7c68ed`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
 | P161, P444, P443, P441 (server lane) | `pkt/V1-P161-*`, `pkt/V1-P444-*`, `pkt/V1-P443-*`, `pkt/V1-P441-*` | changes requested (P161 one change) | server lane fixes and posts RETURNs; Claude lane delta reviews |
 | IA-012 (server lane) | `pkt/IA-012-R5A-*` `4f8ee5e9f`, `pkt/IA-012-R5B-*` `495dc23f2` | changes requested | R7 for A, then B1 and B2 |
-| `wave/v1-docs-p19` | docs and agent-memory | D-398 to D-400, R&D, ledger, HB-PLAN-TRUTH | reconcile with main, two reviews, land (D-347) |
+| JOURNEYS-GREEN (Claude lane) | per fix packet | CAL and SPP merged (M218, M219) | the CATALOG-1 chain next |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
 How every proof was run is in `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md`.
@@ -153,7 +150,9 @@ a default took it. Open on 2026-12-03:
 - **With no default (facts only the owner has, asked in the private fielding form):** OQ-HB-03 (counsel and
   advisers), OQ-HB-10, OQ-HB-11, OQ-HB-12 (operating facts and starting data), OQ-STATE-19 (two production settings),
   OQ-SPEND-BATCH4 (spend-approval facts; blocks V1-E4-POLICY-STATES).
-- **OQ-PROOF-MUTATED-TIMEOUT** (new, from M214): a proof stopped by its timeout once the defect is restored still counts
+- **OQ-STORE-STOCK-COUNT** (new, from M219): the store cart names the exact stock count at the cap, also for
+  well-stocked products. Recommended: show the number only for low stock, as the product grid does.
+- **OQ-PROOF-MUTATED-TIMEOUT** (from M214): a proof stopped by its timeout once the defect is restored still counts
   LIVE. Recommended: treat it as HARNESS unless the manifest declares the timeout as the expected failure.
 - **Owner actions that follow D-399 answers:** OQ-RND-F-02 (turn on private vulnerability reporting in the repository
   settings) and OQ-RND-H-01 (set a production DSN only once Sentry is on the processor list).

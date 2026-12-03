@@ -451,10 +451,11 @@
    "head": null,
    "evidence": [
     "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure",
-    "root cause: docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md (72 = 36 phone + 36 desktop; red on every main push since 2026-11-29; e2e-live.yml is outside the CI verdict)"
+    "root cause: docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md (72 = 36 phone + 36 desktop; red on every main push since 2026-11-29; e2e-live.yml is outside the CI verdict)",
+    "SWP-CALENDAR-TRUTH merged in wave M218 (PR #427); SWP-STORE-PUBLIC-POLISH merged in wave M219 (PR #428); QUICK-SALE-WEB waits on CATALOG-1 -> SWP-STORE-FRAME -> SWP-STORE-OPS-WEB -> SALES-ORDERS-TAB (CONTRADICTION #273 7372750796)"
    ],
    "blocked_by": [],
-   "next_action": "fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict",
+   "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -797,17 +798,61 @@
    "lane": "gate",
    "priority": "P2",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-STATUS-INPUT-GUARD",
    "head": "c1c083eb7",
    "evidence": [
     "PR #425 correctness review (findings 3 and two lows) and gates review (low)",
-    "RED ca6bfd650 (5 of 7 fail), FIX c1c083eb7 (93 of 93 agent-memory specs pass)"
+    "RED ca6bfd650 (5 of 7 fail), FIX c1c083eb7 (93 of 93 agent-memory specs pass)",
+    "correctness and security CONFIRMED at c1c083eb7",
+    "merged in wave M217, PR #426, merge f2e8e79d7"
    ],
    "blocked_by": [],
-   "next_action": "two reviews, then wave M217",
+   "next_action": "none: merged in wave M217 (PR #426)",
    "since": "2026-12-03"
+  },
+  {
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "blocked_by": [],
+   "since": "2026-12-03",
+   "id": "V1-SWP-CALENDAR-TRUTH",
+   "title": "Calendar drawer opens the booking with its status actions; temporal-intelligence panel and Send Offer leave v1; bookings waitlist behind NEXT_PUBLIC_FF_WAITLIST (JOURNEYS-GREEN, 12 journey failures)",
+   "branch": "pkt/V1-SWP-CALENDAR-TRUTH",
+   "head": "fe6397227",
+   "evidence": [
+    "RETURN #273 comment 7374583432; correctness and security CONFIRMED at fe6397227 (delta after the .env.example and turbo.json flag fix)",
+    "merged in wave M218, PR #427, merge d1ba13137"
+   ],
+   "next_action": "none: merged in wave M218 (PR #427)",
+   "aliases": [
+    "SWP-CALENDAR-TRUTH"
+   ]
+  },
+  {
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "blocked_by": [],
+   "since": "2026-12-03",
+   "id": "V1-SWP-STORE-PUBLIC-POLISH",
+   "title": "Public store: stock state inside the product card, cart capped at stock and following fresh stock, offline notice (JOURNEYS-GREEN, 6 journey failures)",
+   "branch": "pkt/V1-SWP-STORE-PUBLIC-POLISH",
+   "head": "7b3c8ee5e",
+   "evidence": [
+    "RETURN #273 comment 7374583841; correctness and security CONFIRMED at 796d9e58e, delta CONFIRMED at 7b3c8ee5e (stock refresh moved out of an effect after the CI web lint refusal)",
+    "merged in wave M219, PR #428, merge 5fb7c68ed"
+   ],
+   "next_action": "none: merged in wave M219 (PR #428)",
+   "aliases": [
+    "SWP-STORE-PUBLIC-POLISH"
+   ]
   }
  ],
  "follow_ups": [
@@ -2479,11 +2524,19 @@
    "size": "S",
    "priority": "P1",
    "source": "V1-FU-AUTOPILOT-CONTROL-ROOM return (#273 comment 7367849998), wave M215",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
-    "state": "needed"
-   }
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-L-LEDGER-273.md",
+    "recommendation": "read every issue in control-room.json; #80 read-only history"
+   },
+   "evidence": [
+    "branch pkt/V1-FU-LEDGER-273, head 0e5bb0ce5",
+    "R&D docs/reconstruction/rnd/RND-L-LEDGER-273.md",
+    "RETURN #273 comment 7374860759; correctness and security CONFIRMED at 89e3b2c33, delta CONFIRMED at 0e5bb0ce5 (worker-ledger spec reads pwsh output as plain text)",
+    "merged in wave M220, PR #429, merge c9435ce91"
+   ]
   },
   {
    "id": "FU-APCR-PWSH-DETECT",
@@ -2604,7 +2657,7 @@
   },
   {
    "id": "FU-PLAN-EXTERNAL-ID-EVIDENCE",
-   "title": "external_ids entries marked done in PROGRAMME-PLAN-001.json cite evidence that nothing checks is on main; a wrong sha would unblock dependents",
+   "title": "external_ids entries marked done in PROGRAMME-PLAN-001.json cite evidence that nothing checks is on main; a wrong sha would unblock dependents; also next.mjs isBlocked counts only open in_flight ids, so a blocked_by naming an open external id would read as unblocked (PR #426 gates review, latent)",
    "lane": "gate",
    "size": "S",
    "priority": "P3",
@@ -2624,12 +2677,116 @@
    "source": "PR #425 gates review (info)",
    "status": "done",
    "evidence": [
-    "corrected in docs wave P20 (RND-F-PIPELINE.md:432)"
+    "corrected in wave M217 (PR #426), commit db0ee4aaa; wording made precise in docs wave P21 (scrubbed locations only)"
    ],
    "rnd": {
     "cluster": null,
     "state": "not_needed"
    }
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-STATUS-LEGEND-ONE-SIDE",
+   "title": "status legend lacks code-commit-one-side+moot and code-commit-one-side+not_found, which applyVerification can emit; SIG-05 should enumerate them",
+   "lane": "gate",
+   "priority": "P3",
+   "source": "PR #426 correctness review (low)"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-CAL-DRAWER-REFRESH",
+   "title": "Calendar: a status change from the booking drawer does not refresh the schedule strip and metrics until reload",
+   "lane": "web",
+   "priority": "P2",
+   "source": "PR #427 correctness review (low)"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-CAL-CANCEL-QUESTION",
+   "title": "Calendar drawer: the cancel question keeps its earlier choice across close and reopen of the same booking, and renders at the bottom of the scrolling body away from its footer button",
+   "lane": "web",
+   "priority": "P3",
+   "source": "PR #427 correctness review (low, low UX)"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-CAL-DRAWER-ONE-BOOKING",
+   "title": "Calendar drawer fetches the whole bookings list to show one booking; read the one booking",
+   "lane": "both",
+   "priority": "P3",
+   "source": "PR #427 security review (low, performance)"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-BOOKINGS-LIST-SCOPE",
+   "title": "Pre-existing: the bookings list route checks business membership but not the module permission scope the other bookings routes use",
+   "lane": "server",
+   "priority": "P2",
+   "source": "PR #427 security review (info, pre-existing)"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-STORE-DETAIL-STEPPER-CAP",
+   "title": "Public store product detail page: stepper and add are not capped at stock (the cart and card are)",
+   "lane": "web",
+   "priority": "P2",
+   "source": "PR #428 correctness review F3"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-WORKER-LOCK-ROLLOVER",
+   "title": "Local worker reads the control-room ledger and keys its lock by the active issue at start, so a running worker never sees a rollover and an old and new worker do not exclude each other; key the lock by repository or add stop and restart of the worker to the rollover rule",
+   "lane": "gate",
+   "priority": "P2",
+   "source": "PR #429 correctness review M1, security review L1"
+  },
+  {
+   "size": "S",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-L273-NITS",
+   "title": "After LEDGER-273: warn when -IssueNumber narrows a multi-issue ledger; AGENT_AUTOPILOT_OPERATIONS.md hold instruction and semantic-review.mjs comments still name #80; scalar ledger accepted by the worker but not the JS parser; worker-ledger coverage gaps",
+   "lane": "gate",
+   "priority": "P3",
+   "source": "PR #429 correctness review L3 and nits, security review L2 and I1"
   }
  ],
  "owner_queue": [
@@ -3495,6 +3652,14 @@
    "default": "treat a stopped mutated run as HARNESS unless the manifest declares that a timeout is the expected failure (the deadlock control)",
    "blocking": [],
    "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), RND-L",
+   "status": "open"
+  },
+  {
+   "id": "OQ-STORE-STOCK-COUNT",
+   "question": "The public store cart now says \"Only N in stock\" with the exact count once a line reaches the stock, also for well-stocked products (the grid shows a number only for low stock). Keep it, or show the number only for low stock?",
+   "default": "show the number only for low stock, as the grid does; well-stocked lines say \"No more in stock\" at the cap",
+   "blocking": [],
+   "source": "PR #428 security review (low)",
    "status": "open"
   }
  ]
