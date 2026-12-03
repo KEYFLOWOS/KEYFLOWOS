@@ -32,15 +32,16 @@
    "stage": "changes_requested",
    "waiting_on": "antigravity",
    "branch": "pkt/IA-012-R5A-ACTION-BOUNDARY-CORE",
-   "head": "5f87e114c",
+   "head": "33c1a2f75",
    "evidence": [
     "#273 7346466189",
     "#273 7351290863",
     "RETURN R7 #273 7355559444 (RED 4a9fa1d0, FIX 5f87e114c; based on dd6fdb05a, 478 commits behind main on 2026-12-03)",
-    "R7 reviews CHANGES_REQUESTED (correctness and security), #273 7378854844; D-401 #273 7380141272"
+    "R7 reviews CHANGES_REQUESTED (correctness and security), #273 7378854844; D-401 #273 7380141272",
+    "R8 RETURN #273 7385790229 at 33c1a2f75 (RED e40208668; merged main 7d857607e); reviews by reading (read, not run) #273 7394957405: CHANGES_REQUESTED in both lenses; every R8 fix item verified in code; required R8A-C1, R8A-S1, R8A-S2 (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md, handed to the owner in chat on 2026-12-03) and R8A-R0 (Release 0 proofs break at this head: three files)"
    ],
    "blocked_by": [],
-   "next_action": "server lane: R8 per the private brief IA-012-R8-PACKET-A-FIX-BRIEF.md on the owner's Drive and #273 7378854844 (scope per D-401); tests first; merge main (2 conflicts); then two Claude-lane reviews",
+   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; needs OQ-R0-BOUND-SUITE-EDITS and OQ-IA012-R8-SCOPE; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02"
   },
   {
@@ -95,16 +96,17 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "changes_requested",
-   "waiting_on": "antigravity",
+   "stage": "review",
+   "waiting_on": "claude",
    "branch": "pkt/V1-P161-RR-KEY-SAFETY-POLICY",
-   "head": "9e0f10a4",
+   "head": "4d6758585",
    "evidence": [
     "#273 7327226741",
-    "accepted by both reviewers with one change before the wave (#273 7363553508)"
+    "accepted by both reviewers with one change before the wave (#273 7363553508)",
+    "RETURN #273 7386185033 and addendum 7386204606 at 4d6758585; delta review by reading (read, not run), both lenses, #273 7394957090: ACCEPT; conflicts textually with P443 R2 in key-cortex-query-pipeline.service.ts (the later one must keep the tools-withheld gate)"
    ],
    "blocked_by": [],
-   "next_action": "fix the one change, then it enters a server wave (merge main first; P444 touches the same Cortex pipeline)",
+   "next_action": "proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0 (resume point row 3), then a server wave; resolve the P443 overlap keeping the tools-withheld gate",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFETY-POLICY"
@@ -3034,6 +3036,19 @@
     "record": "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
     "recommendation": "BOOKING-DEPOSIT-ISSUED (both, S, RND-N sections 3.2 and 6): needs OQ-N-02; RED first on the real database"
    }
+  },
+  {
+   "id": "FU-P161-ORPHAN-COMMIT",
+   "title": "An amended-away commit of the P161 branch (named in #273 7386185033) is still fetchable from the public remote and holds a local Redis dump file; a strings scan (not a full parse of the dump) saw only local test fixtures, no tokens or real addresses. Owner call: ask GitHub to purge it, or accept",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "P161 review #273 7394957090",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   }
   }
  ],
  "owner_queue": [
@@ -3922,14 +3937,15 @@
   },
   {
    "id": "OQ-R0-BOUND-SUITE-EDITS",
-   "question": "Three returned server packets edit a test suite that Release 0 binds, with no amendment cited: P441 (model-gateway.service.spec.ts, four expected ids and a title), LEGAL-OWNERSHIP (onboarding-concierge.service.spec.ts, required case ST-R032-1 now asserts a mock) and POOL-CONTENTION (payment-secrets-write-only.integration.test.ts, an added bucket reset). Amend the Release 0 register for any of them, or must each be undone?",
-   "default": "undo each edit or keep the original assertion; no amendment. An additive edit with no assertion change (POOL-CONTENTION) is avoided by changing the code so the suite needs no edit",
+   "question": "Four returned server packets edit a test suite that Release 0 binds, with no amendment cited: IA-012 A R8 (commerce-adapter.service.spec.ts, three required cases retitled; pay-link-token-gate.integration.test.ts case TG-18c awaits a send that the ruled pin now refuses; public-surface.spec.ts, a count), P441 (model-gateway.service.spec.ts, four expected ids and a title), LEGAL-OWNERSHIP (onboarding-concierge.service.spec.ts, required case ST-R032-1 now asserts a mock) and POOL-CONTENTION (payment-secrets-write-only.integration.test.ts, an added bucket reset). Amend the Release 0 register for any of them, or must each be undone?",
+   "default": "undo each edit or keep the original assertion; no amendment, with one exception to rule on: IA-012 A case TG-18c only, which the ruled pin (D-401) makes impossible as written. Until ruled, TG-18c stays as written and the other two IA-012 A edits are undone; an amended TG-18c must assert the refusal and that nothing is sent, and is reviewed like code. An additive edit with no assertion change (POOL-CONTENTION) is avoided by changing the code so the suite needs no edit",
    "blocking": [
     "P441",
     "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
-    "V1-FU-BLUEPRINT-POOL-CONTENTION"
+    "V1-FU-BLUEPRINT-POOL-CONTENTION",
+    "IA-012-A"
    ],
-   "source": "#273 7388844706, 7392015145, 7392015547",
+   "source": "#273 7388844706, 7392015145, 7392015547, 7394957405",
    "status": "open"
   },
   {
@@ -3996,6 +4012,16 @@
     "SWP-STORE-FRAME"
    ],
    "source": "RND-N section 8",
+   "status": "open"
+  },
+  {
+   "id": "OQ-IA012-R8-SCOPE",
+   "question": "Two scope questions from the IA-012 A R8 reviews (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md): (1) is one human-called route KEY-originated under D-401(a); (2) does D-389 cover social publishing and sequence enrolment?",
+   "default": "(1) no: leave it unpinned and record a follow-up (this half waits for the owner; R9 is not accepted on it before the answer); (2) yes: pin them when KEY starts them (this half holds now)",
+   "blocking": [
+    "IA-012-A"
+   ],
+   "source": "#273 7394957405",
    "status": "open"
   }
  ]

@@ -188,14 +188,14 @@ Each packet: RED first on main, then GREEN. Proof per D-265 at the wave head. No
 | # | Id | Lane | Size | Track | Needs | Turns green |
 |---|---|---|---|---|---|---|
 | 1 | CATALOG-GAPS (FU-L-064; the plan must admit it) | both (ledger says web) | M | launch | OQ-N-01 for B1's stock | B1, B2, B3 |
-| 2 | BOOKING-DEPOSIT-ISSUED (new) | both (server, journey spec) | S | launch | OQ-N-02 | F4 |
+| 2 | BOOKING-DEPOSIT-ISSUED (new) | both (server, journey spec) | S | launch | OQ-N-02; OQ-N-05 for the spec repairs | F4 |
 | 3 | CLAIM-LOOP, web half | web | M | launch | plan dependency DECIMALS-SERVER is in progress: see the note below | H3 |
-| 4 | VAT-BASICS, web half | web | S | launch | 3 (the plan makes VAT-BASICS depend on CLAIM-LOOP) | E4 |
-| 5 | SWP-STORE-FRAME | web | S | launch (D-399; plan field to change) | packet 1 merged, or the CATALOG-1 dependency dropped | G9 |
+| 4 | VAT-BASICS, web half | web | S | launch | 3 (the plan makes VAT-BASICS depend on CLAIM-LOOP); OQ-N-05 for the spec repair | E4 |
+| 5 | SWP-STORE-FRAME | web | S | launch (D-399; plan field to change) | packet 1 merged, or the CATALOG-1 dependency dropped; OQ-N-05 for the door locator | G9 |
 | 6 | SWP-STORE-OPS-WEB | web | S | follow-on | 5 | none alone |
 | 7 | SALES-ORDERS-TAB | web | M | follow-on | 6 | G7 |
 | 8 | QUICK-SALE-WEB | web | M | follow-on (healthcare-beta MUST, D-393) | 7, OQ-N-03 | L1 to L7 |
-| 9 | KEY-JOURNEY-K (RND-D 3.10; the plan must admit it) | web and test | S | K3 launch, rest follow-on | OQ-N-04 for K2 | K2, K3, K4 |
+| 9 | KEY-JOURNEY-K (RND-D 3.10; the plan must admit it) | web and test | S | K3 launch, rest follow-on | OQ-N-04 for K2; OQ-N-05 for K3's detector | K2, K3, K4 |
 
 Packets 1, 2, 3 and 9 share no file and can run in parallel. 4 follows 3. 5 to 8 are a chain. All 18 steps are covered.
 
@@ -216,13 +216,13 @@ it (a plan note, not a silent skip). Until one of the two is done, packets 3 and
    is DRAFT and the payment answers 409. GREEN: that passes, the booking deposit suites stay green, Release 0
    unchanged. Spec repairs ride along: `f-bookings.spec.ts:397-398` scoped to the checkout region, and the terms box
    ticked before `:401`. F4 passes on both devices. Respect D-26, D-59, D-80, D-244 and FU-PAY-LINK-STATUS-GATE.
-3. **VAT-BASICS web half.** RED: the plan's `public-invoice-vat.test.tsx` (does not exist), plus tests that Business
+3. **CLAIM-LOOP web half.** RED: the plan's `pay-link-claim-copy.test.tsx`, plus a payments-page test: a pending
+   bank-transfer claim is listed with its amount, Confirm and "Not yet". GREEN: those pass, Confirm records the
+   payment once (the claim id is the idempotency key), H3 passes.
+4. **VAT-BASICS web half.** RED: the plan's `public-invoice-vat.test.tsx` (does not exist), plus tests that Business
    profile has a labelled VAT number field and that the owner's invoice page and the jspdf PDF print it only when tax
    is charged. GREEN: those pass and E4 passes, with `:444` opening `/app/profile` (OQ-N-05). The plan's
    `finance/pdf-builder.ts` entry is not what E4 downloads; say so in the return.
-4. **CLAIM-LOOP web half.** RED: the plan's `pay-link-claim-copy.test.tsx`, plus a payments-page test: a pending
-   bank-transfer claim is listed with its amount, Confirm and "Not yet". GREEN: those pass, Confirm records the
-   payment once (the claim id is the idempotency key), H3 passes.
 5. **SWP-STORE-FRAME.** RED and GREEN as the plan and RND-D 3.6 give them, plus: G9 passes on desktop ai-disabled.
    The header stays a security control. GREEN means the narrow change of the plan and nothing wider: `/book/*` may be
    framed by the same origin only; only the two widget routes may be framed by other sites (D-186); every other route
@@ -239,7 +239,8 @@ it (a plan note, not a silent skip). Until one of the two is done, packets 3 and
    the header on desktop.
 
 **What stays red after all nine.** Nothing, if the questions take their defaults. Without an answer: B1 (OQ-N-01),
-F4 (OQ-N-02), L1 to L7 (OQ-N-03), K2 (OQ-N-04).
+F4 (OQ-N-02), L1 to L7 (OQ-N-03), K2 (OQ-N-04); and without OQ-N-05 the spec repairs cannot ride along, so E4, F4, G9
+and K3 stay red even when their code is built.
 
 ## 7. Guard
 
@@ -288,7 +289,8 @@ A builder must run or check these first. Nothing in this record was executed.
    issues the deposit invoice later.
 3. B1: that create, edit, archive and the photo steps pass once tax and stock are settled (`:262-336` read, not run),
    and which inventory route the stock field should call.
-4. B3: which of `line-items-editor.tsx` and `form-sections/form-line-items-section.tsx` the New quote sheet mounts.
+4. B3: that the New quote sheet mounts `form-sections/form-line-items-section.tsx` at run time, as the second reader
+   found by reading `billing-form-modal.tsx:26,465`.
 5. E4: that the web pages already receive `vatNumber` in their payloads; only the server projections were read.
 6. G9: why the Launch click failed only on desktop ai-disabled, and that e2e-live serves the production headers.
 7. K2: that the matched element is the More section header (inferred from the received list `["KEY"]`). K3: whether
