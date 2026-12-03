@@ -96,6 +96,21 @@ const GATEWAY_METHODS: OfferedPaymentMethod[] = [
 const CASH_METHOD: OfferedPaymentMethod = { id: "cash", name: "Cash / Manual Payment", description: "Pay in person or arrange payment with the business", icon: CreditCard };
 
 /**
+ * OQ-JRN-03 (every method off): what the Payment step says, and whether the cart can be placed with no method. An order
+ * cannot be placed; a booking whose service needs a deposit cannot either (the server refuses it, CGP CR-2; the text
+ * is the server's own); a booking with no deposit is placed and the business sends its invoice (D-244).
+ */
+export function nothingOfferedNotice(hasOrderLines: boolean, hasDepositDue: boolean): { text: string; placeable: boolean } {
+  if (hasOrderLines) {
+    return { text: "This business is not taking online payment yet. Contact the business to place this order.", placeable: false };
+  }
+  if (hasDepositDue) {
+    return { text: "This service needs a deposit and this business is not taking payment online yet: contact the business to book it.", placeable: false };
+  }
+  return { text: "No payment is taken now: the business will send you an invoice for this booking.", placeable: true };
+}
+
+/**
  * The payment methods this checkout offers, in order: WiPay, PayPal, Bank transfer, Cash.
  *
  * D-69 (trial-N recheck G6PUB-RC1-1): WiPay takes TTD only, until its currency
@@ -439,6 +454,10 @@ export function CheckoutFlow({
     }
     return [...byCurrency.entries()].map(([currency, minor]) => ({ currency, label: formatDepositDue(minor, currency) }));
   })();
+  // M211 merge (MERGE-1): every method off and a deposit due: the server refuses the booking (CGP CR-2), so the page
+  // says so before Place Order and does not offer it as placeable.
+  const hasDepositDue = depositDueLines.length > 0;
+  const depositBlocked = nothingOffered && !hasOrderLines && hasDepositDue;
 
   const canProceedStep = (() => {
     const stepKey = checkoutSteps[checkoutStep]?.key;
@@ -460,7 +479,7 @@ export function CheckoutFlow({
     }
     if (stepKey === "payment") {
       // A refused order forgets the rows' times (COR-2): it is placed again only once each row has a fresh one.
-      return termsAccepted && allRowsScheduled && paymentReady;
+      return termsAccepted && allRowsScheduled && paymentReady && !depositBlocked;
     }
     return true;
   })();
@@ -635,6 +654,9 @@ export function CheckoutFlow({
               {depositDueLines.map((d) => (
                 <p key={d.currency} className="text-[11px] text-gray-600 tabular-nums">Deposit due now: {d.label}</p>
               ))}
+              {depositBlocked && (
+                <p className="text-[11px] text-gray-600">{nothingOfferedNotice(false, true).text}</p>
+              )}
             </div>
           </div>
         )}
@@ -1255,11 +1277,7 @@ export function CheckoutFlow({
                     </p>
                   )}
                   {nothingOffered && (
-                    <p className="text-xs text-gray-600">
-                      {hasOrderLines
-                        ? "This business is not taking online payment yet. Contact the business to place this order."
-                        : "No payment is taken now: the business will send you an invoice for this booking."}
-                    </p>
+                    <p className="text-xs text-gray-600">{nothingOfferedNotice(hasOrderLines, hasDepositDue).text}</p>
                   )}
                   {offeredPaymentMethods.map((pm) => {
                     const isSelected = selectedPayment === pm.id;
