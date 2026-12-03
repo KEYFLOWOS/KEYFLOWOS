@@ -423,6 +423,12 @@ export function CatalogGrid({
             Only {item.availableQuantity} left
           </span>
         )}
+        {/* SWP-STORE-PUBLIC-POLISH (G1): an in-stock product says so, not only a sold-out one. */}
+        {item.itemType === "product" && item.stockStatus === "available" && (
+          <span className="absolute bottom-2.5 left-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 shadow-sm z-10">
+            In stock
+          </span>
+        )}
       </div>
     );
   }
@@ -576,6 +582,7 @@ export function CatalogGrid({
               )
             )}
             {(item.stockStatus === "out_of_stock" || item.stockStatus === "backorder" ||
+              (item.itemType === "product" && item.stockStatus === "available") ||
               (item.stockStatus === "low" && typeof item.availableQuantity === "number" && item.availableQuantity > 0)) && (
               <span
                 className={`ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${
@@ -583,6 +590,8 @@ export function CatalogGrid({
                     ? "bg-red-100 text-red-700"
                     : item.stockStatus === "backorder"
                     ? "bg-amber-100 text-amber-800"
+                    : item.stockStatus === "available"
+                    ? "bg-emerald-100 text-emerald-800"
                     : "bg-amber-50 text-amber-700"
                 }`}
               >
@@ -590,6 +599,8 @@ export function CatalogGrid({
                   ? "Out of Stock"
                   : item.stockStatus === "backorder"
                   ? "Backorder"
+                  : item.stockStatus === "available"
+                  ? "In stock"
                   : `Only ${item.availableQuantity} left`}
               </span>
             )}

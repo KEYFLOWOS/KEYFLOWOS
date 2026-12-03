@@ -30,7 +30,7 @@ import { loadCart, saveCart, loadPromoCode, savePromoCode, bookingReuseKey } fro
 import { BusinessHero } from "./components/business-hero";
 import { todaysHoursLabel } from "./components/store-hours";
 import { CatalogGrid } from "./components/catalog-grid";
-import { CartDrawer } from "./components/cart-drawer";
+import { CartDrawer, maxCartQuantity } from "./components/cart-drawer";
 import { CheckoutFlow } from "./components/checkout-flow";
 import { createCheckoutKeyring, postStorefrontCheckout } from "./components/checkout-request";
 import { storeCheckoutOffered, withoutStoreLines, STORE_CHECKOUT_NOT_OFFERED, STORE_CHECK_FAILED, STORE_CHECK_FAILED_NO_RETRY } from "@/lib/api/store-checkout";
@@ -166,6 +166,9 @@ function PublicBookingPageInner() {
   const [products, setProducts] = useState<CommerceProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // SWP-STORE-PUBLIC-POLISH (BUG-109): the business exists but its store is offline (storeEnabled false). The page
+  // says the store is temporarily unavailable; "Page Not Found" is only for a slug that names no business.
+  const [storeOffline, setStoreOffline] = useState(false);
 
   // WEDGE-HIDE-STORE part 2 (P225, D-263): whether the store checkout is offered, as the storefront read answers it
   // (lib/api/store-checkout.ts). null while that read is out. Only `true` sells: until then, and on false, a missing
@@ -268,6 +271,8 @@ function PublicBookingPageInner() {
         let next: CartItem[];
         if (existing) {
           if (item.itemType === "service") return prev;
+          // SWP-STORE-PUBLIC-POLISH (BUG-103): never more in the cart than is in stock.
+          if (existing.quantity + 1 > maxCartQuantity(item)) return prev;
           next = prev.map((c) =>
             c.id === item.id && c.itemType === item.itemType ? { ...c, quantity: c.quantity + 1 } : c
           );
@@ -300,7 +305,9 @@ function PublicBookingPageInner() {
         const next = prev
           .map((c) => {
             if (c.id === itemId && c.itemType === itemType) {
-              const newQty = c.quantity + delta;
+              // SWP-STORE-PUBLIC-POLISH (BUG-103): + stops at the stock (the server refuses an oversell too). A line
+              // already above the stock (a cart restored after the stock fell) can still be lowered, never raised.
+              const newQty = Math.min(c.quantity + delta, Math.max(c.quantity, maxCartQuantity(c)));
               return newQty > 0 ? { ...c, quantity: newQty } : null;
             }
             return c;
@@ -419,7 +426,8 @@ function PublicBookingPageInner() {
         return;
       }
       if (res.data.storeEnabled === false) {
-        setError("This store is currently unavailable. Please check back later.");
+        setStoreOffline(true);
+        setError("This store is temporarily unavailable. Please check back later.");
         setLoading(false);
         return;
       }
@@ -1092,6 +1100,20 @@ function PublicBookingPageInner() {
             <div className="h-3 w-32 bg-gray-100 rounded-full mx-auto" />
             <div className="h-2 w-24 bg-gray-50 rounded-full mx-auto" />
           </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (storeOffline && !business) {
+    return (
+      <main className="min-h-screen text-gray-900 flex items-center justify-center px-4" style={{ backgroundColor: ts.pageBg, backgroundImage: ts.pageGradient }}>
+        <div className="max-w-md w-full rounded-3xl border border-amber-500/30 bg-amber-500/5 backdrop-blur-xl p-10 text-center space-y-4">
+          <div className="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center mx-auto">
+            <Globe className="w-8 h-8 text-amber-500" />
+          </div>
+          <h1 className="text-xl font-semibold text-gray-900">This store is temporarily unavailable</h1>
+          <p className="text-sm text-gray-500">Please check back later.</p>
         </div>
       </main>
     );
