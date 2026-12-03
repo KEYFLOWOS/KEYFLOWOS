@@ -66,6 +66,26 @@ Every Claude-owned implementation branch must maintain:
 
 Claude must not edit directive-owned fields to widen scope.
 
+## Wave review records
+
+A `wave/<name>` PR carries its dual-review record (P288, D-331) in its own file,
+`.agent-control/waves/<name>.yaml` (`<name>` is one path segment of `[A-Za-z0-9._-]`, starting with a letter or
+digit, without `..` or a `.lock` suffix). The Agent Control Gate step "Enforce wave/* dual reviews and fail-closed
+merge_group" (`scripts/ci/verify-agent-control-wave.mjs`) reads it at the PR head sha (on `merge_group`, at each
+batched PR's head, with the path taken from that PR's `head.ref`) and fails closed when:
+
+- the record is missing, a symlink, or names another branch in `wave_branch`;
+- the record is not in the PR's own change set (merge base to head), i.e. it was inherited from main;
+- the PR adds, changes or deletes any other wave's record, or the old shared `.agent-control/wave-reviews.yaml`;
+- a non-merge commit after `reviewed_head` edits any file but the record, or a merge of base is not a clean merge;
+- a PR that is not `wave/*` changes anything under `.agent-control/waves/`.
+
+One file per branch is what lets queued waves merge without conflicting on the record
+(FU-PIPE-WAVE-RECORD-PER-FILE, `docs/reconstruction/rnd/RND-J-WAVE-RECORD-PER-FILE.md`). The shared
+`.agent-control/wave-reviews.yaml` is a transition path: it is accepted only when the branch has no per-branch record
+and wrote the shared file itself, and it is removed (file and fallback, `LEGACY_WAVE_RECORD_ACCEPTED`) once no open wave
+PR changes it.
+
 ## Ownership boundary
 
 ChatGPT owns:
