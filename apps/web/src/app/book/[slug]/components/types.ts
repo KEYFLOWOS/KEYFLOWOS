@@ -42,6 +42,18 @@ export type Staff = {
   name: string;
 };
 
+/**
+ * PUBLIC-BOOKING-SERVICE-INFO (FU-L-063): what the public storefront read (`serviceBookingInfo`) says of a bookable
+ * service: the staff who perform it and the deposit its booking bills, computed by the server. `depositDue` is in
+ * minor units of `currency`; 0 means no deposit. The page never computes a deposit of its own.
+ */
+export type ServiceBookingInfo = {
+  serviceId: string;
+  staff: Staff[];
+  depositDue: number;
+  currency: string;
+};
+
 export type CommerceProduct = {
   id: string;
   name: string;
