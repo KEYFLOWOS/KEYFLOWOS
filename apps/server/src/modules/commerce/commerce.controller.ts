@@ -2311,7 +2311,9 @@ export class CommerceController {
   // link, so the owner had none to give. This answers { token, expiresAt }:
   // the newest live link, else one made for it. Its /public/invoice/<token>
   // opens the receipt (GET public/invoice-link/:token/receipt); it takes no
-  // money, as the token pay routes refuse a PAID invoice. Any other status is
+  // money, as the token pay routes refuse a PAID invoice (only while it stays
+  // PAID: a refund that reopens it makes the link payable for the balance,
+  // like the invoice's older pay link). Any other status is
   // a 409 (a pay link stays on payment-link). The payment-link route's guards
   // and scope (revenue:write: it may write a link row), and D-46 first.
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)

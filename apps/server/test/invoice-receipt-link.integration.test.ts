@@ -18,10 +18,10 @@
  *          handed out (a new one is made).
  *   RL-03  every status other than PAID: 409 naming the status, and no link row (a pay link stays on payment-link).
  *   RL-04  cross-tenant: B's invoice ids under A's business answer the 404 of an unknown id, whatever their status;
- *          under B's business the guard refuses A; nothing is written.
+ *          under B's business the guard refuses A; a soft-deleted PAID invoice answers the same 404; nothing is written.
  *   RL-05  the link made for a PAID invoice opens its receipt, and is not a pay link: the payment intent is refused
- *          (409 already paid) with no Payment row, the pay page shows nothing owed, and POST payment-link still
- *          refuses the PAID invoice (D-256).
+ *          (409 already paid) with no Payment row, the token checkout is refused (400 already paid) before any
+ *          provider, the pay page shows nothing owed, and POST payment-link still refuses the PAID invoice (D-256).
  *
  * Nothing on the boundary is mocked but the Gmail service, the event bus and the timeline write (recording stubs).
  * Identity attachment is the one stand-in: a test middleware reads `x-v92e-user` and attaches the seeded user row as
@@ -177,11 +177,13 @@ beforeAll(async () => {
   const { ChartOfAccountsSeederService } = await import('../src/modules/finance/chart-of-accounts-seeder.service');
   const { ExpensePostingService } = await import('../src/modules/finance/expense-posting.service');
   const { TimelineService } = await import('../src/modules/timeline/timeline.service');
+  const { PaymentsController } = await import('../src/modules/payments/payments.controller');
+  const { PaymentsService } = await import('../src/modules/payments/payments.service');
 
   redis = new IORedis(process.env.REDIS_URL ?? 'redis://localhost:6379', { maxRetriesPerRequest: 2, lazyConnect: false });
 
   const moduleRef = await Test.createTestingModule({
-    controllers: [CommerceController],
+    controllers: [CommerceController, PaymentsController],
     providers: [
       PrismaService,
       AuthGuard,
@@ -192,6 +194,9 @@ beforeAll(async () => {
       TeamAuditInterceptor,
       { provide: REDIS_CLIENT, useValue: redis },
       CommerceService,
+      // The token checkout (POST /payments/public/invoice-link/:token/checkout); no connector is provided, so no
+      // provider can be called.
+      PaymentsService,
       InvoiceWorkflowService,
       InvoiceReceiptBuilderService,
       RevenuePostingService,
@@ -324,6 +329,13 @@ describe('POST receipt-link: the receipt link of a paid invoice (V1-INVOICE-SHAR
       expect((await receiptLink(ID.bizB, inv, ID.ownerA)).status).toBe(403);
       expect(await linksOf(inv)).toEqual([]);
     }
+
+    const deleted = await seedInvoice(ID.bizA, ID.contactA, 'PAID');
+    await db.invoice.update({ where: { id: deleted }, data: { deletedAt: new Date() } });
+    const gone = await receiptLink(ID.bizA, deleted);
+    expect(gone.status, JSON.stringify(gone.body)).toBe(404);
+    expect(gone.body.message).toBe(unknown.body.message);
+    expect(await linksOf(deleted)).toEqual([]);
   });
 
   it('RL-05 the link made for a PAID invoice opens its receipt and takes no money; payment-link still refuses PAID (D-256)', async () => {
@@ -346,6 +358,13 @@ describe('POST receipt-link: the receipt link of a paid invoice (V1-INVOICE-SHAR
     const intent = await agent().post(`/commerce/public/invoice-link/${token}/payment-intent`).send({ method: 'bank_transfer', amount: 50 });
     expect(intent.status, JSON.stringify(intent.body)).toBe(409);
     expect(JSON.stringify(intent.body)).toMatch(/already paid/i);
+    expect(await db.payment.count({ where: { invoiceId: inv } })).toBe(paymentsBefore);
+
+    const checkout = await agent()
+      .post(`/payments/public/invoice-link/${token}/checkout`)
+      .send({ gateway: 'wipay', returnUrl: 'https://return.v92e.test/done' });
+    expect(checkout.status, JSON.stringify(checkout.body)).toBe(400);
+    expect(JSON.stringify(checkout.body)).toMatch(/already paid/i);
     expect(await db.payment.count({ where: { invoiceId: inv } })).toBe(paymentsBefore);
 
     const pay = await payLink(ID.bizA, inv);

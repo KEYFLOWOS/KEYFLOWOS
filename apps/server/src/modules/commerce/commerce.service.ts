@@ -6238,6 +6238,9 @@ export class CommerceService {
    * link of a PAID invoice is not a pay link: the token pay routes refuse PAID
    * (recordPublicPaymentIntent 409, the payments gate assertInvoicePayable),
    * so D-256 holds; the customer's /public/invoice/<token> opens the receipt.
+   * It takes no money only while the invoice stays PAID: a refund that
+   * reopens it (PARTIALLY_PAID, or SENT once all is refunded) makes the same
+   * token payable for the balance, as the invoice's older pay link would be.
    * Every other status is a 409 naming the status alone (a pay link is
    * issuePaymentLink's); an unknown, deleted or other tenant's id the 404 of
    * an unknown one. The answer is the token and its expiry, no row ids.

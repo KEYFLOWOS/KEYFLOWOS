@@ -162,6 +162,9 @@ describe("V1-INVOICE-SHARE-DOORS (journey E6): WhatsApp on the invoice page, und
       await mountDetail(status);
       expect(whatsAppDoors(), `${status}: no WhatsApp`).toHaveLength(0);
       expect(screen.queryAllByRole("button", { name: /copy payment link/i }), `${status}: no Copy payment link (D-256)`).toHaveLength(0);
+      // ISD-S3 / ISD-C4: no WhatsApp door of any name (pay or receipt) on a non-payable status but PAID, which has
+      // its receipt share (E7).
+      if (status !== "PAID") expect(screen.queryAllByRole("button", { name: /whatsapp/i }), `${status}: no WhatsApp door at all`).toHaveLength(0);
       cleanup();
     }
     // Rendering the doors asks the server for nothing: a link is made only when one is pressed.
