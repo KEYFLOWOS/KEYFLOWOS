@@ -114,6 +114,13 @@ export const LEDGERS = [
   // JOURNEY-SPEC-RACES (FU-L-065, RND-D G3): fixed sleeps in the live journeys, two shrink-only ceilings.
   { name: 'journeys.settle_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'SETTLE_CALLS_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'journeys.wait_for_timeout_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'WAIT_FOR_TIMEOUT_CEILING', kind: 'number', direction: 'shrink' },
+  // JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS G1): the census's known violations of rules 2 to 4 and its rule 3
+  // rulings only shrink. `property` is a dotted path into the JSON object (json-array: a missing path at base is
+  // a new ledger, at head an error; a non-object root fails closed).
+  { name: 'journeys.census_known_rule2', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'known_violations.rule2', kind: 'json-array', direction: 'shrink' },
+  { name: 'journeys.census_known_rule3', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'known_violations.rule3', kind: 'json-array', direction: 'shrink' },
+  { name: 'journeys.census_known_rule4', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'known_violations.rule4', kind: 'json-array', direction: 'shrink' },
+  { name: 'journeys.census_rulings_rule3', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'rulings.rule3', kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
@@ -139,10 +146,15 @@ function countJsonArray(src, property, where) {
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new Error('JSON root is not an object');
   }
-  if (!Object.prototype.hasOwnProperty.call(parsed, property)) {
-    throw new Error(`JSON property not found: ${property}`);
+  // A dotted property names a nested array ("known_violations.rule2"); each step must be an own key of an object.
+  let node = parsed;
+  for (const key of property.split('.')) {
+    if (!node || typeof node !== 'object' || Array.isArray(node) || !Object.prototype.hasOwnProperty.call(node, key)) {
+      throw new Error(`JSON property not found: ${property}`);
+    }
+    node = node[key];
   }
-  const arr = parsed[property];
+  const arr = node;
   if (!Array.isArray(arr)) {
     throw new Error(`JSON property ${property} is not an array`);
   }
