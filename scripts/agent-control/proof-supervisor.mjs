@@ -10,10 +10,13 @@
  * group is also ended after a normal exit, so a background process a proof forgot does not outlive it. Only then
  * does the supervisor exit.
  *
- * Input: the environment variable KF_PROOF_SUPERVISOR, JSON { command, timeout, nonce }; it is removed from the
- * proof's environment. The proof's stdout and stderr pass through unchanged. When the supervisor stopped the proof it
- * writes one last stderr line, `<nonce> STOPPED <json>`, which the runner removes from the output; the nonce is
- * random per run, so a proof cannot forge it. Exit status: the proof's, or 1 when it was stopped or ended by a signal.
+ * Input: JSON { command, timeout, nonce } on stdin, read in full before the proof starts (the proof's stdin is empty:
+ * the job is never in its environment, where a proof could read it back from /proc). The proof's stdout and stderr
+ * pass through unchanged. When the supervisor stopped the proof it writes one last stderr line,
+ * `<nonce> STOPPED <json>`, and exits 1; the runner accepts that line only with exit status 1 and removes it from
+ * the output. The marker can only ever turn a result into HARNESS (never live), so even a forged one cannot make a
+ * control pass. The JSON carries `kill_error` when the tree kill itself failed. Exit status: the proof's, or 1 when it
+ * was stopped or ended by a signal.
  */
 
 import fs from 'node:fs';
@@ -22,46 +25,60 @@ import { fileURLToPath } from 'node:url';
 
 const IS_WINDOWS = process.platform === 'win32';
 
-/** Ends `pid` and every process below it. Never throws. */
+/**
+ * Ends `pid` and every process below it. Never throws. Returns null, or what went wrong (Windows: taskkill's failure;
+ * the caller then falls back to ending the shell alone).
+ */
 export function killTree(pid) {
-  if (!pid) return;
+  if (!pid) return null;
   if (IS_WINDOWS) {
-    spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true });
-    return;
+    const r = spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true });
+    if (r.status === 0) return null;
+    return `taskkill /PID ${pid} /T /F failed (${r.error?.code || `exit ${r.status}`}): ${String(r.stderr || r.stdout || '').trim()}`;
   }
   try {
     process.kill(-pid, 'SIGKILL');
   } catch {
     // the group is already gone
   }
+  return null;
 }
 
 function main() {
   let job;
   try {
-    job = JSON.parse(process.env.KF_PROOF_SUPERVISOR || '');
+    job = JSON.parse(fs.readFileSync(0, 'utf8'));
   } catch {
-    process.stderr.write('proof-supervisor: KF_PROOF_SUPERVISOR is not valid JSON\n');
+    process.stderr.write('proof-supervisor: the job on stdin is not valid JSON\n');
     process.exit(2);
   }
   const { command, timeout, nonce } = job;
-  const env = { ...process.env };
-  delete env.KF_PROOF_SUPERVISOR;
 
   const child = spawn(command, {
     shell: true,
     cwd: process.cwd(),
-    env,
-    stdio: 'inherit',
+    env: process.env,
+    stdio: ['ignore', 'inherit', 'inherit'],
     windowsHide: true,
     // Its own process group on POSIX, so the whole tree can be ended at once.
     detached: !IS_WINDOWS,
   });
 
   let stopped = null;
+  const endTree = () => {
+    const failed = killTree(child.pid);
+    if (failed) {
+      if (stopped) stopped.kill_error = failed;
+      try {
+        child.kill('SIGKILL');
+      } catch {
+        // already gone
+      }
+    }
+  };
   const timer = setTimeout(() => {
     stopped = { reason: 'timeout', timeout_ms: timeout };
-    killTree(child.pid);
+    endTree();
   }, timeout);
 
   let done = false;
@@ -83,7 +100,7 @@ function main() {
   for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) {
     process.on(sig, () => {
       stopped = { reason: 'signal', signal: sig };
-      killTree(child.pid);
+      endTree();
     });
   }
 }

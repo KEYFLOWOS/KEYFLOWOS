@@ -121,9 +121,14 @@ shards and their aggregate are unchanged), D-398 (this record).
 1. **Own the process tree.** `scripts/agent-control/proof-supervisor.mjs` runs the proof shell. On Windows it ends
    the tree with `taskkill /T /F` while the shell is alive; on POSIX the shell gets its own process group, and the
    group is ended on timeout and also after a normal exit (a background process a proof forgot). Only then does the
-   supervisor exit, writing a line with a per-run random nonce to stderr that says the proof was stopped; the
-   runner strips that line from the proof's output. A backstop timeout on the supervisor itself (proof timeout plus
-   two minutes) covers a supervisor that cannot end.
+   supervisor exit 1, writing a line with a per-run random nonce to stderr that says the proof was stopped; the
+   runner accepts that line only with exit status 1 and strips it from the proof's output. The job (command,
+   timeout, nonce) reaches the supervisor on stdin, never through the environment the proof inherits (a proof could
+   read that back from `/proc`; review of `55e9c2e8c`). The marker can only turn a result into HARNESS, never live.
+   If `taskkill` fails, the supervisor ends the shell alone, puts the failure in the marker's `kill_error`, and the
+   runner records a `KILL_FAILED` harness warning. A backstop timeout on the supervisor itself (proof timeout plus
+   two minutes) covers a supervisor that cannot end. A `timeout_ms` that is not a positive integer is a HARNESS
+   result at stage `manifest` for that control, and its proof is not run (it threw for the whole run before).
 2. **A stopped proof is a harness event, not a verdict.** A baseline that was stopped (timeout, signal or spawn
    error) gives the control `verdict: 'HARNESS'`, `stage: 'baseline-stopped'`, `ok: false`, a detail naming the
    timeout, and its mutated run is not started. Every result carries `verdict`: `LIVE`, `VACUOUS` (the proof still
@@ -133,7 +138,8 @@ shards and their aggregate are unchanged), D-398 (this record).
    `ok: true` for every control. The CLI and the shard script print the verdict, so a harness event no longer reads
    VACUOUS.
 3. **Retry the delete with back-off.** `removeDir` retries `EBUSY`, `EPERM`, `ENOTEMPTY`, `EACCES`, `EMFILE` and
-   `ENFILE` five times with doubling waits (200 ms to 3.2 s, about 6 s, on top of `rmSync`'s own short retries);
+   `ENFILE` five times with doubling waits (200 ms to 3.2 s, 6.2 s of waits; with `rmSync`'s own retries inside each
+   attempt, about 10 s at worst per stuck path);
    any other error fails at once. `removeWorktree` uses it on its fallback path and reports
    `{ ok: false, code, attempts, detail }` naming the directory.
 4. **A cleanup failure never changes a verdict.** It goes to the summary's `harness_warnings`
@@ -158,6 +164,17 @@ portable, Windows-suites and autopilot workflows; all fail at `1e7df3915`):
 - PMC-06: a worktree that cannot be made gives `HARNESS`, not `VACUOUS`, for every control, still not live.
 - PMC-07 (POSIX): a background process a proof leaves after exiting 0 is ended before the next control.
 
+Added after the reviews of `55e9c2e8c` (correctness CHANGES_REQUESTED, gates CONFIRMED):
+
+- PMC-01 and PMC-02 also require that the stopped proof's worktree was deleted: no `harness_warnings`, no
+  `HARNESS WARNING` or "could not delete" line (correctness finding 1, blocking: without this the `windows-latest`
+  run could not show that EBUSY is gone, since a delete failure is a warning by design). PMC-01's grace after the
+  run is 250 ms (was 3 s); a Linux zombie, which has released its directory, counts as ended.
+- PMC-08: a bad `timeout_ms` (`"5000"`, 0, -1, 1.5) is HARNESS at stage `manifest` and its proof never runs.
+- PMC-09 (Linux): a proof that reads the supervisor's job from `/proc` and prints its STOPPED line, exiting 0, is
+  not reported stopped.
+- `worker-proof-shards.spec.mjs`: the report carries `verdict` and `harness_warnings`, and a HARNESS result is not ok.
+
 ## 7. Limits
 
 - Windows has no process group the runner can use after the shell has exited normally: a proof that exits 0 and
@@ -166,11 +183,35 @@ portable, Windows-suites and autopilot workflows; all fail at `1e7df3915`):
 - The real proof of the Windows behaviour (`taskkill /T` releasing the directory, so no EBUSY) is the
   `windows-latest` run of these specs and of the shards. This container is Linux: there, deleting a directory that
   is a process's working directory succeeds, so the EBUSY itself is simulated through the injected `rm`.
-- A proof that times out on the *mutated* tree still counts as failing with the defect restored, as before. Whether
-  a hang is evidence enough is a separate question; changing it could turn controls red that rely on it (the
-  deadlock control), so it is left for an owner ruling.
+- A proof that is stopped on the *mutated* tree (timeout, signal, or the supervisor's backstop or ENOBUFS) still
+  counts as failing with the defect restored, so the control is LIVE, as before this packet. A proof that hangs only
+  when the defect is present therefore passes as live without its assertion ever firing. Not changed here: see
+  OQ-PROOF-MUTATED-TIMEOUT in section 8.
+- Windows, the backstop: if a proof exits normally while a descendant still holds the inherited stdout or stderr
+  pipe, `spawnSync` on the supervisor waits for end of file until the backstop (proof timeout plus two minutes),
+  then reports `stopped: { reason: 'supervisor', code: 'ETIMEDOUT' }`: HARNESS on the baseline, not live. Before
+  this packet the same case waited only until the proof's own timeout, so it now takes up to two minutes longer. No
+  manifest proof does this. The backstop itself (TerminateProcess on Windows) ends the supervisor without its tree;
+  that happens only when the supervisor's own timer has already failed.
+- POSIX, the separate process group: the proof runs in its own group, so a CI cancel or Ctrl-C reaches it only
+  through the supervisor's SIGINT, SIGTERM and SIGHUP handlers, which end the group. A supervisor that is
+  SIGKILLed leaves the proof's group running; on CI the runner's orphan cleanup ends it.
+- Windows `taskkill /T` walks parent-pid links, so an unrelated orphan whose recorded parent pid was reused by a
+  proof's descendant could be ended too. Low risk on a CI runner.
+- The shard report (`worker-proof-shard/1`) gains `verdict` on each result and `harness_warnings`, without a schema
+  bump. Both are additive: the aggregate reads only `id` and `ok` and ignores them, and the shard specs pass. To be
+  named in the RETURN.
 - Why the worker-lock proof hung (section 1.4) is not fixed here.
 
 ## 8. Owner question
 
-None for this packet. The mutated-tree timeout rule in section 7 is noted for a later ruling if wanted.
+**OQ-PROOF-MUTATED-TIMEOUT.** Should a proof that is stopped on the mutated tree (timeout, signal, backstop) still
+count as "failed with the defect restored", making the control LIVE?
+
+- Today, and after this packet: yes. A stopped run exits non-zero, so it counts as failing.
+- Recommended answer: no by default. A stopped mutated run is HARNESS (not live). A control whose proof is meant to
+  hang under the defect declares it in the manifest, for example `expect_on_defect: timeout`, and only then does a
+  timeout count as live.
+- Why it is not done here: it changes `negative-controls.yaml` and may turn green controls red (the deadlock
+  control, `NC-F2-WAVE-GATE-DEADLOCK`, may rely on it), so it needs a ruling and its own packet.
+- Behaviour in this packet: unchanged.

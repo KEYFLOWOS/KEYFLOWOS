@@ -92,15 +92,22 @@ const SUPERVISOR_BACKSTOP_MS = 120_000;
 export function runProof(command, cwd, timeout) {
   const limit = timeout || 900_000;
   const nonce = `KF-PROOF-SUPERVISOR-${randomBytes(16).toString('hex')}`;
-  const env = { ...gitEnv(), KF_PROOF_SUPERVISOR: JSON.stringify({ command, timeout: limit, nonce }) };
+  // The job goes over stdin, never the environment the proof inherits.
   const run = spawnSync(process.execPath, [SUPERVISOR], {
-    cwd, env, encoding: 'utf8', timeout: limit + SUPERVISOR_BACKSTOP_MS, maxBuffer: 32 * 1024 * 1024, windowsHide: true,
+    cwd,
+    env: gitEnv(),
+    input: JSON.stringify({ command, timeout: limit, nonce }),
+    encoding: 'utf8',
+    timeout: limit + SUPERVISOR_BACKSTOP_MS,
+    maxBuffer: 32 * 1024 * 1024,
+    windowsHide: true,
   });
   let stderr = run.stderr || '';
   let stopped = null;
   const marker = `${nonce} STOPPED `;
   const at = stderr.lastIndexOf(`\n${marker}`);
-  if (at >= 0) {
+  // The supervisor exits 1 whenever it writes the marker; with any other status the line is not its own.
+  if (at >= 0 && run.status === 1) {
     const end = stderr.indexOf('\n', at + 1);
     const line = stderr.slice(at + 1, end < 0 ? undefined : end);
     try {
@@ -124,7 +131,10 @@ function describeStop(stopped) {
 
 /** Errors a delete can meet while another process still holds the path (Windows) and that are worth a retry. */
 const TRANSIENT_DELETE_ERRORS = new Set(['EBUSY', 'EPERM', 'ENOTEMPTY', 'EACCES', 'EMFILE', 'ENFILE']);
-/** The waits before each retry of a delete: doubling, about 6 s in all, on top of rmSync's own short retries. */
+/**
+ * The waits before each retry of a delete: doubling, 6.2 s in all. Each attempt also runs rmSync's own retries (3, at
+ * 100/200/300 ms), so a path that stays stuck costs about 10 s before it is reported.
+ */
 const DELETE_WAITS_MS = [200, 400, 800, 1600, 3200];
 const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
@@ -450,8 +460,9 @@ function ownAdminDir(repoRoot, dir) {
 /**
  * Removes a worktree, locked or not (`--force` twice). One a proof broke (its .git rewritten) cannot be removed by git:
  * its directory is deleted and then its own record in the repository, and nothing else (no repository-wide
- * `git worktree prune`, which would drop other worktrees' records too: review A5). A delete that meets EBUSY, EPERM or
- * ENOTEMPTY (Windows, while another process holds a path) is retried with back-off (removeDir); one that still fails
+ * `git worktree prune`, which would drop other worktrees' records too: review A5). A delete that meets EBUSY, EPERM,
+ * ENOTEMPTY, EACCES, EMFILE or ENFILE (Windows, while another process holds a path) is retried with back-off
+ * (removeDir, TRANSIENT_DELETE_ERRORS); one that still fails
  * is reported, never thrown, so the run still ends with its summary. `rm` and `options.sleep` are seams for tests.
  * Returns { ok: true } or { ok: false, dir, code, attempts, detail }.
  */
@@ -504,6 +515,13 @@ export function runManifest(manifest, options = {}) {
     warnings.push({ dir: removed.dir || dir, code: removed.code || null, attempts: removed.attempts || 1, detail: removed.detail });
     log(`proof-mutation: HARNESS WARNING: ${removed.detail}; a temp dir is left behind, and no verdict depends on it\n`);
   };
+  // A tree kill that failed (taskkill on Windows): the supervisor fell back to ending the shell alone, so processes may
+  // be left in the worktree. A warning, like a delete that failed; the stopped proof is already HARNESS or stale.
+  const killWarning = (entry, run) => {
+    if (!run.stopped?.kill_error) return;
+    warnings.push({ dir: worktree.dir, code: 'KILL_FAILED', attempts: 1, detail: `${entry.id}: ${run.stopped.kill_error}` });
+    log(`proof-mutation: HARNESS WARNING: ${entry.id}: ${run.stopped.kill_error}\n`);
+  };
 
   // The ref is resolved once, in the repository (never inside the worktree, where a proof's own commit would move
   // HEAD): every control starts from this exact commit.
@@ -537,9 +555,24 @@ export function runManifest(manifest, options = {}) {
         continue;
       }
 
+      // 0. The timeout must be a positive integer (absent: the default). Anything else is the manifest's error, not a
+      // verdict, and the proof is not run.
+      if (entry.timeout_ms !== undefined && entry.timeout_ms !== null && !(Number.isInteger(entry.timeout_ms) && entry.timeout_ms > 0)) {
+        results.push({
+          id: entry.id,
+          claim: entry.claim || null,
+          ok: false,
+          verdict: 'HARNESS',
+          stage: 'manifest',
+          detail: `HARNESS: timeout_ms must be a positive integer (milliseconds), got ${JSON.stringify(entry.timeout_ms)}; the proof was not run`,
+        });
+        continue;
+      }
+
       // 1. Baseline: the proof must pass before the defect is restored. A proof that was stopped here says nothing
       // about the control: a harness event, not live, and the mutated run is not started.
       const baseline = runProof(entry.proof_command, worktree.dir, entry.timeout_ms);
+      killWarning(entry, baseline);
       if (baseline.stopped) {
         stale = `the last proof was stopped (${baseline.stopped.reason})`;
         results.push({
@@ -565,6 +598,7 @@ export function runManifest(manifest, options = {}) {
       // 3. The proof must now fail. If it still passes, it never tested the claim. (A proof stopped here counts as
       // failing, as it always has: RND-L section 7.)
       const after = runProof(entry.proof_command, worktree.dir, entry.timeout_ms);
+      killWarning(entry, after);
       const failedAsRequired = after.status !== 0;
       if (after.stopped) stale = `the last proof was stopped (${after.stopped.reason})`;
 
