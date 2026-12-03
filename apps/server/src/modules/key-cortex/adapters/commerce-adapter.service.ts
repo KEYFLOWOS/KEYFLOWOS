@@ -4,6 +4,7 @@ import { ConnectorCommand, ConnectorResult } from '../key-cortex-connector.types
 import { connectorOk, connectorFail } from '../key-cortex-connector.utils';
 import { CommerceService } from '../../commerce/commerce.service';
 import { KEY_SYSTEM_ACTOR_ID } from '../../../core/auth/system-actor';
+import { ActionNotClearedError } from '../../key-autonomy/action-boundary/key-action-boundary.service';
 
 /**
  * Typed adapter that exposes the commerce methods expected by
@@ -30,6 +31,17 @@ export class CommerceAdapterService {
      */
     actorUserId?: string;
   }) {
+    // D-384 Ruling 2 + D-389 + D-401(a) (R7A-S3 / R7A-C6): KEY cannot create and
+    // immediately send an invoice in v1. Refuse fail-closed before creating anything.
+    if (input.sendImmediately) {
+      throw new ActionNotClearedError(
+        'OUTBOUND_PINNED_OFF_V1',
+        'KEY outbound sends are disabled in v1',
+        null,
+        'DENIED',
+      );
+    }
+
     const invoice = await this.commerce.createInvoice({
       businessId: input.businessId,
       contactId: input.contactId,
@@ -44,24 +56,22 @@ export class CommerceAdapterService {
       actorUserId: input.actorUserId,
     });
 
-    if (input.sendImmediately) {
-      await this.sendInvoice({
-        businessId: input.businessId,
-        invoiceId: (invoice as { id: string }).id,
-      });
-    }
-
     return invoice;
   }
 
-  async sendInvoice(input: {
+  async sendInvoice(_input: {
     businessId: string;
     invoiceId: string;
     message?: string;
-  }) {
-    // W7-INVOICE-ACTOR-RULES review (SEC-W7IAR-1, D-88): KEY sends, and is named on the
-    // ACCRUAL invoice_finalized posting (it named no one).
-    return this.commerce.bulkUpdateInvoices(input.businessId, [input.invoiceId], 'send', KEY_SYSTEM_ACTOR_ID);
+  }): Promise<never> {
+    // D-384 Ruling 2 + D-389 + D-401(a) (R7A-S3 / R7A-C6): KEY-originated invoice
+    // sends are unconditionally pinned OFF for v1.
+    throw new ActionNotClearedError(
+      'OUTBOUND_PINNED_OFF_V1',
+      'KEY outbound sends are disabled in v1',
+      null,
+      'DENIED',
+    );
   }
 
   async getInvoice(input: { businessId: string; invoiceId: string }) {
@@ -193,12 +203,19 @@ export class CommerceAdapterService {
     });
   }
 
-  async sendQuote(input: {
+  async sendQuote(_input: {
     businessId: string;
     quoteId: string;
     message?: string;
-  }) {
-    return this.commerce.bulkUpdateQuotes(input.businessId, [input.quoteId], 'send');
+  }): Promise<never> {
+    // D-384 Ruling 2 + D-389 + D-401(a) (R7A-S3 / R7A-C6): KEY-originated quote
+    // sends are unconditionally pinned OFF for v1.
+    throw new ActionNotClearedError(
+      'OUTBOUND_PINNED_OFF_V1',
+      'KEY outbound sends are disabled in v1',
+      null,
+      'DENIED',
+    );
   }
 
   async getRevenueSummary(input: {

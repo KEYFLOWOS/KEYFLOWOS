@@ -432,7 +432,10 @@ describe('IA-012 Packet A R7 — single-claim RED proofs', () => {
     const auditCreate = vi.fn(async () => ({ id: 'aud_1' }));
     const contactUpdate = vi.fn(async () => ({}));
     const tx = {
-      contact: { update: contactUpdate },
+      contact: {
+        update: contactUpdate,
+        updateMany: vi.fn(async () => ({ count: 1 })),
+      },
       contactAuditEntry: { create: auditCreate },
     };
     const prisma = {

@@ -642,11 +642,14 @@ export class AiOversightService {
     });
     if (!membership && !isSuperAdmin) throw new NotFoundException('User is not a member of this business');
 
-    if (!isSuperAdmin) {
+    // D-384 Ruling 1 + D-401(b) (R7A-S1 / R7A-C1): whenever a membership exists,
+    // even a SUPER_ADMIN is bound by that membership's approval tier. Only a
+    // SUPER_ADMIN with no membership uses the recorded platform override.
+    if (membership) {
       // KF-EXEC-AUTH-001: was the second of three identical copies of this rule.
       // The canonical helper is a transcription — CG-REVIEW froze the semantics, so
       // this must keep returning what the inline version returned.
-      const memberTier = membershipApprovalTier(membership!);
+      const memberTier = membershipApprovalTier(membership);
       if (item.riskTier > memberTier) {
         throw new ForbiddenException(`Tier ${item.riskTier} approvals require approval tier ${item.riskTier} or higher (you have tier ${memberTier})`);
       }

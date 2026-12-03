@@ -58,77 +58,18 @@ function makeOrchestrator(deliveryStatus: 'SENT' | 'QUEUED' | 'FAILED') {
   return { run, send, updateInvoiceStatus, createActivity };
 }
 
-describe('a failed delivery is not reported as a send', () => {
-  it('throws rather than returning success', async () => {
-    const { run } = makeOrchestrator('FAILED');
+describe('D-401(a): KEY commerce_send_invoice is pinned OFF for v1', () => {
+  it('refuses with OUTBOUND_PINNED_OFF_V1 before sending any email, flipping status, or writing activity logs', async () => {
+    for (const deliveryStatus of ['FAILED', 'SENT', 'QUEUED'] as const) {
+      const { run, send, updateInvoiceStatus, createActivity } = makeOrchestrator(deliveryStatus);
 
-    await expect(run()).rejects.toThrow(/was NOT emailed/);
-  });
-
-  it('does not flip the invoice to SENT', async () => {
-    // The durable record. An invoice marked SENT is one nobody chases.
-    const { run, updateInvoiceStatus } = makeOrchestrator('FAILED');
-
-    await run().catch(() => undefined);
-
-    expect(updateInvoiceStatus).not.toHaveBeenCalled();
-  });
-
-  it('does not write an activity log saying it was sent', async () => {
-    const { run, createActivity } = makeOrchestrator('FAILED');
-
-    await run().catch(() => undefined);
-
-    expect(createActivity).not.toHaveBeenCalled();
-  });
-
-  it('names something a human can act on', async () => {
-    // The three real causes — Gmail not connected, notifications disabled for
-    // this type, contact marked do-not-contact — are all fixable by a person,
-    // and none of them is helped by a bare "failed".
-    const { run } = makeOrchestrator('FAILED');
-
-    await expect(run()).rejects.toThrow(/do-not-contact|connected/i);
-  });
-});
-
-describe('a real send still works', () => {
-  it('flips the invoice and logs when delivery succeeds', async () => {
-    const { run, updateInvoiceStatus, createActivity } = makeOrchestrator('SENT');
-
-    const result = await run();
-
-    expect(updateInvoiceStatus).toHaveBeenCalledTimes(1);
-    expect(createActivity).toHaveBeenCalledTimes(1);
-    expect(result.emailedTo).toBe('ada@example.com');
-  });
-
-  it('accepts QUEUED as a send, because it will be delivered', async () => {
-    // Treating QUEUED as failure would be the opposite error: refusing to
-    // record an invoice that genuinely goes out a moment later.
-    const { run, updateInvoiceStatus } = makeOrchestrator('QUEUED');
-
-    const result = await run();
-
-    expect(updateInvoiceStatus).toHaveBeenCalledTimes(1);
-    expect(result.delivery).toBe('QUEUED');
-  });
-
-  it('sends before it flips, and only flips after checking', async () => {
-    // Ordering AND the check. The broken version had the ordering right.
-    const order: string[] = [];
-    const { run, send, updateInvoiceStatus } = makeOrchestrator('SENT');
-    send.mockImplementation(async () => {
-      order.push('send');
-      return { status: 'SENT' as const };
-    });
-    updateInvoiceStatus.mockImplementation(async () => {
-      order.push('flip');
-      return { id: 'inv_1', status: 'SENT' };
-    });
-
-    await run();
-
-    expect(order).toEqual(['send', 'flip']);
+      await expect(run()).rejects.toMatchObject({
+        name: 'ActionNotClearedError',
+        code: 'OUTBOUND_PINNED_OFF_V1',
+      });
+      expect(send).not.toHaveBeenCalled();
+      expect(updateInvoiceStatus).not.toHaveBeenCalled();
+      expect(createActivity).not.toHaveBeenCalled();
+    }
   });
 });

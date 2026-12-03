@@ -196,7 +196,7 @@ export class KeyCortexPhoneService {
     _principalUserId?: string | null,
   ): Promise<CallSession> {
     throw new ActionNotClearedError(
-      'AUTONOMY_DENIED',
+      'OUTBOUND_PINNED_OFF_V1',
       'KEY outbound voice calls are disabled in v1',
       null,
       'DENIED',

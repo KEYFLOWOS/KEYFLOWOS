@@ -875,7 +875,7 @@ export const V1_HIDDEN_MODULES = [
     routes: ['/app/key-modes'],
     pages: ['/app/key'],
     tables: [],
-    keyTools: ['execute_custom_logic'],
+    keyTools: ['execute_custom_logic', 'send_message_with_approval', 'commerce_send_invoice'],
     note: '/app/key (the Worker page) only; /app/key/chat is v1.',
   },
 ] as const satisfies readonly V1HiddenModule[];

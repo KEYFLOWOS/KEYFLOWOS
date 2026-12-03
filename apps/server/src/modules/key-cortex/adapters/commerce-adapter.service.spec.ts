@@ -40,26 +40,32 @@ describe('CommerceAdapterService', () => {
 
   // ── Actions ───────────────────────────────────────────────────────────────
 
-  it('create_invoice delegates and optionally sends', async () => {
+  it('create_invoice creates a draft invoice and pins sendImmediately:true off for v1 (D-401)', async () => {
     (commerce.createInvoice as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 'inv1' });
-    (commerce.bulkUpdateInvoices as ReturnType<typeof vi.fn>).mockResolvedValue({ sent: 1 });
-    const result = await service.execute(mkCmd('create_invoice', {
+    const draft = await service.execute(mkCmd('create_invoice', {
       contactId: 'c1',
       items: [{ description: 'X', quantity: 1, unitPrice: 100 }],
-      sendImmediately: true,
+      sendImmediately: false,
     }));
-    expect(result.success).toBe(true);
-    expect(commerce.createInvoice).toHaveBeenCalled();
-    // W7-INVOICE-ACTOR-RULES review (SEC-W7IAR-1, D-88): KEY sends, named on the ACCRUAL posting.
-    expect(commerce.bulkUpdateInvoices).toHaveBeenCalledWith('biz_123', ['inv1'], 'send', KEY_SYSTEM_ACTOR_ID);
+    expect(draft.success).toBe(true);
+    expect(commerce.createInvoice).toHaveBeenCalledTimes(1);
+    expect(commerce.bulkUpdateInvoices).not.toHaveBeenCalled();
+
+    await expect(
+      service.execute(mkCmd('create_invoice', {
+        contactId: 'c1',
+        items: [{ description: 'X', quantity: 1, unitPrice: 100 }],
+        sendImmediately: true,
+      })),
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
+    expect(commerce.bulkUpdateInvoices).not.toHaveBeenCalled();
   });
 
-  it('send_invoice delegates to bulkUpdateInvoices', async () => {
-    (commerce.bulkUpdateInvoices as ReturnType<typeof vi.fn>).mockResolvedValue({ sent: 1 });
-    const result = await service.execute(mkCmd('send_invoice', { invoiceId: 'inv1' }));
-    expect(result.success).toBe(true);
-    // W7-INVOICE-ACTOR-RULES review (SEC-W7IAR-1, D-88): KEY sends, named on the ACCRUAL posting.
-    expect(commerce.bulkUpdateInvoices).toHaveBeenCalledWith('biz_123', ['inv1'], 'send', KEY_SYSTEM_ACTOR_ID);
+  it('send_invoice is pinned off for v1 (D-401)', async () => {
+    await expect(
+      service.execute(mkCmd('send_invoice', { invoiceId: 'inv1' })),
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
+    expect(commerce.bulkUpdateInvoices).not.toHaveBeenCalled();
   });
 
   it('get_invoice returns invoice', async () => {
@@ -118,11 +124,11 @@ describe('CommerceAdapterService', () => {
     expect(commerce.createInvoice).toHaveBeenCalled();
   });
 
-  it('send_quote delegates to bulkUpdateQuotes', async () => {
-    (commerce.bulkUpdateQuotes as ReturnType<typeof vi.fn>).mockResolvedValue({ sent: 1 });
-    const result = await service.execute(mkCmd('send_quote', { quoteId: 'q1' }));
-    expect(result.success).toBe(true);
-    expect(commerce.bulkUpdateQuotes).toHaveBeenCalledWith('biz_123', ['q1'], 'send');
+  it('send_quote is pinned off for v1 (D-401)', async () => {
+    await expect(
+      service.execute(mkCmd('send_quote', { quoteId: 'q1' })),
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
+    expect(commerce.bulkUpdateQuotes).not.toHaveBeenCalled();
   });
 
   // ── Queries (Phase 1.2) ───────────────────────────────────────────────────

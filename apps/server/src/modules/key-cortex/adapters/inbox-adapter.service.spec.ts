@@ -59,7 +59,7 @@ describe('InboxAdapterService', () => {
   it('send_reply is pinned OFF in v1 per D-384 Ruling 2 and never delegates to addReply', async () => {
     await expect(
       service.execute(mkCmd('send_reply', { threadId: 't1', body: 'Hello' })),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     expect(inbox.addReply).not.toHaveBeenCalled();
   });
 

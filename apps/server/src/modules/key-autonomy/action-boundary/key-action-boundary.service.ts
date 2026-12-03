@@ -159,6 +159,7 @@ export type ActionRefusalCode =
   | 'CAPABILITY_UNKNOWN'
   | 'CONTROL_EVIDENCE_EXPIRED'
   | 'AUTONOMY_DENIED'
+  | 'OUTBOUND_PINNED_OFF_V1'
   /** KEY-TOOL-DOMAIN-HIDE: the capability's module is not available to this business in v1. */
   | 'NOT_AVAILABLE_IN_VERSION';
 
@@ -1813,11 +1814,6 @@ export class KeyActionBoundaryService {
       userId,
     );
     return Boolean(principal.basis !== 'none' && membership && isOwner);
-  }
-
-  /** @deprecated Use `isActiveBusinessOwner` (kept for earlier R6 spec compatibility). */
-  async isBusinessOwnerOrSuperAdmin(businessId: string, userId: string): Promise<boolean> {
-    return this.isActiveBusinessOwner(businessId, userId);
   }
 
   /**

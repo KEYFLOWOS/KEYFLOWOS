@@ -512,7 +512,7 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     executionSite:
       'apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts#admitGovernedEffect (executes effectFn only after clearance succeeds).',
     clearerScope:
-      'For human_manual routes: active membership + canonical ownerModule write scope (and tier >= 3 for tier-3+ capabilities). For key_autonomous routes: KEY_DISABLED=false, globalKillSwitch=false, trusted surface, live autonomy evaluation against the real tool, and APPROVED KeyActionProposal with live approver membership & tier >= riskTier when requiresHumanApproval is true (no SUPER_ADMIN bypass per D-384).',
+      'For human_manual routes: active membership + canonical ownerModule write scope (and tier >= 3 for tier-3+ capabilities). For key_autonomous routes: KEY_DISABLED=false, globalKillSwitch=false, trusted surface, live autonomy evaluation against the real tool, and APPROVED KeyActionProposal with live approver membership & tier >= riskTier when requiresHumanApproval is true (SUPER_ADMIN with a business membership takes that membership tier per D-384/D-401(b); membership-less SUPER_ADMIN retains the platform override).',
     manualPath:
       'POST /key-autonomy/businesses/:businessId/actions/proposals/:proposalId/approve before invoking the governed execution endpoint.',
     effectRunsWithoutApproval: false,
@@ -527,9 +527,9 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     executionSite:
       'none — revocation/superseding write only (prevents future execution under stale standing approvals).',
     clearerScope:
-      'Invoked server-side within settings mutation transactions for standing-approval targets (e.g. delegation loops).',
+      'Server-side helper exported by KeyActionBoundaryService for settings mutation transactions that revoke standing-approval targets (wired to delegation loop PATCH in Packet B).',
     manualPath:
-      'PATCH /autopilot/businesses/:businessId/loops/:loopId (or settings update route) supersedes prior standing proposals automatically.',
+      'Wired in Packet B (delegation loop settings updates invoke voidStandingProposalsForTarget inside the mutation transaction).',
     effectRunsWithoutApproval: false,
   },
 

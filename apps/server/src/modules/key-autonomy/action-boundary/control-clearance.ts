@@ -110,9 +110,10 @@ export function resolvePrincipalAuthority(rows: PrincipalRows): PrincipalAuthori
   if (!rows.user || rows.user.deletedAt || rows.user.bannedAt) return none;
   if (!rows.business) return none;
 
-  if (rows.user.role === 'SUPER_ADMIN') {
-    return { ...none, basis: 'super_admin', approvalTier: MAX_APPROVAL_TIER };
-  }
+  // D-384 Ruling 1 + D-401(b) (R7A-S1 / R7A-C1): a SUPER_ADMIN who holds a
+  // membership in this business always takes that membership's approval tier.
+  // Only a SUPER_ADMIN with NO membership uses the recorded platform override
+  // (basis: 'super_admin'), preserving Release 0 action-001-real-db P4.
   if (rows.membership) {
     return {
       userId: rows.userId,
@@ -121,6 +122,9 @@ export function resolvePrincipalAuthority(rows: PrincipalRows): PrincipalAuthori
       membershipRole: rows.membership.role,
       approvalTier: resolveMembershipApprovalTier(rows.membership).tier,
     };
+  }
+  if (rows.user.role === 'SUPER_ADMIN') {
+    return { ...none, basis: 'super_admin', approvalTier: MAX_APPROVAL_TIER };
   }
   // D-104: a member-less recorded owner is anyone else here (no owner arm).
   return none;

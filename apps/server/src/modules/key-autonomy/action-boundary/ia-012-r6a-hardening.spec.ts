@@ -265,11 +265,11 @@ describe('IA-012 R6 Packet A — Hardening, D-384 Rulings, and Mutation Pins', (
     await expect(
       fxStale.boundary.recordEvidence(BIZ_A, staleProp.actionId, STALE_OWNER_ADMIN),
     ).rejects.toThrow(ForbiddenException);
-    expect(await fxStale.boundary.isBusinessOwnerOrSuperAdmin(BIZ_A, STALE_OWNER_ADMIN)).toBe(false);
+    expect(await fxStale.boundary.isActiveBusinessOwner(BIZ_A, STALE_OWNER_ADMIN)).toBe(false);
 
     // 2. Stale Business.ownerId holding STAFF membership is NOT owner
     const fxStaleStaff = makeBoundaryFixture({ ownerIdOnBusiness: STALE_OWNER_STAFF });
-    expect(await fxStaleStaff.boundary.isBusinessOwnerOrSuperAdmin(BIZ_A, STALE_OWNER_STAFF)).toBe(false);
+    expect(await fxStaleStaff.boundary.isActiveBusinessOwner(BIZ_A, STALE_OWNER_STAFF)).toBe(false);
 
     // 3. Platform SUPER_ADMIN without membership cannot self-approve, approve, pass human_manual, or pass owner-approver check
     const fxSuper = makeBoundaryFixture();
@@ -291,7 +291,7 @@ describe('IA-012 R6 Packet A — Hardening, D-384 Rulings, and Mutation Pins', (
     await expect(
       fxSuper.boundary.recordEvidence(BIZ_A, staffProp.actionId, SUPER_ADMIN_NO_MEM),
     ).rejects.toThrow(ForbiddenException);
-    expect(await fxSuper.boundary.isBusinessOwnerOrSuperAdmin(BIZ_A, SUPER_ADMIN_NO_MEM)).toBe(false);
+    expect(await fxSuper.boundary.isActiveBusinessOwner(BIZ_A, SUPER_ADMIN_NO_MEM)).toBe(false);
 
     await expect(
       fxSuper.boundary.admitGovernedEffect(
@@ -304,7 +304,7 @@ describe('IA-012 R6 Packet A — Hardening, D-384 Rulings, and Mutation Pins', (
     ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'PRINCIPAL_NOT_AUTHORIZED' });
 
     // 4. Positive control: genuine Membership.role === 'OWNER' still self-approves and passes owner check
-    expect(await fxSuper.boundary.isBusinessOwnerOrSuperAdmin(BIZ_A, OWNER_MEMBER)).toBe(true);
+    expect(await fxSuper.boundary.isActiveBusinessOwner(BIZ_A, OWNER_MEMBER)).toBe(true);
     const ownerProp = await fxSuper.boundary.prepareGovernedEffect(
       BIZ_A,
       'phone_voice_outbound_call',
@@ -333,7 +333,7 @@ describe('IA-012 R6 Packet A — Hardening, D-384 Rulings, and Mutation Pins', (
     // 1. sendMessage (direct + connector command)
     await expect(
       commsAdapter.sendMessage({ businessId: BIZ_A, contactId: 'c1', channel: 'email', body: 'hi' }),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     await expect(
       commsAdapter.execute({
         module: 'communications',
@@ -342,19 +342,19 @@ describe('IA-012 R6 Packet A — Hardening, D-384 Rulings, and Mutation Pins', (
         userId: OWNER_MEMBER,
         parameters: { contactId: 'c1', channel: 'email', body: 'hi' },
       } as never),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     expect(commsMocks.sendMessage).not.toHaveBeenCalled();
 
     // 2. sendWhatsapp
     await expect(
       commsAdapter.sendWhatsapp({ businessId: BIZ_A, contactId: 'c1', body: 'hi' }),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     expect(commsMocks.sendWhatsapp).not.toHaveBeenCalled();
 
     // 3. sendEmail
     await expect(
       commsAdapter.sendEmail({ businessId: BIZ_A, contactId: 'c1', subject: 's', body: 'hi' }),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     expect(commsMocks.sendEmail).not.toHaveBeenCalled();
 
     // 4. sendBroadcast (R5A-S4: must NOT clear as tier-1 digest)
@@ -366,20 +366,20 @@ describe('IA-012 R6 Packet A — Hardening, D-384 Rulings, and Mutation Pins', (
         body: 'blast',
         sender: { id: OWNER_MEMBER },
       } as never),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     expect(commsMocks.sendBroadcast).not.toHaveBeenCalled();
 
     // 5. sendReply on BOTH CommunicationsAdapterService and InboxAdapterService (R5A-S5)
     await expect(
       commsAdapter.sendReply({ businessId: BIZ_A, conversationId: 'conv_1', body: 'reply' } as never),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     expect(commsMocks.sendReply).not.toHaveBeenCalled();
 
     const addReplySpy = vi.fn(async () => ({ id: 'inbox_rep_1' }));
     const inboxAdapter = new InboxAdapterService({ addReply: addReplySpy } as never, {} as never, {} as never);
     await expect(
       inboxAdapter.sendReply({ businessId: BIZ_A, threadId: 'th_1', body: 'reply' }),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     expect(addReplySpy).not.toHaveBeenCalled();
 
     // 6. KeyCortexPhoneService.makeCall pinned OFF in v1 (and proposeOutboundCall removed)
@@ -387,11 +387,11 @@ describe('IA-012 R6 Packet A — Hardening, D-384 Rulings, and Mutation Pins', (
     expect((phoneSvc as unknown as Record<string, unknown>).proposeOutboundCall).toBeUndefined();
     await expect(
       phoneSvc.makeCall('+12125551234', 'Hello', BIZ_A, 'prop_any', OWNER_MEMBER),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
   });
 
   // ── R5A-S1 + D-384 Ruling 3: all phone mutations stamp phoneUpdatedAt & clear owner approval; null stamp fails closed; DB trigger present ──
-  it('R5A-S1 / D-384-R3: secondaryPhone/whatsappNumber updates and mergeContacts stamp phoneUpdatedAt and clear owner approval; migration installs Postgres trigger; null phoneUpdatedAt and mismatched approved phone require owner', async () => {
+  it('R5A-S1 / D-384-R3: secondaryPhone/whatsappNumber updateContact calls stamp phoneUpdatedAt and clear owner approval; migration installs Postgres trigger; null phoneUpdatedAt and mismatched approved phone require owner', async () => {
     // 1. Migration SQL installs BEFORE INSERT OR UPDATE trigger on "contacts"
     const migSql = fs.readFileSync(
       path.resolve(

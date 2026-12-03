@@ -410,17 +410,15 @@ describe('V1-21b review 7 DRV5-2 — KEY does not email a VOID invoice', () => {
     return { send, updateInvoiceStatus, result: (orchestrator as any).executeToolAction(BIZ, 'commerce_send_invoice', { invoiceId: 'inv_1' }) };
   };
 
-  it('refuses before any mail, as POST send-email does (Cannot email a voided invoice)', async () => {
-    const { send, updateInvoiceStatus, result } = run('VOID');
-    await expect(result).rejects.toThrow('Cannot email a voided invoice');
-    expect(send).not.toHaveBeenCalled();
-    expect(updateInvoiceStatus).not.toHaveBeenCalled();
-  });
-
-  it('control: a DRAFT invoice is still emailed and marked SENT', async () => {
-    const { send, updateInvoiceStatus, result } = run('DRAFT');
-    await result;
-    expect(send).toHaveBeenCalledTimes(1);
-    expect(updateInvoiceStatus).toHaveBeenCalledTimes(1);
+  it('D-401(a): commerce_send_invoice is pinned off for v1 before any mail or status flip (VOID and DRAFT)', async () => {
+    for (const status of ['VOID', 'DRAFT'] as const) {
+      const { send, updateInvoiceStatus, result } = run(status);
+      await expect(result).rejects.toMatchObject({
+        name: 'ActionNotClearedError',
+        code: 'OUTBOUND_PINNED_OFF_V1',
+      });
+      expect(send).not.toHaveBeenCalled();
+      expect(updateInvoiceStatus).not.toHaveBeenCalled();
+    }
   });
 });

@@ -56,7 +56,7 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
-import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service';
+import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_PINNED_OUTBOUND_FLOW_TOOLS, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -4990,6 +4990,7 @@ ${triage.standingContext}`;
     // that passes nothing arrives there undeclared and is refused.
     action?: KeyDispatchAction,
   ): Promise<any> {
+    if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1 && V1_PINNED_OUTBOUND_FLOW_TOOLS.has(toolName.trim().toLowerCase())) throw new ActionNotClearedError('OUTBOUND_PINNED_OFF_V1', 'KEY outbound sends are disabled in v1', null, 'DENIED');
     const v1Refusal = await this.v1SightRefusal(businessId, toolName, args, action?.toolSight); // KEY-TOOL-DOMAIN-HIDE: every surface ends here
     if (v1Refusal) throw new ForbiddenException(v1Refusal);
     if (isMcpToolName(toolName)) {
@@ -5899,6 +5900,16 @@ ${triage.standingContext}`;
       }
 
       case 'marketing_send_campaign': {
+        // D-384 Ruling 2 + D-389 + D-401(a): KEY-originated campaign sends are
+        // unconditionally pinned OFF for v1 regardless of business autonomy settings.
+        if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1) {
+          throw new ActionNotClearedError(
+            'OUTBOUND_PINNED_OFF_V1',
+            'KEY outbound sends are disabled in v1',
+            null,
+            'DENIED',
+          );
+        }
         // sendCampaign, NOT markCampaignSent.
         //
         // markCampaignSent flips status to SENT and emits recipientCount: 0 —
@@ -6622,6 +6633,16 @@ ${triage.standingContext}`;
       // ========== EXECUTE FAMILY ==========
 
       case 'queue_campaign': {
+        // D-384 Ruling 2 + D-389 + D-401(a): KEY-originated campaign queueing is
+        // unconditionally pinned OFF for v1 regardless of business autonomy settings.
+        if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1) {
+          throw new ActionNotClearedError(
+            'OUTBOUND_PINNED_OFF_V1',
+            'KEY outbound sends are disabled in v1',
+            null,
+            'DENIED',
+          );
+        }
         const updated = await this.getEmailMarketing().queueCampaign(
           businessId,
           args.campaignId,
@@ -6635,7 +6656,7 @@ ${triage.standingContext}`;
         // unconditionally pinned OFF for v1 regardless of business autonomy settings.
         if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1) {
           throw new ActionNotClearedError(
-            'AUTONOMY_DENIED',
+            'OUTBOUND_PINNED_OFF_V1',
             'KEY outbound sends are disabled in v1',
             null,
             'DENIED',
@@ -8267,7 +8288,7 @@ ${triage.standingContext}`;
         // unconditionally pinned OFF for v1 regardless of business autonomy settings.
         if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1) {
           throw new ActionNotClearedError(
-            'AUTONOMY_DENIED',
+            'OUTBOUND_PINNED_OFF_V1',
             'KEY outbound sends are disabled in v1',
             null,
             'DENIED',
@@ -8295,7 +8316,7 @@ ${triage.standingContext}`;
         // unconditionally pinned OFF for v1 regardless of business autonomy settings.
         if (KEY_OUTBOUND_SENDS_PINNED_OFF_V1) {
           throw new ActionNotClearedError(
-            'AUTONOMY_DENIED',
+            'OUTBOUND_PINNED_OFF_V1',
             'KEY outbound sends are disabled in v1',
             null,
             'DENIED',

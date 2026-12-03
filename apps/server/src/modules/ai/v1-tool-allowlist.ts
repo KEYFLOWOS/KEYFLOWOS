@@ -68,7 +68,6 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'draft_followup_message',
   'keyflow_create_note',
   'segment_contacts',
-  'send_message_with_approval',
   'tag_contact',
   'update_status_with_confirmation',
   // Sales: quotes, invoices, products, store orders and listings, stock (warehouses stay a tab of a v1 hub).
@@ -79,7 +78,6 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'commerce_delete_invoice',
   'commerce_list_invoices',
   'commerce_mark_invoice_paid',
-  'commerce_send_invoice',
   'commerce_summarize_revenue',
   'commerce_update_invoice',
   'commerce_update_product',
@@ -160,6 +158,16 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'save_onboarding_step',
 ]);
 
+/** KEY-originated outbound send FLOW tools pinned OFF for v1 (D-384 R2, D-389, D-401(a)). */
+export const V1_PINNED_OUTBOUND_FLOW_TOOLS: ReadonlySet<string> = new Set([
+  'send_message_with_approval',
+  'commerce_send_invoice',
+  'marketing_send_campaign',
+  'queue_campaign',
+  'comms_send_broadcast',
+  'inbox_reply_thread',
+]);
+
 /** FLOW tools unconditionally removed in v1 (never advertised, always refused at dispatch). */
 export const V1_UNCONDITIONALLY_DISABLED_FLOW_TOOLS: ReadonlySet<string> = new Set([
   'execute_custom_logic',
@@ -167,6 +175,7 @@ export const V1_UNCONDITIONALLY_DISABLED_FLOW_TOOLS: ReadonlySet<string> = new S
   'payroll_generate_run',
   'payroll_approve_run',
   'payroll_mark_paid',
+  ...V1_PINNED_OUTBOUND_FLOW_TOOLS,
 ]);
 
 /** Owner-only dotted cortex stub tools unconditionally removed in v1 (D-119). */

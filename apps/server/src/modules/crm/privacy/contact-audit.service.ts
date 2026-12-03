@@ -90,6 +90,8 @@ export interface ContactAuditWriteOptions {
   actor?: ContactAuditActor | null;
   ip?: string | null;
   userAgent?: string | null;
+  /** Optional override for the diff skip-list (defaults to internal/governance skip list). */
+  skipFields?: string[];
 }
 
 /**
@@ -202,7 +204,7 @@ export class ContactAuditService {
     const client = tx ?? this.prisma.client;
     const diffed =
       opts.before !== undefined || opts.after !== undefined
-        ? this.diff(opts.before as any, opts.after as any)
+        ? this.diff(opts.before as any, opts.after as any, opts.skipFields)
         : { changed: [], before: {}, after: {} };
     await client.contactAuditEntry.create({
       data: {

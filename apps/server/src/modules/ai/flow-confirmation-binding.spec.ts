@@ -249,7 +249,7 @@ afterEach(() => {
 });
 
 describe('V1-31 KEY-CONFIRM-BIND — a confirmation that carries only a client tool name and arguments executes nothing', () => {
-  it.each([TOOL, 'crm_create_contact', 'payments_refund_charge', 'commerce_send_invoice'])(
+  it.each([TOOL, 'crm_create_contact', 'payments_refund_charge', 'commerce_delete_invoice'])(
     'the repro: %s, allowed by governance, is not executed from the client body',
     async (tool) => {
       const h = makeHarness({ decide: () => AUTO });

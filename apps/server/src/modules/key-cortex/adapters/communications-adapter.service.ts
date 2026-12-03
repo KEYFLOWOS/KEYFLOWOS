@@ -34,7 +34,7 @@ export class CommunicationsAdapterService {
     _input: SendMessageInput & { actionId?: string | null; principalUserId?: string | null },
   ): Promise<never> {
     throw new ActionNotClearedError(
-      'AUTONOMY_DENIED',
+      'OUTBOUND_PINNED_OFF_V1',
       'KEY outbound message sends are disabled in v1',
       null,
       'DENIED',
@@ -48,7 +48,7 @@ export class CommunicationsAdapterService {
     },
   ): Promise<never> {
     throw new ActionNotClearedError(
-      'AUTONOMY_DENIED',
+      'OUTBOUND_PINNED_OFF_V1',
       'KEY outbound WhatsApp sends are disabled in v1',
       null,
       'DENIED',
@@ -62,7 +62,7 @@ export class CommunicationsAdapterService {
     },
   ): Promise<never> {
     throw new ActionNotClearedError(
-      'AUTONOMY_DENIED',
+      'OUTBOUND_PINNED_OFF_V1',
       'KEY outbound email sends are disabled in v1',
       null,
       'DENIED',
@@ -79,7 +79,7 @@ export class CommunicationsAdapterService {
 
   async sendBroadcast(_input: SendBroadcastInput): Promise<never> {
     throw new ActionNotClearedError(
-      'AUTONOMY_DENIED',
+      'OUTBOUND_PINNED_OFF_V1',
       'KEY outbound broadcasts are disabled in v1',
       null,
       'DENIED',
@@ -96,7 +96,7 @@ export class CommunicationsAdapterService {
 
   async sendReply(_input: SendReplyInput): Promise<never> {
     throw new ActionNotClearedError(
-      'AUTONOMY_DENIED',
+      'OUTBOUND_PINNED_OFF_V1',
       'KEY outbound replies are disabled in v1',
       null,
       'DENIED',

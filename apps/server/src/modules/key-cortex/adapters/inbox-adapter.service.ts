@@ -44,7 +44,7 @@ export class InboxAdapterService {
     attachments?: string[];
   }): Promise<never> {
     throw new ActionNotClearedError(
-      'AUTONOMY_DENIED',
+      'OUTBOUND_PINNED_OFF_V1',
       'KEY outbound inbox replies are disabled in v1',
       null,
       'DENIED',

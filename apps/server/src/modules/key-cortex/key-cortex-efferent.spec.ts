@@ -185,9 +185,9 @@ describe('a refusal becomes a request', () => {
       proposals as never,
     );
     svc.register({
-      name: 'commerce_send_invoice',
+      name: 'commerce_create_invoice',
       module: 'commerce',
-      description: 'Send an invoice',
+      description: 'Create an invoice',
       parameters: { type: 'object', properties: {}, required: [] },
       riskTier,
       requiresApproval: false,
@@ -198,7 +198,7 @@ describe('a refusal becomes a request', () => {
 
   it('files a proposal when autonomy is too low, instead of dead-ending', async () => {
     const { svc, proposals } = makeRegistry(3);
-    const out = await svc.execute('commerce_send_invoice', { businessId: 'biz_1', autonomyLevel: 1 });
+    const out = await svc.execute('commerce_create_invoice', { businessId: 'biz_1', autonomyLevel: 1 });
 
     expect(proposals.create).toHaveBeenCalledTimes(1);
     expect(out.requiresApproval).toBe(true);
@@ -211,7 +211,7 @@ describe('a refusal becomes a request', () => {
     // nothing is worse than refusal.
     const { svc, proposals } = makeRegistry(3);
     await svc.execute(
-      'commerce_send_invoice',
+      'commerce_create_invoice',
       { businessId: 'biz_1', autonomyLevel: 1 },
       { invoiceId: 'inv_9' },
     );
@@ -221,13 +221,13 @@ describe('a refusal becomes a request', () => {
       { actionType: string; payload: { toolName: string; inputPayload: Record<string, unknown> } },
     ];
     expect(input.actionType).toBe('EXECUTE_TOOL');
-    expect(input.payload.toolName).toBe('commerce_send_invoice');
+    expect(input.payload.toolName).toBe('commerce_create_invoice');
     expect(input.payload.inputPayload).toEqual({ invoiceId: 'inv_9' });
   });
 
   it('tier 4 stays a hard refusal — critical actions are not delegated to a request', async () => {
     const { svc, proposals } = makeRegistry(4);
-    const out = await svc.execute('commerce_send_invoice', { businessId: 'biz_1', autonomyLevel: 5 });
+    const out = await svc.execute('commerce_create_invoice', { businessId: 'biz_1', autonomyLevel: 5 });
 
     expect(proposals.create).not.toHaveBeenCalled();
     expect(out.success).toBe(false);
@@ -236,7 +236,7 @@ describe('a refusal becomes a request', () => {
 
   it('executes normally when autonomy is sufficient', async () => {
     const { svc, proposals } = makeRegistry(1);
-    const out = await svc.execute('commerce_send_invoice', { businessId: 'biz_1', autonomyLevel: 4 });
+    const out = await svc.execute('commerce_create_invoice', { businessId: 'biz_1', autonomyLevel: 4 });
 
     expect(proposals.create).not.toHaveBeenCalled();
     expect(out.success).toBe(true);
@@ -246,7 +246,7 @@ describe('a refusal becomes a request', () => {
     const { svc, proposals } = makeRegistry(3);
     proposals.create.mockRejectedValue(new Error('db down'));
 
-    const out = await svc.execute('commerce_send_invoice', { businessId: 'biz_1', autonomyLevel: 1 });
+    const out = await svc.execute('commerce_create_invoice', { businessId: 'biz_1', autonomyLevel: 1 });
     expect(out.success).toBe(false);
     expect(out.error).toBeTruthy();
   });

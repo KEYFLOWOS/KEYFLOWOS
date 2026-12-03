@@ -542,6 +542,10 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
         Object.assign(contactRow, data);
         return contactRow;
       }),
+      updateMany: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
+        Object.assign(contactRow, data);
+        return { count: 1 };
+      }),
     };
     tx.contactAuditEntry = {
       create: vi.fn(async () => ({ id: 'aud_r5a_1' })),
@@ -643,7 +647,7 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
         channel: 'email',
         body: 'Hello',
       }),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
     expect(sendMessageSpy).not.toHaveBeenCalled();
 
     const phoneSvc = new KeyCortexPhoneService(
@@ -656,7 +660,7 @@ describe('IA-012 R5 Packet A — Core Boundary, Voice, Retry, and Adapter Harden
     expect((phoneSvc as unknown as Record<string, unknown>).proposeOutboundCall).toBeUndefined();
     await expect(
       phoneSvc.makeCall('+12125551234', 'Follow up script', BIZ_A, null, OWNER_USER),
-    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'AUTONOMY_DENIED' });
+    ).rejects.toMatchObject({ name: 'ActionNotClearedError', code: 'OUTBOUND_PINNED_OFF_V1' });
   });
 
   // ── F3: NotificationsAdapterService never passes recipient userId as acting principalUserId ──

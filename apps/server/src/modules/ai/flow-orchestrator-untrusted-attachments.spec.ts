@@ -248,12 +248,12 @@ describe('RR-UNTRUSTED-CONTENT-FENCE controls: no authority change, no change wi
   it.each([['chat'], ['streamChat']])(
     '%s: a tool call the model proposes after a fenced block still comes back as a pending confirmation from governance, executing nothing',
     async (path) => {
-      const h = makeHarness({ toolCall: { name: 'commerce_send_invoice', args: { invoiceId: 'inv_1' } } });
+      const h = makeHarness({ toolCall: { name: 'commerce_delete_invoice', args: { invoiceId: 'inv_1' } } });
       if (path === 'chat') {
         const res = await h.chat([ATTACHMENT]);
         expect(res.requiresConfirmation).toBe(true);
         expect(res.pendingConfirmations).toHaveLength(1);
-        expect(res.pendingConfirmations![0]).toMatchObject({ name: 'commerce_send_invoice', confirmationId: expect.any(String) });
+        expect(res.pendingConfirmations![0]).toMatchObject({ name: 'commerce_delete_invoice', confirmationId: expect.any(String) });
         expectFenced(h.messagesOf(h.trackAndComplete));
       } else {
         const chunks = await h.stream([ATTACHMENT]);
@@ -261,7 +261,7 @@ describe('RR-UNTRUSTED-CONTENT-FENCE controls: no authority change, no change wi
         expect(pending.length, JSON.stringify(chunks.map((c) => c.type))).toBeGreaterThanOrEqual(1);
         expectFenced(h.messagesOf(h.trackAndStream));
       }
-      expect(h.governance.evaluate).toHaveBeenCalledWith(BIZ, 'commerce_send_invoice', undefined, ['finance'], undefined);
+      expect(h.governance.evaluate).toHaveBeenCalledWith(BIZ, 'commerce_delete_invoice', undefined, ['finance'], undefined);
       expect(h.executeTool).not.toHaveBeenCalled();
     },
   );
@@ -490,7 +490,7 @@ describe('RR-UNTRUSTED-CONTENT-FENCE orchestrator acceptance review: no authorit
   ])('round 4 (correctness T2), streamChat: after %s the line leads the governance message and is saved with it', async (_l, decision, text) => {
     const h = makeHarness({
       rawText: 'c'.repeat(UNTRUSTED_ATTACHMENT_FILE_MAX_CHARS + 500),
-      toolCall: { name: 'commerce_send_invoice', args: { invoiceId: 'inv_1' } },
+      toolCall: { name: 'commerce_delete_invoice', args: { invoiceId: 'inv_1' } },
       decision,
     });
     const chunks = await h.stream([ATTACHMENT]);

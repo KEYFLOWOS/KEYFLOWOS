@@ -106,7 +106,7 @@ export class KeyInboxAdapterService extends KeyOrganAdapter {
           // D-384 Ruling 2 + D-389 (R6A-S1 / R6A-C2): KEY inbox reply tool is
           // unconditionally pinned OFF for v1 regardless of business autonomy settings.
           throw new ActionNotClearedError(
-            'AUTONOMY_DENIED',
+            'OUTBOUND_PINNED_OFF_V1',
             'KEY outbound sends are disabled in v1',
             null,
             'DENIED',

@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Body,
+  ConflictException,
   Controller,
   ForbiddenException,
   HttpException,
@@ -15,7 +16,6 @@ import {
   ServiceUnavailableException,
   UseGuards,
 } from '@nestjs/common';
-import { createHash } from 'node:crypto';
 import type { Request, Response } from 'express';
 import type { Redis } from 'ioredis';
 import twilio from 'twilio';
@@ -27,6 +27,7 @@ import { keyDisabled } from '../../core/config/env';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { REDIS_CLIENT } from '../../core/redis/redis.constants';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
+import { ContactAuditService } from '../crm/privacy/contact-audit.service';
 import { safeBoundaryRefusalMessage } from '../key-autonomy/action-boundary/action-envelope';
 import {
   ActionNotClearedError,
@@ -182,6 +183,7 @@ export class PhoneVoiceController {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(KeyActionBoundaryService) private readonly actionBoundary: KeyActionBoundaryService,
     @Optional() @Inject(REDIS_CLIENT) private readonly redis?: Redis,
+    @Optional() @Inject(ContactAuditService) private readonly contactAudit?: ContactAuditService,
   ) {}
 
   /** Test helper for resetting in-process outbound sliding windows between unit tests. */
@@ -390,6 +392,7 @@ export class PhoneVoiceController {
         phoneNormalized: true,
         secondaryPhone: true,
         whatsappNumber: true,
+        phoneUpdatedAt: true,
         doNotContact: true,
         phoneVoiceApprovedAt: true,
         phoneVoiceApprovedBy: true,
@@ -415,41 +418,60 @@ export class PhoneVoiceController {
     }
 
     const approvedAt = new Date();
-    const contactHash = `sha256:${createHash('sha256').update(`${businessId}:${contact.id}`).digest('hex')}`;
+    const auditWriter = this.contactAudit ?? new ContactAuditService(this.prisma);
     await this.prisma.client.$transaction(async (tx) => {
-      await tx.contact.update({
-        where: { id: contact.id },
+      // IA-012 R8 (R7A-S4 / R7A-C4): compare-and-set against the read phone state and
+      // phoneUpdatedAt inside the transaction so a concurrent phone change cannot be
+      // overwritten with a stale approval; a lost race returns HTTP 409 with no audit row.
+      const updated = await tx.contact.updateMany({
+        where: {
+          id: contact.id,
+          businessId,
+          deletedAt: null,
+          archivedAt: null,
+          phoneUpdatedAt: contact.phoneUpdatedAt ?? null,
+          phone: contact.phone,
+          phoneNormalized: contact.phoneNormalized,
+          secondaryPhone: contact.secondaryPhone,
+          whatsappNumber: contact.whatsappNumber,
+        },
         data: {
           phoneVoiceApprovedAt: approvedAt,
           phoneVoiceApprovedBy: principalUserId,
           phoneVoiceApprovedPhone: approvedPhone,
         },
       });
-      await tx.contactAuditEntry.create({
-        data: {
+      if (updated.count === 0) {
+        throw new ConflictException(
+          'Contact phone number changed while approving; please review the updated contact and retry',
+        );
+      }
+
+      await auditWriter.writeOrThrow(
+        {
           businessId,
           contactId: contact.id,
-          contactHash,
           action: 'updated',
           entityType: 'contact',
           entityId: contact.id,
-          actor: { id: principalUserId, type: 'user' } as never,
+          actor: { id: principalUserId, type: 'USER' },
           before: {
             phoneVoiceApprovedAt: contact.phoneVoiceApprovedAt?.toISOString() ?? null,
             phoneVoiceApprovedBy: contact.phoneVoiceApprovedBy ?? null,
             phoneVoiceApprovedPhone: contact.phoneVoiceApprovedPhone ?? null,
-          } as never,
+          },
           after: {
             phoneVoiceApprovedAt: approvedAt.toISOString(),
             phoneVoiceApprovedBy: principalUserId,
             phoneVoiceApprovedPhone: approvedPhone,
-          } as never,
-          changedFields: ['phoneVoiceApprovedAt', 'phoneVoiceApprovedBy', 'phoneVoiceApprovedPhone'],
+          },
           reason: 'owner_outbound_voice_phone_approved',
           ip: null,
           userAgent: null,
+          skipFields: ['updatedAt', 'createdAt', 'lastInteractionAt'],
         },
-      });
+        tx,
+      );
     });
 
     return {

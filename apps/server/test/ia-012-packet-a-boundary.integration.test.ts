@@ -70,6 +70,8 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
 
   async function cleanup() {
     const statements = [
+      `DELETE FROM ai_approval_items WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+      `DELETE FROM team_activity_logs WHERE business_id LIKE ${sqlLikePrefix(P)}`,
       `DELETE FROM idempotency_keys WHERE business_id LIKE ${sqlLikePrefix(P)}`,
       `DELETE FROM key_action_proposals WHERE business_id LIKE ${sqlLikePrefix(P)}`,
       `DELETE FROM autopilot_settings WHERE business_id LIKE ${sqlLikePrefix(P)}`,
@@ -95,6 +97,7 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
     const dbMod = await import('@keyflow/db');
     db = dbMod.db;
     const { PrismaService } = await import('../src/core/prisma/prisma.service');
+    const { GlobalHttpExceptionFilter } = await import('../src/core/filters/http-exception.filter');
     const { AuthGuard } = await import('../src/core/auth/auth.guard');
     const { BusinessGuard } = await import('../src/core/auth/business.guard');
     const { ModuleScopeGuard } = await import('../src/core/auth/module-scope.guard');
@@ -109,6 +112,9 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
     const { CrmTimelineService } = await import('../src/modules/crm/crm-timeline.service');
     const { CrmService } = await import('../src/modules/crm/crm.service');
     const { EntityResolutionService } = await import('../src/core/connectors/entity-resolution.service');
+    const { CapabilityContractService } = await import(
+      '../src/modules/capabilities/capability-contract.service'
+    );
     const { KeyActionBoundaryService } = await import(
       '../src/modules/key-autonomy/action-boundary/key-action-boundary.service'
     );
@@ -200,6 +206,10 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
         tier: 3,
         reason: 'real-db-test-oversight',
       })),
+      getAutonomySettings: vi.fn(async () => ({
+        globalKillSwitch: false,
+        approvalTimeoutHours: 24,
+      })),
     };
 
     const mod = await Test.createTestingModule({
@@ -209,6 +219,7 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
         BusinessGuard,
         ModuleScopeGuard,
         { provide: AiOversightService, useValue: oversightStub },
+        CapabilityContractService,
         KeyActionBoundaryService,
         ContactAuditService,
         { provide: EventEmitter2, useValue: { emit: vi.fn() } },
@@ -236,6 +247,7 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
     crm = mod.get(CrmService);
     app = mod.createNestApplication();
     app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+    app.useGlobalFilters(new GlobalHttpExceptionFilter());
     await app.init();
   });
 
@@ -246,6 +258,8 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
 
   beforeEach(async () => {
     currentUser = { id: ID.ownerA, role: 'USER' };
+    await db.$executeRawUnsafe(`DELETE FROM ai_approval_items WHERE business_id LIKE ${sqlLikePrefix(P)}`);
+    await db.$executeRawUnsafe(`DELETE FROM team_activity_logs WHERE business_id LIKE ${sqlLikePrefix(P)}`);
     await db.$executeRawUnsafe(`DELETE FROM idempotency_keys WHERE business_id LIKE ${sqlLikePrefix(P)}`);
     await db.$executeRawUnsafe(`DELETE FROM key_action_proposals WHERE business_id LIKE ${sqlLikePrefix(P)}`);
     await db.$executeRawUnsafe(`DELETE FROM contact_audit_entries WHERE business_id LIKE ${sqlLikePrefix(P)}`);
@@ -393,15 +407,18 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
         phoneNormalized: '+12125551111',
       },
     });
-    // Seed established history via non-phone update (INSERT trigger always clears forged stamps)
-    await db.contact.update({
-      where: { id: ID.contactA },
-      data: {
-        phoneUpdatedAt: oldDate,
-        phoneVoiceApprovedAt: oldDate,
-        phoneVoiceApprovedBy: ID.ownerA,
-        phoneVoiceApprovedPhone: '+12125551111',
-      },
+    // Seed established history via transaction-local replica role (R8 UPDATE trigger blocks normal backdating)
+    await db.$transaction(async (tx) => {
+      await tx.$executeRawUnsafe(`SET LOCAL session_replication_role = 'replica'`);
+      await tx.contact.update({
+        where: { id: ID.contactA },
+        data: {
+          phoneUpdatedAt: oldDate,
+          phoneVoiceApprovedAt: oldDate,
+          phoneVoiceApprovedBy: ID.ownerA,
+          phoneVoiceApprovedPhone: '+12125551111',
+        },
+      });
     });
 
     // Non-phone update preserves backdated phoneUpdatedAt and owner approval
@@ -507,7 +524,10 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
       },
     });
     expect(auditRows).toHaveLength(1);
-    expect(auditRows[0]?.actor).toMatchObject({ id: ID.ownerA, type: 'user' });
+    expect(auditRows[0]?.actor).toMatchObject({ id: ID.ownerA, type: 'USER' });
+    expect(auditRows[0]?.changedFields).toEqual(
+      expect.arrayContaining(['phoneVoiceApprovedAt', 'phoneVoiceApprovedBy', 'phoneVoiceApprovedPhone']),
+    );
   });
 
   it('D-384 R1 / R6A-C1 / R6A-S2: SUPER_ADMIN with STAFF tier-1 membership is refused on recordEvidence and human_manual tier-3 governed effects on real Postgres', async () => {
@@ -566,18 +586,36 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
     expect(inserted.phoneVoiceApprovedBy).toBeNull();
     expect(inserted.phoneVoiceApprovedPhone).toBeNull();
 
-    // Helper: stamp old approval via non-phone update, then assert raw SQL update resets it
+    // Helper: seed an aged contact/approval row via a transaction-local replica session
+    // because the R8 trigger (20261203000000) refuses stamp-only backdates on normal sessions.
     async function seedOldApproval() {
-      await db.contact.update({
-        where: { id: ID.contactA },
-        data: {
-          phoneUpdatedAt: forgedOld,
-          phoneVoiceApprovedAt: forgedOld,
-          phoneVoiceApprovedBy: ID.ownerA,
-          phoneVoiceApprovedPhone: '+12125556100',
-        },
+      await db.$transaction(async (tx) => {
+        await tx.$executeRawUnsafe(`SET LOCAL session_replication_role = 'replica'`);
+        await tx.contact.update({
+          where: { id: ID.contactA },
+          data: {
+            phoneUpdatedAt: forgedOld,
+            phoneVoiceApprovedAt: forgedOld,
+            phoneVoiceApprovedBy: ID.ownerA,
+            phoneVoiceApprovedPhone: '+12125556100',
+          },
+        });
       });
     }
+
+    // 1b. R7A-S2 / R6A-S4 UPDATE half: stamp-only backdate and NULL clear are REFUSED by trigger
+    const beforeBackdate = (await db.contact.findUnique({ where: { id: ID.contactA } }))!.phoneUpdatedAt!;
+    await db.$executeRawUnsafe(
+      `UPDATE contacts SET phone_updated_at = $1 WHERE id = $2`,
+      forgedOld,
+      ID.contactA,
+    );
+    const afterBackdate = await db.contact.findUnique({ where: { id: ID.contactA } });
+    expect(afterBackdate?.phoneUpdatedAt?.getTime()).toBe(beforeBackdate.getTime());
+
+    await db.$executeRawUnsafe(`UPDATE contacts SET phone_updated_at = NULL WHERE id = $1`, ID.contactA);
+    const afterNullStamp = await db.contact.findUnique({ where: { id: ID.contactA } });
+    expect(afterNullStamp?.phoneUpdatedAt?.getTime()).toBe(beforeBackdate.getTime());
 
     // 2. Raw SQL updates on all four columns + NULL <-> value transitions
     const rawUpdates = [
@@ -624,15 +662,18 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
         phoneNormalized: '+12125557777',
       },
     });
-    await db.contact.update({
-      where: { id: ID.contactA },
-      data: {
-        createdAt: oldDate,
-        phoneUpdatedAt: oldDate,
-        phoneVoiceApprovedAt: oldDate,
-        phoneVoiceApprovedBy: ID.ownerA,
-        phoneVoiceApprovedPhone: '+12125557777',
-      },
+    await db.$transaction(async (tx) => {
+      await tx.$executeRawUnsafe(`SET LOCAL session_replication_role = 'replica'`);
+      await tx.contact.update({
+        where: { id: ID.contactA },
+        data: {
+          createdAt: oldDate,
+          phoneUpdatedAt: oldDate,
+          phoneVoiceApprovedAt: oldDate,
+          phoneVoiceApprovedBy: ID.ownerA,
+          phoneVoiceApprovedPhone: '+12125557777',
+        },
+      });
     });
     await db.contact.create({
       data: {
@@ -672,7 +713,7 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
     const proposalId = propose1.body.actionId as string;
     expect(typeof proposalId).toBe('string');
 
-    // ADMIN approves the tier-3 proposal, yet HTTP POST /outbound must still refuse (403) because owner approval is required
+    // ADMIN approves the tier-3 proposal, yet HTTP POST /outbound must still refuse (403 PRINCIPAL_NOT_AUTHORIZED)
     await boundary.recordEvidence(ID.bizA, proposalId, ID.staleOwnerAdmin);
     const adminBlocked = await request(app.getHttpServer())
       .post('/api/v1/cortex/phone/outbound')
@@ -683,8 +724,9 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
         actionId: proposalId,
       });
     expect(adminBlocked.status).toBe(403);
+    expect(adminBlocked.body?.code).toBe('PRINCIPAL_NOT_AUTHORIZED');
 
-    // Owner approves the merged number explicitly -> 201 + ContactAuditEntry persisted
+    // Owner approves the merged number explicitly -> 201 + ContactAuditEntry with actor.type === 'USER'
     currentUser = { id: ID.ownerA, role: 'USER' };
     const approveRes = await request(app.getHttpServer())
       .post('/api/v1/cortex/phone/outbound/approve-contact')
@@ -700,7 +742,7 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
       },
     });
     expect(audits).toHaveLength(1);
-    expect(audits[0]?.actor).toMatchObject({ id: ID.ownerA, type: 'user' });
+    expect(audits[0]?.actor).toMatchObject({ id: ID.ownerA, type: 'USER' });
 
     // Next HTTP POST /outbound/propose sees owner approval for +12125558888 -> requiresOwnerApproval: false
     currentUser = { id: ID.staffA, role: 'USER' };
@@ -709,6 +751,249 @@ describe('IA-012 Packet A R7 — Real-DB Boundary, Concurrency, Trigger, Merge, 
       .send({ businessId: ID.bizA, to: '+12125558888', purpose: 'Post-owner-approval call' });
     expect(propose2.status).toBe(201);
     expect(propose2.body.requiresOwnerApproval).toBe(false);
+  });
+
+  it('R8-I1 (R7A-S1 / R7A-C1 / D-401(b)): SUPER_ADMIN holding a STAFF tier-1 membership is refused above tier 1 on helpdesk, legacy KeyActionProposalService.approve, and AiOversightService.resolveApproval while membership-less SUPER_ADMIN keeps platform override', async () => {
+    const { KeyActionProposalService } = await import(
+      '../src/modules/key-autonomy/key-action-proposal.service'
+    );
+    const { AiOversightService } = await import('../src/modules/ai/ai-oversight.service');
+
+    // 1. Helpdesk path (KeyActionBoundaryService.recordEvidence on helpdesk_create_ticket, tier 2)
+    const helpdeskProp = await db.keyActionProposal.create({
+      data: {
+        businessId: ID.bizA,
+        sourceType: 'MANUAL',
+        actionType: 'helpdesk_create_ticket',
+        capabilityName: 'helpdesk_create_ticket',
+        title: 'Escalation',
+        summary: 'Helpdesk escalation',
+        riskLevel: 'MEDIUM',
+        payload: { title: 'Escalation', priority: 'HIGH' },
+        inputPayload: { title: 'Escalation', priority: 'HIGH' },
+        status: 'PENDING',
+        requestedBy: ID.staffA,
+        executionSurface: 'PROPOSAL',
+      },
+    });
+    await expect(
+      boundary.recordEvidence(ID.bizA, helpdeskProp.id, ID.superAdminStaff),
+    ).rejects.toThrow(/tier 2|not authorized/i);
+    // Membership-less SUPER_ADMIN still records platform override (basis: 'super_admin', D-401(b))
+    const helpdeskApproved = await boundary.recordEvidence(ID.bizA, helpdeskProp.id, ID.superAdmin);
+    const helpdeskEvidence = helpdeskApproved.controlEvidence as { assumptions?: { basis?: string } } | null;
+    expect(helpdeskEvidence?.assumptions?.basis).toBe('super_admin');
+
+    // 2. Legacy non-boundary KeyActionProposalService.approve
+    const proposalService = new KeyActionProposalService(
+      prisma,
+      { emit: vi.fn(async () => ({})) } as never,
+      { emit: vi.fn() } as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      boundary,
+    );
+    const legacyRowStaff = await db.keyActionProposal.create({
+      data: {
+        businessId: ID.bizA,
+        sourceType: 'MANUAL',
+        actionType: 'crm_update_contact',
+        title: 'Legacy proposal (superAdmin+STAFF)',
+        summary: 'Tier 3',
+        riskLevel: 'HIGH',
+        payload: { contactId: 'con_1' },
+        status: 'PENDING',
+        requestedBy: ID.staffA,
+      },
+    });
+    await proposalService.approve(ID.bizA, legacyRowStaff.id, ID.superAdminStaff);
+    const legacyStaffDb = await db.keyActionProposal.findUnique({ where: { id: legacyRowStaff.id } });
+    const staffResolution = legacyStaffDb?.resolution as {
+      authority?: { basis?: string; approvalTier?: number; membershipId?: string | null };
+    } | null;
+    expect(staffResolution?.authority).toMatchObject({ basis: 'membership', approvalTier: 1 });
+    expect(staffResolution?.authority?.membershipId).toBeTruthy();
+
+    const legacyRowOverride = await db.keyActionProposal.create({
+      data: {
+        businessId: ID.bizA,
+        sourceType: 'MANUAL',
+        actionType: 'crm_update_contact',
+        title: 'Legacy proposal (membership-less superAdmin)',
+        summary: 'Tier 3',
+        riskLevel: 'HIGH',
+        payload: { contactId: 'con_2' },
+        status: 'PENDING',
+        requestedBy: ID.staffA,
+      },
+    });
+    const legacyApproved = await proposalService.approve(ID.bizA, legacyRowOverride.id, ID.superAdmin);
+    expect(legacyApproved.status).toBe('APPROVED');
+    const legacyOverrideDb = await db.keyActionProposal.findUnique({ where: { id: legacyRowOverride.id } });
+    const overrideResolution = legacyOverrideDb?.resolution as {
+      authority?: { basis?: string; approvalTier?: number };
+    } | null;
+    expect(overrideResolution?.authority).toMatchObject({ basis: 'super_admin', approvalTier: 4 });
+
+    // 3. AiOversightService.resolveApproval
+    const realOversight = new AiOversightService(
+      prisma,
+      { log: vi.fn(async () => ({})) } as never,
+      { recordApprovalSignal: vi.fn(async () => ({})) } as never,
+      {} as never,
+      {} as never,
+      {} as never,
+    );
+    const approvalItem = await db.aiApprovalItem.create({
+      data: {
+        businessId: ID.bizA,
+        toolName: 'crm_delete_contact',
+        module: 'crm',
+        title: 'Delete contact',
+        description: 'Tier 3 deletion',
+        riskTier: 3,
+        status: 'pending',
+        inputPayload: { contactId: 'con_1' },
+      },
+    });
+    await expect(
+      realOversight.resolveApproval(approvalItem.id, ID.bizA, 'approved', ID.superAdminStaff),
+    ).rejects.toThrow(/tier 3/i);
+    const resolvedByOverride = await realOversight.resolveApproval(
+      approvalItem.id,
+      ID.bizA,
+      'approved',
+      ID.superAdmin,
+    );
+    expect(resolvedByOverride.status).toBe('approved');
+  });
+
+  it('R8-I2 (R7A-S4 / R7A-C4): HTTP POST /outbound/approve-contact returns 409 Conflict with 0 audit rows when the contact phone mutates concurrently (lost CAS race)', async () => {
+    const contact = await db.contact.create({
+      data: {
+        id: ID.contactA,
+        businessId: ID.bizA,
+        firstName: 'Race',
+        lastName: 'Target',
+        phone: '+12125559100',
+        phoneNormalized: '+12125559100',
+      },
+    });
+
+    // Intercept the Prisma read of contact.findFirst once to simulate a concurrent
+    // phone update committing in Postgres between the controller's read and its
+    // transactional compare-and-set updateMany.
+    const contactDelegate = prisma.client.contact as unknown as Record<string, unknown>;
+    const origFindFirst = prisma.client.contact.findFirst.bind(prisma.client.contact);
+    let raced = false;
+    contactDelegate.findFirst = async (args: Parameters<typeof prisma.client.contact.findFirst>[0]) => {
+      const row = await origFindFirst(args);
+      if (!raced && row && (row as { id?: string }).id === contact.id) {
+        raced = true;
+        await db.$executeRawUnsafe(
+          `UPDATE contacts SET phone = '+12125559999', phone_normalized = '+12125559999' WHERE id = $1`,
+          contact.id,
+        );
+      }
+      return row;
+    };
+
+    try {
+      currentUser = { id: ID.ownerA, role: 'USER' };
+      const res = await request(app.getHttpServer())
+        .post('/api/v1/cortex/phone/outbound/approve-contact')
+        .send({ businessId: ID.bizA, contactId: contact.id, phone: '+12125559100' });
+
+      expect(res.status).toBe(409);
+      const after = await db.contact.findUnique({ where: { id: contact.id } });
+      expect(after?.phone).toBe('+12125559999');
+      expect(after?.phoneVoiceApprovedAt).toBeNull();
+
+      const audits = await db.contactAuditEntry.findMany({
+        where: { businessId: ID.bizA, contactId: contact.id, reason: 'owner_outbound_voice_phone_approved' },
+      });
+      expect(audits).toHaveLength(0);
+    } finally {
+      contactDelegate.findFirst = origFindFirst;
+    }
+  });
+
+  it('R8-I3 (R7A-C5): aged-in (>24h) contact and owner-approved newly-changed contact both clear the boundary on HTTP POST /outbound', async () => {
+    const oldDate = new Date(Date.now() - 48 * 60 * 60 * 1000);
+    await db.contact.create({
+      data: {
+        id: ID.contactA,
+        businessId: ID.bizA,
+        firstName: 'Aged',
+        lastName: 'Contact',
+        phone: '+12125554444',
+        phoneNormalized: '+12125554444',
+      },
+    });
+    await db.$transaction(async (tx) => {
+      await tx.$executeRawUnsafe(`SET LOCAL session_replication_role = 'replica'`);
+      await tx.contact.update({
+        where: { id: ID.contactA },
+        data: { createdAt: oldDate, phoneUpdatedAt: oldDate },
+      });
+    });
+
+    // 1. Aged-in (>24h) contact clears with ADMIN tier-3 approval (no owner approval required)
+    currentUser = { id: ID.staffA, role: 'USER' };
+    const agedProp = await request(app.getHttpServer())
+      .post('/api/v1/cortex/phone/outbound/propose')
+      .send({ businessId: ID.bizA, to: '+12125554444', purpose: 'Aged-in call' });
+    expect(agedProp.status).toBe(201);
+    expect(agedProp.body.requiresOwnerApproval).toBe(false);
+    await boundary.recordEvidence(ID.bizA, agedProp.body.actionId as string, ID.staleOwnerAdmin);
+
+    const agedOutbound = await request(app.getHttpServer())
+      .post('/api/v1/cortex/phone/outbound')
+      .send({
+        businessId: ID.bizA,
+        to: '+12125554444',
+        purpose: 'Aged-in call',
+        actionId: agedProp.body.actionId as string,
+      });
+    // Twilio is not configured in test env -> 503 after clearing governance boundary (NOT 403!)
+    expect(agedOutbound.status).not.toBe(403);
+
+    // 2. Newly created contact cleared after explicit owner /approve-contact + owner proposal approval
+    await db.contact.create({
+      data: {
+        id: ID.contactB,
+        businessId: ID.bizA,
+        firstName: 'Fresh',
+        lastName: 'Approved',
+        phone: '+12125554455',
+        phoneNormalized: '+12125554455',
+      },
+    });
+    currentUser = { id: ID.ownerA, role: 'USER' };
+    const approved = await request(app.getHttpServer())
+      .post('/api/v1/cortex/phone/outbound/approve-contact')
+      .send({ businessId: ID.bizA, contactId: ID.contactB, phone: '+12125554455' });
+    expect(approved.status).toBe(201);
+
+    currentUser = { id: ID.staffA, role: 'USER' };
+    const freshProp = await request(app.getHttpServer())
+      .post('/api/v1/cortex/phone/outbound/propose')
+      .send({ businessId: ID.bizA, to: '+12125554455', purpose: 'Owner-approved call' });
+    expect(freshProp.status).toBe(201);
+    expect(freshProp.body.requiresOwnerApproval).toBe(false);
+    await boundary.recordEvidence(ID.bizA, freshProp.body.actionId as string, ID.ownerA);
+
+    const approvedOutbound = await request(app.getHttpServer())
+      .post('/api/v1/cortex/phone/outbound')
+      .send({
+        businessId: ID.bizA,
+        to: '+12125554455',
+        purpose: 'Owner-approved call',
+        actionId: freshProp.body.actionId as string,
+      });
+    expect(approvedOutbound.status).not.toBe(403);
   });
 });
 
