@@ -20,7 +20,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { formatPrice } from "@/lib/format";
-import type { CatalogItem, FilterTab, SortOption, ReviewAggregate } from "./types";
+import type { CatalogItem, FilterTab, SortOption, ReviewAggregate, ServiceBookingInfo } from "./types";
+import { formatDepositDue, serviceBookingInfoById } from "./service-booking-info";
 import { typeBadge } from "./utils";
 import { getThemeStyles, getTabClasses, getButtonStyles, getItemAccent, type ThemeKey } from "@/lib/storefront-themes";
 import type { StorefrontConfig } from "@/lib/client";
@@ -45,6 +46,8 @@ type Props = {
   reviewAggregates?: Record<string, ReviewAggregate>;
   isWishlisted?: (itemId: string) => boolean;
   onToggleWishlist?: (item: CatalogItem) => void;
+  /** PUBLIC-BOOKING-SERVICE-INFO: the server's staff and deposit due per bookable service (storefront read). */
+  serviceBookingInfo?: ServiceBookingInfo[];
 };
 
 const catalogBadgeConfig: Record<string, { label: string; icon: typeof Star; gradient: string }> = {
@@ -78,6 +81,7 @@ export function CatalogGrid({
   reviewAggregates,
   isWishlisted,
   onToggleWishlist,
+  serviceBookingInfo,
 }: Props) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
@@ -92,6 +96,31 @@ export function CatalogGrid({
   const showDuration = config?.appearance?.showDuration ?? true;
   const ts = getThemeStyles(theme, primaryColor, secondaryColor, accentColor);
   const btnStyles = getButtonStyles(ts, primaryColor);
+  const infoByService = useMemo(() => serviceBookingInfoById(serviceBookingInfo), [serviceBookingInfo]);
+
+  /**
+   * PUBLIC-BOOKING-SERVICE-INFO (FU-L-063; journeys F1, F4): a service card names the staff who perform it and the
+   * deposit due when booking, both as the server gives them. Nothing without the server's info; the deposit follows
+   * the business's showPrices setting like the price beside it.
+   */
+  function renderServiceInfo(item: CatalogItem) {
+    if (item.itemType !== "service") return null;
+    const info = infoByService[item.sourceServiceId ?? item.id];
+    if (!info) return null;
+    const staffNames = info.staff.map((s) => s.name).filter((n) => n.trim().length > 0);
+    const showDeposit = showPrices && info.depositDue > 0;
+    if (staffNames.length === 0 && !showDeposit) return null;
+    return (
+      <div className={`${ts.descSize} space-y-0.5`}>
+        {staffNames.length > 0 && <p className="text-gray-600 line-clamp-1">With {staffNames.join(", ")}</p>}
+        {showDeposit && (
+          <p className="text-gray-700 font-medium tabular-nums">
+            Deposit due now: {formatDepositDue(info.depositDue, info.currency)}
+          </p>
+        )}
+      </div>
+    );
+  }
 
   const hasServices = catalogItems.some((i) => i.itemType === "service");
   const hasProducts = catalogItems.some((i) => i.itemType === "product");
@@ -312,6 +341,8 @@ export function CatalogGrid({
             </p>
           )}
 
+          {renderServiceInfo(item)}
+
           {reviewAgg && reviewAgg.reviewCount > 0 && (
             <div className="hidden sm:block">
               <StarRatingDisplay rating={reviewAgg.averageRating} count={reviewAgg.reviewCount} />
@@ -486,6 +517,7 @@ export function CatalogGrid({
           {item.description && (
             <p className={`${ts.descSize} text-gray-600/80 line-clamp-2 leading-relaxed ${ts.bodyWeight}`}>{item.description}</p>
           )}
+          {renderServiceInfo(item)}
           {reviewAgg && reviewAgg.reviewCount > 0 && (
             <StarRatingDisplay rating={reviewAgg.averageRating} count={reviewAgg.reviewCount} />
           )}
