@@ -111,6 +111,9 @@ export const LEDGERS = [
   { name: 'tenant.named_business_allow', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOW', kind: 'array-elements', direction: 'shrink' },
   { name: 'tenant.named_business_allow_ceiling', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOW_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'tenant.named_business_allowed_hits', file: 'scripts/ci/tenant-hardcode-census.mjs', constant: 'ALLOWED_HITS_CEILING', kind: 'number', direction: 'shrink' },
+  // JOURNEY-SPEC-RACES (FU-L-065, RND-D G3): fixed sleeps in the live journeys, two shrink-only ceilings.
+  { name: 'journeys.settle_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'SETTLE_CALLS_CEILING', kind: 'number', direction: 'shrink' },
+  { name: 'journeys.wait_for_timeout_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'WAIT_FOR_TIMEOUT_CEILING', kind: 'number', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

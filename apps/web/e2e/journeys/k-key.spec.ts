@@ -240,7 +240,7 @@ test.describe("journey K: ask KEY (optional)", () => {
       await page.goto("/app/settings");
       await settle(page, 1_000);
       const entry = page.locator("main").first().getByRole("link", { name: /^KEY\b|KEY assistant|AI (settings|control)/i }).filter({ visible: true });
-      expect.soft(await entry.count(), "Settings offers KEY under KEY_DISABLED").toBe(0);
+      await expect.soft(entry, "Settings offers KEY under KEY_DISABLED").toHaveCount(0);
     });
     test.info().annotations.push({ type: "key-ui", description: all.join("; ") || "none" });
   });

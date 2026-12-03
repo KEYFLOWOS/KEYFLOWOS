@@ -313,7 +313,7 @@ test.describe("journey A: start the business", () => {
       await test.step("the form asks 'What do you sell?': services, products or both", async () => {
         const select = form.getByLabel(/what do you sell/i);
         const group = form.getByRole("radiogroup", { name: /what do you sell/i });
-        expect((await select.count()) + (await group.count()), "a 'What do you sell?' question on the manual form").toBeGreaterThan(0);
+        await expect.poll(async () => (await select.count()) + (await group.count()), { message: "a 'What do you sell?' question on the manual form" }).toBeGreaterThan(0);
         const choices = (await group.count())
           ? await group.getByRole("radio").evaluateAll((els) => els.map((e) => (e.getAttribute("aria-label") || e.closest("label")?.textContent || e.getAttribute("value") || "").trim()))
           : await select.first().evaluate((el) => Array.from((el as HTMLSelectElement).options).map((o) => o.text.trim()).filter(Boolean));
