@@ -138,24 +138,45 @@ staged yet, which the proof runner already reports.
 ## 7. Guard
 
 1. **Writer census** (in the same new spec). It parses every server spec and test file with the TypeScript AST and
-   lists each fs write whose target is rooted in the checkout. The writes it looks for: `writeFile`, `appendFile`,
-   `createWriteStream`, `truncate`, `mkdir`, the targets of `copyFile`, `cp`, `rename`, `symlink` and `link`, and
-   `open`/`openSync` with a flag that is not read-only. `*Sync` names are taken by name; the async names count only
-   when imported from an fs module (aliases followed) or called on an fs namespace or `.promises`. "Rooted in the
-   checkout" means `__dirname`, `import.meta`, `process.cwd()` or a relative path (the cwd is `apps/server`), directly
-   or through variables (scope-aware, so a parameter shadows an outer root), template literals and `..` hops, unless
-   the path goes through `tmpdir()`/`mkdtemp`. The findings must equal a reviewed allowlist **by file and number of
-   writes**. Today that is `proof-admission.spec.ts`, 1 write (K12-P41, line 679), marked with this record and the
-   owner question below. A new writer fails the census, and so does a second write added to the bound file. So does
-   removing the K12-P41 write (option A) without deleting the entry, which keeps the ratchet honest both ways.
-   (Strengthened after review K12RACE-correctness finding 1 and 2.)
+   lists each fs write whose target is rooted in the checkout.
+   - **Writes it looks for:** `writeFile`, `appendFile`, `createWriteStream`, `truncate`, `mkdir`, the targets of
+     `copyFile`, `cp`, `rename`, `symlink` and `link`, and `open`/`openSync` with a flag that is not read-only. `*Sync`
+     names are taken by name. The async names count only when they visibly come from fs: an import, or a `require()`
+     of an fs module (renamed and destructured bindings followed), or a call on an fs namespace or on `.promises`.
+   - **"Rooted in the checkout":** `__dirname`, `__filename`, `import.meta`, `process.cwd()`,
+     `process.env.INIT_CWD`/`PWD`, a zero-argument `resolve()`, or a relative path (the cwd is `apps/server`). This
+     holds directly or through variables, template literals, ternaries, `??`/`||` and `..` hops. Variable lookup
+     respects scope: a parameter shadows an outer root, and `var` belongs to its function.
+   - **What is exempt:** only a path the AST roots in a `tmpdir()` call, or in `mkdtemp`/`mkdtempSync` of a temp
+     prefix. A name, string or comment that merely mentions `mkdtemp` or `tmpdir()` exempts nothing.
+     `mkdtempSync(join(REPO, 'apps', 'server', 'test', 'zz-'))` is a checkout write. Moving the K12-P41 probe into such
+     a directory therefore keeps its allowlist entry required. (Review K12RACE-delta-gates finding 1.)
+   - **Cost:** each declaration's root is resolved once and memoised, so a variable reassigned from itself stays
+     linear (20 reassignments run in milliseconds).
+   - **Allowlist:** the findings must equal a reviewed allowlist **by file and by the source text of each write's
+     target**. Today that is `proof-admission.spec.ts`, one write with target `probe`: the K12-P41 negative-control
+     probe, `writeFileSync(probe, ...)`, marked with this record and the owner question below. Each of these fails the
+     census:
+     - a new writer;
+     - a second write in the bound file;
+     - a different write swapped in for the allowed one;
+     - removing the K12-P41 write (option A) without deleting the entry.
+   - **Owner review:** the census files are owner-reviewed by convention, and CODEOWNERS requests the owner. The main
+     ruleset does not require code-owner review (`require_code_owner_review: false`). Widening
+     `ALLOWED_CHECKOUT_WRITERS` therefore needs the owner's explicit sign-off on the PR. That is process, not
+     enforcement.
    - **Limits, stated** (also in the spec header): it is static and reads one file at a time. It does not see:
      - writes made by a child process (`spawn`/`exec` of `cp`, `tee`, a script, a nested vitest or proof runner);
-     - writes inside a helper module the spec imports, or through a function that receives the path as a parameter;
-     - paths built by a helper other than `join`/`resolve` that do not name a root, or held in an object property;
-     - fs functions reached through an alias it does not recognise (`const { writeFile } = fs`, a re-export).
+     - writes inside a helper module the spec imports, or inside a vitest setup file (`test/unit.setup.js`,
+       `test/no-keepalive.setup.js`, any `setupFiles` entry): only `*.spec.*`/`*.test.*` files are parsed;
+     - writes through a function that receives the path as a parameter;
+     - a root constant imported from another module;
+     - a path built by an unknown helper that holds no root in its arguments, or held in an object property;
+     - fs functions reached by element access (`fs['writeFileSync']`), a re-export, or `const { writeFile } = fs`;
+     - a user function named `tmpdir`, which it takes for the real one.
 
-     The index-based census (guard 2) does not depend on it.
+     The allowlist pins each write's target text, not what that text evaluates to. The index-based census (guard 2)
+     does not depend on any of this.
 2. **Index as the source of truth.** The census that failed now cannot see a file that is not in git, whoever writes
    it.
 3. **Residual risk, not fixed here.** Until option A lands, the other walkers can still hit ENOENT if the probe is
