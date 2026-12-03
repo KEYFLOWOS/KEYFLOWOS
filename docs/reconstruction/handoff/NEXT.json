@@ -1,16 +1,28 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "7ecbb2f6faeff3f39bc92e830c7d00f9dcb29222"
+  "v1_main_sha": "5fb7c68edecd1c83783df3f93aacb7e24e6bd741"
  },
  "actions": {
   "claude": {
    "now": [
     {
+     "id": "IA-012-A",
+     "priority": "P0",
+     "stage": "returned",
+     "next_action": "Claude lane: two reviews of R7 at 5f87e114c against the private brief; the server lane merges main in before the wave"
+    },
+    {
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict"
+     "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), MONEY-OVERVIEW-OWED (4), INVOICE-SHARE-DOORS (4), KEY-JOURNEY-K (4), D7 retarget (2), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
+    },
+    {
+     "id": "V1-GENOME-SURFACES-REVENUE",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "R&D first (D-398): compare the old branch with main, list what of the scope is not on main, then build only that; do not rebuild the server half"
     },
     {
      "id": "BOARD-REFRESH",
@@ -19,28 +31,41 @@
      "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
     },
     {
-     "id": "V1-FU-STATUS-INPUT-GUARD",
-     "priority": "P2",
-     "stage": "review",
-     "next_action": "two reviews, then wave M217"
+     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)"
+    },
+    {
+     "id": "V1-INVOICE-SHARE-DOORS",
+     "priority": "P1",
+     "stage": "red",
+     "next_action": "build tests-first, then two reviews"
+    },
+    {
+     "id": "V1-MONEY-OVERVIEW-OWED",
+     "priority": "P1",
+     "stage": "red",
+     "next_action": "build tests-first, then two reviews"
     }
    ],
-   "blocked": []
+   "blocked": [
+    {
+     "id": "IA-012-B",
+     "blocked_by": [
+      "IA-012-A"
+     ]
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-POOL-CONTENTION",
+     "blocked_by": [
+      "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
+     ]
+    }
+   ]
   },
   "antigravity": {
    "now": [
-    {
-     "id": "IA-012-A",
-     "priority": "P0",
-     "stage": "changes_requested",
-     "next_action": "R7 from the private brief (Drive), incl. D-389 pin scope and the KEY_DISABLED test leak"
-    },
-    {
-     "id": "P106-GENOME-SERVER",
-     "priority": "P0",
-     "stage": "returned",
-     "next_action": "state is unclear: last commit 2026-11-26, 1177 commits behind main. Say on #273 whether it was returned and reviewed; then merge main in (or re-cut on main) so it can be reviewed"
-    },
     {
      "id": "P161",
      "priority": "P1",
@@ -68,27 +93,9 @@
    ],
    "blocked": [
     {
-     "id": "IA-012-B",
-     "blocked_by": [
-      "IA-012-A"
-     ]
-    },
-    {
      "id": "V1-E4-POLICY-STATES",
      "blocked_by": [
       "V1-FU-BLUEPRINT-POOL-CONTENTION"
-     ]
-    },
-    {
-     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
-     "blocked_by": [
-      "IA-012-A"
-     ]
-    },
-    {
-     "id": "V1-FU-BLUEPRINT-POOL-CONTENTION",
-     "blocked_by": [
-      "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
      ]
     },
     {
@@ -112,6 +119,12 @@
      "priority": "P1",
      "stage": "ready",
      "next_action": "owner OKs a read-only check in the PC ops session window"
+    },
+    {
+     "id": "OWNER-WORKER-RESTART",
+     "priority": "P1",
+     "stage": "ready",
+     "next_action": "only if the worker is installed: Stop-ScheduledTask KEYFLOWOS-Claude-Worker, git pull on main, Start-ScheduledTask KEYFLOWOS-Claude-Worker"
     }
    ],
    "blocked": [
@@ -139,7 +152,8 @@
    }
   ],
   "on_default": [
-   "OQ-PROOF-MUTATED-TIMEOUT"
+   "OQ-PROOF-MUTATED-TIMEOUT",
+   "OQ-STORE-STOCK-COUNT"
   ],
   "no_default": [
    "OQ-HB-03",
@@ -150,8 +164,8 @@
   ]
  },
  "capacity": {
-  "claude": 2,
-  "antigravity": 3
+  "claude": 0,
+  "antigravity": 5
  },
  "pull": {
   "claude": [
@@ -177,12 +191,6 @@
     "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
     "lane": "web",
     "priority": "P1",
-    "source": "v1"
-   },
-   {
-    "id": "SWP-CALENDAR-TRUTH",
-    "lane": "web",
-    "priority": "P2",
     "source": "v1"
    },
    {
@@ -245,6 +253,13 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)"
+   },
+   {
+    "id": "FU-L-067",
+    "lane": "gate",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
    }
   ],
   "antigravity": [
@@ -397,8 +412,13 @@
     "state": "needed"
    },
    {
-    "id": "V1-FU-LEDGER-273",
-    "priority": "P1",
+    "id": "FU-BOOKINGS-LIST-SCOPE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CAL-DRAWER-REFRESH",
+    "priority": "P2",
     "state": "needed"
    },
    {
@@ -427,12 +447,32 @@
     "state": "needed"
    },
    {
+    "id": "FU-STORE-DETAIL-STEPPER-CAP",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WORKER-LOCK-ROLLOVER",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "V1-FU-K12-P41-CLONE",
     "priority": "P2",
     "state": "needed"
    },
    {
     "id": "FU-APCR-PWSH-DETECT",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CAL-CANCEL-QUESTION",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CAL-DRAWER-ONE-BOOKING",
     "priority": "P3",
     "state": "needed"
    },
@@ -467,7 +507,17 @@
     "state": "needed"
    },
    {
+    "id": "FU-L273-NITS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-PLAN-EXTERNAL-ID-EVIDENCE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-STATUS-LEGEND-ONE-SIDE",
     "priority": "P3",
     "state": "needed"
    }
@@ -475,8 +525,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 17,
-  "follow_ups_todo": 109,
-  "owner_open": 7
+  "in_flight_open": 19,
+  "follow_ups_todo": 116,
+  "owner_open": 8
  }
 }

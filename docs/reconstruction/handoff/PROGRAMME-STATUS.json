@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
-  "v1_main_sha": "7ecbb2f6faeff3f39bc92e830c7d00f9dcb29222",
+  "v1_main_sha": "5fb7c68edecd1c83783df3f93aacb7e24e6bd741",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it.",
   "board_included": true
  },
@@ -13,8 +13,8 @@
    "points": 570.5,
    "done": 276,
    "done_points": 406,
-   "in_progress": 19,
-   "todo": 101,
+   "in_progress": 21,
+   "todo": 99,
    "pct_done_by_points": 71.2
   },
   {
@@ -68,8 +68,8 @@
   "points": 1677,
   "done": 411,
   "done_points": 527,
-  "in_progress": 37,
-  "todo": 714,
+  "in_progress": 39,
+  "todo": 712,
   "pct_done_by_points": 31.4
  },
  "proven": {

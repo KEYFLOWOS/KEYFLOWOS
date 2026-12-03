@@ -430,7 +430,8 @@ mocks without a reset** (recommended).
   and `docs/PRODUCTION_STATE.md:68` (now refers to the owner's accounts), in its compaction commits (`d74337f24`,
   `5e1404f2e`). After M201 merges, main holds the address in 3 files and personal addresses in 2. The public docs
   branch (`docs-local` = `wave/v1-docs-p19`) held both raw values when this was written. Since its reconcile with
-  main and merge (#425, 2026-12-03) its tip holds neither, but its history still does. Without a source-branch scrub,
+  main and merge (#425, 2026-12-03) its tip holds neither in the scrubbed locations (the deploy and config files
+  listed above still hold the address), but its history still does. Without a source-branch scrub,
   every compaction has to remember this, which is the memory-based enforcement this record rejects.
 - **Other non-test hits a census will meet, none sensitive** (by category only):
   - two well-known public DNS resolver literals in `docker-compose.production.yml` (`dns:` at :48-49, :88-89,
