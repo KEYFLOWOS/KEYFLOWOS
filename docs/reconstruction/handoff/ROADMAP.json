@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-03",
-  "v1_main_sha": "a67fd012c4fbcde3c7d35523ab79441b7fee5816",
+  "v1_main_sha": "c0a634535d2a0e044bd8766ac9c982c6149840d4",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it."
  },
  "speed": {
@@ -26,7 +26,7 @@
   ]
  },
  "total": {
-  "points_remaining": 1144.5,
+  "points_remaining": 1145.5,
   "points_done": 421.5,
   "pct_done": 26.9
  },
@@ -65,7 +65,7 @@
    ],
    "in_flight": 18,
    "uncertain_done": 5,
-   "owner_questions_open": 16,
+   "owner_questions_open": 17,
    "window": {
     "earliest": "2026-12-03",
     "latest": "2026-12-03"
@@ -118,12 +118,12 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 175,
+   "packets_remaining": 176,
    "packets_done": 4,
-   "points_remaining": 181,
+   "points_remaining": 182,
    "points_remaining_range": [
-    181,
-    181
+    182,
+    182
    ],
    "points_done": 4,
    "pct_done": 2.2,
